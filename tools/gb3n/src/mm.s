@@ -323,6 +323,7 @@ mn_sus:     ld bc, $0205
             call oam_hide
             call wait_vbl
             di
+            ld a, $11                       ; (start checks for a Color by A, as after a reset)
             jp start
 .no:        ld a, $85
             ld [S49], a

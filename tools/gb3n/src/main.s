@@ -492,7 +492,9 @@ read_pad:   ld a, $20
 
 ; ---- load map cur_map of group cur_grp: LCD off (V-Blank), the entry, layout, tileset tables,
 ; tiles, character, palettes; the start position when px = $FF
-load_map:   ld a, [lcd_is]
+load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 1, whichever
+            ldh [rSVBK], a                  ;   screen called: the title, a menu, an event)
+            ld a, [lcd_is]
             and a
             call z, lcd_off
             ld a, [cur_grp]

@@ -7,6 +7,8 @@
 ; its step through battles, menus and loads.
 section bank 0, $3EC0
 wa_vbl:     call wait_vbl
+            ld a, 1                         ; (the field's tables are WRAM bank 1: whatever a
+            ldh [rSVBK], a                  ;   screen before left, the main loop runs with it)
             ldh a, [is_world]
             and a
             ret z

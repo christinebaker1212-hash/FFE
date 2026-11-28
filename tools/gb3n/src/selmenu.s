@@ -244,6 +244,7 @@ suspend:    call m_clear_t
             call sus_save                   ; the point, then to the title (a soft restart)
             call oam_hide
             call wait_vbl
+            ld a, $11                       ; (start checks for a Color by A)
             jp start
 
 ; the suspend point -> cart RAM bank 1: the save block, the position, the map stack, options
