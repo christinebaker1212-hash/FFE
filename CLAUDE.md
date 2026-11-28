@@ -186,6 +186,7 @@ garbage, B Dash label, fallen members (battle poses, field leader), world map ga
 priority; menus' simple actions as one-step cuts (no fades; `u_sout` / `u_cut`), Equip left / right cycles
 members; the world maps' moving water from FF1's logic (coasts, rivers: `tools/gb3n/water.py`).
 Battle: no "Defeated the enemy!", monster deaths wiped to the pixel, long messages whole ("couldn't defend").
+**FF3 handoff and open task list: `docs/ff3-handoff.md`** (passability bug first, then message-box gradient, Config, picture outlines, menu load times, then the whole-project audit).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
 ## Scope and plan
