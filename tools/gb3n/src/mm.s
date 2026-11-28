@@ -1,8 +1,8 @@
 ; ---- mm.s (bank CODE11): the main menu (FF3 3D/A52F; owner, 2026-11-28: spaced out, one small
 ; font, every member's picture as FF1's main menu; the cursor reaches every command). Layout:
 ; party (0,0,12,18): a member every 4 rows from row 1, the battle picture at x 16 (cells 2-3),
-; name + LV, job, HP from cell 4; commands (12,0,8,10) from cell 15, the hand at cells 13-14;
-; Gil / Capacity and the place (12,10,8,8). Commands as FF3's (t8200 $31) and Config;
+; name + LV, job, HP from cell 4; commands (11,0,9,11, on the party window's border) from cell 14,
+; the hand at cells 12-13; Gil / Capacity and the place (11,11,9,7). Commands as FF3's (t8200 $31) and Config;
 ; Save only on a world map (3D/A59F: greyed elsewhere, the error sound).
 MM_N       = 9
 
@@ -18,7 +18,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
 .l:         ld a, [mn_cur]                  ; the hand at the command
             inc a
             ld c, a
-            ld b, 15
+            ld b, 14
             call u_hand
             call wait_vbl
             call u_keys
@@ -356,11 +356,11 @@ mn_draw:    call u_cls
             ld bc, $0000                    ; windows
             ld de, $0C12
             call u_box
-            ld bc, $0C00
-            ld de, $080B
+            ld bc, $0B00                    ; (the commands' window on the party window's right
+            ld de, $090B                    ;   border: room for the longest word, Suspend)
             call u_box
-            ld bc, $0C0B                    ; (Gil, Capacity; the place below: 3 lines, or 4
-            ld de, $0807                    ;   from Capacity's row)
+            ld bc, $0B0B                    ; (Gil, Capacity; the place below: 3 lines, or 4
+            ld de, $0907                    ;   from Capacity's row)
             call u_box
             xor a
             ld [u_k], a
@@ -394,7 +394,7 @@ mn_draw:    call u_cls
 .cw:        ld a, [mn_t]
             inc a
             ld c, a
-            ld b, 15
+            ld b, 14
             call u_text
             ld hl, mn_t
             inc [hl]
@@ -427,7 +427,7 @@ mn_draw:    call u_cls
             pop hl
             ld a, UP_WHITE
             ld [u_pal], a
-            ld b, $0D
+            ld b, $0C
 .ln:        push bc
             call u_text
             pop bc
@@ -439,13 +439,13 @@ mn_draw:    call u_cls
             jr .ln
 .gil:       ld a, UP_LABEL                  ; Gil, Capacity
             ld [u_pal], a
-            ld bc, $0D0C
+            ld bc, $0C0C
             ld hl, U_GIL
             call u_text
             ld a, [mn_row]
             cp $0E
             jr nz, .nc
-            ld bc, $0D0D
+            ld bc, $0C0D
             ld hl, U_CAP
             call u_text
 .nc:        ld a, UP_WHITE
