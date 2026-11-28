@@ -639,3 +639,4 @@ eq_top:     ds 1
 eq_pid:     ds 1
 section wram, $C6AE                         ; (free: after gr_svb)
 eq_sp:      ds 1
+bv_hold:    ds 1                            ; (btlvwf.s: the battle windows' drawing held)

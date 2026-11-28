@@ -75,6 +75,7 @@ bv_init:    ldh a, [rSVBK]
             xor a
             ld [bv_map], a
             ld [bv_busy], a
+            ld [bv_hold], a
             pop af
             ldh [rSVBK], a
             ld a, 1
@@ -349,7 +350,10 @@ bv_cw:      push hl
 ; ---- the converter (wait_vbl, the canvas changed): changed rows drawn again. Tiles: a cell keeps
 ; its tile when the new picture is the same; else a tile neither on screen (BV_SHN) nor in the map
 ; being made (BV_USD), so the screen never shows a tile changing under the old map
-bv_conv:    ldh a, [rSVBK]
+bv_conv:    ld a, [bv_hold]                 ; (members stepping: later)
+            and a
+            ret nz
+            ldh a, [rSVBK]
             push af
             ld a, 1
             ld [bv_busy], a

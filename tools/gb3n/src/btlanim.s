@@ -161,7 +161,12 @@ ba_step:    ld [W7 + $7D7D], a
 .s:         ld [hl], a
             xor a
             ld [W7 + $7CF4], a
-ba_walk:                                    ; (2F/AF30: all members to their $7D7F)
+ba_walk:    ld a, 1                         ; (2F/AF30: all members to their $7D7F; the windows'
+            ld [bv_hold], a                 ;   drawing held meanwhile: a step a frame)
+            call .mv
+            xor a
+            ld [bv_hold], a
+            ret
 .mv:        ld c, 0                         ; 33/BE9A: each member a step, drawn, a frame
 .m:         push bc
             call ba_move1
