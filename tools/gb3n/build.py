@@ -183,6 +183,10 @@ def pack(rom):
     wb[0x3800:0x3840] = rom.b(0, 0x8880, 64)                   # $7800: 00/8880 / 88C0 the map exits'
     wb[0x3840:0x3880] = rom.b(0, 0x88C0, 64)                   #   world positions (fix:E2DF)
     banks[WLD_BANK], banks[WCHR_BANK] = wb, wc
+    import water
+    wbk, winfo = water.banks(rom, nes2gb, WATER_BANK)
+    print('water: ' + winfo)
+    for k, v in wbk.items(): banks[k] = bytearray(v)
     t = rom.npc_tables()
     nt = bytearray(b'\xFF' * 0x4000)
     cv = lambda a: (a & 3) | 8 | ((a & 0x40) >> 1) | ((a & 0x80) >> 1) | ((a & 0x20) << 2)
@@ -275,8 +279,9 @@ CODE10 = 124                            # Extras: the Sound Test, the Bestiary (
 CODE11 = 125                            # the menus' UI library and the rebuilt menus (ui.s, mm.s)
 CODE12 = 126                            # the menus' long strings (place names, FF3's messages: ui.py)
 CODE13 = 127                            # more rebuilt screens on a copy of the UI (build.py ui13)
-CODE13_MODULES = ('shp', 'nme')
-CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm', 'cfg', 'bst')
+CODE13_MODULES = ('shp', 'nme', 'bst', 'wsel')
+CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm', 'cfg')
+WATER_BANK = 99                         # the world maps' moving water (water.py, src/water.s): 99-101
 W0B_BANK = 117                          # NES bank 0B (world map sprites) as 512 GB tiles
 MGFX_BANK0 = 90                         # monster graphics (NES banks $20-$27, $0C-$0D) as GB tiles: 90-94
 CHGFX_BANK = 95                         # battle characters (NES banks $28 / $29) as GB tiles
@@ -531,7 +536,8 @@ def main():
     import trans
     banks[TRANS_BANK] = bytearray(trans.trans_tables())
     banks[W0B_BANK] = bytearray(b''.join(nes2gb(w0b[16 * t:16 * t + 16]) for t in range(512)) + bytes(0x2000))
-    src = engine_src(rom) + '\n' + nes_rgb_src() + '\n' + trig_src(rom)
+    src = (engine_src(rom) + '\n' + nes_rgb_src() + '\n' + trig_src(rom) + '\n' +
+           open(os.path.join(HERE, 'src', 'water.s')).read())
     title_on = opt['--map'] == '' and opt['--group'] == '0'
     r = asm(src, syms={'START_MAP': int(opt['--map'] or '0', 0), 'START_GRP': int(opt['--group'], 0),
                        'TITLE': 1 if title_on else 0,
@@ -541,7 +547,7 @@ def main():
                        'NPCG_BANK0': NPCG_BANK0, 'TXT_BANK': TXT_BANK, **gb_text_syms(rom), 'EVT_BANK': EVT_BANK,
                        'GAME_BANK': GAME_BANK, 'TT_BANK': TT_BANK, 'MENU_BANK': MENU_BANK,
                        'JOB_BANK': JOB_BANK, 'CODE1': CODE1, 'SND_BANK0': SND_BANK0, 'ITEMN_BANK0': ITEMN_BANK0, 'BDATA_BANK': BDATA_BANK, 'CODE2': CODE2, 'MGFX_BANK0': MGFX_BANK0, 'CHGFX_BANK': CHGFX_BANK, 'BDATA2_BANK': BDATA2_BANK, 'BTXT_BANK': BTXT_BANK, 'CODE3': CODE3, 'CODE4': CODE4, 'BDATA3_BANK': BDATA3_BANK,
-                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'MAGG': MAGG, 'FXD': FXD, **cut_syms,
+                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
                        'TEST_SONG': int(opt['--song'], 0) if opt['--song'] else 255,
                        'SND_MASK': int(os.environ.get('GB_SND_MASK', 'FF'), 16),     # (test builds: NR51)
                        'DLG_TEST': int(opt['--dlg'].split(':')[1], 0) if opt['--dlg'] else 0,

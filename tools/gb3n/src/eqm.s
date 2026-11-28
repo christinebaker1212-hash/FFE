@@ -2,7 +2,7 @@
 ; only what the job can wear in the lists, Optimize above Remove Equipment). Header (0,0,20,5): the
 ; picture, name, job; Attack and Defense, with the item under the hand's values beside them (green
 ; better, red worse). Slots (0,5,20,13): Right Hand .. Arms (label, item), Optimize, Remove
-; Equipment. A on a slot: its list (only the items the job can wear; Remove first when it holds
+; Equipment. Left / right: the member before / after (owner, 2026-11-28). A on a slot: its list (only the items the job can wear; Remove first when it holds
 ; one); the rules (the other hand's weapon, arrows up to 20) are FF3's (equip.s eqx_*).
 EQ_NROW    = 7                  ; 5 slots, Optimize, Remove Equipment
 eq_buf     = mn_buf
@@ -35,8 +35,23 @@ eqm_open:   ld [m_i], a
             ld a, EQ_NROW - 1
             jr .s
 .d:         bit 7, a
+            jr nz, .dn
+            and $30                         ; left / right: the member before / after (a cut)
             jr z, .l
-            ld a, [hl]
+            ld b, 1
+            bit 4, a
+            jr nz, .mb
+            ld b, 3
+.mb:        ld a, [m_i]
+            add a, b
+            and 3
+            ld [m_i], a
+            ld a, $98
+            ld [S49], a
+            call u_sout
+            call oam_hide                   ; (the other member's picture: shown until the cut)
+            jr .re
+.dn:        ld a, [hl]
             inc a
             cp EQ_NROW
             jr c, .s
@@ -77,7 +92,7 @@ eqm_open:   ld [m_i], a
             jr nz, .rl
             call eq_redo
             jp .l
-.re1:       call u_fadeout
+.re1:       call u_sout                     ; (back from a list: a cut, no fade)
             jp .re
 
 ; the hand at row eq_row (rows 6-10 the slots, 12 Optimize, 13 Remove Equipment)
@@ -246,7 +261,9 @@ eq_slotitem: push bc
 EQM_SLOT:   db 3, 5, 0, 1, 2                ; (rows -> $6200 slots: equip.s EQ_SLOT)
 
 ; the header: picture, name, job; the labels (the values last: eq_values)
-eq_head:    ld bc, $1008                    ; the picture at (16, 8)
+eq_head:    ld a, [m_i]                     ; (u_pic's member: u_k is the fades' too)
+            ld [u_k], a
+            ld bc, $1008                    ; the picture at (16, 8)
             call u_pic
             ld a, [m_i]
             rrca
@@ -394,7 +411,7 @@ eq_list:    ld a, CODE1
             xor a
             ld [eq_sel], a
             ld [eq_top], a
-            call u_fadeout
+            call u_sout                     ; (the list: a cut, no fade)
 .re:        call eq_ldraw
             call u_flush
             call u_fadein
@@ -433,8 +450,23 @@ eq_list:    ld a, CODE1
             ld [eq_top], a
             jr .sc
 .d:         bit 7, a
+            jr nz, .dn
+            and $30                         ; left / right: the member before / after (a cut)
             jr z, .l
-            ld a, [hl]
+            ld b, 1
+            bit 4, a
+            jr nz, .mb
+            ld b, 3
+.mb:        ld a, [m_i]
+            add a, b
+            and 3
+            ld [m_i], a
+            ld a, $98
+            ld [S49], a
+            call u_sout
+            call oam_hide                   ; (the other member's picture: shown until the cut)
+            jr .re
+.dn:        ld a, [hl]
             inc a
             ld b, a
             call eq_lcount

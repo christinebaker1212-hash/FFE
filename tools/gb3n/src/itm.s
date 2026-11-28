@@ -127,7 +127,7 @@ itm_open:   call oam_hide
 .use:       ld a, $FF
             ld [it_mark], a
             call im_tuse
-            call u_fadeout
+            call u_sout
             jp .re
 
 ; the screen: the title, the bag's rows
@@ -243,7 +243,7 @@ im_tuse:    ld a, [it_cur]
             ld [S49], a
             ld a, $5A                       ; "It can't be used."
             jp im_msg
-.ok:        call u_fadeout
+.ok:        call u_sout
             call im_tscr
             call u_flush
             call u_fadein

@@ -72,7 +72,7 @@ mgm_open:   ld [mgm_m], a
             jp oam_hide
 .swap:      call mgm_swap
             jr c, .l
-            call u_fadeout
+            call u_sout
             jr .re
 
 ; the spell list's hand: up / down through the 24 slots, left / right a page; A by the command
@@ -174,7 +174,7 @@ mgm_slots:
             cp 7
             jp z, mgm_sight
             call mgm_cast
-            call u_fadeout
+            call u_sout
             call mgm_scr
             call u_flush
             call u_fadein
@@ -289,7 +289,7 @@ mgm_sight:  ld a, CODE1
 
 ; ---- Use: the target window (the prompt, the party); left / right: all four; the window stays
 ; while the level's MP lasts
-mgm_cast:   call u_fadeout
+mgm_cast:   call u_sout
             call mgm_poff
             call oam_hide
             ld a, [it_prompt]
@@ -486,7 +486,7 @@ mgm_poff:   ld hl, oam_buf + 4 * 24         ; (the parked / extra hands off)
 
 ; ---- Swap: the party window under "Swap"; A on another living member: their spells traded.
 ; Carry: nothing done
-mgm_swap:   call u_fadeout
+mgm_swap:   call u_sout
             call oam_hide
             ld a, 1
             call mgm_tscr0
@@ -521,8 +521,7 @@ mgm_swap:   call u_fadeout
             jr .l
 .b:         ld a, $85
             ld [S49], a
-            call u_fadeout
-            call u_hoff
+            call u_sout
             call mgm_scr
             call u_flush
             call u_fadein

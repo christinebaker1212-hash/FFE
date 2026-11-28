@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-28: FF3's polish pass, menus and battle in the small font)
+# GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -181,6 +181,10 @@ and gradient, Extras with Bestiary and Sound Test, shops / inns / chocobo, name 
 battle as the owner's mock-up in the same small font (`tools/gb3n/src/btlvwf.s`: commands and party list side
 by side, target name and count, narrated actions, full-width messages, no victory flicker, item / magic lists
 with icons, gradient windows); VRAM checker 0. Details: `docs/ff3-native.md`.
+FF3, 2026-11-28 (owner's play, later): main menu frame, ally targeting, smooth steps, battle start / end
+garbage, B Dash label, fallen members (battle poses, field leader), world map garble / passability, BG
+priority; menus' simple actions as one-step cuts (no fades; `u_sout` / `u_cut`), Equip left / right cycles
+members; the world maps' moving water from FF1's logic (coasts, rivers: `tools/gb3n/water.py`).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
 ## Scope and plan

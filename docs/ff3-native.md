@@ -470,3 +470,31 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     (the defend animation showed noise); the field's metatile queue could write VRAM after the
     V-Blank ended (40 checker hits on the way to the first battle): it now stops at LY 152 and keeps
     the rest for the next V-Blank. VRAM checker 0 over field, menus and battles.
+- **2026-11-28, the owner's play (later):** fixed: main menu words past the command window's frame
+  (wider window, Gil window below it); targeting an ally no longer needs the opposite direction to come
+  back (left / right swap sides on a back attack); the members' steps forward / back smooth again (the
+  windows' drawing waits while they move); no garbage at the battle's start and end (the gradient's
+  window kept off until the windows are drawn); Config's Controls page reads "B Dash"; members at 0 HP
+  fall (battle: the kneeling / fallen poses from FF3's status; field: the next standing member walks);
+  world map tiles garbled after a transition (the metatile queue's H-Blank leftovers) and its
+  passability (a bank switched under banked code); the party behind walls, roofs and forests (FF3's
+  BG priority: `src/wipe.s pl_pri`).
+  - **Menus without fades for simple actions** (owner: Lot Check, "far too many fade ins and fade
+    outs"): Optimize, Remove Equipment, a slot's list and back, an item's use, the target window,
+    casting, Swap and the Status screen's next member are cuts. `u_sout` keeps the shown picture (the
+    pool's tiles, the canvas and its attributes in WRAM 6); the new view is drawn unseen (the canvas's
+    V-Blank copy held); `u_cut` then moves every shown tile the new view rewrites to a free pool slot
+    (one DMA per run of tiles, inside the V-Blank), shows the old picture through those slots, sends
+    the new tiles and then the new canvas: the view changes in one step, never blank. Equip: left /
+    right go to the member before / after (owner); the header picture is the member's again after an
+    action (`u_k` was the fades' counter). Extras / Bestiary moved to bank CODE13 (room for the cut).
+  - **The world maps' moving water** (owner: "use our animation logic from FF1, because that logic
+    animates coastlines properly too"): `water.py` (build time, from the user's ROM) and
+    `src/water.s` / `src/wsel.s`: FF1's method on FF3's common world tiles: the open sea (FF3's tiles
+    $22-$25) in four bands of 4 lines, a pixel sideways per 16 frames each, in turn; the rivers
+    (metatile 58, tiles $4C / $4D) and FF3's vertically animated tiles $26 / $27 downwards; every
+    coast / bank tile's water pixels move with them (30 tiles), the land and the shore's foam still.
+    Copy lists per step in banks 99-101 (a step's changes, and every slot at each step for after a
+    load: the water keeps its step through battles and menus), sent in the V-Blank from the main
+    loop's frame wait (bank 0's free space $3EC0 / $3F80, state in HRAM). Worlds 0-3; the undersea
+    world has no open water. VRAM checker 0.

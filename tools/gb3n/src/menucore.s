@@ -40,6 +40,9 @@ menu_vbl:   ld a, [bv_on]                   ; (battle: btlvwf.s's tiles and map)
             ld a, [m_dirty]                 ; (1: the map then the attributes, 2: the attributes;
             and a                           ;   each copy only while LY 144-150 leaves it time
             ret z                           ;   in this V-Blank, else the next one: Lot Check)
+            ld a, [u_cutp]                  ; (ui.s: a cut being drawn unseen: held)
+            and a
+            ret nz
             ldh a, [rSVBK]                  ; (the canvas is WRAM bank 2: the battle runs with 3)
             push af
             ld a, 2

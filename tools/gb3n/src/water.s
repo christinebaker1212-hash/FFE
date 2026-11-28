@@ -1,0 +1,81 @@
+; ---- water.s (bank 0's free space): the world maps' moving water (owner, 2026-11-28: FF1's logic,
+; coastlines too; tables: water.py, banks WATER_BANK-). wa_vbl is the main loop's frame wait: on a
+; world map (0-3) with the picture on, one water step a frame: a new sea step every 4 frames (lists
+; from the step before), the rivers' 2 frames later when theirs changes; a list goes to VRAM bank 0
+; inside the V-Blank (lines 144-151, a record at a time), the rest the next frame. A map's load
+; (wa_vcopy: its tiles back as drawn) asks for the full list of the current step: the water keeps
+; its step through battles, menus and loads.
+section bank 0, $3EC0
+wa_vbl:     call wait_vbl
+            ldh a, [is_world]
+            and a
+            ret z
+            ld a, [cur_world]
+            cp 4
+            ret nc
+            ldh a, [rLCDC]
+            add a, a
+            ret nc
+            ld a, [rom_bank]
+            push af
+            ldh a, [wa_hi]                  ; (a list under way: on with it; else the next)
+            and a
+            jr nz, .cp
+            ld a, CODE13                    ; (wsel.s)
+            ld hl, wa_sel
+            call far_call
+.cp:        call wa_cp
+            pop af
+            ld [MBC5_BANKL], a
+            ret
+wa_vcopy:   push af
+            xor a
+            ldh [wa_ok], a
+            ldh [wa_hi], a
+            pop af
+            jp vcopy
+
+section bank 0, $3F80
+; the list under way to VRAM bank 0, a record at a time while the V-Blank lasts (lines 144-151)
+wa_cp:      ldh a, [wa_hi]
+            and a
+            ret z
+            ld h, a
+            xor a
+            ldh [rVBK], a
+            ldh a, [wa_bk]
+            ld [MBC5_BANKL], a
+            ldh a, [wa_lo]
+            ld l, a
+.r:         ldh a, [rLY]
+            cp 144
+            jr c, .sv
+            cp 152
+            jr nc, .sv
+            di
+            ld a, [hl+]                     ; a record: the address (bit 0: 16 bytes, else 8)
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            or e
+            jr z, .dn
+            ld b, 8
+            bit 0, e
+            jr z, .c
+            dec e
+            ld b, 16
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ei
+            jr .r
+.dn:        ei
+            ldh [wa_hi], a
+            ret
+.sv:        ld a, l
+            ldh [wa_lo], a
+            ld a, h
+            ldh [wa_hi], a
+            ret

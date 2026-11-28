@@ -29,7 +29,8 @@ sts_open:   ld [sts_m], a
             ld [sts_m], a
             ld a, $98
             ld [S49], a
-            call u_fadeout
+            call u_sout                     ; (the next member: a cut, no fade)
+            call oam_hide
             jr .re
 .x:         ld a, $85
             ld [S49], a

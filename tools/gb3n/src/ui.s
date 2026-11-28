@@ -291,7 +291,10 @@ u_fadeout:  call u_sv2
             cp $FF
             jr nz, .o
             ret
-u_fadein:   ld hl, pal_sh                   ; (from black)
+u_fadein:   ld a, [u_cutp]                  ; (after u_sout: the cut, no fade)
+            and a
+            jp nz, u_cut
+         ld hl, pal_sh                   ; (from black)
             ld de, 128
             call memclr
 u_fadein0:  ld a, 1
@@ -1010,16 +1013,423 @@ u_flusht:   ld a, [u_dlo]
             ld [u_tonly], a
             ret
 
-; ---- the canvas and the pool to VRAM: the pool's dirty tiles, 24 a V-Blank (WRAM 7 -> VRAM bank
+; ---- a cut in place of a fade between views of one screen (owner, 2026-11-28: no fades for simple
+; things). u_sout hides the hand, keeps the picture as shown (the pool's tiles, the canvas and its
+; attributes into WRAM 6) and marks the next u_flush a cut: the new view is drawn unseen; u_fadein
+; (u_cut) then moves every shown tile the new view rewrites to a free pool slot (from the copy) and
+; shows the old picture through those slots, sends the new tiles, then the new canvas: the view
+; changes in one step, never blank. With too few free slots: the old way (the words blanked while
+; the tiles go). u_sin is the fade-in's place (nothing).
+U_FL       = $DC00              ; WRAM 7: per pool tile: 1 shown, 2 in the new view, 4 taken
+U_RM       = $DD00              ; WRAM 7: a shown tile's new slot ($FF: stays)
+U_SBUF     = $D000              ; WRAM 6: the shown pool tiles
+U_SNEW     = $D000              ;   (then: the new canvas, attributes at + $240, while the old shows)
+U_SMAP     = $DB80              ; WRAM 6: the shown canvas
+U_SATR     = $DDC0              ;   its attributes
+u_sout:     ld a, 1
+            ld [u_cutp], a
+            call u_hoff
+            ldh a, [rSVBK]
+            push af
+            ld a, $76
+            ld hl, U_BUF
+            ld de, U_SBUF
+            ld bc, 16 * U_NPOOL
+            call u_xcp
+            ld a, $26
+            ld hl, MC_MAP
+            ld de, U_SMAP
+            ld bc, 32 * 18
+            call u_xcp
+            ld a, $26
+            ld hl, MC_ATTR
+            ld de, U_SATR
+            ld bc, 32 * 18
+            call u_xcp
+            pop af
+            ldh [rSVBK], a
+            ld hl, oam_buf                  ; the sprites (the pictures) held as shown: the
+            ld de, qbuf                     ;   V-Blank's DMA from a copy (the field's queue page,
+            ld bc, 160                      ;   idle in the menus) until the new canvas goes
+            call memcpy
+            ld a, high(qbuf)
+            ldh [hram_dma + 1], a
+            ret
+u_sin:      ret
+; BC bytes (a multiple of 64) from WRAM bank A >> 4, HL to WRAM bank A & 15, DE (64 at a time
+; through the field queue's page's last quarter: idle in the menus; its start holds u_sout's sprites)
+U_XB       = qbuf + $C0
+u_xcp:      ld [u_xb], a
+.c:         push bc
+            ld a, [u_xb]
+            swap a
+            and 7
+            ldh [rSVBK], a
+            push de
+            ld de, U_XB
+            ld b, 16
+.a:         ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .a
+            pop de
+            ld a, [u_xb]
+            and 7
+            ldh [rSVBK], a
+            push hl
+            ld hl, U_XB
+            ld b, 16
+.b:         ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .b
+            pop hl
+            pop bc
+            ld a, c
+            sub 64
+            ld c, a
+            jr nc, .n
+            dec b
+.n:         or b
+            jr nz, .c
+            ret
+; Z: pool tile B is the same in the new view (WRAM 7) as shown (WRAM 6); BC, HL kept, WRAM 7 after
+u_csame:    push hl
+            push bc
+            ld a, b
+            swap a
+            ld l, a
+            and $0F
+            add a, high(U_BUF)
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            ld b, 16
+.l:         ld a, 7
+            ldh [rSVBK], a
+            ld c, [hl]
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [hl+]
+            cp c
+            jr nz, .x
+            dec b
+            jr nz, .l
+.x:         ld a, 7
+            ldh [rSVBK], a
+            pop bc
+            pop hl
+            ret
+; (flags: the cells' pool tiles of the canvas at HL in WRAM bank E, ORed with D into U_FL)
+u_cfl:      ld bc, 32 * 18
+.l:         ld a, e
+            ldh [rSVBK], a
+            ld a, [hl+]
+            sub U_T0
+            jr c, .n
+            push hl
+            ld l, a
+            ld h, high(U_FL)
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl]
+            or d
+            ld [hl], a
+            pop hl
+.n:         dec bc
+            ld a, b
+            or c
+            jr nz, .l
+            ret
+u_cut:      xor a
+            ld [m_dirty], a                 ; (a request made while drawing: the cut sends it)
+            ld [u_cutp], a
+            ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, U_FL
+            ld b, 0
+.z:         xor a
+            ld [hl+], a
+            dec b
+            jr nz, .z
+.z2:        ld a, $FF
+            ld [hl+], a
+            dec b
+            jr nz, .z2
+            ld hl, U_SMAP
+            ld de, $0106
+            call u_cfl
+            ld hl, MC_MAP
+            ld de, $0202
+            call u_cfl
+            ld a, 7                         ; each shown tile the new view rewrites: a free slot
+            ldh [rSVBK], a                  ;   (not shown, not in the new view, not rewritten)
+            ld c, 0
+            ld a, [u_dlo]
+            ld b, a
+            ld e, 0                         ; (moved)
+.cf:        ld a, [u_dhi]
+            cp b
+            jr z, .cd
+            ld l, b
+            ld h, high(U_FL)
+            bit 0, [hl]
+            jr z, .cn
+            call u_csame                    ; (drawn again as it was: no move)
+            jr z, .cn
+.fs:        ld a, c
+            cp U_NPOOL
+            jp nc, .old
+            ld l, c
+            ld a, [hl]
+            and a
+            jr nz, .fn
+            ld a, [u_dlo]
+            cp c                            ; (c < dlo: free)
+            jr z, .f2
+            jr nc, .fok
+.f2:            ld a, [u_dhi]
+            dec a
+            cp c                            ; (c >= dhi: free)
+            jr c, .fok
+.fn:        inc c
+            jr .fs
+.fok:       ld [hl], 4
+            ld l, b
+            ld h, high(U_RM)
+            ld [hl], c
+            inc c
+            inc e
+.cn:        inc b
+            jr .cf
+.cd:        ld a, e
+            and a
+            jr z, .go                       ; (nothing shown is rewritten)
+            ld b, 0                         ; the moved tiles: WRAM 6 copy -> their slots
+.up:        ld a, 2
+            ldh [rSVBK], a
+.wv:        call wait_vbl
+            ldh a, [rLY]
+            cp 144
+            jr c, .wv
+            cp 151
+            jr nc, .wv
+.ut:        ld a, b                         ; (runs: consecutive tiles to consecutive slots, one
+            cp U_NPOOL                      ;   DMA each, up to 16 tiles)
+            jr z, .ud
+            ldh a, [rLY]                    ; (each inside the V-Blank: lines 144-151)
+            cp 144
+            jr c, .up
+            cp 152
+            jr nc, .up
+            ld a, 7
+            ldh [rSVBK], a
+            ld l, b
+            ld h, high(U_RM)
+            ld a, [hl]
+            cp $FF
+            jr nz, .run
+            inc b
+            jr .ut
+.run:       ld d, a                         ; D = the first slot, C = the first tile, E = tiles
+            ld c, b
+            ld e, 0
+.rl:        inc e
+            inc l
+            ld a, l
+            cp U_NPOOL
+            jr z, .rd
+            ld a, e
+            cp 16
+            jr z, .rd
+            ld a, d
+            add a, e
+            cp [hl]
+            jr z, .rl
+.rd:        ld a, c
+            add a, e
+            ld b, a
+            ld a, d                         ; destination $8000 + 16 (U_T0 + slot), VRAM bank 1
+            add a, U_T0
+            swap a
+            ld h, a
+            and $0F
+            add a, $80
+            ldh [rHDMA3], a
+            ld a, h
+            and $F0
+            ldh [rHDMA4], a
+            ld a, c                         ; source U_SBUF + 16 tile (WRAM 6)
+            swap a
+            ld h, a
+            and $0F
+            add a, high(U_SBUF)
+            ldh [rHDMA1], a
+            ld a, h
+            and $F0
+            ldh [rHDMA2], a
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, 1
+            ldh [rVBK], a
+            ld a, e
+            dec a
+            ldh [rHDMA5], a
+            xor a
+            ldh [rVBK], a
+            jr .ut
+.ud:        ld hl, U_SMAP                   ; the shown canvas through the slots
+            ld bc, 32 * 18
+.rm:        ld a, 6
+            ldh [rSVBK], a
+            ld a, [hl]
+            sub U_T0
+            jr c, .rn
+            ld e, a
+            ld d, high(U_RM)
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [de]
+            cp $FF
+            jr z, .rn
+            add a, U_T0
+            ld e, a
+            ld a, 6
+            ldh [rSVBK], a
+            ld [hl], e
+.rn:        inc hl
+            dec bc
+            ld a, b
+            or c
+            jr nz, .rm
+            ld a, $26                       ; the new canvas aside, the old one shown
+            ld hl, MC_MAP
+            ld de, U_SNEW
+            ld bc, 32 * 18
+            call u_xcp
+            ld a, $26
+            ld hl, MC_ATTR
+            ld de, U_SNEW + $240
+            ld bc, 32 * 18
+            call u_xcp
+            ld a, $62
+            ld hl, U_SMAP
+            ld de, MC_MAP
+            ld bc, 32 * 18
+            call u_xcp
+            ld a, $62
+            ld hl, U_SATR
+            ld de, MC_ATTR
+            ld bc, 32 * 18
+            call u_xcp
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 1
+            ld [m_dirty], a
+.w2:        call wait_vbl
+            ld a, [m_dirty]
+            and a
+            jr nz, .w2
+            ld a, $62
+            ld hl, U_SNEW
+            ld de, MC_MAP
+            ld bc, 32 * 18
+            call u_xcp
+            ld a, $62
+            ld hl, U_SNEW + $240
+            ld de, MC_ATTR
+            ld bc, 32 * 18
+            call u_xcp
+.go:        pop af
+            ldh [rSVBK], a
+            jp u_flush0
+.old:       ld a, 2                         ; (too few free slots: the words blanked meanwhile)
+            ldh [rSVBK], a
+            ld hl, MC_MAP                   ; the map -> WRAM 7 $DB80, its pool tiles as the fill
+            ld de, $DB80
+            ld bc, 32 * 18
+.c:         ld a, 2
+            ldh [rSVBK], a
+            ld a, [hl]
+            push af
+            cp U_T0
+            jr c, .k
+            ld [hl], U_FILL
+.k:         inc hl
+            ld a, 7
+            ldh [rSVBK], a
+            pop af
+            ld [de], a
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, .c
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 1                         ; (shown: the map, then its attributes)
+            ld [m_dirty], a
+.w:         call wait_vbl
+            ld a, [m_dirty]
+            and a
+            jr nz, .w
+            call u_flusht                   ; the tiles
+            ld hl, $DB80                    ; the map back
+            ld de, MC_MAP
+            ld bc, 32 * 18
+.b:         ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl+]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            pop af
+            ld [de], a
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, .b
+            pop af
+            ldh [rSVBK], a
+            jp u_flush0
+
+; ---- the canvas and the pool to VRAM: the pool's dirty tiles, 40 a V-Blank (WRAM 7 -> VRAM bank
 ; 1 by DMA), then the canvas (menu_vbl, m_dirty)
-u_flush:    ld a, [u_dlo]
+u_flush:    ld a, [u_cutp]                  ; (a cut pending: u_sout; everything waits for the
+            and a                           ;   view to be whole: u_fadein sends it)
+            ret nz
+u_flush0:   ld a, [u_dlo]
             ld b, a
             ld a, [u_dhi]
             sub b
             jr z, .map
-            cp 24
+            cp 40
             jr c, .n
-            ld a, 24
+            ld a, 40
 .n:         ld [u_t], a
 .wv:        call wait_vbl                   ; (and the V-Blank's start still: its handler can be
             ldh a, [rLY]                    ;   long, the canvas's copy, the gradient; a copy
@@ -1066,11 +1476,13 @@ u_flush:    ld a, [u_dlo]
             ld a, [u_dlo]
             add a, b
             ld [u_dlo], a
-            jr u_flush
+            jr u_flush0
 .map:       ld a, [u_tonly]
             and a
             ret nz
             call u_grbuild                  ; (the gradient for these windows)
+            ld a, high(oam_buf)             ; (the sprites with it: after a cut, u_sout)
+            ldh [hram_dma + 1], a
             ld a, 1
             ld [m_dirty], a
             call wait_vbl
@@ -1523,6 +1935,8 @@ u_nic:      ds 1
 u_ics:      ds 8
 u_num:      ds 6
 u_svb:      ds 1
+u_cutp:     ds 1
+u_xb:       ds 1                            ; (u_xcp: source bank << 4 | destination bank)
 u_tonly:    ds 1
 u_eatk:     ds 2                            ; (the Equip screen: equip.s eqx_*)
 u_edef:     ds 2

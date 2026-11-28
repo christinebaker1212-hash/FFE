@@ -1,4 +1,4 @@
-; ---- bst.s (bank CODE11): Extras (owner, 2026-11-28: FF1's Sound Test and Bestiary in FF3) in the
+; ---- bst.s (bank CODE13, on the UI copy): Extras (owner, 2026-11-28: FF1's Sound Test and Bestiary in FF3) in the
 ; menus' UI. Extras: Sound Test, Bestiary. Sound Test: every one of FF3's 63 songs through the game's
 ; own driver (names: soundtest.py), left / right a song, A plays it, B back (the map's song again).
 ; Bestiary (FF1's): every monster a battle has shown (bs_mark, from the battle's monster set: cart
@@ -13,7 +13,7 @@ BS_ST      = $D9F0              ; WRAM 2: its BS_STAT record (8)
 BS_ROWS    = 13
 
 ; ---- the battle (btl.s mon_set): the set's monsters marked as met
-bs_mark:    call cf_on
+bs_mark:    call bx_on
             ld a, [BS_AT]
             cp $42
             jr nz, .new
@@ -54,7 +54,7 @@ bs_mark:    call cf_on
             jr nz, .s
             cpl
             ld [hl], a
-            jp cf_off
+            jp bx_off
 ; A = monster -> HL = its byte (cart RAM), B = its bit
 bs_bit:     ld b, a
             srl a
@@ -78,7 +78,7 @@ bs_load:    ld hl, BS_SEEN
 .c:         ld [hl+], a
             dec b
             jr nz, .c
-            call cf_on
+            call bx_on
             ld a, [BS_AT]
             cp $42
             jr nz, .x
@@ -99,7 +99,7 @@ bs_load:    ld hl, BS_SEEN
             ld de, BS_SEEN
             ld bc, 32
             call memcpy
-.x:         call cf_off
+.x:         call bx_off
             xor a
             ld [bs_cnt], a
             ld c, 0
@@ -308,7 +308,7 @@ st_open:    call oam_hide
             ld d, 0
             call u_ntoa
             ld de, mn_buf
-            call sts_cp
+            call bx_cp
             ld a, $FF
             ld [de], a
             inc de
@@ -440,7 +440,7 @@ bs_scr:     call oam_hide
             ld d, 0
             call u_ntoa
             ld de, mn_buf
-            call sts_cp
+            call bx_cp
             ld a, $C7
             ld [de], a
             inc de
@@ -448,7 +448,7 @@ bs_scr:     call oam_hide
             ld de, BS_N
             call u_ntoa
             pop de
-            call sts_cp
+            call bx_cp
             xor a
             ld [de], a
             ld bc, $1301
@@ -885,6 +885,22 @@ bs_mul:     ld hl, 0
             dec a
             jr nz, .l
             ret
+
+; (cart RAM on / off, a string copy: this bank's own, as cfg.s's / sts.s's)
+bx_on:      xor a
+            ld [$4000], a
+            ld a, $0A
+            ld [$0000], a
+            ret
+bx_off:     xor a
+            ld [$0000], a
+            ret
+bx_cp:      ld a, [hl+]
+            and a
+            ret z
+            ld [de], a
+            inc de
+            jr bx_cp
 
 section wram, $DFB0                         ; (WRAM 2: SVB's bytes; the file screen not open)
 xm_cur:     ds 1

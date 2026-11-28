@@ -108,7 +108,9 @@ svm_load:   call u_open
 .ext:       ld a, $85                       ; Extras (FF1's: on the title)
             ld [S49], a
             call u_fadeout
-            call xm_run
+            ld a, CODE13                    ; (bst.s)
+            ld hl, xm_run
+            call far_call
             ld a, 1
             ld [svm_mode], a
             call svm_scr

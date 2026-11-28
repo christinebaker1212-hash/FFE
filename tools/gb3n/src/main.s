@@ -230,7 +230,7 @@ start:      di
             call load_map
 
 ; ---- main loop: one engine frame per GB frame
-main:       call wait_vbl
+main:       call wa_vbl                     ; (the frame wait, the world maps' water: water.s)
             call read_pad
             ldh a, [pad]                    ; newly pressed buttons
             ld b, a
@@ -629,7 +629,7 @@ load_map:   ld a, [lcd_is]
             ld de, $8000
             ld b, 0                         ; (256 blocks)
             xor a
-            call vcopy
+            call wa_vcopy                   ; (the water's full step next: water.s)
             ld a, CODE6                     ; (3E/DD2D: the one shown fallen: the next standing)
             ld hl, ch_live
             call far_call
@@ -1873,4 +1873,9 @@ s16_lo:     ds 1
 s16_hi:     ds 1
 s16_n:      ds 1
 s16_front:  ds 1
-hrx:        ds 1                            ; (the encounter transition: the line tables' page)
+hrx:        ds 1
+wa_t:       ds 1                            ; (water.s: the frame count, the list under way,
+wa_lo:      ds 1                            ;   its bank, the full step drawn)
+wa_hi:      ds 1
+wa_bk:      ds 1
+wa_ok:      ds 1                            ; (the encounter transition: the line tables' page)

@@ -357,7 +357,7 @@ mon_set:    ld a, [W7 + $7CED]
             inc a
             cp 4
             jr nz, .cn
-            ld a, CODE11                    ; (the Bestiary: these monsters met, bst.s)
+            ld a, CODE13                    ; (the Bestiary: these monsters met, bst.s)
             ld hl, bs_mark
             jp far_call
 

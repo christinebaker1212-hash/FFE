@@ -320,6 +320,8 @@ sc_msg:     ld a, [W7 + $78EE]
             ld a, [hl]
             cp $FF
             ret z
+            cp $1B                          ; ("Defeated the enemy!": not shown, owner 2026-11-28:
+            jr z, .skip                     ;   the enemy's death says it)
             ld [btl_tmp2], a
             srl a                           ; the type: 34/9575 + id / 2, high nibble if even
             ld e, a
@@ -391,7 +393,7 @@ sc_msg:     ld a, [W7 + $78EE]
             ld a, [btl_tmp2 + 1]
             and a
             call nz, b_waitA
-            ld hl, W7 + $78EE
+.skip:      ld hl, W7 + $78EE
             inc [hl]
             ret
 ; DE = the end (0) of btl_str
