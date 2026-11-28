@@ -1,7 +1,7 @@
 ; ---- mm.s (bank CODE11): the main menu (FF3 3D/A52F; owner, 2026-11-28: spaced out, one small
 ; font, every member's picture as FF1's main menu; the cursor reaches every command). Layout:
-; party (0,0,12,18): a member every 4 rows from row 1, the battle picture at x 8 in the front row,
-; x 16 in the back row (as FF3 shifts the back row); name + LV, job, HP from cell 4; commands
+; party (0,0,12,18): a member every 4 rows from row 1, the battle picture at x 6 in the front row,
+; x 14 in the back row (as FF3 shifts the back row); name + LV, job, HP from cell 4; commands
 ; (11,0,9,11, on the party window's border) from cell 14, the hand at cells 12-13; Gil / Capacity
 ; and the place (11,11,9,7). Commands FF3's (t8200 $31) and Config, Suspend, in the order MM_ORD;
 ; Save only on a world map (3D/A59F: greyed elsewhere, the error sound).
@@ -185,10 +185,10 @@ mn_px:      rrca
             add a, $0F
             ld l, a
             ld h, high(GS + $200)
-            ld b, 8
-            bit 0, [hl]
+            ld b, 6                         ; (x 6 front / 14 back: a pixel's gap from the frame
+            bit 0, [hl]                     ;   and from the name at x 32 for the outline)
             ret z
-            ld b, 16
+            ld b, 14
             ret
 
 ; a member chosen on the party window (the hand at the picture) -> A = member, C if cancelled;
@@ -516,7 +516,7 @@ mn_member:  ld a, [u_k]
             add a, a
             inc a
             ld [mn_row], a
-            add a, a                        ; the picture: x 8 (front row) / 16 (back row: FF3
+            add a, a                        ; the picture: x 6 (front row) / 14 (back row: FF3
             add a, a                        ;   shows the back row further right), y 8 row
             add a, a
             ld c, a
