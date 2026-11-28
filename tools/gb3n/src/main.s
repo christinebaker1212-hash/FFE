@@ -630,6 +630,9 @@ load_map:   ld a, [lcd_is]
             ld b, 0                         ; (256 blocks)
             xor a
             call vcopy
+            ld a, CODE6                     ; (3E/DD2D: the one shown fallen: the next standing)
+            ld hl, ch_live
+            call far_call
             call char_gfx                   ; the walking character -> VRAM bank 1 $8000
             call veh_gfx                    ; (world maps: the vehicles' tiles)
             ld a, SPR_BANK                  ;   its frames -> M_FACE / M_FRAME
@@ -1519,7 +1522,11 @@ make_oam:   ld a, [pl_hide]                 ; (C9: the party hidden)
             ld a, c
             add a, 8
             ld c, a
-.spr:       ld a, c                         ; BR (falls through)
+            call .spr                       ; BR
+            ld a, CODE6                     ; (3E/D9A7: halves behind the BG: wipe.s pl_pri)
+            ld hl, pl_pri
+            jp far_call
+.spr:       ld a, c
             ld [hl+], a
             ld a, b
             ld [hl+], a
@@ -1648,12 +1655,19 @@ q_flush:    ld a, [q_n]
             ret z
             ld c, a
             ld hl, qbuf
-.e:         ldh a, [rLY]                    ; (Lot Check: only while the V-Blank lasts; the rest
-            cp 152                          ;   in the next one)
-            jr nc, .late
+.e:         ldh a, [rLCDC]                  ; (Lot Check: past the V-Blank, each entry at an
+            add a, a                        ;   H-Blank's start: VRAM never written while drawing;
+            jr nc, .v                       ;   none left over, the queue never full; LCD off: at
+            ldh a, [rLY]                    ;   once)
             cp 144
-            jr c, .late
-            ld a, [hl+]
+            jr nc, .v
+.h0:        ldh a, [rSTAT]
+            and 3
+            jr z, .h0
+.h1:        ldh a, [rSTAT]
+            and 3
+            jr nz, .h1
+.v:         ld a, [hl+]
             ld e, a
             ld a, [hl+]
             ld d, a
@@ -1696,19 +1710,6 @@ q_flush:    ld a, [q_n]
             jr nz, .e
             xor a
             ld [q_n], a
-            ret
-.late:      ld a, c
-            ld [q_n], a
-            add a, a
-            add a, a
-            add a, a
-            ld b, a
-            ld de, qbuf
-.m:         ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .m
             ret
 
 ; the screen wipes (wipe.s, CODE6): out before a map change, in when the new map is drawn

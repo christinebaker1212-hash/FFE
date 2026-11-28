@@ -366,7 +366,7 @@ cf_row:     ld [cf_t], a
             ld h, [hl]
             ld l, a
             ret
-CF_NAME:    dw U_SPD, U_TSPD, U_VOL, U_CTRL, U_WIN, U_DEF0, U_DASH, U_CURS, U_RED, U_GRN, U_BLU, U_GRAD
+CF_NAME:    dw U_SPD, U_TSPD, U_VOL, U_CTRL, U_WIN, U_DEF0, U_BDASH, U_CURS, U_RED, U_GRN, U_BLU, U_GRAD
 
 ; ---- cart RAM (bank 0 $AD00): the settings, checked
 cfg_save:   call cf_on

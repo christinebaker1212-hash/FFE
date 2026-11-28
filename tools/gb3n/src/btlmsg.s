@@ -1212,10 +1212,43 @@ msg_full_on: ld a, [msg_full]
 .f:         ld bc, $0000
             ld de, $1406
             call w_box
+            ld hl, btl_str                  ; (a message that goes on from a name, "has died!",
+            ld a, [hl]                      ;   lower case: FF3 shows it beside the target's
+            cp $A4                          ;   window, which this one covers: the target's name
+            jr c, msg_wput                  ;   and a blank before it)
+            cp $BE
+            jr nc, msg_wput
+            ld a, [msg_op + 2]
+            and a
+            jr z, msg_wput
+            ld a, 2
+            ld de, win_buf + 128
+            call bv_nget                    ; -> DE after the name ("> " + name)
+            ld h, d
+            ld l, e
+.tr:        dec hl                          ; (the name's blanks after it off)
+            ld a, [hl]
+            cp $FF
+            jr z, .tr
+            inc hl
+            ld [hl], $FF
+            inc hl
+            ld de, btl_str
+.cp:        ld a, [de]
+            ld [hl+], a
+            inc de
+            and a
+            jr z, .cpd
+            ld a, l
+            cp low(win_buf + 191)
+            jr c, .cp
+            ld [hl], 0
+.cpd:       ld hl, win_buf + 130
+            jr msg_wput0
 ; btl_str in lines of 144 pixels at rows 1-4 (at spaces; a word longer than a line cut)
-msg_wput:   ld a, 1
+msg_wput:   ld hl, btl_str
+msg_wput0:  ld a, 1
             ld [msg_row], a
-            ld hl, btl_str
 .line:      ld a, [hl]                      ; (blanks at a line's start skipped)
             cp $FF
             jr nz, .l0
@@ -1338,7 +1371,8 @@ msg_back:   call hp_win
             ret
 
 ; the end of the script: the lines gone, the windows back (a kept message stays)
-msg_done:   call msg_reset
+msg_done:   call chr_update                 ; (2F/B0CE: the members' sprites by their status)
+            call msg_reset
             ld a, [msg_keep]
             and a
             ret nz

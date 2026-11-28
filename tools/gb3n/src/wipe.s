@@ -841,6 +841,83 @@ gr_vbl:     ldh a, [rSVBK]
             ld a, [gr_svb]
             ldh [rSVBK], a
             ret
+; ---- 3E/DD2D: the member shown on the map ($600E) fallen or stone: the next one standing
+ch_live:    ld a, [GS + $0E]
+            ld c, a
+.d:         ld b, a
+            add a, 2
+            ld l, a
+            ld h, high(GS + $100)
+            ld a, [hl]
+            and $C0
+            ld a, b
+            jr z, .ok
+            add a, $40
+            cp c
+            jr nz, .d
+.ok:        ld [GS + $0E], a
+            ret
+
+; ---- the party sprite's halves behind the BG (main.s make_oam; FF3 3E/D9A7 by the tile's
+; properties at the party)
+pl_pri:     ld a, [px]                      ; (3E/D9A7: halves behind the BG by the tile's
+            ld e, a                         ;   properties $14 top / $24 bottom; a bridge on
+            ld a, [py]                      ;   the upper z-level: none, as the people)
+            ld d, a
+            ldh a, [is_world]               ; (a world map's tile read through rd_byte: map_at
+            and a                           ;   maps its ROM bank, this one's code would go)
+            jr nz, .w
+            call map_at
+            jr .l
+.w:         ld a, d
+            rlca
+            rlca
+            and 3
+            ld hl, M_ENT
+            add a, [hl]
+            ld b, a
+            ld a, d
+            and $3F
+            add a, $40
+            ld h, a
+            ld l, e
+            ld a, b
+            call rd_byte
+            ld l, a                         ; (3E/C10B: on a world map only $20, the lower half
+            ld h, high(M_P1)                ;   behind the BG: forests)
+            ld a, [hl]
+            and $20
+            ld b, a
+            jr .pr
+.l:         ld l, a
+            ld h, high(M_P1)
+            ld a, [hl]
+            and $37
+            ld b, a
+            bit 2, a
+            jr z, .pr
+            ld a, [zlev]
+            rrca
+            jr nc, .pr
+            ld b, 0
+.pr:        ld a, b
+            and $14
+            jr z, .pb
+            ld hl, oam_buf + 3
+            call .t
+            ld l, low(oam_buf + 11)
+            call .t
+.pb:        ld a, b
+            and $24
+            ret z
+            ld hl, oam_buf + 7
+            call .t
+            ld l, low(oam_buf + 15)
+.t:         ld a, [hl]
+            xor $80
+            ld [hl], a
+            ret
+
 ; colour B (low), D (high) -> colour 2 of BG palettes 1-6
 gr_put:     ld c, low(rBCPS)
             ld a, $8C

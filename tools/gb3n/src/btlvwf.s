@@ -38,6 +38,7 @@ bv_fe      = $DE9D
 bv_gw      = $DE9E
 bv_t       = $DE9F
 bv_y       = $DEA0
+BV_NEW     = $DEA4              ;   a changed row's hash, set once drawn (10 x 2)
 bv_str     = $DEC0              ;   a field's codes (24)
 BV_SHN     = $DEE0              ;   tiles on screen (128 bits), in the map being made, in the last
 BV_USD     = $DEF0              ;     one made
@@ -231,13 +232,7 @@ bv_clrall:  ldh a, [rSVBK]
 .l:         ld a, [hl]
             and a
             jr z, .n
-            push hl
             ld [hl], 0
-            add a, low(BV_FRC)
-            ld l, a
-            ld h, high(BV_FRC)
-            ld [hl], 1
-            pop hl
 .n:         add hl, de
             dec b
             jr nz, .l
@@ -245,11 +240,6 @@ bv_clrall:  ldh a, [rSVBK]
 ; the strings on row C overlapping cells B to D - 1: gone, the row drawn again (WRAM 4)
 bv_del:     push bc
             push de
-            ld a, c
-            add a, low(BV_FRC)
-            ld l, a
-            ld h, high(BV_FRC)
-            ld [hl], 1
             ld hl, BV_ITM
             ld e, BV_NI
 .l:         ld a, [hl]
@@ -312,6 +302,25 @@ bv_nsav:    ld b, a
             ld a, [bv_svk]
             ldh [rSVBK], a
             ret
+; the kept line A -> DE (WRAM 0, 0-ended), DE = its end (the 0)
+bv_nget:    swap a
+            add a, a
+            ld l, a
+            ld h, high(BV_NAR)
+            ldh a, [rSVBK]
+            ld [bv_svk], a
+.c:         ld a, 4
+            ldh [rSVBK], a
+            ld a, [hl+]
+            ld b, a
+            ld a, [bv_svk]
+            ldh [rSVBK], a
+            ld a, b
+            ld [de], a
+            and a
+            ret z
+            inc de
+            jr .c
 ; the kept line A as a string at B, C, D, E (bv_put)
 bv_nput:    swap a
             add a, a
@@ -344,22 +353,14 @@ bv_conv:    ldh a, [rSVBK]
             push af
             ld a, 1
             ld [bv_busy], a
-            xor a
-            ld [m_dirty], a
             ld a, 4
             ldh [rSVBK], a
-            ld a, [bv_map]                  ; (the last map shown: its tiles are the screen's)
-            and a
-            jr nz, .s0
-            ld hl, BV_ULS
-            ld de, BV_SHN
-            ld b, 16
-.s1:        ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .s1
-.s0:        ldh a, [rWY]                    ; the tall window (WY 64): text rows 1-8, else 1-4
+            ld a, [m_dirty]                 ; ($80: a pass under way, no new change)
+            cp $80
+            jp z, .cont
+            xor a                           ; a new pass: a map made before not shown now
+            ld [bv_map], a
+            ldh a, [rWY]                    ; the tall window (WY 64): text rows 1-8, else 1-4
             cp 64
             ld a, 9
             jr z, .t
@@ -370,7 +371,7 @@ bv_conv:    ldh a, [rSVBK]
             jr z, .m
             ld [hl], a
             call bv_frc
-.m:         xor a                           ; pass 1: which rows change (others as they are)
+.m:         xor a                           ; which rows change (frame rows copied at once)
 .r:         ld [bv_r], a
             call bv_lrow                    ; -> DE = the hash
             ld a, [bv_r]
@@ -398,26 +399,41 @@ bv_conv:    ldh a, [rSVBK]
             ld a, [bc]
             and a
             jr z, .nx
-.ch:        ld [hl], e
-            inc hl
-            ld [hl], d
-            ld a, [bv_r]
+.ch:        ld a, [bv_r]
             add a, low(BV_FRC)
-            ld l, a
-            ld h, high(BV_FRC)
-            ld [hl], 0
-            ld a, [bv_r]                    ; text rows 1 to last - 1: later; else as they are
+            ld c, a
+            ld b, high(BV_FRC)
+            xor a
+            ld [bc], a
+            ld a, [bv_r]                    ; text rows 1 to last - 1: drawn below; else as they are
             and a
             jr z, .dir
+            ld a, [bv_r]
+            push hl
             ld hl, bv_last
             cp [hl]
+            pop hl
             jr nc, .dir
             add a, low(BV_CHG)
+            ld c, a
+            ld b, high(BV_CHG)
+            ld a, 1
+            ld [bc], a
+            ld a, [bv_r]                    ; (its hash kept until it is drawn)
+            add a, a
+            add a, low(BV_NEW)
             ld l, a
-            ld h, high(BV_CHG)
-            ld [hl], 1
+            ld h, high(BV_NEW)
+.dir0:      ld [hl], e
+            inc hl
+            ld [hl], d
             jr .nx
-.dir:       call bv_copy
+.dir:       push hl
+            push de
+            call bv_copy
+            pop de
+            pop hl
+            jr .dir0
 .nx:        ld a, [bv_r]
             inc a
             cp 10
@@ -447,22 +463,48 @@ bv_conv:    ldh a, [rSVBK]
             ld hl, bv_last
             cp [hl]
             jr c, .u
-            ld a, 1                         ; pass 2: the changed text rows
-.p:         ld [bv_r], a
-            add a, low(BV_CHG)
+.cont:      ld a, 1                         ; the changed rows, one at a time while the frame has
+.p:         ld [bv_r], a                    ;   room (from LY 100 on: the next wait; the game's
+            add a, low(BV_CHG)              ;   animations keep their frames)
             ld l, a
             ld h, high(BV_CHG)
             ld a, [hl]
             and a
             jr z, .pn
-            call bv_lrow
+            ldh a, [rLY]
+            cp 100
+            jr c, .go
+            cp 144
+            jr c, .later
+.go:        call bv_lrow
             call bv_row
+            ld a, [bv_r]
+            add a, low(BV_CHG)
+            ld l, a
+            ld h, high(BV_CHG)
+            ld [hl], 0
+            ld a, [bv_r]
+            add a, a
+            add a, low(BV_NEW)
+            ld l, a
+            ld h, high(BV_NEW)
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a
+            ld a, [bv_r]
+            add a, a
+            add a, low(BV_HASH)
+            ld l, a
+            ld h, high(BV_HASH)
+            ld [hl], e
+            inc hl
+            ld [hl], d
 .pn:        ld a, [bv_r]
             inc a
             ld hl, bv_last
             cp [hl]
             jr c, .p
-            ld hl, BV_USD
+            ld hl, BV_USD                   ; all drawn: the map to the V-Blank
             ld de, BV_ULS
             ld b, 16
 .l1:        ld a, [hl+]
@@ -472,6 +514,10 @@ bv_conv:    ldh a, [rSVBK]
             jr nz, .l1
             ld a, 1
             ld [bv_map], a
+            xor a
+            jr .x
+.later:     ld a, $80
+.x:         ld [m_dirty], a
             xor a
             ld [bv_busy], a
             pop af
@@ -536,6 +582,38 @@ bv_lrow:    ld a, [bv_r]
             call .hs
             ld l, low(BV_LR + $20)
             ld b, 20
+            call .hs
+            ld a, [bv_r]                    ; (and the row's strings: from, to, flags, text)
+            and a
+            ret z
+            ld hl, BV_ITM
+            ld c, BV_NI
+.it:        ld a, [bv_r]
+            cp [hl]
+            jr nz, .in
+            push hl
+            inc hl
+            ld b, 3
+            call .hs
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+.tx:        ld a, [hl]
+            and a
+            jr z, .te
+            ld b, 1
+            call .hs
+            jr .tx
+.te:        pop hl
+.in:        ld a, l
+            add a, 40
+            ld l, a
+            jr nc, .i1
+            inc h
+.i1:        dec c
+            jr nz, .it
+            ret
 .hs:        sla e
             rl d
             jr nc, .h1
@@ -1302,6 +1380,14 @@ bv_vbl9:    ld a, [bv_busy]
             xor a
             ldh [rVBK], a
             ld [bv_map], a
+            ld hl, BV_ULS                   ; (the tiles of the map now shown)
+            ld de, BV_SHN
+            ld b, 16
+.sh:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .sh
 .x:         pop af
             ldh [rSVBK], a
             ret

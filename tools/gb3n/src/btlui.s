@@ -36,7 +36,8 @@ ui_init:    ld a, 1                         ; font -> VRAM bank 1 $70-
             ldh [rWX], a
             ld a, 1
             ld [menu_on], a
-            ret
+            jp chr_update                   ; (the members' sprites by their status: the fallen
+                                            ;   lying, the weak kneeling)
 
 ; the canvas: WRAM bank 2 while drawing, back to FF3's (3) after
 cv2:        ld a, 2
@@ -1120,14 +1121,28 @@ ts_key:     ld a, [btl_new]
             ld [BZ + $AD], a
             ld [BZ + $AE], a
             ret
-.right:     ld a, [W7 + $78C3]              ; (a back attack: the other way)
-            cp $88
-            jr nz, ts_right
+.right:     call ts_flip                    ; (a back attack, or the hand on the party: the other
+            jr z, ts_right                  ;   way, so the direction of the enemies leads to them)
             jr ts_left
-.left:      ld a, [W7 + $78C3]
+.left:      call ts_flip
+            jr z, ts_left
+            jr ts_right
+; Z: FF3's sense of left / right; NZ: swapped (a back attack, or a member / all members chosen,
+; the party's side: FF3's "right" there leads back to the monsters)
+ts_flip:    ld b, 0
+            ld a, [W7 + $78C3]
             cp $88
-            jr nz, ts_left
-            ; (fall through)
+            jr nz, .a
+            inc b
+.a:         ld a, [BZ + $B1]
+            cp 4
+            jr c, .b
+            cp 6
+            jr nc, .b
+            inc b
+.b:         ld a, b
+            and 1
+            ret
 ; 32/9C80
 ts_right:   ld a, [BZ + $B1]
             cp 5

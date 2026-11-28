@@ -920,29 +920,57 @@ chr_gfx:    xor a
             ld a, [hl]
             cp $FF
             jr z, .n
-            ld c, a                         ; job (toad $18 / mini $19 from the status)
+            call chr_type                   ; (2F/AA51: dead, toad, mini from the status)
+            call chr_ld
+.n:         ld a, [btl_k]
+            inc a
+            cp 4
+            jr nz, .m
+            ret
+
+; member btl_k's graphics type from its status (2F/B651): 0 normal, 1 dead, 2 toad, 3 mini -> A
+chr_type:   ld a, [btl_k]
+            add a, a
+            ld e, a
+            ld d, 0
             ld hl, W7 + $7D9B
             add hl, de
-            add hl, de
             ld a, [hl]
+            ld b, a
             and 5
-            jr z, .j
-            ld b, 2
-            ld c, $18
+            jr z, .d
             and 4
-            jr nz, .t
-            ld b, 3
-            ld c, $19
-.t:         ld hl, W7 + $7DA3
+            ld a, 2
+            ret nz
+            inc a
+            ret
+.d:         ld a, b
+            and $80
+            ret z
+            ld a, 1
+            ret
+
+; 2F/AAC1 / AAD6 / AAAB / AA95: member btl_k's graphics of type A ($7DA3) -> VRAM bank 1 tile
+; 1 + 14 member: normal the job's 14 tiles (28/8000 + $2A0 job), dead its 6 from + $240, toad /
+; mini 8 (29/BF80 / BF00)
+chr_ld:     ld [btl_tmp2], a
+            ld a, [btl_k]
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $7DA3
             add hl, de
-            ld [hl], b
-.j:         ld a, c                         ; 2F/AB3D: job * $2A0, toad / mini $3F80 / $3F00
+            ld a, [btl_tmp2]
+            ld [hl], a
             ld hl, $7F80
-            cp $18
+            ld b, 8
+            cp 2
             jr z, .p
             ld hl, $7F00
-            cp $19
+            cp 3
             jr z, .p
+            ld hl, W7 + $7D8B               ; the job
+            add hl, de
+            ld a, [hl]
             ld l, a
             ld h, 0
             add hl, hl                      ; x $2A0 = x 32 x 21
@@ -958,7 +986,15 @@ chr_gfx:    xor a
             jr nz, .x
             ld de, $4000
             add hl, de
-.p:         ld a, [btl_k]                   ; -> VRAM bank 1 tile 1 + 14 member
+            ld b, 14
+            ld a, [btl_tmp2]
+            and a
+            jr z, .p
+            ld de, $240                     ; (dead: lying, 6 tiles)
+            add hl, de
+            ld b, 6
+.p:         push bc
+            ld a, [btl_k]                   ; -> VRAM bank 1 tile 1 + 14 member
             ld e, a
             add a, a
             add a, a
@@ -975,16 +1011,82 @@ chr_gfx:    xor a
             add a, $80
             ld d, a
             ld e, c
+            pop bc
             ld a, CHGFX_BANK
             ld [vc_src], a
-            ld b, 14
             ld a, 1
-            call vcopyx
+            jp vcopyx
+
+; 2F/B5B8 update character sprites: each member's graphics as its status wants them, its frame
+; (2F/B607: dead 9 (toad / mini $10), stone 0, paralysed / asleep / confused / blind / poisoned /
+; near fatal 3 kneeling ($0C), else 2 ($0B)); then drawn
+chr_update: ld hl, W7 + $78BB               ; (2E/9E80: the status buffer from the battle's)
+            ld de, W7 + $7D9B
+            ld bc, 8
+            call memcpy
+            xor a
+.m:         ld [btl_k], a
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $7D8B
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jp z, .n
+            call chr_type
+            ld b, a
+            ld a, [btl_k]
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $7DA3
+            add hl, de
+            ld a, [hl]
+            cp b
+            ld a, b
+            call nz, chr_ld
+            ld a, [btl_k]                   ; the frame
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $7D9B
+            add hl, de
+            ld a, [hl+]
+            ld b, a                         ; $99
+            ld c, [hl]                      ; $9A
+            ld d, $10
+            ld e, 9
+            bit 7, b
+            jr nz, .tm
+            ld d, 0
+            bit 6, b
+            jr nz, .f0
+            ld a, b
+            and $32
+            or c
+            ld d, $0C
+            ld e, 3
+            jr nz, .tm
+            ld d, $0B
+            ld e, 2
+.tm:        ld a, b
+            and 5
+            ld a, e
+            jr z, .f
+            ld a, d
+            jr .f
+.f0:        xor a
+.f:         ld b, a
+            ld a, [btl_k]
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $7D83
+            add hl, de
+            ld [hl], b
 .n:         ld a, [btl_k]
             inc a
             cp 4
-            jr nz, .m
-            ret
+            jp nz, .m
+            jp chr_draw
 
 ; 2F/B4AC + B48D: start positions and frames (the walk-in: later; members at their row now)
 chr_pos:    ld hl, BD_START                 ; (2F/B51A: x 4, y 4; a back attack's 8 on)
