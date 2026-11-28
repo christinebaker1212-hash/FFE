@@ -72,7 +72,7 @@ bstr:       ld l, a
             ld h, a
             ld a, [btl_str]
             ld de, btl_str
-            ld bc, 32
+            ld bc, 64                       ; (FF3's longest battle message: 51 letters)
             jp rd_copy
 
 ; ---- the windows as the mock-up (owner's polish pass, 2026-11-28; small font: btlvwf.s): the left
@@ -1757,7 +1757,6 @@ btl_new:    ds 1
 btl_tgt:    ds 1
 btl_px:     ds 1
 btl_py:     ds 1
-btl_str:    ds 32
 section wram, $DF55                         ; (WRAM 3: after btlmsg.s's)
 btl_tw:     ds 1                            ; the target's window on, the target it shows
 btl_tws:    ds 1

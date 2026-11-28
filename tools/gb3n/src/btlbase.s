@@ -2,6 +2,7 @@
 ; numbers, multiply / divide, the battle data reads. Constants of the battle modules first.
 BZ         = $D000              ; FF3 zero page in battle
 W7         = $6000              ; FF3 $7200-$7EFF + W7
+btl_str    = $D180              ; (WRAM 3, FF3's unused $7100 page: a battle string, 96 bytes)
 BD_BATTLE  = $5000              ; BDATA_BANK: 2E/8000 battles (monster set, count id)
 BD_SET     = $5400              ;   2E/8400 monster sets (palettes 2, monster ids 4)
 BD_COUNT   = $5A00              ;   2E/8A00 counts (min / max nibbles, 4 types)

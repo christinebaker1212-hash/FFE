@@ -1873,9 +1873,10 @@ s16_lo:     ds 1
 s16_hi:     ds 1
 s16_n:      ds 1
 s16_front:  ds 1
-hrx:        ds 1
+hrx:        ds 1                            ; (the encounter transition: the line tables' page)
 wa_t:       ds 1                            ; (water.s: the frame count, the list under way,
 wa_lo:      ds 1                            ;   its bank, the full step drawn)
 wa_hi:      ds 1
 wa_bk:      ds 1
-wa_ok:      ds 1                            ; (the encounter transition: the line tables' page)
+wa_ok:      ds 1
+msg_skp:    ds 1                            ; (btlmsg.s: a message not shown: its wait too)

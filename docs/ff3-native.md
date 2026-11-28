@@ -498,3 +498,10 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     load: the water keeps its step through battles and menus), sent in the V-Blank from the main
     loop's frame wait (bank 0's free space $3EC0 / $3F80, state in HRAM). Worlds 0-3; the undersea
     world has no open water. VRAM checker 0.
+  - Battle (owner, later the same day): FF3's "Defeated the enemy!" is not shown (nor its wait);
+    a monster's death is FF3's diagonal sweep at FF3's speed but to the pixel: the cells the edge
+    crosses get tiles of their own each frame (the old picture with the pixels behind the edge
+    cleared, built in WRAM 7 from a copy of the monster tiles, sent to free tiles $70-$FF in two
+    sets), the free tiles' pictures put back after (`btlmsg.s mon_wipe`). The battle string buffer
+    held 32 bytes and FF3's longest messages run to 51 letters ("Was ready to run and couldn't
+    defend" ran into the next variables: "couldn&&&&"): it is 96 bytes in WRAM 3's unused $D180 now.
