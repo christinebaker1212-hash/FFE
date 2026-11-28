@@ -1704,11 +1704,41 @@ u_grbuild:  call u_sv2
 .e:         ld a, $FF                       ; (the end)
             ld [hl+], a
             ld [hl], a
+            ld hl, GR_TMP                   ; (the same records as shown: nothing to do; a copy
+            ld de, GR_REC                   ;   in mid-frame made the line handler late or read
+            ld b, 0                         ;   half-new records: the gradient flickered)
+.c:         ld a, [de]
+            cp [hl]
+            jr nz, .d
+            inc hl
+            inc de
+            dec b
+            jr nz, .c
+            jp u_svr
+.d:         call wait_vbl                   ; (new records: swapped inside the V-Blank, the
+            ldh a, [rLY]                    ;   first line's interrupt aimed again)
+            cp 144
+            jr c, .d
+            cp 150
+            jr nc, .d
+            ld a, 2
+            ldh [rSVBK], a
             di
-            ld hl, GR_TMP
+            ld hl, GR_TMP                   ; (up to the end mark: a few lines of the V-Blank)
             ld de, GR_REC
-            ld bc, 256
-            call memcpy
+.cp:        ld a, [hl+]
+            ld [de], a
+            inc de
+            ld b, a
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            and b
+            inc a
+            jr nz, .cp
+            ld a, [GR_REC]
+            dec a
+            ldh [rLYC], a
             ei
             jp u_svr
 .lvl:       ld a, [u_gry]                   ; A = line y's level

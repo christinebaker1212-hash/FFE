@@ -1,8 +1,9 @@
 ; ---- mm.s (bank CODE11): the main menu (FF3 3D/A52F; owner, 2026-11-28: spaced out, one small
 ; font, every member's picture as FF1's main menu; the cursor reaches every command). Layout:
-; party (0,0,12,18): a member every 4 rows from row 1, the battle picture at x 16 (cells 2-3),
-; name + LV, job, HP from cell 4; commands (11,0,9,11, on the party window's border) from cell 14,
-; the hand at cells 12-13; Gil / Capacity and the place (11,11,9,7). Commands as FF3's (t8200 $31) and Config;
+; party (0,0,12,18): a member every 4 rows from row 1, the battle picture at x 8 in the front row,
+; x 16 in the back row (as FF3 shifts the back row); name + LV, job, HP from cell 4; commands
+; (11,0,9,11, on the party window's border) from cell 14, the hand at cells 12-13; Gil / Capacity
+; and the place (11,11,9,7). Commands FF3's (t8200 $31) and Config, Suspend, in the order MM_ORD;
 ; Save only on a world map (3D/A59F: greyed elsewhere, the error sound).
 MM_N       = 9
 
@@ -48,7 +49,9 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             ld a, $98
             ld [S49], a
             jr .l
-.a:         ld a, [mn_cur]
+.a:         ld a, [mn_cur]                  ; (the command at the hand: MM_ORD)
+            call mn_id
+            ld [mn_cmd], a
             cp 6                            ; Save: world maps only
             jr nz, .ns
             ldh a, [is_world]
@@ -59,7 +62,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             jr .l
 .ns:        ld a, $85
             ld [S49], a
-            ld a, [mn_cur]
+            ld a, [mn_cmd]
             cp 4
             jp z, mn_order
             cp 8
@@ -82,7 +85,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             call mn_pick                    ; Magic, Equip, Status, Job: a member first
             jr c, .l
             ld b, a
-            ld a, [mn_cur]
+            ld a, [mn_cmd]
             cp 5                            ; Job (3D/A617): a crystal's jobs, not the dead
             jr nz, .old1
             ld a, [GS + $21]
@@ -92,7 +95,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             ld [S49], a
             jr .l
 .old:       ld b, 0
-.old1:      ld a, [mn_cur]
+.old1:      ld a, [mn_cmd]
             cp 1                            ; Magic: rebuilt (mgm.s)
             jr nz, .nm
             push bc
@@ -163,6 +166,31 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             call cfg_open
             jp .re
 
+; the command at row A of the list -> A (owner, 2026-11-28: the list reordered: the party's
+; commands, then Config, Save, Suspend)
+mn_id:      push hl
+            add a, low(MM_ORD)
+            ld l, a
+            ld a, high(MM_ORD)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
+            ret
+MM_ORD:     db 0, 1, 2, 3, 5, 4, 7, 6, 8    ; Item, Magic, Equip, Status, Job, Order, Config, Save, Suspend
+
+; member A's picture x: 8 in the front row, 16 in the back row ($620F + $40 m bit 0) -> B
+mn_px:      rrca
+            rrca
+            add a, $0F
+            ld l, a
+            ld h, high(GS + $200)
+            ld b, 8
+            bit 0, [hl]
+            ret z
+            ld b, 16
+            ret
+
 ; a member chosen on the party window (the hand at the picture) -> A = member, C if cancelled;
 ; the dead and stone refused for Magic / Job (3D/A5D7)
 mn_pick:    ld a, [mn_mem]
@@ -176,7 +204,8 @@ mn_pick:    ld a, [mn_mem]
             add a, a
             add a, 16
             ld c, a
-            ld b, 16
+            ld a, [mn_mem]                  ; (at its picture: front or back row)
+            call mn_px
             call u_handp
             call wait_vbl
             call u_keys
@@ -203,7 +232,7 @@ mn_pick:    ld a, [mn_mem]
             jr .l
 .b:         scf
             ret
-.a:         ld a, [mn_cur]                  ; (Magic and Job: not the dead / stone)
+.a:         ld a, [mn_cmd]                  ; (Magic and Job: not the dead / stone)
             cp 1
             jr z, .ck
             cp 5
@@ -305,6 +334,7 @@ mn_sus:     ld bc, $0205
 ; Order (3D/A696): a member's battle row toggled ($620F + $40 m bit 0); again until B
 mn_order:   call mn_pick
             jp c, mn_open.re
+            ld [u_k], a
             rrca
             rrca
             add a, $0F
@@ -313,8 +343,17 @@ mn_order:   call mn_pick
             ld a, [hl]
             xor 1
             ld [hl], a
-            call mn_draw
-            call u_flush
+            ld a, [u_k]                     ; (only the picture moves: front / back row)
+            add a, a
+            add a, a
+            inc a
+            add a, a
+            add a, a
+            add a, a
+            ld c, a
+            ld a, [u_k]
+            call mn_px
+            call u_pic
             jr mn_order
 
 ; an earlier screen (A = command, B = member): faded out, run with its own setup (menu.s
@@ -372,7 +411,9 @@ mn_draw:    call u_cls
             jr nz, .m
             xor a                           ; the commands
             ld [mn_t], a
-.c:         ld a, [mn_t]
+.c:         ld a, [mn_t]                    ; (row mn_t: command MM_ORD)
+            call mn_id
+            push af
             add a, a
             ld e, a
             ld d, 0
@@ -383,7 +424,7 @@ mn_draw:    call u_cls
             ld l, a
             ld a, UP_WHITE
             ld [u_pal], a
-            ld a, [mn_t]
+            pop af
             cp 6
             jr nz, .cw
             ldh a, [is_world]
@@ -475,11 +516,12 @@ mn_member:  ld a, [u_k]
             add a, a
             inc a
             ld [mn_row], a
-            add a, a                        ; the picture: x 16, y 8 row
-            add a, a
+            add a, a                        ; the picture: x 8 (front row) / 16 (back row: FF3
+            add a, a                        ;   shows the back row further right), y 8 row
             add a, a
             ld c, a
-            ld b, 16
+            ld a, [u_k]
+            call mn_px
             call u_pic
             ld a, [u_k]
             rrca

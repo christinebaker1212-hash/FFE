@@ -79,3 +79,24 @@ wa_cp:      ldh a, [wa_hi]
             ld a, h
             ldh [wa_hi], a
             ret
+
+; ---- (text.s wait_keys) any button after all were released, B held (the dash) apart (owner,
+; 2026-11-28: holding B must not eat A presses): then a button newly pressed
+wk_new:     call wait_vbl
+            call read_pad
+            ldh a, [pad]
+            and $FD
+            jr nz, wk_new
+            ldh a, [pad]
+.w:         ld [pad_old], a
+            call wait_vbl
+            call read_pad
+            ld a, [pad_old]
+            cpl
+            ld b, a
+            ldh a, [pad]
+            and b
+            ldh a, [pad]
+            jr z, .w
+            ld [pad_old], a
+            ret

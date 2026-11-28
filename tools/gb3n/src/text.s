@@ -410,17 +410,7 @@ win_close:  xor a
             jp wait_vbl
 
 ; any button after all were released (fix:ECAB)
-wait_keys:  call wait_vbl
-            call read_pad
-            ldh a, [pad]
-            and a
-            jr nz, wait_keys
-.w:         call wait_vbl
-            call read_pad
-            ldh a, [pad]
-            and a
-            jr z, .w
-            ret
+wait_keys:  jp wk_new                        ; (water.s's bank 0 space: a held B ignored)
 
 ; V-Blank part (from the handler): the box's rows by general-purpose DMA when changed
 win_vbl:    ld a, [wp_on]                   ; (a screen wipe covers with the window: its rows
