@@ -472,7 +472,7 @@ bv_conv:    ldh a, [rSVBK]
             and a
             jr z, .pn
             ldh a, [rLY]
-            cp 100
+            cp 120
             jr c, .go
             cp 144
             jr c, .later
@@ -1390,6 +1390,18 @@ bv_vbl9:    ld a, [bv_busy]
             jr nz, .sh
 .x:         pop af
             ldh [rSVBK], a
+            ret
+
+; ---- frames until the windows' changes are all on screen
+bv_wait:    call wait_vbl
+            ld a, [m_dirty]
+            ld b, a
+            ld a, [bv_map]
+            or b
+            ld b, a
+            ld a, [bv_dirty]
+            or b
+            jr nz, bv_wait
             ret
 
 ; ---- the battle's end: the gradient off

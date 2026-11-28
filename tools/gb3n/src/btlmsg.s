@@ -1249,6 +1249,17 @@ msg_full_on: ld a, [msg_full]
 msg_wput:   ld hl, btl_str
 msg_wput0:  ld a, 1
             ld [msg_row], a
+            ld a, [msg_op]                  ; (the actor's window open, "Level up!": its name
+            and a                           ;   on the first line, yellow; the message below)
+            jr z, .line
+            push hl
+            ld bc, $0101
+            ld de, $1300 | BVP_Y
+            xor a
+            call bv_nput
+            pop hl
+            ld a, 2
+            ld [msg_row], a
 .line:      ld a, [hl]                      ; (blanks at a line's start skipped)
             cp $FF
             jr nz, .l0

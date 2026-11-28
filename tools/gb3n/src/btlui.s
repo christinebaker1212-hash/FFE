@@ -12,7 +12,9 @@ ui_hand:    ld a, MENU_BANK                 ; hand -> VRAM bank 1 $60-$63
             ld b, 4
             ld a, 1
             jp vcopyx
-ui_init:    ld a, 1                         ; font -> VRAM bank 1 $70-
+ui_init:    ld a, 144                       ; (the window off the screen first: the gradient's
+            ldh [rWY], a                    ;   V-Blank turns the window layer on)
+            ld a, 1                         ; font -> VRAM bank 1 $70-
             call font_ld
             call ui_hand
             call menu_pals
@@ -30,14 +32,18 @@ ui_init:    ld a, 1                         ; font -> VRAM bank 1 $70-
             ld [msg_keep], a
             ld a, BVP_W | 8
             ld [m_tattr], a
-            ld a, 96
-            ldh [rWY], a
+            ld a, 144                       ; (the window below the screen until its first
+            ldh [rWY], a                    ;   picture is drawn and sent: no stale map shown)
             ld a, 7
             ldh [rWX], a
             ld a, 1
             ld [menu_on], a
-            jp chr_update                   ; (the members' sprites by their status: the fallen
-                                            ;   lying, the weak kneeling)
+            call chr_update                 ; (the members' sprites by their status: the fallen
+            call hp_win                     ;   lying, the weak kneeling)
+            call bv_wait
+            ld a, 96
+            ldh [rWY], a
+            ret
 
 ; the canvas: WRAM bank 2 while drawing, back to FF3's (3) after
 cv2:        ld a, 2
@@ -578,7 +584,8 @@ b_back:     ld a, [BZ + $52]
 
 ; the command list's cursor (slots 0-3; left / right: the row commands, slots 4 / 5); A = 1 when
 ; a command was taken, 0 = back (B on a later member)
-cmd_input:  ld a, [opt_curm]                ; (Config's Cursor: Remember starts on the command the
+cmd_input:  call bv_wait                    ; (the hand once the window's words show)
+            ld a, [opt_curm]                ; (Config's Cursor: Remember starts on the command the
             and a                           ;   member chose last, $7AC3 + member; Reset on Fight)
             jr nz, .c0
             ld a, [BZ + $52]

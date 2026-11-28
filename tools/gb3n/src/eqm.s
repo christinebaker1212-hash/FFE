@@ -62,7 +62,8 @@ eqm_open:   ld [m_i], a
 .opt:       ld a, CODE1
             ld hl, eqx_opt
             call far_call
-            jr .re1
+            call eq_redo                    ; (in place: no fade for a simple change)
+            jp .l
 .rem:       ld b, 5                         ; every slot to the bag (3C/9DA2)
 .rl:        push bc
             ld a, b
@@ -74,6 +75,8 @@ eqm_open:   ld [m_i], a
             pop bc
             dec b
             jr nz, .rl
+            call eq_redo
+            jp .l
 .re1:       call u_fadeout
             jp .re
 
@@ -104,9 +107,7 @@ eq_draw:    call u_cls
             ld de, $140D
             call u_box
             call eq_head
-            ld a, UP_LABEL                  ; the slots
-            ld [u_pal], a
-            xor a
+            xor a                           ; the slots' labels
             ld [eq_t], a
 .s:         ld a, [eq_t]
             add a, 6
@@ -124,6 +125,50 @@ eq_draw:    call u_cls
             ld a, UP_LABEL
             ld [u_pal], a
             call u_text
+            ld hl, eq_t
+            inc [hl]
+            ld a, [hl]
+            cp 5
+            jr nz, .s
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld bc, $030C
+            ld hl, U_OPT
+            call u_text
+            ld bc, $030D
+            ld hl, U_REM
+            call u_text
+            ld a, [u_pool]                  ; (the items from here: drawn again in place)
+            ld [eq_sp], a
+            call eq_items
+            jp eq_values
+
+; the slots' items, each in 12 pool tiles of its own from eq_sp (a change draws them again in the
+; same tiles and cells: no fade needed)
+eq_items:   xor a
+            ld [eq_t], a
+.s:         ld a, [eq_t]                    ; the row's tiles: eq_sp + 12 row
+            ld b, a
+            add a, a
+            add a, b
+            add a, a
+            add a, a
+            ld b, a
+            ld a, [eq_sp]
+            add a, b
+            ld [u_pool], a
+            ld a, [eq_t]                    ; (the cells first blank)
+            add a, 6
+            ld c, a
+            ld b, 9
+.cl:        push bc
+            ld a, U_FILL
+            call u_cell
+            pop bc
+            inc b
+            ld a, b
+            cp 19
+            jr nz, .cl
             ld a, [eq_t]                    ; the item there
             call eq_slotitem
             and a
@@ -158,15 +203,30 @@ eq_draw:    call u_cls
             ld a, [hl]
             cp 5
             jr nz, .s
-            ld a, UP_WHITE
-            ld [u_pal], a
-            ld bc, $030C
-            ld hl, U_OPT
-            call u_text
-            ld bc, $030D
-            ld hl, U_REM
-            call u_text
-            jp eq_values
+            ld a, [eq_sp]                   ; (the values after the five rows)
+            add a, 60
+            ld [u_pool], a
+            ret
+
+; Optimize / Remove done: the items and values drawn again in place
+eq_redo:    call eq_vals
+            call eq_items
+            ld bc, $0E01                    ; (the value cells cleared: columns 14-18, rows 1-2)
+.cl:        push bc
+            ld a, U_FILL
+            call u_cell
+            pop bc
+            inc b
+            ld a, b
+            cp 19
+            jr nz, .cl
+            ld b, 14
+            inc c
+            ld a, c
+            cp 3
+            jr nz, .cl
+            call eq_values
+            jp u_flush
 
 ; row A's item -> A (and HL = its slot byte)
 eq_slotitem: push bc
@@ -577,3 +637,5 @@ eq_has:     ds 1
 eq_sel:     ds 1
 eq_top:     ds 1
 eq_pid:     ds 1
+section wram, $C6AE                         ; (free: after gr_svb)
+eq_sp:      ds 1
