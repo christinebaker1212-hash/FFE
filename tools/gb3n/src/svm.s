@@ -41,6 +41,7 @@ svm_save:   xor a
             ld [S49], a
             call u_fadeout
             call u_hoff
+            call svm_grback
             jp oam_hide
 .back:      call svm_redraw
             jr .l
@@ -101,6 +102,7 @@ svm_load:   call u_open
             ld [GS + $10], a
             call u_fadeout
             call u_hoff
+            call svm_grback                 ; (the file's colour, now the windows')
             call oam_hide
             ld a, 1
             ld [u_eres], a
@@ -108,6 +110,7 @@ svm_load:   call u_open
 .ext:       ld a, $85                       ; Extras (FF1's: on the title)
             ld [S49], a
             call u_fadeout
+            call svm_grback
             ld a, CODE13                    ; (bst.s)
             ld hl, xm_run
             call far_call
@@ -123,6 +126,7 @@ svm_load:   call u_open
             ld [GS + $10], a
             call u_fadeout
             call u_hoff
+            call svm_grback
             call oam_hide
             xor a
             ld [u_eres], a
@@ -182,15 +186,46 @@ svm_fhand:  ld a, [sv_cur]
             ld b, 3
             jp u_hand
 
-; the screen
+; the screen: the top window, then the files kept apart (owner, 2026-11-28): one window in three
+; parts, a divider (a bottom edge over a top edge: ui.s U_DIV) between them, each part in its file's
+; own window colour and gradient (as FF1's file screen; the gradient's ramps 1-3), the gradient on
+; here whatever Config says (a file's own choice shows: flat when it has the gradient off)
 svm_scr:    call oam_hide
             call u_cls
             ld bc, $0000
             ld de, $1405
             call u_box
-            ld bc, $0005                    ; the files: one window, a blank row between
-            ld de, $140D
+            ld a, 16                        ; the files' parts: (0, 5 + 4 f, 20, 5), ramp 16 (f + 1)
+            ld [u_gramp], a
+            ld bc, $0005
+.p:         push bc
+            ld de, $1405
             call u_box
+            pop bc
+            ld a, [u_gramp]
+            add a, 16
+            ld [u_gramp], a
+            ld a, c
+            add a, 4
+            ld c, a
+            cp 17
+            jr c, .p
+            xor a
+            ld [u_gramp], a
+            ld c, 9                         ; the dividers (rows 9, 13)
+            call svm_div
+            ld c, 13
+            call svm_div
+            ld a, [win_r]                   ; ramp 0: the windows' colour (flat with the gradient off)
+            ld [u_gc], a
+            ld a, [win_g]
+            ld [u_gc + 1], a
+            ld a, [win_b]
+            ld [u_gc + 2], a
+            ld a, [opt_grad]
+            ld [u_gflat], a
+            ld hl, GR_BASE
+            call u_gbase
             call svm_top
             xor a
 .f:         ld [svm_f], a
@@ -199,9 +234,34 @@ svm_scr:    call oam_hide
             inc a
             cp 3
             jr nz, .f
-            ld a, 1
+            ld a, [wp_on]                   ; (the gradient on: the files' colours show)
+            and a
+            jr nz, .g
+            ld a, 2
+            ld [wp_on], a
+.g:         ld a, 1
             ld [m_dirty], a
             ret
+; the divider across row C: its ends on the frame (the right one x-flipped)
+svm_div:    ld a, UP_WHITE | 8
+            ld [u_at], a
+            ld b, 0
+            ld a, U_DIV + 1
+            call u_cellt
+.m:         inc b
+            ld a, U_DIV
+            call u_cellt
+            ld a, b
+            cp 18
+            jr nz, .m
+            inc b
+            ld a, UP_WHITE | 8 | $20
+            ld [u_at], a
+            ld a, U_DIV + 1
+            jp u_cellt
+; the gradient as Config has it again (leaving the file screen)
+svm_grback: call u_wcol
+            jp u_gron
 svm_redraw: call svm_scr
             jp u_flush
 ; the top: the save's question, or New Game and the speed (pool 0-19)
@@ -274,9 +334,22 @@ svm_file:   ld a, [svm_f]                   ; (its first row: 6 + 4 f)
             ld a, CODE1
             ld hl, svx_peek
             call far_call
+            call svm_ramp
             ld a, [SVB]
             and a
-            ret z
+            jr nz, .full
+            ld a, UP_GREY                   ; (an empty file: "Empty")
+            ld [u_pal], a
+            ld a, [svm_r]
+            inc a
+            ld c, a
+            ld b, 6
+            ld hl, U_EMPTY
+            call u_text
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ret
+.full:
             ld a, [svm_f]                   ; the picture: slot f, the first member's job
             ld [u_k], a
             xor a
@@ -364,6 +437,39 @@ svm_file:   ld a, [svm_f]                   ; (its first row: 6 + 4 f)
             ld c, a
             ld b, 19
             jp u_textr
+; file svm_f's ramp (GR_BASE + 32 (f + 1)): its own colour and gradient (SVC), or the windows' now
+svm_ramp:   ld a, [SVB]
+            and a
+            jr z, .now
+            ld a, [SVC]
+            bit 7, a
+            jr z, .now
+            and $1F
+            ld [u_gc], a
+            ld a, [SVC + 1]
+            ld [u_gc + 1], a
+            ld a, [SVC + 2]
+            ld [u_gc + 2], a
+            ld a, [SVC + 3]
+            jr .go
+.now:       ld a, [win_r]
+            ld [u_gc], a
+            ld a, [win_g]
+            ld [u_gc + 1], a
+            ld a, [win_b]
+            ld [u_gc + 2], a
+            ld a, [opt_grad]
+.go:        ld [u_gflat], a
+            ld a, [svm_f]
+            inc a
+            swap a
+            add a, a                        ; 32 (f + 1)
+            add a, low(GR_BASE)
+            ld l, a
+            ld a, high(GR_BASE)
+            adc a, 0
+            ld h, a
+            jp u_gbase
 ; the name at HL (6 codes) -> mn_buf (0-terminated)
 svm_name:   ld de, mn_buf
             ld b, 6

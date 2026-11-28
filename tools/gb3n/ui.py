@@ -171,6 +171,22 @@ def sight_data(rom, rgb555):
     return db('SG_COL', col) + db('SG_PAL', pal), db('SG_FL', fl), spr
 
 
+def divider_tiles(rom):
+    """the file screen's dividers (owner, 2026-11-28: the files kept apart): a window's bottom edge
+    over the next one's top edge, made from FF3's frame tiles $F7-$FE (0D/B500, the user's ROM):
+    across (the bottom edge B, the top edge T) and its end at the left frame (BL over TL; the right
+    end is the same tile x-flipped). Rows: B 3, 4, 5, 7 then T 0-3 (lines, the black between)"""
+    from data import nes2gb
+    base = 0x0D * 0x2000 + 0x1700
+    def rows(code):
+        g = nes2gb(rom.prg[base + 16 * (code - 0x70):base + 16 * (code - 0x70) + 16])
+        return [(g[2 * r], g[2 * r + 1]) for r in range(8)]
+    def comp(bottom, top):
+        b, t = rows(bottom), rows(top)
+        return bytes(x for r in [b[3], b[4], b[5], b[7], t[0], t[1], t[2], t[3]] for x in r)
+    return comp(0xFD, 0xF8) + comp(0xFC, 0xF7)
+
+
 def code_data(rom, rgb555, group_world, bank, bank12):
     import re
     import menu
@@ -239,6 +255,7 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     src += db('U_SPD', text.encode(gt['s_spd']) + b'\0')
     ng = re.sub(r'\{[^}]*\}', '', text.decode(text.raw_string(rom, 't8200', 0x22))).strip()
     src += db('U_NEWG', text.encode(ng) + b'\0')
+    src += db('U_EMPTY', text.encode('Empty') + b'\0')    # (the file screen: a file not saved yet)
     for k, v in (('U_USE', 's_use'), ('U_SWAP', 's_swap'), ('U_MITEM', 's_item')):
         src += db(k, text.encode(w[v]) + b'\0')          # (the Magic screen: FF3's Use / Swap / Item)
     import soundtest, bestiary                         # (Extras: soundtest.py's words and names)
@@ -249,6 +266,6 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     far += strtab('U_SONGN', [text.encode(n[:20]) for n in soundtest.names(rom)])
     far += bestiary.code_data(rom, rgb555)
     # (tiles copied by DMA: 16-byte aligned, at the bank's end)
-    src += 'section bank %d, $7FD0\n' % bank + db('U_ZTILE', bytes(16)) + db('SG_SPR', spr)
+    src += 'section bank %d, $7FB0\n' % bank + db('U_DTILE', divider_tiles(rom)) + db('U_ZTILE', bytes(16)) + db('SG_SPR', spr)
     src += 'section bank %d, $4000\n' % bank12 + far
     return src

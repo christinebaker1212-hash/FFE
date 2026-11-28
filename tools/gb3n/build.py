@@ -296,7 +296,7 @@ def ui13(rom, rd, split, rams):
     shared), so they call it within their bank"""
     import ui
     full = ui.code_data(rom, rgb555, group_world, CODE11, CODE12)
-    head, _, rest = full.partition('section bank %d, $7FD0' % CODE11)
+    head, _, rest = full.partition('section bank %d, $7FB0' % CODE11)
     aligned = rest.split('section bank')[0]
     code, _ = split(rd('ui'))
     code = '\n'.join(l for l in code.split('\n') if not re.match(r'^\s*[A-Za-z_]\w*\s*=', l))
@@ -311,7 +311,7 @@ def ui13(rom, rd, split, rams):
     import shop, title
     out.append(shop.ui_data(rom))
     out.append(title.ne_data(rom))
-    out.append('section bank %d, $7FD0' % CODE13)
+    out.append('section bank %d, $7FB0' % CODE13)
     out.append(ren(aligned))
     return '\n'.join(out)
 

@@ -11,12 +11,20 @@ U_FR       = $38                ; frames: TL T TR L R BL B BR
 U_HAND     = $40                ; the hand ($40-$43)
 U_FILL     = $44                ; the windows' fill
 U_ZERO     = $45                ; black
+U_DIV      = $46                ; a divider across a window ($46), its end at the frame ($47; the right
+                                ;   end x-flipped): the file screen's files (ui.py, FF3's frame tiles)
 U_T0       = $48                ; the text pool ($48-$FF)
 U_NPOOL    = 184
 U_BUF      = $D000              ; WRAM 7: the pool's tiles
 GR_WIN     = $D940              ; (WRAM 2: the windows' top row, height; 8 at most)
 GR_NW      = $D950
-GR_BASE    = $D960              ;   the ramp (16 x RGB555)
+GR_WR      = $D958              ;   each window's ramp x 16 (u_gramp when drawn: 0 the windows' colour,
+                                ;   16 / 32 / 48 the file screen's files' own)
+u_gc       = $D960              ;   (u_gbase: the colour r, g, b; flat: the gradient off)
+u_gflat    = $D963
+u_gramp    = $D964
+u_grk      = $D965
+GR_BASE    = $D380              ;   the ramps (4 x 16 x RGB555; 0 the windows' colour)
 GR_TMP     = $DC00              ;   the records being built (then copied under DI)
 U_FBUF     = $D9A0              ; (WRAM 2: u_fstr's string, 96 bytes)
 U_LINE     = $DE00              ; WRAM 2: a line's 1-bit rows (8 a tile, 20 tiles)
@@ -105,6 +113,11 @@ u_tiles:    ld a, MENU_BANK
             ld hl, U_ZTILE
             ld de, $8000 + 16 * U_ZERO
             ld b, 1
+            ld a, 1
+            call vcopyx
+            ld hl, U_DTILE
+            ld de, $8000 + 16 * U_DIV
+            ld b, 2
             ld a, 1
             call vcopyx
             ld a, MENU_BANK
@@ -443,6 +456,7 @@ u_cls:      ld a, 2
             ld [u_dlo], a
             ld [u_dhi], a
             ld [GR_NW], a                   ; (the gradient's windows: none yet)
+            ld [u_gramp], a
             ret
 
 ; a window: B, C = left, top cell; D, E = width, height (its rows kept for the gradient)
@@ -457,6 +471,11 @@ u_box:      ld a, [GR_NW]
             ld [hl], c
             inc l
             ld [hl], e
+            ld a, [GR_NW]                   ; (its ramp)
+            add a, low(GR_WR)
+            ld l, a
+            ld a, [u_gramp]
+            ld [hl], a
             ld hl, GR_NW
             inc [hl]
             pop hl
@@ -1496,7 +1515,7 @@ u_wcol:     call u_sv2
             ld a, [win_r]                   ; DE = the colour
             ld e, a
             ld a, [win_g]
-            call .g
+            call u_gbase.g
             ld a, [win_b]
             add a, a
             add a, a
@@ -1510,7 +1529,7 @@ u_wcol:     call u_sv2
             ld a, [win_g]
             srl a
             srl a
-            call .g
+            call u_gbase.g
             ld a, [win_b]
             srl a
             srl a
@@ -1538,19 +1557,35 @@ u_wcol:     call u_sv2
             pop af
             dec a
             jr nz, .p
-            ld hl, GR_BASE                  ; the ramp: level l = the colour x (45 - 2 l) / 45
-            ld c, 0
+            ld a, [win_r]                   ; the ramp 0: the windows' colour
+            ld [u_gc], a
+            ld a, [win_g]
+            ld [u_gc + 1], a
+            ld a, [win_b]
+            ld [u_gc + 2], a
+            xor a
+            ld [u_gflat], a
+            ld hl, GR_BASE
+            call u_gbase
+            jp u_svr
+; the ramp at HL (WRAM 2 selected): level l = the colour u_gc x (45 - 2 l) / 45 (u_gflat: level 0's
+; colour on all 16)
+u_gbase:    ld c, 0
 .r:         push bc
             push hl
+            ld a, [u_gflat]
+            and a
             ld a, c
-            ld b, a
-            ld a, [win_r]
+            jr z, .lv
+            xor a
+.lv:        ld b, a
+            ld a, [u_gc]
             call .f
             ld e, a
-            ld a, [win_g]
+            ld a, [u_gc + 1]
             call .f
             call .g
-            ld a, [win_b]
+            ld a, [u_gc + 2]
             call .f
             add a, a
             add a, a
@@ -1566,7 +1601,7 @@ u_wcol:     call u_sv2
             ld a, c
             cp 16
             jr nz, .r
-            jp u_svr
+            ret
 .g:         ld d, a                         ; E |= g << 5, D = g >> 3
             swap a
             add a, a
@@ -1609,9 +1644,9 @@ u_wcol:     call u_sv2
             pop de
             ret
 ; the ramp at the fade's step u_k -> GR_RMP (WRAM 2 selected)
-u_grramp:   ld hl, GR_BASE
+u_grramp:   ld hl, GR_BASE                  ; (the four ramps)
             ld de, GR_RMP
-            ld a, 16
+            ld a, 64
 .l:         push af
             ld a, [hl+]
             ld c, a
@@ -1679,7 +1714,12 @@ u_grbuild:  call u_sv2
             ld [hl], $FF
             inc hl
 .ns:        push hl
+            xor a                           ; (the line's window's ramp: none yet)
+            ld [u_grk], a
             call .lvl
+            ld b, a
+            ld a, [u_grk]
+            add a, b
             pop hl
             ld b, a
             ld a, [u_grp]
@@ -1770,6 +1810,13 @@ u_grbuild:  call u_sv2
             jr nc, .wn
             ld b, h
             ld d, l
+            ld a, [GR_NW]                   ; (its ramp: GR_WR + its index)
+            sub e
+            add a, low(GR_WR)
+            ld l, a
+            ld h, high(GR_WR)
+            ld a, [hl]
+            ld [u_grk], a
 .wn:        pop hl
             inc hl
             dec e

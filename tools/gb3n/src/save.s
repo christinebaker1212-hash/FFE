@@ -6,6 +6,10 @@
 ; (3D/AE5C: $6019 = $5A, $601A = the complement of the byte sum; 3D/AE97: the sum + 1 = 0); the
 ; save count as FF3's $7F38-$7F3A at $AC00. Lot Check: the RAM enabled only around each access.
 SV_CNT     = $AC00
+SV_COL     = $AC10              ; each file's window colour (FF1's, owner 2026-11-28): $AC10 + 8 f: r | $80,
+                                ;   g, b, Gradient (0 on), the complement of their sum (outside FF3's
+                                ;   block: its format and checksum as FF3's)
+SVC        = $D966              ; (WRAM 2: the file peeked's colour: r | $80 when it has one, g, b, Gradient)
 
 save_menu:  ld a, [GS + $0E]
             xor a
@@ -202,12 +206,69 @@ svx_peek:   ld a, [mgm_t]
             ld l, a
             dec c
             jr nz, .m
+            call sv_colr
             ld a, 1
 .r:         ld [SVB], a
             jp sram_off
+; file mgm_t's window colour -> SVC (RAM on; r = 0: none, or not valid)
+sv_colr:    call sv_colhl
+            ld de, SVC
+            ld b, 4
+            ld c, 0
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            add a, c
+            ld c, a
+            dec b
+            jr nz, .c
+            ld a, c
+            cpl
+            cp [hl]
+            ret z
+            xor a
+            ld [SVC], a
+            ret
+; HL = SV_COL + 8 x file mgm_t
+sv_colhl:   ld a, [mgm_t]
+            add a, a
+            add a, a
+            add a, a
+            add a, low(SV_COL)
+            ld l, a
+            ld h, high(SV_COL)
+            ret
 ; save to file sv_cur (3D/A897's count, 3D/AE5C)
 svx_save:   call sv_count
-            jp sv_write
+            call sv_write
+            ld a, [sv_cur]                  ; the window colour with it
+            ld [mgm_t], a
+            call sram_on
+            call sv_colhl
+            ld a, [win_r]
+            or $80
+            ld b, a
+            ld a, [win_g]
+            ld c, a
+            ld a, [win_b]
+            ld d, a
+            ld a, [opt_grad]
+            ld e, a
+            ld [hl], b
+            inc hl
+            ld [hl], c
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], e
+            inc hl
+            ld a, b
+            add a, c
+            add a, d
+            add a, e
+            cpl
+            ld [hl], a
+            jp sram_off
 ; load file mgm_t: u_eres 0 (loaded into the save block), 1 (not valid)
 svx_load:   ld a, 1
             ld [u_eres], a
@@ -217,8 +278,20 @@ svx_load:   ld a, 1
             ld de, GS
             ld bc, $400
             call memcpy
+            call sv_colr                    ; (its window colour: the windows' now, as FF1)
             call sram_off
-            xor a
+            ld a, [SVC]
+            bit 7, a
+            jr z, .nc
+            and $1F
+            ld [win_r], a
+            ld a, [SVC + 1]
+            ld [win_g], a
+            ld a, [SVC + 2]
+            ld [win_b], a
+            ld a, [SVC + 3]
+            ld [opt_grad], a
+.nc:        xor a
             ld [u_eres], a
             ret
 
