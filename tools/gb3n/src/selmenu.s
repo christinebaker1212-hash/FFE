@@ -247,23 +247,23 @@ suspend:    call m_clear_t
             ld a, $11                       ; (start checks for a Color by A)
             jp start
 
-; the suspend point -> cart RAM bank 1: the save block, the position, the map stack, options
+; the suspend point -> cart RAM bank 0 $B000-$B7FF (the 8 KB cart: one bank; files at $A000): the save block, the position, the map stack, options
 ; (Lot Check: the RAM enabled only around the access)
 SUS_MAGIC  = $A5
 sus_save:   ld a, $0A
             ld [$0000], a
-            ld a, 1
+            xor a                           ; (cart RAM bank 0 $B000-$B7FF: the 8 KB cart has one bank)
             ld [$4000], a
             ld hl, GS
-            ld de, $A000
+            ld de, $B000
             ld bc, $400
             call memcpy
             ld hl, sus_vars
-            ld de, $A400
+            ld de, $B400
             ld bc, sus_end - sus_vars
             call memcpy
             ld hl, sus_pos                  ; the place: group, map, x, y, facing, world, the
-            ld de, $A500                    ;   map stack
+            ld de, $B500                    ;   map stack
 .p:         ld a, [hl+]
             and a
             jr z, .pd
@@ -282,7 +282,7 @@ sus_save:   ld a, $0A
             jr .p
 .pd:
             ld a, SUS_MAGIC
-            ld [$A7FF], a
+            ld [$B7FF], a
             xor a
             ld [$4000], a
             ld [$0000], a

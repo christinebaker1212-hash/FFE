@@ -46,15 +46,15 @@ tl_flow:    call menu_pals                  ; (window palette 7, the font in ban
             pop af
             ret
 
-; ---- the suspend point (cart RAM bank 1: selmenu.s sus_save)
+; ---- the suspend point (cart RAM bank 0 $B000-$B7FF: selmenu.s sus_save)
 sus_check:  call sus_on                     ; carry if none
-            ld a, [$A7FF]
+            ld a, [$B7FF]
             cp SUS_MAGIC
             call sus_off
             ret z
             scf
             ret
-sus_on:     ld a, 1
+sus_on:     xor a
             ld [$4000], a
             ld a, $0A
             ld [$0000], a
@@ -67,18 +67,18 @@ sus_off:    push af
             ret
 sus_erase:  call sus_on
             xor a
-            ld [$A7FF], a
+            ld [$B7FF], a
             jp sus_off
 sus_load:   call sus_on
-            ld hl, $A000
+            ld hl, $B000
             ld de, GS
             ld bc, $400
             call memcpy
-            ld hl, $A400
+            ld hl, $B400
             ld de, sus_vars
             ld bc, sus_end - sus_vars
             call memcpy
-            ld de, $A500                    ; the place (the order of sus_pos)
+            ld de, $B500                    ; the place (the order of sus_pos)
             ld hl, sus_pos
 .p:         ld a, [hl+]
             and a
