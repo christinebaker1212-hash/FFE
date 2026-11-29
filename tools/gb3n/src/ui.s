@@ -1726,8 +1726,11 @@ u_grramp:   ld hl, GR_BASE                  ; (the ramps in use: u_gnr; 0 before
             ld de, GR_RMPN
             ld a, [u_gnr]
             and a
-            jr nz, .l0
+            jr nz, .l1
             ld a, 16
+.l1:        cp 65                           ; (64 colours at most: GR_RMP's size)
+            jr c, .l0
+            ld a, 64
 .l0:        push af
             xor a                           ; (no copy while it is written)
             ld [GR_RNEW], a
@@ -1767,7 +1770,7 @@ u_grbt:     call u_sv2
             ld [GR_NW], a
             xor a                           ; (its ramp: the windows' colour. Left unset, it kept
             ld [GR_WR], a                   ;   whatever WRAM 2 held - the title's prophecy text
-            ld [u_gramp], a                 ;   (PR_BUF): levels $F0-$FF, $FF = a second sound frame
+            ld [u_gramp], a                 ;   (then PR_BUF): levels $F0-$FF, $FF = a second sound frame
                                             ;   at line 136, the frame wait past the V-Blank and
                                             ;   vcopy waiting forever: the first battle hung)
             call u_svr

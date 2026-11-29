@@ -615,4 +615,11 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     (66 on world 0); world 3 with $6020 = $01: 57 refused, 0 through. The test hooks' body moved to
     bank CODE10 (extras.s tst_run, release builds still strip it): test builds had overflowed bank
     0 and silently kept the old ROM.
+  - **Black windows after a new game (owner):** the root of this and of the first battle's hang: the
+    title copied the prophecy (821 bytes) into WRAM 2 $D800-$DB34 (`PR_BUF`, "free at the title"),
+    over the menus' gradient records, window table, ramps per window and counts (`u_gnr` $D96B among
+    them). Afterwards `u_gnr` held a letter ($DF): the fades built 223 colours and ran over the ramp's
+    base (`GR_BASE`): black windows until Config's Gradient switch rebuilt it. The prophecy is now read
+    from its bank (title.s `pr_get`, CODE10) as it is drawn, nothing copied; `u_grramp` takes 64 colours
+    at most.
 

@@ -165,13 +165,15 @@ tl_ask:     push hl
             scf
             ret
 
+; the prophecy's next byte from bank CODE10 (HL + 1)
+pr_get:     ld a, CODE10
+            jp rd_byte
 ; ---- the prophecy as FF3 shows it (3A/8726-3A/8883): the screen NES blue ($02); each page's lines
 ; 16 pixels apart, each line hidden (ink blue), then faded in (ink $00 -> $10 -> $20 -> $30, a step
 ; every 16 frames, on odd frames a step lower: FF3's flicker), then shown in light grey ($10) while
 ; the next one fades in; a page follows the last line at once (FF3 cuts). A, B or START ends the
 ; prophecy (owner). CGB palettes 4 / 5 / 6 = hidden / fading / shown (menu_pals put back after).
 PR_HID     = 4
-PR_BUF     = $D800                 ; (WRAM 2: free at the title)
 PR_FADE    = 5
 PR_DONE    = 6
 pr_prev    = xtr_k                      ; (the encounter transition's bytes: free at the title)
@@ -201,15 +203,10 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798)
             ld a, $10
             ld hl, pal_sh + 8 * PR_DONE + 6
             call pr_set
-            ld hl, TL_PRO                   ; (the pages: bank CODE10 -> WRAM 2 PR_BUF)
-            ld de, PR_BUF
-            ld bc, TL_PRO_END - TL_PRO
-            ld a, CODE10
-            call rd_copy
-            ld a, low(PR_BUF)
-            ld [tl_ptr], a
-            ld a, high(PR_BUF)
-            ld [tl_ptr + 1], a
+            ld a, low(TL_PRO)               ; (the pages read from bank CODE10 as they are drawn:
+            ld [tl_ptr], a                  ;   copied into WRAM 2 at $D800 they ran over the menus'
+            ld a, high(TL_PRO)              ;   gradient tables and counts, which stay in use: black
+            ld [tl_ptr + 1], a              ;   windows after a new game, the first battle's hang)
 .page:      call m_clear
             ld hl, MC_ATTR                  ; (every cell hidden-blue)
             ld bc, 32 * 18
@@ -224,7 +221,7 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798)
             ld h, [hl]
             ld l, a
             ld c, 1
-.cnt:       ld a, [hl+]
+.cnt:       call pr_get
             and a
             jr z, .cn
             cp $0B
@@ -249,7 +246,7 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798)
             ld a, [pr_r0]
             ld c, a
             ld b, 1
-.ch:        ld a, [hl+]
+.ch:        call pr_get
             and a
             jr z, .drawn
             cp $0B
@@ -264,7 +261,7 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798)
             inc b
             jr .ch
 .drawn:     dec hl                          ; (the end code: $0B next page, 0 the last)
-            ld a, [hl+]
+            call pr_get
             push af
             ld a, l
             ld [tl_ptr], a
