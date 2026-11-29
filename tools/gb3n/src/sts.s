@@ -246,7 +246,7 @@ sts_draw:   call oam_hide
             ld c, $10
             call sts_pct
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 ; word A of U_STW at (B, C), label colour; then white for the value

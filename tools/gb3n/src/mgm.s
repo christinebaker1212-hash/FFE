@@ -277,7 +277,7 @@ mgm_warp:   ld a, [it_prompt]
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             jp u_flusht
 ; ---- Sight (3C/9948): on a world map, one MP fewer, the minimap (then the main menu again)
 mgm_sight:  ld a, CODE1
@@ -433,7 +433,7 @@ mgm_tmp:    ld a, [mg_mp]                   ; "MP n" at the bottom right of the 
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 ; the target hands: the member's, or all four (OAM 36-39, 24-35)
@@ -657,7 +657,7 @@ mgm_draw:   ld bc, $0106                    ; the list's cells cleared
             ld bc, $1310
             call u_textr
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; level mgm_lv at row mgm_row: "LV<n>", MP cur / max below it, the 3 slots
 mgm_level:  ld hl, U_LV
@@ -879,11 +879,7 @@ mgm_hclr:   ld bc, $0101
             jr nz, .cl
             ret
 ; the header back: blank for a frame (the message's tiles are reused), then drawn (no flush)
-mgm_hback:  call mgm_hclr
-            ld a, 1
-            ld [m_dirty], a
-            call wait_vbl
-            call wait_vbl
+mgm_hback:  call mgm_hclr                   ; (no blank frame: the next u_flush sends it all at once)
             jp mgm_head
 
 ; the command hand (row 1 + command, cell 15)

@@ -292,7 +292,7 @@ cf_draw:    ld c, 1                         ; the title (pool 0-9)
             jr nz, .r
             call cf_help
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; row C's cells 1-18 cleared
 cf_clr:     ld b, 1
@@ -448,7 +448,7 @@ cf_row:     ld [cf_t], a
 .x:         ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; HL = the byte of setting cf_i (DE kept)
 cf_var:     push de

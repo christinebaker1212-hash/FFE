@@ -657,7 +657,7 @@ eq_lrows:   ld a, [eq_lp]                   ; (rows drawn again from eq_lp; the 
             jr nz, .r
 .x:         call eq_values                  ; (the values last: the previews draw them again)
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 section wram, $C6F8                         ; (after selmenu's options)

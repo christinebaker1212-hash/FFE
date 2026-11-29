@@ -242,7 +242,7 @@ svm_scr:    call oam_hide
             ld a, 2
             ld [wp_on], a
 .g:         ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; the divider across row C: its ends on the frame (the right one x-flipped)
 svm_div:    ld a, UP_WHITE | 8
@@ -313,7 +313,7 @@ svm_top:    ld bc, $0101
             ld bc, $1301
             call u_textr
 .x:         ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; file svm_f's window (0, 3 + 5 f, 20, 5): picture, name, LV; the others' names; Gil
 svm_file:   ld a, [svm_f]                   ; (its first row: 6 + 4 f)

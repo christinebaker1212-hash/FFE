@@ -47,6 +47,7 @@ jbm_open:   ld [jbm_m], a
             jr z, .l
             ld a, c
 .s:         ld [jb_cur], a
+            call u_ofreeze                  ; (the hand moves with the header: uflush.s)
             ld a, $98
             ld [S49], a
             ld a, [jbm_top]
@@ -58,6 +59,7 @@ jbm_open:   ld [jbm_m], a
             cp b
             call nz, jbm_rows               ; (scrolled: the rows again)
             call jbm_hov                    ; the header's picture and job
+            call jbm_hand
             call u_flush
             jr .l
 .a:         ld a, CODE1
@@ -167,7 +169,7 @@ jbm_rows:   xor a
             cp JB_ROWS
             jr nz, .r
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; row jbm_k: job top + k (cells cleared; its tiles JB_P0 + 11 k)
 jbm_row:    ld a, [jbm_k]
@@ -319,7 +321,7 @@ jbm_hov:    ld bc, $0403
             ld bc, $0403
             call u_text
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ld a, [jbm_m]
             ld [u_k], a
             ld [u_pm], a
@@ -350,8 +352,8 @@ jbm_hov:    ld bc, $0403
             ld hl, mn_buf
             ld bc, 8
             call memcpy
-            ld a, 1
-            ldh [pal_dirty], a
+            ld a, 1                         ; (uploaded with the canvas: uflush.s)
+            ld [uf_pal], a
             ld a, [jbm_m]
             ld [u_k], a
             ld bc, $1008
@@ -412,11 +414,7 @@ jbm_hclr:   ld bc, $0101
             ld a, c
             cp 4
             jr nz, .cl
-            ld a, 1
-            ld [m_dirty], a
-            call wait_vbl
-            call wait_vbl
-            jp wait_vbl
+            ret                             ; (no blank frame: the next u_flush sends it all at once)
 jbm_hback:  call jbm_hclr
             call jbm_head
             jp u_flush

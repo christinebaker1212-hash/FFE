@@ -441,7 +441,7 @@ in_clear:   ld bc, $0101                    ; (the speech's rows; pool 0)
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 in_speech:  call in_clear
             xor a
@@ -566,7 +566,7 @@ in_party:   xor a
             cp 4
             jr nz, .m
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 in_gil:     ld bc, $0C0F                    ; Gil at the right of the choices' row (pool 52-59)
 .cl:        push bc
@@ -598,7 +598,7 @@ in_gil:     ld bc, $0C0F                    ; Gil at the right of the choices' r
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 ; FF3's message id A (shop.s's sh_msg) -> sp_msg (SP_MSG's order: $26, $27, $28, $29, $2A, $2B, $2C,
@@ -1031,7 +1031,7 @@ sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; carry if the gil < sh_val (as shop.s sh_gilok)
 sp_afford:  ld hl, GS + $1E
@@ -1082,7 +1082,7 @@ sp_scr:     call oam_hide
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; HL = string A of the table HL (this bank)
 sp_str:     add a, a
@@ -1128,7 +1128,7 @@ sp_mdraw:   ld bc, $0101
             inc c
             jr .ln
 .x:         ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 .val:       ld bc, $0101                    ; That will come to / n Gil.
             ld hl, SP_V1
@@ -1201,7 +1201,7 @@ sp_gil:     ld bc, $0C08
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; the choices of set sp_set (0 Buy / Sell / Exit, 1 1 / 4 / 10, 2 1 / All) on row 5 at cells 3,
 ; 8, 13 (pool 40-51)
@@ -1251,7 +1251,7 @@ sp_cdraw:   ld a, [sp_crow]
             cp b
             jr nz, .w
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; the hand over the choices (left / right; A: carry clear, A = the choice; B: carry)
 sp_choose:  ld a, [sp_set]
@@ -1337,7 +1337,7 @@ sp_list:    xor a
             cp 8
             jr nz, .r
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 sp_row:     ld a, [sh_k]
             add a, SP_ROW

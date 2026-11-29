@@ -199,7 +199,7 @@ xm_scr:     call oam_hide
             ld hl, U_BST
             call u_text
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 ; ---- the Sound Test: "Song", its number / 65, its name (Zophar's Domain's titles, up to 3 rows:
@@ -346,7 +346,7 @@ st_open:    call oam_hide
             cp 1
             jr z, .nr
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 ; ---- the Bestiary: the list
@@ -473,7 +473,7 @@ bs_rows:    xor a
             cp BS_ROWS
             jr nz, .r
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; row bs_k: number, name (met) or a dash (pool 12 + 12 k)
 bs_row:     ld a, [bs_k]
@@ -653,7 +653,7 @@ bs_pscr:    call oam_hide
             ld bc, $1310
             call .v
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 .v:         push bc
             ld a, [hl+]

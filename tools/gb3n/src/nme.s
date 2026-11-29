@@ -270,7 +270,7 @@ ne_name:    ld bc, $0401
             ld bc, $0401
             call u_text
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; the letters (pool 70-), and the case's hint
 ne_grid:    ld a, 70
@@ -337,7 +337,7 @@ ne_grid:    ld a, 70
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; the length of member nm_ch's name (up to the first blank) -> A
 ne_len:     ld a, [nm_ch]

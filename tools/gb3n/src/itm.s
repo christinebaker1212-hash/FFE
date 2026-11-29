@@ -148,7 +148,7 @@ im_rows:    xor a
             cp IM_ROWS
             jr nz, .r
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 ; the title: "Item" centred (pool tiles 0-3)
 im_title:   xor a
@@ -391,7 +391,7 @@ im_tstr:    ld bc, $0101                    ; (HL = a string: lines split by {01
 ; a message on the target screen, then the prompt back
 im_tmsg:    call im_tprompt
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             call u_flusht
             call im_wkey
             ld a, [it_id]
@@ -403,12 +403,12 @@ im_tmsg:    call im_tprompt
             add a, $5B
 .p:         call im_tprompt
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             jp u_flusht
 ; a message on the list's title, a key, the title back
 im_msg:     call im_tprompt
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             call u_flusht
             call im_wkey
             ld bc, $0101
@@ -431,7 +431,7 @@ im_msg:     call im_tprompt
             pop af
             ld [u_pool], a
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             jp u_flusht
 im_wkey:    call wait_vbl
             call u_keys
@@ -532,7 +532,7 @@ im_tmem:    ld a, [mn_mem + 1]
             ld hl, mn_buf
             call u_textr
             ld a, 1
-            ld [m_dirty], a
+            ld [uf_req], a
             ret
 
 section wram, $CEFE                         ; (after mm.s's)

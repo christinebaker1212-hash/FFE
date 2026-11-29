@@ -459,6 +459,9 @@ def engine_src(rom=None):
     c, r = split(rd('extras'))
     codes.append(c)
     rams.append(r)
+    c, r = split(rd('uflush'))                    # (the menus' one-step sends: ui.s u_flush)
+    codes.append(c)
+    rams.append(r)
     if rom is not None:
         import soundtest
         codes.append(soundtest.code_data(rom))

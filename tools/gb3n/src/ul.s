@@ -154,10 +154,9 @@ ul_sums:    ld a, 5
             ld a, [hl+]
             cp d
             jr nz, .ch2
-            ld a, [hl]
-            cp e
-            jr z, .same
-.ch2:       dec hl
+            ld a, [hl]                      ; (sent again every flush, 2026-11-29: what a slot shows
+            cp e                            ;   can change under us - uflush.s's moves, other
+.ch2:       dec hl                          ;   screens' words - and a few tiles cost nothing)
 .ch:        dec hl
             ld [hl], 1
             inc hl
@@ -776,8 +775,9 @@ ul_buf:     swap a                          ; HL = U_BUF + 16 A
             ld l, a
             and a
             ret
-; pool slot A dirty: u_dlo / u_dhi take it in
-ul_dirty:   ld c, a
+; pool slot A dirty: u_dlo / u_dhi take it in (and its bit: dbm_set)
+ul_dirty:   call dbm_set
+            ld c, a
             ld a, [u_dlo]
             ld e, a
             ld a, [u_dhi]

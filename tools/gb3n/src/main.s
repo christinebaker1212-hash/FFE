@@ -55,6 +55,7 @@ DG_COL     = $DEC0              ; WRAM 1: the ramp (16 x RGB555)
 dg_i       = $DEE0              ;   the level shown now
 dg_flat    = $DEE1              ;   1: Gradient off (one colour)
 dg_bcps    = $DEE2              ;   the box palette's colour 2 (BCPS, auto-increment)
+UF_DBM     = $D6C0              ; WRAM 2: the pool's changed tiles since the last send (24 bytes: uflush.s)
 DG_Q       = 6                  ;   the letters' palette (the box's inside; the frame keeps 3 / 7)
 dg_sh      = $DEE3              ;   colour 1 on the box's lines: the letters' shadow (the font's
                                 ;   shadow pixels, build.py shadow_font), a quarter of the colour as
@@ -277,6 +278,8 @@ start:      di
 
 ; ---- main loop: one engine frame per GB frame
 main:       call wa_vbl                     ; (the frame wait, the world maps' water: water.s)
+            xor a                           ; (the field may use the pool's VRAM: the menus' copy of
+            ld [uf_shok], a                 ;   it is not what shows any more: uflush.s)
             call read_pad
             ldh a, [pad]                    ; newly pressed buttons
             ld b, a
@@ -1789,6 +1792,47 @@ far_call:   ld [fc_bank], a
             ld [MBC5_BANKL], a
             ret
 .jp:        jp hl
+; pool tile A changed: its bit in UF_DBM (WRAM 2; uflush.s counts and sends only these); all registers kept
+dbm_set:    push af
+            push hl
+            push bc
+            ld c, a
+            ldh a, [rSVBK]
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, c
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(UF_DBM)
+            ld l, a
+            ld h, high(UF_DBM)
+            ld a, c
+            and 7
+            inc a
+            ld c, a
+            ld a, $80
+.s:         rlca
+            dec c
+            jr nz, .s
+            or [hl]
+            ld [hl], a
+            ld a, b
+            ldh [rSVBK], a
+            pop bc
+            pop hl
+            pop af
+            ret
+; GDMA from ROM bank A (HDMA1-4 set), C = blocks - 1, the caller's bank back (uflush.s: the
+; pictures' tiles straight from ROM)
+dma_romb:   ld [MBC5_BANKL], a              ; (the caller has interrupts off)
+            ld a, c
+            ldh [rHDMA5], a
+            ld a, [code_bank]
+            ld [MBC5_BANKL], a
+            ret
 rbank:      push af                         ; the caller's bank back (flags kept)
             ld a, [code_bank]
             ld [MBC5_BANKL], a
