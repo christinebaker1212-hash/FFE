@@ -349,6 +349,19 @@ win_open:   call font_box                   ; (world maps: the font in bank 1, t
 .at:        ld [hl+], a
             dec b
             jr nz, .at
+            ld a, [win_attr]                ; the inside: the letters' palette (DG_Q: their shadow
+            and $F8                         ;   in colour 1, the frame's grey kept)
+            or DG_Q
+            ld hl, win_attr + 33
+            ld de, 32 - 18
+            ld c, WIN_ROWS - 2
+.ai:        ld b, 18
+.aj:        ld [hl+], a
+            dec b
+            jr nz, .aj
+            add hl, de                      ; (the next row's column 1)
+            dec c
+            jr nz, .ai
             ld hl, win_buf
             ld a, $F7
             ld [hl+], a

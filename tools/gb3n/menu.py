@@ -19,7 +19,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import text
-from data import nes2gb
+from data import nes2gb, shadow_font
 
 # 3 x 5 digits (this project's), rows top to bottom
 DIG = {
@@ -227,6 +227,7 @@ def pack(rom, rgb555):
     ar = ['........', '..#.....', '..##....', '#####...', '..##....', '..#.....', '........', '........']
     lo = bytes(int(r.replace('#', '1').replace('.', '0'), 2) for r in ar)   # $CA: the battle arrow
     b[0x2400 + (0xCA - 0x70) * 16:0x2400 + (0xCA - 0x70) * 16 + 16] = bytes(x for r in range(8) for x in (lo[r], 0xFF))
+    b[0x2400:0x2400 + 144 * 16] = shadow_font(b[0x2400:0x2400 + 144 * 16], base=0x70)   # (letter shadow)
     msg = ['This Game Pak is', 'designed only for', 'use with the Game', 'Boy Color\x7f', 'system.']
     out = bytearray()
     for k, l in enumerate(msg):

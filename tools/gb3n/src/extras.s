@@ -369,6 +369,177 @@ nm_preset:  ld a, [nm_ch]
             ret
 
 
+; ---- the dialogue box's colour and gradient (ui.s dg_init sets it up; CODE10 for room): V-Blank / STAT, C = 0 / 1
+DG_LN:      db 6, 9, 11, 14, 17, 19, 22, 24, 27, 30, 32, 35, 38, 40, 43
+dg_x:       dec c
+            jr z, dg_stat
+            ; (fall through)
+; V-Blank (interrupts off): the box gone: wp_on 0, the map's colour; else level 0, the first line's
+; interrupt, the window on (the handler leaves LCDC to wp_on's owner) and the box's rows (win_vbl)
+dg_vbl:     ldh a, [rSVBK]
+            push af
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [win_on]
+            and a
+            jr nz, .on
+            xor a
+            ld [wp_on], a
+            call .rest
+            call .restq
+            ld a, WIN_LINE - 1
+            ldh [rLYC], a
+            jr .x
+.on:        ldh a, [pal_dirty]              ; (a palette change first: then the box's colour)
+            and a
+            call nz, pal_up
+            ld a, [dg_bcps]                 ; the frame's colour 2: level 0
+            ldh [rBCPS], a
+            ld a, [DG_COL]
+            ldh [rBCPD], a
+            ld a, [DG_COL + 1]
+            ldh [rBCPD], a
+            ld a, [dg_bcps]                 ; the letters' palette DG_Q: the frame's colours 0 and
+            and $3F                         ;   3, the shadow, level 0
+            sub 4
+            add a, low(pal_sh)
+            ld l, a
+            ld a, high(pal_sh)
+            adc a, 0
+            ld h, a
+            ld a, $80 | (DG_Q * 8)
+            ldh [rBCPS], a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [dg_sh]
+            ldh [rBCPD], a
+            ld a, [dg_sh + 1]
+            ldh [rBCPD], a
+            ld a, [DG_COL]
+            ldh [rBCPD], a
+            ld a, [DG_COL + 1]
+            ldh [rBCPD], a
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [hl]
+            ldh [rBCPD], a
+            ld a, [dg_flat]
+            and a
+            jr nz, .fl
+            xor a
+            ld [dg_i], a
+            ld a, [DG_LN]
+            dec a
+            jr .ly
+.fl:        ld a, 15
+            ld [dg_i], a
+            ld a, WIN_LINE - 1
+.ly:        ldh [rLYC], a
+            ldh a, [rLCDC]
+            set 5, a
+            ldh [rLCDC], a
+            xor a
+            ld [wp_on], a
+            call win_vbl
+            ld a, 3
+            ld [wp_on], a
+.x:         pop af
+            ldh [rSVBK], a
+            ret
+.rest:      ld a, [dg_bcps]                 ; the map's own colour 2 (pal_sh)
+            ldh [rBCPS], a
+            and $3F
+            add a, low(pal_sh)
+            ld l, a
+            ld a, high(pal_sh)
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [hl]
+            ldh [rBCPD], a
+            ret
+.restq:     ld a, $80 | (DG_Q * 8)          ; the box gone: DG_Q's own colours (only the box shows
+            ldh [rBCPS], a                  ;   it on the field: kept to line 48's end while open)
+            ld hl, pal_sh + DG_Q * 8
+            ld b, 8
+.rq:        ld a, [hl+]
+            ldh [rBCPD], a
+            dec b
+            jr nz, .rq
+            ret
+; STAT (A, B, C, H, L only): the next level in its line's H-Blank; at line 47 the window off and the
+; map's colour (C = 1: the frame's sound after it)
+dg_stat:    ldh a, [rSVBK]
+            ld b, a
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [dg_i]
+            cp 15
+            jr nc, .last
+            inc a
+            ld [dg_i], a
+            add a, a
+            add a, low(DG_COL)
+            ld l, a
+            ld h, high(DG_COL)
+            ld a, [hl+]
+            ld c, a
+            ld h, [hl]
+            ld a, [dg_bcps]
+            ld l, a
+.w:         ldh a, [rSTAT]
+            and 3
+            jr nz, .w
+            ld a, l
+            ldh [rBCPS], a
+            ld a, c
+            ldh [rBCPD], a
+            ld a, h
+            ldh [rBCPD], a
+            ld a, $80 | (DG_Q * 8 + 4)      ; (and the letters' palette)
+            ldh [rBCPS], a
+            ld a, c
+            ldh [rBCPD], a
+            ld a, h
+            ldh [rBCPD], a
+            ld a, [dg_i]
+            cp 15
+            ld a, WIN_LINE - 1
+            jr nc, .ly
+            ld a, [dg_i]
+            add a, low(DG_LN)
+            ld l, a
+            ld a, high(DG_LN)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            dec a
+.ly:        ldh [rLYC], a
+            ld a, b
+            ldh [rSVBK], a
+            ld c, 0
+            ret
+.last:
+.w2:        ldh a, [rSTAT]
+            and 3
+            jr nz, .w2
+            ldh a, [rLCDC]
+            res 5, a
+            ldh [rLCDC], a
+            call dg_vbl.rest
+            ld a, b
+            ldh [rSVBK], a
+            ld c, 1
+            ret
+
+
 section wram, $C377
 ex_cur:     ds 1
 st_i:       ds 1

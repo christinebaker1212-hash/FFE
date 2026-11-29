@@ -245,3 +245,24 @@ class Rom:
 def nes2gb(tile16):
     """one NES tile (plane 0 rows, plane 1 rows) -> GB 2bpp (rows of low, high)"""
     return bytes(b for r in range(8) for b in (tile16[r], tile16[8 + r]))
+
+
+def shadow_gb(t):
+    """a GB font tile (ink 3 on fill 2) with the menus' shadow: colour 1 a pixel below-right of the
+    ink where there is none (ui.s u_line's rule; within the tile: the field font is 8 x 8 cells)"""
+    lo, hi = bytearray(t[0::2]), bytearray(t[1::2])
+    ink = [lo[r] & hi[r] for r in range(8)]
+    for r in range(1, 8):
+        s = (ink[r - 1] >> 1) & ~ink[r] & (hi[r] & ~lo[r]) & 0xFF   # on the fill only
+        lo[r] |= s
+        hi[r] &= ~s & 0xFF
+    return bytes(b for r in range(8) for b in (lo[r], hi[r]))
+
+
+def shadow_font(gb, first=0x80, last=0xF6, base=0):
+    """shadow_gb on tiles first..last of a GB tile block whose tile 0 is tile number base"""
+    gb = bytearray(gb)
+    for k in range(first, last + 1):
+        o = 16 * (k - base)
+        gb[o:o + 16] = shadow_gb(gb[o:o + 16])
+    return bytes(gb)

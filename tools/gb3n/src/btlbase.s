@@ -516,7 +516,7 @@ s16_mir:    push bc
 
 ; a call into the other battle bank (from a stub: [fx_a] = A, [fx_t] = the routine, A = its
 ; bank): A, BC, DE passed; A, F, BC, DE, HL returned; the caller's bank back
-; the compact stubs: call far_s / db bank / dw routine (A, BC, DE passed; A, F, HL returned)
+; the compact stubs: rst $30 (main.s rst_far: jp far_s) / db bank / dw routine (A, BC, DE passed; A, F, HL returned)
 far_s:      ld [fx_a], a
             pop hl
             ld a, [hl+]

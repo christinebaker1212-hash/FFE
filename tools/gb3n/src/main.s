@@ -50,6 +50,15 @@ S16_MIR    = $D800              ;   a mirror of VRAM bank 1 tiles $00-$7F
 GR_REC     = $D800              ; WRAM 2: the menus' window gradient (ui.s, text.s gr_stat)
 GR_RMP     = $D300              ; (the four ramps at the fade's step: 64 x RGB555)
 GR_RMPN    = $D280              ; (WRAM 2: ui.s u_grramp's staging copy of GR_RMP, 128 bytes;
+; the dialogue box's colour and gradient (ui.s dg_init, extras.s dg_vbl / dg_stat)
+DG_COL     = $DEC0              ; WRAM 1: the ramp (16 x RGB555)
+dg_i       = $DEE0              ;   the level shown now
+dg_flat    = $DEE1              ;   1: Gradient off (one colour)
+dg_bcps    = $DEE2              ;   the box palette's colour 2 (BCPS, auto-increment)
+DG_Q       = 6                  ;   the letters' palette (the box's inside; the frame keeps 3 / 7)
+dg_sh      = $DEE3              ;   colour 1 on the box's lines: the letters' shadow (the font's
+                                ;   shadow pixels, build.py shadow_font), a quarter of the colour as
+                                ;   the menus' (u_wcol), in DG_Q (the frame keeps its grey)
 GR_RNEW    = $D27F              ;   its colour count when new: wipe.s gr_vbl copies it in)
 GR_DIRTY   = $D27E              ; (WRAM 2: the windows changed since ui.s u_grbuild last ran)
 GS         = $C800              ; FF3's save block $6000-$63FF (npc switches at +$80)
@@ -105,6 +114,9 @@ gr_lyc:     ld a, b
             and $FD
             ldh [rIF], a
             jp gr_stat.rec
+; rst $30: the battle banks' cross-bank stubs (build.py: rst $30 / db bank / dw routine, 4 bytes)
+section bank 0, $0030
+rst_far:    jp far_s
 
 section bank 0, $0040
             jp vblank
@@ -1745,9 +1757,9 @@ wp_vbl0:    ld a, CODE6
             ld a, [rom_bank]
             ld [$2100], a
             ret
-; (the dialogue box's colour and gradient, wp_on = 3: CODE6's handlers call ui.s dg_x through here, C =
-; 0 V-Blank / 1 STAT, its answer in C)
-dg_tr:      ld a, CODE11
+; (the dialogue box's colour and gradient, wp_on = 3: CODE6's handlers call extras.s dg_x through here,
+; C = 0 V-Blank / 1 STAT, its answer in C)
+dg_tr:      ld a, CODE10
             ld [$2100], a
             call dg_x
             ld a, CODE6

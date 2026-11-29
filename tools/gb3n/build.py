@@ -7,7 +7,7 @@ import os, sys, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb'))
-from data import Rom, nes2gb
+from data import Rom, nes2gb, shadow_font
 from asm_sm83 import asm, make_rom
 import build as gb1                     # tools/gb/build.py: NES_RGB (the 2C02 colours)
 
@@ -122,8 +122,8 @@ def pack(rom):
                 b = CHR_BANK0 + n // 4
                 banks.setdefault(b, bytearray(b'\xFF' * 0x4000))
                 c, _ = rom.bg_chr(mid, w)
-                banks[b][0x1000 * (n % 4):0x1000 * (n % 4) + 0x1000] = b''.join(
-                    nes2gb(c[16 * k:16 * k + 16]) for k in range(256))
+                banks[b][0x1000 * (n % 4):0x1000 * (n % 4) + 0x1000] = shadow_font(b''.join(
+                    nes2gb(c[16 * k:16 * k + 16]) for k in range(256)))     # (the box's letter shadow)
             mp = rom.map_props(mid, w)
             li, ci = lay_ix[lk], chr_ix[ck]
             e = bytearray(64)
@@ -377,7 +377,7 @@ def engine_src(rom=None):
         return t
     cs = [[xcalls(c, bank) for c, _ in ss] for (bank, _), ss in zip(bb, srcs)]
     codes.insert(len(MODULES), ''.join(
-        '%s__f: call far_s\n db %d\n dw %s\n' % (n, b, n) for n, b in sorted(used.items())) +
+        '%s__f: rst $30\n db %d\n dw %s\n' % (n, b, n) for n, b in sorted(used.items())) +   # (main.s rst_far)
         'bank0_end:\n')                 # (bank 0's code ends here: free up to $3E00)
     for (bank, _), c1, ss in zip(bb, cs, srcs):
         codes.append('section bank %d, $4000' % bank)
