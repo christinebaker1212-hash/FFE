@@ -477,7 +477,25 @@ sh_prp:     ld b, a
             ld h, high(sh_pr)
             ret
 ; the eight goods' prices for quantity sh_q (FF3 B220 / B281)
-sh_prices:  xor a
+sh_prices:  ld hl, EV_TRIG + 1             ; (the goods' empty slots dropped: no blank rows in
+            ld d, h                         ;   the list, the hand never on one)
+            ld e, l
+            ld b, 8
+.cp:        ld a, [hl+]
+            and a
+            jr z, .cn
+            ld [de], a
+            inc de
+.cn:        dec b
+            jr nz, .cp
+.cz:        ld a, e
+            cp low(EV_TRIG + 9)
+            jr z, .cd
+            xor a
+            ld [de], a
+            inc de
+            jr .cz
+.cd:        xor a
 .i:         ld [sh_k], a
             add a, low(EV_TRIG + 1)
             ld l, a
