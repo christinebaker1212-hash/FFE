@@ -195,7 +195,9 @@ started (Lot Check tools pass on the release ROM); release ROM "Final Fantasy II
 FF3, 2026-11-29 (last): shops' How many? for buying and selling (any number, up / down 1, left / right 10); whole-project audit
 finished (Lot Check 13/13, mGBA counters 0, VRAM checker 0 over every system and the cutscenes; fixed WRAM
 2-7 cleared at boot, cutscene greyscale, the ending's VRAM writes in drawing time, credits centring); release
-ROM "Final Fantasy III.gbc" sent.
+ROM "Final Fantasy III.gbc" sent. Then (owner's report): the first battle's hang (the battle gradient's ramp
+byte left with the title prophecy's text) and the menu gradient flicker (ramp rewritten mid-frame; an LYC race
+in the line handler) fixed; release ROM sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

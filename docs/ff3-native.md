@@ -582,3 +582,23 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     Left as they are: the gradient's H-Blank wait (~25 % of the CPU on screens with gradients; bank 0
     is full); the epilogue's pages are double-spaced when they fit in 18 rows, single-spaced when not
     (FF3's English text wrapped at 18 columns).
+  - **Owner's report after the audit (2026-11-29): the first battle hung; the gradient still flickered on
+    menu changes.** Both fixed:
+    - The hang: the title's prophecy text is laid out in WRAM 2 $D800 (`PR_BUF`, "free at the title"),
+      over the gradient's tables; the battle's gradient (`ui.s u_grbt`) set its window but not its ramp
+      byte `GR_WR`, so the prophecy's letters stayed there: levels $F0-$FF, and level $FF is the frame's
+      sound record, so the music ran a second time at line 136 with interrupts on, every frame wait
+      returned after the V-Blank (LY 5-12), and `vcopy` (DMA only from LY 144-147) waited forever in
+      the scripted Altar Cave battle (event command $F7). `u_grbt` now sets the ramp to 0.
+    - The flicker, two causes: the fades rewrote the gradient's ramp (`u_grramp`, 64 colours) while the
+      screen drew, so part of a window showed the new step and the rest the old; now built in a staging
+      copy (WRAM 2 `GR_RMPN` $D280, count in `GR_RNEW`) that `wipe.s gr_vbl` copies in before the frame
+      (a frame later when the palettes are also due, so their upload stays inside the V-Blank). And a
+      race in the line handler: `gr_stat` checked LY, then wrote LYC, but LY could reach that line in
+      between; the match passed unseen and the rest of the frame had no gradient (flat windows for a
+      frame). `main.s gr_lyc` (bank 0 $001E) writes LYC, reads LY again and takes a reached record at
+      once (its request dropped).
+    Checked: a new game through the scripted first battle on the release ROM; 980 frames of menu
+    changes (open, Item, Magic, Equip, Status, Config, Save, back, close) with no frame breaking a fade;
+    SameBoy strict checker (SB_LCHK) 0, VRAM checker 0, mGBA Lot Check counters 0, lotcheck.py 13/13.
+

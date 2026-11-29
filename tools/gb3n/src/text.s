@@ -602,8 +602,7 @@ gr_stat:    push de
             ldh a, [rLY]
             cp b
             jr nc, .rec
-            ld a, b
-            ldh [rLYC], a
+            jp gr_lyc                       ; (LYC = B; the line reached meanwhile: at once)
 .end:       ld a, [gr_svb]
             ldh [rSVBK], a
             ld a, e

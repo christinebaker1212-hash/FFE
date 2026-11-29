@@ -49,6 +49,8 @@ S16_STG    = $D000              ; WRAM bank 6: the slots' composed tiles (56 x 3
 S16_MIR    = $D800              ;   a mirror of VRAM bank 1 tiles $00-$7F
 GR_REC     = $D800              ; WRAM 2: the menus' window gradient (ui.s, text.s gr_stat)
 GR_RMP     = $D300              ; (the four ramps at the fade's step: 64 x RGB555)
+GR_RMPN    = $D280              ; (WRAM 2: ui.s u_grramp's staging copy of GR_RMP, 128 bytes;
+GR_RNEW    = $D27F              ;   its colour count when new: wipe.s gr_vbl copies it in)
 GS         = $C800              ; FF3's save block $6000-$63FF (npc switches at +$80)
 N_ANIM     = $DD00              ; 3B/B41A animation frames (CGB attributes), 256 bytes (WRAM bank 1)
 N_RNG      = $CD00              ; fix:FE00 random number table
@@ -88,6 +90,20 @@ wram_clr:   ld b, 7
             ld hl, $FF80
             ld de, $7F
             jp memclr
+; text.s gr_stat: LYC = B, the next record's line - 1. LY could reach B between gr_stat's check and
+; this write: that line's match then passed unseen, no interrupt came for the rest of the frame and
+; its lower windows showed the flat colour (the gradient flickered on menu fades, when the main loop's
+; work made the handler start late). So LY is read again: reached, the record is taken at once (its
+; request, if any, dropped).
+gr_lyc:     ld a, b
+            ldh [rLYC], a
+            ldh a, [rLY]
+            cp b
+            jp c, gr_stat.end
+            ldh a, [rIF]
+            and $FD
+            ldh [rIF], a
+            jp gr_stat.rec
 
 section bank 0, $0040
             jp vblank

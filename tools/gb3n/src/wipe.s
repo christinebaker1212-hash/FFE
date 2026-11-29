@@ -817,7 +817,33 @@ gr_vbl:     ldh a, [rSVBK]
             ld [gr_svb], a
             ld a, 2
             ldh [rSVBK], a
+            ld a, [GR_RNEW]                 ; (a fade's new step: its ramp in before the frame;
+            and a                           ;   with the palettes also due, the next V-Blank, once:
+            jr z, .nr                       ;   both copies at once ran the palettes past line 153)
+            ld b, a
+            ldh a, [pal_dirty]
+            and a
+            jr z, .rgo
+            bit 7, b
+            jr nz, .rgo
+            set 7, b
+            ld a, b
+            ld [GR_RNEW], a
+            jr .nr
+.rgo:       res 7, b
             xor a
+            ld [GR_RNEW], a
+            ld hl, GR_RMPN
+            ld de, GR_RMP
+.rc:        ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .rc
+.nr:        xor a
             ld [gr_i], a
             ld hl, GR_RMP
             ld a, [hl+]

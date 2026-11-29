@@ -1719,12 +1719,24 @@ u_gbase:    ld c, 0
             pop de
             ret
 ; the ramp at the fade's step u_k -> GR_RMP (WRAM 2 selected)
+; (into GR_RMPN, a staging copy: the V-Blank's gr_vbl puts it in GR_RMP before the frame. Written
+; straight into GR_RMP it changed under the line handler mid-frame: part of a window at the new
+; step, the rest at the old - the gradient flickered on every menu change's fade)
 u_grramp:   ld hl, GR_BASE                  ; (the ramps in use: u_gnr; 0 before any u_cls: 16)
-            ld de, GR_RMP
+            ld de, GR_RMPN
             ld a, [u_gnr]
             and a
-            jr nz, .l
+            jr nz, .l0
             ld a, 16
+.l0:        push af
+            xor a                           ; (no copy while it is written)
+            ld [GR_RNEW], a
+            pop af
+            push af
+            call .l
+            pop af
+            ld [GR_RNEW], a                 ; (its colours: copied at the next V-Blank)
+            ret
 .l:         push af
             ld a, [hl+]
             ld c, a
@@ -1753,6 +1765,11 @@ u_grbt:     call u_sv2
             ld [hl], b
             ld a, 1
             ld [GR_NW], a
+            xor a                           ; (its ramp: the windows' colour. Left unset, it kept
+            ld [GR_WR], a                   ;   whatever WRAM 2 held - the title's prophecy text
+            ld [u_gramp], a                 ;   (PR_BUF): levels $F0-$FF, $FF = a second sound frame
+                                            ;   at line 136, the frame wait past the V-Blank and
+                                            ;   vcopy waiting forever: the first battle hung)
             call u_svr
             call u_wcol
             ld a, 4

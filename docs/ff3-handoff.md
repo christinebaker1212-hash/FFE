@@ -60,7 +60,8 @@ Commit messages end with the attribution lines the session gives you; never put 
    Lot Check passes on the release ROM (lotcheck.py 13/13, mGBA counters 0, SameBoy VRAM checker 0
    over every system incl. the three cutscenes); fixed: WRAM 2-7 cleared at boot, cutscene greyscale,
    the ending's VRAM writes in drawing time, credits centring, suspend sum, Damaged files.
-   Next: the owner's play-test of the release ROM. Done after the audit: How many? for selling too.
+   Next: the owner's play-test of the release ROM. Done after the audit: How many? for selling too; the
+   first battle's hang and the menu gradient flicker (owner's report; docs/ff3-native.md).
 
 ### Done this session (2026-11-28, all in `docs/ff3-native.md`)
 - Polish pass: every menu in FF1's small font on one UI library (`ui.s`); battle UI as the owner's
