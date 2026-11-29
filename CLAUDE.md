@@ -1537,6 +1537,8 @@ ornate menu frame), "Bestiary Complete" on the title and a gold SGB border there
 against any monster met; nothing kept), the Boss Rush (Fiends twice, Chaos; best time kept), the Collector's Ring from
 Cornelia's greeter. Fixed on the way: Scarmiglione's second form picture, the Bestiary hanging on B / A after a scroll.
 Strict checker and VRAM checker 0 on Color / DMG / SGB.
+Owner (2026-11-29, Pocket photos), fixed (item 74): sealed shrines' statues block the door; their words readable on the
+plain Game Boy (a screen of their own; the overworld has no room for the font) and clean on the Color.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
