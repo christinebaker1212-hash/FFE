@@ -633,4 +633,9 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     Checked frame by frame: 50 moves and changes on the three pages, never a state between old and new.
   - **B Dash in cutscenes (owner):** the dash read the real pad; it reads `mpad` now (an event's own
     pad while it moves the party, which never holds B).
+  - **Outlines vanishing for 4 frames (owner: name entry, every letter / Start):** the drawing code
+    asked for the canvas copy (`m_dirty`), then `u_flush` ran the outline engine, which takes the old
+    outline off before putting the new one on; a V-Blank in between copied the canvas without it.
+    `u_ul` now clears the request first (the flush sends the finished canvas). Measured: the picture's
+    outline pixels stay constant through letters, deletes and Start's preset name.
 

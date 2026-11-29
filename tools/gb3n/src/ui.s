@@ -150,6 +150,11 @@ u_mpal:     ld a, 1                         ; (the tiles gathered, then one copy
 u_ul:       ld a, [u_tonly]
             and a
             ret nz
+            ld [m_dirty], a                 ; (A = 0: no copy of the canvas while ul_run takes the old
+                                            ;   outline off and puts the new one on - a V-Blank in
+                                            ;   between showed the pictures without it for frames,
+                                            ;   owner: on every letter in name entry; u_flush / u_cut /
+                                            ;   u_flushr send the finished canvas)
             ld a, CODE14
             ld hl, ul_run
             jp far_call
