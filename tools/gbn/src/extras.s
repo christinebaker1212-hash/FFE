@@ -818,6 +818,8 @@ bs_entry:   call scr_open
             ldh a, [pad_new]
             bit 1, a
             ret nz
+            bit 0, a                        ; A: the detail page (bs_detail)
+            jr nz, .dt
             ld b, 1
             bit 4, a
             jr nz, .mv
@@ -851,6 +853,9 @@ bs_entry:   call scr_open
             jr .l
 .f:         pop af
             ld [bs_cur], a
+            jp bs_entry
+.dt:        call bs_detail
+            ret c                           ; (B there: the list)
             jp bs_entry
 ; the number at [HL] (2 bytes) in 5 digits at cell (B, C); A in 3
 bs_n5:      push hl
@@ -1890,3 +1895,96 @@ bs_mpg:     ld hl, bt_eid
             call bs_off
             ld de, bs_tmp                   ; FF1's monsters met in a shrine: FF1's page
             jp bs_mk1
+
+section bank 107, $5600                     ; (free space)
+; ---- the detail page (owner, 2026-11-29): its spells, special attacks, what its attack inflicts,
+; where it is met (bestiary.py: laid out at build time in bank BSD_BANK); left / right the next met
+; one, A back to the entry (NC), B to the list (C)
+BSD_MAX    = 320
+bs_detail:  call scr_open
+            ld bc, $0000
+            ld de, $1403
+            call scr_win
+            ld bc, $0101
+            call pen_at
+            ld a, [bs_cur]
+            call bs_name
+            ld hl, BS_NM
+            call pen_str
+            ld bc, $0003
+            ld de, $140F
+            call scr_win
+            ld a, [bs_cur]                  ; its text: the pointer, then the text
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld a, [bs_pg]
+            and a
+            jr z, .p
+            inc h
+.p:         ld de, $4000
+            add hl, de
+            ld de, BS_ST
+            ld bc, 2
+            ld a, BSD_BANK
+            call far_copy
+            ld a, [BS_ST]
+            ld l, a
+            ld a, [BS_ST + 1]
+            ld h, a
+            ld de, BS_ART                   ; (the picture's buffer: free on this page)
+            ld bc, BSD_MAX
+            ld a, BSD_BANK
+            call far_copy
+            ld bc, $0104
+            call pen_at
+            ld hl, BS_ART
+            call pen_str
+            call scr_show
+.l:         call scr_frame
+            ldh a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld b, 1
+            bit 4, a
+            jr nz, .mv
+            ld b, $FF
+            bit 5, a
+            jr z, .l
+.mv:        call bs_next
+            jr z, .l
+            jr bs_detail
+.b:         scf
+            ret
+.a:         and a                           ; (A: NC)
+            ret
+; the next met one in direction B (1 / $FF; wraps) -> bs_cur, NZ; Z if none other
+bs_next:    ld a, [bs_n]
+            dec a
+            ld c, a
+            ld a, [bs_cur]
+.nx:        add a, b
+            cp $FF
+            jr nz, .n0
+            ld a, [bs_n]
+            dec a
+.n0:        ld hl, bs_n
+            cp [hl]
+            jr c, .n1
+            xor a
+.n1:        push af
+            push bc
+            call bs_seen
+            pop bc
+            jr nz, .f
+            pop af
+            dec c
+            jr nz, .nx
+            xor a
+            ret
+.f:         pop af
+            ld [bs_cur], a
+            or 1
+            ret

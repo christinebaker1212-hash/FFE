@@ -105,10 +105,14 @@ def pg_defs(rom):
             ('pg_bdep', 16), ('pg_bdmap', 16), ('pg_bform', 16), ('pg_b2', 16), ('pg_bfl', 16), ('pg_fy', 16),
             ('pg_npool', 4), ('pg_ent', 4), ('pg_door', 8), ('pg_orb', 4), ('pg_pool', 8), ('pg_tl', 8),
             ('pg_fixed', 16), ('pg_evt', 2)))
-    return ('PG_ON = %d\n' % (1 if postgame.GBA_PATH else 0) +
+    import bestiary
+    return ('PG_ON = %d\nBSD_BANK = %d\n' % (1 if postgame.GBA_PATH else 0, bestiary.BSD_BANK) +
             'PGM_MAP0 = %d\nPGM_END = %d\nPG_STPAL = %d\n' % (postgame.PG_MAP0, postgame.PG_END,
                                                             postgame.statue(rom)[2]) +
             src + postgame.text_source() + postgame.items_source() + pg_people(rom) + bs_dos(rom))
+
+
+BS_DOS_IMG, BS_DOS_ROWS = {}, []                    # (the Dawn of Souls page's rows: bestiary.py's details)
 
 
 def bs_dos(rom):
@@ -120,18 +124,24 @@ def bs_dos(rom):
     if not postgame.GBA_PATH:
         return '\n'.join(['BS_DN = 0'] + out + ['            ds 8']) + '\n'
     t = [None] * pgbattle.DOS_N
+    where = {}
+    import shrines
     for s, part, bk, r in postgame.battles(rom):
         db, cb, sb, sgb = bk
         for e, rec in enumerate(r['recs']):
             if rec < 128: continue
             k = pgbattle.dos_index(rec)
+            n = shrines.SHRINES[s]['name']
+            if n not in where.setdefault(k, []): where[k].append(n)
             if t[k] is None:
+                BS_DOS_IMG[k] = (r['banks'][db], e)
                 fy = 0x23
                 if e >= len(r['recs']) - len(r['boss_names']):
                     b = e - (len(r['recs']) - len(r['boss_names']))
                     fy = 0x03 if r['hanging'][b] else 0x23
                 t[k] = [db, cb, sb, sgb, e, fy, s, k]
     have = [k for k in range(pgbattle.DOS_N) if t[k] is not None]   # (only those met in some battle set:
+    BS_DOS_ROWS[:] = [BS_DOS_IMG[k] + (where[k],) for k in have]
     for k in have:                                                    #   Poison Naga is in none)
         out.append('            db ' + ', '.join('$%02X' % v for v in t[k]))
     return '\n'.join(['BS_DN = %d' % len(have)] + out) + '\n'
@@ -1040,6 +1050,9 @@ def main():
     for b, blob in data_banks(rom, ff3, init).items():
         assert b not in banks, 'bank %d used by code and data' % b
         banks[b] = blob
+    import bestiary                              # (the Bestiary's detail pages)
+    assert bestiary.BSD_BANK not in banks, 'bank %d taken' % bestiary.BSD_BANK
+    banks[bestiary.BSD_BANK] = bytearray(bestiary.bank(rom, BS_DOS_ROWS))
     import spelldesc                             # (the magic shops' descriptions: no other data there)
     assert bytes(banks[spelldesc.SDESC_BANK][:128]) == spelldesc.bank()[:128], 'spell descriptions overwritten'
     img = make_rom(banks, 'FF1 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03,
