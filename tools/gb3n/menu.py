@@ -234,6 +234,15 @@ def pack(rom, rgb555):
         out += bytes([5 + 2 * k, (20 - len(enc)) // 2]) + enc + b'\0'
     out += b'\0'
     b[0x2D00:0x2D00 + len(out)] = out
+    # $7000: the menus' fixed tiles in VRAM bank 1's order, one copy (ui.s u_tiles): the icons
+    # (U_ICON $18-$37), FF3's frames $F7-$FE (U_FR $38-$3F), the hand ($40-$43), the fill (FF3's $FF,
+    # $44), black ($45), the file screen's dividers ($46-$47)
+    import ui
+    fnt = lambda c: bytes(b[0x2400 + 16 * (c - 0x70):0x2400 + 16 * (c - 0x70) + 16])
+    blk = (bytes(b[0x1E00:0x2000]) + b''.join(fnt(c) for c in range(0xF7, 0xFF)) + bytes(b[0x2E00:0x2E40]) +
+           fnt(0xFF) + bytes(16) + ui.divider_tiles(rom))
+    assert len(blk) == 48 * 16
+    b[0x3000:0x3000 + len(blk)] = blk
     t, _ = status_pack(rom)
     assert STATUS_AT + len(t) <= 0x5C00
     b[STATUS_AT - 0x4000:STATUS_AT - 0x4000 + len(t)] = t

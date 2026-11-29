@@ -24,7 +24,9 @@ u_gc       = $D960              ;   (u_gbase: the colour r, g, b; flat: the grad
 u_gflat    = $D963
 u_gramp    = $D964
 u_grk      = $D965
-u_gnr      = $D96B              ;   (u_grramp: the ramps in use x 16: 16, or 64 on the file screen)
+u_gnr      = $D96B
+u_mjb      = $D96C              ;   (u_mpal: the pictures' tiles gathered in WRAM 7 U_MJS, one copy)
+U_MJS      = $DB80              ; (WRAM 7: 4 x 96, free while u_mpal runs: u_cut's and ul.s's later)              ;   (u_grramp: the ramps in use x 16: 16, or 64 on the file screen)
 u_fbk      = $D96A              ;   (u_fstrb: the strings' bank)
 UL_JOB     = $DEB0              ; (WRAM 7: each picture slot's job, for its outline: ul.s)
 GR_BASE    = $D380              ;   the ramps (4 x 16 x RGB555; 0 the windows' colour)
@@ -99,40 +101,11 @@ u_closeb:   call u_fadeout
             ret
 
 ; the UI's tiles -> VRAM bank 1: frames, fill, black, the hand, the icons
-u_tiles:    ld a, MENU_BANK
-            ld [vc_src], a
-            ld hl, $6400 + 16 * ($F7 - $70) ; FF3's frame tiles $F7-$FE
-            ld de, $8000 + 16 * U_FR
-            ld b, 8
-            ld a, 1
-            call vcopyx
-            ld hl, $6400 + 16 * ($FF - $70) ; its blank (the fill)
-            ld de, $8000 + 16 * U_FILL
-            ld b, 1
-            ld a, 1
-            call vcopyx
-            ld a, CODE11
-            ld [vc_src], a
-            ld hl, U_ZTILE
-            ld de, $8000 + 16 * U_ZERO
-            ld b, 1
-            ld a, 1
-            call vcopyx
-            ld hl, U_DTILE
-            ld de, $8000 + 16 * U_DIV
-            ld b, 2
-            ld a, 1
-            call vcopyx
-            ld a, MENU_BANK
-            ld [vc_src], a
-            ld hl, $6E00                    ; the hand
-            ld de, $8000 + 16 * U_HAND
-            ld b, 4
-            ld a, 1
-            call vcopyx
-            ld hl, $5E00                    ; the icons (0D/B500)
+u_tiles:    ld a, MENU_BANK                 ; (menu.py: icons, frames, hand, fill, black, dividers,
+            ld [vc_src], a                  ;   48 tiles in order at MENU_BANK $7000: one copy)
+            ld hl, $7000
             ld de, $8000 + 16 * U_ICON
-            ld b, 32
+            ld b, 48
             ld a, 1
             jp vcopyx
 
@@ -140,7 +113,9 @@ u_tiles:    ld a, MENU_BANK
 ; job's standing pose (CHGFX_BANK $4000 + $2A0 job: its first 6 tiles, 2 x 3) -> VRAM bank 1
 ; U_PIC + 6 m; its battle palette (job 0: 2E/9E4A by member, else 2E/9E4E by job; colours
 ; 2E/8C00 + 3 ($FC + id)) -> OBJ palette m colours 1-3
-u_mpal:     xor a
+u_mpal:     ld a, 1                         ; (the tiles gathered, then one copy: one V-Blank)
+            ld [u_mjb], a
+            xor a
             ld [u_k], a
 .m:         ld a, [u_k]
             rrca
@@ -158,6 +133,17 @@ u_mpal:     xor a
             ld a, [hl]
             cp 4
             jr nz, .m
+            xor a
+            ld [u_mjb], a
+            ld a, 7                         ; U_MJS (WRAM 7) -> U_PIC: 24 tiles
+            ldh [rSVBK], a
+            ld hl, U_MJS
+            ld de, $8000 + 16 * U_PIC
+            ld b, 24
+            ld a, 1
+            call vcopy
+            ld a, 2
+            ldh [rSVBK], a
             ret
 ; the pictures' outlines (ul.s, bank CODE14) for the canvas about to be sent (not for a tiles-only
 ; flush: the canvas stays as shown)
@@ -211,12 +197,38 @@ u_mjob:     ldh a, [rSVBK]
             ld a, e
             and $F0
             ld e, a
+            ld a, [u_mjb]                   ; (u_mpal: into U_MJS + 96 m)
+            and a
+            jr nz, .st
             ld a, CHGFX_BANK
             ld [vc_src], a
             ld b, 6
             ld a, 1
             call vcopyx
-            ld a, [u_t]                     ; the palette id (job 0: by member u_pm)
+            jr .pal
+.st:        ld a, [u_k]
+            ld e, a
+            add a, a
+            add a, e                        ; 3 m
+            swap a                          ; 48 m
+            ld e, a
+            ld d, 0
+            sla e
+            rl d                            ; 96 m
+            push hl
+            ld hl, U_MJS
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+            ld a, 7
+            ldh [rSVBK], a
+            ld bc, 96
+            ld a, CHGFX_BANK
+            call rd_copy
+            ld a, 2
+            ldh [rSVBK], a
+.pal:       ld a, [u_t]                     ; the palette id (job 0: by member u_pm)
             and a
             ld hl, U_PFREE
             ld a, [u_pm]
@@ -1493,16 +1505,24 @@ u_flush0:   ld a, [u_dlo]
             ld a, [u_dhi]
             sub b
             jr z, .map
-            cp 40
-            jr c, .n
-            ld a, 40
-.n:         ld [u_t], a
 .wv:        call wait_vbl                   ; (and the V-Blank's start still: its handler can be
             ldh a, [rLY]                    ;   long, the canvas's copy, the gradient; a copy
             cp 144                          ;   running into the picture loses bytes)
             jr c, .wv
             cp 148
             jr nc, .wv
+            ld c, 64                        ; (64 tiles from lines 144-145: about 4.5 lines of
+            cp 146                          ;   DMA, done by line 151; else 40)
+            jr c, .c
+            ld c, 40
+.c:         ld a, [u_dlo]
+            ld b, a
+            ld a, [u_dhi]
+            sub b
+            cp c
+            jr c, .n
+            ld a, c
+.n:         ld [u_t], a
             ld a, [u_dlo]                   ; source U_BUF + 16 lo, destination $8000 + 16 (U_T0 + lo)
             swap a
             ld l, a
@@ -1551,9 +1571,11 @@ u_flush0:   ld a, [u_dlo]
             ldh [hram_dma + 1], a
             ld a, 1
             ld [m_dirty], a
-            call wait_vbl
-            call wait_vbl
-            jp wait_vbl
+.mw:        call wait_vbl                   ; (until the canvas and its attributes are shown:
+            ld a, [m_dirty]                 ;   menucore.s menu_vbl, both in one V-Blank mostly)
+            and a
+            jr nz, .mw
+            ret
 
 ; ---- the windows' colour and gradient (Config; FF1's): u_palt BG 1-6 colour 2 = the colour,
 ; colour 0 (the letters' shadow, the frame's outer line) = a quarter of it; the ramp GR_BASE: 16
