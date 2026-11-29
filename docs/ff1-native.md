@@ -1305,3 +1305,33 @@ one reaches parity, so the owner can keep playing).
     - shop.s: item counts through it_cnt; sh_pix / sh_inix (an item shop's code $C0 + k: price N_PRICE + $380 + 2 k,
       name 256 + k). build.py writes the shops into the names bank and the consumables' prices (pgevents.cons_prices).
     - postgame.py: a floor whose stairs sit in a small pocket gets them in its largest part (cave and outdoor).
+73. Owner (2026-11-29): rewards for the Bestiary ("a completion certificate that's compatible with the Game Boy
+    Printer ... let's do literally everything"; the shrines' monsters count only if met and only with the Dawn of
+    Souls ROM, never for 100%; nothing may glitch elsewhere; the Arena takes any save file's party).
+    - Dawn of Souls page: SELECT on the Bestiary's list (only with the GBA ROM and one met). Seen bits in cart RAM
+      bank 1 $BFA0 ("DS", 9 bytes, check); pgbattle.py writes per battle set at $6800 (formation, picture / palette,
+      type, Dawn of Souls index or $80 + FF1 id) and build.py bs_dos the page's table (bank 107 $6C00: banks, id,
+      fiend cell, shrine, bit; 66 rows: Poison Naga is in no battle set). bs_mark marks them (bs_mpg; FF1's dragons
+      met in a shrine mark FF1's page). The entry screens draw from the set's own banks (bs_sel / bs_hbt).
+    - Detail page (A on an entry): spells, special attacks, the attack's ailments, where met (bestiary.py, bank 118:
+      FF1's domains of maps with random-battle tiles, the sea / river domains, spiked tiles, the talk battles;
+      Dawn of Souls' shrines).
+    - Completion: the battle that completes the 128 writes CM_RAM ($BFB0: names, classes, play time; once). Then:
+      Extras' Certificate (gold frame, cert.py; SELECT turns Gold windows on / off, GS_RAM $BFD8; A prints on the
+      Game Boy Printer: 9 bands of 2 tile rows from the screen's cells in the Color font's colour indices, palette
+      $C8, the Color at single speed while printing), the title's "Bestiary Complete" and the SGB border in gold
+      (region 9), the Collector's Ring (armour 71: defence 6, resists Stone) from Cornelia's greeter (object $36,
+      talk kind 0: FF1's kind 0 was nobody's).
+    - Gold windows: on the Color the windows' band and line and the letters gold (gs_wpal in opt_wpal); on the plain
+      Game Boy the menus' frame ornate (scr_dmgp2, moved out of bank 0: it lays the frame tiles while a screen opens).
+    - Arena (Extras, a good save file and a monster met): the file screen, then the Bestiary's list as the picker
+      (both pages); the file's party reloaded before every fight; no reward (ar_on: bt_vchk), no game over, no ending
+      (Chaos). Boss Rush (Chaos met): Lich, Marilith, Kraken, Tiamat, their second fights, Chaos, no healing between;
+      the time from the file's play time zeroed in RAM; the best in BR_RAM ($BFE0).
+    - Fixed on the way: Scarmiglione's second form drew FF1's Chaos TSA (its own now, slot 4); the Bestiary hung on B
+      or A after an odd number of scrolls (bs_done now steps the rows).
+    - Tests: SameBoy with the printer (build/sameboy_print.so, SB_PRINTER=out.pgm; the patch in
+      tools/gb/sameboy/sameboy-ffe.patch), sbsh's new `C OFF HEX` (cart RAM writes: records, save files); strict
+      checker 0 and VRAM checker 0 on Color, DMG and SGB over the Bestiary, certificate (printing), Arena, Boss Rush
+      and ring flows; a build without the GBA ROM.
+

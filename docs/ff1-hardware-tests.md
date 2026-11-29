@@ -25,6 +25,15 @@ on a SNES), **CGB** (Game Boy Color), **GBA** (if you have one; it runs the Colo
 - [ ] SELECT on the map: the shown member changes at once, never disappears.
 - [ ] Ship and airship: take off, land, board, leave; the reflection under the ship.
 - [ ] Bestiary (title → Extras): hold down to scroll fast; no row shows a wrong number.
+- [ ] Bestiary: SELECT switches to the Dawn of Souls page (after meeting a shrine monster); A on an entry, then
+  A again: the detail page (spells, skills, places); B back after scrolling (it used to hang).
+- [ ] Once all 128 are met (the next battle records it): Extras → Certificate; SELECT toggles Gold windows (Color: gold
+  frames and letters everywhere; plain Game Boy: the ornate frame on menus); A with a Game Boy Printer connected
+  prints the certificate (about 25 seconds), without one: "Game Boy Printer not connected."
+- [ ] The title shows "Bestiary Complete"; on a Super Game Boy the border turns gold on the title.
+- [ ] Extras → Arena: pick a file, pick a monster (SELECT for Dawn of Souls'), fight; nothing changes in the file.
+  Boss Rush (Chaos met): nine fights in a row, the time and the best time.
+- [ ] Cornelia's greeter ("This is Cornelia, city of dreams...") gives the Collector's Ring once all 128 are met.
 - [ ] Every menu screen: Items, Magic, Equip (and Packs with SELECT), Status, Order, Config;
   on the Color also with the gradient window on and off.
 - [ ] Shops: buy, sell, magic shop descriptions; inn; clinic.
