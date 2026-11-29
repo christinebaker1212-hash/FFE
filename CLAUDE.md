@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-29: FF3 passability, suspend, file screen, dialogue gradient; FF1 fixes after the owner's play-test of the shrines build)
+# GB port status (last updated 2026-11-29: FF3 audit finished, shops' How many?; FF1 fixes after the owner's play-test of the shrines build)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -192,7 +192,11 @@ box gradient; release ROM "Final Fantasy III.gbc" sent (owner: that name for eve
 FF3, 2026-11-29 (later): Config redesigned (gauges, colour bars, help), FF1's picture outlines, title / new
 game always in the default window colour, faster menus, suspend sum + Damaged files; whole-project audit
 started (Lot Check tools pass on the release ROM); release ROM "Final Fantasy III.gbc" sent.
-**FF3 handoff and open task list: `docs/ff3-handoff.md`** (passability bug first, then message-box gradient, Config, picture outlines, menu load times, then the whole-project audit).
+FF3, 2026-11-29 (last): shops' How many? (any number, up / down 1, left / right 10); whole-project audit
+finished (Lot Check 13/13, mGBA counters 0, VRAM checker 0 over every system and the cutscenes; fixed WRAM
+2-7 cleared at boot, cutscene greyscale, the ending's VRAM writes in drawing time, credits centring); release
+ROM "Final Fantasy III.gbc" sent.
+**FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
 ## Scope and plan

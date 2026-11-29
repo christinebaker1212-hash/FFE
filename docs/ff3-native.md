@@ -526,9 +526,8 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
   - **Dialogue box** in Config's window colour with the gradient (`ui.s dg_*`, `wp_on` = 3): the
     box palette's colour 2 per line on lines 0-47 (palette 3 on maps, 7 on world maps), the map's
     colour back at line 48; flat with Gradient off.
-  - Noted for the audit: soft reset does not work inside menus (only on the field); `ui.s`'s WRAM
-    variables run to $C781 (the stack's limit noted at $C780); the suspend point is checked by a
-    magic byte only.
+  - Noted for the audit (all settled there): soft reset inside menus, the stack's room under ui.s's
+    WRAM, the suspend point's check.
   - **Config** made beautiful (cfg.s): where you are in the title (Config > Window), pips for the
     speeds and volume, red / green / blue bars in their own colours with the number, arrows at the
     value at the hand, a help window for the row at the hand (ui.py CFG_HELP, bank CODE10); gauges stop
@@ -548,13 +547,35 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     fixed frames, u_cut's moves found outside the V-Blank. Tried and dropped: the gradient's records in
     two interrupt steps (the handler's entry outlasts short H-Blanks). Left: the gradient's H-Blank
     wait (~25 % of the CPU on screens with gradients; bank 0 is full), text rendering.
-  - **Audit (in progress)** - Lot Check items checked on the release ROM: lotcheck.py 13/13; mGBA
-    SGBRUN_LOTCHECK counters 0 over boot / title / new game (cart RAM on only in the boot checks);
-    SameBoy VRAM checker 0 over menus, Config, file screen, battles and a random walker. Fixed: the
-    suspend point now checked by a sum ($B7FE); a file with FF3's mark but a failing check shows
-    Damaged (red) and cannot be loaded (sbsh3 `C OFF HEX` writes cart RAM for the test); u_grramp's
-    ramp count before any u_cls. Soft reset: read_pad handles it for every key read (field, menus,
-    battle, waits); in SameBoy one test inside Config read only A + B of A + B + Start + Select
-    held (pad $03; the main menu and Equip reset fine): a harness input quirk to confirm on hardware.
-    Still to audit: every screen by eye (shops, inns, chocobo, vehicles, cutscenes, ending), the
-    stack's room under ui.s's WRAM (to $C781), the gradient's CPU cost.
+  - **Shops: How many?** (owner): Buy goes straight to the goods; A on one opens a window in the
+    menus' style (item, Owned, How many? with yellow arrows, Total in red when the gil is short): up /
+    down 1, left / right 10, from 1 to what the bag (99) and the gil allow; the cost as FF3 prices a
+    bundle (greedy 10 / 4 / 1, `shp.s sq_cost`). The goods' empty slots dropped from the list; the fat
+    chocobo's refused deposit keeps its words; event $D8 (reset the game) through the soft reset.
+  - **Audit (finished 2026-11-29)** on the release ROM: lotcheck.py 13/13; mGBA SGBRUN_LOTCHECK
+    counters 0 over boot / prologue / title / new game (cart RAM on only in the boot checks); SameBoy
+    VRAM checker 0 over menus, Config, the file screen, shops, battles, vehicles, the random walker
+    and all three cutscenes. Fixed by the audit:
+    - the suspend point checked by a sum ($B7FE); a file with FF3's mark but a failing check shows
+      Damaged (red) and cannot be loaded (sbsh3 `C OFF HEX` writes cart RAM for the test);
+    - u_grramp's ramp count before any u_cls;
+    - boot clears WRAM banks 2-7 and HRAM too (only bank 1 was cleared; `main.s wram_clr` in the free
+      rst area at $0000);
+    - the cutscenes start out of greyscale (`cs_grey` was never cleared: the opening's crystal and
+      staff could show grey on dark grey instead of FF3's blues on black);
+    - the ending's reveal: its rows were copied into VRAM by the CPU after the V-Blank had ended (91
+      writes in drawing time); now queued in WRAM 4 and sent by DMA in the V-Blank (`en_rowq`,
+      `en_wdma`);
+    - the opening's staff pages centred in the view as blocks; a page wider than 18 columns
+      (DIRECTOR / PRODUCER) shows the role over the name; the end credits' member names centred over
+      their level.
+    Checked and fine: the soft reset everywhere (in Config, B registers first in SameBoy, which emulates
+    key bounce with Start / Select bouncing twice as long, so Config closes and the main menu resets
+    a moment later with the keys held: on hardware too, any game reacts to the first key down);
+    the stack (watch on $C782-$C7C0 over battles, menus, the save screen and cutscenes: deepest
+    $C79E, the music inside an interrupt in battle: 98 of the 126 bytes above ui.s's WRAM, which ends
+    at $C781); the epilogue's scroll (its 32-row ring never overwrites a row in view); the airship's
+    landing (only on grass; the Enterprise lands as the ship, from FF3's table).
+    Left as they are: the gradient's H-Blank wait (~25 % of the CPU on screens with gradients; bank 0
+    is full); the epilogue's pages are double-spaced when they fit in 18 rows, single-spaced when not
+    (FF3's English text wrapped at 18 columns).

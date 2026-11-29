@@ -56,11 +56,11 @@ Commit messages end with the attribution lines the session gives you; never put 
 ### Open bugs / requests (owner, in priority order)
 - Done 2026-11-29: F6 Config, F7 picture outlines, F9 menu speed (see docs/ff3-native.md), the title /
   new game in the default window colour (owner).
-6. F3 Whole-project audit, Nintendo-level polish — **after all the tasks above** (owner). Started
-   2026-11-29 (docs/ff3-native.md "Audit"): Lot Check items pass on the release ROM; still to go by eye: Every
-   screen and system: title, prologue, new game / names, field, dialogue, chests, shops / inns,
-   menus (all), Config, saves / suspend, world maps / vehicles / water, battle (commands, targets,
-   magic, items, messages, deaths, victory, run), cutscenes, Lot Check (`docs/gb-release-checks.md`).
+6. F3 Whole-project audit, Nintendo-level polish: **done 2026-11-29** (docs/ff3-native.md "Audit"):
+   Lot Check passes on the release ROM (lotcheck.py 13/13, mGBA counters 0, SameBoy VRAM checker 0
+   over every system incl. the three cutscenes); fixed: WRAM 2-7 cleared at boot, cutscene greyscale,
+   the ending's VRAM writes in drawing time, credits centring, suspend sum, Damaged files.
+   Next: the owner's play-test of the release ROM; optional idea: How many? for selling too.
 
 ### Done this session (2026-11-28, all in `docs/ff3-native.md`)
 - Polish pass: every menu in FF1's small font on one UI library (`ui.s`); battle UI as the owner's
