@@ -698,18 +698,10 @@ ul_cell:    ld a, [ul_cy]                   ; DE = the offset 32 cy + cx
             jr c, .fx
             call ul_buf
             jr .src
-.fx:        ld a, c
-            cp U_FILL
+.fx:        ld a, c                         ; (the window frames never: the outline stops at the
+            cp U_FILL                       ;   window's own edge - owner: the skin's edges changed)
             ld hl, UL_FIX + 128
-            jr z, .src
-            sub U_FR
-            jr c, .no
-            cp 8
-            jr nc, .no
-            swap a
-            add a, low(UL_FIX)
-            ld l, a
-            ld h, high(UL_FIX)
+            jr nz, .no
 .src:       ld a, l
             ld [ul_src], a
             ld a, h

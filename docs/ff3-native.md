@@ -638,4 +638,9 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     outline off before putting the new one on; a V-Blank in between copied the canvas without it.
     `u_ul` now clears the request first (the flush sends the finished canvas). Measured: the picture's
     outline pixels stay constant through letters, deletes and Start's preset name.
+  - **Order (owner: the outline, then the picture, then the window edge moved, one after another):**
+    the row toggle is now a cut (`u_sout` ... `u_fadein`): the picture, its outline and the hand change
+    in one frame (measured: two states only, before and after); the hand stays shown while the cut is
+    made; the outline no longer goes into the windows' frame cells (ul.s: fill cells only), so the
+    window's edge never changes (its map column checked in VRAM through toggles).
 

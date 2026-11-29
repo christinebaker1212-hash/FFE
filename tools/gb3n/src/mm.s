@@ -344,8 +344,17 @@ mn_order:   call mn_pick
             ld a, [hl]
             xor 1
             ld [hl], a
-            ld a, [u_k]                     ; (only the picture moves: front / back row)
-            add a, a
+            ld hl, oam_buf + 4 * 36         ; (the hand kept on screen through the cut: u_sout
+            ld de, qbuf + 160               ;   hides it; its four entries into the held copy)
+            ld bc, 16
+            call memcpy
+            call u_sout                     ; (the move as one cut: picture, outline, all in the
+            ld hl, qbuf + 160               ;   same frame - owner: they moved one after another)
+            ld de, qbuf + 4 * 36
+            ld bc, 16
+            call memcpy
+            ld a, [u_k]
+            add a, a                        ; (only the picture moves: front / back row)
             add a, a
             inc a
             add a, a
@@ -355,7 +364,18 @@ mn_order:   call mn_pick
             ld a, [u_k]
             call mn_px
             call u_pic
-            call u_flush                    ; (its outline with it: ul.s)
+            ld a, [mn_mem]                  ; (the hand at the picture's new place, in the same cut:
+            add a, a                        ;   as mn_pick puts it)
+            add a, a
+            add a, a
+            add a, a
+            add a, a
+            add a, 16
+            ld c, a
+            ld a, [mn_mem]
+            call mn_px
+            call u_handp
+            call u_fadein                   ; (u_cut: its outline with it, ul.s)
             jr mn_order
 
 ; an earlier screen (A = command, B = member): faded out, run with its own setup (menu.s
