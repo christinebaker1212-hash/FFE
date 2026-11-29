@@ -1736,6 +1736,14 @@ wp_vbl0:    ld a, CODE6
             ld a, [rom_bank]
             ld [$2100], a
             ret
+; (the dialogue box's colour and gradient, wp_on = 3: CODE6's handlers call ui.s dg_x through here, C =
+; 0 V-Blank / 1 STAT, its answer in C)
+dg_tr:      ld a, CODE11
+            ld [$2100], a
+            call dg_x
+            ld a, CODE6
+            ld [$2100], a
+            ret
 wp_stat0:   ld a, CODE6
             ld [$2100], a
             call wp_stat9

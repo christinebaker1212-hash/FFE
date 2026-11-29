@@ -256,8 +256,12 @@ WA_TOP      = 1                             ;   curtains' top: the window off
 WA_BOT      = 2                             ;   curtains' bottom: the window on
 WA_SPL      = 3                             ;   split, the gap's bottom: the window off, SCY
 WA_S        = $80                           ;   (+ the sound after it)
-wp_vbl9:    ld a, [wp_on]                   ; (2: the menus' window gradient, gr_vbl)
-            cp 2
+wp_vbl9:    ld a, [wp_on]                   ; (2: the menus' window gradient, gr_vbl; 3: the dialogue
+            cp 3                            ;   box's, ui.s dg_vbl)
+            jr nz, .n3
+            ld c, 0
+            jp dg_tr
+.n3:        cp 2
             jp z, gr_vbl
             xor a
             ld [wp_i], a
@@ -367,7 +371,14 @@ wp_vbl9:    ld a, [wp_on]                   ; (2: the menus' window gradient, gr
 
 ; ---- STAT: this entry's action in its line's H-Blank, the next entry's line. A = 1: the
 ; sound's frame after it
-wp_stat9:   ld a, [wp_i]
+wp_stat9:   ld a, [wp_on]                   ; (3: the dialogue box's gradient, ui.s dg_stat)
+            cp 3
+            jr nz, .n3
+            ld c, 1
+            call dg_tr
+            ld a, c
+            ret
+.n3:        ld a, [wp_i]
             ld b, a
             ld a, [wp_n]
             cp b
@@ -437,7 +448,13 @@ wp_stat9:   ld a, [wp_i]
 ; tw_lim left blank (t_putc); blanks cost no time. tw_more: NZ if another page follows.
 TW_RATE    = 90
 TW_RT:      db 45, 64, TW_RATE, 140, 0
-tw_page9:   ld a, [t_bank]                  ; the page's start
+tw_page9:   ld a, [wp_on]                   ; (the box's colour and gradient: ui.s dg_init)
+            and a
+            jr nz, .dg
+            ld a, CODE11
+            ld hl, dg_init
+            call far_call
+.dg:        ld a, [t_bank]                  ; the page's start
             ld [tw_sb], a
             ld a, [t_ptr]
             ld [tw_sp], a

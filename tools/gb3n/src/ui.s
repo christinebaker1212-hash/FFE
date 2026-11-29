@@ -1992,6 +1992,184 @@ u_keys:     call read_pad
             ld [m_new], a
             ret
 
+; ---- the dialogue box in the windows' colour, with their gradient (owner, 2026-11-28: message boxes
+; should have the gradient too): the box (the window layer, lines 0-47) is the map's BG
+; palette 3 (normal maps) or 7 (world maps); its fill, colour 2, becomes Config's window colour on
+; lines 0-47, its levels down the box as the menus' (from 3 lines in to 3 before the bottom: DG_LN,
+; for the box's 6 rows); the map's colour back at line 48, where the window ends. wp_on = 3 while the
+; box shows (the V-Blank / STAT handlers: wipe.s -> main.s dg_tr -> dg_x). Tables in WRAM bank 1.
+DG_COL     = $DEC0              ; WRAM 1: the ramp (16 x RGB555)
+dg_i       = $DEE0              ;   the level shown now
+dg_flat    = $DEE1              ;   1: Gradient off (one colour)
+dg_bcps    = $DEE2              ;   the box palette's colour 2 (BCPS, auto-increment)
+DG_LN:      db 6, 9, 11, 14, 17, 19, 22, 24, 27, 30, 32, 35, 38, 40, 43
+
+; from tw_page9 at the box's first page: the ramp, the palette, wp_on = 3
+dg_init:    ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [win_r]
+            ld [u_gc], a
+            ld a, [win_g]
+            ld [u_gc + 1], a
+            ld a, [win_b]
+            ld [u_gc + 2], a
+            ld a, [opt_grad]
+            ld [u_gflat], a
+            ld hl, GR_TMP
+            call u_gbase
+            ld hl, GR_TMP                   ; (WRAM 2 -> WRAM 1)
+            ld de, DG_COL
+            ld b, 32
+.c:         ld a, 2
+            ldh [rSVBK], a
+            ld c, [hl]
+            inc hl
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, c
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld a, [opt_grad]
+            ld [dg_flat], a
+            ldh a, [is_world]
+            and a
+            ld a, $80 | (3 * 8 + 4)
+            jr z, .p
+            ld a, $80 | (7 * 8 + 4)
+.p:         ld [dg_bcps], a
+            xor a
+            ld [wp_split], a
+            ld a, 3
+            ld [wp_on], a
+            pop af
+            ldh [rSVBK], a
+            ret
+dg_x:       dec c
+            jr z, dg_stat
+            ; (fall through)
+; V-Blank (interrupts off): the box gone: wp_on 0, the map's colour; else level 0, the first line's
+; interrupt, the window on (the handler leaves LCDC to wp_on's owner) and the box's rows (win_vbl)
+dg_vbl:     ldh a, [rSVBK]
+            push af
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [win_on]
+            and a
+            jr nz, .on
+            xor a
+            ld [wp_on], a
+            call .rest
+            ld a, WIN_LINE - 1
+            ldh [rLYC], a
+            jr .x
+.on:        ldh a, [pal_dirty]              ; (a palette change first: then the box's colour)
+            and a
+            call nz, pal_up
+            ld a, [dg_bcps]
+            ldh [rBCPS], a
+            ld a, [DG_COL]
+            ldh [rBCPD], a
+            ld a, [DG_COL + 1]
+            ldh [rBCPD], a
+            ld a, [dg_flat]
+            and a
+            jr nz, .fl
+            xor a
+            ld [dg_i], a
+            ld a, [DG_LN]
+            dec a
+            jr .ly
+.fl:        ld a, 15
+            ld [dg_i], a
+            ld a, WIN_LINE - 1
+.ly:        ldh [rLYC], a
+            ldh a, [rLCDC]
+            set 5, a
+            ldh [rLCDC], a
+            xor a
+            ld [wp_on], a
+            call win_vbl
+            ld a, 3
+            ld [wp_on], a
+.x:         pop af
+            ldh [rSVBK], a
+            ret
+.rest:      ld a, [dg_bcps]                 ; the map's own colour 2 (pal_sh)
+            ldh [rBCPS], a
+            and $3F
+            add a, low(pal_sh)
+            ld l, a
+            ld a, high(pal_sh)
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [hl]
+            ldh [rBCPD], a
+            ret
+; STAT (A, B, C, H, L only): the next level in its line's H-Blank; at line 47 the window off and the
+; map's colour (C = 1: the frame's sound after it)
+dg_stat:    ldh a, [rSVBK]
+            ld b, a
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [dg_i]
+            cp 15
+            jr nc, .last
+            inc a
+            ld [dg_i], a
+            add a, a
+            add a, low(DG_COL)
+            ld l, a
+            ld h, high(DG_COL)
+            ld a, [hl+]
+            ld c, a
+            ld h, [hl]
+            ld a, [dg_bcps]
+            ld l, a
+.w:         ldh a, [rSTAT]
+            and 3
+            jr nz, .w
+            ld a, l
+            ldh [rBCPS], a
+            ld a, c
+            ldh [rBCPD], a
+            ld a, h
+            ldh [rBCPD], a
+            ld a, [dg_i]
+            cp 15
+            ld a, WIN_LINE - 1
+            jr nc, .ly
+            ld a, [dg_i]
+            add a, low(DG_LN)
+            ld l, a
+            ld a, high(DG_LN)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            dec a
+.ly:        ldh [rLYC], a
+            ld a, b
+            ldh [rSVBK], a
+            ld c, 0
+            ret
+.last:
+.w2:        ldh a, [rSTAT]
+            and 3
+            jr nz, .w2
+            ldh a, [rLCDC]
+            res 5, a
+            ldh [rLCDC], a
+            call dg_vbl.rest
+            ld a, b
+            ldh [rSVBK], a
+            ld c, 1
+            ret
+
 section wram, $C740                         ; (the stack runs from $C800 down: keep below $C780)
 u_k:        ds 1
 u_t:        ds 1
@@ -2025,3 +2203,4 @@ eqx_hi:     ds 1
 u_pm:       ds 1                            ; (u_mjob: the member whose job-0 colours)
 u_gry:      ds 1                            ; (u_grbuild: the line, the level before)
 u_grp:      ds 1
+
