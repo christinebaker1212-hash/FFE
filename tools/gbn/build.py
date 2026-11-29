@@ -463,7 +463,7 @@ def pg_banks(rom, banks):
         banks[battle.BTL_DATA][0x0A00 + m + 1] = pgbattle_rate(e)  # (B_RATES: map + 1)
         PG_INFO[m] = f
     for s, sh in enumerate(S):                        # the statues before the sealed doors (each shrine's
-        k = {3: 0, 0: 1, 1: 2, 2: 3}[sh['orb']]       #   Fiend): after the vehicles' tiles (pg.s pg_veh)
+        k = postgame.fiend_graphic(rom, sh['orb'])    #   Fiend): after the vehicles' tiles (pg.s pg_veh)
         st_cgb, st_dmg, st_pal = postgame.statue(rom, k)
         place(banks, postgame.STATUE_BANK, 0x4000 + 0x100 * s, st_cgb)
         place(banks, postgame.STATUE_BANK, 0x4400 + 0x100 * s, st_dmg)

@@ -957,8 +957,22 @@ STATUE_BANK = 127               # the statues' tiles (CGB $4000, DMG $4400: 256 
 ST_TILE = 0x70                  # the statue's sprite tiles on the overworld ($70-$7F, after the vehicles')
 
 
+FIEND_OF_ORB = {0: 121, 1: 123, 2: 125, 3: 119}  # orb (FF1 orb_fire .. orb_earth) -> its Fiend's first-fight id:
+                                                 #   Marilith, Kraken, Tiamat, Lich
+
+
+def fiend_graphic(rom, orb):
+    """the fiend picture (0-3, a fiend formation's byte 1) of the Fiend whose orb this is, found in the user's ROM
+    (its order is not the orbs': picture 0 is Marilith, 1 the Lich; owner, 2026-11-29: Earthgift's statue showed
+    Marilith)"""
+    import battle
+    forms = rom.rd(battle.BANK_DOMAINS, battle.FORMATIONS, 128 * 16)
+    e = FIEND_OF_ORB[orb]
+    return next(forms[16 * j + 1] for j in range(128) if forms[16 * j] >> 4 == 3 and forms[16 * j + 2] == e)
+
+
 def statue(rom, k=0):
-    """the statue before a sealed shrine's door: FF1's own Fiend k (Lich 0, Kary 1, Kraken 2, Tiamat 3: fiend picture k,
+    """the statue before a sealed shrine's door: FF1's own fiend picture k (fiend_graphic: 0 Marilith, 1 Lich, 2 Kraken, 3 Tiamat in FF1's ROM;
     the user's ROM) as grey stone, 32 x 32: (CGB tiles, DMG tiles, the OBJ palette 0-3 it uses on the Color)"""
     import battle
     forms = rom.rd(battle.BANK_DOMAINS, battle.FORMATIONS, 128 * 16)
