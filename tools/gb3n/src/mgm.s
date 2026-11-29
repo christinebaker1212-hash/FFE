@@ -775,7 +775,7 @@ mgm_head:   xor a
             ld [u_pool], a
             ld a, [mgm_m]
             ld [u_k], a
-            ld bc, $1008
+            ld bc, $0A08                    ; (x 10: the outline clear of the name)
             call u_pic
             ld a, [mgm_m]
             rrca

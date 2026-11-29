@@ -263,7 +263,7 @@ EQM_SLOT:   db 3, 5, 0, 1, 2                ; (rows -> $6200 slots: equip.s EQ_S
 ; the header: picture, name, job; the labels (the values last: eq_values)
 eq_head:    ld a, [m_i]                     ; (u_pic's member: u_k is the fades' too)
             ld [u_k], a
-            ld bc, $1008                    ; the picture at (16, 8)
+            ld bc, $0A08                    ; the picture at (10, 8): its outline clear of the name
             call u_pic
             ld a, [m_i]
             rrca

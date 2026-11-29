@@ -56,7 +56,7 @@ sts_draw:   call oam_hide
             rrca
             rrca
             ld [sts_o], a
-            ld bc, $1008                    ; the picture, name, job
+            ld bc, $0A08                    ; the picture (10, 8: its outline clear of the name), name, job
             call u_pic
             ld a, [sts_o]
             add a, 6

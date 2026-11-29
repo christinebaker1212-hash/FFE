@@ -191,7 +191,7 @@ ne_scr:     call oam_hide
             xor a
             ld [u_t], a
             call u_mjob
-            ld bc, $1008
+            ld bc, $0A08                    ; (x 10: the outline clear of the name)
             call u_pic
             ld a, 30                        ; the job, the member's number (pool 30-39)
             ld [u_pool], a

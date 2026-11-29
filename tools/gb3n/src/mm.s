@@ -355,6 +355,7 @@ mn_order:   call mn_pick
             ld a, [u_k]
             call mn_px
             call u_pic
+            call u_flush                    ; (its outline with it: ul.s)
             jr mn_order
 
 ; an earlier screen (A = command, B = member): faded out, run with its own setup (menu.s

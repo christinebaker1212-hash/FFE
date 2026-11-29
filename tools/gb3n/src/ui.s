@@ -25,6 +25,7 @@ u_gflat    = $D963
 u_gramp    = $D964
 u_grk      = $D965
 u_fbk      = $D96A              ;   (u_fstrb: the strings' bank)
+UL_JOB     = $DEB0              ; (WRAM 7: each picture slot's job, for its outline: ul.s)
 GR_BASE    = $D380              ;   the ramps (4 x 16 x RGB555; 0 the windows' colour)
 GR_TMP     = $DC00              ;   the records being built (then copied under DI)
 U_FBUF     = $D9A0              ; (WRAM 2: u_fstr's string, 96 bytes)
@@ -157,8 +158,29 @@ u_mpal:     xor a
             cp 4
             jr nz, .m
             ret
-; member u_k's picture as job u_t: its tiles -> U_PIC + 6 m, its colours -> u_palt OBJ m
-u_mjob:     ld a, [u_t]
+; the pictures' outlines (ul.s, bank CODE14) for the canvas about to be sent (not for a tiles-only
+; flush: the canvas stays as shown)
+u_ul:       ld a, [u_tonly]
+            and a
+            ret nz
+            ld a, CODE14
+            ld hl, ul_run
+            jp far_call
+; member u_k's picture as job u_t: its tiles -> U_PIC + 6 m, its colours -> u_palt OBJ m (the job
+; kept for its outline: ul.s UL_JOB, WRAM 7)
+u_mjob:     ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [u_k]
+            add a, low(UL_JOB)
+            ld l, a
+            ld h, high(UL_JOB)
+            ld a, [u_t]
+            ld [hl], a
+            pop af
+            ldh [rSVBK], a
+            ld a, [u_t]
             ld l, a                         ; the tiles: $4000 + $2A0 job = $20 x 21 x job
             ld h, 0
             add hl, hl
@@ -1182,7 +1204,8 @@ u_cfl:      ld bc, 32 * 18
             or c
             jr nz, .l
             ret
-u_cut:      xor a
+u_cut:      call u_ul                       ; (the pictures' outlines first: ul.s)
+            xor a
             ld [m_dirty], a                 ; (a request made while drawing: the cut sends it)
             ld [u_cutp], a
             ldh a, [rSVBK]
@@ -1442,6 +1465,7 @@ u_cut:      xor a
 u_flush:    ld a, [u_cutp]                  ; (a cut pending: u_sout; everything waits for the
             and a                           ;   view to be whole: u_fadein sends it)
             ret nz
+            call u_ul
 u_flush0:   ld a, [u_dlo]
             ld b, a
             ld a, [u_dhi]
