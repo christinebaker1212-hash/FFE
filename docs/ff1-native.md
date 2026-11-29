@@ -1340,4 +1340,7 @@ one reaches parity, so the owner can keep playing).
     statue hidden while a box is open); on the plain Game Boy / Super Game Boy on a screen of their own and back to
     the map (pg_ssay): the overworld's DMG tiles use 237 of 256, no room for the font. Beaten Fiend: the door opens as
     before.
+75. Owner (2026-11-29): Earthgift's statue showed Marilith. FF1's fiend pictures are 0 Marilith, 1 Lich, 2 Kraken, 3 Tiamat;
+    the statues assumed Lich first, so Earthgift (sealed until the Lich) and Hellfire (until Marilith) had each other's.
+    postgame.fiend_graphic now finds the picture of the orb's Fiend in the user's ROM.
 

@@ -1466,7 +1466,8 @@ against any monster met; nothing kept), the Boss Rush (Fiends twice, Chaos; best
 Cornelia's greeter. Fixed on the way: Scarmiglione's second form picture, the Bestiary hanging on B / A after a scroll.
 Strict checker and VRAM checker 0 on Color / DMG / SGB.
 Owner (2026-11-29, Pocket photos), fixed (item 74): sealed shrines' statues block the door; their words readable on the
-plain Game Boy (a screen of their own; the overworld has no room for the font) and clean on the Color.
+plain Game Boy (a screen of their own; the overworld has no room for the font) and clean on the Color. Then (item 75):
+the statues show their own Fiend (Earthgift's showed Marilith; the pictures' order is not the orbs').
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
