@@ -2388,7 +2388,21 @@ cr_name:    call cr_bclr
             ld [hl+], a
             ld a, 2
             ld [hl+], a
-            ld a, 6
+            push hl                         ; (the name centred over "lv": column (18 - length) / 2,
+            ld a, [cr_c5]                   ;   as the cast's names)
+            add a, 6 + 5
+            ld l, a
+            ld h, high(GS + $100)
+            ld b, 6
+.n:         ld a, [hl-]
+            inc a
+            jr nz, .n1
+            dec b
+            jr nz, .n
+.n1:        ld a, 18
+            sub b
+            srl a
+            pop hl
             ld [hl+], a
             ld d, h
             ld e, l
