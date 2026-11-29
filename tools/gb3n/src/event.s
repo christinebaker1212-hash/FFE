@@ -699,7 +699,7 @@ ev_misc:    ld hl, .fx                      ; D0-D3, DA, E0-E2: the field effect
             ld b, $5C
             jr z, ev_pass
             cp $D8
-            jp z, start                     ; D8 reset the game
+            jp z, soft_rst                  ; D8 reset the game (main.s: A = $11, the Color check)
             cp $D9
             jr z, ev_chain
             cp $DB                          ; DB / DC the prologue / epilogue: at the next input

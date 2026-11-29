@@ -483,7 +483,7 @@ read_pad:   ld a, $20
             and $0F                         ;   cart RAM off, sound off, the boot path)
             cp $0F
             ret nz
-            di
+soft_rst:   di                              ; (also event $D8: event.s)
             xor a
             ld [$0000], a
             ldh [rNR52], a
