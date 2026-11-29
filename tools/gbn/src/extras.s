@@ -358,10 +358,9 @@ BS_ST      = bt_stage + 232 ; the stats (20)
 BS_ART     = $C500          ; the picture's cells (tile, attribute; GR_A / GR_B: only used
                             ;   from scr_show on)
 
-bs_main:    call bs_load
-            xor a
-            ld [bs_cur], a
-            ld [bs_top], a
+bs_main:    xor a
+            ld [bs_pg], a
+            call bs_page
 .re:        call bs_lscr
 .l:         ld a, [sf_row]                  ; (the list's rows all up: the hand's rule as
             cp 18                           ;   on every screen again)
@@ -383,6 +382,8 @@ bs_main:    call bs_load
             call bs_pad
             bit 1, a
             jr nz, .bx
+            bit 2, a                        ; SELECT: the other page (Dawn of Souls' monsters,
+            jp nz, .sl                      ;   once one is met)
             bit 0, a
             jr nz, .a
             ld b, a
@@ -405,26 +406,39 @@ bs_main:    call bs_load
             jr nc, .pg
             xor a
             jr .pg
-.pd:        ld a, [bs_top]
+.pd:        ld a, [bs_n]
+            sub BS_ROWS
+            ld c, a                         ; (the last top row)
+            ld a, [bs_top]
             add a, BS_ROWS
-            cp 128 - BS_ROWS + 1
+            cp c
             jr c, .pt
-            ld a, 128 - BS_ROWS
+            ld a, c
 .pt:        ld [bs_top], a
+            ld a, [bs_n]
+            ld c, a
             ld a, [bs_cur]
             add a, BS_ROWS
-            cp 128
+            cp c
             jr c, .pg
-            ld a, 127
+            ld a, c
+            dec a
 .pg:        ld [bs_cur], a
             call bs_fix
             call bs_names
             call bs_upd
             jp .l
 .dn:        inc a
-            jr .w
+            ld hl, bs_n
+            cp [hl]
+            jr c, .mv
+            xor a
+            jr .mv
 .up:        dec a
-.w:         and $7F
+            cp $FF
+            jr nz, .mv
+            ld a, [bs_n]
+            dec a
 .mv:        ld [bs_cur], a
             ld a, [bs_top]
             push af
@@ -439,7 +453,13 @@ bs_main:    call bs_load
 .bx:        call bs_home
             xor a
             ld [sf_hk], a
-            ret
+            jp bs_ff1                       ; (FF1's battle banks again)
+.sl:        call bs_other
+            jp z, .l
+            call bs_home
+            xor a
+            ld [sf_hk], a
+            jp .re
 .a:         call bs_home
             xor a
             ld [sf_hk], a
@@ -496,7 +516,8 @@ bs_fix:     ld a, [bs_cur]
 .x:         ret
 
 ; enemy A met? NZ if so
-bs_seen:    ld b, a
+bs_seen:    call bs_bit
+            ld b, a
             and 7
             ld c, a
             ld a, b
@@ -531,9 +552,17 @@ bs_lscr:    xor a                           ; ($9800 shown; $9C00 to be filled w
             ld bc, $0101
             call pen_at
             ld hl, bs_title
-            call pen_str
-            ld bc, $0C01                    ; met / 128
-            call pen_at
+            ld a, [bs_pg]
+            and a
+            jr z, .t0
+            ld hl, bs_dtl
+.t0:        call pen_str
+            ld bc, $0C01                    ; met / 128 (Dawn of Souls: met / 67 from column 14)
+            ld a, [bs_pg]
+            and a
+            jr z, .c0
+            ld b, $0E
+.c0:        call pen_at
             ld hl, bs_bits
             ld c, 16
             ld e, 0
@@ -546,12 +575,21 @@ bs_lscr:    xor a                           ; ($9800 shown; $9C00 to be filled w
             jr nz, .i
             dec c
             jr nz, .b
+            ld a, [bs_pg]
+            and a
+            jr nz, .cd
             ld a, e
             call nf_a
             ld b, 3
             call pen_num
             ld hl, bs_of
-            call pen_str
+            jr .cs
+.cd:        ld a, e
+            call nf_a
+            ld b, 2
+            call pen_num
+            call bs_dof
+.cs:        call pen_str
             ld bc, $0003
             ld de, $140F
             call scr_win
@@ -621,14 +659,16 @@ bs_names:   xor a
             jr c, .r
             ret
 ; enemy A's name -> BS_NM
-bs_name:    ld l, a
+bs_name:    call bs_sel                     ; (its battle set: bs_loc, bs_bk)
+            ld a, [bs_loc]
+            ld l, a
             ld h, 0
             add hl, hl
             ld de, B_NAMES
             add hl, de
             ld de, BS_NM
             ld bc, 2
-            ld a, BTL_DATA
+            ld a, [bs_bk]
             call far_copy
             ld a, [BS_NM]
             ld l, a
@@ -636,7 +676,7 @@ bs_name:    ld l, a
             ld h, a
             ld de, BS_NM
             ld bc, 20
-            ld a, BTL_DATA
+            ld a, [bs_bk]
             jp far_copy
 bs_title:   db "Bestiary", 0
 bs_of:      db "/128", 0
@@ -644,7 +684,9 @@ bs_unk:     db "- - - - -", 0
 
 ; ---- an entry: the picture and the stats (Chaos: the picture over the top 12 rows)
 bs_entry:   call scr_open
-            ld a, [bs_cur]                  ; the stats
+            ld a, [bs_cur]
+            call bs_sel
+            ld a, [bs_loc]                  ; the stats
             ld l, a
             ld h, 0
             add hl, hl
@@ -658,9 +700,9 @@ bs_entry:   call scr_open
             add hl, de
             ld de, BS_ST
             ld bc, 20
-            ld a, BTL_DATA
+            ld a, [bs_bk]
             call far_copy
-            ld a, [bs_cur]                  ; its record: formation, egp, type
+            ld a, [bs_loc]                  ; its record: formation, egp, type
             ld l, a
             ld h, 0
             add hl, hl
@@ -669,7 +711,7 @@ bs_entry:   call scr_open
             add hl, de
             ld de, bs_rec
             ld bc, 4
-            ld a, BTL_DATA
+            ld a, [bs_bk]
             call far_copy
             ld a, [bs_rec + 2]
             cp 4
@@ -782,12 +824,21 @@ bs_entry:   call scr_open
             ld b, $FF
             bit 5, a
             jr z, .l
-.mv:        ld a, [bs_cur]                  ; the next met one that way (wraps)
+.mv:        ld a, [bs_n]                    ; the next met one that way (wraps)
+            dec a
+            ld c, a
+            ld a, [bs_cur]
             ld e, a
-            ld c, 127
 .nx:        add a, b
-            and $7F
-            push af
+            cp $FF
+            jr nz, .n0
+            ld a, [bs_n]
+            dec a
+.n0:        ld hl, bs_n
+            cp [hl]
+            jr c, .n1
+            xor a
+.n1:        push af
             push bc
             push de
             call bs_seen
@@ -947,7 +998,7 @@ bs_art:     ld a, b
             add hl, de
             ld de, bt_form
             ld bc, 16
-            ld a, BTL_DATA
+            ld a, [bs_bk]
             call far_copy
             ld hl, bt_eid
             ld b, 9
@@ -955,7 +1006,7 @@ bs_art:     ld a, b
 .ce:        ld [hl+], a
             dec b
             jr nz, .ce
-            ld a, [bs_cur]
+            ld a, [bs_loc]
             ld [bt_eid], a
             ld a, [bs_rec + 1]
             ld [bt_egp], a
@@ -972,18 +1023,8 @@ bs_art:     ld a, b
             ld b, 12
             xor a
             call fill32
-            ld a, BTL_DATA                  ; (FF1's battle banks: the title has loaded no map,
-            ldh [hbt_db], a                 ;   so the switchable ones (pg.s pg_lcd) were not set:
-            ld a, BTL6_BANK                 ;   the pictures came from bank 0)
-            ldh [hbt_dom], a
-            ld a, ENEMY_CHR
-            ldh [hbt_cb], a
-            ld a, ESIL_BANK
-            ldh [hbt_sb], a
-            ld a, SGB_BANK
-            ldh [hbt_sgb], a
-            ld a, $23
-            ldh [hbt_fy], a
+            call bs_hbt                     ; (its battle banks: the title has loaded no map, so
+                                            ;   the switchable ones (pg.s pg_lcd) were not set)
             ld a, BTL_BANK
             ld hl, bt_enemy_gfx
             call bank_call
@@ -1163,7 +1204,7 @@ bs_bp:      ld l, a
             add hl, de
             ld de, scr_buf
             ld bc, 4
-            ld a, BTL_DATA
+            ld a, [bs_bk]
             call far_copy
             ld a, $0F
             ld [scr_buf], a
@@ -1197,6 +1238,7 @@ bs_bp:      ld l, a
             jr nz, .c
             ret
 
+section bank 107, $5800                     ; (free space: the first section was full)
 ; ---- cart RAM: the met enemies (bs_load: into bs_bits; bs_mark: from a battle's bt_eid)
 bs_on:      ld a, $0A
             ld [$0000], a
@@ -1239,10 +1281,11 @@ bs_load:    call bs_on
             jr nz, .c
             jp bs_off
 bs_zero:    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-bs_mark:    ldh a, [hbt_db]                 ; (the post-game's monsters: not FF1's ids)
+bs_mark:    ldh a, [hbt_db]                 ; (the post-game's monsters: not FF1's ids: bs_mpg)
             cp BTL_DATA
-            ret nz
-            call bs_on
+            jp nz, bs_mpg
+            ld de, bt_eid
+bs_mk1:     call bs_on                      ; (DE: 9 of FF1's ids, $80 on: none)
             call bs_chk
             jr z, .ok
             ld hl, BS_RAM                   ; (none yet, or damaged: a new record)
@@ -1255,8 +1298,7 @@ bs_mark:    ldh a, [hbt_db]                 ; (the post-game's monsters: not FF1
 .z:         ld [hl+], a
             dec b
             jr nz, .z
-.ok:        ld de, bt_eid
-            ld c, 9
+.ok:        ld c, 9
 .e:         ld a, [de]
             inc de
             cp $80
@@ -1505,7 +1547,8 @@ bs_done:    ld a, [bs_pend]
             and a
             ret z
             call wait_vbl
-            call bs_flip
+            call sf_step                    ; (the rows go up here too: B after an odd number of
+            call bs_flip                    ;   scrolls waited forever for them; found 2026-11-29)
             jr bs_done
 
 section wram, $DA8E
@@ -1569,3 +1612,281 @@ sv_chfix:   ld hl, ch_stats + CH_AIL
             ld l, a
             jr nc, .m                       ; (4 members: $D101, $41, $81, $C1)
             ret
+
+section wram, $CCAC                         ; (free: rammap.py)
+bs_tmp:     ds 9                            ; a post-game battle's enemies: their Bestiary bytes
+bs_pg:      ds 1                            ; the Bestiary's page: 0 FF1's, 1 Dawn of Souls'
+bs_n:       ds 1                            ; its entries (128 / BS_DN)
+bs_loc:     ds 1                            ; the entry's id in its battle set
+bs_bk:      ds 6                            ; its banks: data, domains, graphics, silhouettes, SGB; fy
+bs_shr:     ds 1                            ; its shrine ($FF: FF1's)
+
+section bank 107, $5200                     ; (free space)
+; ---- the Bestiary's Dawn of Souls page (owner, 2026-11-29): the shrines' 50 new monsters and 17
+; bosses, once one is met in battle; only with the user's Dawn of Souls ROM (build.py bs_dos: BS_DN),
+; never part of FF1's 128 (the count, the completion). Seen bits in cart RAM bank 1 BS2_RAM; the
+; entries drawn by the same screens from the battle set that has the monster (bs_dtab)
+BS2_RAM    = $BFA0          ; "DS", 9 bytes (a bit per Dawn of Souls index), a check (xor, $5A)
+DOS_ALL    = 67             ; (the indices: pgbattle.py dos_index; the page lists BS_DN of them)
+bs_ff1b:    db BTL_DATA, BTL6_BANK, ENEMY_CHR, ESIL_BANK, SGB_BANK, $23
+bs_dtl:     db "Dawn of Souls", 0
+bs_of2:     db "/", $30 + BS_DN / 10, $30 + BS_DN % 10, 0
+bs_dof:     ld hl, bs_of2
+            ret
+; the page bs_pg: its count, its bits, the hand on the first row
+bs_page:    ld a, 128
+            ld b, a
+            ld a, [bs_pg]
+            and a
+            ld a, b
+            jr z, .n
+            ld a, BS_DN
+.n:         ld [bs_n], a
+            xor a
+            ld [bs_cur], a
+            ld [bs_top], a
+            ld a, [bs_pg]
+            and a
+            jp z, bs_load
+            call bs_on                      ; Dawn of Souls: 9 bytes, the rest 0
+            ld hl, bs_bits
+            ld b, 16
+            xor a
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            call bs_chk2
+            jr nz, .x
+            ld hl, BS2_RAM + 2
+            ld de, bs_bits
+            ld b, 9
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+.x:         jp bs_off
+; SELECT on the list: the other page; Z if there is none (no Dawn of Souls ROM, or none met yet)
+bs_other:   ld a, [bs_pg]
+            and a
+            jr nz, .ff
+            ld a, BS_DN
+            and a
+            ret z
+            ld a, 1
+            ld [bs_pg], a
+            call bs_page
+            call bs_cnt
+            ld a, e
+            and a
+            jr nz, .ok
+            xor a                           ; (none met: FF1's page kept, where it was)
+            ld [bs_pg], a
+            ld a, [bs_cur]
+            push af
+            ld a, [bs_top]
+            push af
+            call bs_page
+            pop af
+            ld [bs_top], a
+            pop af
+            ld [bs_cur], a
+            xor a
+            ret
+.ff:        xor a
+            ld [bs_pg], a
+            call bs_page
+.ok:        ld a, SFX_MOVE
+            ld [sfx_req], a
+            or 1
+            ret
+; E = the bits set in bs_bits
+bs_cnt:     ld hl, bs_bits
+            ld c, 16
+            ld e, 0
+.b:         ld a, [hl+]
+            ld b, 8
+.i:         rrca
+            jr nc, .n
+            inc e
+.n:         dec b
+            jr nz, .i
+            dec c
+            jr nz, .b
+            ret
+; entry A of the page -> bs_loc, bs_bk, bs_shr (A kept)
+bs_sel:     push af
+            ld b, a
+            ld a, [bs_pg]
+            and a
+            jr nz, .d
+            ld a, b
+            ld [bs_loc], a
+            ld a, $FF
+            ld [bs_shr], a
+            ld hl, bs_ff1b
+            ld de, bs_bk
+            ld bc, 6
+            call memcpy
+            pop af
+            ret
+.d:         ld l, b
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, bs_dtab
+            add hl, de
+            ld a, [hl]                      ; data (and domains), graphics, silhouettes, SGB
+            ld [bs_bk + 1], a
+            ld de, bs_bk
+            ld bc, 1
+            call memcpy
+            inc de
+            ld bc, 3
+            call memcpy
+            ld a, [hl+]
+            ld [bs_loc], a
+            ld a, [hl+]
+            ld [bs_bk + 5], a
+            ld a, [hl]
+            ld [bs_shr], a
+            pop af
+            ret
+; the page's row A -> A = its seen bit (Dawn of Souls: the record's bit index)
+bs_bit:     ld b, a
+            ld a, [bs_pg]
+            and a
+            ld a, b
+            ret z
+            ld l, b
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, bs_dtab + 7
+            add hl, de
+            ld a, [hl]
+            ret
+; the battle's switchable banks from bs_bk (bs_ff1: FF1's, as the field sets them; pg.s pg_lcd)
+bs_ff1:     ld hl, bs_ff1b
+            jr bs_hb
+bs_hbt:     ld hl, bs_bk
+bs_hb:      ld a, [hl+]
+            ldh [hbt_db], a
+            ld a, [hl+]
+            ldh [hbt_dom], a
+            ld a, [hl+]
+            ldh [hbt_cb], a
+            ld a, [hl+]
+            ldh [hbt_sb], a
+            ld a, [hl+]
+            ldh [hbt_sgb], a
+            ld a, [hl]
+            ldh [hbt_fy], a
+            ret
+; Z if the Dawn of Souls record is whole (HL -> its check byte, C the sum)
+bs_chk2:    ld hl, BS2_RAM
+            ld a, [hl+]
+            cp $44
+            ret nz
+            ld a, [hl+]
+            cp $53
+            ret nz
+            ld b, 9
+            ld c, $5A
+.c:         ld a, [hl+]
+            xor c
+            ld c, a
+            dec b
+            jr nz, .c
+            ld a, [hl]
+            cp c
+            ret
+; a post-game battle's enemies marked: each one's byte in its set's table (pgbattle.py: a Dawn of
+; Souls index, or $80 + FF1's id for FF1's monsters met there)
+bs_mpg:     ld hl, bt_eid
+            ld de, bs_tmp
+            ld c, 9
+.g:         ld a, [hl+]
+            push hl
+            push de
+            push bc
+            cp $40
+            jr c, .r
+            pop bc
+            pop de
+            ld a, $FF
+            ld [de], a
+            jr .nx
+.r:         ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld bc, BS_TAB + 3
+            add hl, bc
+            ld bc, 1
+            ldh a, [hbt_db]
+            call far_copy
+            pop bc
+            pop de
+.nx:        inc de
+            pop hl
+            dec c
+            jr nz, .g
+            call bs_on                      ; the Dawn of Souls ones
+            call bs_chk2
+            jr z, .ok
+            ld hl, BS2_RAM                  ; (none yet, or damaged: a new record)
+            ld a, $44
+            ld [hl+], a
+            ld a, $53
+            ld [hl+], a
+            ld b, 10
+            xor a
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+.ok:        ld de, bs_tmp
+            ld c, 9
+.e:         ld a, [de]
+            cp BS_DN
+            jr nc, .n
+            push bc
+            ld b, a
+            and 7
+            ld c, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(BS2_RAM + 2)
+            ld l, a
+            ld h, high(BS2_RAM)
+            ld a, 1
+            inc c
+.s:         dec c
+            jr z, .d
+            add a, a
+            jr .s
+.d:         or [hl]
+            ld [hl], a
+            pop bc
+.n:         ld a, [de]                      ; (then FF1's: $80 + id -> id, others none)
+            cp $FF
+            jr z, .f
+            cp $80
+            jr nc, .f1
+            ld a, $FF
+            jr .f
+.f1:        and $7F
+.f:         ld [de], a
+            inc de
+            dec c
+            jr nz, .e
+            call bs_chk2
+            ld [hl], c
+            call bs_off
+            ld de, bs_tmp                   ; FF1's monsters met in a shrine: FF1's page
+            jp bs_mk1

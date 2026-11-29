@@ -304,6 +304,15 @@ MON_REC = dict({n: 145 + i for i, n in enumerate(NEW_MONSTERS)}, **{n: 128 + i f
                **{'White Dragon': 66, 'Red Dragon': 67, 'Dragon Zombie': 68, 'Green Dragon': 106,
                   'Blue Dragon': 107})
 SECOND_FORM = {'Scarmiglione': 'Scarmiglione '}       # (fought right after the first)
+DOS_N = len(NEW_MONSTERS) + len(BOSSES)                  # the Bestiary's Dawn of Souls page: the new monsters,
+
+
+def dos_index(rec):                                     #   then the bosses
+    return rec - 145 if rec >= 145 else len(NEW_MONSTERS) + rec - 128
+
+
+def dos_names():
+    return NEW_MONSTERS + [b.strip() for b in BOSSES]
 L_SPELL = lambda lv, k: 8 * (lv - 1) + k                # FF1's spell number: level, slot (0-3 white, 4-7 black)
 S_LIT3, S_RUB, S_ICE3, S_FIR3, S_BANE, S_STUN = 44, 45, 52, 36, 37, 47
 S_LIT2, S_ICE2, S_FIR2, S_SLO2, S_FAST, S_STOP, S_ZAP, S_XXXX = 22, 31, 20, 39, 29, 61, 62, 63
@@ -569,16 +578,30 @@ def build(rom, s=0, G=None, banks=None, part=0):
     nt = battle.strtab(0x6200, nms)
     assert len(nt) <= 0x600
     put(0x6200, nt)
+    tab = bytearray(b'\xff\xff\xff\xff' * 64)       # the Bestiary (extras.s): per enemy a formation that shows
+    for pref in ((0, 1), (2,), (3,)):               #   it, its graphic | palette bit, the type, its Dawn of
+        for f, fd in enumerate(forms):              #   Souls index (dos_index) or $80 + FF1's id
+            ty = fd[0] >> 4
+            if ty not in pref: continue
+            for g in range(1 if ty >= 3 else 4):
+                e = fd[2 + g]
+                if e >= len(enemies) or tab[4 * e] != 0xFF or (ty < 3 and fd[6 + g] == 0): continue
+                gr = (fd[1] >> (2 * g)) & 3
+                tab[4 * e:4 * e + 3] = bytes([f, ((gr << 6) | ((fd[13] >> (7 - g)) & 1)) if ty < 3 else 0, ty])
+    erec = {eid[n]: MON_REC[n] for n in names}
+    erec.update({b[1]: MON_REC[b[0]] for b in bosses})
+    for e, rec in erec.items():
+        tab[4 * e + 3] = dos_index(rec) if rec >= 128 else 0x80 | rec
+    put(0x6800, bytes(tab))
     hands = bytearray(10)
+    hands[8:10] = base[0x3FE8:0x3FEA]
     for name, e, p, k, pi, tsa, pic in bosses:
-        if k >= 4:                                   # (the second form: its first form's picture slot)
-            continue
-        put(0x6A00 + 0x50 * k, tsa)
+        assert k <= 4, name                          # (a fifth picture, the second form: TSA slot 4, over FF1's
+        put(0x6A00 + 0x50 * k, tsa)                  #   Chaos TSA (never shown here), its hand in Chaos' place)
         pts = [(x, y) for y in range(64) for x in range(64) if pic[y][x]]
         ys = [y for _, y in pts]; mid = (min(ys) + max(ys)) // 2
         left = min(x for x, y in pts if mid - 6 <= y <= mid + 6)
         hands[2 * k:2 * k + 2] = bytes([left, mid - (16 if name in HANGING else 0)])
-    hands[8:10] = base[0x3FE8:0x3FEA]
     put(0x7FE0, bytes(hands))
     for kd, dom in domains.items():                  # the domains: $5000 + 32 area + 8 band (pg.s pg_dom)
         put(0x5000 + 32 * kd[0] + 8 * kd[1], dom)
@@ -593,4 +616,5 @@ def build(rom, s=0, G=None, banks=None, part=0):
     import sgb
     out[PGB_SGB] = sgb.bank(rom, [(pals[fd[10]], pals[fd[11]]) for fd in forms])
     return dict(banks=out, domains=domains, areas=areas, boss_form0=boss_form0, boss_names=bosses_n,
-                names=[n for n, _ in enemies], hanging=[n in HANGING for n in bosses_n])
+                names=[n for n, _ in enemies], hanging=[n in HANGING for n in bosses_n],
+                recs=[erec[e] for e in range(len(enemies))])

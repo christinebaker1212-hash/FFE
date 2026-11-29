@@ -108,7 +108,33 @@ def pg_defs(rom):
     return ('PG_ON = %d\n' % (1 if postgame.GBA_PATH else 0) +
             'PGM_MAP0 = %d\nPGM_END = %d\nPG_STPAL = %d\n' % (postgame.PG_MAP0, postgame.PG_END,
                                                             postgame.statue(rom)[2]) +
-            src + postgame.text_source() + postgame.items_source() + pg_people(rom))
+            src + postgame.text_source() + postgame.items_source() + pg_people(rom) + bs_dos(rom))
+
+
+def bs_dos(rom):
+    """the Bestiary's Dawn of Souls page (extras.s): per monster (pgbattle.dos_index) the battle set that has it
+    first: its data, domain, graphics, silhouette and Super Game Boy banks, its id there, the fiend picture's
+    first cell, the shrine (BS_DN 0 without the GBA ROM: no page)"""
+    import postgame, pgbattle
+    out = ['section bank 107, $6C00', 'bs_dtab:']
+    if not postgame.GBA_PATH:
+        return '\n'.join(['BS_DN = 0'] + out + ['            ds 8']) + '\n'
+    t = [None] * pgbattle.DOS_N
+    for s, part, bk, r in postgame.battles(rom):
+        db, cb, sb, sgb = bk
+        for e, rec in enumerate(r['recs']):
+            if rec < 128: continue
+            k = pgbattle.dos_index(rec)
+            if t[k] is None:
+                fy = 0x23
+                if e >= len(r['recs']) - len(r['boss_names']):
+                    b = e - (len(r['recs']) - len(r['boss_names']))
+                    fy = 0x03 if r['hanging'][b] else 0x23
+                t[k] = [db, cb, sb, sgb, e, fy, s, k]
+    have = [k for k in range(pgbattle.DOS_N) if t[k] is not None]   # (only those met in some battle set:
+    for k in have:                                                    #   Poison Naga is in none)
+        out.append('            db ' + ', '.join('$%02X' % v for v in t[k]))
+    return '\n'.join(['BS_DN = %d' % len(have)] + out) + '\n'
 
 
 def pg_people(rom):
