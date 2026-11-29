@@ -26,6 +26,8 @@ ul_k       = $DEBD
 ul_cx      = $DEBE
 ul_mb      = $DEC0              ; a mask row shifted to the cells (4)
 ul_src     = $DEC4              ; (2)
+ul_ccy     = $DEC6              ; the cell row cached in UL_CH ($FF: none)
+UL_CH      = $DEC8              ; per k: 1 (HL lo, hi), $FF (no tile), 0 (not looked up yet)
 UL_CELL    = $DF00              ; 60 x: the cell's offset (lo, hi), its tile, the outline's tile
 UL_NC      = 60
 UL_USED    = $DC00              ; per pool slot: in the canvas (u_cut's U_FL, set up after this)
@@ -247,6 +249,8 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             srl a
             srl a
             ld [ul_bx], a
+            ld a, $FF                       ; (no cell row cached)
+            ld [ul_ccy], a
             xor a
 .row:       ld [ul_r], a
             call ul_mrow                    ; ul_mb = the outline of mask row r, at the cells
@@ -265,7 +269,23 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             srl a
             srl a
             ld [ul_cy], a
+            ld hl, ul_ccy                   ; (a new cell row: its cells looked up afresh)
+            cp [hl]
+            jr z, .kc
+            ld [hl], a
+            ld hl, UL_CH
             xor a
+            ld [hl+], a
+            inc hl
+            inc hl
+            ld [hl+], a
+            inc hl
+            inc hl
+            ld [hl+], a
+            inc hl
+            inc hl
+            ld [hl], a
+.kc:        xor a
 .k:         ld [ul_k], a
             add a, low(ul_mb)
             ld l, a
@@ -280,8 +300,39 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             cp 20
             jr nc, .kn
             ld [ul_cx], a
+            ld a, [ul_k]                    ; (cached for this cell row?)
+            ld b, a
+            add a, a
+            add a, b
+            add a, low(UL_CH)
+            ld l, a
+            ld h, high(UL_CH)
+            ld a, [hl]
+            and a
+            jr z, .look
+            inc a
+            jr z, .kn                       ; ($FF: no tile)
+            inc hl
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jr .have
+.look:      push hl
             call ul_cell                    ; HL = the cell's own tile (carry: none)
-            jr c, .kn
+            pop de
+            jr nc, .ok
+            ld a, $FF
+            ld [de], a
+            jr .kn
+.ok:        ld a, 1
+            ld [de], a
+            inc de
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+.have:
             ld a, [ul_ty]
             add a, a
             add a, l

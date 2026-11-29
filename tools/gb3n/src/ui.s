@@ -24,6 +24,7 @@ u_gc       = $D960              ;   (u_gbase: the colour r, g, b; flat: the grad
 u_gflat    = $D963
 u_gramp    = $D964
 u_grk      = $D965
+u_gnr      = $D96B              ;   (u_grramp: the ramps in use x 16: 16, or 64 on the file screen)
 u_fbk      = $D96A              ;   (u_fstrb: the strings' bank)
 UL_JOB     = $DEB0              ; (WRAM 7: each picture slot's job, for its outline: ul.s)
 GR_BASE    = $D380              ;   the ramps (4 x 16 x RGB555; 0 the windows' colour)
@@ -326,6 +327,15 @@ u_fadeout:  call u_sv2
             dec a
             cp $FF
             jr nz, .o
+            ld a, [wp_on]                   ; (black now: the gradient's line interrupts paused
+            cp 2                            ;   while the next view is drawn, back at the fade-in)
+            ret nz
+            xor a
+            ld [wp_on], a
+            ld a, WIN_LINE - 1
+            ldh [rLYC], a
+            ld a, 1
+            ldh [gr_held], a
             ret
 u_fadein:   ld a, [u_cutp]                  ; (after u_sout: the cut, no fade)
             and a
@@ -333,7 +343,17 @@ u_fadein:   ld a, [u_cutp]                  ; (after u_sout: the cut, no fade)
          ld hl, pal_sh                   ; (from black)
             ld de, 128
             call memclr
-u_fadein0:  ld a, 1
+u_fadein0:  ldh a, [gr_held]                ; (the gradient back, if paused at the fade-out)
+            and a
+            jr z, .h
+            xor a
+            ldh [gr_held], a
+            ld a, [wp_on]
+            and a
+            jr nz, .h
+            ld a, 2
+            ld [wp_on], a
+.h:         ld a, 1
 .i:         push af
             call u_pstep
             pop af
@@ -480,6 +500,8 @@ u_cls:      ld a, 2
             ld [u_dhi], a
             ld [GR_NW], a                   ; (the gradient's windows: none yet)
             ld [u_gramp], a
+            ld a, 16
+            ld [u_gnr], a
             ret
 
 ; a window: B, C = left, top cell; D, E = width, height (its rows kept for the gradient)
@@ -1669,9 +1691,9 @@ u_gbase:    ld c, 0
             pop de
             ret
 ; the ramp at the fade's step u_k -> GR_RMP (WRAM 2 selected)
-u_grramp:   ld hl, GR_BASE                  ; (the four ramps)
+u_grramp:   ld hl, GR_BASE                  ; (the ramps in use: u_gnr)
             ld de, GR_RMP
-            ld a, 64
+            ld a, [u_gnr]
 .l:         push af
             ld a, [hl+]
             ld c, a
@@ -1716,7 +1738,9 @@ u_gron:     ld a, [opt_grad]
             ld a, 2
             ld [wp_on], a
             ret
-u_groff:    ld a, [wp_on]                   ; (off: the frame's sound at its own line again)
+u_groff:    xor a                           ; (not back at the fade-in either)
+            ldh [gr_held], a
+            ld a, [wp_on]                   ; (off: the frame's sound at its own line again)
             cp 2
             ret nz
             xor a

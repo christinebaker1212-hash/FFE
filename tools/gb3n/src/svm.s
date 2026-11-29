@@ -234,6 +234,8 @@ svm_scr:    call oam_hide
             inc a
             cp 3
             jr nz, .f
+            ld a, 64                        ; (the four ramps through the fades)
+            ld [u_gnr], a
             ld a, [wp_on]                   ; (the gradient on: the files' colours show)
             and a
             jr nz, .g

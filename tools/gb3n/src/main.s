@@ -1890,3 +1890,4 @@ wa_hi:      ds 1
 wa_bk:      ds 1
 wa_ok:      ds 1
 msg_skp:    ds 1                            ; (btlmsg.s: a message not shown: its wait too)
+gr_held:    ds 1                            ; (ui.s: the menus' gradient paused while the screen is black)
