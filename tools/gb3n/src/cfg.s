@@ -225,6 +225,19 @@ cf_defs:    ld a, 2
             ld [win_b], a
             ret
 
+; the title (boot, soft reset, game over) and so a new game: the default window colour and gradient,
+; not the last file's (FF1's rule, owner 2026-11-29; a file brings its own when loaded: save.s)
+cfg_defwin: xor a
+            ld [opt_grad], a
+            ld hl, CF_WIN
+            ld a, [hl+]
+            ld [win_r], a
+            ld a, [hl+]
+            ld [win_g], a
+            ld a, [hl]
+            ld [win_b], a
+            ret
+
 ; ---- the screen (owner, 2026-11-28: a beautiful Config): the title with where you are (Config, or
 ; Config > the page), the settings one a row with their values as gauges (pips for the speeds and the
 ; volume, a bar in its own colour for red / green / blue), arrows either side of the value at the

@@ -23,7 +23,10 @@ tl_flow:    call menu_pals                  ; (window palette 7, the font in ban
             call sus_erase
             ld a, 2
             jr .out
-.nosus:     call tl_prophecy
+.nosus:     ld a, CODE11                    ; (the default window colour: cfg.s cfg_defwin)
+            ld hl, cfg_defwin
+            call far_call
+            call tl_prophecy
 .menu:      ld a, CODE11                    ; the file screen (svm.s)
             ld hl, svm_load
             call far_call
