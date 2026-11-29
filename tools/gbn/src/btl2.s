@@ -2146,7 +2146,7 @@ bt_ch_exit: xor a
 
 ; victory (FF1 EndOfBattleWrapUp): the monsters were wiped out; the experience of the defeated
 ; divided by the members standing (at least 1), the gold to the party
-bt_victory: call bt_msg_new
+bt_victory: call bt_vchk                    ; (the Arena / Boss Rush: no reward, extras.s ar_on)
             ld a, 61                        ; "The monsters " + "were wiped out"
             call bt_mtext
             ld hl, bt_sbuf

@@ -12,6 +12,7 @@
  *   w PATH        start recording the sound (WAV 48 kHz stereo 16-bit) -> "ok CORE_RATE"
  *   W             stop recording                                       -> "ok"
  *   S PATH / L PATH  save / load a state                               -> "ok" / "err"
+ *   C OFF HEX     write bytes into the cartridge RAM (same offsets as c)   -> "ok"
  *   c OFF N       read N bytes of the cartridge RAM (battery RAM, all banks: bank x $2000
  *                 + offset) (hex)                                      -> hex bytes
  *   v             VRAM/OAM checker: CPU writes the hardware dropped (VRAM in mode 3, OAM in
@@ -156,11 +157,11 @@ int main(int argc, char** argv) {
 	if (!p_retro_load_game(&gi)) { fprintf(stderr, "load failed\n"); return 1; }
 	struct retro_system_av_info av; p_retro_get_system_av_info(&av);
 	rate = (int) (av.timing.sample_rate + 0.5);
-	long frame_no = 0; char line[512];
+	long frame_no = 0; char line[2048];
 	setvbuf(stdout, NULL, _IOLBF, 0);
 	while (fgets(line, sizeof line, stdin)) {
-		char cmd[8] = {0}, a1[400] = {0}, a2[64] = {0};
-		int n = sscanf(line, "%7s %399s %63s", cmd, a1, a2);
+		char cmd[8] = {0}, a1[400] = {0}, a2[1024] = {0};
+		int n = sscanf(line, "%7s %399s %1023s", cmd, a1, a2);
 		if (n < 1) continue;
 		if (!strcmp(cmd, "f")) {
 			int k = atoi(a1); keys = n > 2 && a2[0] != '-' ? parse_keys(a2) : 0;
@@ -206,6 +207,12 @@ int main(int argc, char** argv) {
 			if (cnt == 0) printf("%zu", sl);
 			for (int i = 0; i < cnt; i++) printf("%02X", sr && off + i < sl ? sr[off + i] : 0xFF);
 			printf("\n");
+		} else if (!strcmp(cmd, "C")) {             /* C OFF HEX: write bytes into the cartridge RAM (tests) */
+			uint8_t* sr = (uint8_t*) p_retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
+			size_t sl = p_retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
+			unsigned off = strtoul(a1, 0, 16); size_t m = strlen(a2) / 2;
+			for (size_t i = 0; i < m && sr && off + i < sl; i++) { unsigned v; sscanf(a2 + 2 * i, "%2x", &v); sr[off + i] = (uint8_t) v; }
+			printf("ok\n");
 		} else if (!strcmp(cmd, "v")) printf("%u\n", vchk_n ? *vchk_n : 0);
 		else if (!strcmp(cmd, "q")) break;
 		else printf("?\n");

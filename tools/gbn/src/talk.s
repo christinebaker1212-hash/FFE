@@ -45,7 +45,7 @@ talk_obj:   call pg_tkchk                   ; (talk_slot = L; the post-game's or
             ld l, a
             jp hl
 
-talk_tbl:   dw t_none, t_king, t_garland, t_princess1, t_bikke, t_elfdoc, t_elfprince, t_astos
+talk_tbl:   dw t_ring, t_king, t_garland, t_princess1, t_bikke, t_elfdoc, t_elfprince, t_astos
             dw t_nerrick, t_smith, t_matoya, t_unne, t_vampire, t_sarda, t_bahamut, t_ifvis
             dw t_subeng, t_cubebot, t_princess2, t_fairy, t_titan, t_canoesage, t_norm, t_replace
             dw t_fight, t_none, t_ifitem, t_invis, t_ifbridge, t_ifevent, t_gobridge, t_4orb

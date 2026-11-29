@@ -879,6 +879,10 @@ def names_patch(rom):
     """the new items in the names bank (names.py): names, prices, the gear's stats (from the user's GBA ROM)"""
     import names
     names.EXTRA = {256 + k: ('item', c[0]) for k, c in enumerate(NEW_CONS)}
+    import cert                                     # (the Bestiary's reward: with or without the GBA ROM)
+    names.ARMOUR_EXTRA[cert.RING_ID] = cert.RING_STATS
+    names.OVERRIDE[armour_code(cert.RING_ID)] = ('bracelet', cert.RING_NAME)
+    names.PRICE[armour_code(cert.RING_ID)] = 2
     if not GBA_PATH: return
     G = gba.Gba(GBA_PATH)
     inames = gba.item_names(G)

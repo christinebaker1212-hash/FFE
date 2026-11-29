@@ -4,7 +4,7 @@ $5880 per formation (128) the enemy palette's colours 1-3 (RGB555: per DMG shade
 formation's colour in that shade, battle.dmg_shades' grouping; $6000 / $6300 the same from palette
 A / B alone, for battles whose enemies use only one), $5B80 fixed palettes
 (4 colours each: menus, battle windows, the party column, the world map), $5C00 the border's
-colours per region (owner's list, 2026-11-24: 9 x 32 bytes, palette 4: colours 1-5 change, the
+colours per region (owner's list, 2026-11-24: 10 x 32 bytes (the 10th: gold, extras.s tm_draw), palette 4: colours 1-5 change, the
 frame's whites and the crystals stay), $5E00 the region of each map (61)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -89,7 +89,8 @@ REGION_COLS = [
     [(22, 4, 10), (48, 8, 20), (80, 14, 34), (150, 30, 60), (200, 60, 90)],       # 6 Chaos
     [(10, 22, 30), (24, 48, 64), (40, 80, 104), (110, 170, 210), (170, 220, 245)],  # 7 ice
     [(30, 8, 4), (64, 16, 8), (100, 28, 12), (190, 60, 30), (240, 110, 50)],      # 8 volcano
-]
+    [(40, 28, 6), (90, 64, 14), (150, 110, 24), (210, 160, 40), (250, 215, 90)],  # 9 gold (the title once
+]                                                                                 #   the Bestiary is complete)
 
 
 def region_of(m, name):
