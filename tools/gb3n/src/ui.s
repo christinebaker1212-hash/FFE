@@ -24,6 +24,7 @@ u_gc       = $D960              ;   (u_gbase: the colour r, g, b; flat: the grad
 u_gflat    = $D963
 u_gramp    = $D964
 u_grk      = $D965
+u_fbk      = $D96A              ;   (u_fstrb: the strings' bank)
 GR_BASE    = $D380              ;   the ramps (4 x 16 x RGB555; 0 the windows' colour)
 GR_TMP     = $DC00              ;   the records being built (then copied under DI)
 U_FBUF     = $D9A0              ; (WRAM 2: u_fstr's string, 96 bytes)
@@ -677,7 +678,7 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
             add a, 3
             ld [u_pen], a
             jr .ch
-.gl:        cp $D0
+.gl:        cp $D8                         ; (the menus' glyphs: ui.py MENU_LAST)
             jr nc, .ch
             push hl
             call u_glyph
@@ -726,7 +727,7 @@ u_meas:     ld e, 0
             add a, 3
             ld e, a
             jr .c
-.g:         cp $D0
+.g:         cp $D8
             jr nc, .c
             push hl
             call u_gptr
@@ -1866,20 +1867,25 @@ u_grbuild:  call u_sv2
 
 ; string A of table HL in bank CODE12 (ui.py: place names, FF3's messages) -> U_FBUF (WRAM 2),
 ; HL = U_FBUF
-u_fstr:     ld e, a
+u_fstr:     push af                         ; (CODE12's tables)
+            ld a, CODE12
+            ld [u_fbk], a
+            pop af
+; the same from bank u_fbk (Config's help: CODE10)
+u_fstrb:    ld e, a
             ld d, 0
             add hl, de
             add hl, de
-            ld a, CODE12
+            ld a, [u_fbk]
             call rd_byte
             push af
-            ld a, CODE12
+            ld a, [u_fbk]
             call rd_byte
             ld h, a
             pop af
             ld l, a
             ld de, U_FBUF
-.c:         ld a, CODE12
+.c:         ld a, [u_fbk]
             call rd_byte
             ld [de], a
             inc de

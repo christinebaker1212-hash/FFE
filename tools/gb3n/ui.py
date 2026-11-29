@@ -52,13 +52,27 @@ def width(s):
 
 ARROW = 0xC9                    # (a code FF3's font leaves free: our arrow for the previews)
 ARROW_G = ["....", "#...", ".#..", "..#.", ".#..", "#...", "...."]
+# Config's gauges (owner, 2026-11-28: a beautiful Config): codes $D0-$D4, the menus' table only
+# (ui.s takes glyphs up to $D7; the battle windows' copy stops at $CF)
+PIP_ON, PIP_OFF, BAR_ON, BAR_OFF, LARROW = 0xD0, 0xD1, 0xD2, 0xD3, 0xD4
+GAUGE = {PIP_ON: ["...", "###", "###", "###", "###", "###", "..."],
+         PIP_OFF: ["...", "###", "#.#", "#.#", "#.#", "###", "..."],
+         BAR_ON: [".", "#", "#", "#", "#", "#", "."],
+         BAR_OFF: [".", ".", ".", ".", ".", "#", "."],
+         LARROW: ["...", "..#", ".#.", "#..", ".#.", "..#", "..."]}
+MENU_LAST = 0xD7
 
 
-def glyphs():
+def glyphs(last=LAST):
     out = bytearray()
-    for c in range(FIRST, LAST + 1):
+    for c in range(FIRST, last + 1):
         if c == ARROW:
             cols = [[1 if y < 7 and ARROW_G[y][x] == '#' else 0 for y in range(8)] for x in range(3)]
+        elif c in GAUGE:
+            g = GAUGE[c]
+            cols = [[1 if y < 7 and g[y][x] == '#' else 0 for y in range(8)] for x in range(len(g[0]))]
+        elif c > LAST:
+            cols = []
         else:
             cols = glyph_cols(text.DEC.get(c, ''))
         assert len(cols) <= 8, (hex(c), len(cols))
@@ -187,6 +201,40 @@ def divider_tiles(rom):
     return comp(0xFD, 0xF8) + comp(0xFC, 0xF7)
 
 
+# Config's help line for each setting (cfg.s ids 0-11), shown under the list for the row at the hand
+CFG_HELP = [
+    "The pace of battle messages. The more bars, the faster they pass.",
+    "How quickly letters appear in message boxes.",
+    "The volume of the music and sound effects.",
+    "Dashing with B, and where the battle cursor starts.",
+    "The colour of the windows, and their gradient.",
+    "Puts every setting back the way it was at first.",
+    "On: hold B to dash on maps and in towns.",
+    "Remember: each member's battle cursor starts on the command chosen last.",
+    "How much red is in the windows' colour.",
+    "How much green is in the windows' colour.",
+    "How much blue is in the windows' colour.",
+    "On: windows shade from light at the top to dark at the bottom.",
+]
+
+
+def cfg_help_data():
+    """Config's help texts (bank CODE10: build.py)"""
+    return strtab('U_CFH', [cfg_help(h) for h in CFG_HELP])
+
+
+def cfg_help(t):
+    """a help text wrapped to the help window's 144 pixels, lines split by $01 (3 at most)"""
+    lines, cur = [], []
+    for wd in t.split():
+        if cur and width(text.encode(' '.join(cur + [wd]))) > 144:
+            lines.append(' '.join(cur)); cur = []
+        cur.append(wd)
+    lines.append(' '.join(cur))
+    assert len(lines) <= 3, t
+    return b'\x01'.join(text.encode(x) for x in lines)
+
+
 def code_data(rom, rgb555, group_world, bank, bank12):
     import re
     import menu
@@ -198,7 +246,7 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     cmds = [w.rstrip(b'\xFF') for w in cmds] + [text.encode(GB_WORDS['U_CONFIG']),
                                                   text.encode(menu.GB_TEXT['s_sus'])]
     cmds[3] = text.encode('Status')                     # (FF3 draws it in tiles $E1-$E4)
-    src = db('U_GLY', glyphs()) + db('U_PALS', palettes(rom, rgb555))
+    src = db('U_GLY', glyphs(MENU_LAST)) + db('U_PALS', palettes(rom, rgb555))
     src += db('U_PFREE', rom.b(0x2E, 0x9E4A, 4)) + db('U_PJOB', rom.b(0x2E, 0x9E4E, 22))
     src += strtab('U_JOBN', [text.encode(n) for n in names])
     src += strtab('U_CMD', cmds)
