@@ -11,7 +11,8 @@ and the end credits), made at build time from the user's English NES ROM.
   (1F/A27D, RLE with a byte table); here they are decompressed by the build.
 - The text pages (1F/A5A6 page table, 1F/A5DF text pointers, the English pages in banks 90/91):
   laid out for the GB view (20 x 18 cells at the scene's camera) as blocks of rows (screen row,
-  row count, 20 tiles a row). The staff pages as they are (FF3's columns minus the camera's);
+  row count, 20 tiles a row). The staff pages as FF3 lays them out, centred as a block (a page wider
+  than 18 columns: the role over the name);
   the story pages re-wrapped at 18 columns from the script (script/ff3/epilogue.json, the same
   text the English NES pages hold) and centred."""
 import json, os, re, textwrap
@@ -128,6 +129,23 @@ def centred(lines, top, height):
     return block(rows, top, height)
 
 
+def staff_page(rom, t):
+    """a staff page as the NES lays it out, centred in the 20 columns as a block (the lines keep
+    their alignment); a page wider than 18 columns (one role and name) as the role over the name,
+    each centred"""
+    ls = nes_page(rom, t)
+    c0 = min(c for _, c, _ in ls)
+    c1 = max(c + len(tt) for _, c, tt in ls)
+    if c1 - c0 > 18:
+        assert len(ls) == 1, ls
+        tt = bytes(ls[0][2])
+        k = tt.index(BLANK)
+        role, name = tt[:k], tt[k:].lstrip(bytes([BLANK]))
+        return [(1, (20 - len(role)) // 2, role), (3, (20 - len(name)) // 2, name)]
+    sh = (20 - (c1 - c0)) // 2 - c0
+    return [(dr, c + sh, tt) for dr, c, tt in ls]
+
+
 def pages(rom):
     """the GB page blocks by FF3's page index (1F/A5A6: column, row, text id)"""
     tab = [rom.b(B1F, 0xA5A6 + 3 * i, 3) for i in range(20)]
@@ -142,10 +160,10 @@ def pages(rom):
             out.append(block(rows, row + 1 - camr, 1))
         elif idx < 13:                                  # staff pages / the opening story
             if tid <= 8:
-                ls = nes_page(rom, tid)
+                ls = staff_page(rom, tid)
                 n = len(ls)
                 r0 = 7 + (11 - (2 * n - 1)) // 2
-                rows = {r0 + (dr - 1): (c - camc, bytes(t)) for dr, c, t in ls}
+                rows = {r0 + (dr - 1): (c, bytes(t)) for dr, c, t in ls}
                 out.append(block(rows, 7, 11))
             else:
                 out.append(centred(story_lines(tid - 9), 7, 11))

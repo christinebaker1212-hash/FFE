@@ -70,6 +70,25 @@ WIN_ROWS   = 6                  ; the dialogue box: 6 rows of the window layer (
 WIN_LINE   = 48                 ;   the first screen line under it
 QMAX       = 32                 ; queued metatiles (a column / row of the view: 12)
 
+section bank 0, $0000
+; WRAM banks 7-1 (ends on bank 1) and HRAM cleared at boot (Lot Check)
+wram_clr:   ld b, 7
+.wb:        ld a, b
+            ldh [rSVBK], a
+            ld hl, $D000
+            xor a
+.wc:        ld [hl+], a
+            bit 5, h                        ; (to $E000)
+            jr z, .wc
+            dec b
+            jr nz, .wb
+            inc b
+            ld a, b
+            ldh [rSVBK], a
+            ld hl, $FF80
+            ld de, $7F
+            jp memclr
+
 section bank 0, $0040
             jp vblank
 section bank 0, $0048
@@ -106,9 +125,7 @@ start:      di
             ld a, b
             or c
             jr nz, .clr
-            ld hl, $FF80
-            ld de, $7F
-            call memclr
+            call wram_clr                   ; (WRAM 2-7, HRAM)
             ld a, 1
             ldh [rVBK], a
             ld hl, $8000

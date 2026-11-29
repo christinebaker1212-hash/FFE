@@ -51,6 +51,7 @@ cs_init:    push bc
             ld [cs_b6], a
             ld [cs_b7], a
             ld [cs_slow], a
+            ld [cs_grey], a
             call cs_palc
             ld a, [cs_cx]
             ldh [scx], a
@@ -1323,9 +1324,11 @@ cut_end:    ld bc, 48 * 256 + 40
             ld [en_f], a
             ld [en_sx], a
             ld [cs_grey], a
+            ld [ew_n], a
             call cs_vblc
-.w:         call cs_vbl                     ; 1F/B5D6 the band grows a line a frame each way
-            call en_wipe
+.w:         call en_wipe                    ; 1F/B5D6 the band grows a line a frame each way
+            call cs_vbl
+            call en_wdma
             ld hl, en_90
             inc [hl]
             inc [hl]
@@ -1465,7 +1468,7 @@ en_wipe:    ld a, [en_f]
             jr c, .t
             dec [hl]
             ld a, [hl]
-            call en_row
+            call en_rowq
 .t:         ld a, [en_f]
             add a, 120
             rrca
@@ -1479,8 +1482,114 @@ en_wipe:    ld a, [en_f]
             ret nc
             inc [hl]
             ld a, [hl]
-            jp en_row
+            jp en_rowq
 .out:       db 0, 1, 2, 3, 4, 23, 24, 25, 26, 27, 28, 29
+; the wipe's rows (LCD on): picture row A queued in EW_BUF (32 tiles, 32 attributes a row, at
+; most 2 a frame), sent by en_wdma in the V-Blank
+EW_BUF     = $DD00
+en_rowq:    push af
+            ld a, [ew_n]
+            ld e, a
+            inc a
+            ld [ew_n], a
+            ld d, 0                         ; DE = n: its destination ew_dst + 2 n, buffer + 64 n
+            ld hl, ew_dst
+            add hl, de
+            add hl, de
+            ld b, h
+            ld c, l
+            swap e
+            sla e
+            sla e                           ; (64 n: n is 0 or 1)
+            ld hl, EW_BUF
+            add hl, de
+            ld d, h
+            ld e, l
+            pop af
+            push de
+            push bc
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            push hl
+            ld bc, $9800
+            add hl, bc
+            ld a, l
+            pop bc                          ; (BC = 32 A)
+            pop hl                          ; HL = the destination's slot
+            ld [hl+], a
+            ld a, b
+            add a, high($9800)
+            ld [hl], a
+            ld a, [en_src]
+            ld l, a
+            ld a, [en_src + 1]
+            ld h, a
+            add hl, bc
+            pop de
+            push hl
+            push de
+            ld bc, 32
+            ld a, CUTD
+            call rd_copy
+            pop hl
+            ld bc, 32
+            add hl, bc
+            ld d, h
+            ld e, l
+            pop hl
+            ld bc, 960
+            add hl, bc
+            ld bc, 32
+            ld a, CUTD
+            jp rd_copy
+; the queued rows -> the BG map (tiles in VRAM bank 0, attributes in bank 1: HDMA in the V-Blank)
+en_wdma:    ld a, [ew_n]
+            and a
+            ret z
+            ld b, a
+            xor a
+            ld [ew_n], a
+            ld hl, ew_dst
+            ld de, EW_BUF
+.r:         ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            push hl
+            ld h, a
+            ld l, c                         ; HL = the BG map row
+            xor a
+            call .dma
+            ld a, 1
+            call .dma
+            pop hl
+            dec b
+            jr nz, .r
+            xor a
+            ldh [rVBK], a
+            ret
+.dma:       ldh [rVBK], a                   ; 32 bytes DE -> HL, DE += 32
+            ld a, d
+            ldh [rHDMA1], a
+            ld a, e
+            ldh [rHDMA2], a
+            ld a, h
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            ld a, 1
+            ldh [rHDMA5], a
+            ld a, e
+            add a, 32
+            ld e, a
+            ret nc
+            inc d
+            ret
+
 ; picture row A -> the BG map (tiles, then the CGB attributes)
 en_row:     ld l, a
             ld h, 0
@@ -2498,6 +2607,8 @@ en_x:       ds 1
 en_y:       ds 1
 cs_c8:      ds 1
 cs_grey:    ds 1
+ew_n:       ds 1                ; the wipe's queued rows (en_rowq)
+ew_dst:     ds 4
 cr_c0:      ds 1
 cr_c1:      ds 1
 cr_c2:      ds 1
