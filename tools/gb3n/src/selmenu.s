@@ -281,6 +281,19 @@ sus_save:   ld a, $0A
             inc hl
             jr .p
 .pd:
+            ld hl, $B000                    ; (Lot Check: the point checked: $B7FE = the complement
+            ld bc, $07FE                    ;   of the sum of $B000-$B7FD)
+            ld e, 0
+.sm:        ld a, [hl+]
+            add a, e
+            ld e, a
+            dec bc
+            ld a, b
+            or c
+            jr nz, .sm
+            ld a, e
+            cpl
+            ld [hl+], a
             ld a, SUS_MAGIC
             ld [$B7FF], a
             xor a

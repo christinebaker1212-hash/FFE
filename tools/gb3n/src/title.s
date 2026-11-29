@@ -50,11 +50,27 @@ tl_flow:    ld a, CODE11                    ; the default window colour and grad
             ret
 
 ; ---- the suspend point (cart RAM bank 0 $B000-$B7FF: selmenu.s sus_save)
-sus_check:  call sus_on                     ; carry if none
-            ld a, [$B7FF]
+sus_check:  call sus_on                     ; carry if none (or damaged: the sum of $B000-$B7FE
+            ld a, [$B7FF]                   ;   is $FF, selmenu.s sus_save)
             cp SUS_MAGIC
+            jr nz, .no
+            ld hl, $B000
+            ld bc, $07FF
+            ld e, 0
+.s:         ld a, [hl+]
+            add a, e
+            ld e, a
+            dec bc
+            ld a, b
+            or c
+            jr nz, .s
+            ld a, e
+            inc a
+            jr nz, .no
             call sus_off
-            ret z
+            and a
+            ret
+.no:        call sus_off
             scf
             ret
 sus_on:     xor a

@@ -20,6 +20,7 @@
  *   w PATH        start recording the sound (WAV 48 kHz stereo 16-bit) -> "ok CORE_RATE"
  *   W             stop recording                                       -> "ok"
  *   S PATH / L PATH  save / load a state                               -> "ok" / "err"
+ *   C OFF HEX     write the bytes HEX to the cartridge RAM (offset as c)
  *   c OFF N       read N bytes of the cartridge RAM (battery RAM, all banks: bank x $2000
  *                 + offset) (hex)                                      -> hex bytes
  *   v             VRAM/OAM checker: CPU writes the hardware dropped (VRAM in mode 3, OAM in
@@ -234,6 +235,17 @@ int main(int argc, char** argv) {
 			if (cmd[0] == 'S') { if (p_retro_serialize(b, sz)) { FILE* f = fopen(a1, "wb"); if (f) { fwrite(b, 1, sz, f); fclose(f); ok = 1; } } }
 			else { FILE* f = fopen(a1, "rb"); if (f) { ok = fread(b, 1, sz, f) == sz && p_retro_unserialize(b, sz); fclose(f); } }
 			free(b); printf(ok ? "ok\n" : "err\n");
+		} else if (!strcmp(cmd, "C")) {             /* C OFF HEX: write bytes to the cartridge RAM */
+			char a3[2048] = {0};
+			sscanf(line, "%7s %399s %2047s", cmd, a1, a3);
+			uint8_t* sr = (uint8_t*) p_retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
+			size_t sl = p_retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
+			unsigned off = strtoul(a1, 0, 16);
+			for (size_t i = 0; a3[2 * i] && a3[2 * i + 1]; i++) {
+				char hx[3] = {a3[2 * i], a3[2 * i + 1], 0};
+				if (sr && off + i < sl) sr[off + i] = (uint8_t) strtoul(hx, 0, 16);
+			}
+			printf("ok\n");
 		} else if (!strcmp(cmd, "c")) {             /* c OFF N: the cartridge RAM */
 			uint8_t* sr = (uint8_t*) p_retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
 			size_t sl = p_retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);

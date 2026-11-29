@@ -304,6 +304,7 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     ng = re.sub(r'\{[^}]*\}', '', text.decode(text.raw_string(rom, 't8200', 0x22))).strip()
     src += db('U_NEWG', text.encode(ng) + b'\0')
     src += db('U_EMPTY', text.encode('Empty') + b'\0')    # (the file screen: a file not saved yet)
+    src += db('U_DMG', text.encode('Damaged') + b'\0')    # (a file whose check fails: Lot Check)
     for k, v in (('U_USE', 's_use'), ('U_SWAP', 's_swap'), ('U_MITEM', 's_item')):
         src += db(k, text.encode(w[v]) + b'\0')          # (the Magic screen: FF3's Use / Swap / Item)
     import soundtest, bestiary                         # (Extras: soundtest.py's words and names)

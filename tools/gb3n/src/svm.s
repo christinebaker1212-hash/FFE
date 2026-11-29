@@ -338,15 +338,20 @@ svm_file:   ld a, [svm_f]                   ; (its first row: 6 + 4 f)
             call far_call
             call svm_ramp
             ld a, [SVB]
+            cp 1
+            jr z, .full
+            ld hl, U_EMPTY                  ; (an empty file: Empty; a damaged one: Damaged, red:
+            ld b, UP_GREY                   ;   Lot Check, the save checked)
             and a
-            jr nz, .full
-            ld a, UP_GREY                   ; (an empty file: "Empty")
+            jr z, .em
+            ld hl, U_DMG
+            ld b, UP_RED
+.em:        ld a, b
             ld [u_pal], a
             ld a, [svm_r]
             inc a
             ld c, a
             ld b, 6
-            ld hl, U_EMPTY
             call u_text
             ld a, UP_WHITE
             ld [u_pal], a
@@ -441,8 +446,8 @@ svm_file:   ld a, [svm_f]                   ; (its first row: 6 + 4 f)
             jp u_textr
 ; file svm_f's ramp (GR_BASE + 32 (f + 1)): its own colour and gradient (SVC), or the windows' now
 svm_ramp:   ld a, [SVB]
-            and a
-            jr z, .now
+            cp 1
+            jr nz, .now
             ld a, [SVC]
             bit 7, a
             jr z, .now

@@ -165,8 +165,17 @@ sv_valid:   add a, a
 SVB        = $DFB0              ; (WRAM 2: the menus' bank)
 svx_peek:   ld a, [mgm_t]
             call sv_valid
+            jr nc, .ok
+            ld a, l                         ; (not valid: FF3's mark there = damaged, 2; else empty, 0)
+            add a, $19
+            ld l, a
+            ld a, [hl]
+            cp $5A
             ld a, 0
-            jr c, .r
+            jr nz, .r
+            ld a, 2
+            jr .r
+.ok:
             push hl
             ld de, $1C                      ; Gil ($601C), the count ($6014)
             add hl, de
