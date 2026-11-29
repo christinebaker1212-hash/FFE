@@ -512,6 +512,8 @@ u_cls:      ld a, 2
             ld [u_dhi], a
             ld [GR_NW], a                   ; (the gradient's windows: none yet)
             ld [u_gramp], a
+            inc a                           ; (the records to make again: u_grbuild)
+            ld [GR_DIRTY], a
             ld a, 16
             ld [u_gnr], a
             ld a, 5                         ; (a new screen: the outlines' sums not valid: ul.s)
@@ -541,6 +543,8 @@ u_box:      ld a, [GR_NW]
             ld [hl], a
             ld hl, GR_NW
             inc [hl]
+            ld a, 1                         ; (the records to make again)
+            ld [GR_DIRTY], a
             pop hl
 .ng:        push bc
             push de
@@ -1502,6 +1506,97 @@ u_cut:      call u_ul                       ; (the pictures' outlines first: ul.
 
 ; ---- the canvas and the pool to VRAM: the pool's dirty tiles, 40 a V-Blank (WRAM 7 -> VRAM bank
 ; 1 by DMA), then the canvas (menu_vbl, m_dirty)
+; the pool's changed tiles and the canvas rows C .. C + B - 1 in one V-Blank (the rows' attributes
+; unchanged): new letters never shown through the old map for a frame, as u_flush's tiles-then-map
+; does (owner: Config's help text "warbled" on every move). More than 48 tiles: u_flush.
+u_flushr:   ld a, [u_cutp]
+            and a
+            ret nz
+            xor a                           ; (the rows go with their tiles: not the whole canvas
+            ld [m_dirty], a                 ;   ahead of them in the next V-Blank)
+            push bc
+            call u_ul
+            ld a, [u_dlo]
+            ld b, a
+            ld a, [u_dhi]
+            sub b
+            cp 49
+            jr c, .ok
+            pop bc
+            jp u_flush0
+.ok:        ld [u_t], a
+            ld d, 4                         ; (four tries, then u_flush's way: never a wait forever)
+.wv:        call wait_vbl                   ; (48 tiles and 6 rows' DMA, about 4 lines at 14 blocks a
+            ldh a, [rLY]                    ;   line: started by line 148 it ends inside the V-Blank;
+            cp 144                          ;   the handler, with the gradient, ends about 146)
+            jr c, .wv2
+            cp 149
+            jr c, .go
+.wv2:       dec d
+            jr nz, .wv
+            pop bc
+            jp u_flush0
+.go:
+            ld a, [u_t]
+            and a
+            jr z, .mp
+            ld a, [u_dlo]                   ; tiles: U_BUF + 16 lo (WRAM 7) -> $8000 + 16 (U_T0 + lo),
+            swap a                          ;   VRAM bank 1
+            ld l, a
+            and $0F
+            add a, high(U_BUF)
+            ld h, a
+            ld a, l
+            and $F0
+            ldh [rHDMA2], a
+            ld a, h
+            ldh [rHDMA1], a
+            ld a, [u_dlo]
+            add a, U_T0
+            swap a
+            ld l, a
+            and $0F
+            add a, $80
+            ldh [rHDMA3], a
+            ld a, l
+            and $F0
+            ldh [rHDMA4], a
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, 1
+            ldh [rVBK], a
+            ld a, [u_t]
+            dec a
+            ldh [rHDMA5], a
+            xor a
+            ldh [rVBK], a
+.mp:        pop bc                          ; the rows: MC_MAP + 32 C (WRAM 2) -> $9C00 + 32 C
+            ld l, c
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, h
+            add a, high(MC_MAP)
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, h
+            add a, $9C
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            ld a, b
+            add a, a
+            dec a
+            ldh [rHDMA5], a
+            ld a, [u_dhi]                   ; (all sent)
+            ld [u_dlo], a
+            ret
 u_flush:    ld a, [u_cutp]                  ; (a cut pending: u_sout; everything waits for the
             and a                           ;   view to be whole: u_fadein sends it)
             ret nz
@@ -1768,6 +1863,7 @@ u_grbt:     call u_sv2
             ld [hl], b
             ld a, 1
             ld [GR_NW], a
+            ld [GR_DIRTY], a
             xor a                           ; (its ramp: the windows' colour. Left unset, it kept
             ld [GR_WR], a                   ;   whatever WRAM 2 held - the title's prophecy text
             ld [u_gramp], a                 ;   (then PR_BUF): levels $F0-$FF, $FF = a second sound frame
@@ -1802,6 +1898,11 @@ u_groff:    xor a                           ; (not back at the fade-in either)
 ; the records for the windows drawn (GR_WIN): each line takes the outermost window over it (the
 ; smallest top row); its level from 3 lines into that window's top to 3 lines before its bottom
 u_grbuild:  call u_sv2
+            ld a, [GR_DIRTY]                ; (only when the windows changed: made on every u_flush
+            and a                           ;   it cost a fifth of each Config move - owner: slow)
+            jp z, u_svr
+            xor a
+            ld [GR_DIRTY], a
             ld hl, GR_TMP
             xor a
             ld [u_gry], a

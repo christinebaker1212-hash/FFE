@@ -48,20 +48,18 @@ cfg_open:   xor a
             cp c
             jr z, .l
             ld a, c
-.s:         push af
-            ld a, [cf_cur]                  ; (the row left: its arrows off; the new one's on, its
-            ld [cf_o], a                    ;   help below)
-            pop af
-            ld [cf_cur], a
-            ld a, $98
+.s:         ld [cf_cur], a                  ; (only the help below changes: the rows stay as they
+            ld a, $98                       ;   are, no arrows moving their values about - owner)
             ld [S49], a
-            ld a, [cf_o]
-            call cf_row
-            ld a, [cf_cur]
-            call cf_row
+            ld a, [cf_cur]                  ; (the hand at once, then the help)
+            add a, 5
+            ld c, a
+            ld b, 3
+            call u_hand
             call cf_help
-            call u_flush
-            jr .l
+            ld bc, $030E                    ; (its rows 14-16 with their letters, in one V-Blank)
+            call u_flushr
+            jp .l
 .lr:        ld a, b
             and $30
             jr z, .l
@@ -178,7 +176,11 @@ cf_change:  ld e, a
             call cf_apply
             ld a, [cf_cur]
             call cf_row
-            jp u_flush
+            ld a, [cf_cur]                  ; (the row with its letters in one V-Blank)
+            add a, 5
+            ld c, a
+            ld b, 1
+            jp u_flushr
 CF_VAR:     dw opt_spd, opt_txt, opt_bgm, 0, 0, 0, opt_dash, opt_curm, win_r, win_g, win_b, opt_grad
 CF_MAX:     db 8, 5, 8, 1, 1, 1, 2, 2, 32, 32, 32, 2
 
@@ -240,8 +242,8 @@ cfg_defwin: xor a
 
 ; ---- the screen (owner, 2026-11-28: a beautiful Config): the title with where you are (Config, or
 ; Config > the page), the settings one a row with their values as gauges (pips for the speeds and the
-; volume, a bar in its own colour for red / green / blue), arrows either side of the value at the
-; hand, and a help window under the list for the row at the hand
+; volume, a bar in its own colour for red / green / blue), the values fixed in place (owner: no
+; arrows shifting them at the hand), and a help window under the list for the row at the hand
 CF_BUF     = $DB80              ; (WRAM 2: a value's string)
 cf_scr:     call oam_hide
             call u_cls
@@ -364,15 +366,7 @@ cf_row:     ld [cf_t], a
             ld [de], a
             inc de
             jr .end
-.adj:       call cf_sel                     ; (at the hand: an arrow before)
-            jr nz, .v
-            ld a, LARROW_CODE
-            ld [de], a
-            inc de
-            ld a, $FF
-            ld [de], a
-            inc de
-.v:         ld a, [cf_i]
+.adj:       ld a, [cf_i]
             cp 3
             jr c, .pips
             cp 8
@@ -423,14 +417,7 @@ cf_row:     ld [cf_t], a
             inc de
             dec c
             jr nz, .r3
-.rar:       call cf_sel                     ; (at the hand: an arrow after)
-            jr nz, .end
-            ld a, $FF
-            ld [de], a
-            inc de
-            ld a, ARROW_CODE
-            ld [de], a
-            inc de
+.rar:
 .end:       xor a
             ld [de], a
             ld a, [cf_t]
@@ -462,12 +449,6 @@ cf_row:     ld [cf_t], a
             ld [u_pal], a
             ld a, 1
             ld [m_dirty], a
-            ret
-; Z if row cf_t is at the hand
-cf_sel:     ld a, [cf_cur]
-            ld c, a
-            ld a, [cf_t]
-            cp c
             ret
 ; HL = the byte of setting cf_i (DE kept)
 cf_var:     push de
@@ -619,4 +600,3 @@ cf_pg:      ds 1
 cf_cur:     ds 1
 cf_t:       ds 1
 cf_i:       ds 1
-cf_o:       ds 1

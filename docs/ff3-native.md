@@ -622,4 +622,15 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     base (`GR_BASE`): black windows until Config's Gradient switch rebuilt it. The prophecy is now read
     from its bank (title.s `pr_get`, CODE10) as it is drawn, nothing copied; `u_grramp` takes 64 colours
     at most.
+  - **Config (owner: slow, values shifting, text warbling):** the arrows either side of the value at the
+    hand are gone (they moved the gauges / bars and made every Up / Down redraw two rows); Up / Down now
+    move the hand at once and redraw the help only; the gradient's records are made again only when the
+    windows change (`GR_DIRTY`, set by u_cls / u_box / u_grbt: they were made on every u_flush, a fifth
+    of each move); the help and a changed value's row go to VRAM with their letters in one V-Blank
+    (`ui.s u_flushr`: u_flush sent the tiles a V-Blank before the map, so for a frame the old map
+    showed the new letters: the warble; it waits for a V-Blank started by line 148, four tries, then
+    u_flush). Frames from a press to the finished picture: 12-17 -> 4-5 (the hand: the next frame).
+    Checked frame by frame: 50 moves and changes on the three pages, never a state between old and new.
+  - **B Dash in cutscenes (owner):** the dash read the real pad; it reads `mpad` now (an event's own
+    pad while it moves the party, which never holds B).
 

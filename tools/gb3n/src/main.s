@@ -51,6 +51,7 @@ GR_REC     = $D800              ; WRAM 2: the menus' window gradient (ui.s, text
 GR_RMP     = $D300              ; (the four ramps at the fade's step: 64 x RGB555)
 GR_RMPN    = $D280              ; (WRAM 2: ui.s u_grramp's staging copy of GR_RMP, 128 bytes;
 GR_RNEW    = $D27F              ;   its colour count when new: wipe.s gr_vbl copies it in)
+GR_DIRTY   = $D27E              ; (WRAM 2: the windows changed since ui.s u_grbuild last ran)
 GS         = $C800              ; FF3's save block $6000-$63FF (npc switches at +$80)
 N_ANIM     = $DD00              ; 3B/B41A animation frames (CGB attributes), 256 bytes (WRAM bank 1)
 N_RNG      = $CD00              ; fix:FE00 random number table

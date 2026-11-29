@@ -479,9 +479,9 @@ veh_speed:  ldh a, [is_world]
             and a                           ;   the steps and their encounters as walking)
             ld a, 1
             ret nz
-            ldh a, [pad]
-            and 2
-            ld a, 1
+            ld a, [mpad]                    ; (the moving pad: the player's, or during an event or
+            and 2                           ;   cutscene its own, which never holds B: no running
+            ld a, 1                         ;   through scripted walks; it read the real pad)
             ret z
             inc a
             ret
