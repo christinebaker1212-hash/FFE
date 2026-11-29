@@ -507,7 +507,10 @@ scr_frame:  ld a, [sf_row]                  ; (owner, 2026-11-22: no hand while 
 section bank 2, $4000
 
 ; ---- new game: title menu, party generation
-ng_main:    call sv_boot                    ; a damaged file: Lot Check's error message, erased
+ng_main:    ld a, F3_BANK                   ; (the title and a new game: the default window colour,
+            ld hl, ttl_wdef                 ;   not the last file's; owner, 2026-11-29)
+            call bank_call
+            call sv_boot                    ; a damaged file: Lot Check's error message, erased
 .sok:       call sus_state                  ; a damaged suspend point: the same
             cp 2
             jr nz, .uok
