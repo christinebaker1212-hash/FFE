@@ -1719,9 +1719,12 @@ u_gbase:    ld c, 0
             pop de
             ret
 ; the ramp at the fade's step u_k -> GR_RMP (WRAM 2 selected)
-u_grramp:   ld hl, GR_BASE                  ; (the ramps in use: u_gnr)
+u_grramp:   ld hl, GR_BASE                  ; (the ramps in use: u_gnr; 0 before any u_cls: 16)
             ld de, GR_RMP
             ld a, [u_gnr]
+            and a
+            jr nz, .l
+            ld a, 16
 .l:         push af
             ld a, [hl+]
             ld c, a
