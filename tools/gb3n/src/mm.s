@@ -334,7 +334,8 @@ mn_sus:     ld bc, $0205
 
 ; Order (3D/A696): a member's battle row toggled ($620F + $40 m bit 0); again until B
 mn_order:   call mn_pick
-            jp c, mn_open.re
+            jp c, mn_open.l                 ; (B: back to the commands as they are; it went through
+                                            ;   .re, the menu drawn again and faded in from black)
             ld [u_k], a
             rrca
             rrca

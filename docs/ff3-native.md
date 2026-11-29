@@ -643,4 +643,8 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     in one frame (measured: two states only, before and after); the hand stays shown while the cut is
     made; the outline no longer goes into the windows' frame cells (ul.s: fill cells only), so the
     window's edge never changes (its map column checked in VRAM through toggles).
+  - **Back from a member choice (owner: a fade-out played):** Order's B went through the main menu's
+    `.re` (the menu drawn again and faded in from black although nothing had changed); it returns to
+    the command list as it is now, as Magic / Equip / Status / Job already did. Measured: screen
+    brightness constant through B on all five.
 
