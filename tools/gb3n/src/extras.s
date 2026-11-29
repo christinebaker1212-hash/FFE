@@ -1,9 +1,9 @@
 ; ---- Extras (owner, 2026-11-28: FF1's Sound Test and Bestiary in FF3), code bank CODE10, from the
 ; Select menu: full-screen windows as the field menus (WRAM bank 2 canvas, menu_on). The Sound
-; Test plays every one of FF3's 63 songs through the game's own sound driver; the names are ours,
-; by where the game plays each song (soundtest.py, from the user's ROM at build time).
+; Test plays every one of FF3's 65 songs through the game's own sound driver; the names are
+; Zophar's Domain's titles (soundtest.py; the live Sound Test is bst.s, CODE13).
 
-ST_N       = 63                 ; FF3's songs (soundtest.py N_SONGS)
+ST_N       = 65                 ; FF3's songs (soundtest.py N_SONGS)
 
 ; [TEST] the test hooks (main.s: tst_choc set by the test harness), here to keep bank 0 free
 tst_run:    ld a, [tst_choc]

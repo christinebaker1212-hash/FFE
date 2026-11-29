@@ -65,8 +65,7 @@ Commit messages end with the attribution lines the session gives you; never put 
 7. Owner's list of 2026-11-29 (docs/ff3-native.md): done: world-map passability (veh_ship), name-entry
    outline, no B Dash in cutscenes, new-game gradient, Config speed / gauges / warble, Order as one cut, no
    fade backing out, letter shadow in the dialogue box, monsters crumbling pixel by pixel (btlwipe.s).
-   **Open: Sound Test song names from Zophar's Domain** (zophar.net refused by the session's network: needs a
-   session on the FFE environment or the track list from the owner; NSF order: sndcmp.py `track_of`).
+   Sound Test song names from Zophar's Domain: done (all 65 songs; docs/ff3-native.md).
 
 ### Done this session (2026-11-28, all in `docs/ff3-native.md`)
 - Polish pass: every menu in FF1's small font on one UI library (`ui.s`); battle UI as the owner's

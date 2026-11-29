@@ -671,7 +671,12 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     from either side (back-attack flag poked), a 12-free-tile build (W falls to 8, no garbage); VRAM checker 0,
     strict Lot Check checker 0 from power-on through the battle. Found on the way: the direction flag was first
     stored with WRAM 3 selected (into the battle's own RAM); fixed before release.
-  - **Sound Test names from Zophar's Domain (owner):** not done: zophar.net is refused by this session's network
-    (the environment with open network can't take a running session). Needs the page's track list (or a session
-    on the FFE environment); the NSF track order is sndcmp.py `track_of`.
+  - **Sound Test names from Zophar's Domain (owner):** done once the network allowed zophar.net. The titles are
+    Zophar's set's (its .m3u gives each title's NSF track; soundtest.py `ZOPHAR`, names only); song -> track as
+    sndcmp.py `track_of`, plus song $36 = track 65 "Crystal Room". Checked with sndcmp state against Zophar's NSF:
+    songs $36, $3F, $40 and a control ($20) identical from their start for 20 s. FF3 has 65 songs ($00-$40, the
+    driver's four tables), so the Sound Test now offers 65 (it stopped at $3E: "Last Battle -2-" and "Piano
+    Practice 1" were missing). bst.s: a title over up to 3 rows (the other name in brackets on rows of its own,
+    word-wrapped to the window in the small font), "Now playing" on row 9, its pool tiles after the name's; the
+    table in CODE10 (CODE12 was full), read with u_fstrb.
 

@@ -312,7 +312,7 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     for k, v in (('U_EXT', 'ex_t_ex'), ('U_STT', 'ex_t_st'), ('U_BST', 'ex_t_bs'), ('U_SONG', 'ex_song'),
                  ('U_NOWP', 'ex_now'), ('U_STH0', 'ex_h0'), ('U_STH1', 'ex_h1'), ('U_STH2', 'ex_h2')):
         src += db(k, text.encode(st[v]) + b'\0')
-    far += strtab('U_SONGN', [text.encode(n[:20]) for n in soundtest.names(rom)])
+    # (the Sound Test's titles: bank CODE10, soundtest.py song_data)
     far += bestiary.code_data(rom, rgb555)
     # (tiles copied by DMA: 16-byte aligned, at the bank's end)
     src += 'section bank %d, $7FB0\n' % bank + db('U_DTILE', divider_tiles(rom)) + db('U_ZTILE', bytes(16)) + db('SG_SPR', spr)

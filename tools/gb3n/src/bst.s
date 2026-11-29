@@ -202,7 +202,8 @@ xm_scr:     call oam_hide
             ld [m_dirty], a
             ret
 
-; ---- the Sound Test: "Song", its number / 63, its name; Now playing after A
+; ---- the Sound Test: "Song", its number / 65, its name (Zophar's Domain's titles, up to 3 rows:
+; soundtest.py); Now playing after A
 st_open:    call oam_hide
             call u_cls
             ld bc, $0000
@@ -245,14 +246,14 @@ st_open:    call oam_hide
             ld b, 1
             bit 4, a
             jr nz, .ch
-            ld b, 62
+            ld b, 64
             bit 5, a
             jr z, .l
 .ch:        ld a, [xm_song]                 ; (wraps)
             add a, b
-            cp 63
+            cp 65
             jr c, .s
-            sub 63
+            sub 65
 .s:         ld [xm_song], a
             ld a, $98
             ld [S49], a
@@ -261,11 +262,11 @@ st_open:    call oam_hide
             jr .l
 .play:      ld a, [xm_song]
             call snd_song
-            ld a, 120                       ; "Now playing"
+            ld a, 136                       ; "Now playing" (after the name: 80 + 5 + 3 x 16)
             ld [u_pool], a
             ld a, UP_YELLOW
             ld [u_pal], a
-            ld bc, $0308
+            ld bc, $0309                    ; (below the name's 3 rows)
             ld hl, U_NOWP
             call u_text
             ld a, UP_WHITE
@@ -289,7 +290,7 @@ st_open:    call oam_hide
             ld b, 3
             inc c
             ld a, c
-            cp 9
+            cp 10
             jr nz, .cl
             ld bc, $0805
 .c2:        push bc
@@ -302,7 +303,7 @@ st_open:    call oam_hide
             jr nz, .c2
             ld a, 80
             ld [u_pool], a
-            ld a, [xm_song]                 ; "n / 63"
+            ld a, [xm_song]                 ; "n / 65"
             inc a
             ld e, a
             ld d, 0
@@ -321,7 +322,7 @@ st_open:    call oam_hide
             ld a, $86
             ld [de], a
             inc de
-            ld a, $83
+            ld a, $85
             ld [de], a
             inc de
             xor a
@@ -329,11 +330,21 @@ st_open:    call oam_hide
             ld bc, $1305
             ld hl, mn_buf
             call u_textr
-            ld a, [xm_song]                 ; its name (CODE12)
+            ld a, CODE10                    ; its name (CODE10: soundtest.py), its rows ({01}
+            ld [u_fbk], a                   ;   between)
+            ld a, [xm_song]
             ld hl, U_SONGN
-            call u_fstr
-            ld bc, $0306
+            call u_fstrb
+            ld c, 6
+.nr:        push bc
+            ld b, 3
             call u_text
+            pop bc
+            dec hl
+            ld a, [hl+]
+            inc c
+            cp 1
+            jr z, .nr
             ld a, 1
             ld [m_dirty], a
             ret
