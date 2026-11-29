@@ -264,7 +264,7 @@ CODE3 = 110                             # battle code: the presentation (graphic
 CODE3_MODULES = ('btlgfx', 'btlui', 'btlmsg', 'btlloop', 'btlitem', 'btlmagm', 'btlvwf')
 CODE4 = 111                             # battle code: magic, victory, the other actions
 BDATA3_BANK = 112                       # 2A/8000 boss tilemaps, 2F/9068 boss graphics pointers
-CODE4_MODULES = ('btlmagic', 'btlwin', 'btlact2')
+CODE4_MODULES = ('btlmagic', 'btlwin', 'btlact2', 'btlwipe')
 CODE5 = 113                             # the cutscenes (cut.s at $4000, NES bank 1F at $6000)
 CUTD = 114                              # their graphics and text pages (cut.py)
 CUTD2 = 115                             # the end credits' strings, weapon tiles (cut.py)
@@ -289,6 +289,48 @@ CHGFX_BANK = 95                         # battle characters (NES banks $28 / $29
 BDATA2_BANK = 96                        # FF3 bank $30 (monsters, stat sets, scripts, items) at $4000
 BTXT_BANK = 97                          # battle strings ($0400-$07FF): index + strings, banks 97-
 CODE1 = 80
+
+
+def blue_noise8(seed):
+    """an 8 x 8 order (ranks 0-63) with no two near ranks close: each next pixel the one farthest
+    (wrapping) from those taken, ties by a fixed pseudo-random order"""
+    import random
+    rnd = random.Random(seed)
+    tie = list(range(64)); rnd.shuffle(tie)
+    taken, rank = [], [0] * 64
+    for r in range(64):
+        best, bd = None, -1
+        for p in tie:
+            if p in taken: continue
+            x, y = p % 8, p // 8
+            d = min((min(abs(x - q % 8), 8 - abs(x - q % 8)) ** 2 + min(abs(y - q // 8), 8 - abs(y - q // 8)) ** 2
+                     for q in taken), default=99)
+            if d > bd: best, bd = p, d
+        taken.append(best); rank[best] = r
+    return rank
+
+
+def wipe_tables():
+    """btlwipe.s: for W = 32 / 16 / 8, from the left / right: masks [D - 1][p][row] (D = 1 to 13 + W,
+    p = 4 orders): pixel i of row j kept while g + j + n >= D (g = i from the left, 7 - i from the
+    right; n = rank * W / 64 of order p)"""
+    orders = [blue_noise8(s) for s in (3, 11, 29, 47)]
+    out = []
+    for w in (32, 16, 8):
+        for side, lab in ((0, 'L'), (1, 'R')):
+            b = bytearray()
+            for d in range(1, 14 + w):
+                for o in orders:
+                    for j in range(8):
+                        m = 0
+                        for i in range(8):
+                            g = 7 - i if side else i
+                            if g + j + o[8 * j + i] * w // 64 >= d:
+                                m |= 0x80 >> i
+                        b.append(m)
+            out.append('MW_T%d%s:' % (w, lab))
+            out += [' db ' + ', '.join('$%02X' % v for v in b[k:k + 16]) for k in range(0, len(b), 16)]
+    return '\n'.join(out) + '\n'
 
 
 def ui13(rom, rd, split, rams):
@@ -384,6 +426,8 @@ def engine_src(rom=None):
         for c, (_, r) in zip(c1, ss):
             codes.append('\n'.join(l for l in c.split('\n') if not l.startswith('section bank 0,')))
             rams.append(r)
+        if bank == CODE4:                          # (btlwipe.s: the crumbling masks)
+            codes.append(wipe_tables())
         if bank == CODE3 and rom is not None:      # (btlvwf.s: the small font's glyphs, the inks)
             import ui
             codes.append(ui.bv_data(rgb555))
