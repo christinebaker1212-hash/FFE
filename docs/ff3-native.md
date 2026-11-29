@@ -548,3 +548,13 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     fixed frames, u_cut's moves found outside the V-Blank. Tried and dropped: the gradient's records in
     two interrupt steps (the handler's entry outlasts short H-Blanks). Left: the gradient's H-Blank
     wait (~25 % of the CPU on screens with gradients; bank 0 is full), text rendering.
+  - **Audit (in progress)** - Lot Check items checked on the release ROM: lotcheck.py 13/13; mGBA
+    SGBRUN_LOTCHECK counters 0 over boot / title / new game (cart RAM on only in the boot checks);
+    SameBoy VRAM checker 0 over menus, Config, file screen, battles and a random walker. Fixed: the
+    suspend point now checked by a sum ($B7FE); a file with FF3's mark but a failing check shows
+    Damaged (red) and cannot be loaded (sbsh3 `C OFF HEX` writes cart RAM for the test); u_grramp's
+    ramp count before any u_cls. Soft reset: read_pad handles it for every key read (field, menus,
+    battle, waits); in SameBoy one test inside Config read only A + B of A + B + Start + Select
+    held (pad $03; the main menu and Equip reset fine): a harness input quirk to confirm on hardware.
+    Still to audit: every screen by eye (shops, inns, chocobo, vehicles, cutscenes, ending), the
+    stack's room under ui.s's WRAM (to $C781), the gradient's CPU cost.

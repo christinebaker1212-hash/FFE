@@ -189,6 +189,9 @@ Battle: no "Defeated the enemy!", monster deaths wiped to the pixel, long messag
 FF3, 2026-11-29: world-map passability fixed (the field's WRAM bank), Suspend fixed (hang; its point
 overwrote saves on an 8 KB cart), file screen with dividers and per-file colours / gradients, dialogue
 box gradient; release ROM "Final Fantasy III.gbc" sent (owner: that name for every build).
+FF3, 2026-11-29 (later): Config redesigned (gauges, colour bars, help), FF1's picture outlines, title / new
+game always in the default window colour, faster menus, suspend sum + Damaged files; whole-project audit
+started (Lot Check tools pass on the release ROM); release ROM "Final Fantasy III.gbc" sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (passability bug first, then message-box gradient, Config, picture outlines, menu load times, then the whole-project audit).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

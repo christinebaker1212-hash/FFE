@@ -56,7 +56,8 @@ Commit messages end with the attribution lines the session gives you; never put 
 ### Open bugs / requests (owner, in priority order)
 - Done 2026-11-29: F6 Config, F7 picture outlines, F9 menu speed (see docs/ff3-native.md), the title /
   new game in the default window colour (owner).
-6. F3 Whole-project audit, Nintendo-level polish — **after all the tasks above** (owner). Every
+6. F3 Whole-project audit, Nintendo-level polish — **after all the tasks above** (owner). Started
+   2026-11-29 (docs/ff3-native.md "Audit"): Lot Check items pass on the release ROM; still to go by eye: Every
    screen and system: title, prologue, new game / names, field, dialogue, chests, shops / inns,
    menus (all), Config, saves / suspend, world maps / vehicles / water, battle (commands, targets,
    magic, items, messages, deaths, victory, run), cutscenes, Lot Check (`docs/gb-release-checks.md`).
