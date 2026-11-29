@@ -1,4 +1,4 @@
-# FF3 Game Boy Color port — session handoff (2026-11-28)
+# FF3 Game Boy Color port — session handoff (2026-11-29)
 
 Paste the "Prompt" section into a new Claude Code session on this repository.
 
@@ -27,7 +27,7 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 **Build / test:**
 - Build: `python3 tools/gb3n/build.py build/ff3_en.nes --out build/ff3.gbc` (~2 min; give the
-  command a 600 s timeout). Release ROM: add `--release`, name it `build/FF3 GBC <date><letter>.gbc`,
+  command a 600 s timeout). Release ROM: add `--release`, name it `build/Final Fantasy III.gbc` (owner, 2026-11-29),
   and send it to the owner with SendUserFile. Test ROMs: `--map 0 --group 3 --out build/ff3w.gbc`
   (floating continent), `--group 6 --x 34 --y 38 --out build/ff3w3.gbc` (surface world);
   `--dlg T:ID` shows a dialogue on A.
@@ -38,41 +38,22 @@ Commit messages end with the attribution lines the session gives you; never put 
   are invalid after every rebuild (remake them: e.g. new game → field, or a battle).
 - Battle runs with WRAM bank 3 (BZ = FF3 zero page at $D000, W7 = $6000 offset for FF3 $7200-$7EFF);
   menus' canvas is WRAM 2 (MC_MAP $D000 / MC_ATTR $D400); the field's metatile tables in WRAM 1
-  (M_P1 $D900 = passability). Bank 0 is full up to `bank0_end` $3E80; free bank-0 bytes only at
-  $3EF4-$3EFF and after `wk_new` in the $3F80 section (water.s). CODE11 (bank 125, menus) is nearly
+  (M_P1 $D900 = passability). Bank 0 is full: `bank0_end` $3E7E of $3E80; free bank-0 bytes only at
+  $3EF8-$3EFF and after `wk_new` in the $3F80 section (water.s). CODE11 (bank 125, menus) is nearly
   full; CODE13 (127) has room (it holds a renamed copy of the UI library: shp, nme, bst, wsel).
 
-## Task list (current, 2026-11-28)
+## Task list (current, 2026-11-29)
 
-### Just done, built, committed (128199d), NOT yet checked in the emulator — check first
-- F1 Gradient flicker (e.g. Start for a preset name in name entry): `ui.s u_grbuild` copied the
-  gradient's line records mid-frame with interrupts off. Now unchanged records are not copied; new
-  ones are copied inside the V-Blank and LYC is re-aimed. Check: name entry Start / letters, Config
-  colour changes, every menu with the gradient on.
-- F2 Holding B (dash) must not eat A presses (chests, text advance): `text.s wait_keys` now jumps to
-  `water.s wk_new` (any newly pressed button; a held B ignored). Check: hold B, open a chest, advance
-  text with A; also shops / item / save screens that call wait_keys.
-- F5 Start menu reordered: `mm.s MM_ORD` = Item, Magic, Equip, Status, Job, Order, Config, Save,
-  Suspend (display row -> command id; dispatch reads `mn_cmd`). Check every command still opens the
-  right screen and Save is greyed off world maps.
-- F8 Order shows the row: pictures at x 8 (front) / x 16 (back), the member-pick hand follows
-  (`mn_px`); Order now moves only the picture. Check the hand at the left edge and Order toggling.
+### Done 2026-11-29 (see docs/ff3-native.md)
+- 128199d's four fixes checked; world-map passability fixed (WRAM bank 1 in load_map / main loop);
+  Suspend fixed (A = $11; the point in cart RAM bank 0 $B000); file screen with dividers and per-file
+  colours / gradients (owner's request); dialogue box gradient (F4). Release ROM sent:
+  "build/Final Fantasy III.gbc" (owner: name every build "Final Fantasy III").
+- Test tools rebuilt each session: SameBoy core from source with tools/gb/sameboy/sameboy-ffe.patch
+  (RGBDS v0.9.1; a python `hexdump` stand-in; plain `make libretro`, not -j); extra local hooks used:
+  SB_PCBAD (print SB_PCLOG hits only when SVBK != 1), SB_PCS=N (PC sample every N instructions).
 
 ### Open bugs / requests (owner, in priority order)
-1. **World-map passability (owner: "the world map can be walked all over end to end", screenshot:
-   standing in mountains near a cave on the world map).** Not reproduced yet: on a fresh boot of
-   `ff3w3.gbc` the party is blocked correctly. Suspects: WRAM bank not 1 when `M_P1` ($D900, WRAM 1)
-   is read after some screen (a menu, a battle, a cutscene, the new menu cut `u_sout`/`u_cut`, the
-   battle death wipe `mw_*` using WRAM 7, the water hook `wa_vbl`), or a vehicle state (`veh_step`)
-   left on. Write a walker that checks, every step, that the party never stands on a metatile whose
-   property-1 bit 0 is set (from `data.Rom.world_tileset(w)['p1']` and `world_tilemap(w)`), across
-   menus, battles, map changes and vehicles; then fix the cause. Main loop: `main.s` `.wpass`.
-2. F4 Gradient in field message boxes (owner: "Message boxes don't have the gradient, either.
-   Why?"): the dialogue box is the window layer on lines 0-47 (`WIN_ROWS` 6, `WIN_LINE` 48),
-   palette 3 on normal maps (the map's window palette) / 7 on world maps; its STAT handler at
-   LYC 47 turns the window off. Plan: Config's window colour for the box's fill, and when the
-   gradient option is on, per-line levels of that palette's colour 2 on lines 0-47 only (restored
-   at line 48), as `gr_stat` does for the menus (palettes 1-6).
 3. F6 Beautify the Config menu (`cfg.s`, CODE11): layout, page tabs, values, colour preview,
    descriptions — propose and build to FF1's native Config quality.
 4. F7 FF1's 1 px black outline around the members' pictures in menus where window colour /

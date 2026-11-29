@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
+# GB port status (last updated 2026-11-29: FF3 passability, suspend, file screen, dialogue gradient)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -186,6 +186,9 @@ garbage, B Dash label, fallen members (battle poses, field leader), world map ga
 priority; menus' simple actions as one-step cuts (no fades; `u_sout` / `u_cut`), Equip left / right cycles
 members; the world maps' moving water from FF1's logic (coasts, rivers: `tools/gb3n/water.py`).
 Battle: no "Defeated the enemy!", monster deaths wiped to the pixel, long messages whole ("couldn't defend").
+FF3, 2026-11-29: world-map passability fixed (the field's WRAM bank), Suspend fixed (hang; its point
+overwrote saves on an 8 KB cart), file screen with dividers and per-file colours / gradients, dialogue
+box gradient; release ROM "Final Fantasy III.gbc" sent (owner: that name for every build).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (passability bug first, then message-box gradient, Config, picture outlines, menu load times, then the whole-project audit).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

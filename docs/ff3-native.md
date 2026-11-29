@@ -505,3 +505,27 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     sets), the free tiles' pictures put back after (`btlmsg.s mon_wipe`). The battle string buffer
     held 32 bytes and FF3's longest messages run to 51 letters ("Was ready to run and couldn't
     defend" ran into the next variables: "couldn&&&&"): it is 96 bytes in WRAM 3's unused $D180 now.
+- 2026-11-29 (branch optimistic-archimedes):
+  - Checked in SameBoy: 128199d's fixes (gradient records swapped in V-Blank: no line changes per
+    frame on name entry; a held B no longer eats A; the Start menu's order; Order's rows). Main menu
+    pictures at x 6 (front) / 14 (back): a pixel clear of the frame and the name.
+  - **World-map passability** (owner: walked over mountains): `load_map` wrote the field's tables
+    (M_P1, M_ENT, layouts: WRAM 1) into whatever WRAM bank the calling screen left (the title, menus,
+    events); once something selected bank 1 again (the battle's return) the field read stale or empty
+    tables. `load_map` and the main loop's frame wait (`water.s wa_vbl`) now select bank 1. Found
+    with a SameBoy core hook (`SB_PCLOG` + `SB_PCBAD`: a PC reached with SVBK != 1) and a random
+    walker (menus, Select, battles) checking every step against the ROM's property 1.
+  - **Suspend** hung on a black screen: it jumped to `start` with A != $11, so the boot check took
+    the console for a non-Color. And the suspend point was in cart RAM bank 1, which the 8 KB
+    cartridge mirrors onto bank 0: it overwrote save files 1-2. Now bank 0 $B000-$B7FF.
+  - **File screen** (owner: separation, per-file gradients as FF1): the files in one window's three
+    parts with dividers (ui.py `divider_tiles`, from FF3's frame tiles), each part in its file's own
+    window colour and Gradient (kept at cart RAM bank 0 $AC10 + 8 f with a check, beside FF3's block;
+    loading a file makes it the windows' colour); "Empty" for an unused file. The gradient has four
+    ramps now (`GR_BASE` / `GR_RMP` at WRAM 2 $D380 / $D300, `GR_WR` a ramp per window).
+  - **Dialogue box** in Config's window colour with the gradient (`ui.s dg_*`, `wp_on` = 3): the
+    box palette's colour 2 per line on lines 0-47 (palette 3 on maps, 7 on world maps), the map's
+    colour back at line 48; flat with Gradient off.
+  - Noted for the audit: soft reset does not work inside menus (only on the field); `ui.s`'s WRAM
+    variables run to $C781 (the stack's limit noted at $C780); the suspend point is checked by a
+    magic byte only.
