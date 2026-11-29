@@ -62,7 +62,7 @@ def build_ff1(rom, outdir, log, ff3=None, recompiled=False, gba=None):
     log('2/3 English script, Game Boy layout')
     nes = os.path.join(work, 'ff1_gb.nes')
     run(script_cmd('tools/ff1/insert.py', os.path.join(work, 'ff1_mmc5.nes'), nes, '--gb'), log)
-    out = os.path.join(outdir, 'Final Fantasy I (English, GB).gb')
+    out = os.path.join(outdir, 'Final Fantasy.gb')       # (owner, 2026-11-29)
     args = ['--nes', nes, '--out', out]
     if ff3:
         if sha1(ff3) != SHA1_FF3:
