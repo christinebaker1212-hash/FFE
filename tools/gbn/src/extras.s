@@ -2728,3 +2728,36 @@ br_avail:   xor a
             ret
 ar_main:    ret
 br_main:    ret
+
+section bank 107, $6400                     ; (free space)
+; ---- the title once the Bestiary holds all 128 (owner, 2026-11-29): a window "Bestiary Complete"
+; above the menu, and on the Super Game Boy the border in gold (LCD off: right after scr_open; the
+; border's transfer uses VRAM $8000-$8FFF and the map: the hand's tiles loaded again)
+tm_draw:    call bs_on
+            call cm_chk
+            push af
+            call bs_off
+            pop af
+            ret nz
+            ld bc, $0001
+            ld de, $1403
+            call scr_win
+            ld bc, $0102
+            call pen_at
+            ld hl, tm_txt
+            call pen_str
+            ld a, [sgb_on]
+            and a
+            ret z
+            ld a, [sgb_reg]
+            cp 9
+            ret z
+            ld a, SGB_BANK
+            ld hl, sgb_gold
+            call bank_call
+            ld a, UI_GFX                    ; (the hand: scr_open's tiles again)
+            ld hl, U_CURDMG
+            ld de, $8000 + 16 * CUR_TILE
+            ld bc, 64
+            jp far_copy
+tm_txt:     db "Bestiary Complete", 0

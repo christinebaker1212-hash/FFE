@@ -3974,6 +3974,10 @@ alt_new:    ld a, 1                         ; (scr_open: a new screen; its glyph
 scr_dmgpal: ld a, EXTRA_BANK                ; (extras.s scr_dmgp2: bank 0 was full; it also lays
             ld hl, scr_dmgp2                ;   the Gold windows' frame on a screen being opened)
             jp bank_call
+; the Super Game Boy's border in its gold colours (region 9: the title once the Bestiary holds all
+; 128; extras.s tm_draw, SGB_BANK mapped, LCD off); a map in another region sends its own again
+sgb_gold:   ld a, 9
+            jp sgb_region.r
 
 section bank 99, $7B60
 ; ---- plain Game Boy / Super Game Boy: the Color shows labels in gold (attribute palette 3) and
