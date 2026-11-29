@@ -4,7 +4,10 @@
 ; message speed), New Game: FF3's new-game state and the name entry (3D/B895). Returns A: 0 new
 ; game, 1 a file loaded, 2 the suspend point resumed.
 
-tl_flow:    call menu_pals                  ; (window palette 7, the font in bank 0, the hand)
+tl_flow:    ld a, CODE11                    ; the default window colour and gradient on the title
+            ld hl, cfg_defwin               ;   and for a new game, never a file's (cfg.s; a
+            call far_call                   ;   suspend point brings its own: sus_load)
+            call menu_pals                  ; (window palette 7, the font in bank 0, the hand)
             xor a
             call font_ld
             call hand_ld
@@ -23,10 +26,7 @@ tl_flow:    call menu_pals                  ; (window palette 7, the font in ban
             call sus_erase
             ld a, 2
             jr .out
-.nosus:     ld a, CODE11                    ; (the default window colour: cfg.s cfg_defwin)
-            ld hl, cfg_defwin
-            call far_call
-            call tl_prophecy
+.nosus:     call tl_prophecy
 .menu:      ld a, CODE11                    ; the file screen (svm.s)
             ld hl, svm_load
             call far_call

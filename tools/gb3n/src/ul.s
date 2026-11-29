@@ -30,8 +30,13 @@ ul_ccy     = $DEC6              ; the cell row cached in UL_CH ($FF: none)
 UL_CH      = $DEC8              ; per k: 1 (HL lo, hi), $FF (no tile), 0 (not looked up yet)
 UL_CELL    = $DF00              ; 60 x: the cell's offset (lo, hi), its tile, the outline's tile
 UL_NC      = 60
-UL_USED    = $DC00              ; per pool slot: in the canvas (u_cut's U_FL, set up after this)
+UL_USED    = $DA00              ; WRAM 2 (with the canvas): per pool slot, in the canvas
+UL_M4      = $DD90              ; WRAM 7: a picture's outline rows shifted to its cells (26 x 4)
 UL_FIX     = $DD00              ; the fixed tiles a cell can show: frames $38-$3F, the fill (u_cut's U_RM)
+UL_CK      = $D800              ; WRAM 5 (the battle's 8 x 16 mode's bank, idle in menus): per pool slot
+                                ;   valid (1), the outline tile's sums as last sent (UL_CK - 1 = 0: none
+                                ;   valid: ui.s u_cls)
+ul_top     = $DEC7              ; the first slot above those the canvas uses
 
 ul_run:     ldh a, [rSVBK]
             push af
@@ -80,39 +85,153 @@ ul_run:     ldh a, [rSVBK]
             inc a
             cp 4
             jr nz, .m
+            call ul_sums
             pop af
             ldh [rSVBK], a
             ret
 
-; UL_USED: the pool slots the canvas shows (rows 0-17, cells 0-19)
-ul_used:    ld hl, UL_USED
-            ld b, 0
+; the outline tiles sent only when changed (UL_CK): a tile not rewritten keeps u_cut's free slots
+; (those outside the dirty range) for the view's own tiles. The slots the coming upload rewrites
+; (u_dlo .. u_dhi) lose their sums first: what they show then is not an outline we sent.
+ul_sums:    ld a, 5
+            ldh [rSVBK], a
+            ld a, [UL_CK - 1]               ; (0 after a new screen: all sums dropped)
+            and a
+            jr nz, .v
+            ld hl, UL_CK
+            ld bc, 3 * U_NPOOL
+.v0:        xor a
+            ld [hl+], a
+            dec bc
+            ld a, b
+            or c
+            jr nz, .v0
+            ld a, 1
+            ld [UL_CK - 1], a
+.v:         ld a, [u_dlo]                   ; the dirty range's sums dropped
+            ld e, a
+.dr:        ld a, [u_dhi]
+            cp e
+            jr z, .dd
+            jr c, .dd
+            ld a, e
+            call ul_ckp
+            ld [hl], 0
+            inc e
+            jr .dr
+.dd:        ld a, 7
+            ldh [rSVBK], a
+            ld a, [ul_n]
+            and a
+            ret z
+            ld b, a
+            ld hl, UL_CELL + 3
+.e:         push bc
+            push hl
+            ld a, [hl]                      ; ours: slot = ours - U_T0
+            sub U_T0
+            ld [ul_k], a
+            call ul_buf                     ; D = sum, E = rotated xor of its 16 bytes
+            ld c, 16
+            ld de, 0
+.s:         ld a, [hl+]
+            ld b, a
+            add a, d
+            ld d, a
+            ld a, b
+            xor e
+            rlca
+            ld e, a
+            dec c
+            jr nz, .s
+            ld a, 5
+            ldh [rSVBK], a
+            ld a, [ul_k]
+            call ul_ckp                     ; HL = UL_CK + 3 slot
+            ld a, [hl+]
+            and a
+            jr z, .ch
+            ld a, [hl+]
+            cp d
+            jr nz, .ch2
+            ld a, [hl]
+            cp e
+            jr z, .same
+.ch2:       dec hl
+.ch:        dec hl
+            ld [hl], 1
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], e
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [ul_k]
+            call ul_dirty
+            jr .nx
+.same:      ld a, 7
+            ldh [rSVBK], a
+.nx:        pop hl
+            pop bc
+            ld de, 4
+            add hl, de
+            dec b
+            jr nz, .e
+            ret
+; HL = UL_CK + 3 A (A = slot; BC used, DE kept)
+ul_ckp:     ld l, a
+            ld h, 0
+            ld c, l
+            ld b, h
+            add hl, hl
+            add hl, bc
+            ld bc, UL_CK
+            add hl, bc
+            ret
+
+; UL_USED (WRAM 2, the canvas's bank: no switching per cell): the pool slots the canvas shows
+; (rows 0-17, cells 0-19); ul_top = the highest + 1
+ul_used:    ld a, 2
+            ldh [rSVBK], a
             xor a
+            ld hl, UL_USED
+            ld b, 0
 .z:         ld [hl+], a
             dec b
             jr nz, .z
             ld hl, MC_MAP
+            ld de, UL_USED
             ld c, 18
-.r:         ld b, 20
-.c:         ld a, 2
-            ldh [rSVBK], a
-            ld a, [hl+]
-            ld e, a
-            ld a, 7
-            ldh [rSVBK], a
-            ld a, e
+            ld b, 0                         ; (B: the highest + 1)
+.r:         push bc
+            ld c, 20
+.c:         ld a, [hl+]
             sub U_T0
             jr c, .n
-            ld d, high(UL_USED)
             ld e, a
             ld a, 1
             ld [de], a
-.n:         dec b
+            ld a, e
+            inc a
+            cp b
+            jr c, .n
+            ld b, a
+.n:         dec c
             jr nz, .c
-            ld de, 12
-            add hl, de
-            dec c
+            ld a, b
+            pop bc
+            ld b, a
+            ld a, l
+            add a, 12
+            ld l, a
+            jr nc, .k
+            inc h
+.k:         dec c
             jr nz, .r
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, b
+            ld [ul_top], a
             ret
 
 ; UL_FIX: the frames ($38-$3F) and the fill, as u_tiles puts them in VRAM
@@ -249,50 +368,42 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             srl a
             srl a
             ld [ul_bx], a
-            ld a, $FF                       ; (no cell row cached)
-            ld [ul_ccy], a
-            xor a
-.row:       ld [ul_r], a
-            call ul_mrow                    ; ul_mb = the outline of mask row r, at the cells
-            ld a, [ul_py]                   ; screen line py - 1 + r
-            dec a
-            ld b, a
+            xor a                           ; the outline rows, shifted to the cells: UL_M4
+.mr:        ld [ul_r], a
+            call ul_mrow
             ld a, [ul_r]
-            add a, b
-            cp 144
-            jr nc, .nr
-            ld b, a
-            and 7
-            ld [ul_ty], a
-            ld a, b
-            srl a
-            srl a
-            srl a
-            ld [ul_cy], a
-            ld hl, ul_ccy                   ; (a new cell row: its cells looked up afresh)
-            cp [hl]
-            jr z, .kc
-            ld [hl], a
-            ld hl, UL_CH
-            xor a
-            ld [hl+], a
-            inc hl
-            inc hl
-            ld [hl+], a
-            inc hl
-            inc hl
-            ld [hl+], a
-            inc hl
-            inc hl
-            ld [hl], a
-.kc:        xor a
-.k:         ld [ul_k], a
-            add a, low(ul_mb)
-            ld l, a
-            ld h, high(ul_mb)
+            add a, a
+            add a, a
+            add a, low(UL_M4)
+            ld e, a
+            ld d, high(UL_M4)
+            ld hl, ul_mb
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
             ld a, [hl]
-            and a
-            jr z, .kn
+            ld [de], a
+            ld a, [ul_r]
+            inc a
+            cp 26
+            jr nz, .mr
+            ld a, [ul_py]                   ; the cell rows: (py - 1) / 8 .. (py + 24) / 8 (py on a
+            srl a                           ;   row: the outline's top line is the row above's last)
+            srl a
+            srl a
+            dec a
+            ld [ul_cy], a
+.cy:        ld a, [ul_cy]
+            cp 18
+            jr nc, .cyn                     ; (above the screen: $FF; below: none)
+            xor a
+.k:         ld [ul_k], a
             ld a, [ul_bx]
             ld b, a
             ld a, [ul_k]
@@ -300,69 +411,112 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             cp 20
             jr nc, .kn
             ld [ul_cx], a
-            ld a, [ul_k]                    ; (cached for this cell row?)
-            ld b, a
-            add a, a
-            add a, b
-            add a, low(UL_CH)
-            ld l, a
-            ld h, high(UL_CH)
-            ld a, [hl]
-            and a
-            jr z, .look
-            inc a
-            jr z, .kn                       ; ($FF: no tile)
-            inc hl
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            jr .have
-.look:      push hl
+            call ul_rows                    ; any outline in this cell? (HL: its first row)
+            jr z, .kn
             call ul_cell                    ; HL = the cell's own tile (carry: none)
-            pop de
-            jr nc, .ok
-            ld a, $FF
-            ld [de], a
-            jr .kn
-.ok:        ld a, 1
-            ld [de], a
-            inc de
+            jr c, .kn
+            push hl
+            call ul_rows                    ; (DE: the mask rows, B: their count, C: the start)
+            pop hl
+            call ul_apply
+.kn:        ld a, [ul_k]
+            inc a
+            cp 4
+            jr nz, .k
+.cyn:       ld a, [ul_py]                   ; up to the row of line py + 24
+            add a, 24
+            srl a
+            srl a
+            srl a
+            ld b, a
+            ld a, [ul_cy]
+            cp b
+            ret z
+            inc a
+            ld [ul_cy], a
+            jr .cy
+
+; the mask rows for cell (ul_cx = bx + ul_k, ul_cy): mask row r = 8 cy + ty - (py - 1), 0-25:
+; C = the first tile row with a mask row, B = how many, DE = UL_M4 + 4 r + k; NZ if any is set
+ul_rows:    ld a, [ul_py]
+            dec a
+            ld b, a                         ; B = py - 1
+            ld a, [ul_cy]
+            add a, a
+            add a, a
+            add a, a                        ; 8 cy
+            sub b                           ; r of tile row 0 (may be < 0)
+            ld c, 0
+            bit 7, a
+            jr z, .p
+            cpl                             ; (r < 0: start at tile row -r)
+            inc a
+            ld c, a
+            xor a
+.p:         ld e, a                         ; E = the first r
+            ld a, 8
+            sub c
+            ld b, a                         ; rows in the cell from there
+            ld a, 26
+            sub e
+            jr c, .none
+            jr z, .none
+            cp b
+            jr nc, .c
+            ld b, a                         ; (to row 25 only)
+.c:         ld a, e
+            add a, a
+            add a, a
+            ld e, a
+            ld a, [ul_k]
+            add a, e
+            add a, low(UL_M4)
+            ld e, a
+            ld d, high(UL_M4)
+            push de
+            push bc
+            xor a
+.o:         ld l, a
+            ld a, [de]
+            or l
+            ld l, a
+            ld a, e
+            add a, 4
+            ld e, a
             ld a, l
-            ld [de], a
-            inc de
-            ld a, h
-            ld [de], a
-.have:
-            ld a, [ul_ty]
+            dec b
+            jr nz, .o
+            pop bc
+            pop de
+            and a
+            ret
+.none:      xor a
+            ret
+; the mask rows DE (4 apart), B of them, onto tile HL from row C: on the fill only (colour 2: lo 0,
+; hi 1) the outline's colour 0
+ul_apply:   ld a, c
             add a, a
             add a, l
             ld l, a
             ld a, h
             adc a, 0
             ld h, a
-            ld a, [ul_k]
-            add a, low(ul_mb)
-            ld e, a
-            ld d, high(ul_mb)
-            ld a, [de]
-            ld b, a                         ; B = the outline's pixels in this cell
-            ld a, [hl+]                     ; only on the fill (colour 2: lo 0, hi 1)
+.r:         ld a, [de]
+            ld c, a
+            ld a, [hl+]                     ; lo
             cpl
-            and b
-            ld b, a
-            ld a, [hl]
-            and b                           ; B & hi & ~lo
+            and c
+            ld c, a
+            ld a, [hl]                      ; hi
+            and c                           ; mask & ~lo & hi
             cpl
             and [hl]
-            ld [hl], a                      ; hi cleared there (lo is 0 already: colour 0)
-.kn:        ld a, [ul_k]
-            inc a
-            cp 4
-            jr nz, .k
-.nr:        ld a, [ul_r]
-            inc a
-            cp 26
-            jr nz, .row
+            ld [hl+], a
+            ld a, e
+            add a, 4
+            ld e, a
+            dec b
+            jr nz, .r
             ret
 
 ; ul_mb = (S[r-1] | S[r+1] | S[r] << 1 | S[r] >> 1) & ~S[r], shifted right by ul_sh into 4 bytes
@@ -560,19 +714,28 @@ ul_cell:    ld a, [ul_cy]                   ; DE = the offset 32 cy + cx
             ld [ul_src], a
             ld a, h
             ld [ul_src + 1], a
-            ld hl, UL_USED + U_NPOOL - 1     ; a free slot, from the top
-            ld b, U_NPOOL
-.s:         ld a, [hl]
+            ld a, [ul_top]                  ; a free slot just above the canvas's (the view's dirty
+            ld l, a                         ;   range grows by these only: u_cut keeps its free
+            ld h, high(UL_USED)             ;   slots above them; UL_USED in WRAM 2)
+            ld a, 2
+            ldh [rSVBK], a
+.s:         ld a, l
+            cp U_NPOOL
+            jr nc, .no
+            ld a, [hl]
             and a
             jr z, .got
-            dec hl
-            dec b
-            jr nz, .s
-.no:        pop hl
+            inc l
+            jr .s
+.no:        ld a, 7
+            ldh [rSVBK], a
+            pop hl
             scf
             ret
 .got:       ld [hl], 1
-            dec b                           ; B = the slot
+            ld a, 7
+            ldh [rSVBK], a
+            ld b, l                         ; B = the slot
             pop hl
             ld [hl], e                      ; the entry: offset, the tile it had, ours
             inc hl
@@ -594,8 +757,6 @@ ul_cell:    ld a, [ul_cy]                   ; DE = the offset 32 cy + cx
             ld [hl], c
             ld a, 7
             ldh [rSVBK], a
-            ld a, b                         ; the pool tile dirty (ui.s u_dirty)
-            call ul_dirty
             ld a, b                         ; the copy
             call ul_buf
             ld d, h

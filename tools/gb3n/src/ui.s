@@ -514,6 +514,12 @@ u_cls:      ld a, 2
             ld [u_gramp], a
             ld a, 16
             ld [u_gnr], a
+            ld a, 5                         ; (a new screen: the outlines' sums not valid: ul.s)
+            ldh [rSVBK], a
+            xor a
+            ld [$D7FF], a
+            ld a, 2
+            ldh [rSVBK], a
             ret
 
 ; a window: B, C = left, top cell; D, E = width, height (its rows kept for the gradient)
