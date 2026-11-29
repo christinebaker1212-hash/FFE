@@ -4243,7 +4243,7 @@ mr_menu:    ld a, 1
 section bank 0, $3E10                       ; (free space)
 ; ow_canmove, then the vehicle's song when it changed (FF1: boarding / leaving the ship or the
 ; canoe changes the music; owner, 2026-11-25: the overworld's never came back after the ship)
-ow_cmm:     ld a, [vehicle]
+ow_cmm:     call ow_cmm0                    ; (A = the vehicle; a sealed shrine's door: blocked, pg.s)
             push af
             call ow_canmove
             pop hl                          ; (H = the vehicle before)
