@@ -54,17 +54,8 @@ Commit messages end with the attribution lines the session gives you; never put 
   SB_PCBAD (print SB_PCLOG hits only when SVBK != 1), SB_PCS=N (PC sample every N instructions).
 
 ### Open bugs / requests (owner, in priority order)
-3. F6 Beautify the Config menu (`cfg.s`, CODE11): layout, page tabs, values, colour preview,
-   descriptions — propose and build to FF1's native Config quality.
-4. F7 FF1's 1 px black outline around the members' pictures in menus where window colour /
-   gradient can change (`tools/gbn/src/ul.s`, read-only reference: BG cells under each 2x3 picture
-   get tiles of their own with the outline; ~16 cells a picture). Watch the menu tile pool
-   (`U_T0` $48-$FF, 184 tiles in VRAM bank 1) and the cut machinery's free-slot needs.
-5. F9 Menu loads too long (Equip etc.): measured member switch on Equip ≈ 28 frames (snapshot 2,
-   drawing 10, cut prep 12, upload 3). Speed up the small-font renderer (`ui.s u_emit` etc.), the
-   cut (`u_cut`: per-cell bank switching in `u_cfl`, `u_csame`, the old-map swap), fades.
-   Idea for the cut: upload the new view's changed tiles to free slots and show the new canvas
-   remapped (no old-map resend), then settle back to canonical slots.
+- Done 2026-11-29: F6 Config, F7 picture outlines, F9 menu speed (see docs/ff3-native.md), the title /
+  new game in the default window colour (owner).
 6. F3 Whole-project audit, Nintendo-level polish — **after all the tasks above** (owner). Every
    screen and system: title, prologue, new game / names, field, dialogue, chests, shops / inns,
    menus (all), Config, saves / suspend, world maps / vehicles / water, battle (commands, targets,

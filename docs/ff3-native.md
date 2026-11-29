@@ -529,3 +529,22 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
   - Noted for the audit: soft reset does not work inside menus (only on the field); `ui.s`'s WRAM
     variables run to $C781 (the stack's limit noted at $C780); the suspend point is checked by a
     magic byte only.
+  - **Config** made beautiful (cfg.s): where you are in the title (Config > Window), pips for the
+    speeds and volume, red / green / blue bars in their own colours with the number, arrows at the
+    value at the hand, a help window for the row at the hand (ui.py CFG_HELP, bank CODE10); gauges stop
+    at their ends; new glyphs $D0-$D4 in the menus' table only.
+  - **Picture outlines** (FF1's): `src/ul.s` (bank CODE14 = 102), run from u_flush / u_cut: window-fill
+    pixels touching a picture (4-neighbour) take colour 0; the cells get pool tiles of their own just
+    above the canvas's slots, sent only when changed (per-slot sums in WRAM 5, dropped for slots the
+    coming upload rewrites and at each u_cls) so cuts keep their free slots. Header pictures at x 10.
+  - **Title / new game in the default window colour** (FF1's rule, owner): cfg.s cfg_defwin at the
+    start of tl_flow; a file or a suspend point brings its own.
+  - **Menu speed** (frames from the key to the final picture, SameBoy): opening 59 -> 50, back to the
+    main menu 60 -> 41, Item 33 -> 25, Magic 50 -> 34, Equip 45 -> 33, Status 48 -> 35, Equip's next
+    member 31 -> 31 but as a real cut (it had been falling back to the blanked-words path). How: the
+    gradient paused while the screen is black between fades (gr_held), only the ramps in use faded
+    (u_gnr), the UI tiles in one copy (menu.py lays them out at MENU_BANK $7000) and the pictures in
+    one (WRAM 7 staging), 64-tile upload batches from line 145, the canvas waited for instead of three
+    fixed frames, u_cut's moves found outside the V-Blank. Tried and dropped: the gradient's records in
+    two interrupt steps (the handler's entry outlasts short H-Blanks). Left: the gradient's H-Blank
+    wait (~25 % of the CPU on screens with gradients; bank 0 is full), text rendering.
