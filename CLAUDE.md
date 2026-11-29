@@ -200,6 +200,9 @@ byte left with the title prophecy's text) and the menu gradient flicker (ramp re
 in the line handler) fixed; release ROM sent. Then the owner's third passability report: the real cause was
 veh.s veh_ship's inverted copy of FF3 3E/C61B ($6020 bit 0, set in every new game, let every blocked step
 through); fixed and checked on the real path (new game, Altar Cave exit, walks tested against FF3's tile data).
+FF3, 2026-11-29 (owner's list): letter shadow in the dialogue box (own palette for the box's inside, the frame's
+grey kept), monsters crumbling pixel by pixel over FF3's 79 frames (btlwipe.s), battle stubs by rst $30 (bank 0
+room); release ROM sent. Open: the Sound Test names from Zophar's Domain (zophar.net blocked in this session).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

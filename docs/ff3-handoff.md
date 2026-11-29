@@ -38,9 +38,9 @@ Commit messages end with the attribution lines the session gives you; never put 
   are invalid after every rebuild (remake them: e.g. new game → field, or a battle).
 - Battle runs with WRAM bank 3 (BZ = FF3 zero page at $D000, W7 = $6000 offset for FF3 $7200-$7EFF);
   menus' canvas is WRAM 2 (MC_MAP $D000 / MC_ATTR $D400); the field's metatile tables in WRAM 1
-  (M_P1 $D900 = passability). Bank 0 is full: `bank0_end` $3E7E of $3E80; free bank-0 bytes only at
-  $3EF8-$3EFF and after `wk_new` in the $3F80 section (water.s). CODE11 (bank 125, menus) is nearly
-  full; CODE13 (127) has room (it holds a renamed copy of the UI library: shp, nme, bst, wsel).
+  (M_P1 $D900 = passability). Bank 0: `bank0_end` $3DA5 (release) of $3E80 since the battle stubs became
+  `rst $30` (2026-11-29). CODE11 (bank 125, menus) and CODE3 (110, battle UI) are full; CODE4 (111) has
+  ~3 KB, CODE10 (124) and CODE13 (127) have room.
 
 ## Task list (current, 2026-11-29)
 
@@ -62,6 +62,11 @@ Commit messages end with the attribution lines the session gives you; never put 
    the ending's VRAM writes in drawing time, credits centring, suspend sum, Damaged files.
    Next: the owner's play-test of the release ROM. Done after the audit: How many? for selling too; the
    first battle's hang and the menu gradient flicker (owner's report; docs/ff3-native.md).
+7. Owner's list of 2026-11-29 (docs/ff3-native.md): done: world-map passability (veh_ship), name-entry
+   outline, no B Dash in cutscenes, new-game gradient, Config speed / gauges / warble, Order as one cut, no
+   fade backing out, letter shadow in the dialogue box, monsters crumbling pixel by pixel (btlwipe.s).
+   **Open: Sound Test song names from Zophar's Domain** (zophar.net refused by the session's network: needs a
+   session on the FFE environment or the track list from the owner; NSF order: sndcmp.py `track_of`).
 
 ### Done this session (2026-11-28, all in `docs/ff3-native.md`)
 - Polish pass: every menu in FF1's small font on one UI library (`ui.s`); battle UI as the owner's

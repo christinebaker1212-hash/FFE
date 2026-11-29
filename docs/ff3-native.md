@@ -647,4 +647,31 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     `.re` (the menu drawn again and faded in from black although nothing had changed); it returns to
     the command list as it is now, as Magic / Equip / Status / Job already did. Measured: screen
     brightness constant through B on all five.
+  - **Letter shadow in the dialogue box (owner: none in messages):** the field font's letters ($80-$F6, in every
+    normal map's tile set and the world maps' copy) get the menus' shadow at build time (build.py / data.py
+    `shadow_font`: colour 1 a pixel below-right of the ink, on the fill only). The box's inside uses a palette of
+    its own (BG 6, `DG_Q`: the frame's colours 0 and 3, the shadow = a quarter of the window colour as the menus'
+    `u_wcol`, the gradient's level as colour 2), so the frame keeps its grey bevel; set each V-Blank while the box
+    shows, its colour 2 with the frame's in each gradient line, back from `pal_sh` when the box closes
+    (`extras.s dg_vbl` / `dg_stat`, moved from ui.s to CODE10 for room; `text.s win_open` sets the inside's
+    attributes). Checked: normal maps, the world map, the opening event's boxes; the prophecy (colour 1 = its
+    blue) and the Color-only screen (colour 1 = white) look as before.
+  - **Bank 0 room:** the battle banks' cross-bank stubs are `rst $30` / bank / routine (4 bytes, was `call
+    far_s`: 6); `main.s rst_far` at $0030 jumps to far_s. bank0_end $3E73 -> $3DA5 (release).
+  - **Monster deaths crumble (owner: more granular and staggered, same time, not an angular wipe):** new
+    `btlwipe.s` (CODE4; CODE3 was full). Each pixel of a dying monster goes when x + y + n < S, n its rank in a
+    blue-noise order of its 8 x 8 cell (four orders, by the cell's place; masks made at build time,
+    build.py `wipe_tables`), so a band W + 14 pixels wide crumbles as the edge moves; the edge runs from the dying
+    monsters' first inked pixel to their last (+ the band, a quarter trimmed off each sparse end) in FF3's 79
+    frames: one Goblin crumbles over ~75 frames instead of being swept in ~20. A crumbling cell keeps one free
+    tile from its first lost pixel to its last (single set, refreshed in V-Blank: every frame, or every 2nd /
+    4th frame when more than 16 / 32 cells crumble at once, 24 tiles a frame at most); W is the widest of
+    32 / 16 / 8 whose most crumbling cells at once fit the free tiles (worked out from the dying cells per
+    diagonal before the wipe). Checked in SameBoy on the real path (the first Goblin), all three Goblins at once
+    from either side (back-attack flag poked), a 12-free-tile build (W falls to 8, no garbage); VRAM checker 0,
+    strict Lot Check checker 0 from power-on through the battle. Found on the way: the direction flag was first
+    stored with WRAM 3 selected (into the battle's own RAM); fixed before release.
+  - **Sound Test names from Zophar's Domain (owner):** not done: zophar.net is refused by this session's network
+    (the environment with open network can't take a running session). Needs the page's track list (or a session
+    on the FFE environment); the NSF track order is sndcmp.py `track_of`.
 
