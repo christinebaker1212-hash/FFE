@@ -1311,32 +1311,19 @@ u_cut:      call u_ul                       ; (the pictures' outlines first: ul.
 .cd:        ld a, e
             and a
             jr z, .go                       ; (nothing shown is rewritten)
-            ld b, 0                         ; the moved tiles: WRAM 6 copy -> their slots
-.up:        ld a, 2
-            ldh [rSVBK], a
-.wv:        call wait_vbl
-            ldh a, [rLY]
-            cp 144
-            jr c, .wv
-            cp 151
-            jr nc, .wv
-.ut:        ld a, b                         ; (runs: consecutive tiles to consecutive slots, one
-            cp U_NPOOL                      ;   DMA each, up to 16 tiles)
+            ld b, 0                         ; the moved tiles: WRAM 6 copy -> their slots (runs:
+.ut:        ld a, 7                         ;   consecutive tiles to consecutive slots, one DMA
+            ldh [rSVBK], a                  ;   each, up to 16 tiles; found outside the V-Blank,
+.sc:        ld a, b                         ;   each DMA inside it: lines 144-151)
+            cp U_NPOOL
             jr z, .ud
-            ldh a, [rLY]                    ; (each inside the V-Blank: lines 144-151)
-            cp 144
-            jr c, .up
-            cp 152
-            jr nc, .up
-            ld a, 7
-            ldh [rSVBK], a
             ld l, b
             ld h, high(U_RM)
             ld a, [hl]
             cp $FF
             jr nz, .run
             inc b
-            jr .ut
+            jr .sc
 .run:       ld d, a                         ; D = the first slot, C = the first tile, E = tiles
             ld c, b
             ld e, 0
@@ -1355,7 +1342,20 @@ u_cut:      call u_ul                       ; (the pictures' outlines first: ul.
 .rd:        ld a, c
             add a, e
             ld b, a
-            ld a, d                         ; destination $8000 + 16 (U_T0 + slot), VRAM bank 1
+            ldh a, [rLY]                    ; (inside the V-Blank, else the next one's start)
+            cp 144
+            jr c, .vw
+            cp 152
+            jr c, .dm
+.vw:        ld a, 2
+            ldh [rSVBK], a
+            call wait_vbl
+            ldh a, [rLY]
+            cp 144
+            jr c, .vw
+            cp 151
+            jr nc, .vw
+.dm:        ld a, d                         ; destination $8000 + 16 (U_T0 + slot), VRAM bank 1
             add a, U_T0
             swap a
             ld h, a
