@@ -6,53 +6,7 @@ ST_FIRST   = $41            ; FF1's songs $41-$58
 ST_N       = 24
 
 section bank 107, $4000
-ex_menu:    xor a
-            ld [ex_cur], a
-.re:        call scr_open
-            ld bc, $0000
-            ld de, $1403
-            call scr_win
-            ld bc, $0101
-            ld hl, ex_title
-            call pen_at
-            call pen_str
-            ld bc, $0003
-            ld de, $140F
-            call scr_win
-            ld bc, $0405
-            call pen_at
-            ld hl, ex_l0
-            call pen_str
-            ld bc, $0407
-            call pen_at
-            ld hl, ex_l1
-            call pen_str
-            call scr_show
-.l:         ld a, [ex_cur]                  ; the hand at row 5 + 2 n
-            add a, a
-            add a, 5
-            ld c, a
-            ld b, 4
-            call cur_txt
-            call scr_frame
-            ldh a, [pad_new]
-            bit 1, a
-            ret nz
-            bit 0, a
-            jr nz, .a
-            and $C0
-            jr z, .l
-            ld a, [ex_cur]
-            xor 1
-            ld [ex_cur], a
-            jr .l
-.a:         ld a, [ex_cur]
-            and a
-            jr nz, .b
-            call st_main
-            jr .re
-.b:         call bs_main
-            jr .re
+ex_menu:    jp ex_menu2                     ; (the list grows with the rewards: ex_menu2)
 ex_title:   db "Extras", 0
 ex_l0:      db "Sound Test", 0
 ex_l1:      db "Bestiary", 0
@@ -1333,6 +1287,7 @@ bs_mk1:     call bs_on                      ; (DE: 9 of FF1's ids, $80 on: none)
             jr nz, .e
             call bs_chk
             ld [hl], c
+            call cm_new                     ; (all 128: the completion record, once)
             jp bs_off
 
 ; ---- a save page from the builds whose sound variables ran into it ($D000-$D004, until
@@ -1988,3 +1943,788 @@ bs_next:    ld a, [bs_n]
             ld [bs_cur], a
             or 1
             ret
+
+section wram, $CC8C                         ; (free: rammap.py)
+cf_frm:     ds 1                            ; 1 while the certificate shows (its gold frame)
+ex_n:       ds 1                            ; the Extras list's rows
+cf_ok:      ds 1                            ; the completion record is whole
+section wram, $CCBF
+gs_on:      ds 1                            ; the Gold windows style (gs_load)
+
+section bank 107, $5A00                     ; (free space)
+; ---- the Extras list (owner, 2026-11-29: the Bestiary's rewards): Sound Test, Bestiary, then the
+; Certificate once the Bestiary holds all 128 (CM_RAM), the Arena and the Boss Rush (BX6: ar_*)
+EX_IDS     = 5
+ex_menu2:   xor a
+            ld [ex_cur], a
+.re:        call cf_load
+            call scr_open
+            ld bc, $0000
+            ld de, $1403
+            call scr_win
+            ld bc, $0101
+            ld hl, ex_title
+            call pen_at
+            call pen_str
+            ld bc, $0003
+            ld de, $140F
+            call scr_win
+            ld c, 0                         ; C = the id, B = the row
+            ld b, 0
+.d:         push bc
+            ld a, c
+            call ex_avail
+            pop bc
+            jr z, .dn
+            push bc
+            ld a, b                         ; the label at (4, 5 + 2 row)
+            add a, a
+            add a, 5
+            ld c, a
+            ld b, 4
+            call pen_at
+            pop bc
+            push bc
+            ld l, c
+            ld h, 0
+            add hl, hl
+            ld de, ex_lab
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call pen_str
+            pop bc
+            inc b
+.dn:        inc c
+            ld a, c
+            cp EX_IDS
+            jr c, .d
+            ld a, b
+            ld [ex_n], a
+            ld a, [ex_cur]                  ; (a row gone since: the first)
+            cp b
+            jr c, .sh
+            xor a
+            ld [ex_cur], a
+.sh:        call scr_show
+.l:         ld a, [ex_cur]                  ; the hand at row 5 + 2 n
+            add a, a
+            add a, 5
+            ld c, a
+            ld b, 4
+            call cur_txt
+            call scr_frame
+            ldh a, [pad_new]
+            bit 1, a
+            ret nz
+            bit 0, a
+            jr nz, .a
+            ld hl, ex_n
+            bit 7, a
+            jr nz, .dw
+            bit 6, a
+            jr z, .l
+            ld a, [ex_cur]
+            and a
+            jr nz, .u1
+            ld a, [hl]
+.u1:        dec a
+            jr .st
+.dw:        ld a, [ex_cur]
+            inc a
+            cp [hl]
+            jr c, .st
+            xor a
+.st:        ld [ex_cur], a
+            ld a, SFX_MOVE
+            ld [sfx_req], a
+            jr .l
+.a:         ld a, [ex_cur]                  ; the row's id
+            ld b, a
+            ld c, $FF
+.f:         inc c
+            push bc
+            ld a, c
+            call ex_avail
+            pop bc
+            jr z, .f
+            ld a, b
+            and a
+            jr z, .go
+            dec b
+            jr .f
+.go:        ld a, c
+            and a
+            jr nz, .g1
+            call st_main
+            jp .re
+.g1:        dec a
+            jr nz, .g2
+            call bs_main
+            jp .re
+.g2:        dec a
+            jr nz, .g3
+            call cf_main
+            jp .re
+.g3:        dec a
+            jr nz, .g4
+            call ar_main
+            jp .re
+.g4:        call br_main
+            jp .re
+ex_lab:     dw ex_l0, ex_l1, ex_l2, ex_l3, ex_l4
+ex_l2:      db "Certificate", 0
+ex_l3:      db "Arena", 0
+ex_l4:      db "Boss Rush", 0
+; entry A shown? NZ if so
+ex_avail:   cp 2
+            jr c, .y
+            jr z, .cf
+            cp 3
+            jp z, ar_avail
+            jp br_avail
+.cf:        ld a, [cf_ok]
+            and a
+            ret
+.y:         or 1
+            ret
+
+; ---- the completion record (cart RAM bank 1 CM_RAM): "CM", the four names (6 letters), their
+; classes, the play time (hours, minutes, seconds) when the 128th monster was met, a check (xor,
+; $5A); made once, by the battle that completes the Bestiary (bs_mk1, cart RAM on)
+CM_RAM     = $BFB0
+CM_LEN     = 31             ; (names 24, classes 4, time 3)
+GS_RAM     = $BFD8          ; the Gold windows: "GS", the flag, the flag xor $A5
+CF_REC     = bt_stage       ; the record's copy (34)
+CF_TILE    = bt_stage + 48  ; a tile to print (16)
+CF_SUM     = bt_stage + 64  ; the printer's packet sum (2)
+CF_AL      = bt_stage + 66  ; its answers: alive, status
+CF_ST      = bt_stage + 67
+CF_SEEN    = bt_stage + 68
+CF_DOS     = bt_stage + 69  ; the Dawn of Souls ones met
+CF_BAND    = bt_stage + 70  ; the band being sent
+; Z if CM_RAM is whole (cart RAM on)
+cm_chk:     ld hl, CM_RAM
+            ld a, [hl+]
+            cp $43
+            ret nz
+            ld a, [hl+]
+            cp $4D
+            ret nz
+            ld b, CM_LEN
+            ld c, $5A
+.c:         ld a, [hl+]
+            xor c
+            ld c, a
+            dec b
+            jr nz, .c
+            ld a, [hl]
+            cp c
+            ret
+cm_new:     ld hl, BS_RAM + 2               ; all 128 met?
+            ld b, 16
+.a:         ld a, [hl+]
+            inc a
+            ret nz
+            dec b
+            jr nz, .a
+            call cm_chk
+            ret z
+            ld hl, CM_RAM
+            ld a, $43
+            ld [hl+], a
+            ld a, $4D
+            ld [hl+], a
+            ld de, ch_stats                 ; the names
+.n:         push de
+            inc de
+            inc de
+            ld b, 4
+.n4:        ld a, [de]
+            ld [hl+], a
+            inc de
+            dec b
+            jr nz, .n4
+            pop de
+            push de
+            ld a, e
+            add a, CH_NAME2
+            ld e, a
+            ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl+], a
+            pop de
+            ld a, e
+            add a, $40
+            ld e, a
+            jr nc, .n
+            ld de, ch_stats                 ; the classes
+.k:         ld a, [de]
+            ld [hl+], a
+            ld a, e
+            add a, $40
+            ld e, a
+            jr nc, .k
+            ld a, [PT_SAVE + 3]             ; the play time
+            ld [hl+], a
+            ld a, [PT_SAVE + 2]
+            ld [hl+], a
+            ld a, [PT_SAVE + 1]
+            ld [hl+], a
+            call cm_chk
+            ld [hl], c
+            ret
+; cf_ok, the record's copy (CF_REC), gs_on: from cart RAM
+cf_load:    call bs_on
+            call cm_chk
+            ld a, 0
+            jr nz, .s
+            ld hl, CM_RAM
+            ld de, CF_REC
+            ld bc, 34
+            call memcpy
+            ld a, 1
+.s:         ld [cf_ok], a
+            call bs_off
+            ld a, F3_BANK
+            ld hl, gs_load
+            jp bank_call
+
+; ---- the certificate (owner, 2026-11-29): the Warriors who met all 128, the play time then, the
+; Dawn of Souls ones met so far; in the ornate gold frame (cert.py); SELECT: the Gold windows style
+; on / off for the whole game; A prints it on the Game Boy Printer (gp_*)
+cf_main:    ld a, 1
+            ld [cf_frm], a
+            call cf_draw
+.l:         call scr_frame
+            ldh a, [pad_new]
+            bit 1, a
+            jr nz, .x
+            bit 2, a
+            jr nz, .sel
+            bit 0, a
+            jr z, .l
+            call cf_print
+            jr .l
+.sel:       ld a, [gs_on]                   ; the style, kept in cart RAM
+            xor 1
+            ld [gs_on], a
+            ld b, a
+            call bs_on
+            ld hl, GS_RAM
+            ld a, $47
+            ld [hl+], a
+            ld a, $53
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            xor $A5
+            ld [hl], a
+            call bs_off
+            ld a, SFX_MOVE
+            ld [sfx_req], a
+            call cf_gsrow
+            ld a, 14
+            ld [sf_row], a
+            jr .l
+.x:         xor a
+            ld [cf_frm], a
+            ld a, F3_BANK                   ; the window colours as the style says
+            ld hl, opt_wpal
+            call bank_call
+            call scr_open                   ; (LCD off: the Color's frame tiles back)
+            ldh a, [is_cgb]
+            and a
+            ret z
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, C_FONTCGB + $100
+            ld de, $9100
+            ld bc, 9 * 16
+            ld a, COMMON
+            call far_copy
+            xor a
+            ldh [rVBK], a
+            ret
+; the screen (LCD off from scr_open to scr_show: the frame tiles)
+cf_draw:    ld a, F3_BANK                   ; (gold: cf_frm)
+            ld hl, opt_wpal
+            call bank_call
+            call scr_open
+            ldh a, [is_cgb]
+            and a
+            jr z, .d
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, gs_tcgb
+            ld de, $9100
+            ld bc, 9 * 16
+            call memcpy
+            xor a
+            ldh [rVBK], a
+.d:         ld bc, $0000                    ; (the plain Game Boy: scr_dmgp2 laid them)
+            ld de, $1412
+            call scr_win
+            ld hl, cf_txt                   ; the fixed lines: column, row, text
+.t:         ld a, [hl+]
+            cp $FF
+            jr z, .nm
+            ld b, a
+            ld a, [hl+]
+            ld c, a
+            push hl
+            call pen_at
+            pop hl
+            call pen_str
+            jr .t
+.nm:        ld de, CF_REC + 2               ; the names: (3, 7) (11, 7) (3, 8) (11, 8)
+            ld bc, $0307
+            call cf_name
+            ld bc, $0B07
+            call cf_name
+            ld bc, $0308
+            call cf_name
+            ld bc, $0B08
+            call cf_name
+            ld bc, $0C0C                    ; the play time h:mm at columns 12-16
+            call pen_at
+            ld a, [CF_REC + 30]
+            ld b, 2
+            call cf_dec
+            ld a, $3A
+            call pen_ch
+            ld a, [CF_REC + 31]
+            call cf_dd
+            call cf_shr                     ; the Dawn of Souls ones (if any met)
+            call cf_gsrow
+            jp scr_show
+; name (6 letters) at DE -> cell B, C; DE on
+cf_name:    push de
+            call pen_at
+            pop de
+            ld b, 6
+.c:         ld a, [de]
+            inc de
+            push de
+            push bc
+            call pen_ch
+            pop bc
+            pop de
+            dec b
+            jr nz, .c
+            ret
+; A in B digits (leading blanks)
+cf_dec:     push bc
+            call nf_a
+            pop bc
+            jp pen_num
+; A in 2 digits (00-59)
+cf_dd:      ld c, $2F
+.t:         inc c
+            sub 10
+            jr nc, .t
+            add a, 10 + $30
+            push af
+            ld a, c
+            call pen_ch
+            pop af
+            jp pen_ch
+; row 13: "Shrines  nn/66" when Dawn of Souls ones were met
+cf_shr:     ld a, BS_DN
+            and a
+            ret z
+            call bs_on
+            call bs_chk2
+            ld e, 0
+            jr nz, .z
+            ld hl, BS2_RAM + 2
+            ld c, 9
+.b:         ld a, [hl+]
+            ld b, 8
+.i:         rrca
+            jr nc, .n
+            inc e
+.n:         dec b
+            jr nz, .i
+            dec c
+            jr nz, .b
+.z:         call bs_off
+            ld a, e
+            ld [CF_DOS], a
+            and a
+            ret z
+            ld bc, $020D
+            call pen_at
+            ld hl, cf_s3
+            call pen_str
+            ld bc, $0D0D
+            call pen_at
+            ld a, [CF_DOS]
+            ld b, 2
+            call cf_dec
+            call bs_dof
+            jp pen_str
+; row 14: the Gold windows' state
+cf_gsrow:   ld bc, $020E
+            call pen_at
+            ld hl, cf_g0
+            call pen_str
+            ld bc, $0F0E
+            call pen_at
+            ld hl, cf_off
+            ld a, [gs_on]
+            and a
+            jr z, .w
+            ld hl, cf_on
+.w:         jp pen_str
+cf_txt:     db 4, 1, "Certificate", 0
+            db 2, 2, "of the Bestiary", 0
+            db 1, 4, "This certifies the", 0
+            db 1, 5, "Warriors of Light", 0
+            db 1, 10, "met all 128 of the", 0
+            db 1, 11, "world's monsters.", 0
+            db 2, 12, "Play time", 0
+            db 2, 15
+cf_h1:      db "(SELECT Button) ", 0
+            db 2, 16
+cf_h2:      db "A Button: Print ", 0
+            db $FF
+cf_s3:      db "Shrines", 0
+cf_g0:      db "Gold windows", 0
+cf_off:     db "Off", 0
+cf_on:      db "On ", 0
+cf_m0:      db "Printing...     ", 0
+cf_m1:      db "Printed.        ", 0
+cf_m2:      db "Game Boy Printer", 0
+cf_m3:      db "not connected.  ", 0
+cf_m4:      db "error. Check it.", 0
+cf_m5:      db "                ", 0
+
+; ---- printing: rows 15-16 tell how it goes; the hints again after a button or 3 seconds
+cf_print:   ld hl, cf_m0
+            ld de, cf_m5
+            call cf_msg
+            call gp_run                     ; A: 0 printed, 1 no printer, 2 an error
+            ld hl, cf_m1
+            ld de, cf_m5
+            and a
+            jr z, .m
+            ld hl, cf_m2
+            ld de, cf_m3
+            dec a
+            jr z, .m
+            ld de, cf_m4
+.m:         call cf_msg
+            ld b, 180
+.w:         push bc
+            call scr_frame
+            pop bc
+            ldh a, [pad_new]
+            and $0F
+            jr nz, .r
+            dec b
+            jr nz, .w
+.r:         ld hl, cf_h1                    ; the hints again
+            ld de, cf_h2
+            jp cf_msg
+; rows 15 (HL) and 16 (DE) from column 2, shown at once
+cf_msg:     push de
+            ld bc, $020F
+            call pen_at
+            call pen_str
+            ld bc, $0210
+            call pen_at
+            pop hl
+            call pen_str
+            ld a, 15
+            ld [sf_row], a
+.w:         call scr_frame                  ; (the rows up before the printer takes the CPU)
+            ld a, [sf_row]
+            cp 18
+            jr c, .w
+            ret
+
+; ---- the Game Boy Printer (the link port, its protocol: $88 $33, command, 0, length, data, sum,
+; then two bytes back: alive $81, the status). The picture: the certificate's cells (rows 14-16:
+; the hints, left blank) as tiles from the Color font's colour indices (the gold frame: cert.py),
+; printed with palette $C8 (outside / inside / shadow white, band dark grey, line and letters
+; black); 9 bands of 2 rows. On the Color the link port's clock at single speed (8192 Hz, as the
+; printer expects): the speed switched for the print (gp_spd)
+gp_run:     call gp_spd
+            call gp_init
+            jr nz, .np
+            ld b, 4
+            call gp_wait
+            xor a
+            ld [CF_BAND], a
+.bd:        call gp_data
+            jr nz, .np
+            ld hl, CF_BAND
+            inc [hl]
+            ld a, [hl]
+            cp 9
+            jr c, .bd
+            ld c, 4                         ; the end of the data: an empty data packet
+            ld de, 0
+            call gp_head
+            call gp_tail
+            jr nz, .np
+            ld c, 2                         ; print: 1 sheet, margins 1 / 3, palette, exposure
+            ld de, 4
+            call gp_head
+            ld a, 1
+            call gp_ts
+            ld a, $13
+            call gp_ts
+            ld a, $C8
+            call gp_ts
+            ld a, $40
+            call gp_ts
+            call gp_tail
+            jr nz, .np
+            xor a
+            ld [CF_SEEN], a
+            ld de, 1800                     ; (30 seconds at most)
+.po:        push de
+            ld b, 15
+            call gp_wait
+            ld c, $0F                       ; the status
+            ld de, 0
+            call gp_head
+            call gp_tail
+            pop de
+            jr nz, .np
+            ld a, [CF_ST]
+            and $E0                         ; (paper jam, temperature, battery)
+            jr nz, .er
+            ld a, [CF_ST]
+            and $02                         ; (printing)
+            jr z, .ni
+            ld [CF_SEEN], a
+            jr .nx
+.ni:        ld a, [CF_SEEN]
+            and a
+            jr nz, .ok
+            ld a, e                         ; (never seen printing within 5 seconds: done)
+            cp low(1800 - 300)
+            jr nz, .nx
+            ld a, d
+            cp high(1800 - 300)
+            jr z, .ok
+.nx:        ld a, e
+            sub 15
+            ld e, a
+            jr nc, .po1
+            dec d
+.po1:       bit 7, d
+            jr z, .po
+.ok:        xor a
+            jr .x
+.np:        ld a, 1
+            jr .x
+.er:        ld a, 2
+.x:         push af
+            call gp_spd
+            pop af
+            ret
+; B frames
+gp_wait:    push bc
+            call wait_vbl
+            pop bc
+            dec b
+            jr nz, gp_wait
+            ret
+; init: NZ if no printer answers
+gp_init:    ld c, 1
+            ld de, 0
+            call gp_head
+            jp gp_tail
+; band A (rows 2A, 2A + 1): 640 bytes; NZ if no printer
+gp_data:    ld c, 4
+            ld de, 640
+            call gp_head
+            ld a, [CF_BAND]
+            add a, a
+            ld c, a                         ; C = the row
+            call .row
+            inc c
+            call .row
+            jp gp_tail
+.row:       ld b, 0
+.cl:        push bc
+            call cell_addr
+            ld a, [hl]
+            ld e, a
+            ld a, c                         ; (rows 14-16 inside: blank)
+            cp 14
+            jr c, .k
+            cp 17
+            jr nc, .k
+            ld a, b
+            and a
+            jr z, .k
+            cp 19
+            jr z, .k
+            ld e, $20
+.k:         ld a, e
+            sub $10                         ; the frame: the gold one
+            cp 9
+            jr nc, .f
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, gs_tcgb
+            add hl, de
+            ld de, CF_TILE
+            ld bc, 16
+            call memcpy
+            jr .s
+.f:         ld l, e                         ; the font (the Color's: colour indices)
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, C_FONTCGB
+            add hl, de
+            ld de, CF_TILE
+            ld bc, 16
+            ld a, COMMON
+            call far_copy
+.s:         ld hl, CF_TILE
+            ld b, 16
+.sb:        ld a, [hl+]
+            push hl
+            push bc
+            call gp_ts
+            pop bc
+            pop hl
+            dec b
+            jr nz, .sb
+            pop bc
+            inc b
+            ld a, b
+            cp 20
+            jr c, .cl
+            ret
+; a packet's head: command C, length DE (the sum from the command on)
+gp_head:    ld a, $88
+            call gp_tx
+            ld a, $33
+            call gp_tx
+            xor a
+            ld [CF_SUM], a
+            ld [CF_SUM + 1], a
+            ld a, c
+            call gp_ts
+            xor a
+            call gp_ts
+            ld a, e
+            call gp_ts
+            ld a, d
+            jp gp_ts
+; its tail: the sum, then alive and the status; NZ if not alive
+gp_tail:    ld a, [CF_SUM]
+            call gp_tx
+            ld a, [CF_SUM + 1]
+            call gp_tx
+            xor a
+            call gp_tx
+            ld [CF_AL], a
+            xor a
+            call gp_tx
+            ld [CF_ST], a
+            ld a, [CF_AL]
+            cp $81
+            ret
+; a byte counted in the sum
+gp_ts:      push af
+            ld hl, CF_SUM
+            add a, [hl]
+            ld [hl+], a
+            jr nc, .n
+            inc [hl]
+.n:         pop af
+; a byte out, the printer's byte back (internal clock)
+gp_tx:      ldh [rSB], a
+            ld a, $81
+            ldh [$FF02], a
+.w:         ldh a, [$FF02]
+            rlca
+            jr c, .w
+            ldh a, [rSB]
+            ret
+; the Color's speed switched (single <-> double): the link clock 8192 Hz for the printer; the
+; music's timer reload as at boot for the new speed
+gp_spd:     ldh a, [is_cgb]
+            and a
+            ret z
+            call wait_vbl
+            di
+            ldh a, [rIE]
+            push af
+            xor a
+            ldh [rIE], a
+            ld a, $30
+            ldh [rP1], a
+            ld a, 1
+            ldh [$FF4D], a
+            stop
+            nop
+            ldh a, [$FF4D]
+            bit 7, a
+            ld a, 188
+            ld b, 40
+            jr z, .t
+            ld a, 120
+            ld b, 79
+.t:         ld [tm_base], a
+            ldh [rTMA], a
+            ld a, b
+            ld [tm_frac], a
+            pop af
+            ldh [rIE], a
+            reti
+
+; ---- the plain Game Boy's screen shades (moved from bank 0), and the Gold windows' frame laid on
+; a screen being opened (LCD off; the certificate always)
+scr_dmgp2:  call .p
+            ldh a, [rLCDC]
+            bit 7, a
+            ret nz
+            ld a, [gs_on]
+            ld hl, cf_frm
+            or [hl]
+            ret z
+            ld hl, gs_tdmg
+            ld de, $9100
+            ld bc, 9 * 16
+            jp memcpy
+.p:         ld a, [sgb_on]
+            and a
+            jr nz, .b
+            ld a, [opt_dmgw]
+            and a
+            jr z, .b
+            ld a, %00011011
+            call bgp_w
+            ld a, DMG_OBP_BLK
+            jp obp0_w
+.b:         ld a, %11100100
+            call bgp_w
+            ld a, DMG_OBP_BLK
+            jp obp0_w
+
+; ---- the Arena and the Boss Rush (BX6): not yet
+ar_avail:   xor a
+            ret
+br_avail:   xor a
+            ret
+ar_main:    ret
+br_main:    ret

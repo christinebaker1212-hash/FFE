@@ -1005,7 +1005,7 @@ opt_wpal:   ld a, COMMON
             and 3
             or b
             ld [win_pal + 5], a
-            call wp_dark                    ; (colour 0: the letters' shadow, pal.s)
+            call gs_wpal                    ; (colour 0: the letters' shadow, pal.s; Gold windows)
             ld hl, win_pal                  ; (the LCD colour mode: cc.s)
             ld b, 8
             jp cc_inpl
@@ -1043,8 +1043,51 @@ opt_wdef:   ld a, COMMON
 section bank 99, $6A60                      ; (free space)
 ; the title (boot, soft reset, game over) and a new game: FF1's window colour (a file's own comes
 ; with it when it is loaded: fcw_apply)
-ttl_wdef:   call opt_wdef
+ttl_wdef:   call gs_load                    ; (the Gold windows style: extras.s, kept in cart RAM)
+            call opt_wdef
             jp opt_wpal
+
+section bank 99, $6A70                      ; (free space)
+; the Gold windows (owner, 2026-11-29: the Bestiary completed): the frame's band and line and the
+; letters in gold (cert.py), on the Color; the certificate shows them always (cf_frm)
+gs_wpal:    ld a, [gs_on]
+            ld hl, cf_frm
+            or [hl]
+            jp z, wp_dark
+            ld a, low(GS_BAND)
+            ld [win_pal + 2], a
+            ld a, high(GS_BAND)
+            ld [win_pal + 3], a
+            ld a, low(GS_LINE)
+            ld [win_pal + 6], a
+            ld a, high(GS_LINE)
+            ld [win_pal + 7], a
+            jp wp_dark
+; gs_on from cart RAM bank 1 (GS_RAM: "GS", the flag, the flag xor $A5; Lot Check: on only meanwhile)
+gs_load:    ld a, $0A
+            ld [$0000], a
+            ld a, 1
+            ld [$4000], a
+            ld hl, GS_RAM
+            ld a, [hl+]
+            cp $47
+            jr nz, .n
+            ld a, [hl+]
+            cp $53
+            jr nz, .n
+            ld a, [hl+]
+            ld b, a
+            xor $A5
+            cp [hl]
+            ld a, b
+            jr z, .s
+.n:         xor a
+.s:         and 1
+            ld [gs_on], a
+            xor a
+            ld [$0000], a
+            ld [$4000], a
+            ret
 
 section bank 99, $5000
 ; ---- the file screen: three windows (0,6k,20,6), each "File k", the play time, the four names,
@@ -3928,20 +3971,9 @@ alt_new:    ld a, 1                         ; (scr_open: a new screen; its glyph
             jp bank_call
 ; the screens' DMG shades: black windows (FF1's blue as black) or, Options' Window White, the
 ; same inverted: dark text on white windows (owner's audit, 2026-11-25; not on the SGB)
-scr_dmgpal: ld a, [sgb_on]
-            and a
-            jr nz, .b
-            ld a, [opt_dmgw]
-            and a
-            jr z, .b
-            ld a, %00011011
-            call bgp_w
-            ld a, DMG_OBP_BLK               ; (sprites as on black: the pictures' black outline,
-            jp obp0_w                       ;   ul.s, sets them apart; owner, 2026-11-25)
-.b:         ld a, %11100100
-            call bgp_w
-            ld a, DMG_OBP_BLK
-            jp obp0_w
+scr_dmgpal: ld a, EXTRA_BANK                ; (extras.s scr_dmgp2: bank 0 was full; it also lays
+            ld hl, scr_dmgp2                ;   the Gold windows' frame on a screen being opened)
+            jp bank_call
 
 section bank 99, $7B60
 ; ---- plain Game Boy / Super Game Boy: the Color shows labels in gold (attribute palette 3) and

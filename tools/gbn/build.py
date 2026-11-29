@@ -109,7 +109,7 @@ def pg_defs(rom):
     return ('PG_ON = %d\nBSD_BANK = %d\n' % (1 if postgame.GBA_PATH else 0, bestiary.BSD_BANK) +
             'PGM_MAP0 = %d\nPGM_END = %d\nPG_STPAL = %d\n' % (postgame.PG_MAP0, postgame.PG_END,
                                                             postgame.statue(rom)[2]) +
-            src + postgame.text_source() + postgame.items_source() + pg_people(rom) + bs_dos(rom))
+            src + postgame.text_source() + postgame.items_source() + pg_people(rom) + bs_dos(rom) + __import__('cert').source())
 
 
 BS_DOS_IMG, BS_DOS_ROWS = {}, []                    # (the Dawn of Souls page's rows: bestiary.py's details)
