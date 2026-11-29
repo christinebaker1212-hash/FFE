@@ -552,6 +552,9 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     down 1, left / right 10, from 1 to what the bag (99) and the gil allow; the cost as FF3 prices a
     bundle (greedy 10 / 4 / 1, `shp.s sq_cost`). The goods' empty slots dropped from the list; the fat
     chocobo's refused deposit keeps its words; event $D8 (reset the game) through the soft reset.
+    Selling too (owner): Sell goes straight to the bag; A on an item opens the same window (1 to the
+    count carried, Total at FF3's sale price: the price x the count / 2, as its 1 / All; never red);
+    A sells and FF3's "What will you sell?" comes back; FF3's 1 / All step is gone (All is the most).
   - **Audit (finished 2026-11-29)** on the release ROM: lotcheck.py 13/13; mGBA SGBRUN_LOTCHECK
     counters 0 over boot / prologue / title / new game (cart RAM on only in the boot checks); SameBoy
     VRAM checker 0 over menus, Config, the file screen, shops, battles, vehicles, the random walker

@@ -192,7 +192,7 @@ box gradient; release ROM "Final Fantasy III.gbc" sent (owner: that name for eve
 FF3, 2026-11-29 (later): Config redesigned (gauges, colour bars, help), FF1's picture outlines, title / new
 game always in the default window colour, faster menus, suspend sum + Damaged files; whole-project audit
 started (Lot Check tools pass on the release ROM); release ROM "Final Fantasy III.gbc" sent.
-FF3, 2026-11-29 (last): shops' How many? (any number, up / down 1, left / right 10); whole-project audit
+FF3, 2026-11-29 (last): shops' How many? for buying and selling (any number, up / down 1, left / right 10); whole-project audit
 finished (Lot Check 13/13, mGBA counters 0, VRAM checker 0 over every system and the cutscenes; fixed WRAM
 2-7 cleared at boot, cutscene greyscale, the ending's VRAM writes in drawing time, credits centring); release
 ROM "Final Fantasy III.gbc" sent.

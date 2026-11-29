@@ -1,9 +1,10 @@
 ; ---- shp.s (bank CODE13, on the UI copy): shops (FF3 3D/AF1F, rebuilt for the owner's polish pass,
 ; 2026-11-28). Message (0,0,20,4): FF3's words, two lines. The choices (0,4,20,3): Buy / Sell / Exit,
-; then 1 / All (selling), the hand before each; the Gil at the right. The goods (0,7,20,11): the
-; shop's name, then its goods (icon, name, the price of one; empty slots dropped) or, selling, the
-; bag (8 rows of 32, scrolling; name, count). Buying: How many? in a window over the goods (sp_qty:
-; any number, up / down 1, left / right 10; the total as FF3's bundles of 10 and 4 would cost).
+; the hand before each; the Gil at the right. The goods (0,7,20,11): the shop's name, then its goods
+; (icon, name, the price of one; empty slots dropped) or, selling, the bag (8 rows of 32, scrolling;
+; name, count). Buying and selling: How many? in a window over the list (sp_qty: any number, up /
+; down 1, left / right 10; buying, the total as FF3's bundles of 10 and 4 would cost; selling, from 1
+; to the count carried at FF3's half price).
 ; FF3's rules and prices (shop.s shx_*: FF3's discounts, sell at half price, the refused items).
 SP_ROW     = 9                  ; the list's first row
 SP_LP      = 70                 ; pool: 0-39 the message, 40-59 the choices and Gil, 60-69 the name,
@@ -101,25 +102,19 @@ shp_open:   call u_open
             ld [sp_msg], a
             call sp_mdraw
             jp .main
-; sell: 1 / all (B0EB), then the bag (B13D)
+; sell (owner, 2026-11-29: How many? for selling too): the bag (B13D), then How many? for the item
+; chosen (sp_qty; FF3's 1 / All step dropped: All is the most)
 .sell:      xor a
             ld [sh_cur], a
             ld [sh_top], a
-.sq:        ld a, 4                         ; What will you sell?
+            ld [sh_q], a
+            ld a, 4                         ; What will you sell?
             ld [sp_msg], a
             call sp_mdraw
-            ld a, 2
-            ld [sp_set], a
-            xor a
-            ld [sp_ch], a
-            call sp_cdraw
             ld a, 1
             ld [sh_mode], a
             call sp_list
             call u_flush
-            call sp_choose
-            jr c, .back
-            ld [sh_q], a
 .sl:        call sp_park
             ld a, [sh_cur]
             ld b, a
@@ -176,8 +171,7 @@ shp_open:   call u_open
             call u_flush
             jr .sl
 .sb:        call sp_ok
-            call sp_poff
-            jp .sq
+            jp .back
 .sa:        ld a, CODE1                     ; (refused, empty: the error sound)
             ld hl, shx_sval
             call far_call
@@ -188,32 +182,7 @@ shp_open:   call u_open
             ld [S49], a
             jp .sl
 .sv:        call sp_ok
-            ld a, 5                         ; That will come to n Gil. (A: sell, B: not)
-            ld [sp_msg], a
-            call sp_mdraw
-            call u_flush
-            call u_hoff
-.sw:        call wait_vbl
-            call u_keys
-            ld a, [m_new]
-            and 3
-            jr z, .sw
-            push af
-            ld a, 4
-            ld [sp_msg], a
-            pop af
-            bit 0, a
-            jr z, .sn
-            call sp_ok
-            ld a, CODE1
-            ld hl, shx_sell
-            call far_call
-            call sp_gil
-            call sp_list
-            jr .s2
-.sn:        call sp_ok
-.s2:        call sp_mdraw
-            call u_flush
+            call sp_qty
             jp .sl
 
 ; ---- the fat chocobo (3D/B383, rebuilt): Deposit / Withdraw / Exit; Deposit: the bag, A puts a
@@ -660,10 +629,12 @@ sp_mv:      push af
             pop af
             ret
 
-; ---- How many? (owner, 2026-11-29: buy any number; up / down 1, left / right 10): a window over
-; the goods (1,9,18,6): the item, how many the party carries, How many? with arrows either side
-; of the number, the total (red when the gil will not cover it). The total as FF3's bundles of 10
-; and 4 would come to (shop.s shx_cost); A buys (FF3's checks and messages: shx_buyn), B not.
+; ---- How many? (owner, 2026-11-29: buy and sell any number; up / down 1, left / right 10): a window
+; over the list (1,9,18,6): the item, how many the party carries, How many? with arrows either side
+; of the number, the total. Buying (sh_mode 0): the total as FF3's bundles of 10 and 4 would come to
+; (sq_cost), red when the gil will not cover it; A buys (FF3's checks and messages: shx_buyn).
+; Selling (sh_mode 1, bag slot sh_cur, item sh_id): 1 to the count carried, the total FF3's sale
+; price (the price x the count / 2, as its 1 / All: sp_sval); A sells (sp_sell). B: neither.
 SPQ_N      = CF_BUF                          ; (WRAM 2: the number's string)
 sp_qty:     ld a, 1
             ld [sh_n], a
@@ -723,7 +694,10 @@ sp_qty:     ld a, 1
             call sp_qval
             call u_flush
             jr .l
-.buy:       ld a, CODE1
+.buy:       ld a, [sh_mode]
+            and a
+            jr nz, .sell
+            ld a, CODE1
             ld hl, shx_buyn
             call far_call
             ld a, [u_eres]                  ; (FF3's outcome: its message)
@@ -732,9 +706,62 @@ sp_qty:     ld a, 1
             call sp_gil
             jr .cl
 .no:        call sp_ok
-.cl:        call sp_list                    ; (the goods again where the window was)
+.cl:        call sp_list                    ; (the list again where the window was)
             jp u_flush
-sp_qcost:   jp sq_cost
+.sell:      call sp_ok
+            call sp_sell
+            ld a, 4                         ; What will you sell? (as FF3 after a sale)
+            ld [sp_msg], a
+            call sp_mdraw
+            call sp_gil
+            jr .cl
+sp_qcost:   ld a, [sh_mode]
+            and a
+            jp z, sq_cost
+; selling: sh_own = sh_cap = the slot's count; sh_val = the price of sh_id x sh_n / 2
+sp_sval:    ld a, [sh_cur]
+            add a, low(GS + $E0)
+            ld l, a
+            ld h, high(GS + $E0)
+            ld a, [hl]
+            ld [sh_own], a
+            ld [sh_cap], a
+            ld a, [sh_id]
+            call sq_price
+            ld a, [sh_n]
+            call sq_mul
+            srl c
+            rr d
+            rr e
+            ld a, e
+            ld [sh_val], a
+            ld a, d
+            ld [sh_val + 1], a
+            ld a, c
+            ld [sh_val + 2], a
+            ret
+; the sale: sh_n of slot sh_cur gone (the slot emptied at 0), sh_val added to the gil (capped)
+sp_sell:    ld a, [sh_cur]
+            add a, low(GS + $E0)
+            ld l, a
+            ld h, high(GS + $E0)
+            ld a, [sh_n]
+            ld b, a
+            ld a, [hl]
+            sub b
+            ld [hl], a
+            jr nz, .g
+            ld a, l
+            sub $20
+            ld l, a
+            ld [hl], 0
+.g:         ld a, [sh_val]
+            ld e, a
+            ld a, [sh_val + 1]
+            ld d, a
+            ld a, [sh_val + 2]
+            ld c, a
+            jp gil_add
 ; sh_val = the cost of sh_n of goods sh_lc, as FF3's bundles would come to: tens at the price of 10,
 ; then fours at the price of 4, then ones; sh_own = the count carried, sh_cap = how many more fit
 ; (99 in a slot; 0 with no slot free)
@@ -913,11 +940,7 @@ sp_qlab:    ld a, 70
             ld [u_pool], a
             ld a, UP_WHITE
             ld [u_pal], a
-            ld a, [sh_lc]
-            add a, low(EV_TRIG + 1)
-            ld l, a
-            ld h, high(EV_TRIG + 1)
-            ld a, [hl]
+            ld a, [sh_id]                   ; (set by sq_cost / shx_sval)
             call u_iname
             ld bc, $030A
             call u_text
@@ -989,7 +1012,9 @@ sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared
             call u_textr
             ld a, 130
             ld [u_pool], a
-            call sp_afford                  ; (red when the gil will not cover it)
+            ld a, [sh_mode]                 ; (buying: red when the gil will not cover it)
+            and a
+            call z, sp_afford
             ld a, UP_WHITE
             jr nc, .w
             ld a, UP_RED
