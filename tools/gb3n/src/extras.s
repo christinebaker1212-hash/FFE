@@ -5,6 +5,31 @@
 
 ST_N       = 63                 ; FF3's songs (soundtest.py N_SONGS)
 
+; [TEST] the test hooks (main.s: tst_choc set by the test harness), here to keep bank 0 free
+tst_run:    ld a, [tst_choc]
+            ld b, a
+            xor a
+            ld [tst_choc], a
+            ld a, b
+            cp $D0                          ; ($D0-$EF: that event command, $F0-$FF: special
+            jr c, .n1                       ;   animation n)
+            ld [ev_cmd], a
+            cp $F0
+            jp c, ev_misc
+            and $0F
+            ld [ev_par], a
+            jp ev_spec
+.n1:        cp $B0                          ; ($B0: the battle tst_btl)
+            jr nz, .n3
+            ld a, [tst_btl]
+            ld [act_id], a
+            jp battle_go
+.n3:        cp $A5                          ; ($A5: the fat chocobo)
+            ret nz
+            ld a, CODE13
+            ld hl, choc13
+            jp far_call
+; [/TEST]
 ex_open:    call oam_hide
             call menu_pals
             call hand_ld

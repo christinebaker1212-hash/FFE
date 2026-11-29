@@ -137,13 +137,17 @@ veh_step:   ld [veh_p1], a
             cp 4
             jr nc, .air
             cp 1
-            jr nz, .vs
-            ld a, [veh_p1]                  ; (the chocobo: no entrances, no battles)
+            jr z, .ch
+            cp 3                            ; (the ship: FF3's own blocks first, 3E/C4B8)
+            call z, veh_sxb
+            ret c
+.vs:        or 1                            ; (canoe / ship / chocobo: a plain step)
+            ret
+.ch:        ld a, [veh_p1]                  ; (the chocobo: no entrances, no battles)
             bit 7, a
             scf
             ret nz
-.vs:        or 1                            ; (canoe / ship / chocobo: a plain step)
-            ret
+            jr .vs
 .air:       ld a, [cur_world]               ; (airships: no triggers, no battles; 3E/C556)
             and a
             jr z, .w0
@@ -247,15 +251,39 @@ veh_canoe:  ld a, [GS + $2E]
             call snd_world
             or 1
             ret
-; 3E/C61B: board the ship at the destination tile
-veh_ship:   ld a, [GS + $20]
-            rra
-            ccf
-            ret nc
-            ccf
-            and $10                         ; ($6020 bit 5)
+; 3E/C4B8: the ship's passable step still stopped (carry) on the floating continent at (67, 32)
+; while $6020 bit 2 is set, and on world 3 west of x = $A6 while it is chained ($6020 bit 5)
+veh_sxb:    ld a, [cur_world]
+            and a
+            jr nz, .w3
+            ld a, [GS + $20]
+            and $04
+            ret z
+            ld a, [ppx]
+            cp $43
+            jr nz, .ok
+            ld a, [ppy]
+            cp $20
+            jr nz, .ok
             scf
-            ret nz
+            ret
+.w3:        cp 3
+            jr nz, .ok
+            ld a, [GS + $20]
+            and $20
+            ret z
+            ld a, [ppx]
+            cp $A6
+            ret
+.ok:        and a
+            ret
+; 3E/C61B: board the ship at the destination tile
+veh_ship:   ld a, [GS + $20]                ; (3E/C61B: LDA $6020, LSR, BCS -> SEC: bit 0 set,
+            rra                             ;   no boarding; then AND #$20 on the shifted byte:
+            ret c                           ;   bit 6 set, none either. This was inverted here
+            and $20                         ;   (bit 0 set returned "go on"), and $6020 bit 0 is set
+            scf                             ;   from the start of a new game: every tile the party
+            ret nz                          ;   may not walk on let it through on the world maps)
             ld a, [GS + $00]
             and a
             scf

@@ -197,7 +197,9 @@ finished (Lot Check 13/13, mGBA counters 0, VRAM checker 0 over every system and
 2-7 cleared at boot, cutscene greyscale, the ending's VRAM writes in drawing time, credits centring); release
 ROM "Final Fantasy III.gbc" sent. Then (owner's report): the first battle's hang (the battle gradient's ramp
 byte left with the title prophecy's text) and the menu gradient flicker (ramp rewritten mid-frame; an LYC race
-in the line handler) fixed; release ROM sent.
+in the line handler) fixed; release ROM sent. Then the owner's third passability report: the real cause was
+veh.s veh_ship's inverted copy of FF3 3E/C61B ($6020 bit 0, set in every new game, let every blocked step
+through); fixed and checked on the real path (new game, Altar Cave exit, walks tested against FF3's tile data).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

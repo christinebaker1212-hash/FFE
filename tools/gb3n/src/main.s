@@ -293,39 +293,14 @@ main:       call wa_vbl                     ; (the frame wait, the world maps' w
             jr main
 
 .na:
-; [TEST] (test hooks: removed by build.py --release)
-            ld a, [tst_choc]                ;   (test hooks: $A5 opens the fat chocobo, $D0-$E3
-            cp $D0                          ;     runs that event command)
-            jr c, .na1
-            ld b, a
-            xor a
-            ld [tst_choc], a
-            ld a, b
-            ld [ev_cmd], a
-            cp $F0                          ;   ($F0-$FF: special animation n)
-            jr nc, .na2
-            call ev_misc
-            jp main
-.na2:       and $0F
-            ld [ev_par], a
-            call ev_spec
-            jp main
-.na1:       cp $B0                          ;   ($B0: the battle tst_btl)
-            jr nz, .na3
-            xor a
-            ld [tst_choc], a
-            ld a, [tst_btl]
-            ld [act_id], a
-            call battle_go
-            jp main
-.na3:       cp $A5
-            jr nz, .nt
-            xor a
-            ld [tst_choc], a
-            ld a, CODE13
-            ld hl, choc13
+; [TEST] (test hooks: removed by build.py --release; their body in bank CODE10, extras.s tst_run)
+            ld a, [tst_choc]                ;   ($A5 the fat chocobo, $B0 the battle tst_btl, $D0-$EF an
+            and a                           ;     event command, $F0-$FF a special animation)
+            jr z, .nt
+            ld a, CODE10
+            ld hl, tst_run
             call far_call
-            jr main
+            jp main
 ; [/TEST]
 .nt:        ld a, [ev_on]                   ;   an event: one command, its party moves only
             and a

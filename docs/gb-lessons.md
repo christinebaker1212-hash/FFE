@@ -515,3 +515,13 @@ Color only" screen on older systems.
 - A talk kind no object uses (FF1's kind 0: object 0 only) can carry a new routine without growing the table.
 - Shell heredocs: an unquoted `<<EOF` turns `\\x` into `\x` before Python sees it; a replace() that silently finds
   nothing makes a test look like a game bug. Assert the replace happened.
+
+## Test the player's path, and read the build's output (FF3, 2026-11-29)
+- A fix checked only from a test start can miss the bug: FF3's world-map passability was "fixed" and
+  "checked" twice from `--group` test starts whose save block is all zeros; the real fault depended on
+  an event flag ($6020 bit 0) that every new game sets. Check gameplay fixes on the path the player
+  takes (a new game, real exits), with an automatic oracle where possible (here: each step tested
+  against FF3's own tile properties).
+- A test build that fails to assemble leaves the previous ROM in place: always check for the
+  "wrote ..." line before testing (a bank-0 overflow in the test build went unnoticed once).
+

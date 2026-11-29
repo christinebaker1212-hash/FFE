@@ -601,4 +601,18 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     Checked: a new game through the scripted first battle on the release ROM; 980 frames of menu
     changes (open, Item, Magic, Equip, Status, Config, Save, back, close) with no frame breaking a fade;
     SameBoy strict checker (SB_LCHK) 0, VRAM checker 0, mGBA Lot Check counters 0, lotcheck.py 13/13.
+  - **World-map passability, the third report (2026-11-29): the real cause.** On foot, a blocked step
+    asks whether the party could board the canoe or the ship there (FF3 3E/C51B: $C5DE, then $C61B).
+    `veh.s veh_ship` had FF3's first test inverted: FF3 `LDA $6020 / LSR / BCS -> SEC` (bit 0 set:
+    no boarding, stay) was `rra / ccf / ret nc` ("go on"), and the next test read $6020 bit 5 instead
+    of bit 6. $6020 bit 0 is set from the start of every new game, so every tile the party may not
+    walk on let it through. My earlier "fix" (the field's WRAM bank) and its check used a test start
+    whose save block is all zeros ($6020 = 0), where the bug cannot show. Also added FF3's ship blocks
+    (3E/C4B8: the floating continent's (67, 32) while $6020 bit 2 is set; world 3 west of x = $A6
+    while the ship is chained, bit 5), which were missing. Checked on the real path: a new game
+    through the Altar Cave and out of its exit, then random walks with every step tested against
+    FF3's own tile properties and mask (3E/C6CD): 0 steps onto a blocked tile, every attempt refused
+    (66 on world 0); world 3 with $6020 = $01: 57 refused, 0 through. The test hooks' body moved to
+    bank CODE10 (extras.s tst_run, release builds still strip it): test builds had overflowed bank
+    0 and silently kept the old ROM.
 
