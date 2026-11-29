@@ -3,7 +3,7 @@
 The release requirements (`docs/gb-release-checks.md`) ask for tests on real Game Boy hardware.
 Everything so far has been checked in SameBoy (with the strict VRAM/OAM checker), mGBA and
 Gambatte only. This list is what to run on each machine you have. The build is
-`build/FF1 native (English, GB-GBC).gb`; on an EverDrive, keep save files per ROM.
+`build/Final Fantasy.gb` (until 2026-11-29: `FF1 native (English, GB-GBC).gb`: rename its `.sav` with it); on an EverDrive, keep save files per ROM.
 
 Tick each item per system: **DMG** (original Game Boy), **Pocket**, **SGB** (Super Game Boy
 on a SNES), **CGB** (Game Boy Color), **GBA** (if you have one; it runs the Color mode).

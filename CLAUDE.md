@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-29: FF3 passability, suspend, file screen, dialogue gradient)
+# GB port status (last updated 2026-11-29: FF3 passability, suspend, file screen, dialogue gradient; FF1 fixes after the owner's play-test of the shrines build)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1516,6 +1516,9 @@ The floors' people (owner: "Finish the rest: towns, shops and the puzzle floors 
 pg_npc: townsfolk with Dawn of Souls' words, shops / inns (new consumables sold), Dark Bahamut's trial, beavers, robots, the
 hidden child, the desert town's trades, Feyhome's fairies, the swamp (Astos, the Vampire), the Western Keep, the cursed town;
 gates hold a floor's stairs until its puzzle is done.
+Owner (2026-11-28/29), fixed: chest / item-name messages (lines after the name misplaced since the shrines), The End's
+bottom right, the Color intro's line flash, the Bestiary's pictures (the shrines' switchable battle banks were unset on the
+title), the title / New Game in the default window colour; the ROM is now built as `build/Final Fantasy.gb`.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

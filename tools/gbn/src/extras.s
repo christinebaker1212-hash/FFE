@@ -972,6 +972,18 @@ bs_art:     ld a, b
             ld b, 12
             xor a
             call fill32
+            ld a, BTL_DATA                  ; (FF1's battle banks: the title has loaded no map,
+            ldh [hbt_db], a                 ;   so the switchable ones (pg.s pg_lcd) were not set:
+            ld a, BTL6_BANK                 ;   the pictures came from bank 0)
+            ldh [hbt_dom], a
+            ld a, ENEMY_CHR
+            ldh [hbt_cb], a
+            ld a, ESIL_BANK
+            ldh [hbt_sb], a
+            ld a, SGB_BANK
+            ldh [hbt_sgb], a
+            ld a, $23
+            ldh [hbt_fy], a
             ld a, BTL_BANK
             ld hl, bt_enemy_gfx
             call bank_call

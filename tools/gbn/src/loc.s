@@ -1040,6 +1040,12 @@ opt_wdef:   ld a, COMMON
             and $1F
             ld [win_b], a
             ret
+section bank 99, $6A60                      ; (free space)
+; the title (boot, soft reset, game over) and a new game: FF1's window colour (a file's own comes
+; with it when it is loaded: fcw_apply)
+ttl_wdef:   call opt_wdef
+            jp opt_wpal
+
 section bank 99, $5000
 ; ---- the file screen: three windows (0,6k,20,6), each "File k", the play time, the four names,
 ; the leader's level and the Gil (or No data); the hand on a file; A loads (a good file) /
