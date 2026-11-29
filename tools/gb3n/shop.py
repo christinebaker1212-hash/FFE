@@ -116,6 +116,11 @@ def ui_data(rom):
     cols = [(3, 8, 13), (3, 8, 13), (3, 8, 13), (3, 8, 13), (3, 9, 16)]    # (the hand's 2 cells before)
     src += strtab('SP_SETS', [bytes([len(c)]) + bytes(cols[k]) + b'\0'.join(text.encode(w) for _, w in c)
                               for k, c in enumerate(sets)])
+    # the quantity window (owner, 2026-11-29: buy any number): FF3's How many? ($2D's first line),
+    # Owned, Total
+    how = re.sub(r'\{[^}]*\}', '', t(0x2D).split('\n')[0]).strip()
+    for k, w in (('SP_HOW', how), ('SP_OWN', 'Owned'), ('SP_TOT', 'Total')):
+        src += '%s:\n    db %s\n' % (k, ', '.join(str(x) for x in text.encode(w) + b'\0'))
     # the inn's speech ($0104): re-wrapped to 144 pixels, its cost (6 digits wide) in one line
     sp = ui.clean(t(0x04).replace('[77][79]', 'HP').replace('{04}', '#'))
     lines, cur = [], []

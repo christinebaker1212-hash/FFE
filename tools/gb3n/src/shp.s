@@ -1,9 +1,10 @@
 ; ---- shp.s (bank CODE13, on the UI copy): shops (FF3 3D/AF1F, rebuilt for the owner's polish pass,
 ; 2026-11-28). Message (0,0,20,4): FF3's words, two lines. The choices (0,4,20,3): Buy / Sell / Exit,
-; then How many? 1 / 4 / 10 (buying) or 1 / All (selling), the hand before each; the Gil at the
-; right. The goods (0,7,20,11): the shop's name, then its eight goods (icon, name, the price for
-; the quantity chosen) or, selling, the bag (8 rows of 32, scrolling; name, count). FF3's rules and
-; prices (shop.s shx_*: buy 1 / 4 / 10 at FF3's discounts, sell at half price, the refused items).
+; then 1 / All (selling), the hand before each; the Gil at the right. The goods (0,7,20,11): the
+; shop's name, then its goods (icon, name, the price of one; empty slots dropped) or, selling, the
+; bag (8 rows of 32, scrolling; name, count). Buying: How many? in a window over the goods (sp_qty:
+; any number, up / down 1, left / right 10; the total as FF3's bundles of 10 and 4 would cost).
+; FF3's rules and prices (shop.s shx_*: FF3's discounts, sell at half price, the refused items).
 SP_ROW     = 9                  ; the list's first row
 SP_LP      = 70                 ; pool: 0-39 the message, 40-59 the choices and Gil, 60-69 the name,
 SP_LR      = 14                 ;   70 + 14 k the list's row k
@@ -45,18 +46,12 @@ shp_open:   call u_open
 .close:     call u_fadeout
             call u_hoff
             jp u_close
-; buy: the quantity (FF3 AFC2), then the goods (B01A)
+; buy (owner, 2026-11-29: any number): the goods at their prices for one (B01A), then How many?
+; for the one chosen (sp_qty)
 .buy:       ld a, 1                         ; What shall it be?
             ld [sp_msg], a
             call sp_mdraw
-            ld a, 1
-            ld [sp_set], a
-            ld a, [sh_q]
-            ld [sp_ch], a
-            call sp_cdraw
-            call u_flush
-            call sp_choose
-            jr c, .back
+            xor a
             ld [sh_q], a
             ld a, CODE1
             ld hl, shx_prices
@@ -98,17 +93,9 @@ shp_open:   call u_open
             call sp_mv
             jr .bl
 .bb:        call sp_ok
-            call sp_poff
-            jr .buy
+            jr .back
 .ba:        call sp_ok
-            ld a, CODE1
-            ld hl, shx_buy
-            call far_call
-            ld a, [u_eres]                  ; (FF3's outcome: its message)
-            call sp_msgid
-            call sp_mdraw
-            call sp_gil
-            call u_flush
+            call sp_qty
             jr .bl
 .back:      xor a
             ld [sp_msg], a
@@ -372,10 +359,13 @@ choc13:     call u_open
             ld a, CODE1
             ld hl, ch_build
             call far_call
-.m:         ld a, [sh_msg]
+.m:         ld a, [sh_msg]                  ; (refused - an empty slot: the error sound only, no
+            ld hl, sp_t                     ;   message left over from before)
+            cp [hl]
+            jr z, .mn
             call sp_msgid
             call sp_mdraw
-            call sp_list
+.mn:        call sp_list
             call u_flush
             jp .l
 .x:         call sp_ok
@@ -668,6 +658,372 @@ sp_mv:      push af
             ld a, $98
             ld [S49], a
             pop af
+            ret
+
+; ---- How many? (owner, 2026-11-29: buy any number; up / down 1, left / right 10): a window over
+; the goods (1,9,18,6): the item, how many the party carries, How many? with arrows either side
+; of the number, the total (red when the gil will not cover it). The total as FF3's bundles of 10
+; and 4 would come to (shop.s shx_cost); A buys (FF3's checks and messages: shx_buyn), B not.
+SPQ_N      = CF_BUF                          ; (WRAM 2: the number's string)
+sp_qty:     ld a, 1
+            ld [sh_n], a
+            call sp_qcost
+            ld a, [sh_cap]                  ; (no room for even one: FF3's message at once)
+            and a
+            jr z, .buy
+            call u_hoff
+            ld bc, $0109
+            ld de, $1206
+            call u_box
+            call sp_qlab
+            call sp_qval
+            call u_flush
+.l:         call wait_vbl
+            call u_keys
+            ld a, [m_new]
+            bit 1, a
+            jr nz, .no
+            bit 0, a
+            jr nz, .buy
+            ld c, 1
+            bit 6, a
+            jr nz, .ch
+            ld c, $FF
+            bit 7, a
+            jr nz, .ch
+            ld c, 10
+            bit 4, a
+            jr nz, .ch
+            ld c, $F6                       ; (-10)
+            bit 5, a
+            jr z, .l
+.ch:        ld a, [sh_cap]                  ; B = the most: 99 or the room left
+            cp 99
+            jr c, .cm
+            ld a, 99
+.cm:        ld b, a
+            ld a, [sh_n]
+            add a, c
+            bit 7, a                        ; (below 1: 1; above the most: the most)
+            jr nz, .lo
+            and a
+            jr z, .lo
+            cp b
+            jr c, .s
+            jr z, .s
+            ld a, b
+            jr .s
+.lo:        ld a, 1
+.s:         ld hl, sh_n
+            cp [hl]
+            jr z, .l
+            ld [hl], a
+            call sp_mv
+            call sp_qcost
+            call sp_qval
+            call u_flush
+            jr .l
+.buy:       ld a, CODE1
+            ld hl, shx_buyn
+            call far_call
+            ld a, [u_eres]                  ; (FF3's outcome: its message)
+            call sp_msgid
+            call sp_mdraw
+            call sp_gil
+            jr .cl
+.no:        call sp_ok
+.cl:        call sp_list                    ; (the goods again where the window was)
+            jp u_flush
+sp_qcost:   jp sq_cost
+; sh_val = the cost of sh_n of goods sh_lc, as FF3's bundles would come to: tens at the price of 10,
+; then fours at the price of 4, then ones; sh_own = the count carried, sh_cap = how many more fit
+; (99 in a slot; 0 with no slot free)
+sq_cost:   ld a, [sh_lc]
+            add a, low(EV_TRIG + 1)
+            ld l, a
+            ld h, high(EV_TRIG + 1)
+            ld a, [hl]
+            ld [sh_id], a
+            xor a
+            ld [sh_val], a
+            ld [sh_val + 1], a
+            ld [sh_val + 2], a
+            ld a, [sh_n]                    ; tens, the rest
+            ld b, 0
+.t:         cp 10
+            jr c, .t1
+            sub 10
+            inc b
+            jr .t
+.t1:        ld c, a
+            push bc
+            ld a, b
+            ld b, 2
+            call .add                       ; B = bundle, A = how many
+            pop bc
+            ld a, c
+            srl a
+            srl a                           ; fours
+            push bc
+            ld b, 1
+            call .add
+            pop bc
+            ld a, c
+            and 3                           ; ones
+            ld b, 0
+            call .add
+            ld a, [sh_id]                   ; carried / room
+            call sq_find
+            ld a, 0
+            jr c, .nf
+            ld a, [hl]
+            and a
+            ld a, 0
+            jr z, .em
+            ld a, l
+            add a, $20
+            ld l, a
+            ld a, [hl]
+.em:        ld [sh_own], a
+            ld b, a
+            ld a, 99
+            sub b
+            jr nc, .cp
+            xor a
+.cp:        ld [sh_cap], a
+            ret
+.nf:        ld [sh_own], a
+            ld [sh_cap], a
+            ret
+.add:       and a                           ; sh_x += A x the price of bundle B
+            ret z
+            ld [sh_tn], a
+            ld a, b
+            ld [sh_t0], a
+            ld a, [sh_id]
+            call sq_pq
+            ld a, [sh_tn]
+            call sq_mul
+            ld a, [sh_val]                  ; (sh_pq uses sh_x: the sum in sh_val)
+            add a, e
+            ld [sh_val], a
+            ld a, [sh_val + 1]
+            adc a, d
+            ld [sh_val + 1], a
+            ld a, [sh_val + 2]
+            adc a, c
+            ld [sh_val + 2], a
+            ret
+; (copies of shop.s's sh_price / sh_pq / sh_mul / sh_find: bank CODE1 is full)
+sq_price:   ld l, a                         ; item A -> CDE (10/9E00 + 2 id)
+            ld h, 0
+            add hl, hl
+            ld de, $4200
+            add hl, de
+            ld a, GAME_BANK
+            call rd_byte
+            ld e, a
+            ld a, GAME_BANK
+            call rd_byte
+            ld d, a
+            ld c, 0
+            ret
+sq_pq:      call sq_price                   ; item A's price for bundle sh_t0 (as sh_pq)
+            ld a, [sh_t0]
+            and a
+            ret z
+            cp 1
+            ld b, 4
+            ld a, 26
+            jr z, .x
+            ld b, 10
+            ld a, 51
+.x:         ld [sh_f], a
+            ld a, b
+            call sq_mul
+            ld a, e
+            ld [sh_x], a
+            ld a, d
+            ld [sh_x + 1], a
+            ld a, c
+            ld [sh_x + 2], a
+            ld a, [sh_f]
+            call sq_mul
+            ld a, [sh_x]
+            sub d
+            ld e, a
+            ld a, [sh_x + 1]
+            sbc c
+            ld d, a
+            ld a, [sh_x + 2]
+            sbc 0
+            ld c, a
+            ret
+sq_mul:     push hl                         ; CDE * A -> CDE (24 bits)
+            ld b, a
+            ld hl, 0
+            xor a
+            ld [sh_hi], a
+.l:         srl b
+            jr nc, .s
+            ld a, l
+            add a, e
+            ld l, a
+            ld a, h
+            adc a, d
+            ld h, a
+            ld a, [sh_hi]
+            adc a, c
+            ld [sh_hi], a
+.s:         sla e
+            rl d
+            rl c
+            ld a, b
+            and a
+            jr nz, .l
+            ld e, l
+            ld d, h
+            ld a, [sh_hi]
+            ld c, a
+            pop hl
+            ret
+sq_find:    ld b, a                         ; the item's bag slot, else a free one (carry: none)
+            ld hl, GS + $C0
+.f:         ld a, [hl]
+            cp b
+            ret z
+            inc l
+            ld a, l
+            cp low(GS + $E0)
+            jr nz, .f
+            ld hl, GS + $C0
+.e:         ld a, [hl]
+            and a
+            ret z
+            inc l
+            ld a, l
+            cp low(GS + $E0)
+            jr nz, .e
+            scf
+            ret
+
+; the window's words: the item (icon, name), Owned and its count, How many?, Total (pool 70-119:
+; the goods' rows under the window)
+sp_qlab:    ld a, 70
+            ld [u_pool], a
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, [sh_lc]
+            add a, low(EV_TRIG + 1)
+            ld l, a
+            ld h, high(EV_TRIG + 1)
+            ld a, [hl]
+            call u_iname
+            ld bc, $030A
+            call u_text
+            ld a, UP_LABEL
+            ld [u_pal], a
+            ld bc, $030B
+            ld hl, SP_OWN
+            call u_text
+            ld bc, $030C
+            ld hl, SP_HOW
+            call u_text
+            ld bc, $030D
+            ld hl, SP_TOT
+            call u_text
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, [sh_own]
+            ld e, a
+            ld d, 0
+            call u_ntoa
+            ld bc, $110B
+            jp u_textr
+; the number (yellow, arrows either side) and the total (pool 120-139)
+sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared)
+.cl:        push bc
+            ld a, U_FILL
+            call u_cell
+            pop bc
+            inc b
+            ld a, b
+            cp 17
+            jr nz, .cl
+            ld b, 10
+            inc c
+            ld a, c
+            cp 14
+            jr nz, .cl
+            ld a, 120
+            ld [u_pool], a
+            ld a, [sh_n]
+            ld e, a
+            ld d, 0
+            call u_ntoa                     ; < number > in SPQ_N
+            ld de, SPQ_N
+            ld a, $D4
+            ld [de], a
+            inc de
+            ld a, $FF
+            ld [de], a
+            inc de
+.cp:        ld a, [hl+]
+            and a
+            jr z, .ce
+            ld [de], a
+            inc de
+            jr .cp
+.ce:        ld a, $FF
+            ld [de], a
+            inc de
+            ld a, $C9
+            ld [de], a
+            inc de
+            xor a
+            ld [de], a
+            ld a, UP_YELLOW
+            ld [u_pal], a
+            ld hl, SPQ_N
+            ld bc, $110C
+            call u_textr
+            ld a, 130
+            ld [u_pool], a
+            call sp_afford                  ; (red when the gil will not cover it)
+            ld a, UP_WHITE
+            jr nc, .w
+            ld a, UP_RED
+.w:         ld [u_pal], a
+            ld a, [sh_val]
+            ld e, a
+            ld a, [sh_val + 1]
+            ld d, a
+            ld a, [sh_val + 2]
+            ld c, a
+            call sp_n24
+            ld bc, $110D
+            call u_textr
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, 1
+            ld [m_dirty], a
+            ret
+; carry if the gil < sh_val (as shop.s sh_gilok)
+sp_afford:  ld hl, GS + $1E
+            ld a, [sh_val + 2]
+            ld b, a
+            ld a, [hl-]
+            cp b
+            ret nz
+            ld a, [sh_val + 1]
+            ld b, a
+            ld a, [hl-]
+            cp b
+            ret nz
+            ld a, [sh_val]
+            ld b, a
+            ld a, [hl]
+            cp b
             ret
 
 ; ---- the screen

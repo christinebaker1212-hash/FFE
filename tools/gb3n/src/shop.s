@@ -197,7 +197,18 @@ sh_buy1:    ld a, [sh_lc]
             ld [sh_val + 1], a
             ld a, [hl]
             ld [sh_val + 2], a
-            call sh_gilok
+            ld a, [sh_q]                    ; 1 / 4 / 10
+            ld c, 1
+            and a
+            jr z, .q
+            ld c, 4
+            dec a
+            jr z, .q
+            ld c, 10
+.q:         ld a, c
+            ld [sh_n], a
+; sh_n of goods sh_lc for sh_val gil (FF3's checks: the gil, a slot, 99 at most)
+sh_buyv:    call sh_gilok
             jr nc, .ok
             ld a, SFX_ERR
             ld [S49], a
@@ -212,16 +223,6 @@ sh_buy1:    ld a, [sh_lc]
             and a
             ret z
             ld [sh_id], a
-            ld a, [sh_q]                    ; 1 / 4 / 10
-            ld c, 1
-            and a
-            jr z, .q
-            ld c, 4
-            dec a
-            jr z, .q
-            ld c, 10
-.q:         ld a, c
-            ld [sh_n], a
             ld a, [sh_id]                   ; 3C/937E: its slot, else a free one
             call sh_find
             jr c, .full
@@ -424,6 +425,12 @@ shx_buy:    call sh_buy1                    ; (sh_lc, sh_q: sh_msg the outcome)
             ld a, [sh_msg]
             ld [u_eres], a
             ret
+; any number (owner, 2026-11-29: How many?): sh_n of goods sh_lc at shx_cost's sh_val
+shx_buyn:   call sh_buyv
+            ld a, [sh_msg]
+            ld [u_eres], a
+            ret
+
 
 ; ---- prices: A = item -> CDE (10/9E00 + 2 id)
 sh_price:   ld l, a
@@ -500,21 +507,33 @@ sh_prices:  ld hl, EV_TRIG + 1             ; (the goods' empty slots dropped: no
             add a, low(EV_TRIG + 1)
             ld l, a
             ld h, high(EV_TRIG + 1)
+            ld a, [sh_q]
+            ld [sh_t0], a
             ld a, [hl]
-            call sh_price
-            ld a, [sh_q]
+            call sh_pq
+.st:        ld a, [sh_k]
+            call sh_prp
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], c
+            ld a, [sh_k]
+            inc a
+            cp 8
+            jr nz, .i
+            ret
+; item A's price for FF3's bundle sh_t0 (0: 1, 1: 4 at 4p - 104p / 256, 2: 10 at 10p - 510p / 256)
+; -> CDE (FF3 B220 / B281)
+sh_pq:      call sh_price
+            ld a, [sh_t0]
             and a
-            jr z, .st
-            ld b, 4                         ; 4p - 104p / 256
-            ld a, 26
-            dec a
-            jr z, .x
-            ld a, [sh_q]
+            ret z
             cp 1
             ld b, 4
             ld a, 26
             jr z, .x
-            ld b, 10                        ; 10p - 510p / 256
+            ld b, 10
             ld a, 51
 .x:         ld [sh_f], a
             ld a, b
@@ -536,17 +555,6 @@ sh_prices:  ld hl, EV_TRIG + 1             ; (the goods' empty slots dropped: no
             ld a, [sh_x + 2]
             sbc 0
             ld c, a
-.st:        ld a, [sh_k]
-            call sh_prp
-            ld [hl], e
-            inc hl
-            ld [hl], d
-            inc hl
-            ld [hl], c
-            ld a, [sh_k]
-            inc a
-            cp 8
-            jr nz, .i
             ret
 
 ; ---- choices (data: n, then n x (column, string, 0)) on row 5: A = the one taken (carry: B);
@@ -1513,3 +1521,6 @@ sh_val:     ds 3
 sh_x:       ds 3
 sh_pr:      ds 24
 t_gil:      ds 3
+sh_own:     ds 1                            ; (shx_cost: the count carried, the most more that fit)
+sh_cap:     ds 1
+sh_tn:      ds 1
