@@ -342,9 +342,7 @@ pg_enter:   ld c, 0
             ld a, [hl]
             and a
             jr nz, .op
-            ld hl, pg_t_sealed
-            call pg_sw
-            jp pg_esay
+            jp pg_ssay                      ; (the statue's words; the door is blocked now: pg_seal)
 .op:        ld a, [pg_shr]
             ld hl, pg_ent
             call pg_ixr
@@ -2241,6 +2239,9 @@ pg_statue:  ld a, PG_ON                     ; (built without the Dawn of Souls R
             inc l
             dec b
             jr nz, .z
+            ld a, [box_on]                  ; (a box open: the statue stays hidden; it stood over the
+            and a                           ;   sealed door's words)
+            ret nz
             ld a, [pg_stl]                  ; (the shrine whose statue is loaded)
             ld hl, pg_orb
             call pg_ixr
@@ -2383,4 +2384,168 @@ gcodez110:   jr nz, .a
             jr c, .b
             add a, 24
 .b:         add a, 67
+            ret
+
+section bank 0, $3AFE                       ; (free space)
+; ow_cmm's start: a step on foot onto a sealed shrine's door (its statue) is blocked, with its words (pg_seal: C);
+; else A = the vehicle, as before
+ow_cmm0:    ld a, PGM_BANK
+            ld hl, pg_seal
+            call bank_call
+            jr c, .b
+            ld a, [vehicle]
+            ret
+.b:         pop hl                          ; (out of ow_cmm: C, blocked)
+            ret
+
+section bank PGM_BANK, $6480                ; (free space)
+; ---- a sealed shrine's door (owner, 2026-11-29: the party walked into the statue): on foot, the target (tx, ty) a
+; door whose Fiend is not beaten: its words, C (blocked; D, E kept); else NC
+pg_seal:    ld a, [vehicle]
+            cp V_FOOT
+            jr nz, .no
+            ld c, 0
+            ld hl, pg_door
+.f:         ld a, [tx]
+            cp [hl]
+            inc hl
+            jr nz, .n
+            ld a, [ty]
+            cp [hl]
+            jr z, .g
+.n:         inc hl
+            inc c
+            ld a, c
+            cp 4
+            jr c, .f
+.no:        and a
+            ret
+.g:         ld a, c
+            ld [pg_shr], a
+            ld hl, pg_orb
+            push de
+            call pg_ixr
+            pop de
+            ld l, a
+            ld h, high(ORBS)
+            ld a, [hl]
+            and a
+            jr nz, .no
+            push de
+            call pg_ssay
+.rl:        call wait_vbl                   ; (the direction let go first: one message a bump)
+            call read_pad
+            ldh a, [pad]
+            and $F0
+            jr nz, .rl
+            pop de
+            scf
+            ret
+; the sealed shrine pg_shr's words: on the Color in the box; on the plain Game Boy / Super Game Boy on a screen of
+; their own (the overworld's tiles leave no room for the font: the box showed blocks), then the map again
+pg_ssay:    ld hl, pg_t_sealed
+            call pg_sw
+            ldh a, [is_cgb]
+            and a
+            jr z, .dmg
+            ld a, PGT_BANK
+            ld [dlg_bank], a
+            ld a, l
+            ld [dlg_ptr], a
+            ld a, h
+            ld [dlg_ptr + 1], a
+            xor a
+            ld [dlgsfx], a
+            ld a, PGM_BANK
+            ld hl, dlg_open2
+            jp bank_call
+.dmg:       ld d, h                         ; the text (pages $0C, lines $0A), read from its bank
+            ld e, l                         ;   (a RAM copy was overwritten on the overworld)
+            push de
+            call scr_open
+            pop de
+            push de
+            ld bc, $0005
+            ld de, $1408
+            call scr_win
+            pop de
+            call .pg
+            push de                         ; (scr_show leaves DE changed)
+            call scr_show
+            pop de
+.w:         call .key
+            call .rd                        ; (the page's end: $0C another, 0 the last)
+            and a
+            jr z, .x
+            inc de
+            push de
+            ld hl, smap + 6 * 32 + 1        ; (the rows cleared, the next page)
+            ld c, 6
+.cr:        ld b, 18
+            push hl
+.cc:        ld [hl], $20
+            inc hl
+            dec b
+            jr nz, .cc
+            pop hl
+            ld a, l
+            add a, 32
+            ld l, a
+            jr nc, .cn
+            inc h
+.cn:        dec c
+            jr nz, .cr
+            pop de
+            call .pg
+            ld a, 6
+            ld [sf_row], a
+            jr .w
+.x:         xor a                           ; the map again (as after a battle)
+            ld [sfx_menu], a
+            ld a, PGM_BANK
+            ld hl, map_reload
+            call bank_call
+            ld a, PGM_BANK
+            ld hl, fade_in
+            jp bank_call
+; one page from DE (rows 6-11, column 1); DE left on its $0C / 0
+.pg:        ld c, 6
+.ln:        push de
+            ld b, 1
+            call pen_at
+            pop de
+.ch:        call .rd
+            and a
+            ret z
+            cp $0C
+            ret z
+            inc de
+            cp $0A
+            jr z, .nl
+            push de
+            push bc
+            call pen_ch
+            pop bc
+            pop de
+            jr .ch
+.nl:        inc c
+            jr .ln
+; A = the text's byte at DE
+.rd:        push hl
+            ld h, d
+            ld l, e
+            ld a, PGT_BANK
+            ld [fc_bank], a
+            call far_byte
+            pop hl
+            ret
+; A (or B) pressed, the screen's frames meanwhile
+.key:       push de
+.k:         call scr_frame
+            ldh a, [pad_new]
+            and 3
+            jr z, .k
+            ld a, SFX_MOVE
+            ld [sfx_req], a
+            pop de
             ret

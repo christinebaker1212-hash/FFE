@@ -1334,4 +1334,10 @@ one reaches parity, so the owner can keep playing).
       tools/gb/sameboy/sameboy-ffe.patch), sbsh's new `C OFF HEX` (cart RAM writes: records, save files); strict
       checker 0 and VRAM checker 0 on Color, DMG and SGB over the Bestiary, certificate (printing), Arena, Boss Rush
       and ring flows; a build without the GBA ROM.
+74. Owner (2026-11-29, Game Boy Pocket photos): the party walked into a sealed shrine's statue, and its words showed as
+    dark blocks. The door tile is now blocked on foot while the shrine is sealed (ow_cmm -> ow_cmm0, bank 0 $3AFE ->
+    pg_seal), the words shown on the bump (once per bump: the direction let go first). On the Color in the box (the
+    statue hidden while a box is open); on the plain Game Boy / Super Game Boy on a screen of their own and back to
+    the map (pg_ssay): the overworld's DMG tiles use 237 of 256, no room for the font. Beaten Fiend: the door opens as
+    before.
 
