@@ -3978,6 +3978,15 @@ scr_dmgpal: ld a, EXTRA_BANK                ; (extras.s scr_dmgp2: bank 0 was fu
 ; 128; extras.s tm_draw, SGB_BANK mapped, LCD off); a map in another region sends its own again
 sgb_gold:   ld a, 9
             jp sgb_region.r
+; talk kind 0 (Cornelia's greeter, cert.py; FF1's kind 0 was object 0's, no one's): the Collector's Ring to a party that met all 128 (extras.s
+; rg_talk: its own box), else his FF1 words
+t_ring:     ld a, EXTRA_BANK
+            ld hl, rg_talk
+            call bank_call
+            and a
+            jp z, t_norm
+            pop hl
+            jp dlg_open2
 
 section bank 99, $7B60
 ; ---- plain Game Boy / Super Game Boy: the Color shows labels in gold (attribute palette 3) and

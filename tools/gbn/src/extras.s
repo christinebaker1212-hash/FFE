@@ -3131,3 +3131,62 @@ br_done:    db "Boss Rush cleared!", 0
 br_tm:      db "Time    ", 0
 br_bt:      db "Best    ", 0
 br_new:     db "A new record!", 0
+
+section bank 107, $6B00                     ; (free space)
+; ---- the Collector's Ring (cert.py): once the Bestiary holds all 128 (CM_RAM) and no member has it, into a free
+; armour slot with the greeter's words (A = 1: dlg_bank / dlg_ptr set); no room: his words about that (A = 1);
+; else A = 0 (his FF1 words)
+rg_talk:    ld a, [talk_id]                 ; (only the greeter has this kind)
+            cp RING_OBJ
+            ld a, 0
+            ret nz
+            call bs_on
+            call cm_chk
+            push af
+            call bs_off
+            pop af
+            ld a, 0
+            ret nz
+            ld de, CF_TILE                  ; the armour slots' offsets (COMMON: FF1's 16)
+            ld hl, C_WPNSLOT + 16
+            ld bc, 16
+            ld a, COMMON
+            call far_copy
+            ld hl, CF_TILE                  ; worn or carried already: his words
+            ld c, 16
+.o:         ld a, [hl+]
+            ld e, a
+            ld d, high(ch_stats)
+            ld a, [de]
+            and $7F
+            cp RING_ID
+            ld a, 0
+            ret z
+            dec c
+            jr nz, .o
+            ld hl, CF_TILE                  ; a free slot
+            ld c, 16
+.f:         ld a, [hl+]
+            ld e, a
+            ld d, high(ch_stats)
+            ld a, [de]
+            and a
+            jr z, .g
+            dec c
+            jr nz, .f
+            ld hl, rg_t2
+            xor a
+            jr .say
+.g:         ld a, RING_ID
+            ld [de], a
+            ld hl, rg_t1
+            ld a, 2                         ; (the jingle)
+.say:       ld [dlgsfx], a
+            ld a, EXTRA_BANK
+            ld [dlg_bank], a
+            ld a, l
+            ld [dlg_ptr], a
+            ld a, h
+            ld [dlg_ptr + 1], a
+            ld a, 1
+            ret

@@ -269,7 +269,12 @@ def data_banks(rom, ff3=None, init=None):
     place(banks, COMMON, 0x5000, fc)
     place(banks, COMMON, 0x5800, rom.rd(14, talkconst.TALK_DATA, 4 * talkconst.N_OBJ))  # talk data
     kind, _ = talkconst.extract(rom, DIS)
-    place(banks, COMMON, 0x5C00, kind)                         # talk routine kind per object id
+    import cert                                               # (Cornelia's greeter: the Collector's Ring,
+    kind = bytearray(kind)                                    #   talk kind 0, loc.s t_ring / extras.s rg_talk;
+    assert kind[cert.RING_OBJ] == 22, 'the greeter is not an ordinary talker'   # else FF1's words; kind 0
+    assert [o for o in range(1, len(kind)) if kind[o] == 0] == [], 'talk kind 0 in use'   #   was object 0's only)
+    kind[cert.RING_OBJ] = 0
+    place(banks, COMMON, 0x5C00, bytes(kind))                  # talk routine kind per object id
     place(banks, COMMON, 0x5D00, weapon_slots(rom))           # weapon slots (16), armour (16)
     nb = names.names_bank(rom, ff3)
     nb[0x3000:0x3200] = rom.rd(0x0D, 0xBC00, 0x200)            # item prices (FF1 lut_ItemPrices)
