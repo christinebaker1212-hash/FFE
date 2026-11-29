@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-29: FF3 audit finished, shops' How many?; FF1 fixes after the owner's play-test of the shrines build)
+# GB port status (last updated 2026-11-29: FF3 audit finished, shops' How many?; FF1: the Bestiary's rewards)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1528,6 +1528,13 @@ gates hold a floor's stairs until its puzzle is done.
 Owner (2026-11-28/29), fixed: chest / item-name messages (lines after the name misplaced since the shrines), The End's
 bottom right, the Color intro's line flash, the Bestiary's pictures (the shrines' switchable battle banks were unset on the
 title), the title / New Game in the default window colour; the ROM is now built as `build/Final Fantasy.gb`.
+Owner (2026-11-29, "let's do literally everything"), done (item 73): the Bestiary's Dawn of Souls page (SELECT; only met
+ones, only with the GBA ROM, not part of the 128) and detail pages (A: spells, skills, ailments, places); once all 128
+are met: a certificate printable on the Game Boy Printer, Gold windows (Color: gold frames and letters; plain Game Boy:
+ornate menu frame), "Bestiary Complete" on the title and a gold SGB border there, the Arena (any save file's party
+against any monster met; nothing kept), the Boss Rush (Fiends twice, Chaos; best time kept), the Collector's Ring from
+Cornelia's greeter. Fixed on the way: Scarmiglione's second form picture, the Bestiary hanging on B / A after a scroll.
+Strict checker and VRAM checker 0 on Color / DMG / SGB.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

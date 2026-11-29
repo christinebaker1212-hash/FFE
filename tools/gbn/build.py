@@ -105,10 +105,46 @@ def pg_defs(rom):
             ('pg_bdep', 16), ('pg_bdmap', 16), ('pg_bform', 16), ('pg_b2', 16), ('pg_bfl', 16), ('pg_fy', 16),
             ('pg_npool', 4), ('pg_ent', 4), ('pg_door', 8), ('pg_orb', 4), ('pg_pool', 8), ('pg_tl', 8),
             ('pg_fixed', 16), ('pg_evt', 2)))
-    return ('PG_ON = %d\n' % (1 if postgame.GBA_PATH else 0) +
+    import bestiary
+    return ('PG_ON = %d\nBSD_BANK = %d\n' % (1 if postgame.GBA_PATH else 0, bestiary.BSD_BANK) +
             'PGM_MAP0 = %d\nPGM_END = %d\nPG_STPAL = %d\n' % (postgame.PG_MAP0, postgame.PG_END,
                                                             postgame.statue(rom)[2]) +
-            src + postgame.text_source() + postgame.items_source() + pg_people(rom))
+            src + postgame.text_source() + postgame.items_source() + pg_people(rom) + bs_dos(rom) + __import__('cert').source())
+
+
+BS_DOS_IMG, BS_DOS_ROWS = {}, []                    # (the Dawn of Souls page's rows: bestiary.py's details)
+
+
+def bs_dos(rom):
+    """the Bestiary's Dawn of Souls page (extras.s): per monster (pgbattle.dos_index) the battle set that has it
+    first: its data, domain, graphics, silhouette and Super Game Boy banks, its id there, the fiend picture's
+    first cell, the shrine (BS_DN 0 without the GBA ROM: no page)"""
+    import postgame, pgbattle
+    out = ['section bank 107, $6C00', 'bs_dtab:']
+    if not postgame.GBA_PATH:
+        return '\n'.join(['BS_DN = 0'] + out + ['            ds 8']) + '\n'
+    t = [None] * pgbattle.DOS_N
+    where = {}
+    import shrines
+    for s, part, bk, r in postgame.battles(rom):
+        db, cb, sb, sgb = bk
+        for e, rec in enumerate(r['recs']):
+            if rec < 128: continue
+            k = pgbattle.dos_index(rec)
+            n = shrines.SHRINES[s]['name']
+            if n not in where.setdefault(k, []): where[k].append(n)
+            if t[k] is None:
+                BS_DOS_IMG[k] = (r['banks'][db], e)
+                fy = 0x23
+                if e >= len(r['recs']) - len(r['boss_names']):
+                    b = e - (len(r['recs']) - len(r['boss_names']))
+                    fy = 0x03 if r['hanging'][b] else 0x23
+                t[k] = [db, cb, sb, sgb, e, fy, s, k]
+    have = [k for k in range(pgbattle.DOS_N) if t[k] is not None]   # (only those met in some battle set:
+    BS_DOS_ROWS[:] = [BS_DOS_IMG[k] + (where[k],) for k in have]
+    for k in have:                                                    #   Poison Naga is in none)
+        out.append('            db ' + ', '.join('$%02X' % v for v in t[k]))
+    return '\n'.join(['BS_DN = %d' % len(have)] + out) + '\n'
 
 
 def pg_people(rom):
@@ -233,7 +269,12 @@ def data_banks(rom, ff3=None, init=None):
     place(banks, COMMON, 0x5000, fc)
     place(banks, COMMON, 0x5800, rom.rd(14, talkconst.TALK_DATA, 4 * talkconst.N_OBJ))  # talk data
     kind, _ = talkconst.extract(rom, DIS)
-    place(banks, COMMON, 0x5C00, kind)                         # talk routine kind per object id
+    import cert                                               # (Cornelia's greeter: the Collector's Ring,
+    kind = bytearray(kind)                                    #   talk kind 0, loc.s t_ring / extras.s rg_talk;
+    assert kind[cert.RING_OBJ] == 22, 'the greeter is not an ordinary talker'   # else FF1's words; kind 0
+    assert [o for o in range(1, len(kind)) if kind[o] == 0] == [], 'talk kind 0 in use'   #   was object 0's only)
+    kind[cert.RING_OBJ] = 0
+    place(banks, COMMON, 0x5C00, bytes(kind))                  # talk routine kind per object id
     place(banks, COMMON, 0x5D00, weapon_slots(rom))           # weapon slots (16), armour (16)
     nb = names.names_bank(rom, ff3)
     nb[0x3000:0x3200] = rom.rd(0x0D, 0xBC00, 0x200)            # item prices (FF1 lut_ItemPrices)
@@ -1014,6 +1055,9 @@ def main():
     for b, blob in data_banks(rom, ff3, init).items():
         assert b not in banks, 'bank %d used by code and data' % b
         banks[b] = blob
+    import bestiary                              # (the Bestiary's detail pages)
+    assert bestiary.BSD_BANK not in banks, 'bank %d taken' % bestiary.BSD_BANK
+    banks[bestiary.BSD_BANK] = bytearray(bestiary.bank(rom, BS_DOS_ROWS))
     import spelldesc                             # (the magic shops' descriptions: no other data there)
     assert bytes(banks[spelldesc.SDESC_BANK][:128]) == spelldesc.bank()[:128], 'spell descriptions overwritten'
     img = make_rom(banks, 'FF1 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03,

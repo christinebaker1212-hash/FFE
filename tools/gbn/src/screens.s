@@ -551,10 +551,7 @@ ng_main:    ld a, F3_BANK                   ; (the title and a new game: the def
             ld c, 11
             ld d, 18
             call scr_win
-            ld b, 4                         ; (Extras: the sound test, the bestiary: extras.s)
-            ld c, 14
-            ld d, 12
-            call scr_win
+            call ttl_ext                    ; (Extras: the sound test, the bestiary: extras.s)
             ld bc, $0606
             ld hl, str_title0
             call scr_str
@@ -3241,3 +3238,14 @@ sf_hide:    cp 18
 
 section wram, $CFBE
 sf_hk:      ds 1                            ; 1: rows redrawn in place, the hand kept
+
+section bank 2, $7E60                       ; (free space)
+; the title's Extras box; then (extras.s tm_draw) the Bestiary's completion mark and the gold SGB
+; border (the LCD still off: before scr_show)
+ttl_ext:    ld b, 4
+            ld c, 14
+            ld d, 12
+            call scr_win
+            ld a, EXTRA_BANK
+            ld hl, tm_draw
+            jp bank_call

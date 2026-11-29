@@ -286,7 +286,10 @@ items are simpler than for the recompiled build above.
 - 4.2 CGB colour: FF1's NES palettes per screen.
 - 4.3 Undisclosed code: the test-build options (`build.py --start`, `--init`, `--battle`,
   `--enc`, `--dlg`) set constants that are off in a normal build (the code they guard is
-  inert). Two player-reachable hidden features, to be listed on a submission sheet (they are
+  inert). The Bestiary's rewards (2026-11-29) are not hidden: they appear in Extras / on the title once the
+  Bestiary holds all 128 (Certificate with Game Boy Printer printing, Gold windows, Arena, Boss Rush, the
+  Collector's Ring; the Game Boy Printer is named as such; printing switches the Color to single speed by the
+  documented speed switch, in V-Blank, and back). Two player-reachable hidden features, to be listed on a submission sheet (they are
   game features, not debug code; both tested on all three systems):
   - the Konami Code on the Formation screen (Up Up Down Down Left Right Left Right B A):
     Config gains LCD colour mode (Color) and EXP / Gold multipliers;

@@ -493,3 +493,25 @@ Color only" screen on older systems.
   place (chest messages: "Inswas found!!"). Fixed in `dlg_nidx` (2026-11-28).
 - **The music engine's RAM page is `NES_RAM` = $DE00-$DEFF**, an `equ`, so `rammap.py` does not see it and
   lists it as free. Nothing else may live there (the shrine people's script pointer briefly did).
+
+## Game Boy Printer, unlockables and test harness traps (2026-11-29)
+- The Game Boy Printer protocol (link port, internal clock): `$88 $33`, command, compression 0, length (2), data,
+  a 16-bit sum of command..data, then two `$00` sends whose answers are alive (`$81`) and the status. Init (1), data
+  (4: 640 bytes = 2 tile rows of 20 tiles, up to 9 bands), an empty data packet, print (2: sheets, margins, palette,
+  exposure), then status (15) polls until "printing" (bit 1) clears; bits 5-7 are errors. Print from your own cell
+  map and a known font (colour indices) rather than reading VRAM back. On the Color run the link clock at single
+  speed (8192 Hz) for the printer: switch speed in V-Blank (KEY1 + STOP, IE 0, P1 $30) and fix the timer reload.
+- SameBoy's core has a printer (Core/printer.c, not in the libretro build by default): the patched core
+  (`SB_PRINTER=out.pgm`, build/sameboy_print.so) writes what was printed. A full page takes ~18 s of emulated
+  printing (one second per 8 rows), so a test must wait ~25 s before it sees "Printed."
+- sbsh `C OFF HEX` writes cart RAM directly (records, a crafted save file: "FF1N", the page, its sum); mGBA's
+  `--sram` in sgbrun did not reach bank 1 here: use SameBoy for cart RAM set-ups, and a scratch build to force a
+  picture for mGBA's SGB border.
+- A reward that unlocks on "all 128 met" must also come to players who finished before the update: the record is
+  written by the next battle's marking when the bits are already complete.
+- Bank 0 full: move a routine that is only ever called (not fallen into) to another bank behind an 8-byte stub;
+  check every caller for B / HL (bank_call clobbers them). A full section elsewhere: move a block (a few draw
+  calls) into a helper in the bank's free space, which saves bytes instead of adding them.
+- A talk kind no object uses (FF1's kind 0: object 0 only) can carry a new routine without growing the table.
+- Shell heredocs: an unquoted `<<EOF` turns `\\x` into `\x` before Python sees it; a replace() that silently finds
+  nothing makes a test look like a game bug. Assert the replace happened.

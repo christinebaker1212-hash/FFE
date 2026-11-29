@@ -178,17 +178,38 @@ index 9c14e18..874440c 100644
          if (unlikely(gb->hdma_on)) {
              GB_hdma_run(gb);
          }
+diff --git a/libretro/Makefile.common b/libretro/Makefile.common
+index 4ce85ec..a1857bc 100644
+--- a/libretro/Makefile.common
++++ b/libretro/Makefile.common
+@@ -11,6 +11,7 @@ SOURCES_C   := $(CORE_DIR)/Core/gb.c \
+                $(CORE_DIR)/Core/timing.c \
+                $(CORE_DIR)/Core/display.c \
+                $(CORE_DIR)/Core/camera.c \
++               $(CORE_DIR)/Core/printer.c \
+                $(CORE_DIR)/Core/sm83_cpu.c \
+                $(CORE_DIR)/Core/joypad.c \
+                $(CORE_DIR)/Core/save_state.c \
 diff --git a/libretro/libretro.c b/libretro/libretro.c
-index 2cb699e..f8c8969 100644
+index 2cb699e..a4a2b0d 100644
 --- a/libretro/libretro.c
 +++ b/libretro/libretro.c
-@@ -707,6 +707,27 @@ static void retro_set_memory_maps(void)
+@@ -707,6 +707,36 @@ static void retro_set_memory_maps(void)
      environ_cb(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &mmaps);
  }
  
 +
 +/* FFE scratch patch: SB_PCLOG=hex,hex... prints LY and the line's cycle when bank-0 code reaches them */
 +static uint16_t pclog_a[16]; static unsigned pclog_n = 0;
++static uint8_t ffe_prn[160 * 2048]; static unsigned ffe_prn_h;
++static void ffe_print_cb(GB_gameboy_t *gb, uint32_t *image, uint8_t height, uint8_t top, uint8_t bottom, uint8_t exposure)
++{
++    for (unsigned i = 0; i < 160u * height && ffe_prn_h * 160 + i < sizeof ffe_prn; i++) ffe_prn[ffe_prn_h * 160 + i] = image[i] & 0xFF;
++    ffe_prn_h += height;
++    FILE *f = fopen(getenv("SB_PRINTER"), "wb");
++    if (f) { fprintf(f, "P5\n160 %u\n255\n", ffe_prn_h); fwrite(ffe_prn, 1, 160 * ffe_prn_h, f); fclose(f); }
++    fprintf(stderr, "printed %u rows (margins %u %u, exposure %u)\n", height, top, bottom, exposure);
++}
 +static void pclog_cb(GB_gameboy_t *gb, uint16_t address, uint8_t opcode)
 +{
 +    for (unsigned i = 0; i < pclog_n; i++) if (pclog_a[i] == address) {
@@ -210,7 +231,7 @@ index 2cb699e..f8c8969 100644
  static void init_for_current_model(unsigned id)
  {
      unsigned i = id;
-@@ -752,6 +773,16 @@ static void init_for_current_model(unsigned id)
+@@ -752,6 +782,20 @@ static void init_for_current_model(unsigned id)
  
      /* todo: attempt to make these more generic */
      GB_set_vblank_callback(&gameboy[0], (GB_vblank_callback_t) vblank1);
@@ -218,6 +239,10 @@ index 2cb699e..f8c8969 100644
 +        char *e = getenv("SB_PCLOG");
 +        while (*e && pclog_n < 16) { pclog_a[pclog_n++] = strtoul(e, &e, 16); if (*e == ',') e++; }
 +        GB_set_execution_callback(&gameboy[0], pclog_cb);
++    }
++    if (getenv("SB_PRINTER")) {                          /* (FFE tests: a Game Boy Printer on the link port; each
++                                                            print appended to the PGM file's image) */
++        GB_connect_printer(&gameboy[0], ffe_print_cb, NULL);
 +    }
 +    if (getenv("SB_WATCH")) {
 +        char *e = getenv("SB_WATCH");
