@@ -420,7 +420,7 @@ bs_main:    xor a
             ld a, [bs_cur]
             call bs_seen
             jr z, .l
-            call bs_entry
+            call bs_ent2                    ; (the entry; the Arena's pick: ar_main)
             jr .re
 
 ; the directions repeat while held (20 frames, then every 4)
@@ -2721,13 +2721,6 @@ scr_dmgp2:  call .p
             ld a, DMG_OBP_BLK
             jp obp0_w
 
-; ---- the Arena and the Boss Rush (BX6): not yet
-ar_avail:   xor a
-            ret
-br_avail:   xor a
-            ret
-ar_main:    ret
-br_main:    ret
 
 section bank 107, $6400                     ; (free space)
 ; ---- the title once the Bestiary holds all 128 (owner, 2026-11-29): a window "Bestiary Complete"
@@ -2761,3 +2754,380 @@ tm_draw:    call bs_on
             ld bc, 64
             jp far_copy
 tm_txt:     db "Bestiary Complete", 0
+
+section wram, $CC8F                         ; (free: rammap.py)
+ar_on:      ds 1                            ; a battle of the Arena / the Boss Rush: no reward, no
+                                            ;   game over, no ending
+section wram, $CC9C                         ; (free: rammap.py)
+ar_sel:     ds 1                            ; the Arena's pick from the Bestiary list (1: picked)
+ar_mode:    ds 1                            ; the Bestiary list as the Arena's picker
+br_k:       ds 1                            ; the Boss Rush: the fight
+ar_pton:    ds 1                            ; pt_on kept
+
+section bank 6, $6C60                       ; (free space)
+; bt_victory's first call: in the Arena / the Boss Rush no reward (back to battle's end)
+bt_vchk:    ld a, [ar_on]
+            and a
+            jp z, bt_msg_new
+            pop hl
+            ret
+
+section bank 107, $6500                     ; (free space)
+; ---- the Arena (owner, 2026-11-29: any save file's party against any monster met; nothing kept):
+; a file (the file screen), then a monster from the Bestiary's list (both pages); each fight with
+; the file's party as saved; won, lost or run: back to the list. No EXP, no Gil, no game over
+ar_avail:   call ar_files
+            ret z
+            call bs_on                      ; (a monster met: FF1's or Dawn of Souls')
+            call bs_chk
+            jr nz, .d
+            ld hl, BS_RAM + 2
+            ld b, 16
+.f:         ld a, [hl+]
+            and a
+            jr nz, .y
+            dec b
+            jr nz, .f
+.d:         call bs_chk2
+            jr nz, .n
+            ld hl, BS2_RAM + 2
+            ld b, 9
+.g:         ld a, [hl+]
+            and a
+            jr nz, .y
+            dec b
+            jr nz, .g
+.n:         call bs_off
+            xor a
+            ret
+.y:         call bs_off
+            or 1
+            ret
+; NZ if a save file is good (sv_slot kept)
+ar_files:   ld a, [sv_slot]
+            push af
+            ld c, 0
+.l:         ld a, c
+            ld [sv_slot], a
+            push bc
+            call save_valid
+            pop bc
+            jr nc, .y
+            inc c
+            ld a, c
+            cp 3
+            jr c, .l
+            pop af
+            ld [sv_slot], a
+            xor a
+            ret
+.y:         pop af
+            ld [sv_slot], a
+            or 1
+            ret
+ar_main:    call file_load                  ; the party (C: cancelled)
+            jr c, ar_back
+.l:         ld a, 1
+            ld [ar_mode], a
+            xor a
+            ld [ar_sel], a
+            call bs_main
+            xor a
+            ld [ar_mode], a
+            ld a, [ar_sel]
+            and a
+            jr z, ar_back
+            ld a, [bs_cur]                  ; its battle set and formation
+            call bs_sel
+            ld a, [bs_loc]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld de, BS_TAB
+            add hl, de
+            ld de, bs_rec
+            ld bc, 4
+            ld a, [bs_bk]
+            call far_copy
+            ld a, [bs_rec + 2]
+            cp $FF
+            jr z, .l
+            call load_game                  ; (the file's party as saved, every fight)
+            call bs_hbt
+            ld a, [bs_rec]
+            call ar_fight
+            call ar_result
+            jr .l
+; back to the title: its colours, its music (the file's window colour was loaded with it)
+ar_back:    call bs_ff1
+            ld a, F3_BANK
+            ld hl, ttl_wdef
+            call bank_call
+            ld a, TR_MINIMAP
+            jp snd_track
+; formation A with the party in RAM: A = 0 won (Chaos too: no ending), 1 lost, 2 ran
+ar_fight:   ld [btl_fid], a
+            ld a, 1
+            ld [ar_on], a
+            call fade_out
+            call mmp_sync
+            ld a, BTL_BANK
+            ld hl, battle
+            call bank_call
+            xor a
+            ld [ar_on], a
+            ld a, [bt_result]
+            dec a
+            ret z
+            dec a
+            ld a, 1
+            ret z
+            inc a
+            ret
+; the outcome: a window, A / B on
+ar_result:  push af
+            call scr_open
+            ld bc, $0006
+            ld de, $1405
+            call scr_win
+            pop af
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld de, ar_msgs
+            add hl, de
+            ld a, [hl+]
+            ld c, [hl]
+            ld b, a                         ; (B: the column)
+            inc hl
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            push hl
+            ld c, 8
+            call pen_at
+            pop hl
+            call pen_str
+            call scr_show
+            ld a, TR_MINIMAP
+            call snd_track
+.k:         call scr_frame
+            ldh a, [pad_new]
+            and 3
+            jr z, .k
+            ret
+ar_msgs:    db 6, 0                         ; (per outcome: the column, then the text)
+            dw ar_won
+            db 2, 0
+            dw ar_lost
+            db 6, 0
+            dw ar_ran
+ar_won:     db "Victory!", 0
+ar_lost:    db "The party fell.", 0
+ar_ran:     db "Escaped.", 0
+; the Bestiary list's A: the entry, or (the Arena) the pick
+bs_ent2:    ld a, [ar_mode]
+            and a
+            jp z, bs_entry
+            ld a, 1
+            ld [ar_sel], a
+            pop hl                          ; (out of bs_main, as its B: the list left)
+            jp bs_ff1
+
+; ---- the Boss Rush (owner, 2026-11-29): the four Fiends, their second fights, then Chaos, one after
+; another with a save file's party (no healing between); the time from the first fight to Chaos'
+; end; the best kept in cart RAM BR_RAM ("BR", hours, minutes, seconds, a check)
+BR_RAM     = $BFE0
+BR_IDS:     db 119, 121, 123, 125, 120, 122, 124, 126, 127
+br_avail:   call ar_files
+            ret z
+            call bs_on                      ; (Chaos met)
+            call bs_chk
+            ld a, 0
+            jr nz, .x
+            ld a, [BS_RAM + 2 + 15]
+            and $80
+.x:         push af
+            call bs_off
+            pop af
+            ret
+br_main:    call file_load
+            jp c, ar_back
+            ld a, [pt_on]                   ; the clock: the file's play time from 0 (only in RAM)
+            ld [ar_pton], a
+            xor a
+            ld [br_k], a
+            ld hl, PT_SAVE
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            inc a
+            ld [pt_on], a
+.f:         ld a, [br_k]                    ; the next fight: its monster's formation (FF1's)
+            ld e, a
+            ld d, 0
+            ld hl, BR_IDS
+            add hl, de
+            ld a, [hl]
+            ld [bs_cur], a
+            xor a
+            ld [bs_pg], a
+            ld a, [bs_cur]
+            call bs_sel
+            ld a, [bs_loc]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld de, BS_TAB
+            add hl, de
+            ld de, bs_rec
+            ld bc, 4
+            ld a, BTL_DATA
+            call far_copy
+            call bs_hbt
+            ld a, [bs_rec]
+            call ar_fight
+            and a
+            jr nz, .lost
+            ld hl, br_k
+            inc [hl]
+            ld a, [hl]
+            cp 9
+            jr c, .f
+            xor a                           ; all nine: the time, the best
+            ld [pt_on], a
+            call br_best
+            call scr_open
+            ld bc, $0004
+            ld de, $1409
+            call scr_win
+            ld bc, $0106
+            call pen_at
+            ld hl, br_done
+            call pen_str
+            ld bc, $0208
+            call pen_at
+            ld hl, br_tm
+            call pen_str
+            ld hl, PT_SAVE + 1
+            call br_time
+            ld bc, $020A
+            call pen_at
+            ld hl, br_bt
+            call pen_str
+            ld hl, CF_REC + 3               ; (br_best: the best, as kept)
+            call br_time
+            ld a, [CF_REC]
+            and a
+            jr z, .sh
+            ld bc, $020B
+            call pen_at
+            ld hl, br_new
+            call pen_str
+.sh:        call scr_show
+            ld a, TR_MINIMAP
+            call snd_track
+            jr .k
+.lost:      ld a, [ar_pton]
+            ld [pt_on], a
+            ld a, 1
+            call ar_result
+            jp ar_back
+.k:         call scr_frame
+            ldh a, [pad_new]
+            and 3
+            jr z, .k
+            ld a, [ar_pton]
+            ld [pt_on], a
+            jp ar_back
+; the time at HL (seconds, minutes, hours) as h:mm:ss
+br_time:    push hl
+            inc hl
+            inc hl
+            ld a, [hl]
+            ld b, 2
+            call cf_dec
+            ld a, $3A
+            call pen_ch
+            pop hl
+            push hl
+            inc hl
+            ld a, [hl]
+            call cf_dd
+            ld a, $3A
+            call pen_ch
+            pop hl
+            ld a, [hl]
+            jp cf_dd
+; the run's time (PT_SAVE + 1..3) against the best (BR_RAM); kept if better (or none yet); CF_REC:
+; 1 if new, then the best (seconds, minutes, hours at CF_REC + 3)
+br_best:    xor a
+            ld [CF_REC], a
+            call bs_on
+            ld hl, BR_RAM
+            ld a, [hl+]
+            cp $42
+            jr nz, .new
+            ld a, [hl+]
+            cp $52
+            jr nz, .new
+            ld a, [hl+]                     ; (hours, minutes, seconds)
+            ld b, a
+            xor [hl]
+            inc hl
+            ld c, a
+            ld a, [hl+]
+            xor c
+            xor $5A
+            cp [hl]
+            jr nz, .new
+            ld a, [PT_SAVE + 3]             ; better? (hours, then minutes, then seconds)
+            cp b
+            jr c, .new
+            jr nz, .keep
+            ld a, [BR_RAM + 3]
+            ld c, a
+            ld a, [PT_SAVE + 2]
+            cp c
+            jr c, .new
+            jr nz, .keep
+            ld a, [BR_RAM + 4]
+            ld c, a
+            ld a, [PT_SAVE + 1]
+            cp c
+            jr c, .new
+            jr .keep
+.new:       ld hl, BR_RAM
+            ld a, $42
+            ld [hl+], a
+            ld a, $52
+            ld [hl+], a
+            ld a, [PT_SAVE + 3]
+            ld [hl+], a
+            ld b, a
+            ld a, [PT_SAVE + 2]
+            ld [hl+], a
+            xor b
+            ld b, a
+            ld a, [PT_SAVE + 1]
+            ld [hl+], a
+            xor b
+            xor $5A
+            ld [hl], a
+            ld a, 1
+            ld [CF_REC], a
+.keep:      ld a, [BR_RAM + 4]              ; the best -> CF_REC + 3 (seconds, minutes, hours)
+            ld [CF_REC + 3], a
+            ld a, [BR_RAM + 3]
+            ld [CF_REC + 4], a
+            ld a, [BR_RAM + 2]
+            ld [CF_REC + 5], a
+            jp bs_off
+br_done:    db "Boss Rush cleared!", 0
+br_tm:      db "Time    ", 0
+br_bt:      db "Best    ", 0
+br_new:     db "A new record!", 0
