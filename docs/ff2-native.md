@@ -87,3 +87,34 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   and strings need no conversion; '/' and the hand cursor moved into unused codes). The field menu
   from a save page (`--save`): portraits, names, HP / MP, commands with FF2's hand, gil. Checked in
   PyBoy on Color and plain Game Boy (shots); SameBoy's strict checker not run yet.
+- 2026-11-30: menus on a test save (`tools/gb2n/testsave.py`: a mid-game party from the ROM's own
+  records, derived values by FF2's routine in py65):
+  - **Status** (two pages): stats with growth marks, battle values (evasion / magic defense as
+    FF2's own status window: the percent), weapon skills with FF2's icons, level and exp / 100.
+  - **Magic**: spell levels and exp, swap, forget, field Cure / Raise / Esuna with FF2's formulas
+    and random numbers (MP = level + 1, +2 exp a cast).
+  - **Items**: FF2's item effects, swap, discard, spell books with FF2's messages, Cottage.
+  - **Equip**: FF2's slot ranges and bow rule, only fitting items listed, swap with the bag; the
+    values worked out by `src/rules.s` = FF2's 00/98A2, checked byte for byte against FF2's own
+    routine (`tools/gb2n/test/eqcheck.py`, 160 member cases, 0 differ).
+  - **Order**: FF2's row menu (front / back per member, not while dead or stone, FF2's check that
+    someone stands in front).
+  - **Words**: the learned keywords, newest first (who taught a word and where: with the field).
+  - **Config**: Battle Speed (FF2's message speed $601F), Cursor Memory, on the Color the window
+    colour (red / green / blue, seen at once) and the Gradient, Return to Default; kept in the
+    save's native part (`ext_page`, $D300).
+  - **Save**: FF2's four files, world map only (message $40 otherwise), overwrite question ($28),
+    'Save complete!' ($2A, without the NES's RESET advice); FF2's check bytes ($62FE / $62FF) plus a
+    native mark and 16-bit sum; cart RAM enabled only while used (Lot Check); damaged files shown.
+    The screen shows the chosen file's party (portraits, HP), gil and words.
+  - **Gradient** (Color): each window its own palette (0, 3-7) and ramp from the window colour to
+    a third, starting 3 lines into its top row; a line list per screen (reused when the layout
+    repeats) played by a two-step STAT interrupt (LYC arms the H-Blank interrupt; no waiting in
+    the handler). Color screens are copied by general DMA in V-Blank and shown in the same
+    V-Blank; screen changes take 3-4 frames on both systems (SameBoy).
+  - Key repeat for held directions; the frame wait halts with interrupts on (no halt bug).
+  - Checked in SameBoy (libretro core with `tools/gb/sameboy/sameboy-ffe.patch`, `build/sbsh`):
+    strict Lot Check checker and VRAM / OAM checker 0 on Color and plain Game Boy through every
+    menu. `tools/gb2n/rammap.py` lists the RAM sections and reports overlaps (0).
+  - Next: Extras (Sound Test, Bestiary, Arena: they need the music engine, the battle data and
+    the battle), Suspend (with the field), then milestone 3 (field).

@@ -1503,7 +1503,9 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
   DMG / CGB / SGB, cart RAM enabled only around each access, checksummed saves with error screens,
   soft reset, boot clearing, wording, documented hidden codes); the owner's hardware run passed.
 - FF2: native port decided (owner, 2026-11-30): `docs/ff2-native.md` (`tools/gb2n/`); the
-  translated build and its log: `docs/ff2-gb-status.md` (`tools/gb2/`). FF3 (GBC only): separate
+  translated build and its log: `docs/ff2-gb-status.md` (`tools/gb2/`). Native menus done on a test
+  save (main menu, Status, Magic, Items, Equip, Order, Words, Config, Save; Color gradient; strict
+  SameBoy checker 0); next Extras, then the field. FF3 (GBC only): separate
   session (`docs/ff3-gb-brief.md`).
 - The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
   world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter
