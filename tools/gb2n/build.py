@@ -29,6 +29,7 @@ import dtext
 import talk
 import btldata
 import sgb2
+import best
 
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
@@ -308,8 +309,10 @@ def main():
     fbanks[bd5] = bytearray(rom.bank(5))                       # (FF2's victory tables, bank 05)
     sgbb = fnext + 7                                           # the Super Game Boy (sgb2.py)
     fbanks[sgbb] = bytearray(sgb2.bank(rom))
-    fnext += 8
-    consts.update(SGB_BANK=sgbb)
+    bestb = fnext + 8                                          # the Bestiary / Arena (best.py, src/best.s)
+    fbanks[bestb] = bytearray(best.bank(rom, encoder()))
+    fnext += 9
+    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
@@ -334,7 +337,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
-    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s'):
+    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)

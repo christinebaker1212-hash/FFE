@@ -191,11 +191,36 @@ battle_go:  ld [b_id], a
             ld [b_end], a
             call bt_rng
             call bt_props
+            ld hl, b_mid                    ; (the Bestiary: these monsters met)
+            ld b, 4
+.sn:        ld a, [hl+]
+            cp $80
+            jr nc, .sx
+            push hl
+            ld c, a
+            srl a
+            srl a
+            srl a
+            ld e, a
+            ld d, 0
+            ld hl, ext_page + $80           ; (best.s: BST_SEEN)
+            add hl, de
+            ld a, c
+            and 7
+            call bit_mask
+            or [hl]
+            ld [hl], a
+            pop hl
+.sx:        dec b
+            jr nz, .sn
             call bt_stats
             FAR BTL2_BANK, bs_open          ; the screen, the monsters, the party coming in
             call bt_main
             ld a, [b_end]                   ; lost (0B/AEF2): the intro battle goes on; else the
             cp 3                            ;   defeat song, a button, a fade, a reset
+            jr nz, .lv
+            ld a, [ar_on]                   ; (an Arena fight: no game over)
+            and a
             jr nz, .lv
             ld a, [b_id]
             cp $7F

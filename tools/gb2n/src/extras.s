@@ -41,7 +41,13 @@ extras_run: call ex_draw
             call snt_run                     ; Sound Test
             jr extras_run
 .n0:        cp 3
-            jr c, .no                       ; (Bestiary, Arena: with the battle)
+            jr nc, .cf
+            dec a                           ; Bestiary (0), Arena (1)
+            call fcall
+            db BEST_BANK
+            dw bst_run
+            jr extras_run
+.cf:
             ld hl, CF_FLAGS                 ; gradient / cursor memory
             ld b, $02
             jr z, .t
@@ -77,13 +83,8 @@ ex_draw:    call scr_new
             ld c, 5
             ld e, 0
 .i:         ld b, 20
-            ld a, e
-            dec a
-            cp 2                            ; (items 1, 2: grey)
             ld a, S_WHITE
-            jr nc, .w
-            ld a, S_DIM
-.w:         push de
+            push de
             push bc
             call tx
             pop bc
@@ -225,7 +226,7 @@ snt_draw:    call scr_new
 
 ex_ttl:     db @"Extras", 0
 ex_items:   db @"Sound Test", 0, @"Bestiary", 0, @"Arena", 0, @"Window colour", 0, @"Cursor memory", 0
-ex_n0:      db @"31 songs", 0, @"after battles", 0, @"after battles", 0
+ex_n0:      db @"31 songs", 0, @"monsters met", 0, @"fight one met", 0
 ex_grad:    db @"gradient", 0
 ex_flat:    db @"flat", 0
 ex_song_w:  db @"Song", 0

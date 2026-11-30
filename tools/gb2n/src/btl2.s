@@ -1977,6 +1977,9 @@ bs_queue:   ld a, [b_msgq]
             ld d, 0
             ld hl, b_slot
             add hl, de
+            ld a, [hl]                      ; (already off: not counted twice)
+            cp $FF
+            jr z, .w
             ld [hl], $FF
             ld hl, b_slot2
             add hl, de
