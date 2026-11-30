@@ -50,6 +50,19 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             ld de, save_page
             ld bc, $300
             call far_copy
+            if EQTEST                       ; (test builds: every member's equipment values, then stop)
+            xor a
+.eqt:       push af
+            call eq_update
+            pop af
+            inc a
+            cp 4
+            jr nz, .eqt
+            ld a, $A5
+            ld [eq_done], a
+.eqs:       halt
+            jr .eqs
+            endif
             ld a, 1
             ld [scr_page], a                ; (the first screen goes to page 0)
             ld a, $FF

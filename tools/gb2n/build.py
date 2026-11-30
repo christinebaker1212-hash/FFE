@@ -24,7 +24,7 @@ import asm_sm83
 import latin_font as LF
 
 HDR, NBANK = 16, 0x4000
-CORE, UI, UIGFX, NAMES, TESTSAVE = 0, 1, 2, 3, 4
+CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS = 0, 1, 2, 3, 4, 5
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
@@ -143,6 +143,19 @@ def rewrap(t, width):
     return b'\x01'.join(lines)
 
 
+def conditional(src, flags):
+    """'if NAME' ... 'endif' blocks kept only when NAME is in flags (test builds)"""
+    out, keep = [], [True]
+    for l in src.split('\n'):
+        t = l.strip().split(';')[0].split()
+        if len(t) == 2 and t[0] == 'if':
+            keep.append(keep[-1] and t[1] in flags); continue
+        if len(t) == 1 and t[0] == 'endif':
+            keep.pop(); continue
+        if keep[-1]: out.append(l)
+    return '\n'.join(out)
+
+
 def literals(src, enc):
     """@"text" in the sources -> FF2 letter codes (db operands)"""
     import re
@@ -199,10 +212,11 @@ def main():
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
-    for f in ('core.s', 'ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s'):
+    for f in ('core.s', 'ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += strings_source()
-    r = asm(literals(src, encoder()))
+    flags = {'EQTEST'} if '--eqtest' in a else set()
+    r = asm(literals(conditional(src, flags), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
     place(banks, UIGFX, 0x4000, shared_tiles(rom))
     place(banks, UIGFX, 0x4900, palettes())
@@ -211,9 +225,12 @@ def main():
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))
     place(banks, TESTSAVE, 0x4000, save)
+    place(banks, PROPS, 0x4000, rom.bank(12)[0:0x400])        # FF2's armour / weapon tables (0C/8000, 0C/80F6)
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())
+    open(out[:-3] + '.lab', 'w').write(''.join('%04x %s\n' % (v, n) for n, v in sorted(r.labels.items(), key=lambda x: x[1])
+                                               if isinstance(v, int) and 0xC000 <= v < 0x10000))
     print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b''))))
 
 
