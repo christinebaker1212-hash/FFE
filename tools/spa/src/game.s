@@ -11,6 +11,11 @@ game_start: xor a
             ld [lives], a
             ld a, START_LEVEL
             ld [cur_level], a
+            ldh a, [rDIV]                   ; InitializeRNG (the clock's minutes / seconds there)
+            ld h, a
+            ldh a, [vbl_cnt]
+            ld l, a
+            call rng_seed
             ; (fall through)
 ; a level from its start (ResetLvlCntrs, sub_39E221: no star post)
 level_new:  ld a, 1

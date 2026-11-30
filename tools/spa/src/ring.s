@@ -137,9 +137,9 @@ ring_sub:   ld a, $FF
             ret
 .got:       pop af                          ; collected: the variant (ring bank $5000 + 2 k)
             pop de
-            add a, a
             ld l, a
-            ld h, $50
+            ld h, $28
+            add hl, hl                      ; ($5000 + 2 k: k up to 255)
             ld a, [lv_ring]
             ld [MBC5_BANKL], a
             ld a, [hl+]
@@ -151,9 +151,9 @@ ring_sub:   ld a, $FF
 ; slot_new's ring step: a new slot BC for ring cell t_rk: RSLOT, and the tile from the current frame
 ; -> A = bank, DE = address (carry clear); not a ring: carry
 ring_slot:  ldh a, [t_rk]
-            cp $FF
-            scf
-            ret z
+            cp 184                          ; (184..: a removable wall's cell, no frames)
+            ccf
+            ret c
             push bc
             ld l, a
             ld h, 0
@@ -265,7 +265,30 @@ ring_coll:  ld a, [death]
             ld bc, -7
             ld de, -4
 .pt:        call cpos                       ; (c_x, c_y = X + BC, Y + DE)
-            ldh a, [c_y]                    ; Y >= height: none
+            call wpt
+            ret c
+            call cell_at                    ; the cell there -> DE (carry: none)
+            ret c
+            call ring_k
+            cp 184                          ; (not a ring, or a wall's cell)
+            ret nc
+            call ring_bit                   ; collected already?
+            ld c, a
+            and [hl]
+            jr nz, .x
+            ld a, c                         ; collect: the bit, the count, the map
+            or [hl]
+            ld [hl], a
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, 1
+            call add_rings
+            jr redo4
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+; the 16 x 16 at point (c_x, c_y): its top-left cell -> t_wx, t_wy; carry: outside the level
+wpt:        ldh a, [c_y]                    ; Y >= height: none
             ld e, a
             ldh a, [c_y + 1]
             ld d, a
@@ -277,7 +300,8 @@ ring_coll:  ld a, [death]
             sub l
             ld a, d
             sbc h
-            ret nc
+            ccf
+            ret c
             ld a, l                         ; the 16 x 16's top-left cell: x / 8 & ~1,
             sub e                           ;   ((height - 1 - Y) & ~15) / 8
             ld l, a
@@ -303,6 +327,7 @@ ring_coll:  ld a, [death]
             ldh a, [c_x + 1]
             ld h, a
             bit 7, h
+            scf
             ret nz
             srl h
             rr l
@@ -315,23 +340,10 @@ ring_coll:  ld a, [death]
             ldh [t_wx], a
             ld a, h
             ldh [t_wx + 1], a
-            call cell_at                    ; the cell there -> DE (carry: none)
-            ret c
-            call ring_k
-            cp $FF
-            ret z
-            call ring_bit                   ; collected already?
-            ld c, a
-            and [hl]
-            jr nz, .x
-            ld a, c                         ; collect: the bit, the count, the map
-            or [hl]
-            ld [hl], a
-            ld a, 1
-            ldh [rSVBK], a
-            ld hl, 1
-            call add_rings
-            call cell_redo                  ; the four cells again
+            and a
+            ret
+; the four cells of the 16 x 16 at (t_wx, t_wy) drawn again
+redo4:      call cell_redo
             ldh a, [t_wx]
             add a, 1
             ldh [t_wx], a
@@ -353,8 +365,60 @@ ring_coll:  ld a, [death]
             sbc 0
             ldh [t_wx + 1], a
             jp cell_redo
-.x:         ld a, 1
+
+; ---- the breakable walls' blocks (sub_3986F5 x 4): the 32 x 32 about (HL, DE) removed from plane 1
+; (its four 16 x 16 bits set, the cells drawn again); object service (WRAM 4, the caller's bank back)
+wall_rm:    push hl
+            push de
+            call .q                         ; (X, Y)
+            pop de
+            pop hl
+            dec hl
+            push hl
+            push de
+            call .q                         ; (X - 1, Y)
+            pop de
+            pop hl
+            dec de
+            push hl
+            push de
+            call .q                         ; (X - 1, Y - 1)
+            pop de
+            pop hl
+            inc hl
+            call .q                         ; (X, Y - 1)
+            ld a, 4
             ldh [rSVBK], a
+            jp rbank
+.q:         call wxy
+            call wpt
+            ret c
+            call ring_bit
+            or [hl]
+            ld [hl], a
+            ld a, 1
+            ldh [rSVBK], a
+            jr redo4
+; sub_291C85: the 16 x 16 at (HL, DE) removed already -> NZ (object service)
+wall_chk:   call wxy
+            call wpt
+            ld a, 0
+            jr c, .o
+            call ring_bit
+            and [hl]
+.o:         push af
+            ld a, 4
+            ldh [rSVBK], a
+            pop af
+            jp rbank
+wxy:        ld a, l
+            ldh [c_x], a
+            ld a, h
+            ldh [c_x + 1], a
+            ld a, e
+            ldh [c_y], a
+            ld a, d
+            ldh [c_y + 1], a
             ret
 
 ; the cell at (t_wx, t_wy) -> DE; carry: outside the level

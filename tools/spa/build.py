@@ -139,6 +139,38 @@ def gb_idx(ix):
     return bytes(out)
 
 
+def wall_cells(rom, index):
+    """the cells of the level's breakable walls (Obj1C: entry +6 blocks of 32 x 32 from its X, Y,
+    stepping by +7: 0 right, 1 up, 2 left, 3 down)"""
+    lv = rom.level(index)
+    hgt = lv['size_y'] * 32
+    o = rom.ptr(LVLOBJLIST + 4 * index)
+    out = set()
+    if o < 0:
+        return out
+    w, h = rom.b[o], rom.b[o + 1]
+    seen = set()
+    for k in range(w * h):
+        off = rom.u16(o + 2 + 2 * k)
+        if not off or off in seen:
+            continue
+        seen.add(off)
+        p = o + 2 + off
+        for j in range(rom.b[p + 1]):
+            e = p + 2 + 10 * j
+            if rom.b[e] != 0x1C:
+                continue
+            x, y = rom.u16(e + 2), rom.u16(e + 4)
+            n = rom.b[e + 6] or 1
+            dx, dy = ((32, 0), (0, 32), (-32, 0), (0, -32))[rom.b[e + 7] & 3]
+            for i in range(n):
+                for px in range(x - 16, x + 16, 8):
+                    for py in range(y - 16, y + 16, 8):
+                        out.add((px // 8, (hgt - 1 - py) // 8))
+                x, y = x + dx, y + dy
+    return out
+
+
 def level_banks(rom, index, bank0):
     """{bank: 16 KB} for one level and the info line (cached in build/spa_cache by the ROM and the
     converter's sources; the bank numbers are relative inside the cache)"""
@@ -170,7 +202,7 @@ def level_banks(rom, index, bank0):
 
 
 def _level_banks(rom, index, bank0):
-    L = Level(rom, index).merge().pack_palettes().priority()
+    L = Level(rom, index).merge(wall_cells(rom, index)).pack_palettes().priority()
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
     cell_keys = sorted(L.cells)
@@ -246,7 +278,12 @@ def _level_banks(rom, index, bank0):
     ring_bank = coll_bank + (len(pl) + 511) // 512   # rings (see the module notes)
     rb = bytearray(b'\xff' * 0x4000)
     frames = rom.b[RING_TILES:RING_TILES + 256]
-    assert len(L.rings) <= 184
+    assert len(L.rings) <= 184 and len(L.walls) <= 72
+    for k, key in enumerate(L.walls):            # (removable walls: numbers 184.., no frames)
+        c = cell_id[key]
+        rb[2 * c:2 * c + 2] = bytes([184 + k, 0])
+        v = cell_id[(0, key[1])]
+        rb[0x1000 + 2 * (184 + k):0x1002 + 2 * (184 + k)] = bytes([v & 255, v >> 8])
     for k, key in enumerate(L.rings):
         c = cell_id[key]
         rb[2 * c:2 * c + 2] = bytes([k, 0])

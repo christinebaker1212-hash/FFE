@@ -96,6 +96,11 @@ vbl_isr:    push af
             ldh a, [vbl_cnt]
             inc a
             ldh [vbl_cnt], a
+            ldh a, [rLCDC]                  ; the HUD's top lines: sprites over the foreground
+            res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
+            ldh [rLCDC], a
+            ld a, HUD_TOP
+            ldh [rLYC], a
             pop af
             reti
 

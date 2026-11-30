@@ -79,7 +79,9 @@ class Level:
         return (self.block(self.b1[by][bx])[cy & 3][cx & 3],
                 self.block(self.b2[by][bx])[cy & 3][cx & 3])
 
-    def merge(self):
+    def merge(self, removable=()):
+        """removable: cells (cx, cy) whose plane-1 tile an object can remove (the breakable walls,
+        spa.asm sub_3986F5): each needs its (0, plane 2) variant too"""
         lv = self.lv
         for by in range(lv['size_y']):
             for bx in range(lv['size_x']):
@@ -91,6 +93,16 @@ class Level:
         # plane 1, so each ring cell has a variant (0, plane 2) that must exist as a cell
         self.rings = sorted(k for k in self.uses if 1 <= (k[0] & 0x1FF) <= 4)
         for k in self.rings:
+            if (0, k[1]) not in self.uses:
+                self.uses[(0, k[1])] += 1
+        walls = set()
+        for cx, cy in removable:
+            if 0 <= cx < lv['size_x'] * 4 and 0 <= cy < lv['size_y'] * 4:
+                key = self.entry(cx, cy)
+                if key[0] & 0x1FF and key not in self.rings:
+                    walls.add(key)
+        self.walls = sorted(walls)
+        for k in self.walls:
             if (0, k[1]) not in self.uses:
                 self.uses[(0, k[1])] += 1
         self.cells = {}

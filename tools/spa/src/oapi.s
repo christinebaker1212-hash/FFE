@@ -633,6 +633,43 @@ o_new:      ldh a, [hbank]
 ; PlaySound HL: the sound driver comes with the music (task S9); nothing yet
 snd_play:   ret
 
+; SetRNGState HL (0: $1999)
+rng_seed:   ld a, h
+            or l
+            jr nz, .s
+            ld hl, $1999
+.s:         ld a, l
+            ld [rng_s1], a
+            ld a, h
+            ld [rng_s1 + 1], a
+            add hl, hl
+            ld a, l
+            ld [rng_s2], a
+            ld a, h
+            ld [rng_s2 + 1], a
+            ret
+; AdvanceRNG -> HL: s1, s2 = rotl16(s1 + s2), s1 (BC kept)
+rng_next:   ld a, [rng_s1]
+            ld e, a
+            ld a, [rng_s1 + 1]
+            ld d, a
+            ld a, [rng_s2]
+            ld l, a
+            ld a, [rng_s2 + 1]
+            ld h, a
+            add hl, de
+            ld a, e
+            ld [rng_s2], a
+            ld a, d
+            ld [rng_s2 + 1], a
+            add hl, hl
+            jr nc, .n
+            inc l
+.n:         ld a, l
+            ld [rng_s1], a
+            ld a, h
+            ld [rng_s1 + 1], a
+            ret
 ; after a general DMA's start: until it is done (HDMA5 reads $FF) before VRAM's bank changes (the
 ; instruction after the HDMA5 write can run before the copy)
 dma_wait:   ldh a, [rHDMA5]
@@ -654,5 +691,7 @@ pb_obj:     ds 2
 pb_list:    ds 110
 sn_ang:     ds 1
 pt_buf:     ds 4
+rng_s1:     ds 2
+rng_s2:     ds 2
 o_sx:       ds 2
 o_sy:       ds 2

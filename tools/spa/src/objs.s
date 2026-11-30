@@ -1341,10 +1341,10 @@ HUDNUM     = $39D890               ; HUDNumbers: 0-9 (the zero rings' flash)
 HUDRING    = $28FC                 ; HUDRingSprPtrs: the ring icon's 4 frames, 6 apart
 HUDCOLON   = $02D2                 ; Spr_000A_02D2: ':'
 HUDLIFE    = $2898                 ; Spr_0197_2898: Sonic's life icon
-hud_load:   ld hl, 8
-            xor a
+hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zero rings' red (DoHUD_Main:
+            xor a                           ;   its parent's palette $20, +0D -> +46)
             call o_pal
-            ld hl, 0
+            ld hl, $20
             ld a, 1
             call o_pal
             ld e, $18
@@ -1419,6 +1419,11 @@ hud_load:   ld hl, 8
             jr z, .rn
             ld a, 1
             ld [hud_red], a
+            push hl
+            ld a, $28
+            call og8
+            ld [hud_pal], a
+            pop hl
 .rn:        ld c, 100
             call div16
             push af
@@ -1439,9 +1444,8 @@ hud_load:   ld hl, 8
             call hud_dig
             xor a
             ld [hud_red], a
-            ld a, $28                       ; the lives: icon (15, 140), the count at 27
-            call og8
-            ld [hud_pal], a
+            ld [hud_pal], a                 ; the lives: icon (15, 140), the count at 27; palette id 0
+                                            ;   (Sonic's part 1: GBC OBJ palette 0)
             ld a, 140
             ld [o_sy], a
             ld de, HUDLIFE
@@ -1588,6 +1592,283 @@ ngp_39FB34: call o_ent
 .draw:      jp o_anim
 
 objs_end:
+
+; ---- Obj1C: breakable wall (Obj1C_Load). Entry +6: the blocks (0: 1), +7: the direction of the next
+; (0 right, 1 up, 2 left, 3 down; 32 px). Solid at the sides unless the player is small (rolling):
+; then a hit removes the 32 x 32 block from plane 1 and throws its four pieces; on to the next block
+WALLBDY    = $3CFB62               ; HbBdy_3CFB62: -16, -16, 32, 32
+WALLPIECE  = $2A34                 ; Spr_01B7_2A34
+ngp_3CFB78: call o_ent
+            ld a, [t_ent + 6]
+            and a
+            jr nz, .c
+            inc a
+.c:         ld e, a
+            ld a, $3E
+            call os8
+            ld a, [t_ent + 7]
+            ld e, a
+            ld a, $10
+            call os8
+            ld hl, WALLBDY & $FFFF
+            ld b, WALLBDY >> 16
+            ld a, $2E
+            call o_set3
+.blk:       call w_pos                      ; this block removed already: the next
+            call wall_chk
+            jr nz, .next
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call obj_offkill
+            ld a, [P_FL]
+            bit 2, a
+            jr nz, .atk
+            ld a, $0C                       ; its sides solid
+            jp pb_add
+.atk:       call o_atkby
+            ret nc
+            ld hl, $8F                      ; (S_012)
+            call snd_play
+            call w_pos
+            call wall_rm
+            ld a, $3E
+            call og8
+            dec a
+            jr z, .last
+            ld hl, w_debris                 ; the pieces (at this block)
+            call o_new
+            jr c, .next
+            push de
+            call w_pos
+            pop bc
+            push hl
+            ld hl, $12
+            add hl, bc
+            pop bc
+            ld [hl], c
+            inc hl
+            ld [hl], b
+            inc hl
+            inc hl
+            inc hl
+            ld [hl], e
+            inc hl
+            ld [hl], d
+.next:      ld a, $3E
+            call ozf
+            dec [hl]
+            jr z, .end
+            ld a, $10                       ; one block on
+            call og8
+            and 3
+            add a, a
+            add a, a
+            ld hl, w_step
+            add a, l
+            ld l, a
+            jr nc, .s
+            inc h
+.s:         ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            push hl
+            ld a, $12
+            call og16
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            pop hl
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, $16
+            call og16
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            jr .blk
+.end:       call obj_deact
+            jp obj_kill
+.last:      call obj_deact_gone                ; (SomeObjDestruct) the last one: it becomes the pieces
+            ld a, $2E
+            call ozf
+            xor a
+            ld b, 8
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            jr w_dinit
+w_step:     dw 32, 0, 0, 32, -32, 0, 0, -32
+; the object's position -> HL = X, DE = Y
+w_pos:      ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $12
+            jp og16
+
+; sub_3CFCDD: four pieces from the block's corners (+/-8), thrown the way the player moves (X speed 1,
+; Y 2.5, each +/- RNG & $7F - $28), falling ($10 / -$50 a step) for 20 steps. Piece at +40 + 10 i:
+; X (8.16: fraction, word), Y (same), X speed, Y speed
+w_debris:
+w_dinit:    ld hl, $81
+            xor a
+            call o_pal
+            ld e, $18
+            ld a, $14
+            call os8
+            ld a, $40
+            ld bc, 8
+            ld de, 8
+            call .p
+            ld a, $4A
+            ld bc, -8
+            ld de, -8
+            call .p
+            ld a, $54
+            ld bc, -8
+            ld de, 8
+            call .p
+            ld a, $5E
+            ld bc, 8
+            ld de, -8
+            call .p
+            ld e, 20
+            ld a, $0D
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.p:         push af                         ; sub_3CFC50: piece A at the position + (BC, DE)
+            push de
+            ld a, $12
+            call og16
+            add hl, bc
+            ld b, h
+            ld c, l
+            pop de
+            ld a, $16
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            pop af
+            call ozf
+            xor a
+            ld [hl+], a
+            ld [hl], c
+            inc hl
+            ld [hl], b
+            inc hl
+            ld [hl+], a
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            push hl
+            call rng_next                   ; X speed: $100 (- when the player goes left) + rnd
+            ld a, l
+            and $7F
+            sub $28
+            ld c, a
+            sbc a, a
+            ld b, a
+            ld hl, $100
+            ld a, [P_XSP + 1]
+            bit 7, a
+            jr z, .r
+            ld hl, -$100
+.r:         add hl, bc
+            ld d, h
+            ld e, l
+            pop hl
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            push hl
+            call rng_next                   ; Y speed: $280 + rnd
+            ld a, l
+            and $7F
+            sub $28
+            ld c, a
+            sbc a, a
+            ld b, a
+            ld hl, $280
+            add hl, bc
+            ld d, h
+            ld e, l
+            pop hl
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ret
+.run:       ld a, $40
+            call .m
+            ld a, $4A
+            call .m
+            ld a, $54
+            call .m
+            ld a, $5E
+            call .m
+            ld a, $0D
+            call ozf
+            dec [hl]
+            ret nz
+            jp obj_kill
+.m:         call ozf                        ; sub_3CFC92: speeds, then the position, drawn
+            push hl
+            ld de, 6
+            add hl, de
+            ld a, [hl]                      ; X speed + $10
+            add a, $10
+            ld [hl+], a
+            ld c, a
+            ld a, [hl]
+            adc a, 0
+            ld [hl+], a
+            ld b, a
+            ld a, [hl]                      ; Y speed - $50
+            sub $50
+            ld [hl+], a
+            ld e, a
+            ld a, [hl]
+            sbc 0
+            ld [hl], a
+            ld d, a
+            pop hl
+            push de
+            call add_83                     ; X (8.16) += BC
+            inc hl
+            pop bc
+            call add_83                     ; Y += Y speed
+            ld d, [hl]                      ; the position -> +12, +16 for the sprite
+            dec hl
+            ld e, [hl]
+            dec hl
+            dec hl
+            ld b, [hl]
+            dec hl
+            ld c, [hl]
+            ld a, $16
+            call os16
+            ld d, b
+            ld e, c
+            ld a, $12
+            call os16
+            call o_scr
+            ld a, $27
+            call og8
+            ld c, a
+            ld de, WALLPIECE
+            ld a, $18
+            jp o_putspr
 
 section wram, $C300
 hud_pal:    ds 1

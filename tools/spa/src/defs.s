@@ -46,3 +46,5 @@ HB_SPDASH  = $93AA
 HB_SPATK   = $93B0
 HB_CROUCH  = $93B6
 OBJB       = 8                     ; the object programs' bank (objs.s)
+HUD_TOP    = 32                    ; (the HUD's lines: sprites over the foreground, view.s stat_isr)
+HUD_BOT    = 128

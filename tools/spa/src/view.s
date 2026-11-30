@@ -1153,7 +1153,29 @@ hd_resume:  ld a, [hd_rem]
 
 ; the line 72 interrupt: the attributes copy after the tiles copy (VRAM bank 1 stays selected; the
 ; V-Blank code sets the bank it needs)
+; and the HUD's lines (NGPC: the HUD's sprites in front of both planes; on the GBC a BG cell's
+; priority covers every sprite, so from V-Blank to HUD_TOP and from HUD_BOT on, LCDC bit 0 is off:
+; sprites over everything there)
 stat_isr:   push af
+            ldh a, [rLYC]
+            cp HUD_TOP
+            jr nz, .nt
+            ldh a, [rLCDC]
+            set 0, a
+            ldh [rLCDC], a
+            ld a, 72
+            ldh [rLYC], a
+            pop af
+            reti
+.nt:        cp HUD_BOT
+            jr nz, .at
+            ldh a, [rLCDC]
+            res 0, a
+            ldh [rLCDC], a
+            pop af
+            reti
+.at:        ld a, HUD_BOT
+            ldh [rLYC], a
             ld a, [hd_attr]
             and a
             jr z, .x
