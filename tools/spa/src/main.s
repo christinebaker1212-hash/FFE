@@ -107,8 +107,12 @@ wait_vbl:   ldh a, [vbl_last]
             ld b, a
             ldh a, [vbl_cnt]
             sub b
-            jr z, .go
-            bit 7, a
+            jr nz, .nz
+            ldh a, [rLY]                    ; (its V-Blank already over: late too)
+            cp 144
+            jr nc, .go
+            ld a, 1
+.nz:        bit 7, a
             jr nz, .w
             ldh a, [lag_n]                  ; (late: the next V-Blank, for the V-Blank work)
             inc a

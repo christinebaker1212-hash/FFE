@@ -531,12 +531,100 @@ o_word2:    add a, a
             ld h, a
             ld l, e
             jp rbank
+; DoSineLookup: angle A, radius DE -> HL = cos x r, DE = sin x r (/ 256)
+o_sine:     ld [sn_ang], a
+            ld a, e
+            ld [sn_f], a
+            ld a, d
+            ld [sn_f + 1], a
+            ld hl, sine_far
+            ld a, 1
+            call far_call
+            ld a, [sn_s]
+            ld e, a
+            ld a, [sn_s + 1]
+            ld d, a
+            ld a, [sn_c]
+            ld l, a
+            ld a, [sn_c + 1]
+            ld h, a
+            ret
+; ConvertToScrPos: the object's position -> o_sx, o_sy (screen)
+o_scr:      ld a, $12
+            call og16
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld [o_sx], a
+            ld a, h
+            sbc d
+            ld [o_sx + 1], a
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [ncam_y]
+            add a, 151
+            ld l, a
+            ld a, [ncam_y + 1]
+            adc a, 0
+            ld h, a
+            ld a, l
+            sub e
+            ld [o_sy], a
+            ld a, h
+            sbc d
+            ld [o_sy + 1], a
+            ret
+; AddSpriteObject: sprite DE at (o_sx, o_sy), flags A, GBC palette C
+o_putspr:   ld b, a
+            ld a, b
+            and $18
+            ret z
+            ld a, [sprq_n]
+            cp SPRQ_MAX
+            ret nc
+            inc a
+            ld [sprq_n], a
+            dec a
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            ld [hl], e
+            inc l
+            ld [hl], d
+            inc l
+            ld a, [o_sx]
+            ld [hl+], a
+            ld a, [o_sx + 1]
+            ld [hl+], a
+            ld a, [o_sy]
+            ld [hl+], a
+            ld a, [o_sy + 1]
+            ld [hl+], a
+            ld [hl], b
+            inc l
+            ld [hl], c
+            ret
+
 ; AddObjToGblList from an object: program HL (this bank) -> DE the new one (carry: none)
 o_new:      ldh a, [hbank]
             jp obj_new
 
 ; PlaySound HL: the sound driver comes with the music (task S9); nothing yet
 snd_play:   ret
+
+; after a general DMA's start: until it is done (HDMA5 reads $FF) before VRAM's bank changes (the
+; instruction after the HDMA5 write can run before the copy)
+dma_wait:   ldh a, [rHDMA5]
+            inc a
+            jr nz, dma_wait
+            ret
 
 oapi_end:
 
@@ -550,3 +638,6 @@ pb_x:       ds 2
 pb_y:       ds 2
 pb_obj:     ds 2
 pb_list:    ds 110
+sn_ang:     ds 1
+o_sx:       ds 2
+o_sy:       ds 2

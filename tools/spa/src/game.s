@@ -12,6 +12,10 @@ game_start: xor a
             ld a, START_LEVEL
             ld [cur_level], a
             ; (fall through)
+; a level from its start (ResetLvlCntrs, sub_39E221: no star post)
+level_new:  ld a, 1
+            ld [lp_new], a
+            ; (fall through)
 
 ; ---- the level cur_level, with the LCD off
 level_load: call lcd_off
@@ -59,14 +63,36 @@ level_load: call lcd_off
             ld [lv_h], a
             ld a, [$400D]
             ld [lv_h + 1], a
-            ld a, [$400E]                   ; (the player's start, for plr_init)
-            ld [plr_start], a
+            ld a, [lp_new]                  ; a new level: the star post is its start
+            and a
+            jr z, .lp
+            xor a
+            ld [lp_new], a
+            ld [lp_time], a
+            ld [lp_time + 1], a
+            ld [lp_p2], a
+            dec a
+            ld [lp_id], a
+            ld a, [$400E]
+            ld [lp_x], a
             ld a, [$400F]
-            ld [plr_start + 1], a
+            ld [lp_x + 1], a
             ld a, [$4050]
-            ld [plr_start + 2], a
+            ld [lp_y], a
             ld a, [$4051]
+            ld [lp_y + 1], a
+.lp:        ld a, [lp_x]                    ; (the player's start, for plr_init: the star post)
+            ld [plr_start], a
+            ld a, [lp_x + 1]
+            ld [plr_start + 1], a
+            ld a, [lp_y]
+            ld [plr_start + 2], a
+            ld a, [lp_y + 1]
             ld [plr_start + 3], a
+            ld a, [lp_time]                 ; the time from the star post
+            ld [lvl_time], a
+            ld a, [lp_time + 1]
+            ld [lvl_time + 1], a
             ld a, [lv_sx]                   ; width in pixels
             ld l, a
             ld a, [lv_sx + 1]
@@ -83,6 +109,7 @@ level_load: call lcd_off
             xor a
             ld [death], a
             ld [g_fade], a
+            ld [lvl_state], a
             call bg_pals
             call cells_init
             call ring_init
@@ -113,11 +140,13 @@ level_load: call lcd_off
 
 ; ---- the game step
 game_loop:  call wait_vbl
+            call hd_pause
             call hram_dma                   ; the step's VRAM work, in the V-Blank
             call pal_vbl
             call spr_upload
             call fc_upload
             call flush
+            call hd_resume
             call map_copy                   ; (after every general DMA: one would stop it)
             call set_scroll
             call read_pad
@@ -130,17 +159,49 @@ game_loop:  call wait_vbl
             call obj_tick
             call ring_coll
             call ring_anim
+            call time_tick
+            ld a, [lvl_state]               ; the act cleared (sub_39EA85: 4): the next level
+            cp 4
+            jr z, .clear
             call death_chk
             jr c, .next
             call scroll_cells
             call spr_build
             jr game_loop
+.clear:     ld a, [cur_level]
+            inc a
+            cp N_LEVELS
+            jr c, .cl
+            xor a
+.cl:        ld [cur_level], a
+            jp level_new
 .next:      ld a, [lives]                   ; a life lost: again, or from the start
             dec a
             ld [lives], a
             bit 7, a
             jp z, level_load
             jp game_start
+
+; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes)
+time_tick:  ld a, [death]
+            and a
+            ret nz
+            ld a, [lvl_state]               ; (stopped from the signpost on: byte_67D3 >= 2)
+            cp 2
+            ret nc
+            ld hl, lvl_time
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, -17999
+            add hl, de
+            ret c
+            ld hl, lvl_time
+            inc [hl]
+            ret nz
+            inc hl
+            inc [hl]
+            ret
 
 ; CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, carry when the
 ; player has fallen off the screen (sub_39C218: screen Y >= $B8)
@@ -214,3 +275,13 @@ lives:      ds 1
 death:      ds 1
 g_fade:     ds 1
 plr_start:  ds 4
+
+section wram, $C0D0
+lp_new:     ds 1                            ; star post (lampPost*): number ($FF none), parameter,
+lp_id:      ds 1                            ;   position, time
+lp_p2:      ds 1
+lp_x:       ds 2
+lp_y:       ds 2
+lp_time:    ds 2
+lvl_time:   ds 2                            ; LevelTime (steps)
+lvl_state:  ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared

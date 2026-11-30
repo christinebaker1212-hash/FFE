@@ -78,7 +78,90 @@ cam_clamp:  ld a, [cam_x + 1]
             ld de, -144
             add hl, de
             ld de, cam_y
+            call clamp_hi
             ; (fall through)
+; SetCameraLimits' limits (the original's coordinates: X as cam_x, Y as the screen bottom's level Y
+; - 1, ncam_y)
+cam_lim:    ld a, [lim_en]
+            bit 0, a
+            jr z, .y
+            ld a, [cam_x]
+            ld l, a
+            ld a, [cam_x + 1]
+            ld h, a
+            ld a, [lim_x1]
+            ld e, a
+            ld a, [lim_x1 + 1]
+            ld d, a
+            call cps                        ; x < end, else end
+            jr c, .x0
+            ld h, d
+            ld l, e
+.x0:        ld a, [lim_x0]
+            ld e, a
+            ld a, [lim_x0 + 1]
+            ld d, a
+            call cps                        ; x >= start, else start
+            jr nc, .xs
+            ld h, d
+            ld l, e
+.xs:        ld a, l
+            ld [cam_x], a
+            ld a, h
+            ld [cam_x + 1], a
+.y:         ld a, [lim_en]
+            bit 1, a
+            ret z
+            call cam_ny                     ; HL = ncam_y
+            ld a, [lim_y1]
+            ld e, a
+            ld a, [lim_y1 + 1]
+            ld d, a
+            call cps
+            jr c, .y0
+            ld h, d
+            ld l, e
+.y0:        ld a, [lim_y0]
+            ld e, a
+            ld a, [lim_y0 + 1]
+            ld d, a
+            call cps
+            jr nc, .ys
+            ld h, d
+            ld l, e
+.ys:        ld d, h                         ; cam_y = height - 152 - ncam_y
+            ld e, l
+            ld a, [lv_h]
+            sub 152
+            ld l, a
+            ld a, [lv_h + 1]
+            sbc 0
+            ld h, a
+            ld a, l
+            sub e
+            ld [cam_y], a
+            ld a, h
+            sbc d
+            ld [cam_y + 1], a
+            ret
+; ncam_y (height - 152 - cam_y) -> HL
+cam_ny:     ld a, [cam_y]
+            ld e, a
+            ld a, [cam_y + 1]
+            ld d, a
+            ld a, [lv_h]
+            sub 152
+            ld l, a
+            ld a, [lv_h + 1]
+            sbc 0
+            ld h, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ret
 ; [de] = min([de], hl)
 clamp_hi:   ld a, [de]
             sub l
@@ -918,6 +1001,7 @@ fl_go:      ldh [t_flall], a
             ldh [rVBK], a
             ld a, [hl+]
             ld [MBC5_BANKL], a
+            di                              ; (no line interrupt between the DMA registers)
             ld a, [hl+]
             ldh [rHDMA2], a
             ld a, [hl+]
@@ -938,6 +1022,8 @@ fl_go:      ldh [t_flall], a
 .hi:        ldh [rHDMA3], a
             xor a
             ldh [rHDMA5], a
+            call dma_wait
+            ei
             ldh [rVBK], a
             ld a, b
             inc a
@@ -952,6 +1038,7 @@ fl_go:      ldh [t_flall], a
 ; the map mirror into VRAM by general DMA (LCD off)
 map_gdma:   xor a
             ldh [rVBK], a
+            di                              ; (no line interrupt between the DMA registers)
             ld a, high(MAPT)
             ldh [rHDMA1], a
             xor a
@@ -962,8 +1049,11 @@ map_gdma:   xor a
             ldh [rHDMA4], a
             ld a, 63
             ldh [rHDMA5], a
+            call dma_wait
+            ei
             ld a, 1
             ldh [rVBK], a
+            di                              ; (no line interrupt between the DMA registers)
             ld a, high(MAPA)
             ldh [rHDMA1], a
             xor a
@@ -974,6 +1064,8 @@ map_gdma:   xor a
             ldh [rHDMA4], a
             ld a, 63
             ldh [rHDMA5], a
+            call dma_wait
+            ei
             xor a
             ldh [rVBK], a
             ld [map_dirty], a
@@ -987,6 +1079,7 @@ map_copy:   ld a, [map_dirty]
             xor a
             ld [map_dirty], a
             ldh [rVBK], a
+            di                              ; (no line interrupt between the DMA registers)
             ld a, high(MAPT)
             ldh [rHDMA1], a
             xor a
@@ -997,8 +1090,65 @@ map_copy:   ld a, [map_dirty]
             ldh [rHDMA4], a
             ld a, $80 | 63
             ldh [rHDMA5], a
+            ei
             ld a, 1
             ld [hd_attr], a
+            ret
+
+; a map copy that ran into the V-Blank (a long step) is stopped for the V-Blank's general DMAs
+; (one would stop it anyway) and goes on afterwards from where it was (hd_resume)
+hd_pause:   xor a
+            ld [hd_rem], a
+            ldh a, [rHDMA5]
+            bit 7, a
+            ret nz
+            and $7F
+            inc a
+            ld [hd_rem], a                  ; (blocks left)
+            xor a
+            ldh [rHDMA5], a                 ; (stops it)
+            ret
+hd_resume:  ld a, [hd_rem]
+            and a
+            ret z
+            ld c, a
+            xor a
+            ld [hd_rem], a
+            ld a, [map_dirty]               ; (a new copy is due: it covers this one)
+            and a
+            ret nz
+            ld a, 64                        ; done = 64 - left: source and destination on by 16 done
+            sub c
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [hd_attr]                 ; (tiles copy still due to finish: 1; else attributes)
+            and a
+            ld b, high(MAPT)
+            ld a, 0
+            jr nz, .t
+            ld b, high(MAPA)
+            ld a, 1
+.t:         ldh [rVBK], a
+            ld a, b
+            di                              ; (no line interrupt between the DMA registers)
+            add a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, $98
+            add a, h
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            ld a, c
+            dec a
+            or $80
+            ldh [rHDMA5], a
+            ei
             ret
 
 ; the line 72 interrupt: the attributes copy after the tiles copy (VRAM bank 1 stays selected; the
@@ -1051,6 +1201,12 @@ t_bx:       ds 2
 t_by:       ds 1
 
 section wram, $C100
+hd_rem:     ds 1
+lim_en:     ds 1                            ; camera limits (SetCameraLimits): bit 0 X, 1 Y
+lim_x0:     ds 2
+lim_x1:     ds 2
+lim_y0:     ds 2
+lim_y1:     ds 2
 cam_x:      ds 2
 cam_y:      ds 2
 lv_sx:      ds 2

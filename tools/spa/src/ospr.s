@@ -300,9 +300,10 @@ fc_alloc:   ld a, 3
             jr nz, .t
             scf
             ret
-; frame A - 1 forgotten: its entry cleared, every cell it owns freed
+; frame A - 1 forgotten: its entry cleared, every cell it owns freed, its queued upload void
 fc_drop:    push af
             dec a
+            call fc_void
             call fc_ent
             xor a
             ld [hl+], a
@@ -316,6 +317,30 @@ fc_drop:    push af
 .dn:        inc l
             dec e
             jr nz, .d
+            ret
+; the queued uploads of frame A made void (count 0: skipped); A, BC, DE kept
+fc_void:    push af
+            push bc
+            ld c, a
+            ld a, [upq_n]
+            and a
+            jr z, .x
+            ld b, a
+            ld hl, UPQ + 6
+.l:         ld a, [hl]
+            cp c
+            jr nz, .n
+            ld [hl], $FF
+            dec hl
+            ld [hl], 0
+            inc hl
+.n:         ld a, l
+            add a, 8
+            ld l, a
+            dec b
+            jr nz, .l
+.x:         pop bc
+            pop af
             ret
 ; FC entry A -> HL (8 A)
 fc_ent:     add a, a
@@ -362,7 +387,9 @@ fc_slot:    push de
             pop de
             scf
             ret
-.ev:        ld b, a                         ; the oldest: its cells free
+.ev:        ld b, a                         ; the oldest: its cells free, its upload void
+            call fc_void
+            ld a, b
             call fc_ent
             inc hl
             inc hl
@@ -410,6 +437,7 @@ fc_upload:  ld a, [upq_n]
             jr nc, .stop
             ld a, [hl+]
             ld [MBC5_BANKL], a
+            di                              ; (no line interrupt between the DMA registers)
             ld a, [hl+]
             ldh [rHDMA2], a
             ld a, [hl+]
@@ -427,9 +455,13 @@ fc_upload:  ld a, [upq_n]
             and $F0
             ldh [rHDMA4], a
             ld a, [hl+]                     ; count cells x 32 bytes: 2 count - 1 blocks
+            and a
+            jr z, .void
             add a, a
             dec a
             ldh [rHDMA5], a
+            call dma_wait
+            ei
             ld a, [hl+]                     ; ready (frame number)
             inc hl                          ; (8 bytes an entry)
             push hl
@@ -439,10 +471,15 @@ fc_upload:  ld a, [upq_n]
             ld l, a
             set 7, [hl]
             pop hl
-            ld a, [upq_n]
+.vn:        ld a, [upq_n]
             dec a
             ld [upq_n], a
             jr nz, .u
+            jr .stop
+.void:      ei                              ; (a void one: skipped)
+            inc hl
+            inc hl
+            jr .vn
 .stop:      xor a
             ldh [rVBK], a
             ld a, [upq_n]                   ; (the rest moved to the front)

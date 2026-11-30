@@ -43,15 +43,24 @@ oam_init:   ld hl, .code
 spr_upload: ld a, [spr_pend]
             and a
             ret z
+            ldh a, [rLY]                    ; (only in the V-Blank, with room)
+            cp 144
+            ret c
+            cp 151
+            ret nc
             ldh a, [rHDMA5]                 ; (an H-Blank copy still running: a general DMA
             bit 7, a                        ;   would stop it instead; next V-Blank)
             ret z
             xor a
             ld [spr_pend], a
+            ld a, [spr_n]                   ; (no sprites: nothing; 2 x 0 - 1 would start a 2 KB
+            and a                           ;   H-Blank copy)
+            ret z
             ld a, 1
             ldh [rVBK], a
             ld a, [spr_tb]
             ld [MBC5_BANKL], a
+            di                              ; (no line interrupt between the DMA registers)
             ld a, [spr_ta + 1]
             ldh [rHDMA1], a
             ld a, [spr_ta]
@@ -64,6 +73,8 @@ spr_upload: ld a, [spr_pend]
             add a, a
             dec a
             ldh [rHDMA5], a
+            call dma_wait
+            ei
             xor a
             ldh [rVBK], a
             ret

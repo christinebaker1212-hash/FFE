@@ -594,6 +594,7 @@ pad_ngp:    ldh a, [pad]
             ret
 
 ; ---- sine: A = angle, sn_f = factor -> sn_c = (cos * f) >> 8, sn_s = (sin * f) >> 8 (DoSineLookup)
+sine_far:   ld a, [sn_ang]                  ; (for the objects, through far_call)
 sine_lk:    ld l, a
             ld h, 0
             add hl, hl

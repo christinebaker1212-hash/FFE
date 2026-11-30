@@ -684,4 +684,373 @@ m_item:     cp 2
 .ring:      ld hl, 10
             jp add_rings
 
+; ---- Obj01 / 02: spikes (Obj01_Load; drawn in the level's art). Entry +6: the size (1-8 pairs),
+; +7: solid (0 no, 1 both sides, 2 left, 3 right); structure +10: the mirror flags
+SPKATK     = $39FAF4               ; Spikes_AtkBox
+SPKBDY     = $39FB14               ; Spikes_BdyBox
+ngp_39F9D8: call o_ent
+            ld a, [t_ent + 6]
+            dec a
+            cp 8
+            jr c, .s
+            xor a
+.s:         inc a
+            ld e, a
+            ld a, $3F
+            call os8
+            ld a, [t_ent + 7]
+            ld e, a
+            ld a, $41
+            call os8
+            ld a, e
+            ld e, $0C
+            cp 2
+            jr c, .m
+            ld e, 4
+            jr z, .m
+            ld e, 8
+.m:         ld a, $40
+            call os8
+            call o_st
+            ld a, [t_st + 10]
+            ld e, a
+            ld a, $3E
+            call os8
+            ld a, e
+            or $10
+            ld e, a
+            ld a, $14
+            call os8
+            ld a, $3F                       ; the boxes for the size
+            call og8
+            dec a
+            push af
+            ld hl, SPKATK & $FFFF
+            ld b, SPKATK >> 16
+            call o_ptr4
+            ld a, $32
+            call o_set3
+            pop af
+            ld hl, SPKBDY & $FFFF
+            ld b, SPKBDY >> 16
+            call o_ptr4
+            ld a, $2E
+            call o_set3
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call obj_offkill
+            call o_hurt
+            ld a, $41
+            call og8
+            and a
+            ret z
+            ld a, $40
+            call og8
+            jp pb_add
+; the object's 3-byte pointer at offset A <- B:HL
+o_set3:     push hl
+            call ozf
+            pop de
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], b
+            ret
+
+; ---- Obj0E: star post (Obj0E_Load). Entry +6: its number, +7: the camera side on a restart; the
+; top spins round once when touched (8 px about the post, steps of $20), then blinks
+POSTSCR    = $3D938D               ; AniScr_3D938D: the post
+POSTTOP    = $2A1C                 ; Spr_01B5_2A1C: the top
+ngp_3D9278: ld hl, $85
+            ld a, 1
+            call o_pal
+            ld e, $40
+            ld a, $10
+            call os8
+            ld e, $10
+            ld a, $14
+            call os8
+            ld a, $27
+            call og8
+            ld e, a
+            ld a, $26
+            call os8
+            ld e, 1
+            ld a, $3E
+            call os8
+            ld hl, POSTSCR & $FFFF
+            ld b, POSTSCR >> 16
+            call o_script
+            call o_ent
+            ld a, [t_ent + 6]               ; already passed (number <= the last one): blinking
+            call .passed
+            jr c, .blk
+            ld hl, .wait
+            ld a, OBJB
+            call obj_setprg
+.wait:      ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .draw
+            call o_touch
+            jr nc, .draw
+            call o_ent                      ; ActivateLmpPost
+            ld a, [t_ent + 6]
+            call .passed
+            jr c, .blk
+            ld a, [t_ent + 6]
+            ld [lp_id], a
+            ld a, [t_ent + 7]
+            ld [lp_p2], a
+            ld a, $12
+            call og16
+            ld a, l
+            ld [lp_x], a
+            ld a, h
+            ld [lp_x + 1], a
+            ld a, $16
+            call og16
+            ld de, 13
+            add hl, de
+            ld a, l
+            ld [lp_y], a
+            ld a, h
+            ld [lp_y + 1], a
+            ld a, [lvl_time]
+            ld [lp_time], a
+            ld a, [lvl_time + 1]
+            ld [lp_time + 1], a
+            ld e, 0
+            ld a, $3F
+            call os8
+            ld hl, $84                      ; (Lamp Post)
+            call snd_play
+            ld hl, .spin
+            ld a, OBJB
+            call obj_setprg
+.spin:      call .blink
+            ld a, $10
+            call ozf
+            ld a, [hl]
+            add a, $20
+            ld [hl], a
+            cp $40
+            jr nz, .draw
+.blk:       ld hl, .bl
+            ld a, OBJB
+            call obj_setprg
+.bl:        call .blink
+.draw:      ld a, $10                       ; the top: 8 px round the post's top (30 px up)
+            call og8
+            ld de, 8
+            call o_sine
+            push de
+            push hl
+            call o_scr
+            pop de
+            ld hl, o_sx
+            ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl], a
+            pop de
+            ld hl, o_sy
+            ld a, [hl]
+            sub 30
+            ld [hl+], a
+            ld a, [hl]
+            sbc 0
+            ld [hl-], a
+            ld a, [hl]
+            sub e
+            ld [hl+], a
+            ld a, [hl]
+            sbc d
+            ld [hl], a
+            ld a, $3E
+            call og8
+            and a
+            ld a, $27
+            jr z, .p
+            ld a, $28
+.p:         call og8
+            ld c, a
+            ld de, POSTTOP
+            ld a, $10
+            call o_putspr
+            call o_anim
+            jp obj_offkill
+; lampPostID >= A (signed: $FF none): carry
+.passed:    ld c, a
+            ld a, [lp_id]
+            xor $80
+            ld b, a
+            ld a, c
+            xor $80
+            ld c, a
+            ld a, b
+            cp c
+            ccf
+            ret
+.blink:     ld a, $3F
+            call ozf
+            ld a, [hl]
+            inc a
+            cp 3
+            jr c, .b1
+            push hl
+            ld a, $3E
+            call ozf
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            pop hl
+            xor a
+.b1:        ld [hl], a
+            ret
+
+; ---- Obj0F: signpost (Obj0F_Load). Touched: the camera stops at its right end, the time stops; the
+; sign drops from the screen's top (5 px a step), spins, waits 30 steps, stops on Sonic's face;
+; then the act's results (LoadTitleCard)
+SIGNSPIN   = $3CE58F               ; AniScr_3CE58F
+SIGNEND    = $3CE5ED               ; AniScr_3CE5ED
+ngp_3CE40E: ld e, $10
+            ld a, $14
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld e, 0
+            ld a, $41
+            call os8
+            ld a, $42
+            call os8
+            ld hl, .wait
+            ld a, OBJB
+            jp obj_setprg
+.wait:      call o_touch
+            jr nc, .draw
+            ld hl, 4
+            xor a
+            call o_pal
+            ld hl, 5
+            ld a, 1
+            call o_pal
+            ld hl, $AA                      ; (Signpost Falling)
+            call snd_play
+            call sign_end                   ; sub_39E9BF
+            ld hl, SIGNSPIN & $FFFF
+            ld b, SIGNSPIN >> 16
+            call o_script
+            ld a, [ncam_y]                  ; from just above the screen
+            add a, $98
+            ld e, a
+            ld a, [ncam_y + 1]
+            adc a, 0
+            ld d, a
+            ld a, $16
+            call os16
+            ld hl, .fall
+            ld a, OBJB
+            call obj_setprg
+.fall:      ld a, $16
+            call og16
+            ld de, -5
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld a, $3E
+            call og16
+            ld a, e                         ; Y >= its place: on
+            sub l
+            ld a, d
+            sbc h
+            jr nc, .draw
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld e, 30
+            ld a, $40
+            call os8
+            ld hl, .w30
+            ld a, OBJB
+            call obj_setprg
+.w30:       ld a, $40
+            call ozf
+            dec [hl]
+            jr nz, .draw
+            ld hl, .face
+            ld a, OBJB
+            call obj_setprg
+.face:      ld a, $41
+            call og8
+            dec a
+            jr nz, .draw
+            ld hl, $24                      ; (Act Clear)
+            call snd_play
+            ld hl, SIGNEND & $FFFF
+            ld b, SIGNEND >> 16
+            call o_script
+            ld a, 3
+            ld [lvl_state], a
+            xor a                           ; sub_3CE4FD: no more camera limits; the results
+            ld [lim_en], a
+            ld hl, results
+            call o_new
+            ld hl, .draw
+            ld a, OBJB
+            call obj_setprg
+.draw:      call obj_offkill
+            jp o_anim
+; sub_39E9BF: the end of an act: the camera's left limit set to its right one (the level's end:
+; the camera settles there), the time stops
+sign_end:   ld a, [lim_en]
+            bit 0, a
+            jr nz, .l
+            ld a, [lv_w]                    ; (no limits yet: the level's: width - 160)
+            sub 160
+            ld [lim_x1], a
+            ld a, [lv_w + 1]
+            sbc 0
+            ld [lim_x1 + 1], a
+.l:         ld a, [lim_x1]
+            ld [lim_x0], a
+            ld a, [lim_x1 + 1]
+            ld [lim_x0 + 1], a
+            ld a, [lim_en]
+            or 1
+            ld [lim_en], a
+            ld a, 2
+            ld [lvl_state], a
+            ret
+
+; ---- the act's results (LoadTitleCard; its screen comes with the results / title cards): for now
+; the tally's time, then the next act
+results:    ld e, 150
+            ld a, $44
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       ld a, $44
+            call ozf
+            dec [hl]
+            ret nz
+            ld a, 4                         ; sub_39EA85
+            ld [lvl_state], a
+            jp obj_kill
+
 objs_end:
