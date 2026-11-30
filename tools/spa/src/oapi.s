@@ -615,6 +615,17 @@ o_putspr:   ld b, a
             ld [hl], c
             ret
 
+; 4 bytes of original data at B:HL -> pt_buf (any bank's caller)
+ngp_get4:   call ngp_map
+            ld de, pt_buf
+            ld c, 4
+.c:         call ngp_rd
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c
+            jp rbank
+
 ; AddObjToGblList from an object: program HL (this bank) -> DE the new one (carry: none)
 o_new:      ldh a, [hbank]
             jp obj_new
@@ -642,5 +653,6 @@ pb_y:       ds 2
 pb_obj:     ds 2
 pb_list:    ds 110
 sn_ang:     ds 1
+pt_buf:     ds 4
 o_sx:       ds 2
 o_sy:       ds 2

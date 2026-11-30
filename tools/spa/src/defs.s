@@ -21,6 +21,7 @@ P_BOX      = PL + $4C              ; hit box: 0 standing, 1 rolling, 2 spindash,
 P_BODY     = PL + $2E              ; the body / attack boxes (original addresses, 4 bytes)
 P_ATK      = PL + $32
 P_INV      = PL + $3E              ; invulnerability (word)
+P_INV2     = PL + $3C              ; (the path type 3's spark count)
 EXPLODE    = $39F768               ; AniScr_39F768: the explosion
 P_HW       = PL + $36
 P_HH       = PL + $37

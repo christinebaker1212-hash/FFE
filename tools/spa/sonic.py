@@ -39,6 +39,7 @@ SCRIPTS = {
     'bal1': 0x1989EB, 'push': 0x198A1D, 'jump': 0x198B20, 'lookdn': 0x198B88,
     'spindash': 0x198BAA, 'lookup': 0x198BC6, 'dying': 0x198950, 'drown': 0x198956,
     'hurt': 0x19893D, 'spring1': 0x198A68, 'spring2': 0x198A85, 'spring2l': 0x198AD1,
+    'walkup': 0x198963, 'pipe': 0x1A0306,
 }
 
 # composite colour codes: 1-3 part 1 (palette colours 1-3), 4-6 part 2

@@ -42,7 +42,8 @@ LVL_BANK0 = 16
 LINE_BANK = 3
 SPR_BANK = 4
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
-TAB = 0x7000                                     # bank 1 tables (with the player)
+TAB = 0x6800                                     # bank 1 tables (with the player)
+SCRIPTS_AT = 0x1000                              # (the player's scripts: up to 2 KB, TAB + $1000)
 
 
 def rgb555(c12):
@@ -104,6 +105,16 @@ def ngp_chunks(rom):
                 end = max(end, p + 2 + 10 * rom.b[p + 1])
         for c in range(o >> 14, (end >> 14) + 1):
             cs.add(c)
+        for k in range(w * h):                     # (data the entries point to: paths, ...)
+            off = rom.u16(o + 2 + 2 * k)
+            if off:
+                p = o + 2 + off
+                for j in range(rom.b[p + 1]):
+                    e = p + 2 + 10 * j
+                    v = rom.b[e + 6] | rom.b[e + 7] << 8 | rom.b[e + 8] << 16
+                    if 0x200000 <= v < 0x400000:
+                        cs.add((v - 0x200000) >> 14)
+                        cs.add(((v - 0x200000) >> 14) + 1)
     return sorted(cs)
 
 
@@ -302,16 +313,16 @@ def main():
         chunkmap[c] = nxt + k
     ngp_bank = nxt
     nxt += len(chunks)
-    lol = [rom.u32(LVLOBJLIST + 4 * i) for i in range(13)]
+    lol = [rom.u32(LVLOBJLIST + 4 * i) for i in (range(first, first + 1) if only else range(13))]
     syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
-            'T_SCRIPT': TAB + 0xA00, 'T_OBJPAL': TAB + 0xC00}
+            'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
     for n, o in sstart.items():
-        syms['ANI_' + n.upper()] = TAB + 0xA00 + o
+        syms['ANI_' + n.upper()] = TAB + SCRIPTS_AT + o
     r = asm(src, syms=syms)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
@@ -326,8 +337,8 @@ def main():
     b0[TAB:TAB + 640] = sonic.sine_table(rom)
     b0[TAB + 0x280:TAB + 0x280 + 257] = sonic.atan_table(rom)
     b0[TAB + 0x400:TAB + 0xA00] = sonic.angled_tables(rom)
-    assert len(scripts) <= 0x200
-    b0[TAB + 0xA00:TAB + 0xA00 + len(scripts)] = scripts
+    assert len(scripts) <= 0x800
+    b0[TAB + SCRIPTS_AT:TAB + SCRIPTS_AT + len(scripts)] = scripts
     pal = bytearray()
     for p in sonic.obj_palettes(rom):
         for c in [p[0]] + p:

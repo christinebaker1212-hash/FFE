@@ -383,6 +383,496 @@ p_spring:   ld hl, ANI_SPRING1
             call set_state
             jp p_float
 
+; ---- path movement (o14_StartPath, PlrPathMovement, PathMove_Init / Exec types 0-3): the player
+; follows a list of points (x, y words, x = 0 ends it) at +2A (an original address), forward or
+; backward (+0D bit 7); type +0D & 3: 0 running up a ramp, 1 a pipe steered with up / down,
+; 2 a pipe that launches up at its end, 3 the same after 45 steps of sparks (bit 6: leaves rolling)
+; Called by the ramp / pipe objects through far_call with pa_dir (the entry direction), pa_d (+0D),
+; pa_p (the path), pa_run (the ramps' speed rule) set; carry: on
+plr_path:   ld a, [death]
+            and a
+            jr nz, .no
+            ld a, [pa_dir]                  ; CompareMoveDir: the speed's sign on the axis
+            ld b, 0
+            bit 0, a
+            jr nz, .yd
+            ld a, [P_XSP + 1]
+            jr .sg
+.yd:        ld b, 1
+            ld a, [P_YSP + 1]
+.sg:        rla
+            ld a, 0
+            rla
+            add a, a
+            or b
+            ld b, a
+            ld a, [pa_dir]
+            cp b
+            jr nz, .no
+            ld a, [pa_run]                  ; (the ramps: on the ground at 5 px a step or more)
+            and a
+            jr z, .go
+            ld a, [P_FL]
+            bit 1, a
+            jr nz, .no
+            ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            call abs_hl
+            ld a, h
+            cp 5
+            jr c, .no
+.go:        ld a, [pa_d]
+            ld [PL + $0D], a
+            ld a, [pa_p]
+            ld [PL + $2A], a
+            ld a, [pa_p + 1]
+            ld [PL + $2B], a
+            ld a, [pa_p + 2]
+            ld [PL + $2C], a
+            ld hl, p_path
+            call set_state
+            scf
+            ret
+.no:        and a
+            ret
+p_path:     ld a, [PL + $0D]                ; PathMove_Init
+            and 3
+            jr z, .i0
+            dec a
+            jr z, .i1
+            dec a
+            jr z, .i2
+            call .i2
+            ld a, 45
+            ld [P_INV2], a
+            ld a, $0F
+            ld [P_GSP + 1], a
+            jr .loop
+.i2:        call pt_get                     ; types 2, 3: at the first point, $E00, rolling
+            call pt_pos
+            xor a
+            ld [P_GSP], a
+            ld a, $0E
+            ld [P_GSP + 1], a
+            ld hl, ANI_PIPE
+            call set_ani
+            ret
+.i0:        call pt_get                     ; type 0: at the first point, |speed|, running up
+            call pt_pos
+            ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            call abs_hl
+            ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ld hl, ANI_WALKUP
+            call set_ani
+            ld a, [P_SF]
+            or $18
+            ld [P_SF], a
+            jr .loop
+.i1:        call pt_ang                     ; type 1: towards the first point, the larger speed
+            ld a, [P_XSP]
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            call abs_hl
+            push hl
+            ld a, [P_YSP]
+            ld l, a
+            ld a, [P_YSP + 1]
+            ld h, a
+            call abs_hl
+            pop de
+            call scmp                       ; (HL = |Y|, DE = |X|: the larger)
+            jr nc, .s1
+            ld h, d
+            ld l, e
+.s1:        ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ld hl, ANI_PIPE
+            call set_ani
+.loop:      ld hl, .run
+            call set_state
+.run:       ld a, [P_INV + 1]               ; SetInvulTimeMin 2
+            and a
+            jr nz, .iv
+            ld a, [P_INV]
+            cp 2
+            jr nc, .iv
+            ld a, 2
+            ld [P_INV], a
+.iv:        call pt_exec                    ; carry: the end (C: 0 standing, 1 rolling)
+            push af
+            push bc
+            call setup_ani
+            pop bc
+            pop af
+            ret nc
+            ld a, c
+            and a
+            jr nz, .roll
+            call hb_unroll
+            jr .lv
+.roll:      call hb_roll
+.lv:        ld a, $FF
+            ld [P_ANI], a
+            ld [P_ANI + 1], a
+            ld hl, p_leave
+            jp set_state
+; PathMove_Exec by type
+pt_exec:    ld a, [PL + $0D]
+            and 3
+            jr z, pt_x0
+            dec a
+            jp z, pt_x1
+            dec a
+            jp z, pt_x2
+            ld a, [P_INV2]                  ; type 3: sparks for 45 steps (every other one)
+            and a
+            jp z, pt_x2
+            dec a
+            ld [P_INV2], a
+            and 1
+            ret z                           ; (carry clear)
+            ld hl, $60BE                    ; Spr_03BA_60BE, at the player
+            jp plr_spark
+; type 0: on to the next point when within the speed; faster by $10 (at most $E00)
+pt_x0:      call pt_near
+            jr nc, .mv
+            call pt_next
+            call pt_get
+            jr z, .end
+            call pt_ang
+.mv:        ld hl, $10
+            ld de, $E00
+            call pt_acc
+            call pt_move
+            ld a, [P_GSP]                   ; (the animation's speed: min(speed + $10, $800) / 4)
+            and a
+            ret
+.end:       ld a, [P_SF]
+            and $E7
+            or $10
+            ld [P_SF], a
+            xor a
+            ld [P_ANG], a
+            ld c, 0
+            scf
+            ret
+; type 1: steered: down faster, up slower (backward: the other way round); below 0: back the
+; other way; at most $F00
+pt_x1:      call pt_near
+            jr nc, .st
+            call pt_next
+.ag:        call pt_get
+            jr z, .end
+            call pt_ang
+.st:        ld a, [jhold]
+            ld de, 0
+            ld b, a
+            ld a, [PL + $0D]
+            bit 7, a
+            jr nz, .bk
+            bit 3, b
+            jr z, .f1
+            ld de, $20
+.f1:        bit 2, b
+            jr z, .f2
+            ld de, -$20
+.f2:        ld hl, $30
+            jr .ad
+.bk:        bit 3, b
+            jr z, .b1
+            ld de, -$20
+.b1:        bit 2, b
+            jr z, .b2
+            ld de, $20
+.b2:        ld hl, -$30
+.ad:        add hl, de
+            ld d, h
+            ld e, l
+            ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            add hl, de
+            ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            bit 7, h
+            jr z, .pl
+            call neg_hl                     ; turned round
+            ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ld hl, PL + $0D
+            ld a, [hl]
+            xor $80
+            ld [hl], a
+            jr .ag
+.pl:        ld de, $F00
+            call pt_cap
+            call pt_move
+            and a
+            ret
+.end:       ld c, 1
+            scf
+            ret
+; types 2 / 3: at the end: type 3 stops or leaves rolling (+0D bit 6); type 2 is launched up
+pt_x2:      call pt_near
+            jr nc, .mv
+            call pt_next
+            call pt_get
+            jr z, .end
+            call pt_ang
+.mv:        call pt_move
+            and a
+            ret
+.end:       ld a, [PL + $0D]
+            and $0F
+            cp 3
+            jr z, .t3
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld [P_ANG], a
+            ld [P_GSP], a
+            ld [P_YSP], a
+            ld a, $0A
+            ld [P_GSP + 1], a
+            ld [P_YSP + 1], a
+            ld c, 1
+            scf
+            ret
+.t3:        ld a, [P_ANG]                   ; facing by the last direction
+            add a, $40
+            ld hl, P_SF
+            res 7, [hl]
+            bit 7, a
+            jr z, .f
+            set 7, [hl]
+.f:         xor a
+            ld [P_ANG], a
+            ld [P_XSP], a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld [P_GSP], a
+            ld a, [PL + $0D]
+            bit 6, a
+            jr nz, .rl
+            xor a
+            ld [P_XSP + 1], a
+            ld [P_GSP + 1], a
+            ld c, 0
+            scf
+            ret
+.rl:        ld a, 8
+            ld [P_GSP + 1], a
+            ld [P_XSP + 1], a
+            ld c, 1
+            scf
+            ret
+; the current point -> pt_buf (x, y); Z: the end (x = 0). Backward: the 4 bytes before the pointer
+pt_get:     ld a, [PL + $2A]
+            ld l, a
+            ld a, [PL + $2B]
+            ld h, a
+            ld a, [PL + $2C]
+            ld b, a
+            ld a, [PL + $0D]
+            bit 7, a
+            jr z, .f
+            ld de, -4
+            add hl, de
+.f:         call ngp_get4
+            ld a, [pt_buf]
+            ld b, a
+            ld a, [pt_buf + 1]
+            or b
+            ret
+; on to the next point (sub_3A02E3)
+pt_next:    ld a, [PL + $0D]
+            ld de, 4
+            bit 7, a
+            jr z, .f
+            ld de, -4
+.f:         ld a, [PL + $2A]
+            ld l, a
+            ld a, [PL + $2B]
+            ld h, a
+            add hl, de
+            ld a, l
+            ld [PL + $2A], a
+            ld a, h
+            ld [PL + $2B], a
+            ret
+; the position at the point
+pt_pos:     ld a, [pt_buf]
+            ld [P_X], a
+            ld a, [pt_buf + 1]
+            ld [P_X + 1], a
+            ld a, [pt_buf + 2]
+            ld [P_Y], a
+            ld a, [pt_buf + 3]
+            ld [P_Y + 1], a
+            ret
+; the angle towards the point (pt_buf) -> P_ANG
+pt_ang:     call pt_d
+            ld a, l
+            ld [at_x], a
+            ld a, h
+            ld [at_x + 1], a
+            ld a, e
+            ld [at_y], a
+            ld a, d
+            ld [at_y + 1], a
+            call atan
+            ld [P_ANG], a
+            ret
+; HL = point x - X, DE = point y - Y
+pt_d:       ld a, [P_X]
+            ld c, a
+            ld a, [pt_buf]
+            sub c
+            ld l, a
+            ld a, [P_X + 1]
+            ld c, a
+            ld a, [pt_buf + 1]
+            sbc c
+            ld h, a
+            ld a, [P_Y]
+            ld c, a
+            ld a, [pt_buf + 2]
+            sub c
+            ld e, a
+            ld a, [P_Y + 1]
+            ld c, a
+            ld a, [pt_buf + 3]
+            sbc c
+            ld d, a
+            ret
+; carry: within reach of the point (dx^2 + dy^2 <= speed^2 >> 16); then at it
+pt_near:    call pt_get
+            call pt_d
+            call abs_hl
+            ld a, h
+            and a
+            jr nz, .no
+            ld a, l
+            cp 16
+            jr nc, .no
+            ld b, l                         ; |dx|
+            ld h, d
+            ld l, e
+            call abs_hl
+            ld a, h
+            and a
+            jr nz, .no
+            ld a, l
+            cp 16
+            jr nc, .no
+            ld c, l                         ; |dy|
+            ld a, b                         ; dx^2 + dy^2 (<= 450)
+            ld e, b
+            call mul8
+            push hl
+            ld a, c
+            ld e, c
+            call mul8
+            pop de
+            add hl, de
+            push hl
+            ld a, [P_GSP + 1]               ; speed^2 >> 16 = h^2 + (512 h l + l^2) >> 16
+            ld e, a
+            call mul8                       ; HL = h^2
+            push hl
+            ld a, [P_GSP + 1]
+            ld e, a
+            ld a, [P_GSP]
+            call mul8                       ; HL = h l
+            add hl, hl                      ; (2 h l: the >> 8 of 512 h l)
+            push hl
+            ld a, [P_GSP]
+            ld e, a
+            call mul8                       ; HL = l^2
+            ld l, h                         ; (l^2 >> 8)
+            ld h, 0
+            pop de
+            add hl, de                      ; 2 h l + l^2 / 256 (>> 8 next)
+            ld l, h
+            ld h, 0
+            pop de
+            add hl, de                      ; HL = the reach^2
+            pop de                          ; DE = the distance^2
+            ld a, l                         ; DE <= HL: reached
+            sub e
+            ld a, h
+            sbc d
+            ccf
+            ret nc
+            call pt_pos
+            scf
+            ret
+.no:        and a
+            ret
+; speed += HL, at most DE
+pt_acc:     ld a, [P_GSP]
+            add a, l
+            ld [P_GSP], a
+            ld a, [P_GSP + 1]
+            adc a, h
+            ld [P_GSP + 1], a
+pt_cap:     ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            call scmp
+            ret c
+            ld a, e
+            ld [P_GSP], a
+            ld a, d
+            ld [P_GSP + 1], a
+            ret
+; the move along the angle at the speed (X / Y speeds from the sine table, then added)
+pt_move:    ld a, [P_GSP]
+            ld [sn_f], a
+            ld a, [P_GSP + 1]
+            ld [sn_f + 1], a
+            ld a, [P_ANG]
+            call sine_lk
+            ld a, [sn_c]
+            ld [P_XSP], a
+            ld a, [sn_c + 1]
+            ld [P_XSP + 1], a
+            ld a, [sn_s]
+            ld [P_YSP], a
+            ld a, [sn_s + 1]
+            ld [P_YSP + 1], a
+            jp add_speed
+; A x E -> HL (unsigned)
+mul8:       ld hl, 0
+            ld d, 0
+            ld b, 8
+.m:         add hl, hl
+            rla
+            jr nc, .n
+            add hl, de
+.n:         dec b
+            jr nz, .m
+            ret
+; a spark at the player (type 3's)
+plr_spark:  ret
+
 ; ---- helpers
 ; carry if HL < DE (signed); A only
 scmp:       ld a, h
@@ -3018,6 +3508,10 @@ plr_end:
 
 section wram, $C450
 rd_o1:      ds 2
+pa_dir:     ds 1
+pa_d:       ds 1
+pa_p:       ds 3
+pa_run:     ds 1
 sp_dir:     ds 1
 sp_str:     ds 1
 jhold:      ds 1

@@ -1501,6 +1501,92 @@ div16:      xor a
             jr nz, .d
             ret
 
+; ---- Obj14-17: ramps / pipes (Obj14_Load): touched, the player follows the entry's path (+6, 3
+; bytes; +9: the direction to enter by); the structure's +10-12 ORed: +0D for the path (0: the
+; ramps, which need the player on the ground at speed 5 or more); then 60 steps off
+ngp_39FB34: call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $3E
+            call os8
+            ld a, [t_ent + 7]
+            ld e, a
+            ld a, $3F
+            call os8
+            ld a, [t_ent + 8]
+            ld e, a
+            ld a, $40
+            call os8
+            ld a, [t_ent + 9]
+            ld e, a
+            ld a, $45
+            call os8
+            call o_st
+            ld a, [t_st + 10]
+            ld b, a
+            ld a, [t_st + 11]
+            or b
+            ld b, a
+            ld a, [t_st + 12]
+            or b
+            ld e, a
+            ld a, $44
+            call os8
+            ld de, 0
+            ld a, $42
+            call os16
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call obj_offkill
+            ld a, $42
+            call og16
+            ld a, h
+            or l
+            jr z, .t
+            dec hl
+            ld d, h
+            ld e, l
+            ld a, $42
+            call os16
+            jr .draw
+.t:         ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .draw
+            call o_touch
+            jr nc, .draw
+            ld a, $45
+            call og8
+            ld [pa_dir], a
+            ld a, $44
+            call og8
+            ld [pa_d], a
+            and $7F
+            ld a, 1
+            jr z, .r
+            xor a
+.r:         ld [pa_run], a
+            ld a, $3E
+            call ozf
+            ld a, [hl+]
+            ld [pa_p], a
+            ld a, [hl+]
+            ld [pa_p + 1], a
+            ld a, [hl]
+            ld [pa_p + 2], a
+            ld hl, plr_path
+            ld a, 1
+            call far_call
+            jr nc, .draw
+            ld de, 60
+            ld a, $42
+            call os16
+.draw:      jp o_anim
+
 objs_end:
 
 section wram, $C300
