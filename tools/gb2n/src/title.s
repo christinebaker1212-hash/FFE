@@ -14,6 +14,33 @@ t_pg:       ds 2            ; the prologue's page
 section bank TITLE_BANK, $4000
 ; ==== from the boot
 t_boot:     call t_prologue
+            FAR UI_BANK, sus_check          ; a suspend point: continue from it?
+            jr nc, t_menu
+            FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 4
+            ld de, 20 * 256 + 14
+            FAR UI_BANK, win
+            ld hl, t_susq
+            ld bc, 16 * 256 + 7
+            ld a, S_WHITE
+            call t_tx
+            ld bc, 16 * 256 + 8
+            ld a, S_WHITE
+            call t_tx
+            xor a                           ; (Yes / No as the save menu's)
+            ld [sv_yes], a
+            FAR UI_BANK, sv_ynq
+            jr nc, t_menu
+            FAR UI_BANK, fade_out           ; (the gradient off, dark: as the menus leave)
+            FAR UI_BANK, sus_load           ; the game as it was
+            xor a
+            ld [f_ev], a
+            ld [f_p44], a
+            ld [f_btl], a
+            ld [f_spd], a
+            ld a, 1
+            ld [f_on], a
+            jp map_main
 t_menu:     FAR UI_BANK, sv_scan
             ld a, [sv_k]
             cp 5
@@ -287,7 +314,8 @@ t_new:      ld hl, save_page                ; (00/8AE0 -> $6000, 00/8AC0 -> $604
             jp far_copy
 
 ; a loaded file onto the world map where it was saved ($6010, $6011; vehicle $6018)
-t_world:    ld a, [save_page + $10]
+t_world:    FAR UI_BANK, fade_out           ; (the gradient off, dark: as the menus leave)
+            ld a, [save_page + $10]
             ld [f_x], a
             ld a, [save_page + $11]
             ld [f_y], a
@@ -601,6 +629,8 @@ t_ending:   ld sp, $E000
             call t_show
 .end:       call wait_frame
             jr .end
+t_susq:     db @"Continue from the", 0
+            db @"suspend point?", 0
 ; a full-screen window
 t_page:     FAR UI_BANK, scr_new
             ld bc, 0 * 256 + 0

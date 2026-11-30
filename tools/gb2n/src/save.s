@@ -28,8 +28,7 @@ section bank 1, $7D00
 save_run:   ld a, [world_map]
             and a
             jr nz, .ok
-            ld a, $40                       ; (FF2: only on the world map)
-            jp msg_wait
+            jp sus_run                      ; (FF2 saves only on the world map: elsewhere a
 .ok:        call sv_scan
 .dr:        call sv_draw
 .l:         call wait_frame
@@ -89,7 +88,7 @@ sv_ask:     xor a
             ld c, 8
             ld e, 10
             call msg_at
-            ld hl, sv_yn
+sv_ynq:     ld hl, sv_yn                    ; (Yes / No on row 16 of the screen drawn so far)
             ld b, 32
             ld c, 16
             ld a, S_WHITE
@@ -563,6 +562,108 @@ sv_draw:    call scr_new
             ld b, 2
             jp hand_at
 
+; ---- the suspend point (FF1's convenience): anywhere but the world map, the game as it is (the save
+; page, the native part, the field's state $DF00-$DF7F) in cartridge RAM $B000 (bank 0) with a mark
+; and a 16-bit sum; the title offers to continue from it
+SUS        = $B000
+SUS_FLD    = $B400
+SUS_MARK   = $B480          ; 'S' '2', then the sum of $B000-$B47F
+sus_run:    call scr_new
+            ld bc, 0 * 256 + 4
+            ld de, 20 * 256 + 14
+            call win
+            ld hl, sus_q
+            ld bc, 16 * 256 + 6
+            ld a, S_WHITE
+            call tx
+            ld bc, 16 * 256 + 8
+            ld a, S_DIM
+            call tx
+            ld bc, 16 * 256 + 9
+            ld a, S_DIM
+            call tx
+            xor a
+            ld [sv_yes], a
+            call sv_ynq
+            ret nc
+            call sus_write
+            call scr_new
+            ld bc, 0 * 256 + 6
+            ld de, 20 * 256 + 5
+            call win
+            ld hl, sus_done
+            ld bc, 16 * 256 + 8
+            ld a, S_WHITE
+            call tx
+            call scr_show
+            ld b, $FF
+            call hand_at
+.w:         call wait_frame
+            ld a, [pad_new]
+            and PAD_A | PAD_B
+            jr z, .w
+            ret
+; the game -> the suspend point
+sus_write:  call sram_on
+            ld hl, save_page
+            ld de, SUS
+            ld bc, $400
+            call memcpy
+            ld hl, f_map
+            ld de, SUS_FLD
+            ld bc, $80
+            call memcpy
+            ld a, $53
+            ld [SUS_MARK], a
+            ld a, $32
+            ld [SUS_MARK + 1], a
+            ld hl, SUS
+            ld bc, SUS_MARK - SUS
+            call sv_sum16
+            ld a, e
+            ld [SUS_MARK + 2], a
+            ld a, d
+            ld [SUS_MARK + 3], a
+            jp sram_off
+; carry: a whole suspend point is there
+sus_check:  call sram_on
+            ld a, [SUS_MARK]
+            cp $53
+            jr nz, .no
+            ld a, [SUS_MARK + 1]
+            cp $32
+            jr nz, .no
+            ld hl, SUS
+            ld bc, SUS_MARK - SUS
+            call sv_sum16
+            ld a, [SUS_MARK + 2]
+            cp e
+            jr nz, .no
+            ld a, [SUS_MARK + 3]
+            cp d
+            jr nz, .no
+            call sram_off
+            scf
+            ret
+.no:        call sram_off
+            and a
+            ret
+; the suspend point -> the game
+sus_load:   call sram_on
+            ld hl, SUS
+            ld de, save_page
+            ld bc, $400
+            call memcpy
+            ld hl, SUS_FLD
+            ld de, f_map
+            ld bc, $80
+            call memcpy
+            jp sram_off
+
+sus_q:      db @"Make a suspend point?", 0
+            db @"Continue from it on", 0
+            db @"the title screen.", 0
+sus_done:   db @"Suspend point made.", 0
 sv_yn:      db @"Yes", 0
             db @"No", 0
 sv_wds:     db @"Words", 0
