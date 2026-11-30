@@ -113,6 +113,27 @@ the owner's ROM byte for byte.
   sinking staircase blocks, vanishing platforms, circling platforms, shutters and doors, the bullet
   train, speed boosters, Spiny (both kinds). Test builds: `--loadall` loads objects already in view
   (the original never does), one-level builds keep the level's real number.
+### Work list (kept current)
+- Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
+  (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge
+  spring, 4B, 4D conveyor belt, 4E points, 68 moving spikes; Aquatic Relix 39 Grounder, 3A ChopChop,
+  3B Whisp, 3C bubbles, 3D/3E platforms (3D: Obj25's circle with chains), 3F pillar, 40 arrow
+  launcher, 41 Grounder wall, 42 platform (Obj27), 43 breakable pillar, 44 springboard, 49; Sky Chase
+  65 Nebula, 66 Balkiry, 67 rings, 68; Aerobase 69, 6C/6D (done), 71-79; Gigantic Angel 4F piston,
+  50 side spring, 51/52 crushers, 53 arrow, 54-57 platforms, 5A/5B switches, 5C, 5D, 60 lava, 61
+  corkscrew, 62 Shellcracker, 63 Slicer, 64 Asteron; all zones: 10 capsule, 11 special-stage ring,
+  12 bosses (BG composite, see above), 27 platform (NSI 2).
+- Per-level init routines (LevelTable's LvlInit_*): palette cycling (word_39E8CC lists: waterfalls,
+  lights) and their object updaters (loc_3D9F2F AR, loc_3E0BAE GA, loc_3E3F68 AB) - not yet.
+- Water (curWaterLevel: SP 2, AR 1-2): IsPosInWater is a stub (wtr_lvl = 0); the player's water
+  physics, drowning, the water surface.
+- Known: the HUD digits change colour for one frame when a badnik is destroyed (shared OBJ palette
+  slots); the Flicky picks FlickyPals / FlickySprs from the ROM.
+- Space: bank 0 ends near $39D6 (about 1.5 KB left); object bank 8 near $6618; banks 7 and 9-15 are
+  free for more object code (bank-8 helpers then need far calls or copies).
+- Tests: `--one --level N --loadall --pos X,Y` builds; scratch tools run.py / objdump.py / ents.py /
+  mapshot.py / drive2.py (bot) in the session scratchpad.
+
 - Next: capsule, the first boss, the act results screen and HUD; then zone by zone (gimmicks that
   gate progress first, then the badniks' behaviour); Sky Chase, Chaotic Space, title, menus,
   special stages, ending, sound.
