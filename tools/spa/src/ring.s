@@ -9,6 +9,7 @@ section bank 0, spr_end
 ; Bitmap: WRAM 5 / 6, bit (y / 16) * (width / 16) + x / 16.
 
 RSLOT      = $D800          ; (WRAM 3) per ring cell: its slot + 1 (2 bytes; 0: none)
+RFRM       = $DB00          ; (WRAM 3) per ring cell: the frame its slot has
 
 ring_init:  ld a, [lvl_bank]
             ldh [cur_rb], a
@@ -171,6 +172,11 @@ ring_slot:  ldh a, [t_rk]
             ld a, c
             ld [hl+], a
             ld [hl], b
+            ldh a, [t_rk]                   ; (its frame: the current one, queued by the caller)
+            ld l, a
+            ld h, high(RFRM)
+            ld a, [ring_fr]
+            ld [hl], a
             ld a, 1
             ldh [rSVBK], a
             pop bc
@@ -249,19 +255,62 @@ ring_anim:  ld hl, ring_t
             ld a, 1
             ldh [rSVBK], a
             ret
-.q:         push hl
-            push bc
-            dec hl
+.q:         push hl                         ; (only a slot the drawn map uses: the others
+            push bc                         ;   are brought up to date when they come back,
+            dec hl                          ;   line_put / ring_fresh)
             ld b, [hl]
             dec bc
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, SLOT_REF
+            add hl, bc
+            ld a, [hl]
+            and a
+            jr z, .skip
+            ldh a, [t_rk]                   ; (RFRM: the frame it has)
+            ld l, a
+            ld h, high(RFRM)
+            ld a, 3
+            ldh [rSVBK], a
+            ld a, [ring_fr]
+            ld [hl], a
             ldh a, [t_rk]
             call ring_src
             call tq_add                     ; (slot BC, bank A, address DE; leaves WRAM 1)
-            ld a, 3
+.skip:      ld a, 3
             ldh [rSVBK], a
             pop bc
             pop hl
             jr .nx
+; ring cell t_rk placed with the slot it has (BC: slot low, attribute): its tile brought up to date
+; when the animation went on without it (RFRM); BC, DE, HL kept
+ring_fresh: push bc
+            push de
+            push hl
+            ldh a, [t_rk]
+            ld l, a
+            ld h, high(RFRM)
+            ld a, 3
+            ldh [rSVBK], a
+            ld a, [ring_fr]
+            cp [hl]
+            jr z, .x
+            ld [hl], a
+            ld a, b                         ; (the slot: bit 3 of the attribute is its bit 8)
+            and 8
+            rrca
+            rrca
+            rrca
+            ld b, a
+            ldh a, [t_rk]
+            call ring_src
+            call tq_add
+.x:         ld a, 1
+            ldh [rSVBK], a
+            pop hl
+            pop de
+            pop bc
+            ret
 
 ; ---- collecting: the four points (SomePlrCollChk)
 ring_coll:  ld a, [death]

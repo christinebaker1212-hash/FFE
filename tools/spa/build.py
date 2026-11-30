@@ -262,8 +262,9 @@ def _level_banks(rom, index, bank0):
         for k, c in enumerate(pal):
             v = rgb555(c)
             hdr[0x10 + 8 * p + 2 * k:0x12 + 8 * p + 2 * k] = bytes([v & 255, v >> 8])
+    rw = set(L.rings) | set(L.walls)                 # (bit 4: a ring's or a wall's cell, view.s line_put)
     for i, k in enumerate(cell_keys):
-        hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0)
+        hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0) | (0x10 if k in rw else 0)
     b = bank0 + 1                                    # grid banks
     data, off = bytearray(), 0
     gbanks = {}
