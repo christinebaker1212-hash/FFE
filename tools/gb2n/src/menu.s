@@ -109,10 +109,14 @@ order_field: call ui_restore
             call order_run
             jp fade_out
 ui_restore: ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (the field's party
-            ld hl, UG_HAND                  ;   graphics were there)
-            ld de, $8000
+            ld hl, UG_HAND                  ;   graphics were there; LCD on: through WRAM)
+            ld de, f_strip
             ld bc, 64
             call far_copy
+            ld hl, f_strip
+            ld de, $8000
+            ld bc, 64
+            call vram_copy
             ld a, UIGFX_BANK
             ld hl, UG_PALS
             ld de, pal_buf

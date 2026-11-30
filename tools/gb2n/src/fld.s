@@ -67,6 +67,7 @@ f_tb:       ds 1
 f_half:     ds 1
 f_oam:      ds 1            ; the next OAM entry (low byte)
 f_tpr:      ds 1            ; npc_free: the destination's tile properties
+f_btn:      ds 1            ; A / B / Select / Start pressed since last looked at (FF2's $22-$25)
 
 section bank 0, $2000
 ; ---- the field from a map and position (a new game, a test build): A = map, B = x, C = y (the
@@ -171,6 +172,11 @@ map_main:   call map_load
 
 ; ---- one frame: wait, then the step under way (0F/CDD0, 0F/CE6F)
 fld_frame:  call wait_frame
+            ld a, [pad_new]                 ; (presses kept until the party is still)
+            and $0F
+            ld hl, f_btn
+            or [hl]
+            ld [hl], a
             ld a, [f_spd]
             and a
             ret z
@@ -268,7 +274,11 @@ fld_cam:    ld a, [f_x]
 
 ; ---- input with the party still (0F/CB20): A talk / look, Start the menu, Select Order, a direction
 ; a step. Carry: a menu was open (the map is loaded again).
-fld_input:  ld a, [pad_new]
+fld_input:  ld a, [f_btn]
+            ld b, a
+            xor a
+            ld [f_btn], a
+            ld a, b
             bit 3, a
             jr nz, .menu
             bit 2, a
@@ -811,6 +821,8 @@ map_load:   ld a, FD_BANK
             ld [f_rate], a
             call fld_drawall
             call fld_cam
+            xor a
+            ld [f_btn], a
             ld a, [f_props + 15]            ; the map's song (0F/D0C1)
             or $40
             ld [MZ + $E0], a

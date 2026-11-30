@@ -153,3 +153,23 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   Fixed: on the main menu the HP / MP figures ended in the left window's frame column, which
   replaced the frame there (the border looked cut off); the renderer now never draws over a frame
   cell on any screen.
+- 2026-11-30: **field started** (`src/fld.s`, bank 0, the data bank 8 mapped; `fdata.py` at build time):
+  - Maps: FF2's raw 32 x 32 metatile maps (149 distinct) with FF2's trigger numbering done at load as
+    00/9D52 does (opened chests from the save's treasure switches become $7F).
+  - Tile sets: the maps grouped by tileset, fill tile and BG palettes (108 sets); each set lists the
+    (NES tile, palette) pairs its metatiles use (at most 111, one GB tile each). The Color keeps FF2's
+    colours (palette in the attribute); the plain Game Boy re-codes each tile at load to four shades
+    by the brightness of its palette's colours (shade maps worked out at build time).
+  - The camera: the party at (72, 64); 12 x 11 metatiles kept drawn in the 16 x 16-metatile BG map; a
+    step draws the incoming column / row first (STAT mode 0 / 1 writes, off screen).
+  - Walking with FF2's passability (0F/CBFC: tile properties, doors, people in the way), sprite
+    priority from the cell (forests), the party's frames (0F/E32F), FF2's camera arithmetic.
+  - People (03/B26F): FF2's multi / single people sets, shown by event switch, graphics slots by
+    graphics id, FF2's random movement and animation (03/AF4A, 03/B10D) and its pass rules.
+  - Entrances ($80, into the map at 00/B000 / B100) and returns ($40) with FF2's map stack; Start opens
+    the main menu, Select Order (menus come back to the map: FF2 loads it again, so the map lives in
+    the menus' RAM, `rammap.py` marks it shared).
+  - Checked in SameBoy on Color and plain Game Boy (Altair: walking, people, menus), strict checker 0.
+  - Next: talking (FF2's people scripts, the dialogue window in the mock-up design, Ask / Learn /
+    items with the keyword memory), treasure and doors, the world map, events, shops, inns, battle.
+

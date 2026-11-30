@@ -1511,7 +1511,8 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
   translated build and its log: `docs/ff2-gb-status.md` (`tools/gb2/`). Native menus done on a test
   save in the approved mock-up design (main menu, Status, Magic, Items, Equip, Order, Words, Config,
   Save, Extras / Sound Test; Color gradient; FF2's sound driver native, exact for all 31 songs;
-  strict SameBoy checker 0); next the field. FF3 (GBC only): separate
+  strict SameBoy checker 0). Field started (`src/fld.s`, `fdata.py`): maps, tile sets with plain
+  Game Boy shading, walking, people, entrances, menus from the map; next talking / dialogue. FF3 (GBC only): separate
   session (`docs/ff3-gb-brief.md`).
 - The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
   world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter
