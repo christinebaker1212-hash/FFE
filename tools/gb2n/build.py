@@ -213,7 +213,7 @@ def main():
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
-    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s'])
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     r = asm(literals(conditional(src, flags), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}

@@ -44,6 +44,7 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             ld de, pal_buf
             ld bc, 128
             call far_copy
+            call cf_apply                   ; (the window colour from Config)
             call pal_send
             ld a, TESTSAVE_BANK             ; (test builds: the save page to start with)
             ld hl, $4000

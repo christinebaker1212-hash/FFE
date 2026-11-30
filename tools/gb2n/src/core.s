@@ -33,8 +33,11 @@ pad_new:    ds 1            ;   newly pressed this frame
 pool_n:     ds 1            ; pool tiles used by the screen being built
 scr_page:   ds 1            ; 0: map $9800 + tiles $8000 shown; 1: $9C00 + $9000
 pal_buf:    ds 128          ; Color palettes: BG 0-7, OBJ 0-7 (sent when pal_pend)
+pad_rep:    ds 1            ; frames a direction has been held
 section wram, $D000
 save_page:  ds $300         ; FF2's save page (the NES's $6000-$62FF)
+section wram, $D300
+ext_page:   ds $100         ; the native game's own part of a save (Config, keyword memory, Bestiary, ...)
 
 section hram, $FF80
 hram_dma:   ds 10
@@ -209,7 +212,13 @@ wait_frame: di
             ld [vbl_done], a
             ei
             ; fall through
-read_pad:   ld a, $20                       ; direction keys (low nibble: R L U D, active low)
+read_pad:   push bc
+            push de
+            call .rd
+            pop de
+            pop bc
+            ret
+.rd:        ld a, $20                       ; direction keys (low nibble: R L U D, active low)
             ldh [rP1], a
             ldh a, [rP1]
             ldh a, [rP1]
@@ -230,11 +239,32 @@ read_pad:   ld a, $20                       ; direction keys (low nibble: R L U 
             ld a, $30
             ldh [rP1], a
             ld a, [pad]
+            ld c, a
             cpl
             and b
             ld [pad_new], a
             ld a, b
             ld [pad], a
+            and $F0                         ; a direction held: repeats after 18 frames,
+            jr z, .r0                       ;   every 4th frame (lists, values)
+            ld d, a
+            ld a, c
+            and $F0
+            cp d
+            jr z, .h
+.r0:        xor a
+            ld [pad_rep], a
+            ret
+.h:         ld a, [pad_rep]
+            inc a
+            ld [pad_rep], a
+            cp 18
+            ret c
+            sub 4
+            ld [pad_rep], a
+            ld a, [pad_new]
+            or d
+            ld [pad_new], a
             ret
 
 ; ---- copies
