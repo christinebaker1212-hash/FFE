@@ -142,11 +142,20 @@ the owner's ROM byte for byte.
   - the player's push-box checks lost their loop count to the position compare: below Y 256 they
     walked 255 records of memory (multi-frame freezes near levels' bottoms, and phantom pushes).
   Speed: drawn region 27 x 25 (3-cell margin) and a long step may leave up to two lines for the next
-  (bursts like loops), objects' lists read every second step and at most two loaded a step, sprite
+  (bursts like loops), sprite
   frames found by a build-time table (no binary search / cache scan), frame cache round robin, ring
   animation spread over the 4 steps of a frame, line writer / line release tightened.
   Result (bot play, a minute a level, SameBoy): 0 wrong background cells on levels 0-7 and 9-11; lag
   frames 0 on every level but Neo South Island 2 (1 a minute, rolling through the loop at top speed).
+- Movement checked against the original (2026-11-30, owner: "runs so slow compared to NGPC"): the
+  original in an NGPC emulator (beetle-ngp libretro core, built in the scratchpad; NGP RAM $4000-$7FFF
+  read through sbsh3 with SBSH_CORE; NGP "A" is libretro B) and ours driven with the same input,
+  Sonic's X / Y / sub-pixels and the camera compared every frame. Found and fixed: the 8.8 adds lost
+  the fraction's carry (rla after the add; player X / Y and every object's add_83): Sonic ran ~4.5%
+  slow and accelerated late; the start state (the original stands, loc_3997A3 -> Plr_Stop); only
+  sub_39B508's walls clear the X fraction; the object lists every step with no cap (badnik phases).
+  Now identical frame for frame over 3,100 frames (run, jump, walls, spindash) in NSI 1. Both run
+  the game at 30 steps a second (WaitSomeFrames, FrameWaitCnt 2).
 ### Work list (kept current)
 - Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
   (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge

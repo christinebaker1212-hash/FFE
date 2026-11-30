@@ -172,6 +172,9 @@ work remaining, scope and plan. Commit and push it with the work.
   all fixed; then 8-bit slot counts wrapping (sky cells reused while on screen) and the push-box loop
   count lost (freezes near level bottoms) fixed; lag frames now 0 a minute on every level checked but
   NSI 2 (1, at top speed through the loop); 0 wrong background cells.
+  Owner ("runs so slow compared to NGPC"): compared with the original in an NGPC emulator, same input,
+  frame by frame: lost sub-pixel carries (Sonic ~4.5% slow), the start state, wall fractions and late
+  object loads fixed; now identical to the original's positions, sub-pixels and camera.
   Next: Cosmic Casino onward, bosses, capsule, results, sound. Details: `docs/spa-plan.md` "Status".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
