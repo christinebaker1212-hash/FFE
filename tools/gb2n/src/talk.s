@@ -351,6 +351,7 @@ tk_ifnpc:   ld a, [hl+]
             jp z, tk_goto
             jp tk_skip2
 
+guest_ld2:  ld a, [ev_par]                  ; (from the events: the guest in ev_par)
 ; A = guest (4-9): their records from 00/9100 + $80 (A - 4) -> slot 3 ($61C0: 64 bytes, $62C0:
 ; template bytes $40-$75); Leon (9) takes the name kept at $6276
 guest_load: push af

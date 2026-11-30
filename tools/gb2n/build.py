@@ -257,6 +257,10 @@ def main():
     fbanks[wbank] = wimg
     fnext = wbank + 1
     consts.update(WROW_BANK=wrow, W_BANK=wbank, W_CGB=0x40, W_DMG=0x54, W_PROPS=0x6800)
+    evbank = fnext                                             # FF2's event scripts (bank 13 as it is)
+    fbanks[evbank] = bytearray(rom.bank(13))
+    fnext = evbank + 1
+    consts.update(EV_BANK=evbank)
     assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
     TK_DATA, TK_TAB, TK_TIDX, TK_SCR = 0x4000, 0x5800, 0x5A00, 0x6600
     tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)
@@ -266,7 +270,8 @@ def main():
     ftest = [0, 0, 0]
     if '--field' in a:                                         # (test builds: the field on map M at X, Y)
         ftest = [int(v, 0) for v in a[a.index('--field') + 1].split(',')]
-    consts.update(F_MAP=ftest[0], F_X=ftest[1], F_Y=ftest[2])
+    consts.update(F_MAP=ftest[0], F_X=ftest[1], F_Y=ftest[2],
+                  F_EV=int(a[a.index('--event') + 1], 0) if '--event' in a else 0)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
@@ -277,6 +282,7 @@ def main():
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
+    if '--event' in a: flags.add('EVTEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
         k = a.index('--sndtest')
         flags.add('SNDTEST')

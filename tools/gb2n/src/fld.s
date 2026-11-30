@@ -71,10 +71,19 @@ f_wld:      ds 1            ; 1: the world map (FF2's $2D bit 0 clear)
 f_veh:      ds 1            ; $42 vehicle (1 on foot, 2 canoe, 4 ship, 8 airship)
 f_wx:       ds 1            ; the world map's view (FF2's $27, $28) while on a map
 f_wy:       ds 1
+ev_ptr:     ds 2            ; $72 the event script's next command
+ev_rep:     ds 1            ; $17 repeat counter
+ev_cmd:     ds 1            ; $70, $71 the command and its parameter
+ev_par:     ds 1
+ev_wait:    ds 1            ; $74, $75 the wait command's counter and flag
+ev_wfl:     ds 1
+ev_dlg:     ds 1            ; $76 event dialogue to show
+ev_dir:     ds 1            ; the direction the script presses this frame (FF2's $20)
 f_btn:      ds 1            ; A / B / Select / Start pressed since last looked at (FF2's $22-$25)
 f_wtop:     ds 1            ; sprites from this NES y down hidden (the dialogue window; $FF none)
 f_ntile:    ds 1            ; the tile set's tiles (ids above are free: windows over the map)
 f_vmt:      ds 1            ; strip_cell: a given metatile instead of the map's (0: the map's)
+f_btl:      ds 1            ; $6A the battle asked for
 f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them without moving)
 
 section hram, $FF90
@@ -102,8 +111,13 @@ field_start: ld [f_map], a
             ld [f_y], a
             xor a
             ld [f_dep], a
+            ld [f_ev], a
             ld a, 1
             ld [f_on], a
+            if EVTEST                       ; (test builds: an event at once)
+            ld a, F_EV
+            call ev_init
+            endif
             ; fall through
 ; ---- map main (0F/CA41): load the map, then the frame loop
 map_main:   call map_load
@@ -364,9 +378,19 @@ fld_input:  ld a, [f_btn]
             jr nz, .order
             bit 0, a
             jr nz, .look
-            ld a, [pad]                     ; a direction held: face it, step if the way is free
+            ld a, [f_ev]                    ; an event: its commands press the buttons (0F/DB5C)
+            and a
+            jr z, .pad
+            call ev_step
+            call ev_say
+            ld a, [ev_dir]
+            and a
+            ret z
+            jr .dir
+.pad:       ld a, [pad]                     ; a direction held: face it, step if the way is free
             and $F0
             ret z
+.dir:
             ld b, 1                         ; (pad bits 7-4 D U L R -> FF2's 8 up, 4 down, 2 left,
             bit 4, a                        ;   1 right)
             jr nz, .f
@@ -517,7 +541,14 @@ fld_pass:   call fld_ahead
             jr z, .trig
             and a                           ; passable (a random battle check comes with battles)
             ret
-.trig:      and a                           ; a trigger tile (FF2's events come with the event engine)
+.trig:      ld a, [f_ev]                    ; a trigger tile (0F/CC30): types 0-2 nothing, 3-6 by
+            and a                           ;   switches, 7 on an event ($45)
+            ret nz
+            ld a, [f_p45]
+            cp 7
+            ret c
+            call ev_init
+            and a
             ret
 .world:     call fld_props                  ; the world map (0F/C4B4): impassable for the vehicle
             ld a, [f_veh]                   ;   when its bit is set; $80 an entrance (after the
@@ -855,7 +886,8 @@ map_load:   ld a, FD_BANK
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
-            ld [f_ev], a
+            dec a
+            ld [f_wtop], a
             ld hl, FD_TPROP                 ; tile properties
             ld de, tprop
             ld bc, 256
@@ -2378,7 +2410,16 @@ fld_talk:   call fld_ahead
             ld a, UI_BANK
             ld hl, talk_ui
             call bank_call
-.nk:
+.nk:        ld a, [t_ev]                    ; an event (0F/C6F4), a battle (0E/98E1)
+            and a
+            call nz, ev_init
+            ld a, [t_btl]
+            and a
+            jr z, .nb
+            ld [f_btl], a
+            ld a, $20
+            ld [f_p44], a
+.nb:
             ld a, UI_BANK
             ld hl, dlg_close
             call bank_call
@@ -2684,7 +2725,6 @@ wld_load:   xor a
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
-            ld [f_ev], a
             ld [f_vs], a
             dec a
             ld [f_wtop], a
@@ -2785,3 +2825,453 @@ wld_load:   xor a
             ld [MZ + $E0], a
             call fld_sprites
             jp fld_fadein
+
+; ==== FF2's event scripts (0F/C6F4, 0F/DB5C, 03/A06C, 03/AD48, 03/B4F7): one command a frame while
+; the party stands still; the scripts are FF2's bank 13 as it is (EV_BANK)
+; A = event: its script (0D/BFC0 + 2 A)
+ev_init:    add a, a
+            ld l, a
+            ld h, high($BFC0 - $4000)
+            ld a, l
+            add a, low($BFC0 - $4000)
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         ld a, EV_BANK
+            call far_byte
+            ld c, a
+            inc hl
+            ld a, EV_BANK
+            call far_byte
+            sub $40                         ; ($8000 -> $4000)
+            ld [ev_ptr + 1], a
+            ld a, c
+            ld [ev_ptr], a
+            ld a, 1
+            ld [f_ev], a
+            xor a
+            ld [ev_rep], a
+            ld [ev_wfl], a
+            ld [ev_dir], a
+            ret
+
+; the script's byte at ev_ptr + C -> A
+ev_byte:    ld a, [ev_ptr]
+            add a, c
+            ld l, a
+            ld a, [ev_ptr + 1]
+            adc a, 0
+            ld h, a
+            ld a, EV_BANK
+            jp far_byte
+; ev_ptr += A (signed)
+ev_adv:     ld c, a
+            ld b, 0
+            bit 7, a
+            jr z, .p
+            dec b
+.p:         ld a, [ev_ptr]
+            ld l, a
+            ld a, [ev_ptr + 1]
+            ld h, a
+            add hl, bc
+            ld a, l
+            ld [ev_ptr], a
+            ld a, h
+            ld [ev_ptr + 1], a
+            ret
+; the repeat counter: counted down, or the pointer moved past a 1-byte command
+ev_next1:   ld a, [ev_rep]
+            and a
+            jr z, .a
+            dec a
+            ld [ev_rep], a
+            ret
+.a:         ld a, 1
+            jr ev_adv
+
+ev_step:    xor a
+            ld [ev_dir], a
+            ld a, [f_ev]
+            cp 1
+            ret nz                          ; (the other event types: with their animations)
+            ld a, [ev_rep]
+            and a
+            jr nz, .run
+            ld c, 0
+            call ev_byte
+            cp $F9
+            jr nz, .cmd
+            ld c, 1                         ; $F9: repeat the next command (count - 1 more times)
+            call ev_byte
+            dec a
+            ld [ev_rep], a
+            ld a, 2
+            jp ev_adv
+.cmd:       ld [ev_cmd], a
+            ld c, 1
+            call ev_byte
+            ld [ev_par], a
+.run:       ld a, [ev_cmd]
+            cp $C0
+            jp c, ev_npc
+            cp $D0
+            jr c, ev_player
+            cp $E0
+            jr c, ev_bit
+            cp $F0
+            jp c, ev_eX
+            jp ev_fX
+
+; $C0-$CF: the party (03/A07F): press a direction, face, A / B / Start / Select, stop
+ev_player:  call ev_next1
+            ld a, [ev_cmd]
+            and $0F
+            cp 4
+            jr nc, .f
+            call ev_dirs
+            ld [ev_dir], a
+            ret
+.f:         cp 8
+            jr nc, .b
+            and 3
+            call ev_dirs
+            ld [f_face], a
+            ret
+.b:         ld b, $01
+            cp 8
+            jr z, .p
+            ld b, $02
+            cp 9
+            jr z, .p
+            ld b, $08
+            cp $0A
+            jr z, .p
+            ld b, $04
+            cp $0B
+            jr z, .p
+            cp $0F
+            ret nz
+            xor a
+            ld [ev_dir], a
+            ret
+.p:         ld a, [f_btn]
+            or b
+            ld [f_btn], a
+            ret
+ev_dirs:    ld e, a                         ; 0-3 -> 1 right, 2 left, 4 down, 8 up
+            ld a, 1
+            inc e
+.s:         dec e
+            ret z
+            add a, a
+            jr .s
+
+; $D0-$DF: a bit of $6012-$6013 toggled (03/B4F7)
+ev_bit:     ld a, 1
+            call ev_adv
+            ld a, [ev_cmd]
+            and $0F
+            ld b, a
+            and 7
+            ld c, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            and 1
+            add a, $12
+            ld l, a
+            ld h, high(save_page)
+            ld a, 1
+            inc c
+.s:         dec c
+            jr z, .t
+            add a, a
+            jr .s
+.t:         xor [hl]
+            ld [hl], a
+            ret
+
+; $00-$BF: person cmd >> 4 (03/AD48): move, face, show, start / stop animating, hide; waits while
+; they move
+ev_npc:     ld a, [ev_cmd]
+            and $F0
+            ld l, a
+            ld h, high(npc)
+            ld a, l
+            or $0C
+            ld l, a
+            ld a, [hl]
+            and a
+            ret nz                          ; (still moving)
+            ld a, l
+            and $F0
+            ld l, a
+            push hl
+            call ev_next1
+            pop hl
+            ld a, [ev_cmd]
+            and $0F
+            cp 4
+            jr nc, .f
+            push af                         ; move (03/AFD2) from their destination cell
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld [f_tx], a
+            ld a, [hl-]
+            ld [f_ty], a
+            dec hl
+            dec hl
+            pop af
+            jp npc_move
+.f:         cp 8
+            jr nc, .s
+.face:      and 3                           ; face: their frames (03/ADC2)
+            swap a
+            ld b, a
+            ld a, l
+            or $0E
+            ld l, a
+            ld [hl], b
+            ret
+.s:         cp $0C
+            jr nc, .an
+            push af                         ; show and face
+            ld a, l
+            or $0A
+            ld l, a
+            ld a, [hl]
+            ld b, a
+            ld a, l
+            and $F0
+            ld l, a
+            ld [hl], b
+            pop af
+            jr .face
+.an:        jr nz, .st
+            inc hl                          ; $C: start animating (flags | $40)
+            set 6, [hl]
+            ret
+.st:        cp $0D
+            jr nz, .hide
+            inc hl                          ; $D: stop (flags & $A0)
+            ld a, [hl]
+            and $A0
+            ld [hl], a
+            ret
+.hide:      ld [hl], 0                      ; $E, $F: hide
+            ret
+
+; $E0-$EF (03/B545): shake, animations, flash, credits, palette filters, guests
+ev_eX:      ld a, 1
+            call ev_adv
+            ld a, [ev_cmd]
+            and $0F
+            jr z, ev_shake
+            cp 6
+            jr z, ev_flash
+            cp $0A
+            jr c, .n
+            cp $0D
+            jr nc, .g
+            ld a, TALK_BANK                 ; $EA-$EC: the kept guest back (the swap)
+            ld hl, guest_swap
+            jp bank_call
+.g:         jr nz, .leon
+            ld a, TALK_BANK                 ; $ED: Leila joins (the guest kept first)
+            ld hl, guest_save
+            call bank_call
+            ld a, 7
+            jr .load
+.leon:      cp $0E
+            jr nz, .rm
+            ld a, 9                         ; $EE: Leon joins
+.load:      ld [ev_par], a
+            ld a, TALK_BANK
+            ld hl, guest_ld2
+            jp bank_call
+.rm:        cp $0F
+            ret nz
+            ld a, $80                       ; $EF: the guest leaves; rows checked (0F/F2C8)
+            ld [save_page + $2F5], a
+            jp rows_fix
+.n:         ret                             ; (the other animations: with their scenes)
+ev_shake:   ld b, 17                        ; (0F/B691: the view jerks 2 pixels, noise)
+.l:         ld a, b
+            and 2
+            ld c, a
+            ld a, [scx_v]
+            push af
+            xor c
+            ld [scx_v], a
+            push bc
+            call wait_vbl
+            ld l, $0C
+            ld a, $08
+            di
+            call aw
+            ld l, $0E
+            ld a, $0E
+            call aw
+            ld l, $0F
+            xor a
+            call aw
+            ei
+            pop bc
+            pop af
+            ld [scx_v], a
+            dec b
+            jr nz, .l
+            ret
+ev_flash:   ld b, 17                        ; (03/B669: greyscale every other two frames: the
+.l:         push bc                         ;   palettes at their brightest on the Game Boy)
+            ld a, b
+            and 2
+            ld a, 0
+            jr z, .s
+            ld a, 1
+.s:         ld [fade_lv], a
+            call pal_upd
+            call wait_vbl
+            pop bc
+            dec b
+            jr nz, .l
+            xor a
+            ld [fade_lv], a
+            jp pal_upd
+
+; $F0-$FF (03/B51A)
+ev_fX:      ld a, [ev_cmd]
+            cp $FD
+            ld a, 2
+            jr c, .a
+            dec a
+.a:         call ev_adv
+            ld a, [ev_cmd]
+            and $0F
+            jr nz, .n0
+            ld a, [ev_par]                  ; $F0: event dialogue
+            ld [ev_dlg], a
+            ret
+.n0:        cp 1
+            jr nz, .n1
+            ld b, $C0                       ; $F1: out to the world map
+            jr .trig
+.n1:        cp 2
+            jr z, .ent
+            cp 4
+            jr nz, .n4
+.ent:       ld b, $80                       ; $F2, $F4: an entrance
+.trig:      ld a, [ev_par]
+            ld [f_p45], a
+            ld a, b
+            ld [f_p44], a
+            ret
+.n4:        cp 3
+            jr nz, .n3
+            ld a, [ev_par]                  ; $F3: a battle
+            ld [f_btl], a
+            ld a, $20
+            ld [f_p44], a
+            ret
+.n3:        cp 5
+            jr nz, .n5
+            ld a, [ev_par]                  ; $F5: a song
+            ld [MZ + $E0], a
+            ret
+.n5:        cp 6
+            jr nz, .n6
+            ld a, [ev_par]                  ; $F6: a switch set
+            jp ev_set
+.n6:        cp 7
+            jr nz, .n7
+            ld a, [ev_par]                  ; $F7: a switch cleared
+            jp ev_clr
+.n7:        cp 8
+            jr nz, .n8
+            ld a, [ev_wfl]                  ; $F8: wait (the command again until counted out)
+            and a
+            jr nz, .w
+            ld a, $80
+            ld [ev_wfl], a
+            ld a, [ev_par]
+            ld [ev_wait], a
+.w:         ld a, [ev_wait]
+            sub 1
+            ld [ev_wait], a
+            jr nc, .back
+            xor a
+            ld [ev_wfl], a
+            ret
+.back:      ld a, -2
+            jp ev_adv
+.n8:        cp $0D
+            jr nz, .nd
+            ld a, $40                       ; $FD: back to the map before
+            ld [f_p44], a
+            ret
+.nd:        cp $0E
+            jr nz, .ne
+            ld a, -1                        ; $FE: this command forever
+            jp ev_adv
+.ne:        cp $0F
+            ret nz
+            xor a                           ; $FF: the end
+            ld [f_ev], a
+            ret
+
+; event dialogue (0F/E8AA): its text (table 3), the window closed after
+ev_say:     ld a, [ev_dlg]
+            and a
+            ret z
+            ld [t_res], a
+            xor a
+            ld [ev_dlg], a
+            ld a, 3
+            ld [t_tab], a
+            ld a, 1
+            ld [f_frz], a
+            ld a, UI_BANK
+            ld hl, dlg_req
+            call bank_call
+            ld a, UI_BANK
+            ld hl, dlg_close
+            call bank_call
+            xor a
+            ld [f_frz], a
+            ret
+
+; 0F/F2C8: someone in the front row (the guest counts unless leaving), else the first fit member
+; goes there
+rows_fix:   ld a, [save_page + $2F5]
+            bit 7, a
+            jr z, .g
+            xor a
+.g:         ld hl, save_page + $2B5
+            or [hl]
+            ld hl, save_page + $275
+            or [hl]
+            ld hl, save_page + $235
+            or [hl]
+            rrca
+            ret c
+            ld hl, save_page + $101
+            ld de, save_page + $235
+            ld b, 3
+.l:         ld a, [hl]
+            and $C0
+            jr z, .set
+            ld a, l
+            add a, $40
+            ld l, a
+            ld a, e
+            add a, $40
+            ld e, a
+            dec b
+            jr nz, .l
+            ld de, save_page + $2F5
+.set:       ld a, 1
+            ld [de], a
+            ret
