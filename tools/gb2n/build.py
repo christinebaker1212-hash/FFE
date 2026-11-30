@@ -178,7 +178,7 @@ def main():
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
-    for f in ('core.s', 'ui.s', 'menu.s'):
+    for f in ('core.s', 'ui.s', 'menu.s', 'status.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += strings_source()
     r = asm(literals(src, encoder()))

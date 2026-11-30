@@ -15,6 +15,7 @@ section wram, $D580
 mm_cur:     ds 1            ; the command under the hand (kept: cursor memory)
 mm_k:       ds 1            ; member being drawn
 mm_row:     ds 1            ; its first row
+mm_mem:     ds 1            ; the member under the hand (kept)
 
 section bank 1, $5000
 menu_main:  call mm_draw
@@ -36,7 +37,60 @@ menu_main:  call mm_draw
             xor a
 .nd:        ld [mm_cur], a
             call mm_hand
+            ld a, [pad_new]
+            bit 0, a                        ; A: the command
+            jr z, .loop
+            ld a, [mm_cur]
+            cp 3                            ; Status
+            jr nz, .loop
+            call pick_member
+            cp $FF
+            jr z, .back
+            call status_run
+            call mm_draw
             jr .loop
+.back:      call mm_hand
+            jr .loop
+
+; the hand on the party (main menu shown): up / down, A -> A = member, B -> $FF (cursor memory)
+pick_member: ld a, [mm_mem]
+            call mem_here
+            jr z, .ok
+            ld a, [mm_mem]
+            call next_member
+            ld [mm_mem], a
+.ok:        call .hand
+.l:         call wait_frame
+            ld a, [pad_new]
+            ld b, a
+            bit 1, b
+            jr nz, .b
+            bit 0, b
+            jr nz, .a
+            ld a, [mm_mem]
+            bit 7, b
+            jr z, .nd
+            call next_member
+.nd:        bit 6, b
+            jr z, .nu
+            call prev_member
+.nu:        ld [mm_mem], a
+            call .hand
+            jr .l
+.a:         ld a, [mm_mem]
+            ret
+.b:         ld a, $FF
+            ret
+.hand:      ld a, [mm_mem]                  ; beside the name: x 24, y 8 + 32 k - 3
+            add a, a
+            add a, a
+            add a, a
+            add a, a
+            add a, a
+            add a, 5
+            ld c, a
+            ld b, 24
+            jp hand_at
 
 ; A = status byte ($6101) -> D = FF2's word for its first ailment (dead $FD, stone $FC, toad $FB,
 ; forgot $FA, curse $F9, venom $F8, blind $F7); Z when none
