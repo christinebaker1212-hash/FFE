@@ -10,6 +10,7 @@ section bank 0, spr_end
 
 RSLOT      = $D800          ; (WRAM 3) per ring cell: its slot + 1 (2 bytes; 0: none)
 RFRM       = $DB00          ; (WRAM 3) per ring cell: the frame its slot has
+RPEND      = $DA00          ; (WRAM 3) ring cells to show the next frame (ring_anim)
 
 ring_init:  ld a, [lvl_bank]
             ldh [cur_rb], a
@@ -32,6 +33,7 @@ ring_init:  ld a, [lvl_bank]
             ld [rings + 1], a
             ld [ring_fr], a
             ld [ring_t], a
+            ld [rp_n], a
             ld a, 5
 .b:         ldh [rSVBK], a
             push af
@@ -224,64 +226,103 @@ ring_evict: call ring_k
             ret
 
 ; every 4 game steps the next frame: every ring cell with a slot gets it (through the tile queue)
-ring_anim:  ld hl, ring_t
-            inc [hl]
-            ld a, [hl]
+ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring cells looked at:
+            inc [hl]                        ;   those with a slot the drawn map uses go on the
+            ld a, [hl]                      ;   list; every 4th step the next frame for the list)
             and 3
-            ret nz
-            ld a, [ring_fr]
-            inc a
-            and 3
-            ld [ring_fr], a
+            ld [ra_q], a
             ld a, [lv_nring]                ; (the level's ring cells only)
             and a
             ret z
-            ld b, a
+            ld [ra_n], a
             ld a, 3
             ldh [rSVBK], a
-            ld hl, RSLOT
-            xor a
+            ld a, [ra_q]
             ldh [t_rk], a
-.k:         ld a, [hl+]                     ; (a slot: its frame queued)
-            ld c, a
+.s:         ldh a, [t_rk]                   ; cells q, q + 4, ...
+            ld hl, ra_n
+            cp [hl]
+            jr nc, .sd
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, RSLOT
+            add hl, de
             ld a, [hl+]
+            ld c, a
+            ld a, [hl]
+            ld b, a
             or c
-            jr nz, .q
-.nx:        ldh a, [t_rk]
-            inc a
-            ldh [t_rk], a
-            dec b
-            jr nz, .k
-            ld a, 1
-            ldh [rSVBK], a
-            ret
-.q:         push hl                         ; (only a slot the drawn map uses: the others
-            push bc                         ;   are brought up to date when they come back,
-            dec hl                          ;   line_put / ring_fresh)
-            ld b, [hl]
+            jr z, .sn
             dec bc
-            ld a, 2
-            ldh [rSVBK], a
+            ld a, 2                         ; (only a slot the drawn map uses: the others are
+            ldh [rSVBK], a                  ;   brought up to date when they come back, ring_fresh)
             ld hl, SLOT_REF
             add hl, bc
-            ld a, [hl]
+            ld e, [hl]
+            ld a, 3
+            ldh [rSVBK], a
+            ld a, e
             and a
-            jr z, .skip
+            jr z, .sn
+            ld a, [rp_n]
+            ld l, a
+            ld h, high(RPEND)
+            inc a
+            ld [rp_n], a
+            ldh a, [t_rk]
+            ld [hl], a
+.sn:        ldh a, [t_rk]
+            add a, 4
+            ldh [t_rk], a
+            jr .s
+.sd:        ld a, [ra_q]
+            and a
+            jr nz, .x
+            ld a, [ring_fr]                 ; the 4th step: the next frame, the list's tiles
+            inc a
+            and 3
+            ld [ring_fr], a
+            ld a, [rp_n]
+            and a
+            jr z, .x
+            ld b, a
+            ld hl, RPEND
+.u:         ld a, [hl+]
+            ldh [t_rk], a
+            push hl
+            push bc
+            ld l, a                         ; (its slot now: it may have gone meanwhile)
+            ld h, 0
+            add hl, hl
+            ld de, RSLOT
+            add hl, de
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl]
+            ld b, a
+            or c
+            jr z, .un
+            dec bc
             ldh a, [t_rk]                   ; (RFRM: the frame it has)
             ld l, a
             ld h, high(RFRM)
-            ld a, 3
-            ldh [rSVBK], a
             ld a, [ring_fr]
             ld [hl], a
             ldh a, [t_rk]
             call ring_src
             call tq_add                     ; (slot BC, bank A, address DE; leaves WRAM 1)
-.skip:      ld a, 3
+            ld a, 3
             ldh [rSVBK], a
-            pop bc
+.un:        pop bc
             pop hl
-            jr .nx
+            dec b
+            jr nz, .u
+            xor a
+            ld [rp_n], a
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
 ; ring cell t_rk placed with the slot it has (BC: slot low, attribute): its tile brought up to date
 ; when the animation went on without it (RFRM); BC, DE, HL kept
 ring_fresh: push bc
@@ -635,6 +676,9 @@ ring_end:
 section wram, $C0C0
 lv_ring:    ds 1
 lv_nring:   ds 1
+rp_n:       ds 1
+ra_q:       ds 1
+ra_n:       ds 1
 rbw:        ds 2
 rings:      ds 2
 ring_fr:    ds 1
