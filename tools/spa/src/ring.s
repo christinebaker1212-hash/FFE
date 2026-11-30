@@ -541,6 +541,7 @@ add_rings:  ld a, [rings]
             cp c
             ret nc
             ld a, [cur_level]               ; (Chaotic Space: level 13)
+            add a, LVL_BASE
             cp 13
             ret z
             jp extra_life

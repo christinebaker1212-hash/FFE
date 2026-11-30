@@ -208,6 +208,7 @@ lvl_tick:   ld hl, g_timer
             inc hl
             inc [hl]
 .c:         ld a, [cur_level]
+            add a, LVL_BASE                 ; (a one-level test build: its number)
             cp 2
             jr c, .x
             cp 4

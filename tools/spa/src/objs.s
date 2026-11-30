@@ -3253,8 +3253,397 @@ osc_ax:     call og16
             ld e, l
             ret
 
+; ---- Obj2A: speed booster (Obj2A_Load): touched on the ground: PlrSpeedBoost (ground speed 15, angle
+; 0, the controls locked 7 steps, walking if standing; to the right, or left with entry +6)
+ngp_3DB1B4: call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $3E
+            call os8
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1F9C
+            ld a, $0E
+            call os16
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call obj_offkill
+            ld a, [P_FL]
+            bit 1, a
+            jr nz, .d
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .d
+            call o_touch
+            jr nc, .d
+            ld hl, $97                      ; (speed boost)
+            call snd_play
+            ld a, [death]
+            and a
+            jr nz, .d
+            ld a, [P_GSP]
+            ld b, a
+            ld a, [P_GSP + 1]
+            or b
+            jr nz, .w
+            ld a, low(p_walk)
+            ld [P_STATE], a
+            ld a, high(p_walk)
+            ld [P_STATE + 1], a
+.w:         ld a, 7
+            ld [P_HURT], a
+            xor a
+            ld [P_ANG], a
+            ld [P_GSP], a
+            ld a, $0F
+            ld [P_GSP + 1], a
+            ld hl, P_SF
+            res 7, [hl]
+            ld a, $3E
+            call og8
+            and a
+            jr z, .d
+            ld hl, P_SF
+            set 7, [hl]
+.d:         jp o_anim
+
+; ---- Obj26: Secret Plant block pair (Obj26_Load): two blocks on opposite corners of a 48 x 56 px loop
+; round the start, by word_6930 + 62 x entry +8 (mod $F8; entry +6: the other way round), eight
+; segments (byte_3DA439: wait, move); solid ($0F) and drawn only near the screen (24 / 28 px)
+BLK26SEG   = $3DA439
+BLK26SCR   = $3DA470
+ngp_3DA208: ld a, $12
+            call og16
+            ld de, -4
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $40
+            call os16
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $2000
+            ld a, $0E
+            call os16
+            ld hl, blk26_b
+            call o_new
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $48
+            call os8
+            ld a, [t_ent + 8]               ; x 62 (low byte)
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl                      ; x 64
+            ld a, l
+            sub e
+            sub e
+            ld e, a
+            ld a, $47
+            call os8
+            call blk26_seg
+            call blk26_pos
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call blk26_vis
+            call nc, o_anim
+            call blk26_seg
+            call blk26_pos
+            call blk26_vis
+            jr c, .k
+            ld a, $0F
+            call pb_add
+.k:         jp obj_offkill
+; the second block: the loop's other side
+blk26_b:    ld e, $10
+            ld a, $14
+            call os8
+            ld de, $2000
+            ld a, $0E
+            call os16
+            ld hl, BLK26SCR & $FFFF
+            ld b, BLK26SCR >> 16
+            call o_script
+            ld hl, $89
+            xor a
+            call o_pal
+            call .pos
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, 8                         ; (the parent gone: gone too)
+            call og16
+            ld a, [hl+]
+            or [hl]
+            jp z, obj_kill
+            call blk26_vis
+            call nc, o_anim
+            call .pos
+            call blk26_vis
+            ret c
+            ld a, $0F
+            jp pb_add
+.pos:       ld a, 8                         ; (sub_3DA3EA) parent's base - its offset
+            call og16
+            push hl
+            ld de, $3E
+            add hl, de
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            pop hl
+            push hl
+            ld bc, $42
+            add hl, bc
+            ld c, [hl]
+            inc hl
+            ld b, [hl]
+            call negbc
+            ld a, $11
+            call blk26_set
+            pop hl
+            ld de, $40
+            add hl, de
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            inc hl
+            inc hl
+            inc hl
+            ld c, [hl]                      ; (+44)
+            inc hl
+            ld b, [hl]
+            call negbc
+            ld a, $15
+            jp blk26_set
+negbc:      xor a
+            sub c
+            ld c, a
+            ld a, 0
+            sbc b
+            ld b, a
+            ret
+; (sub_3DA3AB) position = base (+3E, +40) + offset (+42, +44, 8.8)
+blk26_pos:  ld a, $3E
+            call og16
+            push hl
+            ld a, $42
+            call og16
+            ld b, h
+            ld c, l
+            pop de
+            ld a, $11
+            call blk26_set
+            ld a, $40
+            call og16
+            push hl
+            ld a, $44
+            call og16
+            ld b, h
+            ld c, l
+            pop de
+            ld a, $15
+; the 24-bit position at field A (fraction, word) = DE (whole) + BC (8.8, signed)
+blk26_set:  call ozf
+            ld [hl], c
+            inc hl
+            ld a, b
+            rla
+            sbc a, a                        ; (the offset's sign)
+            ld c, a
+            ld a, e
+            add a, b
+            ld [hl+], a
+            ld a, d
+            adc a, c
+            ld [hl], a
+            ret
+; carry: not near the screen (sub_39D858 with 24 / 28 px)
+blk26_vis:  ld a, $12
+            call og16
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, 24
+            add hl, de
+            ld de, -(48 + 160)
+            add hl, de
+            ret c
+            ld a, $16
+            call og16
+            ld a, [ncam_y]
+            ld e, a
+            ld a, [ncam_y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, 28
+            add hl, de
+            ld de, -(56 + 152)
+            add hl, de
+            ret
+; (sub_3DA2F8) the counter -> the segment -> the offsets (+42, +44)
+blk26_seg:  ld a, $47
+            call og8
+            ld c, a
+            ld a, [ctr_a]
+            ld l, a
+            ld a, [ctr_a + 1]
+            ld h, a
+            ld b, 0
+            add hl, bc
+            ld de, -$F8
+            ld a, h
+            and a
+            jr nz, .w
+            ld a, l
+            cp $F8
+            jr c, .n
+.w:         add hl, de
+.n:         push hl
+            ld a, $48
+            call og8
+            pop hl
+            and a
+            ld a, l
+            jr z, .f
+            cpl
+            add a, $F8                      ; (- A + $F7)
+.f:         push af
+            ld hl, BLK26SEG & $FFFF
+            ld b, BLK26SEG >> 16
+            call ngp_get4
+            ld hl, pt_buf
+            ld de, blk_seg
+            ld c, 4
+.c1:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c1
+            ld hl, (BLK26SEG + 4) & $FFFF
+            ld b, (BLK26SEG + 4) >> 16
+            call ngp_get4
+            ld hl, pt_buf
+            ld de, blk_seg + 4
+            ld c, 4
+.c2:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c2
+            pop af
+            ld hl, blk_seg                  ; segment C: the first threshold above A; D = A - the last
+            ld c, 0
+            ld e, 0
+.s:         ld d, e
+            ld e, [hl]
+            inc hl
+            cp e
+            jr c, .g
+            inc c
+            ld b, a
+            ld a, c
+            cp 8
+            ld a, b
+            jr c, .s
+            ret
+.g:         sub d
+            ld d, a                         ; D: steps into the segment
+            ld a, c
+            add a, a
+            ld hl, .tab
+            add a, l
+            ld l, a
+            jr nc, .t
+            inc h
+.t:         ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jp hl
+.tab:       dw .s0, .s1, .s2, .s3, .s4, .s5, .s6, .s7
+.s0:        ld bc, $1800
+            ld de, $1C00
+            jr .st
+.s1:        ld a, 27                        ; Y from 27 down
+            sub d
+            ld d, a
+            ld e, 0
+            dec de
+            ld bc, $1800
+            jr .st
+.s2:        ld bc, $1800
+            ld de, $E401
+            jr .st
+.s3:        ld a, 23                        ; X from 23 down
+            sub d
+            ld b, a
+            ld c, 0
+            dec bc
+            ld de, $E401
+            jr .st
+.s4:        ld bc, $E801
+            ld de, $E401
+            jr .st
+.s5:        ld a, d                         ; Y from -28 up
+            sub 28
+            ld d, a
+            ld e, 0
+            ld bc, $E801
+            jr .st
+.s6:        ld bc, $E801
+            ld de, $1C00
+            jr .st
+.s7:        ld a, d                         ; X from -24 up
+            sub 24
+            ld b, a
+            ld c, 0
+            ld de, $1C00
+.st:        push de
+            ld d, b
+            ld e, c
+            ld a, $42
+            call os16
+            pop de
+            ld a, $44
+            jp os16
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
+blk_seg:    ds 8
 hud_pal:    ds 1
 hud_red:    ds 1
