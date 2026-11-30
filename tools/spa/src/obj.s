@@ -82,6 +82,8 @@ ozf:        ld l, a
 
 ; ---- the level's objects: the list (LvlObjList), no object loaded
 obj_level_init:
+            ld a, 1                         ; (the first step reads the lists)
+            ld [ld_all], a
             ld a, 4
             ldh [rSVBK], a
             ld hl, $D000
@@ -440,7 +442,13 @@ obj_load:   ld a, [ncam_x]                  ; centre screen: (cam + 80) / 192, (
             inc a
             ld [ld_sy], a
             call ob_bounds
+            ldh a, [fc_tick]                ; (the lists every second step: an object loads out of
+            and 1                           ;   view + 64, a step later is never seen; level start:
+            ld hl, ld_all                   ;   ld_all)
+            or [hl]
+            ret z
             xor a
+            ld [ld_all], a
             ld [ld_cnt], a
             ld a, [lv_oidx]                 ; the level's object index (build.py obj_index)
             ldh [cur_rb], a
@@ -1237,6 +1245,7 @@ section wram, $C7A8
 po_a:       ds 3
 lv_oidx:    ds 1
 ld_cnt:     ds 1
+ld_all:     ds 1
 ob_x0:      ds 2
 ob_x1:      ds 2
 ob_y0:      ds 2
