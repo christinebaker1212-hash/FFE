@@ -108,6 +108,11 @@ the owner's ROM byte for byte.
   foreground (BG priority off on the HUD's lines); puzzle parts; Coconuts and Buzzer with their thrown
   objects; corkscrews (the player's corkscrew states and the trigger); fixed: collected rings 128+
   (levels 7 and 8 drew the wrong cell).
+- 2026-11-30 (later): Secret Plant's machinery and badniks: pipe caps / pipe ends / tube springs,
+  counter-driven swinging platforms (6C-70, GlobalTimer and the zones' own counters), block pairs,
+  sinking staircase blocks, vanishing platforms, circling platforms, shutters and doors, the bullet
+  train, speed boosters, Spiny (both kinds). Test builds: `--loadall` loads objects already in view
+  (the original never does), one-level builds keep the level's real number.
 - Next: capsule, the first boss, the act results screen and HUD; then zone by zone (gimmicks that
   gate progress first, then the badniks' behaviour); Sky Chase, Chaotic Space, title, menus,
   special stages, ending, sound.

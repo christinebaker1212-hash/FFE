@@ -4748,6 +4748,304 @@ b2d_draw:   ld a, $46
             jr nz, .b
             ret
 
+; ---- Obj1E / 1F: Spiny (Obj1E_Load / Obj1F_Load): patrols +-entry +6 px from its start at 0.5 px a
+; step (1E across, 1F up and down; entry +8 bit 0: on a ceiling / facing the other way); with the
+; player within 48 px (1F: 64, on its facing side) it shoots every 80 steps (1F: first after 10) and
+; rests 30 steps: 1E lobs a spike his way (on a ceiling: fires one at angle $58 / $28), 1F fires one
+SPINYSHT   = $3D8251               ; AniScr_3D8251: the spike
+SPINYHPOSE = $3D8229
+SPINYVPOSE = $3D823D
+ngp_3D7DBE: ld c, $12                       ; (1E: X)
+            ld b, $50
+            jr spiny_init
+ngp_3D800D: ld c, $16                       ; (1F: Y)
+            ld b, $0A
+spiny_init: push bc
+            ld a, c
+            ld [p29_t], a
+            ld e, c
+            ld a, $47                       ; +47: the axis
+            call os8
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, [t_ent + 7]
+            ld d, a
+            ld a, $40
+            call os16
+            ld a, [t_ent + 8]
+            and 1
+            ld e, a
+            ld a, $42
+            call os8
+            pop bc
+            ld e, b
+            ld a, $43
+            call os8
+            ld a, c
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld e, 0
+            ld a, $44
+            call os8
+            ld a, $46
+            call os8
+            ld a, $47
+            call og8
+            cp $12
+            ld e, $1E
+            jr z, .h
+            ld e, 0
+.h:         ld a, $45
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, $42                       ; (on a ceiling / the other way)
+            call og8
+            dec a
+            jr nz, .nf
+            ld a, $47
+            call og8
+            cp $12
+            ld a, $14
+            call ozf
+            jr nz, .fv
+            set 6, [hl]
+            jr .nf
+.fv:        set 7, [hl]
+.nf:        ld a, $45                       ; resting?
+            call ozf
+            ld a, [hl]
+            and a
+            jr z, .pt
+            dec [hl]
+            jr nz, .pd
+.pt:        call spiny_patrol
+.pd:        call obj_offkill
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .hu
+            call o_atkby
+            jp c, badnik_destroy
+.hu:        ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            call nz, o_hurt
+            ld a, $47
+            call og8
+            cp $12
+            jp z, spiny_h
+            jp spiny_v
+; patrol: to its range's end, then back (+44 the way: 0 down / left)
+spiny_patrol:
+            ld a, $47
+            call og8
+            ld c, a
+            call og16                       ; HL = position
+            push hl
+            ld a, $3E
+            call og16
+            ld d, h
+            ld e, l                         ; DE = start
+            pop hl
+            ld a, $44
+            push hl
+            call og8
+            pop hl
+            and a
+            jr nz, .up
+            ld a, e                         ; start - pos > range: turn
+            sub l
+            ld l, a
+            ld a, d
+            sbc h
+            ld h, a
+            ld de, -$80
+            jr .c
+.up:        ld a, l                         ; pos - start > range: turn
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, $80
+.c:         push de
+            ld d, h
+            ld e, l
+            ld a, $40
+            call og16
+            call cps                        ; (range < distance: turn)
+            pop de
+            jr c, .turn
+            ld a, c                         ; the speed on the axis, the other 0
+            cp $12
+            push de
+            ld de, 0
+            ld a, $1C
+            jr z, .x
+            ld a, $1A
+.x:         call os16
+            pop de
+            ld a, c
+            cp $12
+            ld a, $1A
+            jr z, .y
+            ld a, $1C
+.y:         call os16
+            jp obj_addspd
+.turn:      ld a, $44
+            call ozf
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            ret
+spiny_side: ld a, $12                       ; |player X - X| -> HL; carry: the player on the left
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            ld l, a
+            ld a, [P_X + 1]
+            ld h, a
+            call cps
+            push af
+            call absdiff
+            pop af
+            ret
+spiny_h:    call spiny_side
+            ld a, 0
+            jr c, .l
+            inc a
+.l:         ld e, a
+            push hl
+            ld a, $46
+            call os8
+            pop hl
+            ld de, $30
+            call cps
+            jr nc, .draw
+            ld a, $43
+            call ozf
+            dec [hl]
+            jr nz, .draw
+            ld e, $1E
+            ld a, $45
+            call os8
+            ld a, $42
+            call og8
+            and a
+            jr nz, .ceil
+            ld a, $46
+            call og8
+            and a
+            ld hl, spiny_l
+            jr z, .s
+            ld hl, spiny_r
+.s:         call shoot
+            jr .pose
+.ceil:      ld hl, spiny_a
+            call shoot
+            jr c, .pose
+            ld a, $46
+            call og8
+            and a
+            ld e, $58
+            jr z, .an
+            ld e, $28
+.an:        ld a, $10
+            call chf
+            ld [hl], e
+            ld a, $18
+            call chf
+            ld [hl], $00
+            inc hl
+            ld [hl], $03
+            xor a
+            call chf
+            ld [hl], low(proj_ang)
+            inc hl
+            ld [hl], high(proj_ang)
+.pose:      ld hl, SPINYHPOSE & $FFFF
+            ld b, SPINYHPOSE >> 16
+            call o_script
+            ld e, $50
+            ld a, $43
+            call os8
+.draw:      jp o_anim
+spiny_v:    call spiny_side                 ; on its facing side: 0, else 2
+            sbc a, a
+            ld b, a
+            ld a, $42
+            push hl
+            call og8
+            pop hl
+            inc b
+            jr z, .l
+            dec a                           ; (player right: 0 when it faces right)
+            jr .s0
+.l:         and a                           ; (player left: 0 when it faces left)
+.s0:        ld e, 0
+            jr z, .s1
+            ld e, 2
+.s1:        push hl
+            ld a, $46
+            call os8
+            pop hl
+            ld de, $40
+            call cps
+            jr nc, .draw
+            ld a, $43
+            call ozf
+            dec [hl]
+            jr nz, .draw
+            ld a, $46
+            call og8
+            and a
+            jr nz, .draw
+            ld hl, spiny_vs
+            call shoot
+            ld hl, SPINYVPOSE & $FFFF
+            ld b, SPINYVPOSE >> 16
+            call o_script
+            ld e, $50
+            ld a, $43
+            call os8
+            ld e, $1E
+            ld a, $45
+            call os8
+.draw:      jp o_anim
+spiny_l:    dw $84, 0, $0F, $2200, $FFFF
+            db $18
+            dw -$180, $500, -$50, -$700
+            dw SPINYSHT & $FFFF
+            db SPINYSHT >> 16
+spiny_r:    dw $84, 0, $0F, $2200, $FFFF
+            db $18
+            dw $180, $500, -$50, -$700
+            dw SPINYSHT & $FFFF
+            db SPINYSHT >> 16
+spiny_a:    dw $84, 0, $0F, $2200, $FFFF
+            db $18
+            dw 0, 0, 0, 0
+            dw SPINYSHT & $FFFF
+            db SPINYSHT >> 16
+spiny_vs:   dw $84, 0, 0, $2200, $FFFF
+            db $18
+            dw -$400, 0, -$30, -$700
+            dw SPINYSHT & $FFFF
+            db SPINYSHT >> 16
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
