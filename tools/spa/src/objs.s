@@ -4213,6 +4213,260 @@ circ_kill:  ld a, $12
             call obj_deact
             jp obj_kill
 
+; ---- Obj2B: Secret Plant shutter (Obj2B_Load): entry +6 px over +7 steps, then +8 steps' wait, the
+; other way; solid ($0F) when near the screen (4 / 32 px)
+ngp_3DB73E: ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1F9C
+            ld a, $0E
+            call os16
+            call o_ent
+            ld a, [t_ent + 8]
+            ld e, a
+            ld a, $41
+            call os8
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $42
+            call os8
+            ld h, e                         ; speed = (+6 << 8) / +7
+            ld l, 0
+            ld a, [t_ent + 7]
+            ld e, a
+            ld d, 0
+            call div_hd
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            call negde
+            ld a, $1C
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld hl, $12A
+            ld a, 1
+            call o_pal
+.wset:      ld a, $41
+            call og8
+            ld e, a
+            ld a, $40
+            call os8
+            ld hl, .wt
+            ld a, OBJB
+            call obj_setprg
+            call o_anim
+            jr .tail
+.wt:        call o_anim
+            ld a, $40
+            call ozf
+            dec [hl]
+            jr nz, .tail
+            ld a, $1C
+            call og16
+            ld d, h
+            ld e, l
+            call negde
+            ld a, $1C
+            call os16
+            ld de, 0
+            ld a, $18
+            call os16
+            ld hl, .mv
+            ld a, OBJB
+            call obj_setprg
+            jr .tail
+.mv:        call o_anim
+            call obj_addspd
+            ld a, $3E
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $18
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $18
+            call os16
+            ld a, $42
+            call og8
+            ld e, a
+            ld a, d
+            cp e
+            jr c, .tail
+            ld hl, .wset
+            ld a, OBJB
+            call obj_setprg
+.tail:      ld bc, $0420                    ; (sub_3DB87D: 4 / 32 px)
+            call vis_m
+            jr c, .k
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .k
+            ld a, $0F
+            call pb_add
+.k:         jp obj_offkill
+
+; ---- Obj2C: Secret Plant door (Obj2C_Load): rises 64 px as the player comes from the open side
+; (entry +8: the other side), one step of byte_3DB887 a step, back as he goes away; solid ($0F)
+DOOR2CT    = $3DB887
+DOOR2CBDY  = $3DB8C2
+ngp_3DB7E6: ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld de, $1F9C
+            ld a, $0E
+            call os16
+            ld e, 0
+            ld a, $40
+            call os8
+            call o_ent
+            ld a, [t_ent + 8]
+            ld e, a
+            ld a, $41
+            call os8
+            ld a, e
+            and a
+            ld e, $10
+            jr z, .f
+            ld e, $90
+.f:         ld a, $14
+            call os8
+            ld hl, $12A
+            ld a, 1
+            call o_pal
+            ld hl, DOOR2CBDY & $FFFF
+            ld b, DOOR2CBDY >> 16
+            ld a, $3A
+            call o_set3
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call o_anim
+            ld a, $12                       ; +1 when the player is right of it, -1 left
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            sub e
+            ld a, [P_X + 1]
+            sbc d
+            ld c, 1
+            jr nc, .s
+            ld c, -1
+.s:         ld a, $41
+            call og8
+            dec a
+            jr nz, .n
+            xor a
+            sub c
+            ld c, a
+.n:         ld a, $40
+            call og8
+            add a, c
+            bit 7, a
+            jr z, .p
+            xor a
+.p:         cp $0D
+            jr nz, .q
+            ld a, $0C
+.q:         ld e, a
+            ld a, $40
+            call os8
+            ld hl, DOOR2CT & $FFFF          ; Y = base + byte_3DB887[+40]
+            ld b, DOOR2CT >> 16
+            ld a, e
+            add a, l
+            ld l, a
+            jr nc, .r
+            inc h
+.r:         call ngp_get4
+            ld a, [pt_buf]
+            ld e, a
+            ld d, 0
+            ld a, $3E
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld a, $0F
+            ld b, $3A
+            call pb_add2
+            jp obj_offkill
+; sub_39D858: carry when not within B (x) / C (y) px of the screen
+vis_m:      ld a, $12
+            call og16
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld e, b
+            ld d, 0
+            add hl, de
+            ld a, b                         ; - (2 B + 160)
+            add a, a
+            ld e, a
+            ld a, 0
+            adc a, 0
+            ld d, a
+            ld a, e
+            add a, 160
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            call negde
+            add hl, de
+            ret c
+            ld a, $16
+            call og16
+            ld a, [ncam_y]
+            ld e, a
+            ld a, [ncam_y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld e, c
+            ld d, 0
+            add hl, de
+            ld a, c
+            add a, a
+            ld e, a
+            ld a, 0
+            adc a, 0
+            ld d, a
+            ld a, e
+            add a, 152
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            call negde
+            add hl, de
+            ret
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
