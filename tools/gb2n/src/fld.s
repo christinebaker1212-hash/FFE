@@ -1,0 +1,2141 @@
+; FF2 native engine: the field (normal maps), bank 0 with the field's data bank (FD_BANK) mapped at
+; $4000. Our own code, written from what the everything8215/ff2 disassembly says FF2's routines do
+; (0F/CA41 map main, 0F/CB20 input, 0F/CBFC passability, 0F/CE6F movement, 00/9D52 map init and
+; trigger numbering, 03/B26F people, 03/AF4A people's movement, 0F/E30C sprites). FF2's variables
+; keep their meaning (names after the NES addresses in the comments). Data from the user's ROM at build
+; time (fdata.py): maps, tile sets, people, palettes.
+;
+; Screen: the party stands at (72, 64) on the 160 x 144 screen (FF2: (112, 112) on the 256 x 240
+; NES view whose top-left map cell is ($29, $2A)), so the camera is the NES view moved 40 / 48 pixels.
+; BG map $9800 holds 16 x 16 metatiles; the cells around the party, 12 x 11 (columns x-5..x+6, rows
+; y-5..y+5), are kept drawn; a step draws the next column or row first. BG tiles: the map's tile set
+; ($9000, ids 0-127). Sprites (8 x 8): the party's 16 tiles at 0, people's graphics at 16 + 16 slot.
+
+FD_HDRSZ   = 8
+NPC_N      = 12
+
+section wram, $D800
+tprop:      ds 256          ; tile properties of the 128 metatiles (FF2's $0400: $44, $45 pairs)
+section wram, $D900
+fmap:       ds 1024         ; the map's 32 x 32 metatiles (FF2's $7000)
+section wram, $DE00
+npc:        ds 16 * NPC_N   ; people (FF2's $7500 records: id, flags, dest x, y, x, y, sub x, y,
+                            ;   speed x, y, npc id, wait, direction, talk flags, frame data)
+npc2:       ds 4 * NPC_N    ;   and FF2's $7400 bytes: tile props under, shown, animation speed,
+                            ;   movement wait
+npc_tb:     ds NPC_N        ;   their first sprite tile
+section wram, $C240
+f_strip:    ds 12 * 10      ; a strip of metatiles to draw: BG address, 4 tiles, 4 attributes
+section wram, $DF00
+f_map:      ds 1            ; $48 map id
+f_x:        ds 1            ; $29, $2A the view's top-left cell (the party at + 7)
+f_y:        ds 1
+f_sx:       ds 1            ; $35, $36 sub-cell position (pixels)
+f_sy:       ds 1
+f_spd:      ds 1            ; $34 movement speed (0: still)
+f_face:     ds 1            ; $33 facing (1 right, 2 left, 4 down, 8 up)
+f_tx:       ds 1            ; $84, $85 a cell
+f_ty:       ds 1
+f_p44:      ds 1            ; $44, $45 the cell's tile properties
+f_p45:      ds 1
+f_p43:      ds 1            ; $43 the party's cell's sprite priority bits
+f_mx:       ds 1            ; $68, $69 the cell the party moves to
+f_my:       ds 1
+f_ev:       ds 1            ; $6C event running
+f_cbank:    ds 1            ; the tile set's bank and address (high byte)
+f_caddr:    ds 1
+f_rng:      ds 1            ; $F4 people's random number index
+f_rate:     ds 1            ; $F8 random battle rate
+f_npck:     ds 1            ; $4A the person whose random move is next (x 16)
+f_dep:      ds 1            ; maps entered (FF2's recursion)
+f_stk:      ds 3 * 8        ;   x, y, map of each
+f_on:       ds 1            ; 1: the field is up (the menus return to it)
+f_tk:       ds 1            ; $88 trigger index while numbering
+f_tn:       ds 7            ; $61-$67 trigger metatile counters
+f_props:    ds 16           ; the map's properties (00/A000)
+f_vs:       ds 1            ; people's graphics slots used
+f_vg:       ds 7            ;   their graphics ids
+f_tmp:      ds 4
+f_shm:      ds 4            ; the tile set's shade maps (plain Game Boy)
+f_shc:      ds 1            ;   the one in use
+f_nk:       ds 1            ; the person being updated, their record (low byte)
+f_nb:       ds 1
+f_ny:       ds 1            ;   their sprite's NES y, x
+f_nx:       ds 1
+f_pri:      ds 1            ; spr4: priority bits, tile base, half (0 top, 1 bottom)
+f_tb:       ds 1
+f_half:     ds 1
+f_oam:      ds 1            ; the next OAM entry (low byte)
+f_tpr:      ds 1            ; npc_free: the destination's tile properties
+
+section bank 0, $2000
+; ---- the field from a map and position (a new game, a test build): A = map, B = x, C = y (the
+; party's cell)
+field_start: ld [f_map], a
+            ld a, b
+            sub 7
+            and $3F
+            ld [f_x], a
+            ld a, c
+            sub 7
+            and $3F
+            ld [f_y], a
+            xor a
+            ld [f_dep], a
+            ld a, 1
+            ld [f_on], a
+            ; fall through
+; ---- map main (0F/CA41): load the map, then the frame loop
+map_main:   call map_load
+.loop:      call fld_frame
+            ld a, [f_spd]
+            and a
+            jr nz, .mv
+            ld a, [f_p44]                   ; still: a trigger from the last step, else input
+            and $E0
+            jr nz, .trig
+            call fld_input
+            jr c, map_main                  ; (back from a menu: the map again)
+.mv:        call fld_sprites
+            jr .loop
+.trig:      cp $40
+            jr c, .batl
+            jr z, .prev
+            cp $80
+            jr z, .ent
+            ; $C0: out to the world map (with the world map: not yet; as the previous map)
+.prev:      call fld_fadeout                ; $40: back to the map before
+            ld a, [f_dep]
+            and a
+            jr z, .stay
+            dec a
+            ld [f_dep], a
+            ld c, a
+            add a, a
+            add a, c
+            ld e, a
+            ld d, 0
+            ld hl, f_stk
+            add hl, de
+            ld a, [hl+]
+            ld [f_x], a
+            ld a, [hl+]
+            ld [f_y], a
+            ld a, [hl]
+            ld [f_map], a
+            jr map_main
+.stay:      xor a
+            ld [f_p44], a
+            jr map_main
+.batl:      xor a                           ; $20: a battle (with the battle engine: not yet)
+            ld [f_p44], a
+            jr .mv
+.ent:       ld a, [f_dep]                   ; $80: into map $45 (at its start, 00/B000-B100)
+            cp 8
+            jr nc, .stay
+            ld c, a
+            inc a
+            ld [f_dep], a
+            ld a, c
+            add a, a
+            add a, c
+            ld e, a
+            ld d, 0
+            ld hl, f_stk
+            add hl, de
+            ld a, [f_x]
+            ld [hl+], a
+            ld a, [f_y]
+            ld [hl+], a
+            ld a, [f_map]
+            ld [hl], a
+            call fld_fadeout
+            ld a, [f_p45]
+            ld [f_map], a
+            ld e, a
+            ld d, 0
+            ld hl, FD_INITX
+            add hl, de
+            ld a, [hl]
+            and $1F
+            sub 7
+            and $3F
+            ld [f_x], a
+            ld hl, FD_INITY
+            add hl, de
+            ld a, [hl]
+            sub 7
+            and $3F
+            ld [f_y], a
+            jp map_main
+
+; ---- one frame: wait, then the step under way (0F/CDD0, 0F/CE6F)
+fld_frame:  call wait_frame
+            ld a, [f_spd]
+            and a
+            ret z
+            call fld_move
+            ld a, [f_sx]                    ; mid-step: the party's cell's priority bits
+            ld b, a
+            ld a, [f_sy]
+            or b
+            cp 8
+            ret nz
+            ld a, [f_p44]
+            and 6
+            ld [f_p43], a
+            ret
+
+; ---- the step: sub position by the speed; a whole cell: the position (0F/CE13-CEEC)
+fld_move:   ld a, [f_face]
+            rrca
+            jr c, .r
+            rrca
+            jr c, .l
+            rrca
+            jr c, .d
+            ld a, [f_sy]                    ; up
+            and a
+            jr nz, .u1
+            ld a, [f_y]
+            dec a
+            and $3F
+            ld [f_y], a
+            xor a
+.u1:        ld hl, f_spd
+            sub [hl]
+            and $0F
+            ld [f_sy], a
+            jr nz, .cam
+            jr .stop
+.d:         ld a, [f_sy]
+            ld hl, f_spd
+            add a, [hl]
+            and $0F
+            ld [f_sy], a
+            jr nz, .cam
+            ld a, [f_y]
+            inc a
+            and $3F
+            ld [f_y], a
+            jr .stop
+.r:         ld a, [f_sx]
+            ld hl, f_spd
+            add a, [hl]
+            and $0F
+            ld [f_sx], a
+            jr nz, .cam
+            ld a, [f_x]
+            inc a
+            and $3F
+            ld [f_x], a
+            jr .stop
+.l:         ld a, [f_sx]
+            and a
+            jr nz, .l1
+            ld a, [f_x]
+            dec a
+            and $3F
+            ld [f_x], a
+            xor a
+.l1:        ld hl, f_spd
+            sub [hl]
+            and $0F
+            ld [f_sx], a
+            jr nz, .cam
+.stop:      xor a
+            ld [f_spd], a
+            ld [f_sx], a
+            ld [f_sy], a
+            ; fall through
+; the camera from the position (the V-Blank writes it): SCX = 16 x + sx + 40, SCY = 16 y + sy + 48
+.cam:
+fld_cam:    ld a, [f_x]
+            swap a
+            and $F0
+            ld hl, f_sx
+            add a, [hl]
+            add a, 40
+            ld [scx_v], a
+            ld a, [f_y]
+            swap a
+            and $F0
+            ld hl, f_sy
+            add a, [hl]
+            add a, 48
+            ld [scy_v], a
+            ret
+
+; ---- input with the party still (0F/CB20): A talk / look, Start the menu, Select Order, a direction
+; a step. Carry: a menu was open (the map is loaded again).
+fld_input:  ld a, [pad_new]
+            bit 3, a
+            jr nz, .menu
+            bit 2, a
+            jr nz, .order
+            bit 0, a
+            jr nz, .look
+            ld a, [pad]                     ; a direction held: face it, step if the way is free
+            and $F0
+            ret z
+            ld b, 1                         ; (pad bits 7-4 D U L R -> FF2's 8 up, 4 down, 2 left,
+            bit 4, a                        ;   1 right)
+            jr nz, .f
+            ld b, 2
+            bit 5, a
+            jr nz, .f
+            ld b, 8
+            bit 6, a
+            jr nz, .f
+            ld b, 4
+.f:         ld a, b
+            ld [f_face], a
+            call fld_pass
+            ret c
+            jp fld_step
+.look:      and a                           ; (A: people and their words come with the text engine)
+            ret
+.menu:      ld hl, menu_field
+            jr .call
+.order:     ld hl, order_field
+.call:      push hl
+            call fld_fadeout
+            call fld_hide
+            xor a
+            ld [scx_v], a
+            ld [scy_v], a
+            pop hl
+            ld a, UI_BANK
+            call bank_call
+            xor a
+            ld [menu_snd], a
+            scf
+            ret
+
+; ---- the cell in the facing direction -> f_tx, f_ty (0F/CD21)
+fld_ahead:  ld a, [f_face]
+            ld b, 7
+            ld c, 7
+            rrca
+            jr nc, .n1
+            inc b
+            jr .go
+.n1:        rrca
+            jr nc, .n2
+            dec b
+            jr .go
+.n2:        rrca
+            jr nc, .n3
+            inc c
+            jr .go
+.n3:        dec c
+.go:        ld a, [f_x]
+            add a, b
+            and $3F
+            ld [f_tx], a
+            ld a, [f_y]
+            add a, c
+            and $3F
+            ld [f_ty], a
+            ret
+
+; ---- the metatile at (B, C) (map cells 0-63; bit 5 set: the fill tile $38) -> A; HL its fmap byte
+; (or tprop's $38 entry when outside)
+map_mt:     ld a, b
+            or c
+            and $20
+            jr z, .in
+            ld a, $38
+            ret
+.in:        ld a, c                         ; fmap + 32 y + x
+            rrca
+            rrca
+            rrca
+            ld h, a
+            and $E0
+            or b
+            ld l, a
+            ld a, h
+            and $03
+            add a, high(fmap)
+            ld h, a
+            ld a, [hl]
+            ret
+
+; ---- tile properties of (f_tx, f_ty) -> f_p44, f_p45 (0F/CD54)
+fld_props:  ld a, [f_tx]
+            ld b, a
+            ld a, [f_ty]
+            ld c, a
+            call map_mt
+            add a, a
+            ld l, a
+            ld h, high(tprop)
+            ld a, [hl+]
+            ld [f_p44], a
+            ld a, [hl]
+            ld [f_p45], a
+            ret
+
+; ---- may the party step ahead? (0F/CBFC) carry: no
+fld_pass:   call fld_ahead
+            call npc_touch
+            jr c, .no
+            call fld_props
+            ld a, [f_p44]
+            cp $40
+            jr c, .lo
+            and a                           ; >= $40: free (exits, entrances)
+            ret
+.lo:        cp $10
+            jr c, .low
+            and $30                         ; $10-$3F: $10 blocked, $20 / $30 a door opens
+            cp $20
+            jr c, .no
+            ld a, $80                       ; (0F/CF87: the door's sound and drawing come later)
+            ld [f_p44], a
+            and a
+            ret
+.low:       and 9
+            cp 1
+            jr z, .no
+            cp 8
+            jr z, .trig
+            and a                           ; passable (a random battle check comes with battles)
+            ret
+.trig:      and a                           ; a trigger tile (FF2's events come with the event engine)
+            ret
+.no:        xor a
+            ld [f_p45], a
+            ld a, [f_p43]
+            ld [f_p44], a
+            scf
+            ret
+
+; ---- start a step (0F/D4AD): the cell moved to, the strip that comes into view, speed 1
+fld_step:   ld a, [f_x]
+            add a, 7
+            ld b, a
+            ld a, [f_y]
+            add a, 7
+            ld c, a
+            ld a, [f_face]
+            rrca
+            jr c, .r
+            rrca
+            jr c, .l
+            rrca
+            jr c, .d
+            dec c                           ; up
+            ld a, c
+            and $3F
+            ld [f_my], a
+            ld a, b
+            and $3F
+            ld [f_mx], a
+            ld a, c
+            sub 5
+            jr .row
+.d:         inc c
+            ld a, c
+            and $3F
+            ld [f_my], a
+            ld a, b
+            and $3F
+            ld [f_mx], a
+            ld a, c
+            add a, 5
+.row:       and $3F
+            ld c, a
+            ld a, [f_x]
+            add a, 2
+            ld b, a
+            call strip_row
+            jr .go
+.r:         inc b
+            ld a, b
+            and $3F
+            ld [f_mx], a
+            ld a, c
+            and $3F
+            ld [f_my], a
+            ld a, b
+            add a, 6
+            jr .col
+.l:         dec b
+            ld a, b
+            and $3F
+            ld [f_mx], a
+            ld a, c
+            and $3F
+            ld [f_my], a
+            ld a, b
+            sub 5
+.col:       and $3F
+            ld b, a
+            ld a, [f_y]
+            add a, 2
+            ld c, a
+            call strip_col
+.go:        ld a, 1
+            ld [f_spd], a
+            ret
+
+; ---- is a person at (f_tx, f_ty)? carry: yes (0F/CC5B: their destination cell, or the cell they
+; are leaving)
+npc_touch:  ld hl, npc
+            ld b, NPC_N
+.l:         ld a, [hl]
+            and a
+            jr z, .nx
+            push hl
+            inc hl
+            inc hl
+            ld a, [f_tx]
+            cp [hl]
+            jr nz, .np
+            inc hl
+            ld a, [f_ty]
+            cp [hl]
+            jr nz, .np
+            pop hl                          ; (their random-move wait cut to 0-3)
+            push hl
+            ld de, 11
+            add hl, de
+            ld a, [hl]
+            and 3
+            ld [hl], a
+            pop hl
+            scf
+            ret
+.np:        pop hl
+.nx:        ld de, 16
+            add hl, de
+            dec b
+            jr nz, .l
+            and a
+            ret
+
+; ---- draw strips: a row of 12 metatiles from (B, C) right, a column of 11 from (B, C) down
+strip_row:  ld d, 12
+            ld e, 1
+            jr strip
+strip_col:  ld d, 11
+            ld e, 0
+strip:      ld a, d
+            ld [f_tmp], a
+            ld hl, f_strip
+            ld a, [f_cbank]                 ; (the tile set's bank for the corner reads)
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+.c:         push de
+            push bc
+            ld a, b
+            and $3F
+            ld b, a
+            ld a, c
+            and $3F
+            ld c, a
+            call strip_cell
+            pop bc
+            pop de
+            bit 0, e
+            jr z, .dn
+            inc b
+            jr .nx
+.dn:        inc c
+.nx:        dec d
+            jr nz, .c
+            ld a, FD_BANK
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld a, [f_tmp]
+            ; fall through
+; send A strip entries to VRAM (LCD on: pairs in STAT mode 0 / 1)
+strip_send: ld d, a
+            ld hl, f_strip
+.e:         ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a                         ; BC = the BG address
+            push hl
+            push bc
+            call .pair
+            ld a, c
+            add a, 32
+            ld c, a
+            jr nc, .n1
+            inc b
+.n1:        call .pair
+            pop bc
+            ldh a, [is_cgb]
+            and a
+            jr z, .nc
+            ld a, 1
+            ldh [rVBK], a
+            call .pair
+            ld a, c
+            add a, 32
+            ld c, a
+            jr nc, .n2
+            inc b
+.n2:        call .pair
+            xor a
+            ldh [rVBK], a
+            pop hl
+            ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .ne
+            inc h
+.ne:        jr .nn
+.nc:        pop hl
+            ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .nn
+            inc h
+.nn:        dec d
+            jr nz, .e
+            ret
+.pair:      ld a, [hl+]                     ; two bytes HL -> BC, BC+1 (the row of a metatile)
+            ld e, a
+            di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld a, e
+            ld [bc], a
+            inc c
+            ld a, [hl+]
+            ld [bc], a
+            ei
+            dec c
+            ret
+
+; one strip entry at HL for the metatile at (B, C): BG address, 4 tiles, 4 attributes (the tile set's
+; bank mapped)
+strip_cell: push hl
+            ld a, c                         ; $9800 + 64 (y & 15) + 2 (x & 15)
+            and 15
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, b
+            and 15
+            add a, a
+            add a, l
+            ld l, a
+            ld a, h
+            add a, $98
+            ld h, a
+            ld d, h
+            ld e, l
+            pop hl
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            push hl
+            call map_mt
+            ld l, a                         ; corners: the tile set + 4 metatile
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld a, [f_caddr]
+            add a, h
+            ld h, a
+            ld d, h
+            ld e, l
+            pop hl
+            ld b, 4
+.t:         ld a, [de]
+            ld [hl+], a
+            inc de
+            dec b
+            jr nz, .t
+            push hl                         ; attributes: each tile's palette (pairs list)
+            dec hl
+            dec hl
+            dec hl
+            dec hl
+            ld b, 4
+.a:         ld a, [hl+]
+            push hl
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, 520 + 4 + 32 + 1 + 1     ; (the pair's palette byte)
+            add hl, de
+            ld a, [f_caddr]
+            add a, h
+            ld h, a
+            ld e, [hl]
+            pop hl
+            push hl
+            inc hl
+            inc hl
+            inc hl
+            ld [hl], e
+            pop hl
+            dec b
+            jr nz, .a
+            pop hl
+            ld a, l
+            add a, 4
+            ld l, a
+            ret nc
+            inc h
+            ret
+
+; ---- the whole view drawn: rows y+2..y+12, columns x+2..x+13
+fld_drawall: ld a, [f_y]
+            add a, 2
+            ld c, a
+            ld e, 11
+.r:         push de
+            push bc
+            ld a, [f_x]
+            add a, 2
+            ld b, a
+            call strip_row
+            pop bc
+            pop de
+            inc c
+            dec e
+            jr nz, .r
+            ret
+
+; ---- load the map f_map (0F/D083, 0F/D09A): tile properties, map, triggers, people, graphics,
+; palettes, the view; then the song and a fade in
+map_load:   ld a, FD_BANK
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld a, 1
+            ld [world_map], a               ; (saves: FF2 allows them on the world map only; until
+            xor a                           ;   the world map, the test field allows them)
+            ld [f_spd], a
+            ld [f_sx], a
+            ld [f_sy], a
+            ld [f_ev], a
+            ld hl, FD_TPROP                 ; tile properties
+            ld de, tprop
+            ld bc, 256
+            call memcpy
+            ld a, [f_map]                   ; the map's properties
+            swap a
+            ld l, a
+            and $0F
+            add a, high(FD_PROPS)
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            ld de, f_props
+            ld bc, 16
+            call memcpy
+            ld a, [f_props + 6]             ; (00/9F06: metatiles $26 / $37's trigger id)
+            ld [tprop + $4D], a
+            ld [tprop + $6F], a
+            ld a, [f_map]                   ; the native header: tile set, group, map
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, FD_HDR
+            add hl, de
+            ld a, [hl+]
+            push hl
+            add a, a                        ; the tile set's location
+            ld l, a
+            ld h, 0
+            ld de, FD_COMBO
+            add hl, de
+            ld a, [hl+]
+            ld [f_cbank], a
+            ld a, [hl]
+            ld [f_caddr], a
+            pop hl
+            inc hl                          ; (group: from the tile set's pairs)
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld h, d
+            ld l, e
+            add hl, hl
+            ld de, FD_MMAP
+            add hl, de
+            ld a, [hl+]
+            ld b, a
+            ld h, [hl]
+            ld l, 0
+            ld a, b
+            ld de, fmap
+            ld bc, 1024
+            call far_copy
+            call trig_init
+            call npc_load
+            call fld_gfx
+            call fld_pal
+            ld a, 4                         ; facing down (0F/D0F1)
+            ld [f_face], a
+            ld a, [f_x]                     ; the party's cell: its priority bits; a trigger tile
+            add a, 7                        ;   under it (0F/D10B)
+            and $3F
+            ld [f_mx], a
+            ld [f_tx], a
+            ld a, [f_y]
+            add a, 7
+            and $3F
+            ld [f_my], a
+            ld [f_ty], a
+            call fld_props
+            ld a, [f_p44]
+            and 6
+            ld [f_p43], a
+            xor a
+            ld [f_p44], a
+            ld [f_p45], a
+            ld a, [f_map]                   ; random battle rate (0B/8000)
+            ld e, a
+            ld d, 0
+            ld hl, FD_RATE
+            add hl, de
+            ld a, [hl]
+            ld [f_rate], a
+            call fld_drawall
+            call fld_cam
+            ld a, [f_props + 15]            ; the map's song (0F/D0C1)
+            or $40
+            ld [MZ + $E0], a
+            call fld_sprites
+            jp fld_fadein
+
+; ---- FF2's trigger numbering (00/9D52, 00/9F24): cells $39-$3F become the next metatile of their
+; type's range, their trigger id put in its tile properties; an opened chest (treasure switch clear)
+; becomes $7F
+trig_init:  ld hl, f_tn                     ; $61-$67: $80, $A0, $B0, ... (tprop offsets)
+            ld a, $80
+            ld [hl+], a
+            ld a, $A0
+            ld [hl+], a
+            ld a, $B0
+            ld [hl+], a
+            ld a, $C0
+            ld [hl+], a
+            ld a, $D0
+            ld [hl+], a
+            ld a, $E0
+            ld [hl+], a
+            ld a, $F0
+            ld [hl], a
+            xor a
+            ld [f_tk], a
+            ld hl, fmap
+.c:         ld a, [hl]
+            cp $39
+            jr c, .nx
+            push hl
+            sub $39
+            ld c, a                         ; C = type
+            ld a, [f_tk]                    ; the trigger id (00/9FBE: properties bytes 7 on)
+            ld e, a
+            inc a
+            ld [f_tk], a
+            ld a, e
+            cp 9
+            ld a, 0
+            jr nc, .id0
+            ld d, 0
+            ld hl, f_props + 7
+            add hl, de
+            ld a, [hl]
+.id0:       ld d, a                         ; D = trigger id
+            ld a, c
+            and a
+            jr nz, .cnt
+            ld a, d                         ; a chest: its treasure switch ($6020 + id / 8, bit
+            and 7                           ;   id & 7); clear: opened
+            ld b, a
+            ld a, d
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, $20
+            ld l, a
+            ld h, high(save_page)
+            ld a, [hl]
+            inc b
+.sh:        dec b
+            jr z, .sd
+            rrca
+            jr .sh
+.sd:        and 1
+            jr nz, .cnt
+            pop hl
+            ld [hl], $7F
+            jr .nx
+.cnt:       ld b, 0
+            ld hl, f_tn
+            add hl, bc
+            ld a, [hl]
+            ld e, a
+            add a, 2
+            ld [hl], a
+            ld l, e                         ; tprop + offset + 1 = the id
+            ld h, high(tprop)
+            inc hl
+            ld [hl], d
+            ld a, e
+            srl a
+            pop hl
+            ld [hl], a
+.nx:        inc hl
+            ld a, h
+            cp high(fmap) + 4
+            jr nz, .c
+            ret
+
+; ---- people (03/B26F): 12 from the map's set (00/B500 multi, 00/BE00 single), each shown when its
+; switch ($6040) is set; graphics slots by graphics id
+npc_load:   ld hl, npc
+            ld bc, 16 * NPC_N + 4 * NPC_N
+            xor a
+            call memset
+            xor a
+            ld [f_vs], a
+            ld [f_npck], a
+            ld a, [f_props]
+            and $7F
+            cp $40
+            jr c, .multi
+            and $3F
+            ld l, a
+            add a, a
+            add a, l
+            ld l, a
+            ld h, 0
+            ld de, FD_SNPC
+            add hl, de
+            ld b, 1
+            jr .go
+.multi:     ld l, a                         ; x 36
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, FD_MNPC
+            add hl, de
+            ld b, NPC_N
+.go:        xor a
+            ld [f_tmp], a                   ; (person index)
+.p:         push bc
+            push hl
+            call npc_one
+            pop hl
+            inc hl
+            inc hl
+            inc hl
+            ld a, [f_tmp]
+            inc a
+            ld [f_tmp], a
+            pop bc
+            dec b
+            jr nz, .p
+            ret
+
+; person f_tmp from the 3 bytes at HL (id, flags | x, y)
+npc_one:    ld a, [hl+]
+            ld c, a                         ; C = npc id
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl]
+            and $1F
+            ld e, a                         ; D = flags | x, E = y
+            push de
+            ld a, [f_tmp]
+            swap a
+            ld l, a
+            ld h, high(npc)
+            ld a, c                         ; shown if its switch is set
+            call ev_sw
+            ld a, 0
+            jr z, .h
+            ld a, c
+.h:         ld [hl+], a                     ; 0 id
+            pop de
+            ld a, d
+            and $E0
+            ld [hl+], a                     ; 1 flags
+            ld a, d
+            and $1F
+            ld [hl+], a                     ; 2 dest x
+            ld b, a
+            ld a, e
+            ld [hl+], a                     ; 3 dest y
+            ld a, b
+            ld [hl+], a                     ; 4 x
+            ld a, e
+            ld [hl+], a                     ; 5 y
+            ld a, l
+            add a, 4
+            ld l, a
+            ld a, c
+            ld [hl+], a                     ; $A npc id
+            inc hl
+            inc hl
+            inc hl
+            ld a, $20                       ; $E frames: facing down (03/B24F)
+            ld [hl], a
+            push bc
+            ld c, e                         ; the tile properties under them
+            call map_mt
+            add a, a
+            ld l, a
+            ld h, high(tprop)
+            ld a, [hl]
+            and 6
+            ld b, a
+            ld a, [f_tmp]
+            add a, a
+            add a, a
+            add a, low(npc2)
+            ld l, a
+            ld h, high(npc2)
+            ld a, b
+            ld [hl+], a
+            ld [hl+], a
+            pop bc
+            push hl
+            ld b, 0                         ; speeds (03/BE00): animation, movement
+            ld hl, FD_NPCS
+            add hl, bc
+            ld a, [hl]
+            pop hl
+            ld b, a
+            and $0F
+            ld [hl+], a
+            ld a, b
+            swap a
+            and $0F
+            ld [hl], a
+            ld b, 0                         ; graphics (00/8D00) -> a slot
+            ld hl, FD_NPCG
+            add hl, bc
+            ld a, [hl]
+            ld c, a
+            ld hl, f_vg
+            ld a, [f_vs]
+            ld b, a
+            and a
+            jr z, .new
+            ld e, 0
+.f:         ld a, [hl+]
+            cp c
+            jr z, .got
+            inc e
+            dec b
+            jr nz, .f
+            ld a, [f_vs]
+            cp 7
+            jr nc, .full
+.new:       ld a, [f_vs]
+            ld e, a
+            inc a
+            ld [f_vs], a
+            ld a, e
+            ld hl, f_vg
+            add a, l
+            ld l, a
+            ld [hl], c
+            jr .got
+.full:      ld e, 6                         ; (more than 7 graphics: the last slot shared)
+.got:       ld a, e
+            swap a
+            add a, 16
+            ld b, a
+            ld a, [f_tmp]
+            ld e, a
+            ld d, 0
+            ld hl, npc_tb
+            add hl, de
+            ld [hl], b
+            ret
+
+; A = event switch -> NZ when set ($6040 + A / 8, bit A & 7; 03/B328)
+ev_sw:      push hl
+            push bc
+            ld b, a
+            and 7
+            ld c, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, $40
+            ld l, a
+            ld h, high(save_page)
+            ld a, [hl]
+            inc c
+.s:         dec c
+            jr z, .t
+            rrca
+            jr .s
+.t:         and 1
+            pop bc
+            pop hl
+            ret
+
+; ---- graphics: the tile set (Color: as FF2's; plain Game Boy: re-coded per palette) at $9000, the
+; party's leader at sprite tile 0, people's graphics at 16 + 16 slot
+fld_gfx:    ld a, [f_cbank]
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld a, [f_caddr]                 ; the shade maps and the pairs list
+            ld h, a
+            ld l, 0
+            ld de, 520
+            add hl, de
+            ld de, f_shm                    ; (shade maps)
+            ld b, 4
+.sm:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .sm
+            ld de, 32
+            add hl, de
+            ld a, [hl+]
+            ld b, a                         ; B = tiles
+            ld de, $9000
+.t:         push bc
+            ld a, [hl+]                     ; NES tile, palette
+            ld c, a
+            ld a, [hl+]
+            push hl
+            push de
+            call tile_get                   ; -> the 16 bytes at f_strip (group graphics, re-coded)
+            pop de
+            push de
+            ld hl, f_strip
+            ld bc, 16
+            call vram_copy
+            pop de
+            ld hl, 16
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+            pop bc
+            dec b
+            jr nz, .t
+            ld a, FD_BANK
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld hl, save_page + $100         ; the party's leader: the first not dead / stone / toad
+            ld b, 4
+.ld:        inc hl
+            ld a, [hl-]
+            and $E0
+            jr z, .lf
+            ld a, l
+            add a, $40
+            ld l, a
+            dec b
+            jr nz, .ld
+            ld l, 0
+.lf:        ld a, [hl]
+            and $0F
+            ld de, $8000
+            call spr_copy
+            ld hl, f_vg                     ; people's graphics
+            ld a, [f_vs]
+            and a
+            ret z
+            ld b, a
+            ld de, $8100
+.g:         push bc
+            ld a, [hl+]
+            push hl
+            call spr_copy
+            pop hl
+            pop bc
+            dec b
+            jr nz, .g
+            ret
+
+; A = graphics id (< $20: 02/9B00 + $100 A; else misc. 02/BB00 + pointer 0F/E6C3) -> 256 bytes at DE
+; (VRAM, LCD on); DE += 256
+spr_copy:   push de
+            cp $20
+            jr c, .ch
+            sub $20
+            add a, a
+            ld l, a
+            ld h, 0
+            ld bc, FD_MISC
+            add hl, bc
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl]
+            add a, $20
+            ld b, a
+            jr .cp
+.ch:        ld b, a
+            ld c, 0
+.cp:        ld hl, SPR_ADDR
+            add hl, bc
+            pop de                          ; (16 tiles: 8 copies of 32 bytes through the buffer)
+            push de
+            ld b, 8
+.c:         push bc
+            push de
+            push hl
+            ld a, SPR_BANK
+            ld de, f_strip
+            ld bc, 32
+            call far_copy
+            pop hl
+            pop de
+            push hl
+            ld hl, f_strip
+            ld bc, 32
+            call vram_copy
+            pop hl
+            ld bc, 32
+            add hl, bc
+            pop bc
+            dec b
+            jr nz, .c
+            pop de
+            inc d
+            ret
+
+; C = NES tile, A = palette: its group graphics (Color: as they are; plain Game Boy: each colour index
+; through the palette's shade map) -> f_strip (16 bytes). The tile set's bank is mapped on return.
+tile_get:   push af
+            ld a, [f_map]                   ; the group's graphics: bank, address
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, FD_HDR + 1
+            add hl, de
+            ld a, FD_BANK
+            call far_byte
+            add a, a
+            ld l, a
+            ld h, 0
+            ld de, FD_GROUP
+            add hl, de
+            ld a, FD_BANK
+            call far_byte
+            ld b, a
+            inc hl
+            ld a, FD_BANK
+            call far_byte
+            ld h, a
+            ld l, c                         ; + 16 tile
+            ld a, l
+            swap a
+            and $F0
+            ld l, a
+            ld a, c
+            swap a
+            and $0F
+            add a, h
+            ld h, a
+            ld a, b
+            ld de, f_strip
+            ld bc, 16
+            call far_copy
+            pop af
+            ld c, a
+            ld a, [f_cbank]
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ldh a, [is_cgb]
+            and a
+            ret nz
+            ld b, 0                         ; the plain Game Boy: re-code with the shade map
+            ld hl, f_shm
+            add hl, bc
+            ld a, [hl]
+            ld [f_shc], a
+            ld hl, f_strip
+            ld b, 8
+.r:         push bc
+            ld a, [f_shc]
+            ld e, a
+            ld a, [hl+]
+            ld c, a                         ; C = low plane, B = high plane
+            ld a, [hl-]
+            ld b, a
+            call recode
+            ld [hl+], a                     ; (A = new low, D = new high)
+            ld a, d
+            ld [hl+], a
+            pop bc
+            dec b
+            jr nz, .r
+            ret
+
+; C = low, B = high plane of 8 pixels, E = shade map (2 bits per colour index) -> A = low, D = high
+recode:     push hl
+            ld hl, 0                        ; H = new high, L = new low
+            ld a, c                         ; colour 0: ~lo & ~hi
+            or b
+            cpl
+            call .add
+            srl e
+            srl e
+            ld a, b                         ; colour 1: lo & ~hi
+            cpl
+            and c
+            call .add
+            srl e
+            srl e
+            ld a, c                         ; colour 2: ~lo & hi
+            cpl
+            and b
+            call .add
+            srl e
+            srl e
+            ld a, c                         ; colour 3: lo & hi
+            and b
+            call .add
+            ld a, l
+            ld d, h
+            pop hl
+            ret
+.add:       ld d, a                         ; pixels D get shade E & 3
+            bit 0, e
+            jr z, .a0
+            or l
+            ld l, a
+.a0:        bit 1, e
+            ret z
+            ld a, d
+            or h
+            ld h, a
+            ret
+
+; ---- palettes (00/9CC3): BG 0-3 the map's (the generic map palette with the map's three), sprites
+; 0-1 the party (its leader's colour), 2-3 the map's people (properties bytes 4, 5). The Color: as
+; RGB555; the plain Game Boy: BGP as the re-coded tiles, OBP by the colours' brightness
+fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
+            ld de, f_strip
+            ld bc, 32
+            call memcpy
+            ld a, [f_props + 1]
+            ld e, 1
+            call .map3
+            ld a, [f_props + 2]
+            ld e, 5
+            call .map3
+            ld a, [f_props + 3]
+            ld e, 9
+            call .map3
+            ld a, [f_props + 4]
+            ld e, $19
+            call .map3
+            ld a, [f_props + 5]
+            ld e, $1D
+            call .map3
+            xor a
+            ld [f_strip + 13], a
+            ld a, $02
+            ld [f_strip + 14], a
+            ld a, $30
+            ld [f_strip + 15], a
+            ld hl, save_page + $100         ; the leader's colour (00/83A0) -> colours $12, $16
+            ld b, 4
+.ld:        inc hl
+            ld a, [hl-]
+            and $E0
+            jr z, .lf
+            ld a, l
+            add a, $40
+            ld l, a
+            dec b
+            jr nz, .ld
+            ld l, 0
+.lf:        ld a, [hl]
+            and $0F
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, FD_CPAL
+            add hl, de
+            ld a, [hl+]
+            ld [f_strip + $12], a
+            ld a, [hl]
+            ld [f_strip + $16], a
+            ld hl, f_strip                  ; BG 0-3 -> pal_buf 0-31, sprites 0-3 -> pal_buf 64-95
+            ld de, pal_buf
+            ld b, 16
+            call .rgb
+            ld de, pal_buf + 64
+            ld b, 16
+            call .rgb
+            ld a, $E4                       ; the plain Game Boy
+            ld [dmg_b0], a
+            ld a, [f_strip + $11]
+            ld b, a
+            ld a, [f_strip + $12]
+            ld c, a
+            ld a, [f_strip + $13]
+            call .obp
+            ld [dmg_o0], a
+            ld a, [f_strip + $15]
+            ld b, a
+            ld a, [f_strip + $16]
+            ld c, a
+            ld a, [f_strip + $17]
+            call .obp
+            ld [dmg_o1], a
+            ret
+.map3:      ld l, a                         ; colours 00/8E00, 8E80, 8F00 + A -> f_strip + E
+            ld h, 0
+            ld bc, FD_MPAL
+            add hl, bc
+            push hl
+            ld d, 0
+            ld hl, f_strip
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+            ld a, [hl]
+            ld [de], a
+            inc de
+            ld bc, $80
+            add hl, bc
+            ld a, [hl]
+            ld [de], a
+            inc de
+            add hl, bc
+            ld a, [hl]
+            ld [de], a
+            ret
+.rgb:       ld a, [hl+]
+            push hl
+            and $3F
+            add a, a
+            ld l, a
+            ld h, high(FD_RGB)
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl]
+            ld [de], a
+            inc de
+            pop hl
+            dec b
+            jr nz, .rgb
+            ret
+.obp:       push af                         ; B, C, A = colours 1-3 -> OBP (colour 0 clear)
+            ld a, b
+            call .sh
+            add a, a
+            add a, a
+            ld d, a
+            ld a, c
+            call .sh
+            swap a
+            or d
+            ld d, a
+            pop af
+            call .sh
+            rrca
+            rrca
+            or d
+            ret
+.sh:        and $3F
+            add a, low(FD_SSH)
+            ld l, a
+            ld h, high(FD_SSH)
+            ld a, [hl]
+            ret
+
+; ---- fades (FF2's 0F/DDA4 steps: darker, two frames each)
+fld_fadeout: ld a, [fade_lv]
+            cp 3
+            ret nc
+            inc a
+.l:         push af
+            ld [fade_lv], a
+            call pal_upd
+            call wait_vbl
+            call wait_vbl
+            pop af
+            inc a
+            cp 4
+            jr nz, .l
+            ret
+fld_fadein: ld a, 2
+.l:         push af
+            ld [fade_lv], a
+            call pal_upd
+            call fld_sprites
+            call wait_vbl
+            call wait_vbl
+            pop af
+            dec a
+            cp $FF
+            jr nz, .l
+            ret
+
+; ---- sprites hidden
+fld_hide:   ld hl, oam_buf
+            ld b, 160
+            xor a
+.l:         ld [hl+], a
+            dec b
+            jr nz, .l
+            ret
+
+; ---- the sprites (0F/E30C): the party, then people (moving them: 03/AF4A), the rest hidden
+fld_sprites: ld hl, oam_buf
+            ld a, [f_sx]                    ; the party (0F/E073): x $70, y $6C; frame (sub & 8) |
+            and a                           ;   facing's offset (0F/E31F) into 0F/E32F
+            jr nz, .s
+            ld a, [f_sy]
+.s:         and 8
+            ld b, a
+            ld a, [f_face]
+            ld e, a
+            ld d, 0
+            push hl
+            ld hl, FD_PFACE
+            add hl, de
+            ld a, [hl]
+            or b
+            ld e, a
+            ld hl, FD_PFRM
+            add hl, de
+            ld d, h
+            ld e, l                         ; DE = the frame's 4 (tile, flags)
+            pop hl
+            ld a, [f_p43]
+            ld [f_pri], a
+            ld bc, $706C
+            xor a
+            call spr4
+            call npc_all
+            ld a, l                         ; hide the rest
+.h:         cp 160
+            ret nc
+            ld [hl], 0
+            inc l
+            inc l
+            inc l
+            inc l
+            ld a, l
+            jr .h
+
+; four sprites at HL from the frame at DE: B = NES x, C = NES y (sprite y, drawn a line lower), A =
+; tile base, f_pri = priority bits (4 top halves, $12 bottom halves). Order TL, BL, TR, BR
+; (03/A902). NES flags -> GB: palette (Color bits 0-1, plain Game Boy OBP by bit 0), flips, behind BG
+spr4:       ld [f_tb], a
+            xor a
+            call .one                       ; TL (x, y)
+            ld a, c
+            add a, 8
+            ld c, a
+            ld a, 1
+            call .one                       ; BL
+            ld a, c
+            sub 8
+            ld c, a
+            ld a, b
+            add a, 8
+            ld b, a
+            xor a
+            call .one                       ; TR
+            ld a, c
+            add a, 8
+            ld c, a
+            ld a, 1
+            call .one                       ; BR
+            ret
+.one:       ld [f_half], a
+            ld a, l                         ; (no room: dropped)
+            cp 160
+            jr nc, .skip
+            ld a, c                         ; visible on the Game Boy screen? NES y 32-190, x 33-199
+            cp 32
+            jr c, .skip
+            cp 191
+            jr nc, .skip
+            ld a, b
+            cp 33
+            jr c, .skip
+            cp 200
+            jr nc, .skip
+            ld a, c
+            sub 31
+            ld [hl+], a
+            ld a, b
+            sub 32
+            ld [hl+], a
+            push bc
+            ld a, [de]                      ; tile, NES flags
+            inc de
+            push hl
+            ld hl, f_tb
+            add a, [hl]
+            pop hl
+            ld [hl+], a
+            ld a, [de]
+            inc de
+            ld b, a
+            ld a, [f_half]                  ; behind the BG: top halves by bit 2, bottom by $12
+            and a
+            ld a, [f_pri]
+            jr nz, .bot
+            and $04
+            jr .pr
+.bot:       and $12
+.pr:        jr z, .np
+            ld a, b
+            xor $20
+            ld b, a
+.np:        ld a, b                         ; GB attributes
+            and 3
+            ld c, a
+            bit 0, a
+            jr z, .p0
+            set 4, c
+.p0:        bit 6, b
+            jr z, .nh
+            set 5, c
+.nh:        bit 7, b
+            jr z, .nv
+            set 6, c
+.nv:        bit 5, b
+            jr z, .nb
+            set 7, c
+.nb:        ld a, c
+            ld [hl+], a
+            pop bc
+            ret
+.skip:      inc de
+            inc de
+            ret
+
+; ---- people: each frame their steps and sprites (03/B10D, 03/B15E), then one random move (03/AF91).
+; HL = the OAM pointer (returned past their sprites)
+npc_all:    ld a, l
+            ld [f_oam], a
+            xor a
+.l:         ld [f_nk], a
+            swap a
+            ld l, a
+            ld h, high(npc)
+            ld a, [hl]
+            and a
+            call nz, npc_upd
+            ld a, [f_nk]
+            inc a
+            cp NPC_N
+            jr nz, .l
+            call npc_rand
+            ld a, [f_oam]
+            ld l, a
+            ld h, high(oam_buf)
+            ret
+
+; person f_nk (HL = its record: L = 16 k, so fields are L | n)
+npc_upd:    ld a, l
+            ld [f_nb], a
+            ld a, [f_nk]                    ; DE = its $7400 bytes
+            add a, a
+            add a, a
+            add a, low(npc2)
+            ld e, a
+            ld d, high(npc2)
+            ld a, l                         ; talked to: every frame; else every (anim speed)
+            or $0D
+            ld l, a
+            ld a, [hl]
+            and a
+            jr nz, .mv
+            inc e
+            inc e
+            ld a, [de]
+            dec e
+            dec e
+            ld b, a
+            ld a, [frames]
+            and b
+            jr nz, .draw
+.mv:        ld a, [f_nb]
+            or 8
+            ld l, a
+            ld a, [hl+]                     ; x speed
+            and a
+            jr z, .vy
+            ld b, a
+            ld a, l
+            and $F0
+            or 6
+            ld l, a
+            ld a, [hl]
+            add a, b
+            and $0F
+            ld [hl], a
+            jr nz, .draw
+            call .stop
+            or 2
+            ld l, a
+            ld a, [hl]                      ; x = dest x
+            set 2, l
+            ld [hl], a
+            jr .draw
+.vy:        ld a, [hl]                      ; y speed
+            and a
+            jr z, .draw
+            ld b, a
+            ld a, l
+            and $F0
+            or 7
+            ld l, a
+            ld a, [hl]
+            add a, b
+            and $0F
+            ld [hl], a
+            jr nz, .draw
+            call .stop
+            or 3
+            ld l, a
+            ld a, [hl]                      ; y = dest y
+            set 2, l
+            ld [hl], a
+.draw:      ld a, [f_nb]                    ; (03/B15E) mid-step: the shown priority bits from the cell
+            or 6
+            ld l, a
+            ld a, [hl+]
+            or [hl]
+            cp 8
+            jr nz, .np
+            ld a, [de]
+            inc e
+            ld [de], a
+            dec e
+.np:        inc e
+            ld a, [de]
+            ld [f_pri], a
+            ld a, [f_nb]                    ; y on the view
+            or 5
+            ld l, a
+            ld b, [hl]
+            set 1, l
+            ld c, [hl]
+            ld a, [f_y]
+            ld d, a
+            ld a, [f_sy]
+            ld e, a
+            call rel_y
+            ret c
+            cp $E8
+            ret nc
+            sub 3
+            ld [f_ny], a
+            ld a, [f_nb]                    ; x
+            or 4
+            ld l, a
+            ld b, [hl]
+            set 1, l
+            ld c, [hl]
+            ld a, [f_x]
+            ld d, a
+            ld a, [f_sx]
+            ld e, a
+            call rel_x
+            ret c
+            cp $F8
+            ret nc
+            ld [f_nx], a
+            ld a, [f_nb]                    ; the frame: facing the party while talked to, else by
+            or $0D                          ;   the animation type
+            ld l, a
+            bit 7, [hl]
+            jr z, .an
+            res 7, [hl]
+            ld a, [f_face]
+            ld e, $10                       ; (party right -> their left frames, left -> right,
+            rrca                            ;   down -> up, up -> down)
+            jr c, .fr
+            ld e, $00
+            rrca
+            jr c, .fr
+            ld e, $30
+            rrca
+            jr c, .fr
+            ld e, $20
+            jr .fr
+.an:        ld a, [f_nb]
+            or 1
+            ld l, a
+            ld a, [hl]
+            and $E0
+            jr z, .walk
+            cp $C0
+            jr z, .t2
+            bit 6, a
+            jr nz, .t3
+            xor a
+            jr .add
+.t2:        ld a, [frames]
+            rrca
+            and 8
+            jr .add
+.t3:        ld a, [frames]
+            and $10
+            jr .add
+.walk:      ld a, [f_nb]
+            or 6
+            ld l, a
+            ld a, [hl+]
+            or [hl]
+            add a, a
+            and 8
+.add:       ld b, a
+            ld a, [f_nb]
+            or $0E
+            ld l, a
+            ld a, [hl]
+            add a, b
+            ld e, a
+.fr:        ld d, 0                         ; DE = the frame's 4 (tile, flags)
+            ld hl, FD_ANIM
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, [f_nk]
+            ld c, a
+            ld b, 0
+            ld hl, npc_tb
+            add hl, bc
+            ld a, [hl]
+            push af
+            ld a, [f_nx]
+            ld b, a
+            ld a, [f_ny]
+            ld c, a
+            ld a, [f_oam]
+            ld l, a
+            ld h, high(oam_buf)
+            pop af
+            call spr4
+            ld a, l
+            ld [f_oam], a
+            ret
+.stop:      ld a, [f_nb]                    ; speeds, direction, talk flags 0; A = the record's L
+            or 8
+            ld l, a
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            set 2, l                        ; (9 | 4 = $D)
+            ld [hl], a
+            dec l
+            ld [hl], a
+            ld a, [f_nb]
+            ret
+
+; B = cell, C = sub, D = view cell, E = view sub -> A = low byte of 16 (B - D) + C - E (- 1 for y),
+; carry when the result (mod 1024) >= 256
+rel_y:      ld a, c
+            scf
+            sbc a, e
+            jr rel2
+rel_x:      ld a, c
+            sub e
+rel2:       ld c, a
+            ld a, b
+            sbc a, d
+            and $3F
+            cp $10
+            ccf
+            ret c
+            swap a
+            ld b, a
+            ld a, c
+            and $0F
+            or b
+            ret
+
+; one random step (03/AF91): the next person in turn, when free to move and their wait is over
+npc_rand:   ld a, [f_ev]
+            and a
+            ret nz
+            ld a, [f_npck]
+            add a, $10
+            and $F0
+            cp $C0
+            jr c, .k
+            xor a
+.k:         ld [f_npck], a
+            ld l, a
+            ld h, high(npc)
+            ld a, [hl]
+            and a
+            ret z
+            inc hl
+            ld a, [hl-]
+            and $80
+            ld b, a
+            ld a, l
+            add a, $0C
+            ld e, a
+            ld d, h
+            ld a, [de]
+            or b
+            ret nz
+            dec e                           ; wait
+            ld a, [de]
+            and a
+            jr z, .go
+            dec a
+            ld [de], a
+            ret
+.go:        inc hl
+            inc hl
+            ld a, [hl+]
+            ld [f_tx], a
+            ld a, [hl-]
+            ld [f_ty], a
+            dec hl
+            dec hl                          ; HL = the record
+            ld a, [f_rng]
+            inc a
+            ld [f_rng], a
+            ld e, a
+            ld d, high(FD_RNG)
+            ld a, [de]
+            ; fall through
+; move the person at HL in direction A & 3 (03/AFD2: 0 right, 1 left, 2 down, 3 up)
+npc_move:   and 3
+            ld c, a
+            cp 2
+            jr c, .h
+            ld a, [f_ty]
+            jr nz, .u
+            inc a
+            jr .v
+.u:         dec a
+.v:         and $3F
+            ld [f_ty], a
+            jr .chk
+.h:         ld a, [f_tx]
+            and a
+            bit 0, c
+            jr nz, .l
+            inc a
+            jr .w
+.l:         dec a
+.w:         and $3F
+            ld [f_tx], a
+.chk:       push hl
+            push bc
+            call npc_free
+            pop bc
+            pop hl
+            ret c
+            ld a, c
+            ld b, h
+            and a
+            jr z, .mr
+            dec a
+            jr z, .ml
+            dec a
+            jr z, .md
+            ld a, l                         ; up: dest y = y, speed -1, sub 15
+            add a, 3
+            ld c, a
+            ld a, [f_ty]
+            ld [bc], a
+            inc c
+            inc c
+            ld [bc], a
+            ld a, l
+            add a, 9
+            ld c, a
+            ld a, $FF
+            ld [bc], a
+            dec c
+            dec c
+            ld a, $0F
+            ld [bc], a
+            ld d, 4
+            ld e, $30
+            jr .set
+.md:        ld a, l
+            add a, 3
+            ld c, a
+            ld a, [f_ty]
+            ld [bc], a
+            ld a, l
+            add a, 9
+            ld c, a
+            ld a, 1
+            ld [bc], a
+            ld d, 8
+            ld e, $20
+            jr .set
+.ml:        ld a, l
+            add a, 4
+            ld c, a
+            ld a, [f_tx]
+            ld [bc], a
+            dec c
+            dec c
+            ld [bc], a
+            ld a, l
+            add a, 8
+            ld c, a
+            ld a, $FF
+            ld [bc], a
+            dec c
+            dec c
+            ld a, $0F
+            ld [bc], a
+            ld d, 2
+            ld e, $10
+            jr .set
+.mr:        ld a, l
+            add a, 2
+            ld c, a
+            ld a, [f_tx]
+            ld [bc], a
+            ld a, l
+            add a, 8
+            ld c, a
+            ld a, 1
+            ld [bc], a
+            ld d, 1
+            ld e, $00
+.set:       ld a, l                         ; direction, frames, wait = movement speed
+            add a, $0C
+            ld c, a
+            ld a, d
+            ld [bc], a
+            ld a, l
+            add a, $0E
+            ld c, a
+            ld a, e
+            ld [bc], a
+            ld a, l
+            swap a
+            add a, a
+            add a, a
+            add a, low(npc2) + 3
+            ld c, a
+            ld b, high(npc2)
+            ld a, [bc]
+            push af
+            ld a, l
+            add a, $0B
+            ld c, a
+            ld b, h
+            pop af
+            ld [bc], a
+            ret
+
+; may a person step to (f_tx, f_ty)? (03/B0C0) carry: no. Not the party's cell (where it is
+; going), a free tile (properties & $F9 = 0), no one else's destination; HL = the person
+npc_free:   ld a, [f_ev]
+            and a
+            jr nz, .props
+            ld a, [f_tx]
+            ld b, a
+            ld a, [f_mx]
+            cp b
+            jr nz, .np
+            ld a, [f_ty]
+            ld b, a
+            ld a, [f_my]
+            cp b
+            jr z, .no
+.np:        push hl
+            call .tp
+            pop hl
+            and $F9
+            jr nz, .no
+            ld de, npc
+            ld b, NPC_N
+.o:         ld a, e
+            cp l
+            jr z, .on
+            ld a, [de]
+            and a
+            jr z, .on
+            push de
+            inc de
+            inc de
+            ld a, [f_tx]
+            ld c, a
+            ld a, [de]
+            cp c
+            jr nz, .od
+            inc de
+            ld a, [f_ty]
+            ld c, a
+            ld a, [de]
+            cp c
+            jr nz, .od
+            pop de
+            jr .no
+.od:        pop de
+.on:        ld a, e
+            add a, 16
+            ld e, a
+            dec b
+            jr nz, .o
+            jr .ok
+.props:     push hl
+            call .tp
+            pop hl
+.ok:        ld a, [f_tpr]                   ; (the destination's priority bits -> $7400)
+            and 6
+            push af
+            ld a, l
+            swap a
+            add a, a
+            add a, a
+            add a, low(npc2)
+            ld e, a
+            ld d, high(npc2)
+            pop af
+            ld [de], a
+            and a
+            ret
+.no:        scf
+            ret
+.tp:        ld a, [f_tx]                    ; A = the tile properties' first byte at (f_tx, f_ty);
+            ld b, a                         ;   kept in f_tmp + 2
+            ld a, [f_ty]
+            ld c, a
+            call map_mt
+            add a, a
+            ld l, a
+            ld h, high(tprop)
+            ld a, [hl]
+            ld [f_tpr], a
+            ret

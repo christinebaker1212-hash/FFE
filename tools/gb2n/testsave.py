@@ -32,6 +32,9 @@ def main():
     page = bytearray(0x300)
     b0 = rom.bank(0)
     tmpl = b0[0x1100:0x1100 + 0x80]                         # (Minwu's join template: records 1 and 2)
+    page[0x00:0x20] = b0[0x0AE0:0x0B00]                     # a new game's start (00/9C51): $6000-$601F,
+    page[0x40:0x60] = b0[0x0AC0:0x0AE0]                     #   event switches,
+    page[0x20:0x40] = b'\xff' * 0x20                        #   treasure switches (set: not opened)
     page[0x1C:0x1F] = (124580).to_bytes(3, 'little')        # gil
     for k, kw in enumerate(['Mythril', 'Great Battleship', 'Wild Rose', 'Palamecia', 'Airship', "Goddess's Bell",
                             'Sunfire', 'Mysidia', 'Book of Ultima']):

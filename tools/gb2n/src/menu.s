@@ -25,7 +25,13 @@ menu_main:  ld a, 1
 .loop:      call wait_frame
             ld a, [pad_new]
             ld b, a
-            ld a, [mm_cur]
+            and PAD_B | PAD_START           ; (from the field: B / Start back to it)
+            jr z, .stay
+            ld a, [f_on]
+            and a
+            jr z, .stay
+            jp fade_out
+.stay:      ld a, [mm_cur]
             bit 6, b                        ; up / down: round the list
             jr z, .nu
             dec a
@@ -94,6 +100,41 @@ menu_main:  ld a, 1
             jr .loop
 .back:      call mm_hand
             jr .loop
+
+; ---- from the field (bank_call, the screen faded out): the menus' palettes, hand and tile record
+; back, then the field menu; back to the field faded out
+menu_field: call ui_restore
+            jp menu_main
+order_field: call ui_restore
+            call order_run
+            jp fade_out
+ui_restore: ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (the field's party
+            ld hl, UG_HAND                  ;   graphics were there)
+            ld de, $8000
+            ld bc, 64
+            call far_copy
+            ld a, UIGFX_BANK
+            ld hl, UG_PALS
+            ld de, pal_buf
+            ld bc, 128
+            call far_copy
+            call cf_apply
+            ld a, %00111011
+            ld [dmg_b0], a
+            ld a, %00011000
+            ld [dmg_o0], a
+            ld [dmg_o1], a
+            ld hl, tsum                     ; (the field drew over the screen tiles)
+            ld bc, 2 * T_PRIV
+            xor a
+            call memset
+            ld a, $FF
+            ld [cur_x], a
+            xor a
+            ld [scr_quiet], a
+            ld a, 1
+            ld [menu_snd], a
+            ret
 
 ; the hand on the party (main menu shown): up / down, A -> A = member, B -> $FF (cursor memory)
 pick_member: ld a, [mm_mem]

@@ -46,6 +46,11 @@ menu_snd:   ds 1            ; 1: read_pad plays the menus' cursor sounds
 gr_cur:     ds 1            ; the shown screen's gradient list (its page: $D9 / $DC; 0: none)
 gr_next:    ds 1            ;   the next screen's (shown with it)
 gr_ptr:     ds 2            ; the next line's entry (the STAT handler)
+dmg_b0:     ds 1            ; the plain Game Boy's BGP, OBP0, OBP1 when shown (pal_send darkens
+dmg_o0:     ds 1            ;   them by fade_lv)
+dmg_o1:     ds 1
+scx_v:      ds 1            ; SCX / SCY written by the V-Blank handler (the field's camera)
+scy_v:      ds 1
 section wram, $CD40
 pal_out:    ds 128          ; the palettes sent (pal_buf at the fade's level)
 section wram, $D000
@@ -138,10 +143,14 @@ start:      di
             call memcpy
             ld a, %00111011                 ; DMG (FF2's indices): 0 outside black, 1 grey dark grey,
             ldh [rBGP], a                   ;   2 window inside black, 3 white
+            ld a, %00111011
+            ld [dmg_b0], a
             ld a, %00011000                 ; the hand (FF2's menu sprite palette 3: $00, $10, $30):
                                             ;   1 dark grey, 2 light grey, 3 white
             ldh [rOBP0], a
             ldh [rOBP1], a
+            ld [dmg_o0], a
+            ld [dmg_o1], a
             xor a
             ldh [rSCX], a
             ldh [rSCY], a
@@ -168,6 +177,10 @@ vblank:     push af
             push de
             push hl
             call hram_dma
+            ld a, [scx_v]
+            ldh [rSCX], a
+            ld a, [scy_v]
+            ldh [rSCY], a
             ld a, [vb_lcdc]
             and a
             jr z, .nf
@@ -400,13 +413,17 @@ pal_send:   xor a                           ; (V-Blank only)
             ldh a, [is_cgb]
             and a
             jr nz, .c
-            ld a, [fade_lv]                 ; the plain Game Boy: BGP by the fade's level
-            ld e, a
-            ld d, 0
-            ld hl, dmg_bgp
-            add hl, de
-            ld a, [hl]
+            ld a, [fade_lv]                 ; the plain Game Boy: BGP, OBP0, OBP1 darkened by the
+            ld e, a                         ;   fade's level (each shade + level, at most black)
+            ld a, [dmg_b0]
+            call dmg_dark
             ldh [rBGP], a
+            ld a, [dmg_o0]
+            call dmg_dark
+            ldh [rOBP0], a
+            ld a, [dmg_o1]
+            call dmg_dark
+            ldh [rOBP1], a
             ret
 .c:         ld a, $80
             ldh [rBCPS], a
@@ -425,8 +442,26 @@ pal_send:   xor a                           ; (V-Blank only)
             jr nz, .o
             ret
 fmask:      dw $3DEF, $1CE7, $0C63
-dmg_bgp:    db $37, $7B, $BF, $FF           ; colour 0 black, 1 light grey, 2 black (windows), 3
-                                            ;   white; then darker
+; A = a DMG palette, E = levels -> A with each shade + E (at most 3)
+dmg_dark:   ld d, a
+            ld c, 0
+            ld b, 4
+.l:         ld a, d
+            and 3
+            add a, e
+            cp 4
+            jr c, .s
+            ld a, 3
+.s:         or c
+            rrca
+            rrca
+            ld c, a
+            srl d
+            srl d
+            dec b
+            jr nz, .l
+            ld a, c
+            ret
 ; pal_out = pal_buf at fade_lv (each component >> level), sent at the next V-Blank
 pal_upd:    ldh a, [is_cgb]
             and a

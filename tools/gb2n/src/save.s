@@ -8,7 +8,7 @@
 ; is shown as damaged (it can be saved over).
 ; The screen: the chosen file's party (portraits, HP), gil and words above; the four files below.
 
-SV_SUMMARY = $DE00          ; each file's summary (64 bytes): state (0 empty, 1 in use, 2 damaged),
+SV_SUMMARY = $D800          ; each file's summary (64 bytes): state (0 empty, 1 in use, 2 damaged),
                             ;   portraits (4, $FF none), names (4 x 6), HP (4 x 2), gil (3), words
 SVS_PORT   = 1
 SVS_NAME   = 5

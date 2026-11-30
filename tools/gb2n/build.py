@@ -24,9 +24,11 @@ import asm_sm83
 import latin_font as LF
 import sound
 import gfx
+import fdata
 
 HDR, NBANK = 16, 0x4000
-CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS = 0, 1, 2, 3, 4, 5, 6
+CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA = 0, 1, 2, 3, 4, 5, 6, 7, 8
+FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
@@ -222,13 +224,24 @@ def main():
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE, MUS_BANK=MUS)
     sound.check(rom)
     consts.update(sound.consts(rom))
+    fbanks = {}
+    fdb, spr_loc, fnext, fst = fdata.place_all(rom, lambda b, a_, blob: fbanks.__setitem__(b, blob), FDATA_FIRST)
+    assert fnext <= ROM_BANKS, 'field data: %d banks' % fnext
+    consts.update(fdata.FD)
+    consts.update(FD_BANK=FDATA, SPR_BANK=spr_loc[0], SPR_ADDR=spr_loc[1])
+    ftest = [0, 0, 0]
+    if '--field' in a:                                         # (test builds: the field on map M at X, Y)
+        ftest = [int(v, 0) for v in a[a.index('--field') + 1].split(',')]
+    consts.update(F_MAP=ftest[0], F_X=ftest[1], F_Y=ftest[2])
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'snd.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'vwf.s')).read() + '\n'
+    src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
+    if '--field' in a: flags.add('F_TEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
         k = a.index('--sndtest')
         flags.add('SNDTEST')
@@ -253,12 +266,14 @@ def main():
     if '--sndtest' in a: place(banks, TESTSAVE, 0x4300, st)
     place(banks, PROPS, 0x4000, rom.bank(12)[0:0x400])        # FF2's armour / weapon tables (0C/8000, 0C/80F6)
     place(banks, MUS, 0x4000, sound.mus_bank(rom))            # FF2's songs and driver tables, the period table
+    place(banks, FDATA, 0x4000, fdb)                          # the field's data bank (fdata.py)
+    for b, blob in fbanks.items(): place(banks, b, 0x4000, blob)
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())
     open(out[:-3] + '.lab', 'w').write(''.join('%04x %s\n' % (v, n) for n, v in sorted(r.labels.items(), key=lambda x: x[1])
                                                if isinstance(v, int) and 0xC000 <= v < 0x10000))
-    print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b''))))
+    print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes; field: %s, banks %d-%d' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b'')), fst, FDATA_FIRST, fnext - 1))
 
 
 def bank1_source(files):

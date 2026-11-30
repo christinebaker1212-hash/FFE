@@ -1,0 +1,273 @@
+"""FF2 native field data, made at build time from the user's ROM (maps.py reads the formats; meanings
+from the everything8215/ff2 disassembly). Nothing here holds game data: everything comes from the ROM
+given, at build time.
+
+- Raw metamaps: each normal map's 32 x 32 metatiles as 0D/9D52 expands them, before the trigger
+  numbering (cells $39-$3F stay: the engine numbers them at load, as 00/9D52 does, because opened
+  chests depend on the save's treasure switches). 1 KB each, duplicates shared.
+- Tile sets ("combos"): the maps grouped by tileset, fill tile and BG palettes. Each combo lists the
+  (NES tile, palette) pairs its metatiles use; a pair is one Game Boy tile id (<= 128). On the Color the
+  tile keeps FF2's colour indices and the palette goes in its attribute; on the plain Game Boy the tile
+  is re-coded at load to four shades by the brightness of that palette's colours (one shade map per
+  palette, worked out here). A combo holds: the metatile corner table (130 metatiles x 4 tile ids:
+  0-127 FF2's metatiles, 128 / 129 the opened door's two halves, 0F/D01E), each pair's source tile and
+  palette, the shade maps, the door pairs per palette.
+- Group graphics: the 110 NES map tiles of each tileset / fill (0F/E528), GB format.
+- The data bank: map properties (00/A000), native headers, tile properties (00/8B00), people tables
+  (00/B500, 00/BE00, 00/8D00, 03/BE00), positions (00/B000-B4FF), palettes (00/8380, 00/83A0,
+  00/8E00), sprite frames (03/B22F, 0F/E31F, 0F/E32F), the NES colours as RGB555, the brightness
+  shade of each NES colour (sprites on the plain Game Boy).
+"""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import maps as M
+import gfx
+
+NMAPS = 256
+NPAIR = 128
+
+
+def nes2gb(t):
+    return bytes(b for r in range(8) for b in (t[r], t[8 + r]))
+
+
+def rgb(c):
+    v = M.nes_rgb()[c & 0x3F]
+    return (v >> 16) & 255, (v >> 8) & 255, v & 255
+
+
+def lum(c):
+    r, g, b = rgb(c)
+    if (c & 0x0F) >= 0x0D: return 0.0
+    return 0.299 * r + 0.587 * g + 0.114 * b
+
+
+def shade_levels(colours):
+    """colour -> DMG shade (0 white .. 3 black) for a set of NES colours: distinct brightnesses in
+    order, split into four groups at the largest gaps"""
+    ls = sorted(set(round(lum(c)) for c in colours))
+    if len(ls) <= 4:
+        groups = [[v] for v in ls]
+    else:
+        gaps = sorted(range(1, len(ls)), key=lambda i: ls[i] - ls[i - 1], reverse=True)[:3]
+        cut = sorted(gaps)
+        groups, s = [], 0
+        for c in cut + [len(ls)]:
+            groups.append(ls[s:c]); s = c
+    n = len(groups)
+    rank = {}
+    for gi, g in enumerate(groups):          # darkest group -> 3; spread over 3..0
+        sh = 3 - round(gi * 3 / max(1, n - 1)) if n > 1 else 0
+        for v in g: rank[v] = sh
+    return {c: rank[round(lum(c))] for c in colours}
+
+
+def door_cells(rom, m, mm, tp):
+    """cells whose metatile is a door (tile property $44: $10-$3F with bits $30 = $20 / $30)"""
+    out = []
+    for y in range(32):
+        for x in range(32):
+            c = mm[y][x]
+            if c >= 0x39: continue
+            p = tp[2 * c]
+            if 0x10 <= p < 0x40 and (p & 0x30) >= 0x20: out.append((x, y))
+    return out
+
+
+class Field:
+    def __init__(self, rom):
+        self.rom = rom
+        b0 = rom.bank(0)
+        self.b0 = b0
+        self.metamaps = []                    # unique raw metamaps (1024 bytes)
+        self.map_mm = []
+        self.combos = []                      # (key, maps)
+        self.map_combo = []
+        self.groups = {}
+        self.map_group = []
+        mmidx, cidx = {}, {}
+        for m in range(NMAPS):
+            mm = M.metamap(rom, m)
+            raw = bytes(c for r in mm for c in r)
+            if raw not in mmidx:
+                mmidx[raw] = len(self.metamaps); self.metamaps.append(raw)
+            self.map_mm.append(mmidx[raw])
+            gk = (M.tileset(rom, m), b0[0x3000 + m] & 0xE0)
+            self.groups.setdefault(gk, len(self.groups))
+            self.map_group.append(self.groups[gk])
+            pal = tuple(M.palettes(rom, m)[:16])
+            ck = (gk, pal)
+            if ck not in cidx:
+                cidx[ck] = len(self.combos); self.combos.append((ck, []))
+            self.combos[cidx[ck]][1].append(m)
+            self.map_combo.append(cidx[ck])
+
+    def group_tiles(self, gk):
+        """110 GB tiles of a group (a map of it as representative)"""
+        m = self.map_group.index(self.groups[gk])
+        c = M.bg_chr(self.rom, m)
+        return b''.join(nes2gb(c[16 * t:16 * t + 16]) for t in range(0x6E))
+
+    def attrs(self, m):
+        """metatile palettes of map m (fill tile attribute for $16 / $38: 00/9F06)"""
+        mt, bl, at, tp = M.tables(self.rom, m)
+        a = [x & 3 for x in at]
+        f = self.b0[0x03C2 + (self.b0[0x3000 + m] >> 5)] & 3
+        a[0x16] = a[0x38] = f
+        return mt, a, tp
+
+    def combo_data(self, k):
+        """corner table (130 x 4), pairs [(tile, pal)], shade maps (4 bytes), door ids (4 x 8)"""
+        (gk, pal), maps_ = self.combos[k]
+        m0 = maps_[0]
+        mt, a, tp = self.attrs(m0)
+        pairs, pid = [], {}
+
+        def get(t, p):
+            if (t, p) not in pid:
+                pid[(t, p)] = len(pairs); pairs.append((t, p))
+            return pid[(t, p)]
+        used = set(range(0x40, 0x80)) | {0x38, 0x16}
+        doorp = set()
+        for m in maps_:
+            mm = M.metamap(self.rom, m)
+            used |= set(c for r in mm for c in r if c < 0x39)
+            for x, y in door_cells(self.rom, m, mm, tp):
+                doorp.add(a[mm[y][x]])
+                up = mm[y - 1][x] if y > 0 else 0x38
+                doorp.add(a[up if up < 0x39 else 0x38])
+        corners = bytearray(130 * 4)
+        for c in sorted(used):
+            for q in range(4):
+                corners[c * 4 + q] = get(mt[c][q], a[c])
+        doors = bytearray(32)
+        for p in sorted(doorp):
+            for q, t in enumerate((0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11)):
+                doors[8 * p + q] = get(t, p)
+        p0 = min(doorp) if doorp else 0
+        for q in range(4):                    # (128 / 129: the door halves with the first palette)
+            corners[128 * 4 + q] = doors[8 * p0 + q]
+            corners[129 * 4 + q] = doors[8 * p0 + 4 + q]
+        assert len(pairs) <= NPAIR, 'combo %d: %d tiles' % (k, len(pairs))
+        sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
+        shades = bytearray(4)
+        for p in range(4):
+            v = 0
+            for i in range(4):
+                c = pal[0] if i == 0 else pal[4 * p + i]
+                v |= sl[c] << (2 * i)
+            shades[p] = v
+        return bytes(corners), pairs, bytes(shades), bytes(doors)
+
+    def combo_blob(self, k):
+        """corners (520) + shade maps (4) + doors (32) + count (1) + pairs (n x 2: tile, palette)"""
+        corners, pairs, shades, doors = self.combo_data(k)
+        out = bytearray(corners) + shades + doors + bytes([len(pairs)])
+        for t, p in pairs: out += bytes([t, p])
+        return bytes(out)
+
+
+def nes_rgb555():
+    out = bytearray()
+    for c in range(64):
+        out += gfx.w16(gfx.rgb5(rgb(c)))
+    return bytes(out)
+
+
+def spr_shades():
+    """NES colour -> plain Game Boy shade for sprites (0 white .. 3 black)"""
+    out = bytearray()
+    for c in range(64):
+        l = lum(c)
+        out.append(3 if l < 40 else 2 if l < 110 else 1 if l < 180 else 0)
+    return bytes(out)
+
+
+def sprite_gfx(rom):
+    """02/9B00-02/BFFF (map characters, people, misc. sprites) in GB format"""
+    b2 = rom.bank(2)
+    d = b2[0x1B00:0x4000]
+    return b''.join(nes2gb(d[i:i + 16]) for i in range(0, len(d), 16))
+
+
+# the data bank's layout (FD_* constants for the engine)
+FD = dict(FD_PROPS=0x4000, FD_HDR=0x5000, FD_TPROP=0x5800, FD_MNPC=0x5900, FD_SNPC=0x6200,
+          FD_NPCG=0x6300, FD_NPCS=0x6400, FD_INITX=0x6500, FD_INITY=0x6600, FD_ENT=0x6700,
+          FD_GPAL=0x6800, FD_CPAL=0x6820, FD_MPAL=0x6840, FD_RGB=0x6A00, FD_SSH=0x6A80,
+          FD_ANIM=0x6AC0, FD_PFRM=0x6B20, FD_PFACE=0x6B60, FD_MISC=0x6B70, FD_COMBO=0x6C00,
+          FD_GROUP=0x6E00, FD_MMAP=0x6F00, FD_RNG=0x7100, FD_RATE=0x7200)
+
+
+def data_bank(rom, f, combo_loc, group_loc, mm_loc):
+    """the field's data bank (layout FD above). combo_loc[k] = (bank, addr), group_loc[g] = (bank,
+    addr), mm_loc[i] = (bank, addr)"""
+    b0, b3, fix = rom.bank(0), rom.bank(3), rom.bank(31)
+    d = bytearray(b'\xff' * 0x4000)
+
+    def put(a, blob):
+        o = a - 0x4000
+        assert o + len(blob) <= 0x4000
+        d[o:o + len(blob)] = blob
+    put(FD['FD_PROPS'], b0[0x2000:0x3000])
+    hdr = bytearray()
+    for m in range(NMAPS):
+        h = bytearray(8)
+        k, g, i = f.map_combo[m], f.map_group[m], f.map_mm[m]
+        h[0], h[1], h[2] = k, g, i & 0xFF
+        h[3] = i >> 8
+        hdr += h
+    put(FD['FD_HDR'], hdr)
+    put(FD['FD_TPROP'], b0[0x0B00:0x0C00])
+    put(FD['FD_MNPC'], b0[0x3500:0x3E00])
+    put(FD['FD_SNPC'], b0[0x3E00:0x3EC0])
+    put(FD['FD_NPCG'], b0[0x0D00:0x0E00])
+    put(FD['FD_NPCS'], b3[0x3E00:0x3F00])
+    put(FD['FD_INITX'], b0[0x3000:0x3100])
+    put(FD['FD_INITY'], b0[0x3100:0x3200])
+    put(FD['FD_ENT'], b0[0x3400:0x3500])
+    put(FD['FD_GPAL'], b0[0x0380:0x03A0])
+    put(FD['FD_CPAL'], b0[0x03A0:0x03B2])
+    put(FD['FD_MPAL'], b0[0x0E00:0x0F80])
+    put(FD['FD_RGB'], nes_rgb555())
+    put(FD['FD_SSH'], spr_shades())
+    put(FD['FD_ANIM'], b3[0x322F:0x327F])
+    put(FD['FD_PFRM'], fix[0x232F:0x236F])
+    put(FD['FD_PFACE'], fix[0x231F:0x232F])
+    put(FD['FD_MISC'], fix[0x26C3:0x26D3])        # misc. sprite graphics pointers (0F/E6C3)
+    put(FD['FD_COMBO'], b''.join(bytes([b, a >> 8]) for b, a in combo_loc))
+    put(FD['FD_GROUP'], b''.join(bytes([b, a >> 8]) for b, a in group_loc))
+    put(FD['FD_RNG'], fix[0x3900:0x3A00])
+    put(FD['FD_RATE'], rom.bank(11)[0x0000:0x0100])   # random battle rate per map (0B/8000)
+    put(FD['FD_MMAP'], b''.join(bytes([b, a >> 8]) for b, a in mm_loc))
+    return bytes(d)
+
+
+def place_all(rom, place, first_bank):
+    """puts the field's data in banks from first_bank on; returns (data bank image, sprite bank,
+    next free bank, stats)"""
+    f = Field(rom)
+    bank, addr = first_bank, 0x4000
+    out = {}
+
+    def alloc(blob, align=0x100):
+        nonlocal bank, addr
+        n = (len(blob) + align - 1) // align * align
+        if addr + n > 0x8000:
+            bank += 1; addr = 0x4000
+        out.setdefault(bank, bytearray(b'\xff' * 0x4000))
+        out[bank][addr - 0x4000:addr - 0x4000 + len(blob)] = blob
+        loc = (bank, addr)
+        addr += n
+        return loc
+    combo_loc = [alloc(f.combo_blob(k)) for k in range(len(f.combos))]
+    gk = sorted(f.groups, key=lambda g: f.groups[g])
+    group_loc = [alloc(f.group_tiles(g)) for g in gk]
+    mm_loc = [alloc(raw) for raw in f.metamaps]
+    spr = sprite_gfx(rom)
+    if addr != 0x4000: bank += 1; addr = 0x4000
+    spr_loc = alloc(spr)
+    for b, img in out.items(): place(b, 0x4000, bytes(img))
+    nxt = bank + 1
+    db = data_bank(rom, f, combo_loc, group_loc, mm_loc)
+    return db, spr_loc, nxt, dict(combos=len(f.combos), groups=len(f.groups), metamaps=len(f.metamaps))

@@ -106,6 +106,17 @@ ui_boot:    ld a, UIGFX_BANK                ; shared tiles -> ids $E0-$FF ($8E00
             ld [scr_quiet], a
             call snd_init                   ; (sound on, the music clock)
             ei
+            if F_TEST                       ; (test builds: straight into the field)
+            ld a, LCDC_UI
+            ldh [rLCDC], a
+            ld a, 3
+            ld [fade_lv], a
+            call pal_upd
+            ld a, F_MAP
+            ld b, F_X
+            ld c, F_Y
+            jp field_start
+            endif
             jp menu_main
 
 ; ---- a new screen: everything outside a window, no texts, no hands, default accents
