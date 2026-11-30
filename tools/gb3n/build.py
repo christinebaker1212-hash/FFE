@@ -122,8 +122,9 @@ def pack(rom):
                 b = CHR_BANK0 + n // 4
                 banks.setdefault(b, bytearray(b'\xFF' * 0x4000))
                 c, _ = rom.bg_chr(mid, w)
-                banks[b][0x1000 * (n % 4):0x1000 * (n % 4) + 0x1000] = shadow_font(b''.join(
-                    nes2gb(c[16 * k:16 * k + 16]) for k in range(256)))     # (the box's letter shadow)
+                banks[b][0x1000 * (n % 4):0x1000 * (n % 4) + 0x1000] = shadow_font(shadow_font(b''.join(
+                    nes2gb(c[16 * k:16 * k + 16]) for k in range(256))), 0x76, 0x7A)    # (the box's letter
+                                                    #   shadow; FF3's E H M P X tiles too: "HP", "MP", "EXP")
             mp = rom.map_props(mid, w)
             li, ci = lay_ix[lk], chr_ix[ck]
             e = bytearray(64)

@@ -228,6 +228,7 @@ def pack(rom, rgb555):
     lo = bytes(int(r.replace('#', '1').replace('.', '0'), 2) for r in ar)   # $CA: the battle arrow
     b[0x2400 + (0xCA - 0x70) * 16:0x2400 + (0xCA - 0x70) * 16 + 16] = bytes(x for r in range(8) for x in (lo[r], 0xFF))
     b[0x2400:0x2400 + 144 * 16] = shadow_font(b[0x2400:0x2400 + 144 * 16], base=0x70)   # (letter shadow)
+    b[0x2400:0x2400 + 144 * 16] = shadow_font(b[0x2400:0x2400 + 144 * 16], 0x76, 0x7A, 0x70)   # (E H M P X)
     msg = ['This Game Pak is', 'designed only for', 'use with the Game', 'Boy Color\x7f', 'system.']
     out = bytearray()
     for k, l in enumerate(msg):
