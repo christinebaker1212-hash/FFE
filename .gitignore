@@ -5,3 +5,7 @@ roms/
 build/
 __pycache__/
 *.pyc
+*.ngc
+*.ngp
+*.npc
+*.7z
