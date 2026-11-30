@@ -1147,12 +1147,39 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld e, 6
             ld a, S_WHITE | S_COND
             FAR UI_BANK, tx_n
+            ld a, [bs_i]                    ; an ailment (status 1): current HP and its word in
+            call ent                        ;   place of the maximum, no MP
+            ld de, 8
+            add hl, de
+            ld a, [hl]
+            FAR UI_BANK, status_word
+            jr z, .hp
+            push de
             ld a, [bs_i]
             call ent
             ld de, $0A
             add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [bs_i]
+            add a, BS_WROW + 1
+            ld c, a
+            ld b, 116
+            ld a, S_WHITE | S_RIGHT | S_COND
+            FAR UI_BANK, tx_num
+            pop de
+            ld a, d
+            ld b, 120
+            ld d, S_GOLD | S_COND
+            FAR UI_BANK, tx_sys
+            jp .n
+.hp:        ld a, [bs_i]
+            call ent
+            ld de, $0A
+            add hl, de
             push hl
-            ld de, $0E - $0A                ; HP current / max (dead: Dead for the maximum)
+            ld de, $0E - $0A                ; HP current / max
             add hl, de
             ld a, [hl+]
             ld [bs_line + 2], a
