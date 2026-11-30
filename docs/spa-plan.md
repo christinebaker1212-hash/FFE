@@ -61,3 +61,22 @@ the owner's ROM byte for byte.
 4. Objects and badniks, then the zone's boss; then every zone.
 5. Special stages, title / menus / puzzle collection, sound, ending.
 6. Polish and Lot Check, then a whole-game audit.
+
+## Status
+- 2026-11-30: level viewer (step 2) done.
+- 2026-11-30 (later), step 3 started: Sonic plays on Neo South Island 1 (`tools/spa/src/plr.s`,
+  `coll.s`, `spr.s`; build data `tools/spa/sonic.py`). Our own SM83 code written from the
+  disassembly's player routines: standing, walking / running with the original's acceleration,
+  friction and slope gravity, rolling, skidding, look up / down (camera shift), spindash, jumping
+  (variable height), air control and drag, landing speed from the angle, the ground-following and
+  wall / floor / ceiling sensors (BGCollChk1-4 over the game's per-pixel collision tables, both
+  planes), balancing at edges, the animation scripts and the 16-angle running frames, the camera.
+  Sonic's frames: the two NGPC layers composed and cut into 8x16 sprites in 4 OBJ palettes (at
+  most 13 sprites, 7 on a line). The NGPC draws plane 1 in front of Sonic: those cells get the
+  GBC's BG priority (palette colour 0 = the colour behind the foreground).
+- Background streaming: the region drawn is 25 x 23 cells (2 past the screen on every side); the
+  BG map has a WRAM mirror copied by H-Blank DMA during the frame (no CPU, no V-Blank time); new
+  tiles go up by DMA in the V-Blank as far as it lasts. Checked in SameBoy: 0 lag frames, 0 VRAM
+  writes dropped, every checkpoint equal to a reference render of the level.
+- Not yet: rings (collection, animation), HUD, objects / badniks, springs, death and pits, water,
+  sound; the other zones.

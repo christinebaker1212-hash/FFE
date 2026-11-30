@@ -89,8 +89,19 @@ class Level:
                         self.uses[(k1[ry][rx], k2[ry][rx])] += 1
         self.cells = {}
         self.colsets = {}
-        for key in self.uses:
+        self.front = {}                         # plane 1's opaque pixels (the NGPC draws plane 1
+        for key in self.uses:                   #   in front of the player, plane 2 behind)
             px = merged_cell(self.tiles, self.n, self.p1, self.p2, self.bg, *key)
+            e1 = key[0]
+            t1 = e1 & 0x1FF
+            fm = [[False] * 8 for _ in range(8)]
+            if t1 < self.n:
+                for y in range(8):
+                    for x in range(8):
+                        sy = 7 - y if e1 & 0x4000 else y
+                        sx = 7 - x if e1 & 0x8000 else x
+                        fm[y][x] = self.tiles[t1][sy][sx] != 0
+            self.front[key] = fm
             cnt = Counter(c for row in px for c in row)
             if len(cnt) > 4:
                 px, keep = reduce4(px, cnt)
@@ -157,19 +168,66 @@ class Level:
                     n * min(dist(c, k) for k in self.pals[i]) for c, n in cnt.items()))
         return self
 
+    def priority(self):
+        """the GBC's BG priority for the foreground: a cell with plane-1 pixels gets it (its colours
+        1-3 cover sprites, colour 0 does not); each palette's colour 0 becomes the colour most of its
+        priority cells show behind the foreground, and a foreground pixel of that colour takes a copy
+        of it at another index (or the nearest other colour when the palette is full)"""
+        from collections import Counter
+        self.prio = {k: any(any(r) for r in self.front[k]) for k in self.cells}
+        back = [Counter() for _ in self.pals]   # behind the foreground, in priority cells
+        frnt = [Counter() for _ in self.pals]   # in the foreground
+        for k, pr in self.prio.items():
+            if not pr:
+                continue
+            p = self.cell_pal[k]
+            pal = self.pals[p]
+            for y in range(8):
+                for x in range(8):
+                    c = pal[self._near(self.cells[k][y][x], pal)]
+                    (frnt if self.front[k][y][x] else back)[p][c] += self.uses[k]
+        for i, pal in enumerate(self.pals):
+            if back[i]:
+                full = len(pal) >= 4
+                c0 = max(pal, key=lambda c: (back[i][c] - (frnt[i][c] if full else 0), -pal.index(c)))
+                pal.remove(c0)
+                pal.insert(0, c0)
+        self.dup = {}                           # palette -> index of colour 0's copy
+        for i, pal in enumerate(self.pals):
+            if len(pal) < 4 and frnt[i][pal[0]]:
+                pal.append(pal[0])
+                self.dup[i] = len(pal) - 1
+        for k, pr in self.prio.items():         # a foreground pixel left on colour 0: no priority
+            if pr and self.cell_pal[k] not in self.dup:
+                pal = self.pals[self.cell_pal[k]]
+                if any(self.front[k][y][x] and self._near(self.cells[k][y][x], pal) == 0
+                       for y in range(8) for x in range(8)):
+                    self.prio[k] = False
+        return self
+
+    def _near(self, c, pal):
+        return min(range(len(pal)), key=lambda i: (dist(c, pal[i]), i))
+
+    def gbc_index(self, key):
+        """the cell's 8 x 8 palette indices (0-3)"""
+        p = self.cell_pal[key]
+        pal = self.pals[p]
+        pr = getattr(self, 'prio', {}).get(key, False)
+        out = []
+        for y, row in enumerate(self.cells[key]):
+            r = []
+            for x, c in enumerate(row):
+                i = self._near(c, pal)
+                if pr and i == 0 and self.front[key][y][x]:
+                    i = self.dup[p]
+                r.append(i)
+            out.append(r)
+        return out
+
     def gbc_cell(self, key):
         """the cell as the GBC shows it: each colour the nearest of its palette's"""
         pal = self.pals[self.cell_pal[key]]
-        m = {}
-        out = []
-        for row in self.cells[key]:
-            r = []
-            for c in row:
-                if c not in m:
-                    m[c] = min(pal, key=lambda k: dist(c, k))
-                r.append(m[c])
-            out.append(r)
-        return out
+        return [[pal[i] for i in row] for row in self.gbc_index(key)]
 
     def stats(self):
         exact = sum(1 for k, s in self.colsets.items() if s <= set(self.pals[self.cell_pal[k]]))

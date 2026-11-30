@@ -9,17 +9,26 @@ section bank 0, $1000
 ; merged blocks' first bank, $4009 the cells' first bank; $4010 palettes; $4100 cell attributes;
 ; $4E00 the grid rows (bank, address).
 
-; WRAM 1 $D000: per cell its slot + 1 (0: none), 2 bytes (2048 cells)
+; WRAM 1 $D000: per cell (2048) its slot: low byte, then its map attribute (palette, bit 3 the
+; slot's bit 8 = VRAM bank) bit 7 = BG priority) with bit 6 set while it has a slot
 CELL_SLOT  = $D000
 ; WRAM 2: per slot its cell + 1 (2 bytes, $D000), its count of map cells (1 byte, $D400); the map's
-; slots: 32 x 32 x 2 bytes ($D800)
+; slots: 32 x 32 x 2 bytes ($D800), as CELL_SLOT (bit 6 clear: none)
 SLOT_CELL  = $D000
 SLOT_REF   = $D400
 MAP_SLOT   = $D800
-MAPQ       = $C200          ; V-Blank queue of map writes: address (2), tile, attribute
-MAPQ_MAX   = 63
-TILEQ      = $C300          ; queue of tile uploads: slot (2), bank, address (2)
-TILEQ_MAX  = 48
+; The BG map has a mirror in WRAM 0 (tiles MAPT, attributes MAPA), written by the frame; when it
+; changed it is copied to VRAM by H-Blank DMA during the next frame (tiles from line 0, attributes
+; from line 72: map_copy, stat_isr). The cells that change are always in the region's margin, 2 cells
+; past the screen on every side, so the copy never shows a half-made picture.
+; The queue of tile uploads (WRAM 3): a ring of 128 slot (2), bank, address (2) in 8 bytes, written
+; by the frame, read in the V-Blank as far as the V-Blank lasts (the rest in the next one).
+MAPT       = $C800
+MAPA       = $CC00
+TILEQ      = $D400
+IDBUF      = $C500          ; a line of cell ids (up to 32)
+RW         = 25             ; the drawn region: columns cx - 2 .. cx + 22, rows cy - 2 .. cy + 20
+RH         = 23
 
 view_main:  ld a, LVL_BANK
             ld [MBC5_BANKL], a
@@ -33,28 +42,76 @@ view_main:  ld a, LVL_BANK
             ld [mb_bank], a
             ld a, [$4009]
             ld [cl_bank], a
+            ld a, [$400A]
+            ld [lv_coll], a
+            ld a, [$400C]
+            ld [lv_h], a
+            ld a, [$400D]
+            ld [lv_h + 1], a
+            ld a, [lv_sx]                   ; width in pixels
+            ld l, a
+            ld a, [lv_sx + 1]
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, l
+            ld [lv_w], a
+            ld a, h
+            ld [lv_w + 1], a
             call bg_pals
-            ld a, low(START_X)
-            ld [cam_x], a
-            ld a, high(START_X)
-            ld [cam_x + 1], a
-            ld a, low(START_Y)
-            ld [cam_y], a
-            ld a, high(START_Y)
-            ld [cam_y + 1], a
-            call cam_clamp
+            call cells_init
+            call oam_init
+            call plr_init
+            call cam_follow
             call draw_all
             call flush_all                  ; (LCD off: everything at once)
             call set_scroll
-            ld a, %10000011                 ; LCD on, BG + sprites, tiles $8800 mode, map $9800
+            call spr_build
+            call hram_dma
+            call spr_upload
+            ld a, 72                        ; the line interrupt for the attributes copy
+            ldh [rLYC], a
+            ld a, $40
+            ldh [rSTAT], a
+            xor a
+            ldh [rIF], a
+            ld a, 3
+            ldh [rIE], a
+            ld a, %10000111                 ; LCD on, BG + 8x16 sprites, tiles $8800 mode, map $9800
             ldh [rLCDC], a
 .loop:      call wait_vbl
-            call flush                      ; the frame's VRAM work, in the V-Blank
+            call hram_dma                   ; the frame's VRAM work, in the V-Blank
+            call spr_upload
+            call flush
+            call map_copy                   ; (after every general DMA: one would stop it)
+            ld hl, $C0A0
+            call dbg_ly
             call set_scroll
             call read_pad
-            call cam_move
+            call pad_ngp
+            call plr_frame
+            ld hl, $C0A1
+            call dbg_ly
             call scroll_cells
+            ld hl, $C0A2
+            call dbg_ly
+            call spr_build
+            ld hl, $C0A3
+            call dbg_ly
             jr .loop
+; (test) the latest line reached since the V-Blank began, kept at [HL]
+dbg_ly:     ldh a, [rLY]
+            add a, 10
+            cp 154
+            jr c, .s
+            sub 154
+.s:         cp [hl]
+            ret c
+            ld [hl], a
+            ret
 
 ; the 8 BG palettes from the level header
 bg_pals:    ld a, $80
@@ -67,33 +124,6 @@ bg_pals:    ld a, $80
             jr nz, .p
             ret
 
-; Control Pad: 2 pixels a frame, 8 with A held
-cam_move:   ldh a, [pad]
-            ld c, 2
-            bit 4, a
-            jr z, .s
-            ld c, 8
-.s:         ld b, 0
-            bit 0, a
-            jr z, .l
-            ld hl, cam_x
-            call add16
-.l:         ldh a, [pad]
-            bit 1, a
-            jr z, .u
-            ld hl, cam_x
-            call sub16
-.u:         ldh a, [pad]
-            bit 2, a
-            jr z, .d
-            ld hl, cam_y
-            call sub16
-.d:         ldh a, [pad]
-            bit 3, a
-            jr z, cam_clamp
-            ld hl, cam_y
-            call add16
-            ; (fall through)
 ; the camera inside the level: 0 .. size * 32 - 160 / - 144
 cam_clamp:  ld a, [cam_x + 1]
             bit 7, a
@@ -167,8 +197,8 @@ set_scroll: ld a, [cam_x]
             ldh [rSCY], a
             ret
 
-; ---- the drawn region: columns dc0 .. dc0 + 20, rows dr0 .. dr0 + 18 (cell coordinates)
-; the camera's cell position -> cx, cy (16 bits each)
+; ---- the drawn region: columns dc0 .. dc0 + RW - 1, rows dr0 .. dr0 + RH - 1 (cell coordinates)
+; the camera's cell position - 2 -> cx, cy (16 bits each)
 cam_cells:  ld a, [cam_x]
             ld l, a
             ld a, [cam_x + 1]
@@ -179,6 +209,8 @@ cam_cells:  ld a, [cam_x]
             rr l
             srl h
             rr l
+            dec hl
+            dec hl
             ld a, l
             ld [cx], a
             ld a, h
@@ -193,10 +225,38 @@ cam_cells:  ld a, [cam_x]
             rr l
             srl h
             rr l
+            dec hl
+            dec hl
             ld a, l
             ld [cy], a
             ld a, h
             ld [cy + 1], a
+            ret
+
+; every cell without a slot; each cell's map attribute (palette) from the level header (LCD off)
+cells_init: ld a, LVL_BANK
+            ld [MBC5_BANKL], a
+            ld hl, $4100
+            ld de, CELL_SLOT
+            ld bc, 2048
+.c:         xor a
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            and $87
+            ld [de], a
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, .c
+            ld a, 2                         ; no slot in use, none on the map
+            ldh [rSVBK], a
+            ld hl, SLOT_CELL
+            ld bc, $1000
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
             ret
 
 ; the whole region at the camera (the first screen)
@@ -209,19 +269,13 @@ draw_all:   call cam_cells
             ld [dr0], a
             ld a, [cy + 1]
             ld [dr0 + 1], a
-            ld a, 19
+            ld a, RH
             ld [vk], a
             ld a, [dr0]
             ld [vy], a
             ld a, [dr0 + 1]
             ld [vy + 1], a
-.r:         ld a, [dc0]
-            ld [vx], a
-            ld a, [dc0 + 1]
-            ld [vx + 1], a
-            ld a, 21
-            ld [vn], a
-            call put_row
+.r:         call put_rowr
             call flush_all
             ld hl, vy
             call inc16
@@ -243,19 +297,23 @@ scroll_cells:
             jr c, .left
             or c
             jr z, .y
-            call col_left_out               ; right: column dc0 leaves, dc0 + 21 enters
+            ld a, [dc0]                     ; right: column dc0 leaves, dc0 + RW enters
+            ld [vx], a
+            ld a, [dc0 + 1]
+            ld [vx + 1], a
+            call col_out
             ld hl, dc0
             call inc16
             ld a, [dc0]
-            add a, 20
+            add a, RW - 1
             ld [vx], a
             ld a, [dc0 + 1]
             adc a, 0
             ld [vx + 1], a
             call put_col
             jr .x
-.left:      ld a, [dc0]                     ; left: column dc0 + 20 leaves, dc0 - 1 enters
-            add a, 20
+.left:      ld a, [dc0]                     ; left: column dc0 + RW - 1 leaves, dc0 - 1 enters
+            add a, RW - 1
             ld [vx], a
             ld a, [dc0 + 1]
             adc a, 0
@@ -279,7 +337,7 @@ scroll_cells:
             jr c, .up
             or c
             ret z
-            ld a, [dr0]                     ; down: row dr0 leaves, dr0 + 19 enters
+            ld a, [dr0]                     ; down: row dr0 leaves, dr0 + RH enters
             ld [vy], a
             ld a, [dr0 + 1]
             ld [vy + 1], a
@@ -287,15 +345,15 @@ scroll_cells:
             ld hl, dr0
             call inc16
             ld a, [dr0]
-            add a, 18
+            add a, RH - 1
             ld [vy], a
             ld a, [dr0 + 1]
             adc a, 0
             ld [vy + 1], a
             call put_rowr
             jr .y
-.up:        ld a, [dr0]                     ; up: row dr0 + 18 leaves, dr0 - 1 enters
-            add a, 18
+.up:        ld a, [dr0]                     ; up: row dr0 + RH - 1 leaves, dr0 - 1 enters
+            add a, RH - 1
             ld [vy], a
             ld a, [dr0 + 1]
             adc a, 0
@@ -310,71 +368,6 @@ scroll_cells:
             call put_rowr
             jr .y
 
-col_left_out:
-            ld a, [dc0]
-            ld [vx], a
-            ld a, [dc0 + 1]
-            ld [vx + 1], a
-            ; (fall through)
-; column vx of the region (rows dr0 .. dr0 + 18) released
-col_out:    ld a, [dr0]
-            ld [vy], a
-            ld a, [dr0 + 1]
-            ld [vy + 1], a
-            ld a, 19
-            ld [vn], a
-.c:         call cell_out
-            ld hl, vy
-            call inc16
-            ld hl, vn
-            dec [hl]
-            jr nz, .c
-            ret
-; row vy of the region (columns dc0 .. dc0 + 20) released
-row_out:    ld a, [dc0]
-            ld [vx], a
-            ld a, [dc0 + 1]
-            ld [vx + 1], a
-            ld a, 21
-            ld [vn], a
-.c:         call cell_out
-            ld hl, vx
-            call inc16
-            ld hl, vn
-            dec [hl]
-            jr nz, .c
-            ret
-; column vx placed (rows dr0 .. dr0 + 18)
-put_col:    ld a, [dr0]
-            ld [vy], a
-            ld a, [dr0 + 1]
-            ld [vy + 1], a
-            ld a, 19
-            ld [vn], a
-.c:         call cell_put
-            ld hl, vy
-            call inc16
-            ld hl, vn
-            dec [hl]
-            jr nz, .c
-            ret
-; row vy placed (columns dc0 .. dc0 + 20)
-put_rowr:   ld a, [dc0]
-            ld [vx], a
-            ld a, [dc0 + 1]
-            ld [vx + 1], a
-            ld a, 21
-            ld [vn], a
-; vn cells of row vy from column vx
-put_row:
-.c:         call cell_put
-            ld hl, vx
-            call inc16
-            ld hl, vn
-            dec [hl]
-            jr nz, .c
-            ret
-
 inc16:      inc [hl]
             ret nz
             inc hl
@@ -387,6 +380,7 @@ dec16:      ld a, [hl]
             dec [hl]
             ret
 
+; ---- a line of the region: a column (vx; rows dr0 ..) or a row (vy; columns dc0 ..)
 ; the map offset of cell (vx, vy): (vy & 31) * 32 + (vx & 31) -> HL (0-1023)
 map_ofs:    ld a, [vy]
             and 31
@@ -403,85 +397,513 @@ map_ofs:    ld a, [vy]
             ld l, a
             ret
 
-; the map cell (vx, vy) released: its slot's count down
-cell_out:   call map_ofs
+; column vx released: rows dr0 .. dr0 + RH - 1
+col_out:    ld a, [dr0]
+            ld [vy], a
+            ld a, [dr0 + 1]
+            ld [vy + 1], a
+            ld a, 32
+            jr line_out
+; row vy released: columns dc0 .. dc0 + RW - 1
+row_out:    ld a, [dc0]
+            ld [vx], a
+            ld a, [dc0 + 1]
+            ld [vx + 1], a
+            ld a, 1
+; the line's map cells from (vx, vy), A = 32 (down) or 1 (right): each slot's count down
+line_out:   ldh [t_step], a
+            call map_ofs
             add hl, hl
             ld de, MAP_SLOT
             add hl, de
             ld a, 2
             ldh [rSVBK], a
-            ld a, [hl+]                     ; slot + 1 (0: none)
+            ldh a, [t_step]
+            cp 1
+            ld b, RH
+            jr nz, .n
+            ld b, RW
+.n:         push hl
+            ld a, [hl+]                     ; slot (low), bit 6 of the next: in use
             ld e, a
             ld a, [hl]
-            ld d, a
-            or e
+            bit 6, a
             jr z, .x
-            dec de
+            and 8                           ; (bit 3: slot bit 8)
+            rrca
+            rrca
+            rrca
+            ld d, a
             ld hl, SLOT_REF
-            add hl, de                      ; (slots 0-511: SLOT_REF + slot)
+            add hl, de
             dec [hl]
-.x:         ld a, 1
+.x:         pop hl
+            ldh a, [t_step]                 ; next: + 64 bytes (wrapping in the 2 KB), or + 2 in
+            cp 1                            ;   the row of 64 bytes
+            jr z, .r
+            ld de, 64
+            add hl, de
+            ld a, h
+            and $07
+            or high(MAP_SLOT)
+            ld h, a
+            jr .d
+.r:         ld a, l
+            and $C0
+            ld c, a
+            ld a, l
+            add a, 2
+            and $3F
+            or c
+            ld l, a
+.d:         dec b
+            jr nz, .n
+            ld a, 1
             ldh [rSVBK], a
             ret
 
-; the level cell (vx, vy) put on the map: the merged block from the grid, its cell, the cell's slot
-; (a new one: the tile queued), the map write queued
-cell_put:   ld a, [vy + 1]                  ; outside the level: nothing
-            and a
-            jr nz, .no
-            ld a, [vy]
-            srl a
-            srl a                           ; block row
+; column vx placed: rows dr0 .. dr0 + RH - 1
+put_col:    ld a, [dr0]
+            ld [vy], a
+            ld a, [dr0 + 1]
+            ld [vy + 1], a
+            call fetch_col
+            ld a, 32
+            ld b, RH
+            jr line_put
+; row vy placed: columns dc0 .. dc0 + RW - 1
+put_rowr:   ld a, [dc0]
+            ld [vx], a
+            ld a, [dc0 + 1]
+            ld [vx + 1], a
+            call fetch_row
+            ld a, 1
+            ld b, RW
+
+; the line's cells (IDBUF, $FFFF: none) on the map from (vx, vy): each a slot (new: its tile
+; queued), the slot's count up, the map's slot and the map write queued
+line_put:   ldh [t_step], a
+            ld a, b
+            ldh [t_n], a
+            call map_ofs
+            ld a, l
+            ldh [t_ofs], a
+            ld a, h
+            ldh [t_ofs + 1], a
+            ld hl, IDBUF
+.c:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            push hl
+            and e
+            inc a
+            jr z, .none                     ; ($FFFF)
+            ld h, d                         ; CELL_SLOT (WRAM 1): slot low, attribute | in use
+            ld l, e
+            add hl, hl
+            ld bc, CELL_SLOT
+            add hl, bc
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            bit 6, b
+            call z, slot_new                ; (DE = the cell, HL = its CELL_SLOT + 1)
+            ld a, 2                         ; the slot's count up
+            ldh [rSVBK], a
+            ld a, b
+            and 8
+            rrca
+            rrca
+            rrca
+            ld h, a
+            ld l, c
+            ld de, SLOT_REF
+            add hl, de
+            inc [hl]
+            ldh a, [t_ofs]                  ; MAP_SLOT: the slot as CELL_SLOT has it
+            ld l, a
+            ldh a, [t_ofs + 1]
+            ld h, a
+            add hl, hl
+            ld de, MAP_SLOT
+            add hl, de
+            ld a, c
+            ld [hl+], a
+            ld [hl], b
+            ld a, 1                         ; the map mirror: tile, attribute
+            ldh [rSVBK], a
+            ldh a, [t_ofs]
+            ld l, a
+            ldh a, [t_ofs + 1]
+            add a, high(MAPT)
+            ld h, a
+            ld [hl], c
+            add a, 4                        ; (MAPA = MAPT + $400)
+            ld h, a
+            ld a, b
+            and $8F
+            ld [hl], a
+            ld a, 1
+            ld [map_dirty], a
+            jr .nx
+.none:      ld a, 2                         ; no cell: the map holds no slot there
+            ldh [rSVBK], a
+            ldh a, [t_ofs]
+            ld l, a
+            ldh a, [t_ofs + 1]
+            ld h, a
+            add hl, hl
+            ld de, MAP_SLOT
+            add hl, de
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            inc a
+            ldh [rSVBK], a
+.nx:        ldh a, [t_ofs]                  ; next map offset
+            ld l, a
+            ldh a, [t_step]
+            cp 1
+            jr z, .r
+            ld a, l
+            add a, 32
+            ldh [t_ofs], a
+            jr nc, .d
+            ldh a, [t_ofs + 1]
+            inc a
+            and 3
+            ldh [t_ofs + 1], a
+            jr .d
+.r:         ld a, l
+            and $E0
+            ld c, a
+            ld a, l
+            inc a
+            and 31
+            or c
+            ldh [t_ofs], a
+.d:         pop hl
+            ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            jp nz, .c
+            ret
+
+; a slot for cell DE (HL = its CELL_SLOT + 1, WRAM 1): the next one round the 512 with no map cell;
+; its old cell forgets it; the tile queued. Out: BC = slot low, attribute | in use (bit 6)
+slot_new:   push hl
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [slot_rr]
+            ld l, a
+            ld a, [slot_rr + 1]
+            ld h, a
+.f:         inc hl                          ; (slot_rr: the last one taken)
+            res 1, h
+            ld a, h
+            add a, high(SLOT_REF)
             ld b, a
+            ld c, l
+            ld a, [bc]
+            and a
+            jr nz, .f
+            ld a, l
+            ld [slot_rr], a
+            ld a, h
+            ld [slot_rr + 1], a
+            push hl                         ; (the slot)
+            add hl, hl                      ; its old cell (SLOT_CELL: cell + 1)
+            ld bc, SLOT_CELL
+            add hl, bc
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl]
+            ld b, a
+            ld a, e                         ; now this cell
+            add a, 1
+            dec hl
+            ld [hl+], a
+            ld a, d
+            adc a, 0
+            ld [hl], a
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, b
+            or c
+            jr z, .new
+            dec bc                          ; the old cell: no slot (its attribute kept)
+            ld h, b
+            ld l, c
+            add hl, hl
+            ld bc, CELL_SLOT + 1
+            add hl, bc
+            res 6, [hl]
+.new:       pop bc                          ; BC = slot
+            pop hl                          ; this cell: slot low; attribute | bank << 3 | in use
+            ld a, [hl]
+            and $87
+            bit 0, b
+            jr z, .b0
+            or 8
+.b0:        or $40
+            ld [hl-], a
+            ld [hl], c
+            push af
+            push bc
+            ld a, 3                         ; the tile queued: slot, cell bank + cell >> 10,
+            ldh [rSVBK], a                  ;   $4000 + 16 (cell & 1023)
+            ld a, [tileq_w]
+            ld l, a
+            inc a
+            and $7F
+            ld [tileq_w], a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, high(TILEQ)
+            ld h, a
+            ld a, c
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            ld a, d
+            srl a
+            srl a
+            ld b, a
+            ld a, [cl_bank]
+            add a, b
+            ld [hl+], a
+            ld a, d
+            and 3
+            ld b, a
+            ld a, e
+            sla a
+            rl b
+            sla a
+            rl b
+            sla a
+            rl b
+            sla a
+            rl b
+            ld [hl+], a
+            ld a, b
+            add a, $40
+            ld [hl], a
+            ld a, 1
+            ldh [rSVBK], a
+            pop bc
+            pop af
+            ld b, a
+            ret
+
+; ---- the cells of a line into IDBUF ($FFFF outside the level)
+; column vx from row vy, RH cells
+fetch_col:  ld hl, IDBUF
+            ld a, RH
+            ldh [t_n], a
+            ld a, [vx]                      ; the block column, the cell column in it
+            ld e, a
+            and 3
+            add a, a
+            ldh [t_cc], a
+            ld a, [vx + 1]
+            ld d, a
+            sra d
+            rr e
+            sra d
+            rr e
+            ld a, e
+            ldh [t_bx], a
+            ld a, d
+            ldh [t_bx + 1], a
+            ld a, [vy]
+            ld c, a
+            ld a, [vy + 1]
+            ld b, a                         ; BC = the row (16 bits)
+.blk:       push hl                         ; the block of row BC
+            push bc
+            ld a, b
+            and a
+            jr nz, .out
+            ld a, c
+            srl a
+            srl a
+            ld c, a
+            ldh a, [t_bx]
+            ld e, a
+            ldh a, [t_bx + 1]
+            ld d, a
+            call blk_ptr
+            jr c, .out
+            ldh a, [t_cc]                   ; + 2 column + 8 (row & 3)
+            add a, l
+            ld l, a
+            pop bc
+            push bc
+            ld a, c
+            and 3
+            add a, a
+            add a, a
+            add a, a
+            add a, l
+            ld l, a
+            ld d, h
+            ld e, l
+            pop bc
+            pop hl
+.cl:        ld a, [de]                      ; this block's cells down the column
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl+], a
+            ld a, e
+            add a, 7
+            ld e, a
+            ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            ret z
+            inc bc
+            ld a, c
+            and 3
+            jr nz, .cl
+            jr .blk
+.out:       pop bc
+            pop hl
+            ld a, $FF
+            ld [hl+], a
+            ld [hl+], a
+            ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            ret z
+            inc bc
+            jr .blk
+
+; row vy from column vx, RW cells
+fetch_row:  ld hl, IDBUF
+            ld a, RW
+            ldh [t_n], a
+            ld a, [vy + 1]
+            and a
+            jr nz, .alln
+            ld a, [vy]
+            ld c, a
+            and 3
+            add a, a
+            add a, a
+            add a, a
+            ldh [t_cc], a                   ; (8 (row & 3))
+            srl c
+            srl c
+            ld a, c
+            ldh [t_by], a
+            ld a, [vx]
+            ld e, a
+            ld a, [vx + 1]
+            ld d, a                         ; DE = the column (16 bits)
+.blk:       push hl
+            push de
+            ld a, e
+            ld b, d
+            sra b
+            rr e
+            sra b
+            rr e
+            ld d, b
+            and 3
+            add a, a
+            ldh [t_c2], a                   ; (2 (column & 3))
+            ldh a, [t_by]
+            ld c, a
+            call blk_ptr
+            jr c, .out
+            ldh a, [t_cc]
+            add a, l
+            ld l, a
+            ldh a, [t_c2]
+            add a, l
+            ld l, a
+            ld b, h
+            ld c, l
+            pop de
+            pop hl
+.cl:        ld a, [bc]                      ; this block's cells along the row
+            ld [hl+], a
+            inc bc
+            ld a, [bc]
+            ld [hl+], a
+            inc bc
+            ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            ret z
+            inc de
+            ld a, e
+            and 3
+            jr nz, .cl
+            jr .blk
+.out:       pop de
+            pop hl
+            ld a, $FF
+            ld [hl+], a
+            ld [hl+], a
+            ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            ret z
+            inc de
+            jr .blk
+.alln:      ld a, $FF
+            ld b, RW * 2
+.f:         ld [hl+], a
+            dec b
+            jr nz, .f
+            ret
+
+; the merged block at block column DE (16 bits, signed), block row C: HL = its 32 bytes, its ROM
+; bank mapped; carry: outside the level
+blk_ptr:    bit 7, d
+            jr nz, .out
             ld a, [lv_sy]
             dec a
-            cp b
-            jr c, .no
-            ld a, [vx]                      ; block column = vx >> 2 (16 bits)
+            cp c
+            jr c, .out
+            ld a, [lv_sx]
             ld l, a
-            ld a, [vx + 1]
-            ld h, a
-            srl h
-            rr l
-            srl h
-            rr l
-            ld a, [lv_sx]                   ; inside: column < sx
-            ld e, a
             ld a, [lv_sx + 1]
-            ld d, a
-            ld a, l
-            sub e
-            ld a, h
-            sbc d
-            jr nc, .no
-            push hl                         ; (the block column)
+            ld h, a
+            ld a, e
+            sub l
+            ld a, d
+            sbc h
+            jr nc, .out
             ld a, LVL_BANK                  ; the grid row: (bank, address) at $4E00 + 3 row
             ld [MBC5_BANKL], a
-            ld l, b
+            ld l, c
             ld h, 0
-            ld e, l
-            ld d, h
+            ld b, h
             add hl, hl
-            add hl, de
-            ld de, $4E00
-            add hl, de
+            add hl, bc
+            ld bc, $4E00
+            add hl, bc
             ld a, [hl+]
-            ld c, a                         ; grid bank
+            ld c, a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            pop de                          ; + 2 column
             add hl, de
             add hl, de
             ld a, c
             ld [MBC5_BANKL], a
-            ld a, [hl+]                     ; merged block id
-            ld e, a
+            ld a, [hl+]                     ; the merged block: bank mb_bank + id >> 9,
+            ld e, a                         ;   $4000 + 32 (id & 511)
             ld d, [hl]
-            ld a, e                         ; its bank: mb_bank + id >> 9, address $4000 + 32 (id & 511)
-            and a
             ld a, d
-            rra
+            srl a
             ld b, a
             ld a, [mb_bank]
             add a, b
@@ -495,260 +917,40 @@ cell_put:   ld a, [vy + 1]                  ; outside the level: nothing
             add hl, hl
             add hl, hl
             add hl, hl
-            ld a, [vy]                      ; + 8 (row & 3) + 2 (column & 3)
-            and 3
-            add a, a
-            add a, a
-            add a, a
-            ld c, a
-            ld a, [vx]
-            and 3
-            add a, a
-            add a, c
-            ld c, a
-            ld b, $40
-            add hl, bc
-            ld a, [hl+]
-            ld e, a
-            ld d, [hl]                      ; DE = the cell
-            jp cell_place
-.no:        call map_ofs                    ; (outside the level: the map cell holds no slot)
-            add hl, hl
-            ld de, MAP_SLOT
-            add hl, de
-            ld a, 2
-            ldh [rSVBK], a
-            xor a
-            ld [hl+], a
-            ld [hl], a
-            inc a
-            ldh [rSVBK], a
+            set 6, h
+            and a
+            ret
+.out:       scf
             ret
 
-; cell DE at map cell (vx, vy): its slot (allocated and its tile queued when it has none), the
-; slot's count up, the map's slot and the map write queued
-cell_place: ld a, e
-            ld [cur_cell], a
-            ld a, d
-            ld [cur_cell + 1], a
-            push de
-            ld h, d
-            ld l, e
-            add hl, hl
-            ld bc, CELL_SLOT
-            add hl, bc
-            ld a, [hl+]                     ; (WRAM 1) slot + 1
-            ld c, a
-            ld b, [hl]
-            or b
-            jr nz, .has
-            pop de
-            push de
-            call slot_new                   ; -> BC = slot + 1
-.has:       pop de
-            push bc                         ; (slot + 1)
-            ld a, 2
+; ---- the queues to VRAM: in the V-Blank while it lasts (flush), or all with the LCD off (flush_all)
+flush_all:  ld a, 1
+            jr fl_go
+flush:      xor a
+fl_go:      ldh [t_flall], a
+            ld a, 3
             ldh [rSVBK], a
-            dec bc
-            ld hl, SLOT_REF
-            add hl, bc
-            inc [hl]
-            call map_ofs                    ; the map's slot
-            push hl
-            add hl, hl
-            ld de, MAP_SLOT
-            add hl, de
-            pop de                          ; (DE = map offset)
-            pop bc
-            ld a, c
-            ld [hl+], a
-            ld [hl], b
-            ld a, 1
-            ldh [rSVBK], a
-            dec bc                          ; the queue: $9800 + offset, tile, attribute
-            ld hl, mapq_n
-            ld a, [hl]
-            cp MAPQ_MAX
-            call nc, flush_wait
-            ld a, [mapq_n]
+            ldh a, [t_flall]                ; (LCD off: the map mirror too, by DMA)
+            and a
+            jr z, .t0
+            call map_gdma
+.t0:        ld a, [tileq_r]                 ; tiles: one DMA each from ROM
             ld l, a
-            inc a
-            ld [mapq_n], a
             ld h, 0
             add hl, hl
             add hl, hl
-            push bc
-            ld bc, MAPQ
-            add hl, bc
-            pop bc
-            ld a, e
-            ld [hl+], a
-            ld a, d
-            add a, $98
-            ld [hl+], a
-            ld a, c                         ; tile = slot & 255
-            ld [hl+], a
-            push hl
-            ld a, LVL_BANK                  ; attribute: palette | bank (slot >> 8) << 3
-            ld [MBC5_BANKL], a
-            ld hl, cur_cell
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld de, $4100
-            add hl, de
-            ld a, b
-            add a, a
-            add a, a
-            add a, a
-            or [hl]
-            pop hl
-            ld [hl], a
-            ret
-
-; a slot for cell DE: the next one round the 512 with no map cell -> BC = slot + 1; its old cell
-; forgets it; the tile queued
-slot_new:   ld a, e
-            ld [cur_cell], a
-            ld a, d
-            ld [cur_cell + 1], a
-            ld a, 2
-            ldh [rSVBK], a
-.f:         ld a, [slot_rr]                 ; slot_rr 0-511
-            ld l, a
-            ld a, [slot_rr + 1]
-            ld h, a
-            push hl
-            inc hl
+            add hl, hl
             ld a, h
-            and 1
+            add a, high(TILEQ)
             ld h, a
-            ld a, l
-            ld [slot_rr], a
-            ld a, h
-            ld [slot_rr + 1], a
-            pop hl
-            push hl
-            ld de, SLOT_REF
-            add hl, de
-            ld a, [hl]
-            pop bc                          ; (BC = slot)
-            and a
-            jr nz, .f
-            ld h, b                         ; its old cell
-            ld l, c
-            add hl, hl
-            ld de, SLOT_CELL
-            add hl, de
-            ld a, [hl+]
-            ld e, a
-            ld a, [hl]
-            ld d, a
-            or e
-            jr z, .new
-            dec de                          ; (old cell + 1 -> old cell)
-            push hl
-            ld a, 1
-            ldh [rSVBK], a
-            ld h, d
-            ld l, e
-            add hl, hl
-            ld de, CELL_SLOT
-            add hl, de
-            xor a
-            ld [hl+], a
-            ld [hl], a
-            ld a, 2
-            ldh [rSVBK], a
-            pop hl
-.new:       dec hl                          ; this cell + 1
-            ld a, [cur_cell]
-            add a, 1
-            ld [hl+], a
-            ld a, [cur_cell + 1]
-            adc a, 0
-            ld [hl], a
-            ld a, 1
-            ldh [rSVBK], a
-            inc bc                          ; the cell's slot + 1
-            ld a, [cur_cell]
-            ld l, a
-            ld a, [cur_cell + 1]
-            ld h, a
-            add hl, hl
-            ld de, CELL_SLOT
-            add hl, de
-            ld a, c
-            ld [hl+], a
-            ld [hl], b
-            push bc                         ; the tile queued: slot, cell bank + cell >> 10,
-            ld a, [tileq_n]                 ;   $4000 + 16 (cell & 1023)
-            cp TILEQ_MAX
-            call nc, flush_wait
-            ld a, [tileq_n]
-            ld l, a
-            inc a
-            ld [tileq_n], a
-            ld h, 0
-            ld d, h
-            ld e, l
-            add hl, hl
-            add hl, hl
-            add hl, de                      ; 5 bytes an entry
-            ld de, TILEQ
-            add hl, de
-            pop bc
-            push bc
-            dec bc
-            ld a, c
-            ld [hl+], a
-            ld a, b
-            ld [hl+], a
-            ld a, [cur_cell + 1]
-            srl a
-            srl a
+.t:         ld a, [tileq_r]
             ld b, a
-            ld a, [cl_bank]
-            add a, b
-            ld [hl+], a
-            ld a, [cur_cell]
-            ld e, a
-            ld a, [cur_cell + 1]
-            and 3
-            ld d, a
-            sla e
-            rl d
-            sla e
-            rl d
-            sla e
-            rl d
-            sla e
-            rl d
-            ld a, e
-            ld [hl+], a
-            ld a, d
-            add a, $40
-            ld [hl], a
-            pop bc
-            ret
-
-; ---- the queues to VRAM: in the V-Blank (flush), or at once with the LCD off (flush_all)
-flush_wait: push bc
-            push de
-            push hl
-            call wait_vbl
-            call flush
-            pop hl
-            pop de
-            pop bc
-            ret
-flush_all:
-flush:      ld a, [tileq_n]                 ; tiles: one DMA each from ROM
-            and a
-            jr z, .m
-            ld b, a
-            ld hl, TILEQ
-.t:         ld a, [hl+]                     ; slot -> VRAM bank, address ($9000 + 16 t for
+            ld a, [tileq_w]
+            cp b
+            jr z, .stop
+            call fl_time
+            jr c, .stop
+            ld a, [hl+]                     ; slot -> VRAM bank, address ($9000 + 16 t for
             ld e, a                         ;   t < 128, $8800 + 16 (t - 128) above)
             ld a, [hl+]
             ldh [rVBK], a
@@ -758,6 +960,9 @@ flush:      ld a, [tileq_n]                 ; tiles: one DMA each from ROM
             ldh [rHDMA2], a
             ld a, [hl+]
             ldh [rHDMA1], a
+            inc hl
+            inc hl
+            inc hl
             ld a, e
             swap a
             ld d, a
@@ -771,43 +976,117 @@ flush:      ld a, [tileq_n]                 ; tiles: one DMA each from ROM
 .hi:        ldh [rHDMA3], a
             xor a
             ldh [rHDMA5], a
-            dec b
-            jr nz, .t
-            xor a
-            ld [tileq_n], a
             ldh [rVBK], a
-.m:         ld a, [mapq_n]                  ; map: tiles in bank 0, then attributes in bank 1
-            and a
-            ret z
-            ld b, a
-            ld hl, MAPQ
-.a:         ld a, [hl+]
-            ld e, a
-            ld a, [hl+]
-            ld d, a
-            ld a, [hl+]
-            ld [de], a
-            inc hl
-            dec b
-            jr nz, .a
+            ld a, b
+            inc a
+            and $7F
+            ld [tileq_r], a
+            jr nz, .t
+            ld hl, TILEQ
+            jr .t
+.stop:      ld a, 1
+            ldh [rSVBK], a
+            ret
+; the map mirror into VRAM by general DMA (LCD off)
+map_gdma:   xor a
+            ldh [rVBK], a
+            ld a, high(MAPT)
+            ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, $98
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, 63
+            ldh [rHDMA5], a
             ld a, 1
             ldh [rVBK], a
-            ld a, [mapq_n]
-            ld b, a
-            ld hl, MAPQ
-.b:         ld a, [hl+]
-            ld e, a
-            ld a, [hl+]
-            ld d, a
-            inc hl
-            ld a, [hl+]
-            ld [de], a
-            dec b
-            jr nz, .b
+            ld a, high(MAPA)
+            ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, $98
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, 63
+            ldh [rHDMA5], a
             xor a
             ldh [rVBK], a
-            ld [mapq_n], a
+            ld [map_dirty], a
             ret
+
+; in the V-Blank: a changed mirror copied during the coming frame by H-Blank DMA (tiles now,
+; attributes from the line 72 interrupt)
+map_copy:   ld a, [map_dirty]
+            and a
+            ret z
+            xor a
+            ld [map_dirty], a
+            ldh [rVBK], a
+            ld a, high(MAPT)
+            ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, $98
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, $80 | 63
+            ldh [rHDMA5], a
+            ld a, 1
+            ld [hd_attr], a
+            ret
+
+; the line 72 interrupt: the attributes copy after the tiles copy (VRAM bank 1 stays selected; the
+; V-Blank code sets the bank it needs)
+stat_isr:   push af
+            ld a, [hd_attr]
+            and a
+            jr z, .x
+.w:         ldh a, [rHDMA5]                 ; (the tiles copy ends at line 64)
+            bit 7, a
+            jr z, .w
+            xor a
+            ld [hd_attr], a
+            ld a, 1
+            ldh [rVBK], a
+            ld a, high(MAPA)
+            ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, $98
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, $80 | 63
+            ldh [rHDMA5], a
+.x:         pop af
+            reti
+
+; carry: no time left in this V-Blank for one more (LY 152-153, or the display already on again)
+fl_time:    ldh a, [t_flall]
+            and a
+            ret nz                          ; (carry clear)
+            ldh a, [rLY]
+            cp 144
+            ret c
+            cp 151
+            ccf
+            ret
+
+view_end:
+
+section hram, $FFD0
+t_flall:    ds 1
+t_step:     ds 1
+t_n:        ds 1
+t_ofs:      ds 2
+t_cc:       ds 1
+t_c2:       ds 1
+t_bx:       ds 2
+t_by:       ds 1
 
 section wram, $C100
 cam_x:      ds 2
@@ -824,7 +1103,8 @@ vx:         ds 2
 vy:         ds 2
 vn:         ds 1
 vk:         ds 1
-cur_cell:   ds 2
 slot_rr:    ds 2
-mapq_n:     ds 1
-tileq_n:    ds 1
+map_dirty:  ds 1
+hd_attr:    ds 1
+tileq_r:    ds 1
+tileq_w:    ds 1

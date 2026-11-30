@@ -164,6 +164,9 @@ work remaining, scope and plan. Commit and push it with the work.
   a native SM83 engine written from what the disassembly says the game does (no emulation, no code
   translation); Game Boy Color only; Lot Check standards; 0 lag; no flicker; no subagents; a ROM sent
   to the owner with each visible change. Code in `tools/spa/`.
+- Status (2026-11-30): Sonic runs, rolls, spindashes and jumps through Neo South Island 1 with the
+  original's physics and collision (native code), BG priority for the foreground plane, 0 lag.
+  Next: rings, HUD, objects. Details: `docs/spa-plan.md` "Status".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

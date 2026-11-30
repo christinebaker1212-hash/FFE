@@ -1,0 +1,270 @@
+"""Sonic Pocket Adventure -> Game Boy Color: build-time data for the player (Sonic).
+
+Everything here is read from the owner's ROM when the build runs (tools/spa/rom.py); the ROM offsets
+are those of Valley Bell's disassembly notes.
+
+Sprites: on the NGPC a player frame is two sprite lists drawn over each other, part 1 in palette 0
+(white, blue, black) and part 2 over it in palette 7 (skin, red, green): 8x8 tiles at any offset. The
+GBC draws 8x16 sprites of 3 colours, 10 a line, so each frame is composed into one picture and cut
+again into 8x16 cells on the grid that needs the fewest sprites per line; a cell whose colours fit one
+of four OBJ palettes (the two parts' palettes and two mixed ones) is one sprite, any other is two (its
+colours split between two palettes). Measured over all 133 frames: at most 7 sprites on a line.
+
+Frame data (a directory bank SPR_BANK, then the tile banks):
+  $4000 + 4 * id: tile bank (from SPR_BANK + 1), tile address (2), sprite count   (id 0-$84; 0 = none)
+  $4300 + 2 * id: address of the frame's entries in this bank
+  entries: dy (signed, from the object's position), dx (signed), OBJ palette (0-3); 3 bytes each
+  tiles: 32 bytes a sprite (top tile, bottom tile), the frame's together (one DMA)
+
+Animation scripts (PAniScr_*, the asXxx commands) are compiled into a small byte code (SCRIPT_*), and
+the angled walking / running / rolling tables (Plr_AngledAni: 16 angles x 8 frames) are copied.
+"""
+import itertools
+import struct
+from collections import Counter
+
+SPR_TILES = 0x00CB34          # Sprite Tile Data (NGPC tiles, 16 bytes)
+PLR_SPRLIST = 0x1D35F4        # Player Sprite List: 8 bytes an id (Sonic part 1, part 2, Tails 1, 2)
+PLR_PAL = 0x19C705            # PlrPal_AWater: palette ids (Sonic part 1, part 2, Tails ...)
+ANGLED = 0x199386             # Plr_AngledAni: 6 pointers (rolling R/L, walking R/L, running R/L)
+SINE = 0x091214               # SineVals: 320 signed words (sin, cos from +64)
+ATAN = 0x0914B6               # the arc tangent table of sub_2915B7 (257 bytes)
+COLLDEF = 0x1983AA            # CollisionData: 56 lines of 10 bytes
+SPDASH = 0x1993BC             # SpindashSpeed: 9 words
+NFRAMES = 0x85
+
+# the player's animation scripts the engine uses (ROM offsets of PAniScr_*)
+SCRIPTS = {
+    'waitstart': 0x198737, 'waiting': 0x1987F1, 'skid': 0x1988DD, 'bal2': 0x1989B3,
+    'bal1': 0x1989EB, 'push': 0x198A1D, 'jump': 0x198B20, 'lookdn': 0x198B88,
+    'spindash': 0x198BAA, 'lookup': 0x198BC6,
+}
+
+# composite colour codes: 1-3 part 1 (palette colours 1-3), 4-6 part 2
+OBJ_PALS = [(1, 2, 3), (4, 5, 6), (1, 3, 5), (2, 3, 4)]
+
+
+def s8(v):
+    return v - 256 if v > 127 else v
+
+
+def sprite_list(rom, o):
+    """a Sprite Collection entry -> [(tile, x, y)]"""
+    n = rom.u16(o)
+    o += 2
+    out = []
+    while len(out) < n:
+        t = rom.u16(o)
+        if t == 0xFFFF:
+            c, t0 = rom.u16(o + 2), rom.u16(o + 4)
+            x, y = s8(rom.b[o + 6]), s8(rom.b[o + 7])
+            out += [(t0 + k, x, y + 8 * k) for k in range(c)]
+            o += 8
+        else:
+            out.append((t, s8(rom.b[o + 2]), s8(rom.b[o + 3])))
+            o += 4
+    return out
+
+
+def frame_pixels(rom, fid):
+    """{(x, y): colour code 1-6} of player frame fid (part 2 over part 1)"""
+    e = PLR_SPRLIST + 8 * fid
+    a, b = rom.u16(e), rom.u16(e + 2)
+    px = {}
+    for o, base in ((a, 1), (b, 4)):
+        if not o:
+            continue
+        for t, x, y in sprite_list(rom, o):
+            tp = rom.tile_px(rom.b[SPR_TILES + 16 * t:SPR_TILES + 16 * t + 16])
+            for yy in range(8):
+                for xx in range(8):
+                    if tp[yy][xx]:
+                        px[(x + xx, y + yy)] = base + tp[yy][xx] - 1
+    return px
+
+
+def _cells(px, ox, oy):
+    d = {}
+    for (x, y), c in px.items():
+        d.setdefault(((x - ox) // 8, (y - oy) // 16), set()).add(c)
+    return d
+
+
+def _split(s):
+    """the OBJ palettes drawing colour set s: one, or two"""
+    for i, p in enumerate(OBJ_PALS):
+        if s <= set(p):
+            return [i]
+    for i, j in itertools.combinations(range(len(OBJ_PALS)), 2):
+        if s <= set(OBJ_PALS[i]) | set(OBJ_PALS[j]):
+            return [i, j]
+    raise ValueError(s)
+
+
+def frame_sprites(px):
+    """[(dy, dx, palette, 16 rows of 8 colour indices 0-3)] for one frame"""
+    if not px:
+        return []
+    best = None
+    for ox in range(8):
+        for oy in range(16):
+            d = _cells(px, ox, oy)
+            lines, n = Counter(), 0
+            for (cx, cy), s in d.items():
+                k = len(_split(s))
+                n += k
+                lines[cy] += k
+            v = (max(lines.values()), n, oy, ox)
+            if best is None or v < best[0]:
+                best = (v, ox, oy, d)
+    _, ox, oy, d = best
+    out = []
+    for (cx, cy), s in sorted(d.items(), key=lambda t: (t[0][1], t[0][0])):
+        pals = _split(s)
+        x0, y0 = cx * 8 + ox, cy * 16 + oy
+        for k, p in enumerate(pals):
+            rows = []
+            for y in range(16):
+                row = []
+                for x in range(8):
+                    c = px.get((x0 + x, y0 + y), 0)
+                    if c and c in OBJ_PALS[p] and (k == 0 or c not in OBJ_PALS[pals[0]]):
+                        row.append(OBJ_PALS[p].index(c) + 1)
+                    else:
+                        row.append(0)
+                rows.append(row)
+            out.append((y0, x0, p, rows))
+    return out
+
+
+def gb_rows(rows):
+    out = bytearray()
+    for row in rows:
+        lo = hi = 0
+        for x, v in enumerate(row):
+            lo |= (v & 1) << (7 - x)
+            hi |= (v >> 1) << (7 - x)
+        out += bytes([lo, hi])
+    return out
+
+
+def sprite_banks(rom):
+    """[16 KB banks]: the directory / entries bank (see the module notes), then the tile banks
+    (the directory's tile bank number counts from the first of them); and the largest frame's
+    sprite count"""
+    dirb = bytearray(0x4000)
+    ent_at = 0x400                          # entries from $4400
+    tiles = [bytearray()]
+    most = 0
+    for fid in range(NFRAMES):
+        sp = frame_sprites(frame_pixels(rom, fid))
+        most = max(most, len(sp))
+        if len(tiles[-1]) + 32 * len(sp) > 0x4000:
+            tiles.append(bytearray())
+        a = 0x4000 + len(tiles[-1])
+        dirb[4 * fid:4 * fid + 4] = bytes([len(tiles) - 1, a & 255, a >> 8, len(sp)])
+        e = 0x4000 + ent_at
+        dirb[0x300 + 2 * fid:0x302 + 2 * fid] = bytes([e & 255, e >> 8])
+        for dy, dx, p, rows in sp:
+            dirb[ent_at:ent_at + 3] = bytes([dy & 255, dx & 255, p])
+            ent_at += 3
+            tiles[-1] += gb_rows(rows)
+    assert ent_at <= 0x4000
+    return [dirb] + tiles, most
+
+
+def obj_palettes(rom):
+    """the 4 OBJ palettes (12-bit colours, 3 each) from Sonic's two NGPC palettes"""
+    p1, p2 = rom.palette(rom.u16(PLR_PAL)), rom.palette(rom.u16(PLR_PAL + 2))
+    col = {1: p1[0], 2: p1[1], 3: p1[2], 4: p2[0], 5: p2[1], 6: p2[2]}
+    return [[col[c] for c in p] for p in OBJ_PALS]
+
+
+# ---- animation scripts -> byte code:
+#   01 lo hi   sprite (player sprite id | flags << 8, flags bits 6-7 mirror)
+#   02 n       wait n frames (0: for ever)
+#   03 o v     byte v to player RAM + o
+#   04 o lo hi word to player RAM + o
+#   05 lo hi   continue at script offset (from the script area's start)
+#   00         end
+def compile_scripts(rom):
+    code = bytearray()
+    at = {}                                  # ROM offset of a command -> code offset
+    fix = []
+    starts = {}
+    todo = list(SCRIPTS.items())
+    for name, o in todo:
+        starts[name] = o
+    pend = [o for _, o in todo]
+    done = set()
+    while pend:
+        o = pend.pop(0)
+        if o in done:
+            continue
+        while True:
+            if o in at:                     # ran into compiled code: jump there
+                code += b'\x05\0\0'
+                fix.append((len(code) - 2, o))
+                break
+            at[o] = len(code)
+            done.add(o)
+            op = rom.b[o]
+            if op == 0x00:
+                code += b'\x00'
+                break
+            if op == 0x0C:
+                code += bytes([1]) + struct.pack('<H', rom.u16(o + 2) | (rom.b[o + 1] & 0xC0) << 8)
+                o += 4
+            elif op == 0x03:
+                code += bytes([2, rom.b[o + 1]])
+                if rom.b[o + 1] == 0:
+                    break
+                o += 2
+            elif op == 0x05:
+                code += bytes([3, rom.b[o + 1], rom.b[o + 2]])
+                o += 3
+            elif op == 0x06:
+                code += bytes([4, rom.b[o + 1], rom.b[o + 2], rom.b[o + 3]])
+                o += 4
+            elif op == 0x02:
+                t = (rom.u32(o + 1) & 0xFFFFFF) - 0x200000
+                code += b'\x05\0\0'
+                fix.append((len(code) - 2, t))
+                pend.append(t)
+                break
+            else:
+                raise ValueError('animation script command %02X at %06X' % (op, o))
+    for p, t in fix:
+        code[p:p + 2] = struct.pack('<H', at[t])
+    return code, {n: at[o] for n, o in starts.items()}
+
+
+def angled_tables(rom):
+    """Plr_AngledAni: 6 tables of 16 angles x 8 frames (words), in order"""
+    out = bytearray()
+    for k in range(6):
+        o = rom.u32(ANGLED + 4 * k) - 0x200000
+        out += rom.b[o:o + 256]
+    return out
+
+
+def sine_table(rom):
+    return rom.b[SINE:SINE + 640]
+
+
+def atan_table(rom):
+    return rom.b[ATAN:ATAN + 257]
+
+
+def coll_lines(rom):
+    """the 16 KB line bank: line n at $4000 + 256 n: angle (horizontal checks), angle (vertical),
+    64 bytes for the horizontal scans (BGCollChk1/2), 64 for the vertical ones (BGCollChk3/4)"""
+    bank = bytearray(0x4000)
+    for n in range(56):
+        o = COLLDEF + 10 * n
+        a = rom.u32(o + 2) - 0x200000
+        b = rom.u32(o + 6) - 0x200000
+        bank[256 * n:256 * n + 2] = rom.b[o:o + 2]
+        bank[256 * n + 2:256 * n + 66] = rom.b[a:a + 64]
+        bank[256 * n + 66:256 * n + 130] = rom.b[b:b + 64]
+    return bank

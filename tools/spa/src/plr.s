@@ -1,0 +1,2519 @@
+section bank 0, coll_end
+; ---- Sonic Pocket Adventure for Game Boy Color: the player (Sonic), written from what spa.asms
+; player routines do (Plr_Stop, Plr_Walking, Plr_Rolling, Plr_LookUp / Down, Plr_Spindash,
+; Plr_Jumping, Plr_Floating, sub_399443, sub_399C88, Plr_CalcXYSpeed, sub_39B508, sub_39B83E,
+; sub_39B9C3, Plr_IsOnGround, sub_39ABEC, PlrAirDrag, Plr_RotateTo0, the animation scripts and the
+; angled frames, the camera of sub_39C9D9). The players RAM keeps the originals offsets (PL + $xx),
+; positions in pixels with an 8-bit fraction, Y bottom-up, speeds 8.8, angles 0-255.
+; Not yet: objects (springs, push boxes, platforms), water, hurt / death, corkscrews and paths.
+
+; ---- the frame: the state routine, then the end-of-frame position
+plr_init:   ld hl, PL
+            ld bc, $50
+            call memclr
+            ld a, low(PSTART_X)
+            ld [P_X], a
+            ld a, high(PSTART_X)
+            ld [P_X + 1], a
+            ld a, low(PSTART_Y)
+            ld [P_Y], a
+            ld a, high(PSTART_Y)
+            ld [P_Y + 1], a
+            ld a, 1
+            ld [P_PLANE], a
+            ld a, 7
+            ld [P_HW], a
+            ld a, 13
+            ld [P_HH], a
+            ld a, $FF
+            ld [P_ANI], a
+            ld [P_ANI + 1], a
+            ld [ck_p], a                    ; (no cached tile)
+            ld a, $30                       ; the camera: the players screen position
+            ld [scr_x], a
+            ld a, 76
+            ld [scr_y], a
+            ld [scr_y1], a
+            xor a
+            ld [scr_x + 1], a
+            ld [scr_y + 1], a
+            ld [scr_y1 + 1], a
+            call plr_endpos
+            ld hl, p_leave
+            jp set_state
+
+plr_frame:  ld hl, P_STATE
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call jp_hl
+plr_endpos: ld a, [P_X]
+            ld [P_PX], a
+            ld a, [P_X + 1]
+            ld [P_PX + 1], a
+            ld a, [P_Y]
+            ld [P_PY], a
+            ld a, [P_Y + 1]
+            ld [P_PY + 1], a
+            ret
+jp_hl:      jp hl
+
+set_state:  ld a, l
+            ld [P_STATE], a
+            ld a, h
+            ld [P_STATE + 1], a
+            ret
+
+; ---- helpers
+; carry if HL < DE (signed); A only
+scmp:       ld a, h
+            xor d
+            bit 7, a
+            jr nz, .diff
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            ret
+.diff:      ld a, h
+            rla
+            ret
+; carry if HL <= DE (signed); A only
+sle:        ld a, h
+            xor d
+            bit 7, a
+            jr nz, .diff
+            ld a, e
+            sub l
+            ld a, d
+            sbc h
+            ccf
+            ret
+.diff:      ld a, h
+            rla
+            ret
+neg_hl:     xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc h
+            ld h, a
+            ret
+abs_hl:     bit 7, h
+            ret z
+            jr neg_hl
+neg_de:     xor a
+            sub e
+            ld e, a
+            ld a, 0
+            sbc d
+            ld d, a
+            ret
+; HL = [DE] (word)
+ldw:        ld a, [de]
+            ld l, a
+            inc de
+            ld a, [de]
+            ld h, a
+            dec de
+            ret
+; [DE] = HL
+stw:        ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            dec de
+            ret
+; [DE] += HL
+addw:       ld a, [de]
+            add a, l
+            ld [de], a
+            inc de
+            ld a, [de]
+            adc a, h
+            ld [de], a
+            dec de
+            ret
+; the scan position: c_x = X + BC, c_y = Y + DE
+cpos:       ld a, [P_X]
+            add a, c
+            ldh [c_x], a
+            ld a, [P_X + 1]
+            adc a, b
+            ldh [c_x + 1], a
+            ld a, [P_Y]
+            add a, e
+            ldh [c_y], a
+            ld a, [P_Y + 1]
+            adc a, d
+            ldh [c_y + 1], a
+            ret
+; BC = +/- half width, DE = +/- half height (and with 8 more: hw8 / hh8)
+hw_p:       ld a, [P_HW]
+            ld c, a
+            ld b, 0
+            ret
+hw_m:       ld a, [P_HW]
+            cpl
+            ld c, a
+            ld b, $FF
+            inc bc
+            ret
+hh_p:       ld a, [P_HH]
+            ld e, a
+            ld d, 0
+            ret
+hh_m:       ld a, [P_HH]
+            cpl
+            ld e, a
+            ld d, $FF
+            inc de
+            ret
+; the first of two scans kept (r1 = HL, E)
+pk_save:    ld a, l
+            ldh [r1_l], a
+            ld a, h
+            ldh [r1_h], a
+            ld a, e
+            ldh [r1_e], a
+            ret
+pk_take:    ldh a, [r1_l]
+            ld l, a
+            ldh a, [r1_h]
+            ld h, a
+            ldh a, [r1_e]
+            ld e, a
+            ret
+pk_r1de:    ld a, e
+            ldh [t_e], a
+            ldh a, [r1_l]
+            ld e, a
+            ldh a, [r1_h]
+            ld d, a
+            ret
+pk_e:       ldh a, [t_e]
+            ld e, a
+            ret
+; max (ties: the second), min (ties: the second), max (ties: the first), min (ties: the first)
+pk_max:     call pk_r1de                    ; HL < r1: r1
+            call scmp
+            jr c, pk_take
+            jr pk_e
+pk_min:     call pk_r1de                    ; HL > r1: r1
+            push hl
+            ld h, d
+            ld l, e
+            pop de                          ; (HL = r1, DE = second)
+            call scmp                       ; r1 < second: r1
+            jr c, pk_take
+            ld h, d
+            ld l, e
+            jr pk_e
+pk_max1:    call pk_r1de                    ; HL <= r1: r1
+            call sle
+            jr c, pk_take
+            jr pk_e
+pk_min1:    call pk_r1de                    ; HL >= r1: r1
+            push hl
+            ld h, d
+            ld l, e
+            pop de
+            call sle                        ; r1 <= second: r1
+            jr c, pk_take
+            ld h, d
+            ld l, e
+            jr pk_e
+; |X - prev X| + 1 -> mv_x, |Y - prev Y| + 1 -> mv_y (bytes: CalcPlrMoveSpd)
+calc_mv:    ld a, [P_X]
+            ld hl, P_PX
+            sub [hl]
+            bit 7, a                        ; (the low bytes absolute value, as the originals A)
+            jr z, .x
+            cpl
+            inc a
+.x:         inc a
+            ld [mv_x], a
+            ld a, [P_Y]
+            ld hl, P_PY
+            sub [hl]
+            bit 7, a
+            jr z, .y
+            cpl
+            inc a
+.y:         inc a
+            ld [mv_y], a
+            ret
+; X += HL and its fraction 0; Y += HL
+x_addhl:    push de
+            ld de, P_X
+            call addw
+            pop de
+            xor a
+            ld [P_XS], a
+            ret
+y_addhl:    push de
+            ld de, P_Y
+            call addw
+            pop de
+            ret
+set_ang_e:  ld a, e
+            ld [P_ANG], a
+            ret
+
+; ---- the joypad in the NGPCs order (bit 0 up, 1 down, 2 left, 3 right, 4 A, 5 B)
+pad_ngp:    ldh a, [pad]
+            call .cv
+            ld [jhold], a
+            ldh a, [pad_new]
+            call .cv
+            ld [jpress], a
+            ret
+.cv:        ld c, a
+            ld b, 0
+            bit 2, c
+            jr z, .q1
+            set 0, b
+.q1:         bit 3, c
+            jr z, .q2
+            set 1, b
+.q2:         bit 1, c
+            jr z, .q3
+            set 2, b
+.q3:         bit 0, c
+            jr z, .q4
+            set 3, b
+.q4:         ld a, c
+            and $30
+            or b
+            ret
+
+; ---- sine: A = angle, sn_f = factor -> sn_c = (cos * f) >> 8, sn_s = (sin * f) >> 8 (DoSineLookup)
+sine_lk:    ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, T_SINE
+            add hl, de
+            push hl
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            call smul
+            ld a, l
+            ld [sn_s], a
+            ld a, h
+            ld [sn_s + 1], a
+            pop hl
+            ld de, $80
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            call smul
+            ld a, l
+            ld [sn_c], a
+            ld a, h
+            ld [sn_c + 1], a
+            ret
+; HL = bits 8-23 of DE (|DE| < 512) x sn_f (signed)
+smul:       ld a, [sn_f + 1]
+            xor d
+            ldh [t_sg], a
+            bit 7, d
+            call nz, neg_de
+            ld a, d
+            ldh [t_s9], a                   ; (bit 8 of |s|)
+            ld a, [sn_f]
+            ld l, a
+            ld a, [sn_f + 1]
+            ld h, a
+            call abs_hl
+            ld b, e                         ; P = (|s| & 255) x |f| (8 x 16 -> C:H:L)
+            ld d, h
+            ld e, l
+            ld hl, 0
+            ld c, l
+            ld a, 8
+.l:         add hl, hl
+            rl c
+            sla b
+            jr nc, .n
+            add hl, de
+            jr nc, .n
+            inc c
+.n:         dec a
+            jr nz, .l
+            ldh a, [t_s9]                   ; + |f| << 8
+            and a
+            jr z, .s
+            ld a, h
+            add a, e
+            ld h, a
+            ld a, c
+            adc a, d
+            ld c, a
+.s:         ldh a, [t_sg]                   ; negative: P = -P (24 bits)
+            bit 7, a
+            jr z, .r
+            ld a, l
+            cpl
+            add a, 1
+            ld l, a
+            ld a, h
+            cpl
+            adc a, 0
+            ld h, a
+            ld a, c
+            cpl
+            adc a, 0
+            ld c, a
+.r:         ld l, h                         ; bits 8-23
+            ld h, c
+            ret
+
+; ---- arc tangent (sub_2915B7): at_x, at_y -> A (0-255)
+atan:       xor a
+            ldh [t_fx], a
+            ldh [t_fy], a
+            ld a, 1
+            ldh [t_sw], a
+            ld a, [at_x]
+            ld l, a
+            ld a, [at_x + 1]
+            ld h, a
+            bit 7, h
+            jr z, .x
+            call neg_hl
+            ld a, 1
+            ldh [t_fx], a
+.x:         ld a, [at_y]
+            ld e, a
+            ld a, [at_y + 1]
+            ld d, a
+            bit 7, d
+            jr z, .y
+            call neg_de
+            ld a, 1
+            ldh [t_fy], a
+.y:         ld a, e                         ; x > y (unsigned): swap
+            sub l
+            ld a, d
+            sbc h
+            jr nc, .ns
+            push hl
+            ld h, d
+            ld l, e
+            pop de
+            xor a
+            ldh [t_sw], a
+.ns:        ld a, d                         ; y = 0: 0
+            or e
+            ret z
+            ld a, l                         ; x = y: 256
+            cp e
+            jr nz, .dv
+            ld a, h
+            cp d
+            jr nz, .dv
+            ld bc, 256
+            jr .lu
+.dv:        ld c, 0                         ; q = x * 256 / y (x < y): 8 steps
+            ld b, 8
+.dl:        add hl, hl
+            jr c, .sub
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            jr c, .no
+.sub:       ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            scf
+            rl c
+            jr .nx
+.no:        sla c
+.nx:        dec b
+            jr nz, .dl
+            ld b, 0
+.lu:        ld hl, T_ATAN
+            add hl, bc
+            ld b, [hl]
+            ldh a, [t_sw]                   ; |x| <= |y|: $40 - A
+            and a
+            jr z, .a1
+            ld a, $40
+            sub b
+            ld b, a
+.a1:        ldh a, [t_fx]
+            and a
+            jr z, .a2
+            ld a, $80
+            sub b
+            ld b, a
+.a2:        ldh a, [t_fy]
+            and a
+            ld a, b
+            ret z
+            cpl
+            inc a
+            ret
+
+; ---- animation: set a script (SetAniScriptObj), run it (DoAnimScript)
+set_ani:    ld a, l
+            ld [P_ANI], a
+            ld a, h
+            ld [P_ANI + 1], a
+            xor a
+            ld [P_ANT], a
+            ld [P_ANT + 1], a
+            ret
+ani_off:    ld a, $FF
+            ld [P_ANI], a
+            ld [P_ANI + 1], a
+            ret
+; carry when the script ended
+ani_run:    xor a
+            ldh [t_drew], a
+            ld hl, P_ANT + 1
+            inc [hl]
+            ld a, [P_ANI]
+            ld l, a
+            ld a, [P_ANI + 1]
+            ld h, a
+.nx:        ld a, [hl]
+            and a
+            jr z, .end
+            dec a
+            jr z, .spr
+            dec a
+            jr z, .wait
+            dec a
+            jr z, .wb
+            dec a
+            jr z, .ww
+            inc hl                          ; 5: jump
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, T_SCRIPT
+            add hl, de
+            call .store
+            jr .nx
+.end:       scf
+            ret
+.spr:       inc hl
+            ldh a, [t_drew]
+            and a
+            jr nz, .sk
+            ld a, [hl+]
+            ld [plr_spr], a
+            ld a, [P_SF]
+            and $C0
+            xor [hl]
+            ld [plr_spr + 1], a
+            inc hl
+            jr .nx
+.sk:        inc hl
+            inc hl
+            jr .nx
+.wb:        inc hl                          ; byte to PL + o
+            ld a, [hl+]
+            ld e, a
+            ld d, high(PL)
+            ld a, [hl+]
+            ld [de], a
+            call .store
+            jr .nx
+.ww:        inc hl
+            ld a, [hl+]
+            ld e, a
+            ld d, high(PL)
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            call .store
+            jr .nx
+.wait:      ld a, 1
+            ldh [t_drew], a
+            inc hl
+            ld a, [hl]
+            and a
+            ret z                           ; (0: for ever; carry clear)
+            ld b, a
+            ld a, [P_ANT + 1]
+            cp b
+            jr c, .ny                       ; not yet
+            sub b
+            ld [P_ANT + 1], a
+            inc hl
+            call .store
+            ld a, [P_ANT + 1]
+            and a
+            jr nz, .nx                      ; (more frames than the wait: on)
+            ld a, [hl]
+            and a
+            ret nz
+            scf
+            ret
+.ny:        and a
+            ret
+.store:     ld a, l
+            ld [P_ANI], a
+            ld a, h
+            ld [P_ANI + 1], a
+            ret
+
+; the angled frames (sub_399C04) -> plr_spr
+ani_angled: ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            call abs_hl
+            ld b, 1
+            ld a, [P_FL]
+            bit 2, a
+            jr z, .r
+            inc b
+.r:         ld a, h                         ; >= $300: x 2; >= $800: x 2 again
+            cp 3
+            jr c, .t
+            sla b
+            cp 8
+            jr c, .t
+            sla b
+.t:         ld a, [P_FRT]
+            sub b
+            jr z, .adv
+            bit 7, a
+            jr z, .keep
+.adv:       ld a, 4
+            ld [P_FRT], a
+            ld a, [P_FRM]
+            inc a
+            and 7
+            ld [P_FRM], a
+            jr .tb
+.keep:      ld [P_FRT], a
+.tb:        ld c, 0                         ; table: 0 rolling, 2 walking, 4 running; + 1 left
+            ld a, [P_FL]
+            bit 2, a
+            jr nz, .lf
+            ld c, 2
+            ld a, h
+            cp 8
+            jr c, .lf
+            ld c, 4
+.lf:        ld a, [P_SF]
+            bit 7, a
+            jr z, .ad
+            inc c
+.ad:        ld a, [P_ANG]                   ; row (angle + 8) >> 4, 16 bytes a row
+            add a, 8
+            and $F0
+            ld l, a
+            ld a, [P_FRM]
+            add a, a
+            add a, l
+            ld l, a
+            ld a, c
+            add a, high(T_ANGLED)
+            ld h, a
+            ld a, [hl+]
+            ld [plr_spr], a
+            ld a, [hl]
+            ld [plr_spr + 1], a
+            ret
+
+; SetupObjAni: the script, or the angled frames; then the camera
+setup_ani:  ld a, [P_ANI + 1]
+            cp $FF
+            jr nz, .scr
+            ld a, [P_ANI]
+            cp $FF
+            jr nz, .scr
+            call ani_angled
+            jp cam_follow
+.scr:       call ani_run
+            jr nc, .c
+            call ani_off
+.c:         jp cam_follow
+
+; ---- hit boxes
+hb_unroll:  ld a, [P_BOX]
+            and a
+            ret z
+            xor a
+            ld [P_BOX], a
+            ld a, 7
+            ld [P_HW], a
+            ld a, 13
+            ld [P_HH], a
+            ld hl, 3
+            call y_addhl
+            ld hl, P_FL
+            res 2, [hl]
+            ret
+hb_roll:    ld b, 1
+            jr hb_small
+hb_spdash:  ld b, 2
+            jr hb_small
+hb_crouch:  ld b, 3
+hb_small:   ld a, [P_BOX]
+            cp b
+            ret z
+            ld a, b
+            ld [P_BOX], a
+            ld hl, P_FL
+            set 2, [hl]
+            ld a, 7
+            ld [P_HW], a
+            ld a, [P_HH]
+            cp 10
+            ret z
+            ld a, 10
+            ld [P_HH], a
+            ld hl, -3
+            jp y_addhl
+
+; ---- Plr_DefaultAni
+def_ani:    xor a
+            ld [P_MOVE], a
+            ld [P_FRM], a
+            ld [P_FRT], a
+            call ani_off
+            ld hl, P_FL
+            res 1, [hl]
+            res 4, [hl]
+            ret
+
+; ---- the states
+p_stop:     xor a
+            ld hl, P_GSP
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld hl, P_FL
+            res 1, [hl]
+            call hb_unroll
+            ld hl, ANI_WAITING
+            call set_ani
+            ld hl, p_stop_l
+            call set_state
+p_stop_l:   ld a, [jhold]
+            and $0C
+            jr z, .a
+            ld hl, p_walk
+            call set_state
+.a:         call stand_coll
+            call balance
+            call ground_chk
+            call setup_ani
+            ld a, [jhold]
+            bit 1, a
+            jr z, .u
+            ld a, [P_MOVE]
+            cp 2
+            jr z, .u
+            cp 3
+            jr z, .u
+            ld hl, p_lookdn
+            call set_state
+.u:         ld a, [jhold]
+            bit 0, a
+            jr z, .j
+            ld a, [P_MOVE]
+            cp 2
+            jr z, .j
+            cp 3
+            jr z, .j
+            ld hl, p_lookup
+            call set_state
+.j:         jp check_jump
+
+; sub_3999E2: no ground under the player: leave it
+ground_chk: call no_ground
+            ret nc
+            call ani_off
+            ld hl, p_leave
+            jp set_state
+
+; the look up / down camera shift after 30 frames (sub_399A85 + sub_39C34D): A = +6 / -6
+look_cam:   ld b, a
+            ld a, [P_3C]
+            cp $1E
+            jr z, .go
+            inc a
+            ld [P_3C], a
+            cp $1E
+            ret nz
+.go:        ld a, [scr_y]
+            add a, b
+            cp 8
+            jr c, .lo
+            cp $89
+            jr c, .s
+            ld a, $88
+            jr .s
+.lo:        ld a, 8
+.s:         ld [scr_y], a
+            ret
+
+p_lookup:   ld hl, ANI_LOOKUP
+            call set_ani
+            xor a
+            ld [P_3C], a
+            ld hl, p_lookup_l
+            call set_state
+p_lookup_l: ld a, 6
+            call look_cam
+            call stand_coll
+            call ground_chk
+            call setup_ani
+            ld a, [jhold]
+            and $0C
+            jr z, .a
+            ld hl, p_walk
+            call set_state
+.a:         ld a, [jhold]
+            bit 0, a
+            jr nz, .j
+            ld hl, p_stop
+            call set_state
+.j:         jp check_jump
+
+p_lookdn:   call hb_crouch
+            ld hl, ANI_LOOKDN
+            call set_ani
+            xor a
+            ld [P_3C], a
+            ld hl, p_lookdn_l
+            call set_state
+p_lookdn_l: ld a, -6
+            call look_cam
+            call stand_coll
+            call ground_chk
+            call setup_ani
+            ld a, [jhold]
+            and $0C
+            jr z, .a
+            ld hl, p_walk
+            call set_state
+.a:         ld a, [jhold]
+            bit 1, a
+            jr nz, .s
+            ld hl, p_stop
+            call set_state
+.s:         ld a, [jpress]
+            and $30
+            ret z
+            ld hl, p_spdash
+            jp set_state
+
+p_spdash:   ld hl, ANI_SPINDASH
+            call set_ani
+            xor a
+            ld [P_3C], a
+            ld [P_3C + 1], a
+            call hb_spdash
+            ld hl, p_spdash_l
+            call set_state
+p_spdash_l: ld a, [P_3C]                    ; Plr_SpdshCharge: the charge decays by 1/32 a frame
+            ld l, a
+            ld a, [P_3C + 1]
+            ld h, a
+            or l
+            jr z, .c
+            ld d, h
+            ld e, l
+            srl d
+            rr e
+            srl d
+            rr e
+            srl d
+            rr e
+            srl d
+            rr e
+            srl d
+            rr e
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            jr nc, .st
+            ld hl, 0
+.st:        ld a, l
+            ld [P_3C], a
+            ld a, h
+            ld [P_3C + 1], a
+.c:         ld a, [jpress]                  ; A / B: + $200, at most $800
+            and $30
+            jr z, .r
+            ld a, [P_3C]
+            ld l, a
+            ld a, [P_3C + 1]
+            add a, 2
+            ld h, a
+            ld de, $800
+            ld a, e
+            sub l
+            ld a, d
+            sbc h
+            jr nc, .s2
+            ld h, d
+            ld l, e
+.s2:        ld a, l
+            ld [P_3C], a
+            ld a, h
+            ld [P_3C + 1], a
+.r:         call stand_coll
+            call ground_chk
+            call setup_ani
+            ld a, [jhold]
+            bit 1, a
+            ret nz
+            ld a, [P_3C + 1]                ; release: the speed from SpindashSpeed[high byte]
+            add a, a
+            ld l, a
+            ld h, 0
+            ld de, T_SPDASH
+            add hl, de
+            ld a, [hl+]
+            ld [P_GSP], a
+            ld a, [hl]
+            ld [P_GSP + 1], a
+            ld hl, p_roll
+            jp set_state
+
+; Plr_CheckJump
+check_jump: ld a, [jpress]
+            and $30
+            ret z
+            ld hl, p_jump
+            jp set_state
+
+p_walk:     call hb_unroll
+            call def_ani
+            ld hl, p_walk_l
+            call set_state
+p_walk_l:   ld hl, $30
+            call slope
+            ld hl, $800                     ; top speed, acceleration (speed shoes: $F00, $40)
+            ld de, $20
+            ld a, [P_SHOES]
+            and a
+            jr z, .s
+            ld hl, $F00
+            ld de, $40
+.s:         ld bc, -$120
+            call accel
+            call check_roll
+            call calc_xy
+            call walk_coll
+            call check_stop
+            jr nc, .g
+            ld hl, p_stop
+            call set_state
+.g:         call check_nogr
+            call check_push
+            call check_jump
+            jp setup_ani
+
+p_roll:     call hb_roll
+            call def_ani
+            ld hl, p_roll_l
+            call set_state
+p_roll_l:   ld hl, $90
+            call slope
+            ld hl, $F00
+            ld de, $10
+            ld bc, -$10
+            call accel
+            call calc_xy
+            call walk_coll
+            ld a, [P_FL]
+            bit 4, a
+            jr z, .s
+            xor a
+            ld [P_GSP], a
+            ld [P_GSP + 1], a
+.s:         call check_stop
+            jr nc, .g
+            ld hl, p_stop
+            call set_state
+.g:         call check_nogr
+            call check_jump
+            jp setup_ani
+
+; Plr_CheckStop: carry when slow enough to stand
+check_stop: ld a, [P_FL]
+            bit 2, a
+            jr nz, .t
+            ld a, [jhold]
+            and $0C
+            jr nz, .no
+.t:         ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            call abs_hl
+            ld a, h
+            and a
+            jr nz, .no
+            scf
+            ret
+.no:        and a
+            ret
+
+; Plr_CheckRoll
+check_roll: ld a, [P_FL]
+            bit 2, a
+            ret nz
+            ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            ld de, $80
+            call scmp
+            ret c
+            ld a, [jhold]
+            and $0C
+            ret nz
+            ld a, [jhold]
+            bit 1, a
+            ret z
+            ld a, [P_ANG]
+            add a, $40
+            cp $81
+            ret nc
+            call hb_roll
+            ld hl, p_roll
+            jp set_state
+
+; Plr_CheckPush
+check_push: ld hl, P_FL
+            bit 4, [hl]
+            jr z, .n
+            res 4, [hl]
+            call hb_unroll
+            xor a
+            ld [P_GSP], a
+            inc a
+            ld [P_GSP + 1], a
+            ld a, [P_MOVE]
+            cp 4
+            ret z
+            ld hl, ANI_PUSH
+            jp set_ani
+.n:         ld a, [P_MOVE]
+            cp 4
+            ret nz
+            call ani_off
+            xor a
+            ld [P_MOVE], a
+            ret
+
+; Plr_CheckNoGrnd
+check_nogr: call no_ground
+            jr nc, .w
+            ld hl, p_leave
+            call set_state
+.w:         ld a, [P_ANG]                   ; on a wall / ceiling below speed 1: fall (sub_39ABAC)
+            sub $40
+            cp $81
+            ret nc
+            ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            call abs_hl
+            ld a, h
+            and a
+            ret nz
+            ld hl, p_leave
+            jp set_state
+
+; sub_399C88 / sub_399CB1: gravity along the slope, factor HL ($30 walking, $90 rolling)
+slope:      ld a, [P_ANG]
+            add a, $40
+            cp $81
+            ret nc
+            ld a, l
+            ld [sn_f], a
+            ld a, h
+            ld [sn_f + 1], a
+            ld a, [P_SF]
+            ld b, a
+            ld a, [P_ANG]
+            bit 7, b
+            jr z, .f
+            add a, $80
+.f:         ld l, a                         ; BC = sin(A) (the tables value)
+            ld h, 0
+            add hl, hl
+            ld de, T_SINE
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld h, d                         ; >= $B5: + half
+            ld l, e
+            push de
+            ld de, $B5
+            call scmp
+            pop de
+            jr c, .m
+            ld h, d
+            ld l, e
+            sra h
+            rr l
+            add hl, de
+            ld d, h
+            ld e, l
+.m:         call smul                       ; (BC * factor) >> 8
+            ld a, [P_FL]
+            bit 2, a
+            jr z, .sub
+            ld a, [P_GSP + 1]               ; rolling: the push down the slope a quarter when it
+            bit 7, a                        ;   works against the speed
+            jr nz, .neg
+            bit 7, h
+            jr nz, .sub
+            jr .q
+.neg:       bit 7, h
+            jr z, .sub
+.q:         sra h
+            rr l
+            sra h
+            rr l
+.sub:       ld a, [P_GSP]
+            sub l
+            ld l, a
+            ld a, [P_GSP + 1]
+            sbc h
+            ld h, a
+            ; clamp to +/- $F00
+            ld de, $F00
+            call sle
+            jr c, .c2
+            ld hl, $F00
+.c2:        ld de, -$F00
+            call scmp
+            jr nc, .c3
+            ld hl, -$F00
+.c3:        ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ret
+
+; sub_399443: HL = top speed, DE = acceleration, BC = deceleration (negative)
+accel:      ld a, l
+            ld [ac_top], a
+            ld a, h
+            ld [ac_top + 1], a
+            ld a, e
+            ld [ac_acc], a
+            ld a, d
+            ld [ac_acc + 1], a
+            ld a, c
+            ld [ac_dec], a
+            ld a, b
+            ld [ac_dec + 1], a
+            ld a, [jhold]
+            ld e, a
+            ld a, [P_FL]
+            bit 2, a
+            jr z, .k
+            ld a, [P_SF]                    ; rolling: no push in the facing direction
+            bit 7, a
+            jr nz, .rl
+            res 3, e
+            jr .k
+.rl:        res 2, e
+.k:         ld a, [P_HURT]
+            and a
+            jp nz, ac_fric
+            bit 2, e
+            jr nz, ac_left
+            bit 3, e
+            jp nz, ac_right
+            jp ac_fric
+ac_gsp:     ld a, [P_GSP]
+            ld c, a
+            ld a, [P_GSP + 1]
+            ld b, a
+            ret
+ac_left:    call ac_gsp                     ; BC = speed
+            ld hl, ac_acc
+            ld a, [P_SF]
+            bit 7, a
+            jr nz, .fl
+            ld hl, ac_dec                   ; facing right
+            ld a, b
+            bit 7, a
+            jr nz, .turn
+            or c
+            jr z, .turn
+            call skid_chk
+            jr ac_l518
+.turn:      ld a, [P_SF]
+            set 7, a
+            ld [P_SF], a
+            call neg_bc
+            ld hl, ac_acc
+            jr ac_l518
+.fl:        bit 7, b                        ; facing left
+            jr z, ac_l518
+            push hl
+            call skid_chk
+            pop hl
+            jr nc, ac_l518
+            call neg_bc
+            ld hl, ac_dec
+            ld a, [P_SF]
+            res 7, a
+            ld [P_SF], a
+ac_l518:    ld a, 1                         ; (decelerating turns to the left)
+            ldh [t_lr], a
+            jr ac_add
+ac_right:   call ac_gsp
+            ld hl, ac_acc
+            ld a, [P_SF]
+            bit 7, a
+            jr z, .fr
+            ld hl, ac_dec                   ; facing left
+            ld a, b
+            bit 7, a
+            jr nz, .turn
+            or c
+            jr z, .turn
+            call skid_chk
+            jr ac_l583
+.turn:      ld a, [P_SF]
+            res 7, a
+            ld [P_SF], a
+            call neg_bc
+            ld hl, ac_acc
+            jr ac_l583
+.fr:        bit 7, b
+            jr z, ac_l583
+            push hl
+            call skid_chk
+            pop hl
+            jr nc, ac_l583
+            call neg_bc
+            ld hl, ac_dec
+            ld a, [P_SF]
+            set 7, a
+            ld [P_SF], a
+ac_l583:    xor a
+            ldh [t_lr], a
+; BC = speed + [HL] (the step); above the top speed: no gain (kept if it was above already)
+ac_add:     ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, c
+            add a, e
+            ld l, a
+            ld a, b
+            adc a, d
+            ld h, a                         ; HL = new speed, DE = step
+            bit 7, d
+            jr nz, .st
+            push de
+            ld a, [ac_top]
+            ld e, a
+            ld a, [ac_top + 1]
+            ld d, a
+            call sle                        ; new <= top: fine
+            pop de
+            jr c, .st
+            ld a, l                         ; back to the old speed; below top: top
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            push de
+            ld a, [ac_top]
+            ld e, a
+            ld a, [ac_top + 1]
+            ld d, a
+            call scmp
+            jr nc, .ok
+            ld h, d
+            ld l, e
+.ok:        pop de
+.st:        ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            bit 7, d                        ; decelerating through 0: turn round
+            jr z, .an
+            bit 7, h
+            jr nz, .tn
+            ld a, h
+            or l
+            ret nz
+.tn:        call neg_hl
+            ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ld a, [P_SF]
+            res 7, a
+            ld b, a
+            ldh a, [t_lr]
+            rrca
+            or b
+            ld [P_SF], a
+.an:        ld a, [P_MOVE]
+            cp 6
+            ret nz
+            jp ani_off
+neg_bc:     xor a
+            sub c
+            ld c, a
+            ld a, 0
+            sbc b
+            ld b, a
+            ret
+; sub_3994A2: skidding (BC = speed) when fast on flat ground: carry
+skid_chk:   ld a, [P_FL]
+            bit 2, a
+            jr nz, .no
+            push hl
+            ld h, b
+            ld l, c
+            ld de, $400
+            call scmp
+            jr nc, .y                       ; >= $400
+            ld de, -$300 + 1
+            call scmp
+            jr c, .y                        ; <= -$300
+            pop hl
+.no:        and a
+            ret
+.y:         pop hl
+            ld a, [P_ANG]
+            add a, $20
+            cp $41
+            jr nc, .no
+            push bc
+            push hl
+            ld hl, ANI_SKID
+            call set_ani
+            call hb_unroll
+            pop hl
+            pop bc
+            scf
+            ret
+; friction (no direction): the acceleration against the speed, stopping at 0; at most +/- $F00
+ac_fric:    call ac_gsp
+            ld a, [ac_acc]
+            ld e, a
+            ld a, [ac_acc + 1]
+            ld d, a
+            bit 7, b
+            jr nz, .p
+            call neg_de
+.p:         ld a, c
+            add a, e
+            ld l, a
+            ld a, b
+            adc a, d
+            ld h, a
+            xor b
+            bit 7, a
+            jr z, .cl
+            ld hl, 0
+.cl:        ld de, $F00
+            call sle
+            jr c, .c2
+            ld hl, $F00
+.c2:        ld de, -$F00
+            call scmp
+            jr nc, .c3
+            ld hl, -$F00
+.c3:        ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ret
+
+; Plr_CalcXYSpeed: the X / Y speeds from the ground speed along the angle; moved
+calc_xy:    ld a, [P_GSP]
+            ld [sn_f], a
+            ld a, [P_GSP + 1]
+            ld [sn_f + 1], a
+            ld a, [P_SF]
+            ld b, a
+            ld a, [P_ANG]
+            bit 7, b
+            jr z, .f
+            add a, $80
+.f:         call sine_lk
+            ld a, [sn_c]
+            ld [P_XSP], a
+            ld a, [sn_c + 1]
+            ld [P_XSP + 1], a
+            ld a, [sn_s]
+            ld [P_YSP], a
+            ld a, [sn_s + 1]
+            ld [P_YSP + 1], a
+            ld a, [P_FL]
+            bit 7, a
+            ret nz
+; Obj_AddSpeedXY: Y += Y speed, X += X speed (8.8)
+add_speed:  ld a, [P_YSP]
+            ld hl, P_YS
+            add a, [hl]
+            ld [hl+], a
+            ld a, [P_YSP + 1]
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl]
+            adc a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl], a
+            ld a, [P_XSP]
+            ld hl, P_XS
+            add a, [hl]
+            ld [hl+], a
+            ld a, [P_XSP + 1]
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl]
+            adc a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl], a
+            ret
+
+; ---- ground movement collision (sub_39B508)
+walk_coll:  call calc_mv
+            ld a, [P_ANG]
+            ldh [t_a], a
+            ld e, a
+            ld a, [P_SF]
+            bit 7, a
+            jr z, .q1
+            ld a, e
+            add a, $80
+            ld e, a
+.q1:         ld a, [P_GSP + 1]
+            bit 7, a
+            jr z, .q2
+            ld a, e
+            add a, $80
+            ld e, a
+.q2:         ld a, e
+            add a, $20
+            and $C0
+            ldh [t_q], a
+            jp z, wc_l69d
+            cp $40
+            jp z, wc_l59a
+            cp $80
+            jp z, wc_l76b
+            ; $C0: on a wall, moving up it (left side)
+            call hh_p
+            ldh a, [t_a]
+            add a, $40
+            cp $81
+            call c, neg_de
+            jr wc_side
+wc_l59a:    call hh_p
+            ldh a, [t_a]
+            sub $40
+            cp $81
+            call nc, neg_de
+wc_side:    ld a, e                         ; w88 = DE
+            ldh [w88], a
+            ld a, d
+            ldh [w88 + 1], a
+            call hw_m                       ; Chk2 at X - w8A, then Chk1 at X + w8A
+            call cpos
+            call chk2_10
+            ld a, h
+            or l
+            jr nz, .hit
+            call hw_p
+            call w88_de
+            call cpos
+            call chk1_10
+            ld a, h
+            or l
+            jr z, .y
+.hit:       call x_addhl
+            jp set_ang_e
+.y:         ldh a, [t_q]                    ; ($C0: sub_39B99A; $40: two Chk3 at X -/+ w8A)
+            cp $40
+            jr z, .y40
+            call w88_de                     ; $C0: sub_39B99A
+            call chk4_pair
+            ld a, h
+            or l
+            ret z
+            call y_addhl
+            jp set_ang_e
+.y40:       call hw_m
+            call w88_de
+            call cpos
+            call chk3_10
+            call pk_save
+            call hw_p
+            call w88_de
+            call cpos
+            call chk3_10
+            call pk_min
+            ld a, h
+            or l
+            ret z
+            push de
+            call y_addhl
+            pop de
+            ld a, e
+            cp $80
+            jp nz, set_ang_e
+            xor a
+            ld [P_GSP], a
+            ld [P_GSP + 1], a
+            ret
+w88_de:     ldh a, [w88]
+            ld e, a
+            ldh a, [w88 + 1]
+            ld d, a
+            ret
+; sub_39B99A: Chk4_10 at (X + w8A, Y + DE) and (X - w8A, Y + DE): the larger
+chk4_pair:  push de
+            call hw_p
+            call cpos
+            call chk4_10
+            call pk_save
+            pop de
+            call hw_m
+            call cpos
+            call chk4_10
+            jp pk_max
+
+; floor / ceiling then the wall ahead, moving right ($00) or left ($80) on the ground
+wc_l69d:    call hw_p                       ; w86 = w8A, negative when the angle > $80
+            ldh a, [t_a]
+            cp $81
+            jr c, .s
+            call neg_bc
+.s:         xor a
+            jr wc_flr
+wc_l76b:    call hw_p                       ; w86 = -w8A at angle 0 or >= $80
+            ldh a, [t_a]
+            and a
+            jr z, .n
+            bit 7, a
+            jr z, .s
+.n:         call neg_bc
+.s:         ld a, 1
+wc_flr:     ldh [t_dir], a
+            ld a, c
+            ldh [w86], a
+            ld a, b
+            ldh [w86 + 1], a
+            ld a, 9
+            ldh [t_len], a
+            call sub_b62b                   ; r1: up (floor)
+            ld a, l
+            ldh [f1_l], a
+            ld a, h
+            ldh [f1_h], a
+            ld a, e
+            ldh [f1_e], a
+            ld a, 9
+            ldh [t_len], a
+            call sub_b664                   ; r2: down (ceiling)
+            ld a, h                         ; exactly one found: follow it if its angle is near
+            or l
+            ld b, a
+            ldh a, [f1_l]
+            ld c, a
+            ldh a, [f1_h]
+            or c
+            jr z, .z1
+            ld a, 1
+.z1:        ld c, a
+            ld a, b
+            and a
+            jr z, .z2
+            ld a, 1
+.z2:        xor c
+            jr z, wc_wall
+            ld a, h
+            or l
+            jr nz, .e
+            ldh a, [f1_l]
+            ld l, a
+            ldh a, [f1_h]
+            ld h, a
+            ldh a, [f1_e]
+            ld e, a
+.e:         ld a, e
+            and a
+            jr z, wc_wall
+            ld a, [P_ANG]
+            ld b, a
+            ld a, e
+            sub b
+            bit 7, a
+            jr z, .p
+            cpl
+            inc a
+.p:         cp $40
+            jr nc, wc_wall
+            push de
+            call y_addhl
+            pop de
+            jp set_ang_e
+wc_wall:    ldh a, [w86]                    ; the wall at X + w86, Y -/+ w8C (mv_x pixels)
+            ld c, a
+            ldh a, [w86 + 1]
+            ld b, a
+            push bc
+            call hh_m
+            call cpos
+            ld a, [mv_x]
+            ldh [c_n], a
+            ldh a, [t_dir]
+            and a
+            jr nz, .r1
+            call chk1
+            jr .s1
+.r1:        call chk2
+.s1:        call pk_save
+            pop bc
+            call hh_p
+            call cpos
+            ld a, [mv_x]
+            ldh [c_n], a
+            ldh a, [t_dir]
+            and a
+            jr nz, .r2
+            call chk1
+            call pk_min
+            ld d, $40
+            jr .ap
+.r2:        call chk2
+            call pk_max
+            ld d, $C0
+.ap:        ld a, h
+            or l
+            ret z                           ; (objects push boxes: with the objects)
+            push de
+            call x_addhl
+            pop de
+            ld a, e
+            cp d
+            jp nz, set_ang_e
+            ld hl, P_FL
+            set 4, [hl]
+            ret
+
+; sub_39B62B: Chk4 (t_len) at (X + w8A, Y - w8C) and (X - w8A, Y - w8C): the larger
+sub_b62b:   call hw_p
+            call hh_m
+            call cpos
+            ldh a, [t_len]
+            ldh [c_n], a
+            call chk4
+            call pk_save
+            call hw_m
+            call hh_m
+            call cpos
+            ldh a, [t_len]
+            ldh [c_n], a
+            call chk4
+            jp pk_max
+; sub_39B664: Chk3 (t_len) at (X + w8A, Y + w8C) and (X - w8A, Y + w8C): the smaller
+sub_b664:   call hw_p
+            call hh_p
+            call cpos
+            ldh a, [t_len]
+            ldh [c_n], a
+            call chk3
+            call pk_save
+            call hw_m
+            call hh_p
+            call cpos
+            ldh a, [t_len]
+            ldh [c_n], a
+            call chk3
+            jp pk_min
+
+; ---- sub_39B83E: the ground under the player (by angle); carry: none (leave the ground)
+no_ground:  ld a, [P_ANG]
+            add a, $20
+            cp $41
+            jp c, ng_floor
+            cp $81
+            jr c, ng_right
+            cp $C1
+            jr c, ng_ceil
+            call hw_m                       ; left wall: Chk2_10 at X - w8A - 8
+            ld a, c
+            sub 8
+            ld c, a
+            jr nc, .b
+            dec b
+.b:         push bc
+            call hh_p
+            call cpos
+            call chk2_10
+            call pk_save
+            pop bc
+            call hh_m
+            call cpos
+            call chk2_10
+            call pk_max
+            ld a, h
+            or l
+            jr z, ng_none
+            ld bc, -8
+            add hl, bc
+            push de
+            call x_addhl
+            pop de
+            call set_ang_e
+            and a
+            ret
+ng_none:    scf
+            ret
+ng_right:   call hw_p
+            ld a, c
+            add a, 8
+            ld c, a
+            push bc
+            call hh_p
+            call cpos
+            call chk1_10
+            call pk_save
+            pop bc
+            call hh_m
+            call cpos
+            call chk1_10
+            call pk_min
+            ld a, h
+            or l
+            jr z, ng_none
+            ld bc, 8
+            add hl, bc
+            push de
+            call x_addhl
+            pop de
+            call set_ang_e
+            and a
+            ret
+ng_ceil:    call hh_p
+            ld a, e
+            add a, 8
+            ld e, a
+            push de
+            call hw_p
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk3
+            call pk_save
+            pop de
+            call hw_m
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk3
+            call pk_min
+            ld a, h
+            or l
+            jr z, ng_none
+            ld bc, 8
+            add hl, bc
+            push de
+            call y_addhl
+            pop de
+            call set_ang_e
+            and a
+            ret
+ng_floor:   call hh_m                       ; Chk4 (8) at (X + w8A, Y - w8C - 8), (X - w8A, ...)
+            ld a, e
+            sub 8
+            ld e, a
+            jr nc, .b
+            dec d
+.b:         push de
+            call hw_p
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk4
+            call pk_save
+            pop de
+            push de
+            call hw_m
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk4
+            pop bc                          ; (the Y offset, kept)
+            push bc
+            ; the second if larger, or equal with the current angle; else the first
+            call pk_r1de
+            call scmp                       ; second < first: first
+            jr c, .first
+            ld a, h
+            cp d
+            jr nz, .keep
+            ld a, l
+            cp e
+            jr nz, .keep
+            ldh a, [t_e]
+            ld b, a
+            ld a, [P_ANG]
+            cp b
+            jr z, .keep
+.first:     call pk_take
+            jr .got
+.keep:      call pk_e
+.got:       pop bc
+            ld a, h
+            or l
+            jr nz, .hit
+            push bc                         ; none: Chk4 (8) at (X, Y - w8C - 8)
+            ld d, b
+            ld e, c
+            ld bc, 0
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk4
+            pop bc
+            ld a, h
+            or l
+            jr z, ng_none
+.hit:       ld bc, -8
+            add hl, bc
+            push de
+            call y_addhl
+            pop de
+            call set_ang_e
+            and a
+            ret
+
+; ---- sub_39B9C3: standing still: walls beside, then floor / ceiling (sub_39B9CF, sub_39BA49)
+stand_coll: call hw_m                       ; Chk2 (1) at X - w8A, Y + w8C and Y - w8C: larger (t1)
+            push bc
+            call hh_p
+            call cpos
+            ld a, 1
+            ldh [c_n], a
+            call chk2
+            call pk_save
+            pop bc
+            call hh_m
+            call cpos
+            ld a, 1
+            ldh [c_n], a
+            call chk2
+            call pk_max1
+            ld a, h
+            or l
+            jr z, .r
+            ld de, 4                        ; > 4: no
+            call sle
+            jr nc, .fl
+            call x_addhl
+            jr .fl
+.r:         call hw_p                       ; Chk1 (1) at X + w8A: smaller (t1)
+            push bc
+            call hh_p
+            call cpos
+            ld a, 1
+            ldh [c_n], a
+            call chk1
+            call pk_save
+            pop bc
+            call hh_m
+            call cpos
+            ld a, 1
+            ldh [c_n], a
+            call chk1
+            call pk_min1
+            ld a, h
+            or l
+            jr z, .fl
+            ld de, -4                       ; < -4: no
+            call scmp
+            jr c, .fl
+            call x_addhl
+.fl:        call hh_m                       ; floor: Chk4 (8) at Y - w8C - 1: larger (t1)
+            dec de
+            push de
+            call hw_p
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk4
+            call pk_save
+            pop de
+            call hw_m
+            call cpos
+            ld a, 8
+            ldh [c_n], a
+            call chk4
+            call pk_max1
+            ld a, l
+            ldh [f1_l], a
+            ld a, h
+            ldh [f1_h], a
+            ld a, e
+            ldh [f1_e], a
+            call hw_p                       ; ceiling: Chk3_10 at Y + w8C: smaller (t1)
+            push bc
+            call hh_p
+            call cpos
+            call chk3_10
+            call pk_save
+            pop bc
+            call hw_m
+            call hh_p
+            call cpos
+            call chk3_10
+            call pk_min1
+            ldh a, [f1_l]
+            ld c, a
+            ldh a, [f1_h]
+            ld b, a
+            ld a, h
+            or l
+            jr z, .nc
+            ld a, b                         ; a ceiling: only without a floor
+            or c
+            ret nz
+            jp y_addhl
+.nc:        ld h, b                         ; floor > 1: down to it, its angle
+            ld l, c
+            ld de, 1
+            call sle
+            ret c
+            dec hl
+            call y_addhl
+            ldh a, [f1_e]
+            ld [P_ANG], a
+            ret
+
+; sub_3995E7: balancing at an edge, or the standing script
+balance:    ld a, [P_ANG]
+            and a
+            jr nz, .wait
+            ld a, [jhold]
+            and $0C
+            jr nz, .wait
+            ld bc, 0                        ; ground right under: no
+            ld de, -$17
+            call cpos
+            call chk4_10
+            ld a, h
+            or l
+            jr nz, .wait
+            ld bc, 7
+            ld a, [P_SF]
+            bit 7, a
+            jr z, .f
+            ld bc, -7
+.f:         push bc
+            ld de, -$17
+            call cpos
+            call chk4_10
+            pop bc
+            ld a, h
+            or l
+            jr z, .b2
+            call neg_bc
+            ld de, -$17
+            call cpos
+            call chk4_10
+            ld a, h
+            or l
+            jr nz, .wait
+            ld a, [P_MOVE]
+            cp 3
+            ret z
+            ld hl, ANI_BAL1
+            jp set_ani
+.b2:        ld a, [P_MOVE]
+            cp 2
+            ret z
+            ld hl, ANI_BAL2
+            jp set_ani
+.wait:      ld a, [P_MOVE]
+            cp 1
+            ret z
+            ld hl, ANI_WAITING
+            jp set_ani
+
+; ---- in the air
+p_jump:     ld a, $00                       ; jump: + $900 along the grounds normal
+            ld [sn_f], a
+            ld a, $09
+            ld [sn_f + 1], a
+            ld a, [P_ANG]
+            add a, $40
+            call sine_lk
+            ld a, [sn_c]
+            ld l, a
+            ld a, [sn_c + 1]
+            ld h, a
+            ld de, P_XSP
+            call addw
+            ld a, [sn_s]
+            ld l, a
+            ld a, [sn_s + 1]
+            ld h, a
+            ld de, P_YSP
+            call addw
+            ld hl, ANI_JUMP
+            call set_ani
+            call hb_roll
+            call set_air
+            ld hl, p_jump_l
+            call set_state
+p_jump_l:   ld a, [jhold]                   ; Plr_Jump_Up: released: Y speed at most 4
+            and $30
+            jr nz, p_float
+            ld a, [P_YSP]
+            ld l, a
+            ld a, [P_YSP + 1]
+            ld h, a
+            ld de, $400
+            call sle
+            jr c, .s
+            xor a
+            ld [P_YSP], a
+            ld a, 4
+            ld [P_YSP + 1], a
+.s:         ld hl, p_float
+            call set_state
+            jr p_float
+
+set_air:    ld hl, P_FL
+            set 1, [hl]
+            res 7, [hl]
+            xor a
+            ld [P_40], a
+            ld [P_40 + 1], a
+            ret
+
+p_leave:    call set_air
+            ld hl, p_float
+            call set_state
+            ld a, [P_MOVE]
+            cp 4
+            jr nz, p_float
+            xor a
+            ld [P_MOVE], a
+            call ani_off
+p_float:    call air_drag
+            ld a, [P_YSP]                   ; gravity $80, at most -$F00
+            sub $80
+            ld [P_YSP], a
+            ld l, a
+            ld a, [P_YSP + 1]
+            sbc 0
+            ld [P_YSP + 1], a
+            ld h, a
+            ld de, -$F00
+            call scmp
+            jr nc, .g
+            xor a
+            ld [P_YSP], a
+            ld a, high(-$F00)
+            ld [P_YSP + 1], a
+.g:         call on_ground
+            jr nc, .air
+            call land_speed
+            ld hl, p_walk
+            call set_state
+            ld a, [jhold]
+            bit 1, a
+            jr z, .air
+            ld a, [P_XSP]
+            ld b, a
+            ld a, [P_XSP + 1]
+            or b
+            jr z, .air
+            ld hl, p_roll
+            call set_state
+.air:       call rotate0
+            jp setup_ani
+
+; PlrAirDrag
+air_drag:   ld a, [P_HURT]
+            and a
+            jr nz, .drag
+            ld a, [P_XSP]
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            ld a, [jhold]
+            bit 3, a
+            jr z, .left
+            ld a, [P_SF]
+            res 7, a
+            ld [P_SF], a
+            ld bc, $40
+            add hl, bc
+            ld de, $800
+            call sle
+            jr c, .st
+            ld bc, -$40
+            add hl, bc
+            call sle
+            jr nc, .st
+            ld hl, $800
+            jr .st
+.left:      bit 2, a
+            jr z, .drag
+            ld a, [P_SF]
+            set 7, a
+            ld [P_SF], a
+            ld bc, -$40
+            add hl, bc
+            ld de, -$800
+            call scmp
+            jr nc, .st
+            ld bc, $40
+            add hl, bc
+            call scmp
+            jr c, .st
+            ld hl, -$800
+.st:        ld a, l
+            ld [P_XSP], a
+            ld a, h
+            ld [P_XSP + 1], a
+.drag:      ld a, [P_YSP]                   ; near the top of a jump (Y speed < 4): X speed - 1/32
+            ld l, a
+            ld a, [P_YSP + 1]
+            ld h, a
+            ld de, $400
+            call scmp
+            ret nc
+            ld a, [P_XSP]
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            ld d, h
+            ld e, l
+            sra d
+            rr e
+            sra d
+            rr e
+            sra d
+            rr e
+            sra d
+            rr e
+            sra d
+            rr e
+            ld a, d
+            or e
+            ret z
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            bit 7, d
+            jr nz, .neg
+            bit 7, h
+            jr z, .s2
+            ld hl, 0
+            jr .s2
+.neg:       bit 7, h
+            jr nz, .s2
+            ld hl, 0
+.s2:        ld a, l
+            ld [P_XSP], a
+            ld a, h
+            ld [P_XSP + 1], a
+            ret
+
+; Plr_RotateTo0: the angle back towards 0 by 4 a frame
+rotate0:    ld a, [P_ANG]
+            and a
+            ret z
+            ld e, a
+            cpl
+            inc a                           ; C = -E
+            ld c, a
+            ld b, 0
+            bit 7, a
+            jr nz, .m
+            inc b                           ; positive: up
+.m:         cp $80
+            jr nz, .d
+            ld a, [P_SF]
+            bit 7, a
+            jr nz, .d
+            ld b, 1
+.d:         ld a, b
+            and a
+            ld a, -4
+            jr z, .s
+            ld a, 4
+.s:         add a, e
+            ld [P_ANG], a
+            ret
+
+; Plr_IsOnGround: moved; ceiling or floor by the Y speed, the wall by the X speed; carry: landed
+on_ground:  call add_speed
+            call calc_mv
+            ld a, [P_YSP + 1]
+            bit 7, a
+            jr nz, .fall
+            call air_ceil
+            and a
+            jr .w
+.fall:      call air_floor
+.w:         push af
+            ld a, [P_XSP + 1]
+            bit 7, a
+            jr nz, .l
+            call air_wall_r
+            jr .x
+.l:         call air_wall_l
+            ld a, 1
+            ld [mv_x], a
+.x:         pop af
+            ret
+; sub_39BC22: the floor while falling: Chk4 (mv_y) at Y - w8C: the larger; carry when found
+air_floor:  call hw_p
+            call hh_m
+            call cpos
+            ld a, [mv_y]
+            ldh [c_n], a
+            call chk4
+            call pk_save
+            call hw_m
+            call hh_m
+            call cpos
+            ld a, [mv_y]
+            ldh [c_n], a
+            call chk4
+            call pk_max
+            ld a, h
+            or l
+            ret z                           ; (carry clear)
+            push de
+            call y_addhl
+            pop de
+            call set_ang_e
+            scf
+            ret
+; sub_39BC6A: the ceiling while rising: Chk3_10 at Y + w8C: the smaller; not when the squeeze
+; finds a floor below
+air_ceil:   call hw_p
+            call hh_p
+            call cpos
+            call chk3_10
+            call pk_save
+            call hw_m
+            call hh_p
+            call cpos
+            call chk3_10
+            call pk_min
+            ld a, h
+            or l
+            ret z
+            ld a, l
+            ldh [f1_l], a
+            ld a, h
+            ldh [f1_h], a
+            ld a, [P_Y]
+            ld c, a
+            ld a, [P_Y + 1]
+            ld b, a
+            push bc
+            call y_addhl
+            ldh a, [f1_l]
+            cpl
+            inc a
+            ldh [t_len], a                  ; (the scan length: -HLs low byte)
+            call sub_b62b
+            pop bc
+            ld a, c
+            ld [P_Y], a
+            ld a, b
+            ld [P_Y + 1], a
+            ld a, h
+            or l
+            ret nz
+            ldh a, [f1_l]
+            ld l, a
+            ldh a, [f1_h]
+            ld h, a
+            call y_addhl
+            xor a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ret
+; sub_39BCB7: the wall on the right: Chk1 (16) at X + w8A: the smaller
+air_wall_r: call hw_p
+            call hh_p
+            call cpos
+            ld a, 16
+            ldh [c_n], a
+            call chk1
+            call pk_save
+            call hw_p
+            call hh_m
+            call cpos
+            ld a, 16
+            ldh [c_n], a
+            call chk1
+            call pk_min
+            jr air_wall
+; sub_39BCF4: the wall on the left: Chk2 (16) at X - w8A: the larger
+air_wall_l: call hw_m
+            call hh_p
+            call cpos
+            ld a, 16
+            ldh [c_n], a
+            call chk2
+            call pk_save
+            call hw_m
+            call hh_m
+            call cpos
+            ld a, 16
+            ldh [c_n], a
+            call chk2
+            call pk_max
+air_wall:   ld a, h
+            or l
+            ret z
+            call x_addhl
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ret
+
+; sub_39ABEC: landing: the ground speed from the X / Y speeds and the angle
+land_speed: ld a, [P_XSP]
+            ld [at_x], a
+            ld a, [P_XSP + 1]
+            ld [at_x + 1], a
+            ld a, [P_YSP]
+            ld [at_y], a
+            ld a, [P_YSP + 1]
+            ld [at_y + 1], a
+            call atan
+            ldh [t_at], a
+            ld a, [P_XSP]                   ; speed = |X speed|
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            call abs_hl
+            ld d, h
+            ld e, l
+            ld a, [P_ANG]                   ; steep: the larger of |X|, |Y|, halved near the
+            add a, $10                      ;   grounds direction
+            cp $20
+            jr c, .sg
+            ld a, [P_YSP]
+            ld l, a
+            ld a, [P_YSP + 1]
+            ld h, a
+            call abs_hl
+            ld a, e
+            sub l
+            ld a, d
+            sbc h
+            jr nc, .k
+            ld d, h
+            ld e, l
+.k:         ld a, [P_ANG]
+            sub $40
+            ld b, a
+            ldh a, [t_at]
+            ld c, a
+            ld a, b
+            sub c
+            jr z, .zero
+            bit 7, a
+            jr nz, .ng
+            cp $20
+            jr nc, .sg
+            jr .half
+.ng:        cp $E1
+            jr c, .sg
+.half:      sra d
+            rr e
+.sg:        ld a, [P_ANG]                   ; direction: >= 0 -> negative
+            sub $40
+            ld b, a
+            ldh a, [t_at]
+            ld c, a
+            ld a, b
+            sub c
+            bit 7, a
+            jr nz, .f
+            call neg_de
+.f:         ld a, [P_SF]
+            bit 7, a
+            jr z, .st
+            call neg_de
+.st:        ld a, e
+            ld [P_GSP], a
+            ld a, d
+            ld [P_GSP + 1], a
+            ret
+.zero:      xor a
+            ld [P_GSP], a
+            ld [P_GSP + 1], a
+            ret
+
+; ---- the camera (sub_39C9D9): the players screen X moves to $30 (facing right) / $70 (left) by
+; 2 a frame, his screen Y back to 76 by 4; the camera keeps him there, inside the level
+cam_follow: ld b, $30
+            ld a, [P_SF]
+            bit 7, a
+            jr z, .t
+            ld b, $70
+.t:         ld a, [scr_x]
+            ld c, a
+            ld a, b
+            sub c                           ; d = target - x, clamped to +/- 2
+            jr z, .cx
+            bit 7, a
+            jr nz, .n
+            cp 3
+            jr c, .ax
+            ld a, 2
+            jr .ax
+.n:         cp -2
+            jr nc, .ax
+            ld a, -2
+.ax:        add a, c
+            ld [scr_x], a
+.cx:        ld a, [scr_x]                   ; cam_x = X - screen x
+            ld c, a
+            ld a, [P_X]
+            sub c
+            ld [cam_x], a
+            ld a, [P_X + 1]
+            sbc 0
+            ld [cam_x + 1], a
+            ld a, [lv_h]                    ; cam_y = (height - 1 - Y) - (3 when small) - screen y
+            ld l, a
+            ld a, [lv_h + 1]
+            ld h, a
+            dec hl
+            ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld a, [P_FL]
+            bit 2, a
+            jr z, .s
+            ld de, -3
+            add hl, de
+.s:         ld a, [scr_y]
+            ld e, a
+            ld d, 0
+            ld a, l
+            sub e
+            ld [cam_y], a
+            ld a, h
+            sbc d
+            ld [cam_y + 1], a
+            call cam_clamp
+            ld a, [scr_y1]                  ; then the screen y back towards scr_y1 by 4
+            ld b, a
+            ld a, [scr_y]
+            ld c, a
+            ld a, b
+            sub c
+            ret z
+            bit 7, a
+            jr nz, .n2
+            cp 5
+            jr c, .ay
+            ld a, 4
+            jr .ay
+.n2:        cp -4
+            jr nc, .ay
+            ld a, -4
+.ay:        add a, c
+            ld [scr_y], a
+            ret
+
+plr_end:
+
+section wram, $C450
+jhold:      ds 1
+jpress:     ds 1
+plr_spr:    ds 2
+scr_x:      ds 2
+scr_y:      ds 2
+scr_y1:     ds 2
+mv_x:       ds 1
+mv_y:       ds 1
+ac_top:     ds 2
+ac_acc:     ds 2
+ac_dec:     ds 2
+sn_f:       ds 2
+sn_s:       ds 2
+sn_c:       ds 2
+at_x:       ds 2
+at_y:       ds 2
+
+section hram, $FFA0
+r1_l:       ds 1
+r1_h:       ds 1
+r1_e:       ds 1
+t_e:        ds 1
+t_sg:       ds 1
+t_fx:       ds 1
+t_fy:       ds 1
+t_sw:       ds 1
+t_drew:     ds 1
+t_lr:       ds 1
+t_a:        ds 1
+t_q:        ds 1
+t_dir:      ds 1
+t_len:      ds 1
+t_at:       ds 1
+t_s9:       ds 1
+w88:        ds 2
+w86:        ds 2
+f1_l:       ds 1
+f1_h:       ds 1
+f1_e:       ds 1

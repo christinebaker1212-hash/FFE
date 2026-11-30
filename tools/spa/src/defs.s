@@ -1,0 +1,34 @@
+; ---- Sonic Pocket Adventure for Game Boy Color: shared constants (the player RAM: see plr.s)
+
+PL         = $C400
+P_STATE    = PL + $00              ; the state routine (2)
+P_FL       = PL + $0B              ; bit 1 in the air, 2 small (rolling / crouching), 3 rebound,
+                                   ;   4 pushing a wall, 5 shield, 6 invincible, 7 X locked
+P_FL2      = PL + $0C
+P_ANG      = PL + $10
+P_XS       = PL + $11
+P_X        = PL + $12
+P_SF       = PL + $14              ; sprite flags: bit 7 facing left, bit 6 upside down
+P_YS       = PL + $15
+P_Y        = PL + $16
+P_GSP      = PL + $18
+P_XSP      = PL + $1A
+P_YSP      = PL + $1C
+P_ANI      = PL + $1E              ; animation script (2; $FFFF: the angled frames)
+P_ANT      = PL + $22              ; its timer (high byte: frames)
+P_PLANE    = PL + $29
+P_BOX      = PL + $2E              ; hit box: 0 standing, 1 rolling, 2 spindash, 3 crouching
+P_HW       = PL + $36
+P_HH       = PL + $37
+P_PX       = PL + $38              ; position at the end of the last frame (2 + 2)
+P_PY       = PL + $3A
+P_3C       = PL + $3C
+P_40       = PL + $40
+P_SHOES    = PL + $46
+P_HURT     = PL + $48
+P_MOVE     = PL + $49              ; 0 normal, 1 standing, 2 / 3 balancing, 4 pushing, 6 skidding
+P_FRM      = PL + $4A
+P_FRT      = PL + $4B
+
+T_SPDASH   = T_OBJPAL + $40        ; SpindashSpeed (9 words)
+

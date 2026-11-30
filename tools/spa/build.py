@@ -14,6 +14,12 @@ Level data layout (per level, from LVL_BANK0 on):
                      rows never cross a bank
   merged blocks:     32 bytes each (16 cell ids, row-major), 512 a bank
   cells:             16 bytes each (GB planar tile), 1024 a bank
+  collision:         32 bytes a merged block: the collision line of each cell on plane 1 (16), then
+                     plane 2 (16); line = 2 x the tile's collision value (+1 mirrored), 512 a bank
+  ($400A: the first collision bank; $400C-$400D: the level's height in pixels)
+
+Fixed data: bank 0 $3000-$3FFF (sine, arc tangent, Sonic's angled animation tables, scripts, OBJ
+palettes; tools/spa/sonic.py), bank 3 the collision lines, banks 4-7 Sonic's sprite frames.
 """
 import os
 import sys
@@ -25,8 +31,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb'))
 from asm_sm83 import asm, make_rom          # noqa: E402
 from rom import Rom, DEFAULT_ROM            # noqa: E402
 from convert import Level                   # noqa: E402
+import sonic                                # noqa: E402
 
 LVL_BANK0 = 16
+LINE_BANK = 3
+SPR_BANK = 4
+TAB = 0x3000                                     # bank 0 tables
 
 
 def rgb555(c12):
@@ -48,9 +58,21 @@ def gb_tile(px, pal):
     return bytes(out)
 
 
+def gb_idx(ix):
+    """8x8 palette indices -> 16 bytes GB planar"""
+    out = bytearray()
+    for row in ix:
+        lo = hi = 0
+        for x, v in enumerate(row):
+            lo |= (v & 1) << (7 - x)
+            hi |= (v >> 1) << (7 - x)
+        out += bytes([lo, hi])
+    return bytes(out)
+
+
 def level_banks(rom, index, bank0):
     """{bank: 16 KB} for one level and the info line"""
-    L = Level(rom, index).merge().pack_palettes()
+    L = Level(rom, index).merge().pack_palettes().priority()
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
     cell_keys = sorted(L.cells)
@@ -77,7 +99,7 @@ def level_banks(rom, index, bank0):
             v = rgb555(c)
             hdr[0x10 + 8 * p + 2 * k:0x12 + 8 * p + 2 * k] = bytes([v & 255, v >> 8])
     for i, k in enumerate(cell_keys):
-        hdr[0x100 + i] = L.cell_pal[k]
+        hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0)
     b = bank0 + 1                                    # grid banks
     data, off = bytearray(), 0
     gbanks = {}
@@ -107,15 +129,42 @@ def level_banks(rom, index, bank0):
     for c0 in range(0, len(cell_keys), 1024):
         d = bytearray()
         for k in cell_keys[c0:c0 + 1024]:
-            d += gb_tile(L.gbc_cell(k), pals[L.cell_pal[k]])
+            d += gb_idx(L.gbc_index(k))
         banks[cell_bank + c0 // 1024] = d
+    coll_bank = cell_bank + (len(cell_keys) + 1023) // 1024   # collision, 512 merged blocks a bank
+    ct = [lv_u16 for lv_u16 in (L.rom.u16(lv['coll'] + 2 * t) for t in range(L.n))]
+
+    def cline(e):
+        t = e & 0x1FF
+        v = ct[t] if t < len(ct) else 0
+        return 2 * v + (e >> 15 & 1)
+    for m0 in range(0, len(pl), 512):
+        d = bytearray()
+        for (k1, k2) in pl[m0:m0 + 512]:
+            for k in (k1, k2):
+                blk = L.block(k)
+                d += bytes(cline(blk[r][c]) for r in range(4) for c in range(4))
+        banks[coll_bank + m0 // 512] = d
     hdr[8] = mb_bank
     hdr[9] = cell_bank
+    hdr[10] = coll_bank
+    hgt = 32 * sy
+    hdr[12:14] = bytes([hgt & 255, hgt >> 8])
+    # Sonic's start: the level table's X; Y just above the first solid tile below the top on
+    # plane 2 (the plane the player collides with at a level's start: sub_39C2A5 sets +29 to 1)
+    sxp = min(lv['start_x'], 32 * sx - 1)
+    start_y = hgt - 1 - 16
+    for ty in range(4 * sy):
+        e = L.block(L.b2[ty >> 2][sxp >> 5])[ty & 3][(sxp >> 3) & 3]
+        if cline(e) >= 2:
+            start_y = hgt - 1 - (8 * ty - 14)
+            break
+    L.start = (sxp, start_y)
     banks[bank0] = hdr
     last = max(banks)
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
         lv['index'], sx, sy, len(cell_keys), len(pairs), L.stats(), bank0, last)
-    return banks, info, last + 1
+    return banks, info, last + 1, L.start
 
 
 def main():
@@ -124,40 +173,53 @@ def main():
     out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'build', 'spa.gbc')
     level = int(a[a.index('--level') + 1]) if '--level' in a else 0
     rom = Rom(romp)
-    lb, info, nxt = level_banks(rom, level, LVL_BANK0)
+    lb, info, nxt, (sx0, sy0) = level_banks(rom, level, LVL_BANK0)
     print('level ' + info)
-    src = (open(os.path.join(HERE, 'src', 'hw.s')).read() + '\n' +
-           open(os.path.join(HERE, 'src', 'main.s')).read() + '\n' +
-           open(os.path.join(HERE, 'src', 'view.s')).read())
+    src = ''.join(open(os.path.join(HERE, 'src', f)).read() + '\n'
+                  for f in ('hw.s', 'defs.s', 'main.s', 'view.s', 'coll.s', 'plr.s', 'spr.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
-        lo_hi = bytearray()
-        for row in px:
-            lo = hi = 0
-            for x, v in enumerate(row):
-                lo |= (v & 1) << (7 - x)
-                hi |= (v >> 1) << (7 - x)
-            lo_hi += bytes([lo, hi])
-        font += lo_hi
-    lv = rom.level(level)                            # the camera's start: Sonic's start x, the
-    sx = lv['start_x']                               #   ground below the sky there
-    b1 = rom.block_ids(lv, 1)
-    gy = 0
-    for by in range(lv['size_y']):
-        if b1[by][min(sx // 32, lv['size_x'] - 1)]:
-            gy = by * 32
-            break
-    start_x, start_y = max(0, sx - 80), max(0, gy - 56)
-    r = asm(src, syms={'LVL_BANK': LVL_BANK0, 'START_X': start_x, 'START_Y': start_y})
+        font += sonic.gb_rows(px)
+    scripts, sstart = sonic.compile_scripts(rom)
+    sbanks, most = sonic.sprite_banks(rom)
+    syms = {'LVL_BANK': LVL_BANK0, 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK,
+            'PSTART_X': sx0, 'PSTART_Y': sy0, 'TAB': TAB,
+            'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
+            'T_SCRIPT': TAB + 0xA00, 'T_OBJPAL': TAB + 0xC00}
+    for n, o in sstart.items():
+        syms['ANI_' + n.upper()] = TAB + 0xA00 + o
+    r = asm(src, syms=syms)
     banks = dict(r.banks)
+    b0 = bytearray(banks[0]) + bytes(0x4000 - len(banks[0]))
+    end = max(a for n, a in r.labels.items() if r.label_bank.get(n) == 0 and a < 0x4000)
+    assert end < TAB and not any(b0[TAB:]), 'bank 0 code runs into the tables at $%04X' % TAB
+    b0[TAB:TAB + 640] = sonic.sine_table(rom)
+    b0[TAB + 0x280:TAB + 0x280 + 257] = sonic.atan_table(rom)
+    b0[TAB + 0x400:TAB + 0xA00] = sonic.angled_tables(rom)
+    assert len(scripts) <= 0x200
+    b0[TAB + 0xA00:TAB + 0xA00 + len(scripts)] = scripts
+    pal = bytearray()
+    for p in sonic.obj_palettes(rom):
+        for c in [p[0]] + p:
+            v = rgb555(c)
+            pal += bytes([v & 255, v >> 8])
+    b0[TAB + 0xC00:TAB + 0xC00 + len(pal)] = pal
+    b0[TAB + 0xC40:TAB + 0xC52] = rom.b[sonic.SPDASH:sonic.SPDASH + 18]
+    banks[0] = b0
     banks.setdefault(1, bytearray())
     fb = bytearray(banks.get(2, bytearray()))
     fb = fb + bytes(0x4000 - len(fb))
     fb[0x3000:0x3000 + len(font)] = font             # bank 2 $7000: font tiles $20-$7F
     banks[2] = fb
+    banks[LINE_BANK] = sonic.coll_lines(rom)
+    assert SPR_BANK + len(sbanks) <= LVL_BANK0
+    for k, d in enumerate(sbanks):
+        banks[SPR_BANK + k] = d
     for k, v in lb.items():
         banks[k] = bytearray(v)
+    print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
+          (len(sbanks) - 1, most, len(scripts)))
     size = 2
     while size < nxt:
         size *= 2

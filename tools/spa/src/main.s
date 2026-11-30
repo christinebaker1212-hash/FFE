@@ -4,7 +4,7 @@
 section bank 0, $0040
             jp vbl_isr
 section bank 0, $0048
-            reti
+            jp stat_isr
 section bank 0, $0050
             reti
 section bank 0, $0100
@@ -14,7 +14,7 @@ section bank 0, $0100
 section bank 0, $0150
 ; boot: A = $11 on a Game Boy Color; anything else gets the "Color only" screen (Lot Check)
 start:      di
-            ld sp, $D000
+            ld sp, $C800
             cp $11
             jp nz, not_cgb
             ld a, [rKEY1]                   ; double speed
@@ -49,8 +49,11 @@ lcd_off:    ldh a, [rLCDC]
             ret
 
 ; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
-clear_ram:  ld hl, $C000                    ; (the stack's page $CF00-$CFFF in use)
-            ld bc, $0F00
+clear_ram:  ld hl, $C000                    ; (the stack's page $C700-$C7FF in use)
+            ld bc, $0700
+            call memclr
+            ld hl, $C800
+            ld bc, $0800
             call memclr
             ld a, 1
 .b:         ldh [rSVBK], a
@@ -96,13 +99,26 @@ vbl_isr:    push af
             pop af
             reti
 
-; wait for the next V-Blank
+; wait for the next V-Blank (a V-Blank already gone by since the last wait: a lag frame, counted)
 wait_vbl:   ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
+            ldh a, [vbl_last]
             cp b
             jr z, .w
+            ldh a, [lag_n]                  ; (late: the work ran past a whole frame)
+            inc a
+            ldh [lag_n], a
+            ld a, b
+            ldh [vbl_last], a
+            ret
+.w:         ldh a, [rHDMA5]                 ; (an H-Blank DMA does not run while halted)
+            bit 7, a
+            jr z, .b
+            halt
+.b:         ldh a, [vbl_cnt]
+            cp b
+            jr z, .w
+            ldh [vbl_last], a
             ret
 
 ; the joypad -> pad (held: bit 0 right, 1 left, 2 up, 3 down, 4 A, 5 B, 6 Select, 7 Start), pad_new
@@ -135,7 +151,7 @@ read_pad:   ld a, $20
             ret
 
 ; ---- not a Game Boy Color: the message (the game's own font from the ROM, bank 2 $7000)
-not_cgb:    ld sp, $D000
+not_cgb:    ld sp, $C800
             call lcd_off
             ld a, 2
             ld [MBC5_BANKL], a
@@ -180,3 +196,5 @@ section hram, $FF80
 vbl_cnt:    ds 1
 pad:        ds 1
 pad_new:    ds 1
+vbl_last:   ds 1
+lag_n:      ds 1
