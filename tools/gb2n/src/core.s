@@ -5,6 +5,11 @@
 
 LCDC_BASE  = $83            ; LCD on, BG on, sprites on (8 x 8); bit 4 / bit 3 set by the screen page
 rKEY1      = $FF4D
+rHDMA1     = $FF51
+rHDMA2     = $FF52
+rHDMA3     = $FF53
+rHDMA4     = $FF54
+rHDMA5     = $FF55
 rVBK       = $FF4F
 rSVBK      = $FF70
 rBCPS      = $FF68
@@ -12,6 +17,7 @@ rBCPD      = $FF69
 rOCPS      = $FF6A
 rOCPD      = $FF6B
 SAVE_PAGE  = $D000          ; FF2's save page ($6000-$62FF on the NES) lives here
+WL_MAX     = 12             ; windows recorded per screen (ui.s, grad.s)
 
 section wram, $C000
 smap:       ds 32 * 18      ; the screen being built: tile ids (rows of 32, 20 used)
@@ -34,6 +40,9 @@ pool_n:     ds 1            ; pool tiles used by the screen being built
 scr_page:   ds 1            ; 0: map $9800 + tiles $8000 shown; 1: $9C00 + $9000
 pal_buf:    ds 128          ; Color palettes: BG 0-7, OBJ 0-7 (sent when pal_pend)
 pad_rep:    ds 1            ; frames a direction has been held
+gr_cur:     ds 1            ; the shown screen's gradient list (its page: $D9 / $DC; 0: none)
+gr_next:    ds 1            ;   the next screen's (shown with it)
+gr_ptr:     ds 2            ; the next line's entry (the STAT handler)
 section wram, $D000
 save_page:  ds $300         ; FF2's save page (the NES's $6000-$62FF)
 section wram, $D300
@@ -47,7 +56,7 @@ tmp:        ds 4
 section bank 0, $0040
             jp vblank
 section bank 0, $0048
-            reti
+            jp stat_isr
 section bank 0, $0050
             reti
 section bank 0, $0100
@@ -159,9 +168,12 @@ vblank:     push af
             ldh [rLCDC], a
             xor a
             ld [vb_lcdc], a
+            ld a, [gr_next]                 ; (the new screen's gradient with it)
+            ld [gr_cur], a
 .nf:        ld a, [pal_pend]
             and a
             call nz, pal_send
+            call gr_frame
             ld hl, frames
             inc [hl]
             jr nz, .f
@@ -174,6 +186,174 @@ vblank:     push af
             pop bc
             pop af
             reti
+
+; ---- the windows' gradient (the Color): a list per screen (grad.s gr_build): the colours for line
+; 0, written here in V-Blank, then entries (LYC line, count, (BCPS, low, high) x count) up to $FF;
+; the STAT handler writes an entry's colours in the H-Blank before its line
+gr_frame:   ld a, [gr_cur]
+            and a
+            jr nz, .on
+            ldh a, [rIE]
+            and $FD
+            ldh [rIE], a
+            ret
+.on:        ld h, a
+            ld l, 0
+            ld b, [hl]                      ; line 0's colours
+            inc hl
+.w:         ld a, [hl+]
+            ldh [rBCPS], a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            dec b
+            jr nz, .w
+            ld a, [hl]                      ; the first entry's line
+            ldh [rLYC], a
+            ld a, l
+            ld [gr_ptr], a
+            ld a, h
+            ld [gr_ptr + 1], a
+            ld a, $40                       ; LYC interrupt
+            ldh [rSTAT], a
+            ldh a, [rIF]
+            and $FD
+            ldh [rIF], a
+            ldh a, [rIE]
+            or $02
+            ldh [rIE], a
+            ret
+
+; STAT: on the LYC hit (the line before the entry's) only the H-Blank interrupt is armed; in that
+; H-Blank the entry's colours are written, LYC set to the next entry's line and LYC armed again (no
+; waiting in the handler)
+stat_isr:   push af
+            ldh a, [rSTAT]
+            bit 3, a
+            jr nz, .hb
+            ld a, $08                       ; (mode 0 source only)
+            ldh [rSTAT], a
+            pop af
+            reti
+.hb:        push bc
+            push hl
+            ld hl, gr_ptr
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            inc hl                          ; (its line)
+            ld b, [hl]
+            inc hl
+.wr:        ld a, [hl+]
+            ldh [rBCPS], a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            ld a, [hl+]
+            ldh [rBCPD], a
+            dec b
+            jr nz, .wr
+            ld a, [hl]                      ; the next entry's line ($FF: none)
+            ldh [rLYC], a
+            ld a, $40
+            ldh [rSTAT], a
+            ld a, l
+            ld [gr_ptr], a
+            ld a, h
+            ld [gr_ptr + 1], a
+            pop hl
+            pop bc
+            pop af
+            reti
+
+; ---- A = LCDC: written now if this is still V-Blank (LY 144-151), with the next screen's gradient
+; list (carry), else NC (the caller leaves it to the next V-Blank)
+flip_now:   ld b, a
+            di
+            ldh a, [rLY]
+            cp 144
+            jr c, .no
+            cp 152
+            jr nc, .no
+            ld a, b
+            ldh [rLCDC], a
+            ld a, [gr_next]
+            ld [gr_cur], a
+            push hl
+            call gr_frame
+            pop hl
+            ei
+            scf
+            ret
+.no:        ei
+            ld a, b
+            and a
+            ret
+
+; ---- the next V-Blank (no joypad read: loads do not eat presses)
+wait_vbl:   ldh a, [rLCDC]                  ; (FF1's wait: HALT with interrupts on, so no halt
+            bit 7, a                        ;   bug; the LCD off: at once, never a hang)
+            ret z
+.w:         ld a, [vbl_done]
+            and a
+            jr nz, .got
+            halt
+            jr .w
+.got:       xor a
+            ld [vbl_done], a
+            ret
+
+; ---- the Color: B blocks of 16 bytes HL -> DE by general DMA, 8 blocks at a time in V-Blank (LY
+; 144-151); waits for V-Blanks as needed. HL, DE 16-aligned
+gdma_vbl:   ldh a, [rLY]
+            cp 144
+            jr c, .wt
+            cp 152
+            jr c, .go
+.wt:        push bc
+            push de
+            push hl
+            call wait_vbl
+            pop hl
+            pop de
+            pop bc
+            jr gdma_vbl
+.go:        ld a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, d
+            ldh [rHDMA3], a
+            ld a, e
+            ldh [rHDMA4], a
+            ld a, b
+            cp 9
+            jr c, .n
+            ld a, 8
+.n:         ld c, a
+            dec a
+            ldh [rHDMA5], a                 ; (general DMA: the CPU waits for it)
+            ld a, b
+            sub c
+            ld b, a
+            swap c                          ; 16 c bytes on
+            ld a, c
+            and $F0
+            ld c, a                         ; (c <= 8: 16 c < 256)
+            ld a, l
+            add a, c
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, e
+            add a, c
+            ld e, a
+            jr nc, .d
+            inc d
+.d:         ld a, b
+            and a
+            jr nz, gdma_vbl
+            ret
 
 ; Color palettes from pal_buf (V-Blank only)
 pal_send:   xor a
@@ -200,17 +380,7 @@ pal_send:   xor a
 
 ; ---- the next frame: wait for the V-Blank handler, then read the joypad. The check and the halt
 ; with interrupts off: an interrupt between them cannot make the wait miss a frame.
-wait_frame: di
-            ld a, [vbl_done]
-            and a
-            jr nz, .got
-            halt
-            nop
-            ei
-            jr wait_frame
-.got:       xor a
-            ld [vbl_done], a
-            ei
+wait_frame: call wait_vbl
             ; fall through
 read_pad:   push bc
             push de

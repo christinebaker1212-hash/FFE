@@ -21,6 +21,8 @@ n24:        ds 3            ; gl_num24's value
 
 cur_x:      ds 1            ; the hand cursor (pixels; $FF: hidden)
 cur_y:      ds 1
+wl_n:       ds 1            ; windows drawn on the screen being built (the Color's gradient)
+wl:         ds 4 * WL_MAX   ;   x, y, w, h each
 
 section bank 1, $4000
 ; ---- boot (LCD off): shared tiles, palettes, then the first screen
@@ -84,6 +86,7 @@ scr_new:    ld b, $FF
             call memset
             xor a
             ld [pool_n], a
+            ld [wl_n], a
             ret
 
 ; HL = smap + 32 C + B (B = x, C = y); keeps B, C, DE
@@ -115,7 +118,28 @@ put_cell:   ld [hl], a
             ret
 
 ; ---- a window: B = x, C = y, D = w, E = h (frame on the outer cells)
-win:        ld a, A_WIN
+win:        ld a, [wl_n]                    ; (recorded for the gradient)
+            cp WL_MAX
+            jr nc, .nr
+            push hl
+            add a, a
+            add a, a
+            add a, low(wl)
+            ld l, a
+            ld a, high(wl)
+            adc a, 0
+            ld h, a
+            ld [hl], b
+            inc hl
+            ld [hl], c
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], e
+            ld hl, wl_n
+            inc [hl]
+            pop hl
+.nr:        ld a, A_WIN
             ld [tmp + 1], a
             push bc
             push de
@@ -499,10 +523,56 @@ hand2_at:   ld hl, oam_buf + 16
             ret
 
 ; ---- show the built screen: pool, map rows and attributes to the hidden page, then one LCDC write
-scr_show:   ld a, [scr_page]
+; (the Color: the gradient's line list built, then everything by DMA in V-Blanks)
+scr_show:   call gr_build
+            ld a, [scr_page]
             xor 1
             ld [tmp + 2], a                 ; the page to fill and show
-            ld a, [pool_n]                  ; pool tiles -> $8000 (page 0) / $9000 (page 1)
+            ldh a, [rLCDC]
+            bit 7, a
+            jr z, .slow
+            ldh a, [is_cgb]
+            and a
+            jr z, .slow
+            ld a, [pool_n]                  ; pool tiles -> $8000 / $9000
+            and a
+            jr z, .np2
+            ld b, a
+            ld hl, pool
+            ld de, $8000
+            ld a, [tmp + 2]
+            and a
+            jr z, .q0
+            ld de, $9000
+.q0:        call gdma_vbl
+.np2:       ld de, $9800
+            ld a, [tmp + 2]
+            and a
+            jr z, .q1
+            ld de, $9C00
+.q1:        push de
+            ld hl, smap
+            ld b, 36
+            call gdma_vbl
+            pop de
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, sattr
+            ld b, 36
+            call gdma_vbl
+            xor a
+            ldh [rVBK], a
+            ld a, [tmp + 2]                 ; (still in this V-Blank: shown at once)
+            ld [scr_page], a
+            and a
+            ld a, LCDC_BASE | $10
+            jr z, .fc
+            ld a, LCDC_BASE | $08
+.fc:        call flip_now
+            ret c
+            ld [vb_lcdc], a
+            jp wait_vbl
+.slow:      ld a, [pool_n]                  ; pool tiles -> $8000 (page 0) / $9000 (page 1)
             and a
             jr z, .np
             ld l, a
@@ -550,10 +620,12 @@ scr_show:   ld a, [scr_page]
             jr nz, .on
             ld a, b                         ; (LCD off: on at once)
             ldh [rLCDC], a
+            ld a, [gr_next]                 ; (and the gradient's list with it)
+            ld [gr_cur], a
             ret
 .on:        ld a, b
             ld [vb_lcdc], a
-            jp wait_frame
+            jp wait_vbl
 .rows:      ld c, 18                        ; 18 rows of 20 cells: smap / sattr (HL) -> DE
 .r:         push bc
             push hl
