@@ -4,7 +4,7 @@
 ; sub_39C218): below Y 64 the player dies, jumps up and falls off the screen; then a life is lost and
 ; the level starts again (lives below 0: the game starts over).
 
-section bank 0, $0800
+section bank 0, main_end
 game_start: xor a
             ld [cur_level], a
             ld a, 3                         ; lives (LifeCounter)
@@ -52,6 +52,7 @@ level_load: call lcd_off
             ld a, 1
             ldh [rSVBK], a
             ld a, 1                         ; the level's header bank (bank 1 table)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [cur_level]
             ld l, a
@@ -60,6 +61,7 @@ level_load: call lcd_off
             add hl, de
             ld a, [hl]
             ld [lvl_bank], a
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [$4000]
             ld [lv_sx], a
@@ -175,6 +177,8 @@ game_loop:  call wait_vbl
             call prof_mk
             call map_copy                   ; (after every general DMA: one would stop it)
             call set_scroll
+            ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
+            ldh [in_step], a
             call prof_mk
             call read_pad
             call bank_plr
@@ -220,7 +224,7 @@ game_loop:  call wait_vbl
             jp game_start
 
 ; ---- test builds (--prof): each stage of the step records the line (LY) and V-Blank count it ended on;
-; the last 64 steps are kept in WRAM 7 at $D100 (32 steps, 64 bytes each: pairs LY, V-Blank count; $DA00: per object program
+; the last 16 steps are kept in WRAM 3 at $DA00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DC00: per object program
 ; 64 x (address, bank, 0, lines, steps))
 prof_go:    ld a, T_PROF
             and a
@@ -248,11 +252,11 @@ prof_mk:    ld a, T_PROF
 prof_end:   ld a, T_PROF
             and a
             ret z
-            ld a, 7
+            ld a, 3
             ldh [rSVBK], a
             ld a, [prof_r]
             inc a
-            and 31
+            and 15
             ld [prof_r], a
             ld l, a
             ld h, 0
@@ -262,7 +266,7 @@ prof_end:   ld a, T_PROF
             add hl, hl
             add hl, hl
             add hl, hl
-            ld de, $D100
+            ld de, $DA00
             add hl, de
             ld de, prof_t
             ld b, 36
@@ -379,6 +383,7 @@ death_chk:  ld a, [death]
 ; the player's bank mapped (hbank: the bank-0 services give it back)
 bank_plr:   ld a, 1
             ldh [hbank], a
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 ; no code bank (bank-0 code only: the services leave their data banks)

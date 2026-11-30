@@ -19,6 +19,7 @@ UPQ_N      = 32
 
 ; the sprite number of collection offset DE (binary search of the directory) -> HL (carry: none)
 coll_find:  ld a, COLL_BANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld bc, 0                        ; lo
             ld hl, NCOLL                    ; hi
@@ -142,6 +143,7 @@ fc_new:     push de
             ld bc, $5000
             add hl, bc
             ld a, COLL_BANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [hl+]
             add a, COLL_BANK + 1
@@ -476,6 +478,7 @@ fc_upload:  ld a, [upq_n]
             cp 150
             jr nc, .stop
             ld a, [hl+]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             di                              ; (no line interrupt between the DMA registers)
             ld a, [hl+]
@@ -651,6 +654,7 @@ spr_q:      and a
             ldh [s_cnt], a
             inc hl
             ld a, [hl+]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [hl+]
             ld h, [hl]

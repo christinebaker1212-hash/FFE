@@ -54,3 +54,4 @@ HUDOAM     = $C130                 ; the HUD's OAM entries (ospr.s hud_go; up to
 HUDB       = $C170                 ; the HUD's requests as shown (8 bytes each, as SPRQ)
 HUD_N      = 10
 HUDQ       = $C2A0                 ; the HUD's requests this step
+AN_CMD     = $C4D0                 ; (obj2.s an_fill: the script command's first 8 bytes)

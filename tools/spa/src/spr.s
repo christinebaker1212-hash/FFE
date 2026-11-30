@@ -18,6 +18,7 @@ oam_init:   ld hl, .code
             ld bc, 160
             call memclr
             ld a, 1                         ; OBJ palettes 0-3: Sonics (bank 1 tables)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, $80
             ldh [rOCPS], a
@@ -59,6 +60,7 @@ spr_upload: ld a, [spr_pend]
             ld a, 1
             ldh [rVBK], a
             ld a, [spr_tb]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             di                              ; (no line interrupt between the DMA registers)
             ld a, [spr_ta + 1]
@@ -96,6 +98,7 @@ spr_build:  ld a, [plr_spr + 1]
             ld a, b
             ld [spr_cur + 1], a
             ld a, SPR_BANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld h, $40 >> 2                  ; directory: $4000 + 4 id
             ld l, c
@@ -161,10 +164,55 @@ spr_build:  ld a, [plr_spr + 1]
 .nhud:      ld a, [spr_n]
             and a
             jr z, .hide
-            ld b, a
+            ld a, [plr_spr + 1]             ; the bases: sy + 16 + dy, or sy + 1 + ~dy (V);
+            ld b, a                         ;   sx + 8 + dx, or sx + 1 + ~dx (H)
+            ld a, [spr_sy]
+            ld l, a
+            ld a, [spr_sy + 1]
+            ld h, a
+            ld c, 16
+            xor a
+            bit 6, b
+            jr z, .v
+            ld c, 1
+            dec a
+.v:         ldh [s_ym], a
+            ld a, l
+            add a, c
+            ldh [s_yl], a
+            ld a, h
+            adc a, 0
+            ldh [s_yh], a
+            ld a, [spr_sx]
+            ld l, a
+            ld a, [spr_sx + 1]
+            ld h, a
+            ld c, 8
+            xor a
+            bit 7, b
+            jr z, .h
+            ld c, 1
+            dec a
+.h:         ldh [s_xm], a
+            ld a, l
+            add a, c
+            ldh [s_xl], a
+            ld a, h
+            adc a, 0
+            ldh [s_xh], a
+            ld c, $08                       ; the attribute: VRAM bank 1, flips
+            bit 7, b
+            jr z, .a1
+            set 5, c
+.a1:        bit 6, b
+            jr z, .a2
+            set 6, c
+.a2:        ld a, c
+            ldh [s_attr], a
             ld a, SPR_BANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, [spr_cur]                 ; the entries: $4300 + 2 id
+            ld a, [spr_cur]                 ; the entries: $4300 + 2 id (dy, dx, palette)
             ld l, a
             ld h, 0
             add hl, hl
@@ -174,108 +222,66 @@ spr_build:  ld a, [plr_spr + 1]
             ld h, [hl]
             ld l, a
             xor a
-            ldh [t_tile], a
-.e:         ld a, [hl+]                     ; dy (V flip: -(dy + 16))
-            ld c, a
-            ld a, [plr_spr + 1]
-            bit 6, a
-            ld a, c
-            jr z, .dy
-            add a, 16
-            cpl
-            inc a
-.dy:        push hl                         ; y = sy + dy + 16 (16 bits): on screen?
-            ld c, a
-            rla
-            sbc a, a
-            ld b, a
-            ld a, [spr_sy]
-            add a, c
-            ld l, a
-            ld a, [spr_sy + 1]
-            adc a, b
-            ld h, a
-            ld bc, 16
-            add hl, bc
-            ld a, h
-            and a
-            jr nz, .skip
-            ld a, l
-            cp 160
-            jr nc, .skip
-            and a
-            jr z, .skip
-            ldh [t_oy], a
-            pop hl
-            push hl
-            ld a, [hl]                      ; dx (H flip: -(dx + 8))
-            ld c, a
-            ld a, [plr_spr + 1]
-            bit 7, a
-            ld a, c
-            jr z, .dx
-            add a, 8
-            cpl
-            inc a
-.dx:        ld c, a
-            rla
-            sbc a, a
-            ld b, a
-            ld a, [spr_sx]
-            add a, c
-            ld l, a
-            ld a, [spr_sx + 1]
-            adc a, b
-            ld h, a
-            ld bc, 8
-            add hl, bc
-            ld a, h
-            and a
-            jr nz, .skip
-            ld a, l
-            cp 168
-            jr nc, .skip
-            and a
-            jr z, .skip
-            ld c, a
-            ldh a, [t_oy]
-            ld [de], a
-            inc de
-            ld a, c
-            ld [de], a
-            inc de
-            ldh a, [t_tile]
-            ld [de], a
-            inc de
-            pop hl
-            push hl
-            inc hl
-            ld a, [plr_spr + 1]             ; attribute: palette, VRAM bank 1, flips
-            bit 7, a
-            ld a, [hl]
-            jr z, .nh
-            or $20
-.nh:        ld c, a
-            ld a, [plr_spr + 1]
-            bit 6, a
-            ld a, c
-            jr z, .nv
-            or $40
-.nv:        or $08
-            ld [de], a
-            inc de
-.skip:      pop hl
-            inc hl
-            inc hl
-            ldh a, [t_tile]
-            add a, 2
-            ldh [t_tile], a
+            ldh [s_tile], a
             ld a, [spr_n]
+            ldh [s_cnt], a
+.e:         ldh a, [s_ym]                   ; y = base + (dy ^ mask): 1-159
+            xor [hl]
+            inc hl
+            ld c, a
+            ldh a, [s_yl]
+            add a, c
             ld b, a
-            ldh a, [t_tile]
-            srl a
-            cp b
-            jp c, .e
+            ldh a, [s_yh]
+            adc a, 0
+            bit 7, c
+            jr z, .y1
+            dec a
+.y1:        jr nz, .sk1
+            ld a, b
+            dec a
+            cp 159
+            jr nc, .sk1
+            ld a, b
+            ld [de], a
+            ldh a, [s_xm]                   ; x = base + (dx ^ mask): 1-167
+            xor [hl]
+            inc hl
+            ld c, a
+            ldh a, [s_xl]
+            add a, c
+            ld b, a
+            ldh a, [s_xh]
+            adc a, 0
+            bit 7, c
+            jr z, .x1
+            dec a
+.x1:        jr nz, .sk2
+            ld a, b
+            dec a
+            cp 167
+            jr nc, .sk2
+            inc e
+            ld a, b
+            ld [de], a
+            inc e
+            ldh a, [s_tile]
+            ld [de], a
+            inc e
+            ldh a, [s_attr]
+            or [hl]
+            ld [de], a
+            inc e
+            jr .sk2
+.sk1:       inc hl
+.sk2:       inc hl
+            ldh a, [s_tile]
+            add a, 2
+            ldh [s_tile], a
+            ldh a, [s_cnt]
+            dec a
+            ldh [s_cnt], a
+            jr nz, .e
 .hide:      call spr_objs                   ; the objects' sprites
 .hide2:     ld a, e                         ; the rest hidden
             cp 160

@@ -1,4 +1,4 @@
-section bank 0, $1000
+section bank 0, game_end
 ; ---- the level on screen: one background merged from the NGPC's two planes (tools/spa/convert.py),
 ; a tile cache of 512 VRAM slots (VRAM banks 0 and 1, tiles $8800-$97FF: LCDC bit 4 off), filled
 ; as the camera scrolls. A drawn region of 21 x 19 cells covers the screen at any offset; columns
@@ -25,7 +25,7 @@ MAP_SLOT   = $D800
 ; by the frame, read in the V-Blank as far as the V-Blank lasts (the rest in the next one).
 MAPT       = $C800
 MAPA       = $CC00
-TILEQ      = $D400
+TILEQ      = $D000          ; (WRAM 3) the tile uploads: 255 x 8 bytes (slot, ROM bank, address)
 IDBUF      = $C500          ; a line of cell ids (up to 32)
 RW         = 25             ; the drawn region: columns cx - 2 .. cx + 22, rows cy - 2 .. cy + 20
 RH         = 23
@@ -41,8 +41,10 @@ bg_pals:    ld a, $80
             jr nz, .p
             ret
 
-; the camera inside the level: 0 .. size * 32 - 160 / - 144
-cam_clamp:  ld a, [cam_x + 1]
+; the camera: SetCameraLimits' limits, then inside the level: 0 .. size * 32 - 160 / - 144 (last:
+; a camera outside the level would make scroll_cells redraw thousands of lines)
+cam_clamp:  call cam_lim
+            ld a, [cam_x + 1]
             bit 7, a
             jr z, .x1
             xor a
@@ -78,8 +80,7 @@ cam_clamp:  ld a, [cam_x + 1]
             ld de, -144
             add hl, de
             ld de, cam_y
-            call clamp_hi
-            ; (fall through)
+            jp clamp_hi
 ; SetCameraLimits' limits (the original's coordinates: X as cam_x, Y as the screen bottom's level Y
 ; - 1, ncam_y)
 cam_lim:    ld a, [lim_en]
@@ -235,6 +236,7 @@ cam_cells:  ld a, [cam_x]
 
 ; every cell without a slot; each cell's map attribute (palette) from the level header (LCD off)
 cells_init: ld a, [lvl_bank]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld hl, $4100
             ld de, CELL_SLOT
@@ -287,14 +289,15 @@ draw_all:   call cam_cells
 ; columns / rows entering and leaving as the camera moves (one cell a step, both ways)
 scroll_cells:
             call cam_cells
-.x:         ld a, [cx]                      ; cx - dc0 (16 bits): < 0 left, > 0 right
-            ld hl, dc0
+.x:         ld a, [cx]                      ; cx - dc0 (16 bits, signed: cx is -2 at the left
+            ld hl, dc0                      ;   edge): < 0 left, > 0 right
             sub [hl]
             ld c, a
             ld a, [cx + 1]
             inc hl
             sbc [hl]
-            jr c, .left
+            bit 7, a
+            jr nz, .left
             or c
             jr z, .y
             ld a, [dc0]                     ; right: column dc0 leaves, dc0 + RW enters
@@ -327,14 +330,15 @@ scroll_cells:
             ld [vx + 1], a
             call put_col
             jr .x
-.y:         ld a, [cy]
+.y:         ld a, [cy]                      ; (signed, as X)
             ld hl, dr0
             sub [hl]
             ld c, a
             ld a, [cy + 1]
             inc hl
             sbc [hl]
-            jr c, .up
+            bit 7, a
+            jr nz, .up
             or c
             ret z
             ld a, [dr0]                     ; down: row dr0 leaves, dr0 + RH enters
@@ -708,16 +712,23 @@ slot_new:   push hl
             ld b, a
             ret
 
-; a tile upload queued: slot BC, ROM bank A, address DE
+; a tile upload queued: slot BC, ROM bank A, address DE (TILEQ, WRAM 3: 255 entries of 8 bytes). The
+; queue is emptied in the step's V-Blank (flush), in the V-Blank in the middle of the step (main.s
+; vbl_isr) and in the H-Blanks of the lines the frame wait has free (idle_up). A full queue is emptied
+; first: no upload is ever dropped. Leaves WRAM 1.
 tq_add:     push hl
             push af
-            ld a, 3
+.chk:       ld a, [tq_n]
+            inc a
+            jr nz, .ok
+            call tq_drain
+            jr .chk
+.ok:        ld a, 3
             ldh [rSVBK], a
-            ld a, [tileq_w]
+            ld a, [tq_w]
             ld l, a
             inc a
-            and $7F
-            ld [tileq_w], a
+            ld [tq_w], a
             ld h, 0
             add hl, hl
             add hl, hl
@@ -725,18 +736,131 @@ tq_add:     push hl
             ld a, h
             add a, high(TILEQ)
             ld h, a
-            ld a, c
-            ld [hl+], a
-            ld a, b
-            ld [hl+], a
+            ld [hl], c
+            inc l
+            ld [hl], b
+            inc l
             pop af
             ld [hl+], a
-            ld a, e
-            ld [hl+], a
+            ld [hl], e
+            inc l
             ld [hl], d
+            ld hl, tq_n                     ; (complete before it counts: one instruction)
+            inc [hl]
             ld a, 1
             ldh [rSVBK], a
             pop hl
+            ret
+; the queue full: emptied now with the LCD off, else in the next V-Blank (the step is late)
+tq_drain:   push bc
+            push de
+            ldh a, [rLCDC]
+            bit 7, a
+            jr z, .off
+            ldh a, [vbl_cnt]
+            ld b, a
+.w:         halt
+            ldh a, [vbl_cnt]
+            cp b
+            jr z, .w
+            ld hl, tq_late
+            inc [hl]
+            call hd_pause
+            call flush
+            call hd_resume
+            jr .x
+.off:       call flush_all
+.x:         pop de
+            pop bc
+            ret
+; the next queued tile's DMA registers set (WRAM 3): VRAM bank, ROM bank, source, destination
+tq_prep:    ld a, [tq_r]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, high(TILEQ)
+            ld h, a
+            ld a, [hl+]                     ; slot -> VRAM bank, address ($9000 + 16 t for t < 128,
+            ld e, a                         ;   $8800 + 16 (t - 128) above)
+            ld a, [hl+]
+            ldh [rVBK], a
+            ld a, [hl+]
+            ld [MBC5_BANKL], a
+            ld a, [hl+]
+            ldh [rHDMA2], a
+            ld a, [hl]
+            ldh [rHDMA1], a
+            ld a, e
+            swap a
+            ld d, a
+            and $F0
+            ldh [rHDMA4], a
+            ld a, d                         ; (bits 12-4 of the address: t >> 4, + $10 below 128)
+            and $0F
+            bit 7, e
+            jr nz, .hi
+            or $10
+.hi:        ldh [rHDMA3], a
+            ret
+; the tile set up by tq_prep: its general DMA, the queue on (one instruction each: safe from the
+; interrupts' uploads)
+tq_go:      xor a
+            ldh [rHDMA5], a
+            call dma_wait
+            ld hl, tq_r
+            inc [hl]
+            ld hl, tq_n
+            dec [hl]
+            ret
+; the frame wait's free lines: queued tiles, one in each H-Blank (set up before it, the DMA started
+; as it begins), while no H-Blank copy runs, before line 142 and away from the line interrupts
+idle_up:    ld a, [tq_n]
+            and a
+            ret z
+            ld a, 3
+            ldh [rSVBK], a
+.l:         ld a, [tq_n]
+            and a
+            jr z, .x
+            ldh a, [rHDMA5]
+            bit 7, a
+            jr z, .x
+            ldh a, [rLY]
+            cp 141
+            jr nc, .x
+            cp HUD_TOP - 2                  ; (LYC lines HUD_TOP, 72, HUD_BOT: not near them)
+            jr c, .ok
+            cp HUD_TOP + 1
+            jr c, .l
+            cp 70
+            jr c, .ok
+            cp 73
+            jr c, .l
+            cp HUD_BOT - 2
+            jr c, .ok
+            cp HUD_BOT + 1
+            jr c, .l
+.ok:        di
+            call tq_prep
+.m3:        ldh a, [rSTAT]                  ; (drawing, then the H-Blank's start)
+            and 3
+            cp 3
+            jr nz, .m3
+.m0:        ldh a, [rSTAT]
+            and 3
+            jr nz, .m0
+            call tq_go
+            ei
+            jr .l
+.x:         xor a
+            ldh [rVBK], a
+            ldh a, [cur_rb]
+            ld [MBC5_BANKL], a
+            ld a, 1
+            ldh [rSVBK], a
             ret
 
 ; ---- the cells of a line into IDBUF ($FFFF outside the level)
@@ -763,14 +887,16 @@ fetch_col:  ld hl, IDBUF
             ld c, a
             ld a, [vy + 1]
             ld b, a                         ; BC = the row (16 bits)
-.blk:       push hl                         ; the block of row BC
+.blk:       push hl                         ; the block of row BC (0-1023: block rows to 255)
             push bc
             ld a, b
-            and a
-            jr nz, .out
+            cp 4
+            jr nc, .out                     ; (negative, or past)
             ld a, c
-            srl a
-            srl a
+            srl b
+            rra
+            srl b
+            rra
             ld c, a
             ldh a, [t_bx]
             ld e, a
@@ -829,9 +955,10 @@ fetch_row:  ld a, RW
 fetch_row_n:
             ld hl, IDBUF
             ldh [t_n], a
-            ld a, [vy + 1]
-            and a
-            jr nz, .alln
+            ld a, [vy + 1]                  ; (rows 0-1023; negative or past: none)
+            cp 4
+            jr nc, .alln
+            ld b, a
             ld a, [vy]
             ld c, a
             and 3
@@ -839,9 +966,11 @@ fetch_row_n:
             add a, a
             add a, a
             ldh [t_cc], a                   ; (8 (row & 3))
-            srl c
-            srl c
             ld a, c
+            srl b
+            rra
+            srl b
+            rra
             ldh [t_by], a
             ld a, [vx]
             ld e, a
@@ -924,6 +1053,7 @@ blk_ptr:    bit 7, d
             sbc h
             jr nc, .out
             ld a, [lvl_bank]                 ; the grid row: (bank, address) at $4E00 + 3 row
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld l, c
             ld h, 0
@@ -940,6 +1070,7 @@ blk_ptr:    bit 7, d
             add hl, de
             add hl, de
             ld a, c
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [hl+]                     ; the merged block: bank mb_bank + id >> 9,
             ld e, a                         ;   $4000 + 32 (id & 511)
@@ -949,6 +1080,7 @@ blk_ptr:    bit 7, d
             ld b, a
             ld a, [mb_bank]
             add a, b
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld l, e
             ld a, d
@@ -976,63 +1108,26 @@ fl_go:      ldh [t_flall], a
             and a
             jr z, .t0
             call map_gdma
-.t0:        ld a, [tileq_r]                 ; tiles: one DMA each from ROM
-            ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld a, h
-            add a, high(TILEQ)
-            ld h, a
-.t:         ld a, [tileq_r]
-            ld b, a
-            ld a, [tileq_w]
-            cp b
+.t0:        ld a, 3                         ; tiles: one DMA each from ROM
+            ldh [rSVBK], a
+.t:         ld a, [tq_n]
+            and a
             jr z, .stop
             call fl_time
             jr c, .stop
             ldh a, [rHDMA5]                 ; (an H-Blank copy still running: later)
             bit 7, a
             jr z, .stop
-            ld a, [hl+]                     ; slot -> VRAM bank, address ($9000 + 16 t for
-            ld e, a                         ;   t < 128, $8800 + 16 (t - 128) above)
-            ld a, [hl+]
-            ldh [rVBK], a
-            ld a, [hl+]
-            ld [MBC5_BANKL], a
             di                              ; (no line interrupt between the DMA registers)
-            ld a, [hl+]
-            ldh [rHDMA2], a
-            ld a, [hl+]
-            ldh [rHDMA1], a
-            inc hl
-            inc hl
-            inc hl
-            ld a, e
-            swap a
-            ld d, a
-            and $F0
-            ldh [rHDMA4], a
-            ld a, d                         ; (bits 12-4 of the address: t >> 4, + $10 below 128)
-            and $0F
-            bit 7, e
-            jr nz, .hi
-            or $10
-.hi:        ldh [rHDMA3], a
-            xor a
-            ldh [rHDMA5], a
-            call dma_wait
+            call tq_prep
+            call tq_go
             ei
-            ldh [rVBK], a
-            ld a, b
-            inc a
-            and $7F
-            ld [tileq_r], a
-            jr nz, .t
-            ld hl, TILEQ
             jr .t
-.stop:      ld a, 1
+.stop:      xor a
+            ldh [rVBK], a
+            ldh a, [cur_rb]                 ; (the bank the caller had)
+            ld [MBC5_BANKL], a
+            ld a, 1
             ldh [rSVBK], a
             ret
 ; the map mirror into VRAM by general DMA (LCD off)
@@ -1076,6 +1171,9 @@ map_gdma:   xor a
 map_copy:   ld a, [map_dirty]
             and a
             ret z
+            ld a, [tq_n]                    ; (tiles still to come: the map waits for them)
+            and a
+            ret nz
             xor a
             ld [map_dirty], a
             ldh [rVBK], a
@@ -1246,5 +1344,7 @@ vk:         ds 1
 slot_rr:    ds 2
 map_dirty:  ds 1
 hd_attr:    ds 1
-tileq_r:    ds 1
-tileq_w:    ds 1
+tq_r:       ds 1
+tq_w:       ds 1
+tq_n:       ds 1
+tq_late:    ds 1

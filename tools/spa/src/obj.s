@@ -36,6 +36,7 @@ ngp_map:    ld a, b
             ld bc, chunkmap
             add hl, bc
             ld a, [hl]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ldh [dbank], a
             pop hl
@@ -53,6 +54,7 @@ ngp_rd:     ld a, [hl+]
             ldh a, [dbank]
             inc a
             ldh [dbank], a
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             pop af
             ret
@@ -100,6 +102,7 @@ obj_level_init:
             dec b
             jr nz, .pz
             ld a, [lvl_bank]                ; the object index's bank (level header $4052)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [$4052]
             ld [lv_oidx], a
@@ -221,7 +224,7 @@ prof_o1:    ld a, T_PROF
 .p:         ld c, a                         ; C = lines
             ld a, 7
             ldh [rSVBK], a
-            ld hl, $DA00
+            ld hl, $DC00
             ld b, 64
 .f:         ld a, [hl]                      ; (this program's entry, or a free one)
             inc hl
@@ -258,7 +261,11 @@ prof_o1:    ld a, T_PROF
 .add:       inc hl
             inc hl
             inc hl
-            inc hl
+            ld a, [hl]                      ; (+3: the most lines in one step)
+            cp c
+            jr nc, .mx
+            ld [hl], c
+.mx:        inc hl
             ld a, [hl]
             add a, c
             ld [hl+], a
@@ -298,6 +305,7 @@ obj_go:     ld [obj_sp], sp                 ; (SP at the return into the loop, f
             ld d, a
             ld a, [hl]
             ldh [hbank], a
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld h, d
             ld l, e
@@ -421,6 +429,7 @@ obj_load:   ld a, [ncam_x]                  ; centre screen: (cam + 80) / 192, (
             ld [ld_sy], a
             call ob_bounds
             ld a, [lv_oidx]                 ; the level's object index (build.py obj_index)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, 3
             ld [ld_cy], a
@@ -589,6 +598,7 @@ ld_entry:   ld a, [hl+]
             ld a, [ld_slot]
             ld [hl], a
 .bk:        ld a, [lv_oidx]                 ; (the index's bank again)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 

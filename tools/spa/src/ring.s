@@ -11,9 +11,12 @@ section bank 0, spr_end
 RSLOT      = $D800          ; (WRAM 3) per ring cell: its slot + 1 (2 bytes; 0: none)
 
 ring_init:  ld a, [lvl_bank]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [$400B]
             ld [lv_ring], a
+            ld a, [$4053]
+            ld [lv_nring], a
             ld a, [lv_sx]                   ; width / 16 = 2 sx
             ld l, a
             ld a, [lv_sx + 1]
@@ -50,6 +53,7 @@ ring_init:  ld a, [lvl_bank]
 ; the ring number of cell DE -> A ($FF: not a ring); HL kept
 ring_k:     push hl
             ld a, [lv_ring]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld h, d
             ld l, e
@@ -141,6 +145,7 @@ ring_sub:   ld a, $FF
             ld h, $28
             add hl, hl                      ; ($5000 + 2 k: k up to 255)
             ld a, [lv_ring]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [hl+]
             ld e, a
@@ -222,32 +227,41 @@ ring_anim:  ld hl, ring_t
             inc a
             and 3
             ld [ring_fr], a
-            xor a
-            ldh [t_rk], a
-.k:         ld l, a
-            ld h, 0
-            add hl, hl
-            ld de, RSLOT
-            add hl, de
+            ld a, [lv_nring]                ; (the level's ring cells only)
+            and a
+            ret z
+            ld b, a
             ld a, 3
             ldh [rSVBK], a
-            ld a, [hl+]
+            ld hl, RSLOT
+            xor a
+            ldh [t_rk], a
+.k:         ld a, [hl+]                     ; (a slot: its frame queued)
             ld c, a
+            ld a, [hl+]
+            or c
+            jr nz, .q
+.nx:        ldh a, [t_rk]
+            inc a
+            ldh [t_rk], a
+            dec b
+            jr nz, .k
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+.q:         push hl
+            push bc
+            dec hl
             ld b, [hl]
-            or b
-            jr z, .nx
             dec bc
             ldh a, [t_rk]
             call ring_src
-            call tq_add                     ; (slot BC, bank A, address DE)
-.nx:        ld a, 1
+            call tq_add                     ; (slot BC, bank A, address DE; leaves WRAM 1)
+            ld a, 3
             ldh [rSVBK], a
-            ldh a, [t_rk]
-            inc a
-            ldh [t_rk], a
-            cp 184
-            jr nz, .k
-            ret
+            pop bc
+            pop hl
+            jr .nx
 
 ; ---- collecting: the four points (SomePlrCollChk)
 ring_coll:  ld a, [death]
@@ -422,14 +436,17 @@ wxy:        ld a, l
             ret
 
 ; the cell at (t_wx, t_wy) -> DE; carry: outside the level
-cell_at:    ldh a, [t_wy + 1]
-            and a
-            scf
-            ret nz
+cell_at:    ldh a, [t_wy + 1]               ; (rows 0-1023)
+            cp 4
+            ccf
+            ret c
+            ld b, a
             ldh a, [t_wy]
+            srl b
+            rra
+            srl b
+            rra
             ld c, a
-            srl c
-            srl c
             ldh a, [t_wx]
             ld e, a
             ldh a, [t_wx + 1]
@@ -568,6 +585,7 @@ ring_end:
 
 section wram, $C0C0
 lv_ring:    ds 1
+lv_nring:   ds 1
 rbw:        ds 2
 rings:      ds 2
 ring_fr:    ds 1

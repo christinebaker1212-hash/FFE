@@ -112,6 +112,7 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             sbc d
             jr nc, .none
             ld a, [lvl_bank]                 ; the grid row (bank, address) at $4E00 + 3 row
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld l, c
             ld h, 0
@@ -141,6 +142,7 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             res 0, e
             add hl, de
             ld a, c
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [hl+]                     ; the merged block
             ld e, a
@@ -150,6 +152,7 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             ld b, a
             ld a, [lv_coll]
             add a, b
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld l, e
             ld a, d
@@ -194,6 +197,7 @@ c_ptr:      ldh [c_base], a
             add a, $40
             ld h, a
             ld a, LINE_BANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ldh a, [c_y]
             and 7
@@ -222,6 +226,7 @@ c_found_v:  ld e, a
             ld l, 1
 c_fin:      ld d, [hl]                      ; the angle
             ldh a, [hbank]                  ; (the callers bank back)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ldh a, [c_d]
             add a, e
@@ -233,6 +238,7 @@ c_fin:      ld d, [hl]                      ; the angle
             scf
             ret
 c_none:     ldh a, [hbank]                  ; nothing in the background: the push boxes
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [c_kind]
             dec a

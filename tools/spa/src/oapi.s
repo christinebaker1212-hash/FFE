@@ -26,6 +26,7 @@ cps:        push bc
 ; the caller's bank back (flags kept)
 rbank:      push af
             ldh a, [hbank]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             pop af
             ret

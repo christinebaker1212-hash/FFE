@@ -123,8 +123,8 @@ do_anim:    xor a
             ld [an_p + 1], a
             ld a, [hl]
             ld [an_p + 2], a
-an_next:    call an_map
-            ld a, [hl]
+an_next:    call an_fill
+            ld a, [AN_CMD]
             cp 15
             jr c, .ok
             scf                             ; (an unknown command: ended)
@@ -157,6 +157,7 @@ an_map:     ld a, [an_p + 2]               ; (the last mapping kept while an_p i
             cp b
             jr nz, .m
             ld a, [an_cb]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ldh [dbank], a
             ld a, [an_ch]
@@ -178,23 +179,25 @@ an_map:     ld a, [an_p + 2]               ; (the last mapping kept while an_p i
             ld a, h
             ld [an_ch + 1], a
             ret
-; the command's byte A (offset) -> A (the command at an_p; map again)
-an_b:       push af
+; the command at an_p: its first 8 bytes -> AN_CMD (an_b reads them; BC, DE kept)
+an_fill:    push bc
+            push de
             call an_map
+            ld de, AN_CMD
+            ld c, 8
+.c:         call ngp_rd
+            ld [de], a
+            inc e
+            dec c
+            jr nz, .c
+            pop de
             pop bc
-            ld a, l
-            add a, b
+            ret
+; the command's byte A (offset 0-7) -> A (BC, DE kept)
+an_b:       add a, low(AN_CMD)
             ld l, a
-            jr nc, .n
-            inc h
-.n:         bit 7, h                        ; (into the next chunk)
-            jr z, .r
-            res 7, h
-            set 6, h
-            ldh a, [dbank]
-            inc a
-            ld [MBC5_BANKL], a
-.r:         ld a, [hl]
+            ld h, high(AN_CMD)
+            ld a, [hl]
             ret
 ; an_p += A
 an_adv:     ld hl, an_p
@@ -463,6 +466,7 @@ an_frame:   ld a, 1
             ld a, l
             add a, 3
             call an_adv
+            call an_fill                    ; (the entry's bytes for an_b)
             ld a, [an_o]
             cp 4
             jr z, .e
@@ -753,12 +757,14 @@ far_call:   ld c, a                         ; (HL routine, A bank; returns its A
             push af
             ld a, c
             ldh [hbank], a
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             call .go
             push af
             ld hl, sp + 3
             ld a, [hl]
             ldh [hbank], a
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             pop af
             pop hl
@@ -1414,32 +1420,21 @@ hb_rad:     ld a, [hl+]
 .r:         ld a, b
             bit 7, a
             jr z, .p
+            ld a, c                         ; (s < 0: s + w = w - |s|; carry: >= 0)
+            add a, b
+            jr c, .pp
             cpl
             inc a
-            add a, c                        ; (s < 0: w - |s|; carry: >= 0)
-            jr c, .pp
-            cpl                             ; (negative: |w - |s|| <= |s|)
-            inc a
-            jr .m
-.pp:        ld e, a                         ; E = w - |s| >= 0
+.pp:        ld e, a                         ; E = |s + w|
             ld a, b
             cpl
             inc a                           ; A = |s|
             cp e
-            jr nc, .m
-            ld a, e
-            jr .m
-.p:         add a, c                        ; (s >= 0: s + w >= s)
-            jr c, .big
-.m:         ld e, a                         ; (the larger of the two in A)
-            ld a, b
-            bit 7, a
-            jr z, .m2
-            cpl
-            inc a
-.m2:        cp e
             jr nc, .m3
             ld a, e
+            jr .m3
+.p:         add a, c                        ; (s >= 0: s + w >= s)
+            jr c, .big
 .m3:        cp 126
             jr nc, .big
             add a, 2

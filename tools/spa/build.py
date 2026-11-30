@@ -329,6 +329,7 @@ def _level_banks(rom, index, bank0):
     banks[ring_bank] = rb
     banks[ring_bank + 1] = obj_index(rom, index)
     hdr[0x52] = ring_bank + 1
+    hdr[0x53] = len(L.rings)                     # (the ring cells: ring.s ring_anim)
     hdr[8] = mb_bank
     hdr[9] = cell_bank
     hdr[10] = coll_bank

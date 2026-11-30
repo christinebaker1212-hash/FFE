@@ -101,7 +101,35 @@ vbl_isr:    push af
             ldh [rLCDC], a
             ld a, HUD_TOP
             ldh [rLYC], a
+            ldh a, [in_step]                ; the V-Blank in the middle of a step: tile uploads
+            and a                           ;   (view.s flush; the staging ring is in WRAM: no ROM
+            jr z, .x                        ;   bank needed; WRAM and VRAM banks kept)
+            push bc
+            ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            pop bc
+            dec a
+            jr nz, .x
+            xor a
+            ldh [in_step], a
+            push bc
+            push de
+            push hl
+            ldh a, [rSVBK]
+            push af
+            ldh a, [rVBK]
+            push af
+            call flush                      ; (it maps the step's bank back: cur_rb)
             pop af
+            ldh [rVBK], a
+            pop af
+            ldh [rSVBK], a
+            pop hl
+            pop de
+            pop bc
+.x:         pop af
             reti
 
 ; wait for the game step: the NGPC game runs at 30 steps a second (spa.asm WaitSomeFrames with
@@ -128,7 +156,17 @@ wait_vbl:   ldh a, [vbl_last]
 .w:         ldh a, [rHDMA5]                 ; (an H-Blank DMA does not run while halted)
             bit 7, a
             jr z, .b
-            halt
+            ld a, [tq_n]                    ; (the free lines: queued tiles in the H-Blanks)
+            and a
+            jr z, .h
+            ldh a, [rLY]
+            cp 141
+            jr nc, .h
+            push bc
+            call idle_up
+            pop bc
+            jr .b
+.h:         halt
 .b:         ldh a, [vbl_cnt]
             cp b
             jr nz, .w
@@ -178,6 +216,7 @@ read_pad:   ld a, $20
 not_cgb:    ld sp, $C800
             call lcd_off
             ld a, 2
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld hl, $7000
             ld de, $8000 + 16 * $20
@@ -215,6 +254,7 @@ not_cgb:    ld sp, $C800
 .s:         halt
             jr .s
 ncg_txt:    db "This Game Pak works", 1, "only on the Game Boy", 1, "Color.", 0
+main_end:
 
 section hram, $FF80
 vbl_cnt:    ds 1
@@ -222,3 +262,5 @@ pad:        ds 1
 pad_new:    ds 1
 vbl_last:   ds 1
 lag_n:      ds 1
+in_step:    ds 1
+cur_rb:     ds 1                            ; (the ROM bank mapped: interrupts restore it)
