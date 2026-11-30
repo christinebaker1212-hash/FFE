@@ -68,6 +68,8 @@ f_half:     ds 1
 f_oam:      ds 1            ; the next OAM entry (low byte)
 f_tpr:      ds 1            ; npc_free: the destination's tile properties
 f_btn:      ds 1            ; A / B / Select / Start pressed since last looked at (FF2's $22-$25)
+f_wtop:     ds 1            ; sprites from this NES y down hidden (the dialogue window; $FF none)
+f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them without moving)
 
 section bank 0, $2000
 ; ---- the field from a map and position (a new game, a test build): A = map, B = x, C = y (the
@@ -301,9 +303,11 @@ fld_input:  ld a, [f_btn]
 .f:         ld a, b
             ld [f_face], a
             call fld_pass
-            ret c
-            jp fld_step
-.look:      and a                           ; (A: people and their words come with the text engine)
+            jp nc, fld_step
+            and a                           ; (blocked: only turned)
+            ret
+.look:      call fld_talk
+            and a
             ret
 .menu:      ld hl, menu_field
             jr .call
@@ -1404,7 +1408,10 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             ld de, pal_buf + 64
             ld b, 16
             call .rgb
-            ld a, $E4                       ; the plain Game Boy
+            ld a, UI_BANK                   ; (the Color: the dialogue window's palettes 4 / 5)
+            ld hl, ui_winpal
+            call bank_call
+            ld a, $36                       ; the plain Game Boy (fdata.py: map tiles coded for it)
             ld [dmg_b0], a
             ld a, [f_strip + $11]
             ld b, a
@@ -1512,6 +1519,18 @@ fld_fadein: ld a, 2
             jr nz, .l
             ret
 
+; ---- the sprites from another bank (the dialogue): the field's data bank mapped meanwhile
+fld_spr_fd: ld a, [rombank]
+            push af
+            ld a, FD_BANK
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            call fld_sprites
+            pop af
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ret
+
 ; ---- sprites hidden
 fld_hide:   ld hl, oam_buf
             ld b, 160
@@ -1589,6 +1608,10 @@ spr4:       ld [f_tb], a
             ld a, l                         ; (no room: dropped)
             cp 160
             jr nc, .skip
+            ld a, [f_wtop]                  ; (behind the dialogue window: hidden)
+            dec a
+            cp c
+            jr c, .skip
             ld a, c                         ; visible on the Game Boy screen? NES y 32-190, x 33-199
             cp 32
             jr c, .skip
@@ -1681,6 +1704,9 @@ npc_upd:    ld a, l
             add a, low(npc2)
             ld e, a
             ld d, high(npc2)
+            ld a, [f_frz]                   ; (a dialogue: drawn where they are)
+            and a
+            jr nz, .draw
             ld a, l                         ; talked to: every frame; else every (anim speed)
             or $0D
             ld l, a
@@ -1895,7 +1921,8 @@ rel2:       ld c, a
 
 ; one random step (03/AF91): the next person in turn, when free to move and their wait is over
 npc_rand:   ld a, [f_ev]
-            and a
+            ld hl, f_frz
+            or [hl]
             ret nz
             ld a, [f_npck]
             add a, $10
@@ -2150,4 +2177,177 @@ npc_free:   ld a, [f_ev]
             ld h, high(tprop)
             ld a, [hl]
             ld [f_tpr], a
+            ret
+
+; ---- A: talk to the person ahead, or look (0F/CB24): their script gives the message (talk.s), the
+; dialogue window shows it (dlg.s)
+fld_talk:   call fld_ahead
+            call npc_find
+            jr nc, .look
+            ld a, [hl]                      ; their id -> the script
+            push hl
+            call fld_sprites                ; (facing the party at once)
+            pop hl
+            ld a, [hl]
+            cp $C0
+            ret nc                          ; (shops: with the shop code)
+            ld [t_npc], a
+            ld a, TALK_BANK
+            ld hl, talk_go
+            call bank_call
+            jr .show2
+.look:      xor a                           ; nothing there: system message 0 (treasure, doors:
+            ld [t_tab], a                   ;   with the treasure code)
+            ld [t_res], a
+.show:
+.show2:     ld a, 1
+            ld [f_frz], a
+            ld a, UI_BANK
+            ld hl, dlg_req
+            call bank_call
+            ld a, UI_BANK
+            ld hl, dlg_close
+            call bank_call
+            xor a
+            ld [f_btn], a
+            ld [f_frz], a
+            ret
+
+; ---- the person whose cell (by their sub position) is f_tx, f_ty (0F/CCDE) -> HL, carry; they turn
+; to the party unless their flags say not ($20)
+npc_find:   ld hl, npc
+            ld b, NPC_N
+.l:         ld a, [hl]
+            and a
+            jr z, .n
+            push hl
+            ld a, l                         ; x + (sub x >= 8)
+            or 6
+            ld l, a
+            ld c, 0
+            ld a, [hl]
+            cp 8
+            jr c, .x0
+            inc c
+.x0:        ld a, l
+            and $F0
+            or 4
+            ld l, a
+            ld a, [hl]
+            add a, c
+            and $3F
+            ld c, a
+            ld a, [f_tx]
+            cp c
+            jr nz, .np
+            ld a, l                         ; y + (sub y >= 8)
+            or 7
+            ld l, a
+            ld c, 0
+            ld a, [hl]
+            cp 8
+            jr c, .y0
+            inc c
+.y0:        ld a, l
+            and $F0
+            or 5
+            ld l, a
+            ld a, [hl]
+            add a, c
+            and $3F
+            ld c, a
+            ld a, [f_ty]
+            cp c
+            jr nz, .np
+            pop hl
+            push hl
+            inc hl
+            ld a, [hl]
+            pop hl
+            and $20
+            jr nz, .f
+            ld a, l
+            or $0D
+            ld l, a
+            set 7, [hl]
+            ld a, l
+            and $F0
+            ld l, a
+.f:         scf
+            ret
+.np:        pop hl
+.n:         ld a, l
+            add a, 16
+            ld l, a
+            dec b
+            jr nz, .l
+            and a
+            ret
+
+; ---- event switches: A = switch: set / clear ($6040 + A / 8, bit A & 7)
+ev_set:     call ev_addr
+            or [hl]
+            ld [hl], a
+            ret
+ev_clr:     call ev_addr
+            cpl
+            and [hl]
+            ld [hl], a
+            ret
+ev_addr:    ld b, a                         ; -> HL = the byte, A = the bit's mask
+            and 7
+            ld c, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, $40
+            ld l, a
+            ld h, high(save_page)
+            ld a, 1
+            inc c
+.s:         dec c
+            ret z
+            add a, a
+            jr .s
+
+; ---- A = item into the first free bag slot (0E/9873); carry when the bag is full. Key items (< $10)
+; set their switch ($601A + item / 8) and play song 7
+item_add:   ld c, a
+            ld hl, save_page + $60
+            ld b, 32
+.l:         ld a, [hl]
+            and a
+            jr z, .put
+            inc hl
+            dec b
+            jr nz, .l
+            scf
+            ret
+.put:       ld [hl], c
+            ld a, c
+            cp $10
+            jr nc, .ok
+            and 7
+            ld b, a
+            ld a, c
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, $1A
+            ld l, a
+            ld h, high(save_page)
+            ld a, 1
+            inc b
+.s:         dec b
+            jr z, .set
+            add a, a
+            jr .s
+.set:       or [hl]
+            ld [hl], a
+            ld a, $47
+            ld [MZ + $E0], a
+.ok:        and a
             ret

@@ -25,9 +25,11 @@ import latin_font as LF
 import sound
 import gfx
 import fdata
+import dtext
+import talk
 
 HDR, NBANK = 16, 0x4000
-CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA = 0, 1, 2, 3, 4, 5, 6, 7, 8
+CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
@@ -229,6 +231,26 @@ def main():
     assert fnext <= ROM_BANKS, 'field data: %d banks' % fnext
     consts.update(fdata.FD)
     consts.update(FD_BANK=FDATA, SPR_BANK=spr_loc[0], SPR_ADDR=spr_loc[1])
+    enc0 = encoder()                                           # dialogue text (dtext.py) after the field's data
+    g = gfx.glyphs(rom, enc0)
+    widths = {c: (8 if g[9 * c + 8] & 0x80 else g[9 * c + 8]) + 1 for c in range(256)}
+    texts = dtext.build(rom, enc0, widths)
+    tb = [fnext, 0x4000]
+    def talloc(blob):
+        if tb[1] + len(blob) > 0x8000: tb[0] += 1; tb[1] = 0x4000
+        fbanks.setdefault(tb[0], bytearray(b'\xff' * 0x4000))
+        o = tb[1] - 0x4000
+        fbanks[tb[0]][o:o + len(blob)] = blob
+        loc = (tb[0], tb[1]); tb[1] += len(blob)
+        return loc
+    tidx = dtext.place({k: texts[k] for k in ('sys', 'b', 'a', 'ev')}, talloc)
+    fnext = tb[0] + 1
+    assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
+    TK_DATA, TK_TAB, TK_TIDX, TK_SCR = 0x4000, 0x5800, 0x5A00, 0x6600
+    tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)
+    assert len(tk_scr) <= 0x7000 - TK_SCR, 'talk scripts: %d bytes' % len(tk_scr)
+    tk_idx = b''.join(bytes([b, a & 0xFF, a >> 8]) for key in ('sys', 'b', 'a', 'ev') for b, a in tidx[key])
+    consts.update(TALK_BANK=TALK, TK_DATA=TK_DATA, TK_TAB=TK_TAB, TK_TIDX=TK_TIDX)
     ftest = [0, 0, 0]
     if '--field' in a:                                         # (test builds: the field on map M at X, Y)
         ftest = [int(v, 0) for v in a[a.index('--field') + 1].split(',')]
@@ -239,7 +261,8 @@ def main():
     src += open(os.path.join(HERE, 'src', 'snd.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'vwf.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
-    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s'])
+    src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
@@ -267,12 +290,17 @@ def main():
     place(banks, PROPS, 0x4000, rom.bank(12)[0:0x400])        # FF2's armour / weapon tables (0C/8000, 0C/80F6)
     place(banks, MUS, 0x4000, sound.mus_bank(rom))            # FF2's songs and driver tables, the period table
     place(banks, FDATA, 0x4000, fdb)                          # the field's data bank (fdata.py)
-    for b, blob in fbanks.items(): place(banks, b, 0x4000, blob)
+    for b, blob in fbanks.items(): place(banks, b, 0x4000, bytes(blob))
+    place(banks, TALK, TK_DATA, talk.script_data(rom))         # people's script data (0E/8200, 8300)
+    place(banks, TALK, TK_TAB, tk_tab)                        # their scripts (talk.py)
+    place(banks, TALK, TK_SCR, tk_scr)
+    place(banks, TALK, TK_TIDX, tk_idx)                       # the messages' places (dtext.py)
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())
     open(out[:-3] + '.lab', 'w').write(''.join('%04x %s\n' % (v, n) for n, v in sorted(r.labels.items(), key=lambda x: x[1])
                                                if isinstance(v, int) and 0xC000 <= v < 0x10000))
+    if tk_unknown: print('people routines not written yet: %d' % len(tk_unknown))
     print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes; field: %s, banks %d-%d' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b'')), fst, FDATA_FIRST, fnext - 1))
 
 

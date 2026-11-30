@@ -26,6 +26,7 @@ import gfx
 
 NMAPS = 256
 NPAIR = 128
+SH2IDX = [3, 1, 0, 2]       # the field's plain Game Boy BGP $36: index 0 dark grey, 1 light, 2 black, 3 white
 
 
 def nes2gb(t):
@@ -151,12 +152,12 @@ class Field:
             corners[129 * 4 + q] = doors[8 * p0 + 4 + q]
         assert len(pairs) <= NPAIR, 'combo %d: %d tiles' % (k, len(pairs))
         sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
-        shades = bytearray(4)
-        for p in range(4):
-            v = 0
+        shades = bytearray(4)                 # (shade -> the colour index giving it through the
+        for p in range(4):                    #   field's BGP $36: 0 white = 3, 1 = 1, 2 = 0, 3 black = 2,
+            v = 0                             #   so the menus' window tiles read right with it)
             for i in range(4):
                 c = pal[0] if i == 0 else pal[4 * p + i]
-                v |= sl[c] << (2 * i)
+                v |= SH2IDX[sl[c]] << (2 * i)
             shades[p] = v
         return bytes(corners), pairs, bytes(shades), bytes(doors)
 

@@ -32,12 +32,14 @@ vw_fnt:     ds 2            ; glyph table
 vw_cnt:     ds 1
 vw_item:    ds 2
 vw_tmp:     ds 4
+vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
 
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
 ; windows); changed tiles to VRAM (vram_copy: the LCD on)
-vw_render:  xor a
+vw_render:  ld a, [vw_base]
             ld [vw_id], a
+            xor a
             ld [vw_row], a
 .row:       ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
             ld b, 20 * 8
