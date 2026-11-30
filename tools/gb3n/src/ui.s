@@ -645,25 +645,21 @@ u_cella:    ld [u_at], a
             pop af
 u_cellt:    push hl                         ; (attribute u_at)
             push af
-            ld a, c
-            ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld a, l
-            add a, b
+            ld a, c                         ; HL = MC_MAP + 32 C + B: C rotated right 3 = its
+            rrca                            ;   low 3 bits x 32 and its high 2
+            rrca
+            rrca
+            ld h, a
+            and $E0
+            or b
             ld l, a
             ld a, h
+            and 3
             add a, high(MC_MAP)
             ld h, a
             pop af
             ld [hl], a
-            ld a, h
-            add a, high(MC_ATTR - MC_MAP)
-            ld h, a
+            set 2, h                        ; (MC_ATTR = MC_MAP + $400)
             ld a, [u_at]
             ld [hl], a
             pop hl
@@ -725,7 +721,18 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
             xor a                           ; (U_LINE is clear: uts.s ut_emit leaves it so)
             ld [u_nic], a
             ld [ut_n], a
-.ch:        ld a, [hl+]
+            dec a
+            ld [u_nc + 1], a                  ; (no pre-drawn cells yet; no look-up failed yet)
+            ld [u_nc + 2], a
+.ch:        ld a, [u_pen]                   ; on a cell boundary, nothing pending: the rest of the
+            and 7                           ;   line pre-drawn? (prerender.py: then copied, done)
+            jr nz, .ch1
+            ld a, [ut_n]
+            and a
+            jr nz, .ch1
+            call u_prtry
+            jp c, .out
+.ch1:       ld a, [hl+]
             and a
             jr z, .out
             cp 1                            ; ({01}: a second line follows: ends this one)
@@ -789,10 +796,26 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
             srl a
             ld [u_nc], a
             push hl                         ; (HL: after the line's end, for a second line)
-            ld a, CODE14                    ; (uts.s: the glyphs drawn, the cells sent to the pool)
+            ld a, [u_nc + 1]                  ; (pre-drawn from cell u_prc0 on: only those before
+            cp $FF                          ;   it drawn here - its icons)
+            jr z, .em
+            and a
+            jr z, .emd
+            ld b, a
+            ld a, [u_nc]
+            push af
+            ld a, b
+            ld [u_nc], a
+            ld a, CODE14
             ld hl, ut_emit
             call far_call
-            pop hl
+            pop af
+            ld [u_nc], a
+            jr .emd
+.em:        ld a, CODE14                    ; (uts.s: the glyphs drawn, the cells sent to the pool)
+            ld hl, ut_emit
+            call far_call
+.emd:       pop hl
 .none:      ld a, [u_nc]
             ld b, a
             ld a, [u_bx]
@@ -851,6 +874,96 @@ u_gptr:     sub $80
             ld bc, U_GLY
             add hl, bc
             ret
+; the rest of the line from HL (to 0 / 1) pre-drawn (prerender.py, prx.s)? Carry: its cells are in
+; the pool and the canvas from cell u_pen / 8 (u_prc0), u_pen past it, HL past the line's end; else
+; HL kept (and not asked again at this pen: u_prp)
+u_prtry:    ld a, [u_pen]
+            ld b, a
+            ld a, [u_nc + 2]
+            cp b
+            jr z, .no
+            ld a, b
+            ld [u_nc + 2], a
+            push hl
+            ld de, UT_L                     ; the key -> UT_L (WRAM 2), its hash -> u_w / u_s
+            xor a
+            ld [u_w], a
+            ld [u_s], a
+            ld b, 0
+.k:         ld a, [hl+]
+            and a
+            jr z, .kd
+            cp 1
+            jr z, .kd
+            ld [de], a
+            inc e
+            ld c, a
+            ld a, [u_w]                     ; h = rotl16(h) ^ c
+            add a, a
+            ld [u_w], a
+            ld a, [u_s]
+            rla
+            ld [u_s], a
+            ld a, [u_w]
+            adc a, 0
+            xor c
+            ld [u_w], a
+            inc b
+            ld a, b
+            cp 64
+            jr c, .k
+            jr .nf
+.kd:        ld a, b
+            and a
+            jr z, .nf
+            ld a, [u_w]
+            ld e, a
+            ld a, [u_s]
+            ld d, a
+            ld a, b
+            ld [u_nc + 3], a                ; (the key's length: pre.s pr_try)
+            ld a, PRX_BANK
+            ld hl, prx_find
+            call far_call                   ; -> B bank (0: none), DE its entry, HL the next
+.cand:      ld a, b
+            and a
+            jr z, .nf
+            push hl
+            ld a, [u_pen]
+            srl a
+            srl a
+            srl a
+            ld c, a
+            ld [u_nc + 1], a
+            ld a, b
+            ld hl, $4000                    ; (pre.s pr_try, at $4000 in every data bank)
+            call far_call                   ; -> B = the pen after it (0: not this one)
+            ld a, b
+            and a
+            jr nz, .hit
+            ld a, $FF
+            ld [u_nc + 1], a
+            pop de
+            ld a, PRX_BANK
+            ld hl, prx_next
+            call far_call
+            jr .cand
+.hit:       pop hl
+            ld b, a
+            ld a, [u_pen]
+            add a, b
+            ld [u_pen], a
+            pop hl
+.sk:        ld a, [hl+]                     ; past the line's end
+            and a
+            jr z, .y
+            cp 1
+            jr nz, .sk
+.y:         scf
+            ret
+.nf:        pop hl
+.no:        and a
+            ret
 ; glyph A at u_pen: listed for uts.s (UT_L, WRAM 2; drawn there when the list is full or the line
 ; ends), the pen on
 u_glist:    ld e, a
@@ -903,15 +1016,22 @@ dbm_set:    push af
             add a, low(UF_DBM)
             ld l, a
             ld h, high(UF_DBM)
+            push hl                         ; A = the tile's bit (u_bits)
             ld a, c
             and 7
-            inc a
-            ld c, a
-            ld a, $80
-.s:         rlca
-            dec c
-            jr nz, .s
+            add a, low(u_bits)
+            ld l, a
+            ld a, high(u_bits)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
             ld c, a                         ; (both banks' bitmaps: uflush.s UF_DB1, UF_DB0)
+            push hl                         ; (hufl bit 0: the V-Blank's fill has work, main.s uf_vbl)
+            ld hl, hufl
+            set 0, [hl]
+            pop hl
+            ld a, c
             or [hl]
             ld [hl], a
             ld a, l
@@ -926,6 +1046,7 @@ dbm_set:    push af
             pop hl
             pop af
             ret
+u_bits:     db 1, 2, 4, 8, 16, 32, 64, 128
 ; pool tile u_t into the dirty range (and its bit: dbm_set)
 u_dirty:    ld a, [u_t]
             call dbm_set
@@ -1040,16 +1161,13 @@ u_sout:     ld a, 1
             jr nz, .h
             ldh a, [rSVBK]
             push af
-            ld a, $26
-            ld hl, MC_MAP
-            ld de, U_SMAP
-            ld bc, 32 * 18
-            call u_xcp
-            ld a, $26
-            ld hl, MC_ATTR
-            ld de, U_SATR
-            ld bc, 32 * 18
-            call u_xcp
+            ld hl, hufl                     ; (the canvas's rows' checks taken as what shows:
+            set 1, [hl]                     ;   uflush.s uf_ckmc)
+            ld a, CODE10
+            ld hl, uf_ckmc
+            call far_call
+            ld hl, hufl
+            res 1, [hl]
             pop af
             ldh [rSVBK], a
             ld a, 1
@@ -1141,13 +1259,18 @@ u_flush:    ld a, [u_cutp]                  ; (a cut pending: u_sout; everything
             and a                           ;   view to be whole: u_fadein sends it)
             ret nz
             call u_ul
-u_flush0:   ld a, CODE10                    ; the moves, the new tiles (unseen)
+u_flush0:   ld hl, hufl                     ; (a send running: main.s uf_vbl waits)
+            set 1, [hl]
+            ld a, CODE10                    ; the new tiles (unseen)
             ld hl, uf_prep
             call far_call
             call u_grbuild                  ; (the gradient for these windows)
             ld a, CODE10                    ; the canvas, pictures, sprites: one V-Blank
             ld hl, uf_final
-            jp far_call
+            call far_call
+            ld hl, hufl
+            res 1, [hl]
+            ret
 
 ; ---- the windows' colour and gradient (Config; FF1's): u_palt BG 1-6 colour 2 = the colour,
 ; colour 0 (the letters' shadow, the frame's outer line) = a quarter of it; the ramp GR_BASE: 16
@@ -1641,10 +1764,7 @@ u_cadr:     ld a, c
             ret
 
 ; ---- keys: new presses in m_new with FF3's repeat (3C/9175: after 16 frames, then every 4)
-u_keys:     ld a, CODE10                    ; (a frame waiting for a key: the hidden bank's missing
-            ld hl, uf_idle                  ;   tiles in this V-Blank, uflush.s)
-            call far_call
-            call read_pad
+u_keys:     call read_pad
             ldh a, [pad]
             ld b, a
             ld a, [m_old]

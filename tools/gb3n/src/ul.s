@@ -821,15 +821,22 @@ ul_dbm:     push af
             add a, low(UF_DBM)
             ld l, a
             ld h, high(UF_DBM)
+            push hl                         ; A = the tile's bit (ul_bits)
             ld a, c
             and 7
-            inc a
-            ld c, a
-            ld a, $80
-.s:         rlca
-            dec c
-            jr nz, .s
+            add a, low(ul_bits)
+            ld l, a
+            ld a, high(ul_bits)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
             ld c, a                         ; (both banks' bitmaps: uflush.s UF_DB1, UF_DB0)
+            push hl                         ; (hufl bit 0: the V-Blank's fill has work, main.s uf_vbl)
+            ld hl, hufl
+            set 0, [hl]
+            pop hl
+            ld a, c
             or [hl]
             ld [hl], a
             ld a, l
@@ -844,6 +851,7 @@ ul_dbm:     push af
             pop hl
             pop af
             ret
+ul_bits:     db 1, 2, 4, 8, 16, 32, 64, 128
 ; pool slot A dirty: u_dlo / u_dhi take it in (and its bit: dbm_set)
 ul_dirty:   call ul_dbm
             ld c, a

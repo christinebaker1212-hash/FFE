@@ -37,9 +37,8 @@ uf_prep:    xor a
             call uf_pop
             cp 41
             jr nc, .flip
-            ld a, [uf_front]                ; the pool cells on the shown bank
-            call uf_norm
-            call uf_rows                    ; uf_rm: the rows that change
+            ld a, [uf_front]                ; the pool cells on the shown bank; uf_rm: the rows that
+            call uf_scan                    ;   change
             ld a, [uf_front]
             call uf_fl0                     ; U_FL bit 3: the tiles the shown bank lacks
             call uf_cost                    ; all in one V-Blank? (most cursor moves)
@@ -58,9 +57,8 @@ uf_prep:    xor a
             ld [uf_b0], a
             xor a
 .g1:        push af
-            call uf_norm
-            call uf_prow
-            pop af
+            call uf_onb                     ; (the pool cells onto it; the rows to send: those found and
+            pop af                          ;   every row with pool cells, whose bank changes)
             call uf_up
             ld a, 2
             ldh [rSVBK], a
@@ -74,19 +72,14 @@ uf_prep:    xor a
             ld [uf_b0], a
             xor a
 .f1:        push af
-            call uf_norm                    ; (the canvas on the other bank: the rows to send are
-            call uf_rows                    ;   those that differ from what shows - every row with
-            pop af                          ;   pool cells, and the rest that changed)
+            call uf_scan                    ; (the canvas on the other bank: the rows to send are
+            pop af                          ;   those that differ from what shows - every row with
+                                            ;   pool cells, and the rest that changed)
             call uf_up
             ld a, 2
             ldh [rSVBK], a
             ret
-.plain:     ld a, $FF                       ; (all rows)
-            ld [uf_rm], a
-            ld [uf_rm + 1], a
-            ld a, 3
-            ld [uf_rm + 2], a
-            ld a, 1                         ; (bank 1 shown from now; bank 0 not known)
+.plain:     ld a, 1                         ; (bank 1 shown from now; bank 0 not known)
             ld [uf_front], a
             ld hl, UF_DB0
             ld b, 23
@@ -95,12 +88,1533 @@ uf_prep:    xor a
             dec b
             jr nz, .p0
             ld a, 1
-            call uf_norm
+            call uf_scan
+            ld a, $FF                       ; (all rows)
+            ld [uf_rm], a
+            ld [uf_rm + 1], a
+            ld a, 3
+            ld [uf_rm + 2], a
             ld a, 1
             call uf_up
             ld a, 2
             ldh [rSVBK], a
             ret
+
+; ---- the canvas's rows (WRAM 2): its pool cells (tile >= U_T0, columns 0-19) put on VRAM bank A
+; (attribute bit 3; A = $FF: left as they are), each row's check worked out (Fletcher-16 and a
+; rotating xor over its 20 tiles and 20 attributes) -> UF_CKN; uf_rm = the rows whose check differs
+; from UF_CK's (the canvas as last shown). No copy of the canvas is kept (the old WRAM 6 snapshot:
+; two passes and a copy of every row, about two frames of a page change).
+UF_CK      = $D700              ; WRAM 2: each row's check as shown (3 x 18)
+UF_CKN     = $D740              ; WRAM 2: as the canvas is now
+uf_scan:    ld [uf_ub], a                   ; (the bank; $FF: no change)
+            ld a, 2
+            ldh [rSVBK], a
+            xor a
+            ld [uf_rm], a
+            ld [uf_rm + 1], a
+            ld [uf_rm + 2], a
+            ld [uf_req], a
+.r:         ld a, [uf_req]                  ; HL = the row's tiles (its attributes: + $400)
+            rrca
+            rrca
+            rrca
+            ld h, a
+            and $E0
+            ld l, a
+            ld a, h
+            and 3
+            add a, high(MC_MAP)
+            ld h, a
+            ld bc, 0                        ; C, D, E: sums of the bytes, of the sums, of those
+            ld d, b                         ;   (the bank bit left out: the check holds for either)
+            ld e, b
+            ld a, [uf_ub]
+            cp 1
+            jp z, .m1
+            and a
+            jp z, .m0
+            jp .mx
+.m1:
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p0
+            set 3, a
+            ld [hl], a
+.p0:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p1
+            set 3, a
+            ld [hl], a
+.p1:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p2
+            set 3, a
+            ld [hl], a
+.p2:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p3
+            set 3, a
+            ld [hl], a
+.p3:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p4
+            set 3, a
+            ld [hl], a
+.p4:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p5
+            set 3, a
+            ld [hl], a
+.p5:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p6
+            set 3, a
+            ld [hl], a
+.p6:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p7
+            set 3, a
+            ld [hl], a
+.p7:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p8
+            set 3, a
+            ld [hl], a
+.p8:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p9
+            set 3, a
+            ld [hl], a
+.p9:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p10
+            set 3, a
+            ld [hl], a
+.p10:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p11
+            set 3, a
+            ld [hl], a
+.p11:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p12
+            set 3, a
+            ld [hl], a
+.p12:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p13
+            set 3, a
+            ld [hl], a
+.p13:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p14
+            set 3, a
+            ld [hl], a
+.p14:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p15
+            set 3, a
+            ld [hl], a
+.p15:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p16
+            set 3, a
+            ld [hl], a
+.p16:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p17
+            set 3, a
+            ld [hl], a
+.p17:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p18
+            set 3, a
+            ld [hl], a
+.p18:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .p19
+            set 3, a
+            ld [hl], a
+.p19:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            jp .rowd
+.m0:
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q0
+            res 3, a
+            ld [hl], a
+.q0:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q1
+            res 3, a
+            ld [hl], a
+.q1:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q2
+            res 3, a
+            ld [hl], a
+.q2:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q3
+            res 3, a
+            ld [hl], a
+.q3:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q4
+            res 3, a
+            ld [hl], a
+.q4:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q5
+            res 3, a
+            ld [hl], a
+.q5:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q6
+            res 3, a
+            ld [hl], a
+.q6:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q7
+            res 3, a
+            ld [hl], a
+.q7:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q8
+            res 3, a
+            ld [hl], a
+.q8:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q9
+            res 3, a
+            ld [hl], a
+.q9:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q10
+            res 3, a
+            ld [hl], a
+.q10:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q11
+            res 3, a
+            ld [hl], a
+.q11:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q12
+            res 3, a
+            ld [hl], a
+.q12:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q13
+            res 3, a
+            ld [hl], a
+.q13:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q14
+            res 3, a
+            ld [hl], a
+.q14:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q15
+            res 3, a
+            ld [hl], a
+.q15:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q16
+            res 3, a
+            ld [hl], a
+.q16:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q17
+            res 3, a
+            ld [hl], a
+.q17:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q18
+            res 3, a
+            ld [hl], a
+.q18:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, b
+            cp U_T0
+            ld a, [hl]
+            jr c, .q19
+            res 3, a
+            ld [hl], a
+.q19:
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            jp .rowd
+.mx:
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            ld a, [hl]
+            ld b, a
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            set 2, h
+            ld a, [hl]
+            and $F7
+            add a, c
+            ld c, a
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            res 2, h
+            inc l
+            jp .rowd
+.rowd:      ld a, [uf_req]                  ; -> UF_CKN + 3 row; differs from UF_CK: the row's bit
+            ld b, a
+            add a, a
+            add a, b
+            add a, low(UF_CKN)
+            ld l, a
+            ld h, high(UF_CKN)
+            ld a, c
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            ld [hl], e
+            ld a, l                         ; (UF_CK + 3 row: the same page)
+            sub UF_CKN - UF_CK + 2
+            ld l, a
+            ld a, [hl+]
+            cp c
+            jr nz, .df
+            ld a, [hl+]
+            cp d
+            jr nz, .df
+            ld a, [hl]
+            cp e
+            jr z, .nx
+.df:        ld a, [uf_req]
+            call uf_rset
+.nx:        ld a, [uf_req]
+            inc a
+            ld [uf_req], a
+            cp 18
+            jp nz, .r
+            ret
+; the canvas's pool cells onto VRAM bank A; uf_rm |= every row holding one (WRAM 2)
+uf_onb:     ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, b
+            and a
+            jr z, .b
+            ld a, 8
+.b:         ld d, a
+            ld c, 0                         ; C = the row
+.r:         ld a, c
+            rrca
+            rrca
+            rrca
+            ld h, a
+            and $E0
+            ld l, a
+            ld a, h
+            and 3
+            add a, high(MC_MAP)
+            ld h, a
+            ld b, 0                         ; (B: a pool cell seen)
+            ld e, 20
+.n:         ld a, [hl]
+            cp U_T0
+            jr c, .nn
+            set 2, h
+            ld a, [hl]
+            and $F7
+            or d
+            ld [hl], a
+            res 2, h
+            ld b, 1
+.nn:        inc l
+            dec e
+            jr nz, .n
+            ld a, b
+            and a
+            jr z, .nr
+            ld a, c
+            call uf_rset
+.nr:        inc c
+            ld a, c
+            cp 18
+            jr nz, .r
+            ret
+; the checks of the canvas as it is now are those of what shows (WRAM 2)
+uf_ckst:    ld a, 2
+            ldh [rSVBK], a
+            ld hl, UF_CKN
+            ld de, UF_CK
+            ld b, 3 * 18
+.c:         ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .c
+            ret
+; the canvas as it is shows now (ui.s u_sout): its checks taken as shown
+uf_ckmc:    ld a, $FF
+            call uf_scan
+            jr uf_ckst
 
 ; A = the bits set in the 23 bytes at HL (WRAM 2)
 uf_pop:     ld a, 2
@@ -125,72 +1639,6 @@ uf_dbp:     and a
             ld hl, UF_DB0
             ret z
             ld hl, UF_DB1
-            ret
-
-; the canvas's pool cells (tile >= U_T0, columns 0-19) -> VRAM bank A (attribute bit 3); WRAM 2
-uf_norm:    ld d, a                         ; (WRAM 2)
-            ld a, 2
-            ldh [rSVBK], a
-            ld a, d
-            and a
-            jr z, .b
-            ld a, 8
-.b:         ld d, a
-            ld hl, MC_MAP
-            ld bc, MC_ATTR
-            ld e, 18
-.r:         push de
-            ld e, 20
-.c:         ld a, [hl+]
-            cp U_T0
-            jr c, .n
-            ld a, [bc]
-            and $F7
-            or d
-            ld [bc], a
-.n:         inc c
-            dec e
-            jr nz, .c
-            ld de, 12
-            add hl, de
-            ld a, c
-            add a, 12
-            ld c, a
-            jr nc, .nc
-            inc b
-.nc:        pop de
-            dec e
-            jr nz, .r
-            ret
-
-; uf_rm |= the rows with pool cells (columns 0-19; WRAM 2)
-uf_prow:    ld a, 2
-            ldh [rSVBK], a
-            ld hl, MC_MAP
-            ld c, 0
-.r:         ld b, 20
-.c:         ld a, [hl+]
-            cp U_T0
-            jr nc, .y
-            dec b
-            jr nz, .c
-            jr .n
-.y:         ld a, c
-            push hl
-            call uf_rset
-            pop hl
-            ld a, b                         ; (the row's rest skipped: B - 1 cells)
-            dec a
-            add a, l
-            ld l, a
-            jr nc, .n
-            inc h
-.n:         ld de, 12
-            add hl, de
-            inc c
-            ld a, c
-            cp 18
-            jr nz, .r
             ret
 
 ; U_FL (WRAM 7) for the pool's 184 tiles: bit 3 where bank A's bitmap (WRAM 2) is set, else 0
@@ -305,33 +1753,7 @@ uf_cost:    ld a, 7
 ; tile sent with others it did not need is only its current pixels again), as many blocks as each
 ; V-Blank takes (uf_vroom). For the bank not shown, or with the screen black: nothing shows meanwhile
 uf_up:      ld [uf_ub], a
-            xor a
-            ld [uf_nw], a
-            jr uf_bytes
-; a frame of a screen waiting for a key (ui.s u_keys, just after its V-Blank wait): the tiles the
-; hidden bank lacks, as many as this V-Blank still takes (no waiting), so the next flip has only the
-; new ones to send. Nothing shows: no cell uses that bank. SVBK kept.
-uf_idle:    ld a, [menu_on]
-            and a
-            ret z
-            ld a, [uf_shok]
-            and a
-            ret z
-            ld a, [uf_dark]
-            and a
-            ret nz
-            ldh a, [rSVBK]
-            push af
-            ld a, 1
-            ld [uf_nw], a
-            ld a, [uf_front]
-            xor 1
-            ld [uf_ub], a
-            call uf_bytes
-            pop af
-            ldh [rSVBK], a
-            ret
-; the bitmap of bank uf_ub -> VRAM (uf_nw: 1 = this V-Blank only)
+; the bitmap of bank uf_ub -> VRAM
 uf_bytes:   ld a, [uf_ub]
             and a
             jr nz, .b1
@@ -352,14 +1774,8 @@ uf_bytes:   ld a, [uf_ub]
             inc hl
             inc b
             jr .t
-.run:       ld a, [uf_nw]
-            and a
-            jr z, .wt
-            call uf_vnow                    ; (no waiting: none left, done)
-            jr z, .x
-            jr .rm
-.wt:        call uf_vroom
-.rm:        ld d, a                         ; D = the room (blocks), C = the first byte, E = bytes
+.run:       call uf_vroom
+            ld d, a                         ; D = the room (blocks), C = the first byte, E = bytes
             ld c, b
             ld e, 0
 .rl:        ld a, [hl]
@@ -384,9 +1800,6 @@ uf_bytes:   ld a, [uf_ub]
             and a
             jr nz, .dma
             ei                              ; (less than 8 blocks of room: the next V-Blank)
-            ld a, [uf_nw]
-            and a
-            jr nz, .x
             push hl
             push bc
             ld a, 2
@@ -526,30 +1939,6 @@ uf_vb:      di
             ldh [rSVBK], a
             jr uf_vb
 
-; NZ, A = the blocks a DMA may take now in this V-Blank (as uf_vroom, interrupts off); Z: none (no
-; waiting; interrupts on)
-uf_vnow:    di
-            ldh a, [rLY]
-            cp 144
-            jr c, .no
-            cp 150
-            jr nc, .no
-            push bc
-            ld b, a
-            ld a, 151
-            sub b
-            ld b, a
-            xor a
-.m:         add a, 14
-            dec b
-            jr nz, .m
-            pop bc
-            sub 2
-            ret                             ; (NZ: at least 12)
-.no:        ei
-            xor a
-            ret
-
 ; ---- after u_grbuild: the final V-Blank (WRAM 2 after). Everything worked out first: at double
 ; speed a line is 228 cycles, and the V-Blank's ten go fast
 uf_final:   ld a, 2
@@ -673,7 +2062,7 @@ uf_final:   ld a, 2
             ld [uf_front], a
 .ns:        ld a, [u_dhi]
             ld [u_dlo], a
-            call uf_snap                    ; WRAM 6: the canvas as shown now (the rows sent)
+            call uf_ckst                    ; the rows' checks: the canvas as shown now
             ld a, 1
             ld [uf_shok], a
             xor a
@@ -735,231 +2124,6 @@ uf_vbf:     call wait_vbl
 .no:        ei
             jr uf_vbf
 
-; uf_rm = the rows where MC_MAP / MC_ATTR (WRAM 2) differ from U_SMAP / U_SATR (WRAM 6); all when
-; WRAM 6 is not valid (or the screen is black)
-uf_rows:    ld a, [uf_shok]
-            and a
-            jr z, .all
-            ld a, [uf_dark]
-            and a
-            jr nz, .all
-            xor a
-            ld [uf_rm], a
-            ld [uf_rm + 1], a
-            ld [uf_rm + 2], a
-            ld c, 0
-.r:         push bc
-            ld l, c
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            push hl
-            ld de, MC_MAP
-            add hl, de
-            ld de, U_SMAP - MC_MAP
-            call .cmp
-            pop hl
-            jr nz, .set
-            ld de, MC_ATTR
-            add hl, de
-            ld de, U_SATR - MC_ATTR
-            call .cmp
-            jr z, .n
-.set:       pop bc
-            push bc
-            ld a, c
-            call uf_rset
-.n:         pop bc
-            inc c
-            ld a, c
-            cp 18
-            jr nz, .r
-            ld a, 2
-            ldh [rSVBK], a
-            ret
-.all:       ld a, $FF
-            ld [uf_rm], a
-            ld [uf_rm + 1], a
-            ld a, 3
-            ld [uf_rm + 2], a
-            ret
-; NZ: the 20 bytes at HL (WRAM 2) differ from HL + DE (WRAM 6) (a row: no page crossed)
-.cmp:       ld a, 2
-            ldh [rSVBK], a
-            push hl
-            push de
-            ld de, U_XB
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            pop de
-            pop hl
-            add hl, de
-            ld a, 6
-            ldh [rSVBK], a
-            ld de, U_XB
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            ret nz
-            inc e
-            inc l
-            ret
-
 ; the pictures chosen since the last send (u_mjob): ROM CHGFX_BANK uj_src + 2 m (96 bytes) -> VRAM
 ; bank 1 $8000 + 16 (U_PIC + 6 m)
 uf_pics:    ld b, 0
@@ -1009,172 +2173,6 @@ uf_pics:    ld b, 0
 .n:         inc b
             jr .l
 
-; WRAM 6 = the canvas (map, attributes) as sent: the rows of uf_rm, MC_MAP / MC_ATTR (WRAM 2) ->
-; U_SMAP / U_SATR
-uf_snap:    ld c, 0
-.r:         ld a, c
-            cp 18
-            jr z, .x
-            call uf_rget
-            jr z, .n
-            push bc
-            ld l, c
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            push hl
-            ld de, MC_MAP
-            add hl, de
-            ld de, U_SMAP - MC_MAP
-            call .row
-            pop hl
-            ld de, MC_ATTR
-            add hl, de
-            ld de, U_SATR - MC_ATTR
-            call .row
-            pop bc
-.n:         inc c
-            jr .r
-.x:         ld a, 2
-            ldh [rSVBK], a
-            ret
-; 20 bytes WRAM 2 HL -> WRAM 6 HL + DE (the columns shown)
-.row:       ld a, 2
-            ldh [rSVBK], a
-            push hl
-            push de
-            ld de, U_XB
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            pop de
-            pop hl
-            add hl, de
-            ld a, 6
-            ldh [rSVBK], a
-            ld de, U_XB
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ld a, [de]
-            ld [hl+], a
-            inc e
-            ret
-
 section wram, $C6E0                         ; (free: after mgm.s's, before eqm.s's $C6F8)
 uf_shok:    ds 1                            ; 1: WRAM 6 holds what VRAM shows
 uf_dark:    ds 1                            ; 1: the screen is black (a fade): a plain send
@@ -1190,4 +2188,3 @@ uf_rn:      ds 1
 uf_fast:    ds 1
 uf_trn:     ds 1
 uf_flip:    ds 1
-uf_nw:      ds 1

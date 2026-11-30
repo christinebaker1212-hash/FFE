@@ -280,6 +280,8 @@ CODE10 = 124                            # Extras: the Sound Test, the Bestiary (
 CODE11 = 125                            # the menus' UI library and the rebuilt menus (ui.s, mm.s)
 CODE12 = 126                            # the menus' long strings (place names, FF3's messages: ui.py)
 CODE13 = 127                            # more rebuilt screens on a copy of the UI (build.py ui13)
+PRX_BANK = 103                          # the pre-drawn menu lines' index (prerender.py); data 104-109, 1-7
+PR_BANKS = (104, 105, 106, 107, 108, 109, 1, 2, 3, 4, 5, 6, 7)
 CODE14 = 102                            # the menus' picture outlines (ul.s)
 CODE13_MODULES = ('shp', 'nme', 'bst', 'wsel')
 CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm', 'cfg')
@@ -499,6 +501,8 @@ def main():
         if a in opt: opt[a] = args.pop(0)
         else: pos.append(a)
     rom = Rom(pos[0] if pos else os.path.join(ROOT, 'build', 'ff3_en.nes'))
+    import prerender
+    prerender.install()                 # (the UI's strings recorded as they are made: drawn at build time)
     banks, nl, nc = pack(rom)
     import text
     banks.update(text.pack(rom, TXT_BANK))
@@ -596,6 +600,7 @@ def main():
     banks[W0B_BANK] = bytearray(b''.join(nes2gb(w0b[16 * t:16 * t + 16]) for t in range(512)) + bytes(0x2000))
     src = (engine_src(rom) + '\n' + nes_rgb_src() + '\n' + trig_src(rom) + '\n' +
            open(os.path.join(HERE, 'src', 'water.s')).read())
+    src += '\n' + prerender.build(PRX_BANK, PR_BANKS)
     title_on = opt['--map'] == '' and opt['--group'] == '0'
     r = asm(src, syms={'START_MAP': int(opt['--map'] or '0', 0), 'START_GRP': int(opt['--group'], 0),
                        'TITLE': 1 if title_on else 0,
@@ -605,7 +610,7 @@ def main():
                        'NPCG_BANK0': NPCG_BANK0, 'TXT_BANK': TXT_BANK, **gb_text_syms(rom), 'EVT_BANK': EVT_BANK,
                        'GAME_BANK': GAME_BANK, 'TT_BANK': TT_BANK, 'MENU_BANK': MENU_BANK,
                        'JOB_BANK': JOB_BANK, 'CODE1': CODE1, 'SND_BANK0': SND_BANK0, 'ITEMN_BANK0': ITEMN_BANK0, 'BDATA_BANK': BDATA_BANK, 'CODE2': CODE2, 'MGFX_BANK0': MGFX_BANK0, 'CHGFX_BANK': CHGFX_BANK, 'BDATA2_BANK': BDATA2_BANK, 'BTXT_BANK': BTXT_BANK, 'CODE3': CODE3, 'CODE4': CODE4, 'BDATA3_BANK': BDATA3_BANK,
-                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
+                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
                        'TEST_SONG': int(opt['--song'], 0) if opt['--song'] else 255,
                        'SND_MASK': int(os.environ.get('GB_SND_MASK', 'FF'), 16),     # (test builds: NR51)
                        'DLG_TEST': int(opt['--dlg'].split(':')[1], 0) if opt['--dlg'] else 0,

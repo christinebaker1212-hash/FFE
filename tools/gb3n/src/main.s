@@ -468,7 +468,7 @@ vblank:     push af
             set 5, b
 .w:         ld a, b
             ldh [rLCDC], a
-.wpx:
+.wpx:       call uf_vbl                     ; (menus: the hidden bank's missing tiles, uflush.s)
             ld a, 1
             ldh [vbl_flag], a
             ldh a, [vbl_cnt]                ; (a V-Blank count: the cutscenes' pacing)
@@ -1800,6 +1800,121 @@ dma_romb:   ld [MBC5_BANKL], a              ; (the caller has interrupts off)
             ld a, [code_bank]
             ld [MBC5_BANKL], a
             ret
+; ---- V-Blank (the handler's end): a menu's hidden VRAM bank gets the pool tiles it lacks in what is left
+; of this V-Blank (uflush.s: the flip then has little to send). Bitmap bytes of 8 tiles; not while a
+; send runs (hufl bit 1), nothing marked (bit 0), the screen black or nothing shown yet (U_BUF $D000
+; in WRAM 7, pool tiles from U_T0 $48: ui.s)
+uf_vbl:     ldh a, [hufl]
+            cp 1
+            ret nz
+            ld a, [menu_on]
+            and a
+            ret z
+            ld a, [uf_shok]
+            and a
+            ret z
+            ld a, [uf_dark]
+            and a
+            ret nz
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, UF_DBM + $20             ; (bank 0's bitmap; bank 1's at UF_DBM)
+            ld a, [uf_front]
+            and a
+            jr nz, .h0
+            ld hl, UF_DBM
+.h0:        xor 1
+            ld [uf_ub], a
+            jr nz, .h1
+            ld a, 1
+            ld [uf_b0], a
+.h1:        ld b, 0                         ; B = the byte
+.t:         ld a, b
+            cp 23
+            jr z, .done
+            ld a, [hl]
+            and a
+            jr nz, .run
+            inc hl
+            inc b
+            jr .t
+.run:       ldh a, [rLY]                    ; D = the blocks left (to line 151, 14 a line, 2 kept)
+            cp 144
+            jr c, .x
+            cp 150
+            jr nc, .x
+            ld c, a
+            ld a, 151
+            sub c
+            ld c, a
+            xor a
+.m:         add a, 14
+            dec c
+            jr nz, .m
+            sub 2
+            ld d, a
+            ld c, b                         ; C = the first byte, E = bytes
+            ld e, 0
+.rl:        ld a, [hl]
+            and a
+            jr z, .re
+            ld a, e
+            inc a
+            add a, a
+            add a, a
+            add a, a
+            cp d
+            jr z, .ok
+            jr nc, .re
+.ok:        ld [hl], 0
+            inc hl
+            inc b
+            inc e
+            ld a, b
+            cp 23
+            jr nz, .rl
+.re:        ld a, e
+            and a
+            jr z, .x
+            ld a, c                         ; U_BUF + 128 c (WRAM 7) -> the hidden bank, tile U_T0 + 8 c
+            rrca
+            and $80
+            ldh [rHDMA2], a
+            ld a, c
+            srl a
+            add a, high($D000)
+            ldh [rHDMA1], a
+            ld a, c
+            rrca
+            and $80
+            add a, low(16 * $48)
+            ldh [rHDMA4], a
+            ld a, c
+            srl a
+            adc a, high($8000 + 16 * $48)
+            ldh [rHDMA3], a
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [uf_ub]
+            ldh [rVBK], a
+            ld a, e
+            add a, a
+            add a, a
+            add a, a
+            dec a
+            ldh [rHDMA5], a
+            xor a
+            ldh [rVBK], a
+            ld a, 2
+            ldh [rSVBK], a
+            jr .t
+.done:      ld hl, hufl                     ; (all there: nothing pending)
+            res 0, [hl]
+.x:         pop af
+            ldh [rSVBK], a
+            ret
 rbank:      push af                         ; the caller's bank back (flags kept)
             ld a, [code_bank]
             ld [MBC5_BANKL], a
@@ -1923,3 +2038,6 @@ wa_bk:      ds 1
 wa_ok:      ds 1
 msg_skp:    ds 1                            ; (btlmsg.s: a message not shown: its wait too)
 gr_held:    ds 1                            ; (ui.s: the menus' gradient paused while the screen is black)
+hufl:       ds 1                            ; (uflush: bit 0 a pool tile marked since the hidden bank
+                                            ;   was full, bit 1 a send running; the last free HRAM byte:
+                                            ;   Z_, FF3's $18-$5F, from $FFB0)
