@@ -28,17 +28,19 @@ CORE, UI, UIGFX, NAMES, TESTSAVE = 0, 1, 2, 3, 4
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
-# shared tiles (ids 128-255) = FF2's own font page (English ROM, bank 9 $8320 + 16 code): a tile id is
-# FF2's letter code, so names and strings stay in FF2's encoding. Codes the English text does not use
-# carry what lies below $80 or elsewhere in the ROM: '/' (code $7A) at $D0, '[' ']' at $D1 / $D2, FF2's
-# hand cursor (bank 9 $89C0, 4 tiles) at $F0-$F3. Frame: $F7-$FE; window inside / space: $FF.
+# Tiles: a tile id is FF2's letter code. Ids $80-$FF ($8800-$8FFF, shared by both screen halves) are
+# FF2's font page (English ROM, bank 9 $8320 + 16 code: letters, narrow status words $D0-$EE, frame
+# $F7-$FE, space $FF). Ids $6E-$7A (weapon-type icons, '[' ']' '/') are copied into both halves'
+# own areas at the same ids, the hand cursor (bank 9 $89C0) at $7C-$7F (sprites read $8000-$87FF:
+# page 0's area). Ids $00-$6D: each screen's own tiles (portraits).
 T_BLANK = 0xFF
 T_FRAME = 0xF7                                        # TL, T, TR, L, R, BL, B, BR
-T_HAND = 0xF0
+T_HAND = 0x7C
 T_OUT = 0xFF                                          # outside cells: palette 1 on the Color
-T_SLASH, T_LBR, T_RBR = 0xD0, 0xD1, 0xD2
+T_SLASH = 0x7A
 T_DIGIT0 = 0x80
-REMAP = {0x7A: T_SLASH, 0x78: T_LBR, 0x79: T_RBR}
+T_ICON0 = 0x6E                                        # weapon-type icons $6E-$75 (skill order)
+POOL_MAX = 0x6E
 
 
 class Rom:
@@ -91,21 +93,39 @@ def encoder():
 
 
 def shared_tiles(rom):
-    """FF2's font page codes $80-$FF in GB format, with '/', '[', ']' and the hand moved in"""
+    """FF2's font page codes $80-$FF in GB format (2 KB) followed by the low block: codes $6E-$7B and
+    the hand ($7C-$7F), 18 tiles"""
     b9 = rom.bank(9)
     t = {c: nes2gb(b9[0x0320 + 16 * c:0x0320 + 16 * c + 16]) for c in range(256)}
-    for src, dst in REMAP.items(): t[dst] = t[src]
     for k in range(4): t[T_HAND + k] = nes2gb(b9[0x09C0 + 16 * k:0x09C0 + 16 * k + 16])
-    return b''.join(t[c] for c in range(0x80, 0x100))
+    return b''.join(t[c] for c in range(0x80, 0x100)) + b''.join(t[c] for c in range(0x6E, 0x80))
 
 
 def ff2_codes(s, enc):
-    """English text -> FF2 letter codes (insert.py's table), remapped into the shared page"""
-    out = bytearray()
-    for ch in s:
-        c = enc.get(ch, 0xFF)
-        out.append(REMAP.get(c, c))
-    return bytes(out)
+    """English text -> FF2 letter codes (insert.py's table)"""
+    return bytes(enc.get(ch, 0xFF) for ch in s)
+
+
+def sys_words(rom):
+    """FF2's system text $F0-$FF (status words, Right- / Left-handed; bank 10 pointers $8400) in its
+    letter codes, at $6000 in the names bank: index (16 x 2), strings ending in 0"""
+    b10 = rom.bank(10)
+    idx, data = bytearray(), bytearray()
+    base = 0x6000 + 32
+    for i in range(0xF0, 0x100):
+        p = b10[0x0400 + 2 * i] | b10[0x0400 + 2 * i + 1] << 8
+        o = p - 0x8000
+        e = b10.index(0, o)
+        a = base + len(data)
+        idx += bytes([a & 0xFF, a >> 8])
+        data += bytes(b10[o:e]) + b'\0'
+    return bytes(idx + data)
+
+
+def literals(src, enc):
+    """@"text" in the sources -> FF2 letter codes (db operands)"""
+    import re
+    return re.sub(r'@"([^"]*)"', lambda m: ', '.join('$%02X' % b for b in ff2_codes(m.group(1), enc)), src)
 
 
 def names_bank(rom):
@@ -120,7 +140,7 @@ def names_bank(rom):
         e = b10.index(0, o)
         a = base + len(data)
         idx += bytes([a & 0xFF, a >> 8])
-        data += bytes(REMAP.get(c, c) for c in b10[o:e]) + b'\0'
+        data += bytes(b10[o:e]) + b'\0'
     return bytes(idx + data)
 
 
@@ -154,19 +174,20 @@ def main():
     save = open(a[a.index('--save') + 1], 'rb').read() if '--save' in a else bytes(0x300)
     assert len(save) == 0x300, 'a save page is 768 bytes'
     rom = Rom(nes)
-    consts = dict(T_BLANK=T_BLANK, T_FRAME=T_FRAME, T_HAND=T_HAND, T_OUT=T_OUT, T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0,
+    consts = dict(T_BLANK=T_BLANK, T_FRAME=T_FRAME, T_HAND=T_HAND, T_OUT=T_OUT, T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0, T_ICON0=T_ICON0, POOL_MAX=POOL_MAX,
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     for f in ('core.s', 'ui.s', 'menu.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += strings_source()
-    r = asm(src)
+    r = asm(literals(src, encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
     place(banks, UIGFX, 0x4000, shared_tiles(rom))
     place(banks, UIGFX, 0x4900, palettes())
     place(banks, UIGFX, 0x5000, portraits(rom))
     place(banks, NAMES, 0x4000, names_bank(rom))
+    place(banks, NAMES, 0x6000, sys_words(rom))
     place(banks, TESTSAVE, 0x4000, save)
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)

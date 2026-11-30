@@ -38,6 +38,18 @@ menu_main:  call mm_draw
             call mm_hand
             jr .loop
 
+; A = status byte ($6101) -> D = FF2's word for its first ailment (dead $FD, stone $FC, toad $FB,
+; forgot $FA, curse $F9, venom $F8, blind $F7); Z when none
+status_word: and $FE
+            ret z
+            ld d, $FD
+.l:         add a, a
+            jr c, .f
+            dec d
+            jr .l
+.f:         or 1                            ; (NZ)
+            ret
+
 ; the hand at the command mm_cur
 mm_hand:    ld a, [mm_cur]
             inc a
@@ -83,16 +95,13 @@ mm_draw:    call scr_new
             ld a, c
             cp 1 + MM_CMDS
             jr nz, .cmd
-            ld hl, s_gil                    ; gil (low 16 bits for now)
+            ld hl, s_gil                    ; gil (7 digits: on its own row)
             ld b, 13
-            ld c, 15
+            ld c, 13
             call put_str
             call gl_clear
-            ld a, [save_page + $1C]
-            ld l, a
-            ld a, [save_page + $1D]
-            ld h, a
-            call gl_num
+            ld hl, save_page + $1C
+            call gl_num24
             ld b, 19
             ld c, 15
             call gl_draw
@@ -168,6 +177,18 @@ mm_member:  ld a, [mm_k]
             ld hl, s_mp
             call put_str
             pop hl
+            push hl
+            inc hl                          ; status word (the first ailment), 4th row
+            ld a, [hl]
+            call status_word
+            jr z, .nost
+            ld b, 5
+            ld a, [mm_row]
+            add a, 3
+            ld c, a
+            ld a, d
+            call put_sys
+.nost:      pop hl
             ld de, 12
             ld a, [mm_row]
             add a, 2

@@ -16,16 +16,27 @@ section wram, $D500
 gl:         ds 16           ; number glyphs being laid out
 gl_n:       ds 1
 str_buf:    ds 24           ; a name copied from the names bank
+n24:        ds 3            ; gl_num24's value
 
 cur_x:      ds 1            ; the hand cursor (pixels; $FF: hidden)
 cur_y:      ds 1
 
 section bank 1, $4000
 ; ---- boot (LCD off): shared tiles, palettes, then the first screen
-ui_boot:    ld a, UIGFX_BANK
+ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             ld hl, UIG_SHARED
             ld de, $8800
             ld bc, 128 * 16
+            call far_copy
+            ld a, UIGFX_BANK                ; icons, brackets, slash, hand -> ids $6E-$7F of both
+            ld hl, UIG_SHARED + $800        ;   halves
+            ld de, $8000 + 16 * $6E
+            ld bc, 18 * 16
+            call far_copy
+            ld a, UIGFX_BANK
+            ld hl, UIG_SHARED + $800
+            ld de, $9000 + 16 * $6E
+            ld bc, 18 * 16
             call far_copy
             ld a, UIGFX_BANK
             ld hl, UIG_PALS
@@ -172,7 +183,7 @@ put_name:   push bc
             add hl, hl
             ld de, $4000
             add hl, de
-            ld a, NAMES_BANK
+.ix:        ld a, NAMES_BANK
             call far_byte
             ld e, a
             inc hl
@@ -187,6 +198,16 @@ put_name:   push bc
             pop bc
             ld hl, str_buf
             jp put_str
+
+; ---- FF2 system word A ($F0-$FF: status words, Right- / Left-handed) to (B, C)
+put_sys:    push bc
+            sub $F0
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $6000
+            add hl, de
+            jr put_name.ix
 
 ; ---- a name in FF2's letter codes at HL (6 bytes, $FF = space) to (B, C): the codes are tile ids
 put_ff2:    push hl
@@ -251,6 +272,61 @@ gl_num:     push bc
             add a, T_DIGIT0
             ld b, 1
             jp gl_add
+; [HL] = 24-bit value (little endian): its decimal digits to gl (up to 8, no leading zeros)
+gl_num24:   push bc
+            ld a, [hl+]
+            ld [n24], a
+            ld a, [hl+]
+            ld [n24 + 1], a
+            ld a, [hl]
+            ld [n24 + 2], a
+            ld hl, pow10
+            ld b, 0                         ; (a digit written)
+.p:         ld c, 0
+.s:         ld a, [n24]                     ; n24 - [hl] (3 bytes); keep if no borrow
+            sub [hl]
+            ld e, a
+            inc hl
+            ld a, [n24 + 1]
+            sbc a, [hl]
+            ld d, a
+            inc hl
+            ld a, [n24 + 2]
+            sbc a, [hl]
+            jr c, .nx
+            ld [n24 + 2], a
+            ld a, d
+            ld [n24 + 1], a
+            ld a, e
+            ld [n24], a
+            inc c
+            dec hl
+            dec hl
+            jr .s
+.nx:        inc hl                          ; next power
+            ld a, c
+            or b
+            jr z, .z
+            ld a, c
+            add a, T_DIGIT0
+            call gl_add
+            ld b, 1
+.z:         ld a, [hl]
+            cp $FF
+            jr nz, .p
+            ld a, [n24]
+            add a, T_DIGIT0
+            call gl_add
+            pop bc
+            ret
+pow10:      db $80, $96, $98                ; 10000000
+            db $40, $42, $0F                ; 1000000
+            db $A0, $86, $01                ; 100000
+            db $10, $27, $00                ; 10000
+            db $E8, $03, $00                ; 1000
+            db $64, $00, $00                ; 100
+            db $0A, $00, $00                ; 10
+            db $FF
 ; gl right-aligned: its last tile at column B - 1, row C
 gl_draw:    ld a, [gl_n]
             and a
