@@ -34,7 +34,7 @@ start:      di
             ld a, 1                         ; V-Blank only
             ldh [rIE], a
             ei
-            jp view_main
+            jp game_start
 
 ; the LCD off, in V-Blank (Lot Check)
 lcd_off:    ldh a, [rLCDC]
@@ -99,23 +99,38 @@ vbl_isr:    push af
             pop af
             reti
 
-; wait for the next V-Blank (a V-Blank already gone by since the last wait: a lag frame, counted)
-wait_vbl:   ldh a, [vbl_cnt]
+; wait for the game step: the NGPC game runs at 30 steps a second (spa.asm WaitSomeFrames with
+; FrameWaitCnt 2), so a step starts at every second V-Blank. A step that ran past it: a lag
+; frame, counted (lag_n), and the step starts at once.
+wait_vbl:   ldh a, [vbl_last]
+            add a, 2
             ld b, a
-            ldh a, [vbl_last]
-            cp b
-            jr z, .w
-            ldh a, [lag_n]                  ; (late: the work ran past a whole frame)
+            ldh a, [vbl_cnt]
+            sub b
+            jr z, .go
+            bit 7, a
+            jr nz, .w
+            ldh a, [lag_n]                  ; (late: the next V-Blank, for the V-Blank work)
             inc a
             ldh [lag_n], a
-            ld a, b
-            ldh [vbl_last], a
-            ret
+            ldh a, [vbl_cnt]
+            inc a
+            ld b, a
 .w:         ldh a, [rHDMA5]                 ; (an H-Blank DMA does not run while halted)
             bit 7, a
             jr z, .b
             halt
 .b:         ldh a, [vbl_cnt]
+            cp b
+            jr nz, .w
+.go:        ld a, b
+            ldh [vbl_last], a
+            ret
+; wait for the next V-Blank only (loads, screens outside the game step)
+wait_one:   ldh a, [vbl_cnt]
+            ld b, a
+.w:         halt
+            ldh a, [vbl_cnt]
             cp b
             jr z, .w
             ldh [vbl_last], a

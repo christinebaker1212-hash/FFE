@@ -1,0 +1,180 @@
+; ---- Sonic Pocket Adventure for Game Boy Color: the game's flow. A level is loaded with the LCD off
+; (level_load), then runs one game step every second frame (30 a second, as the NGPC game: spa.asm
+; WaitSomeFrames with FrameWaitCnt 2). Death (spa.asm CheckDeathPit, DoDeath, Death_Normal,
+; sub_39C218): below Y 64 the player dies, jumps up and falls off the screen; then a life is lost and
+; the level starts again (lives below 0: the game starts over).
+
+section bank 0, $0800
+game_start: xor a
+            ld [cur_level], a
+            ld a, 3                         ; lives (LifeCounter)
+            ld [lives], a
+            ld a, START_LEVEL
+            ld [cur_level], a
+            ; (fall through)
+
+; ---- the level cur_level, with the LCD off
+level_load: call lcd_off
+            ld a, 1                         ; V-Blank interrupt only while loading
+            ldh [rIE], a
+            xor a
+            ldh [rSTAT], a
+            ldh [rVBK], a
+            ld hl, $C100                    ; work RAM of the level: view, player, collision, sprites
+            ld bc, $0500
+            call memclr
+            ld hl, $C800                    ; the map mirror
+            ld bc, $0800
+            call memclr
+            ld a, 3                         ; the tile queue
+            ldh [rSVBK], a
+            ld hl, $D000
+            ld bc, $1000
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [cur_level]               ; the level's header bank
+            ld l, a
+            ld h, 0
+            ld de, T_LEVELS
+            add hl, de
+            ld a, [hl]
+            ld [lvl_bank], a
+            ld [MBC5_BANKL], a
+            ld a, [$4000]
+            ld [lv_sx], a
+            ld a, [$4001]
+            ld [lv_sx + 1], a
+            ld a, [$4002]
+            ld [lv_sy], a
+            ld a, [$4008]
+            ld [mb_bank], a
+            ld a, [$4009]
+            ld [cl_bank], a
+            ld a, [$400A]
+            ld [lv_coll], a
+            ld a, [$400C]
+            ld [lv_h], a
+            ld a, [$400D]
+            ld [lv_h + 1], a
+            ld a, [lv_sx]                   ; width in pixels
+            ld l, a
+            ld a, [lv_sx + 1]
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, l
+            ld [lv_w], a
+            ld a, h
+            ld [lv_w + 1], a
+            xor a
+            ld [death], a
+            ld [g_fade], a
+            call bg_pals
+            call cells_init
+            call oam_init
+            call plr_init
+            call cam_follow
+            call draw_all
+            call flush_all                  ; (LCD off: everything at once)
+            call set_scroll
+            call spr_build
+            call hram_dma
+            call spr_upload
+            ld a, 72                        ; the line interrupt for the attributes copy
+            ldh [rLYC], a
+            ld a, $40
+            ldh [rSTAT], a
+            xor a
+            ldh [rIF], a
+            ld a, 3
+            ldh [rIE], a
+            ld a, %10000111                 ; LCD on, BG + 8x16 sprites, tiles $8800 mode, map $9800
+            ldh [rLCDC], a
+            ldh a, [vbl_cnt]
+            ldh [vbl_last], a
+
+; ---- the game step
+game_loop:  call wait_vbl
+            call hram_dma                   ; the step's VRAM work, in the V-Blank
+            call spr_upload
+            call flush
+            call map_copy                   ; (after every general DMA: one would stop it)
+            call set_scroll
+            call read_pad
+            call pad_ngp
+            call plr_frame
+            call death_chk
+            jr c, .next
+            call scroll_cells
+            call spr_build
+            jr game_loop
+.next:      ld a, [lives]                   ; a life lost: again, or from the start
+            dec a
+            ld [lives], a
+            bit 7, a
+            jp z, level_load
+            jp game_start
+
+; CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, carry when the
+; player has fallen off the screen (sub_39C218: screen Y >= $B8)
+death_chk:  ld a, [death]
+            and a
+            jr nz, .dead
+            ld a, [P_Y + 1]
+            bit 7, a
+            jr nz, .die
+            and a
+            ret nz
+            ld a, [P_Y]
+            cp 64
+            ret nc
+.die:       ld a, 1
+            ld [death], a
+            jp p_death
+.dead:      ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y
+            ld l, a
+            ld a, [lv_h + 1]
+            ld h, a
+            dec hl
+            ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld a, [cam_y]
+            ld e, a
+            ld a, [cam_y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            bit 7, h
+            ret nz                          ; (above the screen)
+            ld de, $B8 - 8                  ; (the NGPC screen is 8 lines taller)
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            ccf
+            ret
+
+game_end:
+
+section wram, $C0B0
+cur_level:  ds 1
+lvl_bank:   ds 1
+lives:      ds 1
+death:      ds 1
+g_fade:     ds 1

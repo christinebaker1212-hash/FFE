@@ -11,13 +11,15 @@ section bank 0, coll_end
 plr_init:   ld hl, PL
             ld bc, $50
             call memclr
-            ld a, low(PSTART_X)
+            ld a, [lvl_bank]                ; the start: header $400E (X), $4050 (Y)
+            ld [MBC5_BANKL], a
+            ld a, [$400E]
             ld [P_X], a
-            ld a, high(PSTART_X)
+            ld a, [$400F]
             ld [P_X + 1], a
-            ld a, low(PSTART_Y)
+            ld a, [$4050]
             ld [P_Y], a
-            ld a, high(PSTART_Y)
+            ld a, [$4051]
             ld [P_Y + 1], a
             ld a, 1
             ld [P_PLANE], a
@@ -2394,9 +2396,48 @@ land_speed: ld a, [P_XSP]
             ld [P_GSP + 1], a
             ret
 
+; ---- Death_Normal: up at 8, falling (gravity $80, at most $F00), in front of everything, no
+; collision; the camera stays (sub_39C9D9 returns while DeathMode is set)
+p_death:    call set_air
+            ld hl, ANI_DYING
+            call set_ani
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld [P_YSP], a
+            ld a, 8
+            ld [P_YSP + 1], a
+            xor a                           ; (sprite flags $18: no mirroring, in front)
+            ld [P_SF], a
+            ldh a, [rLCDC]                  ; (BG priority off: the player over the foreground)
+            res 0, a
+            ldh [rLCDC], a
+            ld hl, p_death_l
+            jp set_state
+p_death_l:  ld a, [P_YSP]
+            sub $80
+            ld [P_YSP], a
+            ld l, a
+            ld a, [P_YSP + 1]
+            sbc 0
+            ld [P_YSP + 1], a
+            ld h, a
+            ld de, -$F00
+            call scmp
+            jr nc, .g
+            xor a
+            ld [P_YSP], a
+            ld a, high(-$F00)
+            ld [P_YSP + 1], a
+.g:         call add_speed
+            jp setup_ani
+
 ; ---- the camera (sub_39C9D9): the players screen X moves to $30 (facing right) / $70 (left) by
 ; 2 a frame, his screen Y back to 76 by 4; the camera keeps him there, inside the level
-cam_follow: ld b, $30
+cam_follow: ld a, [death]
+            and a
+            ret nz
+            ld b, $30
             ld a, [P_SF]
             bit 7, a
             jr z, .t

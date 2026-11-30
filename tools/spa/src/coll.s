@@ -111,7 +111,7 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             ld a, b
             sbc d
             jr nc, .none
-            ld a, LVL_BANK                  ; the grid row (bank, address) at $4E00 + 3 row
+            ld a, [lvl_bank]                 ; the grid row (bank, address) at $4E00 + 3 row
             ld [MBC5_BANKL], a
             ld l, c
             ld h, 0

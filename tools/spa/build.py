@@ -16,7 +16,8 @@ Level data layout (per level, from LVL_BANK0 on):
   cells:             16 bytes each (GB planar tile), 1024 a bank
   collision:         32 bytes a merged block: the collision line of each cell on plane 1 (16), then
                      plane 2 (16); line = 2 x the tile's collision value (+1 mirrored), 512 a bank
-  ($400A: the first collision bank; $400C-$400D: the level's height in pixels)
+  ($400A: the first collision bank; $400C-$400D: the level's height in pixels; $400E-$400F the
+  player's start X, $4050-$4051 its Y)
 
 Fixed data: bank 0 $3000-$3FFF (sine, arc tangent, Sonic's angled animation tables, scripts, OBJ
 palettes; tools/spa/sonic.py), bank 3 the collision lines, banks 4-7 Sonic's sprite frames.
@@ -71,7 +72,36 @@ def gb_idx(ix):
 
 
 def level_banks(rom, index, bank0):
-    """{bank: 16 KB} for one level and the info line"""
+    """{bank: 16 KB} for one level and the info line (cached in build/spa_cache by the ROM and the
+    converter's sources; the bank numbers are relative inside the cache)"""
+    import hashlib
+    import pickle
+    h = hashlib.sha1()
+    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py'):
+        h.update(open(os.path.join(HERE, f), 'rb').read())
+    h.update(rom.b[:0x1000] + bytes([index]))
+    cdir = os.path.join(ROOT, 'build', 'spa_cache')
+    cf = os.path.join(cdir, '%02d_%s.pkl' % (index, h.hexdigest()[:16]))
+    if os.path.exists(cf):
+        rel, info, n, start = pickle.load(open(cf, 'rb'))
+    else:
+        rel, info, n, start = _level_banks(rom, index, 0)
+        os.makedirs(cdir, exist_ok=True)
+        pickle.dump((rel, info, n, start), open(cf, 'wb'))
+    banks = {}
+    for k, v in rel.items():
+        v = bytearray(v)
+        if k == 0:                                   # (the header's bank numbers)
+            for o in (8, 9, 10):
+                v[o] += bank0
+            for y in range(v[2]):
+                v[0xE00 + 3 * y] += bank0
+        banks[k + bank0] = v
+    info = info.replace('banks 0-', 'banks %d-' % bank0)
+    return banks, info, n + bank0, start
+
+
+def _level_banks(rom, index, bank0):
     L = Level(rom, index).merge().pack_palettes().priority()
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
@@ -150,16 +180,13 @@ def level_banks(rom, index, bank0):
     hdr[10] = coll_bank
     hgt = 32 * sy
     hdr[12:14] = bytes([hgt & 255, hgt >> 8])
-    # Sonic's start: the level table's X; Y just above the first solid tile below the top on
-    # plane 2 (the plane the player collides with at a level's start: sub_39C2A5 sets +29 to 1)
-    sxp = min(lv['start_x'], 32 * sx - 1)
-    start_y = hgt - 1 - 16
-    for ty in range(4 * sy):
-        e = L.block(L.b2[ty >> 2][sxp >> 5])[ty & 3][(sxp >> 3) & 3]
-        if cline(e) >= 2:
-            start_y = hgt - 1 - (8 * ty - 14)
-            break
+    # the player's start (spa.asm loc_39E221: lampPostPosX = $70, lampPostPosY = the level table's
+    # word at +8 (called "start X" in the notes) + 13; Y counts bottom-up)
+    sxp = 0x70
+    start_y = lv['start_y'] + 13
     L.start = (sxp, start_y)
+    hdr[14:16] = bytes([sxp & 255, sxp >> 8])
+    hdr[0x50:0x52] = bytes([start_y & 255, start_y >> 8])
     banks[bank0] = hdr
     last = max(banks)
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
@@ -171,20 +198,26 @@ def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
     out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'build', 'spa.gbc')
-    level = int(a[a.index('--level') + 1]) if '--level' in a else 0
+    first = int(a[a.index('--level') + 1]) if '--level' in a else 0
+    only = '--one' in a
     rom = Rom(romp)
-    lb, info, nxt, (sx0, sy0) = level_banks(rom, level, LVL_BANK0)
-    print('level ' + info)
+    lb, hdr_banks, nxt = {}, [], LVL_BANK0
+    for i in (range(first, first + 1) if only else range(13)):
+        b, info, nxt2, _ = level_banks(rom, i, nxt)
+        print('level ' + info)
+        lb.update(b)
+        hdr_banks.append(nxt)
+        nxt = nxt2
     src = ''.join(open(os.path.join(HERE, 'src', f)).read() + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'view.s', 'coll.s', 'plr.s', 'spr.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
         font += sonic.gb_rows(px)
     scripts, sstart = sonic.compile_scripts(rom)
     sbanks, most = sonic.sprite_banks(rom)
-    syms = {'LVL_BANK': LVL_BANK0, 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK,
-            'PSTART_X': sx0, 'PSTART_Y': sy0, 'TAB': TAB,
+    syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'START_LEVEL': 0 if only else first,
+            'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + 0xA00, 'T_OBJPAL': TAB + 0xC00}
     for n, o in sstart.items():
@@ -206,6 +239,7 @@ def main():
             pal += bytes([v & 255, v >> 8])
     b0[TAB + 0xC00:TAB + 0xC00 + len(pal)] = pal
     b0[TAB + 0xC40:TAB + 0xC52] = rom.b[sonic.SPDASH:sonic.SPDASH + 18]
+    b0[TAB + 0xD00:TAB + 0xD00 + len(hdr_banks)] = bytes(hdr_banks)
     banks[0] = b0
     banks.setdefault(1, bytearray())
     fb = bytearray(banks.get(2, bytearray()))

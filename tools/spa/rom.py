@@ -78,7 +78,7 @@ class Rom:
     def level(self, i):
         e = LEVEL_TABLE + 14 * i
         hdr = self.ptr(e)
-        lv = dict(index=i, header=hdr, post=self.u32(e + 4), start_x=self.u16(e + 8),
+        lv = dict(index=i, header=hdr, post=self.u32(e + 4), start_y=self.u16(e + 8),
                   bg_pal=self.u16(e + 10), water=self.u16(e + 12))
         h = hdr
         lv.update(size_x=self.u16(h), size_y=self.u16(h + 2), rings=self.u16(h + 4),

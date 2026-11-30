@@ -37,7 +37,8 @@ NFRAMES = 0x85
 SCRIPTS = {
     'waitstart': 0x198737, 'waiting': 0x1987F1, 'skid': 0x1988DD, 'bal2': 0x1989B3,
     'bal1': 0x1989EB, 'push': 0x198A1D, 'jump': 0x198B20, 'lookdn': 0x198B88,
-    'spindash': 0x198BAA, 'lookup': 0x198BC6,
+    'spindash': 0x198BAA, 'lookup': 0x198BC6, 'dying': 0x198950, 'drown': 0x198956,
+    'hurt': 0x19893D,
 }
 
 # composite colour codes: 1-3 part 1 (palette colours 1-3), 4-6 part 2

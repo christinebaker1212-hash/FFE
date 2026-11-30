@@ -30,89 +30,6 @@ IDBUF      = $C500          ; a line of cell ids (up to 32)
 RW         = 25             ; the drawn region: columns cx - 2 .. cx + 22, rows cy - 2 .. cy + 20
 RH         = 23
 
-view_main:  ld a, LVL_BANK
-            ld [MBC5_BANKL], a
-            ld a, [$4000]
-            ld [lv_sx], a
-            ld a, [$4001]
-            ld [lv_sx + 1], a
-            ld a, [$4002]
-            ld [lv_sy], a
-            ld a, [$4008]
-            ld [mb_bank], a
-            ld a, [$4009]
-            ld [cl_bank], a
-            ld a, [$400A]
-            ld [lv_coll], a
-            ld a, [$400C]
-            ld [lv_h], a
-            ld a, [$400D]
-            ld [lv_h + 1], a
-            ld a, [lv_sx]                   ; width in pixels
-            ld l, a
-            ld a, [lv_sx + 1]
-            ld h, a
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld a, l
-            ld [lv_w], a
-            ld a, h
-            ld [lv_w + 1], a
-            call bg_pals
-            call cells_init
-            call oam_init
-            call plr_init
-            call cam_follow
-            call draw_all
-            call flush_all                  ; (LCD off: everything at once)
-            call set_scroll
-            call spr_build
-            call hram_dma
-            call spr_upload
-            ld a, 72                        ; the line interrupt for the attributes copy
-            ldh [rLYC], a
-            ld a, $40
-            ldh [rSTAT], a
-            xor a
-            ldh [rIF], a
-            ld a, 3
-            ldh [rIE], a
-            ld a, %10000111                 ; LCD on, BG + 8x16 sprites, tiles $8800 mode, map $9800
-            ldh [rLCDC], a
-.loop:      call wait_vbl
-            call hram_dma                   ; the frame's VRAM work, in the V-Blank
-            call spr_upload
-            call flush
-            call map_copy                   ; (after every general DMA: one would stop it)
-            ld hl, $C0A0
-            call dbg_ly
-            call set_scroll
-            call read_pad
-            call pad_ngp
-            call plr_frame
-            ld hl, $C0A1
-            call dbg_ly
-            call scroll_cells
-            ld hl, $C0A2
-            call dbg_ly
-            call spr_build
-            ld hl, $C0A3
-            call dbg_ly
-            jr .loop
-; (test) the latest line reached since the V-Blank began, kept at [HL]
-dbg_ly:     ldh a, [rLY]
-            add a, 10
-            cp 154
-            jr c, .s
-            sub 154
-.s:         cp [hl]
-            ret c
-            ld [hl], a
-            ret
-
 ; the 8 BG palettes from the level header
 bg_pals:    ld a, $80
             ldh [rBCPS], a
@@ -234,7 +151,7 @@ cam_cells:  ld a, [cam_x]
             ret
 
 ; every cell without a slot; each cell's map attribute (palette) from the level header (LCD off)
-cells_init: ld a, LVL_BANK
+cells_init: ld a, [lvl_bank]
             ld [MBC5_BANKL], a
             ld hl, $4100
             ld de, CELL_SLOT
@@ -881,7 +798,7 @@ blk_ptr:    bit 7, d
             ld a, d
             sbc h
             jr nc, .out
-            ld a, LVL_BANK                  ; the grid row: (bank, address) at $4E00 + 3 row
+            ld a, [lvl_bank]                 ; the grid row: (bank, address) at $4E00 + 3 row
             ld [MBC5_BANKL], a
             ld l, c
             ld h, 0
