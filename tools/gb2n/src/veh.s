@@ -29,7 +29,14 @@ veh_gfx:    ld a, $4F                       ; (the airship flying)
 .s2:        ld de, $8000 + 16 * VG_SHIP
             call .cp
             ld hl, BV_VEH + 16 * ($28 - $10)
-            ld de, $8000 + 16 * VG_AIR
+            ld a, [save_page + 4]           ; (the Dreadnought shown, the airship gone: its tiles
+            and a                           ;   $88-$9F there instead)
+            jr nz, .ai
+            ld a, [save_page + $14]
+            and a
+            jr z, .ai
+            ld hl, BV_VEH + 16 * ($88 - $10)
+.ai:        ld de, $8000 + 16 * VG_AIR
             ld c, 24
             call .cp
             ld a, [save_page + $19]         ; canoe ($40) or snowcraft ($58)
@@ -247,11 +254,12 @@ veh_a:      ld a, [f_veh]
             ld a, 8
             ld [f_veh], a
             call veh_up
-            ld a, [save_page + 4]           ; (the ferry waiting for the party: event 4)
-            and 2
+            ld a, [save_page + 4]           ; (the taxi waiting for the party: event type 4, the
+            and 2                           ;   flight to its destination: evx.s)
             ret z
             ld a, 4
-            jp ev_init
+            ld [f_ev], a
+            ret
 .ch:        ld a, [save_page + 8]           ; at the chocobo: riding (song 3)
             cp 1
             ret nz
@@ -277,9 +285,19 @@ veh_here:   ld a, [f_x]
             ret
 ; 0F/C785: landing: not on tiles with bit 3; FF2's special landing place ($40, type 2, $601B bit
 ; 6: the airship back at $6236 and an entrance); else parked here, on foot
-veh_land:   ld a, [save_page + 4]           ; (the ferry: no landing)
-            and 2
-            jr z, .l
+veh_land:   ld a, [save_page + 4]           ; the taxi at its destination (0F/C793): the party on
+            and 2                           ;   foot, the airship flies back to Poft (03/A6D8,
+            jr z, .l                        ;   A6F3: there, parked)
+            xor a
+            ld [f_ev], a
+            call veh_down
+            ld a, 1
+            ld [f_veh], a
+            ld [save_page + 4], a
+            ld a, [save_page + $23C]
+            ld [save_page + 5], a
+            ld a, [save_page + $23D]
+            ld [save_page + 6], a
             ret
 .l:         call veh_here               ; the props of the party's cell
             ld a, [f_tx]
@@ -465,7 +483,19 @@ veh_draw:   xor a                           ; (vehicles: never behind the map, 0
             pop hl
             ret
 ; the ship, the airship and the chocobo where they are parked
-veh_parked: ld a, [f_veh]                   ; the ship (not when aboard)
+veh_parked: xor a                           ; (never behind the map)
+            ld [f_pri], a
+            call veh_dread
+            ld a, [save_page + 4]           ; (flying off to Poft, 03/A6D8: parked there)
+            bit 7, a
+            jr z, .nf
+            ld a, 1
+            ld [save_page + 4], a
+            ld a, [save_page + $23C]
+            ld [save_page + 5], a
+            ld a, [save_page + $23D]
+            ld [save_page + 6], a
+.nf:        ld a, [f_veh]                   ; the ship (not when aboard)
             cp 4
             jr z, .air
             ld a, [save_page + 0]
@@ -505,6 +535,74 @@ veh_parked: ld a, [f_veh]                   ; the ship (not when aboard)
             ld e, a
             ld a, VG_CHOCO
             ld c, $6C
+; the Dreadnought (0F/DEB0, E238: while $6014; 4 x 4 tiles, its cell a cell in from the top left;
+; its tiles where the airship's go, the airship being gone then)
+veh_dread:  ld a, [save_page + $14]
+            and a
+            ret z
+            ld a, [f_x]
+            add a, 7
+            ld b, a
+            ld a, [save_page + $15]
+            sub b
+            add a, 8
+            cp 17
+            ret nc
+            sub 8
+            swap a
+            and $F0
+            add a, $60
+            ld b, a
+            ld a, [f_sx]
+            ld c, a
+            ld a, b
+            sub c
+            ld [f_nx], a
+            ld a, [f_y]
+            add a, 7
+            ld b, a
+            ld a, [save_page + $16]
+            sub b
+            add a, 8
+            cp 17
+            ret nc
+            sub 8
+            swap a
+            and $F0
+            add a, $60
+            ld b, a
+            ld a, [f_sy]
+            ld c, a
+            ld a, b
+            sub c
+            ld [f_ny], a
+            ld de, veh_dread_f
+            ld c, 0
+.q:         push bc
+            ld a, c                         ; quadrants TL, TR, BL, BR
+            and 1
+            swap a
+            ld b, a
+            ld a, [f_nx]
+            add a, b
+            ld b, a
+            ld a, c
+            and 2
+            add a, a
+            add a, a
+            add a, a
+            ld c, a
+            ld a, [f_ny]
+            add a, c
+            ld c, a
+            ld a, VG_AIR
+            call spr4
+            pop bc
+            inc c
+            ld a, c
+            cp 4
+            jr nz, .q
+            ret
 ; the vehicle A (tile base) at world cell D, E, C = its y at the party's place: on screen if near
 veh_at:     ld [f_tb], a
             ld a, [f_x]                     ; dx = cell - party (signed), within 6

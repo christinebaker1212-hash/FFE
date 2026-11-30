@@ -287,12 +287,13 @@ def main():
     wbank = wrow + 4
     wc, wd, wprops = fdata.world_blob(rom)
     wimg = bytearray(b'\xff' * 0x4000)
+    assert len(wc) <= 0x1600 and len(wd) <= 0x1600, (len(wc), len(wd))
     wimg[0x0000:len(wc)] = wc
-    wimg[0x1400:0x1400 + len(wd)] = wd
-    wimg[0x2800:0x2900] = wprops
+    wimg[0x1600:0x1600 + len(wd)] = wd
+    wimg[0x2C00:0x2D00] = wprops
     fbanks[wbank] = wimg
     fnext = wbank + 1
-    consts.update(WROW_BANK=wrow, W_BANK=wbank, W_CGB=0x40, W_DMG=0x54, W_PROPS=0x6800)
+    consts.update(WROW_BANK=wrow, W_BANK=wbank, W_CGB=0x40, W_DMG=0x56, W_PROPS=0x6C00)
     evbank = fnext                                             # FF2's event scripts (bank 13 as it is)
     fbanks[evbank] = bytearray(rom.bank(13))
     fnext = evbank + 1
@@ -311,8 +312,9 @@ def main():
     fbanks[sgbb] = bytearray(sgb2.bank(rom))
     bestb = fnext + 8                                          # the Bestiary / Arena (best.py, src/best.s)
     fbanks[bestb] = bytearray(best.bank(rom, encoder()))
-    fnext += 9
-    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb)
+    evxb = fnext + 9                                           # events beyond scripts (src/evx.s)
+    fnext += 10
+    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
@@ -337,7 +339,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
-    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s'):
+    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
@@ -345,6 +347,19 @@ def main():
     src += 'veh_face: db %s\n' % ', '.join('$%02X' % b for b in fx[0x231F:0x232F])
     src += 'veh_frm: db %s\n' % ', '.join('$%02X' % b for b in fx[0x236F:0x23AF])
     src += 'veh_shf: db %s\n' % ', '.join('$%02X' % b for b in fx[0x23AF:0x23B7])
+    dl, rows, row = fx[0x2279:0x22BA], [], []                     # the Dreadnought (0F/E279: 4 rows of 4)
+    for k in range(0, 64, 4):
+        if dl[k] and row: rows.append(row); row = []
+        row.append(dl[k + 1])
+    rows.append(row)
+    assert len(rows) == 4 and all(len(r) == 4 for r in rows), rows
+    q = []
+    for qy, qx in ((0, 0), (0, 1), (1, 0), (1, 1)):              # quadrants; spr4's order TL BL TR BR
+        for r, c in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            t = rows[2 * qy + r][2 * qx + c]
+            assert 0x88 <= t <= 0x9F, hex(t)
+            q += [t - 0x88, fx[0x2279 + 2]]
+    src += 'veh_dread_f: db %s\n' % ', '.join('$%02X' % b for b in q)
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')

@@ -282,11 +282,12 @@ def place_all(rom, place, first_bank):
 
 def world_blob(rom):
     """the world map's tile sets, laid out as a combo (corners 520, 4, 32, count, pairs) with the GB
-    tiles at + $400: (Color blob, plain Game Boy blob). The Color: a tile per (NES tile, palette); the
+    tiles at + $500: (Color blob, plain Game Boy blob). The Color: a tile per (NES tile, palette); the
     plain Game Boy: a tile per pixel picture after shading (fewer)"""
     mt, at, tp = M.world_tables(rom)
     rows = M.world_rows(rom)
-    used = sorted(set(c & 0x7F for r in rows for c in r))
+    used = sorted(set(c & 0x7F for r in rows for c in r) |       # (and the metatiles FF2 swaps in
+                  {0x34, 0x69, 0x51, 0x52, 0x53, 0x54, 0x65, 0x66})  #   by the story: 0F/D9A3, evx.s)
     chr_ = rom.bank(2)[0:0x1000]
     pal = list(rom.bank(0)[0x0380:0x03A0])
     sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
@@ -306,10 +307,10 @@ def world_blob(rom):
                 if key not in ids:
                     ids[key] = len(tiles); tiles.append(g); pairs.append((t, p))
                 corners[4 * m + q] = ids[key]
-        assert len(tiles) <= 0xE2, 'world tiles: %d' % len(tiles)
+        assert len(tiles) <= 0xFF, 'world tiles: %d' % len(tiles)     # (ids $00-$FE: sprites use $00-$7F of $8000)
         blob = bytearray(corners) + bytes(36) + bytes([len(tiles) & 0xFF])
         for t, p in pairs: blob += bytes([t, p])
-        blob += bytes(0x400 - len(blob))
+        blob += bytes(0x500 - len(blob))                  # (the GB tiles at + $500: wld_load)
         blob += b''.join(tiles)
         out.append(bytes(blob))
     return out[0], out[1], bytes(tp)

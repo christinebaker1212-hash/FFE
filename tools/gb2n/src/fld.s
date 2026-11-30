@@ -18,6 +18,7 @@ section wram, $D800           ; (shared) with the menus' RAM: loaded again after
 tprop:      ds 256          ; tile properties of the 128 metatiles (FF2's $0400: $44, $45 pairs)
 section wram, $D900           ; (shared)
 fmap:       ds 1024         ; the map's 32 x 32 metatiles (FF2's $7000)
+w_remap    = fmap           ; (the world map: each metatile's drawn metatile, evx.s; fmap is free there)
 section wram, $DE00
 npc:        ds 16 * NPC_N   ; people (FF2's $7500 records: id, flags, dest x, y, x, y, sub x, y,
                             ;   speed x, y, npc id, wait, direction, talk flags, frame data)
@@ -302,11 +303,15 @@ map_main:   call map_load
 
 ; ---- one frame: wait, then the step under way (0F/CDD0, 0F/CE6F)
 fld_frame:  call wait_frame
-            ld a, [pad_new]                 ; (presses kept until the party is still)
+            ld a, [f_ev]                    ; (presses kept until the party is still; none
+            and a                           ;   during an event: 0F/DB5C reads no joypad then)
+            jr nz, .np
+            ld a, [pad_new]
             and $0F
             ld hl, f_btn
             or [hl]
             ld [hl], a
+.np:
             ld a, [f_spd]
             and a
             ret z
@@ -603,6 +608,14 @@ fld_pass:   call fld_ahead
             ld [f_p45], a
             ret
 .wnf:       call fld_props                  ; the world map (0F/C4B4): impassable for the vehicle
+            ld a, [f_p44]                   ; (a special place: 0F/C995, evx.s)
+            and $40
+            jr z, .wsp
+            ld a, [f_p45]
+            call fcall
+            db EVX_BANK
+            dw w_special
+.wsp:
             ld a, [f_veh]                   ;   when its bit is set (another vehicle may go on:
             ld b, a                         ;   veh.s); $80 an entrance (after the step), $40 a
             ld a, [f_p44]                   ;   special place (with events)
@@ -1009,6 +1022,13 @@ strip_cell: push hl
             and a
             jr nz, .v
             call map_mt
+            ld e, a                         ; (the world map: FF2's swapped metatiles, evx.s)
+            ld a, [f_wld]
+            and a
+            ld a, e
+            jr z, .v
+            ld d, high(w_remap)
+            ld a, [de]
 .v:         ld l, a                         ; corners: the tile set + 4 metatile
             ld h, 0
             add hl, hl
@@ -1057,6 +1077,20 @@ strip_cell: push hl
             ld l, a
             ret nc
             inc h
+            ret
+
+; ---- the view drawn again from another bank (its bank mapped again after)
+fld_redrawall: ld a, [rombank]
+            push af
+            call fld_drawall
+            pop af
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ret
+; the vehicles' sprite tiles again (the Dreadnought shown or gone)
+fld_vehgfx: call fcall
+            db VEH_BANK
+            dw veh_gfx
             ret
 
 ; ---- the whole view drawn: rows y+2..y+12, columns x+2..x+13
@@ -1974,8 +2008,12 @@ fld_sprites: ld hl, oam_buf
             ld d, h
             ld e, l                         ; DE = the frame's 4 (tile, flags)
             pop hl
+            ld a, [f_wld]                   ; (the world map: never behind it, FF2's $43 stays 0
+            and a                           ;   there)
+            ld a, 0
+            jr nz, .pr
             ld a, [f_p43]
-            ld [f_pri], a
+.pr:        ld [f_pri], a
             ld bc, $706C
             xor a
             call spr4
@@ -2984,6 +3022,9 @@ wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's col
             ld de, tprop
             ld bc, 256
             call far_copy
+            call fcall                      ; (FF2's swaps by the story's switches: evx.s)
+            db EVX_BANK
+            dw w_swaps
             ld a, W_BANK                    ; the tile set: the Color's or the plain Game Boy's
             ld [f_cbank], a
             ldh a, [is_cgb]
@@ -3005,6 +3046,7 @@ wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's col
             ld [f_ntile], a
             ld b, a
             pop hl
+            inc h                           ; (the GB tiles at + $500)
             inc h
             inc h
             inc h
@@ -3139,7 +3181,13 @@ ev_step:    xor a
             ld [ev_dir], a
             ld a, [f_ev]
             cp 1
-            ret nz                          ; (the other event types: with their animations)
+            jr z, .s
+            ret c
+            call fcall                      ; (event types 2-6: evx.s)
+            db EVX_BANK
+            dw ev_type
+            ret
+.s:
             ld a, [ev_rep]
             and a
             jr nz, .run
@@ -3174,9 +3222,14 @@ ev_player:  call ev_next1
             and $0F
             cp 4
             jr nc, .f
-            call ev_dirs
+            ld e, a                         ; (pressed as the joypad's bits: right, left, down,
+            ld d, 0                         ;   up = FF2's $C0-$C3; fld_input reads pad bits)
+            ld hl, .pad
+            add hl, de
+            ld a, [hl]
             ld [ev_dir], a
             ret
+.pad:       db $10, $20, $80, $40
 .f:         cp 8
             jr nc, .b
             and 3
@@ -3343,7 +3396,12 @@ ev_eX:      ld a, 1
             ld [save_page + $2F5], a
             jp rows_fix
 .n:         cp 7                            ; $E7: the ending (0F/F34D)
-            ret nz
+            jr z, .end
+            call fcall                      ; ($E1-$E5, $E8, $E9: evx.s)
+            db EVX_BANK
+            dw ev_cmdx
+            ret
+.end:
             call fld_fadeout
             call fld_hide
             xor a
