@@ -39,11 +39,7 @@ nb:         ds 12           ; a number being written
 
 section bank 1, $4000
 ; ---- boot (LCD off): shared tiles, the hand, palettes, then the first screen
-ui_boot:    ld a, UIGFX_BANK                ; shared tiles -> ids $E0-$FF ($8E00)
-            ld hl, UG_SHARED
-            ld de, $8E00
-            ld bc, 32 * 16
-            call far_copy
+ui_boot:    call shared_load                ; shared tiles -> ids $E0-$FF ($8E00)
             ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3
             ld hl, UG_HAND
             ld de, $8000

@@ -145,9 +145,9 @@ start:      di
             ld de, hram_dma
             ld bc, dma_end - dma_code
             call memcpy
-            ld a, %00111011                 ; DMG (FF2's indices): 0 outside black, 1 grey dark grey,
-            ldh [rBGP], a                   ;   2 window inside black, 3 white
-            ld a, %00111011
+            ld a, %00110110                 ; DMG (FF2's indices): 0 dark grey (portraits' darkest,
+            ldh [rBGP], a                   ;   bar tracks; the outside tile is index 2 there), 1
+            ld a, %00110110                 ;   grey light grey, 2 window inside black, 3 white
             ld [dmg_b0], a
             ld a, %00011000                 ; the hand (FF2's menu sprite palette 3: $00, $10, $30):
                                             ;   1 dark grey, 2 light grey, 3 white

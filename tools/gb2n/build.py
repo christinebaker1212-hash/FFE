@@ -480,7 +480,8 @@ def title_source(widths, rom):
                 else ')' if c == 0x1F else chr(64 + c) if 1 <= c <= 26 else '?'
         assert '?' not in s, s
         return s
-    def title(w): return w if w.startswith('(') else w[:1] + w[1:].lower()
+    def title(w):                                           # (each part after a full stop too)
+        return w if w.startswith('(') else '.'.join(p[:1] + p[1:].lower() for p in w.split('.'))
     out += 't_cred:\n'
     for k in range(18):
         p = b14[0x3E00 + 2 * k] | b14[0x3E01 + 2 * k] << 8

@@ -108,7 +108,8 @@ menu_field: call ui_restore
 order_field: call ui_restore
             call order_run
             jp fade_out
-ui_restore: ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (the field's party
+ui_restore: call shared_load                 ; (the world map's tiles reach ids $E0-$FE)
+            ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (the field's party
             ld hl, UG_HAND                  ;   graphics were there; LCD on: through WRAM)
             ld de, f_strip
             ld bc, 64
@@ -123,7 +124,7 @@ ui_restore: ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (th
             ld bc, 128
             call far_copy
             call cf_apply
-            ld a, %00111011
+            ld a, %00110110
             ld [dmg_b0], a
             ld a, %00011000
             ld [dmg_o0], a
@@ -139,6 +140,46 @@ ui_restore: ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (th
             ld a, 1
             ld [menu_snd], a
             ret
+
+; ---- the shared tiles (ids $E0-$FF, $8E00) from UIGFX, LCD on or off; the plain Game Boy: the
+; outside tile in index 2 (black), index 0 being dark grey there (portraits' darkest, bar tracks)
+shared_load: ld hl, UG_SHARED
+            ld de, $8E00
+            ld b, 8
+.c:         push bc
+            push de
+            push hl
+            ld de, f_strip
+            ld bc, 64
+            ld a, UIGFX_BANK
+            call far_copy
+            pop hl
+            pop de
+            push hl
+            ld hl, f_strip
+            ld bc, 64
+            call vram_copy
+            pop hl
+            ld bc, 64
+            add hl, bc
+            pop bc
+            dec b
+            jr nz, .c
+            ldh a, [is_cgb]
+            and a
+            ret nz
+            ld hl, f_strip
+            ld b, 8
+.o:         xor a
+            ld [hl+], a
+            dec a
+            ld [hl+], a
+            dec b
+            jr nz, .o
+            ld hl, f_strip
+            ld de, $8000 + 16 * T_OUTS
+            ld bc, 16
+            jp vram_copy
 
 ; the hand on the party (main menu shown): up / down, A -> A = member, B -> $FF (cursor memory)
 pick_member: ld a, [mm_mem]
