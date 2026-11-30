@@ -255,8 +255,11 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     FF2 would); the finale (script 15) runs from the Emperor battle through its cutscene into the
     credits.
   - Every battle id (254) fought to the end on Color and plain Game Boy, every castable spell (32)
-    cast; strict checker 0. Battle polish found on the way: no blank windows between actions, names
-    too wide for the names window on two lines, the gradient's H-Blank writes never in drawing time.
+    cast; strict checker 0 (each battle in a fresh SameBoy, the party kept alive by the test, long
+    battles given up to 24000 frames). Battle polish found on the way: no blank windows between actions,
+    names too wide for the names window on two lines, the gradient's H-Blank writes never in drawing
+    time, the plain Game Boy's member sprites shaded by brightness rank inside each palette
+    (`btldata.party_obj`: Guy had been one dark grey).
   - Name entry: two pages of 40 letters, a row between, SELECT the other page, the name in fixed
     places with a gold dash under the one being written. Plain Game Boy menus in four shades (darker
     portraits readable).
