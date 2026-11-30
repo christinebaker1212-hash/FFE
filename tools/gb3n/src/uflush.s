@@ -104,8 +104,9 @@ uf_prep:    xor a
             jr nz, .p0
             ld hl, hufl                     ; (bank 0 filled by the V-Blanks from now on, while the
             set 0, [hl]                     ;   menu shows: the next change's flip finds it ready)
-            ld a, 1
-            call uf_scan
+            ld a, 1                         ; (bank 1's tiles by the V-Blank meanwhile, from its start:
+            ld [uf_pl], a                   ;   uf_vup - the copies here wait for what it leaves, past
+            call uf_scan                    ;   line 147; the rows scanned while it copies)
             ld a, $FF                       ; (all rows)
             ld [uf_rm], a
             ld [uf_rm + 1], a
@@ -113,6 +114,10 @@ uf_prep:    xor a
             ld [uf_rm + 2], a
             ld a, 1
             call uf_up
+            xor a
+            ld [uf_pl], a
+            ld hl, hufl                     ; (uf_vup ends its bitmap with bit 0 cleared: bank 0's fill
+            set 0, [hl]                     ;   after this send needs it)
             ld a, 2
             ldh [rSVBK], a
             ret
@@ -1816,15 +1821,9 @@ uf_bytes:   ld a, [uf_ub]
 .re:        ld a, e
             and a
             jr nz, .dma
-            ei                              ; (less than 8 blocks of room: the next V-Blank)
-            push hl
-            push bc
-            ld a, 2
-            ldh [rSVBK], a
-            call wait_vbl
-            pop bc
-            pop hl
-            jr .t
+            ei                              ; (none: uf_vroom leaves room for a byte, so the V-Blank's
+            jr .t                           ;   uf_vup sent this one meanwhile - on with the next; a
+                                            ;   wait here lost a V-Blank at each such byte)
 .dma:       ld a, c                         ; U_BUF + 128 c (WRAM 7) -> VRAM bank uf_ub, tile U_T0 + 8 c
             rrca
             and $80
@@ -2394,13 +2393,25 @@ uf_vblb:    ld a, 151                       ; (to line 151)
             jp fd_tick
 uf_vble:    ldh a, [pal_dirty]              ; (early, a background fade running: to line 150, or 147
             and a                           ;   with the palettes due - their 2.4 lines after must
-            ld a, 150                       ;   end inside the V-Blank: started at 151 the sprite
-            jr z, .e                        ;   colours went in after it and were lost, the hand
-            ld a, 147                       ;   stayed lit on the black screen)
+            ld a, 147                       ;   end inside the V-Blank: started at 151 the sprite
+            jr nz, .e                       ;   colours went in after it and were lost, the hand
+            ld a, [q_n]                     ;   stayed lit on the black screen); a plain send with
+            and a                           ;   nothing else due in the V-Blank: to line 152
+            ld a, 150
+            jr nz, .e
+            ld a, [uf_pl]
+            and a
+            ld a, 150
+            jr z, .e
+            ld a, 152
 .e:         ld [uf_vend], a
 uf_vup:     ldh a, [hufl]
             bit 0, a                        ; (tiles marked)
             ret z
+            ld a, [uf_pl]                   ; (uf_prep's plain send: bank 1's tiles)
+            and a
+            jr nz, .pl
+            ldh a, [hufl]
             bit 1, a                        ; (a send being made: only while a background fade
             jr z, .sn                       ;   runs - its tiles into the hidden bank meanwhile)
             ld a, [fd_n]
@@ -2439,7 +2450,7 @@ uf_vup:     ldh a, [hufl]
             xor a
 .fr:        and a
             jr nz, .h0
-            ld hl, UF_DBM
+.b1:        ld hl, UF_DBM
 .h0:        xor 1
             ld [uf_ub], a
             jr nz, .h1
@@ -2533,6 +2544,12 @@ uf_vup:     ldh a, [hufl]
 .x:         pop af
             ldh [rSVBK], a
             ret
+.pl:        ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            xor a
+            jr .b1
 
 ; (V-Blank, main.s via cx10) the UI's 48 tiles (ui.s u_tiles: MENU_BANK $7000 -> VRAM bank 1 U_ICON)
 ; once the field's fade is black (its sprites gone), ahead of the hidden bank's tiles: u_opdo found them
@@ -2649,6 +2666,41 @@ fld_spr:    call oam_hide
 .x:         pop af
             ldh [rSVBK], a
             ret
+; (ui.s u_grsw0) the new records into GR_REC: inside the V-Blank, the first line's interrupt aimed again,
+; while the gradient runs; at once while it is paused (black: wp_on not 2 - ui.s u_fadein0 starts it again
+; and gr_vbl aims its line; the wait held every send from black a V-Blank)
+gr_swap9:   ld a, [wp_on]
+            cp 2
+            jr nz, .go
+.w:         call wait_vbl
+            ldh a, [rLY]
+            cp 144
+            jr c, .w
+            cp 150
+            jr nc, .w
+.go:        ld a, 2
+            ldh [rSVBK], a
+            di
+            ld hl, $DC00                    ; (ui.s GR_TMP, up to the end mark: a few lines)
+            ld de, GR_REC
+.cp:        ld a, [hl+]
+            ld [de], a
+            inc de
+            ld b, a
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            and b
+            inc a
+            jr nz, .cp
+            ld a, [wp_on]
+            cp 2
+            jr nz, .x
+            ld a, [GR_REC]
+            dec a
+            ldh [rLYC], a
+.x:         ei
+            ret
 ; (ui.s u_closeb, black) the field's sprite tiles (its people, the party's leader, the vehicles) into VRAM
 ; bank 1: every copy first, chained in the V-Blanks (vc_win), then vcopy's mirror of them all (made after
 ; each copy, it ran past the V-Blank: a V-Blank for each of the field's people at every close)
@@ -2729,10 +2781,13 @@ fp_vbl:     ld a, [fp_n]
 uf_vbe:     ld a, [ut_due]
             and a
             call nz, ut_vbl9
+            ld a, [uf_pl]
+            and a
+            jr nz, .go
             ld a, [fd_n]
             and a
             ret z
-            ldh a, [hufl]
+.go:        ldh a, [hufl]
             bit 0, a
             ret z
             jp uf_vble
@@ -3052,6 +3107,138 @@ fd_wait:    ld a, [fd_n]
             ret z
             call wait_vbl
             jr fd_wait
+; (ui.s u_fadein0) the fade-in from black: pal_sh = u_palt x k / 4 and the ramps (GR_BASE) at the step,
+; k = 1-4, two frames each, as ui.s u_pstep made them - but each step worked out (fd_step, FD_TAB) while
+; the one before shows, and shown by a copy just after the V-Blank: worked out at the step, with a menu's
+; gradient interrupts it ran past a frame (Config faded in three frames a step)
+fi_run:     ldh a, [rSVBK]
+            push af
+            ld hl, u_palt                   ; the source: the target palettes (WRAM 2 -> 6)
+            ld de, FD_PB
+            ld b, 128
+            call .x26
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [u_gnr]                   ; the ramps in use (as u_grramp: 16 if none, 64 at most)
+            and a
+            jr nz, .g1
+            ld a, 16
+.g1:        cp 65
+            jr c, .g0
+            ld a, 64
+.g0:        push af
+            add a, a
+            ld b, a
+            ld hl, GR_BASE
+            ld de, FD_RB
+            call .x26
+            pop af
+            ld [FD_RN], a                   ; (WRAM 6 selected by .x26)
+            ld a, 2                         ; k = 1 (fd_step's A = 3 - k)
+            call fd_step
+            ld c, 2                         ; C = fd_step's A of the step shown
+.s:         push bc
+            ld a, c
+            call .show
+            call wait_vbl                   ; (its colours in at this V-Blank)
+            pop bc
+            ld a, c                         ; the next step meanwhile, in the step's second frame (k + 1
+            and a                           ;   while k shows; k = 4 is the target itself)
+            jr z, .w
+            ld a, 6
+            ldh [rSVBK], a
+            push bc
+            ld a, c
+            dec a
+            call fd_step
+            pop bc
+.w:         push bc
+            call wait_vbl
+            pop bc
+            dec c
+            bit 7, c
+            jr z, .s
+            ld a, 2                         ; k = 4: the target itself (as u_pstep's)
+            ldh [rSVBK], a
+            ld hl, u_palt
+            ld de, pal_sh
+            ld bc, 128
+            call memcpy
+            ld a, 6                         ; (the ramps' count: WRAM 6)
+            ldh [rSVBK], a
+            ld a, [FD_RN]
+            ld c, a
+            ld a, 2
+            ldh [rSVBK], a
+            xor a
+            ld [GR_RNEW], a
+            ld a, c
+            add a, a
+            ld b, 0
+            push bc
+            ld c, a
+            ld hl, GR_BASE
+            ld de, GR_RMPN
+            call memcpy
+            pop bc
+            ld a, c
+            ld [GR_RNEW], a
+            ld a, 1
+            ldh [pal_dirty], a
+            ld a, 4                         ; (as u_pstep leaves it)
+            ld [u_k], a
+            call wait_vbl
+            call wait_vbl
+            pop af
+            ldh [rSVBK], a
+            ret
+; B bytes HL (WRAM 2) -> DE (WRAM 6); WRAM 6 selected after
+.x26:       ld a, 2
+            ldh [rSVBK], a
+            ld a, [hl+]
+            ld c, a
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, c
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .x26
+            ret
+; step A (fd_step's: k = 3 - A) shown: FD_BUF + 256 A -> pal_sh, its ramps -> GR_RMPN (gr_vbl takes them in)
+.show:      add a, high(FD_BUF)
+            ld h, a
+            ld l, 0
+            ld a, 6
+            ldh [rSVBK], a
+            ld de, pal_sh
+            ld bc, 128
+            call memcpy                     ; (HL = FD_BUF + 256 A + 128: the ramps)
+            ld a, [FD_RN]
+            ld c, a
+            add a, a
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            xor a
+            ld [GR_RNEW], a
+            ld de, GR_RMPN
+.r:         ld a, 6
+            ldh [rSVBK], a
+            ld a, [hl+]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            pop af
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .r
+            ld a, c
+            ld [GR_RNEW], a
+            ld a, 1
+            ldh [pal_dirty], a
+            ret
 
 ; ---- the main menu kept (owner: no loads in any menu): coming back to it from Item, Magic, ... with
 ; nothing it shows changed (mc_sig: the save block's first 512 bytes - Gil, Capacity, the members -
@@ -3526,3 +3713,4 @@ fp_bank:    ds 1                            ;   from ROM bank fp_bank fp_src to 
 fp_src:     ds 2
 fp_dst:     ds 2
 vc_mode:    ds 1                            ; (main.s vcopy: 1 the copies only, 2 the mirror only)
+uf_pl:      ds 1                            ; (uf_prep's plain send: bank 1's tiles by uf_vup too)

@@ -123,7 +123,9 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             and a
             call z, u_fadeout
             call u_groff
-            call fld_spr0                   ; (the menu's sprites out, the field's in: uflush.s fld_spr)
+            ld a, CODE10                    ; (the menu's sprites out, the field's in: uflush.s fld_spr)
+            ld hl, fld_spr
+            call far_call
             xor a
             ld [menu_on], a
             call wait_vbl
@@ -484,13 +486,9 @@ u_fadein0:  call u_fdw
             jr nz, .h
             ld a, 2
             ld [wp_on], a
-.h:         ld a, 1
-.i:         push af
-            call u_pstep
-            pop af
-            inc a
-            cp 5
-            jr nz, .i
+.h:         ld a, CODE10                    ; (k = 1-4, two frames each: uflush.s fi_run)
+            ld hl, fi_run
+            call far_call
             xor a                           ; (shown again)
             ld [uf_dark], a
             ret
@@ -1759,31 +1757,9 @@ u_grswap:   ld a, [u_grpend]
             ld [u_grpend], a
             call u_sv2
 u_grsw0:    call u_fdw                      ; (a background fade: the old view's records till black)
-.w:         call wait_vbl                   ; (new records: swapped inside the V-Blank, the
-            ldh a, [rLY]                    ;   first line's interrupt aimed again)
-            cp 144
-            jr c, .w
-            cp 150
-            jr nc, .w
-            ld a, 2
-            ldh [rSVBK], a
-            di
-            ld hl, GR_TMP                   ; (up to the end mark: a few lines of the V-Blank)
-            ld de, GR_REC
-.cp:        ld a, [hl+]
-            ld [de], a
-            inc de
-            ld b, a
-            ld a, [hl+]
-            ld [de], a
-            inc de
-            and b
-            inc a
-            jr nz, .cp
-            ld a, [GR_REC]
-            dec a
-            ldh [rLYC], a
-            ei
+            ld a, CODE10                    ; (uflush.s gr_swap9)
+            ld hl, gr_swap9
+            call far_call
             jp u_svr
 ; (u_grbuild) row C / 8's window (the outermost: smallest top) -> U_GLB = its first line with a level (8 top +
 ; 3; none: $FF), U_GLV = 8 h - 6, U_GLK = its ramp (none: 0); U_GLT = $FE: the level made afresh

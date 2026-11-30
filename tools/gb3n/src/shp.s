@@ -10,7 +10,7 @@ SP_ROW     = 9                  ; the list's first row
 SP_LP      = 70                 ; pool: 0-39 the message, 40-59 the choices and Gil, 60-69 the name,
 SP_LR      = 14                 ;   70 + 14 k the list's row k
 
-shp_open:   call u_open
+shp_open:   call u_openb                    ; (the field fades while the shop is drawn: ui.s)
             xor a
             ld [sp_kind], a
             ld a, 5
@@ -30,14 +30,19 @@ shp_open:   call u_open
             ld [sh_mode], a
             ld [sp_ch], a
             call sp_scr
+            xor a
+            ld [sp_set], a                  ; (Buy / Sell / Exit and the goods drawn before the fade-in:
+            call sp_cdraw                   ;   drawn after it, they appeared once it was done)
+            call sp_list
             call u_flush
             call u_fadein
+            jr .hd                          ; (the view as drawn above: the hand at once)
 .main:      xor a                           ; Buy / Sell / Exit
             ld [sp_set], a
             ld [sh_mode], a
             call sp_cdraw
             call sp_list
-            call sp_chand                   ; (the hand with the words: one V-Blank)
+.hd:        call sp_chand                   ; (the hand with the words: one V-Blank)
             call u_flush
             call sp_choose
             jr c, .close
@@ -190,7 +195,7 @@ shp_open:   call u_open
 ; ---- the fat chocobo (3D/B383, rebuilt): Deposit / Withdraw / Exit; Deposit: the bag, A puts a
 ; slot in his storage; Withdraw: the stored items, A takes one back (FF3's rules: shop.s ch_give /
 ; ch_take; his messages $51-$58)
-choc13:     call u_open
+choc13:     call u_openb
             ld a, 1
             ld [sp_kind], a
             xor a
@@ -348,7 +353,7 @@ choc13:     call u_open
 inn13:      ld a, CODE1
             ld hl, shx_icost
             call far_call
-            call u_open
+            call u_openb
             ld a, 15
             ld [sp_crow], a
             ld a, 70

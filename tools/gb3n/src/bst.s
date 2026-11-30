@@ -135,7 +135,7 @@ bs_seen:    push bc
             ret
 
 ; ---- Extras: Sound Test, Bestiary
-xm_open:    call u_open                     ; (from the field: opened and closed here)
+xm_open:    call u_openb                    ; (from the field: opened and closed here)
             call xm_run
             jp u_close
 xm_run:     xor a

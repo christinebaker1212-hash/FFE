@@ -1873,14 +1873,13 @@ uf_vbl:     ld hl, uf_vblb
             ldh a, [hufl]
             cp 1
             jr z, cx10
+            ld a, [uf_pl]                   ; (uflush.s's plain send: its tiles here too, after the
+            and a                           ;   palettes)
+            jr nz, cx10
             ld a, [fd_n]
             and a
             ret z
             jr cx10
-; (the field's sprites before a menu's fade back to it: uflush.s fld_spr)
-fld_spr0:   ld a, CODE10
-            ld hl, fld_spr
-            jp far_call
 cx10:       ld a, [rom_bank]
             push af
             ld a, CODE10
