@@ -404,7 +404,8 @@ bank0x:     xor a
 
 ; test builds (--refchk): each slot's count against the drawn region's map places using it (255:
 ; stuck); a mismatch counts in WRAM 7 $DF00 (16 bits) and keeps the first slot / counts at $DF02
-ref_chk:    ld a, 7
+ref_chk:    call oq_flush                   ; (the released lines' counts first)
+            ld a, 7
             ldh [rSVBK], a
             ld hl, $DD00                    ; (counts: WRAM 7 $DD00, 512 x 1)
             ld bc, 512

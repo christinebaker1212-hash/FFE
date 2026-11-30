@@ -197,7 +197,14 @@ obj_tick:   call ngp_cam
             ldh [oi], a
             cp NOBJ
             jr nc, .done
-            call oi_base
+            rrca                            ; (OBJS + $80 oi: OBJS is page-aligned)
+            ld l, a
+            and $7F
+            add a, high(OBJS)
+            ld h, a
+            ld a, l
+            and $80
+            ld l, a
             jr .o
 .done:
             ld a, 1

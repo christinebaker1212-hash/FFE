@@ -35,88 +35,63 @@ set_script: push hl
 ; DoSpriteAnimat: the script run with the object's screen position (X - camera X,
 ; camera Y + 151 - Y) in +12 / +16, then the position back; carry when the script ended
 do_sprite_anim:
-            ld a, $12
-            ld l, a
             ldh a, [oz]
-            or l
+            or $12
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld a, [hl+]
             ld e, a
-            ld a, [hl+]
-            ld d, a
+            ld a, [hl-]
+            ld d, a                         ; DE = X (kept)
             push de
+            ld a, [ncam_x]
+            ld c, a
+            ld a, e
+            sub c
+            ld [hl+], a
+            ld a, [ncam_x + 1]
+            ld c, a
+            ld a, d
+            sbc c
+            ld [hl+], a                     ; +12 = X - camera X
             inc hl
             inc hl
             ld a, [hl+]
             ld c, a
-            ld b, [hl]
+            ld a, [hl-]
+            ld b, a                         ; BC = Y (kept)
             push bc
-            ld a, [ncam_x]                  ; X - camera X
-            ld l, a
-            ld a, [ncam_x + 1]
-            ld h, a
-            ld a, e
-            sub l
-            ld e, a
-            ld a, d
-            sbc h
-            ld d, a
-            ld a, [ncam_y]                  ; camera Y + 151 - Y
+            ld a, [ncam_y]
             add a, 151
-            ld l, a
+            ld e, a
             ld a, [ncam_y + 1]
             adc a, 0
-            ld h, a
-            ld a, l
+            ld d, a
+            ld a, e
             sub c
-            ld c, a
-            ld a, h
+            ld [hl+], a
+            ld a, d
             sbc b
-            ld b, a
-            ld a, $12
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
-            ld [hl], e
-            inc hl
-            ld [hl], d
-            inc hl
-            inc hl
-            inc hl
-            ld [hl], c
-            inc hl
-            ld [hl], b
+            ld [hl], a                      ; +16 = camera Y + 151 - Y
             call do_anim
-            push af
-            ld a, $16
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
-            pop af
             pop bc
             pop de
             push af
-            ld [hl], c
-            inc hl
-            ld [hl], b
-            ld a, $12
-            ld l, a
             ldh a, [oz]
-            or l
+            or $12
             ld l, a
             ldh a, [oz + 1]
             ld h, a
-            ld [hl], e
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
             inc hl
-            ld [hl], d
+            inc hl
+            ld a, c
+            ld [hl+], a
+            ld [hl], b
             pop af
             ret
 
@@ -788,20 +763,8 @@ an_sf:      ldh a, [an_drew]
 an_put:     ld a, [sprq_n]
             cp SPRQ_MAX
             ret nc
-            inc a
-            ld [sprq_n], a
-            dec a
-            add a, a
-            add a, a
-            add a, a
-            ld l, a
-            ld h, high(SPRQ)
-            ld [hl], e
-            inc l
-            ld [hl], d
-            inc l
-            push hl
-            ld a, $12                       ; x = +12 + dx
+            push de                         ; (the sprite)
+            ld a, $12                       ; x = +12 + dx -> an_x, y = +16 + dy -> BC
             ld l, a
             ldh a, [oz]
             or l
@@ -817,33 +780,71 @@ an_put:     ld a, [sprq_n]
             ld a, [hl+]
             ld c, a
             ld b, [hl]
-            pop hl
             ld a, [an_dx]
-            push af
+            ld l, a
             rla
             sbc a, a
-            ld [an_t], a
-            pop af
-            add a, e
-            ld [hl+], a
-            ld a, [an_t]
-            adc a, d
-            ld [hl+], a
-            ld a, [an_dy]
-            push af
+            ld h, a
+            add hl, de
+            ld a, l
+            ld [an_x], a
+            ld a, h
+            ld [an_x + 1], a
+            ld de, 64                       ; (more than 64 px off the screen: no request; spr_q's
+            add hl, de                      ;   own test, made before the queue)
+            ld a, h
+            and a
+            jr z, .xo
+            dec a
+            jr nz, .off
+            ld a, l
+            cp 32
+            jr nc, .off
+.xo:        ld a, [an_dy]
+            ld l, a
             rla
             sbc a, a
-            ld [an_t], a
-            pop af
-            add a, c
+            ld h, a
+            add hl, bc
+            ld b, h
+            ld c, l
+            add hl, de
+            ld a, h
+            and a
+            jr z, .yo
+            dec a
+            jr nz, .off
+            ld a, l
+            cp 16
+            jr nc, .off
+.yo:        ld a, [sprq_n]
+            inc a
+            ld [sprq_n], a
+            dec a
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            pop de
+            ld [hl], e
+            inc l
+            ld [hl], d
+            inc l
+            ld a, [an_x]
             ld [hl+], a
-            ld a, [an_t]
-            adc a, b
+            ld a, [an_x + 1]
+            ld [hl+], a
+            ld a, c
+            ld [hl+], a
+            ld a, b
             ld [hl+], a
             ld a, [an_f]
             ld [hl+], a
             ld a, [an_pl]
             ld [hl], a
+            ret
+.off:       pop de
             ret
 
 ; ---- program lookup: B:HL an original address -> HL our routine, A its bank (carry: none). NGP_CODE
@@ -2004,12 +2005,14 @@ coll_gen:   ld [hb_po], a
             call hb_rad
             ld a, HB_NOKEEP
             ld [hb_keep], a
+            push de                         ; (D, E: the player's radii)
             ld a, [hb_rr]                   ; X: |object - player| <= the radii's sum
             ld b, a
             ld c, d
             ld a, $12
             ld de, P_X
             call .near
+            pop de
             ret nc
             ld a, [hb_rr + 1]
             ld b, a
@@ -2428,6 +2431,7 @@ hb_rr:      ds 2
 hb_rc:      ds 1
 hb_keep:    ds 1
 hb_po:      ds 2
+an_x:       ds 2
 hb_r1b:     ds 4
 hb_ea:      ds 2
 hb_eb:      ds 2

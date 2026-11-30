@@ -250,7 +250,9 @@ cam_cells:  ld a, [cam_x]
             ret
 
 ; every cell without a slot; each cell's map attribute (palette) from the level header (LCD off)
-cells_init: ld a, [lvl_bank]
+cells_init: xor a                           ; (no released line pending)
+            ld [oq_n], a
+            ld a, [lvl_bank]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld hl, $4100
@@ -332,7 +334,7 @@ scroll_cells:
             ld [vx], a
             ld a, [dc0 + 1]
             ld [vx + 1], a
-            call col_out
+            call col_defer
             ld hl, dc0
             call inc16
             ld a, [dc0]
@@ -354,7 +356,7 @@ scroll_cells:
             ld a, [dc0 + 1]
             adc a, 0
             ld [vx + 1], a
-            call col_out
+            call col_defer
             ld hl, dc0
             call dec16
             ld a, [dc0]
@@ -383,7 +385,7 @@ scroll_cells:
             ld [vy], a
             ld a, [dr0 + 1]
             ld [vy + 1], a
-            call row_out
+            call row_defer
             ld hl, dr0
             call inc16
             ld a, [dr0]
@@ -405,7 +407,7 @@ scroll_cells:
             ld a, [dr0 + 1]
             adc a, 0
             ld [vy + 1], a
-            call row_out
+            call row_defer
             ld hl, dr0
             call dec16
             ld a, [dr0]
@@ -443,6 +445,170 @@ map_ofs:    ld a, [vy]
             or l
             ld l, a
             ret
+
+; ---- lines leaving the region: their slots' counts go down later (oq: up to OQ_N lines: step 32 / 1,
+; vx, vy), in a step's spare time (oq_idle, from wait_vbl), or at once before the same map line is
+; drawn again (oq_conf: a turn back; or 5 lines on). The map mirror keeps their cells until then.
+OQ_N       = 4
+col_defer:  ld a, [dr0]                     ; (column vx, rows from dr0)
+            ld [vy], a
+            ld a, [dr0 + 1]
+            ld [vy + 1], a
+            ld c, 32
+            jr oq_push
+row_defer:  ld a, [dc0]                     ; (row vy, columns from dc0)
+            ld [vx], a
+            ld a, [dc0 + 1]
+            ld [vx + 1], a
+            ld c, 1
+oq_push:    ld a, [oq_n]
+            cp OQ_N
+            jr c, .r
+            push bc
+            call oq_save
+            call oq_one                     ; (full: the oldest now)
+            call oq_rest
+            pop bc
+.r:         ld a, [oq_n]
+            ld l, a
+            add a, a
+            add a, a
+            add a, l
+            add a, low(oq)
+            ld l, a
+            ld a, 0
+            adc a, high(oq)
+            ld h, a
+            ld a, c
+            ld [hl+], a
+            ld a, [vx]
+            ld [hl+], a
+            ld a, [vx + 1]
+            ld [hl+], a
+            ld a, [vy]
+            ld [hl+], a
+            ld a, [vy + 1]
+            ld [hl], a
+            ld hl, oq_n
+            inc [hl]
+            ret
+; the oldest pending line released (vx, vy clobbered)
+oq_one:     ld hl, oq
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld [vx], a
+            ld a, [hl+]
+            ld [vx + 1], a
+            ld a, [hl+]
+            ld [vy], a
+            ld a, [hl+]
+            ld [vy + 1], a
+            ld de, oq                       ; (the rest moves up)
+            ld b, 5 * (OQ_N - 1)
+.m:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .m
+            ld hl, oq_n
+            dec [hl]
+            ld a, c
+            jp line_out
+oq_save:    ld a, [vx]
+            ld [oq_sv], a
+            ld a, [vx + 1]
+            ld [oq_sv + 1], a
+            ld a, [vy]
+            ld [oq_sv + 2], a
+            ld a, [vy + 1]
+            ld [oq_sv + 3], a
+            ret
+oq_rest:    ld a, [oq_sv]
+            ld [vx], a
+            ld a, [oq_sv + 1]
+            ld [vx + 1], a
+            ld a, [oq_sv + 2]
+            ld [vy], a
+            ld a, [oq_sv + 3]
+            ld [vy + 1], a
+            ret
+; before drawing a line (C = 32: column vx, 1: row vy): pending lines of the same direction on the
+; same map line (& 31) released first, with all older ones
+oq_conf:    ld a, [oq_n]
+            and a
+            ret z
+            ld b, a
+            ld hl, oq
+            ld e, 0                         ; E = how many to release (up to the last match)
+            ld d, 0
+.l:         inc d
+            ld a, [hl+]
+            cp c
+            jr nz, .n
+            ld a, c
+            cp 1
+            jr z, .row
+            ld a, [vx]
+            xor [hl]
+            jr .t
+.row:       inc hl
+            inc hl
+            ld a, [vy]
+            xor [hl]
+            dec hl
+            dec hl
+.t:         and 31
+            jr nz, .n
+            ld e, d
+.n:         inc hl
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .l
+            ld a, e
+            and a
+            ret z
+            call oq_save
+.r:         push de
+            call oq_one
+            pop de
+            dec e
+            jr nz, .r
+            jp oq_rest
+; all pending lines now (test builds: ref_chk)
+oq_flush:   ld a, [oq_n]
+            and a
+            ret z
+            call oq_one
+            jr oq_flush
+; spare time at the step's end (wait_vbl): pending lines while the step is early (its first frame, or
+; its second before line 96)
+oq_idle:    ld a, [oq_n]
+            and a
+            ret z
+            ldh a, [rSVBK]                  ; (the WRAM bank kept: line_out leaves bank 1)
+            push af
+            call .l
+            pop af
+            ldh [rSVBK], a
+            ret
+.l:         ld a, [oq_n]
+            and a
+            ret z
+            ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            jr z, .go
+            dec a
+            ret nz
+            ldh a, [rLY]
+            cp 96
+            ret nc
+.go:        call oq_one
+            jr .l
 
 ; column vx released: rows dr0 .. dr0 + RH - 1
 col_out:    ld a, [dr0]
@@ -536,7 +702,9 @@ line_out_n: ld c, a                          ; (column: + 32 wrapping in the 1 K
             ret
 
 ; column vx placed: rows dr0 .. dr0 + RH - 1
-put_col:    ld a, [dr0]
+put_col:    ld c, 32
+            call oq_conf
+            ld a, [dr0]
             ld [vy], a
             ld a, [dr0 + 1]
             ld [vy + 1], a
@@ -545,7 +713,9 @@ put_col:    ld a, [dr0]
             ld b, RH
             jr line_put
 ; row vy placed: columns dc0 .. dc0 + RW - 1
-put_rowr:   ld a, [dc0]
+put_rowr:   ld c, 1
+            call oq_conf
+            ld a, [dc0]
             ld [vx], a
             ld a, [dc0 + 1]
             ld [vx + 1], a
@@ -1502,3 +1672,6 @@ tq_r:       ds 1
 tq_w:       ds 1
 tq_n:       ds 1
 tq_late:    ds 1
+oq_n:       ds 1
+oq:         ds 5 * 4
+oq_sv:      ds 4

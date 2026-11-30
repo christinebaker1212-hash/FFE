@@ -191,7 +191,8 @@ vbl_isr:    push af
 ; wait for the game step: the NGPC game runs at 30 steps a second (spa.asm WaitSomeFrames with
 ; FrameWaitCnt 2), so a step starts at every second V-Blank. A step that ran past it: a lag
 ; frame, counted (lag_n), and the step starts at once.
-wait_vbl:   ldh a, [vbl_last]
+wait_vbl:   call oq_idle                    ; (released lines' counts in the spare time)
+            ldh a, [vbl_last]
             add a, 2
             ld b, a
             ldh a, [vbl_cnt]
