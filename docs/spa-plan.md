@@ -93,12 +93,21 @@ the owner's ROM byte for byte.
   (corrupt sprite tiles); the object upload queue; DMA register writes made atomic (the line-72
   interrupt starts an H-Blank copy); 16-bit signed compares lost the borrow (`xor` between `sub`
   and `sbc`).
-- Bosses (BossObjPrgm -> BossN_Load): the NGPC draws each boss as a tile map on a scroll plane locked
-  to the boss (LoadBossTiles / LoadBossCamera / SetCameraLock). Sizes: NSI 8x4 tiles, Secret Plant
+- Bosses (BossObjPrgm -> BossN_Load): the NGPC draws each boss as a tile map on scroll plane 1, locked
+  to the boss (LoadBossTiles / LoadBossCamera / SetCameraLock); the arena itself is all plane 2, and the
+  camera is locked to one screen during the fight (DoBossCam_X / Y). Sizes: NSI 8x4 tiles, Secret Plant
   5x6, Cosmic Casino 5x5, Aerobase 5x5, Gigantic Angel 8x7, Last Utopia 19x7 (Aquatic Relix's is
-  Knuckles, a sprite object). Plan: the boss picture cut into 8x16 sprite cells at build time and
-  drawn as sprites at the plane's position (the GBC has one BG); Last Utopia's 152-px-wide boss
-  needs its own treatment (window layer / raster), to be decided when it is reached.
+  Knuckles, a sprite object). Sprites are out (Sonic alone takes up to 7 of the 10 sprites a line, the
+  bosses 5-11 columns), so the boss is composited into the BG: measured on NSI 2, a cell holding boss
+  and arena pixels needs 2-7 colours (20 % more than 4). Design: at build time the locked arena screen
+  is re-quantised to 4 BG palettes and the boss gets the other 4 (its NGPC palettes, each with one arena
+  colour); per boss cell and sub-pixel offset the boss's planes and mask are precomputed, per arena cell
+  its planes in each boss palette; at run time a boss cell = (boss & mask) | (arena & ~mask), 16 bytes
+  each, uploaded with the frame's tiles. Hit flashes swap the 4 boss palettes.
+- 2026-11-30 (later): breakable walls (blocks removed from plane 1, pieces, RNG); the HUD over the
+  foreground (BG priority off on the HUD's lines); puzzle parts; Coconuts and Buzzer with their thrown
+  objects; corkscrews (the player's corkscrew states and the trigger); fixed: collected rings 128+
+  (levels 7 and 8 drew the wrong cell).
 - Next: capsule, the first boss, the act results screen and HUD; then zone by zone (gimmicks that
   gate progress first, then the badniks' behaviour); Sky Chase, Chaotic Space, title, menus,
   special stages, ending, sound.
