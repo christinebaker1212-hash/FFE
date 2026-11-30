@@ -107,19 +107,40 @@ def ff2_codes(s, enc):
 
 
 def sys_words(rom):
-    """FF2's system text $F0-$FF (status words, Right- / Left-handed; bank 10 pointers $8400) in its
-    letter codes, at $6000 in the names bank: index (16 x 2), strings ending in 0"""
+    """FF2's system text (bank 10 pointers $8400: messages 0-$4F, status words and handedness $F0-$FF)
+    in its letter codes, at $6000 in the names bank: index (256 x 2), strings ending in 0 (codes kept:
+    $01 newline, control codes $02-$1F with their operand, letters)"""
     b10 = rom.bank(10)
     idx, data = bytearray(), bytearray()
-    base = 0x6000 + 32
-    for i in range(0xF0, 0x100):
+    base = 0x6000 + 512
+    for i in range(256):
         p = b10[0x0400 + 2 * i] | b10[0x0400 + 2 * i + 1] << 8
+        if not (0x8000 <= p < 0xC000) or not (i < 0x50 or i >= 0xF0):
+            idx += bytes([low_ := (base + len(data)) & 0xFF, (base + len(data)) >> 8]); data += b'\0'
+            continue
         o = p - 0x8000
         e = b10.index(0, o)
         a = base + len(data)
         idx += bytes([a & 0xFF, a >> 8])
-        data += bytes(b10[o:e]) + b'\0'
+        t = bytes(b10[o:e])
+        if i < 0x50: t = rewrap(t, 18)
+        data += t + b'\0'
+    assert base + len(data) <= 0x8000, 'system text: %d bytes' % len(data)
     return bytes(idx + data)
+
+
+def rewrap(t, width):
+    """a plain FF2 message (letters, $FF spaces, $01 newlines) re-wrapped to `width` columns; text
+    with other control codes is left as it is"""
+    if any(c < 0x80 and c != 0x01 for c in t): return t
+    words = [w for w in t.replace(b'\x01', b'\xff').split(b'\xff') if w]
+    lines, cur = [], b''
+    for w in words:
+        if not cur: cur = w
+        elif len(cur) + 1 + len(w) <= width: cur += b'\xff' + w
+        else: lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    return b'\x01'.join(lines)
 
 
 def literals(src, enc):
@@ -178,7 +199,7 @@ def main():
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
-    for f in ('core.s', 'ui.s', 'menu.s', 'status.s', 'magic.s'):
+    for f in ('core.s', 'ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += strings_source()
     r = asm(literals(src, encoder()))

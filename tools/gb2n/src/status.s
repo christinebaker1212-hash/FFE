@@ -1,7 +1,7 @@
 ; FF2 native engine: Status (bank 1). Our own code, FF2's values as its own status screen shows them
 ; (system text 39: the values {10:20}-{10:37}, decoder 0E/8924): stats from the modified values
 ; ($6120-$6125), attack $6118, hit rate $6116-$6117 and evasion / magic defence $612A-$612D as
-; "multiplier-percent", skill levels $6200 + 2 k as "level-exp" (level stored 0-based).
+; 'multiplier-percent', skill levels $6200 + 2 k as 'level-exp' (level stored 0-based).
 ; Page 1: stats (a '+' beside the ones that rose in the last battle) and battle values; page 2:
 ; weapon skills (FF2's icons), evasion and magic defence with their level and exp toward 100.
 ; Left / right: page; up / down: member; B: back.
@@ -133,7 +133,7 @@ st_stats:   ld hl, st_lbl1
             add hl, de
             ld c, 16
             ; fall through
-; [HL] = multiplier, [HL + 1] = percent: "m-p%" right-aligned before column 19, row C
+; [HL] = multiplier, [HL + 1] = percent: 'm-p%' right-aligned before column 19, row C
 st_pair:    push bc
             call gl_clear
             ld a, [hl+]
@@ -230,7 +230,7 @@ st_skills:  ld b, 1
             ld a, $32
             ld c, 16
             ; fall through
-; A = offset in record 2 (level 0-based, exp): "Lv n" (columns 7-10) and "e/100" (ending column 18),
+; A = offset in record 2 (level 0-based, exp): 'Lv n' (columns 7-10) and 'e/100' (ending column 18),
 ; row C
 st_lvexp:   push bc
             ld [st_off], a
@@ -340,7 +340,7 @@ mem_hdr:    ld [mem_k], a
             add hl, de
             ld c, 3
             ; fall through
-; [HL] = current, [HL + 2] = maximum (16 bits): "cur/max" right-aligned before column 19, row C
+; [HL] = current, [HL + 2] = maximum (16 bits): 'cur/max' right-aligned before column 19, row C
 curmax_at:  push bc
             ld a, [hl+]
             ld e, a

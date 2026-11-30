@@ -10,7 +10,7 @@ SP_CURE    = $D4
 SP_RAISE   = $D5
 SP_ESUNA   = $D7
 MG_ROWS    = 11
-MG_SLOTS   = 17             ; 16 spells and the "forget" slot
+MG_SLOTS   = 17             ; 16 spells and the 'forget' slot
 
 section wram, $D600
 mg_k:       ds 1            ; caster
@@ -174,7 +174,7 @@ mg_draw:    call scr_new
             call scr_show
             jp mg_hands
 
-; slot A on row C: name, level, exp/100; slot 16: "Forget"
+; slot A on row C: name, level, exp/100; slot 16: 'Forget'
 mg_row:     cp 16
             jr c, .sp
             ret nz
@@ -723,7 +723,7 @@ div16_8:    ld hl, 0
             jr nz, .l
             ret
 
-; ---- the target: a window over the list with each member's name and HP, and "All" (0E/AE08);
+; ---- the target: a window over the list with each member's name and HP, and 'All' (0E/AE08);
 ; A -> mg_tgt (0-3, 4 all), B -> carry
 pick_target: call tg_draw
 .l:         call wait_frame
@@ -756,7 +756,14 @@ tg_next:    ld c, 5
             jr c, .c
             xor a
 .c:         cp 4
+            jr nz, .m
+            ld d, a
+            ld a, [tg_noall]
+            and a
+            ld a, d
             ret z
+            jr .l
+.m:
             push af
             call mem_here
             pop de
@@ -771,7 +778,14 @@ tg_prev:    ld c, 5
             jr nz, .c
             ld a, 4
 .c:         cp 4
+            jr nz, .m
+            ld d, a
+            ld a, [tg_noall]
+            and a
+            ld a, d
             ret z
+            jr .l
+.m:
             push af
             call mem_here
             pop de
@@ -826,17 +840,30 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             inc a
             cp 4
             jr nz, .m
+            ld a, [tg_noall]
+            and a
+            jr nz, .na
             ld hl, tg_all
             ld b, 5
             ld c, 16
             call put_str
-            call scr_show
+.na:        call scr_show
+            ld a, [tg_cur]                  ; (a present member, or All)
+            cp 4
+            jr z, .all
+            call mem_here
+            jr z, .k
             ld a, [tg_cur]
-            cp 5
-            jr c, .k
-            xor a
-.k:         ld [tg_cur], a
-            jp tg_hand
+            call tg_next
+            ld [tg_cur], a
+.k:         jp tg_hand
+.all:       ld a, [tg_noall]
+            and a
+            jr z, .k
+            ld a, 3
+            call tg_next
+            ld [tg_cur], a
+            jr .k
 
 mg_lbl:     db @"Lv   Next", 0
 mg_forg:    db @"Forget", 0

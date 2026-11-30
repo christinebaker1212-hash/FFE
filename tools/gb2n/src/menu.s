@@ -41,7 +41,11 @@ menu_main:  call mm_draw
             bit 0, a                        ; A: the command
             jr z, .loop
             ld a, [mm_cur]
-            cp 1                            ; Magic
+            and a                           ; Items
+            jr nz, .ni
+            call items_run
+            jr .re
+.ni:        cp 1                            ; Magic
             jr z, .who
             cp 3                            ; Status
             jr nz, .loop

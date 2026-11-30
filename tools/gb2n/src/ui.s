@@ -204,7 +204,6 @@ put_name:   push bc
 
 ; ---- FF2 system word A ($F0-$FF: status words, Right- / Left-handed) to (B, C)
 put_sys:    push bc
-            sub $F0
             ld l, a
             ld h, 0
             add hl, hl
