@@ -358,13 +358,16 @@ fc_ent:     add a, a
             ret
 ; a free FC entry (sprite 0, or the oldest unused for 2 steps, its cells freed) -> HL, A = its
 ; number (carry: none)
-fc_slot:    push de
-            ld a, $FF
-            ld [fc_old], a
-            xor a
-            ld [fc_oage], a
+fc_slot:    push de                         ; (round robin from fc_rs: the first free one, or
+            ld a, [fc_rs]                   ;   the first unused for 2 steps)
+            ld b, a
+            ld e, FC_N
+.l:         inc b
+            ld a, b
+            cp FC_N
+            jr c, .w
             ld b, 0
-.l:         ld a, b
+.w:         ld a, b
             call fc_ent
             ld a, [hl+]
             or [hl]
@@ -375,25 +378,13 @@ fc_slot:    push de
             ldh a, [fc_tick]
             sub [hl]
             cp 2
-            jr c, .y
-            ld c, a
-            ld a, [fc_oage]
-            cp c
-            jr nc, .y
-            ld a, c
-            ld [fc_oage], a
-            ld a, b
-            ld [fc_old], a
-.y:         inc b
-            ld a, b
-            cp FC_N
-            jr c, .l
-            ld a, [fc_old]
-            cp $FF
-            jr nz, .ev
+            jr nc, .old
+            dec e
+            jr nz, .l
             pop de
             scf
             ret
+.old:       ld a, b
 .ev:        ld b, a                         ; the oldest: its cells free, its upload void
             call fc_void
             ld a, b
@@ -418,6 +409,7 @@ fc_slot:    push de
             dec c
             jr nz, .fr
 .got:       ld a, b
+            ld [fc_rs], a
             call fc_ent
             xor a
             ld [hl+], a
@@ -937,6 +929,7 @@ fc_rr:      ds 1
 fc_try:     ds 1
 fc_old:     ds 1
 fc_oage:    ds 1
+fc_rs:      ds 1
 upq_n:      ds 1
 
 section wram, $C1C0
