@@ -1292,6 +1292,8 @@ coll_atkhurt:
             ret nc
             jp plr_hit
 
+FLICKYPAL  = $39F78D               ; FlickyPals (4 words) / FlickySprs (4 pointers)
+FLICKYSPR  = $39F77D
 ; ---- BadnikDestroy: the player bounces when coming down onto it; then the explosion
 badnik_destroy:
             ld a, [P_FL]                    ; in the air and above it: rebound
@@ -1320,28 +1322,173 @@ badnik_destroy:
 .z:         ld [hl+], a
             dec b
             jr nz, .z
-            call obj_deact_gone
-            ld hl, EXPLODE & $FFFF          ; the explosions script (AniScr_39F768), palette $89
+            call st_read                    ; the structure's +8 -> +0D (bit 2: an animal inside)
+            ld a, [t_st + 8]
+            ld e, a
+            ld a, $0D
+            call ozf
+            ld [hl], e
+            bit 2, e
+            jr z, .ex
+            ld hl, 100                      ; (sub_39CCEB: 100 points)
+            call add_score
+            call rng_next                   ; a Flicky: FlickyPals / FlickySprs [RNG & 3]
+            ld a, l
+            and 3
+            add a, a
+            push af
+            ld hl, FLICKYPAL & $FFFF
+            ld b, FLICKYPAL >> 16
+            call ngp_get_w
+            ld a, 1
+            call pal_add
+            pop af
+            add a, a
+            ld hl, FLICKYSPR & $FFFF
+            ld b, FLICKYSPR >> 16
+            call ngp_get_w
+            ld a, $3A
+            call ozf
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ld a, $18
+            call ozf
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a                     ; (+1A)
+            ld [hl+], a
+            ld a, $80                       ; (+1C: up at $480)
+            ld [hl+], a
+            ld [hl], $04
+.ex:        ld hl, EXPLODE & $FFFF          ; the explosion's script (AniScr_39F768), palette $89
             ld b, EXPLODE >> 16
             call set_script
             ld hl, $89
             xor a
             call pal_add
+            ld hl, $99                      ; (object destroyed)
+            call snd_play
             ld hl, .run
             xor a
             jp obj_setprg
-.run:       call do_sprite_anim
+.run:       call .fl
+            call do_sprite_anim
             ret nc
+            ld a, $0D
+            call ozf
+            bit 2, [hl]
+            jr z, .end
+            ld a, $10                       ; the animal 20 steps more
+            call ozf
+            ld [hl], 20
+            ld hl, .fly
+            xor a
+            jp obj_setprg
+.fly:       call .fl
+            ld a, $10
+            call ozf
+            dec [hl]
+            ret nz
+.end:       call obj_deact_gone
             jp obj_kill
-; a destroyed object never loads again (LvlObjFlags bit 2)
+.fl:        ld a, $0D                       ; the animal: +18 (8.8 height) += +1C, +1C - $40
+            call ozf
+            bit 2, [hl]
+            ret z
+            ld a, $1C
+            call ozf
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, $18
+            call ozf
+            ld a, [hl]
+            add a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl], a
+            ld e, a                         ; (the height's whole part, unsigned)
+            ld a, $1C
+            call ozf
+            ld a, [hl]
+            sub $40
+            ld [hl+], a
+            ld a, [hl]
+            sbc 0
+            ld [hl], a
+            push de
+            call o_scr
+            pop de
+            ld a, [o_sy]                    ; (up: the screen Y - height)
+            sub e
+            ld [o_sy], a
+            ld a, [o_sy + 1]
+            sbc 0
+            ld [o_sy + 1], a
+            ld a, $28
+            call ozf
+            ld c, [hl]
+            ld a, $3A
+            call ozf
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            ld a, $14
+            call ozf
+            ld a, [hl]
+            jp o_putspr
+; the word at B:HL + A (original data) -> DE
+ngp_get_w:  add a, l
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         push bc
+            call ngp_map
+            call ngp_rd
+            ld e, a
+            call ngp_rd
+            ld d, a
+            pop bc
+            ret
+; sub_39CCEB: score + HL
+add_score:  ld a, [score]
+            add a, l
+            ld [score], a
+            ld a, [score + 1]
+            adc a, h
+            ld [score + 1], a
+            ret nc
+            ld hl, score + 2
+            inc [hl]
+            ret nz
+            inc hl
+            inc [hl]
+            ret
+; SomeObjDestruct: a level object loads again later (LvlObjFlags bit 0 off) unless its structure's +8
+; bit 0 is clear: then never again (bit 2)
 obj_deact_gone:
             ld a, $3C
             call ozf
-            ld a, [hl]
+            ld a, [hl+]
             cp $FE
             ret nc
-            ld l, a
+            ld c, a
+            ld a, [hl]
+            cpl
+            cp c
+            ret nz
+            ld l, c
             ld h, high(LVLOBJF)
+            res 0, [hl]
+            push hl
+            call st_read
+            pop hl
+            ld a, [t_st + 8]
+            bit 0, a
+            ret nz
             set 2, [hl]
             ret
 
@@ -1397,6 +1544,7 @@ ngp_code:   incbin_bytes NGPCODE
 obj2_end:
 
 section wram, $C640
+score:      ds 4                            ; the score (sub_39CCEB)
 an_p:       ds 3
 an_f:       ds 1
 an_pl:      ds 1
