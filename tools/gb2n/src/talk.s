@@ -2,7 +2,7 @@
 ; talk.py (what FF2's people routines 0E/9923 do). talk_npc: A = the person's id -> A = the message,
 ; t_resp filled (answers to keywords / key items), t_ev (an event to run), t_btl (a battle).
 
-TK_NOPS    = 24
+TK_NOPS    = 29
 
 section wram, $D6FA
 t_npc:      ds 1            ; FF2's $A0
@@ -10,14 +10,40 @@ t_ev:       ds 1            ; FF2's $6C after the script
 t_btl:      ds 1            ; a battle asked for (FF2's $6A, $44 = $20)
 t_tab:      ds 1            ; the message's table (1: text 1, 2: text 2)
 t_res:      ds 1            ; the message
+t_kw:       ds 1            ; after an answer: bit 7 item, else keyword; the index / item id
+t_end:      ds 1            ; the talk ends (FF2 closes its windows)
 
 section bank 9, $7000
+; ---- after an answer (t_npc, t_kw): what follows it, if anything (talk.py KW / IT)
+talk_post:  xor a
+            ld [t_end], a
+            ld hl, TK_TAB + 512
+.f:         ld a, [hl+]
+            cp $FF
+            ret z
+            ld b, a
+            ld a, [hl+]
+            ld c, a
+            ld a, [t_npc]
+            cp b
+            jr nz, .n
+            ld a, [t_kw]
+            cp c
+            jr nz, .n
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jp tk_run
+.n:         inc hl
+            inc hl
+            jr .f
 talk_go:    ld a, [t_npc]
 talk_npc:   ld [t_npc], a
             ld c, a
             xor a
             ld [t_ev], a
             ld [t_btl], a
+            ld [t_end], a
             ld a, c
             cp $60
             ld a, 1
@@ -77,7 +103,24 @@ tk_run:     ld a, [hl+]
             pop hl
             push de
             ret                             ; (the op, with HL at its operands)
-.sp:        inc hl                          ; (specials: none yet)
+.sp:        ld a, [hl+]                     ; specials: id, parameter
+            ld c, a
+            ld a, [hl+]
+            push hl
+            ld b, a
+            ld a, c
+            cp 1
+            call z, guest_save
+            ld a, c
+            cp 2
+            call z, guest_swap
+            ld a, c
+            cp 3
+            call z, orb_boost
+            ld a, c
+            cp 4
+            call z, choco_pos
+            pop hl
             jr tk_run
 .bad:       ld a, [t_buf]
             ld [t_res], a
@@ -261,5 +304,143 @@ tk_additem: ld a, [hl+]                     ; item; when the bag is full, to the
             pop hl
             jp c, tk_goto
             jp tk_skip2
-tk_guest:   ld a, [hl+]                     ; (guests join: with the party code)
+tk_guest:   ld a, [hl+]                     ; a guest joins (00/9C0C)
+            push hl
+            call guest_load
+            pop hl
             jp tk_run
+tk_addu:    ld a, [hl+]                     ; an item unless it is in the bag already (0E/9573)
+            push hl
+            ld c, a
+            ld hl, save_page + $60
+            ld b, 32
+.f:         ld a, [hl+]
+            cp c
+            jr z, .have
+            dec b
+            jr nz, .f
+            ld a, c
+            call item_add
+.have:      pop hl
+            jp tk_run
+tk_remove:  ld a, [hl+]                     ; an item out of the bag (0E/958C)
+            push hl
+            ld c, a
+            ld hl, save_page + $60
+            ld b, 32
+.f:         ld a, [hl]
+            cp c
+            jr z, .rm
+            inc hl
+            dec b
+            jr nz, .f
+            jr .e
+.rm:        ld [hl], 0
+.e:         pop hl
+            jp tk_run
+tk_end:     ld a, 1
+            ld [t_end], a
+tk_nop:     jp tk_run
+tk_ifnpc:   ld a, [hl+]
+            ld b, a
+            ld a, [t_npc]
+            cp b
+            jp z, tk_goto
+            jp tk_skip2
+
+; A = guest (4-9): their records from 00/9100 + $80 (A - 4) -> slot 3 ($61C0: 64 bytes, $62C0:
+; template bytes $40-$75); Leon (9) takes the name kept at $6276
+guest_load: push af
+            sub 4
+            rrca
+            and $80
+            ld l, a
+            pop af
+            push af
+            sub 4
+            srl a
+            add a, high(FD_GUEST)
+            ld h, a
+            push hl
+            ld a, FD_BANK
+            ld de, save_page + $1C0
+            ld bc, $40
+            call far_copy
+            pop hl
+            ld a, l
+            add a, $40
+            ld l, a
+            ld a, FD_BANK
+            ld de, save_page + $2C0
+            ld bc, $36
+            call far_copy
+            pop af
+            cp 9
+            ret nz
+            ld hl, save_page + $276
+            ld de, save_page + $1C2
+            ld bc, 6
+            jp memcpy
+; 0E/97FF: the guest's records kept ($61C0 -> $6090, $62C0 -> $60D0, $62F0 -> $62F6)
+guest_save: ld hl, save_page + $1C0
+            ld de, save_page + $090
+            ld bc, $40
+            call memcpy
+            ld hl, save_page + $2C0
+            ld de, save_page + $0D0
+            ld bc, $30
+            call memcpy
+            ld hl, save_page + $2F0
+            ld de, save_page + $2F6
+            ld bc, 6
+            jp memcpy
+; 0E/9821: the guest's records and the kept ones swapped; $62F5, $61C1 cleared
+guest_swap: ld hl, save_page + $1C0
+            ld de, save_page + $090
+            ld b, $40
+            call .sw
+            ld hl, save_page + $2C0
+            ld de, save_page + $0D0
+            ld b, $30
+            call .sw
+            ld hl, save_page + $2F0
+            ld de, save_page + $2F6
+            ld b, 6
+            call .sw
+            xor a
+            ld [save_page + $2F5], a
+            ld [save_page + $1C1], a
+            ret
+.sw:        ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .sw
+            ret
+; the Mysidian orbs (0E/A1BD): B = stat offset; the member (frame counter & $C0) gets +10 at
+; $6100 + offset and + offset + $10, at most 99
+orb_boost:  ld a, [frames]
+            and $C0
+            or b
+            ld l, a
+            ld h, high(save_page) + 1
+            call .add
+            ld a, l
+            add a, $10
+            ld l, a
+.add:       ld a, [hl]
+            add a, 10
+            cp 100
+            jr c, .s
+            ld a, 99
+.s:         ld [hl], a
+            ret
+; the chocobo caught (0E/A225): its position from $623E / $623F
+choco_pos:  ld a, [save_page + $23E]
+            ld [save_page + $009], a
+            ld a, [save_page + $23F]
+            ld [save_page + $00A], a
+            ret

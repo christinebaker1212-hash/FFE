@@ -395,15 +395,22 @@ talk_ui:    ld a, [t_res]
             jr nz, .nl
             xor a                           ; Ask
             call tk_list_run
-            jr .ch
+            jr .chk
 .nl:        dec a
             jr nz, .ni
             call tk_learn
             jr .ch
 .ni:        ld a, 1                         ; Items
             call tk_list_run
-            jr .ch
-.end:       call ov_hide
+.chk:       ld a, [t_end]                   ; (an answer that ends the talk, starts an event or a
+            ld hl, t_ev                     ;   battle)
+            or [hl]
+            ld hl, t_btl
+            or [hl]
+            jr z, .ch
+.end:       xor a
+            ld [t_end], a
+            call ov_hide
             ret
 
 ; the choice window (cols 13-19, rows 6-10) with the hand; A -> the choice, $FF for B
@@ -575,6 +582,7 @@ tk_list_run: ld [tk_mode], a
             jr nz, .it
             ld a, c                         ; a keyword: t_resp + (id - $F0)
             sub $F0
+            ld [t_kw], a
             ld e, a
             ld hl, t_resp
             add hl, de
@@ -587,6 +595,9 @@ tk_list_run: ld [tk_mode], a
             cp $10
             ld b, $44
             jr nc, .sys
+            or $80
+            ld [t_kw], a
+            and $7F
             add a, $10
             ld e, a
             ld hl, t_resp
@@ -594,9 +605,12 @@ tk_list_run: ld [tk_mode], a
             ld a, [hl]
             and a
             jr z, .sys
-.say:       ld c, a                         ; the answer (the person's text table)
-            ld a, [t_tab]
-            jp dlg_msg
+.say:       ld c, a                         ; the answer (the person's text table), then what
+            ld a, [t_tab]                   ;   follows it (talk.py KW / IT)
+            call dlg_msg
+            ld a, TALK_BANK
+            ld hl, talk_post
+            jp bank_call
 .sys:       ld c, b
             xor a
             jp dlg_msg
