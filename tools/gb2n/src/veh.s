@@ -391,7 +391,9 @@ veh_speed:  ld a, [f_veh]
 
 ; ---- 0F/E009: the party's sprite by vehicle and the vehicles parked (HL = the next OAM entry,
 ; kept: returned past what was drawn)
-veh_draw:   ld a, [f_veh]
+veh_draw:   xor a                           ; (vehicles: never behind the map, 0F/E05B-E06D)
+            ld [f_pri], a
+            ld a, [f_veh]
             cp 1
             jr nz, .veh
             ld a, [save_page + 8]           ; on foot: the chocobo ridden, else the party's frame
@@ -479,12 +481,14 @@ veh_parked: ld a, [f_veh]                   ; the ship (not when aboard)
             ld a, VG_SHIP
             ld c, $6F
             call veh_at
-.air:       ld a, [f_veh]                   ; the airship (parked: state bit 0)
+.air:       ld a, [f_veh]                   ; the airship (not when aboard)
             cp 8
             jr z, .ch
-            ld a, [save_page + 4]
-            and 1
+            ld a, [save_page + 4]           ; (0F/E1E0: any state but 0 and $80 up)
+            and a
             jr z, .ch
+            bit 7, a
+            jr nz, .ch
             ld a, [save_page + 5]
             ld d, a
             ld a, [save_page + 6]

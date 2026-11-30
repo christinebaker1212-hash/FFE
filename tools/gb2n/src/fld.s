@@ -595,7 +595,14 @@ fld_pass:   call fld_ahead
             call ev_init
             and a
             ret
-.world:     call fld_props                  ; the world map (0F/C4B4): impassable for the vehicle
+.world:     ld a, [f_veh]                   ; (the airship goes anywhere, no entrances or battles:
+            cp 8                            ;   0F/C292)
+            jr nz, .wnf
+            xor a
+            ld [f_p44], a
+            ld [f_p45], a
+            ret
+.wnf:       call fld_props                  ; the world map (0F/C4B4): impassable for the vehicle
             ld a, [f_veh]                   ;   when its bit is set (another vehicle may go on:
             ld b, a                         ;   veh.s); $80 an entrance (after the step), $40 a
             ld a, [f_p44]                   ;   special place (with events)
