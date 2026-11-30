@@ -591,13 +591,12 @@ fld_pass:   call fld_ahead
             cp 8
             jr z, .trig
             jp enc_map                      ; passable: a random battle? (0F/CF57)
-.trig:      ld a, [f_ev]                    ; a trigger tile (0F/CC30): types 0-2 nothing, 3-6 by
-            and a                           ;   switches, 7 on an event ($45)
-            ret nz
-            ld a, [f_p45]
-            cp 7
-            ret c
-            call ev_init
+.trig:      ld a, [f_ev]                    ; a trigger tile (0F/CC30, evx.s): types 0-2 nothing,
+            and a                           ;   3-6 events 3-6 by switches, 7 up the event $45;
+            ret nz                          ;   passable (NC)
+            call fcall
+            db EVX_BANK
+            dw trig_tile
             and a
             ret
 .world:     ld a, [f_veh]                   ; (the airship goes anywhere, no entrances or battles:

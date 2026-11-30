@@ -167,9 +167,9 @@ w_special:  ld b, a
             ld a, 6
             ld [f_ev], a
             ret
-; carry: a main character stands (0F/F308: not dead, stone or toad)
+; carry: a main character stands (0F/F308: the three, not dead, stone or toad)
 w_alive:    ld hl, save_page + $101
-            ld b, 4
+            ld b, 3
 .l:         ld a, [hl]
             and $E0
             jr z, .y
@@ -184,6 +184,55 @@ w_alive:    ld hl, save_page + $101
             ret
 .y:         scf
             ret
+
+; ---- 0F/CC30: a trigger tile on a normal map (f_p45 its type; not during an event): 0-2 nothing;
+; 3 event 3 while switch 1 is clear; 4 event 4 with key item $601A bit 6 while switch $37 is clear;
+; 5 event 5 when switches 3 and $20 are set; 6 event 6 when switch $28 is set (4, 5: nobody
+; standing, the leader revived); 7 up: event $45
+trig_tile:  ld a, [f_p45]
+            cp 7
+            jr nc, .go
+            cp 3
+            ret c
+            jr nz, .n3
+            ld a, 1
+            call ev_sw
+            and a
+            ret nz
+            jr .go
+.n3:        cp 4
+            jr nz, .n4
+            ld a, [save_page + $1A]
+            and $40
+            ret z
+            ld a, $37
+            call ev_sw
+            and a
+            ret nz
+            jr .rv
+.n4:        cp 5
+            jr nz, .n5
+            ld a, 3
+            call ev_sw
+            and a
+            ret z
+            ld a, $20
+            call ev_sw
+            and a
+            ret z
+            jr .rv
+.n5:        ld a, $28                       ; 6
+            call ev_sw
+            and a
+            ret z
+            jr .go
+.rv:        call w_alive
+            jr c, .go
+            ld a, [save_page + $101]
+            and $1F
+            ld [save_page + $101], a
+.go:        ld a, [f_p45]
+            jp ev_init
 
 ; ---- the event types (f_ev 2-6), from ev_step (ev_dir cleared)
 ev_type:    ld a, [f_ev]
