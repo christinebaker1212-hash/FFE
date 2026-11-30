@@ -2939,6 +2939,9 @@ fx_dcover:  ld [fz + 2], a
 .wb:        ld hl, rowbuf
             ld bc, 16
             call vram_copy
+            ldh a, [is_cgb]                 ; (VBK only on the Color: Lot Check)
+            and a
+            jr z, .n
             xor a
             ldh [rVBK], a
 .n:         pop bc
