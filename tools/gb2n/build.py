@@ -493,6 +493,10 @@ def title_source(widths, rom):
     out += 't_thend:\n' + centred(' '.join(title(w) for w in the_end.split()))
     grid = _re.findall(r'\{17:..\}(.)', sysj[0x46])
     assert len(grid) == 80, len(grid)
+    caps = [c for c in grid if c.isupper() or c.isdigit()] + [c for c in ".,'-" if c in grid]
+    small = [c for c in grid if c not in caps]                    # (two pages of 40: capitals, digits,
+    assert len(caps) == 40 and len(small) == 40, (len(caps), len(small))   #   . , ' - ; the rest)
+    grid = caps + small
     out += 't_grid: db %s\n' % ', '.join('$%02X' % enc.get(ch, 0xFF) for ch in grid)
     ng = sysj[0x4B].strip().split('  ')[0]
     out += 't_ngw: db %s, 0\n' % ', '.join('$%02X' % c for c in codes(ng))

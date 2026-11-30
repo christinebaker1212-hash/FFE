@@ -310,7 +310,19 @@ stat_isr:   push af
 .w0:        ldh a, [rSTAT]
             and 3
             jr nz, .w0
-.wr:        ld a, [hl+]
+.wr:        ldh a, [rSTAT]                  ; (each colour from H-Blank: its three writes end
+            and 3                           ;   within it or the next line's OAM scan; past it,
+            jr z, .g                        ;   the next H-Blank; in V-Blank: no more this frame)
+            dec a
+            jr z, .vb
+.x3:        ldh a, [rSTAT]
+            and 3
+            cp 3
+            jr nz, .x3
+.x0:        ldh a, [rSTAT]
+            and 3
+            jr nz, .x0
+.g:         ld a, [hl+]
             ldh [rBCPS], a
             ld a, [hl+]
             ldh [rBCPD], a
@@ -324,6 +336,12 @@ stat_isr:   push af
             ld [gr_ptr], a
             ld a, h
             ld [gr_ptr + 1], a
+            pop hl
+            pop bc
+            pop af
+            reti
+.vb:        ld a, $FF
+            ldh [rLYC], a
             pop hl
             pop bc
             pop af

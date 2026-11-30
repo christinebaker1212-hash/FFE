@@ -91,6 +91,7 @@ f_r6:       ds 1
 f_r7:       ds 1
 f_tm:       ds 1            ; the tile fld_props looked at (veh.s: snow)
 f_air:      ds 1            ; the airship's height (NES y; $4F flying)
+f_bgo:      ds 1            ; a battle asked for (f_btl; any id, 0 too)
 
 section hram, $FF90
 cmask:      ds 1            ; map coordinates' mask: $3F normal maps, $FF the world map
@@ -138,12 +139,14 @@ field_start: ld [f_map], a
             if BTLTEST                      ; (test builds: a battle at once)
             ld a, F_BTL
             ld [f_btl], a
+            ld a, 1
+            ld [f_bgo], a
             endif
             ; fall through
 ; ---- map main (0F/CA41): load the map, then the frame loop
 map_main:   call map_load
             if BTLTEST
-            ld a, [f_btl]
+            ld a, [f_bgo]
             and a
             jr z, .loop
             ld a, $20
@@ -220,13 +223,12 @@ map_main:   call map_load
             jp map_main
 .batl:      xor a                           ; $20: a battle (f_btl; random encounters: next)
             ld [f_p44], a
-            ld a, [f_btl]
+            ld a, [f_bgo]
             and a
             jp z, .mv
-            push af
             xor a
-            ld [f_btl], a
-            pop af
+            ld [f_bgo], a
+            ld a, [f_btl]
             call fcall
             db BTL_BANK
             dw battle_go
@@ -760,6 +762,8 @@ enc_pick:   ld l, a
             ld a, BD11
             call far_byte
             ld [f_btl], a
+            ld a, 1
+            ld [f_bgo], a
             ret
 ; 0F/C5AD: the encounters' random number: a walk over the table (+ or - by $F6's sign; every 256
 ; steps $F6 + 160)
@@ -2694,6 +2698,8 @@ fld_talk:   call fld_ahead
             and a
             jr z, .nb
             ld [f_btl], a
+            ld a, 1
+            ld [f_bgo], a
             ld a, $20
             ld [f_p44], a
 .nb:
@@ -3484,6 +3490,8 @@ ev_fX:      ld a, [ev_cmd]
             jr nz, .n3
             ld a, [ev_par]                  ; $F3: a battle
             ld [f_btl], a
+            ld a, 1
+            ld [f_bgo], a
             ld a, $20
             ld [f_p44], a
             ret

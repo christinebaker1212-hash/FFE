@@ -10,6 +10,7 @@ t_k:        ds 1            ; the hand: file 0-3, 4 New Game; the grid's letter
 t_m:        ds 1            ; the member being named
 t_p:        ds 1            ; the letter being written (0-5)
 t_pg:       ds 2            ; the prologue's page
+t_pc:       ds 1            ; the name grid's page (0 capitals, 1 small letters)
 
 section bank TITLE_BANK, $4000
 ; ==== from the boot
@@ -37,6 +38,7 @@ t_boot:     call t_prologue
             ld [f_ev], a
             ld [f_p44], a
             ld [f_btl], a
+            ld [f_bgo], a
             ld [f_spd], a
             ld a, 1
             ld [f_on], a
@@ -334,6 +336,7 @@ t_names:    xor a
 .m:         xor a
             ld [t_p], a
             ld [t_k], a
+            ld [t_pc], a
 .draw:      call t_ndraw
 .in:        call t_nhand
             call wait_frame
@@ -345,6 +348,13 @@ t_names:    xor a
             jr nz, .b
             bit 3, b
             jr nz, .done
+            bit 2, b                        ; Select: the other page
+            jr z, .np
+            ld a, [t_pc]
+            xor 1
+            ld [t_pc], a
+            jr .redraw
+.np:
             ld a, [t_k]
             bit 4, b
             jr z, .l
@@ -358,13 +368,13 @@ t_names:    xor a
 .u:         bit 6, b
             jr z, .s
             sub 10
-.s:         cp 80
+.s:         cp 40
             jr c, .ok
             bit 7, a
             jr nz, .neg
-            sub 80
+            sub 40
             jr .ok
-.neg:       add a, 80
+.neg:       add a, 40
 .ok:        ld [t_k], a
             jr .in
 .a:         call t_rec                      ; the letter into the name
@@ -375,9 +385,7 @@ t_names:    xor a
             jr nc, .c
             inc h
 .c:         push hl
-            ld a, [t_k]
-            ld e, a
-            ld d, 0
+            call t_gidx
             ld hl, t_grid
             add hl, de
             ld a, [hl]
@@ -432,24 +440,72 @@ t_ndraw:    FAR UI_BANK, scr_new
             ld bc, 1 * 256 + 1
             FAR UI_BANK, portrait
             pop hl
-            inc hl
-            inc hl
-            ld bc, 48 * 256 + 2
-            ld e, 6
+            inc hl                          ; the name: six places 8 pixels apart, a dash under
+            inc hl                          ;   each (the place being written gold)
+            ld c, 0
+.nl:        push bc
+            push hl
+            ld a, [hl]
+            ld [t_pg], a
+            xor a
+            ld [t_pg + 1], a
+            ld a, c
+            add a, a
+            add a, a
+            add a, a
+            add a, 52
+            ld b, a
+            push bc
+            ld c, 2
+            ld hl, t_pg
             ld a, S_WHITE
-            FAR UI_BANK, tx_n
-            ld bc, 0 * 256 + 6              ; the grid: 8 rows of 10 letters, 14 pixels apart
-            ld de, 20 * 256 + 12
+            FAR UI_BANK, tx
+            pop bc
+            ld a, [t_p]
+            cp c
+            ld a, S_DIM
+            jr nz, .du
+            ld a, S_GOLD
+.du:        ld c, 3
+            ld hl, t_dash
+            push af
+            call t_tx
+            pop af
+            pop hl
+            pop bc
+            inc hl
+            inc c
+            ld a, c
+            cp 6
+            jr nz, .nl
+            ld bc, 0 * 256 + 6              ; the grid: a page of 4 rows of 10 letters, 14 pixels
+            ld de, 20 * 256 + 12            ;   apart, a row between; the other page by Select
             FAR UI_BANK, win
+            ld hl, t_sel0
+            ld a, [t_pc]
+            and a
+            jr z, .h
+            ld hl, t_sel1
+.h:         ld bc, 20 * 256 + 16
+            ld a, S_DIM
+            call t_tx
             xor a
             ld [t_pg + 1], a
             ld e, 0
 .l:         push de
+            ld a, [t_pc]                    ; (the page's letters: + 40)
+            and a
+            ld a, e
+            jr z, .g
+            add a, 40
+.g:         ld e, a
             ld d, 0
             ld hl, t_grid
             add hl, de
             ld a, [hl]
             ld [t_pg], a
+            pop de
+            push de
             ld a, e                         ; column, row
             ld c, 0
 .dv:        cp 10
@@ -466,7 +522,8 @@ t_ndraw:    FAR UI_BANK, scr_new
             add a, 20
             ld b, a
             ld a, c
-            add a, 7
+            add a, a
+            add a, 8
             ld c, a
             ld hl, t_pg
             ld a, S_WHITE
@@ -474,9 +531,18 @@ t_ndraw:    FAR UI_BANK, scr_new
             pop de
             inc e
             ld a, e
-            cp 80
+            cp 40
             jr nz, .l
             jp t_show
+; DE = the letter under the hand in t_grid (page t_pc)
+t_gidx:     ld a, [t_pc]
+            and a
+            ld a, [t_k]
+            jr z, .x
+            add a, 40
+.x:         ld e, a
+            ld d, 0
+            ret
 t_nhand:    ld a, [t_k]                     ; on the grid: left of the letter
             ld c, 0
 .dv:        cp 10
@@ -493,21 +559,15 @@ t_nhand:    ld a, [t_k]                     ; on the grid: left of the letter
             add a, 20 - 15
             ld b, a
             ld a, c
-            add a, 7
+            add a, a
+            add a, 8
             add a, a
             add a, a
             add a, a
             sub 4
             ld c, a
             FAR UI_BANK, hand_at
-            ld a, [t_p]                     ; the second hand under the place in the name
-            ld b, a
-            add a, a
-            add a, b
-            add a, a
-            add a, 46 - 8
-            ld b, a
-            ld c, 3 * 8 - 4
+            ld b, $FF                       ; (the place: its gold dash)
             FAR UI_BANK, hand2_at
             ret
 
@@ -629,6 +689,9 @@ t_ending:   ld sp, $E000
             call t_show
 .end:       call wait_frame
             jr .end
+t_dash:     db @"-", 0
+t_sel0:     db @"SELECT: a b c", 0
+t_sel1:     db @"SELECT: A B C", 0
 t_susq:     db @"Continue from the", 0
             db @"suspend point?", 0
 ; a full-screen window
