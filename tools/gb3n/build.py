@@ -503,6 +503,9 @@ def engine_src(rom=None):
         codes.append(title.presets())
         codes.append(title.pro_data(rom))
         codes.append(ui.cfg_help_data())          # (Config's help texts: cfg.s cf_help)
+    codes.append('section bank %d, $7E00\nFD_TAB:\n' % CODE10 + ''.join(   # (uflush.s fd_scl: c x k / 4,
+        '    db %s\n' % ', '.join(str(d >> 2 if k == 1 else d >> 1 if k == 2 else d - (d >> 2))
+                               for d in range(32)) for k in (1, 2, 3)))  #   k = 1-3, as ui.s u_scale)
     codes.append('section bank %d, $5180\nwp_attr:\n    ds 576, $07' % CODE6)  # (wipe.s: the window's
                                         # attributes, palette 7; DMA source: 16-aligned, ends $53C0)
     zp = ''.join('Z_%02X = $%04X\n' % (n, 0xFFB0 + n - 0x18) for n in range(0x18, 0x60))

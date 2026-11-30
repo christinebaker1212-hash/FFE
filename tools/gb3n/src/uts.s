@@ -498,5 +498,5 @@ ut_dirty:   ld a, [u_t]
             ld [u_dhi], a
             ret
 
-section wram, $C6F7                         ; (free: after uflush.s's, before eqm.s's $C6F8)
+section wram, $C637                         ; (free: after uflush.s's, before EV_TRIG $C640)
 ut_n:       ds 1

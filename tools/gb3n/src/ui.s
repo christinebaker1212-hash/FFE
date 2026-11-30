@@ -363,7 +363,31 @@ u_pic:      ld a, [u_k]
             ret
 
 ; ---- fades: pal_sh = u_palt x k / 4 (k 4 -> 0 out, 0 -> 4 in), two frames a step
-u_fadeout:  call u_sv2
+; u_fadeoutb: a menu's change to another view - the fade-out run by the V-Blank while that view is drawn
+; (uflush.s fd_prep / fd_tick; u_flush waits for black, then flips to it). Only where what follows
+; until u_flush draws the canvas, the pool and the sprites, nothing else on the screen (VRAM, palettes,
+; the display); a menu not showing: u_fadeout.
+u_fadeoutb: ld a, [menu_on]
+            and a
+            jr z, u_fadeout
+            ld a, [uf_shok]
+            and a
+            jr z, u_fadeout
+            ld a, [uf_dark]
+            and a
+            ret nz
+            call u_fdw
+            ld a, CODE10
+            ld hl, fd_prep
+            jp far_call
+; until a background fade is done
+u_fdw:      ld a, [fd_n]
+            and a
+            ret z
+            call wait_vbl
+            jr u_fdw
+u_fadeout:  call u_fdw
+            call u_sv2
             ld hl, pal_sh                   ; (from what shows now)
             ld de, u_palt
             ld bc, 128
@@ -388,13 +412,15 @@ u_fadeout:  call u_sv2
             ld a, 1
             ldh [gr_held], a
             ret
-u_fadein:   ld a, [u_cutp]                  ; (after u_sout: the cut, no fade)
+u_fadein:   call u_fdw                      ; (a background fade not done yet: its end first)
+            ld a, [u_cutp]                  ; (after u_sout: the cut, no fade)
             and a
             jp nz, u_cut
          ld hl, pal_sh                   ; (from black)
             ld de, 128
             call memclr
-u_fadein0:  ldh a, [gr_held]                ; (the gradient back, if paused at the fade-out)
+u_fadein0:  call u_fdw
+            ldh a, [gr_held]                ; (the gradient back, if paused at the fade-out)
             and a
             jr z, .h
             xor a
@@ -1294,10 +1320,12 @@ u_flush:    ld a, [u_cutp]                  ; (a cut pending: u_sout; everything
             call u_ul
 u_flush0:   ld hl, hufl                     ; (a send running: main.s uf_vbl waits)
             set 1, [hl]
-            ld a, CODE10                    ; the new tiles (unseen)
-            ld hl, uf_prep
+            call u_grcalc                   ; (the gradient for these windows: made now, while a
+            ld a, CODE10                    ;   background fade runs; in after it)
+            ld hl, uf_prep                  ; the new tiles (unseen)
             call far_call
-            call u_grbuild                  ; (the gradient for these windows)
+            call u_grswap
+            call u_fdw                      ; (a background fade: black first)
             ld a, CODE10                    ; the canvas, pictures, sprites: one V-Blank
             ld hl, uf_final
             call far_call
@@ -1553,7 +1581,7 @@ u_grbuild:  call u_sv2
             ld b, $FF                       ;   lines' levels stepped inline - a window search and
 .row:       push hl                         ;   a division per line took a frame per screen)
             push bc
-            call .win
+            call u_grwin
             pop bc
             pop hl
 .ln:        ld a, c                         ; (line 48: the frame's sound, mid-screen as
@@ -1660,12 +1688,38 @@ u_grbuild:  call u_sv2
             dec b
             jr nz, .c
             jp u_svr
-.d:         call wait_vbl                   ; (new records: swapped inside the V-Blank, the
+.d:         ld a, [u_grsw]                  ; (u_grcalc: made, swapped later by u_grswap)
+            and a
+            jr z, u_grsw0
+            ld a, 2
+            ld [u_grsw], a
+            jp u_svr
+; u_grcalc: as u_grbuild, the new records only made (u_grsw = 2 when they differ from those shown);
+; u_grswap: then swapped in (ui.s u_flush0: made while a background fade runs, swapped once black)
+u_grcalc:   ld a, 1
+            ld [u_grsw], a
+            call u_grbuild
+            ld a, [u_grsw]
+            cp 2
+            ld a, 0
+            ld [u_grsw], a
+            ret nz
+            inc a
+            ld [u_grpend], a
+            ret
+u_grswap:   ld a, [u_grpend]
+            and a
+            ret z
+            xor a
+            ld [u_grpend], a
+            call u_sv2
+u_grsw0:    call u_fdw                      ; (a background fade: the old view's records till black)
+.w:         call wait_vbl                   ; (new records: swapped inside the V-Blank, the
             ldh a, [rLY]                    ;   first line's interrupt aimed again)
             cp 144
-            jr c, .d
+            jr c, .w
             cp 150
-            jr nc, .d
+            jr nc, .w
             ld a, 2
             ldh [rSVBK], a
             di
@@ -1686,9 +1740,9 @@ u_grbuild:  call u_sv2
             ldh [rLYC], a
             ei
             jp u_svr
-; row C / 8's window (the outermost: smallest top) -> U_GLB = its first line with a level (8 top +
+; (u_grbuild) row C / 8's window (the outermost: smallest top) -> U_GLB = its first line with a level (8 top +
 ; 3; none: $FF), U_GLV = 8 h - 6, U_GLK = its ramp (none: 0); U_GLT = $FE: the level made afresh
-.win:       ld a, $FE
+u_grwin:    ld a, $FE
             ld [U_GLT], a
             ld a, c
             srl a
@@ -1979,4 +2033,6 @@ u_eres:     ds 1
 eqx_lo:     ds 1
 eqx_hi:     ds 1
 u_pm:       ds 1                            ; (u_mjob: the member whose job-0 colours)
-
+section wram, $CC2E                         ; (free: after snd.s's o_lastv, before SD0 $CC30)
+u_grsw:     ds 1                            ; (u_grcalc: 1 making, 2 made and new)
+u_grpend:   ds 1                            ; (u_grswap: records waiting in GR_TMP)

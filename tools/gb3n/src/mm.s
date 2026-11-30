@@ -71,7 +71,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             jr z, .cfg
             and a                           ; Item: rebuilt (itm.s)
             jr nz, .ni
-            call u_fadeout
+            call u_fadeoutb                 ; (the next view drawn while this one fades: ui.s)
             call itm_open
             jp .re
 .ni:
@@ -99,7 +99,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             cp 1                            ; Magic: rebuilt (mgm.s)
             jr nz, .nm
             push bc
-            call u_fadeout
+            call u_fadeoutb
             pop bc
             ld a, b
             call mgm_open
@@ -138,7 +138,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
 .nm:        cp 3                            ; Status: rebuilt (sts.s)
             jr nz, .ns2
             push bc
-            call u_fadeout
+            call u_fadeoutb
             pop bc
             ld a, b
             call sts_open
@@ -146,7 +146,7 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
 .ns2:       cp 5                            ; Job: rebuilt (jbm.s)
             jr nz, .nj
             push bc
-            call u_fadeout
+            call u_fadeoutb
             pop bc
             ld a, b
             call jbm_open
@@ -155,14 +155,14 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
 .nj:        cp 2                            ; Equip: rebuilt (eqm.s)
             jr nz, .old2
             push bc
-            call u_fadeout
+            call u_fadeoutb
             pop bc
             ld a, b
             call eqm_open
             jp .re
 .old2:      call mn_oldsub                  ; the screens not rebuilt yet: the earlier engine's
             jp .re
-.cfg:       call u_fadeout
+.cfg:       call u_fadeoutb
             call cfg_open
             jp .re
 

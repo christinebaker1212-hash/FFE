@@ -22,9 +22,8 @@ mgm_open:   ld [mgm_m], a
             ld [mgm_cmd], a
             ld [mg_slot], a
             ld [mgm_buf], a
-.re:        call mgm_scr
-            call u_flush
-            call u_fadein
+.re:        call mgm_scr                    ; (it sends the view itself: mgm_turn, the page always
+            call u_fadein                   ;   new there; a second send cost a frame and a half)
 .l:         call mgm_chand                  ; the command hand
             call wait_vbl
             call u_keys
