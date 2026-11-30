@@ -50,7 +50,9 @@ MW_MB      = $DFBA              ;   prep: the most crumbling cells at once for W
 MW_B       = $DFBB              ;   mw_cell: the cell's column from the sweep's side
 MW_DMN     = $DFBC              ;   prep: the dying monsters' inked pixels' least / most x + y (16
 MW_DMX     = $DFBE              ;   bits; the edge runs from the first to the last + W)
-MW_FRAMES  = 78                 ; (+ the last: 79, FF3's sweep)
+MW_FRAMES  = 78                 ; (+ the last: 79, FF3's sweep over the whole area)
+MW_DF      = $DFC0              ;   the whole area's span (16 bits): the edge's speed is FF3's,
+                                ;   DF / 78 a frame, over the dying monsters' part only
 
 mon_wipe:   call mp_blank
             ld a, $B1
@@ -67,9 +69,9 @@ mon_wipe:   call mp_blank
             ld [MW_M], a
             call mw_prep
             call mw_wsel
-.f:         ld a, [MW_DS]                   ; S += (S1 - S0) / 78 (the remainder carried)
-            ld e, a
-            ld a, [MW_DS + 1]
+.f:         ld a, [MW_DF]                   ; S += DF / 78 (the remainder carried) until it has
+            ld e, a                         ;   gone S1 - S0 (owner, 2026-11-30: at the NES's speed -
+            ld a, [MW_DF + 1]               ;   a small monster had crumbled over the whole 79)
             ld d, a
             ld a, [MW_AC]
             ld l, a
@@ -90,7 +92,16 @@ mon_wipe:   call mp_blank
             jr nz, .s3
             inc hl
             inc [hl]
-.s3:        pop hl
+.s3:        ld hl, MW_DS                    ; (S1 - S0 left)
+            ld a, [hl]
+            sub 1
+            ld [hl+], a
+            ld a, [hl]
+            sbc a, 0
+            ld [hl-], a
+            or [hl]
+            pop hl
+            jr z, .last
             jr .st
 .s2:        ld a, l
             ld [MW_AC], a
@@ -100,7 +111,7 @@ mon_wipe:   call mp_blank
             ld hl, MW_N
             dec [hl]
             jr nz, .f
-            ld a, low(640)                  ; the last frame: everything passed
+.last:      ld a, low(640)                  ; the last frame: everything passed
             ld [MW_S], a
             ld a, high(640)
             ld [MW_S + 1], a
@@ -383,6 +394,15 @@ mw_wsel:    ld hl, MW_WT
             ld a, h
             sbc a, d
             ld [MW_DS + 1], a
+            ld a, [MW_W]                    ; DF = the whole area's span: 8 (24 + rows - 1) + 14 + W
+            ld e, a
+            ld d, 0
+            ld hl, 8 * (24 + BT_ROWS - 1) + 14
+            add hl, de
+            ld a, l
+            ld [MW_DF], a
+            ld a, h
+            ld [MW_DF + 1], a
             xor a
             ld [MW_AC], a
             ld [MW_AC + 1], a
