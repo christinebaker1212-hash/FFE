@@ -11,6 +11,7 @@ A_PORT     = $02            ;   portraits: palette 2
 UIG_SHARED = $4000          ; bank UIGFX_BANK: FF2's font page, codes $80-$FF (128 x 16)
 UIG_PALS   = $4900          ;   Color palettes (BG 0-7, OBJ 0-7)
 UIG_PORT   = $5000          ;   the 12 portraits (12 tiles each)
+UIG_RNG    = $4C00          ;   FF2's random number table (fix $F900, 256)
 
 section wram, $D500
 gl:         ds 16           ; number glyphs being laid out
@@ -57,7 +58,9 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             jp menu_main
 
 ; ---- a new screen: everything outside a window, no pool tiles, no hand
-scr_new:    ld hl, smap
+scr_new:    ld b, $FF
+            call hand2_at
+            ld hl, smap
             ld bc, 32 * 18
             ld a, T_OUT
             call memset
@@ -433,6 +436,42 @@ hand_put:   ld hl, oam_buf
             ld [hl+], a
             inc d
             xor a                           ; (palette 0)
+            ld [hl+], a
+            inc e
+            ld a, e
+            cp 4
+            jr nz, .e
+            ret
+.hide:      xor a
+            ld b, 16
+.h:         ld [hl+], a
+            dec b
+            jr nz, .h
+            ret
+
+; ---- a second hand (choosing a pair: Magic, Items, Order) at pixel (B, C), B = $FF: hidden; OAM 4-7
+hand2_at:   ld hl, oam_buf + 16
+            ld a, b
+            cp $FF
+            jr z, .hide
+            ld d, T_HAND
+            ld e, 0
+.e:         ld a, c
+            bit 1, e
+            jr z, .y
+            add a, 8
+.y:         add a, 16
+            ld [hl+], a
+            ld a, b
+            bit 0, e
+            jr z, .x
+            add a, 8
+.x:         add a, 8
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            inc d
+            xor a
             ld [hl+], a
             inc e
             ld a, e

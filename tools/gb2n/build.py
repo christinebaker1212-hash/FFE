@@ -178,13 +178,14 @@ def main():
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
-    for f in ('core.s', 'ui.s', 'menu.s', 'status.s'):
+    for f in ('core.s', 'ui.s', 'menu.s', 'status.s', 'magic.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += strings_source()
     r = asm(literals(src, encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
     place(banks, UIGFX, 0x4000, shared_tiles(rom))
     place(banks, UIGFX, 0x4900, palettes())
+    place(banks, UIGFX, 0x4C00, rom.bank(31)[0x3900:0x3A00])   # FF2's random number table (fix $F900)
     place(banks, UIGFX, 0x5000, portraits(rom))
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))

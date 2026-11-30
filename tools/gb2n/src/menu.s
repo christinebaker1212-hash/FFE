@@ -41,13 +41,22 @@ menu_main:  call mm_draw
             bit 0, a                        ; A: the command
             jr z, .loop
             ld a, [mm_cur]
+            cp 1                            ; Magic
+            jr z, .who
             cp 3                            ; Status
             jr nz, .loop
-            call pick_member
+.who:       call pick_member
             cp $FF
             jr z, .back
-            call status_run
-            call mm_draw
+            ld b, a
+            ld a, [mm_cur]
+            cp 1
+            ld a, b
+            jr nz, .st
+            call magic_run
+            jr .re
+.st:        call status_run
+.re:        call mm_draw
             jr .loop
 .back:      call mm_hand
             jr .loop
