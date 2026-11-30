@@ -367,7 +367,7 @@ ui_winpal:  ld a, UIGFX_BANK
 ; ==== talking with keywords (FF2's 0E/9145): Ask / Learn / Items, the mock-up's way: a small choice
 ; window over the map (right), the keyword and item lists in the bottom window, Learn's hand on the
 ; keywords in the text. Answers come from the person's script (t_resp) in FF2's text 1.
-section wram, $D498
+section wram, $D4A8
 tk_cur:     ds 1            ; the choice (0 Ask, 1 Learn, 2 Items)
 section wram, $C160 + 32 * 7 ; (shared) the list's state, past the window rows
 tk_k:       ds 1            ; the entry under the hand
