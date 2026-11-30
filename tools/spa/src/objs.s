@@ -4094,6 +4094,125 @@ ngp_3DAF6A: ld hl, $12B
             call os16
             jp obj_offkill
 
+; ---- Obj25: a platform going round a circle (Obj25_Load, sub_3D9E2F / sub_3D9E53 / sub_3D9F8B):
+; centre at its place, radius entry +7, start angle +8, a step of angle a step (backwards when entry
+; +6 = 0); solid on top; unloaded by the centre
+ngp_3D9D3A: ld e, 0
+            ld a, $46
+            call os8
+            ld de, $1F00
+            ld a, $0E
+            call os16
+            call o_ent
+            ld a, [t_ent + 8]
+            ld e, a
+            ld a, $10
+            call os8
+            ld e, 1
+            ld a, [t_ent + 6]
+            and a
+            jr nz, .d
+            ld e, -1
+.d:         ld a, $18
+            call os8
+            ld e, $10
+            ld a, $14
+            call os8
+            ld a, $12
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $40
+            call os16
+            ld a, [t_ent + 7]
+            ld e, a
+            ld d, 0
+            ld a, $44
+            call os16
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call circ_step
+            jp circ_kill
+; sub_3D9E53 (no chain): drawn, the angle on, the position, solid on top
+circ_step:  call o_anim
+            ld a, $18
+            call og8
+            ld b, a
+            ld a, $10
+            call ozf
+            ld a, [hl]
+            add a, b
+            ld [hl], a
+            call circ_pos
+            ld a, 1
+            jp pb_add
+; sub_3D9F8B: position = centre + (cos, sin) x radius at the angle
+circ_pos:   ld a, $44
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $10
+            call og8
+            call o_sine
+            push de
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            pop de
+            ld a, $40
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            jp os16
+; Obj_OffScrnKill at the centre (+3E, +40), the position kept
+circ_kill:  ld a, $12
+            call og16
+            push hl
+            ld a, $16
+            call og16
+            push hl
+            ld a, $3E
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld a, $40
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call obj_blk
+            pop de
+            push af
+            ld a, $16
+            call os16
+            pop af
+            pop de
+            push af
+            ld a, $12
+            call os16
+            pop af
+            ret nc
+            call obj_deact
+            jp obj_kill
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
