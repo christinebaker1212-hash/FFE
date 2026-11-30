@@ -386,6 +386,7 @@ veh_speed:  ld a, [f_veh]
             jr nz, .x
             ld b, 2
 .x:         ld a, b
+            and a                           ; (NC: the field reads carry as a map to load again)
             ret
 
 ; ---- 0F/E009: the party's sprite by vehicle and the vehicles parked (HL = the next OAM entry,
