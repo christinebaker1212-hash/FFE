@@ -1,0 +1,180 @@
+; FF2 native engine: Order (bank 1). Our own code, FF2's rules from its row menu (fix:F0E2-F307):
+; A puts the member under the hand in the other row (bit 0 of $6235 + 64 k: front); not while dead or
+; stone ($6101 bits 7-6). Then FF2's check (fix:F2C8): when nobody is in the front row, the first of
+; members 1-3 not dead or stone goes there, else member 4. The portraits stand left for the front row
+; and three columns further right for the back row, as FF2 slides them. Up / down round the members
+; present, B back.
+
+section wram, $D6C0
+or_k:       ds 1            ; member under the hand (kept: cursor memory)
+or_d:       ds 1            ; member being drawn
+or_r:       ds 1            ; its first row
+
+section bank 1, $7800
+order_run:  ld a, [or_k]
+            call mem_here
+            jr z, .dr
+            ld a, [or_k]
+            call next_member
+            ld [or_k], a
+.dr:        call or_draw
+.l:         call wait_frame
+            ld a, [pad_new]
+            ld b, a
+            bit 1, b
+            ret nz
+            bit 0, b
+            jr nz, .a
+            ld a, [or_k]
+            bit 7, b
+            jr z, .nd
+            call next_member
+.nd:        bit 6, b
+            jr z, .nu
+            call prev_member
+.nu:        ld [or_k], a
+            call or_hand
+            jr .l
+.a:         ld a, [or_k]                    ; (fix:F1DB)
+            call rec_k
+            inc hl
+            ld a, [hl]
+            and $C0
+            jr nz, .l
+            ld a, [or_k]
+            call or_rowp
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            call or_check
+            jr .dr
+
+; A = member -> HL = its row byte ($6235 + 64 k)
+or_rowp:    call rec_k
+            inc h
+            ld de, $35
+            add hl, de
+            ret
+
+; FF2's 'validate character rows' (fix:F2C8)
+or_check:   ld a, [save_page + $2F5]
+            bit 7, a
+            jr z, .g
+            xor a
+.g:         ld hl, save_page + $2B5
+            or [hl]
+            ld hl, save_page + $275
+            or [hl]
+            ld hl, save_page + $235
+            or [hl]
+            rra
+            ret c
+            ld hl, save_page + $101
+            ld de, save_page + $235
+            ld b, 3
+.m:         ld a, [hl]
+            and $C0
+            jr z, .set
+            push de
+            ld de, 64
+            add hl, de
+            pop de
+            ld a, e
+            add a, 64
+            ld e, a
+            jr nc, .nc
+            inc d
+.nc:        dec b
+            jr nz, .m
+.set:       ld a, 1
+            ld [de], a
+            ret
+
+or_draw:    call scr_new
+            ld b, 0
+            ld c, 0
+            ld d, 20
+            ld e, 18
+            call win
+            xor a
+            ld [or_d], a
+.m:         ld a, [or_d]
+            call mem_here
+            call z, or_member
+            ld hl, or_d
+            inc [hl]
+            ld a, [hl]
+            cp 4
+            jr nz, .m
+            call scr_show
+            ; fall through
+or_hand:    ld a, [or_k]                    ; beside the front-row portraits: x 4, y 8 + 32 k + 13
+            add a, a
+            add a, a
+            add a, a
+            add a, a
+            add a, a
+            add a, 16
+            ld c, a
+            ld b, 4
+            jp hand_at
+
+; member or_d: portrait (column 3 front, 6 back), name, row, first ailment
+or_member:  ld a, [or_d]
+            add a, a
+            add a, a
+            inc a
+            ld [or_r], a                 ; row 1 + 4 k
+            ld a, [or_d]
+            call rec_k
+            push hl
+            inc hl
+            ld a, [hl-]
+            call portrait_id
+            push af
+            ld a, [or_d]
+            call or_rowp
+            ld b, 3
+            bit 0, [hl]
+            jr nz, .f
+            ld b, 6
+.f:         pop af
+            ld hl, or_r
+            ld c, [hl]
+            call portrait
+            pop hl
+            push hl
+            inc hl
+            inc hl
+            ld b, 10
+            ld a, [or_r]
+            ld c, a
+            call put_ff2
+            ld a, [or_d]
+            call or_rowp
+            ld de, or_front
+            bit 0, [hl]
+            jr nz, .w
+            ld de, or_back
+.w:         ld h, d
+            ld l, e
+            ld b, 10
+            ld a, [or_r]
+            inc a
+            ld c, a
+            call put_str
+            pop hl
+            inc hl
+            ld a, [hl]
+            call status_word
+            ret z
+            ld a, d
+            ld b, 10
+            ld hl, or_r
+            ld c, [hl]
+            inc c
+            inc c
+            jp put_sys
+
+or_front:   db @"Front Row", 0
+or_back:    db @"Back Row", 0

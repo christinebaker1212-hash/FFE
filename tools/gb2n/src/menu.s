@@ -45,7 +45,11 @@ menu_main:  call mm_draw
             jr nz, .ni
             call items_run
             jr .re
-.ni:        cp 1                            ; Magic
+.ni:        cp 5                            ; Order
+            jr nz, .no
+            call order_run
+            jr .re
+.no:        cp 1                            ; Magic
             jr z, .who
             cp 2                            ; Equip
             jr z, .who
