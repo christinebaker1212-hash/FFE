@@ -4,7 +4,7 @@
 
 TK_NOPS    = 29
 
-section wram, $D6FA
+section wram, $D490
 t_npc:      ds 1            ; FF2's $A0
 t_ev:       ds 1            ; FF2's $6C after the script
 t_btl:      ds 1            ; a battle asked for (FF2's $6A, $44 = $20)
