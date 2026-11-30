@@ -420,39 +420,58 @@ line_out:   ld b, RH
             jr nz, line_out_n
             ld b, RW
 ; (A = the step, B = the count)
-line_out_n: ldh [t_step], a
-            call map_ofs
+line_out_n: ld c, a                          ; (column: + 64 bytes wrapping in the 2 KB; row:
+            call map_ofs                    ;   + 2 in the row's 64)
             add hl, hl
-            ld de, MAP_SLOT
-            add hl, de
+            ld a, h
+            add a, high(MAP_SLOT)
+            ld h, a
             ld a, 2
             ldh [rSVBK], a
-.n:         push hl
-            ld a, [hl+]                     ; slot (low), bit 6 of the next: in use
+            ld a, c
+            cp 1
+            jr z, .r
+.c:         ld a, [hl+]                     ; slot (low), bit 6 of the next: in use
             ld e, a
-            ld a, [hl]
+            ld a, [hl-]
             bit 6, a
-            jr z, .x
+            jr z, .cx
             and 8                           ; (bit 3: slot bit 8)
             rrca
             rrca
             rrca
+            add a, high(SLOT_REF)
             ld d, a
-            ld hl, SLOT_REF
-            add hl, de
-            dec [hl]
-.x:         pop hl
-            ldh a, [t_step]                 ; next: + 64 bytes (wrapping in the 2 KB), or + 2 in
-            cp 1                            ;   the row of 64 bytes
-            jr z, .r
-            ld de, 64
-            add hl, de
+            ld a, [de]
+            dec a
+            ld [de], a
+.cx:        ld a, l
+            add a, 64
+            ld l, a
+            jr nc, .cn
+            inc h
             ld a, h
             and $07
             or high(MAP_SLOT)
             ld h, a
-            jr .d
-.r:         ld a, l
+.cn:        dec b
+            jr nz, .c
+            jr .x
+.r:         ld a, [hl+]
+            ld e, a
+            ld a, [hl-]
+            bit 6, a
+            jr z, .rx
+            and 8
+            rrca
+            rrca
+            rrca
+            add a, high(SLOT_REF)
+            ld d, a
+            ld a, [de]
+            dec a
+            ld [de], a
+.rx:        ld a, l
             and $C0
             ld c, a
             ld a, l
@@ -460,9 +479,9 @@ line_out_n: ldh [t_step], a
             and $3F
             or c
             ld l, a
-.d:         dec b
-            jr nz, .n
-            ld a, 1
+            dec b
+            jr nz, .r
+.x:         ld a, 1
             ldh [rSVBK], a
             ret
 
