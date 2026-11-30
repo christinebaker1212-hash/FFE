@@ -540,3 +540,95 @@ t_tx:       push af
             FAR UI_BANK, tx
             pop hl
             ret
+
+; ---- the ending (event $E7, 0F/F34D): the epilogue (0E/BAAF: the script's text, two pages, each
+; held half of FF2's time, 0F/F3B0), the staff credits (0E/B9DE: 18 pages from the user's ROM, each
+; pair with the portrait FF2 shows then, 0E/BA6B), THE END (0E/BA30) to the end. Never returns
+t_ending:   ld sp, $E000
+            FAR UI_BANK, ui_restore
+            ld hl, t_epi                    ; the epilogue
+.pg:        ld a, [hl]
+            cp $FE
+            jr z, .cred
+            push hl
+            call t_page
+            pop hl
+            call t_lines
+            push hl
+            call t_show
+            ld de, 464
+            call t_wait
+            pop hl
+            jr .pg
+.cred:      xor a                           ; the credits: page k, portrait k / 2
+            ld [t_k], a
+            ld hl, t_cred
+.cl:        push hl
+            call t_page
+            ld a, [t_k]
+            srl a
+            ld b, 8
+            ld c, 3
+            FAR UI_BANK, portrait
+            pop hl
+            ld c, 9
+            ld a, [hl+]                     ; (the heading: gold)
+            ld b, a
+            ld a, S_GOLD
+            call t_tx
+            ld c, 11
+            ld a, [hl+]
+            ld b, a
+            ld a, S_WHITE
+            call t_tx
+            push hl
+            call t_show
+            ld de, 448
+            call t_wait
+            pop hl
+            ld a, [t_k]
+            inc a
+            ld [t_k], a
+            cp 18
+            jr c, .cl
+            call t_page                     ; THE END (the ROM's letters)
+            ld hl, t_thend
+            ld a, [hl+]
+            ld b, a
+            ld c, 8
+            ld a, S_GOLD
+            call t_tx
+            call t_show
+.end:       call wait_frame
+            jr .end
+; a full-screen window
+t_page:     FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 0
+            ld de, 20 * 256 + 18
+            FAR UI_BANK, win
+            ret
+; HL = a page (first row, lines x / letters / 0, $FF): drawn; HL past it
+t_lines:    ld a, [hl+]
+            ld c, a
+.ln:        ld a, [hl]
+            cp $FF
+            jr z, .x
+            ld b, a
+            inc hl
+            push bc
+            ld a, S_WHITE
+            call t_tx
+            pop bc
+            inc c
+            jr .ln
+.x:         inc hl
+            ret
+; DE frames
+t_wait:     push de
+            call wait_frame
+            pop de
+            dec de
+            ld a, d
+            or e
+            jr nz, t_wait
+            ret

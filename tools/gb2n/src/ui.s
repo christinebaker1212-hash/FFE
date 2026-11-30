@@ -134,6 +134,11 @@ ui_boot:    ld a, UIGFX_BANK                ; shared tiles -> ids $E0-$FF ($8E00
 .wv:        ld [f_veh], a
             jp field_world
             endif
+            if ENDTEST                      ; (test builds: the ending)
+            ld a, TITLE_BANK
+            ld hl, t_ending
+            jp bank_call
+            endif
             if MENUTEST                     ; (test builds: the menus on the test save)
             jp menu_main
             endif

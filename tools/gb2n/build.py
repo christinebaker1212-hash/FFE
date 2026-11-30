@@ -332,7 +332,7 @@ def main():
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
     for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
-    src += title_source(widths)
+    src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
     src += 'section bank %d, $7800\n' % VEH
     src += 'veh_face: db %s\n' % ', '.join('$%02X' % b for b in fx[0x231F:0x232F])
@@ -344,6 +344,7 @@ def main():
     if '--battle' in a: flags.add('BTLTEST')
     if '--menus' in a: flags.add('MENUTEST')
     if '--world' in a: flags.add('WTEST')
+    if '--ending' in a: flags.add('ENDTEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
         k = a.index('--sndtest')
         flags.add('SNDTEST')
@@ -399,7 +400,7 @@ def bank1_source(files):
     return '\n'.join(ram) + '\nsection bank 1, $4000\n' + '\n'.join(code) + '\n' + strings_source(False) + '\n'
 
 
-def title_source(widths):
+def title_source(widths, rom):
     """the start's texts (title.s), from the English script: the prologue (system text $49) a
     paragraph a page, wrapped to 144 pixels in the menus' letters and centred (page: first row, then
     lines: x, letters, 0; $FF ends a page, $FE the prologue); the name grid's letters (system text
@@ -427,6 +428,46 @@ def title_source(widths):
             out += '    db %d, %s, 0\n' % (x, ', '.join('$%02X' % c for c in cs))
         out += '    db $FF\n'
     out += '    db $FE\n'
+    endj = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'ending.json')))}
+    def centred(t):
+        cs = codes(t)
+        return '    db %d, %s, 0\n' % (8 + (144 - wid(cs)) // 2, ', '.join('$%02X' % c for c in cs))
+    def wrap(line):
+        words, lines, cur = line.split(' '), [], []
+        for w in words:
+            t = ' '.join(cur + [w])
+            if cur and wid(codes(t)) > 144: lines.append(' '.join(cur)); cur = [w]
+            else: cur.append(w)
+        return lines + [' '.join(cur)] if cur else lines
+    paras = [p for p in endj[0].strip().split('\n\n')]       # the epilogue: paragraphs 1-2, then 3
+    out += 't_epi:\n'                                       #   (the script's lines kept, wrapped)
+    for page in (paras[:2], paras[2:]):
+        lines = []
+        for k, para in enumerate(page):
+            if k: lines.append(' ')
+            for l in para.split('\n'): lines += wrap(l.strip())
+        out += '    db %d\n' % max(1, (18 - len(lines)) // 2)
+        out += ''.join(centred(l) for l in lines) + '    db $FF\n'
+    out += '    db $FE\n'
+    b14 = rom.bank(14)                              # the staff credits (0E/BE00, the ROM's
+    def credit(o):                                          #   letters: A = 1, $18 space)
+        s = ''
+        while b14[o]:
+            c = b14[o]; o += 1
+            s += '\n' if c == 0xFF else ' ' if c in (0, 0x18) else '.' if c == 0x1C else '(' if c == 0x1D \
+                else ')' if c == 0x1F else chr(64 + c) if 1 <= c <= 26 else '?'
+        assert '?' not in s, s
+        return s
+    def title(w): return w if w.startswith('(') else w[:1] + w[1:].lower()
+    out += 't_cred:\n'
+    for k in range(18):
+        p = b14[0x3E00 + 2 * k] | b14[0x3E01 + 2 * k] << 8
+        head, name = (credit(p - 0x8000).split('\n') + [''])[:2]
+        head = ' '.join(title(w) for w in head.split())
+        name = ' '.join(title(w) for w in name.split())
+        out += centred(head or ' ') + centred(name or ' ')
+    the_end = ''.join(' ' if c == 0 else chr(64 + c) for c in b14[0x3A64:0x3A6B])
+    out += 't_thend:\n' + centred(' '.join(title(w) for w in the_end.split()))
     grid = _re.findall(r'\{17:..\}(.)', sysj[0x46])
     assert len(grid) == 80, len(grid)
     out += 't_grid: db %s\n' % ', '.join('$%02X' % enc.get(ch, 0xFF) for ch in grid)

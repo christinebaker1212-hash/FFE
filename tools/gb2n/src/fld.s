@@ -3339,7 +3339,16 @@ ev_eX:      ld a, 1
             ld a, $80                       ; $EF: the guest leaves; rows checked (0F/F2C8)
             ld [save_page + $2F5], a
             jp rows_fix
-.n:         ret                             ; (the other animations: with their scenes)
+.n:         cp 7                            ; $E7: the ending (0F/F34D)
+            ret nz
+            call fld_fadeout
+            call fld_hide
+            xor a
+            ld [scx_v], a
+            ld [scy_v], a
+            ld a, TITLE_BANK
+            ld hl, t_ending
+            jp bank_call
 ev_shake:   ld b, 17                        ; (0F/B691: the view jerks 2 pixels, noise)
 .l:         ld a, b
             and 2
