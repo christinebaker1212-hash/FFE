@@ -1126,6 +1126,7 @@ map_load:   ld a, FD_BANK
             ld de, FD_HDR
             add hl, de
             ld a, [hl+]
+            call sgb_map                    ; (a Super Game Boy: the tile set's colours)
             push hl
             add a, a                        ; the tile set's location
             ld l, a
@@ -2960,7 +2961,9 @@ strip_one:  ld [f_vmt], a
             jp strip_send
 
 ; ---- the world map (0F/C832): its tile properties, tile set, palettes, the party, the view, song 4
-wld_load:   xor a
+wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's colours)
+            call sgb_map
+            xor a
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a

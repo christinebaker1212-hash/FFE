@@ -158,7 +158,13 @@ start:      di
             xor a
             ldh [rSCX], a
             ldh [rSCY], a
-            ld a, UI_BANK
+            ldh a, [is_cgb]                 ; not a Color: a Super Game Boy? (its border)
+            and a
+            jr nz, .nsg
+            ld a, SGB_BANK
+            ld hl, sgb_detect
+            call bank_call
+.nsg:       ld a, UI_BANK
             ld [rombank], a
             ld [MBC5_BANKL], a
             ld a, $01                       ; V-Blank interrupt only
@@ -527,6 +533,7 @@ pal_upd:    ldh a, [is_cgb]
 ; ---- the next frame: wait for the V-Blank handler, then read the joypad. The check and the halt
 ; with interrupts off: an interrupt between them cannot make the wait miss a frame.
 wait_frame: call wait_vbl
+            call sgb_tick
             ; fall through
 read_pad:   push bc
             push de

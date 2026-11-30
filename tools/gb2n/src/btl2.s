@@ -42,6 +42,8 @@ section bank BTL2_BANK, $4000
 ; are shown, the battle's song, a fade in, the party comes in from the right
 bs_open:    call bs_fadeout
             call bs_lcdoff
+            ld a, [b_id]                    ; (a Super Game Boy: the battle's colours)
+            call sgb_btl
             ld hl, oam_buf
             ld bc, 160
             xor a

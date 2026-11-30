@@ -833,7 +833,8 @@ hand2_at:   ld hl, oam_buf + 16
 
 ; ---- show the built screen: a new one faded out first; its tiles drawn and the changed ones sent,
 ; the map sent, the Color's palettes and gradient, then faded in
-scr_show:   ld a, [scr_quiet]
+scr_show:   call sgb_menu                   ; (a Super Game Boy: the menus' colours)
+            ld a, [scr_quiet]
             and a
             call z, fade_out
             ld b, $FF                       ; (the hands hidden while drawing)
