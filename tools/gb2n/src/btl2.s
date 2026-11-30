@@ -1247,6 +1247,10 @@ bs_cat:     ld a, BT_BANK
 bs_wup:     ld hl, smap + 32 * BS_WROW      ; the windows first without their texts (no old text
             ld de, $9C00                    ;   shown on tiles being drawn again)
             call bs_rows
+            ld hl, tsum + 2 * $80           ; (and every text tile sent again: never a tile kept
+            ld bc, 2 * ($E0 - $80)          ;   from an earlier message by a matching sum)
+            xor a
+            call memset
 bs_wup2:    ld a, $80
             ld [vw_base], a
             ld a, $E0
