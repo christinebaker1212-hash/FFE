@@ -824,6 +824,10 @@ gr_vbl:     ldh a, [rSVBK]
             ldh a, [pal_dirty]
             and a
             jr z, .rgo
+            ld a, b                         ; (up to 32 colours: a line or two, with the palettes
+            and $7F                         ;   by line 151 - copied with them, not a frame behind:
+            cp 33                           ;   the fades showed the windows' fill a step behind
+            jr c, .rgo                      ;   the letters, dim blue bands on the black frame)
             bit 7, b
             jr nz, .rgo
             set 7, b

@@ -76,7 +76,7 @@ u_open:     call u_fadeout
 ; drawn; the menus' layer, tiles and gradient switched on once black (u_flush0, u_opend): the field's
 ; sprites and tiles stay as they are till then
 u_openb:    ld a, CODE10
-            ld hl, fd_prep
+            ld hl, fd_open
             call far_call
             call oam_hide                   ; (the field's sprites held as shown: fd_prep)
             ld a, 2
@@ -101,7 +101,11 @@ u_opdo:     xor a
             ldh [rWX], a
             xor a
             ldh [rWY], a
-            call u_tiles
+            ld hl, ut_due                   ; (left to this when no V-Blank took them: main.s ut_vbl)
+            ld a, [hl]
+            ld [hl], 0
+            and a
+            call nz, u_tiles
             jp u_gron
 
 ; the field back: faded out, its tiles and palettes restored, faded in (u_closeb: left black, for
@@ -112,9 +116,14 @@ u_close:    call u_closeb
             ld a, 1
             ldh [rSVBK], a
             ret
-u_closeb:   call u_fadeout
+u_closeb:   ld a, CODE10                    ; (the fade-out in the background, the field's pool tiles
+            ld hl, fd_close                 ;   copied in meanwhile, when the menu shows from bank 1:
+            call far_call                   ;   uflush.s; else here)
+            ld a, [uf_dark]
+            and a
+            call z, u_fadeout
             call u_groff
-            call oam_hide
+            call fld_spr0                   ; (the menu's sprites out, the field's in: uflush.s fld_spr)
             xor a
             ld [menu_on], a
             call wait_vbl
@@ -123,8 +132,11 @@ u_closeb:   call u_fadeout
             ld a, [uf_b0]                   ; (VRAM bank 0's pool used: the field's tiles $48-$FF
             and a                           ;   there again, as load_map; the water redrawn whole)
             jr z, .nb
+            ld b, a
             xor a
             ld [uf_b0], a
+            dec b                           ; (2: copied by fd_close already)
+            jr nz, .nf
             ldh [wa_ok], a
             ldh [wa_hi], a
             ld a, [M_ENT + 2]
@@ -137,7 +149,9 @@ u_closeb:   call u_fadeout
             ld b, U_NPOOL
             xor a
             call vcopyx
+            jr .nf                          ; (font_back's tiles are among them: the same bytes)
 .nb:        call font_back
+.nf:
             call npc_gfx
             call char_gfx
             call veh_gfx

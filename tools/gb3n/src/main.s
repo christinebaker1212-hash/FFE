@@ -440,7 +440,8 @@ vblank:     push af
             res 2, a
             ldh [rLCDC], a
             call hram_dma
-.od:        call uf_vble0
+.od:        ld hl, uf_vbe                   ; (the menus' early copies: uflush.s)
+            call cx10
             ldh a, [pal_dirty]
             and a
             jr z, .np
@@ -889,10 +890,19 @@ vcopy:      cp 1                            ; (VRAM bank 1 sprite tiles: also in
             ld a, d
             cp $88
             jr nc, .nm0
-            call s16_mir
             ld a, [s16_on]
             and a
-            jr z, .nm0
+            jr nz, .s16
+            pop af                          ; (the copy first, in its V-Blank, the mirror after it:
+            push hl                         ;   made first it took the V-Blank's lines - a V-Blank
+            push de                         ;   for each of the field's people at a menu close)
+            push bc
+            call .nm
+            pop bc
+            pop de
+            pop hl
+            jp s16_mir
+.s16:       call s16_mir
             pop af
             jp s16_inv
 .nm0:       pop af
@@ -923,12 +933,7 @@ vcopy:      cp 1                            ; (VRAM bank 1 sprite tiles: also in
             ld [vc_left], a
 .d1:        push hl
             push de
-.dw:        call wait_vbl                   ; (and LY 144-147: 64 blocks end inside the V-Blank
-            ldh a, [rLY]                    ;   even after a long handler - Lot Check)
-            cp 144
-            jr c, .dw
-            cp 148
-            jr nc, .dw
+            call vc_win                     ; (a V-Blank with room for them: water.s)
             pop de
             pop hl
             ld a, h
@@ -1839,6 +1844,14 @@ far_call:   ld [fc_bank], a
             ld [MBC5_BANKL], a
             ret
 .jp:        jp hl
+; GDMA from ROM bank A in the V-Blank (HDMA1-4 and VBK set), C = blocks - 1; the interrupted code's
+; bank back (rom_bank: uflush.s ut_vbl9)
+dma_romr:   ld [$2100], a
+            ld a, c
+            ldh [rHDMA5], a
+            ld a, [rom_bank]
+            ld [$2100], a
+            ret
 ; GDMA from ROM bank A (HDMA1-4 set), C = blocks - 1, the caller's bank back (uflush.s: the
 ; pictures' tiles straight from ROM)
 dma_romb:   ld [MBC5_BANKL], a              ; (the caller has interrupts off)
@@ -1857,15 +1870,10 @@ uf_vbl:     ld hl, uf_vblb
             and a
             ret z
             jr cx10
-; (early in the V-Blank, after the sprites: while a background fade runs, the tile copies first - its
-; palette and ramp copies left them no room at the end; uflush.s uf_vble)
-uf_vble0:   ld a, [fd_n]
-            and a
-            ret z
-            ldh a, [hufl]
-            bit 0, a
-            ret z
-            ld hl, uf_vble
+; (the field's sprites before a menu's fade back to it: uflush.s fld_spr)
+fld_spr0:   ld a, CODE10
+            ld hl, fld_spr
+            jp far_call
 cx10:       ld a, [rom_bank]
             push af
             ld a, CODE10

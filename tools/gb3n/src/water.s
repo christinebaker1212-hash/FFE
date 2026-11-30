@@ -102,3 +102,19 @@ wk_new:     call wait_vbl
             jr z, .w
             ld [pad_old], a
             ret
+; (main.s vcopy) until a V-Blank has room for its next copy (64 blocks at most): begun by line 147 (up to
+; 64 blocks, 14 a line: ends inside the V-Blank even after a long handler - Lot Check), by line 150 for
+; 16 or fewer; at once in this V-Blank if it still has that room (the field's people, 16 blocks each,
+; took a V-Blank apiece at every menu close)
+vc_win:     ld a, [vc_left]
+            dec a
+            cp 16
+            ld b, 4
+            jr nc, .c
+            ld b, 7
+.c:         ldh a, [rLY]
+            sub 144
+            cp b
+            ret c
+            call wait_vbl
+            jr .c

@@ -2390,6 +2390,7 @@ uf_pics:    ld b, 0
 uf_vblb:    ld a, 151                       ; (to line 151)
             ld [uf_vend], a
             call uf_vup
+            call fp_vbl
             jp fd_tick
 uf_vble:    ldh a, [pal_dirty]              ; (early, a background fade running: to line 150, or 147
             and a                           ;   with the palettes due - their 2.4 lines after must
@@ -2408,7 +2409,14 @@ uf_vup:     ldh a, [hufl]
 .sn:
             ld a, [menu_on]
             and a
-            ret z
+            jr nz, .on
+            ld a, [u_opend]                 ; (ui.s u_openb, the field's fade black - fd_n 0 - and its
+            and a                           ;   sprites gone: bank 1's tiles from now on, while the
+            ret z                           ;   view is still drawn; not after it, as menu_on - set
+            ld a, [fd_n]                    ;   once drawn - had them wait: 5 V-Blanks at a menu
+            and a                           ;   open. Tiles are marked once their pixels are in
+            ret nz                          ;   - uts.s ut_dirty, ul.s ul_sums - so none goes early)
+.on:
             ld a, [uf_dark]                 ; (black: into bank 1, where the plain send puts the
             and a                           ;   view - its V-Blanks used while the view is drawn,
             jr nz, .dk                      ;   not waited for after)
@@ -2524,6 +2532,216 @@ uf_vup:     ldh a, [hufl]
             res 0, [hl]
 .x:         pop af
             ldh [rSVBK], a
+            ret
+
+; (V-Blank, main.s via cx10) the UI's 48 tiles (ui.s u_tiles: MENU_BANK $7000 -> VRAM bank 1 U_ICON)
+; once the field's fade is black (its sprites gone), ahead of the hidden bank's tiles: u_opdo found them
+; there instead of waiting itself for a V-Blank begun before line 148 - the handler's copies ran past
+; it, two frames lost at every menu open. 48 blocks: 3.5 lines, begun by line 148
+; fd_open (ui.s u_openb): the UI's tiles left to ut_vbl9 - into vcopy's sprite tile mirror now (WRAM 6), as
+; u_tiles' copy puts them - then the field's fade (fd_prep)
+fd_open:    ldh a, [rSVBK]                  ; (the caller's bank back for fd_prep, which keeps it)
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, MENU_BANK
+            ld hl, $7000
+            ld de, S16_MIR + 16 * $18       ; (ui.s U_ICON)
+            ld bc, 48 * 16
+            call rd_copy
+            pop af
+            ldh [rSVBK], a
+            ld a, 1
+            ld [ut_due], a
+            jp fd_prep
+; fd_close (ui.s u_closeb): the menu's fade-out in the background (fd_prep) when the field's pool tiles
+; (VRAM bank 0 $48-$FF) are not what it shows (uf_front 1) - copied in meanwhile (uf_b0 = 2), not at black
+; after a fade (three V-Blanks more of black at every close); the hidden bank's fill stopped first
+fd_close:   ld a, [menu_on]
+            and a
+            ret z
+            ld a, [uf_shok]
+            and a
+            ret z
+            ld a, [uf_front]
+            and a
+            ret z
+            ld a, [uf_dark]
+            and a
+            ret nz
+            call fd_wait
+            ldh a, [rSVBK]
+            push af
+            ld hl, hufl
+            res 0, [hl]
+            call fd_prep
+            ld a, [uf_b0]
+            and a
+            jr z, .w
+            ld a, 2
+            ld [uf_b0], a
+            xor a
+            ldh [wa_ok], a
+            ldh [wa_hi], a
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [M_ENT + 2]               ; (the job: fp_vbl's, in the V-Blanks after the fade's
+            ld [fp_bank], a                 ;   palettes - the handler leaves no V-Blank start to
+            ld a, [M_ENT + 3]               ;   a copy waiting here)
+            add a, high(16 * U_T0)
+            ld [fp_src + 1], a
+            ld a, low(16 * U_T0)
+            ld [fp_src], a
+            ld [fp_dst], a
+            ld a, high($8000 + 16 * U_T0)
+            ld [fp_dst + 1], a
+            ld a, U_NPOOL
+            ld [fp_n], a
+.w:         call fd_wait
+            ld a, [fp_n]                    ; (what the V-Blanks had no room for: now, black)
+            and a
+            jr z, .x
+            ld b, a
+            xor a
+            ld [fp_n], a
+            ld a, [fp_bank]
+            ld [vc_src], a
+            ld a, [fp_src]
+            ld l, a
+            ld a, [fp_src + 1]
+            ld h, a
+            ld a, [fp_dst]
+            ld e, a
+            ld a, [fp_dst + 1]
+            ld d, a
+            xor a
+            call vcopyx
+.x:         pop af
+            ldh [rSVBK], a
+            ret
+; (ui.s u_closeb, the menu black) the menu's sprites hidden and the field's put in their place, as the main
+; loop draws them - the party, the guest, the people (not moved), the vehicles, a world map's objects - so
+; they fade in with the map (they appeared after the fade-in, once the main loop ran)
+fld_spr:    call oam_hide
+            ldh a, [rSVBK]
+            push af
+            ld a, 1
+            ldh [rSVBK], a
+            call calc_pp
+            call make_oam
+            call g_draw
+            call npc_drawall
+            call veh_late
+            ldh a, [is_world]
+            and a
+            jr z, .x
+            ld a, CODE6
+            ld hl, w_objs
+            call far_call
+.x:         pop af
+            ldh [rSVBK], a
+            ret
+; (V-Blank, uf_vblb: after the fade's palettes) fd_close's job: as many blocks as fit by line 151 (14 a
+; line), ROM bank fp_bank fp_src -> VRAM bank 0 fp_dst
+fp_vbl:     ld a, [fp_n]
+            and a
+            ret z
+            ldh a, [rLY]
+            cp 144
+            ret c
+            ld c, a
+            ld a, 150
+            sub c
+            ret c
+            ret z
+            ld b, a                         ; B = lines left before 151
+            xor a
+.m:         add a, 14
+            dec b
+            jr nz, .m
+            sub 2
+            ld b, a                         ; B = the room (blocks)
+            ld a, [fp_n]
+            cp b
+            jr c, .k
+            ld a, b
+.k:         ld c, a                         ; C = the blocks now
+            ld a, [fp_src + 1]
+            ldh [rHDMA1], a
+            ld a, [fp_src]
+            ldh [rHDMA2], a
+            ld a, [fp_dst + 1]
+            ldh [rHDMA3], a
+            ld a, [fp_dst]
+            ldh [rHDMA4], a
+            xor a
+            ldh [rVBK], a
+            push bc
+            dec c
+            ld a, [fp_bank]
+            call dma_romr
+            pop bc
+            ld a, [fp_n]
+            sub c
+            ld [fp_n], a
+            ld a, c                         ; DE = 16 C
+            swap a
+            ld d, a
+            and $F0
+            ld e, a
+            ld a, d
+            and $0F
+            ld d, a
+            ld hl, fp_src
+            call .ad
+            ld hl, fp_dst
+.ad:        ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl], a
+            ret
+; (V-Blank, main.s via cx10, after the sprites) the UI's tiles (ut_vbl9), then while a background fade
+; runs the hidden bank's tiles first - its palette and ramp copies left them no room at the end (uf_vble)
+uf_vbe:     ld a, [ut_due]
+            and a
+            call nz, ut_vbl9
+            ld a, [fd_n]
+            and a
+            ret z
+            ldh a, [hufl]
+            bit 0, a
+            ret z
+            jp uf_vble
+ut_vbl9:    ld a, [fd_n]                    ; (the fade's end: fd_n set before ut_due, 0 at black;
+            and a                           ;   uf_dark alone is left 1 on the field by map loads)
+            ret nz
+            ld a, [uf_dark]
+            and a
+            ret z
+            ldh a, [rLY]
+            cp 144
+            ret c
+            cp 148
+            ret nc
+            xor a
+            ld [ut_due], a
+            ld a, $70
+            ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, high($8000 + 16 * $18)           ; (ui.s U_ICON)
+            ldh [rHDMA3], a
+            ld a, low($8000 + 16 * $18)
+            ldh [rHDMA4], a
+            ld a, 1
+            ldh [rVBK], a
+            ld c, 47
+            ld a, MENU_BANK
+            call dma_romr
+            xor a
+            ldh [rVBK], a
             ret
 
 ; ---- the background fade (owner: "No loads should be present ANYWHERE for ANY menu"): a menu change's
@@ -3279,3 +3497,9 @@ mc_drawn:   ds 1                            ; (mn_drawc: 1 drawn afresh, to be k
 mc_ns:      ds 1                            ; (mc_begin: the slots the view shows)
 u_ulskip:   ds 1                            ; (ui.s u_ul: the outlines already in the canvas)
 pal_late:   ds 1                            ; (main.s vblank: the palettes put off once, too late)
+ut_due:     ds 1                            ; (ut_vbl9: the UI's tiles to copy once black)
+section wram, $C638                         ; (free: after uts.s's ut_n, before main.s EV_TRIG $C640)
+fp_n:       ds 1                            ; (fd_close / fp_vbl: the field's pool tiles still to copy,
+fp_bank:    ds 1                            ;   from ROM bank fp_bank fp_src to VRAM bank 0 fp_dst)
+fp_src:     ds 2
+fp_dst:     ds 2

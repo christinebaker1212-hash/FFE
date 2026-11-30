@@ -483,6 +483,26 @@ s16_mir:    push bc
             ld d, a
             ldh a, [rSVBK]
             ld c, a
+            ld a, h                         ; (a source outside $D000-$DFFF - ROM, WRAM 0: WRAM 6
+            and $F0                         ;   selected once; with the bank switched for every two
+            cp $D0                          ;   bytes, the field's tiles took most of a frame at
+            jr z, .t                        ;   every menu close)
+            ld a, 6
+            ldh [rSVBK], a
+.f:         ld a, [hl+]                     ; (a byte a pass: tiles are 16-byte aligned here)
+            ld [de], a
+            inc de
+            ld a, e
+            and $0F
+            jr nz, .f
+            ld a, d
+            cp $E0
+            jr nc, .fx
+            dec b
+            jr nz, .f
+.fx:        ld a, c
+            ldh [rSVBK], a
+            jr .x
 .t:         push bc
             ld b, 8
 .r:         ld a, [hl+]
