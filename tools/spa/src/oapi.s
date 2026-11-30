@@ -552,6 +552,18 @@ o_sine:     ld [sn_ang], a
             ld a, [sn_c + 1]
             ld h, a
             ret
+; sub_2915B7: the angle of (HL, DE) -> A
+o_atan:     ld a, l
+            ld [at_x], a
+            ld a, h
+            ld [at_x + 1], a
+            ld a, e
+            ld [at_y], a
+            ld a, d
+            ld [at_y + 1], a
+            ld hl, atan
+            ld a, 1
+            jp far_call
 ; ConvertToScrPos: the object's position -> o_sx, o_sy (screen)
 o_scr:      ld a, $12
             call og16
@@ -632,6 +644,44 @@ o_new:      ldh a, [hbank]
 
 ; PlaySound HL: the sound driver comes with the music (task S9); nothing yet
 snd_play:   ret
+
+; ---- the puzzle parts (PuzzleMemory: a byte per part, $FF not found, $FE found; WRAM 7 $D000; the
+; save keeps it, with the sound driver's task S9)
+PUZMEM     = $D000
+puz_init:   ld a, 7
+            ldh [rSVBK], a
+            ld hl, PUZMEM
+            ld a, $FF
+.f:         ld [hl+], a
+            bit 0, h
+            jr z, .f
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+; CheckPuzzlePart A -> Z: not found yet (object service: WRAM 4 after)
+puz_chk:    ld l, a
+            ld h, high(PUZMEM)
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl]
+            cp $FF
+            push af
+            ld a, 4
+            ldh [rSVBK], a
+            pop af
+            ret
+; SetPuzzlePart A
+puz_set:    ld l, a
+            ld h, high(PUZMEM)
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl]
+            cp $FF
+            jr nz, .x
+            ld [hl], $FE
+.x:         ld a, 4
+            ldh [rSVBK], a
+            ret
 
 ; SetRNGState HL (0: $1999)
 rng_seed:   ld a, h

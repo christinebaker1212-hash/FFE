@@ -1332,7 +1332,8 @@ ngp_3D3106: ld de, 0
 .up:        ld a, $41
             call os8
 .draw:      call o_anim
-            jp bad_coll
+            call bad_coll
+            ret
 
 ; ---- the HUD (DoHUD_Main, story mode: ShowHUD_Time, ShowHUD_Rings, ShowHUDLifes): sprites at fixed
 ; screen places; the lives at the screen's bottom (NGPC y 148: 8 lines higher on the GBC's 144)
@@ -1870,6 +1871,911 @@ w_dinit:    ld hl, $81
             ld a, $18
             jp o_putspr
 
+; ---- Obj0D: a puzzle part (Obj0D_Load; story mode). Entry +6: its number; gone when found already
+ngp_3D70D4: call o_ent
+            ld a, [t_ent + 6]
+            call puz_chk
+            jr z, .new
+            call obj_deact_gone
+            jp obj_kill
+.new:       ld hl, $89                      ; (the base's palette)
+            ld a, 1
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call obj_offkill
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .draw
+            call o_touch
+            jr nc, .draw
+            ld hl, $A4                      ; (puzzle part collected)
+            call snd_play
+            call o_ent
+            ld a, [t_ent + 6]
+            call puz_set
+            call obj_deact_gone
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            jp ring_sparkle
+.draw:      jp o_anim
+
+; RingSparkles: the sparkle (AniScr_39C1C8, palette $1B), then gone
+SPARKLE    = $39C1C8
+ring_sparkle:
+            ld e, $10
+            ld a, $14
+            call os8
+            xor a
+            call pal_rem
+            ld hl, $1B
+            xor a
+            call o_pal
+            ld hl, SPARKLE & $FFFF
+            ld b, SPARKLE >> 16
+            call o_script
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call o_anim
+            ret nc
+            jp obj_kill
+
+; ---- a thrown object (the parent's AddObjToGblList, then sub_3D3AF5 / sub_3D3B56 / sub_3D3AF9 on the
+; child; its program loc_3D3AC6). HL = a parameter block (this bank): palette id (2), X / Y offset (2 + 2;
+; mirrored with the parent), priority (2), steps to live (2; $FFFF for ever), flags XOR (1; with the
+; parent's mirror bits), X / Y speed (2 + 2), gravity (2), lowest Y speed (2; 0 none), script (3).
+; Carry: no free slot. Child: +38 / +3A palettes, +3C lowest speed, +3E life, +40 the script
+shoot:      ld b, h
+            ld c, l
+            ld hl, proj
+            push bc
+            call o_new
+            pop bc
+            ret c
+            ld a, e
+            ld [sh_c], a
+            ld a, d
+            ld [sh_c + 1], a
+            ld a, $38                       ; palettes
+            call chf
+            call cpw
+            inc hl
+            ld a, $FF
+            ld [hl+], a
+            ld [hl], a
+            ld a, [bc]                      ; X: the parent's + the offset (- when mirrored)
+            inc bc
+            ld e, a
+            ld a, [bc]
+            inc bc
+            ld d, a
+            ld a, $14
+            call og8
+            bit 7, a
+            call nz, negde
+            ld a, $12
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $12
+            call chf
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ld a, [bc]                      ; Y (- when flipped)
+            inc bc
+            ld e, a
+            ld a, [bc]
+            inc bc
+            ld d, a
+            ld a, $14
+            call og8
+            bit 6, a
+            call nz, negde
+            ld a, $16
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call chf
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ld a, $0E                       ; priority, life
+            call chf
+            call cpw
+            ld a, $3E
+            call chf
+            call cpw
+            ld a, $14                       ; flags
+            call og8
+            and $C0
+            ld e, a
+            ld a, [bc]
+            inc bc
+            xor e
+            ld e, a
+            ld a, $14
+            call chf
+            ld [hl], e
+            ld a, $1A                       ; speeds, gravity, the lowest speed, the script
+            call chf
+            call cpw
+            ld a, $1C
+            call chf
+            call cpw
+            ld a, $18
+            call chf
+            call cpw
+            ld a, $3C
+            call chf
+            call cpw
+            ld a, $40
+            call chf
+            call cpw
+            inc hl
+            ld a, [bc]
+            ld [hl], a
+            and a
+            ret
+; the child's field A -> HL
+chf:        ld l, a
+            ld a, [sh_c]
+            or l
+            ld l, a
+            ld a, [sh_c + 1]
+            ld h, a
+            ret
+; [HL] <- word [BC], BC += 2 (HL at its second byte)
+cpw:        ld a, [bc]
+            inc bc
+            ld [hl+], a
+            ld a, [bc]
+            inc bc
+            ld [hl], a
+            ret
+; loc_3D3A56: launched at angle +10, speed +18 (DoSineLookup; mirrored / flipped with its flags)
+proj_ang:   ld a, $18
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $10
+            call og8
+            call o_sine
+            ld a, $14
+            call og8
+            ld b, a
+            bit 7, b
+            jr z, .x
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc h
+            ld h, a
+.x:         bit 6, b
+            call nz, negde
+            push de
+            ld d, h
+            ld e, l
+            ld a, $1A
+            call os16
+            pop de
+            ld a, $1C
+            call os16
+            ld de, 0
+            ld a, $18
+            call os16
+            ld a, $3C
+            call os16
+            jr proj.p
+proj:       ld a, $14                       ; mirrored: X speed the other way
+            call og8
+            bit 7, a
+            jr z, .p
+            ld a, $1A
+            call ozf
+            xor a
+            sub [hl]
+            ld [hl+], a
+            ld a, 0
+            sbc [hl]
+            ld [hl], a
+.p:         ld a, $3A                       ; (sub_3D3B39) the palettes
+            call og16
+            ld a, h
+            and l
+            inc a
+            jr z, .p0
+            ld a, 1
+            call o_pal
+.p0:        ld a, $38
+            call og16
+            xor a
+            call o_pal
+            ld a, $40
+            call ozf
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld b, [hl]
+            ld h, d
+            ld l, e
+            call o_script
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, $18                       ; Y speed + gravity, not below the lowest
+            call og16
+            ld b, h
+            ld c, l
+            ld a, $1C
+            call og16
+            add hl, bc
+            push hl
+            ld a, $3C
+            call og16
+            ld d, h
+            ld e, l
+            pop hl
+            ld a, d
+            or e
+            jr z, .st
+            call cps
+            jr nc, .st
+            ld h, d
+            ld l, e
+.st:        ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            call obj_addspd
+            call o_anim
+            ld a, $3E                       ; its life
+            call og16
+            ld a, h
+            and l
+            inc a
+            jr z, .hit
+            dec hl
+            ld a, h
+            or l
+            jp z, obj_kill
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+.hit:       ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .on
+            call o_hurt
+            jr nc, .on
+            ld a, 8                         ; (the parent's +0C: $80)
+            call og16
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], $80
+.on:        call is_on_screen
+            ret nc
+            jp obj_kill
+
+; ---- Obj1D: Coconuts (Obj1D_Load). Climbs up and down its tree (sub_3D3331: a run of 12 x
+; byte_3D31B0[n] steps each way), turns to the player after 30 steps, and in its throwing pattern
+; (entry +6: 0-2, +7 bit 0) throws a coconut at a player within 96 x 100 px
+COCOSTEPS  = $3D31B0
+COCOTHROW  = $3D33F8               ; AniScr_3D33F8
+ngp_3D31C2: ld e, 0
+            ld a, $3E
+            call os8
+            ld a, $3F
+            call os8
+            ld a, $42
+            call os8
+            ld a, $44
+            call os8
+            ld a, $45
+            call os8
+            ld e, $0C
+            ld a, $43
+            call os8
+            ld e, $1E
+            ld a, $46
+            call os8
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $40
+            call os8
+            ld a, [t_ent + 7]
+            and 1
+            ld e, a
+            ld a, $41
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call bad_coll
+            call coco_turn
+            ld a, $45                       ; turning: 30 steps after the player went past
+            call og8
+            and a
+            jr nz, .f1
+            ld a, $46
+            call ozf
+            dec [hl]
+            jr nz, .f2
+            ld a, $14
+            call ozf
+            res 7, [hl]
+            jr .f2
+.f1:        dec a
+            jr nz, .f2
+            ld a, $46
+            call ozf
+            dec [hl]
+            jr nz, .f2
+            ld a, $14
+            call ozf
+            set 7, [hl]
+.f2:        ld a, $12                       ; the player's side
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            ld l, a
+            ld a, [P_X + 1]
+            ld h, a
+            call cps
+            sbc a, a                        ; (C = $FF: the player on the left)
+            ld c, a
+            ld a, $45
+            call ozf
+            inc c
+            jr z, .lft
+            ld a, [hl]
+            and a
+            jr nz, .r1
+            ld a, $46
+            call ozf
+            ld [hl], 30
+            ld a, $45
+            call ozf
+.r1:        ld [hl], 1
+            jr .climb
+.lft:       ld a, [hl]
+            dec a
+            jr nz, .l1
+            ld a, $46
+            call ozf
+            ld [hl], 30
+            ld a, $45
+            call ozf
+.l1:        ld [hl], 0
+.climb:     ld a, $42                       ; climbing unless throwing
+            call ozf
+            ld a, [hl]
+            and a
+            jr z, .cl
+            dec [hl]
+            jr .thr
+.cl:        ld a, $3E
+            call og8
+            ld de, 1
+            and a
+            jr z, .up
+            ld de, -1
+.up:        ld a, $16
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld a, $43
+            call ozf
+            dec [hl]
+.thr:       ld a, $12                       ; |player - X| < $60, |player - Y| < 100, +42 = $0F
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            ld l, a
+            ld a, [P_X + 1]
+            ld h, a
+            call absdiff
+            ld de, $60
+            call cps
+            jr nc, .draw
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_Y]
+            ld l, a
+            ld a, [P_Y + 1]
+            ld h, a
+            call absdiff
+            ld de, 100
+            call cps
+            jr nc, .draw
+            ld a, $42
+            call og8
+            cp $0F
+            jr nz, .draw
+            ld hl, coco_nut
+            call shoot
+            ld hl, COCOTHROW & $FFFF
+            ld b, COCOTHROW >> 16
+            call o_script
+.draw:      jp o_anim
+coco_nut:   dw $84, -4, -2, $2200, $FFFF
+            db $18
+            dw -$180, $100, -$50, -$700
+            dw $340C
+            db $3D
+; HL - DE -> |HL| (signed)
+absdiff:    ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            bit 7, h
+            ret z
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc h
+            ld h, a
+            ret
+; sub_3D3331: a run done: the next (12 x byte_3D31B0[+3F]), the other way; +44 counts 1-6 and the
+; pattern (+40, +41) picks the runs that end in a throw (+42 = $14)
+coco_turn:  ld a, $43
+            call og8
+            and a
+            ret nz
+            ld a, $3F
+            call og8
+            ld l, a
+            ld h, 0
+            ld de, COCOSTEPS & $FFFF
+            add hl, de
+            ld b, COCOSTEPS >> 16
+            call ngp_get4
+            ld a, [pt_buf]
+            ld b, a                         ; x 12
+            add a, a
+            add a, b
+            add a, a
+            add a, a
+            ld e, a
+            ld a, $43
+            call os8
+            ld a, $3E
+            call ozf
+            ld a, [hl]
+            and 1
+            xor 1
+            ld [hl], a
+            ld a, $44
+            call ozf
+            ld a, [hl]
+            cp 6
+            jr nz, .i
+            xor a
+.i:         inc a
+            ld [hl], a
+            ld a, $3F
+            call ozf
+            ld a, [hl]
+            inc a
+            cp 18
+            jr nz, .j
+            xor a
+.j:         ld [hl], a
+            ld a, $44
+            call og8
+            ld c, a                         ; C = +44
+            ld a, $41
+            call og8
+            ld b, a                         ; B = +41
+            ld a, $40
+            call og8
+            cp 1
+            jr z, .m1
+            cp 2
+            jr z, .m2
+            ld a, c                         ; mode 0: +44 mod 6 = +41
+            cp 6
+            jr nz, .m0
+            xor a
+.m0:        cp b
+            ret nz
+            jr .throw
+.m1:        ld a, b                         ; mode 1: +41 = 0 even, 1 odd; then not when
+            and a                           ;   +44 mod 6 + +41 = 4
+            ld a, c
+            jr nz, .o1
+            bit 0, a
+            ret nz
+            jr .d1
+.o1:        bit 0, a
+            ret z
+.d1:        cp 6
+            jr nz, .d2
+            xor a
+.d2:        add a, b
+            cp 4
+            ret z
+            jr .throw
+.m2:        ld a, b                         ; mode 2: +41 = 0 even, 1 odd
+            and a
+            ld a, c
+            jr nz, .o2
+            bit 0, a
+            ret nz
+            jr .throw
+.o2:        bit 0, a
+            ret z
+.throw:     ld e, $14
+            ld a, $42
+            jp os8
+
+; ---- Obj21: Buzzer (Obj21_Load). Flies at 1.5 px a step for 2/3 x entry +6 steps, turns (10 + 10),
+; and back; when the player is at its firing angle (atan $AB, mirrored $D5, +/- 8) it stops,
+; and after 10 steps fires a bullet (2 px a step at angle $A0), waits 18 and flies on
+BUZFLY     = $3D3595               ; AniScr_3D3595
+BUZTURN    = $3D35AD
+BUZAIM     = $3D35CD
+ngp_3D3432: ld e, $10
+            ld a, $14
+            call os8
+            call o_ent
+            ld a, [t_ent + 6]               ; 256 x +6 / $180 = 2/3 x +6
+            ld h, a
+            ld l, 0
+            ld de, $180
+            call div_hd
+            ld e, l
+            ld a, $41
+            call os8
+            srl e
+            ld a, $3F
+            call os8
+            ld de, -$180
+            ld a, $1A
+            call os16
+            ld de, 0
+            ld a, $1C
+            call os16
+            ld e, 0
+            ld a, $3E
+            call os8
+            jr buz_fly.set
+buz_tail:   call o_anim                     ; (loc_3D314C)
+            call bad_coll
+            ret
+buz_flip:   ld e, 0                         ; loc_3D3462: the other way
+            ld a, $3E
+            call os8
+            call negx
+            ld a, $14
+            call ozf
+            ld a, [hl]
+            xor $80
+            ld [hl], a
+            ld e, $0A
+            ld a, $3F
+            call os8
+            ld hl, .w
+            ld a, OBJB
+            call obj_setprg
+.w:         ld a, $3F
+            call ozf
+            dec [hl]
+            jr nz, buz_tail
+            ld a, $41
+            call og8
+            ld e, a
+            ld a, $3F
+            call os8
+            ld hl, BUZFLY & $FFFF
+            ld b, BUZFLY >> 16
+            call o_script
+buz_fly:
+.set:       ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, $3E                       ; (fired: on to the turn)
+            call og8
+            dec a
+            jr z, .mv
+            ld a, $12                       ; the player at the firing angle?
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            sub e
+            ld c, a
+            ld a, [P_X + 1]
+            sbc d
+            ld b, a
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_Y]
+            add a, $0A
+            ld l, a
+            ld a, [P_Y + 1]
+            adc a, 0
+            ld h, a
+            ld a, l
+            sub e
+            ld e, a
+            ld a, h
+            sbc d
+            ld d, a
+            ld h, b
+            ld l, c
+            call o_atan
+            ld c, a
+            ld a, $14
+            call og8
+            ld b, $AB
+            bit 7, a
+            jr z, .an
+            ld b, $D5
+.an:        ld a, c
+            sub b
+            add a, 8
+            cp $10
+            jr c, buz_aim
+.mv:        call obj_addspd
+            ld a, $3F
+            call ozf
+            dec [hl]
+            jr nz, buz_tail
+            ld hl, BUZTURN & $FFFF
+            ld b, BUZTURN >> 16
+            call o_script
+            ld e, $0A
+            ld a, $3F
+            call os8
+            ld hl, .tw
+            ld a, OBJB
+            call obj_setprg
+.tw:        ld a, $3F
+            call ozf
+            dec [hl]
+            jr nz, buz_tail
+            ld hl, buz_flip
+            ld a, OBJB
+            call obj_setprg
+            jr buz_tail
+buz_aim:    ld e, 1                         ; loc_3D34FC: aims 10 steps, fires
+            ld a, $3E
+            call os8
+            ld hl, BUZAIM & $FFFF
+            ld b, BUZAIM >> 16
+            call o_script
+            ld e, $0A
+            ld a, $40
+            call os8
+            ld hl, .w
+            ld a, OBJB
+            call obj_setprg
+.w:         ld a, $40
+            call ozf
+            dec [hl]
+            jr nz, buz_tail
+            ld hl, buz_shot
+            call shoot
+            jr c, .n
+            ld a, $18                       ; (sub_3D3B63: speed 2, angle $A0; launched by angle)
+            call chf
+            ld [hl], $00
+            inc hl
+            ld [hl], $02
+            ld a, $10
+            call chf
+            ld [hl], $A0
+            xor a
+            call chf
+            ld [hl], low(proj_ang)
+            inc hl
+            ld [hl], high(proj_ang)
+.n:         ld e, $12
+            ld a, $40
+            call os8
+            ld hl, .w2
+            ld a, OBJB
+            call obj_setprg
+.w2:        ld a, $40
+            call ozf
+            dec [hl]
+            jr nz, buz_tail
+            ld hl, BUZFLY & $FFFF
+            ld b, BUZFLY >> 16
+            call o_script
+            ld hl, buz_fly.run
+            ld a, OBJB
+            call obj_setprg
+            jr buz_tail
+buz_shot:   dw $84, $0A, -$0A, $2200, $FFFF
+            db $18
+            dw 0, 0, 0, 0
+            dw $35BD
+            db $3D
+; HL / DE (16-bit, unsigned) -> HL
+div_hd:     ld b, h
+            ld c, l
+            ld hl, 0
+            ld a, 16
+.d:         sla c
+            rl b
+            rl l
+            rl h
+            push af
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            jr nc, .s
+            add hl, de
+            pop af
+            jr .n
+.s:         pop af
+            inc c
+.n:         dec a
+            jr nz, .d
+            ld h, b
+            ld l, c
+            ret
+
+; ---- Obj22: a corkscrew trigger (Obj22_Load): a 16 px line; the player crossing it between its Y and
+; Y + 15, moving the way he faces: on path 1 going in (entry +6: 0 to the right, else to the left)
+; the corkscrew starts; on path 0 the path toggles and he walks / rolls on (the corkscrew's end)
+CORKBDY    = $3D4FEC
+ngp_3D4FF2: ld hl, CORKBDY & $FFFF
+            ld b, CORKBDY >> 16
+            ld a, $2E
+            call o_set3
+            ld a, [P_X]
+            ld e, a
+            ld a, [P_X + 1]
+            ld d, a
+            ld a, $3E
+            call os16
+            call o_ent
+            ld e, 0
+            ld a, [t_ent + 6]
+            and a
+            jr z, .d
+            dec e
+.d:         ld a, $42
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call obj_offkill
+            ld a, $3E                       ; the player's X: last step's, now
+            call og16
+            ld b, h
+            ld c, l
+            ld a, [P_X]
+            ld e, a
+            ld a, [P_X + 1]
+            ld d, a
+            ld a, $3E
+            call os16
+            ld a, $12                       ; crossed: (X - now) and (X - before) of other signs
+            call og16
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            ld d, a
+            ld a, l
+            sub c
+            ld a, h
+            sbc b
+            xor d
+            bit 7, a
+            ret z
+            ld a, $16                       ; Y < the player's Y <= Y + 15
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_Y]
+            ld l, a
+            ld a, [P_Y + 1]
+            ld h, a
+            call cps                        ; (player < Y: out)
+            ret c
+            ld a, l
+            cp e
+            jr nz, .y1
+            ld a, h
+            cp d
+            ret z
+.y1:        push hl
+            ld hl, 15
+            add hl, de
+            pop de
+            call cps                        ; (Y + 15 < player: out)
+            ret c
+            ld a, [P_SF]                    ; moving the way he faces
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [P_XSP + 1]
+            xor b
+            bit 7, a
+            ret nz
+            ld a, $12                       ; which way through
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            sub e
+            ld a, [P_X + 1]
+            sbc d
+            ld b, a
+            ld a, $42
+            call og8
+            xor b
+            bit 7, a
+            ld a, [P_PLANE]
+            jr nz, .back
+            bit 0, a
+            jr z, .tog
+            ld a, $12                       ; in: the corkscrew from here
+            call og16
+            ld a, l
+            ld [cs_x], a
+            ld a, h
+            ld [cs_x + 1], a
+            ld a, $16
+            call og16
+            ld a, l
+            ld [cs_y], a
+            ld a, h
+            ld [cs_y + 1], a
+            ld hl, plr_cork
+            ld a, 1
+            jp far_call
+.back:      bit 0, a
+            ret nz
+.tog:       xor 1
+            ld [P_PLANE], a
+            ld hl, plr_corkend
+            ld a, 1
+            jp far_call
+
 section wram, $C300
+sh_c:       ds 2
 hud_pal:    ds 1
 hud_red:    ds 1

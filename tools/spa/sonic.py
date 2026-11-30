@@ -40,6 +40,7 @@ SCRIPTS = {
     'spindash': 0x198BAA, 'lookup': 0x198BC6, 'dying': 0x198950, 'drown': 0x198956,
     'hurt': 0x19893D, 'spring1': 0x198A68, 'spring2': 0x198A85, 'spring2l': 0x198AD1,
     'walkup': 0x198963, 'pipe': 0x1A0306,
+    'corkr': 0x19A014, 'corkl': 0x19A0D5,        # PAniList_CorkR / L: 16 entries of 5 bytes
 }
 
 # composite colour codes: 1-3 part 1 (palette colours 1-3), 4-6 part 2

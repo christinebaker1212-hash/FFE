@@ -11,6 +11,7 @@ game_start: xor a
             ld [lives], a
             ld a, START_LEVEL
             ld [cur_level], a
+            call puz_init
             ldh a, [rDIV]                   ; InitializeRNG (the clock's minutes / seconds there)
             ld h, a
             ldh a, [vbl_cnt]

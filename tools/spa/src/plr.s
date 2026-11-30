@@ -873,6 +873,281 @@ mul8:       ld hl, 0
 ; a spark at the player (type 3's)
 plr_spark:  ret
 
+; ---- corkscrews (Plr_CScrewStart, Plr_CScrewRight / Left, Plr_CScrewYPos, Plr_CScrewSetX,
+; Plr_CScrewFall): from a corkscrew trigger (Obj22) at 7 px a step or more on the ground; X goes on
+; at the X speed (slowing by $20 a step unless held forward, $10 rolling), Y follows a sine bump of
+; 48 px over each 240 px from the start (+2A, +2C); the frame from the corkscrew tables; below
+; 7 px a step, or pressing against it, the player falls off
+CORKR_T    = $39A075               ; word_39A075 / word_39A136: the frames by 16 px
+CORKL_T    = $39A136
+plr_cork:   ld a, [death]                   ; (far_call: cs_x, cs_y the trigger's position)
+            and a
+            ret nz
+            ld a, [P_FL]
+            bit 1, a
+            ret nz
+            ld a, [P_XSP + 1]
+            ld h, a
+            ld a, [P_XSP]
+            ld l, a
+            ld b, h
+            call abs_hl
+            ld a, h
+            cp 7
+            ret c
+            ld hl, p_corkr
+            bit 7, b
+            jr z, .r
+            ld hl, p_corkl
+.r:         call set_state
+            ld a, [cs_x]
+            ld [PL + $2A], a
+            ld a, [cs_x + 1]
+            ld [PL + $2B], a
+            ld a, [cs_y]
+            ld [PL + $2C], a
+            ld a, [cs_y + 1]
+            ld [PL + $2D], a
+            xor a                           ; (PathSwap_Plane0)
+            ld [P_PLANE], a
+            ret
+; loc_39CD46: off the corkscrew's end: walking (rolling), ground speed |X speed|
+plr_corkend:
+            ld a, [death]
+            and a
+            ret nz
+            ld hl, p_walk
+            ld a, [P_FL]
+            bit 2, a
+            jr z, .w
+            ld hl, p_roll
+.w:         call set_state
+            ld a, [P_XSP]
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            call abs_hl
+            ld a, l
+            ld [P_GSP], a
+            ld a, h
+            ld [P_GSP + 1], a
+            ret
+
+p_corkr:    call cork_init
+            ld hl, p_corkr_l
+            call set_state
+p_corkr_l:  call cork_y
+            ld a, [P_FL]
+            bit 2, a
+            ld hl, -$10
+            jr nz, .ad
+            ld a, [jhold]
+            bit 3, a
+            jr nz, .k
+            bit 2, a
+            call nz, cork_skid
+            ld hl, -$20
+.ad:        ld de, P_XSP
+            call addw
+.k:         call cork_mv
+            ld a, [P_FL]
+            bit 2, a
+            jr nz, .rl
+            ld hl, CORKR_T & $FFFF
+            ld b, CORKR_T >> 16
+            call cork_frame
+            jr .dr
+.rl:        call ani_angled
+.dr:        call cam_follow
+            call plr_tail
+            ld a, [P_XSP]
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            ld de, $700
+            call scmp
+            ret nc
+            ld hl, ANI_CORKR
+            jr cork_fall
+
+p_corkl:    call cork_init
+            ld hl, p_corkl_l
+            call set_state
+p_corkl_l:  call cork_y
+            ld a, [P_FL]
+            bit 2, a
+            ld hl, $10
+            jr nz, .ad
+            ld a, [jhold]
+            bit 2, a
+            jr nz, .k
+            bit 3, a
+            call nz, cork_skid
+            ld hl, $20
+.ad:        ld de, P_XSP
+            call addw
+.k:         call cork_mv
+            ld a, [P_FL]
+            bit 2, a
+            jr nz, .rl
+            ld hl, CORKL_T & $FFFF
+            ld b, CORKL_T >> 16
+            call cork_frame
+            ld a, [plr_spr + 1]
+            or $C0
+            ld [plr_spr + 1], a
+            jr .dr
+.rl:        call ani_angled
+.dr:        call cam_follow
+            call plr_tail
+            ld a, [P_XSP]
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            ld de, -$6FF                    ; (X speed > -$700: falls)
+            call scmp
+            ret c
+            ld hl, ANI_CORKL
+; Plr_CScrewFall: (not rolling: the corkscrew frames on from where it was) into the air
+cork_fall:  ld a, [P_FL]
+            bit 2, a
+            jr nz, cork_off
+            ld a, [P_FRT]                   ; script + 5 x the frame
+            ld c, a
+            add a, a
+            add a, a
+            add a, c
+            add a, l
+            ld l, a
+            jr nc, .s
+            inc h
+.s:         call set_ani
+cork_off:   xor a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld hl, P_PLANE                  ; (PathSwap_Plane1)
+            set 0, [hl]
+            ld hl, p_leave
+            jp set_state
+; loc_39A20B: pressing against it: skidding, off
+cork_skid:  ld hl, ANI_SKID
+            call set_ani
+            jr cork_off
+cork_init:  call def_ani                    ; Plr_DefaultAni, Y speed 0, angle 0
+            xor a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld [P_ANG], a
+            ret
+; the keys (down: rolling; A / B: a jump off), Y + the half height, X + the X speed
+cork_mv:    ld a, [jpress]
+            bit 1, a
+            call nz, hb_roll
+            ld a, [jpress]
+            and $30
+            jr z, .m
+            ld hl, P_PLANE
+            set 0, [hl]
+            ld hl, p_jump
+            call set_state
+.m:         ld a, [P_HH]
+            ld l, a
+            ld h, 0
+            call y_addhl
+            ld a, [P_XSP]                   ; (Obj_AddSpeedX: X 8.8 + X speed)
+            ld hl, P_XS
+            add a, [hl]
+            ld [hl+], a
+            ld a, [P_XSP + 1]
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl]
+            adc a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl], a
+            ret
+; |X - start| mod 240 -> HL
+cork_dx:    ld a, [PL + $2A]
+            ld e, a
+            ld a, [PL + $2B]
+            ld d, a
+            ld a, [P_X]
+            sub e
+            ld l, a
+            ld a, [P_X + 1]
+            sbc d
+            ld h, a
+            call abs_hl
+            ld de, -240
+.m:         ld a, h
+            and a
+            jr nz, .s
+            ld a, l
+            cp 240
+            ret c
+.s:         add hl, de
+            jr .m
+; Plr_CScrewYPos: Y = start + 48 sin(...) over 16..223 of each 240 px; the sine as Y speed
+cork_y:     ld a, [PL + $2C]
+            ld [P_Y], a
+            ld a, [PL + $2D]
+            ld [P_Y + 1], a
+            call cork_dx
+            ld a, l
+            cp $10
+            ret c
+            cp $E0
+            ret nc
+            sub $10                         ; (L - 16) x $9D >> 8
+            ld e, $9D
+            call mul8
+            ld a, h
+            ld hl, $100
+            ld b, a
+            ld a, l
+            ld [sn_f], a
+            ld a, h
+            ld [sn_f + 1], a
+            ld a, b
+            call sine_lk
+            ld a, [sn_s]
+            ld l, a
+            ld [P_YSP], a
+            ld a, [sn_s + 1]
+            ld h, a
+            ld [P_YSP + 1], a
+            add hl, hl                      ; x 48 >> 8: (x 16 + x 32)
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, de
+            ld l, h
+            ld h, 0
+            jp y_addhl
+; Plr_CScrewSetX: the frame of table B:HL by |X - start| mod 240 / 16 (+4B) -> plr_spr
+cork_frame: push hl
+            push bc
+            call cork_dx
+            ld a, l
+            swap a
+            and $0F
+            ld [P_FRT], a
+            pop bc
+            pop hl
+            call o_word2
+            ld a, l
+            ld [plr_spr], a
+            ld a, h
+            ld [plr_spr + 1], a
+            ret
+
 ; ---- helpers
 ; carry if HL < DE (signed); A only
 scmp:       ld a, h
@@ -3517,6 +3792,8 @@ sp_str:     ds 1
 jhold:      ds 1
 jpress:     ds 1
 plr_spr:    ds 2
+cs_x:       ds 2
+cs_y:       ds 2
 scr_x:      ds 2
 scr_y:      ds 2
 scr_y1:     ds 2
