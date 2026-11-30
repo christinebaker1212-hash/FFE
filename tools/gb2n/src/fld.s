@@ -2384,8 +2384,24 @@ fld_talk:   call fld_ahead
             pop hl
             ld a, [hl]
             cp $C0
-            ret nc                          ; (shops: with the shop code)
-            ld [t_npc], a
+            jr c, .person
+            ld [t_npc], a                   ; shops, the inn, the ferries, the statue (shop.s)
+            ld a, 1
+            ld [f_frz], a
+            ld a, UI_BANK
+            ld hl, shop_go
+            call bank_call
+            ld a, UI_BANK
+            ld hl, dlg_close
+            call bank_call
+            xor a
+            ld [f_frz], a
+            ld [f_btn], a
+            ld a, [t_ev]
+            and a
+            call nz, ev_init
+            ret
+.person:    ld [t_npc], a
             ld a, TALK_BANK
             ld hl, talk_go
             call bank_call

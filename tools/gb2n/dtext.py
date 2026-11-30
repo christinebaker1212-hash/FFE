@@ -8,6 +8,7 @@ Runtime format (src/dlg.s):
   $00 end   $01 next line   $0C next page
   $10-$13   member 0-3's name (the save page)      $07  the guest's name ($6276)
   $02       the treasure's item name (00/8C00)     $03  the treasure's gil
+  $04       an amount (a price, the inn's cost)    $05  the party's gil
   $16 k x   a keyword (id $F0 + k) at pixel x of this line (Learn's hand)
 Names ({18:xx}) are written out here; the members' names are filled in at run time (6 letters
 counted at their widest)."""
@@ -65,6 +66,10 @@ class Layout:
                     out.append((b'\x02', 80, 'w'))
                 elif c == '03':
                     out.append((b'\x03', 30, 'w'))
+                elif c == '04':
+                    out.append((b'\x04', 30, 'w'))
+                elif c == '05':
+                    out.append((b'\x05', 40, 'w'))
                 i = m.end(); continue
             ch = s[i]
             if ch == '\n': out.append((b'', 0, 'n'))
@@ -164,6 +169,8 @@ def build(rom, enc, widths):
         tab = [b'\x00'] * 256
         for e in d:
             t = e['en']
+            if key == 'sys':                    # (FF2's in-text Yes / No: the native windows ask)
+                t = '\n'.join(l for l in t.split('\n') if not re.match(r'^\{16:..\}Yes\{16:..\}No$', l))
             if t.startswith(' '): t = t[1:].replace('\n ', '\n')
             tab[e['id']] = L.encode(t, kw_ids(t)) if t else b'\x00'
         out[key] = tab

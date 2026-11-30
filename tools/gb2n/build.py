@@ -279,7 +279,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'vwf.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
-    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
@@ -345,6 +345,18 @@ def strings_source(section=True):
     out = 'section bank 1, $7A00\n' if section else ''
     for k, v in words.items():
         out += '%s: db %s, 0\n' % (k, ', '.join('$%02X' % b for b in ff2_codes(v, enc)))
+    sysj = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'system.json')))}
+    import re as _re
+    def choices(i, places=False):           # FF2's choice words from its system text (the script)
+        lines = [_re.sub(r'\{1[4-7]:..\}', '\n', l) for l in sysj[i].split('\n')]
+        ws = [w.strip() for l in lines for w in l.split('\n') if w.strip()]
+        if places:                          # ('Where are / you headed?' then place  fare)
+            ws = [_re.sub(r'\s+\d+$', '', w).strip() for w in ws if _re.search(r'\d+$', w)]
+        return ', 1, '.join(', '.join('$%02X' % b for b in ff2_codes(w, enc)) for w in ws) + ', 0'
+    out += 'tk_words: db %s\n' % choices(0x1A)          # Ask / Learn / Items
+    out += 'sh_words: db %s\n' % choices(0x17)          # Buy / Sell / Pass
+    out += 'yn_words: db %s\n' % choices(0x18)          # Yes / No
+    out += 'fa_words: db %s\n' % choices(0x15, True)    # the airship's four places
     out += 'mm_words:\n'                     # the field menu's commands, one after another
     for v in ('Items', 'Magic', 'Equip', 'Status', 'Words', 'Order', 'Config', 'Save', 'Extras'):
         out += '    db %s, 0\n' % ', '.join('$%02X' % b for b in ff2_codes(v, enc))

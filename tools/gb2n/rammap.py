@@ -7,6 +7,9 @@ usage: python3 tools/gb2n/rammap.py"""
 import os, re, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONST = {}
+# the menus' modules: a '(shared)' field section may lie over their RAM (not over another field one)
+MENUS = {'core.s', 'ui.s', 'vwf.s', 'grad.s', 'rules.s', 'items.s', 'save.s', 'menu.s', 'status.s',
+         'magic.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'extras.s'}
 
 
 def val(e):
@@ -42,7 +45,8 @@ def main():
         print('%04X-%04X %-10s %s' % (s[1], s[1] + s[2] - 1, s[0], ', '.join(x[0] or '?' for x in s[3])[:90]))
         for o in secs[:k]:
             if o[1] + o[2] > s[1]:
-                if o[4] or s[4]: print('   (shared with %s)' % o[0])
+                ok = (o[4] and s[0] in MENUS) or (s[4] and o[0] in MENUS)
+                if ok: print('   (shared with %s)' % o[0])
                 else: print('   ** overlaps %s' % o[0]); bad += 1
     print('%d overlaps' % bad)
 

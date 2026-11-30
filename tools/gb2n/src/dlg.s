@@ -244,6 +244,10 @@ dlg_fill:   ld de, dl_line
             jr z, .item
             cp $03
             jr z, .gil
+            cp $04
+            jr z, .gil
+            cp $05
+            jr z, .pgil
             cp $10
             jr c, .c
             cp $14
@@ -309,6 +313,24 @@ dlg_fill:   ld de, dl_line
             inc de
             dec b
             jr nz, .gc
+            pop bc
+            pop hl
+            jp .c
+.pgil:      push hl                         ; the party's gil (24 bits)
+            push bc
+            push de
+            ld hl, save_page + $1C
+            call gl_clear
+            call gl_num24
+            pop de
+            ld hl, gl
+            ld a, [gl_n]
+            ld b, a
+.pc:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .pc
             pop bc
             pop hl
             jp .c
@@ -426,7 +448,7 @@ ui_winpal:  ld a, UIGFX_BANK
 ; keywords in the text. Answers come from the person's script (t_resp) in FF2's text 1.
 section wram, $D4BF
 tk_cur:     ds 1            ; the choice (0 Ask, 1 Learn, 2 Items)
-section wram, $C160 + 32 * 7 ; (shared) the list's state, past the window rows
+section wram, $C300         ; (shared) the list's state: the menus' attribute buffer rows 0-5
 tk_k:       ds 1            ; the entry under the hand
 tk_n:       ds 1            ; entries
 tk_top:     ds 1            ; the first shown
@@ -435,6 +457,9 @@ tk_slots:   ds 32
 tk_mode:    ds 1            ; 0 keywords, 1 items
 tk_msg:     ds 1            ; the person's message (Learn shows it again)
 tk_ov:      ds 1            ; the choice window is over the map
+ov_k:       ds 1            ; ov_menu: the entry under the hand, entries
+ov_n:       ds 1
+ov_w:       ds 2            ;   its words
 
 TK_ROWS    = 5              ; list rows in the bottom window (two columns)
 KW_MEM     = $10            ; ext_page: the keyword memory (who, where) x 16
@@ -471,16 +496,40 @@ talk_ui:    ld a, [t_res]
             ret
 
 ; the choice window (cols 13-19, rows 6-10) with the hand; A -> the choice, $FF for B
-tk_choice:  ld a, [tk_ov]
+tk_choice:  ld hl, tk_words
+            ld b, 3
+            ld a, [tk_cur]
+            call ov_menu
+            cp $FF
+            ret z
+            ld [tk_cur], a
+            ret
+; a choice window over the map: HL = the words ($01 between), B = how many, A = the first under
+; the hand; -> A = the choice, $FF for B. Kept up (ov_hide takes it away)
+ov_menu:    ld [ov_k], a
+            ld a, b
+            ld [ov_n], a
+            ld a, [tk_ov]                   ; (already up with these words: kept)
             and a
-            jr nz, .up
+            jr z, .new
+            ld a, [ov_w]
+            cp l
+            jr nz, .new
+            ld a, [ov_w + 1]
+            cp h
+            jr z, .up
+.new:       ld a, l
+            ld [ov_w], a
+            ld a, h
+            ld [ov_w + 1], a
+            push hl
             call ov_begin
             ld b, 13
             ld c, 6
             ld d, 7
             ld e, 5
             call win
-            ld hl, tk_words
+            pop hl
             ld b, 13 * 8 + 14
             ld c, 7
             ld a, S_WHITE
@@ -494,33 +543,41 @@ tk_choice:  ld a, [tk_ov]
             bit 0, a
             jr nz, .a
             ld b, a
-            ld a, [tk_cur]
+            ld a, [ov_n]
+            ld c, a
+            ld a, [ov_k]
             bit 6, b
             jr z, .nu
             dec a
             cp $FF
             jr nz, .nu
-            ld a, 2
+            ld a, c
+            dec a
 .nu:        bit 7, b
             jr z, .nd
             inc a
-            cp 3
+            cp c
             jr c, .nd
             xor a
-.nd:        ld [tk_cur], a
+.nd:        ld hl, ov_k
+            cp [hl]
+            jr z, .l
+            ld [hl], a
+            ld a, SFX_MOVE
+            ld [sfx_req], a
             call .hand
             jr .l
 .a:         ld a, SFX_OK
             ld [sfx_req], a
             call dhand_off
-            ld a, [tk_cur]
+            ld a, [ov_k]
             ret
 .b:         ld a, SFX_OK
             ld [sfx_req], a
             call dhand_off
             ld a, $FF
             ret
-.hand:      ld a, [tk_cur]                  ; at x 13 * 8 + 2, row 7 + k
+.hand:      ld a, [ov_k]                    ; at x 13 * 8 + 2, row 7 + k
             add a, 7
             add a, a
             add a, a
@@ -530,7 +587,6 @@ tk_choice:  ld a, [tk_ov]
             ld b, 13 * 8 - 3
             jp dhand
 
-tk_words:   db @"Ask", 1, @"Learn", 1, @"Items", 0
 
 ; ---- the keyword (A = 0) or item (A = 1) list in the bottom window; A on an entry: the person's
 ; answer, or FF2's "?" ($43) / "You can't use this." ($44)
