@@ -43,6 +43,9 @@ oam_init:   ld hl, .code
 spr_upload: ld a, [spr_pend]
             and a
             ret z
+            ldh a, [rHDMA5]                 ; (an H-Blank copy still running: a general DMA
+            bit 7, a                        ;   would stop it instead; next V-Blank)
+            ret z
             xor a
             ld [spr_pend], a
             ld a, 1

@@ -1185,16 +1185,18 @@ hb_over:    ld hl, hb_r1
 .no:        and a
             ret
 ; [HL] > [DE] (signed 16) -> carry, carry flipped by the caller: here carry = greater
-s16gt:      ld a, [de]
-            sub [hl]
-            inc hl
-            inc de
-            ld a, [de]
-            xor $80
-            ld c, a
+s16gt:      inc hl                          ; (the high bytes' signs flipped first: an xor
+            inc de                          ;   between the sub and the sbc loses the borrow)
             ld a, [hl]
             xor $80
             ld b, a
+            ld a, [de]
+            xor $80
+            ld c, a
+            dec hl
+            dec de
+            ld a, [de]
+            sub [hl]
             ld a, c
             sbc b                           ; ([DE] - [HL]): borrow when [HL] > [DE]
             ret

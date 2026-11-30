@@ -206,4 +206,482 @@ ngp_39F7DA: call o_ent
             call og8
             jp pb_add
 
+; ---- Obj0C: item monitor (Obj0C_Load). Entry +6: the item (1 shield, 2 rings, 3 invincibility,
+; 4 extra life, 5 speed shoes); the icon and the screen alternate (2 steps / 1 step); hit from
+; below it hops up and falls back; broken: the remains (loc_3D47F2) and the rising icon
+; (loc_3D471D), which gives the item at its top
+ITEMPALS   = $3D4568               ; word_3D4568: the items' palettes
+ITEMSCR    = $3D4574               ; off_3D4574: the items' scripts
+ITEMICON   = $3D4588               ; off_3D4588: the rising icons' scripts
+MONSCR     = $3D48E7               ; AniScr_3D48E7: the monitor
+MONBROKE   = $3D499B               ; AniScr_3D499B: the remains
+
+ngp_3D459C: call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $42
+            call os8
+            ld e, 2
+            ld a, $46
+            call os8
+            ld e, 0
+            ld a, $47
+            call os8
+            ld a, $43
+            call os8
+            ld a, $4A
+            call os8
+            ld a, $15
+            call os8
+            ld e, $0A
+            ld a, $37
+            call os8
+            ld e, $10
+            ld a, $14
+            call os8
+            ld e, $0F
+            ld a, $45
+            call os8
+            ld de, 0
+            ld a, $1C
+            call os16
+            ld a, $40
+            call os16
+            call m_pal                      ; the item's palette into slot 1
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       ld a, $46                       ; the picture: icon 2 steps, screen 1 step
+            call og8
+            and a
+            jr z, .sw
+            dec [hl]
+            jr .chk
+.sw:        ld a, $47
+            call og8
+            and a
+            jr nz, .scr
+            ld [hl], a
+            ld e, 2
+            ld a, $46
+            call os8
+            ld a, $42
+            call og8
+            dec a
+            ld hl, ITEMSCR & $FFFF
+            ld b, ITEMSCR >> 16
+            call o_ptr4
+            jr .set
+.scr:       ld e, 1
+            ld a, $46
+            call os8
+            ld hl, MONSCR & $FFFF
+            ld b, MONSCR >> 16
+.set:       call o_script
+            ld a, $47
+            call og8
+            xor 1
+            ld [hl], a
+.chk:       call obj_offkill
+            ld a, $2E                       ; hit?
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .bump
+            call o_atkby
+            jr nc, .bump
+            call m_below                    ; from below, going up: it hops
+            jr c, .hop
+            ld a, $41
+            call og8
+            bit 7, a
+            jr nz, .hop
+            ld hl, m_remains                ; broken
+            call o_new
+            ld hl, m_icon
+            call o_new
+            jp badnik_destroy
+.hop:       ld e, 1
+            ld a, $43
+            call os8
+            ld a, $4A
+            call os8
+.bump:      ld a, $43                       ; the hop: on the player's head, up at 2, gravity -$40
+            call og8
+            dec a
+            jr nz, .fall
+            call m_hop
+            ld de, $FFC0
+            ld a, $40
+            call os16
+            ld e, 0
+            ld a, $43
+            call os8
+.fall:      ld a, $4A                       ; falling back: onto the ground
+            call og8
+            dec a
+            jr nz, .solid
+            ld e, 9
+            ld a, $37
+            call os8
+            call o_land
+            jr nc, .solid
+            ld de, 0
+            ld a, $4A
+            call os16
+            ld a, $40
+            call os16
+            ld a, $1C
+            call os16
+.solid:     ld e, $0F                       ; its solid sides: all, unless the player attacks
+            ld a, [P_ATK + 2]
+            and a
+            jr z, .sd
+            call m_invbox
+            jr z, .sd
+            ld e, 3                         ; rolling on the ground: top and bottom only
+            ld a, [P_FL]
+            bit 1, a
+            jr z, .sd
+            ld a, $45                       ; in the air: rising $0E, falling none
+            call og8
+            ld e, a
+            ld a, [P_YSP + 1]
+            bit 7, a
+            jr nz, .fl
+            ld a, e
+            or $0E
+            and $FE
+            ld e, a
+            jr .sd
+.fl:        ld a, e
+            and $F0
+            ld e, a
+.sd:        ld a, $45
+            call os8
+            ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .mv
+            ld a, $45
+            call og8
+            ld b, $32
+            call pb_add2
+.mv:        call m_yspd                     ; +1C += +40, Y += +1C
+            jp o_anim
+; the item's palette (word_3D4568[item - 1]) into slot 1 (item: A = +42)
+m_pal:      ld a, $42
+            call og8
+            dec a
+            ld hl, ITEMPALS & $FFFF
+            ld b, ITEMPALS >> 16
+            call o_word2
+            ld a, 1
+            jp o_pal
+; sub_39CE44: the player in the air, going up, below it -> carry
+m_below:    ld a, [P_FL]
+            bit 1, a
+            ret z
+            ld a, [P_YSP + 1]
+            bit 7, a
+            jr nz, .no
+            ld a, $16
+            call og16
+            ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            call cps                        ; object Y < player Y: no
+            ccf
+            ret nc                          ; (equal also no)
+            ld a, l
+            cp e
+            jr nz, .y
+            ld a, h
+            cp d
+            jr z, .no
+.y:         scf
+            ret
+.no:        and a
+            ret
+; sub_39D06A: Y = player Y + 10 - the body box's Y start; Y speed 2
+m_hop:      ld a, $2E
+            call ozf
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            inc hl
+            ld b, [hl]
+            ld h, d
+            ld l, e
+            inc hl
+            call ngp_map
+            ld a, [hl]
+            call rbank
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [P_Y]
+            add a, 10
+            ld l, a
+            ld a, [P_Y + 1]
+            adc a, 0
+            ld h, a
+            ld a, l
+            sub c
+            ld e, a
+            ld a, h
+            sbc b
+            ld d, a
+            ld a, $16
+            call os16
+            ld de, $200
+            ld a, $1C
+            jp os16
+; the player's attack box is the invincibility one ($39C206)? (Z: yes)
+m_invbox:   ld a, [P_ATK]
+            cp $06
+            ret nz
+            ld a, [P_ATK + 1]
+            cp $C2
+            ret nz
+            ld a, [P_ATK + 2]
+            cp $39
+            ret
+; +1C += +40; Y (+15 fraction) += +1C
+m_yspd:     ld a, $40
+            call og16
+            ld b, h
+            ld c, l
+            ld a, $1C
+            call og16
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            ld b, d
+            ld c, e
+            ld a, $15
+            call ozf
+            jp add_83
+; sub_39D6CB: falling onto the ground (Chk4 16 at Y - +37): Y moved, carry
+o_land:     ld a, $1D
+            call og8
+            bit 7, a
+            ret z
+            ld a, $12
+            call og16
+            ld a, l
+            ldh [c_x], a
+            ld a, h
+            ldh [c_x + 1], a
+            ld a, $37
+            call og8
+            ld c, a
+            ld a, $16
+            call og16
+            ld a, l
+            sub c
+            ldh [c_y], a
+            ld a, h
+            sbc 0
+            ldh [c_y + 1], a
+            ld a, [P_PLANE]
+            push af
+            ld a, 1
+            ld [P_PLANE], a
+            call chk4_10
+            pop bc
+            ld a, b
+            ld [P_PLANE], a
+            ld a, h
+            or l
+            ret z
+            ld d, h
+            ld e, l
+            ld a, $16
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            scf
+            ret
+
+; loc_3D47F2: the broken monitor's remains, until the player is 96 px away
+m_remains:  call m_child
+            ld hl, MONBROKE & $FFFF
+            ld b, MONBROKE >> 16
+            call o_script
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       ld a, $12
+            call og16
+            ld a, [P_X]
+            sub l
+            ld l, a
+            ld a, [P_X + 1]
+            sbc h
+            ld h, a
+            bit 7, h
+            jr z, .p
+            cpl
+            ld h, a
+            ld a, l
+            cpl
+            ld l, a
+            inc hl
+.p:         ld de, -$60
+            add hl, de
+            jp c, obj_kill
+            jp o_anim
+; the children: palette $89 in slot 0, the parent's position, flags $10; the parent's item -> +42
+m_child:    ld hl, $89
+            xor a
+            call o_pal
+            call m_parent
+            ld de, $12
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, $12
+            call os16
+            ld d, b
+            ld e, c
+            ld a, $16
+            call os16
+            call m_parent
+            ld de, $42
+            add hl, de
+            ld e, [hl]
+            ld a, $42
+            call os8
+            ld e, $10
+            ld a, $14
+            jp os8
+; the parent (+8) -> HL
+m_parent:   ld a, 8
+            jp og16
+; loc_3D471D: the item's icon rises 24 px, gives the item, stays 30 steps
+m_icon:     call m_child
+            ld e, 0
+            ld a, $48
+            call os8
+            ld e, $1E
+            ld a, $49
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld a, $42
+            call og8
+            dec a
+            ld hl, ITEMICON & $FFFF
+            ld b, ITEMICON >> 16
+            call o_ptr4
+            call o_script
+            call m_pal
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       ld a, $49
+            call og8
+            and a
+            jr nz, .on
+            dec a
+            ld [hl], a
+            jp obj_kill
+.on:        ld a, $3E                       ; risen: Y - start
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call og16
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            bit 7, h
+            jr nz, .up
+            ld a, h
+            and a
+            jr nz, .top
+            ld a, l
+            cp $18
+            jr nc, .top
+.up:        ld a, $16                       ; (Y += 1; the sounds at 16 come with the driver)
+            call og16
+            inc hl
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            jr .draw
+.top:       ld a, $48
+            call og8
+            dec a
+            jr z, .got
+            ld a, $42
+            call og8
+            call m_item
+.got:       ld e, 1
+            ld a, $48
+            call os8
+.draw:      call o_anim
+            ld a, $48
+            call og8
+            dec a
+            ret nz
+            ld a, $49
+            call ozf
+            dec [hl]
+            ret
+; ExecMonitorItem A
+m_item:     cp 2
+            jr z, .ring
+            cp 4
+            jp z, extra_life
+            cp 5
+            jr z, .shoe
+            cp 3
+            jr z, .inv
+            cp 1
+            ret nz
+            ld hl, P_FL                     ; shield
+            set 5, [hl]
+            ret
+.inv:       ld a, low(600)                  ; invincible 600 frames
+            ld [P_INV], a
+            ld a, high(600)
+            ld [P_INV + 1], a
+            ld hl, P_FL
+            set 6, [hl]
+            ret
+.shoe:      ld a, 40
+            ld [P_SHOES], a
+            ret
+.ring:      ld hl, 10
+            jp add_rings
+
 objs_end:

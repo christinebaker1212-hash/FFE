@@ -909,6 +909,9 @@ fl_go:      ldh [t_flall], a
             jr z, .stop
             call fl_time
             jr c, .stop
+            ldh a, [rHDMA5]                 ; (an H-Blank copy still running: later)
+            bit 7, a
+            jr z, .stop
             ld a, [hl+]                     ; slot -> VRAM bank, address ($9000 + 16 t for
             ld e, a                         ;   t < 128, $8800 + 16 (t - 128) above)
             ld a, [hl+]

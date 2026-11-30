@@ -293,6 +293,21 @@ obj_new:    ld c, a
             ld a, $FF
             ld [hl+], a
             ld [hl], a
+            ld hl, 8                        ; +8 the creator (AddToGlobalList), +0A its depth + 1
+            add hl, de
+            ldh a, [oz]
+            ld [hl+], a
+            ld c, a
+            ldh a, [oz + 1]
+            ld [hl+], a
+            ld b, a
+            push hl
+            ld hl, $0A
+            add hl, bc
+            ld a, [hl]
+            pop hl
+            inc a
+            ld [hl], a
             and a
             ret
 
@@ -518,6 +533,12 @@ ld_entry:   ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
             xor a
             call obj_new
             ret c
+            ld hl, 8                        ; (the level's objects: no creator, depth 2)
+            add hl, de
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], 2
             ld a, [ld_slot]                 ; loaded
             ld l, a
             ld h, high(LVLOBJF)

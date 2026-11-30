@@ -14,10 +14,12 @@ cps:        push bc
             ld a, d
             xor $80
             ld b, a
-            ld a, l
-            sub e
             ld a, h
             xor $80
+            ld c, a
+            ld a, l
+            sub e
+            ld a, c
             sbc b
             pop bc
             ret
@@ -29,9 +31,11 @@ rbank:      push af
             ret
 
 ; PushPlrOutOfBox for the current object: its body box (+2E) at its position (+12, +16) with its
-; flags (+14); A = the solidity flags
-pb_add:     ld c, a
-            ld a, $2E
+; flags (+14); A = the solidity flags (pb_add2: B = the box's offset, +2E or +32)
+pb_add:     ld b, $2E
+pb_add2:    ld c, a
+            ld a, b
+            ld [pb_box], a
             call ozf
             ld a, [hl+]
             or [hl]
@@ -80,7 +84,7 @@ pb_add:     ld c, a
             ld [pb_pos + 2], a
             ld a, [hl]
             ld [pb_pos + 3], a
-            ld a, $2E
+            ld a, [pb_box]
             call ozf
             ld de, pb_pos
             ld bc, pb_t
@@ -497,6 +501,39 @@ o_atkplr:   ld a, $32
             jp rbank
 o_script:   call set_script
             jp rbank
+; a pointer (24 bits) from the original table at B:HL + 4 A -> B:HL
+o_ptr4:     add a, a
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         call ngp_map
+            call ngp_rd
+            ld e, a
+            call ngp_rd
+            ld d, a
+            call ngp_rd
+            ld b, a
+            ld h, d
+            ld l, e
+            jp rbank
+; a word from the original table at B:HL + 2 A -> HL
+o_word2:    add a, a
+            add a, l
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         call ngp_map
+            call ngp_rd
+            ld e, a
+            call ngp_rd
+            ld h, a
+            ld l, e
+            jp rbank
+; AddObjToGblList from an object: program HL (this bank) -> DE the new one (carry: none)
+o_new:      ldh a, [hbank]
+            jp obj_new
 
 ; PlaySound HL: the sound driver comes with the music (task S9); nothing yet
 snd_play:   ret
@@ -505,6 +542,7 @@ oapi_end:
 
 section wram, $C200
 pb_n:       ds 1
+pb_box:     ds 1
 pb_c:       ds 1
 pb_pos:     ds 5
 pb_t:       ds 8

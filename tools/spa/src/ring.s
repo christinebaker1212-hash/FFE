@@ -329,12 +329,9 @@ ring_coll:  ld a, [death]
             ld [hl], a
             ld a, 1
             ldh [rSVBK], a
-            ld hl, rings
-            inc [hl]
-            jr nz, .r
-            inc hl
-            inc [hl]
-.r:         call cell_redo                  ; the four cells again
+            ld hl, 1
+            call add_rings
+            call cell_redo                  ; the four cells again
             ldh a, [t_wx]
             add a, 1
             ldh [t_wx], a
@@ -453,6 +450,53 @@ cell_redo:  ldh a, [t_wx]                   ; dc0 <= x < dc0 + RW, dr0 <= y < dr
             ldh [t_wx + 1], a
             pop af
             ldh [t_wx], a
+            ret
+
+; AddRings: HL rings more (0-999); a new hundred: an extra life (not in Chaotic Space)
+add_rings:  ld a, [rings]
+            ld c, a
+            ld a, [rings + 1]
+            ld b, a
+            push bc
+            add hl, bc
+            ld de, 1000                     ; at most 999
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            jr c, .s
+            ld hl, 999
+.s:         ld a, l
+            ld [rings], a
+            ld a, h
+            ld [rings + 1], a
+            call .h100
+            ld c, a
+            pop hl
+            call .h100
+            cp c
+            ret nc
+            ld a, [cur_level]               ; (Chaotic Space: level 13)
+            cp 13
+            ret z
+            jp extra_life
+.h100:      ld a, 0                         ; HL / 100 -> A
+.d:         push af
+            ld a, l
+            sub 100
+            ld l, a
+            ld a, h
+            sbc 0
+            ld h, a
+            jr c, .dd
+            pop af
+            inc a
+            jr .d
+.dd:        pop af
+            ret
+; DoExtraLife: one more life (the jingle comes with the sound driver)
+extra_life: ld hl, lives
+            inc [hl]
             ret
 
 ring_end:

@@ -400,7 +400,10 @@ fc_upload:  ld a, [upq_n]
             ld a, 6
             ldh [rSVBK], a
             ld hl, UPQ
-.u:         ldh a, [rLY]
+.u:         ldh a, [rHDMA5]                 ; (an H-Blank copy still running: next V-Blank)
+            bit 7, a
+            jr z, .stop
+            ldh a, [rLY]
             cp 144
             jr c, .stop
             cp 150
@@ -428,6 +431,7 @@ fc_upload:  ld a, [upq_n]
             dec a
             ldh [rHDMA5], a
             ld a, [hl+]                     ; ready (frame number)
+            inc hl                          ; (8 bytes an entry)
             push hl
             call fc_ent
             ld a, l
