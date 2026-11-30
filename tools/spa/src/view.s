@@ -693,7 +693,8 @@ slot_new:   push hl
             ld bc, CELL_SLOT + 1
             add hl, bc
             res 6, [hl]
-            call ring_evict                 ; (a ring cell: off the animation list)
+            bit 4, [hl]                     ; (a ring cell: off the animation list)
+            call nz, ring_evict
             pop de
 .new:       pop bc                          ; BC = slot
             pop hl                          ; this cell: slot low; attribute | bank << 3 | in use

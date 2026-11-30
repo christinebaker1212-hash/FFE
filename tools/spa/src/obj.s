@@ -181,11 +181,15 @@ obj_tick:   call ngp_cam
             ldh [oz], a
             ld a, h
             ldh [oz + 1], a
-            call prof_o0
+            ld a, T_PROF                    ; (test builds: the object's lines)
+            and a
+            call nz, prof_o0
             call obj_go
 .ret:       ld a, 4                         ; (KillObject comes back here)
             ldh [rSVBK], a
-            call prof_o1
+            ld a, T_PROF
+            and a
+            call nz, prof_o1
 .nx:        ldh a, [oi]                     ; (the next slot: base + $80)
             inc a
             ldh [oi], a
@@ -436,6 +440,8 @@ obj_load:   ld a, [ncam_x]                  ; centre screen: (cam + 80) / 192, (
             inc a
             ld [ld_sy], a
             call ob_bounds
+            xor a
+            ld [ld_cnt], a
             ld a, [lv_oidx]                 ; the level's object index (build.py obj_index)
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -578,7 +584,12 @@ ld_entry:   ld a, [hl+]
             ld de, -280
             add hl, de
             ret nc
-.load:      ld hl, obj_init
+.load:      ld a, [ld_cnt]                  ; (two a step: the others the next step, still out of
+            cp 2                            ;   view; their first steps are the costly ones)
+            ret nc
+            inc a
+            ld [ld_cnt], a
+            ld hl, obj_init
             xor a
             call obj_new
             jr c, .bk
@@ -1225,6 +1236,7 @@ dbank:      ds 1
 section wram, $C7A8
 po_a:       ds 3
 lv_oidx:    ds 1
+ld_cnt:     ds 1
 ob_x0:      ds 2
 ob_x1:      ds 2
 ob_y0:      ds 2
