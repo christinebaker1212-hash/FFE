@@ -167,7 +167,11 @@ work remaining, scope and plan. Commit and push it with the work.
 - Status (2026-11-30): all 13 levels with the original's physics, rings, lives, HUD; object engine with
   springs, monitors, spikes, star posts, signpost / next act, platforms; Neo South Island and Secret
   Plant objects / badniks (breakable walls, corkscrews, puzzle parts, pipes, doors, moving blocks...).
-  Next: Cosmic Casino onward, bosses (BG composite design in the plan), capsule, results, sound. Details: `docs/spa-plan.md` "Status".
+  Then (owner: lag, "levels get ruined as you go along"): tile queue overflow (dropped uploads), a
+  freeze at level tops (unsigned row compare), rows past 255, a palette borrow that recoloured the HUD
+  all fixed; a step's average time down a third, lag frames per minute 1-13 (was up to 162).
+  Next: zero lag (animation scripts precompiled, object loop), then Cosmic Casino onward, bosses,
+  capsule, results, sound. Details: `docs/spa-plan.md` "Status".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

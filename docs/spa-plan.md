@@ -113,6 +113,28 @@ the owner's ROM byte for byte.
   sinking staircase blocks, vanishing platforms, circling platforms, shutters and doors, the bullet
   train, speed boosters, Spiny (both kinds). Test builds: `--loadall` loads objects already in view
   (the original never does), one-level builds keep the level's real number.
+- 2026-11-30 (later): speed and the background, after the owner's report (lag; levels "ruined
+  graphically as you go along"). Found and fixed:
+  - the tile upload queue had no overflow check: when uploads lagged behind fast scrolling, its
+    write pointer lapped the read pointer and up to 128 pending uploads vanished, leaving wrong
+    tiles for good. Now 255 entries, never dropped (a full queue waits for the V-Blank); uploads
+    also run in the V-Blank in the middle of each 2-frame step (the V-Blank interrupt; a ROM bank
+    shadow `cur_rb` lets it restore the bank) and in the H-Blanks of the frame wait's free lines;
+    the map is copied only once its tiles are up;
+  - `scroll_cells` compared the drawn region unsigned: near a level's top or left edge (row -1) it
+    walked 65535 rows one by one (a freeze, level 3 at the start); the camera is clamped to the level
+    after SetCameraLimits too;
+  - rows past 255 (tall levels: 11) were drawn empty and their rings could not be collected;
+  - an object shown with a borrowed palette (all four object palettes taken) gave it back when it
+    died, so another palette loaded over the HUD's;
+  - a puzzle part's deactivation returned to the object bank without restoring it (a hang).
+  Faster (lines of a step's 308, level 1): average 330 -> 212, steps over budget 30 % -> 6 %: object
+  index per screen (no list walking), hit boxes with a radius reject and a single-box fast path,
+  a rewritten sprite emitter, the HUD with cached digits and OAM entries (also: no blank digit while
+  a new one uploads), animation script commands read in one pass, object field access inlined, a
+  16-tile collision cache, the ring animation only for ring tiles the drawn map uses, the line
+  writer in two passes. Checked: SameBoy VRAM vs the converter's cells every 30 frames of bot play
+  on levels 0-7 and 9-11: 0 wrong cells; lag frames per minute of play 1-13 (was up to 162).
 ### Work list (kept current)
 - Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
   (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge
@@ -127,9 +149,10 @@ the owner's ROM byte for byte.
   lights) and their object updaters (loc_3D9F2F AR, loc_3E0BAE GA, loc_3E3F68 AB) - not yet.
 - Water (curWaterLevel: SP 2, AR 1-2): IsPosInWater is a stub (wtr_lvl = 0); the player's water
   physics, drowning, the water surface.
-- Known: the HUD digits change colour for one frame when a badnik is destroyed (shared OBJ palette
-  slots); the Flicky picks FlickyPals / FlickySprs from the ROM.
-- Space: bank 0 ends near $39D6 (about 1.5 KB left); object bank 8 near $6618; banks 7 and 9-15 are
+- Known: only four OBJ palettes for objects (four are Sonic's): with more palette ids on screen the
+  newest objects borrow palette 4 (wrong colours). Speed: a few steps a minute still run over (scroll
+  bursts with many objects); next: the animation scripts precompiled at build time, the object loop.
+- Space: bank 0 ends near $38xx (about 1.8 KB left; its gaps were closed); object bank 8 near $6618; banks 7 and 9-15 are
   free for more object code (bank-8 helpers then need far calls or copies).
 - Tests: `--one --level N --loadall --pos X,Y` builds; scratch tools run.py / objdump.py / ents.py /
   mapshot.py / drive2.py (bot) in the session scratchpad.
