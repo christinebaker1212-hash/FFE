@@ -203,6 +203,11 @@ through); fixed and checked on the real path (new game, Altar Cave exit, walks t
 FF3, 2026-11-29 (owner's list): letter shadow in the dialogue box (own palette for the box's inside, the frame's
 grey kept), monsters crumbling pixel by pixel over FF3's 79 frames (btlwipe.s), battle stubs by rst $30 (bank 0
 room); the Sound Test with Zophar's Domain's titles for all 65 songs (it showed 63); release ROM sent.
+FF3, 2026-11-30 (owner's videos: "INSTANT loads, NO artifacts"): menus double-buffered across VRAM banks 1 / 0
+(uflush.s: the hidden bank filled unseen, then one V-Blank flips the canvas; field tiles reloaded on close), a
+pre-shifted text renderer (uts.s), idle frames fill the hidden bank; every menu change is one clean step with the
+hand (Config page 24 -> 8 frames, shop Buy 14 -> 9); HP/MP shadow in messages; Ur dancer's jumps and the music
+after her song; monsters crumble at FF3's sweep speed. Release ROM "Final Fantasy III.gbc" sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

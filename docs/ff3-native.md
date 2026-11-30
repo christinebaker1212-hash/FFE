@@ -680,3 +680,40 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     word-wrapped to the window in the small font), "Now playing" on row 9, its pool tiles after the name's; the
     table in CODE10 (CODE12 was full), read with u_fstrb.
 
+- **2026-11-30, owner's video report (garbled words, slow menus, then "I want INSTANT loads, NO artifacts"):**
+  - **Menus double-buffered (`uflush.s`, rewritten):** the pool's tiles ($48-$FF) live twice, in VRAM bank 1 and
+    VRAM bank 0 (a cell's attribute picks the bank); `uf_front` is the bank the shown canvas uses. `UF_DB1` /
+    `UF_DB0` (WRAM 2) hold the tiles each bank lacks (`dbm_set` marks both when a tile is drawn). A send is either
+    *fast* (the changed tiles, rows and pictures fit one V-Blank: all in that V-Blank, tiles into the shown bank)
+    or a *flip*: the other bank gets every tile it lacks over as many V-Blanks as needed (nothing shows: no cell
+    uses it), then one V-Blank sends the canvas pointing at it (only the rows that differ: every row with pool
+    cells, plus the changed ones), the pictures and the sprites (OAM first, so the hand comes with its words), and
+    the banks swap. With the screen black, or nothing shown yet: tiles into bank 1, the whole canvas. The old
+    tile moves, `U_SBUF` and its copies are gone. Bank 0's pool covers the field's tiles $48-$FF: `u_closeb`
+    loads them again from the map's tile set (`uf_b0`, with the water redrawn whole). While a screen waits for a
+    key, `u_keys` -> `uf_idle` fills the hidden bank in that frame's V-Blank (8-tile bitmap bytes; a tile sent
+    with neighbours it did not need is just its current pixels again).
+  - **Text renderer (`uts.s`, CODE14):** glyphs pre-shifted at build time (`ui.py ps_data`, 88 glyphs x 8 shifts,
+    $5000), a line's glyphs listed by `u_text0` (UT_L) and drawn in one pass; the shadow by a carry chain across the
+    cells; U_LINE left clear by the emitter (no 160-byte clear per line); a cell whose new pixels equal the slot's is
+    not marked (a screen drawing the same words again costs no upload). About 2x faster.
+  - `ul.s`: no outline work when no member picture is shown (it took a frame on every send of most screens).
+  - Shop (`shp.s`): the hands are set before the canvas goes (`sp_lhand`, `sp_chand`), the How many? box keeps
+    the hand until it shows.
+  - Measured (SameBoy, press to change, one clean step every time): Config page 24 -> 8 frames; shop Buy 14 -> 9,
+    Sell 10 -> 5, quantity 6 -> 4, cursor moves 2; Job / Config / shop / main menu frame by frame: no mixed
+    frames, hand with its words; field identical after a menu that used bank 0. The menu gradient's line handler
+    still costs about a third of each menu frame (tried an H-Blank-interrupt version: six palette writes do not
+    fit an H-Blank with the interrupt's latency on lines with sprites, so it stays as it was).
+  - **HP / MP in messages:** FF3's E H M P X tiles ($76-$7A) now get the letter shadow (build.py map tile sets,
+    menu.py font block).
+  - **Ur dancer:** people's jumps went left both ways (fx.s: the left / right test was overwritten by an add before
+    the branch): she ended 6 tiles off; the song to resume was saved with bit 7 (snd.s, 36/8949 masks it): the
+    pub's music came back as song $80 + id, garbled. Both checked on map 9 (dancer back at (29,5), song $1F
+    resumed).
+  - **Monster crumble at the NES's speed (owner):** the edge moves at FF3's sweep speed (the whole area's span in
+    78 frames, `MW_DF`) over the dying monsters only: one Goblin ~14 frames (was 79).
+  - Checked against FF3's data, not changed (owner to decide): the inn's exit column is FF3's passable doorway
+    with its walk-behind tiles (the party hides behind the wall for two steps, as FF3's tile data says); the tile
+    in front of Ur's piano is plain floor (the piano objects stand on the blocked row above), which is where one
+    stands to play it.

@@ -42,6 +42,16 @@ Commit messages end with the attribution lines the session gives you; never put 
   `rst $30` (2026-11-29). CODE11 (bank 125, menus) and CODE3 (110, battle UI) are full; CODE4 (111) has
   ~3 KB, CODE10 (124) and CODE13 (127) have room.
 
+## 2026-11-30 (see docs/ff3-native.md, last entry)
+- Menus double-buffered (uflush.s), text renderer uts.s, idle fill of the hidden bank; shop hands; HP/MP
+  shadow in messages; Ur dancer jump and music resume; monster crumble at FF3's sweep speed.
+- Open: menu loads are one clean step but not instant (Config page 8 frames, shop Buy 9): next steps are
+  overlapping the hidden-bank uploads with text drawing, fewer canvas passes (uf_norm / uf_rows / uf_snap),
+  and screens that redraw unchanged rows. Owner to decide: inn doorway walk-behind and the piano's front tile
+  (both as FF3's data).
+- Test builds: `--map 9 --group 0 --x 28 --y 5` (Ur pub: dancer, piano), `--map 41 ... --x 7 --y 6` (inn +
+  shop; scratch shop3.py rrrruu walks to the item shop), `--dlg 0:227` (a message with HP / MP).
+
 ## Task list (current, 2026-11-29)
 
 ### Done 2026-11-29 (see docs/ff3-native.md)
