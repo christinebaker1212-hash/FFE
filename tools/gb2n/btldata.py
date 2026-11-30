@@ -22,7 +22,7 @@ FIRST = [0x20, 0x30, 0x40, 0x58, 0x70, 0x94, 0xB8, 0xDC, 0xB8]
 
 # BX bank layout
 BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=0x4200,
-          BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500)
+          BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500, BX_BUB=0x7510)
 # BT bank layout
 BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00,
           BT_MONW=0x6D00, BT_MONN=0x6E00)
@@ -110,8 +110,8 @@ def gfx_sets(rom):
 
 
 def party_obj(rom):
-    """the plain Game Boy's members' sprites (palettes $7E, $7F): OBP1 and the re-coding of palette 0
-    members to it (2 bits per index), both by brightness rank inside each palette (darkest colour dark
+    """the plain Game Boy's members' sprites (palettes $7E, $7F): OBP1, the re-coding of palette 0
+    members to it and of stone members (2 bits per index), both by brightness rank inside each palette (darkest colour dark
     grey, then light grey, the brightest white: on the black battlefield every colour stays apart)"""
     b0 = rom.bank(0)
     def ranks(p):
@@ -119,13 +119,17 @@ def party_obj(rom):
         ls = sorted(set(round(F.lum(c & 0x3F)) for c in cs), reverse=True)
         sh = {1: [1], 2: [0, 2], 3: [0, 1, 2]}[len(ls)]
         return [sh[ls.index(round(F.lum(c & 0x3F)))] for c in cs]
-    r1, r0 = ranks(0x7F), ranks(0x7E)
+    r1, r0, rs = ranks(0x7F), ranks(0x7E), ranks(0x7D)
     obp = r1[0] << 2 | r1[1] << 4 | r1[2] << 6
-    m = 0
-    for i in (3, 2, 1):
-        j = min((abs(r1[k] - r0[i - 1]), k + 1) for k in range(3))[1]
-        m = m << 2 | j
-    return bytes([obp, m << 2])
+    def remap(r):
+        m = 0
+        for i in (3, 2, 1):
+            j = min((abs(r1[k] - r[i - 1]), k + 1) for k in range(3))[1]
+            m = m << 2 | j
+        return m << 2
+    # stone (FF2's grey palette $7D for its kneeling statue): the same ranks with no white, so a
+    # statue reads flat grey beside the others
+    return bytes([obp, remap(r0), remap([max(1, x) for x in rs])])
 
 
 def bx_bank(rom):
@@ -148,6 +152,8 @@ def bx_bank(rom):
     put(BX['BX_PROB'], rom.bank(15)[0x05C8:0x0608])            # 0F/C5C8: the battle chances
     put(BX['BX_NG'], b0[0x0AC0:0x0B00] + b0[0x0F80:0x1100])     # new game: 00/8AC0-8AFF, 00/8F80-90FF
     put(BX['BX_POBJ'], party_obj(rom))
+    b11 = rom.bank(11)                      # 0B/9BC0: the status bubbles (7 x 4 tiles: two frames of two)
+    put(BX['BX_BUB'], b''.join(F.nes2gb(b11[o:o + 16]) for o in range(0x1BC0, 0x1BC0 + 7 * 64, 16)))
     put(BX['BX_CHR0'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1C00, 0x1E00, 16)))
     put(BX['BX_CHR'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1E00, 0x4000, 16)))
     return bytes(g)

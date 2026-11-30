@@ -239,8 +239,8 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     title, names, world, a town, a battle and the ending.
   - Battle fix: a monster that ran away was taken off twice (the battle never ended).
   - The FFE Builder builds FF2 from this port (`--translated`: the earlier build).
-  - Open: battle polish (status poses, spell effects), the Lot Check matrix on Pocket / SGB2 / GBA, a
-    full playthrough.
+  - Open: battle polish (spell effects), the Lot Check matrix on Pocket / SGB2 / GBA, a full
+    playthrough.
 - 2026-11-30: **the owner's pre-playthrough checks** (story events, the ending, every battle and spell, name entry):
   - Every command FF2's 26 scripts use is implemented (`src/evx.s`): the world map's tiles by the story's
     switches at load (0F/D9A3, through a metatile remap), its special places (0F/C995: crystal rod,
@@ -260,6 +260,12 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     names too wide for the names window on two lines, the gradient's H-Blank writes never in drawing
     time, the plain Game Boy's member sprites shaded by brightness rank inside each palette
     (`btldata.party_obj`: Guy had been one dark grey).
+  - Status looks as FF2 (0B/9BB4): the status by FF2's priority (0B/92B8) gives the pose (standing,
+    kneeling, stone, dead: 0B/92D6, 934B) and the bubble (0B/92E5); stone kneels in FF2's grey palette
+    $7D (the plain Game Boy: its own flat-grey re-coding), a toad or a mini member is one 8 x 8 sprite
+    at the member's feet (09/9DC0 / 9D80), the bubbles (0B/9BC0, palette $7C, OAM 32-39) swap their two
+    frames every 10 frames (confusion 5: `bub_tick` in the frame wait). Looks refreshed after every
+    action and at the round's end.
   - Name entry: two pages of 40 letters, a row between, SELECT the other page, the name in fixed
     places with a gold dash under the one being written. Plain Game Boy menus in four shades (darker
     portraits readable).

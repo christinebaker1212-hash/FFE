@@ -285,6 +285,7 @@ bt_main:    xor a                           ; FF2's battle equipment values (00/
             jr nz, .cmd
 .round:     FAR BTL2_BANK, bs_cmdoff
             call bt_round
+            FAR BTL2_BANK, bs_sall
             ld a, [b_end]
             and a
             jr z, .loop
@@ -1897,6 +1898,7 @@ bt_acts:    xor a
             add hl, de
             ld [hl], 0
 .shown:     FAR BTL2_BANK, bs_show          ; 0C/A98C: the action shown, the dead taken off
+            FAR BTL2_BANK, bs_sall          ; (the members' looks by their statuses now)
             ld a, [b_turn]                  ; (0C/AB93)
             cp $0B
             jr z, .chk

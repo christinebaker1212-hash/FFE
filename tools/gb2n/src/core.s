@@ -55,6 +55,9 @@ fc_a:       ds 1            ; fcall: A, HL, the bank and the target being called
 fc_hl:      ds 2
 fc_b:       ds 1
 fc_t:       ds 2
+bub_on:     ds 1            ; the battle's status bubbles (OAM 32-39): bit k member k's shown, bit 4 + k
+bub_cnt:    ds 1            ;   its every 5 frames (confusion; others every 10); 0 outside battles
+bub_ph:     ds 1
 section wram, $CD40
 pal_out:    ds 128          ; the palettes sent (pal_buf at the fade's level)
 section wram, $D000
@@ -553,6 +556,7 @@ pal_upd:    ldh a, [is_cgb]
 ; with interrupts off: an interrupt between them cannot make the wait miss a frame.
 wait_frame: call wait_vbl
             call sgb_tick
+            call bub_tick
             ; fall through
 read_pad:   push bc
             push de
@@ -670,6 +674,50 @@ far_copy:   push af
             ld [MBC5_BANKL], a
             ret
 ; one byte from ROM bank A at HL -> A (HL kept)
+; ---- the battle's status bubbles: their two frames swapped (0B/AFCB: every 10 frames, confusion 5)
+bub_tick:   ld a, [bub_on]
+            and a
+            ret z
+            push bc
+            push hl
+            ld b, a
+            ld hl, bub_cnt
+            dec [hl]
+            jr nz, .x
+            ld [hl], 5
+            inc hl
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            ld c, a
+            ld hl, oam_buf + 4 * 32 + 2
+.m:         srl b
+            jr nc, .n
+            bit 3, b                        ; (after the shift: this member's fast bit)
+            jr nz, .t
+            bit 0, c
+            jr nz, .n
+.t:         ld a, [hl]
+            xor 2
+            ld [hl], a
+            ld a, l
+            add a, 4
+            ld l, a
+            ld a, [hl]
+            xor 2
+            ld [hl], a
+            ld a, l
+            sub 4
+            ld l, a
+.n:         ld a, l
+            add a, 8
+            ld l, a
+            cp low(oam_buf + 4 * 40 + 2)
+            jr nz, .m
+.x:         pop hl
+            pop bc
+            ret
+
 far_byte:   push bc
             ld b, a
             ld a, [rombank]

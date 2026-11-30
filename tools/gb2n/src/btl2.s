@@ -37,6 +37,9 @@ bs_map:     ds 1            ; the plain Game Boy: pal 0 members' re-coding (2 bi
 bs_line:    ds 44           ; a text being put together
 bs_qln:     ds 1            ; the line the queue's messages use (3 after an action, 0 alone)
 bs_two:     ds 2            ; the names window: two-line names; drawing (bit 7) or counting
+c_look:     ds 4            ; FF2's graphics type (0 normal, 1 mini, 2 toad) | 4 stone
+c_bub:      ds 4            ; the status bubble (0B/92E5: 0-6, $FF none)
+c_bld:      ds 4            ;   the one whose tiles are loaded
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -179,7 +182,9 @@ bs_open:    call bs_fadeout
             ret
 
 ; ---- the battle over: fade out, the field takes over (it loads its map again)
-bs_leave:   call bs_fadeout
+bs_leave:   xor a
+            ld [bub_on], a
+            call bs_fadeout
             call bs_lcdoff
             xor a
             ld [gr_cur], a
@@ -250,6 +255,12 @@ bs_pals:    ld a, UIGFX_BANK
             call bs_bgpal
             ld a, $7F
             ld de, pal_buf + 64 + 16
+            call bs_bgpal
+            ld a, $7D                       ; (0B/A08D: stone, sprite palette 3)
+            ld de, pal_buf + 64 + 24
+            call bs_bgpal
+            ld a, $7C                       ; (0B/AF9F: the bubbles, sprite palette 2)
+            ld de, pal_buf + 64 + 32
             call bs_bgpal
             xor a
             ld [bs_map], a
@@ -705,6 +716,9 @@ bs_pinit:   xor a
             ld hl, c_ldp
             add hl, de
             ld [hl], 0
+            ld hl, c_bld
+            add hl, de
+            ld [hl], $FE
             ld a, e
             call bs_spose
             ld a, [bs_i]
@@ -712,42 +726,162 @@ bs_pinit:   xor a
             cp 4
             jr nz, .m
             ret
-; A = member: its standing pose by status (dead: lying; ailments or low HP: kneeling) and tiles
+; A = member: its look by status as FF2 (0B/9BB4): the graphics type (dead: normal; toad 2, mini 1),
+; the status by priority (dead, stone, else the first of 0B/92B8's bits set) -> the status pose
+; (0B/92D6: 0 standing, 2 kneeling, 3 stone, 4 dead) and bubble (0B/92E5), the pose (0B/934B); stone:
+; FF2's grey palette $7D. Then its tiles and its bubble's
 bs_spose:   ld [bs_i], a
             call ent
             ld de, 8
             add hl, de
             ld a, [hl+]
-            ld c, 1
-            bit 7, a
-            jr nz, .dead
-            and $7E
-            jr nz, .kn
+            and $FE
+            ld b, a                         ; status 1
             ld a, [hl]
             and $FE
-            jr z, .s
-.kn:        ld c, 7
-            jr .s
-.dead:      ld c, 8
-.s:         ld a, [bs_i]
+            ld c, a                         ; status 2
+            ld e, 0                         ; the graphics type
+            bit 7, b
+            jr nz, .gt
+            ld e, 2
+            bit 5, b
+            jr nz, .gt
+            dec e
+            bit 5, c
+            jr nz, .gt
+            dec e
+.gt:        ld a, b
+            and $DE
+            ld b, a
+            ld a, c
+            and $DE
+            ld c, a
+            ld d, 14
+            bit 7, b
+            jr nz, .y
+            dec d
+            bit 6, b
+            jr nz, .y
+            ld a, b
+            and $1E
+            ld b, a
+            ld d, 14
+.l:         ld hl, $52B8                    ; 0B/92B8 + Y: the status's bit (0-7 status 1, 8-15 2)
+            ld a, l
+            add a, d
+            ld l, a
+            ld a, BD11
+            call far_byte
+            ld h, b
+            cp 8
+            jr c, .lo
+            sub 8
+            ld h, c
+.lo:        inc a
+            ld l, a
+            ld a, h
+.sh:        dec l
+            jr z, .t
+            rrca
+            jr .sh
+.t:         rrca
+            jr c, .y
+            dec d
+            jr nz, .l
+.y:         ld hl, $52E5                    ; 0B/92E5: the bubble
+            ld a, l
+            add a, d
+            ld l, a
+            ld a, BD11
+            call far_byte
+            ld b, a
+            ld hl, $52D6                    ; 0B/92D6: the status pose
+            ld a, l
+            add a, d
+            ld l, a
+            ld a, BD11
+            call far_byte
+            cp 3
+            jr c, .ns
+            ld b, $FF                       ; (stone / dead: no bubble)
+            jr nz, .ns
+            set 2, e                        ; stone
+.ns:        ld hl, $534B                    ; 0B/934B: the pose
+            add a, l
+            ld l, a
+            ld a, BD11
+            call far_byte
+            ld c, a
+            ld a, e
+            and 3
+            jr z, .bk
+            ld b, $FF                       ; (toad / mini: no bubble)
+.bk:        ld a, [bs_i]
+            push de
             ld e, a
             ld d, 0
             ld hl, c_pose
             add hl, de
             ld [hl], c
+            ld hl, c_bub
+            add hl, de
+            ld [hl], b
+            pop bc
+            ld hl, c_look
+            add hl, de
+            ld [hl], c
+            call bs_btile
             ; fall through
-; member bs_i: its pose's six tiles (0B/9288 + 6 (pose - 1)) from its graphics (BX_CHR + 512 id)
+; member bs_i: its tiles for (pose, look) when changed: a pose's six (0B/9288 + 6 (pose - 1)) from
+; its graphics (BX_CHR + 512 id); toad / mini (not lying dead): 09/9DC0 / 9D80's first frame
+; (BX_CHR0 + $180 + 64 (type - 1)), one sprite; the plain Game Boy: palette 0 members re-coded to OBP1, stone ones by
+; their own map (BX_POBJ + 2)
 bs_ptile:   ld a, [bs_i]
             ld e, a
             ld d, 0
-            ld hl, c_pose
+            ld hl, c_look
             add hl, de
             ld a, [hl]
+            swap a
+            ld hl, c_pose
+            add hl, de
+            or [hl]
             ld hl, c_ldp
             add hl, de
             cp [hl]
             ret z
             ld [hl], a
+            ld [bs_line + 43], a            ; the key: pose | look << 4
+            and $30
+            jr z, .norm
+            ld a, [bs_line + 43]
+            and $0F
+            cp 8
+            jr z, .norm
+            ld hl, rowbuf + 16
+            ld bc, 80
+            xor a
+            call memset
+            ld a, [bs_line + 43]
+            and $30
+            add a, a
+            add a, a                        ; 64 type
+            add a, low(BX_CHR0 + $180 - 64)
+            ld l, a
+            ld a, high(BX_CHR0 + $180 - 64)
+            adc a, 0
+            ld h, a
+            ld de, rowbuf                   ; (its first frame: one 8 x 8 sprite)
+            ld bc, 16
+            ld a, BX_BANK
+            call far_copy
+            jr .dmg
+.norm:      ld a, [bs_i]
+            ld e, a
+            ld d, 0
+            ld hl, c_pose
+            add hl, de
+            ld a, [hl]
             dec a
             ld c, a
             add a, a
@@ -801,10 +935,17 @@ bs_ptile:   ld a, [bs_i]
             ld a, b
             cp 6
             jr nz, .t
-            ldh a, [is_cgb]                 ; the plain Game Boy: palette 0 re-coded to OBP1
+.dmg:       ldh a, [is_cgb]
             and a
             jr nz, .up
-            ld a, [bs_i]
+            ld a, [bs_line + 43]
+            bit 6, a
+            jr z, .p0
+            ld hl, BX_POBJ + 2              ; stone
+            ld a, BX_BANK
+            call far_byte
+            jr .rm
+.p0:        ld a, [bs_i]
             ld e, a
             ld d, 0
             ld hl, c_pal
@@ -812,6 +953,8 @@ bs_ptile:   ld a, [bs_i]
             ld a, [hl]
             and a
             jr nz, .up
+            ld a, [bs_map]
+.rm:        ld [bs_line + 42], a
             ld hl, rowbuf
             ld b, 48
 .rc:        push bc
@@ -819,7 +962,7 @@ bs_ptile:   ld a, [bs_i]
             inc hl
             ld b, [hl]
             dec hl
-            ld a, [bs_map]
+            ld a, [bs_line + 42]
             ld e, a
             call recode
             ld [hl+], a
@@ -845,6 +988,60 @@ bs_ptile:   ld a, [bs_i]
             ld hl, rowbuf
             ld bc, 96
             jp vram_copy
+
+; member bs_i: its bubble's four tiles (0B/9BC0 + 64 type: BX_BUB) at $38 + 4 k when changed
+bs_btile:   ld a, [bs_i]
+            ld e, a
+            ld d, 0
+            ld hl, c_bub
+            add hl, de
+            ld a, [hl]
+            ld hl, c_bld
+            add hl, de
+            cp [hl]
+            ret z
+            ld [hl], a
+            cp $FF
+            ret z
+            ld l, a                         ; 64 type
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld bc, BX_BUB
+            add hl, bc
+            ld de, rowbuf
+            ld bc, 64
+            ld a, BX_BANK
+            call far_copy
+            ld a, [bs_i]
+            add a, a
+            add a, a
+            add a, $38
+            ld l, a
+            ld h, $08
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            ld hl, rowbuf
+            ld bc, 64
+            jp vram_copy
+
+; every member's look again (after an action, at a round's end), shown
+bs_sall:    xor a
+.l:         push af
+            call bs_spose
+            pop af
+            inc a
+            cp 4
+            jr nz, .l
+            jp bs_sprites
 
 ; A = member -> A = its x when standing (front 140, back 144)
 bs_basex:   rrca
@@ -883,7 +1080,15 @@ bs_sprites: ld hl, BS_OAM
             ld b, $11                       ; (palette 0 members: OBJ 1, OBP1 after re-coding)
             jr z, .p0
             ld b, $12
-.p0:        ld hl, c_x
+.p0:        ld hl, c_look
+            add hl, de
+            ld a, [hl]
+            bit 2, a
+            jr z, .p1
+            ld b, $13                       ; (stone: OBJ 3, its tiles re-coded on the plain GB)
+.p1:        and 3
+            ld [bs_line + 43], a            ; toad / mini: one sprite at the feet (not lying dead)
+            ld hl, c_x
             add hl, de
             ld c, [hl]
             ld hl, c_y
@@ -894,6 +1099,11 @@ bs_sprites: ld hl, BS_OAM
             add hl, de
             ld a, [hl]
             ld [bs_line + 42], a
+            cp 8
+            jr nz, .p2
+            xor a
+            ld [bs_line + 43], a
+.p2:
             ld a, e                         ; first tile
             add a, a
             add a, e
@@ -903,7 +1113,23 @@ bs_sprites: ld hl, BS_OAM
             pop hl
             ld d, 0                         ; sprite 0-5
 .s:         push de
-            ld a, [bs_line + 42]
+            ld a, [bs_line + 43]
+            and a
+            jr z, .big
+            ld a, d
+            and a
+            jr nz, .off
+            ld e, 4                         ; one sprite: x + 4, y + 16 (at the member's feet)
+            ld a, 16
+            jr .put
+.off:       xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            pop de
+            jr .nx
+.big:       ld a, [bs_line + 42]
             cp 8
             jr z, .lying
             ld a, d                         ; 2 x 3: x + 8 (d & 1), y + 8 (d / 2)
@@ -953,7 +1179,7 @@ bs_sprites: ld hl, BS_OAM
             ld [hl+], a
             ld a, b
             ld [hl+], a
-            inc d
+.nx:        inc d
             ld a, d
             cp 6
             jr nz, .s
@@ -967,7 +1193,120 @@ bs_sprites: ld hl, BS_OAM
             inc a
             cp 4
             jp nz, .m
+            ; fall through
+; the status bubbles (0B/AFCB): OAM 32-39, two sprites at the member's x, y - 4 (bubble 0: y + 8;
+; confusion, 6: y - 8), tiles $38 + 4 k (+ 2: the other frame, swapped by bub_tick), Color OBJ 4 /
+; OBP0; none for a member hidden, a toad / mini, stone or dead
+bs_bubs:    xor a
+            ld [bs_line + 39], a            ; bub_on being built
+.m:         ld [bs_i], a
+            add a, a
+            add a, a
+            add a, a
+            add a, low(oam_buf + 4 * 32)
+            ld l, a
+            ld h, high(oam_buf)
+            push hl
+            ld a, [bs_i]
+            ld e, a
+            ld d, 0
+            ld hl, c_on
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, .no
+            ld hl, c_bub
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jr z, .no
+            ld hl, c_bld
+            add hl, de
+            cp [hl]
+            jr nz, .no                      ; (its tiles not loaded)
+            ld b, a                         ; the bubble
+            ld hl, bs_bit
+            add hl, de
+            ld c, [hl]
+            cp 6
+            jr nz, .f
+            ld a, c
+            swap a
+            or c
+            ld c, a
+.f:         ld a, [bs_line + 39]
+            or c
+            ld [bs_line + 39], a
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            add a, 8
+            ld c, a                         ; x
+            ld hl, c_y
+            add hl, de
+            ld a, [hl]
+            add a, 16 - 4
+            ld d, a
+            ld a, b
+            and a
+            jr nz, .y6
+            ld a, d
+            add a, 12
+            ld d, a
+.y6:        ld a, b
+            cp 6
+            jr nz, .yy
+            ld a, d
+            sub 4
+            ld d, a
+.yy:        ld a, e
+            add a, a
+            add a, a
+            add a, $38
+            ld e, a                         ; the tile
+            pop hl
+            ld a, d
+            ld [hl+], a
+            ld a, c
+            ld [hl+], a
+            ld a, [hl]
+            and 2
+            or e
+            ld [hl+], a
+            ld a, 4
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            ld a, c
+            add a, 8
+            ld [hl+], a
+            ld a, [hl]
+            and 2
+            or e
+            inc a
+            ld [hl+], a
+            ld a, 4
+            ld [hl+], a
+            jr .nx
+.no:        pop hl
+            xor a
+            ld b, 8
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+.nx:        ld a, [bs_i]
+            inc a
+            cp 4
+            jr nz, .m
+            ld a, [bub_on]
+            and a
+            jr nz, .on
+            ld a, 5
+            ld [bub_cnt], a
+.on:        ld a, [bs_line + 39]
+            ld [bub_on], a
             ret
+bs_bit:     db 1, 2, 4, 8
 
 ; ---- the windows ------------------------------------------------------------------------------
 ; a fresh set of windows on rows 12-17 (smap): nothing drawn yet
