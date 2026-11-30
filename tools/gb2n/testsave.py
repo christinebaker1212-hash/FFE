@@ -79,6 +79,13 @@ def main():
     page[0x100 + 64 * m:0x140 + 64 * m] = tmpl[:0x40]
     page[0x200 + 64 * m:0x240 + 64 * m] = tmpl[0x40:0x80]
     page[0x235 + 64 * m] &= 0x7F
+    sys.path.insert(0, os.path.join(HERE, 'test'))         # derived values by FF2's own routine
+    from ref65 import Ref                                   #   (00/9880 as the menus call it)
+    r = Ref(nes)
+    r.load(0x6000, page)
+    for k in range(4):
+        r.call(0x9880, bank=0, a=k)
+    page = bytearray(r.mem[0x6000:0x6300])
     open(out, 'wb').write(page)
     print('wrote', out)
 

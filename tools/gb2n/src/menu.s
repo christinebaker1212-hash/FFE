@@ -47,6 +47,8 @@ menu_main:  call mm_draw
             jr .re
 .ni:        cp 1                            ; Magic
             jr z, .who
+            cp 2                            ; Equip
+            jr z, .who
             cp 3                            ; Status
             jr nz, .loop
 .who:       call pick_member
@@ -54,7 +56,12 @@ menu_main:  call mm_draw
             jr z, .back
             ld b, a
             ld a, [mm_cur]
-            cp 1
+            cp 2
+            jr nz, .nq
+            ld a, b
+            call equip_run
+            jr .re
+.nq:        cp 1
             ld a, b
             jr nz, .st
             call magic_run

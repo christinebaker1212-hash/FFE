@@ -212,9 +212,8 @@ def main():
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
-    for f in ('core.s', 'ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s'):
-        src += open(os.path.join(HERE, 'src', f)).read() + '\n'
-    src += strings_source()
+    src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     r = asm(literals(conditional(src, flags), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
@@ -234,11 +233,27 @@ def main():
     print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b''))))
 
 
-def strings_source():
+def bank1_source(files):
+    """bank 1: the modules' code one after another from $4000 (their 'section bank 1' lines dropped),
+    their RAM sections kept apart; then the menus' words"""
+    code, ram = [], []
+    for f in files:
+        mode = 'code'
+        for l in open(os.path.join(HERE, 'src', f)).read().split('\n'):
+            t = l.strip().lower()
+            if t.startswith('section wram') or t.startswith('section hram'):
+                mode = 'ram'; ram.append(l); continue
+            if t.startswith('section bank'):
+                mode = 'code'; continue
+            (ram if mode == 'ram' else code).append(l)
+    return '\n'.join(ram) + '\nsection bank 1, $4000\n' + '\n'.join(code) + '\n' + strings_source(False) + '\n'
+
+
+def strings_source(section=True):
     """the menus' own words in FF2's letter codes (bank 1)"""
     enc = encoder()
     words = {'s_hp': 'HP', 's_mp': 'MP', 's_time': 'Time', 's_gil': 'Gil'}
-    out = 'section bank 1, $7A00\n'
+    out = 'section bank 1, $7A00\n' if section else ''
     for k, v in words.items():
         out += '%s: db %s, 0\n' % (k, ', '.join('$%02X' % b for b in ff2_codes(v, enc)))
     out += 'mm_words:\n'                     # the field menu's commands, one after another
