@@ -138,7 +138,8 @@ start:      di
             call memcpy
             ld a, %00111011                 ; DMG (FF2's indices): 0 outside black, 1 grey dark grey,
             ldh [rBGP], a                   ;   2 window inside black, 3 white
-            ld a, %00011100                 ; the hand: 1 black outline, 2 light grey, 3 white
+            ld a, %00011000                 ; the hand (FF2's menu sprite palette 3: $00, $10, $30):
+                                            ;   1 dark grey, 2 light grey, 3 white
             ldh [rOBP0], a
             ldh [rOBP1], a
             xor a
