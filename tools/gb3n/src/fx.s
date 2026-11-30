@@ -508,14 +508,12 @@ fx_jump:    ld [fx_75], a
             inc l
             inc l
             ld [hl], $0F
-.f:         ld a, [fx_slot]
-            ld l, a
-            ld h, high(N_OBJ)
-            ld a, [fx_75]
-            and a
-            ld a, l
+.f:         ld a, [fx_slot]                 ; HL = the object's x sub-tile (+6)
             add a, 6
             ld l, a
+            ld h, high(N_OBJ)
+            ld a, [fx_75]                   ; (tested last: the add above set the flags - both
+            and a                           ;   jumps went left, the dancer ended 6 tiles off)
             ld a, [hl]
             jr nz, .left
             inc a                           ; right

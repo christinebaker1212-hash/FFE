@@ -187,8 +187,9 @@ mus_update: ld a, [S42]
             ld a, [snd_bank]
             ld [$2100], a                   ; (MBC5 ROM bank, not through the rom_bank shadow)
             jr .same
-.start:     ld a, [S40]
-            ld [S41], a
+.start:     ld a, [S40]                     ; (8949: the song to resume, without bit 7 - kept, the
+            and $7F                         ;   resume after the Ur dancer's dance started song
+            ld [S41], a                     ;   $80 + id: the map music garbled)
             ld a, [S43]
             ld [S40], a
             call snd_selbank
