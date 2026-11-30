@@ -1,0 +1,182 @@
+; ---- Sonic Pocket Adventure for Game Boy Color: boot, interrupts, frame wait, joypad.
+; Our own code (no game code); the game's data comes from the owner's ROM at build time.
+
+section bank 0, $0040
+            jp vbl_isr
+section bank 0, $0048
+            reti
+section bank 0, $0050
+            reti
+section bank 0, $0100
+            nop
+            jp start
+
+section bank 0, $0150
+; boot: A = $11 on a Game Boy Color; anything else gets the "Color only" screen (Lot Check)
+start:      di
+            ld sp, $D000
+            cp $11
+            jp nz, not_cgb
+            ld a, [rKEY1]                   ; double speed
+            bit 7, a
+            jr nz, .ds
+            ld a, 1
+            ld [rKEY1], a
+            xor a
+            ldh [rIE], a
+            ld a, $30
+            ldh [rP1], a
+            stop
+.ds:        call lcd_off
+            call clear_ram
+            xor a
+            ldh [rIF], a
+            ld a, 1                         ; V-Blank only
+            ldh [rIE], a
+            ei
+            jp view_main
+
+; the LCD off, in V-Blank (Lot Check)
+lcd_off:    ldh a, [rLCDC]
+            bit 7, a
+            ret z
+.w:         ldh a, [rLY]
+            cp 144
+            jr c, .w
+            ldh a, [rLCDC]
+            res 7, a
+            ldh [rLCDC], a
+            ret
+
+; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
+clear_ram:  ld hl, $C000                    ; (the stack's page $CF00-$CFFF in use)
+            ld bc, $0F00
+            call memclr
+            ld a, 1
+.b:         ldh [rSVBK], a
+            push af
+            ld hl, $D000
+            ld bc, $1000
+            call memclr
+            pop af
+            inc a
+            cp 8
+            jr nz, .b
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, $FF80
+            ld b, $7F
+            xor a
+.h:         ld [hl+], a
+            dec b
+            jr nz, .h
+            ret
+
+memclr:     xor a
+            ld [hl+], a
+            dec bc
+            ld a, b
+            or c
+            jr nz, memclr
+            ret
+memcpy:     ld a, [hl+]
+            ld [de], a
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, memcpy
+            ret
+
+; ---- V-Blank: counted; the main loop does the frame's VRAM work right after its wait
+vbl_isr:    push af
+            ldh a, [vbl_cnt]
+            inc a
+            ldh [vbl_cnt], a
+            pop af
+            reti
+
+; wait for the next V-Blank
+wait_vbl:   ldh a, [vbl_cnt]
+            ld b, a
+.w:         halt
+            ldh a, [vbl_cnt]
+            cp b
+            jr z, .w
+            ret
+
+; the joypad -> pad (held: bit 0 right, 1 left, 2 up, 3 down, 4 A, 5 B, 6 Select, 7 Start), pad_new
+read_pad:   ld a, $20
+            ldh [rP1], a
+            ldh a, [rP1]
+            ldh a, [rP1]
+            cpl
+            and $0F
+            ld b, a
+            ld a, $10
+            ldh [rP1], a
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            cpl
+            and $0F
+            swap a
+            or b
+            ld b, a
+            ld a, $30
+            ldh [rP1], a
+            ldh a, [pad]
+            cpl
+            and b
+            ldh [pad_new], a
+            ld a, b
+            ldh [pad], a
+            ret
+
+; ---- not a Game Boy Color: the message (the game's own font from the ROM, bank 2 $7000)
+not_cgb:    ld sp, $D000
+            call lcd_off
+            ld a, 2
+            ld [MBC5_BANKL], a
+            ld hl, $7000
+            ld de, $8000 + 16 * $20
+            ld bc, 16 * $60
+            call memcpy
+            ld hl, $9800
+            ld bc, 32 * 32
+.c:         ld a, $20
+            ld [hl+], a
+            dec bc
+            ld a, b
+            or c
+            jr nz, .c
+            ld hl, ncg_txt
+            ld de, $9800 + 32 * 7 + 1
+.t:         ld a, [hl+]
+            and a
+            jr z, .d
+            cp 1
+            jr z, .nl
+            ld [de], a
+            inc de
+            jr .t
+.nl:        ld a, e
+            and $E0
+            add a, 32 + 1
+            ld e, a
+            jr nc, .t
+            inc d
+            jr .t
+.d:         ld a, %11100100
+            ldh [rBGP], a
+            ld a, $91
+            ldh [rLCDC], a
+.s:         halt
+            jr .s
+ncg_txt:    db "This Game Pak works", 1, "only on the Game Boy", 1, "Color.", 0
+
+section hram, $FF80
+vbl_cnt:    ds 1
+pad:        ds 1
+pad_new:    ds 1
