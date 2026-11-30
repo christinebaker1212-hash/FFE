@@ -1053,4 +1053,207 @@ results:    ld e, 150
             ld [lvl_state], a
             jp obj_kill
 
+; ---- Obj18-1B (and Aquatic Relix's 45-48): moving platforms (Obj_PltfrmLoad). Entry +6: speed,
+; +8: direction (0 positive), +9: the range either side (0: still); structure +10: palette 2,
+; +12: axis (0 vertical), +13: solid sides. At each end it stops for 3 steps, then turns
+ngp_3A033A: call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, [t_ent + 7]
+            ld d, a
+            ld a, $18
+            call os16
+            ld a, [t_ent + 8]
+            push af
+            ld e, a
+            ld a, $10
+            call os8
+            ld a, [t_ent + 6]               ; DE = speed, negated for direction 1, 0 when still
+            ld e, a
+            ld a, [t_ent + 7]
+            ld d, a
+            pop af
+            and a
+            jr z, .p
+            call negde
+.p:         ld a, [t_ent + 9]
+            and a
+            jr nz, .r
+            ld de, 0
+.r:         push de
+            call o_st
+            ld a, [t_st + 13]
+            ld e, a
+            ld a, $44
+            call os8
+            pop de
+            ld a, [t_st + 12]
+            and a
+            jr nz, .h
+            ld a, $1C                       ; vertical
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld e, 0
+            ld a, $42
+            call os8
+            ld a, [t_ent + 9]
+            ld e, a
+            ld a, $43
+            call os8
+            jr .b
+.h:         ld a, $1A                       ; horizontal
+            call os16
+            ld de, 0
+            ld a, $1C
+            call os16
+            ld e, 0
+            ld a, $43
+            call os8
+            ld a, [t_ent + 9]
+            ld e, a
+            ld a, $42
+            call os8
+.b:         ld a, $12                       ; its start
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $40
+            call os16
+            ld a, [t_st + 10]
+            ld l, a
+            ld a, [t_st + 11]
+            ld h, a
+            and l
+            inc a
+            jr z, .np
+            ld a, 1
+            call o_pal
+.np:        ld e, 0
+            ld a, $45
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call obj_offkill
+            call o_anim
+            ld a, $45
+            call og8
+            dec a
+            jr z, .pause
+            ld a, $43                       ; vertical range: at an end, turn
+            call og8
+            and a
+            jr z, .xc
+            ld c, a
+            ld a, $40
+            ld b, $16
+            call plat_end
+            jr nc, .xc
+            ld a, $1C
+            call plat_neg
+            jr .turn
+.xc:        ld a, $42
+            call og8
+            and a
+            jr z, .move
+            ld c, a
+            ld a, $3E
+            ld b, $12
+            call plat_end
+            jr nc, .move
+            ld a, $1A
+            call plat_neg
+            jr .turn
+.move:      ld a, $1A                       ; X += X speed, Y += Y speed (8.8)
+            call og16
+            ld b, h
+            ld c, l
+            ld a, $11
+            call ozf
+            call add_83
+            ld a, $1C
+            call og16
+            ld b, h
+            ld c, l
+            ld a, $15
+            call ozf
+            call add_83
+.push:      ld a, $44
+            call og8
+            jp pb_add
+.turn:      ld e, 1
+            ld a, $45
+            call os8
+            ld e, 3
+            ld a, $46
+            call os8
+.pause:     ld a, $46
+            call ozf
+            dec [hl]
+            jr nz, .push
+            ld e, 0
+            ld a, $45
+            call os8
+            jr .move
+; the position (offset B) at or past an end of its range (start at offset A, range C)? carry
+plat_end:   push bc
+            call og16                       ; HL = start
+            pop bc
+            push hl
+            ld a, l
+            sub c
+            ld e, a
+            ld a, h
+            sbc 0
+            ld d, a                         ; DE = start - range
+            ld a, b
+            push bc
+            call og16                       ; HL = position
+            pop bc
+            call cps                        ; position < start - range... 
+            ccf                             ;   (<= : position - 1 < DE)
+            jr nc, .lo
+            ld a, l
+            cp e
+            jr nz, .nlo
+            ld a, h
+            cp d
+            jr nz, .nlo
+.lo:        pop de
+            scf
+            ret
+.nlo:       pop de                          ; DE = start + range: position < it: inside
+            ld a, e
+            add a, c
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            call cps
+            ccf
+            ret
+; the word at offset A negated
+plat_neg:   push af
+            call og16
+            ld d, h
+            ld e, l
+            call negde
+            pop af
+            jp os16
+negde:      xor a
+            sub e
+            ld e, a
+            ld a, 0
+            sbc d
+            ld d, a
+            ret
+
 objs_end:

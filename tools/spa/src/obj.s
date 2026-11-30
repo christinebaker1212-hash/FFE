@@ -659,7 +659,10 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             or l
             jr z, .gen
             call code_find
-            jr c, .gen                      ; (not ported: the generic loop with program 0)
+            jr c, .unp
+            jp obj_setprg
+.unp:       ld hl, obj_draw                 ; (a program not written yet: drawn only)
+            xor a
             jp obj_setprg
 .gen:       ld a, [t_st + 12]               ; GenericObjPrgs[id]: load, then the loop with unload
             ld [t_gen], a
@@ -671,7 +674,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             ld hl, gen_loop
             xor a
             jp obj_setprg
-; the structure (+38) -> t_st (13 bytes)
+; an object whose program is not written yet: shown, nothing else
+obj_draw:   call obj_offkill
+            call is_on_screen
+            ret c
+            jp do_sprite_anim
+; the structure (+38) -> t_st (16 bytes)
 st_read:    ld a, $38
             call ozf
             ld d, h
@@ -679,7 +687,7 @@ st_read:    ld a, $38
             call ngp_ld
             call ngp_map
             ld de, t_st
-            ld c, 13
+            ld c, 16
 .c:         call ngp_rd
             ld [de], a
             inc de
@@ -952,7 +960,7 @@ ld_slot:    ds 1
 ld_n:       ds 1
 ld_e:       ds 10
 t_ent:      ds 10
-t_st:       ds 13
+t_st:       ds 16
 t_gen:      ds 1
 obj_sp:     ds 2
 sprq_n:     ds 1

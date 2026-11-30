@@ -427,9 +427,12 @@ pb_u:       call pb_ld
             pop bc
             jr nc, .n
             push hl
-            ld de, 8
-            add hl, de
-            ld a, [hl+]
+            ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .o
+            inc h
+.o:         ld a, [hl+]
             ld [pb_obj], a
             ld a, [hl]
             ld [pb_obj + 1], a
