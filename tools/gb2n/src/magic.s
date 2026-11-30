@@ -286,7 +286,7 @@ mg_cast:    ld a, [mg_cur]
             inc hl
             ld a, [hl]
             and $D0                         ; dead, stone, forgot: no magic
-            ret nz
+            jp nz, snd_err
             call mg_ptr
             ld a, [hl]
             and a
@@ -306,7 +306,7 @@ mg_cast:    ld a, [mg_cur]
             jr nc, .mp
             ld a, [hl]
             and a
-            ret z
+            jp z, snd_err
 .mp:        ld a, [tmp + 3]
             cp SP_CURE
             jr z, .cure
@@ -314,7 +314,7 @@ mg_cast:    ld a, [mg_cur]
             jr z, .raise
             cp SP_ESUNA
             jr z, .esuna
-            ret                             ; (Teleport / Dejon: the field)
+            jp snd_err                      ; (Teleport / Dejon: with the field)
 .cure:      call pick_target
             ret c
             call cure_cast

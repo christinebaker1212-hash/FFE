@@ -18,7 +18,9 @@ mm_row:     ds 1            ; its first row
 mm_mem:     ds 1            ; the member under the hand (kept)
 
 section bank 1, $5000
-menu_main:  call cur_reset
+menu_main:  ld a, 1
+            ld [menu_snd], a
+            call cur_reset
             call mm_draw
 .loop:      call wait_frame
             ld a, [pad_new]
@@ -62,7 +64,11 @@ menu_main:  call cur_reset
             jr nz, .ns
             call save_run
             jr .re
-.ns:        cp 1                            ; Magic
+.ns:        cp 8                            ; Extras
+            jr nz, .nx
+            call extras_run
+            jr .re
+.nx:        cp 1                            ; Magic
             jr z, .who
             cp 2                            ; Equip
             jr z, .who

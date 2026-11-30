@@ -212,16 +212,16 @@ it_use:     ld a, [it_cur]
             ld a, [hl]
             ld [it_item], a
             cp $10
-            ret c                           ; key items: nothing
+            jp c, snd_err                   ; key items: nothing
             cp $98
             jr nc, .book
             cp $1C
-            ret nc                          ; equipment: nothing
+            jp nc, snd_err                  ; equipment: nothing
             cp $1B                          ; Cottage: everyone, not where $2D bit 0 is set
             jr nz, .one
             ld a, [field_2d]
             bit 0, a
-            ret nz
+            jp nz, snd_err
             xor a
 .ct:        push af
             call rec_k

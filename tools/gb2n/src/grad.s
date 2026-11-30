@@ -10,7 +10,7 @@
 GR_BUF_A   = $D9            ; two lists (pages): the shown screen's and the next
 GR_BUF_B   = $DC
 GR_END     = $2F0           ; (a list's room)
-GR_WMAX    = 4
+GR_WMAX    = 3
 
 section wram, $D7A0
 gr_ramp:    ds 64           ; 32 colours (RGB555), the window colour down to a third
@@ -88,12 +88,12 @@ gr_build:   xor a
             ld a, [gr_pg]
             ld d, a                         ; DE: the list
             ld e, 0
-            ld a, 7                         ; line 0: every window palette and 2 at ramp[0]
+            ld a, 6                         ; line 0: every window palette at ramp[0]
             ld [de], a
             inc de
             ld hl, gr_pl0
             ld b, 0
-            ld c, 7
+            ld c, 6
 .l0:        ld a, [hl+]
             call gr_wr
             dec c
@@ -161,18 +161,10 @@ gr_build:   xor a
             cp b
             jr z, .nx0                      ; (no change)
             ld a, [gr_nw]
-            cp GR_WMAX - 1                  ; (room: the window, and palette 2 with window 0)
+            cp GR_WMAX                      ; (room in the H-Blank)
             jr nc, .nx0
             ld [hl], b
             ld a, [gr_p]
-            call gr_wr
-            call .cnt
-            ld a, [wl_n]                    ; the first window: the portraits' palette with it
-            ld c, a
-            ld a, [gr_wk]
-            cp c
-            jr nz, .nx0
-            ld a, 2
             call gr_wr
             call .cnt
 .nx0:       pop hl
@@ -220,7 +212,7 @@ gr_build:   xor a
             ld [gr_nw], a
             ret
 
-gr_pl0:     db 0, 2, 3, 4, 5, 6, 7
+gr_pl0:     db 0, 3, 4, 5, 6, 7
 
 ; gr_sg: the windows (count, x y w h each) and the window colour
 gr_mksig:   ld de, gr_sg
@@ -425,10 +417,8 @@ gr_cells:   xor a
             inc h
 .c:         ld a, [hl]
             and 7
-            cp A_OUT
-            jr z, .s
-            cp A_PORT
-            jr z, .s
+            cp A_OUT                        ; (the portraits take their window's palette: the
+            jr z, .s                        ;   same colours)
             ld a, [hl]
             and $F8
             push hl

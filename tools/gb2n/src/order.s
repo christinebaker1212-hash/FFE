@@ -40,7 +40,7 @@ order_run:  ld a, [or_k]
             inc hl
             ld a, [hl]
             and $C0
-            jr nz, .l
+            jr nz, .er
             ld a, [or_k]
             call or_rowp
             ld a, [hl]
@@ -48,6 +48,8 @@ order_run:  ld a, [or_k]
             ld [hl], a
             call or_check
             jr .dr
+.er:        call snd_err                    ; (FF2's error sound, fix:DE67)
+            jr .l
 
 ; A = member -> HL = its row byte ($6235 + 64 k)
 or_rowp:    call rec_k

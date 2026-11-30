@@ -22,9 +22,10 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb'));
 from asm_sm83 import asm, make_rom
 import asm_sm83
 import latin_font as LF
+import sound
 
 HDR, NBANK = 16, 0x4000
-CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS = 0, 1, 2, 3, 4, 5
+CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS = 0, 1, 2, 3, 4, 5, 6
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
@@ -216,12 +217,20 @@ def main():
     assert len(save) == 0x300, 'a save page is 768 bytes'
     rom = Rom(nes)
     consts = dict(T_BLANK=T_BLANK, T_FRAME=T_FRAME, T_HAND=T_HAND, T_OUT=T_OUT, T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0, T_ICON0=T_ICON0, POOL_MAX=POOL_MAX,
-                  UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
+                  UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE, MUS_BANK=MUS)
+    sound.check(rom)
+    consts.update(sound.consts(rom))
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
-    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s'])
+    src += open(os.path.join(HERE, 'src', 'snd.s')).read() + '\n'
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
+    if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
+        k = a.index('--sndtest')
+        flags.add('SNDTEST')
+        st = bytes([int(a[k + 1]), int(a[k + 2]) & 0xFF, int(a[k + 2]) >> 8])
+        save = save + b'\0' * (0x300 - len(save))
     r = asm(literals(conditional(src, flags), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
     place(banks, UIGFX, 0x4000, shared_tiles(rom))
@@ -231,7 +240,9 @@ def main():
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))
     place(banks, TESTSAVE, 0x4000, save)
+    if '--sndtest' in a: place(banks, TESTSAVE, 0x4300, st)
     place(banks, PROPS, 0x4000, rom.bank(12)[0:0x400])        # FF2's armour / weapon tables (0C/8000, 0C/80F6)
+    place(banks, MUS, 0x4000, sound.mus_bank(rom))            # FF2's songs and driver tables, the period table
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())

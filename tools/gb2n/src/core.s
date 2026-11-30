@@ -40,6 +40,7 @@ pool_n:     ds 1            ; pool tiles used by the screen being built
 scr_page:   ds 1            ; 0: map $9800 + tiles $8000 shown; 1: $9C00 + $9000
 pal_buf:    ds 128          ; Color palettes: BG 0-7, OBJ 0-7 (sent when pal_pend)
 pad_rep:    ds 1            ; frames a direction has been held
+menu_snd:   ds 1            ; 1: read_pad plays the menus' cursor sounds
 gr_cur:     ds 1            ; the shown screen's gradient list (its page: $D9 / $DC; 0: none)
 gr_next:    ds 1            ;   the next screen's (shown with it)
 gr_ptr:     ds 2            ; the next line's entry (the STAT handler)
@@ -58,7 +59,7 @@ section bank 0, $0040
 section bank 0, $0048
             jp stat_isr
 section bank 0, $0050
-            reti
+            jp timer_int
 section bank 0, $0100
             nop
             jp start
@@ -242,7 +243,17 @@ stat_isr:   push af
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            inc hl                          ; (its line)
+            ldh a, [rLY]                    ; (late, past this entry's line: a fresh H-Blank
+            cp [hl]                         ;   first, a line later; never a write the
+            jr z, .go                       ;   hardware would drop in drawing time)
+.w3:        ldh a, [rSTAT]
+            and 3
+            cp 3
+            jr nz, .w3
+.w0:        ldh a, [rSTAT]
+            and 3
+            jr nz, .w0
+.go:        inc hl                          ; (its line)
             ld b, [hl]
             inc hl
 .wr:        ld a, [hl+]
@@ -385,7 +396,19 @@ wait_frame: call wait_vbl
 read_pad:   push bc
             push de
             call .rd
-            pop de
+            ld a, [menu_snd]                ; (menus: FF2's cursor sounds: the confirm sound for
+            and a                           ;   A / B (0E/905E), the move sound for a direction)
+            jr z, .ns
+            ld a, [pad_new]
+            and $03                         ; (A / B)
+            ld a, 2                         ; (SFX_OK)
+            jr nz, .ps
+            ld a, [pad_new]
+            and $F0
+            jr z, .ns
+            ld a, 1                         ; (SFX_MOVE)
+.ps:        ld [sfx_req], a
+.ns:        pop de
             pop bc
             ret
 .rd:        ld a, $20                       ; direction keys (low nibble: R L U D, active low)
@@ -462,14 +485,17 @@ memset:     ld d, a
             or c
             jr nz, .l
             ret
-; from ROM bank A: HL -> DE, BC bytes (returns with the caller's bank mapped)
+; from ROM bank A: HL -> DE, BC bytes (returns with the caller's bank mapped; rombank always
+; names the bank mapped, so an interrupt that switches banks puts the right one back)
 far_copy:   push af
             ld a, [rombank]
             ld [tmp], a
             pop af
+            ld [rombank], a
             ld [MBC5_BANKL], a
             call memcpy
             ld a, [tmp]
+            ld [rombank], a
             ld [MBC5_BANKL], a
             ret
 ; one byte from ROM bank A at HL -> A (HL kept)
@@ -478,9 +504,11 @@ far_byte:   push bc
             ld a, [rombank]
             ld c, a
             ld a, b
+            ld [rombank], a
             ld [MBC5_BANKL], a
             ld b, [hl]
             ld a, c
+            ld [rombank], a
             ld [MBC5_BANKL], a
             ld a, b
             pop bc

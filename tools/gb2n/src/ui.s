@@ -7,7 +7,8 @@
 
 A_WIN      = $00            ; Color attributes: window palette 0
 A_OUT      = $01            ;   outside the windows: palette 1 (black)
-A_PORT     = $02            ;   portraits: palette 2
+A_PORT     = $00            ;   portraits: the window's palette (the same colours; the gradient
+                            ;   then covers them with their window)
 UIG_SHARED = $4000          ; bank UIGFX_BANK: FF2's font page, codes $80-$FF (128 x 16)
 UIG_PALS   = $4900          ;   Color palettes (BG 0-7, OBJ 0-7)
 UIG_PORT   = $5000          ;   the 12 portraits (12 tiles each)
@@ -56,6 +57,28 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             ld de, save_page
             ld bc, $300
             call far_copy
+            if SNDTEST                      ; (test builds: the sound driver alone: song S, N ticks,
+            call snd_init                   ;   then its RAM is compared with FF2's own driver's)
+            di
+            ld a, TESTSAVE_BANK
+            ld hl, $4300
+            call far_byte
+            or $40
+            ld [MZ + $E0], a
+            inc hl
+            ld a, TESTSAVE_BANK
+            call far_byte
+            ld c, a
+            inc hl
+            ld a, TESTSAVE_BANK
+            call far_byte
+            ld b, a
+            call snd_ticks
+            ld a, $A5
+            ld [eq_done], a
+.sns:       halt
+            jr .sns
+            endif
             if EQTEST                       ; (test builds: every member's equipment values, then stop)
             xor a
 .eqt:       push af
@@ -73,6 +96,7 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             ld [scr_page], a                ; (the first screen goes to page 0)
             ld a, $FF
             ld [cur_x], a
+            call snd_init                   ; (sound on, the music clock)
             ei
             jp menu_main
 
