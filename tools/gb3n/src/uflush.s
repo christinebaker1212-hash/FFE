@@ -2077,6 +2077,56 @@ hb_rows:    ld a, [uf_dark]
             xor a
             ld [uf_rn], a
             ret
+; (uf_final, as hb_rows) the pictures chosen meanwhile (uj_pend: ROM CHGFX_BANK uj_src + 2 m, 96 bytes ->
+; VRAM bank 1 $8000 + 16 (U_PIC + 6 m)) by H-Blank DMA - main.s hb_romb
+hb_pics:    ld a, [uf_dark]
+            and a
+            ret z
+            ld a, [wp_on]
+            and a
+            ret nz
+            ld b, 0
+.l:         ld a, [uj_pend]
+            and a
+            ret z
+            srl a
+            ld [uj_pend], a
+            jr nc, .n
+            push bc
+            ld a, b
+            add a, a
+            add a, low(uj_src)
+            ld l, a
+            ld a, high(uj_src)
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ld c, a
+            ld h, [hl]
+            ld l, c
+            ld a, b                         ; DE = $8000 + 16 (U_PIC + 6 m)
+            add a, a
+            add a, b
+            add a, a
+            add a, U_PIC
+            ld c, a
+            swap a
+            and $0F
+            add a, $80
+            ld d, a
+            ld a, c
+            swap a
+            and $F0
+            ld e, a
+            ld a, 6
+            ld [vc_left], a
+            ld a, 1
+            ld [vc_bank], a
+            ld a, CHGFX_BANK
+            call hb_romb
+            pop bc
+.n:         inc b
+            jr .l
 ; C blocks (1-127) HL (WRAM 2) -> DE (VRAM bank A) by H-Blank DMA, a block a line, ending by line 140
 hb_xf:      push af
 .w:         di                              ; (the line read and the start together: an interrupt
@@ -2288,6 +2338,7 @@ uf_final:   call fi_mprep                   ; (black: the fade-in's first step g
             and a
             call z, uf_runs
             call hb_rows                    ; (black: the rows in the frame's lines, unseen)
+            call hb_pics                    ; (and the pictures)
             ld a, [uf_pal]                  ; (the pictures' colours with them)
             and a
             jr z, .np
@@ -2975,6 +3026,8 @@ fd_close:   ld a, [menu_on]
 .f1:        ld hl, hufl
             res 0, [hl]
             call fd_prep
+            ld a, 1                         ; (the field fades in next: no menu step - fd_tick)
+            ld [fd_nofi], a
             ld a, [uf_b0]
             and a
             jr z, .w
@@ -3280,7 +3333,9 @@ FD_C       = $D480              ;   (fd_scl: the colour)
 FD_K       = $D482              ;   (fd_scl: the step's table, 32 (k - 1))
 FD_RN      = $D483              ;   the ramps' colours (u_grramp's count)
 FD_PB      = $D500              ;   the palettes as shown at the start (128: the steps' source)
-fd_prep:    ld a, [q_n]                     ; (from the field: its VRAM queue empty first - qbuf
+fd_prep:    xor a                           ; (fd_close sets it after: the field fades in next)
+            ld [fd_nofi], a
+.q:         ld a, [q_n]                     ; (from the field: its VRAM queue empty first - qbuf
             and a                           ;   takes the sprites below)
             jr z, .q0
             call wait_vbl
@@ -3546,7 +3601,18 @@ fd_tick:    ld a, [fd_n]
             ld a, 5
             sub b
             call fd_step
-.nx:        pop af
+.nx:        ld a, [fd_n]                    ; (the black step shown - the steps' buffers free: the
+            dec a                           ;   fade-in's first step worked out now, for the palettes
+            jr nz, .nx2                     ;   the next view fades in to - fi_pre9 / fi_mprep, which
+            ld a, [fd_nofi]                 ;   check them - also when its drawing outlasts the fade)
+            and a
+            jr nz, .nx2
+            call fi_src
+            ld a, 2
+            call fd_step
+            ld a, 1
+            ld [fi_rdy], a
+.nx2:       pop af
             ldh [rSVBK], a
             ret
 .fin:       ld a, 1
@@ -3826,6 +3892,9 @@ fi_pre9:    ld a, [fd_n]
             jr .w
 .go:        and a                           ; (black already: no gain, fi_run works it out)
             jr z, .x
+            ld a, [fi_rdy]                  ; (fd_tick made it at the black step)
+            and a
+            jr nz, .x
             ldh a, [rSVBK]
             push af
             call fi_src
@@ -4462,6 +4531,7 @@ uf_trn:     ds 1
 uf_flip:    ds 1
 section wram, $C36D                         ; (free: after text.s's typewriter, before wipe.s's $C370)
 fi_m:       ds 1                            ; (fi_mprep: 1 its first step ready for uf_final, 2 shown)
+fd_nofi:    ds 1                            ; (fd_close: no menu fades in after this fade - fd_tick)
 
 section wram, $C3FD                         ; (free: after guest.s's spin_c, before N_OBJ $C400)
 fd_n:       ds 1                            ; the background fade: steps left + 1 (0: none)

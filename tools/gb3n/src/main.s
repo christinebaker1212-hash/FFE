@@ -201,6 +201,12 @@ vc_hb:      di                              ; (the line read and the start toget
             ld [vc_left], a
             jr nz, vc_hb
             ret
+; (uflush.s hb_pics) the same from ROM bank A, the caller's bank back
+hb_romb:    ld [MBC5_BANKL], a
+            call vc_hb
+            ld a, [code_bank]
+            ld [MBC5_BANKL], a
+            ret
 section bank 0, $0100
             nop
             jp start
