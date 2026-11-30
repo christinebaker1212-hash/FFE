@@ -1517,8 +1517,8 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
   encounters; title / New Game / prologue / load, vehicles, the ending, Suspend, Super Game Boy (border, palettes),
   Bestiary and Arena, soft reset, strict checker 0 (Color / plain Game Boy); the FFE Builder builds FF2 from the
   native port; the owner's pre-playthrough checks done (every event script, the ending, all 254 battles and 32
-  spells on Color / plain Game Boy, status looks as FF2, name entry). Next: spell effects, the Lot Check matrix, a full
-  playthrough. FF3
+  spells on Color / plain Game Boy, status looks as FF2, name entry); battle animations (swings, hits, all 24 spell
+  animations) and FF2's battle sound effects. Next: the Lot Check matrix, a full playthrough. FF3
   (GBC only): separate session (`docs/ff3-gb-brief.md`).
 - The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
   world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter

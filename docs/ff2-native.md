@@ -239,8 +239,7 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     title, names, world, a town, a battle and the ending.
   - Battle fix: a monster that ran away was taken off twice (the battle never ended).
   - The FFE Builder builds FF2 from this port (`--translated`: the earlier build).
-  - Open: battle polish (spell effects), the Lot Check matrix on Pocket / SGB2 / GBA, a full
-    playthrough.
+  - Open: the Lot Check matrix on Pocket / SGB2 / GBA, a full playthrough.
 - 2026-11-30: **the owner's pre-playthrough checks** (story events, the ending, every battle and spell, name entry):
   - Every command FF2's 26 scripts use is implemented (`src/evx.s`): the world map's tiles by the story's
     switches at load (0F/D9A3, through a metatile remap), its special places (0F/C995: crystal rod,
@@ -265,7 +264,28 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     $7D (the plain Game Boy: its own flat-grey re-coding), a toad or a mini member is one 8 x 8 sprite
     at the member's feet (09/9DC0 / 9D80), the bubbles (0B/9BC0, palette $7C, OAM 32-39) swap their two
     frames every 10 frames (confusion 5: `bub_tick` in the frame wait). Looks refreshed after every
-    action and at the round's end.
+    action and at the round's end. (The bubbles' tiles are bank 09's: FF2 copies them through
+    fix:FBBA, which maps bank 09.)
+- 2026-11-30: **battle animations and sound effects** (`src/fx.s`, bank FX_BANK; written from 0B/B071-BF24):
+  - After the action's first line (attacker > target), as FF2 (0C/A9DF): a member's swing with its
+    weapon's graphics and two poses (0B/B469 types from the hands' weapons, 0B/B4B5: blades, fists,
+    a bow's arrow flying off, the casting flash in the spell's colour); on the target: a member
+    shoved (a critical hit: pushed off and back), a monster's hits by weapon type (slash, burst,
+    arrows from its edge: 0B/B199), or the spell's animation (0B/B5FF: 24 kinds, FF2's object
+    engine with its frame lists 0B/BF25 and sprite pieces 0B/93FA-95F9, and the special ones:
+    rising columns, bolts, shards, a bobbing object, backdrop flashes, the frog / mini leaving the
+    monster, falling drops, self-destruct taking the attacker off).
+  - Graphics from bank 09 (btldata.fx_gfx: each animation's 12 tiles, the weapons', the hits', the
+    battle's own at FF2's sprite $60); tables read from BD11. Effects own OAM 0-7 and 32-39; more
+    than 16 sprites take turns per frame. Coordinates are FF2's; positions FF2 fixed for its party
+    column moved 48 pixels left for ours. The spell's animation, palette and level come from its
+    properties (0C/B457; monsters 0C/B3F8), the HP-restoring effect's sparkle (0C/BD09).
+  - FF2's sound effects (05/BA00: square 2 and the noise, data 05/BB5F copied to MUS_BANK $5000,
+    checked at build time) with every swing, hit and spell; the music leaves square 2 to them.
+  - Plain Game Boy flashes: BGP split at line 95 (the windows keep theirs).
+  - Found on the way: MP for a spell on all targets was charged per target (FF2: once; its $2B set
+    after the animation); build.py place() appended data after a short code bank instead of at its
+    address (padded now, and data over code refused).
   - Name entry: two pages of 40 letters, a row between, SELECT the other page, the name in fixed
     places with a gold dash under the one being written. Plain Game Boy menus in four shades (darker
     portraits readable).
