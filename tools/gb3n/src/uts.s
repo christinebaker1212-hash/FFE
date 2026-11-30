@@ -145,7 +145,6 @@ ut_emit:    call ut_blit
             ld [u_t], a
             inc a
             ld [u_pool], a
-            call ut_dirty
             ld a, [u_ce]                    ; HL = the cell's rows (U_LINE + 8 k), DE = u_tb
             add a, a
             add a, a
@@ -354,6 +353,19 @@ ut_emit:    call ut_blit
             ld hl, u_tb
             ld a, 7
             ldh [rSVBK], a
+            push de                         ; (the same pixels as the slot holds: nothing to send -
+            ld b, 16                        ;   a screen drawing its words again costs no upload)
+.cq:        ld a, [de]
+            cp [hl]
+            jr nz, .df
+            inc e
+            inc l
+            dec b
+            jr nz, .cq
+            pop de
+            jr .same
+.df:        pop de
+            ld hl, u_tb
             ld a, [hl+]
             ld [de], a
             inc e
@@ -402,6 +414,8 @@ ut_emit:    call ut_blit
             ld a, [hl+]
             ld [de], a
             inc e
+            call ut_dirty                   ; (marked once its pixels are in)
+.same:
             ld a, 2
             ldh [rSVBK], a
             ld a, [u_pal]

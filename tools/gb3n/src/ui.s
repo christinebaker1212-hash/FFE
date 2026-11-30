@@ -81,7 +81,24 @@ u_closeb:   call u_fadeout
             call wait_vbl
             ld a, 1
             ldh [rSVBK], a
-            call font_back
+            ld a, [uf_b0]                   ; (VRAM bank 0's pool used: the field's tiles $48-$FF
+            and a                           ;   there again, as load_map; the water redrawn whole)
+            jr z, .nb
+            xor a
+            ld [uf_b0], a
+            ldh [wa_ok], a
+            ldh [wa_hi], a
+            ld a, [M_ENT + 2]
+            ld [vc_src], a
+            ld a, [M_ENT + 3]
+            add a, high(16 * U_T0)
+            ld h, a
+            ld l, low(16 * U_T0)
+            ld de, $8000 + 16 * U_T0
+            ld b, U_NPOOL
+            xor a
+            call vcopyx
+.nb:        call font_back
             call npc_gfx
             call char_gfx
             call veh_gfx
@@ -894,6 +911,13 @@ dbm_set:    push af
 .s:         rlca
             dec c
             jr nz, .s
+            ld c, a                         ; (both banks' bitmaps: uflush.s UF_DB1, UF_DB0)
+            or [hl]
+            ld [hl], a
+            ld a, l
+            add a, $20
+            ld l, a
+            ld a, c
             or [hl]
             ld [hl], a
             ld a, b
@@ -1016,11 +1040,6 @@ u_sout:     ld a, 1
             jr nz, .h
             ldh a, [rSVBK]
             push af
-            ld a, $76
-            ld hl, U_BUF
-            ld de, U_SBUF
-            ld bc, 16 * U_NPOOL
-            call u_xcp
             ld a, $26
             ld hl, MC_MAP
             ld de, U_SMAP
@@ -1622,7 +1641,10 @@ u_cadr:     ld a, c
             ret
 
 ; ---- keys: new presses in m_new with FF3's repeat (3C/9175: after 16 frames, then every 4)
-u_keys:     call read_pad
+u_keys:     ld a, CODE10                    ; (a frame waiting for a key: the hidden bank's missing
+            ld hl, uf_idle                  ;   tiles in this V-Blank, uflush.s)
+            call far_call
+            call read_pad
             ldh a, [pad]
             ld b, a
             ld a, [m_old]

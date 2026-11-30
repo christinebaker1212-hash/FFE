@@ -76,6 +76,8 @@ ul_run:     ldh a, [rSVBK]
             jr .rb
 .rd:        xor a
             ld [ul_n], a
+            call ul_any                     ; (no picture shown: nothing to outline - most screens;
+            jr z, .x                        ;   the work below took a frame on every send)
             call ul_used
             call ul_fix
             xor a
@@ -86,8 +88,35 @@ ul_run:     ldh a, [rSVBK]
             cp 4
             jr nz, .m
             call ul_sums
-            pop af
+.x:         pop af
             ldh [rSVBK], a
+            ret
+; NZ: a member's picture is shown (OAM entry 6 m: y 1-159, tile U_PIC + 6 m)
+ul_any:     ld hl, oam_buf
+            ld c, U_PIC
+            ld b, 4
+.m:         ld a, [hl]
+            and a
+            jr z, .n
+            cp 160
+            jr nc, .n
+            inc l
+            inc l
+            ld a, [hl-]
+            dec l
+            cp c
+            jr z, .y
+.n:         ld a, l
+            add a, 24
+            ld l, a
+            ld a, c
+            add a, 6
+            ld c, a
+            dec b
+            jr nz, .m
+            xor a
+            ret
+.y:         or 1
             ret
 
 ; the outline tiles sent only when changed (UL_CK): a tile not rewritten keeps u_cut's free slots
@@ -800,6 +829,13 @@ ul_dbm:     push af
 .s:         rlca
             dec c
             jr nz, .s
+            ld c, a                         ; (both banks' bitmaps: uflush.s UF_DB1, UF_DB0)
+            or [hl]
+            ld [hl], a
+            ld a, l
+            add a, $20
+            ld l, a
+            ld a, c
             or [hl]
             ld [hl], a
             ld a, b

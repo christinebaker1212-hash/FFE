@@ -37,6 +37,7 @@ shp_open:   call u_open
             ld [sh_mode], a
             call sp_cdraw
             call sp_list
+            call sp_chand                   ; (the hand with the words: one V-Blank)
             call u_flush
             call sp_choose
             jr c, .close
@@ -58,6 +59,7 @@ shp_open:   call u_open
             ld hl, shx_prices
             call far_call
             call sp_list
+            call sp_lhand
             call u_flush
 .bl:        call sp_park
             ld a, [sh_lc]
@@ -114,6 +116,7 @@ shp_open:   call u_open
             ld a, 1
             ld [sh_mode], a
             call sp_list
+            call sp_lhand
             call u_flush
 .sl:        call sp_park
             ld a, [sh_cur]
@@ -642,6 +645,7 @@ sp_qty:     ld a, 1
             ld a, [sh_cap]                  ; (no room for even one: FF3's message at once)
             and a
             jr z, .buy
+            call u_ofreeze                  ; (the hand shown until the box is)
             call u_hoff
             ld bc, $0109
             ld de, $1206
@@ -707,6 +711,7 @@ sp_qty:     ld a, 1
             jr .cl
 .no:        call sp_ok
 .cl:        call sp_list                    ; (the list again where the window was)
+            call sp_lhand
             jp u_flush
 .sell:      call sp_ok
             call sp_sell
@@ -1297,6 +1302,31 @@ sp_choose:  ld a, [sp_set]
             ld a, [sp_ch]
             and a
             ret
+; the hands as the list's loop (.bl / .sl) puts them, set before the canvas goes (one V-Blank for
+; both: the sprites go with the canvas, uflush.s); the shown ones held till then
+sp_lhand:   call u_ofreeze
+            call sp_park
+            ld a, [sh_mode]
+            and a
+            jr nz, .s
+            ld a, [sh_lc]
+            jr .h
+.s:         ld a, [sh_top]
+            ld b, a
+            ld a, [sh_cur]
+            sub b
+.h:         add a, SP_ROW
+            ld c, a
+            ld b, 3
+            jp u_hand
+; the hand at the choice (as sp_choose puts it), the parked one off
+sp_chand:   call u_ofreeze
+            call sp_poff
+            call sp_chc
+            ld b, a
+            ld a, [sp_crow]
+            ld c, a
+            jp u_hand
 ; the parked hand at the choice (OAM 24-27) while the list is chosen from
 sp_park:    call sp_chc
             add a, a
