@@ -2554,16 +2554,13 @@ fd_open:    ldh a, [rSVBK]                  ; (the caller's bank back for fd_pre
             ld a, 1
             ld [ut_due], a
             jp fd_prep
-; fd_close (ui.s u_closeb): the menu's fade-out in the background (fd_prep) when the field's pool tiles
-; (VRAM bank 0 $48-$FF) are not what it shows (uf_front 1) - copied in meanwhile (uf_b0 = 2), not at black
-; after a fade (three V-Blanks more of black at every close); the hidden bank's fill stopped first
+; fd_close (ui.s u_closeb): the menu's fade-out in the background (fd_prep), the field's pool tiles (VRAM
+; bank 0 $48-$FF) copied in meanwhile (uf_b0 = 2), not at black after a fade (three V-Blanks more of black
+; at every close); the menu flipped to bank 1 first if it showed from bank 0; the hidden bank's fill stopped
 fd_close:   ld a, [menu_on]
             and a
             ret z
             ld a, [uf_shok]
-            and a
-            ret z
-            ld a, [uf_front]
             and a
             ret z
             ld a, [uf_dark]
@@ -2572,7 +2569,18 @@ fd_close:   ld a, [menu_on]
             call fd_wait
             ldh a, [rSVBK]
             push af
+            ld a, [uf_front]                ; (bank 0 in front - the shops: flipped to bank 1 first, the
+            and a                           ;   same view - bank 1 holds its tiles from the idle
+            jr nz, .f1                      ;   V-Blanks - the canvas sent pointing at it, as after a
+            ld hl, hufl                     ;   background fade: fd_flip)
+            set 1, [hl]
+            ld a, 1
+            ld [fd_flip], a
+            call uf_prep
+            call uf_final
             ld hl, hufl
+            res 1, [hl]
+.f1:        ld hl, hufl
             res 0, [hl]
             call fd_prep
             ld a, [uf_b0]
@@ -2641,6 +2649,20 @@ fld_spr:    call oam_hide
 .x:         pop af
             ldh [rSVBK], a
             ret
+; (ui.s u_closeb, black) the field's sprite tiles (its people, the party's leader, the vehicles) into VRAM
+; bank 1: every copy first, chained in the V-Blanks (vc_win), then vcopy's mirror of them all (made after
+; each copy, it ran past the V-Blank: a V-Blank for each of the field's people at every close)
+fld_gfx:    ld a, 1
+            call .p
+            ld a, 2
+            call .p
+            xor a
+            ld [vc_mode], a
+            ret
+.p:         ld [vc_mode], a
+            call npc_gfx
+            call char_gfx
+            jp veh_gfx
 ; (V-Blank, uf_vblb: after the fade's palettes) fd_close's job: as many blocks as fit by line 151 (14 a
 ; line), ROM bank fp_bank fp_src -> VRAM bank 0 fp_dst
 fp_vbl:     ld a, [fp_n]
@@ -3503,3 +3525,4 @@ fp_n:       ds 1                            ; (fd_close / fp_vbl: the field's po
 fp_bank:    ds 1                            ;   from ROM bank fp_bank fp_src to VRAM bank 0 fp_dst)
 fp_src:     ds 2
 fp_dst:     ds 2
+vc_mode:    ds 1                            ; (main.s vcopy: 1 the copies only, 2 the mirror only)

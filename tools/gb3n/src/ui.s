@@ -152,9 +152,9 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             jr .nf                          ; (font_back's tiles are among them: the same bytes)
 .nb:        call font_back
 .nf:
-            call npc_gfx
-            call char_gfx
-            call veh_gfx
+            ld a, CODE10                    ; (the field's sprite tiles: uflush.s fld_gfx)
+            ld hl, fld_gfx
+            call far_call
             call map_pals                   ; (the field's palettes: the fade's target)
             call menu_pals                  ; (BG / OBJ 4-7: the dialogue window's)
             call u_sv2

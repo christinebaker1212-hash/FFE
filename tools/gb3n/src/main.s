@@ -893,6 +893,11 @@ vcopy:      cp 1                            ; (VRAM bank 1 sprite tiles: also in
             ld a, [s16_on]
             and a
             jr nz, .s16
+            ld a, [vc_mode]                 ; (uflush.s fld_gfx: 1 the copies only, all of them in
+            dec a                           ;   as few V-Blanks as they fit, 2 the mirror only)
+            jr z, .nm0
+            dec a
+            jr z, .mo
             pop af                          ; (the copy first, in its V-Blank, the mirror after it:
             push hl                         ;   made first it took the V-Blank's lines - a V-Blank
             push de                         ;   for each of the field's people at a menu close)
@@ -905,6 +910,8 @@ vcopy:      cp 1                            ; (VRAM bank 1 sprite tiles: also in
 .s16:       call s16_mir
             pop af
             jp s16_inv
+.mo:        pop af
+            jp s16_mir
 .nm0:       pop af
 .nm:        ld [vc_bank], a
             ldh [rVBK], a

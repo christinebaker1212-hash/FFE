@@ -45,9 +45,8 @@ shp_open:   call u_open
             jr z, .buy
             dec a
             jr z, .sell
-.close:     call u_fadeout
-            call u_hoff
-            jp u_close
+.close:     jp u_close                      ; (its fade-out in the background, the hand and all with
+                                            ;   the view: ui.s u_closeb)
 ; buy (owner, 2026-11-29: any number): the goods at their prices for one (B01A), then How many?
 ; for the one chosen (sp_qty)
 .buy:       ld a, 1                         ; What shall it be?
@@ -341,10 +340,7 @@ choc13:     call u_open
             call u_flush
             jp .l
 .x:         call sp_ok
-            call u_fadeout
-            call u_hoff
-            call sp_poff
-            jp u_close
+            jp u_close                      ; (as .close above: the hand and the pictures fade too)
 
 ; ---- the inn (3C/8E8D, rebuilt): the innkeeper's words with the cost (0,0,20,8), the party's
 ; pictures and HP (0,8,20,6), Yes / No and the Gil (0,14,20,4); Yes: FF3's stay (shop.s shx_istay:
@@ -421,10 +417,7 @@ inn13:      ld a, CODE1
             jr z, .k
 .x:         ld a, $85
             ld [S49], a
-            call u_fadeout
-            call u_hoff
-            call sp_poff
-            jp u_close
+            jp u_close                      ; (as .close above: the hand and the pictures fade too)
 in_clear:   ld bc, $0101                    ; (the speech's rows; pool 0)
 .cl:        push bc
             ld a, U_FILL
