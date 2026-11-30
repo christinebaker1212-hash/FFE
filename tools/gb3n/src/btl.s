@@ -6,7 +6,9 @@
 ; init, the battle main loop, the fade out; then the map is reloaded.
 btl_pals   = $DF00              ; (WRAM bank 3, FF3's unused $7F00-: the palettes before the flash)
 
-btl_main:   ld a, CODE6                     ; FF1's encounter transition (owner; in place of
+btl_main:   xor a                           ; (WRAM 4 / 6 used here: the main menu kept no longer
+            ld [mc_ok], a                   ;   valid - uflush.s mc_put)
+            ld a, CODE6                     ; FF1's encounter transition (owner; in place of
             ld hl, bt_trans9                ;   FF3's flash, btl_flash): the battle then loads
             call far_call                   ;   behind white (the LCD on: the copies by DMA)
             ld a, 3

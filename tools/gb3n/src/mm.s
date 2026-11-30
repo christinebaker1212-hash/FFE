@@ -10,8 +10,9 @@ MM_N       = 9
 mn_open:    ld a, CODE1                     ; (each member's values from the equipment: equip.s)
             ld hl, eq_all
             call far_call
-            call u_openb                    ; (the field fades while the menu is drawn: ui.s)
-            call mc_off                     ; (a new menu: nothing kept - battles use WRAM 4)
+            call u_openb                    ; (the field fades while the menu is drawn: ui.s; the
+                                            ;   menu kept from before if nothing it shows changed -
+                                            ;   battles and cutscenes clear it: uflush.s mc_ok)
             xor a
             ld [mn_cur], a
 .re:        call mn_drawc
@@ -54,7 +55,8 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             ld a, $98
             ld [S49], a
             jr .l
-.a:         ld a, [mn_cur]                  ; (the command at the hand: MM_ORD)
+.a:         call mc_fin                     ; (a kept menu's tiles all back in U_BUF before anything draws)
+            ld a, [mn_cur]                  ; (the command at the hand: MM_ORD)
             call mn_id
             ld [mn_cmd], a
             cp 6                            ; Save: world maps only
@@ -449,14 +451,14 @@ mn_drawc:   ld a, CODE10
             cp 4
             jr nz, .p
             ret
-mc_off:     ld a, CODE10
-            ld hl, mc_off9
-            jp far_call
 mc_begin:   ld a, CODE10
             ld hl, mc_begin9
             jp far_call
 mc_step:    ld a, CODE10
             ld hl, mc_step9
+            jp far_call
+mc_fin:     ld a, CODE10
+            ld hl, mc_fin9
             jp far_call
 
 ; ---- the screen

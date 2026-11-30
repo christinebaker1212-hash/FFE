@@ -32,7 +32,9 @@ fx_shake:   ld a, $D8
 ; $D1: sound $39, then the flash; $E2: the flash (17 frames, greyscale on frames 2-3, 6-7, ...)
 fx_flashs:  ld a, $D9
             ld [S49], a
-fx_flash:   ld a, 4
+fx_flash:   xor a                           ; (WRAM 4 used: the main menu kept no longer valid)
+            ld [mc_ok], a
+            ld a, 4
             ldh [rSVBK], a
             ld hl, pal_sh
             ld de, FX_SAVE

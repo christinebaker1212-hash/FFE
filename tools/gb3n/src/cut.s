@@ -13,7 +13,9 @@ CS_OAM     = $D000              ; FF3's sprite list ($0200, 256 bytes)
 CS_ROWS    = $D100              ; a page's rows (32 cells each), the DMA source
 
 ; the scene's camera B = x, C = y; the LCD off, VRAM / sprites / palettes cleared
-cs_init:    push bc
+cs_init:    xor a                           ; (WRAM 4 used: the main menu kept no longer valid)
+            ld [mc_ok], a
+            push bc
             call pal_black
             call wait_vbl
             call lcd_off

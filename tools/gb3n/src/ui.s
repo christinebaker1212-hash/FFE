@@ -599,7 +599,10 @@ u_stab:                                     ; (c x k / 4, k = 1, 2, 3: as the sh
             db 0, 1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 12, 12, 13, 14, 15, 15, 16, 17, 18, 18, 19, 20, 21, 21, 22, 23, 24
 
 ; ---- the canvas: all black (tile U_ZERO); the text pool emptied; the hand off
-u_cls:      ld a, 2
+u_cls:      xor a                           ; (a new view: the pool's tiles from U_BUF - uflush.s uf_cm)
+            ld [uf_cm], a
+            ld [mc_rp], a
+            ld a, 2
             ldh [rSVBK], a
             ld hl, MC_MAP                   ; (8 cells a pass: the slow loop cost half a frame)
             ld a, U_ZERO
@@ -1367,6 +1370,9 @@ u_flush0:   ld hl, hufl                     ; (a send running: main.s uf_vbl wai
             ld a, [u_opend]                 ; (u_openb: the menus' layer once black - uf_prep's
             and a                           ;   plain send waited for it)
             call nz, u_opdo
+            ld a, CODE10                    ; (the fade-in's first step worked out during the
+            ld hl, fi_pre9                  ;   fade-out's last frame: uflush.s)
+            call far_call
             call u_grswap
             call u_fdw                      ; (a background fade: black first)
             ld a, CODE10                    ; the canvas, pictures, sprites: one V-Blank
