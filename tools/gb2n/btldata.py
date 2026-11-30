@@ -24,7 +24,7 @@ FIRST = [0x20, 0x30, 0x40, 0x58, 0x70, 0x94, 0xB8, 0xDC, 0xB8]
 BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=0x4200,
           BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340)
 # BT bank layout
-BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300)
+BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00)
 
 
 def battle(rom, bid):
@@ -132,7 +132,7 @@ def bx_bank(rom):
     return bytes(g)
 
 
-def bt_bank(enc):
+def bt_bank(enc, rom=None):
     import re
     def codes(s):
         out = bytearray()
@@ -154,7 +154,13 @@ def bt_bank(enc):
             g[base - 0x4000 + 2 * i:base - 0x4000 + 2 * i + 2] = bytes([p & 0xFF, p >> 8])
             g[p - 0x4000:p - 0x4000 + len(s)] = s
             p += len(s)
-    assert p <= 0x8000, 'battle words: %d bytes' % (p - 0x4000)
+    assert p <= BT['BV_VEH'], 'battle words: %d bytes' % (p - 0x4000)
+    if rom is not None:                     # the world sprites (02/9000-9AFF), the ferry (00/9580)
+        b2, b0 = rom.bank(2), rom.bank(0)
+        v = b''.join(F.nes2gb(b2[o:o + 16]) for o in range(0x1000, 0x1B00, 16))
+        fy = b''.join(F.nes2gb(b0[o:o + 16]) for o in range(0x1580, 0x1780, 16))
+        g[BT['BV_VEH'] - 0x4000:BT['BV_VEH'] - 0x4000 + len(v)] = v
+        g[BT['BV_FERRY'] - 0x4000:BT['BV_FERRY'] - 0x4000 + len(fy)] = fy
     return bytes(g)
 
 

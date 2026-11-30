@@ -117,6 +117,23 @@ ui_boot:    ld a, UIGFX_BANK                ; shared tiles -> ids $E0-$FF ($8E00
             ld c, F_Y
             jp field_start
             endif
+            if WTEST                        ; (test builds: the world map where the test save is)
+            ld a, LCDC_UI
+            ldh [rLCDC], a
+            ld a, 3
+            ld [fade_lv], a
+            call pal_upd
+            ld a, [save_page + $10]
+            ld [f_x], a
+            ld a, [save_page + $11]
+            ld [f_y], a
+            ld a, [save_page + $18]
+            and a
+            jr nz, .wv
+            inc a
+.wv:        ld [f_veh], a
+            jp field_world
+            endif
             if MENUTEST                     ; (test builds: the menus on the test save)
             jp menu_main
             endif

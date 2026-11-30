@@ -33,6 +33,7 @@ HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/btl*.s)
 TITLE = 14                                            # the game's start (src/title.s)
+VEH = 15                                              # vehicles (src/veh.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
@@ -302,11 +303,11 @@ def main():
     for k, g in enumerate(btldata.gfx_sets(rom)): fbanks[bgfx + k] = bytearray(g)
     bx, bt, bd5 = fnext + 4, fnext + 5, fnext + 6
     fbanks[bx] = bytearray(btldata.bx_bank(rom))
-    fbanks[bt] = bytearray(btldata.bt_bank(encoder()))
+    fbanks[bt] = bytearray(btldata.bt_bank(encoder(), rom))
     fbanks[bd5] = bytearray(rom.bank(5))                       # (FF2's victory tables, bank 05)
     fnext += 7
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
-                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE)
+                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
     consts.update(btldata.BT)
     assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
@@ -329,14 +330,20 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
-    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s'):
+    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths)
+    fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
+    src += 'section bank %d, $7800\n' % VEH
+    src += 'veh_face: db %s\n' % ', '.join('$%02X' % b for b in fx[0x231F:0x232F])
+    src += 'veh_frm: db %s\n' % ', '.join('$%02X' % b for b in fx[0x236F:0x23AF])
+    src += 'veh_shf: db %s\n' % ', '.join('$%02X' % b for b in fx[0x23AF:0x23B7])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
     if '--battle' in a: flags.add('BTLTEST')
     if '--menus' in a: flags.add('MENUTEST')
+    if '--world' in a: flags.add('WTEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
         k = a.index('--sndtest')
         flags.add('SNDTEST')

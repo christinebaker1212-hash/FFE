@@ -88,6 +88,8 @@ f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them
 f_r5:       ds 1            ; $F5, $F6 the encounters' walk over the random table, $F7 the group's
 f_r6:       ds 1
 f_r7:       ds 1
+f_tm:       ds 1            ; the tile fld_props looked at (veh.s: snow)
+f_air:      ds 1            ; the airship's height (NES y; $4F flying)
 
 section hram, $FF90
 cmask:      ds 1            ; map coordinates' mask: $3F normal maps, $FF the world map
@@ -442,7 +444,15 @@ fld_input:  ld a, [f_btn]
             jp nc, fld_step
             and a                           ; (blocked: only turned)
             ret
-.look:      call fld_talk
+.look:      ld a, [f_wld]
+            and a
+            jr z, .lk
+            call fcall
+            db VEH_BANK
+            dw veh_a
+            and a
+            ret
+.lk:        call fld_talk
             and a
             ret
 .menu:      ld hl, menu_field
@@ -536,6 +546,7 @@ fld_props:  ld a, [f_tx]
             ld a, [f_ty]
             ld c, a
             call map_mt
+            ld [f_tm], a
             add a, a
             ld l, a
             ld h, high(tprop)
@@ -585,11 +596,16 @@ fld_pass:   call fld_ahead
             and a
             ret
 .world:     call fld_props                  ; the world map (0F/C4B4): impassable for the vehicle
-            ld a, [f_veh]                   ;   when its bit is set; $80 an entrance (after the
-            ld b, a                         ;   step), $40 a special place (with events)
-            ld a, [f_p44]
+            ld a, [f_veh]                   ;   when its bit is set (another vehicle may go on:
+            ld b, a                         ;   veh.s); $80 an entrance (after the step), $40 a
+            ld a, [f_p44]                   ;   special place (with events)
             and b
-            jr nz, .no
+            jr z, .wok
+            call fcall
+            db VEH_BANK
+            dw veh_block
+            jr c, .no
+.wok:
             ld a, [f_p44]                   ; (entrances, special places: no battle)
             and $C0
             ret nz
@@ -811,8 +827,14 @@ fld_step:   ld a, [f_x]
             add a, 2
             ld c, a
             call strip_col
-.go:        ld a, 1
-            ld [f_spd], a
+.go:        ld a, [f_wld]                   ; (the world map: the vehicle's speed)
+            and a
+            ld a, 1
+            jr z, .sp
+            call fcall
+            db VEH_BANK
+            dw veh_speed
+.sp:        ld [f_spd], a
             ret
 
 ; ---- is a person at (f_tx, f_ty)? carry: yes (0F/CC5B: their destination cell, or the cell they
@@ -1917,7 +1939,14 @@ fld_hide:   ld hl, oam_buf
 
 ; ---- the sprites (0F/E30C): the party, then people (moving them: 03/AF4A), the rest hidden
 fld_sprites: ld hl, oam_buf
-            ld a, [f_sx]                    ; the party (0F/E073): x $70, y $6C; frame (sub & 8) |
+            ld a, [f_wld]                   ; (the world map: a vehicle drawn instead, and those
+            and a                           ;   parked: veh.s)
+            jr z, .pty
+            call fcall
+            db VEH_BANK
+            dw veh_draw
+            jr c, .npc
+.pty:       ld a, [f_sx]                    ; the party (0F/E073): x $70, y $6C; frame (sub & 8) |
             and a                           ;   facing's offset (0F/E31F) into 0F/E32F
             jr nz, .s
             ld a, [f_sy]
@@ -1942,7 +1971,13 @@ fld_sprites: ld hl, oam_buf
             ld bc, $706C
             xor a
             call spr4
-            call npc_all
+            ld a, [f_wld]
+            and a
+            jr z, .npc
+            call fcall
+            db VEH_BANK
+            dw veh_parked
+.npc:       call npc_all
             ld a, l                         ; hide the rest
 .h:         cp 160
             ret nc
@@ -2995,6 +3030,9 @@ wld_load:   xor a
             ld [rombank], a
             ld [MBC5_BANKL], a
             call fld_gfx_spr                ; the party, the hand
+            call fcall                      ; (the vehicles' graphics)
+            db VEH_BANK
+            dw veh_gfx
             xor a                           ; palettes: the generic map palette (no map's own)
             ld [f_props + 1], a
             ld [f_props + 2], a
