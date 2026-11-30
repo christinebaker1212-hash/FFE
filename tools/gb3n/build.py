@@ -452,9 +452,13 @@ def engine_src(rom=None):
     if rom is not None and CODE13_MODULES:            # CODE13: more screens on a renamed copy of the UI
         codes.append(ui13(rom, rd, split, rams))
     codes.append('section bank %d, $4000' % CODE14)
-    c, r = split(rd('ul'))
-    codes.append(c)
-    rams.append(r)
+    for m in ('ul', 'uts'):                       # (uts.s: the menus' text lines, glyphs pre-shifted)
+        c, r = split(rd(m))
+        codes.append(c)
+        rams.append(r)
+    if rom is not None:
+        import ui
+        codes.append(ui.ps_data(CODE14))
     codes.append('section bank %d, $4000' % CODE10)
     c, r = split(rd('extras'))
     codes.append(c)

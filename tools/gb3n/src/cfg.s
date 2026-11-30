@@ -51,11 +51,11 @@ cfg_open:   xor a
 .s:         ld [cf_cur], a                  ; (only the help below changes: the rows stay as they
             ld a, $98                       ;   are, no arrows moving their values about - owner)
             ld [S49], a
-            ld a, [cf_cur]                  ; (the hand at once, then the help)
+            ld a, [cf_cur]                  ; (the hand with the help: one step)
             add a, 5
             ld c, a
             ld b, 3
-            call u_hand
+            call u_handf
             call cf_help
             ld bc, $030E                    ; (its rows 14-16 with their letters, in one V-Blank)
             call u_flushr
@@ -89,6 +89,7 @@ cfg_open:   xor a
             ld a, $85
             ld [S49], a
             call cf_draw
+            call cf_hand
             call u_flush
             jr .l
 .def:       ld a, $85                       ; Return to Default
@@ -96,6 +97,7 @@ cfg_open:   xor a
             call cf_defs
             call cf_apply
             call cf_draw
+            call cf_hand
             call u_flush
             jr .l
 .b:         ld a, $85
@@ -108,12 +110,19 @@ cfg_open:   xor a
             xor a
             ld [cf_pg], a
             call cf_draw
+            call cf_hand
             call u_flush
             jp .l
 .x:         call cfg_save
             call u_fadeout
             jp u_hoff
 
+; the hand at the setting cf_cur, shown with the next u_flush
+cf_hand:    ld a, [cf_cur]
+            add a, 5
+            ld c, a
+            ld b, 3
+            jp u_handf
 ; the settings on the page: cf_count -> A; cf_id -> A = the setting's id (0 Battle Speed, 1 Text
 ; Speed, 2 Volume, 3 Controls, 4 Window, 5 Return to Default, 6 B Dash, 7 Cursor, 8 Red, 9 Green,
 ; 10 Blue, 11 Gradient)

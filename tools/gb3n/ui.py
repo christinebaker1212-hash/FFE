@@ -318,3 +318,18 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     src += 'section bank %d, $7FB0\n' % bank + db('U_DTILE', divider_tiles(rom)) + db('U_ZTILE', bytes(16)) + db('SG_SPR', spr)
     src += 'section bank %d, $4000\n' % bank12 + far
     return src
+
+
+def ps_data(bank):
+    """the menus' glyphs pre-shifted for ui.s / uts.s (bank CODE14 at $5000): glyph g (code $80 + g,
+    up to MENU_LAST), pen offset s (0-7): 16 bytes at UT_PS + 128 g + 16 s, the 8 rows' left byte
+    then the 8 rows' right byte (the glyph's bits moved s pixels right across the two cells)"""
+    g = glyphs(MENU_LAST)
+    out = bytearray()
+    for k in range(MENU_LAST - FIRST + 1):
+        rows = g[9 * k + 1:9 * k + 9]
+        for sh in range(8):
+            v = [r << (8 - sh) for r in rows]
+            out += bytes((x >> 8) & 0xFF for x in v) + bytes(x & 0xFF for x in v)
+    return 'section bank %d, $5000\nUT_PS:\n' % bank + ''.join(
+        '    db %s\n' % ', '.join(str(b) for b in out[i:i + 32]) for i in range(0, len(out), 32))

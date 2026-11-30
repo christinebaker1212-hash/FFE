@@ -775,8 +775,41 @@ ul_buf:     swap a                          ; HL = U_BUF + 16 A
             ld l, a
             and a
             ret
+; pool tile A changed: its bit in UF_DBM (WRAM 2; as ui.s dbm_set, this bank's copy); all registers kept
+ul_dbm:     push af
+            push hl
+            push bc
+            ld c, a
+            ldh a, [rSVBK]
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, c
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(UF_DBM)
+            ld l, a
+            ld h, high(UF_DBM)
+            ld a, c
+            and 7
+            inc a
+            ld c, a
+            ld a, $80
+.s:         rlca
+            dec c
+            jr nz, .s
+            or [hl]
+            ld [hl], a
+            ld a, b
+            ldh [rSVBK], a
+            pop bc
+            pop hl
+            pop af
+            ret
 ; pool slot A dirty: u_dlo / u_dhi take it in (and its bit: dbm_set)
-ul_dirty:   call dbm_set
+ul_dirty:   call ul_dbm
             ld c, a
             ld a, [u_dlo]
             ld e, a

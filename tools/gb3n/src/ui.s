@@ -33,6 +33,8 @@ GR_BASE    = $D380              ;   the ramps (4 x 16 x RGB555; 0 the windows' c
 GR_TMP     = $DC00              ;   the records being built (then copied under DI)
 U_FBUF     = $D9A0              ; (WRAM 2: u_fstr's string, 96 bytes)
 U_LINE     = $DE00              ; WRAM 2: a line's 1-bit rows (8 a tile, 20 tiles)
+UT_L       = $DEA0              ; WRAM 2: a line's glyphs waiting for uts.s: glyph (code - $80), pen
+UT_LMAX    = 32
 u_palt     = $DF00              ; WRAM 2: the fades' target palettes (BG 0-7, OBJ 0-7)
 u_nbuf     = $DF80              ; WRAM 2: an item's name (17)
 UP_WHITE   = 1
@@ -703,15 +705,9 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
             ld [u_bx], a
             ld a, c
             ld [u_by], a
-            push hl
-            ld hl, U_LINE                   ; the line cleared
-            ld b, 160
-            xor a
-.cl:        ld [hl+], a
-            dec b
-            jr nz, .cl
+            xor a                           ; (U_LINE is clear: uts.s ut_emit leaves it so)
             ld [u_nic], a
-            pop hl
+            ld [ut_n], a
 .ch:        ld a, [hl+]
             and a
             jr z, .out
@@ -762,7 +758,7 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
 .gl:        cp $D8                         ; (the menus' glyphs: ui.py MENU_LAST)
             jr nc, .ch
             push hl
-            call u_glyph
+            call u_glist
             pop hl
             ld a, [u_pen]
             cp 160 - 8
@@ -776,7 +772,9 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
             srl a
             ld [u_nc], a
             push hl                         ; (HL: after the line's end, for a second line)
-            call u_emit
+            ld a, CODE14                    ; (uts.s: the glyphs drawn, the cells sent to the pool)
+            ld hl, ut_emit
+            call far_call
             pop hl
 .none:      ld a, [u_nc]
             ld b, a
@@ -836,176 +834,73 @@ u_gptr:     sub $80
             ld bc, U_GLY
             add hl, bc
             ret
-; glyph A at u_pen into U_LINE, the pen on
-u_glyph:    call u_gptr
-            ld a, [hl+]
+; glyph A at u_pen: listed for uts.s (UT_L, WRAM 2; drawn there when the list is full or the line
+; ends), the pen on
+u_glist:    ld e, a
+            call u_gptr                     ; (BC, HL changed; E kept)
+            ld a, [hl]
             and a
             ret z
-            ld [u_w], a
-            ld a, [u_pen]
-            and 7
-            ld [u_s], a
-            ld a, [u_pen]
-            and $F8
-            ld e, a
-            ld d, high(U_LINE)
-            ld b, 8
-.r:         ld a, [hl+]
-            push hl
-            push bc
-            ld c, a
-            ld a, [u_s]
-            ld b, a
-            ld l, c
-            ld h, 0
-            and a
-            jr z, .ns
-.sh:        srl l
-            rr h
-            dec b
-            jr nz, .sh
-.ns:        ld a, [de]
-            or l
-            ld [de], a
-            ld a, e
-            add a, 8
-            ld c, a
-            ld b, d
-            ld a, [bc]
-            or h
-            ld [bc], a
-            inc e
-            pop bc
-            pop hl
-            dec b
-            jr nz, .r
-            ld a, [u_w]
             inc a
-            ld b, a
+            ld b, a                         ; B = width + 1, C = the code
+            ld c, e
+            ld a, [ut_n]
+            cp UT_LMAX
+            jr c, .add
+            push bc
+            ld a, CODE14
+            ld hl, ut_blit
+            call far_call
+            pop bc
+            xor a
+.add:       ld e, a
+            inc a
+            ld [ut_n], a
+            ld a, e
+            add a, a
+            add a, low(UT_L)
+            ld l, a
+            ld h, high(UT_L)
+            ld a, c
+            sub $80
+            ld [hl+], a
             ld a, [u_pen]
+            ld [hl], a
             add a, b
             ld [u_pen], a
             ret
-; the line's u_nc cells -> pool tiles (2 bits: ink 3, shadow down-right 0, else the fill 2) and
-; the canvas; icon cells their icon tile
-u_emit:     xor a
-            ld [u_ce], a                     ; cell
-.c:         ld a, [u_ce]                     ; an icon cell?
-            ld b, a
-            ld a, [u_nic]
-            and a
-            jr z, .tx
-            ld c, a
-            ld hl, u_ics
-.ic:        ld a, [hl+]
-            cp b
-            jr z, .icon
-            inc hl
-            dec c
-            jr nz, .ic
-.tx:        ld a, [u_pool]                  ; a pool tile
-            cp U_NPOOL
-            jp nc, .nx
-            ld [u_t], a
-            inc a
-            ld [u_pool], a
-            call u_dirty
-            ld a, [u_t]                     ; WRAM 7: U_BUF + 16 t
-            swap a
-            ld e, a
-            and $0F
-            add a, high(U_BUF)
-            ld d, a
-            ld a, e
-            and $F0
-            ld e, a
-            push de                         ; (the tile built in u_tb, then to WRAM 7)
-            ld a, [u_ce]                     ; the line's tile: U_LINE + 8 k
-            add a, a
-            add a, a
-            add a, a
-            ld l, a
-            ld h, high(U_LINE)
-            ld de, u_tb
-            ld b, 8
-            ld c, 0                         ; (the row above: none for row 0)
-            ld a, $FF
-            ld [u_w], a                     ; (row 0: no row above)
-.r:         ld a, [hl]                      ; ink
-            ld [de], a                      ; plane 0 = ink
-            inc de
+; pool tile A changed: its bit in UF_DBM (WRAM 2; uflush.s counts and sends only these); all registers kept
+dbm_set:    push af
             push hl
-            ld a, [u_w]
-            inc a
-            jr z, .s0                       ; (row 0)
-            dec hl                          ; the row above in this tile
-            ld a, [hl]
-            srl a
+            push bc
             ld c, a
-            ld a, l                         ; the left tile's row above (none for the first cell)
-            sub 8
-            jr c, .s1
-            ld l, a
-            ld a, [hl]
-            rrca
-            and $80
-            or c
-            ld c, a
-            jr .s1
-.s0:        ld c, 0
-.s1:        pop hl
-            ld a, [hl+]                     ; (ink again)
-            cpl
-            and c                           ; shadow: below-right of ink, where no ink
-            cpl
-            ld [de], a                      ; plane 1 = not shadow
-            inc de
-            xor a
-            ld [u_w], a
-            dec b
-            jr nz, .r
-            pop de
-            ld a, 7
-            ldh [rSVBK], a
-            ld hl, u_tb
-            ld b, 16
-.cp:        ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .cp
+            ldh a, [rSVBK]
+            ld b, a
             ld a, 2
             ldh [rSVBK], a
-            ld a, [u_bx]
-            ld b, a
-            ld a, [u_ce]
-            add a, b
-            ld b, a
-            ld a, [u_by]
+            ld a, c
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(UF_DBM)
+            ld l, a
+            ld h, high(UF_DBM)
+            ld a, c
+            and 7
+            inc a
             ld c, a
-            ld a, [u_pal]
-            or 8
-            ld [u_at], a
-            ld a, [u_t]
-            add a, U_T0
-            call u_cellt
-            jr .nx
-.icon:      ld a, [hl]                      ; the icon's tile, palette UP_WHITE (FF3's colours)
-            push af
-            ld a, [u_bx]
-            add a, b
-            ld b, a
-            ld a, [u_by]
-            ld c, a
-            ld a, UP_WHITE | 8
-            ld [u_at], a
+            ld a, $80
+.s:         rlca
+            dec c
+            jr nz, .s
+            or [hl]
+            ld [hl], a
+            ld a, b
+            ldh [rSVBK], a
+            pop bc
+            pop hl
             pop af
-            call u_cellt
-.nx:        ld hl, u_ce
-            inc [hl]
-            ld a, [u_nc]
-            cp [hl]
-            jp nz, .c
             ret
 ; pool tile u_t into the dirty range (and its bit: dbm_set)
 u_dirty:    ld a, [u_t]
@@ -1150,6 +1045,10 @@ u_sout:     ld a, 1
 u_sin:      ret
 ; the sprites held as shown (the V-Blank's OAM DMA from a copy) until the next u_flush's final
 ; V-Blank: a hand moved now shows with the words it points at (uflush.s uf_final)
+u_handf:    push bc                         ; the hand at cell B, row C with the next u_flush (u_hand,
+            call u_ofreeze                  ;   the sprites held until then)
+            pop bc
+            jp u_hand
 u_ofreeze:  ld hl, oam_buf
             ld de, qbuf
             ld bc, 160

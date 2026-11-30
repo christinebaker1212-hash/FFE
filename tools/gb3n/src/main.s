@@ -1792,39 +1792,6 @@ far_call:   ld [fc_bank], a
             ld [MBC5_BANKL], a
             ret
 .jp:        jp hl
-; pool tile A changed: its bit in UF_DBM (WRAM 2; uflush.s counts and sends only these); all registers kept
-dbm_set:    push af
-            push hl
-            push bc
-            ld c, a
-            ldh a, [rSVBK]
-            ld b, a
-            ld a, 2
-            ldh [rSVBK], a
-            ld a, c
-            rrca
-            rrca
-            rrca
-            and $1F
-            add a, low(UF_DBM)
-            ld l, a
-            ld h, high(UF_DBM)
-            ld a, c
-            and 7
-            inc a
-            ld c, a
-            ld a, $80
-.s:         rlca
-            dec c
-            jr nz, .s
-            or [hl]
-            ld [hl], a
-            ld a, b
-            ldh [rSVBK], a
-            pop bc
-            pop hl
-            pop af
-            ret
 ; GDMA from ROM bank A (HDMA1-4 set), C = blocks - 1, the caller's bank back (uflush.s: the
 ; pictures' tiles straight from ROM)
 dma_romb:   ld [MBC5_BANKL], a              ; (the caller has interrupts off)
