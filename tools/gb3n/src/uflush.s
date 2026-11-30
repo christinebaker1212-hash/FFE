@@ -2512,14 +2512,19 @@ uf_vup:     xor a
             inc b
             jr .t
 .run:       ld c, b                         ; C = the run's first byte, E = its bytes (12 at most)
+            ld a, [uf_bz]                   ; (D: the busy tiles checked - a call per byte otherwise
+            ld d, a                         ;   cost lines of the V-Blank's start)
             ld e, 0
             push hl
 .cn:        ld a, [hl]
             and a
             jr z, .cd
+            ld a, d
+            and a
+            jr z, .cy
             call .bz
             jr nz, .cd
-            inc hl
+.cy:        inc hl
             inc e
             ld a, e
             cp 12

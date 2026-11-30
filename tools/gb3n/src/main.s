@@ -440,23 +440,22 @@ vblank:     push af
             res 2, a
             ldh [rLCDC], a
             call hram_dma
-.od:        ld hl, uf_vbe                   ; (the menus' early copies: uflush.s)
-            call cx10
-            ldh a, [pal_dirty]
-            and a
-            jr z, .np
-            ldh a, [rLY]                    ; (2.4 lines of writes: begun past line 149 they ran
-            cp 150                          ;   out of the V-Blank and the last colours were lost -
-            jr c, .pu                       ;   then the next V-Blank, still dirty; only once, so
-            ld hl, pal_late                 ;   a screen always that late still gets its colours)
-            ld a, [hl]
+.od:        ldh a, [pal_dirty]              ; (the palettes first: the menus' copies after them take
+            and a                           ;   the rest of the V-Blank - before them, they stopped at
+            jr z, .np                       ;   line 149 to leave the palettes room, and a fade's
+            ldh a, [rLY]                    ;   frames, palettes due in each, sent no tiles at all)
+            cp 150                          ; (2.4 lines of writes: begun past line 149 they ran out
+            jr c, .pu                       ;   of the V-Blank and the last colours were lost - then
+            ld hl, pal_late                 ;   the next V-Blank, still dirty; only once, so a screen
+            ld a, [hl]                      ;   always that late still gets its colours)
             and a
             ld [hl], 1
             jr z, .np
 .pu:        xor a
             ld [pal_late], a
             call pal_up
-.np:
+.np:        ld hl, uf_vbe                   ; (the menus' early copies: uflush.s)
+            call cx10
             ldh a, [scx]
             ldh [rSCX], a
             ld a, [wp_on]                   ; (a wipe's split sets the upper half's SCY itself:
