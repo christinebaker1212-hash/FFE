@@ -17,6 +17,10 @@ rBCPD      = $FF69
 rOCPS      = $FF6A
 rOCPD      = $FF6B
 SAVE_PAGE  = $D000          ; FF2's save page ($6000-$62FF on the NES) lives here
+SATTR_OFS  = $300           ; sattr - smap
+PT_F       = $D304          ; play time (the save's native part: ext_page + 4-7)
+PT_M       = $D306
+PT_H       = $D307
 WL_MAX     = 12             ; windows recorded per screen (ui.s, grad.s)
 
 section wram, $C000
@@ -24,8 +28,6 @@ smap:       ds 32 * 18      ; the screen being built: tile ids (rows of 32, 20 u
 section wram, $C300
 sattr:      ds 32 * 18      ;   and its Color attributes (palette, VRAM bank): smap + $300 (ui.s
                             ;   put_cell reaches it by adding 3 to the high byte)
-section wram, $C600
-pool:       ds 112 * 16     ; the screen's own tiles (ids 0-$6D used): $C600-$CCFF
 section wram, $CE00
 oam_buf:    ds 160          ; sprites (OAM DMA source, page aligned)
 section wram, $D400
@@ -36,7 +38,7 @@ vb_lcdc:    ds 1            ; LCDC to write at the next V-Blank's start (0: none
 pal_pend:   ds 1            ; Color palettes to send at the next V-Blank
 pad:        ds 1            ; buttons held (bit 7 Down .. bit 0 A, as rP1 order: D U L R St Se B A)
 pad_new:    ds 1            ;   newly pressed this frame
-pool_n:     ds 1            ; pool tiles used by the screen being built
+fade_lv:    ds 1            ; 0 shown, 1-3 darker (fades)
 scr_page:   ds 1            ; 0: map $9800 + tiles $8000 shown; 1: $9C00 + $9000
 pal_buf:    ds 128          ; Color palettes: BG 0-7, OBJ 0-7 (sent when pal_pend)
 pad_rep:    ds 1            ; frames a direction has been held
@@ -44,6 +46,8 @@ menu_snd:   ds 1            ; 1: read_pad plays the menus' cursor sounds
 gr_cur:     ds 1            ; the shown screen's gradient list (its page: $D9 / $DC; 0: none)
 gr_next:    ds 1            ;   the next screen's (shown with it)
 gr_ptr:     ds 2            ; the next line's entry (the STAT handler)
+section wram, $CD40
+pal_out:    ds 128          ; the palettes sent (pal_buf at the fade's level)
 section wram, $D000
 save_page:  ds $300         ; FF2's save page (the NES's $6000-$62FF)
 section wram, $D300
@@ -180,7 +184,30 @@ vblank:     push af
             jr nz, .f
             inc hl
             inc [hl]
-.f:         ld a, 1
+.f:         ld hl, PT_F                     ; play time: frames, seconds, minutes, hours (99:59)
+            inc [hl]
+            ld a, [hl]
+            cp 60
+            jr c, .pt
+            ld [hl], 0
+            inc hl
+            inc [hl]
+            ld a, [hl]
+            cp 60
+            jr c, .pt
+            ld [hl], 0
+            inc hl
+            inc [hl]
+            ld a, [hl]
+            cp 60
+            jr c, .pt
+            ld [hl], 0
+            inc hl
+            ld a, [hl]
+            cp 99
+            jr nc, .pt
+            inc [hl]
+.pt:         ld a, 1
             ld [vbl_done], a
             pop hl
             pop de
@@ -367,14 +394,22 @@ gdma_vbl:   ldh a, [rLY]
             ret
 
 ; Color palettes from pal_buf (V-Blank only)
-pal_send:   xor a
+pal_send:   xor a                           ; (V-Blank only)
             ld [pal_pend], a
             ldh a, [is_cgb]
             and a
-            ret z
-            ld a, $80
+            jr nz, .c
+            ld a, [fade_lv]                 ; the plain Game Boy: BGP by the fade's level
+            ld e, a
+            ld d, 0
+            ld hl, dmg_bgp
+            add hl, de
+            ld a, [hl]
+            ldh [rBGP], a
+            ret
+.c:         ld a, $80
             ldh [rBCPS], a
-            ld hl, pal_buf
+            ld hl, pal_out
             ld b, 64
 .b:         ld a, [hl+]
             ldh [rBCPD], a
@@ -387,6 +422,66 @@ pal_send:   xor a
             ldh [rOCPD], a
             dec b
             jr nz, .o
+            ret
+fmask:      dw $3DEF, $1CE7, $0C63
+dmg_bgp:    db $37, $7B, $BF, $FF           ; colour 0 black, 1 light grey, 2 black (windows), 3
+                                            ;   white; then darker
+; pal_out = pal_buf at fade_lv (each component >> level), sent at the next V-Blank
+pal_upd:    ldh a, [is_cgb]
+            and a
+            jr z, .p
+            ld a, [fade_lv]
+            ld c, a
+            ld hl, pal_buf
+            ld de, pal_out
+            ld b, 64
+.l:         ld a, [hl+]
+            ldh [tmp + 3], a
+            ld a, [hl+]
+            push hl
+            ld h, a
+            ldh a, [tmp + 3]
+            ld l, a                         ; HL = the colour
+            ld a, c
+            and a
+            jr z, .w
+            push bc
+.s:         srl h                           ; >> level, then the bits that crossed into the
+            rr l                            ;   next component cleared
+            dec c
+            jr nz, .s
+            pop bc
+            push de
+            push hl
+            ld a, c
+            dec a
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, fmask
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            pop hl
+            ld a, l
+            and e
+            ld l, a
+            ld a, h
+            and d
+            ld h, a
+            pop de
+.w:         ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            inc de
+            pop hl
+            dec b
+            jr nz, .l
+.p:         ld a, 1
+            ld [pal_pend], a
             ret
 
 ; ---- the next frame: wait for the V-Blank handler, then read the joypad. The check and the halt
@@ -513,6 +608,37 @@ far_byte:   push bc
             ld a, b
             pop bc
             ret
+
+; ---- HL = smap + 32 C + B (B = x, C = y); keeps B, C, DE (bank 0: the renderer uses it too)
+cell:       push de
+            ld l, c
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld e, b
+            ld d, 0
+            add hl, de
+            ld de, smap
+            add hl, de
+            pop de
+            ret
+
+; ---- call HL in ROM bank A (from any bank; rombank put back)
+bank_call:  ld b, a
+            ld a, [rombank]
+            push af
+            ld a, b
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            call .go
+            pop af
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ret
+.go:        jp hl
 
 ; ---- VRAM with the LCD on: HL -> DE, BC bytes (BC even), two bytes per check of STAT mode 0 / 1,
 ; interrupts off from the check to the writes. With the LCD off: straight copy.

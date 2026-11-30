@@ -6,7 +6,7 @@
 ; Cottage everyone's HP / MP full (not where $2D bit 0 is set); spell books $98-$BF teach their spell
 ; ($C0 + book - $98) to one member, with FF2's messages (system text $3D, $3E, $4D).
 
-IT_ROWS    = 14
+IT_ROWS    = 13
 IT_SLOTS   = 33             ; 32 items and the bin
 
 section wram, $D640
@@ -125,13 +125,13 @@ it_hands:   ld a, [it_top]
             ld b, a
             ld a, [it_cur]
             sub b
-            add a, 3
+            add a, 4
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, -8 & $FF
+            ld b, 0
             call hand_at
             ld a, [it_sel]
             cp $FF
@@ -144,41 +144,48 @@ it_hands:   ld a, [it_top]
             jr c, .h2
             cp IT_ROWS
             jr nc, .h2
-            add a, 3
+            add a, 4
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, -4 & $FF
+            ld b, 3
             jp hand2_at
 .h2:        ld b, $FF
             jp hand2_at
 
+; the title window (Items, gil), the list (13 rows: FF2's icons and names)
 it_draw:    call scr_new
             call it_scroll
             ld b, 0
             ld c, 0
             ld d, 20
-            ld e, 18
+            ld e, 3
+            call win
+            ld b, 0
+            ld c, 3
+            ld d, 20
+            ld e, 15
             call win
             ld hl, it_ttl
-            ld b, 1
+            ld b, 8
             ld c, 1
-            call put_str
+            ld a, S_GOLD
+            call tx
             ld hl, s_gil                    ; gil, right
-            ld b, 10
+            ld b, 92
             ld c, 1
-            call put_str
-            call gl_clear
+            ld a, S_DIM | S_COND
+            call tx
             ld hl, save_page + $1C
-            call gl_num24
-            ld b, 19
+            ld b, 150
             ld c, 1
-            call gl_draw
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num24
             ld a, [it_top]
             ld [tmp + 2], a
-            ld c, 3
+            ld c, 4
 .r:         push bc
             ld a, [tmp + 2]
             call it_row
@@ -187,7 +194,7 @@ it_draw:    call scr_new
             inc [hl]
             inc c
             ld a, c
-            cp 3 + IT_ROWS
+            cp 4 + IT_ROWS
             jr nz, .r
             call scr_show
             jp it_hands
@@ -197,14 +204,16 @@ it_row:     cp 32
             jr c, .it
             ret nz
             ld hl, it_bin
-            ld b, 1
-            jp put_str
+            ld b, 16
+            ld a, S_DIM
+            jp tx
 .it:        call inv_ptr
             ld a, [hl]
             and a
             ret z
-            ld b, 1
-            jp put_name
+            ld b, 16
+            ld d, S_WHITE
+            jp tx_name
 
 ; use the item in slot it_cur
 it_use:     ld a, [it_cur]
@@ -431,15 +440,14 @@ msg_wait:   ld c, 11
             jr msg_show
 ; FF2's system message A in a window from row C, E rows high (drawn, not shown)
 msg_at:     push af
-            ld a, c
-            inc a
-            ld [msg_row], a
-            add a, e
-            sub 3
-            ld [msg_last], a
+            push bc
             ld b, 0
             ld d, 20
             call win
+            pop bc
+            inc c
+            ld a, c
+            ld [msg_row], a
             pop af
             ld l, a
             ld h, 0
@@ -458,49 +466,29 @@ msg_at:     push af
             ld bc, 160
             ld a, NAMES_BANK
             call far_copy
-            ld a, 1
-            ld [msg_col], a
-            ld hl, msg_buf
+            ld hl, msg_buf                  ; letters, spaces, new lines kept; FF2's other codes
+            ld de, msg_buf                  ;   dropped (codes $10-$1F with their operand)
 .c:         ld a, [hl+]
             and a
-            ret z
+            jr z, .e
             cp $01
-            jr z, .nl
-            cp $80
-            jr nc, .ch
-            cp $FF
-            jr z, .ch
+            jr z, .k
+            cp ICON_LO
+            jr nc, .k
             cp $10
             jr c, .c
-            inc hl                          ; (codes $10-$1F: one operand)
+            inc hl
             jr .c
-.nl:        ld a, 1
-            ld [msg_col], a
-            ld a, [msg_row]
-            inc a
-            ld [msg_row], a
-            ld b, a
-            ld a, [msg_last]
-            cp b
-            ret c
+.k:         ld [de], a
+            inc de
             jr .c
-.ch:        push hl
-            push af
-            ld a, [msg_col]
-            ld b, a
+.e:         ld [de], a
+            ld hl, msg_buf
+            ld b, 8
             ld a, [msg_row]
             ld c, a
-            call cell
-            pop af
-            ld [hl], a
-            ld hl, msg_col
-            inc [hl]
-            pop hl
-            ld a, [msg_col]
-            cp 19
-            jr c, .c
-            jr .nl
-.show:      ret
+            ld a, S_WHITE
+            jp tx
 msg_show:   ld a, $FF
             ld [cur_x], a
             call hand_put

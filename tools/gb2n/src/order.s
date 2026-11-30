@@ -93,6 +93,8 @@ or_check:   ld a, [save_page + $2F5]
             ret
 
 or_draw:    call scr_new
+            ld a, 1                         ; (ailments in pink)
+            ld [acc_a], a
             ld b, 0
             ld c, 0
             ld d, 20
@@ -110,7 +112,7 @@ or_draw:    call scr_new
             jr nz, .m
             call scr_show
             ; fall through
-or_hand:    ld a, [or_k]                    ; beside the front-row portraits: x 4, y 8 + 32 k + 13
+or_hand:    ld a, [or_k]                    ; beside the front-row portraits: y 8 + 32 k + 8
             add a, a
             add a, a
             add a, a
@@ -126,7 +128,7 @@ or_member:  ld a, [or_d]
             add a, a
             add a, a
             inc a
-            ld [or_r], a                 ; row 1 + 4 k
+            ld [or_r], a                    ; row 1 + 4 k
             ld a, [or_d]
             call rec_k
             push hl
@@ -148,10 +150,12 @@ or_member:  ld a, [or_d]
             push hl
             inc hl
             inc hl
-            ld b, 10
+            ld b, 84
             ld a, [or_r]
             ld c, a
-            call put_ff2
+            ld e, 6
+            ld a, S_WHITE
+            call tx_n
             ld a, [or_d]
             call or_rowp
             ld de, or_front
@@ -160,23 +164,25 @@ or_member:  ld a, [or_d]
             ld de, or_back
 .w:         ld h, d
             ld l, e
-            ld b, 10
+            ld b, 84
             ld a, [or_r]
             inc a
             ld c, a
-            call put_str
+            ld a, S_DIM | S_COND
+            call tx
             pop hl
             inc hl
             ld a, [hl]
             call status_word
             ret z
             ld a, d
-            ld b, 10
+            ld b, 84
             ld hl, or_r
             ld c, [hl]
             inc c
             inc c
-            jp put_sys
+            ld d, S_GOLD | S_COND
+            jp tx_sys
 
-or_front:   db @"Front Row", 0
-or_back:    db @"Back Row", 0
+or_front:   db @"Front row", 0
+or_back:    db @"Back row", 0

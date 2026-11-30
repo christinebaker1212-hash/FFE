@@ -1,55 +1,63 @@
-; FF2 native engine: screens (bank 1). Our own code.
-; A screen is built in WRAM (smap / sattr: tile ids and Color attributes; pool: its own tiles, ids
-; 0-127) and sent to the hidden half of VRAM while the shown screen stays on: page 0 = map $9800 with
-; tiles $8000 (LCDC bit 4 set), page 1 = map $9C00 with tiles $9000 (bit 4 clear, bit 3 set). Ids
-; 128-255 ($8800-$8FFF) are shared: font, frame, hand. One LCDC write at a V-Blank's start shows the
-; new screen whole: no drawing is ever seen, nothing waits on the NES's row-by-row drawing.
+; FF2 native engine: screens (bank 1). Our own code, the look of the approved mock-ups
+; (tools/gb2n/mockup.py): windows with FF2's frame, proportional letters from our Latin font, gold
+; headings, grey labels, bars, FF2's portraits in FF2's own colours, FF2's hand. A screen is a map
+; (smap / sattr: windows) plus a display list (texts, bars, portraits on tile rows) that vwf.s draws
+; into screen tiles; scr_show sends what changed. A new screen fades out and in (a quick fade, both
+; systems); scr_quiet set before scr_show: an update in place (values, lists), no fade.
 
-A_WIN      = $00            ; Color attributes: window palette 0
-A_OUT      = $01            ;   outside the windows: palette 1 (black)
-A_PORT     = $00            ;   portraits: the window's palette (the same colours; the gradient
-                            ;   then covers them with their window)
-UIG_SHARED = $4000          ; bank UIGFX_BANK: FF2's font page, codes $80-$FF (128 x 16)
-UIG_PALS   = $4900          ;   Color palettes (BG 0-7, OBJ 0-7)
-UIG_PORT   = $5000          ;   the 12 portraits (12 tiles each)
-UIG_RNG    = $4C00          ;   FF2's random number table (fix $F900, 256)
+A_WIN      = $00            ; Color attributes: the window's base palette (grad.s sets the group's)
+A_ACC      = $10            ;   bit 4: the window's accent palette
+S_WHITE    = 0              ; text styles: colour (0 white, 1 grey label, 2 gold / accent, 3 accent
+S_DIM      = 1              ;   bar colour), bit 2 condensed letters, bit 3 right-aligned (x = the
+S_GOLD     = 2              ;   last pixel)
+S_ACC      = 3
+S_COND     = 4
+S_RIGHT    = 8
+UIG_RNG    = UG_RNG
+LCDC_UI    = $83            ; LCD on, BG tiles $8800 mode, map $9800, sprites on
 
 section wram, $D500
 gl:         ds 16           ; number glyphs being laid out
 gl_n:       ds 1
 str_buf:    ds 24           ; a name copied from the names bank
 n24:        ds 3            ; gl_num24's value
-
 cur_x:      ds 1            ; the hand cursor (pixels; $FF: hidden)
 cur_y:      ds 1
 ps_st:      ds 2            ; put_str: its row's first cell
 wl_n:       ds 1            ; windows drawn on the screen being built (the Color's gradient)
 wl:         ds 4 * WL_MAX   ;   x, y, w, h each
+section wram, $D5C8
+dl_n:       ds 1            ; display list items
+heap_p:     ds 2            ; the next free heap byte
+tx_x:       ds 1
+tx_r:       ds 1
+tx_st:      ds 1
+scr_quiet:  ds 1            ; 1: the next scr_show updates in place (no fade)
+acc_a:      ds 1            ; the window groups' accent colours (gfx.py ACC_ORDER: 0 gold, 1 pink,
+acc_b:      ds 1            ;   2 cyan)
+nb:         ds 12           ; a number being written
 
 section bank 1, $4000
-; ---- boot (LCD off): shared tiles, palettes, then the first screen
-ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
-            ld hl, UIG_SHARED
-            ld de, $8800
-            ld bc, 128 * 16
+; ---- boot (LCD off): shared tiles, the hand, palettes, then the first screen
+ui_boot:    ld a, UIGFX_BANK                ; shared tiles -> ids $E0-$FF ($8E00)
+            ld hl, UG_SHARED
+            ld de, $8E00
+            ld bc, 32 * 16
             call far_copy
-            ld a, UIGFX_BANK                ; icons, brackets, slash, hand -> ids $6E-$7F of both
-            ld hl, UIG_SHARED + $800        ;   halves
-            ld de, $8000 + 16 * $6E
-            ld bc, 18 * 16
-            call far_copy
-            ld a, UIGFX_BANK
-            ld hl, UIG_SHARED + $800
-            ld de, $9000 + 16 * $6E
-            ld bc, 18 * 16
+            ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3
+            ld hl, UG_HAND
+            ld de, $8000
+            ld bc, 64
             call far_copy
             ld a, UIGFX_BANK
-            ld hl, UIG_PALS
+            ld hl, UG_PALS
             ld de, pal_buf
             ld bc, 128
             call far_copy
             call cf_apply                   ; (the window colour from Config)
             call pal_send
+            ld a, LCDC_UI & $7F
+            ldh [rLCDC], a
             ld a, 1                         ; (until the field: menus as on the world map)
             ld [world_map], a
             ld a, TESTSAVE_BANK             ; (test builds: the save page to start with)
@@ -92,45 +100,34 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
 .eqs:       halt
             jr .eqs
             endif
-            ld a, 1
-            ld [scr_page], a                ; (the first screen goes to page 0)
             ld a, $FF
             ld [cur_x], a
+            ld a, 1                         ; (the first screen: no fade from nothing)
+            ld [scr_quiet], a
             call snd_init                   ; (sound on, the music clock)
             ei
             jp menu_main
 
-; ---- a new screen: everything outside a window, no pool tiles, no hand
+; ---- a new screen: everything outside a window, no texts, no hands, default accents
 scr_new:    ld b, $FF
             call hand2_at
             ld hl, smap
             ld bc, 32 * 18
-            ld a, T_OUT
+            ld a, T_OUTS
             call memset
             ld hl, sattr
             ld bc, 32 * 18
-            ld a, A_OUT
+            xor a
             call memset
             xor a
-            ld [pool_n], a
             ld [wl_n], a
-            ret
-
-; HL = smap + 32 C + B (B = x, C = y); keeps B, C, DE
-cell:       push de
-            ld l, c
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld e, b
-            ld d, 0
-            add hl, de
-            ld de, smap
-            add hl, de
-            pop de
+            ld [dl_n], a
+            ld [acc_a], a
+            ld [acc_b], a
+            ld a, low(heap)
+            ld [heap_p], a
+            ld a, high(heap)
+            ld [heap_p + 1], a
             ret
 
 ; one cell: tile A, attribute at sattr (same offset) = [tmp + 1]
@@ -144,7 +141,7 @@ put_cell:   ld [hl], a
             pop hl
             ret
 
-; ---- a window: B = x, C = y, D = w, E = h (frame on the outer cells)
+; ---- a window: B = x, C = y, D = w, E = h (FF2's frame on the outer cells)
 win:        ld a, [wl_n]                    ; (recorded for the gradient)
             cp WL_MAX
             jr nc, .nr
@@ -166,7 +163,8 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             ld hl, wl_n
             inc [hl]
             pop hl
-.nr:        ld a, A_WIN
+.nr:        call dl_cover                   ; (texts under it hidden)
+            ld a, A_WIN
             ld [tmp + 1], a
             push bc
             push de
@@ -229,6 +227,294 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             call put_cell
             pop de
             pop bc
+            ret
+
+; the display list's items inside window (B, C, D, E) dropped (type 0): a window drawn over a screen
+; hides what it covers (an item's x: its first or, right-aligned, its last pixel)
+dl_cover:   push bc
+            push de
+            ld a, b                         ; pixels 8 x .. 8 (x + w) - 1, rows y .. y + h - 1
+            add a, a
+            add a, a
+            add a, a
+            ld [tx_x], a
+            ld a, b
+            add a, d
+            add a, a
+            add a, a
+            add a, a
+            ld [tx_st], a
+            ld a, c
+            add a, e
+            ld d, a                         ; D = row end
+            ld a, [dl_n]
+            and a
+            jr z, .x
+            ld e, a
+            ld hl, dl
+.l:         push hl
+            ld a, [hl+]
+            and a
+            jr z, .n
+            cp 3
+            ld a, [hl+]                     ; x (portraits: a cell)
+            jr nz, .px
+            add a, a
+            add a, a
+            add a, a
+.px:        ld b, a
+            ld a, [hl]                      ; row
+            cp c
+            jr c, .n
+            cp d
+            jr nc, .n
+            ld a, [tx_x]
+            ld h, a
+            ld a, b
+            cp h
+            jr c, .n
+            ld a, [tx_st]
+            ld h, a
+            ld a, b
+            cp h
+            jr nc, .n
+            pop hl
+            push hl
+            ld [hl], 0
+.n:         pop hl
+            ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .c
+            inc h
+.c:         dec e
+            jr nz, .l
+.x:         pop de
+            pop bc
+            ret
+
+; ---- display list: texts -------------------------------------------------------------------
+; HL = text (FF2 letter codes, ending in 0; $01 starts the next row at the same x), B = x (pixels;
+; with S_RIGHT the last pixel), C = tile row, A = style; HL returned past the 0
+tx:         ld [tx_st], a
+            ld a, b
+            ld [tx_x], a
+            ld a, c
+            ld [tx_r], a
+.item:      push hl
+            call tx_item                    ; DE = the item, its text at the heap's end
+            pop hl
+            ld a, [heap_p]
+            ld e, a
+            ld a, [heap_p + 1]
+            ld d, a
+.c:         ld a, [hl+]
+            cp $01
+            jr z, .nl
+            ld [de], a
+            inc de
+            and a
+            jr nz, .c
+            jr tx_heap
+.nl:        xor a
+            ld [de], a
+            inc de
+            call tx_heap
+            ld a, [tx_r]
+            inc a
+            ld [tx_r], a
+            jr .item
+tx_heap:    ld a, e
+            ld [heap_p], a
+            ld a, d
+            ld [heap_p + 1], a
+            ret
+; a text item at the heap's end (tx_x, tx_r, tx_st)
+tx_item:    ld a, [dl_n]
+            cp DL_MAX
+            ret nc
+            ld l, a
+            inc a
+            ld [dl_n], a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, dl
+            add hl, de
+            ld [hl], 1
+            inc hl
+            ld a, [tx_x]
+            ld [hl+], a
+            ld a, [tx_r]
+            ld [hl+], a
+            ld a, [tx_st]
+            ld [hl+], a
+            ld a, [heap_p]
+            ld [hl+], a
+            ld a, [heap_p + 1]
+            ld [hl], a
+            ret
+; HL = E letters at most (a name in a record: $FF spaces at the end dropped), B, C, A as tx
+tx_n:       push af
+            push bc
+            ld bc, str_buf
+            ld d, e
+.c:         ld a, [hl+]
+            ld [bc], a
+            inc bc
+            dec d
+            jr nz, .c
+.t:         dec bc                          ; trailing spaces off
+            ld a, [bc]
+            cp $FF
+            jr nz, .e
+            ld a, c
+            cp low(str_buf)
+            jr nz, .t
+            dec bc
+.e:         inc bc
+            xor a
+            ld [bc], a
+            pop bc
+            pop af
+            ld hl, str_buf
+            jp tx
+; FF2 name A (the names bank: items, spells, keywords), B, C, D = style
+tx_name:    push bc
+            push de
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $4000
+            add hl, de
+.ix:        ld a, NAMES_BANK
+            call far_byte
+            ld e, a
+            inc hl
+            ld a, NAMES_BANK
+            call far_byte
+            ld h, a
+            ld l, e
+            ld de, str_buf
+            ld bc, 24
+            ld a, NAMES_BANK
+            call far_copy
+            pop de
+            pop bc
+            ld a, d
+            ld hl, str_buf
+            jp tx
+; FF2 system text A (messages; status words $F0-$FF), B, C, D = style
+tx_sys:     push bc
+            push de
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $6000
+            add hl, de
+            jr tx_name.ix
+; HL = number (0-65535), B, C, A = style
+tx_num:     push af
+            push bc
+            call gl_clear
+            call gl_num
+            jr tx_gl
+; [HL] = 24-bit number
+tx_num24:   push af
+            push bc
+            call gl_clear
+            call gl_num24
+            jr tx_gl
+; [HL] = current, [HL + 2] = maximum (16 bits): 'current/maximum'
+tx_cm:      push af
+            push bc
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            push bc
+            ld h, d
+            ld l, e
+            call gl_clear
+            call gl_num
+            ld a, $7A                       ; ('/')
+            call gl_add
+            pop hl
+            call gl_num
+tx_gl:      ld a, [gl_n]                    ; the glyph list as a text
+            ld c, a
+            ld b, 0
+            ld hl, gl
+            ld de, nb
+            call memcpy
+            xor a
+            ld [de], a
+            pop bc
+            pop af
+            ld hl, nb
+            jp tx
+; the glyph list (gl) as a text: A, B, C as tx
+tx_glv:     push af
+            push bc
+            jr tx_gl
+; ---- bars and portraits
+; B = x, C = row, D = width (pixels), E = filled pixels
+bar:        ld a, [dl_n]
+            cp DL_MAX
+            ret nc
+            ld l, a
+            inc a
+            ld [dl_n], a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            push de
+            ld de, dl
+            add hl, de
+            pop de
+            ld [hl], 2
+            inc hl
+            ld [hl], b
+            inc hl
+            ld [hl], c
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], e
+            ret
+; portrait A at cell (B, C): 3 x 4 tiles
+portrait:   push af
+            ld a, [dl_n]
+            cp DL_MAX
+            jr nc, .x
+            ld l, a
+            inc a
+            ld [dl_n], a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, dl
+            add hl, de
+            ld [hl], 3
+            inc hl
+            ld [hl], b
+            inc hl
+            ld [hl], c
+            inc hl
+            inc hl
+            pop af
+            ld [hl], a
+            ret
+.x:         pop af
             ret
 
 ; ---- a tile-id string at HL (ends in 0) to (B, C); returns HL past the 0
@@ -428,63 +714,6 @@ gl_draw:    ld a, [gl_n]
             jr nz, .l
             ret
 
-; ---- portrait A at (B, C): 3 x 4 pool tiles
-portrait:   push bc
-            ld l, a                         ; source: UIG_PORT + 192 A
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl                      ; 64 A
-            ld d, h
-            ld e, l
-            add hl, hl                      ; 128 A
-            add hl, de                      ; 192 A
-            ld de, UIG_PORT
-            add hl, de
-            push hl
-            ld a, [pool_n]
-            ld [tmp + 2], a                 ; first tile id
-            ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, pool
-            add hl, de
-            ld d, h
-            ld e, l
-            pop hl
-            ld bc, 192
-            ld a, UIGFX_BANK
-            call far_copy
-            ld a, [pool_n]
-            add a, 12
-            ld [pool_n], a
-            pop bc
-            ld a, A_PORT
-            ld [tmp + 1], a
-            ld e, 4                         ; rows
-.r:         push bc
-            call cell
-            ld d, 3
-.c:         ld a, [tmp + 2]
-            call put_cell
-            ld a, [tmp + 2]
-            inc a
-            ld [tmp + 2], a
-            inc hl
-            dec d
-            jr nz, .c
-            pop bc
-            inc c
-            dec e
-            jr nz, .r
-            ret
-
 ; ---- the hand cursor at pixel (B, C) ($FF: hidden): OAM entries 0-3
 hand_at:    ld a, b
             ld [cur_x], a
@@ -497,7 +726,7 @@ hand_put:   ld hl, oam_buf
             ld b, a
             ld a, [cur_y]
             ld c, a
-            ld d, T_HAND
+            ld d, 0
             ld e, 0                         ; (rows 0, 1 x columns 0, 1)
 .e:         ld a, c
             bit 1, e
@@ -533,7 +762,7 @@ hand2_at:   ld hl, oam_buf + 16
             ld a, b
             cp $FF
             jr z, .hide
-            ld d, T_HAND
+            ld d, 0
             ld e, 0
 .e:         ld a, c
             bit 1, e
@@ -564,110 +793,53 @@ hand2_at:   ld hl, oam_buf + 16
             jr nz, .h
             ret
 
-; ---- show the built screen: pool, map rows and attributes to the hidden page, then one LCDC write
-; (the Color: the gradient's line list built, then everything by DMA in V-Blanks)
-scr_show:   call gr_build
-            ld a, [scr_page]
-            xor 1
-            ld [tmp + 2], a                 ; the page to fill and show
-            ldh a, [rLCDC]
-            bit 7, a
-            jr z, .slow
+; ---- show the built screen: a new one faded out first; its tiles drawn and the changed ones sent,
+; the map sent, the Color's palettes and gradient, then faded in
+scr_show:   ld a, [scr_quiet]
+            and a
+            call z, fade_out
+            ld b, $FF                       ; (the hands hidden while drawing)
+            ld a, [cur_x]
+            push af
+            ld a, $FF
+            ld [cur_x], a
+            call hand_put
+            call ui_accents
+            call pal_upd
+            ld a, UIGFX_BANK
+            ld hl, vw_render
+            call bank_call                  ; texts, bars, portraits -> tiles, smap / sattr
+            call gr_build                   ; (the Color: palettes per window group, gradient)
+            ld hl, smap                     ; the map, then (the Color) its attributes
+            ld de, $9800
+            call .rows
             ldh a, [is_cgb]
             and a
-            jr z, .slow
-            ld a, [pool_n]                  ; pool tiles -> $8000 / $9000
-            and a
-            jr z, .np2
-            ld b, a
-            ld hl, pool
-            ld de, $8000
-            ld a, [tmp + 2]
-            and a
-            jr z, .q0
-            ld de, $9000
-.q0:        call gdma_vbl
-.np2:       ld de, $9800
-            ld a, [tmp + 2]
-            and a
-            jr z, .q1
-            ld de, $9C00
-.q1:        push de
-            ld hl, smap
-            ld b, 36
-            call gdma_vbl
-            pop de
+            jr z, .nc
             ld a, 1
             ldh [rVBK], a
             ld hl, sattr
-            ld b, 36
-            call gdma_vbl
-            xor a
-            ldh [rVBK], a
-            ld a, [tmp + 2]                 ; (still in this V-Blank: shown at once)
-            ld [scr_page], a
-            and a
-            ld a, LCDC_BASE | $10
-            jr z, .fc
-            ld a, LCDC_BASE | $08
-.fc:        call flip_now
-            ret c
-            ld [vb_lcdc], a
-            jp wait_vbl
-.slow:      ld a, [pool_n]                  ; pool tiles -> $8000 (page 0) / $9000 (page 1)
-            and a
-            jr z, .np
-            ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld b, h
-            ld c, l
-            ld hl, pool
-            ld de, $8000
-            ld a, [tmp + 2]
-            and a
-            jr z, .p0
-            ld de, $9000
-.p0:        call vram_copy
-.np:        ld de, $9800                    ; map rows -> $9800 / $9C00
-            ld a, [tmp + 2]
-            and a
-            jr z, .m0
-            ld de, $9C00
-.m0:        push de
-            ld hl, smap
-            call .rows
-            pop de
-            ldh a, [is_cgb]
-            and a
-            jr z, .flip
-            ld a, 1                         ; Color: the attributes in VRAM bank 1
-            ldh [rVBK], a
-            ld hl, sattr
+            ld de, $9800
             call .rows
             xor a
             ldh [rVBK], a
-.flip:      ld a, [tmp + 2]
-            ld [scr_page], a
-            and a
-            ld a, LCDC_BASE | $10           ; page 0: tiles $8000, map $9800
-            jr z, .lc
-            ld a, LCDC_BASE | $08           ; page 1: tiles $8800 mode, map $9C00
-.lc:        ld b, a
-            ldh a, [rLCDC]
+.nc:        ldh a, [rLCDC]                  ; (the LCD off at boot: on now)
             bit 7, a
             jr nz, .on
-            ld a, b                         ; (LCD off: on at once)
+            ld a, LCDC_UI
             ldh [rLCDC], a
-            ld a, [gr_next]                 ; (and the gradient's list with it)
+.on:        ld a, [scr_quiet]
+            and a
+            call z, fade_in
+            call wait_vbl
+            ld a, [gr_next]                 ; (the gradient once shown in full)
             ld [gr_cur], a
+            pop af
+            ld [cur_x], a
+            call hand_put
+            xor a
+            ld [scr_quiet], a
             ret
-.on:        ld a, b
-            ld [vb_lcdc], a
-            jp wait_vbl
 .rows:      ld c, 18                        ; 18 rows of 20 cells: smap / sattr (HL) -> DE
 .r:         push bc
             push hl
@@ -689,3 +861,63 @@ scr_show:   call gr_build
             dec c
             jr nz, .r
             ret
+
+; the screen's accent colours into the window groups' accent palettes (2: group A, 7: group B)
+ui_accents: ld a, [acc_a]
+            ld de, pal_buf + 2 * 8
+            call .one
+            ld a, [acc_b]
+            ld de, pal_buf + 7 * 8
+.one:       ld l, a                         ; UG_ACC + 6 set: colours 0, 1, 3
+            add a, a
+            add a, l
+            add a, a
+            ld l, a
+            ld h, 0
+            push de
+            ld de, UG_ACC
+            add hl, de
+            pop de
+            ld a, UIGFX_BANK
+            push de
+            ld bc, 4
+            call far_copy                   ; colours 0, 1
+            pop de
+            inc de
+            inc de
+            inc de
+            inc de
+            inc de
+            inc de
+            ld bc, 2
+            ld a, UIGFX_BANK
+            jp far_copy                     ; colour 3
+
+; ---- fades (both systems, the hands hidden): 3 steps of 2 frames
+fade_out:   xor a                           ; (the gradient off while fading)
+            ld [gr_cur], a
+            ld a, 1
+.l:         push af
+            ld [fade_lv], a
+            call pal_upd
+            call wait_vbl
+            call wait_vbl
+            pop af
+            inc a
+            cp 4
+            jr nz, .l
+            ret
+fade_in:    xor a
+            ld [gr_cur], a
+            ld a, 2
+.l:         push af
+            ld [fade_lv], a
+            call pal_upd
+            call wait_vbl
+            call wait_vbl
+            pop af
+            dec a
+            cp $FF
+            jr nz, .l
+            ret
+

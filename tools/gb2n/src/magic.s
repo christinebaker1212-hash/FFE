@@ -4,12 +4,13 @@
 ; dead / stone / forgetful ($6101 & $D0), MP >= level; it costs level MP and gives 2 exp (level up at
 ; 100, up to 16; 0E/AC85). Field spells: Cure ($D4), Raise ($D5), Esuna ($D7) on one member or all
 ; (0E/A61B, A6A5, A6F4); Teleport / Dejon need the field (refused here for now).
-; Screen: the member header, then the list (11 rows, scrolling) with level and exp toward 100.
+; Screen (the approved mock-up): the member header, the list (6 rows, scrolling: level, a bar to the
+; next level, MP cost), the chosen spell's level, cost and progress below.
 
 SP_CURE    = $D4
 SP_RAISE   = $D5
 SP_ESUNA   = $D7
-MG_ROWS    = 11
+MG_ROWS    = 6
 MG_SLOTS   = 17             ; 16 spells and the 'forget' slot
 
 section wram, $D600
@@ -114,13 +115,13 @@ mg_hands:   ld a, [mg_top]
             ld b, a
             ld a, [mg_cur]
             sub b
-            add a, 6
+            add a, 8
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, -6 & $FF                  ; (cut at the screen's left edge, as FF1's hands)
+            ld b, 0
             call hand_at
             ld a, [mg_sel]                  ; the second hand: OAM 4-7
             cp $FF
@@ -133,34 +134,55 @@ mg_hands:   ld a, [mg_top]
             jr c, .h2
             cp MG_ROWS
             jr nc, .h2
-            add a, 6
+            add a, 8
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, -2 & $FF
+            ld b, 3
             jp hand2_at
 .h2:        ld b, $FF
             jp hand2_at
 
 mg_draw:    call scr_new
             call mg_scroll
+            ld a, 2                         ; (cyan bars)
+            ld [acc_a], a
             ld b, 0
             ld c, 0
             ld d, 20
-            ld e, 18
+            ld e, 6
+            call win
+            ld b, 0
+            ld c, 6
+            ld d, 20
+            ld e, 12
             call win
             ld a, [mg_k]
             ld [st_k], a
             call mem_hdr
+            ld hl, mg_how
+            ld b, 36
+            ld c, 4
+            ld a, S_DIM | S_COND
+            call tx
             ld hl, mg_lbl                   ; column titles
-            ld b, 10
-            ld c, 5
-            call put_str
+            ld b, 16
+            ld c, 7
+            ld a, S_GOLD
+            call tx
+            ld b, 74
+            ld c, 7
+            ld a, S_GOLD
+            call tx
+            ld b, 150
+            ld c, 7
+            ld a, S_GOLD | S_RIGHT
+            call tx
             ld a, [mg_top]
             ld [tmp + 2], a
-            ld c, 6
+            ld c, 8
 .r:         push bc
             ld a, [tmp + 2]
             call mg_row
@@ -169,18 +191,20 @@ mg_draw:    call scr_new
             inc [hl]
             inc c
             ld a, c
-            cp 6 + MG_ROWS
+            cp 8 + MG_ROWS
             jr nz, .r
+            call mg_info
             call scr_show
             jp mg_hands
 
-; slot A on row C: name, level, exp/100; slot 16: 'Forget'
+; slot A on row C: name, level, a bar toward the next level, MP cost; slot 16: 'Forget'
 mg_row:     cp 16
             jr c, .sp
             ret nz
             ld hl, mg_forg
-            ld b, 2
-            jp put_str
+            ld b, 16
+            ld a, S_DIM
+            jp tx
 .sp:        ld [mg_slot], a
             call mg_ptr                     ; HL = spell id, DE = record 2 level / exp
             ld a, [hl]
@@ -188,34 +212,109 @@ mg_row:     cp 16
             ret z
             push de
             push bc
-            ld b, 2
-            call put_name
+            ld b, 16
+            ld d, S_WHITE
+            call tx_name
             pop bc
             pop hl
             push hl
             push bc
-            ld a, [hl]
+            ld a, [hl]                      ; level (0-based)
             inc a
-            ld b, 12
-            call num8_at
+            ld l, a
+            ld h, 0
+            ld b, 80
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num
+            pop bc
+            pop hl
+            push hl
+            push bc
+            ld a, [hl]                      ; MP = level + 1 (0-based level + 1)
+            inc a
+            ld l, a
+            ld h, 0
+            ld b, 150
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num
             pop bc
             pop hl
             inc hl
+            ld a, [hl]                      ; exp: a 40-pixel bar
             push bc
-            call gl_clear
-            ld l, [hl]
-            ld h, 0
-            call gl_num
-            ld a, T_SLASH
-            call gl_add
-            ld a, T_DIGIT0 + 1
-            call gl_add
-            ld a, T_DIGIT0
-            call gl_add
-            call gl_add
+            ld b, a
+            ld c, 40
+            call mul8
+            ld d, h
+            ld e, l
+            ld c, 100
+            call div16_8
             pop bc
-            ld b, 19
-            jp gl_draw
+            ld b, 86
+            ld d, 40
+            jp bar
+
+; the spell under the hand: its name and level, MP cost, progress (rows 14-16)
+mg_info:    ld a, [mg_cur]
+            cp 16
+            ret nc
+            ld [mg_slot], a
+            call mg_ptr
+            ld a, [hl]
+            and a
+            ret z
+            push de
+            ld b, 16
+            ld c, 14
+            ld d, S_GOLD
+            call tx_name
+            pop hl
+            push hl
+            call gl_clear                   ; 'Lv n'
+            ld a, $95
+            call gl_add
+            ld a, $B9
+            call gl_add
+            ld a, $FF
+            call gl_add
+            ld a, [hl]
+            inc a
+            call gl_n8
+            ld b, 150
+            ld c, 14
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_glv
+            ld hl, mg_cost
+            ld b, 16
+            ld c, 15
+            ld a, S_DIM | S_COND
+            call tx
+            pop hl
+            push hl
+            ld a, [hl]
+            inc a
+            ld l, a
+            ld h, 0
+            ld b, 150
+            ld c, 15
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num
+            ld hl, mg_nxt
+            ld b, 16
+            ld c, 16
+            ld a, S_DIM | S_COND
+            call tx
+            pop hl
+            inc hl
+            call gl_clear
+            ld a, [hl]
+            call gl_n8
+            ld a, $C6
+            call gl_add
+            ld b, 150
+            ld c, 16
+            ld a, S_WHITE | S_COND | S_RIGHT
+            jp tx_glv
 
 ; slot mg_slot of caster mg_k: HL = its spell ($6130 + s), DE = its level / exp ($6210 + 2 s)
 mg_ptr:     ld a, [mg_k]
@@ -800,9 +899,9 @@ tg_hand:    ld a, [tg_cur]                  ; rows 8 + 2 k (all: row 16)
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, 20
+            ld b, 23
             jp hand_at
 tg_draw:    ld b, 3                         ; over the list: rows 6-17
             ld c, 6
@@ -810,9 +909,10 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             ld e, 12
             call win
             ld hl, tg_ttl
-            ld b, 5
+            ld b, 40
             ld c, 7
-            call put_str
+            ld a, S_GOLD
+            call tx
             xor a
 .m:         push af
             call mem_here
@@ -829,13 +929,17 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             push bc
             inc hl
             inc hl
-            ld b, 5
-            call put_ff2
+            ld b, 40
+            ld e, 6
+            ld a, S_WHITE
+            call tx_n
             pop bc
             pop hl
             ld de, 8
             add hl, de
-            call curmax_at
+            ld b, 150
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_cm
 .n:         pop af
             inc a
             cp 4
@@ -844,9 +948,10 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             and a
             jr nz, .na
             ld hl, tg_all
-            ld b, 5
+            ld b, 40
             ld c, 16
-            call put_str
+            ld a, S_WHITE
+            call tx
 .na:        call scr_show
             ld a, [tg_cur]                  ; (a present member, or All)
             cp 4
@@ -865,7 +970,10 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             ld [tg_cur], a
             jr .k
 
-mg_lbl:     db @"Lv   Next", 0
+mg_lbl:     db @"Spell", 0, @"Lv", 0, @"MP", 0
+mg_how:     db @"Use  Swap  Forget", 0
+mg_cost:    db @"MP cost", 0
+mg_nxt:     db @"Next level", 0
 mg_forg:    db @"Forget", 0
 tg_ttl:     db @"On whom?", 0
 tg_all:     db @"All", 0

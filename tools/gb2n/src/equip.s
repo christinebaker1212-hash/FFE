@@ -57,15 +57,14 @@ equip_run:  ld [eq_mk], a
 .a:         call eq_choose
             jr .draw
 
-eqs_hand:   ld a, [eq_cur]                  ; label rows 3 + 2 k
-            add a, a
-            add a, 3
-            add a, a
+eqs_hand:   ld a, [eq_cur]                  ; slot rows 7 + k
+            add a, 7
             add a, a
             add a, a
-            sub 3
+            add a, a
+            sub 4
             ld c, a
-            ld b, -6 & $FF
+            ld b, 0
             jp hand_at
 
 ; record offsets of the slots, FF2's order (0E/B199)
@@ -74,51 +73,63 @@ eq_offs:    db $1C, $19, $1B, $1D, $1A, $1E, $1F
 eqr_lo:     db $31, $70, $8E, $31, $7A
 eqr_hi:     db $70, $7A, $98, $70, $8E
 
+; the header (portrait, name, HP, MP; Attack and Defense), the slots: label, item
 eqs_draw:   call scr_new
             ld b, 0
             ld c, 0
             ld d, 20
-            ld e, 18
+            ld e, 6
             call win
+            ld b, 0
+            ld c, 6
+            ld d, 20
+            ld e, 12
+            call win
+            ld a, [eq_mk]
+            ld [st_k], a
+            call mem_hdr
+            ld hl, eq_ttl
+            ld b, 150
+            ld c, 1
+            ld a, S_GOLD | S_RIGHT
+            call tx
+            ld hl, eq_att                   ; Attack / Defense ($6118, $6129)
+            ld b, 100
+            ld c, 2
+            ld a, S_DIM | S_COND
+            call tx
+            ld b, 100
+            ld c, 3
+            ld a, S_DIM | S_COND
+            call tx
             ld a, [eq_mk]
             call rec_k
             push hl
-            inc hl
-            inc hl
-            ld b, 1
-            ld c, 1
-            call put_ff2
-            ld hl, eq_att                   ; Attack / Defense ($6118, $6129)
-            ld b, 9
-            ld c, 1
-            call put_str
-            ld b, 9
-            ld c, 2
-            call put_str
-            pop hl
-            push hl
             ld de, $18
             add hl, de
-            ld a, [hl]
-            ld b, 19
-            ld c, 1
-            call num8_at
+            ld l, [hl]
+            ld h, 0
+            ld b, 150
+            ld c, 2
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num
             pop hl
-            push hl
             ld de, $29
             add hl, de
-            ld a, [hl]
-            ld b, 19
-            ld c, 2
-            call num8_at
-            pop hl
-            ld hl, eq_lbls                  ; slot labels and the items
+            ld l, [hl]
+            ld h, 0
+            ld b, 150
             ld c, 3
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num
+            ld hl, eq_lbls                  ; slot labels and the items, rows 7-13
+            ld c, 7
             xor a
             ld [eq_slot], a
-.s:         ld b, 1
+.s:         ld b, 16
+            ld a, S_DIM | S_COND
             push bc
-            call put_str                    ; (HL past the label)
+            call tx                         ; (HL past the label)
             pop bc
             push hl
             push bc
@@ -136,16 +147,15 @@ eqs_draw:   call scr_new
             ld a, [hl]
             pop bc
             push bc
-            inc c
             and a
             jr z, .em
             cp $30                          ; (bare hands: nothing shown)
             jr z, .em
-            ld b, 2
-            call put_name
+            ld b, 64
+            ld d, S_WHITE | S_COND
+            call tx_name
 .em:        pop bc
             pop hl
-            inc c
             inc c
             ld a, [eq_slot]
             inc a
@@ -331,7 +341,7 @@ eq_fits:    ld b, a
             jr nc, .no
             jr .ok
 
-; the list window (rows 8-17), the page of eq_lc
+; the list window (rows 8-17), the page of eq_lc (over the slots: an update in place)
 eql_draw:   ld b, 0
             ld c, 8
             ld d, 20
@@ -358,12 +368,14 @@ eql_draw:   ld b, 0
             push bc
             and a
             jr z, .rm
-            ld b, 2
-            call put_name
+            ld b, 16
+            ld d, S_WHITE
+            call tx_name
             jr .nx
 .rm:        ld hl, eq_rem
-            ld b, 2
-            call put_str
+            ld b, 16
+            ld a, S_DIM
+            call tx
 .nx:        pop bc
             ld hl, tmp + 2
             inc [hl]
@@ -371,7 +383,9 @@ eql_draw:   ld b, 0
             ld a, c
             cp 17
             jr c, .r
-.sh:        call scr_show
+.sh:        ld a, 1
+            ld [scr_quiet], a
+            call scr_show
             ; fall through
 eql_hand:   ld a, [eq_lc]
             and 7
@@ -379,17 +393,18 @@ eql_hand:   ld a, [eq_lc]
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, -6 & $FF
+            ld b, 0
             jp hand_at
 
+eq_ttl:     db @"Equip", 0
 eq_att:     db @"Attack", 0
             db @"Defense", 0
-eq_lbls:    db @"Right Hand", 0
+eq_lbls:    db @"Right hand", 0
             db @"Head", 0
             db @"Arms", 0
-            db @"Left Hand", 0
+            db @"Left hand", 0
             db @"Body", 0
             db @"Item", 0
             db @"Item", 0

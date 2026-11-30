@@ -23,6 +23,7 @@ from asm_sm83 import asm, make_rom
 import asm_sm83
 import latin_font as LF
 import sound
+import gfx
 
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS = 0, 1, 2, 3, 4, 5, 6
@@ -216,7 +217,8 @@ def main():
     save = open(a[a.index('--save') + 1], 'rb').read() if '--save' in a else bytes(0x300)
     assert len(save) == 0x300, 'a save page is 768 bytes'
     rom = Rom(nes)
-    consts = dict(T_BLANK=T_BLANK, T_FRAME=T_FRAME, T_HAND=T_HAND, T_OUT=T_OUT, T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0, T_ICON0=T_ICON0, POOL_MAX=POOL_MAX,
+    consts = dict(T_BLANK=gfx.T_BLANK, T_FRAME=gfx.T_FRAME, T_OUTS=gfx.T_OUTS, T_BAR0=gfx.T_BAR0, ICON_LO=gfx.ICON_LO,
+                  T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0, T_ICON0=T_ICON0,
                   UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE, MUS_BANK=MUS)
     sound.check(rom)
     consts.update(sound.consts(rom))
@@ -224,6 +226,7 @@ def main():
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'snd.s')).read() + '\n'
+    src += open(os.path.join(HERE, 'src', 'vwf.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
@@ -233,10 +236,17 @@ def main():
         save = save + b'\0' * (0x300 - len(save))
     r = asm(literals(conditional(src, flags), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
-    place(banks, UIGFX, 0x4000, shared_tiles(rom))
-    place(banks, UIGFX, 0x4900, palettes())
-    place(banks, UIGFX, 0x4C00, rom.bank(31)[0x3900:0x3A00])   # FF2's random number table (fix $F900)
-    place(banks, UIGFX, 0x5000, portraits(rom))
+    enc = encoder()                                            # the menus' look (gfx.py)
+    port, pids = gfx.portraits(rom)
+    place(banks, UIGFX, 0x4000, gfx.glyphs(rom, enc))
+    place(banks, UIGFX, 0x5200, gfx.icons(rom))
+    place(banks, UIGFX, 0x5300, gfx.shared(rom))
+    place(banks, UIGFX, 0x5500, gfx.hand(rom))
+    place(banks, UIGFX, 0x5540, gfx.acc_sets())
+    place(banks, UIGFX, 0x5600, gfx.palettes(rom))
+    place(banks, UIGFX, 0x5700, rom.bank(31)[0x3900:0x3A00])   # FF2's random number table (fix $F900)
+    place(banks, UIGFX, 0x5800, port)
+    place(banks, UIGFX, 0x6100, pids)
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))
     place(banks, TESTSAVE, 0x4000, save)

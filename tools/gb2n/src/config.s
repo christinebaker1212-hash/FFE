@@ -78,6 +78,8 @@ config_run: ld hl, cf_rows_c
             ld a, c
             call cf_change                  ; B = buttons
             call cf_apply
+            ld a, 1
+            ld [scr_quiet], a
             call cf_draw
             jr .l
 .def:       bit 0, b
@@ -86,6 +88,8 @@ config_run: ld hl, cf_rows_c
             and $01                         ;   Default); speed and cursor memory stay
             ld [CF_FLAGS], a
             call cf_apply
+            ld a, 1
+            ld [scr_quiet], a
             call cf_draw
             jr .l
 
@@ -198,25 +202,20 @@ cf_apply:   call cf_rgb                     ; RGB555: r | g << 5 | b << 10
             add a, a
             or e
             ld b, a                         ; high byte
-            ld hl, pal_buf + 4              ; BG 0 colour 2
+            ld hl, pal_buf + 4              ; colour 2 of every BG palette (windows, portraits)
             ld e, 8
-.p:         ld a, e
-            cp 7                            ; (BG 1: the outside, black)
-            jr z, .sk
-            ld [hl], c
+.p:         ld [hl], c
             inc hl
             ld [hl], b
             dec hl
-.sk:        ld a, l
+            ld a, l
             add a, 8
             ld l, a
             jr nc, .nc
             inc h
 .nc:        dec e
             jr nz, .p
-            ld a, 1
-            ld [pal_pend], a
-            ret
+            jp pal_upd
 
 ; cursor memory off: every kept hand back to the top (the main menu calls it when it opens)
 cur_reset:  ld a, [CF_FLAGS]
@@ -240,15 +239,21 @@ cf_draw:    call scr_new
             ld b, 0
             ld c, 0
             ld d, 20
-            ld e, 18
+            ld e, 3
+            call win
+            ld b, 0
+            ld c, 3
+            ld d, 20
+            ld e, 15
             call win
             ld hl, cf_title
-            ld b, 1
+            ld b, 8
             ld c, 1
-            call put_str
+            ld a, S_GOLD
+            call tx
             xor a
             ld [tmp + 3], a
-.r:         ld a, [tmp + 3]                 ; row k at 3 + 2 k
+.r:         ld a, [tmp + 3]                 ; row k at 4 + 2 k
             ld hl, cf_n
             cp [hl]
             jr z, .done
@@ -272,10 +277,13 @@ cf_draw:    call scr_new
             jr nz, .ls
 .lf:        ld a, [tmp + 3]
             add a, a
-            add a, 3
+            add a, 4
             ld c, a
-            ld b, 2
-            call put_str
+            ld b, 20
+            ld a, S_WHITE
+            push bc
+            call tx
+            pop bc
             ld a, [cf_o]
             call cf_val
             ld hl, tmp + 3
@@ -285,22 +293,21 @@ cf_draw:    call scr_new
             ; fall through
 cf_hand:    ld a, [cf_k]
             add a, a
-            add a, 3
+            add a, 4
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, 4
+            ld b, 2
             jp hand_at
 
-; option A's value, right-aligned before column 19 on row C
+; option A's value, right-aligned at pixel 150 on row C
 cf_val:     and a
             jr nz, .n0
             ld a, [save_page + $1F]
             inc a
-            ld b, 19
-            jp num8_at
+            jr .num
 .n0:        cp 1
             jr nz, .n1
             ld a, [CF_FLAGS]
@@ -311,11 +318,11 @@ cf_val:     and a
             ld a, [CF_FLAGS]
             bit 1, a
 .onoff:     ld hl, cf_on
-            ld b, 17
             jr z, .w
             ld hl, cf_off
-            ld b, 16
-.w:         jp put_str
+.w:         ld b, 150
+            ld a, S_DIM | S_RIGHT
+            jp tx
 .n5:        cp 6
             ret z
             push bc
@@ -332,15 +339,18 @@ cf_val:     and a
             jr z, .v
             ld a, h
 .v:         pop bc
-            ld b, 19
-            jp num8_at
+.num:       ld l, a
+            ld h, 0
+            ld b, 150
+            ld a, S_WHITE | S_COND | S_RIGHT
+            jp tx_num
 
 cf_title:   db @"Config", 0
-cf_lbls:    db @"Battle Speed", 0
-            db @"Cursor Memory", 0
-            db @"Window Red", 0
-            db @"Window Green", 0
-            db @"Window Blue", 0
+cf_lbls:    db @"Battle speed", 0
+            db @"Cursor memory", 0
+            db @"Window red", 0
+            db @"Window green", 0
+            db @"Window blue", 0
             db @"Gradient", 0
             db @"Return to Default", 0
 cf_on:      db @"On", 0

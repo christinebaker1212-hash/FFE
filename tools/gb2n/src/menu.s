@@ -124,15 +124,15 @@ pick_member: ld a, [mm_mem]
             ret
 .b:         ld a, $FF
             ret
-.hand:      ld a, [mm_mem]                  ; beside the name: x 24, y 8 + 32 k - 3
+.hand:      ld a, [mm_mem]                  ; at the name: x 19, y 8 + 32 k - 4
             add a, a
             add a, a
             add a, a
             add a, a
             add a, a
-            add a, 5
+            add a, 4
             ld c, a
-            ld b, 24
+            ld b, 19
             jp hand_at
 
 ; A = status byte ($6101) -> D = FF2's word for its first ailment (dead $FD, stone $FC, toad $FB,
@@ -147,18 +147,22 @@ status_word: and $FE
 .f:         or 1                            ; (NZ)
             ret
 
-; the hand at the command mm_cur
+; the hand at the command mm_cur (before the word, centred on its row)
 mm_hand:    ld a, [mm_cur]
             inc a
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
-            ld b, 88                        ; (the hand ends where the words begin)
+            ld b, 108 - 17
             jp hand_at
 
+; the mock-up's main menu: the party (portrait, name, HP, MP, an HP bar or the ailment in pink),
+; the commands, the play time, gil and words
 mm_draw:    call scr_new
+            ld a, 1                         ; (the party's window: ailments in pink)
+            ld [acc_a], a
             ld b, 0
             ld c, 0
             ld d, 12
@@ -184,64 +188,72 @@ mm_draw:    call scr_new
             jr nz, .mem
             ld hl, mm_words                 ; commands
             ld c, 1
-.cmd:       ld b, 13
+.cmd:       ld b, 108
+            ld a, S_WHITE
             push bc
-            call put_str                    ; (HL advances past the word)
+            call tx                         ; (HL past the word)
             pop bc
             inc c
             ld a, c
             cp 1 + MM_CMDS
             jr nz, .cmd
-            ld hl, s_gil                    ; gil (7 digits: on its own row)
-            ld b, 13
+            ld hl, s_time                   ; play time, gil, words
+            ld b, 104
             ld c, 13
-            call put_str
-            call gl_clear
+            ld a, S_DIM | S_COND
+            call tx
+            call pt_text
+            ld b, 150
+            ld c, 13
+            ld a, S_WHITE | S_RIGHT | S_COND
+            call tx
+            ld hl, s_gil
+            ld b, 104
+            ld c, 14
+            ld a, S_DIM | S_COND
+            call tx
             ld hl, save_page + $1C
-            call gl_num24
-            ld b, 19
+            ld b, 150
+            ld c, 14
+            ld a, S_WHITE | S_RIGHT | S_COND
+            call tx_num24
+            ld hl, mm_wds
+            ld b, 104
             ld c, 15
-            call gl_draw
-            call scr_show
-            jp mm_hand
-
-; member mm_k: portrait, name, HP, MP (absent members: nothing)
-mm_member:  ld a, [mm_k]
+            ld a, S_DIM | S_COND
+            call tx
+            call wd_count
             ld l, a
             ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl                      ; 64 k
-            ld de, save_page + $235
-            add hl, de
-            bit 7, [hl]                     ; (not present)
+            call gl_clear
+            call gl_num
+            ld a, T_SLASH
+            call gl_add
+            ld hl, 16
+            call gl_num
+            ld b, 150
+            ld c, 15
+            ld a, S_WHITE | S_RIGHT | S_COND
+            call tx_glv
+            call scr_show
+            jp mm_hand
+mm_wds:     db @"Words", 0
+
+; member mm_k: portrait, name, HP, MP, a bar or the ailment (absent members: nothing)
+mm_member:  ld a, [mm_k]
+            call mem_here
             ret nz
-            ld de, -$135
-            add hl, de                      ; HL = record 1 (save_page + $100 + 64 k)
             ld a, [mm_k]
             add a, a
             add a, a
             inc a
             ld [mm_row], a                  ; row 1 + 4 k
+            ld a, [mm_k]
+            call rec_k
             push hl
-            inc hl                          ; portrait (b14:8852): dead 11, stone 10, toad 9,
-            ld a, [hl-]                     ;   else the character id
-            ld d, 11
-            add a, a
-            jr c, .q
-            dec d
-            add a, a
-            jr c, .q
-            dec d
-            add a, a
-            jr c, .q
-            ld a, [hl]
-            and $0F
-            ld d, a
-.q:         ld a, d
+            inc hl
+            ld a, [hl-]
+            call portrait_id
             ld b, 1
             ld hl, mm_row
             ld c, [hl]
@@ -250,55 +262,151 @@ mm_member:  ld a, [mm_k]
             push hl
             inc hl
             inc hl                          ; name
-            ld b, 5
+            ld b, 36
             ld a, [mm_row]
             ld c, a
-            call put_ff2
-            ld a, [mm_row]                  ; HP
+            ld e, 6
+            ld a, S_WHITE
+            call tx_n
+            ld hl, s_hp                     ; HP, MP: label, current/max right-aligned at 88
+            ld b, 36
+            ld a, [mm_row]
             inc a
             ld c, a
-            ld b, 5
-            ld hl, s_hp
-            call put_str
+            ld a, S_DIM | S_COND
+            call tx
+            ld hl, s_mp
+            ld b, 36
+            ld a, [mm_row]
+            add a, 2
+            ld c, a
+            ld a, S_DIM | S_COND
+            call tx
             pop hl
             push hl
             ld de, 8
+            add hl, de
+            ld b, 88
             ld a, [mm_row]
             inc a
             ld c, a
-            call mm_cur16
-            ld a, [mm_row]                  ; MP
-            add a, 2
-            ld c, a
-            ld b, 5
-            ld hl, s_mp
-            call put_str
+            ld a, S_WHITE | S_RIGHT | S_COND
+            call tx_cm
             pop hl
             push hl
-            inc hl                          ; status word (the first ailment), 4th row
+            ld de, 12
+            add hl, de
+            ld b, 88
+            ld a, [mm_row]
+            add a, 2
+            ld c, a
+            ld a, S_WHITE | S_RIGHT | S_COND
+            call tx_cm
+            pop hl
+            push hl
+            inc hl                          ; the first ailment in pink, else the HP bar
             ld a, [hl]
             call status_word
-            jr z, .nost
-            ld b, 5
+            jr z, .bar
+            ld a, d
+            ld b, 36
+            ld hl, mm_row
+            ld c, [hl]
+            inc c
+            inc c
+            inc c
+            ld d, S_GOLD | S_COND
+            call tx_sys
+            pop hl
+            ret
+.bar:       pop hl
+            ld de, 8
+            add hl, de
+            call hp_frac                    ; E = 52 x HP / max
+            ld b, 36
             ld a, [mm_row]
             add a, 3
             ld c, a
-            ld a, d
-            call put_sys
-.nost:      pop hl
-            ld de, 12
-            ld a, [mm_row]
-            add a, 2
-            ld c, a
-            ; fall through
-; record HL, field offset DE: the 16-bit value right-aligned before column 11, row C
-mm_cur16:   add hl, de
+            ld d, 52
+            jp bar
+
+; HL = current, maximum (16 bits) -> E = 52 x current / maximum (both scaled to 8 bits first)
+hp_frac:    ld a, [hl+]
+            ld e, a
             ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            push bc
-            call gl_clear
-            call gl_num
+            ld d, a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+.sc:        ld a, b                         ; (maximum to 8 bits, current with it)
+            and a
+            jr z, .s8
+            srl b
+            rr c
+            srl d
+            rr e
+            jr .sc
+.s8:        ld a, c
+            and a
+            jr nz, .nz
+            ld e, 0
+            ret
+.nz:        push bc
+            ld b, e                         ; 52 x current (8 bits)
+            ld c, 52
+            call mul8
+            ld d, h
+            ld e, l
             pop bc
-            ld b, 11
-            jp gl_draw
+            call div16_8
+            ld a, e
+            cp 53
+            ret c
+            ld e, 52
+            ret
+
+; play time (ext_page + 4: frames, seconds, minutes, hours) as 'h:mm' in nb; HL = nb
+pt_text:    call gl_clear
+            ld a, [PT_H]
+            ld l, a
+            ld h, 0
+            call gl_num
+            ld a, $CA                       ; (':')
+            call gl_add
+            ld a, [PT_M]
+            ld b, 0
+.t:         cp 10
+            jr c, .u
+            sub 10
+            inc b
+            jr .t
+.u:         push af
+            ld a, b
+            add a, T_DIGIT0
+            call gl_add
+            pop af
+            add a, T_DIGIT0
+            call gl_add
+            ld a, [gl_n]
+            ld c, a
+            ld b, 0
+            ld hl, gl
+            ld de, nb
+            call memcpy
+            xor a
+            ld [de], a
+            ld hl, nb
+            ret
+
+; A = the words learned
+wd_count:   ld hl, save_page + $80
+            ld b, 0
+.c:         ld a, [hl+]
+            and a
+            jr z, .e
+            inc b
+            ld a, b
+            cp 16
+            jr c, .c
+.e:         ld a, b
+            ret

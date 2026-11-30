@@ -8,7 +8,7 @@
 ; is shown as damaged (it can be saved over).
 ; The screen: the chosen file's party (portraits, HP), gil and words above; the four files below.
 
-SV_SUMMARY = $CD00          ; each file's summary (64 bytes): state (0 empty, 1 in use, 2 damaged),
+SV_SUMMARY = $DE00          ; each file's summary (64 bytes): state (0 empty, 1 in use, 2 damaged),
                             ;   portraits (4, $FF none), names (4 x 6), HP (4 x 2), gil (3), words
 SVS_PORT   = 1
 SVS_NAME   = 5
@@ -90,19 +90,23 @@ sv_ask:     xor a
             ld e, 10
             call msg_at
             ld hl, sv_yn
-            ld b, 4
+            ld b, 32
             ld c, 16
-            call put_str
-            ld b, 12
+            ld a, S_WHITE
+            call tx
+            ld b, 96
             ld c, 16
-            call put_str
+            ld a, S_WHITE
+            call tx
+            ld a, 1
+            ld [scr_quiet], a
             call scr_show
-.h:         ld a, [sv_yes]                  ; hand before Yes (x 16) or No (x 80)
+.h:         ld a, [sv_yes]                  ; hand before Yes (x 15) or No (x 79)
             and a
-            ld b, 16
+            ld b, 15
             jr z, .x
-            ld b, 80
-.x:         ld c, 16 * 8 - 3
+            ld b, 79
+.x:         ld c, 16 * 8 - 4
             call hand_at
 .l:         call wait_frame
             ld a, [pad_new]
@@ -404,9 +408,10 @@ sv_draw:    call scr_new
             ld e, 7
             call win
             ld a, $29                       ; Save to which number?
-            ld b, 1
+            ld b, 8
             ld c, 1
-            call put_sys
+            ld d, S_WHITE
+            call tx_sys
             call sv_sp                      ; the chosen file's party
             ld a, [hl]
             cp 1
@@ -428,7 +433,7 @@ sv_draw:    call scr_new
             ld c, 4
             pop af
             call portrait
-            call sv_sp                      ; HP below, ending in its last column
+            call sv_sp                      ; HP below, ending at the portrait's right edge
             ld a, [sv_m]
             add a, a
             add a, SVS_HP
@@ -437,45 +442,39 @@ sv_draw:    call scr_new
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            call gl_clear
-            call gl_num
             call sv_col
             add a, 4
+            add a, a
+            add a, a
+            add a, a
+            dec a
             ld b, a
             ld c, 8
-            call gl_draw
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num
 .pn:        ld hl, sv_m
             inc [hl]
             ld a, [hl]
             cp 4
             jr nz, .pm
             ld hl, s_gil                    ; gil
-            ld b, 1
+            ld b, 8
             ld c, 9
-            call put_str
+            ld a, S_DIM | S_COND
+            call tx
             call sv_sp
             ld a, SVS_GIL
             add a, l
             ld l, a
-            ld de, n24
-            ld a, [hl+]
-            ld [de], a
-            inc de
-            ld a, [hl+]
-            ld [de], a
-            inc de
-            ld a, [hl]
-            ld [de], a
-            call gl_clear
-            ld hl, n24
-            call gl_num24
-            ld b, 19
+            ld b, 150
             ld c, 9
-            call gl_draw
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_num24
             ld hl, sv_wds                   ; words n/16
-            ld b, 1
+            ld b, 8
             ld c, 10
-            call put_str
+            ld a, S_DIM | S_COND
+            call tx
             call sv_sp
             ld a, SVS_WORDS
             add a, l
@@ -488,9 +487,10 @@ sv_draw:    call scr_new
             call gl_add
             ld hl, 16
             call gl_num
-            ld b, 19
+            ld b, 150
             ld c, 10
-            call gl_draw
+            ld a, S_WHITE | S_COND | S_RIGHT
+            call tx_glv
 .files:     xor a                           ; the four files: number, leader's name / Empty /
 .f:         push af                         ;   Damaged
             ld b, a
@@ -498,24 +498,30 @@ sv_draw:    call scr_new
             ld c, a
             ld a, b
             add a, T_DIGIT0 + 1
+            ld [nb], a
+            xor a
+            ld [nb + 1], a
             push bc
-            ld b, 2
-            call cell
-            ld [hl], a
+            ld hl, nb
+            ld b, 20
+            ld a, S_WHITE
+            call tx
             pop bc
             ld a, b
             call sv_sumk
             ld a, [hl]
-            ld b, 4
+            ld b, 32
             and a
             jr nz, .u
             ld hl, sv_empty
-            call put_str
+            ld a, S_DIM
+            call tx
             jr .fn
 .u:         cp 2
             jr nz, .nm
             ld hl, sv_dmg
-            call put_str
+            ld a, S_GOLD
+            call tx
             jr .fn
 .nm:        push bc                         ; the first member present
             ld de, SVS_NAME
@@ -538,18 +544,10 @@ sv_draw:    call scr_new
             jr nz, .fm
 .fg:        ld h, d
             ld l, e
-            ld de, str_buf
-            ld b, 6
-.fc:        ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .fc
-            xor a
-            ld [de], a
             pop bc
-            ld hl, str_buf
-            call put_str
+            ld e, 6
+            ld a, S_WHITE
+            call tx_n
 .fn:        pop af
             inc a
             cp 4
@@ -560,7 +558,7 @@ sv_draw:    call scr_new
             add a, a
             add a, a
             add a, a
-            sub 3
+            sub 4
             ld c, a
             ld b, 2
             jp hand_at

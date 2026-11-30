@@ -1,0 +1,204 @@
+"""FF2 native menus' graphics, made at build time (the look of the approved mock-ups, tools/gb2n/
+mockup.py): our Latin font as proportional glyph tables (regular and condensed, narrow digits),
+keyed by FF2's letter codes; FF2's weapon / item icons as 2-bit glyphs; the shared tiles (FF2's
+window frame from the ROM, blank, outside, bar tiles); FF2's hand cursor (sprite); FF2's portraits
+with FF2's own portrait palettes (00/83B2, chosen per portrait by 0E/890B), their see-through colour
+put on the window colour's slot so the window (and its gradient) shows behind the faces; the Color
+palettes. Game graphics come from the user's ROM here, never from the repository."""
+import os, sys, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..'))
+import latin_font as LF
+import importlib.util
+_spec = importlib.util.spec_from_file_location('ff2mockup', os.path.join(HERE, 'mockup.py'))
+_mock = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_mock)
+NUM = _mock.NUM
+
+# shared tile ids (VRAM $8800-$8FFF, the same for every screen); screen tiles are $00-$DF
+T_BAR0 = 0xE0               # bar cells, 0-8 pixels filled ($E0-$E8)
+T_OUTS = 0xE9               # outside the windows (colour 0)
+T_FRAME = 0xF7              # TL, T, TR, L, R, BL, B, BR
+T_BLANK = 0xFF              # window inside (colour 2)
+ICON_LO, ICON_HI = 0x6E, 0x7B
+
+# colours (mock-up values)
+OUT = (0, 8, 32)
+DIM = (120, 136, 184)
+WHITE = (232, 232, 232)
+YEL = (248, 208, 72)
+PINK = (232, 136, 200)
+GREEN = (120, 232, 120)
+CYAN = (88, 216, 248)
+PALE = (248, 248, 160)
+TRACK = (0, 16, 48)
+WIN = (8, 16, 144)          # FF2's window blue (Config's default)
+
+
+def nes_rgb():
+    t = open(os.path.join(HERE, '..', 'gb', 'build.py')).read()
+    m = re.search(r'NES_RGB = \[(.*?)\]', t, re.S)
+    return [int(v, 16) for v in re.findall(r'0x[0-9A-Fa-f]+', m.group(1))]
+
+
+def rgb5(c):
+    r, g, b = c
+    return (r >> 3) | (g >> 3) << 5 | (b >> 3) << 10
+
+
+def w16(v):
+    return bytes([v & 0xFF, v >> 8])
+
+
+def nes2gb(t):
+    out = bytearray()
+    for r in range(8):
+        out += bytes([t[r], t[8 + r]])
+    return bytes(out)
+
+
+def glyphs(rom, enc):
+    """two tables of 256 x 9 bytes (regular, condensed): 8 pixel rows (bit 7 = left) and the width;
+    width $88: an icon (2-bit, in the icon table); narrow digits and / : % in both tables"""
+    dec = {v: k for k, v in enc.items()}
+    out = bytearray()
+    for font in (LF.G, LF.COND):
+        for c in range(256):
+            rows, w = [0] * 8, 0
+            ch = dec.get(c)
+            if ICON_LO <= c <= ICON_HI:
+                w = 0x88
+            elif ch == ' ':
+                w = 3
+            elif ch:
+                g = NUM.get(ch) if ch in '0123456789/:%' else (font.get(ch) or LF.G.get(ch))
+                if g:
+                    dy = 1 if ch in LF.DESC and ch not in NUM else 0
+                    for r, row in enumerate(g):
+                        bits = 0
+                        for x, v in enumerate(row):
+                            if v == '#':
+                                bits |= 0x80 >> x
+                                w = max(w, x + 1)
+                        if r + dy < 8: rows[r + dy] = bits
+            out += bytes(rows) + bytes([w])
+    return bytes(out)
+
+
+def icons(rom):
+    """FF2's icon tiles (codes $6E-$7B) in GB format, colour indices as drawn on the NES window"""
+    b9 = rom.bank(9)
+    return b''.join(nes2gb(b9[0x0320 + 16 * c:0x0330 + 16 * c]) for c in range(ICON_LO, ICON_HI + 1))
+
+
+def tile_rows(pix):
+    """8 x 8 colour indices -> GB tile"""
+    out = bytearray()
+    for row in pix:
+        lo = hi = 0
+        for x, v in enumerate(row):
+            if v & 1: lo |= 0x80 >> x
+            if v & 2: hi |= 0x80 >> x
+        out += bytes([lo, hi])
+    return bytes(out)
+
+
+def shared(rom):
+    """the shared block, ids $E0-$FF (32 tiles): bars, outside, FF2's frame (ROM), blank"""
+    b9 = rom.bank(9)
+    t = {}
+    for f in range(9):                                 # bar: track rows 2 and 5, fill rows 3-4
+        pix = [[2] * 8 for _ in range(8)]
+        for x in range(8):
+            pix[2][x] = pix[5][x] = 0
+            pix[3][x] = pix[4][x] = 1 if x < f else 0
+        t[T_BAR0 + f] = tile_rows(pix)
+    t[T_OUTS] = tile_rows([[0] * 8 for _ in range(8)])
+    for k in range(8):
+        t[T_FRAME + k] = nes2gb(b9[0x0320 + 16 * (0xF7 + k):0x0330 + 16 * (0xF7 + k)])
+    t[T_BLANK] = tile_rows([[2] * 8 for _ in range(8)])
+    blank = tile_rows([[2] * 8 for _ in range(8)])
+    return b''.join(t.get(i, blank) for i in range(0xE0, 0x100))
+
+
+def hand(rom):
+    """FF2's hand cursor (09/89C0, 4 tiles: TL TR BL BR), sprite tiles 0-3"""
+    b9 = rom.bank(9)
+    return b''.join(nes2gb(b9[0x09C0 + 16 * k:0x09D0 + 16 * k]) for k in range(4))
+
+
+def portrait_pals(rom):
+    """FF2's 4 portrait palettes (00/83B2: colour 0 see-through, 1-3) -> for each: the GB colour
+    slot of NES colours 0-3 (0 -> slot 2, the window's; 1-3 darkest to slot 0, middle 1, brightest
+    3, so the plain Game Boy's shades read right) and the 4 GB colours (slot 2 = the window)"""
+    nr = nes_rgb()
+    b0 = rom.bank(0)
+    out = []
+    for p in range(4):
+        cols = [b0[0x3B2 + 4 * p + k] & 0x3F for k in range(4)]
+        rgb = [((nr[c] >> 16) & 255, (nr[c] >> 8) & 255, nr[c] & 255) for c in cols]
+        lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+        order = sorted((1, 2, 3), key=lambda v: lum(rgb[v]))
+        slot = {0: 2, order[0]: 0, order[1]: 1, order[2]: 3}
+        gbc = [None] * 4
+        for v in (1, 2, 3): gbc[slot[v]] = rgb[v]
+        gbc[2] = WIN
+        out.append((slot, gbc))
+    return out
+
+
+def portraits(rom):
+    """the 12 portraits (bank 9, fix:E76A, 3 x 4 tiles) with their palette's colour slots; and each
+    portrait's palette (0E/890B)"""
+    b9, fix, b14 = rom.bank(9), rom.bank(31), rom.bank(14)
+    pals = portrait_pals(rom)
+    ids = list(b14[0x090B:0x0917])
+    out = bytearray()
+    for i in range(12):
+        slot = pals[ids[i]][0]
+        o = fix[0x276A + i] * 16
+        for t in range(12):
+            nt = b9[o + 16 * t:o + 16 * t + 16]
+            pix = [[slot[((nt[r] >> (7 - x)) & 1) | (((nt[8 + r] >> (7 - x)) & 1) << 1)] for x in range(8)]
+                   for r in range(8)]
+            out += tile_rows(pix)
+    return bytes(out), bytes(ids)
+
+
+# Color palette slots: 0 group A base, 2 group A accent, 6 group B base, 7 group B accent; portraits
+# 3, 4, 5, 1 (FF2's portrait palettes 0, 1, 2, 3)
+PORT_SLOT = [3, 4, 5, 1]
+
+
+def palettes(rom):
+    """BG 0-7 and OBJ 0-7 (RGB555): base [outside, label grey, window, white], accent [track, green,
+    window, gold] (screens change the accent's colours), portraits; OBJ 0 the hand (FF2's palette 3
+    of the menu sprites: 00/83BE)"""
+    base = [OUT, DIM, WIN, WHITE]
+    acc = [TRACK, GREEN, WIN, YEL]
+    pp = portrait_pals(rom)
+    bg = [base, pp[3][1], acc, pp[0][1], pp[1][1], pp[2][1], base, acc]
+    nr = nes_rgb()
+    b0 = rom.bank(0)
+    hc = [b0[0x3BE + k] & 0x3F for k in range(4)]
+    hrgb = [((nr[c] >> 16) & 255, (nr[c] >> 8) & 255, nr[c] & 255) for c in hc]
+    obj = [[(0, 0, 0), hrgb[1], hrgb[2], hrgb[3]]] * 8
+    out = bytearray()
+    for p in bg + obj:
+        for c in p: out += w16(rgb5(c))
+    return bytes(out)
+
+
+ACC_SETS = {                # a window group's accent colours: (bar track, bar / marks, headings)
+    'gold': (TRACK, GREEN, YEL),        # 0: the default
+    'pink': (TRACK, GREEN, PINK),       # 1: the main menu's party (ailments in pink)
+    'cyan': (TRACK, CYAN, YEL),         # 2: skill and spell bars
+}
+ACC_ORDER = ('gold', 'pink', 'cyan')
+
+
+def acc_sets():
+    out = bytearray()
+    for k in ACC_ORDER:
+        a, b, c = ACC_SETS[k]
+        out += w16(rgb5(a)) + w16(rgb5(b)) + w16(rgb5(c))
+    return bytes(out)
