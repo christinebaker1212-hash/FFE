@@ -16,10 +16,12 @@ Level data layout (per level, from LVL_BANK0 on):
   cells:             16 bytes each (GB planar tile), 1024 a bank
   collision:         32 bytes a merged block: the collision line of each cell on plane 1 (16), then
                      plane 2 (16); line = 2 x the tile's collision value (+1 mirrored), 512 a bank
-  ($400A: the first collision bank; $400C-$400D: the level's height in pixels; $400E-$400F the
+  rings:             one bank: $4000 + 2 cell: the ring cell's number k ($FFFF: none); $5000 + 2 k:
+                     the cell with the ring collected; $5200 + 64 k: its 4 animation frames (16 bytes)
+  ($400A: the first collision bank; $400B the ring bank; $400C-$400D: the level's height in pixels; $400E-$400F the
   player's start X, $4050-$4051 its Y)
 
-Fixed data: bank 0 $3000-$3FFF (sine, arc tangent, Sonic's angled animation tables, scripts, OBJ
+Fixed data: bank 1 $7000-$7FFF with the player's code (sine, arc tangent, Sonic's angled animation tables, scripts, OBJ
 palettes; tools/spa/sonic.py), bank 3 the collision lines, banks 4-7 Sonic's sprite frames.
 """
 import os
@@ -37,7 +39,8 @@ import sonic                                # noqa: E402
 LVL_BANK0 = 16
 LINE_BANK = 3
 SPR_BANK = 4
-TAB = 0x3000                                     # bank 0 tables
+RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
+TAB = 0x7000                                     # bank 1 tables (with the player)
 
 
 def rgb555(c12):
@@ -57,6 +60,15 @@ def gb_tile(px, pal):
             hi |= (v >> 1) << (7 - x)
         out += bytes([lo, hi])
     return bytes(out)
+
+
+class _Off:
+    """a bank's bytes addressed by CPU address"""
+    def __init__(self, buf, base):
+        self.buf, self.base = buf, base
+
+    def __setitem__(self, k, v):
+        self.buf[k.start - self.base:k.stop - self.base] = v
 
 
 def gb_idx(ix):
@@ -92,7 +104,7 @@ def level_banks(rom, index, bank0):
     for k, v in rel.items():
         v = bytearray(v)
         if k == 0:                                   # (the header's bank numbers)
-            for o in (8, 9, 10):
+            for o in (8, 9, 10, 11):
                 v[o] += bank0
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
@@ -175,9 +187,23 @@ def _level_banks(rom, index, bank0):
                 blk = L.block(k)
                 d += bytes(cline(blk[r][c]) for r in range(4) for c in range(4))
         banks[coll_bank + m0 // 512] = d
+    ring_bank = coll_bank + (len(pl) + 511) // 512   # rings (see the module notes)
+    rb = bytearray(b'\xff' * 0x4000)
+    frames = rom.b[RING_TILES:RING_TILES + 256]
+    assert len(L.rings) <= 184
+    for k, key in enumerate(L.rings):
+        c = cell_id[key]
+        rb[2 * c:2 * c + 2] = bytes([k, 0])
+        v = cell_id[(0, key[1])]
+        rb[0x1000 + 2 * k:0x1002 + 2 * k] = bytes([v & 255, v >> 8])
+        for f, ix in enumerate(L.ring_frames(key, frames)):
+            o = 0x1200 + 64 * k + 16 * f
+            rb[o:o + 16] = gb_idx(ix)
+    banks[ring_bank] = rb
     hdr[8] = mb_bank
     hdr[9] = cell_bank
     hdr[10] = coll_bank
+    hdr[11] = ring_bank
     hgt = 32 * sy
     hdr[12:14] = bytes([hgt & 255, hgt >> 8])
     # the player's start (spa.asm loc_39E221: lampPostPosX = $70, lampPostPosY = the level table's
@@ -209,7 +235,7 @@ def main():
         hdr_banks.append(nxt)
         nxt = nxt2
     src = ''.join(open(os.path.join(HERE, 'src', f)).read() + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -224,9 +250,9 @@ def main():
         syms['ANI_' + n.upper()] = TAB + 0xA00 + o
     r = asm(src, syms=syms)
     banks = dict(r.banks)
-    b0 = bytearray(banks[0]) + bytes(0x4000 - len(banks[0]))
-    end = max(a for n, a in r.labels.items() if r.label_bank.get(n) == 0 and a < 0x4000)
-    assert end < TAB and not any(b0[TAB:]), 'bank 0 code runs into the tables at $%04X' % TAB
+    b1 = bytearray(banks[1]) + bytes(0x4000 - len(banks[1]))
+    assert not any(b1[TAB - 0x4000:]), 'bank 1 code runs into the tables at $%04X' % TAB
+    b0 = _Off(b1, 0x4000)
     b0[TAB:TAB + 640] = sonic.sine_table(rom)
     b0[TAB + 0x280:TAB + 0x280 + 257] = sonic.atan_table(rom)
     b0[TAB + 0x400:TAB + 0xA00] = sonic.angled_tables(rom)
@@ -240,8 +266,7 @@ def main():
     b0[TAB + 0xC00:TAB + 0xC00 + len(pal)] = pal
     b0[TAB + 0xC40:TAB + 0xC52] = rom.b[sonic.SPDASH:sonic.SPDASH + 18]
     b0[TAB + 0xD00:TAB + 0xD00 + len(hdr_banks)] = bytes(hdr_banks)
-    banks[0] = b0
-    banks.setdefault(1, bytearray())
+    banks[1] = b1
     fb = bytearray(banks.get(2, bytearray()))
     fb = fb + bytes(0x4000 - len(fb))
     fb[0x3000:0x3000 + len(font)] = font             # bank 2 $7000: font tiles $20-$7F

@@ -87,6 +87,12 @@ class Level:
                 for ry in range(4):
                     for rx in range(4):
                         self.uses[(k1[ry][rx], k2[ry][rx])] += 1
+        # rings: plane-1 tiles 1-4 (spa.asm sub_3986A5); a collected ring leaves map entry 0 in
+        # plane 1, so each ring cell has a variant (0, plane 2) that must exist as a cell
+        self.rings = sorted(k for k in self.uses if 1 <= (k[0] & 0x1FF) <= 4)
+        for k in self.rings:
+            if (0, k[1]) not in self.uses:
+                self.uses[(0, k[1])] += 1
         self.cells = {}
         self.colsets = {}
         self.front = {}                         # plane 1's opaque pixels (the NGPC draws plane 1
@@ -222,6 +228,34 @@ class Level:
                     i = self.dup[p]
                 r.append(i)
             out.append(r)
+        return out
+
+    def ring_frames(self, key, frames):
+        """the ring cell's 4 animation frames as 8 x 8 palette indices: RingTileData's frame f
+        (4 tiles of 16 bytes: tiles 1-4) in place of plane 1's tile, over plane 2"""
+        e1, e2 = key
+        t1 = e1 & 0x1FF
+        p = self.cell_pal[key]
+        pal = self.pals[p]
+        out = []
+        for f in range(4):
+            tp = self.rom.tile_px(frames[64 * f + 16 * (t1 - 1):64 * f + 16 * t1])
+            c1 = (e1 >> 9) & 15
+            base = merged_cell(self.tiles, self.n, self.p1, self.p2, self.bg, 0x1FF, e2)
+            ix = []
+            for y in range(8):
+                row = []
+                for x in range(8):
+                    sy = 7 - y if e1 & 0x4000 else y
+                    sx = 7 - x if e1 & 0x8000 else x
+                    v = tp[sy][sx]
+                    c = (self.p1[c1][v - 1] if c1 < len(self.p1) else 0) if v else base[y][x]
+                    i = self._near(c, pal)
+                    if self.prio.get(key) and v and i == 0:
+                        i = self.dup.get(p, i)
+                    row.append(i)
+                ix.append(row)
+            out.append(ix)
         return out
 
     def gbc_cell(self, key):

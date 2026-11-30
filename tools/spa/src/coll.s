@@ -221,6 +221,8 @@ c_found_h:  ld e, a                         ; (A = the value; H = the lines page
 c_found_v:  ld e, a
             ld l, 1
 c_fin:      ld d, [hl]                      ; the angle
+            ldh a, [hbank]                  ; (the callers bank back)
+            ld [MBC5_BANKL], a
             ldh a, [c_d]
             add a, e
             ld l, a
@@ -230,10 +232,26 @@ c_fin:      ld d, [hl]                      ; the angle
             ld e, d
             scf
             ret
-c_none:     ld hl, 0
+c_none:     ldh a, [hbank]
+            ld [MBC5_BANKL], a
+            ld hl, 0
             and a
             ret
 
+; the scan position: c_x = X + BC, c_y = Y + DE
+cpos:       ld a, [P_X]
+            add a, c
+            ldh [c_x], a
+            ld a, [P_X + 1]
+            adc a, b
+            ldh [c_x + 1], a
+            ld a, [P_Y]
+            add a, e
+            ldh [c_y], a
+            ld a, [P_Y + 1]
+            adc a, d
+            ldh [c_y + 1], a
+            ret
 ; BGCollChk1: left (X down) for a value < 0 in the horizontal table
 chk1_10:    ld a, 16
             ldh [c_n], a
@@ -471,6 +489,9 @@ ck_ln:      ds 1
 lv_h:       ds 2
 lv_w:       ds 2
 lv_coll:    ds 1
+
+section hram, $FF8C
+hbank:      ds 1
 
 section hram, $FF90
 c_x:        ds 2

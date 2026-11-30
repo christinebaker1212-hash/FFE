@@ -1,0 +1,470 @@
+section bank 0, spr_end
+; ---- Sonic Pocket Adventure for Game Boy Color: rings. On the NGPC a ring is four plane-1 tiles
+; (ids 1-4) animated by rewriting those tiles every 4 game steps (spa.asm DoRingAnimation); a collected
+; ring clears its four map entries and sets a bit in a 16 x 16 bitmap that the map drawer checks
+; (sub_3986A5, sub_291C85 / sub_291CA3); the player collects at four points around him
+; (SomePlrCollChk: (+7, +8), (-7, +8), (+7, -4), (-7, -4)).
+; Here a ring cell (a merged cell with a ring tile) shows the current frame (the level's ring bank:
+; frames, collected variant); its VRAM slot is kept in RSLOT so every frame step re-uploads them.
+; Bitmap: WRAM 5 / 6, bit (y / 16) * (width / 16) + x / 16.
+
+RSLOT      = $D800          ; (WRAM 3) per ring cell: its slot + 1 (2 bytes; 0: none)
+
+ring_init:  ld a, [lvl_bank]
+            ld [MBC5_BANKL], a
+            ld a, [$400B]
+            ld [lv_ring], a
+            ld a, [lv_sx]                   ; width / 16 = 2 sx
+            ld l, a
+            ld a, [lv_sx + 1]
+            ld h, a
+            add hl, hl
+            ld a, l
+            ld [rbw], a
+            ld a, h
+            ld [rbw + 1], a
+            xor a
+            ld [rings], a
+            ld [rings + 1], a
+            ld [ring_fr], a
+            ld [ring_t], a
+            ld a, 5
+.b:         ldh [rSVBK], a
+            push af
+            ld hl, $D000
+            ld bc, $1000
+            call memclr
+            pop af
+            inc a
+            cp 7
+            jr nz, .b
+            ld a, 3
+            ldh [rSVBK], a
+            ld hl, RSLOT
+            ld bc, $200
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+
+; the ring number of cell DE -> A ($FF: not a ring); HL kept
+ring_k:     push hl
+            ld a, [lv_ring]
+            ld [MBC5_BANKL], a
+            ld h, d
+            ld l, e
+            add hl, hl
+            set 6, h
+            ld a, [hl+]
+            ld l, [hl]
+            inc l
+            jr z, .no                       ; ($FFFF)
+            pop hl
+            ret
+.no:        ld a, $FF
+            pop hl
+            ret
+
+; the bitmap bit of cell (t_wx, t_wy) (8-pixel cells): WRAM bank mapped, HL its byte, A its mask
+ring_bit:   ldh a, [t_wy]                   ; (y / 16) x (width / 16) + x / 16
+            ld c, a
+            ldh a, [t_wy + 1]
+            srl a
+            rr c                            ; C = row (< 256)
+            ld a, [rbw]
+            ld e, a
+            ld a, [rbw + 1]
+            ld d, a
+            ld hl, 0
+            ld b, 8
+.m:         add hl, hl
+            sla c
+            jr nc, .n
+            add hl, de
+.n:         dec b
+            jr nz, .m
+            ldh a, [t_wx]
+            ld e, a
+            ldh a, [t_wx + 1]
+            ld d, a
+            srl d
+            rr e
+            add hl, de                      ; HL = the bit number
+            ld a, l
+            and 7
+            ld b, a
+            srl h                           ; HL = the byte
+            rr l
+            srl h
+            rr l
+            srl h
+            rr l
+            ld a, h                         ; bank 5 + byte >> 12, $D000 + byte & $FFF
+            swap a
+            and $0F
+            add a, 5
+            ldh [rSVBK], a
+            ld a, h
+            and $0F
+            or $D0
+            ld h, a
+            ld a, 1
+            inc b
+.s:         dec b
+            ret z
+            add a, a
+            jr .s
+
+; line_put's ring step: cell DE at (t_wx, t_wy) -> DE (the collected variant when collected), t_rk
+; = its ring number ($FF: none, or collected)
+ring_sub:   ld a, $FF
+            ldh [t_rk], a
+            call ring_k
+            cp $FF
+            ret z
+            push hl
+            push de
+            push af
+            call ring_bit
+            and [hl]
+            ld a, 1
+            ldh [rSVBK], a
+            jr nz, .got
+            pop af
+            ldh [t_rk], a
+            pop de
+            pop hl
+            ret
+.got:       pop af                          ; collected: the variant (ring bank $5000 + 2 k)
+            pop de
+            add a, a
+            ld l, a
+            ld h, $50
+            ld a, [lv_ring]
+            ld [MBC5_BANKL], a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            pop hl
+            ret
+
+; slot_new's ring step: a new slot BC for ring cell t_rk: RSLOT, and the tile from the current frame
+; -> A = bank, DE = address (carry clear); not a ring: carry
+ring_slot:  ldh a, [t_rk]
+            cp $FF
+            scf
+            ret z
+            push bc
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, RSLOT
+            add hl, de
+            ld a, 3
+            ldh [rSVBK], a
+            inc bc
+            ld a, c
+            ld [hl+], a
+            ld [hl], b
+            ld a, 1
+            ldh [rSVBK], a
+            pop bc
+            ldh a, [t_rk]                   ; $5200 + 64 k + 16 frame
+            call ring_src
+            and a
+            ret
+; ring A's frame data -> DE, A = the ring bank
+ring_src:   ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [ring_fr]
+            swap a
+            add a, l
+            ld e, a
+            ld a, h
+            adc a, $52
+            ld d, a
+            ld a, [lv_ring]
+            ret
+
+; slot_new evicting cell DE from slot BC: a ring cell forgets the slot
+ring_evict: call ring_k
+            cp $FF
+            ret z
+            push hl
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, RSLOT
+            add hl, de
+            ld a, 3
+            ldh [rSVBK], a
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            ld a, 1
+            ldh [rSVBK], a
+            pop hl
+            ret
+
+; every 4 game steps the next frame: every ring cell with a slot gets it (through the tile queue)
+ring_anim:  ld hl, ring_t
+            inc [hl]
+            ld a, [hl]
+            and 3
+            ret nz
+            ld a, [ring_fr]
+            inc a
+            and 3
+            ld [ring_fr], a
+            xor a
+            ldh [t_rk], a
+.k:         ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, RSLOT
+            add hl, de
+            ld a, 3
+            ldh [rSVBK], a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            or b
+            jr z, .nx
+            dec bc
+            ldh a, [t_rk]
+            call ring_src
+            call tq_add                     ; (slot BC, bank A, address DE)
+.nx:        ld a, 1
+            ldh [rSVBK], a
+            ldh a, [t_rk]
+            inc a
+            ldh [t_rk], a
+            cp 184
+            jr nz, .k
+            ret
+
+; ---- collecting: the four points (SomePlrCollChk)
+ring_coll:  ld a, [death]
+            and a
+            ret nz
+            ld bc, 7
+            ld de, 8
+            call .pt
+            ld bc, -7
+            ld de, 8
+            call .pt
+            ld bc, 7
+            ld de, -4
+            call .pt
+            ld bc, -7
+            ld de, -4
+.pt:        call cpos                       ; (c_x, c_y = X + BC, Y + DE)
+            ldh a, [c_y]                    ; Y >= height: none
+            ld e, a
+            ldh a, [c_y + 1]
+            ld d, a
+            ld a, [lv_h]
+            ld l, a
+            ld a, [lv_h + 1]
+            ld h, a
+            ld a, e
+            sub l
+            ld a, d
+            sbc h
+            ret nc
+            ld a, l                         ; the 16 x 16's top-left cell: x / 8 & ~1,
+            sub e                           ;   ((height - 1 - Y) & ~15) / 8
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            dec hl
+            ld a, l
+            and $F0
+            ld l, a
+            srl h
+            rr l
+            srl h
+            rr l
+            srl h
+            rr l
+            ld a, l
+            ldh [t_wy], a
+            ld a, h
+            ldh [t_wy + 1], a
+            ldh a, [c_x]
+            ld l, a
+            ldh a, [c_x + 1]
+            ld h, a
+            bit 7, h
+            ret nz
+            srl h
+            rr l
+            srl h
+            rr l
+            srl h
+            rr l
+            res 0, l
+            ld a, l
+            ldh [t_wx], a
+            ld a, h
+            ldh [t_wx + 1], a
+            call cell_at                    ; the cell there -> DE (carry: none)
+            ret c
+            call ring_k
+            cp $FF
+            ret z
+            call ring_bit                   ; collected already?
+            ld c, a
+            and [hl]
+            jr nz, .x
+            ld a, c                         ; collect: the bit, the count, the map
+            or [hl]
+            ld [hl], a
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, rings
+            inc [hl]
+            jr nz, .r
+            inc hl
+            inc [hl]
+.r:         call cell_redo                  ; the four cells again
+            ldh a, [t_wx]
+            add a, 1
+            ldh [t_wx], a
+            ldh a, [t_wx + 1]
+            adc a, 0
+            ldh [t_wx + 1], a
+            call cell_redo
+            ldh a, [t_wy]
+            add a, 1
+            ldh [t_wy], a
+            ldh a, [t_wy + 1]
+            adc a, 0
+            ldh [t_wy + 1], a
+            call cell_redo
+            ldh a, [t_wx]
+            sub 1
+            ldh [t_wx], a
+            ldh a, [t_wx + 1]
+            sbc 0
+            ldh [t_wx + 1], a
+            jp cell_redo
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+
+; the cell at (t_wx, t_wy) -> DE; carry: outside the level
+cell_at:    ldh a, [t_wy + 1]
+            and a
+            scf
+            ret nz
+            ldh a, [t_wy]
+            ld c, a
+            srl c
+            srl c
+            ldh a, [t_wx]
+            ld e, a
+            ldh a, [t_wx + 1]
+            ld d, a
+            srl d
+            rr e
+            srl d
+            rr e
+            call blk_ptr
+            ret c
+            ldh a, [t_wy]                   ; + 8 (row & 3) + 2 (column & 3)
+            and 3
+            add a, a
+            add a, a
+            add a, a
+            ld c, a
+            ldh a, [t_wx]
+            and 3
+            add a, a
+            add a, c
+            add a, l
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            and a
+            ret
+
+; cell (t_wx, t_wy) drawn again when it is in the drawn region (released, then placed: line_put
+; finds it collected)
+cell_redo:  ldh a, [t_wx]                   ; dc0 <= x < dc0 + RW, dr0 <= y < dr0 + RH
+            ld hl, dc0
+            sub [hl]
+            ld c, a
+            ldh a, [t_wx + 1]
+            inc hl
+            sbc [hl]
+            ret nz
+            ld a, c
+            cp RW
+            ret nc
+            ldh a, [t_wy]
+            ld hl, dr0
+            sub [hl]
+            ld c, a
+            ldh a, [t_wy + 1]
+            inc hl
+            sbc [hl]
+            ret nz
+            ld a, c
+            cp RH
+            ret nc
+            ldh a, [t_wx]
+            ld [vx], a
+            ldh a, [t_wx + 1]
+            ld [vx + 1], a
+            ldh a, [t_wy]
+            ld [vy], a
+            ldh a, [t_wy + 1]
+            ld [vy + 1], a
+            ld a, 1
+            ld b, 1
+            call line_out_n
+            ldh a, [t_wx]
+            push af
+            ldh a, [t_wx + 1]
+            push af
+            ldh a, [t_wy]
+            push af
+            ldh a, [t_wy + 1]
+            push af
+            ld a, 1
+            call fetch_row_n
+            ld a, 1
+            ld b, 1
+            call line_put
+            pop af
+            ldh [t_wy + 1], a
+            pop af
+            ldh [t_wy], a
+            pop af
+            ldh [t_wx + 1], a
+            pop af
+            ldh [t_wx], a
+            ret
+
+ring_end:
+
+section wram, $C0C0
+lv_ring:    ds 1
+rbw:        ds 2
+rings:      ds 2
+ring_fr:    ds 1
+ring_t:     ds 1
+
+section hram, $FFE0
+t_rk:       ds 1
+t_wx:       ds 2
+t_wy:       ds 2

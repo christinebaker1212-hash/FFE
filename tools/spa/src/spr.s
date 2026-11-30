@@ -1,4 +1,4 @@
-section bank 0, plr_end
+section bank 0, coll_end
 ; ---- Sonic Pocket Adventure for Game Boy Color: sprites. OAM from a shadow at $C000 by DMA in the
 ; V-Blank; Sonics frame (tools/spa/sonic.py: 8x16 sprites, OBJ palettes 0-3) uploaded to VRAM bank 1
 ; tiles 0-25 by DMA when it changes, in the same V-Blank as the OAM that shows it.
@@ -17,7 +17,9 @@ oam_init:   ld hl, .code
             ld hl, OAMBUF
             ld bc, 160
             call memclr
-            ld a, $80                       ; OBJ palettes 0-3: Sonics
+            ld a, 1                         ; OBJ palettes 0-3: Sonics (bank 1 tables)
+            ld [MBC5_BANKL], a
+            ld a, $80
             ldh [rOCPS], a
             ld hl, T_OBJPAL
             ld b, 32

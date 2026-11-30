@@ -1,4 +1,6 @@
-section bank 0, coll_end
+section bank 1, $4000
+; (the player runs in ROM bank 1 with its tables at $7000; the bank-0 services it calls give
+; the bank back: hbank)
 ; ---- Sonic Pocket Adventure for Game Boy Color: the player (Sonic), written from what spa.asms
 ; player routines do (Plr_Stop, Plr_Walking, Plr_Rolling, Plr_LookUp / Down, Plr_Spindash,
 ; Plr_Jumping, Plr_Floating, sub_399443, sub_399C88, Plr_CalcXYSpeed, sub_39B508, sub_39B83E,
@@ -11,15 +13,13 @@ section bank 0, coll_end
 plr_init:   ld hl, PL
             ld bc, $50
             call memclr
-            ld a, [lvl_bank]                ; the start: header $400E (X), $4050 (Y)
-            ld [MBC5_BANKL], a
-            ld a, [$400E]
+            ld a, [plr_start]               ; the start (game.s copies it from the level header)
             ld [P_X], a
-            ld a, [$400F]
+            ld a, [plr_start + 1]
             ld [P_X + 1], a
-            ld a, [$4050]
+            ld a, [plr_start + 2]
             ld [P_Y], a
-            ld a, [$4051]
+            ld a, [plr_start + 3]
             ld [P_Y + 1], a
             ld a, 1
             ld [P_PLANE], a
@@ -136,20 +136,6 @@ addw:       ld a, [de]
             adc a, h
             ld [de], a
             dec de
-            ret
-; the scan position: c_x = X + BC, c_y = Y + DE
-cpos:       ld a, [P_X]
-            add a, c
-            ldh [c_x], a
-            ld a, [P_X + 1]
-            adc a, b
-            ldh [c_x + 1], a
-            ld a, [P_Y]
-            add a, e
-            ldh [c_y], a
-            ld a, [P_Y + 1]
-            adc a, d
-            ldh [c_y + 1], a
             ret
 ; BC = +/- half width, DE = +/- half height (and with 8 more: hw8 / hh8)
 hw_p:       ld a, [P_HW]

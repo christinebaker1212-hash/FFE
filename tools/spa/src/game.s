@@ -33,7 +33,9 @@ level_load: call lcd_off
             call memclr
             ld a, 1
             ldh [rSVBK], a
-            ld a, [cur_level]               ; the level's header bank
+            ld a, 1                         ; the level's header bank (bank 1 table)
+            ld [MBC5_BANKL], a
+            ld a, [cur_level]
             ld l, a
             ld h, 0
             ld de, T_LEVELS
@@ -57,6 +59,14 @@ level_load: call lcd_off
             ld [lv_h], a
             ld a, [$400D]
             ld [lv_h + 1], a
+            ld a, [$400E]                   ; (the player's start, for plr_init)
+            ld [plr_start], a
+            ld a, [$400F]
+            ld [plr_start + 1], a
+            ld a, [$4050]
+            ld [plr_start + 2], a
+            ld a, [$4051]
+            ld [plr_start + 3], a
             ld a, [lv_sx]                   ; width in pixels
             ld l, a
             ld a, [lv_sx + 1]
@@ -75,9 +85,12 @@ level_load: call lcd_off
             ld [g_fade], a
             call bg_pals
             call cells_init
+            call ring_init
             call oam_init
+            call bank_plr
             call plr_init
             call cam_follow
+            call bank0x
             call draw_all
             call flush_all                  ; (LCD off: everything at once)
             call set_scroll
@@ -105,8 +118,12 @@ game_loop:  call wait_vbl
             call map_copy                   ; (after every general DMA: one would stop it)
             call set_scroll
             call read_pad
+            call bank_plr
             call pad_ngp
             call plr_frame
+            call bank0x
+            call ring_coll
+            call ring_anim
             call death_chk
             jr c, .next
             call scroll_cells
@@ -134,7 +151,9 @@ death_chk:  ld a, [death]
             ret nc
 .die:       ld a, 1
             ld [death], a
-            jp p_death
+            call bank_plr
+            call p_death
+            jp bank0x
 .dead:      ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y
             ld l, a
             ld a, [lv_h + 1]
@@ -170,6 +189,16 @@ death_chk:  ld a, [death]
             ccf
             ret
 
+; the player's bank mapped (hbank: the bank-0 services give it back)
+bank_plr:   ld a, 1
+            ldh [hbank], a
+            ld [MBC5_BANKL], a
+            ret
+; no code bank (bank-0 code only: the services leave their data banks)
+bank0x:     xor a
+            ldh [hbank], a
+            ret
+
 game_end:
 
 section wram, $C0B0
@@ -178,3 +207,4 @@ lvl_bank:   ds 1
 lives:      ds 1
 death:      ds 1
 g_fade:     ds 1
+plr_start:  ds 4

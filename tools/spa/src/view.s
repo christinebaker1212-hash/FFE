@@ -328,18 +328,18 @@ row_out:    ld a, [dc0]
             ld [vx + 1], a
             ld a, 1
 ; the line's map cells from (vx, vy), A = 32 (down) or 1 (right): each slot's count down
-line_out:   ldh [t_step], a
+line_out:   ld b, RH
+            cp 1
+            jr nz, line_out_n
+            ld b, RW
+; (A = the step, B = the count)
+line_out_n: ldh [t_step], a
             call map_ofs
             add hl, hl
             ld de, MAP_SLOT
             add hl, de
             ld a, 2
             ldh [rSVBK], a
-            ldh a, [t_step]
-            cp 1
-            ld b, RH
-            jr nz, .n
-            ld b, RW
 .n:         push hl
             ld a, [hl+]                     ; slot (low), bit 6 of the next: in use
             ld e, a
@@ -402,6 +402,14 @@ put_rowr:   ld a, [dc0]
 line_put:   ldh [t_step], a
             ld a, b
             ldh [t_n], a
+            ld a, [vx]                      ; (the cell's level position, for the rings)
+            ldh [t_wx], a
+            ld a, [vx + 1]
+            ldh [t_wx + 1], a
+            ld a, [vy]
+            ldh [t_wy], a
+            ld a, [vy + 1]
+            ldh [t_wy + 1], a
             call map_ofs
             ld a, l
             ldh [t_ofs], a
@@ -416,6 +424,7 @@ line_put:   ldh [t_step], a
             and e
             inc a
             jr z, .none                     ; ($FFFF)
+            call ring_sub                   ; (a ring: collected -> its variant; t_rk)
             ld h, d                         ; CELL_SLOT (WRAM 1): slot low, attribute | in use
             ld l, e
             add hl, hl
@@ -478,7 +487,16 @@ line_put:   ldh [t_step], a
             ld [hl], a
             inc a
             ldh [rSVBK], a
-.nx:        ldh a, [t_ofs]                  ; next map offset
+.nx:        ldh a, [t_step]                 ; next level position
+            cp 1
+            ld hl, t_wx
+            jr z, .wx
+            ld hl, t_wy
+.wx:        inc [hl]
+            jr nz, .wn
+            inc l
+            inc [hl]
+.wn:        ldh a, [t_ofs]                  ; next map offset
             ld l, a
             ldh a, [t_step]
             cp 1
@@ -553,9 +571,14 @@ slot_new:   push hl
             ld h, b
             ld l, c
             add hl, hl
+            push de
+            ld d, b
+            ld e, c
             ld bc, CELL_SLOT + 1
             add hl, bc
             res 6, [hl]
+            call ring_evict                 ; (a ring cell: off the animation list)
+            pop de
 .new:       pop bc                          ; BC = slot
             pop hl                          ; this cell: slot low; attribute | bank << 3 | in use
             ld a, [hl]
@@ -568,8 +591,45 @@ slot_new:   push hl
             ld [hl], c
             push af
             push bc
-            ld a, 3                         ; the tile queued: slot, cell bank + cell >> 10,
-            ldh [rSVBK], a                  ;   $4000 + 16 (cell & 1023)
+            call ring_slot                  ; a ring: its current frame (A, DE)
+            jr nc, .q
+            ld a, d                         ; the cell: cell bank + cell >> 10,
+            srl a                           ;   $4000 + 16 (cell & 1023)
+            srl a
+            ld b, a
+            ld a, [cl_bank]
+            add a, b
+            push af
+            ld a, d
+            and 3
+            ld d, a
+            ld a, e
+            sla a
+            rl d
+            sla a
+            rl d
+            sla a
+            rl d
+            sla a
+            rl d
+            ld e, a
+            ld a, d
+            add a, $40
+            ld d, a
+            pop af
+.q:         pop bc
+            push bc
+            call tq_add
+            pop bc
+            pop af
+            ld b, a
+            ret
+
+; a tile upload queued: slot BC, ROM bank A, address DE
+tq_add:     push hl
+            push af
+            ld a, 3
+            ldh [rSVBK], a
             ld a, [tileq_w]
             ld l, a
             inc a
@@ -586,34 +646,14 @@ slot_new:   push hl
             ld [hl+], a
             ld a, b
             ld [hl+], a
-            ld a, d
-            srl a
-            srl a
-            ld b, a
-            ld a, [cl_bank]
-            add a, b
+            pop af
             ld [hl+], a
-            ld a, d
-            and 3
-            ld b, a
             ld a, e
-            sla a
-            rl b
-            sla a
-            rl b
-            sla a
-            rl b
-            sla a
-            rl b
             ld [hl+], a
-            ld a, b
-            add a, $40
-            ld [hl], a
+            ld [hl], d
             ld a, 1
             ldh [rSVBK], a
-            pop bc
-            pop af
-            ld b, a
+            pop hl
             ret
 
 ; ---- the cells of a line into IDBUF ($FFFF outside the level)
@@ -701,8 +741,10 @@ fetch_col:  ld hl, IDBUF
             jr .blk
 
 ; row vy from column vx, RW cells
-fetch_row:  ld hl, IDBUF
-            ld a, RW
+fetch_row:  ld a, RW
+; (A = the count)
+fetch_row_n:
+            ld hl, IDBUF
             ldh [t_n], a
             ld a, [vy + 1]
             and a
