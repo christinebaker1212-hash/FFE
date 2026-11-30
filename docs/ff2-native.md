@@ -172,4 +172,21 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Checked in SameBoy on Color and plain Game Boy (Altair: walking, people, menus), strict checker 0.
   - Next: talking (FF2's people scripts, the dialogue window in the mock-up design, Ask / Learn /
     items with the keyword memory), treasure and doors, the world map, events, shops, inns, battle.
+- 2026-11-30: **talking, chests, the world map**:
+  - Dialogue window in the mock-up design on the Game Boy's window layer (rows 11-17: the map stays
+    put), the English script laid out at build time (`dtext.py`) to the proportional letters' pixel
+    widths, five lines a page (paragraphs kept whole, no one- or two-line last pages), members' and
+    the guest's names filled in at run time, keyword positions recorded for Learn.
+  - Every one of FF2's people routines written as a script (`talk.py`, run by `src/talk.s`), with
+    what follows keyword and key-item answers, guests joining, the guest swap, the Mysidian orbs, the
+    chocobo; the ROM's jump tables pick each person's script at build time (none unknown).
+  - Ask / Learn / Items (FF2's 0E/9145): a choice window over the map with FF2's hand, the keyword
+    and item lists in the bottom window, Learn's hand on the keywords in the text, FF2's learn order;
+    the keyword memory records who taught a word and where (ext_page).
+  - Treasure chests (0F/EF48: items, gil, monsters, songs, the treasure switch), doors drawn open with
+    FF2's noise, locked doors' message.
+  - The world map: rows from the ROM in four banks, tile sets per system, walking with FF2's world
+    passability, entrances and exits.
+  - Next: events (cutscenes), vehicles, random battles and the battle engine, shops and inns, the
+    title / new game / prologue / ending.
 
