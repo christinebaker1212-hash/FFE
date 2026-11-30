@@ -475,26 +475,16 @@ u_fadein:   call u_fdw                      ; (a background fade not done yet: i
             ld a, [u_cutp]                  ; (after u_sout: the cut, no fade)
             and a
             jp nz, u_cut
-         ld hl, pal_sh                   ; (from black)
+            ld a, [fi_m]                    ; (its first step shown with the send: uflush.s fi_vup)
+            cp 2
+            jr z, u_fadein0
+            ld hl, pal_sh                   ; (from black)
             ld de, 128
             call memclr
 u_fadein0:  call u_fdw
-            ldh a, [gr_held]                ; (the gradient back, if paused at the fade-out)
-            and a
-            jr z, .h
-            xor a
-            ldh [gr_held], a
-            ld a, [wp_on]
-            and a
-            jr nz, .h
-            ld a, 2
-            ld [wp_on], a
-.h:         ld a, CODE10                    ; (k = 1-4, two frames each: uflush.s fi_run)
-            ld hl, fi_run
-            call far_call
-            xor a                           ; (shown again)
-            ld [uf_dark], a
-            ret
+            ld a, CODE10                    ; (the gradient back, k = 1-4 two frames each: uflush.s
+            ld hl, fi_in9                   ;   fi_in9)
+            jp far_call
 u_pstep:    ld [u_k], a
             call u_sv2
             ld hl, u_palt
@@ -1378,7 +1368,8 @@ u_flush0:   ld hl, hufl                     ; (a send running: main.s uf_vbl wai
             call far_call
             call u_grswap
             call u_fdw                      ; (a background fade: black first)
-            ld a, CODE10                    ; the canvas, pictures, sprites: one V-Blank
+            ld a, CODE10                    ; the canvas, pictures, sprites: one V-Blank (black: the
+                                            ;   fade-in's first step with them, uflush.s fi_mprep)
             ld hl, uf_final
             call far_call
             ld hl, hufl

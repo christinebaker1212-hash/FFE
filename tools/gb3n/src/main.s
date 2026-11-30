@@ -133,9 +133,11 @@ pal_black:  ld hl, pal_sh                   ; all black, shown at the next V-Bla
 ; (vcopy's DMA with the screen black - uflush.s fld_gfx at a menu's close: vc_blk) the blocks by H-Blank DMA
 ; in the frame's lines, a block a line, ending by line 137 (the V-Blank's own copies after); the source's
 ; ROM bank stays mapped - the interrupts off till the last block (the line handler's sound switches banks)
-vc_hb:      ldh a, [rLY]                    ; (a run starts by line 127: 8 blocks at least)
+vc_hb:      di                              ; (the line read and the start together)
+            ldh a, [rLY]                    ; (a run starts by line 127: 8 blocks at least)
             cp 128
             jr c, .go
+            ei
             cp 144
             call c, wait_vbl
 .s:         ldh a, [rLY]                    ; (to the V-Blank's end)
@@ -165,7 +167,6 @@ vc_hb:      ldh a, [rLY]                    ; (a run starts by line 127: 8 block
             ldh [rHDMA4], a
             ld a, [vc_bank]
             ldh [rVBK], a
-            di
             ld a, c
             dec a
             or $80

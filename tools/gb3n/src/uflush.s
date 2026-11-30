@@ -2025,6 +2025,98 @@ hb_go:      ld [hb_m], a
             ldh [rSVBK], a
             ret
 
+; (uf_final, black with the gradient paused: wp_on 0) the canvas's rows by H-Blank DMA in the frame's lines
+; - unseen, every colour black - so the V-Blank of the send has room for the fade-in's first step too
+; (fi_vup); WRAM 2 selected throughout (nothing switches it in the lines then); uf_rn 0 after
+hb_rows:    ld a, [uf_dark]
+            and a
+            ret z
+            ld a, [wp_on]
+            and a
+            ret nz
+            ld a, [uf_rn]
+            and a
+            ret z
+            ld b, a
+            ld hl, UF_RL
+.r:         ld a, [hl+]                     ; DE = the run's first row's offset, C = its rows
+            ld d, a
+            ld e, [hl]
+            inc hl
+            ld a, [hl+]
+            inc a
+            srl a
+            ld c, a
+            push hl
+            push bc
+            sla c                           ; (2 blocks a row)
+            ld a, d                         ; the map: MC_MAP + off -> $9C00 + off, bank 0
+            add a, high(MC_MAP)
+            ld h, a
+            ld l, e
+            push de
+            ld a, d
+            add a, $9C
+            ld d, a
+            xor a
+            call hb_xf
+            pop de
+            ld a, d                         ; the attributes: MC_ATTR + off -> bank 1
+            add a, high(MC_ATTR)
+            ld h, a
+            ld l, e
+            ld a, d
+            add a, $9C
+            ld d, a
+            ld a, 1
+            call hb_xf
+            pop bc
+            pop hl
+            dec b
+            jr nz, .r
+            xor a
+            ld [uf_rn], a
+            ret
+; C blocks (1-127) HL (WRAM 2) -> DE (VRAM bank A) by H-Blank DMA, a block a line, ending by line 140
+hb_xf:      push af
+.w:         di                              ; (the line read and the start together: an interrupt
+            ldh a, [rLY]                    ;   between them started one in the V-Blank)
+            ld b, a                         ; (a frame's start with room: line 139 - C at the latest)
+            ld a, 139
+            sub c
+            cp b
+            jr nc, .go
+            ei
+            ld a, b
+            cp 144
+            call c, wait_vbl
+.v:         ldh a, [rLY]
+            cp 144
+            jr nc, .v
+            jr .w
+.go:        ld a, 2
+            ldh [rSVBK], a
+            ld a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, d
+            ldh [rHDMA3], a
+            ld a, e
+            ldh [rHDMA4], a
+            pop af
+            ldh [rVBK], a
+            ld a, c
+            dec a
+            or $80
+            ldh [rHDMA5], a
+            ei
+.p:         ldh a, [rHDMA5]
+            inc a
+            jr nz, .p
+            ldh [rVBK], a
+            ret
+
 ; the pool tiles' DMA source (HDMA1-2) and its WRAM bank (selected): U_BUF (WRAM 7) + 128 C (uf_s128: C a
 ; bitmap byte, 8 tiles) or + 16 C (uf_s16: C a tile); with uf_cm set the kept main menu's copy instead (WRAM 4
 ; MC_BUF + 1152: mc_put leaves the tiles there and sends them from there; mc_step9 copies them back to U_BUF
@@ -2187,19 +2279,24 @@ uf_vb:      di
 
 ; ---- after u_grbuild: the final V-Blank (WRAM 2 after). Everything worked out first: at double
 ; speed a line is 228 cycles, and the V-Blank's ten go fast
-uf_final:   ld a, 2
+uf_final:   call fi_mprep                   ; (black: the fade-in's first step goes with the send)
+            ld a, 2
             ldh [rSVBK], a
             ld hl, uf_rdy                   ; uf_rm (uf_prep) -> UF_RL, uf_rn: made by uf_prep already
             ld a, [hl]
             ld [hl], 0
             and a
             call z, uf_runs
+            call hb_rows                    ; (black: the rows in the frame's lines, unseen)
             ld a, [uf_pal]                  ; (the pictures' colours with them)
             and a
             jr z, .np
             xor a
             ld [uf_pal], a
-            ld a, 1
+            ld a, [fi_m]                    ; (the fade-in's first step goes with the send: below)
+            and a
+            jr nz, .np
+            inc a
             ldh [pal_dirty], a
 .np:        call uf_totc                    ; (all of it in one V-Blank: a send split over two
             ld a, 1                         ;   showed half of the change for a frame)
@@ -2357,6 +2454,9 @@ uf_final:   ld a, 2
 .rd:        ld a, [uj_pend]                 ; the pictures chosen meanwhile
             and a
             call nz, uf_pics
+            ld a, [fi_m]                    ; (black: the fade-in's first step shown with the view -
+            and a                           ;   fi_mprep - if this V-Blank has the lines for it)
+            call nz, fi_vup
             ei
             ld a, 2
             ldh [rSVBK], a
@@ -3487,6 +3587,13 @@ fd_wait:    ld a, [fd_n]
 ; gradient interrupts it ran past a frame (Config faded in three frames a step)
 fi_run:     ldh a, [rSVBK]
             push af
+            ld a, [fi_m]                    ; (2: its first step shown with the send - uf_final)
+            ld b, a
+            xor a
+            ld [fi_m], a
+            ld a, b
+            cp 2
+            jr z, .m2
             call fi_chk                     ; (worked out ahead by fi_pre9, for these palettes: on)
             jr z, .pre
             call fi_src
@@ -3494,12 +3601,14 @@ fi_run:     ldh a, [rSVBK]
             call fd_step
 .pre:       ld c, 2                         ; C = fd_step's A of the step shown
             jr .s
+.m2:        ld c, 2                         ; (on from its second frame)
+            jr .nx
 .s:         push bc
             ld a, c
             call fi_show
             call wait_vbl                   ; (its colours in at this V-Blank)
             pop bc
-            ld a, c                         ; the next step meanwhile, in the step's second frame (k + 1
+.nx:        ld a, c                         ; the next step meanwhile, in the step's second frame (k + 1
             and a                           ;   while k shows; k = 4 is the target itself)
             jr z, .w
             ld a, 6
@@ -3546,6 +3655,114 @@ fi_run:     ldh a, [rSVBK]
             ld [u_k], a
             call wait_vbl
             call wait_vbl
+            pop af
+            ldh [rSVBK], a
+            ret
+; (ui.s u_flush0, black, before uf_final) the fade-in's first step - fi_pre9's, for these palettes - put
+; where uf_final shows it in the send's own V-Blank (one black frame less): its palettes in pal_sh (not
+; marked due: uf_final uploads them), its ramps in GR_RMP (the gradient paused while black: unseen)
+fi_mprep:   xor a
+            ld [fi_m], a
+            ld a, [uf_dark]
+            and a
+            ret z
+            ldh a, [rSVBK]
+            push af
+            call fi_chk
+            jr nz, .x
+            ld a, 1                         ; (kept: fi_run's if the send has no room for it)
+            ld [fi_rdy], a
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, FD_BUF + 512             ; (fd_step 2: k = 1)
+            ld de, pal_sh
+            ld bc, 128
+            call memcpy
+            ld a, [FD_RN]
+            add a, a
+            jr z, .nr
+            ld b, a
+            ld de, GR_RMP
+.r:         ld a, 6
+            ldh [rSVBK], a
+            ld a, [hl+]
+            ld c, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, c
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .r
+.nr:        ld a, 1
+            ld [fi_m], a
+.x:         pop af
+            ldh [rSVBK], a
+            ret
+; (uf_final's last V-Blank, interrupts off) fi_mprep's step: its palettes, and the gradient on again if it
+; was paused, as the V-Blank handler's gr_vbl would - if 2.4 lines are left; else fi_run's way
+fi_vup:     ld a, [uf_dark]                 ; (shown already: nothing - fi_run as before)
+            and a
+            jr nz, .d
+            ld [fi_m], a
+            ret
+.d:         ld a, 1                         ; (fi_m 1: not shown - uf_final's caller fades in as before)
+            ld [fi_m], a
+            ldh a, [rLY]                    ; (3.5 lines: the palettes, the gradient's start)
+            cp 144
+            ret c
+            cp 150
+            ret nc
+            call pal_up
+            ld a, 2
+            ld [fi_m], a
+            ldh a, [gr_held]
+            and a
+            ret z
+            xor a
+            ldh [gr_held], a
+            ld a, [wp_on]
+            and a
+            ret nz
+            ld a, 2
+            ldh [rSVBK], a
+            xor a
+            ld [GR_RNEW], a
+            ld a, 2
+            ld [wp_on], a
+            jp wp_vbl0
+; (ui.s u_fadein0) the fade-in: the gradient back if paused at the fade-out, then fi_run; first, fi_mprep's
+; step not shown with the send after all: its ramps out of GR_RMP again (the gradient, on before fi_run's
+; first step, showed them over the black screen for a frame)
+fi_in9:     ld a, [fi_m]
+            cp 1
+            call z, fi_unst
+            ldh a, [gr_held]
+            and a
+            jr z, .h
+            xor a
+            ldh [gr_held], a
+            ld a, [wp_on]
+            and a
+            jr nz, .h
+            ld a, 2
+            ld [wp_on], a
+.h:         call fi_run
+            xor a                           ; (shown again)
+            ld [uf_dark], a
+            ret
+fi_unst:    xor a
+            ld [fi_m], a
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, GR_RMP
+            ld b, 128
+            xor a
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
             pop af
             ldh [rSVBK], a
             ret
@@ -4243,6 +4460,8 @@ uf_rn:      ds 1
 uf_fast:    ds 1
 uf_trn:     ds 1
 uf_flip:    ds 1
+section wram, $C36D                         ; (free: after text.s's typewriter, before wipe.s's $C370)
+fi_m:       ds 1                            ; (fi_mprep: 1 its first step ready for uf_final, 2 shown)
 
 section wram, $C3FD                         ; (free: after guest.s's spin_c, before N_OBJ $C400)
 fd_n:       ds 1                            ; the background fade: steps left + 1 (0: none)
