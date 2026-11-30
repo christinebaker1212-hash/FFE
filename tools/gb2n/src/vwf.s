@@ -111,6 +111,17 @@ vw_cells:   ld c, 0
             cp T_PRIV
             jr nc, .n                       ; (out of screen tiles: left blank)
             push bc
+            ld a, [vw_row]                  ; (a window's frame is never drawn over)
+            ld b, c
+            ld c, a
+            call cell
+            pop bc
+            ld a, [hl]
+            cp T_FRAME
+            jr c, .ok
+            cp T_BLANK
+            jr c, .n
+.ok:        push bc
             ld l, c                         ; source: rowbuf + 16 c
             ld h, 0
             add hl, hl
@@ -127,7 +138,7 @@ vw_cells:   ld c, 0
             ld b, c
             ld c, a
             call cell
-            ld a, [vw_id]
+.w:         ld a, [vw_id]
             ld [hl], a
             ld de, SATTR_OFS
             add hl, de

@@ -286,7 +286,7 @@ mm_member:  ld a, [mm_k]
             push hl
             ld de, 8
             add hl, de
-            ld b, 88
+            ld b, 87
             ld a, [mm_row]
             inc a
             ld c, a
@@ -296,7 +296,7 @@ mm_member:  ld a, [mm_k]
             push hl
             ld de, 12
             add hl, de
-            ld b, 88
+            ld b, 87
             ld a, [mm_row]
             add a, 2
             ld c, a

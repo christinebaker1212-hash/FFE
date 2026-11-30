@@ -140,6 +140,11 @@ and no undocumented debug code.
   portraits throughout, stat growth hints on Status.
 - **FF1's extras come too** (owner): Sound Test, Arena, Bestiary, window gradients, cursor memory,
   Config, saves / Suspend and the rest of FF1's conveniences, with FF2's data.
+- **Only FF2's original cursor** (owner, 2026-11-30: "use the original cursor graphics" meant the hand
+  only); FF2's portraits stay; our Latin font, bars and the mock-ups' styling stay.
+- **The approved mock-up design for every screen in the game** (owner, 2026-11-30;
+  `tools/gb2n/mockup.py`): windows with FF2's frame and the gradient, proportional letters, gold
+  headings, grey labels, bars; field, shops, dialogue, battle, title and ending all follow it.
 
 ## Keeping this file current
 Update the status below as work goes on (about every 5 minutes of work): work done,
@@ -1504,8 +1509,9 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
   soft reset, boot clearing, wording, documented hidden codes); the owner's hardware run passed.
 - FF2: native port decided (owner, 2026-11-30): `docs/ff2-native.md` (`tools/gb2n/`); the
   translated build and its log: `docs/ff2-gb-status.md` (`tools/gb2/`). Native menus done on a test
-  save (main menu, Status, Magic, Items, Equip, Order, Words, Config, Save; Color gradient; strict
-  SameBoy checker 0); next Extras, then the field. FF3 (GBC only): separate
+  save in the approved mock-up design (main menu, Status, Magic, Items, Equip, Order, Words, Config,
+  Save, Extras / Sound Test; Color gradient; FF2's sound driver native, exact for all 31 songs;
+  strict SameBoy checker 0); next the field. FF3 (GBC only): separate
   session (`docs/ff3-gb-brief.md`).
 - The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
   world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter

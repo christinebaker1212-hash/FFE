@@ -146,3 +146,10 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   portraits. Main menu, Status (Growth / Battle, Skills with bars), Magic, Items, Equip, Order,
   Words (two columns), Config, Save, Extras with the Sound Test: strict checker 0 on Color and plain
   Game Boy.
+- 2026-11-30: **owner: "Follow this same mock-up design for every screen in the game."** Every FF2
+  screen (field dialogue and keyword windows, shops, inns, the title, New Game, battle, the ending)
+  is built in the mock-ups' style: windows with FF2's frame and the gradient, our proportional
+  letters, gold headings, grey labels, bars, FF2's portraits in FF2's colours, FF2's hand.
+  Fixed: on the main menu the HP / MP figures ended in the left window's frame column, which
+  replaced the frame there (the border looked cut off); the renderer now never draws over a frame
+  cell on any screen.
