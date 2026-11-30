@@ -304,15 +304,14 @@ cf_draw:    ld c, 1                         ; the title (pool 0-9)
             ld [uf_req], a
             ret
 ; row C's cells 1-18 cleared
-cf_clr:     ld b, 1
-.cl:        push bc
+cf_clr:     push hl
+            ld b, 1
+            ld a, UP_WHITE | 8
+            ld [u_at], a
+            ld l, 18
             ld a, U_FILL
-            call u_cell
-            pop bc
-            inc b
-            ld a, b
-            cp 19
-            jr nz, .cl
+            call u_rowf
+            pop hl
             ret
 ; line A of the page (row 5 + A; pool 10 + 20 A): the setting's name, its value
 cf_row:     ld [cf_t], a

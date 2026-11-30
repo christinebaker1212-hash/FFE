@@ -25,6 +25,13 @@ u_gflat    = $D963
 u_gramp    = $D964
 u_grk      = $D965
 u_gnr      = $D96B
+U_GLB      = $D971              ;   (u_grbuild .win: the row's window's first line with a level, its
+U_GLK      = $D973              ;   ramp; the line's t, level, remainder, divisor before: the level
+                                ;   made a line at a time, not by a window search and a division)
+U_GLT      = $D974
+U_GLE      = $D975
+U_GLM      = $D976
+U_GLV      = $D977
 u_mjb      = $D96C              ;   (u_mpal: the pictures' tiles gathered in WRAM 7 U_MJS, one copy)
 U_MJS      = $DB80              ; (WRAM 7: 4 x 96, free while u_mpal runs: u_cut's and ul.s's later)              ;   (u_grramp: the ramps in use x 16: 16, or 64 on the file screen)
 u_fbk      = $D96A              ;   (u_fstrb: the strings' bank)
@@ -528,19 +535,26 @@ u_scale:    ld a, [u_k]
 ; ---- the canvas: all black (tile U_ZERO); the text pool emptied; the hand off
 u_cls:      ld a, 2
             ldh [rSVBK], a
-            ld hl, MC_MAP
-            ld de, MC_ATTR
-            ld bc, 32 * 18
-.l:         ld a, U_ZERO
-            ld [hl+], a
+            ld hl, MC_MAP                   ; (8 cells a pass: the slow loop cost half a frame)
+            ld a, U_ZERO
+            call .f
+            ld hl, MC_ATTR
             ld a, UP_WHITE | 8
-            ld [de], a
-            inc de
-            dec bc
-            ld a, b
-            or c
+            call .f
+            jr .z
+.f:         ld b, 32 * 18 / 8
+.l:         ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            dec b
             jr nz, .l
-            xor a
+            ret
+.z:         xor a
             ld [u_pool], a
             ld [u_dlo], a
             ld [u_dhi], a
@@ -550,12 +564,6 @@ u_cls:      ld a, 2
             ld [GR_DIRTY], a
             ld a, 16
             ld [u_gnr], a
-            ld a, 5                         ; (a new screen: the outlines' sums not valid: ul.s)
-            ldh [rSVBK], a
-            xor a
-            ld [$D7FF], a
-            ld a, 2
-            ldh [rSVBK], a
             ret
 
 ; a window: B, C = left, top cell; D, E = width, height (its rows kept for the gradient)
@@ -580,63 +588,88 @@ u_box:      ld a, [GR_NW]
             ld a, 1                         ; (the records to make again)
             ld [GR_DIRTY], a
             pop hl
-.ng:        push bc
+.ng:        push hl                         ; (rows filled straight: u_rowf, not a cell at a time)
+            push bc
             push de
-            ld a, U_FR                      ; top row
-            call u_cell
-            inc b
-            ld a, d
-            sub 2
-            ld l, a
-.t:         ld a, U_FR + 1
-            call u_cell
-            inc b
-            dec l
-            jr nz, .t
+            ld a, UP_WHITE | 8
+            ld [u_at], a
+            dec d                           ; D = the inner width
+            dec d
+            ld h, U_FR                      ; top row
+            ld l, U_FR + 1
             ld a, U_FR + 2
-            call u_cell
-            pop de
-            pop bc
-            push bc
-            push de
+            call .row
             dec e
             dec e
+            jr z, .bt
 .r:         inc c                           ; middle rows
-            push bc
-            ld a, U_FR + 3
-            call u_cell
-            inc b
-            ld a, d
-            sub 2
-            ld l, a
-.f:         ld a, U_FILL
-            call u_cell
-            inc b
-            dec l
-            jr nz, .f
+            ld h, U_FR + 3
+            ld l, U_FILL
             ld a, U_FR + 4
-            call u_cell
-            pop bc
+            call .row
             dec e
             jr nz, .r
-            inc c                           ; bottom row
-            ld a, U_FR + 5
-            call u_cell
-            inc b
-            pop de
-            push de
-            ld a, d
-            sub 2
-            ld l, a
-.b:         ld a, U_FR + 6
-            call u_cell
-            inc b
-            dec l
-            jr nz, .b
+.bt:        inc c                           ; bottom row
+            ld h, U_FR + 5
+            ld l, U_FR + 6
             ld a, U_FR + 7
-            call u_cell
+            call .row
             pop de
             pop bc
+            pop hl
+            ret
+; row C from cell B: tile H, D tiles L, tile A (B kept)
+.row:       push bc
+            push af
+            push hl
+            ld a, h
+            ld l, 1
+            call u_rowf
+            pop hl
+            ld a, l
+            ld l, d
+            call u_rowf
+            pop af
+            ld l, 1
+            call u_rowf
+            pop bc
+            ret
+; L cells of tile A from cell (B, C) rightwards, attribute u_at; B += L (C, DE kept; L = 0: none)
+u_rowf:     inc l
+            dec l
+            ret z
+            push de
+            ld d, a                         ; D = the tile, E = the count
+            ld e, l
+            ld a, c                         ; HL = MC_MAP + 32 C + B (as u_cellt)
+            rrca
+            rrca
+            rrca
+            ld h, a
+            and $E0
+            or b
+            ld l, a
+            ld a, h
+            and 3
+            add a, high(MC_MAP)
+            ld h, a
+            ld a, b
+            add a, e
+            ld b, a
+            push hl
+            push de
+.t:         ld a, d
+            ld [hl+], a
+            dec e
+            jr nz, .t
+            pop de
+            pop hl
+            set 2, h                        ; (MC_ATTR = MC_MAP + $400)
+            ld a, [u_at]
+.a:         ld [hl+], a
+            dec e
+            jr nz, .a
+            pop de
             ret
 ; tile A at cell (B, C), palette UP_WHITE, bank 1
 u_cell:     push af
@@ -1378,35 +1411,44 @@ u_gbase:    ld c, 0
             srl a
             ld d, a
             ret
-.f:         push de                         ; A x (45 - 2 B) / 45 (A 0-31)
-            push bc
-            push hl
-            ld e, a
-            ld d, 0
-            ld a, b
-            add a, a
-            cpl
-            add a, 46                       ; 45 - 2 l
-            ld b, a
-            ld hl, 0
-.m:         add hl, de
-            dec b
-            jr nz, .m
-            ld e, 0                         ; / 45
-.dv:        ld a, l
-            sub 45
+.f:         push hl                         ; A x (45 - 2 B) / 45 (A 0-31, B 0-15): u_gtab
+            ld l, b                         ;   (the multiply / divide loops cost half a frame)
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add a, l
             ld l, a
             ld a, h
-            sbc 0
+            adc a, high(u_gtab)
             ld h, a
-            jr c, .dd
-            inc e
-            jr .dv
-.dd:        ld a, e
+            ld a, l
+            add a, low(u_gtab)
+            ld l, a
+            jr nc, .fn
+            inc h
+.fn:        ld a, [hl]
             pop hl
-            pop bc
-            pop de
             ret
+u_gtab:
+            db 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
+            db 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 22, 23, 24, 25, 26, 27, 28, 29
+            db 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 25, 26, 27, 28
+            db 0, 0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 11, 12, 13, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 23, 24, 25, 26, 26
+            db 0, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 9, 10, 11, 12, 13, 13, 14, 15, 16, 17, 18, 18, 19, 20, 21, 22, 23, 23, 24, 25
+            db 0, 0, 1, 2, 3, 3, 4, 5, 6, 7, 7, 8, 9, 10, 10, 11, 12, 13, 14, 14, 15, 16, 17, 17, 18, 19, 20, 21, 21, 22, 23, 24
+            db 0, 0, 1, 2, 2, 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 19, 19, 20, 21, 22, 22
+            db 0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 15, 16, 17, 17, 18, 19, 19, 20, 21
+            db 0, 0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 13, 14, 14, 15, 16, 16, 17, 18, 18, 19, 19
+            db 0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 13, 13, 14, 15, 15, 16, 16, 17, 18, 18
+            db 0, 0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 15, 15, 16, 16, 17
+            db 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15
+            db 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14
+            db 0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10, 11, 11, 12, 12, 13
+            db 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11
+            db 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10
 ; the ramp at the fade's step u_k -> GR_RMP (WRAM 2 selected)
 ; (into GR_RMPN, a staging copy: the V-Blank's gr_vbl puts it in GR_RMP before the frame. Written
 ; straight into GR_RMP it changed under the line handler mid-frame: part of a window at the new
@@ -1476,7 +1518,16 @@ u_grbt:     call u_sv2
 u_gron:     ld a, [opt_grad]
             and a
             jr nz, u_groff
-            ld a, 2
+            ld a, [uf_dark]                 ; (black: its line interrupts from the fade-in on -
+            and a                           ;   while the view is drawn they took a third of each
+            jr z, .on                       ;   frame for nothing)
+            ld a, [wp_on]
+            and a
+            ret nz
+            ld a, 1
+            ldh [gr_held], a
+            ret
+.on:        ld a, 2
             ld [wp_on], a
             ret
 u_groff:    xor a                           ; (not back at the fade-in either)
@@ -1497,32 +1548,89 @@ u_grbuild:  call u_sv2
             jp z, u_svr
             xor a
             ld [GR_DIRTY], a
-            ld hl, GR_TMP
-            xor a
-            ld [u_gry], a
-            dec a
-            ld [u_grp], a                   ; (the level before: none)
-.y:         ld a, [u_gry]                   ; (line 48: the frame's sound, mid-screen as
+            ld hl, GR_TMP                   ; HL = the record written, C = the line, B = the level
+            ld c, 0                         ;   before (per row: its window looked up once, the
+            ld b, $FF                       ;   lines' levels stepped inline - a window search and
+.row:       push hl                         ;   a division per line took a frame per screen)
+            push bc
+            call .win
+            pop bc
+            pop hl
+.ln:        ld a, c                         ; (line 48: the frame's sound, mid-screen as
             cp 48                           ;   without the gradient)
             jr nz, .ns
             ld [hl+], a
             ld [hl], $FF
             inc hl
-.ns:        push hl
-            xor a                           ; (the line's window's ramp: none yet)
-            ld [u_grk], a
-            call .lvl
-            ld b, a
-            ld a, [u_grk]
-            add a, b
+.ns:        ld a, [U_GLB]                   ; t = line - (8 top + 3) (no window: $FF, never reached)
+            ld e, a
+            ld a, c
+            sub e
+            jr c, .lk                       ; (before it: the ramp's level 0)
+            ld e, a
+            ld a, [U_GLT]                   ; (t before + 1: the level stepped)
+            inc a
+            cp e
+            jr nz, .full
+            ld a, e
+            ld [U_GLT], a
+            ld a, [U_GLE]
+            cp 15
+            jr z, .lv
+            ld e, a
+            ld a, [U_GLV]
+            ld d, a
+            ld a, [U_GLM]                   ; remainder + 16
+            add a, 16
+.st:        cp d
+            jr c, .sd
+            sub d
+            inc e
+            bit 4, e                        ; (15 at most: e reaching 16 is taken back)
+            jr z, .st
+            dec e
+.sd:        ld [U_GLM], a
+            ld a, e
+            ld [U_GLE], a
+            jr .lv
+.full:      push hl                         ; t * 16 / (8 h - 6), at most 15
+            ld a, e
+            ld [U_GLT], a
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [U_GLV]
+            ld d, a
+            ld e, 0
+.dv:        ld a, l
+            sub d
+            ld l, a
+            ld a, h
+            sbc 0
+            ld h, a
+            jr c, .dd
+            inc e
+            ld a, e
+            cp 15
+            jr c, .dv
+.dd:        ld a, l                         ; (the remainder: what was taken too much back)
+            add a, d
+            ld [U_GLM], a
+            ld a, e
+            ld [U_GLE], a
             pop hl
-            ld b, a
-            ld a, [u_grp]
-            cp b
+.lv:        ld e, a                         ; + the window's ramp
+            ld a, [U_GLK]
+            add a, e
+            jr .cmp
+.lk:        ld a, [U_GLK]
+.cmp:       cp b
             jr z, .n
-            ld a, b
-            ld [u_grp], a
-            ld a, [u_gry]
+            ld b, a
+            ld a, c
             and a
             jr z, .n                        ; (line 0: the V-Blank's level 0)
             ld [hl+], a
@@ -1531,11 +1639,13 @@ u_grbuild:  call u_sv2
             ld a, l
             cp 250
             jr nc, .e
-.n:         ld a, [u_gry]
-            inc a
-            ld [u_gry], a
+.n:         inc c
+            ld a, c
             cp 141
-            jr nz, .y
+            jr z, .e
+            and 7
+            jr nz, .ln
+            jr .row
 .e:         ld a, $FF                       ; (the end)
             ld [hl+], a
             ld [hl], a
@@ -1576,18 +1686,24 @@ u_grbuild:  call u_sv2
             ldh [rLYC], a
             ei
             jp u_svr
-.lvl:       ld a, [u_gry]                   ; A = line y's level
+; row C / 8's window (the outermost: smallest top) -> U_GLB = its first line with a level (8 top +
+; 3; none: $FF), U_GLV = 8 h - 6, U_GLK = its ramp (none: 0); U_GLT = $FE: the level made afresh
+.win:       ld a, $FE
+            ld [U_GLT], a
+            ld a, c
             srl a
             srl a
             srl a
-            ld c, a                         ; its row
+            ld c, a                         ; C = the row
+            xor a
+            ld [U_GLK], a
             ld b, $FF                       ; (the best top)
+            ld d, 0                         ; (the best height)
             ld hl, GR_WIN
             ld a, [GR_NW]
             and a
-            ret z
+            jr z, .wd
             ld e, a
-            ld d, 0                         ; (the best height)
 .w:         ld a, [hl+]                     ; top
             push hl
             ld l, [hl]                      ; height
@@ -1611,52 +1727,25 @@ u_grbuild:  call u_sv2
             ld l, a
             ld h, high(GR_WR)
             ld a, [hl]
-            ld [u_grk], a
+            ld [U_GLK], a
 .wn:        pop hl
             inc hl
             dec e
             jr nz, .w
-            ld a, b
+.wd:        ld a, b
             cp $FF
-            jr nz, .got
-            xor a
-            ret
-.got:       add a, a                        ; start = 8 top + 3
+            jr z, .wx
+            add a, a                        ; 8 top + 3
             add a, a
             add a, a
             add a, 3
-            ld c, a
-            ld a, [u_gry]
-            sub c
-            jr nc, .t
-            xor a
-            ret
-.t:         ld l, a                         ; t * 16 / (8 h - 6)
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
+.wx:        ld [U_GLB], a
             ld a, d
             add a, a
             add a, a
             add a, a
             sub 6
-            ld c, a
-            ld b, 0
-            ld e, 0
-.dv:        ld a, l
-            sub c
-            ld l, a
-            ld a, h
-            sbc b
-            ld h, a
-            jr c, .dd
-            inc e
-            ld a, e
-            cp 15
-            jr c, .dv
-.dd:        ld a, e
+            ld [U_GLV], a
             ret
 
 ; string A of table HL in bank CODE12 (ui.py: place names, FF3's messages) -> U_FBUF (WRAM 2),
@@ -1890,6 +1979,4 @@ u_eres:     ds 1
 eqx_lo:     ds 1
 eqx_hi:     ds 1
 u_pm:       ds 1                            ; (u_mjob: the member whose job-0 colours)
-u_gry:      ds 1                            ; (u_grbuild: the line, the level before)
-u_grp:      ds 1
 

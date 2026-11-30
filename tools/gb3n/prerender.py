@@ -11,7 +11,7 @@ the index bank: 512 buckets by a 16-bit hash, then the codes compared) and, when
 finished tiles into the pool (pr_emit in the data bank) instead of drawing them. A line not found
 (numbers, names, anything built at run time) is drawn as before. Nothing here is committed: it is
 made from the user's ROM (FF3's words) and our own tables at every build."""
-import os, inspect
+import os, sys
 import text
 import ui
 
@@ -31,7 +31,7 @@ def install():
     def enc(s):
         b = _orig(s)
         try:
-            f = os.path.basename(inspect.stack()[1].filename)
+            f = os.path.basename(sys._getframe(1).f_code.co_filename)
         except Exception:
             f = ''
         if f in MODS:
@@ -150,12 +150,23 @@ def build(prx_bank, data_banks):
     src = 'section bank %d, $4000\nPRX_TAB:\n' % prx_bank + db(tab)
     src += 'section bank %d, $4400\n' % prx_bank + open(os.path.join(HERE, 'src', 'prx.s')).read()
     src += 'section bank %d, $4600\nPRX_CHAIN:\n' % prx_bank + db(chain)
+    patches = []
     for n, (b, blob) in enumerate(banks):
         if not blob:
             continue
         s = emit_src.replace('pr_', 'pr%d_' % n)
         src += 'section bank %d, $4000\n' % b + s
-        src += 'section bank %d, $4200\n' % b + db(blob)
+        patches.append((b, 0x0200, bytes(blob)))    # (spliced in after assembly: splice())
     used = sum(1 for b, blob in banks if blob)
     print('prerender: %d lines, %d tiles in %d banks, index %d bytes' % (len(entries), sum(e[3] for e in entries), used, len(chain)))
-    return src
+    return src, patches
+
+
+def splice(rom_banks, patches):
+    """the tiles into the assembled banks (as db lines they made the assembly minutes long); the
+    room after each bank's pr_try must be empty"""
+    for b, off, blob in patches:
+        d = rom_banks.setdefault(b, bytearray())
+        assert len(d) <= off, 'prerender: bank %d has code past $%04X' % (b, 0x4000 + off)
+        d.extend(b'\xff' * (off - len(d)))
+        d[off:off + len(blob)] = blob

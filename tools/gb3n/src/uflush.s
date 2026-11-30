@@ -1884,6 +1884,29 @@ uf_vroom:   di
             pop bc
             jr uf_vroom
 
+; A = the blocks a DMA needs: back inside a V-Blank with that much room, interrupts off (at most
+; 96 a V-Blank: uf_vroom from line 144); all registers but A kept
+uf_need:    push bc
+            ld c, a
+.l:         call uf_vroom
+            cp c
+            jr nc, .x
+            ei
+            push de
+            push hl
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            call wait_vbl
+            pop af
+            ldh [rSVBK], a
+            pop hl
+            pop de
+            jr .l
+.x:         pop bc
+            ret
+
 ; row A's bit in uf_rm (18 bits) set / tested (NZ: set); A, HL kept / B, C kept
 uf_rset:    push hl
             push bc
@@ -1969,6 +1992,9 @@ uf_final:   ld a, 2
             ld c, a
             ld a, [hl+]
             ld d, a
+            call uf_need                    ; (inside the V-Blank, as the rows below)
+            ld a, 7
+            ldh [rSVBK], a
             ld a, c                         ; U_BUF + 16 c (WRAM 7)
             swap a
             ld e, a
@@ -2010,6 +2036,10 @@ uf_final:   ld a, 2
             inc hl
             ld c, [hl]
             inc hl
+            ld a, c                         ; (the run's map and attributes inside the V-Blank: a
+            inc a                           ;   send that runs long finishes in the next one, never
+            add a, a                        ;   in drawing time)
+            call uf_need
             ld a, d
             add a, high(MC_MAP)
             ldh [rHDMA1], a
@@ -2133,13 +2163,9 @@ uf_pics:    ld b, 0
             srl a
             ld [uj_pend], a
             jr nc, .n
-            ldh a, [rLY]                    ; (no room left in this V-Blank: the next one; the
-            cp 151                          ;   interrupts off again after it, uf_vb)
-            jr c, .go
-            push bc
-            call uf_vb
-            pop bc
-.go:        ld a, b
+            ld a, 6                         ; (no room left in this V-Blank - or past it: lines
+            call uf_need                    ;   0-143 passed "LY < 151" and the DMA lost bytes
+            ld a, b                         ;   in drawing time, pictures garbled - the next one)
             add a, a
             add a, low(uj_src)
             ld l, a

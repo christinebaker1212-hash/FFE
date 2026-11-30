@@ -1810,19 +1810,23 @@ uf_vbl:     ldh a, [hufl]
             ld a, [menu_on]
             and a
             ret z
+            ld a, [uf_dark]                 ; (black: into bank 1, where the plain send puts the
+            and a                           ;   view - its V-Blanks used while the view is drawn,
+            jr nz, .dk                      ;   not waited for after)
             ld a, [uf_shok]
             and a
             ret z
-            ld a, [uf_dark]
-            and a
-            ret nz
-            ldh a, [rSVBK]
+.dk:        ldh a, [rSVBK]
             push af
             ld a, 2
             ldh [rSVBK], a
             ld hl, UF_DBM + $20             ; (bank 0's bitmap; bank 1's at UF_DBM)
-            ld a, [uf_front]
+            ld a, [uf_dark]                 ; (black: as with bank 0 in front)
             and a
+            ld a, [uf_front]
+            jr z, .fr
+            xor a
+.fr:        and a
             jr nz, .h0
             ld hl, UF_DBM
 .h0:        xor 1

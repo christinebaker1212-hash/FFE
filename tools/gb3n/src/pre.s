@@ -150,6 +150,7 @@ pr_emit:    ld a, [u_pool]
 .x:         ld a, 2
             ldh [rSVBK], a
             ret
+pr_bits:    db 1, 2, 4, 8, 16, 32, 64, 128
 ; pool tile u_t marked (both banks' bitmaps, hufl bit 0; u_dlo / u_dhi): as ui.s dbm_set / uts.s
 ; ut_dirty. DE kept.
 pr_mark:    ld a, 2
@@ -160,19 +161,20 @@ pr_mark:    ld a, 2
             rrca
             rrca
             and $1F
+            ld b, a                         ; B = the bitmap byte's offset
+            ld a, c                         ; C = its bit (pr_bits)
+            and 7
+            add a, low(pr_bits)
+            ld l, a
+            adc a, high(pr_bits)
+            sub l
+            ld h, a
+            ld c, [hl]
+            ld a, b
             add a, low(UF_DBM)
             ld l, a
             ld h, high(UF_DBM)
             ld a, c
-            and 7
-            ld b, a
-            ld a, 1
-            inc b
-.s:         dec b
-            jr z, .m
-            add a, a
-            jr .s
-.m:         ld c, a
             or [hl]
             ld [hl], a
             ld a, l

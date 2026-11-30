@@ -362,6 +362,33 @@ def ui13(rom, rd, split, rams):
     return '\n'.join(out)
 
 
+def ul_masks(rom):
+    """ul.s: each job picture's outline rows, made here from its tiles (as ul.s made them per send:
+    the 2 x 3 tiles' opaque pixels S, rows -1 .. 24 in 24 bits from x -1; the outline =
+    (S[r-1] | S[r+1] | S << 1 | S >> 1) & ~S): UL_MSK + 78 job, 26 rows x 3 bytes"""
+    src = rom.prg[0x14 * 0x4000:0x15 * 0x4000]
+    gfx = b''.join(nes2gb(src[16 * t:16 * t + 16]) for t in range(1024))
+    out = bytearray()
+    for job in range(1024 // 42):
+        til = gfx[job * 0x2A0:job * 0x2A0 + 96]
+        S = [0] * 26
+        for c in range(24):
+            o = (c // 8) * 32 + (c & 7) * 2
+            L = til[o] | til[o + 1]
+            R = til[o + 16] | til[o + 17]
+            S[c + 1] = ((L << 8) | R) << 7               # (bits 22 .. 7 of 24: x 0 .. 15 after x -1)
+        for r in range(26):
+            m = (S[r] >> 1) | ((S[r] << 1) & 0xFFFFFF)
+            if r > 0:
+                m |= S[r - 1]
+            if r < 25:
+                m |= S[r + 1]
+            m &= ~S[r] & 0xFFFFFF
+            out += bytes([(m >> 16) & 0xFF, (m >> 8) & 0xFF, m & 0xFF])
+    return 'UL_MSK:\n' + ''.join('    db %s\n' % ', '.join(str(v) for v in out[i:i + 26])
+                                for i in range(0, len(out), 26))
+
+
 def engine_src(rom=None):
     """main.s's code, then each module's code (its `section bank 0` lines dropped: the code
     continues in bank 0), then all RAM sections"""
@@ -461,6 +488,7 @@ def engine_src(rom=None):
         rams.append(r)
     if rom is not None:
         import ui
+        codes.append(ul_masks(rom))
         codes.append(ui.ps_data(CODE14))
     codes.append('section bank %d, $4000' % CODE10)
     c, r = split(rd('extras'))
@@ -600,7 +628,8 @@ def main():
     banks[W0B_BANK] = bytearray(b''.join(nes2gb(w0b[16 * t:16 * t + 16]) for t in range(512)) + bytes(0x2000))
     src = (engine_src(rom) + '\n' + nes_rgb_src() + '\n' + trig_src(rom) + '\n' +
            open(os.path.join(HERE, 'src', 'water.s')).read())
-    src += '\n' + prerender.build(PRX_BANK, PR_BANKS)
+    pr_src, pr_patch = prerender.build(PRX_BANK, PR_BANKS)
+    src += '\n' + pr_src
     title_on = opt['--map'] == '' and opt['--group'] == '0'
     r = asm(src, syms={'START_MAP': int(opt['--map'] or '0', 0), 'START_GRP': int(opt['--group'], 0),
                        'TITLE': 1 if title_on else 0,
@@ -616,6 +645,7 @@ def main():
                        'DLG_TEST': int(opt['--dlg'].split(':')[1], 0) if opt['--dlg'] else 0,
                        'DLG_TEST_T': int(opt['--dlg'].split(':')[0], 0) if opt['--dlg'] else 0})
     for b, d in banks.items(): r.banks[b] = bytearray(d)
+    prerender.splice(r.banks, pr_patch)
     cb = r.banks.setdefault(CODE5, bytearray(0x4000))
     cb.extend(bytes(0x4000 - len(cb)))
     assert not any(cb[0x2000:]), 'cutscene code past $6000'
