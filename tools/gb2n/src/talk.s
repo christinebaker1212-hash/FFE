@@ -12,6 +12,9 @@ t_tab:      ds 1            ; the message's table (1: text 1, 2: text 2)
 t_res:      ds 1            ; the message
 t_kw:       ds 1            ; after an answer: bit 7 item, else keyword; the index / item id
 t_end:      ds 1            ; the talk ends (FF2 closes its windows)
+t_treas:    ds 1            ; the chest opened (FF2's $45): its item for $02, gil for $03
+t_item:     ds 1
+t_gil:      ds 2
 
 section bank 9, $7000
 ; ---- after an answer (t_npc, t_kw): what follows it, if anything (talk.py KW / IT)

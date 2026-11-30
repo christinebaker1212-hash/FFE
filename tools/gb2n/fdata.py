@@ -197,7 +197,7 @@ FD = dict(FD_PROPS=0x4000, FD_HDR=0x5000, FD_TPROP=0x5800, FD_MNPC=0x5900, FD_SN
           FD_NPCG=0x6300, FD_NPCS=0x6400, FD_INITX=0x6500, FD_INITY=0x6600, FD_ENT=0x6700,
           FD_GPAL=0x6800, FD_CPAL=0x6820, FD_MPAL=0x6840, FD_RGB=0x6A00, FD_SSH=0x6A80,
           FD_ANIM=0x6AC0, FD_PFRM=0x6B20, FD_PFACE=0x6B60, FD_MISC=0x6B70, FD_COMBO=0x6C00,
-          FD_GROUP=0x6E00, FD_MMAP=0x6F00, FD_RNG=0x7100, FD_RATE=0x7200, FD_GUEST=0x7300)
+          FD_GROUP=0x6E00, FD_MMAP=0x6F00, FD_RNG=0x7100, FD_RATE=0x7200, FD_GUEST=0x7300, FD_TREAS=0x7600, FD_PRICE=0x7700)
 
 
 def data_bank(rom, f, combo_loc, group_loc, mm_loc):
@@ -240,6 +240,8 @@ def data_bank(rom, f, combo_loc, group_loc, mm_loc):
     put(FD['FD_GROUP'], b''.join(bytes([b, a >> 8]) for b, a in group_loc))
     put(FD['FD_RNG'], fix[0x3900:0x3A00])
     put(FD['FD_GUEST'], b0[0x1100:0x1400])            # guest characters (00/9100, 6 x 128)
+    put(FD['FD_TREAS'], b0[0x0C00:0x0D00])            # treasure contents (00/8C00)
+    put(FD['FD_PRICE'], rom.bank(14)[0x0000:0x0200])  # item prices (0E/8000): gil chests' amounts
     put(FD['FD_RATE'], rom.bank(11)[0x0000:0x0100])   # random battle rate per map (0B/8000)
     put(FD['FD_MMAP'], b''.join(bytes([b, a >> 8]) for b, a in mm_loc))
     return bytes(d)

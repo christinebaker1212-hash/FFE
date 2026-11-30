@@ -70,6 +70,7 @@ f_tpr:      ds 1            ; npc_free: the destination's tile properties
 f_btn:      ds 1            ; A / B / Select / Start pressed since last looked at (FF2's $22-$25)
 f_wtop:     ds 1            ; sprites from this NES y down hidden (the dialogue window; $FF none)
 f_ntile:    ds 1            ; the tile set's tiles (ids above are free: windows over the map)
+f_vmt:      ds 1            ; strip_cell: a given metatile instead of the map's (0: the map's)
 f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them without moving)
 
 section bank 0, $2000
@@ -407,7 +408,9 @@ fld_pass:   call fld_ahead
             and $30                         ; $10-$3F: $10 blocked, $20 / $30 a door opens
             cp $20
             jr c, .no
-            ld a, $80                       ; (0F/CF87: the door's sound and drawing come later)
+            call door_open                  ; (0F/CF87: drawn open, its sound; then the entrance)
+            call door_snd
+            ld a, $80
             ld [f_p44], a
             and a
             ret
@@ -657,8 +660,11 @@ strip_cell: push hl
             ld a, d
             ld [hl+], a
             push hl
+            ld a, [f_vmt]                   ; (a given metatile: the door's halves)
+            and a
+            jr nz, .v
             call map_mt
-            ld l, a                         ; corners: the tile set + 4 metatile
+.v:         ld l, a                         ; corners: the tile set + 4 metatile
             ld h, 0
             add hl, hl
             add hl, hl
@@ -2231,8 +2237,9 @@ fld_talk:   call fld_ahead
             ld hl, talk_go
             call bank_call
             jr .show2
-.look:      xor a                           ; nothing there: system message 0 (treasure, doors:
-            ld [t_tab], a                   ;   with the treasure code)
+.look:      xor a                           ; no one: a chest, a locked door, or nothing there
+            ld [t_tab], a                   ;   (0F/CD85: system messages)
+            call fld_chest
             ld [t_res], a
 .show:
 .show2:     ld a, 1
@@ -2330,6 +2337,20 @@ npc_find:   ld hl, npc
             and a
             ret
 
+; ---- the door's noise (0F/D05F: $400C = $0C, $400E = $0E, $400F = $30) through the output layer
+door_snd:   di
+            ld l, $0C
+            ld a, $0C
+            call aw
+            ld l, $0E
+            ld a, $0E
+            call aw
+            ld l, $0F
+            ld a, $30
+            call aw
+            ei
+            ret
+
 ; ---- event switches: A = switch: set / clear ($6040 + A / 8, bit A & 7)
 ev_set:     call ev_addr
             or [hl]
@@ -2397,3 +2418,142 @@ item_add:   ld c, a
             ld [MZ + $E0], a
 .ok:        and a
             ret
+
+; ---- what is ahead when no one is (0F/CD85) -> A = the system message: a chest opened (FF2's
+; give treasure 0F/EF48: an item, gil, or a monster), "You need a key" ($30), else nothing (0)
+fld_chest:  call fld_props
+            ld a, [f_p44]
+            and $30
+            cp $10
+            jr z, .chest
+            cp $30
+            ld a, 0
+            ret nz
+            ld a, 4
+            ret
+.chest:     ld a, [f_p45]
+            ld [t_treas], a
+            ld a, [f_props]                 ; gil chests (the map's byte 0 bit 7)
+            bit 7, a
+            jr nz, .gil
+            ld a, [f_p45]                   ; an item (00/8C00)
+            ld e, a
+            ld d, 0
+            ld hl, FD_TREAS
+            add hl, de
+            ld a, [hl]
+            ld [t_item], a
+            call item_add
+            ld a, 3                         ; ("carrying too much": the chest stays shut)
+            ret c
+            ld a, [f_p45]
+            cp $E0
+            jr c, .it
+            and $1F                         ; a monster in it
+            ld [t_btl], a
+            call .open
+            ld a, $4C
+            ret
+.it:        ld a, [t_item]
+            cp $0F
+            jr c, .key
+            cp $60
+            jr z, .key
+            ld a, $48
+            jr .song
+.key:       ld a, $47
+.song:      ld [MZ + $E0], a
+            call .open
+            ld a, 1
+            ret
+.gil:       ld a, [f_p45]                   ; gil: the price table's entry (0E/8000)
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, FD_PRICE
+            add hl, de
+            ld a, [hl+]
+            ld [t_gil], a
+            ld c, a
+            ld a, [hl]
+            ld [t_gil + 1], a
+            ld b, a
+            ld hl, save_page + $1C          ; + gil, at most 9 999 999 (0F/EFCF)
+            ld a, [hl]
+            add a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl+], a
+            ld a, [hl]
+            adc a, 0
+            ld [hl], a
+            cp $98
+            jr c, .g
+            ld a, $98
+            ld [hl-], a
+            ld a, $96
+            ld [hl-], a
+            ld [hl], $7F
+.g:         ld a, $48
+            ld [MZ + $E0], a
+            call .open
+            ld a, 2
+            ret
+.open:      ld a, [f_p45]                   ; the treasure switch cleared, the chest drawn open
+            call tr_clr
+            ld a, [f_tx]
+            ld b, a
+            ld a, [f_ty]
+            ld c, a
+            call map_mt
+            ld [hl], $7F
+            ld a, [f_tx]
+            ld b, a
+            ld a, [f_ty]
+            ld c, a
+            ld d, 1
+            ld e, 1
+            jp strip
+; A = treasure: its switch ($6020 + A / 8, bit A & 7) cleared
+tr_clr:     call ev_addr
+            push af
+            ld a, l
+            sub $20                         ; (ev_addr: $6040 based)
+            ld l, a
+            pop af
+            cpl
+            and [hl]
+            ld [hl], a
+            ret
+
+; ---- a door opening (0F/CF87, 0F/D02B): the cell above it gets the door's top (metatile 128),
+; the door cell its open half (129)
+door_open:  ld a, [f_tx]
+            ld b, a
+            ld a, [f_ty]
+            dec a
+            and $3F
+            ld c, a
+            ld a, 128
+            call strip_one
+            ld a, [f_tx]
+            ld b, a
+            ld a, [f_ty]
+            ld c, a
+            ld a, 129
+            ; fall through
+; one metatile A (the tile set's corner table) drawn at (B, C)
+strip_one:  ld [f_vmt], a
+            ld a, [f_cbank]
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld hl, f_strip
+            call strip_cell
+            ld a, FD_BANK
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            xor a
+            ld [f_vmt], a
+            ld a, 1
+            jp strip_send

@@ -240,6 +240,10 @@ dlg_fill:   ld de, dl_line
             jr z, .kw
             cp $07
             jr z, .guest
+            cp $02
+            jr z, .item
+            cp $03
+            jr z, .gil
             cp $10
             jr c, .c
             cp $14
@@ -255,6 +259,59 @@ dlg_fill:   ld de, dl_line
             call .name
             pop hl
             jr .c
+.item:      push hl                         ; the chest's item: its name (names bank)
+            push bc
+            push de
+            ld a, [t_item]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $4000
+            add hl, de
+            ld a, NAMES_BANK
+            call far_byte
+            ld e, a
+            inc hl
+            ld a, NAMES_BANK
+            call far_byte
+            ld h, a
+            ld l, e
+            ld de, str_buf
+            ld bc, 24
+            ld a, NAMES_BANK
+            call far_copy
+            pop de
+            ld hl, str_buf
+.ic:        ld a, [hl+]
+            and a
+            jr z, .ie
+            ld [de], a
+            inc de
+            jr .ic
+.ie:        pop bc
+            pop hl
+            jr .c
+.gil:       push hl                         ; the chest's gil: its digits
+            push bc
+            push de
+            ld a, [t_gil]
+            ld l, a
+            ld a, [t_gil + 1]
+            ld h, a
+            call gl_clear
+            call gl_num
+            pop de
+            ld hl, gl
+            ld a, [gl_n]
+            ld b, a
+.gc:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .gc
+            pop bc
+            pop hl
+            jp .c
 .guest:     push hl                         ; the guest's name ($6276)
             ld hl, save_page + $276
             call .name
