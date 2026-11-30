@@ -6,6 +6,7 @@ the ROM chosen here.
     FFE-Builder.exe --cli ROM OUTDIR [FF3ROM [GBAROM]] (console: FF1; the GBA ROM: the post-game)
     FFE-Builder.exe --cli ROM OUTDIR --recompiled    (the earlier recompiled build)
     FFE-Builder.exe --cli ROM OUTDIR ff2             (Final Fantasy II)
+    FFE-Builder.exe --cli ROM OUTDIR ff2 --translated (the earlier translated FF II build)
 
 Steps for Final Fantasy I (Game Boy / Super Game Boy / Game Boy Color): check the ROM's
 SHA-1, split the FF I・II ROM into MMC5 ROMs (tools/split/build_mmc5.py), insert the
@@ -14,10 +15,9 @@ game (tools/gbn/build.py: our own engine, the game's data from the ROM; the FF I
 given, supplies the item and spell icons). The earlier recompiled build (--recompiled) makes
 a code map by running the NES game in the bundled emulator (tools/gb/covall.py; ~15-40
 minutes the first time) and recompiles it (tools/gb/build.py).
-Final Fantasy II (Game Boy / Super Game Boy / Game Boy Color): same ROM; English script and
-GB layout (tools/ff2/insert.py, tools/gb2/layout.py), the code map from the everything8215
-disassembly bundled with the builder (no emulator run), translated to SM83 as a release build
-(tools/gb2/build.py --gb --release; the native FF2 port, tools/gb2n/, replaces it once at parity).
+Final Fantasy II (Game Boy / Super Game Boy / Game Boy Color): same ROM; split, English script
+(tools/ff2/insert.py), then the native Game Boy game (tools/gb2n/build.py: our own engine, FF2's
+data from the ROM). The earlier translated build (--translated): tools/gb2/build.py --gb --release.
 Final Fantasy III: not available yet."""
 import hashlib, os, subprocess, sys, threading
 # modules the bundled tools scripts import (run through runpy inside the frozen builder,
@@ -110,14 +110,27 @@ def build_ff1_recompiled(rom, outdir, log):
     return out
 
 
-def build_ff2(rom, outdir, log):
+def build_ff2(rom, outdir, log, translated=False):
     if sha1(rom) != SHA1_FF12:
         raise RuntimeError('%s is not the expected "Final Fantasy I, II (Japan).nes" (SHA-1 %s)' % (rom, SHA1_FF12))
     work = os.path.join(outdir, 'ffe_work', 'ff2')
     os.makedirs(work, exist_ok=True)
     out = os.path.join(outdir, 'Final Fantasy II (English, GB).gb')
-    log('Final Fantasy II: English script, Game Boy layout, recompiling (release build)')
-    run(script_cmd('tools/gb2/build.py', rom, '--gb', '--release', '--work', work, '--out', out), log)
+    if translated:
+        log('Final Fantasy II (translated build): English script, Game Boy layout, release build')
+        run(script_cmd('tools/gb2/build.py', rom, '--gb', '--release', '--work', work, '--out', out), log)
+        log('done: ' + out)
+        return out
+    log('1/3 splitting the FF I・II ROM')
+    run(script_cmd('tools/split/build_mmc5.py', rom, work), log)
+    log('2/3 English script')
+    nes = os.path.join(work, 'ff2_en.nes')
+    run(script_cmd('tools/ff2/insert.py', os.path.join(work, 'ff2_mmc5.nes'), nes), log)
+    log('3/3 building the native Game Boy game')
+    run(script_cmd('tools/gb2n/build.py', '--nes', nes, '--out', out), log)
+    for ext in ('.sym', '.lab'):                       # (debug symbols: not for the player)
+        try: os.remove(out[:-3] + ext)
+        except OSError: pass
     log('done: ' + out)
     return out
 
@@ -127,10 +140,11 @@ BUILD = {'ff1': build_ff1, 'ff2': build_ff2}
 
 def cli(argv):
     rec = '--recompiled' in argv
-    argv = [a for a in argv if a != '--recompiled']
+    tr = '--translated' in argv
+    argv = [a for a in argv if a not in ('--recompiled', '--translated')]
     rom, outdir = argv[0], argv[1] if len(argv) > 1 else os.getcwd()
     if len(argv) > 2 and argv[2] == 'ff2':
-        build_ff2(rom, outdir, lambda s: print(s, flush=True))
+        build_ff2(rom, outdir, lambda s: print(s, flush=True), translated=tr)
         return
     ff3 = argv[2] if len(argv) > 2 else None
     gba = argv[3] if len(argv) > 3 else None
