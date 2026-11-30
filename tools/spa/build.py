@@ -398,7 +398,7 @@ def main():
     syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a else 0,
+            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}

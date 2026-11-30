@@ -56,3 +56,7 @@ HUD_N      = 10
 HUDQ       = $C2A0                 ; the HUD's requests this step
 AN_CMD     = $C4D0                 ; (obj2.s an_fill: the script command's first 8 bytes)
 CK8        = $C380                 ; (coll.s c_line: 16 tiles' collision lines, 8 bytes each)
+RW         = 25                    ; the drawn region: columns cx - 2 .. cx + 22, rows cy - 2 .. cy + 20
+RH         = 23
+MAP_SLOT   = $D800                 ; (view.s)
+SLOT_REF   = $D400

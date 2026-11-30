@@ -204,6 +204,9 @@ game_loop:  call wait_vbl
             call death_chk
             jr c, .next
             call scroll_cells
+            ld a, T_REFCHK                  ; (test builds: the slots' counts checked)
+            and a
+            call nz, ref_chk
             call prof_mk
             call spr_build
             call prof_mk
@@ -398,6 +401,118 @@ bank0x:     xor a
             ldh [hbank], a
             ret
 
+; test builds (--refchk): each slot's count against the drawn region's map places using it (255:
+; stuck); a mismatch counts in WRAM 7 $DF00 (16 bits) and keeps the first slot / counts at $DF02
+ref_chk:    ld a, 7
+            ldh [rSVBK], a
+            ld hl, $DD00                    ; (counts: WRAM 7 $DD00, 512 x 1)
+            ld bc, 512
+            call memclr
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [dr0]
+            ld [rc_r], a
+            ld a, RH
+            ld [rc_n], a
+.row:       ld a, [dc0]
+            ld [rc_c], a
+            ld a, RW
+            ld [rc_m], a
+.col:       ld a, [rc_r]                    ; MAP_SLOT + 2 ((r & 31) * 32 + (c & 31))
+            and 31
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [rc_c]
+            and 31
+            or l
+            ld l, a
+            add hl, hl
+            ld a, h
+            add a, high(MAP_SLOT)
+            ld h, a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl]
+            bit 6, a
+            jr z, .nx
+            and 8
+            rrca
+            rrca
+            rrca
+            add a, $DD
+            ld d, a
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [de]
+            inc a
+            jr z, .sat
+            ld [de], a
+.sat:       ld a, 2
+            ldh [rSVBK], a
+.nx:        ld hl, rc_c
+            inc [hl]
+            ld hl, rc_m
+            dec [hl]
+            jr nz, .col
+            ld hl, rc_r
+            inc [hl]
+            ld hl, rc_n
+            dec [hl]
+            jr nz, .row
+            ld hl, SLOT_REF                 ; compare (WRAM 2 counts, WRAM 7 recount)
+            ld de, $DD00
+            ld bc, 512
+.cmp:       ld a, 2
+            ldh [rSVBK], a
+            ld a, [hl]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            pop af
+            cp $FF
+            jr z, .ok
+            push hl
+            ld h, d
+            ld l, e
+            cp [hl]
+            pop hl
+            jr z, .ok
+            push hl
+            ld hl, $DF00
+            inc [hl]
+            jr nz, .f
+            inc hl
+            inc [hl]
+.f:         pop hl
+            push af
+            ld a, [$DF02]
+            and a
+            jr nz, .f2
+            ld a, l
+            ld [$DF02], a
+            ld a, h
+            ld [$DF03], a
+            pop af
+            ld [$DF04], a
+            ld a, [de]
+            ld [$DF05], a
+            jr .ok
+.f2:        pop af
+.ok:        inc hl
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, .cmp
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+
 game_end:
 
 section wram, $C0B0
@@ -421,7 +536,11 @@ g_timer:    ds 2                            ; GlobalTimer
 ctr_a:      ds 2                            ; word_6930, word_6932
 ctr_b:      ds 2
 prof_i:     ds 1
-prof_r:     ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
+prof_r:     ds 1
+rc_r:       ds 1
+rc_c:       ds 1
+rc_n:       ds 1
+rc_m:       ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
 
 section wram, $C780
 prof_t:     ds 36                           ; (test builds' stage times)

@@ -15,8 +15,6 @@ CELL_SLOT  = $D000
 ; WRAM 2: per slot its cell + 1 (2 bytes, $D000), its count of map cells (1 byte, $D400); the map's
 ; slots: 32 x 32 x 2 bytes ($D800), as CELL_SLOT (bit 6 clear: none)
 SLOT_CELL  = $D000
-SLOT_REF   = $D400
-MAP_SLOT   = $D800
 ; The BG map has a mirror in WRAM 0 (tiles MAPT, attributes MAPA), written by the frame; when it
 ; changed it is copied to VRAM by H-Blank DMA during the next frame (tiles from line 0, attributes
 ; from line 72: map_copy, stat_isr). The cells that change are always in the region's margin, 2 cells
@@ -27,8 +25,6 @@ MAPT       = $C800
 MAPA       = $CC00
 TILEQ      = $D000          ; (WRAM 3) the tile uploads: 255 x 8 bytes (slot, ROM bank, address)
 IDBUF      = $C500          ; a line of cell ids (up to 32)
-RW         = 25             ; the drawn region: columns cx - 2 .. cx + 22, rows cy - 2 .. cy + 20
-RH         = 23
 
 ; the 8 BG palettes from the level header
 bg_pals:    ld a, $80
@@ -443,8 +439,12 @@ line_out_n: ld c, a                          ; (column: + 64 bytes wrapping in t
             add a, high(SLOT_REF)
             ld d, a
             ld a, [de]
+            inc a                           ; (255: stuck, see line_put)
+            jr z, .rd0
+            dec a
             dec a
             ld [de], a
+.rd0:
 .cx:        ld a, l
             add a, 64
             ld l, a
@@ -469,8 +469,12 @@ line_out_n: ld c, a                          ; (column: + 64 bytes wrapping in t
             add a, high(SLOT_REF)
             ld d, a
             ld a, [de]
+            inc a                           ; (255: stuck, see line_put)
+            jr z, .rd1
+            dec a
             dec a
             ld [de], a
+.rd1:
 .rx:        ld a, l
             and $C0
             ld c, a
@@ -510,14 +514,6 @@ line_put:   ldh [t_step], a
             ld a, b
             ldh [t_n], a
             ldh [t_c2], a
-            ld a, [vx]                      ; (the cell's level position, for the rings)
-            ldh [t_wx], a
-            ld a, [vx + 1]
-            ldh [t_wx + 1], a
-            ld a, [vy]
-            ldh [t_wy], a
-            ld a, [vy + 1]
-            ldh [t_wy + 1], a
             ld hl, IDBUF
 .a:         ld a, [hl+]
             ld e, a
@@ -537,6 +533,7 @@ line_put:   ldh [t_step], a
             ld b, [hl]
             bit 4, b
             jr z, .ar
+            call .pos                       ; (its level position, for the ring's bit)
             call ring_sub                   ; (a ring: collected -> its variant; t_rk)
             ld h, d
             ld l, e
@@ -565,19 +562,7 @@ line_put:   ldh [t_step], a
 .an:        xor a
             ld [hl+], a
             ld [hl+], a
-.aw:        ldh a, [t_step]                 ; next level position
-            cp 1
-            ld de, t_wx
-            jr z, .wx
-            ld de, t_wy
-.wx:        ld a, [de]
-            inc a
-            ld [de], a
-            jr nz, .wn
-            inc e
-            ld a, [de]
-            inc a
-            ld [de], a
+.aw:
 .wn:        ldh a, [t_c2]
             dec a
             ldh [t_c2], a
@@ -590,7 +575,10 @@ line_put:   ldh [t_step], a
             ld a, 2
             ldh [rSVBK], a
             ld de, IDBUF
-.b:         ld a, [de]
+            ldh a, [t_step]
+            cp 1
+            jr z, .br
+.bc:        ld a, [de]
             ld c, a
             inc e
             ld a, [de]
@@ -608,7 +596,7 @@ line_put:   ldh [t_step], a
             inc l
             ld [hl], b
             bit 6, b
-            jr z, .bo                       ; (none: the mirror keeps what it had)
+            jr z, .bco                       ; (none: the mirror keeps what it had)
             ld a, b                         ; the slot's count up (SLOT_REF + slot)
             and 8
             rrca
@@ -617,7 +605,10 @@ line_put:   ldh [t_step], a
             add a, high(SLOT_REF)
             ld h, a
             ld l, c
-            inc [hl]
+            inc [hl]                        ; (255 sticks: a cell on 255+ map places keeps its slot;
+            jr nz, .rk0                      ;   8 bits would wrap and free it while in use)
+            dec [hl]
+.rk0:
             ldh a, [t_ofs]                  ; the mirror: tile, attribute
             ld l, a
             ldh a, [t_ofs + 1]
@@ -629,21 +620,63 @@ line_put:   ldh [t_step], a
             ld a, b
             and $8F
             ld [hl], a
-.bo:        ldh a, [t_ofs]                  ; next map offset
-            ld l, a
-            ldh a, [t_step]
-            cp 1
-            jr z, .r
-            ld a, l
+.bco:        ldh a, [t_ofs]                  ; (down: + 32, wrapping in the 1024)
             add a, 32
             ldh [t_ofs], a
-            jr nc, .d
+            jr nc, .cd
             ldh a, [t_ofs + 1]
             inc a
             and 3
             ldh [t_ofs + 1], a
-            jr .d
-.r:         ld a, l
+.cd:        ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            jr nz, .bc
+            jr .bx
+.br:        ld a, [de]
+            ld c, a
+            inc e
+            ld a, [de]
+            ld b, a
+            inc e
+            ldh a, [t_ofs]                  ; MAP_SLOT ($D800 + 2 ofs): the slot as CELL_SLOT has it
+            ld l, a
+            ldh a, [t_ofs + 1]
+            ld h, a
+            add hl, hl
+            ld a, h
+            add a, high(MAP_SLOT)
+            ld h, a
+            ld [hl], c
+            inc l
+            ld [hl], b
+            bit 6, b
+            jr z, .bro                       ; (none: the mirror keeps what it had)
+            ld a, b                         ; the slot's count up (SLOT_REF + slot)
+            and 8
+            rrca
+            rrca
+            rrca
+            add a, high(SLOT_REF)
+            ld h, a
+            ld l, c
+            inc [hl]                        ; (255 sticks: a cell on 255+ map places keeps its slot;
+            jr nz, .rk1                      ;   8 bits would wrap and free it while in use)
+            dec [hl]
+.rk1:
+            ldh a, [t_ofs]                  ; the mirror: tile, attribute
+            ld l, a
+            ldh a, [t_ofs + 1]
+            add a, high(MAPT)
+            ld h, a
+            ld [hl], c
+            add a, 4                        ; (MAPA = MAPT + $400)
+            ld h, a
+            ld a, b
+            and $8F
+            ld [hl], a
+.bro:        ldh a, [t_ofs]                  ; (right: + 1 in the row of 32)
+            ld l, a
             and $E0
             ld c, a
             ld a, l
@@ -651,13 +684,50 @@ line_put:   ldh [t_step], a
             and 31
             or c
             ldh [t_ofs], a
-.d:         ldh a, [t_n]
+            ldh a, [t_n]
             dec a
             ldh [t_n], a
-            jr nz, .b
-            ld a, 1
+            jr nz, .br
+.bx:        ld a, 1
             ldh [rSVBK], a
             ld [map_dirty], a
+            ret
+; the cell's level position: (vx, vy) + the cells done along the line -> t_wx, t_wy (BC, DE, HL kept)
+.pos:       push hl
+            ldh a, [t_c2]                   ; done = count - left
+            ld l, a
+            ldh a, [t_n]
+            sub l
+            ld l, a
+            ld h, 0
+            ld a, [vx]
+            ldh [t_wx], a
+            ld a, [vx + 1]
+            ldh [t_wx + 1], a
+            ld a, [vy]
+            ldh [t_wy], a
+            ld a, [vy + 1]
+            ldh [t_wy + 1], a
+            ldh a, [t_step]
+            cp 1
+            ld a, l
+            jr z, .px
+            ldh a, [t_wy]
+            add a, l
+            ldh [t_wy], a
+            jr nc, .pd
+            ldh a, [t_wy + 1]
+            inc a
+            ldh [t_wy + 1], a
+            jr .pd
+.px:        ldh a, [t_wx]
+            add a, l
+            ldh [t_wx], a
+            jr nc, .pd
+            ldh a, [t_wx + 1]
+            inc a
+            ldh [t_wx + 1], a
+.pd:        pop hl
             ret
 
 ; a slot for cell DE (HL = its CELL_SLOT + 1, WRAM 1): the next one round the 512 with no map cell;
