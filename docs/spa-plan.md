@@ -78,5 +78,15 @@ the owner's ROM byte for byte.
   BG map has a WRAM mirror copied by H-Blank DMA during the frame (no CPU, no V-Blank time); new
   tiles go up by DMA in the V-Blank as far as it lasts. Checked in SameBoy: 0 lag frames, 0 VRAM
   writes dropped, every checkpoint equal to a reference render of the level.
-- Not yet: rings (collection, animation), HUD, objects / badniks, springs, death and pits, water,
-  sound; the other zones.
+- 2026-11-30 (later): all 13 levels in one 4 MB ROM; rings (collection, animation, 100 = a life);
+  death in pits, lives, the level again. Object engine (`obj.s`, `obj2.s`, `ospr.s`, `oapi.s`):
+  LoadObjects over the level's object lists, the original object RAM layout, animation scripts
+  (all 15 commands), sprites from the sprite collection pre-cut into 8x16 cells with a VRAM frame
+  cache (uploads by DMA in the V-Blank), object palettes, hit boxes (touch / attack / hurt), push
+  boxes (solid objects, PushPlrOutOfBox with the collision scans' fall-back), riding platforms.
+  Object programs (`objs.s`, bank 8, each labelled ngp_ + its original address): path swappers,
+  springs (DoSpring), monitors (all five items), spikes, star posts (respawn point and time),
+  signpost (camera stop, the act's end, the next level). Camera limits; the level time.
+  Objects without a port run the generic loop (drawn, hurt / destroyed by the player).
+- Next: the act results screen, the HUD, Neo South Island's badniks and platforms, the first boss and
+  capsule; then zone by zone; title, menus, special stages, Sky Chase, ending, sound.
