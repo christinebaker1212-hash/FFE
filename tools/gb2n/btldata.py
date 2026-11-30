@@ -159,7 +159,7 @@ def bx_bank(rom):
     return bytes(g)
 
 
-FXG = dict(FXG_MAG=0x6000, FXG_WPN=0x7200, FXG_HIT=0x7480, FXG_SPR=0x74E0)   # (the effects bank FX_BANK)
+FXG = dict(FXG_MAG=0x6000, FXG_WPN=0x7200, FXG_HIT=0x7480, FXG_SPR=0x74E0, FXG_CUR=0x75A0, FXG_EMP=0x75D0)
 
 
 def fx_gfx(rom):
@@ -177,6 +177,20 @@ def fx_gfx(rom):
     g += tiles(0x9800, 40)
     g += tiles(0x9320, 6)
     g += tiles(0x9B00, 12)
+    # the monsters' death (0B/A970): the curtain strips' tiles (FF2's sprites $58-$5D: 09/9A80-9ADF)
+    # as row masks (their pixels, either plane); the Emperor's seven passes (0B/AB18: 09/9AD0 back
+    # to 9A80, then the byte before FF2's copy of them: none kept), each as the AND of the passes
+    # so far, plane 0 rows then plane 1 rows
+    assert len(g) == FXG['FXG_CUR'] - 0x6000
+    for k in range(6):
+        a = 0x1A80 + 16 * k
+        g += bytes(b[a + r] | b[a + 8 + r] for r in range(8))
+    g += b'\xff' * (FXG['FXG_EMP'] - 0x6000 - len(g))
+    cm = [0xFF] * 16
+    for p_ in range(7):
+        m = list(b[0x1AD0 - 16 * p_:0x1AE0 - 16 * p_]) if p_ < 6 else [0] * 16
+        cm = [x & y for x, y in zip(cm, m)]
+        g += bytes(cm)
     assert len(g) <= 0x2000
     return bytes(g)
 

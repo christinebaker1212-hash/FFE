@@ -115,7 +115,7 @@ def build_ff2(rom, outdir, log, translated=False):
         raise RuntimeError('%s is not the expected "Final Fantasy I, II (Japan).nes" (SHA-1 %s)' % (rom, SHA1_FF12))
     work = os.path.join(outdir, 'ffe_work', 'ff2')
     os.makedirs(work, exist_ok=True)
-    out = os.path.join(outdir, 'Final Fantasy II (English, GB).gb')
+    out = os.path.join(outdir, 'Final Fantasy II.gb')          # (owner, 2026-11-30)
     if translated:
         log('Final Fantasy II (translated build): English script, Game Boy layout, release build')
         run(script_cmd('tools/gb2/build.py', rom, '--gb', '--release', '--work', work, '--out', out), log)

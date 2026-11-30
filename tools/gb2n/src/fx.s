@@ -8,7 +8,8 @@
 ; FF2's: the code reads its bank 11 (BD11) and the effects' tiles come from the user's ROM
 ; (btldata.fx_gfx). FF2's sound effects play with them (snd.s bsfx_play).
 ; Coordinates are FF2's (NES pixels); the monsters' boxes come from their tile places (b_x, b_y,
-; b_w, b_h: the NES nametable's), the members' from our party column (c_x + 20, c_y + 48), and
+; b_w, b_h: the NES nametable's), the members' from our party column (c_x + 20, c_y + 47: FF2's
+; sprites show a line below their y, its background does not), and
 ; fx_spr turns them into Game Boy sprites (SCX 20, SCY 48). The effects own OAM 0-7 and 32-39
 ; (the hands and the status bubbles, put back after); more than 16 sprites take turns per frame.
 ; FF2's sprite tiles $44-$6F are the Game Boy's $54-$7F (+ $10).
@@ -33,6 +34,16 @@ fx_my       = fx_w + $F2
 fx_p6       = fx_w + $F3    ; the swing's two poses (FF2's $06, $07 before its weapon code uses them)
 fx_p7       = fx_w + $F4
 fx_pm       = fx_w + $F5    ; the member being pushed
+fx_dmgb     = fx_w + $F6    ; the plain Game Boy's BGP above the windows at rest ($36; darker after a
+                            ;   boss's fade); bs_open sets it
+fx_ds       = fx_w + $F7    ; a dying monster (0B/A970): its slot, the kind ($A5: 1 killed, 2 ran,
+fx_dt       = fx_w + $F8    ;   3 in an animation), its box, the plain Game Boy's copies (first tile,
+fx_dx       = fx_w + $F9    ;   room); its cells' tiles at fx_w, their Color attributes at fx_w + $48
+fx_dy       = fx_w + $FA
+fx_dw       = fx_w + $FB
+fx_dh       = fx_w + $FC
+fx_db       = fx_w + $FD
+fx_dn       = fx_w + $FE
 section wram, $D79C         ; (past the battle's $7CB0-$7D7A)
 b_anim:     ds 1            ; $7CB0 the magic animation, $7CB1 its palette, $29 the spell's level
 b_apal:     ds 1
@@ -161,7 +172,7 @@ fx_spr:     ld a, b
             ld l, a
             ld h, high(oam_buf)
             ld a, b
-            sub 32
+            sub 31                          ; (FF2's sprites show a line below their y)
             ld [hl+], a
             ld a, c
             sub 12
@@ -285,11 +296,17 @@ fx_bg:      ld b, a
             ld [pal_buf + 8 * BS_PALB + 1], a
             jp pal_upd
 .dmg:       ld a, b                         ; (the plain Game Boy: the blank's black lit grey above
-            cp $0F                          ;   the windows, BGP split at line 95: core.s dmg_spl)
-            jr z, .d0
+            cp $0F                          ;   the windows, at rest fx_dmgb)
+            ld a, $16
+            jr nz, fx_btop
+            ld a, [fx_dmgb]
+; the plain Game Boy's BGP above the windows A (BGP split at line 95: core.s dmg_spl; $36 none)
+fx_btop:    ld [dmg_b0], a
+            cp $36
+            jr z, .off
             ld a, [dmg_spl]
             and a
-            jr nz, .d1
+            jr nz, .x
             ld a, $36
             ld [dmg_spl], a
             di
@@ -301,11 +318,10 @@ fx_bg:      ld b, a
             or 2
             ldh [rIE], a
             ei
-.d1:        ld a, $16
-            jr .d
-.d0:        ld a, [dmg_spl]
+            jr .x
+.off:       ld a, [dmg_spl]
             and a
-            jr z, .d2
+            jr z, .x
             xor a
             ld [dmg_spl], a
             di
@@ -313,9 +329,7 @@ fx_bg:      ld b, a
             and $FD
             ldh [rIE], a
             ei
-.d2:        ld a, $36
-.d:         ld [dmg_b0], a
-            jp pal_upd
+.x:         jp pal_upd
 ; tiles to VRAM: HL = the source (this bank), DE = the destination, BC = bytes
 fx_tiles:   jp vram_copy
 ; the target's box (0B/B7C8 / B7D4): from fz + 0..3 (members: their place - (fz + 0, fz + 1);
@@ -332,7 +346,7 @@ fx_box:     ld a, [z_27]
             ld hl, c_y
             add hl, de
             ld a, [hl]
-            add a, 48
+            add a, 47
             ld hl, fz + 1
             sub [hl]
             ld b, a
@@ -452,7 +466,7 @@ fx_swing:   ld a, [z_26]                    ; 0B/B469: the hands' animation type
             ld hl, c_y
             add hl, de
             ld a, [hl]
-            add a, 48
+            add a, 47
             ld [fx_my], a
             ld a, 1                         ; the right hand, then the left
 .h:         ld [fx_k], a
@@ -1788,7 +1802,8 @@ fx_m0:      ld a, [b_alv]
             jr nz, .fr
             ret
 
-; -- 1 (0B/B9B4): bolts striking at random places from the top, then a bolt down onto the target
+; -- 1 (0B/B9B4): bolts striking at random places from the top, then a bolt down onto the target (FF2
+; also blacks out its background palette 2, the battle's backdrop picture, which this layout has not)
 fx_m1:      call fx_msfx
             ld a, 5
 .l:         ld [fz + $0E], a
@@ -2000,7 +2015,7 @@ fx_m5:      call fx_slot
             inc a
             cp $48
             jr nz, .t
-            ret
+            jp fx_killm                     ; (0B/BB2B)
 
 ; -- 6 (0B/BB61): one object, frame list 3, at the target
 fx_m6:      ld a, 1
@@ -2027,15 +2042,22 @@ fx_m6:      ld a, 1
             call fx_def
             call fx_draw
             ld a, 4
-            jp fx_wait
+            call fx_wait
+            jp fx_killm                     ; (0B/BBA5)
 
-; -- 7 (0B/BBAC): the monster recoloured for a moment (the sound and the pause here)
+; -- 7 (0B/BBAC): the monster in the battle's window palette (0B/A216, palette 3: black, grey, black,
+; white), 6 frames, then dead (0B/A951)
 fx_m7:      call fx_msfx
             ld a, [z_27]
             cp 4
             ret c
+            ld a, 1
+            call fx_rsh
             ld a, 6
-            jp fx_wait
+            call fx_wait
+            call fx_kill
+            xor a
+            jp fx_rsh
 
 ; -- 12 (0B/BC16): one object bobbing on the target, level frames
 fx_m12:     ld a, 1
@@ -2051,7 +2073,7 @@ fx_m12:     ld a, 1
             ld hl, c_y
             add hl, de
             ld a, [hl]
-            add a, 48
+            add a, 47
             ld b, a
             ld hl, c_x
             add hl, de
@@ -2153,6 +2175,7 @@ fx_m16:     call fx_m3
             ld a, [z_27]
             cp 4
             ret c
+            call fx_kill                    ; (0B/BF09)
             call fx_mctr
 .l:         ld a, [fz + 3]
             and 7
@@ -2191,6 +2214,7 @@ fx_m17:     call fx_m3
             ld a, [z_27]
             cp 4
             ret c
+            call fx_kill
             call fx_mctr
             ld a, $44
             ld [fz + 2], a
@@ -2250,14 +2274,25 @@ fx_one:     call fx_clr
             ld a, 2
             jp fx_wait
 
-; -- 18-20 (0B/BD31): the backdrop through FF2's colours (0B/93B6); 20: the attacker is gone
+; -- 18-20 (0B/BD31): the field shaken and its backdrop flashed through FF2's table (0B/93B6: scroll,
+; colour, frames); 18 shakes only, 19 flashes only; 20: the attacker is gone (self-destruct)
 fx_m18:     call fx_msfx
             ld hl, $53B6
             call fx_bd
             ld [fz + 1], a
             ld a, 1
 .l:         ld [fz + 2], a
-            inc a                           ; (the emphasis byte skipped)
+            ld b, a                         ; (FF2's $39: the field's scroll, a shake; not for $13)
+            ld a, [b_anim]
+            cp $13
+            jr z, .ns
+            ld a, b
+            ld hl, $53B6
+            call fx_bdi
+            add a, BS_SCX
+            ld [scx_v], a
+.ns:        ld a, [fz + 2]
+            inc a
             ld b, a
             ld a, [b_anim]
             cp $12
@@ -2283,6 +2318,8 @@ fx_m18:     call fx_msfx
             ld a, b
             jr nz, .l
             call fx_bg0
+            ld a, BS_SCX
+            ld [scx_v], a
             ld a, [b_anim]
             cp $14
             ret nz
@@ -2304,7 +2341,8 @@ fx_m18:     call fx_msfx
             ret z
             ld [hl], $FF
             ld a, e
-            FAR BTL2_BANK, bs_mgone
+            ld b, 3
+            call fx_die
             ld hl, b_left
             dec [hl]
             ret
@@ -2394,7 +2432,6 @@ fx_drops:   ld a, 1
             jr nz, .d
             ld a, $7F
             call fx_delayA
-            call fx_msfx
 .fr:        ld a, 8
 .st:        push af
             call fx_dstep
@@ -2457,6 +2494,9 @@ fx_dstep:   xor a
             inc [hl]
             bit 7, [hl]
             jr nz, .n
+            push hl
+            call fx_msfx                    ; (0B/BE5B: every step of a falling drop)
+            pop hl
             xor a
             ld [hl], a
             ld a, [fz + $16]
@@ -2526,3 +2566,928 @@ fx_m22:     ld a, [z_27]
             ld a, $0D
             call fx_bsfx
             jp fx_shove
+
+; ---- a monster's death (0B/A970) --------------------------------------------------------------
+; the target monster killed inside an animation (0B/A951): the death (kind 3: no sound), dead, its
+; slot empty, one monster less; fx_killm: only for a monster target
+fx_killm:   ld a, [z_27]
+            cp 4
+            ret c
+fx_kill:    ld a, [z_27]
+            sub 4
+            ld b, 3
+            call fx_die
+            ld a, [z_27]
+            call ent
+            ld de, 8
+            add hl, de
+            set 7, [hl]
+            ld a, [z_27]
+            sub 4
+            ld e, a
+            ld d, 0
+            ld hl, b_slot
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            ret z
+            ld [hl], $FF
+            ld hl, b_left
+            dec [hl]
+            ret
+
+; A = the slot, B = the kind (1 killed, 2 ran away, 3 in an animation; 0: none). Normal monsters: a
+; curtain of FF2's six dither strips (its sprites $58-$5D, black) sliding down the monster, a row a
+; step (4 frames), the rows erased six steps behind it; here the strips' pixels are put into copies
+; of the cells' tiles (the Color: VRAM bank 1; the plain Game Boy: tiles past the battle's), the same
+; picture without FF2's 36 sprites. Bosses: their palettes faded out; the Emperor: dissolved
+fx_die:     ld [fx_ds], a
+            ld a, b
+            ld [fx_dt], a
+            and a
+            ret z
+            call fx_clr
+            call fx_w1
+            ld a, [fx_ds]
+            ld e, a
+            ld d, 0
+            ld hl, b_cls
+            add hl, de
+            ld a, [hl]
+            cp 9
+            jp nc, fx_dboss
+            call fx_dbox
+            call fx_dread
+            ldh a, [is_cgb]
+            and a
+            jr nz, .s
+            ld a, [bs_ntile]                ; (the plain Game Boy's copies: the free tiles)
+            ld [fx_db], a
+            ld b, a
+            ld a, BS_MBLANK
+            sub b
+            jr nc, .r
+            xor a
+.r:         ld [fx_dn], a
+.s:         ld a, [fx_dt]                   ; (0B/AA2E: the sound, 0B/ABA7)
+            cp 3
+            jr z, .go
+            dec a
+            ld hl, $6BA7
+            call fx_bdi
+            call fx_bsfx
+.go:        xor a
+.it:        ld [fz + $18], a                ; step i: its frames counted from here
+            ld a, [frames]
+            ld [fz + $19], a
+            ld a, [fz + $18]                ; row i - 7 erased
+            sub 7
+            jr c, .ne
+            ld hl, fx_dh
+            cp [hl]
+            call c, fx_derase
+.ne:        ld c, 0                         ; strip k on row i - 1 - k
+.k:         ld a, [fz + $18]
+            sub c
+            jr c, .kn
+            jr z, .kn
+            dec a
+            ld hl, fx_dh
+            cp [hl]
+            jr nc, .kn
+            push bc
+            ld b, c
+            call fx_dcover
+            pop bc
+.kn:        inc c
+            ld a, c
+            cp 6
+            jr nz, .k
+.w:         call wait_frame
+            ld a, [frames]
+            ld hl, fz + $19
+            sub [hl]
+            cp 4
+            jr c, .w
+            ld a, [fz + $18]
+            inc a
+            ld b, a
+            ld a, [fx_dh]
+            add a, 7
+            cp b
+            ld a, b
+            jr nc, .it
+            jp fx_w1
+; the dying monster's box (tiles)
+fx_dbox:    ld a, [fx_ds]
+            ld e, a
+            ld d, 0
+            ld hl, b_x
+            add hl, de
+            ld a, [hl]
+            ld [fx_dx], a
+            ld hl, b_y
+            add hl, de
+            ld a, [hl]
+            ld [fx_dy], a
+            ld hl, b_w
+            add hl, de
+            ld a, [hl]
+            ld [fx_dw], a
+            ld hl, b_h
+            add hl, de
+            ld a, [hl]
+            ld [fx_dh], a
+            ret
+; HL = the map cell of the box's row A, column C
+fx_dcell:   ld hl, fx_dy
+            add a, [hl]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [fx_dx]
+            add a, c
+            add a, l
+            ld l, a
+            ld a, h
+            adc a, $98
+            ld h, a
+            ret
+; VRAM byte at HL -> A / A -> VRAM at HL (outside drawing time)
+fx_vrd:     di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld a, [hl]
+            ei
+            ret
+fx_vwr:     push af
+            di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            pop af
+            ld [hl], a
+            ei
+            ret
+; the box's cells: tiles at fx_w + row w + column, the Color's attributes at fx_w + $48 + ..
+fx_dread:   xor a
+.r:         ld [fz + 2], a
+            ld c, 0
+.c:         ld a, [fz + 2]
+            call fx_dcell
+            push hl
+            call fx_vrd
+            ld b, a
+            call fx_didx
+            ld [hl], b
+            pop hl
+            ldh a, [is_cgb]
+            and a
+            jr z, .n
+            ld a, 1
+            ldh [rVBK], a
+            call fx_vrd
+            ld b, a
+            xor a
+            ldh [rVBK], a
+            call fx_didx
+            ld a, l
+            add a, $48
+            ld l, a
+            ld a, h
+            adc a, 0
+            ld h, a
+            ld [hl], b
+.n:         inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ld a, [fz + 2]
+            inc a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .r
+            ret
+; HL = fx_w + (fz + 2) w + C (keeps BC)
+fx_didx:    push bc
+            ld a, [fx_dw]
+            ld b, a
+            ld a, [fz + 2]
+            ld e, a
+            xor a
+.m:         dec e
+            jr z, .z
+            bit 7, e
+            jr nz, .x
+            add a, b
+            jr .m
+.z:         add a, b
+.x:         pop bc
+            add a, c
+            jp fx_wp
+; row A: its cells back to the field's blank (0B/AB7D), the Color's palette as the field's
+fx_derase:  ld [fz + 2], a
+            ld c, 0
+.c:         ld a, [fz + 2]
+            call fx_dcell
+            ld a, BS_MBLANK
+            call fx_vwr
+            ldh a, [is_cgb]
+            and a
+            jr z, .n
+            ld a, 1
+            ldh [rVBK], a
+            ld a, BS_PALA
+            call fx_vwr
+            xor a
+            ldh [rVBK], a
+.n:         inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ret
+; row A under strip B: each cell a copy of its tile with the strip's pixels black (the Color: colour
+; 0 of its palette; the plain Game Boy: shade index 2); the copies first shown with strip 0
+fx_dcover:  ld [fz + 2], a
+            ld a, b
+            ld [fz + 3], a
+            ld a, [fz + 2]                  ; the copies' row: row mod 6
+.md:        cp 6
+            jr c, .mz
+            sub 6
+            jr .md
+.mz:        ld [fz + 4], a
+            ld c, 0
+.c:         push bc
+            call fx_didx
+            ld a, [hl]
+            cp BS_MBLANK
+            jp z, .n
+            ld [fz + 5], a                  ; the tile
+            ld a, [fx_dw]                   ; the copy: (row mod 6) w + column
+            ld b, a
+            ld a, [fz + 4]
+            ld e, a
+            xor a
+            inc e
+.cm:        dec e
+            jr z, .cz
+            add a, b
+            jr .cm
+.cz:        pop bc
+            push bc
+            add a, c
+            ld [fz + 6], a
+            ldh a, [is_cgb]
+            and a
+            jr nz, .cg
+            ld a, [fx_dn]                   ; (the plain Game Boy: within the free tiles)
+            ld b, a
+            ld a, [fz + 6]
+            cp b
+            jp nc, .n
+            ld hl, fx_db
+            add a, [hl]
+            ld [fz + 6], a
+.cg:        ld a, [fz + 3]
+            and a
+            jr nz, .dat
+            ld a, [fz + 2]                  ; strip 0: the cell shows the copy
+            call fx_dcell
+            ld a, [fz + 6]
+            call fx_vwr
+            ldh a, [is_cgb]
+            and a
+            jr z, .dat
+            push hl
+            call fx_didx
+            ld a, l
+            add a, $48
+            ld l, a
+            ld a, h
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            and 7
+            or $08                          ; (VRAM bank 1)
+            pop hl
+            ld b, a
+            ld a, 1
+            ldh [rVBK], a
+            ld a, b
+            call fx_vwr
+            xor a
+            ldh [rVBK], a
+.dat:       ld a, [fz + 5]                  ; the tile's pixels (VRAM $9000 + 16 t)
+            call fx_t9000
+            ld de, rowbuf
+            ld b, 16
+.rd:        call fx_vrd
+            ld [de], a
+            inc hl
+            inc de
+            dec b
+            jr nz, .rd
+            ld a, [fz + 3]                  ; the strip's mask (FXG_CUR + 8 k)
+            add a, a
+            add a, a
+            add a, a
+            add a, low(FXG_CUR)
+            ld l, a
+            ld h, high(FXG_CUR)
+            ld de, rowbuf
+            ld b, 8
+            ldh a, [is_cgb]
+            ld c, a
+.mk:        ld a, [hl+]
+            push hl
+            cpl
+            ld h, a                         ; H = ~mask
+            ld a, [de]
+            and h
+            ld [de], a
+            inc de
+            ld a, c
+            and a
+            ld a, [de]
+            jr z, .dm
+            and h
+            jr .ms
+.dm:        ld l, a                         ; (plain Game Boy: index 2 = plane 1 set)
+            ld a, h
+            cpl
+            or l
+.ms:        ld [de], a
+            inc de
+            pop hl
+            dec b
+            jr nz, .mk
+            ld a, [fz + 6]                  ; to the copy
+            call fx_t9000
+            ld d, h
+            ld e, l
+            ldh a, [is_cgb]
+            and a
+            jr z, .wb
+            ld a, 1
+            ldh [rVBK], a
+.wb:        ld hl, rowbuf
+            ld bc, 16
+            call vram_copy
+            xor a
+            ldh [rVBK], a
+.n:         pop bc
+            inc c
+            ld a, [fx_dw]
+            cp c
+            jp nz, .c
+            ret
+; A = a tile 0-$7F -> HL = $9000 + 16 A
+fx_t9000:   ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, $90
+            ld h, a
+            ret
+
+; bosses (0B/AADB): the Emperor (slot 0's class $0F) dissolved; others: sound 5, the monsters'
+; palettes faded out in 4 steps of 6 frames (0B/9E7D)
+fx_dboss:   ld a, [b_cls]
+            cp $0F
+            jp z, fx_demp
+            ld a, 5
+            call fx_bsfx
+            ld a, 1
+.st:        ld [fz + 2], a
+            ldh a, [is_cgb]
+            and a
+            jr z, .dmg
+            ld a, [b_pal]
+            ld de, pal_buf + 8 * BS_PALA + 2
+            call .pal
+            ld a, [b_pal + 1]
+            ld de, pal_buf + 8 * BS_PALB + 2
+            call .pal
+            call pal_upd
+            jr .w
+.dmg:       ld a, [fz + 2]                  ; (the plain Game Boy: the field's shades darkened a step)
+            ld e, a
+            ld a, $36
+            call dmg_dark
+            ld [fx_dmgb], a
+            call fx_btop
+.w:         ld a, 6
+            call fx_wait
+            ld a, [fz + 2]
+            inc a
+            cp 5
+            jr nz, .st
+            ret
+.pal:       ld c, a                         ; battle palette A's colours 1-3 faded fz + 2 times
+            ld b, 0
+            ld hl, BX_PAL1
+            add hl, bc
+            call .one
+            ld hl, BX_PAL2
+            add hl, bc
+            call .one
+            ld hl, BX_PAL3
+            add hl, bc
+.one:       ld a, BX_BANK                   ; (0B/9E7D: a step: $10 darker, below $10 black)
+            call far_byte
+            and $3F
+            push de
+            ld d, a
+            ld a, [fz + 2]
+            ld e, a
+            ld a, d
+.f:         cp $10
+            jr nc, .fs
+            ld a, $1F
+.fs:        sub $10
+            dec e
+            jr nz, .f
+            pop de
+            FAR BTL2_BANK, bs_rgb
+            ret
+
+; the Emperor (0B/AAEE): the music stopped, sound 6, his tiles eaten away in seven passes of FF2's
+; masks (09/9AD0 back to 9A80: FXG_EMP), 8 tiles a frame, the field jittering a pixel each frame,
+; 4 frames between passes
+fx_demp:    ld a, $40
+            ld [MZ + $E0], a
+            ld a, 6
+            call fx_bsfx
+            call fx_dbox
+            ld hl, fx_w                     ; each of his tiles' source: fx_w + t (0 none), its
+            ld b, $90                       ;   palette at fx_w + $80 + t / 8, bit t & 7
+            xor a
+.cl:        ld [hl+], a
+            dec b
+            jr nz, .cl
+            xor a
+.r:         ld [fz + 2], a
+            ld c, 0
+.c:         ld a, [fz + 2]
+            call fx_dcell
+            call fx_vrd
+            cp BS_MBLANK
+            jr nc, .n
+            ld [fz + 3], a
+            push bc
+            ld a, [fz + 2]
+            call fx_csrc                    ; -> A canonical tile ($20+, 0 blank), B palette
+            pop de
+            push de
+            and a
+            jr z, .n0
+            ld c, a
+            ld a, [fz + 3]
+            push bc
+            call fx_wp
+            pop bc
+            ld [hl], c
+            ld a, b
+            and a
+            jr z, .n0
+            ld a, [fz + 3]
+            call fx_pbit
+            or [hl]
+            ld [hl], a
+.n0:        pop bc
+.n:         inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ld a, [fz + 2]
+            inc a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .r
+            xor a
+.p:         ld [fz + 4], a                  ; pass
+            xor a
+.q:         ld [fz + 5], a                  ; eight tiles
+            ld a, [scx_v]
+            xor 1
+            ld [scx_v], a
+            ld c, 8
+.t:         push bc
+            ld a, [fz + 5]
+            add a, a
+            add a, a
+            add a, a
+            add a, 8
+            sub c
+            ld [fz + 3], a
+            call fx_wp
+            ld a, [hl]
+            and a
+            jr z, .tn
+            ld [fz + 6], a
+            ld a, [fz + 3]
+            call fx_pbit
+            and [hl]
+            ld b, 0
+            jr z, .pb
+            inc b
+.pb:        ld a, [fz + 4]
+            ld c, a
+            ld a, [fz + 6]
+            call fx_tsrc                    ; the tile with the pass's mask, shaded, at rowbuf
+            ld a, [fz + 3]
+            call fx_t9000
+            ld d, h
+            ld e, l
+            ld hl, rowbuf
+            ld bc, 16
+            call vram_copy
+.tn:        pop bc
+            dec c
+            jr nz, .t
+            call wait_frame
+            ld a, [fz + 5]
+            inc a
+            cp 16
+            jr nz, .q
+            ld a, 4
+            call fx_wait
+            ld a, [fz + 4]
+            inc a
+            cp 7
+            jr nz, .p
+            ld a, BS_SCX
+            ld [scx_v], a
+            jp fx_w1
+; A = a tile -> HL = its palette byte (fx_w + $80 + A / 8), A = its bit
+fx_pbit:    push bc
+            ld b, a
+            srl a
+            srl a
+            srl a
+            add a, $80
+            call fx_wp
+            ld a, b
+            and 7
+            ld b, a
+            ld a, 1
+            inc b
+.s:         dec b
+            jr z, .x
+            add a, a
+            jr .s
+.x:         pop bc
+            ret
+; the dying monster's cell (row A, column C) -> A its canonical FF2 tile ($20 + .., 0 blank), B its
+; palette (as bs_mtiles: normal monsters' tiles in order from 0B/9FA5's first, bosses' from their map
+; 0B/8DDE + $90 (class - 9) with the block palettes 0B/9216)
+fx_csrc:    ld [z_00 + 7], a
+            ld a, c
+            ld [bs_line], a
+            ld a, [fx_ds]
+            ld e, a
+            ld d, 0
+            ld hl, b_cls
+            add hl, de
+            ld a, [hl]
+            ld [z_00], a
+            ld hl, b_spal
+            add hl, de
+            ld a, [hl]
+            ld [z_00 + 1], a
+            ld a, [fx_dw]
+            ld [z_00 + 2], a
+            ld a, [z_00 + 7]                ; cell index row w + column
+            ld e, a
+            ld a, [fx_dw]
+            ld b, a
+            xor a
+            inc e
+.m:         dec e
+            jr z, .mz
+            add a, b
+            jr .m
+.mz:        ld hl, bs_line
+            add a, [hl]
+            ld e, a
+            ld d, 0
+            ld a, [z_00]
+            cp 9
+            jr nc, .boss
+            push de
+            ld e, a
+            ld hl, $5FA5
+            add hl, de
+            ld a, BD11
+            call far_byte
+            pop de
+            add a, e
+            jr .can
+.boss:      sub 9
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            push hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            pop bc
+            add hl, bc
+            add hl, de
+            ld de, $4DDE
+            add hl, de
+            ld a, BD11
+            call far_byte
+            push af
+            FAR BTL2_BANK, bs_bpal
+            pop af
+.can:       cp $20                          ; (BX_CANON + 224 set + tile - $20: the first tile
+            jr c, .z                        ;   with the same pixels)
+            sub $20
+            ld e, a
+            ld d, 0
+            ld a, [b_gset]
+            ld h, a
+            swap a
+            add a, a
+            ld c, a
+            xor a
+            sub c
+            ld l, a
+            ld a, h
+            sbc a, 0
+            ld h, a                         ; HL = 256 set - 32 set
+            add hl, de
+            ld de, BX_CANON
+            add hl, de
+            ld a, BX_BANK
+            call far_byte
+            ld b, a
+            ld a, [z_00 + 1]
+            ld c, a
+            ld a, b
+            ld b, c
+            ret
+.z:         xor a
+            ld b, a
+            ret
+; canonical tile A ($20+), palette B (0 / 1), pass C (FXG_EMP + 16 C; $FF: none) -> rowbuf: its
+; Game Boy tile (BGFX), masked; the plain Game Boy: shaded as bs_tid does (BX_SHADE)
+fx_tsrc:    push bc
+            sub $20
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [b_gset]                  ; ($4000 + (set & 3) $0E00 + 16 tile)
+            and 3
+            ld b, a
+            add a, a
+            add a, a
+            add a, a
+            sub b
+            add a, a
+            add a, h
+            add a, $40
+            ld h, a
+            ld de, rowbuf
+            ld bc, 16
+            ld a, [b_gset]
+            srl a
+            srl a
+            add a, BGFX_BANK
+            call far_copy
+            pop bc
+            push bc
+            ld a, c
+            cp $FF
+            jr z, .sh
+            swap a                          ; the pass's mask: plane 0 rows, then plane 1 rows
+            ld l, a
+            ld h, 0
+            ld de, FXG_EMP
+            add hl, de
+            ld de, rowbuf
+            ld b, 8
+.mk:        ld a, [de]
+            and [hl]
+            ld [de], a
+            inc de
+            push hl
+            ld a, l
+            add a, 8
+            ld l, a
+            ld a, [de]
+            and [hl]
+            ld [de], a
+            pop hl
+            inc hl
+            inc de
+            dec b
+            jr nz, .mk
+.sh:        pop bc
+            ldh a, [is_cgb]
+            and a
+            ret nz
+            ld a, b                         ; (the shade map: BX_SHADE + 8 battle + 4 palette;
+            cp 2                            ;   B = 2: the window palette's, black / grey / black /
+            ld e, $E2                       ;   white)
+            jr z, .rc
+            add a, a
+            add a, a
+            ld e, a
+            ld a, [b_id]
+            and $7F
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld d, 0
+            add hl, de
+            ld de, BX_SHADE + 3
+            add hl, de
+            ld e, 0
+            ld b, 4
+.sm:        ld a, BX_BANK
+            call far_byte
+            dec hl
+            sla e
+            sla e
+            or e
+            ld e, a
+            dec b
+            jr nz, .sm
+.rc:        ld hl, rowbuf
+            ld b, 8
+.r:         push bc
+            push de
+            ld c, [hl]
+            inc hl
+            ld b, [hl]
+            dec hl
+            call recode
+            ld [hl+], a
+            ld [hl], d
+            inc hl
+            pop de
+            pop bc
+            dec b
+            jr nz, .r
+            ret
+
+; the target monster in the battle window's palette (A = 1: 0B/A216 palette 3: black, grey, black,
+; white) or back (A = 0, after it died: only the plain Game Boy's tiles, others may use them). The
+; Color: its cells' palette 4; the plain Game Boy: its tiles shaded again from their source (FF2's
+; graphics); the tiles kept at fx_w + $90 (tile, canonical, palette) for the way back
+fx_rsh:     and a
+            jr z, .back
+            call fx_slot
+            ld a, e
+            ld [fx_ds], a
+            call fx_dbox
+            ldh a, [is_cgb]
+            and a
+            jr z, .dmg
+            ld de, pal_buf + 8 * 4          ; (the Color: palette 4, the cells to it)
+            ld a, $0F
+            FAR BTL2_BANK, bs_rgb
+            xor a
+            FAR BTL2_BANK, bs_rgb
+            ld a, $0F
+            FAR BTL2_BANK, bs_rgb
+            ld a, $30
+            FAR BTL2_BANK, bs_rgb
+            call pal_upd
+            xor a
+.cr:        ld [fz + 2], a
+            ld c, 0
+.cc:        ld a, [fz + 2]
+            call fx_dcell
+            ld a, 1
+            ldh [rVBK], a
+            ld a, 4
+            call fx_vwr
+            xor a
+            ldh [rVBK], a
+            inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .cc
+            ld a, [fz + 2]
+            inc a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .cr
+            ret
+.dmg:       xor a                           ; (the plain Game Boy: each tile once)
+            ld [fx_w + $8F], a
+.r:         ld [fz + 2], a
+            ld c, 0
+.c:         ld a, [fz + 2]
+            call fx_dcell
+            call fx_vrd
+            cp BS_MBLANK
+            jr nc, .n
+            ld [fz + 3], a
+            ld a, [fx_w + $8F]              ; (already done?)
+            ld b, a
+            ld hl, fx_w + $90
+.f:         ld a, b
+            and a
+            jr z, .new
+            ld a, [fz + 3]
+            cp [hl]
+            jr z, .n
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr .f
+.new:       ld a, [fx_w + $8F]
+            cp 24
+            jr nc, .n
+            push hl
+            push bc
+            ld a, [fz + 2]
+            call fx_csrc
+            pop de
+            pop hl
+            ld c, e
+            and a
+            jr z, .n
+            ld e, a
+            ld a, [fx_w + $8F]
+            inc a
+            ld [fx_w + $8F], a
+            ld a, [fz + 3]
+            ld [hl+], a
+            ld a, e
+            ld [hl+], a
+            ld [hl], b
+            push bc
+            ld b, 2
+            ld c, $FF
+            call fx_tsrc
+            ld a, [fz + 3]
+            call fx_t9000
+            ld d, h
+            ld e, l
+            ld hl, rowbuf
+            ld bc, 16
+            call vram_copy
+            pop bc
+.n:         inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ld a, [fz + 2]
+            inc a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .r
+            ret
+.back:      ldh a, [is_cgb]
+            and a
+            ret nz
+            ld a, [fx_w + $8F]
+            and a
+            ret z
+            ld hl, fx_w + $90
+.b:         push af
+            ld a, [hl+]
+            ld [fz + 3], a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld b, a
+            push hl
+            ld c, $FF
+            ld a, d
+            call fx_tsrc
+            ld a, [fz + 3]
+            call fx_t9000
+            ld d, h
+            ld e, l
+            ld hl, rowbuf
+            ld bc, 16
+            call vram_copy
+            pop hl
+            pop af
+            dec a
+            jr nz, .b
+            ret

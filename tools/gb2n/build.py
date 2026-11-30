@@ -2,7 +2,7 @@
 pipeline makes (tools/gb2/build.py: build/ff2_en.nes). Game data is read from that ROM here, at build
 time; nothing of the game is kept in this repository.
 
-usage: python3 tools/gb2n/build.py [--nes build/ff2_en.nes] [--save PAGE.bin] [--out build/ff2n.gb]
+usage: python3 tools/gb2n/build.py [--nes build/ff2_en.nes] [--save PAGE.bin] [--out "build/Final Fantasy II.gb"]
   --save: a 768-byte FF2 save page ($6000-$62FF) to start the menus with (test builds)
 
 Bank layout:
@@ -256,7 +256,7 @@ def place(banks, bank, addr, blob):
 def main():
     a = sys.argv[1:]
     nes = a[a.index('--nes') + 1] if '--nes' in a else os.path.join(ROOT, 'build', 'ff2_en.nes')
-    out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'build', 'ff2n.gb')
+    out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'build', 'Final Fantasy II.gb')
     save = open(a[a.index('--save') + 1], 'rb').read() if '--save' in a else bytes(0x300)
     assert len(save) == 0x300, 'a save page is 768 bytes'
     rom = Rom(nes)

@@ -40,12 +40,15 @@ bs_two:     ds 2            ; the names window: two-line names; drawing (bit 7) 
 c_look:     ds 4            ; FF2's graphics type (0 normal, 1 mini, 2 toad) | 4 stone
 c_bub:      ds 4            ; the status bubble (0B/92E5: 0-6, $FF none)
 c_bld:      ds 4            ;   the one whose tiles are loaded
+bs_ntile:   ds 1            ; the monster tiles loaded (0 .. bs_ntile - 1; the next free one)
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
 ; are shown, the battle's song, a fade in, the party comes in from the right
 bs_open:    xor a
             ld [fx_act], a
+            ld a, $36
+            ld [fx_w + $F6], a              ; (fx.s fx_dmgb)
             call bs_fadeout
             call bs_lcdoff
             ld a, [b_id]                    ; (a Super Game Boy: the battle's colours)
@@ -186,6 +189,7 @@ bs_open:    xor a
 ; ---- the battle over: fade out, the field takes over (it loads its map again)
 bs_leave:   xor a
             ld [bub_on], a
+            ld [dmg_spl], a                 ; (the plain Game Boy's split off)
             call bs_fadeout
             call bs_lcdoff
             xor a
@@ -470,6 +474,8 @@ bs_mtiles:  ld hl, heap
             ld [bs_i], a
             cp 8
             jp nz, .slot
+            ld a, [bs_n]                    ; (kept: the next free tile, for fx.s's death copies)
+            ld [bs_ntile], a
             ret
 ; the boss block's palette (0B/9216 + 9 (class - 9)): block (row / 2) x (width / 2) + column / 2
 bs_bpal:    push bc
@@ -2285,6 +2291,7 @@ bs_queue:   ld a, [b_msgq]
             add hl, de
             set 7, [hl]
             ld a, e
+            ld b, 2
             call bs_mgone
             ld hl, b_left
             dec [hl]
@@ -2397,59 +2404,9 @@ bs_mname:   and 3
             ld [de], a
             ret
 ; A = slot: the monster taken off the battlefield (its cells blank, row by row)
-bs_mgone:   ld e, a
-            ld d, 0
-            ld hl, b_w
-            add hl, de
-            ld a, [hl]
-            ld [z_00 + 2], a
-            ld hl, b_h
-            add hl, de
-            ld a, [hl]
-            ld [z_00 + 3], a
-            ld hl, b_x
-            add hl, de
-            ld a, [hl]
-            ld [z_00 + 4], a
-            ld hl, b_y
-            add hl, de
-            ld l, [hl]
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld a, [z_00 + 4]
-            ld e, a
-            ld d, $98
-            add hl, de
-            push hl
-            ld hl, bs_line + 20             ; a row of blanks
-            ld b, 20
-            ld a, BS_MBLANK
-.f:         ld [hl+], a
-            dec b
-            jr nz, .f
-            pop de                          ; DE = the first cell
-.r:         push de
-            ld hl, bs_line + 20
-            ld a, [z_00 + 2]
-            ld c, a
-            ld b, 0
-            call vram_copy
-            call wait_frame
-            pop de
-            ld a, [z_00 + 3]
-            dec a
-            ld [z_00 + 3], a
-            ret z
-            ld a, e
-            add a, 32
-            ld e, a
-            jr nc, .r
-            inc d
-            jr .r
+; A = a slot, B = the kind (1 killed, 2 ran away): FF2's death (0B/A970: fx.s fx_die)
+bs_mgone:   FAR FX_BANK, fx_die
+            ret
 
 ; ---- 0C/A98C: an action shown (style A): attacker > target / hits or spell / damage or Miss /
 ; the messages; the monsters killed taken off (0C/AAA7); the windows back
@@ -2686,6 +2643,7 @@ bs_kill:    ld a, [z_E1]
             ld [hl], $80
             ld a, [z_27]
             sub 4
+            ld b, 1
             call bs_mgone
             ld hl, b_left
             dec [hl]

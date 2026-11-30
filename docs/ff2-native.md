@@ -286,6 +286,21 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Found on the way: MP for a spell on all targets was charged per target (FF2: once; its $2B set
     after the animation); build.py place() appended data after a short code bank instead of at its
     address (padded now, and data over code refused).
+- 2026-11-30: **FF2's touches made exact** (owner: "match FF2 exactly"):
+  - Monster deaths as 0B/A970: the curtain of FF2's six dither strips (09/9A80-9ADF) sliding down a
+    row every 4 frames, the rows erased six steps behind, its sound (killed 4, ran away $0E, inside an
+    animation none). FF2 draws the strips with 36 sprites; here they are put into copies of the
+    cells' tiles (Color: VRAM bank 1; plain Game Boy: the tiles past the battle's), the same picture
+    with no flicker. Bosses: their palettes faded in 4 steps of 6 frames (sound 5; the plain Game Boy
+    through its BGP split). The Emperor: the music stopped, sound 6, his tiles eaten away by FF2's
+    masks in seven passes, eight tiles a frame, the field jittering a pixel (0B/AAEE).
+  - Spells 18-20 shake the field ($39 is the battlefield's scroll, not colour emphasis: 0B/93B6's
+    table), 7 shows the monster in the battle's window palette (0B/A216 palette 3) before it dies, 5,
+    6, 7, 16 and 17 kill their monster inside the animation (0B/A951), the falling drops (21) replay
+    their sound every step (0B/BE5B). Thunder's blackout of the backdrop picture (0B/B9B4) has
+    nothing to black out in this layout.
+  - Effects one line lower (FF2's sprites show a line below their y).
+  - The ROM is built as `build/Final Fantasy II.gb` (owner); the FFE Builder writes the same name.
   - Name entry: two pages of 40 letters, a row between, SELECT the other page, the name in fixed
     places with a gold dash under the one being written. Plain Game Boy menus in four shades (darker
     portraits readable).
