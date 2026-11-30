@@ -169,9 +169,10 @@ work remaining, scope and plan. Commit and push it with the work.
   Plant objects / badniks (breakable walls, corkscrews, puzzle parts, pipes, doors, moving blocks...).
   Then (owner: lag, "levels get ruined as you go along"): tile queue overflow (dropped uploads), a
   freeze at level tops (unsigned row compare), rows past 255, a palette borrow that recoloured the HUD
-  all fixed; a step's average time down a third, lag frames per minute 1-13 (was up to 162).
-  Next: zero lag (animation scripts precompiled, object loop), then Cosmic Casino onward, bosses,
-  capsule, results, sound. Details: `docs/spa-plan.md` "Status".
+  all fixed; then 8-bit slot counts wrapping (sky cells reused while on screen) and the push-box loop
+  count lost (freezes near level bottoms) fixed; lag frames now 0 a minute on every level checked but
+  NSI 2 (1, at top speed through the loop); 0 wrong background cells.
+  Next: Cosmic Casino onward, bosses, capsule, results, sound. Details: `docs/spa-plan.md` "Status".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

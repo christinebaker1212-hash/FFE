@@ -135,6 +135,18 @@ the owner's ROM byte for byte.
   16-tile collision cache, the ring animation only for ring tiles the drawn map uses, the line
   writer in two passes. Checked: SameBoy VRAM vs the converter's cells every 30 frames of bot play
   on levels 0-7 and 9-11: 0 wrong cells; lag frames per minute of play 1-13 (was up to 162).
+- 2026-11-30 (later, second pass): more background faults found with new checks (SameBoy VRAM against
+  the converter every 30 frames; an in-ROM recount of every tile slot's uses each step, `--refchk`):
+  - a slot's use count was 8 bits: a cell on more than 255 map places (sky) wrapped it, the slot was
+    taken for another cell while still on screen. The count now sticks at 255;
+  - the player's push-box checks lost their loop count to the position compare: below Y 256 they
+    walked 255 records of memory (multi-frame freezes near levels' bottoms, and phantom pushes).
+  Speed: drawn region 27 x 25 (3-cell margin) and a long step may leave up to two lines for the next
+  (bursts like loops), objects' lists read every second step and at most two loaded a step, sprite
+  frames found by a build-time table (no binary search / cache scan), frame cache round robin, ring
+  animation spread over the 4 steps of a frame, line writer / line release tightened.
+  Result (bot play, a minute a level, SameBoy): 0 wrong background cells on levels 0-7 and 9-11; lag
+  frames 0 on every level but Neo South Island 2 (1 a minute, rolling through the loop at top speed).
 ### Work list (kept current)
 - Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
   (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge
