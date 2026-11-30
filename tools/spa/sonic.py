@@ -269,3 +269,83 @@ def coll_lines(rom):
         bank[256 * n + 2:256 * n + 66] = rom.b[a:a + 64]
         bank[256 * n + 66:256 * n + 130] = rom.b[b:b + 64]
     return bank
+
+
+# ---- the sprite collection (every sprite of the game, for the objects): each sprite composed from
+# its tiles (one palette: colours 1-3) and cut into 8x16 cells on the grid needing the fewest.
+# Banks (from COLL_BANK): bank 0 = the directory: $4000 + 2 n: the sprites' collection offsets,
+# sorted (n < NCOLL; for a binary search); $5000 + 4 n: bank (from COLL_BANK + 1), address (2),
+# cell count; each sprite's data: its cells' dy, dx (signed), then their tiles (32 bytes each).
+SPR_COLL = 0x000296
+SPR_COLL_END = 0x00CB34
+
+
+def collection_offsets(rom):
+    o, out = SPR_COLL, []
+    while o < SPR_COLL_END:
+        out.append(o)
+        cnt = rom.u16(o)
+        p, k = o + 2, 0
+        while k < cnt:
+            if rom.u16(p) == 0xFFFF:
+                k += rom.u16(p + 2)
+                p += 8
+            else:
+                k += 1
+                p += 4
+        o = p
+    return out
+
+
+def sprite_cells(rom, o):
+    """[(dy, dx, 16 rows of 8 indices)] of the collection sprite at o"""
+    px = {}
+    for t, x, y in sprite_list(rom, o):
+        tp = rom.tile_px(rom.b[SPR_TILES + 16 * t:SPR_TILES + 16 * t + 16])
+        for yy in range(8):
+            for xx in range(8):
+                if tp[yy][xx]:
+                    px[(x + xx, y + yy)] = tp[yy][xx]
+    if not px:
+        return []
+    best = None
+    for ox in range(8):
+        for oy in range(16):
+            d = {}
+            for (x, y) in px:
+                d.setdefault(((x - ox) // 8, (y - oy) // 16), 0)
+            lines = Counter(cy for (cx, cy) in d)
+            v = (len(d), max(lines.values()), oy, ox)
+            if best is None or v < best[0]:
+                best = (v, ox, oy, d)
+    _, ox, oy, d = best
+    out = []
+    for (cx, cy) in sorted(d, key=lambda t: (t[1], t[0])):
+        x0, y0 = cx * 8 + ox, cy * 16 + oy
+        rows = [[px.get((x0 + x, y0 + y), 0) for x in range(8)] for y in range(16)]
+        out.append((y0, x0, rows))
+    return out
+
+
+def collection_banks(rom):
+    offs = collection_offsets(rom)
+    dirb = bytearray(0x4000)
+    assert len(offs) <= 0x800
+    data = [bytearray()]
+    for n, o in enumerate(offs):
+        dirb[2 * n:2 * n + 2] = struct.pack('<H', o)
+        cells = sprite_cells(rom, o)
+        blob = bytearray()
+        for dy, dx, rows in cells:
+            blob += bytes([dy & 255, dx & 255])
+        pad = (-(len(data[-1]) + len(blob))) % 16        # (tiles 16-byte aligned for the DMA)
+        size = len(blob) + pad + 32 * len(cells)
+        if len(data[-1]) + size > 0x4000:
+            data.append(bytearray())
+            pad = (-len(blob)) % 16
+        a = 0x4000 + len(data[-1])
+        dirb[0x1000 + 4 * n:0x1004 + 4 * n] = bytes([len(data) - 1, a & 255, a >> 8, len(cells)])
+        data[-1] += blob + bytes(pad)
+        for dy, dx, rows in cells:
+            data[-1] += gb_rows(rows)
+    return [dirb] + data, len(offs)

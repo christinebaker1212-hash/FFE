@@ -17,7 +17,11 @@ P_YSP      = PL + $1C
 P_ANI      = PL + $1E              ; animation script (2; $FFFF: the angled frames)
 P_ANT      = PL + $22              ; its timer (high byte: frames)
 P_PLANE    = PL + $29
-P_BOX      = PL + $2E              ; hit box: 0 standing, 1 rolling, 2 spindash, 3 crouching
+P_BOX      = PL + $4C              ; hit box: 0 standing, 1 rolling, 2 spindash, 3 crouching
+P_BODY     = PL + $2E              ; the body / attack boxes (original addresses, 4 bytes)
+P_ATK      = PL + $32
+P_INV      = PL + $3E              ; invulnerability (word)
+EXPLODE    = $39F768               ; AniScr_39F768: the explosion
 P_HW       = PL + $36
 P_HH       = PL + $37
 P_PX       = PL + $38              ; position at the end of the last frame (2 + 2)
@@ -32,3 +36,9 @@ P_FRT      = PL + $4B
 
 T_SPDASH   = T_OBJPAL + $40        ; SpindashSpeed (9 words)
 
+
+HB_STAND   = $939E                 ; the player's boxes (original addresses $39xxxx)
+HB_ROLL    = $93A4
+HB_SPDASH  = $93AA
+HB_SPATK   = $93B0
+HB_CROUCH  = $93B6

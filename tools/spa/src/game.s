@@ -86,6 +86,7 @@ level_load: call lcd_off
             call bg_pals
             call cells_init
             call ring_init
+            call obj_level_init
             call oam_init
             call bank_plr
             call plr_init
@@ -113,7 +114,9 @@ level_load: call lcd_off
 ; ---- the game step
 game_loop:  call wait_vbl
             call hram_dma                   ; the step's VRAM work, in the V-Blank
+            call pal_vbl
             call spr_upload
+            call fc_upload
             call flush
             call map_copy                   ; (after every general DMA: one would stop it)
             call set_scroll
@@ -122,6 +125,9 @@ game_loop:  call wait_vbl
             call pad_ngp
             call plr_frame
             call bank0x
+            ld hl, fc_tick
+            inc [hl]
+            call obj_tick
             call ring_coll
             call ring_anim
             call death_chk

@@ -27,6 +27,9 @@ plr_init:   ld hl, PL
             ld [P_HW], a
             ld a, 13
             ld [P_HH], a
+            ld hl, HB_STAND
+            ld de, 0
+            call hb_store
             ld a, $FF
             ld [P_ANI], a
             ld [P_ANI + 1], a
@@ -626,18 +629,58 @@ setup_ani:  ld a, [P_ANI + 1]
             cp $FF
             jr nz, .scr
             call ani_angled
-            jp cam_follow
+            call cam_follow
+            jr plr_tail
 .scr:       call ani_run
             jr nc, .c
             call ani_off
-.c:         jp cam_follow
+.c:         call cam_follow
+; the step's end (DoPlrMainAction's tail): CheckInvinc (+3E down; at 0 invincibility ends), the
+; hurt timer +48 down
+plr_tail:   ld hl, P_INV
+            ld a, [hl+]
+            or [hl]
+            jr z, .h
+            dec hl
+            ld a, [hl]
+            sub 1
+            ld [hl+], a
+            ld a, [hl]
+            sbc 0
+            ld [hl-], a
+            or [hl]
+            jr nz, .h
+            ld hl, P_FL                     ; (ran out: invincibility off, its attack box too
+            bit 6, [hl]                     ;   unless rolling)
+            jr z, .h
+            res 6, [hl]
+            ld a, [P_BOX]
+            cp 1
+            jr z, .h
+            cp 2
+            jr z, .h
+            ld hl, P_ATK
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+.h:         ld hl, P_HURT
+            ld a, [hl]
+            and a
+            ret z
+            dec [hl]
+            ret
 
 ; ---- hit boxes
 hb_unroll:  ld a, [P_BOX]
             and a
             ret z
-            xor a
+hb_set0:    xor a
             ld [P_BOX], a
+            ld hl, HB_STAND                 ; (body HbBdy_39939E, no attack box)
+            ld de, 0
+            call hb_store
             ld a, 7
             ld [P_HW], a
             ld a, 13
@@ -657,6 +700,17 @@ hb_small:   ld a, [P_BOX]
             ret z
             ld a, b
             ld [P_BOX], a
+            ld hl, HB_ROLL                  ; rolling: body = attack HbBdy_3993A4; spindash
+            ld de, HB_ROLL                  ;   HbBdy_3993AA / HbAtk_3993B0; crouching HbBdy_3993B6
+            dec a
+            jr z, .s
+            ld hl, HB_SPDASH
+            ld de, HB_SPATK
+            dec a
+            jr z, .s
+            ld hl, HB_CROUCH
+            ld de, 0
+.s:         call hb_store
             ld hl, P_FL
             set 2, [hl]
             ld a, 7
@@ -668,6 +722,46 @@ hb_small:   ld a, [P_BOX]
             ld [P_HH], a
             ld hl, -3
             jp y_addhl
+
+; P_BODY = $39:HL, P_ATK = $39:DE (DE 0: none)
+hb_store:   ld a, l
+            ld [P_BODY], a
+            ld a, h
+            ld [P_BODY + 1], a
+            ld a, $39
+            ld [P_BODY + 2], a
+            ld a, e
+            ld [P_ATK], a
+            ld a, d
+            ld [P_ATK + 1], a
+            or e
+            jr z, .z
+            ld a, $39
+.z:         ld [P_ATK + 2], a
+            ret
+
+; ---- Plr_Hurt: thrown back (2 against the facing, 6 up), no control until the ground (+48 60)
+p_hurt:     ld hl, ANI_HURT
+            call set_ani
+            ld a, 5
+            ld [P_MOVE], a
+            ld hl, -$200
+            ld a, [P_SF]
+            bit 7, a
+            jr z, .s
+            ld hl, $200
+.s:         ld a, l
+            ld [P_XSP], a
+            ld a, h
+            ld [P_XSP + 1], a
+            xor a
+            ld [P_YSP], a
+            ld a, 6
+            ld [P_YSP + 1], a
+            call hb_unroll
+            ld a, 60
+            ld [P_HURT], a
+            jp p_leave
 
 ; ---- Plr_DefaultAni
 def_ani:    xor a
@@ -2023,7 +2117,19 @@ p_leave:    call set_air
             xor a
             ld [P_MOVE], a
             call ani_off
-p_float:    call air_drag
+p_float:    ld hl, P_FL                     ; Plr_Rebound (bit 3, from a badnik): up at $6C0
+            bit 3, [hl]
+            jr z, .nr
+            res 3, [hl]
+            ld hl, p_float
+            call set_state
+            xor a
+            ld [P_YSP], a
+            ld a, $06
+            ld [P_YSP + 1], a
+            ld a, $C0
+            ld [P_YSP], a
+.nr:        call air_drag
             ld a, [P_YSP]                   ; gravity $80, at most -$F00
             sub $80
             ld [P_YSP], a
@@ -2041,7 +2147,26 @@ p_float:    call air_drag
             ld [P_YSP + 1], a
 .g:         call on_ground
             jr nc, .air
-            call land_speed
+            ld a, [P_MOVE]                  ; landing hurt: control back, 60 frames invulnerable
+            cp 5
+            jr nz, .nh
+            xor a
+            ld [P_HURT], a
+            ld [P_MOVE], a
+            ld hl, P_XSP
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld a, [P_INV + 1]
+            and a
+            jr nz, .nh
+            ld a, [P_INV]
+            cp 60
+            jr nc, .nh
+            ld a, 60
+            ld [P_INV], a
+.nh:        call land_speed
             ld hl, p_walk
             call set_state
             ld a, [jhold]

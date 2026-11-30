@@ -25,6 +25,8 @@ Fixed data: bank 1 $7000-$7FFF with the player's code (sine, arc tangent, Sonic'
 palettes; tools/spa/sonic.py), bank 3 the collision lines, banks 4-7 Sonic's sprite frames.
 """
 import os
+import re
+import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +62,49 @@ def gb_tile(px, pal):
             hi |= (v >> 1) << (7 - x)
         out += bytes([lo, hi])
     return bytes(out)
+
+
+OBJPTRLIST = 0x19F584                              # ObjectPtrList (121 object structures)
+LVLOBJLIST = 0x19F796                              # LvlObjList (13 levels)
+
+
+def cached(name, rom, fn):
+    """fn() cached in build/spa_cache by the ROM and the tools' sources"""
+    import hashlib
+    import pickle
+    h = hashlib.sha1()
+    for f in ('sonic.py', 'rom.py'):
+        h.update(open(os.path.join(HERE, f), 'rb').read())
+    h.update(rom.b[:0x1000] + name.encode())
+    cdir = os.path.join(ROOT, 'build', 'spa_cache')
+    cf = os.path.join(cdir, '%s_%s.pkl' % (name, h.hexdigest()[:16]))
+    if os.path.exists(cf):
+        return pickle.load(open(cf, 'rb'))
+    v = fn()
+    os.makedirs(cdir, exist_ok=True)
+    pickle.dump(v, open(cf, 'wb'))
+    return v
+
+
+def ngp_chunks(rom):
+    """the 16 KB chunks of the original ROM copied whole: object structures, scripts, hit boxes
+    ($190000-$1EFFFF), the level object lists, the palette collection; an original pointer
+    P ($2xxxxx) is then in GBC bank CHUNKMAP[(P - $200000) >> 14] at $4000 + (P & $3FFF)"""
+    cs = set(range(0x190000 >> 14, 0x1F0000 >> 14))
+    cs.add(0x03C748 >> 14)
+    cs.add((0x03C748 + 6 * 1024) >> 14)
+    for i in range(13):
+        o = rom.ptr(LVLOBJLIST + 4 * i)
+        w, h = rom.b[o], rom.b[o + 1]
+        end = o + 2 + 2 * w * h
+        for k in range(w * h):                     # (the screens' lists after the pointers)
+            off = rom.u16(o + 2 + 2 * k)
+            if off:
+                p = o + 2 + off
+                end = max(end, p + 2 + 10 * rom.b[p + 1])
+        for c in range(o >> 14, (end >> 14) + 1):
+            cs.add(c)
+    return sorted(cs)
 
 
 class _Off:
@@ -235,20 +280,39 @@ def main():
         hdr_banks.append(nxt)
         nxt = nxt2
     src = ''.join(open(os.path.join(HERE, 'src', f)).read() + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
         font += sonic.gb_rows(px)
     scripts, sstart = sonic.compile_scripts(rom)
     sbanks, most = sonic.sprite_banks(rom)
-    syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'START_LEVEL': 0 if only else first,
+    cbanks, ncoll = cached('coll', rom, lambda: sonic.collection_banks(rom))
+    coll_bank = nxt                                  # the sprite collection after the levels
+    nxt += len(cbanks)
+    chunks = ngp_chunks(rom)                         # original data, by 16 KB chunk
+    chunkmap = bytearray(128)
+    for k, c in enumerate(chunks):
+        chunkmap[c] = nxt + k
+    ngp_bank = nxt
+    nxt += len(chunks)
+    lol = [rom.u32(LVLOBJLIST + 4 * i) for i in range(13)]
+    syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll,
+            'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
+            'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
+            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + 0xA00, 'T_OBJPAL': TAB + 0xC00}
     for n, o in sstart.items():
         syms['ANI_' + n.upper()] = TAB + 0xA00 + o
     r = asm(src, syms=syms)
+    code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
+                  if re.match(r'^ngp_[0-9A-F]{6}$', n))
+    if code:                                        # our routines by original address (code_find)
+        syms['NGPCODE'] = b''.join(struct.pack('<I', o)[:3] + struct.pack('<HB', a, b)
+                                   for o, a, b in code) + b'\xff\xff'
+        r = asm(src, syms=syms)
     banks = dict(r.banks)
     b1 = bytearray(banks[1]) + bytes(0x4000 - len(banks[1]))
     assert not any(b1[TAB - 0x4000:]), 'bank 1 code runs into the tables at $%04X' % TAB
@@ -277,6 +341,10 @@ def main():
         banks[SPR_BANK + k] = d
     for k, v in lb.items():
         banks[k] = bytearray(v)
+    for k, d in enumerate(cbanks):
+        banks[coll_bank + k] = bytearray(d)
+    for k, c in enumerate(chunks):
+        banks[ngp_bank + k] = bytearray(rom.b[c << 14:(c + 1) << 14])
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
           (len(sbanks) - 1, most, len(scripts)))
     size = 2

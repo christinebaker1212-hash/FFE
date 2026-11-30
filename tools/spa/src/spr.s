@@ -252,7 +252,8 @@ spr_build:  ld a, [plr_spr + 1]
             srl a
             cp b
             jp c, .e
-.hide:      ld a, e                         ; the rest hidden
+.hide:      call spr_objs                   ; the objects' sprites
+.hide2:     ld a, e                         ; the rest hidden
             cp 160
             ret nc
             xor a
@@ -261,7 +262,7 @@ spr_build:  ld a, [plr_spr + 1]
             inc de
             inc de
             inc de
-            jr .hide
+            jr .hide2
 
 spr_end:
 
