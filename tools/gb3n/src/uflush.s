@@ -116,7 +116,9 @@ uf_prep0:   xor a
             ld [uf_rm + 1], a
             ld a, 3
             ld [uf_rm + 2], a
+            call hb_up                      ; (bank 1's tiles in the fade's lines too: H-Blank DMA)
             call fi_pre9                    ; (the fade-in's first step in the fade's last frame; black)
+            call hb_upb                     ; (black: the rest in the lines too)
             ld a, 2
             ldh [rSVBK], a
             ld a, 1                         ; (bank 1's tiles by the V-Blank meanwhile, from its start:
@@ -1899,6 +1901,130 @@ uf_vroom:   di
             pop bc
             jr uf_vroom
 
+; (uf_prep's plain send, from the field while its fade runs) bank 1's tiles by H-Blank DMA in the frame's
+; visible lines - 16 bytes a line, 144 blocks a frame, besides the V-Blank's copies (uf_vup) - those the
+; field's held sprites leave free (UF_BUSY). Safe here only: nothing switches the WRAM bank during the
+; lines (the field has no window gradient - its line handler does - and the sound keeps WRAM 0), and each
+; run ends by line 140, before the V-Blank's own DMAs. Until the fade's last step (fd_n 1)
+hb_up:      xor a
+            jr hb_go
+; (the same once black - the fade's last step shown, the fade-in's not yet: every byte, the sprites
+; unseen too) until the bitmap is empty
+hb_upb:     ld a, 1
+hb_go:      ld [hb_m], a
+            ld a, [wp_on]
+            and a
+            ret nz
+.l:         ld a, [hb_m]
+            and a
+            jr nz, .w
+            ld a, [fd_n]
+            cp 2
+            ret c
+.w:         ldh a, [rLY]                    ; (a frame's start: lines 0-99)
+            cp 100
+            jr c, .go
+            cp 144
+            call c, wait_vbl
+.wv:        ldh a, [rLY]                    ; (the V-Blank's end: line 0)
+            cp 144
+            jr nc, .wv
+            jr .l
+.go:        di
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, UF_DBM                   ; the first byte to send: marked, its tiles not busy
+            ld b, 0
+.t:         ld a, [hl]
+            and a
+            jr z, .tn
+            ld a, [hb_m]
+            and a
+            jr nz, .run
+            push hl
+            ld de, UF_BUSY + 9 - UF_DBM
+            add hl, de
+            ld a, [hl]
+            pop hl
+            and a
+            jr z, .run
+.tn:        inc hl
+            inc b
+            ld a, b
+            cp 23
+            jr nz, .t
+            ei                              ; (none: the rest by the V-Blank's copies / the send)
+            ret
+.run:       ld c, b                         ; C = the first byte, E = bytes (up to the lines left / 8)
+            ldh a, [rLY]
+            ld d, a
+            ld a, 136
+            sub d
+            srl a
+            srl a
+            srl a
+            ld d, a                         ; D = the most bytes (8 lines each)
+            ld e, 0
+.cn:        ld a, e
+            cp d
+            jr nc, .cd
+            ld a, [hl]
+            and a
+            jr z, .cd
+            ld a, [hb_m]
+            and a
+            jr nz, .cs
+            push hl
+            push de
+            ld de, UF_BUSY + 9 - UF_DBM
+            add hl, de
+            ld a, [hl]
+            pop de
+            pop hl
+            and a
+            jr nz, .cd
+.cs:        ld [hl], 0                      ; (marked sent)
+            inc hl
+            inc e
+            ld a, c
+            add a, e
+            cp 23
+            jr nz, .cn
+.cd:        ld a, e
+            and a
+            jr z, .ex
+            call uf_s128                    ; the source (its WRAM bank selected: kept there till done)
+            ld a, c
+            rrca
+            and $80
+            add a, low(16 * U_T0)
+            ldh [rHDMA4], a
+            ld a, c
+            srl a
+            adc a, high($8000 + 16 * U_T0)
+            ldh [rHDMA3], a
+            ld a, 1                         ; (VRAM bank 1 kept till the last block: each block goes
+            ldh [rVBK], a                   ;   to the bank selected when it is copied)
+            ld a, e                         ; 8 E blocks, a line each: H-Blank mode
+            add a, a
+            add a, a
+            add a, a
+            dec a
+            or $80
+            ldh [rHDMA5], a
+            ei
+.hw:        ldh a, [rHDMA5]                 ; (done: $FF)
+            inc a
+            jr nz, .hw
+            ldh [rVBK], a
+            ld a, 2
+            ldh [rSVBK], a
+            jr .l
+.ex:        ei
+            ld a, 2
+            ldh [rSVBK], a
+            ret
+
 ; the pool tiles' DMA source (HDMA1-2) and its WRAM bank (selected): U_BUF (WRAM 7) + 128 C (uf_s128: C a
 ; bitmap byte, 8 tiles) or + 16 C (uf_s16: C a tile); with uf_cm set the kept main menu's copy instead (WRAM 4
 ; MC_BUF + 1152: mc_put leaves the tiles there and sends them from there; mc_step9 copies them back to U_BUF
@@ -2424,7 +2550,10 @@ uf_pics:    ld b, 0
 ; pool tiles it lacks in what is left of this V-Blank (the flip then has little to send), then a
 ; background fade's step (fd_tick). Bitmap bytes of 8 tiles; not while a send runs (hufl bit 1), nothing
 ; marked (bit 0), nothing shown yet (U_BUF $D000 in WRAM 7, pool tiles from U_T0 $48: ui.s)
-uf_vblb:    ld a, 154                       ; (ending inside line 153: the handler's last VRAM work;
+uf_vblb:    ei                              ; (the line interrupts on: copies that run on into the
+                                            ;   frame's first lines held the gradient's first line
+                                            ;   back - a line of the window's top shown a line late)
+            ld a, 154                       ; (ending inside line 153: the handler's last VRAM work;
                                             ;   the fades' palettes went in before it)
             ld [uf_vend], a
             call uf_vup
@@ -2785,8 +2914,12 @@ fd_close:   ld a, [menu_on]
             ld e, a
             ld a, [fp_dst + 1]
             ld d, a
+            ld a, 1                         ; (black: by H-Blank DMA too - main.s vc_hb)
+            ld [vc_blk], a
             xor a
             call vcopyx
+            xor a
+            ld [vc_blk], a
 .x:         pop af
             ldh [rSVBK], a
             ret
@@ -2853,12 +2986,15 @@ gr_swap9:   ld a, [wp_on]
 ; (ui.s u_closeb, black) the field's sprite tiles (its people, the party's leader, the vehicles) into VRAM
 ; bank 1: every copy first, chained in the V-Blanks (vc_win), then vcopy's mirror of them all (made after
 ; each copy, it ran past the V-Blank: a V-Blank for each of the field's people at every close)
-fld_gfx:    ld a, 1
+fld_gfx:    ld a, [uf_dark]                 ; (black: the copies by H-Blank DMA too - main.s vc_hb)
+            ld [vc_blk], a
+            ld a, 1
             call .p
             ld a, 2
             call .p
             xor a
             ld [vc_mode], a
+            ld [vc_blk], a
             ret
 .p:         ld [vc_mode], a
             call npc_gfx
@@ -3057,6 +3193,10 @@ fd_prep:    ld a, [q_n]                     ; (from the field: its VRAM queue em
             ld de, u_palt
             ld bc, 128
             call memcpy
+            ld a, [wp_on]                   ; (no window gradient showing - the field: no ramps)
+            cp 2
+            ld a, 0
+            jr nz, .l0
             ld a, [u_gnr]                   ; the ramps in use (as u_grramp)
             and a
             jr nz, .l1
@@ -3067,6 +3207,8 @@ fd_prep:    ld a, [q_n]                     ; (from the field: its VRAM queue em
 .l0:        ld e, a
             add a, a
             ld b, a                         ; (2 bytes each: WRAM 2 -> WRAM 6)
+            ld a, 6
+            jr z, .rz
             ld hl, GR_BASE
             ld c, low(FD_RB)
 .rb:        ld a, 2
@@ -3084,6 +3226,8 @@ fd_prep:    ld a, [q_n]                     ; (from the field: its VRAM queue em
             inc c
             dec b
             jr nz, .rb
+            ld a, 6
+.rz:        ldh [rSVBK], a
             ld a, e
             ld [FD_RN], a                   ; (WRAM 6 from here)
             ld hl, pal_sh                   ; the palettes as shown: the steps' source (pal_sh
@@ -3135,63 +3279,82 @@ fd_step:    ld b, a                         ; FD_K = 32 (k - 1) = 32 (2 - A)
             ld a, [FD_RN]
             ld b, a
             jp fd_scl
-; B colours HL -> DE (RGB555) x k / 4 by FD_TAB + FD_K (as ui.s u_scale; WRAM 6 selected)
-fd_scl:     ld a, [hl+]
-            ld [FD_C], a
-            ld a, [hl+]
-            ld [FD_C + 1], a
-            push hl
-            push bc
-            ld h, high(FD_TAB)
+; B colours HL -> DE (RGB555) x k / 4 by FD_K (as ui.s u_scale: each component d >> 2, d >> 1,
+; d - d >> 2 - here on the whole colour at once: the shifted bits of one component masked off the next;
+; WRAM 6 selected; B = 0: none)
+fd_scl:     ld a, b
+            and a
+            ret z
+            add a, a
+            add a, l
+            ld [FD_C], a                    ; (L at the end)
             ld a, [FD_K]
+            cp 32
+            jr z, .k2
+            jr nc, .k3
+.k1:        ld a, [hl+]                     ; d >> 2
             ld c, a
-            ld a, [FD_C]                    ; red: bits 0-4
-            and 31
-            or c
-            ld l, a
-            ld b, [hl]
-            ld a, [FD_C + 1]                ; green: bits 5-9
-            and 3
-            add a, a
-            add a, a
-            add a, a
-            ld l, a
-            ld a, [FD_C]
-            swap a
-            rrca
-            and 7
-            or l
-            or c
-            ld l, a
-            ld a, [hl]
-            push af
-            swap a                          ; lo = r | g << 5
-            add a, a
-            and $E0
-            or b
-            ld [de], a
-            inc de
-            pop af
-            srl a                           ; hi = g >> 3 | b << 2
-            srl a
-            srl a
+            ld a, [hl+]
             ld b, a
-            ld a, [FD_C + 1]                ; blue: bits 10-14
-            srl a
-            srl a
-            and 31
-            or c
-            ld l, a
-            ld a, [hl]
-            add a, a
-            add a, a
-            or b
+            srl b
+            rr c
+            srl b
+            rr c
+            ld a, c
+            and $E7
             ld [de], a
             inc de
-            pop bc
-            pop hl
-            dec b
-            jr nz, fd_scl
+            ld a, b
+            and $1C
+            ld [de], a
+            inc de
+            ld a, [FD_C]
+            cp l
+            jr nz, .k1
+            ret
+.k2:        ld a, [hl+]                     ; d >> 1
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            srl b
+            rr c
+            ld a, c
+            and $EF
+            ld [de], a
+            inc de
+            ld a, b
+            and $3D
+            ld [de], a
+            inc de
+            ld a, [FD_C]
+            cp l
+            jr nz, .k2
+            ret
+.k3:        ld a, [hl+]                     ; d - d >> 2 (no borrow between the components)
+            ld c, a
+            ld a, [hl-]
+            ld b, a
+            srl b
+            rr c
+            srl b
+            rr c
+            ld a, b
+            and $1C
+            ld b, a
+            ld a, c
+            and $E7
+            ld c, a
+            ld a, [hl+]
+            sub c
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            sbc a, b
+            ld [de], a
+            inc de
+            ld a, [FD_C]
+            cp l
+            jr nz, .k3
             ret
 ; V-Blank (uf_vblb): the next step every two frames - the palettes into pal_sh, the ramps into
 ; GR_RMPN (wipe.s gr_vbl takes them in), with the line interrupts on (the copies take a few lines);
@@ -3249,12 +3412,13 @@ fd_tick:    ld a, [fd_n]
             inc de
             dec b
             jr nz, .p
-            ld a, [FD_RN]                   ; (L = 128: the ramps)
+            ld a, [FD_RN]                   ; (L = 128: the ramps - none from the field)
             ld c, a
             add a, a
             ld b, a
             ld a, 2
             ldh [rSVBK], a
+            jr z, .r0
             xor a                           ; (no copy while it is written)
             ld [GR_RNEW], a
             ld de, GR_RMPN
@@ -3271,7 +3435,7 @@ fd_tick:    ld a, [fd_n]
             jr nz, .r
             ld a, c
             ld [GR_RNEW], a
-            ld a, 1
+.r0:        ld a, 1
             ldh [pal_dirty], a
             ld a, [fd_n]                    ; the next step worked out now (n 4, 3: steps 1, 2), with
             cp 3                            ;   the line interrupts on, while this one shows
@@ -3318,7 +3482,7 @@ fd_wait:    ld a, [fd_n]
             call wait_vbl
             jr fd_wait
 ; (ui.s u_fadein0) the fade-in from black: pal_sh = u_palt x k / 4 and the ramps (GR_BASE) at the step,
-; k = 1-4, two frames each, as ui.s u_pstep made them - but each step worked out (fd_step, FD_TAB) while
+; k = 1-4, two frames each, as ui.s u_pstep made them - but each step worked out (fd_step) while
 ; the one before shows, and shown by a copy just after the V-Blank: worked out at the step, with a menu's
 ; gradient interrupts it ran past a frame (Config faded in three frames a step)
 fi_run:     ldh a, [rSVBK]
@@ -4109,6 +4273,8 @@ vc_mode:    ds 1                            ; (main.s vcopy: 1 the copies only, 
 uf_pl:      ds 1                            ; (uf_prep's plain send: bank 1's tiles by uf_vup too)
 section wram, $C337                         ; (free: after mc_ok, before btlui.s's $C33A)
 uf_bz:      ds 1                            ; (uf_vup: busy tiles skipped - UF_BUSY)
+hb_m:       ds 1                            ; (hb_up: 0 while the fade runs, 1 once black)
+vc_blk:     ds 1                            ; (main.s vcopy: the screen black - its DMAs in the lines too)
 section wram, $C336                         ; (free: after wipe.s's $C321-$C335, before btlui.s's $C33A)
 mc_ok:      ds 1                            ; (the kept main menu valid: battles, cutscenes, fx_flash use
                                             ;   WRAM 4 / 6 and clear it)

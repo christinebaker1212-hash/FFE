@@ -126,9 +126,8 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             ld a, CODE10                    ; (the menu's sprites out, the field's in: uflush.s fld_spr)
             ld hl, fld_spr
             call far_call
-            xor a
+            xor a                           ; (black: no V-Blank waited for here - a frame lost)
             ld [menu_on], a
-            call wait_vbl
             ld a, 1
             ldh [rSVBK], a
             ld a, [uf_b0]                   ; (VRAM bank 0's pool used: the field's tiles $48-$FF
@@ -158,7 +157,11 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             ld hl, fld_gfx
             call far_call
             call map_pals                   ; (the field's palettes: the fade's target)
-            call menu_pals                  ; (BG / OBJ 4-7: the dialogue window's)
+            di                              ; (not shown: menu_pals marks them due, and a V-Blank
+            call menu_pals                  ;   before the clear below showed them for a frame - the
+            xor a                           ;   party's sprite lit on the black screen)
+            ldh [pal_dirty], a
+            ei                              ; (BG / OBJ 4-7: the dialogue window's)
             call u_sv2
             ld hl, pal_sh
             ld de, u_palt

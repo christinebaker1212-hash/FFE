@@ -123,6 +123,83 @@ section bank 0, $0040
             jp vblank
 section bank 0, $0048
             jp stat_isr
+; (the unused interrupt vectors' room: timer, serial and joypad are never enabled)
+pal_black:  ld hl, pal_sh                   ; all black, shown at the next V-Blank
+            ld de, 128
+            call memclr
+            ld a, 1
+            ldh [pal_dirty], a
+            jp wait_vbl
+; (vcopy's DMA with the screen black - uflush.s fld_gfx at a menu's close: vc_blk) the blocks by H-Blank DMA
+; in the frame's lines, a block a line, ending by line 137 (the V-Blank's own copies after); the source's
+; ROM bank stays mapped - the interrupts off till the last block (the line handler's sound switches banks)
+vc_hb:      ldh a, [rLY]                    ; (a run starts by line 127: 8 blocks at least)
+            cp 128
+            jr c, .go
+            cp 144
+            call c, wait_vbl
+.s:         ldh a, [rLY]                    ; (to the V-Blank's end)
+            cp 144
+            jr nc, .s
+            jr vc_hb
+.go:        ld b, a
+            ld a, 136
+            sub b
+            ld c, a                         ; C = the room (9-136 blocks), 128 at most
+            cp 129
+            jr c, .r
+            ld c, 128
+.r:         ld a, [vc_left]
+            and a
+            jr z, .n                        ; (0 = 256 left)
+            cp c
+            jr nc, .n
+            ld c, a
+.n:         ld a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, d
+            ldh [rHDMA3], a
+            ld a, e
+            ldh [rHDMA4], a
+            ld a, [vc_bank]
+            ldh [rVBK], a
+            di
+            ld a, c
+            dec a
+            or $80
+            ldh [rHDMA5], a
+.w:         ldh a, [rHDMA5]                 ; (done: $FF)
+            inc a
+            jr nz, .w
+            ldh [rVBK], a
+            ei
+            ld a, c                         ; HL, DE += 16 C
+            swap a
+            ld b, a
+            and $F0
+            add a, l
+            ld l, a
+            ld a, b
+            and $0F
+            adc a, h
+            ld h, a
+            ld a, c
+            swap a
+            ld b, a
+            and $F0
+            add a, e
+            ld e, a
+            ld a, b
+            and $0F
+            adc a, d
+            ld d, a
+            ld a, [vc_left]
+            sub c
+            ld [vc_left], a
+            jr nz, vc_hb
+            ret
 section bank 0, $0100
             nop
             jp start
@@ -874,12 +951,6 @@ pal_up:     ld a, $80                       ; (8 bytes a pass: half the V-Blank 
             xor a
             ldh [pal_dirty], a
             ret
-pal_black:  ld hl, pal_sh                   ; all black, shown at the next V-Blank
-            ld de, 128
-            call memclr
-            ld a, 1
-            ldh [pal_dirty], a
-            jp wait_vbl
 
 ; B blocks of 16 bytes HL (ROM) -> DE (VRAM bank A): directly with the LCD off, else by
 ; general-purpose DMA, 64 blocks a V-Blank (B = 0: 256 blocks)
@@ -937,6 +1008,9 @@ vcopy:      cp 1                            ; (VRAM bank 1 sprite tiles: also in
             ret
 .dma:       ld a, b
             ld [vc_left], a
+            ld a, [vc_blk]                  ; (black: in the frame's lines too)
+            and a
+            jp nz, vc_hb
 .d1:        push hl
             push de
             call vc_win                     ; (a V-Blank with room for them: water.s)
