@@ -28,6 +28,9 @@ gr_sgb:     ds 64           ;   list B,
 section wram, $C5C0
 gr_sg:      ds 52           ;   the screen being shown next
 gr_rrgb:    ds 4            ; the ramp's colour (byte 3: $A5 when made)
+section wram, $D900
+gr_lista:   ds $300         ; the two line lists (pages GR_BUF_A, GR_BUF_B)
+gr_listb:   ds $300
 section wram, $C240
 gw_s:       ds 8 * WL_MAX   ; each window: first line, end line, lines, ramp index, step error,
                             ;   palette (8 bytes each, one page)

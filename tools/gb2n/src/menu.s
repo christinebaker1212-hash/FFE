@@ -58,7 +58,11 @@ menu_main:  call cur_reset
             jr nz, .nc
             call config_run
             jr .re
-.nc:        cp 1                            ; Magic
+.nc:        cp 7                            ; Save
+            jr nz, .ns
+            call save_run
+            jr .re
+.ns:        cp 1                            ; Magic
             jr z, .who
             cp 2                            ; Equip
             jr z, .who

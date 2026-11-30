@@ -21,6 +21,7 @@ n24:        ds 3            ; gl_num24's value
 
 cur_x:      ds 1            ; the hand cursor (pixels; $FF: hidden)
 cur_y:      ds 1
+ps_st:      ds 2            ; put_str: its row's first cell
 wl_n:       ds 1            ; windows drawn on the screen being built (the Color's gradient)
 wl:         ds 4 * WL_MAX   ;   x, y, w, h each
 
@@ -48,6 +49,8 @@ ui_boot:    ld a, UIGFX_BANK                ; FF2's font page -> ids $80-$FF
             call far_copy
             call cf_apply                   ; (the window colour from Config)
             call pal_send
+            ld a, 1                         ; (until the field: menus as on the world map)
+            ld [world_map], a
             ld a, TESTSAVE_BANK             ; (test builds: the save page to start with)
             ld hl, $4000
             ld de, save_page
@@ -210,11 +213,26 @@ put_str:    push hl
             ld d, h
             ld e, l
             pop hl
+            ld a, e
+            ld [ps_st], a
+            ld a, d
+            ld [ps_st + 1], a
 .l:         ld a, [hl+]
             and a
             ret z
+            cp $01                          ; ($01: the next row, same column)
+            jr z, .nl
             ld [de], a
             inc de
+            jr .l
+.nl:        ld a, [ps_st]
+            add a, 32
+            ld [ps_st], a
+            ld e, a
+            ld a, [ps_st + 1]
+            adc a, 0
+            ld [ps_st + 1], a
+            ld d, a
             jr .l
 
 ; ---- FF2 name A (items, spells, keywords: the names bank) to (B, C)

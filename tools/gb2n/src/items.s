@@ -425,11 +425,20 @@ mp_cap:     push hl
 
 ; ---- FF2's system message A in a window (rows 11-17) until A or B (letters, $FF spaces, $01 new
 ; lines; other codes skipped with their operand)
-msg_wait:   push af
-            ld b, 0
-            ld c, 11
-            ld d, 20
+msg_wait:   ld c, 11
             ld e, 7
+            call msg_at
+            jr msg_show
+; FF2's system message A in a window from row C, E rows high (drawn, not shown)
+msg_at:     push af
+            ld a, c
+            inc a
+            ld [msg_row], a
+            add a, e
+            sub 3
+            ld [msg_last], a
+            ld b, 0
+            ld d, 20
             call win
             pop af
             ld l, a
@@ -449,14 +458,12 @@ msg_wait:   push af
             ld bc, 160
             ld a, NAMES_BANK
             call far_copy
-            ld a, 12
-            ld [msg_row], a
             ld a, 1
             ld [msg_col], a
             ld hl, msg_buf
 .c:         ld a, [hl+]
             and a
-            jr z, .show
+            ret z
             cp $01
             jr z, .nl
             cp $80
@@ -472,8 +479,10 @@ msg_wait:   push af
             ld a, [msg_row]
             inc a
             ld [msg_row], a
-            cp 17
-            jr nc, .show
+            ld b, a
+            ld a, [msg_last]
+            cp b
+            ret c
             jr .c
 .ch:        push hl
             push af
@@ -491,7 +500,8 @@ msg_wait:   push af
             cp 19
             jr c, .c
             jr .nl
-.show:      ld a, $FF
+.show:      ret
+msg_show:   ld a, $FF
             ld [cur_x], a
             call hand_put
             call scr_show
@@ -508,3 +518,4 @@ section wram, $D700
 msg_buf:    ds 160
 section wram, $D660
 tg_noall:   ds 1            ; pick_target: no 'All' ($FF)
+msg_last:   ds 1            ; msg_at: the window's last text row

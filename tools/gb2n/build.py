@@ -123,7 +123,14 @@ def sys_words(rom):
         a = base + len(data)
         idx += bytes([a & 0xFF, a >> 8])
         t = bytes(b10[o:e])
-        if i < 0x50: t = rewrap(t, 18)
+        if i in (0x28, 0x29) and 0x16 in t:       # (the save questions: the text; the native
+            t = t[:t.index(0x16)].rstrip(b'\x01\xff')  #   screen draws the choices)
+        if i == 0x2A:                             # ('Save complete!': the Game Boy needs no RESET
+            bang = encoder()['!']                 #   button advice)
+            if bang in t: t = t[:t.index(bang) + 1]
+        if i == 0x28:                             # (each of its lines on its own)
+            t = b'\x01'.join(rewrap(l.strip(b'\xff'), 18) for l in t.split(b'\x01'))
+        elif i < 0x50: t = rewrap(t, 18)
         data += t + b'\0'
     assert base + len(data) <= 0x8000, 'system text: %d bytes' % len(data)
     return bytes(idx + data)
@@ -213,7 +220,7 @@ def main():
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
-    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s'])
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s'])
     flags = {'EQTEST'} if '--eqtest' in a else set()
     r = asm(literals(conditional(src, flags), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}

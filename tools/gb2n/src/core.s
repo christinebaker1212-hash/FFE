@@ -25,7 +25,7 @@ section wram, $C300
 sattr:      ds 32 * 18      ;   and its Color attributes (palette, VRAM bank): smap + $300 (ui.s
                             ;   put_cell reaches it by adding 3 to the high byte)
 section wram, $C600
-pool:       ds 128 * 16     ; the screen's own tiles (ids 0-127): $C600-$CDFF
+pool:       ds 112 * 16     ; the screen's own tiles (ids 0-$6D used): $C600-$CCFF
 section wram, $CE00
 oam_buf:    ds 160          ; sprites (OAM DMA source, page aligned)
 section wram, $D400
