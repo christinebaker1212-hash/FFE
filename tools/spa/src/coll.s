@@ -232,10 +232,26 @@ c_fin:      ld d, [hl]                      ; the angle
             ld e, d
             scf
             ret
-c_none:     ldh a, [hbank]
+c_none:     ldh a, [hbank]                  ; nothing in the background: the push boxes
             ld [MBC5_BANKL], a
-            ld hl, 0
-            and a
+            ld a, [c_kind]
+            dec a
+            jp z, pb_l
+            dec a
+            jp z, pb_r
+            dec a
+            jp z, pb_d
+            jp pb_u
+; the scan's kind A and start (for the push boxes)
+c_mark:     ld [c_kind], a
+            ldh a, [c_x]
+            ld [pb_x], a
+            ldh a, [c_x + 1]
+            ld [pb_x + 1], a
+            ldh a, [c_y]
+            ld [pb_y], a
+            ldh a, [c_y + 1]
+            ld [pb_y + 1], a
             ret
 
 ; the scan position: c_x = X + BC, c_y = Y + DE
@@ -257,6 +273,8 @@ chk1_10:    ld a, 16
             ldh [c_n], a
 chk1:       xor a
             ldh [c_d], a
+            ld a, 1
+            call c_mark
 .t:         call c_ptr_h
             ld a, [hl]
             cp $7F
@@ -301,6 +319,8 @@ chk2_10:    ld a, 16
             ldh [c_n], a
 chk2:       xor a
             ldh [c_d], a
+            ld a, 2
+            call c_mark
 .t:         call c_ptr_h
             ld a, b                         ; B = 7 - (x & 7)
             cpl
@@ -352,6 +372,8 @@ chk3_10:    ld a, 16
             ldh [c_n], a
 chk3:       xor a
             ldh [c_d], a
+            ld a, 3
+            call c_mark
 .t:         call c_ptr_v
             ld b, c                         ; B = Y & 7
             ld a, [hl]
@@ -399,6 +421,8 @@ chk4_10:    ld a, 16
             ldh [c_n], a
 chk4:       xor a
             ldh [c_d], a
+            ld a, 4
+            call c_mark
 .t:         call c_ptr_v
             ld a, c                         ; B = 7 - (Y & 7)
             cpl
@@ -482,6 +506,7 @@ c_yinc:     ldh a, [c_y]
 coll_end:
 
 section wram, $C480
+c_kind:     ds 1
 ck_x:       ds 2
 ck_y:       ds 2
 ck_p:       ds 1

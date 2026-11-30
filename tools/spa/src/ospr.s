@@ -36,13 +36,15 @@ coll_find:  ld a, COLL_BANK
             rr l
             push hl                         ; mid
             add hl, hl
-            set 6, h                        ; $4000 + 2 mid
-            ld a, [hl+]
-            sub e
+            set 6, h                        ; $4000 + 2 mid: [mid] against DE, high byte first
+            inc hl
+            ld a, [hl-]
+            cp d
+            jr nz, .ne
             ld a, [hl]
-            sbc d                           ; [mid] - DE
-            pop hl
-            jr z, .eq0
+            cp e
+            jr z, .eq
+.ne:        pop hl                          ; (flags kept)
             jr c, .lt
             pop af                          ; [mid] > DE: hi = mid
             jr .l
@@ -51,22 +53,8 @@ coll_find:  ld a, COLL_BANK
             ld c, l
             pop hl
             jr .l
-.eq0:       push hl                         ; (high bytes equal: the low ones)
-            add hl, hl
-            set 6, h
-            ld a, [hl]
-            pop hl
-            cp e
-            jr z, .eq
-            jr c, .lt0
+.eq:        pop hl
             pop af
-            jr .l
-.lt0:       inc hl
-            ld b, h
-            ld c, l
-            pop hl
-            jr .l
-.eq:        pop af
             and a
             ret
 .no:        scf

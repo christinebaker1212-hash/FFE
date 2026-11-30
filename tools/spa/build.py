@@ -64,7 +64,7 @@ def gb_tile(px, pal):
     return bytes(out)
 
 
-OBJPTRLIST = 0x19F584                              # ObjectPtrList (121 object structures)
+OBJPTRLIST = 0x19F580                              # ObjectPtrList (122 object structures, by id - 1)
 LVLOBJLIST = 0x19F796                              # LvlObjList (13 levels)
 
 
@@ -279,8 +279,14 @@ def main():
         lb.update(b)
         hdr_banks.append(nxt)
         nxt = nxt2
+    if '--pos' in a:                                # (tests: start the first level at X,Y)
+        x, y = (int(v) for v in a[a.index('--pos') + 1].split(','))
+        d = bytearray(lb[hdr_banks[0]])
+        d[14:16] = bytes([x & 255, x >> 8])
+        d[0x50:0x52] = bytes([y & 255, y >> 8])
+        lb[hdr_banks[0]] = d
     src = ''.join(open(os.path.join(HERE, 'src', f)).read() + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])

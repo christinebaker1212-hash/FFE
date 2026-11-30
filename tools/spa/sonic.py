@@ -38,7 +38,7 @@ SCRIPTS = {
     'waitstart': 0x198737, 'waiting': 0x1987F1, 'skid': 0x1988DD, 'bal2': 0x1989B3,
     'bal1': 0x1989EB, 'push': 0x198A1D, 'jump': 0x198B20, 'lookdn': 0x198B88,
     'spindash': 0x198BAA, 'lookup': 0x198BC6, 'dying': 0x198950, 'drown': 0x198956,
-    'hurt': 0x19893D,
+    'hurt': 0x19893D, 'spring1': 0x198A68, 'spring2': 0x198A85, 'spring2l': 0x198AD1,
 }
 
 # composite colour codes: 1-3 part 1 (palette colours 1-3), 4-6 part 2
@@ -227,6 +227,12 @@ def compile_scripts(rom):
             elif op == 0x06:
                 code += bytes([4, rom.b[o + 1], rom.b[o + 2], rom.b[o + 3]])
                 o += 4
+            elif op == 0x0A:                # cond jump: [PL + o] op value
+                t = (rom.u32(o + 4) & 0xFFFFFF) - 0x200000
+                code += bytes([6, rom.b[o + 1], rom.b[o + 2], rom.b[o + 3]]) + b'\0\0'
+                fix.append((len(code) - 2, t))
+                pend.append(t)
+                o += 7
             elif op == 0x02:
                 t = (rom.u32(o + 1) & 0xFFFFFF) - 0x200000
                 code += b'\x05\0\0'

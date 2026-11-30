@@ -52,6 +52,8 @@ plr_frame:  ld hl, P_STATE
             ld h, [hl]
             ld l, a
             call jp_hl
+            xor a                           ; (sub_39BE0E: the push boxes used)
+            ld [pb_n], a
 plr_endpos: ld a, [P_X]
             ld [P_PX], a
             ld a, [P_X + 1]
@@ -68,6 +70,318 @@ set_state:  ld a, l
             ld a, h
             ld [P_STATE + 1], a
             ret
+
+; ---- the objects' push boxes and platforms
+; push-box scan position: X + BC, Y + DE
+pbp:        ld a, [P_X]
+            add a, c
+            ld [pb_x], a
+            ld a, [P_X + 1]
+            adc a, b
+            ld [pb_x + 1], a
+            ld a, [P_Y]
+            add a, e
+            ld [pb_y], a
+            ld a, [P_Y + 1]
+            adc a, d
+            ld [pb_y + 1], a
+            ret
+y_addnz:    ld a, h
+            or l
+            ret z
+            ld de, P_Y
+            jp addw
+x_addnz:    ld a, h
+            or l
+            ret z
+            ld de, P_X
+            jp addw
+; sub_39B508's fallback when no wall: the boxes on the other side at X - w86, Y -/+ w8C
+wc_pb:      ldh a, [w86]
+            cpl
+            ld c, a
+            ldh a, [w86 + 1]
+            cpl
+            ld b, a
+            inc bc
+            push bc
+            call hh_m
+            call pbp
+            call .one
+            call pk_save
+            pop bc
+            call hh_p
+            call pbp
+            call .one
+            ldh a, [t_dir]
+            and a
+            jr nz, .mn
+            call pk_max
+            jr x_addnz
+.mn:        call pk_min
+            jr x_addnz
+.one:       ldh a, [t_dir]
+            and a
+            jp z, pb_r
+            jp pb_l
+; sub_399438: standing (the platform's move, the collision, the platform)
+stand_full: call ride_move
+            call stand_coll
+            jp ride_chk
+; sub_399E94: on a platform (+40): moved with it since the last step
+ride_move:  ld a, [P_40]
+            ld l, a
+            ld a, [P_40 + 1]
+            ld h, a
+            or l
+            ret z
+            ld a, 4
+            ldh [rSVBK], a
+            ld de, $0A
+            add hl, de
+            ld a, [PL + $0A]
+            cp [hl]
+            jr z, .y1
+            ld de, $12 - $0A
+            add hl, de
+            ld a, [hl+]                     ; X += object X - P_42
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [P_42]
+            ld l, a
+            ld a, [P_42 + 1]
+            ld h, a
+            ld a, e
+            sub l
+            ld l, a
+            ld a, d
+            sbc h
+            ld h, a
+            push bc
+            call x_addnz
+            pop bc
+            ld a, [P_44]                    ; Y += object Y - P_44
+            ld l, a
+            ld a, [P_44 + 1]
+            ld h, a
+            ld a, c
+            sub l
+            ld l, a
+            ld a, b
+            sbc h
+            ld h, a
+            jr y_addnz
+.y1:        ld a, 1
+            ldh [rSVBK], a
+            ld hl, 1
+            jr y_addnz
+; sub_3993CE: the platform under the feet (Y - (h + 8), X +/- w): kept in +40 with its position
+ride_chk:   ld a, [P_HH]
+            add a, 8
+            cpl
+            ld e, a
+            ld d, $FF
+            inc de
+            push de
+            call hw_p
+            call pbp
+            call pb_u
+            ld a, [pb_obj]
+            ld [rd_o1], a
+            ld a, [pb_obj + 1]
+            ld [rd_o1 + 1], a
+            call pk_save
+            pop de
+            call hw_m
+            call pbp
+            call pb_u                       ; HL = second, r1 = first
+            ldh a, [r1_l]                   ; equal?
+            cp l
+            jr nz, .ne
+            ldh a, [r1_h]
+            cp h
+            jr nz, .ne
+            ld a, h
+            or l
+            jr z, .none
+            ld a, [P_XSP]
+            ld b, a
+            ld a, [P_XSP + 1]
+            or b
+            jr z, .x0
+            ld a, [P_XSP + 1]
+            bit 7, a
+            jr nz, .two
+            jr .one
+.x0:        ld a, [P_40]                    ; standing: the one it is on already, if the second
+            ld b, a
+            ld a, [pb_obj]
+            cp b
+            jr nz, .one
+            ld a, [P_40 + 1]
+            ld b, a
+            ld a, [pb_obj + 1]
+            cp b
+            jr z, .two
+            jr .one
+.ne:        ldh a, [r1_l]                   ; second > first: the second
+            ld e, a
+            ldh a, [r1_h]
+            ld d, a
+            push hl
+            ld h, d
+            ld l, e
+            pop de                          ; (HL = first, DE = second)
+            call scmp
+            jr c, .two
+.one:       ld a, [rd_o1]
+            ld [pb_obj], a
+            ld a, [rd_o1 + 1]
+            ld [pb_obj + 1], a
+.two:       ld a, [pb_obj]
+            ld [P_40], a
+            ld l, a
+            ld a, [pb_obj + 1]
+            ld [P_40 + 1], a
+            ld h, a
+            ld a, 4
+            ldh [rSVBK], a
+            ld de, $12
+            add hl, de
+            ld a, [hl+]
+            ld [P_42], a
+            ld a, [hl+]
+            ld [P_42 + 1], a
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld [P_44], a
+            ld a, [hl]
+            ld [P_44 + 1], a
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+.none:      xor a
+            ld [P_40], a
+            ld [P_40 + 1], a
+            ret
+
+; ---- DoSpring (called by a spring object through far_call): direction sp_dir (0 left wall, 1 up-left,
+; 2 up, 3 up-right, 4 right wall, 6 down), strength sp_str (0 yellow, else red); carry when launched
+plr_spring: ld a, [death]
+            and a
+            jr nz, .no
+            ld a, [sp_dir]
+            and a
+            jr z, .left
+            dec a
+            jr z, .lu
+            dec a
+            jr z, .up
+            dec a
+            jr z, .ru
+            dec a
+            jr z, .right
+            cp 2
+            jr z, .down
+.no:        and a
+            ret
+.up:        ld a, [P_FL]                    ; up: only while in the air, coming down
+            bit 1, a
+            jr z, .no
+            ld a, [P_YSP + 1]
+            bit 7, a
+            jr z, .no
+            ld hl, $D00
+            ld de, $F00
+            call .str
+            jr .ysp
+.down:      ld a, [P_YSP + 1]               ; down: not while falling
+            bit 7, a
+            jr nz, .no
+            ld hl, -$D00
+            ld de, -$F00
+            call .str
+.ysp:       ld a, l
+            ld [P_YSP], a
+            ld a, h
+            ld [P_YSP + 1], a
+            jr .launch
+.lu:        ld hl, P_SF
+            res 7, [hl]
+            ld hl, $931
+            ld de, $A9B
+            jr .diag
+.ru:        ld hl, P_SF
+            set 7, [hl]
+            ld hl, -$931
+            ld de, -$A9B
+.diag:      call .str
+            ld a, l
+            ld [P_XSP], a
+            ld a, h
+            ld [P_XSP + 1], a
+            ld a, [sp_str]
+            and a
+            ld hl, $931
+            jr z, .d2
+            ld hl, $A9B
+.d2:        jr .ysp
+.launch:    ld hl, p_spring
+            call set_state
+            scf
+            ret
+.left:      ld a, [P_FL]                    ; walls: only on the ground
+            bit 1, a
+            jr nz, .no
+            ld hl, P_SF
+            res 7, [hl]
+            jr .side
+.right:     ld a, [P_FL]
+            bit 1, a
+            jr nz, .no
+            ld hl, P_SF
+            set 7, [hl]
+.side:      xor a
+            ld [P_ANG], a
+            ld a, 7
+            ld [P_HURT], a
+            ld hl, p_walk
+            ld de, $D00
+            ld a, [P_FL]
+            bit 2, a
+            jr z, .w
+            ld hl, p_roll
+            ld de, $F00                     ; (rolling: always the fast one, as the original)
+.w:         call set_state
+            ld a, e
+            ld [P_GSP], a
+            ld a, d
+            ld [P_GSP + 1], a
+            scf
+            ret
+.str:       ld a, [sp_str]                  ; HL, or DE when red
+            and a
+            ret z
+            ld h, d
+            ld l, e
+            ret
+; loc_39A98A: launched by a spring: its animation, then floating
+p_spring:   ld hl, ANI_SPRING1
+            call set_ani
+            call hb_unroll
+            call set_air
+            ld hl, p_float
+            call set_state
+            jp p_float
 
 ; ---- helpers
 ; carry if HL < DE (signed); A only
@@ -486,8 +800,28 @@ ani_run:    xor a
             jr z, .wb
             dec a
             jr z, .ww
-            inc hl                          ; 5: jump
+            dec a
+            jr z, .jmp
+            inc hl                          ; 6: PL + o op value -> jump
             ld a, [hl+]
+            ld e, a
+            ld d, high(PL)
+            ld a, [de]
+            ld e, a
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld d, a
+            ld a, c
+            push hl
+            call cmp_op
+            pop hl
+            jr c, .jmp1
+            inc hl
+            inc hl
+            jr .nx
+.jmp:       inc hl                          ; 5: jump
+.jmp1:      ld a, [hl+]
             ld h, [hl]
             ld l, a
             ld de, T_SCRIPT
@@ -795,7 +1129,7 @@ p_stop_l:   ld a, [jhold]
             jr z, .a
             ld hl, p_walk
             call set_state
-.a:         call stand_coll
+.a:         call stand_full
             call balance
             call ground_chk
             call setup_ani
@@ -857,7 +1191,7 @@ p_lookup:   ld hl, ANI_LOOKUP
             call set_state
 p_lookup_l: ld a, 6
             call look_cam
-            call stand_coll
+            call stand_full
             call ground_chk
             call setup_ani
             ld a, [jhold]
@@ -881,7 +1215,7 @@ p_lookdn:   call hb_crouch
             call set_state
 p_lookdn_l: ld a, -6
             call look_cam
-            call stand_coll
+            call stand_full
             call ground_chk
             call setup_ani
             ld a, [jhold]
@@ -958,7 +1292,7 @@ p_spdash_l: ld a, [P_3C]                    ; Plr_SpdshCharge: the charge decays
             ld [P_3C], a
             ld a, h
             ld [P_3C + 1], a
-.r:         call stand_coll
+.r:         call stand_full
             call ground_chk
             call setup_ani
             ld a, [jhold]
@@ -1002,6 +1336,7 @@ p_walk_l:   ld hl, $30
             call check_roll
             call calc_xy
             call walk_coll
+            call ride_chk
             call check_stop
             jr nc, .g
             ld hl, p_stop
@@ -1023,6 +1358,7 @@ p_roll_l:   ld hl, $90
             call accel
             call calc_xy
             call walk_coll
+            call ride_chk
             ld a, [P_FL]
             bit 4, a
             jr z, .s
@@ -1456,7 +1792,8 @@ calc_xy:    ld a, [P_GSP]
             ld [P_YSP + 1], a
             ld a, [P_FL]
             bit 7, a
-            ret nz
+            call z, add_speed
+            jp ride_move
 ; Obj_AddSpeedXY: Y += Y speed, X += X speed (8.8)
 add_speed:  ld a, [P_YSP]
             ld hl, P_YS
@@ -1705,7 +2042,7 @@ wc_wall:    ldh a, [w86]                    ; the wall at X + w86, Y -/+ w8C (mv
             ld d, $C0
 .ap:        ld a, h
             or l
-            ret z                           ; (objects push boxes: with the objects)
+            jp z, wc_pb
             push de
             call x_addhl
             pop de
@@ -2167,6 +2504,7 @@ p_float:    ld hl, P_FL                     ; Plr_Rebound (bit 3, from a badnik)
             ld a, 60
             ld [P_INV], a
 .nh:        call land_speed
+            call ride_chk
             ld hl, p_walk
             call set_state
             ld a, [jhold]
@@ -2300,8 +2638,56 @@ rotate0:    ld a, [P_ANG]
             ld [P_ANG], a
             ret
 
-; Plr_IsOnGround: moved; ceiling or floor by the Y speed, the wall by the X speed; carry: landed
-on_ground:  call add_speed
+; Plr_IsOnGround: the push boxes (sub_39BB7A, sub_39BBA8, sub_39BB1E, sub_39BB4C), moved; ceiling or
+; floor by the Y speed, the wall by the X speed; carry: landed
+on_ground:  call hw_p                       ; boxes' bottoms above: Y + w8C at X +/- w8A, the smaller
+            call hh_p
+            call pbp
+            call pb_d
+            call pk_save
+            call hw_m
+            call hh_p
+            call pbp
+            call pb_d
+            call pk_min
+            call y_addnz
+            ld a, [P_YSP + 1]               ; falling: boxes' tops below, the larger
+            bit 7, a
+            jr z, .bw
+            call hw_p
+            call hh_m
+            call pbp
+            call pb_u
+            call pk_save
+            call hw_m
+            call hh_m
+            call pbp
+            call pb_u
+            call pk_max
+            call y_addnz
+.bw:        call hw_p                       ; boxes' left sides: X + w8A, the smaller
+            call hh_p
+            call pbp
+            call pb_l
+            call pk_save
+            call hw_p
+            call hh_m
+            call pbp
+            call pb_l
+            call pk_min
+            call x_addnz
+            call hw_m                       ; right sides: X - w8A, the larger
+            call hh_p
+            call pbp
+            call pb_r
+            call pk_save
+            call hw_m
+            call hh_m
+            call pbp
+            call pb_r
+            call pk_max
+            call x_addnz
+            call add_speed
             call calc_mv
             ld a, [P_YSP + 1]
             bit 7, a
@@ -2630,6 +3016,9 @@ cam_follow: ld a, [death]
 plr_end:
 
 section wram, $C450
+rd_o1:      ds 2
+sp_dir:     ds 1
+sp_str:     ds 1
 jhold:      ds 1
 jpress:     ds 1
 plr_spr:    ds 2

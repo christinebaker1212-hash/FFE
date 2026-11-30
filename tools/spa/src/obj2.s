@@ -718,16 +718,20 @@ code_find:  ld a, l
             add hl, de
             jr .l
 ; call HL in bank A, the caller's bank back (hbank)
-far_call:   ld c, a
+far_call:   ld c, a                         ; (HL routine, A bank; returns its A, flags, BC, DE)
             ldh a, [hbank]
             push af
             ld a, c
             ldh [hbank], a
             ld [MBC5_BANKL], a
             call .go
-            pop af
+            push af
+            ld hl, sp + 3
+            ld a, [hl]
             ldh [hbank], a
             ld [MBC5_BANKL], a
+            pop af
+            pop hl
             ret
 .go:        jp hl
 
@@ -1219,7 +1223,6 @@ hb_obj:     push de
             ld a, [hl+]
             ld [de], a
             inc de
-            inc hl
             ld c, [hl]                      ; (+14 flags)
             inc hl
             inc hl

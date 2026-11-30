@@ -1,0 +1,514 @@
+section bank 0, ospr_end
+; ---- the objects' push boxes (spa.asm PushPlrOutOfBox, sub_39BF02 / sub_39BEBF / sub_39BF45 /
+; sub_39BF88): an object near the player puts its body box on a list of up to 10 each step, with
+; solidity flags (bit 0 top, 1 bottom, 2 left side, 3 right side; mirrored with the object); the
+; player's collision scans fall back to the list when the background has nothing in range, and the
+; list is cleared after the player's step (sub_39BE0E). A record (11 bytes): x0, x1, y1 (top), y0
+; (bottom) (16 bits each), the object (2), the flags.
+; Bank-0 services called from object code in another bank give it back (hbank).
+
+PB_N       = 10
+
+; carry: HL < DE (signed); BC kept
+cps:        push bc
+            ld a, d
+            xor $80
+            ld b, a
+            ld a, l
+            sub e
+            ld a, h
+            xor $80
+            sbc b
+            pop bc
+            ret
+; the caller's bank back (flags kept)
+rbank:      push af
+            ldh a, [hbank]
+            ld [MBC5_BANKL], a
+            pop af
+            ret
+
+; PushPlrOutOfBox for the current object: its body box (+2E) at its position (+12, +16) with its
+; flags (+14); A = the solidity flags
+pb_add:     ld c, a
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            ret z
+            ld a, [pb_n]
+            cp PB_N
+            ret nc
+            ld a, $14
+            call ozf
+            ld b, [hl]
+            bit 7, b                        ; mirrored: left / right sides swap
+            jr z, .h
+            ld a, c
+            and $0C
+            jr z, .h
+            cp $0C
+            jr z, .h
+            ld a, c
+            xor $0C
+            ld c, a
+.h:         bit 6, b                        ; flipped: top / bottom swap
+            jr z, .v
+            ld a, c
+            and $03
+            jr z, .v
+            cp $03
+            jr z, .v
+            ld a, c
+            xor $03
+            ld c, a
+.v:         ld a, c
+            ld [pb_c], a
+            ld a, b
+            ld [pb_pos + 4], a
+            ld a, $12
+            call ozf
+            ld a, [hl+]
+            ld [pb_pos], a
+            ld a, [hl]
+            ld [pb_pos + 1], a
+            ld a, $16
+            call ozf
+            ld a, [hl+]
+            ld [pb_pos + 2], a
+            ld a, [hl]
+            ld [pb_pos + 3], a
+            ld a, $2E
+            call ozf
+            ld de, pb_pos
+            ld bc, pb_t
+            call hb_box
+            call rbank
+            ret nc
+            ld a, [P_X]                     ; the player within 64 px of it
+            add a, 64
+            ld l, a
+            ld a, [P_X + 1]
+            adc a, 0
+            ld h, a
+            ld a, [pb_t]
+            ld e, a
+            ld a, [pb_t + 1]
+            ld d, a
+            call cps                        ; X + 64 < x0: no
+            ret c
+            ld a, [P_X]
+            sub 64
+            ld e, a
+            ld a, [P_X + 1]
+            sbc 0
+            ld d, a
+            ld a, [pb_t + 2]
+            ld l, a
+            ld a, [pb_t + 3]
+            ld h, a
+            call cps                        ; x1 < X - 64: no
+            ret c
+            ld a, [P_Y]
+            add a, 64
+            ld l, a
+            ld a, [P_Y + 1]
+            adc a, 0
+            ld h, a
+            ld a, [pb_t + 4]
+            ld e, a
+            ld a, [pb_t + 5]
+            ld d, a
+            call cps                        ; Y + 64 < y0: no
+            ret c
+            ld a, [P_Y]
+            sub 64
+            ld e, a
+            ld a, [P_Y + 1]
+            sbc 0
+            ld d, a
+            ld a, [pb_t + 6]
+            ld l, a
+            ld a, [pb_t + 7]
+            ld h, a
+            call cps                        ; y1 < Y - 64: no
+            ret c
+            ld a, [pb_n]                    ; the record: x0, x1, y1, y0, object, flags
+            ld c, a
+            inc a
+            ld [pb_n], a
+            ld a, c
+            add a, a
+            ld b, a
+            add a, a
+            add a, a
+            add a, b
+            add a, c                        ; 11 n
+            ld l, a
+            ld h, 0
+            ld de, pb_list
+            add hl, de
+            ld de, pb_t
+            ld b, 4
+.c4:        ld a, [de]
+            ld [hl+], a
+            inc de
+            dec b
+            jr nz, .c4
+            ld a, [pb_t + 6]
+            ld [hl+], a
+            ld a, [pb_t + 7]
+            ld [hl+], a
+            ld a, [pb_t + 4]
+            ld [hl+], a
+            ld a, [pb_t + 5]
+            ld [hl+], a
+            ldh a, [oz]
+            ld [hl+], a
+            ldh a, [oz + 1]
+            ld [hl+], a
+            ld a, [pb_c]
+            ld [hl], a
+            ret
+
+; the checks: position (pb_x, pb_y) -> HL = the push (0: none), E = the angle; carry when one;
+; pb_u also gives the object stood on (pb_obj)
+pb_ld:      ld a, [pb_n]                    ; -> B records, HL the first
+            ld b, a
+            ld hl, pb_list
+            ret
+pb_nx:      ld de, 11
+            add hl, de
+            ret
+; [HL] (16 bits) -> DE; HL kept
+pb_w:       push hl
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            pop hl
+            ret
+; y0 <= pb_y <= y1 for the record HL (carry: outside)
+pb_yin:     push hl
+            ld de, 6                        ; y0 > y: no
+            add hl, de
+            call pb_w
+            ld a, [pb_y]
+            ld l, a
+            ld a, [pb_y + 1]
+            ld h, a
+            call cps
+            pop hl
+            ret c
+            push hl
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            call pb_w                       ; y1 < y: no
+            ld h, d
+            ld l, e
+            ld a, [pb_y]
+            ld e, a
+            ld a, [pb_y + 1]
+            ld d, a
+            call cps
+            pop hl
+            ret
+; x0 <= pb_x <= x1 (carry: outside)
+pb_xin:     push hl
+            call pb_w                       ; x0 > x: no
+            ld a, [pb_x]
+            ld l, a
+            ld a, [pb_x + 1]
+            ld h, a
+            call cps
+            pop hl
+            ret c
+            push hl
+            inc hl
+            inc hl
+            call pb_w
+            ld h, d
+            ld l, e
+            ld a, [pb_x]
+            ld e, a
+            ld a, [pb_x + 1]
+            ld d, a
+            call cps
+            pop hl
+            ret
+; DE = the edge, BC = the position: carry when edge - 16 < pos <= edge (DE, BC kept)
+pb_near:    push hl
+            push de
+            ld h, d
+            ld l, e
+            ld d, b
+            ld e, c
+            call cps                        ; edge < pos: no
+            pop de
+            jr c, pb_nn
+            ld a, e
+            sub 16
+            ld l, a
+            ld a, d
+            sbc 0
+            ld h, a
+            push de
+            ld d, b
+            ld e, c
+            call cps                        ; edge - 16 < pos
+            pop de
+            pop hl
+            ret
+pb_nn:      pop hl
+            and a
+            ret
+; DE = the edge, BC = the position: carry when edge <= pos < edge + 16 (DE, BC kept)
+pb_nearlo:  push hl
+            ld h, b
+            ld l, c
+            call cps                        ; pos < edge: no
+            jr c, pb_nn
+            push de
+            ld a, e
+            add a, 16
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            call cps                        ; pos < edge + 16
+            pop de
+            pop hl
+            ret
+; HL = DE - BC + A (A: +1 / -1 as $01 / $FF)
+pb_res:     ld l, a
+            rla
+            sbc a, a
+            ld h, a
+            add hl, de
+            ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc b
+            ld h, a
+            ret
+
+; sub_39BF02 (left: bit 2): HL = x0 - x - 1, E = $40
+pb_l:       call pb_ld
+            inc b
+.l:         dec b
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 2, [hl]
+            pop hl
+            jr z, .n
+            call pb_yin
+            jr c, .n
+            call pb_w                       ; x0
+            ld a, [pb_x]
+            ld c, a
+            ld a, [pb_x + 1]
+            ld b, a
+            push bc
+            call pb_nearlo                  ; (x0 <= x < x0 + 16)
+            pop bc
+            jr nc, .n
+            ld a, $FF
+            call pb_res
+            ld e, $40
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+pb_no:      ld hl, 0
+            and a
+            ret
+; sub_39BEBF (right: bit 3): HL = x1 - x + 1, E = $C0
+pb_r:       call pb_ld
+            inc b
+.l:         dec b
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 3, [hl]
+            pop hl
+            jr z, .n
+            call pb_yin
+            jr c, .n
+            push hl
+            inc hl
+            inc hl
+            call pb_w                       ; x1
+            pop hl
+            ld a, [pb_x]
+            ld c, a
+            ld a, [pb_x + 1]
+            ld b, a
+            push bc
+            call pb_near                    ; (x1 - 16 < x <= x1)
+            pop bc
+            jr nc, .n
+            ld a, 1
+            call pb_res
+            ld e, $C0
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+; sub_39BF45 (down onto the bottom: bit 1): HL = y0 - y - 1, E = $80
+pb_d:       call pb_ld
+            inc b
+.l:         dec b
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 1, [hl]
+            pop hl
+            jr z, .n
+            call pb_xin
+            jr c, .n
+            push hl
+            ld de, 6
+            add hl, de
+            call pb_w                       ; y0
+            pop hl
+            ld a, [pb_y]
+            ld c, a
+            ld a, [pb_y + 1]
+            ld b, a
+            push bc
+            call pb_nearlo                  ; (y0 <= y < y0 + 16)
+            pop bc
+            jr nc, .n
+            ld a, $FF
+            call pb_res
+            ld e, $80
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+; sub_39BF88 (onto the top: bit 0): HL = y1 - y + 1, E = 0, pb_obj = the object
+pb_u:       call pb_ld
+            inc b
+.l:         dec b
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 0, [hl]
+            pop hl
+            jr z, .n
+            call pb_xin
+            jr c, .n
+            push hl
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            call pb_w                       ; y1
+            pop hl
+            ld a, [pb_y]
+            ld c, a
+            ld a, [pb_y + 1]
+            ld b, a
+            push bc
+            call pb_near                    ; (y1 - 16 < y <= y1)
+            pop bc
+            jr nc, .n
+            push hl
+            ld de, 8
+            add hl, de
+            ld a, [hl+]
+            ld [pb_obj], a
+            ld a, [hl]
+            ld [pb_obj + 1], a
+            pop hl
+            ld a, 1
+            call pb_res
+            ld e, 0
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+
+; ---- small services for the object programs (any bank)
+; the object's word at offset A -> HL (BC, DE kept)
+og16:       call ozf
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ret
+; the object's word at offset A <- DE (BC kept)
+os16:       call ozf
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ret
+; the object's byte at offset A -> A (BC, DE kept)
+og8:        call ozf
+            ld a, [hl]
+            ret
+; the object's byte at offset A <- E (BC, DE kept)
+os8:        call ozf
+            ld [hl], e
+            ret
+; the level entry (+2A) -> t_ent (10 bytes)
+o_ent:      ld a, $2A
+            call ozf
+            ld d, h
+            ld e, l
+            call ngp_ld
+            call ngp_map
+            ld de, t_ent
+            ld c, 10
+.c:         call ngp_rd
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c
+            jp rbank
+; the structure (+38) -> t_st (13 bytes)
+o_st:       call st_read
+            jp rbank
+o_anim:     call do_sprite_anim
+            jp rbank
+o_pal:      call pal_add
+            jp rbank
+o_touch:    call coll_touch
+            jp rbank
+o_atkby:    call coll_atkby
+            jp rbank
+o_hurt:     call coll_atkhurt
+            jp rbank
+; Coll_AtkPlr: the object's attack box (+32) on the player's body
+o_atkplr:   ld a, $32
+            ld de, hb_a
+            call hb_obj
+            ld a, $2E
+            call hb_plr
+            call hb_check
+            jp rbank
+o_script:   call set_script
+            jp rbank
+
+; PlaySound HL: the sound driver comes with the music (task S9); nothing yet
+snd_play:   ret
+
+oapi_end:
+
+section wram, $C200
+pb_n:       ds 1
+pb_c:       ds 1
+pb_pos:     ds 5
+pb_t:       ds 8
+pb_x:       ds 2
+pb_y:       ds 2
+pb_obj:     ds 2
+pb_list:    ds 110
