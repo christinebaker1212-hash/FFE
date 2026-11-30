@@ -67,13 +67,28 @@ f_tb:       ds 1
 f_half:     ds 1
 f_oam:      ds 1            ; the next OAM entry (low byte)
 f_tpr:      ds 1            ; npc_free: the destination's tile properties
+f_wld:      ds 1            ; 1: the world map (FF2's $2D bit 0 clear)
+f_veh:      ds 1            ; $42 vehicle (1 on foot, 2 canoe, 4 ship, 8 airship)
+f_wx:       ds 1            ; the world map's view (FF2's $27, $28) while on a map
+f_wy:       ds 1
 f_btn:      ds 1            ; A / B / Select / Start pressed since last looked at (FF2's $22-$25)
 f_wtop:     ds 1            ; sprites from this NES y down hidden (the dialogue window; $FF none)
 f_ntile:    ds 1            ; the tile set's tiles (ids above are free: windows over the map)
 f_vmt:      ds 1            ; strip_cell: a given metatile instead of the map's (0: the map's)
 f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them without moving)
 
+section hram, $FF90
+cmask:      ds 1            ; map coordinates' mask: $3F normal maps, $FF the world map
+
 section bank 0, $2000
+; A = a map coordinate wrapped (cmask)
+cmk:        push bc
+            ld b, a
+            ldh a, [cmask]
+            and b
+            pop bc
+            ret
+
 ; ---- the field from a map and position (a new game, a test build): A = map, B = x, C = y (the
 ; party's cell)
 field_start: ld [f_map], a
@@ -103,16 +118,40 @@ map_main:   call map_load
             jr c, map_main                  ; (back from a menu: the map again)
 .mv:        call fld_sprites
             jr .loop
-.trig:      cp $40
+.trig:      ld b, a
+            ld a, [f_wld]
+            and a
+            ld a, b
+            jr nz, .wtrig
+            cp $40
             jr c, .batl
             jr z, .prev
             cp $80
             jr z, .ent
-            ; $C0: out to the world map (with the world map: not yet; as the previous map)
+            call fld_fadeout                ; $C0: out to the world map at the exit's place
+            ld a, [f_p45]                   ;   (00/B4C0, B4E0)
+            ld e, a
+            ld d, 0
+            ld hl, FD_ENT + $C0
+            add hl, de
+            ld a, [hl]
+            sub 7
+            ld [f_x], a
+            ld hl, FD_ENT + $E0
+            add hl, de
+            ld a, [hl]
+            sub 7
+            ld [f_y], a
+.toworld:   xor a
+            ld [f_dep], a
+            ld [f_p44], a
+            inc a
+            ld [f_wld], a
+            jp map_main
 .prev:      call fld_fadeout                ; $40: back to the map before
             ld a, [f_dep]
             and a
-            jr z, .stay
+            jr z, .top
             dec a
             ld [f_dep], a
             ld c, a
@@ -128,13 +167,49 @@ map_main:   call map_load
             ld [f_y], a
             ld a, [hl]
             ld [f_map], a
-            jr map_main
+            jp map_main
+.top:       ld a, [f_wx]                    ; (the first map: back to the world map where it was)
+            ld [f_x], a
+            ld a, [f_wy]
+            ld [f_y], a
+            jr .toworld
 .stay:      xor a
             ld [f_p44], a
-            jr map_main
+            jp map_main
 .batl:      xor a                           ; $20: a battle (with the battle engine: not yet)
             ld [f_p44], a
-            jr .mv
+            jp .mv
+.wtrig:     bit 7, a                        ; the world map: $80 an entrance (00/B400-B480)
+            jr z, .batl
+            call fld_fadeout
+            ld a, [f_x]
+            ld [f_wx], a
+            ld a, [f_y]
+            ld [f_wy], a
+            ld a, [f_p45]
+            ld e, a
+            ld d, 0
+            ld hl, FD_ENT
+            add hl, de
+            ld a, [hl]
+            sub 7
+            and $3F
+            ld [f_x], a
+            ld hl, FD_ENT + $40
+            add hl, de
+            ld a, [hl]
+            sub 7
+            and $3F
+            ld [f_y], a
+            ld hl, FD_ENT + $80
+            add hl, de
+            ld a, [hl]
+            ld [f_map], a
+            xor a
+            ld [f_wld], a
+            ld [f_dep], a
+            ld [f_p44], a
+            jp map_main
 .ent:       ld a, [f_dep]                   ; $80: into map $45 (at its start, 00/B000-B100)
             cp 8
             jr nc, .stay
@@ -209,7 +284,7 @@ fld_move:   ld a, [f_face]
             jr nz, .u1
             ld a, [f_y]
             dec a
-            and $3F
+            call cmk
             ld [f_y], a
             xor a
 .u1:        ld hl, f_spd
@@ -226,7 +301,7 @@ fld_move:   ld a, [f_face]
             jr nz, .cam
             ld a, [f_y]
             inc a
-            and $3F
+            call cmk
             ld [f_y], a
             jr .stop
 .r:         ld a, [f_sx]
@@ -237,7 +312,7 @@ fld_move:   ld a, [f_face]
             jr nz, .cam
             ld a, [f_x]
             inc a
-            and $3F
+            call cmk
             ld [f_x], a
             jr .stop
 .l:         ld a, [f_sx]
@@ -245,7 +320,7 @@ fld_move:   ld a, [f_face]
             jr nz, .l1
             ld a, [f_x]
             dec a
-            and $3F
+            call cmk
             ld [f_x], a
             xor a
 .l1:        ld hl, f_spd
@@ -347,21 +422,39 @@ fld_ahead:  ld a, [f_face]
 .n3:        dec c
 .go:        ld a, [f_x]
             add a, b
-            and $3F
+            call cmk
             ld [f_tx], a
             ld a, [f_y]
             add a, c
-            and $3F
+            call cmk
             ld [f_ty], a
             ret
 
 ; ---- the metatile at (B, C) (map cells 0-63; bit 5 set: the fill tile $38) -> A; HL its fmap byte
 ; (or tprop's $38 entry when outside)
-map_mt:     ld a, b
+map_mt:     ld a, [f_wld]
+            and a
+            jr nz, .w
+            ld a, b
             or c
             and $20
             jr z, .in
             ld a, $38
+            ret
+.w:         push hl                         ; the world map: row C (bank C / 64, $4000 + 256 (C & 63)), B
+            ld a, c
+            and $3F
+            add a, $40
+            ld h, a
+            ld l, b
+            ld a, c
+            rlca
+            rlca
+            and 3
+            add a, WROW_BANK
+            call far_byte
+            and $7F
+            pop hl
             ret
 .in:        ld a, c                         ; fmap + 32 y + x
             rrca
@@ -395,6 +488,9 @@ fld_props:  ld a, [f_tx]
 
 ; ---- may the party step ahead? (0F/CBFC) carry: no
 fld_pass:   call fld_ahead
+            ld a, [f_wld]
+            and a
+            jr nz, .world
             call npc_touch
             jr c, .no
             call fld_props
@@ -423,6 +519,14 @@ fld_pass:   call fld_ahead
             ret
 .trig:      and a                           ; a trigger tile (FF2's events come with the event engine)
             ret
+.world:     call fld_props                  ; the world map (0F/C4B4): impassable for the vehicle
+            ld a, [f_veh]                   ;   when its bit is set; $80 an entrance (after the
+            ld b, a                         ;   step), $40 a special place (with events)
+            ld a, [f_p44]
+            and b
+            jr nz, .no
+            and a
+            ret
 .no:        xor a
             ld [f_p45], a
             ld a, [f_p43]
@@ -446,24 +550,24 @@ fld_step:   ld a, [f_x]
             jr c, .d
             dec c                           ; up
             ld a, c
-            and $3F
+            call cmk
             ld [f_my], a
             ld a, b
-            and $3F
+            call cmk
             ld [f_mx], a
             ld a, c
             sub 5
             jr .row
 .d:         inc c
             ld a, c
-            and $3F
+            call cmk
             ld [f_my], a
             ld a, b
-            and $3F
+            call cmk
             ld [f_mx], a
             ld a, c
             add a, 5
-.row:       and $3F
+.row:       call cmk
             ld c, a
             ld a, [f_x]
             add a, 2
@@ -472,24 +576,24 @@ fld_step:   ld a, [f_x]
             jr .go
 .r:         inc b
             ld a, b
-            and $3F
+            call cmk
             ld [f_mx], a
             ld a, c
-            and $3F
+            call cmk
             ld [f_my], a
             ld a, b
             add a, 6
             jr .col
 .l:         dec b
             ld a, b
-            and $3F
+            call cmk
             ld [f_mx], a
             ld a, c
-            and $3F
+            call cmk
             ld [f_my], a
             ld a, b
             sub 5
-.col:       and $3F
+.col:       call cmk
             ld b, a
             ld a, [f_y]
             add a, 2
@@ -549,10 +653,10 @@ strip:      ld a, d
 .c:         push de
             push bc
             ld a, b
-            and $3F
+            call cmk
             ld b, a
             ld a, c
-            and $3F
+            call cmk
             ld c, a
             call strip_cell
             pop bc
@@ -737,9 +841,17 @@ fld_drawall: ld a, [f_y]
 map_load:   ld a, FD_BANK
             ld [rombank], a
             ld [MBC5_BANKL], a
-            ld a, 1
-            ld [world_map], a               ; (saves: FF2 allows them on the world map only; until
-            xor a                           ;   the world map, the test field allows them)
+            ld a, [f_wld]
+            ld [world_map], a               ; (saves: FF2 allows them on the world map only)
+            and a
+            ld a, $3F
+            jr z, .cm
+            ld a, $FF
+.cm:        ldh [cmask], a
+            ld a, [f_wld]
+            and a
+            jp nz, wld_load
+            xor a
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
@@ -808,12 +920,12 @@ map_load:   ld a, FD_BANK
             ld [f_face], a
             ld a, [f_x]                     ; the party's cell: its priority bits; a trigger tile
             add a, 7                        ;   under it (0F/D10B)
-            and $3F
+            call cmk
             ld [f_mx], a
             ld [f_tx], a
             ld a, [f_y]
             add a, 7
-            and $3F
+            call cmk
             ld [f_my], a
             ld [f_ty], a
             call fld_props
@@ -1147,7 +1259,11 @@ fld_gfx:    ld a, [f_cbank]
             ld [f_ntile], a
             ld de, $9000
 .t:         push bc
-            ld a, [hl+]                     ; NES tile, palette
+            ld a, d                         ; (tile 128 on: $8800)
+            cp $98
+            jr nz, .t1
+            ld d, $88
+.t1:        ld a, [hl+]                     ; NES tile, palette
             ld c, a
             ld a, [hl+]
             push hl
@@ -1170,7 +1286,7 @@ fld_gfx:    ld a, [f_cbank]
             ld a, FD_BANK
             ld [rombank], a
             ld [MBC5_BANKL], a
-            ld hl, save_page + $100         ; the party's leader: the first not dead / stone / toad
+fld_gfx_spr: ld hl, save_page + $100        ; the party's leader: the first not dead / stone / toad
             ld b, 4
 .ld:        inc hl
             ld a, [hl-]
@@ -1377,20 +1493,25 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             call memcpy
             ld a, [f_props + 1]
             ld e, 1
-            call .map3
+            call fp_map3
             ld a, [f_props + 2]
             ld e, 5
-            call .map3
+            call fp_map3
             ld a, [f_props + 3]
             ld e, 9
-            call .map3
+            call fp_map3
             ld a, [f_props + 4]
             ld e, $19
-            call .map3
+            call fp_map3
             ld a, [f_props + 5]
             ld e, $1D
-            call .map3
-            xor a
+            call fp_map3
+            jr fld_pal_c
+fld_pal_w:  ld hl, FD_GPAL                  ; (the world map: the generic palette alone)
+            ld de, f_strip
+            ld bc, 32
+            call memcpy
+fld_pal_c:  xor a
             ld [f_strip + 13], a
             ld a, $02
             ld [f_strip + 14], a
@@ -1398,17 +1519,17 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             ld [f_strip + 15], a
             ld hl, save_page + $100         ; the leader's colour (00/83A0) -> colours $12, $16
             ld b, 4
-.ld:        inc hl
+fp_ld:        inc hl
             ld a, [hl-]
             and $E0
-            jr z, .lf
+            jr z, fp_lf
             ld a, l
             add a, $40
             ld l, a
             dec b
-            jr nz, .ld
+            jr nz, fp_ld
             ld l, 0
-.lf:        ld a, [hl]
+fp_lf:        ld a, [hl]
             and $0F
             add a, a
             ld e, a
@@ -1422,10 +1543,10 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             ld hl, f_strip                  ; BG 0-3 -> pal_buf 0-31, sprites 0-3 -> pal_buf 64-95
             ld de, pal_buf
             ld b, 16
-            call .rgb
+            call fp_rgb
             ld de, pal_buf + 64
             ld b, 16
-            call .rgb
+            call fp_rgb
             ld a, UI_BANK                   ; (the Color: the dialogue window's palettes 4 / 5, the
             ld hl, ui_winpal                ;   hand's OBJ 4)
             call bank_call
@@ -1436,17 +1557,17 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             ld a, [f_strip + $12]
             ld c, a
             ld a, [f_strip + $13]
-            call .obp
+            call fp_obp
             ld [dmg_o0], a
             ld a, [f_strip + $15]
             ld b, a
             ld a, [f_strip + $16]
             ld c, a
             ld a, [f_strip + $17]
-            call .obp
+            call fp_obp
             ld [dmg_o1], a
             ret
-.map3:      ld l, a                         ; colours 00/8E00, 8E80, 8F00 + A -> f_strip + E
+fp_map3:      ld l, a                         ; colours 00/8E00, 8E80, 8F00 + A -> f_strip + E
             ld h, 0
             ld bc, FD_MPAL
             add hl, bc
@@ -1469,7 +1590,7 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             ld a, [hl]
             ld [de], a
             ret
-.rgb:       ld a, [hl+]
+fp_rgb:       ld a, [hl+]
             push hl
             and $3F
             add a, a
@@ -1483,26 +1604,26 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             inc de
             pop hl
             dec b
-            jr nz, .rgb
+            jr nz, fp_rgb
             ret
-.obp:       push af                         ; B, C, A = colours 1-3 -> OBP (colour 0 clear)
+fp_obp:       push af                         ; B, C, A = colours 1-3 -> OBP (colour 0 clear)
             ld a, b
-            call .sh
+            call fp_sh
             add a, a
             add a, a
             ld d, a
             ld a, c
-            call .sh
+            call fp_sh
             swap a
             or d
             ld d, a
             pop af
-            call .sh
+            call fp_sh
             rrca
             rrca
             or d
             ret
-.sh:        and $3F
+fp_sh:        and $3F
             add a, low(FD_SSH)
             ld l, a
             ld h, high(FD_SSH)
@@ -2557,3 +2678,110 @@ strip_one:  ld [f_vmt], a
             ld [f_vmt], a
             ld a, 1
             jp strip_send
+
+; ---- the world map (0F/C832): its tile properties, tile set, palettes, the party, the view, song 4
+wld_load:   xor a
+            ld [f_spd], a
+            ld [f_sx], a
+            ld [f_sy], a
+            ld [f_ev], a
+            ld [f_vs], a
+            dec a
+            ld [f_wtop], a
+            ld hl, npc                      ; (no people)
+            ld bc, 16 * NPC_N
+            xor a
+            call memset
+            ld a, [f_veh]
+            and a
+            jr nz, .v
+            inc a
+            ld [f_veh], a
+.v:         ld a, W_BANK                    ; tile properties (00/8000)
+            ld hl, W_PROPS
+            ld de, tprop
+            ld bc, 256
+            call far_copy
+            ld a, W_BANK                    ; the tile set: the Color's or the plain Game Boy's
+            ld [f_cbank], a
+            ldh a, [is_cgb]
+            and a
+            ld a, W_CGB
+            jr nz, .c
+            ld a, W_DMG
+.c:         ld [f_caddr], a
+            ld a, W_BANK                    ; tiles (GB format at + $400)
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld a, [f_caddr]
+            ld h, a
+            ld l, 0
+            push hl
+            ld de, 556
+            add hl, de
+            ld a, [hl]
+            ld [f_ntile], a
+            ld b, a
+            pop hl
+            inc h
+            inc h
+            inc h
+            inc h
+            ld de, $9000
+.t:         push bc
+            ld a, d
+            cp $98
+            jr nz, .t1
+            ld d, $88
+.t1:        push hl
+            push de
+            ld de, f_strip
+            ld bc, 16
+            call memcpy
+            pop de
+            push de
+            ld hl, f_strip
+            ld bc, 16
+            call vram_copy
+            pop de
+            ld hl, 16
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+            ld bc, 16
+            add hl, bc
+            pop bc
+            dec b
+            jr nz, .t
+            ld a, FD_BANK
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            call fld_gfx_spr                ; the party, the hand
+            xor a                           ; palettes: the generic map palette (no map's own)
+            ld [f_props + 1], a
+            ld [f_props + 2], a
+            ld [f_props + 3], a
+            ld [f_props + 4], a
+            ld [f_props + 5], a
+            call fld_pal_w
+            ld a, 4
+            ld [f_face], a
+            xor a
+            ld [f_p43], a
+            ld [f_p44], a
+            ld [f_p45], a
+            ld a, [f_x]
+            add a, 7
+            ld [f_mx], a
+            ld a, [f_y]
+            add a, 7
+            ld [f_my], a
+            call fld_drawall
+            call fld_cam
+            xor a
+            ld [f_btn], a
+            ld a, $44                       ; song 4 (0F/C88A)
+            ld [MZ + $E0], a
+            call fld_sprites
+            jp fld_fadein

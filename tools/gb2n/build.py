@@ -245,6 +245,18 @@ def main():
         return loc
     tidx = dtext.place({k: texts[k] for k in ('sys', 'b', 'a', 'ev')}, talloc)
     fnext = tb[0] + 1
+    wrow = fnext                                               # the world map: rows (4 banks), tile sets
+    wrows = fdata.world_rows_blob(rom)
+    for k in range(4): fbanks[wrow + k] = bytearray(wrows[k * 0x4000:(k + 1) * 0x4000])
+    wbank = wrow + 4
+    wc, wd, wprops = fdata.world_blob(rom)
+    wimg = bytearray(b'\xff' * 0x4000)
+    wimg[0x0000:len(wc)] = wc
+    wimg[0x1400:0x1400 + len(wd)] = wd
+    wimg[0x2800:0x2900] = wprops
+    fbanks[wbank] = wimg
+    fnext = wbank + 1
+    consts.update(WROW_BANK=wrow, W_BANK=wbank, W_CGB=0x40, W_DMG=0x54, W_PROPS=0x6800)
     assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
     TK_DATA, TK_TAB, TK_TIDX, TK_SCR = 0x4000, 0x5800, 0x5A00, 0x6600
     tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)

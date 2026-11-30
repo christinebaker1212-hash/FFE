@@ -275,3 +275,56 @@ def place_all(rom, place, first_bank):
     nxt = bank + 1
     db = data_bank(rom, f, combo_loc, group_loc, mm_loc)
     return db, spr_loc, nxt, dict(combos=len(f.combos), groups=len(f.groups), metamaps=len(f.metamaps))
+
+
+def world_blob(rom):
+    """the world map's tile sets, laid out as a combo (corners 520, 4, 32, count, pairs) with the GB
+    tiles at + $400: (Color blob, plain Game Boy blob). The Color: a tile per (NES tile, palette); the
+    plain Game Boy: a tile per pixel picture after shading (fewer)"""
+    mt, at, tp = M.world_tables(rom)
+    rows = M.world_rows(rom)
+    used = sorted(set(c & 0x7F for r in rows for c in r))
+    chr_ = rom.bank(2)[0:0x1000]
+    pal = list(rom.bank(0)[0x0380:0x03A0])
+    sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
+    out = []
+    for mode in ('cgb', 'dmg'):
+        ids, tiles, pairs = {}, [], []
+        corners = bytearray(520)
+        for m in used:
+            p = at[m] & 3
+            for q, t in enumerate(mt[m]):
+                d = chr_[16 * t:16 * t + 16]
+                if mode == 'cgb':
+                    key = (t, p); g = nes2gb(d)
+                else:
+                    sh = [SH2IDX[sl[pal[0] if i == 0 else pal[4 * p + i]]] for i in range(4)]
+                    g = recode(nes2gb(d), sh); key = g
+                if key not in ids:
+                    ids[key] = len(tiles); tiles.append(g); pairs.append((t, p))
+                corners[4 * m + q] = ids[key]
+        assert len(tiles) <= 0xE2, 'world tiles: %d' % len(tiles)
+        blob = bytearray(corners) + bytes(36) + bytes([len(tiles) & 0xFF])
+        for t, p in pairs: blob += bytes([t, p])
+        blob += bytes(0x400 - len(blob))
+        blob += b''.join(tiles)
+        out.append(bytes(blob))
+    return out[0], out[1], bytes(tp)
+
+
+def recode(g, sh):
+    """a GB tile with each colour index through sh"""
+    out = bytearray()
+    for r in range(8):
+        lo, hi = g[2 * r], g[2 * r + 1]
+        nl = nh = 0
+        for c in range(8):
+            v = sh[((lo >> (7 - c)) & 1) | (((hi >> (7 - c)) & 1) << 1)]
+            nl |= (v & 1) << (7 - c); nh |= ((v >> 1) & 1) << (7 - c)
+        out += bytes([nl, nh])
+    return bytes(out)
+
+
+def world_rows_blob(rom):
+    """the 256 rows of 256 metatiles (64 KB: four banks, row y at bank y / 64, $4000 + 256 (y & 63))"""
+    return b''.join(M.world_rows(rom))
