@@ -208,6 +208,11 @@ FF3, 2026-11-30 (owner's videos: "INSTANT loads, NO artifacts"): menus double-bu
 pre-shifted text renderer (uts.s), idle frames fill the hidden bank; every menu change is one clean step with the
 hand (Config page 24 -> 8 frames, shop Buy 14 -> 9); HP/MP shadow in messages; Ur dancer's jumps and the music
 after her song; monsters crumble at FF3's sweep speed. Release ROM "Final Fantasy III.gbc" sent.
+FF3, 2026-11-30 (later; owner: "No loads should be present ANYWHERE for ANY menu"): menu text drawn at build time
+(prerender.py), menu changes drawn while the old view fades (background fade by the V-Blank, one flip at black: black
+between fades 2 frames for Item / Magic / Status / Equip, 7 from the field, was 5-19), every send DMA inside the V-Blank
+(fixed the main menu pictures' garbled bytes and the shop's leftover line), uflush's RAM off magic.s SPL. Details:
+`docs/ff3-native.md`. Release ROM sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

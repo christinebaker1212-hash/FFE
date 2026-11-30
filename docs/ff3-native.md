@@ -717,3 +717,30 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     with its walk-behind tiles (the party hides behind the wall for two steps, as FF3's tile data says); the tile
     in front of Ur's piano is plain floor (the piano objects stand on the blocked row above), which is where one
     stands to play it.
+- **2026-11-30 (later): no loads in the menus (owner: "No loads should be present ANYWHERE for ANY menu"; the small
+  font kept, owner's choice).**
+  - **Text drawn at build time** (`prerender.py`, `src/prx.s`, `src/pre.s`): every fixed menu string our generators
+    make is drawn by the build exactly as `uts.s` would draw it; at run time a line found by its codes (512 hash
+    buckets, codes compared) is copied as finished tiles. Names, numbers and ROM name tables are still drawn live.
+    The tiles are spliced into the banks after assembly (as `db` lines they made the build 7 minutes long).
+  - **Menu changes draw the next view while the old one fades** (`ui.s u_fadeoutb` / `u_openb`, `uflush.s fd_prep` /
+    `fd_tick`): the fade-out's steps are worked out one at a time and played by the V-Blank; the sprites are held
+    as shown (qbuf); the next view is drawn into the hidden VRAM bank, which the V-Blank fills meanwhile; once black,
+    one flip. Used for the main menu's Item / Magic / Equip / Status / Job / Config and their returns, and for
+    opening the main menu from the field (there the field's sprites live in bank 1, so the tiles go after black).
+    Black between fade-out and fade-in: Item / Magic / Status / Equip about 2 frames (were 5-10), Config 4, the main
+    menu from the field about 7 (was 19).
+  - **Sends:** every DMA inside the V-Blank (`uf_need` / `uf_room`; the old check let a DMA start on lines 0-143 and
+    the pictures lost bytes); a send that fits one V-Blank goes whole in one (`uf_totc`, `uf_whole`; the V-Blank
+    handler leaves the sprite copy to it, `uf_go`); a flip resends every row whose cells change bank (`uf_onb`: they
+    kept showing the old bank, garbage once it was refilled - the shop's leftover line); Magic sent once.
+  - **Faster drawing:** window rows filled straight (`u_rowf`), canvas clear, gradient levels by table and per row,
+    the picture outlines' masks from the build (`build.py ul_masks`), no sums in the outlines, `pal_up` unrolled, no
+    gradient interrupts while black.
+  - **Bug found on the way:** `uflush.s`'s RAM sat inside `magic.s` SPL ($C6E0-$C6F7, an equate, so the overlap check
+    missed it): opening Magic overwrote the send's state. Moved to $C620 (and `ut_n` to $C637).
+  - Checked: Config tour, menu tour, shop tour (every step one change, VRAM = canvas), pictures' tiles = ROM, DMA
+    starts only in the V-Blank (HDMA5 watch), strict Lot Check checker 0, VRAM checker 0, Lot Check 13/13.
+  - Left: the main menu's own drawing (live names / numbers, the outlines) outlasts the fade (returns ~6 black
+    frames); the fade-in's steps are still worked out by `u_scale` (most of a frame each); the shops, Save, the
+    Bestiary and the title still use the blocking fade.
