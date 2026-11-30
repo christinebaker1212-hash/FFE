@@ -123,16 +123,25 @@ st_stats:   ld hl, st_lbl1
             ld b, 19
             ld c, 14
             call num8_at
-            call rec_ptr0                   ; evasion ($612A, $612B)
-            ld de, $2A
-            add hl, de
+            call rec_ptr0                   ; evasion, magic defence: the percent, as FF2's own
+            ld de, $2B                      ;   status window ($612B, $612D; the counts are the
+            add hl, de                      ;   levels on page 2)
             ld c, 15
-            call st_pair
-            call rec_ptr0                   ; magic defence ($612C, $612D)
-            ld de, $2C
+            call st_pct
+            call rec_ptr0
+            ld de, $2D
             add hl, de
             ld c, 16
-            ; fall through
+st_pct:     push bc
+            call gl_clear
+            ld l, [hl]
+            ld h, 0
+            call gl_num
+            ld a, $C6                       ; ('%')
+            call gl_add
+            pop bc
+            ld b, 19
+            jp gl_draw
 ; [HL] = multiplier, [HL + 1] = percent: 'm-p%' right-aligned before column 19, row C
 st_pair:    push bc
             call gl_clear
@@ -230,13 +239,10 @@ st_skills:  ld b, 1
             ld a, $32
             ld c, 16
             ; fall through
-; A = offset in record 2 (level 0-based, exp): 'Lv n' (columns 7-10) and 'e/100' (ending column 18),
-; row C
+; A = offset in record 2 (level 0-based, exp): the level (ending column 10) and 'e/100' (ending
+; column 18), row C
 st_lvexp:   push bc
             ld [st_off], a
-            ld b, 7
-            ld hl, st_lv
-            call put_str
             call rec_ptr0
             inc h                           ; record 2
             ld a, [st_off]
@@ -281,10 +287,9 @@ st_lbl1:    db @"Strength", 0
             db @"Defense", 0
             db @"Evasion", 0
             db @"Magic Defense", 0
-st_lbl2:    db @"Skill Level", 0
+st_lbl2:    db @"Skill   Lv     Exp", 0
 st_lbl3:    db @"Evade", 0
             db @"M.Evade", 0
-st_lv:      db @"Lv", 0
 
 ; ---- the member header (rows 1-4, used by Status, Magic, Equip): portrait, name, status word or
 ; Right- / Left-handed, HP and MP current/max
