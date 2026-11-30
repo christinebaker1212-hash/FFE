@@ -188,6 +188,25 @@ sub16:      ld a, [hl]
             ld [hl], a
             ret
 
+; carry: the step has run long (past line 90 of its second frame, or later): the drawn region may
+; lag up to two lines behind the camera (the margin is 3 cells: the screen stays covered)
+sc_late:    ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            cp 2
+            ccf
+            ret c
+            dec a
+            ret nz                          ; (the first frame: carry clear)
+            ldh a, [rLY]
+            cp 144
+            jr nc, .e                       ; (its V-Blank: early in the frame)
+            cp 90
+            ccf
+            ret
+.e:         and a
+            ret
 set_scroll: ld a, [cam_x]
             ldh [rSCX], a
             ld a, [cam_y]
@@ -195,7 +214,7 @@ set_scroll: ld a, [cam_x]
             ret
 
 ; ---- the drawn region: columns dc0 .. dc0 + RW - 1, rows dr0 .. dr0 + RH - 1 (cell coordinates)
-; the camera's cell position - 2 -> cx, cy (16 bits each)
+; the camera's cell position - 3 -> cx, cy (16 bits each)
 cam_cells:  ld a, [cam_x]
             ld l, a
             ld a, [cam_x + 1]
@@ -206,6 +225,7 @@ cam_cells:  ld a, [cam_x]
             rr l
             srl h
             rr l
+            dec hl
             dec hl
             dec hl
             ld a, l
@@ -222,6 +242,7 @@ cam_cells:  ld a, [cam_x]
             rr l
             srl h
             rr l
+            dec hl
             dec hl
             dec hl
             ld a, l
@@ -296,7 +317,12 @@ scroll_cells:
             jr nz, .left
             or c
             jr z, .y
-            ld a, [dc0]                     ; right: column dc0 leaves, dc0 + RW enters
+            call sc_late                    ; (a long step: two columns may wait for the next)
+            jr nc, .rgo
+            ld a, c
+            cp 3
+            jr c, .y
+.rgo:       ld a, [dc0]                     ; right: column dc0 leaves, dc0 + RW enters
             ld [vx], a
             ld a, [dc0 + 1]
             ld [vx + 1], a
@@ -311,7 +337,12 @@ scroll_cells:
             ld [vx + 1], a
             call put_col
             jr .x
-.left:      ld a, [dc0]                     ; left: column dc0 + RW - 1 leaves, dc0 - 1 enters
+.left:      call sc_late
+            jr nc, .lgo
+            ld a, c
+            cp $FE
+            jr nc, .y
+.lgo:       ld a, [dc0]                     ; left: column dc0 + RW - 1 leaves, dc0 - 1 enters
             add a, RW - 1
             ld [vx], a
             ld a, [dc0 + 1]
@@ -337,7 +368,12 @@ scroll_cells:
             jr nz, .up
             or c
             ret z
-            ld a, [dr0]                     ; down: row dr0 leaves, dr0 + RH enters
+            call sc_late                    ; (a long step: two rows may wait for the next)
+            jr nc, .dgo
+            ld a, c
+            cp 3
+            ret c
+.dgo:       ld a, [dr0]                     ; down: row dr0 leaves, dr0 + RH enters
             ld [vy], a
             ld a, [dr0 + 1]
             ld [vy + 1], a
@@ -352,7 +388,12 @@ scroll_cells:
             ld [vy + 1], a
             call put_rowr
             jr .y
-.up:        ld a, [dr0]                     ; up: row dr0 + RH - 1 leaves, dr0 - 1 enters
+.up:        call sc_late
+            jr nc, .ugo
+            ld a, c
+            cp $FE
+            ret nc
+.ugo:       ld a, [dr0]                     ; up: row dr0 + RH - 1 leaves, dr0 - 1 enters
             add a, RH - 1
             ld [vy], a
             ld a, [dr0 + 1]
@@ -739,8 +780,14 @@ slot_new:   push hl
             ld l, a
             ld a, [slot_rr + 1]
             ld h, a
-.f:         inc hl                          ; (slot_rr: the last one taken)
+            push de
+            ld de, 512                      ; (none free in 512: the next one all the same,
+.f:         inc hl                          ;   never a hang; slot_rr: the last one taken)
             res 1, h
+            dec de
+            ld a, d
+            or e
+            jr z, .g
             ld a, h
             add a, high(SLOT_REF)
             ld b, a
@@ -748,6 +795,7 @@ slot_new:   push hl
             ld a, [bc]
             and a
             jr nz, .f
+.g:         pop de
             ld a, l
             ld [slot_rr], a
             ld a, h
