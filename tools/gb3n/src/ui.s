@@ -196,6 +196,14 @@ u_mpal:     xor a                           ; (each picture's tiles sent with th
 u_ul:       ld a, [u_tonly]
             and a
             ret nz
+            ld a, [u_ulskip]                ; (mm.s: a kept main menu put back, outlines and all)
+            and a
+            jr z, .go
+            xor a
+            ld [u_ulskip], a
+            ld [m_dirty], a
+            ret
+.go:
             ld [m_dirty], a                 ; (A = 0: no copy of the canvas while ul_run takes the old
                                             ;   outline off and puts the new one on - a V-Blank in
                                             ;   between showed the pictures without it for frames,
@@ -518,77 +526,65 @@ u_scale:    ld a, [u_k]
             ld h, b
             ld l, c
             ret
-.s:         ld hl, 0
-            ld a, c                         ; red
+.s:         and a
+            jr nz, .t
+            ld hl, 0
+            ret
+.t:         dec a                           ; E = 32 (k - 1): the step's row of u_stab (a table, not
+            swap a                          ;   the shifts: most of a frame per fade step before)
+            add a, a
+            ld e, a
+            ld a, c                         ; red: bits 0-4
             and 31
-            call .one
+            call .lk
             ld l, a
-            ld a, c                         ; green: bits 5-9
-            srl b
-            rr c
-            srl b
-            rr c
-            srl b
-            rr c
-            srl b
-            rr c
-            srl b
-            rr c
+            ld a, b                         ; green: bits 5-9
+            and 3
+            add a, a
+            add a, a
+            add a, a
+            ld d, a
             ld a, c
-            and 31
-            call .one
-            ld e, a                         ; (green: l |= g << 5, h |= g >> 3)
+            swap a
+            rrca
+            and 7
+            or d
+            call .lk
+            ld d, a                         ; (l |= g << 5, h = g >> 3)
             swap a
             add a, a
             and $E0
             or l
             ld l, a
-            ld a, e
+            ld a, d
             srl a
             srl a
             srl a
             ld h, a
-            srl b                           ; blue: bits 10-14
-            rr c
-            srl b
-            rr c
-            srl b
-            rr c
-            srl b
-            rr c
-            srl b
-            rr c
-            ld a, c
+            ld a, b                         ; blue: bits 10-14
+            srl a
+            srl a
             and 31
-            call .one
+            call .lk
             add a, a
             add a, a
             or h
             ld h, a
             ret
-.one:       ld d, a                         ; A x k / 4 (k 0-3)
-            ld a, [u_k]
-            and a
-            jr z, .z
-            cp 2
-            jr z, .h
-            jr c, .q
-            ld a, d                         ; 3/4
-            srl a
-            srl a
-            ld e, a
-            ld a, d
-            sub e
+.lk:        add a, e                        ; A = u_stab[E + A]
+            push hl
+            add a, low(u_stab)
+            ld l, a
+            ld a, 0
+            adc a, high(u_stab)
+            ld h, a
+            ld a, [hl]
+            pop hl
             ret
-.h:         ld a, d
-            srl a
-            ret
-.q:         ld a, d
-            srl a
-            srl a
-            ret
-.z:         xor a
-            ret
+u_stab:                                     ; (c x k / 4, k = 1, 2, 3: as the shifts made it)
+            db 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7
+            db 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15
+            db 0, 1, 2, 3, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 12, 12, 13, 14, 15, 15, 16, 17, 18, 18, 19, 20, 21, 21, 22, 23, 24
 
 ; ---- the canvas: all black (tile U_ZERO); the text pool emptied; the hand off
 u_cls:      ld a, 2

@@ -443,7 +443,19 @@ vblank:     push af
 .od:        call uf_vble0
             ldh a, [pal_dirty]
             and a
-            call nz, pal_up
+            jr z, .np
+            ldh a, [rLY]                    ; (2.4 lines of writes: begun past line 149 they ran
+            cp 150                          ;   out of the V-Blank and the last colours were lost -
+            jr c, .pu                       ;   then the next V-Blank, still dirty; only once, so
+            ld hl, pal_late                 ;   a screen always that late still gets its colours)
+            ld a, [hl]
+            and a
+            ld [hl], 1
+            jr z, .np
+.pu:        xor a
+            ld [pal_late], a
+            call pal_up
+.np:
             ldh a, [scx]
             ldh [rSCX], a
             ld a, [wp_on]                   ; (a wipe's split sets the upper half's SCY itself:

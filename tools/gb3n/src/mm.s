@@ -11,16 +11,21 @@ mn_open:    ld a, CODE1                     ; (each member's values from the equ
             ld hl, eq_all
             call far_call
             call u_openb                    ; (the field fades while the menu is drawn: ui.s)
+            call mc_off                     ; (a new menu: nothing kept - battles use WRAM 4)
             xor a
             ld [mn_cur], a
-.re:        call mn_draw
+.re:        call mn_drawc
             call u_flush
             call u_fadein
+            ld a, [mc_drawn]                ; (drawn afresh: kept from now on, a part each frame)
+            and a
+            call nz, mc_begin
 .l:         ld a, [mn_cur]                  ; the hand at the command
             inc a
             ld c, a
             ld b, 14
             call u_hand
+            call mc_step
             call wait_vbl
             call u_keys
             ld a, [m_new]
@@ -413,6 +418,47 @@ mn_back:    call u_fadeout
             ld [menu_on], a
             ret
 
+mn_none:    db 0
+; member u_k's picture (sprites, its job's tiles and colours)
+mn_mpic:    ld a, [u_k]
+            add a, a
+            add a, a
+            inc a
+            ld [mn_row], a
+            add a, a                        ; the picture: x 6 (front row) / 14 (back row: FF3
+            add a, a                        ;   shows the back row further right), y 8 row
+            add a, a
+            ld c, a
+            ld a, [u_k]
+            call mn_px
+            jp u_pic
+
+; the main menu: the kept one put back (uflush.s mc_put) or drawn afresh (mc_drawn 1: kept after)
+mn_drawc:   ld a, CODE10
+            ld hl, mc_put
+            call far_call
+            ld a, [mc_drawn]
+            and a
+            jp nz, mn_draw
+            xor a                           ; (put back: its pictures - sprites, tiles, colours)
+            ld [u_k], a
+.p:         call mn_mpic
+            ld hl, u_k
+            inc [hl]
+            ld a, [hl]
+            cp 4
+            jr nz, .p
+            ret
+mc_off:     ld a, CODE10
+            ld hl, mc_off9
+            jp far_call
+mc_begin:   ld a, CODE10
+            ld hl, mc_begin9
+            jp far_call
+mc_step:    ld a, CODE10
+            ld hl, mc_step9
+            jp far_call
+
 ; ---- the screen
 mn_draw:    call u_cls
             ld bc, $0000                    ; windows
@@ -469,7 +515,16 @@ mn_draw:    call u_cls
             and a
             ld hl, U_WORLD
             jr nz, .pl
-            ld a, [M_ENT + 8]               ; (the map's title id: its name from CODE12)
+            ld a, 1                         ; (the map's title id: its name from CODE12; M_ENT is in
+            ldh [rSVBK], a                  ;   WRAM 1 - read with bank 2 in, the place shown was
+            ld a, [M_ENT + 8]               ;   whatever WRAM 2 held there)
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, b
+            ld hl, mn_none                  ; ($FF: a map with no title - FF3 shows no banner for it -
+            cp $FF                          ;   no place line either; t8200's entry $FF is a name)
+            jr z, .pl
             ld hl, U_TITLE
             call u_fstr
 .pl:        push hl
@@ -534,18 +589,7 @@ mn_draw:    call u_cls
             jp u_textr
 
 ; member u_k: the picture, name, LV, job, HP (rows 1 + 4 m ..)
-mn_member:  ld a, [u_k]
-            add a, a
-            add a, a
-            inc a
-            ld [mn_row], a
-            add a, a                        ; the picture: x 6 (front row) / 14 (back row: FF3
-            add a, a                        ;   shows the back row further right), y 8 row
-            add a, a
-            ld c, a
-            ld a, [u_k]
-            call mn_px
-            call u_pic
+mn_member:  call mn_mpic
             ld a, [u_k]
             rrca
             rrca

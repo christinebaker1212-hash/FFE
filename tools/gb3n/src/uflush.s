@@ -2391,9 +2391,12 @@ uf_vblb:    ld a, 151                       ; (to line 151)
             ld [uf_vend], a
             call uf_vup
             jp fd_tick
-uf_vble:    ld a, 150                       ; (early, a background fade running: to line 150, the
-            ld [uf_vend], a                 ;   palettes - 2.4 lines - and the rest still in the
-                                            ;   V-Blank after; the late call found no room then)
+uf_vble:    ldh a, [pal_dirty]              ; (early, a background fade running: to line 150, or 147
+            and a                           ;   with the palettes due - their 2.4 lines after must
+            ld a, 150                       ;   end inside the V-Blank: started at 151 the sprite
+            jr z, .e                        ;   colours went in after it and were lost, the hand
+            ld a, 147                       ;   stayed lit on the black screen)
+.e:         ld [uf_vend], a
 uf_vup:     ldh a, [hufl]
             bit 0, a                        ; (tiles marked)
             ret z
@@ -2810,6 +2813,436 @@ fd_wait:    ld a, [fd_n]
             call wait_vbl
             jr fd_wait
 
+; ---- the main menu kept (owner: no loads in any menu): coming back to it from Item, Magic, ... with
+; nothing it shows changed (mc_sig: the save block's first 512 bytes - Gil, Capacity, the members -
+; and the place), the view is put back as it was sent instead of drawn again (its names, numbers and
+; the pictures' outlines took most of a fade). WRAM 4 (idle in menus: battles and cutscenes use it,
+; so a new menu starts with nothing kept): the canvas's rows (map, attributes) and the 184 pool tiles,
+; copied 512 bytes a frame while the menu waits for a key (mc_step); WRAM 6 $D600 (idle outside
+; battles, after uflush.s's fade area): the rest the view needs.
+MC_BNC     = qbuf + $C0         ; WRAM 0: the copies' bounce (64)
+MC_BUF     = $D000              ; WRAM 4: MC_MAP rows 0-17 (576), MC_ATTR (576), U_BUF (2944)
+MC_LEN     = $D634              ; WRAM 6 (2): 1152 + 16 MC_NS (the slots the view shows: the highest +
+MC_NS      = $D636              ;   1, rounded up to 4 - not all 184: the copies took five frames)
+MC_V       = $D600              ; WRAM 6: 0 nothing, 1 being copied, 2 kept
+MC_SIG     = $D601              ;   (2)
+MC_POS     = $D603              ;   (2) bytes copied
+MC_POOL    = $D605              ;   u_pool
+MC_UN      = $D606              ;   ul_n
+MC_TOP     = $D607              ;   ul_top
+MC_UJ      = $D608              ;   UL_JOB (4)
+MC_GR      = $D610              ;   GR_WIN .. GR_WR + 7: the windows' rows, their count, their ramps (32;
+                                ;   not the window colour after them - Config may have changed it)
+MC_GRN     = 32
+MC_GNR     = $D630              ;   u_gnr (the ramps in use: 16 here, 64 after the file screen)
+MC_UC      = $D640              ;   UL_CELL (240)
+mc_off9:    ld a, 6
+            ldh [rSVBK], a
+            xor a
+            ld [MC_V], a
+            ld a, 2
+            ldh [rSVBK], a
+            ret
+; DE = the check of what the main menu shows
+mc_sig:     ld hl, GS
+            ld de, 0
+            ld b, 0
+.l:         ld a, [hl+]
+            add a, e
+            ld e, a
+            xor d
+            rlca
+            ld d, a
+            ld a, [hl+]
+            add a, e
+            ld e, a
+            xor d
+            rlca
+            ld d, a
+            dec b
+            jr nz, .l
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [M_ENT + 8]               ; (the place: WRAM 1)
+            add a, e
+            ld e, a
+            ldh a, [is_world]
+            xor d
+            ld d, a
+            ret
+; C bytes (1-64) from HL in WRAM bank [mc_sb] to DE in bank [mc_db] (through MC_BNC, qbuf's last 64
+; bytes: its first 160 hold the sprites during a background fade, uflush.s fd_prep - a bounce there
+; showed garbage sprites over the fading view - then UF_RL); HL, DE advanced
+mc_xf:      push de
+            ld a, [mc_sb]
+            ldh [rSVBK], a
+            ld de, MC_BNC
+            ld b, c
+.a:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .a
+            pop de
+            ld a, [mc_db]
+            ldh [rSVBK], a
+            push hl
+            ld hl, MC_BNC
+            ld b, c
+.b:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .b
+            pop hl
+            ret
+; UL_CELL's 240 bytes, HL -> DE, in four parts
+mc_uc:      ld b, 4
+.l:         push bc
+            ld c, 60
+            call mc_xf
+            pop bc
+            dec b
+            jr nz, .l
+            ret
+; 64 bytes HL (bank [mc_sb]) -> DE (bank [mc_db]) through MC_BNC, unrolled
+mc_x64:     push de
+            ld a, [mc_sb]
+            ldh [rSVBK], a
+            ld de, MC_BNC
+            ld c, 8
+.a:
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .a
+            pop de
+            ld a, [mc_db]
+            ldh [rSVBK], a
+            push hl
+            ld hl, MC_BNC
+            ld c, 8
+.b:
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .b
+            pop hl
+            ret
+; after a fresh draw's send: what the view needs besides its canvas and tiles, now; those by mc_step
+mc_begin9:  xor a
+            ld [mc_drawn], a
+            ld a, 2                         ; C = the highest pool slot the canvas shows + 1
+            ldh [rSVBK], a
+            ld hl, MC_MAP
+            ld c, 0
+            ld d, 18
+.r:         ld e, 20
+.cl:        ld a, [hl+]
+            sub U_T0
+            jr c, .n
+            inc a
+            cp c
+            jr c, .n
+            ld c, a
+.n:         dec e
+            jr nz, .cl
+            ld a, l
+            add a, 12
+            ld l, a
+            jr nc, .k
+            inc h
+.k:         dec d
+            jr nz, .r
+            ld a, c                         ; (rounded up to 4: whole 64-byte parts)
+            add a, 3
+            and $FC
+            ld [mc_ns], a
+            call mc_sig
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, e
+            ld [MC_SIG], a
+            ld a, d
+            ld [MC_SIG + 1], a
+            xor a
+            ld [MC_POS], a
+            ld [MC_POS + 1], a
+            ld a, [mc_ns]
+            ld [MC_NS], a
+            ld l, a                         ; MC_LEN = 1152 + 16 NS
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, 1152
+            add hl, de
+            ld a, l
+            ld [MC_LEN], a
+            ld a, h
+            ld [MC_LEN + 1], a
+            ld a, [u_pool]
+            ld [MC_POOL], a
+            ld a, 7                         ; the outlines' state (WRAM 7 -> 6)
+            ld [mc_sb], a
+            ld a, 6
+            ld [mc_db], a
+            ld hl, ul_n
+            ld de, MC_UN
+            ld c, 1
+            call mc_xf
+            ld hl, ul_top
+            ld de, MC_TOP
+            ld c, 1
+            call mc_xf
+            ld hl, UL_JOB
+            ld de, MC_UJ
+            ld c, 4
+            call mc_xf
+            ld hl, UL_CELL
+            ld de, MC_UC
+            call mc_uc
+            ld a, 2                         ; the windows and the gradient's colours (WRAM 2 -> 6)
+            ld [mc_sb], a
+            ld hl, GR_WIN
+            ld de, MC_GR
+            ld c, MC_GRN
+            call mc_xf
+            ld hl, u_gnr
+            ld de, MC_GNR
+            ld c, 1
+            call mc_xf
+            ld a, 1                         ; (copying: kept once the last part is in)
+            ld [MC_V], a
+            ld a, 2
+            ldh [rSVBK], a
+            ret
+; a frame's part of the copy: 8 x 64 bytes (canvas rows WRAM 2, pool tiles WRAM 7 -> WRAM 4)
+mc_step9:   ld a, 6
+            ldh [rSVBK], a
+            ld a, [MC_V]
+            cp 1
+            jr nz, .x
+            ld a, 8
+.c:         push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [MC_POS]
+            ld e, a
+            ld a, [MC_POS + 1]
+            ld d, a                         ; DE = the position
+            ld a, [MC_LEN]
+            cp e
+            jr nz, .go
+            ld a, [MC_LEN + 1]
+            cp d
+            jr nz, .go
+            ld a, 2                         ; (all in: kept)
+            ld [MC_V], a
+            pop af
+            jr .x
+.go:        ld a, e                         ; next position (+64)
+            add a, 64
+            ld [MC_POS], a
+            ld a, d
+            adc a, 0
+            ld [MC_POS + 1], a
+            ld hl, MC_BUF                   ; the destination: MC_BUF + pos (WRAM 4)
+            add hl, de
+            push hl
+            ld hl, -1152                    ; the source: the pool tiles from 1152, the canvas below
+            add hl, de
+            jr nc, .cv
+            ld a, 7
+            ld bc, U_BUF
+            jr .src
+.cv:        ld hl, -576
+            add hl, de
+            jr nc, .mp
+            ld a, 2
+            ld bc, MC_ATTR
+            jr .src
+.mp:        ld h, d
+            ld l, e
+            ld a, 2
+            ld bc, MC_MAP
+.src:       ld [mc_sb], a
+            add hl, bc
+            pop de
+            ld a, 4
+            ld [mc_db], a
+            call mc_x64
+            pop af
+            dec a
+            jr nz, .c
+.x:         ld a, 2
+            ldh [rSVBK], a
+            ret
+; the kept main menu put back if unchanged (mc_drawn 0; mm.s draws its pictures), else mc_drawn 1
+mc_put:   call mc_sig
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [MC_V]
+            cp 2
+            jr nz, .no
+            ld a, [MC_SIG]
+            cp e
+            jr nz, .no
+            ld a, [MC_SIG + 1]
+            cp d
+            jr nz, .no
+            ld a, 4                         ; the canvas and the tiles back (WRAM 4 -> 2 / 7)
+            ld [mc_sb], a
+            ld a, 2
+            ld [mc_db], a
+            ld hl, MC_BUF
+            ld de, MC_MAP
+            ld b, 9
+            call .cp64
+            ld de, MC_ATTR
+            ld b, 9
+            call .cp64
+            ld a, 7
+            ld [mc_db], a
+            ld de, U_BUF
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [MC_NS]                   ; (NS / 4 parts)
+            srl a
+            srl a
+            jr z, .nt
+            ld b, a
+            call .cp64
+.nt:
+            ld a, 6                         ; the outlines' state
+            ld [mc_sb], a
+            ld a, 7
+            ld [mc_db], a
+            ld hl, MC_UN
+            ld de, ul_n
+            ld c, 1
+            call mc_xf
+            ld hl, MC_TOP
+            ld de, ul_top
+            ld c, 1
+            call mc_xf
+            ld hl, MC_UJ
+            ld de, UL_JOB
+            ld c, 4
+            call mc_xf
+            ld hl, MC_UC
+            ld de, UL_CELL
+            call mc_uc
+            ld a, 2                         ; the windows and the gradient's colours
+            ld [mc_db], a
+            ld hl, MC_GR
+            ld de, GR_WIN
+            ld c, MC_GRN
+            call mc_xf
+            ld hl, MC_GNR
+            ld de, u_gnr
+            ld c, 1
+            call mc_xf
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [MC_POOL]
+            ld [u_pool], a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 1                         ; (the records made again for these windows)
+            ld [GR_DIRTY], a
+            ld a, 6                         ; the tiles put back to send, in both banks (the copies'
+            ldh [rSVBK], a                  ;   marks: whole bytes, NS / 8 rounded up)
+            ld a, [MC_NS]
+            add a, 7
+            srl a
+            srl a
+            srl a
+            ld c, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, c
+            and a
+            jr z, .mkd
+            ld hl, UF_DB1
+            ld de, UF_DB0
+.mk:        ld a, $FF
+            ld [hl+], a
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .mk
+.mkd:
+            ld hl, hufl
+            set 0, [hl]
+            xor a
+            ld [u_dlo], a
+            ld a, U_NPOOL
+            ld [u_dhi], a
+            ld a, 1                         ; (the outlines are in the canvas already: u_ul skips once)
+            ld [u_ulskip], a
+            xor a
+            ld [mc_drawn], a
+            ld a, 2
+            ldh [rSVBK], a
+            ret
+.no:        ld a, 1
+            ld [mc_drawn], a
+            ld a, 2
+            ldh [rSVBK], a
+            ret
+.cp64:      push bc
+            call mc_x64
+            pop bc
+            dec b
+            jr nz, .cp64
+            ret
+
 section wram, $C620                         ; (free: after main.s EV_DLG's 32 bytes, before EV_TRIG $C640;
                                             ;   $C6E0 was magic.s SPL's: the Magic screen overwrote these)
 uf_shok:    ds 1                            ; 1: WRAM 6 holds what VRAM shows
@@ -2839,3 +3272,10 @@ section wram, $CC2A                         ; (free: after snd.s's o_lastv)
 uf_tot:     ds 1                            ; (uf_final: the blocks it copies)
 section wram, $CC2B                         ; (free: after snd.s's o_lastv)
 uf_whole:   ds 1                            ; (uf_final: the whole send fits this V-Blank)
+section wram, $C3A9                         ; (free: after snd.s's o_trig, before shop.s's $C3B0)
+mc_sb:      ds 1                            ; (mc_xf: the source's WRAM bank, the destination's)
+mc_db:      ds 1
+mc_drawn:   ds 1                            ; (mn_drawc: 1 drawn afresh, to be kept)
+mc_ns:      ds 1                            ; (mc_begin: the slots the view shows)
+u_ulskip:   ds 1                            ; (ui.s u_ul: the outlines already in the canvas)
+pal_late:   ds 1                            ; (main.s vblank: the palettes put off once, too late)
