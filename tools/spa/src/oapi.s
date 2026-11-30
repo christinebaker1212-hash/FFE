@@ -563,11 +563,8 @@ o_hurt:     call coll_atkhurt
             jp rbank
 ; Coll_AtkPlr: the object's attack box (+32) on the player's body
 o_atkplr:   ld a, $32
-            ld de, hb_a
-            call hb_obj
-            ld a, $2E
-            call hb_plr
-            call hb_check
+            ld c, $2E
+            call coll_gen
             jp rbank
 o_script:   call set_script
             jp rbank

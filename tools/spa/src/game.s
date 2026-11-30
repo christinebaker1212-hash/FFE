@@ -150,9 +150,10 @@ level_load: call lcd_off
             ldh [rLYC], a
             ld a, $40
             ldh [rSTAT], a
+            call samp_init
             xor a
             ldh [rIF], a
-            ld a, 3
+            ld a, 3 + T_SAMP * 4
             ldh [rIE], a
             ld a, %10000111                 ; LCD on, BG + 8x16 sprites, tiles $8800 mode, map $9800
             ldh [rLCDC], a

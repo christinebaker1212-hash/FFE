@@ -442,12 +442,8 @@ obj_load:   ld a, [ncam_x]                  ; centre screen: (cam + 80) / 192, (
             inc a
             ld [ld_sy], a
             call ob_bounds
-            ldh a, [fc_tick]                ; (the lists every second step: an object loads out of
-            and 1                           ;   view + 64, a step later is never seen; level start:
-            ld hl, ld_all                   ;   ld_all)
-            or [hl]
-            ret z
-            xor a
+            xor a                           ; (the lists every step, as the original: an object's
+                                            ;   first step decides its phase)
             ld [ld_all], a
             ld [ld_cnt], a
             ld a, [lv_oidx]                 ; the level's object index (build.py obj_index)
@@ -592,12 +588,7 @@ ld_entry:   ld a, [hl+]
             ld de, -280
             add hl, de
             ret nc
-.load:      ld a, [ld_cnt]                  ; (two a step: the others the next step, still out of
-            cp 2                            ;   view; their first steps are the costly ones)
-            ret nc
-            inc a
-            ld [ld_cnt], a
-            ld hl, obj_init
+.load:      ld hl, obj_init
             xor a
             call obj_new
             jr c, .bk
@@ -1032,15 +1023,16 @@ obj_addx:   ld a, $1A
 add_83:     ld a, [hl]                      ; [HL] (fraction, 16-bit) += BC (8.8)
             add a, c
             ld [hl+], a
-            ld a, b
-            rla
-            sbc a, a
-            ld c, a
             ld a, [hl]
             adc a, b
             ld [hl+], a
+            bit 7, b                        ; (the sign: BIT keeps the carry)
             ld a, [hl]
-            adc a, c
+            jr nz, .n
+            adc a, 0
+            ld [hl], a
+            ret
+.n:         adc a, $FF
             ld [hl], a
             ret
 

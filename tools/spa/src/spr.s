@@ -32,12 +32,13 @@ oam_init:   ld hl, .code
             ld [spr_cur], a
             ld [spr_cur + 1], a
             ret
-.code:      ld a, high(OAMBUF)
+.code:      di                              ; (no interrupt while the DMA runs: ROM unreadable)
+            ld a, high(OAMBUF)
             ldh [rDMA], a
             ld a, 40
 .w:         dec a
             jr nz, .w
-            ret
+            reti
 .end:
 
 ; in the V-Blank: the frames tiles when they changed

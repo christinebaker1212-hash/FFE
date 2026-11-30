@@ -6,7 +6,63 @@ section bank 0, $0040
 section bank 0, $0048
             jp stat_isr
 section bank 0, $0050
+; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D000-$DBFF (PC, ROM bank,
+; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
+samp_isr:   push af
+            push hl
+            ldh a, [rSVBK]
+            push af
+            push de
+            push bc
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, $DFF0
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, h
+            sub $D0
+            cp $0C
+            jr c, .k
+            ld hl, $D000
+.k:         ld d, h
+            ld e, l
+            ld hl, sp + 10
+            ld b, 4
+.c:         ld a, [hl+]                     ; (PC, then the stack word above; then the object running)
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ldh a, [oi]                     ; (NOBJ outside the object loop)
+            ld [de], a
+            inc de
+            inc de
+            ldh a, [cur_rb]
+            ld [de], a
+            inc de
+            ldh a, [rLY]
+            ld [de], a
+            inc de
+            ld a, e
+            ld [$DFF0], a
+            ld a, d
+            ld [$DFF1], a
+            pop bc
+            pop de
+            pop af
+            ldh [rSVBK], a
+            pop hl
+            pop af
             reti
+samp_init:  ld a, T_SAMP
+            and a
+            ret z
+            ld a, 256 - 125                 ; (every 2000 M-cycles: 65536 Hz x 2)
+            ldh [rTMA], a
+            ld a, 6
+            ldh [rTAC], a
+            ret
 section bank 0, $0100
             nop
             jp start

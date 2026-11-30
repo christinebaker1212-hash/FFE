@@ -50,7 +50,7 @@ plr_init:   ld hl, PL
             ld [scr_y + 1], a
             ld [scr_y1 + 1], a
             call plr_endpos
-            ld hl, p_leave
+            ld hl, p_stop                   ; (loc_3997A3: standing, then Plr_Stop)
             jp set_state
 
 plr_frame:  ld hl, P_STATE
@@ -1060,15 +1060,15 @@ cork_mv:    ld a, [jpress]
             ld l, a
             ld h, 0
             call y_addhl
-            ld a, [P_XSP]                   ; (Obj_AddSpeedX: X 8.8 + X speed)
+            ld a, [P_XSP + 1]                   ; (Obj_AddSpeedX: X 8.8 + X speed)
+            ld c, a
+            rla                             ; (the sign first: rla would lose the fraction's carry)
+            sbc a, a
+            ld b, a
+            ld a, [P_XSP]
             ld hl, P_XS
             add a, [hl]
             ld [hl+], a
-            ld a, [P_XSP + 1]
-            ld c, a
-            rla
-            sbc a, a
-            ld b, a
             ld a, [hl]
             adc a, c
             ld [hl+], a
@@ -1321,12 +1321,12 @@ calc_mv:    ld a, [P_X]
             ld [mv_y], a
             ret
 ; X += HL and its fraction 0; Y += HL
-x_addhl:    push de
+x_addhl:    xor a                           ; (sub_39B508's walls: the fraction cleared too)
+            ld [P_XS], a
+x_add:      push de                         ; (the others keep it)
             ld de, P_X
             call addw
             pop de
-            xor a
-            ld [P_XS], a
             ret
 y_addhl:    push de
             ld de, P_Y
@@ -2567,30 +2567,30 @@ calc_xy:    ld a, [P_GSP]
             call z, add_speed
             jp ride_move
 ; Obj_AddSpeedXY: Y += Y speed, X += X speed (8.8)
-add_speed:  ld a, [P_YSP]
+add_speed:  ld a, [P_YSP + 1]
+            ld c, a
+            rla                             ; (the sign first: rla would lose the fraction's carry)
+            sbc a, a
+            ld b, a
+            ld a, [P_YSP]
             ld hl, P_YS
             add a, [hl]
             ld [hl+], a
-            ld a, [P_YSP + 1]
-            ld c, a
-            rla
-            sbc a, a
-            ld b, a
             ld a, [hl]
             adc a, c
             ld [hl+], a
             ld a, [hl]
             adc a, b
             ld [hl], a
+            ld a, [P_XSP + 1]
+            ld c, a
+            rla                             ; (the sign first: rla would lose the fraction's carry)
+            sbc a, a
+            ld b, a
             ld a, [P_XSP]
             ld hl, P_XS
             add a, [hl]
             ld [hl+], a
-            ld a, [P_XSP + 1]
-            ld c, a
-            rla
-            sbc a, a
-            ld b, a
             ld a, [hl]
             adc a, c
             ld [hl+], a
@@ -2887,7 +2887,7 @@ no_ground:  ld a, [P_ANG]
             ld bc, -8
             add hl, bc
             push de
-            call x_addhl
+            call x_add  
             pop de
             call set_ang_e
             and a
@@ -2914,7 +2914,7 @@ ng_right:   call hw_p
             ld bc, 8
             add hl, bc
             push de
-            call x_addhl
+            call x_add  
             pop de
             call set_ang_e
             and a
@@ -3035,7 +3035,7 @@ stand_coll: call hw_m                       ; Chk2 (1) at X - w8A, Y + w8C and Y
             ld de, 4                        ; > 4: no
             call sle
             jr nc, .fl
-            call x_addhl
+            call x_add  
             jr .fl
 .r:         call hw_p                       ; Chk1 (1) at X + w8A: smaller (t1)
             push bc
@@ -3058,7 +3058,7 @@ stand_coll: call hw_m                       ; Chk2 (1) at X - w8A, Y + w8C and Y
             ld de, -4                       ; < -4: no
             call scmp
             jr c, .fl
-            call x_addhl
+            call x_add  
 .fl:        call hh_m                       ; floor: Chk4 (8) at Y - w8C - 1: larger (t1)
             dec de
             push de
@@ -3584,7 +3584,7 @@ air_wall_l: call hw_m
 air_wall:   ld a, h
             or l
             ret z
-            call x_addhl
+            call x_add  
             xor a
             ld [P_XSP], a
             ld [P_XSP + 1], a

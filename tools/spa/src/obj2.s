@@ -1184,8 +1184,13 @@ hb_check:   ld a, [hb_a + 2]
             ld [hb_ea], a
             ld a, h
             ld [hb_ea + 1], a
+            ld a, l                         ; (A's entry kept while B is looked up)
+            sub 5
+            ld [hb_keep], a
             ld hl, hb_b
             call hb_rad
+            xor a
+            ld [hb_keep], a
             ld a, l
             ld [hb_eb], a
             ld a, h
@@ -1460,28 +1465,45 @@ hb_ovl:     ld a, [hl+]
             pop de
             ret
 ; a box list's radii (HL = its 3-byte address) -> D (X), E (Y): every box of the list lies within
-; the radius of the position either way, mirrored or not; $FF when over 125 (16-entry cache at HBL)
+; the radius of the position either way, mirrored or not; $FF when over 125 (2-way cache at HBL)
 hb_rad:     ld a, [hl+]
             ld e, a
             ld a, [hl+]
             ld d, a
             ld b, [hl]
-            ld a, e
+            ld a, e                         ; (8 sets of 2 entries, 24 bytes each, all in one page)
             rrca
             rrca
             xor d
             xor b
-            and $0F
+            and 7
+            ld l, a
+            add a, a
+            add a, l
             add a, a
             add a, a
-            ld c, a
             add a, a
-            add a, c                        ; 12 x slot
             add a, low(HBL)
             ld l, a
-            ld a, 0
-            adc a, high(HBL)
-            ld h, a
+            ld c, a                         ; C = the set
+            ld h, high(HBL)
+            ld a, [hl+]
+            cp e
+            jr nz, .w2
+            ld a, [hl+]
+            cp d
+            jr nz, .w2
+            ld a, [hl+]
+            cp b
+            jr nz, .w2
+.hit:       ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld e, a
+            ret                             ; (HL: the box count, then the single box)
+.w2:        ld a, c
+            add a, 12
+            ld l, a
             ld a, [hl+]
             cp e
             jr nz, .miss
@@ -1490,29 +1512,33 @@ hb_rad:     ld a, [hl+]
             jr nz, .miss
             ld a, [hl+]
             cp b
-            jr nz, .miss
-            ld a, [hl+]
-            ld d, a
-            ld a, [hl+]
+            jr z, .hit
+.miss:      ld a, [hb_keep]                 ; (hb_check's side A kept: its entry stays put)
+            sub c
+            jr z, .in1                      ;   (A in way 0: the new one into way 1)
+            cp 12
+            jr z, .in0                      ;   (A in way 1: the new one over way 0)
+            push de                         ; way 0 moves to way 1, the new one into way 0
+            push bc
+            ld l, c
+            ld a, c
+            add a, 12
             ld e, a
-            ret                             ; (HL: the box count, then the single box)
-.miss:      ld a, e                         ; (the slot again)
-            rrca
-            rrca
-            xor d
-            xor b
-            and $0F
-            add a, a
-            add a, a
-            ld c, a
-            add a, a
-            add a, c
-            add a, low(HBL)
+            ld d, h
+            ld b, 12
+.mv:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .mv
+            pop bc
+            pop de
+.in0:       ld l, c
+            jr .wr
+.in1:       ld a, c
+            add a, 12
             ld l, a
-            ld a, 0
-            adc a, high(HBL)
-            ld h, a
-            ld [hl], e
+.wr:        ld [hl], e
             inc hl
             ld [hl], d
             inc hl
@@ -1945,26 +1971,118 @@ hb_plr:     ld l, a
 ; Coll_TouchPlr: object body vs player body; Coll_AtkByPlr: object body vs player attack box;
 ; Coll_AtkPlrHurt: object attack box vs player body (then Plr_TakeHit)
 coll_touch: ld a, $2E
-            ld de, hb_a
-            call hb_obj
-            ld a, $2E
-            call hb_plr
-            jp hb_check
+            ld c, $2E
+            jr coll_gen
 coll_atkby: ld a, $2E
-            ld de, hb_a
-            call hb_obj
-            ld a, $32
-            call hb_plr
-            jp hb_check
+            ld c, $32
+            jr coll_gen
 coll_atkhurt:
             ld a, $32
-            ld de, hb_a
-            call hb_obj
-            ld a, $2E
-            call hb_plr
-            call hb_check
+            ld c, $2E
+            call coll_gen
             ret nc
             jp plr_hit
+; the object's list at +A against the player's at PL + C: carry when they overlap. Far apart (the
+; positions further than the two lists' radii either way): no copies, no box walk
+coll_gen:   ld [hb_po], a
+            ld b, a
+            ld a, c
+            ld [hb_po + 1], a
+            ldh a, [oz]
+            or b
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            inc hl
+            inc hl
+            ld a, [hl-]
+            and a
+            ret z                           ; (no box)
+            dec hl
+            call hb_rad
+            ld a, d
+            ld [hb_rr], a
+            ld a, e
+            ld [hb_rr + 1], a
+            ld a, l
+            sub 5
+            ld [hb_keep], a
+            ld a, [hb_po + 1]
+            ld l, a
+            ld h, high(PL)
+            inc hl
+            inc hl
+            ld a, [hl-]
+            and a
+            jr z, .no
+            dec hl
+            call hb_rad
+            xor a
+            ld [hb_keep], a
+            ld a, [hb_rr]                   ; X: |object - player| <= the radii's sum
+            ld b, a
+            ld c, d
+            ld a, $12
+            ld de, P_X
+            call .near
+            ret nc
+            ld a, [hb_rr + 1]
+            ld b, a
+            ld c, e
+            ld a, $16
+            ld de, P_Y
+            call .near
+            ret nc
+            ld a, [hb_po]                   ; near: the full test
+            ld de, hb_a
+            call hb_obj
+            ld a, [hb_po + 1]
+            call hb_plr
+            jp hb_check
+.no:        xor a
+            ld [hb_keep], a
+            ret                             ; (carry clear)
+; B, C: the radii ($FF unknown); the object's coordinate at +A, the player's at [DE]: carry when near
+.near:      ld l, a
+            ld a, b
+            inc a
+            jr z, .yes
+            ld a, c
+            inc a
+            jr z, .yes
+            ld a, b
+            add a, c
+            ld b, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [de]
+            ld c, a
+            inc de
+            ld a, [hl+]
+            sub c
+            ld c, a
+            ld a, [de]
+            ld e, a
+            ld a, [hl]
+            sbc e
+            jr nc, .p
+            ld h, a                         ; (negative: negate H:C)
+            xor a
+            sub c
+            ld c, a
+            ld a, 0
+            sbc h
+.p:         and a
+            ret nz                          ; (256 or more apart)
+            ld a, b
+            cp c
+            ccf
+            ret
+.yes:       scf
+            ret
 
 FLICKYPAL  = $39F78D               ; FlickyPals (4 words) / FlickySprs (4 pointers)
 FLICKYSPR  = $39F77D
@@ -2321,6 +2439,8 @@ pal_dirty:  ds 1
 pal_buf:    ds 32
 hb_rr:      ds 2
 hb_rc:      ds 1
+hb_keep:    ds 1
+hb_po:      ds 2
 hb_r1b:     ds 4
 hb_ea:      ds 2
 hb_eb:      ds 2
