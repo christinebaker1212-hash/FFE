@@ -7,12 +7,12 @@
 ; Save only on a world map (3D/A59F: greyed elsewhere, the error sound).
 MM_N       = 9
 
-mn_open:    ld a, CODE1                     ; (each member's values from the equipment: equip.s)
-            ld hl, eq_all
-            call far_call
-            call u_openb                    ; (the field fades while the menu is drawn: ui.s; the
+mn_open:    call u_openb                    ; (the field fades while the menu is drawn: ui.s; the
                                             ;   menu kept from before if nothing it shows changed -
                                             ;   battles and cutscenes clear it: uflush.s mc_ok)
+            ld a, CODE1                     ; (each member's values from the equipment: equip.s; after
+            ld hl, eq_all                   ;   the fade's start - before it, the press waited a frame
+            call far_call                   ;   and more)
             xor a
             ld [mn_cur], a
 .re:        call mn_drawc

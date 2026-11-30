@@ -97,11 +97,10 @@ uf_prep0:   xor a
             ld a, 2
             ldh [rSVBK], a
             ret
-.plain:     call fd_wait                    ; (from the field in a background fade: its sprites use
-            ld a, 2                         ;   bank 1 - nothing sent before black)
-            ldh [rSVBK], a
-            ld a, 1                         ; (bank 1 shown from now; bank 0 not known)
-            ld [uf_front], a
+.plain:     ld a, 2                         ; (from the field in a background fade: its held sprites
+            ldh [rSVBK], a                  ;   use bank 1 - only the tiles they leave free are sent
+            ld a, 1                         ;   before black, by uf_vup)
+            ld [uf_front], a                ; (bank 1 shown from now; bank 0 not known)
             ld hl, UF_DB0
             ld b, 23
             ld a, $FF
@@ -110,15 +109,18 @@ uf_prep0:   xor a
             jr nz, .p0
             ld hl, hufl                     ; (bank 0 filled by the V-Blanks from now on, while the
             set 0, [hl]                     ;   menu shows: the next change's flip finds it ready)
-            ld a, 1                         ; (bank 1's tiles by the V-Blank meanwhile, from its start:
-            ld [uf_pl], a                   ;   uf_vup - the copies here wait for what it leaves, past
-            call uf_scan                    ;   line 147; the rows scanned while it copies)
+            ld a, 1                         ; (the rows scanned now - WRAM only - not after black)
+            call uf_scan
             ld a, $FF                       ; (all rows)
             ld [uf_rm], a
             ld [uf_rm + 1], a
             ld a, 3
             ld [uf_rm + 2], a
-            ld a, 1
+            call fi_pre9                    ; (the fade-in's first step in the fade's last frame; black)
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 1                         ; (bank 1's tiles by the V-Blank meanwhile, from its start:
+            ld [uf_pl], a                   ;   uf_vup - the copies here wait for what it leaves)
             call uf_up
             xor a
             ld [uf_pl], a
