@@ -1256,4 +1256,83 @@ negde:      xor a
             ld d, a
             ret
 
+; ---- the badniks' common end of a step: hit by the player: destroyed; its attack box hurts; off
+; the 3 x 3 screens: gone
+bad_coll:   ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .h
+            call o_atkby
+            jr nc, .h
+            pop hl                          ; (BadnikDestroy: not back to the program)
+            jp badnik_destroy
+.h:         ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            call nz, o_hurt
+            jp obj_offkill
+
+; ---- Obj20: Chopper (Obj20_Load): jumps out of the water at 6.4 px a step, gravity $52
+ngp_3D3106: ld de, 0
+            ld a, $1A
+            call os16
+            ld e, $10
+            ld a, $14
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+.jump:      ld de, $666
+            ld a, $1C
+            call os16
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call obj_addspd
+            ld a, $1C
+            call og16
+            ld de, -$52
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            ld e, 0
+            bit 7, d
+            jr z, .up
+            inc e                           ; (falling: +41 = 1; back at its start: jump again)
+            ld a, $41
+            call os8
+            ld a, $3E
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call og16
+            ld a, l                         ; (DE = start; Y > start: on)
+            cp e
+            jr nz, .ne
+            ld a, h
+            cp d
+            jr z, .again
+.ne:        call cps
+            jr nc, .draw
+.again:     ld hl, .jump
+            ld a, OBJB
+            call obj_setprg
+            jr .draw
+.up:        ld a, $41
+            call os8
+.draw:      call o_anim
+            jp bad_coll
+
 objs_end:

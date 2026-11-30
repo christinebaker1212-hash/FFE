@@ -88,5 +88,17 @@ the owner's ROM byte for byte.
   springs (DoSpring), monitors (all five items), spikes, star posts (respawn point and time),
   signpost (camera stop, the act's end, the next level). Camera limits; the level time.
   Objects without a port run the generic loop (drawn, hurt / destroyed by the player).
-- Next: the act results screen, the HUD, Neo South Island's badniks and platforms, the first boss and
-  capsule; then zone by zone; title, menus, special stages, Sky Chase, ending, sound.
+- Also: moving platforms (riding), Chopper; objects whose program is not written yet are only drawn.
+  Fixed on the way: a step that began after its V-Blank ended ran the V-Blank uploads in drawn lines
+  (corrupt sprite tiles); the object upload queue; DMA register writes made atomic (the line-72
+  interrupt starts an H-Blank copy); 16-bit signed compares lost the borrow (`xor` between `sub`
+  and `sbc`).
+- Bosses (BossObjPrgm -> BossN_Load): the NGPC draws each boss as a tile map on a scroll plane locked
+  to the boss (LoadBossTiles / LoadBossCamera / SetCameraLock). Sizes: NSI 8x4 tiles, Secret Plant
+  5x6, Cosmic Casino 5x5, Aerobase 5x5, Gigantic Angel 8x7, Last Utopia 19x7 (Aquatic Relix's is
+  Knuckles, a sprite object). Plan: the boss picture cut into 8x16 sprite cells at build time and
+  drawn as sprites at the plane's position (the GBC has one BG); Last Utopia's 152-px-wide boss
+  needs its own treatment (window layer / raster), to be decided when it is reached.
+- Next: capsule, the first boss, the act results screen and HUD; then zone by zone (gimmicks that
+  gate progress first, then the badniks' behaviour); Sky Chase, Chaotic Space, title, menus,
+  special stages, ending, sound.
