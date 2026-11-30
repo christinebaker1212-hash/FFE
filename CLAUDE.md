@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-29: FF3 audit finished, shops' How many?; FF1: the Bestiary's rewards)
+# GB port status (last updated 2026-11-30: FF3 menu transitions shortened; FF1: the Bestiary's rewards)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -213,6 +213,11 @@ FF3, 2026-11-30 (later; owner: "No loads should be present ANYWHERE for ANY menu
 between fades 2 frames for Item / Magic / Status / Equip, 7 from the field, was 5-19), every send DMA inside the V-Blank
 (fixed the main menu pictures' garbled bytes and the shop's leftover line), uflush's RAM off magic.s SPL. Details:
 `docs/ff3-native.md`. Release ROM sent.
+FF3, 2026-11-30 (last; owner: "No loads ... ANYWHERE for ANY menu"): the main menu kept across its sub-screens
+(restored, not redrawn); field <-> menu with the fade and the reload in the background both ways, shops / inn /
+chocobo too; the field's sprites fade in with the map; fades in step (gradient ramp with its palettes, fade-in steps
+worked out ahead). Fully black frames: field -> menu 7 (was 10), menu -> field 5 (was 10), Item / Magic 2, shop
+exit 6 (was ~11). Fixed: the main menu's place name read from the wrong WRAM bank. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

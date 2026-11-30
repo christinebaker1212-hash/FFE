@@ -744,3 +744,38 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
   - Left: the main menu's own drawing (live names / numbers, the outlines) outlasts the fade (returns ~6 black
     frames); the fade-in's steps are still worked out by `u_scale` (most of a frame each); the shops, Save, the
     Bestiary and the title still use the blocking fade.
+- **2026-11-30 (last): shorter opens and closes, everything in step (owner: "No loads should be present ANYWHERE
+  for ANY menu").** Fully black frames between fade-out and fade-in now (SameBoy, counted from the pictures): field
+  -> main menu 7 (was 10 this morning, 19 before the background fades), main menu -> field 5 (was 10), Item /
+  Magic 2 (was 3), back to the main menu 3 (was 4; 6 before the main menu was kept), Status / Config 5, shop open
+  8, shop exit 6 (was about 11), inn open 9, inn exit 7.
+  - **The main menu kept** (`uflush.s mc_*`, WRAM 4 + WRAM 6 $D600): coming back from Item / Magic / ... with nothing
+    it shows changed (a hash of the save block's first 512 bytes, the place, world map or not), its canvas, pool
+    tiles, outlines and gradient records are put back instead of drawn again; copied a part a frame while the menu
+    waits. Restored screens are pixel-identical to fresh draws.
+  - **Field -> menu:** the UI's 48 tiles go in from the V-Blank as soon as the field's fade is black (`ut_vbl9`;
+    `u_opdo` waited for a V-Blank begun before line 148 that the handler's own copies never left); the hidden
+    bank's tiles start at black too, not after the whole menu is drawn (`uf_vup`'s `u_opend` gate).
+  - **Menu -> field in the background** (`fd_close`, `fp_vbl`): the fade-out runs in the V-Blanks while the field's
+    pool tiles go into VRAM bank 0, sized to each V-Blank's lines; a view shown from bank 0 (the shops) is flipped to
+    bank 1 first, the same picture. `font_back`'s copy (the same bytes) skipped then. The field's people, leader and
+    vehicles: every copy first, chained in the V-Blanks (`vc_win`), then the 8x16 sprite mirror for them all
+    (`fld_gfx`, `vcopy`'s `vc_mode`) - a V-Blank per person before.
+  - **The field's sprites fade in with the map** (`fld_spr`; they appeared after the fade-in) - menu, shops, inn.
+  - **Shops / inn / chocobo open in the background** (`u_openb`); the shop's choices and goods are drawn before its
+    fade-in (they appeared after it, a second step), its hand at once.
+  - **Sends from black:** the V-Blank copies bank 1's tiles from the start of each V-Blank to line 152 while the
+    rows are scanned (`uf_pl`); the main loop's copier no longer waits a V-Blank when the V-Blank took its byte
+    first; the gradient's records swap at once while it is paused (`gr_swap9`).
+  - **Fades even:** the gradient's ramp goes in with its palettes (it lagged a frame: dim blue bands on the last
+    frame of every fade-out); the fade-in's steps are worked out (`FD_TAB`) while the step before shows (`fi_run`):
+    Config faded in three frames a step; the frames are pixel-identical to before. The palette upload never starts
+    past line 149 (`pal_late`): the hand stayed lit on black frames when it did.
+  - **Bug fixed on the way:** the main menu read its place from the wrong WRAM bank ("Dark Crystal of Water" from
+    whatever WRAM 2 held); a map with no title ($FF) shows no place.
+  - Checked: end screens of 12 menu paths identical to before; DMA starts only in the V-Blank (HDMA5 watch) on every
+    path; config / menu / shop tours (VRAM = canvas); world-map closes (bank 0 = the map's tiles); strict Lot Check
+    checker 0 and VRAM checker 0 through a battle.
+  - Left: the main menu's own first draw (live names / numbers, outlines, ~8 frames of CPU) and its sends (~290
+    blocks over 5 V-Blanks, 3 the floor) set field -> menu's black; Save, the Bestiary and the title still use
+    the blocking fade.

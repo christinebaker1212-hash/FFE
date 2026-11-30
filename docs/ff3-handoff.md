@@ -54,6 +54,13 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 ## Task list (current, 2026-11-29)
 
+### Done 2026-11-30 (see docs/ff3-native.md, "shorter opens and closes")
+- Menu transitions: the main menu kept across sub-screens, the field's fade / reload in the background both ways,
+  shops / inn open and close in the background, the field's sprites fade in with the map, fades in step. Fully
+  black frames: field -> menu 7 (was 10), menu -> field 5 (was 10), Item / Magic 2, shop exit 6 (was ~11). Next:
+  the main menu's first draw and sends (field -> menu), Status / Config (5), then Save / Bestiary / title onto
+  the background fades.
+
 ### Done 2026-11-29 (see docs/ff3-native.md)
 - 128199d's four fixes checked; world-map passability fixed (WRAM bank 1 in load_map / main loop);
   Suspend fixed (A = $11; the point in cart RAM bank 0 $B000); file screen with dividers and per-file
