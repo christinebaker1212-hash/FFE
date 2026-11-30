@@ -1,0 +1,191 @@
+"""Build the native FF2 Game Boy ROM (docs/ff2-native.md) from the English FF2 NES ROM the existing
+pipeline makes (tools/gb2/build.py: build/ff2_en.nes). Game data is read from that ROM here, at build
+time; nothing of the game is kept in this repository.
+
+usage: python3 tools/gb2n/build.py [--nes build/ff2_en.nes] [--save PAGE.bin] [--out build/ff2n.gb]
+  --save: a 768-byte FF2 save page ($6000-$62FF) to start the menus with (test builds)
+
+Bank layout:
+  bank 0       core (src/core.s): boot, interrupts, V-Blank, joypad, copies, bank calls
+  bank 1       UI (src/ui.s, src/menu.s): screens, windows, text, numbers, cursor, menus
+  bank 2       UI graphics: shared tiles (font, frame, hand: tile ids 128-255), digit glyphs,
+               the 12 portraits (GB format), palettes
+  bank 3       names: FF2's 256 names (items, spells, keywords) as tile-id strings, from the ROM
+  bank 4       the test save page
+VRAM: tile ids 128-255 ($8800-$8FFF) are shared by both screens; ids 0-127 are the screen's own
+pool, at $8000 (LCDC bit 4 set) or $9000 (clear); maps $9800 / $9C00 (bit 3). A screen is built
+in the hidden half and shown by one LCDC write (src/ui.s)."""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb')); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from asm_sm83 import asm, make_rom
+import asm_sm83
+import latin_font as LF
+
+HDR, NBANK = 16, 0x4000
+CORE, UI, UIGFX, NAMES, TESTSAVE = 0, 1, 2, 3, 4
+ROM_BANKS = 64
+asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
+
+# shared tiles (ids 128-255) = FF2's own font page (English ROM, bank 9 $8320 + 16 code): a tile id is
+# FF2's letter code, so names and strings stay in FF2's encoding. Codes the English text does not use
+# carry what lies below $80 or elsewhere in the ROM: '/' (code $7A) at $D0, '[' ']' at $D1 / $D2, FF2's
+# hand cursor (bank 9 $89C0, 4 tiles) at $F0-$F3. Frame: $F7-$FE; window inside / space: $FF.
+T_BLANK = 0xFF
+T_FRAME = 0xF7                                        # TL, T, TR, L, R, BL, B, BR
+T_HAND = 0xF0
+T_OUT = 0xFF                                          # outside cells: palette 1 on the Color
+T_SLASH, T_LBR, T_RBR = 0xD0, 0xD1, 0xD2
+T_DIGIT0 = 0x80
+REMAP = {0x7A: T_SLASH, 0x78: T_LBR, 0x79: T_RBR}
+
+
+class Rom:
+    def __init__(self, path):
+        self.d = open(path, 'rb').read()
+
+    def bank(self, n):
+        return self.d[HDR + n * NBANK:HDR + (n + 1) * NBANK]
+
+
+def nes2gb(t):
+    """NES tile (16 bytes: plane 0, plane 1) -> GB tile (rows of low, high)"""
+    out = bytearray()
+    for r in range(8):
+        out += bytes([t[r], t[8 + r]])
+    return bytes(out)
+
+
+def remap(t, m):
+    """GB tile with colour indices mapped through m (list of 4)"""
+    out = bytearray()
+    for r in range(8):
+        lo, hi = t[2 * r], t[2 * r + 1]
+        nl = nh = 0
+        for c in range(8):
+            v = ((lo >> (7 - c)) & 1) | (((hi >> (7 - c)) & 1) << 1)
+            v = m[v]
+            nl |= (v & 1) << (7 - c); nh |= ((v >> 1) & 1) << (7 - c)
+        out += bytes([nl, nh])
+    return bytes(out)
+
+
+def portraits(rom):
+    """the 12 portraits (bank 9, pointers fix:E76A, 12 tiles each, 3 x 4) in GB format"""
+    b9, fix = rom.bank(9), rom.bank(31)
+    out = bytearray()
+    for i in range(12):
+        o = fix[0x276A + i] * 16
+        for t in range(12):
+            out += nes2gb(b9[o + 16 * t:o + 16 * t + 16])
+    return bytes(out)
+
+
+def encoder():
+    """insert.py's English letter table (character -> FF2 code)"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ff2insert', os.path.join(ROOT, 'tools', 'ff2', 'insert.py'))
+    ins = importlib.util.module_from_spec(spec); spec.loader.exec_module(ins)
+    return dict(ins.ENC)
+
+
+def shared_tiles(rom):
+    """FF2's font page codes $80-$FF in GB format, with '/', '[', ']' and the hand moved in"""
+    b9 = rom.bank(9)
+    t = {c: nes2gb(b9[0x0320 + 16 * c:0x0320 + 16 * c + 16]) for c in range(256)}
+    for src, dst in REMAP.items(): t[dst] = t[src]
+    for k in range(4): t[T_HAND + k] = nes2gb(b9[0x09C0 + 16 * k:0x09C0 + 16 * k + 16])
+    return b''.join(t[c] for c in range(0x80, 0x100))
+
+
+def ff2_codes(s, enc):
+    """English text -> FF2 letter codes (insert.py's table), remapped into the shared page"""
+    out = bytearray()
+    for ch in s:
+        c = enc.get(ch, 0xFF)
+        out.append(REMAP.get(c, c))
+    return bytes(out)
+
+
+def names_bank(rom):
+    """FF2's 256 names from the English ROM (bank 10, pointers $8200) in FF2's letter codes (= tile
+    ids): index at $4000 (2 bytes each, bank-3 addresses), strings ending in 0"""
+    b10 = rom.bank(10)
+    idx, data = bytearray(), bytearray()
+    base = 0x4000 + 512
+    for i in range(256):
+        p = b10[0x0200 + 2 * i] | b10[0x0200 + 2 * i + 1] << 8
+        o = p - 0x8000
+        e = b10.index(0, o)
+        a = base + len(data)
+        idx += bytes([a & 0xFF, a >> 8])
+        data += bytes(REMAP.get(c, c) for c in b10[o:e]) + b'\0'
+    return bytes(idx + data)
+
+
+def palettes():
+    """Color palettes for FF2's colour indices (0 outside / black, 1 grey, 2 window inside, 3 white):
+    BG 0 window, 1 outside (all black), 2 portraits; OBJ 0 the hand"""
+    def rgb(r, g, b): return (r >> 3) | (g >> 3) << 5 | (b >> 3) << 10
+    win = [rgb(0, 0, 0), rgb(84, 84, 84), rgb(8, 16, 144), rgb(236, 238, 236)]
+    out_ = [rgb(0, 0, 0)] * 4
+    port = [rgb(0, 0, 0), rgb(84, 84, 84), rgb(8, 16, 144), rgb(236, 238, 236)]
+    hand = [rgb(0, 0, 0), rgb(0, 0, 0), rgb(160, 160, 160), rgb(248, 248, 248)]
+    out = bytearray()
+    for p in (win, out_, port, win, win, win, win, win):
+        for c in p: out += bytes([c & 0xFF, c >> 8])
+    for p in (hand, port, hand, hand, hand, hand, hand, hand):
+        for c in p: out += bytes([c & 0xFF, c >> 8])
+    return bytes(out)
+
+
+def place(banks, bank, addr, blob):
+    b = banks.setdefault(bank, bytearray(b'\xff' * NBANK))
+    o = addr - (0x4000 if bank else 0)
+    assert o + len(blob) <= NBANK, 'bank %d overflow at %04X' % (bank, addr)
+    b[o:o + len(blob)] = blob
+
+
+def main():
+    a = sys.argv[1:]
+    nes = a[a.index('--nes') + 1] if '--nes' in a else os.path.join(ROOT, 'build', 'ff2_en.nes')
+    out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'build', 'ff2n.gb')
+    save = open(a[a.index('--save') + 1], 'rb').read() if '--save' in a else bytes(0x300)
+    assert len(save) == 0x300, 'a save page is 768 bytes'
+    rom = Rom(nes)
+    consts = dict(T_BLANK=T_BLANK, T_FRAME=T_FRAME, T_HAND=T_HAND, T_OUT=T_OUT, T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0,
+                  UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE)
+    src = ''.join('%s = $%X\n' % kv for kv in consts.items())
+    src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
+    for f in ('core.s', 'ui.s', 'menu.s'):
+        src += open(os.path.join(HERE, 'src', f)).read() + '\n'
+    src += strings_source()
+    r = asm(src)
+    banks = {k: bytearray(v) for k, v in r.banks.items()}
+    place(banks, UIGFX, 0x4000, shared_tiles(rom))
+    place(banks, UIGFX, 0x4900, palettes())
+    place(banks, UIGFX, 0x5000, portraits(rom))
+    place(banks, NAMES, 0x4000, names_bank(rom))
+    place(banks, TESTSAVE, 0x4000, save)
+    img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
+    open(out, 'wb').write(img)
+    open(out[:-3] + '.sym', 'w').write(r.sym_file())
+    print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b''))))
+
+
+def strings_source():
+    """the menus' own words in FF2's letter codes (bank 1)"""
+    enc = encoder()
+    words = {'s_hp': 'HP', 's_mp': 'MP', 's_time': 'Time', 's_gil': 'Gil'}
+    out = 'section bank 1, $7A00\n'
+    for k, v in words.items():
+        out += '%s: db %s, 0\n' % (k, ', '.join('$%02X' % b for b in ff2_codes(v, enc)))
+    out += 'mm_words:\n'                     # the field menu's commands, one after another
+    for v in ('Items', 'Magic', 'Equip', 'Status', 'Words', 'Order', 'Config', 'Save', 'Extras'):
+        out += '    db %s, 0\n' % ', '.join('$%02X' % b for b in ff2_codes(v, enc))
+    return out
+
+
+if __name__ == '__main__':
+    main()

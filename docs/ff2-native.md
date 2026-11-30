@@ -17,6 +17,9 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   portraits throughout; stat growth hints on Status (which stats rose in the last battle).
 - **FF1's extras come too** (2026-11-30): Sound Test, Arena, Bestiary, window gradients, cursor
   memory, Config, saves / Suspend and FF1's other conveniences, with FF2's data.
+- **Only FF2's original graphics** (owner, 2026-11-30): font, digits, window frame, portraits and the
+  hand cursor come from the user's ROM; nothing drawn by us (no drawn bars or glyphs). Growth is
+  shown in numbers.
 - Standing decisions that still apply: dual-mode cartridge (DMG / SGB / CGB, same layouts), 0%
   slowdown on both, SaGa-style layouts for 160 x 144, no blinking in battle, the Select menu
   (OPTIONS / FORMATION / SUSPEND), Lot Check before any release, nothing distributed.
@@ -76,3 +79,11 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
 - 2026-11-30: decision recorded; FF1's native engine merged into this branch (`tools/gbn/`, its
   docs and test tools); FF1's native build checked here (`tools/gbn/build.py`, 1 min 8 s, 4 MB);
   menu mock-ups made (`tools/gb2n/mockup.py`).
+- 2026-11-30: first native build (`tools/gb2n/build.py`, `src/core.s`, `src/ui.s`, `src/menu.s`):
+  boot (memory cleared, Color detected, double speed), V-Blank (OAM DMA, screen flip, palettes),
+  frame wait (check and halt with interrupts off), joypad; screens built in WRAM and sent to the
+  hidden half of VRAM (tile ids 0-127 at $8000 or $9000 by LCDC bit 4, maps $9800 / $9C00 by bit 3),
+  shown by one LCDC write; shared tiles = FF2's own font page (tile id = FF2 letter code, so names
+  and strings need no conversion; '/' and the hand cursor moved into unused codes). The field menu
+  from a save page (`--save`): portraits, names, HP / MP, commands with FF2's hand, gil. Checked in
+  PyBoy on Color and plain Game Boy (shots); SameBoy's strict checker not run yet.
