@@ -194,7 +194,25 @@ battle_go:  ld [b_id], a
             call bt_stats
             FAR BTL2_BANK, bs_open          ; the screen, the monsters, the party coming in
             call bt_main
+            ld a, [b_end]                   ; lost (0B/AEF2): the intro battle goes on; else the
+            cp 3                            ;   defeat song, a button, a fade, a reset
+            jr nz, .lv
+            ld a, [b_id]
+            cp $7F
+            jr z, .lv
+            ld hl, $530A
+            ld a, BD11
+            call far_byte
+            ld [MZ + $E0], a
+.k:         call wait_frame
+            ld a, [pad_new]
+            and a
+            jr z, .k
             FAR BTL2_BANK, bs_leave
+            ld a, $40
+            ld [MZ + $E0], a
+            jp start
+.lv:        FAR BTL2_BANK, bs_leave
             ld a, [b_end]
             ret
 

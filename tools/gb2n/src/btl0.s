@@ -1,6 +1,6 @@
 ; FF2 native engine: battle helpers every battle bank uses (bank 0). Our own code.
 
-section bank 0, $3600
+section bank 0, $3B00
 ; ---- 0F/FD11: a random number from B to A (FF2's table b_rng, index z_42): B = $FF -> $FF, A = 0 ->
 ; 0, A = B -> A; else B + round(range x r / 256) as FF2's 16-bit product (range x (256 r + 128),
 ; byte 2, rounded by byte 1's top bit). Keeps BC, DE, HL

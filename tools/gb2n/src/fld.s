@@ -85,6 +85,9 @@ f_ntile:    ds 1            ; the tile set's tiles (ids above are free: windows 
 f_vmt:      ds 1            ; strip_cell: a given metatile instead of the map's (0: the map's)
 f_btl:      ds 1            ; $6A the battle asked for
 f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them without moving)
+f_r5:       ds 1            ; $F5, $F6 the encounters' walk over the random table, $F7 the group's
+f_r6:       ds 1
+f_r7:       ds 1
 
 section hram, $FF90
 cmask:      ds 1            ; map coordinates' mask: $3F normal maps, $FF the world map
@@ -560,8 +563,7 @@ fld_pass:   call fld_ahead
             jr z, .no
             cp 8
             jr z, .trig
-            and a                           ; passable (a random battle check comes with battles)
-            ret
+            jp enc_map                      ; passable: a random battle? (0F/CF57)
 .trig:      ld a, [f_ev]                    ; a trigger tile (0F/CC30): types 0-2 nothing, 3-6 by
             and a                           ;   switches, 7 on an event ($45)
             ret nz
@@ -577,13 +579,160 @@ fld_pass:   call fld_ahead
             ld a, [f_p44]
             and b
             jr nz, .no
-            and a
-            ret
+            ld a, [f_p44]                   ; (entrances, special places: no battle)
+            and $C0
+            ret nz
+            jp enc_world
 .no:        xor a
             ld [f_p45], a
             ld a, [f_p43]
             ld [f_p44], a
             scf
+            ret
+
+; ---- 0F/CF57: a random battle on a normal map: not during an event, nor on maps $40-$4F with
+; $6012 bit 0; a roll under the map's rate: a battle of its group (0B/8100). NC always
+enc_map:    ld a, [f_ev]
+            and a
+            ret nz
+            ld a, [save_page + $12]
+            rrca
+            jr nc, .r
+            ld a, [f_map]
+            and $F0
+            cp $40
+            jr z, .x
+.r:         call enc_rnd
+            ld b, a
+            ld a, [f_rate]
+            ld c, a
+            ld a, b
+            cp c
+            jr nc, .x
+            ld a, [f_map]
+            ld e, a
+            ld d, 0
+            ld hl, $4100
+            add hl, de
+            ld a, BD11
+            call far_byte
+            call enc_pick
+            ld a, [f_p43]
+            or $20
+            ld [f_p44], a
+.x:         and a
+            ret
+; 0F/C50B: on the world map: not during an event nor by airship; the rate by vehicle (ship $62B9,
+; canoe $62B8 unless $6019 = $40, on foot $62B7 when $6008 = 2, else $62B6); the group: the ship's
+; 1, else by the place (0B/8200: x / 32, y / 32, $6012 bit 6)
+enc_world:  ld a, [f_ev]
+            and a
+            ret nz
+            ld a, [f_veh]
+            cp 8
+            jr z, .x
+            ld b, a
+            ld a, [save_page + $2B9]
+            ld c, a
+            ld a, b
+            cp 4
+            jr z, .go
+            cp 2
+            jr nz, .ft
+            ld a, [save_page + $19]
+            cp $40
+            jr z, .x
+            ld a, [save_page + $2B8]
+            ld c, a
+            jr .go
+.ft:        ld a, [save_page + $2B7]
+            ld c, a
+            ld a, [save_page + 8]
+            cp 2
+            jr z, .go
+            ld a, [save_page + $2B6]
+            ld c, a
+.go:        call enc_rnd
+            cp c
+            jr nc, .x
+            ld a, [f_veh]
+            cp 4
+            ld a, 1
+            jr z, .g
+            ld a, [f_x]
+            add a, 7
+            swap a
+            srl a
+            and 7
+            ld c, a
+            ld a, [f_y]
+            add a, 7
+            srl a
+            srl a
+            and $38
+            or c
+            ld c, a
+            ld a, [save_page + $12]
+            and $40
+            or c
+            ld e, a
+            ld d, 0
+            ld hl, $4200
+            add hl, de
+            ld a, BD11
+            call far_byte
+.g:         call enc_pick
+            ld a, $20
+            ld [f_p44], a
+.x:         and a
+            ret
+; A = a battle group: one of its eight battles by FF2's chances (0B/8280, 0F/C5C8) -> f_btl
+enc_pick:   ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $4280
+            add hl, de
+            push hl
+            ld hl, f_r7
+            inc [hl]
+            ld l, [hl]
+            ld h, high(FD_RNG)
+            ld a, [hl]
+            and $3F
+            ld e, a
+            ld d, 0
+            ld hl, BX_PROB
+            add hl, de
+            ld a, BX_BANK
+            call far_byte
+            pop hl
+            ld e, a
+            ld d, 0
+            add hl, de
+            ld a, BD11
+            call far_byte
+            ld [f_btl], a
+            ret
+; 0F/C5AD: the encounters' random number: a walk over the table (+ or - by $F6's sign; every 256
+; steps $F6 + 160)
+enc_rnd:    ld a, [f_r6]
+            bit 7, a
+            ld hl, f_r5
+            jr nz, .d
+            inc [hl]
+            jr nz, .g
+            jr .s
+.d:         dec [hl]
+            jr nz, .g
+.s:         ld a, [f_r6]
+            add a, $A0
+            ld [f_r6], a
+.g:         ld a, [f_r5]
+            ld l, a
+            ld h, high(FD_RNG)
+            ld a, [hl]
             ret
 
 ; ---- start a step (0F/D4AD): the cell moved to, the strip that comes into view, speed 1
