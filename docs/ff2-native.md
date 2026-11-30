@@ -132,3 +132,17 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   action is refused. Extras: the Sound Test (31 songs). Strict checker 0 with music playing (the
   gradient's H-Blank handler waits for a fresh H-Blank when started late; at most 3 colour writes a
   line; portraits share their window's palette).
+- 2026-11-30: **the approved mock-up design restored on every menu** (owner: the earlier request
+  meant only FF2's original cursor; FF2's NES font had wrongly replaced our letters and the
+  mock-ups' bars, headings and layouts). `gfx.py` makes the look at build time: our Latin font as
+  proportional glyph tables (regular / condensed, narrow digits) keyed by FF2's letter codes, FF2's
+  icons, the shared tiles (FF2's frame, bars), FF2's hand, FF2's portraits in FF2's own portrait
+  palettes (00/83B2 by 0E/890B; the see-through colour on the window's slot, so faces no longer
+  show the window colour). `src/vwf.s` draws a screen's display list (texts, bars, portraits on
+  tile rows) into screen tiles and sends only the tiles that changed; a new screen fades out and in
+  (both systems), updates in place (values, lists, the Words hand) do not. Windows go into two
+  groups, each with a base palette (white text, grey labels) and an accent palette (gold headings,
+  green / cyan bars and marks, pink ailments); the gradient runs per group and behind the
+  portraits. Main menu, Status (Growth / Battle, Skills with bars), Magic, Items, Equip, Order,
+  Words (two columns), Config, Save, Extras with the Sound Test: strict checker 0 on Color and plain
+  Game Boy.
