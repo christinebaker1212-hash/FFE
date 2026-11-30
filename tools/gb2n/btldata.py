@@ -152,10 +152,32 @@ def bx_bank(rom):
     put(BX['BX_PROB'], rom.bank(15)[0x05C8:0x0608])            # 0F/C5C8: the battle chances
     put(BX['BX_NG'], b0[0x0AC0:0x0B00] + b0[0x0F80:0x1100])     # new game: 00/8AC0-8AFF, 00/8F80-90FF
     put(BX['BX_POBJ'], party_obj(rom))
-    b11 = rom.bank(11)                      # 0B/9BC0: the status bubbles (7 x 4 tiles: two frames of two)
-    put(BX['BX_BUB'], b''.join(F.nes2gb(b11[o:o + 16]) for o in range(0x1BC0, 0x1BC0 + 7 * 64, 16)))
+    b9 = rom.bank(9)                        # 09/9BC0: the status bubbles (7 x 4 tiles: two frames of two;
+    put(BX['BX_BUB'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1BC0, 0x1BC0 + 7 * 64, 16)))   # 0B/AF56 via fix:FBBA)
     put(BX['BX_CHR0'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1C00, 0x1E00, 16)))
     put(BX['BX_CHR'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1E00, 0x4000, 16)))
+    return bytes(g)
+
+
+FXG = dict(FXG_MAG=0x6000, FXG_WPN=0x7200, FXG_HIT=0x7480, FXG_SPR=0x74E0)   # (the effects bank FX_BANK)
+
+
+def fx_gfx(rom):
+    """the attack animations' graphics as Game Boy tiles (0B/B071's, all in bank 09: fix:FBBA): per
+    magic animation the 12 tiles its pointer gives (0B/B662), the weapon graphics 09/9800-9A7F (8
+    tiles from type x 4: 0B/ABA9), the hits' 6 tiles (09/9320: 0B/B199), the 12 tiles the battle
+    keeps at FF2's sprite $60 (09/9B00: fix:FBC3); placed at FXG_MAG ... - $6000"""
+    b11, b = rom.bank(11), rom.bank(9)
+    def tiles(a, n): return b''.join(F.nes2gb(b[a - 0x8000 + 16 * k:a - 0x8000 + 16 * k + 16]) for k in range(n))
+    g = bytearray()
+    for i in range(24):
+        a = b11[0x3662 + 2 * i] | b11[0x3663 + 2 * i] << 8
+        g += tiles(a, 12)
+    g += b'\xff' * (FXG['FXG_WPN'] - 0x6000 - len(g))
+    g += tiles(0x9800, 40)
+    g += tiles(0x9320, 6)
+    g += tiles(0x9B00, 12)
+    assert len(g) <= 0x2000
     return bytes(g)
 
 

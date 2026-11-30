@@ -44,7 +44,9 @@ c_bld:      ds 4            ;   the one whose tiles are loaded
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
 ; are shown, the battle's song, a fade in, the party comes in from the right
-bs_open:    call bs_fadeout
+bs_open:    xor a
+            ld [fx_act], a
+            call bs_fadeout
             call bs_lcdoff
             ld a, [b_id]                    ; (a Super Game Boy: the battle's colours)
             call sgb_btl
@@ -989,7 +991,7 @@ bs_ptile:   ld a, [bs_i]
             ld bc, 96
             jp vram_copy
 
-; member bs_i: its bubble's four tiles (0B/9BC0 + 64 type: BX_BUB) at $38 + 4 k when changed
+; member bs_i: its bubble's four tiles (09/9BC0 + 64 type: BX_BUB) at $38 + 4 k when changed
 bs_btile:   ld a, [bs_i]
             ld e, a
             ld d, 0
@@ -1197,7 +1199,10 @@ bs_sprites: ld hl, BS_OAM
 ; the status bubbles (0B/AFCB): OAM 32-39, two sprites at the member's x, y - 4 (bubble 0: y + 8;
 ; confusion, 6: y - 8), tiles $38 + 4 k (+ 2: the other frame, swapped by bub_tick), Color OBJ 4 /
 ; OBP0; none for a member hidden, a toad / mini, stone or dead
-bs_bubs:    xor a
+bs_bubs:    ld a, [fx_act]                  ; (an attack animation owns these sprites now)
+            and a
+            ret nz
+            xor a
             ld [bs_line + 39], a            ; bub_on being built
 .m:         ld [bs_i], a
             add a, a
@@ -2472,7 +2477,18 @@ bs_show:    ld a, [z_E1]
 .l0:        xor a
             ld hl, bs_line
             call bs_mline
-            ld a, [z_E4]                    ; line 1: hits, or the spell's name
+            call bs_wup                     ; (0C/A9DF: the attack's animation after its first line)
+            call bs_anim
+            GET p_9F, $2A                   ; (none for $FE, nor a paralyzed or sleeping attacker)
+            cp $FE
+            jr z, .na
+            GET p_9F, 9
+            and $48
+            jr nz, .na
+            FAR FX_BANK, fx_attack
+            ld a, 1
+            ld [z_2B], a
+.na:        ld a, [z_E4]                    ; line 1: hits, or the spell's name
             and a
             jr z, .l2
             cp $64
@@ -2534,8 +2550,7 @@ bs_show:    ld a, [z_E1]
 .l2s:       ld a, 2
             ld hl, bs_line
             call bs_mline
-.l3:        call bs_wup
-            call bs_anim
+.l3:        call bs_wup2
             call bs_kill
             ld a, 3
             ld [bs_qln], a
@@ -2614,10 +2629,10 @@ bs_num:     ld a, e
             ld [de], a
             inc de
             ret
-; the action's animation: the acting member steps forward; the target member flinches
+; the action's start: the acting member steps forward (0B/A620); the rest is fx.s
 bs_anim:    ld a, [z_26]
             cp 4
-            jr nc, .mon
+            ret nc
             ld b, a
             call bs_basex                   ; at its place: a step forward
             ld c, a
@@ -2631,31 +2646,6 @@ bs_anim:    ld a, [z_26]
             ret nz
             ld a, b
             jp bs_step
-.mon:       ld a, [z_27]                    ; a monster's attack: the target member shakes
-            cp 4
-            ret nc
-            ld [bs_i], a
-            ld b, 6
-.sh:        push bc
-            ld a, [bs_i]
-            ld e, a
-            ld d, 0
-            ld hl, c_x
-            add hl, de
-            bit 0, b
-            jr z, .r
-            inc [hl]
-            inc [hl]
-            jr .p
-.r:         dec [hl]
-            dec [hl]
-.p:         call bs_sprites
-            call wait_frame
-            call wait_frame
-            pop bc
-            dec b
-            jr nz, .sh
-            ret
 
 ; 0C/AAA7: after the action: a monster target dead, stone, toad or mini is taken off (and counted)
 bs_kill:    ld a, [z_E1]

@@ -684,6 +684,10 @@ b3_magic:   xor a
             ld a, [hl]
             add a, $64
             ld [z_E4], a
+            GET p_9F, $23                   ; (0C/B3F8: its palette and animation)
+            ld [b_apal], a
+            GET p_9F, $24
+            ld [b_anim], a
             jr .go
 .chr:       ld a, [z_6C]                    ; a member: spell id - 1, its properties
             dec a
@@ -706,6 +710,17 @@ b3_magic:   xor a
             ld h, a
             ld de, BD_MAGIC
             add hl, de
+            push hl
+            ld de, 5                        ; (0C/B457: bytes 5, 6 the palette and animation)
+            add hl, de
+            ld a, BD12
+            call far_byte
+            ld [b_apal], a
+            inc hl
+            ld a, BD12
+            call far_byte
+            ld [b_anim], a
+            pop hl
             ld de, z_00
             ld bc, 5
             ld a, BD12
@@ -732,7 +747,9 @@ b3_magic:   xor a
             jr nc, .go
             ld c, $13                       ; (spirit)
 .mod:       call b3_modsp
-.go:        GET p_A1, 8                     ; a dead target: only Life ($15) and Esuna ($17)
+.go:        GET p_9F, $25                   ; (the spell's level, for its animation)
+            ld [b_alv], a
+            GET p_A1, 8                     ; a dead target: only Life ($15) and Esuna ($17)
             and $C0
             jr z, .alive
             ld a, [z_6C]
@@ -1052,6 +1069,8 @@ b3_rest:    AT p_A1, 0
 b3_resthp:  call b3_rcalc
             ld bc, $0E0A
             call b3_rest
+            ld a, $0B                       ; (0C/BD09: the healing sparkle)
+            ld [b_anim], a
             ld a, $5D
             call b3_queue
             ld a, $EA

@@ -58,6 +58,8 @@ fc_t:       ds 2
 bub_on:     ds 1            ; the battle's status bubbles (OAM 32-39): bit k member k's shown, bit 4 + k
 bub_cnt:    ds 1            ;   its every 5 frames (confusion; others every 10); 0 outside battles
 bub_ph:     ds 1
+dmg_spl:    ds 1            ; the plain Game Boy: BGP from line 96 down (the battle's windows under
+                            ;   a flash of the field above; 0 none)
 section wram, $CD40
 pal_out:    ds 128          ; the palettes sent (pal_buf at the fade's level)
 section wram, $D000
@@ -248,7 +250,16 @@ vblank:     push af
 gr_frame:   ld a, [gr_cur]
             and a
             jr nz, .on
-            ldh a, [rIE]
+            ld a, [dmg_spl]                 ; (the plain Game Boy's split: LYC 95 kept)
+            and a
+            jr z, .off
+            ldh a, [is_cgb]
+            and a
+            jr nz, .off
+            ld a, 95
+            ldh [rLYC], a
+            ret
+.off:       ldh a, [rIE]
             and $FD
             ldh [rIE], a
             ret
@@ -294,7 +305,17 @@ gr_frame:   ld a, [gr_cur]
 ; and the next line's OAM scan, never in drawing time); LYC set to the next entry's line ($FF:
 ; none). Entered late (H-Blank already begun): a fresh H-Blank, a line later
 stat_isr:   push af
-            push bc
+            ldh a, [is_cgb]                 ; (the plain Game Boy: dmg_spl at line 95's H-Blank)
+            and a
+            jr nz, .cgb
+.dw:        ldh a, [rSTAT]
+            and 3
+            jr nz, .dw
+            ld a, [dmg_spl]
+            ldh [rBGP], a
+            pop af
+            reti
+.cgb:       push bc
             push hl
             ld hl, gr_ptr
             ld a, [hl+]

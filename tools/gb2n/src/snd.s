@@ -16,6 +16,8 @@ MZ         = $CE50          ; NES zero page $nn ($B0-$E7) at MZ + $nn: $CF00-$CF
 MW         = $CF40          ; NES $6F00 + n at MW + n ($6F00-$6F5D)
 MUS_OFS    = $4000          ; NES bank 13 address - MUS_OFS = address in MUS_BANK
 S_FREQ     = $4000          ; (MUS_BANK) NES period -> GB frequency, 2048 x 2
+S_SFX      = $5000          ; (MUS_BANK) 05/BB5F-BFFF (FF2's sound effects): NES address - $6B5F
+S_NZ       = $5500          ; (MUS_BANK) NES noise period -> NR43
 SFX_MOVE   = 1
 SFX_OK     = 2
 SFX_ERR    = 3
@@ -48,6 +50,14 @@ tm_frac:    ds 1
 tm_acc:     ds 1
 mus_busy:   ds 1
 snd_on:     ds 1            ; 1 once the sound is set up
+fx_req:     ds 1            ; FF2's battle sound effects (05/BA00): one to start (id | $40, 0 none)
+fx_on:      ds 1            ;   playing ($6F60 bit 7)
+fx_p:       ds 4            ;   the two streams (square 2, noise): GB addresses (high $FF: done)
+fx_c:       ds 2            ;   frames left on the current step
+fx_l:       ds 2            ;   loop counters
+fx_nv:      ds 1            ;   the noise's $400C, $400E
+fx_np:      ds 1
+fx_ch:      ds 1
 
 section bank 0, $1000
 ; ---- boot: sound on, the triangle's wave, the music clock (the timer at 60.0988 Hz)
@@ -167,6 +177,7 @@ snd_tick:   ld a, [tri_lc]                  ; (the triangle's linear counter)
 .nt:        ld a, [sfx_req]
             and a
             call nz, sfx_start
+            call fx_tick
             ld a, [sfx_err]                 ; (FF2's error sound: its own 16 frames, the music
             and a                           ;   held as the NES's loop holds it)
             jr z, .mu
@@ -1649,6 +1660,256 @@ snd_ticks:  ld a, [rombank]
             pop af
             ld [rombank], a
             ld [MBC5_BANKL], a
+            ret
+
+; ---- battles: FF2's sound effect A (0-32, 05/BA03), started at the next tick
+bsfx_play:  or $40
+            ld [fx_req], a
+            ret
+
+; FF2's sound effects (05/BA34): two streams, square 2 and the noise, of steps (duration, the
+; channel's four registers), $00 n loop count, $FE address loop, $FF the end. Square 2 is left by
+; the music for each step's frames ($E5) as with the menus' sounds. (MUS_BANK is mapped.)
+fx_tick:    ld a, [fx_req]
+            and a
+            jr z, .run
+            ld b, a
+            xor a
+            ld [fx_req], a
+            ld a, [fx_on]                   ; (05/BA03: the playing one's channels silenced)
+            and a
+            jr z, .new
+            ld a, [fx_p + 1]
+            inc a
+            call nz, fx_off0
+            ld a, [fx_p + 3]
+            inc a
+            call nz, fx_off1
+.new:       ld a, b                         ; (05/BA44: its two streams)
+            and $3F
+            add a, a
+            ld l, a
+            ld h, high(S_SFX)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            or h
+            jr z, .run
+            call fx_tr
+            ld de, fx_p
+            ld b, 2
+.ps:        ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            push hl
+            ld h, a
+            ld l, c
+            cp $FF
+            call nz, fx_tr
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            inc de
+            pop hl
+            dec b
+            jr nz, .ps
+            xor a
+            ld [fx_c], a
+            ld [fx_c + 1], a
+            inc a
+            ld [fx_on], a
+.run:       ld a, [fx_on]
+            and a
+            ret z
+            xor a
+.ch:        ld [fx_ch], a
+            add a, a
+            add a, low(fx_p)
+            ld e, a
+            ld d, high(fx_p)
+            ld a, [de]
+            ld l, a
+            inc de
+            ld a, [de]
+            ld h, a
+            cp $FF
+            jr z, .nx
+            ld a, [fx_ch]
+            add a, low(fx_c)
+            ld c, a
+            ld b, high(fx_c)
+            ld a, [bc]
+            and a
+            jr nz, .dec
+.rd:        ld a, [hl+]
+            cp $FF
+            jr z, .end
+            cp $FE
+            jr z, .loop
+            and a
+            jr z, .cnt
+            ld [bc], a                      ; a step: its frames, its four registers
+            push af
+            ld a, [fx_ch]
+            and a
+            jr nz, .nz
+            pop af
+            ld [MZ + $E5], a
+            ld a, [hl+]
+            push hl
+            ld l, $04
+            call aw
+            pop hl
+            ld a, [hl+]
+            call sw_w
+            ld a, [hl+]
+            push hl
+            ld l, $06
+            call aw2
+            pop hl
+            ld a, [hl+]
+            push hl
+            ld l, $07
+            call aw2
+            pop hl
+            jr .st
+.nz:        pop af
+            ld a, [hl+]
+            ld [fx_nv], a
+            inc hl
+            ld a, [hl+]
+            ld [fx_np], a
+            inc hl
+            call fx_noise
+.st:        ld a, [fx_ch]                   ; (the pointer kept, the step's first frame counted)
+            add a, a
+            add a, low(fx_p)
+            ld e, a
+            ld d, high(fx_p)
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            ld a, [fx_ch]
+            add a, low(fx_c)
+            ld c, a
+            ld b, high(fx_c)
+.dec:       ld a, [bc]
+            dec a
+            ld [bc], a
+.nx:        ld a, [fx_ch]
+            inc a
+            cp 2
+            jr nz, .ch
+            ret
+.cnt:       ld a, [fx_ch]                   ; $00 n: the loop count
+            add a, low(fx_l)
+            ld e, a
+            ld d, high(fx_l)
+            ld a, [hl+]
+            ld [de], a
+            jr .rd
+.loop:      ld a, [hl+]                     ; $FE address: again while the count lasts
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            push hl
+            ld a, [fx_ch]
+            add a, low(fx_l)
+            ld l, a
+            ld h, high(fx_l)
+            dec [hl]
+            pop hl
+            jr z, .rd
+            ld h, d
+            ld l, e
+            call fx_tr
+            jr .rd
+.end:       ld a, [fx_ch]                   ; $FF: the stream done, its channel silenced; both
+            add a, a                        ;   done: the effect over
+            add a, low(fx_p)
+            ld e, a
+            ld d, high(fx_p)
+            ld a, $FF
+            ld [de], a
+            inc de
+            ld [de], a
+            ld a, [fx_ch]
+            and a
+            call z, fx_off0
+            ld a, [fx_ch]
+            and a
+            call nz, fx_off1
+            ld a, [fx_p + 1]
+            inc a
+            jr nz, .nx
+            ld a, [fx_p + 3]
+            inc a
+            jr nz, .nx
+            ld [fx_on], a
+            jr .nx
+; HL = a NES address in 05/BB5F-BFFF -> its copy in MUS_BANK
+fx_tr:      ld a, l
+            sub low($6B5F)
+            ld l, a
+            ld a, h
+            sbc a, high($6B5F)
+            ld h, a
+            ret
+fx_off0:    push hl
+            ld a, $30
+            ld l, $04
+            call aw
+            xor a
+            call sw_w
+            xor a
+            ld l, $06
+            call aw2
+            xor a
+            ld l, $07
+            call aw2
+            pop hl
+            ret
+fx_off1:    xor a
+            ldh [$FF21], a                  ; (NR42 0: the noise's DAC off)
+            ret
+; the noise from $400C (--LC VVVV: constant volume V, else a decay of period V) and $400E (mode,
+; period: S_NZ) on the GB's channel 4, restarted ($400F)
+fx_noise:   push hl
+            ld a, [fx_nv]
+            bit 4, a
+            jr z, .env
+            and $0F
+            swap a
+            jr .v
+.env:       and $0F                         ; (NES: a step each (V + 1) / 240 s; GB n / 64 s)
+            inc a
+            srl a
+            srl a
+            jr nz, .e1
+            inc a
+.e1:        or $F0
+.v:         ldh [$FF21], a
+            ld a, [fx_np]
+            ld b, a
+            and $0F
+            add a, low(S_NZ)
+            ld l, a
+            ld h, high(S_NZ)
+            ld a, b
+            and $80
+            rrca
+            rrca
+            rrca
+            rrca
+            or [hl]
+            ldh [$FF22], a
+            ld a, $80
+            ldh [$FF23], a
+            pop hl
             ret
 
 ; ---- menus: a sound (A = SFX_*), started at the next tick; snd_err: FF2's error sound

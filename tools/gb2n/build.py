@@ -247,6 +247,9 @@ def place(banks, bank, addr, blob):
     b = banks.setdefault(bank, bytearray(b'\xff' * NBANK))
     o = addr - (0x4000 if bank else 0)
     assert o + len(blob) <= NBANK, 'bank %d overflow at %04X' % (bank, addr)
+    if len(b) < o:                      # (a code bank shorter than the place: padded, not appended)
+        b.extend(b'\xff' * (o - len(b)))
+    assert len(b) <= o or not any(x != 0xFF for x in b[o:o + len(blob)]), 'bank %d: data over code at %04X' % (bank, addr)
     b[o:o + len(blob)] = blob
 
 
@@ -313,8 +316,10 @@ def main():
     bestb = fnext + 8                                          # the Bestiary / Arena (best.py, src/best.s)
     fbanks[bestb] = bytearray(best.bank(rom, encoder()))
     evxb = fnext + 9                                           # events beyond scripts (src/evx.s)
-    fnext += 10
-    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb)
+    fxb = fnext + 10                                           # the attack animations (src/fx.s)
+    fnext += 11
+    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb)
+    consts.update(btldata.FXG)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
@@ -339,7 +344,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
-    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s'):
+    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
@@ -392,6 +397,7 @@ def main():
     place(banks, PROPS, 0x4000, rom.bank(12)[0:0x400])        # FF2's armour / weapon tables (0C/8000, 0C/80F6)
     place(banks, MUS, 0x4000, sound.mus_bank(rom))            # FF2's songs and driver tables, the period table
     place(banks, FDATA, 0x4000, fdb)                          # the field's data bank (fdata.py)
+    place(banks, fxb, 0x6000, btldata.fx_gfx(rom))            # the attack animations' graphics
     for b, blob in fbanks.items(): place(banks, b, 0x4000, bytes(blob))
     place(banks, TALK, TK_DATA, talk.script_data(rom))         # people's script data (0E/8200, 8300)
     place(banks, TALK, TK_TAB, tk_tab)                        # their scripts (talk.py)
