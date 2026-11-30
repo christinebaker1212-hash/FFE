@@ -101,6 +101,16 @@ cmk:        push bc
             pop bc
             ret
 
+; ---- the world map from a loaded file: f_x, f_y, f_veh set (0F/C072)
+field_world: xor a
+            ld [f_dep], a
+            ld [f_ev], a
+            ld [f_p44], a
+            inc a
+            ld [f_on], a
+            ld [f_wld], a
+            jp map_main
+
 ; ---- the field from a map and position (a new game, a test build): A = map, B = x, C = y (the
 ; party's cell)
 field_start: ld [f_map], a
@@ -115,6 +125,7 @@ field_start: ld [f_map], a
             xor a
             ld [f_dep], a
             ld [f_ev], a
+            ld [f_wld], a
             ld a, 1
             ld [f_on], a
             if EVTEST                       ; (test builds: an event at once)

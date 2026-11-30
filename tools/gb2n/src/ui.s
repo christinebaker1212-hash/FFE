@@ -117,7 +117,12 @@ ui_boot:    ld a, UIGFX_BANK                ; shared tiles -> ids $E0-$FF ($8E00
             ld c, F_Y
             jp field_start
             endif
+            if MENUTEST                     ; (test builds: the menus on the test save)
             jp menu_main
+            endif
+            ld a, TITLE_BANK                ; the game's start (title.s)
+            ld hl, t_boot
+            jp bank_call
 
 ; ---- a new screen: everything outside a window, no texts, no hands, default accents
 scr_new:    ld b, $FF

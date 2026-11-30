@@ -32,6 +32,7 @@ import btldata
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/btl*.s)
+TITLE = 14                                            # the game's start (src/title.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
@@ -305,7 +306,7 @@ def main():
     fbanks[bd5] = bytearray(rom.bank(5))                       # (FF2's victory tables, bank 05)
     fnext += 7
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
-                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4)
+                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE)
     consts.update(btldata.BX)
     consts.update(btldata.BT)
     assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
@@ -328,12 +329,14 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
-    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s'):
+    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
+    src += title_source(widths)
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
     if '--battle' in a: flags.add('BTLTEST')
+    if '--menus' in a: flags.add('MENUTEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
         k = a.index('--sndtest')
         flags.add('SNDTEST')
@@ -387,6 +390,42 @@ def bank1_source(files):
                 mode = 'code'; continue
             (ram if mode == 'ram' else code).append(l)
     return '\n'.join(ram) + '\nsection bank 1, $4000\n' + '\n'.join(code) + '\n' + strings_source(False) + '\n'
+
+
+def title_source(widths):
+    """the start's texts (title.s), from the English script: the prologue (system text $49) a
+    paragraph a page, wrapped to 144 pixels in the menus' letters and centred (page: first row, then
+    lines: x, letters, 0; $FF ends a page, $FE the prologue); the name grid's letters (system text
+    $46, 80); New Game (system text $4B's first words)"""
+    import re as _re
+    enc = encoder()
+    sysj = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'system.json')))}
+    def codes(t): return [enc.get(ch, 0xFF) for ch in t]
+    def wid(cs): return sum(widths.get(c, 6) for c in cs)
+    out = 'section bank %d, $7000\n' % TITLE
+    out += 't_prol:\n'
+    for para in sysj[0x49].split('\n\n'):
+        words = para.replace('\n', ' ').split(' ')
+        lines, cur = [], []
+        for w in words:
+            t = ' '.join(cur + [w])
+            if cur and wid(codes(t)) > 144: lines.append(' '.join(cur)); cur = [w]
+            else: cur.append(w)
+        if cur: lines.append(' '.join(cur))
+        top = max(1, (18 - len(lines)) // 2)
+        out += '    db %d\n' % top
+        for l in lines:
+            cs = codes(l)
+            x = 8 + (144 - wid(cs)) // 2
+            out += '    db %d, %s, 0\n' % (x, ', '.join('$%02X' % c for c in cs))
+        out += '    db $FF\n'
+    out += '    db $FE\n'
+    grid = _re.findall(r'\{17:..\}(.)', sysj[0x46])
+    assert len(grid) == 80, len(grid)
+    out += 't_grid: db %s\n' % ', '.join('$%02X' % enc.get(ch, 0xFF) for ch in grid)
+    ng = sysj[0x4B].strip().split('  ')[0]
+    out += 't_ngw: db %s, 0\n' % ', '.join('$%02X' % c for c in codes(ng))
+    return out
 
 
 def strings_source(section=True):
