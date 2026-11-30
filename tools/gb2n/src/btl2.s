@@ -232,7 +232,7 @@ bs_lcdoff:  ldh a, [rLCDC]
 
 ; ---- palettes: the menus' (the window colour from Config), the monsters' (BG 1 / 3), the members'
 ; (OBJ 1 / 2); the plain Game Boy: BGP $36 (the monster tiles are shaded for it), OBP0 the hand,
-; OBP1 from the members' palette 1, palette 0 members re-coded to it
+; OBP1 and palette 0 members' re-coding made at build time (btldata.party_obj)
 bs_pals:    ld a, UIGFX_BANK
             ld hl, UG_PALS
             ld de, pal_buf
@@ -257,108 +257,17 @@ bs_pals:    ld a, UIGFX_BANK
             ld [dmg_b0], a
             ld a, %00011000
             ld [dmg_o0], a
-            ld a, $7F                       ; OBP1: the shades of palette $7F's colours 1-3
-            call bs_shades
-            ld a, b
-            ld [bs_line + 1], a
-            ld a, c
-            ld [bs_line + 2], a
-            ld a, d
-            ld [bs_line + 3], a
-            swap a                          ; OBP: index 3 bits 7-6, 2 bits 5-4, 1 bits 3-2
-            add a, a
-            add a, a
-            ld e, a
-            ld a, c
-            swap a
-            or e
-            ld e, a
-            ld a, b
-            add a, a
-            add a, a
-            or e
+            ld hl, BX_POBJ                  ; OBP1 and palette 0 members' re-coding, by brightness
+            ld a, BX_BANK                   ;   rank in each palette (btldata.party_obj)
+            call far_byte
             ld [dmg_o1], a
-            ld a, $7E                       ; palette 0's colours: each to OBP1's index nearest in
-            call bs_shades                  ;   shade (bs_map: 2 bits per index, index 0 kept)
-            ld a, b
-            ld [bs_line + 5], a
-            ld a, c
-            ld [bs_line + 6], a
-            ld a, d
-            ld [bs_line + 7], a
-            ld e, 0
-            ld c, 3                         ; index 3 down to 1
-.m:         ld hl, bs_line + 4
-            ld b, 0
-            ld a, c
-            ld e, a
-            ld d, b
-            add hl, de
-            ld a, [hl]                      ; the shade wanted
-            ld [bs_line + 8], a
-            ld a, $FF
-            ld [bs_line + 9], a             ; best distance
-            ld d, 1                         ; best index
-            ld b, 1
-.c:         ld hl, bs_line
-            ld a, l
-            add a, b
-            ld l, a
-            ld a, [bs_line + 8]
-            sub [hl]
-            jr nc, .ab
-            cpl
-            inc a
-.ab:        ld hl, bs_line + 9
-            cp [hl]
-            jr nc, .nb
-            ld [hl], a
-            ld d, b
-.nb:        inc b
-            ld a, b
-            cp 4
-            jr nz, .c
-            ld a, [bs_map]                  ; (built from index 3 down)
-            add a, a
-            add a, a
-            or d
-            ld [bs_map], a
-            dec c
-            jr nz, .m
-            ld a, [bs_map]                  ; index 0 -> 0
-            add a, a
-            add a, a
+            inc hl
+            ld a, BX_BANK
+            call far_byte
             ld [bs_map], a
             ld a, 1
             ld [pal_pend], a
             ret
-; A = battle palette id: its colours 1-3 (00/9700, 9780, 9800) -> B, C, D shades (BX_SSH)
-bs_shades:  ld e, a
-            ld d, 0
-            ld hl, BX_PAL1
-            add hl, de
-            call .one
-            ld b, a
-            ld hl, BX_PAL2
-            add hl, de
-            call .one
-            ld c, a
-            ld hl, BX_PAL3
-            add hl, de
-            call .one
-            ld d, a
-            ret
-.one:       ld a, BX_BANK
-            call far_byte
-            and $3F
-            push de
-            ld e, a
-            ld d, 0
-            ld hl, BX_SSH
-            add hl, de
-            pop de
-            ld a, BX_BANK
-            jp far_byte
 ; A = battle palette id -> 4 RGB555 colours at DE (colour 0 black)
 bs_bgpal:   push af
             ld a, $0F
