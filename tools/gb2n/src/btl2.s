@@ -36,6 +36,7 @@ bs_i:       ds 1
 bs_map:     ds 1            ; the plain Game Boy: pal 0 members' re-coding (2 bits per index)
 bs_line:    ds 44           ; a text being put together
 bs_qln:     ds 1            ; the line the queue's messages use (3 after an action, 0 alone)
+bs_two:     ds 2            ; the names window: two-line names; drawing (bit 7) or counting
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -1077,10 +1078,25 @@ bs_wnew:    ld hl, smap + 32 * BS_WROW
 bs_wbuild:  call bs_wnew
             call bs_wnames
             jp bs_wparty
-bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive, slot order
-            ld de, 8 * 256 + 6
-            FAR UI_BANK, win
+bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive, slot order; a
+            ld de, 8 * 256 + 6              ;   name too wide on two lines (btldata: BT_MONW) when
+            FAR UI_BANK, win                ;   they all fit the four rows so, else one line each
             xor a
+            ld [bs_two], a
+            call .pass                      ; (the rows they need)
+            ld a, [bs_n]
+            cp 5
+            ld a, 0
+            jr nc, .one
+            inc a
+.one:       ld [bs_two], a
+            ld a, $80                       ; (drawing)
+            ld [bs_two + 1], a
+            call .pass
+            xor a
+            ld [bs_two + 1], a
+            ret
+.pass:      xor a
             ld [bs_i], a
             ld [bs_n], a
 .l:         ld a, [bs_i]
@@ -1102,21 +1118,53 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
             jr z, .n
             dec b
             jr .d
-.new:       ld a, [bs_n]
+.new:       ld a, [bs_two + 1]
+            and a
+            jr nz, .draw
+            ld hl, BT_MONN                  ; counting: its rows
+            ld a, l
+            add a, c
+            ld l, a
+            jr nc, .nh
+            inc h
+.nh:        ld a, BT_BANK
+            call far_byte
+            ld hl, bs_n
+            add a, [hl]
+            ld [hl], a
+            jr .n
+.draw:      ld a, [bs_n]
             cp 4
             jr nc, .n
             ld a, c
             ld hl, BT_MON
-            call bs_str
+            push bc
+            ld a, [bs_two]
+            and a
+            ld a, c
+            jr z, .s1
+            ld hl, BT_MONW
+.s1:        call bs_str
+            pop bc
             ld a, [bs_n]
             add a, BS_WROW + 1
             ld c, a
-            ld b, 7
+            ld b, 8
             ld hl, bs_line
             ld a, S_WHITE | S_COND
             FAR UI_BANK, tx
-            ld hl, bs_n
-            inc [hl]
+            ld hl, bs_line                  ; (rows used: a line break makes two)
+            ld b, 1
+.cr:        ld a, [hl+]
+            and a
+            jr z, .cx
+            cp $01
+            jr nz, .cr
+            inc b
+            jr .cr
+.cx:        ld a, [bs_n]
+            add a, b
+            ld [bs_n], a
 .n:         ld a, [bs_i]
             inc a
             ld [bs_i], a
@@ -1468,9 +1516,9 @@ bs_handoff: ld b, $FF
 bs_hand:    FAR UI_BANK, hand_at
             ret
 ; the command window closed: the names again
-bs_cmdoff:  call bs_handoff
-            call bs_wbuild
-            jp bs_wup
+bs_cmdoff:  jp bs_handoff                   ; (the round's first message replaces the command window;
+                                            ;   redrawing the names / party windows first only blanked
+                                            ;   them for a moment)
 
 ; A = member: a step forward (8 px, the walking pose) / back to its place
 bs_step:    ld [bs_i], a
@@ -1909,8 +1957,7 @@ bs_msg1:    push af
             call bs_mlinec
             call bs_wup
             ld b, 32
-            call bs_wait
-            jp bs_party
+            jp bs_wait                      ; (the actions follow: their messages replace it)
 ; the queue's messages, one after another (0C/AB0D), then the idle windows
 bs_msgq:    call bs_mwin
             xor a
@@ -2249,7 +2296,8 @@ bs_show:    ld a, [z_E1]
             cp 4
             jr nc, .w
             call bs_back
-.w:         jp bs_party
+.w:         ret                             ; (the names / party windows: at the round's end; between
+                                            ;   actions the next message follows at once)
 ; A = an attacker / target as shown (members 0-3, monster id | $80) -> its name at DE (DE at its 0)
 bs_ename:   bit 7, a
             jr nz, .m
@@ -2578,6 +2626,7 @@ bs_magic:   FAR BTL_BANK, bt_ptrs
             jr z, .ok
 .cant:      ld a, $08                       ; Magic can't be used
             call bs_msg1
+            call bs_party
             call bs_cmdwin
             scf
             ret
