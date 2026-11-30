@@ -187,7 +187,7 @@ sub16:      ld a, [hl]
             ret
 
 ; carry: the step has run long (past line SC_LATE of its second frame, or later): the drawn region may
-; lag up to two lines behind the camera (the margin is 3 cells: the screen stays covered)
+; lag up to RM - 1 lines behind the camera (the margin is RM cells: the screen stays covered)
 sc_late:    ldh a, [vbl_last]
             ld b, a
             ldh a, [vbl_cnt]
@@ -212,7 +212,7 @@ set_scroll: ld a, [cam_x]
             ret
 
 ; ---- the drawn region: columns dc0 .. dc0 + RW - 1, rows dr0 .. dr0 + RH - 1 (cell coordinates)
-; the camera's cell position - 3 -> cx, cy (16 bits each)
+; the camera's cell position - RM -> cx, cy (16 bits each)
 cam_cells:  ld a, [cam_x]
             ld l, a
             ld a, [cam_x + 1]
@@ -223,9 +223,8 @@ cam_cells:  ld a, [cam_x]
             rr l
             srl h
             rr l
-            dec hl
-            dec hl
-            dec hl
+            ld de, -RM
+            add hl, de
             ld a, l
             ld [cx], a
             ld a, h
@@ -240,9 +239,8 @@ cam_cells:  ld a, [cam_x]
             rr l
             srl h
             rr l
-            dec hl
-            dec hl
-            dec hl
+            ld de, -RM
+            add hl, de
             ld a, l
             ld [cy], a
             ld a, h
@@ -252,6 +250,8 @@ cam_cells:  ld a, [cam_x]
 ; every cell without a slot; each cell's map attribute (palette) from the level header (LCD off)
 cells_init: xor a                           ; (no released line pending)
             ld [oq_n], a
+            dec a                           ; (no block looked up: row $FF)
+            ld [bp_r], a
             ld a, [lvl_bank]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -328,7 +328,7 @@ scroll_cells:
             call sc_late                    ; (a long step: two columns may wait for the next)
             jr nc, .rgo
             ld a, c
-            cp 3
+            cp RM
             jr c, .y
 .rgo:       ld a, [dc0]                     ; right: column dc0 leaves, dc0 + RW enters
             ld [vx], a
@@ -348,7 +348,7 @@ scroll_cells:
 .left:      call sc_late
             jr nc, .lgo
             ld a, c
-            cp $FE
+            cp 256 - (RM - 1)
             jr nc, .y
 .lgo:       ld a, [dc0]                     ; left: column dc0 + RW - 1 leaves, dc0 - 1 enters
             add a, RW - 1
@@ -379,7 +379,7 @@ scroll_cells:
             call sc_late                    ; (a long step: two rows may wait for the next)
             jr nc, .dgo
             ld a, c
-            cp 3
+            cp RM
             ret c
 .dgo:       ld a, [dr0]                     ; down: row dr0 leaves, dr0 + RH enters
             ld [vy], a
@@ -399,7 +399,7 @@ scroll_cells:
 .up:        call sc_late
             jr nc, .ugo
             ld a, c
-            cp $FE
+            cp 256 - (RM - 1)
             ret nc
 .ugo:       ld a, [dr0]                     ; up: row dr0 + RH - 1 leaves, dr0 - 1 enters
             add a, RH - 1
@@ -1420,6 +1420,45 @@ blk_ptr:    bit 7, d
             ret
 .out:       scf
             ret
+; blk_ptr with the last block kept (cell_at: the ring points fall in the same block mostly)
+blk_ptrc:   ld a, [bp_r]
+            cp c
+            jr nz, .blk
+            ld a, [bp_x]
+            cp e
+            jr nz, .blk
+            ld a, [bp_x + 1]
+            cp d
+            jr nz, .blk
+            ld a, [bp_b]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [bp_hl]
+            ld l, a
+            ld a, [bp_hl + 1]
+            ld h, a
+            and a
+            ret
+.blk:       ld a, c
+            ld [bp_r], a
+            ld a, e
+            ld [bp_x], a
+            ld a, d
+            ld [bp_x + 1], a
+            call blk_ptr
+            jr nc, .k
+            ld a, $FF                       ; (outside: nothing kept)
+            ld [bp_r], a
+            scf
+            ret
+.k:         ld a, l
+            ld [bp_hl], a
+            ld a, h
+            ld [bp_hl + 1], a
+            ldh a, [cur_rb]
+            ld [bp_b], a
+            and a
+            ret
 
 ; ---- the queues to VRAM: in the V-Blank while it lasts (flush), or all with the LCD off (flush_all)
 flush_all:  ld a, 1
@@ -1675,3 +1714,7 @@ tq_late:    ds 1
 oq_n:       ds 1
 oq:         ds 5 * 4
 oq_sv:      ds 4
+bp_r:       ds 1                ; (blk_ptr: the last block: row, 2 column, bank, address)
+bp_x:       ds 2
+bp_b:       ds 1
+bp_hl:      ds 2

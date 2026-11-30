@@ -554,7 +554,7 @@ cell_at:    ldh a, [t_wy + 1]               ; (rows 0-1023)
             rr e
             srl d
             rr e
-            call blk_ptr
+            call blk_ptrc
             ret c
             ldh a, [t_wy]                   ; + 8 (row & 3) + 2 (column & 3)
             and 3

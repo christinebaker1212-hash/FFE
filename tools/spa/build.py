@@ -351,6 +351,39 @@ def _level_banks(rom, index, bank0):
     return banks, info, last + 1, L.start
 
 
+# the object programs' field accessors (oapi.s og8 / os8 / og16 / os16 / ozf after "ld a, offset")
+# written out in place: the same registers and flags, without the call and return
+FIELD_OPS = {
+    'ozf': [],
+    'og8': ['ld a, [hl]'],
+    'os8': ['ld [hl], e'],
+    'og16': ['ld a, [hl+]', 'ld h, [hl]', 'ld l, a'],
+    'os16': ['ld [hl], e', 'inc hl', 'ld [hl], d'],
+}
+_LDA = re.compile(r'^(\s*(?:[\w.]+:)?\s*)ld a, (\$[0-9A-Fa-f]+|\d+)\s*(;.*)?$')
+_CALL = re.compile(r'^\s*call (og8|os8|og16|os16|ozf)\s*(;.*)?$')
+def inline_fields(text):
+    lines = text.split('\n')
+    out = []
+    i = 0
+    while i < len(lines):
+        m = _LDA.match(lines[i])
+        c = _CALL.match(lines[i + 1]) if m and i + 1 < len(lines) else None
+        if m and c:
+            v = m.group(2)
+            n = int(v[1:], 16) if v.startswith('$') else int(v)
+            if n < 0x80:
+                ind = ' ' * 12
+                pre = m.group(1)
+                out.append(pre + 'ldh a, [oz]' + ('   ' + m.group(3) if m.group(3) else ''))
+                out += [ind + 'or ' + v, ind + 'ld l, a', ind + 'ldh a, [oz + 1]', ind + 'ld h, a']
+                out += [ind + o for o in FIELD_OPS[c.group(1)]]
+                i += 2
+                continue
+        out.append(lines[i])
+        i += 1
+    return '\n'.join(out)
+
 def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
@@ -371,7 +404,7 @@ def main():
         d[14:16] = bytes([x & 255, x >> 8])
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
-    src = ''.join(open(os.path.join(HERE, 'src', f)).read() + '\n'
+    src = ''.join(inline_fields(open(os.path.join(HERE, 'src', f)).read()) + '\n'
                   for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
