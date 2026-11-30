@@ -45,7 +45,11 @@ menu_main:  call mm_draw
             jr nz, .ni
             call items_run
             jr .re
-.ni:        cp 5                            ; Order
+.ni:        cp 4                            ; Words
+            jr nz, .nw
+            call words_run
+            jr .re
+.nw:        cp 5                            ; Order
             jr nz, .no
             call order_run
             jr .re
