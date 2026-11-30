@@ -1,0 +1,78 @@
+# FF2 Game Boy: the native port
+
+Owner's decision (2026-11-30, binding; `CLAUDE.md`): **FF2 is a native port, as FF1 and FF3 are.**
+Our own SM83 engine on FF1's native modules (`tools/gbn/`), FF2's logic written from what the
+everything8215/ff2 disassembly (`build/src/ff2/ff2j.asm`, fetched, never committed) says each
+routine does. No recompilation, no emulation layer, no code translation. Every game byte comes from
+the user's ROM at build time; FF2's rules, formulas, RNG and events as on the Famicom.
+
+The translated build (`tools/gb2/`, `docs/ff2-gb-status.md`) stays buildable (and in the builder)
+until the native one reaches parity. It remains the reference for FF2's behaviour on the GB layout
+(its RAM was identical to the NES in every check), together with the NES itself (cynes).
+
+## Owner's direction for this port
+- **Menus first**: every menu beautiful, wonderfully functional, instant loads (2026-11-30).
+- **FF2's own systems shine through** (2026-11-30): weapon-skill and spell levels with their growth
+  toward the next level; the keyword memory (Ask / Learn: who told you, where, whom to ask);
+  portraits throughout; stat growth hints on Status (which stats rose in the last battle).
+- **FF1's extras come too** (2026-11-30): Sound Test, Arena, Bestiary, window gradients, cursor
+  memory, Config, saves / Suspend and FF1's other conveniences, with FF2's data.
+- Standing decisions that still apply: dual-mode cartridge (DMG / SGB / CGB, same layouts), 0%
+  slowdown on both, SaGa-style layouts for 160 x 144, no blinking in battle, the Select menu
+  (OPTIONS / FORMATION / SUSPEND), Lot Check before any release, nothing distributed.
+
+## Method (from FF1, `docs/gb-native-reuse.md`, `docs/gb-lessons.md`)
+1. Read the disassembly for meaning, never copy code.
+2. Data only from the user's ROM, at build time (the build knows *where* and *how*, holds no bytes).
+3. Convert at build time: tiles in GB format, DMG shading, maps, pictures, text layout, tables.
+4. Keep FF2's game state in FF2's own layout: the 768-byte save page `$6000-$62FF` (party
+   records `$6100` / `$6200`, inventory `$6060`, keywords `$6080`, switches, gil) lives in WRAM as
+   one block, so saves, the disassembly's formulas and the reference builds line up byte for byte.
+5. Screens are built in a WRAM copy of the map (`smap` / `sattr`, FF1's `screens.s`) and sent up
+   in as few V-Blanks as possible; no row-by-row drawing with frame waits (instant loads).
+6. Test like the hardware is strict: SameBoy's checker (`SB_LCHK=1`) at 0 on DMG, CGB and SGB;
+   look at every screen on every system, frame by frame; play from power-on.
+
+## FF2 data the menus need (save page; `build/src/ff2/ram-map.txt`)
+| Where | What |
+|---|---|
+| `$601C` (3) | gil |
+| `$6060-$607F` | inventory (32 item ids; counts in the item records) |
+| `$6080-$608F` | learned keywords (16) |
+| `$6100 + 64 m` | record 1: id / hand, status, name (6), HP, max HP, MP, max MP, base stats (6), hit / attack, equipment (helmet, armour, gloves, right / left hand, 2 items), modified stats, defence, evade, m.evade, spell list (16) at `+$30` |
+| `$6200 + 64 m` | record 2: weapon-skill levels / exp (8 x 2), spell levels / exp (16 x 2), evade / m.evade levels / exp, row |
+| bank 9 + fix:E76A | the 12 portraits (24 x 32, 12 tiles each); palette ids b14:890B |
+| bank 9 $0320 + F7-FE | FF2's window frame tiles |
+| names table ($C0-$E7 spells, $F0-$FF keywords, items from $10) | text from the English script (`script/ff2/names.json` via `tools/ff2/insert.py`) |
+
+## Menu designs (mock-ups for the owner: `tools/gb2n/mockup.py NES OUTDIR`)
+- **Main menu**: party window with the four portraits (24 x 32), name, HP / MP current/max in
+  narrow digits, an HP bar or the status word; commands Items, Magic, Equip, Status, Words, Order,
+  Config, Save, Extras; place, play time, gil and the keyword count below.
+- **Status** (two pages, left / right): page 1 the six stats with "+1" beside those that rose in
+  the last battle, and the battle values (attack, hit, defence, evade, m.evade, weight); page 2 the
+  weapon skills, evade and m.evade with their level and a bar to the next level.
+- **Magic**: each spell with its level, a bar to the next level and its MP; Use / Swap / Forget;
+  the description of the chosen spell below.
+- **Words**: the learned keywords in two columns; for the chosen one: who taught it and where, and
+  whom to ask (worked out at build time from FF2's npc / event data).
+- **Extras**: Sound Test, Bestiary, Arena, window colour (gradient), cursor memory.
+
+## Milestones
+1. **Skeleton** (`tools/gb2n/`): FF1's build skeleton, assembler, test tools and generic modules
+   (pal, cc, text / font, screens, sgb, sound output, Lot Check pieces) with FF2's data; boot to a
+   screen in DMG / SGB / CGB; strict checker 0.
+2. **Menus on a test save** (a save page from the NES or the translated build, `--init`): main
+   menu, Items, Magic, Equip, Status, Words, Order, Config, Save / Suspend, Extras; FF2's rules for
+   every action (items, spells, equipping, swapping, forgetting) from the disassembly.
+3. **Field**: maps, metatiles, walking, people, events, dialogue (FF2's text engine codes), the
+   keyword Ask / Learn menus, shops, inns, vehicles, the world map.
+4. **Battle**: FF2's rules (skill growth, stat growth, formulas, RNG) with FF1's presentation.
+5. **Music** (FF2's sound driver natively, checked against the NSF register stream: the method in
+   `docs/ff2-gb-status.md`, "Music"), title, prologue, ending.
+6. Parity with the translated build, then the builder switches; Lot Check matrix.
+
+## Progress
+- 2026-11-30: decision recorded; FF1's native engine merged into this branch (`tools/gbn/`, its
+  docs and test tools); FF1's native build checked here (`tools/gbn/build.py`, 1 min 8 s, 4 MB);
+  menu mock-ups made (`tools/gb2n/mockup.py`).
