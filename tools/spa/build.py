@@ -382,6 +382,12 @@ def main():
     cbanks, ncoll = cached('coll', rom, lambda: sonic.collection_banks(rom))
     coll_bank = nxt                                  # the sprite collection after the levels
     nxt += len(cbanks)
+    cidx = bytearray(0x10000)                        # offset -> sprite number + 1 (ospr.s coll_find)
+    for n in range(ncoll):
+        o = cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8
+        cidx[o:o + 2] = struct.pack('<H', n + 1)
+    cidx_bank = nxt
+    nxt += 4
     chunks = ngp_chunks(rom)                         # original data, by 16 KB chunk
     chunkmap = bytearray(128)
     for k, c in enumerate(chunks):
@@ -389,7 +395,7 @@ def main():
     ngp_bank = nxt
     nxt += len(chunks)
     lol = [rom.u32(LVLOBJLIST + 4 * i) for i in (range(first, first + 1) if only else range(13))]
-    syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll,
+    syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a else 0,
@@ -435,6 +441,8 @@ def main():
         banks[k] = bytearray(v)
     for k, d in enumerate(cbanks):
         banks[coll_bank + k] = bytearray(d)
+    for k in range(4):
+        banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for k, c in enumerate(chunks):
         banks[ngp_bank + k] = bytearray(rom.b[c << 14:(c + 1) << 14])
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %

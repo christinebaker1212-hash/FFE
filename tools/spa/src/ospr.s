@@ -17,49 +17,34 @@ FC_OWN0    = $D200
 UPQ        = $D300
 UPQ_N      = 32
 
-; the sprite number of collection offset DE (binary search of the directory) -> HL (carry: none)
-coll_find:  ld a, COLL_BANK
+; the sprite number of collection offset DE -> HL (carry: none): a table at build time, by offset
+; (CIDX_BANK, 4 banks: the number + 1, 0 none)
+coll_find:  ld a, d                         ; (past the collection, or odd: none)
+            cp high(COLL_END)
+            ccf
+            ret c
+            bit 0, e
+            scf
+            ret nz
+            rlca
+            rlca
+            and 3
+            add a, CIDX_BANK
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld bc, 0                        ; lo
-            ld hl, NCOLL                    ; hi
-.l:         ld a, l                         ; while lo < hi: mid = (lo + hi) / 2
-            sub c
-            ld a, h
-            sbc b
-            jr c, .no
-            jr nz, .go
-            ld a, l
-            cp c
-            jr z, .no
-.go:        push hl
-            add hl, bc
-            srl h
-            rr l
-            push hl                         ; mid
-            add hl, hl
-            set 6, h                        ; $4000 + 2 mid: [mid] against DE, high byte first
-            inc hl
-            ld a, [hl-]
-            cp d
-            jr nz, .ne
-            ld a, [hl]
-            cp e
-            jr z, .eq
-.ne:        pop hl                          ; (flags kept)
-            jr c, .lt
-            pop af                          ; [mid] > DE: hi = mid
-            jr .l
-.lt:        inc hl                          ; [mid] < DE: lo = mid + 1
-            ld b, h
-            ld c, l
-            pop hl
-            jr .l
-.eq:        pop hl
-            pop af
+            ld a, d
+            and $3F
+            or $40
+            ld h, a
+            ld l, e
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            or h
+            scf
+            ret z
+            dec hl
             and a
-            ret
-.no:        scf
             ret
 
 ; ---- the frames of the step's requests made ready (spr_objs calls fc_get per request)
@@ -74,37 +59,21 @@ fc_get:     ld a, 6
             ld l, a
             ld h, high(FCH)
             ld [fc_hp], a
-            ld a, [hl]
-            cp FC_N
-            jr nc, .scan
+            ld a, [hl]                      ; (not there: a new frame; a sprite whose hint a
+            cp FC_N                         ;   collision took is loaded again, rarely)
+            jp nc, fc_new
             ld c, a
             call fc_ent
             ld a, [hl+]
             cp e
-            jr nz, .scan
+            jp nz, fc_new
             ld a, [hl]
             cp d
-            jr nz, .scan
+            jp nz, fc_new
             ld a, FC_N
             sub c
             ld b, a
             jr .hit
-.scan:      ld hl, FC                       ; cached?
-            ld b, FC_N
-.f:         ld a, [hl+]
-            cp e
-            jr nz, .n
-            ld a, [hl]
-            cp d
-            jr nz, .n
-            ld a, [fc_hp]                   ; (the hint)
-            push hl
-            ld l, a
-            ld h, high(FCH)
-            ld a, FC_N
-            sub b
-            ld [hl], a
-            pop hl
 .hit:       inc hl                          ; found: stamp, ready?
             inc hl
             ld a, [hl+]
@@ -119,16 +88,12 @@ fc_get:     ld a, 6
             ret
 .nr:        scf
             ret
-.n:         ld a, l
-            add a, 7
-            ld l, a
-            jr nc, .n2
-            inc h
-.n2:        dec b
-            jr nz, .f
-            jp fc_new
 ; a new frame for sprite DE: its number, cells, upload
-fc_new:     push de
+fc_new:     ld a, [upq_n]                   ; (the upload queue full: not now)
+            cp UPQ_N
+            ccf
+            ret c
+            push de
             call coll_find
             pop de
             ret c
