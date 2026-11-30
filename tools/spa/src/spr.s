@@ -150,18 +150,10 @@ spr_build:  ld a, [plr_spr + 1]
             ld a, h
             sbc d
             ld [spr_sy + 1], a
-            ld de, OAMBUF                   ; the HUD's entries first (ospr.s hud_go)
-            ld a, [hud_on]
-            and a
-            jr z, .nhud
-            ld b, a
-            ld hl, HUDOAM
-.hc:        ld a, [hl+]
-            ld [de], a
-            inc e
-            dec b
-            jr nz, .hc
-.nhud:      ld a, [spr_n]
+            ld a, [hud_on]                  ; the HUD's entries are first (ospr.s hud_go writes
+            ld e, a                         ;   them there when they change)
+            ld d, high(OAMBUF)
+            ld a, [spr_n]
             and a
             jr z, .hide
             ld a, [plr_spr + 1]             ; the bases: sy + 16 + dy, or sy + 1 + ~dy (V);

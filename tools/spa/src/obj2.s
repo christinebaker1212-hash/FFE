@@ -958,8 +958,8 @@ pal_add:    ld [pa_s], a
             inc de
             dec b
             jr nz, .g
-            pop hl                          ; (none: the object shows with palette 4)
-            ld [hl], 4
+            pop hl                          ; (none: the object shows with palette 4, borrowed:
+            ld [hl], $84                    ;   bit 7, so pal_rem leaves palette 4's owners alone)
             ld a, $26
             ld l, a
             ldh a, [oz]
@@ -967,7 +967,7 @@ pal_add:    ld [pa_s], a
             ld l, a
             ldh a, [oz + 1]
             ld h, a
-            ld [hl], 4
+            ld [hl], $84
             ret
 .new:       dec de
             dec de
@@ -1022,6 +1022,8 @@ pal_rem:    ld c, a
             ret z
             sub 4
             ret c
+            cp 4                            ; (a borrowed one, bit 7: not ours to give back)
+            ret nc
             ld c, a
             add a, a
             add a, c
