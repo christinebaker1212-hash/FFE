@@ -1178,14 +1178,16 @@ hb_check:   ld a, [hb_a + 2]
             ld [hb_rr], a
             ld a, e
             ld [hb_rr + 1], a
-            ld de, hb_la                    ; (its box count and single box kept)
-            call .cp5
+            ld a, l                         ; (its cache entry: box count, single box)
+            ld [hb_ea], a
+            ld a, h
+            ld [hb_ea + 1], a
             ld hl, hb_b
             call hb_rad
-            push de
-            ld de, hb_lb
-            call .cp5
-            pop de
+            ld a, l
+            ld [hb_eb], a
+            ld a, h
+            ld [hb_eb + 1], a
             ld a, [hb_rr]
             ld b, a
             push de
@@ -1199,10 +1201,20 @@ hb_check:   ld a, [hb_a + 2]
             ld hl, hb_ax + 2
             call .far
             ret nc
-            ld a, [hb_la]                   ; one box each, radii known: relative 8-bit intervals
+            ld a, [hb_ea]                   ; one box each, radii known: relative 8-bit intervals
+            ld l, a                         ;   (both entries in the cache: not the same slot)
+            ld a, [hb_eb]
+            cp l
+            jr z, .go
+            ld e, a
+            ld a, [hb_ea + 1]
+            ld h, a
+            ld a, [hb_eb + 1]
+            ld d, a
+            ld a, [hl]
             dec a
             ld b, a
-            ld a, [hb_lb]
+            ld a, [de]
             dec a
             or b
             jr nz, .go
@@ -1214,12 +1226,14 @@ hb_check:   ld a, [hb_a + 2]
             jr z, .go
             ld a, [hb_ax + 4]               ; X: A's interval -> hb_iv, B's -> DE
             rla
-            ld hl, hb_la + 1
+            call .pa
+            inc hl
             call hb_ivx
             call .kiv
             ld a, [hb_bx + 4]
             rla
-            ld hl, hb_lb + 1
+            call .pb
+            inc hl
             call hb_ivx
             ld hl, hb_ax
             call hb_ovl
@@ -1227,13 +1241,17 @@ hb_check:   ld a, [hb_a + 2]
             ld a, [hb_ax + 4]               ; Y (mirrored: bit 6)
             rla
             rla
-            ld hl, hb_la + 2
+            call .pa
+            inc hl
+            inc hl
             call hb_ivy
             call .kiv
             ld a, [hb_bx + 4]
             rla
             rla
-            ld hl, hb_lb + 2
+            call .pb
+            inc hl
+            inc hl
             call hb_ivy
             ld hl, hb_ax + 2
             jp hb_ovl
@@ -1242,12 +1260,19 @@ hb_check:   ld a, [hb_a + 2]
             ld a, e
             ld [hb_iv + 1], a
             ret
-.cp5:       ld b, 5
-.c5:        ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .c5
+.pa:        push af                         ; HL = A's / B's entry (flags kept)
+            ld a, [hb_ea]
+            ld l, a
+            ld a, [hb_ea + 1]
+            ld h, a
+            pop af
+            ret
+.pb:        push af
+            ld a, [hb_eb]
+            ld l, a
+            ld a, [hb_eb + 1]
+            ld h, a
+            pop af
             ret
 ; |[HL] - [HL + 8]| <= B + D (radii; $FF: unknown): carry (they may overlap)
 .far:       ld a, b
@@ -2295,8 +2320,8 @@ pal_buf:    ds 32
 hb_rr:      ds 2
 hb_rc:      ds 1
 hb_r1b:     ds 4
-hb_la:      ds 5
-hb_lb:      ds 5
+hb_ea:      ds 2
+hb_eb:      ds 2
 hb_iv:      ds 2
 hb_rx:      ds 1
 hb_ry:      ds 1
