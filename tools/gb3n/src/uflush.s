@@ -83,12 +83,18 @@ uf_prep:    xor a
 .f1:        push af
             call uf_scan                    ; (the canvas on the other bank: the rows to send are
             pop af                          ;   those that differ from what shows - every row with
-                                            ;   pool cells, and the rest that changed)
+            push af                         ;   pool cells, and the rest that changed: the checks
+            call uf_onb                     ;   leave the bank bit out, so uf_onb adds the rows
+            pop af                          ;   whose cells only change bank - left out, they kept
+                                            ;   showing the old bank, garbage once it was refilled)
             call uf_up
             ld a, 2
             ldh [rSVBK], a
             ret
-.plain:     ld a, 1                         ; (bank 1 shown from now; bank 0 not known)
+.plain:     call fd_wait                    ; (from the field in a background fade: its sprites use
+            ld a, 2                         ;   bank 1 - nothing sent before black)
+            ldh [rSVBK], a
+            ld a, 1                         ; (bank 1 shown from now; bank 0 not known)
             ld [uf_front], a
             ld hl, UF_DB0
             ld b, 23
@@ -2022,9 +2028,31 @@ uf_final:   ld a, 2
             ld [uf_pal], a
             ld a, 1
             ldh [pal_dirty], a
-.np:        ld a, 1                         ; (the V-Blank handler leaves the sprites to us: its
-            ld [uf_go], a                   ;   own copy took the lines the rows need - main.s)
-            call uf_vbf                     ; the V-Blank's start (lines 144-146), interrupts off
+.np:        call uf_totc                    ; (all of it in one V-Blank: a send split over two
+            ld a, 1                         ;   showed half of the change for a frame)
+            ld [uf_go], a                   ; (the V-Blank handler leaves the sprites to us: its
+            ld a, 2                         ;   own copy took the lines the rows need - main.s)
+            push af                         ; (2 tries: a V-Blank whose start comes too late every
+.vb:        call uf_vbf                     ;   time must not hold the send for ever - a hang)
+            xor a                           ; the V-Blank's start (lines 144-146), interrupts off;
+            ld [uf_whole], a                ;   room for the whole send, else the next one (more
+            ld a, [uf_tot]                  ;   than any V-Blank takes, or no room twice: in parts)
+            cp 105
+            jr nc, .g0
+            ld b, a
+            call uf_room
+            cp b
+            jr c, .nr
+            ld a, 1                         ; (it fits: every copy below whole, no checks between -
+            ld [uf_whole], a                ;   their own counts, kept short of the time the copies'
+            jr .g0                          ;   set-up takes, split the rows over two V-Blanks)
+.nr:        pop af
+            dec a
+            push af
+            jr z, .g0
+            ei
+            jr .vb
+.g0:        pop af
             xor a
             ld [uf_go], a
             ld a, high(oam_buf)             ; the sprites first (held as shown until now: u_sout)
@@ -2044,7 +2072,11 @@ uf_final:   ld a, 2
             ld c, a
             ld a, [hl+]
             ld d, a
-.tc:        call uf_room                    ; (as many tiles as this V-Blank has room for, as the
+.tc:        ld a, [uf_whole]
+            and a
+            ld a, d
+            jr nz, .tk
+            call uf_room                    ; (as many tiles as this V-Blank has room for, as the
             cp d                            ;   rows: a whole run asked for at once could wait for
             jr c, .tk                       ;   room no V-Blank had left - a hang)
             ld a, d
@@ -2104,7 +2136,11 @@ uf_final:   ld a, 2
             srl a
             ld c, a
             push hl
-.rr:        call uf_room                    ; (as many rows as this V-Blank has room for - all of
+.rr:        ld a, [uf_whole]
+            and a
+            ld a, c
+            jr nz, .rk
+            call uf_room                    ; (as many rows as this V-Blank has room for - all of
             srl a                           ;   them normally, one step; a send that runs long ends
             srl a                           ;   in the next V-Blank, never in drawing time)
             cp c
@@ -2186,6 +2222,64 @@ uf_final:   ld a, 2
             ld [m_dirty], a
             ret
 
+; uf_tot = the blocks the final V-Blank copies (the sprites' copy counted as 20; 255: too many)
+uf_totc:    ld e, 20
+            ld a, [uf_rn]                   ; the rows: map and attributes
+            and a
+            jr z, .t
+            ld b, a
+            ld hl, UF_RL + 2
+.r:         ld a, [hl]
+            inc a
+            add a, a
+            add a, e
+            jr c, .big
+            ld e, a
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .r
+.t:         ld a, [uf_fast]                 ; the fast way's tiles
+            and a
+            jr z, .p
+            ld a, [uf_trn]
+            and a
+            jr z, .p
+            ld b, a
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, UF_TRL + 1
+.tl:        ld a, [hl]
+            add a, e
+            jr c, .big2
+            ld e, a
+            inc hl
+            inc hl
+            dec b
+            jr nz, .tl
+            ld a, 2
+            ldh [rSVBK], a
+.p:         ld a, [uj_pend]                 ; the pictures: 6 each
+            ld b, 8
+.pl:        srl a
+            jr nc, .pn
+            ld c, a
+            ld a, e
+            add a, 6
+            jr c, .big
+            ld e, a
+            ld a, c
+.pn:        dec b
+            jr nz, .pl
+            ld a, e
+            ld [uf_tot], a
+            ret
+.big2:      ld a, 2
+            ldh [rSVBK], a
+.big:       ld a, 255
+            ld [uf_tot], a
+            ret
 ; uf_rm's runs of rows -> UF_RL (offset 32 first: hi, lo; 2 blocks a row - 1), uf_rn
 uf_runs:    xor a
             ld [uf_rn], a
@@ -2250,9 +2344,12 @@ uf_pics:    ld b, 0
             srl a
             ld [uj_pend], a
             jr nc, .n
+            ld a, [uf_whole]
+            and a
+            jr nz, .pw
             ld a, 6                         ; (no room left in this V-Blank - or past it: lines
             call uf_need                    ;   0-143 passed "LY < 151" and the DMA lost bytes
-            ld a, b                         ;   in drawing time, pictures garbled - the next one)
+.pw:        ld a, b                         ;   in drawing time, pictures garbled - the next one)
             add a, a
             add a, low(uj_src)
             ld l, a
@@ -2438,7 +2535,13 @@ FD_RB      = $D400              ;   GR_BASE's ramps (copied out of WRAM 2)
 FD_C       = $D480              ;   (fd_scl: the colour)
 FD_K       = $D482              ;   (fd_scl: the step's table, 32 (k - 1))
 FD_RN      = $D483              ;   the ramps' colours (u_grramp's count)
-fd_prep:    ldh a, [rSVBK]
+FD_PB      = $D500              ;   the palettes as shown at the start (128: the steps' source)
+fd_prep:    ld a, [q_n]                     ; (from the field: its VRAM queue empty first - qbuf
+            and a                           ;   takes the sprites below)
+            jr z, .q0
+            call wait_vbl
+            jr fd_prep
+.q0:        ldh a, [rSVBK]
             push af
             ld a, 2
             ldh [rSVBK], a
@@ -2475,32 +2578,13 @@ fd_prep:    ldh a, [rSVBK]
             jr nz, .rb
             ld a, e
             ld [FD_RN], a                   ; (WRAM 6 from here)
-            xor a                           ; steps 0-2: k = 3, 2, 1
-.st:        push af
-            ld b, a                         ; FD_K = 32 (k - 1) = 32 (2 - s)
-            ld a, 2
-            sub b
-            swap a
-            add a, a
-            ld [FD_K], a
-            ld a, b
-            add a, high(FD_BUF)
-            ld d, a
-            ld e, 0
-            push de
-            ld hl, pal_sh
-            ld b, 64
-            call fd_scl
-            pop de
-            ld e, 128
-            ld hl, FD_RB
-            ld a, [FD_RN]
-            ld b, a
-            call fd_scl
-            pop af
-            inc a
-            cp 3
-            jr nz, .st
+            ld hl, pal_sh                   ; the palettes as shown: the steps' source (pal_sh
+            ld de, FD_PB                    ;   itself takes the steps; u_palt the next view's)
+            ld bc, 128
+            call memcpy
+            xor a                           ; step 0 now (k = 3); 1 and 2 by fd_tick, each after
+            call fd_step                    ;   the step before is shown (a frame and more of work
+                                            ;   here before the fade began - felt as a lag)
             ld hl, FD_BUF + 3 * 256         ; step 3: black
             xor a
             ld b, a
@@ -2521,6 +2605,28 @@ fd_prep:    ldh a, [rSVBK]
             pop af
             ldh [rSVBK], a
             ret
+; step A (0-2: k = 3 - A) -> FD_BUF + 256 A: the palettes (FD_PB) and the ramps (FD_RB) x k / 4
+; (WRAM 6 selected)
+fd_step:    ld b, a                         ; FD_K = 32 (k - 1) = 32 (2 - A)
+            ld a, 2
+            sub b
+            swap a
+            add a, a
+            ld [FD_K], a
+            ld a, b
+            add a, high(FD_BUF)
+            ld d, a
+            ld e, 0
+            push de
+            ld hl, FD_PB
+            ld b, 64
+            call fd_scl
+            pop de
+            ld e, 128
+            ld hl, FD_RB
+            ld a, [FD_RN]
+            ld b, a
+            jp fd_scl
 ; B colours HL -> DE (RGB555) x k / 4 by FD_TAB + FD_K (as ui.s u_scale; WRAM 6 selected)
 fd_scl:     ld a, [hl+]
             ld [FD_C], a
@@ -2659,7 +2765,16 @@ fd_tick:    ld a, [fd_n]
             ld [GR_RNEW], a
             ld a, 1
             ldh [pal_dirty], a
-            pop af
+            ld a, [fd_n]                    ; the next step worked out now (n 4, 3: steps 1, 2), with
+            cp 3                            ;   the line interrupts on, while this one shows
+            jr c, .nx
+            ld b, a
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, 5
+            sub b
+            call fd_step
+.nx:        pop af
             ldh [rSVBK], a
             ret
 .fin:       ld a, 1
@@ -2720,3 +2835,7 @@ section wram, $CC2D                         ; (free: after snd.s's o_lastv; ui.s
 uf_vend:    ds 1                            ; (uf_vup: the line its copies end by)
 section wram, $CC2C                         ; (free: after snd.s's o_lastv)
 uf_go:      ds 1                            ; (uf_final: the V-Blank's sprite copy left to it)
+section wram, $CC2A                         ; (free: after snd.s's o_lastv)
+uf_tot:     ds 1                            ; (uf_final: the blocks it copies)
+section wram, $CC2B                         ; (free: after snd.s's o_lastv)
+uf_whole:   ds 1                            ; (uf_final: the whole send fits this V-Blank)

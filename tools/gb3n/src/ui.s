@@ -72,6 +72,38 @@ u_open:     call u_fadeout
             call u_gron
             jp u_mpal
 
+; u_openb: as u_open, the field's fade-out in the background (uflush.s fd_prep) while the view is
+; drawn; the menus' layer, tiles and gradient switched on once black (u_flush0, u_opend): the field's
+; sprites and tiles stay as they are till then
+u_openb:    ld a, CODE10
+            ld hl, fd_prep
+            call far_call
+            call oam_hide                   ; (the field's sprites held as shown: fd_prep)
+            ld a, 2
+            ldh [rSVBK], a
+            call u_cls
+            ld hl, U_PALS                   ; the target palettes
+            ld de, u_palt
+            ld bc, 128
+            call memcpy
+            call u_wcol                     ; (Config's window colour, the gradient)
+            ld a, 1
+            ld [u_opend], a
+            jp u_mpal
+; (u_flush0, black: the rest of u_openb)
+u_opdo:     xor a
+            ld [u_opend], a
+            ld a, 1
+            ld [menu_on], a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 7
+            ldh [rWX], a
+            xor a
+            ldh [rWY], a
+            call u_tiles
+            jp u_gron
+
 ; the field back: faded out, its tiles and palettes restored, faded in (u_closeb: left black, for
 ; a map change that follows: Exit / Warp)
 u_close:    call u_closeb
@@ -1324,6 +1356,9 @@ u_flush0:   ld hl, hufl                     ; (a send running: main.s uf_vbl wai
             ld a, CODE10                    ;   background fade runs; in after it)
             ld hl, uf_prep                  ; the new tiles (unseen)
             call far_call
+            ld a, [u_opend]                 ; (u_openb: the menus' layer once black - uf_prep's
+            and a                           ;   plain send waited for it)
+            call nz, u_opdo
             call u_grswap
             call u_fdw                      ; (a background fade: black first)
             ld a, CODE10                    ; the canvas, pictures, sprites: one V-Blank
@@ -2036,3 +2071,5 @@ u_pm:       ds 1                            ; (u_mjob: the member whose job-0 co
 section wram, $CC2E                         ; (free: after snd.s's o_lastv, before SD0 $CC30)
 u_grsw:     ds 1                            ; (u_grcalc: 1 making, 2 made and new)
 u_grpend:   ds 1                            ; (u_grswap: records waiting in GR_TMP)
+section wram, $CC29                         ; (free: after snd.s's o_lastv; uflush.s's uf_go at $CC2C)
+u_opend:    ds 1                            ; (u_openb: the menus' layer still to switch on)

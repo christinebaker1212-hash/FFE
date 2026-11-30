@@ -94,7 +94,7 @@ jbm_open:   ld [jbm_m], a
             jr nz, .full
             ld a, $A3
             ld [S49], a
-            call u_fadeout
+            call u_fadeoutb                 ; (the main menu drawn while this fades: ui.s)
             call u_hoff
             jp oam_hide
 .full:      push af
@@ -111,7 +111,7 @@ jbm_open:   ld [jbm_m], a
             ld [S49], a
             ld a, [jbm_cj]                  ; (the picture as it is: the current job)
             ld [jb_cur], a
-            call u_fadeout
+            call u_fadeoutb
             call u_hoff
             jp oam_hide
 

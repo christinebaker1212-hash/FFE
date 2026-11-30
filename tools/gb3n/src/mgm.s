@@ -54,7 +54,7 @@ mgm_open:   ld [mgm_m], a
             jr .l
 .x:         ld a, $85
             ld [S49], a
-            call u_fadeout
+            call u_fadeoutb                 ; (the main menu drawn while this fades: ui.s)
             call u_hoff
             jp oam_hide
 .a:         ld a, $85

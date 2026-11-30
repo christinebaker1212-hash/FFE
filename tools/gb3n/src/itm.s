@@ -80,7 +80,7 @@ itm_open:   call oam_hide
             jr .l
 .x:         ld a, $85
             ld [S49], a
-            jp u_fadeout
+            jp u_fadeoutb                   ; (the main menu drawn while this fades: ui.s)
 .a:         ld a, $85
             ld [S49], a
             ld a, [it_mark]

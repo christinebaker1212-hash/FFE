@@ -10,7 +10,7 @@ MM_N       = 9
 mn_open:    ld a, CODE1                     ; (each member's values from the equipment: equip.s)
             ld hl, eq_all
             call far_call
-            call u_open
+            call u_openb                    ; (the field fades while the menu is drawn: ui.s)
             xor a
             ld [mn_cur], a
 .re:        call mn_draw

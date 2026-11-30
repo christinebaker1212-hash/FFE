@@ -114,7 +114,7 @@ cfg_open:   xor a
             call u_flush
             jp .l
 .x:         call cfg_save
-            call u_fadeout
+            call u_fadeoutb                 ; (the main menu drawn while this fades: ui.s)
             jp u_hoff
 
 ; the hand at the setting cf_cur, shown with the next u_flush
