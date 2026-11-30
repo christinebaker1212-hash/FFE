@@ -3931,9 +3931,177 @@ blk28_live: call blk28_par                  ; (the parent gone: gone too)
             pop hl
             jp obj_kill
 
+; ---- Obj29: Secret Plant vanishing platforms (Obj29_Load): entry +6 of them, 24 px apart, on a 78-step
+; cycle, each 5 steps behind the last; obj29_AniFrm (7-byte entries: step limit, sprite, bank, solid)
+; picks the frame; solid ($0F, HbBdy_3DB092) only in the first; palette $12B, under water $18F
+T29        = $3DB058
+T29BDY     = $3DB092
+ngp_3DAF6A: ld hl, $12B
+            xor a
+            call o_pal
+            ld hl, $18F
+            ld a, 1
+            call o_pal
+            ld e, $18
+            ld a, $14
+            call os8
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $42
+            call os8
+            ld de, 0
+            ld a, $3E
+            call os16
+            ld de, $4E
+            ld a, $40
+            call os16
+            ld hl, T29BDY & $FFFF
+            ld b, T29BDY >> 16
+            ld a, $3A
+            call o_set3
+            ld hl, t29                      ; the table, once (56 bytes)
+            ld c, 14
+            ld de, T29 & $FFFF
+.tc:        push bc
+            push hl
+            push de
+            ld h, d
+            ld l, e
+            ld b, T29 >> 16
+            call ngp_get4
+            pop de
+            pop hl
+            ld bc, pt_buf
+            ld a, [bc]
+            ld [hl+], a
+            inc bc
+            ld a, [bc]
+            ld [hl+], a
+            inc bc
+            ld a, [bc]
+            ld [hl+], a
+            inc bc
+            ld a, [bc]
+            ld [hl+], a
+            inc de
+            inc de
+            inc de
+            inc de
+            pop bc
+            dec c
+            jr nz, .tc
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, $3E
+            call og16
+            inc hl
+            ld a, l
+            cp $4E
+            jr nz, .w
+            ld hl, 0
+.w:         ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld a, e
+            ld [p29_t], a
+            ld a, $12
+            call og16
+            ld a, l
+            ld [p29_x], a
+            ld a, h
+            ld [p29_x + 1], a
+            push hl                         ; (X kept)
+            ld a, $42
+            call og8
+            ld [p29_n], a
+            and a
+            jr z, .end
+.one:       ld a, [p29_t]                   ; the entry: the first limit above t
+            ld c, a
+            ld hl, t29
+.f:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            and e
+            inc a
+            jr z, .nx                       ; ($FFFF: none)
+            ld a, c
+            cp e
+            jr c, .got
+            ld de, 5
+            add hl, de
+            jr .f
+.got:       ld e, [hl]                      ; sprite
+            inc hl
+            ld d, [hl]
+            inc hl
+            inc hl
+            ld a, [hl]                      ; solid?
+            push af
+            push de
+            ld a, [p29_x]
+            ld e, a
+            ld a, [p29_x + 1]
+            ld d, a
+            ld a, $12
+            call os16
+            call o_scr
+            ld a, [wtr_lvl]                 ; (IsPosInWater: under the water: palette 2)
+            ld b, a
+            ld a, [wtr_lvl + 1]
+            or b
+            ld a, $27
+            jr z, .pl
+            ld a, $16
+            call og16
+            ld a, [wtr_lvl]
+            sub l
+            ld a, [wtr_lvl + 1]
+            sbc h
+            ld a, $27
+            jr c, .pl
+            ld a, $28
+.pl:        call og8
+            ld c, a
+            pop de
+            ld a, $18
+            call o_putspr
+            pop af
+            dec a
+            jr nz, .nx
+            ld a, $0F
+            ld b, $3A
+            call pb_add2
+.nx:        ld a, [p29_x]                   ; on: X + 24, t - 5 (mod 78)
+            add a, $18
+            ld [p29_x], a
+            ld a, [p29_x + 1]
+            adc a, 0
+            ld [p29_x + 1], a
+            ld a, [p29_t]
+            sub 5
+            jr nc, .t
+            add a, $4E
+.t:         ld [p29_t], a
+            ld hl, p29_n
+            dec [hl]
+            jr nz, .one
+.end:       pop de
+            ld a, $12
+            call os16
+            jp obj_offkill
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
 blk_seg:    ds 8
+t29:        ds 56
+p29_t:      ds 1
+p29_x:      ds 2
+p29_n:      ds 1
+wtr_lvl:    ds 2                            ; curWaterLevel (0: none)
 hud_pal:    ds 1
 hud_red:    ds 1
