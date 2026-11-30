@@ -328,8 +328,12 @@ pb_res:     ld l, a
 
 ; sub_39BF02 (left: bit 2): HL = x0 - x - 1, E = $40
 pb_l:       call pb_ld
-            inc b
-.l:         dec b
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
             jr z, pb_no
             push hl
             ld de, 10
@@ -360,8 +364,12 @@ pb_no:      ld hl, 0
             ret
 ; sub_39BEBF (right: bit 3): HL = x1 - x + 1, E = $C0
 pb_r:       call pb_ld
-            inc b
-.l:         dec b
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
             jr z, pb_no
             push hl
             ld de, 10
@@ -393,8 +401,12 @@ pb_r:       call pb_ld
             jr .l
 ; sub_39BF45 (down onto the bottom: bit 1): HL = y0 - y - 1, E = $80
 pb_d:       call pb_ld
-            inc b
-.l:         dec b
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
             jr z, pb_no
             push hl
             ld de, 10
@@ -426,8 +438,12 @@ pb_d:       call pb_ld
             jr .l
 ; sub_39BF88 (onto the top: bit 0): HL = y1 - y + 1, E = 0, pb_obj = the object
 pb_u:       call pb_ld
-            inc b
-.l:         dec b
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
             jr z, pb_no
             push hl
             ld de, 10
@@ -844,6 +860,7 @@ oapi_end:
 
 section wram, $C200
 pb_n:       ds 1
+pb_k:       ds 1
 pb_box:     ds 1
 pb_c:       ds 1
 pb_pos:     ds 5

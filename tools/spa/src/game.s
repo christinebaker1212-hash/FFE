@@ -275,6 +275,13 @@ prof_end:   ld a, T_PROF
             ld [hl+], a
             dec b
             jr nz, .c
+            ld de, PL                       ; (+36: the player's state, X, Y, flags, speed)
+            ld b, 24
+.p:         ld a, [de]
+            inc de
+            ld [hl+], a
+            dec b
+            jr nz, .p
             ld a, 1
             ldh [rSVBK], a
             ret
