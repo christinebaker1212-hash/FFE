@@ -30,6 +30,11 @@ level_load: call lcd_off
             xor a
             ldh [rSTAT], a
             ldh [rVBK], a
+            xor a
+            ld [ctr_a], a
+            ld [ctr_a + 1], a
+            ld [ctr_b], a
+            ld [ctr_b + 1], a
             ld hl, $C100                    ; work RAM of the level: view, player, collision, sprites
             ld bc, $0500
             call memclr
@@ -171,6 +176,7 @@ game_loop:  call wait_vbl
             call ring_coll
             call ring_anim
             call time_tick
+            call lvl_tick
             ld a, [lvl_state]               ; the act cleared (sub_39EA85: 4): the next level
             cp 4
             jr z, .clear
@@ -194,6 +200,33 @@ game_loop:  call wait_vbl
             jp game_start
 
 ; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes)
+; GlobalTimer (+1 a step) and the level's own counters (LvlInit_SP1 / SP2: loc_3DA2D1, word_6930 mod
+; $F8 and word_6932 mod $C0; LvlInit_CC: loc_3E3106, word_6930 mod 160)
+lvl_tick:   ld hl, g_timer
+            inc [hl]
+            jr nz, .c
+            inc hl
+            inc [hl]
+.c:         ld a, [cur_level]
+            cp 2
+            jr c, .x
+            cp 4
+            jr c, .sp
+            cp 6
+            ret nc
+            ld b, 160
+            jr .a
+.sp:        ld hl, ctr_b
+            ld b, $C0
+            call .one
+            ld b, $F8
+.a:         ld hl, ctr_a
+.one:       inc [hl]                        ; (counters below 256)
+            ld a, [hl]
+            cp b
+            ret c
+            ld [hl], 0
+.x:         ret
 time_tick:  ld a, [death]
             and a
             ret nz
@@ -295,4 +328,7 @@ lp_x:       ds 2
 lp_y:       ds 2
 lp_time:    ds 2
 lvl_time:   ds 2                            ; LevelTime (steps)
-lvl_state:  ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
+lvl_state:  ds 1
+g_timer:    ds 2                            ; GlobalTimer
+ctr_a:      ds 2                            ; word_6930, word_6932
+ctr_b:      ds 2                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared

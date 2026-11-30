@@ -2775,7 +2775,486 @@ ngp_3D4FF2: ld hl, CORKBDY & $FFFF
             ld a, 1
             jp far_call
 
+; ---- Obj37: Secret Plant pipe cap (Obj37_Load): solid (sides and top, $0D) unless an attacking player
+; is in the air; broken by an attack: the player rebounds, the lid flies off in two halves, and the
+; object becomes the pipe entrance (Obj14's program, path type 2 from its structure)
+PIPEOPEN   = $39FE29               ; AniScr_39FE29
+ngp_39FBB2: ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call obj_offkill
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .solid
+            call o_atkby
+            jr nc, .solid
+            ld hl, P_FL                     ; (PlrSetRebound)
+            set 3, [hl]
+            ld hl, pipe_lid
+            call o_new
+            ld a, $16
+            call og16
+            ld de, -$10
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld hl, PIPEOPEN & $FFFF
+            ld b, PIPEOPEN >> 16
+            call o_script
+            jp ngp_39FB34
+.solid:     call o_anim
+            call plr_atk                    ; (IsPlrAttacking, in the air: not solid)
+            jr nc, .s
+            ld a, [P_FL]
+            bit 1, a
+            ret nz
+.s:         ld a, $0D
+            jp pb_add
+; IsPlrAttacking: an attack box other than the invincibility one -> carry
+plr_atk:    ld a, [P_ATK]
+            ld b, a
+            ld a, [P_ATK + 1]
+            ld c, a
+            ld a, [P_ATK + 2]
+            ld d, a
+            or b
+            or c
+            ret z
+            ld a, b
+            cp $06
+            jr nz, .y
+            ld a, c
+            cp $C2
+            jr nz, .y
+            ld a, d
+            cp $39
+            ret z
+.y:         scf
+            ret
+; loc_39FC1D: the lid's halves (Spr_01C4 / Spr_01C5) fly apart from the cap: +18 the centre, +12 the
+; half-distance; X speed 2.5, Y speed 4 with gravity $80; gone below the screen
+PIPEL      = $2B8A
+PIPER      = $2B9C
+pipe_lid:   ld a, 8
+            call og16
+            ld bc, $12
+            add hl, bc
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl-]
+            ld b, a
+            dec hl
+            dec hl
+            ld a, [hl]                      ; (the parent's flags)
+            push af
+            push bc
+            ld a, $18
+            call os16
+            ld de, 0
+            ld a, $12
+            call os16
+            pop de
+            ld a, $16
+            call os16
+            pop af
+            ld e, a
+            ld a, $14
+            call os8
+            ld de, $1000
+            ld a, $0E
+            call os16
+            ld hl, $89
+            xor a
+            call o_pal
+            ld hl, $98                      ; (pipe obstacle destroyed)
+            call snd_play
+            ld de, $280
+            ld a, $1A
+            call os16
+            ld de, $400
+            ld a, $1C
+            call os16
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, $16                       ; below the screen: gone
+            call og16
+            ld a, [ncam_y]
+            ld e, a
+            ld a, [ncam_y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, $10
+            add hl, de
+            ld a, h
+            and a
+            jp nz, obj_kill
+            ld a, l
+            cp $B8
+            jp nc, obj_kill
+            call obj_addspd
+            ld a, $1C
+            call og16
+            ld de, -$80
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            ld a, $12                       ; centre - offset, centre + offset
+            call og16
+            push hl
+            xor a
+            sub l
+            ld e, a
+            ld a, 0
+            sbc h
+            ld d, a
+            ld a, $18
+            call og16
+            add hl, de
+            ld de, PIPEL
+            call .half
+            pop de
+            ld a, $18
+            call og16
+            add hl, de
+            ld de, PIPER
+.half:      push de                         ; sprite DE at X = HL, the object's Y
+            push hl
+            call o_scr
+            pop hl
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld [o_sx], a
+            ld a, h
+            sbc d
+            ld [o_sx + 1], a
+            ld a, $27
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            pop de
+            jp o_putspr
+
+; ---- Obj38: Secret Plant pipe end (Obj38_Load). Entry +6 = 1: a tube spring (an attack from the
+; player springs him up); touched: its opening animation; solid with HbBdy_39FE53 ($0D, the spring $0C)
+PIPEEBDY   = $39FE53
+PIPESPR    = $39FE74               ; AniScr_39FE74 / 39FE9F / 39FE84 / 39FE59
+PIPESPRG   = $39FE9F
+PIPEOPS    = $39FE84
+PIPEOPN    = $39FE59
+ngp_39FCC0: call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $45
+            call os8
+            and a
+            jr z, .n
+            ld hl, PIPESPR & $FFFF
+            ld b, PIPESPR >> 16
+            call o_script
+.n:         ld e, 0
+            ld a, $46
+            call os8
+            ld hl, PIPEEBDY & $FFFF         ; (its solid box at +3A)
+            ld b, PIPEEBDY >> 16
+            ld a, $3A
+            call o_set3
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call obj_offkill
+            ld a, $46
+            call og8
+            and a
+            jp nz, o_anim
+            ld a, $45
+            call og8
+            and a
+            jr z, .t
+            call o_atkplr
+            jr nc, .t
+            ld a, 2
+            ld [sp_dir], a
+            ld a, 1
+            ld [sp_str], a
+            ld hl, plr_spring
+            ld a, 1
+            call far_call
+            jr nc, .t
+            ld e, 2
+            ld a, $46
+            call os8
+            ld hl, PIPESPRG & $FFFF
+            ld b, PIPESPRG >> 16
+            call o_script
+            ld hl, $95                      ; (Spring)
+            call snd_play
+.t:         ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .s
+            call o_touch
+            jr nc, .s
+            ld e, 1
+            ld a, $46
+            call os8
+            ld a, $45
+            call og8
+            and a
+            ld hl, PIPEOPN & $FFFF
+            ld b, PIPEOPN >> 16
+            jr z, .o
+            ld hl, PIPEOPS & $FFFF
+            ld b, PIPEOPS >> 16
+.o:         call o_script
+.s:         ld a, $45
+            call og8
+            and a
+            ld a, $0D
+            jr z, .f
+            ld a, $0C
+.f:         ld b, $3A
+            call pb_add2
+            jp o_anim
+
+; ---- Obj6C-70: platforms swinging to and fro on a counter (loc_3E2FD8 / loc_3E30CD / loc_3E30F4):
+; period 2P from word_3E311A[+10] (P, speed), a triangle wave about the start: offset = (t mod 2P,
+; folded at P) - P / 2, times the speed (negative with entry +6; on Y when the structure's +0B is set);
+; solid with the structure's +0A flags; unloaded by its start position
+OSCTAB     = $3E311A
+ngp_3E2FD8: call o_ent                      ; (6C / 6D: GlobalTimer, period from entry +7)
+            ld a, [t_ent + 7]
+            ld hl, g_timer
+            jr osc_go
+ngp_3E30CD: call o_ent                      ; (6E / 6F: entry +7 = 0: GlobalTimer, period 0; else
+            ld a, [t_ent + 7]               ;   word_6932, period 4)
+            and a
+            ld hl, g_timer
+            jr z, osc_go
+            ld a, 4
+            ld hl, ctr_b
+            jr osc_go
+ngp_3E30F4: call o_ent                      ; (70: word_6930, period 5)
+            ld a, 5
+            ld hl, ctr_a
+osc_go:     ld e, a
+            push hl
+            ld a, $10
+            call os8
+            pop de
+            ld a, $3E
+            call os16
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1F00
+            ld a, $0E
+            call os16
+            ld a, $12
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $42
+            call os16
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $44
+            call os16
+            call o_st
+            ld a, [t_st + 10]
+            ld e, a
+            ld a, $46
+            call os8
+            ld a, $10                       ; (P, speed)
+            call og8
+            ld hl, OSCTAB & $FFFF
+            ld b, OSCTAB >> 16
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .t
+            inc h
+.t:         call ngp_get4
+            ld a, [pt_buf]
+            ld e, a
+            ld a, $47
+            call os8
+            ld a, [pt_buf + 1]
+            ld c, a
+            ld a, [t_ent + 6]
+            and a
+            jr z, .p
+            xor a
+            sub c
+            ld c, a
+.p:         ld a, [t_st + 11]
+            and a
+            ld e, c
+            ld d, 0
+            jr z, .h
+            ld d, c
+            ld e, 0
+.h:         ld a, $1A                       ; (X factor at +1A, Y at +1C: bytes)
+            push de
+            call os8
+            pop de
+            ld e, d
+            ld a, $1C
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call o_anim
+            ld a, $3E                       ; t = counter mod 2P
+            call og16
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            push hl
+            ld a, $47
+            call og8
+            pop hl
+            ld e, a
+            add a, a
+            ld c, a                         ; (2P = 256: the low byte)
+            jr z, .lo
+            push bc
+            push de
+            call div16                      ; A = HL mod 2P
+            pop de
+            pop bc
+            ld l, a
+            jr .md
+.lo:        ld c, 0
+.md:        ld a, l                         ; t >= P: 2P - 1 - t
+            cp e
+            jr c, .f
+            ld a, c
+            dec a
+            sub l
+            ld l, a
+.f:         ld a, e                         ; - P / 2
+            srl a
+            ld d, a
+            ld a, l
+            sub d
+            ld [osc_t], a                   ; (signed, -64 .. 64)
+            ld a, $1A
+            call og8
+            ld c, a
+            ld a, $42
+            call osc_ax
+            ld a, $12
+            call os16
+            ld a, $1C
+            call og8
+            ld c, a
+            ld a, $44
+            call osc_ax
+            ld a, $16
+            call os16
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .k
+            ld a, $46
+            call og8
+            call pb_add
+.k:         ld a, $12                       ; unloaded by its start position
+            call og16
+            push hl
+            ld a, $16
+            call og16
+            push hl
+            ld a, $42
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld a, $44
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call obj_blk
+            pop de
+            push af
+            ld a, $16
+            call os16
+            pop af
+            pop de
+            push af
+            ld a, $12
+            call os16
+            pop af
+            ret nc
+            call obj_deact
+            jp obj_kill
+; the base word at A + osc_t x C (C a small signed factor) -> DE
+osc_ax:     call og16
+            ld a, c
+            and a
+            jr z, .d
+            ld a, [osc_t]
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            bit 7, c
+            jr z, .p
+            xor a                           ; (negative factor: - t)
+            sub e
+            ld e, a
+            ld a, 0
+            sbc d
+            ld d, a
+            ld a, c
+            cpl
+            inc a
+            ld c, a
+.p:         add hl, de
+            dec c
+            jr nz, .p
+.d:         ld d, h
+            ld e, l
+            ret
+
 section wram, $C300
 sh_c:       ds 2
+osc_t:      ds 1
 hud_pal:    ds 1
 hud_red:    ds 1
