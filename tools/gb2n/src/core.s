@@ -38,7 +38,7 @@ vb_lcdc:    ds 1            ; LCDC to write at the next V-Blank's start (0: none
 pal_pend:   ds 1            ; Color palettes to send at the next V-Blank
 pad:        ds 1            ; buttons held (bit 7 Down .. bit 0 A, as rP1 order: D U L R St Se B A)
 pad_new:    ds 1            ;   newly pressed this frame
-fade_lv:    ds 1            ; 0 shown, 1-3 darker (fades)
+fade_lv:    ds 1            ; 0 shown, 1-3 darker (fades), 4 black
 scr_page:   ds 1            ; 0: map $9800 + tiles $8000 shown; 1: $9C00 + $9000
 pal_buf:    ds 128          ; Color palettes: BG 0-7, OBJ 0-7 (sent when pal_pend)
 pad_rep:    ds 1            ; frames a direction has been held
@@ -534,7 +534,11 @@ pal_upd:    ldh a, [is_cgb]
             ld a, c
             and a
             jr z, .w
-            push bc
+            cp 4                            ; (level 4: black)
+            jr c, .sh
+            ld hl, 0
+            jr .w
+.sh:        push bc
 .s:         srl h                           ; >> level, then the bits that crossed into the
             rr l                            ;   next component cleared
             dec c

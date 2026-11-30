@@ -892,6 +892,52 @@ npc_touch:  ld hl, npc
             add hl, de
             dec b
             jr nz, .l
+            ld hl, npc                      ; (0F/CC83) the cell someone is leaving: no block, they
+            ld b, NPC_N                     ;   hurry on (moved every frame: $750D)
+.h:         ld a, [hl]
+            and a
+            jr z, .hn
+            push hl
+            ld a, l
+            or 4
+            ld l, a
+            ld d, [hl]                      ; D, E = x, y
+            inc l
+            ld e, [hl]
+            ld a, l
+            or 8
+            ld l, a                         ; (5 | 8 = $D: the x speed is at 8)
+            res 0, l
+            res 2, l
+            ld a, [hl+]                     ; x speed
+            bit 7, a
+            jr z, .hy
+            inc d                           ; (moving left: x is where they go, x + 1 they leave)
+            jr .hc
+.hy:        bit 7, [hl]                     ; y speed: up -> y + 1 they leave; else x, y
+            jr z, .hc
+            inc e
+.hc:        ld a, d
+            and $3F
+            ld d, a
+            ld a, [f_tx]
+            cp d
+            jr nz, .hp
+            ld a, e
+            and $3F
+            ld e, a
+            ld a, [f_ty]
+            cp e
+            jr nz, .hp
+            ld a, l
+            or $0D
+            ld l, a
+            ld [hl], 1
+.hp:        pop hl
+.hn:        ld de, 16
+            add hl, de
+            dec b
+            jr nz, .h
             and a
             ret
 
@@ -1910,7 +1956,7 @@ fp_sh:        and $3F
             ld a, [hl]
             ret
 
-; ---- fades (FF2's 0F/DDA4 steps: darker, two frames each)
+; ---- fades (FF2's 0F/DDA4 steps: darker, two frames each; out ends black)
 fld_fadeout: ld a, [fade_lv]
             cp 3
             ret nc
@@ -1922,7 +1968,7 @@ fld_fadeout: ld a, [fade_lv]
             call wait_vbl
             pop af
             inc a
-            cp 4
+            cp 5                            ; (then black: the load behind it unseen)
             jr nz, .l
             ret
 fld_fadein: ld a, 2
@@ -2201,7 +2247,8 @@ npc_upd:    ld a, l
             or 2
             ld l, a
             ld a, [hl]                      ; x = dest x
-            set 2, l
+            inc l
+            inc l
             ld [hl], a
             jr .draw
 .vy:        ld a, [hl]                      ; y speed
@@ -2221,7 +2268,8 @@ npc_upd:    ld a, l
             or 3
             ld l, a
             ld a, [hl]                      ; y = dest y
-            set 2, l
+            inc l
+            inc l
             ld [hl], a
 .draw:      ld a, [f_nb]                    ; (03/B15E) mid-step: the shown priority bits from the cell
             or 6

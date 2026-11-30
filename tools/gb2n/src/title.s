@@ -297,6 +297,10 @@ t_new:      ld hl, save_page                ; (00/8AE0 -> $6000, 00/8AC0 -> $604
             FAR BTL_BANK, battle_go
             ld a, $80                       ; the fourth away ($62F5)
             ld [save_page + $2F5], a
+            ld a, [save_page + $10]         ; the world map's view from the save page (0F/C072)
+            ld [f_wx], a
+            ld a, [save_page + $11]
+            ld [f_wy], a
             ld hl, FD_ENT + $80             ; entrance 0
             ld a, FD_BANK
             call far_byte

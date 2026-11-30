@@ -2621,14 +2621,7 @@ fx_die:     ld [fx_ds], a
             ldh a, [is_cgb]
             and a
             jr nz, .s
-            ld a, [bs_ntile]                ; (the plain Game Boy's copies: the free tiles)
-            ld [fx_db], a
-            ld b, a
-            ld a, BS_MBLANK
-            sub b
-            jr nc, .r
-            xor a
-.r:         ld [fx_dn], a
+            call fx_pool                    ; (the plain Game Boy: tiles for the copies)
 .s:         ld a, [fx_dt]                   ; (0B/AA2E: the sound, 0B/ABA7)
             cp 3
             jr z, .go
@@ -2846,14 +2839,28 @@ fx_dcover:  ld [fz + 2], a
             ldh a, [is_cgb]
             and a
             jr nz, .cg
-            ld a, [fx_dn]                   ; (the plain Game Boy: within the free tiles)
+            ld a, [fz + 5]                  ; (the plain Game Boy: a tile no other cell shows is
+            call fx_cnt                     ;   masked where it is; others get a copy from the
+            ld a, [hl]                      ;   pool; no copy left: where it is too)
+            and $7F
+            cp 2
+            jr c, .ip
+            ld a, [fx_dn]
             ld b, a
             ld a, [fz + 6]
             cp b
-            jp nc, .n
-            ld hl, fx_db
-            add a, [hl]
+            jr nc, .ip
+            add a, $90
+            call fx_wp
+            ld a, [hl]
             ld [fz + 6], a
+            cp $80
+            jr c, .cg
+            call fx_tsum0
+            jr .cg
+.ip:        ld a, [fz + 5]
+            ld [fz + 6], a
+            jr .dat
 .cg:        ld a, [fz + 3]
             and a
             jr nz, .dat
@@ -2883,8 +2890,8 @@ fx_dcover:  ld [fz + 2], a
             call fx_vwr
             xor a
             ldh [rVBK], a
-.dat:       ld a, [fz + 5]                  ; the tile's pixels (VRAM $9000 + 16 t)
-            call fx_t9000
+.dat:       ld a, [fz + 5]                  ; the tile's pixels
+            call fx_taddr
             ld de, rowbuf
             ld b, 16
 .rd:        call fx_vrd
@@ -2928,7 +2935,7 @@ fx_dcover:  ld [fz + 2], a
             dec b
             jr nz, .mk
             ld a, [fz + 6]                  ; to the copy
-            call fx_t9000
+            call fx_taddr
             ld d, h
             ld e, l
             ldh a, [is_cgb]
@@ -2949,6 +2956,101 @@ fx_dcover:  ld [fz + 2], a
             ld a, [fx_dw]
             cp c
             jp nz, .c
+            ret
+; A = a tile -> HL = its pixels ($9000 + 16 A below $80, $8000 + 16 A from $80: $8800 mode)
+fx_taddr:   cp $80
+            jr c, fx_t9000
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, $80
+            ld h, a
+            ret
+; a window tile A ($80+) lent to the battlefield: its text sum forgotten (vwf.s resends it)
+fx_tsum0:   ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, tsum
+            add hl, de
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            ret
+; A = a tile -> HL = its count (the plain Game Boy's tally: rowbuf + 16 + A)
+fx_cnt:     add a, low(rowbuf + 16)
+            ld l, a
+            ld a, high(rowbuf + 16)
+            adc a, 0
+            ld h, a
+            ret
+; the plain Game Boy's tile pool: each tile's cells counted on the battlefield (map rows 6-17) and
+; in the windows ($9C00 rows 0-5); the pool = monster tiles $00-$7E and window text tiles $80-$DF
+; no cell shows, at fx_w + $90 (fx_dn of them, at most 96)
+fx_pool:    ld hl, rowbuf + 16
+            ld bc, 256
+            xor a
+            call memset
+            ld hl, $9800 + 32 * 6
+            ld b, 12
+.r:         push bc
+            ld c, 32
+            call .row
+            pop bc
+            dec b
+            jr nz, .r
+            ld hl, $9C00
+            ld b, 6
+.w:         push bc
+            ld c, 20
+            call .row
+            ld a, l
+            add a, 12
+            ld l, a
+            jr nc, .wn
+            inc h
+.wn:        pop bc
+            dec b
+            jr nz, .w
+            xor a
+            ld [fx_dn], a
+            ld c, 0
+.p:         ld a, c
+            cp BS_MBLANK
+            jr z, .pn
+            cp $E0
+            jr nc, .px
+            call fx_cnt
+            ld a, [hl]
+            and a
+            jr nz, .pn
+            ld a, [fx_dn]
+            cp 96
+            jr nc, .px
+            push af
+            inc a
+            ld [fx_dn], a
+            pop af
+            add a, $90
+            call fx_wp
+            ld [hl], c
+.pn:        inc c
+            jr .p
+.px:        ret
+.row:       call fx_vrd                     ; C cells from HL counted (at most 127 each)
+            push hl
+            call fx_cnt
+            ld a, [hl]
+            cp $7F
+            jr nc, .sat
+            inc [hl]
+.sat:       pop hl
+            inc hl
+            dec c
+            jr nz, .row
             ret
 ; A = a tile 0-$7F -> HL = $9000 + 16 A
 fx_t9000:   ld l, a
@@ -3354,9 +3456,8 @@ fx_tsrc:    push bc
             ret
 
 ; the target monster in the battle window's palette (A = 1: 0B/A216 palette 3: black, grey, black,
-; white) or back (A = 0, after it died: only the plain Game Boy's tiles, others may use them). The
-; Color: its cells' palette 4; the plain Game Boy: its tiles shaded again from their source (FF2's
-; graphics); the tiles kept at fx_w + $90 (tile, canonical, palette) for the way back
+; white; A = 0: nothing, it has died). The Color: its cells' palette 4; the plain Game Boy: its tiles
+; shaded again from their source (FF2's graphics), a tile another monster shows copied first
 fx_rsh:     and a
             jr z, .back
             call fx_slot
@@ -3397,100 +3498,129 @@ fx_rsh:     and a
             cp [hl]
             jr nz, .cr
             ret
-.dmg:       xor a                           ; (the plain Game Boy: each tile once)
-            ld [fx_w + $8F], a
-.r:         ld [fz + 2], a
-            ld c, 0
+.dmg:       call fx_pool                    ; (the plain Game Boy: each of its tiles shaded again
+            xor a                           ;   from its source; a tile another monster shows
+.r:         ld [fz + 2], a                  ;   gets a copy from the pool first, its cells moved
+            ld c, 0                         ;   to it)
 .c:         ld a, [fz + 2]
             call fx_dcell
             call fx_vrd
             cp BS_MBLANK
-            jr nc, .n
+            jp z, .n
             ld [fz + 3], a
-            ld a, [fx_w + $8F]              ; (already done?)
-            ld b, a
-            ld hl, fx_w + $90
-.f:         ld a, b
-            and a
-            jr z, .new
+            call fx_cnt                     ; (done before: bit 7)
+            bit 7, [hl]
+            jp nz, .n
+            push bc
             ld a, [fz + 3]
-            cp [hl]
-            jr z, .n
-            inc hl
-            inc hl
-            inc hl
-            dec b
-            jr .f
-.new:       ld a, [fx_w + $8F]
-            cp 24
-            jr nc, .n
-            push hl
+            call fx_inbox                   ; -> A its cells in this box
+            pop bc
+            push bc
+            ld b, a
+            ld a, [fz + 3]
+            call fx_cnt
+            ld a, [hl]
+            cp b
+            ld a, [fz + 3]
+            ld [fz + 4], a                  ; (the target: the tile itself ...)
+            jr z, .src
+            ld a, [fx_dn]                   ; (... or a copy, when the pool has one)
+            and a
+            jr z, .src
+            dec a
+            ld [fx_dn], a
+            add a, $90
+            call fx_wp
+            ld a, [hl]
+            ld [fz + 4], a
+            cp $80
+            call nc, fx_tsum0
+            ld a, [fz + 4]
+            call fx_moveto                  ; (the box's cells showing fz + 3 now show A)
+.src:       pop bc
             push bc
             ld a, [fz + 2]
             call fx_csrc
-            pop de
-            pop hl
-            ld c, e
             and a
-            jr z, .n
-            ld e, a
-            ld a, [fx_w + $8F]
-            inc a
-            ld [fx_w + $8F], a
+            jr z, .sk
+            push af
+            ld a, [fz + 4]
+            call fx_cnt
+            set 7, [hl]
             ld a, [fz + 3]
-            ld [hl+], a
-            ld a, e
-            ld [hl+], a
-            ld [hl], b
-            push bc
+            call fx_cnt
+            set 7, [hl]
+            pop af
             ld b, 2
             ld c, $FF
             call fx_tsrc
-            ld a, [fz + 3]
-            call fx_t9000
+            ld a, [fz + 4]
+            call fx_taddr
             ld d, h
             ld e, l
             ld hl, rowbuf
             ld bc, 16
             call vram_copy
-            pop bc
+.sk:        pop bc
 .n:         inc c
             ld a, [fx_dw]
             cp c
-            jr nz, .c
+            jp nz, .c
             ld a, [fz + 2]
             inc a
             ld hl, fx_dh
             cp [hl]
-            jr nz, .r
+            jp nz, .r
             ret
-.back:      ldh a, [is_cgb]
-            and a
-            ret nz
-            ld a, [fx_w + $8F]
-            and a
-            ret z
-            ld hl, fx_w + $90
-.b:         push af
-            ld a, [hl+]
-            ld [fz + 3], a
-            ld a, [hl+]
-            ld d, a
-            ld a, [hl+]
+.back:      ret                             ; (nothing: shared tiles were never changed)
+; A = a tile -> A = how many cells of the box (fx_dx .. fx_dh) show it
+fx_inbox:   ld [fz + 5], a
+            xor a
+            ld [fz + 6], a
+            ld [fz + 7], a
+.r:         ld c, 0
+.c:         ld a, [fz + 7]
+            call fx_dcell
+            call fx_vrd
+            ld hl, fz + 5
+            cp [hl]
+            jr nz, .n
+            ld hl, fz + 6
+            inc [hl]
+.n:         inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ld a, [fz + 7]
+            inc a
+            ld [fz + 7], a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .r
+            ld a, [fz + 6]
+            ret
+; the box's cells showing tile fz + 3 moved to tile A
+fx_moveto:  ld [fz + 5], a
+            xor a
+            ld [fz + 7], a
+.r:         ld c, 0
+.c:         ld a, [fz + 7]
+            call fx_dcell
+            call fx_vrd
             ld b, a
-            push hl
-            ld c, $FF
-            ld a, d
-            call fx_tsrc
             ld a, [fz + 3]
-            call fx_t9000
-            ld d, h
-            ld e, l
-            ld hl, rowbuf
-            ld bc, 16
-            call vram_copy
-            pop hl
-            pop af
-            dec a
-            jr nz, .b
+            cp b
+            jr nz, .n
+            ld a, [fz + 5]
+            call fx_vwr
+.n:         inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ld a, [fz + 7]
+            inc a
+            ld [fz + 7], a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .r
             ret
