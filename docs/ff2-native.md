@@ -190,3 +190,24 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Next: events (cutscenes), vehicles, random battles and the battle engine, shops and inns, the
     title / new game / prologue / ending.
 
+- 2026-11-30: **events, shops, the battle engine** (`src/btl.s` rules, `btl2.s` screen, `btl3.s` fight
+  and magic, `btl4.s` victory; `btldata.py` at build time):
+  - Events: FF2's bank 13 scripts run natively (people moved, the party driven, dialogue, battles,
+    songs, switches, guests). Shops, inns, the statue, the ferries.
+  - Battle, FF2's rules from the disassembly with FF2's random table and its order of random numbers:
+    formation and surprise (0B/983D), slots and bosses, battle records in FF2's 48-byte layout (the
+    members' equipment values through `rules.s`), the monsters' choices (0C/A35E: running, specials,
+    targets), FF2's turn order sort, the actions loop (0C/A741), fight (hits, evasion, damage,
+    criticals, weapon specials and status), all 34 spell effects (0C/BE8A) with elements, absorb and
+    walls, items and Gear (use, swap by FF2's rules), end of round (status wearing off, poison),
+    running, victory (05/A47C: gil, items, FF2's growth with its exact 6502 carries: weapon skills,
+    spell levels, evasion, HP / MP, stats up and down), defeat (the intro battle goes on).
+  - Screen in the approved layout: the monsters from the user's graphics sets (one Game Boy tile per
+    FF2 tile and palette, at most 120 per battle; the plain Game Boy shaded per battle), the party's
+    battle sprites and poses, the names / party / command windows in the mock-up design, FF2's hand
+    and cursor rules (all targets), style A messages (attacker > target / hits or spell and level /
+    damage / FF2's message queue in its order), the two-column spell list with MP and cost, Gear.
+  - Random encounters (0F/CF57 maps, 0F/C50B world by vehicle and place, 0B/8280 chances).
+  - Checked in SameBoy (Color): formation, both sides' attacks, magic, victory with gil, an encounter.
+  - Next: the title, New Game, prologue, load / Suspend; vehicles; battle polish (status words and
+    poses, effects, sounds); the ending; SGB; the builder; Lot Check.
