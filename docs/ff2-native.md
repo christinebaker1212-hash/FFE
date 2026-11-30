@@ -241,3 +241,22 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - The FFE Builder builds FF2 from this port (`--translated`: the earlier build).
   - Open: battle polish (status poses, spell effects), the Lot Check matrix on Pocket / SGB2 / GBA, a
     full playthrough.
+- 2026-11-30: **the owner's pre-playthrough checks** (story events, the ending, every battle and spell, name entry):
+  - Every command FF2's 26 scripts use is implemented (`src/evx.s`): the world map's tiles by the story's
+    switches at load (0F/D9A3, through a metatile remap), its special places (0F/C995: crystal rod,
+    wyvern, Sunfire, script $16), event types 2-6 (wyvern flight, crystal rod, the airship taxi's flight,
+    the Dreadnought exploding and the escape to Altair, the Dreadnought taking the airship), commands
+    $E1-$E5, $E8, $E9; the Dreadnought drawn; trigger tiles as 0F/CC30 (types 3-6 by switches).
+  - Faults fixed on the way: scripted party moves went the wrong way; the airship taxi never landed;
+    the joypad was read during cutscenes; trigger tiles of types 0-2 blocked the way and types 3-6
+    never started their events; battle id 0 (in three encounter groups) could not be fought; the
+    party hidden behind world tiles; the menus' frames broken after the world map.
+  - All 26 scripts run in SameBoy (each finishes, or waits on a person absent from the test map, as
+    FF2 would); the finale (script 15) runs from the Emperor battle through its cutscene into the
+    credits.
+  - Every battle id (254) fought to the end on Color and plain Game Boy, every castable spell (32)
+    cast; strict checker 0. Battle polish found on the way: no blank windows between actions, names
+    too wide for the names window on two lines, the gradient's H-Blank writes never in drawing time.
+  - Name entry: two pages of 40 letters, a row between, SELECT the other page, the name in fixed
+    places with a gold dash under the one being written. Plain Game Boy menus in four shades (darker
+    portraits readable).
