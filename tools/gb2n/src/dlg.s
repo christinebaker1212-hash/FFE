@@ -358,4 +358,588 @@ ui_winpal:  ld a, UIGFX_BANK
             ld [hl], c
             inc hl
             ld [hl], b
+            ld a, UIGFX_BANK                ; the hand's colours -> OBJ 4
+            ld hl, UG_PALS + 64
+            ld de, pal_buf + 64 + 32
+            ld bc, 8
+            jp far_copy
+
+; ==== talking with keywords (FF2's 0E/9145): Ask / Learn / Items, the mock-up's way: a small choice
+; window over the map (right), the keyword and item lists in the bottom window, Learn's hand on the
+; keywords in the text. Answers come from the person's script (t_resp) in FF2's text 1.
+section wram, $D6FF
+tk_cur:     ds 1            ; the choice (0 Ask, 1 Learn, 2 Items)
+section wram, $C160 + 32 * 7 ; (shared) the list's state, past the window rows
+tk_k:       ds 1            ; the entry under the hand
+tk_n:       ds 1            ; entries
+tk_top:     ds 1            ; the first shown
+tk_list:    ds 32           ; their ids (keywords $F0-$FF / items) and slots
+tk_slots:   ds 32
+tk_mode:    ds 1            ; 0 keywords, 1 items
+tk_msg:     ds 1            ; the person's message (Learn shows it again)
+tk_ov:      ds 1            ; the choice window is over the map
+
+TK_ROWS    = 5              ; list rows in the bottom window (two columns)
+KW_MEM     = $10            ; ext_page: the keyword memory (who, where) x 16
+
+section bank 1, $7600
+talk_ui:    ld a, [t_res]
+            ld [tk_msg], a
+            xor a
+            ld [tk_cur], a
+.ch:        call tk_choice                  ; -> A = 0-2, $FF B
+            cp $FF
+            jr z, .end
+            ld [tk_cur], a
+            and a
+            jr nz, .nl
+            xor a                           ; Ask
+            call tk_list_run
+            jr .ch
+.nl:        dec a
+            jr nz, .ni
+            call tk_learn
+            jr .ch
+.ni:        ld a, 1                         ; Items
+            call tk_list_run
+            jr .ch
+.end:       call ov_hide
             ret
+
+; the choice window (cols 13-19, rows 6-10) with the hand; A -> the choice, $FF for B
+tk_choice:  ld a, [tk_ov]
+            and a
+            jr nz, .up
+            call ov_begin
+            ld b, 13
+            ld c, 6
+            ld d, 7
+            ld e, 5
+            call win
+            ld hl, tk_words
+            ld b, 13 * 8 + 14
+            ld c, 7
+            ld a, S_WHITE
+            call tx
+            call ov_show
+.up:        call .hand
+.l:         call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld b, a
+            ld a, [tk_cur]
+            bit 6, b
+            jr z, .nu
+            dec a
+            cp $FF
+            jr nz, .nu
+            ld a, 2
+.nu:        bit 7, b
+            jr z, .nd
+            inc a
+            cp 3
+            jr c, .nd
+            xor a
+.nd:        ld [tk_cur], a
+            call .hand
+            jr .l
+.a:         ld a, SFX_OK
+            ld [sfx_req], a
+            call dhand_off
+            ld a, [tk_cur]
+            ret
+.b:         ld a, SFX_OK
+            ld [sfx_req], a
+            call dhand_off
+            ld a, $FF
+            ret
+.hand:      ld a, [tk_cur]                  ; at x 13 * 8 + 2, row 7 + k
+            add a, 7
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            ld b, 13 * 8 - 3
+            jp dhand
+
+tk_words:   db @"Ask", 1, @"Learn", 1, @"Items", 0
+
+; ---- the keyword (A = 0) or item (A = 1) list in the bottom window; A on an entry: the person's
+; answer, or FF2's "?" ($43) / "You can't use this." ($44)
+tk_list_run: ld [tk_mode], a
+            ld hl, save_page + $80          ; keywords $6080-$608F, items $6060-$607F: the filled
+            ld b, 16                        ;   slots
+            and a
+            jr z, .k
+            ld hl, save_page + $60
+            ld b, 32
+.k:         ld c, 0
+            ld de, tk_list
+            xor a
+            ld [tk_n], a
+.f:         ld a, [hl+]
+            and a
+            jr z, .fn
+            ld [de], a
+            push de
+            ld a, e
+            add a, 32
+            ld e, a
+            ld a, c
+            ld [de], a                      ; (its slot)
+            pop de
+            inc de
+            ld a, [tk_n]
+            inc a
+            ld [tk_n], a
+.fn:        inc c
+            dec b
+            jr nz, .f
+            xor a
+            ld [tk_k], a
+            ld [tk_top], a
+            ld a, [tk_n]
+            and a
+            jr nz, .draw
+            ret                             ; (nothing to show)
+.draw:      call tk_ldraw
+.l:         call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld b, a
+            ld a, [tk_k]
+            bit 6, b                        ; up / down: a row (2), left / right: a column
+            jr z, .nu
+            sub 2
+.nu:        bit 7, b
+            jr z, .nd
+            add a, 2
+.nd:        bit 5, b
+            jr z, .nlf
+            dec a
+.nlf:       bit 4, b
+            jr z, .nr
+            inc a
+.nr:        bit 7, a
+            jr nz, .l
+            ld hl, tk_n
+            cp [hl]
+            jr nc, .l
+            ld hl, tk_k
+            cp [hl]
+            jr z, .l
+            ld [hl], a
+            ld a, SFX_MOVE
+            ld [sfx_req], a
+            ld a, [tk_top]                  ; (the page: 2 TK_ROWS entries)
+            ld b, a
+            ld a, [tk_k]
+            sub b
+            jr c, .pg
+            cp 2 * TK_ROWS
+            jr c, .hd
+.pg:        ld a, [tk_k]
+            and $FE
+            cp 2 * TK_ROWS
+            jr c, .p0
+            sub 2 * TK_ROWS - 2
+.p0:        ld [tk_top], a
+            jr .draw
+.hd:        call tk_lhand
+            jr .l
+.b:         ld a, SFX_OK
+            ld [sfx_req], a
+            call dhand_off
+            ld a, [tk_msg]                  ; (back to the person's words)
+            ld [t_res], a
+            jp dlg_req
+.a:         ld a, SFX_OK
+            ld [sfx_req], a
+            call dhand_off
+            ld a, [tk_k]
+            ld e, a
+            ld d, 0
+            ld hl, tk_list
+            add hl, de
+            ld a, [hl]
+            ld c, a
+            ld a, [tk_mode]
+            and a
+            jr nz, .it
+            ld a, c                         ; a keyword: t_resp + (id - $F0)
+            sub $F0
+            ld e, a
+            ld hl, t_resp
+            add hl, de
+            ld a, [hl]
+            and a
+            ld b, $43
+            jr z, .sys
+            jr .say
+.it:        ld a, c                         ; an item: key items (< $10) only, t_resp + $10 + id
+            cp $10
+            ld b, $44
+            jr nc, .sys
+            add a, $10
+            ld e, a
+            ld hl, t_resp
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, .sys
+.say:       ld c, a                         ; the answer (the person's text table)
+            ld a, [t_tab]
+            jp dlg_msg
+.sys:       ld c, b
+            xor a
+            jp dlg_msg
+
+; the list page: two columns from tk_top, condensed letters
+tk_ldraw:   call dlg_begin
+            ld a, [tk_top]
+            ld c, a
+            ld b, 0
+.e:         ld a, [tk_n]
+            cp c
+            jr z, .done
+            ld a, b
+            cp 2 * TK_ROWS
+            jr z, .done
+            push bc
+            ld e, c
+            ld d, 0
+            ld hl, tk_list
+            add hl, de
+            ld a, [hl]
+            push af
+            ld a, b                         ; column b & 1 (x 12 / 84), row DLG_TOP + b / 2
+            and 1
+            ld a, 12
+            jr z, .x
+            ld a, 84
+.x:         ld d, a
+            ld a, b
+            srl a
+            add a, DLG_TOP
+            ld c, a
+            ld b, d
+            pop af
+            ld d, S_WHITE | S_COND
+            call tx_name
+            pop bc
+            inc b
+            inc c
+            jr .e
+.done:      call dlg_render
+            ; fall through
+tk_lhand:   ld a, [tk_top]
+            ld b, a
+            ld a, [tk_k]
+            sub b
+            ld b, a
+            and 1
+            ld a, 12 - 17
+            jr z, .x
+            ld a, 84 - 17
+.x:         ld d, a
+            ld a, b
+            srl a
+            add a, DLG_TOP
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            ld b, d
+            jp dhand
+
+; ---- Learn: the person's words again on the page with keywords, the hand on each; A learns it
+tk_learn:   ld a, [tk_msg]
+            ld c, a
+            ld a, [t_tab]
+            call dlg_load
+.pg:        call dlg_page                   ; (the first page with keywords)
+            ld a, [dl_kn]
+            and a
+            jr nz, .got
+            ld a, [dl_end]
+            and a
+            jr z, .pg
+            ld c, $3F                       ; "You have no words you can learn."
+            xor a
+            jp dlg_msg
+.got:       xor a
+            ld [tk_k], a
+.h:         call .hand
+.l:         call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            and $F0
+            jr z, .l
+            ld a, [tk_k]
+            inc a
+            ld hl, dl_kn
+            cp [hl]
+            jr c, .s
+            xor a
+.s:         ld [tk_k], a
+            ld a, SFX_MOVE
+            ld [sfx_req], a
+            jr .h
+.b:         ld a, SFX_OK
+            ld [sfx_req], a
+            jp dhand_off
+.a:         ld a, [tk_k]                    ; FF2's learn (0E/9597): to the front of the list
+            ld e, a
+            add a, a
+            add a, e
+            ld e, a
+            ld d, 0
+            ld hl, dl_kw
+            add hl, de
+            ld a, [hl]
+            add a, $F0
+            call kw_learn
+            ld a, SFX_OK
+            ld [sfx_req], a
+            jr .l
+.hand:      ld a, [tk_k]                    ; at the keyword: x - 17 + 8, its row
+            ld e, a
+            add a, a
+            add a, e
+            ld e, a
+            ld d, 0
+            ld hl, dl_kw + 1
+            add hl, de
+            ld a, [hl+]
+            add a, 8 - 14
+            ld b, a
+            ld a, [hl]
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            jp dhand
+
+; A = keyword: learned (FF2's 0E/9597): already known -> moved to the front; new -> the list moves
+; down one, it goes first, song 9. The keyword memory: who and where (ext_page KW_MEM + 2 (id - $F0))
+kw_learn:   ld c, a
+            ld hl, save_page + $80
+            ld b, 16
+.f:         ld a, [hl]
+            cp c
+            jr z, .known
+            inc hl
+            dec b
+            jr nz, .f
+            ld hl, save_page + $8F          ; new: the list down one
+            ld b, 15
+.d:         dec hl
+            ld a, [hl+]
+            ld [hl-], a
+            dec b
+            jr nz, .d
+            ld a, c
+            ld [save_page + $80], a
+            ld a, $49
+            ld [MZ + $E0], a
+            jr .mem
+.known:     ld a, l                         ; known: the ones before it down one, it first
+            sub low(save_page + $80)
+            jr z, .mem
+            ld b, a
+.k:         dec hl
+            ld a, [hl+]
+            ld [hl-], a
+            dec b
+            jr nz, .k
+            ld a, c
+            ld [save_page + $80], a
+.mem:       ld a, c                         ; (the keyword memory)
+            sub $F0
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, ext_page + KW_MEM
+            add hl, de
+            ld a, [t_npc]
+            ld [hl+], a
+            ld a, [f_map]
+            ld [hl], a
+            ret
+
+; ---- the bottom window built again (empty), then its texts drawn (dlg_render)
+dlg_begin:  ld hl, smap + 32 * DLG_ROW
+            ld bc, 32 * 7
+            ld a, T_OUTS
+            call memset
+            xor a
+            ld [wl_n], a
+            ld [dl_n], a
+            ld [dl_kn], a
+            ld a, low(heap)
+            ld [heap_p], a
+            ld a, high(heap)
+            ld [heap_p + 1], a
+            ld b, 0
+            ld c, DLG_ROW
+            ld d, 20
+            ld e, 7
+            jp win
+dlg_render: ld a, $80
+            ld [vw_base], a
+            ld a, UIGFX_BANK
+            ld hl, vw_render
+            call bank_call
+            xor a
+            ld [vw_base], a
+            jp dlg_up
+
+; ---- the hand (field): sprite tiles $7C-$7F (fld_gfx), OAM 36-39; B = x, C = y
+dhand:      ld hl, oam_buf + 4 * 36
+            ld d, $7C
+            ld e, 0
+.e:         ld a, c
+            bit 1, e
+            jr z, .y
+            add a, 8
+.y:         add a, 16
+            ld [hl+], a
+            ld a, b
+            bit 0, e
+            jr z, .x
+            add a, 8
+.x:         add a, 8
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            inc d
+            ld a, 4                         ; (OBJ palette 4 on the Color: the hand's)
+            ld [hl+], a
+            inc e
+            ld a, e
+            cp 4
+            jr nz, .e
+            ret
+dhand_off:  ld hl, oam_buf + 4 * 36
+            ld b, 16
+            xor a
+.l:         ld [hl+], a
+            dec b
+            jr nz, .l
+            ret
+
+; ---- a window over the map (the choice): built in smap rows 6-10 with the map's free tiles (ids
+; from the tile set's count up to $7F), copied into the BG map where the screen shows it
+ov_begin:   xor a
+            ld [wl_n], a
+            ld [dl_n], a
+            ld a, low(heap)
+            ld [heap_p], a
+            ld a, high(heap)
+            ld [heap_p + 1], a
+            ret
+ov_show:    ld a, [f_ntile]
+            ld [vw_base], a
+            ld a, $80
+            ld [vw_cap], a
+            ld a, UIGFX_BANK
+            ld hl, vw_render
+            call bank_call
+            xor a
+            ld [vw_base], a
+            ld [vw_cap], a
+            ld a, 1
+            ld [tk_ov], a
+            ld c, 6                         ; rows 6-10, columns 13-19 -> the BG map
+.r:         ld b, 13
+.c:         push bc
+            call cell
+            ld a, [hl]
+            push af                         ; (the tile)
+            ld de, SATTR_OFS
+            add hl, de
+            ld a, [hl]
+            bit 4, a
+            ld a, 4
+            jr z, .p
+            inc a
+.p:         ld d, a                         ; D = attribute (palette 4 / 5), E = tile
+            pop af
+            ld e, a
+            call ov_bg                      ; HL = the BG cell
+            di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld [hl], e
+            ei
+            ldh a, [is_cgb]
+            and a
+            jr z, .nc
+            ld a, 1
+            di
+            ldh [rVBK], a
+.w2:        ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w2
+            ld [hl], d
+            xor a
+            ldh [rVBK], a
+            ei
+.nc:        pop bc
+            inc b
+            ld a, b
+            cp 20
+            jr nz, .c
+            inc c
+            ld a, c
+            cp 11
+            jr nz, .r
+            ret
+; screen cell (B, C) -> HL = its BG map cell (the map at rest: SCX / SCY on whole tiles)
+ov_bg:      push de
+            ld a, [scy_v]
+            srl a
+            srl a
+            srl a
+            add a, c
+            and 31
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [scx_v]
+            srl a
+            srl a
+            srl a
+            add a, b
+            and 31
+            add a, l
+            ld l, a
+            ld a, h
+            add a, $98
+            ld h, a
+            pop de
+            ret
+; the map under the choice window drawn again
+ov_hide:    ld a, [tk_ov]
+            and a
+            ret z
+            xor a
+            ld [tk_ov], a
+            jp fld_redraw

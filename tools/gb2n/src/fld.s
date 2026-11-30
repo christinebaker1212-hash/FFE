@@ -69,6 +69,7 @@ f_oam:      ds 1            ; the next OAM entry (low byte)
 f_tpr:      ds 1            ; npc_free: the destination's tile properties
 f_btn:      ds 1            ; A / B / Select / Start pressed since last looked at (FF2's $22-$25)
 f_wtop:     ds 1            ; sprites from this NES y down hidden (the dialogue window; $FF none)
+f_ntile:    ds 1            ; the tile set's tiles (ids above are free: windows over the map)
 f_frz:      ds 1            ; people stand still (a dialogue: 03/AF79 draws them without moving)
 
 section bank 0, $2000
@@ -1065,7 +1066,7 @@ npc_one:    ld a, [hl+]
             dec b
             jr nz, .f
             ld a, [f_vs]
-            cp 7
+            cp 6
             jr nc, .full
 .new:       ld a, [f_vs]
             ld e, a
@@ -1077,7 +1078,8 @@ npc_one:    ld a, [hl+]
             ld l, a
             ld [hl], c
             jr .got
-.full:      ld e, 6                         ; (more than 7 graphics: the last slot shared)
+.full:      ld e, 5                         ; (more than 6 graphics: the last slot shared; tiles
+                                            ;   $7C-$7F hold the hand)
 .got:       ld a, e
             swap a
             add a, 16
@@ -1136,6 +1138,7 @@ fld_gfx:    ld a, [f_cbank]
             add hl, de
             ld a, [hl+]
             ld b, a                         ; B = tiles
+            ld [f_ntile], a
             ld de, $9000
 .t:         push bc
             ld a, [hl+]                     ; NES tile, palette
@@ -1177,6 +1180,15 @@ fld_gfx:    ld a, [f_cbank]
             and $0F
             ld de, $8000
             call spr_copy
+            ld a, UIGFX_BANK                ; the hand (dialogue choices) -> sprite tiles $7C-$7F
+            ld hl, UG_HAND
+            ld de, f_strip
+            ld bc, 64
+            call far_copy
+            ld hl, f_strip
+            ld de, $87C0
+            ld bc, 64
+            call vram_copy
             ld hl, f_vg                     ; people's graphics
             ld a, [f_vs]
             and a
@@ -1408,8 +1420,8 @@ fld_pal:    ld hl, FD_GPAL                  ; 32 NES colours -> f_strip
             ld de, pal_buf + 64
             ld b, 16
             call .rgb
-            ld a, UI_BANK                   ; (the Color: the dialogue window's palettes 4 / 5)
-            ld hl, ui_winpal
+            ld a, UI_BANK                   ; (the Color: the dialogue window's palettes 4 / 5, the
+            ld hl, ui_winpal                ;   hand's OBJ 4)
             call bank_call
             ld a, $36                       ; the plain Game Boy (fdata.py: map tiles coded for it)
             ld [dmg_b0], a
@@ -1526,6 +1538,29 @@ fld_spr_fd: ld a, [rombank]
             ld [rombank], a
             ld [MBC5_BANKL], a
             call fld_sprites
+            pop af
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ret
+
+; ---- the map rows under a window over it drawn again (from another bank: rows y+5..y+9)
+fld_redraw: ld a, [rombank]
+            push af
+            ld a, [f_y]
+            add a, 5
+            ld c, a
+            ld e, 5
+.r:         push de
+            push bc
+            ld a, [f_x]
+            add a, 2
+            ld b, a
+            call strip_row
+            pop bc
+            pop de
+            inc c
+            dec e
+            jr nz, .r
             pop af
             ld [rombank], a
             ld [MBC5_BANKL], a
@@ -2205,6 +2240,17 @@ fld_talk:   call fld_ahead
             ld a, UI_BANK
             ld hl, dlg_req
             call bank_call
+            ld a, [t_tab]                   ; people < $60 with nothing else to do: Ask / Learn /
+            cp 1                            ;   Items (FF2's 0E/9145)
+            jr nz, .nk
+            ld a, [t_ev]
+            ld hl, t_btl
+            or [hl]
+            jr nz, .nk
+            ld a, UI_BANK
+            ld hl, talk_ui
+            call bank_call
+.nk:
             ld a, UI_BANK
             ld hl, dlg_close
             call bank_call

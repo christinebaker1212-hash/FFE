@@ -33,6 +33,7 @@ vw_cnt:     ds 1
 vw_item:    ds 2
 vw_tmp:     ds 4
 vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
+vw_cap:     ds 1            ; the tile after the last one usable (0: T_PRIV)
 
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
@@ -109,9 +110,15 @@ vw_cells:   ld c, 0
             ld a, [hl]
             and a
             jr z, .n
+            ld a, [vw_cap]                  ; (out of screen tiles: left blank)
+            and a
+            jr nz, .cp
+            ld a, T_PRIV
+.cp:        ld b, a
             ld a, [vw_id]
-            cp T_PRIV
-            jr nc, .n                       ; (out of screen tiles: left blank)
+            cp b
+            ld b, 0
+            jr nc, .n
             push bc
             ld a, [vw_row]                  ; (a window's frame is never drawn over)
             ld b, c
