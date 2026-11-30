@@ -211,3 +211,33 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Checked in SameBoy (Color): formation, both sides' attacks, magic, victory with gil, an encounter.
   - Next: the title, New Game, prologue, load / Suspend; vehicles; battle polish (status words and
     poses, effects, sounds); the ending; SGB; the builder; Lot Check.
+- 2026-11-30: **the start, vehicles, the ending, Suspend, SGB, Bestiary / Arena, Lot Check, builder**:
+  - The start (`src/title.s`): the prologue (the script's text, a paragraph a page, centred), the load
+    menu (four files, New Game), New Game with FF2's starting save page from the user's ROM and FF2's
+    name entry (the script's letter grid, the member's portrait), the intro battle, Altair.
+  - Vehicles (`src/veh.s`): FF2's rules for the canoe / snowcraft, the ship (boarding, leaving it, its
+    first event), the ferry, the chocobo (A on / off, it runs home), the airship (boarding, rising,
+    flying anywhere without entrances or battles, landing where allowed, FF2's special landing place),
+    the Dreadnought's place; speeds by vehicle; the vehicles drawn from FF2's world sprites. Checked in
+    SameBoy: ship, chocobo, canoe, airship.
+  - The ending (event $E7): the epilogue from the English script (two pages, FF2's time), the 18 staff
+    credit pages read from the user's ROM (0E/BE00), each pair with the portrait FF2 shows then
+    (0E/BA6B), The End in the ROM's letters; in the mock-up design.
+  - Suspend: Save away from the world map makes a suspend point (cartridge RAM $B000, the save page,
+    the native part and the field's state, with a mark and sum); the title offers to continue from it.
+  - Super Game Boy (`src/sgb.s`, `sgb2.py`): our own border at boot; per screen a palette whose colours
+    are what the plain Game Boy's shades stand for: menus in FF2's window blue, each map's tile set and
+    the world map (a shade's colour by the pixels using it), each battle's monsters with the windows in
+    the menus' colours.
+  - Bestiary and Arena (Extras; `src/best.s`, `best.py`): battles mark their monsters as met; the list
+    of 128 with a page of FF2's values for each met one (HP, MP, hits x attack, accuracy, defense,
+    evasion, magic defense, elements, types); the Arena fights a met monster's formation with the party
+    as it is, nothing kept, no game over.
+  - Lot Check: soft reset (A + B + Select + Start); the gradient's STAT handler writes at the start of
+    its H-Blank (a late start had written in drawing time; a missed interrupt request had made it run
+    past its list); strict SameBoy checker and VRAM checker 0 on Color and plain Game Boy through the
+    title, names, world, a town, a battle and the ending.
+  - Battle fix: a monster that ran away was taken off twice (the battle never ended).
+  - The FFE Builder builds FF2 from this port (`--translated`: the earlier build).
+  - Open: battle polish (status poses, spell effects), the Lot Check matrix on Pocket / SGB2 / GBA, a
+    full playthrough.

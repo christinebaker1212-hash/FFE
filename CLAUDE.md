@@ -1514,8 +1514,10 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
   strict SameBoy checker 0). Field started (`src/fld.s`, `fdata.py`): maps, tile sets with plain
   Game Boy shading, walking, people, entrances, menus from the map, talking (keywords), chests, the world map, events,
   shops / inns; the battle engine (FF2's rules, magic, items, victory growth, the approved screen) and random
-  encounters. Next: title / New Game / prologue / load, vehicles, battle polish, ending. FF3 (GBC only): separate
-  session (`docs/ff3-gb-brief.md`).
+  encounters; title / New Game / prologue / load, vehicles, the ending, Suspend, Super Game Boy (border, palettes),
+  Bestiary and Arena, soft reset, strict checker 0 (Color / plain Game Boy); the FFE Builder builds FF2 from the
+  native port. Next: battle polish (status poses, spell effects), the Lot Check matrix, a full playthrough. FF3
+  (GBC only): separate session (`docs/ff3-gb-brief.md`).
 - The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
   world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter
   names, its own fades and the music checked against the NSF.
