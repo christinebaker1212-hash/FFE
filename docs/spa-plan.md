@@ -1,0 +1,63 @@
+# Sonic Pocket Adventure on Game Boy Color — plan
+
+Owner's request (2026-11-30): build a Game Boy Color port of Sonic Pocket Adventure (SNK/Sega, Neo Geo
+Pocket Color, 1999) on branch `claude/sonic-pocket-gbc`. The owner's ROM is in `roms/spa.ngc`
+(git-ignored; 2 MB, SHA-1 `5a881d8124d902b4a98d76362ad62566a86f0aba`, "Sonic The Hedgehog - Pocket
+Adventure (World) (En,Ja)"). Reference: Valley Bell's disassembly and tools (2023) in
+`build/ref/spa/` (git-ignored, never committed); all 71 level data blocks of its offset list match
+the owner's ROM byte for byte.
+
+## Rules (as for the FF ports)
+- Tools only in the repo: every game byte (graphics, levels, collision, objects, palettes, music,
+  sound, text) is read from the owner's ROM when the build runs (`tools/spa/rom.py`). No ROM,
+  ROM-derived data, disassembly or build output is committed.
+- A native port: our own SM83 engine written from what the disassembly says the game does
+  (physics, collision, objects, camera, bosses, special stages, menus), so it plays as the NGPC
+  original. No emulation, no code translation.
+- Game Boy Color only (CGB flag $C0, a "Game Boy Color only" screen on older systems), MBC5.
+- Nintendo Lot Check standards before any release; 0 lag frames; no flicker; no subagents.
+
+## The NGPC game in short (from the disassembly)
+- CPU TLCS-900H at 6.144 MHz (32-bit registers), Z80 sound CPU + T6W28 PSG (3 squares + noise,
+  stereo). Screen 160 x 152; two scroll planes + 64 sprites, 512 tiles shared, 16 palettes of
+  3 colours per plane (+ transparent), 12-bit colour.
+- Levels: 13 (Neo South Island 1-2, Secret Plant 1-2, Cosmic Casino 1-2, Aquatic Relix 1-2,
+  Sky Chase, Aerobase, Gigantic Angel 1-2, Last Utopia) + Chaotic Space and special stages.
+  A level: 32 x 32 blocks (4 x 4 tiles) for plane 1 and plane 2 at the same size, one camera
+  for both planes (`SomeLvlDraw2`), collision by tile (26 surface types: floors, slopes of
+  11 / 22 / 45 / 67 degrees, ceilings, walls, runnable walls), both planes can collide
+  (`GetLevelTileXY`: path layers). Object Y positions count bottom-up.
+- Rings are background tiles (animated by rewriting their tiles); the HUD (rings, time) and
+  objects are sprites; Sonic is two layered sprites (palettes 0 and 1), about 15 tiles a frame.
+
+## Game Boy Color design
+- **One background from two planes**, merged at build time (`tools/spa/convert.py`): each 8 x 8
+  cell is plane 1 over plane 2 over the backdrop. Measured: 244-1900 distinct merged cells a
+  level, at most 203 on one screen; about 10% of the cells have 5-7 colours and are reduced to 4.
+- **Palettes:** 8 BG palettes of 4 colours a level, packed by agglomerative clustering of the
+  cells' colour sets weighted by pixels drawn; a cell takes the palette that draws it closest.
+  On Neo South Island 1 the only visible loss is a small flower's yellow. Per-zone tuning later.
+- **BG tile cache:** the merged cells stay in ROM (16 bytes each, GB planar); ~320 VRAM slots in
+  two banks hold what the camera shows, filled as columns / rows scroll in (by DMA in V-Blank),
+  least recently seen evicted. Ring animation rewrites the ring tiles' slots.
+- **Screen 160 x 144:** the camera keeps the NGPC's horizontal framing; 8 lines fewer, taken
+  from the bottom of the view (Sonic stays where the NGPC places him on screen).
+- **Sprites:** 40 (10 a line): Sonic / Tails as their two layered parts in 8 x 16 sprites, built
+  from the NGPC frames at build time; tiles streamed per frame. Objects get GBC OBJ palettes from
+  a small allocator (8 palettes of 3 colours). Never flicker: big static objects drawn into the
+  BG where needed.
+- **Sound:** our own driver playing the original sequence data (format: the archive's
+  `sound-driver` docs and `spa_drv.c`): the three squares on pulse 1, pulse 2 and the wave
+  channel, noise on noise; the "SEGA" voice through the wave channel.
+- **CPU:** SM83 at 8.4 MHz (double speed); physics in the original's fixed point, 16-bit where
+  it fits.
+
+## Order of work
+1. Tools: ROM reader, level merge and palette packing, renderers for checking (done: first
+   version).
+2. Build skeleton: MBC5 header (CGB only), boot, "Game Boy Color only" screen, the merged level
+   data, a level viewer that scrolls a zone with the Control Pad (the BG tile cache in action).
+3. Sonic: sprites, physics and collision from the disassembly, the camera, rings, HUD.
+4. Objects and badniks, then the zone's boss; then every zone.
+5. Special stages, title / menus / puzzle collection, sound, ending.
+6. Polish and Lot Check, then a whole-game audit.

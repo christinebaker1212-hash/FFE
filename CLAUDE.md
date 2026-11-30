@@ -156,6 +156,15 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
+# Sonic Pocket Adventure on Game Boy Color (branch `claude/sonic-pocket-gbc`; owner, 2026-11-30)
+- Owner: "Let's just go ahead and build it here, on a new branch." Plan and status: `docs/spa-plan.md`.
+- The owner's ROM: `roms/spa.ngc` (git-ignored; SHA-1 5a881d8124d902b4a98d76362ad62566a86f0aba). Reference:
+  Valley Bell's disassembly / tools in `build/ref/spa/` (git-ignored, never committed).
+- Same rules as the FF ports: tools only in the repo, every game byte from the owner's ROM at build time;
+  a native SM83 engine written from what the disassembly says the game does (no emulation, no code
+  translation); Game Boy Color only; Lot Check standards; 0 lag; no flicker; no subagents; a ROM sent
+  to the owner with each visible change. Code in `tools/spa/`.
+
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
