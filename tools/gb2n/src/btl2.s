@@ -1339,8 +1339,15 @@ bs_command: ld a, [z_9E]
             jr z, .fight
             cp 1
             jr z, .run
-            ld a, SFX_ERR                   ; (Magic, Gear: not yet)
-            call snd_err
+            cp 2
+            jr z, .magic
+            call bs_gear                    ; 0C/9F78
+            jr nc, .done
+            call bs_cmdwin
+            jr .in
+.magic:     call bs_magic                   ; 0C/9D44
+            jr nc, .done
+            call bs_cmdwin
             jr .in
 .run:       ld a, [z_9E]                    ; 0C/9486
             call ent
@@ -1359,6 +1366,7 @@ bs_command: ld a, [z_9E]
             ld hl, b_patk
             add hl, de
             inc [hl]
+            xor a
             call bs_target
             jr nc, .done
             ld a, [z_9E]
@@ -1470,24 +1478,47 @@ bs_back:    ld [bs_i], a
             call bs_spose
             jp bs_sprites
 
-; ---- 0B/A6A2 (fight): a target: the front-row monsters, or the members (FF2's cursor rules):
-; up / down a slot, left / right two slots; past the first or last column: the members. A: carry
-; clear and the target set (+$2B); B: carry
-bs_target:  ld a, $FF
-            ld [bs_t0], a
-            ld [bs_te], a
-            ld a, 7                         ; the last front-row monster
-.f:         ld [bs_td], a
-            call bs_mok
-            jr nc, .go
-            ld a, [bs_td]
-            dec a
-            bit 7, a
-            jr z, .f
+; ---- 0B/A6A2: a target, by FF2's cursor rules. A = 0 fight (front-row monsters, never all), 1 the
+; members first, 2 the monsters first. Up / down a slot, left / right two slots; past the ends the
+; members (and back); above the first or below the last: all (not fighting). A: the target (+$2B:
+; member, $80 | slot, $08 all members, $88 all monsters), NC; B: carry
+bs_target:  ld b, a
             xor a
-            ld [bs_td], a
-.go:        xor a
             ld [bs_tc], a
+            ld [bs_td], a
+            ld [bs_te], a
+            ld a, $FF
+            ld [bs_t0], a
+            ld a, b
+            and a
+            jr nz, .nf
+            ld a, $FF                       ; fight: the last front-row monster
+            ld [bs_te], a
+            ld c, 7
+.ff:        ld a, c
+            call bs_mok
+            jr nc, .fs
+            dec c
+            bit 7, c
+            jr z, .ff
+.fs:        ld a, c
+            ld [bs_td], a
+            jr .loop
+.nf:        cp 1
+            jr nz, .mon
+            xor a
+            ld [bs_t0], a
+            jr .loop
+.mon:       ld c, 0                         ; the first monster
+.mf:        ld a, c
+            call bs_mok0
+            jr nc, .ms
+            inc c
+            ld a, c
+            cp 8
+            jr nz, .mf
+.ms:        ld a, c
+            ld [bs_td], a
 .loop:      call bs_thand
             call wait_frame
             ld a, [pad_new]
@@ -1499,86 +1530,207 @@ bs_target:  ld a, $FF
             ld a, [bs_t0]
             and a
             jp z, .chars
-            bit 7, b                        ; on the monsters
+            bit 7, b
             jr nz, .down
             bit 6, b
             jr nz, .up
             bit 4, b
             jr nz, .right
             bit 5, b
-            jr nz, .left
+            jp nz, .left
             jr .loop
-.up:        ld a, [bs_td]
-            and a
-            jr z, .loop
-            dec a
-            call .try
-            jr .up2
-.up2:       jr .loop
-.down:      ld a, [bs_td]
-            cp 7
-            jr nc, .loop
-            inc a
-            call .try
+.up:        call bs_tup
             jr .loop
-.right:     ld a, [bs_td]
+.down:      call bs_tdown
+            jr .loop
+.right:     ld a, [bs_td]                   ; (A798)
+            cp 6
+            jr nc, .toc0
             add a, 2
-            cp 8
-            jr nc, .tochr
-            call .try
-            jr .loop
-.left:      ld a, [bs_td]
-            sub 2
-            jr c, .tochrl
-            call .try
-            jr .loop
-.tochr:     xor a
-            ld [bs_t0], a
-            ld [bs_tc], a
-            jr .loop
-.tochrl:    xor a
-            ld [bs_t0], a
-            ld a, 3
-            ld [bs_tc], a
-            jr .loop
-.try:       push af                         ; A = a slot: taken if a monster (fight: front row)
-            call bs_mok
-            jr c, .tn
-            pop af
             ld [bs_td], a
-            ret
-.tn:        pop af
-            ret
-.chars:     ld a, [bs_tc]
-            bit 6, b
-            jr z, .cd
-            dec a
-.cd:        bit 7, b
-            jr z, .cs
-            inc a
-.cs:        and 3
-            ld [bs_tc], a
-            ld a, b
-            and $30
-            jp z, .loop
-            ld a, $FF
+            call bs_mok0
+            jr c, .right
+            jr .loop
+.toc0:      xor a
             ld [bs_t0], a
+            ld [bs_tc], a
+            jr .loop
+.left:      ld a, [bs_td]                   ; (A7B3)
+            bit 7, a
+            jr nz, .tocn
+            cp 2
+            jr c, .tocn
+            sub 2
+            ld [bs_td], a
+            call bs_mtry
+            jr c, .left
+            jp .loop
+.tocn:      xor a
+            ld [bs_t0], a
+            call bs_nchar
+            dec a
+            ld [bs_tc], a
+            jp .loop
+.chars:     bit 6, b                        ; (A7F1)
+            jr nz, .cu
+            bit 7, b
+            jr nz, .cd
+            bit 4, b
+            jr nz, .cr
+            bit 5, b
+            jr nz, .cl
+            jp .loop
+.cu:        ld a, [bs_tc]
+            and 7
+            jr z, .cu0
+            dec a
+            ld [bs_tc], a
+            jp .loop
+.cu0:       call bs_nchar
+            ld c, a
+            ld a, [bs_te]
+            and a
+            ld a, c
+            jr nz, .cu1
+            or $80
+            ld [bs_tc], a
+            jp .loop
+.cu1:       dec a
+            ld [bs_tc], a
+            jp .loop
+.cd:        ld a, [bs_tc]
+            bit 7, a
+            jr z, .cd1
+            xor a
+            ld [bs_tc], a
+            jp .loop
+.cd1:       ld c, a
+            call bs_nchar
+            sub 2
+            cp c
+            jr c, .cd2
+            ld a, c
+            inc a
+            ld [bs_tc], a
+            jp .loop
+.cd2:       ld a, [bs_te]
+            and a
+            ld a, $80
+            jr z, .cd3
+            xor a
+.cd3:       ld [bs_tc], a
+            jp .loop
+.cr:        ld a, $FF                       ; to the monsters: as down from all
+            ld [bs_t0], a
+            ld a, $80
+            ld [bs_td], a
+            call bs_tdown
+            jp .loop
+.cl:        ld a, $FF                       ; as up from below the last
+            ld [bs_t0], a
+            ld a, 8
+            ld [bs_td], a
+            call bs_tup
             jp .loop
 .a:         ld a, [bs_t0]
             and a
+            jr nz, .am
             ld a, [bs_tc]
+            bit 7, a
             jr z, .set
-            ld a, [bs_td]
-            or $80
+            ld a, $08
+            jr .set
+.am:        ld a, [bs_td]
+            bit 7, a
+            jr z, .am1
+            ld a, $08
+.am1:       or $80
 .set:       ld b, a
             ld a, [z_9E]
             call ent
             ld de, $2B
             add hl, de
             ld [hl], b
+            call bs_handoff
+            ld b, $FF
+            FAR UI_BANK, hand2_at
             and a
             ret
-.b:         scf
+.b:         call bs_handoff
+            ld b, $FF
+            FAR UI_BANK, hand2_at
+            scf
+            ret
+; (A74A) up among the monsters
+bs_tup:     ld a, [bs_td]
+            and $0F
+            ld [bs_td], a
+            jr z, .all
+            dec a
+            ld [bs_td], a
+            call bs_mtry
+            jr c, bs_tup
+            ret
+.all:       ld a, $88
+            ld [bs_td], a
+            ld a, [bs_te]
+            and a
+            jr nz, bs_tup
+            ret
+; (A76E) down among the monsters
+bs_tdown:   ld a, [bs_td]
+            bit 7, a
+            jr z, .n
+            xor a
+            ld [bs_td], a
+            jr .chk
+.n:         cp 7
+            jr nc, .all
+            inc a
+            ld [bs_td], a
+.chk:       call bs_mtry
+            jr c, bs_tdown
+            ret
+.all:       ld a, $80
+            ld [bs_td], a
+            ld a, [bs_te]
+            and a
+            jr nz, bs_tdown
+            ret
+; bs_td: carry when no monster there or (fighting) in the back row
+bs_mtry:    ld a, [bs_td]
+            ld e, a
+            ld d, 0
+            ld hl, b_slot
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jr z, .no
+            ld a, [bs_te]
+            and a
+            ret z
+            ld hl, b_rowf
+            add hl, de
+            ld a, [hl]
+            and a
+            ret z
+.no:        scf
+            ret
+; A = slot: carry when empty
+bs_mok0:    ld e, a
+            ld d, 0
+            ld hl, b_slot
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jr z, .no
+            and a
+            ret
+.no:        scf
+            ret
+; A = the members taking part (3: the fourth away)
+bs_nchar:   ld a, [c_on + 3]
+            add a, 3
             ret
 ; A = slot: carry when no monster there (or, fighting, in the back row)
 bs_mok:     ld e, a
@@ -1597,12 +1749,58 @@ bs_mok:     ld e, a
             ret
 .no:        scf
             ret
-; the hand on the target: left of the monster's middle, or of the member
+; the hands on the target: left of the monster's middle, or of the member; all: the first and the
+; last (the second hand)
 bs_thand:   ld a, [bs_t0]
             and a
             jr z, .c
             ld a, [bs_td]
-            ld e, a
+            bit 7, a
+            jr z, .m1
+            ld c, 0                         ; all monsters: the first, the last
+.f:         ld a, c
+            call bs_mok0
+            jr nc, .ff
+            inc c
+            ld a, c
+            cp 8
+            jr nz, .f
+.ff:        ld a, c
+            call bs_mhpos
+            call bs_hand
+            ld c, 7
+.l:         ld a, c
+            call bs_mok0
+            jr nc, .lf
+            dec c
+            jr nz, .l
+.lf:        ld a, c
+            call bs_mhpos
+            FAR UI_BANK, hand2_at
+            ret
+.m1:        call bs_mhpos
+            call bs_hand
+            ld b, $FF
+            FAR UI_BANK, hand2_at
+            ret
+.c:         ld a, [bs_tc]
+            bit 7, a
+            jr z, .c1
+            xor a                           ; all members: the first, the last
+            call bs_chpos
+            call bs_hand
+            call bs_nchar
+            dec a
+            call bs_chpos
+            FAR UI_BANK, hand2_at
+            ret
+.c1:        call bs_chpos
+            call bs_hand
+            ld b, $FF
+            FAR UI_BANK, hand2_at
+            ret
+; A = slot -> B, C = the hand's place
+bs_mhpos:   ld e, a
             ld d, 0
             ld hl, b_x
             add hl, de
@@ -1630,8 +1828,9 @@ bs_thand:   ld a, [bs_t0]
             add a, c
             sub 8
             ld c, a
-            jp bs_hand
-.c:         ld a, [bs_tc]
+            ret
+; A = member -> B, C
+bs_chpos:   and 3
             ld e, a
             ld d, 0
             ld hl, c_x
@@ -1644,7 +1843,8 @@ bs_thand:   ld a, [bs_t0]
             ld a, [hl]
             add a, 4
             ld c, a
-            jp bs_hand
+            ret
+
 ; ---- messages ---------------------------------------------------------------------------------
 ; the full-width message window (rows 12-17), lines 0-3 from bs_l0 .. (texts in WRAM)
 bs_mwin:    call bs_wnew
@@ -1948,6 +2148,7 @@ bs_show:    ld a, [z_E1]
             jr nc, .spell
             ld l, a
             ld h, 0
+            ld de, bs_line
             call bs_num
             push de
             ld a, $0B                       ; hits (1: the word without its s)
@@ -1962,9 +2163,18 @@ bs_show:    ld a, [z_E1]
             xor a
             ld [de], a
             jr .l1
-.spell:     sub $64
+.spell:     sub $64                         ; the spell's name and level (0C/ACF3)
             ld hl, BT_ATK
             call bs_str
+            ld a, $FF
+            ld [de], a
+            inc de
+            push de
+            GET p_9F, $25
+            ld l, a
+            ld h, 0
+            pop de
+            call bs_num
 .l1:        ld a, 1
             ld hl, bs_line
             call bs_mline
@@ -1982,6 +2192,7 @@ bs_show:    ld a, [z_E1]
             ld l, a
             ld a, [z_AE + 1]
             ld h, a
+            ld de, bs_line
             call bs_num
             push de
             ld a, $0C                       ;  damage
@@ -2023,8 +2234,11 @@ bs_ename:   bit 7, a
             pop de
             jp bs_cat
 
-; HL = a number -> its digits at bs_line (FF2 letter codes); DE at the end
-bs_num:     ld de, bs_line
+; HL = a number -> its digits at DE (FF2 letter codes, 0 after); DE left at the 0
+bs_num:     ld a, e
+            ld [bs_te + 0], a               ; (the start: leading zeros dropped until a digit)
+            ld a, $FF
+            ld [bs_n], a
             ld bc, 10000
             call .d
             ld bc, 1000
@@ -2040,9 +2254,7 @@ bs_num:     ld de, bs_line
             xor a
             ld [de], a
             ret
-.d:         ld a, $FF                       ; (leading zeros dropped)
-            ld [bs_n], a
-            xor a
+.d:         xor a
 .s:         push af
             ld a, l
             sub c
@@ -2058,15 +2270,18 @@ bs_num:     ld de, bs_line
             pop af
             and a
             jr nz, .w
-            ld a, e
-            cp low(bs_line)
+            ld a, [bs_n]                    ; (no digit yet: a zero dropped)
+            inc a
             ret z
             xor a
-.w:         add a, T_DIGIT0
+.w:         ld c, a
+            xor a
+            ld [bs_n], a
+            ld a, c
+            add a, T_DIGIT0
             ld [de], a
             inc de
             ret
-
 ; the action's animation: the acting member steps forward; the target member flinches
 bs_anim:    ld a, [z_26]
             cp 4
@@ -2178,6 +2393,7 @@ bs_runoff:  ld b, 12
 bs_gilmsg:  push hl
             call bs_mwin
             pop hl
+            ld de, bs_line
             call bs_num
             push de
             ld a, $6B
@@ -2298,4 +2514,656 @@ bs_loot:    xor a
             ld [bs_i], a
             cp 8
             jr nz, .l
+            ret
+
+; ---- 0C/9D44: Magic. The member's 16 spells (record 1 + $30) in two columns, three rows a page
+; (the approved list: names at x 17 / 89, the hand at x 0 / 72; MP and the cost below). A spell:
+; its level (record 2 + $10 + 2 k, + 1) is the cost and the record's +$25, the command its id + 1;
+; the target by the spell's side (0B/9350); counted (0C/9E46). B: carry (back to the commands)
+bs_magic:   FAR BTL_BANK, bt_ptrs
+            ld b, 0                         ; any spell?
+            ld c, 16
+            ld a, $30
+            call bs_r1
+.any:       ld a, [hl+]
+            or b
+            ld b, a
+            dec c
+            jr nz, .any
+            ld a, b
+            and a
+            jr z, .cant
+            GET p_80, 8                     ; amnesia, curse; mute
+            and $30
+            jr nz, .cant
+            inc hl
+            ld a, [hl]
+            and $10
+            jr z, .ok
+.cant:      ld a, $08                       ; Magic can't be used
+            call bs_msg1
+            call bs_cmdwin
+            scf
+            ret
+.ok:        xor a
+            ld [bs_k], a
+            ld a, $FF
+            ld [bs_td], a
+.draw:      call bs_mlist
+.in:        call bs_mhand
+            call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld b, a
+            ld a, [bs_k]
+            bit 4, b
+            jr nz, .lr
+            bit 5, b
+            jr nz, .lr
+            bit 7, b
+            jr nz, .dn
+            bit 6, b
+            jr nz, .up
+            jr .in
+.lr:        xor 1
+            cp 16
+            jr nc, .in
+            ld [bs_k], a
+            jr .draw
+.dn:        add a, 2
+            cp 16
+            jr nc, .in
+            jr .pg
+.up:        sub 2
+            jr c, .in
+.pg:        ld [bs_k], a
+            jr .draw
+.b:         call bs_handoff
+            scf
+            ret
+.a:         ld a, [bs_k]                    ; an empty slot: no
+            add a, $30
+            call bs_r1
+            ld a, [hl]
+            and a
+            jr z, .err
+            sub $BF                         ; the command, the level (the cost)
+            PUT p_80, $2A
+            ld a, [bs_k]
+            add a, a
+            add a, $10
+            call bs_r2
+            ld a, [hl]
+            inc a
+            ld [bs_i], a
+            PUT p_80, $25
+            GET p_80, $0C                   ; MP >= the cost
+            ld c, a
+            inc hl
+            ld b, [hl]
+            ld a, [bs_i]
+            ld e, a
+            ld a, c
+            sub e
+            ld a, b
+            sbc a, 0
+            jr c, .err
+            GET p_80, $2A                   ; its side: 0B/9350, bit (command - 1)
+            dec a
+            ld c, a
+            srl a
+            srl a
+            srl a
+            ld e, a
+            ld d, 0
+            ld hl, $5350
+            add hl, de
+            ld a, BD11
+            call far_byte
+            ld b, a
+            ld a, c
+            and 7
+            inc a
+.bt:        dec a
+            jr z, .bd
+            srl b
+            jr .bt
+.bd:        ld a, b
+            and 1
+            inc a                           ; 1 members, 2 monsters
+            call bs_target
+            jr c, .redo
+            ld a, [z_9E]                    ; counted: spells used, black / white magic
+            swap a
+            ld b, a
+            ld a, [bs_k]
+            add a, b
+            ld e, a
+            ld d, 0
+            ld hl, b_spuse
+            add hl, de
+            inc [hl]
+            ld a, [z_9E]
+            ld e, a
+            GET p_80, $2A
+            cp $15
+            ld hl, b_blk
+            jr c, .bk
+            ld hl, b_wht
+.bk:        add hl, de
+            inc [hl]
+            and a
+            ret
+.err:       call snd_err
+            jp .in
+.redo:      ld a, $FF
+            ld [bs_td], a
+            jp .draw
+; A = list position -> A = its page (/ 6)
+bs_page:    ld c, 0
+.l:         cp 6
+            jr c, .x
+            sub 6
+            inc c
+            jr .l
+.x:         ld a, c
+            ret
+; the spell list's page (bs_k's): window, names, MP cur/max, MP Cost
+bs_mlist:   ld a, [bs_k]                    ; page = k / 6
+            ld c, 0
+.p:         cp 6
+            jr c, .pd
+            sub 6
+            inc c
+            jr .p
+.pd:        ld a, c
+            ld [bs_n], a
+            call bs_mwin
+            ld a, [bs_n]                    ; the six slots
+            ld b, a
+            add a, a
+            add a, b
+            add a, a
+            ld [bs_i], a
+            ld c, 0
+.s:         push bc
+            ld a, [bs_i]
+            add a, c
+            cp 16
+            jr nc, .sn
+            add a, $30
+            call bs_r1
+            ld a, [hl]
+            and a
+            jr z, .sn
+            pop bc
+            push bc
+            push af
+            ld a, c
+            srl a
+            add a, BS_WROW + 1
+            ld c, a
+            pop af
+            pop de
+            push de
+            bit 0, e
+            ld b, 17
+            jr z, .x
+            ld b, 89
+.x:         ld d, S_WHITE
+            FAR UI_BANK, tx_name
+.sn:        pop bc
+            inc c
+            ld a, c
+            cp 6
+            jr nz, .s
+            ld hl, s_mp                     ; MP cur/max
+            ld bc, 8 * 256 + BS_WROW + 4
+            ld a, S_DIM
+            FAR UI_BANK, tx
+            GET p_80, $0C
+            ld [bs_line], a
+            inc hl
+            ld a, [hl]
+            ld [bs_line + 1], a
+            GET p_80, $10
+            ld [bs_line + 2], a
+            inc hl
+            ld a, [hl]
+            ld [bs_line + 3], a
+            ld hl, bs_line
+            ld bc, 70 * 256 + BS_WROW + 4
+            ld a, S_WHITE | S_RIGHT | S_COND
+            FAR UI_BANK, tx_cm
+            call bs_cost
+            ld a, [bs_n]                    ; (the same page: drawn in place)
+            ld hl, bs_td
+            cp [hl]
+            ld [hl], a
+            jp z, bs_wup2
+            jp bs_wup
+; the cost of the spell under the hand, at the window's bottom right
+bs_cost:    ld a, [bs_k]
+            add a, $30
+            call bs_r1
+            ld a, [hl]
+            and a
+            ret z
+            ld a, $07                       ; MP Cost
+            ld hl, BT_MSG
+            call bs_str
+            ld a, $FF
+            ld [de], a
+            inc de
+            push de
+            ld a, [bs_k]
+            add a, a
+            add a, $10
+            call bs_r2
+            ld a, [hl]
+            inc a
+            ld l, a
+            ld h, 0
+            pop de
+            call bs_num
+            ld hl, bs_line
+            ld bc, 151 * 256 + BS_WROW + 4
+            ld a, S_DIM | S_RIGHT | S_COND
+            FAR UI_BANK, tx
+            ret
+bs_mhand:   ld a, [bs_k]
+            ld c, a
+            ld b, 0
+.r:         ld a, c                         ; position on the page
+            cp 6
+            jr c, .rd
+            sub 6
+            ld c, a
+            jr .r
+.rd:        ld a, c
+            and 1
+            ld b, -3 & $FF
+            jr z, .x
+            ld b, 72
+.x:         ld a, c
+            srl a
+            add a, BS_WROW + 1
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            jp bs_hand
+; record 1 / 2 of z_9E + A -> HL
+bs_r1:      ld e, a
+            ld d, 0
+            ld a, [p_7A]
+            ld l, a
+            ld a, [p_7A + 1]
+            ld h, a
+            add hl, de
+            ret
+bs_r2:      ld e, a
+            ld d, 0
+            ld a, [p_7E]
+            ld l, a
+            ld a, [p_7E + 1]
+            ld h, a
+            add hl, de
+            ret
+
+; ---- 0C/9F78: Gear: the hands and the two item slots (record 1 + $1C-$1F). A slot, then another:
+; the same one: used (its spell: 0C/8336; a weapon's: 0C/80F6 byte 8), turn taken (NC); two: swapped
+; by FF2's rules (0C/A05B), the equipment worked out again, back to the commands (carry). B: carry
+bs_gear:    FAR BTL_BANK, bt_ptrs
+            xor a
+            ld [bs_k], a
+            ld a, $FF
+            ld [bs_tc], a                   ; (the first pick: none)
+.draw:      call bs_glist
+.in:        call bs_ghand
+            call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld b, a
+            ld a, [bs_k]
+            bit 7, b
+            jr z, .u
+            inc a
+.u:         bit 6, b
+            jr z, .s
+            dec a
+.s:         and 3
+            ld [bs_k], a
+            jr .in
+.b:         ld a, [bs_tc]                   ; a pick undone, else back
+            inc a
+            jr z, .bx
+            ld a, $FF
+            ld [bs_tc], a
+            jr .in
+.bx:        call bs_handoff
+            ld b, $FF
+            FAR UI_BANK, hand2_at
+            scf
+            ret
+.a:         ld a, [bs_tc]
+            inc a
+            jr nz, .two
+            ld a, [bs_k]                    ; the first pick
+            ld [bs_tc], a
+            jr .in
+.two:       ld a, [bs_tc]
+            ld b, a
+            ld a, [bs_k]
+            cp b
+            jr z, .use
+            call bs_swap
+            jr c, .bad
+            call bs_handoff
+            ld b, $FF
+            FAR UI_BANK, hand2_at
+            scf
+            ret
+.bad:       call snd_err
+            ld a, $FF
+            ld [bs_tc], a
+            jr .in
+.use:       ld a, $FF
+            ld [bs_tc], a
+            call bs_use
+            jr c, .bad
+            call bs_handoff
+            ld b, $FF
+            FAR UI_BANK, hand2_at
+            and a
+            ret
+; the gear window: labels (grey), names
+bs_glist:   call bs_mwin
+            ld a, $04
+            ld c, BS_WROW + 1
+            call .lab
+            ld a, $05
+            ld c, BS_WROW + 2
+            call .lab
+            ld a, $06
+            ld c, BS_WROW + 3
+            call .lab
+            xor a
+.n:         push af
+            add a, $1C
+            call bs_r1
+            ld a, [hl]
+            and a
+            jr z, .nn
+            cp $30                          ; (bare hands: nothing shown)
+            jr z, .nn
+            pop bc
+            push bc
+            push af
+            ld a, b
+            add a, BS_WROW + 1
+            ld c, a
+            pop af
+            ld b, 76
+            ld d, S_WHITE
+            FAR UI_BANK, tx_name
+.nn:        pop af
+            inc a
+            cp 4
+            jr nz, .n
+            jp bs_wup
+.lab:       push bc
+            ld hl, BT_MSG
+            call bs_str
+            pop bc
+            ld b, 16
+            ld hl, bs_line
+            ld a, S_DIM
+            FAR UI_BANK, tx
+            ret
+bs_ghand:   ld a, [bs_k]
+            add a, BS_WROW + 1
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            ld b, -3 & $FF
+            call bs_hand
+            ld a, [bs_tc]                   ; the first pick: the second hand
+            cp $FF
+            ld b, a
+            jr z, .h
+            add a, BS_WROW + 1
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            ld b, 60
+.h:         FAR UI_BANK, hand2_at
+            ret
+; 0C/A141: use slot bs_k: carry when it cannot be
+bs_use:     ld a, [bs_k]
+            add a, $1C
+            call bs_r1
+            ld a, [hl]
+            and a
+            jr z, .no
+            cp $30
+            jr z, .no
+            cp $2F
+            jr nc, .n1
+            sub $0E                         ; an item: its spell id - $0E
+            jr .prop
+.n1:        cp $98
+            jr c, .wpn
+            sub $77
+            jr .prop
+.wpn:       sub $30                         ; a weapon: byte 8 of 0C/80F6 + 9 (id - $30)
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, $40F6 + 8
+            add hl, de
+            ld a, BD12
+            call far_byte
+.prop:      ld l, a                         ; 0C/8336 + 5 x
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, BD_ATTACK
+            add hl, de
+            ld de, z_00
+            ld bc, 5
+            ld a, BD12
+            call far_copy
+            ld a, [z_00]
+            cp $FF
+            jr z, .no
+            PUT p_80, $2A
+            ld a, [z_00 + 1]
+            PUT p_80, $25
+            ld a, [z_00 + 2]
+            PUT p_80, $26
+            ld a, [z_00 + 3]                ; target: 1 all monsters, 5 itself, 6 all members,
+            cp 1                            ;   else one of the 12 at random
+            ld b, $88
+            jr z, .t
+            cp 5
+            jr nz, .t6
+            ld a, [z_9E]
+            ld b, a
+            jr .t
+.t6:        cp 6
+            ld b, $08
+            jr z, .t
+            ld b, 0
+            ld a, $0B
+            call brnd
+            cp 4
+            ld b, a
+            jr c, .t
+            sub 4
+            or $80
+            ld b, a
+.t:         ld a, b
+            PUT p_80, $2B
+            ld b, 0                         ; used up: a roll under byte 4
+            ld a, $63
+            call brnd
+            ld b, a
+            ld a, [z_00 + 4]
+            sub b
+            jr c, .keep
+            ld a, [bs_k]
+            inc a
+            ld c, a
+            ld a, [z_9E]
+            ld e, a
+            ld d, 0
+            ld hl, b_cf2
+            add hl, de
+            ld [hl], c
+            ld a, c
+.keep:      ld c, a                         ; (FF2: the last value: no MP cost when nonzero)
+            ld a, [z_9E]
+            ld e, a
+            ld d, 0
+            ld hl, b_cf1
+            add hl, de
+            ld [hl], c
+            and a
+            ret
+.no:        scf
+            ret
+; 0C/A05B: swap slots bs_tc and bs_k by FF2's rules; carry when not allowed
+bs_swap:    ld a, [bs_tc]
+            ld b, a
+            ld a, [bs_k]
+            ld c, a
+            cp 2                            ; both item slots: no
+            jr c, .o
+            ld a, b
+            cp 2
+            jr nc, .no
+.o:         ld a, b                         ; B < C
+            cp c
+            jr c, .s
+            ld a, b
+            ld b, c
+            ld c, a
+.s:         ld a, b
+            add a, $1C
+            ld b, a
+            ld a, c
+            add a, $1C
+            ld c, a
+            push bc
+            ld a, b
+            call bs_r1
+            ld a, [hl]
+            ld [z_00], a                    ; $64
+            pop bc
+            push bc
+            ld a, c
+            call bs_r1
+            ld a, [hl]
+            ld [z_00 + 1], a                ; $65
+            pop bc
+            ld a, [z_00]
+            ld d, a
+            ld a, [z_00 + 1]
+            cp d
+            jr z, .no
+            and a
+            jr z, .t
+            cp $30
+            jr c, .no
+.t:         ld a, c                         ; the second an item slot: hands' rules
+            cp $1E
+            jr c, .ok
+            ld a, [z_00 + 1]
+            cp $68
+            jr c, .w
+            push bc                         ; a shield ($68-): both hands bare, or the other bare
+            ld a, $1C
+            call bs_r1
+            ld a, [hl+]
+            or [hl]
+            pop bc
+            cp $30
+            jr z, .ok
+            ld a, b
+            xor 1
+            push bc
+            call bs_r1
+            pop bc
+            ld a, [hl]
+            cp $30
+            jr z, .ok
+            jr .no
+.w:         push bc                         ; a weapon: this hand a shield, or the other not one
+            ld a, b
+            call bs_r1
+            pop bc
+            ld a, [hl]
+            cp $68
+            jr nc, .ok
+            ld a, b
+            xor 1
+            push bc
+            call bs_r1
+            pop bc
+            ld a, [hl]
+            cp $68
+            jr c, .ok
+.no:        scf
+            ret
+.ok:        push bc                         ; swapped; bare hands $30, empty item slots 0
+            ld a, b
+            call bs_r1
+            ld a, [z_00 + 1]
+            ld [hl], a
+            pop bc
+            ld a, c
+            call bs_r1
+            ld a, [z_00]
+            ld [hl], a
+            ld a, $1C
+            call bs_r1
+            ld b, 2
+.h:         ld a, [hl]
+            and a
+            jr nz, .h1
+            ld [hl], $30
+.h1:        inc hl
+            dec b
+            jr nz, .h
+            ld b, 2
+.i:         ld a, [hl]
+            cp $30
+            jr nz, .i1
+            ld [hl], 0
+.i1:        inc hl
+            dec b
+            jr nz, .i
+            ld a, [z_9E]                    ; the equipment's values again (battle mode)
+            FAR UI_BANK, eq_update
+            and a
             ret

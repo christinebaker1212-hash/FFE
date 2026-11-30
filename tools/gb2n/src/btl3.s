@@ -654,10 +654,1221 @@ b3_deadmsg: ld a, [b_msgq]
             inc a
 .m:         jp b3_queue
 
-; ---- 0C/B3C6: magic and items (next)
+; ---- 0C/B3C6: magic and items. The effect (0C/BE8A's 34 routines) from the spell's properties
+; (0C/85D9: effect, %, power, parameters); members' black magic (< $14) adds intellect, white (< $28)
+; spirit (0C/B551); on all targets the % is halved and the power quartered for the action
+z_6C        = z_00 + 8      ; the spell (id - 1)
+z_70        = z_00 + 6      ; the attacker's mod. % / power kept
+z_5C        = z_58          ; (current / max HP or MP offsets)
+z_5D        = z_58 + 1
 b3_magic:   xor a
+            ld [z_4A], a
+            ld [z_4A + 1], a
             ld [z_AE], a
             ld a, $80
             ld [z_AE + 1], a
-            ld a, $13                       ; Did nothing (for now)
-            jp b3_queue
+            ld a, [z_28]
+            or $40
+            ld [z_28], a
+            GET p_9F, $2A
+            ld [z_6C], a
+            ld [z_5E], a
+            ld a, [z_26]
+            cp 4
+            jr c, .chr
+            sub 4                           ; a monster: its spell (chosen with its effect)
+            ld e, a
+            ld d, 0
+            ld hl, b_mspl
+            add hl, de
+            ld a, [hl]
+            add a, $64
+            ld [z_E4], a
+            jr .go
+.chr:       ld a, [z_6C]                    ; a member: spell id - 1, its properties
+            dec a
+            ld [z_6C], a
+            add a, $64
+            ld [z_E4], a
+            ld a, [z_6C]
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc a, d
+            ld h, a
+            ld de, BD_MAGIC
+            add hl, de
+            ld de, z_00
+            ld bc, 5
+            ld a, BD12
+            call far_copy
+            ld a, [z_00]
+            ld [z_5E], a
+            ld a, [z_00 + 1]                ; % power p1 p2 -> $46-$49 and the record's +$26-$29
+            ld [z_46], a
+            PUT p_9F, $26
+            ld a, [z_00 + 2]
+            ld [z_46 + 1], a
+            PUT p_9F, $27
+            ld a, [z_00 + 3]
+            ld [z_48], a
+            PUT p_9F, $28
+            ld a, [z_00 + 4]
+            ld [z_48 + 1], a
+            PUT p_9F, $29
+            ld a, [z_6C]
+            cp $14
+            ld c, $12                       ; (intellect)
+            jr c, .mod
+            cp $28
+            jr nc, .go
+            ld c, $13                       ; (spirit)
+.mod:       call b3_modsp
+.go:        GET p_A1, 8                     ; a dead target: only Life ($15) and Esuna ($17)
+            and $C0
+            jr z, .alive
+            ld a, [z_6C]
+            cp $15
+            jr z, .alive
+            cp $17
+            jp nz, b3_ineff
+.alive:     ld a, [z_A6]                    ; all targets: % / 2, power / 4 (kept, put back after)
+            and a
+            jr z, .one
+            GET p_9F, $26
+            ld [z_70], a
+            srl a
+            ld [hl], a
+            GET p_9F, $27
+            ld [z_70 + 1], a
+            srl a
+            srl a
+            ld [hl], a
+.one:       ld a, [z_6C]                    ; black magic: the target's wall
+            cp $14
+            jr nc, .nw
+            GET p_A1, 6
+            ld c, a
+            GET p_9F, $25
+            ld b, a
+            ld a, c
+            sub b
+            jr c, .wl
+            ld a, $3A                       ; "Blocked the magic": nothing more
+            call b3_queue
+            jr .post
+.wl:        xor a
+            PUT p_A1, 6
+.nw:        GET p_9F, $28                   ; an element it absorbs: HP restored
+            ld c, a
+            GET p_A1, $17
+            and c
+            jr z, .eff
+            call b3_resthp
+            jr .post
+.eff:       ld a, [z_5E]                    ; the effect
+            cp $22
+            jr nc, .post
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, b3_effects
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call .jp
+.post:      GET p_9F, $0A                   ; the attacker at 0 HP: dead
+            inc hl
+            or [hl]
+            jr nz, .al
+            ld a, $80
+            PUT p_9F, 8
+.al:        ld a, [z_A6]
+            and a
+            jr z, .np
+            ld a, [z_70 + 1]
+            PUT p_9F, $27
+            ld a, [z_70]
+            PUT p_9F, $26
+.np:        ld a, [z_4A]                    ; (FF2 caps at 34463: its 99999 check)
+            ld l, a
+            ld a, [z_4A + 1]
+            ld h, a
+            ld a, l
+            sub $9F
+            ld a, h
+            sbc a, $86
+            jr c, .cap
+            ld hl, $869F
+.cap:       ld a, l
+            ld [z_9A], a
+            ld [z_AE], a
+            ld a, h
+            ld [z_9A + 1], a
+            ld [z_AE + 1], a
+            GET p_A1, $0A                   ; the target at 0 HP: dead, the message
+            inc hl
+            or [hl]
+            jr nz, .dm
+            GET p_A1, 8
+            PUT p_A1, $2C
+            or $80
+            PUT p_A1, 8
+.dm:        jp b3_deadmsg
+.jp:        jp hl
+
+b3_effects: dw b3_mdmg, b3_mdmg, b3_heal2, b3_stat, b3_stat, b3_slow, b3_haste, b3_fear
+            dw b3_esuna, b3_esuna, b3_protect, b3_esuna, b3_esuna, b3_dispel, b3_blink, b3_blink
+            dw b3_life, b3_sap, b3_swap, b3_drain2, b3_drain2, b3_berserk, b3_wall, b3_remove
+            dw b3_quake, b3_garlic, b3_elixir, b3_elixir, b3_ultima, b3_selfd, b3_ether, b3_intspr
+            dw b3_imbibe, b3_bow
+
+; 0C/B551: C = the stat (intellect / spirit): mod. % = (stat - penalty, min 0) + %, mod. power =
+; stat / 4 + power
+b3_modsp:   AT p_9F, 0
+            ld e, c
+            ld d, 0
+            add hl, de
+            ld a, [hl]
+            ld [z_48], a
+            ld c, a
+            GET p_9F, $24
+            ld b, a
+            ld a, c
+            sub b
+            jr nc, .p
+            xor a
+.p:         ld hl, z_46
+            add a, [hl]
+            PUT p_9F, $26
+            ld a, [z_48]
+            srl a
+            srl a
+            ld hl, z_46 + 1
+            add a, [hl]
+            PUT p_9F, $27
+            ret
+
+; --- shared pieces
+b3_ineff:   ld a, [z_28]                    ; 0C/BE73 "Had no effect", no damage shown
+            and $BF
+            ld [z_28], a
+            ld a, $14
+            call b3_queue
+b3_nodmg:   xor a                           ; 0C/BE7E
+            ld [z_4A], a
+            ld a, $80
+            ld [z_4A + 1], a
+            ret
+; 0C/BDE9: magic hits: spell level attempts at the mod. % (blind: halved) -> z_48
+b3_mhit:    GET p_9F, $25
+            ld [z_46], a
+            GET p_9F, $26
+            ld c, a
+            GET p_9F, 8
+            and 2
+            ld a, c
+            jr z, .b
+            srl a
+.b:         ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            jp b3_hits
+; 0C/BE06: magic evasions: the target's m.evade attempts at its m.evade % (blind: halved) -> z_48
+b3_mevade:  GET p_A1, 3
+            ld [z_46], a
+            GET p_A1, 4
+            ld c, a
+            GET p_A1, 8
+            and 2
+            ld a, c
+            jr z, .b
+            srl a
+.b:         ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            jp b3_hits
+; 0C/BE23: hits (strong element: none; weak: all) -> z_52; evasions (strong: all; weak: none) -> z_54
+b3_nhits:   call b3_mhit
+            call b3_elem
+            jr z, .w
+            xor a
+            ld [z_48], a
+            ld [z_48 + 1], a
+.w:         call b3_weak
+            jr z, .s
+            ld a, [z_46]
+            ld [z_48], a
+            xor a
+            ld [z_48 + 1], a
+.s:         ld a, [z_48]
+            ld [z_52], a
+            ld a, [z_48 + 1]
+            ld [z_52 + 1], a
+            call b3_mevade
+            call b3_elem
+            jr z, .w2
+            ld a, [z_46]
+            ld [z_48], a
+            xor a
+            ld [z_48 + 1], a
+.w2:        call b3_weak
+            jr z, .s2
+            xor a
+            ld [z_48], a
+            ld [z_48 + 1], a
+.s2:        ld a, [z_48]
+            ld [z_54], a
+            ld a, [z_48 + 1]
+            ld [z_54 + 1], a
+            ret
+b3_elem:    GET p_9F, $28                   ; NZ: the target resists the spell's element
+            ld c, a
+            GET p_A1, 5
+            and c
+            ret
+b3_weak:    GET p_9F, $28                   ; NZ: weak to it
+            ld c, a
+            GET p_A1, $16
+            and c
+            ret
+; 0C/B5D0: z_52 = hits - evasions; C: negative (FF2's borrow), Z: zero
+b3_net:     ld a, [z_54]
+            ld b, a
+            ld a, [z_52]
+            sub b
+            ld [z_52], a
+            ld a, [z_54 + 1]
+            ld b, a
+            ld a, [z_52 + 1]
+            sbc a, b
+            ld [z_52 + 1], a
+            push af
+            ld a, [z_52]
+            ld b, a
+            ld a, [z_52 + 1]
+            or b
+            ld b, a
+            pop af
+            ld a, b
+            jr c, .neg
+            and a                           ; NC; Z from the value
+            ret
+.neg:       and a
+            scf
+            ret
+; 0C/BD7B: magic damage: hits (min 0) + spell level attacks of the mod. power, no defence; weak x 2,
+; strong / 2
+b3_mcalc:   call b3_nhits
+            call b3_net
+            jr nc, .p
+            xor a
+            ld [z_52], a
+            ld [z_52 + 1], a
+.p:         GET p_9F, $25
+            ld hl, z_52
+            add a, [hl]
+            ld [z_48], a
+            ld a, [z_52 + 1]
+            adc a, 0
+            ld [z_48 + 1], a
+            GET p_9F, $27
+            ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            ld [z_46], a
+            ld [z_46 + 1], a
+            call b3_damage
+            call b3_weak
+            jr z, .s
+            ld hl, z_4A
+            sla [hl]
+            inc hl
+            rl [hl]
+.s:         call b3_elem
+            ret z
+            ld hl, z_4A + 1
+            srl [hl]
+            dec hl
+            rr [hl]
+            ret
+; A = offset (HP $0A / MP $0C): the target's - z_4A, min 0 (0C/B579)
+b3_subt:    ld c, a
+            AT p_A1, 0
+            ld e, c
+            ld d, 0
+            add hl, de
+            ld a, [z_4A]
+            ld e, a
+            ld a, [hl]
+            sub e
+            ld [hl+], a
+            ld a, [z_4A + 1]
+            ld e, a
+            ld a, [hl]
+            sbc a, e
+            ld [hl], a
+            ret nc
+            xor a
+            ld [hl-], a
+            ld [hl], a
+            ret
+; 0C/BD5A: restored HP / MP: (magic hits + %) attacks of the mod. power, no defence -> z_4A
+b3_rcalc:   call b3_mhit
+            ld a, [z_46]
+            ld hl, z_48
+            add a, [hl]
+            ld [hl+], a
+            ld a, 0
+            adc a, [hl]
+            ld [hl], a
+            GET p_9F, $27
+            ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            ld [z_46], a
+            ld [z_46 + 1], a
+            jp b3_damage
+; 0C/BD1B: the target's field C (HP / MP) + z_4A, capped at field B (its max)
+b3_rest:    AT p_A1, 0
+            ld a, [z_4A]
+            ld [z_00 + 4], a
+            ld a, [z_4A + 1]
+            ld [z_00 + 5], a
+            ld a, b
+            ld b, c
+            ld c, a
+            jp b3_addc
+; 0C/BCFB: restore HP, "HP recovered"
+b3_resthp:  call b3_rcalc
+            ld bc, $0E0A
+            call b3_rest
+            ld a, $5D
+            call b3_queue
+            ld a, $EA
+            call b3_queue
+            jp b3_nodmg
+; 0C/BDC6: restore MP
+b3_restmp:  call b3_rcalc
+            ld bc, $100C
+            call b3_rest
+            ld a, $5E
+            call b3_queue
+            ld a, $EA
+            call b3_queue
+            jp b3_nodmg
+; --- the effects
+b3_mdmg:    call b3_mcalc                   ; $00 / $01 magic damage
+            ld a, $0A
+            jp b3_subt
+b3_heal2:   GET p_A1, $15                   ; $02 healing (undead: damage)
+            bit 7, a
+            jp z, b3_resthp
+            jr b3_mdmg
+b3_stat:    ld a, [z_5E]                    ; $03 / $04 status 1 / 2
+            cp 4
+            ld a, 9
+            jr z, .s
+            ld a, 8
+.s:         ld [z_5E], a
+            call b3_infl
+            ld a, [z_5E]
+            cp 8
+            ret nz
+            GET p_A1, 8                     ; (killed: HP 0)
+            bit 7, a
+            ret z
+            AT p_A1, $0A
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            ret
+b3_infl:    call b3_nhits                   ; 0C/B5E2: net hits > 0: + parameter 2's bits
+            call b3_net
+            jp c, b3_ineff
+            jp z, b3_ineff
+            ld a, [z_5E]
+            ld c, a
+            AT p_A1, 0
+            ld b, 0
+            add hl, bc
+            ld a, [hl]                      ; previous -> +$2C / +$2D
+            push hl
+            ld de, $24
+            add hl, de
+            ld [hl], a
+            pop hl
+            push hl
+            push af
+            GET p_9F, $29
+            ld c, a
+            pop af
+            or c
+            pop hl
+            ld [hl], a
+            ld a, [z_5E]
+            ld [z_56], a
+            ld a, c
+            call b3_stmsg
+            jp b3_nodmg
+b3_slow:    call b3_nhits                   ; $05 slow: modifier 20 - hits, if lower
+            call b3_net
+            jr c, .no
+            ld a, [z_52]
+            ld c, a
+            ld a, $14
+            sub c
+            ld c, a
+            ld a, 0
+            ld hl, z_52 + 1
+            sbc a, [hl]
+            ld b, a                         ; BC = 20 - hits
+            GET p_A1, 7                     ; current - new: borrow -> ineffective
+            sub c
+            ld a, 0
+            sbc a, b
+            jr c, .no
+            ld a, c
+            PUT p_A1, 7
+            ld a, $3D
+            call b3_queue
+            ld a, $BE
+            call b3_queue
+            jp b3_nodmg
+.no:        call b3_ineff
+            jp b3_nodmg
+b3_haste:   call b3_mhit                    ; $06 haste: modifier 20 + hits, if higher
+            ld a, [z_48]
+            ld [z_52], a
+            ld a, [z_48 + 1]
+            ld [z_52 + 1], a
+            bit 7, a
+            jr nz, .no
+            ld a, [z_52]
+            add a, $14
+            ld c, a
+            ld a, [z_52 + 1]
+            adc a, 0
+            ld b, a
+            GET p_A1, 7                     ; current - new: no borrow -> ineffective
+            sub c
+            ld a, 0
+            sbc a, b
+            jr nc, .no
+            ld a, c
+            PUT p_A1, 7
+            ld a, $3D
+            call b3_queue
+            ld a, $BF
+            call b3_queue
+            jp b3_nodmg
+.no:        call b3_ineff
+            jp b3_nodmg
+b3_fear:    call b3_nhits                   ; $07 fear: fear + hits x power
+            call b3_net
+            jp c, b3_ineff
+            GET p_9F, $27
+            ld e, a
+            ld d, 0
+            ld a, [z_52]
+            ld l, a
+            ld a, [z_52 + 1]
+            ld h, a
+            call mul16
+            ld b, l
+            GET p_A1, $14
+            add a, b
+            ld [hl], a                      ; (HL from GET: the field)
+            jr nc, .ok
+            ld [hl], $FF
+            jp b3_ineff
+.ok:        ld a, $33
+            call b3_queue
+            jp b3_nodmg
+b3_esuna:   call b3_mhit                    ; $08 / $09 / $0B / $0C
+            ld a, [z_5E]
+            cp $0A
+            jp nc, b3_bar
+            push af
+            GET p_9F, $28                   ; hits + parameter 1
+            ld hl, z_48
+            add a, [hl]
+            ld [hl], a
+            pop af
+            cp 8
+            jr nz, .bas
+            ld a, 8                         ; esuna: status 1 bits 0 .. hits cleared
+            ld [z_5E], a
+            ld a, $2C
+            ld [z_5E + 1], a
+            ld a, [z_48]
+            ld c, a
+            jr .clr
+.bas:       ld a, 9                         ; basuna: status 2, two bits more
+            ld [z_5E], a
+            ld a, $2D
+            ld [z_5E + 1], a
+            ld a, [z_48]
+            add a, 2
+            ld c, a
+.clr:       ld a, [z_5E]                    ; previous kept
+            ld e, a
+            AT p_A1, 0
+            ld d, 0
+            add hl, de
+            ld a, [hl]
+            push hl
+            push af
+            ld a, [z_5E + 1]
+            ld e, a
+            AT p_A1, 0
+            add hl, de
+            pop af
+            ld [hl], a
+            pop hl
+            ld b, a                         ; clear bits 0 .. min(c, 7)
+            ld a, c
+            cp 8
+            jr c, .c7
+            ld a, 7
+.c7:        ld c, a
+.cb:        ld a, c
+            call bit_mask
+            cpl
+            and b
+            ld b, a
+            dec c
+            bit 7, c
+            jr z, .cb
+            ld [hl], b
+            ld a, b
+            ld [z_4E], a
+            ld a, [z_5E + 1]
+            ld e, a
+            ld d, 0
+            AT p_A1, 0
+            add hl, de
+            ld a, [hl]
+            ld [z_4F], a
+            jp b3_rmsg
+b3_bar:     push af                         ; barrier / aura: bits 0 .. hits - 1 set, messages
+            ld a, $49
+            ld [z_5C], a
+            ld a, $D1
+            ld [z_5D], a
+            pop af
+            cp $0C
+            ld c, $1C
+            jr z, .s
+            ld a, $40
+            ld [z_5C], a
+            ld a, $C8
+            ld [z_5D], a
+            ld c, 5
+.s:         AT p_A1, 0
+            ld b, 0
+            add hl, bc
+            ld a, [z_48]
+            cp 8
+            jr c, .c
+            ld a, 7
+.c:         dec a
+            bit 7, a
+            jp nz, b3_ineff
+            ld [z_48], a
+            ld c, a
+            ld b, [hl]
+.sb:        ld a, c
+            call bit_mask
+            or b
+            ld b, a
+            dec c
+            bit 7, c
+            jr z, .sb
+            ld [hl], b
+            xor a
+            ld [z_5E + 1], a
+.m:         ld a, [z_5C]
+            call b3_queue
+            ld a, [z_5D]
+            call b3_queue
+            ld a, [z_48]
+            ld hl, z_5E + 1
+            cp [hl]
+            jp z, b3_nodmg
+            inc [hl]
+            ld hl, z_5C
+            inc [hl]
+            jr .m
+; 0C/B784: the first status removed (z_4F had it, z_4E has not): its message
+b3_rmsg:    ld c, 7
+.l:         ld a, c
+            call bit_mask
+            ld b, a
+            ld a, [z_4F]
+            and b
+            jr z, .n
+            ld a, [z_4E]
+            and b
+            jr z, .got
+.n:         dec c
+            bit 7, c
+            jr z, .l
+            jp b3_ineff
+.got:       ld a, [z_5E]                    ; $26 + 7 (field - 8) + 7 - bit
+            sub 8
+            ld b, a
+            add a, a
+            add a, a
+            add a, a
+            sub b
+            add a, $26
+            add a, 7
+            sub c
+            call b3_queue
+            jp b3_nodmg
+b3_protect: call b3_mhit                    ; $0A protect: defence + target's power x hits
+            GET p_A1, $27
+            ld e, a
+            ld d, 0
+            ld a, [z_48]
+            ld l, a
+            ld a, [z_48 + 1]
+            ld h, a
+            call mul16
+            ld b, l
+            GET p_A1, 2
+            add a, b
+            ld [hl], a
+            jr nc, .ok
+            ld [hl], $FF
+            jp b3_ineff
+.ok:        ld a, $5C
+            call b3_queue
+            ld a, $E6
+            call b3_queue
+            jp b3_nodmg
+b3_dispel:  call b3_nhits                   ; $0D dispel: resistances 0 .. hits - 1 cleared
+            ld a, [z_52]
+            dec a
+            bit 7, a
+            jp nz, b3_ineff
+            cp 8
+            jr c, .c
+            ld a, 7
+.c:         ld [z_52], a
+            ld c, a
+            AT p_A1, 5
+            ld b, [hl]
+.l:         ld a, c
+            call bit_mask
+            cpl
+            and b
+            ld b, a
+            dec c
+            bit 7, c
+            jr z, .l
+            ld [hl], b
+            ld a, $52
+            ld [z_5C], a
+            xor a
+            ld [z_5E + 1], a
+.m:         ld a, [z_5C]
+            call b3_queue
+            ld a, $DA
+            call b3_queue
+            ld a, [z_52]
+            ld hl, z_5E + 1
+            cp [hl]
+            jp z, b3_nodmg
+            inc [hl]
+            ld hl, z_5C
+            inc [hl]
+            jr .m
+b3_blink:   call b3_mhit                    ; $0E blink (evasion) / $0F shell (m.evasion)
+            ld a, [z_5E]
+            cp $0F
+            ld c, 0
+            jr nz, .f
+            ld c, 3
+.f:         ld a, c
+            ld [z_5E], a
+            AT p_A1, 0
+            ld b, 0
+            add hl, bc
+            ld a, [z_48]
+            add a, [hl]
+            ld [hl], a
+            jr nc, .ok
+            ld [hl], $FF
+            jp b3_ineff
+.ok:        ld a, [z_5E]
+            and a
+            ld a, $34
+            jr z, .m
+            inc a
+.m:         call b3_queue
+            jp b3_nodmg
+b3_life:    GET p_A1, $15                   ; $10 life (undead: status)
+            bit 7, a
+            jp nz, b3_stat
+            GET p_A1, 8
+            bit 7, a
+            jp z, b3_ineff
+            call b3_mhit
+            ld a, [z_48]
+            ld hl, z_48 + 1
+            or [hl]
+            jp z, b3_ineff
+            GET p_A1, 8
+            PUT p_A1, $2C
+            and $7F
+            PUT p_A1, 8
+            ld a, $26
+            call b3_queue
+            ld a, [z_48]                    ; HP = max / (16 - hits) (min 1)
+            ld c, a
+            ld a, $10
+            sub c
+            ld e, a
+            ld a, 0
+            ld hl, z_48 + 1
+            sbc a, [hl]
+            ld d, a
+            or e
+            jr nz, .d
+            inc e
+.d:         GET p_A1, $0E
+            push af
+            inc hl
+            ld a, [hl]
+            ld h, a
+            pop af
+            ld l, a
+            call b3_div
+            AT p_A1, $0A
+            ld [hl], c
+            jp b3_nodmg
+b3_sap:     call b3_nhits                   ; $11 sap: MP / (net hits + 1)
+            call b3_net
+            jr nc, .p
+            xor a
+            ld [z_52], a
+            ld [z_52 + 1], a
+.p:         ld a, [z_52]
+            add a, 1
+            ld e, a
+            ld a, [z_52 + 1]
+            adc a, 0
+            ld d, a
+            GET p_A1, $0C
+            ld l, a
+            ld h, 0
+            call b3_div
+            AT p_A1, $0C
+            ld [hl], c
+            ld a, $5E
+            call b3_queue
+            ld a, $B6
+            call b3_queue
+            jp b3_nodmg
+b3_swap:    call b3_nhits                   ; $12 swap HP and MP with the target
+            call b3_net
+            jp c, b3_ineff
+            jp z, b3_ineff
+            ld c, $0A
+            call .sw
+            ld c, $0C
+            call .sw
+            call b3_att
+            ld bc, $0A0E
+            call b3_cap
+            call b3_tgt
+            ld bc, $0A0E
+            call b3_cap
+            call b3_att
+            ld bc, $0C10
+            call b3_cap
+            call b3_tgt
+            ld bc, $0C10
+            call b3_cap
+            ld a, $37
+            call b3_queue
+            jp b3_nodmg
+.sw:        ld b, 0
+            AT p_9F, 0
+            add hl, bc
+            ld d, h
+            ld e, l
+            AT p_A1, 0
+            add hl, bc
+            ld b, 2
+.x:         ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .x
+            ret
+b3_drain2:  ld a, $0A                       ; $13 drain (HP) / $14 osmose (MP)
+            ld [z_5C], a
+            ld a, $0E
+            ld [z_5D], a
+            ld a, $5D
+            ld [z_60], a
+            ld a, [z_5E]
+            cp $13
+            jr z, .h
+            ld a, $5E
+            ld [z_60], a
+            ld a, $0C
+            ld [z_5C], a
+            ld a, $10
+            ld [z_5D], a
+.h:         call b3_mcalc
+            GET p_A1, $15
+            bit 7, a
+            jr nz, .u
+            ld a, [z_5C]                    ; from the target to the attacker
+            call b3_subt
+            ld a, [z_5C]
+            ld c, a
+            AT p_9F, 0
+            ld b, 0
+            add hl, bc
+            ld a, [z_4A]
+            add a, [hl]
+            ld [hl+], a
+            ld a, [z_4A + 1]
+            adc a, [hl]
+            ld [hl], a
+            ld a, [z_60]
+            call b3_queue
+            ld a, $E9
+            call b3_queue
+            jr .v
+.u:         ld hl, z_4A                     ; undead: twice, the other way round
+            sla [hl]
+            inc hl
+            rl [hl]
+            ld a, [z_5C]
+            ld c, a
+            ld a, [z_5D]
+            ld b, a
+            call b3_rest
+            ld a, [z_5C]
+            ld c, a
+            AT p_9F, 0
+            ld b, 0
+            add hl, bc
+            ld a, [z_4A]
+            ld e, a
+            ld a, [hl]
+            sub e
+            ld [hl+], a
+            ld a, [z_4A + 1]
+            ld e, a
+            ld a, [hl]
+            sbc a, e
+            ld [hl], a
+            jr nc, .m
+            xor a
+            ld [hl-], a
+            ld [hl], a
+.m:         ld a, [z_60]
+            call b3_queue
+            ld a, $E8
+            call b3_queue
+.v:         ld a, [z_5C]                    ; both not over their max
+            ld b, a
+            ld a, [z_5D]
+            ld c, a
+            push bc
+            call b3_att
+            call b3_cap
+            pop bc
+            call b3_tgt
+            call b3_cap
+            jp b3_nodmg
+; HL = record, B = current, C = max offset: current = max when over (0C/B983)
+b3_cap:     push hl
+            ld a, l
+            add a, c
+            ld e, a
+            ld a, h
+            adc a, 0
+            ld d, a                         ; DE = max's address
+            ld a, l
+            add a, b
+            ld l, a
+            jr nc, .c
+            inc h
+.c:         ld a, [de]                      ; current - max: no borrow -> max
+            ld c, a
+            inc de
+            ld a, [de]
+            ld b, a
+            ld a, [hl+]
+            sub c
+            ld a, [hl-]
+            sbc a, b
+            jr c, .x
+            ld [hl], c
+            inc hl
+            ld [hl], b
+.x:         pop hl
+            ret
+b3_berserk: call b3_mhit                    ; $15 berserk: attack + power x parameter 1 x hits
+            GET p_9F, $27
+            ld c, a
+            GET p_9F, $28
+            ld d, a
+            ld e, c
+            ld a, [z_48]
+            ld l, a
+            ld a, [z_48 + 1]
+            ld h, a
+            call mul16
+            ld b, l
+            GET p_A1, $1A
+            add a, b
+            jr nc, .s
+            ld a, $FF
+.s:         ld [hl], a
+            ld a, $5B
+            call b3_queue
+            ld a, $E6
+            call b3_queue
+            jp b3_nodmg
+b3_wall:    call b3_mhit                    ; $16 wall: level = hits, if higher
+            GET p_A1, 6
+            ld c, a
+            ld a, [z_48]
+            ld b, a
+            ld a, c
+            sub b
+            jp nc, b3_ineff
+            ld a, b
+            PUT p_A1, 6
+            ld a, $38
+            call b3_queue
+            jp b3_nodmg
+b3_remove:  call b3_mhit                    ; $17 remove status 1 bits (parameter 2 kept)
+            ld a, [z_48]
+            ld hl, z_48 + 1
+            or [hl]
+            jp z, b3_ineff
+            GET p_9F, $29
+            ld c, a
+            GET p_A1, 8
+            ld [z_4F], a
+            PUT p_A1, $2C
+            and c
+            PUT p_A1, 8
+            ld a, 8                         ; (FF2 compares with z_4E as it was: kept)
+            ld [z_5E], a
+            jp b3_rmsg
+b3_quake:   call b3_mhit                    ; $18 tsunami, quake, cyclone
+            ld a, [z_48]
+            ld hl, z_46
+            add a, [hl]
+            ld [z_52], a
+            ld a, [z_48 + 1]
+            adc a, 0
+            ld [z_52 + 1], a                ; (the carry of that add decides below, as FF2's)
+            push af
+            GET p_9F, $28
+            ld c, a
+            GET p_A1, $15
+            and c
+            pop af
+            jr nc, .k
+            xor a
+            ld [z_52], a
+            ld [z_52 + 1], a
+.k:         call b3_mevade
+            ld a, [z_48]
+            ld [z_54], a
+            ld a, [z_48 + 1]
+            ld [z_54 + 1], a
+            GET p_9F, $27
+            ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            ld [z_46], a
+            ld [z_46 + 1], a
+            ld a, [z_52]
+            ld [z_48], a
+            call b3_damage
+            GET p_9F, $29
+            ld c, a
+            GET p_A1, $15
+            and c
+            jr z, .s
+            ld hl, z_4A
+            sla [hl]
+            inc hl
+            rl [hl]
+.s:         ld a, $0A
+            jp b3_subt
+b3_garlic:  GET p_A1, $15                   ; $19 garlic: undead only
+            bit 7, a
+            jp nz, b3_mdmg
+            jp b3_ineff
+b3_elixir:  call b3_resthp                  ; $1A / $1B elixir
+            call b3_restmp
+            jp b3_nodmg
+b3_ultima:  ld a, 1                         ; $1C ultima
+            ld [z_46], a
+            GET p_9F, $26
+            ld c, a
+            GET p_9F, 8
+            and 2
+            ld a, c
+            jr z, .b
+            srl a
+.b:         ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            call b3_hits
+            ld a, [z_48]
+            ld hl, z_46
+            add a, [hl]
+            ld [z_52], a
+            ld a, [z_48 + 1]
+            adc a, 0
+            ld [z_52 + 1], a
+            call b3_mevade
+            ld a, [z_48]
+            ld [z_54], a
+            ld a, [z_48 + 1]
+            ld [z_54 + 1], a
+            ld a, [z_54]
+            ld b, a
+            ld a, [z_52]
+            sub b
+            ld [z_48], a
+            ld a, [z_54 + 1]
+            ld b, a
+            ld a, [z_52 + 1]
+            sbc a, b
+            ld [z_48 + 1], a
+            jr nc, .p
+            xor a
+            ld [z_48], a
+            ld [z_48 + 1], a
+.p:         ld hl, z_48
+            inc [hl]
+            jr nz, .q
+            inc hl
+            inc [hl]
+.q:         GET p_9F, $27
+            ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            ld [z_46], a
+            ld [z_46 + 1], a
+            call b3_damage
+            ld a, $0A
+            jp b3_subt
+b3_selfd:   xor a                           ; $1D self-destruct: only below max HP
+            ld [z_4A], a
+            ld [z_4A + 1], a
+            GET p_9F, $0A
+            ld c, a
+            inc hl
+            ld b, [hl]
+            GET p_9F, $0E
+            ld e, a
+            inc hl
+            ld d, [hl]
+            ld a, c
+            sub e
+            ld a, b
+            sbc a, d
+            jr nc, .no
+            GET p_9F, $25
+            ld [z_48], a
+            GET p_9F, $27
+            ld [z_44], a
+            xor a
+            ld [z_44 + 1], a
+            ld [z_46 + 1], a
+            ld a, 2
+            ld [b_7fde], a
+            GET p_A1, 2
+            ld [z_46], a
+            call b3_damage
+            ld a, $0A
+            jp b3_subt
+.no:        xor a
+            ld [z_E4], a
+            jp b3_ineff
+b3_ether:   call b3_restmp                  ; $1E ether
+            jp b3_nodmg
+b3_intspr:  GET p_9F, $29                   ; $1F intellect / spirit: record + $12 + p2 = p1
+            add a, $12
+            ld c, a
+            GET p_9F, $28
+            push af
+            AT p_A1, 0
+            ld b, 0
+            add hl, bc
+            pop af
+            ld [hl], a
+            ld a, c
+            add a, $4E
+            call b3_queue
+            ld a, $E6
+            call b3_queue
+            jp b3_nodmg
+b3_imbibe:  AT p_A1, 1                      ; $20 imbibe: evasion % - 1, then berserk
+            dec [hl]
+            jp b3_berserk
+b3_bow:     call b3_mcalc                   ; $21 bow, boulders, meteor
+            ld a, $0A
+            jp b3_subt
+
+; HL / DE -> BC (FF2's divide: 0 when either is 0)
+b3_div:     ld bc, 0
+            ld a, h
+            or l
+            ret z
+            ld a, d
+            or e
+            ret z
+            ld b, h
+            ld c, l
+            ld hl, 0
+            ld a, 16
+            ld [z_4C], a
+.l:         sla c
+            rl b
+            rl l
+            rl h
+            ld a, l
+            sub e
+            ld [z_4C + 1], a
+            ld a, h
+            sbc a, d
+            jr c, .n
+            ld h, a
+            ld a, [z_4C + 1]
+            ld l, a
+            inc c
+.n:         ld a, [z_4C]
+            dec a
+            ld [z_4C], a
+            jr nz, .l
+            ret
