@@ -114,6 +114,11 @@ level_load: call lcd_off
             call cells_init
             call ring_init
             call obj_level_init
+            ld hl, hud_load                 ; the HUD (DoHUD_Main) as an object, as the original
+            ld a, OBJB
+            call obj_new
+            ld a, 1
+            ldh [rSVBK], a
             call oam_init
             call bank_plr
             call plr_init

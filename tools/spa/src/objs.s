@@ -4,7 +4,6 @@ section bank 8, $4000
 ; object structures' program pointers to them); the object's RAM keeps the original offsets (oz).
 ; Programs run in this bank (hbank); the bank-0 services they call give it back.
 
-OBJB       = 8
 
 ; ---- Obj03: path swapper (Obj03_Load). Entry +8: the mode (0 toggle, 1 plane 0, 2 plane 1, 3 / 4 by
 ; the direction crossed); entry +6: the other end of its Y span
@@ -1335,4 +1334,175 @@ ngp_3D3106: ld de, 0
 .draw:      call o_anim
             jp bad_coll
 
+; ---- the HUD (DoHUD_Main, story mode: ShowHUD_Time, ShowHUD_Rings, ShowHUDLifes): sprites at fixed
+; screen places; the lives at the screen's bottom (NGPC y 148: 8 lines higher on the GBC's 144)
+HEXNUM     = $39D4A4               ; HexNumSprites: 0-F
+HUDNUM     = $39D890               ; HUDNumbers: 0-9 (the zero rings' flash)
+HUDRING    = $28FC                 ; HUDRingSprPtrs: the ring icon's 4 frames, 6 apart
+HUDCOLON   = $02D2                 ; Spr_000A_02D2: ':'
+HUDLIFE    = $2898                 ; Spr_0197_2898: Sonic's life icon
+hud_load:   ld hl, 8
+            xor a
+            call o_pal
+            ld hl, 0
+            ld a, 1
+            call o_pal
+            ld e, $18
+            ld a, $14
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       ld a, $27                       ; the time: M:SS at (15, 15)
+            call og8
+            ld [hud_pal], a
+            ld a, 15
+            ld [o_sy], a
+            xor a
+            ld [o_sy + 1], a
+            ld a, [lvl_time]
+            ld l, a
+            ld a, [lvl_time + 1]
+            ld h, a
+            ld c, 30
+            call div16                      ; HL = seconds
+            ld c, 60
+            call div16                      ; HL = minutes, A = seconds
+            push af
+            ld a, l
+            cp 10
+            jr c, .m
+            ld a, 9
+.m:         ld c, 15
+            call hud_hex
+            ld de, HUDCOLON
+            ld c, 23
+            call hud_spr
+            pop af
+            ld l, a
+            ld h, 0
+            ld c, 10
+            call div16
+            push af
+            ld a, l
+            ld c, 31
+            call hud_hex
+            pop af
+            ld c, 39
+            call hud_hex
+            ld a, 31                        ; the rings: icon at (15, 31), 3 digits from 23
+            ld [o_sy], a
+            ld a, [fc_tick]
+            and $0C
+            srl a
+            srl a
+            ld c, a
+            add a, a
+            add a, c
+            add a, a                        ; 6 x frame
+            ld e, a
+            ld d, 0
+            ld hl, HUDRING
+            add hl, de
+            ld d, h
+            ld e, l
+            ld c, 15
+            call hud_spr
+            ld a, [rings]
+            ld l, a
+            ld a, [rings + 1]
+            ld h, a
+            or l
+            jr nz, .rn
+            ld a, [fc_tick]                 ; none: the counter flashes red (HUDNumbers, palette +0D)
+            bit 4, a
+            jr z, .rn
+            ld a, 1
+            ld [hud_red], a
+.rn:        ld c, 100
+            call div16
+            push af
+            ld a, l
+            ld c, 23
+            call hud_dig
+            pop af
+            ld l, a
+            ld h, 0
+            ld c, 10
+            call div16
+            push af
+            ld a, l
+            ld c, 31
+            call hud_dig
+            pop af
+            ld c, 39
+            call hud_dig
+            xor a
+            ld [hud_red], a
+            ld a, $28                       ; the lives: icon (15, 140), the count at 27
+            call og8
+            ld [hud_pal], a
+            ld a, 140
+            ld [o_sy], a
+            ld de, HUDLIFE
+            ld c, 15
+            call hud_spr
+            ld a, [lives]
+            bit 7, a
+            jr z, .l
+            xor a
+.l:         cp 10
+            jr c, .l9
+            ld a, 9
+.l9:        ld c, 27
+            jp hud_hex
+; digit A at x C (red HUDNumbers when hud_red)
+hud_dig:    ld b, a
+            ld a, [hud_red]
+            and a
+            ld a, b
+            jr z, hud_hex
+            ld hl, HUDNUM & $FFFF
+            ld b, HUDNUM >> 16
+            push bc
+            call o_ptr4
+            pop bc
+            ld d, h
+            ld e, l
+            jr hud_spr
+; hex digit A (HexNumSprites) at x C
+hud_hex:    ld hl, HEXNUM & $FFFF
+            ld b, HEXNUM >> 16
+            push bc
+            call o_ptr4
+            pop bc
+            ld d, h
+            ld e, l
+; sprite DE at (C, o_sy), the HUD's flags and palette
+hud_spr:    ld a, c
+            ld [o_sx], a
+            xor a
+            ld [o_sx + 1], a
+            ld a, [hud_pal]
+            ld c, a
+            ld a, $18
+            jp o_putspr
+; HL / C -> HL, A = the rest
+div16:      xor a
+            ld b, 16
+.d:         add hl, hl
+            rla
+            jr c, .s
+            cp c
+            jr c, .n
+.s:         sub c
+            inc l
+.n:         dec b
+            jr nz, .d
+            ret
+
 objs_end:
+
+section wram, $C300
+hud_pal:    ds 1
+hud_red:    ds 1

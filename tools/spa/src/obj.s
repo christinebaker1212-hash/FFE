@@ -90,9 +90,13 @@ obj_level_init:
             xor a
             ld [sprq_n], a
             ld [pal_dirty], a
-            ld hl, pal_ids
-            ld b, 12
-.pz:        ld [hl+], a
+            ld hl, pal_ids                  ; (4 x: id $FFFF, no users)
+            ld b, 4
+.pz:        ld a, $FF
+            ld [hl+], a
+            ld [hl+], a
+            xor a
+            ld [hl+], a
             dec b
             jr nz, .pz
             ld a, [cur_level]               ; LVLOBJS: the 13 lists' addresses

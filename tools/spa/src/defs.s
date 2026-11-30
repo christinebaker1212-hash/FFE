@@ -44,3 +44,4 @@ HB_ROLL    = $93A4
 HB_SPDASH  = $93AA
 HB_SPATK   = $93B0
 HB_CROUCH  = $93B6
+OBJB       = 8                     ; the object programs' bank (objs.s)
