@@ -253,6 +253,15 @@ gr_frame:   ld a, [gr_cur]
             ld l, 0
             ld b, [hl]                      ; line 0's colours
             inc hl
+            ldh a, [rLY]                    ; (a late V-Blank, drawing begun: not written this
+            cp 144                          ;   frame; Lot Check: palettes only outside mode 3)
+            jr nc, .w
+.sk:        inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .sk
+            jr .lyc
 .w:         ld a, [hl+]
             ldh [rBCPS], a
             ld a, [hl+]
@@ -261,7 +270,7 @@ gr_frame:   ld a, [gr_cur]
             ldh [rBCPD], a
             dec b
             jr nz, .w
-            ld a, [hl]                      ; the first entry's line
+.lyc:       ld a, [hl]                      ; the first entry's line
             ldh [rLYC], a
             ld a, l
             ld [gr_ptr], a
@@ -277,36 +286,30 @@ gr_frame:   ld a, [gr_cur]
             ldh [rIE], a
             ret
 
-; STAT: on the LYC hit (the line before the entry's) only the H-Blank interrupt is armed; in that
-; H-Blank the entry's colours are written, LYC set to the next entry's line and LYC armed again (no
-; waiting in the handler)
+; STAT (LYC, the line before the entry's): the entry read while that line is fetched, then its
+; H-Blank awaited and the colours written at its start (at most GR_WMAX: they end within H-Blank
+; and the next line's OAM scan, never in drawing time); LYC set to the next entry's line ($FF:
+; none). Entered late (H-Blank already begun): a fresh H-Blank, a line later
 stat_isr:   push af
-            ldh a, [rSTAT]
-            bit 3, a
-            jr nz, .hb
-            ld a, $08                       ; (mode 0 source only)
-            ldh [rSTAT], a
-            pop af
-            reti
-.hb:        push bc
+            push bc
             push hl
             ld hl, gr_ptr
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            ldh a, [rLY]                    ; (late, past this entry's line: a fresh H-Blank
-            cp [hl]                         ;   first, a line later; never a write the
-            jr z, .go                       ;   hardware would drop in drawing time)
-.w3:        ldh a, [rSTAT]
+            inc hl                          ; (its line)
+            ld b, [hl]
+            inc hl
+            ldh a, [rSTAT]
+            and 3
+            jr nz, .w0
+.w3:        ldh a, [rSTAT]                  ; (late: this H-Blank's start is gone)
             and 3
             cp 3
             jr nz, .w3
 .w0:        ldh a, [rSTAT]
             and 3
             jr nz, .w0
-.go:        inc hl                          ; (its line)
-            ld b, [hl]
-            inc hl
 .wr:        ld a, [hl+]
             ldh [rBCPS], a
             ld a, [hl+]
@@ -317,8 +320,6 @@ stat_isr:   push af
             jr nz, .wr
             ld a, [hl]                      ; the next entry's line ($FF: none)
             ldh [rLYC], a
-            ld a, $40
-            ldh [rSTAT], a
             ld a, l
             ld [gr_ptr], a
             ld a, h
@@ -538,7 +539,17 @@ wait_frame: call wait_vbl
 read_pad:   push bc
             push de
             call .rd
-            ld a, [menu_snd]                ; (menus: FF2's cursor sounds: the confirm sound for
+            ld a, [pad]                     ; A + B + Select + Start: a soft reset (Lot Check)
+            and $0F
+            cp $0F
+            jr nz, .nsr
+            ldh a, [is_cgb]                 ; (start reads A: $11 on a Color)
+            and a
+            ld a, $01
+            jr z, .sr
+            ld a, $11
+.sr:        jp start
+.nsr:       ld a, [menu_snd]                ; (menus: FF2's cursor sounds: the confirm sound for
             and a                           ;   A / B (0E/905E), the move sound for a direction)
             jr z, .ns
             ld a, [pad_new]
