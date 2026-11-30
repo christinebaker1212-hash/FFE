@@ -501,6 +501,9 @@ ld_entry:   ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
             ld a, [hl]
             bit 1, a
             jr nz, .load                    ; always active
+            ld a, T_LOADALL                 ; (test builds: objects in view load too)
+            and a
+            jr nz, .load
             ld a, [ld_e + 2]                ; X - camera X + 64 < 288: in view
             ld hl, ncam_x
             sub [hl]

@@ -3641,6 +3641,296 @@ blk26_seg:  ld a, $47
             ld a, $44
             jp os16
 
+; ---- Obj28: Secret Plant small blocks (Obj28_Load): four in a row 16 px apart (to the left with entry
+; +6); stood on, 10 steps later they sink, block n by 16 (n + 1) px over 53 steps (-$4C 8.8 a step), a
+; staircase; solid ($0F, $09 once moving)
+BLK28SCR   = $3DAAAF
+ngp_3DA896: ld e, $10
+            ld a, $14
+            call os8
+            ld de, $2000
+            ld a, $0E
+            call os16
+            call o_ent
+            ld de, $10
+            ld a, [t_ent + 6]
+            and a
+            jr z, .p
+            ld de, -$10
+.p:         ld a, $18
+            call os16
+            ld de, 0
+            ld a, $1C
+            call os16
+            ld a, $1A
+            call os16
+            ld a, $3E
+            call os16
+            ld c, 1
+.ch:        push bc
+            ld hl, blk28_c
+            call o_new
+            pop bc
+            jr c, .nc
+            ld hl, $10
+            add hl, de
+            ld [hl], c
+.nc:        inc c
+            ld a, c
+            cp 4
+            jr nz, .ch
+            ld e, 0
+            ld a, $0C
+            call os8
+            ld a, $43
+            call os8
+            ld a, $44
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $40
+            call os16
+            ld hl, .a
+            ld a, OBJB
+            call obj_setprg
+.a:         call o_anim                     ; waiting to be stood on
+            ld a, $43
+            call og8
+            dec a
+            jr z, .go
+            call plr_on
+            jr nc, blk28_tail
+.go:        ld e, 10
+            ld a, $42
+            call os8
+            ld e, 1
+            ld a, $44
+            call os8
+            ld hl, .b
+            ld a, OBJB
+            call obj_setprg
+            jr blk28_tail
+.b:         call o_anim
+            ld a, $42
+            call ozf
+            dec [hl]
+            jr nz, blk28_tail
+            ld e, 1
+            ld a, $0C
+            call os8
+            ld de, -$4C
+            ld a, $1C
+            call os16
+            ld e, $35
+            ld a, $42
+            call os8
+            ld hl, .c
+            ld a, OBJB
+            call obj_setprg
+            jr blk28_tail
+.c:         ld e, 0                         ; (sinking: +0C 1 for one step at each change)
+            ld a, $0C
+            call os8
+            ld hl, .d
+            ld a, OBJB
+            call obj_setprg
+.d:         call o_anim
+            ld a, $1C
+            call og16
+            ld b, h
+            ld c, l
+            ld a, $3E
+            call og16
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld b, d
+            ld c, e
+            ld a, $40
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $15
+            call blk26_set
+            ld a, $42
+            call ozf
+            dec [hl]
+            jr nz, blk28_tail
+            ld e, 1
+            ld a, $0C
+            call os8
+            ld de, $F000
+            ld a, $3E
+            call os16
+            ld a, $40
+            call og16
+            ld de, -$10
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld hl, .e
+            ld a, OBJB
+            call obj_setprg
+            jr blk28_tail
+.e:         ld e, 0
+            ld a, $0C
+            call os8
+            ld hl, .f
+            ld a, OBJB
+            call obj_setprg
+.f:         call o_anim
+blk28_tail: call blk28_pb
+            jp obj_offkill
+blk28_pb:   ld a, $44                       ; (sub_3DAA8A)
+            call og8
+            and a
+            ld a, $0F
+            jr z, .f
+            ld a, $09
+.f:         jp pb_add
+; the player stands on this object (word_6748 = IZ) -> carry
+plr_on:     ld a, [P_40]
+            ld b, a
+            ldh a, [oz]
+            cp b
+            jr nz, .n
+            ld a, [P_40 + 1]
+            ld b, a
+            ldh a, [oz + 1]
+            cp b
+            jr nz, .n
+            scf
+            ret
+.n:         and a
+            ret
+; the other three (+10 = n): X = the parent's + n x 16
+blk28_c:    ld e, $10
+            ld a, $14
+            call os8
+            ld de, $2000
+            ld a, $0E
+            call os16
+            ld hl, BLK28SCR & $FFFF
+            ld b, BLK28SCR >> 16
+            call o_script
+            ld hl, $9F
+            xor a
+            call o_pal
+            call blk28_par
+            ld de, $16
+            add hl, de
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            ld a, $16
+            call os16
+            ld a, $10                       ; X = parent X + parent +18 x n
+            call og8
+            ld c, a
+            call blk28_par
+            ld de, $18
+            add hl, de
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            call blk28_par
+            push de
+            ld de, $12
+            add hl, de
+            pop de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+.m:         add hl, de
+            dec c
+            jr nz, .m
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld e, 0
+            ld a, $44
+            call os8
+            ld hl, .a
+            ld a, OBJB
+            call obj_setprg
+.a:         call blk28_live
+            call o_anim
+            call plr_on
+            jr nc, .k
+            call blk28_par
+            ld de, $43
+            add hl, de
+            ld [hl], 1
+.k:         call blk28_par
+            ld de, $0C
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, blk28_pb
+            ld e, 1
+            ld a, $44
+            call os8
+            ld hl, .b
+            ld a, OBJB
+            call obj_setprg
+            jr blk28_pb
+.b:         call blk28_live
+            call o_anim
+            call blk28_par                  ; Y = parent base + parent +3E x (n + 1)
+            ld de, $3E
+            add hl, de
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            ld a, $10
+            call og8
+            inc a
+            ld c, a
+            ld hl, 0
+.m2:        add hl, de
+            dec c
+            jr nz, .m2
+            ld b, h
+            ld c, l
+            push bc
+            call blk28_par
+            ld de, $40
+            add hl, de
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            pop bc
+            ld a, $15
+            call blk26_set
+            call blk28_par
+            ld de, $0C
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, blk28_pb
+            ld hl, .c
+            ld a, OBJB
+            call obj_setprg
+            jr blk28_pb
+.c:         call blk28_live
+            call o_anim
+            jr blk28_pb
+blk28_par:  ld a, 8                         ; the parent -> HL
+            jp og16
+blk28_live: call blk28_par                  ; (the parent gone: gone too)
+            ld a, [hl+]
+            or [hl]
+            ret nz
+            pop hl
+            jp obj_kill
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
