@@ -139,6 +139,40 @@ def gb_idx(ix):
     return bytes(out)
 
 
+def obj_index(rom, index):
+    """the level's objects for the loader (LoadObjects), GB-ready: $4000 screens across, down; $4002
+    the screens' lists (64 a row, 2-byte offsets, 0 none); a list: count, its first slot, then per
+    object X (2), Y (2), 1 when always active (its structure's +8 bit 1), the entry's address (3)"""
+    b = bytearray(0x4000)
+    o = rom.ptr(LVLOBJLIST + 4 * index)
+    w, h = rom.b[o], rom.b[o + 1]
+    assert w <= 64 and h <= 16
+    b[0], b[1] = w, h
+    pos = 2 + 2 * 64 * h
+    done = {}
+    for k in range(w * h):
+        off = rom.u16(o + 2 + 2 * k)
+        if not off:
+            continue
+        if off not in done:
+            p = o + 2 + off
+            n = rom.b[p + 1]
+            done[off] = 0x4000 + pos
+            b[pos], b[pos + 1] = n, rom.b[p]
+            pos += 2
+            for j in range(n):
+                e = p + 2 + 10 * j
+                st = rom.u32(OBJPTRLIST + 4 * (rom.b[e] - 1)) - 0x200000
+                a = e + 0x200000
+                b[pos:pos + 8] = rom.b[e + 2:e + 6] + bytes([(rom.b[st + 8] >> 1) & 1, a & 255, (a >> 8) & 255, a >> 16])
+                pos += 8
+        x, y = k % w, k // w
+        q = 2 + 2 * (64 * y + x)
+        b[q:q + 2] = bytes([done[off] & 255, done[off] >> 8])
+    assert pos <= 0x4000
+    return b
+
+
 def wall_cells(rom, index):
     """the cells of the level's breakable walls (Obj1C: entry +6 blocks of 32 x 32 from its X, Y,
     stepping by +7: 0 right, 1 up, 2 left, 3 down)"""
@@ -192,7 +226,7 @@ def level_banks(rom, index, bank0):
     for k, v in rel.items():
         v = bytearray(v)
         if k == 0:                                   # (the header's bank numbers)
-            for o in (8, 9, 10, 11):
+            for o in (8, 9, 10, 11, 0x52):
                 v[o] += bank0
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
@@ -293,6 +327,8 @@ def _level_banks(rom, index, bank0):
             o = 0x1200 + 64 * k + 16 * f
             rb[o:o + 16] = gb_idx(ix)
     banks[ring_bank] = rb
+    banks[ring_bank + 1] = obj_index(rom, index)
+    hdr[0x52] = ring_bank + 1
     hdr[8] = mb_bank
     hdr[9] = cell_bank
     hdr[10] = coll_bank
@@ -354,7 +390,7 @@ def main():
     syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0,
+            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}

@@ -12,6 +12,7 @@ section bank 0, obj2_end
 
 FC         = $DE00
 FC_N       = 48
+FCH        = $DF80                ; (WRAM 6) the hint table: 64 FC numbers ($FF none)
 FC_OWN0    = $D200
 UPQ        = $D300
 UPQ_N      = 32
@@ -64,7 +65,30 @@ coll_find:  ld a, COLL_BANK
 ; fc_get: sprite DE (collection offset) -> A = its frame number (carry: not ready / not drawable)
 fc_get:     ld a, 6
             ldh [rSVBK], a
-            ld hl, FC                       ; cached?
+            ld a, e                         ; the hint table (FCH: 64 entries by (E >> 1) ^ D): the
+            rrca                            ;   entry last found for this sprite, if still it
+            xor d
+            and $3F
+            add a, low(FCH)
+            ld l, a
+            ld h, high(FCH)
+            ld [fc_hp], a
+            ld a, [hl]
+            cp FC_N
+            jr nc, .scan
+            ld c, a
+            call fc_ent
+            ld a, [hl+]
+            cp e
+            jr nz, .scan
+            ld a, [hl]
+            cp d
+            jr nz, .scan
+            ld a, FC_N
+            sub c
+            ld b, a
+            jr .hit
+.scan:      ld hl, FC                       ; cached?
             ld b, FC_N
 .f:         ld a, [hl+]
             cp e
@@ -72,7 +96,15 @@ fc_get:     ld a, 6
             ld a, [hl]
             cp d
             jr nz, .n
-            inc hl                          ; found: stamp, ready?
+            ld a, [fc_hp]                   ; (the hint)
+            push hl
+            ld l, a
+            ld h, high(FCH)
+            ld a, FC_N
+            sub b
+            ld [hl], a
+            pop hl
+.hit:       inc hl                          ; found: stamp, ready?
             inc hl
             ld a, [hl+]
             ld c, a
@@ -134,6 +166,14 @@ fc_new:     push de
             ret c
             call fc_slot                    ; a free FC entry (evicting the oldest) -> HL, A = number
             ret c
+            push hl                         ; (the hint)
+            ld b, a
+            ld a, [fc_hp]
+            ld l, a
+            ld h, high(FCH)
+            ld [hl], b
+            pop hl
+            ld a, b
             push af
             ld a, e
             ld [hl+], a
@@ -505,198 +545,418 @@ fc_upload:  ld a, [upq_n]
 
 ; ---- the OAM after Sonic: each request's frame, if ready (DE = the next OAM entry)
 spr_objs:   ld a, [sprq_n]
-            and a
+            ld hl, SPRQ
+; the requests (so_n = A) at HL (one page) into OAM at DE
+spr_q:      and a
             ret z
             ld [so_n], a
+            ld a, l
+            ld [so_qb], a
+            ld a, h
+            ld [so_qb + 1], a
             xor a
             ld [so_i], a
 .r:         ld a, e
             cp 160
             ret nc
-            push de
-            ld a, 4                         ; the request -> so_q (8 bytes)
+            push de                         ; (the OAM pointer)
+            ld a, 4
             ldh [rSVBK], a
+            ld a, [so_qb]
+            ld l, a
+            ld a, [so_qb + 1]
+            ld h, a
             ld a, [so_i]
             add a, a
             add a, a
             add a, a
+            add a, l
             ld l, a
-            ld h, high(SPRQ)
-            ld de, so_q
-            ld b, 8
-.cp:        ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .cp
-            ld a, [so_q]
+            ld a, [hl+]                     ; the sprite
+            ldh [s_spr], a
+            ld a, [hl+]
+            ldh [s_spr + 1], a
+            ld a, [hl+]                     ; X -> BC, Y -> DE
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
             ld e, a
-            ld a, [so_q + 1]
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]                     ; flags: H (bit 7), V (bit 6)
+            ldh [s_fl], a
+            ld a, [hl]                      ; the palette
+            and 7
+            ldh [s_attr], a
+            ld hl, 64                       ; (more than 64 px off the screen: nothing to show, no
+            add hl, bc                      ;   frame to load: X + 64 >= 160 + 128)
+            ld a, h
+            and a
+            jr z, .xo
+            dec a
+            jr nz, .off
+            ld a, l
+            cp 32
+            jr nc, .off
+.xo:        ld hl, 64
+            add hl, de
+            ld a, h
+            and a
+            jr z, .yo
+            dec a
+            jr nz, .off
+            ld a, l
+            cp 16
+            jr nc, .off
+.yo:        ldh a, [s_fl]                   ; the cells' bases: Y + 16 + dy, or Y + 1 + ~dy (V);
+            bit 6, a                        ;   X + 8 + dx, or X + 1 + ~dx (H)
+            ld hl, 16
+            ld a, 0
+            jr z, .v
+            ld l, 1
+            dec a
+.v:         ldh [s_ym], a
+            add hl, de
+            ld a, l
+            ldh [s_yl], a
+            ld a, h
+            ldh [s_yh], a
+            ldh a, [s_fl]
+            bit 7, a
+            ld hl, 8
+            ld a, 0
+            jr z, .hf
+            ld l, 1
+            dec a
+.hf:        ldh [s_xm], a
+            add hl, bc
+            ld a, l
+            ldh [s_xl], a
+            ld a, h
+            ldh [s_xh], a
+            ldh a, [s_spr]
+            ld e, a
+            ldh a, [s_spr + 1]
             ld d, a
             call fc_get                     ; -> A frame (carry: not ready)
-            push af
+            jr c, .off
+            call fc_ent                     ; (WRAM 6) the frame: cell, count, bank, address
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            and $7F
+            ldh [s_cnt], a
+            inc hl
+            ld a, [hl+]
+            ld [MBC5_BANKL], a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ldh a, [s_attr]                 ; the attribute: palette, flips (H: bit 5, V: bit 6),
+            ld b, a                         ;   VRAM bank
+            ldh a, [s_fl]
+            bit 7, a
+            jr z, .a1
+            set 5, b
+.a1:        bit 6, a
+            jr z, .a2
+            set 6, b
+.a2:
+            ld a, c                         ; tile: cell < 64: 2 c (bank 0), else 2 (c - 64) + 32
+            cp 64
+            jr c, .t0
+            sub 64 - 16
+            set 3, b
+.t0:        add a, a
+            ldh [s_tile], a
+            ld a, b
+            ldh [s_attr], a
             ld a, 1
             ldh [rSVBK], a
-            pop af
             pop de
-            jr c, .nx
-            call so_emit
+.c:         ld a, e
+            cp 160
+            jr nc, .nx
+            ldh a, [s_ym]                   ; y = base + (dy ^ mask): 1-159
+            xor [hl]
+            inc hl
+            ld c, a
+            ldh a, [s_yl]
+            add a, c
+            ld b, a
+            ldh a, [s_yh]
+            adc a, 0
+            bit 7, c
+            jr z, .y1
+            dec a
+.y1:        jr nz, .sk1
+            ld a, b
+            dec a
+            cp 159
+            jr nc, .sk1
+            ld a, b
+            ld [de], a
+            ldh a, [s_xm]                   ; x = base + (dx ^ mask): 1-167
+            xor [hl]
+            inc hl
+            ld c, a
+            ldh a, [s_xl]
+            add a, c
+            ld b, a
+            ldh a, [s_xh]
+            adc a, 0
+            bit 7, c
+            jr z, .x1
+            dec a
+.x1:        jr nz, .sk
+            ld a, b
+            dec a
+            cp 167
+            jr nc, .sk
+            inc e
+            ld a, b
+            ld [de], a
+            inc e
+            ldh a, [s_tile]
+            ld [de], a
+            inc e
+            ldh a, [s_attr]
+            ld [de], a
+            inc e
+            jr .sk
+.sk1:       inc hl
+.sk:        ldh a, [s_tile]                 ; the next cell (cell 64: VRAM bank 1, tile 32)
+            add a, 2
+            cp 128
+            jr nz, .t
+            ldh a, [s_attr]
+            set 3, a
+            ldh [s_attr], a
+            ld a, 32
+.t:         ldh [s_tile], a
+            ldh a, [s_cnt]
+            dec a
+            ldh [s_cnt], a
+            jr nz, .c
+            jr .nx2
+.off:       ld a, 1
+            ldh [rSVBK], a
+            pop de
+.nx2:
 .nx:        ld hl, so_i
             inc [hl]
             ld a, [so_n]
             cp [hl]
             jr nz, .r
             ret
-; frame A of request so_q into OAM at DE
-so_emit:    push de
+
+; ---- the HUD's sprites (objs.s hud_load fills HUDQ with hud_qn requests; hq_put marks the changed ones
+; in hud_pd): a request's frame shows once it is ready (until then the one before it: no blank digit
+; while a new one uploads); the shown frames are kept (stamped) every step; their OAM entries (HUDOAM,
+; hud_on bytes; per request hud_off, hud_len) are rebuilt only for a changed request
+hud_go:     ld a, 6
+            ldh [rSVBK], a
+            ld hl, hud_fn                   ; the shown frames kept
+            ld b, HUD_N
+.st:        ld a, [hl+]
+            cp FC_N
+            jr nc, .sn
+            push hl
+            call fc_ent
+            ld a, l
+            add a, 4
+            ld l, a
+            ldh a, [fc_tick]
+            ld [hl], a
+            pop hl
+.sn:        dec b
+            jr nz, .st
+            xor a
+            ld [hud_i], a
+.l:         ld a, [hud_i]                   ; the marked requests
+            ld c, a
+            add a, low(hud_pd)
+            ld l, a
+            ld h, high(hud_pd)
+            ld a, [hl]
+            and a
+            jr z, .nx
+            ld a, c
+            add a, a
+            add a, a
+            add a, a
+            ld c, a
+            add a, low(HUDQ)
+            ld e, a
+            ld d, high(HUDQ)                ; DE = wanted
+            ld a, c
+            add a, low(HUDB)
+            ld l, a
+            ld h, high(HUDB)                ; HL = shown
+            ld a, [de]
+            cp [hl]
+            jr nz, .new
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            dec e
+            dec l
+            jr z, .take
+.new:       push de                         ; another sprite: once ready
+            push hl
+            ld a, [de]
+            ld c, a
+            inc e
+            ld a, [de]
+            ld d, a
+            ld e, c
+            call fc_get
+            pop hl
+            pop de
+            jr c, .nx                       ; (not ready: the shown one kept, still marked)
             ld b, a
+            push hl
+            ld a, [hud_i]
+            add a, low(hud_fn)
+            ld l, a
+            ld h, high(hud_fn)
+            ld [hl], b
+            pop hl
+.take:      ld b, 8                         ; into HUDB, unmarked, its OAM entries rebuilt
+.cp:        ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .cp
+            ld a, [hud_i]
+            ld c, a
+            add a, low(hud_pd)
+            ld l, a
+            ld h, high(hud_pd)
+            ld [hl], 0
+            ld a, [hud_on]                  ; (none built yet: all of them)
+            and a
+            jr z, .all
+            ld a, c                         ; this one in place: the same length, or all again
+            add a, low(hud_off)
+            ld l, a
+            ld h, high(hud_off)
+            ld a, [hl]
+            add a, low(HUDOAM)
+            ld e, a
+            ld d, high(HUDOAM)
+            push de
+            ld a, c
+            add a, a
+            add a, a
+            add a, a
+            add a, low(HUDB)
+            ld l, a
+            ld h, high(HUDB)
+            ld a, 1
+            call spr_q
             ld a, 6
             ldh [rSVBK], a
-            ld a, b
-            call fc_ent
-            inc hl
-            inc hl
-            ld a, [hl+]
-            ld [so_cell], a
-            ld a, [hl+]                     ; (count | ready)
-            and $7F
-            ld [so_cnt], a
-            inc hl
-            ld a, [hl+]                     ; (bank)
+            pop bc
+            ld a, e
+            sub c
             ld b, a
-            ld a, [hl+]
-            ld h, [hl]
+            ld a, [hud_i]
+            add a, low(hud_len)
             ld l, a
-            ld a, b
-            ld [MBC5_BANKL], a
-            ld a, 1
+            ld h, high(hud_len)
+            ld a, [hl]
+            cp b
+            jr nz, .all
+.nx:        ld hl, hud_i
+            inc [hl]
+            ld a, [hl]
+            cp HUD_N
+            jr nz, .l
+.x:         ld a, 4
             ldh [rSVBK], a
-            pop de
-.c:         ld a, e
-            cp 160
-            ret nc
-            ld a, [hl+]                     ; dy (V: -(dy + 16)), dx (H: -(dx + 8))
-            ld b, a
-            ld a, [hl+]
+            jp rbank
+.all:       ld de, HUDOAM                   ; every request again, each one's place and length kept
+            xor a
+            ld [hud_j], a
+.a:         ld a, [hud_j]
             ld c, a
-            push hl
-            ld a, [so_q + 6]
-            bit 6, a
-            jr z, .v
-            ld a, b
-            add a, 16
-            cpl
-            inc a
-            ld b, a
-.v:         ld a, [so_q + 6]
-            bit 7, a
-            jr z, .h
+            add a, low(hud_off)
+            ld l, a
+            ld h, high(hud_off)
+            ld a, e
+            sub low(HUDOAM)
+            ld [hl], a
+            push de
             ld a, c
-            add a, 8
-            cpl
-            inc a
-            ld c, a
-.h:         ld a, b                         ; y = request y + dy + 16 (on screen: 1-159)
-            rla
-            sbc a, a
-            ld h, a
-            ld l, b
-            ld a, [so_q + 4]
-            add a, l
-            ld l, a
-            ld a, [so_q + 5]
-            adc a, h
-            ld h, a
-            ld a, l
-            add a, 16
-            ld l, a
-            jr nc, .y2
-            inc h
-.y2:        ld a, h
-            and a
-            jr nz, .sk
-            ld a, l
-            and a
-            jr z, .sk
-            cp 160
-            jr nc, .sk
-            ldh [t_oy], a
-            ld a, c                         ; x = request x + dx + 8 (1-167)
-            rla
-            sbc a, a
-            ld h, a
-            ld l, c
-            ld a, [so_q + 2]
-            add a, l
-            ld l, a
-            ld a, [so_q + 3]
-            adc a, h
-            ld h, a
-            ld a, l
-            add a, 8
-            ld l, a
-            jr nc, .x2
-            inc h
-.x2:        ld a, h
-            and a
-            jr nz, .sk
-            ld a, l
-            and a
-            jr z, .sk
-            cp 168
-            jr nc, .sk
-            ld c, a
-            ldh a, [t_oy]
-            ld [de], a
-            inc de
-            ld a, c
-            ld [de], a
-            inc de
-            ld a, [so_cell]                 ; tile: cell < 64: 2 c (bank 0), else 2 (c - 64) + 32
-            cp 64
-            jr nc, .t1
             add a, a
-            ld b, 0
-            jr .tt
-.t1:        sub 64
             add a, a
-            add a, 32
-            ld b, $08
-.tt:        ld [de], a
-            inc de
-            ld a, [so_q + 6]                ; attribute: palette, VRAM bank, flips
-            ld c, 0
-            bit 7, a
-            jr z, .a1
-            set 5, c
-.a1:        bit 6, a
-            jr z, .a2
-            set 6, c
-.a2:        ld a, [so_q + 7]
-            and 7
-            or c
-            or b
-            ld [de], a
-            inc de
-.sk:        pop hl
-            ld a, [so_cell]
-            inc a
-            ld [so_cell], a
-            ld a, [so_cnt]
-            dec a
-            ld [so_cnt], a
-            jr nz, .c
-            ret
+            add a, a
+            add a, low(HUDB)
+            ld l, a
+            ld h, high(HUDB)
+            ld a, 1
+            call spr_q
+            pop bc
+            ld a, e
+            sub c
+            ld b, a
+            ld a, [hud_j]
+            add a, low(hud_len)
+            ld l, a
+            ld h, high(hud_len)
+            ld [hl], b
+            ld hl, hud_j
+            inc [hl]
+            ld a, [hl]
+            cp HUD_N
+            jr nz, .a
+            ld a, e
+            sub low(HUDOAM)
+            ld [hud_on], a
+            ld a, 6
+            ldh [rSVBK], a
+            jr .nx
+; the HUD's state at a level's start: nothing shown
+hud_reset:  ld hl, HUDB
+            ld b, HUD_N * 8
+            ld a, $FF
+.b:         ld [hl+], a
+            dec b
+            jr nz, .b
+            ld hl, hud_fn
+            ld b, HUD_N
+.f:         ld [hl+], a
+            dec b
+            jr nz, .f
+            ld hl, HUDQ
+            ld b, HUD_N * 8
+.q:         ld [hl+], a
+            dec b
+            jr nz, .q
+            ld [hud_lt], a
+            ld [hud_lt + 1], a
+            ld [hud_rk], a
+            ld [hud_rk + 1], a
+            ld [hud_lk], a
+            ld a, 29
+            ld [hud_fr], a
+            xor a
+            ld [hud_on], a
+            jp rbank
 
 ospr_end:
 
 section wram, $C6C8
 so_n:       ds 1
 so_i:       ds 1
-so_q:       ds 8
-so_cell:    ds 1
-so_cnt:     ds 1
+so_qb:      ds 2
 fc_num:     ds 2
+fc_hp:      ds 1
 fc_sb:      ds 1
 fc_sa:      ds 2
 fc_cnt:     ds 1
@@ -708,5 +968,28 @@ fc_old:     ds 1
 fc_oage:    ds 1
 upq_n:      ds 1
 
+section wram, $C1C0
+hud_fn:     ds HUD_N
+hud_pd:     ds HUD_N
+hud_off:    ds HUD_N
+hud_len:    ds HUD_N
+hud_i:      ds 1
+hud_j:      ds 1
+hud_on:     ds 1
+hud_qn:     ds 1
+
 section hram, $FFED
 fc_tick:    ds 1
+
+section hram, $FFF0
+s_spr:      ds 2
+s_fl:       ds 1
+s_attr:     ds 1
+s_ym:       ds 1
+s_yl:       ds 1
+s_yh:       ds 1
+s_xm:       ds 1
+s_xl:       ds 1
+s_xh:       ds 1
+s_tile:     ds 1
+s_cnt:      ds 1

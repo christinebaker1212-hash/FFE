@@ -1351,46 +1351,33 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld e, $18
             ld a, $14
             call os8
+            call hud_reset
             ld hl, .run
             ld a, OBJB
             jp obj_setprg
+; (the digits' sprites are worked out only when the values change: hud_dt time, hud_dr rings, hud_dl
+; lives; the requests go to HUDQ, ospr.s hud_go shows them)
 .run:       ld a, $27                       ; the time: M:SS at (15, 15)
             call og8
             ld [hud_pal], a
+            xor a
+            ld [hud_qn], a
+            ld [o_sy + 1], a
+            call hud_tm
             ld a, 15
             ld [o_sy], a
-            xor a
-            ld [o_sy + 1], a
-            ld a, [lvl_time]
-            ld l, a
-            ld a, [lvl_time + 1]
-            ld h, a
-            ld c, 30
-            call div16                      ; HL = seconds
-            ld c, 60
-            call div16                      ; HL = minutes, A = seconds
-            push af
-            ld a, l
-            cp 10
-            jr c, .m
-            ld a, 9
-.m:         ld c, 15
-            call hud_hex
+            ld hl, hud_dt
+            ld c, 15
+            call hud_q
             ld de, HUDCOLON
             ld c, 23
-            call hud_spr
-            pop af
-            ld l, a
-            ld h, 0
-            ld c, 10
-            call div16
-            push af
-            ld a, l
+            call hq_put
+            ld hl, hud_dt + 2
             ld c, 31
-            call hud_hex
-            pop af
+            call hud_q
+            ld hl, hud_dt + 4
             ld c, 39
-            call hud_hex
+            call hud_q
             ld a, 31                        ; the rings: icon at (15, 31), 3 digits from 23
             ld [o_sy], a
             ld a, [fc_tick]
@@ -1408,7 +1395,9 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld d, h
             ld e, l
             ld c, 15
-            call hud_spr
+            call hq_put
+            xor a
+            ld [hud_red], a
             ld a, [rings]
             ld l, a
             ld a, [rings + 1]
@@ -1425,12 +1414,77 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             call og8
             ld [hud_pal], a
             pop hl
-.rn:        ld c, 100
-            call div16
+.rn:        call hud_rg
+            ld hl, hud_dr
+            ld c, 23
+            call hud_q
+            ld hl, hud_dr + 2
+            ld c, 31
+            call hud_q
+            ld hl, hud_dr + 4
+            ld c, 39
+            call hud_q
+            xor a
+            ld [hud_pal], a                 ; the lives: icon (15, 140), the count at 27; palette id 0
+            ld a, 140                       ;   (Sonic's part 1: GBC OBJ palette 0)
+            ld [o_sy], a
+            ld de, HUDLIFE
+            ld c, 15
+            call hq_put
+            call hud_lv
+            ld hl, hud_dl
+            ld c, 27
+            call hud_q
+            jp hud_go
+; the request for the sprite at [HL] at x C
+hud_q:      ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            jp hq_put
+; the time's digits when the time changed (one step on: only the frame of the second counts on)
+hud_tm:     ld a, [lvl_time]
+            ld l, a
+            ld a, [lvl_time + 1]
+            ld h, a
+            ld a, [hud_lt]
+            ld e, a
+            ld a, [hud_lt + 1]
+            ld d, a
+            ld a, l
+            ld [hud_lt], a
+            ld a, h
+            ld [hud_lt + 1], a
+            ld a, l
+            cp e
+            jr nz, .n
+            ld a, h
+            cp d
+            ret z
+.n:         inc de
+            ld a, l
+            cp e
+            jr nz, .f
+            ld a, h
+            cp d
+            jr nz, .f
+            ld a, [hud_fr]
+            inc a
+            ld [hud_fr], a
+            cp 30
+            ret c
+.f:         ld c, 30
+            call div16                      ; HL = seconds, A = the step in the second
+            ld [hud_fr], a
+            ld c, 60
+            call div16                      ; HL = minutes, A = seconds
             push af
             ld a, l
-            ld c, 23
-            call hud_dig
+            cp 10
+            jr c, .m
+            ld a, 9
+.m:         call hud_hexp
+            ld hl, hud_dt
+            call hud_st
             pop af
             ld l, a
             ld h, 0
@@ -1438,60 +1492,85 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             call div16
             push af
             ld a, l
-            ld c, 31
-            call hud_dig
+            call hud_hexp
+            ld hl, hud_dt + 2
+            call hud_st
             pop af
-            ld c, 39
-            call hud_dig
-            xor a
-            ld [hud_red], a
-            ld [hud_pal], a                 ; the lives: icon (15, 140), the count at 27; palette id 0
-                                            ;   (Sonic's part 1: GBC OBJ palette 0)
-            ld a, 140
-            ld [o_sy], a
-            ld de, HUDLIFE
-            ld c, 15
-            call hud_spr
-            ld a, [lives]
+            call hud_hexp
+            ld hl, hud_dt + 4
+hud_st:     ld [hl], e
+            inc hl
+            ld [hl], d
+            ret
+; the rings' digits when the count or the red changed (HL = the count)
+hud_rg:     ld a, [hud_red]
+            ld b, a
+            ld a, [hud_rr]
+            cp b
+            jr nz, .c
+            ld a, [hud_rk]
+            cp l
+            jr nz, .c
+            ld a, [hud_rk + 1]
+            cp h
+            ret z
+.c:         ld a, b
+            ld [hud_rr], a
+            ld a, l
+            ld [hud_rk], a
+            ld a, h
+            ld [hud_rk + 1], a
+            ld c, 100
+            call div16
+            push af
+            ld a, l
+            call hud_dgp
+            ld hl, hud_dr
+            call hud_st
+            pop af
+            ld l, a
+            ld h, 0
+            ld c, 10
+            call div16
+            push af
+            ld a, l
+            call hud_dgp
+            ld hl, hud_dr + 2
+            call hud_st
+            pop af
+            call hud_dgp
+            ld hl, hud_dr + 4
+            jr hud_st
+; the lives' digit when they changed
+hud_lv:     ld a, [lives]
+            ld hl, hud_lk
+            cp [hl]
+            ret z
+            ld [hl], a
             bit 7, a
             jr z, .l
             xor a
 .l:         cp 10
             jr c, .l9
             ld a, 9
-.l9:        ld c, 27
-            jp hud_hex
-; digit A at x C (red HUDNumbers when hud_red)
-hud_dig:    ld b, a
+.l9:        call hud_hexp
+            ld hl, hud_dl
+            jr hud_st
+; digit A -> DE: HUDNumbers when red, else HexNumSprites
+hud_dgp:    ld b, a
             ld a, [hud_red]
             and a
             ld a, b
-            jr z, hud_hex
+            jr z, hud_hexp
             ld hl, HUDNUM & $FFFF
             ld b, HUDNUM >> 16
-            push bc
-            call o_ptr4
-            pop bc
-            ld d, h
-            ld e, l
-            jr hud_spr
-; hex digit A (HexNumSprites) at x C
-hud_hex:    ld hl, HEXNUM & $FFFF
+            jr hud_p
+hud_hexp:   ld hl, HEXNUM & $FFFF
             ld b, HEXNUM >> 16
-            push bc
-            call o_ptr4
-            pop bc
+hud_p:      call o_ptr4
             ld d, h
             ld e, l
-; sprite DE at (C, o_sy), the HUD's flags and palette
-hud_spr:    ld a, c
-            ld [o_sx], a
-            xor a
-            ld [o_sx + 1], a
-            ld a, [hud_pal]
-            ld c, a
-            ld a, $18
-            jp o_putspr
+            ret
 ; HL / C -> HL, A = the rest
 div16:      xor a
             ld b, 16
@@ -5057,3 +5136,11 @@ p29_n:      ds 1
 wtr_lvl:    ds 2                            ; curWaterLevel (0: none)
 hud_pal:    ds 1
 hud_red:    ds 1
+hud_lt:     ds 2
+hud_fr:     ds 1
+hud_dt:     ds 6
+hud_rk:     ds 2
+hud_rr:     ds 1
+hud_dr:     ds 6
+hud_lk:     ds 1
+hud_dl:     ds 2

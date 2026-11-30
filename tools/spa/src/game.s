@@ -35,6 +35,9 @@ level_load: call lcd_off
             ld [ctr_a + 1], a
             ld [ctr_b], a
             ld [ctr_b + 1], a
+            ld hl, HBC                      ; (the hit box cache: no keys)
+            ld bc, 128
+            call memclr
             ld hl, $C100                    ; work RAM of the level: view, player, collision, sprites
             ld bc, $0500
             call memclr
@@ -156,35 +159,52 @@ level_load: call lcd_off
 
 ; ---- the game step
 game_loop:  call wait_vbl
+            call prof_go
             call hd_pause
+            call prof_mk
             call hram_dma                   ; the step's VRAM work, in the V-Blank
             call pal_vbl
+            call prof_mk
             call spr_upload
+            call prof_mk
             call fc_upload
+            call prof_mk
             call flush
+            call prof_mk
             call hd_resume
+            call prof_mk
             call map_copy                   ; (after every general DMA: one would stop it)
             call set_scroll
+            call prof_mk
             call read_pad
             call bank_plr
             call pad_ngp
             call plr_frame
+            call prof_mk
             call bank0x
             ld hl, fc_tick
             inc [hl]
             call obj_tick
+            call prof_mk
             call ring_coll
+            call prof_mk
             call ring_anim
+            call prof_mk
             call time_tick
+            call prof_mk
             call lvl_tick
+            call prof_mk
             ld a, [lvl_state]               ; the act cleared (sub_39EA85: 4): the next level
             cp 4
             jr z, .clear
             call death_chk
             jr c, .next
             call scroll_cells
+            call prof_mk
             call spr_build
-            jr game_loop
+            call prof_mk
+            call prof_end
+            jp game_loop
 .clear:     ld a, [cur_level]
             inc a
             cp N_LEVELS
@@ -199,6 +219,61 @@ game_loop:  call wait_vbl
             jp z, level_load
             jp game_start
 
+; ---- test builds (--prof): each stage of the step records the line (LY) and V-Blank count it ended on;
+; the last 64 steps are kept in WRAM 7 at $D100 (32 steps, 64 bytes each: pairs LY, V-Blank count; $DA00: per object program
+; 64 x (address, bank, 0, lines, steps))
+prof_go:    ld a, T_PROF
+            and a
+            ret z
+            xor a
+            ld [prof_i], a
+prof_mk:    ld a, T_PROF
+            and a
+            ret z
+            ld a, [prof_i]
+            cp 18
+            ret nc
+            inc a
+            ld [prof_i], a
+            dec a
+            add a, a
+            add a, low(prof_t)
+            ld l, a
+            ld h, high(prof_t)
+            ldh a, [rLY]
+            ld [hl+], a
+            ldh a, [vbl_cnt]
+            ld [hl], a
+            ret
+prof_end:   ld a, T_PROF
+            and a
+            ret z
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [prof_r]
+            inc a
+            and 31
+            ld [prof_r], a
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $D100
+            add hl, de
+            ld de, prof_t
+            ld b, 36
+.c:         ld a, [de]
+            inc de
+            ld [hl+], a
+            dec b
+            jr nz, .c
+            ld a, 1
+            ldh [rSVBK], a
+            ret
 ; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes)
 ; GlobalTimer (+1 a step) and the level's own counters (LvlInit_SP1 / SP2: loc_3DA2D1, word_6930 mod
 ; $F8 and word_6932 mod $C0; LvlInit_CC: loc_3E3106, word_6930 mod 160)
@@ -332,4 +407,9 @@ lvl_time:   ds 2                            ; LevelTime (steps)
 lvl_state:  ds 1
 g_timer:    ds 2                            ; GlobalTimer
 ctr_a:      ds 2                            ; word_6930, word_6932
-ctr_b:      ds 2                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
+ctr_b:      ds 2
+prof_i:     ds 1
+prof_r:     ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
+
+section wram, $C780
+prof_t:     ds 36                           ; (test builds' stage times)

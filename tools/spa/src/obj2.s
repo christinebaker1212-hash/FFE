@@ -141,13 +141,43 @@ an_next:    call an_map
 an_tab:     dw an_end, an_sprw, an_jump, an_wait, an_sprfp, an_cp1, an_cp2, an_cp4, an_frame
             dw an_call, an_cond, an_sound, an_plr, an_pal, an_sprf
 ; the script pointer an_p mapped -> HL
-an_map:     ld a, [an_p + 2]
+an_map:     ld a, [an_p + 2]               ; (the last mapping kept while an_p is the same)
             ld b, a
             ld a, [an_p]
             ld l, a
             ld a, [an_p + 1]
             ld h, a
-            jp ngp_map
+            ld a, [an_ck]
+            cp l
+            jr nz, .m
+            ld a, [an_ck + 1]
+            cp h
+            jr nz, .m
+            ld a, [an_ck + 2]
+            cp b
+            jr nz, .m
+            ld a, [an_cb]
+            ld [MBC5_BANKL], a
+            ldh [dbank], a
+            ld a, [an_ch]
+            ld l, a
+            ld a, [an_ch + 1]
+            ld h, a
+            ret
+.m:         ld a, l
+            ld [an_ck], a
+            ld a, h
+            ld [an_ck + 1], a
+            ld a, b
+            ld [an_ck + 2], a
+            call ngp_map
+            ldh a, [dbank]
+            ld [an_cb], a
+            ld a, l
+            ld [an_ch], a
+            ld a, h
+            ld [an_ch + 1], a
+            ret
 ; the command's byte A (offset) -> A (the command at an_p; map again)
 an_b:       push af
             call an_map
@@ -978,7 +1008,123 @@ hb_check:   ld a, [hb_a + 2]
             ld a, [hb_b + 2]
             and a
             ret z
-            ld a, [hb_a]
+            ld hl, hb_a                     ; (far apart: no overlap; the lists' radii, hb_rad)
+            call hb_rad
+            ld a, d
+            ld [hb_rr], a
+            ld a, e
+            ld [hb_rr + 1], a
+            ld de, hb_la                    ; (its box count and single box kept)
+            call .cp5
+            ld hl, hb_b
+            call hb_rad
+            push de
+            ld de, hb_lb
+            call .cp5
+            pop de
+            ld a, [hb_rr]
+            ld b, a
+            push de
+            ld hl, hb_ax
+            call .far
+            pop de
+            ret nc
+            ld a, [hb_rr + 1]
+            ld b, a
+            ld d, e
+            ld hl, hb_ax + 2
+            call .far
+            ret nc
+            ld a, [hb_la]                   ; one box each, radii known: relative 8-bit intervals
+            dec a
+            ld b, a
+            ld a, [hb_lb]
+            dec a
+            or b
+            jr nz, .go
+            ld a, [hb_rr]
+            inc a
+            jr z, .go
+            ld a, [hb_rr + 1]
+            inc a
+            jr z, .go
+            ld a, [hb_ax + 4]               ; X: A's interval -> hb_iv, B's -> DE
+            rla
+            ld hl, hb_la + 1
+            call hb_ivx
+            call .kiv
+            ld a, [hb_bx + 4]
+            rla
+            ld hl, hb_lb + 1
+            call hb_ivx
+            ld hl, hb_ax
+            call hb_ovl
+            ret nc
+            ld a, [hb_ax + 4]               ; Y (mirrored: bit 6)
+            rla
+            rla
+            ld hl, hb_la + 2
+            call hb_ivy
+            call .kiv
+            ld a, [hb_bx + 4]
+            rla
+            rla
+            ld hl, hb_lb + 2
+            call hb_ivy
+            ld hl, hb_ax + 2
+            jp hb_ovl
+.kiv:       ld a, d                         ; (A's interval kept)
+            ld [hb_iv], a
+            ld a, e
+            ld [hb_iv + 1], a
+            ret
+.cp5:       ld b, 5
+.c5:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c5
+            ret
+; |[HL] - [HL + 8]| <= B + D (radii; $FF: unknown): carry (they may overlap)
+.far:       ld a, b
+            cp $FF
+            jr z, .yes
+            ld a, d
+            cp $FF
+            jr z, .yes
+            add a, b
+            ld b, a                         ; B = the sum (<= 254)
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]                      ; DE = A's
+            ld a, l
+            add a, 7
+            ld l, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a                         ; HL = B's
+            ld a, e
+            sub l
+            ld e, a
+            ld a, d
+            sbc h
+            jr nc, .pos
+            cpl                             ; (negative: negate)
+            ld d, a
+            ld a, e
+            cpl
+            ld e, a
+            inc de
+            ld a, d
+.pos:       and a
+            ret nz                          ; (256 or more apart: carry clear)
+            ld a, b
+            cp e                            ; (sum < distance: carry, then clear)
+            ccf
+            ret
+.yes:       scf
+            ret
+.go:        ld a, [hb_a]
             ld [hb_pa], a
             ld a, [hb_a + 1]
             ld [hb_pa + 1], a
@@ -1015,6 +1161,291 @@ hb_next:    ld a, [hl]
             ret nc
             inc [hl]
             ret
+; X interval of the box at [HL] (start, size at [HL + 2]), carry = mirrored -> D = lo, E = hi
+; (GetHitBoxCoords: [s, s + w - 1], mirrored [-s - w, -s - 1])
+hb_ivx:     ld b, [hl]
+            inc hl
+            inc hl
+            ld c, [hl]
+            jr c, .m
+            ld a, b
+            ld d, a
+            add a, c
+            dec a
+            ld e, a
+            jr hb_ivs
+.m:         ld a, b
+            cpl
+            ld e, a
+            sub c
+            inc a
+            ld d, a
+            jr hb_ivs
+; Y interval: [s, s + h - 1], mirrored [2 - s - h, 1 - s]
+hb_ivy:     ld b, [hl]
+            inc hl
+            inc hl
+            ld c, [hl]
+            jr c, .m
+            ld a, b
+            ld d, a
+            add a, c
+            dec a
+            ld e, a
+            jr hb_ivs
+.m:         ld a, b
+            cpl
+            inc a
+            inc a
+            ld e, a
+            sub c
+            inc a
+            ld d, a
+hb_ivs:     ret
+; A's interval (hb_iv) at [HL], B's (DE) at [HL + 8]: they overlap -> carry
+; (a0 - b1 <= pB - pA <= a1 - b0)
+hb_ovl:     ld a, [hl+]
+            ld c, a
+            ld b, [hl]                      ; BC = pA
+            ld a, l
+            add a, 7
+            ld l, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a                         ; HL = pB
+            ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc b
+            ld h, a                         ; HL = pB - pA
+            push hl
+            ld a, [hb_iv]                   ; HL - a0 + b1 >= 0
+            call .sub
+            ld a, e
+            call .add
+            pop bc
+            bit 7, h
+            jr z, .o1
+            and a
+            ret
+.o1:            ld a, [hb_iv + 1]               ; a1 - b0 - (pB - pA) >= 0
+            ld l, a
+            rla
+            sbc a, a
+            ld h, a
+            ld a, d
+            call .sub
+            ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc b
+            ld h, a
+            bit 7, h
+            scf
+            ret z
+            and a
+            ret
+.sub:       push de                         ; HL -= sext(A)
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            pop de
+            ret
+.add:       push de                         ; HL += sext(A)
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            add hl, de
+            pop de
+            ret
+; a box list's radii (HL = its 3-byte address) -> D (X), E (Y): every box of the list lies within
+; the radius of the position either way, mirrored or not; $FF when over 125 (16-entry cache at HBL)
+hb_rad:     ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld b, [hl]
+            ld a, e
+            rrca
+            rrca
+            xor d
+            xor b
+            and $0F
+            add a, a
+            add a, a
+            ld c, a
+            add a, a
+            add a, c                        ; 12 x slot
+            add a, low(HBL)
+            ld l, a
+            ld a, 0
+            adc a, high(HBL)
+            ld h, a
+            ld a, [hl+]
+            cp e
+            jr nz, .miss
+            ld a, [hl+]
+            cp d
+            jr nz, .miss
+            ld a, [hl+]
+            cp b
+            jr nz, .miss
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld e, a
+            ret                             ; (HL: the box count, then the single box)
+.miss:      ld a, e                         ; (the slot again)
+            rrca
+            rrca
+            xor d
+            xor b
+            and $0F
+            add a, a
+            add a, a
+            ld c, a
+            add a, a
+            add a, c
+            add a, low(HBL)
+            ld l, a
+            ld a, 0
+            adc a, high(HBL)
+            ld h, a
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], b
+            inc hl
+            push hl
+            ld h, d
+            ld l, e
+            call ngp_map
+            xor a
+            ld [hb_rx], a
+            ld [hb_ry], a
+            ld [hb_rc], a
+            ld a, 16
+            ld [hb_rn], a
+.l:         ld de, hb_t
+            ld c, 4
+.c:         call ngp_rd
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c
+            ld a, [hb_t]
+            cp $80
+            jr nz, .b
+            ld a, [hb_t + 1]
+            cp $80
+            jr z, .done
+.b:         ld a, [hb_rc]                   ; (the first box kept)
+            inc a
+            ld [hb_rc], a
+            dec a
+            jr nz, .b2
+            ld a, [hb_t]
+            ld [hb_r1b], a
+            ld a, [hb_t + 1]
+            ld [hb_r1b + 1], a
+            ld a, [hb_t + 2]
+            ld [hb_r1b + 2], a
+            ld a, [hb_t + 3]
+            ld [hb_r1b + 3], a
+.b2:        push hl
+            ld a, [hb_t]
+            ld b, a
+            ld a, [hb_t + 2]
+            ld c, a
+            call .r
+            ld hl, hb_rx
+            cp [hl]
+            jr c, .x
+            ld [hl], a
+.x:         ld a, [hb_t + 1]
+            ld b, a
+            ld a, [hb_t + 3]
+            ld c, a
+            call .r
+            ld hl, hb_ry
+            cp [hl]
+            jr c, .y
+            ld [hl], a
+.y:         pop hl
+            ld a, [hb_rn]
+            dec a
+            ld [hb_rn], a
+            jr nz, .l
+            ld a, $FF                       ; (a long list: unknown)
+            ld [hb_rx], a
+            ld [hb_ry], a
+.done:      pop hl
+            ld a, [hb_rx]
+            ld [hl+], a
+            ld d, a
+            ld a, [hb_ry]
+            ld [hl+], a
+            ld e, a
+            push hl
+            ld a, [hb_rc]
+            ld [hl+], a
+            ld a, [hb_r1b]
+            ld [hl+], a
+            ld a, [hb_r1b + 1]
+            ld [hl+], a
+            ld a, [hb_r1b + 2]
+            ld [hl+], a
+            ld a, [hb_r1b + 3]
+            ld [hl], a
+            pop hl
+            ret
+; B = start (signed), C = size -> A = max(|s|, |s + w|) + 2, $FF when over 125
+.r:         ld a, b
+            bit 7, a
+            jr z, .p
+            cpl
+            inc a
+            add a, c                        ; (s < 0: w - |s|; carry: >= 0)
+            jr c, .pp
+            cpl                             ; (negative: |w - |s|| <= |s|)
+            inc a
+            jr .m
+.pp:        ld e, a                         ; E = w - |s| >= 0
+            ld a, b
+            cpl
+            inc a                           ; A = |s|
+            cp e
+            jr nc, .m
+            ld a, e
+            jr .m
+.p:         add a, c                        ; (s >= 0: s + w >= s)
+            jr c, .big
+.m:         ld e, a                         ; (the larger of the two in A)
+            ld a, b
+            bit 7, a
+            jr z, .m2
+            cpl
+            inc a
+.m2:        cp e
+            jr nc, .m3
+            ld a, e
+.m3:        cp 126
+            jr nc, .big
+            add a, 2
+            ret
+.big:       ld a, $FF
+            ret
 ; GetHitBoxCoords: the box at the pointer [HL], position / flags [DE] (x 2, y 2, flags) -> [BC]:
 ; x0, x1, y0, y1 (16 bits each); carry clear at the end ($8080)
 hb_box:     push bc
@@ -1024,6 +1455,50 @@ hb_box:     push bc
             ld a, [hl+]
             ld d, a
             ld b, [hl]
+            ld a, e                         ; (a cache of 16 decoded boxes: key the pointer)
+            rrca
+            rrca
+            xor d
+            and $0F
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(HBC)
+            ld a, [hl+]
+            cp e
+            jr nz, .miss
+            ld a, [hl+]
+            cp d
+            jr nz, .miss
+            ld a, [hl+]
+            cp b
+            jr nz, .miss
+            inc hl
+            ld de, hb_t
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl]
+            ld [de], a
+            jr .got
+.miss:      ld a, l
+            and $F8
+            ld l, a
+            ld [hl], e
+            inc l
+            ld [hl], d
+            inc l
+            ld [hl], b
+            inc l
+            inc l
+            push hl
             ld h, d
             ld l, e
             call ngp_map
@@ -1034,7 +1509,16 @@ hb_box:     push bc
             inc de
             dec c
             jr nz, .c
-            pop de
+            pop hl
+            ld a, [hb_t]
+            ld [hl+], a
+            ld a, [hb_t + 1]
+            ld [hl+], a
+            ld a, [hb_t + 2]
+            ld [hl+], a
+            ld a, [hb_t + 3]
+            ld [hl], a
+.got:       pop de
             pop bc
             ld a, [hb_t]
             cp $80
@@ -1486,11 +1970,11 @@ obj_deact_gone:
             push hl
             call st_read
             pop hl
-            ld a, [t_st + 8]
+            ld a, [t_st + 8]                ; (st_read maps another bank: the caller's back)
             bit 0, a
-            ret nz
+            jr nz, .x
             set 2, [hl]
-            ret
+.x:         jp rbank
 
 ; ---- Plr_TakeHit: nothing while invulnerable / invincible / dead; a shield is lost; with no rings
 ; the player dies, else the rings are lost (ScatterRings: later) and Plr_Hurt; 150 frames
@@ -1546,6 +2030,9 @@ obj2_end:
 section wram, $C640
 score:      ds 4                            ; the score (sub_39CCEB)
 an_p:       ds 3
+an_ck:      ds 3
+an_cb:      ds 1
+an_ch:      ds 2
 an_f:       ds 1
 an_pl:      ds 1
 an_dx:      ds 1
@@ -1562,6 +2049,15 @@ pal_ids:    ds 12
 pa_id:      ds 2
 pal_dirty:  ds 1
 pal_buf:    ds 32
+hb_rr:      ds 2
+hb_rc:      ds 1
+hb_r1b:     ds 4
+hb_la:      ds 5
+hb_lb:      ds 5
+hb_iv:      ds 2
+hb_rx:      ds 1
+hb_ry:      ds 1
+hb_rn:      ds 1
 hb_a:       ds 3
 hb_ax:      ds 5
 hb_b:       ds 3

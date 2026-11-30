@@ -99,6 +99,10 @@ obj_level_init:
             ld [hl+], a
             dec b
             jr nz, .pz
+            ld a, [lvl_bank]                ; the object index's bank (level header $4052)
+            ld [MBC5_BANKL], a
+            ld a, [$4052]
+            ld [lv_oidx], a
             ld a, [cur_level]               ; LVLOBJS: the 13 lists' addresses
             add a, a
             add a, a
@@ -161,6 +165,7 @@ obj_tick:   call ngp_cam
             ld a, 4
             ldh [rSVBK], a
             call obj_load
+            call prof_mk
             xor a
             ld [sprq_n], a
             ld b, 0
@@ -175,9 +180,11 @@ obj_tick:   call ngp_cam
             ldh [oz], a
             ld a, h
             ldh [oz + 1], a
+            call prof_o0
             call obj_go
 .ret:       ld a, 4                         ; (KillObject comes back here)
             ldh [rSVBK], a
+            call prof_o1
 .nx:        ldh a, [oi]
             inc a
             ld b, a
@@ -187,6 +194,83 @@ obj_tick:   call ngp_cam
             ldh [rSVBK], a
             xor a
             ldh [hbank], a
+            ret
+; test builds (--prof): the object's program before its run, its lines added up by program
+prof_o0:    ld a, T_PROF
+            and a
+            ret z
+            ld a, l                         ; (HL = base + 1)
+            dec l
+            ld a, [hl+]
+            ld [po_a], a
+            ld a, [hl+]
+            ld [po_a + 1], a
+            ld a, [hl]
+            ld [po_a + 2], a
+            ldh a, [rLY]
+            ld [po_t], a
+            ret
+prof_o1:    ld a, T_PROF
+            and a
+            ret z
+            ldh a, [rLY]
+            ld hl, po_t
+            sub [hl]
+            jr nc, .p
+            add a, 154
+.p:         ld c, a                         ; C = lines
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, $DA00
+            ld b, 64
+.f:         ld a, [hl]                      ; (this program's entry, or a free one)
+            inc hl
+            or [hl]
+            dec hl
+            jr z, .new
+            ld a, [po_a]
+            cp [hl]
+            jr nz, .n
+            inc hl
+            ld a, [po_a + 1]
+            cp [hl]
+            dec hl
+            jr nz, .n
+            inc hl
+            inc hl
+            ld a, [po_a + 2]
+            cp [hl]
+            dec hl
+            dec hl
+            jr z, .add
+.n:         ld de, 8
+            add hl, de
+            dec b
+            jr nz, .f
+            jr .x
+.new:       ld a, [po_a]
+            ld [hl+], a
+            ld a, [po_a + 1]
+            ld [hl+], a
+            ld a, [po_a + 2]
+            ld [hl-], a
+            dec hl
+.add:       inc hl
+            inc hl
+            inc hl
+            inc hl
+            ld a, [hl]
+            add a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, 0
+            ld [hl+], a
+            inc [hl]
+            jr nz, .x
+            inc hl
+            inc [hl]
+.x:         ld a, 4
+            ldh [rSVBK], a
             ret
 ; slot oi -> HL = its base
 oi_base:    ldh a, [oi]
@@ -325,8 +409,6 @@ obj_load:   ld a, [ncam_x]                  ; centre screen: (cam + 80) / 192, (
             ld h, a
             call div192
             ld [ld_sx0], a
-            inc a
-            ld [ld_sx], a
             ld a, [ncam_y]
             add a, 76
             ld l, a
@@ -337,21 +419,25 @@ obj_load:   ld a, [ncam_x]                  ; centre screen: (cam + 80) / 192, (
             ld [ld_sy0], a
             inc a
             ld [ld_sy], a
+            call ob_bounds
+            ld a, [lv_oidx]                 ; the level's object index (build.py obj_index)
+            ld [MBC5_BANKL], a
             ld a, 3
             ld [ld_cy], a
 .y:         ld a, [ld_sy]
             ld c, a
-            ld a, [lol_h]
+            ld a, [$4001]
             dec a
             cp c
             jr c, .ny                       ; (row >= height, or below 0: $FF)
-            ld a, [ld_sx]
+            ld a, [ld_sx0]
+            inc a
             ld [ld_x], a
             ld a, 3
             ld [ld_cx], a
 .x:         ld a, [ld_x]
             ld b, a
-            ld a, [lol_w]
+            ld a, [$4000]
             dec a
             cp b
             jr c, .nx
@@ -376,130 +462,69 @@ div192:     ld b, 0
             jr .d
 .x:         ld a, b
             ret
-; one screen (ld_x, ld_sy): its list = lol + its offset
-ld_screen:  ld a, [ld_sy]                   ; the pointer: lol + 2 (y w + x)
-            ld e, a
-            ld a, [lol_w]
-            ld c, a
-            ld hl, 0
-            ld d, h
-.m:         add hl, de                      ; (y x w)
-            dec c
-            jr nz, .m
-            ld a, [ld_x]
-            ld e, a
-            add hl, de
-            add hl, hl
-            ld a, [lol]
-            add a, l
-            ld l, a
-            ld a, [lol + 1]
-            adc a, h
-            ld h, a
-            ld a, [lol + 2]
-            adc a, 0
-            ld b, a
-            push bc
-            push hl
-            call ngp_map
-            call ngp_rd                     ; the offset (0: none)
-            ld e, a
-            call ngp_rd
-            ld d, a
-            pop hl
-            pop bc
-            or e
-            ret z
-            ld a, [lol]                     ; the screen's list: lol + offset
-            add a, e
-            ld [ld_p], a
-            ld a, [lol + 1]
-            adc a, d
-            ld [ld_p + 1], a
-            ld a, [lol + 2]
-            adc a, 0
-            ld [ld_p + 2], a
-            ld b, a
-            ld a, [ld_p]
-            ld l, a
-            ld a, [ld_p + 1]
-            ld h, a
-            call ngp_map
-            call ngp_rd                     ; the first slot, the count
-            ld [ld_slot], a
-            call ngp_rd
-            and a
-            ret z
-            ld [ld_n], a
-            ld a, [ld_p]                    ; the entries: + 2
-            add a, 2
-            ld [ld_p], a
-            jr nc, .e
-            ld hl, ld_p + 1
-            inc [hl]
-            jr nz, .e
-            inc hl
-            inc [hl]
-.e:         call ld_entry
-            ld hl, ld_slot
-            inc [hl]
-            ld a, [ld_p]                    ; next: + 10
-            add a, 10
-            ld [ld_p], a
-            jr nc, .e2
-            ld hl, ld_p + 1
-            inc [hl]
-            jr nz, .e2
-            inc hl
-            inc [hl]
-.e2:        ld hl, ld_n
-            dec [hl]
-            jr nz, .e
-            ret
-; one level object (ld_p, slot ld_slot)
-ld_entry:   ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
-            ld l, a
-            ld h, high(LVLOBJF)
-            ld a, [hl]
-            and 5
-            ret nz
-            ld a, [ld_p + 2]                ; the entry: id, difficulty, X, Y, parameters
-            ld b, a
-            ld a, [ld_p]
-            ld l, a
-            ld a, [ld_p + 1]
-            ld h, a
-            call ngp_map
-            ld de, ld_e
-            ld c, 10
-.c:         call ngp_rd
-            ld [de], a
-            inc de
-            dec c
-            jr nz, .c
-            ld a, [ld_e]                    ; its structure: ObjectPtrList[id - 1] -> flags (+8)
-            dec a
+; one screen (ld_x, ld_sy) of the index: $4002 + 2 (64 y + x)
+ld_screen:  ld a, [ld_sy]
             ld l, a
             ld h, 0
             add hl, hl
             add hl, hl
-            ld de, OBJPTRLIST & $FFFF
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [ld_x]
+            add a, l
+            ld l, a
+            add hl, hl
+            ld de, $4002
             add hl, de
-            ld b, OBJPTRLIST >> 16
-            call ngp_map
-            call ngp_rd
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            or h
+            ret z
+            ld a, [hl+]                     ; count, first slot
+            ld [ld_n], a
+            ld a, [hl+]
+            ld [ld_slot], a
+.e:         ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
             ld e, a
-            call ngp_rd
-            ld d, a
-            call ngp_rd
-            ld b, a
-            ld h, d
-            ld l, e
-            ld de, 8
+            ld d, high(LVLOBJF)
+            ld a, [de]
+            and 5
+            jr nz, .nx
+            push hl
+            call ld_entry
+            pop hl
+.nx:        ld de, 8
             add hl, de
-            call ngp_map
+            ld a, [ld_slot]
+            inc a
+            ld [ld_slot], a
+            ld a, [ld_n]
+            dec a
+            ld [ld_n], a
+            jr nz, .e
+            ret
+; one level object at HL (X, Y, always active, the entry's address), slot ld_slot
+ld_entry:   ld a, [hl+]
+            ld [ld_e + 2], a
+            ld a, [hl+]
+            ld [ld_e + 3], a
+            ld a, [hl+]
+            ld [ld_e + 4], a
+            ld a, [hl+]
+            ld [ld_e + 5], a
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld [ld_p], a
+            ld a, [hl+]
+            ld [ld_p + 1], a
             ld a, [hl]
-            bit 1, a
+            ld [ld_p + 2], a
+            ld a, c
+            and a
             jr nz, .load                    ; always active
             ld a, T_LOADALL                 ; (test builds: objects in view load too)
             and a
@@ -539,7 +564,7 @@ ld_entry:   ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
 .load:      ld hl, obj_init
             xor a
             call obj_new
-            ret c
+            jr c, .bk
             ld hl, 8                        ; (the level's objects: no creator, depth 2)
             add hl, de
             xor a
@@ -563,6 +588,8 @@ ld_entry:   ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
             add hl, de
             ld a, [ld_slot]
             ld [hl], a
+.bk:        ld a, [lv_oidx]                 ; (the index's bank again)
+            ld [MBC5_BANKL], a
             ret
 
 ; ---- InitializeObj (a new level object's first step)
@@ -862,35 +889,85 @@ obj_offkill:
             call obj_deact
             jp obj_kill
 ; carry: off range
-obj_blk:    ld a, $12
+obj_blk:    ld a, $12                       ; (bounds from obj_load: ob_x0 <= X < ob_x1, unsigned)
             call ozf
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            call div192
-            ld b, a
-            ld a, [ld_sx0]
-            ld c, a
-            ld a, b
-            sub c
-            inc a
-            cp 3
-            ccf
+            ld de, ob_x0
+            call .in
             ret c
             ld a, $16
             call ozf
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            call div192
-            ld b, a
-            ld a, [ld_sy0]
+            ld de, ob_y0
+.in:        ld a, [de]                      ; HL < [DE]: carry (out)
+            inc de
             ld c, a
-            ld a, b
+            ld a, [de]
+            inc de
+            ld b, a
+            ld a, l
             sub c
-            inc a
-            cp 3
+            ld a, h
+            sbc b
+            ret c
+            ld a, [de]                      ; HL >= [DE + 2]: carry (out)
+            inc de
+            ld c, a
+            ld a, [de]
+            ld b, a
+            ld a, l
+            sub c
+            ld a, h
+            sbc b
             ccf
+            ret
+; A x 192 -> HL (A < 256)
+mul192:     ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, de
+            ret
+; the block bounds of the 3 x 3 screens round (ld_sx0, ld_sy0) -> ob_x0 .. ob_y1
+ob_bounds:  ld a, [ld_sx0]
+            ld hl, ob_x0
+            call .b
+            ld a, [ld_sy0]
+            ld hl, ob_y0
+.b:         push hl
+            push af
+            and a
+            jr z, .z
+            dec a
+            call mul192
+            jr .s
+.z:         ld hl, 0
+.s:         ld b, h
+            ld c, l
+            pop af
+            add a, 2
+            call mul192
+            ld d, h
+            ld e, l
+            pop hl
+            ld [hl], c
+            inc hl
+            ld [hl], b
+            inc hl
+            ld [hl], e
+            inc hl
+            ld [hl], d
             ret
 ; DeactivateObj: its level slot may load again
 obj_deact:  ld a, $3C
@@ -976,3 +1053,12 @@ section hram, $FFE8
 oz:         ds 2
 oi:         ds 1
 dbank:      ds 1
+
+section wram, $C7A8
+po_a:       ds 3
+lv_oidx:    ds 1
+ob_x0:      ds 2
+ob_x1:      ds 2
+ob_y0:      ds 2
+ob_y1:      ds 2
+po_t:       ds 1
