@@ -118,3 +118,17 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     menu. `tools/gb2n/rammap.py` lists the RAM sections and reports overlaps (0).
   - Next: Extras (Sound Test, Bestiary, Arena: they need the music engine, the battle data and
     the battle), Suspend (with the field), then milestone 3 (field).
+- 2026-11-30: **sound** (`src/snd.s`, `sound.py`): FF2's music driver (0D/9800-9C6C: update music,
+  init song, the song saved / restored, channel scripts, volume and pitch envelopes, APU updates)
+  written natively on FF2's own memory layout; its tables and all 31 songs from the user's ROM (NES
+  bank 13 $9800-$BFFF copied to ROM bank 6, the driver's bytes checked by SHA-1, the tables' places
+  read from its operands). `tools/gb2n/test/sndcheck.py` runs FF2's driver in py65 and the native
+  one in a test build: the driver's zero page and $6F00 page equal byte for byte for every song
+  after 1, 60, 600 and 3000 ticks (124 cases, 0 differ). Output through FF1's GB layer (zombie-mode
+  volume steps, triangle on the wave channel); FF2's menu sounds (move, confirm, error: fix:DB45,
+  DB2E, DE67) on square 2 with the NES sweep emulated; the timer at 60.0988 Hz. Recorded in SameBoy,
+  the songs' pitches match the NES reference (FF2's driver -> an NES APU model) at every sampled
+  point. Menus: the move sound on directions, the confirm sound on A / B, the error sound when an
+  action is refused. Extras: the Sound Test (31 songs). Strict checker 0 with music playing (the
+  gradient's H-Blank handler waits for a fresh H-Blank when started late; at most 3 colour writes a
+  line; portraits share their window's palette).

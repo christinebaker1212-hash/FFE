@@ -647,8 +647,13 @@ mus_script: call mus_rd
             call mus_jump
             jp mus_script
 .n6:        jr nz, mus_end
-            call mus_addr                   ; $FE jump
-            call mus_jump
+            call mus_rd                     ; $FE jump (FF2: the low byte through $C8, the high
+            ld [MZ + $C8], a                ;   byte straight to $C4; $C9 untouched)
+            call mus_rd
+            ld [MZ + $C4], a
+            ld a, [MZ + $C8]
+            ld [MZ + $C3], a
+            ld e, 0
             jp mus_script
 ; the next two bytes -> C8 / C9
 mus_addr:   call mus_rd
