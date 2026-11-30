@@ -183,13 +183,13 @@ obj_tick:   call ngp_cam
             ldh [oz], a
             ld a, h
             ldh [oz + 1], a
-            ld a, T_PROF                    ; (test builds: the object's lines)
+            ld a, T_PROFO                    ; (test builds: the object's lines)
             and a
             call nz, prof_o0
             call obj_go
 .ret:       ld a, 4                         ; (KillObject comes back here)
             ldh [rSVBK], a
-            ld a, T_PROF
+            ld a, T_PROFO
             and a
             call nz, prof_o1
 .nx:        ldh a, [oi]                     ; (the next slot: base + $80)
@@ -206,7 +206,7 @@ obj_tick:   call ngp_cam
             ldh [hbank], a
             ret
 ; test builds (--prof): the object's program before its run, its lines added up by program
-prof_o0:    ld a, T_PROF
+prof_o0:    ld a, T_PROFO
             and a
             ret z
             ld a, l                         ; (HL = base + 1)
@@ -220,7 +220,7 @@ prof_o0:    ld a, T_PROF
             ldh a, [rLY]
             ld [po_t], a
             ret
-prof_o1:    ld a, T_PROF
+prof_o1:    ld a, T_PROFO
             and a
             ret z
             ldh a, [rLY]

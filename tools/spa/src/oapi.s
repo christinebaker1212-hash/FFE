@@ -51,6 +51,26 @@ pb_add2:    ld c, a
             ld a, [pb_n]
             cp PB_N
             ret nc
+            push bc                         ; (the player beyond 64 px of the box's radius either
+            dec hl                          ;   way: no record; the box not decoded)
+            dec hl
+            call hb_rad
+            call rbank
+            push de
+            ld b, d
+            ld c, 64
+            ld a, $12
+            ld de, P_X
+            call hb_near
+            pop de
+            jr nc, .far
+            ld b, e
+            ld c, 64
+            ld a, $16
+            ld de, P_Y
+            call hb_near
+.far:       pop bc
+            ret nc
             ld a, $14
             ld l, a
             ldh a, [oz]

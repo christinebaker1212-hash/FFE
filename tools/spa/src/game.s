@@ -419,8 +419,8 @@ ref_chk:    ld a, 7
             ld [rc_c], a
             ld a, RW
             ld [rc_m], a
-.col:       ld a, [rc_r]                    ; MAP_SLOT + 2 ((r & 31) * 32 + (c & 31))
-            and 31
+.col:       ld a, [rc_r]                    ; the mirror at (r & 31) * 32 + (c & 31): MAPA bit 4
+            and 31                          ;   counted, bit 3 slot bit 8; MAPT slot low
             ld l, a
             ld h, 0
             add hl, hl
@@ -432,14 +432,13 @@ ref_chk:    ld a, 7
             and 31
             or l
             ld l, a
-            add hl, hl
             ld a, h
-            add a, high(MAP_SLOT)
+            add a, high(MAPT)
             ld h, a
-            ld a, [hl+]
-            ld e, a
+            ld e, [hl]
+            set 2, h
             ld a, [hl]
-            bit 6, a
+            bit 4, a
             jr z, .nx
             and 8
             rrca

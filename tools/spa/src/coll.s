@@ -116,23 +116,7 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             ld a, b
             sbc d
             jr nc, .none
-            ld a, [lvl_bank]                 ; the grid row (bank, address) at $4E00 + 3 row
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld l, c
-            ld h, 0
-            ld e, l
-            ld d, h
-            add hl, hl
-            add hl, de
-            ld de, $4E00
-            add hl, de
-            ld a, [hl+]
-            ld c, a
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ldh a, [c_x]                    ; + 2 (X >> 5)
+            ldh a, [c_x]                    ; DE = 2 (X >> 5)
             ld e, a
             ldh a, [c_x + 1]
             ld d, a
@@ -145,6 +129,44 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             srl d
             rr e
             res 0, e
+            ld a, [cb_r]                    ; (the last block looked up: its collision data again)
+            cp c
+            jr nz, .blk
+            ld a, [cb_x]
+            cp e
+            jr nz, .blk
+            ld a, [cb_x + 1]
+            cp d
+            jr nz, .blk
+            ld a, [cb_b]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [cb_hl]
+            ld l, a
+            ld a, [cb_hl + 1]
+            ld h, a
+            jr .rc
+.blk:       ld a, c
+            ld [cb_r], a
+            ld a, e
+            ld [cb_x], a
+            ld a, d
+            ld [cb_x + 1], a
+            ld a, [lvl_bank]                 ; the grid row (bank, address) at $4E00 + 3 row
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld l, c
+            ld h, 0
+            ld b, h
+            add hl, hl
+            add hl, bc
+            ld bc, $4E00
+            add hl, bc
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
             add hl, de
             ld a, c
             ldh [cur_rb], a
@@ -168,7 +190,13 @@ c_look:     ld a, [lv_h]                    ; y = height - 1 - c_y  (c_y >= heig
             add hl, hl
             add hl, hl
             add hl, hl
-            ldh a, [c_ty]                   ; row in the block = (y >> 3) & 3
+            ld a, l
+            ld [cb_hl], a
+            ld a, h
+            ld [cb_hl + 1], a
+            ldh a, [cur_rb]
+            ld [cb_b], a
+.rc:        ldh a, [c_ty]                   ; row in the block = (y >> 3) & 3
             rrca
             and $0C
             ld c, a
@@ -525,6 +553,10 @@ ck_ln:      ds 1
 lv_h:       ds 2
 lv_w:       ds 2
 lv_coll:    ds 1
+cb_r:       ds 1                ; (c_look: the last block: row, 2 column, collision bank, address)
+cb_x:       ds 2
+cb_b:       ds 1
+cb_hl:      ds 2
 
 section hram, $FF8C
 hbank:      ds 1

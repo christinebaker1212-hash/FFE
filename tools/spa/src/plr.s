@@ -40,6 +40,7 @@ plr_init:   ld hl, PL
             add hl, de
             dec b
             jr nz, .ck
+            ld [cb_r], a                    ; (no block: row $FF)
             ld a, $30                       ; the camera: the players screen position
             ld [scr_x], a
             ld a, 76

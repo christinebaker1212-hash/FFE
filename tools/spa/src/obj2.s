@@ -1185,11 +1185,11 @@ hb_check:   ld a, [hb_a + 2]
             ld a, h
             ld [hb_ea + 1], a
             ld a, l                         ; (A's entry kept while B is looked up)
-            sub 5
+            and $F8
             ld [hb_keep], a
             ld hl, hb_b
             call hb_rad
-            xor a
+            ld a, HB_NOKEEP
             ld [hb_keep], a
             ld a, l
             ld [hb_eb], a
@@ -1471,18 +1471,16 @@ hb_rad:     ld a, [hl+]
             ld a, [hl+]
             ld d, a
             ld b, [hl]
-            ld a, e                         ; (8 sets of 2 entries, 24 bytes each, all in one page)
+            ld a, e                         ; (12 sets of 2 entries, 8 bytes each, in HBL's page)
             rrca
             rrca
             xor d
             xor b
-            and 7
-            ld l, a
-            add a, a
-            add a, l
-            add a, a
-            add a, a
-            add a, a
+            and 15
+            cp 12
+            jr c, .s
+            sub 4
+.s:         swap a
             add a, low(HBL)
             ld l, a
             ld c, a                         ; C = the set
@@ -1500,9 +1498,9 @@ hb_rad:     ld a, [hl+]
             ld d, a
             ld a, [hl+]
             ld e, a
-            ret                             ; (HL: the box count, then the single box)
+            ret                             ; (HL: the box count, 0: not kept)
 .w2:        ld a, c
-            add a, 12
+            or 8
             ld l, a
             ld a, [hl+]
             cp e
@@ -1513,30 +1511,42 @@ hb_rad:     ld a, [hl+]
             ld a, [hl+]
             cp b
             jr z, .hit
-.miss:      ld a, [hb_keep]                 ; (hb_check's side A kept: its entry stays put)
+.miss:      ld a, [hb_keep]                 ; (hb_check's side A kept: its entry stays put; 4: none)
             sub c
             jr z, .in1                      ;   (A in way 0: the new one into way 1)
-            cp 12
+            cp 8
             jr z, .in0                      ;   (A in way 1: the new one over way 0)
-            push de                         ; way 0 moves to way 1, the new one into way 0
+            ld l, c                         ; way 0 moves to way 1, the new one into way 0
+            ld a, [hl+]
+            ld [hb_t], a
+            ld a, [hl+]
+            ld [hb_t + 1], a
+            ld a, [hl+]
+            ld [hb_t + 2], a
             push bc
-            ld l, c
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld c, a
+            ld a, l
+            or 8
+            ld l, a
+            dec l
             ld a, c
-            add a, 12
-            ld e, a
-            ld d, h
-            ld b, 12
-.mv:        ld a, [hl+]
-            ld [de], a
-            inc e
-            dec b
-            jr nz, .mv
+            ld [hl-], a
+            ld a, b
+            ld [hl-], a
+            ld a, [hb_t + 2]
+            ld [hl-], a
+            ld a, [hb_t + 1]
+            ld [hl-], a
+            ld a, [hb_t]
+            ld [hl], a
             pop bc
-            pop de
 .in0:       ld l, c
             jr .wr
 .in1:       ld a, c
-            add a, 12
+            or 8
             ld l, a
 .wr:        ld [hl], e
             inc hl
@@ -1551,7 +1561,6 @@ hb_rad:     ld a, [hl+]
             xor a
             ld [hb_rx], a
             ld [hb_ry], a
-            ld [hb_rc], a
             ld a, 16
             ld [hb_rn], a
 .l:         ld de, hb_t
@@ -1567,20 +1576,7 @@ hb_rad:     ld a, [hl+]
             ld a, [hb_t + 1]
             cp $80
             jr z, .done
-.b:         ld a, [hb_rc]                   ; (the first box kept)
-            inc a
-            ld [hb_rc], a
-            dec a
-            jr nz, .b2
-            ld a, [hb_t]
-            ld [hb_r1b], a
-            ld a, [hb_t + 1]
-            ld [hb_r1b + 1], a
-            ld a, [hb_t + 2]
-            ld [hb_r1b + 2], a
-            ld a, [hb_t + 3]
-            ld [hb_r1b + 3], a
-.b2:        push hl
+.b:         push hl
             ld a, [hb_t]
             ld b, a
             ld a, [hb_t + 2]
@@ -1614,18 +1610,7 @@ hb_rad:     ld a, [hl+]
             ld a, [hb_ry]
             ld [hl+], a
             ld e, a
-            push hl
-            ld a, [hb_rc]
-            ld [hl+], a
-            ld a, [hb_r1b]
-            ld [hl+], a
-            ld a, [hb_r1b + 1]
-            ld [hl+], a
-            ld a, [hb_r1b + 2]
-            ld [hl+], a
-            ld a, [hb_r1b + 3]
-            ld [hl], a
-            pop hl
+            ld [hl], 0                      ; (the count: the single-box fast path not used)
             ret
 ; B = start (signed), C = size -> A = max(|s|, |s + w|) + 2, $FF when over 125
 .r:         ld a, b
@@ -2005,7 +1990,7 @@ coll_gen:   ld [hb_po], a
             ld a, e
             ld [hb_rr + 1], a
             ld a, l
-            sub 5
+            and $F8
             ld [hb_keep], a
             ld a, [hb_po + 1]
             ld l, a
@@ -2017,7 +2002,7 @@ coll_gen:   ld [hb_po], a
             jr z, .no
             dec hl
             call hb_rad
-            xor a
+            ld a, HB_NOKEEP
             ld [hb_keep], a
             ld a, [hb_rr]                   ; X: |object - player| <= the radii's sum
             ld b, a
@@ -2039,11 +2024,13 @@ coll_gen:   ld [hb_po], a
             ld a, [hb_po + 1]
             call hb_plr
             jp hb_check
-.no:        xor a
+.no:        ld a, HB_NOKEEP
             ld [hb_keep], a
+            and a
             ret                             ; (carry clear)
 ; B, C: the radii ($FF unknown); the object's coordinate at +A, the player's at [DE]: carry when near
-.near:      ld l, a
+.near:
+hb_near:    ld l, a
             ld a, b
             inc a
             jr z, .yes
