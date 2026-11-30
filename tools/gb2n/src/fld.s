@@ -14,9 +14,9 @@
 FD_HDRSZ   = 8
 NPC_N      = 12
 
-section wram, $D800
+section wram, $D800           ; (shared) with the menus' RAM: loaded again after a menu
 tprop:      ds 256          ; tile properties of the 128 metatiles (FF2's $0400: $44, $45 pairs)
-section wram, $D900
+section wram, $D900           ; (shared)
 fmap:       ds 1024         ; the map's 32 x 32 metatiles (FF2's $7000)
 section wram, $DE00
 npc:        ds 16 * NPC_N   ; people (FF2's $7500 records: id, flags, dest x, y, x, y, sub x, y,

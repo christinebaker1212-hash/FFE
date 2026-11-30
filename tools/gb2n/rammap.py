@@ -1,5 +1,7 @@
 """RAM map of the FF2 native engine: every 'section wram / hram' of tools/gb2n/src with its size
-(ds lines; sizes from simple expressions and the constants it knows), overlaps reported.
+(ds lines; sizes from simple expressions and the constants it knows), overlaps reported. A section
+whose line says '(shared)' in its comment overlaps others on purpose (the field's map in the menus'
+RAM: the field loads it again after any menu) and is listed, not counted.
 
 usage: python3 tools/gb2n/rammap.py"""
 import os, re, glob
@@ -26,7 +28,7 @@ def main():
             t = l.split(';')[0].strip()
             m = re.match(r'section\s+(wram|hram)\s*,\s*(\S+)', t, re.I)
             if m:
-                cur = [os.path.basename(f), val(m.group(2)), 0, []]; secs.append(cur); continue
+                cur = [os.path.basename(f), val(m.group(2)), 0, [], '(shared)' in l]; secs.append(cur); continue
             if t.lower().startswith('section'):
                 cur = None; continue
             if cur is None: continue
@@ -38,8 +40,10 @@ def main():
     bad = 0
     for k, s in enumerate(secs):
         print('%04X-%04X %-10s %s' % (s[1], s[1] + s[2] - 1, s[0], ', '.join(x[0] or '?' for x in s[3])[:90]))
-        if k and secs[k - 1][1] + secs[k - 1][2] > s[1]:
-            print('   ** overlaps the section before'); bad += 1
+        for o in secs[:k]:
+            if o[1] + o[2] > s[1]:
+                if o[4] or s[4]: print('   (shared with %s)' % o[0])
+                else: print('   ** overlaps %s' % o[0]); bad += 1
     print('%d overlaps' % bad)
 
 
