@@ -4467,6 +4467,287 @@ vis_m:      ld a, $12
             add hl, de
             ret
 
+; ---- Obj2D: Secret Plant bullet train (Obj2D_Load): after entry +9 steps it runs along its tube at
+; entry +6 (8.8; down unless entry +8), growing a bullet each $600 of travel (up to 6, 6 px apart, the
+; attack box from o2D / o2E_HitboxList), jumps $2A on at the tube's end ($60) and shrinks the same way;
+; then back to its start after 60 steps
+O2DHB      = $3DAAC6               ; o2D_HitboxList / o2E_HitboxList
+O2EHB      = $3DAAE2
+O2DEND1    = $3DAF5E               ; HbAtk_3DAF5E / HbAtk_3DAF64
+O2DEND2    = $3DAF64
+O2DSPR     = $2A2E                 ; Spr_01B6_2A2E
+ngp_3DAB6C: ld hl, $129
+            xor a
+            call o_pal
+            call o_ent
+            ld a, [t_ent + 8]
+            ld e, a
+            ld a, $46
+            call os8
+            ld e, $10
+            ld a, $14
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $42
+            call os16
+            ld de, $600
+            ld a, $44
+            call os16
+            ld e, 0
+            ld a, $48
+            call os8
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld a, [t_ent + 9]
+            ld e, a
+            ld a, $49
+            call os8
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, [t_ent + 7]
+            ld d, a
+            ld bc, $60
+            ld a, $46
+            call og8
+            and a
+            jr nz, .u
+            call negde
+            ld bc, -$60
+.u:         ld a, $1C
+            call os16
+            ld a, $42
+            call og16
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+b2d_go:     call b2d_noatk
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       ld a, $49
+            call ozf
+            ld a, [hl]
+            and a
+            jr z, .g
+            dec [hl]
+            ret
+.g:         call b2d_travel                 ; growing
+            jr nc, b2d_grow
+            ld a, $48
+            call ozf
+            ld a, [hl]
+            cp 6
+            jr z, b2d_grow
+            inc [hl]
+b2d_grow:   ld a, $46
+            call og8
+            and a
+            ld hl, O2EHB & $FFFF
+            jr z, .l
+            ld hl, O2DHB & $FFFF
+.l:         call b2d_box
+            ld c, 6                         ; drawn: above when going down, below when up
+            call b2d_draw
+            ld a, $16                       ; the tube's end
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call og16
+            ld a, $46
+            push hl
+            call og8
+            pop hl
+            and a
+            jr nz, .up
+            call cps                        ; (down: end >= Y)
+            jr c, b2d_tail
+            ld hl, $2A
+            ld bc, O2DEND1 & $FFFF
+            jr .j
+.up:        ld a, l                         ; (up: end <= Y)
+            sub e
+            ld a, h
+            sbc d
+            jr z, .up2
+            jr nc, b2d_tail
+.up2:       ld hl, -$2A
+            ld bc, O2DEND2 & $FFFF
+.j:         add hl, de
+            ld d, h
+            ld e, l
+            push bc
+            ld a, $16
+            call os16
+            call b2d_noatk
+            ld hl, b2d_back
+            ld a, OBJB
+            call obj_setprg
+            pop hl
+            ld a, $48
+            call og8
+            and a
+            jr z, b2d_tail
+            ld b, $3D
+            ld a, $32
+            call o_set3
+b2d_tail:   call obj_offkill
+            ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            call nz, o_hurt
+            jp obj_addspd
+b2d_back:   call b2d_travel                 ; shrinking
+            jr nc, .h
+            ld a, $48
+            call ozf
+            ld a, [hl]
+            and a
+            jr z, b2d_grow
+            dec [hl]
+.h:         ld a, $46
+            call og8
+            and a
+            ld hl, O2DHB & $FFFF
+            jr z, .l
+            ld hl, O2EHB & $FFFF
+.l:         call b2d_box
+            ld c, -6
+            call b2d_draw
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call og16
+            ld a, $46
+            push hl
+            call og8
+            pop hl
+            and a
+            jr nz, .up
+            call cps
+            jr c, b2d_tail
+            jr .rs
+.up:        ld a, l
+            sub e
+            ld a, h
+            sbc d
+            jr z, .rs
+            jr nc, b2d_tail
+.rs:        ld a, $42                       ; back to the start, 60 steps
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld e, $3C
+            ld a, $49
+            call os8
+            call b2d_go
+            jr b2d_tail
+; +44 -= |speed|; carry when it ran out (+$600 again)
+b2d_travel: ld a, $1C
+            call og16
+            bit 7, h
+            jr z, .p
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc h
+            ld h, a
+.p:         ld d, h
+            ld e, l
+            ld a, $44
+            call og16
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            jr c, .o
+            or l
+            jr z, .o
+            ld d, h
+            ld e, l
+            ld a, $44
+            call os16
+            and a
+            ret
+.o:         ld de, $600
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $44
+            call os16
+            scf
+            ret
+; the attack box: list HL (bank $3D) [+48], none at 0
+b2d_box:    ld a, $48
+            push hl
+            call og8
+            pop hl
+            and a
+            jr z, b2d_noatk
+            ld b, $3D
+            call o_ptr4
+            ld a, $32
+            jp o_set3
+b2d_noatk:  ld a, $32
+            call ozf
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ret
+; +48 bullets from Y, C px apart (the other way when going up)
+b2d_draw:   ld a, $46
+            call og8
+            and a
+            ld a, c
+            jr z, .d
+            cpl
+            inc a
+.d:         ld [p29_t], a                   ; (the step)
+            ld a, $48
+            call og8
+            and a
+            ret z
+            ld [p29_n], a
+            call o_scr
+.b:         ld a, [p29_t]
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [o_sy]                    ; (screen Y: up the screen = - )
+            sub c
+            ld [o_sy], a
+            ld a, [o_sy + 1]
+            sbc b
+            ld [o_sy + 1], a
+            ld a, $27
+            call og8
+            ld c, a
+            ld de, O2DSPR
+            ld a, $10
+            call o_putspr
+            ld hl, p29_n
+            dec [hl]
+            jr nz, .b
+            ret
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1
