@@ -304,3 +304,22 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Name entry: two pages of 40 letters, a row between, SELECT the other page, the name in fixed
     places with a gold dash under the one being written. Plain Game Boy menus in four shades (darker
     portraits readable).
+- 2026-11-30: **plain Game Boy effect limits, movement glitches** (owner: "fix the plain Game Boy limits
+  too"; "a LOT of weird glitches, especially regarding movement"):
+  - Plain Game Boy: the death curtain and the recolour (spell 7) work in place on tiles only the target
+    shows; a tile another monster shows too is copied from a pool of free tiles first and the target's
+    cells moved to the copy (`fx_pool`), so identical monsters keep their look and the curtain clears
+    fully in the tightest battles (battle $7D, 120 monster tiles).
+  - People: a step right or down ended by writing the destination into the sub position (`set 2, l`
+    made fields 2 / 3 into 6 / 7, not 4 / 5): the person snapped back 16 pixels, kept drifting, and
+    could not be talked to where they stood. Now as 03/B129: the cell takes the destination.
+  - The party may step into the cell someone is leaving; that person then hurries on (moved every
+    frame, $750D) as FF2's second loop in 0F/CC83 does (it was missing: the party walked into people).
+  - Field fades end black on the Color (the last step had left the screen dim, so the tile set swap
+    and the redraw of the new map were visible).
+  - New Game sets the world map's return view from the save page as FF2 (0F/C072).
+  - Checked with two automatic detectors over SameBoy frame captures (scratch tools): the background
+    against the last frame moved by the scroll (sprites masked), and every sprite tracked between
+    frames (jumps, sprites popping in or out mid-screen); towns, the hideout, the world map on foot,
+    ship and airship, random walks with talking, Color and plain Game Boy: nothing left but fades and
+    windows. 48 battles on the plain Game Boy: no hang, strict checker 0.
