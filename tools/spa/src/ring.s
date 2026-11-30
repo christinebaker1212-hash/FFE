@@ -237,23 +237,34 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
             ld [ra_n], a
             ld a, 3
             ldh [rSVBK], a
-            ld a, [ra_q]
-            ldh [t_rk], a
-.s:         ldh a, [t_rk]                   ; cells q, q + 4, ...
-            ld hl, ra_n
-            cp [hl]
-            jr nc, .sd
-            ld l, a
-            ld h, 0
-            add hl, hl
-            ld de, RSLOT
-            add hl, de
-            ld a, [hl+]
+            ld a, [ra_q]                    ; cells q, q + 4, ... (C), RSLOT + 2 q on by 8 (HL)
             ld c, a
-            ld a, [hl]
+            add a, a
+            ld l, a
+            ld h, high(RSLOT)
+.s:         ld a, c
+            ld de, ra_n
+            ld a, [de]
+            dec a
+            cp c
+            jr c, .sd
+            ld a, [hl+]
+            or [hl]
+            jr nz, .h
+.sn:        ld a, l
+            add a, 7
+            ld l, a
+            jr nc, .s1
+            inc h
+.s1:        ld a, c
+            add a, 4
+            ld c, a
+            jr .s
+.h:         push hl                         ; (a slot: the drawn map uses it? then listed)
+            push bc
+            ld a, [hl-]
             ld b, a
-            or c
-            jr z, .sn
+            ld c, [hl]
             dec bc
             ld a, 2                         ; (only a slot the drawn map uses: the others are
             ldh [rSVBK], a                  ;   brought up to date when they come back, ring_fresh)
@@ -262,20 +273,18 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
             ld e, [hl]
             ld a, 3
             ldh [rSVBK], a
+            pop bc
             ld a, e
             and a
-            jr z, .sn
+            jr z, .h2
             ld a, [rp_n]
             ld l, a
             ld h, high(RPEND)
             inc a
             ld [rp_n], a
-            ldh a, [t_rk]
-            ld [hl], a
-.sn:        ldh a, [t_rk]
-            add a, 4
-            ldh [t_rk], a
-            jr .s
+            ld [hl], c
+.h2:        pop hl
+            jr .sn
 .sd:        ld a, [ra_q]
             and a
             jr nz, .x
