@@ -27,9 +27,11 @@ import gfx
 import fdata
 import dtext
 import talk
+import btldata
 
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/btl*.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
@@ -169,6 +171,36 @@ def conditional(src, flags):
     return '\n'.join(out)
 
 
+def macros(src):
+    import re
+    """'macro NAME' ... 'endm' blocks; a line 'NAME a, b' then expands with \\1, \\2 (and \\@ a
+    unique number for local labels)"""
+    defs, out, cur, n = {}, [], None, [0]
+    for l in src.split('\n'):
+        t = l.split(';')[0].strip()
+        if cur is not None:
+            if t == 'endm': cur = None
+            else: defs[cur].append(l)
+            continue
+        if t.startswith('macro '):
+            cur = t.split()[1]; defs[cur] = []; continue
+        lab = ''
+        mm = re.match(r'^(\.?[A-Za-z_][\w.]*:)\s*(.*)$', t)
+        if mm and mm.group(2).split(None, 1)[:1] and mm.group(2).split(None, 1)[0] in defs:
+            lab, t = mm.group(1), mm.group(2)
+        parts = t.split(None, 1)
+        if parts and parts[0] in defs:
+            if lab: out.append(lab)
+            args = [a.strip() for a in parts[1].split(',')] if len(parts) > 1 else []
+            n[0] += 1
+            for b in defs[parts[0]]:
+                for k in range(len(args), 0, -1): b = b.replace('\\%d' % k, args[k - 1])
+                out.append(b.replace('\\@', '%d' % n[0]))
+            continue
+        out.append(l)
+    return '\n'.join(out)
+
+
 def literals(src, enc):
     """@"text" in the sources -> FF2 letter codes (db operands)"""
     import re
@@ -261,6 +293,20 @@ def main():
     fbanks[evbank] = bytearray(rom.bank(13))
     fnext = evbank + 1
     consts.update(EV_BANK=evbank)
+    btldata.check_tiles(rom)                                   # the battle: FF2's banks 11 / 12, the
+    bd11, bd12 = fnext, fnext + 1                              #   monster graphics sets, extras, words
+    fbanks[bd11] = bytearray(rom.bank(11))
+    fbanks[bd12] = bytearray(rom.bank(12))
+    bgfx = fnext + 2
+    for k, g in enumerate(btldata.gfx_sets(rom)): fbanks[bgfx + k] = bytearray(g)
+    bx, bt = fnext + 4, fnext + 5
+    fbanks[bx] = bytearray(btldata.bx_bank(rom))
+    fbanks[bt] = bytearray(btldata.bt_bank(encoder()))
+    fnext += 6
+    consts.update(BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
+                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4)
+    consts.update(btldata.BX)
+    consts.update(btldata.BT)
     assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
     TK_DATA, TK_TAB, TK_TIDX, TK_SCR = 0x4000, 0x5800, 0x5A00, 0x6600
     tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)
@@ -271,7 +317,8 @@ def main():
     if '--field' in a:                                         # (test builds: the field on map M at X, Y)
         ftest = [int(v, 0) for v in a[a.index('--field') + 1].split(',')]
     consts.update(F_MAP=ftest[0], F_X=ftest[1], F_Y=ftest[2],
-                  F_EV=int(a[a.index('--event') + 1], 0) if '--event' in a else 0)
+                  F_EV=int(a[a.index('--event') + 1], 0) if '--event' in a else 0,
+                  F_BTL=int(a[a.index('--battle') + 1], 0) if '--battle' in a else 0)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
@@ -280,15 +327,18 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
+    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s'):
+        src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
+    if '--battle' in a: flags.add('BTLTEST')
     if '--sndtest' in a:                                       # (test builds: song S, N driver ticks)
         k = a.index('--sndtest')
         flags.add('SNDTEST')
         st = bytes([int(a[k + 1]), int(a[k + 2]) & 0xFF, int(a[k + 2]) >> 8])
         save = save + b'\0' * (0x300 - len(save))
-    r = asm(literals(conditional(src, flags), encoder()))
+    r = asm(literals(macros(conditional(src, flags)), encoder()))
     banks = {k: bytearray(v) for k, v in r.banks.items()}
     enc = encoder()                                            # the menus' look (gfx.py)
     port, pids = gfx.portraits(rom)

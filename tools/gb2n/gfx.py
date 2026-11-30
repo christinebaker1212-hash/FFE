@@ -20,6 +20,8 @@ T_OUTS = 0xE9               # outside the windows (colour 0)
 T_FRAME = 0xF7              # TL, T, TR, L, R, BL, B, BR
 T_BLANK = 0xFF              # window inside (colour 2)
 ICON_LO, ICON_HI = 0x6E, 0x7B
+ARROW = 0xC7                # our arrow (battle messages: attacker > target)
+ARROW_ROWS = ['', '   #', '    #', '######', '    #', '   #', '', '']
 
 # colours (mock-up values)
 OUT = (0, 8, 32)
@@ -67,6 +69,10 @@ def glyphs(rom, enc):
             ch = dec.get(c)
             if ICON_LO <= c <= ICON_HI:
                 w = 0x88
+            elif c == ARROW:
+                for r, row in enumerate(ARROW_ROWS):
+                    rows[r] = sum(0x80 >> x for x, v in enumerate(row) if v == '#')
+                w = 6
             elif ch == ' ':
                 w = 3
             elif ch:

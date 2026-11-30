@@ -10,6 +10,9 @@ CONST = {}
 # the menus' modules: a '(shared)' field section may lie over their RAM (not over another field one)
 MENUS = {'core.s', 'ui.s', 'vwf.s', 'grad.s', 'rules.s', 'items.s', 'save.s', 'menu.s', 'status.s',
          'magic.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'extras.s'}
+# the battle's modules: their '(shared)' sections may also lie over the field's dialogue RAM (no
+# dialogue during a battle)
+BATTLE = {'btl.s', 'btl2.s', 'btl3.s', 'btl4.s'}
 
 
 def val(e):
@@ -45,7 +48,8 @@ def main():
         print('%04X-%04X %-10s %s' % (s[1], s[1] + s[2] - 1, s[0], ', '.join(x[0] or '?' for x in s[3])[:90]))
         for o in secs[:k]:
             if o[1] + o[2] > s[1]:
-                ok = (o[4] and s[0] in MENUS) or (s[4] and o[0] in MENUS)
+                ok = (o[4] and s[0] in MENUS) or (s[4] and o[0] in MENUS) or \
+                     (s[4] and s[0] in BATTLE and o[0] == 'dlg.s') or (o[4] and o[0] in BATTLE and s[0] == 'dlg.s')
                 if ok: print('   (shared with %s)' % o[0])
                 else: print('   ** overlaps %s' % o[0]); bad += 1
     print('%d overlaps' % bad)

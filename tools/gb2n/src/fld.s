@@ -118,9 +118,20 @@ field_start: ld [f_map], a
             ld a, F_EV
             call ev_init
             endif
+            if BTLTEST                      ; (test builds: a battle at once)
+            ld a, F_BTL
+            ld [f_btl], a
+            endif
             ; fall through
 ; ---- map main (0F/CA41): load the map, then the frame loop
 map_main:   call map_load
+            if BTLTEST
+            ld a, [f_btl]
+            and a
+            jr z, .loop
+            ld a, $20
+            ld [f_p44], a
+            endif
 .loop:      call fld_frame
             ld a, [f_spd]
             and a
@@ -190,9 +201,19 @@ map_main:   call map_load
 .stay:      xor a
             ld [f_p44], a
             jp map_main
-.batl:      xor a                           ; $20: a battle (with the battle engine: not yet)
+.batl:      xor a                           ; $20: a battle (f_btl; random encounters: next)
             ld [f_p44], a
-            jp .mv
+            ld a, [f_btl]
+            and a
+            jp z, .mv
+            push af
+            xor a
+            ld [f_btl], a
+            pop af
+            call fcall
+            db BTL_BANK
+            dw battle_go
+            jp map_main
 .wtrig:     bit 7, a                        ; the world map: $80 an entrance (00/B400-B480)
             jr z, .batl
             call fld_fadeout

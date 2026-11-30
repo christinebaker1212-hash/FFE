@@ -1,0 +1,156 @@
+"""FF2 native battle data, made at build time from the user's ROM (meanings from the
+everything8215/ff2 disassembly; nothing of the game kept here). The battle engine (src/btl*.s) reads
+FF2's own tables from copies of its banks 11 and 12 (BD11 / BD12: battle properties, monster
+properties, attacks, magic, boss tile maps, character poses); this module adds what the Game Boy needs
+in its own form:
+- the eight monster graphics sets (07/8000, 08/8000, $0E00 each) as Game Boy tiles (two banks, the
+  same order: set s at (s & 3) * $0E00 in bank s >> 2), so a battle copies the tiles its monsters
+  use at load (one Game Boy tile per (tile, palette), at most 127: checked here for every battle);
+- the extras bank (BX): the battle palettes' colours (00/9700, 9780, 9800), the NES colours as
+  RGB555 and as plain Game Boy shades, per battle the plain Game Boy's shade map of its two monster
+  palettes (BGP $36, the field's), the characters' battle graphics (09/9C00-BFFF) as Game Boy tiles;
+- the battle's words (BT bank) from the English script: battle messages, monster names, monster
+  attack names (script/ff2/battle_msgs, monsters, battle_magic), in FF2's letter codes, each table an
+  index of 2-byte addresses then the strings (0-terminated)."""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+import fdata as F
+
+FIRST = [0x20, 0x30, 0x40, 0x58, 0x70, 0x94, 0xB8, 0xDC, 0xB8]
+
+# BX bank layout
+BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=0x4200,
+          BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000)
+# BT bank layout
+BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300)
+
+
+def battle(rom, bid):
+    b11, b0 = rom.bank(11), rom.bank(0)
+    p = b11[0x0620 + 8 * bid:0x0628 + 8 * bid]
+    gset = p[0] & 7
+    cls = [p[1] >> 4, p[1] & 15, p[2] >> 4, p[2] & 15]
+    pal = [(p[0] >> (7 - k)) & 1 for k in range(4)]
+    cols = []
+    for i in (p[3], p[4]):
+        cols.append([0x0F, b0[0x1700 + i], b0[0x1780 + i], b0[0x1800 + i]])
+    return dict(p=p, gset=gset, cls=cls, pal=pal, cols=cols)
+
+
+def class_tiles(rom, c):
+    """NES tile ids of size class c in row-major order, and (w, h)"""
+    b11 = rom.bank(11)
+    if c < 9:
+        w, h = b11[0x0DBE + c], b11[0x0DCE + c]
+        return [FIRST[c] + k for k in range(w * h)], (w, h)
+    w = 18 if c == 15 else 12                 # (the last boss is 18 wide: its map runs on)
+    m = b11[0x0DDE + (c - 9) * 0x90:0x0DDE + (c - 9) * 0x90 + 12 * w]
+    return list(m), (w, 12)
+
+
+def canon(rom):
+    """per graphics set, each tile (0-$DF from $20) -> the first tile with the same pixels ($00: blank)"""
+    out = bytearray()
+    for gs in range(8):
+        bank, base = rom.bank(7 + (gs >> 2)), (gs & 3) * 0x0E00
+        seen = {bytes(16): 0}
+        for t in range(0xE0):
+            d = bytes(bank[base + 16 * t:base + 16 * t + 16])
+            seen.setdefault(d, 0x20 + t)
+            out.append(seen[d])
+    return bytes(out)
+
+
+def check_tiles(rom):
+    """the most (tile, palette) pairs any battle variant needs (types whose count can be > 0; boss
+    tiles take their 16 x 16 block's palette, 0B/9216)"""
+    b11, cn = rom.bank(11), canon(rom)
+    worst = 0
+    for bid in range(128):
+        b = battle(rom, bid)
+        for v in (0, 1):
+            c = b['p'][6 + v]
+            cnt = b11[0x0BA0 + 4 * c:0x0BA4 + 4 * c]
+            pairs = set()
+            for k in range(4):
+                if not (cnt[k] >> 4): continue
+                cl = b['cls'][k]
+                tl, _ = class_tiles(rom, cl)
+                for i, t in enumerate(tl):
+                    t = cn[b['gset'] * 0xE0 + t - 0x20] if t >= 0x20 else 0
+                    if not t: continue
+                    pal = b['pal'][k]
+                    if cl >= 9:
+                        bw = 9 if cl == 15 else 6
+                        r, col = divmod(i, 18 if cl == 15 else 12)
+                        blk = (r >> 1) * bw + (col >> 1)
+                        a = b11[0x1216 + 9 * (cl - 9) + (blk >> 2)]
+                        pal = (a >> (6 - 2 * (blk & 3))) & 1
+                    pairs.add((t, pal))
+            worst = max(worst, len(pairs))
+    assert worst <= 126, 'a battle needs %d monster tiles' % worst
+    return worst
+
+
+def gfx_sets(rom):
+    """the eight monster graphics sets as Game Boy tiles: two 16 KB banks"""
+    out = []
+    for nb in (7, 8):
+        b = rom.bank(nb)
+        g = bytearray(b'\xff' * 0x4000)
+        for s in range(4):
+            for t in range(0xE0):
+                o = s * 0x0E00 + 16 * t
+                g[o:o + 16] = F.nes2gb(b[o:o + 16])
+        out.append(bytes(g))
+    return out
+
+
+def bx_bank(rom):
+    b0, b9 = rom.bank(0), rom.bank(9)
+    g = bytearray(b'\xff' * 0x4000)
+    def put(a, d): g[a - 0x4000:a - 0x4000 + len(d)] = d
+    put(BX['BX_PAL1'], b0[0x1700:0x1780])
+    put(BX['BX_PAL2'], b0[0x1780:0x1800])
+    put(BX['BX_PAL3'], b0[0x1800:0x1880])
+    put(BX['BX_RGB'], F.nes_rgb555())
+    put(BX['BX_SSH'], F.spr_shades())
+    sh = bytearray()
+    for bid in range(128):
+        b = battle(rom, bid)
+        sl = F.shade_levels(b['cols'][0] + b['cols'][1])
+        for k in range(2):
+            sh += bytes(F.SH2IDX[sl[c]] for c in b['cols'][k])
+    put(BX['BX_SHADE'], sh)
+    put(BX['BX_CANON'], canon(rom))
+    put(BX['BX_CHR0'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1C00, 0x1E00, 16)))
+    put(BX['BX_CHR'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1E00, 0x4000, 16)))
+    return bytes(g)
+
+
+def bt_bank(enc):
+    def codes(s):
+        out = bytearray()
+        for ch in s:
+            if ch == '\n': out.append(0x01)
+            else: out.append(enc.get(ch, 0xFF))
+        return bytes(out)
+    g = bytearray(b'\xff' * 0x4000)
+    p = BT['BT_STR']
+    for key, f, n in (('BT_MSG', 'battle_msgs', 128), ('BT_MON', 'monsters', 128), ('BT_ATK', 'battle_magic', 128)):
+        d = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', f + '.json')))}
+        base = BT[key]
+        for i in range(n):
+            s = codes(d.get(i, '').rstrip(' ')) + b'\x00'
+            g[base - 0x4000 + 2 * i:base - 0x4000 + 2 * i + 2] = bytes([p & 0xFF, p >> 8])
+            g[p - 0x4000:p - 0x4000 + len(s)] = s
+            p += len(s)
+    assert p <= 0x8000, 'battle words: %d bytes' % (p - 0x4000)
+    return bytes(g)
+
+
+if __name__ == '__main__':
+    rom = F.M.Rom(sys.argv[1])
+    print('most monster tiles in a battle:', check_tiles(rom))

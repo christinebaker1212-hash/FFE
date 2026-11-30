@@ -51,6 +51,10 @@ dmg_o0:     ds 1            ;   them by fade_lv)
 dmg_o1:     ds 1
 scx_v:      ds 1            ; SCX / SCY written by the V-Blank handler (the field's camera)
 scy_v:      ds 1
+fc_a:       ds 1            ; fcall: A, HL, the bank and the target being called
+fc_hl:      ds 2
+fc_b:       ds 1
+fc_t:       ds 2
 section wram, $CD40
 pal_out:    ds 128          ; the palettes sent (pal_buf at the fade's level)
 section wram, $D000
@@ -675,6 +679,51 @@ bank_call:  ld b, a
             ld [MBC5_BANKL], a
             ret
 .go:        jp hl
+
+; ---- call fcall / db bank / dw target: the target in that bank with A, BC, DE, HL kept both ways
+; (and the flags it returns); the caller's bank mapped again after
+fcall:      ld [fc_a], a
+            ld a, l
+            ld [fc_hl], a
+            ld a, h
+            ld [fc_hl + 1], a
+            pop hl
+            ld a, [hl+]
+            ld [fc_b], a
+            ld a, [hl+]
+            ld [fc_t], a
+            ld a, [hl+]
+            ld [fc_t + 1], a
+            push hl
+            ld a, [rombank]
+            push af
+            ld hl, .ret
+            push hl
+            ld a, [fc_t]
+            ld l, a
+            ld a, [fc_t + 1]
+            ld h, a
+            push hl
+            ld a, [fc_b]
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            ld a, [fc_hl]
+            ld l, a
+            ld a, [fc_hl + 1]
+            ld h, a
+            ld a, [fc_a]
+            ret
+.ret:       push af
+            push hl
+            ld hl, sp + 5
+            ld a, [hl]
+            ld [rombank], a
+            ld [MBC5_BANKL], a
+            pop hl
+            pop af
+            inc sp
+            inc sp
+            ret
 
 ; ---- VRAM with the LCD on: HL -> DE, BC bytes (BC even), two bytes per check of STAT mode 0 / 1,
 ; interrupts off from the check to the writes. With the LCD off: straight copy.
