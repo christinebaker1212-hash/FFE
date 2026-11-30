@@ -175,6 +175,8 @@ work remaining, scope and plan. Commit and push it with the work.
   Owner ("runs so slow compared to NGPC"): compared with the original in an NGPC emulator, same input,
   frame by frame: lost sub-pixel carries (Sonic ~4.5% slow), the start state, wall fractions and late
   object loads fixed; now identical to the original's positions, sub-pixels and camera.
+  Then speed pass 3 (details in docs/spa-plan.md): the loop and the rest of NSI 2 without lag; lag 0
+  on every level's bot minute but NSI 3 (1 frame); a collision shortcut that missed hits fixed.
   Next: Cosmic Casino onward, bosses, capsule, results, sound. Details: `docs/spa-plan.md` "Status".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

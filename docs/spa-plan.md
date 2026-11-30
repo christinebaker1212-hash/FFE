@@ -155,7 +155,16 @@ the owner's ROM byte for byte.
   slow and accelerated late; the start state (the original stands, loc_3997A3 -> Plr_Stop); only
   sub_39B508's walls clear the X fraction; the object lists every step with no cap (badnik phases).
   Now identical frame for frame over 3,100 frames (run, jump, walls, spindash) in NSI 1. Both run
-  the game at 30 steps a second (WaitSomeFrames, FrameWaitCnt 2).
+  the game at 30 steps a second (WaitSomeFrames, FrameWaitCnt 2). NSI 2 (CurLevel $67D2 set during
+  the menus) also identical over 1,323 frames once no step lags. Note: a lag frame shifts when a
+  fixed per-frame input is read, so lagging builds diverge from the original for that reason alone.
+- Speed pass 3 (2026-11-30): a 2-way hit-box radius cache, a distance reject before the box copies
+  (its first version clobbered the Y radius and missed hits: fixed), push boxes rejected by radius,
+  the BG mirror as the slot record (no MAP_SLOT), released lines' slot counts deferred to spare time,
+  sprite requests culled at the source, the field accessors written out in place (build.py
+  inline_fields), the drawn region 29 x 27 (margin RM = 4: a late step may leave 3 lines), test
+  tools: a timer PC sampler (--samp) and --profobj. Bot minute per level: lag 0 everywhere but
+  NSI 3 (1 frame rolling at top speed).
 ### Work list (kept current)
 - Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
   (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge
