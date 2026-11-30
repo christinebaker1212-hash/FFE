@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           pyinstaller --noconfirm --onefile --console --name FFE-Builder \
-            --add-data "tools;tools" --add-data "script;script" --add-data "build/src/ff2;build/src/ff2" \
+            --add-data "tools;tools" --add-data "script;script" --add-data "translations;translations" --add-data "build/src/ff2;build/src/ff2" \
             --collect-all cynes --hidden-import numpy --hidden-import PIL.Image \
             tools/builder/ffe_builder.py
       - name: Smoke test (no ROM needed)

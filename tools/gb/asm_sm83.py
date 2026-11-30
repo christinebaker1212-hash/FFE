@@ -27,6 +27,8 @@ constants. `section bank N, $addr` starts or continues code in ROM bank N at $ad
 `section wram, $C000` / `section hram, $FF80` lay out RAM labels (ds only, no bytes).
 """
 import re
+PROTECT_RAM = []                 # (lo, hi) RAM ranges no lower section may run into (set by builds)
+RAM_SECTIONS = []                # (start, end, line) of every RAM section after a build (for checks)
 
 R8 = {'b': 0, 'c': 1, 'd': 2, 'e': 3, 'h': 4, 'l': 5, '[hl]': 6, 'a': 7}
 R16 = {'bc': 0, 'de': 1, 'hl': 2, 'sp': 3}
@@ -159,11 +161,16 @@ def _asm_once(src, syms, promote):
             pc += len(bs)
 
         claimed = {}
+        consts = {}
         for lineno, line in lines:
             try:
                 m = re.match(r'^\s*([A-Za-z_][A-Za-z_0-9]*)\s*(?:=|\s[eE][qQ][uU]\s)\s*(.+)$', line)
                 if m:
-                    syms[m.group(1)] = ev(m.group(2)); continue
+                    v = ev(m.group(2))
+                    if pass_no == 2 and m.group(1) in consts and consts[m.group(1)] != (lineno, m.group(2)):
+                        raise AsmError('%s defined twice' % m.group(1))
+                    consts[m.group(1)] = (lineno, m.group(2))
+                    syms[m.group(1)] = v; continue
                 m = re.match(r'^\s*([A-Za-z_.][A-Za-z_0-9.]*):(.*)$', line)
                 if m:
                     name = m.group(1)
@@ -181,12 +188,15 @@ def _asm_once(src, syms, promote):
                 if mn == 'section':
                     a0 = args[0].split()
                     if a0[0].lower() == 'bank':
+                        if ram and pass_no == 2: RAM_SECTIONS.append((ram_sec, pc, ram_line))
                         bank = ev(a0[1]); pc = ev(args[1]); ram = False
                         if not ((bank == 0 and pc < 0x4000) or (bank > 0 and 0x4000 <= pc < 0x8000)):
                             raise AsmError('address $%04X not in bank %d' % (pc, bank))
                         cur = banks.setdefault(bank, bytearray())
                     else:
-                        ram = True; bank = None; cur = None; pc = ev(args[1])
+                        if ram and pass_no == 2: RAM_SECTIONS.append((ram_sec, pc, ram_line))
+                        ram = True; bank = None; cur = None; pc = ev(args[1]); ram_sec = pc
+                        ram_line = lineno
                     continue
                 if mn == 'db':
                     out = []
@@ -201,7 +211,14 @@ def _asm_once(src, syms, promote):
                     emit(out); continue
                 if mn == 'ds':
                     n = ev(args[0])
-                    if ram: pc += n
+                    if ram:
+                        # (protected RAM: a section that starts below a protected range must
+                        # not run into it; the FF1 native build's save page, see PROTECT_RAM)
+                        for lo, hi in PROTECT_RAM:
+                            if ram_sec < lo and pc + n > lo:
+                                raise AsmError('RAM section from $%04X runs into $%04X-$%04X'
+                                               % (ram_sec, lo, hi))
+                        pc += n
                     else: emit([ev(args[1]) & 0xFF if len(args) > 1 else 0] * n)
                     continue
                 if mn == 'incbin_bytes':      # used by build scripts: incbin_bytes <sym of bytes>
@@ -219,7 +236,9 @@ def _asm_once(src, syms, promote):
             except (KeyError, IndexError, ValueError, SyntaxError) as e:
                 raise AsmError('line %d: cannot assemble (%s)\n  %s' % (lineno, e, line.strip()))
         bank_of = dict(label_bank)
-    return Result(banks, labels, label_bank)
+    res = Result(banks, labels, label_bank)
+    res.claimed = claimed                   # (bank, offset) -> True: the bytes code / data took
+    return res
 
 
 def _mem(a):

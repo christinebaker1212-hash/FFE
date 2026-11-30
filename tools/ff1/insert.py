@@ -965,6 +965,8 @@ def menu_engine(rom, report):
         src = src[:a] + gb_layout.MAGPAGE + src[b:]             # magic list rows
         a, b = src.index('itemlist:'), src.index('itemmove:')
         src = src[:a] + gb_layout.ITEMLIST + src[b:]            # item list pages
+        a, b = src.index('magdown:'), src.index('itemlist:')
+        src = src[:a] + gb_layout.MAGMOVE + src[b:]             # magic list moves by position
         for old, new in gb_layout.ITEMMOVE_PATCH:
             assert old in src
             src = src.replace(old, new)
@@ -988,6 +990,7 @@ def menu_engine(rom, report):
         exsrc += gb_layout.exram_source(FAR_ROUTINES)
     ex = asm(exsrc + tabs, syms=dict(EX, FAR8=FAR8))
     # $5F80-$5FFF is the battle text buffer: code and the far-call tables must end before it
+    if os.environ.get('EXEND'): print('ExRAM ends at $%04X' % (ex.org + len(ex.bytes)))
     assert ex.org + len(ex.bytes) <= 0x5F80, 'ExRAM image ends at $%04X' % (ex.org + len(ex.bytes))
     FAR_LABELS.update(far.labels)
     img = bytearray(0x400); img[0x60:0x60 + len(ex.bytes)] = ex.bytes
@@ -997,7 +1000,7 @@ def menu_engine(rom, report):
     LABELS_EX.update(L)
     DLG_LABEL[0] = L['dlgbank']
     init = asm(INIT_SRC, syms={'CODE2': CODE_BANK * 2})
-    assert init.org + len(init.bytes) <= 0xDDAB      # dakuten tables $DD47-$DDAA (unused in English)
+    assert init.org + len(init.bytes) <= 0xDD78      # dakuten tables $DD47-$DDAA (unused in English; GB stubs from $DD78)
     put(rom, init.org, init.bytes)
     # PRG mode 2: $8000 16KB ($5115, as the game uses it), $C000 8KB ($5116, normally
     # the first half of the fixed bank; the far-code bank is mapped there by farjsr),
@@ -1812,6 +1815,9 @@ if __name__ == '__main__':
     if '--gb' in sys.argv:                     # far-code entry points (farjsr's RTS dispatch) for
         with open(sys.argv[2] + '.far', 'w') as fh:     # the recompiler (tools/gb/build.py)
             fh.write(''.join('%04X %s\n' % (FAR_LABELS[r], r) for r in FAR_ROUTINES))
+            # ExRAM RTS dispatch: the text engine's control codes 05-0F (h_code.tab)
+            fh.write(''.join('ex:%04X h_code.%s\n' % (LABELS_EX['h_code.' + c], c)
+                             for c in ('c5', 'c6', 'c7', 'c8', 'c9', 'ca', 'cb', 'cc', 'cd', 'ce', 'cf')))
         with open(sys.argv[2] + '.farsym', 'w') as fh:  # far routines the GB build replaces
-            fh.write(''.join('%04X %s\n' % (FAR_LABELS[r], r) for r in ('vtile',) if r in FAR_LABELS))
+            fh.write(''.join('%04X %s\n' % (FAR_LABELS[r], r) for r in ('vtile', 'vstr', 'vclear', 'GW', 'GR', 'boxline', 'pr1', 'pr3', 'vsave', 'vsave_r', 'vrest', 'vrest_r', 'party_stamp', 'pstamp_r') if r in FAR_LABELS))
     print('\n'.join(report)); print('strings not fitting:', bad)

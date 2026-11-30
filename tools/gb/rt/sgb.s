@@ -11,12 +11,12 @@
 ; and sent one at a time, SGB_GAP frames apart, from the frame wait.
 ;   packets 0 PAL01, 1 PAL23, 2.. ATTR_BLK (1) or ATTR_CHR (6)
 
-SGB_NEXT   = $A000          ; cart RAM bank 2: 8 packets
-SGB_SENT   = $A080          ; cart RAM bank 2: 8 packets as last sent
+SGB_NEXT   = $A100          ; cart RAM bank 3: 8 packets
+SGB_SENT   = $A180          ; cart RAM bank 3: 8 packets as last sent
 SGB_GAP    = 4              ; frames between packets
-SGB_GRID   = $A100          ; cart RAM bank 2: palette of each screen cell (20 x 18)
-SGB_COVER  = $A300          ;   cells covered by the rectangles so far (GRID + $200)
-SGB_SETS   = $A280          ;   ATTR_BLK data sets (6 bytes, at most 15)
+SGB_GRID   = $A200          ; cart RAM bank 3: palette of each screen cell (20 x 18)
+SGB_COVER  = $A400          ;   cells covered by the rectangles so far (GRID + $200)
+SGB_SETS   = $A380          ;   ATTR_BLK data sets (6 bytes, at most 15)
 
 ; ---- boot (DMG, LCD off, interrupts off): is_sgb = 1 on a Super Game Boy
 sgb_detect: ld b, 6
@@ -222,6 +222,14 @@ sgb_frame:  call sgb_scroll
             ldh a, [sgb_dirty]
             and a
             jr z, .x
+            ld a, [SGB_BGAP]                ; at most one build per SGB_MIN frames (the band
+            and a                           ;   fade changes attributes every frame; the
+            jr z, .bd                       ;   packets go out one per 4 frames anyway)
+            dec a
+            ld [SGB_BGAP], a
+            jr .x
+.bd:        ld a, SGB_MIN - 1
+            ld [SGB_BGAP], a
             call sgb_build_far
             ldh a, [sgb_pend]
             and a
@@ -249,7 +257,7 @@ sgb_frame:  call sgb_scroll
             swap a
             ld l, a
             ld h, high(SGB_NEXT)
-            ld a, 2
+            ld a, 3
             ld [$4000], a
             di
             call sgb_send
@@ -461,7 +469,7 @@ section bank SGB_BANK, $4000
 ; ---- NEXT from the current palettes and map; sgb_pend = the packets that differ from SENT
 sgb_build:  xor a
             ldh [sgb_dirty], a
-            ld a, 2
+            ld a, 3
             ld [$4000], a
             ldh a, [sgb_glob]               ; static screen, only the palettes changed: the
             ld b, a                         ;   cells, the party slot and the ATTR packets
@@ -601,6 +609,8 @@ sgb_build:  xor a
             jr nz, .dn
             ld c, 2                         ; ATTR packets (sgb_nattr): all if any differs
             ldh a, [sgb_nattr]
+            and a                           ;   (none: nothing to compare; the loop below
+            jr z, .dn                       ;   would run 254 times)
             add a, 2
             ld e, a
 .d3:        call pk_diff
@@ -634,8 +644,10 @@ sgb_build:  xor a
             ld [$4000], a
             ret
 
-; C = packet: NZ if NEXT and SENT differ (RAM bank 2 on)
+; C = packet: NZ if NEXT and SENT differ (RAM bank 2 on). Keeps BC, DE, HL (the callers'
+; loops count in E).
 pk_diff:    push bc
+            push de
             push hl
             ld a, c
             swap a
@@ -653,6 +665,7 @@ pk_diff:    push bc
             dec b
             jr nz, .l
 .x:         pop hl
+            pop de
             pop bc
             ret
 
@@ -896,6 +909,9 @@ sgb_counts: ld hl, SGB_CNT
             ld [hl+], a
             ld [hl+], a
             ld [hl], a
+            ldh a, [sgb_glob]               ; scrolling screen: only the counts are used
+            and a
+            jp nz, sgb_counts_g
             ld hl, SGB_NEXT + 32            ; ATTR_CHR header: x 0, y 0, 360 cells, by rows
             ld a, $3E
             ld [hl+], a
@@ -1081,10 +1097,130 @@ sgb_counts: ld hl, SGB_CNT
             jr nz, .r
             ret
 
+; scrolling screen: SGB_CNT from one cell per attribute quadrant on screen (even map row
+; and column; the four cells of a quadrant share its palette unless two nametables drew
+; them), 4 per quadrant (saturating at 255)
+sgb_counts_g:
+            ldh a, [cam_x]                  ; first map column / row on screen (as above)
+            ld b, a
+            ldh a, [scroll_x]
+            add a, b
+            add a, 4
+            srl a
+            srl a
+            srl a
+            ldh [sgb_c0], a
+            ldh a, [cam_y]
+            ld b, a
+            ldh a, [scroll_y]
+            add a, b
+            jr c, .wr
+            cp 240
+            jr c, .sy
+.wr:        sub 240
+.sy:        add a, 4
+            srl a
+            srl a
+            srl a
+            cp 30
+            jr c, .r0
+            sub 30
+.r0:        ld d, a                         ; D = map row, E = map column
+            ld b, 18
+.r:         bit 0, d
+            jr nz, .rn
+            push bc
+            ldh a, [sgb_c0]
+            ld e, a
+            ld b, 20
+.c:         bit 0, e
+            jr nz, .cn
+            push bc
+            ld a, d                         ; attribute byte of the nametable that drew it
+            and $1C
+            add a, a
+            ld c, a
+            ld a, e
+            rrca
+            rrca
+            and 7
+            add a, c
+            add a, $C0
+            ld l, a
+            ld h, high(NT_SH) + 3
+            ldh a, [own1_lo]
+            ld b, a
+            ldh a, [own1_hi]
+            or b
+            jr z, .o0
+            push hl
+            ld a, d
+            add a, a
+            add a, a
+            ld l, a
+            ld a, e
+            rrca
+            rrca
+            rrca
+            and 3
+            or l
+            ld l, a
+            ld h, high(OWN)
+            ld b, [hl]
+            ld a, e
+            and 7
+            jr z, .ob
+.os:        rrc b
+            dec a
+            jr nz, .os
+.ob:        pop hl
+            bit 0, b
+            jr z, .o0
+            ld a, h
+            add a, 4
+            ld h, a
+.o0:        ld a, [hl]
+            bit 1, d
+            jr z, .t
+            swap a
+.t:         bit 1, e
+            jr z, .l
+            rrca
+            rrca
+.l:         and 3
+            add a, low(SGB_CNT)
+            ld l, a
+            ld h, high(SGB_CNT)
+            ld a, [hl]
+            add a, 4
+            jr nc, .ns
+            ld a, 255
+.ns:        ld [hl], a
+            pop bc
+.cn:        ld a, e
+            inc a
+            and 31
+            ld e, a
+            dec b
+            jr nz, .c
+            pop bc
+.rn:        ld a, d
+            inc a
+            cp 30
+            jr c, .rw
+            xor a
+.rw:        ld d, a
+            dec b
+            jr nz, .r
+            ret
+
 ; A = the pending bits of the ATTR packets (2 .. 1 + sgb_nattr)
 attr_mask:  push bc
             ldh a, [sgb_nattr]
             ld b, a
+            xor a
+            or b                            ; (none: no bits)
+            jr z, .z
             xor a
 .l:         scf
             rla
@@ -1092,7 +1228,7 @@ attr_mask:  push bc
             jr nz, .l
             add a, a
             add a, a
-            pop bc
+.z:         pop bc
             ret
 
 ; per-cell palettes (GRID) -> ATTR_BLK packets 2.. of NEXT: the whole screen in the most

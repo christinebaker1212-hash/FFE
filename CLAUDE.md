@@ -9,7 +9,7 @@
 
 # Game Boy ports (set by the project owner — binding)
 
-- **FF2 Game Boy port: status and plan in `docs/ff2-gb-status.md` (FF2 session, branch `claude/zealous-hypatia-3sn3fr`).**
+- **FF2 Game Boy port: native port (owner, 2026-11-30), plan and status in `docs/ff2-native.md`; the earlier translated build in `docs/ff2-gb-status.md` (FF2 session, branch `claude/zealous-hypatia-3sn3fr`).**
 
 The English translations are being adapted to the Game Boy. Design: `docs/gb-port.md`.
 
@@ -50,7 +50,7 @@ layouts are the same in both modes. Test the CGB mode in PyBoy and mGBA, SGB in 
   the user's ROM + native routines). FF2 and FF3 switch to their disassembly sources
   (everything8215/ff2, /ff3) as the base**, packed into the builder (fetched when the builder
   is made, never committed to this repo); the English patches get ported onto those sources.
-- **Owner's decision (2026-11-22, FF2): all game code becomes native GB code through a
+- **(Superseded 2026-11-30 by the FF2 native port, below.)** Owner's decision (2026-11-22, FF2): all game code becomes native GB code through a
   function-level translator in the builder** (whole routines lifted to an IR and compiled
   to idiomatic SM83: real register allocation, no 6502 flag / stack emulation, regions and
   banks resolved at build time), generated from the user's ROM at build time, never
@@ -89,21 +89,70 @@ layouts are the same in both modes. Test the CGB mode in PyBoy and mGBA, SGB in 
   and compare emulated RAM frame by frame (as in `tools/split/equiv.py`), plus
   screenshots of every re-laid-out screen.
 
-## Release requirements (owner's decision, 2026-11-20 — binding)
-No Game Boy build of FF1, FF2 or FF3 counts as released until it meets the Lot Check
-standards in `docs/gb-release-requirements.md` (header and checksums, LCD off only in
-V-Blank, VRAM / OAM access windows, SRAM disable + save validation with an on-screen
-message, soft reset A + B + Start + Select, memory cleared at boot, DMG / Pocket / SGB /
-CGB / GBA compatibility, the CGB-only error screen for FF3, Nintendo hardware names in
-all text, no undisclosed code). These are absolutely required tasks before a release.
+## Owner's decisions (2026-11-20, later; binding)
+- **The plain Game Boy (DMG) must reach 0 lag frames**, as the Color already does.
+- **Use the FF1 disassemblies beyond building from the ROM**, to reduce, and where possible
+  remove, the GB's emulation of the NES: its PPU, APU and mapper. Data formats, tables and what
+  routines do come from the disassembly. `github.com/Entroper/FF1Disassembly` is cloned into
+  `build/ref/` at work time and never committed; it is the US release, so match it to the
+  Japanese ROM. The GB build then draws maps, sprites, battle and menus with native GB code
+  and GB-ready data made at build time from the user's ROM, instead of converting NES PPU
+  writes at run time. Game state stays as on the NES: the RAM checks keep passing. Never copy
+  game code or data into the repo; every game byte still comes from the user's ROM at build
+  time.
+- **Mandate: the Game Boy and Game Boy Color must not emulate the NES while the game plays.**
+  Replace the NES-hardware layer (PPU / APU / mapper emulation) with native routines written
+  from the disassembly; the plan and its order are in `docs/gb-native-presentation.md`
+  ("Owner's mandate").
+- **Lot Check 2.3 (cart RAM off after each access): the owner expects it to be met**, not
+  waived. Work out the memory layout that makes it possible: what FF1 really uses of
+  $6000-$7FFF, what the runtime needs, and what can live elsewhere.
+
+## Owner's decision (2026-11-21; binding, replaces static recompilation for FF1)
+- **FF1 becomes 100% native code, absolutely no NES layer: a full hand-written rewrite**
+  (owner chose this over keeping the recompiled logic). The whole engine (field, battle,
+  menus, events, music) is our own SM83 code written from what the disassembly says each
+  routine does; only data comes from the user's ROM at build time. Plan, rules and
+  milestones: `docs/ff1-native.md`. The recompiled build (`tools/gb/`) stays buildable until
+  the native one (`tools/gbn/`) reaches parity.
+- In the native game: names up to 6 letters; FF3's weapon / armour / item / white / black
+  magic icons before item and spell names, taken from the user's FF3 ROM at build time.
+
+## Release requirements (owner's decision, 2026-11-20: absolutely required)
+No GB/GBC release of FF1, FF2 or FF3 until every Nintendo Lot Check standard in
+`docs/gb-release-checks.md` is met and checked: header and boot integrity, LCD off only in
+V-Blank, VRAM/OAM access windows, save RAM disabled after each access plus save validation
+with an error message, soft reset (A+B+Start+Select), memory cleared at boot, the
+DMG/Pocket/SGB/CGB/GBA compatibility matrix (FF3: a "Game Boy Color only" screen on older
+systems), Nintendo's hardware names ("Game Pak", "Control Pad", ...), meaningful CGB colour,
+and no undocumented debug code.
+
+## Owner's decision for FF2 (2026-11-30; binding: native port, replaces the function-level translator)
+- **FF2 is a native port, as FF1 and FF3:** our own engine on FF1's native modules (`tools/gbn/`,
+  `docs/gb-native-reuse.md`, `docs/gb-lessons.md`), with FF2's logic written from what the
+  everything8215/ff2 disassembly says each routine does. **No recompilation, no emulation layer, no
+  code translation.** Every game byte comes from the user's ROM at build time; FF2's rules, formulas,
+  RNG and events as on the Famicom. Code in `tools/gb2n/`, plan and status in `docs/ff2-native.md`.
+  The translated build (`tools/gb2/`) stays buildable until the native one reaches parity.
+- **Menus first** (owner: every menu beautiful, wonderfully functional, instant loads), on FF1's
+  screen framework, with **FF2's own systems shining through**: weapon-skill and spell levels with
+  their growth toward the next level, the keyword memory (Ask / Learn: who told you, where),
+  portraits throughout, stat growth hints on Status.
+- **FF1's extras come too** (owner): Sound Test, Arena, Bestiary, window gradients, cursor memory,
+  Config, saves / Suspend and the rest of FF1's conveniences, with FF2's data.
 
 ## Keeping this file current
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-18: FF1 released as a local build)
+# GB port status (last updated 2026-11-29: the Bestiary's rewards)
 
-**Handoff: `docs/gb-handoff.md`** (session setup, current battle-layout work, exact next steps).
+**Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
+(recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
+**For FF2 / FF3: `docs/gb-native-reuse.md`** (what made FF1 fully native, which modules carry over,
+the method). Session briefs: `docs/ff2-gb-brief.md`, `docs/ff3-gb-brief.md`.
+**Lessons for all ports (FF2/FF3 sessions: read and apply): `docs/gb-lessons.md`.**
+**Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
 ## Scope and plan
 FF1 first (dual-mode DMG/SGB/CGB), then FF2 (same engine family, dual-mode), then FF3
@@ -720,20 +769,742 @@ ffe_builder.py` + `.github/workflows/ffe-builder.yml` (Windows exe, FF2/FF3 show
   attributes arrive (no more double re-coding per step; visible cells always right);
   re-coding by ANF masks in a block, one queue entry per tile (`retile_b`, `q_block`).
 - Sprite conversion rewritten (camera offsets precomputed, counters in registers).
-- Measured (lagcheck, Gambatte): walking DMG and CGB keep pace; battle CGB keeps pace;
-  battle DMG still about +24 frames per 60 waits in message phases (before: +33);
-  transitions (screen loads) still lag on both.
-- Next: build with `vtile` + swap (coverage `build/cov4` being made), measure; then the
-  battle panel copy (fix:F4A2/F4F1), generic `$2007` path, transitions.
+- Also native: menu screen clear (b14:9C0F), window rows (fix:E14D/E17F), battle panel row
+  (fix:F4EA), battle nametable clear (fix:F2CF) via a bulk `ntfill`; LCD-on DMG map scan
+  (`scan_b`/`scan_row`); DMG sprite slot loads and tile re-coding as 16-byte queue blocks;
+  small-font tiles coded at once; a full VRAM queue is drained in STAT mode 0/1 instead
+  of halting; LCD-off nametable writes take a short path in `rt_ppu_w7`.
+- Test runners feed input exactly: ROM test mode (`TEST_PAD` $D83E = $A5, pads in cart RAM
+  bank 3 by NMI count; `gbrun`/`sgbrun` set it); `gbrun` dumps NES RAM with each shot.
+  PyBoy's CGB picture is not reliable (no double speed): check CGB visuals in mGBA.
+- Measured (lagcheck, Gambatte, 2026-11-19): walking and battle keep pace on DMG and CGB
+  (catch-up absorbs single heavy frames); new-game + battle script total lag DMG 323
+  frames (+4.6%, was 853), CGB 99 (+1.4%), all of it in screen loads (DMG 25-70 frames
+  per load, CGB 9-28). Remaining transition cost is spread: map loading code, map draw,
+  LCD-on scan, re-coding, CHR uploads.
+
+- **FF1's own bugs fixed (2026-11-19, `gb_layout.bug_fixes`, GB build only; Disch's FF1
+  disassembly "BUGGED" notes, matched to the Japanese code):** run chance read the level
+  through the battle-stat pointer (b12 A3EF), LOK2 never did anything (BA4E JMP -> BEQ),
+  HARM used a player's class as enemy category (B618), weapon crit = weapon index (now the
+  weapon's crit byte), weapon element / category never applied (stored in battle-stat bytes
+  $03/$04, an HP copy nothing reads; attack setup A4E7/A4EE reads them), enemy group 3
+  palette bit (b11 A37F). Far routine `wpnfix`. Checked on the NES build (battle stats per
+  weapon). Not fixed (ambiguous or harmless): XFER / enemy weakness ROM vs RAM, CURE on the
+  dead outside battle, BB armour absorb, stat-100 report, TMPR, multi-level-up.
+- **Owner feedback 2026-11-19 (menus):**
+  - Field magic / item target screen (b14 $B413): FF1's four boxes were outside the GB
+    view and garbled in English (also in the plain English NES build); now the main menu's
+    party window ($B859) at camera 0/0, hand beside the member, up/down.
+  - Battle menus move by position: magic list (MAGMOVE / MAGLR: down slot 0 -> 2 -> next
+    level, left/right between the row's two spells, pages turn by themselves); enemy target
+    (far `etarget`: nearest living enemy in the pressed direction, up/down cycle the list
+    when nothing is that way); command window (Run only beside Fight); party targets
+    ignore left/right. Checked on the NES build (cursor RAM per press).
+  - Field magic list: down/up step through the spells in list order (the GB lists them one
+    per row), right/left jump a level (b14 $B707).
+  - Positions shifting (owner: after a shop): FF1 leaves a shop without a screen clear, so
+    the shop camera (1, 0) stayed; c62 $C170/$C911 now call the shop through `shopw` (c62
+    $DD90, in the unused dakuten tables) which sets the field camera after. FORMATION
+    (lineup b14 $9915): box 18 rows high, camera (7, 5) via `camlu`, centred. Checked
+    walking, towns, castle, dialogue: the party stays centred.
+  - GB checks (Gambatte CGB): Cure from the menu (target window, HP update), shop exit.
+  - `tools/gb/checkall.py`: all RAM equivalence checks on DMG + CGB in parallel.
+  - Centring (FIELD_CAM_X 5 since the release): title menu one column left; world map at
+    camera X 6 while it shows (`mapw`); the c62 stubs (shopw / mapw / camlu) at $DD78.
+- **Speed (2026-11-19):** DMG walking and talking in towns lagged up to 75%: the dialogue
+  box's raster-split timing loop (c62:D6B8, $1B scanline delays every frame the box shows)
+  is now its RAM effects only (`rt_dlgdelay`). CGB loads: the battle nametable clear in
+  bulk on CGB too; with the LCD off, owner changes and attribute writes leave the cell
+  palettes to one pass at LCD-on (`repal_b`, CGB_RP). Lag over the 7000-wait battle
+  script (lagcheck, Gambatte): CGB 97 -> 65 frames (+0.9%, battle start +33 -> +4), DMG
+  ~304 (+4.3%, screen loads: field entry +74, name/class screens +17-31). Known: DMG
+  prologue band fade runs ~2-4 frames behind per 20 (attribute changes at half-band starts).
+- Builder checked end to end on Linux (`ffe_builder.py --cli` with the Japanese ROM):
+  split, English, GB layout, coverage (161 runs), recompile -> `Final Fantasy I (English,
+  GB).gb`; its NES ROM is byte-identical to `build/ff1_gb.nes`.
+- build.py: coverage from an older NES ROM (covall now keeps `rom.nes`) drops the logs
+  of changed bytes and relies on static flow there. Fine for small NES changes; new code
+  entered only dynamically (RTS dispatch) still needs fresh coverage (seen: boot hung with
+  the old cov3 after the Select menu).
+- **Owner's hardware test (EverDrive clone on a Game Boy Color, 2026-11-19), fixed:**
+  - Lock-up talking to people: jump-table entries never reached in coverage were not
+    compiled (99 of 128 talk routines, spells, tile effects, ExRAM text codes). Every entry
+    of every static table is now compiled (`recomp.FF1.jump_tables`, `ex:` lines in .far);
+    the dynamic-target table moved to bank 61 (buckets). Cart RAM 32 KB (4 banks) with a
+    boot check (`rt/ramchk.s`: message if the cart does not bank its RAM).
+  - Transitions white on the Color: loads keep the LCD on behind a black mask (VLCD; window
+    with palette 7), VRAM writes in STAT mode 0/1, map / palettes rebuilt when shown.
+  - Battle music rushing after FF1's own slow frames: APU writes queued per game frame,
+    applied once per vblank (`apu.s` APQ).
+  - Garbled tiles (letters, map): the native CHR upload's Color path fell into the sprite
+    branch; and the tile DMA ran into drawing time (slow per-tile mark scan): `hdma_bg`
+    rewritten (byte-wise scan, DMA only at LY 144-151, 12 tiles a line). SameBoy VRAM dumps
+    (`GBRUN_VRAM`) match the tile copy at every checkpoint.
+  - Intro text flash; name entry window border; dialogue box opened / closed like the NES:
+    built in the GB window layer, revealed line by line from FF1's split line `$1B`
+    (`dlg_cell`, `$5805`, `rt_dlgdelay`), map under it untouched (`dlgrest` reduced). A
+    text of several pages opens the box at its first page break (FF1 prints page 1 before
+    its reveal; `$5806` lines shown, `dlg_st` keeps it open through FF1's opening).
+  - Checks after fresh coverage: 62 of 62 RAM checks identical (DMG + CGB); SameBoy VRAM =
+    tile copy at every checkpoint; 2-page test dialogue (`GB_DLG_TEST`) checked by eye.
+  - SameBoy libretro core (owner allowed) for hardware-like checks: `GBRUN_CORE=build/
+    sameboy_libretro.so build/gbrun ...` (build notes in `docs/gb-lessons.md`).
+  - Lag (Gambatte, battle script 7000 waits): CGB +1.3%, DMG ~+4.5% (screen loads).
+  - Owner (2026-11-19, later): message box instant (cursor sound on open and each page, none
+    on close); black-and-white patches after a message (box attributes outside the box
+    coloured edge cells: other-view cells now stay out of the GB map); cursor sound buzz
+    (the sound queue re-sent the swept period every frame). Then: battle speed-ups and
+    slow-downs, sound channels, DMG fades / battle palette, names of 6 letters.
+  - **Pacing as the NES (owner: no speed-ups):** frame waits end at the next vblank, no
+    catch-up (the catch-up bursts were the battle speed-ups). Sound writes go straight to
+    the GB again (the per-frame queue is gone). Honest lag now (lagcheck, battle 6000-7650,
+    per 500 waits): CGB about +2-3%, DMG about +19% in battle. Speed work done: native
+    small-font renderer (vstr/vchar with shift tables, vclear), panel-row skip of unchanged
+    cells, native panel clear / battle-text copy / $90 swap (idioms), CGB emphasis colours
+    computed (bank 0 space). Remaining: DMG battle frames (panel cells, text tiles, sprites).
+  - Sound checked per voice (single-channel test builds, env GB_SND_MASK; NES reference
+    rendered from the register writes): pitch and timing of both pulses and the triangle
+    match the NES; the triangle was half as loud relative to the pulses: pulses now at 5/8.
+  - Color tile DMA: the mark scan was slow enough that the DMA ran during drawing (garbled
+    letters): byte-wise scan, DMA only at LY 144-151 (12 tiles a line).
+
+- **Speed, 2026-11-19 (later)** (lagcheck, Gambatte; details in `docs/gb-lessons.md` Speed):
+  frame wait takes the vblank count on entry (`VBL_ENT`); V flag dead at unknown edges (no
+  `rt_adc_v`/`rt_sbc_v` calls left); batched DrawMapRowCol writer `mdf_row`/`mdf_col` (DMG +
+  CGB bank-1 palettes; DMG cells marked in FRESH in bulk, as the per-tile path does); battle
+  panel rows `nrf`; sprite conversion `oamconv_b` (bank 62, unrolled scan); box row idiom
+  `hle_boxrow` (fix:F56A); small-font glyph rows unrolled, text tile coding in two passes;
+  (zp),Y reads/writes inline; DMG BG pattern pages with the LCD off copied whole.
+  `GB_MDF=0` builds the old per-tile paths: SameBoy VRAM identical to them on DMG and CGB
+  (town walk, battle). A skip added early this session (unmarked tiles not checked) was
+  reverted: every changed cell is checked again, as before.
+  Results: town walk (420 waits) DMG lag 111 -> 34 frames, CGB 38 -> ~0; battle (1450 waits)
+  DMG ~19% -> 3.4%, CGB ~0.1%; overworld walking keeps pace on both (remaining "lag" there is
+  the NES's own 2/0-frame jitter). Still slow on DMG: screen loads (battle start ~50 frames,
+  field entry ~66, intro/new-game screens 15-45: the LCD-on map scan and tile re-coding).
+  Tools: sgbrun SGBRUN_PROFC (cycle sampling), SGBRUN_PROF_SP; lagcheck LAG_KEEP.
+
+- **Speed, 2026-11-19 (late):** lag on the 7650-wait script: CGB 126 -> ~33 frames, DMG 263 -> ~200.
+  Details and the remaining lag by screen: `docs/gb-handoff.md` "Speed work".
+- **Speed, 2026-11-19 (night session):** coverage refreshed, checkall 62/62 on every step.
+  `vshow_own` fixed (rows 16-29: `and 7` before the swap) and enabled (CGB masked loads with
+  cells of both nametables by DMA); `rt_ppu_w7` short path tightened; window middle rows
+  fix:E1A4 -> `hle_wrow`; dmg_maps_b `.markp` marks eight tiles per bitmap byte; menu text
+  printer c62:DEF1 (one letter, two cells) -> `hle_tpair` / `tpair_b` (bank 60); DMG whole BG
+  page copies skipped when the same ROM page is copied again onto an unwritten shadow page
+  (`bgsrc`, BG_SRC in cart RAM bank 3); hle_chr_pages' DMG BG page no longer falls into the
+  sprite-page slot reload; prologue: only the map's tiles re-coded at LCD on, the others in
+  the frame waits' spare time (boot wait 12 -> 3 frames); DrawMapAttributes DMG LCD-off loop;
+  battle nametable clear unrolled; LCD-on scan: mixed-owner groups inline, two-palette tiles
+  marked and decided by a backward walk of the view that stops when all are decided
+  (`scn_view`, replaces scn_rowv), clears unrolled; palette upload fast path; sprite
+  attribute conversion by table (`OATTR`, bank 62 $7900). All checked SameBoy-VRAM-identical to the build before (DMG
+  and CGB, 150-180 points; only frame-alignment shifts while a Color load is masked or a
+  queued write is pending; OAM_SH identical too). checkall 62/62 on the last build. Lag: CGB
+  31 -> 23, DMG 199 -> 172 frames. Then: prologue row writer native (`prow_b`), window rows
+  native (`wrow3_b`, table from the ROM at build time): CGB 21, DMG 171; frame-wait race fixed
+  (a vblank between the check and the `halt` slept a whole frame): CGB 19, DMG 168; CGB
+  masked-load show done in the frame wait (it busy-waited mid-frame): CGB 9. Tools: lagcheck LAG_DUMP, sgbrun SGBRUN_CALLS / SGBRUN_PROF_SPOFF,
+  gbrun cart-RAM dump.
+
+- **Speed, 2026-11-20:** recompiler: conditional idioms (a native routine may decline and
+  let the original code run: 4th field; it returns past the caller's JP) and `pf:NAME` idioms
+  (bank-60 routine called through hle_pfj, no bank-0 stub). Native: DrawBox rows fix:E0FD
+  (`dbox_b`, declines when $37 asks for a row per frame), menu text printer loop c62:DECE with
+  the English row modes (`txrun_b`, checks hoisted out of the letter loop), PPU record lists
+  b21:80AE (`rlist_b`, name entry grid). Then the text loop per row mode with $55 checked
+  once per run (`txrun_b` .q0-.q2), and the OAM conversion skipped when its input (page,
+  camera, SPAL_KEY, the entries in use) equals the last one and no slot was invalidated
+  (`OAM_CLEAN`; copy in cart RAM bank 3 `OC_HDR`/`OC_COPY`; only when the last conversion
+  used 6+ sprites). checkall 62/62. **Lag on the 7650-wait script: CGB 0** (GB 7675 frames
+  for the NES's 7677), DMG ~157.
+- **2026-11-20 (later):** recompiler: `(zp),Y` inline for any read and for STA when the coverage
+  saw the target in one region (RAM / save RAM / ExRAM), the runtime call otherwise; cross-bank
+  `xj_` stubs only where used (none: ~1.4 KB of bank 0 freed). `rt_ppu_w7`: LCD-off attribute
+  bytes of nametable 0 to the shadow only (palettes when shown, as ntfill); battle nametable
+  clear writes its attribute tables in bulk. **Two GB stack leaks fixed** (found because the
+  bigger code needed 7 banks: random play overflowed the GB stack into NES $FE): `rt_unwind`
+  (PLA PLA) no longer keeps the dropped caller's farcall frame when the frame below is a
+  farcall frame, and a cross-bank dynamic jump is a plain jump when the frame on top is one
+  (b12:946A/946C, battle state loop: +4 / +6 bytes a turn when called across banks). Tools:
+  sgbrun SGBRUN_MINSP / SGBRUN_TRACE=A-B / SGBRUN_STK=PC / SGBRUN_CALLSP. checkall 62/62.
+  Lag: CGB 0, DMG 151.
+- **Owner's decision (2026-11-20): native presentation over recompiled logic** for all three
+  ports: `docs/gb-native-presentation.md`. FF1 work follows it from here.
+- **Native presentation, step 1 (measure):** `tools/gb/profbuckets.py PROF SYM [--lagfile F]`
+  sorts an sgbrun profile into picture / music / sprites / game code / glue / interrupts /
+  timing. DMG, whole 7900-frame script (busy time): picture 22%, music 21% (engine 6.6%, APU
+  layer 13.5%, its ROM reads), sprites 18% (oamconv 12%, OAM clear 5%), game code 16%, glue
+  16%, interrupts 4%, timing 3%; the lagging waits alike.
+- **Step 2, native music engine** (`rt/mus.s`, bank RT_TABLES; `mus_play` / `mrd` in apu.s):
+  FF1's MusicPlay (b13:B000) written natively from the disassembly's description, same RAM
+  (checked: 62/62), APU writes straight into apu_write (unchanged registers skipped first),
+  song bytes read from bank 13 through `mrd`. build.py uses it only when the engine's bytes
+  hash to the expected value and takes the table addresses from the ROM's own operands
+  (env `GB_MUS=0` builds the recompiled engine). Checks: APU shadow / GB channel state
+  identical to the previous build at 301 points (DMG), VRAM identical, checkall 62/62.
+  Busy time -3.4% (DMG); lag: CGB 0, DMG 151 -> 145. What is left of music: the GB-side APU
+  layer (volume changes, the per-frame length / sweep clock).
+- Battle LCD-on scan of the view's rows only (fixed camera, no scrolling: the other rows never
+  show; pictures identical over the whole battle, only off-view tile codings differ).
+  checkall 62/62. DMG 145 -> 144. State and next steps: `docs/gb-handoff.md` "Native
+  presentation".
+- OAM conversion compare made adaptive (after a change: plain conversions for 4 frames, the
+  last keeps the input, then compare again; `OC_MISS`): VRAM + OAM identical at 366 points on
+  DMG and CGB, checkall 62/62; busy time lower on screens whose sprites change often, lag
+  unchanged (DMG 144). Measured and set aside: deferring the DMG LCD switch-off (the
+  `rt_ppu_w1` wait for vblank totals ~21 frames of the script, but the map rebuild it needs
+  costs most of a load's wait back: ~7 frames for a change touching all 42 VLCD sites).
+- Recompiler: a JSR whose target is a native routine (ext), possibly behind JMPs, calls it
+  directly (no cross-bank stub / farcall: music, frame wait, OAM clear every frame). checkall
+  62/62; CGB 0, DMG 144 -> 143. Tried and reverted (no gain): DMG switch-on deferred until the
+  map's tiles are re-coded in spare time with the LCD off (battle start -1, field +1: the
+  field draws on right after rendering is on); view-only LCD-on scan for every fixed-camera
+  screen (they take the one-palette path already).
+- FF1's bank select fix:FE1A native (`hle_bank`, called directly from every JSR $FE03).
+  **DMG switch-off deferred to the next vblank** (no busy wait in rt_ppu_w1 when the NES turns
+  rendering off mid-frame): blank at once (white, no sprites), writes go to the shadows as in
+  a CGB masked load (VLCD 1; DMG BG CHR pages take the bulk path), the vblank handler switches
+  the LCD off (`dmg_loff`, timer frame restarted), the GB map is rebuilt from the shadows at
+  LCD-on only if it was written meanwhile (`dmg_maprb`); dmg_frame idle while pending. SGB
+  keeps the old wait. Checks: DMG pictures identical at 376 points (one one-frame queued cell),
+  CGB identical apart from the prologue's text appearing sooner; checkall 62/62.
+  Lag: CGB 0, DMG 143 -> 138.
+- The deferred switch-off leaves the masked mode when the LCD goes off with nothing written to
+  the shadows only meanwhile (the rest of the load writes the GB map itself); the rebuild,
+  when needed, copies nametable 0's shadow straight when no cell is nametable 1's (unrolled).
+  DMG pictures identical at 376 points (the one-frame queued cell at 1840), checkall 62/62.
+  DMG 138 -> 131.
+- FF1's battle text expansion loop (fix:FA77 + FA9C / FCA7: letter -> dakuten byte + tile pair
+  at ($92)) native (`btx_b`, a pf: idiom, used when the loop's bytes hash as expected): same
+  RAM ($90-$93, $9E) and exit registers. RAM identical (battle 7100 frames, checkall 62/62),
+  battle VRAM identical but for tiles arriving a frame apart. DMG 131 -> 121 (battle rounds
+  48 -> 38), CGB 0.
+- hle_sw16 / hle_cp64 copies unrolled (FF1 swaps $90-$9F and copies a box's text for every
+  box it redraws). checkall 62/62. DMG 121 -> 118.
+- **Battle frames, 2026-11-20 (later)** (lagcheck DMG 117 -> 107, CGB 0; checkall 62/62):
+  - Recompiler: each code component goes with the space holding most of its bytes; the fixed
+    bank's and the ExRAM code start a bank of their own; a JMP to a trampoline (a JMP chain)
+    is compiled as a jump to its end (straight to a native routine), so shared tail-jump
+    targets no longer glue unrelated code into one blob; small routines (up to 160 bytes,
+    `GB_CLONE`) called from another bank get a copy there (no farcall; 4.9 KB copied).
+    JMP (ind) right after a pointer load from a known jump table (`LDA T,Y / STA P / LDA T+1,Y
+    / STA P+1`) dispatches by Y through a table next to it (`rt_tjump`, the pointer checked);
+    the English farjsr's RTS dispatch goes straight to far routine X (`rt_farx`, table FARX
+    from the ROM's FARLO/FARHI at build time).
+  - Native: gb_layout's own vsave / vrest / party_stamp (pf idioms, bytes hash-checked); FF1's
+    name copy fix:FC89 (`bnm_b`), box record copy fix:F5F3 (`rec5_b`), b12:9ADA (two ROM tables
+    to save RAM each frame, tables copied from the ROM at build time, `b9ad_b`); b12:BF13's two
+    swaps of $90-$9F cancel when the swapped-in $94 is 0 (`bfsw_b`, conditional idiom).
+  - Battle message window blank ($5808): shadow at once, GB map in the next vblank (`blk_cp`).
+  - gb_layout `teardown_skip` (fix:F9B0): a text record whose box the teardown removes is not
+    expanded (boxline does not draw it anyway); NES and GB run the same code.
+  - OAM conversion: the GB table is filled from its end, NES entries last first (NES order
+    kept; the cursor at entries 0-3 appearing / going leaves the others in place); a page
+    like the last one is converted incrementally: `occmp` (unrolled, ROM bank 59 `OC_BANK`)
+    lists the changed entries, each keeps its GB slot (`OC_POS`, cart RAM bank 3 $A800) or
+    leaves a hidden hole; a sprite coming into view or a tile not resident converts the whole
+    page; more than 40 in view: the old forward conversion. Visible sprites (y, x, attributes,
+    tile pixels) identical to the forward layout at 477 points (DMG + CGB; one transient at a
+    screen change from shot timing).
+  - Tools: `sgbrun` env `SGBRUN_LYAT=PC` (wait, LY, VBL_CNT whenever PC is reached).
+  - Bank 0 has ~3 KB free again ($2800-$33FF; the far-call stubs shrank with the copies).
+  - Still lagging in battle: one frame per round on DMG (box redraw frames ~10 lines over in
+    Gambatte; mGBA and Gambatte differ on which ones).
+  - Then: the palette upload (c62:D865 native) writes a changed colour's shadow directly (no
+    generic PPU write); sprite slot coding (anf_rows) without the unused colour tally,
+    unrolled; short runs of the map decompression filled in place. Coverage regenerated (do not
+    build while covall runs: a half-written build/cov3 compiled a build that diverged).
+    Tools: tracediff hooks the copied routines and takes env TD_SPACE / TD_SKIP / TD_DUMP.
+    DMG 107 -> 103, CGB 0; checkall 62/62.
+  - Palette upload unrolled (pu_fast: each colour at its constant shadow index, a computed
+    entry for FF1's mid-table entry point); prologue row writer reuses the palette of the
+    letter before within an attribute quadrant (dmg_tile_p). DMG 103 -> 101.
+  - **DMG deferred switch-on** (lon_b): when the NES switches rendering on with the GB LCD off,
+    the map scan (split into scb_init / scb_row / scb_fin), palette maps and re-coding run in
+    the following frame waits' spare time (timed by TIMA with the LCD off), the LCD still off
+    (white, as during the load); then the LCD goes on right after a frame wait's tick
+    (lon_on). A scan disturbed by writes or a sprite slot load (TBLK = SC_NP's second half)
+    starts again; maps as dmg_frame (target if the live palette is a fade of it, else after
+    PAL_STABLE frames); after LON_MAXF (6) frames the rest at once. Not on the SGB, in the
+    prologue or at a battle start (its flashes would make the maps). Screens now appear up to
+    ~6 frames later after a load (field entry, class select), the game at its pace; pictures
+    identical once shown (VRAM at 326 points). DMG 101 -> 84, CGB 0; checkall 62/62.
+    Then a battle start too, its maps from the battle palette it fades in to ($6D34, not the
+    flashes): its picture identical frame for frame from 6146; the prologue row writer
+    decides its fast case once per row. DMG 84 -> 77, CGB 0; checkall 62/62.
+    Then: volume changes scale once and write the zombie-mode run unrolled; FF1's battle
+    character sprite drawer b12:9910 (with 998D / 99B4 / 99D3 / 97E9) native (`bdc_b`, its pose
+    table copied from the ROM); a sprite pattern byte written again unchanged keeps its slot.
+    DMG 77 -> 72, CGB 0; checkall 62/62; visible sprites identical at 139 points.
+  - Found with an in-ROM event log in Gambatte (scratch evlog.sh: event, LY, VBL_CNT per
+    call site into cart RAM bank 2): the battle-round lag frames are sprite work Gambatte
+    makes slow and mGBA does not (mode 3 lengthens with many sprites): full OAM conversions
+    (~50 lines) and slot reloads (~15 lines each; the cursor's four tiles when it appears,
+    the party's 24 after an effect). mGBA profiles do not show them: measure battle frames
+    in Gambatte.
+  - Where the DMG lag is (lagcheck steps): screen loads ~60 frames (field entry 13, battle
+    start 15, new-game screens 12, name entries 3 x 6), prologue ~20 (half-band starts:
+    row drawing through the VRAM queue + re-coding on top of ~95 samples of base load), battle
+    ~20 (frames the NES itself spends two frames on; the GB ends 10-25 lines late). The loads
+    are CPU-bound throughout (CHR copies, map decompression and drawing, the LCD-on scan and
+    re-coding): small cuts do not move them; they need the build-time DMG shading / native
+    loaders of docs/gb-native-presentation.md.
+
+- **Field loads, 2026-11-20 (later):** FF1's map row / column prep c62:D25A and the attribute
+  positions c62:D403 native (`prc_b` / `pap_b`, pf idioms, bytes hash-checked; buffer passes
+  over the 16 tiles); **maps decompressed at build time** (`build.std_maps`: FF1's own RLE
+  decoder mirrored in Python on the user's ROM; 59 standard maps of 4 KB and the overworld's
+  256 rows in ROM banks 64+ (ROM now 2 MB), table in bank 64; `hle_mapdec` copies a match,
+  else decompresses; env GB_MAPPRE=0 off); LCD-on scan: SP_T kept for the second row of an
+  attribute row pair, scn_pu skipped when no new palette is possible. checkall 62/62 (n35).
+  DMG 72 -> 69 (field entry 8 -> 4), CGB 0. Tools: sgbrun env SGBRUN_BANK (hooks in that ROM
+  bank only) and SGBRUN_LYMEM (8 bytes with each SGBRUN_LYAT line). Note: sgbrun profile
+  samples are ~400 GB cycles each (175 a frame).
+
+- **Sprites, 2026-11-20 (later):** DMG sprite slot loads capped at 8 per GB frame (`sl_chk`,
+  bank 0 $3100): a sprite over the cap stays hidden that frame and the next conversion is a
+  whole one, so the party appearing at a battle start no longer stalls a frame; a sprite page
+  upload marks resident slots stale (key | $80) instead of forgetting them, and the OAM
+  conversion keeps a stale slot when spr_mat finds the tile's bytes unchanged (cursor and
+  party tiles across the battle start); sprite tiles coded by the pf_0-pf_15 plane routines
+  straight from the shadow into the block (no mask setup, copy or anf_rows); b12:97A7 (OAM
+  page clear) native (`oclr_b`); recompiler: routines called from a cloned copy are cloned
+  too (5.8 KB copied). Visible sprites identical to the build before at 200+ points (DMG +
+  CGB). checkall 62/62 (n40). DMG 69 -> 62, CGB 0. Note: sgbrun's input diverges from
+  gbrun's late in the battle (mGBA writes no $4014 in waits 6878-7032); measure battle frames
+  in Gambatte (scratch event log), not mGBA.
+
+- **DMG loads and the prologue, 2026-11-20 (later):** prologue rows on a plain Game Boy: prow_b
+  takes palette 3 for every letter (all palettes shade alike there) and only queues the GB map
+  writes (written in the vblank; a row can appear one frame later); the copied font of a
+  fading row is shown as the font itself (copies never coded). OAM conversion skipped while a
+  DMG switch-on is deferred (LCD off; OAM shadow hidden, the next conversion a whole one); a
+  conversion that defers a slot load hides all sprites that frame (no half-loaded figures; they
+  appear together a frame or two later). DMG BG pattern pages copied whole with the LCD off are
+  left in ROM (`bg_lazy`, BG_LZ / BG_LZS in cart RAM bank 3 $A900): a tile is copied into the
+  shadow when re-coded (retile_b / rtb_b) or written by bytes (`bg_mat`); every code / runtime
+  bank carries its ID ($A5, bank) at $7FFE so bg_mat comes back to the bank that is mapped
+  (natives call the PPU routines with code_bank still the recompiled caller's). The deferred
+  switch-on scans only the view's rows; the others go to FRESH (`lon_frm`), checked once the
+  LCD is on; LON_MAXF 6 -> 10 (field entry appears ~4 frames later, battle ~2, the game at its
+  pace). checkall 62/62 (n43, n45, n49). DMG 62 -> 43, CGB 0. Scratch tools: in-ROM timer
+  sampler (bank:PC of one frame into NES $0340-$03B7, target / skip poked by gbrun --poke),
+  Gambatte event log with per-routine events; the NES-side instruction profile per frame.
+
+- **2026-11-20 (later):** frame wait entered during the GB vblank (LY 144-153, LCD on) in which
+  no wait has ended yet returns at once (`vbl_late`; the NES: FF1 enabling NMI with the vblank
+  flag set gets its NMI at once; no catch-up otherwise); farjsr's dispatch (FARX) can point at
+  a native far routine's bank-0 trampoline (bank byte $FF); the music engine's tables
+  (octaves .. envelope patterns, bank 13 $B2F3-$B5C8) copied into bank RT_TABLES at build
+  time and read there by mrd; izyrun0 copies runs of attribute bytes (nametable 0, DMG, LCD
+  off) in bulk. Tried and dropped: a last-tile cache for bg_mat (WRAM clash, no gain), keeping
+  DMG loads masked (shadows only, map rebuilt at switch-on: slower at the battle start).
+  checkall 62/62 (n53, n54, n56). DMG 43 -> 40, CGB 0 (-7). Scratch tools: the in-ROM sampler
+  now records the mapped bank's ID ($7FFE) and works with the LCD off (frame tick every 69th
+  sample); `psmany.sh` samples many frames in parallel (env SKIPS).
+
+- Recompiler: a JMP / JSR into $8000-$BFFF whose bank is $5115's at run time (ExRAM code: ex:5EAC
+  JMP $B957, ex:5E13 JMP $A8A9) checks nes_bank8 against its 1-3 compiled candidates and goes
+  straight to rt_dyn_go / rt_farcall (no lookup; env GB_DYNB=0 off). checkall 62/62, DMG 40,
+  CGB 0. Measured and dropped: incremental OAM conversions loading slots themselves (stamping
+  the slots in use costs more than the whole conversions it saves); DMG loads writing the
+  shadows only with the map rebuilt in the switch-on's spare time (menus -2, battle start and
+  field entry +3: their switch-on runs out of time); LON_MAXF 16 (one frame less, screens
+  later). Where the DMG lag is (40): new-game screens and menus ~16 (title / class select 5,
+  name entries 9, menu 2: FF1 draws them with the LCD off in 2 NES frames; the GB natives take
+  ~4), battle start 4, field entry 1, battle rounds ~19 (single heavy frames, 20-45% over:
+  panel rows, text, OAM conversion, music), prologue 1.
+
+- OAM conversion: an incremental conversion whose changed entry needs a slot loads it there
+  (within the per-frame cap; a stale slot kept when its bytes are unchanged) instead of
+  converting the whole page; the slots in use are stamped first, only when a slot is
+  allocated (`.stmp`, once per conversion). Visible sprites identical at 263 (DMG) / 168 (CGB)
+  points; battle RAM identical. DMG 40 -> 39, CGB 0.
+
+- Battle text: vclear_b clears 8 bytes a pass; gb_layout vtext's scan of a panel row for the
+  frame native (`vscan_b`, a pf idiom found by its bytes in the far bank). checkall 62/62.
+  DMG 39 -> 36, CGB 0 (-8).
+
+- Battle text: gb_layout's vbreak (word wrap, with vcw), vtids and vtext's cell loop native
+  (`vbrk_b` / `vtids_b` / `vtc_b`, pf idioms found by their bytes; glyph widths and LPOOL copied
+  from the far bank at build time); on a plain Game Boy a text tile written again with the same
+  bytes (FF1 redrawing a box) is neither re-coded nor queued (`vtile_b`: not in ROM, shadow
+  equal). checkall 62/62; battle VRAM identical but for tiles arriving a frame apart.
+  DMG 36 -> 30, CGB 0. The in-ROM sampler's buffer (scratch) overlapped gb_layout's $0343-$0361:
+  moved to NES page 1.
+
+- **Loads and battle text, 2026-11-20 (later):** RTS dispatch through a constant table (PHA /
+  PHA / RTS after LDA T+1,X / LDA T,X; recomp `rts_table`, runtime `rt_rtstab`: by X, the pushed
+  address checked); menu text printer: a run of letters at once (`txr_rn0` / `txr_rn1`: ROM
+  strings copied by `rd_blk` into cart RAM bank 3, the cells in one or two straight passes,
+  $3E / $54 once; the byte that ends the run returned to the letter loop), and the English
+  patch's control codes 1, 5-15 and $14+ handled inside it (`txc_chk`, as the ExRAM handlers:
+  RAM, X, C, V); DrawBox rows at once (`dbx_fast`, the checks once per box); PPU record lists
+  straight from ROM (`rl_fast`, bank 0); ntfill's attribute bytes in a tight loop; window
+  rows / record copies four at a time. Battle: b12:AE09 multiply native (`mul8_b`, quarter
+  squares from build.py tables), vbreak walks VSTR with a pointer. OAM conversion: none while
+  nothing shows (LCD off, or a DMG load blanked: `oam_hid`), and a conversion that defers a
+  slot load stops there (no sprite shows that frame anyway). Deferred switch-on: the
+  one-palette scan's scb_settle is a step of its own, and big steps (scan begin / settle)
+  start only with half a frame left (`LON_BIG`): no post-load frame overruns. The party
+  screen's load 3.3 -> 2.6 GB frames (mGBA trace, M-cycles from the opcodes: scratch
+  trcyc.py). NES page 1 is not free below the stack: FF1 keeps data at $0100 and
+  $0110-$0112 (the in-ROM sampler buffer moved to $C120-$C18B).
+  checkall 62/62. Lag (7650-wait script, Gambatte): DMG 30 -> 26 (the boot's first wait now
+  lands one frame later in Gambatte: a phase effect of a shorter boot; the loads' own lag went
+  down further), CGB 0 (-8).
+
+- **OAM layout with room at both ends (2026-11-20, later):** a whole OAM conversion leaves up
+  to 12 GB slots free above the entries (from the last layout's size; 4 kept below), hides
+  them and every slot below its lowest; an incremental conversion places an entry coming into
+  view above every entry with a GB entry in the next free slot above (OC_TOP), one below every
+  one in the next free slot below (OC_BOT), and an entry coming back into its own hole from
+  this layout (OC_POS + entry + 1 = the layout's number, OC_EPO); the changed-entry list's
+  leading run above the highest is taken in ascending order (`oc_rev`). Battle: whole
+  conversions 21 -> 4 (hit effects 52-63 and the cursor 0-3 appearing were whole ones).
+  Visible sprites identical to the build before at 1600+ points (DMG and CGB; one-frame
+  differences in when sprites appear at two screen changes). b12:AF9D (12 bytes copied by a
+  ROM offset table) native (`ecopy_b`). Tried and dropped: OAM conversion during the deferred
+  switch-on (slot loads disturbed it: field entry / battle start +1), tighter switch-on
+  budgets (LON_END 244 / maps as a big step: +1 to +2), pf calls without the bank-0
+  trampoline (impossible: the caller's own bank is switched out).
+  DMG sprite pages: a whole-page copy from the same ROM page as last time onto a page no byte
+  write changed since (LZ_SRC + 4 * page + 3: `lz_dirty`, set by the byte-write paths) does
+  nothing (`lz_same`: no stale slots, no compares later; the battle start re-uploads its
+  party page); spr_mat's compare four rows a pass. checkall 62/62. Lag: DMG 26 -> 24, CGB -8.
+
+- **Battle frames and Lot Check items (2026-11-20, later):**
+  - Speed: FF1's battle turn-order shuffle b12:A169-A1A3 native (`shuf_b`; picks from a
+    table of the RNG bytes x 13 >> 8 built from the ROM). The battle name copy (`bnm_b`) and
+    text expansion (`btx_b` -> `btx_f`) got fast paths: ROM or ExRAM source and save RAM
+    destination checked once per string. checkall 62/62. DMG 24 -> 22, CGB 0.
+  - Lot Check (`docs/gb-release-checks.md`, new `rt/lot.s`):
+    - save in its own cart RAM bank 4 (header RAM 64 KB), with a sum and a magic;
+    - boot check: on a damaged save, the error screen and an A Button press before erasing;
+    - FF1's inn save copied to bank 4 (`save_commit`, b14:ABCE);
+    - soft reset (A+B+Start+Select);
+    - runtime cart RAM banks 1-3 cleared at boot;
+    - "Game Pak" wording;
+    - LCDC audit: all switch-offs in V-Blank;
+    - VRAM/OAM checker `sgbrun SGBRUN_VCHK=1`: 0 violations on DMG / CGB / SGB over the
+      battle script;
+    - `build.py --release` (no test-runner input mode; the builder uses it).
+  - Clearing bank 2 exposed a real SGB bug: `pk_diff` overwrote its caller's loop counter,
+    and the SGB game crawled at the class select. Fixed.
+  - Checks: checkall 62/62, the release ROM RAM-identical (battle 7650), save / soft-reset
+    tests in PyBoy (`scratchpad lot/savetest.py`, `rst.py`).
+  - Lag: DMG 23 (the frames that lag moved a little), CGB 0.
+
+- **Lot Check 2.3 and the native-layer plan (2026-11-20, later):**
+  - Suspend point (banks 5 / 6, with a sum) and options (bank 4 $BF00, with a check byte)
+    moved out of the working banks; boot validates the save, suspend point and options, each
+    with an error screen.
+  - Cart RAM is off during V-Blank waits.
+  - Boot clears only the working parts of banks 1 / 3. The first version cleared the
+    suspend / options areas too; fixed.
+  - The literal rule (RAM off after every access) is impossible on DMG: FF1's working memory
+    is ~10 KB and the DMG has 8 KB of RAM; measured and documented in
+    `docs/gb-release-checks.md`.
+  - `tools/gb/ff1dis.py`: maps the disassembly's routine names onto the GB build's NES ROM
+    (807 placed, `build/ff1dis.map`).
+  - `tools/gb/hwsites.py`: inventory of the NES-hardware layer (780 call sites: picture 501,
+    sound 172, GB registers 60, OAM DMA 34, joypad 13; `build/hwsites.txt`).
+  - checkall 62/62; lag DMG 23, CGB 0.
+
+- **Native presentation steps, 2026-11-21:**
+  - Small-font renderer in its own ROM bank 58 (`VWF_BANK`) with the glyphs pre-shifted at
+    build time.
+  - Battle text drawing deferred (`vclear_l` / dry-run `vstr_b` record jobs in cart RAM
+    bank 3; `vjob_run` draws them from `hle_vtile` before the first tile upload, in the
+    light frame after the layout).
+  - Sprite tile copies from ROM (`spr_mat`) count against the per-frame slot-load cap.
+  - Name-entry tile upload b21:8861 native (`ct16_b`).
+  - Text-printer ROM read-ahead (`rc_get` / `rd32`, 32 bytes in NES page 1 $C120,
+    unchecked scratch).
+  - Fixed-camera DMG loads stay masked (`dmg_loff`, `fix_mask`); whole OAM conversions copy
+    only visible entries.
+  - Unused HLE glyph tables dropped (`pu_fast` moved to HLE $6000).
+  - Checks: RAM identical, VRAM identical at 504 / 579 / 661 points.
+  - DMG lag 23 -> 22, CGB 0.
+  - The exact list of GB frames that overrun (GB column >= 2 in `LAG_DUMP`; the NES column
+    jitters 2/0): LCD-off screen loads (name entry, class select, menus: GB 3 frames for
+    the NES's 2; fill, DrawBox and text printer ~60% of them), whole OAM conversions after
+    screen changes, the prologue band fade, field-entry re-coding, battle start, and 6
+    battle message / animation frames. They are 15-50% over, so small cuts do not move
+    the count. Next: the native loaders and sprites of `docs/gb-native-presentation.md`.
+  - Scratch sampler (`psbuild.sh`) buffer moved to $C148, 24 samples a window.
+  - Sprite slot loads limited by scanline (SL_LY) when no sprite showed before: DMG 22 -> 20.
+  - DMG deferred switch-on: the scan no longer restarts once LON_MAXF (now 30) frames are
+    pending, so a screen written every frame still comes on; steps keep waiting for spare
+    time until LON_FORCE (40) frames, then run at once. Without that force limit the screen
+    never came on (a LON_BIG 196 test build stayed white in Gambatte).
+  - Bug found by the full checkall (present since the fixed-camera masked loads, n117: six
+    DMG field checks differed in $3E/$3F/$54): txrun_b's `.get` read I/O / ExRAM addresses
+    ($2000-$5FFF) through the ROM read-ahead (rc_get), so ExRAM text codes came from GB ROM
+    bank 0. They go through nes_rd now. tracediff.py takes `--field SCRIPT`.
+  - Checks: checkall 62/62 (n130). Lag: DMG 20 -> 18, CGB 0 (-6).
+  - SGB prologue text was invisible (found by the release matrix, present since the DMG
+    prologue shading `pro_mode`): pro_mode skips dmg_attr, which also marks the SGB
+    attribute packets dirty, so the cells kept the waiting lines' palette. pro_mode is now
+    plain-DMG only. Known: on the SGB a half band's letters show a few wrong cells for ~10
+    frames as its fade starts (SGB palettes arrive by packet, a few frames after the tiles).
+    VCHK 0 on DMG / CGB / SGB over the 9000-frame script (n131).
+  - CGB prologue page 2 stayed black (since 2026-11-19, `vshow_def`): each vblank of the fade
+    spent itself on the palette upload, so the tile copy of the masked load was always late
+    (hd_any never cleared, VLCD stuck at 2). Now (bank 0 $3080 / $3100): the palette upload
+    without emphasis goes straight from NES_RGB (`cgbp`, $2FB2); the CGB uploads palettes only
+    while the vblank has room (LY 144-148; a late upload was lost and cleared pal_dirty), a
+    masked load copies its tiles first and gets its palettes after the DMA (`isr_pal`,
+    `pal_unm`), and is unmasked there once tiles, palettes and the queue are done (vbl_regs
+    too: `vlcd_ok`); the end-of-vblank shade update is DMG / SGB only (`nd_pal`). A first
+    version (palettes skipped while masked) left the shops' windows dark green / black on the
+    CGB; found by the field-script picture tour (vchkfield.py env SHOTS / SHOTDIR).
+  - DMG, found by the release picture tour: class select showed no sprites (SL_LY 24 refused
+    every load after the first; now after 3 frames refused in a row the limit is lifted,
+    state in SL_N's high bits; sl_chk moved to bank 0 $3330), and the battle party sprites were
+    dark (LON_MAXF 30 let the battle start's maps step fall into the fade-in, coding the sprite
+    palettes dark: a battle start forces after LON_BFORCE = 10 frames again).
+  - Checks (n138): checkall 62/62; VCHK 0 on DMG / CGB / SGB over the battle script and all 22
+    field scripts; CGB pictures = n131 at 70 points but the prologue (now shown in time).
+    Lag: DMG 22, CGB -6.
+  - Owner (2026-11-21): White Magic shop showed black around "Who will be learning the
+    magic?" on hardware. Reproduced only in SameBoy (mGBA hides it), walking into the shop with
+    no pokes (new covall script `wmagic_walk`, made by a closed-loop walker on FF1's map and
+    tile-property data): a write after a masked load's show (VLCD 2) set MAP_RB, and the
+    unmask ignored it, so the window cells stayed $00 in VRAM ($FF in the shadow). Present since
+    11-19. Now the unmask waits for MAP_RB / CGB_RP to be 0 and asks for the show again
+    (`vlcd_ok`). New check: `vchkfield.py` env SB=1 (SameBoy, VRAM vs nametable shadow at each
+    shot); all field scripts + battle: fixed-camera screens 0-3 cells (writes in flight).
+    checkall 64/64 (n139).
+
+## FF1 native rewrite (tools/gbn/, docs/ff1-native.md) - state 2026-11-21
+Done: maps, overworld, teleports, doors / rooms, objects, dialogue, all talk routines,
+treasure chests, title / class select / 6-letter name entry, main menu, items, magic,
+weapons / armor, status, shops / inn / clinic, save to cart RAM, FF3 icons before item /
+spell names (from the user's FF3 ROM), battle (formations, approved layout, commands,
+FF1's formulas, magic, AI, items, rewards, level ups, fiend / Chaos graphics checked against
+the NES), random encounters, talk battles, vehicles, music (native engine, map / event
+tracks), prologue / bridge story / ending, continue + soft reset, special floor tiles.
+sound effects (menus, battle, ship / airship), battle animations and poses (FF1's, no blinking).
+lineup menu (Select), world map (B + Select), the leader's class on the map, 15-puzzle, message
+speed option, Super Game Boy (border, palettes per screen).
+Lot Check pass for the native build (docs/gb-release-checks.md "FF1 native build": LCD off in
+V-Blank, VRAM/OAM checker 0 in DMG / CGB / SGB, save RAM off after each access, damaged-save
+message, soft reset); lag: field steps 16 frames (fixed a skipped frame per step), loops finish
+early in the frame. Airship takeoff / landing animations, vehicle sprite order fixed.
+Pocket / SGB2 / GBA runs (mGBA, VRAM checker 0), the FFE Builder now makes FF1 from the native
+build, the ending as FF1 ("The End" drawing, timed pages), Chaos' dissolve.
+FF1's transitions: the battle transition (emphasis flashing + noise), palette cycling around
+menus / shops / battles, the screen wipe on map changes (window curtains via STAT).
+The story pages' shutters; the bridge scene's music and FF1's credits pages (from the user's ROM);
+story pages turn behind closed shutters; Color loads behind a black mask (no white frames,
+VRAM checker 0, load times within FF1's NES times).
+Sound as the recompiled build (pulses at 5/8, the triangle's counters at a song's end; every song
+compared in SameBoy).
+Owner's play-test of the first native ROM (2026-11-21), fixed: job pictures off by a class
+(promoted jobs showed), party box names printed at column 0, party creation rebuilt to the owner's
+design (default party Warrior / Thief / Monk / Red Magician; A on a member: job list with every
+job's picture and name, then the name; all four named: "OK to begin with this party?" Yes / No,
+No resets), the prologue as FF1's intro (lines fading in one at a time, crystal theme), black
+outside the windows on the Color, visible DMG sprites on the black screens, Select-then-B opens
+the world map. Asked the owner: where the world map fails and which palettes look wrong.
+Owner (2026-11-22): battle palettes (the battle and lineup loaders had the same job-picture
+offset bug; SGB battle now per-member job palettes), a modern FF-style equipment screen (main
+menu Items / Magic / Equip / Status; slots with icons, the party's packs as one list, old > new
+preview in green / red on the Color), items used repeatedly (the target window stays open).
+Owner (2026-11-22, later), done: music checked against the owner's NSF (pulses 7/8, volume
+steps without retriggers: no buzz); Suspend back (main menu Suspend, the point in cart RAM
+bank 1 with a sum, Continue prompts, damaged-data screen); one rule for the hand cursor
+(fingertip just before the text, finger at its middle; at the left edge it points at the
+picture or second line instead); free enemy targeting by direction; equipment with Weapon and
+Armor only; Magic and Status screens in the equipment screen's style (spells cast again and
+again while MP lasts); shops as the new menus (party preview with stats, Equip it now?, one
+sell list, spell first in magic shops, item quantities); the main menu with the party's battle
+pictures; typewriter text (dialogue, shop speech, descriptions) at reading speed, A doubles
+it, soft click. World map / puzzle / The End moved to ROM bank 99. Details: docs/ff1-native.md
+items 11-16.
+Owner (2026-11-22, last): screens unified (headers, full-width windows, name entry in windows with
+one case at a time), fades for every menu / shop / sub-screen change, the hand hidden while a
+window changes, drawn bag icon for items; whole-game checks (61 maps, fiends, Chaos, ending,
+puzzle, inn, soft reset). Suggestions for menus / battle: docs/ff1-native-ideas.md (item 17).
+Owner (2026-11-22, last) chose: battle conveniences
+(remembered command / target, damage numbers, one results window), Options (message / text
+speed, volume, kept in cart RAM), dash on B (encounters per step unchanged); HP bars and the
+Select repeat declined; battle backdrops built, mocked up full width / full height, then removed
+(owner: pure black battlefield). Details: docs/ff1-native.md item 18.
+Music (owner: "still messed up", 2026-11-22): engine exact against FF1's own code for every song,
+fresh and after the town theme; mGBA (Color mode) ignored the zombie-mode volume steps: boot test
+picks restarts there (docs/ff1-native.md item 19, docs/gb-lessons.md "Music").
+Owner (2026-11-22, later): map song restarted after every dialogue / menu (fixed: mus_cur), title
+menu centred, FF3-style popping damage numbers and MISS!, members flinch when hit, "It wouldn't have
+any effect." for healing at full HP (menus and battle), smoother prologue fades with A showing the
+page (docs/ff1-native.md items 20-21).
+Owner (2026-11-22, last): improvements from the WonderSwan Color remake's videos without changing the
+NES / GB look (owner's picks): enemies flash as they act, "n HIT(S)" labels, enemy counts, members dart
+forward; place-name banner, place / play time on the main menu, Items Use / Sort / Key Items, Optimize,
+shop owned / worn counts, magic-shop slot pips, Options (B Dash, Cursor, Color window colour), Forget,
+three save files (docs/gb-video-improvements.md: what, how, and how to redo it for FF2 / FF3; docs/
+ff1-native.md item 22). New check: tools/gbn/xbank.py (calls into another bank).
+Owner (2026-11-22, after the mock-up): encounter transition (raster twist / zoom / strips, white flash,
+battle from white), party walk-in, Color gradient windows with an Options switch, crystals centred
+(docs/ff1-native.md item 23).
+Owner (2026-11-23), fixed: DMG / Pocket music (channel 3 retriggers corrupted wave RAM for good),
+the ambush round, rooms revealed on teleport arrival, the town wipe (black DMG curtains, no
+full-window frame), the gradient fading with the screen, attacks in the remake's measured timing,
+enemy deaths in sliding strips (fiends: flash + shake), the party turning and running off when
+escaping (docs/ff1-native.md item 24). Testing now in SameBoy (`build/sbsh`), not PyBoy (owner).
+Owner (2026-11-23, later): the wipe sound left square 1's sweep on (every song after a town bent
+down): fixed; name grid 6 x 10 with the whole hand; battle: a swing per hit, the hit count after
+the swings, messages only for what numbers cannot show, a top window for spell / ability / target
+names, green healing numbers, low-HP colours, every ailment named (docs/ff1-native.md items 25-26).
+Owner (2026-11-23, last): names corrupted (Rienne -> RiRine), weapons lost, town transition breaking the message window / banner: one bug, the map objects' loop ran on through RAM (obj_anim clobbered its counter); fixed, found with a SameBoy write watchpoint (build/sameboy_watch.so, docs/gb-lessons.md). Battle name window at the bottom for top-row targets, SELECT hides it (docs/ff1-native.md item 27).
+Owner (2026-11-23, last): "must be playable through normally": fixed rewards / level ups / dead enemies / weapons in battle, gradient (palette 0, music ticks, Options presses), save screen, wipe sound, intro fade, overworld bridge / canal, forest overlap (docs/ff1-native.md item 28). Priority now: a real playthrough from New Game with no pokes (harness: scratchpad pt/grind2.py), then the owner's new features (airship view mock-up, raster spells, reflections, SGB sounds / borders, animated water, smoother loads, sound test / bestiary). Lessons: docs/gb-lessons.md.
+Owner (2026-11-23, night), fixed: dungeon encounter tables (all 128 domains), the target-window garbage, weapon over the hit
+count, intro fade from black (both systems), DMG square-2 notes, gradient menus as fast as flat ones (masked-load guard paused,
+per-line division and per-cell checks removed), lost gradient records on adjacent lines, every window colour 0-31 and 32 combinations checked
+(picture line by line, sound registers vs the gradient-off run; two music-timing faults in the line handler fixed), "OK to begin" no longer blanks the top row, magic menus (field: a level
+a page; battle: L1 L2 columns) (docs/ff1-native.md item 29).
+Owner (2026-11-24), done: bridge / canal / parked vehicles anchored to the map; music from the timer at the NES's
+60.0988 Hz (both systems), triangle and volume-step clicks removed (tools/gbn/sndref.py); data audit vs the disassembly and
+the Japanese ROM (docs/ff1-data-audit.md); Options: Auto Retarget, Modern MP (Dawn of Souls MP, data kept in
+tools/gbn/modern_mp.py; src/mmp.s); hold A for quick battle selection (docs/ff1-native.md item 30).
+Owner (2026-11-24, later), done: battle number / flinch on the right target, effects before numbers before deaths, healing
+numbers, deaths without sliding; volume-step clicks removed (two-write steps, all 24 songs measured); CLASSIC / MODERN at
+New Game; LCD colour correction (Color); the airship's view (src/air.s) (docs/ff1-native.md item 31).
+Owner (2026-11-24, last), done: raster spell effects on the target only, Magic shop Buy / Leave, hand only on whole windows,
+confirm sound through Color loads, SGB packet pulses (Garland text), people face the party, bottom target window, banner /
+box cut in H-Blank (docs/ff1-native.md item 32). Then: reflections on water, animated sea / rivers, SGB region borders and
+SNES sounds, Extras on the title (Sound Test, Bestiary kept in cart RAM with battle pictures and stats from the ROM)
+(item 33). Owner: weapon categories stay as the ROM has them; loads keep their length (DMG white loads stay).
+Then (item 34): colour correction fixed (enemy flash / party lines), FFL3-style water, a lovelier
+encounter transition (DMG at full pace), FF1's game-over message and fade; water in four bands, the
+reflection faded into the sea (item 35). Playthrough (item 36): New Game to Bikke's ship on Color and
+DMG; the sound variables overran the save page (ship / airship flags): fixed, guarded, saves repaired
+on load. Then (Color): Elfheim, levels 10-13, Marsh Cave and the Crown (FF1's Piscodemon guard tile);
+Astos (14), Herb, Mystic Key, TNT, Lute, canal, Melmond, Vampire and the Star Ruby (15-16); the
+Fight-only test driver is wiped by Earth Cave B3 on the way out (no game bug since Bikke); playthrough stopped (owner).
+Owner (2026-11-24, last): DMG / Pocket volume steps by $08 adds only (real-hardware fades); the Konami Code on the
+Formation menu shows LCD (Color) and EXP / Gold x2-x12 in a scrolling Options list (item 37); polish sweep started
+(main menu HP under the hand, shop preview alignment, empty spell slot, Formation fade). Colour correction checked screen by screen against a computed reference (GBC / GBA
+modes): fixed uncorrected colours (menu labels, prologue, battle flash, airship sky) and stale window
+colours after masked loads / file loads (palette 7 now written by every screen; likely #81) (item 38).
+Polish sweep finished (item 39): battle top window closes in V-Blank, names window never shown empty,
+magic shop rows, shop speech re-flowed; dialogue, spells, shops, dungeons checked on Color / DMG.
+Then (item 40): SGB menu pictures in their job colours, Bestiary page turns, Sound Test hand; ending checked.
+Then (item 41): text layout: dialogue pages of whole sentences with balanced breaks (no orphans, no
+one-line pages), story pages centred, shop / menu texts re-flowed, target window re-laid.
+Owner (2026-11-25), done (item 42): pre-battle Poison no longer shown as Dead; doors open whenever the party is
+inside; White Magic icon readable in battle; CRITICAL! label before hits / damage; ailment icon bubbles by the
+members and icons on the party lines; jumbled results page / message text after big formations fixed.
+Owner (2026-11-25), done (item 43): the water holds its step through menus, battles and loads (its own counter,
+redrawn inside the load); towns' water tile moves as the sea; DMG overworld water copies fit V-Blank (build-time copy
+lists; they ran into mode 3 since item 33); music ticks held in line 153 (battle uploads ran into mode 3). VRAM/OAM
+checker 0 on Color and DMG (SameBoy core with tools/gb/sameboy/sameboy-ffe.patch). Next: the owner's play-test.
+Owner (2026-11-25, later): water in castles / caves (none in FF1's maps: options W1-W4) and a polish pass on every
+menu with GB on par with CGB: audit done on Color / DMG / SGB, 25 proposals in docs/ff1-menu-audit.md.
+Owner: "W2, and do all of A, B and C" - done (item 45; outcomes in the audit file: B15 backed out as an SGB limit,
+C21's header and C24 not done, A5 / A6 / C25 not faults); also preset names on Start in name entry, CRITICAL! with the
+damage number and a line below what it would cover, and the Sound Test code (1 9 9 2 1 1 2 4, then a save loaded:
+EXP / Gold to 128X, No Encounters, Save with the exact place per file). Fixed on the way: the music switched cart RAM
+off at every note start (pointer register clobbered; the title never offered a suspend point), RAM overlaps (new
+tools/gbn/rammap.py). Then (item 46): DMG map no longer 1 px right under the dialogue box / banner (window hidden by
+WX, not LCDC), shop list clear of the hand, price question from the first row, multiplier files level up as far as the
+EXP pays; spell description proposals in docs/ff1-magic-descriptions.md. Then (item 47): owner chose format B (built, magic
+shops show it at once); every spell bug fixed (Slow on a slowed target, Shapera's data; the rest already right natively).
+Then (item 48): black rounded outlines under the party's pictures on every menu screen (src/ul.s), the owner's icon
+set, SGB windows black, SGB battles in their own colours again (broken since the audit's B12).
+Then (item 49): see-through pixels inside a picture (sprite on all four sides) black: the Black Magician's eyes in a
+black face on White / Color windows.
+Then (item 50): main menu MM-A (hand inside the command window, Order, START closes, cursor kept, HP colours), Lot
+Check wording, a strict Lot Check checker in SameBoy (SB_LCHK) and every fault it found fixed (stray outline cells,
+Color registers on DMG/SGB, palette / VRAM writes outside their windows, soft reset in fades, SGB reset border,
+opposite directions); "Battle Speed". Details: docs/gb-release-checks.md "Strict checker".
+Then (item 51): the Game Style screen (owner chose A): Classic / Modern with a live description.
+Then (item 52): Game Style centred; proposals for the party / job / name screens in docs/ff1-job-screens-proposals.md.
+Then (item 53): owner chose P-A, K-A, N: new party / job picker / name entry screens (src/pgen.s, bank 110).
+Then (item 54): battle hangs / slow starts / garbage fixed: the menu outline builder ran on battles with stale counts (Color:
+1305 -> 153 frames to start, outline cells over the enemies), V-Blank-window uploads that never progressed on DMG (results
+softlock), the V-Blank handler's VRAM bank, fade waits; all 128 formations fought to the end on DMG / Color / SGB.
+Then (item 55): new game fades into the world (music with it); parked vehicles fixed; one palette logic (src/pal.s: shadows,
+V-Blank upload, fades never read the screen: blown-out borders); reflections fade and clip to drawn water; Config pages
+(proposals: docs/ff1-options-proposals.md); SGB shop / menu crash fixed. Strict checker 0 on all systems.
+Then (item 56): main menu: the parked command hand in place, no fade backing out of the member choice, pictures centred.
+Then (item 57): Color letter shadow (down-right, window colour at a quarter), menu fades like every screen, palette timing, shop gradient band.
+Then (item 58): NES-blue default window colour + Return to Default, Modern MP switch without a question, Select shows another
+member on the map, Bestiary fast scrolling, stale door after stairs, ship / canoe music, canal walkable before blasting, parked ship
+height, overworld reflections cut to the water pixel by pixel (coasts too), boss target hand and longer fiend defeat, "HP/word"
+party lines.
+Then (item 59): town reflections, the towns' shadowed canal water moving, Packs (Give / Trade / Drop between members, from the Equip screen).
+Then (item 60): the owner's "not Nintendo quality" list: Yes/No in place, Select swap without a blink, Bestiary scroll
+through the hidden BG map, reflections in step with the sprites (Onrac too), boss target hands from the pictures, Formation header,
+Extras centred; DMG black loads left to the owner (3x load time); hardware checklist docs/ff1-hardware-tests.md.
+Then (item 61): reflections off mostly-land shore corners, scrolling rows drawn a step ahead (no stale top / bottom rows),
+walking into the ship / canoe / airship, condensed "ts" for 17-letter names, enemy spell names up a second, Sell by pack,
+selling the replaced item. Open: Twelve Sages at once, shoreline / synced water, fake Mode 7 airship, colour per save file.
+Then (item 62): all Twelve Sages at once (8 x 16 people on crowded maps), coast / river-bank water moving with the sea and
+all water in step (DMG copies in idle H-Blanks), the Magic screen's picture kept under messages, all-party heals on the target
+screen with repeat and MP / item counts shown, reflections smooth again and cheaper on DMG, a window colour per save file,
+the airship's view as one even tilt over the whole screen (interrupts only on the lines that change). DMG black loads not done
+(owner: only if not longer; they would be about 3x).
+Then (item 63): DMG transitions to white instead of black (wipe curtains, palette cycles; SGB / Color keep black), the file
+screen's per-file gradient, battle name lookups guarded (the owner's "o&" window, not reproduced), the reflection's corner fade
+looking at the step's end; the "chopped head" on corner tiles not reproduced (screenshot asked for).
+Then (item 64): no reflections on the overworld (towns keep theirs); the DMG canoe / vehicle tiles $60-$6F restored (the
+overworld bank's font table had been placed over them; build.py place() now refuses overlaps); the airship's view removed
+(owner: flying shows the plain overworld; its code left off in src/air.s).
+Then (item 65): town reflections walking right (the mask now mirrored with the party's sprite), the plain Game Boy's
+town reflection made in time again (it was hidden in most walking frames), town water moving while walking (copied
+in V-Blank right after the OAM), the hands kept on all four members after casting a party-wide heal.
+Then (item 66): the battle "o&" window found and removed (the message row's string pointer was lost while
+the top name window closed; rows now also mapped only after their letters are up).
+Then (item 67): the Undersea Shrine's water moves as the world map's sea (its bubble field's 16 x 16 picture, bank 115).
+Then (item 68): saves hit by item 66's lost-pointer bug (status bits as an ailment, HP 6464/999, "Dead" with HP left)
+are mended silently when a file or suspend point loads.
+Then (item 69): Chaos' picture no longer loses its top left when he is beaten; "The End" draws to the finish
+(its picture buffer had run over the gradient's variables), and the flash before it is gone.
+Post-game proposal (owner, 2026-11-27): Dawn of Souls' four Soul of Chaos dungeons adapted to the NES look,
+with mock-ups (docs/ff1-postgame-design.md). Owner decided (2026-11-27): all from the user's Dawn of Souls
+GBA ROM (read at build time: tools/gbn/gba.py, formats docs/ff1-postgame-gba.md); decoding started (floors,
+monsters, pictures, text found); engine plan in the design doc section 10; Earthgift first.
+Earthgift Shrine built (item 70): floors from the GBA as FF1 maps (ids 64+, ROM 4 MB), runs, the door sealed until
+Lich, B5 bosses at orbs, defeat back to the world map, its monsters / bosses (own battle banks), its 16 new items.
+All four shrines built (owner: "Finish the rest", item 71): Hellfire, Lifespring, Whisperwind with Earthgift, one engine
+(tools/gbn/shrines.py; 81 floors, boss floors held until a boss falls, then a light out; battle sets per shrine; all of
+Dawn of Souls' new items: 37 consumables, 24 weapons, 30 armours, stats from the GBA; the four Fiend statues). Checked
+in SameBoy: Hellfire door to B5, boss, light out (Color).
+The floors' people (owner: "Finish the rest: towns, shops and the puzzle floors too", item 72): tools/gbn/pgevents.py, src/pg.s
+pg_npc: townsfolk with Dawn of Souls' words, shops / inns (new consumables sold), Dark Bahamut's trial, beavers, robots, the
+hidden child, the desert town's trades, Feyhome's fairies, the swamp (Astos, the Vampire), the Western Keep, the cursed town;
+gates hold a floor's stairs until its puzzle is done.
+Owner (2026-11-28/29), fixed: chest / item-name messages (lines after the name misplaced since the shrines), The End's
+bottom right, the Color intro's line flash, the Bestiary's pictures (the shrines' switchable battle banks were unset on the
+title), the title / New Game in the default window colour; the ROM is now built as `build/Final Fantasy.gb`.
+Owner (2026-11-29, "let's do literally everything"), done (item 73): the Bestiary's Dawn of Souls page (SELECT; only met
+ones, only with the GBA ROM, not part of the 128) and detail pages (A: spells, skills, ailments, places); once all 128
+are met: a certificate printable on the Game Boy Printer, Gold windows (Color: gold frames and letters; plain Game Boy:
+ornate menu frame), "Bestiary Complete" on the title and a gold SGB border there, the Arena (any save file's party
+against any monster met; nothing kept), the Boss Rush (Fiends twice, Chaos; best time kept), the Collector's Ring from
+Cornelia's greeter. Fixed on the way: Scarmiglione's second form picture, the Bestiary hanging on B / A after a scroll.
+Strict checker and VRAM checker 0 on Color / DMG / SGB.
+Owner (2026-11-29, Pocket photos), fixed (item 74): sealed shrines' statues block the door; their words readable on the
+plain Game Boy (a screen of their own; the overworld has no room for the font) and clean on the Color. Then (item 75):
+the statues show their own Fiend (Earthgift's showed Marilith; the pictures' order is not the orbs').
 
 ## Remaining
-- Before any release (FF1, FF2, FF3): the Lot Check requirements in
-  `docs/gb-release-requirements.md` (absolutely required). FF2: done and checked except
-  real-hardware runs (`tools/gb2/lotcheck.py`,
-  `build.py --gb --release`); FF1: the same runtime changes still to port (needs the
-  owner's go-ahead for the FF1 tools); FF3: the CGB-only screen.
-- FF1: the speed work above; Select menu (options / formation / suspend), name entry
-  (design E), Disch disassembly BUGGED fixes, final builder exe.
-- FF2 (dual-mode): in progress (docs/ff2-gb-status.md). Its build never runs the NES: the
-  code map, stack tricks and jump targets come from the everything8215 disassembly and the
-  ROM bytes (no coverage logs). FF3 (GBC only): not started.
+- **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
+  the ending and ran it on real hardware without problems. The stray "o&" battle window is fixed
+  (item 66). Known limits: SGB window frames stay blue
+  (a frame tile holds one palette), and on the plain Game Boy a 1-pixel strip of town reflection at
+  the water's edge in about 3% of walking frames. Black loads on the plain Game Boy not done (about
+  3x the load time); its transitions go to white instead.
+- Lot Check (`docs/gb-release-checks.md`): met for the native build (strict SameBoy checker 0 on
+  DMG / CGB / SGB, cart RAM enabled only around each access, checksummed saves with error screens,
+  soft reset, boot clearing, wording, documented hidden codes); the owner's hardware run passed.
+- FF2: native port decided (owner, 2026-11-30): `docs/ff2-native.md` (`tools/gb2n/`); the
+  translated build and its log: `docs/ff2-gb-status.md` (`tools/gb2/`). FF3 (GBC only): separate
+  session (`docs/ff3-gb-brief.md`).
+- The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
+  world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter
+  names, its own fades and the music checked against the NSF.

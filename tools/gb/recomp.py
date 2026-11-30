@@ -44,7 +44,7 @@ class FF1:
     #   $E9F6: CHR upload loop (X pages from ($10)+Y to $2007).
     #   c62:C43C: the per-frame OAM-buffer clear (memset).
     ext = {('fix', 0xFEDB): ('rt_wait_nmi', 'NZ'), ('fix', 0xE9F6): ('hle_chr_pages', 'NZ'),
-           ('c62', 0xC43C): ('hle_oam_clear', 'NZ'),
+           ('c62', 0xC43C): ('hle_oam_clear', 'NZ'), ('fix', 0xFE1A): ('hle_bank', 'NZC'),
            ('c62', 0xD2EB): ('hle_mapdraw', 'NZC'),     # DrawMapRowCol (rt/ff1_native.s)
            ('c62', 0xD471): ('hle_mapattr', 'NZC'),     # DrawMapAttributes
            ('b12', 0xBF8F): ('hle_swap90', 'NZ')}       # battle: swap $90-$9F / $6D97 (rt/ff1_hle.s)
@@ -55,15 +55,63 @@ class FF1:
     #   c62:D741-D75F: map-transition band (BG off / on / off timed by delay calls): the GB
     #   mask from rt_band (rt/runtime.s), with the delay calls' RAM side effects.
     #   fix:EA7F-EA86: one CHR page to $2007 (map loader): hle_chr_page1 (rt/ff1_hle.s).
+    #   c62:D6B8-D6C2: the dialogue box's raster split waits $1B - 1 scanlines through
+    #   $D77C every frame the box shows; the GB draws the box into its map, so only the
+    #   RAM effects remain (rt_dlgdelay).
     idioms = {('b14', 0xB0F1): ('rt_unwind3', 0xB0FC, 'C'), ('c62', 0xD741): ('rt_band', 0xD760, 'NZC'),
               ('fix', 0xEA7F): ('hle_chr_page1', 0xEA87, 'NZ'),
               ('c62', 0xD1A8): ('hle_rlefill', 0xD1AB, 'Z'),   # map decompression run (rt/ff1_hle.s)
               ('fix', 0xF2CF): ('hle_ntclr', 0xF2DC, 'NZ'),    # battle setup: nametables cleared
-              ('fix', 0xF4EA): ('hle_ntrun', 0xF4F6, 'NZC')}   # battle panel: a row to the PPU
+              ('fix', 0xF4EA): ('hle_ntrun', 0xF4F6, 'NZC'),   # battle panel: a row to the PPU
+              ('b14', 0x9C0F): ('hle_mclr', 0x9C2D, 'NZC'),    # menu screen cleared
+              ('fix', 0xE14D): ('hle_wrow', 0xE153, 'NZ'),     # window rows (frame middles)
+              ('fix', 0xE17F): ('hle_wrow', 0xE185, 'NZ'),
+              ('fix', 0xE1A4): ('hle_wrow', 0xE1AA, 'NZ'),
+              ('c62', 0xDEF1): ('pf:tpair_b', 0xDF04, 'NZ'),  # menu text printer: one letter
+              ('b21', 0x80AE): ('pf:rlist_b', 0x80DB, 'NZCV'),  # PPU record list (name entry)
+              ('c62', 0xD865): ('hle_palup', 0xD87F, 'NZC'),    # palette upload, every frame
+              ('c62', 0xD874): ('hle_palup2', 0xD87F, 'NZC'),   #   (entered at its second loop)
+              ('c62', 0xD6B8): ('rt_dlgdelay', 0xD6C3, 'NZ'),   # dialogue box split: timing loop
+              ('c62', 0xC324): ('hle_pgcopy', 0xC334, 'NZ'),   # copy X pages ($10) -> ($12)
+              ('c62', 0xD188): ('hle_mapdec', 0xD158, 'NZC'),  # map decompression to its $FF
+              ('fix', 0xF56A): ('hle_boxrow', 0xF592, 'NZC'),  # battle box row into the panel image
+              ('fix', 0xF618): ('hle_pclr', 0xF625, 'NZ'),     # battle panel image cleared
+              ('fix', 0xFA5B): ('hle_cp64', 0xFA67, 'NZC'),    # battle text: 64 bytes to ExRAM
+              ('fix', 0xFCC7): ('hle_sw16', 0xFCD8, 'NZ'),     # swap $90-$9F with $6D74
+              ('b21', 0x80C5): ('hle_izr10', 0x80CE, 'NZ'),    # X bytes ($10),Y -> $2007
+              ('fix', 0xF24D): ('hle_izr94', 0xF256, 'NZ')}    # X bytes ($94),Y -> $2007     # swap $90-$9F with $6D74
     # bytes each idiom replaces (build.py drops an idiom whose code is not there)
     idiom_code = {('fix', 0xF2CF): bytes.fromhex('a008a2008d0720cad0fa88d0f5'),
-                  ('fix', 0xF4EA): bytes.fromhex('a000b1888d0720c8c019d0f6')}
+                  ('fix', 0xF4EA): bytes.fromhex('a000b1888d0720c8c019d0f6'),
+                  ('b14', 0x9C0F): bytes.fromhex('a00098a2038d0720c8d0facad0f78d0720c8c0c090f8a9ff8d0720c8d0fa'),
+                  ('fix', 0xE14D): bytes.fromhex('8d0720cad0fa'),
+                  ('fix', 0xE17F): bytes.fromhex('8d0720cad0fa'),
+                  ('fix', 0xE1A4): bytes.fromhex('8d0720cad0fa'),
+                  ('b21', 0x80AE): bytes.fromhex('ad0220a000b110f0248d0620c8b1108d0620c8b110aac8b1108d0720c8cad0f798186510851090d8e6114cae80'),
+                  ('c62', 0xDEF1): bytes.fromhex('ae0220a6558e0620a6548e06208c07208d0720'),
+                  ('c62', 0xD865): bytes.fromhex('a50df00bbde0038d0720e8e01090f5bdc0038d0720e8e02090f5'),
+                  ('c62', 0xD874): bytes.fromhex('bdc0038d0720e8e02090f5'),
+                  ('c62', 0xD6B8): bytes.fromhex('a006a61bca207cd7cad0fa'),
+                  ('c62', 0xD188): bytes.fromhex('a000b1101033c9fff0c6297f8514e610d009e6112411500320d9d1b110aaa5149112c8f00bcad0f89818651285129002e613e610d0ca4ccdd19112e612d002e613e610d0bbe611241150b520d9d14c88d1'),
+                  ('c62', 0xC324): bytes.fromhex('a000b1109112c8d0f9e611e613cad0f2'),
+                  ('fix', 0xF56A): bytes.fromhex('a000adb3689188aea16acacac8adb4689188c8cad0faadb5689188a5881869208588a58969008589'),
+                  ('fix', 0xF618): bytes.fromhex('a000a900991e69999e69c8d0f7'),
+                  ('fix', 0xFA5B): bytes.fromhex('a000b19099805fc8c040d0f6'),
+                  ('fix', 0xFCC7): bytes.fromhex('a20fb59048bd746d9590689d746dca10f1'),
+                  ('b21', 0x80C5): bytes.fromhex('b1108d0720c8cad0f7'),
+                  ('fix', 0xF24D): bytes.fromhex('b1948d0720c8cad0f7')}
     skip = [('fix', 0xFECF, 0xFEDB), ('fix', 0xFEDC, 0xFEF1)]   # NMI handler + wait loop
+    # Jump tables of the JMP (ind) dispatches (space, table, entries): every entry is compiled
+    # and a dynamic target, not only those the coverage runs reached (a person whose talk
+    # routine no run had used locked the game up).
+    jump_tables = [('b14', 0x90D3, 128), ('b14', 0x91D3, 80),     # map objects (talk etc.), b14:9069 / 9076
+                   ('c62', 0xCDA3, 16),                           # tile properties, c62:CA99
+                   ('b14', 0xA333, 8),                            # shop types, b14:A367
+                   ('b14', 0xB18A, 30),                           # b14:B187
+                   ('b12', 0x946F, 4), ('b12', 0x94DE, 4),        # battle, b12:946C / 94DB
+                   ('b12', 0x9AC5, 5),                            # b12:9AC2
+                   ('b12', 0xB807, 19),                           # battle magic effects, b12:B804
+                   ('b11', 0xA7AA, 3)]                            # b11:A449
 
 
 class Recompiler:
@@ -76,20 +124,89 @@ class Recompiler:
         return any(sp == s and lo <= a < hi for s, lo, hi in self.g.skip)
 
     # ------------------------------------------------------------ control flow
+    def cond_idiom(self, k):
+        """an idiom that may decline (4th field): the original instruction runs then"""
+        return k in self.g.idioms and len(self.g.idioms[k]) > 3
+
     def succ(self, i):
         """static successors (space, addr) within compiled code; None entries = dynamic"""
+        k = (i.space, i.addr)
+        if self.cond_idiom(k):
+            return [(i.space, self.g.idioms[k][1])] + self.succ0(i)
+        return self.succ0(i)
+
+    def succ0(self, i):
         out = []
         k = (i.space, i.addr)
         if k in self.g.ext: return []
-        if k in self.g.idioms: return [(i.space, self.g.idioms[k][1])]
+        if k in self.g.idioms and not self.cond_idiom(k): return [(i.space, self.g.idioms[k][1])]
         if i.mn in ('RTS', 'RTI', 'BRK'): return []
         if i.mn == 'JMP':
             if i.mode == 'ind': return [None]
-            return [self.target(i, i.arg)]
+            return [self.jmp_final(self.target(i, i.arg))]
         out.append((i.space, i.addr + i.size) if not (i.space == 'c62' and i.addr + i.size == 0xE000)
                    else ('fix', 0xE000))
         if i.mode == 'rel': out.append(self.target(i, i.arg))
         return out
+
+    def table_jump(self, i):
+        """JMP (P) after LDA T,Y / STA P / LDA T+1,Y / STA P+1 with T a known jump table of
+        this space: [(NES address, GB label)] of its entries, else None"""
+        P = i.arg
+        if P >= 0xFF or os.environ.get('GB_TJ') == '0': return None
+        seq = [self.insns.get((i.space, i.addr - d)) for d in (10, 7, 5, 2)]
+        if None in seq: return None
+        l0, s0, l1, s1 = seq
+        if not (l0.mn == 'LDA' and l0.mode == 'aby' and s0.mn == 'STA' and s0.mode == 'zp' and s0.arg == P
+                and l1.mn == 'LDA' and l1.mode == 'aby' and l1.arg == l0.arg + 1
+                and s1.mn == 'STA' and s1.mode == 'zp' and s1.arg == P + 1):
+            return None
+        tab = [(sp, t, n) for sp, t, n in getattr(self.g, 'jump_tables', ()) if sp == i.space and t == l0.arg]
+        if not tab or i.space not in SPACES: return None
+        base, off, size = SPACES[i.space]
+        out = []
+        for j in range(tab[0][2]):
+            o = off + l0.arg - base + 2 * j
+            a = self.cm.rom[o] | self.cm.rom[o + 1] << 8
+            tk = self.target(i, a)
+            if tk is None or tk not in self.insns: return None
+            out.append((a, label(*tk)))
+        return out
+
+    def rts_table(self, i):
+        """RTS after LDA T+1,X / PHA / LDA T,X / PHA with T a table in this space that no code
+        overlaps (ROM, or the ExRAM image): [(target = entry + 1, GB label)] while the entries
+        are compiled code, else None"""
+        if os.environ.get('GB_RTT') == '0' or i.space not in SPACES: return None
+        g = lambda d: self.insns.get((i.space, i.addr - d))
+        h1, l0, h0, l1 = g(1), g(4), g(5), g(8)
+        if None in (h1, l0, h0, l1): return None
+        if not (h1.mn == h0.mn == 'PHA' and l0.mn == l1.mn == 'LDA' and l0.mode == l1.mode == 'abx'
+                and l1.arg == l0.arg + 1): return None
+        base, off, size = SPACES[i.space]
+        T = l0.arg
+        out = []
+        for j in range(32):
+            a = T + 2 * j
+            if not base <= a < base + size - 1 or (i.space, a) in self.insns or (i.space, a + 1) in self.insns: break
+            o = off + a - base
+            e = (self.cm.rom[o] | self.cm.rom[o + 1] << 8) + 1 & 0xFFFF
+            tk = self.target(i, e)
+            if tk is None or tk not in self.insns: break
+            out.append((e, label(*tk)))
+        return out if len(out) >= 2 else None
+
+    def jmp_final(self, t):
+        """a JMP's target followed through JMP trampolines (to a native routine, or the code
+        the chain ends at): compiled as a jump straight there"""
+        for _ in range(6):
+            if t is None or t in self.g.ext or t in self.g.idioms: return t
+            j = self.insns.get(t)
+            if j is None or j.mn != 'JMP' or j.mode != 'abs': return t
+            t2 = self.target(j, j.arg)
+            if t2 is None: return t
+            t = t2
+        return t
 
     def target(self, i, addr):
         ts = self.cm.target_space(i.space, addr)
@@ -174,6 +291,7 @@ class Recompiler:
             if i.mn == 'JSR':
                 tk = self.target(i, i.arg)
                 o = [tk] if tk else [None]
+                if self.cond_idiom(k): o.append((k[0], self.g.idioms[k][1]))
             elif i.mn == 'RTS' or k in self.g.ext:
                 o = list(ret_sites.get(k, ())) or [None]
                 if k in self.rts_dispatch or any((i.space, i.addr - 2) in self.pla_drop for _ in [0]):
@@ -183,25 +301,95 @@ class Recompiler:
             outs[k] = o
             for s in o:
                 if s is not None: preds[s].add(k)
-        work = list(ins)
-        while work:
-            k = work.pop(); i = ins[k]
-            lo = frozenset()
-            for s in outs[k]:
-                lo |= ALL if (s is None or s not in ins) else live_in[s]
-            if k in self.g.ext:
-                li = lo - frozenset(self.g.ext[k][1])
-            elif k in self.g.idioms:
-                li = lo - frozenset(self.g.idioms[k][2])
-            elif i.mn == 'JSR':
-                li = lo                                     # = live_in(callee), set via outs
-            else:
-                li = frozenset(USE.get(i.mn, '')) | (lo - frozenset(DEF.get(i.mn, '')))
-                if i.mn == 'JMP' and i.mode == 'ind': li = ALL
-                if k in self.rts_dispatch: li = ALL
-            if lo != live_out[k] or li != live_in[k]:
-                live_out[k], live_in[k] = lo, li
-                work.extend(preds[k])
+        # PHP ... PLP in straight-line code: the PHP needs only the flags live after the PLP
+        php_plp, plp_php = {}, {}
+        php_mask = {}                  # PHP / PLA / AND #m / PHA / PLP: flags kept by the mask
+        for k, i in ins.items():
+            if i.mn != 'PHP': continue
+            seq = [ins.get((k[0], k[1] + d)) for d in (1, 2, 4, 5)]
+            if all(seq) and [x.mn for x in seq] == ['PLA', 'AND', 'PHA', 'PLP'] and seq[1].mode == 'imm':
+                m = seq[1].arg
+                php_mask[k] = frozenset(f for f, b in (('N', 7), ('V', 6), ('Z', 1), ('C', 0)) if m >> b & 1)
+                php_plp[k] = (k[0], k[1] + 5); plp_php[(k[0], k[1] + 5)] = k
+                continue
+            d, c = 0, k
+            for _ in range(40):
+                o = [(c[0], c[1] + 3)] if ins[c].mn == 'JSR' else outs.get(c, [])   # (calls return)
+                if len(o) != 1 or o[0] is None or o[0] not in ins: break
+                c = o[0]; m = ins[c].mn
+                if ins[c].mode == 'rel' or m in ('JMP', 'RTS', 'RTI') or c in self.g.ext or c in self.g.idioms: break
+                if m in ('PHA', 'PHP'): d += 1
+                elif m in ('PLA', 'PLP'):
+                    if d == 0:
+                        if m == 'PLP': php_plp[k] = c; plp_php[c] = k
+                        break
+                    d -= 1
+        # V at unknown edges: FF1 reads V in a few places only (BVC / BVS, PHP). If no reader
+        # can be reached from a target of an unknown edge (a dynamic target or a JSR's return
+        # site) before V is set again, unknown edges do not keep V live, and ADC / SBC whose
+        # V only reached them compile without computing it (checked after solving with V
+        # dead there; else solved again with all flags live).
+        entry_like = set(self.dyn_targets()) | {(k[0], k[1] + 3) for k, i in ins.items() if i.mn == 'JSR'}
+        def defs(k):
+            if k in self.g.ext: return frozenset(self.g.ext[k][1])
+            if k in self.g.idioms: return frozenset() if self.cond_idiom(k) else frozenset(self.g.idioms[k][2])
+            i = ins[k]
+            return frozenset() if i.mn == 'JSR' else frozenset(DEF.get(i.mn, ''))
+        NZCV = frozenset('NZCV')
+        # V readers that never ran and overlap an instruction that did (static flow into
+        # the operand bytes of real code, e.g. after a branch that is always taken)
+        ran = [k for k, i in ins.items() if i.cov & 1]
+        inside = set()
+        for k in ran:
+            for d in range(1, ins[k].size): inside.add((k[0], k[1] + d))
+        bogus_v = {k for k, i in ins.items() if i.mn in ('BVC', 'BVS', 'PHP') and not i.cov & 1 and k in inside}
+        def solve(U):
+            for k in ins: live_in[k] = live_out[k] = frozenset()
+            work = list(ins)
+            while work:
+                k = work.pop(); i = ins[k]
+                lo = frozenset()
+                for s in outs[k]:
+                    lo |= U if (s is None or s not in ins) else live_in[s]
+                if k in self.g.ext:
+                    li = lo - frozenset(self.g.ext[k][1])
+                elif k in self.g.idioms and not self.cond_idiom(k):
+                    li = lo - frozenset(self.g.idioms[k][2])
+                elif i.mn == 'JSR':
+                    li = lo                                     # = live_in(callee), set via outs
+                elif k in php_plp:
+                    li = lo | (live_out[php_plp[k]] & php_mask.get(k, NZCV))
+                else:
+                    li = frozenset(USE.get(i.mn, '')) | (lo - frozenset(DEF.get(i.mn, '')))
+                    if k in bogus_v: li = li - frozenset('V')
+                    if i.mn == 'JMP' and i.mode == 'ind': li = U
+                    if k in self.rts_dispatch: li = U
+                if lo != live_out[k] or li != live_in[k]:
+                    live_out[k], live_in[k] = lo, li
+                    work.extend(preds[k])
+                    if k in plp_php: work.append(plp_php[k])
+        def v_reaches_unknown():
+            for r, ri in ins.items():
+                if r in self.g.ext or r in self.g.idioms or r in bogus_v: continue
+                if ri.mn in ('BVC', 'BVS') or ri.mn == 'PHP' and (r not in php_plp or 'V' in live_out[php_plp[r]] & php_mask.get(r, NZCV)):
+                    seen = set(); st = [r]
+                    while st:
+                        k = st.pop()
+                        if k in seen: continue
+                        seen.add(k)
+                        if k in entry_like or ins[k].mn == 'JMP' and ins[k].mode == 'ind' or k in self.rts_dispatch:
+                            return (r, k)
+                        for q in preds[k]:
+                            if 'V' not in defs(q): st.append(q)
+            return None
+        U = ALL - frozenset('V')
+        solve(U)
+        self.v_reason = v_reaches_unknown()
+        if self.v_reason:
+            U = ALL
+            solve(U)
+        self.U = U
+        import sys as _s; print('V at unknown edges:', 'live' if U == ALL else 'dead', self.v_reason, 'bogus V readers', len(bogus_v), file=_s.stderr)
         # JSR: flags live after the call that the callee does not define must pass through
         self.live_out, self.live_in = live_out, live_in
 
@@ -283,6 +471,8 @@ class Emitter:
         i = self.i; m = i.mode
         if m == 'imm': return '$%02X' % i.arg
         if m in ('izy', 'izx'):
+            if self.izy_inline(None): return 'a'
+            if self.izy_inline('l'): return 'l'
             self.o('ld l, $%02X' % i.arg, 'call rt_%s_rd' % m)
             return 'l'
         a = i.arg; idx = self.index_reg()
@@ -299,12 +489,52 @@ class Emitter:
             self.o('call rt_ppu_r%d' % (a & 7)); return 'l'
         if r == 'io':
             self.o('call rt_io_r%04X' % a if a in (0x4015, 0x4016, 0x4017) else 'call rt_io_rnone'); return 'l'
+        if r == 'mmc' and a in (0x5802, 0x5803, 0x5804):            # GB runtime registers
+            self.o('call rt_mmc_r%04X' % a); return 'l'
         self.o('ld l, 0'); self.rc.warn.append('read of %04X at %r' % (a, i)); return 'l'
+
+    # (zp),Y inline for LDA / STA when the coverage saw its target in one region only (RAM,
+    # save RAM or ExRAM; the zero-page pointer read is RAM too): the address checked, the
+    # runtime call kept for anything else; GB flags kept on the stack where live.
+    IZY_CHK = {0x00: ('cp $20', 'jr nc, .izs', 'and $07', 'or $C0'),
+               0x20: ('sub $60', 'cp $20', 'jr nc, .izs', 'add a, $A0'),
+               0x10: ('sub $5C', 'cp $04', 'jr nc, .izs', 'add a, $C8')}
+
+    def izy_inline(self, st):
+        i = self.i
+        if i.mode != 'izy' or i.arg == 0xFF or not i.mem & 1: return False
+        chk = self.IZY_CHK.get(i.mem & 0xFE)
+        if chk is None: return False
+        if st == 'l':                                     # any other read: the byte in L
+            if i.mn in ('LDA', 'STA'): return False
+            if '%s:%04X' % (i.space, i.addr) in os.environ.get('IZY_SKIP', ''): return False
+            self.rc.izy_inl = getattr(self.rc, 'izy_inl', 0) + 1
+            self.o('push af', 'ld hl, $%04X' % (0xC000 + i.arg), 'ld a, [hl+]', 'ld h, [hl]', 'ld l, a',
+                   'add hl, bc', 'ld a, h', *chk, 'ld h, a', 'ld l, [hl]', 'pop af', 'jr .izd', '.izs:',
+                   'pop af', 'ld l, $%02X' % i.arg, 'call rt_izy_rd', '.izd:')
+            return True
+        if i.mn != ('LDA' if st is None else 'STA'): return False
+        pc = st is None and 'C' in self.keep              # (LDA: carry live: kept on the stack)
+        self.rc.izy_inl = getattr(self.rc, 'izy_inl', 0) + 1
+        if st or pc: self.o('push af')
+        self.o('ld hl, $%04X' % (0xC000 + i.arg), 'ld a, [hl+]', 'ld h, [hl]', 'ld l, a', 'add hl, bc',
+               'ld a, h', *chk, 'ld h, a')
+        if st:
+            self.o('pop af', 'ld [hl], a', 'jr .izd', '.izs:', 'pop af', 'ld l, $%02X' % i.arg,
+                   'call rt_izy_wr', '.izd:')
+        elif pc:
+            self.o('ld a, [hl]', 'ld l, a', 'pop af', 'ld a, l', 'jr .izd', '.izs:', 'pop af',
+                   'ld l, $%02X' % i.arg, 'call rt_izy_rd', 'ld a, l', '.izd:')
+        else:
+            self.o('ld a, [hl]', 'jr .izd', '.izs:', 'ld l, $%02X' % i.arg, 'call rt_izy_rd',
+                   'ld a, l', '.izd:')
+        return True
 
     def store(self, reg):
         """store register reg ('a', 'e', 'c') to the instruction's address"""
         i = self.i; m = i.mode
         if m in ('izy', 'izx'):
+            if reg == 'a' and self.izy_inline('a'): return
             if reg == 'a': self.o('ld l, $%02X' % i.arg, 'call rt_%s_wr' % m)
             else: self.o('push af', 'ld a, %s' % reg, 'ld l, $%02X' % i.arg, 'call rt_%s_wr' % m, 'pop af')
             return
@@ -319,7 +549,7 @@ class Emitter:
         name = None
         if r == 'ppu': name = 'rt_ppu_w%d' % (a & 7)
         elif r == 'io': name = 'rt_io_w%04X' % a if a in (0x4014, 0x4016) else 'rt_apu_w'
-        elif r == 'mmc': name = 'rt_mmc_w%04X' % a if a in (0x5115, 0x5116, 0x5800, 0x5801) else None
+        elif r == 'mmc': name = 'rt_mmc_w%04X' % a if a in (0x5115, 0x5116, 0x5800, 0x5801, 0x5802, 0x5803, 0x5804, 0x5805, 0x5806, 0x5807, 0x5808) else None
         else:
             self.rc.warn.append('store to ROM %04X at %r' % (a, i)); return
         if name is None: return
@@ -369,7 +599,12 @@ class Emitter:
         if k in rc.g.ext:
             self.o('jp ' + rc.g.ext[k][0]); return
         if k in rc.g.idioms:
-            self.o('call ' + rc.g.idioms[k][0]); self.jump(None, (i.space, rc.g.idioms[k][1])); return
+            # (a conditional idiom declines by returning past the jp: the instruction runs)
+            r = rc.g.idioms[k][0]                 # ('pf:NAME': a routine in bank PF_BANK)
+            if r.startswith('pf:'): self.o('ld hl, ' + r[3:]); self.o('call hle_pfj')
+            else: self.o('call ' + r)
+            self.jump(None, (i.space, rc.g.idioms[k][1]))
+            if not rc.cond_idiom(k): return
         h = getattr(self, 'x_' + mn, None)
         if h is None:
             rc.warn.append('no translation for %r' % i); self.o('call rt_fatal')
@@ -605,27 +840,74 @@ class Emitter:
     def x_JMP(self):
         i = self.i
         if i.mode == 'ind':
+            tj = self.rc.table_jump(i)
+            if tj:                                # a pointer just loaded from a jump table with Y:
+                self.o('ld hl, .tj', 'jp rt_tjump', '.tj:', 'db $%02X, %d' % (i.arg, len(tj)))
+                for a, lab in tj:                 #   dispatched by Y (rt_tjump checks the pointer)
+                    self.o('db $%02X, $%02X, bank(%s), low(%s), high(%s)' % (a & 0xFF, a >> 8, lab, lab, lab))
+                return
             if gb_ram(i.arg) is None:
                 self.rc.warn.append('JMP (ind) through non-RAM at %r' % i)
                 self.o('ld hl, $%04X' % i.arg, 'jp rt_jmp_ind_nes'); return
             self.o('ld hl, $%04X' % gb_ram(i.arg), 'jp rt_jmp_ind'); return
         tk = self.rc.target(i, i.arg)
         if tk is None:
+            self.dyn_banked(i.arg, False)
             self.o('ld hl, $%04X' % i.arg, 'jp rt_dyn_jump'); return
+        tk = self.rc.jmp_final(tk)
+        if tk in self.rc.g.ext: self.o('jp ' + self.rc.g.ext[tk][0]); return
         self.jump(None, tk)
+
+    def dyn_banked(self, addr, call):
+        """JMP / JSR into $8000-$BFFF whose bank is the one at $5115 at run time: with 1-3
+        compiled candidates, a check of nes_bank8 against each (straight to rt_dyn_go /
+        rt_farcall, no lookup); the caller then emits the lookup for anything else. AF kept."""
+        if not 0x8000 <= addr < 0xC000 or os.environ.get('GB_DYNB') == '0': return False
+        cands = [(sp, a) for sp, a in self.rc.dyn_candidates(addr) if sp.startswith('b')]
+        if not 1 <= len(cands) <= 3: return False
+        i = self.i
+        for n, (sp, a) in enumerate(cands):
+            lab = label(sp, a)
+            nx = '.dbn%04X_%d' % (i.addr, n)
+            self.o('push af', 'ldh a, [nes_bank8]', 'cp %d' % int(sp[1:]), 'jr nz, %s' % nx,
+                   'ld a, bank(%s)' % lab, 'ldh [fc_bank], a', 'pop af', 'ld hl, %s' % lab)
+            if call: self.o('call rt_farcall', 'jr .dbx%04X' % i.addr)
+            else: self.o('jp rt_dyn_go')
+            self.o(nx + ':', 'pop af')
+        return True
 
     def x_JSR(self):
         i = self.i
         tk = self.rc.target(i, i.arg)
         if tk is None:
+            if self.dyn_banked(i.arg, True):
+                self.o('ld hl, $%04X' % i.arg, 'call rt_dyn_call', '.dbx%04X:' % i.addr); return
             self.o('ld hl, $%04X' % i.arg, 'call rt_dyn_call'); return
         if tk not in self.rc.insns and tk not in self.rc.g.ext:
             self.rc.warn.append('call to uncompiled %s:%04X from %r' % (tk[0], tk[1], i))
             self.o('call rt_fatal'); return
+        e = self.ext_of(tk)                   # a native routine (bank 0), maybe behind JMPs:
+        if e: self.o('call ' + e); return     #   called directly (no farcall to a stub)
         self.o('call ' + label(*tk))
 
+    def ext_of(self, tk):
+        for _ in range(4):
+            if tk in self.rc.g.ext: return self.rc.g.ext[tk][0]
+            j = self.rc.insns.get(tk)
+            if j is None or j.mn != 'JMP' or j.mode != 'abs' or tk in self.rc.g.idioms: return None
+            tk = self.rc.target(j, j.arg)
+            if tk is None: return None
+        return None
+
     def x_RTS(self):
-        if self.k in self.rc.rts_dispatch: self.o('jp rt_rts_dispatch')
+        if self.k in self.rc.rts_dispatch:
+            tab = self.rc.rts_table(self.i)
+            if tab:                               # PHA / PHA / RTS through a constant table by X:
+                self.o('ld hl, .rt', 'jp rt_rtstab', '.rt:', 'db %d' % len(tab))   # (rt_rtstab
+                for a, lab in tab:                #   checks the pushed address)
+                    self.o('db $%02X, $%02X, bank(%s), low(%s), high(%s)' % (a & 0xFF, a >> 8, lab, lab, lab))
+                return
+            self.o('jp rt_rts_dispatch')
         else: self.o('ret')
 
     def x_RTI(self):
@@ -645,6 +927,7 @@ def line_size(line):
     mn = parts[0].lower()
     from asm_sm83 import _split_args
     args = _split_args(parts[1]) if len(parts) > 1 else []
+    if mn == 'db': return len(args)
     return len(encode(mn, args, lambda e: 0, 0x4000, 1))
 
 
@@ -663,7 +946,7 @@ def components(rc):
             if nx in parent: parent[find(nx)] = find(k)
             continue
         for s in rc.succ(i):
-            if s is not None and s in parent: parent[find(s)] = find(k)
+            if s is not None and s in parent and s not in rc.g.ext: parent[find(s)] = find(k)
     comp = defaultdict(list)
     for k in rc.insns: comp[find(k)].append(k)
     return list(comp.values())
@@ -674,15 +957,42 @@ def layout(rc, blocks):
     code = {k: lines for sp in blocks for k, lines in blocks[sp]}
     sizes = {k: sum(line_size(l) for l in code[k]) for k in code}
     comps = components(rc)
-    comps.sort(key=lambda c: (min(c)[0], min(c)[1]))
+    # each component goes with the space holding most of its bytes; the fixed bank's code and
+    # the ExRAM code start a bank of their own (they call each other most: no farcalls there)
+    def prim(c):
+        n = defaultdict(int)
+        for k in c: n[k[0]] += sizes[k]
+        sp = max(n, key=lambda s: (n[s], s))
+        return (2 if sp in ('fix', 'ex') else 1 if sp in ('far',) else 0, sp, min(k for k in c if k[0] == sp)[1])
+    comps.sort(key=prim)
+    if os.environ.get('LAYOUT_DBG'):                      # LAYOUT_DBG=sp:ADDR,..: those keys' components
+        for t in os.environ['LAYOUT_DBG'].split(','):
+            sp, ad = t.split(':'); ad = int(ad, 16)
+            for c in comps:
+                if (sp, ad) in c:
+                    n = defaultdict(int)
+                    for k in c: n[k[0]] += sizes[k]
+                    print('LAYOUT', t, prim(c), dict(n), '%s:%04X' % min(c), len(c))
+                    cs = set(c)
+                    for k in c:
+                        i = rc.insns[k]
+                        if i.mn == 'JSR': continue
+                        for s2 in rc.succ(i):
+                            if s2 is not None and s2 in cs and s2[0] != k[0]:
+                                print('  XEDGE %s:%04X %s -> %s:%04X' % (k[0], k[1], i.mn, s2[0], s2[1]))
     bank_of = {}
     banks = []                                            # [(bank, [keys], size)]
     cur, used, keys = CODE0, 0, []
+    grp = None
     for c in comps:
         c.sort()
         sz = sum(sizes[k] for k in c) + 3 * len(c) // 8 + 8   # slack for split jumps
         if sz > BANK_LIMIT:
             rc.warn.append('component of %d bytes at %s:%04X is larger than a bank' % (sz, *min(c)))
+        g = prim(c)[0]
+        if g != grp and g == 2 and keys:
+            banks.append((cur, keys)); cur += 1; used, keys = 0, []
+        grp = g
         if used + sz > BANK_LIMIT and keys:
             banks.append((cur, keys)); cur += 1; used, keys = 0, []
         for k in c: bank_of[k] = cur
@@ -691,43 +1001,122 @@ def layout(rc, blocks):
     return bank_of, banks, code, sizes
 
 
+LREF = re.compile(r'\bL_([a-z0-9]+)_([0-9A-F]{4})\b')
+CLONE_MAX = int(os.environ.get('GB_CLONE', '160'))      # (bytes) small routines copied into calling banks
+
+
+def plan_clones(rc, banks, bank_of, sizes, code):
+    """small routines called from another bank get a copy in the calling bank (no farcall):
+    a routine = the code reached from its entry by fall-through, branches and jumps (calls
+    not followed), up to CLONE_MAX bytes. Returns {bank: set of keys copied there}."""
+    if CLONE_MAX <= 0: return {}
+    used = {b: sum(sizes[k] for k in keys) + len(keys) * 3 // 8 + 64 for b, keys in banks}
+    cache = {}
+
+    def body(t):
+        if t in cache: return cache[t]
+        seen, st, tot = set(), [t], 0
+        while st:
+            k = st.pop()
+            if k in seen: continue
+            if k not in rc.insns or k not in sizes: cache[t] = None; return None
+            seen.add(k); tot += sizes[k]
+            if tot > CLONE_MAX: cache[t] = None; return None
+            st.extend(x for x in rc.succ(rc.insns[k]) if x is not None)
+        cache[t] = seen
+        return seen
+    clones = {}
+
+    def calls(ks, bank, cl):
+        cand = set()
+        for k in ks:
+            for line in code[k]:
+                ls = line.strip()
+                if ls.startswith('call ') or ls.startswith('jp '):
+                    m = LREF.search(ls)
+                    if m:
+                        t = (m.group(1), int(m.group(2), 16))
+                        if bank_of.get(t, bank) != bank and t not in cl: cand.add(t)
+        return cand
+    for bank, keys in banks:
+        cl = set()
+        cand = calls(keys, bank, cl)
+        tried = set()
+        while cand:                                       # (calls made by the copies: their
+            nxt = set()                                   #   targets are candidates too)
+            for t in sorted(cand, key=lambda t: (len(body(t) or ()) or 99999, t)):
+                tried.add(t)
+                bd = body(t)
+                if not bd: continue
+                new = {k for k in bd if bank_of.get(k) != bank and k not in cl}
+                if not new: continue
+                cost = sum(sizes[k] for k in new) + 3 * len(new) // 8 + 8
+                if used[bank] + cost > BANK_LIMIT: continue
+                cl |= new; used[bank] += cost
+                nxt |= calls(new, bank, cl)
+            cand = nxt - tried
+        if cl: clones[bank] = cl
+    return clones
+
+
+def emit_keys(rc, out, keys, bank, bank_of, xrefs, code, cl, pre):
+    def fix(line):
+        if cl:
+            line = LREF.sub(lambda m: ('C%d_' % bank + m.group(0)) if (m.group(1), int(m.group(2), 16)) in cl
+                            else m.group(0), line)
+        return retarget(line, bank, bank_of, xrefs)
+    for n, k in enumerate(keys):
+        out.append(pre + label(*k) + ':')
+        for line in code[k]:
+            out.append('    ' + fix(line))
+        # instruction falling through to a key that is not next in this bank
+        i = rc.insns[k]
+        if i.mn not in ("JMP", "RTS", "RTI", "BRK") and k not in rc.g.ext and (k not in rc.g.idioms or rc.cond_idiom(k)):
+            ft = (i.space, i.addr + i.size) if not (i.space == 'c62' and i.addr + i.size == 0xE000) else None
+            if ft is not None and (n + 1 >= len(keys) or keys[n + 1] != ft):
+                if ft in rc.insns:
+                    out.append('    ' + fix('jp ' + label(*ft)))
+                else:
+                    out.append('    call rt_fatal')
+
+
 def emit_program(rc):
     blocks = rc.compile()
     bank_of, banks, code, sizes = layout(rc, blocks)
+    clones = plan_clones(rc, banks, bank_of, sizes, code)
+    rc.clone_bytes = sum(sizes[k] for c in clones.values() for k in c)
     out = []
     xrefs = set()                                         # labels needing a bank-0 stub
     for bank, keys in banks:
         out.append('section bank %d, $4000' % bank)
-        keys = sorted(keys)
-        for n, k in enumerate(keys):
-            out.append(label(*k) + ':')
-            for line in code[k]:
-                out.append('    ' + retarget(line, bank, bank_of, xrefs))
-            # instruction falling through to a key that is not next in this bank
-            i = rc.insns[k]
-            nxt_keys = [s for s in rc.succ(i) if s is not None and s[1] == i.addr + i.size]
-            if i.mn not in ("JMP", "RTS", "RTI", "BRK") and k not in rc.g.ext and k not in rc.g.idioms:
-                ft = (i.space, i.addr + i.size) if not (i.space == 'c62' and i.addr + i.size == 0xE000) else None
-                if ft is not None and (n + 1 >= len(keys) or keys[n + 1] != ft):
-                    if ft in rc.insns:
-                        out.append('    ' + retarget('jp ' + label(*ft), bank, bank_of, xrefs))
-                    elif i.mn != 'JSR' or True:
-                        out.append('    call rt_fatal')
+        cl = clones.get(bank, set())
+        emit_keys(rc, out, sorted(keys), bank, bank_of, xrefs, code, cl, '')
+        if cl: emit_keys(rc, out, sorted(cl), bank, bank_of, xrefs, code, cl, 'C%d_' % bank)
     # stubs (bank 0)
-    stubs = ['section bank 0, $2000']
+    xj = {l for l in xrefs if l in XJ_USED}               # (jumps: call the stub, then return)
+    stubs = ['section bank 0, $%04X' % (0x3D20 - 14 * len(xrefs) - 4 * len(xj))]   # (ending at pf_call)
     for lab in sorted(xrefs):
         stubs += ['xs_%s:' % lab, '    ldh [sv_a], a', '    ld a, bank(%s)' % lab, '    ldh [fc_bank], a',
-                  '    ldh a, [sv_a]', '    ld hl, %s' % lab, '    jp rt_farcall',
-                  'xj_%s:' % lab, '    call xs_%s' % lab, '    ret']
-    # dynamic target table: nes_lo, nes_hi, key, gb_bank, gb_lo, gb_hi
-    tab = ['dyn_table:']
+                  '    ldh a, [sv_a]', '    ld hl, %s' % lab, '    jp rt_farcall']
+        if lab in xj: stubs += ['xj_%s:' % lab, '    call xs_%s' % lab, '    ret']
+    # dynamic target table (bank DYN_BANK): 256 buckets by the NES address's low byte, each a
+    # count and entries nes_hi, key, gb_bank, gb_lo, gb_hi (runtime lookup)
+    buckets = defaultdict(list)
     for sp, a in rc.dyn:
         if (sp, a) not in rc.insns: continue
         key = int(sp[1:]) if sp.startswith('b') else 62 if sp == 'c62' else 40 if sp == 'far' else 0xFF
-        lab = label(sp, a)
-        tab.append('    db $%02X, $%02X, $%02X, bank(%s), low(%s), high(%s)' % (a & 0xFF, a >> 8, key, lab, lab, lab))
-    tab.append('    db $FF, $FF')
-    return '\n'.join(stubs + tab + out) + '\n', bank_of, banks
+        buckets[a & 0xFF].append((a >> 8, key, label(sp, a)))
+    tab = ['section bank DYN_BANK, $4000', 'dyn_buckets:']
+    tab += ['    dw ' + ', '.join('dynb_%02X' % (lo + k) for k in range(8)) for lo in range(0, 256, 8)]
+    for lo in range(256):
+        tab.append('dynb_%02X:' % lo)
+        tab.append('    db %d' % len(buckets[lo]))
+        for hi, key, lab in buckets[lo]:
+            tab.append('    db $%02X, $%02X, bank(%s), low(%s), high(%s)' % (hi, key, lab, lab, lab))
+    return '\n'.join(stubs + out + tab) + '\n', bank_of, banks
+
+
+XJ_USED = set()                                           # labels reached by a cross-bank jp
 
 
 def retarget(line, bank, bank_of, xrefs):
@@ -742,6 +1131,7 @@ def retarget(line, bank, bank_of, xrefs):
                 if tb is not None and tb != bank:
                     xrefs.add(tgt)
                     if op == 'jp ':
+                        XJ_USED.add(tgt)
                         # a jump into another bank: call the stub and return (keeps the
                         # caller's bank correct when the target finally returns)
                         if ',' in s:

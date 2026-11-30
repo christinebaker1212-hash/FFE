@@ -19,7 +19,7 @@ Battle (mock-up 12/13, approved): camera (1, 6), so GB = NES - (1, 6):
                   "attacker -> target", then action / result lines indented)
   All window text is drawn in the small proportional font (VWF below).
 """
-import os, sys
+import os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from asm6502 import asm
 HDR = 16
@@ -93,7 +93,7 @@ GLYPH_FIRST = 0x7A                       # glyph table covers codes $7A-$FF
 DIG3 = 0xD3                              # 3-px digits $D3-$DC, small '/' $DD, arrow $DE
 SLASH3, ARROW = 0xDD, 0xDE
 STATUS_WORDS = ['Stone', 'Poison', 'Blind', 'Numb', 'Sleep', 'Mute']   # status bits 1-6
-FAR_GB = ['party_line', 'party_stamp', 'dlgpage', 'dlghide', 'magpatch', 'pcopy', 'prow']   # far routines added for the GB layout (after boxline etc.)
+FAR_GB = ['party_line', 'party_stamp', 'dlgpage', 'dlghide', 'magpatch', 'pcopy', 'prow', 'wpnfix', 'etarget']   # far routines added for the GB layout (after boxline etc.)
 
 VWF_SRC = """
 VBUF = $6E00        ; line buffer: 18 tiles x 8 rows, 1 bit per pixel, tile-major
@@ -138,6 +138,7 @@ vsave:
     sta VSV,x
     dex
     bpl .l
+vsave_r:
     rts
 vrest:
     ldx #3
@@ -146,6 +147,7 @@ vrest:
     sta $88,x
     dex
     bpl .l
+vrest_r:
     rts
 
 vclear:             ; clear VN tiles of the buffer, VX = 0
@@ -445,6 +447,7 @@ party_stamp:        ; panel cleared ($F618): party window into the panel image, 
     iny
     cpy #4
     bne .rows
+pstamp_r:
     rts
 PSTAMP:
     .db $F7, $F8, $F8, $F8, $F8, $F8, $F8, $F8, $F8, $F8, $F8, $F9
@@ -626,6 +629,16 @@ VBOX = $0344        ; box count saved while the names show during enemy targetin
 ; window; column 22 = next line of the message window (indented 8 px from row 2 on).
 boxline:
     jsr vsave
+    lda $6AA5       ; tearing boxes down ($F6AB: $6AA5 undraws left, $F652 redraws boxes
+    beq .td         ;   0..$6AA4-1, $6AA3 = the one drawn): the text of every box this
+    clc             ;   teardown removes is not drawn again, so a message goes at once
+    adc $6AA3       ;   instead of line by line (index + undraws left > boxes kept)
+    cmp $6AA4
+    bcc .td
+    beq .td
+    sta $5808       ; (GB: the message window's text cells blank at once)
+    jmp vrest
+.td:
     lda $8A
     sec
     sbc #<$691E
@@ -1495,7 +1508,7 @@ def enc_word(enc, w):
 
 
 def far_source(enc):
-    return 'MUSIC = $%04X\n' % MUSIC + VWF_SRC + DLG_SRC + glyph_tables(enc) + magpatch_source(enc) + prolog_far_source()
+    return 'MUSIC = $%04X\n' % MUSIC + VWF_SRC + DLG_SRC + glyph_tables(enc) + magpatch_source(enc) + prolog_far_source() + WPNFIX_SRC + ETARGET_SRC
 
 
 # ---- field dialogue ----------------------------------------------------------------
@@ -1510,7 +1523,15 @@ DLG_PAGE = 0x05
 DLG_SRC = """
 DGN = $0347         ; rows left to clear
 DGT = $0348
+DGR = $0349         ; 1: the box was opened at a page break (GB), 0 after it closes
 dlgpage:            ; page break in a dialogue (printer at $DB8E; $38/$39 = text origin)
+    lda DGR         ; FF1 prints the first page before it shows the box ($D604): at the
+    bne dgw0        ;   first page break the GB box is shown here at once ($5806 = all 64
+    lda #1          ;   lines; the runtime keeps it through FF1's own opening), with the
+    sta DGR         ;   cursor sound (owner: no animation, a cursor sound on opening and
+    lda #64         ;   on each next page, none on closing)
+    sta $5806
+    jsr dgsnd
 dgw0:
     jsr dgframe
     bmi dgw0        ; A still held: wait for its release
@@ -1556,9 +1577,23 @@ dgr1:
     sta $3B
     dec DGN
     bne dgr
+    jsr dgsnd       ; the next page: cursor sound
     jmp dlghide     ; (people over the box hidden again)
+dgsnd:              ; FF1's menu cursor sound (b14 $ADB0)
+    lda #$7A
+    sta $4004
+    lda #$9B
+    sta $4005
+    lda #$20
+    sta $4006
+    lsr a
+    sta $4007
+    sta $7E
+    rts
 dlghide:            ; dialogue box opening: sprites over the box rows (NES y 48-111) hidden
-    ldx #0          ;   (the field rebuilds the sprites when the box closes)
+    lda #1          ;   (the field rebuilds the sprites when the box closes); GB: the box
+    sta $5805       ;   is being built (its cells go to the GB window; ignored once open)
+    ldx #0
 dh1:
     lda $0200,x
     clc
@@ -1738,6 +1773,23 @@ dbend:
     put(rom, 0xDBE8, bytes([0x4C]) + r.labels['dchk'].to_bytes(2, 'little'),
         expect=bytes([0xC9, 0x01, 0xD0, 0x06]))
     put(rom, 0xCA1B, bytes([0x20]) + main.LABELS_EX['dlgrest'].to_bytes(2, 'little'), expect=bytes([0x20, 0x04, 0xD6]))
+    # owner (2026-11-19): the box shown and removed at once, the cursor sound when it opens
+    # (dlgrest; not when a page break has opened it already), none when it closes. $D604:
+    # $12 = 3, $1A = the other nametable, $1B = $60 (all shown), on to its wait loop $D629;
+    # $D68B (close sound + shrinking split) -> RTS.
+    op = asm('''
+    lda #3
+    sta $12
+    lda $FF
+    eor #1
+    sta $1A
+    lda #$60
+    sta $1B
+    jmp $D629
+''', org=0xD604)
+    assert len(op.bytes) <= 0xD629 - 0xD604, len(op.bytes)
+    put(rom, 0xD604, op.bytes, expect=bytes([0xA9, 0x03, 0x85, 0x12, 0xA9, 0x35]))
+    put(rom, 0xD68B, bytes([0x60]), expect=bytes([0xA9]))
 
 def battle_panel(rom):
     """Bottom panel (25x12 image at $691E, NES rows 18-29; the GB shows panel rows 0-5,
@@ -1795,6 +1847,73 @@ def magic_cursor(rom):
             cur[2 * k] = (0, 80, 0)[slot]
             cur[2 * k + 1] = 150 + 16 * r + (8 if slot == 2 else 0)
     o = bank_off(12, 0x9FBF); rom[o:o + 24] = cur
+    main = sys.modules['__main__']
+    farjsr = main.LABELS_EX['farjsr']
+    put_bank(rom, 12, 0x9BAD, bytes([0xA2, main.FAR_ROUTINES.index('etarget'), 0x20, farjsr & 0xFF,
+                                     farjsr >> 8, 0x60]), bytes.fromhex('adb368'))  # enemy target moves
+    put_bank(rom, 12, 0x9CF0, MAGLR, bytes([0x60, 0xAA, 0x6A]))           # left
+    put_bank(rom, 12, 0x9CFE, bytes([0x4C, 0xF0, 0x9C]), bytes([0x60]))   # right
+
+
+# Battle magic list movement by position (owner: free selection). Each level is two rows:
+# slot 0 | slot 1 on the first, slot 2 | "L<n> MP" on the second. Down: slot 0 -> slot 2,
+# slot 2 -> next level's slot 0, slot 1 -> next level's slot 1; up the reverse; pages turn
+# on their own (FLIP, as the English magdown). Left / right (b12 $9CF0 / $9CFE, RTS in the
+# English patch) switch slot 0 <-> 1 (MAGLR).
+MAGMOVE = """magdown:        ; bank 12 $9CB4 (far)
+    lda $6AAA
+    bne .nx
+    lda #2
+    sta $6AAA
+    rts
+.nx:
+    lda $6AAB
+    and #1
+    beq .inc
+    lda $6AF8
+    cmp #3
+    beq .ret
+    inc $6AF8
+    inc FLIP
+.inc:
+    inc $6AAB
+    lda $6AAA
+    cmp #2
+    bne .ret
+    lda #0
+    sta $6AAA
+.ret:
+    rts
+magup:          ; bank 12 $9CD2 (far)
+    lda $6AAA
+    cmp #2
+    bne .pv
+    lda #0
+    sta $6AAA
+    rts
+.pv:
+    lda $6AAB
+    and #1
+    bne .dec
+    lda $6AF8
+    beq .ret
+    dec $6AF8
+    inc FLIP
+.dec:
+    dec $6AAB
+    lda $6AAA
+    bne .ret
+    lda #2
+    sta $6AAA
+.ret:
+    rts
+"""
+MAGLR = bytes([0xAD, 0xAA, 0x6A,       # $9CF0: LDA $6AAA
+               0xC9, 0x02,             # CMP #2
+               0xB0, 0x05,             # BCS (RTS)
+               0x49, 0x01,             # EOR #1
+               0x8D, 0xAA, 0x6A,       # STA $6AAA
+               0x60])                  # RTS
 
 
 # itemmove (English far code): switching the group also asks for a page redraw
@@ -1822,6 +1941,71 @@ ITEMMOVE_PATCH = [
     sta $6AAA
     inc FLIP
     rts"""),
+]
+# GB: the command window (Fight / Run on the first row, Magic / Medicine / Items below;
+# told apart by Run's hand x 35 at column 1 row 0) moves by position: right only from the
+# first row (to Run), left back to column 0, down from Run to Magic. Menus whose two
+# columns share their x (the party targets) ignore left / right.
+ITEMMOVE_PATCH += [
+    ("""    cpy #$80
+    beq .r
+    cpy #$40
+    beq .l
+    cpy #$20""", """    lda $6AB4
+    cmp #35
+    beq .cmd
+    cmp $6AAC
+    bne .gen
+    cpy #$80
+    beq .cret
+    cpy #$40
+    beq .cret
+.gen:
+    cpy #$80
+    beq .r
+    cpy #$40
+    beq .l
+    cpy #$20"""),
+    (""".u:
+    dec $6AAB
+    rts
+""", """.u:
+    dec $6AAB
+    rts
+.cmd:
+    cpy #$80
+    beq .cr
+    cpy #$40
+    beq .cl
+    cpy #$20
+    beq .cd
+    cpy #$10
+    beq .cu
+.cret:
+    rts
+.cr:
+    lda $6AAB
+    bne .cret
+    lda #1
+    sta $6AAA
+    rts
+.cl:
+    lda #0
+    sta $6AAA
+    rts
+.cd:
+    lda $6AAA
+    beq .d
+    lda #0
+    sta $6AAA
+    lda #1
+    sta $6AAB
+    rts
+.cu:
+    lda $6AAA
+    bne .cret
+    beq .u
+"""),
 ]
 ITEMFLIP = 0xF633   # fixed bank, after the panel-clear hook ($F625-$F632)
 
@@ -1898,6 +2082,273 @@ def put_bank(rom, bank, cpu, data, expect):
     rom[o:o + len(data)] = data
 
 
+# ---- FF1's own bugs (Disch's FF1 disassembly, "BUGGED" notes; owner asked for the fixes) --
+# Japanese ROM addresses (the US disassembly matched by code). Each patch checks the bytes
+# it replaces. Not fixed (no clear single intended behaviour, or harmless): XFER and the
+# enemies' element weakness (ROM vs RAM copy), CURE on a dead member outside battle,
+# Black Belt armour absorb, the stat-100 level-up report, TMPR, multi-level-up stats.
+#  A  running away: the run chance reads the level from the battle stats ($80, $12 bytes
+#     long, so +$26 lands in another member's bytes) instead of the character ($82).
+#  B  LOK2 (lower evasion): CMP #200 is followed by JMP to the RTS, so the spell never
+#     did anything; BEQ (as in the other spell effects: 200 = no effect) restores it.
+#  C  HARM against the party: a player's class was read as its enemy category (undead
+#     etc.); players have none.
+#  D  critical hit rate: the weapon's index was used instead of its crit value (byte 2).
+#  E  weapon element / category (bytes 4 / 5) were never stored, so weapons never got their
+#     bonus against weak / matching enemies. They go into the battle-stat bytes $03 / $04
+#     (an HP copy no code reads; zeroed at setup for the unarmed), read by the attack
+#     setup at b12:A4E7 / A4EE instead of $0D / $0E (those stay zero: the party's own
+#     category / weakness when it is attacked).
+#  G  enemy group 3's palette came from formation bit 6 (group 2's) instead of bit 5.
+WPNFIX_SRC = """
+wpnfix:             ; b12:ADAB, armed member: $88 = weapon data, $80 = battle stats
+    ldy #7
+    lda ($88),y
+    ldy #$11
+    sta ($80),y     ; palette (as before)
+    ldy #2
+    lda ($88),y
+    ldy #$0F
+    sta ($80),y     ; crit rate = the weapon's crit value
+    ldy #5
+    lda ($88),y
+    ldy #$03
+    sta ($80),y     ; category
+    ldy #4
+    lda ($88),y
+    ldy #$04
+    sta ($80),y     ; element
+    rts
+"""
+
+
+# Enemy target cursor (owner: free selection). FF1 only cycles through the enemy list
+# with up / down (b12 $9BAD); here each direction picks the nearest living enemy that way
+# by the cursor positions ($6AAC: x, y per slot; score = half the distance along the
+# direction + the distance across it). Up / down with nothing that way cycle the list as
+# FF1 did, left / right then stay.
+ETARGET_SRC = """
+ET_CX = $6DC0
+ET_CY = $6DC1
+ET_BS = $6DC2
+ET_BI = $6DC3
+ET_D = $6DC4
+ET_AX = $6DC5
+etarget:
+    lda $68B3
+    ldx #$80
+    asl a
+    bcs .dir
+    ldx #$40
+    asl a
+    bcs .dir
+    ldx #$20
+    asl a
+    bcs .dir
+    ldx #$10
+    asl a
+    bcs .dir
+    rts
+.dir:
+    stx ET_D
+    lda $6AAA
+    asl a
+    tay
+    lda $6AAC,y
+    sta ET_CX
+    lda $6AAD,y
+    sta ET_CY
+    lda #$FF
+    sta ET_BS
+    sta ET_BI
+    ldx #0
+.lp:
+    cpx $6AAA
+    beq .nx
+    lda $6AEF,x
+    cmp #$FF
+    beq .nx
+    txa
+    asl a
+    tay
+    lda ET_D
+    and #$C0
+    beq .vert
+    lda $6AAD,y         ; left / right: across = |dy|, along = dx
+    sec
+    sbc ET_CY
+    jsr .abs
+    sta ET_AX
+    lda $6AAC,y
+    sec
+    sbc ET_CX
+    bit ET_D
+    bmi .pos
+    jmp .neg
+.vert:
+    lda $6AAC,y         ; up / down: across = |dx|, along = dy
+    sec
+    sbc ET_CX
+    jsr .abs
+    sta ET_AX
+    lda $6AAD,y
+    sec
+    sbc ET_CY
+    pha
+    lda ET_D
+    cmp #$20
+    beq .dn
+    pla
+    jmp .neg
+.dn:
+    pla
+.pos:
+    cmp #0
+    beq .nx
+    bmi .nx
+    jmp .sc
+.neg:
+    cmp #0
+    bpl .nx
+    eor #$FF
+    clc
+    adc #1
+.sc:
+    lsr a
+    clc
+    adc ET_AX
+    cmp ET_BS
+    bcs .nx
+    sta ET_BS
+    stx ET_BI
+.nx:
+    inx
+    cpx #9
+    bne .lp
+    ldx ET_BI
+    cpx #$FF
+    beq .none
+.set:
+    stx $6AAA
+    lda $6AEF,x
+    sta $6B7B
+    rts
+.none:
+    lda ET_D
+    cmp #$20
+    beq .next
+    cmp #$10
+    beq .prev
+    rts
+.next:              ; FF1's down: next living enemy in the list
+    lda $6AAA
+    cmp $6AAB
+    bne .n1
+    lda #$FF
+    sta $6AAA
+.n1:
+    inc $6AAA
+    ldx $6AAA
+    lda $6AEF,x
+    cmp #$FF
+    beq .next
+    bne .set
+.prev:              ; FF1's up: previous one
+    lda $6AAA
+    bne .p1
+    lda $6AAB
+    sta $6AAA
+    inc $6AAA
+.p1:
+    dec $6AAA
+    ldx $6AAA
+    lda $6AEF,x
+    cmp #$FF
+    beq .prev
+    bne .set
+.abs:
+    bpl .ab
+    eor #$FF
+    clc
+    adc #1
+.ab:
+    rts
+"""
+
+
+def title_centre(rom):
+    """Title menu (b14 $A16F, laid out by insert.py title_menu for the old field camera X = 6):
+    boxes, hand and speed digit one column left, centred at the field camera X = 5."""
+    for a, old, new in ((0xA179, 10, 9), (0xA1B1, 6, 5), (0xA1D4, 0x40, 0x38), (0xA257, 0xD7, 0xD6)):
+        put_bank(rom, 14, a, bytes([new]), bytes([old]))
+
+
+def shop_exit(rom):
+    """Screens entered from the field that set their own camera and return without a screen
+    clear. Stubs in c62 (in the Japanese dakuten tables $DD47-$DDAA, unused in English,
+    after insert.py's reset init $DD47-$DD75):
+    - shops (owner: the view was off after leaving one): c62 $C170 / $C911 call EnterShop
+      ($A343, bank 14) through shopw, which sets the field camera after;
+    - world map (B + Select, b09 $BC00 from c62 $C1AC): laid out for camera X = 6 (its
+      16 x 16 map at NES cols 8-23), so mapw sets X = 6 while it shows;
+    - FORMATION (FF1's lineup, b14 $9915, from the Select menu): its 14 x 19 box at (10, 5)
+      did not fit 18 rows and sat off-centre at the field camera; box 18 rows high (the
+      bottom frame right under the last member's sprite), camera (7, 5) set just before
+      the box is drawn ($9972 JSR DrawBox -> camlu; the screen clear before it sets the
+      field camera, which the field gets back when the lineup closes)."""
+    r = asm("""
+shopw:
+    jsr $A343
+camf:
+    lda #FCX
+    sta $5800
+    lda #6
+    sta $5801
+    rts
+mapw:
+    lda #6
+    sta $5800
+    jsr $BC00
+    jmp camf
+camlu:
+    lda #7
+    sta $5800
+    lda #5
+    sta $5801
+    jmp $E0F2
+""", syms={'FCX': FIELD_CAM_X}, org=0xDD78)
+    assert r.org + len(r.bytes) <= 0xDDAB
+    o = HDR + 62 * 0x2000 + r.org - 0xC000
+    rom[o:o + len(r.bytes)] = r.bytes
+    L = r.labels
+    def c62call(a, old, new):
+        o = HDR + 62 * 0x2000 + a - 0xC000
+        assert bytes(rom[o:o + 3]) == bytes([0x20]) + old.to_bytes(2, 'little'), hex(a)
+        rom[o + 1:o + 3] = new.to_bytes(2, 'little')
+    for a in (0xC170, 0xC911):
+        c62call(a, 0xA343, L['shopw'])
+    c62call(0xC1B1, 0xBC00, L['mapw'])
+    put_bank(rom, 14, 0x9972, bytes([0x20]) + L['camlu'].to_bytes(2, 'little'), bytes([0x20, 0xF2, 0xE0]))
+    put_bank(rom, 14, 0x9934, bytes([0x12]), bytes([0x13]))
+
+
+def bug_fixes(rom):
+    main = sys.modules['__main__']
+    farjsr = main.LABELS_EX['farjsr']
+    idx = main.FAR_ROUTINES.index
+    put_bank(rom, 12, 0xA3EF, b'\x82', b'\x80')                                   # A
+    put_bank(rom, 12, 0xBA4E, b'\xF0\x17\xEA', b'\x4C\x67\xBA')                    # B
+    put_bank(rom, 12, 0xB618, b'\xA9\x00', b'\xB1\x92')                           # C
+    put_bank(rom, 12, 0xADAB, bytes([0xA2, idx('wpnfix'), 0x20, farjsr & 0xFF, farjsr >> 8,
+                                     0xEA, 0xEA, 0xEA]),
+             bytes.fromhex('a007b188a0119180'))                                     # D, E
+    put_bank(rom, 12, 0xAD28, bytes.fromhex('a900a0039180ea'), bytes.fromhex('a00aa90320e1ac'))
+    put_bank(rom, 12, 0xAD2F, bytes.fromhex('a900a0049180ea'), bytes.fromhex('a00ba90420e1ac'))
+    put_bank(rom, 12, 0xA4E8, b'\x03', b'\x0D')
+    put_bank(rom, 12, 0xA4EF, b'\x04', b'\x0E')
+    put_bank(rom, 11, 0xA37F, b'\xEA', b'\x4A\x4A\x4A\x4A\x4A\x4A\x29\x01')         # G
+
+
 def party_sprites(rom):
     """Party sprites at NES x = 140 (GB x = 132) instead of 176, beside the enemy area
     (NES cols 2-15 end at x = 127, so the step forward to 132 never overlaps an enemy);
@@ -1921,6 +2372,8 @@ def apply(rom, report):
     music_trampoline(rom)
     dialogue(rom)
     main_menu(rom)
+    target_menu(rom)
+    field_magic_move(rom)
     item_menu(rom)
     magic_menu(rom)
     equip_menu(rom)
@@ -1931,7 +2384,41 @@ def apply(rom, report):
     story_gb(rom)
     minimap(rom)
     puzzle(rom)
+    select_menu(rom)
+    shop_exit(rom)
+    title_centre(rom)
+    bug_fixes(rom)
+    teardown_skip(rom)
     report.append('GB layout applied')
+
+
+def teardown_skip(rom):
+    """Battle box teardown ($F6AB: $6AA5 undraws left; each $F652 pass redraws the boxes
+    kept): a text record whose box this teardown removes is not drawn again (boxline's own
+    test, see VWF_SRC), so its text is not expanded either ($F8A0: the copy, the swaps and
+    the decoding cost most of a pass); the message window is blanked as boxline does."""
+    o = fixed(rom, 0xF9B0)[1]
+    hook = bytes(rom[o + 9:o + 14])                   # $F9B9: insert.py's far hook (LDX #n / JMP farjsr)
+    assert rom[o:o + 9] == bytes.fromhex('aea16aaca26a20a0f8') and hook[0] == 0xA2 and hook[2] == 0x4C
+    t = asm("""
+    lda $6AA5
+    beq .go
+    clc
+    adc $6AA3
+    cmp $6AA4
+    bcc .go
+    beq .go
+    sta $5808       ; (GB: the message window's text cells blank at once)
+    rts
+.go:
+    ldx $6AA1
+    ldy $6AA2
+    jsr $F8A0
+    ldx #HOOKX
+    jmp HOOKJ
+""", syms={'HOOKX': hook[1], 'HOOKJ': hook[3] | hook[4] << 8}, org=0xF9B0)
+    assert len(t.bytes) <= 0xF9DC - 0xF9B0         # (over $F9B0-$F9DB: the English text loops after
+    put(rom, 0xF9B0, t.bytes)                       #   the hook are not used in the GB build)
 
 
 # ---- main menu ----------------------------------------------------------------------
@@ -1969,6 +2456,115 @@ def menu_strings(enc_txt):
         MENU_GB[54 + 2 * i] = '{09} {%02X}' % (0x10 + i)
     MENU_GB[2] = ('{05}' + '{08}'.join('  ' + w for w in ('Items', 'Magic', 'Weapons', 'Armor', 'Status'))
                   + '{08}{04}Gil')      # Gil below the commands (amount 6 wide + 'Gil': 9 of 10 columns)
+
+
+def field_magic_move(rom):
+    """Field magic list movement (b14 $B707, $62 = level * 4 + spell, $20 = buttons): the GB
+    list shows each level's spells one per row, so down / up step through the spells in
+    list order (empty slots skipped, across levels, wrapping), right / left jump a level
+    (FF1's up / down). $B77B: Z set if the slot is empty; $B784: done."""
+    src = """
+    cmp #4          ; $B707
+    beq nxt
+    cmp #8
+    beq prv
+    cmp #1
+    bne lft
+rgt:
+    lda $62
+    clc
+    adc #4
+    and #$1F
+    sta $62
+    jsr $B77B
+    beq rgt
+    jmp $B784
+lft:
+    lda $62
+    sec
+    sbc #4
+    and #$1F
+    sta $62
+    jsr $B77B
+    beq lft
+    jmp $B784
+nxt:
+    lda $62
+    and #3
+    cmp #2
+    bcc n1
+    lda $62
+    and #$1C
+    clc
+    adc #4
+    and #$1F
+    sta $62
+    jmp n2
+n1:
+    inc $62
+n2:
+    jsr $B77B
+    beq nxt
+    jmp $B784
+prv:
+    lda $62
+    and #3
+    bne p1
+    lda $62
+    sec
+    sbc #4
+    and #$1C
+    ora #2
+    sta $62
+    jmp p2
+p1:
+    dec $62
+p2:
+    jsr $B77B
+    beq prv
+    jmp $B784
+"""
+    r = asm(src, org=0xB707)
+    assert r.org + len(r.bytes) <= 0xB77B, hex(r.org + len(r.bytes))
+    put_bank(rom, 14, 0xB707, r.bytes, bytes.fromhex('c904b04cc901d023'))
+
+
+def target_menu(rom):
+    """Target screen of field magic and items (b14 $B413, also redrawn after each use): FF1
+    drew four boxes side by side at NES rows 11-18 (outside the GB view, and their English
+    strings at $B46D came out garbled); the GB draws the main menu's party window instead
+    ($B859: window 1 (0, 0, 20, 10) and the four members' lines, HP updated after each use)
+    at camera 0, 0, with the hand beside the member's name (x 0, y 7 + 16m, as the main
+    menu) moved by up / down."""
+    B = 14
+    src = """
+    lda #0          ; $B413
+    sta $2001
+    sta $37
+    jsr CAMMENU     ; clear ($9C02) and camera 0, 0
+    jsr $B859       ; party window and member lines
+    jmp $B793       ; screen on
+"""
+    r = asm(src, syms={'CAMMENU': CAM['menu']}, org=0xB413)
+    assert r.org + len(r.bytes) <= 0xB437
+    put_bank(rom, B, 0xB413, r.bytes, bytes.fromhex('a9008d0120853720029c'))
+    cur = asm("""
+    lda $62         ; $B401: hand at x 0, y 7 + 16 * member
+    asl a
+    asl a
+    asl a
+    asl a
+    adc #7
+    sta $41
+    lda #0
+    sta $40
+    jmp $ED24
+""", org=0xB401)
+    assert len(cur.bytes) <= 18
+    put_bank(rom, B, 0xB401, cur.bytes, bytes.fromhex('a662bd0fb48540a9688541'))
+    # cursor: down (+1) / up (-1) instead of right / left
+    put_bank(rom, B, 0xB3D0, bytes([0x29, 0x0C]), bytes([0x29, 0x03]))
+    put_bank(rom, B, 0xB3DC, bytes([0xC9, 0x04]), bytes([0xC9, 0x01]))
 
 
 def main_menu(rom):
@@ -2112,6 +2708,7 @@ camexit:            ; $AE15 (menu closed: LDA #0 / STA $2001): the field camera;
 """, syms={'FCX': FIELD_CAM_X}, org=0xF820)
     assert x.org + len(x.bytes) <= 0xF88F
     put(rom, x.org, x.bytes)
+    FIX_FREE[:] = [x.org + len(x.bytes), 0xF88F]          # (select_menu's stubs)
     put_bank(rom, B, 0xAE15, bytes([0x20]) + x.labels['camexit'].to_bytes(2, 'little') + bytes([0xEA, 0xEA]),
              bytes([0xA9, 0x00, 0x8D, 0x01, 0x20]))
 
@@ -2423,53 +3020,23 @@ gbm2:
     lda #0
     sta $40
     jmp $ED24
-dlgrest:            ; $CA1B: the dialogue ($D604), then the map rows under the box drawn
-    jsr $D604       ;   again into the visible nametable. FF1 shows the box from the other
-    lda $2A         ;   nametable by a raster split; the GB keeps one map for both, so the
-    clc             ;   box's cells stay until redrawn (as the opening loop $D4B3 does,
-    adc #7          ;   without the box overlay and in the visible nametable)
-    and #$3F
-    sta $2C
-    lda $2F
-    clc
-    adc #7
-    cmp #15
-    bcc dr0
-    sbc #15
-dr0:
-    sta $30
-    lda #1
-    sta $2D
-dr1:
-    lda $2C
-    sec
-    sbc #1
-    and #$3F
-    sta $2C
-    lda $30
-    sec
-    sbc #1
-    bcs dr2
-    adc #15
-dr2:
-    sta $30
-    lda $29
-    sta $2B
-    and #$1F
-    sta $31
-    jsr $D25A
-    jsr $FE00
-    jsr $D2EB
-    jsr $CCA3
-    jsr $C683
-    jsr $D403
-    jsr $FE00
-    jsr $D471
-    jsr $CCA3
-    jsr $C683
-    lda $30
-    cmp $2F
-    bne dr1
+dlgrest:            ; $CA1B: the dialogue ($D604), then (GB) the box closed: the GB shows
+    lda $0349       ;   (the cursor sound as the box opens, unless a page break opened it)
+    bne drs
+    lda #$7A
+    sta $4004
+    lda #$9B
+    sta $4005
+    lda #$20
+    sta $4006
+    lsr a
+    sta $4007
+    sta $7E
+drs:
+    jsr $D604       ;   it in its window (FF1 builds it in the other nametable and shows it
+    lda #0          ;   by a raster split), so the map under it was never touched
+    sta $5805
+    sta $0349       ;   (DGR: no page break opened the next box)
     rts
 """.replace('MPAGE', '$%04X' % MPAGE).replace('MLAST', '$%04X' % MLAST) \
         .replace('GBMPG', '$%04X' % MAG_B14_LABELS['gbmpg']).replace('GBMKY', '$%04X' % MAG_B14_LABELS['gbmky'])\
@@ -3043,8 +3610,10 @@ def prolog_far_source():
     (in the vblank: one queued row)"""
     return ''.join('%s = $%04X\n' % kv for kv in PROLOG_RAM.items()) + """
 pcopy:              ; (screen off) the font (bank 9 $8800) also to tiles $00-$7F; PRLO / PRHI
-    lda #9          ;   = the page string's row starts (its $09 / $08 bytes), PNR rows;
-    jsr $FE03       ;   no row queued
+    lda #1          ;   = the page string's row starts (its $09 / $08 bytes), PNR rows;
+    sta $5807       ;   no row queued. (GB: prologue page: DMG text shading as shown)
+    lda #9
+    jsr $FE03
     lda #0
     sta $10
     lda #$88
@@ -3318,3 +3887,788 @@ pzw:                ; $C28A
     assert w.org + len(w.bytes) <= 0xF820          # (camexit, main_menu, from $F820)
     put(rom, w.org, w.bytes)
     put(rom, 0xC28A, bytes([0x20]) + w.labels['pzw'].to_bytes(2, 'little'), expect=bytes([0x20, 0x10, 0xAE]))
+
+
+# ---- Select menu (owner, 2026-11-19): Select on a map opens a small window OPTIONS /
+# FORMATION / SUSPEND (instead of FF1's lineup screen, now under FORMATION). OPTIONS edits
+# battle speed (FF1's message speed $FA, 1-8), BGM volume and SFX volume (0-8, GB runtime
+# registers $5803 / $5804, kept in cart RAM). SUSPEND asks, then makes a suspend point (GB
+# runtime $5802: NES RAM, ExRAM and save RAM into cart RAM banks 4-5) and returns to the
+# title. CONTINUE on the title: "Continue from Suspend point?" Yes = restore it (and erase
+# it) and re-enter the map; No = with a save: "Continue from last save? The suspend point
+# will be lost!" (Yes: erase it, continue the save; No: back to the title), without one:
+# a new game. Code in the empty 16KB bank 21 (camera 0, 0); fixed-bank stubs switch to it.
+SEL_BANK = 21
+FIX_FREE = [0, 0]               # fixed-bank bytes after camexit (set by main_menu)
+SUSP_KIND = 0x6DF0              # 0 = overworld, 1 = standard map (saved with the snapshot)
+
+
+def wrap18(text, width=18):
+    out, line = [], ''
+    for w in text.split():
+        if not line: line = w
+        elif len(line) + 1 + len(w) <= width: line += ' ' + w
+        else: out.append(line); line = w
+    out.append(line)
+    return out
+
+
+def screen_rows(enc, x, y, w, h, lines):
+    """rows (NES row, col, bytes) of a window at (x, y, w, h) with text lines [(row, col,
+    text)] (row/col relative to the window); FF1's frame tiles $F7-$FE, blank $FF"""
+    rows = []
+    for r in range(h):
+        if r == 0: b = bytes([0xF7]) + b'\xF8' * (w - 2) + bytes([0xF9])
+        elif r == h - 1: b = bytes([0xFC]) + b'\xFD' * (w - 2) + bytes([0xFE])
+        else: b = bytes([0xFA]) + b'\xFF' * (w - 2) + bytes([0xFB])
+        b = bytearray(b)
+        for (tr, tc, t) in lines:
+            if tr == r:
+                e = enc_str(enc, t)
+                b[tc:tc + len(e)] = e
+        rows.append((y + r, x, bytes(b)))
+    return rows
+
+
+def rows_db(rows):
+    out = []
+    for (r, c, b) in rows:
+        a = 0x2000 + r * 32 + c
+        out.append('    .db $%02X, $%02X, %d, %s' % (a >> 8, a & 0xFF, len(b), ', '.join('$%02X' % x for x in b)))
+    out.append('    .db 0')
+    return '\n'.join(out)
+
+
+def select_menu(rom):
+    main = sys.modules['__main__']
+    enc = main.ENC
+    # screens (GB view = NES cols 0-19, rows 0-17)
+    sel = screen_rows(enc, 3, 4, 14, 9, [(2, 4, 'Options'), (4, 4, 'Formation'), (6, 4, 'Suspend')])
+    opt = screen_rows(enc, 0, 3, 20, 11, [(1, 2, 'OPTIONS'), (3, 4, 'Battle speed'), (5, 4, 'BGM volume'),
+                                          (7, 4, 'SFX volume')])
+    hand = lambda row: row * 8 - 4                       # hand y (16 px) beside text row `row`
+    sel_y = [hand(4 + r) for r in (2, 4, 6)]
+    opt_y = [hand(3 + r) for r in (3, 5, 7)]
+    sus_txt = wrap18('Create a Suspend Point and return to the Title? Suspend points are retained '
+                     'when turning off the Power.')
+    def ask(txt):                                        # question + Yes / No, centred
+        h = len(txt) + 7
+        top = (18 - h) // 2
+        rows = screen_rows(enc, 0, top, 20, h, [(1 + i, 1, t) for i, t in enumerate(txt)] +
+                           [(len(txt) + 2, 5, 'Yes'), (len(txt) + 4, 5, 'No')])
+        return rows, [hand(top + len(txt) + 2), hand(top + len(txt) + 4)]
+    sus, sy = ask(sus_txt)
+    c1, c1y = ask(wrap18('Continue from Suspend point?'))
+    c2, c2y = ask(wrap18('Continue from last save? The suspend point will be lost!'))
+
+    fx = asm("""
+selc:               ; c62:C1B7 / CA59 (Select on the overworld / a standard map: LDA #0 / #1,
+    sta SUSPK       ;   JSR selc in place of LDA #14 / JSR $FE03 / JSR $9915 lineup)
+    lda #BANK
+    jsr $FE03
+    jsr $8000
+    lda #14
+    jmp $FE03
+tr_lineup:          ; (from bank 21) FF1's lineup menu, bank 21 back
+    lda #14
+    jsr $FE03
+    jsr $9915
+    lda #BANK
+    jmp $FE03
+tr_chr:             ; (from bank 21) FF1's menu CHR / palettes ($E995 ends in bank 14)
+    jsr $E995
+    lda #BANK
+    jmp $FE03
+tr_clr:             ; (from bank 21, PPU address $2000 set) FF1's menu screen clear ($9C0F:
+    lda #14         ;   960 x 0, 64 x $FF)
+    jsr $FE03
+    jsr $9C0F
+    lda #BANK
+    jmp $FE03
+conthook:           ; c62:C079 (title, Continue: LDA $64FE): the suspend point first
+    lda #BANK
+    jsr $FE03
+    jsr $8003
+    pha
+    lda #14
+    jsr $FE03
+    pla
+    rts
+res_ow:             ; (from bank 21, after the restore) re-enter the map, bank 14 as after
+    lda #14         ;   the lineup menu
+    jsr $FE03
+    jmp $C764
+res_sm:             ;   (the standard map: $CF3C returns into its frame loop $C8B8)
+    lda #14
+    jsr $FE03
+    jsr $CF3C
+    jmp $C8B8
+""", syms={'BANK': SEL_BANK, 'SUSPK': SUSP_KIND}, org=FIX_FREE[0])
+    assert fx.org + len(fx.bytes) <= FIX_FREE[1], hex(fx.org + len(fx.bytes))
+    put(rom, fx.org, fx.bytes)
+    FIX_FREE[0] = fx.org + len(fx.bytes)
+    L = fx.labels
+    b21 = asm("""
+    jmp selmenu
+    jmp contentry
+    jmp ndisp
+
+; ---- screen helpers ----
+scron:              ; LCD on (copy of b14:$B793 with this bank for the music call)
+    jsr $C43C
+    jsr $FE00
+    lda #2
+    sta $4014
+    jsr $D844
+    lda #$08
+    sta $FF
+    sta $2000
+    lda #$1E
+    sta $2001
+    lda #0
+    sta $2005
+    sta $2005
+    lda #BANK
+    sta $57
+    jmp $C68B
+frame:              ; one menu frame (copy of b14:$B670): sprites, scroll, music, joypad
+    jsr $FE00
+    lda #2
+    sta $4014
+    lda $FF
+    sta $2000
+    lda #0
+    sta $2005
+    sta $2005
+    lda #BANK
+    sta $57
+    jsr $C68B
+    inc $F0
+    lda #0
+    sta $24
+    sta $25
+    jmp $D7B6
+beep:               ; cursor sound (b14:$ADB0)
+    lda #$7A
+    sta $4004
+    lda #$9B
+    sta $4005
+    lda #$20
+    sta $4006
+    lsr a
+    sta $4007
+    sta $7E
+    rts
+newscr:             ; LCD off, menu CHR / palettes, camera (0, 0), screen cleared, then the
+    lda #0          ;   rows at ($10)
+    sta $2001
+    lda $10         ; ($E995 uses $10 / $11)
+    sta SUSPK+1
+    lda $11
+    sta SUSPK+2
+    jsr TRCHR
+    ldx #11         ; palettes 0-2 as the main menu's (b14:$AD8B; $E995 leaves them)
+.pl:
+    lda MENUPAL,x
+    sta $03C0,x
+    dex
+    bpl .pl
+    lda #0
+    sta $5800
+    sta $5801
+    lda $2002
+    lda #$20
+    sta $2006
+    lda #0
+    sta $2006
+    jsr TRCLR
+    lda SUSPK+1
+    sta $10
+    lda SUSPK+2
+    sta $11
+drawrows:           ; rows at ($10): PPU address hi, lo, length, bytes; 0 ends
+    lda $2002
+    ldy #0
+    lda ($10),y
+    beq .x
+    sta $2006
+    iny
+    lda ($10),y
+    sta $2006
+    iny
+    lda ($10),y
+    tax
+    iny
+.c:
+    lda ($10),y
+    sta $2007
+    iny
+    dex
+    bne .c
+    tya
+    clc
+    adc $10
+    sta $10
+    bcc drawrows
+    inc $11
+    jmp drawrows
+.x:
+    rts
+dirs:               ; A = new direction press (bits R 1, L 2, D 4, U 8), 0 = none
+    lda $20
+    and #$0F
+    cmp $61
+    beq .n
+    sta $61
+    rts
+.n:
+    lda #0
+    rts
+; cursor loop: $62 = cursor, $63 = entries, ($12) = hand y table, $40 = hand x;
+; returns A = 1 (A button) / 0 (B button), $62 = the choice
+choose:
+    ldy #2          ; (the hand rows to RAM: FF1's routines use $12 / $13)
+.cy:
+    lda ($12),y
+    sta SUSPK+3,y
+    dey
+    bpl .cy
+    lda #0
+    sta $24
+    sta $25
+.l:
+    jsr $C43C
+    ldy $62
+    lda SUSPK+3,y
+    sta $41
+    jsr $ED24
+    jsr frame
+    lda $24
+    bne .a
+    lda $25
+    bne .b
+    jsr dirs
+    and #$0C
+    beq .l
+    cmp #4
+    bne .up
+    inc $62
+    lda $62
+    cmp $63
+    bcc .bp
+    lda #0
+    sta $62
+    beq .bp
+.up:
+    dec $62
+    bpl .bp
+    lda $63
+    sec
+    sbc #1
+    sta $62
+.bp:
+    jsr beep
+    jmp .l
+.a:
+    lda #1
+    rts
+.b:
+    lda #0
+    rts
+
+; ---- Select menu ----
+selmenu:
+    lda #$51        ; menu music, as the main menu
+    sta $4B
+    lda #0
+    sta $62
+.again:
+    lda #<SELROWS
+    sta $10
+    lda #>SELROWS
+    sta $11
+    jsr newscr
+    jsr scron
+    lda #3
+    sta $63
+    lda #<SELY
+    sta $12
+    lda #>SELY
+    sta $13
+    lda #40
+    sta $40
+    jsr choose
+    beq .exit
+    lda $62
+    beq .opt
+    cmp #1
+    beq .form
+    jmp suspend
+.form:
+    jsr TRLINEUP    ; FF1's lineup screen; then back to the map
+.exit:
+    jsr $F820       ; (camexit: the field camera)
+    rts
+.opt:
+    jsr options
+    lda #0
+    sta $62
+    jmp .again
+
+; ---- OPTIONS: up / down choose, left / right change; B back ----
+options:
+    lda #<OPTROWS
+    sta $10
+    lda #>OPTROWS
+    sta $11
+    jsr newscr
+    jsr optvals
+    jsr scron
+    lda #0
+    sta $62
+    sta $24
+    sta $25
+.l:
+    jsr $C43C
+    ldy $62
+    lda OPTY,y
+    sta $41
+    lda #16
+    sta $40
+    jsr $ED24
+    jsr frame
+    jsr optdraw     ; (values: 3 bytes in the vblank)
+    lda $25
+    bne .x
+    jsr dirs
+    beq .l
+    cmp #4
+    beq .dn
+    cmp #8
+    beq .up
+    cmp #1
+    beq .rt
+    cmp #2
+    beq .lt
+    jmp .l
+.dn:
+    lda $62
+    cmp #2
+    bcs .l
+    inc $62
+    jsr beep
+    jmp .l
+.up:
+    lda $62
+    beq .l
+    dec $62
+    jsr beep
+    jmp .l
+.rt:
+    lda #1
+    bne .ch
+.lt:
+    lda #$FF
+.ch:
+    sta $14
+    jsr beep
+    lda $62
+    bne .vol
+    lda $FA         ; battle speed: 1-8 (FF1 message speed 0-7)
+    clc
+    adc $14
+    and #7
+    sta $FA
+    jmp .l
+.vol:
+    cmp #1
+    bne .sfx
+    lda $5803
+    clc
+    adc $14
+    jsr clamp8
+    sta $5803
+    jmp .l
+.sfx:
+    lda $5804
+    clc
+    adc $14
+    jsr clamp8
+    sta $5804
+    jmp .l
+.x:
+    rts
+clamp8:
+    cmp #$FF
+    bne .h
+    lda #0
+.h:
+    cmp #9
+    bcc .o
+    lda #8
+.o:
+    rts
+optvals:            ; (LCD off) the three values
+    jsr optdraw
+    rts
+optdraw:            ; values at column 16 of rows 7-9 (battle speed 1-8, volumes 0-8)
+    lda $2002
+    lda #>ROWV
+    sta $2006
+    lda #<ROWV
+    sta $2006
+    lda $FA
+    clc
+    adc #$81
+    sta $2007
+    lda $2002
+    lda #>(ROWV+64)
+    sta $2006
+    lda #<(ROWV+64)
+    sta $2006
+    lda $5803
+    clc
+    adc #$80
+    sta $2007
+    lda $2002
+    lda #>(ROWV+128)
+    sta $2006
+    lda #<(ROWV+128)
+    sta $2006
+    lda $5804
+    clc
+    adc #$80
+    sta $2007
+    lda #0
+    sta $2005
+    sta $2005
+    rts
+
+; ---- SUSPEND ----
+suspend:
+    lda #<SUSROWS
+    sta $10
+    lda #>SUSROWS
+    sta $11
+    jsr newscr
+    jsr scron
+    lda #1          ; (No first)
+    sta $62
+    lda #2
+    sta $63
+    lda #<SUSY
+    sta $12
+    lda #>SUSY
+    sta $13
+    lda #24
+    sta $40
+    jsr choose
+    beq .no
+    lda $62
+    bne .no
+    lda #0          ; Yes: the suspend point, then the title
+    sta $2001
+    sta $4015
+    lda #$A5
+    sta $5802
+    jmp $C012
+.no:
+    lda #0
+    sta $62
+    jmp selmenu
+
+; ---- title, Continue (conthook): A = $64FE for FF1's checks after ----
+contentry:
+    lda $5802
+    bne .s
+    lda $64FE
+    rts
+.s:
+    lda #<C1ROWS
+    sta $10
+    lda #>C1ROWS
+    sta $11
+    jsr newscr
+    jsr scron
+    lda #0
+    sta $62
+    lda #2
+    sta $63
+    lda #<C1Y
+    sta $12
+    lda #>C1Y
+    sta $13
+    lda #24
+    sta $40
+    jsr choose
+    beq .nos
+    lda $62
+    bne .nos
+    lda #0          ; Yes: restore (the point is erased) and re-enter the map
+    sta $2001
+    sta $4015
+    lda #$5A
+    sta $5802
+    jsr $F820       ; (camexit: the field camera)
+    lda SUSPK
+    bne .sm
+    jmp RESOW
+.sm:
+    jmp RESSM
+.nos:
+    lda $64FE       ; No: a save there?
+    cmp #$55
+    bne .new
+    lda $64FF
+    cmp #$AA
+    bne .new
+    lda #<C2ROWS
+    sta $10
+    lda #>C2ROWS
+    sta $11
+    jsr newscr
+    jsr scron
+    lda #1
+    sta $62
+    lda #2
+    sta $63
+    lda #<C2Y
+    sta $12
+    lda #>C2Y
+    sta $13
+    lda #24
+    sta $40
+    jsr choose
+    beq .title
+    lda $62
+    bne .title
+    lda #$E0        ; Yes: the suspend point is lost; FF1 continues the save
+    sta $5802
+    lda $64FE
+    rts
+.title:
+    lda #0
+    sta $2001
+    jmp $C06F       ; No: the title again
+.new:
+    lda #0          ; no save: a new game (FF1's check fails)
+    rts
+
+MENUPAL:
+    .db %(menupal)s
+OPTY:
+    .db %(opty)s
+SELY:
+    .db %(sely)s
+SUSY:
+    .db %(sy)s
+C1Y:
+    .db %(c1y)s
+C2Y:
+    .db %(c2y)s
+SELROWS:
+%(sel)s
+OPTROWS:
+%(opt)s
+SUSROWS:
+%(sus)s
+C1ROWS:
+%(c1)s
+C2ROWS:
+%(c2)s
+%(namesrc)s
+""" % dict(namesrc=name_entry_e(rom, None).replace('DRAWROWS', 'drawrows'), opty=', '.join(map(str, opt_y)), sely=', '.join(map(str, sel_y)),
+           menupal=', '.join('$%02X' % b for b in rom[bank_off(14, 0xAD8B):bank_off(14, 0xAD8B) + 12]),
+           sy=', '.join(map(str, sy)), c1y=', '.join(map(str, c1y)), c2y=', '.join(map(str, c2y)),
+           sel=rows_db(sel), opt=rows_db(opt), sus=rows_db(sus), c1=rows_db(c1), c2=rows_db(c2)),
+        syms={'BANK': SEL_BANK, 'SUSPK': SUSP_KIND, 'SEL': SUSP_KIND + 6, 'TRCLR': L['tr_clr'], 'TRCHR': L['tr_chr'], 'TRLINEUP': L['tr_lineup'],
+              'RESOW': L['res_ow'], 'RESSM': L['res_sm'], 'ROWV': 0x2000 + (3 + 3) * 32 + 17}, org=0x8000)
+    o = bank_off(SEL_BANK, 0x8000)
+    assert len(b21.bytes) < 0x4000
+    rom[o:o + len(b21.bytes)] = b21.bytes
+    put(rom, 0xC1B7, bytes([0xA9, 0, 0x20]) + L['selc'].to_bytes(2, 'little') + b'\xEA' * 3,
+        expect=bytes.fromhex('a90e2003fe201599'))
+    put(rom, 0xCA59, bytes([0xA9, 1, 0x20]) + L['selc'].to_bytes(2, 'little') + b'\xEA' * 3,
+        expect=bytes.fromhex('a90e2003fe201599'))
+    put(rom, 0xC079, bytes([0x20]) + L['conthook'].to_bytes(2, 'little'), expect=bytes.fromhex('adfe64'))
+
+
+# ---- name entry, design E (owner, 2026-11-19): camera (5, 2) as before. A top window
+# GB (0,0,20,4) with the member's class sprite at the left, the name (GB 5,1) and the
+# class name (GB 5,2); the letters as a compact 10 x 9 block (side by side, rows touching)
+# in a window GB (3,5,14,12); the chosen letter highlighted by an 8 x 8 sprite behind the
+# letter (tile $D0, colour 1) instead of the hand. FF1's grid table ($A013) becomes 90
+# bytes read with stride 1; its freed bytes hold the shims to bank 21.
+def name_entry_e(rom, b21_free):
+    main = sys.modules['__main__']
+    enc = main.ENC
+    B = 14
+    grid = main.NAME_GRID
+    tab = b''.join(enc_str(enc, ch) for row in grid for ch in row)
+    assert len(tab) == 90
+    old = bytes(rom[bank_off(B, 0xA013):bank_off(B, 0xA013) + 180])
+    put_bank(rom, B, 0xA013, tab, old[:90])
+    put_bank(rom, B, 0x9DFC, b'\xEA', b'\x0A')                     # (no ASL: stride 1)
+    shims = asm("""
+nscr14:
+    lda #0
+    jmp TR21X
+ncur14:
+    lda #1
+    jmp TR21X
+""", syms={'TR21X': 0xF900}, org=0xA013 + 90)
+    assert shims.org + len(shims.bytes) <= 0xA0C7
+    put_bank(rom, B, shims.org, shims.bytes, bytes(rom[bank_off(B, shims.org):bank_off(B, shims.org) + len(shims.bytes)]))
+    # the name (b14 $9F7D, redrawn after each letter): FF1 drew it in the default text mode,
+    # which also blanks the row above it (the top window's border); now in lower-row mode
+    # ({09}) from a copy at $6DD0: {09}, the four letters, 0
+    nm = asm("""
+nmdraw:
+    ldx $67
+    ldy #0
+nm1:
+    lda $0302,x
+    sta $6DD1,y
+    inx
+    iny
+    cpy #4
+    bne nm1
+    lda #$09
+    sta $6DD0
+    lda #0
+    sta $6DD5
+    lda #$D0
+    sta $3E
+    lda #$6D
+    sta $3F
+    lda #$0E
+    sta $57
+    sta $58
+    lda #$0A
+    sta $3A
+    lda #$03
+    sta $3B
+    lda #$01
+    sta $37
+    jmp $DEB6
+""", org=shims.org + len(shims.bytes))
+    assert nm.org + len(nm.bytes) <= 0xA0C7, hex(nm.org + len(nm.bytes))
+    put_bank(rom, B, nm.org, nm.bytes, bytes(rom[bank_off(B, nm.org):bank_off(B, nm.org) + len(nm.bytes)]))
+    put_bank(rom, B, 0x9F7D, bytes([0x4C]) + nm.org.to_bytes(2, 'little'), bytes([0xA6, 0x67, 0xBD]))
+    put_bank(rom, B, 0x9D68, bytes([0x20]) + shims.labels['nscr14'].to_bytes(2, 'little'), bytes([0x20, 0xB0, 0x9F]))
+    put_bank(rom, B, 0x9E51, bytes([0x20]) + shims.labels['ncur14'].to_bytes(2, 'little'), bytes([0x20, 0x35, 0x9F]))
+    put_bank(rom, B, 0x9FA1, bytes([0xA9, 10]), bytes([0xA9, 13]))   # name at NES (10, 3) = GB (5, 1)
+    put_bank(rom, B, 0x9FA5, bytes([0xA9, 3]), bytes([0xA9, 2]))
+    fx = asm("""
+tr21x:              ; A = routine (bank 21 ndisp) from bank-14 code; bank 14 again after
+    sta SEL
+    lda #BANK
+    jsr $FE03
+    jsr $8006
+    lda #14
+    jmp $FE03
+""", syms={'BANK': SEL_BANK, 'SEL': SUSP_KIND + 6}, org=0xF900)
+    assert fx.org + len(fx.bytes) <= 0xF919
+    put(rom, 0xF900, fx.bytes)       # (insert.py title_menu: $F8B0-$F918 is free; its strings end before $F8E0)
+    # screen rows: top window, letter window with the letters; class names (GB 5,2 = NES 10,4)
+    top = screen_rows(enc, 5, 2, 20, 4, [])
+    letters = screen_rows(enc, 8, 7, 14, 12, [(2 + r, 2, row) for r, row in enumerate(grid)])
+    items = json.load(open('script/ff1/items.json'))
+    cls = [e['en'] for e in items if e['id'] in range(240, 246)]
+    assert len(cls) == 6
+    cls_rows = ['CLS%d:\n%s' % (k, rows_db([(4, 10, enc_str(enc, c.ljust(14)))])) for k, c in enumerate(cls)]
+    src = """
+ndisp:
+    lda SEL
+    bne ncur
+nscr:               ; (PPU off; the screen was cleared) attributes: window palette
+    lda $2002
+    lda #$23
+    sta $2006
+    lda #$C0
+    sta $2006
+    lda #$FF
+    ldx #64
+.a:
+    sta $2007
+    dex
+    bne .a
+    lda #<NROWS
+    sta $10
+    lda #>NROWS
+    sta $11
+    jsr DRAWROWS
+    ldx $67         ; the member's class name
+    lda $0300,x
+    tax
+    lda CLSLO,x
+    sta $10
+    lda CLSHI,x
+    sta $11
+    jsr DRAWROWS
+    lda $2002       ; sprite tile $D0: an 8 x 8 outline in colour 1 (the highlight; yellow
+    lda #$1D        ;   in the menu's sprite palette 0)
+    sta $2006
+    lda #$00
+    sta $2006
+    ldx #0
+.p0:
+    lda HLTILE,x
+    sta $2007
+    inx
+    cpx #16
+    bne .p0
+    rts
+HLTILE:
+    .db $FF, $81, $81, $81, $81, $81, $81, $FF, 0, 0, 0, 0, 0, 0, 0, 0
+ncur:               ; each frame (OAM cleared): the highlight behind the chosen letter,
+    lda $65         ;   then the member's class sprite in the top window
+    asl a
+    asl a
+    asl a
+    clc
+    adc #71         ; (letters from NES row 9: y = 72 + 8 row, minus 1)
+    ldx $26
+    sta $0200,x
+    lda #$D0
+    sta $0201,x
+    lda #$00        ; (in front, palette 0)
+    sta $0202,x
+    lda $64
+    asl a
+    asl a
+    asl a
+    clc
+    adc #80         ; (NES column 10)
+    sta $0203,x
+    txa
+    clc
+    adc #4
+    sta $26
+    ldx $67
+    lda $0300,x
+    tax
+    lda $ED33,x
+    sta $11
+    txa
+    asl a
+    asl a
+    asl a
+    asl a
+    asl a
+    sta $10
+    lda #48
+    sta $40
+    lda #18
+    sta $41
+    jmp $ECB3
+CLSLO:
+    .db %(clslo)s
+CLSHI:
+    .db %(clshi)s
+NROWS:
+%(nrows)s
+%(cls)s
+""" % dict(clslo=', '.join('<CLS%d' % k for k in range(6)), clshi=', '.join('>CLS%d' % k for k in range(6)),
+           nrows=rows_db(top + letters), cls='\n'.join(cls_rows))
+    return src

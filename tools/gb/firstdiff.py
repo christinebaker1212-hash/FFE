@@ -90,15 +90,21 @@ last = nes.nmi_count
 state = {'diff': None, 'k': 0}
 
 
+def do_poke(m):
+    if state.pop('poke', None):
+        for a, v in pokes:
+            if a < 0x800: m[0xC000 + a] = v              # NES RAM at GB $C000
+            else: m[0, 0xA000 + a - 0x6000] = v
+
+
 def on_wait(ctx):
     m = gb.pb.memory
     k = (m[0xD830] | m[0xD831] << 8) + 1                # entering wait number k
     state['k'] = k
-    if k == poke_k:
-        for a, v in pokes:
-            if a < 0x800: m[0xC000 + a] = v              # NES RAM at GB $C000
-            else: m[0, 0xA000 + a - 0x6000] = v
-    if state['diff'] is not None or k not in nes_ram: return
+    if k == poke_k:                                     # (after this wait's comparison: the
+        state['poke'] = True                            #   NES snapshot at NMI k precedes its poke)
+    if state['diff'] is not None or k not in nes_ram:
+        do_poke(m); return
     a = nes_ram[k]; b = bytes(m[0xC000 + i] for i in range(0x800))
     d = [i for i in range(0x800) if a[i] != b[i] and not 0x100 <= i < 0x200]
     if d:
@@ -108,9 +114,12 @@ def on_wait(ctx):
         if w:
             state['diff'] = 'frame %d nmi %d work RAM: %s' % (frame_of.get(k, -1), k, ' '.join(
                 '%04X:%02X/%02X' % (x, wram_at[k][x - 0x6000], m[0, 0xA000 + x - 0x6000]) for x in w[:16]))
+    do_poke(m)
     if os.environ.get('GBWATCH') and frame_of.get(k, 0) >= int(os.environ.get('WATCH_FROM', '0')):
         lo, hi = (int(x, 16) for x in os.environ['GBWATCH'].split('-'))
         print(frame_of.get(k), k, 'GB ', bytes(m[x] for x in range(lo, hi)).hex(' '))
+        if k in nes_ram and 0xC000 <= lo < 0xC800:
+            print(frame_of.get(k), k, 'NES', bytes(nes_ram[k][x - 0xC000] for x in range(lo, hi)).hex(' '))
 
 
 gb.pb.hook_register(*sym['rt_wait_nmi'], on_wait, None)
@@ -119,7 +128,7 @@ guard = 0; prev = 0
 while state['k'] <= last and state['diff'] is None:
     gb.pb.tick(); guard += 1
     if state['k'] != prev: prev, guard = state['k'], 0
-    if guard > 2000: raise SystemExit('GB stuck before wait %d' % (state['k'] + 1))
+    if guard > 2000: raise SystemExit('GB stuck before wait %d (PC %02X:%04X SP %04X)' % (state['k'] + 1, gb.pb.memory[0x2000] if False else 0, gb.pb.register_file.PC, gb.pb.register_file.SP))
     if os.environ.get('STUCK_SAVE') and state['k'] + 1 >= int(os.environ['STUCK_SAVE']):
         with open('build/stuck.state', 'wb') as fh: gb.pb.save_state(fh)
         raise SystemExit('saved before wait %d' % (state['k'] + 1))

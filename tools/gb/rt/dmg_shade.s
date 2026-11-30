@@ -137,7 +137,8 @@ tkey_bc:    push hl
             ret
 
 ; A = tile whose pixels were written: mark it, its coding unknown. Keeps all registers.
-dmg_markw:  push hl
+dmg_markw:  call bgsrc_inv                  ; (its page no longer as copied from ROM)
+            push hl
             ld l, a
             ld h, high(CODED)
             ld [hl], $FF
@@ -203,7 +204,54 @@ vram_put:   push bc
             jr nz, .q
             ld [hl], d
             jr .x
-.q:         ldh a, [q_tail]
+.q:         ldh a, [q_head]                 ; (entries waiting: as many written as VRAM
+            ld b, a                         ;   allows right now)
+            ldh a, [q_tail]
+            cp b
+            call nz, q_try
+            ldh a, [q_head]                 ; queue empty: written now if VRAM is free (STAT
+            ld b, a                         ;   mode 0 / 1; mode 2 follows, so VRAM stays free
+            ldh a, [q_tail]                 ;   long enough), interrupts off for it; a CGB
+            cp b                            ;   masked load waits for that moment, otherwise
+            jr nz, .qq                      ;   the queue
+            ld a, [VLCD]
+            ld e, a
+            bit 6, h                        ; (address high + $40: VRAM bank 1)
+            jr z, .m0
+            res 6, h
+            di
+            ld a, 1
+            ldh [$FF4F], a
+.w1:        ldh a, [$FF41]
+            bit 1, a
+            jr z, .d1
+            ld a, e
+            and a
+            jr nz, .w1
+            xor a                           ; (not free and no masked load: queued)
+            ldh [$FF4F], a
+            ei
+            set 6, h
+            jr .qq
+.d1:        ld [hl], d
+            xor a
+            ldh [$FF4F], a
+            ei
+            set 6, h
+            jr .x
+.m0:        di
+.w0:        ldh a, [$FF41]
+            bit 1, a
+            jr z, .d0
+            ld a, e
+            and a
+            jr nz, .w0
+            ei
+            jr .qq
+.d0:        ld [hl], d
+            ei
+            jr .x
+.qq:        ldh a, [q_tail]
             ld e, a
             inc a
             ld b, a
@@ -255,7 +303,7 @@ dmg_cell:   push bc
             add a, a
             or c                            ; row
             call cell_pal                   ; A = palette of (row A, col E)
-            ld e, a
+dmg_cell_e: ld e, a
             call pal_mark
             ld l, d
             ld h, high(TILE_PAL)
@@ -284,6 +332,36 @@ dmg_cell:   push bc
             pop de
             pop bc
             ret
+
+; ---- DMG / SGB: the palette the maps are made from (MPB). FF1 fades and cycles its colours
+; on the PPU while the palette they lead to stays in RAM ($6D34 in battle, $03C0 elsewhere).
+; When every live BG colour is that target's colour, black, or the same hue darker (a fade),
+; the maps come from the target (carry set): fades then only darken the BGP, and a battle
+; fading in from black is shaded right from its first frame. Otherwise (colour cycles,
+; screens that do not use those buffers) MPB = the live palette (carry clear).
+; Out: B = 1 if MPB changed. Keeps DE, HL.
+MPB        = SPR_DIRTY      ; (16; the CGB uses it for the sprite DMA marks only)
+dmg_target: push af                         ; (native in bank PF_BANK: dmg_target_b)
+            ld a, PF_BANK
+            ld [$2000], a
+            pop af
+            call dmg_target_b
+            jp hle_back
+
+; A = palette, H = tile: as dmg_cell for a cell whose palette is known (prow_b)
+dmg_tile_p: push bc
+            push de
+            push hl
+            ld d, h
+            jr dmg_cell_e
+
+; A = tile drawn with NES palette 3 (a dialogue box cell in the window): coded for it
+dmg_tile3:  push bc
+            push de
+            push hl
+            ld d, a
+            ld a, 3
+            jr dmg_cell_e
 
 ; A = row, E = col -> A = palette (0-3) from the attribute shadow of nametable sh_nt
 cell_pal:   push bc
@@ -401,300 +479,481 @@ dmg_attr:   push bc
             pop bc
             ret
 
-; brightness of NES colour A (0-63): 0 black .. 8 white (the 2C02 rows, the grey column
-; a bit brighter). Keeps all registers but A.
-lum:        push hl
-            and $3F
-            ld hl, LUM_TAB
-            add a, l
-            ld l, a
-            jr nc, .nc
-            inc h
-.nc:        ld a, [hl]
-            pop hl
-            ret
-LUM_TAB:
-            db 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0
-            db 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0
-            db 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0, 0, 0
-            db 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 0
 
-; recompute PAL_MAP from the NES BG palettes. A colour's value depends only on its
-; brightness level, the same in every palette (a tile drawn with several palettes, such
-; as the font, is then coded alike): 0 = the backdrop's level; the other levels present
-; in the four BG palettes, darkest first, get 1 / 2 / 3, more than three levels being
-; split into three groups at the two largest gaps between them. Tiles of palettes whose
-; map changed are queued for re-coding. All colours black (faded out): nothing changes.
-dmg_maps:   push bc
-            push de
-            push hl
-            call bg_lmax
+; retile_b (bank HLE_BANK): both planes of a tile (and TILE_USE) by pf2_b in bank PF_BANK
+pf2_call:   push af
+            ld a, PF_BANK
+            ld [$2000], a
+            pop af
+            call pf2_b
+            ld a, HLE_BANK
+            ld [$2000], a
+            ret
+
+; ---- LDA (zp),Y / STA $2007 / INY / DEX / BNE (b21:80C5, fix:F24D): X bytes (0: 256) to
+; the PPU. In bulk while the LCD is off (or a CGB masked load), the increment is 1, the run
+; stays in nametable 0's cells and its source in one 8 KB area: shadow and GB map copied
+; (owners as ntfill); anything else byte by byte. Out: A = the last byte, X = 0, Y += n,
+; N = 0, Z = 1, carry kept.
+NF_N       = $D82C          ; ntfill / izyrun0: bytes of this run (2; fault-dump area, DBG + 12)
+IZ_OFF     = $DCDC          ; izyrun0: nametable offset (2), last byte
+IZ_LAST    = $DCDE
+hle_izr10:  ld a, $10
+            jr izyrun0
+hle_izr94:  ld a, $94
+izyrun0:    ldh [tmp_lo], a                 ; (zp)
+            push af                         ; (carry)
+            ldh a, [lcd_on]
             and a
-            jp z, .x
-            ld [REF_LMAX], a                ; brightness the BGP fade level is measured from
-            ld a, [PAL_SH]
-            call lum
-            ldh [sh_bk], a                  ; backdrop brightness
-            ld hl, LVF                      ; levels present (other than the backdrop's)
-            ld b, 9
-            xor a
-.cl:        ld [hl+], a
-            dec b
-            jr nz, .cl
-            ld c, 0
-.lv:        ld a, c
-            and 3
-            jr z, .mn
-            ld a, [PAL_USED]                ; palettes no cell uses: their colours left out
+            jr z, .bk
+            ld a, [VLCD]
             and a
-            jr z, .lu
-            ld b, a
-            ld a, c
-            srl a
-            srl a
-            inc a
-.lb:        rr b
+            jp z, .slow
+.bk:        ldh a, [ppu_ctrl]
+            and 4
+            jp nz, .slow
+            ldh a, [ppu_vh]
+            cp $20
+            jp c, .slow
+            cp $3F
+            jp z, .slow
+            and 7
+            cp 4
+            jp nc, .slow                    ; (nametable 1)
+            ld h, a
+            ldh a, [own1_lo]                ; (cells of nametable 1 on a CGB: byte by byte)
+            ld l, a
+            ldh a, [own1_hi]
+            or l
+            jr z, .o0
+            ldh a, [is_cgb]
+            and a
+            jp nz, .slow
+.o0:        ldh a, [ppu_vl]                 ; offset + n <= $3C0
+            ld l, a                         ; (HL = offset)
+            ld a, e
+            dec a                           ; n - 1 (0-255)
+            add a, l
+            ld a, h
+            adc a, 0
+            cp 3
+            jr c, .ok
+            jp nz, .slow
+            ld a, e
             dec a
-            jr nz, .lb
-            jr nc, .mn
-.lu:
-            ld l, c
-            ld h, high(PAL_SH)
-            ld a, [hl]
-            call lum
-            ld b, a
-            ldh a, [sh_bk]
-            cp b
-            jr z, .mn
-            ld a, b
-            add a, low(LVF)
-            ld l, a
-            ld h, high(LVF)
-            ld [hl], 1
-.mn:        inc c
-            ld a, c
-            cp 16
-            jr nz, .lv
-            ld e, 0                         ; LSL = the levels present, ascending; E = count
-            ld c, 0
-.ls:        ld a, c
-            add a, low(LVF)
-            ld l, a
-            ld h, high(LVF)
-            ld a, [hl]
+            add a, l
+            cp $C0
+            jr c, .ok
+            ld a, h                         ; (a run of attribute bytes, DMG: the shadow only,
+            cp 3                            ;   as rt_ppu_w7's .at; mixed runs byte by byte)
+            jp nz, .slow
+            ld a, l
+            cp $C0
+            jp c, .slow
+            ldh a, [is_cgb]
             and a
-            jr z, .ln
+            jp nz, .slow
+.ok:        ld a, l                         ; offset and n kept
+            ld [IZ_OFF], a
+            ld a, h
+            ld [IZ_OFF + 1], a
             ld a, e
-            add a, low(LSL)
-            ld l, a
-            ld h, high(LSL)
-            ld [hl], c
-            inc e
-.ln:        inc c
-            ld a, c
-            cp 9
-            jr nz, .ls
-            xor a                           ; cuts (group ends): sh_s0 < sh_s1
-            ldh [sh_s0], a
-            inc a
-            ldh [sh_s1], a
-            ld a, e
-            cp 4
-            jr c, .asg
-            ld a, $FF
-            call .maxgap
-            ld d, a
-            call .maxgap
-            cp d
-            jr nc, .ord
-            ld b, a
-            ld a, d
-            ld d, b
-.ord:       ldh [sh_s1], a
-            ld a, d
-            ldh [sh_s0], a
-.asg:       ld a, e                         ; number of values in use
-            cp 4
-            jr c, .ng
-            ld a, 3
-.ng:        ld [NGRP], a
-            ld c, 0
-.as:        ld a, c
-            cp e
-            jr z, .pm
-            ld b, 1                         ; value = 1 + (i > cut 0) + (i > cut 1)
-            ldh a, [sh_s0]
-            cp c
-            jr nc, .a1
-            inc b
-.a1:        ldh a, [sh_s1]
-            cp c
-            jr nc, .a2
-            inc b
-.a2:        ld a, c
-            add a, low(LSL)
-            ld l, a
-            ld h, high(LSL)
-            ld a, [hl]                      ; level
-            ld d, a
-            add a, low(LVMAP)
-            ld l, a
-            ld h, high(LVMAP)
-            ld [hl], b
-            ld a, b                         ; GLUM[value] = its brightest level
-            add a, low(GLUM)
-            ld l, a
-            ld [hl], d
-            inc c
-            jr .as
-.pm:        ld c, 0                         ; palette
-.p:         ld a, c
-            add a, a
-            add a, a
-            ld l, a
-            ld h, high(PAL_SH)
-            ld de, RT_BUF
-            xor a
-            ld [de], a                      ; colour 0 -> 0
-            inc de
-            ld b, 3
-            ldh [sh_chg], a                 ; (0: all three like the backdrop so far)
-.pc:        inc l
-            ld a, [hl]
-            push hl
-            call lum
-            ld h, a
-            ldh a, [sh_bk]
-            cp h
+            ld [NF_N], a
+            and a
             ld a, 0
-            jr z, .pz
-            ld a, h
-            add a, low(LVMAP)
+            jr nz, .n1
+            inc a
+.n1:        ld [NF_N + 1], a
+            ldh a, [tmp_lo]                 ; source: NES (zp) + Y
             ld l, a
-            ld h, high(LVMAP)
-            ld a, [hl]
-            ld h, a
-            ld a, 1
-            ldh [sh_chg], a
+            ld h, high(NES_RAM)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            add hl, bc
+            ld a, e                         ; last byte in the same 8 KB area
+            dec a
+            add a, l
             ld a, h
-.pz:        pop hl
+            adc a, 0
+            xor h
+            and $E0
+            jp nz, .slow
+            ld a, h
+            cp $20
+            jr c, .ram
+            cp $60
+            jp c, .slow
+            cp $80
+            jr nc, .rom
+            add a, $40                      ; save RAM
+            ld h, a
+            jr .src
+.ram:       ld a, e                         ; (within the 2 KB: no mirror crossing)
+            dec a
+            add a, l
+            ld a, h
+            adc a, 0
+            xor h
+            and $F8
+            jp nz, .slow
+            ld a, h
+            and 7
+            or high(NES_RAM)
+            ld h, a
+            jr .src
+.rom:       cp $C0
+            jr nc, .rc
+            sub $40
+            ld h, a
+            ldh a, [data_bank8]
+            jr .bnk
+.rc:        cp $E0
+            jr nc, .re
+            sub $80
+            ld h, a
+            ldh a, [data_bankC]
+            jr .bnk
+.re:        sub $80
+            ld h, a
+            ld a, DATA + 31
+.bnk:       ld [$2000], a
+.src:       ld a, [IZ_OFF + 1]              ; shadow
+            add a, high(NT_SH)
+            ld d, a
+            ld a, [IZ_OFF]
+            ld e, a
+            push hl
+            ld b, c                         ; (Y)
+            ld a, [NF_N]
+            ld c, a
+.cs:        ld a, [hl+]
             ld [de], a
             inc de
-            dec b
-            jr nz, .pc
-            ldh a, [sh_chg]                 ; a palette that is all backdrop keeps its map
+            dec c
+            jr nz, .cs
+            ld [IZ_LAST], a
+            pop hl
+            ld a, [IZ_OFF + 1]              ; (attribute bytes: no GB map, no owners; the
+            cp 3                            ;   palettes from them when the LCD goes on)
+            jr nz, .nat
+            ld a, [IZ_OFF]
+            cp $C0
+            jr nc, .ats
+.nat:       ld a, [VLCD]                    ; GB map (LCD off; masked: rebuilt when shown)
             and a
-            jr z, .nx
-            ld a, c                         ; compare with PAL_MAP[c]; copy; mark if changed
-            add a, a
-            add a, a
-            add a, low(PAL_MAP)
-            ld l, a
-            ld h, high(PAL_MAP)
-            ld de, RT_BUF
-            ld b, 4
-            xor a
-            ldh [sh_chg], a                 ; sh_chg: indices whose value changed (bit i)
-            inc a
-            ldh [sh_l1], a                  ; (bit of the index being compared)
-.cmp:       ld a, [de]
-            cp [hl]
-            jr z, .same
-            ld [hl], a
-            push bc
-            ldh a, [sh_l1]
-            ld b, a
-            ldh a, [sh_chg]
-            or b
-            ldh [sh_chg], a
-            pop bc
-.same:      ldh a, [sh_l1]
-            add a, a
-            ldh [sh_l1], a
+            jr z, .mp
+            ld a, 1
+            ld [MAP_RB], a
+            jr .md
+.mp:        ld a, [IZ_OFF + 1]
+            add a, $98
+            ld d, a
+            ld a, [IZ_OFF]
+            ld e, a
+            ld a, [NF_N]
+            ld c, a
+.m0:        ld a, [hl+]
+            ld [de], a
             inc de
-            inc hl
-            dec b
-            jr nz, .cmp
-            ldh a, [sh_chg]
+            dec c
+            jr nz, .m0
+.md:        ld c, b                         ; C = Y
+            ld b, 0
+            ldh a, [code_bank]
+            ld [$2000], a
+            ld a, [IZ_OFF]
+            ld l, a
+            ld a, [IZ_OFF + 1]
+            ld h, a
+            ldh a, [own1_lo]                ; nametable 0 owns these cells now
+            ld d, a
+            ldh a, [own1_hi]
+            or d
+            jr z, .nown
+            push bc
+            push hl
+            ld a, HLE_BANK
+            ld [$2000], a
+            call nf_own
+            ldh a, [code_bank]
+            ld [$2000], a
+            pop hl
+            pop bc
+.nown:      ldh a, [is_cgb]
             and a
-            call nz, .markp
-.nx:        inc c
+            jr nz, .cg
+            ld a, 1
+            ldh [dmg_scan], a
+            jr .cg
+.ats:       ld c, b                         ; (attribute run done: C = Y)
+            ld b, 0
+            ldh a, [code_bank]
+            ld [$2000], a
+            ld a, [IZ_OFF]
+            ld l, a
+            ld a, [IZ_OFF + 1]
+            ld h, a
+            ld a, 1
+            ld [CGB_RP], a
+            ldh [dmg_scan], a
+.cg:        ld a, [NF_N]                    ; v += n (within nametable 0), Y += n
+            ld d, a
+            add a, l
+            ldh [ppu_vl], a
+            ld a, [NF_N + 1]
+            adc a, h
+            ld h, a
+            ldh a, [ppu_vh]
+            and $FC
+            or h
+            ldh [ppu_vh], a
             ld a, c
-            cp 4
-            jp nz, .p
-            call spr_maps
+            add a, d
+            ld c, a
+            ld a, [IZ_LAST]
+            ldh [tmp_lo], a
+            jr .out
+.slow:      ldh a, [tmp_lo]                 ; byte by byte
+            ld d, a
+.sl:        ld l, d
+            push de
+            call rt_izy_rd
+            ld a, l
+            ldh [tmp_lo], a
+            call rt_ppu_w7
+            pop de
+            inc c
+            dec e
+            jr nz, .sl
+.out:       ld b, 0
+            ld d, b
+            ld e, b
+            xor a
+            ldh [nzv], a
+            pop af                          ; carry back
+            ldh a, [tmp_lo]
+            ld l, 0
+            inc l
+            dec l                           ; Z = 1
+            ret
+
+; ---- DMG sprite pages left in ROM by hle_chr_pages (whole pages): LZ_BM (cart RAM bank 3)
+; marks the tiles not yet in the shadow, LZ_SRC the ROM bank and address of each page.
+; A = sprite tile: copied into the shadow now if marked (the ROM bank: code_bank after).
+; Keeps all registers.
+spr_mat:    push af
+            push bc
+            push de
+            push hl
+            ld e, a
+            xor a                           ; (wtmp = 1: copied now, and its bytes were
+            ldh [wtmp], a                   ;   the shadow's already)
+            ld a, 3
+            ld [$4000], a
+            ld a, e
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(LZ_BM)
+            ld l, a
+            ld h, high(LZ_BM)
+            ld a, e
+            and 7
+            ld b, 1
+            jr z, .bt
+.sh:        sla b
+            dec a
+            jr nz, .sh
+.bt:        ld a, [hl]
+            and b
+            jr z, .n
+            ld a, b
+            cpl
+            and [hl]
+            ld [hl], a
+            ld a, e                         ; source: the page's + (tile & 15) * 16
+            swap a
+            and $0F
+            add a, a
+            add a, a
+            add a, low(LZ_SRC)
+            ld l, a
+            ld a, [hl+]
+            ld d, a                         ; D = ROM bank
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, e
+            and $0F
+            swap a
+            add a, c
+            ld c, a
+            jr nc, .nc
+            inc b
+.nc:        ld a, e                         ; HL = shadow $A000 + tile * 16
+            swap a
+            ld l, a
+            and $0F
+            add a, high(SPR_SHADOW)
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            ld a, 1
+            ld [$4000], a
+            ld a, d
+            ld [$2000], a
+            ld d, 0                         ; (D = OR of the differences; plane 0 -> even
+            ld a, 2                         ;   bytes, plane 1 -> odd; four rows a pass)
+.p0:        push af
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            pop af
+            dec a
+            jr nz, .p0
+            ld a, l
+            sub 15
+            ld l, a
+            ld a, 2
+.p1:        push af
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            ld a, [bc]
+            inc bc
+            ld e, a
+            xor [hl]
+            or d
+            ld d, a
+            ld [hl], e
+            inc l
+            inc l
+            pop af
+            dec a
+            jr nz, .p1
+            ld a, d
+            and a
+            jr nz, .df
+            inc a
+            ldh [wtmp], a
+.df:        ldh a, [code_bank]
+            ld [$2000], a
+.n:         xor a
+            ld [$4000], a
 .x:         pop hl
             pop de
             pop bc
-            ret
-.maxgap:    ; A = gap index to skip -> A = index i of the largest LSL[i+1] - LSL[i]
-            ldh [sh_l1], a                  ;   (the first one of equal gaps); keeps D, E
-            xor a
-            ldh [sh_l2], a
-            ldh [sh_l3], a
-            ld c, 0
-.mg:        ld a, c
-            inc a
-            cp e
-            jr nc, .mgx
-            ldh a, [sh_l1]
-            cp c
-            jr z, .mgn
-            ld a, c
-            add a, low(LSL)
-            ld l, a
-            ld h, high(LSL)
-            ld a, [hl+]
-            ld b, a
-            ld a, [hl]
-            sub b
-            ld b, a
-            ldh a, [sh_l2]
-            cp b
-            jr nc, .mgn
-            ld a, b
-            ldh [sh_l2], a
-            ld a, c
-            ldh [sh_l3], a
-.mgn:       inc c
-            jr .mg
-.mgx:       ldh a, [sh_l3]
-            ret
-.markp:     ; queue every tile coded for palette C that uses an index in sh_chg
-            push bc
-            ld hl, TILE_PAL
-.tk:        ld a, [hl]
-            cp c
-            jr nz, .tn
-            push hl
-            ld a, l                         ; its TILE_USE nibble
-            ld d, a
-            srl a
-            add a, low(TILE_USE)
-            ld l, a
-            ld h, high(TILE_USE)
-            ld a, [hl]
-            bit 0, d
-            jr z, .te
-            swap a
-.te:        and $0F
-            ld b, a
-            ldh a, [sh_chg]
-            and b
-            pop hl
-            jr z, .tn
-            ld a, l
-            call dmg_mark
-.tn:        inc l
-            jr nz, .tk
-            pop bc
+            pop af
             ret
 
-; BGP: value 0 = the backdrop's shade. Over a black backdrop, values 1-3 get dark grey /
-; light grey / white (two values: dark grey / white); otherwise each value the shade of its
-; brightest level. Darkened while the palettes are faded: one shade per two brightness
-; levels the brightest BG colour is below REF_LMAX (its level when the maps were last
-; computed). Returns A = BGP.
+; A = value, DE = destination, C = count (0: 256): filled 8 bytes at a time; DE += count.
+; Keeps HL, C.
+fillde:     push hl
+            ld h, d
+            ld l, e
+            ld e, a
+            ld a, c
+            and 7
+            jr z, .g
+            ld d, a
+            ld a, e
+.r:         ld [hl+], a
+            dec d
+            jr nz, .r
+.g:         ld a, c
+            srl a
+            srl a
+            srl a
+            jr nz, .gn
+            ld a, c
+            and a
+            jr nz, .x
+            ld a, 32
+.gn:        ld d, a
+            ld a, e
+.gl:        ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            dec d
+            jr nz, .gl
+.x:         ld d, h
+            ld e, l
+            pop hl
+            ret
+
+; dmg_maps: native in bank PF_BANK (dmg_maps_b)
+dmg_maps:   push af
+            ld a, PF_BANK
+            ld [$2000], a
+            pop af
+            call dmg_maps_b
+            jp hle_back
+
 dmg_bgp:    push bc
             push de
             push hl
@@ -710,14 +969,12 @@ dmg_bgp:    push bc
             ld a, [PAL_SH]
             call lum
             call lum_shade
-            ld d, a                         ; value 0
             ld e, a                         ; (backdrop shade)
+            call .fd                        ; value 0
+            ld d, a
             ld b, 1                         ; value being placed
 .v:         call .base
-            add a, c
-            cp 4
-            jr c, .ok
-            ld a, 3
+            call .fd
 .ok:        push bc
 .sh:        add a, a
             add a, a
@@ -734,6 +991,21 @@ dmg_bgp:    push bc
             pop hl
             pop de
             pop bc
+            ret
+.fd:        push af                         ; A = shade, C = fade drop -> faded shade: on a
+            ldh a, [is_sgb]                 ;   plain Game Boy toward white (owner: simple
+            and a                           ;   fades; the LCD off between screens is white
+            jr nz, .fdk                     ;   there), on the SGB toward black
+            pop af
+            sub c
+            ret nc
+            xor a
+            ret
+.fdk:       pop af
+            add a, c
+            cp 4
+            ret c
+            ld a, 3
             ret
 .base:      ld a, e                         ; B = value -> A = its shade before the fade
             cp 3
@@ -800,10 +1072,15 @@ lum_shade:  and a
             ret
 
 ; A = brightest colour 1-3 of the four NES BG palettes (0-8)
-bg_lmax:    push bc
-            push hl
+bg_lmax:    push hl
             ld hl, PAL_SH
+            call bg_lmax_hl
+            pop hl
+            ret
+bg_lmax_hl: push bc                         ; HL = 16 BG colours (page offset a multiple of 16)
+            push hl
             ld b, 0
+            ld c, 16
 .i:         ld a, l
             and 3
             jr z, .n
@@ -813,8 +1090,7 @@ bg_lmax:    push bc
             jr c, .n
             ld b, a
 .n:         inc l
-            ld a, l
-            cp 16
+            dec c
             jr nz, .i
             ld a, b
             pop hl
@@ -822,6 +1098,19 @@ bg_lmax:    push bc
             ret
 
 ; boot (DMG): PAL_MAP identity, full brightness reference
+lz_init:    ld a, 3                         ; boot: no sprite page left in ROM (LZ_BM), no
+            ld [$4000], a                   ;   BG page known as copied from ROM (BG_SRC)
+            ld hl, LZ_BM
+            xor a
+            ld b, 96                        ;   (and LZ_SRC: bank 0 matches no copy)
+.lz:        ld [hl+], a
+            dec b
+            jr nz, .lz
+            call bgsrc_init
+            call bg_lzinit
+            xor a
+            ld [$4000], a
+            ret
 dmg_init:   ld hl, CODED                    ; no tile coded yet
             ld a, $FF
 .cd:        ld [hl+], a
@@ -901,327 +1190,29 @@ quad_chk:   push bc
 ; LCD going on after drawing with it off: every GB map cell (rows 0-29) gives its tile
 ; the palette it is drawn with (from the nametable that owns the cell); tiles coded for
 ; another palette are marked
-dmg_scan_all:       ; (every cell, then those in the GB view again so that a tile drawn there
-            push bc         ;   with another palette than off the view is coded for the view;
-            push de         ;   PAL_USED = the palettes of the view)
-            push hl
-            ld a, 1
-            ldh [sgb_dirty], a
-            ldh [sgb_adirty], a
-            xor a
-            ldh [dmg_scan], a
-            ld hl, REF_BM                   ; REF_BM: tiles the map uses
-            ld b, 32
-.z:         ld [hl+], a
-            dec b
-            jr nz, .z
-            ld d, 0                         ; row
-.r:         ld e, 0                         ; col
-.c:         call scan_cell
-            inc e
-            ld a, e
-            cp 32
-            jr nz, .c
-            inc d
-            ld a, d
-            cp 30
-            jr nz, .r
-            xor a
-            ld [PAL_USED], a
-            ldh a, [cam_y]                  ; the view: map row (scroll_y + cam_y) mod 240 / 8,
-            ld b, a                         ;   column (scroll_x + cam_x) / 8
-            ldh a, [scroll_y]
-            add a, b
-            jr c, .w
-            cp 240
-            jr c, .y
-.w:         sub 240
-.y:         srl a
-            srl a
-            srl a
-            ld d, a
-            ld b, 18
-.vr:        push bc
-            ldh a, [cam_x]
-            ld c, a
-            ldh a, [scroll_x]
-            add a, c
-            srl a
-            srl a
-            srl a
-            ld e, a
-            ld b, 20
-.vc:        call scan_cell
-            ld a, e
-            inc a
-            and 31
-            ld e, a
-            dec b
-            jr nz, .vc
-            ld a, d
-            inc a
-            cp 30
-            jr c, .vn
-            xor a
-.vn:        ld d, a
-            pop bc
-            dec b
-            jr nz, .vr
-            pop hl
-            pop de
-            pop bc
-            ret
-
-; D = map row, E = column: the tile there gets the palette it is drawn with (marked for
-; re-coding if that changed), the tile counts as used, the palette into PAL_USED.
-; Keeps B, D, E.
-scan_cell:  push bc
-            ld b, 0                         ; B = owner offset: 4 pages for nametable 1
-            ldh a, [own1_lo]                ;   (OWN + row * 4 + col / 8, bit col & 7)
-            ld c, a
-            ldh a, [own1_hi]
-            or c
-            jr z, .n0
-            ld a, d
-            add a, a
-            add a, a
-            ld l, a
-            ld a, e
-            rrca
-            rrca
-            rrca
-            and 3
-            or l
-            ld l, a
-            ld h, high(OWN)
-            ld c, [hl]
-            ld a, e
-            and 7
-            jr z, .ob
-.os:        rrc c
-            dec a
-            jr nz, .os
-.ob:        bit 0, c
-            jr z, .n0
-            ld b, 4
-.n0:        ld a, d                         ; tile C: NT_SH + owner * $400 + row * 32 + col
-            srl a
-            srl a
-            srl a
-            add a, high(NT_SH)
-            add a, b
-            ld h, a
-            ld a, d
-            and 7
-            swap a
-            add a, a
-            or e
-            ld l, a
-            ld c, [hl]
-            ld a, d                         ; palette -> B: attribute byte $3C0 + (row / 4) * 8
-            and $1C                         ;   + col / 4 of that nametable, quadrant (row & 2,
-            add a, a                        ;   col & 2)
-            ld l, a
-            ld a, e
-            srl a
-            srl a
-            add a, l
-            add a, $C0
-            ld l, a
-            ld a, b
-            add a, high(NT_SH) + 3
-            ld h, a
-            ld a, [hl]
-            bit 1, d
-            jr z, .t
-            swap a
-.t:         bit 1, e
-            jr z, .l
-            rrca
-            rrca
-.l:         and 3
-            ld b, a
-            ld hl, BIT_MASK                 ; PAL_USED |= 1 << B
-            add a, l
-            ld l, a
-            jr nc, .um
-            inc h
-.um:        ld a, [PAL_USED]
-            or [hl]
-            ld [PAL_USED], a
-            ld a, c                         ; tile C referenced: REF_BM byte C / 8, bit C & 7
-            and 7
-            ld hl, BIT_MASK
-            add a, l
-            ld l, a
-            jr nc, .u2
-            inc h
-.u2:        ld a, [hl]
+dmg_scan_all:                               ; (native: scan_b, bank PF_BANK)
             push af
-            ld a, c
-            rrca
-            rrca
-            rrca
-            and $1F
-            add a, low(REF_BM)
-            ld l, a
-            ld h, high(REF_BM)
+            ld a, PF_BANK
+            ld [$2000], a
             pop af
-            push af
-            or [hl]
-            ld [hl], a
-            ld l, c                         ; coded for palette B?
-            ld h, high(TILE_PAL)
-            ld a, [hl]
-            cp b
-            jr z, .pk
-            ld [hl], b
-            pop af
-.mk:        ld a, c
-            call dmg_mark
-.s:         pop bc
-            ret
-.pk:        ld a, c                         ; same palette: a parked tile is marked again
-            rrca                            ;   (the cell uses it now)
-            rrca
-            rrca
-            and $1F
-            add a, low(DEFER_BM)
-            ld l, a
-            ld h, high(DEFER_BM)
-            pop af
-            and [hl]
-            jr nz, .mk
-            jr .s
+            call scan_b
+            jp hle_back
 
-; LCD going on after a scan: re-code the marked tiles the map uses; the others are
-; parked in DEFER_BM (dmg_cell marks them again when a cell uses them)
-dmg_retile_ref:
+; LCD off, going on: re-code marked tiles in one pass (rtb_b, bank PF_BANK): A = 0 all,
+; A = 1 those the map uses (the others parked)
+dmg_retile_lcd:
             push bc
             push de
             push hl
-            ld e, 0                         ; bitmap byte
-.b:         ld l, e
-            ld h, high(DIRTY_BM)
-            ld a, e
-            add a, low(REF_BM)
-            ld c, a
-            ld b, high(REF_BM)
-            ld a, [bc]                      ; marked tiles the map does not use: parked
-            cpl                             ;   (DEFER_BM) until a cell uses them
-            and [hl]
-            push hl
             push af
-            ld a, e
-            add a, low(DEFER_BM)
-            ld l, a
-            ld h, high(DEFER_BM)
+            ld a, PF_BANK
+            ld [$2000], a
             pop af
-            or [hl]
-            ld [hl], a
-            pop hl
-            ld a, [bc]
-            and [hl]
-            ld [hl], 0                      ; no longer marked
-            jr z, .n
-            ld d, a                         ; bits to do
-            ld c, 0
-.k:         srl d
-            jr nc, .kn
-            push de
-            ld a, e
-            add a, a
-            add a, a
-            add a, a
-            or c
-            call retile
-            pop de
-.kn:        inc c
-            ld a, d
-            and a
-            jr nz, .k
-.n:         inc e
-            ld a, e
-            cp 32
-            jr nz, .b
+            call rtb_b
             pop hl
             pop de
             pop bc
-            ret
-
-; DMG sprites: two fixed OBJ palettes, OBP0 = black / dark grey / white and OBP1 = dark
-; grey / light grey / white (values 1 / 2 / 3). Each NES sprite palette takes OBP0 if one
-; of its colours is black, else OBP1, and codes its indices by their shades (SPAL_KEY);
-; the sprite slots are loaded again with that coding when the OAM is converted.
-spr_maps:   push bc
-            push de
-            push hl
-            ld c, 0
-.p:         ld a, c
-            add a, a
-            add a, a
-            add a, low(PAL_SH) + $11
-            ld l, a
-            ld h, high(PAL_SH)
-            ld de, RT_BUF + 8               ; shades of indices 1-3; D... flags black
-            ld b, 3
-.i:         ld a, [hl+]
-            call lum
-            call lum_shade
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .i
-            ld hl, RT_BUF + 8               ; any black (3)? -> OBP0 table, else OBP1
-            ld de, SPR_VAL_B
-            ld b, 3
-.bk:        ld a, [hl+]
-            cp 3
-            jr nz, .bn
-            ld de, SPR_VAL_A
-.bn:        dec b
-            jr nz, .bk
-            ld hl, RT_BUF + 10              ; key = v1 | v2 << 2 | v3 << 4 (+ $40: OBP1)
-            ld b, 0
-            ld a, 3
-.kv:        push af
-            ld a, [hl-]
-            push de
-            add a, e
-            ld e, a
-            jr nc, .kc
-            inc d
-.kc:        ld a, [de]
-            pop de
-            sla b
-            sla b
-            or b
-            ld b, a
-            pop af
-            dec a
-            jr nz, .kv
-            ld a, e                         ; OBP1 table: bit 6
-            cp low(SPR_VAL_B)
-            jr nz, .ka
-            ld a, d
-            cp high(SPR_VAL_B)
-            jr nz, .ka
-            set 6, b
-.ka:        ld a, c
-            add a, low(SPAL_KEY)
-            ld l, a
-            ld h, high(SPAL_KEY)
-            ld [hl], b
-            inc c
-            ld a, c
-            cp 4
-            jr nz, .p
-            pop hl
-            pop de
-            pop bc
-            ret
-SPR_VAL_A:  db 3, 2, 2, 1                   ; shade (white .. black) -> value, OBP0
-SPR_VAL_B:  db 3, 2, 1, 1                   ;   OBP1
+            jp hle_back
 
 ; obp0_v / obp1_v from the fixed shades, darkened by fade_drop
 dmg_obp:    push bc

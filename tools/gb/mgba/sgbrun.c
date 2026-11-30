@@ -1,7 +1,7 @@
 /* Headless mGBA runner for SGB testing of the GB builds (palettes, border, packets).
  *
  * usage: sgbrun ROM FRAMES OUTPREFIX [--dmg] [--press KEYS@FRAME+HOLD ...] [--shot FRAME ...]
- *        [--padfile FILE] [--nshot K ...]
+ *        [--padfile FILE] [--nshot K ...] [--model DMG|MGB|SGB|SGB2|CGB|AGB]
  *   --padfile: one NES pad byte per NES frame (bit 0 right .. 7 A, as the NES latched it),
  *     applied while the runtime's NES frame count ($D830) is that frame (as firstdiff.py);
  *   --nshot K: screenshot when the NES frame count first reaches K;
@@ -13,8 +13,11 @@
  * Build: gcc -O2 sgbrun.c -lmgba -o sgbrun   (Ubuntu: apt install libmgba-dev)
  */
 #include <mgba/core/core.h>
+#include <mgba/core/blip_buf.h>
+#include <mgba/core/timing.h>
 #include <mgba/core/config.h>
 #include <mgba/internal/gb/gb.h>
+#include <mgba/internal/sm83/sm83.h>
 #include <mgba-util/vfs.h>
 #include <stdio.h>
 #include <stdint.h>
@@ -46,17 +49,42 @@ static void save_ppm(const char* path, const color_t* buf, unsigned w, unsigned 
 	fclose(f);
 }
 
+/* env SGBRUN_VCHK=1 (Lot Check, docs/gb-release-checks.md 2.2): every CPU write to VRAM
+   ($8000-$9FFF) in mode 3 or to OAM ($FE00-$FE9F) in mode 2 / 3 with the LCD on is counted;
+   the first 40 are printed (VCHK bank:PC address mode LY). DMA / HDMA do not go through it. */
+static void (*vchk_store8)(struct SM83Core*, uint16_t, int8_t);
+static struct GB* vchk_gb;
+static unsigned vchk_n, vchk_shown; static int vchk_frame;
+static void vchk_store(struct SM83Core* cpu, uint16_t a, int8_t v) {
+	struct GB* gb = vchk_gb;
+	if (gb->memory.io[0x40] & 0x80) {
+		int m = gb->video.mode;
+		if ((a >= 0x8000 && a < 0xA000 && m == 3) || (a >= 0xFE00 && a < 0xFEA0 && (m == 2 || m == 3))) {
+			vchk_n++;
+			if (vchk_shown < 40) {
+				vchk_shown++;
+				fprintf(stderr, "VCHK %02X:%04X wr %04X mode %d LY %d frame %d\n", cpu->pc < 0x4000 ? 0 : gb->memory.currentBank,
+				        cpu->pc, a, m, gb->memory.io[0x44], vchk_frame);
+			}
+		}
+	}
+	vchk_store8(cpu, a, v);
+}
+
+static const char* model_arg = 0;
 int main(int argc, char** argv) {
 	if (argc < 4) { fprintf(stderr, "usage: sgbrun ROM FRAMES OUTPREFIX [--dmg] [--press K@F+H] [--shot F]\n"); return 2; }
 	int frames = atoi(argv[2]); const char* out = argv[3];
 	int dmg = 0; struct press presses[256]; int np = 0; int shots[1024]; int ns = 0;
 	int poke_at = 0; const char* poke_list = 0;
+	unsigned callt = getenv("SGBRUN_CALLS") ? strtoul(getenv("SGBRUN_CALLS"), 0, 16) : 0; static uint32_t callr[2000000], callw[2000000]; int ncall = 0;
 	int prof = getenv("SGBRUN_PROF") != 0; static uint32_t profs[2000000]; static uint32_t proff[2000000]; int prof2 = getenv("SGBRUN_PROF2") ? atoi(getenv("SGBRUN_PROF2")) : 0; unsigned p2tick = 0; int nprof = 0;
 	const char* sram_path = NULL;
 	unsigned char* pads = NULL; long npads = 0; int nshots[1024]; int nns = 0; int nshot_done[1024] = {0};
 	for (int i = 4; i < argc; i++) {
 		if (!strcmp(argv[i], "--dmg")) dmg = 1;
 		else if (!strcmp(argv[i], "--cgb")) dmg = 2;
+		else if (!strcmp(argv[i], "--model") && i + 1 < argc) { model_arg = argv[++i]; if (!dmg) dmg = 1; }   /* MGB (Pocket), SGB2, AGB (GBA), ... */
 		else if (!strcmp(argv[i], "--press") && i + 1 < argc && np < 256) {
 			const char* s = argv[++i]; const char* at = strchr(s, '@');
 			presses[np].keys = parse_keys(s);
@@ -79,7 +107,7 @@ int main(int argc, char** argv) {
 	if (!core || !core->init(core)) { fprintf(stderr, "no core for %s\n", argv[1]); return 1; }
 	mCoreInitConfig(core, NULL);
 	/* the model for every kind of cart header (a dual-mode cart would otherwise run as CGB) */
-	const char* model = dmg == 2 ? "CGB" : dmg ? "DMG" : "SGB";
+	const char* model = model_arg ? model_arg : dmg == 2 ? "CGB" : dmg ? "DMG" : "SGB";
 	mCoreConfigSetValue(&core->config, "gb.model", model);
 	mCoreConfigSetValue(&core->config, "sgb.model", model);
 	mCoreConfigSetValue(&core->config, "cgb.model", model);
@@ -87,6 +115,8 @@ int main(int argc, char** argv) {
 	mCoreConfigSetValue(&core->config, "cgb.sgbModel", model);
 	mCoreConfigSetIntValue(&core->config, "sgb.borders", dmg ? 0 : 1);   /* --cgb: Game Boy Color */
 	mCoreConfigSetIntValue(&core->config, "useBios", 0);
+	mCoreConfigSetIntValue(&core->config, "volume", 0x100);   /* (no frontend: the default is silent) */
+	mCoreConfigSetIntValue(&core->config, "mute", 0);
 	mCoreLoadConfig(core);
 	unsigned w, h;
 	core->desiredVideoDimensions(core, &w, &h);
@@ -95,6 +125,17 @@ int main(int argc, char** argv) {
 	core->setVideoBuffer(core, buf, W);
 	if (!mCoreLoadFile(core, argv[1])) { fprintf(stderr, "cannot load %s\n", argv[1]); return 1; }
 	core->reset(core);
+	FILE* wavf = NULL; long wavn = 0;               /* SGBRUN_WAV=FILE: the sound (stereo 16-bit, 48 kHz) */
+	if (getenv("SGBRUN_WAV")) {
+		wavf = fopen(getenv("SGBRUN_WAV"), "wb"); fwrite("RIFF\0\0\0\0WAVEfmt \x10\0\0\0\x01\0\x02\0\x80\xbb\0\0\0\xee\x02\0\x04\0\x10\0data\0\0\0\0", 1, 44, wavf);
+		core->setAudioBufferSize(core, 8192);
+		for (int c = 0; c < 2; c++) blip_set_rates(core->getAudioChannel(core, c), core->frequency(core), 48000);
+	}
+	if (getenv("SGBRUN_VCHK")) {
+		vchk_gb = (struct GB*) core->board;
+		vchk_store8 = vchk_gb->cpu->memory.store8;
+		vchk_gb->cpu->memory.store8 = vchk_store;
+	}
 	if (sram_path) {
 		FILE* sf = fopen(sram_path, "rb");
 		if (!sf) { fprintf(stderr, "no sram file\n"); return 1; }
@@ -104,14 +145,17 @@ int main(int argc, char** argv) {
 	}
 	char path[1024];
 	for (int f = 1; f <= frames; f++) {
+		vchk_frame = f;
 		if (poke_list) {
 			unsigned n = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
+			if (getenv("SGBRUN_POKEF")) n = f;   /* (SGBRUN_POKEF: the poke frame is a GB frame) */
 			if (n >= (unsigned) poke_at) {
 				for (const char* p = poke_list; *p; ) {
 					unsigned a, v; int used;
 					if (sscanf(p, "%x=%x%n", &a, &v, &used) != 2) break;
 					if (a < 0x800) core->rawWrite8(core, 0xC000 + a, -1, v);
 					else if (a >= 0x6000 && a < 0x8000) core->rawWrite8(core, 0xA000 + a - 0x6000, 0, v);
+					else if (a >= 0xC000 && a < 0xE000) core->rawWrite8(core, a, -1, v);   /* (GB work RAM) */
 					p += used; if (*p == ',') p++;
 				}
 				poke_list = 0;
@@ -143,16 +187,75 @@ int main(int argc, char** argv) {
 			uint32_t fc = core->frameCounter(core);
 			while (core->frameCounter(core) == fc) {
 				core->step(core);
-				if (++p2tick >= prof2) {
+				if (callt) {                            /* SGBRUN_CALLS=HEX: return address at each entry */
+					uint32_t pc = 0; core->readRegister(core, "pc", &pc);
+					static int cbank = -2; if (cbank == -2) cbank = getenv("SGBRUN_BANK") ? (int) strtoul(getenv("SGBRUN_BANK"), 0, 16) : -1;
+					if ((pc & 0xFFFF) == callt && ncall < 2000000 && (cbank < 0 || (pc & 0xFFFF) < 0x4000 || ((struct GB*) core->board)->memory.currentBank == cbank)) {
+						uint32_t sp = 0; core->readRegister(core, "sp", &sp); sp &= 0xFFFF;
+						unsigned ra = core->rawRead8(core, sp, -1) | core->rawRead8(core, sp + 1, -1) << 8;
+						unsigned rb = ra < 0x4000 ? 0 : ((struct GB*) core->board)->memory.currentBank;
+						if (getenv("SGBRUN_CALLSP")) { ra = sp; rb = 0; }   /* (SGBRUN_CALLSP: SP at the entry instead) */
+						callr[ncall] = rb << 16 | ra; callw[ncall++] = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
+					}
+				}
+				if (getenv("SGBRUN_LYAT")) {            /* SGBRUN_LYAT=PC: wait, LY, VBL_CNT each time PC is reached */
+					static unsigned lyat = 0; if (!lyat) lyat = strtoul(getenv("SGBRUN_LYAT"), 0, 16);
+					uint32_t pc = 0; core->readRegister(core, "pc", &pc);
+					static int lbank = -2; if (lbank == -2) lbank = getenv("SGBRUN_BANK") ? (int) strtoul(getenv("SGBRUN_BANK"), 0, 16) : -1;   /* (SGBRUN_BANK=HEX: only in that ROM bank) */
+					if ((pc & 0xFFFF) == lyat && (lbank < 0 || lyat < 0x4000 || ((struct GB*) core->board)->memory.currentBank == lbank)) { uint32_t ra = 0; core->readRegister(core, "a", &ra); fprintf(stderr, "L %u %u %u A %02X\n", core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8,
+						core->rawRead8(core, 0xFF44, -1), core->rawRead8(core, 0xD832, 1) | core->rawRead8(core, 0xFF05, -1) << 8, ra & 0xFF); }
+					if ((pc & 0xFFFF) == lyat && getenv("SGBRUN_LYMEM") && (lbank < 0 || lyat < 0x4000 || ((struct GB*) core->board)->memory.currentBank == lbank)) {   /* (+ 8 bytes there) */
+						unsigned a0 = strtoul(getenv("SGBRUN_LYMEM"), 0, 16); fprintf(stderr, "M");
+						for (unsigned a = a0; a < a0 + 8; a++) fprintf(stderr, " %02X", core->busRead8(core, a)); fprintf(stderr, "\n"); }
+				}
+				if (getenv("SGBRUN_TRACE")) {           /* SGBRUN_TRACE=A-B: bank:PC SP of every instruction in waits A-B */
+					static int ta = -1, tb = -1; if (ta < 0) sscanf(getenv("SGBRUN_TRACE"), "%d-%d", &ta, &tb);
+					int w = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
+					if (w >= ta && w <= tb) { uint32_t pc = 0, sp = 0; core->readRegister(core, "pc", &pc); core->readRegister(core, "sp", &sp);
+						pc &= 0xFFFF; fprintf(stderr, "T %02X:%04X %04X %d", pc < 0x4000 ? 0 : ((struct GB*) core->board)->memory.currentBank, pc, sp & 0xFFFF, w);
+						if (getenv("SGBRUN_STK") && pc == strtoul(getenv("SGBRUN_STK"), 0, 16)) for (int q = 0; q < 12; q++) fprintf(stderr, " %04X", core->rawRead8(core, (sp + 2 * q) & 0xFFFF, -1) | core->rawRead8(core, (sp + 2 * q + 1) & 0xFFFF, -1) << 8);
+						fprintf(stderr, "\n"); }   /* (SGBRUN_STK=PC: + 12 stack words there) */
+				}
+				if (getenv("SGBRUN_MINSP")) {           /* SGBRUN_MINSP: lowest SP (and the wait) over the run */
+					static unsigned minsp = 0xFFFF, minw = 0; uint32_t sp = 0; core->readRegister(core, "sp", &sp); sp &= 0xFFFF;
+					if (sp >= 0xC000 && sp < minsp) { minsp = sp; minw = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
+						uint32_t pc = 0; core->readRegister(core, "pc", &pc); fprintf(stderr, "minsp %04X wait %u pc %02X:%04X\n", minsp, minw, ((struct GB*) core->board)->memory.currentBank, pc & 0xFFFF); }
+				}
+				int take;
+				if (getenv("SGBRUN_PROFC")) {           /* (with SGBRUN_PROFC: every PROF2 cycles, halts included) */
+					static uint64_t nextc = 0;
+					uint64_t t = mTimingGlobalTime(&((struct GB*) core->board)->timing);
+					take = t >= nextc; if (take) nextc = t + prof2;
+				} else take = ++p2tick >= prof2;
+				if (take) {
 					p2tick = 0;
 					uint32_t pc = 0; core->readRegister(core, "pc", &pc); pc &= 0xFFFF;
 					unsigned bank = pc < 0x4000 ? 0 : ((struct GB*) core->board)->memory.currentBank;
 					unsigned nn = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
+					if (getenv("SGBRUN_PROF_LY")) nn |= (unsigned) core->rawRead8(core, 0xFF44, -1) << 16;   /* (LY in bits 16-23 of the wait column) */
 					if (nprof < 2000000) { profs[nprof] = bank << 16 | pc; proff[nprof++] = nn; }
+					if (getenv("SGBRUN_PROF_SP") && nprof < 2000000) {   /* + the word at SP (a caller), for profiling helpers */
+						uint32_t sp = 0; core->readRegister(core, "sp", &sp);   /* (SGBRUN_PROF_SPOFF=N: the word at SP + N) */
+						sp = (sp + (getenv("SGBRUN_PROF_SPOFF") ? atoi(getenv("SGBRUN_PROF_SPOFF")) : 0)) & 0xFFFF;
+						unsigned ra = core->rawRead8(core, sp, -1) | core->rawRead8(core, sp + 1, -1) << 8;
+						profs[nprof] = 0x1000000u | (unsigned) ((struct GB*) core->board)->memory.currentBank << 16 | ra; proff[nprof++] = nn;
+					}
 				}
 			}
 		} else
 		core->runFrame(core);
+		if (wavf) {
+			struct blip_t* L = core->getAudioChannel(core, 0); struct blip_t* R = core->getAudioChannel(core, 1);
+			short sb[8192 * 2]; int n = blip_samples_avail(L); if (n > 8192) n = 8192;
+			blip_read_samples(L, sb, n, 1); blip_read_samples(R, sb + 1, n, 1);
+			fwrite(sb, 4, n, wavf); wavn += n;
+		}
+		if (getenv("SGBRUN_LAG")) {                     /* SGBRUN_LAG=FILE: NES frame count per GB frame */
+			static FILE* lf = NULL;
+			if (!lf) lf = fopen(getenv("SGBRUN_LAG"), "wb");
+			uint16_t v = f > 30 ? (core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8) : 0;
+			fwrite(&v, 2, 1, lf); fflush(lf);
+		}
 		if (prof) {                                     /* SGBRUN_PROF: PC of frames without a NES frame end */
 			unsigned n_after = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
 			if (n_after == n_before && nprof < 2000000) {
@@ -163,6 +266,13 @@ int main(int argc, char** argv) {
 		}
 		int shot = (f == frames);
 		for (int k = 0; k < ns; k++) if (shots[k] == f) shot = 1;
+		if (shot && getenv("SGBRUN_PEEKF")) {          /* (with --shot: N bytes of memory from a hex address) */
+			unsigned a0 = strtoul(getenv("SGBRUN_PEEKF"), 0, 16);
+			unsigned nb = getenv("SGBRUN_PEEKN") ? atoi(getenv("SGBRUN_PEEKN")) : 16;
+			printf("peek f%d %04X:", f, a0);
+			for (unsigned a = a0; a < a0 + nb; a++) printf(" %02X", core->busRead8(core, a));
+			printf("\n");
+		}
 		if (nns) {
 			unsigned n = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
 			for (int k = 0; k < nns; k++) if (!nshot_done[k] && n >= (unsigned) nshots[k]) {
@@ -224,7 +334,12 @@ int main(int argc, char** argv) {
 	/* frame-wait counter of the runtime ($D830), to confirm the game ran */
 	unsigned n = core->rawRead8(core, 0xD830, 1) | core->rawRead8(core, 0xD831, 1) << 8;
 	printf("frames %d, video %ux%u, NES frame waits %u, KEY1 %02X\n", frames, w, h, n, core->busRead8(core, 0xFF4D));
-	if (prof || prof2) for (int k = 0; k < nprof; k++) printf("P %02X:%04X %u\n", profs[k] >> 16, profs[k] & 0xFFFF, proff[k]);
+	for (int k = 0; k < ncall; k++) printf("C %02X:%04X %u\n", (callr[k] >> 16) & 0xFF, callr[k] & 0xFFFF, callw[k]);
+	if (prof || prof2) for (int k = 0; k < nprof; k++) printf("%s %02X:%04X %u\n", (profs[k] >> 24) ? "S" : "P", (profs[k] >> 16) & 0xFF, profs[k] & 0xFFFF, proff[k]);
+	if (getenv("SGBRUN_VCHK")) printf("VCHK total %u\n", vchk_n);
+	if (wavf) {
+		uint32_t b = wavn * 4, r = b + 36; fseek(wavf, 4, SEEK_SET); fwrite(&r, 4, 1, wavf); fseek(wavf, 40, SEEK_SET); fwrite(&b, 4, 1, wavf); fclose(wavf);
+	}
 	core->deinit(core);
 	return 0;
 }

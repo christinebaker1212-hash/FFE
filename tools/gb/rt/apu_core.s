@@ -9,8 +9,8 @@ apu_init_b: ld a, $80
             ldh [$FF26], a                  ; sound on
             ld a, $77
             ldh [$FF24], a                  ; full master volume
-            ld a, $FF
-            ldh [$FF25], a                  ; every channel to both outputs
+            ld a, SND_MASK
+            ldh [$FF25], a                  ; every channel to both outputs (test builds: env GB_SND_MASK)
             xor a
             ldh [$FF10], a                  ; CH1: no GB sweep
             ldh [$FF1A], a                  ; CH3 DAC off while loading wave RAM
@@ -125,6 +125,7 @@ psh:        ld a, b
 vol_byte:   bit 4, a
             jr z, .env
             and $0F
+            call vscale
             ld [hl], a
             swap a
             or $08                          ; add mode, period 0: no envelope steps; $08 writes
@@ -139,7 +140,50 @@ vol_byte:   bit 4, a
 .nc:        ld a, [hl]
             pop hl
             ld [hl], $FF
-            or $F0
+            push bc
+            ld b, a
+            ld a, 15                        ; (start volume scaled by the OPTIONS volume)
+            call vscale
+            swap a
+            or b
+            pop bc
+            ret
+
+; A = NES volume 0-15, L = the channel's APU_CV entry -> A = volume x (BGM or SFX volume) / 8.
+; Square 2 counts as sound effect while FF1 plays one on it ($7E or the battle sound
+; counter $94), noise always. Keeps BC, DE, HL.
+vscale:     push bc
+            push hl
+            ld b, a                         ; B = volume
+            ld a, l
+            sub low(APU_CV)
+            ld c, a                         ; C = channel
+            ld hl, VOL_BGM
+            and a
+            jr z, .lv                       ; square 1: music
+            cp 3
+            jr z, .sfx                      ; noise: sound effects
+            ld a, [NES_RAM + $7E]
+            and a
+            jr nz, .sfx
+            ld a, [NES_RAM + $94]
+            and a
+            jr z, .lv
+.sfx:       ld hl, VOL_SFX
+.lv:        ld a, [hl]                      ; level 0-8
+            bit 1, c                        ; the pulses at 5/8 (PADJ): the NES mixes its
+            jr nz, .np                      ;   triangle ~1.7x a full pulse, the GB wave
+            add a, low(PADJ)                ;   channel can only match a full pulse
+            ld l, a
+            ld h, high(PADJ)
+            ld a, [hl]
+.np:        swap a                          ; VSTAB[level * 16 + volume]
+            or b
+            ld l, a
+            ld h, high(VSTAB)
+            ld a, [hl]
+            pop hl
+            pop bc
             ret
 
 ; B = pulse, E = new $4000 / $4004 value
@@ -163,18 +207,38 @@ vol_change: bit 4, e
             ld d, a
             ld a, e
             and $0F
+            call vscale
+            ld e, a                         ; E = the new volume
             sub d
             and $0F
             ret z                           ; same volume
-            ld d, a
-            ld a, e
-            and $0F
-            ld [hl], a
-            inc c                           ; NRx2: $08 x (new - old) mod 16 ("zombie mode")
-.zm:        ld a, $08
+            ld [hl], e
+            inc c                           ; NRx2: $08 x (new - old) mod 16 ("zombie mode"),
+            cpl                             ;   as a run of writes: into it at 15 - count
+            add a, 16                       ;   (A = 15 - count)
+            add a, low(.zz)
+            ld l, a
+            ld a, high(.zz)
+            adc a, 0
+            ld h, a
+            ld a, $08
+            jp hl
+.zz:
             ldh [c], a
-            dec d
-            jr nz, .zm
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
+            ldh [c], a
             ret
 .env:       ld a, [hl]                      ; envelope mode: only a change from constant
             cp $FF                          ;   volume restarts the note
@@ -305,7 +369,7 @@ w_tri:      ld a, c
             jr z, .lo
             cp $0B
             ret nz
-            ld a, [APU_SH + $15]
+.st:        ld a, [APU_SH + $15]
             bit 2, a
             ret z
             ld a, e
@@ -320,19 +384,40 @@ w_tri:      ld a, c
             inc h
 .nc:        ld a, [hl]
             ld [APU_LEN + 2], a
+            ld a, 1                         ; (reload pending this frame, as the NES's flag:
+            ld [APU_TRF], a                 ;   a $4008 written after it still starts the note)
             ld a, [APU_SH + $08]            ; linear counter reload
             and $7F
             jr z, t_mute
-            srl a                           ; (240 Hz -> frames: / 4)
-            srl a
+            srl a                           ; (240 Hz -> frames: / 4, at least 1; the NES
+            srl a                           ;   counts R quarter frames, R / 4 frames)
+            jr nz, .l1
             inc a
-            ld [APU_TLIN], a
-            ld a, 1
+.l1:        ld [APU_TLIN], a
+            ld a, [APU_SH + $0B]            ; (a period below 2: silent, as on the NES)
+            and 7
+            jr nz, .pk
+            ld a, [APU_SH + $0A]
+            cp 2
+            jp c, t_mute
+.pk:        ld a, 1
             ld [APU_ON + 2], a
+            xor a                           ; DAC off, then on: retriggering the wave channel
+            ldh [$FF1A], a                  ;   while it plays corrupts wave RAM on the DMG
             ld a, $80
             ldh [$FF1A], a                  ; DAC on
+            ld a, [VOL_BGM]                 ; level: BGM volume 0 / 1-2 / 3-5 / 6-8 ->
+            and a                           ;   0 / 25 / 50 / 100 %
+            jr z, .t0
+            cp 3
+            ld a, $60
+            jr c, .t0
+            ld a, [VOL_BGM]
+            cp 6
+            ld a, $40
+            jr c, .t0
             ld a, $20
-            ldh [$FF1C], a                  ; 100 %
+.t0:        ldh [$FF1C], a
             call t_freq
             or $80
             ldh [$FF1E], a                  ; restart
@@ -345,7 +430,17 @@ w_tri:      ld a, c
             ret
 .lin:       ld a, [APU_ON + 2]              ; reload 0 silences it (FF1's note-off)
             and a
+            jr nz, .lon
+            ld a, [APU_TRF]                 ; silent, but $400B was written this frame: the
+            and a                           ;   note starts now (the NES reloads the linear
+            ret z                           ;   counter at the next quarter frame)
+            ld a, e
+            and $7F
             ret z
+            ld a, [APU_SH + $0B]
+            ld e, a
+            jr w_tri.st
+.lon:
             ld a, e
             and $7F
             jr z, t_mute
@@ -461,7 +556,9 @@ w_status:   ld a, e
 
 ; ---- once per NES frame: two half-frame clocks (length counters, sweep), four quarter-
 ; frame clocks (the triangle's linear counter, counted here in frames)
-apu_frame:  ld b, 0
+apu_frame:  xor a                           ; (the triangle's reload flag lasts the frame)
+            ld [APU_TRF], a
+            ld b, 0
             call len_p
             ld b, 1
             call len_p

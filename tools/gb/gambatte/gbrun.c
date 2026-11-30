@@ -35,6 +35,7 @@ static bool env_cb(unsigned cmd, void* data) {
 		if (!strcmp(v->key, "gambatte_gb_hwmode")) { v->value = dmg ? "GB" : "GBC"; return true; }
 		if (!strcmp(v->key, "gambatte_gb_colorization")) { v->value = "disabled"; return true; }
 		if (!strcmp(v->key, "gambatte_gb_internal_palette")) { v->value = "GB - DMG"; return true; }
+		if (!strcmp(v->key, "sameboy_model")) { v->value = dmg ? "Game Boy" : "Game Boy Color"; return true; }
 		v->value = NULL; return false;
 	}
 	case RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY:
@@ -109,6 +110,7 @@ int main(int argc, char** argv) {
 		fseek(pf, 0, SEEK_END); npads = ftell(pf); fseek(pf, 0, SEEK_SET);
 		pads = malloc(npads); if (fread(pads, 1, npads, pf) != (size_t) npads) return 1; fclose(pf);
 	}
+	if (getenv("GBRUN_CORE")) CORE = getenv("GBRUN_CORE");   /* e.g. SameBoy's libretro core */
 	void* h = dlopen(CORE, RTLD_NOW); if (!h) { fprintf(stderr, "%s\n", dlerror()); return 1; }
 #define SYM(n) typeof(&n) p_##n = (typeof(&n)) dlsym(h, #n)
 	SYM(retro_set_environment); SYM(retro_set_video_refresh); SYM(retro_set_audio_sample);
@@ -138,6 +140,7 @@ int main(int argc, char** argv) {
 	uint8_t* wram = p_retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
 	size_t wsize = p_retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM);
 	if (!wram || wsize < 0x2000) { fprintf(stderr, "no system RAM\n"); return 1; }
+	memset(wram, 0, wsize);      /* (cores with a boot ROM, e.g. SameBoy: no random frame counter) */
 	/* $D830 lives in WRAM bank 1 (offset $1830 both on DMG and on CGB) */
 #define NESF() (wram[0x1830] | wram[0x1831] << 8)
 	static const unsigned map[8] = { RETRO_DEVICE_ID_JOYPAD_RIGHT, RETRO_DEVICE_ID_JOYPAD_LEFT,
@@ -187,6 +190,22 @@ int main(int argc, char** argv) {
 				FILE* o = fopen(path, "wb"); fprintf(o, "P6 160 144 255\n"); fwrite(frame, 1, sizeof frame, o); fclose(o);
 				snprintf(path, sizeof path, "%s_n%05d.ram", out, nshots[k]);   /* NES RAM $0000-$07FF */
 				o = fopen(path, "wb"); fwrite(wram, 1, 0x800, o); fclose(o);
+				if (getenv("GBRUN_VRAM")) {   /* VRAM (both CGB banks if the core gives them) + WRAM */
+					uint8_t* vr = p_retro_get_memory_data(RETRO_MEMORY_VIDEO_RAM);
+					size_t vn = p_retro_get_memory_size(RETRO_MEMORY_VIDEO_RAM);
+					snprintf(path, sizeof path, "%s_n%05d.vram", out, nshots[k]);
+					o = fopen(path, "wb"); if (vr) fwrite(vr, 1, vn, o); fclose(o);
+					snprintf(path, sizeof path, "%s_n%05d.wram", out, nshots[k]);
+					o = fopen(path, "wb"); fwrite(wram, 1, wsize, o); fclose(o);
+					uint8_t* cr = p_retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);   /* + cart RAM */
+					size_t cn = p_retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
+					snprintf(path, sizeof path, "%s_n%05d.cram", out, nshots[k]);
+					o = fopen(path, "wb"); if (cr) fwrite(cr, 1, cn, o); fclose(o);
+				}
+				if (getenv("GBRUN_DBG")) {   /* (debug ring $DE00-$DEFF) */
+					snprintf(path, sizeof path, "%s_n%05d.dbg", out, nshots[k]);
+					o = fopen(path, "wb"); fwrite(wram + 0x1E00, 1, 0x100, o); fclose(o);
+				}
 			}
 			all &= done[k];
 		}
@@ -195,6 +214,10 @@ int main(int argc, char** argv) {
 	if (wav) { wav_header(wav, wav_bytes, rate); fclose(wav); }
 	if (lagf) fclose(lagf);
 	printf("frames %d, NES frame waits %u, rate %d\n", f, NESF(), rate);
+	if (getenv("GBRUN_DBG")) {   /* the runtime's fault record DBG ($D820) and a few flags */
+		printf("DBG"); for (int i = 0; i < 16; i++) printf(" %02X", wram[0x1820 + i]); printf("\n");
+		printf("DDFF %02X\n", wram[0x1DFF]);
+	}
 	p_retro_deinit();
 	return 0;
 }

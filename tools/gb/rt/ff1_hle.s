@@ -11,9 +11,12 @@ hle_chr_pages:
             and a
             jp z, .done
             ldh a, [lcd_on]                 ; LCD on: CGB only (BG tiles to the tile copy +
-            and a                           ;   DMA marks)
-            jr z, .lok
+            and a                           ;   DMA marks), or DMG with its switch-off pending
+            jr z, .lok                      ;   (VLCD: as with the LCD off)
             ldh a, [is_cgb]
+            and a
+            jr nz, .lok
+            ld a, [VLCD]
             and a
             jp z, .slow
 .lok:
@@ -46,6 +49,263 @@ hle_chr_pages:
             ldh a, [data_bank8]
             ld [$2000], a
             push de
+            ld a, c                         ; a whole BG page (16 tiles from tile 0 of a
+            and a                           ;   page), DMG with the LCD off (to the shadow)
+            jr nz, .tile                    ;   or CGB with it on (to the tile copy): straight
+            ldh a, [ppu_vl]                 ;   copies, the marks for the 16 tiles at once
+            and a
+            jr nz, .tile
+            ldh a, [ppu_vh]
+            cp $10
+            jr nc, .fs
+            ld d, a
+            ldh a, [is_cgb]
+            and a
+            jr z, .fd
+            ldh a, [lcd_on]
+            and a
+            jr z, .tile
+            ld a, d
+            add a, $D0                      ; CGB: WRAM bank 2, $D000 + tile * 16
+            ld d, a
+            ld e, 0
+            ld a, 2
+            ldh [$FF70], a
+            jr .ft
+.fs:        and $0F                         ; a whole sprite page: left in ROM (bank, address
+                                            ;   in LZ_SRC, its tiles marked in LZ_BM: spr_mat
+                                            ;   copies a tile to the shadow when a slot load or
+                                            ;   a write needs it); its resident slots reloaded
+                                            ;   by the next OAM conversion (the same ROM
+            ld e, a                         ;   page again onto an unchanged one: nothing,
+            call lz_same                    ;   lz_same; cart RAM bank 3 on)
+            ld a, e
+            add a, a
+            add a, a
+            add a, low(LZ_SRC)
+            ld c, a
+            ld b, high(LZ_SRC)
+            ldh a, [data_bank8]
+            ld [bc], a
+            inc c
+            ld a, l
+            ld [bc], a
+            inc c
+            ld a, h
+            ld [bc], a
+            ld a, e
+            add a, a
+            add a, low(LZ_BM)
+            ld c, a
+            ld a, $FF
+            ld [bc], a
+            inc c
+            ld [bc], a
+            xor a
+            ld [$4000], a
+            ld bc, 255                      ; (A = the page's last byte)
+            add hl, bc
+            ld a, [hl]
+            ld bc, 0                        ; (Y = 0)
+            ldh [tmp_lo], a
+            ldh a, [ppu_vh]
+            and $0F                         ; SLOT_KEY of its resident tiles marked stale
+            swap a
+            ld l, a
+            ld h, high(SPR_SLOT)
+            ld b, 16
+            xor a
+            ld [OAM_CLEAN], a
+.fkl:       ld a, [hl+]
+            cp $FF
+            jr z, .fkn
+            push hl
+            add a, low(SLOT_KEY)
+            ld l, a
+            ld h, high(SLOT_KEY)
+            set 7, [hl]                     ; (stale: key | $80; the OAM conversion checks
+            pop hl                          ;   the tile's new bytes when it is used: spr_mat)
+.fkn:       dec b
+            jr nz, .fkl
+            xor a
+            ld [$4000], a
+            jr .fsk
+.fd:        ldh a, [lcd_on]
+            and a
+            jr z, .fdo
+            ld a, [VLCD]
+            and a
+            jr z, .tile
+.fdo:
+            call bgsrc                      ; the same ROM page as last time, the shadow page
+            jr z, .fsk                      ;   not written since: it holds these bytes already
+            call bg_lazy                    ; else left in ROM: its tiles copied into the
+            ld bc, 255                      ;   shadow when first used (bg_mat), marked for
+            add hl, bc                      ;   re-coding now; A = the page's last byte
+            ld a, [hl]
+            ld bc, 0
+            ldh [tmp_lo], a
+            jp .fm
+            ld a, d
+            add a, high(BG_SHADOW)
+            ld d, a
+            ld e, 0
+.fb:        ld a, 1
+            ld [$4000], a
+.ft:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, e
+            sub 15
+            ld e, a
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            inc e
+            dec e
+            jr nz, .ft
+            ldh [tmp_lo], a                 ; (last byte)
+            ldh a, [ppu_vh]
+            cp $10
+            jr nc, .fsm
+            ldh a, [is_cgb]
+            and a
+            jr z, .fm
+            ld a, 1                         ; CGB: WRAM bank 1, the page's 16 tiles marked
+            ldh [$FF70], a                  ;   for the vblank DMA
+            ldh a, [ppu_vh]
+            add a, a
+            add a, low(BG_DIRTY)
+            ld l, a
+            ld h, high(BG_DIRTY)
+            ld a, $FF
+            ld [hl+], a
+            ld [hl], a
+            ld a, 1
+            ldh [hd_any], a
+            jr .fv
+.fm:        xor a
+            ld [$4000], a
+            ldh a, [ppu_vh]                 ; tiles t0 = page * 16 .. + 15: CODED unknown,
+            swap a                          ;   marked (DIRTY_BM), not parked (DEFER_BM)
+            ld l, a
+            ld h, high(CODED)
+            ld b, 16
+            ld a, $FF
+.fc:        ld [hl+], a
+            dec b
+            jr nz, .fc
+            ldh a, [ppu_vh]
+            add a, a
+            ld l, a
+            ld h, high(DIRTY_BM)
+            ld a, $FF
+            ld [hl+], a
+            ld [hl], a
+            ld a, l
+            add a, low(DEFER_BM) - low(DIRTY_BM)
+            ld l, a
+            xor a
+            ld [hl-], a
+            ld [hl], a
+            inc a
+            ldh [rq_any], a
+            jr .fv                          ; (a BG page: no sprite slot to reload; this fell
+                                            ;   into .fsm and made sprite tiles 16-31 reload)
+.fsm:       and $0F                         ; sprite page: SLOT_KEY of its resident tiles
+            swap a                          ;   unknown
+            ld l, a
+            ld h, high(SPR_SLOT)
+            ld b, 16
+            xor a
+            ld [OAM_CLEAN], a
+.fsl:       ld a, [hl+]
+            cp $FF
+            jr z, .fsn
+            push hl
+            add a, low(SLOT_KEY)
+            ld l, a
+            ld h, high(SLOT_KEY)
+            ld [hl], $FF
+            pop hl
+.fsn:       dec b
+            jr nz, .fsl
+            xor a
+            ld [$4000], a
+.fsk:       ld bc, 255                      ; (A = the page's last byte; Y = 0)
+            add hl, bc
+            ld a, [hl]
+            ld bc, 0
+            ldh [tmp_lo], a
+.fv:        ldh a, [ppu_vh]                 ; v += 256
+            inc a
+            and $3F
+            ldh [ppu_vh], a
+            pop de
+            ldh a, [code_bank]
+            ld [$2000], a
+            ld hl, NES_RAM + $11            ; INC $11 / DEX (Y stays 0)
+            inc [hl]
+            dec e
+            jp .page
 .tile:      ; destination DE = GB tile address for v (as in rt_ppu_w7)
             ldh a, [ppu_vl]
             and $F0
@@ -82,11 +342,61 @@ hle_chr_pages:
             ld d, a
             ld a, 2
             ldh [$FF70], a
-.spr:       and $0F                         ; sprite table -> shadow (RAM bank 1)
+            jr .copy                        ; (this jump was missing: the tile went over the
+                                            ;   sprite shadow and WRAM bank 2 stayed selected)
+.spr:       push af                         ; (a tile still in ROM: to the shadow first)
+            and $0F
+            swap a
+            push bc
+            ld b, a
+            ld a, e
+            swap a
+            or b                            ; tile = (vh & $0F) << 4 | vl >> 4
+            pop bc
+            call spr_mat
+            ldh a, [data_bank8]
+            ld [$2000], a
+            pop af
+            and $0F                         ; sprite table -> shadow (RAM bank 1)
             add a, high(SPR_SHADOW)
             ld d, a
             ld a, 1
             ld [$4000], a
+            push hl                         ; the same tile again (FF1 uploads its cursor and
+            push de                         ;   other sprites again when they appear): the
+            ld b, 8                         ;   slot stays
+.c0:        ld a, [de]
+            cp [hl]
+            jr nz, .cd
+            inc hl
+            inc e
+            inc e
+            dec b
+            jr nz, .c0
+            ld a, e
+            sub 15
+            ld e, a
+            ld b, 8
+.c1:        ld a, [de]
+            cp [hl]
+            jr nz, .cd
+            inc hl
+            inc e
+            inc e
+            dec b
+            jr nz, .c1
+            dec hl
+            ld a, [hl+]
+            ldh [tmp_lo], a                 ; (last byte)
+            pop de
+            pop af                          ; (HL advanced as by the copy)
+            jr .nx
+.cd:        pop de
+            pop hl
+            ld a, d                         ; (a sprite tile: its page now differs from ROM)
+            and $F0
+            cp high(SPR_SHADOW)
+            call z, lz_dirty1
 .copy:      ld b, 8
 .p0:        ld a, [hl+]
             ld [de], a
@@ -216,6 +526,8 @@ hle_spr_tile:
             ld l, a                         ;   OAM conversion
             ld h, high(SLOT_KEY)
             ld [hl], $FF
+            xor a
+            ld [OAM_CLEAN], a
 .x:         xor a
             ld [$4000], a
             pop hl
@@ -321,6 +633,30 @@ hle_back:   push af
             pop af
             ret
 
+maprb_tramp:                                ; CGB masked load shown: maprb_b (bank HLE_BANK)
+            ld a, HLE_BANK
+            ld [$2000], a
+            call maprb_b
+            ldh a, [code_bank]
+            ld [$2000], a
+            ret
+
+vshow_tramp:                                ; frame wait, CGB masked load shown: vshow_def
+            ld a, PF_BANK                   ;   (bank PF_BANK)
+            ld [$2000], a
+            call vshow_def
+            ldh a, [code_bank]
+            ld [$2000], a
+            ret
+
+repal_tramp:                                ; LCD on, CGB: repal_b (bank HLE_BANK)
+            ld a, HLE_BANK
+            ld [$2000], a
+            call repal_b
+            ldh a, [code_bank]
+            ld [$2000], a
+            ret
+
 fresh_tramp:                                ; frame wait, DMG: fresh_scan (bank HLE_BANK)
             ld a, HLE_BANK
             ld [$2000], a
@@ -329,40 +665,27 @@ fresh_tramp:                                ; frame wait, DMG: fresh_scan (bank 
             ld [$2000], a
             ret
 
-hle_vtile:                                  ; far vtile (bank HLE_BANK: vtile_b)
-            ld a, HLE_BANK
+hle_vtile:                                  ; far vtile (bank HLE_BANK: vtile_b; first the
+            ldh a, [apq_n]                  ;   deferred text drawing, VWF_BANK vjob_run)
+            and a
+            jr z, .t
+            ld a, VWF_BANK
+            ld [$2000], a
+            call vjob_run
+.t:         ld a, HLE_BANK
             ld [$2000], a
             call vtile_b
+            jp hle_back
+hle_vstr:                                   ; far vstr (bank VWF_BANK: vstr_b)
+            push af
+            ld a, VWF_BANK
+            ld [$2000], a
+            pop af
+            call vstr_b
             jp hle_back
 
 ; b12:BF8F (battle, every frame): swap $0090-$009F with $6D97-$6DA6 (LDA/PHA/LDA/STA/PLA/
 ; STA, X 0-15). Out: X = 16, Y = 0, A = the old $009F; N = 0, Z = 1, C kept.
-hle_swap90: push af
-            ld hl, NES_RAM + $90
-            ld de, $AD97                    ; $6D97 (cart RAM bank 0)
-            ld c, 16
-.l:         ld a, [de]
-            ld b, [hl]
-            ld [hl+], a
-            ld a, b
-            ld [de], a
-            inc de
-            dec c
-            jr nz, .l
-            xor a
-            ldh [nzv], a
-            pop hl                          ; (L = F before: keep its carry)
-            ld a, l
-            and $10
-            or $80
-            ld l, a
-            ld h, b
-            push hl
-            pop af
-            ld de, 16
-            ld bc, 0
-            ret
-
 hle_ntclr:                                  ; fix:F2CF nametable clear (bank HLE_BANK: ntclr_b)
             push af
             ld a, HLE_BANK
@@ -379,3 +702,314 @@ hle_ntrun:                                  ; fix:F4EA panel row copy (bank HLE_
             call ntrun_b
             jp hle_back
 
+hle_mclr:                                  ; (bank HLE_BANK: mclr_b)
+            push af
+            ld a, HLE_BANK
+            ld [$2000], a
+            pop af
+            call mclr_b
+            jp hle_back
+
+hle_wrow:                                  ; (bank HLE_BANK: wrow_b)
+            push af
+            ld a, HLE_BANK
+            ld [$2000], a
+            pop af
+            call wrow_b
+            jp hle_back
+
+hle_palup:                                  ; c62:D865 palette upload (bank HLE_BANK: palup_b)
+            push af
+            ld a, HLE_BANK
+            ld [$2000], a
+            pop af
+            call palup_b
+            jp hle_back
+
+hle_palup2:                                 ; c62:D874 palette upload from X (palup2_b)
+            push af
+            ld a, HLE_BANK
+            ld [$2000], a
+            pop af
+            call palup2_b
+            jp hle_back
+
+
+hle_pgcopy:                                 ; c62:C324 page copy (pgcopy_b, bank HLE_BANK, run
+            ld b, a                         ;   with code_bank = HLE_BANK: its byte path's
+            ldh a, [code_bank]              ;   helpers come back to it); flags kept both ways
+            push af
+            ld a, HLE_BANK
+            ldh [code_bank], a
+            ld [$2000], a
+            ld a, b
+            ld b, 0
+            call pgcopy_b
+            ld b, a
+            pop hl
+            ld a, h
+            ldh [code_bank], a
+            ld [$2000], a
+            ld a, b
+            ld b, 0
+            ret
+
+; ---- fix:F618-F624 (battle panel cleared): LDY #0 / LDA #0 / 256 x (STA $691E,Y / STA
+; $699E,Y): $691E-$6A9D zeroed. Out: A = Y = 0, X kept; N = 0, Z = 1, C kept.
+hle_pclr:   push af
+            push hl
+            ld hl, $A91E                    ; ($691E, cart RAM bank 0)
+            xor a
+            ld b, 24                        ; 384 bytes
+.l:
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            dec b
+            jr nz, .l
+            ldh [nzv], a
+            pop hl
+            pop af
+            ld c, 0
+            ld a, 1
+            dec a                           ; (Z = 1, carry kept)
+            ret
+
+; ---- fix:FA5B-FA66: LDY #0 / 64 x (LDA ($90),Y / STA $5F80,Y): 64 bytes to ExRAM $5F80.
+; Out: A = the last byte, Y = $40, X kept; N = 0, Z = 1, C = 1.
+hle_cp64:   ld a, [NES_RAM + $90]           ; source in one 8 KB area of ROM or save RAM:
+            ld l, a                         ;   one bank switch, then a plain copy
+            ld a, [NES_RAM + $91]
+            ld h, a
+            ld a, l
+            add a, $3F
+            ld a, h
+            adc a, 0
+            xor h
+            and $E0
+            jr nz, .slow                    ; (crosses an 8 KB boundary: byte by byte)
+            ld a, h
+            cp $60
+            jr nc, .hi
+            cp $5C
+            jr c, .slow
+            add a, $6C                      ; ExRAM $5C00 -> $C800
+            ld h, a
+            jr .cp
+.hi:
+            cp $80
+            jr nc, .rom
+            add a, $40                      ; save RAM $6000 -> $A000
+            ld h, a
+            jr .cp
+.rom:       cp $C0
+            jr nc, .rc
+            sub $40                         ; $8000-$BFFF: data_bank8 at $4000
+            ld h, a
+            ldh a, [data_bank8]
+            jr .bk
+.rc:        cp $E0
+            jr nc, .re
+            sub $80                         ; $C000-$DFFF: data_bankC at $4000
+            ld h, a
+            ldh a, [data_bankC]
+            jr .bk
+.re:        sub $80                         ; $E000-$FFFF: the fixed bank's data at $6000
+            ld h, a
+            ld a, DATA + 31
+.bk:        ld [$2000], a
+.cp:        push de                         ; (E = X: kept)
+            ld de, EX_RAM + $380
+            ld c, 8                         ; (64 bytes, 8 a pass; $CB80 stays in its page)
+.cl:        ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            dec c
+            jr nz, .cl
+            pop de
+            ld b, a
+            ldh a, [code_bank]
+            ld [$2000], a
+            ld c, $40
+            jr .out
+.slow:      ld c, 0
+.l:         ld a, [NES_RAM + $90]
+            ld l, a
+            ld a, [NES_RAM + $91]
+            ld h, a
+            ld b, 0
+            add hl, bc
+            call nes_rd
+            ld a, c
+            add a, low(EX_RAM + $380)
+            ld h, high(EX_RAM + $380)
+            ld b, l
+            ld l, a
+            ld [hl], b
+            inc c
+            ld a, c
+            cp $40
+            jr nz, .l
+.out:       xor a
+            ldh [nzv], a
+            ld a, b                         ; A = the last byte; Z = 1, C = 1 (CPY #$40)
+            ld b, 0
+            push af
+            pop hl
+            ld l, $90
+            push hl
+            pop af
+            ret
+
+; ---- fix:FCC7-FCD7: LDX #$0F / 16 x swap $90,X with $6D74,X (through the stack). Out:
+; X = $FF, A = the old $90, Y kept; N = 1, Z = 0, C kept.
+hle_sw16:   push af
+            push bc
+            ld hl, NES_RAM + $90
+            ld de, $AD74                    ; ($6D74; the 16 bytes stay in its page)
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+
+            ld a, $80
+            ldh [nzv], a
+            pop bc
+            pop af
+            ld de, $00FF                    ; X = $FF
+            ld a, 2
+            dec a                           ; (Z = 0, carry kept)
+            ld a, [$AD74]
+            ret
+
+hle_vclear:                                 ; far vclear (bank VWF_BANK: vclear_l, lazy)
+            ld a, VWF_BANK
+            ld [$2000], a
+            call vclear_l
+            jp hle_back

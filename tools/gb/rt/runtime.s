@@ -13,6 +13,10 @@ QL         = $CE00
 QV         = $CF00
 NT_SH      = $D000          ; NES nametable shadow (2 × 1KB, vertical mirroring)
 PAL_SH     = $D800          ; NES palette RAM shadow (32)
+LZ_BM      = $A600          ; (cart RAM bank 3) DMG sprite tiles still in ROM (32), spr_mat
+LZ_SRC     = $A620          ;   16 x (bank, address lo, hi, -)
+BG_SRC     = $A680          ; (cart RAM bank 3) DMG: ROM source of each BG page's last whole-page copy,
+                            ;   16 x (bank, address lo, hi, -); bank $FF: written since (bgsrc)
 DBG        = $D820          ; fault info: code, HL, SP, stack top
 SPR_SLOT   = $D900          ; NES sprite tile (0-255) -> GB slot 0-127, $FF = not resident
 SLOT_TILE  = $DA00          ; GB slot -> NES sprite tile ($FF = free)
@@ -20,6 +24,14 @@ SLOT_STAMP = $DA80          ; GB slot -> frame number of its last use in OAM
 SLOT_KEY   = $D880          ; GB slot -> coding of its tile (SPAL_KEY value; $FF = to load)
 SGB_BANK   = 63             ; ROM bank of the SGB packet builder (sgb.s)
 HLE_BANK   = 62             ; ROM bank of the native FF1 routines (ff1_native.s)
+PF_BANK    = 60             ; ROM bank of the DMG tile-coding plane routines and the LCD-on map scan
+RC_BUF     = $C120          ; txrun_b's ROM read-ahead (NES page 1, unchecked scratch): 32 bytes
+RC_HI      = $C140          ;   from the NES address RC_HI:RC_LO in bank RC_B
+RC_LO      = $C141
+RC_B       = $C142
+VWF_BANK   = 58             ; ROM bank of the small-font renderer and its pre-shifted glyphs (ff1_native.s vstr_n)
+OC_BANK    = 59             ; ROM bank of oamconv_b's unrolled compare (ff1_native.s occmp)
+DYN_BANK   = 61             ; ROM bank of the dynamic-target table (recomp.py: buckets by low byte)
 SGB_CNT    = $DCC4          ; SGB: cells on screen per NES BG palette
 SGB_LSX    = $DCC8          ; SGB: last view position (scroll + camera)
 SGB_LSY    = $DCC9
@@ -31,12 +43,18 @@ SPAL_KEY   = $DCC0          ; NES sprite palette -> coding: values of indices 1-
                             ;   bit 6 = OBP1 (DMG); $39 = as is (CGB)
 SPR_SHADOW = $A000          ; cart RAM bank 1: all 256 NES sprite tiles in GB format (4KB)
 NMI_CNT    = $D830          ; 16-bit count of NES frames (rt_wait_nmi calls), for profiling
+APU_SH     = $D840          ; shadow of $4000-$4017 (rt_apu_w, rt/apu.s)
 VBL_CNT    = $D832          ; 16-bit count of GB frames (vblank or timer ticks)
 TEST_PAD   = $D83E          ; $A5: test runner input (read_buttons)
+VBL_ENT    = $D85B          ; VBL_CNT at the frame wait's entry (rt_wait_nmi)
 VBL_SEEN   = $D834          ; VBL_CNT (low) up to which GB frames were taken by NES frames
 CATCH_UP   = 8              ; GB frames an NES frame wait may be behind at most
 BG_DIRTY   = $CCA0          ; CGB: BG tiles to copy by HDMA (bitmap, 32)
 SPR_DIRTY  = $CCC0          ; CGB: sprite slots to copy by HDMA (bitmap, 16)
+LK_C       = $CCD0          ; lookup: the last two results (6 bytes each), which to replace
+LK_RR      = $CCDC
+VOL_BGM    = $CCDD          ; music / sound effect volume 0-8 (OPTIONS, $5803 / $5804)
+VOL_SFX    = $CCDE
 EV_L       = $CCE0          ; raster events of this frame (vbl_regs / stat_isr): first line (3),
 EV_K       = $CCE3          ;   kind (3: 0 = SCY split, 1 = mask off, 2 = mask on),
 EV_I       = $CCE6          ;   next one,
@@ -59,10 +77,32 @@ FRESH      = $DE00          ; DMG: one bit per GB map cell (byte row * 4 + col /
 TBLK       = $DE80          ; DMG: 8 re-coded tiles (16 bytes) waiting in the VRAM queue,
 TB_T       = $D872          ;   blocks taken / freed (a ring)
 TB_H       = $D873
+SGB_BGAP   = $D83F          ; SGB: frames before the next packet build may run (sgb_frame)
+SGB_MIN    = 12
 NT_NOW     = $D87D          ; nt_tile: check the cell's palette at once (not in spare time)
+MAP_RB     = $CCFF          ; CGB masked load: GB map to rebuild from the shadows when shown
+CGB_RP     = $CCEF          ; CGB: cell palettes stale (owners changed with the LCD off; repal_b at LCD on)
+LON_ST     = $D820          ; DMG deferred switch-on (lon_b; the DBG area is written only on a fault):
+LON_ROW    = $D821          ;   step, next scan row, map scanned, switch on now, scan disturbed,
+LON_SCN    = $D822          ;   re-coding with a time limit
+LON_RDY    = $D823
+LON_DIRTY  = $D824
+LON_LIM    = $D825
+LON_CNT    = $D826          ;   frames pending (LON_MAXF: the rest at once)
+LON_MAXF   = 30
+LON_BFORCE = 10             ; (a battle start: forced after 10, as before LON_MAXF 30)
+LON_FORCE  = 40             ; (frames pending: steps no longer wait for spare time)
+LON_END    = 250            ; (TIMA: stop at 250 of 188..255; an atomic step only below LON_HALF)
+LON_HALF   = 240
+LON_BIG    = 220            ; (TIMA: a step of up to half a frame only below it)
+BLK_REQ    = $D85C          ; the battle message window's blanked cells to the GB map (vblank)
+PB_ROW     = $D85D          ; CGB: rows of vshow_own's buffer built ahead (vpre)
+OAM_CLEAN  = $D85E          ; oamconv_b: no sprite slot invalidated since its last run (1)
+OC_MISS    = $D85F          ; oamconv_b: frames left before the next compare (after a change)
+VSHOW_P    = $CCDF          ; CGB: a masked load to show in the next frame wait (rendering on)
 VLCD       = $CCED          ; CGB: NES rendering off with the GB LCD kept on (the screen masked;
                             ;   a real GBC shows white with the LCD off, the NES black)
-EMPH_RGB   = $3A00          ; CGB: NES colours with emphasis e (1-7) at EMPH_RGB + e * $80
+EMPH_E     = $DC46          ; CGB: NES emphasis bits (red 1, green 2, blue 4) of the palettes being made
 STAGE      = $D000          ; CGB WRAM bank 2: BG tiles (4KB), bank 3: sprite slots (2KB)
 OWN        = $DD00          ; GB map cell -> nametable that drew it (bit set: nametable 1), 128 bytes
 BG_SHADOW  = $B000          ; DMG shading (rt/dmg_shade.s): NES BG tiles, cart RAM bank 1
@@ -70,6 +110,9 @@ TILE_PAL   = $DB00          ;   palette each BG tile is coded for
 DIRTY_BM   = $DC00          ;   tiles queued for re-coding (bitmap)
 PAL_MAP    = $DC20          ;   value of each NES colour index, per palette
 RT_BUF     = $DC30          ;   one tile being re-coded
+BG_LZ      = $A900          ; (cart RAM bank 3) BG tiles still in ROM, 1 bit each (ff1_native.s bg_lazy)
+BG_LZS     = $A920          ; (cart RAM bank 3) their ROM bank and address per page
+TX_BUF     = $AA00          ; (cart RAM bank 3) txrun_b: ROM strings copied by rd_blk, 64 bytes)
 DEFER_BM   = $DCA0          ;   marked tiles parked while no cell uses them (bitmap)
 PAL_USED   = $DC42          ;   BG palettes the map uses (bit p; 0 = not known: all)
 REF_BM     = $DC80          ;   tiles the map uses (bitmap, from dmg_scan_all)
@@ -91,6 +134,8 @@ CAM_Y      = 48
 
 section hram, $FF80
 hram_dma:   ds 10
+apq_n:      ds 1                            ; (spare)
+save_sep:   ds 1                            ; 1: the save has its own cart RAM bank (SAVE_BANK)
 sv_a:       ds 1
 fc_bank:    ds 1
 code_bank:  ds 1
@@ -193,12 +238,177 @@ maps_wait:  ds 1                            ; DMG: frames the maps have been due
 in_battle:  ds 1                            ; bit 7 of the last $5800 write (the battle camera)
 sgb_pslot:  ds 1                            ; SGB: 1 + the palette slot given to the battle party (0: none)
 sgb_adirty: ds 1                            ; SGB: attributes / cells / camera changed (else palettes only)
+dlg_on:     ds 1                            ; field dialogue box open ($5805): its cells go to the window
+dlg_c0:     ds 1                            ;   box rectangle in the other view: NES column (0-63),
+dlg_r0:     ds 1                            ;   NES tile row (0-29) of its top left (20 x 8 cells)
+dlg_l:      ds 1                            ;   lines of it shown (window from the top, off at this line)
+pro_mode:   ds 1                            ; DMG: the prologue's pages ($5807): text shaded as shown
+dlg_st:     ds 1                            ;   1: opened at a page break ($5806): kept open until $1B reaches $60
 sgb_mask:   ds 1                            ; SGB screen mask: 1 = to blank (LCD went off), 2 = blanked, 3 = blanked until the packets built with the LCD on are out
 hram_end:   ds 1
+w7v:        ds 1                            ; rt_ppu_w7: the value written
 
 ; ------------------------------------------------------------------ vectors
+; ---- CGB palettes (moved out of the full main section)
+section bank 0, $2FB2
+cgbp:       push de                         ; NES palette RAM -> CGB BG / OBJ palettes 0-3
+            ldh a, [ppu_mask]               ;   (RGB555 from NES_RGB, $3E00, or EMPH_RGB with
+            and $E0                         ;   the NES emphasis bits; colour 0 of each palette
+            swap a                          ;   is the universal backdrop; with the emphasis
+            rrca                            ;   bits e, the other components dimmed to 3/4 as
+            ld [EMPH_E], a                  ;   the 2C02 roughly does: the battle-start flashes)
+            ld de, NES_RGB
+            and a                           ; (RRCA leaves Z clear: test A)
+            jp nz, cgb_palettes.go
+            ld a, $80                       ; no emphasis: straight from NES_RGB (256-aligned)
+            ldh [$FF68], a
+            ld hl, PAL_SH
+            ld c, $69
+            call .f16
+            ld a, $80
+            ldh [$FF6A], a
+            ld hl, PAL_SH + $10
+            ld c, $6B
+            call .f16
+            pop de
+            ret
+.f16:       ld b, 16
+.fl:        ld a, l
+            and 3
+            ld a, [hl+]
+            jr nz, .fc
+            ld a, [PAL_SH]
+.fc:
+            and $3F
+            add a, a
+            ld e, a
+            ld a, [de]
+            ldh [c], a
+            inc e
+            ld a, [de]
+            ldh [c], a
+            dec b
+            jr nz, .fl
+            ret
+
+section bank 0, $3100
+; vblank start, CGB: the palettes when dirty and the vblank has room (LY 144-148: an upload
+; that runs into drawing is lost); a masked load with tiles to copy: the tiles first (the
+; mask hides the palettes; pal_unm uploads them after the DMA)
+isr_pal:    ldh a, [pal_dirty]
+            and a
+            ret z
+            ld a, [VLCD]
+            and a
+            jr z, pal_ly
+            ldh a, [hd_any]
+            and a
+            ret nz
+pal_ly:     ldh a, [$FF44]                  ; (only while the vblank has room)
+            cp 144
+            ret c
+            cp 149
+            ret nc
+            jp make_palettes
+; end of the vblank, DMG / SGB: the shades for the next frame (the registers are written next
+; vblank); not the CGB (palette RAM only in the vblank: isr_pal / pal_unm)
+nd_pal:     ldh a, [is_cgb]
+            and a
+            ret nz
+            ldh a, [pal_dirty]
+            and a
+            ret z
+            jp make_palettes
+; Z: no tile copy pending and the palettes uploaded (a masked load can be shown); NZ too
+; while a map or cell-palette rebuild is pending (a write after the show marked it): the
+; show is asked for again (the frame wait's vshow_def DMAs them from the shadows)
+vlcd_ok:    ld a, [MAP_RB]
+            ld b, a
+            ld a, [CGB_RP]
+            or b
+            jr z, .t
+            ld a, 1
+            ld [VSHOW_P], a
+            ret
+.t:         ldh a, [hd_any]
+            ld b, a
+            ldh a, [pal_dirty]
+            or b
+            ret
+
+section bank 0, $3080
+; vblank, CGB, after the tile DMA: palettes still due (left for the tiles) if there is room;
+; then a masked load waiting to be shown (VLCD 2) with all tiles and palettes in, no queued
+; write and no dialogue window is unmasked (LCDC as vbl_regs sets it)
+pal_unm:    ldh a, [pal_dirty]
+            and a
+            call nz, pal_ly
+            ld a, [VLCD]
+            cp 2
+            ret nz
+            call vlcd_ok
+            ret nz
+            ldh a, [q_head]
+            ld b, a
+            ldh a, [q_tail]
+            cp b
+            ret nz
+            ldh a, [dlg_l]
+            and a
+            ret nz
+            ld [VLCD], a                    ; (A = 0)
+            ld b, LCDC_ON & %11111101
+            ldh a, [ppu_mask]
+            bit 4, a
+            jr z, .ns
+            set 1, b
+.ns:        ld a, b
+            ldh [$FF40], a
+            ret
+
 section bank 0, $0000
 rt_jp_hl:   jp hl
+; NES APU write (L = register, A = value). A register written with the value it holds (the
+; music driver rewrites its registers every frame) changes nothing, as apu_write decides:
+; checked here before the bank switch; note restarts ($4003 / $4007 / $400B / $400F) and
+; $4010-$4017 always go to apu_write (bank RT_TABLES).
+section bank 0, $0001
+rt_apu_w:   push af
+            push hl
+            ld h, a
+            ld a, l
+            cp $10
+            jr nc, .full
+            and 3
+            cp 3
+            jr z, .full
+            ld a, l
+            add a, low(APU_SH)
+            ld l, a
+            ld a, h
+            ld h, high(APU_SH)
+            cp [hl]
+            jr z, .x
+.full:      pop hl
+            pop af
+            push af
+            push bc
+            push de
+            push hl
+            ld e, a
+            ld a, RT_TABLES
+            ld [$2000], a
+            call apu_write
+            ldh a, [code_bank]
+            ld [$2000], a
+            pop hl
+            pop de
+            pop bc
+            pop af
+            ret
+.x:         pop hl
+            pop af
+            ret
 section bank 0, $0038
             jp rst38_trap                   ; execution ran into $FF bytes: record and stop
 section bank 0, $0040
@@ -211,15 +421,38 @@ section bank 0, $0100
             nop
             jp boot
 
+section bank 0, $0068
+; DMG / SGB LCD switched off on a fixed-camera screen (menus, new game, shops: not the battle,
+; not the field camera): the load writes only the shadows (VLCD 1) and the GB map is rebuilt
+; from them when the LCD goes on (MAP_RB, dmg_maprb), instead of every write going to both.
+fix_mask:   ldh a, [is_cgb]
+            and a
+            ret nz
+            ldh a, [in_battle]
+            and a
+            ret nz
+            ldh a, [cam_x]
+            cp CAM_X
+            jr nz, .m
+            ldh a, [cam_y]
+            cp CAM_Y
+            ret z
+.m:         ld a, 1
+            ld [VLCD], a
+            ret
+
 ; ------------------------------------------------------------------ boot
 section bank 0, $0150
 boot:       di
             ld sp, STACK_TOP
             push af                         ; A = $11 on a Game Boy Color
+            ldh a, [$FF40]                  ; (the LCD off only in the V-Blank; already off
+            bit 7, a                        ;   after a soft reset during a load: LY stays 0)
+            jr z, .lo
 .wv:        ldh a, [$FF44]
             cp 144
             jr c, .wv
-            xor a
+.lo:        xor a
             ldh [$FF40], a                  ; LCD off
             ld hl, $8000                    ; clear VRAM
             ld bc, $2000
@@ -236,33 +469,13 @@ boot:       di
             ld hl, $FF80                    ; clear HRAM
             ld bc, $7F
             call memclr
+            call lz_init
             pop af
             cp $11
             jr nz, .dmg
-            ld a, 1
-            ldh [is_cgb], a
-            ld a, 1                         ; VRAM bank 1 (attributes) cleared too
-            ldh [$FF4F], a
-            ld hl, $8000
-            ld bc, $2000
-            call memclr
-            ld hl, $9C00                    ; window map (the mask): tile 0 of VRAM bank 1
-            ld bc, $400                     ;   (cleared above), palette 0: the backdrop
-.wm:        ld a, $08
-            ld [hl+], a
-            dec bc
-            ld a, b
-            or c
-            jr nz, .wm
-            xor a
-            ldh [$FF4F], a
-            ld a, 1                         ; double speed (KEY1 + STOP, interrupts off)
-            ldh [$FF4D], a
-            xor a
-            ldh [$FFFF], a
-            ld a, $30
-            ldh [$FF00], a
-            stop
+            ld a, DYN_BANK                  ; (Color set-up: lot.s, cgb_boot)
+            ld [$2000], a
+            call cgb_boot
             jr .booted
 .dmg:       call dmg_init
             call sgb_detect
@@ -284,6 +497,10 @@ boot:       di
             xor a
             ld [$4000], a
             ld [$3000], a
+            ld a, DYN_BANK                  ; cart RAM banks 0-3 separate? (else a message)
+            ld [$2000], a
+            call ramchk
+            call save_boot                  ; (lot.s: runtime banks cleared, the save checked)
             ld hl, SPR_SLOT                 ; sprite tiles 0-127 resident in slots 0-127
             xor a
 .sm:        ld [hl+], a
@@ -330,6 +547,9 @@ boot:       di
             ld a, CAM_Y
             ldh [cam_y], a
             call apu_init
+            ld a, DYN_BANK                  ; (lot.s)
+            ld [$2000], a
+            call opt_load
             ld a, -68                       ; timer: 4096 Hz / 68 = 60.2 Hz frame tick while the LCD is off
             ld b, a
             ldh a, [is_cgb]                 ;   (CGB double speed: the timer runs at 8192 Hz)
@@ -378,6 +598,7 @@ vblank_isr: push af                         ; order: OAM, palettes, scroll, then
             push af                         ;   main thread may be in a tile copy bank)
             ld a, 1
             ldh [$FF70], a
+
             ldh a, [oam_pending]
             and a
             jr z, .no_oam
@@ -387,20 +608,26 @@ vblank_isr: push af                         ; order: OAM, palettes, scroll, then
 .no_oam:    ldh a, [is_cgb]                 ; CGB palette RAM: only in vblank
             and a
             jr z, .pal_ok
-            ldh a, [pal_dirty]
-            and a
-            call nz, make_palettes
+            call isr_pal                    ; (bank 0 $3100)
 .pal_ok:    call vbl_regs                   ; BGP / OBP, LCDC, scroll, raster events
 .scy_done:  ldh a, [hd_any]                 ; CGB: tiles by HDMA first
             and a
             call nz, hdma_flush
+            call pal_unm                    ; (bank 0 $3080)
             ldh a, [$FF0F]                  ; DMG: the STAT write requested a STAT
             res 1, a                        ;   interrupt; drop it
             ldh [$FF0F], a
+            ld a, [BLK_REQ]                 ; the battle message window blanked (rt_mmc_w5808):
+            and a                           ;   its four rows from the shadow, before the
+            call nz, blk_cp                 ;   queued writes
             call flush_vbl
-            ldh a, [pal_dirty]              ; DMG: the shades for the next frame (the
-            and a                           ;   registers are written next vblank)
-            call nz, make_palettes
+            ldh a, [is_cgb]                 ; DMG: a switch-off deferred to this vblank
+            and a
+            jr nz, .nd
+            ld a, [VLCD]
+            and a
+            call nz, dmg_loff
+.nd:        call nd_pal                     ; DMG: the shades for the next frame (bank 0 $3100)
             ld a, 1
             ldh [frame_flag], a
             ld a, $80
@@ -417,6 +644,81 @@ vblank_isr: push af                         ; order: OAM, palettes, scroll, then
             pop bc
             pop af
             reti
+
+; the battle message window's rows (GB rows 19-22, columns 2-19) from the shadow to the map
+blk_cp:     xor a
+            ld [BLK_REQ], a
+            ld hl, NT_SH + 19 * 32 + 2
+            ld de, $9800 + 19 * 32 + 2
+            ld c, 4
+.r:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, 14
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, 14
+            add a, e
+            ld e, a
+            jr nc, .d
+            inc d
+.d:         dec c
+            jr nz, .r
+            ret
 
 stat_isr:   push af                         ; raster events (vbl_regs), each in the hblank
             push hl                         ;   of the line before its first line: SCY split
@@ -437,8 +739,13 @@ stat_isr:   push af                         ; raster events (vbl_regs), each in 
             ldh [$FF42], a
             jr .nx
 .mk:        dec a
-            jr nz, .on
-            ldh a, [is_cgb]                 ; mask off
+            jr z, .off
+            dec a
+            jr z, .on
+            ld a, 167                       ; 3: bottom of a dialogue box: the window moved
+            ldh [$FF4B], a                  ;   off-screen (switching it off mid-frame shifts
+            jr .nx                          ;   the BG below by a pixel on the hardware)
+.off:       ldh a, [is_cgb]                 ; mask off
             and a
             jr z, .offd
             ldh a, [$FF40]
@@ -448,7 +755,7 @@ stat_isr:   push af                         ; raster events (vbl_regs), each in 
 .offd:      ld a, [BGP_NORM]
             ldh [$FF47], a
             jr .nx
-.on:        ldh a, [is_cgb]                 ; mask on
+.on:        ldh a, [is_cgb]                 ; mask on (kind 2)
             and a
             jr z, .ond
             ldh a, [$FF40]
@@ -483,7 +790,19 @@ stat_isr:   push af                         ; raster events (vbl_regs), each in 
 ; vblank: the frame's BGP / OBP (DMG / SGB: emphasis darkens them), LCDC (sprites on or off,
 ; CGB: the window as the mask), scroll, and the raster events (sorted by line) with the mask
 ; at the top: a NES band effect (rt_band) or the NES BG switched off ($2001) masks
-vbl_regs:   xor a
+vbl_regs:   ld a, [VLCD]                    ; CGB: a masked load's writes done: shown
+            cp 2
+            jr nz, .vk
+            call vlcd_ok                    ; (tiles copied, palettes uploaded)
+            jr nz, .vk
+            ldh a, [q_head]
+            ld b, a
+            ldh a, [q_tail]
+            cp b
+            jr nz, .vk
+            xor a
+            ld [VLCD], a
+.vk:        xor a
             ld [EV_N], a
             ld [EV_I], a
             ld c, 0                         ; C = masked at the top
@@ -536,6 +855,16 @@ vbl_regs:   xor a
             swap a
             or b
             ld [BGP_MASK], a
+            ld a, [BAND_LIFE]               ; plain Game Boy: a band transition masks to
+            and a                           ;   white (the LCD goes off next, and that is
+            jr z, .bm                       ;   white there)
+            ldh a, [is_cgb]
+            ld b, a
+            ldh a, [is_sgb]
+            or b
+            jr nz, .bm
+            ld [BGP_MASK], a
+.bm:        ld a, [BGP_MASK]
             ld b, a
             ld a, c
             and a
@@ -555,7 +884,18 @@ vbl_regs:   xor a
             bit 4, a
             jr z, .ns
             set 1, b
-.ns:        ldh a, [is_cgb]
+.ns:        ld a, 7                         ; (WX in place for the top of the frame: a
+            ldh [$FF4B], a                  ;   dialogue box moves it off at its bottom)
+            ldh a, [dlg_l]                  ; dialogue box: the window from the top, moved
+            and a                           ;   off-screen at line dlg_l
+            jr z, .nw
+            set 5, b
+            push bc
+            ld b, a
+            ld a, 3
+            call ev_add
+            pop bc
+.nw:        ldh a, [is_cgb]
             and a
             jr z, .lc
             ld a, c
@@ -770,6 +1110,53 @@ rt_band:    push hl
             ld [NES_RAM + $12], a
             ret
 
+; c62:D6B8-D6C2 (dialogue box raster split): LDY #6 / LDX $1B / DEX / then JSR $D77C / DEX /
+; BNE: a timing loop of $1B - 1 scanline delays (0: 256). The GB needs no split (the box is
+; in its map): only the delay calls' effects, $12 counted 3, 2, 1 per call, X = Y = 0
+; (A and N/Z are overwritten after; carry kept).
+rt_dlgdelay: push af
+            push hl
+            ldh a, [dlg_on]                 ; lines of the box shown: ($1B - 8) * 3 / 4, at
+            and a                           ;   most 64 (the NES box's 88 lines, opened 2 and
+            jr z, .nd                       ;   closed 3 per frame, scaled to the GB's 64)
+            ldh a, [dlg_st]                 ; (already opened at a page break: FF1's own
+            and a                           ;   opening is not shown again)
+            jr z, .op
+            ld a, [NES_RAM + $1B]
+            cp $60
+            jr c, .nd
+            xor a
+            ldh [dlg_st], a
+.op:        ld a, [NES_RAM + $1B]
+            sub 8
+            jr nc, .p
+            xor a
+.p:         ld l, a
+            srl a
+            srl a
+            ld h, a
+            ld a, l
+            sub h
+            cp 64
+            jr c, .s
+            ld a, 64
+.s:         ldh [dlg_l], a
+.nd:        ld a, [NES_RAM + $1B]
+            dec a
+            ld l, a
+            ld a, [NES_RAM + $12]
+.lp:        dec a
+            jr nz, .k
+            ld a, 3
+.k:         dec l
+            jr nz, .lp
+            ld [NES_RAM + $12], a
+            pop hl
+            pop af
+            ld e, 0
+            ld c, 0
+            ret
+
 timer_isr:  push af                         ; frame tick while the LCD is off
             ldh a, [lcd_on]
             and a
@@ -872,11 +1259,18 @@ q_block:    push de
 ; the vblank flush, in the moments the LCD leaves VRAM free (STAT mode 0 / 1; mode 2
 ; follows mode 0, so a write within 20 M-cycles of seeing mode 0 is safe). Interrupts off
 ; for the entry (a tile block: about two lines). Keeps BC, DE, HL.
+q_try:      push bc                         ; queued entries written while VRAM is free now
+            push de                         ;   (up to 15, no waiting)
+            push hl
+            di
+            ld d, 15
+            jr q_drain1.lp
 q_drain1:   push bc
             push de
             push hl
             di
-            ldh a, [q_head]
+            ld d, 16                        ; up to 16 entries while VRAM is free (waits
+.lp:        ldh a, [q_head]                 ;   only for the first: then stops instead)
             ld e, a
             ldh a, [q_tail]
             cp e
@@ -896,23 +1290,36 @@ q_drain1:   push bc
             jr nz, .b1
 .w:         ldh a, [$FF41]
             bit 1, a
-            jr nz, .w
-            ld [hl], c
+            jr z, .wr
+            ld a, d
+            cp 16
+            jr nz, .x
+            jr .w
+.wr:        ld [hl], c
             jr .nx
 .b1:        res 6, h                        ; (CGB attributes: VRAM bank 1)
             ld a, 1
             ldh [$FF4F], a
 .w1:        ldh a, [$FF41]
             bit 1, a
-            jr nz, .w1
-            ld [hl], c
+            jr z, .wr1
+            ld a, d
+            cp 16
+            jr nz, .x1
+            jr .w1
+.wr1:       ld [hl], c
             xor a
             ldh [$FF4F], a
             jr .nx
+.x1:        xor a
+            ldh [$FF4F], a
+            jr .x
 .blk:       call q_block_h
 .nx:        ld a, e
             inc a
             ldh [q_head], a
+            dec d
+            jr nz, .lp
 .x:         ei
             pop hl
             pop de
@@ -1000,7 +1407,7 @@ make_palettes:
             ldh [pal_dirty], a
             ldh a, [is_cgb]
             and a
-            call nz, cgb_palettes
+            call nz, cgbp
             ld hl, PAL_SH
             call pal4
             ld c, a
@@ -1029,23 +1436,8 @@ make_palettes:
             and a
             jp nz, sgb_obp
             jp dmg_obp
-cgb_palettes:                               ; NES palette RAM -> CGB BG / OBJ palettes 0-3
-            push de                         ;   (RGB555 from NES_RGB, $3E00, or EMPH_RGB with
-            ldh a, [ppu_mask]               ;   the NES emphasis bits; colour 0 of each BG
-            and $E0                         ;   palette is the universal backdrop)
-            jr nz, .em
-            ld de, NES_RGB
-            jr .go
-.em:        ld e, a                         ; DE = EMPH_RGB + e * $80 (A = e << 5)
-            ld d, 0
-            sla e
-            rl d
-            sla e
-            rl d
-            ld a, d
-            add a, high(EMPH_RGB)
-            ld d, a
-.go:        ld a, $80
+cgb_palettes:                               ; (entry: cgbp, bank 0 $2FB2; DE = NES_RGB
+.go:        ld a, $80                       ;   pushed, EMPH_E set: the emphasis path)
             ldh [$FF68], a
             ld hl, PAL_SH
             ld c, $69
@@ -1069,16 +1461,105 @@ cgb_palettes:                               ; NES palette RAM -> CGB BG / OBJ pa
             add a, e
             ld l, a
             ld h, d
+            ld a, [EMPH_E]
+            and a
+            jr nz, .dim
             ld a, [hl+]
             ldh [c], a
             ld a, [hl]
             ldh [c], a
-            pop hl
+.nx:        pop hl
             dec b
             jr nz, .lp
             ret
+.dim:       push bc                         ; RGB555 with emphasis: r, g, b - x / 4 per the bits
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, c                         ; H = red
+            and 31
+            ld h, a
+            ld a, [EMPH_E]
+            and 6
+            jr z, .r
+            ld a, h
+            call .q
+            ld h, a
+.r:         ld a, b                         ; L = green
+            and 3
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld a, c
+            swap a
+            rrca
+            and 7
+            or l
+            ld l, a
+            ld a, [EMPH_E]
+            and 5
+            jr z, .g
+            ld a, l
+            call .q
+            ld l, a
+.g:         ld a, b                         ; B = blue
+            rrca
+            rrca
+            and 31
+            ld b, a
+            ld a, [EMPH_E]
+            and 3
+            jr z, .b
+            ld a, b
+            call .q
+            ld b, a
+.b:         ld a, l                         ; C = low byte: red | green << 5
+            and 7
+            swap a
+            add a, a
+            or h
+            ld c, a
+            ld a, b                         ; B = high byte: green >> 3 | blue << 2
+            add a, a
+            add a, a
+            ld b, a
+            ld a, l
+            srl a
+            srl a
+            srl a
+            or b
+            ld h, a
+            ld l, c
+            pop bc
+            ld a, l
+            ldh [c], a
+            ld a, h
+            ldh [c], a
+            jr .nx
+.q:         push bc                         ; A = A - A / 4
+            ld b, a
+            srl a
+            srl a
+            cpl
+            inc a
+            add a, b
+            pop bc
+            ret
 
 attr_apply:                                 ; A = attribute index i (0-63, + $40: nametable 1):
+            push af                         ; (LCD off or a masked load: all cells' palettes
+            ldh a, [lcd_on]                 ;   when the screen is shown, repal_b; the shadow
+            and a                           ;   is already updated)
+            jr z, .df
+            ld a, [VLCD]
+            and a
+            jr z, .on
+.df:        ld a, 1
+            ld [CGB_RP], a
+            pop af
+            ret
+.on:        pop af
             push bc                         ;   those of its 4 x 4 cells of the GB map ($9800)
             push de                         ;   that this nametable owns (OWN) get the palette
             push hl                         ;   numbers (VRAM bank 1)
@@ -1156,6 +1637,7 @@ attr_apply:                                 ; A = attribute index i (0-63, + $40
             ld d, high(OWN)
             ld c, 0                         ; row in the block (0-3)
 .r:         push de
+            push bc
             ld a, [de]                      ; owner bits of the 4 cells -> low nibble
             bit 2, b
             jr z, .sd
@@ -1164,36 +1646,80 @@ attr_apply:                                 ; A = attribute index i (0-63, + $40
             ldh a, [ap_own]
             xor e
             cpl                             ; bit set: owned by this nametable
+            and $0F
             ld e, a
-            ld a, c                         ; quadrant row: (row & 2)
+            ld a, c                         ; quadrant row: (row & 2) -> left / right palettes
             and 2
-            push bc
-            ld b, a                         ; 0 or 2: index of the left quadrant
-            ld c, 4                         ; 4 cells
-.c:         push bc
-            ld a, c                         ; column in block = 4 - C; right half when C <= 2
-            cp 3
-            ld a, b
-            jr nc, .lft
+            add a, low(ap_pal)
+            ld c, a
+            ldh a, [c]
+            ld d, a                         ; D = left palette ($FF: unchanged)
+            inc c
+            ldh a, [c]
+            ld c, a                         ; C = right palette
+            ld a, d
             inc a
-.lft:       push hl
-            ld hl, ap_pal
-            add a, l
-            ld l, a
-            ld a, [hl]
-            pop hl
+            jr nz, .k1
+            ld a, e
+            and $0C
+            ld e, a
+.k1:        ld a, c
+            inc a
+            jr nz, .k2
+            ld a, e
+            and $03
+            ld e, a
+.k2:        ld a, e                         ; cells written straight into VRAM bank 1, two
+            and $03                         ;   per moment VRAM is free (STAT mode 0 / 1;
+            jr z, .h2                       ;   mode 2 follows), interrupts off meanwhile
+.w1:        di
+            ldh a, [$FF41]
+            bit 1, a
+            jr z, .v1
+            ei
+            jr .w1
+.v1:        ld a, 1
+            ldh [$FF4F], a
             bit 0, e
-            jr z, .sk
-            cp $FF
-            call nz, vram_put1
-.sk:        inc hl
-            srl e
-            pop bc
-            dec c
-            jr nz, .c
-            pop bc
-            ld a, l                         ; next row: +32 - 4
-            add a, 28
+            jr z, .c1
+            ld [hl], d
+.c1:        inc l
+            bit 1, e
+            jr z, .c2
+            ld [hl], d
+.c2:        xor a
+            ldh [$FF4F], a
+            ei
+            dec l
+.h2:        ld a, e
+            and $0C
+            jr z, .nw
+            inc l
+            inc l
+.w2:        di
+            ldh a, [$FF41]
+            bit 1, a
+            jr z, .v2
+            ei
+            jr .w2
+.v2:        ld a, 1
+            ldh [$FF4F], a
+            bit 2, e
+            jr z, .c3
+            ld [hl], c
+.c3:        inc l
+            bit 3, e
+            jr z, .c4
+            ld [hl], c
+.c4:        xor a
+            ldh [$FF4F], a
+            ei
+            dec l
+            dec l
+            dec l
+.nw:        pop bc
+            ld a, l                         ; next row: +32
+            add a, 32
             ld l, a
             jr nc, .nh
             inc h
@@ -1207,29 +1733,6 @@ attr_apply:                                 ; A = attribute index i (0-63, + $40
             jr nz, .r
             pop hl
             pop de
-            pop bc
-            ret
-
-; A = old XOR new attribute byte -> A = bit q set for each quadrant q that changed
-quad_mask:  push bc
-            ld c, a
-            ld b, 0
-            and $03
-            jr z, .q1
-            set 0, b
-.q1:        ld a, c
-            and $0C
-            jr z, .q2
-            set 1, b
-.q2:        ld a, c
-            and $30
-            jr z, .q3
-            set 2, b
-.q3:        ld a, c
-            and $C0
-            jr z, .q4
-            set 3, b
-.q4:        ld a, b
             pop bc
             ret
 
@@ -1248,11 +1751,21 @@ vram_put1:  push af
             ldh [$FF4F], a
             pop af
             ret
-.q:         pop af
-            push hl
-            set 6, h
-            call vram_put
-            pop hl
+.q:         di                              ; LCD on: when VRAM is free (STAT mode 0 / 1)
+            ldh a, [$FF41]
+            bit 1, a
+            jr z, .v
+            ei
+            jr .q
+.v:         ld a, 1
+            ldh [$FF4F], a
+            pop af
+            ld [hl], a
+            push af
+            xor a
+            ldh [$FF4F], a
+            ei
+            pop af
             ret
 
 ; rt_ppu_w7 nametable cell write: B:L = offset (B 0-3), C = 4 for nametable 1. Marks the
@@ -1335,7 +1848,16 @@ own_set:    push af
             ldh a, [is_cgb]
             and a
             jr z, .x
-            ld a, c                         ; CGB: this cell's palette from its new nametable
+            ldh a, [lcd_on]                 ; (LCD off or a masked load: all cells' palettes
+            and a                           ;   when the screen is shown)
+            jr z, .df
+            ld a, [VLCD]
+            and a
+            jr z, .lc
+.df:        ld a, 1
+            ld [CGB_RP], a
+            jr .x
+.lc:        ld a, c                         ; CGB: this cell's palette from its new nametable
             ldh [sh_nt], a
             ld a, l
             and 31
@@ -1398,32 +1920,41 @@ rt_wait_nmi:
             inc hl
             inc [hl]
 .nc:        pop hl
-            ldh a, [is_cgb]
+            call vbl_late                   ; (entered in a vblank no wait has ended in: as the
+            ld [VBL_ENT], a                 ;   NES, whose NMI comes at once when FF1 enables it
+                                            ;   during its vblank; spare-time work
+            ldh a, [is_cgb]                 ;   as the NES NMI comes during its wait loop)
             and a
             call z, dmg_frame
+            ld a, [LON_ST]                  ; (DMG: a deferred switch-on's work)
+            and a
+            call nz, lon_tramp
             ldh a, [is_sgb]
             and a
             call nz, sgb_frame
-            push hl                         ; pacing: each NES frame takes one GB frame.
-            ld a, [VBL_SEEN]                ;   A frame that ran long leaves frames not
-            ld l, a                         ;   taken yet: the next waits return at once
-            ld a, [VBL_CNT]                 ;   until the game is back in step (its speed
-            sub l                           ;   and the music keep time; the picture
-            jr z, .w                        ;   drops a frame instead). At most CATCH_UP.
-            cp CATCH_UP + 1
-            jr c, .tk
-            ld a, [VBL_CNT]
-            sub CATCH_UP
-            ld l, a
-.tk:        inc l
-            ld a, l
+            ldh a, [is_cgb]                 ; (CGB: a masked load shown, its DMA in this
+            and a                           ;   wait's vblank; or its buffer built ahead)
+            call nz, vshow_tramp
+            push hl                         ; pacing as the NES (owner: no speed-ups): the
+            ld a, [VBL_ENT]                 ;   wait ends at the next vblank; a frame that
+            ld l, a                         ;   ran long is simply late, as on the NES (FF1
+.w:         di                              ;   misses an NMI the same way), no catch-up
+            ld a, [VBL_CNT]                 ; (check and halt with interrupts off: a vblank
+            cp l                            ;   between them made the halt sleep a whole
+            jr nz, .dn                      ;   frame, when another interrupt such as the
+            xor a                           ;   timer had woken the wait just before it;
+            ld [$0000], a                   ;   halt wakes on the pending interrupt, which runs
+            halt                            ;   after the ei's next instruction). Cart RAM is
+            nop                             ;   off while halted (Lot Check 2.3; no handler runs
+            ld a, $0A                       ;   meanwhile: interrupts are off) and on again
+            ld [$0000], a                   ;   before them. (nop: the halt bug repeats the
+            ei                              ;   byte after HALT when an interrupt is pending)
+            jr .w
+.dn:        ei
             ld [VBL_SEEN], a
-            jr .go
-.w:         halt
-            ld a, [VBL_CNT]
-            cp l
-            jr z, .w
-            ld [VBL_SEEN], a
+            ld a, [LON_RDY]                 ; (the deferred switch-on, at a frame's start)
+            and a
+            call nz, lon_on
 .go:        pop hl
             xor a
             ldh [frame_flag], a
@@ -1441,18 +1972,24 @@ dmg_frame:                                  ; DMG shading, once per NES frame wi
             ldh a, [lcd_on]                 ;   on (with it off, all of it when it goes on):
             and a                           ;   palette maps once the palettes have been
             ret z                           ;   stable for PAL_STABLE frames, then re-code a
+            ld a, [VLCD]                    ;   (not while a switch-off is pending)
+            and a
+            ret nz
             push bc                         ;   few marked tiles
             ld a, [FR_ANY]                  ; (map cells marked by DrawMapRowCol / Attributes)
             and a
             call nz, fresh_tramp
-            ldh a, [maps_due]               ; palettes changing on every frame (a fade
-            and a                           ;   of one palette, as in the prologue): the
-            jr z, .w                        ;   maps anyway after MAPS_WAIT frames
-            ldh a, [maps_wait]
-            inc a
-            ldh [maps_wait], a
-            cp MAPS_WAIT
-            jr nc, .now
+            ldh a, [maps_due]               ; palettes changed: a fade of the target (or the
+            and a                           ;   prologue): the maps from the target at once if
+            jr z, .w                        ;   it changed (fades only darken the BGP); else
+            call dmg_target                 ;   (colour cycles, other screens) when stable
+            jr nc, .w
+            xor a
+            ldh [maps_due], a
+            ld a, b
+            and a
+            jr z, .a
+            jr .now
 .w:         ldh a, [pal_age]
             cp 255
             jr z, .a
@@ -1494,6 +2031,9 @@ dmg_maps_now:
             ldh [maps_wait], a
             ld a, 1
             ldh [sgb_dirty], a
+            push bc
+            call dmg_target
+            pop bc
             call dmg_maps
             ld a, 1                         ; BGP again with the new maps
             ldh [pal_dirty], a
@@ -1517,9 +2057,30 @@ rt_ppu_w1:  push af
             ldh [ppu_mask], a
             and $18
             jr z, .off
+            ldh a, [is_cgb]                 ; DMG: a deferred switch-off (VLCD 1): the map
+            and a                           ;   from the shadows if it was written meanwhile
+            jr nz, .cv
+            ld a, [VLCD]
+            and a
+            jr z, .nv
             xor a
-            ld [VLCD], a                    ; (CGB: shown again)
-            ldh a, [lcd_on]
+            ld [VLCD], a
+            ld a, [MAP_RB]
+            and a
+            jr z, .nv
+            ldh a, [lcd_on]                 ; (still on: the switch-off never came, rare:
+            and a                           ;   the map by the LCD-on path)
+            jr z, .mo
+            call maprb_tramp
+            jr .nv
+.mo:        call dmg_maprb
+            jr .nv
+.cv:        ld a, [VLCD]                    ; CGB masked load: shown in the next frame wait
+            and a                           ;   (vshow_def: map and cell palettes by DMA in
+            jr z, .nv                       ;   its vblank, VLCD 2 -> unmasked); the rest of
+            ld a, 1                         ;   this NES frame still writes masked
+            ld [VSHOW_P], a
+.nv:        ldh a, [lcd_on]
             and a
             jr nz, .ret
             ld b, 0                         ; flush everything (LCD still off)
@@ -1527,6 +2088,8 @@ rt_ppu_w1:  push af
             ldh a, [is_cgb]
             and a
             jr nz, .lon
+            call lon_start                  ; DMG: deferred to the frame waits (NZ), or now
+            jp nz, .ret
             ldh a, [dmg_scan]               ; DMG: tiles' palettes (and the palettes in use)
             push af                         ;   from the whole map if it was drawn with the
             and a                           ;   LCD off; then the palette maps if the palettes
@@ -1540,13 +2103,23 @@ rt_ppu_w1:  push af
             pop af
             and a
             jr z, .nsr
-            call dmg_retile_ref
+            ldh a, [pro_mode]               ; (the prologue: the map's tiles now, the other
+            and a                           ;   marked ones in the spare time of the frames
+            ld a, 1                         ;   before its rows appear)
+            jr z, .nsp
+            inc a
+.nsp:       call dmg_retile_lcd
             jr .lon
-.nsr:       ld b, 0
-            call dmg_retile_some
-.lon:       ldh a, [is_cgb]                 ; CGB: the tile copy for HDMA from VRAM
+.nsr:       xor a
+            call dmg_retile_lcd
+.lon:       ldh a, [is_cgb]                 ; CGB: cell palettes if owners changed, the tile
+            and a                           ;   copy for HDMA from VRAM
+            jr z, .lo2
+            ld a, [CGB_RP]
             and a
-            call nz, stage_sync
+            call nz, repal_tramp
+            call stage_sync
+.lo2:
             ld a, LCDC_ON
             ldh [$FF40], a
             ld a, 1
@@ -1554,27 +2127,87 @@ rt_ppu_w1:  push af
             ld a, [VBL_CNT]                 ; frames lost while the LCD was off are not
             ld [VBL_SEEN], a                ;   caught up (the screen fades in at its pace)
             jr .ret
-.off:       ldh a, [lcd_on]
+.off:       xor a                           ; (a deferred switch-on dropped)
+            ld [LON_ST], a
+            ld [LON_RDY], a
+            ldh a, [lcd_on]
             and a
             jr z, .ret
-            ; (CGB "VLCD", the LCD kept on and masked while the NES renders nothing, avoids
-            ;   the white of a real GBC's LCD-off, but every map write then waits for a
-            ;   vblank: loads became many times slower. Not used: the LCD goes off.)
-            ldh a, [is_sgb]
+            ldh a, [is_cgb]                 ; CGB: the LCD stays on, the screen masked black
+            and a                           ;   (a real GBC shows white with the LCD off);
+            jr z, .nc                       ;   writes take the LCD-on paths
+            ld a, 1
+            ld [VLCD], a
+            jr .ret
+.nc:        ldh a, [is_sgb]
             and a
             call nz, sgb_lcd_off
+            ldh a, [is_sgb]                 ; DMG, not in the vblank: blank now (white, no
+            and a                           ;   sprites, as the LCD going off) and switch the
+            jr nz, .wv                      ;   LCD off in the next vblank (dmg_loff); until
+            ldh a, [$FF44]                  ;   then writes go to the shadows (VLCD 1, as a
+            cp 144                          ;   CGB masked load) and the GB map is rebuilt
+            jr nc, .wv                      ;   from them when the LCD goes on
+            ld a, 1
+            ld [VLCD], a
+            xor a
+            ldh [$FF47], a
+            ldh a, [$FF40]
+            res 1, a
+            ldh [$FF40], a
+            jr .ret
 .wv:        ldh a, [$FF44]
             cp 144
             jr c, .wv
             xor a
             ldh [$FF40], a
             ldh [lcd_on], a
+            ldh [pro_mode], a               ; (the prologue sets it again on each page)
             ld b, 0
             call flush_q
+            call fix_mask                   ; (fixed-camera screens: shadows only, lot.s)
 .ret:       pop hl
             pop de
             pop bc
             pop af
+            ret
+
+; DMG, VLCD 1 with the LCD on (rt_ppu_w1 deferred the switch-off): off now, in the vblank
+dmg_loff:   ldh a, [lcd_on]
+            and a
+            ret z
+            ldh a, [$FF44]
+            cp 144
+            ret c
+            xor a
+            ldh [$FF40], a
+            ldh [lcd_on], a
+            ldh [pro_mode], a
+            ldh a, [$FF06]                  ; (the timer's frame from now: this vblank counted)
+            ldh [$FF05], a
+            ld a, [MAP_RB]                  ; nothing went to the shadows only meanwhile: the
+            and a                           ;   rest of the load writes the GB map itself, as
+            jr nz, .kp                      ;   with an immediate switch-off; except on the
+            ldh a, [in_battle]              ;   fixed-camera screens (menus, new game, shops:
+            and a                           ;   not the battle, not the field camera), whose
+            jr nz, .dm                      ;   load writes only the shadows and has the GB map
+            ldh a, [cam_x]                  ;   rebuilt when it shows (dmg_maprb)
+            cp CAM_X
+            jr nz, .kp
+            ldh a, [cam_y]
+            cp CAM_Y
+            jr nz, .kp
+.dm:        xor a
+            ld [VLCD], a
+.kp:        ld b, 0
+            jp flush_q
+
+; DMG, LCD off: the GB map (rows 0-29) from the shadows, each cell from the nametable that
+; drew it last (OWN); MAP_RB cleared (dmg_maprb_b, bank PF_BANK)
+dmg_maprb:  push hl
+            ld hl, dmg_maprb_b
+            call hle_pfj
+            pop hl
             ret
 
 rt_ppu_r2:  push af
@@ -1640,7 +2273,108 @@ ppu_inc:    ldh a, [ppu_ctrl]
             ldh [ppu_vh], a
             ret
 
-rt_ppu_w7:  push af
+rt_ppu_w7:  ldh [w7v], a                    ; LCD off (or a CGB masked load), a nametable
+            push af                         ;   cell (not attributes, not palettes): the short
+            ldh a, [lcd_on]                 ;   path
+            and a
+            jr z, .s0
+            ld a, [VLCD]
+            cp 1
+            jr nz, .gen0
+            ldh a, [dlg_on]
+            and a
+            jr nz, .gen0
+.s0:        ldh a, [ppu_vh]
+            cp $20
+            jr c, .gen0
+            cp $3F
+            jr z, .gen0
+            push hl
+            and 7
+            ld h, a                         ; H: bit 2 = nametable, bits 0-1 = offset high
+            ldh a, [ppu_vl]
+            ld l, a
+            ld a, h
+            and 3
+            cp 3
+            jr nz, .f1
+            ld a, l
+            cp $C0
+            jr nc, .at
+.f1:        ld a, h
+            add a, high(NT_SH)
+            ld h, a
+            ldh a, [w7v]
+            ld [hl], a                      ; shadow
+            bit 2, h                        ; nametable 1, or cells drawn by it: the owner
+            jr nz, .fo
+            ldh a, [own1_lo]
+            and a
+            jr nz, .fo
+            ldh a, [own1_hi]
+            and a
+            jr z, .fv
+.fo:        push bc
+            ld a, h
+            and 4
+            ld c, a                         ; C = 4 for nametable 1
+            ld a, h
+            and 3
+            ld b, a                         ; B = offset high
+            call own_set                    ; this nametable owns the GB map cell
+            pop bc
+.fv:        ld a, 1                         ; DMG: the map is scanned when the LCD goes on
+            ldh [dmg_scan], a               ;   (read only on a DMG)
+            ld a, [VLCD]                    ; GB map (LCD off; masked: rebuilt when shown)
+            cp 1
+            jr z, .fm
+            ld a, h
+            and 3
+            add a, $98
+            ld h, a
+            ldh a, [w7v]
+            ld [hl], a
+            jr .fp
+.fm:        ld [MAP_RB], a
+            jr .fp
+.at:        bit 2, h                        ; an attribute byte of nametable 0 (CGB: no cell
+            jr nz, .gen1                    ;   drawn by nametable 1, as ntfill): the shadow;
+            ldh a, [own1_lo]                ;   the cells' palettes from it when the screen
+            ld l, a                         ;   shows (DMG: the LCD-on scan; CGB: repal_b)
+            ldh a, [own1_hi]
+            or l
+            jr z, .a0
+            ldh a, [is_cgb]
+            and a
+            jr nz, .gen1
+.a0:        ldh a, [ppu_vl]
+            ld l, a
+            ld h, high(NT_SH) + 3
+            ldh a, [w7v]
+            cp [hl]
+            jr z, .fp
+            ld [hl], a
+            ld a, 1
+            ld [CGB_RP], a
+            ldh [dmg_scan], a
+.fp:        ldh a, [ppu_ctrl]               ; v += 1 or 32
+            and 4
+            ld a, 1
+            jr z, .fs
+            ld a, 32
+.fs:        add a, l
+            ldh [ppu_vl], a
+            jr nc, .fx
+            ldh a, [ppu_vh]
+            inc a
+            and $3F
+            ldh [ppu_vh], a
+.fx:        pop hl
+            pop af
+            ret
+.gen1:      pop hl
+.gen0:      pop af
+rt_ppu_w7g: push af
             push bc
             push de
             push hl
@@ -1673,6 +2407,20 @@ rt_ppu_w7:  push af
             ldh a, [is_cgb]
             and a
             jr nz, .bgv
+            push bc                         ; (a tile still in ROM: into the shadow first)
+            ld a, h
+            swap a
+            ld b, a
+            ld a, l
+            swap a
+            and $0F
+            or b
+            ld b, a
+            ldh a, [code_bank]
+            ld c, a
+            ld a, b
+            call bg_mat
+            pop bc
             ld a, h                         ; DMG: the BG tile goes to the shadow; the tile is
             add a, high(BG_SHADOW)          ;   re-coded for its palette later
             ld h, a
@@ -1723,15 +2471,29 @@ rt_ppu_w7:  push af
             ld h, a
             jr .vram
 .spr:       ; sprite table: write the shadow (RAM bank 1); the slot too if the tile is resident
+            push af                         ; (a tile still in ROM: to the shadow first)
+            push hl
+            and $0F
+            swap a
+            ld b, a
+            ld a, l
+            swap a
+            and $0F
+            or b
+            call spr_mat
+            pop hl
+            pop af
             and $0F
             ld b, a                         ; tile high nibble
             add a, high(SPR_SHADOW)
             ld h, a
             ld a, 1
             ld [$4000], a
+            ld a, [hl]                      ; the same byte again (FF1 uploads its cursor and
+            cp d                            ;   other sprites again when they appear): the
+            jr z, .sps                      ;   slot stays
             ld [hl], d
-            xor a
-            ld [$4000], a
+            call lz_dirty                   ; (the page differs from its ROM copy now)
             ld a, b                         ; tile = (v >> 4) & $FF
             swap a
             ld b, a
@@ -1749,6 +2511,11 @@ rt_ppu_w7:  push af
             ld l, a                         ;   OAM conversion
             ld h, high(SLOT_KEY)
             ld [hl], $FF
+            xor a
+            ld [OAM_CLEAN], a
+            jr .done
+.sps:       xor a
+            ld [$4000], a
             jr .done
 .nt:        cp $3F
             jr z, .pal
@@ -1794,7 +2561,11 @@ rt_ppu_w7:  push af
             ld a, 1
             ldh [dmg_scan], a
             jr .done
-.dat2:      call dmg_attr
+.dat2:      ldh a, [pro_mode]               ; (the prologue: every palette shades alike)
+            and a
+            jr nz, .done
+            ld a, b
+            call dmg_attr
             jr .done
 .map0:      ld a, [hl]                      ; shadow copy; sh_same = 1 if the cell had this tile
             sub d
@@ -1803,6 +2574,50 @@ rt_ppu_w7:  push af
             inc a
 .df:        ldh [sh_same], a
             ld [hl], d
+            ldh a, [dlg_on]                 ; a dialogue box's cell: to the window
+            and a
+            jr z, .same
+            call dlg_cell
+            jp nz, .done
+.same:      ldh a, [sh_same]                ; the same tile again, from the nametable that
+            and a                           ;   owns the cell: nothing changes
+            jr z, .map
+            push de
+            push hl
+            ld a, l
+            and 7
+            ld e, a
+            ld a, 1
+            inc e
+.sb:        dec e
+            jr z, .sd
+            add a, a
+            jr .sb
+.sd:        ld e, a                         ; E = the cell's bit
+            ld a, l
+            rrca
+            rrca
+            rrca
+            and $1F
+            ld d, a
+            ld a, b
+            swap a
+            add a, a
+            or d
+            ld l, a
+            ld h, high(OWN)
+            ld a, [hl]
+            and e                           ; NZ: nametable 1 owns it
+            pop hl
+            pop de
+            jr z, .s0
+            ld a, c
+            and a
+            jp nz, .done
+            jr .map
+.s0:        ld a, c
+            and a
+            jp z, .done
 .map:       call own_set                    ; this nametable now owns the GB map cell
             ldh a, [is_cgb]
             and a
@@ -1824,7 +2639,13 @@ rt_ppu_w7:  push af
             ld a, d
             call dmg_cell
             pop bc
-.map2:      ld a, b
+.map2:      ld a, [VLCD]                    ; (CGB masked load, not yet being shown: the GB
+            cp 1                            ;   map is rebuilt from the shadows when it is)
+            jr nz, .m3
+            ld a, 1
+            ld [MAP_RB], a
+            jr .done
+.m3:        ld a, b
             add a, $98
             ld h, a
 .vram:      ldh a, [lcd_on]
@@ -1832,7 +2653,10 @@ rt_ppu_w7:  push af
             jr nz, .queue
             ld [hl], d
             jr .done
-.queue:     ldh a, [q_tail]
+.queue:     ld a, d                         ; (vram_put: now if VRAM is free, else queued)
+            call vram_put
+            jr .done
+.qn:        ldh a, [q_tail]
             ld e, a
             inc a
             ld b, a
@@ -1913,184 +2737,42 @@ rt_ppu_r7:  push af                         ; buffered read (nametables from the
             ret
 
 ; ------------------------------------------------------------------ OAM DMA ($4014)
-rt_io_w4014:                                ; NES OAM page A -> GB OAM shadow (sent next vblank)
-            push af
-            push bc
-            push de
+rt_io_w4014:                                ; NES OAM page A -> GB OAM shadow (sent next vblank):
+            push af                         ;   oamconv_b (bank HLE_BANK, run with code_bank
+            push bc                         ;   = HLE_BANK so the sprite slot loads and the
+            push de                         ;   interrupt handlers come back to it)
             push hl
-            and $07
-            add a, high(NES_RAM)
-            ld h, a
-            ld l, 0
-            ldh a, [oam_frame]
-            inc a
-            ldh [oam_frame], a
-            ldh a, [cam_y]                  ; B = 17 - cam_y: GB y = NES y + B (shown from
-            cpl                             ;   -16: cut off at the top), C = 8 - cam_x: GB
-            add a, 18                       ;   x = NES x + C (shown from -8). (The cameras
-            ld b, a                         ;   stay below 80 px, so far-off sprites never
-            ldh a, [cam_x]                  ;   wrap into the view.)
-            cpl
-            add a, 9
-            ld c, a
-            ld de, OAM_SH                   ; E = next GB sprite * 4, L = next NES sprite * 4
-.lp:        ld a, [hl+]                     ; NES y (top - 1); $EF and below: hidden (most
-            cp $EF                          ;   of the 64)
-            jr nc, .s3
-            add a, b
-            cp 160
-            jr nc, .s3
-            ld [de], a                      ; (GB y; kept only if x is in view too)
-            ld a, [hl+]
-            ldh [o_t], a
-            ld a, [hl+]
-            ldh [o_a], a
-            ld a, [hl+]
-            add a, c
-            cp 168
-            jr nc, .nx
-            inc e
-            ld [de], a                      ; GB x
-            inc e
-            push hl
-            push bc
-            ldh a, [o_a]                    ; B = coding of the sprite's palette
-            and 3
-            add a, low(SPAL_KEY)
-            ld l, a
-            ld h, high(SPAL_KEY)
-            ld b, [hl]
-            ldh a, [o_t]                    ; C = its GB slot (loaded on first use)
-            ld l, a
-            ld h, high(SPR_SLOT)
-            ld a, [hl]
-            cp $FF
-            jr z, .alloc
-            ld c, a
-            add a, low(SLOT_KEY)            ; resident with another coding: load it again
-            ld l, a
-            ld h, high(SLOT_KEY)
-            ld a, b
-            cp [hl]
-            jr nz, .load
-.ok:        ld a, c                         ; stamp (in use this frame)
-            or $80
-            ld l, a
-            ld h, high(SLOT_STAMP)
-            ldh a, [oam_frame]
-            ld [hl], a
-            ld a, c
-            ld [de], a                      ; tile = slot
-            inc e
-            ldh a, [o_a]                    ; NES v h p - - - pp -> GB p v h obp1 - pal(3)
-            ld l, a
-            and $C0
-            rrca
-            bit 5, l
-            jr z, .np
-            or $80
-.np:        ld h, a
-            ld a, l
-            and 3
-            or h
-            bit 6, b                        ; (DMG: OBP1 if the coding says so)
-            jr z, .o0
-            or $10
-.o0:        ld [de], a
-            inc e
-            pop bc
-            pop hl
-            ld a, e
-            cp 160
-            jr z, .full
-.nx:        ld a, l
-            and a
-            jr nz, .lp
-            jr .full
-.s3:        inc l
-            inc l
-            inc l
-            jr nz, .lp
-            jr .full
-.alloc:     ld a, b
-            ldh [o_key], a
-            call spr_alloc
-            ld c, a
-            jr .ok
-.load:      ld a, b
-            ldh [o_key], a
-            call spr_load
-            jr .ok
-.full:      ld a, e                         ; hide the GB sprites used last frame only
-            rrca
-            rrca
-            ld c, a
-            ld a, [OAM_USED]
             ld b, a
-            ld a, c
-            ld [OAM_USED], a
-            ld a, b
-            sub c
-            jr c, .end
-            jr z, .end
-            ld b, a
+            call oam_hid                    ; nothing shown (LCD off, or a DMG load blanked):
+            jr nz, .cv                      ;   no conversion now; the next a whole one
             xor a
-.clr:       ld [de], a
-            inc e
-            inc e
-            inc e
-            inc e
+            ld [OAM_CLEAN], a
+            ld [OAM_USED], a
+            ld hl, OAM_SH                   ; (hidden meanwhile: no stale sprites when the
+            ld b, 40                        ;   LCD comes on)
+.hd:        ld [hl+], a
+            inc l
+            inc l
+            inc l
             dec b
-            jr nz, .clr
-.end:       ld a, 1
+            jr nz, .hd
+            inc a
             ldh [oam_pending], a
-            pop hl
+            jr .sk
+.cv:        ldh a, [code_bank]
+            push af
+            ld a, HLE_BANK
+            ldh [code_bank], a
+            ld [$2000], a
+            ld a, b
+            call oamconv_b
+.end:       pop af
+            ldh [code_bank], a
+            ld [$2000], a
+.sk:        pop hl
             pop de
             pop bc
             pop af
-            ret
-
-; NES sprite tile o_t is not resident: take the next slot not used by this frame's
-; sprites, load the tile from the shadow, return A = slot. Keeps BC, DE, HL.
-spr_alloc:  push bc
-            push de
-            push hl
-            ld b, 128
-.find:      ldh a, [spr_next]
-            inc a
-            and $7F
-            ldh [spr_next], a
-            ld l, a
-            ld h, high(SLOT_STAMP)
-            set 7, l
-            ldh a, [oam_frame]
-            cp [hl]
-            jr nz, .got
-            dec b
-            jr nz, .find
-            ldh a, [spr_next]               ; all slots busy this frame: reuse anyway
-            ld l, a
-.got:       res 7, l                        ; L = slot
-            ld h, high(SLOT_TILE)
-            ld a, [hl]                      ; evict the old tile
-            cp $FF
-            jr z, .free
-            push hl
-            ld l, a
-            ld h, high(SPR_SLOT)
-            ld [hl], $FF
-            pop hl
-.free:      ldh a, [o_t]
-            ld [hl], a                      ; SLOT_TILE[slot] = tile
-            ld c, l
-            ld l, a
-            ld h, high(SPR_SLOT)
-            ld [hl], c                      ; SPR_SLOT[tile] = slot
-            call spr_load
-            ld a, c
-            pop hl
-            pop de
-            pop bc
             ret
 
 ; C = slot: load NES sprite tile o_t into it from the shadow, coded with o_key (the value
@@ -2140,6 +2822,8 @@ spr_load:   push af
             ldh [sp_s0], a
             ld a, e
             ldh [sp_s1], a
+            ldh a, [o_t]                    ; (still in ROM: to the shadow first)
+            call spr_mat
             ldh a, [o_t]                    ; DE = shadow $A000 + tile * 16 (RAM bank 1)
             swap a
             ld b, a
@@ -2158,7 +2842,32 @@ spr_load:   push af
             and $0F
             add a, $80
             ld h, a
-            ld b, 8
+            ldh a, [o_key]                  ; CGB, identity coding, LCD on: the 16 bytes as
+            cp $39                          ;   they are into the slot copy (WRAM bank 3)
+            jr nz, .row0
+            ldh a, [lcd_on]
+            and a
+            jr z, .row0
+            ld a, h
+            add a, $D0 - $80
+            ld h, a
+            ld a, 1
+            ld [$4000], a
+            ld a, 3
+            ldh [$FF70], a
+            ld b, 16
+.fc:        ld a, [de]
+            inc de
+            ld [hl+], a
+            dec b
+            jr nz, .fc
+            ld a, 1
+            ldh [$FF70], a
+            ldh [stg_on], a
+            xor a
+            ld [$4000], a
+            jr .mk
+.row0:      ld b, 8
 .row:       ld a, 1
             ld [$4000], a
             ld a, [de]
@@ -2180,7 +2889,7 @@ spr_load:   push af
             inc hl
             dec b
             jr nz, .row
-            ldh a, [stg_on]                 ; CGB, LCD on: mark the slot for HDMA
+.mk:        ldh a, [stg_on]                 ; CGB, LCD on: mark the slot for HDMA
             and a
             jr z, .x
             ld a, c
@@ -2263,6 +2972,8 @@ read_buttons:                               ; A = A B Sel St U D L R (bit 0..7),
             cpl
             and $0F
             ld l, a                         ; A B Sel St
+            cp $0F                          ; all four: soft reset (lot.s)
+            jp z, sreset0
             ld a, $30
             ldh [$FF00], a
             ld a, l
@@ -2289,12 +3000,28 @@ read_buttons:                               ; A = A B Sel St U D L R (bit 0..7),
             ld [$4000], a
             ld a, l
             ret
+sreset0:    ld a, DYN_BANK                  ; A + B + Select + Start (read_buttons): lot.s
+            ld [$2000], a
+            jp soft_reset
 rt_io_r4015:
 rt_io_r4017:
 rt_io_rnone:
             ld l, 0
             ret
 
+; fix:FE1A (FF1's bank select, behind JSR $FE03): PHA / ASL / ORA #$80 / STA $5115 / LDA $00 /
+; PLA / LSR x 4 natively. Out: A = A >> 4; C = its bit 3, N = 0, Z from A; V kept.
+hle_bank:   ld h, a
+            add a, a
+            or $80
+            call rt_mmc_w5115
+            ld a, h
+            srl a
+            srl a
+            srl a
+            srl a
+            ldh [nzv], a
+            ret
 rt_mmc_w5115:
             push af
             and $7F
@@ -2330,6 +3057,172 @@ rt_mmc_w5800:                               ; camera X in tiles (GB layout code;
             add a, a
             ldh [cam_x], a
             pop af
+            ret
+; ---- GB runtime registers for the FF1 Select menu (GB layout code; the NES has nothing
+; there). $5802 write: $A5 = make a suspend point (NES RAM, ExRAM -> cart RAM bank 4, NES
+; save RAM -> bank 5; the LCD must be off), $5A = restore it and erase it, $E0 = erase it;
+; read: 1 if one exists. $5803 / $5804: BGM / SFX volume 0-8 (kept in cart RAM bank 3).
+SUSP_MAGIC = $B100          ; (cart RAM bank 5, or 3) "SUSP" when a suspend point is there, then its sum
+SUSP_RAM   = $B200          ; (cart RAM bank 5, or 3) suspend: NES RAM + ExRAM ($0C00 bytes); bank 6 (or 2): save RAM
+OPT_SAVE   = $BF00          ; (cart RAM bank 4, or 3 without a save bank) BGM, SFX, $5A, check
+rt_mmc_r5802:                               ; (bank DYN_BANK, lot.s: susp_r)
+            push af
+            ld a, DYN_BANK
+            ld [$2000], a
+            call susp_r
+            ldh a, [code_bank]
+            ld [$2000], a
+            pop af
+            ret
+rt_mmc_w5802:                               ; (bank DYN_BANK, lot.s: susp_w)
+            push af
+            ld a, DYN_BANK
+            ld [$2000], a
+            pop af
+            call susp_w
+            jp hle_back
+rt_mmc_w5805:                               ; dialogue box on / off (bank HLE_BANK: dlg_w)
+            push af
+            ld a, HLE_BANK
+            ld [$2000], a
+            pop af
+            call dlg_w
+            jp hle_back
+; nametable cell written while a dialogue box is open: B = offset high (0-3), C = 4 for
+; nametable 1, L = offset low, D = tile. A cell of the box rectangle (the other view, where
+; FF1 builds the box) goes to the window map (CGB: palette 3; DMG: the tile coded for NES
+; palette 3, the box's): NZ. Otherwise Z (the GB map as usual). Keeps BC, DE, HL.
+dlg_cell:   push hl
+            push de
+            ld a, l                         ; NES column 0-63
+            and 31
+            bit 2, c
+            jr z, .n0
+            or 32
+.n0:        ld e, a
+            ldh a, [dlg_c0]
+            ld d, a
+            ld a, e
+            sub d
+            and 63
+            cp 20
+            jr nc, .oth
+            ld e, a                         ; E = box column
+            ld a, l                         ; NES tile row = B * 8 + L / 32
+            rlca
+            rlca
+            rlca
+            and 7
+            ld d, a
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            or d
+            ld d, a
+            ldh a, [dlg_r0]
+            ld h, a
+            ld a, d
+            sub h
+            jr nc, .p
+            add a, 30
+.p:         cp 8
+            jr nc, .drop
+            swap a                          ; window map $9C00 + row * 32 + column
+            add a, a
+            or e
+            ld l, a
+            ld h, $9C
+            pop de
+            push de
+            ld a, d
+            call vram_put
+            ldh a, [is_cgb]
+            and a
+            jr z, .dmg
+            ld h, $DC                       ; (VRAM bank 1)
+            ld a, 3
+            call vram_put
+            jr .yes
+.dmg:       ld a, d
+            call dmg_tile3
+.yes:       pop de
+            pop hl
+            or 1
+            ret
+.oth:       ld e, a                         ; not in the box: a cell of the other view (the
+            ldh a, [cam_x]                  ;   32 columns from c0 - camera) is left out of the
+            rrca                            ;   GB map (its shadow only): FF1 draws map rows
+            rrca                            ;   there with the box, and their attributes
+            rrca                            ;   would colour cells at the view's edges
+            and $1F
+            add a, e
+            and 63
+            cp 32
+            jr nc, .no
+.drop:      pop de
+            pop hl
+            or 1
+            ret
+.no:        pop de
+            pop hl
+            xor a
+            ret
+rt_mmc_w5807:                               ; the prologue's pages (GB layout code): DMG text shading
+            push af                         ;   (plain Game Boy only: on the SGB the cells'
+            ldh [pro_mode], a               ;   palettes follow the attributes, which
+            ldh a, [is_sgb]                 ;   pro_mode leaves alone)
+            and a
+            jr z, .s
+            xor a
+            ldh [pro_mode], a
+.s:         pop af
+            ret
+rt_mmc_w5806:                               ; dialogue box lines shown (opened at a page break)
+            ldh [dlg_l], a
+            push af
+            ld a, 1
+            ldh [dlg_st], a
+            pop af
+            ret
+rt_mmc_w5803:
+            push hl
+            ld hl, VOL_BGM
+            jr opt_put
+rt_mmc_w5804:
+            push hl
+            ld hl, VOL_SFX
+opt_put:    cp 9                            ; (0-8)
+            jr c, .ok
+            ld a, 8
+.ok:        ld [hl], a
+            push af
+            ldh a, [save_sep]               ; (bank 4 with a save bank of its own, else 3)
+            add a, 3
+            ld [$4000], a
+            ld a, [VOL_BGM]
+            ld [OPT_SAVE], a
+            ld l, a
+            ld a, [VOL_SFX]
+            ld [OPT_SAVE + 1], a
+            add a, l
+            add a, $5A
+            cpl
+            ld [OPT_SAVE + 3], a            ; (check byte: lot.s op_boot)
+            ld a, $5A
+            ld [OPT_SAVE + 2], a
+            xor a
+            ld [$4000], a
+            pop af
+            pop hl
+            ret
+rt_mmc_r5803:
+            ld hl, VOL_BGM
+            ld l, [hl]
+            ret
+rt_mmc_r5804:
+            ld hl, VOL_SFX
+            ld l, [hl]
             ret
 rt_mmc_w5801:                               ; camera Y in tiles
             push af
@@ -2387,7 +3280,35 @@ rt_izy_rd:  push af                         ; L = zp pointer; byte at ptr+Y -> L
             ld h, [hl]
             ld l, a
             add hl, bc
-            call nes_rd
+            ld a, h                         ; (inline: RAM, $8000 and $E000 banks)
+            cp $20
+            jr nc, .n1
+            and $07
+            or high(NES_RAM)
+            ld h, a
+            ld l, [hl]
+            pop af
+            ret
+.n1:        cp $E0
+            jr nc, .e
+            cp $80
+            jr c, .o
+            cp $C0
+            jr nc, .o
+            sub $40
+            ld h, a
+            ldh a, [data_bank8]
+.rd:        ld [$2000], a
+            ld l, [hl]
+            ldh a, [code_bank]
+            ld [$2000], a
+            pop af
+            ret
+.e:         sub $80
+            ld h, a
+            ld a, DATA + 31
+            jr .rd
+.o:         call nes_rd
             pop af
             ret
 rt_izx_rd:  push af                         ; L = zp; pointer at (zp + X)
@@ -2408,7 +3329,23 @@ rt_izy_wr:  push af                         ; L = zp pointer; A -> ptr+Y
             ld h, [hl]
             ld l, a
             add hl, bc
-            call nes_wr
+            ld a, h                         ; (inline: RAM and save RAM)
+            cp $20
+            jr nc, .n1
+            and $07
+            or high(NES_RAM)
+.w:         ld h, a
+            ldh a, [wtmp]
+            ld [hl], a
+            pop af
+            ret
+.n1:        cp $60
+            jr c, .o
+            cp $80
+            jr nc, .o
+            add a, $40
+            jr .w
+.o:         call nes_wr
             pop af
             ret
 rt_izx_wr:  push af
@@ -2623,37 +3560,89 @@ lookup:     push af
             jr .key
 .any:       ld a, $FF
 .key:       ld c, a
-            ld hl, dyn_table
-.lp:        ld a, [hl+]
+            ld hl, LK_C                     ; the last two found (key lo, hi, bank key,
+            ld b, 2                         ;   GB bank, GB address)
+.cq:        ld a, [hl+]
             cp e
-            jr nz, .n1
+            jr nz, .c1
             ld a, [hl+]
+            cp d
+            jr nz, .c2
+            ld a, [hl+]
+            cp c
+            jr nz, .c3
+            jr .hit
+.c1:        inc hl
+.c2:        inc hl
+.c3:        inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .cq
+            ld a, DYN_BANK                  ; the bucket of the low byte (bank DYN_BANK)
+            ld [$2000], a
+            ld l, e
+            ld h, $20
+            add hl, hl                      ; HL = $4000 + 2 * lo
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld b, [hl]                      ; B = entries
+            inc hl
+            inc b
+            jr .bn
+.lp:        ld a, [hl+]
             cp d
             jr nz, .n2
             ld a, [hl+]
             cp c
             jr nz, .n3
+            push hl                         ; into the cache (the older entry)
+            ld a, [LK_RR]
+            xor 6
+            ld [LK_RR], a
+            add a, low(LK_C)
+            ld l, a
+            ld h, high(LK_C)
+            ld [hl], e
+            inc l
+            ld [hl], d
+            inc l
+            ld [hl], c
+            inc l
+            ld d, h
+            ld e, l
+            pop hl
             ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
+            dec hl
+            dec hl
+.hit:       ld a, [hl+]
             ldh [fc_bank], a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
+            ldh a, [code_bank]              ; (the caller's bank again)
+            ld [$2000], a
             pop de
             pop bc
             pop af
             ret
-.n1:        cp $FF                          ; end marker ($FF $FF)
-            jr nz, .s1
-            ld a, [hl]
-            cp $FF
-            jr z, .miss
-.s1:        inc hl
 .n2:        inc hl
 .n3:        inc hl
             inc hl
             inc hl
-            jr .lp
-.miss:      ld h, d
+.bn:        dec b
+            jr nz, .lp
+.miss:      ldh a, [code_bank]
+            ld [$2000], a
+            ld h, d
             ld l, e
             ld a, 1
             jp rt_fault
@@ -2663,6 +3652,7 @@ rt_dyn_call:
             jp rt_farcall
 rt_dyn_jump:                                ; HL = NES address
             call lookup
+rt_dyn_go:                                  ; (HL = GB address, fc_bank = its bank)
             push af
             push bc
             ldh a, [fc_bank]
@@ -2674,7 +3664,24 @@ rt_dyn_jump:                                ; HL = NES address
             pop af
             jp hl
 .far:       pop af                          ; another bank: call it, so that its RTS
-            call rt_farcall                 ; comes back here and the bank is restored
+            push af                         ;   comes back here and the bank is restored;
+            push hl                         ;   but when the frame on top is a farcall
+            ld hl, sp + 4                   ;   frame, its return sets the bank itself: a
+            ld a, [hl+]                     ;   plain jump (a loop of JMP (ind) / PLA PLA
+            cp low(rt_farcall_ret)          ;   across banks, as b12:946C, grew the stack)
+            jr nz, .cl
+            ld a, [hl]
+            cp high(rt_farcall_ret)
+            jr nz, .cl
+            ldh a, [fc_bank]
+            ldh [code_bank], a
+            ld [$2000], a
+            pop hl
+            pop af
+            jp hl
+.cl:        pop hl
+            pop af
+            call rt_farcall
             ret
 
 rt_jmp_ind:                                 ; JMP (ind): HL = GB address of the pointer
@@ -2754,7 +3761,15 @@ rt_unwind_a:
             jr c, .lp                       ; bank-0 stub return: not an NES frame
             dec b
             jr nz, .lp
-            ldh a, [uw_bank]
+            pop hl                          ; the frame below is a farcall frame too: the one
+            push hl                         ;   dropped is not kept (that frame's return sets
+            ld a, h                         ;   the bank itself; kept, a loop that drops its
+            cp high(rt_farcall_ret)         ;   return and jumps back, as b12:946A, grew the
+            jr nz, .kb                      ;   stack 4 bytes a turn when called from another
+            ld a, l                         ;   bank)
+            cp low(rt_farcall_ret)
+            jr z, .res
+.kb:        ldh a, [uw_bank]
             and a
             jr z, .res
             ld h, a
@@ -2855,10 +3870,10 @@ stage_sync: push bc
             ldh [$FF70], a
             ld hl, $9000
             ld de, STAGE
-            ld bc, $800
+            ld b, 8
             call .cp
             ld hl, $8800
-            ld bc, $800
+            ld b, 8
             call .cp
             ld a, 1
             ldh [$FF70], a
@@ -2873,13 +3888,200 @@ stage_sync: push bc
             pop de
             pop bc
             ret
-.cp:        ld a, [hl+]
+.cp:        ld c, 32                        ; B pages, 8 bytes per pass
+.l:         ld a, [hl+]
             ld [de], a
-            inc de
-            dec bc
-            ld a, b
-            or c
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            dec c
+            jr nz, .l
+            inc d
+            dec b
             jr nz, .cp
+            ret
+
+; vblank (CGB): the marked BG tiles from the tile copy (WRAM bank 2), each run of consecutive
+; marked tiles (within tiles 0-127 / 128-255) by one general-purpose DMA while LY is 144-151
+; (12 tiles a line; a DMA moves 16 bytes per 32 dots, and past the vblank its writes are
+; lost). The marks are scanned a byte (8 tiles) at a time. Carry set: out of time (the
+; tiles not copied stay marked).
+hdma_bg:    ld hl, BG_DIRTY
+            ld b, 0                         ; B = tile of the mark looked at
+            ld e, 0                         ; E = length of the open run, C = its first tile
+.byte:      ld a, [hl]
+            and a
+            jr z, .zero
+            cp $FF
+            jr nz, .bits
+            ld a, e                         ; 8 marked: the run grows by 8
+            and a
+            jr nz, .x8
+            ld c, b
+.x8:        add a, 8
+            ld e, a
+            ld a, b
+            add a, 8
+            ld b, a
+            jr .bend
+.bits:      ld d, a
+.bit:       srl d
+            jr nc, .b0
+            ld a, e
+            and a
+            jr nz, .b1
+            ld c, b
+.b1:        inc e
+            jr .bn
+.b0:        ld a, e
+            and a
+            call nz, .flush
+            ret c
+.bn:        inc b
+            ld a, b
+            and 7
+            jr nz, .bit
+            jr .bend
+.zero:      ld a, e
+            and a
+            call nz, .flush
+            ret c
+            ld a, b
+            add a, 8
+            ld b, a
+.bend:      inc l
+            ld a, b
+            and $7F                         ; tiles 128 and 256: the run ends
+            jr nz, .byte
+            ld a, e
+            and a
+            call nz, .flush
+            ret c
+            ld a, b
+            and a
+            jr nz, .byte
+            ret
+            ; the run C, E: copied (cut to the time left: carry), its marks cleared, E = 0
+.flush:     push bc
+            push de
+            push hl
+            ldh a, [$FF44]
+            sub 144
+            cp 8
+            jr nc, .late                    ; (a late vblank handler: LY past 151)
+            ld d, a
+            ld a, 8
+            sub d
+            ld d, a                         ; D = lines left (1-8)
+            add a, a
+            add a, d
+            add a, a
+            add a, a                        ; 12 tiles a line
+            ld d, 0
+            cp e
+            jr nc, .fw
+            ld e, a
+            inc d                           ; D = 1: cut
+.fw:        push de
+            ld a, 2
+            ldh [$FF70], a
+            ld a, c                         ; source $D000 + C * 16
+            swap a
+            ld h, a
+            and $F0
+            ldh [$FF52], a
+            ldh [$FF54], a
+            ld a, h
+            and $0F
+            add a, $D0
+            ldh [$FF51], a
+            bit 7, c                        ; destination $9000 + C * 16 (C < 128) or $8800 + ..
+            ld a, h
+            jr nz, .fhi
+            and $0F
+            add a, $90
+            jr .fdst
+.fhi:       and $0F
+            add a, $80
+.fdst:      ldh [$FF53], a
+            ld a, e
+            dec a
+            ldh [$FF55], a                  ; E blocks of 16 bytes, general purpose
+.fwt:       ldh a, [$FF55]
+            inc a
+            jr nz, .fwt
+            ld a, 1
+            ldh [$FF70], a
+.cm:        ld a, c                         ; marks of C .. C + E - 1 cleared (whole bytes
+            rrca                            ;   at once)
+            rrca
+            rrca
+            and 31
+            add a, low(BG_DIRTY)
+            ld l, a
+            ld h, high(BG_DIRTY)
+            ld a, c
+            and 7
+            jr nz, .c1
+            ld a, e
+            cp 8
+            jr c, .c1
+            ld [hl], 0
+            sub 8
+            ld e, a
+            ld a, c
+            add a, 8
+            ld c, a
+            jr .cn
+.c1:        ld a, c
+            and 7
+            push hl
+            ld hl, BIT_MASK
+            add a, l
+            ld l, a
+            jr nc, .c2
+            inc h
+.c2:        ld a, [hl]
+            pop hl
+            cpl
+            and [hl]
+            ld [hl], a
+            inc c
+            dec e
+.cn:        ld a, e
+            and a
+            jr nz, .cm
+            pop de
+            ld a, d
+            pop hl
+            pop de
+            pop bc
+            ld e, 0
+            rrca                            ; (cut: carry)
+            ret
+.late:      pop hl
+            pop de
+            pop bc
+            scf
             ret
 
 ; vblank (CGB): marked tiles by HDMA while the vblank lasts
@@ -2887,74 +4089,8 @@ hdma_flush: ldh a, [$FF70]
             push af
             xor a
             ldh [hd_any], a
-            ld hl, BG_DIRTY
-            ld e, 0                         ; byte index
-.bb:        ld a, [hl]
-            and a
-            jr z, .bn
-            ld d, a
-            ld c, 0
-.bk:        srl d
-            jr nc, .bkn
-            ldh a, [$FF44]                  ; out of vblank time: the rest next frame
-            sub 144
-            cp 8
-            jr nc, .late
-            ld a, 2
-            ldh [$FF70], a
-            ld a, e                         ; tile = e * 8 + c
-            add a, a
-            add a, a
-            add a, a
-            or c
-            push hl
-            push af
-            swap a                          ; source $D000 + tile * 16
-            ld b, a
-            and $F0
-            ldh [$FF52], a
-            ldh [$FF54], a                  ; (destination low byte the same)
-            ld a, b
-            and $0F
-            add a, $D0
-            ldh [$FF51], a
-            pop af
-            cp 128                          ; destination $9000 + tile * 16 or $8800 + ...
-            ld a, b
-            jr nc, .hi
-            and $0F
-            add a, $90
-            jr .dst
-.hi:        and $0F
-            add a, $80
-.dst:       ldh [$FF53], a
-            xor a
-            ldh [$FF55], a                  ; 16 bytes, general purpose
-.w1:        ldh a, [$FF55]                  ; (done: $FF)
-            inc a
-            jr nz, .w1
-            pop hl
-            ld a, c                         ; clear its bit
-            push hl
-            ld hl, BIT_MASK
-            add a, l
-            ld l, a
-            jr nc, .nc
-            inc h
-.nc:        ld a, [hl]
-            pop hl
-            cpl
-            and [hl]
-            ld [hl], a
-.bkn:       inc c
-            ld a, d
-            and a
-            jr nz, .bk
-.bn:        inc l
-            inc e
-            ld a, e
-            cp 32
-            jr nz, .bb
+            call hdma_bg                    ; BG tiles: runs of marked tiles, one DMA each
+            jr c, .late
             ld hl, SPR_DIRTY                ; sprite slots
             ld e, 0
 .sb:        ld a, [hl]
@@ -3022,3 +4158,5 @@ hdma_flush: ldh a, [$FF70]
             pop af
             ldh [$FF70], a
             ret
+
+
