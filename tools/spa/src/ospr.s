@@ -944,6 +944,8 @@ hud_reset:  ld hl, HUDB
             jr nz, .q
             ld [hud_lt], a
             ld [hud_lt + 1], a
+            ld [hud_kp], a
+            ld [hud_kf], a
             ld [hud_rk], a
             ld [hud_rk + 1], a
             ld [hud_lk], a

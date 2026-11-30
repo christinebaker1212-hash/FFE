@@ -18,49 +18,54 @@ section bank 0, view_end
 ; (The originals fall-backs to the objects push boxes, sub_39BF02 etc., come with the objects.)
 
 ; the collision line of the tile at (c_x, c_y) -> A (cached by tile)
-c_line:     ldh a, [c_x]
-            and $F8
+c_line:     ldh a, [c_x]                    ; (16 entries by (x / 8 ^ y / 8) & 15: x, y, x high,
+            and $F8                         ;   y high, plane, line)
             ld b, a
-            ld a, [ck_x]
-            cp b
-            jr nz, .miss
-            ldh a, [c_x + 1]
-            ld b, a
-            ld a, [ck_x + 1]
-            cp b
-            jr nz, .miss
             ldh a, [c_y]
             and $F8
-            ld b, a
-            ld a, [ck_y]
+            ld c, a
+            xor b
+            and $78
+            add a, low(CK8)
+            ld l, a
+            ld h, high(CK8)
+            ld a, [hl+]
             cp b
             jr nz, .miss
+            ld a, [hl+]
+            cp c
+            jr nz, .miss
+            ldh a, [c_x + 1]
+            cp [hl]
+            jr nz, .miss
+            inc hl
             ldh a, [c_y + 1]
-            ld b, a
-            ld a, [ck_y + 1]
-            cp b
+            cp [hl]
             jr nz, .miss
+            inc hl
             ld a, [P_PLANE]
-            ld b, a
-            ld a, [ck_p]
-            cp b
+            cp [hl]
             jr nz, .miss
-            ld a, [ck_ln]
+            inc hl
+            ld a, [hl]
             ret
-.miss:      ldh a, [c_x]
+.miss:      ld a, l
             and $F8
-            ld [ck_x], a
+            ld l, a
+            ld [hl], b
+            inc l
+            ld [hl], c
+            inc l
             ldh a, [c_x + 1]
-            ld [ck_x + 1], a
-            ldh a, [c_y]
-            and $F8
-            ld [ck_y], a
+            ld [hl+], a
             ldh a, [c_y + 1]
-            ld [ck_y + 1], a
+            ld [hl+], a
             ld a, [P_PLANE]
-            ld [ck_p], a
+            ld [hl+], a
+            push hl
             call c_look
-            ld [ck_ln], a
+            pop hl
+            ld [hl], a
             ret
 
 ; the lookup: top-down y = height - 1 - Y; outside the level: line 0 (no collision)

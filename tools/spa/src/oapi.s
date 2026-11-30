@@ -37,7 +37,12 @@ pb_add:     ld b, $2E
 pb_add2:    ld c, a
             ld a, b
             ld [pb_box], a
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             or [hl]
             inc hl
@@ -47,7 +52,12 @@ pb_add2:    ld c, a
             cp PB_N
             ret nc
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld b, [hl]
             bit 7, b                        ; mirrored: left / right sides swap
             jr z, .h
@@ -74,19 +84,34 @@ pb_add2:    ld c, a
             ld a, b
             ld [pb_pos + 4], a
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld [pb_pos], a
             ld a, [hl]
             ld [pb_pos + 1], a
             ld a, $16
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld [pb_pos + 2], a
             ld a, [hl]
             ld [pb_pos + 3], a
             ld a, [pb_box]
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld de, pb_pos
             ld bc, pb_t
             call hb_box
@@ -448,28 +473,53 @@ pb_u:       call pb_ld
 
 ; ---- small services for the object programs (any bank)
 ; the object's word at offset A -> HL (BC, DE kept)
-og16:       call ozf
+og16:       ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
             ret
 ; the object's word at offset A <- DE (BC kept)
-os16:       call ozf
+os16:       ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
             ret
 ; the object's byte at offset A -> A (BC, DE kept)
-og8:        call ozf
+og8:        ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ret
 ; the object's byte at offset A <- E (BC, DE kept)
-os8:        call ozf
+os8:        ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             ret
 ; the level entry (+2A) -> t_ent (10 bytes)
 o_ent:      ld a, $2A
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld d, h
             ld e, l
             call ngp_ld

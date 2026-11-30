@@ -283,15 +283,19 @@ spr_build:  ld a, [plr_spr + 1]
             ldh [s_cnt], a
             jr nz, .e
 .hide:      call spr_objs                   ; the objects' sprites
-.hide2:     ld a, e                         ; the rest hidden
-            cp 160
+            ld a, [spr_le]                  ; the rest hidden: only those shown last time
+            ld c, a
+            ld a, e
+            ld [spr_le], a
+.hide2:     ld a, e
+            cp c
             ret nc
             xor a
             ld [de], a
-            inc de
-            inc de
-            inc de
-            inc de
+            inc e
+            inc e
+            inc e
+            inc e
             jr .hide2
 
 spr_end:
@@ -304,6 +308,7 @@ spr_ta:     ds 2
 spr_n:      ds 1
 spr_sx:     ds 2
 spr_sy:     ds 2
+spr_le:     ds 1
 
 section hram, $FFC0
 t_tile:     ds 1

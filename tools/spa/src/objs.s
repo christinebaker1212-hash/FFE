@@ -1357,13 +1357,49 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             jp obj_setprg
 ; (the digits' sprites are worked out only when the values change: hud_dt time, hud_dr rings, hud_dl
 ; lives; the requests go to HUDQ, ospr.s hud_go shows them)
-.run:       ld a, $27                       ; the time: M:SS at (15, 15)
+.run:       xor a                           ; (nothing changed: the requests as they are)
+            ld [hud_chg], a
+            ld a, $27
+            call og8
+            ld hl, hud_kp
+            cp [hl]
+            jr z, .k1
+            ld [hl], a
+            ld hl, hud_chg
+            inc [hl]
+.k1:        call hud_tm
+            ld a, [fc_tick]
+            and $0C
+            ld hl, hud_kf
+            cp [hl]
+            jr z, .k2
+            ld [hl], a
+            ld hl, hud_chg
+            inc [hl]
+.k2:        xor a                           ; none: the counter flashes red (HUDNumbers, palette +0D)
+            ld [hud_red], a
+            ld a, [rings]
+            ld l, a
+            ld a, [rings + 1]
+            ld h, a
+            or l
+            jr nz, .rn
+            ld a, [fc_tick]
+            bit 4, a
+            jr z, .rn
+            ld a, 1
+            ld [hud_red], a
+.rn:        call hud_rg
+            call hud_lv
+            ld a, [hud_chg]
+            and a
+            jp z, hud_go
+            ld a, $27                       ; the time: M:SS at (15, 15)
             call og8
             ld [hud_pal], a
             xor a
             ld [hud_qn], a
             ld [o_sy + 1], a
-            call hud_tm
             ld a, 15
             ld [o_sy], a
             ld hl, hud_dt
@@ -1380,8 +1416,7 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             call hud_q
             ld a, 31                        ; the rings: icon at (15, 31), 3 digits from 23
             ld [o_sy], a
-            ld a, [fc_tick]
-            and $0C
+            ld a, [hud_kf]
             srl a
             srl a
             ld c, a
@@ -1396,26 +1431,13 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld e, l
             ld c, 15
             call hq_put
-            xor a
-            ld [hud_red], a
-            ld a, [rings]
-            ld l, a
-            ld a, [rings + 1]
-            ld h, a
-            or l
-            jr nz, .rn
-            ld a, [fc_tick]                 ; none: the counter flashes red (HUDNumbers, palette +0D)
-            bit 4, a
-            jr z, .rn
-            ld a, 1
-            ld [hud_red], a
-            push hl
+            ld a, [hud_red]
+            and a
+            jr z, .nr
             ld a, $28
             call og8
             ld [hud_pal], a
-            pop hl
-.rn:        call hud_rg
-            ld hl, hud_dr
+.nr:        ld hl, hud_dr
             ld c, 23
             call hud_q
             ld hl, hud_dr + 2
@@ -1431,7 +1453,6 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld de, HUDLIFE
             ld c, 15
             call hq_put
-            call hud_lv
             ld hl, hud_dl
             ld c, 27
             call hud_q
@@ -1472,7 +1493,9 @@ hud_tm:     ld a, [lvl_time]
             ld [hud_fr], a
             cp 30
             ret c
-.f:         ld c, 30
+.f:         ld a, 1
+            ld [hud_chg], a
+            ld c, 30
             call div16                      ; HL = seconds, A = the step in the second
             ld [hud_fr], a
             ld c, 60
@@ -1514,7 +1537,9 @@ hud_rg:     ld a, [hud_red]
             ld a, [hud_rk + 1]
             cp h
             ret z
-.c:         ld a, b
+.c:         ld a, 1
+            ld [hud_chg], a
+            ld a, b
             ld [hud_rr], a
             ld a, l
             ld [hud_rk], a
@@ -1547,6 +1572,8 @@ hud_lv:     ld a, [lives]
             cp [hl]
             ret z
             ld [hl], a
+            ld hl, hud_chg
+            ld [hl], 1
             bit 7, a
             jr z, .l
             xor a
@@ -5143,4 +5170,7 @@ hud_rk:     ds 2
 hud_rr:     ds 1
 hud_dr:     ds 6
 hud_lk:     ds 1
+hud_chg:    ds 1
+hud_kp:     ds 1
+hud_kf:     ds 1
 hud_dl:     ds 2

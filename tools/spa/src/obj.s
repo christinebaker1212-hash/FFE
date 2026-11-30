@@ -171,11 +171,9 @@ obj_tick:   call ngp_cam
             call prof_mk
             xor a
             ld [sprq_n], a
-            ld b, 0
-.o:         ld a, b
             ldh [oi], a
-            call oi_base
-            ld a, [hl+]                     ; (a free slot: program 0)
+            ld hl, OBJS
+.o:         ld a, [hl+]                     ; (a free slot: program 0)
             or [hl]
             jr z, .nx
             ld a, l
@@ -188,11 +186,14 @@ obj_tick:   call ngp_cam
 .ret:       ld a, 4                         ; (KillObject comes back here)
             ldh [rSVBK], a
             call prof_o1
-.nx:        ldh a, [oi]
+.nx:        ldh a, [oi]                     ; (the next slot: base + $80)
             inc a
-            ld b, a
+            ldh [oi], a
             cp NOBJ
-            jr c, .o
+            jr nc, .done
+            call oi_base
+            jr .o
+.done:
             ld a, 1
             ldh [rSVBK], a
             xor a
@@ -280,18 +281,15 @@ prof_o1:    ld a, T_PROF
             ldh [rSVBK], a
             ret
 ; slot oi -> HL = its base
-oi_base:    ldh a, [oi]
+oi_base:    ldh a, [oi]                     ; (OBJS + $80 oi: OBJS is page-aligned)
+            rrca
             ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, OBJS
-            add hl, de
+            and $7F
+            add a, high(OBJS)
+            ld h, a
+            ld a, l
+            and $80
+            ld l, a
             ret
 ; the object's program: [+0] address, [+2] bank
 obj_go:     ld [obj_sp], sp                 ; (SP at the return into the loop, for KillObject)
@@ -314,7 +312,12 @@ obj_go:     ld [obj_sp], sp                 ; (SP at the return into the loop, f
 obj_setprg: push hl
             push af
             ld a, 0
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop af
             pop de
             ld [hl], e
@@ -329,7 +332,12 @@ obj_kill:   xor a
             ld a, 1
             call pal_rem
             ld a, 0
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             ld [hl+], a
             ld [hl], a
@@ -604,12 +612,22 @@ ld_entry:   ld a, [hl+]
 
 ; ---- InitializeObj (a new level object's first step)
 obj_init:   ld a, $3C                       ; +3D = ~+3C
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             cpl
             ld [hl], a
             ld a, $2A                       ; the entry: X, Y
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld d, h
             ld e, l
             call ngp_ld
@@ -622,7 +640,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             dec c
             jr nz, .c
             ld a, $11
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             ld [hl+], a
             ld a, [t_ent + 2]
@@ -637,7 +660,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             ld a, [t_ent + 5]
             ld [hl], a
             ld a, $2E                       ; +2E, +32: no hit boxes
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             ld b, 8
 .z:         ld [hl+], a
@@ -655,7 +683,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             call ngp_map
             push hl
             ld a, $38
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld d, h
             ld e, l
             pop hl
@@ -666,7 +699,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             dec c
             jr nz, .s
             ld a, $14                       ; sprite flags $10
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], $10
             call st_read                    ; the structure's 13 bytes -> t_st
             ld a, [t_st + 3]                ; the script (3 bytes)
@@ -689,7 +727,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
             xor a
             call pal_add
 .pr:        ld a, $0E                       ; priority $1000
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             ld [hl+], a
             ld [hl], $10
@@ -711,7 +754,12 @@ obj_init:   ld a, $3C                       ; +3D = ~+3C
 .gen:       ld a, [t_st + 12]               ; GenericObjPrgs[id]: load, then the loop with unload
             ld [t_gen], a
             ld a, $3E
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [t_gen]
             ld [hl], a
             call gen_load
@@ -725,7 +773,12 @@ obj_draw:   call obj_offkill
             jp do_sprite_anim
 ; the structure (+38) -> t_st (16 bytes)
 st_read:    ld a, $38
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld d, h
             ld e, l
             call ngp_ld
@@ -747,7 +800,12 @@ gen_loop:   call obj_offkill
             jp c, badnik_destroy
             call coll_atkhurt
             ld a, $3E
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             call gen_unload
             call is_on_screen
@@ -776,10 +834,20 @@ gen_load:   cp 1
             ld b, a
             jr .s
 .r:         ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             set 7, [hl]
 .s:         ld a, $1A
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], c
             inc hl
             ld [hl], b
@@ -789,7 +857,12 @@ gen_load:   cp 1
             ld a, [t_ent + 7]               ; +42 = X - p, +44 = X + p
             ld c, a
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -801,7 +874,12 @@ gen_load:   cp 1
             sbc 0
             ld d, a
             ld a, $42
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
@@ -813,7 +891,12 @@ gen_load:   cp 1
             adc a, 0
             ld d, a
             ld a, $44
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
@@ -823,12 +906,22 @@ gen_unload: cp 1
             cp 2
             ret nz
             ld a, $12                       ; X < +42: right; X >= +44: left
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]
             ld a, $42
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, e
             sub [hl]
             inc hl
@@ -836,11 +929,21 @@ gen_unload: cp 1
             sbc [hl]
             jr nc, .a
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             set 7, [hl]
             call negx
 .a:         ld a, $44
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, e
             sub [hl]
             inc hl
@@ -848,12 +951,22 @@ gen_unload: cp 1
             sbc [hl]
             jr c, .b
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             res 7, [hl]
             call negx
 .b:         jp obj_addx
 negx:       ld a, $1A
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             sub [hl]
             ld [hl+], a
@@ -863,20 +976,40 @@ negx:       ld a, $1A
             ret
 ; Obj_AddSpeedXY (Y += +1C, X += +1A; 8.8)
 obj_addspd: ld a, $1C
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld c, a
             ld b, [hl]
             ld a, $15
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             call add_83
 obj_addx:   ld a, $1A
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld c, a
             ld b, [hl]
             ld a, $11
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
 add_83:     ld a, [hl]                      ; [HL] (fraction, 16-bit) += BC (8.8)
             add a, c
             ld [hl+], a
@@ -900,7 +1033,12 @@ obj_offkill:
             jp obj_kill
 ; carry: off range
 obj_blk:    ld a, $12                       ; (bounds from obj_load: ob_x0 <= X < ob_x1, unsigned)
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -908,7 +1046,12 @@ obj_blk:    ld a, $12                       ; (bounds from obj_load: ob_x0 <= X 
             call .in
             ret c
             ld a, $16
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -981,7 +1124,12 @@ ob_bounds:  ld a, [ld_sx0]
             ret
 ; DeactivateObj: its level slot may load again
 obj_deact:  ld a, $3C
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             cp $FE
             ret nc
@@ -998,7 +1146,12 @@ obj_deact:  ld a, $3C
 ; IsOnScreen: carry when off (X - camera X + 64 >= 288, or Y - camera Y + 64 >= 280)
 is_on_screen:
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]
@@ -1016,7 +1169,12 @@ is_on_screen:
             add hl, de
             ret c
             ld a, $16
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]

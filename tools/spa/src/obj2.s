@@ -9,7 +9,12 @@ section bank 0, obj_end
 set_script: push hl
             push bc
             ld a, $1E
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop bc
             pop de
             ld [hl], e
@@ -31,7 +36,12 @@ set_script: push hl
 ; camera Y + 151 - Y) in +12 / +16, then the position back; carry when the script ended
 do_sprite_anim:
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld e, a
             ld a, [hl+]
@@ -66,7 +76,12 @@ do_sprite_anim:
             sbc b
             ld b, a
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
@@ -79,7 +94,12 @@ do_sprite_anim:
             call do_anim
             push af
             ld a, $16
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop af
             pop bc
             pop de
@@ -88,7 +108,12 @@ do_sprite_anim:
             inc hl
             ld [hl], b
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
@@ -99,7 +124,12 @@ do_sprite_anim:
 do_anim:    xor a
             ldh [an_drew], a
             ld a, $22                       ; timer += speed
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld c, a
             ld b, [hl]
@@ -111,12 +141,22 @@ do_anim:    xor a
             adc a, b
             ld b, a
             ld a, $22
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], c
             inc hl
             ld [hl], b
             ld a, $1E                       ; the script -> an_p (original address), mapped
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld [an_p], a
             ld a, [hl+]
@@ -184,7 +224,40 @@ an_fill:    push bc
             push de
             call an_map
             ld de, AN_CMD
-            ld c, 8
+            ld a, h                         ; (inside the chunk: straight; else across it)
+            cp $7F
+            jr nz, .f
+            ld a, l
+            cp $F8
+            jr nc, .s
+.f:            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            pop de
+            pop bc
+            ret
+.s:         ld c, 8
 .c:         call ngp_rd
             ld [de], a
             inc e
@@ -211,7 +284,12 @@ an_adv:     ld hl, an_p
             ret
 ; the script offset stored (+1E = an_p)
 an_store:   ld a, $1E
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [an_p]
             ld [hl+], a
             ld a, [an_p + 1]
@@ -221,12 +299,22 @@ an_store:   ld a, $1E
             ret
 ; the timer's frames (+23) -> A
 an_tw:      ld a, $23
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ret
 an_twset:   push af
             ld a, $23
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop af
             ld [hl], a
             ret
@@ -279,11 +367,21 @@ an_sprite_def:
             call an_b
             ld d, a
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ld [an_f], a
             ld a, $26
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ld [an_pl], a
             xor a
@@ -355,14 +453,24 @@ an_sfp:     ldh a, [an_drew]
             ld c, a
             push bc
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop bc
             ld a, [hl]
             xor b
             ld [an_f], a
             ld a, $27
             add a, c
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ld [an_pl], a
             ld a, 4
@@ -412,7 +520,12 @@ an_cp:      ld a, b
             ld a, [an_o]
             add a, c
             sub 2
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop af
             ld [hl], a
             inc c
@@ -429,7 +542,12 @@ an_cp:      ld a, b
 ; 6 bytes), then past them all
 an_frame:   ld a, 1
             call an_b
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld e, [hl]
             ld a, 2
             call an_b
@@ -513,7 +631,12 @@ an_call:    call an_store
 ; 0A oo op vv aaaaaa: [obj + oo] op vv: continue at aaaaaa
 an_cond:    ld a, 1
             call an_b
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld e, [hl]
             ld a, 3
             call an_b
@@ -630,14 +753,24 @@ an_sf:      ldh a, [an_drew]
             ld c, a
             push bc
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop bc
             ld a, [hl]
             xor b
             ld [an_f], a
             ld a, $27
             add a, c
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ld [an_pl], a
             xor a
@@ -669,7 +802,12 @@ an_put:     ld a, [sprq_n]
             inc l
             push hl
             ld a, $12                       ; x = +12 + dx
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]
@@ -781,7 +919,12 @@ pal_add:    ld [pa_s], a
             ld [pa_id + 1], a
             ld a, [pa_s]
             add a, $27
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             cp $FF
             ret nz
@@ -818,7 +961,12 @@ pal_add:    ld [pa_s], a
             pop hl                          ; (none: the object shows with palette 4)
             ld [hl], 4
             ld a, $26
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], 4
             ret
 .new:       dec de
@@ -850,14 +998,24 @@ pal_add:    ld [pa_s], a
             ld [hl], a
             ld c, a
             ld a, $26
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], c
             ret
 ; pal_rem: slot A given back (RemoveObjPal)
 pal_rem:    ld c, a
             ld a, $27
             add a, c
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             ld [hl], $FF
             cp $FF
@@ -1683,7 +1841,12 @@ s16gt:      inc hl                          ; (the high bytes' signs flipped fir
 ; the object's box (+2E body / +32 attack) and position into side A or B: A = the box offset,
 ; DE = hb_a or hb_b (box 3 bytes, x 2, y 2, flags; laid out as hb_a, hb_ax..)
 hb_obj:     push de
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop de
             ld a, [hl+]
             ld [de], a
@@ -1696,7 +1859,12 @@ hb_obj:     push de
             inc de
             push de
             ld a, $12
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             pop de
             ld a, [hl+]
             ld [de], a
@@ -1779,7 +1947,12 @@ badnik_destroy:
             bit 1, a
             jr z, .x
             ld a, $16
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]
@@ -1795,7 +1968,12 @@ badnik_destroy:
             xor a
             call pal_rem
             ld a, $2E                       ; (no more hits)
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             ld b, 8
 .z:         ld [hl+], a
@@ -1805,7 +1983,12 @@ badnik_destroy:
             ld a, [t_st + 8]
             ld e, a
             ld a, $0D
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             bit 2, e
             jr z, .ex
@@ -1827,12 +2010,22 @@ badnik_destroy:
             ld b, FLICKYSPR >> 16
             call ngp_get_w
             ld a, $3A
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
             ld a, $18
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             xor a
             ld [hl+], a
             ld [hl+], a
@@ -1856,33 +2049,63 @@ badnik_destroy:
             call do_sprite_anim
             ret nc
             ld a, $0D
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             bit 2, [hl]
             jr z, .end
             ld a, $10                       ; the animal 20 steps more
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld [hl], 20
             ld hl, .fly
             xor a
             jp obj_setprg
 .fly:       call .fl
             ld a, $10
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             dec [hl]
             ret nz
 .end:       call obj_deact_gone
             jp obj_kill
 .fl:        ld a, $0D                       ; the animal: +18 (8.8 height) += +1C, +1C - $40
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             bit 2, [hl]
             ret z
             ld a, $1C
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             ld c, a
             ld b, [hl]
             ld a, $18
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             add a, c
             ld [hl+], a
@@ -1891,7 +2114,12 @@ badnik_destroy:
             ld [hl], a
             ld e, a                         ; (the height's whole part, unsigned)
             ld a, $1C
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             sub $40
             ld [hl+], a
@@ -1908,15 +2136,30 @@ badnik_destroy:
             sbc 0
             ld [o_sy + 1], a
             ld a, $28
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld c, [hl]
             ld a, $3A
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld e, [hl]
             inc hl
             ld d, [hl]
             ld a, $14
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl]
             jp o_putspr
 ; the word at B:HL + A (original data) -> DE
@@ -1950,7 +2193,12 @@ add_score:  ld a, [score]
 ; bit 0 is clear: then never again (bit 2)
 obj_deact_gone:
             ld a, $3C
-            call ozf
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
             ld a, [hl+]
             cp $FE
             ret nc

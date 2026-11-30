@@ -33,7 +33,13 @@ plr_init:   ld hl, PL
             ld a, $FF
             ld [P_ANI], a
             ld [P_ANI + 1], a
-            ld [ck_p], a                    ; (no cached tile)
+            ld hl, CK8 + 4                  ; (no cached tile: plane $FF)
+            ld b, 16
+.ck:        ld [hl], a
+            ld de, 8
+            add hl, de
+            dec b
+            jr nz, .ck
             ld a, $30                       ; the camera: the players screen position
             ld [scr_x], a
             ld a, 76
