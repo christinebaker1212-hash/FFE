@@ -131,9 +131,14 @@ def bx_bank(rom):
 
 
 def bt_bank(enc):
+    import re
     def codes(s):
         out = bytearray()
-        for ch in s:
+        i = 0
+        while i < len(s):
+            m = re.match(r'\[([0-9A-F]{2})\]', s[i:])
+            if m: out.append(int(m.group(1), 16)); i += 4; continue
+            ch = s[i]; i += 1
             if ch == '\n': out.append(0x01)
             else: out.append(enc.get(ch, 0xFF))
         return bytes(out)

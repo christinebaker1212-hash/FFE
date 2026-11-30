@@ -35,6 +35,7 @@ bs_n:       ds 1
 bs_i:       ds 1
 bs_map:     ds 1            ; the plain Game Boy: pal 0 members' re-coding (2 bits per index)
 bs_line:    ds 44           ; a text being put together
+bs_qln:     ds 1            ; the line the queue's messages use (3 after an action, 0 alone)
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -1679,6 +1680,8 @@ bs_msg1:    push af
             jp bs_party
 ; the queue's messages, one after another (0C/AB0D), then the idle windows
 bs_msgq:    call bs_mwin
+            xor a
+            ld [bs_qln], a
             call bs_queue
             jp bs_party
 bs_wait:    push bc
@@ -1709,18 +1712,26 @@ bs_queue:   ld a, [b_msgq]
             cp $FF
             jr z, .nx
             call bs_mtext                   ; -> bs_line
-            ld hl, smap + 32 * (BS_WROW + 4) + 1  ; (line 3's cells blank first)
+            ld a, [bs_qln]                  ; (the line's cells blank first)
+            inc a
+            add a, BS_WROW
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, smap + 1
+            add hl, de
             ld b, 18
             ld a, T_BLANK
 .bl:        ld [hl+], a
             dec b
             jr nz, .bl
-            ld a, 3
-            ld hl, bs_line
-            push hl
             call bs_mclr3
-            pop hl
-            ld a, 3
+            ld a, [bs_qln]
+            ld hl, bs_line
             call bs_mlinec
             call bs_wup
             ld a, [b_mesc]                  ; a monster ran: taken off now
@@ -1749,13 +1760,16 @@ bs_queue:   ld a, [b_msgq]
             jr nz, .go
             ret
 ; drop line 3's text items (a new message replaces the last)
-bs_mclr3:   ld a, [dl_n]
+bs_mclr3:   ld a, [bs_qln]
+            add a, BS_WROW + 1
+            ld c, a
+            ld a, [dl_n]
             and a
             ret z
             ld b, a
             ld hl, dl + 2
 .l:         ld a, [hl]
-            cp BS_WROW + 4
+            cp c
             jr nz, .n
             dec hl
             dec hl
@@ -1981,6 +1995,8 @@ bs_show:    ld a, [z_E1]
 .l3:        call bs_wup
             call bs_anim
             call bs_kill
+            ld a, 3
+            ld [bs_qln], a
             call bs_queue
             ld a, [z_26]                    ; (the attacker back in its place)
             cp 4
@@ -2154,5 +2170,132 @@ bs_runoff:  ld b, 12
             call wait_frame
             pop bc
             dec b
+            jr nz, .l
+            ret
+
+; ---- victory messages ---------------------------------------------------------------------------
+; HL = gil found: "<n> Gil obtained" (05/A4C8)
+bs_gilmsg:  push hl
+            call bs_mwin
+            pop hl
+            call bs_num
+            push de
+            ld a, $6B
+            ld hl, BT_MSG
+            call bs_sid
+            pop de
+            call bs_cat
+            xor a
+            ld hl, bs_line
+            call bs_mlinec
+            call bs_wup
+            ld a, [z_AB]
+            ld b, a
+            jp bs_wait
+; member z_9E's growth messages (05/A724): its name on line 0, each message on line 2 (from the last
+; queued): a spell (< $5B) or weapon skill ($6C-$73): + level went up; $5B-$6B: + went up!!; bit 7:
+; + went down
+bs_growmsg: call bs_mwin
+            ld a, [z_9E]
+            ld de, bs_line
+            call bs_ename
+            xor a
+            ld hl, bs_line
+            call bs_mline
+.m:         ld a, [z_AD]
+            and a
+            jp z, bs_party
+            dec a
+            ld [z_AD], a
+            ld e, a
+            ld d, 0
+            ld hl, b_msgq
+            add hl, de
+            ld a, [hl]
+            ld c, $3C                       ; (level went up)
+            cp $5B
+            jr nc, .n1
+            ld hl, BT_ATK
+            jr .t
+.n1:        cp $6C
+            jr nc, .n2
+            ld c, $66                       ; (went up!!)
+            jr .tm
+.n2:        cp $74
+            jr c, .tm
+            and $7F
+            ld c, $67                       ; (went down)
+.tm:        ld hl, BT_MSG
+.t:         push bc
+            call bs_str
+            pop bc
+            push de
+            ld a, c
+            ld hl, BT_MSG
+            call bs_sid
+            pop de
+            call bs_cat
+            ld hl, smap + 32 * (BS_WROW + 3) + 1  ; (line 2's cells blank first)
+            ld b, 18
+            ld a, T_BLANK
+.bl:        ld [hl+], a
+            dec b
+            jr nz, .bl
+            call bs_mclr2
+            ld a, 2
+            ld hl, bs_line
+            call bs_mlinec
+            call bs_wup
+            ld a, [z_AB]
+            ld b, a
+            call bs_wait
+            jr .m
+bs_mclr2:   ld a, [dl_n]                    ; (line 2's text dropped)
+            and a
+            ret z
+            ld b, a
+            ld hl, dl + 2
+.l:         ld a, [hl]
+            cp BS_WROW + 3
+            jr nz, .n
+            dec hl
+            dec hl
+            ld [hl], 0
+            inc hl
+            inc hl
+.n:         ld de, 8
+            add hl, de
+            dec b
+            jr nz, .l
+            ret
+; the items found (b_slot2, 05/A193's loot): each into the bag, its name shown
+bs_loot:    xor a
+            ld [bs_i], a
+.l:         ld a, [bs_i]
+            ld e, a
+            ld d, 0
+            ld hl, b_slot2
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, .n
+            push af
+            call item_add
+            pop bc
+            jr c, .n                        ; (the bag full: left behind)
+            call bs_mwin
+            ld a, b
+            ld b, 8
+            ld c, BS_WROW + 1
+            ld d, S_WHITE
+            FAR UI_BANK, tx_name
+            call bs_wup
+            ld a, [z_AB]
+            ld b, a
+            call bs_wait
+.n:         ld a, [bs_i]
+            inc a
+            ld [bs_i], a
+            cp 8
             jr nz, .l
             ret

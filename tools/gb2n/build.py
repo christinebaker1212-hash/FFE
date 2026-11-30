@@ -299,11 +299,12 @@ def main():
     fbanks[bd12] = bytearray(rom.bank(12))
     bgfx = fnext + 2
     for k, g in enumerate(btldata.gfx_sets(rom)): fbanks[bgfx + k] = bytearray(g)
-    bx, bt = fnext + 4, fnext + 5
+    bx, bt, bd5 = fnext + 4, fnext + 5, fnext + 6
     fbanks[bx] = bytearray(btldata.bx_bank(rom))
     fbanks[bt] = bytearray(btldata.bt_bank(encoder()))
-    fnext += 6
-    consts.update(BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
+    fbanks[bd5] = bytearray(rom.bank(5))                       # (FF2's victory tables, bank 05)
+    fnext += 7
+    consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4)
     consts.update(btldata.BX)
     consts.update(btldata.BT)
