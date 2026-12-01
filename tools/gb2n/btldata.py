@@ -22,7 +22,7 @@ FIRST = [0x20, 0x30, 0x40, 0x58, 0x70, 0x94, 0xB8, 0xDC, 0xB8]
 
 # BX bank layout
 BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=0x4200,
-          BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500, BX_BUB=0x7510)
+          BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500, BX_BUB=0x7510, BX_POP=0x7700)
 # BT bank layout
 BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00,
           BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00)
@@ -109,6 +109,36 @@ def gfx_sets(rom):
     return out
 
 
+POP_GLYPHS = {   # (our own 5 x 6 letters for the popping numbers: 0-9, M, I, S)
+    '0': ['.###.', '#...#', '#...#', '#...#', '#...#', '.###.'], '1': ['..#..', '.##..', '..#..', '..#..', '..#..', '.###.'],
+    '2': ['.###.', '#...#', '...#.', '..#..', '.#...', '#####'], '3': ['####.', '....#', '..##.', '....#', '....#', '####.'],
+    '4': ['...#.', '..##.', '.#.#.', '#####', '...#.', '...#.'], '5': ['#####', '#....', '####.', '....#', '#...#', '.###.'],
+    '6': ['.###.', '#....', '####.', '#...#', '#...#', '.###.'], '7': ['#####', '....#', '...#.', '..#..', '.#...', '.#...'],
+    '8': ['.###.', '#...#', '.###.', '#...#', '#...#', '.###.'], '9': ['.###.', '#...#', '#...#', '.####', '....#', '.###.'],
+    'M': ['#...#', '##.##', '#.#.#', '#...#', '#...#', '#...#'], 'I': ['.###.', '..#..', '..#..', '..#..', '..#..', '.###.'],
+    'S': ['.####', '#....', '.###.', '....#', '....#', '####.']}
+
+
+def pop_tiles():
+    """the popping numbers' sprite tiles (13: 0-9, M, I, S): the letter in colour 3 at x 1-5, y 1-6, a
+    1-pixel outline around it in colour 1 (Game Boy 2bpp)"""
+    out = b''
+    for ch in '0123456789MIS':
+        g = POP_GLYPHS[ch]
+        px = [[0] * 8 for _ in range(8)]
+        ink = {(1 + c, 1 + r) for r, row in enumerate(g) for c, v in enumerate(row) if v == '#'}
+        for (x, y) in ink:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if 0 <= x + dx < 8 and 0 <= y + dy < 8: px[y + dy][x + dx] = 1
+        for (x, y) in ink: px[y][x] = 3
+        for row in px:
+            lo = sum(1 << (7 - x) for x in range(8) if row[x] & 1)
+            hi = sum(1 << (7 - x) for x in range(8) if row[x] & 2)
+            out += bytes([lo, hi])
+    return out
+
+
 def party_obj(rom):
     """the plain Game Boy's members' sprites (palettes $7E, $7F): OBP1, the re-coding of palette 0
     members to it and of stone members (2 bits per index), both by brightness rank inside each palette (darkest colour dark
@@ -152,6 +182,7 @@ def bx_bank(rom):
     put(BX['BX_PROB'], rom.bank(15)[0x05C8:0x0608])            # 0F/C5C8: the battle chances
     put(BX['BX_NG'], b0[0x0AC0:0x0B00] + b0[0x0F80:0x1100])     # new game: 00/8AC0-8AFF, 00/8F80-90FF
     put(BX['BX_POBJ'], party_obj(rom))
+    put(BX['BX_POP'], pop_tiles())
     b9 = rom.bank(9)                        # 09/9BC0: the status bubbles (7 x 4 tiles: two frames of two;
     put(BX['BX_BUB'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1BC0, 0x1BC0 + 7 * 64, 16)))   # 0B/AF56 via fix:FBBA)
     put(BX['BX_CHR0'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1C00, 0x1E00, 16)))

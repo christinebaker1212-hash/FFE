@@ -98,6 +98,11 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld de, $8000
             ld bc, 64
             call far_copy
+            ld a, BX_BANK                   ; the popping numbers' tiles (sprite tiles $04-$10)
+            ld hl, BX_POP
+            ld de, $8000 + 16 * 4
+            ld bc, 13 * 16
+            call far_copy
             ld hl, $97F0                    ; the blank tile: colour 0 (the Color) / index 2 (black
             ld b, 8                         ;   on the plain Game Boy's BGP $36)
             ldh a, [is_cgb]
@@ -285,6 +290,10 @@ bs_pals:    ld a, UIGFX_BANK
             ld a, $7C                       ; (0B/AF9F: the bubbles, sprite palette 2)
             ld de, pal_buf + 64 + 32
             call bs_bgpal
+            ld hl, bs_popal                 ; the popping numbers (Color OBJ 6 white, 7 green)
+            ld de, pal_buf + 64 + 48
+            ld bc, 16
+            call memcpy
             xor a
             ld [bs_map], a
             ld a, $36
@@ -1335,6 +1344,7 @@ bs_bubs:    ld a, [fx_act]                  ; (an attack animation owns these sp
             ld [bub_on], a
             ret
 bs_bit:     db 1, 2, 4, 8
+bs_popal:   dw $0000, $0000, $4210, $7FFF, $0000, $0000, $4210, $33EC
 
 ; ---- the windows ------------------------------------------------------------------------------
 ; a fresh set of windows on rows 12-17 (smap): nothing drawn yet
@@ -2639,32 +2649,34 @@ bs_show:    ld a, [z_E1]
 .l1:        ld a, 1
             ld hl, bs_line
             call bs_mline
-.l2:        ld a, [z_AE + 1]                ; line 2: damage / Miss (bit 7: none)
+.l2:        ld a, $FF                       ; the result as a popping number (owner's choice from the
+            ld [fz + 20], a                   ;   mock-ups), once the window's lines are up: healing in
+            ld a, [bs_hf]                   ;   green, the damage, or MISS; the window keeps only what
+            and a                           ;   a number cannot show
+            jr z, .l2d
+            xor a
+            ld [bs_hf], a
+            ld a, 1
+            jr .pk
+.l2d:       ld a, [z_AE + 1]                ; (bit 7: no damage shown)
             bit 7, a
             jr nz, .l3
             ld a, [z_E4]
             and a
-            jr nz, .dmg
-            ld a, $0E
-            ld hl, BT_MSG
-            call bs_str
-            jr .l2s
-.dmg:       ld a, [z_AE]
-            ld l, a
+            ld a, 2                         ; (no hits: MISS)
+            jr z, .pk
+            ld a, [z_AE]
+            ld [bs_hv], a
             ld a, [z_AE + 1]
-            ld h, a
-            ld de, bs_line
-            call bs_num
-            push de
-            ld a, $0C                       ;  damage
-            ld hl, BT_MSG
-            call bs_sid
-            pop de
-            call bs_cat
-.l2s:       ld a, 2
-            ld hl, bs_line
-            call bs_mline
+            ld [bs_hv + 1], a
+            xor a
+.pk:        ld [fz + 20], a
 .l3:        call bs_wup2
+            ld a, [fz + 20]
+            cp $FF
+            jr z, .np
+            FAR BTL4_BANK, b4_pop
+.np:
             call bs_kill
             ld a, 3
             ld [bs_qln], a

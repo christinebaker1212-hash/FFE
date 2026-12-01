@@ -641,3 +641,16 @@ Audit of FF2's code against the list (status before this work; "has" = already i
     started by its pointer on both, A pressed through the dialogue; scratch `op/evcmp.py`): the map and the
     party's cell agree at every command position both reach (scripts 9 and 16 differ only once both are on
     the world map, where the comparison reads different variables).
+- **Battle mock-ups, decided again (owner: "the polish pass for battle doesn't seem to have been used at all",
+  2026-12-01)**: the earlier decision (none built) reversed. Built: **popping numbers** in FF3's style over the
+  target (`btl4.s b4_pop`): the damage in white, **healing in green** (the amount FF2 computes in 0C/BCFB,
+  which FF2 itself never prints), **MISS** for no hits; each rises 9 pixels, falls back, rests and goes (40
+  frames), after the action's animation and before any death (B1: effects, then numbers, then deaths; the
+  number on its own target). The **message window goes quiet**: it keeps the attacker > target line and the
+  hits / spell line (FF2's), the damage / Miss line is the number now; FF2's messages (Critical hit!!, status
+  changes, HP recovered) stay. Our own 5 x 6 letters with an outline (`btldata.pop_tiles`, sprite tiles
+  $04-$10, OAM 0-5 while an action shows), Color OBJ 6 / 7, the plain Game Boy's OBP0 with a black outline
+  while a number shows. Kept as FF2 has them: its shove of a hit member (the flinch), its deaths, swings and
+  bubbles. Not built: a top window for spell names (FF2's message window names the spell already) and the
+  bottom target-name window (no target stands under a window in FF2's layout). Checked on Color, plain Game
+  Boy and SGB (strict checker 0).

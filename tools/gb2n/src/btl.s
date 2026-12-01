@@ -262,6 +262,7 @@ bt_main:    ld a, 1                         ; (A held repeats in battle; its cou
             ld [pad_aon], a
             xor a
             ld [pad_arc], a
+            ld [bs_hf], a                   ; (no healing number pending)
             dec a                           ; (no remembered targets in a new battle)
             ld [bs_mt], a
             ld [bs_mt + 1], a

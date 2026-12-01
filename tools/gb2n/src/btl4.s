@@ -725,3 +725,196 @@ b4_gmul:    ld a, [CF_CODE]
 .n:         dec c
             jr nz, .l
             ret
+
+; ---- the popping numbers (FF3's style; chosen for FF2 from the mock-ups, 2026-12-01): A = 0 the damage
+; (white), 1 healing (green), 2 MISS; bs_hv the number. Centred over the target (z_27: a member's
+; sprite, a monster's box), it rises 9 pixels, falls back, rests, and is gone (40 frames). Sprite tiles
+; $04-$10 (bs_open), OAM 0-5 (the hands' and the effects': free while an action is shown); Color OBJ 6 / 7,
+; plain Game Boy OBP0 (white letters, dark outline).
+POP_T0     = $04
+
+section wram, $D4F6
+bs_hv:      ds 2            ; the number
+bs_hf:      ds 1            ; healing shown next (btl3.s b3_resthp)
+pop_o      = fz + 19        ; (OBP0 before: the plain Game Boy's outline in full black meanwhile)
+pop_k      = fz + 20        ; (the effects' scratch, idle once the action's animation is over)
+pop_n      = fz + 21
+pop_x      = fz + 22
+pop_y      = fz + 23
+pop_t      = fz + 24        ; the tiles (5)
+pop_s      = fz + 29        ; a digit written
+
+section bank BTL4_BANK, $4600
+b4_pop:     ld [pop_k], a
+            cp 2
+            jr nz, .num
+            ld hl, pop_t                    ; MISS
+            ld a, POP_T0 + 10
+            ld [hl+], a
+            inc a
+            ld [hl+], a
+            inc a
+            ld [hl+], a
+            ld [hl], a
+            ld a, 4
+            jr .n
+.num:       ld a, [bs_hv]                   ; the digits, leading zeros dropped
+            ld l, a
+            ld a, [bs_hv + 1]
+            ld h, a
+            ld de, pop_t
+            xor a
+            ld [pop_s], a
+            ld bc, 10000
+            call .dig
+            ld bc, 1000
+            call .dig
+            ld bc, 100
+            call .dig
+            ld bc, 10
+            call .dig
+            ld a, l
+            add a, POP_T0
+            ld [de], a
+            inc de
+            ld a, e
+            sub low(pop_t)
+.n:         ld [pop_n], a
+            ld a, [z_27]                    ; the place: a member's sprite (16 x 24), a monster's box
+            cp 4
+            jr nc, .mon
+            ld e, a
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            add a, 8
+            ld b, a
+            ld hl, c_y
+            add hl, de
+            ld a, [hl]
+            add a, 6
+            ld c, a
+            jr .pl
+.mon:       sub 4
+            ld e, a
+            ld d, 0
+            ld hl, b_w
+            add hl, de
+            ld a, [hl]
+            ld hl, b_x
+            add hl, de
+            add a, [hl]
+            add a, [hl]                     ; (2 x + w) x 4 = the centre x 8
+            add a, a
+            add a, a
+            sub 20
+            ld b, a
+            ld hl, b_h
+            add hl, de
+            ld a, [hl]
+            ld hl, b_y
+            add hl, de
+            add a, [hl]
+            add a, [hl]
+            add a, a
+            add a, a
+            sub 48 + 4
+            ld c, a
+.pl:        ld a, [pop_n]                   ; the first letter's x: the centre - 3 per letter
+            ld e, a
+            add a, a
+            add a, e
+            ld e, a
+            ld a, b
+            sub e
+            ld [pop_x], a
+            ld a, c
+            ld [pop_y], a
+            ld a, [dmg_o0]                  ; (the hand's OBP0, hidden now: 1 black, 3 white)
+            ld [pop_o], a
+            ld a, $0C
+            ld [dmg_o0], a
+            call pal_upd
+            ld hl, pop_dy                   ; the frames
+.f:         ld a, [hl+]
+            cp $80
+            jr z, .end
+            push hl
+            ld e, a
+            ld a, [pop_y]
+            sub e
+            add a, 16
+            ld d, a                         ; OAM y
+            ld a, [pop_x]
+            add a, 8
+            ld e, a                         ; OAM x
+            ld hl, oam_buf
+            ld bc, pop_t
+            ld a, [pop_n]
+.s:         push af
+            ld a, d
+            ld [hl+], a
+            ld a, e
+            ld [hl+], a
+            add a, 6
+            ld e, a
+            ld a, [bc]
+            inc bc
+            ld [hl+], a
+            ldh a, [is_cgb]                 ; (Color: OBJ 6, healing 7; the plain Game Boy: OBP0)
+            and a
+            jr z, .dmg
+            ld a, [pop_k]
+            cp 1
+            ld a, 6
+            jr nz, .dmg
+            inc a
+.dmg:       ld [hl+], a
+            pop af
+            dec a
+            jr nz, .s
+            call wait_frame
+            pop hl
+            jr .f
+.end:       ld hl, oam_buf                  ; gone
+            ld b, 6
+.h:         ld [hl], 0
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .h
+            call wait_frame
+            ld a, [pop_o]
+            ld [dmg_o0], a
+            jp pal_upd
+; HL = the number, BC = a power of ten: HL / BC's digit at DE (not while still a leading zero), HL the rest
+.dig:       ld a, $FF
+.ds:        inc a
+            push af
+            ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc a, b
+            ld h, a
+            jr c, .dn
+            pop af
+            jr .ds
+.dn:        add hl, bc
+            pop af
+            ld c, a
+            ld a, [pop_s]
+            or c
+            ret z
+            ld a, 1
+            ld [pop_s], a
+            ld a, c
+            add a, POP_T0
+            ld [de], a
+            inc de
+            ret
+pop_dy:     db 0, 2, 4, 6, 8, 9, 9, 8, 6, 4, 2, 0, 1, 2, 1, 0
+            db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, $80

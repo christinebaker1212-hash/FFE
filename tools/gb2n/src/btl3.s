@@ -1067,6 +1067,12 @@ b3_rest:    AT p_A1, 0
             jp b3_addc
 ; 0C/BCFB: restore HP, "HP recovered"
 b3_resthp:  call b3_rcalc
+            ld a, [z_4A]                    ; (the amount, for its popping number: btl2.s bs_show)
+            ld [bs_hv], a
+            ld a, [z_4A + 1]
+            ld [bs_hv + 1], a
+            ld a, 1
+            ld [bs_hf], a
             ld bc, $0E0A
             call b3_rest
             ld a, $0B                       ; (0C/BD09: the healing sparkle)
