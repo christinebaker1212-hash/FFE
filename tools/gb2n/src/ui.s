@@ -13,6 +13,7 @@ S_GOLD     = 2              ;   last pixel)
 S_ACC      = 3
 S_COND     = 4
 S_RIGHT    = 8
+S_INK      = $10            ; (unseen ink: the cells it covers always get tiles)
 UIG_RNG    = UG_RNG
 LCDC_UI    = $83            ; LCD on, BG tiles $8800 mode, map $9800, sprites on
 
@@ -833,13 +834,16 @@ scr_show:   call sgb_menu                   ; (a Super Game Boy: the menus' colo
             ld a, [scr_quiet]
             and a
             call z, fade_out
-            ld b, $FF                       ; (the hands hidden while drawing)
-            ld a, [cur_x]
-            push af
+            ld a, [cur_x]                   ; (the hands hidden while drawing; scr_quiet 2: a
+            push af                         ;   redraw in place, the hand stays)
+            ld a, [scr_quiet]
+            cp 2
+            jr z, .kh
+            ld b, $FF
             ld a, $FF
             ld [cur_x], a
             call hand_put
-            call ui_accents
+.kh:        call ui_accents
             call pal_upd
             ld a, UIGFX_BANK
             ld hl, vw_render
@@ -876,6 +880,7 @@ scr_show:   call sgb_menu                   ; (a Super Game Boy: the menus' colo
             ld [scr_quiet], a
             ret
 .rows:      ld c, 18                        ; 18 rows of 20 cells: smap / sattr (HL) -> DE
+rows_n:                                     ; (C rows)
 .r:         push bc
             push hl
             push de
@@ -895,6 +900,57 @@ scr_show:   call sgb_menu                   ; (a Super Game Boy: the menus' colo
             pop bc
             dec c
             jr nz, .r
+            ret
+
+; ---- rows B .. C - 1 of the screen drawn again in place (their texts' cells as many as in the last
+; drawing: the other rows' tiles stay), the hands kept
+scr_rows:   ld a, b
+            ld [vw_r0], a
+            ld a, c
+            ld [vw_r1], a
+            push bc
+            ld a, UIGFX_BANK
+            ld hl, vw_render
+            call bank_call
+            pop bc
+            ld a, c
+            sub b
+            ld c, a                         ; C = rows
+            push bc
+            call .adr
+            call rows_n
+            pop bc
+            ldh a, [is_cgb]
+            and a
+            ret z
+            call .adr                       ; (the Color: the attributes)
+            push de
+            ld de, sattr - smap
+            add hl, de
+            pop de
+            ld a, 1
+            ldh [rVBK], a
+            call rows_n
+            xor a
+            ldh [rVBK], a
+            ret
+.adr:       ld l, b                         ; HL = smap + 32 B, DE = $9800 + 32 B
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            push hl
+            ld de, $9800
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+            push de
+            ld de, smap
+            add hl, de
+            pop de
             ret
 
 ; the screen's accent colours into the window groups' accent palettes (2: group A, 7: group B)

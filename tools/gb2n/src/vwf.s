@@ -35,14 +35,38 @@ vw_tmp:     ds 4
 vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
 vw_cap:     ds 1            ; the tile after the last one usable (0: T_PRIV)
 
+section wram, $CDE8
+vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
+vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
+vw_rid:     ds 18           ; each row's first screen tile in the last drawing
+
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
 ; windows); changed tiles to VRAM (vram_copy: the LCD on)
-vw_render:  ld a, [vw_base]
-            ld [vw_id], a
+vw_render:  ld a, [vw_r0]
+            and a
+            jr nz, .pt
+            ld a, 18
+            ld [vw_r1], a
             xor a
             ld [vw_row], a
-.row:       ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
+            ld a, [vw_base]
+            jr .st
+.pt:        ld [vw_row], a
+            ld e, a
+            ld d, 0
+            ld hl, vw_rid
+            add hl, de
+            ld a, [hl]
+.st:        ld [vw_id], a
+.row:       ld a, [vw_row]                  ; (the row's first tile kept)
+            ld e, a
+            ld d, 0
+            ld hl, vw_rid
+            add hl, de
+            ld a, [vw_id]
+            ld [hl], a
+            ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
             ld b, 20 * 8
 .cl:        xor a
             ld [hl+], a
@@ -98,8 +122,11 @@ vw_render:  ld a, [vw_base]
             ld a, [vw_row]
             inc a
             ld [vw_row], a
-            cp 18
+            ld hl, vw_r1
+            cp [hl]
             jr nz, .row
+            xor a
+            ld [vw_r0], a
             ret
 
 ; the row's inked cells: the next screen tile each, sent if changed; smap / sattr
@@ -252,7 +279,10 @@ vw_text:    inc hl
             jr z, .cs
             ld c, 1
 .cs:        ld a, c
-            ld [vw_col], a
+            bit 4, b                        ; (S_INK: colour 2, the blank: inks the cells unseen)
+            jr z, .ci
+            ld a, 2
+.ci:        ld [vw_col], a
             ld a, e
             ld [vw_cls], a
             ld de, UG_GLYPH

@@ -357,7 +357,7 @@ t_names:    xor a
             ld a, [t_pc]
             xor 1
             ld [t_pc], a
-            jr .redraw
+            jp .draw                        ; (a page of other letters: with a fade)
 .np:
             ld a, [t_k]
             bit 4, b
@@ -419,9 +419,10 @@ t_names:    xor a
             ld [t_m], a
             ld a, 5
             ld [t_p], a
-.redraw:    ld a, 1
-            ld [scr_quiet], a
-            jp .draw
+.redraw:    call t_nbuild                   ; (the name's rows again, in place, the hand kept)
+            ld bc, 1 * 256 + 5              ; (rows 1-4: the portrait's too, drawn from row 1)
+            FAR UI_BANK, scr_rows
+            jp .in
 ; HL = record 1 of member t_m
 t_rec:      ld a, [t_m]
             rrca
@@ -431,7 +432,9 @@ t_rec:      ld a, [t_m]
             ld h, high(save_page) + 1
             ret
 ; the name window (the portrait, the name so far, the place marked) and the letter grid
-t_ndraw:    FAR UI_BANK, scr_new
+t_ndraw:    call t_nbuild
+            jp t_show
+t_nbuild:   FAR UI_BANK, scr_new
             ld bc, 0 * 256 + 0
             ld de, 20 * 256 + 6
             FAR UI_BANK, win
@@ -443,6 +446,10 @@ t_ndraw:    FAR UI_BANK, scr_new
             FAR UI_BANK, portrait_id
             ld bc, 1 * 256 + 1
             FAR UI_BANK, portrait
+            ld hl, t_span                   ; (the name's cells always inked: a letter more
+            ld bc, 52 * 256 + 2             ;   leaves every other tile where it is, so the
+            ld a, S_INK                     ;   redraw changes only the name)
+            call t_tx
             pop hl
             inc hl                          ; the name: six places 8 pixels apart, a dash under
             inc hl                          ;   each (the place being written gold)
@@ -537,7 +544,7 @@ t_ndraw:    FAR UI_BANK, scr_new
             ld a, e
             cp 40
             jr nz, .l
-            jp t_show
+            ret
 ; DE = the letter under the hand in t_grid (page t_pc)
 t_gidx:     ld a, [t_pc]
             and a
@@ -694,6 +701,7 @@ t_ending:   ld sp, $E000
 .end:       call wait_frame
             jr .end
 t_dash:     db @"-", 0
+t_span:     db @"MMMMMMMMMM", 0
 t_sel0:     db @"SELECT: a b c", 0
 t_sel1:     db @"SELECT: A B C", 0
 t_susq:     db @"Continue from the", 0

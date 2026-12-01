@@ -17,7 +17,7 @@
 FX_DT      = $10            ; Game Boy tile - FF2 tile (effects)
 FX_PX      = 48             ; FF2's party column is 48 pixels right of ours (x $D0 against 160)
 
-section wram, $C358         ; (shared: the battle's sattr rows 0-11 past its own variables)
+section wram, $C358         ; (shared) the battle's sattr rows 0-11 past its own variables
 fz:         ds 30           ; FF2's $00-$1D while an animation runs
 fx_n:       ds 1            ; effect sprites drawn this frame, the last frame's, the turn (flicker)
 fx_pn:      ds 1
@@ -26,7 +26,7 @@ fx_t:       ds 2            ; the hands' animation types (FF2's $20, $21)
 fx_d:       ds 2            ; the hands' items - $30 ($D0, $D1)
 fx_wt:      ds 2            ; the hands' weapon types ($1E, $1F)
 fx_k:       ds 1            ; the hand ($22)
-section wram, $C380
+section wram, $C380         ; (shared) battle only: the menus' attribute rows over it are not used then
 fx_w:       ds 256          ; FF2's $7600-$76FF (the object engine)
 fx_c1       = fx_w + $F0    ; the effects palette's colour 1 (NES), for the flashes
 fx_mx       = fx_w + $F1    ; the attacking member's place (NES), for its weapon
@@ -44,7 +44,7 @@ fx_dw       = fx_w + $FB
 fx_dh       = fx_w + $FC
 fx_db       = fx_w + $FD
 fx_dn       = fx_w + $FE
-section wram, $D79C         ; (past the battle's $7CB0-$7D7A)
+section wram, $D79C         ; (shared) past the battle's $7CB0-$7D7A (the field items' message buffer: no battle then)
 b_anim:     ds 1            ; $7CB0 the magic animation, $7CB1 its palette, $29 the spell's level
 b_apal:     ds 1
 b_alv:      ds 1
