@@ -159,7 +159,7 @@ GB_WORDS = {'U_LV': 'LV', 'U_HP': 'HP', 'U_GIL': 'Gil', 'U_CAP': 'Capacity', 'U_
             'U_DEF0': 'Return to Default', 'U_BDASH': 'B Dash', 'U_CURS': 'Cursor', 'U_RED': 'Red',
             'U_GRN': 'Green', 'U_BLU': 'Blue', 'U_GRAD': 'Gradient', 'U_ON': 'On', 'U_OFFW': 'Off',
             'U_REMEM': 'Remember', 'U_RESET': 'Reset', 'U_DASH': '------', 'U_GAMEP': 'Game',
-            'U_MPMD': 'MP', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern'}
+            'U_MPMD': 'MP', 'U_GSTY': 'Game Style', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern'}
 
 
 def sight_data(rom, rgb555):
@@ -280,6 +280,7 @@ def code_data(rom, rgb555, group_world, bank, bank12):
         lines.append(' '.join(cur))
         return b'\x01'.join(text.encode(x) for x in lines)
     msgs = [wrap(i) for i in range(0x5A, 0x7A)]         # (FF3's prompts / messages $5A-$79)
+    msgs.append(text.encode('Not enough MP.'))          # ($7A: Modern MP, mpx.s / magic.s mg_mpok)
     far += strtab('U_MSG', msgs)
     far += strtab('U_MJOB', [wrap(0x3A)])               # (the Job screen: $013A)
     src += db('U_ITEMW', text.encode(clean(text.decode(text.raw_string(rom, 't8200', 0x35)))) + b'\0')

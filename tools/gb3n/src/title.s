@@ -36,7 +36,10 @@ tl_flow:    ld a, CODE15                    ; the default window colour and grad
             ld a, [u_eres]
             cp 1
             jr z, .out
-            ld a, CODE13                    ; New Game: the name entry (nme.s)
+            ld a, CODE15                    ; New Game: the Game Style (MP: gst.s), then the name
+            ld hl, gst_open                 ;   entry (nme.s)
+            call far_call
+            ld a, CODE13
             ld hl, nme_open
             call far_call
             xor a
@@ -120,7 +123,10 @@ sus_load:   call sus_on
             jr .p
 .pd:        ld a, [opt_spd]
             ld [msg_speed], a
-            jp sus_off
+            call sus_off
+            ld a, CODE15                    ; (MP within its mode's max: mpx.s)
+            ld hl, mpx_clampall
+            jp far_call
 
 ; the prophecy's next byte from bank CODE10 (HL + 1)
 pr_get:     ld a, CODE10

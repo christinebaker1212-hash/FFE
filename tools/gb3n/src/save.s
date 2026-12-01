@@ -300,7 +300,10 @@ svx_load:   ld a, 1
             ld [win_b], a
             ld a, [SVC + 3]
             ld [opt_grad], a
-.nc:        xor a
+.nc:        ld a, CODE15                    ; (MP within its mode's max: mpx.s)
+            ld hl, mpx_clampall
+            call far_call
+            xor a
             ld [u_eres], a
             ret
 

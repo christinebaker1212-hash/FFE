@@ -273,7 +273,12 @@ mpx_clamp:  ldh [mp_m], a
 ; the whole party: mpx_fill / mpx_clamp
 mpx_fillall: ld hl, mpx_fill
             jr mpx_all
-mpx_clampall: ld hl, mpx_clamp
+mpx_clampall: ld a, [MP_MODE]                ; (a save from before the modes, or a damaged byte:
+            cp 3                            ;   Classic)
+            jr c, .m
+            xor a
+            ld [MP_MODE], a
+.m:         ld hl, mpx_clamp
 mpx_all:    xor a
 .l:         push af
             push hl

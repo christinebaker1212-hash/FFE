@@ -656,8 +656,14 @@ mg_mpok:    ld a, [MP_MODE]
             ld a, CODE15
             ld hl, mpf_short
             call far_call
-            ldh a, [mp_v]                   ; (1 short -> Z)
-            xor 1
+            ldh a, [mp_v]                   ; (1 short -> Z, "Not enough MP.": ui.py U_MSG $7A)
+            and a
+            jr z, .ok
+            ld a, $7A
+            ld [u_eres], a
+            xor a
+            ret
+.ok:        inc a
             ret
 ; a cast paid: one charge of the level (FF3), or the spell's cost from the pool (Modern)
 mg_mppay:   ld a, [MP_MODE]

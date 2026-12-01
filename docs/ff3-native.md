@@ -942,3 +942,14 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
      vehicles, repeated heals, "no effect" for spells, palette path, sound fixes, save mending, soft reset, wording).
   4. Section 2 adaptations, battle B1, B3 mock-ups (waiting for the owner), section 4 bug search.
   5. Bestiary Strategy pages.
+  - **MP modes done** (2026-12-01): Config > Game (MP: Classic / Adjusted / Modern, a live description; a change
+    converts the party's MP in proportion) and a Game Style screen at New Game (`gst.s`), both in bank CODE15
+    (Config moved there with its own copy of the UI; ROM now 4 MB). Adjusted: each level's max is the larger of
+    FF3's own and the DS table's (more forgiving, never below the NES; so leaving it loses nothing). Modern: the pool
+    and costs as planned; field and battle casts check and pay it ("Not enough MP." in the field: a message after
+    FF3's $5A-$79; in battle the error sound, as FF3 for an empty level); inns / event $D5 / Elixir fill it; job
+    changes, battle ends and every load clamp it; the battle list, Magic screen and Status show each mode's numbers
+    (Modern: pool and per-spell cost). Checked in SameBoy: conversions (5/9 3/9 -> 38 -> 4/9 4/9), a Modern Fire
+    paying 5 of 100, a Classic Fire one charge, the screens in all three modes; strict checker 0; Lot Check 13/13.
+    Owner's rules followed: FF3's per-level charges stay the record (job changes and level ups as FF3); the DS
+    data and FF1's costs live in the repository as tables; no game data added.
