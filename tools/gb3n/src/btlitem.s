@@ -758,13 +758,43 @@ b_can:      ld l, a
 .t:         and 1
             ret
 
-; ---- the tall window (screen rows 8-17): the party's sprites hidden while it shows
+; ---- the tall window (screen rows 8-17): the members whose sprites reach into it hidden while it shows -
+; whole members, six entries each (the owner's rule: the party stays visible in battle; all four were
+; hidden, the two above the window too)
 tall_open:  ld a, 64
             ldh [rWY], a
             ld bc, $0A08                    ; (the gradient over the tall window)
             call bv_grad
-            ld hl, oam_buf
-            ld b, 24
+            ldh a, [rLCDC]                  ; D = the sprites' height (8 x 16 or 8 x 8)
+            and 4
+            ld d, 8
+            jr z, .s8
+            ld d, 16
+.s8:        ld hl, oam_buf
+            ld c, 4
+.m:         push hl                         ; E = the member's lowest line + 1 (OAM y - 16 + height)
+            ld b, 6
+            ld e, 0
+.y:         ld a, [hl]
+            and a
+            jr z, .yn
+            add a, d
+            sub 16
+            cp e
+            jr c, .yn
+            ld e, a
+.yn:        inc hl
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .y
+            pop hl
+            ld a, e                         ; past line 64: all six off
+            cp 65
+            jr c, .k
+            push hl
+            ld b, 6
 .h:         ld [hl], 0
             inc hl
             inc hl
@@ -772,6 +802,12 @@ tall_open:  ld a, 64
             inc hl
             dec b
             jr nz, .h
+            pop hl
+.k:         ld a, l
+            add a, 24
+            ld l, a
+            dec c
+            jr nz, .m
             ret
 tall_close: ld b, $FF
             call b_hand
