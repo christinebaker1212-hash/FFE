@@ -567,3 +567,13 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   messages is still shown, now in pages: the member's name on the first line and up to three of its growth
   lines under it, each page held for the message time (Battle Speed), then the next. Gil and items found keep
   their own lines before and after.
+- **B3 / section 3, for the owner to choose (nothing built)** (2026-12-01): a sheet of mock-ups drawn over real
+  FF2 battle frames captured in SameBoy from the user's ROM (scratch only, never committed): 0 FF2 today;
+  1-3 FF3-style popping damage numbers (rise, drop, rest); 4 MISS! over the target; 5 green healing numbers;
+  6 gold CRITICAL! with the number and a small "n HITS" label; 7 the quiet message window (only what numbers
+  cannot show); 8 dart and flinch; 9 enemies flashing as they act; 10 FF1's death in sliding strips (FF2 fades
+  them); 11 one swing per hit with the weapon put away after; 12 the party walking in / running off. Also for
+  the owner, not drawn: the remake's attack timing, a top window for spell names and a bottom target-name
+  window (B1 items that change the approved layout), water animation / reflections in towns, Optimize,
+  SELECT showing another member, secret codes, Bestiary rewards. FF2's own animations, deaths, shoves and
+  bubbles stay until the owner picks.
