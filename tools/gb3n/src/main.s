@@ -519,23 +519,21 @@ wait_vbl:   ld a, [bv_on]                   ; (battle: the windows' changed rows
             pop hl
             pop de
             pop bc
-.w0:        xor a
+.w0:        ld a, $10                       ; (FF1's [50]: the soft reset from every frame wait,
+            ldh [rP1], a                    ;   fades and cutscenes included - A + B + Start +
+            ldh a, [rP1]                    ;   Select held; before the wait: after it, it made
+            ldh a, [rP1]                    ;   the return a line later, and the battle's V-Blank
+            ldh a, [rP1]                    ;   windows - btlwipe.s mw_vbl, water.s vc_win - were
+            and $0F                         ;   missed for good)
+            jr z, soft_rst
+            ld a, $30
+            ldh [rP1], a
+            xor a
             ldh [vbl_flag], a
 .w:         halt
             ldh a, [vbl_flag]
             and a
             jr z, .w
-            ld a, $10                       ; (FF1's [50]: the soft reset from every frame wait,
-            ldh [rP1], a                    ;   fades and cutscenes included - A + B + Start +
-            ldh a, [rP1]                    ;   Select held)
-            ldh a, [rP1]
-            ldh a, [rP1]
-            and $0F
-            jr z, soft_rst
-            ld a, $30
-            ldh [rP1], a
-            ld a, 1
-            and a
             ret
 
 ; ---- V-Blank: OAM, scroll, queued metatiles
@@ -609,7 +607,6 @@ vblank:     push af
             ldh a, [vbl_cnt]                ; (a V-Blank count: the cutscenes' pacing)
             inc a
             ldh [vbl_cnt], a
-            call pt_tick                    ; (the play time)
             pop af
             ldh [rVBK], a
             pop hl
@@ -618,11 +615,29 @@ vblank:     push af
             pop af
             reti
 
+; the play time (FF1's [22]): FF3's unused save bytes $6038-$603C - ticks, seconds, minutes, hours
+; (16 bits) - counted by the music's timer (snd.s snd_tmr, 60.0988 a second: 60 ticks a second, 61
+; in each tenth, so 601 in ten seconds - real time within 0.002 %; not in the V-Blank, whose end it
+; made a line later), held while a save sums and copies the block (save.s sv_write); a value out of
+; range (an old save) just rolls over
 pt_tick:    ld a, [pt_hold]
             and a
             ret nz
-            ld hl, PT_F
-            ld b, 3
+            ld hl, PT_F + 1
+            ld a, [hl-]                     ; (seconds mod 10 = 9: 61 ticks)
+.m:         sub 10
+            jr nc, .m
+            inc a
+            ld b, 60
+            jr nz, .t
+            inc b
+.t:         inc [hl]
+            ld a, [hl]
+            cp b
+            ret c
+            ld [hl], 0
+            inc l
+            ld b, 2
 .l:         inc [hl]
             ld a, [hl]
             cp 60
@@ -2200,9 +2215,6 @@ mp_w:       inc a
             ret
 section wram, $C393
 m_place:    ds 1
-; the play time (FF1's [22]): FF3's unused save bytes $6038-$603C - frames, seconds, minutes, hours
-; (16 bits) - counted by the V-Blank (59.73 a second: a frame of 60 is a V-Blank), held while a save
-; sums and copies the block (save.s sv_write); a value out of range (an old save) just rolls over
 section wram, $C3E5
 pt_hold:    ds 1
 ; (load_map .gfx, a load during play) the screen black, and its tile copies by H-Blank DMA too (main.s

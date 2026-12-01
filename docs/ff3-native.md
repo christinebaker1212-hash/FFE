@@ -962,7 +962,7 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
 
   - Section 1, more (2026-12-01, later): the target windows show "<item> xN" (long names cut with ".") or the caster's
     "MP cur/max" for the spell's level (Modern: the pool; `itm.s im_tcnt`, `mgm.s mgm_tmp`), redrawn after each use;
-    play time on the main menu (`main.s pt_tick`: the V-Blank counts frames into FF3's unused save bytes $6038-$603C,
+    play time on the main menu (`main.s pt_tick`: the music timer's ticks into FF3's unused save bytes $6038-$603C,
     held while a save sums and copies; the Gil window joined to the commands by a divider for Gil / Capacity / Time /
     place; a 4-line place drops Capacity as before; the file screen has no free row for it); parked vehicles already
     anchored (their y + SCY constant through a step); boarding as FF1 [61]: the party walks into the ship / canoe (the
@@ -971,8 +971,15 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     `vehx.s veh_sink`; veh_a moved to CODE10 for bank 0 room); sound: FF3's GB sweep was already off (the NES
     sweep runs in software), the map song already continues through menus and dialogue; pulse volume changes by
     zombie-mode steps instead of restarts (FF1's rule and boot test: `snd.s out_pulse`, `cfgs.s boot_snd`); the music
-    at the NES's 60.0988 Hz from the timer (`snd.s snd_tmr`: TMA 120 + 40/128; ticks from line 124 held to the line
-    handler's sound point; measured tempo ratio 1.0066 against the old build); silent mending of impossible records on
+    at the NES's 60.0988 Hz from the timer (`snd.s snd_tmr`: TMA 120 + 5/16; the timer only counts ticks, the sound
+    still runs at the line handler's point, line 47, once per tick counted - now and then twice; measured tempo ratio
+    1.0066 against the old build). Regression found and fixed the same day: a first version ran the sound from the
+    timer at any line; a sound frame takes up to 76 lines with the gradient's line interrupts, so it ran into the
+    V-Blank, and the play-time tick in the V-Blank plus the soft-reset check after the halt made wait_vbl return a
+    line later (148): the battle's tile copies (`water.s vc_win`, lines 144-147) and the monster crumble
+    (`btlwipe.s mw_vbl`) waited for good - fights stalled after the first hit. Now the reset check is before the
+    halt, the play time counts the timer's ticks (601 in 10 s: within 0.002 % of real time, checked 100.0 s over
+    5973 frames), and mw_vbl takes lines 144-151 (each tile copy checks line 152); silent mending of impossible records on
     every load (`mpx.s sv_mend`: job, level, job levels, HP / max HP, Dead with HP, HP 0 alive, charges; the title's
     file load had not clamped MP either); the soft reset from every frame wait (fades, cutscenes), the buttons let go
     before the restart, opposite directions filtered (`main.s wait_vbl / soft_rst / read_pad`); Lot Check wording

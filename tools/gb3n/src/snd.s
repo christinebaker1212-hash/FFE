@@ -94,12 +94,18 @@ snd_frame:  ld a, [snd_on]
             ret
 
 ; the timer (FF1's [30]): the music at the NES's 60.0988 Hz, not the GB's 59.73 (8192 Hz / 136.31:
-; TMA 120, one count more when the fraction carries - 40/128 a tick, in snd_tv bits 1-7). A tick from
-; line 124 on is held back (snd_tv bit 0) to the line handler's sound point (text.s stat_isr, line
-; 47; wipe.s during the encounter transition): the V-Blank's copies are never held up. The sound
-; runs with the interrupts on (the V-Blank and the window gradient's lines go first)
+; TMA 120, one count more when the fraction carries - 5/16 a tick, snd_tv bits 4-7 by adds of 80).
+; The timer only counts the ticks (snd_tv bits 0-1, two at most); the sound itself still runs at the
+; line handler's sound point (text.s stat_isr, line 47; wipe.s during the encounter transition), once
+; for each tick counted - now and then twice - so nothing new interrupts the frame: run from the timer
+; at any line, a sound frame (up to 76 lines with the gradient's line interrupts) ran into the V-Blank
+; and the battle's tile copies (water.s vc_win) missed theirs for frames on end. With the LCD off (no
+; line handler) the timer runs it at once.
 snd_tmr:    push af
             push hl
+            push bc
+            call pt_tick                    ; (the play time: main.s)
+            pop bc
             ld hl, snd_tv
             ld a, [hl]
             add a, 80
@@ -107,11 +113,15 @@ snd_tmr:    push af
             ld a, 120
             sbc a, 0
             ldh [rTMA], a
-            ldh a, [rLY]
-            cp 124
-            jr c, .now
-            set 0, [hl]
-            pop hl
+            ldh a, [rLCDC]
+            bit 7, a
+            jr z, .now
+            ld a, [hl]
+            and 3
+            cp 2
+            jr nc, .x
+            inc [hl]
+.x:         pop hl
             pop af
             reti
 .now:       ei
@@ -124,10 +134,12 @@ snd_tmr:    push af
             pop af
             ret
 snd_dq:     ld hl, snd_tv
-            bit 0, [hl]
+            ld a, [hl]
+            and 3
             ret z
-            res 0, [hl]
-            jp snd_frame
+            dec [hl]
+            call snd_frame
+            jr snd_dq
 
 ; play song A (FF3: $7F43 = A, $7F42 = 1; the driver takes the song's bank when it starts it)
 snd_song:   ld [S43], a
@@ -1899,9 +1911,9 @@ o_ch:       ds 1
 o_hi:       ds 1
 o_lastv:    ds 4
 section wram, $C3E7
-snd_zmb:    ds 1
+snd_zmb:    ds 1                            ; 1: zombie-mode volume steps work (cfgs.s boot_snd)
 section wram, $C30F
-snd_tv:     ds 1                            ; bit 0: a tick held back; bits 1-7: the fraction                            ; 1: zombie-mode volume steps work (cfgs.s snd_ztest)
+snd_tv:     ds 1                            ; bits 0-1: ticks counted; bits 4-7: the fraction
 
 section wram, $C3A0
 o_per:      ds 4                            ; the pulses' NES periods (CH1, CH2)

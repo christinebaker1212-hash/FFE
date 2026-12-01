@@ -121,14 +121,14 @@ mon_wipe:   call mp_blank
             ldh [rSVBK], a
             ret
 
-; the V-Blank's start (lines 144-147), WRAM 7 after
+; the V-Blank (lines 144-151: each tile's copy checks line 152 itself), WRAM 7 after
 mw_vbl:     ld a, 3
             ldh [rSVBK], a
             call wait_vbl
             ldh a, [rLY]
             cp 144
             jr c, mw_vbl
-            cp 148
+            cp 152
             jr nc, mw_vbl
             ld a, 7
             ldh [rSVBK], a
