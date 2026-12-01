@@ -918,3 +918,27 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
   - Checks: strict SameBoy checker and VRAM/OAM checker 0 over the menus, sub-screens, battle lists; GDMA / H-Blank DMA
     checks clean; Lot Check 13/13; the Color-only screen on DMG / SGB.
   - Not instant yet: a battle list's new page takes ~15 frames to draw (the small-font renderer, one clean step).
+
+### 2026-12-01, the owner's FF1-polish list and MP options: plan (in progress)
+The owner's order (after the ten-point list): FF1's polish carried over (`docs/ff1-polish-for-ff3.md`), the MP options,
+battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working order and state:
+  1. **Room**: CODE11 / CODE13 are full; the ROM goes to 4 MB (banks 128+; MBC5's low bank register already reaches
+     255). A new bank CODE15 carries Config (moved out of CODE11) and the new screens on its own copy of the UI (as
+     CODE13), and the MP helpers.
+  2. **MP modes** (save byte $6012: 0 Classic, 1 Adjusted, 2 Modern; Config's Game page and a Game Style screen at New
+     Game):
+     - Modern: one pool per member ($6030 + 2 m, 16 bits); max = sum over levels of FF3's own max charges x FF1's level
+       weights 4 6 11 11 21 23 32 40, capped 999 (worked out when needed, so job changes and level ups follow FF3);
+       spell costs by FF1 Dawn of Souls equivalent (`tools/gb3n/modern_mp3.py`), else the level weight; switching
+       converts in proportion; "Cost n", "MP cur/max", "Not enough MP."; inns / Elixir fill it, Ether by its charges x
+       the weights.
+     - Adjusted: FF3's per-level charges, but each level's max from the DS remake's job tables (Steam guide "Final
+       Fantasy III Jobs' Stats Guide", stored in `tools/gb3n/ds_mp.py` with its source; rows every 10 levels,
+       interpolated). The guide's tables cover Red / White / Black Mage, Scholar, Evoker, Summoner, Magus, Sage, Devout;
+       its Devout table equals its Magus table and its Summoner table its Evoker table (copy slips in the guide?), its
+       Sage row 80 is the Magus row and Magus row 90 has a 19 between 23 and 32: such rows are interpolated and noted.
+       Jobs without a table keep FF3's charges (asked the owner).
+  3. Section 1 items not yet in FF3 (typewriter, instant box, balanced pages, facing, banner / play time, rows ahead,
+     vehicles, repeated heals, "no effect" for spells, palette path, sound fixes, save mending, soft reset, wording).
+  4. Section 2 adaptations, battle B1, B3 mock-ups (waiting for the owner), section 4 bug search.
+  5. Bestiary Strategy pages.
