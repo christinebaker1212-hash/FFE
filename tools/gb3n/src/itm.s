@@ -255,7 +255,7 @@ im_tuse:    ld a, [it_cur]
             add a, b
             add a, 5
             ld c, a
-            ld b, 5
+            ld b, 6
             call u_hand
             call wait_vbl
             call u_keys
@@ -487,9 +487,9 @@ im_tmem:    ld a, [mn_mem + 1]
             ld [de], a
             ld a, UP_WHITE
             ld [u_pal], a
-            ld a, [im_k]
-            ld c, a
-            ld b, 5
+            ld a, [im_k]                    ; (the name at cell 6: the hand before it clear of the
+            ld c, a                         ;   picture - at 5 it sat on the picture's edge)
+            ld b, 6
             ld hl, mn_buf
             call u_text
             ld a, [mn_t]                    ; HP cur / max

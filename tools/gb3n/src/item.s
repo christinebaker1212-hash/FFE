@@ -518,6 +518,24 @@ it_effect:  ld a, [m_ch]
             cp $40
             ccf
             ret c                           ; (dead / stone: not used)
+            push hl                         ; (HP full: not used either - FF1's convenience, as
+            ld a, l                         ;   FF3 keeps a cure item with nothing to cure; FF3
+            add a, $0A                      ;   used a Potion up on a member at full HP)
+            ld l, a
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            cp c
+            jr nz, .go
+            ld a, [hl]
+            cp d
+            jr nz, .go
+            pop hl
+            scf
+            ret
+.go:        pop hl
             ld a, b
             jp heal_item
 .hi:        cp $A7

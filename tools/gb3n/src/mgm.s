@@ -446,7 +446,7 @@ mgm_thand:  ld a, [mgm_all]
             add a, b
             add a, 5
             ld c, a
-            ld b, 5
+            ld b, 6                         ; (the names at cell 6: itm.s im_tmem)
             jp u_hand
 .all:       ld hl, oam_buf + 4 * 24
             ld a, 1
@@ -459,7 +459,7 @@ mgm_thand:  ld a, [mgm_all]
             add a, a
             add a, a
             ld c, a
-            ld b, 5 * 8
+            ld b, 6 * 8
             push hl
             call u_handh
             pop hl
@@ -469,7 +469,7 @@ mgm_thand:  ld a, [mgm_all]
             inc a
             cp 4
             jr nz, .h
-            ld bc, $0505
+            ld bc, $0605
             jp u_hand
 mgm_hoffs:  call u_hoff
 mgm_poff:   ld hl, oam_buf + 4 * 24         ; (the parked / extra hands off)
