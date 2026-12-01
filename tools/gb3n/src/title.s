@@ -124,8 +124,8 @@ sus_load:   call sus_on
 .pd:        ld a, [opt_spd]
             ld [msg_speed], a
             call sus_off
-            ld a, CODE15                    ; (MP within its mode's max: mpx.s)
-            ld hl, mpx_clampall
+            ld a, CODE15                    ; (impossible records mended, MP within its mode's
+            ld hl, sv_mend                  ;   max: mpx.s)
             jp far_call
 
 ; the prophecy's next byte from bank CODE10 (HL + 1)
@@ -471,6 +471,9 @@ tl_load:    ld a, 1                         ; song 1 (3D/BA4E; still playing aft
             call sram_off
             ld a, [opt_spd]
             ld [GS + $10], a
+            ld a, CODE15                    ; (impossible records mended, MP within its mode:
+            ld hl, sv_mend                  ;   mpx.s)
+            call far_call
             ld a, 1
             ret
 .inv:       call sram_off

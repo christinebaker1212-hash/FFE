@@ -270,6 +270,123 @@ mpx_clamp:  ldh [mp_m], a
             ldh a, [mp_v + 1]
             ld [hl], a
             ret
+; a file or suspend point just loaded (FF1's [68]): impossible records mended silently, by FF3's
+; limits - a job id past 21 (the Onion Knight), a level past 99, a job level past 99 (its count past
+; 99), max HP past 9999, HP past max, Dead with HP left (0), HP 0 but not Dead or Stone (Dead), a
+; level's charges past its max (max 99) - then MP within its mode's max (mpx_clampall)
+sv_mend:    xor a
+.m:         push af                         ; (A = the member's offset, $40 m)
+            ld l, a
+            ld h, high(GS + $100)
+            ld a, [hl]                      ; job
+            cp 22
+            jr c, .j
+            ld [hl], 0
+.j:         inc l
+            ld a, [hl]                      ; level - 1
+            cp 99
+            jr c, .lv
+            ld [hl], 98
+.lv:        ld a, l
+            add a, $10 - 1                  ; the job level, its count ($6110 / $6111)
+            ld l, a
+            call .jl
+            ld a, l
+            add a, $0E - $11                ; max HP: 9999 at most (HL at the job level's count)
+            ld l, a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, c
+            sub low(10000)
+            ld a, b
+            sbc high(10000)
+            jr c, .mx
+            ld [hl], high(9999)
+            dec l
+            ld [hl], low(9999)
+            inc l
+            ld bc, 9999
+.mx:        ld a, l
+            sub $0F - $0C                   ; HP: max at most
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, c
+            sub e
+            ld a, b
+            sbc d
+            jr nc, .hp
+            ld [hl], b
+            dec l
+            ld [hl], c
+            inc l
+            ld d, b
+            ld e, c
+.hp:        ld a, l
+            and $C0
+            or 2
+            ld l, a                         ; (status)
+            ld a, d
+            or e
+            jr z, .h0
+            bit 7, [hl]                     ; Dead with HP left: HP 0
+            jr z, .mp
+            ld a, l
+            add a, $0C - 2
+            ld l, a
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            jr .mp
+.h0:        ld a, [hl]                      ; HP 0, not Dead or Stone: Dead
+            and $C0
+            jr nz, .mp
+            set 7, [hl]
+.mp:        ld a, l
+            and $C0
+            or $30
+            ld l, a
+            ld b, 8
+.c:         ld a, [hl+]                     ; a level's charges: max 99, cur at most max
+            ld c, a
+            ld a, [hl]
+            cp 100
+            jr c, .c1
+            ld a, 99
+            ld [hl], a
+.c1:        cp c
+            jr nc, .c2
+            dec l
+            ld [hl+], a
+.c2:        inc l
+            dec b
+            jr nz, .c
+            pop af                          ; (the job levels of all 22 jobs: $6210 + $40 m + 2 j)
+            push af
+            or $10
+            ld l, a
+            inc h
+            ld b, 22
+.k:         call .jl
+            inc l
+            dec b
+            jr nz, .k
+            pop af
+            add a, $40
+            jr nz, .m
+            jp mpx_clampall
+.jl:        ld a, [hl]                      ; HL: a job level (99 at most), then its count
+            cp 100                          ;   (99 at most); HL at the count
+            jr c, .j1
+            ld [hl], 99
+.j1:        inc l
+            ld a, [hl]
+            cp 100
+            ret c
+            ld [hl], 99
+            ret
 ; the whole party: mpx_fill / mpx_clamp
 mpx_fillall: ld hl, mpx_fill
             jr mpx_all
