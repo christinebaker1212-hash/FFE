@@ -84,6 +84,9 @@ dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect
                             ;   its fades lighten to white
 pad_aon:    ds 1            ; 1: A held repeats (battle selections: 18 frames, then every 6th)
 pad_arc:    ds 1            ;   frames A has been held
+tg_what:    ds 1            ; the target window's bottom row: 0 none, 1 the caster's MP, 2 the item's count
+it_slot:    ds 1            ; the bag slot being used up (items used again and again)
+scr_hold:   ds 1            ; 1: scr_show only builds (a screen rebuilt under a window drawn next)
 section wram, $D300
 ext_page:   ds $100         ; the native game's own part of a save (Config, keyword memory, Bestiary, ...)
 

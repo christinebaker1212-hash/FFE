@@ -84,9 +84,10 @@ magic_run:  ld [mg_k], a
 .done:      ld a, $FF
             ld [mg_sel], a
             jp .draw
-.cast:      ld a, $FF
+.cast:      call mg_cast                    ; (the parked hand stays while the target is chosen)
+            ld a, $FF
             ld [mg_sel], a
-            call mg_cast
+            call tg_hoff
             jp .draw
 
 ; keep mg_cur inside the shown rows; NZ when mg_top changed
@@ -428,21 +429,39 @@ mg_cast:    ld a, [mg_cur]
             cp SP_ESUNA
             jr z, .esuna
             jp snd_err                      ; (Teleport / Dejon: with the field)
-.cure:      call pick_target
-            ret c
-            call cure_cast
-            jr c, .cure
-            jp mg_spent
-.raise:     call pick_target
-            ret c
-            ld a, $80
+.cure:      ld hl, cure_cast                ; (cast again and again while the MP lasts; the
+            jr .go                          ;   target window stays, FF1's rule; refused: an
+.raise:     ld a, $80                       ;   error sound, choose again)
             ld [mg_mask], a
-            call raise_cast
-            jr c, .raise
-            jp mg_spent
-.esuna:     call pick_target
-            ret c
-            ld a, [mg_lvl]                  ; mask: table[level + 1] (all) / [level + 2] (one)
+            ld hl, raise_cast
+            jr .go
+.esuna:     ld hl, mg_esuna
+.go:        ld a, l
+            ld [mg_fn], a
+            ld a, h
+            ld [mg_fn + 1], a
+            ld a, 1
+            ld [tg_what], a
+            call pick_target
+.t:         jr c, .q
+            ld hl, mg_fn
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call .jp
+            jr c, .no
+            call mg_spent
+            call mg_again
+            jr c, .q
+.no:        call c, snd_err
+            call tg_loop
+            jr .t
+.q:         xor a
+            ld [tg_what], a
+            ret
+.jp:        jp hl
+; Esuna on mg_tgt (mask by level and target count); carry: refused
+mg_esuna:   ld a, [mg_lvl]                  ; mask: table[level + 1] (all) / [level + 2] (one)
             inc a
             ld b, a
             ld a, [mg_tgt]
@@ -457,9 +476,36 @@ mg_cast:    ld a, [mg_cur]
             inc h
 .en:        ld a, [hl]
             ld [mg_mask], a
-            call cleanse_cast
-            jr c, .esuna
-            ; fall through
+            jp cleanse_cast
+
+; after a cast: carry if the MP no longer covers another, else the screen rebuilt in place with
+; the target window over it (the new HP and MP shown)
+mg_again:   ld a, [mg_k]
+            call rec_k
+            ld de, 12
+            add hl, de
+            ld a, [mg_lvl]
+            inc a
+            ld b, a
+            ld a, [hl+]
+            sub b
+            ld a, [hl]
+            sbc a, 0
+            ret c
+            ld hl, mg_draw
+; HL = the screen's builder: rebuilt under the target window, shown in place
+tg_again:   ld a, 1
+            ld [scr_hold], a
+            call .jp
+            xor a
+            ld [scr_hold], a
+            call tg_hand
+            ld a, 2
+            ld [scr_quiet], a
+            call tg_draw
+            and a
+            ret
+.jp:        jp hl
 ; the cast went through: MP - (level + 1), exp + 2, level up at 100 (0E/AC85)
 mg_spent:   ld a, [mg_k]
             call rec_k
@@ -839,6 +885,7 @@ div16_8:    ld hl, 0
 ; ---- the target: a window over the list with each member's name and HP, and 'All' (0E/AE08);
 ; A -> mg_tgt (0-3, 4 all), B -> carry
 pick_target: call tg_draw
+tg_loop:
 .l:         call wait_frame
             ld a, [pad_new]
             ld b, a
@@ -907,7 +954,11 @@ tg_prev:    ld c, 5
             dec c
             jr nz, .l
             ret
-tg_hand:    ld a, [tg_cur]                  ; rows 8 + 2 k (all: row 16)
+tg_hand:    ld a, [tg_cur]                  ; rows 8 + 2 k; All: a hand on every member (FF1's rule)
+            cp 4
+            jr z, .all
+            call tg_hoff
+            ld a, [tg_cur]
             add a, a
             add a, 8
             add a, a
@@ -917,6 +968,80 @@ tg_hand:    ld a, [tg_cur]                  ; rows 8 + 2 k (all: row 16)
             ld c, a
             ld b, 23
             jp hand_at
+.all:       xor a
+.m:         push af
+            ld e, a
+            add a, a
+            add a, 8
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            ld b, 23
+            ld a, e
+            push bc
+            call mem_here
+            pop bc
+            jr z, .h
+            ld b, $FF
+.h:         pop af
+            push af
+            and a
+            jr nz, .x
+            call hand_at
+            jr .n
+.x:         inc a                           ; (members 1-3: OAM 8-19; OAM 4-7 the parked hand)
+            swap a
+            add a, low(oam_buf)
+            ld l, a
+            ld h, high(oam_buf)
+            call handx_at
+.n:         pop af
+            inc a
+            cp 4
+            jr nz, .m
+            ret
+; the extra hands (OAM 8-19) hidden
+tg_hoff:    ld b, $FF
+            ld hl, oam_buf + 32
+            call handx_at
+            ld b, $FF
+            ld hl, oam_buf + 48
+            call handx_at
+            ld b, $FF
+            ld hl, oam_buf + 64
+            jp handx_at
+; the bottom row: the caster's MP (tg_what 1) or the item and how many the bag holds (2)
+tg_info:    ld a, [tg_what]
+            and a
+            ret z
+            dec a
+            jr nz, .it
+            ld hl, s_mp
+            ld b, 100
+            ld c, 16
+            ld a, S_DIM | S_COND
+            call tx
+            ld a, [mg_k]
+            call rec_k
+            ld de, 12
+            add hl, de
+            ld b, 150
+            ld c, 16
+            ld a, S_WHITE | S_COND | S_RIGHT
+            jp tx_cm
+.it:        ld a, [it_item]
+            ld b, 40
+            ld c, 16
+            ld d, S_WHITE
+            call tx_name
+            call it_count
+            ld l, a
+            ld b, 150
+            ld c, 16
+            ld a, S_WHITE | S_COND | S_RIGHT
+            jp tx_xn
 tg_draw:    ld b, 3                         ; over the list: rows 6-17
             ld c, 6
             ld d, 17
@@ -966,7 +1091,8 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             ld c, 16
             ld a, S_WHITE
             call tx
-.na:        call scr_show
+.na:        call tg_info
+            call scr_show
             ld a, [tg_cur]                  ; (a present member, or All)
             cp 4
             jr z, .all
@@ -995,3 +1121,4 @@ tg_all:     db @"All", 0
 
 section wram, $D620
 mg_slot:    ds 1
+mg_fn:      ds 2            ; the spell's cast routine (cast again and again)

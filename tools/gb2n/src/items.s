@@ -89,9 +89,10 @@ items_run:  ld a, $FF
 .done:      ld a, $FF
             ld [it_sel], a
             jp .draw
-.use:       ld a, $FF
+.use:       call it_use                     ; (the parked hand stays while the target is chosen)
+            ld a, $FF
             ld [it_sel], a
-            call it_use
+            call tg_hoff
             jp .draw
 
 ; A = slot -> HL = save_page + $60 + slot
@@ -242,18 +243,36 @@ it_use:     ld a, [it_cur]
             cp 4
             jr nz, .ct
             jr .gone
-.one:       ld a, $FF
-            ld [tg_noall], a
+.one:       ld a, $FF                       ; (used again and again while the bag holds another:
+            ld [tg_noall], a                ;   the target window stays, FF1's rule; refused: an
+            ld a, 2                         ;   error sound, choose again)
+            ld [tg_what], a
+            ld a, [it_cur]
+            ld [it_slot], a
             call pick_target
-            push af
-            xor a
-            ld [tg_noall], a
-            pop af
-            ret c
+.o1:        jr c, .oq
             call tgt_rec
             ld a, [it_item]
             call item_effect
-            jr c, .one                      ; (refused: choose again)
+            jr c, .ore
+            ld a, [it_slot]
+            call inv_ptr
+            ld [hl], 0
+            call it_count                   ; another in the bag: it is the next one used
+            and a
+            jr z, .oq
+            ld a, b
+            ld [it_slot], a
+            ld hl, it_draw
+            call tg_again
+            jr .o2
+.ore:       call snd_err
+.o2:        call tg_loop
+            jr .o1
+.oq:        xor a
+            ld [tg_noall], a
+            ld [tg_what], a
+            ret
 .gone:      ld a, [it_cur]
             call inv_ptr
             ld [hl], 0
@@ -302,6 +321,26 @@ it_use:     ld a, [it_cur]
 .learn:     ld a, [it_item]
             ld [hl], a
             jr .gone
+
+; A = how many slots of the bag hold it_item, B = the first of them
+it_count:   ld hl, save_page + $60
+            ld bc, $FF00 + 32
+            ld e, 0
+.l:         ld a, [it_item]
+            cp [hl]
+            jr nz, .n
+            inc e
+            ld a, b
+            cp $FF
+            jr nz, .n
+            ld a, 32
+            sub c
+            ld b, a
+.n:         inc hl
+            dec c
+            jr nz, .l
+            ld a, e
+            ret
 
 ; HL = record 1, A = item ($10-$1A): FF2's effect (0E/A9AA); carry when it does nothing
 item_effect: sub $10

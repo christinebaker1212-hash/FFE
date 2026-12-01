@@ -421,3 +421,15 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   darkest colour, so the old way showed whole blue frames between the field and the menu. Found on the way:
   the mask routine lost its mode across the queue wait (`sgb_tick` takes L), so the screen stayed black.
   Checked: field -> menu -> field, field -> battle (scratch `pol/fadecap2.py`, `pol/btlcap.py`).
+- **Holding A in battle** (2026-12-01): selects quickly, 18 frames then every 6th (`pad_aon` on from
+  `bt_main` to `bs_leave`; the menus keep single presses).
+- **Main menu HP** (2026-12-01): under a quarter or at 0, the HP numbers take the party window's accent ink
+  on the Color (pink, the colour FF2's menu already gives ailments) and grey on the plain Game Boy / SGB.
+- **Heals used again and again** (2026-12-01): Cure / Raise / Esuna from the Magic screen and items from the
+  Items screen keep the target window open; the screen under it is rebuilt off-screen (`scr_hold`) and shown
+  in place with the new HP; the bottom row shows "MP x/y" or "<item> xN". The bag's next item of the same kind
+  is used next; the window closes when the MP or the items run out, B goes back. All shows a hand on every
+  member, and they stay after each cast; the list's parked hand stays. FF2's rules decide what is refused:
+  Cure on a member at full HP (FF2's 0E/A600 check) gives the error sound and the window stays; a Potion at full
+  HP is used up, as in FF2. Found on the way: list text under a window drawn later painted into the window's
+  left cells (the target window over the Magic list); `dl_cover` now cuts such a text at the window's edge.

@@ -36,6 +36,7 @@ vw_item:    ds 2
 vw_tmp:     ds 5
 vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
 vw_cap:     ds 1            ; the tile after the last one usable (0: T_PRIV)
+vw_clip:    ds 1            ; the text's pen limit (a window over it; 0: none)
 
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
@@ -600,7 +601,13 @@ vw_tile:    push af
             jp vram_copy
 
 ; ---- a text item (HL = item): style -> colour, attribute, font; right-aligned: measured first
-vw_text:    inc hl
+vw_text:    push hl
+            ld de, 6
+            add hl, de
+            ld a, [hl]
+            ld [vw_clip], a
+            pop hl
+            inc hl
             ld a, [hl+]
             ld [vw_x], a
             inc hl
@@ -647,7 +654,14 @@ vw_text:    inc hl
             sub b
             inc a
             ld [vw_x], a
-.go:        ld a, [hl+]
+.go:        ld a, [vw_clip]                 ; (cut by a window over it)
+            and a
+            jr z, .g
+            ld b, a
+            ld a, [vw_x]
+            cp b
+            ret nc
+.g:         ld a, [hl+]
             and a
             ret z
             push hl

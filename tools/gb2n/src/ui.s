@@ -260,7 +260,8 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             ret
 
 ; the display list's items inside window (B, C, D, E) dropped (type 0): a window drawn over a screen
-; hides what it covers (an item's x: its first or, right-aligned, its last pixel)
+; hides what it covers (an item's x: its first or, right-aligned, its last pixel); a text on its rows
+; starting left of it is cut at its left edge (byte 6: the pen's limit)
 dl_cover:   push bc
             push de
             ld a, b                         ; pixels 8 x .. 8 (x + w) - 1, rows y .. y + h - 1
@@ -302,7 +303,7 @@ dl_cover:   push bc
             ld h, a
             ld a, b
             cp h
-            jr c, .n
+            jr c, .clip
             ld a, [tx_st]
             ld h, a
             ld a, b
@@ -311,6 +312,29 @@ dl_cover:   push bc
             pop hl
             push hl
             ld [hl], 0
+            jr .n
+.clip:      pop hl                          ; (left of it: a text not right-aligned is cut)
+            push hl
+            ld a, [hl]
+            dec a
+            jr nz, .n
+            inc hl
+            inc hl
+            inc hl
+            bit 3, [hl]
+            jr nz, .n
+            inc hl
+            inc hl
+            inc hl
+            ld a, [hl]
+            and a
+            jr z, .cs
+            ld b, a
+            ld a, [tx_x]
+            cp b
+            jr nc, .n
+.cs:        ld a, [tx_x]
+            ld [hl], a
 .n:         pop hl
             ld a, l
             add a, 8
@@ -383,7 +407,8 @@ tx_item:    ld a, [dl_n]
             ld a, [heap_p]
             ld [hl+], a
             ld a, [heap_p + 1]
-            ld [hl], a
+            ld [hl+], a
+            ld [hl], 0                      ; (no clip: dl_cover sets one)
             ret
 ; HL = E letters at most (a name in a record: $FF spaces at the end dropped), B, C, A as tx
 tx_n:       push af
@@ -456,6 +481,18 @@ tx_num24:   push af
             call gl_clear
             call gl_num24
             jr tx_gl
+; L = a count: 'xN' as tx (A style, B, C place)
+tx_xn:      push af
+            push bc
+            ld h, 0
+            push hl
+            call gl_clear
+            ld a, [s_x]
+            call gl_add
+            pop hl
+            call gl_num
+            jr tx_gl
+s_x:        db @"x", 0
 ; [HL] = current, [HL + 2] = maximum (16 bits): 'current/maximum'
 tx_cm:      push af
             push bc
@@ -789,7 +826,8 @@ hand_put:   ld hl, oam_buf
 
 ; ---- a second hand (choosing a pair: Magic, Items, Order) at pixel (B, C), B = $FF: hidden; OAM 4-7
 hand2_at:   ld hl, oam_buf + 16
-            ld a, b
+; a hand at B, C (B = $FF: hidden) in the OAM entries at HL (4 sprites)
+handx_at:   ld a, b
             cp $FF
             jr z, .hide
             ld d, 0
@@ -825,7 +863,10 @@ hand2_at:   ld hl, oam_buf + 16
 
 ; ---- show the built screen: a new one faded out first; its tiles drawn and the changed ones sent,
 ; the map sent, the Color's palettes and gradient, then faded in
-scr_show:   call sgb_menu                   ; (a Super Game Boy: the menus' colours)
+scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it before it shows)
+            and a
+            ret nz
+            call sgb_menu                   ; (a Super Game Boy: the menus' colours)
             ld a, [scr_quiet]
             and a
             call z, fade_out
