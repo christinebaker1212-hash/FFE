@@ -26,7 +26,13 @@ equip_run:  ld [eq_mk], a
             ret nz
             bit 0, b
             jr nz, .a
-            ld a, b
+            bit 2, b                        ; SELECT: Optimize (FF1's, FF2's values)
+            jr z, .ns
+            call eq_opt
+            ld a, 2                         ; (in place)
+            ld [scr_quiet], a
+            jr .draw
+.ns:        ld a, b
             and PAD_LEFT | PAD_RIGHT
             jr z, .ud
             ld a, [eq_mk]
@@ -91,6 +97,11 @@ eqs_draw:   call scr_new
             ld b, 150
             ld c, 1
             ld a, S_GOLD | S_RIGHT
+            call tx
+            ld hl, eq_sel                   ; (SELECT: Optimize)
+            ld b, 150
+            ld c, 4
+            ld a, S_DIM | S_COND | S_RIGHT
             call tx
             ld hl, eq_att                   ; Attack / Defense ($6118, $6129)
             ld b, 100
@@ -408,3 +419,188 @@ eq_lbls:    db @"Right hand", 0
             db @"Item", 0
             db @"Item", 0
 eq_rem:     db @"(empty)", 0
+
+eq_sel:     db @"SELECT Optimize", 0
+; ---- Optimize (FF1's convenience, FF2's rules decide): member eq_mk's slots filled from the bag by
+; FF2's own values (eq_menu): the right hand the weapon of the worn one's skill with the most Attack
+; (FF2's weapon skills grow by use; a bow only for a bow, as it takes both hands), then the left hand
+; (shields, beside a one-handed weapon), head, body and arms the piece with the most Defense + Evasion %
+; (FF2's armour weight lowers evasion, so the heaviest piece is not always best); a tie keeps what is
+; worn. An item leaves the bag for its slot and the worn one takes its place in the bag.
+eq_opt:     ld a, $1C                       ; right hand: the worn weapon's skill (FF2's skills grow
+            ld [eq_slot], a                 ;   by use: Optimize keeps the kind of weapon); a bow
+            call .rp                        ;   only for a bow; bare hands: any one-handed weapon
+            ld a, [hl]
+            ld e, $FF
+            ld b, $3A
+            ld c, $68
+            cp $3A
+            jr c, .rh
+            push af
+            call .wtype
+            ld e, a
+            pop af
+            cp $68
+            jr c, .rh
+            ld b, $68
+            ld c, $70
+.rh:        ld a, e
+            ld [eq_list + 3], a
+            ld a, $1C
+            call .slot
+            ld a, $FF
+            ld [eq_list + 3], a
+            ld a, $1D                       ; left hand: shields $31-$39 (with a one-handed weapon)
+            ld b, $31
+            ld c, $3A
+            call .slot
+            ld a, $19                       ; head $70-$79
+            ld b, $70
+            ld c, $7A
+            call .slot
+            ld a, $1A                       ; body $7A-$8D
+            ld b, $7A
+            ld c, $8E
+            call .slot
+            ld a, $1B                       ; arms $8E-$97
+            ld b, $8E
+            ld c, $98
+            call .slot
+            ld a, SFX_OK
+            ld [sfx_req], a
+            ld a, [eq_mk]
+            jp eq_menu
+; slot A (record 1 offset), items B .. C - 1: the best bag item swapped in (if better than the worn)
+.slot:      ld [eq_slot], a
+            ld a, b
+            ld [eq_lc], a                   ; (the range: eq_lc .. eq_n - 1 for the moment)
+            ld a, c
+            ld [eq_n], a
+            ld a, [eq_slot]                 ; the left hand: a shield or nothing, beside a one-handed
+            cp $1D                          ;   weapon or none (a bow keeps it free; a second weapon
+            jr nz, .go                      ;   held there stays: FF2's two-weapon fighting)
+            call .rp
+            ld a, [hl]
+            cp $3A
+            ret nc
+            dec hl                          ; (the right hand's item)
+            ld a, [hl]
+            cp $68
+            jr c, .go
+            cp $70
+            ret c
+.go:        call .score                     ; the worn piece's score
+            ld [eq_list], a                 ; best score
+            ld a, $FF
+            ld [eq_list + 1], a             ; best bag slot ($FF: the worn)
+            xor a
+.b:         ld [eq_list + 2], a             ; bag slot i
+            ld hl, save_page + $60
+            add a, l
+            ld l, a
+            jr nc, .b1
+            inc h
+.b1:        ld a, [hl]
+            ld e, a
+            ld a, [eq_lc]
+            dec a
+            cp e
+            jr nc, .nx
+            ld a, [eq_n]
+            dec a
+            cp e
+            jr c, .nx
+            ld a, [eq_list + 3]             ; (the right hand: the same skill only)
+            cp $FF
+            jr z, .ty
+            ld d, a
+            ld a, e
+            call .wtype
+            cp d
+            jr nz, .nx
+.ty:        call .swap                      ; try it
+            call .score
+            ld e, a
+            call .swap                      ; back
+            ld a, [eq_list]
+            cp e
+            jr nc, .nx
+            ld a, e
+            ld [eq_list], a
+            ld a, [eq_list + 2]
+            ld [eq_list + 1], a
+.nx:        ld a, [eq_list + 2]
+            inc a
+            cp 32
+            jr nz, .b
+            ld a, [eq_list + 1]             ; the best: in for good
+            cp $FF
+            jr z, .x
+            ld [eq_list + 2], a
+            call .swap
+.x:         ld a, [eq_mk]
+            jp eq_menu
+; A = a weapon item -> A = its skill (FF2's weapon entry byte 0)
+.wtype:     push hl
+            push de
+            sub $30
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de                      ; 9 (item - $30)
+            ld de, PR_WEAPON
+            add hl, de
+            ld a, PROP_BANK
+            call far_byte
+            pop de
+            pop hl
+            ret
+; HL = the slot in member eq_mk's record 1
+.rp:        ld a, [eq_mk]
+            call rec_k
+            ld a, [eq_slot]
+            add a, l
+            ld l, a
+            ret nc
+            inc h
+            ret
+; the slot's item <-> bag slot eq_list + 2
+.swap:      call .rp
+            push hl
+            ld a, [eq_list + 2]
+            ld hl, save_page + $60
+            add a, l
+            ld l, a
+            jr nc, .s1
+            inc h
+.s1:        pop de
+            ld a, [de]
+            ld b, [hl]
+            ld [hl], a
+            ld a, b
+            ld [de], a
+            ret
+; -> A = the member's score for the slot: Attack (right hand) or Defense + Evasion % (capped 255)
+.score:     ld a, [eq_mk]
+            call eq_menu
+            ld a, [eq_mk]
+            call rec_k
+            ld a, [eq_slot]
+            cp $1C
+            jr nz, .ar
+            ld de, $18
+            add hl, de
+            ld a, [hl]
+            ret
+.ar:        ld de, $29
+            add hl, de
+            ld a, [hl+]
+            inc hl
+            add a, [hl]
+            ret nc
+            ld a, 255
+            ret

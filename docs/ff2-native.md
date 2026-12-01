@@ -589,3 +589,10 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   palettes with the file's colour at the same ramp step. Files never given a colour show FF2's blue; empty or
   damaged ones keep the screen's. Color only. Found on the way: the dialogue's buffers share the screen buffer's
   rows 0-10, so they are not scratch space for screen code.
+- **Optimize** (owner said yes, 2026-12-01; FF1 item 22): SELECT on the Equip screen. FF2's rules decide what
+  is best: the right hand takes the strongest weapon (most Attack) **of the worn weapon's skill** (FF2's skills
+  grow by use, so a bow user stays on bows and a sword user on swords; bare hands take any one-handed weapon);
+  the left hand takes a shield only beside a one-handed weapon or none, and a second weapon held there (FF2's
+  two-weapon fighting) stays; head, body and arms take the piece with the most Defense + Evasion %, both from
+  FF2's own `eq_update`, so armour weight counts. Ties keep what is worn; worn pieces go back into the bag.
+  Checked: Firion Longsword -> Mythril Sword (Attack 19 -> 26), Maria keeps her Longbow, Guy keeps two axes.
