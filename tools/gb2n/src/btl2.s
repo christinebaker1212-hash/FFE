@@ -41,6 +41,7 @@ c_look:     ds 4            ; FF2's graphics type (0 normal, 1 mini, 2 toad) | 4
 c_bub:      ds 4            ; the status bubble (0B/92E5: 0-6, $FF none)
 c_bld:      ds 4            ;   the one whose tiles are loaded
 bs_ntile:   ds 1            ; the monster tiles loaded (0 .. bs_ntile - 1; the next free one)
+bs_wlh:     ds 2            ; the windows shown (a sum of the window list: bs_wup)
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -108,6 +109,8 @@ bs_open:    xor a
             ld bc, 2 * T_PRIV
             xor a
             call memset
+            ld a, $FF                       ; (no windows shown yet)
+            ld [bs_wlh], a
             call bs_pals
             call bs_mtiles
             call bs_pinit
@@ -1552,13 +1555,73 @@ bs_cat:     ld a, BT_BANK
             ld [de], a
             ret
 ; the windows drawn: texts to tiles ($80-$DF), the Color's gradient, rows 12-17 -> the window layer
-bs_wup:     ld hl, smap + 32 * BS_WROW      ; the windows first without their texts (no old text
-            ld de, $9C00                    ;   shown on tiles being drawn again)
+bs_wup:     ld hl, wl_n                     ; the same windows as shown: their texts change in
+            ld b, 1 + 4 * WL_MAX            ;   place (the old ones stay up until the new are drawn:
+            ld de, 0                        ;   kept cells keep their tiles, new pictures go to tiles
+.h:         ld a, [hl+]                     ;   no cell shows)
+            add a, e
+            ld e, a
+            xor d
+            rlca
+            ld d, a
+            dec b
+            jr nz, .h
+            ld hl, bs_wlh
+            ld a, [hl+]
+            cp e
+            jr nz, .chg
+            ld a, [hl]
+            cp d
+            jr z, bs_wup2
+.chg:       ld a, d
+            ld [hl-], a
+            ld [hl], e
+            ld de, 0                        ; other windows: the text tiles shown now ($80-$DF in
+            ld hl, vw_cur + $10             ;   the last drawing) and every inner cell of the new
+            ld b, 12                        ;   windows fit in the 96: drawn in place too
+.pc:        ld a, [hl+]
+            ld c, 8
+.pb:        rlca
+            jr nc, .p0
+            inc de
+.p0:        dec c
+            jr nz, .pb
+            dec b
+            jr nz, .pc
+            ld a, [wl_n]
+            and a
+            jr z, .fit
+            ld b, a
+            ld hl, wl + 2
+.wi:        ld a, [hl+]                     ; w - 2 cells, h - 2 times
+            sub 2
+            ld c, a
+            ld a, [hl+]
+            sub 2
+            jr z, .wn
+            jr c, .wn
+.wr:        push af
+            ld a, e
+            add a, c
+            ld e, a
+            jr nc, .wc
+            inc d
+.wc:        pop af
+            dec a
+            jr nz, .wr
+.wn:        inc hl
+            inc hl
+            dec b
+            jr nz, .wi
+.fit:       ld a, d
+            and a
+            jr nz, .blank
+            ld a, e
+            cp $E0 - $80 + 1
+            jr c, bs_wup2
+.blank:     ld hl, smap + 32 * BS_WROW      ;   else shown first without their texts (no old text
+            ld de, $9C00                    ;   on tiles being drawn again)
             call bs_rows
-            ld hl, tsum + 2 * $80           ; (and every text tile sent again: never a tile kept
-            ld bc, 2 * ($E0 - $80)          ;   from an earlier message by a matching sum)
-            xor a
-            call memset
 bs_wup2:    ld a, $80
             ld [vw_base], a
             ld a, $E0
