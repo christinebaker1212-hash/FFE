@@ -336,3 +336,30 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Window frames in a dialogue after a visit to the world map were garbled (the world's 252-tile set
     overwrites the shared tiles $E0-$FE): every normal map load reloads them.
   - `rammap.py`: the effects' RAM is marked shared (battle only), 0 overlaps.
+- 2026-12-01 (later): **story progression, dialogue and RAM** (owner: "playable until the end, all
+  dialogue fixed, Lot Check"). Found with new checks (scratch tools, SameBoy):
+  - Talk scripts: the ops IFNPC / ADDU / REMOVE / END / NOP had no entries in `talk.s`'s table, so every
+    script using them jumped into code (Scott's Ring crashed; Tobul's Mythril, the Sunfire, the Wyvern
+    Egg, the mirror, the Dreadnought guard would have too). build.py now checks the table covers
+    talk.py's ops.
+  - Learn takes the keywords on the page shown, else the greeting, as FF2's 0E/933B ("nothing" only when
+    the greeting had none): Hilda's [Mythril] after the Ring could not be learned and the story stopped.
+  - The person's script data and answers sat under the screen buffer, where the Ask / Learn / Items
+    window is drawn: the answers to key items 5-11 were overwritten. Moved to $C2B8.
+  - The menus' cursor memory, the renderer's state and Status's growth snapshot sat under the battle's
+    random table ($D580-$D67F): after any battle Magic / Equip / Status showed a member made of random
+    bytes, and drawing in battle overwrote 21 of FF2's random numbers. All moved out; the growth hint
+    now really snapshots the base stats when a battle starts (it never did).
+  - A chest's battle 0 now starts (0F/EF6F); a talk's event or battle no longer replays when A is pressed
+    at nothing later.
+  - Dialogue pages end where a sentence (else a clause) does: mid-sentence page breaks 195 -> 37 (only
+    sentences longer than a page); names and keywords never wrap inside. Script fixes: Tobul (was
+    "Dobul"), stray periods before quotes, the Crystal's closing quotes, "It's over".
+  - Words shows who told you a word and where (`kwmem.py`: our names in the script's spellings, places
+    from the ROM's map links under their world-map entrances); Skills lists the weapons in hand; Magic
+    says "No spells learned".
+  - Checked: every keyword / key-item follow-up script (21, effects compared with the script simulated
+    on the state before); every person on all 256 maps asked all 16 keywords and shown all key items
+    (no crash, answers read); all 374 chests opened (bag / gil / battle as 0F/EF48); all 468 exit
+    groups on all 256 maps (each lands on a walkable cell); random play 30 000 frames on Color, plain
+    Game Boy and Super Game Boy with the strict checker: 0.
