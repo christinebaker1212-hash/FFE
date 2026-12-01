@@ -191,6 +191,7 @@ bs_open:    xor a
 
 ; ---- the battle over: fade out, the field takes over (it loads its map again)
 bs_leave:   xor a
+            ld [pad_aon], a
             ld [bub_on], a
             ld [dmg_spl], a                 ; (the plain Game Boy's split off)
             call bs_fadeout

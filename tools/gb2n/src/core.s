@@ -82,6 +82,8 @@ sv_k:       ds 1            ; file under the hand (kept)  (save.s)
 section wram, $D576           ; (free single bytes)
 dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect (FF2's flash), else
                             ;   its fades lighten to white
+pad_aon:    ds 1            ; 1: A held repeats (battle selections: 18 frames, then every 6th)
+pad_arc:    ds 1            ;   frames A has been held
 section wram, $D300
 ext_page:   ds $100         ; the native game's own part of a save (Config, keyword memory, Bestiary, ...)
 
@@ -726,16 +728,34 @@ read_pad:   push bc
             jr z, .h
 .r0:        xor a
             ld [pad_rep], a
-            ret
+            jr .ar
 .h:         ld a, [pad_rep]
             inc a
             ld [pad_rep], a
             cp 18
-            ret c
+            jr c, .ar
             sub 4
             ld [pad_rep], a
             ld a, [pad_new]
             or d
+            ld [pad_new], a
+.ar:        ld a, [pad_aon]                 ; (battle: A held selects quickly, FF1's rule)
+            and a
+            ret z
+            bit 0, b
+            jr nz, .ah
+            xor a
+            ld [pad_arc], a
+            ret
+.ah:        ld a, [pad_arc]
+            inc a
+            ld [pad_arc], a
+            cp 18
+            ret c
+            sub 6
+            ld [pad_arc], a
+            ld a, [pad_new]
+            or 1
             ld [pad_new], a
             ret
 

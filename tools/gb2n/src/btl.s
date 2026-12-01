@@ -258,7 +258,9 @@ battle_go:  ld [b_id], a
             ret
 
 ; ---- 0C/9028 battle main
-bt_main:    xor a                           ; FF2's battle equipment values (00/98A2, bit 7 set)
+bt_main:    ld a, 1                         ; (A held repeats in battle)
+            ld [pad_aon], a
+            xor a                           ; FF2's battle equipment values (00/98A2, bit 7 set)
 .eq:        push af
             FAR UI_BANK, eq_update
             pop af
