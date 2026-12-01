@@ -662,6 +662,10 @@ read_pad:   push bc
             and $0F
             cp $0F
             jr nz, .nsr
+.rl:        call .rd                        ; (the buttons let go first: none carried into the
+            ld a, [pad]                     ;   title, FF1's rule)
+            and a
+            jr nz, .rl
             ldh a, [is_cgb]                 ; (start reads A: $11 on a Color)
             and a
             ld a, $01
