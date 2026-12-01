@@ -611,5 +611,5 @@ rc_c:       ds 1
 rc_n:       ds 1
 rc_m:       ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
 
-section wram, $C3A0
+section wram, $C1C8
 prof_t:     ds 36                           ; (test builds' stage times)
