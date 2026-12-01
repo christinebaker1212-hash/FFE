@@ -200,8 +200,9 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
   star posts, item boxes (Super Ring, Shield, 1UP, Power Sneaker, Invincible Protect) [~ visuals of
   shield / invincibility / sneakers], ring loss on a hit [ ] (scattered rings), time over at 10 min
 - [x] Music and sound effects (our driver; title, levels, jingles) [~ objects' sounds]
-- [ ] SEGA screen, title (finger-wag Sonic, PRESS "A" BUTTON), menu (START / CONTINUE / GO TO ROOM),
-  intro animation, demo play
+- [~] SEGA screen [x] (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps) [ ] its voice
+  (8 kHz PCM), title menu [x] (START / GO TO ROOM; CONTINUE with a save [ ]), intro animation [ ]
+  (ShowTitleAnim), demo play [ ] (690 / 900 steps idle)
 - [ ] Pause (OPTION -> Start), reset (A + B + Start + Select, Lot Check)
 - [ ] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
   (continue screen; flowers in special stages give continues), CONTINUE from the save
@@ -210,7 +211,8 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 - [ ] Special stages (6, Sonic 2 style half-pipe: rings, bombs, 3 checkpoints, sparkling flowers =
   continues) through the big ring with 50 rings at an act 1 goal; Chaos Emeralds; the 7th from the
   LU boss; Chaotic Space only with all 7; good / bad endings, credits
-- [ ] Rooms ("GO TO ROOM"): Trial Room (Time Trial, Advanced: 50 rings to count; name entry;
+- [~] Rooms ("GO TO ROOM"): Room Select [x], Game Option [x] (values not saved yet), Puzzle Room menu [x];
+  Trial Room (Time Trial, Advanced: 50 rings to count; name entry;
   medals bronze / silver / gold / platinum), Ranking (personal / all-time best, replays, Data
   Initialize), Puzzle Room (96 photo pieces, 6 puzzles of 16: Build, View, Puzzle Initialize; 3
   puzzles unlock the Sound Test, 6 the Special Stage mode), Game Option (Easy / Normal, Time Out

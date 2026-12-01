@@ -178,6 +178,15 @@ work remaining, scope and plan. Commit and push it with the work.
   Then speed pass 3 (details in docs/spa-plan.md): the loop and the rest of NSI 2 without lag; lag 0
   on every level's bot minute but NSI 3 (1 frame); a collision shortcut that missed hits fixed.
   Next: Cosmic Casino onward, bosses, capsule, results, sound. Details: `docs/spa-plan.md` "Status".
+  Then (2026-12-01, owner: "complete the game ... exactly like the NGPC"): sound driver and music (our
+  own, from the Z80 driver's notes; every song from the owner's ROM); SEGA screen with the original's
+  palette blend, title menu (START / GO TO ROOM), Room Select, Game Option, Puzzle Room as on the NGPC
+  (screens composed at build time: palette states, row variants, 152 lines fitted to 144 by dropping
+  near-duplicate rows; additive fades a step each); rings in the NGPC's colours, the ring sparkle;
+  loads behind black with the display on (no white frames); a stack overrun and a V-Blank DMA overrun
+  fixed; screen data in banks 256+ (8 MB ROM). Next: the rooms' screens (Trial, Duel, puzzle Build /
+  View / Initialize), saves, then results / title cards / pause / game over, bosses, special stages,
+  ending, intro animation, SEGA voice, demo play. Checklist: `docs/spa-plan.md`.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
