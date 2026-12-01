@@ -515,3 +515,12 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   now?" (Yes / No, then a member). A replaced item is offered back at FF2's selling price (the shops buy at
   half, the same entry FF2's Sell uses). Colours: better in the accent green, worse in the window's grey
   (FF2's window palette has no red).
+- **Item quantity** (2026-12-01; FF1 item 14). FF2's bag decides: it holds one item per slot (32 slots), so a
+  consumable's count is capped by the free slots and by what the gil pays for (FF1's 99 owned does not
+  apply); up / down 1, right / left 10, the total shown, A buys them all (each into the bag's front as FF2's
+  buy does), B goes back. Weapons, armour and books stay one at a time.
+- **Magic shops** (2026-12-01; FF1 item 47's per-member status). FF2's learning rules decide (items.s / FF2's
+  0E book use): per member OK, Known (among its 16 spells), Full (no free slot) or Can't (dead, stone, toad,
+  forgotten: FF2 refuses then); SELECT on the list shows it, and after buying, "Learn it now?" teaches the
+  spell to a chosen member on the spot (the book used up; refused with the error sound). FF2's ROM has no
+  spell descriptions, so none were written: the status page stands in for the description window.
