@@ -27,6 +27,9 @@ cur_y:      ds 1
 ps_st:      ds 2            ; put_str: its row's first cell
 wl_n:       ds 1            ; windows drawn on the screen being built (the Color's gradient)
 wl:         ds 4 * WL_MAX   ;   x, y, w, h each
+section wram, $CFF6
+scr_hkb:    ds 1            ; scr_show: a routine (bank, address) run after gr_build, once (0: none)
+scr_hk:     ds 2
 section wram, $CFE1          ; (not under the battle's random table $D580-$D67F)
 dl_n:       ds 1            ; display list items
 heap_p:     ds 2            ; the next free heap byte
@@ -886,7 +889,19 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             ld hl, vw_render
             call bank_call                  ; texts, bars, portraits -> tiles, smap / sattr
             call gr_build                   ; (the Color: palettes per window group, gradient)
-            ld hl, smap                     ; the map, then (the Color) its attributes
+            ld a, [scr_hkb]                 ; (a screen's own palettes over that: the file screen)
+            and a
+            jr z, .nh
+            ld hl, scr_hk
+            ld b, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, b
+            call bank_call
+            xor a
+            ld [scr_hkb], a
+.nh:        ld hl, smap                     ; the map, then (the Color) its attributes
             ld de, $9800
             call .rows
             ldh a, [is_cgb]

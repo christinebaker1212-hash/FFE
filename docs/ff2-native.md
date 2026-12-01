@@ -582,6 +582,10 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   their way to the screen (every screen goes through it: menus, field, battle, sprites), and over the
   gradient's colour ramp; DMG / SGB are untouched. Checked on the main menu, field and a battle (strict
   checker 0).
-- **Still open in section 1**: the file screens showing each file in its own window colour. Each file already
-  keeps its own colour (Config lives in the file's native part); showing four colours at once needs the
-  gradient to make a ramp per window instead of one per screen (grad.s), not done yet.
+- **Each file in its own colours** (2026-12-01; FF1 items 62-63): the title's file screen shows every saved
+  file's window in that file's colour (Config lives in the file's native part; the scan copies it into the
+  summary, `SVS_COL`), with its own gradient: after `gr_build`, a screen hook (`scr_hkb`) gives each file
+  window a palette of its own (BG 1 / 3 / 4 / 5, free there) and rewrites the gradient's line writes for those
+  palettes with the file's colour at the same ramp step. Files never given a colour show FF2's blue; empty or
+  damaged ones keep the screen's. Color only. Found on the way: the dialogue's buffers share the screen buffer's
+  rows 0-10, so they are not scratch space for screen code.

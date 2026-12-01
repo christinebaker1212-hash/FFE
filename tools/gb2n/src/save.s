@@ -15,6 +15,7 @@ SVS_NAME   = 5
 SVS_HP     = 29
 SVS_GIL    = 37
 SVS_WORDS  = 40
+SVS_COL    = 41             ; the file's window colour: Config's flags, red, green, blue (ext_page 0-3)
 SV_EXT_SUM = $3FC           ; (within a file)
 
 section wram, $D6D8
@@ -274,6 +275,21 @@ sv_one:     push af
             ld e, l
             pop hl
             ld [hl], 1
+            push hl                         ; (its window colour: the file screen shows it)
+            push de
+            ld a, d
+            add a, 3
+            ld d, a
+            ld bc, SVS_COL
+            add hl, bc
+            ld b, 4
+.cc:        ld a, [de]
+            ld [hl+], a
+            inc de
+            dec b
+            jr nz, .cc
+            pop de
+            pop hl
             jp sv_info
 .bad:       pop hl
             ld [hl], 2

@@ -113,6 +113,12 @@ t_read:     FAR UI_BANK, sram_on
 
 ; the load menu: four files (sharing their frames), New Game below
 t_ldraw:    FAR UI_BANK, scr_new
+            ld a, low(t_fcol)               ; (each file in its own window colour, FF1's rule)
+            ld [scr_hk], a
+            ld a, high(t_fcol)
+            ld [scr_hk + 1], a
+            ld a, TITLE_BANK
+            ld [scr_hkb], a
             xor a
 .f:         push af
             ld c, a                         ; window (0, 3 f, 20, 4)
@@ -869,3 +875,332 @@ t_d0:       db @"Firion", 0
 t_d1:       db @"Maria", 0
 t_d2:       db @"Guy", 0
 t_d3:       db @"Leon", 0
+
+; ---- the file screen on the Color: each saved file's window (rows 3 k .. 3 k + 3) in its own palette
+; (BG 1, 3, 4, 5: the portraits' slots, free here): the menus' colours with the file's window colour
+; (Config, kept in the file; FF2's blue when never set). Empty or damaged files keep the screen's.
+t_fcol:     ldh a, [is_cgb]
+            and a
+            ret z
+            ld hl, str_buf + 12             ; (no file palettes yet)
+            ld b, 4
+            xor a
+.cl:        ld [hl+], a
+            dec b
+            jr nz, .cl
+.f:         ld [t_pg], a
+            ld l, a                         ; the summary
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, SV_SUMMARY
+            add hl, de
+            ld a, [hl]
+            cp 1
+            jr nz, .n
+            ld de, SVS_COL
+            add hl, de
+            ld a, [hl+]                     ; flags: bit 7 a colour set
+            bit 7, a
+            ld d, CF_DEF_R
+            ld e, CF_DEF_G
+            ld c, CF_DEF_B
+            jr z, .dc
+            ld d, [hl]
+            inc hl
+            ld e, [hl]
+            inc hl
+            ld c, [hl]
+.dc:        push de                         ; (the file's channels kept for its gradient: str_buf
+            push bc                         ;   + 3 x file, flag at str_buf + 12 + file; not the
+            ld a, [t_pg]                    ;   dialogue's buffers: they share the screen's rows)
+            ld l, a
+            ld h, 0
+            push hl
+            ld de, str_buf + 12
+            add hl, de
+            ld [hl], 1
+            pop hl
+            ld b, h
+            ld c, l
+            add hl, hl
+            add hl, bc
+            ld bc, str_buf
+            add hl, bc
+            pop bc
+            pop de
+            ld [hl], d
+            inc hl
+            ld [hl], e
+            inc hl
+            ld [hl], c
+            ld a, e                         ; RGB555: r | g << 5, g >> 3 | b << 2
+            swap a
+            rlca
+            and $E0
+            or d
+            ld [t_pc], a                    ; (low)
+            ld a, e
+            srl a
+            srl a
+            srl a
+            ld b, a
+            ld a, c
+            add a, a
+            add a, a
+            or b
+            ld b, a                         ; (high)
+            call .pal                       ; HL = the palette's colours
+            ld a, [pal_buf]                 ; the menus' outside, grey, (window), white
+            ld [hl+], a
+            ld a, [pal_buf + 1]
+            ld [hl+], a
+            ld a, [pal_buf + 2]
+            ld [hl+], a
+            ld a, [pal_buf + 3]
+            ld [hl+], a
+            ld a, [t_pc]
+            ld [hl+], a
+            ld [hl], b
+            inc hl
+            ld a, [pal_buf + 6]
+            ld [hl+], a
+            ld a, [pal_buf + 7]
+            ld [hl], a
+            ld a, [t_pg]                    ; its cells: rows 3 k .. 3 k + 3
+            ld c, a
+            add a, a
+            add a, c
+            ld c, a
+            ld b, 4
+.r:         push bc
+            ld l, c
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, sattr
+            add hl, de
+            call .pidx
+            ld e, a
+            ld b, 20
+.c:         ld a, [hl]
+            and $F8
+            or e
+            ld [hl+], a
+            dec b
+            jr nz, .c
+            pop bc
+            inc c
+            dec b
+            jr nz, .r
+.n:         ld a, [t_pg]
+            inc a
+            cp 4
+            jp nz, .f
+            call t_fgrad
+            jp pal_upd
+.pal:       call .pidx                      ; -> HL = pal_buf + 8 x its palette
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, 0
+            ld de, pal_buf
+            add hl, de
+            ret
+.pidx:      push hl
+            ld a, [t_pg]
+            ld e, a
+            ld d, 0
+            ld hl, .ix
+            add hl, de
+            ld a, [hl]
+            pop hl
+            ret
+.ix:        db 1, 3, 4, 5
+
+; the gradient's line list (the screen being shown: gr_next) rewritten for the files' palettes: each
+; write of a file palette's colour 2 gets the file's colour at the same step of the ramp (the window
+; colour down to a third: v = c - (c - c / 3) x step / 31 per channel, as grad.s makes it)
+t_fgrad:    ld a, [gr_next]
+            and a
+            ret z
+            ld h, a
+            ld l, 0
+            ld b, [hl]                      ; line 0's writes
+            inc hl
+            call .ents
+.ln:        ld a, [hl+]                     ; then entries: line, count, writes; $FF the end
+            cp $FF
+            ret z
+            ld b, [hl]
+            inc hl
+            call .ents
+            jr .ln
+.ents:      ld a, b
+            and a
+            ret z
+.e:         push bc
+            ld a, [hl+]                     ; BCPS
+            ld c, a
+            and 6
+            cp 4                            ; (colour 2 only)
+            jr nz, .sk
+            ld a, c
+            rrca
+            rrca
+            rrca
+            and 7
+            ld e, a                         ; the palette -> its file (palettes 1, 3, 4, 5)
+            ld d, 0
+            push hl
+            ld hl, .pf
+            add hl, de
+            ld a, [hl]
+            ld [t_pc], a
+            cp 4
+            jr nc, .skp
+            ld e, a
+            ld hl, str_buf + 12
+            add hl, de
+            ld a, [hl]
+            pop hl
+            and a
+            jr z, .sk
+            jr .us
+.skp:       pop hl
+            jr .sk
+.us:
+            call .step                      ; A = the ramp step of the colour at HL, carry: none
+            jr c, .sk
+            call .mk                        ; DE = the file's colour at that step
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            jr .nx
+.sk:        inc hl
+            inc hl
+.nx:        pop bc
+            dec b
+            jr nz, .e
+            ret
+; HL = a colour (low, high) -> A = its index in gr_ramp (HL kept); carry: not found
+.step:      push hl
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld hl, gr_ramp
+            ld c, 0
+.s:         ld a, [hl+]
+            cp e
+            jr nz, .s1
+            ld a, [hl]
+            cp d
+            jr z, .sf
+.s1:        inc hl
+            inc c
+            ld a, c
+            cp 32
+            jr nz, .s
+            pop hl
+            scf
+            ret
+.sf:        ld a, c
+            pop hl
+            and a
+            ret
+; A = step -> DE = the file colour (palette t_pc) at that step (HL kept)
+.mk:        push hl
+            ld [t_pg + 1], a
+            ld a, [t_pc]
+            ld l, a
+            ld h, 0
+            ld b, h
+            ld c, l
+            add hl, hl
+            add hl, bc
+            ld bc, str_buf
+            add hl, bc
+            ld a, [hl+]
+            call .ch
+            ld e, a                         ; red
+            ld a, [hl+]
+            call .ch
+            ld d, a                         ; green
+            ld a, [hl]
+            call .ch
+            ld c, a                         ; blue
+            ld a, d                         ; pack: r | g << 5, g >> 3 | b << 2
+            swap a
+            rlca
+            and $E0
+            or e
+            ld e, a
+            ld a, d
+            srl a
+            srl a
+            srl a
+            ld d, a
+            ld a, c
+            add a, a
+            add a, a
+            or d
+            ld d, a
+            pop hl
+            ret
+.pf:        db 4, 0, 4, 1, 2, 3, 4, 4       ; (palette -> file; 4 none)
+; A = a channel c -> c - (c - c / 3) x step / 31
+.ch:        push hl
+            push de
+            ld e, a                         ; c
+            ld b, 0                         ; c / 3
+            ld c, a
+.d3:        ld a, c
+            sub 3
+            jr c, .d3x
+            ld c, a
+            inc b
+            jr .d3
+.d3x:       ld a, e
+            sub b
+            ld d, a                         ; dd = c - c / 3
+            ld a, [t_pg + 1]
+            ld c, a
+            ld hl, 0                        ; dd x step
+            ld b, 0
+.m:         ld a, c
+            and a
+            jr z, .md
+            push de
+            ld e, d
+            ld d, 0
+            add hl, de
+            pop de
+            dec c
+            jr .m
+.md:        ld b, 0                         ; / 31
+.dv:        ld a, l
+            sub 31
+            ld c, a
+            ld a, h
+            sbc a, 0
+            jr c, .dx
+            ld h, a
+            ld l, c
+            inc b
+            jr .dv
+.dx:        ld a, e
+            sub b
+            jr nc, .ok
+            xor a
+.ok:        pop de
+            pop hl
+            ret
