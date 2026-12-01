@@ -26,6 +26,9 @@ dl_end:     ds 1            ; the last page was shown
 dl_kt:      ds 3            ; dlg_fill: a keyword's line end, line
 dl_bank:    ds 1            ; the message's bank (dl_ptr: its next page in ROM; a page is copied into
                             ;   dl_buf when shown, as messages run to 775 bytes)
+dl_kany:    ds 1            ; a page of the message had keywords (Learn: FF2's whole-window text)
+dl_ltab:    ds 1            ; the message last loaded: table, id
+dl_lmsg:    ds 1
 
 section bank 1, $7600
 ; ---- the message t_res of table t_tab (talk.s), from the field
@@ -42,7 +45,12 @@ dlg_msg:    call dlg_load
             jr z, .p
             ret
 ; the message into dl_buf
-dlg_load:   ld h, a                         ; index entry: TK_TIDX + 3 (256 table + id)
+dlg_load:   ld [dl_ltab], a
+            ld h, a                         ; index entry: TK_TIDX + 3 (256 table + id)
+            ld a, c
+            ld [dl_lmsg], a
+            xor a
+            ld [dl_kany], a
             ld l, c
             ld d, h
             ld e, l
@@ -430,6 +438,7 @@ dlg_fill:   ld de, dl_line
             ld a, [dl_kn]
             inc a
             ld [dl_kn], a
+            ld [dl_kany], a
             jr .c
 .k3:        inc hl
             inc hl
@@ -534,7 +543,7 @@ KW_MEM     = $10            ; ext_page: the keyword memory (who, where) x 16
 section bank 1, $7600
 talk_ui:    ld a, [t_res]
             ld [tk_msg], a
-            ld a, [dl_kn]
+            ld a, [dl_kany]
             ld [tk_kw0], a
             xor a
             ld [tk_cur], a
@@ -863,10 +872,17 @@ tk_learn:   ld a, [tk_kw0]                  ; (FF2's 0E/933B: nothing when the g
             ld a, [dl_kn]
             and a
             jr nz, .got
-            ld a, [tk_msg]
+            ld a, [dl_kany]                 ; (keywords on another page of the last message: it
+            and a                           ;   again, as FF2 kept its whole text in the window)
+            jr z, .grt
+            ld a, [dl_lmsg]
+            ld c, a
+            ld a, [dl_ltab]
+            jr .ld
+.grt:       ld a, [tk_msg]
             ld c, a
             ld a, [t_tab]
-            call dlg_load
+.ld:        call dlg_load
 .pg:        call dlg_page                   ; (the first page with keywords)
             ld a, [dl_kn]
             and a
