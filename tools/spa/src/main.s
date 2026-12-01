@@ -178,43 +178,6 @@ lcd_off:    ldh a, [rLCDC]
             ret
 
 ; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
-; the level's start (game.s level_load): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1
-; $9000-$97FF: slots 383 down) kept out of the tile cache, nothing shown
-bo_lvl:     xor a
-            ldh [bo_v], a
-            ldh [bo_flp], a
-            ldh [bo_shk], a
-            ld [bo_shp + 2], a
-            ld a, [lvl_bank]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, [$4F00]
-            dec a
-            ret nz
-            ld a, [$4F03]
-            ld b, a
-            ld a, [$4F04]
-            ld c, a
-            xor a
-.m:         add a, b                        ; CW x CH
-            dec c
-            jr nz, .m
-            ld b, a
-            ld a, 2
-            ldh [rSVBK], a
-            ld hl, SLOT_REF + 383
-.r:         ld [hl], $FF
-            dec hl
-            dec b
-            jr nz, .r
-            ld a, 1
-            ldh [rSVBK], a
-            ret
-; HL -> DE, BC bytes from ROM bank A; the caller's bank (hbank) back
-bo_bcopy:   ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            call memcpy
-            jp rbank
 clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
             ld bc, $0780
             call memclr
