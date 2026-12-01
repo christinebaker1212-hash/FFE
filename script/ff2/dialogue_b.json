@@ -969,13 +969,13 @@
   "id": 161,
   "off": "5AE3F",
   "ja": "ドブール「おおっ!　{18:04}だ!\nよーし　わしがどんどん　けんや　よろいをつくって\nしんぜよう。",
-  "en": "Dobul: \"Ohh! It's {18:04}!\nRight, I'll make you swords and armor\none after another.\""
+  "en": "Tobul: \"Ohh! It's {18:04}!\nRight, I'll make you swords and armor\none after another.\""
  },
  {
   "id": 162,
   "off": "5AE6E",
   "ja": "ドブール「いそがしいんじゃ。　じゃませんでくれっ!",
-  "en": "Dobul: \"I'm busy. Don't get in my way!\""
+  "en": "Tobul: \"I'm busy. Don't get in my way!\""
  },
  {
   "id": 163,
@@ -1077,31 +1077,31 @@
   "id": 179,
   "off": "5B3A5",
   "ja": "クリスタルが　こたえた。\n「そなたに　ちからをさずけよう‥\n\nちからがあがった!",
-  "en": "The Crystal answered.\n.\"I shall grant thee strength...\n\nStrength went up!"
+  "en": "The Crystal answered.\n\"I shall grant thee strength...\"\n\nStrength went up!"
  },
  {
   "id": 180,
   "off": "5B3CE",
   "ja": "クリスタルが　こたえた。\n「そなたに　すばやさをさずけよう‥\n\nすばやさがあがった!",
-  "en": "The Crystal answered.\n.\"I shall grant thee agility...\n\nAgility went up!"
+  "en": "The Crystal answered.\n\"I shall grant thee agility...\"\n\nAgility went up!"
  },
  {
   "id": 181,
   "off": "5B3F9",
   "ja": "クリスタルが　こたえた。\n「そなたに　せいしんをさずけよう‥\n\nせいしんがあがった!",
-  "en": "The Crystal answered.\n.\"I shall grant thee spirit...\n\nSpirit went up!"
+  "en": "The Crystal answered.\n\"I shall grant thee spirit...\"\n\nSpirit went up!"
  },
  {
   "id": 182,
   "off": "5B424",
   "ja": "クリスタルが　こたえた。\n「そなたに　ちせいをさずけよう‥\n\nちせいがあがった!",
-  "en": "The Crystal answered.\n.\"I shall grant thee intelligence...\n\nIntelligence went up!"
+  "en": "The Crystal answered.\n\"I shall grant thee intelligence...\"\n\nIntelligence went up!"
  },
  {
   "id": 183,
   "off": "5B44D",
   "ja": "クリスタルが　こたえた。\n「そなたに　ふういんされた　まほうを　さずける。\n\n{18:BF}をてにいれた!",
-  "en": "The Crystal answered.\n.\"I shall grant thee the sealed magic.\n\nObtained the {18:BF}!"
+  "en": "The Crystal answered.\n\"I shall grant thee the sealed magic.\n\nObtained the {18:BF}!"
  },
  {
   "id": 184,
@@ -1137,7 +1137,7 @@
   "id": 189,
   "off": "5B538",
   "ja": "パラメキアのおうは　ほこらしげにいった\n「このしろに　はいれたら　むすめをほうびにやろう　\nがけをよじのぼるもの　トンネルをほるもの‥‥\nみな　しっぱいした。\nあるおとこが　おおきなふくろに　あついくうきを\nつめると　ふわりとうきあがり　おくじょうから\nしんにゅうした\n\nおうは　おこって　とらえようとしたが\nかれは　{18:ED}とともに　ゆうゆうと　そらを\nとんで　にげていったとさ!\n",
-  "en": "The king of Palamecia proudly said,\n.\"To whoever can get into this castle I'll give my daughter as a reward.\"\nThose who climbed the cliffs, those who dug tunnels...\nall of them failed.\nOne man filled a great bag with hot air,\nfloated gently up, and got in\nfrom the roof\n\nThe king was furious and tried to catch him,\nbut he flew calmly away through the sky\ntogether with the {18:ED}, so they say!\n"
+  "en": "The king of Palamecia proudly said,\n\"To whoever can get into this castle I'll give my daughter as a reward.\"\nThose who climbed the cliffs, those who dug tunnels...\nall of them failed.\nOne man filled a great bag with hot air,\nfloated gently up, and got in\nfrom the roof\n\nThe king was furious and tried to catch him,\nbut he flew calmly away through the sky\ntogether with the {18:ED}, so they say!\n"
  },
  {
   "id": 190,
