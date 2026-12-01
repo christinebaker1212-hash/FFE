@@ -443,3 +443,8 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   new row. Bank 2 holds the code (bank 1 is nearly full).
 - **Names cut with '.' before a count**: nothing to do: FF2's battle name window has no counts and wraps a long
   name to two lines (`BT_MONW`).
+- **Letter shadow on the Color** (2026-12-01): every text gets a 1-pixel shadow down-right in colour 0 of its
+  palette (the menus' near-black blue `OUT` (0, 8, 32), or `TRACK` (0, 16, 48) for accent text: both close to
+  the default window colour at a quarter), drawn before the ink; none on icons, bars or unseen ink, none on
+  the plain Game Boy / SGB (`vw_shd`). Kept at those fixed colours rather than following a changed window
+  colour, so the outside of the windows stays near-black.

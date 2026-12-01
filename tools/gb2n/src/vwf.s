@@ -43,6 +43,7 @@ vw_from:    ds 1            ; a whole drawing's first row (the field's dialogue:
 vw_lrow:    ds 1            ; the last row given an inked cell
 ty_rate:    ds 1            ; typing: letters a second (60ths of a letter a frame)
 ty_acc:     ds 1
+vw_shd:     ds 1            ; the text has a shadow (the Color: 1 px down-right in colour 0)
 ty_last:    ds 1            ;   the frame count at the last step
 ty_on:      ds 1            ;   typing: a cell's replaced tile freed at once (partial drawings)
 ty_tot:     ds 1            ;   the page's letters
@@ -677,6 +678,11 @@ vw_text:    push hl
             jr z, .ci
             ld a, 2
 .ci:        ld [vw_col], a
+            cp 2                            ; (the Color's letter shadow: not for unseen ink)
+            ld a, 0
+            jr z, .sh
+            ldh a, [is_cgb]
+.sh:        ld [vw_shd], a
             ld a, e
             ld [vw_cls], a
             ld de, UG_GLYPH
@@ -773,7 +779,38 @@ vw_glyph:   ld b, a
             ld [vw_tmp], a                  ; width
             and a
             ret z
-            ld c, 0                         ; rows 0-7
+            ld a, [vw_shd]                  ; (the Color: the shadow first, 1 px right and down
+            and a                           ;   in colour 0, FF1's letter shadow; the ink over it)
+            jr z, .ink
+            push hl
+            ld a, [vw_col]
+            push af
+            xor a
+            ld [vw_col], a
+            ld a, [vw_x]
+            inc a
+            ld [vw_x], a
+            ld c, 1
+.sr:        ld a, [hl+]
+            and a
+            jr z, .sn
+            push hl
+            push bc
+            ld b, a
+            call vw_plot
+            pop bc
+            pop hl
+.sn:        inc c
+            ld a, c
+            cp 8
+            jr nz, .sr
+            ld a, [vw_x]
+            dec a
+            ld [vw_x], a
+            pop af
+            ld [vw_col], a
+            pop hl
+.ink:       ld c, 0                         ; rows 0-7
 .r:         ld a, [hl+]
             and a
             jr z, .nr
