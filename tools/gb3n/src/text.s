@@ -520,7 +520,7 @@ stat_isr:   push af
             push de                         ;   the V-Blank stays for the VRAM copies; with the
             push hl                         ;   interrupts on: a window gradient's lines meanwhile)
             ei
-            call snd_frame
+            call snd_dq                     ; (a timer tick held back from near the V-Blank)
             pop hl
             pop de
             pop bc

@@ -2,6 +2,9 @@
 rP1   = $FF00
 rDIV  = $FF04
 rIF   = $FF0F
+rTIMA = $FF05
+rTMA = $FF06
+rTAC = $FF07
 rNR10 = $FF10           ; sound: CH1 sweep, duty, envelope, frequency lo / hi
 rNR11 = $FF11
 rNR12 = $FF12

@@ -114,6 +114,60 @@ boot_misc:  ld hl, dma_rom                  ; OAM DMA routine to HRAM
             ld a, 4                         ; (facing down)
             ld [facing], a
             ret
+; the sound's boot (snd.s snd_init), then FF1's zombie-mode test [19]: volume changes inside a note
+; are "zombie mode" writes (snd.s out_pulse); the Color and accurate emulators do them, some emulators
+; do not (mGBA 0.10). A test note at volume 1 (nothing to the speakers), PCM12 read, one $08 write,
+; read again: 1 then 2 = it works; 1 then 1 = not (volume changes restart the note); anything else
+; (PCM12 unreadable): zombie mode, as the hardware
+boot_snd:   call snd_init
+            ld a, 1
+            ld [snd_zmb], a
+            ldh a, [rNR51]
+            push af
+            xor a
+            ldh [rNR51], a                  ; (nothing to the speakers)
+            ld a, $80
+            ldh [rNR11], a
+            ld a, $18
+            ldh [rNR12], a                  ; volume 1, up, no envelope steps
+            ld a, $C0
+            ldh [rNR13], a
+            ld a, $87
+            ldh [rNR14], a                  ; frequency $7C0, restart
+            call .wt                        ; (the hardware ignores a write until the envelope
+            call .mx                        ;   clock's first tick, 1/64 s)
+            ld d, b
+            ld a, $08
+            ldh [rNR12], a                  ; zombie: + 1
+            call .mx
+            xor a
+            ldh [rNR12], a                  ; (channel 1 off again)
+            pop af
+            ldh [rNR51], a
+            ld a, d
+            cp 1
+            ret nz
+            ld a, b
+            cp 1
+            ret nz
+            xor a
+            ld [snd_zmb], a
+            ret
+.wt:        ld de, $8000                    ; (~55 ms at double speed)
+.w:         dec de
+            ld a, d
+            or e
+            jr nz, .w
+            ret
+.mx:        ld bc, 0                        ; B = the highest level of 256 reads
+.r:         ldh a, [$FF76]
+            and $0F
+            cp b
+            jr c, .n
+            ld b, a
+.n:         dec c
+            jr nz, .r
+            ret
 boot_vclr:  ldh a, [rLCDC]
             bit 7, a
             jr z, .go

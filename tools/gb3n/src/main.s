@@ -147,13 +147,9 @@ dv_q:       di
             reti
 section bank 0, $0048
             jp stat_isr
-; (the unused interrupt vectors' room: timer, serial and joypad are never enabled)
-pal_black:  ld hl, pal_sh                   ; all black, shown at the next V-Blank
-            ld de, 128
-            call memclr
-            ld a, 1
-            ldh [pal_dirty], a
-            jp wait_vbl
+            ds 5
+            jp snd_tmr                      ; ($0050: the timer - the music at 60.0988 Hz, snd.s)
+; (the unused interrupt vectors' room: serial and joypad are never enabled)
 ; (vcopy's DMA with the screen black - uflush.s fld_gfx at a menu's close: vc_blk) the blocks by H-Blank DMA
 ; in the frame's lines, a block a line, ending by line 137 (the V-Blank's own copies after); the source's
 ; ROM bank stays mapped - the interrupts off till the last block (the line handler's sound switches banks)
@@ -295,7 +291,9 @@ start:      di
             ld hl, boot_misc                ;   attributes: cfgs.s)
             call far_call
             call npc_boot
-            call snd_init
+            ld a, CODE10                    ; (the APU, the zombie-mode test: cfgs.s)
+            ld hl, boot_snd
+            call far_call
             ld a, CODE15                    ; (Config's settings: the defaults, then cart RAM's -
             ld hl, cf_defs                  ;   cfgs.s)
             call far_call
@@ -315,9 +313,13 @@ start:      di
             ldh [rLYC], a
             ld a, $40
             ldh [rSTAT], a
+            ld a, 120                       ; (the music's timer: 8192 Hz in double speed, 136 +
+            ldh [rTMA], a                   ;   79/256 counts a tick - snd.s snd_tmr)
+            ld a, 4
+            ldh [rTAC], a
             xor a
             ldh [rIF], a
-            ld a, 3
+            ld a, 7                         ; (V-Blank, STAT, timer)
             ldh [rIE], a
             ei
             ld a, TITLE                     ; the boot screens (tests: build.py --map / --group)
@@ -624,6 +626,12 @@ pt_tick:    ld a, [pt_hold]
             inc [hl]
             ret
 
+pal_black:  ld hl, pal_sh                   ; all black, shown at the next V-Blank
+            ld de, 128
+            call memclr
+            ld a, 1
+            ldh [pal_dirty], a
+            jp wait_vbl
 ; ---- joypad: pad = held (bit 0 A, 1 B, 2 Select, 3 Start, 4 Right, 5 Left, 6 Up, 7 Down)
 read_pad:   ld a, $20
             ldh [rP1], a

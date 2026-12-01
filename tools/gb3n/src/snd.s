@@ -93,6 +93,42 @@ snd_frame:  ld a, [snd_on]
             ld [$2100], a
             ret
 
+; the timer (FF1's [30]): the music at the NES's 60.0988 Hz, not the GB's 59.73 (8192 Hz / 136.31:
+; TMA 120, one count more when the fraction carries - 40/128 a tick, in snd_tv bits 1-7). A tick from
+; line 124 on is held back (snd_tv bit 0) to the line handler's sound point (text.s stat_isr, line
+; 47; wipe.s during the encounter transition): the V-Blank's copies are never held up. The sound
+; runs with the interrupts on (the V-Blank and the window gradient's lines go first)
+snd_tmr:    push af
+            push hl
+            ld hl, snd_tv
+            ld a, [hl]
+            add a, 80
+            ld [hl], a
+            ld a, 120
+            sbc a, 0
+            ldh [rTMA], a
+            ldh a, [rLY]
+            cp 124
+            jr c, .now
+            set 0, [hl]
+            pop hl
+            pop af
+            reti
+.now:       ei
+            push bc
+            push de
+            call snd_frame
+            pop de
+            pop bc
+            pop hl
+            pop af
+            ret
+snd_dq:     ld hl, snd_tv
+            bit 0, [hl]
+            ret z
+            res 0, [hl]
+            jp snd_frame
+
 ; play song A (FF3: $7F43 = A, $7F42 = 1; the driver takes the song's bank when it starts it)
 snd_song:   ld [S43], a
             ld a, 1
@@ -1463,7 +1499,45 @@ out_pulse:  ld a, d
             ld a, [hl]
             cp b
             jr z, .nv
-            ld a, 1
+            ld a, [o_trig]                  ; a change inside a note (as FF1 [19, 31]): zombie
+            and a                           ;   mode steps, no restart (a restart reloads the
+            jr nz, .nv                      ;   timer: a click, the phase lost) - up: one $F8
+            ld a, [snd_zmb]                 ;   write a step; down: $F7 then $F8 a step (the
+            and a                           ;   hardware rule); to 0, an unknown level or no
+            jr z, .rt                       ;   zombie mode here (cfgs.s boot_snd): a restart
+            ld a, b
+            and a
+            jr z, .rt
+            ld a, [hl]
+            cp $FF
+            jr z, .rt
+            ld [hl], b
+            ld e, a                         ; E = before, B = after
+            ld c, low(rNR12)
+            ld a, [o_ch]
+            and a
+            jr z, .zc
+            ld c, low(rNR22)
+.zc:        ld a, b
+            sub e
+            jr c, .zd
+            ld d, a
+.zu:        ld a, $F8
+            ld [c], a
+            dec d
+            jr nz, .zu
+            jr .f
+.zd:        cpl
+            inc a
+            ld d, a
+.zl:        ld a, $F7
+            ld [c], a
+            ld a, $F8
+            ld [c], a
+            dec d
+            jr nz, .zl
+            jr .f
+.rt:        ld a, 1
             ld [o_trig], a
 .nv:        ld a, [o_trig]
             and a
@@ -1471,7 +1545,8 @@ out_pulse:  ld a, d
             ld [hl], b                      ; volume (remembered), period, trigger
             ld a, b
             swap a
-            ld b, a
+            or $08                          ; (add mode, no envelope steps: zombie writes work,
+            ld b, a                         ;   and the DAC stays on at volume 0)
             ld a, [o_ch]
             and a
             ld a, b
@@ -1759,12 +1834,14 @@ out_noise:  ld a, e
             ldh [rNR44], a
             ret
 
-apu_p1_off: xor a
+apu_p1_off: xor a                           ; (off: o_lastv $FF, the next level by a restart)
             ldh [rNR12], a
+            dec a
             ld [o_lastv], a
             ret
 apu_p2_off: xor a
             ldh [rNR22], a
+            dec a
             ld [o_lastv + 1], a
             ret
 apu_tri_off: xor a
@@ -1805,6 +1882,9 @@ snd_init:   ld a, $80
 .c:         ld [hl+], a
             dec b
             jr nz, .c
+            dec a
+            ld [o_lastv], a                 ; (the pulses' levels unknown: restarts first)
+            ld [o_lastv + 1], a
             ld a, 1
             ld [snd_on], a
             ret
@@ -1818,6 +1898,10 @@ scmd:       ds 1
 o_ch:       ds 1
 o_hi:       ds 1
 o_lastv:    ds 4
+section wram, $C3E7
+snd_zmb:    ds 1
+section wram, $C30F
+snd_tv:     ds 1                            ; bit 0: a tick held back; bits 1-7: the fraction                            ; 1: zombie-mode volume steps work (cfgs.s snd_ztest)
 
 section wram, $C3A0
 o_per:      ds 4                            ; the pulses' NES periods (CH1, CH2)

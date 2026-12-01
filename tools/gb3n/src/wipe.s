@@ -582,7 +582,8 @@ bt_trans9:  ld a, $95                       ; (FF3's encounter sound)
             call xtr_page                    ; (this frame's lines)
             ld a, h
             ldh [hrx], a
-            call snd_frame                  ; (the sound: its LY interrupt is not running)
+            call snd_dq                     ; (the sound held back from near the V-Blank: its LY
+                                            ;   interrupt is not running)
             ld hl, xtr_k
             inc [hl]
             ld a, [hl]
