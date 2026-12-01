@@ -860,3 +860,15 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     small font, Yes first) instead of the old large-font window over a flat screen.
   - Checked and left as FF3 has it: shop bulk prices (10 at once for 10 x price less 51/256: 12 Potions 1502), "Replace
     data?" for an empty file, the dialogue's balanced line breaks.
+  - **Map loads behind black faster** (every battle's end 18 -> 10 black frames; doors too): `load_map`'s tile copies by
+    H-Blank DMA while the screen is black (`main.s lm_blk` / `lm_cw`), and `draw_view` writes each row at once in the
+    frame's H-Blanks (`dv_fl` / `dv_q`: `q_flush` already syncs each entry to an H-Blank's start; interrupts off for the
+    row, only with the lines for it before the V-Blank, or in the V-Blank after its handler) instead of two rows a
+    V-Blank. Bank 0's new pieces sit in unused vector bytes ($33 - no rst $38 anywhere -, $43, $F1); nothing else moved.
+    The battle text buffer's clear runs two bytes a pass. Left: FF3 itself cuts from the battle to black (no fade).
+  - **Battle Item / Magic lists** hide only the members whose sprites reach into the tall window (all four were hidden;
+    the owner's rule: the party stays visible in battle).
+  - **A stray mark beside the pictures after Order's row change**: a picture's old outline cell put back as the fill kept
+    the pool's VRAM bank 0 in its attribute (bank 0's tile $44 showed). Fixed tiles get bank 1 back (`ul.s`). The canvas
+    check (scratch chkbuf, used by the menu tour) now also counts fixed tiles without bank 1: 0 over menus, sub-screens,
+    Save, Config pages, Order, shops / inn, title / Extras / Bestiary / name entry.
