@@ -91,7 +91,7 @@ start:      di
             ld a, 1                         ; V-Blank only
             ldh [rIE], a
             ei
-            jp game_start
+            jp title_far
 
 ; the LCD off, in V-Blank (Lot Check)
 lcd_off:    ldh a, [rLCDC]

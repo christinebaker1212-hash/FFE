@@ -231,7 +231,7 @@ game_loop:  call wait_vbl
             ld [lives], a
             bit 7, a
             jp z, level_load
-            jp game_start
+            jp title_far
 
 ; ---- test builds (--prof): each stage of the step records the line (LY) and V-Blank count it ended on;
 ; the last 16 steps are kept in WRAM 3 at $DC00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DC00: per object program

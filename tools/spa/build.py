@@ -38,6 +38,7 @@ from rom import Rom, DEFAULT_ROM            # noqa: E402
 from convert import Level                   # noqa: E402
 import sonic                                # noqa: E402
 import sound                                # noqa: E402
+import screens                              # noqa: E402
 
 LVL_BANK0 = 16
 LINE_BANK = 3
@@ -76,7 +77,7 @@ def cached(name, rom, fn):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('sonic.py', 'rom.py'):
+    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + name.encode())
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -386,6 +387,35 @@ def inline_fields(text):
         i += 1
     return '\n'.join(out)
 
+def screen_data(sd, syms, bank):
+    """the screens' data (screens.py) as source for bank `bank`, and their symbols"""
+    out = ['section bank %d, $4000' % bank]
+    for name in ('sega', 'title'):
+        d = sd[name]
+        ob = sd.get(name + '_obj')
+        t0 = min(d['ntiles'], 256) * 16
+        out.append('SCRT_%s: dw scr_%s_t, %d, %d, scr_%s_m, scr_%s_p, %s, %d, %s' % (
+            name.upper(), name, t0, len(d['tiles']) - t0, name, name,
+            'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
+            'scr_%s_op' % name if ob else 0))
+        for part, data in (('t', d['tiles']), ('m', b''.join(d['maps'])), ('p', d['pals'])) + (
+                (('ot', ob['tiles']), ('op', ob['pals'])) if ob else ()):
+            k = 'SCR_%s_%s' % (name.upper(), part.upper())
+            syms[k] = data
+            out.append('scr_%s_%s: incbin_bytes %s' % (name, part, k))
+    m = sd['title']['maps']                          # the title's animation: the cells that change
+    rows = [r for r in range(15) if any(m[v][r * 20 + c] != m[0][r * 20 + c] or
+            m[v][360 + r * 20 + c] != m[0][360 + r * 20 + c] for v in range(1, 4) for c in range(20))]
+    cols = [c for c in range(20) if any(m[v][r * 20 + c] != m[0][r * 20 + c] or
+            m[v][360 + r * 20 + c] != m[0][360 + r * 20 + c] for v in range(1, 4) for r in range(15))]
+    syms.update(ANIM_R0=rows[0], ANIM_NR=rows[-1] - rows[0] + 1, ANIM_C0=cols[0],
+                ANIM_NC=cols[-1] - cols[0] + 1)
+    (dy, dx, t), = sd['title_obj']['frames'][screens.SPR_CURSOR]
+    syms.update(CUR_DY=dy, CUR_DX=dx, CUR_T=t)
+    syms['S_FADETAB'] = bytes(v * lv // 16 for lv in range(17) for v in range(32))
+    return '\n'.join(out) + '\n'
+
+
 def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
@@ -407,7 +437,7 @@ def main():
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
     src = ''.join(inline_fields(open(os.path.join(HERE, 'src', f)).read()) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -440,9 +470,12 @@ def main():
     for n, o in sstart.items():
         syms['ANI_' + n.upper()] = TAB + SCRIPTS_AT + o
     ssyms, sbanks_snd = sound.driver_banks(rom, SND_BANK + 1)
-    assert max(sbanks_snd) < LVL_BANK0
     syms.update(ssyms)
     syms['SND_BANK'] = SND_BANK
+    scr_bank = max(sbanks_snd) + 1                   # the screens: code, then their data
+    assert scr_bank + 1 < LVL_BANK0
+    src += screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms, scr_bank + 1)
+    syms['SCR_BANK'], syms['SCR_DBANK'] = scr_bank, scr_bank + 1
     r = asm(src, syms=syms)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
