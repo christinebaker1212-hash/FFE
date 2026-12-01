@@ -168,13 +168,101 @@ already done: gradient, Config, cursor memory, Bestiary, Arena, Sound Test, dial
 - **Bestiary rewards** [73]: certificate (Game Boy Printer), gold windows, title mark, SGB border, Boss Rush
   (the Emperor and FF2's bosses), an FF2 item as the ring. Build these only if the owner wants them for FF2.
 
+## 2b. Battle, in detail
+FF1's battle polish comes as a set. Groups B1 and B2 are rules about order, windows and timing, and they
+fit any battle, FF2's included. Group B3 changes how a battle looks and reads, so it is the owner's
+choice (section 3). The "numbers" items depend on each other: popping numbers are what let the message
+window stay quiet, so offer them to the owner together.
+
+### B1. Take as is: order, windows and timing
+- **Work the result out before animating** [24]:
+  - run the action's rules silently with the RNG saved and restored, then again for real;
+  - labels can then show early, and the animation always matches the outcome;
+  - FF2's random-number order must come out exactly as FF2's, so check it with the RNG tests.
+- **Effects, then numbers, then deaths** [31]:
+  - an enemy's death waits for its number's pop;
+  - the top window closes before an effect drawn under it;
+  - a spell's number and flinch go to the spell's own target, never the last target hit. FF1 had this
+    bug: `bt_effect` never set the target.
+- **Top window, for the name being used** [26, 61]:
+  - while a spell, enemy ability or item spell is cast;
+  - while a target is chosen, it shows that target's name, and moves to the bottom when the target stands
+    under it [27, 32];
+  - an enemy's spell or ability name stays up for at least a second, whatever the battle speed;
+  - it closes in V-Blank, so no sliver of its border stays [39].
+- **Names window** [22, 39]:
+  - each kind's count after its name;
+  - never shown empty: draw the names first, then show the window;
+  - shown while an enemy target is chosen (a binding owner rule for all ports);
+  - SELECT hides or shows the target-name window [27].
+- **Windows change in place** [39, 42, 66]:
+  - a closing message is blanked before other text reuses its tiles;
+  - a results page is shown empty before its text is written;
+  - rows are mapped only once their letters are uploaded;
+  - FF2 has done "no empty windows between messages" (2026-12-01).
+- **Party lines** [26, 58]:
+  - yellow under a quarter of HP and red when down, on the Color (grey ink on the plain Game Boy);
+  - every ailment named, worst first by FF2's own priority (0B/92B8);
+  - pre-battle ailments turned into battle bits before anything is drawn [42].
+- **Battle Speed** sets the hold time of a message, with numbers and labels held together. FF1's table is
+  52 44 36 30 24 16 8 1 frames, against 120 on the NES [24]. Use FF2's message speed values.
+- **Holding A** selects quickly: 18 frames, then a press every 6 [30].
+- **Clear every per-battle counter at a battle's start** [21, 24]. Leftovers made FF1 write past OAM and
+  run garbage commands.
+- **Guard name and message lookups**: no window for an out-of-range slot, id or message number [63].
+
+### B2. Adapt to FF2: conveniences
+- **Remembered command and target per member**, with Config's Cursor Remember / Reset [18, 22]. FF2's
+  commands include the two hands and Gear; a target that is gone falls back to the first living enemy.
+- **Free targeting by direction** [12]: the nearest living enemy that way, wrapping round. FF2's "all
+  targets" choice stays as FF2 has it.
+- **Auto Retarget**, off by default [30]: an attack on an enemy already gone goes to the first living one.
+  With it off, FF2's own rule applies. Check whether FF2 retargets anyway (FF1 says "Had no effect").
+- **One results window** [18, 46]:
+  - gil, items, then FF2's growth: weapon skills, spell levels, HP / MP, stats up and down;
+  - pages, every line FF2 would print, nothing dropped;
+  - the stats that rose take a row of their own if needed.
+- **Healing an already-full target**: in battle, only if FF2 itself refuses it. FF2 lets you cast healing
+  on full targets to train the spell.
+
+### B3. Ask the owner (FF1's inventions; show each in FF2's battle first)
+- **Popping numbers** [21, 26, 31]:
+  - damage numbers and "MISS!" pop up over the target (rise, drop back, hop once, rest), as in FF3;
+  - our own bold 6 x 6 glyphs with a 1-px outline, as sprites;
+  - healing numbers in green, with no flinch.
+  FF2's order is "only FF2's original graphics" for icons and cursors, but it did approve our own
+  letters, bars and digits on its menus (2026-11-30). Ask whether battle numbers count as letters.
+- **Labels with the numbers**:
+  - a gold "CRITICAL!" shows with the number, a line clear of whatever it would cover [42, 45];
+  - "n HIT(S)" over the attacker after the swings [22, 26];
+  - FF2's message already reads "x hits": the label would replace that line, not repeat it.
+- **Quiet message window** [26]: no window for plain hits, damage, misses, kills or healing (the numbers
+  show them). It stays for ailments, criticals, ineffective, running away, victory and growth. This only
+  makes sense together with popping numbers.
+- **Weapon and swing rules** [24, 26, 28, 29]:
+  - one swing per hit (at least 1, at most 8), each hit's burst on the target, 3 frames a burst (3 small /
+    4 large / 8 boss);
+  - the weapon shown in every swing and put away after the swings, so it never covers the hit count;
+  - FF2 already has its own swings, weapon graphics and burst types from 0B/B469 / B4B5. Ask whether the
+    hit count should drive the number of swings, or FF2's own animation stays as it is.
+- **Movement** [22, 24]:
+  - members dart forward 4 px a frame for 2 frames to act and dart back after;
+  - members flinch when hit: knocked back 8 px, sliding back while the number shows;
+  - FF2 has its own shove for criticals. Ask before replacing or adding to it.
+- **Enemies flash as they act** [22]: a silhouette for 4 frames a phase.
+- **The remake's attack timing** [24]: dart 2, stand 6, weapon raised 4, swing, the number held 52 frames
+  at speed 1, dart back 2.
+- **Deaths** [24, 31, 58]: FF1 dropped its sliding strips for vanishing in place and made a boss's defeat
+  about 3.3 times as long. FF2 has FF2's own curtain and boss fades (exact, 2026-11-30). Keep FF2's
+  unless the owner says otherwise.
+- **The party walks in and runs off** [23, 24]: walking in from the right, turning and running off when
+  escaping. FF2 has its own.
+- **Boss target hand** at the picture's left edge in its middle rows, worked out from the picture [58,
+  60]. This one is probably just polish; check that it fits FF2's bosses.
+
 ## 3. Ask the owner (FF1's inventions; FF2's "match FF2 exactly" may say no)
 Show a mock-up or a short capture in FF2's battle before building any of these:
-- FF3-style popping damage numbers / MISS!, a gold CRITICAL! label, and "n HITS" labels [21, 22, 26, 42,
-  45]. FF2's messages already state hits and damage.
-- The bottom window only for what numbers can't show [26].
-- Members dart forward and flinch when hit; enemies flash as they act; the remake's attack timing [22, 24,
-  31]. FF2 has its own swings, shoves and poses from 0B, already exact.
+- Everything in 2b group B3.
 - Ailment bubbles [42]: FF2 has its own (0B/92E5). Keep FF2's.
 - Raster spell ripples on the target [32]. FF2 has its own spell animations.
 - The party walking in, and the encounter swirl / white transition [23, 34]. Use FF2's own transition
