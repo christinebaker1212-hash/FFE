@@ -62,9 +62,18 @@ class Composer:
     def set_pal(self, line, pid):
         self.lines[line] = self.rom.palette(pid)
 
-    def plane(self, n, o, cx0=0, cy0=0, dy=0, dx=0):
-        """tile map block o into plane n (1 / 2) from cell (cx0, cy0), dy / dx pixels down / right"""
+    def clear(self, n, cx0, cy0, w, h):
+        """cells of plane n made empty (FillTileMap with the blank tile $1FF)"""
+        dst = self.p1 if n == 1 else self.p2
+        for y in range(cy0 * 8, min(152, (cy0 + h) * 8)):
+            for x in range(cx0 * 8, min(160, (cx0 + w) * 8)):
+                dst[y][x] = None
+
+    def plane(self, n, o, cx0=0, cy0=0, dy=0, dx=0, w=None, h=None):
+        """tile map block o into plane n (1 / 2) from cell (cx0, cy0), dy / dx pixels down / right
+        (CopyTileMapBlk: its first h rows, w columns)"""
         m = tmap(self.rom, o)
+        m = [r[:w] for r in m[:h]]
         dst, base = (self.p1, 16) if n == 1 else (self.p2, 32)
         for cy, row in enumerate(m):
             for cx, e in enumerate(row):
@@ -122,6 +131,56 @@ class Composer:
             sc.append((d, y))
         drop = {y for _, y in sorted(sc)[:h - 144]}
         return [y for y in range(h) if y not in drop]
+
+    def build_groups(self, groups, rows=None, states=()):
+        """a screen whose parts (groups) each have states: groups = [[apply(canvas), ...], ...]
+        (state 0 the composed one). For each GBC row, the groups touching it and a variant of the
+        row for every combination of their states (all packed with the screen). -> build()'s dict,
+        rowvars: [(row, [(group, multiplier)], [map row + attribute row of each combination])]"""
+        from itertools import product
+        one = []
+        for g in groups:
+            cs = []
+            for f in g:
+                c = self.copy()
+                f(c)
+                cs.append(c)
+            one.append(cs)
+        rows = rows or Composer.fit_rows([self] + [c for cs in one for c in cs])
+
+        def rowpx(c, r):
+            return [c.pixel(x, rows[8 * r + y]) for y in range(8) for x in range(160)]
+        basepx = [rowpx(self, r) for r in range(18)]
+        touch = [[gi for gi, cs in enumerate(one) if any(rowpx(c, r) != basepx[r] for c in cs[1:])]
+                 for r in range(18)]
+        combos, canv = [], []
+        for r in range(18):
+            gs = touch[r]
+            if not gs:
+                continue
+            lst = []
+            for st in product(*[range(len(groups[g])) for g in reversed(gs)]):
+                st = st[::-1]                       # (the first group's state varies fastest)
+                c = self.copy()
+                for g, k in zip(gs, st):
+                    groups[g][k](c)
+                lst.append(len(canv))
+                canv.append(c)
+            combos.append((r, gs, lst))
+        d = self.build(variants=tuple(canv), states=states, rows=rows)
+        maps = d['maps']
+        out = []
+        for r, gs, lst in combos:
+            mult, m = [], 1
+            for g in gs:
+                mult.append((g, m))
+                m *= len(groups[g])
+            data = b''.join(maps[1 + i][r * 20:r * 20 + 20] + maps[1 + i][360 + r * 20:360 + r * 20 + 20]
+                            for i in lst)
+            out.append((r, mult, data))
+        d['maps'] = [maps[0]]
+        d['rowvars'] = out
+        return d
 
     def build(self, y0=0, variants=(), states=(), rows=None):
         """the GBC background of lines y0 .. y0 + 143 (or of the 144 NGPC lines in rows) and of the
@@ -320,7 +379,67 @@ def all_screens(rom):
     states = [{ln: rom.palette(hp)} for ln, hp, *_ in ROOM_ITEMS]
     out['room'] = c.build(states=states, rows=Composer.fit_rows([c]))
     out['room_items'] = ROOM_ITEMS
+    out['opt'] = options_screen(rom)
     return out
+
+
+# ---- Game Option (loc_3CC52A: OptScr_*; ShowVal_*, OptScr_ShowLife, OptScr_ShowSel)
+OPT_TILES, OPT_PALS, OPT_MAP1, OPT_MAP2 = 0x0791D2, 0x1CC4D2, 0x079C04, 0x079F00
+OPT_NORM, OPT_EASY, OPT_ON, OPT_OFF = 0x07A224, 0x07A234, 0x07A240, 0x07A248
+OPT_LIVES = {1: 0x07A252, 3: 0x07A258, 5: 0x07A25E}
+OPT_SNTST, OPT_SPCST = 0x07A264, 0x07A2B0
+OPT_SEL_Y = (0x1F, 0x2F, 0x3F, 0x4F, 0x5F, 0x6F, 0x8F)          # OptScr_SelPos
+OPT_SEL_SPR, OPT_SEL_PAL = 0x77C6, 0x21F                       # Spr_048A_77C6 at x $48
+
+
+def options_screen(rom):
+    """the base (no row values drawn) and its rows' variants: groups 0-6 the lines (difficulty,
+    time out, player, auto power off, sound test, special stage, exit), each value x unselected /
+    selected (the selection bar: a sprite between the planes)"""
+    def base():
+        c = Composer(rom)
+        c.load_tiles(OPT_TILES)
+        c.load_pals(OPT_PALS)
+        c.plane(2, OPT_MAP2, dy=4)                  # (plane 2's camera at Y -4: OptScr_SetCam)
+        c.plane(1, OPT_MAP1)
+        return c
+
+    def diff(c, v):                                 # ShowVal_Diffclt: 1 normal, 0 easy
+        if v:
+            c.plane(1, OPT_NORM, 13, 3)
+        else:
+            c.clear(1, 13, 3, 2, 1)
+            c.plane(1, OPT_EASY, 15, 3)
+
+    def onoff(c, v, row):                           # ShowVal_TmOver / _AutoPO: 1 on
+        if v:
+            c.clear(1, 16, row, 1, 1)
+            c.plane(1, OPT_ON, 17, row)
+        else:
+            c.plane(1, OPT_OFF, 16, row)
+    b = base()
+    for c in (b,):
+        diff(c, 1)
+        onoff(c, 1, 5)
+        c.plane(1, OPT_LIVES[3], 18, 7, w=1, h=1)
+        onoff(c, 1, 9)
+    lines = [
+        [lambda c, v=v: diff(c, v) for v in (1, 0)],
+        [lambda c, v=v: onoff(c, v, 5) for v in (1, 0)],
+        [lambda c, v=v: c.plane(1, OPT_LIVES[v], 18, 7, w=1, h=1) for v in (3, 1, 5)],
+        [lambda c, v=v: onoff(c, v, 9) for v in (1, 0)],
+        [lambda c: None, lambda c: c.plane(1, OPT_SNTST, 1, 11, w=10, h=1)],
+        [lambda c: None, lambda c: c.plane(1, OPT_SPCST, 1, 13, w=18, h=1)],
+        [lambda c: None]]
+    groups = []
+    for i, vals in enumerate(lines):                # state = value + values x selected
+        def sel(c, i=i):
+            c.sprite(OPT_SEL_SPR, 0x48, OPT_SEL_Y[i], OPT_SEL_PAL, plane=2)
+        groups.append(list(vals) + [lambda c, f=f, s=sel: (f(c), s(c)) for f in vals])
+    d = b.build_groups(groups)
+    d['nvals'] = [len(v) for v in lines]
+    return d
+
 
 
 def gby(rows, y):

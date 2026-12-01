@@ -34,8 +34,11 @@ scr_tickf  = SCRW + 40             ; (the screen's per-step routine while fading
 sv_pp      = SCRW + 42             ; the pad at the last step
 sv_sp      = SCRW + 43             ; the keys pressed since the last step
 sv_save    = SCRW + 44             ; the title: a save to continue
-sv_e       = SCRW + 48             ; the entries: 3 x (rows, destination (2), map source (2),
+sv_e       = SCRW + 48             ; the entries: up to 8 x (rows, destination (2), map source (2),
                                    ;   attribute source (2))
+sv_gs      = SCRW + 112            ; a screen's groups' states (scr_grp; 8)
+                                   ; (sv_e: 8 entries, + 104 at most)
+sv_rv      = SCRW + 120            ; its row variants' table (2)
 SCRQ       = $CA00                 ; the staging area (16-aligned for the DMA; up to $CFFF)
 
 section bank 0, snd_end0
@@ -100,29 +103,52 @@ scr_vbl:    call hram_dma
             jr z, .r
             xor a
             ld [sv_dirty], a
-            ld hl, pal_cur
+            ld hl, pal_cur                  ; (8 bytes a pass: about a third of the V-Blank less)
             ld a, $80
             ldh [rBCPS], a
-            ld b, 64
-.b:         ld a, [hl+]
-            ldh [rBCPD], a
+            ldh [rOCPS], a
+            ld c, low(rBCPD)
+            ld b, 8
+.b:         rept 8
+            ld a, [hl+]
+            ldh [c], a
+            endr
             dec b
             jr nz, .b
-            ld a, $80
-            ldh [rOCPS], a
-            ld b, 64
-.o:         ld a, [hl+]
-            ldh [rOCPD], a
+            ld c, low(rOCPD)
+            ld b, 8
+.o:         rept 8
+            ld a, [hl+]
+            ldh [c], a
+            endr
             dec b
             jr nz, .o
 .r:         ld a, [sv_nq]                   ; the staged rows by general DMA: whole rows of 32 (map
-            and a                           ;   bytes to VRAM bank 0, attributes to bank 1)
-            ret z
-            ld b, a
-            xor a
-            ld [sv_nq], a
+            and a                           ;   bytes to VRAM bank 0, attributes to bank 1); as many
+            ret z                           ;   as the V-Blank has time for (rows x 4 blocks up to 96;
+            ld b, a                         ;   the first always), the rest left for the next one
             ld hl, sv_e
-.e:         ld a, [hl+]                     ; entry: rows, destination, map source, attribute source
+            xor a
+            ld [sv_tr], a                   ; (blocks so far)
+.e:         ldh a, [rLY]                    ; (in the V-Blank with room: lines 144-150)
+            cp 144
+            jr c, .stop
+            cp 151
+            jr nc, .stop
+            ld a, [hl]                      ; (rows x 4 + so far > 96: stop, unless the first)
+            add a, a
+            add a, a
+            ld c, a
+            ld a, [sv_tr]
+            and a
+            jr z, .go
+            add a, c
+            cp 97
+            jr nc, .stop
+.go:        ld a, [sv_tr]
+            add a, c
+            ld [sv_tr], a
+            ld a, [hl+]                     ; entry: rows, destination, map source, attribute source
             ld c, a
             ld a, [hl+]
             ld e, a
@@ -138,6 +164,22 @@ scr_vbl:    call hram_dma
             ldh [rVBK], a
             dec b
             jr nz, .e
+            ld [sv_nq], a
+            ret
+.stop:      ld a, b                         ; (the B entries left moved to the front)
+            ld [sv_nq], a
+            ld c, a
+            add a, a
+            add a, a
+            add a, a
+            sub c
+            ld c, a
+            ld de, sv_e
+.mv:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .mv
             ret
 .dma:       ld a, [hl+]                     ; source (HL), destination DE, C rows of 32 bytes
             ldh [rHDMA2], a
@@ -990,7 +1032,9 @@ room_sel:   ld [sv_cur], a
             and a
             jr nz, .f
             call fade_out
-            ld a, [sv_cur]                  ; the rooms (RoomJumpTbl): not yet; back here
+            ld a, [sv_cur]                  ; the rooms (RoomJumpTbl)
+            cp 3
+            jp z, opt_room
             jp room_sel
 ; a move: the item's table (KeyDirMask: up 1, right 2, down 3, left 4); the old item plain, the new
 ; one's blink restarted (on at the next step)
@@ -1036,6 +1080,341 @@ room_tick:  ld hl, sv_ct2
             ld hl, $31
             jp snd_play
 room_tab:   incbin_bytes ROOM_TAB
+
+; ---- a row for the next V-Blank: HL = its 20 map bytes, then 20 attribute bytes (the data bank),
+; B = the BG row (staged as scr_q's entries)
+scr_qrow:   ld a, [sv_nq]                   ; (8 entries staged: the V-Blanks take some first)
+            cp 8
+            jr c, .ok
+            push bc
+            push hl
+            call scr_frame
+            pop hl
+            pop bc
+            jr scr_qrow
+.ok:        push hl
+            ld a, [sv_nq]                   ; the buffer: after the last entry's
+            and a
+            ld hl, SCRQ
+            jr z, .b
+            ld a, [sv_qe]
+            ld l, a
+            ld a, [sv_qe + 1]
+            ld h, a
+.b:         ld d, h
+            ld e, l
+            ld a, [sv_nq]                   ; the entry (7 bytes): 1 row, $9800 + 32 B, DE, DE + 32
+            ld c, a
+            add a, a
+            add a, a
+            add a, a
+            sub c
+            add a, low(sv_e)
+            ld l, a
+            ld h, high(sv_e)
+            ld [hl], 1
+            inc hl
+            push hl
+            ld l, b
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld bc, $9800
+            add hl, bc
+            ld b, h
+            ld c, l
+            pop hl
+            ld [hl], c
+            inc hl
+            ld [hl], b
+            inc hl
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            ld a, e
+            add a, 32
+            ld [hl+], a
+            ld a, d
+            adc a, 0
+            ld [hl], a
+            ld a, e                         ; (the buffer's end: + 64)
+            add a, 64
+            ld [sv_qe], a
+            ld a, d
+            adc a, 0
+            ld [sv_qe + 1], a
+            ld hl, sv_nq
+            inc [hl]
+            pop hl
+            push de
+            ld bc, 20
+            call dcopy
+            pop de
+            ld a, e
+            add a, 32
+            ld e, a
+            jr nc, .c
+            inc d
+.c:         ld bc, 20
+            jp dcopy
+; the rows of group A ($FF: all) staged as its state (and the other groups' on them) is now
+; (build.py: SCRR_ tables: row, groups, 3 x (group, multiplier), variants' data)
+scr_grp:    ld [sv_t + 1], a
+            ld hl, sv_rv
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+.r:         ld a, [hl]
+            cp $FF
+            ret z
+            push hl
+            ld a, [sv_t + 1]                ; (this group's?)
+            cp $FF
+            jr z, .y
+            ld b, a
+            inc hl
+            ld c, [hl]                      ; (groups)
+            inc hl
+.f:         ld a, [hl+]
+            cp b
+            jr z, .y
+            inc hl
+            dec c
+            jr nz, .f
+            jr .n
+.y:         pop hl
+            push hl
+            ld b, [hl]                      ; the row
+            inc hl
+            ld c, [hl]                      ; idx = sum of state x multiplier -> DE
+            inc hl
+            ld de, 0
+.i:         push bc
+            ld a, [hl+]                     ; group
+            add a, low(sv_gs)
+            ld c, a
+            ld b, high(sv_gs)
+            ld a, [bc]
+            ld b, [hl]                      ; multiplier
+            inc hl
+.m:         and a
+            jr z, .md
+            push af
+            ld a, e
+            add a, b
+            ld e, a
+            jr nc, .mc
+            inc d
+.mc:        pop af
+            dec a
+            jr .m
+.md:        pop bc
+            dec c
+            jr nz, .i
+            pop hl                          ; data: ptr + 40 idx
+            push hl
+            push bc
+            ld bc, 8
+            add hl, bc
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld b, d
+            ld c, e
+            sla c
+            rl b
+            sla c
+            rl b
+            sla c
+            rl b                            ; (8 idx)
+            add hl, bc
+            add hl, bc
+            add hl, bc
+            add hl, bc
+            add hl, bc                      ; (+ 40 idx)
+            pop bc
+            call scr_qrow
+.n:         pop hl
+            ld bc, 10
+            add hl, bc
+            jr .r
+
+; ---- Game Option (loc_3CC51E): shown at once; the lines' values (ShowVal_*, OptScr_ShowLife) and
+; the selection bar (OptScr_ShowSel) as row variants; up / down (Cursor Move; EXIT wraps; SOUND TEST
+; and SPECIAL STAGE only when unlocked), left / right / A change a value (Cursor Move), A on EXIT
+; (Menu Select) or B (Menu Cancel): back to Room Select (its cursor on GAME OPTION)
+opt_room:   ld hl, scr_none
+            call set_tick
+            ld hl, SCRT_OPT
+            call scr_load
+            ld hl, SCRR_OPT
+            ld a, l
+            ld [sv_rv], a
+            ld a, h
+            ld [sv_rv + 1], a
+            xor a
+            ld [sv_cur], a
+            ld [sv_ct], a                   ; (the extra lines unlocked: 0 none; not yet)
+            call opt_states
+            ld a, $FF
+            call scr_grp
+            call scr_frame
+            call scr_show
+.l:         call scr_step
+            ld a, [sv_sp]
+            ld b, a
+            and $0C                         ; up / down: Cursor Move
+            jr z, .nud
+            push bc
+            ld hl, $82
+            call snd_play
+            pop bc
+            ld a, [sv_cur]
+            bit 2, b
+            jr z, .dn
+            and a                           ; up
+            jr nz, .u1
+            ld a, 6
+            jr .set
+.u1:        cp 6
+            jr nz, .u2
+            ld a, [sv_ct]
+            add a, 3
+            jr .set
+.u2:        dec a
+            jr .set
+.dn:        cp 6                            ; down
+            jr nz, .d1
+            xor a
+            jr .set
+.d1:        ld c, a
+            ld a, [sv_ct]
+            add a, 3
+            cp c
+            ld a, c
+            jr nz, .d2
+            ld a, 6
+            jr .set
+.d2:        inc a
+.set:       ld [sv_cur], a
+            call opt_upd
+            jr .l
+.nud:       ld a, [sv_cur]                  ; left / right / A on a value
+            cp 4
+            jr nc, .ex
+            ld a, b
+            and $13
+            jr z, .ex
+            push bc
+            ld hl, $82
+            call snd_play
+            pop bc
+            ld a, [sv_cur]
+            and a
+            jr nz, .v1
+            ld hl, opt_diff                 ; (difficulty, time out, auto power off: toggled)
+            jr .tog
+.v1:        cp 1
+            jr nz, .v2
+            ld hl, opt_tmo
+            jr .tog
+.v2:        cp 3
+            jr nz, .v3
+            ld hl, opt_apo
+.tog:       ld a, [hl]
+            xor 1
+            ld [hl], a
+            jr .vd
+.v3:        ld a, [opt_lives]               ; player: 1 3 5 (left: down)
+            bit 1, b
+            jr nz, .vl
+            add a, 2
+            cp 7
+            jr c, .vs
+            ld a, 1
+            jr .vs
+.vl:        sub 2
+            jr nc, .vs
+            ld a, 5
+.vs:        ld [opt_lives], a
+.vd:        call opt_upd
+            jr .l
+.ex:        bit 4, b                        ; A on SOUND TEST / SPECIAL STAGE / EXIT
+            jr z, .nb
+            ld a, [sv_cur]
+            cp 4
+            jr c, .l
+            ld hl, $80                      ; (Menu Select)
+            call snd_play
+            ld a, [sv_cur]
+            cp 6
+            jr z, .out
+            jp .l                           ; (sound test, special stage: with their unlocks)
+.nb:        bit 5, b
+            jp z, .l
+            ld hl, $81                      ; (Menu Cancel)
+            call snd_play
+.out:       call scr_black                  ; (KillObjectTree; the options kept: the save, later)
+            ld a, 3
+            jp room_sel
+; the groups' states from the options and the cursor; their rows staged
+opt_upd:    call opt_states
+            ld a, $FF
+            jp scr_grp
+opt_states: ld hl, sv_gs
+            ld a, [opt_diff]                ; group 0: normal 0, easy 1
+            xor 1
+            ld [hl+], a
+            ld a, [opt_tmo]                 ; 1: on 0, off 1
+            xor 1
+            ld [hl+], a
+            ld a, [opt_lives]               ; 2: 3 0, 1 1, 5 2
+            ld c, 0
+            cp 3
+            jr z, .p
+            inc c
+            cp 1
+            jr z, .p
+            inc c
+.p:         ld [hl], c
+            inc hl
+            ld a, [opt_apo]                 ; 3: on 0, off 1
+            xor 1
+            ld [hl+], a
+            ld a, [sv_ct]                   ; 4, 5: the unlocked lines
+            and a
+            ld a, 0
+            jr z, .s4
+            inc a
+.s4:        ld [hl+], a
+            ld a, [sv_ct]
+            cp 2
+            ld a, 0
+            jr c, .s5
+            inc a
+.s5:        ld [hl+], a
+            xor a                           ; 6: exit
+            ld [hl], a
+            ld a, [sv_cur]                  ; the selected line: + its values (opt_nv)
+            ld e, a
+            ld d, 0
+            ld hl, sv_gs
+            add hl, de
+            ld a, e
+            ld de, .nv
+            add a, e
+            ld e, a
+            jr nc, .k
+            inc d
+.k:         ld a, [de]
+            add a, [hl]
+            ld [hl], a
+            ret
+.nv:        incbin_bytes OPT_NV
 scr_code_end:
 
 section bank SCR_BANK, $7C00

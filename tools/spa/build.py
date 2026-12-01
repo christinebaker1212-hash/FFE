@@ -413,11 +413,13 @@ def screen_data(sd, syms, bank, last):
     `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
     out, tabs = [], []
     used = 0
-    for name in ('sega', 'title', 'room'):
+    for name in ('sega', 'title', 'room', 'opt'):
         d = sd[name]
         ob = sd.get(name + '_obj')
+        rv = d.get('rowvars', [])
         parts = [('t', d['tiles']), ('m', b''.join(d['maps'])), ('p', b''.join(d['states']))] + (
-            [('ot', ob['tiles']), ('op', ob['pals'])] if ob else [])
+            [('ot', ob['tiles']), ('op', ob['pals'])] if ob else []) + [
+            ('r%d' % i, data) for i, (r, mult, data) in enumerate(rv)]
         size = sum(len(x) for _, x in parts)
         assert size <= 0x4000, name
         if used + size > 0x4000:
@@ -435,6 +437,13 @@ def screen_data(sd, syms, bank, last):
             'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
             'scr_%s_op' % name if ob else 0))
         tabs.append('            db %d, %d' % (bank, len(d['states'])))
+        if rv:                                       # (row variants: scr.s scr_grp)
+            tabs.append('SCRR_%s:' % name.upper())
+            for i, (r, mult, data) in enumerate(rv):
+                gm = (mult + [(0, 0)] * 3)[:3]
+                tabs.append('            db %d, %d, %s' % (r, len(mult), ', '.join('%d, %d' % x for x in gm)))
+                tabs.append('            dw scr_%s_r%d' % (name, i))
+            tabs.append('            db $FF')
     syms['SCR_LBANK'] = bank
 
     def diff_rows(m, vs, base=0):
@@ -449,6 +458,7 @@ def screen_data(sd, syms, bank, last):
     syms.update(CUR_DY=dy, CUR_DX=dx, CUR_T=t)
     for i, y in enumerate(sd['title_obj']['ys']):
         syms['MENU_Y%d' % i] = y
+    syms['OPT_NV'] = bytes(sd['opt']['nvals'])
     syms['ROOM_TAB'] = bytes(0xFF if v is None else v for *_, dirs in sd['room_items'] for v in dirs)
     f = lambda n: n * 2 + (n >> 3)                    # (additive: the NGPC's GlobalFadeLine)
     syms['S_FADETAB'] = bytes(f(max(0, (v >> 1) + lv - 15)) for lv in range(16) for v in range(32))
@@ -528,7 +538,8 @@ def main():
     scr_bank = max(sbanks_snd) + 1                   # the screens: code, then their data
     assert scr_bank + 1 < LVL_BANK0
     sdata, stabs = screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms,
-                               scr_bank + 1, LVL_BANK0 - 1)
+                               nxt, 255)                 # (the screens' data at the ROM's end)
+    nxt = syms['SCR_LBANK'] + 1
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
     r = asm(src, syms=syms)

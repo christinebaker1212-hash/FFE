@@ -7,7 +7,7 @@
 section bank 0, main_end
 game_start: xor a
             ld [cur_level], a
-            ld a, 3                         ; lives (LifeCounter)
+            ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's)
             ld [lives], a
             ld a, START_LEVEL
             ld [cur_level], a
@@ -667,6 +667,15 @@ lv_flush:   ldh a, [rLCDC]
             ld [map_dirty], a
             ret
 
+; the Game Option defaults (InitSaveData: normal, time out on, 3 lives, auto power off on)
+opt_init:   ld a, 1
+            ld [opt_diff], a
+            ld [opt_tmo], a
+            ld [opt_apo], a
+            ld a, 3
+            ld [opt_lives], a
+            ret
+
 game_end:
 
 section wram, $C0B0
@@ -697,6 +706,10 @@ rc_r:       ds 1
 rc_c:       ds 1
 rc_n:       ds 1
 rc_m:       ds 1                            ; byte_67D3: 0 playing, 2 signpost, 3 results, 4 cleared
+opt_diff:   ds 1                            ; Game Option: DifficultyOpt (1 normal, 0 easy)
+opt_tmo:    ds 1                            ;   TimeOverOption (1 on)
+opt_lives:  ds 1                            ;   LifeCntOption (1, 3, 5)
+opt_apo:    ds 1                            ;   AutoPowerOff (1 on)
 
 section wram, $C1C8
 prof_t:     ds 36                           ; (test builds' stage times)

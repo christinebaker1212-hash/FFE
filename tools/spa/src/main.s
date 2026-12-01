@@ -86,6 +86,7 @@ start:      di
 .ds:        call lcd_off
             call clear_ram
             call snd_init
+            call opt_init
             xor a
             ldh [rIF], a
             ld a, 1                         ; V-Blank only
