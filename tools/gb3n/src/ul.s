@@ -64,6 +64,11 @@ ul_run:     ldh a, [rSVBK]
             cp e
             jr nz, .rs
             ld [hl], c
+            ld a, c                         ; (a fixed tile - the fill, a frame - lives in VRAM bank 1:
+            cp U_T0                         ;   its attribute's bank bit back too; the send had set
+            jr nc, .rs                      ;   the outline cell's to the pool's bank 0, and the fill
+            set 2, h                        ;   came back as bank 0's tile $44 - a stray mark when a
+            set 3, [hl]                     ;   picture moved: Order's row change)
 .rs:        ld a, 7
             ldh [rSVBK], a
             pop hl
