@@ -153,7 +153,7 @@ def titles(rom, group_world):
     return out
 
 
-GB_WORDS = {'U_LV': 'LV', 'U_HP': 'HP', 'U_GIL': 'Gil', 'U_CAP': 'Capacity', 'U_CONFIG': 'Config',
+GB_WORDS = {'U_STRAT': 'A: Strategy', 'U_LV': 'LV', 'U_HP': 'HP', 'U_GIL': 'Gil', 'U_CAP': 'Capacity', 'U_CONFIG': 'Config',
             'U_WORLD': 'World Map', 'U_OPT': 'Optimize', 'U_REMOVE': 'Remove', 'U_COST': 'Cost',
             'U_TSPD': 'Text Speed', 'U_VOL': 'Volume', 'U_CTRL': 'Controls', 'U_WIN': 'Window',
             'U_DEF0': 'Return to Default', 'U_BDASH': 'B Dash', 'U_CURS': 'Cursor', 'U_RED': 'Red',

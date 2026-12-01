@@ -862,7 +862,25 @@ bs_pscr:    call oam_hide
             ld hl, BS_ST + 5
             ld bc, $1310
             call .v
-            ld a, 1
+            ld a, [bs_cur]                  ; "A: Strategy" set into the picture window's frame when it
+            ld l, a                         ;   has pages (STR_BANK0's index: bank not 0)
+            ld h, 0
+            ld e, l
+            ld d, h
+            add hl, hl
+            add hl, de
+            ld de, $4000
+            add hl, de
+            ld a, STR_BANK0
+            call rd_byte
+            and a
+            jr z, .ns
+            ld a, UP_LABEL
+            ld [u_pal], a
+            ld bc, $120D
+            ld hl, U_STRAT
+            call u_textr
+.ns:        ld a, 1
             ld [uf_req], a
             ret
 .v:         push bc
