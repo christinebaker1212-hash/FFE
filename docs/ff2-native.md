@@ -505,3 +505,13 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   clears `vw_r0` when it ends), so each typing step copied the menus' buffer rows into BG rows 21-31; they
   scrolled into view as a garbled strip at the bottom of the map after a long message (seen after the inn).
   Fixed (the start row kept across the drawing).
+- **Shop preview and Equip it now** (2026-12-01; FF1 items 14 / 61). FF2's rules decide: values from FF2's own
+  `eq_update` with the item put in its slot for a moment (then the record restored); weapons show Attack,
+  armour and shields Defense and Evasion % (FF2's armour weight lowers evasion, so a heavier piece can show
+  Defense up and Evasion down); no "Can't use" (FF2 has no jobs; any member may wear anything); a bow takes
+  both hands (FF2's rule), so its preview empties the left hand and equipping it moves the left hand's item
+  to a free bag slot (refused with the error sound when the bag is full). FF2's buy flow is kept (A buys at
+  once); the comparison shows with SELECT on the list, and after buying a weapon or armour as "Equip it
+  now?" (Yes / No, then a member). A replaced item is offered back at FF2's selling price (the shops buy at
+  half, the same entry FF2's Sell uses). Colours: better in the accent green, worse in the window's grey
+  (FF2's window palette has no red).

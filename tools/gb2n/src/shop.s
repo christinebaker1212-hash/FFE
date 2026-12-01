@@ -9,6 +9,13 @@ sh_id:      ds 1            ; the shop (FF2's $A0 & $1F)
 sh_list:    ds 16           ; its data (FF2's $7B00)
 sh_k:       ds 1            ; the entry under the hand
 sh_amt:     ds 2            ; an amount (FF2's $61 / $62)
+section wram, $D4AC          ; (the comparison and Equip it now: FF1's shop preview, FF2's values)
+sh_item:    ds 1            ; the item compared
+sh_mk:      ds 1            ; the member under the hand
+sh_slt:     ds 1            ; its record slot (record 1 + $19-$1D)
+sh_old:     ds 1            ; the slot's item before (0 none)
+sh_old2:    ds 1            ;   and the left hand's (a bow)
+sh_cv:      ds 4            ; first value now, with it, second value now, with it
 
 section bank SHOP_BANK, $4000      ; (its own bank: bank 1 was full; bank 1's routines by FAR)
 shop_go:    xor a
@@ -79,6 +86,8 @@ sh_buy:     ld hl, save_page + $60
             jr nz, .b
             bit 0, a
             jr nz, .a
+            bit 2, a                        ; SELECT: the party with the item (FF1's preview)
+            jr nz, .cmp
             ld b, a
             ld a, [sh_k]
             bit 6, b
@@ -101,6 +110,21 @@ sh_buy:     ld hl, save_page + $60
             ld [sfx_req], a
             FAR UI_BANK, dhand_off
             ret
+.cmp:       call sh_kitem                   ; (weapons and armour only)
+            call sh_eqok
+            jr c, .l
+            ld a, SFX_OK
+            ld [sfx_req], a
+            FAR UI_BANK, dhand_off
+            xor a
+            call sh_cdraw
+.cw:        call wait_frame
+            ld a, [pad_new]
+            and $07
+            jr z, .cw
+            ld a, SFX_OK
+            ld [sfx_req], a
+            jp .draw
 .a:         ld a, SFX_OK
             ld [sfx_req], a
             FAR UI_BANK, dhand_off
@@ -139,8 +163,13 @@ sh_buy:     ld hl, save_page + $60
 .put:       pop bc
             ld a, b
             ld [save_page + $60], a
+            ld [sh_item], a
             ld c, $09                       ; "Thank you very much."
-            jp sys_msg
+            call sys_msg
+            ld a, [sh_item]                 ; weapons and armour: Equip it now? (FF1's rule)
+            call sh_eqok
+            ret c
+            jp sh_offer
 
 ; the buy list: four items, their prices right, the party's gil below
 sh_bdraw:   FAR UI_BANK, dlg_begin
@@ -705,3 +734,429 @@ tk_lmove:   call wait_frame
             xor a
             ret
 
+
+; ---- FF1's shop preview with FF2's values (docs/ff2-native.md): weapons show Attack (record 1 +$18),
+; armour and shields Defense (+$29) and Evasion % (+$2B; weight lowers it); each member's value now and
+; with the item, worked out by FF2's own eq_update with the item put in its slot for a moment
+
+; sh_k's item -> sh_item (A)
+sh_kitem:   ld a, [sh_k]
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, sh_list
+            add hl, de
+            ld a, [hl]
+            ld [sh_item], a
+            ret
+; A = item: carry unless worn (hands $31-$6F, head, body, arms $70-$97)
+sh_eqok:    cp $31
+            ret c
+            cp $98
+            ccf
+            ret
+; A = item -> A = its record 1 slot: shields ($31-$39) the left hand, weapons the right hand, then head
+; $70-$79, body $7A-$8D, arms $8E-$97 (FF2's ranges, equip.s)
+sh_slot:    cp $3A
+            ld b, $1D
+            jr c, .x
+            cp $70
+            ld b, $1C
+            jr c, .x
+            cp $7A
+            ld b, $19
+            jr c, .x
+            cp $8E
+            ld b, $1A
+            jr c, .x
+            ld b, $1B
+.x:         ld a, b
+            ret
+; A = member: sh_cv = its values now and with sh_item (the record as it was after)
+sh_vals:    ld [sh_mk], a
+            FAR UI_BANK, eq_menu
+            call sh_read
+            ld [sh_cv], a
+            ld a, c
+            ld [sh_cv + 2], a
+            call sh_put                     ; with the item
+            ld a, [sh_mk]
+            FAR UI_BANK, eq_menu
+            call sh_read
+            ld [sh_cv + 1], a
+            ld a, c
+            ld [sh_cv + 3], a
+            call sh_unput
+            ld a, [sh_mk]
+            FAR UI_BANK, eq_menu
+            ret
+; -> HL = member sh_mk's record 1
+sh_rec:     ld a, [sh_mk]
+            rrca
+            rrca
+            ld l, a
+            ld h, high(save_page + $100)
+            ret
+; -> A = the first value (Attack, or Defense), C = the second (Evasion %; weapons: 0)
+sh_read:    call sh_rec
+            ld a, [sh_item]
+            cp $3A
+            jr c, .ar
+            cp $70
+            jr nc, .ar
+            ld a, l
+            add a, $18
+            ld l, a
+            ld a, [hl]
+            ld c, 0
+            ret
+.ar:        ld a, l
+            add a, $2B
+            ld l, a
+            ld c, [hl]
+            ld a, l
+            sub 2
+            ld l, a
+            ld a, [hl]
+            ret
+; sh_item put in its slot (a bow: the left hand emptied too); the old items kept
+sh_put:     ld a, [sh_item]
+            call sh_slot
+            ld [sh_slt], a
+            call sh_rec
+            ld a, [sh_slt]
+            add a, l
+            ld l, a
+            ld a, [hl]
+            ld [sh_old], a
+            ld a, [sh_item]
+            ld [hl], a
+            call sh_rec
+            ld a, l
+            add a, $1D
+            ld l, a
+            ld a, [hl]
+            ld [sh_old2], a
+            ld a, [sh_item]
+            cp $68                          ; (a bow: the other hand empty, FF2's rule)
+            ret c
+            cp $70
+            ret nc
+            ld [hl], 0
+            ret
+sh_unput:   call sh_rec
+            ld a, l
+            add a, $1D
+            ld l, a
+            ld a, [sh_old2]
+            ld [hl], a
+            call sh_rec
+            ld a, [sh_slt]
+            add a, l
+            ld l, a
+            ld a, [sh_old]
+            ld [hl], a
+            ret
+
+; the comparison in the dialogue window (A = 0: the item's name on the first row, 1: Equip it now?)
+sh_cdraw:   push af
+            FAR UI_BANK, dlg_begin
+            pop af
+            and a
+            jr z, .nm
+            ld hl, s_eqnow
+            ld bc, 12 * 256 + DLG_TOP
+            ld a, S_GOLD | S_COND
+            call sh_tx
+            jr .lb
+.nm:        ld a, [sh_item]
+            ld bc, 12 * 256 + DLG_TOP
+            ld d, S_GOLD | S_COND
+            FAR UI_BANK, tx_name
+.lb:        ld a, [sh_item]                 ; the values' names
+            cp $3A
+            jr c, .la
+            cp $70
+            jr nc, .la
+            ld hl, s_atk
+            ld bc, 126 * 256 + DLG_TOP
+            jr .lw
+.la:        ld hl, s_def
+            ld bc, 92 * 256 + DLG_TOP
+            ld a, S_DIM | S_COND | S_RIGHT
+            call sh_tx
+            ld hl, s_eva
+            ld bc, 146 * 256 + DLG_TOP
+.lw:        ld a, S_DIM | S_COND | S_RIGHT
+            call sh_tx
+            xor a
+.m:         push af
+            FAR UI_BANK, mem_here
+            jr nz, .nx
+            pop af
+            push af
+            call sh_vals
+            call sh_rec                     ; the name
+            inc hl
+            inc hl
+            pop af
+            push af
+            add a, DLG_TOP + 1
+            ld c, a
+            ld b, 12
+            ld e, 6
+            ld a, S_WHITE | S_COND
+            FAR UI_BANK, tx_n
+            pop af
+            push af
+            add a, DLG_TOP + 1
+            ld c, a
+            ld a, [sh_item]
+            cp $3A
+            jr c, .va
+            cp $70
+            jr nc, .va
+            ld b, 96                        ; Attack now > with it
+            ld hl, sh_cv
+            call sh_pair
+            jr .nx
+.va:        ld b, 70                        ; Defense, Evasion %
+            ld hl, sh_cv
+            push bc
+            call sh_pair
+            pop bc
+            ld b, 124
+            ld hl, sh_cv + 2
+            call sh_pair
+.nx:        pop af
+            inc a
+            cp 4
+            jr nz, .m
+            FAR UI_BANK, dlg_render
+            ret
+; HL = now, with it; B = now's right edge, C = row: "now > new", new in green when better, grey when
+; worse (the accent's green, the window's grey: FF1's colours as far as FF2's window palette has them)
+sh_pair:    push bc
+            push hl
+            ld a, [hl]
+            ld l, a
+            ld h, 0
+            ld a, S_WHITE | S_COND | S_RIGHT
+            FAR UI_BANK, tx_num
+            pop hl
+            pop bc
+            push hl
+            push bc
+            ld a, b
+            add a, 2
+            ld b, a
+            ld hl, s_arrow
+            ld a, S_DIM | S_COND
+            call sh_tx
+            pop bc
+            pop hl
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl]
+            ld l, a
+            ld h, 0
+            cp d
+            ld a, S_ACC | S_COND | S_RIGHT
+            jr z, .eq
+            jr nc, .w
+            ld a, S_DIM | S_COND | S_RIGHT
+            jr .w
+.eq:        ld a, S_WHITE | S_COND | S_RIGHT
+.w:         push af
+            ld a, b
+            add a, 26
+            ld b, a
+            pop af
+            FAR UI_BANK, tx_num
+            ret
+; HL = a text in this bank: copied to dl_line (bank 1's tx reads only its own bank or RAM), drawn
+; as tx (A style, B, C)
+sh_tx:      push af
+            push bc
+            ld de, dl_line
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            and a
+            jr nz, .c
+            pop bc
+            pop af
+            ld hl, dl_line
+            FAR UI_BANK, tx
+            ret
+
+; ---- Equip it now? (FF1's rule; FF2's slots and hands): the comparison with the question, Yes / No,
+; a member (the hand on its row), the bought item (bag slot 0) swapped into its slot (a bow: the left
+; hand's item to a free bag slot first); a replaced item offered back at FF2's selling price
+sh_offer:   ld a, 1
+            call sh_cdraw
+            ld hl, yn_words
+            ld b, 2
+            xor a
+            FAR UI_BANK, ov_menu
+            push af
+            FAR UI_BANK, ov_hide
+            pop af
+            and a
+            ret nz
+            xor a                           ; the member: a present one first
+.f:         ld [sh_mk], a
+            FAR UI_BANK, mem_here
+            jr z, .h
+            ld a, [sh_mk]
+            inc a
+            cp 4
+            jr nz, .f
+            ret
+.h:         call .hand
+.l:         call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld b, a
+            ld a, b
+            and $C0
+            jr z, .l
+            ld c, 4                         ; up / down: the next present member
+            ld a, [sh_mk]
+.mv:        bit 7, b
+            jr z, .up
+            inc a
+            jr .w
+.up:        dec a
+.w:         and 3
+            push af
+            push bc
+            FAR UI_BANK, mem_here
+            pop bc
+            jr z, .ok
+            pop af
+            dec c
+            jr nz, .mv
+            jr .l
+.ok:        pop af
+            ld [sh_mk], a
+            ld a, SFX_MOVE
+            ld [sfx_req], a
+            call .hand
+            jr .l
+.b:         ld a, SFX_OK
+            ld [sfx_req], a
+            FAR UI_BANK, dhand_off
+            ret
+.a:         FAR UI_BANK, dhand_off
+            ld a, [sh_item]                 ; a bow and a left hand in use: a free bag slot for it
+            cp $68
+            jr c, .eq
+            cp $70
+            jr nc, .eq
+            call sh_rec
+            ld a, l
+            add a, $1D
+            ld l, a
+            ld a, [hl]
+            and a
+            jr z, .eq
+            call sh_free
+            jr nc, .eq
+            call snd_err
+            jr .h
+.eq:        ld a, SFX_OK
+            ld [sfx_req], a
+            call sh_put                     ; the item in; the bag slot gets the old one
+            ld a, [sh_old]
+            ld [save_page + $60], a
+            ld a, [sh_old2]                 ; (a bow: the left hand's item to a free slot)
+            and a
+            jr z, .up2
+            ld a, [sh_item]
+            cp $68
+            jr c, .up2
+            cp $70
+            jr nc, .up2
+            call sh_free
+            ld a, [sh_old2]
+            ld [hl], a
+.up2:       ld a, [sh_mk]
+            FAR UI_BANK, eq_menu
+            ld a, [sh_old]                  ; the old one: sold back?
+            and a
+            ret z
+            cp $30
+            ret z
+            ld [sh_item], a
+            call price
+            ld a, [sh_amt]
+            ld [t_gil], a
+            ld a, [sh_amt + 1]
+            ld [t_gil + 1], a
+            FAR UI_BANK, dlg_begin
+            ld hl, s_sold
+            ld bc, 12 * 256 + DLG_TOP
+            ld a, S_WHITE | S_COND
+            call sh_tx
+            ld a, [sh_item]
+            ld bc, 12 * 256 + DLG_TOP + 1
+            ld d, S_WHITE | S_COND
+            FAR UI_BANK, tx_name
+            ld hl, sh_amt
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld bc, 150 * 256 + DLG_TOP + 1
+            ld a, S_GOLD | S_COND | S_RIGHT
+            FAR UI_BANK, tx_num
+            call sh_gil
+            FAR UI_BANK, dlg_render
+            ld hl, yn_words
+            ld b, 2
+            xor a
+            FAR UI_BANK, ov_menu
+            push af
+            FAR UI_BANK, ov_hide
+            pop af
+            and a
+            ret nz
+            ld a, [sh_amt]                  ; gil + the price, the slot emptied (FF2's selling)
+            ld c, a
+            ld a, [sh_amt + 1]
+            ld b, a
+            call gil_give
+            xor a
+            ld [save_page + $60], a
+            ret
+.hand:      ld a, [sh_mk]                   ; on the member's row
+            add a, DLG_TOP + 1
+            add a, a
+            add a, a
+            add a, a
+            sub 4
+            ld c, a
+            ld b, 12 - 17
+            FAR UI_BANK, dhand
+            ret
+; -> HL = a free bag slot, NC; carry: the bag is full
+sh_free:    ld hl, save_page + $60
+            ld b, 32
+.f:         ld a, [hl]
+            and a
+            ret z
+            inc hl
+            dec b
+            jr nz, .f
+            scf
+            ret
+
+s_eqnow:    db @"Equip it now?", 0
+s_sold:     db @"Sell me the old one?", 0
+s_atk:      db @"Attack", 0
+s_def:      db @"Def", 0
+s_eva:      db @"Eva", 0
+s_arrow:    db ARROW, 0
