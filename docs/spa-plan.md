@@ -190,3 +190,30 @@ the owner's ROM byte for byte.
 - Next: capsule, the first boss, the act results screen and HUD; then zone by zone (gimmicks that
   gate progress first, then the badniks' behaviour); Sky Chase, Chaotic Space, title, menus,
   special stages, ending, sound.
+
+### The whole game: feature checklist (owner, 2026-12-01: "MUST be added and expanded upon")
+References the owner named: Sonic Retro's article (weighted higher; not reachable from the build
+session: a JavaScript bot challenge, and the Internet Archive's web host fails through the proxy)
+and the Sonic Fandom wiki's article (read through its MediaWiki API); every mechanic is checked
+against the disassembly before it is written. Status: [x] done, [~] partly, [ ] to do.
+- [x] Sonic's moves and physics (spin jump, Sonic spin, spin dash), rings, 100 rings = 1UP, lives,
+  star posts, item boxes (Super Ring, Shield, 1UP, Power Sneaker, Invincible Protect) [~ visuals of
+  shield / invincibility / sneakers], ring loss on a hit [ ] (scattered rings), time over at 10 min
+- [x] Music and sound effects (our driver; title, levels, jingles) [~ objects' sounds]
+- [ ] SEGA screen, title (finger-wag Sonic, PRESS "A" BUTTON), menu (START / CONTINUE / GO TO ROOM),
+  intro animation, demo play
+- [ ] Pause (OPTION -> Start), reset (A + B + Start + Select, Lot Check)
+- [ ] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
+  (continue screen; flowers in special stages give continues), CONTINUE from the save
+- [ ] Bosses: NSI, SP, CC, Knuckles (AR), Mecha Sonic (Aerobase), GA, LU, Chaotic Space; capsules
+- [ ] Every zone's gimmicks and badniks (list above), water / drowning / huge bubbles (AR, SP 2)
+- [ ] Special stages (6, Sonic 2 style half-pipe: rings, bombs, 3 checkpoints, sparkling flowers =
+  continues) through the big ring with 50 rings at an act 1 goal; Chaos Emeralds; the 7th from the
+  LU boss; Chaotic Space only with all 7; good / bad endings, credits
+- [ ] Rooms ("GO TO ROOM"): Trial Room (Time Trial, Advanced: 50 rings to count; name entry;
+  medals bronze / silver / gold / platinum), Ranking (personal / all-time best, replays, Data
+  Initialize), Puzzle Room (96 photo pieces, 6 puzzles of 16: Build, View, Puzzle Initialize; 3
+  puzzles unlock the Sound Test, 6 the Special Stage mode), Game Option (Easy / Normal, Time Out
+  on / off, lives 1 / 3 / 5; the NGPC's auto power off has no GB counterpart), Duel (needs the link
+  cable: last)
+- [ ] Save data in battery RAM (records, puzzle pieces, progress, options) with checksums (Lot Check)
