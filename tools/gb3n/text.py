@@ -10,7 +10,8 @@ dialogue advances, line breaking in appropriate places"):
 - each paragraph's lines balanced (the fewest lines, the longest as short as possible);
 - whole paragraphs on a page when they fit; a page never starts or ends with a blank line;
 - a paragraph longer than a page is split after a sentence end where one falls in the page,
-  else after the page's last line.
+  else after the page's last line;
+- no one-line page after a full one (FF1's rule): its line before it moves over.
 Output format (GB): character codes as the NES English font ($80-$FF, $FF space; tile n = code n),
 $01 new line, $0B new page (wait for a button, clear), $00 end; FF3's other codes kept
 ($02-$0F, $10-$27 with one parameter byte)."""
@@ -224,6 +225,10 @@ def pages(paras, width=GB_W, lines=GB_LINES):
                 chunk += ' ' + us[i]; i += 1
             page += bal(chunk)
     flush()
+    for i in range(1, len(out)):                    # (FF1's rule: no one-line leftover page after a
+        if len(out[i]) == 1 and len(out[i - 1]) >= 3 and out[i - 1][-1] != '':   # full one: a line
+            out[i].insert(0, out[i - 1].pop())         #   moves over, 3 + 2 instead of 4 + 1)
+            while out[i - 1] and out[i - 1][-1] == '': out[i - 1].pop()
     return out
 
 

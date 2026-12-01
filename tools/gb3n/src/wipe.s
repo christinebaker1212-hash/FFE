@@ -493,13 +493,11 @@ tw_page9:   ld a, [wp_on]                   ; (the box's colour and gradient: ui
             jr z, .r1
             add a, b
             jr nc, .r1
-            ld hl, tw_lim
-            inc [hl]
+            call tw_inc
 .r1:        add a, b
             ld [tw_acc], a
             jr nc, .l
-            ld hl, tw_lim
-            inc [hl]
+            call tw_inc
             jr .l
 .done:      ld a, $FF
             ld [tw_lim], a
@@ -1010,4 +1008,5 @@ xtr_r:       ds 1
 xtr_g:       ds 1
 tst_btl:    ds 1                            ; (test hook: main.s tst_choc $B0)
 
-
+section wram, $C36F                         ; (free: after uflush.s's fd_nofi, before xtr_k)
+tw_k:       ds 1

@@ -12,7 +12,9 @@ section bank 0, $2800
 dlg_show:   call t_open
             ret z
             call win_open
-.page:      ld a, CODE6                     ; one page typed a letter at a time, then a button
+.page:      ld a, $98                       ; (FF1's: the cursor sound as the box opens and at each
+            ld [$CC49], a                   ;   page, none at the close; snd.s S49)
+            ld a, CODE6                     ; one page typed a letter at a time, then a button
             ld hl, tw_page9                 ;   (wipe.s; FF1's typewriter text)
             call far_call
             ld a, [tw_more]
@@ -620,6 +622,26 @@ gr_stat:    push de
             ldh [rSVBK], a
             ld a, e
             pop de
+            ret
+
+; (wipe.s tw_page9) one more letter typed, and every second one FF1's soft click: a short, quiet
+; noise tick (A kept; here in bank 0: CODE6 is full)
+tw_inc:     ld hl, tw_lim
+            inc [hl]
+            ld hl, tw_k
+            inc [hl]
+            bit 0, [hl]
+            ret z
+            push af
+            ld a, $3C                       ; (NR41-NR44: 16 ms, volume 5 falling, a bright period)
+            ldh [$FF20], a
+            ld a, $51
+            ldh [$FF21], a
+            ld a, $12
+            ldh [$FF22], a
+            ld a, $C0
+            ldh [$FF23], a
+            pop af
             ret
 
 section wram, $CE00
