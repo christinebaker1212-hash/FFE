@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-01: FF3 file screen row / Bestiary fixes, Save fades)
+# GB port status (last updated 2026-12-01: FF3 owner's ten-point list)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -233,6 +233,11 @@ Save on the background fade (9 -> 2-3 black frames), place names in towns' shops
 (a V-Blank send running into drawing), no Potion wasted at full HP, "cost  40 Gil", the Job picture, the title's resume
 question in the menus' style; battle lists keep the party in view, Order's stray mark, map loads (battle end 18 -> 10
 black frames), world-map close 6 -> 3. Details: `docs/ff3-native.md`.
+FF3, 2026-12-01 (owner's ten-point list): spell / key-item icons in menus, shop lists end at FF3's 0 (no stray Flame
+Rods; Ur sells only Poisona in FF3's data), battle Magic / Item lists open, close and turn pages in one V-Blank (Item list in
+two-column pages), back-out keeps the member forward, numerals in front of the party and centred, Equip label room, Suspend /
+Save questions without stepwise hiding, no white frame at reset, torch passages kept through a battle. Status garble not
+reproduced. Next: the owner's FF1-polish list (`docs/ff1-polish-for-ff3.md`, MP options) and the Bestiary Strategy pages.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

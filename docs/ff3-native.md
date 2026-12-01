@@ -877,3 +877,44 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     V-Blanks (where the fading menu shows; they arrived two black frames late); fld_gfx's copy pass at black sends them.
   - Black frames now: field -> menu 5 (kept 2), close 2 (world map 3), Item / Equip 1, Magic 1, Config 2, Status 3,
     Save 3 / back 3-4, backs 2, battle end 10.
+
+### 2026-12-01, the owner's ten-point list (shops, battle lists, numerals, Equip, Suspend, Save, Status)
+  - **Shop icons**: English spell names carry FF3's font icons $72 (summon) / $74 (white) / $75 (black), and two key
+    items $70 / $71; the menus mapped only $50-$6F, so magic shops showed frame tiles. They now sit in the UI icon slots
+    of $50-$55, which no menu text uses (`menu.py`, `ui.s u_text`).
+  - **Shop contents checked against FF3's code**: FF3 copies eight bytes after the type (3D/B220), and its list's text
+    ends at the first 0 (3D/F0F0: an empty slot returns end-of-string). Our copy dropped the 0s and read on into the
+    next shop's script, so the next shop's type byte ($0A) became a "Flame Rod". Lists now end at the first 0
+    (`shop.s sh_prices`). Ur's magic shop sells only Poisona in FF3's own data (npc $F3, `0A FD 00`); every shop's list
+    was printed from the ROM and read the same way.
+  - **Battle Magic / Item lists in one step** (`btlvwf.s bv_cuton` / `bv_cut`): the window's map, WY, the sprites
+    (held as shown from a copy until then) and the gradient's records change in one V-Blank - the sprites from the
+    V-Blank's own OAM copy, the map and records later in the same V-Blank. Opening, closing and page changes all go
+    this way; a page is drawn whole first (no rows a frame while a cut is pending). Backing out keeps the member
+    stepped forward and shows its commands with the list's close (FF3 stepped back and forward again).
+  - **The battle Item list in pages of two columns**: FF3's two-column grid had become a list scrolling by half pages
+    with left / right; now the page is columns 2k and 2k + 1 (the hands, then four items a column), down / up run
+    through both columns and on to the next / previous page, left / right turn the page. "L.Hand" was overdrawn by
+    the item name of the row before (a stale name flag on label rows) and hidden by the hand; labels at cell 2, the
+    strings drawn again on every page.
+  - **Damage numerals in front of the party**: on the Color a lower sprite number is in front, and the numerals used
+    24-39 behind the party's 0-23. While they show, the party moves to 16-39 (a rotation right after a V-Blank) and
+    the numerals take 0-15; centred on the member's picture (its six sprites' box), not left of its first sprite.
+  - **Equip: "Defense"'s last letter** shared cell 14 with the values drawn again on every preview; the labels start at
+    cell 9 (the name's six letters end by cell 8).
+  - **Suspend**: the question box (cells 4-18) leaves the pictures and outlines shown; nothing hides.
+  - **Save**: the question window is full width over the first two files (its rows' gradient its own: a narrower box
+    shared the files' ramps, a bright band); the pictures under it go with the flip. FF3's question for an empty file
+    is kept.
+  - **No white frame at a soft reset or suspend**: the LCD was turned off at start (white on the Color); VRAM is now
+    cleared with the LCD on behind black palettes, 1 KB a V-Blank (`cfgs.s boot_vclr`).
+  - **Torch passages kept through a battle** (owner: the passage by the rightmost flame did not stay open): FF3 opens
+    them in its map buffer (3B/B8A6) and reloads the map after every battle (3F/E279), which closes them. They are
+    logged per map (`cfgs.s pass_ev`) and put back on a battle's reload (`pass_re`); leaving the map closes them, as
+    in FF3. Reproduced and checked on map 82 (four torches, npc $02 at (8, 2), event $71).
+  - **Status garble (St:ength) not reproduced**: 3 x 300 random fast left / right presses on the Status screen and 60
+    menu -> Status -> member -> back rounds with mixed jobs, HP / MP, each view compared pixel for pixel with a clean one
+    (the release before this one too): no difference. Asked the owner for the steps.
+  - Checks: strict SameBoy checker and VRAM/OAM checker 0 over the menus, sub-screens, battle lists; GDMA / H-Blank DMA
+    checks clean; Lot Check 13/13; the Color-only screen on DMG / SGB.
+  - Not instant yet: a battle list's new page takes ~15 frames to draw (the small-font renderer, one clean step).
