@@ -654,3 +654,10 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   bubbles. Not built: a top window for spell names (FF2's message window names the spell already) and the
   bottom target-name window (no target stands under a window in FF2's layout). Checked on Color, plain Game
   Boy and SGB (strict checker 0).
+- **People face the party all through a talk** (owner, 2026-12-01: "townspeople facing you through the entire
+  time they speak"; FF1's section 1 item): the talked-to mark ($0D bit 7) turned the person for one drawn
+  frame only, and the next frame drew them in their own facing again. The turn is now stored as their facing
+  ($0E), so they face the party for the whole dialogue and after, until they next move. Checked on a town map
+  from all four sides (their frame held on every captured frame of the dialogue; strict checker 0). Re-checked
+  with it, the other section 1 items for the field and sound: no stale rows while scrolling, FF2's doors, the
+  music clock at 60.0988 Hz, wave RAM, zombie-mode volume steps, and the hardware wording.

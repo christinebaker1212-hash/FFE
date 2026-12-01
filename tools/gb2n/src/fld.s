@@ -2439,7 +2439,11 @@ npc_upd:    ld a, l
             rrca
             jr c, .fr
             ld e, $20
-            jr .fr
+.fr:        ld a, [f_nb]                    ; (kept as their facing: they face the party all through
+            or $0E                          ;   the talk and after, until they move again)
+            ld l, a
+            ld [hl], e
+            jr .fr0
 .an:        ld a, [f_nb]
             or 1
             ld l, a
@@ -2473,7 +2477,7 @@ npc_upd:    ld a, l
             ld a, [hl]
             add a, b
             ld e, a
-.fr:        ld d, 0                         ; DE = the frame's 4 (tile, flags)
+.fr0:       ld d, 0                         ; DE = the frame's 4 (tile, flags)
             ld hl, FD_ANIM
             add hl, de
             ld d, h
