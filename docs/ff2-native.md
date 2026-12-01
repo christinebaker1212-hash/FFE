@@ -524,3 +524,9 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   forgotten: FF2 refuses then); SELECT on the list shows it, and after buying, "Learn it now?" teaches the
   spell to a chosen member on the spot (the book used up; refused with the error sound). FF2's ROM has no
   spell descriptions, so none were written: the status page stands in for the description window.
+- **Default names on START** (2026-12-01; FF1 item 45). FF2's own heroes decide: START on an empty name fills
+  in the slot's hero (Firion, Maria, Guy, Leon, as FF2's new party), and START again accepts it; START on a
+  typed name still finishes it, as in FF2.
+- **Owner to decide** (not built): Optimize (FF2's weight / evasion trade-off has no single best answer),
+  SELECT showing another member on the map (FF2's leader and its guests are part of the story), secret codes
+  (FF2 has no EXP: multipliers would act on gil and growth), Bestiary rewards.

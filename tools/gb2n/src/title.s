@@ -352,7 +352,7 @@ t_names:    xor a
             bit 1, b
             jr nz, .b
             bit 3, b
-            jr nz, .done
+            jr nz, .st
             bit 2, b                        ; Select: the other page
             jr z, .np
             ld a, [t_pc]
@@ -401,6 +401,39 @@ t_names:    xor a
             ld [t_p], a
             cp 6
             jr c, .redraw
+.st:        ld a, [t_p]                     ; Start on an empty name: the member's own default name
+            and a                           ;   (FF1's preset, FF2's four heroes); else done
+            jr nz, .done
+            call t_rec
+            inc hl
+            inc hl
+            ld a, [t_m]
+            add a, a
+            ld e, a
+            ld d, 0
+            push hl
+            ld hl, t_defs
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            pop de
+            ld b, 6
+            ld c, 0
+.dn:        ld a, [hl]
+            and a
+            jr z, .ds
+            inc hl
+            inc c
+            jr .dw
+.ds:        ld a, $FF
+.dw:        ld [de], a
+            inc de
+            dec b
+            jr nz, .dn
+            ld a, c
+            ld [t_p], a
+            jr .redraw
 .done:      ld a, [t_m]
             inc a
             ld [t_m], a
@@ -830,3 +863,9 @@ rec_mend:   xor a
             ld [hl], c
 .ok:        pop de
             ret
+
+t_defs:     dw t_d0, t_d1, t_d2, t_d3        ; (Start in the name entry: the heroes' names)
+t_d0:       db @"Firion", 0
+t_d1:       db @"Maria", 0
+t_d2:       db @"Guy", 0
+t_d3:       db @"Leon", 0
