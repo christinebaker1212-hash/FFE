@@ -3,7 +3,6 @@ section bank 0, coll_end
 ; V-Blank; Sonics frame (tools/spa/sonic.py: 8x16 sprites, OBJ palettes 0-3) uploaded to VRAM bank 1
 ; tiles 0-25 by DMA when it changes, in the same V-Blank as the OAM that shows it.
 
-OAMBUF     = $C000
 
 ; the OAM DMA routine, copied to HRAM
 oam_init:   ld hl, .code

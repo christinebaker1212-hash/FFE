@@ -26,7 +26,7 @@ level_new:  ld a, 1
 ; ---- the level cur_level, with the LCD off
 level_load: xor a
             ldh [$FF24], a                  ; (the sound held while loading: silent)
-            call lcd_off
+            call lv_black                   ; (the display stays on, black: no white frame)
             ld a, 1                         ; V-Blank interrupt only while loading
             ldh [rIE], a
             xor a
@@ -130,7 +130,6 @@ level_load: xor a
             ld [lvl_state], a
             ld [bgm_cnt], a                 ; (ResetLvlCntrs)
             ld [bgm_lock], a
-            call bg_pals
             call cells_init
             call ring_init
             call obj_level_init
@@ -139,19 +138,30 @@ level_load: xor a
             call obj_new
             ld a, 1
             ldh [rSVBK], a
+            call lv_vbl
             call oam_init
             call bank_plr
             call plr_init
             call cam_follow
             call bank0x
             call draw_all
-            call flush_all                  ; (LCD off: everything at once)
+            call lv_flush                   ; (everything, in the V-Blanks)
             call set_scroll
             call spr_build
             call hram_dma
             call spr_upload
             ld a, $9C                       ; (the BG map shown: $9800; copies into $9C00 first)
             ldh [map_bk], a
+            ldh a, [cur_rb]                 ; the level's palettes last (the screen black till then)
+            push af
+            ld a, [lvl_bank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            call lv_vbl
+            call bg_pals
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
             ld a, 72                        ; the line interrupt for the attributes copy
             ldh [rLYC], a
             ld a, $40
@@ -238,6 +248,7 @@ game_loop:  call wait_vbl
 ; ---- test builds (--prof): each stage of the step records the line (LY) and V-Blank count it ended on;
 ; the last 16 steps are kept in WRAM 3 at $DC00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DC00: per object program
 ; 64 x (address, bank, 0, lines, steps))
+#if T_PROF
 prof_go:    ld a, T_PROF
             and a
             ret z
@@ -297,6 +308,11 @@ prof_end:   ld a, T_PROF
             ld a, 1
             ldh [rSVBK], a
             ret
+#else
+prof_go:
+prof_mk:
+prof_end:   ret
+#endif
 ; PlayLevelBGM: the level's sound group and music (the NGPC: NSI 1 .. GA 2 groups $10-$1B with
 ; songs $32-$3D, Last Utopia $1E / $40, Chaotic Space $1D / $3F)
 lvl_bgm:    ld a, [cur_level]
@@ -470,6 +486,7 @@ bank0x:     xor a
             ldh [hbank], a
             ret
 
+#if T_REFCHK
 ; test builds (--refchk): each slot's count against the drawn region's map places using it (255:
 ; stuck); a mismatch counts in WRAM 7 $DF00 (16 bits) and keeps the first slot / counts at $DF02
 ref_chk:    call oq_flush                   ; (the released lines' counts first)
@@ -580,6 +597,74 @@ ref_chk:    call oq_flush                   ; (the released lines' counts first)
             jr nz, .cmp
             ld a, 1
             ldh [rSVBK], a
+            ret
+
+#else
+ref_chk:    ret
+#endif
+; ---- a level loaded with the display on (it goes off only at boot): first black palettes and no
+; sprites, in a V-Blank; the tiles and the map then in V-Blanks (lv_flush), the palettes too (lv_vbl)
+lv_black:   ldh a, [rLCDC]
+            bit 7, a
+            ret z
+            call lv_vbl
+            ld a, $80
+            ldh [rBCPS], a
+            ldh [rOCPS], a
+            xor a
+            ld b, 64
+.p:         ldh [rBCPD], a
+            ldh [rOCPD], a
+            dec b
+            jr nz, .p
+            ld hl, OAMBUF
+            ld bc, 160
+            call memclr
+            jp hram_dma
+; the next V-Blank's start (the display on; at once when it is off)
+lv_vbl:     ldh a, [rLCDC]
+            bit 7, a
+            ret z
+            ldh a, [vbl_cnt]
+            ld b, a
+.w:         halt
+            ldh a, [vbl_cnt]
+            cp b
+            jr z, .w
+            ret
+; the queued tiles and the map mirror into VRAM: at once with the display off; else in V-Blanks (the
+; tiles as many as fit each; the map's tiles, then its attributes, a V-Blank each)
+lv_flush:   ldh a, [rLCDC]
+            bit 7, a
+            jp z, flush_all
+.t:         ld a, [tq_n]
+            and a
+            jr z, .m
+            call lv_vbl
+            call flush
+            jr .t
+.m:         ld c, 0
+            call .one
+            ld c, 1
+.one:       call lv_vbl
+            ld a, c
+            ldh [rVBK], a
+            and a
+            ld a, high(MAPT)
+            jr z, .s
+            ld a, high(MAPA)
+.s:         ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, $98
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, 63
+            ldh [rHDMA5], a
+            xor a
+            ldh [rVBK], a
+            ld [map_dirty], a
             ret
 
 game_end:

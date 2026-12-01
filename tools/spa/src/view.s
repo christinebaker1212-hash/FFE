@@ -303,13 +303,26 @@ draw_all:   call cam_cells
             ld a, [dr0 + 1]
             ld [vy + 1], a
 .r:         call put_rowr
-            call flush_all
+            call fl_rows
             ld hl, vy
             call inc16
             ld hl, vk
             dec [hl]
             jr nz, .r
             ret
+
+; after a row of draw_all: with the display off, the tiles (and the map) at once; with it on (a level
+; loaded behind black), the queue kept short: emptied in the V-Blanks once it holds 128 (game.s lv_flush
+; does the rest and the map)
+fl_rows:    ldh a, [rLCDC]
+            bit 7, a
+            jp z, flush_all
+.w:         ld a, [tq_n]
+            cp 128
+            ret c
+            call lv_vbl
+            call flush
+            jr .w
 
 ; columns / rows entering and leaving as the camera moves (one cell a step, both ways)
 scroll_cells:

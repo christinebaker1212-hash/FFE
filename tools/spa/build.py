@@ -365,6 +365,27 @@ FIELD_OPS = {
 }
 _LDA = re.compile(r'^(\s*(?:[\w.]+:)?\s*)ld a, (\$[0-9A-Fa-f]+|\d+)\s*(;.*)?$')
 _CALL = re.compile(r'^\s*call (og8|os8|og16|os16|ozf)\s*(;.*)?$')
+def cond(text, flags):
+    """conditional assembly: lines between '#if NAME' and '#else' / '#endif' kept when flags[NAME]
+    (test builds' code left out of the release)"""
+    out, stack = [], []
+    for line in text.split('\n'):
+        t = line.strip()
+        if t.startswith('#if '):
+            stack.append(bool(flags.get(t[4:].strip())))
+            out.append('')
+        elif t == '#else':
+            stack[-1] = not stack[-1]
+            out.append('')
+        elif t == '#endif':
+            stack.pop()
+            out.append('')
+        else:
+            out.append(line if all(stack) else '')
+    assert not stack, 'an #if without #endif'
+    return '\n'.join(out)
+
+
 def inline_fields(text):
     lines = text.split('\n')
     out = []
@@ -387,33 +408,51 @@ def inline_fields(text):
         i += 1
     return '\n'.join(out)
 
-def screen_data(sd, syms, bank):
-    """the screens' data (screens.py) as source for bank `bank`, and their symbols"""
-    out = ['section bank %d, $4000' % bank]
-    for name in ('sega', 'title'):
+def screen_data(sd, syms, bank, last):
+    """the screens' data (screens.py) as source: each screen's data in banks from `bank` (up to
+    `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
+    out, tabs = [], []
+    used = 0
+    for name in ('sega', 'title', 'room'):
         d = sd[name]
         ob = sd.get(name + '_obj')
-        t0 = min(d['ntiles'], 256) * 16
-        out.append('SCRT_%s: dw scr_%s_t, %d, %d, scr_%s_m, scr_%s_p, %s, %d, %s' % (
-            name.upper(), name, t0, len(d['tiles']) - t0, name, name,
-            'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
-            'scr_%s_op' % name if ob else 0))
-        for part, data in (('t', d['tiles']), ('m', b''.join(d['maps'])), ('p', d['pals'])) + (
-                (('ot', ob['tiles']), ('op', ob['pals'])) if ob else ()):
+        parts = [('t', d['tiles']), ('m', b''.join(d['maps'])), ('p', b''.join(d['states']))] + (
+            [('ot', ob['tiles']), ('op', ob['pals'])] if ob else [])
+        size = sum(len(x) for _, x in parts)
+        assert size <= 0x4000, name
+        if used + size > 0x4000:
+            bank, used = bank + 1, 0
+        assert bank <= last, 'screen data banks'
+        out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
+        used += size
+        for part, data in parts:
             k = 'SCR_%s_%s' % (name.upper(), part.upper())
             syms[k] = data
             out.append('scr_%s_%s: incbin_bytes %s' % (name, part, k))
-    m = sd['title']['maps']                          # the title's animation: the cells that change
-    rows = [r for r in range(15) if any(m[v][r * 20 + c] != m[0][r * 20 + c] or
-            m[v][360 + r * 20 + c] != m[0][360 + r * 20 + c] for v in range(1, 4) for c in range(20))]
-    cols = [c for c in range(20) if any(m[v][r * 20 + c] != m[0][r * 20 + c] or
-            m[v][360 + r * 20 + c] != m[0][360 + r * 20 + c] for v in range(1, 4) for r in range(15))]
-    syms.update(ANIM_R0=rows[0], ANIM_NR=rows[-1] - rows[0] + 1, ANIM_C0=cols[0],
-                ANIM_NC=cols[-1] - cols[0] + 1)
+        t0 = min(d['ntiles'], 256) * 16
+        tabs.append('SCRT_%s: dw scr_%s_t, %d, %d, scr_%s_m, scr_%s_p, %s, %d, %s' % (
+            name.upper(), name, t0, len(d['tiles']) - t0, name, name,
+            'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
+            'scr_%s_op' % name if ob else 0))
+        tabs.append('            db %d, %d' % (bank, len(d['states'])))
+    syms['SCR_LBANK'] = bank
+
+    def diff_rows(m, vs, base=0):
+        return [r for r in range(18) if any(m[v][r * 20 + c] != m[base][r * 20 + c] or
+                m[v][360 + r * 20 + c] != m[base][360 + r * 20 + c] for v in vs for c in range(20))]
+    m = sd['title']['maps']                          # the title's animation, its texts: the rows that change
+    ar = diff_rows(m, range(1, 4))
+    tr = diff_rows(m, range(4, 8))
+    assert ar[-1] < tr[0], 'the title: animation and text rows overlap'
+    syms.update(ANIM_R0=ar[0], ANIM_NR=ar[-1] - ar[0] + 1, TXT_R0=tr[0], TXT_NR=tr[-1] - tr[0] + 1)
     (dy, dx, t), = sd['title_obj']['frames'][screens.SPR_CURSOR]
     syms.update(CUR_DY=dy, CUR_DX=dx, CUR_T=t)
-    syms['S_FADETAB'] = bytes(v * lv // 16 for lv in range(17) for v in range(32))
-    return '\n'.join(out) + '\n'
+    for i, y in enumerate(sd['title_obj']['ys']):
+        syms['MENU_Y%d' % i] = y
+    syms['ROOM_TAB'] = bytes(0xFF if v is None else v for *_, dirs in sd['room_items'] for v in dirs)
+    f = lambda n: n * 2 + (n >> 3)                    # (additive: the NGPC's GlobalFadeLine)
+    syms['S_FADETAB'] = bytes(f(max(0, (v >> 1) + lv - 15)) for lv in range(16) for v in range(32))
+    return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
 
 
 def main():
@@ -448,7 +487,9 @@ def main():
         d[14:16] = bytes([x & 255, x >> 8])
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
-    src = ''.join(inline_fields(open(os.path.join(HERE, 'src', f)).read()) + '\n'
+    flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a,
+             'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a}
+    src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
                   for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
@@ -486,8 +527,10 @@ def main():
     syms['SND_BANK'] = SND_BANK
     scr_bank = max(sbanks_snd) + 1                   # the screens: code, then their data
     assert scr_bank + 1 < LVL_BANK0
-    src += screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms, scr_bank + 1)
-    syms['SCR_BANK'], syms['SCR_DBANK'] = scr_bank, scr_bank + 1
+    sdata, stabs = screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms,
+                               scr_bank + 1, LVL_BANK0 - 1)
+    src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
+    syms['SCR_BANK'] = scr_bank
     r = asm(src, syms=syms)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))

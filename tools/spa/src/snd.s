@@ -245,6 +245,7 @@ snd_frame:  push bc
             pop de
             pop bc
             ret
+#if T_SNDPROF
 snd_prof:   ldh a, [rLY]
             ld hl, prf_ly
             sub [hl]
@@ -312,6 +313,9 @@ snd_prof:   ldh a, [rLY]
             inc hl
             inc [hl]
             ret
+#else
+snd_prof:   ret
+#endif
 ; the sound's byte at HL (its bank: sg_bank) -> A, HL + 1 (from the driver's bank)
 snd_rd:     ld a, [sg_bank]
             ld [MBC5_BANKL], a

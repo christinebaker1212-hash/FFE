@@ -210,6 +210,7 @@ obj_tick:   call ngp_cam
             xor a
             ldh [hbank], a
             ret
+#if T_PROFO
 ; test builds (--prof): the object's program before its run, its lines added up by program
 prof_o0:    ld a, T_PROFO
             and a
@@ -291,6 +292,10 @@ prof_o1:    ld a, T_PROFO
 .x:         ld a, 4
             ldh [rSVBK], a
             ret
+#else
+prof_o0:
+prof_o1:    ret
+#endif
 ; slot oi -> HL = its base
 oi_base:    ldh a, [oi]                     ; (OBJS + $80 oi: OBJS is page-aligned)
             rrca

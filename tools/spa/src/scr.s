@@ -10,7 +10,7 @@ SCRV       = $C800                 ; (the level's map mirror: free while a scree
 pal_tgt    = SCRV                  ; the palettes faded to: BG 64, OBJ 64 bytes
 pal_cur    = SCRV + $80            ; as shown (the same page: + $80)
 SCRW       = $C900
-sv_lvl     = SCRW + 0              ; fade level 0 (black) .. 16
+sv_lvl     = SCRW + 0              ; fade level 0 (black) .. 15
 sv_dirty   = SCRW + 1              ; palettes to upload in the V-Blank
 sv_nq      = SCRW + 2              ; rows staged (SCRQ) for the next V-Blank: entries
 sv_qe      = SCRW + 3              ; (the staging area's end, 2)
@@ -19,20 +19,24 @@ sv_qr      = SCRW + 6
 sv_qn      = SCRW + 7
 sv_qb      = SCRW + 8
 sv_src     = SCRW + 10
+sv_tab     = SCRW + 12             ; the screen's table (18 bytes: screen_data in build.py)
+sv_bk      = SCRW + 28             ; (its data's bank: sv_tab + 16)
+sv_anim    = SCRW + 30             ; the title: the animation's step, its timer
+sv_at      = SCRW + 31
+sv_cur     = SCRW + 32             ; a menu's item
+sv_ct      = SCRW + 33             ; counters
+sv_ct2     = SCRW + 34
+sv_t       = SCRW + 35             ; (fade: the direction)
+sv_fr      = SCRW + 37             ; (frames)
+sv_tr      = SCRW + 38             ; (fade_set temporaries)
+sv_tg      = SCRW + 39
+scr_tickf  = SCRW + 40             ; (the screen's per-step routine while fading, 2)
+sv_pp      = SCRW + 42             ; the pad at the last step
+sv_sp      = SCRW + 43             ; the keys pressed since the last step
+sv_save    = SCRW + 44             ; the title: a save to continue
 sv_e       = SCRW + 48             ; the entries: 3 x (rows, destination (2), map source (2),
                                    ;   attribute source (2))
 SCRQ       = $CA00                 ; the staging area (16-aligned for the DMA; up to $CFFF)
-sv_tab     = SCRW + 12             ; the screen's table (16 bytes, read from its bank)
-sv_anim    = SCRW + 28             ; the title: the animation's step, its timer
-sv_at      = SCRW + 29
-sv_bt      = SCRW + 30             ; the blink timer, PRESS shown
-sv_bs      = SCRW + 31
-sv_st      = SCRW + 32             ; the title's state: 0 PRESS "A" BUTTON, 1 the menu
-sv_t       = SCRW + 33             ; (frames, 2)
-sv_fr      = SCRW + 35             ; (the frame's parity: a step every second frame)
-sv_tr      = SCRW + 36             ; (fade_set temporaries)
-sv_tg      = SCRW + 37
-scr_tickf  = SCRW + 40            ; (the screen's per-frame routine while fading, 2)
 
 section bank 0, snd_end0
 ; title_far: the SEGA screen, the title and its menu (bank SCR_BANK); it ends in game_start
@@ -41,10 +45,10 @@ title_far:  call oam_init                   ; (the OAM DMA routine in HRAM; it m
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             jp scr_title
-; BC bytes of bank SCR_DBANK at HL -> DE; the caller's bank back (cur_rb)
+; BC bytes of the screen's data bank (sv_bk) at HL -> DE; the caller's bank back (cur_rb)
 dcopy:      ldh a, [cur_rb]                 ; (cur_rb follows the mapping: the sound's interrupt
             push af                         ;   maps it back)
-            ld a, SCR_DBANK
+            ld a, [sv_bk]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
 .l:         ld a, [hl+]
@@ -58,6 +62,23 @@ dcopy:      ldh a, [cur_rb]                 ; (cur_rb follows the mapping: the s
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
+; C + 1 blocks of 16 bytes by general DMA, bank A at HL -> DE (VRAM bank as set); the caller's bank
+; back (interrupts off meanwhile: no bank change between)
+vdma:       di
+            ld [MBC5_BANKL], a
+            ld a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, d
+            ldh [rHDMA3], a
+            ld a, e
+            ldh [rHDMA4], a
+            ld a, c
+            ldh [rHDMA5], a
+            ldh a, [cur_rb]
+            ld [MBC5_BANKL], a
+            reti
 scr_end0:
 
 section bank SCR_BANK, $4000
@@ -72,13 +93,6 @@ scr_frame:  ldh a, [vbl_cnt]
             ld hl, sv_fr
             inc [hl]
             jp read_pad
-; A frames
-scr_wait:   push af
-            call scr_frame
-            pop af
-            dec a
-            jr nz, scr_wait
-            ret
 ; the V-Blank's work for a screen: OAM, palettes, the staged map rectangles
 scr_vbl:    call hram_dma
             ld a, [sv_dirty]
@@ -297,17 +311,17 @@ scr_q:      ld [sv_qa], a
             jr nz, .rl
             ret
 
-; ---- a screen loaded with the LCD off; HL = its table in SCR_DBANK (words: tiles, bank 0 bytes,
-; bank 1 bytes, maps (720 bytes each: map, attributes), palettes, OBJ tiles, their bytes, OBJ
-; palettes); black until faded in
-scr_load:   push hl
+; ---- a screen loaded with the LCD off; HL = its table (this bank; words: tiles, bank 0 bytes, bank 1
+; bytes, maps (720 bytes each: map, attributes), palette states (64 bytes each), OBJ tiles, their
+; bytes, OBJ palettes; then the data's bank, the states); variant 0, state 0; black until shown
+scr_load:   ld de, sv_tab
+            ld bc, 18
+            call memcpy
+            ldh a, [rLCDC]                  ; (the display on: loaded behind black, no white frame)
+            bit 7, a
+            jp nz, scr_lon
             xor a                           ; (V-Blank only while loading)
             ldh [rIE], a
-            call lcd_off
-            pop hl
-            ld de, sv_tab
-            ld bc, 16
-            call dcopy
             xor a
             ldh [rVBK], a
             ld hl, sv_tab                   ; tiles: bank 0 $8800, then bank 1 $8800
@@ -395,7 +409,7 @@ scr_load:   push hl
             ld h, [hl]
             ld l, a
             ret
-.copy:      ld a, b                         ; BC bytes at HL -> DE (bank SCR_DBANK)
+.copy:      ld a, b                         ; BC bytes at HL -> DE (the screen's data bank)
             or c
             ret z
             jp dcopy
@@ -413,7 +427,155 @@ scr_load:   push hl
             jr nz, .mr
             ret
 
-; ---- fades: pal_cur = pal_tgt with each of R, G, B x sv_lvl / 16; uploaded in the next V-Blank
+; scr_load with the display on: black palettes and no sprites first, then the tiles by general DMA
+; in the V-Blanks (48 blocks each), the map through the staging rows, the palettes (still black)
+scr_lon:    xor a
+            ldh [in_step], a                ; (a level's uploads and map copies: none now)
+            ldh [map_fl], a
+            ld [hd_attr], a
+            ld [sv_nq], a
+            ld [sv_lvl], a
+            call fade_set
+            ld hl, OAMBUF
+            ld bc, 160
+            call memclr
+            call scr_frame
+            ld a, $40
+            ldh [rSTAT], a
+            ld a, HUD_TOP
+            ldh [rLYC], a
+            ld a, 3
+            ldh [rIE], a
+            ld a, %10000111                 ; (BG map $9800)
+            ldh [rLCDC], a
+            xor a
+            ldh [rSCX], a
+            ldh [rSCY], a
+            ld hl, sv_tab                   ; tiles: bank 0 $8800, then bank 1 $8800
+            call .w
+            push hl
+            ld hl, sv_tab + 2
+            call .w
+            ld b, h
+            ld c, l
+            pop hl
+            push hl
+            push bc
+            xor a
+            ld de, $8800
+            call .job
+            pop bc
+            pop hl
+            add hl, bc
+            push hl
+            ld hl, sv_tab + 4
+            call .w
+            ld b, h
+            ld c, l
+            pop hl
+            ld a, 1
+            ld de, $8800
+            call .job
+            ld hl, sv_tab + 12              ; OBJ tiles (bank 0 $8000)
+            call .w
+            ld b, h
+            ld c, l
+            ld hl, sv_tab + 10
+            call .w
+            xor a
+            ld de, $8000
+            call .job
+            xor a                           ; the map (variant 0)
+            ld b, 0
+            ld c, 18
+            call scr_q
+            call scr_frame
+            ld hl, sv_tab + 8               ; palettes (black until shown)
+            call .w
+            ld de, pal_tgt
+            ld bc, 64
+            call dcopy
+            ld hl, sv_tab + 14
+            call .w
+            ld de, pal_tgt + 64
+            ld bc, 64
+            call dcopy
+            jp fade_set
+.w:         ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ret
+; BC bytes (16s) at HL (the data bank) -> DE, VRAM bank A: 768 a V-Blank (48 blocks)
+.job:       ldh [rVBK], a
+.jl:        ld a, b
+            or c
+            jr z, .jx
+            push bc
+            push de
+            push hl
+            call scr_frame
+            pop hl
+            pop de
+            pop bc
+            ld a, b                         ; n = min(BC, 768) -> sv_tr, sv_tg
+            cp 3
+            jr c, .sm
+            ld a, low(768)
+            ld [sv_tr], a
+            ld a, high(768)
+            ld [sv_tg], a
+            jr .dn
+.sm:        ld a, c
+            ld [sv_tr], a
+            ld a, b
+            ld [sv_tg], a
+.dn:        push bc
+            push de
+            push hl
+            ld a, [sv_tr]                   ; C = n / 16 - 1
+            swap a
+            and $0F
+            ld c, a
+            ld a, [sv_tg]
+            swap a
+            and $F0
+            or c
+            dec a
+            ld c, a
+            ld a, [sv_bk]
+            call vdma
+            pop hl
+            pop de
+            pop bc
+            ld a, [sv_tr]                   ; HL, DE += n; BC -= n
+            add a, l
+            ld l, a
+            ld a, [sv_tg]
+            adc a, h
+            ld h, a
+            ld a, [sv_tr]
+            add a, e
+            ld e, a
+            ld a, [sv_tg]
+            adc a, d
+            ld d, a
+            push hl
+            ld hl, sv_tr
+            ld a, c
+            sub [hl]
+            ld c, a
+            inc hl                          ; (sv_tg)
+            ld a, b
+            sbc [hl]
+            ld b, a
+            pop hl
+            jr .jl
+.jx:        xor a
+            ldh [rVBK], a
+            ret
+
+; ---- fades: pal_cur = pal_tgt with sv_lvl - 15 added to each of R, G, B (4 bits, clamped: the NGPC's
+; GlobalFadeLine; fade_tab); uploaded in the next V-Blank
 fade_set:   ld a, [sv_lvl]                  ; DE = fade_tab + 32 level (32-aligned: no carry below)
             ld l, a
             ld h, 0
@@ -498,106 +660,224 @@ fade_set:   ld a, [sv_lvl]                  ; DE = fade_tab + 32 level (32-align
             ld a, 1
             ld [sv_dirty], a
             ret
-; fades over 16 frames, in (A = 1) or out (A = -1); scr_tick runs every frame meanwhile
+; fades (FadeInFromBlack / FadeOutToBlack): the global fade -15 .. 0 (levels 0 .. 15), a level a step;
+; the screen's tick runs each step meanwhile
 fade_in:    ld a, 1
             jr fade
 fade_out:   ld a, -1
 fade:       ld [sv_t], a
-            ld b, 16
+            ld b, 15
 .l:         push bc
             ld a, [sv_t]
             ld hl, sv_lvl
             add a, [hl]
             ld [hl], a
             call fade_set
-            call scr_frame
-            ld hl, scr_tickf
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            call .go
+            call scr_tick
+            call scr_step
             pop bc
             dec b
             jr nz, .l
             ret
-.go:        jp hl
-scr_none:   ret
 
-; ---- the SEGA screen (LoadSegaScreen, FadeToTitle): it fades in; 90 frames, or A / B; it fades out
-scr_title:  ld sp, $C800
-            ld hl, scr_none
-            call set_tick
-            ld hl, SCRT_SEGA
-            call scr_load
-            call fade_in
-            ld a, 90
-.s:         push af
+; ---- steps: the game's 30 a second (WaitSomeFrames, FrameWaitCnt 2): two frames; sv_sp: the keys
+; pressed since the last step (JoypadPress)
+scr_step:   call scr_frame
             call scr_frame
-            ldh a, [pad_new]
-            and $30
-            jr nz, .sk
+            ldh a, [pad]
+            ld hl, sv_pp
+            ld b, [hl]
+            ld [hl], a
+            ld c, a
+            ld a, b
+            cpl
+            and c
+            ld [sv_sp], a
+            ret
+; A steps, the tick each
+scr_steps:  push af
+            call scr_tick
+            call scr_step
             pop af
             dec a
-            jr nz, .s
-            push af
-.sk:        pop af
-            call fade_out
-; ---- the title (SwitchToTitle; the title music, group 1, $21): Sonic wags his finger, PRESS "A"
-; BUTTON blinks every 10 steps; A or Start: the menu (START; the cursor); A or Start there: the game
-            ld a, 1
-            call snd_group
-            ld hl, $21
-            call snd_play
-            ld hl, SCRT_TITLE
-            call scr_load
-            xor a
-            ld [sv_st], a
-            ld [sv_anim], a
-            ld [sv_bs], a
-            ld a, 4
-            ld [sv_at], a
-            ld a, 10
-            ld [sv_bt], a
-            ld a, 6                         ; PRESS "A" BUTTON
-            call txt_var
-            ld hl, t_tick
-            call set_tick
-            call fade_in
-.t:         call scr_frame
-            call t_tick
-            ldh a, [pad_new]
-            and $90                         ; (A, Start)
-            jr z, .t
-            ld hl, $80                      ; (Menu Select)
-            call snd_play
-            ld a, [sv_st]
-            and a
-            jr nz, .go
-            inc a                           ; the menu
-            ld [sv_st], a
-            ld a, 4
-            call txt_var
-            jr .t
-.go:        call fade_out
-            jp game_start
-
+            jr nz, scr_steps
+            ret
+scr_tick:   ld hl, scr_tickf
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jp hl
+scr_none:   ret
 set_tick:   ld a, l
             ld [scr_tickf], a
             ld a, h
             ld [scr_tickf + 1], a
             ret
-; the bottom rows (15-17) from text variant A
-txt_var:    ld b, 15
-            ld c, 3
+; the palette state A of the screen (screens.py build: states): its BG palettes as the target
+scr_pst:    ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, sv_tab + 8
+            ld a, [de]
+            add a, l
+            ld l, a
+            inc de
+            ld a, [de]
+            adc a, h
+            ld h, a
+            ld de, pal_tgt
+            ld bc, 64
+            call dcopy
+            jp fade_set
+; the screen shown at once (SetDefaultWindow): fade level 15
+scr_show:   ld a, 15
+            ld [sv_lvl], a
+            jp fade_set
+
+; ---- the SEGA screen (LoadSegaScreen, FadeToTitle): palette $30 (black), 30 steps; blended to $7C,
+; a step each (FadePalLine: 16 a step, PalBlendLUT); 90 steps (A / B: the title at once, its music
+; started: LoadTitleScr); faded out (FadeOutToBlack): the title animation (LoadTitleAnim)
+scr_title:  ld sp, $C800
+            ld hl, scr_none
+            call set_tick
+            ld hl, SCRT_SEGA
+            call scr_load
+            ld a, 1
+            call scr_pst
+            call scr_show
+            ld a, 30
+            call scr_steps
+            ld a, 2
+.bl:        push af
+            call scr_pst
+            call scr_step
+            pop af
+            inc a
+            cp 16
+            jr c, .bl
+            xor a
+            call scr_pst
+            ld a, 90
+.w:         push af
+            call scr_step
+            ld a, [sv_sp]
+            and $30                         ; (A, B)
+            jr nz, .sk
+            pop af
+            dec a
+            jr nz, .w
+            call fade_out
+            xor a                           ; (the animation's: the music on)
+            jp sw_title
+.sk:        pop af
+            ld a, 1
+            jp sw_title
+
+; ---- the title (SwitchToTitle; A = 1: the title music started, group 1 $21): shown at once (no
+; fade); Sonic wags his finger (AniScr_3E3B2A); the menu: START / GO TO ROOM (CONTINUE between them
+; with a save: word_3E36C0 / C6), the cursor (sub_3E3982), up / down (Cursor Move when it moves), A
+; (Menu Select; GO TO ROOM: the music faded out): the game or the Room Select
+sw_title:   and a
+            jr z, .nm
+            ld a, 1
+            call snd_group
+            ld hl, $21
+            call snd_play
+.nm:        ld hl, SCRT_TITLE
+            call scr_load
+            xor a
+            ld [sv_anim], a
+            ld a, 4
+            ld [sv_at], a
+            call has_save
+            ld [sv_save], a
+            add a, 6                        ; (the menu: variant 6, 7 with a save)
+            call txt_var
+            call has_save                   ; (the cursor: START)
+            ld a, 0
+            ld [sv_cur], a
+            ld hl, t_tick
+            call set_tick
+            call t_tick
+            call scr_show
+.t:         call scr_step
+            call t_tick
+            ld a, [sv_sp]
+            ld b, a
+            bit 2, b                        ; up
+            jr z, .nu
+            ld a, [sv_cur]
+            and a
+            jr z, .nu
+            dec a
+            call .lim
+            ld [sv_cur], a
+            call .mv
+.nu:        bit 3, b                        ; down
+            jr z, .nd
+            ld a, [sv_cur]
+            cp 2
+            jr z, .nd
+            inc a
+            call .lim
+            ld [sv_cur], a
+            call .mv
+.nd:        bit 4, b                        ; A
+            jr z, .t
+            ld hl, $80                      ; (Menu Select)
+            call snd_play
+            ld a, [sv_cur]
+            cp 2
+            jr z, .room
+            call scr_black                  ; (SetEmptyWindow; KillObjectTree)
+            jp game_start
+.room:      ld hl, 0                        ; (Fade Out)
+            call snd_play
+            call scr_black
+            xor a
+            jp room_sel
+.lim:       ld c, a                         ; (no save: START and GO TO ROOM only)
+            ld a, [sv_save]
+            and a
+            ld a, c
+            ret nz
+            cp 1
+            ret nz
+            ld a, b
+            and 4
+            ld a, 0
+            ret nz
+            ld a, 2
+            ret
+.mv:        push bc
+            ld hl, $82                      ; (Cursor Move)
+            call snd_play
+            pop bc
+            ret
+; the screen blank at once (SetEmptyWindow)
+scr_black:  xor a
+            ld [sv_lvl], a
+            call fade_set
+            call scr_step
+            ld hl, OAMBUF
+            ld bc, 160
+            jp memclr
+; A = 1: a saved game to CONTINUE (Get_byte_6A63 >= 0; the save: not yet)
+has_save:   xor a
+            ret
+; the text rows (TXT_R0 ..) from variant A
+txt_var:    ld b, TXT_R0
+            ld c, TXT_NR
             jp scr_q
-; a title frame: every second frame a step: the finger (frames 0 4, 1 2, 2 2, 3 4, 2 2, 1 2 steps),
-; the blink; the cursor in the menu
-t_tick:     ld a, [sv_fr]
-            rra
-            jr c, .spr
-            ld hl, sv_at
+; a title step: the finger (frames 0 4, 1 2, 2 2, 3 4, 2 2, 1 2 steps); the cursor
+t_tick:     ld hl, sv_at
             dec [hl]
-            jr nz, .b
+            jr nz, .spr
             ld a, [sv_anim]
             inc a
             cp 6
@@ -617,31 +897,146 @@ t_tick:     ld a, [sv_fr]
             ld b, ANIM_R0
             ld c, ANIM_NR
             call scr_q
-.b:         ld a, [sv_st]
+.spr:       ld a, [sv_save]                 ; the cursor (x $28, y: its item's)
             and a
-            jr nz, .spr
-            ld hl, sv_bt
-            dec [hl]
-            jr nz, .spr
-            ld [hl], 10
-            ld a, [sv_bs]
-            xor 1
-            ld [sv_bs], a
-            add a, 5                        ; (5 the copyright alone, 6 with the text)
-            call txt_var
-.spr:       ld a, [sv_st]                   ; the cursor: at START (x 40, y 133: word_3E36C6)
-            and a
-            ret z
+            ld hl, .ys
+            jr z, .y
+            ld hl, .ys + 3
+.y:         ld a, [sv_cur]
+            add a, l
+            ld l, a
+            jr nc, .y2
+            inc h
+.y2:        ld a, [hl]
             ld hl, OAMBUF
-            ld a, 133 + CUR_DY + 16
+            add a, CUR_DY + 16
             ld [hl+], a
-            ld a, 40 + CUR_DX + 8
+            ld a, $28 + CUR_DX + 8
             ld [hl+], a
             ld a, CUR_T
             ld [hl+], a
             ld [hl], 0
             ret
 .seq:       db 0, 4, 1, 2, 2, 2, 3, 4, 2, 2, 1, 2
+.ys:        db MENU_Y1, MENU_Y1, MENU_Y2, MENU_Y0, MENU_Y1, MENU_Y2
+
+; ---- Room Select (ShowGoToRoom: the Options music after 15 steps, group $0F $31; loc_3CCBF4 with
+; loc_3E5062): faded in; the item A selected; its highlight (a palette state) blinks, 5 steps on, 5 off
+; (DoRoomSelection); the pad moves by the item's table; A: Menu Select, the item flashes 30 steps
+; (on at (count & 3) = 2, off at 0), faded out, its room; B: Menu Cancel, faded out, the title
+room_sel:   ld [sv_cur], a
+            ld hl, room_tick
+            call set_tick
+            ld a, 15
+            ld [sv_ct2], a                  ; (the music's delay)
+            ld hl, SCRT_ROOM
+            call scr_load
+            xor a
+            ld [sv_ct], a
+            call fade_in
+.m:         call scr_step
+            call room_tick
+            ld a, [sv_sp]
+            and $0F
+            jr z, .k
+            call room_dir
+            jr .m
+.k:         ld a, [sv_sp]
+            bit 4, a
+            jr nz, .a
+            bit 5, a
+            jr z, .bl
+            ld hl, $81                      ; (Menu Cancel)
+            call snd_play
+            call fade_out
+            ld a, 1
+            jp sw_title
+.bl:        ld hl, sv_ct                    ; the blink
+            inc [hl]
+            ld a, [hl]
+            cp 10
+            jr c, .b5
+            ld [hl], 0
+            xor a
+            call scr_pst
+            jr .m
+.b5:        cp 5
+            jr nz, .m
+            ld a, [sv_cur]
+            inc a
+            call scr_pst
+            jr .m
+.a:         ld hl, $80                      ; (Menu Select)
+            call snd_play
+            ld a, 30
+            ld [sv_ct], a
+.f:         call scr_step
+            call room_tick
+            ld hl, sv_ct
+            dec [hl]
+            ld a, [hl]
+            and 3
+            cp 2
+            jr nz, .f0
+            ld a, [sv_cur]
+            inc a
+            call scr_pst
+            jr .fc
+.f0:        and a
+            jr nz, .fc
+            xor a
+            call scr_pst
+.fc:        ld a, [sv_ct]
+            and a
+            jr nz, .f
+            call fade_out
+            ld a, [sv_cur]                  ; the rooms (RoomJumpTbl): not yet; back here
+            jp room_sel
+; a move: the item's table (KeyDirMask: up 1, right 2, down 3, left 4); the old item plain, the new
+; one's blink restarted (on at the next step)
+room_dir:   ld b, 0
+            bit 2, a
+            jr nz, .d
+            inc b
+            bit 0, a
+            jr nz, .d
+            inc b
+            bit 3, a
+            jr nz, .d
+            inc b
+.d:         ld a, [sv_cur]
+            add a, a
+            add a, a
+            add a, b
+            ld hl, room_tab
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, [hl]
+            cp $FF
+            ret z
+            ld [sv_cur], a
+            xor a
+            call scr_pst
+            ld hl, $82                      ; (Cursor Move)
+            call snd_play
+            ld a, 4
+            ld [sv_ct], a
+            ret
+; a Room Select step: the Options music, its delay (DoDelayedBGM)
+room_tick:  ld hl, sv_ct2
+            ld a, [hl]
+            and a
+            ret z
+            dec [hl]
+            ret nz
+            ld a, $0F
+            call snd_group
+            ld hl, $31
+            jp snd_play
+room_tab:   incbin_bytes ROOM_TAB
+scr_code_end:
 
 section bank SCR_BANK, $7C00
-fade_tab:   incbin_bytes S_FADETAB          ; (32-aligned: 17 levels x 32 values)
+fade_tab:   incbin_bytes S_FADETAB          ; (32-aligned: 16 levels x 32 values)

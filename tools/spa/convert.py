@@ -14,9 +14,12 @@ from rom import Rom, rgb
 
 
 def dist(a, b):
-    ra, ga, ba = rgb(a)
-    rb, gb, bb = rgb(b)
-    return (ra - rb) ** 2 * 3 + (ga - gb) ** 2 * 4 + (ba - bb) ** 2 * 2
+    """(a colour's bits 12+ tag the palette line of an animated one: screens.py; two colours of
+    different tags never stand for each other)"""
+    ra, ga, ba = rgb(a & 0xFFF)
+    rb, gb, bb = rgb(b & 0xFFF)
+    d = (ra - rb) ** 2 * 3 + (ga - gb) ** 2 * 4 + (ba - bb) ** 2 * 2
+    return d if a >> 12 == b >> 12 else d + 1000000
 
 
 def merged_cell(tiles, n, p1, p2, bg, e1, e2):

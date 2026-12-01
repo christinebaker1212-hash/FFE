@@ -66,3 +66,4 @@ MAPT       = $C800                 ; the BG map's mirror (view.s): tiles, attrib
 MAPA       = $CC00
 OBJS       = $D100
 NOBJ       = 28
+OAMBUF     = $C000                 ; the OAM shadow (spr.s)
