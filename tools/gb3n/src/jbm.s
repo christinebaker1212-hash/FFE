@@ -356,8 +356,8 @@ jbm_hov:    ld bc, $0403
             ld [uf_pal], a
             ld a, [jbm_m]
             ld [u_k], a
-            ld bc, $1008
-            jp u_pic
+            ld bc, $0A08                    ; (10, 8: its outline clear of the name, as Status /
+            jp u_pic                        ;   Magic / Equip - at 16 it touched the name)
 
 ; a message A (3 lines at most) in the header, a key, the header back
 jbm_msg:    call jbm_show
