@@ -118,9 +118,18 @@ gr_lyc:     ld a, b
 ; rst $30: the battle banks' cross-bank stubs (build.py: rst $30 / db bank / dw routine, 4 bytes)
 section bank 0, $0030
 rst_far:    jp far_s
+; (load_map .masked, after the view) load_map's H-Blank copies off (lm_blk set them on for the tiles),
+; then the V-Blank (no rst $38 anywhere: its vector's bytes are free)
+lm_cw:      xor a
+            ld [vc_blk], a
+            jp wait_vbl
 
 section bank 0, $0040
             jp vblank
+; (dv_fl) a row's entries now, each at an H-Blank's start (q_flush), no interrupt between
+dv_q:       di
+            call q_flush
+            reti
 section bank 0, $0048
             jp stat_isr
 ; (the unused interrupt vectors' room: timer, serial and joypad are never enabled)
@@ -223,6 +232,15 @@ hb_romb:    ld [MBC5_BANKL], a
             ld a, [code_bank]
             ld [MBC5_BANKL], a
             ret
+; (draw_view, masked: the screen black) each row written at once in the frame's H-Blanks when the lines
+; before the V-Blank hold it (12 entries, a line each), else by the V-Blank as before: two rows a V-Blank
+; held a map's load six frames (every battle's end, every door)
+dv_fl:      ldh a, [rLY]                    ; (in the V-Blank, its handler done: at once too)
+            cp 128
+            jr c, .q
+            cp 144
+            jp c, wait_vbl
+.q:         jp dv_q
 section bank 0, $0100
             nop
             jp start
@@ -764,7 +782,7 @@ load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 
 .gfx:       ld a, [lcd_is]                  ; a load during play: the picture behind black
             and a
             jr z, .vram
-            call pal_black
+            call lm_blk                     ; (the tiles' copies below by H-Blank DMA too: vc_blk)
 .vram:      ld a, [M_ENT + 2]               ; BG tiles -> VRAM bank 0 $8000
             ld [MBC5_BANKL], a
             ld a, [M_ENT + 3]
@@ -808,8 +826,8 @@ load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 
             call pal_up
             jp map_enter
 
-.masked:    call draw_view                  ; (two rows a frame through the queue)
-            call wait_vbl
+.masked:    call draw_view                  ; (a row at a time in the H-Blanks: dv_fl)
+            call lm_cw
             ld a, 1
             ldh [pal_dirty], a
             call wait_vbl
@@ -913,16 +931,18 @@ draw_view:  ld a, [py]
             dec b
             jr nz, .col
             inc d
-            ld a, [q_direct]                ; (masked: a V-Blank after every two rows)
-            and a
-            jr nz, .nx
-            bit 0, c
+            ld a, [q_direct]                ; (masked: each row in the H-Blanks, or the V-Blank:
+            and a                           ;   dv_fl)
             jr nz, .nx
             push bc
             push de
-            call wait_vbl
+            call dv_fl
             pop de
             pop bc
+            nop                             ; (bank 0's code after it kept in place)
+            nop
+            nop
+            nop
 .nx:        dec c
             jr nz, .row
             ret
@@ -2130,3 +2150,9 @@ mp_w:       inc a
             ret
 section wram, $C393
 m_place:    ds 1
+; (load_map .gfx, a load during play) the screen black, and its tile copies by H-Blank DMA too (main.s
+; vcopy, vc_blk): through the V-Blanks alone they left four frames idle after every battle
+section bank 0, $3EF8
+lm_blk:     ld a, 1
+            ld [vc_blk], a
+            jp pal_black
