@@ -54,6 +54,11 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 ## Task list (current, 2026-11-29)
 
+### Done 2026-12-01 (see docs/ff3-native.md, "black frames down again")
+- H-Blank DMA for menu tiles / rows / pictures where unseen, the fade-in's first step sent with the view, fades on
+  the whole colour, no wait at close. Black frames: field -> menu 4 (kept menu 2), menu -> field 3, Item / Magic 1,
+  Equip / Config 2, Status 3, backs 2, inn 4. Next: the main menu's first draw, Status, shops, Save / Bestiary / title.
+
 ### Done 2026-11-30 (see docs/ff3-native.md, "shorter opens and closes")
 - Menu transitions: the main menu kept across sub-screens, the field's fade / reload in the background both ways,
   shops / inn open and close in the background, the field's sprites fade in with the map, fades in step. Fully

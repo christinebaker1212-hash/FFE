@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-30: FF3 menu transitions shortened; FF1: the Bestiary's rewards)
+# GB port status (last updated 2026-12-01: FF3 menu black frames down again; FF1: the Bestiary's rewards)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -218,6 +218,11 @@ FF3, 2026-11-30 (last; owner: "No loads ... ANYWHERE for ANY menu"): the main me
 chocobo too; the field's sprites fade in with the map; fades in step (gradient ramp with its palettes, fade-in steps
 worked out ahead). Fully black frames: field -> menu 7 (was 10), menu -> field 5 (was 10), Item / Magic 2, shop
 exit 6 (was ~11). Fixed: the main menu's place name read from the wrong WRAM bank. Details: `docs/ff3-native.md`.
+FF3, 2026-12-01 (owner: "Keep going until there are no loads anywhere"): menu tiles, rows and pictures by H-Blank DMA
+where unseen (the field's fade, black frames), the fade-in's first step sent with the view, fades on the whole colour, no
+wait at close. Fully black frames: field -> menu 4 (was 7; the kept menu 2), menu -> field 3 (was 5), Item / Magic 1,
+Equip / Config 2, Status 3, backs 2, inn 4 (was 10). Fixed: the gradient's first line a line late, the party's sprite lit
+on the black screen at close. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

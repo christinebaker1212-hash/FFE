@@ -779,3 +779,31 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
   - Left: the main menu's own first draw (live names / numbers, outlines, ~8 frames of CPU) and its sends (~290
     blocks over 5 V-Blanks, 3 the floor) set field -> menu's black; Save, the Bestiary and the title still use
     the blocking fade.
+- **2026-12-01: black frames down again (owner: "Keep going until there are no loads anywhere").** Fully black
+  frames between fade-out and fade-in (SameBoy, Altar Cave state; was -> now): field -> main menu 7 -> 4, again
+  (kept menu) 6 -> 2, main menu -> field 5 -> 3; Item 2 -> 1, back 3 -> 2; Magic 2 -> 1, back 3 -> 2; Equip 3 -> 2,
+  back 3 -> 2; Status 5 -> 3, back 3 -> 2; Config 4 -> 2, back 3 -> 2; Job back 5 -> 3; inn open 10 -> 4. The fades
+  start a frame sooner after the press; the frames themselves are identical to before (checked frame by frame).
+  - **H-Blank DMA** where nothing it writes can show: bank 1's pool tiles while the field fades out (those its held
+    sprites leave free) and every remaining one once black (`hb_up`); at black, the canvas's rows (`hb_rows`), the
+    members' pictures (`hb_pics`, from ROM through `main.s hb_romb`) and the field's people / vehicle tiles at a menu's
+    close (`vcopy` -> `vc_hb`). Each run starts with interrupts off around the line read (an interrupt between them
+    once started one in the V-Blank), keeps its VRAM bank selected to the last block (each block goes to the bank
+    selected when it is copied: the first version wrote bank 0) and ends by line 140.
+  - **The fade-in's first step goes with the send:** worked out at the fade-out's black step (`fd_tick`, also when
+    the drawing outlasts the fade), staged before the send (`fi_mprep`) and uploaded at its end in the same V-Blank
+    with the gradient restarted (`fi_vup`; only with 3.5 lines left, else as before), then `fi_run` goes on from its
+    second frame.
+  - **Fades on the whole colour:** the three steps (x 3/4, 1/2, 1/4, as `u_scale`) by shifts and masks on RGB555
+    (`fd_scl`); the field's fade scales no gradient ramps (it has none).
+  - **Closing:** no V-Blank wait after the menu goes off at black (`u_closeb`); `fd_close`'s remainder by H-Blank DMA.
+  - **Fixed on the way:** the V-Blank handler's tail runs with the line interrupts on (the gradient's first line
+    was shown a line late in some frames); `menu_pals` no longer marks the palettes due before `u_closeb` clears
+    them (the party's sprite lit for a frame on the black screen); a new flag first placed on the sound engine's
+    byte (`mc_rk` moved onto `$C3A0`: the menu's copy-back wrote into echo RAM and crashed) - RAM is now checked
+    with a scratch script that sizes every `section wram` / `ds` (the assembler does not catch overlaps).
+  - Checked: frame-by-frame novelty against the previous build on 16 menu paths (no new picture anywhere), end
+    screens of the 12 cmp paths, GDMA starts only in the V-Blank and H-Blank runs ending by line 138, the gradient's
+    line writes in step, the strict Lot Check checker 0, world-map open / close and the inn (test builds).
+  - Left: the main menu's first draw (~8 frames of text / outlines CPU) still sets field -> menu (4); Status's draw
+    (3); the shops; Save / Bestiary / title on the blocking fade.
