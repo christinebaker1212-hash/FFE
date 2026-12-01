@@ -102,6 +102,10 @@ def ui_data(rom):
         return out
     msgs = [lines(t(i)) for i in (0x26, 0x27, 0x28, 0x29, 0x2A)] + [b'', lines(t(0x2C)), lines(t(0x6C))]
     msgs += [wrap144(t(i)) for i in range(0x51, 0x59)]            # (the fat chocobo's: $51-$58)
+    # the weapon / armour shops' preview (FF1's polish, adapted: shp.s sp_eqnow): 16 Equip it now?,
+    # 17 the old one bought back, 18 FF3's Can't equip. ($6F), 19 FF3's bag full ($6B)
+    msgs += [text.encode('Equip it now?'), wrap144('Would you like me to buy the old one from you?'),
+             lines(t(0x6F)), wrap144(t(0x6B))]
     v = t(0x2B)
     a, _, b = v.partition('{04}')
     src = strtab('SP_MSG', msgs)
@@ -119,7 +123,8 @@ def ui_data(rom):
     # the quantity window (owner, 2026-11-29: buy any number): FF3's How many? ($2D's first line),
     # Owned, Total
     how = re.sub(r'\{[^}]*\}', '', t(0x2D).split('\n')[0]).strip()
-    for k, w in (('SP_HOW', how), ('SP_OWN', 'Owned'), ('SP_TOT', 'Total')):
+    for k, w in (('SP_HOW', how), ('SP_OWN', 'Owned'), ('SP_TOT', 'Total'), ('SP_ATK', 'Attack'),
+                 ('SP_DEF', 'Defense'), ('SP_CANT', "Can't use")):
         src += '%s:\n    db %s\n' % (k, ', '.join(str(x) for x in text.encode(w) + b'\0'))
     # the inn's speech ($0104): re-wrapped to 144 pixels, its cost (6 digits wide) in one line
     sp = ui.clean(t(0x04).replace('[77][79]', 'HP').replace('{04}', '#'))

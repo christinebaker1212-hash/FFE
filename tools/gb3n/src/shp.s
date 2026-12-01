@@ -102,6 +102,8 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
 .bb:        call sp_ok
             jr .back
 .ba:        call sp_ok
+            call sp_pvok                    ; (weapons / armour: the party preview first)
+            jr c, .bl
             call sp_qty
             jr .bl
 .back:      xor a
@@ -654,7 +656,12 @@ sp_qty:     ld a, 1
             call u_hoff
             ld bc, $0109
             ld de, $1206
-            call u_box
+            ld a, [e_ids + 24]              ; (the party preview below: the box over the message
+            and a                           ;   and the choices instead)
+            jr z, .bx
+            ld bc, $0000
+            ld de, $1407
+.bx:        call u_box
             call sp_qlab
             call sp_qval
             call u_flush
@@ -710,12 +717,23 @@ sp_qty:     ld a, 1
             ld hl, shx_buyn
             call far_call
             ld a, [u_eres]                  ; (FF3's outcome: its message)
+            cp $28
+            ld a, 1
+            jr z, .bt
+            xor a
+.bt:        ld [e_ids + 25], a              ; (bought: the preview's Equip it now? next)
+            call sp_top
+            ld a, [u_eres]
             call sp_msgid
             call sp_mdraw
             call sp_gil
             jr .cl
 .no:        call sp_ok
-.cl:        call sp_list                    ; (the list again where the window was)
+            call sp_top
+.cl:        ld a, [e_ids + 24]
+            and a
+            jp nz, u_flush                  ; (the preview: its caller goes on)
+            call sp_list                    ; (the list again where the window was)
             call sp_lhand
             jp u_flush
 .sell:      call sp_ok
@@ -725,6 +743,324 @@ sp_qty:     ld a, 1
             call sp_mdraw
             call sp_gil
             jr .cl
+; ---- weapons / armour (FF1's [14], FF3's slots and job rules: shop.s shx_pv / shx_eqp): A on one
+; turns the goods window into the party preview - the item and Attack or Defense on row 9, each member
+; on rows 11-14 with the value now and with it (green better, red worse) or Can't use - with How many?
+; over the message and choices; once bought, Equip it now? (a member who can use it), then Would you
+; like me to buy the old one from you? (FF3's half price). Carry: done here; no carry: not equipment.
+sp_pvok:    ld a, [sh_lc]
+            add a, low(EV_TRIG + 1)
+            ld l, a
+            ld h, high(EV_TRIG + 1)
+            ld a, [hl]
+            ld [e_ids + 27], a
+            ld a, CODE1
+            ld hl, shx_pv
+            call far_call
+            ld a, [u_eres]
+            and a
+            ret z
+            call u_ofreeze
+            call u_hoff
+            call sp_poff                    ; (the parked hand too: the box goes over it)
+            call sp_pvdraw
+            ld a, 1
+            ld [e_ids + 24], a
+            xor a
+            ld [e_ids + 25], a
+            call sp_qty
+            ld a, [e_ids + 25]
+            and a
+            call nz, sp_eqnow
+            xor a
+            ld [e_ids + 24], a
+            call sp_list
+            call sp_lhand
+            call u_flush
+            scf
+            ret
+; the preview (pools 140-183, 98-119: clear of How many?'s)
+sp_pvdraw:  ld a, 2                         ; (the list's rows cleared: mode 2 draws none)
+            ld [sh_mode], a
+            call sp_list
+            xor a
+            ld [sh_mode], a
+            ld a, 140
+            ld [u_pool], a
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, [e_ids + 27]
+            call u_iname
+            ld bc, $0109
+            call u_text
+            ld a, 152
+            ld [u_pool], a
+            ld a, UP_LABEL
+            ld [u_pal], a
+            ld hl, SP_ATK
+            ld a, [e_ids + 20]
+            dec a
+            jr z, .lb
+            ld hl, SP_DEF
+.lb:        ld bc, $1309
+            call u_textr
+            xor a
+.m:         ld [sh_k], a
+            ld e, a                         ; its pool: 98, 109, 158, 171
+            ld d, 0
+            ld hl, .pools
+            add hl, de
+            ld a, [hl]
+            ld [u_pool], a
+            ld a, [sh_k]                    ; the name ($6106 + $40 m: 6 codes)
+            rrca
+            rrca
+            add a, 6
+            ld l, a
+            ld h, high(GS + $100)
+            ld de, SPQ_N
+            ld b, 6
+.n:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .n
+            xor a
+            ld [de], a
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld hl, SPQ_N
+            ld a, [sh_k]
+            add a, 11
+            ld c, a
+            ld b, 3
+            call u_text
+            ld a, [sh_k]                    ; its entry: e_ids + 5 k
+            ld b, a
+            add a, a
+            add a, a
+            add a, b
+            add a, low(e_ids)
+            ld l, a
+            ld h, high(e_ids)
+            ld a, [hl+]
+            and a
+            jr nz, .can
+            ld a, UP_GREY
+            ld [u_pal], a
+            ld hl, SP_CANT
+            jr .put
+.can:       ld e, [hl]                      ; now, with
+            inc hl
+            ld d, [hl]
+            inc hl
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            push hl
+            push de
+            ld a, l                         ; (green better, red worse)
+            sub e
+            ld a, h
+            sbc d
+            ld a, UP_RED
+            jr c, .c
+            ld a, l
+            cp e
+            jr nz, .g
+            ld a, h
+            cp d
+            ld a, UP_WHITE
+            jr z, .c
+.g:         ld a, UP_GREEN
+.c:         ld [u_pal], a
+            pop de
+            call u_ntoa
+            ld de, SPQ_N
+            call .cp
+            ld a, $FF
+            ld [de], a
+            inc de
+            ld a, $C9
+            ld [de], a
+            inc de
+            ld a, $FF
+            ld [de], a
+            inc de
+            pop hl
+            push de
+            ld d, h
+            ld e, l
+            call u_ntoa
+            pop de
+            call .cp
+            xor a
+            ld [de], a
+            ld hl, SPQ_N
+.put:       ld a, [sh_k]
+            add a, 11
+            ld c, a
+            ld b, $13
+            call u_textr
+            ld a, [sh_k]
+            inc a
+            cp 4
+            jp nz, .m
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, 1
+            ld [uf_req], a
+            ret
+.cp:        ld a, [hl+]
+            and a
+            ret z
+            ld [de], a
+            inc de
+            jr .cp
+.pools:     db 98, 109, 158, 171
+; Equip it now? (FF1's [14]) for a member who can use what was just bought
+sp_eqnow:   ld hl, e_ids                    ; (anyone?)
+            ld b, 4
+.any:       ld a, [hl]
+            and a
+            jr nz, .q
+            ld de, 5
+            add hl, de
+            dec b
+            jr nz, .any
+            ret
+.q:         ld a, 16                        ; Equip it now?
+            call sp_yn
+            ret c
+            ret nz
+            ld hl, e_ids                    ; the hand on the first who can
+            xor a
+.f:         ld [e_ids + 26], a
+            ld a, [hl]
+            and a
+            jr nz, .w
+            ld de, 5
+            add hl, de
+            ld a, [e_ids + 26]
+            inc a
+            jr .f
+.w:         call sp_park
+            ld a, [e_ids + 26]
+            add a, 11
+            ld c, a
+            ld b, 3
+            call u_hand
+            call wait_vbl
+            call u_keys
+            ld a, [m_new]
+            bit 1, a
+            jr nz, .b
+            bit 0, a
+            jr nz, .a
+            ld c, 1
+            bit 7, a
+            jr nz, .mv
+            ld c, $FF
+            bit 6, a
+            jr z, .w
+.mv:        ld a, [e_ids + 26]              ; (the next who can, that way)
+.mn:        add a, c
+            cp 4
+            jr nc, .w
+            ld b, a
+            add a, a
+            add a, a
+            add a, b
+            add a, low(e_ids)
+            ld l, a
+            ld h, high(e_ids)
+            ld a, [hl]
+            and a
+            ld a, b
+            jr z, .mn
+            ld [e_ids + 26], a
+            call sp_mv
+            jr .w
+.b:         call sp_ok
+            call u_hoff
+            jr .q
+.a:         call sp_ok
+            call u_hoff
+            ld a, [e_ids + 26]
+            ld [m_i], a
+            ld a, CODE1
+            ld hl, shx_eqp
+            call far_call
+            ld a, [u_eres]
+            and a
+            jr z, .ok
+            inc a                           ; ($FF: the bag full; 1: not with the other hand)
+            ld a, 19
+            jr z, .er
+            ld a, 18
+.er:        ld [sp_msg], a
+            ld a, SFX_ERR
+            ld [S49], a
+            call sp_mdraw
+            call u_flush
+            jp .w
+.ok:        ld a, CODE1                     ; (the preview again: worn now)
+            ld hl, shx_pv
+            call far_call
+            call sp_pvdraw
+            ld a, [e_ids + 21]              ; the old one: buy it back? (not when it would fetch
+            and a                           ;   nothing)
+            jr z, .x
+            ld [sh_id], a
+            ld a, [e_ids + 23]
+            ld [sh_cur], a
+            ld a, [e_ids + 22]
+            ld [sh_n], a
+            call sp_sval
+            ld a, [sh_val]
+            ld b, a
+            ld a, [sh_val + 1]
+            or b
+            ld b, a
+            ld a, [sh_val + 2]
+            or b
+            jr z, .x
+            ld a, 17
+            call sp_yn
+            jr c, .x
+            jr nz, .x
+            call sp_sell
+            call sp_gil
+.x:         ld a, 2                         ; Thank you so much! Anything else? (bought), and Buy /
+            ld [sp_msg], a                  ;   Sell / Exit again
+            call sp_mdraw
+            xor a
+            ld [sp_set], a
+            ld [sp_ch], a
+            jp sp_cdraw
+; message A and Yes / No (Yes first): Z Yes, carry B
+sp_yn:      ld [sp_msg], a
+            call sp_mdraw
+            ld a, 3
+            ld [sp_set], a
+            xor a
+            ld [sp_ch], a
+            call sp_cdraw
+            call sp_chand
+            call u_flush
+            jp sp_choose
+; the box was at the top (the preview): the message and choices windows again
+sp_top:     ld a, [e_ids + 24]
+            and a
+            ret z
+            ld bc, $0000
+            ld de, $1404
+            call u_box
+            ld bc, $0004
+            ld de, $1403
+            call u_box
+            call sp_mdraw
+            jp sp_cdraw
 sp_qcost:   ld a, [sh_mode]
             and a
             jp z, sq_cost
@@ -952,17 +1288,27 @@ sp_qlab:    ld a, 70
             ld [u_pal], a
             ld a, [sh_id]                   ; (set by sq_cost / shx_sval)
             call u_iname
-            ld bc, $030A
+            call sp_qr                      ; (rows 10-13, or 1-4 with the box at the top)
+            ld b, 3
             call u_text
             ld a, UP_LABEL
             ld [u_pal], a
-            ld bc, $030B
+            call sp_qr
+            inc c
+            ld b, 3
             ld hl, SP_OWN
             call u_text
-            ld bc, $030C
+            call sp_qr
+            inc c
+            inc c
+            ld b, 3
             ld hl, SP_HOW
             call u_text
-            ld bc, $030D
+            call sp_qr
+            inc c
+            inc c
+            inc c
+            ld b, 3
             ld hl, SP_TOT
             call u_text
             ld a, UP_WHITE
@@ -971,10 +1317,26 @@ sp_qlab:    ld a, 70
             ld e, a
             ld d, 0
             call u_ntoa
-            ld bc, $110B
+            call sp_qr
+            inc c
+            ld b, $11
             jp u_textr
+; C = the How many? box's first text row (10; 1 at the top)
+sp_qr:      ld c, 10
+            ld a, [e_ids + 24]
+            and a
+            ret z
+            ld c, 1
+            ret
 ; the number (yellow, arrows either side) and the total (pool 120-139)
-sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared)
+sp_qval:    call sp_qr                      ; (cells 10-16 of its rows 3-4 cleared)
+            inc c
+            inc c
+            call .row
+            inc c
+            call .row
+            jr .go
+.row:       ld b, 10
 .cl:        push bc
             ld a, U_FILL
             call u_cell
@@ -983,11 +1345,8 @@ sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared
             ld a, b
             cp 17
             jr nz, .cl
-            ld b, 10
-            inc c
-            ld a, c
-            cp 14
-            jr nz, .cl
+            ret
+.go:
             ld a, 120
             ld [u_pool], a
             ld a, [sh_n]
@@ -1018,7 +1377,10 @@ sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared
             ld a, UP_YELLOW
             ld [u_pal], a
             ld hl, SPQ_N
-            ld bc, $110C
+            call sp_qr
+            inc c
+            inc c
+            ld b, $11
             call u_textr
             ld a, 130
             ld [u_pool], a
@@ -1036,7 +1398,11 @@ sp_qval:    ld bc, $0A0C                    ; (cells 10-16 of rows 12-13 cleared
             ld a, [sh_val + 2]
             ld c, a
             call sp_n24
-            ld bc, $110D
+            call sp_qr
+            inc c
+            inc c
+            inc c
+            ld b, $11
             call u_textr
             ld a, UP_WHITE
             ld [u_pal], a

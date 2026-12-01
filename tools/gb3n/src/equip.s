@@ -772,81 +772,6 @@ eq_def2:    ldh a, [Z_48]
 ; up to 20); every change recomputes the values (eq_calc, as FD10B)
 EQ_SLOT:    db 3, 5, 0, 1, 2                ; (rows -> $6200 slots)
 
-equip_menu: ld [m_i], a
-            rrca
-            rrca
-            ld [m_ch], a
-            ld [mg_caster], a
-            xor a
-            ld [e_row], a
-.redraw:    ld a, [m_i]
-            call eq_calc
-            call e_draw
-.l:         ld a, [e_row]
-            add a, 5
-            add a, a
-            add a, a
-            add a, a
-            add a, 16 - 4
-            ld c, a
-            ld b, 8
-            call cursor_at
-            call wait_vbl
-            call read_pad
-            call m_keys
-            ld a, [m_new]
-            bit 1, a
-            jp nz, cur_hide
-            bit 0, a
-            jr nz, .a
-            ld b, a
-            ld a, [e_row]
-            bit 6, b
-            jr z, .d
-            and a
-            jr z, .l
-            dec a
-            jr .s
-.d:         bit 7, b
-            jr z, .l
-            cp 5
-            jr z, .l
-            inc a
-.s:         ld [e_row], a
-            jr .l
-.a:         ld a, [e_row]
-            cp 5
-            jr nz, .one
-            ld b, 5                         ; Remove Equipment: each slot (3C/9DA2)
-.all:       push bc
-            ld a, b
-            dec a
-            call e_take
-            pop bc
-            jr c, .full
-            dec b
-            jr nz, .all
-            jr .redraw
-.full:      ld a, $6B
-            call m_msgbox
-            jr .redraw
-.one:       call e_slotof
-            ld [e_slot], a
-            ld l, a
-            ld a, [m_ch]
-            add a, l
-            ld l, a
-            ld h, high(GS + $200)
-            ld a, [hl]
-            and a
-            jr z, .list
-            ld a, [e_row]                   ; filled: off to the inventory
-            call e_take
-            jr c, .full
-            jr .redraw
-.list:      call e_list
-            jp .redraw
-
 ; A = row -> A = slot
 e_slotof:   push hl
             ld l, a
@@ -1033,7 +958,7 @@ eqx_put:    call eqx_m
             or b
             ld l, a
             ld h, 0
-            ld de, e_list.comb
+            ld de, e_put.comb
             add hl, de
             ld a, [hl]
             and a
@@ -1062,7 +987,7 @@ eqx_put:    call eqx_m
             jr .r
 .got:       ld a, c
             ld [e_inv], a
-            call e_list.put
+            call e_put
             xor a
 .r:         ld [u_eres], a
             ret
@@ -1187,216 +1112,11 @@ eqx_opt:    call eqx_m
             ld h, high(GS + $C0)
             ld a, [hl]
             ld [e_item], a
-            jp e_list.put
+            jp e_put
 
-; the screen
-e_draw:     call m_clear
-            ld bc, $0000
-            ld de, $1404
-            call m_box
-            ld a, [m_ch]
-            add a, 6
-            ld l, a
-            ld h, high(GS + $100)
-            ld bc, $0101
-            ld e, 6
-            call m_codes
-            ld hl, s_atk
-            ld bc, $0202
-            call m_str
-            call st_atk
-            ld bc, $1102
-            call m_dec
-            ld hl, s_def
-            ld bc, $0203
-            call m_str
-            call st_def
-            ld bc, $1103
-            call m_dec
-            ld bc, $0004
-            ld de, $1408
-            call m_box
-            xor a
-.r:         ld [e_tmp], a
-            add a, 5
-            ld c, a
-            ld a, [e_tmp]
-            call e_slotof
-            ld b, a
-            ld a, [m_ch]
-            add a, b
-            ld l, a
-            ld h, high(GS + $200)
-            ld a, [hl]
-            and a
-            jr z, .lab
-            push hl
-            ld b, 2
-            call it_name
-            pop hl
-            ld a, [e_tmp]                   ; (the hands: ": count")
-            cp 2
-            jr nc, .nx
-            inc l
-            ld e, [hl]
-            ld d, 0
-            ld b, 16
-            ld a, $C8
-            call m_put
-            ld b, 18
-            call m_dec
-            jr .nx
-.lab:       ld a, [e_tmp]
-            add a, a
-            ld l, a
-            ld h, 0
-            ld de, .labs
-            add hl, de
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld b, 3
-            call m_str
-.nx:        ld a, [e_tmp]
-            inc a
-            cp 5
-            jr nz, .r
-            ld hl, s_rem
-            ld bc, $020A
-            call m_str
-            ld a, 1
-            ld [m_dirty], a
-            ret
-.labs:      dw s_rh, s_lh, s_head, s_body, s_arms
-
-; the inventory items for slot e_slot (hands: weapons and shields $00-$61; head $62-$71; body
-; $72-$8A; arms $8B-$97), one a row in the lower window; A equips (3C/9C3C)
-e_list:     ld bc, $000C                    ; the list window (rows 12-17)
-            ld de, $1406
-            call m_box
-            ld hl, e_ids                    ; the matching slots
-            ld b, 0
-            ld c, 0
-.f:         ld a, c
-            add a, low(GS + $C0)
-            ld e, a
-            ld d, high(GS + $C0)
-            ld a, [de]
-            and a
-            jr z, .n
-            call e_fits
-            jr nc, .n
-            ld [hl], c
-            inc hl
-            inc b
-.n:         inc c
-            ld a, c
-            cp 32
-            jr nz, .f
-            ld a, b
-            ld [e_cnt], a
-            and a
-            ret z
-            xor a
-            ld [e_sel], a
-            ld [e_top], a
-.draw:      call e_ldraw
-.l:         ld a, [e_sel]
-            ld b, a
-            ld a, [e_top]
-            ld c, a
-            ld a, b
-            sub c
-            add a, 13
-            add a, a
-            add a, a
-            add a, a
-            add a, 16 - 4
-            ld c, a
-            ld b, 8
-            call cursor_at
-            call wait_vbl
-            call read_pad
-            call m_keys
-            ld a, [m_new]
-            bit 1, a
-            ret nz
-            bit 0, a
-            jr nz, .a
-            ld b, a
-            ld a, [e_sel]
-            bit 6, b
-            jr z, .d
-            and a
-            jr z, .l
-            dec a
-            ld [e_sel], a
-            ld b, a
-            ld a, [e_top]
-            cp b
-            jr c, .l
-            jr z, .l
-            ld a, b
-            ld [e_top], a
-            jr .draw
-.d:         bit 7, b
-            jr z, .l
-            inc a
-            ld b, a
-            ld a, [e_cnt]
-            cp b
-            jr z, .l
-            ld a, b
-            ld [e_sel], a
-            ld a, [e_top]
-            add a, 3
-            cp b
-            jr nc, .l
-            ld a, b
-            sub 3
-            ld [e_top], a
-            jr .draw
-.a:         ld a, [e_sel]
-            ld l, a
-            ld h, 0
-            ld de, e_ids
-            add hl, de
-            ld a, [hl]
-            ld [e_inv], a
-            add a, low(GS + $C0)
-            ld l, a
-            ld h, high(GS + $C0)
-            ld a, [hl]
-            ld [e_item], a
-            call can_equip
-            jr z, .cant
-            ld a, [e_slot]
-            cp 3
-            jr c, .put
-            xor 6                           ; the other hand: the combination table 3C/9D4B
-            ld b, a
-            ld a, [m_ch]
-            add a, b
-            ld l, a
-            ld h, high(GS + $200)
-            ld a, [hl]
-            and a
-            jr z, .put
-            call e_wtype
-            ld b, a
-            ld a, [e_item]
-            call e_wtype
-            add a, a
-            add a, a
-            or b
-            ld l, a
-            ld h, 0
-            ld de, .comb
-            add hl, de
-            ld a, [hl]
-            and a
-            jr nz, .cant
-.put:       ld a, [e_inv]                   ; the count: arrows up to 20, else 1
+; an item from the bag into slot e_slot of member m_ch (bag index e_inv, item e_item): arrows up to 20,
+; else one (eqx_put: its checks first)
+e_put:      ld a, [e_inv]                   ; the count: arrows up to 20, else 1
             add a, low(GS + $E0)
             ld l, a
             ld h, high(GS + $E0)
@@ -1483,43 +1203,6 @@ e_fits:     ld e, a
 .w:         ld a, e                         ; hands: $00-$61
             cp $62
             ret
-; the list rows (4 visible, rows 13-16)
-e_ldraw:    ld a, [e_top]
-            ld [e_tmp], a
-            ld c, 13
-.r:         push bc
-            ld b, 1                         ; (clear the row)
-            ld e, 18
-            ld a, $FF
-.cl:        call m_put
-            inc b
-            dec e
-            jr nz, .cl
-            pop bc
-            ld a, [e_tmp]
-            ld b, a
-            ld a, [e_cnt]
-            cp b
-            jr z, .n
-            jr c, .n
-            push bc
-            ld l, b
-            ld h, 0
-            ld de, e_ids
-            add hl, de
-            ld a, [hl]
-            call it_row
-            pop bc
-.n:         ld hl, e_tmp
-            inc [hl]
-            inc c
-            ld a, c
-            cp 17
-            jr nz, .r
-            ld a, 1
-            ld [m_dirty], a
-            ret
-
 section wram, $C0D8
 eq_bonr:    ds 1                            ; bonus attack right / left (battle block +$38 / $39)
 eq_bonl:    ds 1

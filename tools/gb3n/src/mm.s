@@ -166,8 +166,7 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             ld a, b
             call eqm_open
             jp .re
-.old2:      call mn_oldsub                  ; the screens not rebuilt yet: the earlier engine's
-            jp .re
+.old2:      jp .re                          ; (every command has its rebuilt screen)
 .cfg:       call u_fadeoutb
             ld a, CODE15                    ; (Config: bank CODE15, on its own copy of the UI)
             ld hl, cfg_open
@@ -411,24 +410,6 @@ mn_order:   call mn_pick
             call u_fadein                   ; (u_cut: its outline with it, ul.s)
             jr mn_order
 
-; an earlier screen (A = command, B = member): faded out, run with its own setup (menu.s
-; old_sub), then the UI back
-mn_oldsub:  push af
-            push bc
-            call u_fadeout
-            call u_groff                    ; (the earlier screens: their own palettes)
-            call u_hoff
-            call oam_hide
-            pop bc
-            pop af
-            ld hl, old_sub
-            push af
-            ld a, b
-            ld [mn_arg], a
-            pop af
-            ld [mn_cmd], a
-            ld a, CODE1
-            call far_call
 mn_back:    call u_fadeout
             call oam_hide
             ld a, 2

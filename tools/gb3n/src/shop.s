@@ -432,6 +432,130 @@ shx_buyn:   call sh_buyv
             ret
 
 
+; ---- the weapon / armour shops' party preview (FF1's [14], with FF3's slots and job rules): item
+; [e_ids + 27] -> e_ids + 5 m: 1 if member m's job may use it (0: Can't use), the value now, the value
+; with it in its slot (Attack for weapons in the right hand, arrows in the left; Defense for shields
+; in the left hand, helmets, armour, gloves); [e_ids + 20] = u_eres = 1 Attack, 2 Defense, 0 none
+; (not equipment). e_ids is the Equip screen's list, free while a shop shows.
+shx_pv:     ld a, [e_ids + 27]
+            and a
+            jr z, .no
+            cp $57
+            jr z, .no
+            cp $98
+            jr nc, .no
+            ld [e_item], a
+            ld bc, $0001                    ; B = row, C = 1 Attack / 2 Defense
+            cp $4F
+            jr c, .r
+            inc b
+            cp $58
+            jr c, .r
+            inc c
+            cp $62
+            jr c, .r
+            inc b
+            cp $72
+            jr c, .r
+            inc b
+            cp $8B
+            jr c, .r
+            inc b
+.r:         ld a, b
+            ld [e_row], a
+            ld a, c
+            ld [e_ids + 20], a
+            xor a
+.m:         ld [m_i], a
+            call eqx_m
+            ld a, [e_item]
+            call can_equip
+            ld b, a
+            ld a, [m_i]
+            ld c, a
+            add a, a
+            add a, a
+            add a, c
+            add a, low(e_ids)
+            ld l, a
+            ld h, high(e_ids)
+            ld a, b
+            and a
+            jr z, .s0
+            ld a, 1
+.s0:        ld [hl+], a
+            push hl
+            call eqx_prev                   ; u_eatk / u_edef now, u_patk / u_pdef with it
+            pop hl
+            ld de, u_eatk
+            ld a, [e_ids + 20]
+            dec a
+            jr z, .v
+            ld de, u_edef
+.v:         ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl+], a
+            inc de
+            inc de
+            inc de                          ; (u_patk / u_pdef: 4 on)
+            ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl], a
+            ld a, [m_i]
+            inc a
+            cp 4
+            jr nz, .m
+            ld a, [e_ids + 20]
+            jr .x
+.no:        xor a
+            ld [e_ids + 20], a
+.x:         ld [u_eres], a
+            ret
+; the item just bought (sh_id) into member m_i's slot (e_row, as shx_pv): u_eres as eqx_put (0 done,
+; 1 not with the other hand's weapon, $FF the bag full); the old item [e_ids + 21] (0 none), its count
+; [e_ids + 22] (arrows: as held, else 1) and its bag index after [e_ids + 23]
+shx_eqp:    call eqx_m
+            ld a, [e_row]
+            call e_slotof
+            ld b, a
+            ld a, [m_ch]
+            add a, b
+            ld l, a
+            ld h, high(GS + $200)
+            ld a, [hl+]
+            ld [e_ids + 21], a
+            ld c, 1
+            cp $4F
+            jr c, .n
+            cp $57
+            jr nc, .n
+            ld c, [hl]
+.n:         ld a, c
+            ld [e_ids + 22], a
+            ld a, [sh_id]
+            call sh_find
+            ld a, l
+            sub low(GS + $C0)
+            ld [e_inv], a
+            call eqx_put
+            ld a, [u_eres]
+            and a
+            ret nz
+            ld a, [e_ids + 21]
+            and a
+            ret z
+            call sh_find
+            ld a, l
+            sub low(GS + $C0)
+            ld [e_ids + 23], a
+            xor a
+            ld [u_eres], a
+            ret
+
 ; ---- prices: A = item -> CDE (10/9E00 + 2 id)
 sh_price:   ld l, a
             ld h, 0
