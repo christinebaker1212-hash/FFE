@@ -79,6 +79,9 @@ eq_cur:     ds 1            ; slot under the hand (kept)  (equip.s)
 or_k:       ds 1            ; member under the hand (kept: cursor memory)  (order.s)
 wd_k:       ds 1            ; word under the hand (kept)  (words.s)
 sv_k:       ds 1            ; file under the hand (kept)  (save.s)
+section wram, $D576           ; (free single bytes)
+dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect (FF2's flash), else
+                            ;   its fades lighten to white
 section wram, $D300
 ext_page:   ds $100         ; the native game's own part of a save (Config, keyword memory, Bestiary, ...)
 
@@ -485,18 +488,31 @@ pal_send:   xor a                           ; (V-Blank only)
             ldh a, [is_cgb]
             and a
             jr nz, .c
-            ld a, [fade_lv]                 ; the plain Game Boy: BGP, OBP0, OBP1 darkened by the
-            ld e, a                         ;   fade's level (each shade + level, at most black)
-            ld a, [dmg_b0]
-            call dmg_dark
+            ld a, [fade_lv]                 ; the plain Game Boy: BGP, OBP0, OBP1 lightened by the
+            ld e, a                         ;   fade's level (its switched-off colour, FF1's rule);
+            ld a, [dmg_fx]                  ;   the Super Game Boy and FF2's flash darkened
+            ld hl, sgb_on
+            or [hl]
+            ld hl, dmg_lite
+            jr z, .dl
+            ld hl, dmg_dark
+.dl:        ld a, [dmg_b0]
+            call .f
             ldh [rBGP], a
             ld a, [dmg_o0]
-            call dmg_dark
+            call .f
             ldh [rOBP0], a
             ld a, [dmg_o1]
-            call dmg_dark
+            call .f
             ldh [rOBP1], a
             ret
+.f:         push hl
+            push de
+            call .j
+            pop de
+            pop hl
+            ret
+.j:         jp hl
 .c:         ld a, $80
             ldh [rBCPS], a
             ld hl, pal_out
@@ -515,6 +531,24 @@ pal_send:   xor a                           ; (V-Blank only)
             ret
 fmask:      dw $3DEF, $1CE7, $0C63
 ; A = a DMG palette, E = levels -> A with each shade + E (at most 3)
+dmg_lite:   ld d, a                         ; each shade - level, at least white
+            ld c, 0
+            ld b, 4
+.l:         ld a, d
+            and 3
+            sub e
+            jr nc, .s
+            xor a
+.s:         or c
+            rrca
+            rrca
+            ld c, a
+            srl d
+            srl d
+            dec b
+            jr nz, .l
+            ld a, c
+            ret
 dmg_dark:   ld d, a
             ld c, 0
             ld b, 4
@@ -535,7 +569,20 @@ dmg_dark:   ld d, a
             ld a, c
             ret
 ; pal_out = pal_buf at fade_lv (each component >> level), sent at the next V-Blank
-pal_upd:    ldh a, [is_cgb]
+pal_upd:    ld a, [sgb_on]                  ; (the Super Game Boy: full dark = masked black, as
+            and a                           ;   its darkest shade may be a colour; lighter again:
+            jr z, .ns                       ;   shown once the new screen's packets are out)
+            ld a, [fade_lv]
+            cp 4
+            jr c, .um
+            ld a, [sgb_mk]
+            and a
+            jr nz, .ns
+            ld a, 2
+            call sgb_mask0
+            jr .ns
+.um:        call sgb_unmask
+.ns:        ldh a, [is_cgb]
             and a
             jr z, .p
             ld a, [fade_lv]

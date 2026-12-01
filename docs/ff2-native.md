@@ -410,3 +410,14 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   **magic-shop descriptions (missing)**; Optimize, Select-shows-a-member, secret codes, Bestiary rewards
   (owner to decide); **name entry presets on START (missing)**; **one results window (missing)**;
   **remembered command / target (missing)**; Battle Speed (has).
+
+### Section 1, done (each checked in SameBoy on Color, plain Game Boy and Super Game Boy, strict checker 0)
+- **Fades** (2026-12-01): a fade out now reaches black (level 4) before a screen is built (the Color's
+  stopped one step short, so the main menu was seen being drawn through a dim picture); the plain Game Boy
+  fades to white (`dmg_lite`), the Super Game Boy keeps black (FF1's rule). FF2's own flashes
+  (`ev_flash`, `dmg_fx`) still darken on the plain Game Boy, as FF2 draws them. The Super Game Boy masks the
+  screen black (MASK_EN 2) at the end of a fade out and lifts it (MASK_EN 0) only after the new screen's
+  colour packets have gone out (`pal_upd`, `sgb_mask` / `sgb_unmask`): the menu's palette has blue as its
+  darkest colour, so the old way showed whole blue frames between the field and the menu. Found on the way:
+  the mask routine lost its mode across the queue wait (`sgb_tick` takes L), so the screen stayed black.
+  Checked: field -> menu -> field, field -> battle (scratch `pol/fadecap2.py`, `pol/btlcap.py`).

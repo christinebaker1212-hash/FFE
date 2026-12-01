@@ -3522,8 +3522,10 @@ ev_shake:   ld b, 17                        ; (0F/B691: the view jerks 2 pixels,
             dec b
             jr nz, .l
             ret
-ev_flash:   ld b, 17                        ; (03/B669: greyscale every other two frames: the
-.l:         push bc                         ;   palettes at their brightest on the Game Boy)
+ev_flash:   ld a, 1                         ; (03/B669: greyscale every other two frames: the
+            ld [dmg_fx], a                  ;   palettes at their brightest on the Game Boy;
+            ld b, 17                        ;   darkened on the plain Game Boy)
+.l:         push bc
             ld a, b
             and 2
             ld a, 0
@@ -3537,6 +3539,7 @@ ev_flash:   ld b, 17                        ; (03/B669: greyscale every other tw
             jr nz, .l
             xor a
             ld [fade_lv], a
+            ld [dmg_fx], a
             jp pal_upd
 
 ; $F0-$FF (03/B51A)

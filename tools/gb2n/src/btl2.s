@@ -215,7 +215,7 @@ bs_leave:   xor a
             ret
 
 bs_fadeout: ld a, [fade_lv]
-            cp 3
+            cp 4
             ret nc
             inc a
 .l:         push af
@@ -225,7 +225,7 @@ bs_fadeout: ld a, [fade_lv]
             call wait_vbl
             pop af
             inc a
-            cp 4
+            cp 5
             jr nz, .l
             ret
 

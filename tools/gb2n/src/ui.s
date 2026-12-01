@@ -979,10 +979,18 @@ ui_accents: ld a, [acc_a]
             ld a, UIGFX_BANK
             jp far_copy                     ; colour 3
 
-; ---- fades (both systems, the hands hidden): 3 steps of 2 frames
+; ---- fades (both systems, the hands hidden): 4 steps of 2 frames, out to black (the Color, the
+; Super Game Boy) or white (the plain Game Boy: its switched-off colour), so a screen built behind it
+; is never seen
 fade_out:   xor a                           ; (the gradient off while fading)
             ld [gr_cur], a
-            ld a, 1
+            ld a, [sgb_on]                  ; (the Super Game Boy: black at once; pal_upd masks
+            and a                           ;   it, as its darkened menu shades are FF2's blue)
+            jr z, .d
+            ld a, 4
+            ld [fade_lv], a
+            jp pal_upd
+.d:         ld a, 1
 .l:         push af
             ld [fade_lv], a
             call pal_upd
@@ -990,12 +998,18 @@ fade_out:   xor a                           ; (the gradient off while fading)
             call wait_vbl
             pop af
             inc a
-            cp 4
+            cp 5
             jr nz, .l
             ret
 fade_in:    xor a
             ld [gr_cur], a
-            ld a, 2
+            ld a, [sgb_on]                  ; (the Super Game Boy: shown at once when the new
+            and a                           ;   screen's colours are out)
+            jr z, .d
+            xor a
+            ld [fade_lv], a
+            jp pal_upd                      ; (unmasked there once the colours are out)
+.d:         ld a, 3
 .l:         push af
             ld [fade_lv], a
             call pal_upd

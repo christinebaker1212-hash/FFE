@@ -26,6 +26,7 @@ sgb_mode:   ds 1            ; what the palettes show: 1 menus, 2 a map (sgb_cur 
 sgb_cur:    ds 1
 sgb_arg:    ds 1
 sgb_tmp:    ds 16
+sgb_mk:     ds 1            ; the screen masked black (sgb_mask 2)
 
 section bank 0, $3E00
 ; HL = a 16-byte packet, sent bit by bit through P1 (each pulse low 6 cycles, high 8 or more: a
@@ -114,6 +115,56 @@ sgb_delay:  push bc
             jr nz, .f
             pop bc
             ret
+; MASK_EN (A = 0 shown, 2 black) once the packets before it are out: a fade's black on the Super Game
+; Boy whatever the palette's darkest colour is (the menus' is FF2's window blue). Keeps BC, DE, HL
+sgb_mask0:  push hl                         ; (masking: only the gap waited for, before the
+            ld [sgb_tmp + 15], a            ;   packets queued)
+            ld l, a
+.g:         ld a, [sgb_gap]
+            and a
+            jr z, sgb_mask.s
+            call wait_vbl
+            ld a, [sgb_gap]
+            dec a
+            ld [sgb_gap], a
+            jr .g
+sgb_mask:   push hl
+            ld [sgb_tmp + 15], a            ; (the mode, kept for sgb_mk)
+            ld l, a
+            ld a, [sgb_on]
+            and a
+            jr z, .x
+.w:         ld a, [sgb_gap]                 ; (the queue and the gap first)
+            and a
+            jr nz, .f
+            ld a, [sgb_qi]
+            ld h, a
+            ld a, [sgb_qn]
+            cp h
+            jr z, .s
+.f:         call wait_vbl
+            call sgb_tick
+            jr .w
+.s:         ld a, [sgb_tmp + 15]            ; (the mode again: sgb_tick takes L)
+            and a
+            ld hl, sg_mk0
+            jr z, .p
+            ld hl, sg_mk2
+.p:         call sgb_send
+            ld a, SGB_GAP
+            ld [sgb_gap], a
+            ld a, [sgb_tmp + 15]
+            ld [sgb_mk], a
+.x:         pop hl
+            ret
+; the mask taken off if a fade put it on (every fade-in)
+sgb_unmask: ld a, [sgb_mk]
+            and a
+            ret z
+            xor a
+            jr sgb_mask
+sg_mk0:     db $B9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+sg_mk2:     db $B9, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 ; screens: the menus' palette (scr_show), a map's (A = its combination; $FF the world map), a
 ; battle's (A = its id)
 sgb_menu:   push hl
