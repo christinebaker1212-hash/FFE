@@ -179,11 +179,15 @@ tk_ev:      call tk_slot
 tk_evv:     ld a, [hl+]
             ld [t_ev], a
             jr tk_run
-tk_set:     ld a, [hl+]
+tk_set:     ld a, [hl+]                     ; (ev_set / ev_clr take HL: the script pointer kept)
+            push hl
             call ev_set
+            pop hl
             jr tk_run
 tk_clr:     ld a, [hl+]
+            push hl
             call ev_clr
+            pop hl
             jr tk_run
 tk_show:    ld a, [hl+]                     ; set the switch and show the first person with that
             push hl                         ;   id (0E/98C7)
