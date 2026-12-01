@@ -534,3 +534,9 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   after a map load; in play, an event battle on entering) kept its STAT cut running and the battle's windows
   never showed. The banner now comes down at every screen change: `scr_show` (menus, shops' screens), `bs_open`
   (every battle), map loads and the dialogue window.
+
+### Section 2b: battle (2026-12-01)
+- **B1, party lines**: HP under a quarter in yellow on the Color (grey ink on the plain Game Boy / SGB, as the
+  main menu), Dead and Stone in red on the Color, the other ailments in gold; the word is FF2's first ailment
+  by its own order (`status_word`). The accents' colour 1 is red in battle (both window groups); battle text
+  had no use for the green.

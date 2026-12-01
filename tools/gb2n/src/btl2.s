@@ -255,6 +255,12 @@ bs_pals:    ld a, UIGFX_BANK
             ld bc, 128
             call far_copy
             FAR UI_BANK, cf_apply
+            ld a, $3D                       ; (the accents' colour 1 red in battle, both window groups:
+            ld [pal_buf + 2 * 8 + 2], a     ;   the party lines' Dead / Stone, FF1's rule; battle text
+            ld [pal_buf + 7 * 8 + 2], a     ;   has no green)
+            ld a, $25
+            ld [pal_buf + 2 * 8 + 3], a
+            ld [pal_buf + 7 * 8 + 3], a
             ld a, [b_pal]
             ld de, pal_buf + 8 * BS_PALA
             call bs_bgpal
@@ -1481,10 +1487,27 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld b, 116
             ld a, S_WHITE | S_RIGHT | S_COND
             FAR UI_BANK, tx_num
-            pop de
-            ld a, d
+            ld a, [bs_i]                    ; (Dead / Stone in red on the Color, other ailments gold)
+            call ent
+            ld bc, 8
+            add hl, bc
+            ld a, [hl]
+            and $C0
+            ld e, S_GOLD | S_COND
+            jr z, .gd
+            ldh a, [is_cgb]
+            and a
+            jr z, .gd
+            ld e, S_ACC | S_COND
+.gd:        ld a, e
+            pop de                          ; D = the word
+            ld e, a
+            ld a, [bs_i]
+            add a, BS_WROW + 1
+            ld c, a
             ld b, 120
-            ld d, S_GOLD | S_COND
+            ld a, d
+            ld d, e
             FAR UI_BANK, tx_sys
             jp .n
 .hp:        ld a, [bs_i]
@@ -1503,12 +1526,15 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld [bs_line], a
             ld a, [hl]
             ld [bs_line + 1], a
+            ld hl, bs_line                  ; (under a quarter: yellow on the Color, grey ink on the
+            FAR UI_BANK, hp_low             ;   plain Game Boy: FF1's rule)
             ld a, [bs_i]
             add a, BS_WROW + 1
             ld c, a
             ld b, 134
             ld hl, bs_line
-            ld a, S_WHITE | S_RIGHT | S_COND
+            ld a, S_RIGHT | S_COND
+            or d
             FAR UI_BANK, tx_cm
             ld a, [bs_i]                    ; MP
             call ent
