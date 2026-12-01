@@ -471,3 +471,7 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   disarms its interrupt.
 - **RAM overlap fixed** (2026-12-01): the typing / clipping / shadow variables had pushed the renderer's block
   past `pal_out`; they now sit in the free bytes before it ($C5EC). `rammap.py` is run after every RAM change.
+- **Paging rules** (2026-12-01, `dtext.py`): no paragraph ends on a lone word (the word before it moves down
+  when it fits) and no line ends on a new sentence's first word; over the whole script lone last words went
+  from 343 to 45 and such lines from 128 to 27 (the rest do not fit otherwise), for 10 more pages of about
+  1000. The price question (selling) is FF2's dialogue window, so it starts on the first row already.

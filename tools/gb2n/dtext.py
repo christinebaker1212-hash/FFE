@@ -102,16 +102,34 @@ class Layout:
             else: cur.append(t)
         if cur: words.append(cur)
         sp = self.width(b'\xff')
+        wws = [sum(t[1] for t in wd) for wd in words]
         lines, line, lw = [], [], 0
-        for wd in words:
-            ww = sum(t[1] for t in wd)
+        prev_end = True                         # (the word before ends a sentence)
+        for i, wd in enumerate(words):
+            ww = wws[i]
             if line and lw + sp + ww > DLG_W:
                 lines.append(line); line, lw = [], 0
+            elif line and prev_end and i + 1 < len(words) and lw + sp + ww + sp + wws[i + 1] > DLG_W:
+                lines.append(line); line, lw = [], 0   # (no line ends on a new sentence's first word)
             if line:
                 line.append((b'\xff', sp, 's')); lw += sp
             line += wd; lw += ww
+            prev_end = self.ends([t for t in wd if t[2] == 'w'])
         lines.append(line)
+        if len(lines) > 1 and self.nwords(lines[-1]) == 1 and self.nwords(lines[-2]) > 2:
+            a = self.split_last(lines[-2])           # (no lone last word: the word before it joins)
+            nl = a[1] + [(b'\xff', sp, 's')] + lines[-1]
+            if sum(t[1] for t in nl) <= DLG_W:
+                lines[-2], lines[-1] = a[0], nl
         return lines
+
+    def nwords(self, line):
+        return sum(1 for k, t in enumerate(line) if t[2] in 'wk' and (k == 0 or line[k - 1][2] == 's'))
+
+    def split_last(self, line):
+        """a line -> (all but its last word, its last word) (the space between dropped)"""
+        k = max(i for i, t in enumerate(line) if t[2] == 's')
+        return line[:k], line[k + 1:]
 
     def pages(self, text):
         """text -> pages (lists of lines)"""
