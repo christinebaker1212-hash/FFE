@@ -9,6 +9,13 @@ Sources the project's tools and features draw on, with thanks.
 - **Final Fantasy III Jobs' Stats Guide** (Steam community, steamcommunity.com/sharedfiles/filedetails/
   ?id=264576217): the 3D remake's per-level MP for FF3's DS MP option.
 - **ファイナルファンタジー3 完全攻略** (cour89.com/ff3/): the FF3 Bestiary's Strategy pages are English
-  translations of its 攻略法 notes (cour89.com/ff3/monsters/). The translations are kept out of this
-  repository (a local file read at build time) unless the author permits otherwise.
+  translations of its 攻略法 notes (cour89.com/ff3/monsters/), kept in this repository
+  (`tools/gb3n/strategy_en.py`) with the author's permission. The owner asked by e-mail (2026-12-01)
+  whether the translations could go into this project's public repository, credited. The author replied:
+  > ご連絡ありがとうございます。サイトをご覧いただき嬉しいです。
+  > ご質問の件ですが、問題ありません。ご自身のプロジェクトに合わせて、お好きなように翻訳していただいて大丈夫です。
+  > 出典の明記についてもありがとうございます。プロジェクトの制作、応援しております！
+
+  ("Thank you for writing; I'm glad you enjoy the site. No problem at all: translate it however suits your
+  project. Thank you for crediting the source too. I'm cheering on the project!")
 - **Zophar's Domain** (zophar.net): FF3 Sound Test song titles.
