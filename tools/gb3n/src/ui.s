@@ -111,8 +111,7 @@ u_opdo:     xor a
 ; the field back: faded out, its tiles and palettes restored, faded in (u_closeb: left black, for
 ; a map change that follows: Exit / Warp)
 u_close:    call u_closeb
-            call wait_vbl
-            call u_fadein0
+            call u_fadein0                  ; (no V-Blank waited for first: a black frame lost)
             ld a, 1
             ldh [rSVBK], a
             ret

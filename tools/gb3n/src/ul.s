@@ -271,6 +271,8 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             ld h, a                         ; B C H L >> ul_sh
             ld l, 0
             ld a, [ul_sh]
+            cp 4                            ; (4-7: as (0 B C H) << 8 - ul_sh - fewer shifts; the
+            jr nc, .lf                      ;   main menu's pictures sit at 7)
             and a
             jr z, .st
 .sh:        srl b
@@ -291,11 +293,33 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             ld a, l
             ld [de], a
             inc e
-            pop hl
+.nx:        pop hl
             pop af
             dec a
             jr nz, .mr
-            ld a, [ul_py]                   ; the cell rows: (py - 1) / 8 .. (py + 24) / 8 (py on a
+            jr .cr
+.lf:        cpl                             ; (A = 8 - ul_sh)
+            add a, 9
+.ls:        sla h
+            rl c
+            rl b
+            rl l
+            dec a
+            jr nz, .ls
+            ld a, l
+            ld [de], a
+            inc e
+            ld a, b
+            ld [de], a
+            inc e
+            ld a, c
+            ld [de], a
+            inc e
+            ld a, h
+            ld [de], a
+            inc e
+            jr .nx
+.cr:        ld a, [ul_py]                   ; the cell rows: (py - 1) / 8 .. (py + 24) / 8 (py on a
             srl a                           ;   row: the outline's top line is the row above's last)
             srl a
             srl a
