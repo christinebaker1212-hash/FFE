@@ -377,3 +377,36 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     (no crash, answers read); all 374 chests opened (bag / gil / battle as 0F/EF48); all 468 exit
     groups on all 256 maps (each lands on a walkable cell); random play 30 000 frames on Color, plain
     Game Boy and Super Game Boy with the strict checker: 0.
+
+## FF1's polish carried over (`docs/ff1-polish-for-ff2.md`, from the FF1 branch, 2026-12-01)
+Audit of FF2's code against the list (status before this work; "has" = already in FF2):
+- Hand: one cursor rule (to check per screen); hidden while windows go up and in fades (has: `scr_show`
+  hides it until the screen is up); key repeat after 18 frames (has); **holding A in battle (missing)**;
+  parked hand / B back without a redraw (main menu: to check).
+- Menus: START closes the main menu, command cursor kept (has; kept across battles since 2026-12-01);
+  **HP gold under a quarter / red when down (missing)**; **heals used again and again with the target window
+  open and the caster's MP / the item's count shown (missing: one use, back to the list)**; names cut with
+  '.' (to check); Yes / No in place (has: Save, Suspend); in-place redraws (has).
+- Text: **typewriter text and Text Speed (missing)**; box at once with the cursor sound (to check); pages of
+  whole sentences (has since 2026-12-01; orphan rules to check); hardware names (has: "Control Pad", "A
+  Button"); price question's first row (to check).
+- Screens: fades on every screen change (has); **the plain Game Boy fades to black (FF1: white; SGB black)**;
+  one palette path (has: `pal_buf` -> `pal_out` -> V-Blank); Color loads behind black (has: the LCD stays on,
+  screens drawn faded to black); **text shadow (missing)**; gradient starting 3 lines in, fading with the
+  screen (has); **a window colour per save file (missing: Config is global)**; **LCD colour modes
+  (missing)**; Return to Default (has).
+- Field: people face the party while talked to (has: FF2's 0F/CCDE turn, people frozen during a talk);
+  **place-name banner (missing; places now known from `kwmem.py`)**; play time on the main menu (has);
+  **dash on B (missing)**; rows drawn ahead (has: a step draws its column / row first); vehicles anchored
+  (has, checked with the movement detectors); WX rule (not needed: FF2's box reaches the screen's bottom).
+- Sound: the NES rate timer, the Color's two-write / the plain Game Boy's fifteen-add volume steps, the
+  triangle's legato, NR10 cleared at square-1 notes (has: FF1's layer of 2026-11-24); the map song kept
+  over talks and menus (has: FF2's driver, `.same`); **the Color's zombie-mode boot test for mGBA
+  (missing)**; all 31 songs checked against FF2's driver (has).
+- Saves: damaged-file screen (has); **mending impossible records on load (missing)**; soft reset from every
+  frame wait (has); **buttons let go before the restart (missing)**; strict checker 0 (has).
+- Section 2 (conveniences, adapted): full-HP guard (FF2 has none: kept that way); **shop preview, Equip it
+  now, item quantity (missing: the buy list buys one at a time)**; one sell list (has: FF2's shared bag);
+  **magic-shop descriptions (missing)**; Optimize, Select-shows-a-member, secret codes, Bestiary rewards
+  (owner to decide); **name entry presets on START (missing)**; **one results window (missing)**;
+  **remembered command / target (missing)**; Battle Speed (has).
