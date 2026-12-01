@@ -88,6 +88,10 @@ pad_arc:    ds 1            ;   frames A has been held
 tg_what:    ds 1            ; the target window's bottom row: 0 none, 1 the caster's MP, 2 the item's count
 it_slot:    ds 1            ; the bag slot being used up (items used again and again)
 scr_hold:   ds 1            ; 1: scr_show only builds (a screen rebuilt under a window drawn next)
+bn_on:      ds 1            ; the place-name banner is up (the window layer at the top, cut at line 24)
+bn_t:       ds 1            ;   frames left
+bn_last:    ds 1            ;   the place it named (0: the world map since)
+f_wbot:     ds 1            ; sprites above this NES y hidden (the banner; 0 none)
 section wram, $D300
 ext_page:   ds $100         ; the native game's own part of a save (Config, keyword memory, Bestiary, ...)
 
@@ -278,7 +282,15 @@ vblank:     push af
 gr_frame:   ld a, [gr_cur]
             and a
             jr nz, .on
-            ld a, [dmg_spl]                 ; (the plain Game Boy's split: LYC 95 kept)
+            ld a, [bn_on]                   ; (the field's place-name banner: the window from line
+            and a                           ;   0, hidden from line 24 by the STAT handler)
+            jr z, .nb
+            ld a, 7
+            ldh [rWX], a
+            ld a, 23
+            ldh [rLYC], a
+            jr .lyc2
+.nb:        ld a, [dmg_spl]                 ; (the plain Game Boy's split: LYC 95 kept)
             and a
             jr z, .off
             ldh a, [is_cgb]
@@ -318,7 +330,7 @@ gr_frame:   ld a, [gr_cur]
             ld [gr_ptr], a
             ld a, h
             ld [gr_ptr + 1], a
-            ld a, $40                       ; LYC interrupt
+.lyc2:      ld a, $40                       ; LYC interrupt
             ldh [rSTAT], a
             ldh a, [rIF]
             and $FD
@@ -333,17 +345,33 @@ gr_frame:   ld a, [gr_cur]
 ; and the next line's OAM scan, never in drawing time); LYC set to the next entry's line ($FF:
 ; none). Entered late (H-Blank already begun): a fresh H-Blank, a line later
 stat_isr:   push af
-            ldh a, [is_cgb]                 ; (the plain Game Boy: dmg_spl at line 95's H-Blank)
+            ld a, [bn_on]                   ; (the banner: the window hidden from line 24, by WX in
+            and a                           ;   line 23's H-Blank: FF1's rule, not LCDC)
+            jr z, .nb
+.bw:        ldh a, [rSTAT]
+            and 3
+            jr nz, .bw
+            ld a, 167
+            ldh [rWX], a
+            pop af
+            reti
+.nb:        ldh a, [is_cgb]                 ; (the plain Game Boy: dmg_spl at line 95's H-Blank)
             and a
             jr nz, .cgb
+            ld a, [dmg_spl]                 ; (none: an interrupt left armed, nothing to do)
+            and a
+            jr z, .dx
 .dw:        ldh a, [rSTAT]
             and 3
             jr nz, .dw
             ld a, [dmg_spl]
             ldh [rBGP], a
-            pop af
+.dx:        pop af
             reti
-.cgb:       push bc
+.cgb:       ld a, [gr_cur]                  ; (no gradient: an interrupt left armed)
+            and a
+            jr z, .dx
+            push bc
             push hl
             ld hl, gr_ptr
             ld a, [hl+]

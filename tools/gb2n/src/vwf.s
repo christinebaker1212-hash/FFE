@@ -36,6 +36,8 @@ vw_item:    ds 2
 vw_tmp:     ds 5
 vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
 vw_cap:     ds 1            ; the tile after the last one usable (0: T_PRIV)
+
+section wram, $C5EC          ; (typing, clipping, the shadow: free bytes before dl)
 vw_clip:    ds 1            ; the text's pen limit (a window over it; 0: none)
 vw_lim:     ds 1            ; letters drawn at most (typewriter text; 0: all)
 vw_left:    ds 1            ;   still allowed in this drawing (letters left over: the text is whole)
@@ -50,7 +52,6 @@ ty_tot:     ds 1            ;   the page's letters
 ty_row:     ds 1            ;   the row the last step reached
 ty_r1:      ds 1            ;   the last row of this step
 ty_lim:     ds 1            ;   the letters typed
-
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
@@ -1464,4 +1465,102 @@ snd_ztest:  xor a
             ld b, a
 .zn:        dec c
             jr nz, .zr
+            ret
+
+; ---- the field's place-name banner (FF1's rule): entering a map of a place other than the last one
+; named (the Words screen's map -> place table, kwmem.py), its name centred in a 3-row window at the top
+; for 150 frames; the window layer from line 0, cut at line 24 (core.s gr_frame / stat_isr)
+bn_check:   ld a, [f_wld]
+            and a
+            jr z, .t
+            xor a                           ; (the world map: the next place is named again)
+            ld [bn_last], a
+            ret
+.t:         ld a, [f_map]
+            ld l, a
+            ld h, 0
+            ld de, KM_BASE + 96
+            add hl, de
+            ld a, TALK_BANK
+            call far_byte
+            and a
+            ret z
+            ld hl, bn_last
+            cp [hl]
+            ret z
+            ld [hl], a
+            ld l, a                         ; the name -> str_buf
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, KM_PLACES - 32
+            add hl, de
+            ld de, str_buf
+            ld bc, 24
+            ld a, TALK_BANK
+            call far_copy
+            ld hl, smap + 32 * 11           ; rows 11-13 built (the dialogue's rows and tiles)
+            ld c, 3
+            call smap_keep
+            xor a
+            ld [wl_n], a
+            ld [dl_n], a
+            ld [vw_lim], a
+            ld a, low(heap)
+            ld [heap_p], a
+            ld a, high(heap)
+            ld [heap_p + 1], a
+            ld bc, 0 * 256 + 11
+            ld de, 20 * 256 + 3
+            call fcall
+            db UI_BANK
+            dw win
+            ld hl, UG_GLYPH                 ; centred: x = (160 - width) / 2 (the regular letters)
+            ld a, l
+            ld [vw_fnt], a
+            ld a, h
+            ld [vw_fnt + 1], a
+            ld hl, str_buf
+            call vw_width
+            ld b, a
+            ld a, 160
+            sub b
+            srl a
+            ld b, a
+            ld c, 12
+            ld hl, str_buf
+            xor a                           ; (S_WHITE)
+            call fcall
+            db UI_BANK
+            dw tx
+            ld a, $80
+            ld [vw_base], a
+            ld a, 11
+            ld [vw_from], a
+            call vw_render
+            xor a
+            ld [vw_from], a
+            ld [vw_base], a
+            ld a, 11
+            call ty_mrow
+            ld a, 12
+            call ty_mrow
+            ld a, 13
+            call ty_mrow
+            ld a, 150
+            ld [bn_t], a
+            ld a, 71                        ; (sprites above line 24 hidden: NES y 71)
+            ld [f_wbot], a
+            ld a, 1
+            ld [bn_on], a
+            xor a
+            ldh [rWY], a
+            ld a, 7
+            ldh [rWX], a
+            ldh a, [rLCDC]
+            or $60
+            ldh [rLCDC], a
             ret

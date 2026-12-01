@@ -249,7 +249,8 @@ dlg_up:     ld hl, smap + 32 * DLG_ROW
             pop bc
             dec b
             jr nz, .a
-.show:      ld a, [dl_on]
+.show:      call bn_off                     ; (the banner gives way)
+            ld a, [dl_on]
             and a
             ret nz
             ld a, 1

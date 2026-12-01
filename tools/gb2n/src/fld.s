@@ -150,6 +150,9 @@ field_start: ld [f_map], a
             ; fall through
 ; ---- map main (0F/CA41): load the map, then the frame loop
 map_main:   call map_load
+            call fcall                      ; (a new place: its name in a banner, FF1's rule)
+            db UIGFX_BANK
+            dw bn_check
             if MSGTEST                      ; (test builds: every message of table MSG_T in turn,
             ld a, MSG_F                     ;   A / B through the pages; the id in f_tmp + 3)
 .mt:        ld [f_tmp + 3], a
@@ -173,6 +176,7 @@ map_main:   call map_load
             ld [f_p44], a
             endif
 .loop:      call fld_frame
+            call bn_tick
             ld a, [f_spd]
             and a
             jr nz, .mv
@@ -322,6 +326,33 @@ map_main:   call map_load
             and $3F
             ld [f_y], a
             jp map_main
+
+; ---- the place-name banner: its frames counted, then taken off (the window layer off unless the
+; dialogue window is up); bn_off also as a map loads
+bn_tick:    ld a, [bn_on]
+            and a
+            ret z
+            ld hl, bn_t
+            dec [hl]
+            ret nz
+bn_off:     ld a, [bn_on]
+            and a
+            ret z
+            di                              ; (its STAT interrupt off with it)
+            xor a
+            ld [bn_on], a
+            ld [f_wbot], a
+            ldh a, [rIE]
+            and $FD
+            ldh [rIE], a
+            ei
+            ld a, [dl_on]
+            and a
+            ret nz
+            ldh a, [rLCDC]
+            and $9F
+            ldh [rLCDC], a
+            ret
 
 ; ---- one frame: wait, then the step under way (0F/CDD0, 0F/CE6F)
 fld_frame:  call wait_frame
@@ -1202,7 +1233,8 @@ fld_drawall: ld a, [f_y]
 
 ; ---- load the map f_map (0F/D083, 0F/D09A): tile properties, map, triggers, people, graphics,
 ; palettes, the view; then the song and a fade in
-map_load:   ld a, FD_BANK
+map_load:   call bn_off
+            ld a, FD_BANK
             ld [rombank], a
             ld [MBC5_BANKL], a
             ld a, [f_wld]
@@ -2169,6 +2201,10 @@ spr4:       ld [f_tb], a
             dec a
             cp c
             jr c, .skip
+            ld a, [f_wbot]                  ; (behind the banner: hidden)
+            dec a
+            cp c
+            jr nc, .skip
             ld a, c                         ; visible on the Game Boy screen? NES y 32-190, x 33-199
             cp 32
             jr c, .skip

@@ -461,3 +461,13 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   volume changes inside a note restart it instead (`snd_zmb` 0); the two-write step down is checked too
   (`snd_pair`). SameBoy (Color, GBA) keeps zombie mode as the hardware does; mGBA now falls back (checked with
   `sgbrun --cgb`).
+- **Place-name banner** (2026-12-01): entering a map of another place than the last one named (the Words
+  screen's map -> place table from `kwmem.py`; the world map resets it, so a town is named again on each
+  visit) shows the place's name centred in a 3-row window at the top for 150 frames. It is the window layer
+  from line 0, hidden from line 24 by WX = 167 in line 23's H-Blank (FF1's rule, not LCDC), with the sprites
+  under it hidden; a dialogue window or a map load takes it away. Found on the way: an LYC interrupt left
+  armed when an effect ended ran the plain Game Boy's split path and wrote 0 to BGP (a white screen), or on
+  the Color a stale gradient pointer; both paths now return when their effect is off, and the banner
+  disarms its interrupt.
+- **RAM overlap fixed** (2026-12-01): the typing / clipping / shadow variables had pushed the renderer's block
+  past `pal_out`; they now sit in the free bytes before it ($C5EC). `rammap.py` is run after every RAM change.
