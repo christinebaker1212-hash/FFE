@@ -75,13 +75,12 @@ txt_init:   xor a
             ld [BZ + $4F], a
             ld a, $74
             ld [BZ + $19], a
-            ld hl, W7 + $7200
-            ld bc, $0200
-.f:         ld a, $FF
+            ld hl, W7 + $7200               ; ($7200-$73FF: $FF - two bytes a pass, an 8-bit count:
+            ld a, $FF                       ;   a third of the time, half a frame at a battle's end)
+            ld c, 0
+.f:         ld [hl+], a
             ld [hl+], a
-            dec bc
-            ld a, b
-            or c
+            dec c
             jr nz, .f
             ret
 
