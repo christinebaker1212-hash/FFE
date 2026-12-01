@@ -986,3 +986,16 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     already as FF1's. Checked in SameBoy: strict checker 0 (12-path suite, boarding, sinking, title, prologue), GDMA /
     H-Blank DMA checkers 0, Lot Check 13/13. Not yet: LCD colour modes (Default / GBC / GBA Corrected: every palette
     path - pal_up, the gradient's line writes, the Bestiary, Config - needs the correction).
+  - Section 2, shops (2026-12-01): weapons / armour - A on one turns the goods window into the party preview (the item
+    and Attack or Defense on row 9; each member's value now and with it, green better / red worse, or Can't use by
+    FF3's job masks; FF3's slots: weapons in the right hand, arrows and shields in the left, helmets / armour / gloves
+    their own) with How many? over the message and choices; once bought, Equip it now? (only members who can use it),
+    then "Would you like me to buy the old one from you?" at FF3's half price (not offered for an item worth nothing).
+    Rules decided by FF3: its job masks (can_equip), its slots and the two-hand table (eqx_put refuses a bad pair with
+    FF3's "Can't equip."), its sale price. Magic shops - the spell's description at once in the message window while
+    the hand is on it (`tools/gb3n/spelldesc3.py`: our words; the power from each spell's attack record in the ROM;
+    targets checked against the record's flags at build time; summons: "two results", FF3's Evoker / Summoner rule);
+    the party preview shows OK (green: the job can cast it) / Can't cast / Known / Full, by FF3's rule that anyone may
+    learn a spell, three a level (3D/A15F); then Teach it now? (item.s itx_teach). The old Equip screen (unreachable
+    since the rebuilt one) removed from CODE1 for room. Noted for the owner: the translation names the Sight spell
+    item "Sightro" (item table and an NPC line) while the spell table says "Sight"; left as the translation has it.

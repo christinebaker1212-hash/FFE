@@ -525,3 +525,15 @@ Color only" screen on older systems.
 - A test build that fails to assemble leaves the previous ROM in place: always check for the
   "wrote ..." line before testing (a bank-0 overflow in the test build went unnoticed once).
 
+
+## V-Blank windows and new interrupts (FF3, 2026-12-01)
+- Code that copies only when the frame wait returns within the first lines of V-Blank (FF3 `water.s vc_win`: lines
+  144-147; `btlwipe.s mw_vbl`) sits on a knife edge: FF3's battle V-Blank returned at line 147. Two small additions
+  (a play-time tick in the V-Blank, a joypad check after the wait's halt: ~55 cycles) made it 148 and fights stalled
+  for good after the first hit. Keep work out of the V-Blank handler and after the halt; give such windows the slack
+  their copies really need (mw_vbl checks line 152 per tile, so 144-151 is safe).
+- A sound frame run from a timer at any line can take tens of lines (the gradient's line interrupts preempt it) and
+  run into the V-Blank. Let the timer count ticks and run the sound at a fixed line (FF3: line 47), twice when two
+  ticks are due: the tempo stays exact and nothing new lands near the V-Blank.
+- Checker counts (strict, VRAM / OAM) do not show a game that waits forever: the regression run needs a "the fight
+  finishes" check (battle view closed within N frames).

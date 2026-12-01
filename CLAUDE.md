@@ -240,8 +240,10 @@ Save questions without stepwise hiding, no white frame at reset, torch passages 
 reproduced. Next: the owner's FF1-polish list (`docs/ff1-polish-for-ff3.md`, MP options) and the Bestiary Strategy pages.
 FF3, 2026-12-01 (FF1 polish, Section 1): repeated heals show "<item> xN" / "MP cur/max"; play time on the main menu; walking
 into the ship / canoe and sinking into the airship; zombie-mode volume steps and the music at 60.0988 Hz from the timer;
-silent save mending; soft reset from every wait. Next: LCD colour modes, Section 2 (shops, magic shop, results window,
-targeting), battle B1, B3 mock-ups, the bug search, the Bestiary Strategy pages. Details: `docs/ff3-native.md`.
+silent save mending; soft reset from every wait; shop previews (Attack / Defense now > with, Equip it now?, buy back) and
+magic shop descriptions / Teach it now?. Fixed the same day: fights stalling after the first hit (the first music-timer
+version; the corrected ROM sent). Next: results window, targeting, LCD colour modes, battle B1, B3 mock-ups, the bug
+search, the Bestiary Strategy pages. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
