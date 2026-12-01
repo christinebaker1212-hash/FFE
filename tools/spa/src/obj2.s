@@ -686,8 +686,15 @@ cmp_op:     cp 8
             ret nz
             and a
             ret
-; 0B ssss: a sound (not yet)
-an_sound:   ld a, 3
+; 0B ssss: a sound
+an_sound:   ld a, 1                         ; (asB_PlaySound: the word after it)
+            call an_b
+            ld l, a
+            ld a, 2
+            call an_b
+            ld h, a
+            call snd_play
+            ld a, 3
             call an_adv
             jp an_next
 ; 0C: the player's sprite (not for objects)

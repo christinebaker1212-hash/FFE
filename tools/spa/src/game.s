@@ -164,40 +164,7 @@ level_load: xor a
             ldh [rLCDC], a
             ldh a, [vbl_cnt]
             ldh [vbl_last], a
-
-; RestoreBGM: the level's music (or the invincibility theme), sped up again with speed shoes; not
-; while locked (a boss, the act's end)
-restore_bgm: ld a, [bgm_lock]
-            and a
-            ret nz
-            ld a, [P_FL]
-            bit 6, a
-            jr z, .l
-            call play_inv
-            jr .s
-.l:         call lvl_bgm
-.s:         ld a, [P_SHOES]
-            and a
-            ret z
-            ld hl, 1                        ; (tempo 150 %)
-            jp snd_play
-; PlayInvincMusic (sound group 3, song $23)
-play_inv:   xor a
-            ld [bgm_cnt], a
-            ld a, 3
-            call snd_group
-            ld hl, $23
-            jp snd_play
-; DoExtraLife: a life, the 1-up jingle (group 2, $22), the level music back after 120 steps
-extra_life: ld hl, lives
-            inc [hl]
-            ld a, 2
-            call snd_group
-            ld hl, $22
-            call snd_play
-            ld a, 120
-            ld [bgm_cnt], a
-            ret
+            ; (falls through into the game step: nothing may be placed here)
 
 ; ---- the game step
 game_loop:  call wait_vbl
@@ -351,6 +318,40 @@ lvl_bgm:    ld a, [cur_level]
             ld l, c
             ld h, 0
             jp snd_play
+
+; RestoreBGM: the level's music (or the invincibility theme), sped up again with speed shoes; not
+; while locked (a boss, the act's end)
+restore_bgm: ld a, [bgm_lock]
+            and a
+            ret nz
+            ld a, [P_FL]
+            bit 6, a
+            jr z, .l
+            call play_inv
+            jr .s
+.l:         call lvl_bgm
+.s:         ld a, [P_SHOES]
+            and a
+            ret z
+            ld hl, 1                        ; (tempo 150 %)
+            jp snd_play
+; PlayInvincMusic (sound group 3, song $23)
+play_inv:   xor a
+            ld [bgm_cnt], a
+            ld a, 3
+            call snd_group
+            ld hl, $23
+            jp snd_play
+; DoExtraLife: a life, the 1-up jingle (group 2, $22), the level music back after 120 steps
+extra_life: ld hl, lives
+            inc [hl]
+            ld a, 2
+            call snd_group
+            ld hl, $22
+            call snd_play
+            ld a, 120
+            ld [bgm_cnt], a
+            ret
 
 ; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes)
 ; GlobalTimer (+1 a step) and the level's own counters (LvlInit_SP1 / SP2: loc_3DA2D1, word_6930 mod
