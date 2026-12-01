@@ -22,6 +22,9 @@ dl_on:      ds 1            ; the window is up
 dl_kn:      ds 1            ; keywords on the page shown (Learn): id - $F0, x, line
 dl_kw:      ds 3 * 6
 dl_end:     ds 1            ; the last page was shown
+dl_kt:      ds 3            ; dlg_fill: a keyword's line end, line
+dl_bank:    ds 1            ; the message's bank (dl_ptr: its next page in ROM; a page is copied into
+                            ;   dl_buf when shown, as messages run to 775 bytes)
 
 section bank 1, $7600
 ; ---- the message t_res of table t_tab (talk.s), from the field
@@ -56,19 +59,32 @@ dlg_load:   ld h, a                         ; index entry: TK_TIDX + 3 (256 tabl
             inc hl
             ld a, TALK_BANK
             call far_byte
-            ld h, a
-            ld l, c
-            ld a, b
-            ld de, dl_buf
-            ld bc, 256
-            call far_copy
-            ld hl, dl_buf
-            ld a, l
-            ld [dl_ptr], a
-            ld a, h
             ld [dl_ptr + 1], a
+            ld a, c
+            ld [dl_ptr], a
+            ld a, b
+            ld [dl_bank], a
             xor a
             ld [dl_end], a
+            ret
+; the next page from ROM into dl_buf (256 bytes, or up to the bank's end) -> HL = dl_buf
+dlg_fetch:  ld a, [dl_ptr]
+            ld l, a
+            ld a, [dl_ptr + 1]
+            ld h, a
+            xor a                           ; BC = $8000 - HL, at most 256
+            sub l
+            ld c, a
+            ld a, $80
+            sbc a, h
+            ld b, a
+            and a
+            jr z, .n
+            ld bc, 256
+.n:         ld a, [dl_bank]
+            ld de, dl_buf
+            call far_copy
+            ld hl, dl_buf
             ret
 
 ; ---- the next page into the window (built with the menus' renderer, then shown)
@@ -88,10 +104,7 @@ dlg_page:   ld hl, smap + 32 * DLG_ROW      ; rows 11-17: the window
             ld d, 20
             ld e, 7
             call win
-            ld a, [dl_ptr]
-            ld l, a
-            ld a, [dl_ptr + 1]
-            ld h, a
+            call dlg_fetch
             ld c, DLG_TOP
 .line:      push bc
             call dlg_fill                   ; one line -> dl_line; A = what ended it
@@ -113,7 +126,18 @@ dlg_page:   ld hl, smap + 32 * DLG_ROW      ; rows 11-17: the window
             jr nz, .more
             ld a, 1
             ld [dl_end], a
-.more:      ld a, l
+.more:      ld a, l                         ; (the next page: past what this one used)
+            sub low(dl_buf)
+            ld e, a
+            ld a, h
+            sbc a, high(dl_buf)
+            ld d, a
+            ld a, [dl_ptr]
+            ld l, a
+            ld a, [dl_ptr + 1]
+            ld h, a
+            add hl, de
+            ld a, l
             ld [dl_ptr], a
             ld a, h
             ld [dl_ptr + 1], a
@@ -338,11 +362,48 @@ dlg_fill:   ld de, dl_line
             call .name
             pop hl
             jr .c
-.kw:        ld a, [dl_kn]                   ; a keyword: id, x, line
-            cp 6
+.kw:        ld a, [dl_kn]                   ; a keyword: id, x, line (x measured here: the line
+            cp 6                            ;   as filled, a member's real name before it)
             jr nc, .k3
+            ld a, e
+            ld [dl_kt], a
+            ld a, d
+            ld [dl_kt + 1], a
+            ld a, c
+            ld [dl_kt + 2], a
             push de
             push hl
+            ld hl, dl_line                  ; B = the letters' width so far (as dtext: glyph + 1)
+            ld b, 0
+.kl:        ld a, [dl_kt]
+            cp l
+            jr nz, .kg
+            ld a, [dl_kt + 1]
+            cp h
+            jr z, .kd
+.kg:        ld a, [hl+]
+            push hl
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, UG_GLYPH + 8
+            add hl, de
+            ld a, UIGFX_BANK
+            call far_byte
+            bit 7, a
+            jr z, .k8
+            ld a, 8
+.k8:        inc a
+            add a, b
+            ld b, a
+            pop hl
+            jr .kl
+.kd:        ld a, [dl_kn]
             ld e, a
             add a, a
             add a, e
@@ -353,15 +414,18 @@ dlg_fill:   ld de, dl_line
             ld d, h
             ld e, l
             pop hl
-            ld a, [hl+]
+            ld a, [hl+]                     ; id
             ld [de], a
             inc de
-            ld a, [hl+]
+            inc hl                          ; (dtext's x: not used)
+            ld a, b
             ld [de], a
             inc de
-            ld a, c
+            ld a, [dl_kt + 2]
             ld [de], a
             pop de
+            ld a, [dl_kt + 2]
+            ld c, a
             ld a, [dl_kn]
             inc a
             ld [dl_kn], a
@@ -381,10 +445,12 @@ dlg_fill:   ld de, dl_line
             ld [de], a
             pop af
             ret
-.name:      ld b, 6                         ; six letters, the padding ($FF) left out
-.nl:        ld a, [hl+]
+.name:      ld b, 6                         ; six letters, the padding ($FF) left out (and any
+.nl:        ld a, [hl+]                     ;   byte not a letter: a zero would end the line)
             cp $FF
             jr z, .nn
+            cp $6E
+            jr c, .nn
             ld [de], a
             inc de
 .nn:        dec b

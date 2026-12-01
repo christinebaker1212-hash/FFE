@@ -1,10 +1,9 @@
 ; FF2 native engine: Extras (bank 1). Our own code, the approved mock-up's Extras with FF1's extras:
 ; the Sound Test (FF2's 31 songs from the user's ROM through the native driver, src/snd.s), the
-; Bestiary and the Arena (with the battle), the window colour's gradient and cursor memory (the same
-; settings as Config). Up / down choose, A, B back.
+; Bestiary and the Arena (with the battle); settings live in Config only. Up / down choose, A, B back.
 
 EX_SONGS   = 31
-EX_ITEMS   = 5
+EX_ITEMS   = 3
 
 section wram, $D6E0
 ex_song:    ds 1            ; the song under the hand (kept)
@@ -40,26 +39,11 @@ extras_run: call ex_draw
             jr nz, .n0
             call snt_run                     ; Sound Test
             jr extras_run
-.n0:        cp 3
-            jr nc, .cf
-            dec a                           ; Bestiary (0), Arena (1)
+.n0:        dec a                           ; Bestiary (0), Arena (1)
             call fcall
             db BEST_BANK
             dw bst_run
             jr extras_run
-.cf:
-            ld hl, CF_FLAGS                 ; gradient / cursor memory
-            ld b, $02
-            jr z, .t
-            ld b, $01
-.t:         ld a, [hl]
-            xor b
-            ld [hl], a
-            call cf_apply
-            ld a, 2                         ; (in place, the hand kept)
-            ld [scr_quiet], a
-            call ex_draw
-            jr .l
 .no:        call snd_err
             jr .l
 
@@ -106,24 +90,6 @@ ex_draw:    call scr_new
             call tx
             ld b, 150
             ld c, 9
-            ld a, S_DIM | S_COND | S_RIGHT
-            call tx
-            ld hl, ex_grad
-            ld a, [CF_FLAGS]
-            bit 1, a
-            jr z, .g
-            ld hl, ex_flat
-.g:         ld b, 150
-            ld c, 11
-            ld a, S_DIM | S_COND | S_RIGHT
-            call tx
-            ld hl, cf_on
-            ld a, [CF_FLAGS]
-            bit 0, a
-            jr z, .c
-            ld hl, cf_off
-.c:         ld b, 150
-            ld c, 13
             ld a, S_DIM | S_COND | S_RIGHT
             call tx
             call scr_show
@@ -225,9 +191,7 @@ snt_draw:    call scr_new
             jp hand_at
 
 ex_ttl:     db @"Extras", 0
-ex_items:   db @"Sound Test", 0, @"Bestiary", 0, @"Arena", 0, @"Window colour", 0, @"Cursor memory", 0
+ex_items:   db @"Sound Test", 0, @"Bestiary", 0, @"Arena", 0
 ex_n0:      db @"31 songs", 0, @"monsters met", 0, @"fight one met", 0
-ex_grad:    db @"gradient", 0
-ex_flat:    db @"flat", 0
 ex_song_w:  db @"Song", 0
 ex_hint:    db @"Control Pad: song", 1, @"A Button: play", 0

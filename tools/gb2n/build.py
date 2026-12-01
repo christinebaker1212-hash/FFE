@@ -333,6 +333,8 @@ def main():
     ftest = [0, 0, 0]
     if '--field' in a:                                         # (test builds: the field on map M at X, Y)
         ftest = [int(v, 0) for v in a[a.index('--field') + 1].split(',')]
+    consts.update(MSG_T=int(a[a.index('--msgtest') + 1], 0) if '--msgtest' in a else 0,
+                  MSG_F=int(a[a.index('--msgfrom') + 1], 0) if '--msgfrom' in a else 0)
     consts.update(F_MAP=ftest[0], F_X=ftest[1], F_Y=ftest[2],
                   F_EV=int(a[a.index('--event') + 1], 0) if '--event' in a else 0,
                   F_BTL=int(a[a.index('--battle') + 1], 0) if '--battle' in a else 0)
@@ -368,6 +370,8 @@ def main():
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
+    if '--msgtest' in a:                                       # (test builds: every message of table T
+        flags.add('MSGTEST')                                   #   shown in turn, from id --msgfrom)
     if '--battle' in a: flags.add('BTLTEST')
     if '--menus' in a: flags.add('MENUTEST')
     if '--world' in a: flags.add('WTEST')

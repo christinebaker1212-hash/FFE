@@ -145,6 +145,21 @@ field_start: ld [f_map], a
             ; fall through
 ; ---- map main (0F/CA41): load the map, then the frame loop
 map_main:   call map_load
+            if MSGTEST                      ; (test builds: every message of table MSG_T in turn,
+            ld a, MSG_F                     ;   A / B through the pages; the id in f_tmp + 3)
+.mt:        ld [f_tmp + 3], a
+            ld c, a
+            ld a, MSG_T
+            call fcall
+            db UI_BANK
+            dw dlg_msg
+            call fcall
+            db UI_BANK
+            dw dlg_close
+            ld a, [f_tmp + 3]
+            inc a
+            jr nz, .mt
+            endif
             if BTLTEST
             ld a, [f_bgo]
             and a

@@ -19,7 +19,7 @@ sys.path.insert(0, HERE)
 
 DLG_W = 140                 # text pixels on a line
 DLG_LINES = 5
-NAME_W = 34                 # a member's name counted at this width
+NAME_W = 54                 # a member's name counted at its widest: six of the widest letters
 TOKEN = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]{2}))?\}|\[([0-9A-F]{2})\]')
 SPEAKER = re.compile(r'^(\{1[0-3]:..\}|\{18:..\}|\{07\}|[A-Z][\w\'-]*(?: [A-Z][\w\'-]*)?): "')
 
@@ -59,7 +59,7 @@ class Layout:
                 elif c == '16':
                     out.append((b'', 0, 'k'))          # (the keyword's id: the next name)
                 elif c in ('10', '11', '12', '13'):
-                    if p == '02': out.append((bytes([0x10 + int(c) - 0x10]), NAME_W, 'w'))
+                    if p == '02': out.append((bytes([int(c, 16)]), NAME_W, 'w'))
                 elif c == '07':
                     out.append((b'\x07', NAME_W, 'w'))
                 elif c == '02':
@@ -118,8 +118,11 @@ class Layout:
         paras = self.paragraphs(text)
         pages, page = [], []
         for p in paras:
-            if not p.strip():
-                if page: page.append([])        # a blank line inside a page
+            if not p.strip():                   # a blank line inside a page (one at most; it
+                if page and page[-1]:           #   counts as a line: where it would fill the
+                    if len(page) + 1 >= DLG_LINES:  # page, the page ends there)
+                        pages.append(page); page = []
+                    else: page.append([])
                 continue
             ls = self.flow(p)
             if page and len(page) + len(ls) > DLG_LINES and len(ls) <= DLG_LINES:
@@ -171,6 +174,11 @@ def build(rom, enc, widths):
             t = e['en']
             if key == 'sys':                    # (FF2's in-text Yes / No: the native windows ask)
                 t = '\n'.join(l for l in t.split('\n') if not re.match(r'^\{16:..\}Yes\{16:..\}No$', l))
+                fares = re.findall(r'\{16:..\}([A-Za-z][A-Za-z \']*?)\s+(\d+)\s*(?=\n|$)', t)
+                if len(fares) >= 2:             # (the ferry: its question, then a place and fare a line;
+                    q = ' '.join(x.strip() for x in re.sub(r'\{16:..\}[^\n]*', '', t).split('\n') if x.strip())
+                    t = q + '\n' + '\n'.join(' %s: %s Gil' % (pl.strip(), f) for pl, f in fares)
+                                                #   FF2 aligned them with spaces in its fixed letters)
             if t.startswith(' '): t = t[1:].replace('\n ', '\n')
             tab[e['id']] = L.encode(t, kw_ids(t)) if t else b'\x00'
         out[key] = tab
