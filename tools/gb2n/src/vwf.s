@@ -37,6 +37,18 @@ vw_tmp:     ds 5
 vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
 vw_cap:     ds 1            ; the tile after the last one usable (0: T_PRIV)
 vw_clip:    ds 1            ; the text's pen limit (a window over it; 0: none)
+vw_lim:     ds 1            ; letters drawn at most (typewriter text; 0: all)
+vw_left:    ds 1            ;   still allowed in this drawing (letters left over: the text is whole)
+vw_from:    ds 1            ; a whole drawing's first row (the field's dialogue: its window's)
+vw_lrow:    ds 1            ; the last row given an inked cell
+ty_rate:    ds 1            ; typing: letters a second (60ths of a letter a frame)
+ty_acc:     ds 1
+ty_last:    ds 1            ;   the frame count at the last step
+ty_on:      ds 1            ;   typing: a cell's replaced tile freed at once (partial drawings)
+ty_tot:     ds 1            ;   the page's letters
+ty_row:     ds 1            ;   the row the last step reached
+ty_r1:      ds 1            ;   the last row of this step
+ty_lim:     ds 1            ;   the letters typed
 
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
@@ -65,6 +77,13 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             inc de
             dec b
             jr nz, .cp
+            ld a, [vw_lim]                  ; (typewriter text: the letters allowed)
+            ld [vw_left], a
+            ld a, [vw_r0]                   ; (the last inked row: from the first drawn)
+            and a
+            jr nz, .lr
+            ld a, [vw_from]
+.lr:        ld [vw_lrow], a
             ld a, [vw_base]
             ld [vw_lo], a
             ld [vw_p1], a
@@ -85,7 +104,7 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             jr nz, .cc
             ld a, 18
             ld [vw_r1], a
-            xor a
+            ld a, [vw_from]
             ld [vw_row], a
             ld a, [vw_base]
             jr .st
@@ -206,6 +225,7 @@ vw_cells:   ld c, 0
             jr c, .n
             push bc
             ld a, [vw_row]                  ; smap / sattr
+            ld [vw_lrow], a
             ld b, c
             ld c, a
             call cell
@@ -285,7 +305,30 @@ vw_take:    push hl
             ld [vw_p2], a
 .new:       ld a, c
             ld [vw_tid], a
-            pop hl
+            ld a, [ty_on]                   ; (typing: the cell's old tile free again; its map
+            and a                           ;   row is sent right after this drawing)
+            jr z, .nf
+            push de
+            ld a, [vw_old]
+            ld e, a
+            ld a, [vw_lo]
+            dec a
+            cp e
+            jr nc, .nf0
+            ld a, [vw_hi]
+            dec a
+            cp e
+            jr c, .nf0
+            ld hl, vw_cur
+            ld a, e
+            call vb_bit
+            cpl
+            and [hl]
+            ld [hl], a
+.nf0:       pop de
+            ld a, [vw_tid]
+            ld c, a
+.nf:        pop hl
             push hl
             push de
             ld a, c
@@ -654,7 +697,15 @@ vw_text:    push hl
             sub b
             inc a
             ld [vw_x], a
-.go:        ld a, [vw_clip]                 ; (cut by a window over it)
+.go:        ld a, [vw_lim]                  ; (typewriter text: the letters allowed so far)
+            and a
+            jr z, .gc
+            ld a, [vw_left]
+            and a
+            ret z
+            dec a
+            ld [vw_left], a
+.gc:        ld a, [vw_clip]                 ; (cut by a window over it)
             and a
             jr z, .g
             ld b, a
@@ -1041,3 +1092,275 @@ vw_port:    inc hl
             jr nz, .t
             ret
 port_slot:  db 3, 4, 5, 1
+
+; ---- typewriter text (FF1's rule): the field's dialogue page built with vw_lim = 1 and shown; its
+; letters drawn a few at a time at ty_rate letters a second (A held: twice as fast), the window's
+; rows drawn again each step and the rows that gained letters sent; a soft click every 2nd letter
+vw_typing:  xor a
+            ld [ty_acc], a
+            inc a
+            ld [ty_on], a
+            ld [ty_lim], a                  ; (the first letter: drawn with the page)
+            ld a, 18                        ; the page's letters
+            call ty_cnt
+            ld [ty_tot], a
+            ld a, 11                        ; (the window's first row, DLG_ROW)
+            ld [ty_row], a
+            ld a, [frames]
+            ld [ty_last], a
+.l:         call wait_frame
+            ld a, [frames]                  ; (the frames since the last step: a step can take
+            ld hl, ty_last                  ;   more than one on the plain Game Boy)
+            ld c, [hl]
+            ld [hl], a
+            sub c
+            jr z, .l                        ; (no frame gone by)
+            cp 4
+            jr c, .fr
+            ld a, 4
+.fr:        ld e, a
+            ld a, [ty_rate]
+            ld b, a
+            ld a, [pad]
+            rrca
+            jr nc, .n2
+            sla b
+.n2:        ld c, 0                         ; (C letters: 60ths added frame by frame)
+            ld a, [ty_acc]
+.m:         add a, b
+.cn:        cp 60
+            jr c, .cd
+            sub 60
+            inc c
+            jr .cn
+.cd:        dec e
+            jr nz, .m
+            ld [ty_acc], a
+            ld a, c
+            and a
+            jr z, .l
+            ld a, [ty_lim]                  ; the letters typed so far
+            ld b, a
+            add a, c
+            jr c, .all
+            ld [ty_lim], a
+            xor b                           ; (every 2nd letter: a click)
+            and $FE
+            call nz, ty_click
+            ld a, [ty_tot]
+            ld b, a
+            ld a, [ty_lim]
+            cp b
+            jr nc, .all
+            ld a, [ty_row]                  ; the rows from the last step's to the one it reaches
+            ld [vw_r0], a
+            ld [ty_r1], a
+.rr:        ld a, [ty_r1]
+            inc a
+            call ty_cnt
+            ld b, a
+            ld a, [ty_lim]
+            cp b
+            jr c, .re
+            jr z, .re
+            ld a, [ty_r1]
+            cp 17
+            jr nc, .re
+            inc a
+            ld [ty_r1], a
+            jr .rr
+.re:        ld a, [vw_r0]                   ; letters on those rows: typed - the rows above
+            call ty_cnt
+            ld b, a
+            ld a, [ty_lim]
+            sub b
+            jr nz, .lm
+            inc a
+.lm:        ld [vw_lim], a
+            ld a, [ty_r1]
+            ld [ty_row], a
+            inc a
+            ld [vw_r1], a
+            call .draw
+            jr .l
+.all:       ld a, [ty_row]                  ; the rest at once
+            ld [vw_r0], a
+            ld a, 18
+            ld [vw_r1], a
+            ld a, 17
+            ld [ty_r1], a
+            xor a
+            ld [vw_lim], a
+            call .draw
+            xor a
+            ld [ty_on], a
+            ld [vw_r0], a
+            ret
+.draw:      call ty_snap                    ; (the cells as they are: the tiles kept where unchanged)
+            call vw_render
+            ld a, [vw_r0]
+            ld b, a
+.r:         push bc
+            ld a, b
+            call ty_mrow
+            pop bc
+            ld a, [ty_r1]
+            cp b
+            ret z
+            ret c
+            inc b
+            jr .r
+
+; A = a row -> A = the letters of the display list's texts on the rows above it (at most 255)
+ty_cnt:     ld c, a
+            ld e, 0
+            ld a, [dl_n]
+            and a
+            jr z, .x
+            ld b, a
+            ld hl, dl
+.i:         ld a, [hl]
+            dec a
+            jr nz, .n
+            push hl
+            inc hl
+            inc hl
+            ld a, [hl+]                     ; row
+            cp c
+            jr nc, .p
+            inc hl
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+.s:         ld a, [hl+]
+            and a
+            jr z, .p
+            inc e
+            jr nz, .s
+            dec e
+.p:         pop hl
+.n:         ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .c
+            inc h
+.c:         dec b
+            jr nz, .i
+.x:         ld a, e
+            ret
+
+; screen row A (11-17) of smap / sattr to the window layer's map ($9C00 + 32 (A - 11)); the Color:
+; palette 4, or 5 for the accent
+ty_mrow:    ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            push hl
+            ld de, smap
+            add hl, de
+            push hl
+            pop bc
+            pop hl
+            ld de, $9C00 - 32 * 11
+            add hl, de
+            ld d, h
+            ld e, l
+            ld h, b
+            ld l, c
+            push hl
+            push de
+            ld bc, 20
+            call vram_copy
+            pop de
+            pop hl
+            ldh a, [is_cgb]
+            and a
+            ret z
+            ld bc, sattr - smap
+            add hl, bc
+            ld b, 20
+            ld c, 0
+.a:         ld a, [hl+]
+            bit 4, a
+            ld a, 4
+            jr z, .a4
+            inc a
+.a4:        push af
+            ld a, 1
+            ldh [rVBK], a
+            di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            pop af
+            ld [de], a
+            ei
+            xor a
+            ldh [rVBK], a
+            inc de
+            dec b
+            jr nz, .a
+            ret
+
+; the window's cells kept as the last drawing's (as smap_keep keeps them, without clearing): columns
+; 0-11 into smap's columns 20-31, 12-19 into sattr's 20-27
+ty_snap:    ld hl, smap + 32 * 11
+            ld c, 7
+.r:         push hl
+            ld d, h
+            ld e, l
+            ld b, 12
+.k1:        ld a, [hl+]
+            push hl
+            ld hl, 20
+            add hl, de
+            ld [hl], a
+            pop hl
+            inc de
+            dec b
+            jr nz, .k1
+            ld b, 8
+.k2:        ld a, [hl+]
+            push hl
+            ld hl, SATTR_OFS + 8
+            add hl, de
+            ld [hl], a
+            pop hl
+            inc de
+            dec b
+            jr nz, .k2
+            pop hl
+            ld de, 32
+            add hl, de
+            dec c
+            jr nz, .r
+            ret
+
+; a soft click on the noise channel (free in the field: FF2's songs leave it alone)
+ty_click:   ld a, $3C
+            ldh [$FF20], a                  ; NR41: a short length
+            ld a, $21
+            ldh [$FF21], a                  ; NR42: soft, fading
+            ld a, $01
+            ldh [$FF22], a                  ; NR43: a high hiss
+            ld a, $C0
+            ldh [$FF23], a                  ; NR44: start, stopped by the length
+            ret
+
+; -> ty_rate = Config's Text Speed in letters a second (0: at once); stored 0 Normal, 1 Fast, 2 Faster,
+; 3 Instant, 4 Slow (zero: the default)
+ty_speed:   ld a, [CF_TSPD]
+            cp 5
+            jr c, .k
+            xor a
+.k:         ld e, a
+            ld d, 0
+            ld hl, .t
+            add hl, de
+            ld a, [hl]
+            ld [ty_rate], a                 ; (kept there: bank_call takes A)
+            ret
+.t:         db 21, 32, 60, 0, 12

@@ -18,6 +18,7 @@ rOCPS      = $FF6A
 rOCPD      = $FF6B
 SAVE_PAGE  = $D000          ; FF2's save page ($6000-$62FF on the NES) lives here
 SATTR_OFS  = $300           ; sattr - smap
+CF_TSPD    = $D308          ; Config's Text Speed (ext_page + 8): 0 Normal, 1 Fast, 2 Faster, 3 Instant, 4 Slow
 PT_F       = $D304          ; play time (the save's native part: ext_page + 4-7)
 PT_M       = $D306
 PT_H       = $D307

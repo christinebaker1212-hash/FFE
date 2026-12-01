@@ -152,12 +152,33 @@ dlg_page:   ld hl, smap + 32 * DLG_ROW      ; rows 11-17: the window
             ld [dl_ptr + 1], a
             ld a, $80                       ; (screen tiles from $80: the map has $00-$7F)
             ld [vw_base], a
+            ld a, DLG_ROW                   ; (only the window's rows)
+            ld [vw_from], a
+            ld a, UIGFX_BANK
+            ld hl, ty_speed
+            call bank_call
+            ld a, [ty_rate]                 ; typewriter text: the first letter, then the rest
+            and a
+            jr z, .at
+            ld a, 1
+.at:        ld [vw_lim], a
             ld a, UIGFX_BANK
             ld hl, vw_render
             call bank_call
-            xor a
+            call dlg_up
+            ld a, SFX_MOVE                  ; (the cursor sound as each page opens: FF1's rule)
+            call sfx_play
+            ld a, [vw_lim]
+            and a
+            jr z, .done
+            ld a, UIGFX_BANK
+            ld hl, vw_typing
+            call bank_call
+.done:      xor a
+            ld [vw_lim], a
+            ld [vw_from], a
             ld [vw_base], a
-            ; fall through
+            ret
 ; the window rows -> the window layer's map ($9C00), attributes (the Color: palette 4, accent 5)
 dlg_up:     ld hl, smap + 32 * DLG_ROW
             ld de, $9C00

@@ -22,13 +22,13 @@ CF_WB      = ext_page + 3
 
 section bank 1, $7A00
 config_run: ld hl, cf_rows_c
-            ld a, 7
+            ld a, 8
             ld e, a
             ldh a, [is_cgb]
             and a
             jr nz, .c
             ld hl, cf_rows_d
-            ld e, 3
+            ld e, 4
 .c:         ld a, l
             ld [cf_tab], a
             ld a, h
@@ -105,8 +105,24 @@ cf_id:      ld a, [cf_tab]
             ld a, [hl]
             ret
 
-cf_rows_c:  db 0, 1, 2, 3, 4, 5, 6
-cf_rows_d:  db 0, 1, 6
+cf_rows_c:  db 0, 7, 1, 2, 3, 4, 5, 6
+cf_rows_d:  db 0, 7, 1, 6
+cf_ys:      db 4, 6, 8, 10, 11, 12, 14, 16     ; (the Color's rows: red, green, blue together)
+
+; A = row k -> A = its screen row
+cf_y:       ld e, a
+            ld a, [cf_n]
+            cp 8
+            ld a, e
+            jr z, .t
+            add a, a
+            add a, 4
+            ret
+.t:         ld d, 0
+            ld hl, cf_ys
+            add hl, de
+            ld a, [hl]
+            ret
 
 ; option A, left / right in B
 cf_change:  and a
@@ -129,7 +145,29 @@ cf_change:  and a
             xor $01
             ld [CF_FLAGS], a
             ret
-.n1:        cp 5
+.n1:        cp 7
+            jr nz, .n7
+            ld a, [CF_TSPD]                 ; Text Speed: shown d = (v + 1) mod 5
+            inc a
+            cp 5
+            jr c, .d
+            xor a
+.d:         bit 5, b
+            jr z, .tr
+            and a
+            ret z
+            dec a
+            jr .ts
+.tr:        cp 4
+            ret nc
+            inc a
+.ts:        add a, 4                        ; v = (d + 4) mod 5
+            cp 5
+            jr c, .tv
+            sub 5
+.tv:        ld [CF_TSPD], a
+            ret
+.n7:        cp 5
             jr nz, .col
             ld a, [CF_FLAGS]                ; Gradient
             xor $02
@@ -275,9 +313,10 @@ cf_draw:    call scr_new
             jr nz, .ls
             dec b
             jr nz, .ls
-.lf:        ld a, [tmp + 3]
-            add a, a
-            add a, 4
+.lf:        push hl
+            ld a, [tmp + 3]
+            call cf_y
+            pop hl
             ld c, a
             ld b, 20
             ld a, S_WHITE
@@ -292,8 +331,7 @@ cf_draw:    call scr_new
 .done:      call scr_show
             ; fall through
 cf_hand:    ld a, [cf_k]
-            add a, a
-            add a, 4
+            call cf_y
             add a, a
             add a, a
             add a, a
@@ -303,7 +341,24 @@ cf_hand:    ld a, [cf_k]
             jp hand_at
 
 ; option A's value, right-aligned at pixel 150 on row C
-cf_val:     and a
+cf_val:     cp 7
+            jr nz, .nt
+            ld a, [CF_TSPD]                 ; Text Speed: the word for d = (v + 1) mod 5
+            inc a
+            cp 5
+            jr c, .tw
+            xor a
+.tw:        ld hl, cf_spd
+            and a
+            jr z, .w
+            ld e, a
+.ts:        ld a, [hl+]
+            and a
+            jr nz, .ts
+            dec e
+            jr nz, .ts
+            jr .w
+.nt:        and a
             jr nz, .n0
             ld a, [save_page + $1F]
             inc a
@@ -353,5 +408,7 @@ cf_lbls:    db @"Battle speed", 0
             db @"Window blue", 0
             db @"Gradient", 0
             db @"Return to Default", 0
+            db @"Text speed", 0
+cf_spd:     db @"Slow", 0, @"Normal", 0, @"Fast", 0, @"Faster", 0, @"Instant", 0
 cf_on:      db @"On", 0
 cf_off:     db @"Off", 0

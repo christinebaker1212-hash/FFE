@@ -433,3 +433,13 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   Cure on a member at full HP (FF2's 0E/A600 check) gives the error sound and the window stays; a Potion at full
   HP is used up, as in FF2. Found on the way: list text under a window drawn later painted into the window's
   left cells (the target window over the Magic list); `dl_cover` now cuts such a text at the window's edge.
+- **Typewriter text** (2026-12-01): the field's dialogue pages type at Config's Text Speed (Slow 12, Normal 21,
+  Fast 32, Faster 60 letters a second, or Instant; `ext_page + 8`, zero = Normal), twice as fast with A held, a
+  soft click on the noise channel every second letter (FF2's songs leave the noise alone), the cursor sound as
+  each page opens. Each step draws only the rows that gain letters (`vw_typing`: a partial drawing with a letter
+  budget counted from the display list, the replaced tile of a cell freed at once) and sends those map rows;
+  timing follows the frame count, so the plain Game Boy keeps the same speed (measured 20 / 40 letters a second
+  with A on Color, plain Game Boy and SGB). Config's colour rows sit together (rows 10-12) to make room for the
+  new row. Bank 2 holds the code (bank 1 is nearly full).
+- **Names cut with '.' before a count**: nothing to do: FF2's battle name window has no counts and wraps a long
+  name to two lines (`BT_MONW`).
