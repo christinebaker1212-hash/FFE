@@ -203,6 +203,15 @@ mn_px:      rrca
 mn_pick:    ld a, [mn_mem]
             and 3
             ld [mn_mem], a
+            ld a, [mn_cur]                  ; (the command's hand stays at the command, parked: FF1's
+            inc a                           ;   main menu; OAM 32-35)
+            add a, a
+            add a, a
+            add a, a
+            ld c, a
+            ld b, 14 * 8
+            ld hl, oam_buf + 4 * 32
+            call u_handh
 .l:         ld a, [mn_mem]                  ; the hand: left of the picture (x 0), its finger at
             add a, a                        ;   the picture's middle (top 8 + 32 m + 8)
             add a, a
@@ -213,7 +222,12 @@ mn_pick:    ld a, [mn_mem]
             ld c, a
             ld a, [mn_mem]                  ; (at its picture: front or back row)
             call mn_px
-            call u_handp
+            ld a, b                         ; (front row, x 6: the fingertip 4 pixels into the picture's
+            cp 8                            ;   margin - at its edge only the fingertip showed, the rest
+            jr nc, .k                       ;   of the hand off the screen)
+            add a, 4
+            ld b, a
+.k:         call u_handp
             call wait_vbl
             call u_keys
             ld a, [m_new]
@@ -237,7 +251,18 @@ mn_pick:    ld a, [mn_mem]
             ld a, $98
             ld [S49], a
             jr .l
-.b:         scf
+.b:         call .ph                        ; (back to the commands: the parked hand off)
+            scf
+            ret
+.ph:        ld hl, oam_buf + 4 * 32
+            ld b, 4
+            xor a
+.pz:        ld [hl+], a
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .pz
             ret
 .a:         ld a, [mn_cmd]                  ; (Magic and Job: not the dead / stone)
             cp 1

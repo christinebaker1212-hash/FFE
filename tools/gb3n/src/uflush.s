@@ -107,6 +107,15 @@ uf_prep0:   xor a
 .p0:        ld [hl+], a
             dec b
             jr nz, .p0
+            ld hl, u_opend                  ; (from the field - u_openb: bank 1 not known either: the
+            bit 0, [hl]                     ;   field's sprite tiles went over the pool at the last
+            jr z, .p2                       ;   close, and tiles drawn with the same pixels as before
+            ld hl, UF_DB1                   ;   are not marked - a menu opened again soon showed the
+            ld b, 23                        ;   field's tiles in its names)
+.p1:        ld [hl+], a
+            dec b
+            jr nz, .p1
+.p2:
             ld hl, hufl                     ; (bank 0 filled by the V-Blanks from now on, while the
             set 0, [hl]                     ;   menu shows: the next change's flip finds it ready)
             ld a, 1                         ; (the rows scanned now - WRAM only - not after black)
@@ -1963,7 +1972,10 @@ hb_go:      ld [hb_m], a
             srl a
             srl a
             srl a
-            ld d, a                         ; D = the most bytes (8 lines each)
+            cp 17                           ; (16 at most: 17 bytes, 136 blocks, overflowed the
+            jr c, .dm                       ;   length's 7 bits - 8 blocks went, 17 bytes were marked
+            ld a, 16                        ;   sent: a menu opened again soon showed the field's
+.dm:        ld d, a                         ;   tiles in its names) D = the most bytes (8 lines each)
             ld e, 0
 .cn:        ld a, e
             cp d
@@ -3129,7 +3141,15 @@ fd_close:   ld a, [menu_on]
             ld [fp_dst + 1], a
             ld a, U_NPOOL
             ld [fp_n], a
-.w:         call fd_wait
+.w:         ld a, 1                         ; (while the fade runs: the field's sprite tiles into the
+            ldh [rSVBK], a                  ;   8 x 16 mirror - WRAM only, nothing reads it in a menu;
+            ld a, 2                         ;   fld_gfx copies them to VRAM once black)
+            call fld_gp
+            xor a
+            ld [vc_mode], a
+            inc a
+            ld [fld_md], a
+            call fd_wait
             ld a, [fp_n]                    ; (what the V-Blanks had no room for: now, black)
             and a
             jr z, .x
@@ -3221,14 +3241,18 @@ gr_swap9:   ld a, [wp_on]
 fld_gfx:    ld a, [uf_dark]                 ; (black: the copies by H-Blank DMA too - main.s vc_hb)
             ld [vc_blk], a
             ld a, 1
-            call .p
+            call fld_gp
+            ld hl, fld_md                   ; (the mirror made during the fade already: fd_close)
+            ld a, [hl]
+            ld [hl], 0
+            and a
             ld a, 2
-            call .p
+            call z, fld_gp
             xor a
             ld [vc_mode], a
             ld [vc_blk], a
             ret
-.p:         ld [vc_mode], a
+fld_gp:     ld [vc_mode], a
             call npc_gfx
             call char_gfx
             jp veh_gfx
@@ -4616,6 +4640,7 @@ hb_sb:      ds 1                            ; (hb_xf: the source's WRAM bank)
 hb_n:       ds 1                            ; (hb_trl: this part's tiles, the next tile, those left)
 hb_t:       ds 1
 hb_r:       ds 1
+fld_md:     ds 1                            ; (fd_close: the field's sprite mirror made - fld_gfx)
 
 section wram, $C3FD                         ; (free: after guest.s's spin_c, before N_OBJ $C400)
 fd_n:       ds 1                            ; the background fade: steps left + 1 (0: none)
