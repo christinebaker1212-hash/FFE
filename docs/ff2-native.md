@@ -558,3 +558,8 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   included under Gear), and the Fight / spell hand starts on the member's last monster while it still stands
   (for Fight, FF2's front-row rule still applies); otherwise FF2's own start. Targets are forgotten at each
   battle's start; commands are kept between battles. Cursor Memory off gives FF2's start every time.
+- **B2, Auto Retarget** (FF1 item 30; Config switch, off by default): FF2 wastes a single action whose monster
+  has fallen ("Had no effect"), and that stays the default; with the switch on the action goes to the first
+  standing monster instead (Fight: the front row only, FF2's rule; spells: any). Members and all-target
+  actions are untouched. Checked: Maria's Fight after the Wererat fell: "Had no effect" off, a hit on the
+  other Wererat on. Return to Default keeps it.

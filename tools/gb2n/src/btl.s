@@ -1861,6 +1861,12 @@ bt_acts:    xor a
             jr z, .go
             ld a, [z_A6]
             and a
+            jr nz, .nth
+            call bt_retgt                   ; (Config's Auto Retarget, off by default: another
+            jp nc, .one                     ;   standing monster; else FF2's wasted action)
+            jr .ne
+.nth:       ld a, [z_A6]
+            and a
             jr z, .ne
             call bt_nothing
             jp .shown
@@ -2249,4 +2255,44 @@ bt_defeat:  ld hl, btl_recs + 8
             scf
             ret
 .alive:     and a
+            ret
+
+; Auto Retarget (Config, off by default; FF1's option): a single action at a fallen monster goes to
+; the first standing one instead (Fight: the front row, FF2's rule). NC: retargeted; carry: off, a
+; member target, or none standing (FF2's "ineffective" follows)
+bt_retgt:   ld a, [CF_FLAGS]
+            bit 2, a
+            scf
+            ret z
+            GET p_9F, $2B
+            bit 7, a
+            scf
+            ret z
+            GET p_9F, $2A                   ; (fight: 0)
+            ld d, a
+            ld c, 0
+.l:         ld a, c
+            push bc
+            push de
+            ld e, a
+            ld a, d
+            and a
+            ld a, e
+            jr nz, .mg
+            FAR BTL2_BANK, bs_mok
+            jr .t
+.mg:        FAR BTL2_BANK, bs_mok0
+.t:         pop de
+            pop bc
+            jr nc, .got
+            inc c
+            ld a, c
+            cp 8
+            jr nz, .l
+            scf
+            ret
+.got:       ld a, c
+            or $80
+            PUT p_9F, $2B
+            and a
             ret

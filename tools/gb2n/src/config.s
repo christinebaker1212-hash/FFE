@@ -22,13 +22,13 @@ CF_WB      = ext_page + 3
 
 section bank 1, $7A00
 config_run: ld hl, cf_rows_c
-            ld a, 8
+            ld a, 9
             ld e, a
             ldh a, [is_cgb]
             and a
             jr nz, .c
             ld hl, cf_rows_d
-            ld e, 4
+            ld e, 5
 .c:         ld a, l
             ld [cf_tab], a
             ld a, h
@@ -85,7 +85,7 @@ config_run: ld hl, cf_rows_c
 .def:       bit 0, b
             jr z, .l
             ld a, [CF_FLAGS]                ; window colour and gradient back (FF1's Return to
-            and $01                         ;   Default); speed and cursor memory stay
+            and $05                         ;   Default); speeds, cursor memory, retarget stay
             ld [CF_FLAGS], a
             call cf_apply
             ld a, 2                         ; (in place, the hand kept)
@@ -105,14 +105,15 @@ cf_id:      ld a, [cf_tab]
             ld a, [hl]
             ret
 
-cf_rows_c:  db 0, 7, 1, 2, 3, 4, 5, 6
-cf_rows_d:  db 0, 7, 1, 6
-cf_ys:      db 4, 6, 8, 10, 11, 12, 14, 16     ; (the Color's rows: red, green, blue together)
+cf_rows_c:  db 0, 7, 8, 1, 2, 3, 4, 5, 6
+cf_rows_d:  db 0, 7, 8, 1, 6
+cf_ys:      db 4, 5, 6, 8, 10, 11, 12, 14, 16  ; (the Color's rows: speeds and retarget together, the
+                                                ;   window colour together)
 
 ; A = row k -> A = its screen row
 cf_y:       ld e, a
             ld a, [cf_n]
-            cp 8
+            cp 9
             ld a, e
             jr z, .t
             add a, a
@@ -167,7 +168,13 @@ cf_change:  and a
             sub 5
 .tv:        ld [CF_TSPD], a
             ret
-.n7:        cp 5
+.n7:        cp 8
+            jr nz, .n8
+            ld a, [CF_FLAGS]                ; Auto Retarget (bit 2: on)
+            xor $04
+            ld [CF_FLAGS], a
+            ret
+.n8:        cp 5
             jr nz, .col
             ld a, [CF_FLAGS]                ; Gradient
             xor $02
@@ -358,7 +365,15 @@ cf_val:     cp 7
             dec e
             jr nz, .ts
             jr .w
-.nt:        and a
+.nt:        cp 8
+            jr nz, .nt2
+            ld a, [CF_FLAGS]                ; (Auto Retarget: on when bit 2 is set)
+            bit 2, a
+            ld hl, cf_off
+            jr z, .w
+            ld hl, cf_on
+            jr .w
+.nt2:       and a
             jr nz, .n0
             ld a, [save_page + $1F]
             inc a
@@ -409,6 +424,7 @@ cf_lbls:    db @"Battle speed", 0
             db @"Gradient", 0
             db @"Return to Default", 0
             db @"Text speed", 0
+            db @"Auto retarget", 0
 cf_spd:     db @"Slow", 0, @"Normal", 0, @"Fast", 0, @"Faster", 0, @"Instant", 0
 cf_on:      db @"On", 0
 cf_off:     db @"Off", 0
