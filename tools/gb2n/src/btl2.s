@@ -1322,9 +1322,8 @@ bs_bit:     db 1, 2, 4, 8
 ; ---- the windows ------------------------------------------------------------------------------
 ; a fresh set of windows on rows 12-17 (smap): nothing drawn yet
 bs_wnew:    ld hl, smap + 32 * BS_WROW
-            ld bc, 32 * 6
-            ld a, T_OUTS
-            call memset
+            ld c, 6
+            call smap_keep
             xor a
             ld [wl_n], a
             ld [dl_n], a

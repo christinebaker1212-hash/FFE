@@ -758,6 +758,52 @@ far_byte:   push bc
             pop bc
             ret
 
+; ---- C rows of smap from HL cleared for a new drawing (T_OUTS, attributes 0), each cell's tile kept
+; for the renderer (vw_old_at: columns 0-11 in smap's columns 20-31, 12-19 in sattr's 20-27)
+smap_keep:
+.r:         push hl
+            ld d, h
+            ld e, l
+            ld b, 12
+.k1:        ld a, [hl]
+            push hl
+            ld hl, 20
+            add hl, de
+            ld [hl], a
+            pop hl
+            ld [hl], T_OUTS
+            inc hl
+            inc de
+            dec b
+            jr nz, .k1
+            ld b, 8
+.k2:        ld a, [hl]
+            push hl
+            ld hl, SATTR_OFS + 8
+            add hl, de
+            ld [hl], a
+            pop hl
+            ld [hl], T_OUTS
+            inc hl
+            inc de
+            dec b
+            jr nz, .k2
+            pop hl
+            push hl
+            ld de, SATTR_OFS
+            add hl, de
+            ld b, 20
+            xor a
+.k3:        ld [hl+], a
+            dec b
+            jr nz, .k3
+            pop hl
+            ld de, 32
+            add hl, de
+            dec c
+            jr nz, .r
+            ret
+
 ; ---- HL = smap + 32 C + B (B = x, C = y); keeps B, C, DE (bank 0: the renderer uses it too)
 cell:       push de
             ld l, c

@@ -55,7 +55,7 @@ words_run:  ld hl, save_page + $80          ; count (FF2 keeps them packed from 
             cp [hl]
             jr z, .l                        ; (no move)
             ld [hl], a
-            ld a, 1
+            ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call wd_draw
             jr .l

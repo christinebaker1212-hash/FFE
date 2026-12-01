@@ -383,7 +383,7 @@ eql_draw:   ld b, 0
             ld a, c
             cp 17
             jr c, .r
-.sh:        ld a, 1
+.sh:        ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call scr_show
             ; fall through

@@ -147,13 +147,8 @@ ui_boot:    call shared_load                ; shared tiles -> ids $E0-$FF ($8E00
 scr_new:    ld b, $FF
             call hand2_at
             ld hl, smap
-            ld bc, 32 * 18
-            ld a, T_OUTS
-            call memset
-            ld hl, sattr
-            ld bc, 32 * 18
-            xor a
-            call memset
+            ld c, 18
+            call smap_keep
             xor a
             ld [wl_n], a
             ld [dl_n], a

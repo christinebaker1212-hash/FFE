@@ -66,7 +66,7 @@ bst_run:    ld [bst_mode], a
             jr nz, .np
             call bst_hand
             jr .l
-.np:        ld a, 1
+.np:        ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             jr .dr
 .a:         ld a, [bst_k]

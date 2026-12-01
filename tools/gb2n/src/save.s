@@ -97,7 +97,7 @@ sv_ynq:     ld hl, sv_yn                    ; (Yes / No on row 16 of the screen 
             ld c, 16
             ld a, S_WHITE
             call tx
-            ld a, 1
+            ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call scr_show
 .h:         ld a, [sv_yes]                  ; hand before Yes (x 15) or No (x 79)

@@ -78,7 +78,7 @@ config_run: ld hl, cf_rows_c
             ld a, c
             call cf_change                  ; B = buttons
             call cf_apply
-            ld a, 1
+            ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call cf_draw
             jr .l
@@ -88,7 +88,7 @@ config_run: ld hl, cf_rows_c
             and $01                         ;   Default); speed and cursor memory stay
             ld [CF_FLAGS], a
             call cf_apply
-            ld a, 1
+            ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call cf_draw
             jr .l

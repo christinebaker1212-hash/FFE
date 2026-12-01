@@ -1241,6 +1241,9 @@ map_load:   ld a, FD_BANK
             call trig_init
             call npc_load
             call fld_gfx
+            call fcall                      ; (the window frames' shared tiles: the world map's
+            db UI_BANK                      ;   tile set overwrites ids $E0-$FE, so a dialogue
+            dw shared_load                  ;   after the world map had broken frames)
             call fld_pal
             ld a, 4                         ; facing down (0F/D0F1)
             ld [f_face], a

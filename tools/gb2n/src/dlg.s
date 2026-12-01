@@ -73,9 +73,8 @@ dlg_load:   ld h, a                         ; index entry: TK_TIDX + 3 (256 tabl
 
 ; ---- the next page into the window (built with the menus' renderer, then shown)
 dlg_page:   ld hl, smap + 32 * DLG_ROW      ; rows 11-17: the window
-            ld bc, 32 * 7
-            ld a, T_OUTS
-            call memset
+            ld c, 7
+            call smap_keep
             xor a
             ld [wl_n], a
             ld [dl_n], a
@@ -908,9 +907,8 @@ kw_learn:   ld c, a
 
 ; ---- the bottom window built again (empty), then its texts drawn (dlg_render)
 dlg_begin:  ld hl, smap + 32 * DLG_ROW
-            ld bc, 32 * 7
-            ld a, T_OUTS
-            call memset
+            ld c, 7
+            call smap_keep
             xor a
             ld [wl_n], a
             ld [dl_n], a

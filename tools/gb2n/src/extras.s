@@ -56,7 +56,7 @@ extras_run: call ex_draw
             xor b
             ld [hl], a
             call cf_apply
-            ld a, 1
+            ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call ex_draw
             jr .l
@@ -166,7 +166,7 @@ snt_run:     call snt_draw
             jr c, .s
             xor a
 .s:         ld [ex_song], a
-            ld a, 1
+            ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             call snt_draw
             jr .l

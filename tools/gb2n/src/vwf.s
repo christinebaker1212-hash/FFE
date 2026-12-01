@@ -2,7 +2,7 @@
 ; display list (ui.s: texts, bars, portraits on tile rows) drawn row by row into a 20-tile row
 ; buffer: proportional letters from our Latin font (gfx.py), FF2's icons, bars; every cell with ink
 ; gets the next screen tile ($00-$DF). A tile is sent to VRAM only when it differs from what that
-; tile holds (a 16-bit sum per tile), so redrawing a screen sends only what changed.
+; tile holds (a CRC-16 per tile), so redrawing a screen sends only what changed.
 
 UG_GLYPH   = $4000          ; regular glyphs (256 x 9), condensed at + $900
 UG_ICON    = $5200          ; FF2's icons $6E-$7B (GB tiles)
@@ -13,13 +13,15 @@ UG_PALS    = $5600          ; Color palettes BG 0-7, OBJ 0-7
 UG_RNG     = $5700          ; FF2's random number table
 UG_PORT    = $5800          ; portraits (12 x 12 tiles, palette slots applied)
 UG_PPAL    = $6100          ; each portrait's palette (0-3)
+UG_CRCH    = $7E00          ; CRC-16 tables (high bytes, low bytes): a tile's check (tsum)
+UG_CRCL    = $7F00
 DL_MAX     = 64
 T_PRIV     = $E0            ; screen tiles: $00-$DF
 
 section wram, $C600
 dl:         ds 8 * DL_MAX   ; type (1 text, 2 bar, 3 portrait), x, row, style, ptr, ptr / id, width, fill
 heap:       ds 512          ; the texts
-tsum:       ds 2 * T_PRIV   ; what each screen tile holds (a 16-bit sum; 0: unknown)
+tsum:       ds 2 * T_PRIV   ; what each screen tile holds (its CRC-16; 0: unknown)
 rowbuf:     ds 16 * 20      ; the tile row being drawn
 ink:        ds 20           ; cells with something drawn
 cls:        ds 20           ; their attribute (bit 4: accent palette)
@@ -31,7 +33,7 @@ vw_cls:     ds 1            ; ink attribute
 vw_fnt:     ds 2            ; glyph table
 vw_cnt:     ds 1
 vw_item:    ds 2
-vw_tmp:     ds 4
+vw_tmp:     ds 5
 vw_base:    ds 1            ; the first screen tile (0; the field's dialogue: $80)
 vw_cap:     ds 1            ; the tile after the last one usable (0: T_PRIV)
 
@@ -40,12 +42,46 @@ vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
 vw_rid:     ds 18           ; each row's first screen tile in the last drawing
 
+section wram, $C5D0
+vw_prev:    ds 28           ; the screen tiles the last drawing used (one bit per id $00-$DF)
+section wram, $D4D4
+vw_cur:     ds 28           ;   and this drawing's
+vw_lo:      ds 1            ; the tiles this drawing may take: vw_lo .. vw_hi - 1
+vw_hi:      ds 1
+vw_p1:      ds 1            ; where vw_take looks for a free tile next (not on screen), and for any
+vw_p2:      ds 1            ;   tile this drawing has not used
+vw_tid:     ds 1
+vw_old:     ds 1            ; the cell's tile in the last drawing (scr_new keeps it: vw_old_at)
+
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
 ; windows); changed tiles to VRAM (vram_copy: the LCD on)
-vw_render:  ld a, [vw_r0]
+vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept from new pictures)
+            ld de, vw_prev
+            ld b, 28
+.cp:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .cp
+            ld a, [vw_base]
+            ld [vw_lo], a
+            ld [vw_p1], a
+            ld [vw_p2], a
+            ld a, [vw_cap]
+            and a
+            jr nz, .hi
+            ld a, T_PRIV
+.hi:        ld [vw_hi], a
+            ld a, [vw_r0]
             and a
             jr nz, .pt
+            ld hl, vw_cur                   ; (the whole screen: this drawing's set from nothing)
+            ld b, 28
+            xor a
+.cc:        ld [hl+], a
+            dec b
+            jr nz, .cc
             ld a, 18
             ld [vw_r1], a
             xor a
@@ -137,15 +173,7 @@ vw_cells:   ld c, 0
             ld a, [hl]
             and a
             jr z, .n
-            ld a, [vw_cap]                  ; (out of screen tiles: left blank)
-            and a
-            jr nz, .cp
-            ld a, T_PRIV
-.cp:        ld b, a
-            ld a, [vw_id]
-            cp b
             ld b, 0
-            jr nc, .n
             push bc
             ld a, [vw_row]                  ; (a window's frame is never drawn over)
             ld b, c
@@ -166,15 +194,21 @@ vw_cells:   ld c, 0
             add hl, hl
             ld de, rowbuf
             add hl, de
-            ld a, [vw_id]
-            call vw_tile
+            push hl
+            ld a, [vw_row]
+            ld b, c
+            ld c, a
+            call vw_old_at
+            pop hl
+            call vw_take                    ; (no tile left: the cell left blank)
             pop bc
+            jr c, .n
             push bc
             ld a, [vw_row]                  ; smap / sattr
             ld b, c
             ld c, a
             call cell
-.w:         ld a, [vw_id]
+.w:         ld a, [vw_tid]
             ld [hl], a
             ld de, SATTR_OFS
             add hl, de
@@ -196,20 +230,330 @@ vw_cells:   ld c, 0
             jr nz, .c
             ret
 
+; ---- a screen tile for the picture at HL (16 bytes; HL kept) -> vw_tid (and A), carry: none left.
+; The cell's tile in the last drawing (vw_old) is used again when it still holds the picture;
+; a new picture goes into a tile no cell on screen shows (vw_prev) and this drawing has not used, so
+; a screen drawn again in place never shows a tile changing under an old cell; only when none is
+; left, any tile this drawing has not used
+vw_take:    push hl
+            call vw_crc                     ; DE = the picture's check
+            ld a, [vw_old]                  ; the tile this cell had, if it holds the picture
+            call .match
+            jr z, .use
+            ld a, [vw_p1]                   ; a tile off screen and unused
+.f1:        ld c, a
+            ld a, [vw_hi]
+            cp c
+            jr z, .f2s
+            jr c, .f2s
+            ld a, c
+            ld hl, vw_cur
+            call vb_bit
+            and [hl]
+            jr nz, .n1
+            ld a, c
+            ld hl, vw_prev
+            call vb_bit
+            and [hl]
+            jr z, .got1
+.n1:        ld a, c
+            inc a
+            jr .f1
+.got1:      ld a, c
+            inc a
+            ld [vw_p1], a
+            jr .new
+.f2s:       ld a, [vw_hi]                   ; (none: one this drawing has not used)
+            ld [vw_p1], a
+            ld a, [vw_p2]
+.f2:        ld c, a
+            ld a, [vw_hi]
+            cp c
+            jr z, .none
+            jr c, .none
+            ld a, c
+            ld hl, vw_cur
+            call vb_bit
+            and [hl]
+            jr z, .got2
+            ld a, c
+            inc a
+            jr .f2
+.got2:      ld a, c
+            inc a
+            ld [vw_p2], a
+.new:       ld a, c
+            ld [vw_tid], a
+            pop hl
+            push hl
+            push de
+            ld a, c
+            call vw_tile                    ; (its sum differs: sent)
+            pop de
+            ld a, [vw_tid]
+.use:       ld [vw_tid], a                  ; this drawing uses it
+            ld c, a
+            ld hl, vw_cur
+            call vb_bit
+            or [hl]
+            ld [hl], a
+            ld a, [vw_tid]
+            pop hl
+            and a
+            ret
+.none:      pop hl
+            scf
+            ret
+.match:     ld [vw_tid], a                  ; A = a tile id: Z when in range and holding sum DE
+            ld c, a
+            ld a, [vw_lo]
+            dec a
+            cp c
+            jr nc, .mlo
+            ld a, [vw_hi]
+            dec a
+            cp c
+            jr c, .no
+            ld l, c
+            ld h, 0
+            add hl, hl
+            ld bc, tsum
+            add hl, bc
+            ld a, [hl+]
+            cp e
+            jr nz, .no
+            ld a, [hl]
+            cp d
+            jr nz, .no
+            ld a, [vw_tid]
+            cp a
+            ret
+.mlo:       ld a, [vw_lo]                   ; (vw_lo 0: every id is at or above it)
+            and a
+            jr nz, .no
+            ld a, [vw_hi]
+            dec a
+            cp c
+            jr c, .no
+            ld l, c
+            ld h, 0
+            add hl, hl
+            ld bc, tsum
+            add hl, bc
+            ld a, [hl+]
+            cp e
+            jr nz, .no
+            ld a, [hl]
+            cp d
+            jr nz, .no
+            ld a, [vw_tid]
+            cp a
+            ret
+.no:        ld a, 1
+            and a
+            ret
+; A = a tile id, HL = a bitmap -> HL = its byte, A = its bit's mask (C kept)
+vb_bit:     ld b, a
+            srl a
+            srl a
+            srl a
+            add a, l
+            ld l, a
+            ld a, b
+            and 7
+            ld b, a
+            ld a, 1
+            jr z, .d
+.l:         add a, a
+            dec b
+            jr nz, .l
+.d:         ret
+
+; B = column, C = row -> vw_old: the cell's tile in the last drawing (scr_new keeps the old cells:
+; columns 0-11 in smap's columns 20-31, 12-19 in sattr's 20-27)
+vw_old_at:  call cell
+            ld a, b
+            cp 12
+            ld de, 20
+            jr c, .s
+            ld de, SATTR_OFS + 8
+.s:         add hl, de
+            ld a, [hl]
+            ld [vw_old], a
+            ret
+
+; HL = a tile's 16 bytes -> DE = their CRC-16 (never 0: 0 in tsum means unknown); BC, HL changed
+vw_crc:     ld de, $FFFF
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, [hl+]
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, d
+            or e
+            ret nz
+            inc e
+            ret
+
 ; tile A from HL (16 bytes): sent to VRAM unless tsum says it holds them already
 vw_tile:    push af
             push hl
-            ld bc, $1001                    ; 16-bit sum: s1 += byte, s2 += s1
-            ld d, 0
-            ld e, 0
-.s:         ld a, [hl+]
-            add a, c
-            ld c, a
-            add a, d
-            ld d, a
-            dec b
-            jr nz, .s
-            ld e, c                         ; DE = the sum (never 0: s1 starts at 1)
+            call vw_crc                     ; DE = the check (never 0)
             pop hl
             pop af
             push af
@@ -632,19 +976,9 @@ vw_port:    inc hl
             ld de, UG_PORT
             add hl, de
             ld c, 0                         ; tile k: cell (x + k % 3, row + k / 3)
-.t:         ld a, [vw_id]
-            cp T_PRIV
-            ret nc
-            push bc
+.t:         push bc
             push hl
-            call vw_tile
-            pop hl
-            ld de, 16
-            add hl, de
-            pop bc
-            push bc
-            push hl
-            ld a, c                         ; k / 3, k % 3
+            ld a, c                         ; k / 3, k % 3 -> the cell (vw_tmp + 3, + 4)
             ld b, 0
 .d3:        cp 3
             jr c, .d3e
@@ -654,13 +988,30 @@ vw_port:    inc hl
 .d3e:       ld e, a
             ld a, [vw_tmp]
             add a, e
-            ld d, a                         ; column
+            ld [vw_tmp + 3], a              ; column
             ld a, [vw_row]
             add a, b
+            ld [vw_tmp + 4], a              ; row
             ld c, a
-            ld b, d
+            ld a, [vw_tmp + 3]
+            ld b, a
+            call vw_old_at
+            pop hl
+            push hl
+            call vw_take
+            pop hl
+            jr nc, .tk
+            pop bc                          ; (no tile left)
+            ret
+.tk:        ld de, 16
+            add hl, de
+            push hl
+            ld a, [vw_tmp + 3]
+            ld b, a
+            ld a, [vw_tmp + 4]
+            ld c, a
             call cell
-            ld a, [vw_id]
+            ld a, [vw_tid]
             ld [hl], a
             ld de, SATTR_OFS
             add hl, de

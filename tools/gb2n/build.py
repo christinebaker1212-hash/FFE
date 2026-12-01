@@ -389,6 +389,12 @@ def main():
     place(banks, UIGFX, 0x5600, gfx.palettes(rom))
     place(banks, UIGFX, 0x5700, rom.bank(31)[0x3900:0x3A00])   # FF2's random number table (fix $F900)
     place(banks, UIGFX, 0x5800, port)
+    crc = [0] * 256                                            # CRC-16 (poly $1021) tables: the
+    for i in range(256):                                       #   renderer's check of a tile's picture
+        c = i << 8
+        for _ in range(8): c = ((c << 1) ^ 0x1021) & 0xFFFF if c & 0x8000 else (c << 1) & 0xFFFF
+        crc[i] = c
+    place(banks, UIGFX, 0x7E00, bytes(c >> 8 for c in crc) + bytes(c & 0xFF for c in crc))
     place(banks, UIGFX, 0x6100, pids)
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))
