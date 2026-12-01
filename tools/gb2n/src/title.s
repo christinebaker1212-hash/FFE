@@ -5,7 +5,7 @@
 ; four names in FF2's letter grid from the script), then the intro battle and Altair (entrance 0), or
 ; a file loaded onto the world map where it was saved. Every screen in the mock-up design (ui.s).
 
-section wram, $D560         ; (shared) the start's state
+section wram, $D566         ; (shared) the start's state
 t_k:        ds 1            ; the hand: file 0-3, 4 New Game; the grid's letter
 t_m:        ds 1            ; the member being named
 t_p:        ds 1            ; the letter being written (0-5)

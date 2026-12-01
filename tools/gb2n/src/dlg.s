@@ -13,9 +13,10 @@ DLG_TOP    = 12             ; the first text row
 
 section wram, $C000         ; (shared) the menus' screen buffer rows 0-10 (the dialogue builds rows 11-17)
 dl_buf:     ds 256          ; the message being shown
-t_buf:      ds 24           ; the person's script data (FF2's $7B00)
-t_resp:     ds 32           ;   answers to keywords $7B20 + k, to key items $7B30 + k
 dl_line:    ds 40           ; a line being filled in
+section wram, $C2B8         ; (not under the screen buffer: the choice window's cells are drawn there
+t_buf:      ds 24           ;   while the answers are needed) the person's script data (FF2's $7B00)
+t_resp:     ds 32           ;   answers to keywords $7B20 + k, to key items $7B30 + k
 section wram, $D6E2
 dl_ptr:     ds 2            ; the next page in dl_buf
 dl_on:      ds 1            ; the window is up
@@ -525,6 +526,7 @@ tk_ov:      ds 1            ; the choice window is over the map
 ov_k:       ds 1            ; ov_menu: the entry under the hand, entries
 ov_n:       ds 1
 ov_w:       ds 2            ;   its words
+tk_kw0:     ds 1            ; the greeting's last page had keywords (FF2's $9F)
 
 TK_ROWS    = 5              ; list rows in the bottom window (two columns)
 KW_MEM     = $10            ; ext_page: the keyword memory (who, where) x 16
@@ -532,6 +534,8 @@ KW_MEM     = $10            ; ext_page: the keyword memory (who, where) x 16
 section bank 1, $7600
 talk_ui:    ld a, [t_res]
             ld [tk_msg], a
+            ld a, [dl_kn]
+            ld [tk_kw0], a
             xor a
             ld [tk_cur], a
 .ch:        call tk_choice                  ; -> A = 0-2, $FF B
@@ -853,7 +857,13 @@ tk_lhand:   ld a, [tk_top]
             jp dhand
 
 ; ---- Learn: the person's words again on the page with keywords, the hand on each; A learns it
-tk_learn:   ld a, [tk_msg]
+tk_learn:   ld a, [tk_kw0]                  ; (FF2's 0E/933B: nothing when the greeting had no
+            and a                           ;   keywords; the keywords on the page shown, else
+            jr z, .none                     ;   the greeting again)
+            ld a, [dl_kn]
+            and a
+            jr nz, .got
+            ld a, [tk_msg]
             ld c, a
             ld a, [t_tab]
             call dlg_load
@@ -864,7 +874,7 @@ tk_learn:   ld a, [tk_msg]
             ld a, [dl_end]
             and a
             jr z, .pg
-            ld c, $3F                       ; "You have no words you can learn."
+.none:      ld c, $3F                       ; "You have no words you can learn."
             xor a
             jp dlg_msg
 .got:       xor a
