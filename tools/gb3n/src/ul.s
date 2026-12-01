@@ -31,6 +31,7 @@ UL_USED    = $DA00              ; WRAM 2 (with the canvas): per pool slot, in th
 UL_M4      = $DD90              ; WRAM 7: a picture's outline rows shifted to its cells (26 x 4)
 UL_FIX     = $DD00              ; the fixed tiles a cell can show: frames $38-$3F, the fill (u_cut's U_RM)
 ul_top     = $DEC7              ; the first slot above those the canvas uses
+ul_fr      = $DEBF              ; the next slot to try (from ul_top up: slots taken stay taken)
 
 ul_run:     ldh a, [rSVBK]
             push af
@@ -179,6 +180,7 @@ ul_used:    ld a, 2
             ldh [rSVBK], a
             ld a, b
             ld [ul_top], a
+            ld [ul_fr], a
             ret
 
 ; UL_FIX: the frames ($38-$3F) and the fill, as u_tiles puts them in VRAM
@@ -506,7 +508,7 @@ ul_cell:    ld a, [ul_cy]                   ; DE = the offset 32 cy + cx
             ld [ul_src], a
             ld a, h
             ld [ul_src + 1], a
-            ld a, [ul_top]                  ; a free slot just above the canvas's (the view's dirty
+            ld a, [ul_fr]                   ; a free slot just above the canvas's (the view's dirty
             ld l, a                         ;   range grows by these only: u_cut keeps its free
             ld h, high(UL_USED)             ;   slots above them; UL_USED in WRAM 2)
             ld a, 2
@@ -527,6 +529,9 @@ ul_cell:    ld a, [ul_cy]                   ; DE = the offset 32 cy + cx
 .got:       ld [hl], 1
             ld a, 7
             ldh [rSVBK], a
+            ld a, l                         ; (the next search from the slot after: from ul_top
+            inc a                           ;   each time it walked every slot taken - 60 cells)
+            ld [ul_fr], a
             ld b, l                         ; B = the slot
             pop hl
             ld [hl], e                      ; the entry: offset, the tile it had, ours

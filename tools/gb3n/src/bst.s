@@ -141,14 +141,10 @@ xm_open:    call u_openb                    ; (from the field: opened and closed
 xm_run:     xor a
             ld [xm_cur], a
 .re:        call xm_scr
+            call .h                         ; (the hand with the view)
             call u_flush
             call u_fadein
-.l:         ld a, [xm_cur]
-            add a, a
-            add a, 5
-            ld c, a
-            ld b, 3
-            call u_hand
+.l:         call .h
             call wait_vbl
             call u_keys
             ld a, [m_new]
@@ -177,6 +173,12 @@ xm_run:     xor a
 .x:         ld a, $85
             ld [S49], a
             jp u_fadeout
+.h:         ld a, [xm_cur]
+            add a, a
+            add a, 5
+            ld c, a
+            ld b, 3
+            jp u_hand
 xm_scr:     call oam_hide
             call u_cls
             ld bc, $0000
@@ -232,6 +234,8 @@ st_open:    call oam_hide
             ld hl, U_SONG
             call u_text
             call .num
+            ld bc, $0305                    ; (the hand with the view)
+            call u_hand
             call u_flush
             call u_fadein
 .l:         ld bc, $0305
@@ -355,16 +359,10 @@ bs_open:    call bs_load
             ld [bs_cur], a
             ld [bs_top], a
 .re:        call bs_scr
+            call .h                         ; (the hand with the view)
             call u_flush
             call u_fadein
-.l:         ld a, [bs_top]
-            ld b, a
-            ld a, [bs_cur]
-            sub b
-            add a, 4
-            ld c, a
-            ld b, 6
-            call u_hand
+.l:         call .h
             call wait_vbl
             call u_keys
             ld a, [m_new]
@@ -427,10 +425,41 @@ bs_open:    call bs_load
             ld [S49], a
             call u_fadeout
             call bs_page
+            call bs_dirty                   ; (its picture went into VRAM over the pool)
             jp .re
 .x:         ld a, $85
             ld [S49], a
             jp u_fadeout
+.h:         ld a, [bs_top]
+            ld b, a
+            ld a, [bs_cur]
+            sub b
+            add a, 4
+            ld c, a
+            ld b, 7
+            jp u_hand
+; every pool tile missing from both VRAM banks: the page's picture went straight into VRAM bank 1 ($8700
+; on) over the pool, and tiles drawn again with the pixels U_BUF holds are not marked - the list came back
+; with picture bits in a row's numbers and dashes
+bs_dirty:   ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, UF_DBM                   ; (uflush.s UF_DB1, UF_DB0 = + $20)
+            call .f
+            ld hl, UF_DBM + $20
+            call .f
+            ld hl, hufl
+            set 0, [hl]
+            pop af
+            ldh [rSVBK], a
+            ret
+.f:         ld b, 23
+            ld a, $FF
+.l:         ld [hl+], a
+            dec b
+            jr nz, .l
+            ret
 bs_scr:     call oam_hide
             call u_cls
             ld bc, $0000
@@ -523,10 +552,10 @@ bs_row:     ld a, [bs_k]
             ld a, [bs_m]
             ld hl, BS_NAME
             call u_fstr
-.t:         ld a, [bs_k]
+.t:         ld a, [bs_k]                    ; (cell 7: the hand clear of the numbers)
             add a, 4
             ld c, a
-            ld b, 6
+            ld b, 7
             call u_text
             ld a, UP_WHITE
             ld [u_pal], a

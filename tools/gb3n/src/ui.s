@@ -150,7 +150,11 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             xor a
             call vcopyx
             jr .nf                          ; (font_back's tiles are among them: the same bytes)
-.nb:        call font_back
+.nb:        ld a, [uf_dark]                 ; (black: by H-Blank DMA too - main.s vc_hb; by the
+            ld [vc_blk], a                  ;   V-Blanks alone it took three black frames)
+            call font_back
+            xor a
+            ld [vc_blk], a
 .nf:
             ld a, CODE10                    ; (the field's sprite tiles: uflush.s fld_gfx)
             ld hl, fld_gfx

@@ -2579,16 +2579,21 @@ uf_final:   call fi_mprep                   ; (black: the fade-in's first step g
             ldh [rHDMA5], a
             xor a
             ldh [rVBK], a
-            ld a, h                         ; DE += 32 rows, C -= rows
-            swap a
-            add a, a
-            add a, e
-            ld e, a
-            jr nc, .ri
-            inc d
-.ri:        ld a, c
-            sub h
-            ld c, a
+            ld a, c                         ; C -= rows, DE += 32 rows (16 bits: as swap + add it
+            sub h                           ;   was right below 8 rows only - a run split over two
+            ld c, a                         ;   V-Blanks sent its rest to the wrong rows: the title's
+            push af                         ;   file screen lost its last row)
+            ld l, h
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld d, h
+            ld e, l
+            pop af
             jr nz, .rr
             pop hl
             dec b
@@ -3001,7 +3006,8 @@ uf_vup:     xor a
 ; it, two frames lost at every menu open. 48 blocks: 3.5 lines, begun by line 148
 ; fd_open (ui.s u_openb): the UI's tiles left to ut_vbl9 - into vcopy's sprite tile mirror now (WRAM 6), as
 ; u_tiles' copy puts them - then the field's fade (fd_prep)
-fd_open:    ldh a, [rSVBK]                  ; (the caller's bank back for fd_prep, which keeps it)
+fd_open:    call fd_prep                    ; (the fade first: the icons' copy before it held its
+            ldh a, [rSVBK]                  ;   start a third of a frame)
             push af
             ld a, 6
             ldh [rSVBK], a
@@ -3012,7 +3018,6 @@ fd_open:    ldh a, [rSVBK]                  ; (the caller's bank back for fd_pre
             call rd_copy
             pop af
             ldh [rSVBK], a
-            call fd_prep
             ldh a, [rSVBK]                  ; the field's sprites as held (qbuf): their VRAM bank 1 tiles
             push af                         ;   busy (UF_BUSY) - the rest of bank 1 takes the menu's
             ld a, 2                         ;   tiles during the fade already, not only at black (the
