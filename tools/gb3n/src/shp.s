@@ -63,6 +63,7 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
             ld hl, shx_prices
             call far_call
             call sp_list
+            call sp_desc                    ; (a spell: its description in the message window)
             call sp_lhand
             call u_flush
 .bl:        call sp_park
@@ -98,6 +99,8 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
             jr z, .bn
 .bs:        ld [sh_lc], a
             call sp_mv
+            call sp_desc
+            call u_flush
             jr .bl
 .bb:        call sp_ok
             jr .back
@@ -799,11 +802,14 @@ sp_pvdraw:  ld a, 2                         ; (the list's rows cleared: mode 2 d
             ld [u_pal], a
             ld hl, SP_ATK
             ld a, [e_ids + 20]
+            cp 3
+            jr z, .nl                       ; (a spell: no value, a word a member)
             dec a
             jr z, .lb
             ld hl, SP_DEF
 .lb:        ld bc, $1309
             call u_textr
+.nl:
             xor a
 .m:         ld [sh_k], a
             ld e, a                         ; its pool: 98, 109, 158, 171
@@ -843,12 +849,29 @@ sp_pvdraw:  ld a, 2                         ; (the list's rows cleared: mode 2 d
             add a, low(e_ids)
             ld l, a
             ld h, high(e_ids)
+            ld a, [e_ids + 20]
+            cp 3
+            jr z, .spl
             ld a, [hl+]
             and a
             jr nz, .can
             ld a, UP_GREY
             ld [u_pal], a
             ld hl, SP_CANT
+            jr .put
+.spl:       ld a, [hl]                      ; 1 OK (green), 2 Can't cast, 3 Known (grey), 4 Full (red)
+            dec a
+            ld e, a
+            ld d, 0
+            ld hl, .sw
+            add hl, de
+            add hl, de
+            add hl, de
+            ld a, [hl+]
+            ld [u_pal], a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
             jr .put
 .can:       ld e, [hl]                      ; now, with
             inc hl
@@ -918,27 +941,41 @@ sp_pvdraw:  ld a, 2                         ; (the list's rows cleared: mode 2 d
             inc de
             jr .cp
 .pools:     db 98, 109, 158, 171
+.sw:        db UP_GREEN
+            dw SP_OK
+            db UP_WHITE
+            dw SP_NOCST
+            db UP_GREY
+            dw SP_KNOWN
+            db UP_RED
+            dw SP_FULL
 ; Equip it now? (FF1's [14]) for a member who can use what was just bought
-sp_eqnow:   ld hl, e_ids                    ; (anyone?)
+sp_eqnow:   ld hl, e_ids                    ; (anyone? equipment 1; a spell 1 or 2)
             ld b, 4
 .any:       ld a, [hl]
-            and a
-            jr nz, .q
+            dec a
+            cp 2
+            jr c, .q
             ld de, 5
             add hl, de
             dec b
             jr nz, .any
             ret
-.q:         ld a, 16                        ; Equip it now?
-            call sp_yn
+.q:         ld a, [e_ids + 20]              ; Equip it now? / Teach it now?
+            cp 3
+            ld a, 16
+            jr nz, .qm
+            ld a, 20
+.qm:        call sp_yn
             ret c
             ret nz
             ld hl, e_ids                    ; the hand on the first who can
             xor a
 .f:         ld [e_ids + 26], a
             ld a, [hl]
-            and a
-            jr nz, .w
+            dec a
+            cp 2
+            jr c, .w
             ld de, 5
             add hl, de
             ld a, [e_ids + 26]
@@ -975,9 +1012,10 @@ sp_eqnow:   ld hl, e_ids                    ; (anyone?)
             ld l, a
             ld h, high(e_ids)
             ld a, [hl]
-            and a
+            dec a
+            cp 2
             ld a, b
-            jr z, .mn
+            jr nc, .mn
             ld [e_ids + 26], a
             call sp_mv
             jr .w
@@ -988,7 +1026,20 @@ sp_eqnow:   ld hl, e_ids                    ; (anyone?)
             call u_hoff
             ld a, [e_ids + 26]
             ld [m_i], a
+            ld a, [e_ids + 20]
+            cp 3
+            jr nz, .eq
+            ld a, CODE1                     ; (a spell: learned - FF3's sound - and the preview again)
+            ld hl, shx_teach
+            call far_call
+            ld a, $A3
+            ld [S49], a
             ld a, CODE1
+            ld hl, shx_pv
+            call far_call
+            call sp_pvdraw
+            jr .x
+.eq:        ld a, CODE1
             ld hl, shx_eqp
             call far_call
             ld a, [u_eres]
@@ -1038,6 +1089,56 @@ sp_eqnow:   ld hl, e_ids                    ; (anyone?)
             ld [sp_set], a
             ld [sp_ch], a
             jp sp_cdraw
+; the spell under the hand (magic shops): its description (spelldesc3.py, MPD_BANK) in the message
+; window at once (FF1's [47]); anything else: the message as it is
+sp_desc:    ld a, [sh_lc]
+            add a, low(EV_TRIG + 1)
+            ld l, a
+            ld h, high(EV_TRIG + 1)
+            ld a, [hl]
+            cp $C8
+            jp c, sp_mdraw
+            sub $C8
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $6000
+            add hl, de
+            ld de, U_FBUF
+            ld bc, 64
+            ld a, MPD_BANK
+            call rd_copy
+            ld bc, $0101
+.cl:        push bc
+            ld a, U_FILL
+            call u_cell
+            pop bc
+            inc b
+            ld a, b
+            cp 19
+            jr nz, .cl
+            ld b, 1
+            inc c
+            ld a, c
+            cp 3
+            jr nz, .cl
+            xor a
+            ld [u_pool], a
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld hl, U_FBUF
+            ld bc, $0101
+            call u_text
+            ld bc, $0102
+            call u_text
+            ld a, 1
+            ld [uf_req], a
+            ret
 ; message A and Yes / No (Yes first): Z Yes, carry B
 sp_yn:      ld [sp_msg], a
             call sp_mdraw

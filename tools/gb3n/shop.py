@@ -105,7 +105,7 @@ def ui_data(rom):
     # the weapon / armour shops' preview (FF1's polish, adapted: shp.s sp_eqnow): 16 Equip it now?,
     # 17 the old one bought back, 18 FF3's Can't equip. ($6F), 19 FF3's bag full ($6B)
     msgs += [text.encode('Equip it now?'), wrap144('Would you like me to buy the old one from you?'),
-             lines(t(0x6F)), wrap144(t(0x6B))]
+             lines(t(0x6F)), wrap144(t(0x6B)), text.encode('Teach it now?')]
     v = t(0x2B)
     a, _, b = v.partition('{04}')
     src = strtab('SP_MSG', msgs)
@@ -124,7 +124,8 @@ def ui_data(rom):
     # Owned, Total
     how = re.sub(r'\{[^}]*\}', '', t(0x2D).split('\n')[0]).strip()
     for k, w in (('SP_HOW', how), ('SP_OWN', 'Owned'), ('SP_TOT', 'Total'), ('SP_ATK', 'Attack'),
-                 ('SP_DEF', 'Defense'), ('SP_CANT', "Can't use")):
+                 ('SP_DEF', 'Defense'), ('SP_CANT', "Can't use"), ('SP_OK', 'OK'),
+                 ('SP_NOCST', "Can't cast"), ('SP_KNOWN', 'Known'), ('SP_FULL', 'Full')):
         src += '%s:\n    db %s\n' % (k, ', '.join(str(x) for x in text.encode(w) + b'\0'))
     # the inn's speech ($0104): re-wrapped to 144 pixels, its cost (6 digits wide) in one line
     sp = ui.clean(t(0x04).replace('[77][79]', 'HP').replace('{04}', '#'))

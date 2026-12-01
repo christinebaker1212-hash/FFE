@@ -624,6 +624,10 @@ def main():
     di, dt = ds_mp.blob()
     md[0x40:0x60] = di
     md[0x60:0x60 + len(dt)] = dt
+    import spelldesc3, ui as ui_                              # (the magic shops' spell descriptions:
+    sd = spelldesc3.blob(rom, ui_.width)                      #   shp.s sp_desc; FF1's polish [47])
+    assert 0x60 + len(dt) <= spelldesc3.SDESC_OFF - 0x4000
+    md[spelldesc3.SDESC_OFF - 0x4000:spelldesc3.SDESC_OFF - 0x4000 + len(sd)] = sd
     banks[MPD_BANK] = md
     for grp in range(3):
         w = group_world(grp)

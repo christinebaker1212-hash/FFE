@@ -440,6 +440,8 @@ shx_buyn:   call sh_buyv
 shx_pv:     ld a, [e_ids + 27]
             and a
             jr z, .no
+            cp $C8
+            jr nc, .sp
             cp $57
             jr z, .no
             cp $98
@@ -515,6 +517,64 @@ shx_pv:     ld a, [e_ids + 27]
             ld [e_ids + 20], a
 .x:         ld [u_eres], a
             ret
+; a spell (FF3 3D/A15F: anyone may learn it, three a level; the job decides casting): e_ids + 5 m =
+; 1 can learn and cast it, 2 can learn (the job cannot cast it now), 3 known, 4 the level full;
+; [e_ids + 20] = u_eres = 3
+.sp:        ld [it_id], a
+            ld a, 3
+            ld [e_ids + 20], a
+            xor a
+.sm:        ld [m_i], a
+            rrca
+            rrca
+            ld [mg_caster], a
+            ld a, [it_id]
+            sub $C8
+            call spl_bit                    ; HL = the level byte, B = the bit
+            ld a, [hl]
+            and b
+            ld c, 3
+            jr nz, .sv
+            ld a, [hl]
+            ld d, 8
+            ld e, 0
+.cn:        rrca
+            jr nc, .cz
+            inc e
+.cz:        dec d
+            jr nz, .cn
+            ld a, e
+            cp 3
+            ld c, 4
+            jr nc, .sv
+            ld a, [it_id]
+            call can_equip
+            ld c, 1
+            jr nz, .sv
+            inc c
+.sv:        ld a, [m_i]
+            ld b, a
+            add a, a
+            add a, a
+            add a, b
+            add a, low(e_ids)
+            ld l, a
+            ld h, high(e_ids)
+            ld [hl], c
+            ld a, [m_i]
+            inc a
+            cp 4
+            jr nz, .sm
+            ld a, 3
+            jr .x
+; the spell just bought (sh_id) learned by member m_i (item.s itx_teach): u_eres 0, or $74 / $75
+shx_teach:  ld a, [sh_id]
+            ld [it_id], a
+            call sh_find
+            ld a, l
+            sub low(GS + $C0)
+            ld [it_cur], a
+            jp itx_teach
 ; the item just bought (sh_id) into member m_i's slot (e_row, as shx_pv): u_eres as eqx_put (0 done,
 ; 1 not with the other hand's weapon, $FF the bag full); the old item [e_ids + 21] (0 none), its count
 ; [e_ids + 22] (arrows: as held, else 1) and its bag index after [e_ids + 23]
