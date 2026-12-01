@@ -2633,15 +2633,17 @@ uf_final:   call fi_mprep                   ; (black: the fade-in's first step g
             ret
 
 ; uf_tot = the blocks the final V-Blank copies (the sprites' copy counted as 20; 255: too many)
-uf_totc:    ld e, 20
-            ld a, [uf_rn]                   ; the rows: map and attributes
-            and a
-            jr z, .t
-            ld b, a
-            ld hl, UF_RL + 2
-.r:         ld a, [hl]
+uf_totc:    ld e, 20                        ; (each DMA's set-up counted as 3 blocks: at 14 a line
+            ld a, [uf_rn]                   ;   alone a send judged to fit ran to line 153 and on
+            and a                           ;   into line 0's drawing, where a CGB's DMA writes go
+            jr z, .t                        ;   to the address the PPU reads - the Equip list's
+            ld b, a                         ;   window corner turned to garbage; SameBoy measures
+            ld hl, UF_RL + 2                ;   ~10.5 blocks a line with the set-ups)
+.r:         ld a, [hl]                      ; the rows: map and attributes
             inc a
             add a, a
+            add a, 6
+            jr c, .big
             add a, e
             jr c, .big
             ld e, a
@@ -2661,6 +2663,7 @@ uf_totc:    ld e, 20
             ldh [rSVBK], a
             ld hl, UF_TRL + 1
 .tl:        ld a, [hl]
+            add a, 3
             add a, e
             jr c, .big2
             ld e, a
@@ -2676,7 +2679,7 @@ uf_totc:    ld e, 20
             jr nc, .pn
             ld c, a
             ld a, e
-            add a, 6
+            add a, 9
             jr c, .big
             ld e, a
             ld a, c
