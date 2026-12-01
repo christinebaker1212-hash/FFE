@@ -87,6 +87,33 @@ CF_SRC:     dw opt_txt, opt_bgm, opt_dash, opt_curm, win_r, win_g, win_b, opt_gr
 ; (main.s start) both VRAM banks cleared with the LCD on (a soft reset, a suspend, the boot ROM's
 ; logo: on the Color an LCD turned off shows white): BG only and every palette black in a V-Blank,
 ; then 1 KB a V-Blank by DMA from cleared WRAM (WRAM 2 $D000); interrupts are off here
+boot_misc:  ld hl, dma_rom                  ; OAM DMA routine to HRAM
+            ld de, hram_dma
+            ld b, dma_end - dma_rom
+.cd:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .cd
+            ld hl, dma_rom                  ; (the 8 x 16 sprite mode's: OAM from WRAM 5 $D000)
+            ld de, hram_dma16
+            ld b, dma_end - dma_rom
+.cd2:       ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .cd2
+            ld a, high(S16_OAM)
+            ldh [hram_dma16 + 1], a
+            ld hl, win_attr                 ; dialogue box attributes: BG palette 3, priority
+            ld b, 32 * WIN_ROWS
+            ld a, $83
+.wa:        ld [hl+], a
+            dec b
+            jr nz, .wa
+            ld a, 4                         ; (facing down)
+            ld [facing], a
+            ret
 boot_vclr:  ldh a, [rLCDC]
             bit 7, a
             jr z, .go

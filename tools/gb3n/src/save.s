@@ -80,7 +80,9 @@ sv_count:   call sram_on
             jp sram_off
 
 ; the save: 3D/AE5C (position, checksum), the count + 1 (99 -> 1), the block to file sv_cur
-sv_write:   ld a, [cur_world]
+sv_write:   ld a, 1                         ; (the play time held: its bytes in the sum as copied)
+            ld [pt_hold], a
+            ld a, [cur_world]
             ld [GS + $08], a
             xor a
             ld [GS + $0F], a                ; (vehicle: none yet)
@@ -123,6 +125,8 @@ sv_write:   ld a, [cur_world]
             ld hl, GS
             ld bc, $400
             call memcpy
+            xor a
+            ld [pt_hold], a
             jp sram_off
 
 ; A = file 0-2: carry if not valid (3D/AE97); HL = its address (RAM left enabled: sram_off after)

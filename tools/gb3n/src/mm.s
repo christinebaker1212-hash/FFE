@@ -500,9 +500,10 @@ mn_draw:    call u_cls
             ld bc, $0B00                    ; (the commands' window on the party window's right
             ld de, $090B                    ;   border: room for the longest word, Suspend)
             call u_box
-            ld bc, $0B0B                    ; (Gil, Capacity; the place below: 3 lines, or 4
-            ld de, $0907                    ;   from Capacity's row)
-            call u_box
+            ld bc, $0B0A                    ; (Gil, Capacity, Time; the place below: 3 lines, or 4
+            ld de, $0908                    ;   from Capacity's row - joined to the commands'
+            call u_box                      ;   window by a divider, as the file screen's parts)
+            call mn_div
             xor a
             ld [u_k], a
 .m:         call mn_member
@@ -586,13 +587,13 @@ mn_draw:    call u_cls
             jr .ln
 .gil:       ld a, UP_LABEL                  ; Gil, Capacity
             ld [u_pal], a
-            ld bc, $0C0C
+            ld bc, $0C0B
             ld hl, U_GIL
             call u_text
             ld a, [mn_row]
             cp $0E
             jr nz, .nc
-            ld bc, $0C0D
+            ld bc, $0C0C
             ld hl, U_CAP
             call u_text
 .nc:        ld a, UP_WHITE
@@ -604,8 +605,9 @@ mn_draw:    call u_cls
             ld a, [GS + $1E]
             ld c, a
             call mn_gil
-            ld bc, $130C
+            ld bc, $130B
             call u_textr
+            call mn_time
             ld a, [mn_row]
             cp $0E
             ret nz
@@ -613,8 +615,86 @@ mn_draw:    call u_cls
             ld e, a
             ld d, 0
             call u_ntoa
-            ld bc, $130D
+            ld bc, $130C
             jp u_textr
+; the play time (FF1's [22]: main.s pt_tick) "h:mm", 999:59 at most, on the row before the place
+mn_time:    ld a, UP_LABEL
+            ld [u_pal], a
+            ld a, [mn_row]
+            dec a
+            ld c, a
+            ld b, $0C
+            ld hl, U_TIME
+            push bc
+            call u_text
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld hl, PT_F + 3                 ; (hours)
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, d                         ; (999 at most: then 999:59)
+            cp high(1000)
+            jr c, .h
+            jr nz, .cap
+            ld a, e
+            cp low(1000)
+            jr c, .h
+.cap:       ld de, 999
+            ld b, 59
+            jr .hm
+.h:         ld a, [PT_F + 2]
+            ld b, a
+.hm:        push bc
+            call u_ntoa                     ; (HL = the digits)
+            ld de, mn_buf
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            and a
+            jr nz, .c
+            dec de
+            ld a, $C8                       ; ":"
+            ld [de], a
+            inc de
+            pop bc
+            ld a, b
+            ld c, $80 - 1                   ; (tens, ones)
+.t:         inc c
+            sub 10
+            jr nc, .t
+            add a, 10 + $80
+            ld b, a
+            ld a, c
+            ld [de], a
+            inc de
+            ld a, b
+            ld [de], a
+            inc de
+            xor a
+            ld [de], a
+            ld hl, mn_buf
+            pop bc
+            ld b, $13
+            jp u_textr
+; the divider joining the commands' window and Gil's (row 10: its ends on the frames, the right one
+; x-flipped; ui.s U_DIV)
+mn_div:     ld a, UP_WHITE | 8
+            ld [u_at], a
+            ld bc, $0B0A
+            ld a, U_DIV + 1
+            call u_cellt
+.m:         inc b
+            ld a, U_DIV
+            call u_cellt
+            ld a, b
+            cp $12
+            jr nz, .m
+            inc b
+            ld a, UP_WHITE | 8 | $20
+            ld [u_at], a
+            ld a, U_DIV + 1
+            jp u_cellt
 
 ; member u_k: the picture, name, LV, job, HP (rows 1 + 4 m ..)
 mn_member:  call mn_mpic

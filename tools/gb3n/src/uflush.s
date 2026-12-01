@@ -4201,10 +4201,16 @@ mc_off9:    xor a
             ldh [rSVBK], a
             ret
 ; DE = the check of what the main menu shows
-mc_sig:     ld hl, GS
-            ld de, 0
-            ld b, 0
-.l:         ld a, [hl+]
+mc_sig:     ld hl, GS                       ; (the play time's frames and seconds, $6038 / $6039 -
+            ld de, 0                        ;   and $6138 / $6139, MP the menu does not show - left
+            ld b, 0                         ;   out: its minutes count)
+.l:         ld a, l
+            cp $38
+            jr nz, .w
+            inc l
+            inc l
+            jr .n
+.w:         ld a, [hl+]
             add a, e
             ld e, a
             xor d
@@ -4216,7 +4222,7 @@ mc_sig:     ld hl, GS
             xor d
             rlca
             ld d, a
-            dec b
+.n:         dec b
             jr nz, .l
             ld a, [m_place]                 ; (the place: main.s mp_set)
             add a, e

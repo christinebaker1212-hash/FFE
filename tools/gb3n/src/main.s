@@ -66,6 +66,7 @@ GS         = $C800              ; FF3's save block $6000-$63FF (npc switches at 
 ; the MP modes (mpx.s, bank CODE15; data in MPD_BANK)
 MP_MODE    = GS + $12
 MP_POOL    = GS + $30           ; (2 a member, little-endian)
+PT_F       = GS + $38           ; the play time: frames, seconds, minutes, hours (2) - pt_tick
 MPD_COST   = $4000
 MPD_W      = $4038
 MPD_JOB    = $4040
@@ -290,33 +291,10 @@ start:      di
             ld a, CODE10                    ; VRAM cleared, the LCD left on behind black palettes
             ld hl, boot_vclr                ;   (an LCD turned off shows white on the Color: a
             call far_call                   ;   frame of it at every soft reset / suspend - cfgs.s)
-            ld hl, dma_rom                  ; OAM DMA routine to HRAM
-            ld de, hram_dma
-            ld b, dma_end - dma_rom
-.cd:        ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .cd
-            ld hl, dma_rom                  ; (the 8 x 16 sprite mode's: OAM from WRAM 5 $D000)
-            ld de, hram_dma16
-            ld b, dma_end - dma_rom
-.cd2:       ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .cd2
-            ld a, high(S16_OAM)
-            ldh [hram_dma16 + 1], a
+            ld a, CODE10                    ; (the DMA routines to HRAM, the dialogue box's
+            ld hl, boot_misc                ;   attributes: cfgs.s)
+            call far_call
             call npc_boot
-            ld hl, win_attr                 ; dialogue box attributes: BG palette 3, priority
-            ld b, 32 * WIN_ROWS
-            ld a, $83
-.wa:        ld [hl+], a
-            dec b
-            jr nz, .wa
-            ld a, 4                         ; (facing down)
-            ld [facing], a
             call snd_init
             ld a, CODE15                    ; (Config's settings: the defaults, then cart RAM's -
             ld hl, cf_defs                  ;   cfgs.s)
@@ -616,6 +594,7 @@ vblank:     push af
             ldh a, [vbl_cnt]                ; (a V-Blank count: the cutscenes' pacing)
             inc a
             ldh [vbl_cnt], a
+            call pt_tick                    ; (the play time)
             pop af
             ldh [rVBK], a
             pop hl
@@ -623,6 +602,25 @@ vblank:     push af
             pop bc
             pop af
             reti
+
+pt_tick:    ld a, [pt_hold]
+            and a
+            ret nz
+            ld hl, PT_F
+            ld b, 3
+.l:         inc [hl]
+            ld a, [hl]
+            cp 60
+            ret c
+            ld [hl], 0
+            inc l
+            dec b
+            jr nz, .l
+            inc [hl]
+            ret nz
+            inc l
+            inc [hl]
+            ret
 
 ; ---- joypad: pad = held (bit 0 A, 1 B, 2 Select, 3 Start, 4 Right, 5 Left, 6 Up, 7 Down)
 read_pad:   ld a, $20
@@ -2159,6 +2157,11 @@ mp_w:       inc a
             ret
 section wram, $C393
 m_place:    ds 1
+; the play time (FF1's [22]): FF3's unused save bytes $6038-$603C - frames, seconds, minutes, hours
+; (16 bits) - counted by the V-Blank (59.73 a second: a frame of 60 is a V-Blank), held while a save
+; sums and copies the block (save.s sv_write); a value out of range (an old save) just rolls over
+section wram, $C3E5
+pt_hold:    ds 1
 ; (load_map .gfx, a load during play) the screen black, and its tile copies by H-Blank DMA too (main.s
 ; vcopy, vc_blk): through the V-Blanks alone they left four frames idle after every battle
 section bank 0, $3EF8

@@ -477,7 +477,12 @@ tl_load:    ld a, 1                         ; song 1 (3D/BA4E; still playing aft
             jp .l
 .new:       ld a, [opt_spd]                 ; (3D/BAC6: init, the speed -> $6010)
             ld [GS + $10], a
+            ld hl, PT_F                     ; (the play time from 0: main.s pt_tick)
             xor a
+            ld b, 5
+.pz:        ld [hl+], a
+            dec b
+            jr nz, .pz
             ret
 
 ; ---- the name entry (3D/B895, the layout of the earlier engine the owner preferred): the member at

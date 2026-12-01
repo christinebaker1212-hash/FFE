@@ -159,7 +159,7 @@ GB_WORDS = {'U_LV': 'LV', 'U_HP': 'HP', 'U_GIL': 'Gil', 'U_CAP': 'Capacity', 'U_
             'U_DEF0': 'Return to Default', 'U_BDASH': 'B Dash', 'U_CURS': 'Cursor', 'U_RED': 'Red',
             'U_GRN': 'Green', 'U_BLU': 'Blue', 'U_GRAD': 'Gradient', 'U_ON': 'On', 'U_OFFW': 'Off',
             'U_REMEM': 'Remember', 'U_RESET': 'Reset', 'U_DASH': '------', 'U_GAMEP': 'Game',
-            'U_MPMD': 'MP', 'U_GSTY': 'Game Style', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern'}
+            'U_MPMD': 'MP', 'U_GSTY': 'Game Style', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern', 'U_TIME': 'Time'}
 
 
 def sight_data(rom, rgb555):
