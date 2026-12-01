@@ -106,10 +106,10 @@ wk_new:     call wait_vbl
 ; 64 blocks, 14 a line: ends inside the V-Blank even after a long handler - Lot Check), by line 150 for
 ; 16 or fewer; at once in this V-Blank if it still has that room (the field's people, 16 blocks each,
 ; took a V-Blank apiece at every menu close)
-vc_win:     ld a, [vc_left]
-            dec a
-            cp 16
-            ld b, 4
+vc_win:     ld a, [vc_left]                 ; (lines 144-149 for a big copy - at most 64 blocks, about
+            dec a                           ;   2.3 lines at double speed - and 144-150 for up to 16:
+            cp 16                           ;   with 144-147 the battle, whose V-Blank returns at 147,
+            ld b, 6                         ;   missed it whenever a line more was taken)
             jr nc, .c
             ld b, 7
 .c:         ldh a, [rLY]
