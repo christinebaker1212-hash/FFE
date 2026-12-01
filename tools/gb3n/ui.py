@@ -158,7 +158,8 @@ GB_WORDS = {'U_LV': 'LV', 'U_HP': 'HP', 'U_GIL': 'Gil', 'U_CAP': 'Capacity', 'U_
             'U_TSPD': 'Text Speed', 'U_VOL': 'Volume', 'U_CTRL': 'Controls', 'U_WIN': 'Window',
             'U_DEF0': 'Return to Default', 'U_BDASH': 'B Dash', 'U_CURS': 'Cursor', 'U_RED': 'Red',
             'U_GRN': 'Green', 'U_BLU': 'Blue', 'U_GRAD': 'Gradient', 'U_ON': 'On', 'U_OFFW': 'Off',
-            'U_REMEM': 'Remember', 'U_RESET': 'Reset', 'U_DASH': '------'}
+            'U_REMEM': 'Remember', 'U_RESET': 'Reset', 'U_DASH': '------', 'U_GAMEP': 'Game',
+            'U_MPMD': 'MP', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern'}
 
 
 def sight_data(rom, rgb555):
@@ -215,6 +216,10 @@ CFG_HELP = [
     "How much green is in the windows' colour.",
     "How much blue is in the windows' colour.",
     "On: windows shade from light at the top to dark at the bottom.",
+    "How this game's magic works.",
+    "Classic: each spell level has its own charges, as on the Famicom.",
+    "Adjusted: each level's charges grow larger, from the 3D remake's job tables.",
+    "Modern: one pool of MP for each member; every spell has its own cost.",
 ]
 
 

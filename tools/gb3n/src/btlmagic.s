@@ -1222,7 +1222,45 @@ eff_elixir: ld c, 5
             pop bc
             dec b
             jr nz, .m
-            xor a
+            ld a, [MP_MODE]                 ; (Adjusted: each level to its DS max; Modern: the pool
+            and a                           ;   full: mpx.s)
+            jr z, .x
+            ld a, [BZ + $52]
+            rrca
+            rrca
+            ldh [mp_m], a
+            ld a, CODE15
+            ld hl, mpf_fill
+            call far_call
+            ld a, [BZ + $5F]                ; (the battle's copy of each level from the save's)
+            add a, 7
+            ld [BZ + $19], a
+            call chr_ofs
+            add a, $30
+            ld [BZ + $18], a
+            ld b, 8
+.a:         push bc
+            ld a, [BZ + $18]
+            ld c, a
+            ld a, $57
+            call zpy
+            ld a, [hl]
+            push af
+            ld a, [BZ + $19]
+            ld c, a
+            ld a, $5B
+            call zpy
+            pop af
+            ld [hl], a
+            ld hl, BZ + $18
+            inc [hl]
+            inc [hl]
+            ld hl, BZ + $19
+            inc [hl]
+            pop bc
+            dec b
+            jr nz, .a
+.x:         xor a
             ld [BZ + $52], a
             ret
 

@@ -125,21 +125,21 @@ sts_draw:   call oam_hide
             call sts_word
             xor a
             ld [sts_t], a
-.mp:        ld a, [sts_t]
-            add a, a
-            ld b, a
+.mp:        ld a, [sts_t]                   ; (the fraction as the MP mode has it: mpx.s)
+            ldh [mp_l], a
             ld a, [sts_o]
-            add a, $30
-            add a, b
-            ld l, a
-            ld h, high(GS + $100)
-            ld e, [hl]
-            inc l
-            ld c, [hl]
-            ld d, 0
-            ld b, d
-            call sts_frac
-            ld a, [sts_t]                   ; ending at cell 7 + 4 (level & 3), row 7 + level / 4
+            ldh [mp_m], a
+            ld a, CODE15
+            ld hl, mpf_frac
+            call far_call
+            ld hl, mn_buf
+            ld a, [MP_MODE]                 ; (Modern: one pool, row 7 at the right)
+            cp 2
+            jr nz, .mf
+            ld bc, $1307
+            call u_textr
+            jr .mpx
+.mf:        ld a, [sts_t]                   ; ending at cell 7 + 4 (level & 3), row 7 + level / 4
             ld c, a
             and 3
             add a, a
@@ -157,7 +157,7 @@ sts_draw:   call oam_hide
             ld a, [hl]
             cp 8
             jr nz, .mp
-            ld a, 13                        ; EXP ($6103, 24 bits)
+.mpx:       ld a, 13                        ; EXP ($6103, 24 bits)
             ld bc, $0109
             call sts_word
             ld a, [sts_o]

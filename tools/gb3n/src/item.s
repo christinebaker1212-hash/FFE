@@ -650,17 +650,11 @@ hp_max:     ld a, [m_ch]
             ld [hl], a
             and a
             ret
-mp_max:     ld a, [m_ch]                    ; (3D/A418) the 8 levels' MP to their max
-            add a, $30
-            ld l, a
-            ld h, high(GS + $100)
-            ld b, 8
-.l:         inc l
-            ld a, [hl-]
-            ld [hl+], a
-            inc l
-            dec b
-            jr nz, .l
+mp_max:     ld a, [m_ch]                    ; (3D/A418) the 8 levels' MP to their max (as the MP
+            ldh [mp_m], a                   ;   mode has it: mpx.s)
+            ld a, CODE15
+            ld hl, mpf_fill
+            call far_call
             and a
             ret
 

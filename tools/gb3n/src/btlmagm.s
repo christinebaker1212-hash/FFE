@@ -233,10 +233,26 @@ bmagic_menu: ld a, [W7 + $7ED8]
             call zpy
             ld a, [hl]
             and a
-            jr nz, .t
+            jr nz, .t0
 .err:       ld a, $86
             ld [S49], a
             jp .in
+.t0:        ld a, [MP_MODE]                 ; (Modern: the pool against the spell's cost, mpx.s)
+            cp 2
+            jr nz, .t
+            ld a, [BZ + $52]
+            rrca
+            rrca
+            ldh [mp_m], a
+            ld a, [bmg_id]
+            add a, $C8
+            ldh [mp_s], a
+            ld a, CODE15
+            ld hl, mpf_short
+            call far_call
+            ldh a, [mp_v]
+            and a
+            jr nz, .err
 .t:         ld a, $85
             ld [S49], a
             ld a, [bmg_id]
@@ -374,6 +390,64 @@ bmg_blank:   ld hl, win_buf
             ld [hl], 0
             ret
 
+; btl_str = the level btl_tmp + 2's "cur/max": FF3's charges (current +7 + level in the battle's copy,
+; max +$31 + 2 level in the save's), Adjusted's max (the DS table), Modern's pool (mpx.s)
+bmg_mpnum:  ld a, [MP_MODE]
+            cp 2
+            jr z, .pool
+            ld a, [BZ + $5F]
+            add a, 7
+            ld hl, btl_tmp + 2
+            add a, [hl]
+            ld c, a
+            ld a, $5B
+            call zpy
+            ld e, [hl]
+            ld d, 0
+            ld hl, btl_str
+            call bnum
+            ld [hl], $C7
+            inc hl
+            push hl
+            ld a, [BZ + $5F]
+            ldh [mp_m], a
+            ld a, [btl_tmp + 2]
+            ldh [mp_l], a
+            ld a, CODE15
+            ld hl, mpf_eff
+            call far_call
+            ldh a, [mp_v]
+            ld e, a
+            ld d, 0
+            jr .mx
+.pool:      ld a, [BZ + $5F]
+            ldh [mp_m], a
+            rlca
+            rlca
+            rlca
+            add a, low(MP_POOL)
+            ld l, a
+            ld h, high(MP_POOL)
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            ld hl, btl_str
+            call bnum
+            ld [hl], $C7
+            inc hl
+            push hl
+            ld a, CODE15
+            ld hl, mpf_pmax
+            call far_call
+            ldh a, [mp_v]
+            ld e, a
+            ldh a, [mp_v + 1]
+            ld d, a
+.mx:        pop hl
+            call bnum
+            ld [hl], 0
+            ret
+
 ; row btl_k (a level) at canvas row C: "Lv n  MP cur/max", its three spells
 bmg_lvl:     push bc
             call bmg_blank
@@ -415,34 +489,7 @@ bmg_lvl:     push bc
             ld e, BVP_L
             ld hl, btl_str
             call bv_put
-            ld a, [BZ + $5F]                ; current (+7 + level) / max (+$31 + 2 level)
-            add a, 7
-            ld hl, btl_tmp + 2
-            add a, [hl]
-            ld c, a
-            ld a, $5B
-            call zpy
-            ld e, [hl]
-            ld d, 0
-            ld hl, btl_str
-            call bnum
-            ld [hl], $C7
-            inc hl
-            push hl
-            ld a, [btl_tmp + 2]
-            add a, a
-            ld b, a
-            ld a, [BZ + $5F]
-            add a, $31
-            add a, b
-            ld c, a
-            ld a, $57
-            call zpy
-            ld e, [hl]
-            ld d, 0
-            pop hl
-            call bnum
-            ld [hl], 0
+            call bmg_mpnum                  ; "cur/max" as the MP mode has it
             pop bc
             push bc
             ld b, 7
@@ -481,6 +528,7 @@ bmg_lvl:     push bc
             ld [it_nm], a
             ld a, b
 .ok:        add a, $C8                      ; spell names $04C8 + (FF3's icon first)
+            ldh [mp_s], a                   ; (Modern: its cost after the name)
             ld b, 0
             jr nc, .n
             inc b
@@ -512,6 +560,27 @@ bmg_lvl:     push bc
             ld a, high(btl_str)
             adc a, 0
             ld h, a
+            call bv_put
+            ld a, [MP_MODE]                 ; Modern: the spell's cost, right-aligned (mpx.s)
+            cp 2
+            jr nz, .q
+            ld a, CODE15
+            ld hl, mpf_cost
+            call far_call
+            ldh a, [mp_v]
+            ld e, a
+            ld d, 0
+            ld hl, btl_str
+            call bnum
+            ld [hl], 0
+            pop bc
+            push bc
+            ld b, 16
+            ld d, 19
+            ld a, [it_nm]
+            or BVF_R
+            ld e, a
+            ld hl, btl_str
             call bv_put
             jr .q
 .p:         pop bc

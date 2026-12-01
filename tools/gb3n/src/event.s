@@ -829,28 +829,9 @@ ev_hp:      ld hl, GS + $10C                ; max HP ($610E) -> HP ($610C), each
 .n:         dec b
             jr nz, .l
             ret
-ev_mp:      ld hl, GS + $130                ; MP: 8 levels, current / max pairs ($6130)
-            ld b, 4
-.c:         push hl
-            ld c, 8
-.v:         ld a, l
-            inc a
-            ld e, a
-            ld d, h
-            ld a, [de]
-            ld [hl+], a
-            inc l
-            dec c
-            jr nz, .v
-            pop hl
-            ld a, l
-            add a, $40
-            ld l, a
-            jr nc, .n2
-            inc h
-.n2:        dec b
-            jr nz, .c
-            ret
+ev_mp:      ld a, CODE15                    ; MP: every member's to its max as the MP mode has it
+            ld hl, mpx_fillall              ;   (mpx.s: FF3's charges, Adjusted's, Modern's pool)
+            jp far_call
 
 ; $E7 take item (one), $F6 give item (one; "Can't carry anymore." when full: t8000 $90)
 ev_take:    call ev_find

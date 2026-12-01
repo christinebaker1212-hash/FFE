@@ -680,41 +680,13 @@ mgm_level:  ld hl, U_LV
             ld b, 1
             ld hl, mn_buf
             call u_text
-            ld a, [mgm_lv]                  ; MP: $6130 + 2 level (+ the caster)
-            add a, a
-            ld e, a
+            ld a, [mgm_lv]                  ; MP: "cur/max" as the MP mode has it (mpx.s: FF3's
+            ldh [mp_l], a                   ;   charges, Adjusted's max, Modern's pool)
             ld a, [mg_caster]
-            add a, $30
-            add a, e
-            ld l, a
-            ld h, high(GS + $100)
-            ld a, [hl+]
-            ld e, a
-            ld a, [hl]
-            push af
-            ld d, 0
-            call u_ntoa
-            ld de, mn_buf
-.c1:        ld a, [hl+]
-            ld [de], a
-            inc de
-            and a
-            jr nz, .c1
-            dec de
-            ld a, $C7
-            ld [de], a
-            inc de
-            pop af
-            push de
-            ld e, a
-            ld d, 0
-            call u_ntoa
-            pop de
-.c2:        ld a, [hl+]
-            ld [de], a
-            inc de
-            and a
-            jr nz, .c2
+            ldh [mp_m], a
+            ld a, CODE15
+            ld hl, mpf_frac
+            call far_call
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, [mgm_row]
@@ -754,7 +726,25 @@ mgm_level:  ld hl, U_LV
             add a, b
             ld c, a
             ld b, 7
+            push bc
             call u_text
+            pop bc
+            ld a, [MP_MODE]                 ; Modern: the spell's cost at the right (mpx.s)
+            cp 2
+            jr nz, .ns
+            push bc
+            ld a, [mgm_s]
+            ldh [mp_s], a
+            ld a, CODE15
+            ld hl, mpf_cost
+            call far_call
+            ldh a, [mp_v]
+            ld e, a
+            ld d, 0
+            call u_ntoa
+            pop bc
+            ld b, 16                        ; (ending at cell 16: the page's "1/3" at the right)
+            call u_textr
 .ns:        ld hl, mgm_k
             inc [hl]
             ld a, [hl]

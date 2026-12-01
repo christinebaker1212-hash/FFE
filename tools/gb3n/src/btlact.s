@@ -489,7 +489,22 @@ exec_action:
             ld [BZ + $52], a
             ld e, a
             ld d, 0
-            ld hl, W7 + $7AC7
+            ld a, [MP_MODE]                 ; (Modern: a spell's cost from the pool, mpx.s; the
+            cp 2                            ;   levels' charges stay full)
+            jr nz, .k4
+            ld a, [BZ + $1A]
+            cp $C8
+            jr c, .k4
+            ldh [mp_s], a
+            ld a, e
+            rrca
+            rrca
+            ldh [mp_m], a
+            ld a, CODE15
+            ld hl, mpf_spend
+            call far_call
+            jr .magic
+.k4:        ld hl, W7 + $7AC7
             add hl, de
             ld a, [hl]
             add a, 7

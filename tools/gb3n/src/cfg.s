@@ -5,7 +5,7 @@
 ; page; B: back (from Config: saved and closed). Kept in cart RAM bank 0 $AD00 with a check (the
 ; RAM on only around the copy), loaded at boot (cfg_load; defaults if none or damaged).
 ; (CF_AT, CF_N: cfgs.s, assembled before this bank)
-CF_ROWS    = 6
+CF_ROWS    = 7
 ARROW_CODE = $C9                ; (ui.py: >, and Config's gauges $D0-$D4)
 PIP_ON_CODE = $D0
 PIP_OFF_CODE = $D1
@@ -63,26 +63,22 @@ cfg_open:   xor a
             and $30
             jr z, .l
             call cf_id
-            cp 3                            ; (a page: Right opens it)
-            jr c, .ch
-            cp 6
-            jr nc, .ch
-            cp 5
+            cp 5                            ; (Return to Default: nothing)
             jr z, .l
+            call cf_ispg                    ; (a page: Right opens it)
+            jr z, .ch
             bit 4, b
             jr nz, .page
             jr .l
-.ch:        call cf_change
+.ch:        call cf_id
+            call cf_change
             jr .l
 .a:         call cf_id
             cp 5
             jr z, .def
-            cp 3
-            jr c, .l
-            cp 5
-            jr nc, .l
-.page:      sub 2                           ; Controls 1, Window 2
-            ld [cf_pg], a
+            call cf_ispg
+            jr z, .l
+.page:      ld [cf_pg], a                   ; (A = the page: Controls 1, Window 2, Game 3)
             xor a
             ld [cf_cur], a
             ld a, $85
@@ -104,7 +100,7 @@ cfg_open:   xor a
             ld a, [cf_pg]
             and a
             jr z, .x
-            add a, 2                        ; (back to Config, the hand on the page's line)
+            add a, 2                        ; (back to Config, the hand on the page's line: 3, 4, 5)
             ld [cf_cur], a
             xor a
             ld [cf_pg], a
@@ -126,31 +122,52 @@ cf_hand:    ld a, [cf_cur]
             jp u_handf
 ; the settings on the page: cf_count -> A; cf_id -> A = the setting's id (0 Battle Speed, 1 Text
 ; Speed, 2 Volume, 3 Controls, 4 Window, 5 Return to Default, 6 B Dash, 7 Cursor, 8 Red, 9 Green,
-; 10 Blue, 11 Gradient)
+; 10 Blue, 11 Gradient, 12 Game, 13 MP - the save's MP mode, mpx.s)
 cf_count:   ld a, [cf_pg]
-            and a
-            ld a, 6
-            ret z
-            ld a, [cf_pg]
-            dec a
-            ld a, 2
-            ret z
-            ld a, 4
+            ld e, a
+            ld d, 0
+            ld hl, CF_PGN
+            add hl, de
+            ld a, [hl]
             ret
 cf_id:      ld a, [cf_cur]
-cf_ida:     ld c, a
-            ld a, [cf_pg]
+cf_ida:     ld c, a                         ; (CF_PGS: the page's ids, 7 a page)
+            ld a, [cf_pg]                   ; (B kept: the keys)
+            ld e, a
+            add a, a
+            add a, a
+            add a, a
+            sub e
+            add a, c
+            ld e, a
+            ld d, 0
+            ld hl, CF_PGS
+            add hl, de
+            ld a, [hl]
+            ret
+; A = a setting's id: Z if not a page, else A = its page (3 -> 1, 4 -> 2, 12 -> 3)
+cf_ispg:    cp 3
+            jr z, .c
+            cp 4
+            jr z, .w
+            cp 12
+            jr z, .g
+            xor a
+            ret
+.c:         ld a, 1
             and a
-            ld a, c
-            ret z
-            ld a, [cf_pg]
-            dec a
-            ld a, c
-            jr nz, .w
-            add a, 6
             ret
-.w:         add a, 8
+.w:         ld a, 2
+            and a
             ret
+.g:         ld a, 3
+            and a
+            ret
+CF_PGN:     db 7, 2, 4, 1
+CF_PGS:     db 0, 1, 2, 3, 4, 12, 5         ; Config
+            db 6, 7, 0, 0, 0, 0, 0          ; Controls
+            db 8, 9, 10, 11, 0, 0, 0        ; Window
+            db 13, 0, 0, 0, 0, 0, 0         ; Game
 ; left / right (B = the keys) on setting A
 cf_change:  ld e, a
             ld d, 0
@@ -180,19 +197,32 @@ cf_change:  ld e, a
             dec a
             jr .s
 .flip:      xor 1
-.s:         ld [hl], a
-            ld a, $98                       ; (the sound only when it changed)
+.s:         ld c, a
+            ld a, e
+            cp 13
+            ld a, c
+            jr nz, .st
+            call mpx_mode                   ; (the MP mode: the party's MP converted, mpx.s)
+            jr .sd
+.st:        ld [hl], a
+.sd:        ld a, $98                       ; (the sound only when it changed)
             ld [S49], a
             call cf_apply
             ld a, [cf_cur]
             call cf_row
+            ld a, [cf_i]                    ; (the MP mode: its description too)
+            cp 13
+            jr z, .hp
             ld a, [cf_cur]                  ; (the row with its letters in one V-Blank)
             add a, 5
             ld c, a
             ld b, 1
             jp u_flushr
+.hp:        call cf_help
+            jp u_flush
 CF_VAR:     dw opt_spd, opt_txt, opt_bgm, 0, 0, 0, opt_dash, opt_curm, win_r, win_g, win_b, opt_grad
-CF_MAX:     db 8, 5, 8, 1, 1, 1, 2, 2, 32, 32, 32, 2
+            dw 0, MP_MODE
+CF_MAX:     db 8, 5, 8, 1, 1, 1, 2, 2, 32, 32, 32, 2, 1, 3
 
 ; the settings take effect: the battle speed into the save block, the volume (NR50), the windows'
 ; colour and the gradient (shown at once)
@@ -291,7 +321,10 @@ cf_draw:    ld c, 1                         ; the title (pool 0-9)
             dec a
             ld hl, U_CTRL
             jr z, .t1
+            dec a
             ld hl, U_WIN
+            jr z, .t1
+            ld hl, U_GAMEP
 .t1:        call u_text
 .rows:      xor a
 .r:         push af
@@ -314,18 +347,16 @@ cf_clr:     push hl
             call u_rowf
             pop hl
             ret
-; line A of the page (row 5 + A; pool 10 + 20 A): the setting's name, its value
+; line A of the page (row 5 + A; pool 10 + 17 A, 17 cells from cell 3 - seven lines end before the
+; help's pool at 130): the setting's name, its value
 cf_row:     ld [cf_t], a
             add a, 5
             ld c, a
             call cf_clr
             ld a, [cf_t]
-            add a, a
-            add a, a
             ld b, a
-            add a, a
-            add a, a
-            add a, b                        ; 20 A
+            swap a                          ; 16 A + A
+            add a, b
             add a, 10
             ld [u_pool], a
             call cf_count
@@ -367,10 +398,8 @@ cf_row:     ld [cf_t], a
             ld a, [cf_i]
             cp 5                            ; (Return to Default: nothing)
             ret z
-            cp 3
-            jr c, .adj
-            cp 5
-            jr nc, .adj
+            call cf_ispg
+            jr z, .adj
             ld a, ARROW_CODE                ; a page: >
             ld [de], a
             inc de
@@ -472,8 +501,10 @@ cf_var:     push de
             ld l, a
             pop de
             ret
-; HL = the word of setting cf_i (6 B Dash, 7 Cursor, 11 Gradient)
+; HL = the word of setting cf_i (6 B Dash, 7 Cursor, 11 Gradient, 13 MP)
 cf_word:    ld a, [cf_i]
+            cp 13
+            jr z, .mp
             cp 7
             jr z, .cur
             cp 6
@@ -490,6 +521,15 @@ cf_word:    ld a, [cf_i]
             and a
             ret z
             ld hl, U_RESET
+            ret
+.mp:        ld a, [MP_MODE]                 ; Classic / Adjusted / Modern
+            ld hl, U_MPCL
+            and a
+            ret z
+            ld hl, U_MPAD
+            dec a
+            ret z
+            ld hl, U_MPMO
             ret
 CF_PIPS:    db 8, 5, 7
 ; the help for the row at the hand (rows 14-16, pool 130-183)
@@ -508,7 +548,11 @@ cf_help:    ld c, 14
             ld a, CODE10                    ; (the texts: ui.py CFG_HELP in bank CODE10)
             ld [u_fbk], a
             call cf_id
-            ld hl, U_CFH
+            cp 13                           ; (MP: the mode's own description)
+            jr nz, .h
+            ld a, [MP_MODE]
+            add a, 13
+.h:         ld hl, U_CFH
             call u_fstrb
             ld bc, $010E
 .ln:        push bc
@@ -521,6 +565,7 @@ cf_help:    ld c, 14
             inc c
             jr .ln
 CF_NAME:    dw U_SPD, U_TSPD, U_VOL, U_CTRL, U_WIN, U_DEF0, U_BDASH, U_CURS, U_RED, U_GRN, U_BLU, U_GRAD
+            dw U_GAMEP, U_MPMD
 
 section wram, $DFDC                         ; (WRAM 2: after svm.s's)
 cf_pg:      ds 1

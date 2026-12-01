@@ -57,7 +57,13 @@ mpx_eff:    ldh [mp_m], a
             inc h
 .t1:        add hl, de
             ld a, MPD_BANK
-            jp rd_byte
+            call rd_byte
+            ld c, a                         ; (never below FF3's own: more forgiving, nothing lost
+            call mpx_ffmax                  ;   going to Adjusted)
+            cp c
+            ret nc
+            ld a, c
+            ret
 ; A = FF3's max for member mp_m, level mp_l
 mpx_ffmax:  call mpx_lvadr
             inc l
@@ -417,7 +423,7 @@ mpx_mode:   ld b, a
             cp 65
             jr c, .f1
 .f0:        ld a, 64
-.f1:        ldh [mp_t], a
+.f1:        ldh [mp_v], a                   ; (mp_v: mpx_eff uses mp_t)
             ldh a, [mp_s]                   ; levels under the new mode: max x f / 64, rounded
             ld [MP_MODE], a
             xor a
@@ -425,7 +431,7 @@ mpx_mode:   ld b, a
 .fp:        ldh a, [mp_m]
             call mpx_eff
             ld c, a
-            ldh a, [mp_t]
+            ldh a, [mp_v]
             ld e, a
             call mpx_mul8
             ld de, 32
@@ -442,4 +448,108 @@ mpx_mode:   ld b, a
             ldh [mp_l], a
             cp 8
             jr nz, .fp
+            ret
+
+; ---- far_call entries (far_call returns neither A nor flags): mp_m = member offset, mp_s = spell,
+; mp_l = level; results in mp_v
+mpf_fill:   ldh a, [mp_m]
+            jp mpx_fill
+mpf_clamp:  ldh a, [mp_m]
+            jp mpx_clamp
+mpf_spend:  ldh a, [mp_s]                   ; Modern: pay spell mp_s; mp_v = 1 when short (nothing paid)
+            call mpx_spend
+            ld a, 0
+            rla
+            ldh [mp_v], a
+            ret
+mpf_short:  ldh a, [mp_s]                   ; Modern: mp_v = 1 when member mp_m can't pay spell mp_s
+            call mpx_short
+            ld a, 0
+            rla
+            ldh [mp_v], a
+            ret
+mpf_cost:   ldh a, [mp_s]                   ; mp_v = spell mp_s's Modern cost
+            call mpx_cost
+            ldh [mp_v], a
+            ret
+mpf_eff:    ldh a, [mp_m]                   ; mp_v = member mp_m's level mp_l max as the mode has it
+            call mpx_eff
+            ldh [mp_v], a
+            ret
+mpf_pmax:   ldh a, [mp_m]                   ; mp_v = member mp_m's pool max
+            jp mpx_pmax
+mpf_mode:   ldh a, [mp_s]                   ; the mode mp_s, the party converted
+            jp mpx_mode
+; mn_buf = member mp_m's level mp_l as "cur/max" (FF3's charges, Adjusted's max, Modern's pool), 0-ended
+mpf_frac:   ld a, [MP_MODE]
+            cp 2
+            jr z, .pool
+            call mpx_lvadr
+            ld e, [hl]
+            ld d, 0
+            push de
+            ldh a, [mp_m]
+            call mpx_eff
+            ld e, a
+            ld d, 0
+            pop bc
+            jr .out
+.pool:      call mpx_padr
+            ld c, [hl]
+            inc hl
+            ld b, [hl]
+            push bc
+            ldh a, [mp_m]
+            call mpx_pmax
+            ldh a, [mp_v]
+            ld e, a
+            ldh a, [mp_v + 1]
+            ld d, a
+            pop bc
+.out:       push de                         ; BC = cur, DE = max
+            ld hl, mn_buf
+            ld d, b
+            ld e, c
+            call mpx_dec
+            ld [hl], $C7
+            inc hl
+            pop de
+            call mpx_dec
+            ld [hl], 0
+            ret
+; DE (< 1000) as digits ($80-) at HL, no leading zeros; HL after them
+mpx_dec:    ld b, 0                         ; (B: a digit written)
+            ld c, 100
+            call .d
+            ld c, 10
+            call .d
+            ld a, e
+            add a, $80
+            ld [hl+], a
+            ret
+.d:         ld a, $80 - 1
+.l:         inc a
+            push af
+            ld a, e
+            sub c
+            ld e, a
+            ld a, d
+            sbc 0
+            ld d, a
+            jr c, .u
+            pop af
+            jr .l
+.u:         ld a, e
+            add a, c
+            ld e, a
+            ld a, d
+            adc 0
+            ld d, a
+            pop af
+            cp $80
+            jr nz, .w
+            bit 0, b
+            ret z
+.w:         ld [hl+], a
+            ld b, 1
             ret

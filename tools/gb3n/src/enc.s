@@ -239,6 +239,9 @@ battle_go:  ld a, [act_id]
             ld a, $11
             jp start
 .won:
+            ld a, CODE15                    ; (MP within the mode's max after the level ups: mpx.s)
+            ld hl, mpx_clampall
+            call far_call
             ldh a, [is_world]               ; (a map's opened passages kept: cfgs.s pass_re)
             xor 1
             ld [pass_bt], a

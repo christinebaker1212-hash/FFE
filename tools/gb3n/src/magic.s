@@ -558,8 +558,7 @@ mgx_check:  ld a, 1
             ld [mg_mp], a
             ld l, a
             ld h, high(GS + $100)
-            ld a, [hl]
-            and a
+            call mg_mpok                    ; (Modern: the pool against the spell's cost)
             ret z
             ld a, [mg_caster]
             add a, 2
@@ -641,19 +640,46 @@ mgx_flags:  ldh a, [is_world]
 .w:         ld a, JOB_BANK
             jp rd_byte
 ; Exit / Warp / Sight cast: one MP fewer (3C/9957)
-mgx_mpdec:  ld a, [mg_mp]
-            ld l, a
-            ld h, high(GS + $100)
-            dec [hl]
+mgx_mpdec:  jp mg_mppay
+; Z when the caster can't cast mg_id (HL = its level's MP): FF3's charge, or Modern's pool against the
+; spell's cost (mpx.s)
+mg_mpok:    ld a, [MP_MODE]
+            cp 2
+            jr z, .m
+            ld a, [hl]
+            and a
             ret
-; cast on mg_tgt (4 = all): u_eres 0 (cast, one MP fewer), 1 (no effect: FF3 does not cast it)
-mgx_cast:   call mg_effect
-            ld a, 1
-            jr c, .r
+.m:         ld a, [mg_caster]
+            ldh [mp_m], a
+            ld a, [mg_id]
+            ldh [mp_s], a
+            ld a, CODE15
+            ld hl, mpf_short
+            call far_call
+            ldh a, [mp_v]                   ; (1 short -> Z)
+            xor 1
+            ret
+; a cast paid: one charge of the level (FF3), or the spell's cost from the pool (Modern)
+mg_mppay:   ld a, [MP_MODE]
+            cp 2
+            jr z, .m
             ld a, [mg_mp]
             ld l, a
             ld h, high(GS + $100)
             dec [hl]
+            ret
+.m:         ld a, [mg_caster]
+            ldh [mp_m], a
+            ld a, [mg_id]
+            ldh [mp_s], a
+            ld a, CODE15
+            ld hl, mpf_spend
+            jp far_call
+; cast on mg_tgt (4 = all): u_eres 0 (cast, one MP fewer), 1 (no effect: FF3 does not cast it)
+mgx_cast:   call mg_effect
+            ld a, 1
+            jr c, .r
+            call mg_mppay
             xor a
 .r:         ld [u_eres], a
             ret

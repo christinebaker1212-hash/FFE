@@ -594,21 +594,11 @@ jb_change:  ld a, [jb_cur]
             inc l
             dec b
             jr nz, .cp
-            ld a, [m_ch]
-            add a, $30
-            ld l, a
-            ld b, 8
-.cm:        ld a, [hl+]                     ; current
-            ld c, a
-            ld a, [hl-]                     ; max
-            cp c
-            jr nc, .ok
-            ld [hl], a
-.ok:        inc l
-            inc l
-            dec b
-            jr nz, .cm
-            ret
+            ld a, [m_ch]                    ; (current MP at most the max as the MP mode has it:
+            ldh [mp_m], a                   ;   mpx.s; FF3's own clamp in Classic)
+            ld a, CODE15
+            ld hl, mpf_clamp
+            jp far_call
 ; 3D/AC31: level jb_lv's growth (the job's table, entry jb_lv - 1: stat bits + amount, MP bits)
 jb_level:   ld a, [m_ch]
             ld l, a

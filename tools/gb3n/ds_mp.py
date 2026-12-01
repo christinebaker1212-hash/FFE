@@ -7,7 +7,8 @@ tables. Taken once (2026-12-01) from the Steam guide "Final Fantasy III Jobs' St
 The guide has tables for Red / White / Black Mage, Scholar, Evoker, Summoner, Magus, Sage and Devout
 only; the Freelancer / Onion Knight, Knight, Hunter (Ranger), Magic Knight and Ninja have none, so those
 jobs keep FF3's own charges under this option. Cells the guide plainly got wrong are left out and
-filled by interpolation (NOTES). Between rows: linear interpolation, rounded half up.
+filled by interpolation (NOTES). Between rows: linear interpolation, rounded half up. In the game a
+level's max is the larger of this and FF3's own (src/mpx.s: more forgiving, never below the NES).
 The DS jobs are matched to FF3's (NES) jobs: Evoker = Illusionist, Magus = Warlock, Devout = Guru."""
 
 NOTES = [
