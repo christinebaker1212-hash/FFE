@@ -132,6 +132,11 @@ field_start: ld [f_map], a
             ld [f_wld], a
             ld a, 1
             ld [f_on], a
+            if MENDTEST                     ; (test builds: the load's record mending)
+            call fcall
+            db TITLE_BANK
+            dw rec_mend
+            endif
             if EVTEST                       ; (test builds: an event at once)
             ld a, F_EV
             call ev_init

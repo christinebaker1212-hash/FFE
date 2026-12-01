@@ -381,6 +381,7 @@ def main():
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
     if '--trap38' in a: flags.add('TRAP38')
+    if '--mendtest' in a: flags.add('MENDTEST')
     if '--msgtest' in a:                                       # (test builds: every message of table T
         flags.add('MSGTEST')                                   #   shown in turn, from id --msgfrom)
     if '--battle' in a: flags.add('BTLTEST')

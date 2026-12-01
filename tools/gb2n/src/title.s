@@ -34,6 +34,7 @@ t_boot:     call t_prologue
             jr nc, t_menu
             FAR UI_BANK, fade_out           ; (the gradient off, dark: as the menus leave)
             FAR UI_BANK, sus_load           ; the game as it was
+            call rec_mend
             xor a
             ld [f_ev], a
             ld [f_p44], a
@@ -108,7 +109,7 @@ t_read:     FAR UI_BANK, sram_on
             ld bc, $400
             call memcpy
             FAR UI_BANK, sram_off
-            ret
+            jp rec_mend
 
 ; the load menu: four files (sharing their frames), New Game below
 t_ldraw:    FAR UI_BANK, scr_new
@@ -736,4 +737,96 @@ t_wait:     push de
             ld a, d
             or e
             jr nz, t_wait
+            ret
+
+; ---- a loaded file's impossible records mended, silently (FF1's rule, FF2's limits): max HP up to
+; 9999 and max MP up to 999 (FF2's caps), HP / MP no more than their maximum, a dead member at 0 HP,
+; a present member at 0 HP dead (FF2 marks the dead at 0 HP)
+rec_mend:   xor a
+.m:         push af
+            rrca
+            rrca
+            ld e, a                         ; E = 64 k
+            ld l, a
+            ld a, l
+            add a, $35
+            ld l, a
+            ld h, high(save_page + $235)
+            bit 7, [hl]                     ; (absent)
+            jr nz, .n
+            ld h, high(save_page + $100)
+            ld a, e
+            add a, 10
+            ld l, a
+            ld bc, 9999
+            call .cap
+            ld a, e
+            add a, 14
+            ld l, a
+            ld bc, 999
+            call .cap
+            ld a, e
+            add a, 8
+            ld l, a
+            call .cur                       ; HP
+            ld a, e
+            add a, 12
+            ld l, a
+            call .cur                       ; MP
+            ld a, e
+            inc a
+            ld l, a
+            bit 7, [hl]
+            ld a, e
+            jr z, .alive
+            add a, 8                        ; dead: HP 0
+            ld l, a
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            jr .n
+.alive:     add a, 8
+            ld l, a
+            ld a, [hl+]
+            or [hl]
+            jr nz, .n
+            ld l, e                         ; 0 HP: dead
+            inc l
+            set 7, [hl]
+.n:         pop af
+            inc a
+            cp 4
+            jr nz, .m
+            ret
+; [HL] (16 bits) no more than BC
+.cap:       ld a, [hl+]
+            ld d, [hl]
+            sub c
+            ld a, d
+            sbc a, b
+            ret c                           ; (below)
+            ld [hl], b
+            dec hl
+            ld [hl], c
+            ret
+; [HL] (current, 16 bits) no more than [HL + 2] (its maximum)
+.cur:       push de
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, c                         ; max - current < 0?
+            sub e
+            ld a, b
+            sbc a, d
+            jr nc, .ok
+            dec hl
+            dec hl
+            ld [hl], b
+            dec hl
+            ld [hl], c
+.ok:        pop de
             ret

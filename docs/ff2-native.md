@@ -448,3 +448,8 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   the default window colour at a quarter), drawn before the ink; none on icons, bars or unseen ink, none on
   the plain Game Boy / SGB (`vw_shd`). Kept at those fixed colours rather than following a changed window
   colour, so the outside of the windows stays near-black.
+- **Impossible records mended on load** (2026-12-01; FF2's rules decide): after a file or the suspend point is
+  read (`rec_mend`, title bank): max HP capped at 9999 and max MP at 999 (FF2's caps), HP and MP no more than
+  their maximum, a dead member at 0 HP, and a present member at 0 HP marked dead (FF2 marks the fallen at 0
+  HP). Checked with a test save holding each case (`--mendtest`).
+- **Soft reset** (2026-12-01): waits for the buttons to be let go before the restart.
