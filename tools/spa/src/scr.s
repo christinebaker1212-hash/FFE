@@ -42,7 +42,10 @@ title_far:  call oam_init                   ; (the OAM DMA routine in HRAM; it m
             ld [MBC5_BANKL], a
             jp scr_title
 ; BC bytes of bank SCR_DBANK at HL -> DE; the caller's bank back (cur_rb)
-dcopy:      ld a, SCR_DBANK
+dcopy:      ldh a, [cur_rb]                 ; (cur_rb follows the mapping: the sound's interrupt
+            push af                         ;   maps it back)
+            ld a, SCR_DBANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
 .l:         ld a, [hl+]
             ld [de], a
@@ -51,7 +54,8 @@ dcopy:      ld a, SCR_DBANK
             ld a, b
             or c
             jr nz, .l
-            ldh a, [cur_rb]
+            pop af
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 scr_end0:

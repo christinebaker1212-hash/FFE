@@ -423,6 +423,18 @@ def main():
     first = int(a[a.index('--level') + 1]) if '--level' in a else 0
     only = '--one' in a
     rom = Rom(romp)
+    if '--monitem' in a:                            # (tests: every monitor holds item N)
+        b = bytearray(rom.b)
+        for i in range(13):
+            o = rom.ptr(LVLOBJLIST + 4 * i)
+            for k in range(rom.b[o] * rom.b[o + 1]):
+                off = rom.u16(o + 2 + 2 * k)
+                if off:
+                    p = o + 2 + off
+                    for j in range(rom.b[p + 1]):
+                        if b[p + 2 + 10 * j] == 0x0C:
+                            b[p + 2 + 10 * j + 6] = int(a[a.index('--monitem') + 1])
+        rom.b = bytes(b)
     lb, hdr_banks, nxt = {}, [], LVL_BANK0
     for i in (range(first, first + 1) if only else range(13)):
         b, info, nxt2, _ = level_banks(rom, i, nxt)

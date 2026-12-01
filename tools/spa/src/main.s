@@ -106,9 +106,15 @@ lcd_off:    ldh a, [rLCDC]
             ret
 
 ; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
-clear_ram:  ld hl, $C000                    ; (the stack's page $C700-$C7FF in use)
-            ld bc, $0700
+clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
+            ld bc, $0780
             call memclr
+            ld hl, $C780                    ; (its free part marked: tests read how deep it went)
+.s:         ld a, $A5
+            ld [hl+], a
+            ld a, l
+            cp $F0
+            jr nz, .s
             ld hl, $C800
             ld bc, $0800
             call memclr

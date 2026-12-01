@@ -1240,7 +1240,7 @@ oz:         ds 2
 oi:         ds 1
 dbank:      ds 1
 
-section wram, $C7A8
+section wram, $C380                 ; (out of the stack's page: $C780-$C7FF is the stack)
 po_a:       ds 3
 lv_oidx:    ds 1
 ld_cnt:     ds 1
