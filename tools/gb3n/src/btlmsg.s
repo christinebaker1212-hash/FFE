@@ -1223,6 +1223,17 @@ msg_line:   ld [msg_w], a
             ld a, [msg_w]
             jp bv_nput
 
+; the results page (btlwin.s rs_*: $D100, lines ended by $01) in the message window, A to go on
+res_show:   ld a, 1
+            ld [msg_full], a
+            xor a
+            ld [msg_op], a
+            ld bc, $0000
+            ld de, $1406
+            call w_box
+            ld hl, $D100
+            call msg_wput0
+            jp b_waitA
 ; the message window over both (once), its lines
 msg_full_on: ld a, [msg_full]
             and a
@@ -1293,6 +1304,9 @@ msg_wput0:  ld a, 1
 .ch:        ld a, [hl]
             and a
             jr z, .last
+            dec a                           ; ($01: a line ends here - the results page)
+            jr z, .nl
+            inc a
             cp $FF
             jr nz, .g
             ld d, h
@@ -1319,6 +1333,15 @@ msg_wput0:  ld a, 1
             ld l, e
 .cut:       pop bc
             call msg_lput
+            ld a, [msg_row]
+            inc a
+            ld [msg_row], a
+            cp 5
+            ret z
+            jr .line
+.nl:        pop bc
+            call msg_lput
+            inc hl
             ld a, [msg_row]
             inc a
             ld [msg_row], a

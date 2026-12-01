@@ -186,3 +186,131 @@ veh_land:   ld a, [px]
             jp snd_world
 
 ; 3E/CD7E the step speed (pixels a frame): underwater 1; speed 8 starts a step at 4
+
+; ---- (enc.s) the world maps' random battles, moved here from bank 0 (main.s far_calls it)
+; world map (3D/BC68): rate by world / vehicle (FF3 $78 / $42)
+enc_world:  ld a, [ev_on]
+            and a
+            ret nz
+            ld a, [GS + $0F]                ; (the vehicle: on foot until the vehicles are in)
+            ld [enc_v], a
+            ld a, [cur_world]
+            and a
+            jr nz, .w2
+            ld e, 7                         ; floating continent: on foot $9D47, canoe $9D48,
+            ld a, [enc_v]                   ;   ship $9D49, else none
+            and a
+            jr z, .rate
+            inc e
+            cp 2
+            jr z, .rate
+            inc e
+            cp 3
+            jr z, .rate
+            ret
+.w2:        cp 2
+            jr nz, .w3
+            ld e, $0A                       ; flooded world: on foot only
+            ld a, [enc_v]
+            and a
+            ret nz
+            jr .rate
+.w3:        cp 3
+            jr nz, .uw
+            ld e, $0B                       ; surface world: on foot, canoe, ship, chocobo
+            ld a, [enc_v]
+            and a
+            jr z, .rate
+            inc e
+            cp 2
+            jr z, .rate
+            inc e
+            cp 3
+            jr z, .rate
+            ld b, a
+            ld a, [GS + $2F]
+            rrca
+            ret nc
+            ld e, $0E
+            ld a, b
+            cp 4
+            jr nc, .rate
+            ret
+.uw:        ld e, $0F                       ; underwater
+.rate:      ld l, e
+            ld h, high(ENC_ONE)
+            call enc_rd
+            ld [enc_r], a
+            call rnd_get
+            ld b, a
+            ld a, [enc_r]
+            ld c, a
+            ld a, b
+            cp c
+            ret nc
+            ld a, [cur_world]               ; the group (3D/BCD1)
+            and a
+            jr nz, .g2
+            ld a, [enc_v]
+            and a
+            jr z, .gp0
+            ld l, 0                         ; canoe $9D40, ship $9D41
+            cp 2
+            jr z, .g1
+            inc l
+.g1:        ld h, high(ENC_ONE)
+            call enc_rd
+            jp enc_pick
+.gp0:       ld a, [px]                      ; world 0: ((x and $7F) >> 5) | ((y and $60) >> 3)
+            and $7F
+            swap a
+            rrca
+            and 3
+            ld b, a
+            ld a, [py]
+            and $60
+            rrca
+            rrca
+            rrca
+            or b
+            ld l, a
+            ld h, high(ENC_W0)
+            ld a, l
+            add a, low(ENC_W0)
+            ld l, a
+            call enc_rd
+            jp enc_pick
+.g2:        cp 2
+            jr nz, .g3
+            ld l, 2                         ; flooded: $9D42
+            jr .g1
+.g3:        cp 3
+            jr nz, .g4
+            ld a, [enc_v]
+            ld l, 3                         ; canoe $9D43
+            cp 2
+            jr z, .g1
+            inc l                           ; ship $9D44
+            cp 3
+            jr z, .g1
+            inc l                           ; airship $9D45
+            cp 4
+            jr nc, .g1
+            ld a, [px]                      ; world 3: (x >> 5) | ((y and $E0) >> 2)
+            swap a
+            rrca
+            and 7
+            ld b, a
+            ld a, [py]
+            and $E0
+            rrca
+            rrca
+            or b
+            add a, low(ENC_W3)
+            ld l, a
+            ld h, high(ENC_W3)
+            call enc_rd
+            jp enc_pick
+.g4:        ld l, 6                         ; underwater $9D46
+            jr .g1
+

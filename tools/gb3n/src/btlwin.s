@@ -235,27 +235,27 @@ victory:    xor a
             jr nc, .cp1
             ld a, $FF
 .cp1:       ld [GS + $1B], a
-.msg:       ld a, 2                         ; Gil, Capacity, EXP, the items found
-            ld [W7 + $78D5], a
+.msg:       ld a, 2                         ; Gil, Capacity, EXP, the items found: FF3's lines in one
+            ld [W7 + $78D5], a              ;   window, four a page (FF1's [18, 46]: rs_*)
             ld [W7 + $7EC2], a
+            call rs_reset
             ld a, [W7 + $7427]
-            ld [W7 + $78E4], a
+            ld e, a
             ld a, [W7 + $7428]
-            ld [W7 + $78E5], a
+            ld d, a
             ld a, $2D
-            call .say
+            call rs_num
             ld a, [W7 + $742A]
-            ld [W7 + $78E4], a
-            xor a
-            ld [W7 + $78E5], a
+            ld e, a
+            ld d, 0
             ld a, $2E
-            call .say
+            call rs_num
             ld a, [W7 + $7424]
-            ld [W7 + $78E4], a
+            ld e, a
             ld a, [W7 + $7425]
-            ld [W7 + $78E5], a
+            ld d, a
             ld a, $40
-            call .say
+            call rs_num
             xor a
             ld [BZ + $3C], a
 .it:        ld a, [BZ + $3C]
@@ -265,14 +265,14 @@ victory:    xor a
             add hl, de
             ld a, [hl]
             cp $FF
-            jr z, .chr
-            ld [W7 + $78E4], a
-            ld a, $29
-            call .say
+            jr z, .its
+            call rs_item
             ld hl, BZ + $3C
             inc [hl]
             jr .it
+.its:       call rs_show
 .chr:       call chr_ofs                    ; each living member
+            call rs_snap                    ; (what it has now: rs_lv shows what rose)
             inc a
             ld c, a
             ld a, $5B
@@ -362,13 +362,6 @@ victory:    xor a
             cp $63
             jr nc, .ex
             ld [hl], a
-            ld a, 4
-            ld [W7 + $78D5], a
-            ld a, [BZ + $52]
-            ld [W7 + $78D6], a
-            ld a, $22                       ; Skill up!
-            ld [W7 + $78DA], a
-            call act_script
 .ex:        ld a, [BZ + $5F]                ; experience (9,999,999 at most)
             add a, 3
             ld c, a
@@ -538,14 +531,8 @@ victory:    xor a
             inc hl
             dec b
             jr nz, .mp
-            ld a, 4                         ; Level up!
-            ld [W7 + $78D5], a
+.next:      call rs_lv                      ; (its level / job level ups and what rose)
             ld a, [BZ + $52]
-            ld [W7 + $78D6], a
-            ld a, $20
-            ld [W7 + $78DA], a
-            call act_script
-.next:      ld a, [BZ + $52]
             inc a
             ld [BZ + $52], a
             cp 4
@@ -553,6 +540,305 @@ victory:    xor a
             ret
 .say:       ld [W7 + $78DA], a
             jp act_script
+
+; ---- the results (FF1's polish [18, 46], FF3's own lines): the page built in RES_BUF (FF3's unused
+; $7100 page), its lines ended by $01 (btlmsg.s msg_wput breaks there), four a page in the message
+; window, A to go on. e_ids (the Equip screen's list: free in battle): 0-16 the member's level, job
+; level, max HP, stats, spells' max charges before (rs_snap); 20 the page's lines, 21-22 its end
+RES_BUF    = $D100
+rs_reset:   xor a
+            ld [e_ids + 20], a
+            ld hl, RES_BUF
+            ld [hl], a
+            ld a, l
+            ld [e_ids + 21], a
+            ld a, h
+            ld [e_ids + 22], a
+            ret
+; btl_str as the page's next line (a full page shown first)
+rs_add:     ld a, [e_ids + 20]
+            cp 4
+            call z, rs_show
+            ld a, [e_ids + 21]
+            cp low(RES_BUF + $60)
+            call nc, rs_show
+            ld a, [e_ids + 21]
+            ld e, a
+            ld a, [e_ids + 22]
+            ld d, a
+            ld a, [e_ids + 20]
+            and a
+            jr z, .c
+            ld a, 1
+            ld [de], a
+            inc de
+.c:         ld hl, btl_str
+.l:         ld a, [hl+]
+            ld [de], a
+            and a
+            jr z, .e
+            inc de
+            jr .l
+.e:         ld a, e
+            ld [e_ids + 21], a
+            ld a, d
+            ld [e_ids + 22], a
+            ld hl, e_ids + 20
+            inc [hl]
+            ret
+; the page in the message window (over both), A to go on, then a new page
+rs_show:    ld a, [e_ids + 20]
+            and a
+            ret z
+            call res_show                   ; (btlmsg.s: the far call passes no HL)
+            jp rs_reset
+; battle message A ($0620 + A) -> btl_str
+rs_msg:     add a, $20
+            ld b, 2
+            jr nc, .s
+            inc b
+.s:         jp bstr
+; btl_str -> win_buf + 40; and appended back to btl_str
+rs_save:    ld hl, btl_str
+            ld de, win_buf + 40
+            ld bc, 64
+            jp memcpy
+rs_cat:     ld hl, win_buf + 40
+; the 0-ended string at HL appended to btl_str
+rs_app:     ld de, btl_str
+.e:         ld a, [de]
+            and a
+            jr z, .c
+            inc de
+            jr .e
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            and a
+            jr nz, .c
+            ret
+; a number line: DE, then message A (FF3's "12 points of EXP gained")
+rs_num:     push de
+            call rs_msg
+            call rs_save
+            pop de
+            call dec5
+            call rs_cat
+            jp rs_add
+; an item line: item A, then message $29 (as FF3's)
+rs_item:    push af
+            ld a, $29
+            call rs_msg
+            call rs_save
+            pop af
+            ld b, 0
+            call bstr
+            ld hl, btl_str + 1              ; (its icon off, as sc_msg)
+            ld de, btl_str
+            ld bc, 31
+            call memcpy
+            ld a, $FF
+            ld [btl_str + 15], a
+            xor a
+            ld [btl_str + 16], a
+            call rs_cat
+            jp rs_add
+; HL = the member's record ($6100 + $40 m)
+rs_rec:     ld a, [BZ + $5F]
+            ld l, a
+            ld h, high(GS + $100)
+            ret
+rs_snap:    call rs_rec
+            ld de, e_ids
+            inc l
+            ld a, [hl]                      ; level (+$01)
+            ld [de], a
+            inc de
+            ld a, l
+            add a, $10 - $01
+            ld l, a
+            ld a, [hl]                      ; job level (+$10)
+            ld [de], a
+            inc de
+            ld a, l
+            sub $10 - $0E
+            ld l, a
+            ld a, [hl+]                     ; max HP (+$0E)
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, l
+            add a, $12 - $10
+            ld l, a
+            ld b, 5                         ; the stats (+$12-$16)
+.s:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .s
+            ld a, l
+            add a, $31 - $17
+            ld l, a
+            ld b, 8                         ; each level's max charges (+$31, $33 .. $3F)
+.m:         ld a, [hl+]
+            ld [de], a
+            inc de
+            inc l
+            dec b
+            jr nz, .m
+            ret
+; the member's name and two blanks, then message A -> btl_str
+rs_name:    call rs_msg
+            call rs_save
+            call rs_rec
+            ld a, l
+            add a, 6
+            ld l, a
+            ld de, btl_str
+            ld b, 6
+.n:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .n
+.t:         dec de                          ; (its blanks off)
+            ld a, [de]
+            cp $FF
+            jr z, .t
+            inc de
+            ld a, $FF
+            ld [de], a
+            inc de
+            ld [de], a
+            inc de
+            xor a
+            ld [de], a
+            jp rs_cat
+; a "<what> +n" line: HL = the words, DE = n
+rs_up:      push hl
+            call dec5
+            call rs_save
+            pop hl
+            xor a
+            ld [btl_str], a
+            call rs_app
+            call rs_cat
+            jp rs_add
+; what rose for this member: Level up! (or Skill up!) with its name, Max HP, each stat, MP, Skill up!
+rs_lv:      call rs_reset
+            call rs_rec
+            inc l
+            ld a, [e_ids]
+            cp [hl]
+            ld a, $20                       ; Level up!
+            jr nz, .hd
+            ld a, l
+            add a, $10 - $01
+            ld l, a
+            ld a, [e_ids + 1]
+            cp [hl]
+            ret z                           ; (neither: nothing rose)
+            ld a, $22                       ; Skill up!
+.hd:        ld [e_ids + 18], a
+            call rs_name
+            call rs_add
+            call rs_rec                     ; Max HP +n
+            ld a, l
+            add a, $0E
+            ld l, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [e_ids + 2]
+            ld e, a
+            ld a, [e_ids + 3]
+            ld d, a
+            ld a, l
+            sub e
+            ld e, a
+            ld a, h
+            sbc d
+            ld d, a
+            or e
+            jr z, .st
+            ld hl, RS_MHP
+            call rs_up
+.st:        xor a                           ; each stat that rose
+.sl:        ld [e_ids + 17], a
+            ld e, a
+            ld d, 0
+            ld hl, e_ids + 4
+            add hl, de
+            ld b, [hl]
+            call rs_rec
+            ld a, l
+            add a, $12
+            add a, e
+            ld l, a
+            ld a, [hl]
+            sub b
+            jr z, .sn
+            jr c, .sn
+            ld e, a
+            ld d, 0
+            ld a, [e_ids + 17]
+            add a, a
+            ld c, a
+            ld b, 0
+            ld hl, RS_STW
+            add hl, bc
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call rs_up
+.sn:        ld a, [e_ids + 17]
+            inc a
+            cp 5
+            jr nz, .sl
+            call rs_rec                     ; MP up (any level's max charges)
+            ld a, l
+            add a, $31
+            ld l, a
+            ld de, e_ids + 9
+            ld b, 8
+.ml:        ld a, [de]
+            cp [hl]
+            jr nz, .mp
+            inc de
+            inc l
+            inc l
+            dec b
+            jr nz, .ml
+            jr .jl
+.mp:        ld hl, RS_MP
+            xor a
+            ld [btl_str], a
+            call rs_app
+            call rs_add
+.jl:        ld a, [e_ids + 18]             ; Skill up! too (a level up and a job level up)
+            cp $20
+            jr nz, .x
+            call rs_rec
+            ld a, l
+            add a, $10
+            ld l, a
+            ld a, [e_ids + 1]
+            cp [hl]
+            jr z, .x
+            ld a, $22
+            call rs_msg
+            call rs_add
+.x:         jp rs_show
+RS_STW:     dw RS_ST0, RS_ST1, RS_ST2, RS_ST3, RS_ST4
+RS_MHP:     db $96, $A4, $BB, $FF, $91, $99, $FF, $CE, 0                    ; Max HP +
+RS_MP:      db $96, $99, $FF, $B8, $B3, 0                                   ; MP up
+RS_ST0:     db $9C, $B7, $B5, $A8, $B1, $AA, $B7, $AB, $FF, $CE, 0          ; Strength +
+RS_ST1:     db $8A, $AA, $AC, $AF, $AC, $B7, $BC, $FF, $CE, 0               ; Agility +
+RS_ST2:     db $9C, $B7, $A4, $B0, $AC, $B1, $A4, $FF, $CE, 0               ; Stamina +
+RS_ST3:     db $92, $B1, $B7, $A8, $AF, $AF, $AC, $AA, $A8, $B1, $A6, $A8, $FF, $CE, 0   ; Intelligence +
+RS_ST4:     db $9C, $B3, $AC, $B5, $AC, $B7, $FF, $CE, 0                    ; Spirit +
 drop_t:     db $30, $60, $90, $C0, $D8, $F0, $FC
 
 ; 35/BF7C add level up stat bonuses: A = 5 stat bits + the amount (bits 0-2), to the stats

@@ -1401,7 +1401,11 @@ move:       ld a, [moving]
 .wb:        bit 6, a                        ; random battles (fix:C6F7)
             jr z, .go2
             push de
-            call enc_world
+            push hl
+            ld a, CODE10                    ; (vehx.s)
+            ld hl, enc_world
+            call far_call
+            pop hl
             pop de
             jr .go2
 .jump:      dec a
