@@ -39,6 +39,7 @@ from convert import Level                   # noqa: E402
 import sonic                                # noqa: E402
 import sound                                # noqa: E402
 import screens                              # noqa: E402
+import boss                                 # noqa: E402
 
 LVL_BANK0 = 16
 LINE_BANK = 3
@@ -214,7 +215,7 @@ def level_banks(rom, index, bank0):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py'):
+    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py', 'boss.py'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + bytes([index]))
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -231,6 +232,10 @@ def level_banks(rom, index, bank0):
         if k == 0:                                   # (the header's bank numbers)
             for o in (8, 9, 10, 11, 0x52):
                 v[o] += bank0
+            if v[0xF00] == 1:                        # (the boss directory's banks)
+                for o in list(range(0xF90, 0xFC0, 3)) + list(range(0xFC0, 0xFDE, 3)):
+                    if v[o + 1] or v[o + 2]:
+                        v[o] += bank0
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
         banks[k + bank0] = v
@@ -239,7 +244,12 @@ def level_banks(rom, index, bank0):
 
 
 def _level_banks(rom, index, bank0):
-    L = Level(rom, index).merge(wall_cells(rom, index)).pack_palettes().priority()
+    L = Level(rom, index).merge(wall_cells(rom, index))
+    if index in boss.LEVEL_BOSS:                     # (a boss's arena: palettes 0-3 only, boss.py)
+        L.arena = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index]).values())
+        L.arena_k = 4
+        L.ARENA_W = 2
+    L.pack_palettes().priority()
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
     cell_keys = sorted(L.cells)
@@ -348,6 +358,45 @@ def _level_banks(rom, index, bank0):
     hdr[14:16] = bytes([sxp & 255, sxp >> 8])
     hdr[0x50:0x52] = bytes([start_y & 255, start_y >> 8])
     banks[bank0] = hdr
+    bd = boss.boss_data(L, index, cell_id)
+    if bd:                                           # the boss's data: directory at $4F00 (boss.py, bow.s)
+        free = {bank0: 0x1000}
+        for k, v in banks.items():
+            if k != bank0:
+                free[k] = len(v)
+
+        def put(name):
+            blob = bd[name]
+            fit = [k for k in sorted(free) if 0x4000 - free[k] >= len(blob)]
+            k = fit[0] if fit else bank0
+            assert 0x4000 - free[k] >= len(blob), 'boss data: no room for ' + name
+            if k != bank0:
+                banks[k] = bytearray(banks[k]) + bytes(free[k] - len(banks[k]))
+                banks[k][free[k]:free[k] + len(blob)] = blob
+            else:
+                hdr[free[k]:free[k] + len(blob)] = blob
+            a = 0x4000 + free[k]
+            free[k] += len(blob)
+            return bytes([k, a & 255, a >> 8])
+        d = bd['dir']
+        hdr[0xF00:0x1000] = bytes(0x100)
+        hdr[0xF00:0xF0C] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], d['SR'],
+                                  d['nl'], d['bid']])
+        n = d['NP'] * 8
+        hdr[0xF10:0xF10 + n] = d['pals'][:n]
+        hdr[0xF50:0xF50 + n] = d['pals'][n:]
+        hdr[0xF00:0x1000] = hdr[0xF00:0x1000]
+        for f in (0, 1):
+            for sx in range(8):
+                o = 0xF90 + 3 * (8 * f + sx)
+                hdr[o:o + 3] = put('st%d%d' % (f, sx))
+            hdr[0xFC0 + 3 * f:0xFC3 + 3 * f] = put('pt%d' % f)
+            hdr[0xFC6 + 3 * f:0xFC9 + 3 * f] = put('tl%d' % f)
+        hdr[0xFCC:0xFCF] = put('rm')
+        hdr[0xFCF:0xFD2] = put('ai')
+        for j in range(4):
+            if 'ae%d' % j in bd:
+                hdr[0xFD2 + 3 * j:0xFD5 + 3 * j] = put('ae%d' % j)
     last = max(banks)
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
         lv['index'], sx, sy, len(cell_keys), len(pairs), L.stats(), bank0, last)

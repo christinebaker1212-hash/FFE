@@ -160,6 +160,11 @@ work remaining, scope and plan. Commit and push it with the work.
 - Owner: "Let's just go ahead and build it here, on a new branch." Plan and status: `docs/spa-plan.md`.
 - The owner's ROM: `roms/spa.ngc` (git-ignored; SHA-1 5a881d8124d902b4a98d76362ad62566a86f0aba). Reference:
   Valley Bell's disassembly / tools in `build/ref/spa/` (git-ignored, never committed).
+- **Owner (2026-12-01): use the decompilation github.com/cheviman/spa-decomp for the native rewrites and all
+  further tasks.** Cloned (with its submodules) into `build/ref/spa-decomp/` (git-ignored, never committed). Its
+  checked names (`names.txt`, `symbols.txt`) and notes (`docs/`) are the naming reference; its decompiled C
+  (`tools/decompile_program.py`) and asset forms (`tools/extract_assets.py`) need the owner's NGPC BIOS dump
+  (64 KB, CRC32 6EEB6F40) beside the cartridge: not in `roms/` yet. Task list: `docs/spa-plan.md` "Tasks".
 - Same rules as the FF ports: tools only in the repo, every game byte from the owner's ROM at build time;
   a native SM83 engine written from what the disassembly says the game does (no emulation, no code
   translation); Game Boy Color only; Lot Check standards; 0 lag; no flicker; no subagents; a ROM sent

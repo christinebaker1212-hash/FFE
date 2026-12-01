@@ -219,3 +219,15 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
   on / off, lives 1 / 3 / 5; the NGPC's auto power off has no GB counterpart), Duel (needs the link
   cable: last)
 - [ ] Save data in battery RAM (records, puzzle pieces, progress, options) with checksums (Lot Check)
+
+## Tasks (rewritten 2026-12-01; reference: github.com/cheviman/spa-decomp in build/ref/spa-decomp)
+1. Decomp reference set up: names / notes in use; decompiled C and asset forms once the owner's NGPC BIOS dump
+   (64 KB, CRC32 6EEB6F40) is in `roms/`.
+2. Boss compositor (boss.py data, src/bow.s in WRAM 7, src/boss.s) and the NSI boss with its capsule. In progress:
+   the arena of each boss level packed on BG palettes 0-3 (convert.Level.arena), the boss's map composited into
+   the background on palettes 4-7 over reserved VRAM slots; while it shows, sprites / scroll are presented with
+   the background copy that carries it (no one-frame split between the map and Eggman's sprites). Known limit: a
+   cell holding pixels of two boss palette lines can need 5+ colours (the GBC's 4 per cell): nearest colours there.
+3. Bosses 1-6. 4. Zone objects CC..LU. 5. Title cards, results, pause, game over / continue, intro, voice, demo.
+6. Special stages, Chaotic Space, ending. 7. Rooms (Trial, Duel, Puzzle), saves. 8. Player features (ring scatter,
+   shield, invincibility, shoes, camera edge push), options in play. 9. Sound hookups, headroom, Lot Check, docs.

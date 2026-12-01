@@ -201,14 +201,30 @@ class Level:
         self.pals = [sorted(c for c, _ in w.most_common(4)) for w in clusters]
         if ringpal:
             self.pals.append(ringpal)
+        arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 8)
+        if arena:                                   # (a boss's arena: its cells on palettes 0 .. arena_k - 1,
+            import copy                             #   the others free for the boss: palettes 0 .. arena_k - 1
+                                                    #   packed for the arena alone, the rest for the other cells)
+            def sub(keys, n):
+                S = copy.copy(self)
+                S.arena, S.REFINE = (), 0
+                S.cells = {k: self.cells[k] for k in keys}
+                S.colsets = {k: self.colsets[k] for k in keys}
+                S.uses = Counter({k: self.uses[k] for k in keys})
+                S.rings = []
+                S.pack_palettes(n)
+                return S.pals
+            ka = [k for k in self.cells if k in arena]
+            self.pals = sub(ka, ak)
+            self.pals += sub([k for k in self.cells if k not in arena], npal - len(self.pals))
         self.cell_pal = {}
         for key, s in self.colsets.items():
-            exact = [i for i, p in enumerate(self.pals) if s <= set(p)]
+            exact = [i for i, p in enumerate(self.pals) if s <= set(p) and (key not in arena or i < ak)]
             if exact:
                 self.cell_pal[key] = exact[0]
             else:                                   # (the palette drawing the cell's pixels closest)
                 cnt = Counter(c for row in self.cells[key] for c in row)
-                self.cell_pal[key] = min(range(len(self.pals)), key=lambda i: sum(
+                self.cell_pal[key] = min(range(min(ak, len(self.pals)) if key in arena else len(self.pals)), key=lambda i: sum(
                     n * min(dist(c, k) for k in self.pals[i]) for c, n in cnt.items()))
         if getattr(self, 'REFINE', Level.REFINE):
             Level._refine(self)
@@ -228,15 +244,22 @@ class Level:
         D = np.array([[dist(a, b) for b in cols] for a in cols], dtype=np.float64)
         W = np.zeros((len(keys), len(cols)))
         for r, k in enumerate(keys):
-            w = self.uses[k] * (getattr(self, 'RING_W', 1) if k in rings else 1)
+            w = self.uses[k] * (getattr(self, 'RING_W', 1) if k in rings else 1) * \
+                (getattr(self, 'ARENA_W', 1) if k in getattr(self, 'arena', ()) else 1)
             for row in self.cells[k]:
                 for c in row:
                     W[r, ci[c]] += w
         pals = [[ci[c] for c in p] for p in self.pals]
 
-        def perr(p):                                # each cell's error drawn by palette p
-            return W @ D[:, p].min(axis=1)
-        E = np.stack([perr(p) for p in pals], axis=1)
+        arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 8)
+        amask = np.array([k in arena for k in keys])
+
+        def perr(p, i=0):                           # each cell's error drawn by palette p (number i: an
+            e = W @ D[:, p].min(axis=1)             #   arena cell never on a boss palette)
+            if i >= ak:
+                e = np.where(amask, 1e18, e)
+            return e
+        E = np.stack([perr(p, i) for i, p in enumerate(pals)], axis=1)
         total = E.min(axis=1).sum()
         used = np.nonzero(W.sum(axis=0))[0]
         improved = True
@@ -252,7 +275,7 @@ class Level:
                         if c in pals[i]:
                             continue
                         p = pals[i][:slot] + [c] + pals[i][slot + 1:]
-                        e = perr(p)
+                        e = perr(p, i)
                         t = np.minimum(others, e).sum()
                         if t < total - 1e-6 and (best is None or t < best[0]):
                             best = (t, p, e)
@@ -270,7 +293,7 @@ class Level:
                 cand = [c for c in cand if agg[c] > 0] or pals[i]
                 k = min(4, len(cand))
                 bp = min(combinations(cand, k), key=lambda p: agg @ D[:, list(p)].min(axis=1))
-                e = perr(list(bp))
+                e = perr(list(bp), i)
                 E2 = E.copy()
                 E2[:, i] = e
                 t = E2.min(axis=1).sum()
@@ -281,7 +304,7 @@ class Level:
         self.cell_pal = {}
         for r, key in enumerate(keys):
             s = self.colsets[key]
-            exact = [i for i, p in enumerate(self.pals) if s <= set(p)]
+            exact = [i for i, p in enumerate(self.pals) if s <= set(p) and (key not in arena or i < ak)]
             self.cell_pal[key] = exact[0] if exact else int(E[r].argmin())
 
     def priority(self):
