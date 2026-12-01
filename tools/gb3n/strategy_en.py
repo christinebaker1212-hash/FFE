@@ -28,7 +28,7 @@ ENTRIES = [
     (1, 0x00, "The first monster to appear, when Luneth falls into the hole in the opening. It comes in threes, "
               "but its HP is so low that even Luneth at level 1 can fell it in one blow. Unless your HP is in real "
               "danger, Fight is the only command you need.",
-     "Luneth is the remake's hero; here, read it as your first member.", "hp<10; nocast"),
+     "Luneth stands for your party's first member here.", "hp<10; nocast"),
     (2, 0x01, "A regular summon in later Final Fantasy games, but in this one an early small fry. Its HP and the "
               "rest are only slightly higher than a Goblin's. It uses no magic at all, so just Fight it.",
      "", "hp<10; nocast"),
@@ -70,7 +70,7 @@ ENTRIES = [
     (15, 0x0E, "An undead monster with quite high HP. Let whoever has the {Wightslayer} equipped attack it "
                "first. It is also weak to martial-arts and striking weapons, so a {Staff} or Bronze Knuckles "
                "deal heavy damage too.",
-     "Weapon-type weaknesses and Bronze Knuckles are the remake's; here it casts {Blind}.",
+     "Weapon types do not matter here, there are no Bronze Knuckles, and it casts {Blind}.",
      "undead; casts:Blind"),
     (16, 0x0F, "The monster with the highest HP in the Sealed Cave. Here too you will want to strike it first "
                "with the {Wightslayer}. It only appears on B3F (the floor where Djinn is), so if you aim to "
@@ -105,7 +105,7 @@ ENTRIES = [
                "weaknesses, but your attack is so feeble that they mean nothing. {Thunder} is among the stronger "
                "early attack spells, so you will want to defeat it first if you can. Take extra Black Wizards and "
                "attack with magic, all of you.",
-     "Weapon-type weaknesses are the remake's, and here it casts no magic.", "nocast"),
+     "Weapon types do not matter here, and it casts no magic.", "nocast"),
     (25, 0x19, "You fight it while the party is Mini, so deal damage with the Black Wizards' attack magic or a "
                "{Burning Staff} and the like. It casts {Blizzard} quite often, so raising your magic defense with "
                "armour is the safe way.",
@@ -133,7 +133,7 @@ ENTRIES = [
                "{Thunder} defeats them all at once, and thrusting weapons are a weakness too, so attacking with "
                "daggers or bows gives you the edge. It appears only at sea, so if you aim to complete the "
                "Bestiary, defeat it before the Enterprise is destroyed.",
-     "Weapon-type weaknesses are the remake's.", "weak:lightning"),
+     "Weapon types do not matter here.", "weak:lightning"),
     (32, 0x20, "A monster with a high chance to poison. If using an {Antidote} or {Poisona} after the battle is a "
                "chore, sweep them away with {Thundara} on all the enemies. It appears only at sea, so if you aim "
                "to complete the Bestiary, defeat it before the Enterprise is destroyed.",
@@ -195,7 +195,7 @@ ENTRIES = [
                "Martial-arts and striking attacks are halved, so a Monk is at a disadvantage. Slashing, on the "
                "other hand, is its weakness, so fight it with a Warrior or Knight. For the wizard jobs a "
                "{Burning Staff} is handy, or {Fira} if your MP allows.",
-     "Weapon-type weaknesses and resistances are the remake's; here it has no elemental weakness.",
+     "Weapon types do not matter here, and it has no elemental weakness.",
      "noweak"),
     (47, 0x2F, "An ominous spider monster, but its attacks carry no poison; it attacks only with a plain Fight. "
                "Like the other monsters of the Floating Continent's rim its attack is high, so you will want to "
@@ -209,7 +209,7 @@ ENTRIES = [
     (49, 0x31, "A dangerous foe: it casts attack magic, and its physical attack can also silence. It is weak to "
                "every weapon but martial-arts ones, so any job but a Monk deals heavy damage with physical "
                "attacks too. If you have a Warrior, one Advance should fell it.",
-     "Here its attacks do not silence, and weapon-type weaknesses are the remake's; it casts {Fire}, "
+     "Here its attacks do not silence, and weapon types do not matter here; it casts {Fire}, "
      "{Blizzard}, {Sleep}, {Poison} and {Blind}.", "nost; casts:Fire; casts:Sleep"),
     (50, 0x32, "A monster with almost the same stats and pattern of actions as the Pygman, but it appears over a "
                "wider part of the Tower of Owen. Met near the top floor it is no great foe. Still, when a "
@@ -235,8 +235,8 @@ ENTRIES = [
                "very strong and may knock a member out in one hit, so defeat it in one go, using a {Freezing "
                "Staff} as an item and the like. When you fight three of them in the Altar Cave (the Mognet "
                "event), {Blizzara} on all of them works well. It sometimes drops the precious {Bomb's Right Arm}.",
-     "Here it may self-destruct on any turn, half the time, whatever its HP. Its weakness is fire, not ice; the "
-     "Mognet event is the remake's.",
+     "Here it may self-destruct on any turn, half the time, whatever its HP. Its weakness is fire, not ice, "
+     "and there is no Mognet event.",
      "casts:Self-Destruct; weak:fire; drop:Bomb's Right Arm"),
     (56, 0x38, "Its physical attack can petrify, and fairly often turns you to stone; without a {Golden Needle} it "
                "is a frightening foe. It resists fire too, so if you have the {Salamander Sword} equipped, change "
@@ -251,7 +251,7 @@ ENTRIES = [
     (58, 0x3A, "A monster with no special attack and two elemental weaknesses and two resistances. Attacking "
                "with Light Arrows strikes both weaknesses for four times the damage. Usually, using a {Shining "
                "Staff} as an item is enough.",
-     "Here its only weakness is lightning (Light Arrows are the remake's; {Thunder Arrows} strike it).",
+     "Here its only weakness is lightning: {Thunder Arrows} strike it.",
      "weak:lightning; nocast"),
     (59, 0x3B, "It inflicts no ailment, and its {Blizzard} is no great threat, so there is no reason to struggle "
                "with it. Use a {Shining Staff} as an item, or attack with two {Serpent Sword}s and the like, and it "
@@ -277,7 +277,7 @@ ENTRIES = [
      "Here it casts no magic.", "weak:ice; nocast"),
     (65, 0x41, "It halves martial-arts and striking attacks, so the Monk finds it hard going. It too is weak to "
                "ice, so a {Freezing Staff}'s effect defeats it easily.",
-     "Here its weakness is fire, not ice: use a {Burning Staff}. Weapon-type resistances are the remake's.",
+     "Here its weakness is fire, not ice: use a {Burning Staff}. Weapon types do not matter here.",
      "weak:fire"),
     (66, 0x42, "An undead monster that inflicts three kinds of ailment. {Cure} works well too, but attacking with "
                "the Geomancer's Terrain saves MP. If you have no magic or items to cure poison and blindness, you "
@@ -350,7 +350,7 @@ ENTRIES = [
                "{Thundara} is handy.", "", "weak:lightning"),
     (82, 0x52, "It has no special attack, but its attack is high, so take care. With no elemental weakness there "
                "is no especially good way to attack it, but a Magic Knight attacking from the back row with "
-               "Darkness is safe.", "Darkness is the remake's Magic Knight command.", "noweak; nocast"),
+               "Darkness is safe.", "Magic Knights have no Darkness command here.", "noweak; nocast"),
     (83, 0x53, "Its Glare, which confuses, is more of a threat than its paralysing physical attack. It uses Glare "
                "with a fairly high chance, so it is dangerous unless you defeat it early with {Thundara} or the "
                "like. If your main fighter is confused, a member with low attack taking off their weapon and "
@@ -360,12 +360,12 @@ ENTRIES = [
                "slimes, martial-arts and striking attacks hardly work, so a Monk or Viking is at a disadvantage, "
                "and so is a Thief with a {Boomerang} equipped. A Knight's or Magic Knight's weapon, or {Fira}, "
                "deals heavy damage.",
-     "Here wind is its weakness and weapon-type resistances are the remake's; its Stinking Breath "
+     "Here wind is its weakness and weapon types do not matter; its Stinking Breath "
      "paralyses.", "casts:Stinking Breath; weak:wind"),
     (85, 0x55, "An animal monster that hops about. It uses {Blind} fairly often to blind you. If using {Eye "
                "Drops} and the like after the battle is a chore, defeat it early, with a high-HP Magic Knight "
                "using Darkness or the like.",
-     "Here it casts {Blind} only now and then; Darkness is the remake's.", "casts:Blind"),
+     "Here it casts {Blind} only now and then; Magic Knights have no Darkness here.", "casts:Blind"),
     (86, 0x56, "An odd one out among the salamanders: it too breathes Fire Breath for heavy damage to the whole "
                "party. Members with low magic defense must take special care. It acts twice a turn and its HP "
                "and attack are very high: strong enough to appear boldly on its own. It is weak to ice, so now is "
@@ -375,31 +375,31 @@ ENTRIES = [
     (87, 0x57, "A troublesome monster that puts you to sleep with physical attacks. Before you are put to sleep, "
                "strike its ice weakness with {Blizzara} or the like, or defeat it with the Magic Knight's "
                "Darkness or the like.",
-     "Here it has no weakness, and Darkness is the remake's.", "st:sleep; noweak"),
+     "Here it has no weakness, and Magic Knights have no Darkness here.", "st:sleep; noweak"),
     (88, 0x58, "It attacks with level 3 black magic. Volleys of magic in a back attack are very dangerous, so keep "
                "your HP well up where it appears. Every attack element but martial arts is a weakness, so "
                "attacking with a high-attack job defeats it easily.",
-     "Weapon-type weaknesses are the remake's.", "casts:Fira; casts:Blizzara; casts:Thundara"),
+     "Weapon types do not matter here.", "casts:Fira; casts:Blizzara; casts:Thundara"),
     (89, 0x59, "A monster that appears only on 2F of Goldor's manor (the floor with the chests). Confusion from its "
                "physical attack and its {Toad} are a real nuisance, and its {Blizzara} is dangerous too. When it "
                "appears, defeat it early with Darkness or the like.",
-     "Here its attacks do not confuse; Darkness is the remake's.", "nost; casts:Toad; casts:Blizzara"),
+     "Here its attacks do not confuse; Magic Knights have no Darkness here.", "nost; casts:Toad; casts:Blizzara"),
     (90, 0x5A, "It has no special attack and two elemental weaknesses, so it is a fairly easy, safe monster to "
                "defeat. The Thunder Spear strikes both weaknesses for four times the damage, but Darkness or "
                "Terrain defeat it well enough.",
-     "Here it has no weakness and resists lightning, so leave the Thunder Spear; Darkness is the remake's.",
+     "Here it has no weakness and resists lightning, so leave the Thunder Spear; Magic Knights have no Darkness here.",
      "nocast; noweak; resist:lightning"),
     (91, 0x5B, "Its {Thunder} is little problem, but its physical attack is strong, and a critical hit deals "
                "heavy damage. The Geomancer, with low defense, must take special care. Its HP is high too: a foe "
                "you will want to defeat early with Darkness again and again.",
-     "Darkness is the remake's.", "casts:Thunder; resist:lightning"),
+     "Magic Knights have no Darkness here.", "casts:Thunder; resist:lightning"),
     (92, 0x5C, "A mysterious bear said to have a golden body. Its attack is the highest of the small fry in "
                "Goldor's manor, so a Geomancer and the like take heavy damage even in the back row. Again you "
                "will want to clear it away early with Darkness or the like.",
-     "Here it also casts {Break}; Darkness is the remake's.", "casts:Break"),
+     "Here it also casts {Break}; Magic Knights have no Darkness here.", "casts:Break"),
     (93, 0x5D, "It is clad in armour, but its defense is not especially high, and the {Thunder} it uses is not "
                "very strong. Deal damage with Darkness or Terrain.",
-     "Here it casts no magic; Darkness is the remake's.", "nocast"),
+     "Here it casts no magic; Magic Knights have no Darkness here.", "nocast"),
     (94, 0x5E, "Quick on its feet, it often strikes first, putting you to sleep with physical attacks and "
                "confusing you with Glare. Both ailments are cured by physical attacks, so it is safe to take off "
                "your weapon and attack the sleeping or confused ally.",
@@ -407,7 +407,7 @@ ENTRIES = [
     (95, 0x5F, "A beast, yet a clever monster that uses much magic. Volleys of level 3 attack magic are "
                "especially dangerous, so you should defeat it early. Every weapon element but martial arts is a "
                "weakness, so attacking with swords, spears and the like deals heavy damage.",
-     "Weapon-type weaknesses are the remake's; it also casts {Break} and {Shade}.",
+     "Weapon types do not matter here; it also casts {Break} and {Shade}.",
      "casts:Fira; casts:Break; casts:Shade"),
     (96, 0x60, "A monster that often poisons you, but otherwise it makes no especially dangerous attack. Defeat "
                "the other monsters first; curing the poison after the battle is enough. It holds a {Tengu's "
@@ -423,7 +423,7 @@ ENTRIES = [
                "dangerous, but it is weak to many weapon elements, so concentrating the physical attacks of a "
                "Knight, Magic Knight and the like defeats it swiftly. It also holds an {Arctic Wind}, useful "
                "against Garuda, so if need be have a Thief of job level 31 or more use Steal.",
-     "Weapon-type weaknesses and Steal's job-level rule are the remake's: any Thief can steal it.",
+     "Weapon types do not matter here, and any Thief can steal it, at any job level.",
      "casts:Fira; casts:Blizzara; casts:Thundara; steal:Arctic Wind"),
     (99, 0x64, "A monster that blinds with its attacks nearly one time in five. A slow Knight and the like may be "
                "blinded first and stop hitting, so attacking mainly with magic is one way.",
@@ -431,45 +431,45 @@ ENTRIES = [
     (100, 0x65, "When it attacks with {Blizzara} it is a threat to members with low magic defense. It has three "
                 "elemental weaknesses, so striking any of them defeats it early. Attacking with a spear strikes "
                 "two weaknesses at once for four times the damage.",
-     "Here its only weakness is fire, and it absorbs ice and wind; weapon-type weaknesses are the remake's.",
+     "Here its only weakness is fire; it absorbs ice and wind, and weapon types do not matter.",
      "casts:Blizzara; weak:fire; absorb:ice; absorb:wind"),
     (101, 0x67, "It has no special attack and its HP is not very high: one of the weaker monsters of the skies. "
                 "With a Dragon Knight it is easily settled.", "", "nocast; weak:wind"),
     (102, 0x68, "A strong foe that acts twice a turn and whose attacks can confuse. It halves striking attacks, "
                 "so a Monk or Viking is at a disadvantage. Again, striking its weakness twice over with a spear "
                 "is the way. If you have learned it already, {Aeroga} works well too.",
-     "Here its attacks do not confuse, and weapon-type resistances are the remake's.", "nost; weak:wind"),
+     "Here its attacks do not confuse, and weapon types do not matter.", "nost; weak:wind"),
     (103, 0x69, "Its attack is a little high, but its attacks carry no added effect, so you can fight it fairly "
                 "safely. Attacking with spears defeats it easily.", "", "nost; weak:wind"),
     (104, 0x6A, "It appears in the sky, but wind is not its weakness and earth works on it normally. So a spear "
                 "cannot strike two weaknesses, but it is weak to thrusting, so you can still expect heavy damage. "
                 "Mind that its physical attack can petrify. Members wearing the {Rune Bracelet} are safe.",
-     "Weapon-type weaknesses are the remake's; its attacks petrify slowly.", "noweak; st:gradual-stone"),
+     "Weapon types do not matter here; its attacks petrify slowly.", "noweak; st:gradual-stone"),
     (105, 0x6B, "A monster whose sleep-inducing attacks are a nuisance. The party is Mini, so it is troublesome "
                 "if your attackers are put to sleep. Its HP is low and it resists nothing, so if you strike first "
                 "there should be no problem.", "", "st:sleep"),
     (106, 0x6C, "It petrifies you with {Breakga}, so you will want to defeat it early. It resists earth, so take "
                 "care if you are using a Geomancer. Still, its HP is low, so two hits of Rockslide or Earthquake "
                 "are enough. A Thief of job level 31 or more can sometimes steal the precious {Bomb's Right Arm}.",
-     "Steal's job-level rule is the remake's: any Thief can steal it.",
+     "Any Thief can steal it, at any job level.",
      "casts:Breakga; resist:earth; steal:Bomb's Right Arm"),
     (107, 0x6D, "A fairly safe monster with no special attack. Its HP is the second highest of this dungeon's "
                 "foes, but by a tiny margin, so Darkness, Terrain, {Firaga} and the like sweep them away.",
-     "Darkness is the remake's.", "nocast"),
+     "Magic Knights have no Darkness here.", "nocast"),
     (108, 0x6E, "Its HP is the top of the monsters in the Cave of the Circle, but still a number {Firaga} can "
                 "defeat all together. It makes no special attack either, so it is no foe to fear. A Thief of job "
                 "level 31 or more can sometimes steal a {Bomb's Right Arm}.",
-     "Here the Mage Flyer has more HP; Steal's job-level rule is the remake's.",
+     "Here the Mage Flyer has more HP, and any Thief can steal the Right Arm.",
      "nocast; steal:Bomb's Right Arm"),
     (109, 0x6F, "It uses nothing but level 3 attack magic. It readily hits the whole party, so it may be called "
                 "the most dangerous monster in the Cave of the Circle. Still, its HP is low, so if you strike "
                 "first with {Firaga}, Darkness or the like, you sweep them away without trouble. Take care: the "
                 "Rockslide and Earthquake of the Geomancer's Terrain are halved.",
-     "Here its HP is 555, the most in the cave, and it does not resist earth; Darkness is the remake's.",
+     "Here its HP is 555, the most in the cave, and it does not resist earth; Magic Knights have no Darkness here.",
      "casts:Fira; casts:Blizzara; casts:Thundara; hp>500"),
     (110, 0x70, "It often appears three at once, and it is dangerous when two or more cast {Blizzara} one after "
                 "another. Use {Thundara}, Darkness or the like first, and defeat them together.",
-     "Here it casts no magic; Darkness is the remake's.", "nocast"),
+     "Here it casts no magic; Magic Knights have no Darkness here.", "nocast"),
     (111, 0x71, "Of the sea-floor monsters its HP and attack are lower than the others', and it has nothing going "
                 "for it. Attacking with a Thunder Lance and the like strikes its weakness.",
      "Here it has no weakness.", "noweak; nocast"),
@@ -483,43 +483,43 @@ ENTRIES = [
     (115, 0x82, "A monster that lives in the undersea cave yet is not weak to lightning. Its {Fira} on the whole "
                 "party is a nuisance too. Attack them all with the Magic Knight's Darkness. Attacking with the "
                 "Dragon Knight's {Wind Spear} deals four times the damage.",
-     "Here it casts no magic and has no weakness; Darkness is the remake's.", "noweak; nocast"),
+     "Here it casts no magic and has no weakness; Magic Knights have no Darkness here.", "noweak; nocast"),
     (116, 0x83, "When three appear and fire off {Blizzara}, it is dangerous. Then you will want to clear them "
                 "away early, with {Thundaga}, Darkness or the like first.",
-     "Here it casts no magic; Darkness is the remake's.", "nocast; weak:lightning"),
+     "Here it casts no magic; Magic Knights have no Darkness here.", "nocast; weak:lightning"),
     (117, 0x84, "It has no special attack, so with everyone in the back row you can defeat it without taking much "
                 "damage. Attacking with {Thundaga} or Darkness defeats it smoothly.",
-     "Darkness is the remake's.", "nocast; weak:lightning"),
+     "Magic Knights have no Darkness here.", "nocast; weak:lightning"),
     (118, 0x85, "It has no special attack and its HP is on the low side for the undersea cave's foes, so one "
                 "Darkness may clear it away.",
-     "Here its HP is a little above the cave's other foes'; Darkness is the remake's.", "nocast"),
+     "Here its HP is a little above the cave's other foes'; Magic Knights have no Darkness here.", "nocast"),
     (119, 0x86, "A monster with no character: its only action is Fight. Quite often one Darkness defeats it.",
-     "Darkness is the remake's.", "nocast"),
+     "Magic Knights have no Darkness here.", "nocast"),
     (120, 0x87, "It has the highest HP of the undersea cave's normal monsters, so defeat it with Darkness and "
                 "{Thundara} together. If you can, you will want to defeat it before you take a {Blizzara}.",
-     "Here it casts no magic and has no weakness; Darkness is the remake's.", "nocast; noweak"),
+     "Here it casts no magic and has no weakness; Magic Knights have no Darkness here.", "nocast; noweak"),
     (121, 0x7D, "It has no special attack, but it readily appears in threes. The Magic Knight's Darkness, "
-                "attacking them all, is the recommended way.", "Darkness is the remake's.", "nocast"),
+                "attacking them all, is the recommended way.", "Magic Knights have no Darkness here.", "nocast"),
     (122, 0x7E, "A monster that readily appears with Fachans. Its attack is slightly high, but it has no special "
                 "attack, so if you use single-target attacks, defeat the Fachans, with their troublesome "
                 "{Breakga}, first.", "", "nocast"),
     (123, 0x7F, "Being petrified by its {Breakga} is dangerous. Defeat it before the Boss Trolls that come with "
                 "it. Then again, attacking them all with Darkness or the like defeats them together.",
-     "Darkness is the remake's.", "casts:Breakga"),
+     "Magic Knights have no Darkness here.", "casts:Breakga"),
     (124, 0x80, "It always appears alone, but it is a strong foe with all of 4000 HP that attacks twice: the most "
                 "dangerous monster in the Saronia underground maze. With everyone in the back row beforehand, "
                 "there is less danger of a member falling even if the same one is attacked twice in a row. Then "
                 "a few rounds of {Thundara}, Darkness and the like should defeat it fairly safely. Even a White "
                 "Wizard deals heavy damage using a {Shining Staff} as an item.",
-     "Here its HP is 1120 and it has no weakness; Darkness is the remake's.", "noweak; hp>1000"),
+     "Here its HP is 1120 and it has no weakness; Magic Knights have no Darkness here.", "noweak; hp>1000"),
     (125, 0x81, "A monster that appears only on 2F and 4F of the Saronia underground maze. It is easy to miss, so "
                 "check for it if you aim to complete the Bestiary. It uses {Blizzara}, but that is no great "
                 "threat. Like the other foes, Darkness and the like defeat it without trouble.",
-     "Here it casts no magic; Darkness is the remake's.", "nocast"),
+     "Here it casts no magic; Magic Knights have no Darkness here.", "nocast"),
     (126, 0x75, "A monster with all of 5000 HP, and a high attack too. Flying as it does, thrusting and wind work "
                 "well. With weapons that strike its weakness, such as the {Air Knife} or the Trident, dual-wielded, "
                 "one blow defeats it.",
-     "Here its HP is 1250; weapon-type weaknesses are the remake's.", "weak:wind; hp>1000"),
+     "Here its HP is 1250, and weapon types do not matter.", "weak:wind; hp>1000"),
     (127, 0x76, "A dangerous monster that often uses Thunderbolt, as Garuda did. It sometimes appears three at "
                 "once, and three Thunderbolts in a row in a back attack put you in a fix in no time. Its HP is not "
                 "very high, so calmly defeat them one at a time, surely.", "", "casts:Thunderbolt"),
@@ -528,45 +528,45 @@ ENTRIES = [
      "Here it has no weakness.", "nocast; noweak"),
     (129, 0x78, "It looks as if it might breathe fire, but it is a monster of physical attacks only. A Dragon "
                 "Knight's spear strikes its weakness twice over for four times the damage, and defeats it easily.",
-     "Weapon-type weaknesses are the remake's.", "nocast; weak:wind"),
+     "Weapon types do not matter here.", "nocast; weak:wind"),
     (130, 0x79, "In ability, think of it as a Wyvern with higher attack and HP. It too is weak to thrusting and "
                 "wind, so a Dragon Knight equipped with the Trident and Heavy Lance attacks well. A Thief's {Air "
                 "Knife} fells it in one blow too.",
-     "Here it has no weakness; weapon-type weaknesses are the remake's.", "noweak; nocast"),
+     "Here it has no weakness, and weapon types do not matter.", "noweak; nocast"),
     (131, 0x7A, "Of the Temple of Time's monsters, every one of its stats is near the top, and it has no weakness "
                 "at all. Thieves and Dragon Knights, who raged through the other foes, struggle against its "
                 "resistances. The Magic Knight's Darkness and the like deal damage fairly steadily. A member "
                 "attacked twice in a row falls easily, so do not hold back with {Phoenix Tail}s, {Curada} and the "
                 "like to heal. It may use its dreaded {Meteor} once its HP falls below 10%. If in doubt, check its "
                 "remaining HP with {Libra} and finish it off at once.",
-     "Here it casts no magic, {Meteor} included; Darkness is the remake's.", "noweak; nocast"),
+     "Here it casts no magic, {Meteor} included; Magic Knights have no Darkness here.", "noweak; nocast"),
     (132, 0x7B, "Its {Blizzaga} is strong, so it is a monster you will want to defeat first. Its HP is low, so a "
                 "Thief or Dragon Knight striking first defeats it surely.", "Here it casts no magic.", "nocast"),
     (133, 0x7C, "A strong foe that acts twice a turn, has a high attack, and damages the whole party with Flame. "
                 "With the Behemoth it has the strength of a boss, but it has a hole: thrusting is its weakness, so "
                 "a dual-wielding Dragon Knight deals heavy damage. Heal the damage from Flame properly with {Cura} "
-                "and the like.", "Weapon-type weaknesses are the remake's.", "casts:Flame"),
+                "and the like.", "Weapon types do not matter here.", "casts:Flame"),
     (134, 0x88, "A monster of the Ancient Ruins. Unlike the other foes it does not divide and appears alone, but "
                 "its HP and attack are high and it attacks twice: a strong foe. The Geomancer's Terrain helps "
                 "too, but a Thief attacking with the Behemoth Knife and the {Air Knife} deals heavier damage and "
                 "defeats it quickly. With a Black Wizard, {Blizzaga} works well too.",
-     "The Behemoth Knife is the remake's.", "nocast"),
+     "There is no Behemoth Knife here.", "nocast"),
     (135, 0x89, "Its HP is high for the Ancient Ruins' dividing monsters, and one Terrain or Darkness may not "
                 "defeat it. If you want to avoid the dividing, let a Geomancer or Black Wizard do the attacking, "
                 "or finish it off at once with a dual-wielding Thief.",
-     "It resists every element but dark, its weakness; Darkness is the remake's.",
+     "It resists every element but dark, its weakness; Magic Knights have no Darkness here.",
      "weak:dark; resist:fire; nocast"),
     (136, 0x8A, "It uses level 3 black magic, but not with much power. It is a dividing monster, but attacking "
                 "with a dual-wielding Thief defeats it easily.",
      "Here it casts no magic; it resists every element but dark, its weakness.", "nocast; weak:dark"),
     (137, 0x8B, "A monster that divides not only when attacked but by itself too, with Multiply. Once there are "
                 "three they increase no further, so deal damage freely, Darkness and all.",
-     "Darkness is the remake's.", "casts:Multiply; weak:dark"),
+     "Magic Knights have no Darkness here.", "casts:Multiply; weak:dark"),
     (138, 0x8C, "One of the strong foes that come out of the chests in the undersea cave's hidden room. A monster "
                 "that not only divides when attacked but also multiplies by itself with Multiply. To avoid the "
                 "dividing you should attack with magic, but a monster made by dividing has the original's current "
                 "HP, so if you have dealt solid damage, normal attacks defeat it too. Attacking with Darkness is "
-                "good as well.", "Darkness is the remake's.", "casts:Multiply"),
+                "good as well.", "Magic Knights have no Darkness here.", "casts:Multiply"),
     (139, 0x9F, "It comes out of the chest holding an {Elixir} in a hidden room of the Saronia underground maze. "
                 "Its HP is somewhat high, but it is weak to lightning, so {Thundara} and the like defeat it without "
                 "difficulty. The Kenkos you meet in normal encounters is the stronger foe. In normal encounters it "
@@ -576,23 +576,23 @@ ENTRIES = [
                 "without striking its weakness, a dual-wielding Thief's attack or the Magic Knight's Darkness "
                 "defeats it. It appears only in Lake Dohr, so if you aim to complete the Bestiary, defeat it "
                 "before you fight Leviathan.",
-     "Darkness is the remake's.", "casts:Glare(sleep); weak:lightning"),
+     "Magic Knights have no Darkness here.", "casts:Glare(sleep); weak:lightning"),
     (141, 0xA1, "It has no special attack, but three may appear at once, so you will want to sweep them away "
                 "with Darkness, {Thundara} or the like. It appears only in Lake Dohr, so if you aim to complete "
                 "the Bestiary, defeat it before you fight Leviathan.",
-     "Darkness is the remake's.", "nocast; weak:lightning"),
+     "Magic Knights have no Darkness here.", "nocast; weak:lightning"),
     (142, 0xA2, "By the time you take on Lake Dohr, its {Blizzara} will hardly be a problem. Its HP is somewhat "
                 "high, so one Darkness or {Thundara} may not defeat it. Combine several attacks on all the enemies "
                 "to defeat it. It appears only in Lake Dohr, so if you aim to complete the Bestiary, defeat it "
                 "before you fight Leviathan.",
-     "Here it casts no magic; Darkness is the remake's.", "nocast; weak:lightning"),
+     "Here it casts no magic; Magic Knights have no Darkness here.", "nocast; weak:lightning"),
     (143, 0xA3, "Its HP is on the low side for the foes of Bahamut's cave, but let your guard down and its "
                 "Self-Destruct may deal heavy damage. Do not wear its HP down halfway; defeat it at once.", "",
      "casts:Self-Destruct"),
     (144, 0xA4, "A monster that readily appears three at once and is worth experience when defeated. Like "
                 "Bahamut, wind is its weakness, so try out the strength of weapons such as the Dragon Lance. If you "
                 "can deal 9999 or more damage to this monster, your chances of defeating Bahamut are good.",
-     "Here it has no weakness; the Dragon Lance is the remake's.", "noweak; nocast"),
+     "Here it has no weakness, and there is no Dragon Lance.", "noweak; nocast"),
     (145, 0xA5, "Its attack magic is no problem at all before the battle with Bahamut, but its petrifying attack "
                 "is a real nuisance. Strike their weakness all together with {Thundaga} and the like. If you fight "
                 "mainly with single-target attacks, you will want to equip the {Reflect Mail}, {Rune Bracelet} and "
@@ -616,7 +616,7 @@ ENTRIES = [
                 "apart from a somewhat high attack it has no features, and its HP is not very high, so keep using "
                 "the Magic Knight's Darkness and you defeat it early. When it appears in the Cave of Falgabard or "
                 "the Cave of Darkness, it does not divide like the other monsters, so it is not hard to defeat.",
-     "Darkness is the remake's.", "noweak; nocast"),
+     "Magic Knights have no Darkness here.", "noweak; nocast"),
     (150, 0x90, "One of the kinds that do not divide in the Cave of Darkness. It uses attack magic, but that is "
                 "not as strong as its physical attacks, so it is no problem. You can fight it well enough without "
                 "a Magic Knight; mind only that its HP is somewhat high. Unlike the dividing monsters, defeating it "
@@ -672,7 +672,7 @@ ENTRIES = [
                 "deal heavy damage to the whole party. It acts twice a turn and its attack is high, so better to "
                 "fight it as if it were a boss. If your healer keeps using {Curada} and the like, there is little "
                 "danger of a wipe-out even after an Earthquake.",
-     "The Mognet event is the remake's.", "casts:Earthquake"),
+     "There is no Mognet event here.", "casts:Earthquake"),
     (163, 0x9E, "Its HP and attack are somewhat high, but not much different from a Liger's: a monster of no "
                 "particular danger. The area where it appears is a place you hardly need to walk, so check for it "
                 "well if you want to complete the Bestiary.", "", "nocast"),
@@ -696,7 +696,7 @@ ENTRIES = [
     (168, 0xAB, "An undead monster, but using {Curaga} and the like to attack may leave you short for healing "
                 "later. A Karateka attacking with both hands strikes its martial-arts and striking weaknesses for "
                 "heavy damage. If you have it already, attacking with the {Holy Lance} is good too.",
-     "Weapon-type weaknesses are the remake's.", "undead; nocast"),
+     "Weapon types do not matter here.", "undead; nocast"),
     (169, 0xAC, "A monster that appears with a low chance in the Labyrinth of the Ancients. Its stats are beyond "
                 "compare with normal small fry: stronger not only than that dungeon's boss but than the bosses of "
                 "the Forbidden Land Eureka. If by bad luck you meet it before you reach the Crystal Tower, there is "
@@ -745,13 +745,13 @@ ENTRIES = [
     (180, 0xB9, "Besides its normal appearances, it may also appear through a Burak's Summon. Usually it deals "
                 "damage with attack magic, but once its HP is below 60% it may use {Death}. Every weapon element "
                 "but martial arts deals double damage, so defeat it swiftly with physical attacks.",
-     "Here it may cast {Death} at any HP, and its attacks petrify slowly; weapon-type weaknesses are the "
-     "remake's.", "casts:Death; casts:Firaga; st:gradual-stone"),
+     "Here it may cast {Death} at any HP, and its attacks petrify slowly; "
+     "weapon types do not matter.", "casts:Death; casts:Firaga; st:gradual-stone"),
     (181, 0xBA, "A foe of the Crystal Tower, but behind the falls of Falgabard you fight one in an event. At that "
                 "point its attack is high, so even though it is alone, do not let your guard down. With Darkness "
                 "you can attack without trouble even when blinded. Just in case, let your White Wizard keep using "
                 "{Cura} on everyone.",
-     "Darkness is the remake's.", "nocast"),
+     "Magic Knights have no Darkness here.", "nocast"),
     (182, 0xBB, "A foe that no ailment but poison affects. It uses {Protes}, but with little effect, so keep "
                 "attacking regardless. Its blinding and poisoning trigger rarely, and it does not act twice a "
                 "turn, so in the World of Darkness it is fairly easy to defeat.",

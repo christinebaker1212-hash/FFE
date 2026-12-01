@@ -217,8 +217,8 @@ CFG_HELP = [
     "How much blue is in the windows' colour.",
     "On: windows shade from light at the top to dark at the bottom.",
     "How this game's magic works.",
-    "Classic: each spell level has its own charges, as on the Famicom.",
-    "Adjusted: each level's charges grow larger, from the 3D remake's job tables.",
+    "Classic: each spell level has its own charges.",
+    "Adjusted: each spell level holds more charges as members level up.",
     "Modern: one pool of MP for each member; every spell has its own cost.",
 ]
 
