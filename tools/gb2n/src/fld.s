@@ -704,6 +704,9 @@ fld_pass:   call fld_ahead
 enc_map:    ld a, [f_ev]
             and a
             ret nz
+            ld a, [CF_CODE]                 ; (the code's No Encounters)
+            bit 4, a
+            ret nz
             ld a, [save_page + $12]
             rrca
             jr nc, .r
@@ -736,6 +739,9 @@ enc_map:    ld a, [f_ev]
 ; 1, else by the place (0B/8200: x / 32, y / 32, $6012 bit 6)
 enc_world:  ld a, [f_ev]
             and a
+            ret nz
+            ld a, [CF_CODE]
+            bit 4, a
             ret nz
             ld a, [f_veh]
             cp 8

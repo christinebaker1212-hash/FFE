@@ -30,7 +30,22 @@ b4_victory: ld a, [b_id]                    ; (the final battle: nothing)
             inc a
             cp 8
             jr nz, .it
-            ld hl, save_page + $1C          ; gil + found (24 bits), "<gil> Gil obtained"
+            ld a, [CF_CODE]                 ; (the code's gil x 2^n, at most 65535)
+            and 3
+            jr z, .g0
+            ld b, a
+.gm:        ld hl, b_gil
+            sla [hl]
+            inc hl
+            rl [hl]
+            jr nc, .gn
+            ld a, $FF
+            ld [hl-], a
+            ld [hl], a
+            jr .g0
+.gn:        dec b
+            jr nz, .gm
+.g0:        ld hl, save_page + $1C          ; gil + found (24 bits), "<gil> Gil obtained"
             ld a, [b_gil]
             add a, [hl]
             ld [hl+], a
@@ -308,6 +323,7 @@ b4_grow:    xor a
             sub b
             jr c, .sn
             ld b, a
+            call b4_gmul
             inc hl
             ld a, [hl]
             add a, b
@@ -446,6 +462,7 @@ b4_wskill:  ld [z_56], a
             sbc a, $0A
             ret c
             ld b, a
+            call b4_gmul
             inc hl
             ld a, [hl]
             add a, b
@@ -490,9 +507,12 @@ b4_evade:   ld b, a
             sbc a, [hl]
             sbc a, $0A
             ret c
+            inc a                           ; (+ 1; the code's growth x 2^n)
+            ld b, a
+            call b4_gmul
             inc hl
-            scf
-            adc a, [hl]
+            ld a, b
+            add a, [hl]
             cp $64
             jr c, .x
             dec hl
@@ -688,3 +708,20 @@ b4_stat2:   ld c, a
             jr z, .q
             ld a, $64
 .q:         jp b4_queue
+
+; the code's growth x 2^n: B (a skill's or spell's experience gained) doubled n times, at most 99
+b4_gmul:    ld a, [CF_CODE]
+            rrca
+            rrca
+            and 3
+            ret z
+            ld c, a
+.l:         sla b
+            ld a, b
+            cp 100
+            jr c, .n
+            ld b, 99
+            ret
+.n:         dec c
+            jr nz, .l
+            ret

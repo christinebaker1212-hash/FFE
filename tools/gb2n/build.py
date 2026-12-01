@@ -320,6 +320,8 @@ def main():
     shopb = fnext + 11                                         # shops, the inn, the ferries (src/shop.s)
     fnext += 12
     consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb)
+    gift = [e['id'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json'))) if e['en'] == 'Ribbon']
+    consts.update(GIFT_ITEM=gift[0] if gift else 0)             # (the Bestiary's gift: FF2's Ribbon)
     consts.update(btldata.FXG)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)

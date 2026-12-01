@@ -596,3 +596,32 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   two-weapon fighting) stays; head, body and arms take the piece with the most Defense + Evasion %, both from
   FF2's own `eq_update`, so armour weight counts. Ties keep what is worn; worn pieces go back into the bag.
   Checked: Firion Longsword -> Mythril Sword (Attack 19 -> 26), Maria keeps her Longbow, Guy keeps two axes.
+- **Secret codes** (owner said yes, 2026-12-01; FF1 item 45's Sound Test code): eight songs played in a row in
+  the Sound Test, 1 9 8 8 1 2 1 7 (FF2's release, 1988-12-17), open **Codes** in Extras ("A secret opened in
+  Extras!"). Kept per file (`ext_page + 10`, `CF_CODE`). **FF2 has no experience points; its rewards are gil
+  and growth**, so the multipliers go there: Gil x1 / x2 / x4 / x8 (FF2's gil after a won battle, at most
+  65535) and Growth x1 / x2 / x4 (the experience a weapon skill, a spell or evasion gains per battle, at most
+  99, FF2's own level step at 100 unchanged), and Encounters On / Off (random battles only; FF2's set battles
+  stay). Checked in the Arena: 12 / 24 / 96 gil for x1 / x2 / x8, a skill +2 / +8 for growth x1 / x4.
+- **Bestiary rewards** (owner said yes; FF1 item 73): once every monster has been met (all 128 are in some
+  battle of the user's ROM), **Rewards** opens in Extras: the **Boss Rush** (FF2's boss battles from the ROM:
+  the battles that cannot be fled whose first monster has a boss-sized picture, one per boss, weakest first by
+  HP, the final battle left out: 12 of them, Behemoth to Astaroth; `best.py`), fought one after another with
+  the party as it is, the time over all of them, a defeat ends it; nothing of it is kept (the save page as it
+  was, as the Arena) but the best time (`ext_page + 12-14`); **Gold windows** on the Color (the window colour
+  set to gold, its gradient with it; again for the default blue); a **Ribbon** once (FF2's best headgear,
+  looked up by name in the user's ROM; needs a free bag slot). Not done: FF1's "Bestiary Complete" on the
+  title and its certificate / gold border (no Game Boy Printer path in FF2's engine); the page's header says
+  "Bestiary complete" instead. Checked: a short test list (two battles) cleared on Color / DMG / SGB with the
+  time and "A new record!", the best shown on Rewards; strict checker 0.
+- **A renderer fault fixed on the way** (all menus): the renderer skips sending a tile whose CRC-16 equals what
+  the tile held; on the Arena list two different tiles ("cr" of "secret" from the screen before, and a dash)
+  had the same CRC, so the dash tile was never sent. A second, independent check byte per tile (`tsum3`, bytes
+  rotated and added) is now compared too (the text heap gave the 224 bytes: menus use at most ~200 of it; an
+  overflow there would only weaken the second check).
+- **Battle mock-ups decided** (the owner left it to me, 2026-12-01): none of B3's sheet is built. FF2's battle
+  shows its results as message lines, its monsters fade, its members step forward and are shoved back: the
+  numbers over targets, MISS!, green healing, CRITICAL! labels, the quiet window, flashes, flinches, FF1's death
+  strips, one swing per hit and the walk-in would each replace something FF2 does in its own way (rule 1, FF2's
+  identity first). What did carry over is in 2b (B1 / B2): A held, line colours, the names window with counts,
+  remembered targets, Auto Retarget, paged results. SELECT showing another member stays out (owner: no).

@@ -18,6 +18,10 @@ rOCPS      = $FF6A
 rOCPD      = $FF6B
 SAVE_PAGE  = $D000          ; FF2's save page ($6000-$62FF on the NES) lives here
 SATTR_OFS  = $300           ; sattr - smap
+CF_CODE    = $D30A          ; secret codes (ext_page + 10): bit 7 unlocked, 0-1 gil x 2^n, 2-3 growth x 2^n,
+                            ;   4 no encounters
+CF_RWD     = $D30B          ; Bestiary rewards (ext_page + 11): bit 0 the gift taken, bit 1 gold windows
+CF_RUSH    = $D30C          ; the Boss Rush's best time (ext_page + 12-14: frames, 24 bits; 0 none)
 CF_LCD     = $D309          ; Config's LCD colours (ext_page + 9): 0 Default, 1 GBC Corrected, 2 GBA Corrected
 CF_TSPD    = $D308          ; Config's Text Speed (ext_page + 8): 0 Normal, 1 Fast, 2 Faster, 3 Instant, 4 Slow
 PT_F       = $D304          ; play time (the save's native part: ext_page + 4-7)

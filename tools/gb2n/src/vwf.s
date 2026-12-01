@@ -20,7 +20,9 @@ T_PRIV     = $E0            ; screen tiles: $00-$DF
 
 section wram, $C600
 dl:         ds 8 * DL_MAX   ; type (1 text, 2 bar, 3 portrait), x, row, style, ptr, ptr / id, width, fill
-heap:       ds 512          ; the texts
+heap:       ds 512 - T_PRIV ; the texts
+tsum3:      ds T_PRIV       ; each screen tile's second check (vw_ck: a second, independent sum; two
+                            ;   different tiles once had the same CRC-16 and one was never sent)
 tsum:       ds 2 * T_PRIV   ; what each screen tile holds (its CRC-16; 0: unknown)
 rowbuf:     ds 16 * 20      ; the tile row being drawn
 ink:        ds 20           ; cells with something drawn
@@ -53,6 +55,7 @@ ty_row:     ds 1            ;   the row the last step reached
 ty_r1:      ds 1            ;   the last row of this step
 ty_lim:     ds 1            ;   the letters typed
 cc_rgb:     ds 3            ; the LCD correction's channels
+vw_ck:      ds 1            ; vw_crc's second check (bytes rotated and added)
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
@@ -373,6 +376,10 @@ vw_take:    push hl
             cp d
             jr nz, .no
             ld a, [vw_tid]
+            ld c, a
+            call vw_ck3
+            jr nz, .no
+            ld a, [vw_tid]
             cp a
             ret
 .mlo:       ld a, [vw_lo]                   ; (vw_lo 0: every id is at or above it)
@@ -394,10 +401,24 @@ vw_take:    push hl
             cp d
             jr nz, .no
             ld a, [vw_tid]
+            ld c, a
+            call vw_ck3
+            jr nz, .no
+            ld a, [vw_tid]
             cp a
             ret
 .no:        ld a, 1
             and a
+            ret
+; C = a tile id -> Z when its second check is vw_ck (DE kept)
+vw_ck3:     ld hl, tsum3
+            ld a, l
+            add a, c
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, [vw_ck]
+            cp [hl]
             ret
 ; A = a tile id, HL = a bitmap -> HL = its byte, A = its bit's mask (C kept)
 vb_bit:     ld b, a
@@ -430,7 +451,17 @@ vw_old_at:  call cell
             ret
 
 ; HL = a tile's 16 bytes -> DE = their CRC-16 (never 0: 0 in tsum means unknown); BC, HL changed
-vw_crc:     ld de, $FFFF
+vw_crc:     push hl                         ; (the second check: each byte added to the sum rotated)
+            xor a
+            ld b, 16
+.ck:        rlca
+            add a, [hl]
+            inc hl
+            dec b
+            jr nz, .ck
+            ld [vw_ck], a
+            pop hl
+            ld de, $FFFF
             ld a, [hl+]
             xor d
             ld c, a
@@ -620,10 +651,29 @@ vw_tile:    push af
             jr nz, .send
             pop hl
             pop af
+            push af
+            push hl
+            ld c, a
+            call vw_ck3
+            pop hl
+            jr nz, .s3
+            pop af
             ret
+.s3:        pop af
+            push af
+            push hl
+            jr .st3
 .send:      ld [hl], e
             inc hl
             ld [hl], d
+.st3:       pop hl
+            pop af
+            push af
+            push hl
+            ld c, a
+            call vw_ck3
+            ld a, [vw_ck]
+            ld [hl], a
             pop hl
             pop af
             ld e, a                         ; VRAM: $9000 + 16 id (id < $80), $8800 + 16 (id - $80)

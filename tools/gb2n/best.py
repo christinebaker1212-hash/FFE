@@ -57,5 +57,26 @@ def bank(rom, enc):
         d[0x880 + 2 * m:0x882 + 2 * m] = bytes([a & 0xFF, a >> 8])
         nb += bytes([enc.get(ch, enc[' ']) for ch in names[m]] + [0])
     out = bytes(d) + bytes(nb)
+    assert len(out) <= RUSH_AT, len(out)
+    out = out + bytes(RUSH_AT - len(out)) + bytes(boss_rush(rom)) + b'\xff'
     assert len(out) <= 0x1800, len(out)
     return out
+
+
+RUSH_AT = 0x17C0                            # (BST_RUSH = $57C0: the Boss Rush's battles, $FF ends)
+
+
+def boss_rush(rom):
+    """the Boss Rush (a Bestiary reward): FF2's boss battles from the user's ROM: battles that cannot be
+    fled whose first monster has a boss-sized picture (size class 8 and up), one per boss, weakest first
+    (by its HP); not the final battle ($7E: it runs the ending)"""
+    b11 = rom.bank(11)
+    seen, out = set(), []
+    for bid in range(0x7E):
+        p = b11[0x0620 + 8 * bid:0x0628 + 8 * bid]
+        if not p[0] & 8 or (p[1] >> 4) < 8: continue
+        m = b11[0x0AA0 + 4 * p[5]]
+        if m >= 128 or m in seen: continue
+        seen.add(m)
+        out.append((stats(rom, m)['hp'], bid))
+    return [b for _, b in sorted(out)][:24]
