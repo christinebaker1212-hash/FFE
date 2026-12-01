@@ -157,6 +157,45 @@ FF1's Modern MP [30, 31, 58] has an FF3 counterpart: the **3D remake's (DS / Ste
 - **Job changes:** FF3 recalculates MP on a job change (3D/AB8F replays the level table). Under DS MP,
   replay the remake's table for the new job instead.
 
+### Modern MP (an option, off by default; owner 2026-12-01: "adapt your own Modern MP system based on the
+information that was used for FF1's")
+One pool of MP per member and a cost per spell, as in FF1's Modern MP (Dawn of Souls). It is built only from
+data the repository already has (`tools/gbn/modern_mp.py`, owner-approved) and FF3's own job tables from the
+user's ROM. No new outside data.
+- **Spell costs:**
+  - an FF3 spell with the same effect as an FF1 spell takes that spell's Dawn of Souls cost
+    (`modern_mp.COSTS`): Cure / Cura / Curaga, Fire / Fira / Firaga, Blizzard..., Thunder..., Poisona,
+    Sleep, Haste, Protect, Raise, Esuna, Exit, Warp, Toad, Break, Death, Quake, Flare, Holy and so on;
+    match by effect, not by English name;
+  - any other spell, summons included, costs the average of FF1's spells of its level (the level weights
+    `modern_mp.tables()` already makes): 4, 6, 11, 11, 21, 23, 32 and 40 MP for levels 1-8;
+  - keep the table in `tools/gb3n/modern_mp3.py` (FF3 spell id -> cost, each with the FF1 spell it copies
+    or "level average"), made at build time from FF1's table and FF3's spell list.
+- **Maximum MP: the job's charges, valued at the level weights:**
+  - max MP = the sum over levels 1-8 of (FF3's MP for that level, for this job and level) x (the level's
+    weight), capped at 999;
+  - FF3's per-level MP is read from the user's ROM, so each job's magic stays as strong as FF3 made it,
+    and a job change recalculates it the way FF3 does (3D/AB8F replays the level table);
+  - the "how much magic" balance is FF3's own; only how it is spent changes. Spells of a level a job can't
+    use stay barred by job, as now.
+  - Example: a job with 4 charges of level 1 and 2 of level 2 has 4 x 4 + 2 x 6 = 28 MP.
+  - With the DS MP option as well, the remake's larger pools can be the base instead (much more MP). Ask the
+    owner. The recommendation is the NES charges, which keep FF3's balance.
+  - Not FF1's random INT-based growth: FF3's jobs and job changes already decide magic, and a growth rule
+    of its own would fight them.
+- **The rest, as FF1's Modern MP:**
+  - the switch in Config's Game page with no question, converting in proportion (charges <-> MP by the same
+    weights, nothing lost);
+  - a save from before the option gets its maximum from job and level;
+  - Status shows "MP cur/max", the Magic screen and battle list show each spell's cost ("Cost n" for the
+    spell at the hand, the pool beside it);
+  - "Not enough MP." when short;
+  - inns / tents / cottages fill it;
+  - Ether-type items restore what their FF3 effect is worth at the same weights.
+  - The battle party window shows MP right of HP when it fits.
+- **Choosing at New Game:** Classic (the NES's charges), DS (the remake's per-level pools) or Modern (this
+  one pool), as FF1's Game Style screen with a live description [31, 51]. Config can switch later.
+
 ## 2b. Battle
 FF3's battle already has its own popping damage numbers, hit counts, step-forward, monster deaths
 (crumble), summons and animations, exact or approved by the owner. Of FF1's battle polish, only the rules
