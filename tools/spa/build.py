@@ -45,6 +45,8 @@ LVL_BANK0 = 16
 LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
 SPR_BANK = 4
+BOSSB = 15                                       # the bosses' code (boss.s); bow.s goes there too
+BOW_LEN = 0x580                                  # (bow.s: WRAM 7 $D340-$D8BF)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
 SCRIPTS_AT = 0x1000                              # (the player's scripts: up to 2 KB, TAB + $1000)
@@ -207,6 +209,24 @@ def wall_cells(rom, index):
                         out.add((px // 8, (hgt - 1 - py) // 8))
                 x, y = x + dx, y + dy
     return out
+
+
+def bow_code(flags, syms):
+    """src/bow.s for WRAM 7 $D300: assembled at $5300 and at $5400 (bank 1 as a stand-in); the bytes that
+    differ by one are the high bytes of its own addresses, moved by $80 to $D3xx"""
+    text = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
+                   for f in ('hw.s', 'defs.s'))
+    body = cond(open(os.path.join(HERE, 'src', 'bow.s')).read(), flags)
+    ra = asm(text + body, syms=dict(syms))
+    rb = asm(text + body.replace('section bank 1, $5340', 'section bank 1, $5440'), syms=dict(syms))
+    a, b = bytes(ra.banks[1][0x1340:]), bytes(rb.banks[1][0x1440:])
+    n = ra.labels['bw_end'] - 0x5340
+    a, b = bytearray(a[:n]), b[:n]
+    for i in range(n):
+        if a[i] != b[i]:
+            assert (b[i] - a[i]) & 255 == 1, 'bow.s relocation at %d' % i
+            a[i] = (a[i] + 0x80) & 255
+    return bytes(a)
 
 
 def level_banks(rom, index, bank0):
@@ -552,7 +572,7 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -594,6 +614,8 @@ def main():
     nxt = max(nxt, syms['SCR_LBANK'] + 1)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
+    syms['BOSSB'] = BOSSB
+    syms['BOW_LEN'] = BOW_LEN
     r = asm(src, syms=syms)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
@@ -602,6 +624,12 @@ def main():
                                    for o, a, b in code) + b'\xff\xff'
         r = asm(src, syms=syms)
     banks = dict(r.banks)
+    bow = bow_code(flags, dict(syms, **r.labels))   # the boss compositor, relocated to WRAM 7 $D300
+    assert len(bow) <= BOW_LEN, 'bow.s: %d bytes' % len(bow)
+    a = r.labels['bow_rom'] - 0x4000
+    bb = bytearray(banks[BOSSB])
+    bb[a:a + len(bow)] = bow
+    banks[BOSSB] = bb
     b1 = bytearray(banks[1]) + bytes(0x4000 - len(banks[1]))
     assert not any(b1[TAB - 0x4000:]), 'bank 1 code runs into the tables at $%04X' % TAB
     b0 = _Off(b1, 0x4000)

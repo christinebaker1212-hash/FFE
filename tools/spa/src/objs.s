@@ -1347,9 +1347,6 @@ HUDLIFE    = $2898                 ; Spr_0197_2898: Sonic's life icon
 hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zero rings' red (DoHUD_Main:
             xor a                           ;   its parent's palette $20, +0D -> +46)
             call o_pal
-            ld hl, $20
-            ld a, 1
-            call o_pal
             ld e, $18
             ld a, $14
             call os8
@@ -1385,12 +1382,22 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld a, [rings + 1]
             ld h, a
             or l
-            jr nz, .rn
+            jr nz, .rf
+            push hl
+            ld hl, $20                      ; (its palette only while the rings are 0: the four
+            ld a, 1                         ;   object palettes are few)
+            call o_pal
+            pop hl
             ld a, [fc_tick]
             bit 4, a
             jr z, .rn
             ld a, 1
             ld [hud_red], a
+            jr .rn
+.rf:        push hl
+            ld a, 1
+            call pal_rem
+            pop hl
 .rn:        call hud_rg
             call hud_lv
             ld a, [hud_chg]

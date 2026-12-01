@@ -966,8 +966,11 @@ pal_add:    ld [pa_s], a
             inc de
             dec b
             jr nz, .g
-            pop hl                          ; (none: the object shows with palette 4, borrowed:
-            ld [hl], $84                    ;   bit 7, so pal_rem leaves palette 4's owners alone)
+            call pal_near                   ; (none free: the loaded palette nearest in colour,
+            pop hl                          ;   borrowed: bit 7, so pal_rem leaves its owners alone)
+            or $80
+            ld [hl], a
+            ld c, a
             ld a, $26
             ld l, a
             ldh a, [oz]
@@ -975,7 +978,7 @@ pal_add:    ld [pa_s], a
             ld l, a
             ldh a, [oz + 1]
             ld h, a
-            ld [hl], $84
+            ld [hl], c
             ret
 .new:       dec de
             dec de
@@ -1013,6 +1016,132 @@ pal_add:    ld [pa_s], a
             ldh a, [oz + 1]
             ld h, a
             ld [hl], c
+            ret
+; the loaded palette (GBC OBJ 4-7) nearest to palette id pa_id -> A: the sum over its 3 colours of the
+; RGB555 components' differences, least
+pal_near:   ld a, [pa_id]
+            ld l, a
+            ld a, [pa_id + 1]
+            ld h, a
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, de
+            add hl, hl
+            ld de, PALCOLL & $FFFF
+            add hl, de
+            ld b, PALCOLL >> 16
+            call ngp_map
+            ld de, pn_c
+            ld b, 3
+.c:         call ngp_rd
+            ld c, a
+            call ngp_rd
+            push hl
+            push bc
+            call c12_15
+            pop bc
+            pop hl
+            dec b
+            jr nz, .c
+            ld a, $FF
+            ld [pn_best], a
+            ld a, 4
+            ld [pn_s], a
+            ld b, 0                         ; B: the slot (0-3)
+.s:         ld a, b
+            add a, a
+            add a, a
+            add a, a
+            add a, low(pal_buf) + 2
+            ld l, a
+            ld a, high(pal_buf)
+            adc 0
+            ld h, a
+            ld de, pn_c
+            ld c, 0                         ; C: the error (saturating at 255)
+.k:         push bc
+            ld a, [de]                      ; wanted: E:D-like word in (pn_c), loaded at (HL)
+            ld c, a
+            inc de
+            ld a, [de]
+            ld b, a
+            inc de
+            push de
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            push hl
+            call .diff                      ; A = |dr| + |dg| + |db|
+            pop hl
+            pop de
+            pop bc
+            add a, c
+            jr nc, .ok
+            ld a, $FF
+.ok:        ld c, a
+            ld a, e
+            sub low(pn_c) + 6
+            jr nz, .k
+            ld a, [pn_best]
+            cp c
+            jr c, .n
+            jr z, .n
+            ld a, c
+            ld [pn_best], a
+            ld a, b
+            add a, 4
+            ld [pn_s], a
+.n:         inc b
+            ld a, b
+            cp 4
+            jr nz, .s
+            ld a, [pn_s]
+            ret
+; BC, DE two RGB555 colours -> A = the sum of their components' differences
+.diff:      ld a, c                         ; red: bits 0-4
+            and 31
+            ld h, a
+            ld a, e
+            and 31
+            call .ad
+            ld l, a
+            ld a, c                         ; green: bits 5-9
+            srl b
+            rr c
+            srl d
+            rr e
+            ld a, c
+            srl a
+            srl a
+            srl a
+            srl a
+            and 31
+            ld h, a
+            ld a, e
+            srl a
+            srl a
+            srl a
+            srl a
+            and 31
+            call .ad
+            add a, l
+            ld l, a
+            ld a, b                         ; blue: bits 10-14 (now 9-13: B bits 1-5)
+            srl a
+            and 31
+            ld h, a
+            ld a, d
+            srl a
+            and 31
+            call .ad
+            add a, l
+            ret
+.ad:        sub h                           ; |A - H|
+            ret nc
+            cpl
+            inc a
             ret
 ; pal_rem: slot A given back (RemoveObjPal)
 pal_rem:    ld c, a
@@ -2462,8 +2591,15 @@ hb_t:       ds 4
 hb_fl:      ds 1
 hb_y0:      ds 2
 hb_y1:      ds 2
-hb_r1:      ds 8
-hb_r2:      ds 8
 
 section hram, $FFEC
 an_drew:    ds 1
+
+section wram, $C0EE                 ; (after game.s's opt_apo)
+pn_c:       ds 6
+pn_best:    ds 1
+pn_s:       ds 1
+
+section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
+hb_r1:      ds 8
+hb_r2:      ds 8

@@ -5,39 +5,6 @@ section bank BOSSB, $4000
 ; as on the NGPC. While the map shows, the step's sprites and scroll are shown with the background
 ; copy that carries the boss (main.s bo_vblk), so the parts never part.
 
-; ---- the level's start: the boss's VRAM slots kept out of the tile cache (the last CW x CH tiles of
-; VRAM bank 1 $9000-$97FF: slots 256 + 128 - n .. 383), nothing shown
-bo_lvl:     xor a
-            ldh [bo_v], a
-            ldh [bo_flp], a
-            ldh [bo_shk], a
-            ld [bo_shp + 2], a
-            ld a, [lvl_bank]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, [$4F00]
-            cp 1
-            ret nz
-            ld a, [$4F03]                   ; CW x CH
-            ld b, a
-            ld a, [$4F04]
-            ld c, a
-            xor a
-.m:         add a, b
-            dec c
-            jr nz, .m
-            ld b, a
-            ld a, 2
-            ldh [rSVBK], a
-            ld hl, SLOT_REF + 256 + 127
-.r:         ld [hl], $FF
-            dec hl
-            dec b
-            jr nz, .r
-            ld a, 1
-            ldh [rSVBK], a
-            ret
-
 ; ---- the boss starts: the compositor and the level's boss directory into WRAM 7, the slots' place,
 ; the level's palettes K-7 kept (for the end), the boss's palettes asked for
 bo_init:    ld a, 7
@@ -46,13 +13,11 @@ bo_init:    ld a, 7
             ld de, BOW
             ld bc, BOW_LEN
             call memcpy
-            ld a, [lvl_bank]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            ld a, [lvl_bank]                ; (the level's header: main.s bo_bcopy maps it)
             ld hl, $4F00
             ld de, BW_DIR
             ld bc, $E0
-            call memcpy
+            call bo_bcopy
             ld a, [D_CW]                    ; CW x CH, W x H, SR x 2
             ld b, a
             ld a, [D_CH]
@@ -104,7 +69,8 @@ bo_init:    ld a, 7
             ld h, $40
             ld de, BW_LP
             ld bc, 64
-            call memcpy
+            ld a, [lvl_bank]
+            call bo_bcopy
             xor a
             ld [bw_req], a
             ld [bw_np], a
@@ -114,7 +80,7 @@ bo_init:    ld a, 7
             ld [bw_last + 5], a
             ld a, 1                         ; the boss's palettes
             ld [bw_pal], a
-            ld a, 1
+            ld a, 4                         ; (object code: WRAM 4)
             ldh [rSVBK], a
             xor a
             ldh [bo_flp], a
@@ -137,7 +103,8 @@ bo_pal:     ld c, a
 
 ; ---- the map's place from the boss object (sub_3A07AD + LoadBossCamera): shown while +3A is set
 ; (bit 7: mirrored); origin X - A (mirrored: X - (8 W - A)), Y (from the top) height - 1 - (Y + C)
-bo_map:     ld a, $12                       ; on screen: shown (sub_3A07DB / sub_3A07FA)
+bo_map:     call bo_shtick                  ; (DoShakeCamera)
+            ld a, $12                       ; on screen: shown (sub_3A07DB / sub_3A07FA)
             call og16
             ld b, h
             ld c, l
@@ -253,7 +220,8 @@ bo_off:     ld a, 7
             ld [bw_pal], a
             ld a, 4
             ldh [rSVBK], a
-            ld a, 2                         ; (the step's overlay removed by bo_step; then bit 0 off)
+            ldh a, [bo_v]                   ; (the overlay removed by the next build; bits 0 and 2 off at
+            or 6                            ;   the flip that shows that: bow.s bw_vbl)
             ldh [bo_v], a
             ret
 
@@ -559,7 +527,7 @@ boss0_init: ld hl, B0_IDLE & $FFFF
             call os16
             ld hl, $12F
             xor a
-            call pal_add
+            call o_pal
             ld e, $10
             ld a, $14
             call os8
@@ -1028,3 +996,589 @@ bo_patk:    ld a, [P_ATK]
             ret z
 .y:         scf
             ret
+
+; ---- reading the boss's record (+2A: an original address) at offset A: 4 bytes -> pt_buf
+bo_rec:     push af
+            ld a, $2A
+            call ozf
+            ld e, [hl]
+            inc l
+            ld d, [hl]
+            inc l
+            ld b, [hl]
+            pop af
+            ld l, a
+            ld h, 0
+            add hl, de
+            call ngp_get4
+            jp rbank
+; SetAniScriptObj with the script at the record's offset A
+bo_recscr:  call bo_rec
+            ld a, [pt_buf]
+            ld l, a
+            ld a, [pt_buf + 1]
+            ld h, a
+            ld a, [pt_buf + 2]
+            ld b, a
+            jp oscr
+; AddObjPalette: the record's word at offset A, slot C
+bo_recpal:  push bc
+            call bo_rec
+            pop bc
+            ld a, [pt_buf]
+            ld l, a
+            ld a, [pt_buf + 1]
+            ld h, a
+            ld a, c
+            jp o_pal
+; position and facing from the creator (+12, +16, +14)
+bo_follow:  ld a, $12
+            call pg16
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld a, $16
+            call pg16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld a, $14
+            call pg8
+            ld e, a
+            ld a, $14
+            jp os8
+
+; ---- Boss_Eggface: Eggman's face, by its boss's flags (+38: bit 3 beaten, 6 hidden, 2 hurt, 4 laugh,
+; 5 another); record (+2A): scripts at +0 / +4 laugh / +8 / +C hurt (looking left / right) / +10
+; beaten / +14, palettes at +18 / +1A
+eggface:    xor a
+            ld e, a
+            ld a, $11
+            call os8
+            ld a, $15
+            call os8
+            xor a
+            call bo_recscr
+            ld de, $100A
+            ld a, $0E
+            call os16
+            ld a, $1A
+            ld c, 1
+            call bo_recpal
+            ld a, $18
+            ld c, 0
+            call bo_recpal
+            ld a, $38
+            call pg8
+            ld e, a
+            ld a, $38
+            call os8
+            ld a, $39
+            call os8
+            ld hl, .main
+            ld a, BOSSB
+            call obj_setprg
+.main:      ld a, $38                       ; Eggface_Main
+            call pg8
+            ld e, a
+            ld a, $38
+            call os8
+            bit 3, e
+            jr z, .n3
+            ld a, $39
+            call og8
+            bit 3, a
+            jr nz, .pos
+            ld a, $10
+            call bo_recscr
+            jr .pos
+.n3:        bit 6, e
+            jr nz, .pos
+            bit 2, e
+            jr z, .n2
+            ld a, $39
+            call og8
+            bit 2, a
+            jr nz, .n2
+            ld a, $12                       ; the player right of it: +C, else +8
+            call og16
+            ld d, h
+            ld e, l
+            ld a, [P_X]
+            ld l, a
+            ld a, [P_X + 1]
+            ld h, a
+            call cps
+            ld a, $08
+            jr c, .hs
+            ld a, $0C
+.hs:        call bo_recscr
+            jr .pos
+.n2:        ld a, $38
+            call og8
+            bit 4, a
+            jr z, .n4
+            ld b, $10
+            ld a, $38
+            call ores
+            ld a, $04
+            call bo_recscr
+            ld a, $08
+            call og16
+            ld a, l
+            or $38
+            ld l, a
+            res 4, [hl]
+.n4:        ld a, $38
+            call og8
+            bit 5, a
+            jr z, .pos
+            ld b, $20
+            ld a, $38
+            call ores
+            ld a, $14
+            call bo_recscr
+            ld a, $08
+            call og16
+            ld a, l
+            or $38
+            ld l, a
+            res 5, [hl]
+.pos:       ld a, $38
+            call og8
+            ld e, a
+            ld a, $39
+            call os8
+            call bo_follow
+            ld a, $38
+            call og8
+            bit 6, a
+            ret nz
+            jp o_anim
+
+; ---- Boss0_Hammer: raised while the boss appears (+3B 1), then smashing by the boss's move: $0B
+; right, $0C left, $0D / $0E the power smash; it hurts on its attack box, its landings (+41 2) shake
+; the camera and hurt a player on the ground; +40 its bounce and +41 1 the swing's end go to the boss
+b0_hammer:  xor a
+            ld e, a
+            ld a, $11
+            call os8
+            ld a, $15
+            call os8
+            ld a, $40
+            call os8
+            ld a, $41
+            call os8
+            ld hl, HAM_UP & $FFFF
+            ld b, HAM_UP >> 16
+            call oscr
+            ld de, $1000
+            ld a, $0E
+            call os16
+            ld hl, $12F
+            ld a, 1
+            call o_pal
+            ld hl, $12D
+            xor a
+            call o_pal
+            ld de, 0
+            ld a, $32
+            call os16
+            ld a, $34
+            call os16
+            ld a, $2E
+            call os16
+            ld a, $30
+            call os16
+            ld hl, .wt
+            ld a, BOSSB
+            jp obj_setprg
+.wt:        ld a, $3B                       ; Boss0_HammerWt
+            call pg8
+            ld e, a
+            ld a, $3B
+            call os8
+            cp 1
+            jp z, .pos
+            ld e, $0C
+            ld a, $3B
+            call os8
+            ld hl, HAM_SM2 & $FFFF
+            ld b, HAM_SM2 >> 16
+            call oscr
+            ld hl, .act
+            ld a, BOSSB
+            call obj_setprg
+.act:       ld a, $38                       ; Boss0_HammerAct
+            call pg8
+            ld e, a
+            ld a, $38
+            call os8
+            bit 3, e
+            jp nz, .fly
+            ld a, $3B
+            call pg8
+            ld c, a
+            push bc
+            ld a, $3B
+            call og8
+            pop bc
+            cp c
+            jr z, .hit
+            ld e, c
+            ld a, $3B
+            call os8
+            ld a, c
+            ld hl, HAM_SM2 & $FFFF
+            ld b, HAM_SM2 >> 16
+            cp $0C
+            jr z, .sc
+            ld hl, HAM_PW & $FFFF
+            ld b, HAM_PW >> 16
+            cp $0D
+            jr z, .sc
+            cp $0E
+            jr z, .sc
+            ld hl, HAM_SM1 & $FFFF
+            ld b, HAM_SM1 >> 16
+.sc:        call oscr
+.hit:       ld a, $38
+            call og8
+            bit 1, a
+            jr z, .land
+            call o_hurt
+            jr nc, .land
+            call .laugh
+.land:      ld a, $41
+            call og8
+            cp 2
+            jr nz, .pos
+            ld e, 0
+            ld a, $41
+            call os8
+            ld hl, B0_SHAKE & $FFFF
+            ld b, B0_SHAKE >> 16
+            call bo_shake
+            ld a, [P_FL]
+            bit 1, a
+            jr nz, .pos
+            call plr_hit
+            call .laugh
+.pos:       ld a, $14                       ; Boss0_HammerPos: X -+ $18 by facing, Y + $0F
+            call pg8
+            ld e, a
+            ld a, $14
+            call os8
+            push de
+            ld a, $12                       ; (pg16 uses C)
+            call pg16
+            pop de
+            ld bc, -$18
+            bit 7, e
+            jr z, .f
+            ld bc, $18
+.f:         add hl, bc
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld a, $16
+            call pg16
+            ld de, $0F
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call o_anim
+            ld a, $40
+            call og8
+            ld e, a
+            ld a, $40
+            call ps8
+            ld a, $41
+            call og8
+            cp 1
+            ret nz
+            ld e, 0
+            ld a, $41
+            call os8
+            ld e, 1
+            ld a, $41
+            jp ps8
+.laugh:     ld a, $08
+            call og16
+            ld a, l
+            or $38
+            ld l, a
+            set 4, [hl]
+            ret
+.fly:       ld de, 0                        ; the beaten boss's hammer flies off
+            ld a, $32
+            call os16
+            ld a, $34
+            call os16
+            ld hl, HAM_FLY & $FFFF
+            ld b, HAM_FLY >> 16
+            call oscr
+            ld a, $14
+            call pg8
+            ld e, a
+            ld a, $14
+            call os8
+            ld de, -$300
+            bit 7, e
+            jr z, .fx
+            ld de, $300
+.fx:        ld a, $1A
+            call os16
+            ld de, $300
+            ld a, $1C
+            call os16
+            ld hl, .fl
+            ld a, BOSSB
+            call obj_setprg
+.fl:        call is_on_screen0              ; Boss0_HammerFly
+            jp c, obj_kill
+            call obj_addspd
+            jp o_anim
+; IsOnScreen for the object's own place: carry when off
+is_on_screen0:
+            ld a, $12
+            call og16
+            ld b, h
+            ld c, l
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            jp is_on_screen
+
+; ---- an explosion (loc_3A0A16): within 16 px of its place at random; the sound by +0D (1 always, 2+
+; one time in four); gone when its animation ends
+bo_expl:    call rng_next
+            ld a, l
+            and $1F
+            sub $10
+            ld e, a
+            ld d, 0
+            bit 7, a
+            jr z, .x
+            dec d
+.x:         ld a, $12
+            call oadd16
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            call rng_next
+            ld a, h
+            and $1F
+            sub $10
+            ld e, a
+            ld d, 0
+            bit 7, a
+            jr z, .y
+            dec d
+.y:         ld a, $16
+            call oadd16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld e, $18
+            ld a, $14
+            call os8
+            ld hl, EXPL_ANI & $FFFF
+            ld b, EXPL_ANI >> 16
+            call oscr
+            ld de, $1064
+            ld a, $0E
+            call os16
+            ld hl, $15C
+            xor a
+            call o_pal
+            ld a, $0D
+            call og8
+            and a
+            jr z, .s
+            cp 1
+            jr z, .snd
+            call rng_next
+            ld a, l
+            and $22
+            jr nz, .s
+.snd:       ld hl, $8A
+            call snd_play
+.s:         ld hl, .run
+            ld a, BOSSB
+            call obj_setprg
+.run:       call o_anim
+            ret nc
+            jp obj_kill
+
+; ---- Boss0_WreckLoad: the boss's wreck at its place, falling until off the screen
+b0_wreck:   xor a
+            ld e, a
+            ld a, $11
+            call os8
+            ld a, $15
+            call os8
+            call bo_follow
+            ld hl, B0_IDLE & $FFFF
+            ld b, B0_IDLE >> 16
+            call oscr
+            ld de, $1000
+            ld a, $0E
+            call os16
+            ld hl, $12F
+            xor a
+            call o_pal
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld a, $1C
+            call os16
+            ld hl, .run
+            ld a, BOSSB
+            call obj_setprg
+.run:       call is_on_screen0
+            jp c, obj_kill
+            call obj_addspd
+            ld a, $1C
+            ld de, -$80
+            call oadd16
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            jp o_anim
+
+; ---- the escape (loc_3A093A): the Eggmobile as a sprite (record +2A: script +0, palette +4, the face's
+; record +6, +0A 1: straight up), up at 2 px, then off right at 5 px; off the screen: the level's music
+; and camera back (Boss0_EndCamX: one-way to the right), all gone
+bo_escape:  xor a
+            ld e, a
+            ld a, $11
+            call os8
+            ld a, $15
+            call os8
+            xor a
+            call bo_recscr
+            ld de, $1008
+            ld a, $0E
+            call os16
+            ld a, $14
+            call ozf
+            ld a, [hl]
+            and $E7
+            or $10
+            ld [hl], a
+            ld a, 1
+            call pal_rem
+            xor a
+            call pal_rem
+            ld a, $04
+            ld c, 0
+            call bo_recpal
+            ld hl, eggface
+            call o_new
+            jr c, .nf
+            push de
+            ld a, $06
+            call bo_rec
+            pop de
+            ld a, e
+            or $2A
+            ld l, a
+            ld h, d
+            ld a, [pt_buf]
+            ld [hl+], a
+            ld a, [pt_buf + 1]
+            ld [hl+], a
+            ld a, [pt_buf + 2]
+            ld [hl+], a
+            ld [hl], 0
+.nf:        ld de, 0
+            ld a, $1A
+            call os16
+            ld a, $1C
+            call os16
+            ld e, $14
+            ld a, $3D
+            call os8
+            ld hl, .e2
+            ld a, BOSSB
+            jp obj_setprg
+.e2:        ld a, $3D
+            call odec
+            jr nz, .em
+            ld de, $200
+            ld a, $1C
+            call os16
+            ld hl, $B9
+            call snd_play
+            ld a, $0A
+            call bo_rec
+            ld a, [pt_buf]
+            cp 1
+            jr z, .e4
+            ld e, $1E
+            ld a, $3D
+            call os8
+            ld hl, .e3
+            ld a, BOSSB
+            jp obj_setprg
+.e3:        ld a, $3D
+            call odec
+            jr nz, .em
+            ld de, $500
+            ld a, $1A
+            call os16
+            ld de, $80
+            ld a, $1C
+            call os16
+            ld b, $80
+            ld a, $14
+            call oset
+.e4:        ld hl, .e5
+            ld a, BOSSB
+            jp obj_setprg
+.e5:        call is_on_screen0
+            jr nc, .em
+            ld e, $14
+            ld a, $3D
+            call os8
+            ld hl, .e6
+            ld a, BOSSB
+            jp obj_setprg
+.e6:        ld a, $3D
+            call odec
+            jr nz, .em
+            xor a                           ; sub_39D1F6, RestoreBGM, sub_39D0B9, Boss0_EndCamX
+            ld [bgm_lock], a
+            call restore_bgm
+            ld hl, P_SF
+            ld a, [hl]
+            and $E7
+            or $10
+            ld [hl], a
+            ld hl, lim_en
+            res 0, [hl]
+            ld a, [cam_x]
+            ld c, a
+            ld a, [P_X]
+            sub c
+            ld [scr_x], a
+            call bo_kids
+            jp obj_kill
+.em:        call obj_addspd
+            jp o_anim
+
+bow_rom:    ds BOW_LEN                      ; (bow.s, put here by build.py)
+boss_end:
+
+section wram, $C0B9                 ; (after game.s cur_level .. plr_start)
+bo_shp:     ds 3

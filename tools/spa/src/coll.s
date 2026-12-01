@@ -560,6 +560,8 @@ cb_hl:      ds 2
 
 section hram, $FF8C
 hbank:      ds 1
+bo_scy:     ds 1
+bo_shk:     ds 1                            ; (the camera's shake: boss.s)
 
 section hram, $FF90
 c_x:        ds 2

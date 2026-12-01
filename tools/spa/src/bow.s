@@ -1,4 +1,4 @@
-; ---- Sonic Pocket Adventure for Game Boy Color: the boss compositor, run from WRAM 7 at $D300.
+; ---- Sonic Pocket Adventure for Game Boy Color: the boss compositor, run from WRAM 7 at $D340.
 ; The NGPC draws a boss as a tile map on scroll plane 1 over the arena on plane 2; the GBC has one
 ; background, so the cells the boss's map covers get tiles of their own (VRAM bank 1, slots kept for
 ; the boss from the level's start: boss.s bo_lvl), made here each step from the boss's pixels at its
@@ -9,11 +9,11 @@
 ; step), so the H-Blank map copy (view.s) carries them; the tiles go up by one general DMA in the
 ; V-Blank that shows that copy (main.s vbl_isr: bo_flp, bo_vblk -> bw_vbl).
 ; It runs from WRAM so that it can map any ROM bank (the boss's data lies in the level's banks).
-; Assembled on its own at $5300 and moved to $D300 by build.py (relocated); boss.s copies it.
+; Assembled on its own at $5300 and moved to $D340 by build.py (relocated); boss.s copies it.
 
-section bank 1, $5300
-bw_top:     jp bw_build                     ; $D300: the step's overlay (SVBK 7)
-            jp bw_vbl                       ; $D303: the V-Blank's part (SVBK 7)
+section bank 1, $5340
+bw_top:     jp bw_build                     ; $D340: the step's overlay (SVBK 7)
+            jp bw_vbl                       ; $D343: the V-Blank's part (SVBK 7)
 
 ; ---- the step: the overlay for the map at (bw_mx, bw_my) (bw_req: shown), flip bw_flip
 bw_build:
@@ -196,8 +196,7 @@ bw_build:
             ld a, [hl]
             ld [bw_sta + 1], a
             ; the buffer to fill: the one not shown next
-            ld a, [bo_fb7]
-            xor 1
+            xor a                           ; (one buffer: the wait above keeps the flip away from it)
             ld [bw_w], a
             ld hl, BW_BUF
             and a
@@ -593,7 +592,8 @@ bw_remap:   ld a, [bw_e]
 .right:     ld a, [bw_sx]                   ; right part: tile column cc
             ld b, a
             ld a, $FF
-            and a
+            inc b
+            dec b
             jr z, .rm0
 .rm:        srl a
             dec b
@@ -699,14 +699,25 @@ bw_half:    ld c, a
 ; boss's tiles up (one general DMA: buffer bo_fb7 -> the slots); then palettes asked for (bo_v bit 1:
 ; bw_pal 1 normal, 2 hit, 3 the level's back)
 bw_vbl:     ldh a, [bo_flp]
-            and a
-            jr z, .p
+            ld c, a                         ; (C: this V-Blank flipped)
             xor a
             ldh [bo_flp], a
+            ld a, c
+            and a
+            jr z, .p
             ldh a, [bo_v]
             bit 0, a
             jr z, .p
-            ld a, 1
+            bit 2, a                        ; ending (boss.s bo_off) and the flip without the boss:
+            jr z, .dma                      ;   the overlay's end
+            ld a, [bw_np]
+            and a
+            jr nz, .dma
+            ldh a, [bo_v]
+            and $FA
+            ldh [bo_v], a
+            jr .p
+.dma:       ld a, 1
             ldh [rVBK], a
             ld hl, BW_BUF
             ld a, [bo_fb7]
@@ -732,12 +743,19 @@ bw_vbl:     ldh a, [bo_flp]
             ld a, [D_CWH]
             dec a
             ldh [rHDMA5], a
-            ldh a, [rHDMA5]                 ; (the copy done: the CPU waits for a general DMA)
+            ldh a, [rHDMA5]                 ; (the CPU waits for a general DMA)
             xor a
             ldh [rVBK], a
 .p:         ldh a, [bo_v]
             bit 1, a
             ret z
+            ld a, [bw_pal]                  ; (the level's palettes back only with the flip that
+            cp 3                            ;   takes the boss away)
+            jr nz, .pg
+            ld a, c
+            and a
+            ret z
+.pg:        ldh a, [bo_v]
             res 1, a
             ldh [bo_v], a
             ld a, [bw_pal]

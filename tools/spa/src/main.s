@@ -6,6 +6,7 @@ section bank 0, $0040
 section bank 0, $0048
             jp stat_isr
 section bank 0, $0050
+#if T_SAMP
 ; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
 ; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
 samp_isr:   push af
@@ -63,6 +64,76 @@ samp_init:  ld a, T_SAMP
             ld a, 6
             ldh [rTAC], a
             ret
+#else
+samp_init:  ret
+; ---- the boss (boss.s, bow.s; bo_v bit 0: its map composited into the background): the step's
+; overlay (BOW_BUILD, WRAM 7), a map copy every step, and the step's sprites, Sonic's tiles and scroll
+; held for the V-Blank whose flip shows that copy (bo_vblk), so the boss's parts never part
+bo_step:    ldh a, [bo_v]
+            rra
+            ret nc
+            ld a, 7
+            ldh [rSVBK], a
+            call BOW_BUILD
+            ld a, 1
+            ldh [rSVBK], a
+            ld [map_dirty], a
+            ld a, [cam_x]
+            ldh [bo_scx], a
+            ldh a, [bo_shk]
+            ld b, a
+            ld a, [cam_y]
+            add a, b
+            ldh [bo_scy], a
+            ret
+bo_oam:     ldh a, [bo_v]
+            rra
+            jp nc, hram_dma
+            ret
+bo_sprup:   ldh a, [bo_v]
+            rra
+            jp nc, spr_upload
+            ret
+bo_scroll:  ldh a, [bo_v]
+            rra
+            jp nc, set_scroll
+            ret
+bo_vblk:    push bc
+            push de
+            push hl
+            ldh a, [rSVBK]
+            push af
+            ldh a, [rVBK]
+            push af
+            ldh a, [cur_rb]
+            push af
+            ldh a, [bo_flp]
+            and a
+            jr z, .v
+            ldh a, [bo_v]
+            rra
+            jr nc, .v
+            call hram_dma
+            call spr_upload
+            ldh a, [bo_scx]
+            ldh [rSCX], a
+            ldh a, [bo_scy]
+            ldh [rSCY], a
+.v:         ld a, 7
+            ldh [rSVBK], a
+            call BOW_VBL
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            pop af
+            ldh [rVBK], a
+            pop af
+            ldh [rSVBK], a
+            pop hl
+            pop de
+            pop bc
+            ret
+#endif
 section bank 0, $0100
             nop
             jp start
@@ -107,6 +178,43 @@ lcd_off:    ldh a, [rLCDC]
             ret
 
 ; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
+; the level's start (game.s level_load): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1
+; $9000-$97FF: slots 383 down) kept out of the tile cache, nothing shown
+bo_lvl:     xor a
+            ldh [bo_v], a
+            ldh [bo_flp], a
+            ldh [bo_shk], a
+            ld [bo_shp + 2], a
+            ld a, [lvl_bank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [$4F00]
+            dec a
+            ret nz
+            ld a, [$4F03]
+            ld b, a
+            ld a, [$4F04]
+            ld c, a
+            xor a
+.m:         add a, b                        ; CW x CH
+            dec c
+            jr nz, .m
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, SLOT_REF + 383
+.r:         ld [hl], $FF
+            dec hl
+            dec b
+            jr nz, .r
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+; HL -> DE, BC bytes from ROM bank A; the caller's bank (hbank) back
+bo_bcopy:   ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            call memcpy
+            jp rbank
 clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
             ld bc, $0780
             call memclr
@@ -168,7 +276,11 @@ vbl_isr:    push af
             ldh a, [rLCDC]
             xor 8
             ldh [rLCDC], a
-.nf:
+            ld a, 1                         ; (boss.s: the copy that carries the boss is up)
+            ldh [bo_flp], a
+.nf:        ldh a, [bo_v]
+            and a
+            call nz, bo_vblk
             ldh a, [rLCDC]                  ; the HUD's top lines: sprites over the foreground
             res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
             ldh [rLCDC], a
@@ -302,6 +414,9 @@ in_step:    ds 1
 cur_rb:     ds 1                            ; (the ROM bank mapped: interrupts restore it)
 map_fl:     ds 1                            ; 1: the hidden BG map whole once the H-Blank copy ends
 map_bk:     ds 1                            ; the hidden BG map's address high ($98 / $9C; view.s)
+bo_v:       ds 1                            ; the boss (boss.s): bit 0 its map shown, bit 1 palettes due
+bo_flp:     ds 1                            ; (a map flip in this V-Blank)
+bo_scx:     ds 1                            ; (the scroll held for that flip)
 
 section bank 2, $4000
 ; ---- not a Game Boy Color: the message (the game's own font from the ROM, this bank's $7000)

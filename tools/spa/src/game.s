@@ -131,6 +131,7 @@ level_load: xor a
             ld [bgm_cnt], a                 ; (ResetLvlCntrs)
             ld [bgm_lock], a
             call cells_init
+            call bo_lvl                     ; (the boss's VRAM slots kept: main.s)
             call ring_init
             call obj_level_init
             ld hl, hud_load                 ; the HUD (DoHUD_Main) as an object, as the original
@@ -142,7 +143,7 @@ level_load: xor a
             call oam_init
             call bank_plr
             call plr_init
-            call cam_follow
+            call cam_fol0
             call bank0x
             call draw_all
             call lv_flush                   ; (everything, in the V-Blanks)
@@ -183,10 +184,10 @@ game_loop:  call wait_vbl
             call prof_go
             call hd_pause
             call prof_mk
-            call hram_dma                   ; the step's VRAM work, in the V-Blank
+            call bo_oam                     ; the step's VRAM work, in the V-Blank (a boss: main.s bo_vblk)
             call pal_vbl
             call prof_mk
-            call spr_upload
+            call bo_sprup
             call prof_mk
             call fc_upload
             call prof_mk
@@ -195,7 +196,7 @@ game_loop:  call wait_vbl
             call hd_resume
             call prof_mk
             call map_copy                   ; (after every general DMA: one would stop it)
-            call set_scroll
+            call bo_scroll
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
             call prof_mk
@@ -223,6 +224,7 @@ game_loop:  call wait_vbl
             call death_chk
             jr c, .next
             call scroll_cells
+            call bo_step
             ld a, T_REFCHK                  ; (test builds: the slots' counts checked)
             and a
             call nz, ref_chk

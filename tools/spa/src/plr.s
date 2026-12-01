@@ -3740,6 +3740,8 @@ p_death_l:  ld a, [P_YSP]
 cam_follow: ld a, [death]
             and a
             ret nz
+            call plr_lock
+cam_fol0:                                   ; (the level's start: the camera placed, no lock yet)
             ld b, $30
             ld a, [P_SF]
             bit 7, a
@@ -3817,6 +3819,47 @@ cam_follow: ld a, [death]
             ld a, -4
 .ay:        add a, c
             ld [scr_y], a
+            ret
+
+; Plr_LockScrX (byte_6714: every level but Sky Chase and Last Utopia, Game_StartPlay; not Chaotic Space):
+; the player kept 12 .. 148 px from the screen's left edge, stopped there (ground and X speed 0)
+plr_lock:   ld a, [cur_level]
+            add a, LVL_BASE
+            cp 8
+            ret z
+            cp 12
+            ret nc
+            ld a, [P_X]
+            ld hl, cam_x
+            sub [hl]
+            ld e, a
+            ld a, [P_X + 1]
+            inc hl
+            sbc [hl]
+            ld d, a
+            bit 7, d
+            jr nz, .lo
+            and a
+            jr nz, .hi
+            ld a, e
+            cp 12
+            jr c, .lo
+            cp 149
+            ret c
+.hi:        ld c, 148
+            jr .set
+.lo:        ld c, 12
+.set:       ld a, [cam_x]
+            add a, c
+            ld [P_X], a
+            ld a, [cam_x + 1]
+            adc 0
+            ld [P_X + 1], a
+            xor a
+            ld [P_GSP], a
+            ld [P_GSP + 1], a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
             ret
 
 plr_end:
