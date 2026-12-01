@@ -223,6 +223,10 @@ where unseen (the field's fade, black frames), the fade-in's first step sent wit
 wait at close. Fully black frames: field -> menu 4 (was 7; the kept menu 2), menu -> field 3 (was 5), Item / Magic 1,
 Equip / Config 2, Status 3, backs 2, inn 4 (was 10). Fixed: the gradient's first line a line late, the party's sprite lit
 on the black screen at close. Details: `docs/ff3-native.md`.
+FF3, 2026-12-01 (later; owner pointed at my own test pictures): fixed a menu reopened soon after closing showing the
+field's tiles in its names (an H-Blank DMA run overflowed its 7-bit length; tiles not resent after the field overwrote
+VRAM) and the member-choice hand off the screen's edge (now visible, the command hand parked). Field -> menu is 5 black
+frames with every tile really sent (the 4 reported before relied partly on tiles never sent); menu -> field 2.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

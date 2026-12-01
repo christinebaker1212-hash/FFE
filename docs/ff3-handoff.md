@@ -54,6 +54,12 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 ## Task list (current, 2026-11-29)
 
+### Done 2026-12-01, later (see docs/ff3-native.md, "bugs the owner pointed out")
+- Menu reopened soon after closing showed field tiles in its names (H-Blank run length overflow; tiles unchanged in
+  U_BUF not resent after the field overwrote VRAM); member-choice hand on screen with the command hand parked.
+  Black frames: field -> menu 5 (kept 2), close 2, Item / Magic 1, Equip / Config 2, Status 3, backs 2, world close 6.
+  Next: world-map close (vehicle tiles), field -> menu's draw, Save (9) / Bestiary / title on the blocking fade.
+
 ### Done 2026-12-01 (see docs/ff3-native.md, "black frames down again")
 - H-Blank DMA for menu tiles / rows / pictures where unseen, the fade-in's first step sent with the view, fades on
   the whole colour, no wait at close. Black frames: field -> menu 4 (kept menu 2), menu -> field 3, Item / Magic 1,

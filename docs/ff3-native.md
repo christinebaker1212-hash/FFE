@@ -807,3 +807,20 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     line writes in step, the strict Lot Check checker 0, world-map open / close and the inn (test builds).
   - Left: the main menu's first draw (~8 frames of text / outlines CPU) still sets field -> menu (4); Status's draw
     (3); the shops; Save / Bestiary / title on the blocking fade.
+- **2026-12-01 (later): bugs the owner pointed out in my own test pictures** ("you should know better than to print this
+  screenshot and not notice anything"):
+  - **A menu opened again soon after closing showed the field's tiles in its names** (the shop map: rows of the
+    first two members replaced by the people's sprite tiles). Two faults: an H-Blank run of 17 bytes is 136 blocks,
+    which overflowed HDMA5's 7-bit length - 8 blocks went and 17 bytes were marked sent (runs are now 16 bytes at
+    most); and a view drawn from the field sends only the tiles whose pixels changed in U_BUF, while the field's
+    people's tiles had gone over the pool in VRAM bank 1 at the close - the plain send from the field now marks all
+    of bank 1's pool. Cost: field -> main menu 5 black frames (4 before, partly from tiles that were never sent).
+  - **The member-choice hand** (Magic / Equip / Status / Job / Order) sat off the screen's left edge (6 pixels of its
+    fingertip showed); its fingertip now goes 4 pixels into a front-row picture's margin, and the command's hand
+    stays parked at the command, as FF1's main menu.
+  - Also: the field's sprite tiles go into the 8 x 16 mirror during the close's fade (WRAM only).
+  - Checked: the reopen on the shop map frame by frame; end screens (Order differs: the hands), DMA windows, strict
+    Lot Check checker 0, menu tour, world map close, shop / inn. My test helpers had pressed Start with every
+    "right" (the key names were spelt out letter by letter) - fixed; the test pictures behind this were read again.
+  - Black frames now (Altar Cave): field -> menu 5, the kept menu 2, menu -> field 2; Item / Magic 1, Equip 2,
+    Status 3, Config 2, backs 2; inn 4; shop open 3, exit 2; world-map close 6 (its vehicles' tiles at black).
