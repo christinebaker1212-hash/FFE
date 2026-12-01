@@ -2217,11 +2217,13 @@ spr4:       ld [f_tb], a
             dec a
             cp c
             jr c, .skip
-            ld a, [f_wbot]                  ; (behind the banner: hidden)
+            ld a, [f_wbot]                  ; (behind the banner: hidden; 0 no banner)
+            and a
+            jr z, .vis
             dec a
             cp c
             jr nc, .skip
-            ld a, c                         ; visible on the Game Boy screen? NES y 32-190, x 33-199
+.vis:       ld a, c                         ; visible on the Game Boy screen? NES y 32-190, x 33-199
             cp 32
             jr c, .skip
             cp 191
@@ -3339,11 +3341,13 @@ ev_next1:   ld a, [ev_rep]
 .a:         ld a, 1
             jr ev_adv
 
-ev_step:    xor a
+ev_step:    ld a, [f_ev]                    ; (the pressed direction is cleared as FF2's 03/A006 does,
+            cp 1                            ;   when a command runs: not on a $F9 frame, where the
+            jr z, .s                        ;   party keeps walking a step more, as on the NES)
+            xor a
             ld [ev_dir], a
             ld a, [f_ev]
             cp 1
-            jr z, .s
             ret c
             call fcall                      ; (event types 2-6: evx.s)
             db EVX_BANK
@@ -3357,7 +3361,7 @@ ev_step:    xor a
             call ev_byte
             cp $F9
             jr nz, .cmd
-            ld c, 1                         ; $F9: repeat the next command (count - 1 more times)
+            ld c, 1                         ; $F9: the command before again, count - 1 more times
             call ev_byte
             dec a
             ld [ev_rep], a
@@ -3367,7 +3371,9 @@ ev_step:    xor a
             ld c, 1
             call ev_byte
             ld [ev_par], a
-.run:       ld a, [ev_cmd]
+.run:       xor a
+            ld [ev_dir], a
+            ld a, [ev_cmd]
             cp $C0
             jp c, ev_npc
             cp $D0

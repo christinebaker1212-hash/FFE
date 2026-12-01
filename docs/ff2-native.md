@@ -625,3 +625,15 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   strips, one swing per hit and the walk-in would each replace something FF2 does in its own way (rule 1, FF2's
   identity first). What did carry over is in 2b (B1 / B2): A held, line colours, the names window with counts,
   remembered targets, Auto Retarget, paged results. SELECT showing another member stays out (owner: no).
+- **Owner's report (2026-12-01): field sprites invisible, the opening broken.** Two faults, both found by playing
+  the release ROM from New Game and comparing with the NES (cynes, FF2's own input; the NES name entry refuses
+  a name equal to an earlier one, 0E/B5D3):
+  - Every field sprite (the party, people) was hidden: the place-name banner's cut (`f_wbot`, sprites above its
+    line hidden) took 0, "no banner", as "hide everything". Now 0 skips the test. Present since the banner.
+  - Every scripted walk lost one step after each repeat (`$F9`): FF2's 03/A006 clears the pressed direction
+    only when a command runs, so on the frame that reads `$F9` the party keeps walking one step more; ours
+    cleared it every frame. In the opening Firion stopped one cell short of the throne room's stairs, his steps
+    up met the wall, and Hilda spoke to him in the corridor. Now cleared as FF2 does. The opening's script now
+    matches the NES at all 29 command positions (map and cell), ending before Hilda's throne (map 4, 7, 20), on
+    Color, plain Game Boy and SGB (strict checker 0). The earlier story checks teleported between scenes, which
+    is why neither showed.
