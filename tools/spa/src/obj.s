@@ -13,8 +13,6 @@ section bank 0, ring_end
 ; 28 objects (WRAM 4 $D100 + $80 n), LvlObjFlags (WRAM 4 $D000), the sprite requests ($DF00);
 ; they run with WRAM 4 mapped.
 
-OBJS       = $D100
-NOBJ       = 28
 LVLOBJF    = $D000
 SPRQ       = $DF00          ; (WRAM 4) the step's sprite requests: sprite (2), x (2), y (2), flags,
 SPRQ_MAX   = 30             ;   palette (8 bytes)

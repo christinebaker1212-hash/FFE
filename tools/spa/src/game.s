@@ -150,6 +150,8 @@ level_load: xor a
             call spr_build
             call hram_dma
             call spr_upload
+            ld a, $9C                       ; (the BG map shown: $9800; copies into $9C00 first)
+            ldh [map_bk], a
             ld a, 72                        ; the line interrupt for the attributes copy
             ldh [rLYC], a
             ld a, $40

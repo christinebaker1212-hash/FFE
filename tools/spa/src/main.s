@@ -109,12 +109,6 @@ lcd_off:    ldh a, [rLCDC]
 clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
             ld bc, $0780
             call memclr
-            ld hl, $C780                    ; (its free part marked: tests read how deep it went)
-.s:         ld a, $A5
-            ld [hl+], a
-            ld a, l
-            cp $F0
-            jr nz, .s
             ld hl, $C800
             ld bc, $0800
             call memclr
@@ -159,6 +153,21 @@ vbl_isr:    push af
             ldh a, [vbl_cnt]
             inc a
             ldh [vbl_cnt], a
+            ldh a, [map_fl]                  ; the hidden BG map whole (view.s map_copy): shown
+            and a
+            jr z, .nf
+            ldh a, [rHDMA5]
+            bit 7, a
+            jr z, .nf
+            xor a
+            ldh [map_fl], a
+            ldh a, [map_bk]
+            xor $98 ^ $9C
+            ldh [map_bk], a
+            ldh a, [rLCDC]
+            xor 8
+            ldh [rLCDC], a
+.nf:
             ldh a, [rLCDC]                  ; the HUD's top lines: sprites over the foreground
             res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
             ldh [rLCDC], a
@@ -276,8 +285,26 @@ read_pad:   ld a, $20
             ldh [pad], a
             ret
 
-; ---- not a Game Boy Color: the message (the game's own font from the ROM, bank 2 $7000)
-not_cgb:    ld sp, $C800
+; ---- not a Game Boy Color: the message (bank 2, with the font it uses)
+not_cgb:    ld a, 2
+            ld [MBC5_BANKL], a
+            jp ncg_b2
+main_end:
+
+section hram, $FF80
+vbl_cnt:    ds 1
+pad:        ds 1
+pad_new:    ds 1
+vbl_last:   ds 1
+lag_n:      ds 1
+in_step:    ds 1
+cur_rb:     ds 1                            ; (the ROM bank mapped: interrupts restore it)
+map_fl:     ds 1                            ; 1: the hidden BG map whole once the H-Blank copy ends
+map_bk:     ds 1                            ; the hidden BG map's address high ($98 / $9C; view.s)
+
+section bank 2, $4000
+; ---- not a Game Boy Color: the message (the game's own font from the ROM, this bank's $7000)
+ncg_b2:     ld sp, $C800
             call lcd_off
             ld a, 2
             ldh [cur_rb], a
@@ -318,13 +345,3 @@ not_cgb:    ld sp, $C800
 .s:         halt
             jr .s
 ncg_txt:    db "This Game Pak works", 1, "only on the Game Boy", 1, "Color.", 0
-main_end:
-
-section hram, $FF80
-vbl_cnt:    ds 1
-pad:        ds 1
-pad_new:    ds 1
-vbl_last:   ds 1
-lag_n:      ds 1
-in_step:    ds 1
-cur_rb:     ds 1                            ; (the ROM bank mapped: interrupts restore it)

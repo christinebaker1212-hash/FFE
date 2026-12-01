@@ -64,3 +64,5 @@ RM         = 4                     ;   (a line may come up to RM - 1 steps late 
 SLOT_REF   = $D400
 MAPT       = $C800                 ; the BG map's mirror (view.s): tiles, attributes (bit 4: counted)
 MAPA       = $CC00
+OBJS       = $D100
+NOBJ       = 28

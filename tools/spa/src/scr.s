@@ -380,6 +380,8 @@ scr_load:   push hl
             ldh [rSCX], a
             ldh [rSCY], a
             ldh [rIF], a
+            ldh [map_fl], a                  ; (no level map copy to show: main.s vbl_isr)
+            ld [hd_attr], a
             ld a, HUD_TOP                   ; (the sound's line interrupt, as in the levels)
             ldh [rLYC], a
             ld a, $40

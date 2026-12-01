@@ -398,7 +398,49 @@ ring_coll:  ld a, [death]
             call add_rings
             ld hl, $9A                      ; (Ring)
             call snd_play
+            call ring_spk
             jr redo4
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+; sub_39C924: the sparkle (RingSparkles) on the 16 x 16 the player's centre is in (sub_39CAA3), when
+; more than 6 object slots are free (GetRemObjSlots)
+ring_spk:   ld a, 4
+            ldh [rSVBK], a
+            ld hl, OBJS
+            ld bc, $80
+            ld de, NOBJ << 8
+.l:         ld a, [hl+]
+            or [hl]
+            dec hl
+            jr nz, .u
+            inc e
+.u:         add hl, bc
+            dec d
+            jr nz, .l
+            ld a, e
+            cp 7
+            jr c, .x
+            ld hl, ring_sparkle
+            ld a, OBJB
+            call obj_new
+            jr c, .x
+            ld hl, $12
+            add hl, de
+            ld a, [P_X]
+            and $F0
+            or 8
+            ld [hl+], a
+            ld a, [P_X + 1]
+            ld [hl], a
+            ld hl, $16
+            add hl, de
+            ld a, [P_Y]
+            and $F0
+            or 8
+            ld [hl+], a
+            ld a, [P_Y + 1]
+            ld [hl], a
 .x:         ld a, 1
             ldh [rSVBK], a
             ret

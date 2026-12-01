@@ -123,7 +123,7 @@ g51p       = SND_G + 125           ; (a volume or pan changed: every channel upd
 
 TICKS_PF   = $041A                 ; timer ticks a Game Boy frame (8.8): the NGPC timer, 6.144 MHz / 256 / 98 = 244.9 a second
 
-section bank 0, $3E00
+section bank 0, $3E40
 ; ---- the game's side (any bank): queue a request
 ; snd_play HL = sound ID (the game's: $20-$7E music, $80-$1FF effects, +$200 stops one, $7F stops
 ; the music, $00-$1F fade / tempo, $8080-$8086 mute / unmute / stop the effects)

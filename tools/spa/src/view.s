@@ -1530,7 +1530,10 @@ map_gdma:   xor a
             ret
 
 ; in the V-Blank: a changed mirror copied during the coming frame by H-Blank DMA (tiles now,
-; attributes from the line 72 interrupt)
+; attributes from the line 72 interrupt) into the hidden one of the two BG maps ($9800 / $9C00:
+; map_bk); the next V-Blank after both copies shows it (main.s vbl_isr: LCDC bit 3), so a changed cell
+; never shows its new tile with its old attributes for a frame (the map is drawn RM cells ahead of
+; the view: the frame's delay never shows)
 map_copy:   ld a, [map_dirty]
             and a
             ret z
@@ -1539,13 +1542,14 @@ map_copy:   ld a, [map_dirty]
             ret nz
             xor a
             ld [map_dirty], a
+            ldh [map_fl], a                  ; (into the hidden map: shown once whole, vbl_isr)
             ldh [rVBK], a
             di                              ; (no line interrupt between the DMA registers)
             ld a, high(MAPT)
             ldh [rHDMA1], a
             xor a
             ldh [rHDMA2], a
-            ld a, $98
+            ldh a, [map_bk]
             ldh [rHDMA3], a
             xor a
             ldh [rHDMA4], a
@@ -1600,7 +1604,7 @@ hd_resume:  ld a, [hd_rem]
             ldh [rHDMA1], a
             ld a, l
             ldh [rHDMA2], a
-            ld a, $98
+            ldh a, [map_bk]
             add a, h
             ldh [rHDMA3], a
             ld a, l
@@ -1653,12 +1657,14 @@ stat_isr:   push af
             ldh [rHDMA1], a
             xor a
             ldh [rHDMA2], a
-            ld a, $98
+            ldh a, [map_bk]
             ldh [rHDMA3], a
             xor a
             ldh [rHDMA4], a
             ld a, $80 | 63
             ldh [rHDMA5], a
+            ld a, 1                         ; (the hidden map whole when this ends: vbl_isr shows it)
+            ldh [map_fl], a
 .x:         pop af
             reti
 

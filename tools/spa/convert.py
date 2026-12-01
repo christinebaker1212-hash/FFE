@@ -127,15 +127,36 @@ class Level:
             self.colsets[key] = frozenset(c for row in px for c in row)
         return self
 
+    RING_PAL = False
+    REFINE = 30                                 # refinement rounds (_refine)
+    RING_W = 4                                  # (a ring pixel's error counts this much more)
+
     def pack_palettes(self, npal=8):
         """8 palettes of 4 colours, by agglomerative clustering of the cells' colour sets: each
         cluster weighs its colours by pixels drawn (cells x uses); two clusters whose colours fit 4
         merge for free (the most shared colours first); then, while more than npal remain, the pair
         whose merge costs least (its 4 most-drawn colours kept, the others' pixels x distance to
         the nearest kept)"""
+        # the rings (as the NGPC: white, yellow, dark gold) get a palette of their own with the colour
+        # most often behind them; the ring cells over it alone then show exactly
+        ringpal = None
+        rings = getattr(self, 'rings', ())
+        if rings and getattr(self, 'RING_PAL', False):
+            rc = set(self.p1[(rings[0][0] >> 9) & 15])
+            bg = Counter()
+            for k in rings:
+                for row in self.cells[k]:
+                    for c in row:
+                        if c not in rc:
+                            bg[c] += self.uses[k]
+            if bg:
+                ringpal = sorted(rc | {bg.most_common(1)[0][0]})
+                npal -= 1
         cw = defaultdict(Counter)                  # colour set -> colour -> pixels drawn
         for key, px in self.cells.items():
             s = self.colsets[key]
+            if ringpal and s <= set(ringpal):
+                continue
             for row in px:
                 for c in row:
                     cw[s][c] += self.uses[key]
@@ -175,6 +196,8 @@ class Level:
             clusters[i] = clusters[i] + clusters[j]
             del clusters[j]
         self.pals = [sorted(c for c, _ in w.most_common(4)) for w in clusters]
+        if ringpal:
+            self.pals.append(ringpal)
         self.cell_pal = {}
         for key, s in self.colsets.items():
             exact = [i for i, p in enumerate(self.pals) if s <= set(p)]
@@ -184,7 +207,79 @@ class Level:
                 cnt = Counter(c for row in self.cells[key] for c in row)
                 self.cell_pal[key] = min(range(len(self.pals)), key=lambda i: sum(
                     n * min(dist(c, k) for k in self.pals[i]) for c, n in cnt.items()))
+        if getattr(self, 'REFINE', Level.REFINE):
+            Level._refine(self)
         return self
+
+    def _refine(self):
+        """the packed palettes improved: a local search (one colour of one palette swapped for another
+        colour the level uses, kept when the level's total error drops; cells then on the palette
+        drawing them closest), k-means rounds between. Error: pixels x uses x the colour distance; a
+        ring's pixels weigh RING_W more (the NGPC's ring colours where a cell allows)"""
+        import numpy as np
+        from itertools import combinations
+        rings = set(getattr(self, 'rings', ()))
+        keys = list(self.cells)
+        cols = sorted({c for k in keys for c in self.colsets[k]} | {c for p in self.pals for c in p})
+        ci = {c: i for i, c in enumerate(cols)}
+        D = np.array([[dist(a, b) for b in cols] for a in cols], dtype=np.float64)
+        W = np.zeros((len(keys), len(cols)))
+        for r, k in enumerate(keys):
+            w = self.uses[k] * (getattr(self, 'RING_W', 1) if k in rings else 1)
+            for row in self.cells[k]:
+                for c in row:
+                    W[r, ci[c]] += w
+        pals = [[ci[c] for c in p] for p in self.pals]
+
+        def perr(p):                                # each cell's error drawn by palette p
+            return W @ D[:, p].min(axis=1)
+        E = np.stack([perr(p) for p in pals], axis=1)
+        total = E.min(axis=1).sum()
+        used = np.nonzero(W.sum(axis=0))[0]
+        improved = True
+        rounds = 0
+        while improved and rounds < getattr(self, 'REFINE', Level.REFINE):
+            improved = False
+            rounds += 1
+            for i in range(len(pals)):
+                others = np.delete(E, i, axis=1).min(axis=1) if len(pals) > 1 else np.full(len(keys), np.inf)
+                for slot in range(len(pals[i])):
+                    best = None
+                    for c in used:
+                        if c in pals[i]:
+                            continue
+                        p = pals[i][:slot] + [c] + pals[i][slot + 1:]
+                        e = perr(p)
+                        t = np.minimum(others, e).sum()
+                        if t < total - 1e-6 and (best is None or t < best[0]):
+                            best = (t, p, e)
+                    if best:
+                        total, pals[i], E[:, i] = best[0], best[1], best[2]
+                        improved = True
+            # k-means: each palette's best 4 colours for the cells it now draws
+            a = E.argmin(axis=1)
+            for i in range(len(pals)):
+                m = a == i
+                if not m.any():
+                    continue
+                agg = W[m].sum(axis=0)
+                cand = list(np.argsort(-agg)[:12])
+                cand = [c for c in cand if agg[c] > 0] or pals[i]
+                k = min(4, len(cand))
+                bp = min(combinations(cand, k), key=lambda p: agg @ D[:, list(p)].min(axis=1))
+                e = perr(list(bp))
+                E2 = E.copy()
+                E2[:, i] = e
+                t = E2.min(axis=1).sum()
+                if t < total - 1e-6:
+                    total, pals[i], E = t, list(bp), E2
+                    improved = True
+        self.pals = [sorted(cols[c] for c in p) for p in pals]
+        self.cell_pal = {}
+        for r, key in enumerate(keys):
+            s = self.colsets[key]
+            exact = [i for i, p in enumerate(self.pals) if s <= set(p)]
+            self.cell_pal[key] = exact[0] if exact else int(E[r].argmin())
 
     def priority(self):
         """the GBC's BG priority for the foreground: a cell with plane-1 pixels gets it (its colours
