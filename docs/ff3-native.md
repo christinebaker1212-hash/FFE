@@ -953,3 +953,9 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     paying 5 of 100, a Classic Fire one charge, the screens in all three modes; strict checker 0; Lot Check 13/13.
     Owner's rules followed: FF3's per-level charges stay the record (job changes and level ups as FF3); the DS
     data and FF1's costs live in the repository as tables; no game data added.
+  - Section 1, checked or built (2026-12-01): typewriter text (A doubles it, Text Speed: there) now with FF1's soft
+    click every second letter (`text.s tw_inc`, bank 0: CODE6 is full); the box opens at once (it did) with the cursor
+    sound at the open and each page; pages: FF3's balanced paragraphs plus FF1's rule against a one-line page after a
+    full one (`text.py pages`); people facing the party: FF3's own rule kept (those with movement type & $30 = 0 turn,
+    event.s); the place-name banner: FF3's own map titles kept; rows ahead: FF3's 32 x 32 ring already draws them out of
+    view (walk checked); play time: not yet (bank 0 has ~20 bytes; it needs a frame counter in the V-Blank).
