@@ -47,6 +47,7 @@ bs_tt:      ds 1            ;   the target kind asked (0 fight)
 bs_tmp:     ds 1            ; the names window: the first item of a name
 bs_mc:      ds 4            ; each member's last command (Cursor Memory)
 bs_mt:      ds 4            ;   and last monster targeted ($FF none)
+bs_gl:      ds 1            ; the results page's growth lines so far (1-3)
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -2854,10 +2855,20 @@ bs_growmsg: call bs_mwin
             xor a
             ld hl, bs_line
             call bs_mline
+            xor a                           ; (pages: the name, then up to three of FF2's growth
+            ld [bs_gl], a                   ;   lines, FF1's one results window)
 .m:         ld a, [z_AD]
             and a
+            jr nz, .mm
+            ld a, [bs_gl]                   ; (the last page shown)
+            and a
             jp z, bs_party
-            dec a
+            call bs_wup
+            ld a, [z_AB]
+            ld b, a
+            call bs_wait
+            jp bs_party
+.mm:        dec a
             ld [z_AD], a
             ld e, a
             ld d, 0
@@ -2887,21 +2898,64 @@ bs_growmsg: call bs_mwin
             call bs_sid
             pop de
             call bs_cat
-            ld hl, smap + 32 * (BS_WROW + 3) + 1  ; (line 2's cells blank first)
+            ld hl, bs_gl                    ; the next line of the page
+            inc [hl]
+            ld a, [hl]
+            ld hl, bs_line
+            call bs_mlinec
+            ld a, [bs_gl]
+            cp 3
+            jr c, .m
+            call bs_wup                     ; (a full page: held, then its lines cleared)
+            ld a, [z_AB]
+            ld b, a
+            call bs_wait
+            call bs_gclr
+            xor a
+            ld [bs_gl], a
+            jr .m
+; the results page's lines 1-3 cleared (cells blank, their texts dropped)
+bs_gclr:    ld c, BS_WROW + 2
+.r:         push bc
+            ld l, c
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, smap + 1
+            add hl, de
             ld b, 18
             ld a, T_BLANK
 .bl:        ld [hl+], a
             dec b
             jr nz, .bl
-            call bs_mclr2
-            ld a, 2
-            ld hl, bs_line
-            call bs_mlinec
-            call bs_wup
-            ld a, [z_AB]
+            pop bc
+            push bc
+            ld a, [dl_n]
+            and a
+            jr z, .nx
             ld b, a
-            call bs_wait
-            jr .m
+            ld hl, dl + 2
+.l:         ld a, [hl]
+            cp c
+            jr nz, .n
+            dec hl
+            dec hl
+            ld [hl], 0
+            inc hl
+            inc hl
+.n:         ld de, 8
+            add hl, de
+            dec b
+            jr nz, .l
+.nx:        pop bc
+            inc c
+            ld a, c
+            cp BS_WROW + 5
+            jr nz, .r
+            ret
 bs_mclr2:   ld a, [dl_n]                    ; (line 2's text dropped)
             and a
             ret z

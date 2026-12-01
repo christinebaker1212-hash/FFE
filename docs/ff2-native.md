@@ -563,3 +563,7 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   standing monster instead (Fight: the front row only, FF2's rule; spells: any). Members and all-target
   actions are untouched. Checked: Maria's Fight after the Wererat fell: "Had no effect" off, a hit on the
   other Wererat on. Return to Default keeps it.
+- **B2, results** (FF1 item 18's one results window; FF2's growth messages decide): every one of FF2's growth
+  messages is still shown, now in pages: the member's name on the first line and up to three of its growth
+  lines under it, each page held for the message time (Battle Speed), then the next. Gil and items found keep
+  their own lines before and after.
