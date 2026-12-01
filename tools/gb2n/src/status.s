@@ -9,7 +9,9 @@
 section wram, $D5A0
 st_k:       ds 1            ; member shown
 st_off:     ds 2            ; st_row: the record-2 offset, the row
-stat_prev:  ds 4 * 6        ; base stats at the last battle's start (the battle sets them; 0: none)
+section wram, $C5A0           ; (not under the battle's random table)
+stat_prev:  ds 4 * 6        ; base stats at the last battle's start (battle_go sets them; 0: none)
+st_h:       ds 2            ; the hands' weapon types (their skills shown even unused)
 
 section bank 1, $5800
 ; A = member: the Status screens until B
@@ -171,11 +173,21 @@ st_stats:   ld b, 0
             ld a, c
             cp 6
             jr nz, .s
-            ld hl, st_leg                   ; the legend
+            ld c, 5                         ; the legend, when a stat rose
+.lg:        push bc
+            call st_rose
+            pop bc
+            jr nz, .lgy
+            dec c
+            bit 7, c
+            jr z, .lg
+            jr .lgn
+.lgy:       ld hl, st_leg
             ld b, 8
             ld c, 15
             ld a, S_DIM | S_COND
             call tx
+.lgn:
             ld hl, st_btl                   ; Battle
             ld b, 88
             ld c, 7
@@ -265,6 +277,29 @@ gl_n8:      ld l, a
             ld h, 0
             jp gl_num
 
+; A = a hand's item -> its weapon type (bare: 0, the fist; not a weapon: $FF); HL kept
+st_htype:   and a
+            ret z
+            cp $30
+            jr nc, .w
+            ld a, $FF
+            ret
+.w:         push hl
+            sub $30
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de                      ; 9 x index
+            ld de, PR_WEAPON
+            add hl, de
+            ld a, PROP_BANK
+            call far_byte
+            pop hl
+            ret
 ; Z unless stat C of member st_k rose since stat_prev (0 = no snapshot)
 st_rose:    ld a, [st_k]
             ld l, a
@@ -319,6 +354,15 @@ st_skills:  ld b, 0
             call tx
             ld a, 8
             ld [st_off + 1], a              ; (the next row)
+            call rec_ptr0                   ; the hands' weapon types (record 1 + $1C, $1D)
+            ld de, $1C
+            add hl, de
+            ld a, [hl+]
+            call st_htype
+            ld [st_h], a
+            ld a, [hl]
+            call st_htype
+            ld [st_h + 1], a
             ld c, 0
 .k:         push bc
             call rec_ptr0                   ; skill k: level 0-based $6200 + 2 k, exp
@@ -329,7 +373,15 @@ st_skills:  ld b, 0
             ld l, a
             ld a, [hl+]
             or [hl]
-            jr z, .nk
+            jr nz, .sh
+            ld a, c                         ; (unused, but a weapon of that type in hand)
+            ld hl, st_h
+            cp [hl]
+            jr z, .sh
+            inc hl
+            cp [hl]
+            jr nz, .nk
+.sh:
             ld a, [st_off + 1]
             cp 15
             jr nc, .nk                      ; (7 rows at most)

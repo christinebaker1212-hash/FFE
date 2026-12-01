@@ -19,9 +19,7 @@
 ;   armour byte 3 OR the shields' byte 5 (weapon index 1-9); spell penalty $612F = armour byte 2 +
 ;   main byte 4 + off byte 4 (16 bits, $FF when over).
 
-PROP_BANK  = 5              ; bank with FF2's equipment tables (build.py: ROM bank 12 $8000-$8359)
-PR_ARMOR   = $4000          ;   armour, 6 bytes each
-PR_WEAPON  = $40F6          ;   weapons, 9 bytes each
+; (PROP_BANK, PR_ARMOR, PR_WEAPON: core.s)
 
 section wram, $D800
 eq_k:       ds 1            ; member

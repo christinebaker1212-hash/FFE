@@ -23,6 +23,10 @@ PT_M       = $D306
 PT_H       = $D307
 WL_MAX     = 12             ; windows recorded per screen (ui.s, grad.s)
 
+PROP_BANK  = 5              ; bank with FF2's equipment tables (build.py: ROM bank 12 $8000-$8359)
+PR_ARMOR   = $4000          ;   armour, 6 bytes each
+PR_WEAPON  = $40F6          ;   weapons, 9 bytes each
+
 section wram, $C000
 smap:       ds 32 * 18      ; the screen being built: tile ids (rows of 32, 20 used)
 section wram, $C300

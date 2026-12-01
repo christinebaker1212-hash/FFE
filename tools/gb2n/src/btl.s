@@ -189,6 +189,22 @@ battle_go:  ld [b_id], a
             call memset
             xor a
             ld [b_end], a
+            ld hl, save_page + $110         ; the base stats now (Status: what rose in this battle)
+            ld de, stat_prev
+            ld c, 4
+.ps1:       ld b, 6
+.ps2:       ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .ps2
+            ld a, l
+            add a, 64 - 6
+            ld l, a
+            jr nc, .ps3
+            inc h
+.ps3:       dec c
+            jr nz, .ps1
             call bt_rng
             call bt_props
             ld hl, b_mid                    ; (the Bestiary: these monsters met)
