@@ -262,17 +262,13 @@ apply directly.
 The owner wants the 攻略法 ("strategy") notes of cour89.com/ff3/monsters/ translated into English for the
 Bestiary, with credit to the site ("I really quite like their work"). The site has 197 monster pages
 (`/ff3/monsters/001.php` .. `197.php`), each with a short strategy paragraph.
-- **The translations are the site author's text, so they stay out of the repository** until the author
-  says yes. The owner may ask them through the site's mail link.
-  - They live in `roms/ff3_strategy.json` (git-ignored, beside the ROMs: monster id -> English, with the
-    page number), made in a work session.
-  - The build reads that file if it is there and leaves the Strategy page out if not, as the GBA ROM works
-    for FF1's post-game.
-  - If the author gives permission, the file can move into the repository.
-- **Credit, in the repository now:**
-  - `docs/credits.md`: "Bestiary strategy notes: translated from the 攻略法 sections of ファイナルファンタジー3
-    完全攻略 (cour89.com/ff3/monsters/), with thanks.";
-  - the same credit on the Bestiary's Strategy page in the game.
+- **Permission:** the site's author agreed (2026-12-01, `docs/credits.md` quotes the reply): translate as
+  suits the project, credited. The translations go into the repository as `tools/gb3n/strategy_en.py`
+  (monster id -> English text, the source page number, a note for any change).
+- **Credit:**
+  - `docs/credits.md` (done);
+  - the Bestiary's Strategy page in the game: "Strategy: cour89.com FF3 完全攻略, translated with
+    thanks" (in the font's Latin letters: "cour89.com").
 - **Translate faithfully,** then fit to the Game Boy:
   - keep the author's advice and tone, in plain English;
   - use the project's English names for monsters, spells, items, jobs and places (`docs/glossary-ff3.md`,
@@ -290,6 +286,8 @@ Bestiary, with credit to the site ("I really quite like their work"). The site h
   - A on a met monster's entry opens its Strategy page, beside FF1-style detail facts (spells / skills,
     inflicts, found);
   - the text is laid out by the build to the small font's width, with pages if it runs long;
-  - a ROM bank of its own.
+  - a ROM bank of its own;
+  - the translations are the site's, not game data, so they live in the repository like the Modern MP
+    tables.
 - **Checked:** every page shows on the Color and fits its window; weaknesses and spells named in a tip
   match the ROM's data (the build asserts them); strict checker and VRAM / OAM checker 0.
