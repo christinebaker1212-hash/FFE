@@ -45,6 +45,8 @@ bs_wlh:     ds 2            ; the windows shown (a sum of the window list: bs_wu
 bs_nw:      ds 1            ; targeting: the names window shown in place of the commands
 bs_tt:      ds 1            ;   the target kind asked (0 fight)
 bs_tmp:     ds 1            ; the names window: the first item of a name
+bs_mc:      ds 4            ; each member's last command (Cursor Memory)
+bs_mt:      ds 4            ;   and last monster targeted ($FF none)
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -1759,8 +1761,8 @@ bs_command: ld a, [z_9E]
             jr nz, .skip
             ld a, [z_9E]                    ; a step forward
             call bs_step
-            xor a
-            ld [bs_k], a
+            call bs_mem                     ; (Cursor Memory: the member's last command, FF1's rule;
+            ld [bs_k], a                    ;   else Fight, FF2's start)
             call bs_cmdwin
 .in:        call bs_cmdhand
             call wait_frame
@@ -1780,7 +1782,13 @@ bs_command: ld a, [z_9E]
 .s:         and 3
             ld [bs_k], a
             jr .in
-.a:         ld a, [bs_k]
+.a:         ld a, [z_9E]                    ; (remembered)
+            ld e, a
+            ld d, 0
+            ld hl, bs_mc
+            add hl, de
+            ld a, [bs_k]
+            ld [hl], a
             and a
             jr z, .fight
             cp 1
@@ -1951,6 +1959,7 @@ bs_target:  ld [bs_tt], a
             jr z, .ff
 .fs:        ld a, c
             ld [bs_td], a
+            call bs_tmem
             jr .loop
 .nf:        cp 1
             jr nz, .mon
@@ -1967,6 +1976,7 @@ bs_target:  ld [bs_tt], a
             jr nz, .mf
 .ms:        ld a, c
             ld [bs_td], a
+            call bs_tmem
 .loop:      call bs_tnames                  ; (on the monsters: their names window, FF1's rule)
             call bs_thand
             call wait_frame
@@ -2090,6 +2100,15 @@ bs_target:  ld [bs_tt], a
             ld a, $08
             jr .set
 .am:        ld a, [bs_td]
+            push af                         ; (remembered: a single monster)
+            ld e, a
+            ld a, [z_9E]
+            ld c, a
+            ld b, 0
+            ld hl, bs_mt
+            add hl, bc
+            ld [hl], e
+            pop af
             bit 7, a
             jr z, .am1
             ld a, $08
@@ -3622,4 +3641,45 @@ bs_ncount:  ld e, a
 .n:         dec b
             jr nz, .l
             ld a, e
+            ret
+
+; Cursor Memory (Config, on by default): member z_9E's last command -> A (0 Fight when off or new)
+bs_mem:     ld a, [CF_FLAGS]
+            bit 0, a
+            ld a, 0
+            ret nz
+            ld a, [z_9E]
+            ld e, a
+            ld d, 0
+            ld hl, bs_mc
+            add hl, de
+            ld a, [hl]
+            and 3
+            ret
+; the targeting's start: member z_9E's last monster when Cursor Memory is on and it still stands
+; (else FF2's own start, already in bs_td)
+bs_tmem:    ld a, [CF_FLAGS]
+            bit 0, a
+            ret nz
+            ld a, [z_9E]
+            ld e, a
+            ld d, 0
+            ld hl, bs_mt
+            add hl, de
+            ld a, [hl]
+            cp 8
+            ret nc
+            ld c, a
+            push bc
+            call bs_mok0
+            pop bc
+            ret c
+            ld a, [bs_te]                   ; (fight: the front row only, FF2's rule)
+            and a
+            jr z, .ok
+            ld a, c
+            call bs_mok
+            ret c
+.ok:        ld a, c
+            ld [bs_td], a
             ret

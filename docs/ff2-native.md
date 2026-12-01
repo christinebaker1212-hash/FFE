@@ -553,3 +553,8 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   messages and deaths is kept meanwhile. The top window for spell names and the bottom target-name window
   change the approved battle layout (FF2's message window already names the spell and the target), so they
   go to the owner with the B3 mock-ups rather than being built.
+- **B2, remembered command and target** (FF1 item 18; Config's Cursor Memory, on by default, decides): each
+  member's command window opens on its last command (Fight, Run, Magic or Gear: FF2's commands, hands and items
+  included under Gear), and the Fight / spell hand starts on the member's last monster while it still stands
+  (for Fight, FF2's front-row rule still applies); otherwise FF2's own start. Targets are forgotten at each
+  battle's start; commands are kept between battles. Cursor Memory off gives FF2's start every time.
