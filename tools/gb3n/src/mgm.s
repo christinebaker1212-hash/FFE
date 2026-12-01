@@ -403,14 +403,9 @@ mgm_tscr:   push af
             jr nz, .m
             ld a, [mgm_m]                   ; (the caster's picture stays its own)
             ld [u_k], a
-mgm_tmp:    ld a, [mg_mp]                   ; "MP n" at the bottom right of the party window
-            ld l, a
-            ld h, high(GS + $100)
-            ld e, [hl]
-            ld d, 0
-            ld a, 88
-            ld [u_pool], a
-            ld bc, $0C10
+mgm_tmp:    ld a, 88                        ; "MP cur/max" at the bottom right of the party window
+            ld [u_pool], a                  ;   (FF1's: the level's charges as the MP mode has them;
+            ld bc, $0C10                    ;   Modern: the pool - mpx.s)
 .cl:        push bc
             ld a, U_FILL
             call u_cell
@@ -419,22 +414,42 @@ mgm_tmp:    ld a, [mg_mp]                   ; "MP n" at the bottom right of the 
             ld a, b
             cp 19
             jr nz, .cl
-            call u_ntoa
-            ld de, mn_buf
-            ld a, $96                       ; "MP " (FF3's letters M, P)
-            ld [de], a
-            inc de
-            ld a, $99
-            ld [de], a
-            inc de
-            ld a, $FF
-            ld [de], a
-            inc de
-.c:         ld a, [hl+]
-            ld [de], a
-            inc de
+            ld a, [mg_caster]
+            ldh [mp_m], a
+            ld b, a
+            ld a, [mg_mp]                   ; (level = (mg_mp - caster - $30) / 2)
+            sub b
+            sub $30
+            srl a
+            ldh [mp_l], a
+            ld a, CODE15
+            ld hl, mpf_frac                 ; -> mn_buf
+            call far_call
+            ld hl, mn_buf                   ; "MP " before it (FF3's letters M, P)
+            ld de, mn_buf + 15
+.mv:        ld a, [hl+]                     ; (its end)
             and a
-            jr nz, .c
+            jr nz, .mv
+            dec hl                          ; (HL at the 0: shift right by 3, from the end)
+            ld d, h
+            ld e, l
+            inc de
+            inc de
+            inc de
+.sh:        ld a, [hl]
+            ld [de], a
+            ld a, l
+            cp low(mn_buf)
+            jr z, .sd
+            dec hl
+            dec de
+            jr .sh
+.sd:        ld a, $96
+            ld [hl+], a
+            ld a, $99
+            ld [hl+], a
+            ld a, $FF
+            ld [hl], a
             ld a, UP_LABEL
             ld [u_pal], a
             ld hl, mn_buf

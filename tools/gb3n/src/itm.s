@@ -304,6 +304,7 @@ im_tuse:    ld a, [it_cur]
             ld a, [mn_mem]
             ld [mn_mem + 1], a
             call im_tmem                    ; the member's HP again
+            call im_tcnt                    ; (and how many are left)
             call u_flush
             ld a, [it_cur]                  ; more left: the window stays
             add a, low(GS + $E0)
@@ -353,6 +354,69 @@ im_tscr:    call u_cls
             inc a
             cp 4
             jr nz, .m
+            jp im_tcnt
+; "<item> xN" at the bottom right of the party window (FF1's: the item used again and again; a long
+; name cut with "." before the count; items only, pool 88-)
+im_tcnt:    ld a, [it_id]
+            cp $C8
+            ret nc
+            ld a, 88
+            ld [u_pool], a
+            ld bc, $0110
+.cl:        push bc
+            ld a, U_FILL
+            call u_cell
+            pop bc
+            inc b
+            ld a, b
+            cp 19
+            jr nz, .cl
+            ld a, [it_id]
+            call u_iname
+            ld de, mn_buf
+            ld b, 10
+.c:         ld a, [hl+]
+            and a
+            jr z, .e
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld a, [hl]                      ; (more: a ".")
+            and a
+            jr z, .e
+            ld a, $BE
+            ld [de], a
+            inc de
+.e:         ld a, $FF                       ; " x"
+            ld [de], a
+            inc de
+            ld a, $BB
+            ld [de], a
+            inc de
+            push de
+            ld a, [it_cur]
+            add a, low(GS + $E0)
+            ld l, a
+            ld h, high(GS + $E0)
+            ld e, [hl]
+            ld d, 0
+            call u_ntoa
+            pop de
+.d:         ld a, [hl+]
+            ld [de], a
+            inc de
+            and a
+            jr nz, .d
+            ld a, UP_LABEL
+            ld [u_pal], a
+            ld hl, mn_buf
+            ld bc, $1310
+            call u_textr
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, 1
+            ld [uf_req], a
             ret
 ; the prompt / a message A ($5A-$75) in the title window, two lines (pool tiles 0-7)
 im_tprompt: push af
