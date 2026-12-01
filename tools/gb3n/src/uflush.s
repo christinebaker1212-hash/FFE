@@ -2058,6 +2058,8 @@ hb_rows:    ld a, [uf_dark]
             ld a, d
             add a, $9C
             ld d, a
+            ld a, 2                         ; (the canvas: WRAM 2)
+            ld [hb_sb], a
             xor a
             call hb_xf
             pop de
@@ -2076,6 +2078,82 @@ hb_rows:    ld a, [uf_dark]
             jr nz, .r
             xor a
             ld [uf_rn], a
+            ret
+; (uf_final, as hb_rows) the fast way's tiles (UF_TRL: first tile, count; WRAM 7) from U_BUF - or the kept
+; main menu's copy, WRAM 4 - into the shown bank, 64 a run at most; uf_trn 0 after
+hb_trl:     ld a, [uf_dark]
+            and a
+            ret z
+            ld a, [wp_on]
+            and a
+            ret nz
+            ld a, [uf_fast]
+            and a
+            ret z
+            ld a, [uf_trn]
+            and a
+            ret z
+            ld b, a
+            ld hl, UF_TRL
+.r:         ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl+]
+            ld [hb_t], a
+            ld a, [hl+]
+            ld [hb_r], a
+            push hl
+            push bc
+.c:         ld a, [hb_r]                    ; this part: 64 at most
+            cp 65
+            jr c, .n
+            ld a, 64
+.n:         ld [hb_n], a
+            ld a, [hb_t]                    ; HL = the source + 16 t
+            swap a
+            ld l, a
+            and $0F
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            ld a, [uf_cm]
+            and a
+            ld a, 7
+            ld de, U_BUF
+            jr z, .s
+            ld a, 4
+            ld de, $D480                    ; (MC_BUF + 1152)
+.s:         ld [hb_sb], a
+            add hl, de
+            ld a, [hb_t]                    ; DE = $8000 + 16 (U_T0 + t)
+            add a, U_T0
+            swap a
+            ld e, a
+            and $0F
+            add a, $80
+            ld d, a
+            ld a, e
+            and $F0
+            ld e, a
+            ld a, [hb_n]
+            ld c, a
+            ld a, [uf_front]
+            call hb_xf
+            ld a, [hb_n]
+            ld c, a
+            ld a, [hb_t]
+            add a, c
+            ld [hb_t], a
+            ld a, [hb_r]
+            sub c
+            ld [hb_r], a
+            jr nz, .c
+            pop bc
+            pop hl
+            dec b
+            jr nz, .r
+            xor a
+            ld [uf_trn], a
             ret
 ; (uf_final, as hb_rows) the pictures chosen meanwhile (uj_pend: ROM CHGFX_BANK uj_src + 2 m, 96 bytes ->
 ; VRAM bank 1 $8000 + 16 (U_PIC + 6 m)) by H-Blank DMA - main.s hb_romb
@@ -2144,7 +2222,7 @@ hb_xf:      push af
             cp 144
             jr nc, .v
             jr .w
-.go:        ld a, 2
+.go:        ld a, [hb_sb]                   ; (the source's WRAM bank)
             ldh [rSVBK], a
             ld a, h
             ldh [rHDMA1], a
@@ -2339,6 +2417,7 @@ uf_final:   call fi_mprep                   ; (black: the fade-in's first step g
             call z, uf_runs
             call hb_rows                    ; (black: the rows in the frame's lines, unseen)
             call hb_pics                    ; (and the pictures)
+            call hb_trl                     ; (and the fast way's tiles)
             ld a, [uf_pal]                  ; (the pictures' colours with them)
             and a
             jr z, .np
@@ -4532,6 +4611,11 @@ uf_flip:    ds 1
 section wram, $C36D                         ; (free: after text.s's typewriter, before wipe.s's $C370)
 fi_m:       ds 1                            ; (fi_mprep: 1 its first step ready for uf_final, 2 shown)
 fd_nofi:    ds 1                            ; (fd_close: no menu fades in after this fade - fd_tick)
+section wram, $C37B                         ; (free: after extras.s's $C377-$C37A, before event.s's $C380)
+hb_sb:      ds 1                            ; (hb_xf: the source's WRAM bank)
+hb_n:       ds 1                            ; (hb_trl: this part's tiles, the next tile, those left)
+hb_t:       ds 1
+hb_r:       ds 1
 
 section wram, $C3FD                         ; (free: after guest.s's spin_c, before N_OBJ $C400)
 fd_n:       ds 1                            ; the background fade: steps left + 1 (0: none)

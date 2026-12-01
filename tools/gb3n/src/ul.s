@@ -337,14 +337,14 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             cp 20
             jr nc, .kn
             ld [ul_cx], a
-            call ul_rows                    ; any outline in this cell? (HL: its first row)
-            jr z, .kn
+            call ul_rows                    ; any outline in this cell? (DE: the mask rows, B: their
+            jr z, .kn                       ;   count, C: the start - kept for ul_apply)
+            push de
+            push bc
             call ul_cell                    ; HL = the cell's own tile (carry: none)
-            jr c, .kn
-            push hl
-            call ul_rows                    ; (DE: the mask rows, B: their count, C: the start)
-            pop hl
-            call ul_apply
+            pop bc
+            pop de
+            call nc, ul_apply
 .kn:        ld a, [ul_k]
             inc a
             cp 4
