@@ -3152,7 +3152,7 @@ fd_close:   ld a, [menu_on]
 .w:         ld a, 1                         ; (while the fade runs: the field's sprite tiles into the
             ldh [rSVBK], a                  ;   8 x 16 mirror - WRAM only, nothing reads it in a menu;
             ld a, 2                         ;   fld_gfx copies them to VRAM once black)
-            call fld_gp
+            call fld_mir
             xor a
             ld [vc_mode], a
             inc a
@@ -3264,6 +3264,74 @@ fld_gp:     ld [vc_mode], a
             call npc_gfx
             call char_gfx
             jp veh_gfx
+; (fd_close, during the fade) the mirror-only pass: as fld_gp 2, the vehicles' tiles from $80 left out - they
+; have no mirror, and vcopy sent them to VRAM by the V-Blanks: into the menu's bank 1 while it showed, and
+; two black frames late; fld_gfx's copy pass at black sends them by H-Blank DMA
+fld_mir:    ld a, 2
+            ld [vc_mode], a
+            call npc_gfx
+            call char_gfx
+            ldh a, [is_world]               ; (veh.s veh_gfx's lists)
+            and a
+            ret z
+            ld hl, veh_gfx.base
+            call .list
+            ld a, [GS + $20]
+            bit 6, a
+            ld hl, veh_gfx.alt6
+            call nz, .list
+            ld a, [GS + $20]
+            bit 0, a
+            ld hl, veh_gfx.alt0
+            call nz, .list
+            ld a, [cur_world]
+            srl a
+            ld hl, veh_gfx.surf
+            jr nz, .list
+            ld a, [GS + $20]
+            and $0C
+            ld hl, veh_gfx.bah
+            jr z, .list
+            ld hl, veh_gfx.hein
+.list:      ld a, [hl+]                     ; 0B tile (16 bits), VRAM tile, count; 0 count ends
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            and a
+            ret z
+            bit 7, e                        ; (tiles from $80: none mirrored)
+            jr nz, .list
+            push hl
+            push af
+            ld l, c                         ; source $4000 + 16 tile
+            ld h, b
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, $40
+            ld h, a
+            ld a, e                         ; destination $8000 + 16 tile
+            swap a
+            ld d, a
+            and $F0
+            ld e, a
+            ld a, d
+            and $0F
+            or $80
+            ld d, a
+            pop af
+            ld b, a
+            ld a, W0B_BANK
+            ld [vc_src], a
+            ld a, 1
+            call vcopyx
+            pop hl
+            jr .list
 ; (V-Blank, uf_vblb: after the fade's palettes) fd_close's job: as many blocks as fit by line 151 (14 a
 ; line), ROM bank fp_bank fp_src -> VRAM bank 0 fp_dst
 fp_vbl:     ld a, [fp_n]
