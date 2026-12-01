@@ -4,8 +4,7 @@
 ; Gradient: the windows' colour live, as FF1). Left / right change a value; A or Right opens a
 ; page; B: back (from Config: saved and closed). Kept in cart RAM bank 0 $AD00 with a check (the
 ; RAM on only around the copy), loaded at boot (cfg_load; defaults if none or damaged).
-CF_AT      = $AD00              ; cart RAM bank 0: $A5, the settings (CF_N), their sum
-CF_N       = 8
+; (CF_AT, CF_N: cfgs.s, assembled before this bank)
 CF_ROWS    = 6
 ARROW_CODE = $C9                ; (ui.py: >, and Config's gauges $D0-$D4)
 PIP_ON_CODE = $D0

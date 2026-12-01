@@ -1,5 +1,7 @@
 ; ---- cfgs.s (bank CODE10): Config's settings in cart RAM (moved out of cfg.s: CODE11 is full)
 ; ---- cart RAM (bank 0 $AD00): the settings, checked
+CF_AT      = $AD00              ; cart RAM bank 0: $A5, the settings (CF_N), their sum
+CF_N       = 8
 cfg_save:   call cf_on
             ld hl, CF_AT
             ld a, $A5

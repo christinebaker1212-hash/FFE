@@ -643,7 +643,7 @@ sp_mv:      push af
 ; (sq_cost), red when the gil will not cover it; A buys (FF3's checks and messages: shx_buyn).
 ; Selling (sh_mode 1, bag slot sh_cur, item sh_id): 1 to the count carried, the total FF3's sale
 ; price (the price x the count / 2, as its 1 / All: sp_sval); A sells (sp_sell). B: neither.
-SPQ_N      = CF_BUF                          ; (WRAM 2: the number's string)
+SPQ_N      = $DB80                           ; (WRAM 2: the number's string)
 sp_qty:     ld a, 1
             ld [sh_n], a
             call sp_qcost

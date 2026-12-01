@@ -284,7 +284,10 @@ PRX_BANK = 103                          # the pre-drawn menu lines' index (prere
 PR_BANKS = (104, 105, 106, 107, 108, 109, 1, 2, 3, 4, 5, 6, 7)
 CODE14 = 102                            # the menus' picture outlines (ul.s)
 CODE13_MODULES = ('shp', 'nme', 'bst', 'wsel')
-CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm', 'cfg')
+CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm')
+CODE15 = 128                            # Config and the newer screens / MP helpers on a third copy of the UI
+CODE15_MODULES = ('cfg', 'mpx')
+MPD_BANK = 129                          # the MP modes' data: Modern costs / weights, Adjusted's DS tables
 WATER_BANK = 99                         # the world maps' moving water (water.py, src/water.s): 99-101
 W0B_BANK = 117                          # NES bank 0B (world map sprites) as 512 GB tiles
 MGFX_BANK0 = 90                         # monster graphics (NES banks $20-$27, $0C-$0D) as GB tiles: 90-94
@@ -336,7 +339,7 @@ def wipe_tables():
     return '\n'.join(out) + '\n'
 
 
-def ui13(rom, rd, split, rams):
+def ui13(rom, rd, split, rams, bank=None, mods=None, suf='__13'):
     """bank CODE13: the screens of CODE13_MODULES on their own copy of the menus' UI library (ui.s's
     code and its data, every ROM label renamed with __13; its RAM, equates and CODE12's strings
     shared), so they call it within their bank"""
@@ -348,16 +351,19 @@ def ui13(rom, rd, split, rams):
     code = '\n'.join(l for l in code.split('\n') if not re.match(r'^\s*[A-Za-z_]\w*\s*=', l))
     names = set(re.findall(r'^([A-Za-z_]\w*):', code + '\n' + head + '\n' + aligned, re.M))
     pat = re.compile(r'(?<![\w.])([A-Za-z_]\w*)\b')
-    ren = lambda t: pat.sub(lambda m: m.group(1) + '__13' if m.group(1) in names else m.group(1), t)
-    out = ['section bank %d, $4000' % CODE13, ren(code).replace('CODE11', 'CODE13'), ren(head)]
-    for m in CODE13_MODULES:
+    ren = lambda t: pat.sub(lambda m: m.group(1) + suf if m.group(1) in names else m.group(1), t)
+    bank = CODE13 if bank is None else bank
+    mods = CODE13_MODULES if mods is None else mods
+    out = ['section bank %d, $4000' % bank, ren(code).replace('CODE11', 'CODE%d' % (13 if bank == CODE13 else 15)), ren(head)]
+    for m in mods:
         c, r = split(rd(m))
         out.append(ren(c))
         rams.append(r)
-    import shop, title
-    out.append(shop.ui_data(rom))
-    out.append(title.ne_data(rom))
-    out.append('section bank %d, $7FB0' % CODE13)
+    if bank == CODE13:
+        import shop, title
+        out.append(shop.ui_data(rom))
+        out.append(title.ne_data(rom))
+    out.append('section bank %d, $7FB0' % bank)
     out.append(ren(aligned))
     return '\n'.join(out)
 
@@ -481,6 +487,8 @@ def engine_src(rom=None):
         codes.append(ui.code_data(rom, rgb555, group_world, CODE11, CODE12))
     if rom is not None and CODE13_MODULES:            # CODE13: more screens on a renamed copy of the UI
         codes.append(ui13(rom, rd, split, rams))
+    if rom is not None and CODE15_MODULES:            # CODE15: Config and the newer screens, a third copy
+        codes.append(ui13(rom, rd, split, rams, CODE15, CODE15_MODULES, '__15'))
     codes.append('section bank %d, $4000' % CODE14)
     for m in ('ul', 'uts'):                       # (uts.s: the menus' text lines, glyphs pre-shifted)
         c, r = split(rd(m))
@@ -603,6 +611,17 @@ def main():
     g[0x3900:0x3A00] = nflags                                  # $7900: condensed item names
     for k, d in nb.items(): banks[ITEMN_BANK0 + k] = d
     banks[GAME_BANK] = g
+    import modern_mp3, ds_mp                                  # MPD_BANK: the MP modes' data (mpx.s)
+    dec = lambda bs: ''.join(chr(c - 0x8A + 65) if 0x8A <= c < 0xA4 else chr(c - 0xA4 + 97) if 0xA4 <= c < 0xBE
+                             else ' ' if c == 0xFF else '' for c in bs).strip()
+    modern_mp3.check([dec(g[0x400 + 16 * i:0x410 + 16 * i]) for i in range(0xC8, 0x100)])
+    md = bytearray(0x4000)
+    mb = modern_mp3.blob()
+    md[0:len(mb)] = mb
+    di, dt = ds_mp.blob()
+    md[0x40:0x60] = di
+    md[0x60:0x60 + len(dt)] = dt
+    banks[MPD_BANK] = md
     for grp in range(3):
         w = group_world(grp)
         tt = bytearray(0x4000)
@@ -642,7 +661,7 @@ def main():
                        'NPCG_BANK0': NPCG_BANK0, 'TXT_BANK': TXT_BANK, **gb_text_syms(rom), 'EVT_BANK': EVT_BANK,
                        'GAME_BANK': GAME_BANK, 'TT_BANK': TT_BANK, 'MENU_BANK': MENU_BANK,
                        'JOB_BANK': JOB_BANK, 'CODE1': CODE1, 'SND_BANK0': SND_BANK0, 'ITEMN_BANK0': ITEMN_BANK0, 'BDATA_BANK': BDATA_BANK, 'CODE2': CODE2, 'MGFX_BANK0': MGFX_BANK0, 'CHGFX_BANK': CHGFX_BANK, 'BDATA2_BANK': BDATA2_BANK, 'BTXT_BANK': BTXT_BANK, 'CODE3': CODE3, 'CODE4': CODE4, 'BDATA3_BANK': BDATA3_BANK,
-                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
+                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'CODE15': CODE15, 'MPD_BANK': MPD_BANK, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
                        'TEST_SONG': int(opt['--song'], 0) if opt['--song'] else 255,
                        'SND_MASK': int(os.environ.get('GB_SND_MASK', 'FF'), 16),     # (test builds: NR51)
                        'DLG_TEST': int(opt['--dlg'].split(':')[1], 0) if opt['--dlg'] else 0,

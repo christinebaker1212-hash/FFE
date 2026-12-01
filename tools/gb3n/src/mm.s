@@ -169,7 +169,9 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
 .old2:      call mn_oldsub                  ; the screens not rebuilt yet: the earlier engine's
             jp .re
 .cfg:       call u_fadeoutb
-            call cfg_open
+            ld a, CODE15                    ; (Config: bank CODE15, on its own copy of the UI)
+            ld hl, cfg_open
+            call far_call
             jp .re
 
 ; the command at row A of the list -> A (owner, 2026-11-28: the list reordered: the party's

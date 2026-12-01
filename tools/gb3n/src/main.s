@@ -63,6 +63,20 @@ dg_sh      = $DEE3              ;   colour 1 on the box's lines: the letters' sh
 GR_RNEW    = $D27F              ;   its colour count when new: wipe.s gr_vbl copies it in)
 GR_DIRTY   = $D27E              ; (WRAM 2: the windows changed since ui.s u_grbuild last ran)
 GS         = $C800              ; FF3's save block $6000-$63FF (npc switches at +$80)
+; the MP modes (mpx.s, bank CODE15; data in MPD_BANK)
+MP_MODE    = GS + $12
+MP_POOL    = GS + $30           ; (2 a member, little-endian)
+MPD_COST   = $4000
+MPD_W      = $4038
+MPD_JOB    = $4040
+MPD_TAB    = $4060
+
+mp_m       = $FFF8              ; (HRAM after equip.s's Z_ $FFB0-$FFF7) the member's offset ($40 i)
+mp_l       = $FFF9              ; a level 0-7
+mp_s       = $FFFA              ; a spell ($C8-$FF) / a mode
+mp_v       = $FFFB              ; a 16-bit result (2)
+mp_t       = $FFFD              ; (2)
+
 N_ANIM     = $DD00              ; 3B/B41A animation frames (CGB attributes), 256 bytes (WRAM bank 1)
 N_RNG      = $CD00              ; fix:FE00 random number table
 EV_DLG     = $C600              ; FF3 $0740: the person's dialogue ids (32)
@@ -304,7 +318,7 @@ start:      di
             ld a, 4                         ; (facing down)
             ld [facing], a
             call snd_init
-            ld a, CODE11                    ; (Config's settings: the defaults, then cart RAM's -
+            ld a, CODE15                    ; (Config's settings: the defaults, then cart RAM's -
             ld hl, cf_defs                  ;   cfgs.s)
             call far_call
             ld a, CODE10
