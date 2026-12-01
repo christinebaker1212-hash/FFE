@@ -453,3 +453,6 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   their maximum, a dead member at 0 HP, and a present member at 0 HP marked dead (FF2 marks the fallen at 0
   HP). Checked with a test save holding each case (`--mendtest`).
 - **Soft reset** (2026-12-01): waits for the buttons to be let go before the restart.
+- **Dash on B** (2026-12-01): on foot, B held doubles the walking speed to 2 pixels a frame (8 frames a step
+  instead of 16); FF2's field has no use for B, encounters stay counted per step, and events, the chocobo and
+  the vehicles keep their own speeds.

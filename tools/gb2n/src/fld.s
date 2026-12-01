@@ -873,10 +873,30 @@ fld_step:   ld a, [f_x]
 .go:        ld a, [f_wld]                   ; (the world map: the vehicle's speed)
             and a
             ld a, 1
-            jr z, .sp
+            jr z, .s0
             call fcall
             db VEH_BANK
             dw veh_speed
+.s0:        cp 1                            ; on foot with B held: a dash, 2 pixels a frame (FF1's
+            jr nz, .sp                      ;   rule; encounters still counted per step); not in
+            ld b, a                         ;   events, not on the chocobo or in a vehicle
+            ld a, [f_ev]
+            and a
+            jr nz, .s1
+            ld a, [pad]
+            bit 1, a
+            jr z, .s1
+            ld a, [f_wld]
+            and a
+            jr z, .ds
+            ld a, [f_veh]
+            cp 2
+            jr nc, .s1
+            ld a, [save_page + 8]
+            cp 2
+            jr z, .s1
+.ds:        ld b, 2
+.s1:        ld a, b
 .sp:        ld [f_spd], a
             ret
 
