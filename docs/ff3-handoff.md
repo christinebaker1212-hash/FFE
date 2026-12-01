@@ -54,6 +54,12 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 ## Task list (current, 2026-11-29)
 
+### Done 2026-12-01, last (see docs/ff3-native.md, "toward first-party quality")
+- Title file screen's bottom row (split row send), Bestiary list garbage after a page, Save on the background fade,
+  place names in untitled maps. Black frames: field -> menu 5 (kept 2), close 2 (world 6), Item / Magic 1, Equip /
+  Config 2, Status 3, Save 2-3. Next: the main menu's first draw (text ~4 frames, outlines ~2), world close (vehicle
+  tiles: 264 blocks), Status; the title / Extras / Bestiary still fade out before drawing.
+
 ### Done 2026-12-01, later (see docs/ff3-native.md, "bugs the owner pointed out")
 - Menu reopened soon after closing showed field tiles in its names (H-Blank run length overflow; tiles unchanged in
   U_BUF not resent after the field overwrote VRAM); member-choice hand on screen with the command hand parked.

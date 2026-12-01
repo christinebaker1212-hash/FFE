@@ -824,3 +824,25 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     "right" (the key names were spelt out letter by letter) - fixed; the test pictures behind this were read again.
   - Black frames now (Altar Cave): field -> menu 5, the kept menu 2, menu -> field 2; Item / Magic 1, Equip 2,
     Status 3, Config 2, backs 2; inn 4; shop open 3, exit 2; world-map close 6 (its vehicles' tiles at black).
+- **2026-12-01 (last): toward first-party quality** (owner: "Don't come back until it's Nintendo first party quality"):
+  - **The title's file screen lost its bottom row** (the third file's frame; long-standing): a row run split over two
+    V-Blanks went on at `32 x rows` worked out as `swap` + `add` - right below 8 rows only - so the rest went to row 1
+    and row 17 was never sent. Any screen sent in two V-Blanks was hit (`uflush.s uf_final`).
+  - **Bestiary: garbage in row 4 after a monster's page** - the page's picture goes straight into VRAM bank 1 over
+    the pool and unchanged list tiles were not resent; back on the list every pool tile is (`bst.s bs_dirty`). The
+    names moved a cell right: the hand no longer touches the numbers.
+  - **Save opens and closes with the background fade** (9 -> 3 black frames from the main menu after Item, 2-3
+    otherwise; back 3-5): the file screen's gradient waits for the fade-in when the view before is still fading
+    (`uflush.s fd_wpon`), the fade-in's first step also checks the ramps' count (`fi_chk`).
+  - **The main menu names the place in a town's untitled maps** (shops, inns: FF3 titles only the town;
+    `main.s mp_set`, none on a world map).
+  - Faster: H-Blank copies at black also use the V-Blank (a general DMA, `main.s vc_hb`); the outlines' free-slot
+    search no longer restarts per cell (`ul.s ul_fr`); the field's fade starts before the icons' copy.
+  - Tried and kept as it was: the hand shown with the view - every screen keeps the owner's FF1 rule (hidden while a
+    window changes); the gradient's line interrupt by H-Blank (mode 0) interrupts - ~1 frame on the file screen only,
+    with palette writes too close to mode 3 when sprites share a line; deferring the world map's vehicle tiles past
+    the close (events use them).
+  - Checked: menu tour, strict Lot Check checker 0 (menus, Save, world close, Extras / Bestiary), GDMA in the V-Blank
+    only, H-Blank runs by line 137, Lot Check 13/13; save to a file and its listing; a battle start to finish.
+  - Black frames now: field -> menu 5 (kept 2), menu -> field 2 (world map 6), Item / Magic 1, Equip / Config 2,
+    Status 3, Save 2-3, backs 2.
