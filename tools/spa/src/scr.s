@@ -109,18 +109,42 @@ scr_vbl:    call hram_dma
             ldh [rOCPS], a
             ld c, low(rBCPD)
             ld b, 8
-.b:         rept 8
+.b:         ld a, [hl+]
+            ldh [c], a
             ld a, [hl+]
             ldh [c], a
-            endr
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
             dec b
             jr nz, .b
             ld c, low(rOCPD)
             ld b, 8
-.o:         rept 8
+.o:         ld a, [hl+]
+            ldh [c], a
             ld a, [hl+]
             ldh [c], a
-            endr
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
             dec b
             jr nz, .o
 .r:         ld a, [sv_nq]                   ; the staged rows by general DMA: whole rows of 32 (map
