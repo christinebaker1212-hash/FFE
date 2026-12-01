@@ -1590,7 +1590,14 @@ u_grbt:     call u_sv2
             call u_grramp
             call u_svr
             call u_grbuild
-            ; (fall through)
+            xor a                           ; (the battle's screen shows already - btl.s: its windows
+            ldh [gr_held], a                ;   come after the walk-in. Not u_gron: map loads leave
+            ld a, [opt_grad]                ;   uf_dark 1 on the field, and u_gron then held the
+            and a                           ;   gradient for a fade-in the battle never makes: no
+            jr nz, u_groff                  ;   gradient in a battle after a new game or a map load)
+            ld a, 2
+            ld [wp_on], a
+            ret
 ; the gradient on when Config has it (the UI showing), else off
 u_gron:     ld a, [opt_grad]
             and a

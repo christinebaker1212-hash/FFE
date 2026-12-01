@@ -448,9 +448,11 @@ wp_stat9:   ld a, [wp_on]                   ; (3: the dialogue box's gradient, u
 ; tw_lim left blank (t_putc); blanks cost no time. tw_more: NZ if another page follows.
 TW_RATE    = 90
 TW_RT:      db 45, 64, TW_RATE, 140, 0
-tw_page9:   ld a, [wp_on]                   ; (the box's colour and gradient: ui.s dg_init)
-            and a
-            jr nz, .dg
+tw_page9:   ld a, [wp_on]                   ; (the box's colour and gradient: ui.s dg_init; not when
+            cp 1                            ;   its own runs (3) or a screen wipe (1): a menus'
+            jr z, .dg                       ;   gradient left on (2) must not stand in for it - the
+            cp 3                            ;   box then showed in stale colours)
+            jr z, .dg
             ld a, CODE11
             ld hl, dg_init
             call far_call

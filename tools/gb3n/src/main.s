@@ -328,7 +328,14 @@ start:      di
             ld a, CODE1
             ld hl, tl_flow
             call far_call
-            ld a, [tl_res]
+            xor a                           ; (the title's menus are gone: no gradient of theirs held
+            ldh [gr_held], a                ;   for a fade-in, none running - their line interrupts
+            ld a, [wp_on]                   ;   would recolour the field and keep the dialogue box
+            cp 2                            ;   from setting up its own colours: tw_page9)
+            jr nz, .tw
+            xor a
+            ld [wp_on], a
+.tw:        ld a, [tl_res]
             cp 2
             jr z, .go                       ; (a suspend point: its place restored)
             cp 1
