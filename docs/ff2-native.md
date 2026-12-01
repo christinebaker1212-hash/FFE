@@ -456,3 +456,8 @@ Audit of FF2's code against the list (status before this work; "has" = already i
 - **Dash on B** (2026-12-01): on foot, B held doubles the walking speed to 2 pixels a frame (8 frames a step
   instead of 16); FF2's field has no use for B, encounters stay counted per step, and events, the chocobo and
   the vehicles keep their own speeds.
+- **The Color's zombie-mode boot test** (2026-12-01, FF1 item 19): at start-up on a Color, a silent test note's
+  level is read from PCM12 before and after one `$08` write; if the write is ignored (mGBA 0.10 in Color mode),
+  volume changes inside a note restart it instead (`snd_zmb` 0); the two-write step down is checked too
+  (`snd_pair`). SameBoy (Color, GBA) keeps zombie mode as the hardware does; mGBA now falls back (checked with
+  `sgbrun --cgb`).

@@ -106,7 +106,15 @@ snd_init:   ld hl, snd_sh                   ; (the output layer's state; the dri
             jr z, .np
             ld a, 1
 .np:        ld [snd_pair], a
-            ldh a, [is_cgb]                 ; the clock: 4096 Hz, 68.156 counts a tick (188 or
+            ldh a, [is_cgb]                 ; (a Color: zombie mode tested, FF1's boot test)
+            and a
+            jr z, .nz
+            push hl
+            ld a, UIGFX_BANK
+            ld hl, snd_ztest
+            call bank_call
+            pop hl
+.nz:        ldh a, [is_cgb]                 ; the clock: 4096 Hz, 68.156 counts a tick (188 or
             and a                           ;   187 by 40 / 256); double speed: 8192 Hz, 136.31
             ld a, 188                       ;   (120 or 119 by 79 / 256)
             ld b, 40
