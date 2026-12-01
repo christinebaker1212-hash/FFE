@@ -1018,3 +1018,7 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     In the game (`bst.s st_page`): A on a monster's page opens its Strategy pages (name and page / pages on row 1, the
     lines from row 3, the credit "Strategy: cour89.com FF3 Kanzen Kouryaku, translated with thanks" at the end: the font
     has no kana / kanji), left / right turn the pages, A the next (on the last page: back), B back to the monster.
+    The monster page shows "A: Strategy" set into its picture window's frame when the monster has pages. Checked in
+    SameBoy (Color): all 320 pages of the 193 monsters opened and turned with the strict checker on: 0; the 12-path
+    suite and the battle-finishes check 0; Lot Check 13/13; the Color-only screen on a Game Boy. Fixed on the way:
+    ui.width did not count the spell icons ($70-$7F) as the cells u_text gives them (lines with one ran off the window).
