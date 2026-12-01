@@ -507,6 +507,11 @@ sc_num:     ld a, [ba_dirty]                ; (an animation used their tiles: lo
             ld a, $30
             ld [hl], a
             call ba_vblc
+            ld hl, NUM_OAM                  ; (owner: the numerals in front of the party: on the
+            ld b, 16                        ;   Color a lower sprite is in front, so the party moves
+            call num_clr                    ;   to sprites 16-39 while they show, the numerals take
+            ld a, 96                        ;   0-15: right after a V-Blank, one step)
+            call num_rotl
             ld a, $17
             ld [W7 + $7EC2], a
             xor a
@@ -540,8 +545,35 @@ sc_num:     ld a, [ba_dirty]                ; (an animation used their tiles: lo
             cp 12
             jr nz, .batch
 .done:      call num_clear
+            call wait_vbl                   ; (the party back to sprites 0-23, 24-39 clear)
+            ld a, 64
+            call num_rotl
             ld a, [W7 + $7EE1]              ; (the split animation: later)
             ret
+
+; oam_buf rotated left by A bytes (three reversals: 0..A-1, A..159, all)
+num_rotl:   ld c, a
+            ld l, 0
+            dec a
+            ld e, a
+            call .rv
+            ld l, c
+            ld e, 159
+            call .rv
+            ld l, 0
+            ld e, 159
+.rv:        ld h, high(oam_buf)
+            ld d, h
+.r:         ld a, l
+            cp e
+            ret nc
+            ld a, [de]
+            ld b, [hl]
+            ld [hl+], a
+            ld a, b
+            ld [de], a
+            dec e
+            jr .r
 
 ; DE = the numeral of place btl_k (0-7 monster slots, 8-11 members): FF3's buffers are by side,
 ; $7E4F the target's ($7E6F: a monster), $7E5F the attacker's ($7E9A bit 7: a monster); the
@@ -593,7 +625,7 @@ num_ent:    ld a, [btl_k]
 
 ; 33/AD5C: the numerals hop: 32 frames, the phase 8 a frame, the height sin(phase & $7F) x the
 ; amplitude / 256 (10/9A80), the amplitude $40 for 16 frames, then $10 (two hops)
-num_hop:    ld hl, NUM_OAM                  ; (the resting lines: btl_spr)
+num_hop:    ld hl, oam_buf                  ; (the resting lines: btl_spr; sc_num: sprites 0-15)
             ld de, btl_spr
             ld b, 16
 .cy:        ld a, [hl+]
@@ -639,7 +671,7 @@ num_hop:    ld hl, NUM_OAM                  ; (the resting lines: btl_spr)
 .mn:        dec b
             jr nz, .ml
             ld b, h                         ; B = the height
-            ld hl, NUM_OAM
+            ld hl, oam_buf
             ld de, btl_spr
             push bc
             ld c, 16
@@ -670,8 +702,9 @@ num_hop:    ld hl, NUM_OAM                  ; (the resting lines: btl_spr)
             jr nz, .w
             ret
 
-num_clear:  ld hl, NUM_OAM
+num_clear:  ld hl, oam_buf                  ; (sc_num's numerals: sprites 0-15)
             ld b, 16
+num_clr:
 .c:         xor a
             ld [hl+], a
             inc hl
@@ -725,9 +758,9 @@ num_one:    push de
             add a, a
             add a, a
             add a, a
-            add a, low(NUM_OAM)
+            add a, low(oam_buf)             ; (sprites 0-15 while sc_num runs)
             ld l, a
-            ld h, high(NUM_OAM)
+            ld h, high(oam_buf)
             push hl
             push de
 .s:         ld a, c
@@ -815,24 +848,51 @@ num_xy:     ld a, [btl_k]
             sub 32
             ld c, a
             ret
-.m:         sub 8                           ; member: left of its sprite
-            ld b, a
-            add a, a
+.m:         sub 8                           ; member: centred on its picture (owner: clear whose
+            ld b, a                         ;   numeral it is): the box of its six sprites, at
+            add a, a                        ;   16 + 6 m while sc_num runs
             add a, b
             add a, a
             add a, a
-            add a, a                        ; 24 member -> its first sprite
+            add a, a
+            add a, low(oam_buf + 64)
             ld l, a
             ld h, high(oam_buf)
-            ld a, l
-            add a, low(oam_buf)
-            ld l, a
-            ld a, [hl+]
+            ld bc, $FF00                    ; B = the lowest x, C = the highest
+            ld d, c                         ; D = the lowest line ($FF: none shown)
+            dec d
+            ld e, 6
+.mb:        ld a, [hl+]
+            and a
+            jr z, .mn                       ; (hidden)
+            cp d
+            jr nc, .my
+            ld d, a
+.my:        ld a, [hl]
+            cp b
+            jr nc, .m1
+            ld b, a
+.m1:        cp c
+            jr c, .mn
+            ld c, a
+.mn:        inc hl
+            inc hl
+            inc hl
+            dec e
+            jr nz, .mb
+            ld a, d
+            inc a
+            jr z, .mh
+            ld a, b                         ; x = (lowest + highest + 8) / 2
+            add a, c
+            rra
+            add a, 4
+            ld b, a
+            ld a, d                         ; y: the picture's middle (24 lines, the numeral 8)
             add a, 8
             ld c, a
-            ld a, [hl]
-            sub 12
-            ld b, a
+            ret
+.mh:        ld c, 0                         ; (nothing shown: no numeral)
             ret
 
 ; $0D: the death command: status buffers merged into the records, near fatal, display status,

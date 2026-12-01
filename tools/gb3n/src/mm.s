@@ -288,14 +288,14 @@ mn_pick:    ld a, [mn_mem]
 
 ; Suspend (owner: in the main menu): "Create a Suspend Point and return to the Title?" Yes / No
 ; (No first); Yes: the point to cart RAM bank 1 (selmenu.s sus_save), then the title
-mn_sus:     ld bc, $0205
-            ld de, $1008
+mn_sus:     ld bc, $0405                    ; (cells 4-18: clear of the party's pictures and their
+            ld de, $0F08                    ;   outlines, which stay shown - owner: nothing hidden)
             call u_box
             ld a, 140
             ld [u_pool], a
             ld a, UP_WHITE
             ld [u_pal], a
-            ld bc, $0406
+            ld bc, $0606
             ld hl, U_SUSQ
 .ln:        push bc
             call u_text
@@ -306,23 +306,22 @@ mn_sus:     ld bc, $0205
             jr nz, .yn
             inc c
             jr .ln
-.yn:        ld bc, $060A
+.yn:        ld bc, $080A
             ld hl, U_YES
             call u_text
-            ld bc, $0C0A
+            ld bc, $0E0A
             ld hl, U_NO
             call u_text
             call u_hoff
-            call oam_hide
             call u_flush
             ld a, 1
             ld [mn_t], a
-.l:         ld a, [mn_t]                    ; the hand: Yes (cell 6) / No (cell 12)
+.l:         ld a, [mn_t]                    ; the hand: Yes (cell 8) / No (cell 14)
             add a, a
             ld b, a
             add a, a
             add a, b
-            add a, 6
+            add a, 8
             ld b, a
             ld c, $0A
             call u_hand

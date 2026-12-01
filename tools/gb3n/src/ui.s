@@ -866,8 +866,11 @@ u_text0:    ld [u_pen], a                   ; A = the pen's start in the first c
             srl a
             ld [hl+], a                     ; the cell (relative)
             ld a, e
-            sub $50                         ; (FF3's icons: codes $50-$6F)
-            add a, U_ICON
+            sub $50                         ; (FF3's icons: codes $56-$6F at their own slots,
+            cp $20                          ;   $70-$75 in the slots of $50-$55: menu.py)
+            jr c, .ic1
+            sub $20
+.ic1:       add a, U_ICON
             ld [hl], a
             ld hl, u_nic
             inc [hl]

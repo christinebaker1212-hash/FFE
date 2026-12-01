@@ -80,6 +80,9 @@ bitem_menu:  xor a
             ld [BZ + $66], a
             ld [IT_X], a
             call tall_open
+            call bit_draw
+            call tall_show
+            jr .in
 .l:         call bit_draw
 .in:        call b_keys
             ld a, [btl_new]
@@ -101,8 +104,8 @@ bitem_menu:  xor a
             jr z, .down
             cp $40
             jr nz, .in
-            ld a, [IT_X]                    ; up (column 0: the hand rows 1 / 3)
-            and a
+            ld a, [IT_X]                    ; up (column 0: the hand rows 1 / 3; above a column's
+            and a                           ;   first row: the column before's last)
             jr nz, .u1
             ld a, [IT_Y]
             cp 1
@@ -111,13 +114,19 @@ bitem_menu:  xor a
             dec [hl]
 .u1:        ld a, [IT_Y]
             and a
-            jr z, .l
+            jr z, .up
             ld hl, IT_Y
             dec [hl]
             jr .l
-.down:      ld a, [IT_Y]
+.up:        ld a, [IT_X]
+            dec a
+            ld [IT_X], a
+            ld a, 3
+            ld [IT_Y], a
+            jr .l
+.down:      ld a, [IT_Y]                    ; (past a column's last row: the next column's first)
             cp 3
-            jr z, .l
+            jr z, .dn
             ld a, [IT_X]
             and a
             jr nz, .d1
@@ -125,23 +134,43 @@ bitem_menu:  xor a
             inc [hl]
 .d1:        ld hl, IT_Y
             inc [hl]
-            jr .l
-.left:      ld a, [IT_X]
-            and a
-            jr z, .l
-            dec a
+            jp .l
+.dn:        ld a, [IT_X]
+            cp 8
+            jp z, .l
+            inc a
             ld [IT_X], a
-            jr nz, .l
+            xor a
+            ld [IT_Y], a
+            jp .l
+.left:      ld a, [IT_X]                    ; left / right: the page before / after (same place)
+            sub 2
+            jr nc, .lf
+            xor a
+.lf:        ld b, a
+            ld a, [IT_X]
+            cp b
+            jp z, .l
+            ld a, b
+            ld [IT_X], a
+            and a
+            jp nz, .l
             ld a, [IT_Y]                    ; (into column 0: an odd row)
             or 1
             ld [IT_Y], a
-            jr .l
+            jp .l
 .right:     ld a, [IT_X]
-            cp 8
-            jr z, .l
-            inc a
+            add a, 2
+            cp 9
+            jr c, .rt
+            ld a, 8
+.rt:        ld b, a
+            ld a, [IT_X]
+            cp b
+            jp z, .l
+            ld a, b
             ld [IT_X], a
-            jr .l
+            jp .l
 
 ; A: pick, use the picked one, or swap
 it_a:       ld a, [IT_SEL]
@@ -643,8 +672,8 @@ bit_use:     ld a, [IT_X]
             jr it_close.out
 
 ; 35/B1B0 close: the equipment updated, the member (or the next) again
-it_close:   call tall_close
-.same:      ; (same member)
+it_close:   call tall_closed                ; (shown by btlui.s with the commands, or before the
+.same:      ; (same member)                 ;   next member steps)
 .out:       call beq_update
             ld a, 2
             ret
@@ -761,11 +790,21 @@ b_can:      ld l, a
 ; ---- the tall window (screen rows 8-17): the members whose sprites reach into it hidden while it shows -
 ; whole members, six entries each (the owner's rule: the party stays visible in battle; all four were
 ; hidden, the two above the window too)
-tall_open:  ld a, 64
-            ldh [rWY], a
+; the tall window: tall_open before its first drawing, tall_show after it (the window, its words,
+; the hand and the party under it hidden, all in one V-Blank: btlvwf.s bv_cut)
+tall_open:  ld a, $FF
+            ld [bv_pgl], a
+            ld a, 1                         ; (bv_pgx leaves the cut to tall_show)
+            ld [bv_cutp], a
+            ld a, 64
             ld bc, $0A08                    ; (the gradient over the tall window)
-            call bv_grad
-            ldh a, [rLCDC]                  ; D = the sprites' height (8 x 16 or 8 x 8)
+            jp bv_cuton
+tall_show:  xor a
+            ld [bv_cutp], a
+            inc a
+            jp bv_cut
+; (the V-Blank of the cut) the members whose pictures reach below line 64: their six sprites off
+tall_hide:  ldh a, [rLCDC]                  ; D = the sprites' height (8 x 16 or 8 x 8)
             and 4
             ld d, 8
             jr z, .s8
@@ -809,17 +848,36 @@ tall_open:  ld a, 64
             dec c
             jr nz, .m
             ret
-tall_close: ld b, $FF
-            call b_hand
-            ld a, 96
-            ldh [rWY], a
+; closed: the windows below and the party drawn, then shown in one V-Blank (tall_close), or the
+; cut left pending for the caller's own drawing (tall_closed: the same member's commands again,
+; btlui.s; tall_fin shows it)
+tall_close: call tall_closed
+tall_fin:   ld a, [bv_cutp]
+            and a
+            ret z
+            xor a
+            ld [bv_cutp], a
+            jp bv_cut
+tall_closed: ld a, 96
             ld bc, $060C
-            call bv_grad
+            call bv_cuton
+            ld b, $FF
+            call b_hand
             call hp_win                     ; (the windows below again: the list's lines gone)
-            jp chr_draw
+            call chr_draw
+            ld a, 1
+            ld [bv_cutp], a
+            ret
 
 ; the list: the cursor's column (top four lines), the next one below, the hands (two)
-bit_draw:    ld hl, ic_map                   ; (the icons' tiles: chosen again)
+; (owner: the list scrolled by half pages, confusing: now pages of two columns, columns 2k and
+; 2k + 1 - the hands and the first four items, then four items a column; FF3's IT_X / IT_Y kept)
+bit_draw:    ld a, [IT_X]
+            and $FE
+            ld b, a
+            call bv_pg
+            call bv_clrall                  ; (every string drawn again: none left from the page
+            ld hl, ic_map                   ;   before over a label or a blank row)
             ld b, 7
             ld a, $FF
 .ic:        ld [hl+], a
@@ -829,17 +887,25 @@ bit_draw:    ld hl, ic_map                   ; (the icons' tiles: chosen again)
             ld de, $140A
             call w_box
             ld a, [IT_X]
+            and $FE
             ld [btl_k], a
             ld c, 1
             call it_col
             ld a, [IT_X]
+            and $FE
             cp 8
             jr z, .h
             inc a
             ld [btl_k], a
             ld c, 5
             call it_col
-.h:         ld a, [IT_Y]                    ; the hand at the cursor (screen row 9 + line)
+.h:         ld a, [IT_X]                    ; the hand at the cursor (screen row 9 + line; the
+            and 1                           ;   page's second column four lines down)
+            add a, a
+            add a, a
+            ld b, a
+            ld a, [IT_Y]
+            add a, b
             add a, a
             add a, a
             add a, a
@@ -847,7 +913,7 @@ bit_draw:    ld hl, ic_map                   ; (the icons' tiles: chosen again)
             ld c, a
             ld b, 0
             call b_hand
-            jp wait_vbl
+            jp bv_pgx
 
 ; column btl_k's four rows from canvas row C
 it_col:     xor a
@@ -863,11 +929,13 @@ it_col:     xor a
             ld hl, lbl_r
             jr z, .lb
             ld hl, lbl_l
-.lb:        push hl
+.lb:        xor a                           ; (no name string on a label row: the row before's
+            ld [it_nm], a                   ;   was drawn over "L.Hand" again)
+            push hl
             call .blank
             pop hl
-            ld de, win_buf
-            ld bc, 6
+            ld de, win_buf + 1              ; (cell 2: clear of the hand, 16 lines tall, pointing
+            ld bc, 6                        ;   at the hand's item above - it hid "L.")
             call memcpy
             jr .put
 .blank:     ld hl, win_buf

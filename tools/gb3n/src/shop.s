@@ -488,12 +488,12 @@ sh_prices:  ld hl, EV_TRIG + 1             ; (the goods' empty slots dropped: no
             ld d, h                         ;   the list, the hand never on one)
             ld e, l
             ld b, 8
-.cp:        ld a, [hl+]
-            and a
-            jr z, .cn
+.cp:        ld a, [hl+]                     ; (a list shorter than eight ends at a 0: the bytes
+            and a                           ;   after it are the next shop's - its type read as
+            jr z, .cz                       ;   an item: "Flame Rod" in every magic shop)
             ld [de], a
             inc de
-.cn:        dec b
+            dec b
             jr nz, .cp
 .cz:        ld a, e
             cp low(EV_TRIG + 9)

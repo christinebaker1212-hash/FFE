@@ -190,7 +190,8 @@ svm_fhand:  ld a, [sv_cur]
 ; parts, a divider (a bottom edge over a top edge: ui.s U_DIV) between them, each part in its file's
 ; own window colour and gradient (as FF1's file screen; the gradient's ramps 1-3), the gradient on
 ; here whatever Config says (a file's own choice shows: flat when it has the gradient off)
-svm_scr:    call oam_hide
+svm_scr:    call u_ofreeze                  ; (the pictures as shown until the new view's flip)
+            call oam_hide
             call u_cls
             ld bc, $0000
             ld de, $1405
@@ -554,10 +555,25 @@ svm_note:   push hl
 .w:         call u_hoff
             call u_flush
             jp im_wkey
-; the window over the files (2,6,16,6): the pictures off, its tiles from SV_P0 + 120
-svm_ovl:    call oam_hide
-            ld bc, $0206
-            ld de, $1006
+; the window over the files (0,4,20,9: the first two files' parts whole, full width, its top on the
+; top part's bottom edge so its rows' gradient is its own - ui.s u_grwin takes the highest top;
+; owner: the window colours glitched under a narrower box sharing the files' ramps): the
+; pictures under it off with the flip (held as shown until then), its tiles from SV_P0 + 120
+svm_ovl:    call u_ofreeze
+            ld hl, oam_buf
+            ld b, 40
+.h:         ld a, [hl]
+            sub 16 + 32
+            cp 72
+            jr nc, .k
+            ld [hl], 0
+.k:         ld a, l
+            add a, 4
+            ld l, a
+            dec b
+            jr nz, .h
+            ld bc, $0004
+            ld de, $1409
             call u_box
             ld a, SV_P0 + 120
             ld [u_pool], a

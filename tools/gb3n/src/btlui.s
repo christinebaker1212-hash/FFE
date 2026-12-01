@@ -520,7 +520,7 @@ get_actions:
             ld [BZ + $53], a
             call ba_stepf
             call cmd_win
-            call atk_mem                    ; (34/98EE: the item flag off, a picked item back)
+.cmd:       call atk_mem                    ; (34/98EE: the item flag off, a picked item back)
             res 3, [hl]
             call ret_item
             ld a, [BZ + $5F]                ; command, target cleared
@@ -533,7 +533,26 @@ get_actions:
             ld [hl+], a
             ld [hl], a
             call cmd_input                  ; -> A = 0 back, 1 chosen, 2 again from $52
-            push af                         ; 34/99FD: and back once it is chosen (or cancelled)
+            cp 2                            ; (owner: back from the Magic / Item list - the member
+            jr nz, .nag                     ;   stays forward, its commands shown with the list's
+            ld a, [BZ + $52]                ;   close in one step; FF3 stepped back and forward)
+            ld hl, BZ + $53
+            cp [hl]
+            jr nz, .nag2
+            ld e, a                         ; (as .next: its command and flag cleared)
+            ld d, 0
+            ld hl, W7 + $78CF
+            add hl, de
+            ld [hl], $FF
+            ld hl, W7 + $7E0F
+            add hl, de
+            ld [hl], 0
+            call cmd_win
+            call tall_fin
+            jr .cmd
+.nag2:      call tall_fin
+            ld a, 2
+.nag:       push af                         ; 34/99FD: and back once it is chosen (or cancelled)
             ld a, [BZ + $53]
             ld [BZ + $95], a
             call ba_stepb
@@ -1760,6 +1779,15 @@ btl_py:     ds 1
 section wram, $DF55                         ; (WRAM 3: after btlmsg.s's)
 btl_tw:     ds 1                            ; the target's window on, the target it shows
 btl_tws:    ds 1
+
+section wram, $C6E0                         ; (free: after mgm.s's mgm_buf, before eqm.s's $C6F8)
+bv_wy:      ds 1                            ; (btlvwf.s bv_cuton / bv_cut: the WY to show, the map
+bv_mhold:   ds 1                            ;   held, the cut asked of the V-Blank, the party to
+bv_cutgo:   ds 1                            ;   hide then, the gradient's records to swap, a
+bv_cuth:    ds 1                            ;   close's cut still to show: btlitem.s tall_fin)
+bv_grp:     ds 1
+bv_cutp:    ds 1
+bv_pgl:     ds 1                            ; (the battle lists' page shown: a new one is a cut)
 
 section wram, $C33A                         ; (bank 0 WRAM: free after the wipe's)
 btl_arep:   ds 1

@@ -76,6 +76,10 @@ bv_init:    ldh a, [rSVBK]
             ld [bv_map], a
             ld [bv_busy], a
             ld [bv_hold], a
+            ld [bv_mhold], a
+            ld [bv_cutgo], a
+            ld [bv_grp], a
+            ld [bv_cutp], a
             pop af
             ldh [rSVBK], a
             ld a, 1
@@ -364,8 +368,12 @@ bv_conv:    ld a, [bv_hold]                 ; (members stepping: later)
             jp z, .cont
             xor a                           ; a new pass: a map made before not shown now
             ld [bv_map], a
-            ldh a, [rWY]                    ; the tall window (WY 64): text rows 1-8, else 1-4
-            cp 64
+            ld a, [bv_mhold]                ; the tall window (WY 64): text rows 1-8, else 1-4
+            and a                           ;   (a cut pending: the WY it will show - bv_cuton)
+            ld a, [bv_wy]
+            jr nz, .wy
+            ldh a, [rWY]
+.wy:        cp 64
             ld a, 9
             jr z, .t
             ld a, 5
@@ -475,6 +483,9 @@ bv_conv:    ld a, [bv_hold]                 ; (members stepping: later)
             ld a, [hl]
             and a
             jr z, .pn
+            ld a, [bv_mhold]                ; (a cut pending - nothing of it shows until all is
+            and a                           ;   made: every row at once, not a few a frame)
+            jr nz, .go
             ldh a, [rLY]
             cp 120
             jr c, .go
@@ -1351,7 +1362,13 @@ bv_vbl9:    ld a, [bv_busy]
             xor a
             ldh [rVBK], a
             jr .b
-.m:         ld a, [bv_map]
+.m:         ld a, [bv_cutgo]                ; (a cut: bv_cut)
+            and a
+            jr nz, .cut
+            ld a, [bv_mhold]                ; (held for a cut: the map waits)
+            and a
+            jr nz, .x
+            ld a, [bv_map]
             and a
             jr z, .x
             ldh a, [rLY]
@@ -1359,7 +1376,37 @@ bv_vbl9:    ld a, [bv_busy]
             jr c, .x
             cp 150
             jr nc, .x
-            ld a, $D8
+            call .send
+            jr .x
+.cut:       cp 2                            ; (1: the sprites from oam_buf from the next V-Blank's
+            jr z, .c2                       ;   own copy, at its start; 2: that V-Blank - the map,
+            ld a, [bv_cuth]                 ;   WY and the gradient after it: all in one V-Blank)
+            and a
+            call nz, tall_hide
+            ld a, high(oam_buf)
+            ldh [hram_dma + 1], a
+            ld a, 2
+            ld [bv_cutgo], a
+            jr .x
+.c2:        ldh a, [rLY]
+            cp 144
+            jr c, .x
+            cp 150
+            jr nc, .x
+            ld a, [bv_map]
+            and a
+            call nz, .send
+            ld a, [bv_wy]
+            ldh [rWY], a
+            ld a, [bv_grp]
+            and a
+            call nz, bv_grsw
+            xor a
+            ld [bv_cutgo], a
+            ld [bv_mhold], a
+            ld [bv_grp], a
+            jr .x
+.send:      ld a, $D8
             ldh [rHDMA1], a
             xor a
             ldh [rHDMA2], a
@@ -1392,8 +1439,96 @@ bv_vbl9:    ld a, [bv_busy]
             inc de
             dec b
             jr nz, .sh
+            ret
 .x:         pop af
             ldh [rSVBK], a
+            ret
+; (the V-Blank, a cut) the gradient's new records (ui.s GR_TMP $DC00 -> main.s GR_REC, WRAM 2, as
+; uflush.s gr_swap9), the first line's interrupt aimed again while it runs
+bv_grsw:    ld a, 2
+            ldh [rSVBK], a
+            ld hl, $DC00
+            ld de, GR_REC
+.cp:        ld a, [hl+]
+            ld [de], a
+            inc de
+            ld b, a
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            and b
+            inc a
+            jr nz, .cp
+            ld a, [wp_on]
+            cp 2
+            jr nz, .x
+            ld a, [GR_REC]
+            dec a
+            ldh [rLYC], a
+.x:         ld a, 4
+            ldh [rSVBK], a
+            ret
+
+; ---- a window change shown in one V-Blank (owner: the battle's lists opened and closed in steps -
+; the window moved, then drawn, the party stepping, the windows below after). bv_cuton (A = the
+; WY to show, B C = bv_grad's rows): the sprites held as shown (the OAM DMA from a copy in the
+; field's queue page, idle in battle), the gradient's records made but not shown, the map held.
+; Then the caller draws (canvas, OAM). bv_cut (A = 1: the party under the tall window hidden
+; then): once every staged tile is sent, the V-Blank shows the map, WY, the sprites, the gradient.
+bv_cuton:   ld [bv_wy], a
+            push bc
+            ld hl, oam_buf
+            ld de, qbuf
+            ld bc, 160
+            call memcpy
+            ld a, high(qbuf)
+            ldh [hram_dma + 1], a
+            ld a, 1
+            ld [bv_mhold], a
+            ld [u_grsw], a                  ; (ui.s u_grcalc's way: made, not swapped)
+            pop bc
+            call bv_grad
+            ld a, [u_grsw]
+            sub 2
+            ld a, 0
+            ld [u_grsw], a
+            jr nz, .g
+            inc a
+.g:         ld [bv_grp], a
+            ret
+; a list's redraw: B = its page now; a page other than the one shown drawn and shown as a cut
+; (the hand with its words), else as it comes (bv_pgx after the drawing)
+bv_pg:      ld a, [bv_pgl]
+            cp b
+            ld a, b
+            ld [bv_pgl], a
+            ret z
+            ld a, [bv_mhold]                ; (tall_open's cut already pending: its own)
+            and a
+            ret nz
+            ld a, 64
+            ld bc, $0A08
+            jp bv_cuton
+bv_pgx:     ld a, [bv_mhold]
+            and a
+            jp z, wait_vbl
+            ld a, [bv_cutp]                 ; (tall_open's: tall_show)
+            and a
+            ret nz
+            xor a
+bv_cut:     ld [bv_cuth], a
+.w:         call wait_vbl                   ; (the canvas made and its tiles all sent)
+            ld a, [m_dirty]
+            ld b, a
+            ld a, [bv_dirty]
+            or b
+            jr nz, .w
+            ld a, 1
+            ld [bv_cutgo], a
+.c:         call wait_vbl
+            ld a, [bv_cutgo]
+            and a
+            jr nz, .c
             ret
 
 ; ---- frames until the windows' changes are all on screen

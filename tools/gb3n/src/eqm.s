@@ -304,10 +304,10 @@ eq_head:    ld a, [m_i]                     ; (u_pic's member: u_k is the fades'
             call u_text
             ld a, UP_LABEL
             ld [u_pal], a
-            ld bc, $0A01
-            ld hl, U_ATK
-            call u_text
-            ld bc, $0A02
+            ld bc, $0901                    ; (cell 9: "Defense" ends in cell 13, clear of the
+            ld hl, U_ATK                    ;   values' cells from 14: a value drawn again never
+            call u_text                     ;   cuts its last letter)
+            ld bc, $0902
             ld hl, U_DEF
             jp u_text
 

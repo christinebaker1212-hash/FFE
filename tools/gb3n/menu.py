@@ -241,7 +241,10 @@ def pack(rom, rgb555):
     # $44), black ($45), the file screen's dividers ($46-$47)
     import ui
     fnt = lambda c: bytes(b[0x2400 + 16 * (c - 0x70):0x2400 + 16 * (c - 0x70) + 16])
-    blk = (bytes(b[0x1E00:0x2000]) + b''.join(fnt(c) for c in range(0xF7, 0xFF)) + bytes(b[0x2E00:0x2E40]) +
+    # (codes $50-$55 never reach the menus' text; their slots hold FF3's font icons $70-$75: the key
+    # items' $70 / $71, summon $72, white / black magic $74 / $75: ui.s u_text maps $70- to slot 0-)
+    fic = b''.join(nes2gb(f[16 * k:16 * k + 16]) for k in range(6))
+    blk = (fic + bytes(b[0x1E00 + 6 * 16:0x2000]) + b''.join(fnt(c) for c in range(0xF7, 0xFF)) + bytes(b[0x2E00:0x2E40]) +
            fnt(0xFF) + bytes(16) + ui.divider_tiles(rom))
     assert len(blk) == 48 * 16
     b[0x3000:0x3000 + len(blk)] = blk

@@ -123,6 +123,9 @@ bmagic_menu: ld a, [W7 + $7ED8]
             ld [BZ + $25], a
             ld [MG_COL], a
             call tall_open
+            call bmg_draw
+            call tall_show
+            jr .in
 .l:         call bmg_draw
 .in:        call b_keys
             ld a, [btl_new]
@@ -271,8 +274,8 @@ bmagic_menu: ld a, [W7 + $7ED8]
             ld [W7 + $7BE1], a
 .s1:        ld hl, BZ + $52
             inc [hl]
-.b:         call tall_close
-            ld a, 2
+.b:         call tall_closed                ; (shown by btlui.s: with the commands again, or before
+            ld a, 2                         ;   the next member steps)
             ret
 
 ; 35/B953 get magic targets: the spell's properties -> $7478; 1 if the job can't cast it
@@ -305,7 +308,12 @@ bmg_spell:   ld [BZ + $18], a
             jp mg_targets
 
 ; the list: two levels a page (the cursor's level first when it is odd)
-bmg_draw:    ld hl, ic_map                   ; (the icons' tiles: chosen again)
+bmg_draw:    ld a, [MG_ROW]                  ; (a new page: a cut - btlvwf.s bv_pg)
+            and $FE
+            ld b, a
+            call bv_pg
+            call bv_clrall                  ; (every string drawn again)
+            ld hl, ic_map                   ; (the icons' tiles: chosen again)
             ld b, 7
             ld a, $FF
 .ic:        ld [hl+], a
@@ -355,7 +363,7 @@ bmg_draw:    ld hl, ic_map                   ; (the icons' tiles: chosen again)
             ld c, a
             ld b, 0
             call b_hand
-            jp wait_vbl
+            jp bv_pgx
 
 bmg_blank:   ld hl, win_buf
             ld b, 18
