@@ -54,6 +54,14 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 ## Task list (current, 2026-11-29)
 
+### Done 2026-12-01, Strategy pages (see docs/ff3-native.md, "Bestiary Strategy pages")
+- 193 translated notes (`tools/gb3n/strategy_en.py`: page, monster id, text, Note:, claims); `tools/gb3n/strategy.py`
+  checks the claims and {Names} against the ROM, lays out and pages the text (banks 130-134); `bst.s st_page`.
+  Scratchpad tests: `pv/strat.py` (boot -> title -> Extras -> Bestiary, bs_cur poked), `pv/stall.py` (every page,
+  strict checker on). The source pages are kept in the scratchpad (`cour/`, `cour.json`), never committed.
+- Open from the polish list: LCD colour modes, the results-window / Auto Retarget note, B3 mock-ups (wait for the
+  owner), Status garble (#73, not reproduced).
+
 ### Done 2026-12-01, last+ (see docs/ff3-native.md, "toward first-party quality", all its items)
 - Also: Equip list corner garbage (a V-Blank send running into drawing: uf_totc counts each DMA's set-up), Potion at
   full HP kept, inn "cost  40", Job picture, resume question in the menus' style, battle lists hide only the members

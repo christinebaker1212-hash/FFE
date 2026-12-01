@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-01: FF3 owner's ten-point list)
+# GB port status (last updated 2026-12-01: FF3 Bestiary Strategy pages)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -244,6 +244,7 @@ silent save mending; soft reset from every wait; shop previews (Attack / Defense
 magic shop descriptions / Teach it now?. Fixed the same day: fights stalling after the first hit (the first music-timer
 version; the corrected ROM sent). Next: results window, targeting, LCD colour modes, battle B1, B3 mock-ups, the bug
 search, the Bestiary Strategy pages. Details: `docs/ff3-native.md`.
+FF3, 2026-12-01 (owner's task): the Bestiary's Strategy pages - cour89.com's 攻略法 notes for 193 monsters translated (`tools/gb3n/strategy_en.py`), each checked against the user's ROM with a Note: where the remake differs; `strategy.py` checks every claim and name at build time and lays the pages out; A on a monster's page opens them (`bst.s st_page`). Fixed on the way: ui.width did not count the spell icons. Next: LCD colour modes, the results-window note, B3 mock-ups.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
