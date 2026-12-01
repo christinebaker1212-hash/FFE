@@ -358,6 +358,20 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
   - Words shows who told you a word and where (`kwmem.py`: our names in the script's spellings, places
     from the ROM's map links under their world-map entrances); Skills lists the weapons in hand; Magic
     says "No spells learned".
+  - A talk script's SET / CLR lost the script pointer (ev_set uses HL): after the first one the rest of
+    the script was read from save RAM (the freed slaves set one switch of four; Gottos's return of the
+    Finn rebels would have stopped after its CLR).
+  - Learn looks at every page of the last message (FF2 kept a whole text in its window; Hilda's
+    [Great Battleship] on page 1 of 3 could not be learned).
+  - Battle windows change in place: no empty windows between a message, the names and the commands
+    (blanked first only when the layout changes and the texts might need tiles on screen).
+  - Story chain (scratch driver, real presses, teleports between places, a boosted party for battles):
+    New Game, Hilda, the pub guard, Scott's Ring, Hilda's Mythril, Minwu and the Canoe, Josef, the
+    Sergeant, the Mythril chest, the slaves freed, Tobul's shops, Hilda's Great Battleship, the rebel
+    spy, the Dreadnought's launch in the Bafsk sewer: every switch as FF2. Opening chain also on the plain
+    Game Boy.
+  - Every path (154) of every person's own routine: the save page after the talk compared with the
+    routine simulated on the state before: all as FF2.
   - Checked: every keyword / key-item follow-up script (21, effects compared with the script simulated
     on the state before); every person on all 256 maps asked all 16 keywords and shown all key items
     (no crash, answers read); all 374 chests opened (bag / gil / battle as 0F/EF48); all 468 exit
