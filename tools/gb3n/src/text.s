@@ -342,7 +342,18 @@ win_open:   call font_box                   ; (world maps: the font in bank 1, t
             ld b, a
             ldh a, [is_world]
             and a
-            jr z, .na
+            jr nz, .wm
+            push bc                         ; normal maps: the frame and the space ($F7-$FF, bank 0)
+            ld a, MENU_BANK                 ;   sent again from the font (menucore.s font_ld's
+            ld [vc_src], a                  ;   source): on the Game Boy Color and MyOldBoy they
+            ld hl, $6400 + ($F7 - $70) * 16 ;   were blank after a new game - a black box, its
+            ld de, $8F70                    ;   letters alone showing
+            ld b, 9
+            xor a
+            call vcopyx
+            pop bc
+            jr .na
+.wm:
             call menu_pals
             ld b, $8F
 .na:        ld a, b
