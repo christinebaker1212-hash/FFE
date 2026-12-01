@@ -257,3 +257,30 @@ apply directly.
   (`SB_LCHK=1`) and VRAM / OAM checker at 0.
 - Record each change in `docs/ff3-native.md`, saying which FF3 rule decided each adaptation.
 - For section 3 and DS MP's open points, ask with mock-ups and wait.
+
+## 5. Bestiary: a Strategy page per monster (owner, 2026-12-01)
+The owner asked for the 攻略法 ("strategy") notes of cour89.com/ff3/monsters/ in the Bestiary. That site
+has 197 monster pages (`/ff3/monsters/001.php` .. `197.php`), each with a short strategy paragraph.
+- **Our own words, not the site's text:**
+  - the paragraphs are the site author's writing, so no copy or close translation of them goes into the
+    repository or the ROM;
+  - write each monster's Strategy in our own English: what to do and why, from the facts;
+  - credit the site once on the Bestiary's help / credits line ("Strategy notes after cour89.com").
+- **The site is about the DS remake** (DS / PSP / iOS / Android: Bestiary numbers, DS stats, DS rules such
+  as a double weakness doing 4x damage, the DS hero names). The port plays the Famicom game, so check every
+  claim against FF3's own data in the user's ROM before using it:
+  - weaknesses, absorbs and resistances;
+  - the monster's spells / abilities and what its attack inflicts;
+  - HP, level, gil and EXP;
+  - where it appears.
+  Drop or reword anything that is DS-only. Also match the site's DS numbering to FF3's monster ids by name
+  and stats, at build time from the ROM, with a checked table for the names that differ.
+- **On the Game Boy:**
+  - a page of its own in the Bestiary (A on an entry, beside FF1-style detail facts: spells / skills,
+    inflicts, found);
+  - 2-4 short lines laid out by the build to the small font's width;
+  - only for monsters met;
+  - text kept in a ROM bank of its own, written at build time from a Python table
+    (`tools/gb3n/bestiary_tips.py`: monster id -> our English tip).
+- **Checked:** each tip shows on Color, fits its window, and every fact in it matches the ROM's data for
+  that monster (the build can assert weaknesses and spells named in a tip against the data).
