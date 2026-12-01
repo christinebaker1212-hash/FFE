@@ -637,3 +637,7 @@ Audit of FF2's code against the list (status before this work; "has" = already i
     matches the NES at all 29 command positions (map and cell), ending before Hilda's throne (map 4, 7, 20), on
     Color, plain Game Boy and SGB (strict checker 0). The earlier story checks teleported between scenes, which
     is why neither showed.
+  - All 26 event scripts compared with the NES from one state (the throne room after the opening; each script
+    started by its pointer on both, A pressed through the dialogue; scratch `op/evcmp.py`): the map and the
+    party's cell agree at every command position both reach (scripts 9 and 16 differ only once both are on
+    the world map, where the comparison reads different variables).
