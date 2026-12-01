@@ -25,10 +25,18 @@ svm_save:   xor a
             jr .l
 .a:         ld a, $85
             ld [S49], a
+            ld a, [sv_cur]                  ; (an empty file: no "erases old data" question)
+            ld [mgm_t], a
+            ld a, CODE1
+            ld hl, svx_peek
+            call far_call
+            ld a, [SVB]
+            and a
+            jr z, .sv
             ld hl, U_SV1                    ; "This erases old data." Yes / No
             call svm_ask
             jr c, .back
-            ld a, CODE1
+.sv:        ld a, CODE1
             ld hl, svx_save
             call far_call
             ld a, $A3

@@ -717,39 +717,13 @@ ev_misc:    ld hl, .fx                      ; D0-D3, DA, E0-E2: the field effect
             cp $E9
             jr z, ev_stset
             ret
-; $D6 / $D7 open passage tile (3B/B8A6): the first $5B / $5C in the map becomes +2
-ev_pass:    ld hl, M_LAY
-            ld de, $0400
-.s:         ld a, [hl]
-            cp b
-            jr z, .f
-            inc hl
-            dec de
-            ld a, d
-            or e
-            jr nz, .s
-            ret
-.f:         add a, 2
-            ld [hl], a
-            ld a, l                         ; (x = offset & 31, y = offset / 32)
-            and $1F
-            ld e, a
-            ld a, h
-            sub high(M_LAY)
-            ld d, a
-            ld a, l
-            rlca
-            rlca
-            rlca
-            and 7
-            ld b, a
-            ld a, d
-            add a, a
-            add a, a
-            add a, a
-            or b
-            ld d, a
-            jp q_mt
+; $D6 / $D7 open passage tile (3B/B8A6): the first $5B / $5C in the map becomes +2 (cfgs.s pass_ev:
+; kept through the map's reload after a battle)
+ev_pass:    ld a, b
+            ld [pass_b], a
+            ld a, CODE10
+            ld hl, pass_ev
+            jp far_call
 ; $DB / $DC (3B/B5BA): FF3's $50 = $80 / $81, run by the field when it next checks the input
 ev_cut:     sub $DB - $80
             ld [cut_req], a

@@ -264,8 +264,7 @@ start:      di
             ld a, $30
             ldh [rP1], a
             stop
-.fast:      call lcd_off
-            ld hl, $C000                    ; memory cleared (Lot Check: nothing assumed; inline:
+.fast:      ld hl, $C000                    ; memory cleared (Lot Check: nothing assumed; inline:
             ld bc, $2000                    ;   the stack is in it)
 .clr:       xor a
             ld [hl+], a
@@ -274,16 +273,9 @@ start:      di
             or c
             jr nz, .clr
             call wram_clr                   ; (WRAM 2-7, HRAM)
-            ld a, 1
-            ldh [rVBK], a
-            ld hl, $8000
-            ld de, $2000
-            call memclr
-            xor a
-            ldh [rVBK], a
-            ld hl, $8000
-            ld de, $2000
-            call memclr
+            ld a, CODE10                    ; VRAM cleared, the LCD left on behind black palettes
+            ld hl, boot_vclr                ;   (an LCD turned off shows white on the Color: a
+            call far_call                   ;   frame of it at every soft reset / suspend - cfgs.s)
             ld hl, dma_rom                  ; OAM DMA routine to HRAM
             ld de, hram_dma
             ld b, dma_end - dma_rom
@@ -722,6 +714,9 @@ load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 
             ld a, [M_ENT + 8]               ; the map title (shown once the map is up, when
             call mp_set                     ;   arriving from a world map: fix:E8C6)
             call init_trig
+            ld a, CODE10                    ; (the passages opened on this map: again after a
+            ld hl, pass_re                  ;   battle's reload - cfgs.s)
+            call far_call
             call load_npcs
             jp .gfx
 .world:     sub 3                           ; world map w: its entry and entrance table (bank

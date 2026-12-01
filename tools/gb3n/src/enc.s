@@ -239,6 +239,9 @@ battle_go:  ld a, [act_id]
             ld a, $11
             jp start
 .won:
+            ldh a, [is_world]               ; (a map's opened passages kept: cfgs.s pass_re)
+            xor 1
+            ld [pass_bt], a
             ld a, $FF                       ; (no map title after a battle)
             ld [m_title], a
             ld [m_title2], a

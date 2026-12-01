@@ -1788,6 +1788,11 @@ bv_cuth:    ds 1                            ;   close's cut still to show: btlit
 bv_grp:     ds 1
 bv_cutp:    ds 1
 bv_pgl:     ds 1                            ; (the battle lists' page shown: a new one is a cut)
+pass_b:     ds 1                            ; (cfgs.s: the passage tile asked for; the map whose
+pass_k:     ds 2                            ;   passages are logged, their count, each tile's
+pass_n:     ds 1                            ;   address and new metatile)
+pass_l:     ds 3 * 4
+pass_bt:    ds 1                            ; (enc.s: the next load_map is a battle's reload)
 
 section wram, $C33A                         ; (bank 0 WRAM: free after the wipe's)
 btl_arep:   ds 1

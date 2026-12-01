@@ -81,3 +81,180 @@ cf_off:     xor a
             ret
 CF_SRC:     dw opt_txt, opt_bgm, opt_dash, opt_curm, win_r, win_g, win_b, opt_grad
 
+
+; (main.s start) both VRAM banks cleared with the LCD on (a soft reset, a suspend, the boot ROM's
+; logo: on the Color an LCD turned off shows white): BG only and every palette black in a V-Blank,
+; then 1 KB a V-Blank by DMA from cleared WRAM (WRAM 2 $D000); interrupts are off here
+boot_vclr:  ldh a, [rLCDC]
+            bit 7, a
+            jr z, .go
+            call .vb
+            ld a, $81                       ; (LCD and BG on: no sprites, no window)
+            ldh [rLCDC], a
+            ld a, $80
+            ldh [rBCPS], a
+            ldh [rOCPS], a
+            ld b, 64
+            xor a
+.p:         ldh [rBCPD], a
+            ldh [rOCPD], a
+            dec b
+            jr nz, .p
+.go:        ld a, 2
+            ldh [rSVBK], a
+            ld c, 0                         ; C = VRAM bank, B = 1 KB chunk
+.bk:        ld a, c
+            ldh [rVBK], a
+            ld b, 0
+.ch:        ldh a, [rLCDC]
+            bit 7, a
+            call nz, .vb
+            ld a, $D0
+            ldh [rHDMA1], a
+            xor a
+            ldh [rHDMA2], a
+            ld a, b
+            add a, a
+            add a, a
+            add a, $80
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, 63                        ; (64 blocks: 1 KB)
+            ldh [rHDMA5], a
+            inc b
+            ld a, b
+            cp 8
+            jr nz, .ch
+            inc c
+            ld a, c
+            cp 2
+            jr nz, .bk
+            xor a
+            ldh [rVBK], a
+            inc a
+            ldh [rSVBK], a
+            ret
+.vb:        ldh a, [rLY]                    ; a V-Blank's first line
+            cp 144
+            jr z, .vb
+.v1:        ldh a, [rLY]
+            cp 144
+            jr nz, .v1
+            ret
+
+; ---- the open passages (event.s ev_pass, FF3 3B/B8A6): the first $5B / $5C (pass_b) in the map
+; becomes +2, drawn at once and logged; main.s load_map (pass_re) puts the logged ones back when the
+; same map is loaded again - the battle's reload (FF3 reloads the map after a battle and closed
+; them: owner, the passage by the rightmost flame did not stay open); another map clears the log
+pass_ev:    ld a, [pass_b]
+            ld b, a
+            ld hl, M_LAY
+            ld de, $0400
+.s:         ld a, [hl]
+            cp b
+            jr z, .f
+            inc hl
+            dec de
+            ld a, d
+            or e
+            jr nz, .s
+            ret
+.f:         add a, 2
+            ld [hl], a
+            ld c, a
+            push hl
+            ld a, [cur_map]                 ; (the log: this map's)
+            ld b, a
+            ld a, [pass_k]
+            cp b
+            jr nz, .new
+            ld a, [cur_grp]
+            ld b, a
+            ld a, [pass_k + 1]
+            cp b
+            jr z, .lg
+.new:       xor a                           ; (cfgs.s pass_re keeps the key)
+            ld [pass_n], a
+            ld a, [cur_map]
+            ld [pass_k], a
+            ld a, [cur_grp]
+            ld [pass_k + 1], a
+.lg:        ld a, [pass_n]
+            cp 4
+            jr nc, .nl
+            ld e, a
+            add a, a
+            add a, e
+            add a, low(pass_l)
+            ld e, a
+            ld d, high(pass_l)
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            inc de
+            ld a, c
+            ld [de], a
+            ld hl, pass_n
+            inc [hl]
+.nl:        pop hl
+            ld a, l                         ; (x = offset & 31, y = offset / 32)
+            and $1F
+            ld e, a
+            ld a, h
+            sub high(M_LAY)
+            ld d, a
+            ld a, l
+            rlca
+            rlca
+            rlca
+            and 7
+            ld b, a
+            ld a, d
+            add a, a
+            add a, a
+            add a, a
+            or b
+            ld d, a
+            jp q_mt
+pass_re:    ld a, [pass_bt]                 ; (only a battle's reload keeps them: leaving the map
+            and a                           ;   closes them, as in FF3)
+            jr z, .clr
+            xor a
+            ld [pass_bt], a
+            ld a, [cur_map]
+            ld b, a
+            ld a, [pass_k]
+            cp b
+            jr nz, .clr
+            ld a, [cur_grp]
+            ld b, a
+            ld a, [pass_k + 1]
+            cp b
+            jr nz, .clr
+            ld a, [pass_n]
+            and a
+            ret z
+            ld b, a
+            ld de, pass_l
+.p:         ld a, [de]
+            ld l, a
+            inc de
+            ld a, [de]
+            ld h, a
+            inc de
+            ld a, [de]
+            inc de
+            ld [hl], a
+            dec b
+            jr nz, .p
+            ret
+.clr:       xor a
+            ld [pass_n], a
+            ld a, [cur_map]
+            ld [pass_k], a
+            ld a, [cur_grp]
+            ld [pass_k + 1], a
+            ret
