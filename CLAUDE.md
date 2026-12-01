@@ -1520,7 +1520,8 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
   spells on Color / plain Game Boy, status looks as FF2, name entry); battle animations (swings, hits, all 24 spell
   animations) and FF2's battle sound effects, monster deaths / boss fades / the Emperor's dissolve and the
   remaining touches exact; the ROM is built as `build/Final Fantasy II.gb`; the plain Game Boy's effect limits
-  lifted and the field's movement glitches fixed (people snapping back, walking into people, dim fades). Next: the Lot Check matrix, a full playthrough. FF3
+  lifted and the field's movement glitches fixed (people snapping back, walking into people, dim fades);
+  name entry and in-place menu redraws without scrambled tiles, dialogue frames after the world map. Next: the Lot Check matrix, a full playthrough. FF3
   (GBC only): separate session (`docs/ff3-gb-brief.md`).
 - The recompiled build's old list (DMG loads, town walk, fades, 6-letter names, music voices,
   world map / puzzle lag) is closed: the native build has 0 lag on both systems, 6-letter

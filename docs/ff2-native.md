@@ -323,3 +323,16 @@ until the native one reaches parity. It remains the reference for FF2's behaviou
     frames (jumps, sprites popping in or out mid-screen); towns, the hideout, the world map on foot,
     ship and airship, random walks with talking, Color and plain Game Boy: nothing left but fades and
     windows. 48 battles on the plain Game Boy: no hang, strict checker 0.
+- 2026-12-01: **the glitches noted on the way** (owner: "fix bugs you have noted"):
+  - Name entry: a letter redrew the whole screen (~18 frames: grid letters jumbled, the hand gone,
+    presses in that time lost). Now only the name's rows are drawn again (`scr_rows`; an unseen-ink
+    span keeps the name row's cells), the hand stays, every press counts; SELECT's page fades.
+  - The renderer (`vwf.s`): a cell keeps its tile when its picture is unchanged (each cell's old tile
+    saved in the screen buffers' unused columns 20-31 by `smap_keep`), and a new picture goes only
+    into a tile no cell on screen shows. Screens drawn again in place (Config values, Bestiary pages,
+    Words, Sound Test, Save, Equip list) no longer scramble the rows below a value that grew a digit;
+    they keep the hand. Tile checks are a CRC-16 (two letter pictures with the same byte sums showed
+    the wrong letter).
+  - Window frames in a dialogue after a visit to the world map were garbled (the world's 252-tile set
+    overwrites the shared tiles $E0-$FE): every normal map load reloads them.
+  - `rammap.py`: the effects' RAM is marked shared (battle only), 0 overlaps.
