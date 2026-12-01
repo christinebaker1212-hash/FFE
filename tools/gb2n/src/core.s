@@ -629,7 +629,20 @@ read_pad:   push bc
             and $0F
             or b                            ; bits 7-4 D U L R, 3-0 St Se B A
             ld b, a
-            ld a, $30
+            and $C0                         ; (Up + Down held: neither; Left + Right: neither)
+            cp $C0
+            jr nz, .o1
+            ld a, b
+            and $3F
+            ld b, a
+.o1:        ld a, b
+            and $30
+            cp $30
+            jr nz, .o2
+            ld a, b
+            and $CF
+            ld b, a
+.o2:        ld a, $30
             ldh [rP1], a
             ld a, [pad]
             ld c, a

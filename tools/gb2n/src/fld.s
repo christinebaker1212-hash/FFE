@@ -1276,7 +1276,16 @@ map_load:   ld a, FD_BANK
             ld a, [f_p44]
             and 6
             ld [f_p43], a
-            xor a
+            ld a, [f_p44]                   ; a trigger tile under the party (0F/D114): its event
+            and 8                           ;   (the game's start on the bed, script 3; not while
+            jr z, .nt                       ;   an event runs: 0F/CC30)
+            ld a, [f_ev]
+            and a
+            jr nz, .nt
+            call fcall
+            db EVX_BANK
+            dw trig_tile
+.nt:        xor a
             ld [f_p44], a
             ld [f_p45], a
             ld a, [f_map]                   ; random battle rate (0B/8000)

@@ -92,7 +92,7 @@ R[0x9D64] = [('IFBIT', 0x1B, 0x08, 'a'), ('MAP', 1, 8), ('MAP', 2, 9), ('MAP', 3
              'e', ('IFC', 0x1D, 'f'), ('MAP', 0x0A, 4), ('RET', 9), 'f', ('MAP', 0x0C, 0x0D), ('RET', 0x0B)]
 R[0x9DCE] = [('MAP', 1, 1), ('RET', 0)]      # $10 Paul (Altair)
 # $11 Paul (Semitt Falls): the slaves freed
-R[0x9DD8] = [('HIDE', 0x33), ('HIDE', 0x11), ('HIDE', 0x21), ('SHOW', 0x22), ('SET', 0x84), ('SET', 0x85),
+R[0x9DD8] = [('HIDE', 0x33), ('HIDE', 0x33), ('HIDE', 0x33), ('HIDE', 0x33), ('HIDE', 0x11), ('HIDE', 0x21), ('SHOW', 0x22), ('SET', 0x84), ('SET', 0x85),
              ('SET', 0x86), ('SET', 0x87), ('RET', 0)]
 # $12 Paul (Fynn)
 R[0x9E13] = [('IFC', 0x41, 'a'), ('MAP', 7, 0x0F), ('RET', 0), 'a', ('IFC', 0x29, 'b'), ('MAP', 2, 0x0C), ('RET', 1),

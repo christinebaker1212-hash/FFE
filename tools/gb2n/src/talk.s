@@ -184,47 +184,51 @@ tk_set:     ld a, [hl+]
 tk_clr:     ld a, [hl+]
             call ev_clr
             jr tk_run
-tk_show:    ld a, [hl+]                     ; set the switch and show the person with that id
-            push hl
-            ld c, a
+tk_show:    ld a, [hl+]                     ; set the switch and show the first person with that
+            push hl                         ;   id (0E/98C7)
+            push af
             call ev_set
+            pop af
+            ld c, a
             ld hl, npc + $0A
             ld b, NPC_N
 .l:         ld a, [hl]
             cp c
-            jr nz, .n
+            jr z, .f
             ld a, l
-            and $F0
-            ld l, a
-            ld [hl], c
-            or $0A
-            ld l, a
-.n:         ld a, l
             add a, 16
             ld l, a
             dec b
             jr nz, .l
-            pop hl
+            jr .x
+.f:         ld a, l
+            and $F0
+            ld l, a
+            ld [hl], c
+.x:         pop hl
             jp tk_run
-tk_hide:    ld a, [hl+]                     ; clear the switch and hide the person shown with it
-            cp $FF
-            jr nz, .h
+tk_hide:    ld a, [hl+]                     ; clear the switch and hide the first person shown
+            cp $FF                          ;   with that id (0E/9907: FF2 hides several people
+            jr nz, .h                       ;   of one id by calling it again)
             ld a, [t_npc]
 .h:         push hl
-            ld c, a
+            push af
             call ev_clr
+            pop af
+            ld c, a
             ld hl, npc
             ld b, NPC_N
 .l:         ld a, [hl]
             cp c
-            jr nz, .n
-            ld [hl], 0
-.n:         ld a, l
+            jr z, .f
+            ld a, l
             add a, 16
             ld l, a
             dec b
             jr nz, .l
-            pop hl
+            jr .x
+.f:         ld [hl], 0
+.x:         pop hl
             jp tk_run
 tk_btl:     call tk_slot
             ld [t_btl], a
