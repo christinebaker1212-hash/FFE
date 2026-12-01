@@ -37,9 +37,11 @@ from asm_sm83 import asm, make_rom          # noqa: E402
 from rom import Rom, DEFAULT_ROM            # noqa: E402
 from convert import Level                   # noqa: E402
 import sonic                                # noqa: E402
+import sound                                # noqa: E402
 
 LVL_BANK0 = 16
 LINE_BANK = 3
+SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
 SPR_BANK = 4
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
@@ -405,7 +407,7 @@ def main():
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
     src = ''.join(inline_fields(open(os.path.join(HERE, 'src', f)).read()) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -431,12 +433,16 @@ def main():
     syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
+            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
     for n, o in sstart.items():
         syms['ANI_' + n.upper()] = TAB + SCRIPTS_AT + o
+    ssyms, sbanks_snd = sound.driver_banks(rom, SND_BANK + 1)
+    assert max(sbanks_snd) < LVL_BANK0
+    syms.update(ssyms)
+    syms['SND_BANK'] = SND_BANK
     r = asm(src, syms=syms)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
@@ -470,6 +476,9 @@ def main():
     assert SPR_BANK + len(sbanks) <= LVL_BANK0
     for k, d in enumerate(sbanks):
         banks[SPR_BANK + k] = d
+    assert SPR_BANK + len(sbanks) <= SND_BANK
+    for k, d in sbanks_snd.items():
+        banks[k] = d
     for k, v in lb.items():
         banks[k] = bytearray(v)
     for k, d in enumerate(cbanks):

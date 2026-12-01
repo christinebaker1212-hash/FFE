@@ -667,19 +667,21 @@ m_item:     cp 2
             jr z, .inv
             cp 1
             ret nz
-            ld hl, P_FL                     ; shield
+            ld hl, P_FL                     ; shield (its object: the Shield sound)
             set 5, [hl]
-            ret
-.inv:       ld a, low(600)                  ; invincible 600 frames
+            ld hl, $8C
+            jp snd_play
+.inv:       ld a, low(600)                  ; invincible 600 frames (its stars: the theme)
             ld [P_INV], a
             ld a, high(600)
             ld [P_INV + 1], a
             ld hl, P_FL
             set 6, [hl]
-            ret
+            jp play_inv
 .shoe:      ld a, 40
             ld [P_SHOES], a
-            ret
+            ld hl, 1                        ; (tempo 150 %)
+            jp snd_play
 .ring:      ld hl, 10
             jp add_rings
 

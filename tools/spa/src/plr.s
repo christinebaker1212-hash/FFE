@@ -1744,7 +1744,13 @@ setup_ani:  ld a, [P_ANI + 1]
 .c:         call cam_follow
 ; the step's end (DoPlrMainAction's tail): CheckInvinc (+3E down; at 0 invincibility ends), the
 ; hurt timer +48 down
-plr_tail:   ld hl, P_INV
+plr_tail:   ld hl, bgm_cnt                  ; CheckBGMRestart
+            ld a, [hl]
+            and a
+            jr z, .i
+            dec [hl]
+            call z, restore_bgm
+.i:         ld hl, P_INV
             ld a, [hl+]
             or [hl]
             jr z, .h
@@ -1761,6 +1767,7 @@ plr_tail:   ld hl, P_INV
             bit 6, [hl]                     ;   unless rolling)
             jr z, .h
             res 6, [hl]
+            call restore_bgm
             ld a, [P_BOX]
             cp 1
             jr z, .h
@@ -1772,7 +1779,18 @@ plr_tail:   ld hl, P_INV
             ld [hl+], a
             ld [hl+], a
             ld [hl], a
-.h:         ld hl, P_HURT
+.h:         ld a, [P_SHOES]                 ; SpeedUpTimeout: a step every 16 frames (GlobalTimer)
+            and a
+            jr z, .u
+            ld a, [g_timer]
+            and $0F
+            jr nz, .u
+            ld hl, P_SHOES
+            dec [hl]
+            jr nz, .u
+            ld hl, 2                        ; (tempo 100 %)
+            call snd_play
+.u:         ld hl, P_HURT
             ld a, [hl]
             and a
             ret z
@@ -2007,7 +2025,9 @@ p_lookdn_l: ld a, -6
             ld hl, p_spdash
             jp set_state
 
-p_spdash:   ld hl, ANI_SPINDASH
+p_spdash:   ld hl, $A3                      ; (Spindash Revving)
+            call snd_play
+            ld hl, ANI_SPINDASH
             call set_ani
             xor a
             ld [P_3C], a
@@ -2058,9 +2078,14 @@ p_spdash_l: ld a, [P_3C]                    ; Plr_SpdshCharge: the charge decays
             sub l
             ld a, d
             sbc h
-            jr nc, .s2
+            jr nc, .sn
             ld h, d
             ld l, e
+            jr .s2
+.sn:        push hl
+            ld hl, $A3                      ; (Spindash Revving: not at the most)
+            call snd_play
+            pop hl
 .s2:        ld a, l
             ld [P_3C], a
             ld a, h
@@ -2071,6 +2096,8 @@ p_spdash_l: ld a, [P_3C]                    ; Plr_SpdshCharge: the charge decays
             ld a, [jhold]
             bit 1, a
             ret nz
+            ld hl, $A2                      ; (Spindash Release)
+            call snd_play
             ld a, [P_3C + 1]                ; release: the speed from SpindashSpeed[high byte]
             add a, a
             ld l, a
@@ -2501,6 +2528,10 @@ skid_chk:   ld a, [P_FL]
             add a, $20
             cp $41
             jr nc, .no
+            push hl
+            ld hl, $A1                      ; (Skidding)
+            call snd_play
+            pop hl
             push bc
             push hl
             ld hl, ANI_SKID
@@ -3167,7 +3198,9 @@ balance:    ld a, [P_ANG]
             jp set_ani
 
 ; ---- in the air
-p_jump:     ld a, $00                       ; jump: + $900 along the grounds normal
+p_jump:     ld hl, $85                      ; (Jump)
+            call snd_play
+            ld a, $00                       ; jump: + $900 along the grounds normal
             ld [sn_f], a
             ld a, $09
             ld [sn_f + 1], a

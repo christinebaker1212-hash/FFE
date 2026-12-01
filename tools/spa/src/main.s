@@ -6,7 +6,7 @@ section bank 0, $0040
 section bank 0, $0048
             jp stat_isr
 section bank 0, $0050
-; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D000-$DBFF (PC, ROM bank,
+; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
 ; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
 samp_isr:   push af
             push hl
@@ -21,10 +21,10 @@ samp_isr:   push af
             ld h, [hl]
             ld l, a
             ld a, h
-            sub $D0
-            cp $0C
+            sub $D4
+            cp $0B
             jr c, .k
-            ld hl, $D000
+            ld hl, $D400
 .k:         ld d, h
             ld e, l
             ld hl, sp + 10
@@ -85,6 +85,7 @@ start:      di
             stop
 .ds:        call lcd_off
             call clear_ram
+            call snd_init
             xor a
             ldh [rIF], a
             ld a, 1                         ; V-Blank only

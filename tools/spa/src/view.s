@@ -1626,8 +1626,10 @@ stat_isr:   push af
             ldh [rLCDC], a
             ld a, 72
             ldh [rLYC], a
+            ei                              ; the frame's sound (snd.s), the line 72 interrupt
+            call snd_frame                  ;   free to come in
             pop af
-            reti
+            ret
 .nt:        cp HUD_BOT
             jr nz, .at
             ldh a, [rLCDC]

@@ -24,7 +24,9 @@ level_new:  ld a, 1
             ; (fall through)
 
 ; ---- the level cur_level, with the LCD off
-level_load: call lcd_off
+level_load: xor a
+            ldh [$FF24], a                  ; (the sound held while loading: silent)
+            call lcd_off
             ld a, 1                         ; V-Blank interrupt only while loading
             ldh [rIE], a
             xor a
@@ -126,6 +128,8 @@ level_load: call lcd_off
             ld [death], a
             ld [g_fade], a
             ld [lvl_state], a
+            ld [bgm_cnt], a                 ; (ResetLvlCntrs)
+            ld [bgm_lock], a
             call bg_pals
             call cells_init
             call ring_init
@@ -151,6 +155,7 @@ level_load: call lcd_off
             ld a, $40
             ldh [rSTAT], a
             call samp_init
+            call lvl_bgm
             xor a
             ldh [rIF], a
             ld a, 3 + T_SAMP * 4
@@ -159,6 +164,40 @@ level_load: call lcd_off
             ldh [rLCDC], a
             ldh a, [vbl_cnt]
             ldh [vbl_last], a
+
+; RestoreBGM: the level's music (or the invincibility theme), sped up again with speed shoes; not
+; while locked (a boss, the act's end)
+restore_bgm: ld a, [bgm_lock]
+            and a
+            ret nz
+            ld a, [P_FL]
+            bit 6, a
+            jr z, .l
+            call play_inv
+            jr .s
+.l:         call lvl_bgm
+.s:         ld a, [P_SHOES]
+            and a
+            ret z
+            ld hl, 1                        ; (tempo 150 %)
+            jp snd_play
+; PlayInvincMusic (sound group 3, song $23)
+play_inv:   xor a
+            ld [bgm_cnt], a
+            ld a, 3
+            call snd_group
+            ld hl, $23
+            jp snd_play
+; DoExtraLife: a life, the 1-up jingle (group 2, $22), the level music back after 120 steps
+extra_life: ld hl, lives
+            inc [hl]
+            ld a, 2
+            call snd_group
+            ld hl, $22
+            call snd_play
+            ld a, 120
+            ld [bgm_cnt], a
+            ret
 
 ; ---- the game step
 game_loop:  call wait_vbl
@@ -289,6 +328,30 @@ prof_end:   ld a, T_PROF
             ld a, 1
             ldh [rSVBK], a
             ret
+; PlayLevelBGM: the level's sound group and music (the NGPC: NSI 1 .. GA 2 groups $10-$1B with
+; songs $32-$3D, Last Utopia $1E / $40, Chaotic Space $1D / $3F)
+lvl_bgm:    ld a, [cur_level]
+            add a, LVL_BASE
+            ld b, $1E
+            ld c, $40
+            cp 12
+            jr z, .g
+            ld b, $1D
+            ld c, $3F
+            cp 13
+            jr z, .g
+            ld c, a
+            add a, $10
+            ld b, a
+            ld a, c
+            add a, $32
+            ld c, a
+.g:         ld a, b
+            call snd_group
+            ld l, c
+            ld h, 0
+            jp snd_play
+
 ; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes)
 ; GlobalTimer (+1 a step) and the level's own counters (LvlInit_SP1 / SP2: loc_3DA2D1, word_6930 mod
 ; $F8 and word_6932 mod $C0; LvlInit_CC: loc_3E3106, word_6930 mod 160)
@@ -351,7 +414,9 @@ death_chk:  ld a, [death]
             ld a, [P_Y]
             cp 64
             ret nc
-.die:       ld a, 1
+.die:       ld hl, $87                      ; (CheckDeathPit: Death)
+            call snd_play
+            ld a, 1
             ld [death], a
             call bank_plr
             call p_death
@@ -525,6 +590,8 @@ g_fade:     ds 1
 plr_start:  ds 4
 
 section wram, $C0D0
+bgm_cnt:    ds 1                            ; BGMRestartCntr (steps)
+bgm_lock:   ds 1                            ; byte_67B6: the level music not to be restored
 lp_new:     ds 1                            ; star post (lampPost*): number ($FF none), parameter,
 lp_id:      ds 1                            ;   position, time
 lp_p2:      ds 1

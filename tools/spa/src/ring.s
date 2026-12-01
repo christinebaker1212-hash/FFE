@@ -396,6 +396,8 @@ ring_coll:  ld a, [death]
             ldh [rSVBK], a
             ld hl, 1
             call add_rings
+            ld hl, $9A                      ; (Ring)
+            call snd_play
             jr redo4
 .x:         ld a, 1
             ldh [rSVBK], a
@@ -676,9 +678,6 @@ add_rings:  ld a, [rings]
 .dd:        pop af
             ret
 ; DoExtraLife: one more life (the jingle comes with the sound driver)
-extra_life: ld hl, lives
-            inc [hl]
-            ret
 
 ring_end:
 

@@ -788,8 +788,6 @@ ngp_get4:   call ngp_map
 o_new:      ldh a, [hbank]
             jp obj_new
 
-; PlaySound HL: the sound driver comes with the music (task S9); nothing yet
-snd_play:   ret
 
 ; ---- the puzzle parts (PuzzleMemory: a byte per part, $FF not found, $FE found; WRAM 7 $D000; the
 ; save keeps it, with the sound driver's task S9)

@@ -2371,12 +2371,16 @@ plr_hit:    ld a, [death]
             bit 5, [hl]
             jr z, .r
             res 5, [hl]
+            ld hl, $87                      ; (Plr_LoseShield)
+            call snd_play
             jr .hurt
 .r:         ld a, [rings]
             ld b, a
             ld a, [rings + 1]
             or b
             jr nz, .lose
+            ld hl, $87                      ; (Plr_Death)
+            call snd_play
             ld a, 1                         ; (DoDeath 1)
             ld [death], a
             ld hl, p_death
@@ -2387,6 +2391,8 @@ plr_hit:    ld a, [death]
 .lose:      xor a
             ld [rings], a
             ld [rings + 1], a
+            ld hl, $88                      ; (ScatterRings: Ring Loss)
+            call snd_play
 .hurt:      ld hl, p_hurt
             ld a, l
             ld [P_STATE], a
