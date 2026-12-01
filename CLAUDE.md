@@ -163,8 +163,8 @@ work remaining, scope and plan. Commit and push it with the work.
 - **Owner (2026-12-01): use the decompilation github.com/cheviman/spa-decomp for the native rewrites and all
   further tasks.** Cloned (with its submodules) into `build/ref/spa-decomp/` (git-ignored, never committed). Its
   checked names (`names.txt`, `symbols.txt`) and notes (`docs/`) are the naming reference; its decompiled C
-  (`tools/decompile_program.py`) and asset forms (`tools/extract_assets.py`) need the owner's NGPC BIOS dump
-  (64 KB, CRC32 6EEB6F40) beside the cartridge: not in `roms/` yet. Task list: `docs/spa-plan.md` "Tasks".
+  is generated there (the owner's BIOS `roms/ngpcbios.rom`, CRC32 6EEB6F40; a local AS build: how, in
+  `docs/spa-plan.md` "Tasks" 1). Task list: `docs/spa-plan.md` "Tasks".
 - Same rules as the FF ports: tools only in the repo, every game byte from the owner's ROM at build time;
   a native SM83 engine written from what the disassembly says the game does (no emulation, no code
   translation); Game Boy Color only; Lot Check standards; 0 lag; no flicker; no subagents; a ROM sent
@@ -192,6 +192,11 @@ work remaining, scope and plan. Commit and push it with the work.
   fixed; screen data in banks 256+ (8 MB ROM). Next: the rooms' screens (Trial, Duel, puzzle Build /
   View / Initialize), saves, then results / title cards / pause / game over, bosses, special stages,
   ending, intro animation, SEGA voice, demo play. Checklist: `docs/spa-plan.md`.
+  Then (2026-12-01, decomp in use): the NSI boss in play (its map composited into the background from WRAM 7;
+  hits, hammer, defeat, escape), the camera's InitCamera limits, Plr_LockScrX; the end-of-act capsule (its
+  body and dome panels drawn into the background at build time, switch / base as sprites; opens, bursts,
+  pieces, animals, act clear); a sprite frame cache fault (two sprites with one hint slot reloaded each other
+  every step) fixed. Next: bosses 1-6, then the task list in `docs/spa-plan.md` "Tasks".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

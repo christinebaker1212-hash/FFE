@@ -221,13 +221,25 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 - [ ] Save data in battery RAM (records, puzzle pieces, progress, options) with checksums (Lot Check)
 
 ## Tasks (rewritten 2026-12-01; reference: github.com/cheviman/spa-decomp in build/ref/spa-decomp)
-1. Decomp reference set up: names / notes in use; decompiled C and asset forms once the owner's NGPC BIOS dump
-   (64 KB, CRC32 6EEB6F40) is in `roms/`.
-2. Boss compositor (boss.py data, src/bow.s in WRAM 7, src/boss.s) and the NSI boss with its capsule. In progress:
-   the arena of each boss level packed on BG palettes 0-3 (convert.Level.arena), the boss's map composited into
-   the background on palettes 4-7 over reserved VRAM slots; while it shows, sprites / scroll are presented with
-   the background copy that carries it (no one-frame split between the map and Eggman's sprites). Known limit: a
-   cell holding pixels of two boss palette lines can need 5+ colours (the GBC's 4 per cell): nearest colours there.
+1. Done: the decomp reference. `build/ref/spa-decomp` (git-ignored) with its submodules; the owner's ROM and BIOS
+   (`roms/ngpcbios.rom`, CRC32 6EEB6F40) copied into its `rom/`; its listing built with a local AS (upstream
+   1.42 Bld 306, one patch in `code96c141.c`: an explicit `+0` keeps the 8-bit displacement, as the original
+   assembler did) and normalised (field widths, continuation lines) to the form its tools read; the decompiled C
+   (3117 functions) generated into `build/ref/spa-decomp/build/decompiled/`. Names from `names.txt` /
+   `symbols.txt` are the naming reference for new code.
+2. Boss compositor (boss.py data, src/bow.s in WRAM 7, src/boss.s) and the NSI boss with its capsule. The boss is
+   in play (see Status). The capsule (Obj10, written from Obj10_Load .. Obj10_ChkOffScr): its body is the level's
+   own plane-2 cells, which the NGPC recolours and re-tiles at run time (Obj10_Cells, Obj10_PalLst, tiles $140-$14C
+   from CopyTileBlk); here done once at build time (build.py `capsules`: new blocks with the capsule's 13 tiles
+   after the level's and plane-2 lines 14 / 15, its cells weighted in the palette packing so they keep their
+   colours). Its closed dome is 9 sprites, up to 14 on one line (the GBC shows 10): the five panels that fly off
+   at the burst are drawn into the background (removable cells, as the breakable walls'; `cap_rm` takes them out
+   at the burst), the switch and the base stay sprites (at most 9 on a line). Solid on top (its push box); stood
+   on: opened (DoActClear: the camera's left limit to its right one, the time stopped), a piece off, after 18 steps
+   the burst (three pieces, three animals, then one every 3-10 steps for 90 steps), then the Act Clear theme and
+   the results. Found with it: the sprite frame cache forgot a loaded frame when another sprite drawn each step
+   took its hint slot (both loaded again every step, so one of them was missing every other step): a miss now
+   searches the entries first (ospr.s fc_get). Left: the trigger timing (fires ~100 px early), Boss0_EndCamX.
 3. Bosses 1-6. 4. Zone objects CC..LU. 5. Title cards, results, pause, game over / continue, intro, voice, demo.
 6. Special stages, Chaotic Space, ending. 7. Rooms (Trial, Duel, Puzzle), saves. 8. Player features (ring scatter,
    shield, invincibility, shoes, camera edge push), options in play. 9. Sound hookups, headroom, Lot Check, docs.

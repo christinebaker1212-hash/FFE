@@ -1581,11 +1581,630 @@ bo_escape:  xor a
 .em:        call obj_addspd
             jp o_anim
 
+; ---- Obj10: the end-of-act capsule (Obj10_Load .. Obj10_ChkOffScr). Its body is the level's own
+; plane-2 cells, coloured and given its 13 tiles at build time (build.py capsule_cells: the NGPC does
+; it at run time, Obj10_Cells1 / 2, Obj10_PalLst); the object loads its sprite palettes, is solid on
+; top, and opens when the player stands on it: act clear, pieces, animals, the Act Clear pose
+CAP_OPEN   = $3DD407                ; AniScr_3DD407: opened
+CAP_BURST  = $3DD433                ; burst
+CAP_ANML   = $3DD3B7                ; Obj10_Animals: 4 x (script offset, palette 0, palette 1)
+CAP_BOX    = $3DD485                ; its push box
+CAP_SW0    = $47E4                  ; its closed look (the structure's script): the switch (2 sprites)
+CAP_SW1    = $4794                  ;   and the base (2) as sprites; its dome panels are drawn in the
+CAP_BS0    = $47A2                  ;   background (build.py capsules: the GBC's 10 sprites a line)
+CAP_BS1    = $4754
+ngp_3DCF0A: ld a, [cur_level]       ; +44: 1 in level 1 (the other look)
+            add a, LVL_BASE
+            cp 1
+            ld e, 1
+            jr z, .l1
+            dec e
+.l1:        ld a, $44
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld a, $12
+            ld de, 3
+            call oadd16
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld de, $1F9C
+            ld a, $0E
+            call os16
+            ld e, $10
+            ld a, $14
+            call os8
+            ld e, 0
+            ld a, $0C
+            call os8
+            ld a, $43
+            call os8
+            ld hl, CAP_BOX & $FFFF          ; (the push box's pointer at +3A for pb_add2)
+            ld b, CAP_BOX >> 16
+            ld a, $3A
+            call oset3
+            ld hl, cap_main
+            ld a, BOSSB
+            call obj_setprg
+; Obj10_Main: its palettes once; animated; stood on: opened
+cap_main:   ld a, $43
+            call og8
+            and a
+            jr nz, .p
+            ld hl, $163
+            xor a
+            call o_pal
+            ld hl, $15F
+            ld a, 1
+            call o_pal
+            ld e, 1
+            ld a, $43
+            call os8
+.p:         call o_scr                      ; (the script's order: the first request lies on top)
+            ld de, CAP_SW0
+            ld b, 0
+            call cap_spr
+            ld de, CAP_SW1
+            ld b, 1
+            call cap_spr
+            ld de, CAP_BS0
+            ld b, 0
+            call cap_spr
+            ld de, CAP_BS1
+            ld b, 1
+            call cap_spr
+            call cap_on
+            jp nc, cap_solid
+; Obj10_Open: Y - 7, the opened look, the act cleared, a piece off with the destruction sound
+            ld a, $16
+            ld de, -7
+            call oadd16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld hl, CAP_BURST & $FFFF        ; (the opened look but its panels: they stay in the
+            ld b, CAP_BURST >> 16           ;   background until the burst)
+            call oscr
+            call cap_clr
+            ld hl, $99
+            call snd_play
+            ld hl, $3DD441 & $FFFF
+            ld b, $3DD441 >> 16
+            ld de, $1FCE
+            call cap_part
+            jr c, .n
+            ld hl, $140
+            ld a, $1A
+            call cs16
+            ld hl, $400
+            ld a, $1C
+            call cs16
+            ld hl, $FFC0
+            ld a, $18
+            call cs16
+            ld hl, $163
+            ld a, $3E
+            call cs16
+.n:         ld e, $12
+            ld a, $42
+            call os8
+            ld hl, cap_burst
+            ld a, BOSSB
+            call obj_setprg
+            jp cap_solid
+; Obj10_Burst: after 18 steps the burst look with the explosion sound, three pieces, three animals
+cap_burst:  call o_anim
+            ld a, $42
+            call odec
+            jp nz, cap_solid
+            call cap_rm                     ; (the panels out of the background: pieces now)
+            ld hl, $8F
+            call snd_play
+            ld hl, $3DD44B & $FFFF
+            ld b, $3DD44B >> 16
+            ld de, $1FC4
+            call cap_part
+            jr c, .p2
+            ld hl, $80
+            call cap_ps
+.p2:        ld hl, $3DD451 & $FFFF
+            ld b, $3DD451 >> 16
+            ld de, $1FC4
+            call cap_part
+            jr c, .p3
+            ld hl, $163
+            ld a, $3E
+            call cs16
+            ld hl, $FE40
+            call cap_ps
+.p3:        ld hl, $3DD45B & $FFFF
+            ld b, $3DD45B >> 16
+            ld de, $1FC4
+            call cap_part
+            jr c, .an
+            ld hl, $163
+            ld a, $3E
+            call cs16
+            ld hl, $1C0
+            call cap_ps
+.an:        ld e, 0
+            call cap_anml
+            ld e, 1
+            call cap_anml
+            ld e, 2
+            call cap_anml
+            call cap_rnd
+            ld e, $5A
+            ld a, $40
+            call os8
+            ld hl, $8F
+            call snd_play
+            ld hl, cap_free
+            ld a, BOSSB
+            call obj_setprg
+            jp cap_solid
+; Obj10_Free: an animal every 3-10 steps from a random place; after 90 steps the Act Clear pose and
+; the act's end (StartActClear: the Act Clear theme, no camera limits, the results)
+cap_free:   call o_anim
+            ld a, $41
+            call odec
+            jr nz, .w
+            call rng_next                   ; (AdvanceRNG mod 3: H + L, 256 = 1 mod 3)
+            ld a, h
+            add a, l
+            adc a, 0
+.m3:        cp 3
+            jr c, .m
+            sub 3
+            jr .m3
+.m:         ld e, a
+            call cap_anml
+            call cap_rnd
+.w:         ld a, $40
+            call odec
+            jp nz, cap_solid
+            ld a, 3                         ; SetClearPose
+            ld [lvl_state], a
+            ld hl, $24                      ; (Act Clear)
+            call snd_play
+            xor a
+            ld [lim_en], a
+            ld hl, results
+            ld a, OBJB
+            call obj_new
+            ld hl, cap_done
+            ld a, BOSSB
+            call obj_setprg
+            jr cap_solid
+cap_done:   call o_anim
+; Obj10_Solid: solid on top; off the screens: gone with its pieces and animals
+cap_solid:  ld a, 1
+            ld b, $3A
+            call pb_add2
+            call obj_blk
+            ret nc
+            call bo_kids
+            call obj_deact
+            jp obj_kill
+; sprite DE at o_sx / o_sy with palette slot B (flags $10)
+cap_spr:    ld a, $27
+            add a, b
+            call og8
+            ld c, a
+            ld a, $10
+            jp o_putspr
+; its dome panels' cells removed from the background (sub_3986F5's service: the 16 x 16 squares
+; round a point): points 16 px apart over the panels (X - 20 .. X + 20, Y + 17 .. Y + 47)
+cap_rm:     ld bc, cap_rmt
+.l:         ld a, [bc]
+            cp $80
+            ret z
+            push bc
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld a, $12
+            call oadd16
+            pop bc
+            inc bc
+            push hl
+            ld a, [bc]
+            inc bc
+            push bc
+            ld e, a
+            ld d, 0
+            ld a, $16
+            call oadd16
+            ld d, h
+            ld e, l
+            pop bc
+            pop hl
+            push bc
+            call wall_rm
+            pop bc
+            jr .l
+cap_rmt:    db -20, 17, -4, 17, 12, 17, 28, 17, -20, 33, -4, 33, 12, 33, 28, 33
+            db -20, 49, -4, 49, 12, 49, 28, 49, $80
+; the player stands on it (word_6748 = this object) -> carry
+cap_on:     ld a, [P_40]
+            ld b, a
+            ldh a, [oz]
+            cp b
+            jr nz, .n
+            ld a, [P_40 + 1]
+            ld b, a
+            ldh a, [oz + 1]
+            cp b
+            jr nz, .n
+            scf
+            ret
+.n:         and a
+            ret
+; DoActClear: the camera's left limit set to its right one (none set: the level's, InitCamera's
+; size * 32 - 224), the time stopped
+cap_clr:    ld a, [lim_en]
+            bit 0, a
+            jr nz, .l
+            ld a, [lv_sx]
+            ld l, a
+            ld a, [lv_sx + 1]
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, -224
+            add hl, de
+            ld a, l
+            ld [lim_x1], a
+            ld a, h
+            ld [lim_x1 + 1], a
+.l:         ld a, [lim_x1]
+            ld [lim_x0], a
+            ld a, [lim_x1 + 1]
+            ld [lim_x0 + 1], a
+            ld hl, lim_en
+            set 0, [hl]
+            ld a, 2
+            ld [lvl_state], a
+            ret
+; Obj10_RndDelay: +41 = 3 + (AdvanceRNG & 7)
+cap_rnd:    call rng_next
+            ld a, l
+            and 7
+            add a, 3
+            ld e, a
+            ld a, $41
+            jp os8
+; a piece (B:HL its script, DE its +0E) at the capsule's X, Y + 7 -> DE the new one (carry: none);
+; palette 0 $15F, palette 1 none, delay 0 (+43), a piece (+42 = 0)
+cap_part:   push de
+            push bc
+            push hl
+            ld hl, cap_init
+            call o_new
+            pop hl
+            pop bc
+            jr c, .x
+            push de                         ; +38: the script
+            ld a, e
+            or $38
+            ld e, a
+            ld a, l
+            ld [de], a
+            inc e
+            ld a, h
+            ld [de], a
+            inc e
+            ld a, b
+            ld [de], a
+            pop de
+            ld hl, $15F
+            ld a, $3C
+            call cs16
+            ld hl, $FFFF
+            ld a, $3E
+            call cs16
+            call cap_xy
+            pop hl                          ; +0E
+            ld a, $0E
+            call cs16
+            ld a, e
+            or $14
+            ld l, a
+            ld h, d
+            ld [hl], $10
+            and a
+            ret
+.x:         pop de
+            ret
+; the piece's (DE) X speed HL; Y speed $600, gravity -$80
+cap_ps:     ld a, $1A
+            call cs16
+            ld hl, $600
+            ld a, $1C
+            call cs16
+            ld hl, $FF80
+            ld a, $18
+            jp cs16
+; the child DE at the capsule's X, Y + 7
+cap_xy:     push de
+            ld a, $12
+            call og16
+            pop de
+            ld a, $12
+            call cs16
+            push de
+            ld a, $16
+            ld de, 7
+            call oadd16
+            pop de
+            ld a, $16
+            jp cs16
+; Obj10_AddAnimal: E = 0 left (X - 10, to the left), 1 middle (either way at random), 2 right; a
+; random kind (Obj10_Animals), 14 steps' delay, Y + $16, Y speed $500, gravity -$80
+cap_anml:   push de
+            ld hl, $99
+            call snd_play
+            ld hl, cap_init
+            call o_new
+            pop bc                          ; (C: the place)
+            ret c
+            push bc
+            ld a, e
+            or $14
+            ld l, a
+            ld h, d
+            ld [hl], $10
+            ld hl, $1FB5
+            ld a, $0E
+            call cs16
+            ld a, e
+            or $42
+            ld l, a
+            ld h, d
+            ld [hl], 1                      ; an animal
+            inc l
+            ld [hl], $0E
+            push de
+            ld a, $16
+            ld de, $16
+            call oadd16
+            pop de
+            ld a, $16
+            call cs16
+            ld hl, $500
+            ld a, $1C
+            call cs16
+            ld hl, $FF80
+            ld a, $18
+            call cs16
+            push de                         ; the kind: Obj10_Animals[AdvanceRNG & 3] (read through
+            call rng_next                   ;   the fixed bank's o_word2: words 3 k .. 3 k + 2)
+            ld a, l
+            and 3
+            ld c, a
+            add a, a
+            add a, c
+            ld [cap_k], a
+            ld b, CAP_ANML >> 16            ; +38: the table + the script's offset
+            ld hl, CAP_ANML & $FFFF
+            call o_word2
+            ld de, CAP_ANML & $FFFF
+            add hl, de
+            ld a, CAP_ANML >> 16
+            adc a, 0
+            ld [cap_k + 1], a
+            pop de
+            ld a, $38
+            call cs16
+            ld a, e
+            or $3A
+            ld l, a
+            ld h, d
+            ld a, [cap_k + 1]
+            ld [hl], a
+            ld c, $3C                       ; +3C, +3E: the palettes
+.pl:        push de
+            push bc
+            ld a, [cap_k]
+            inc a
+            ld [cap_k], a
+            ld b, CAP_ANML >> 16
+            ld hl, CAP_ANML & $FFFF
+            call o_word2
+            pop bc
+            pop de
+            ld a, c
+            call cs16
+            inc c
+            inc c
+            ld a, c
+            cp $40
+            jr nz, .pl
+            pop bc                          ; the place (C)
+            push de
+            ld a, $12
+            call og16
+            pop de
+            ld a, c
+            cp 1
+            jr z, .mid
+            ld bc, 10
+            cp 2
+            jr z, .r
+            ld bc, -10
+.r:         add hl, bc
+            ld bc, $FF00
+            cp 2
+            jr nz, .s0
+            ld bc, $100
+.s0:        ld a, $12
+            call cs16
+            jr .sp
+.mid:       ld a, $12
+            call cs16
+            push de
+            call rng_next
+            pop de
+            ld bc, $100
+            bit 0, l
+            jr z, .sp
+            ld bc, $FF00
+.sp:        ld h, b
+            ld l, c
+            ld a, $1A
+            jp cs16
+
+; Obj10_InitPart: a piece or an animal: its script (+38) and palettes (+3C slot 0, +3E slot 1, FFFF
+; none), +43 + 1 steps' wait, +40 = its first Y speed
+cap_init:   xor a
+            ld e, a
+            ld a, $11
+            call os8
+            ld a, $15
+            call os8
+            ld a, $38
+            call ozf
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld b, [hl]
+            ld h, d
+            ld l, e
+            call oscr
+            ld a, $3C
+            call og16
+            ld a, h
+            and l
+            inc a
+            jr z, .p1
+            xor a
+            call o_pal
+.p1:        ld a, $3E
+            call og16
+            ld a, h
+            and l
+            inc a
+            jr z, .p2
+            ld a, 1
+            call o_pal
+.p2:        ld a, $43
+            call ozf
+            inc [hl]
+            ld a, $1C
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $40
+            call os16
+            ld hl, .wait
+            ld a, BOSSB
+            call obj_setprg
+; Obj10_PartWait
+.wait:      ld a, $43
+            call odec
+            jp nz, o_anim
+            ld hl, .rise
+            ld a, BOSSB
+            call obj_setprg
+; Obj10_PartRise: up; once falling an animal lands, a piece flickers out
+.rise:      call cap_mv
+            ld a, $1C
+            call og16
+            bit 7, h
+            jp z, o_anim
+            ld a, $42
+            call og8
+            and a
+            jr nz, .fall
+            ld e, 10
+            ld a, $43
+            call os8
+            ld hl, .fade
+            ld a, BOSSB
+            call obj_setprg
+            jr .fade
+.fall:      ld hl, .fl
+            ld a, BOSSB
+            call obj_setprg
+; Obj10_AnmlFall: down to the capsule's height (its +3E), then a hop
+.fl:        call cap_mv
+            ld a, $3E
+            call pg16
+            push hl
+            ld a, $16
+            call og16
+            pop de
+            ld a, e                         ; Y <= the capsule's: hop
+            sub l
+            ld a, d
+            sbc h
+            jp c, o_anim
+            ld a, $40
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            ld e, 4
+            ld a, $43
+            call os8
+            ld hl, .hop
+            ld a, BOSSB
+            call obj_setprg
+            jp o_anim
+; Obj10_AnmlHop: 4 steps on, then flickering out
+.hop:       call cap_mv
+            ld a, $43
+            call odec
+            jp nz, o_anim
+            ld e, 10
+            ld a, $43
+            call os8
+            ld hl, .fade
+            ld a, BOSSB
+            call obj_setprg
+            jp o_anim
+; Obj10_PartFade: shown every other step for 10 steps, then gone
+.fade:      call cap_mv
+            ld a, $43
+            call odec
+            jp z, obj_kill
+            ld a, [hl]
+            rrca
+            ret nc
+            jp o_anim
+; Obj10_PartMove: moved by its speeds, Y speed + gravity (+18)
+cap_mv:     call obj_addspd
+            ld a, $18
+            call og16
+            push hl
+            ld a, $1C
+            call og16
+            pop de
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $1C
+            jp os16
+
 bow_rom:    ds BOW_LEN                      ; (bow.s, put here by build.py)
 boss_end:
 
 section wram, $C0B9                 ; (after game.s cur_level .. plr_start)
 bo_shp:     ds 3
+cap_k:      ds 2                            ; (the capsule: an animal's table index, a bank byte)
 
 section bank 0, scr_end0                ; (the fixed bank's last bytes)
 ; the level's start (game.s level_load): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1

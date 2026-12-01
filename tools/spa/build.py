@@ -211,6 +211,117 @@ def wall_cells(rom, index):
     return out
 
 
+CAP_CELLS = (0x1DD383, 0x1DD393)                   # Obj10_Cells1 / 2 (level 1 the second)
+CAP_TILES = (0x04FF68, 0x05003A)                   # its 13 tiles (CopyTileBlk to tile $140)
+CAP_PALS = 0x1DD3CF                                # Obj10_PalLst: plane-2 lines 14, 15
+CAP_SPAL = (0x163, 0x15F)                          # its sprite palettes (Obj10_Main: slots 0, 1)
+CAP_PIECES = (0x1DD44B, 0x1DD451, 0x1DD45B)        # the burst's pieces' scripts (Obj10_Burst)
+
+
+def _spr_entries(rom, o):
+    """an animation script's sprite-with-flags commands ($0E ff sprite) from o (asCopy4 $07 skipped)
+    -> [(sprite, palette slot)] up to the first other command"""
+    out = []
+    while True:
+        if rom.b[o] == 0x07:
+            o += 6
+        elif rom.b[o] == 0x0E:
+            out.append((rom.u16(o + 2), rom.b[o + 1] & 1))
+            o += 4
+        else:
+            return out
+
+
+def capsules(rom, L, index):
+    """the end-of-act capsule (Obj10): its body is the level's plane-2 cells round it, which Obj10_Main
+    gives palette 14 / 15 (Obj10_Cells: dx, dy, columns, rows, the attribute byte $1C / $1E) and whose
+    tiles $140-$14C it replaces (CopyTileBlk); done here once for good: those cells get new blocks
+    with the capsule's tiles (after the level's) and palettes (plane 2's lines 14, 15)"""
+    o = rom.ptr(LVLOBJLIST + 4 * index)
+    w, h = rom.b[o], rom.b[o + 1]
+    caps, seen = [], set()
+    for k in range(w * h):
+        off = rom.u16(o + 2 + 2 * k)
+        if not off or off in seen:
+            continue
+        seen.add(off)
+        p = o + 2 + off
+        for j in range(rom.b[p + 1]):
+            e = p + 2 + 10 * j
+            if rom.b[e] == 0x10:
+                caps.append((rom.u16(e + 2) + 3, rom.u16(e + 4)))
+    if not caps:
+        return set()
+    two = 1 if index == 1 else 0
+    base = L.cap_base = len(L.tiles)
+    L.tiles = list(L.tiles) + rom.tile_data(CAP_TILES[two])
+    assert len(L.tiles) <= 0x200
+    L.p2 = list(L.p2) + [[0, 0, 0]] * (16 - len(L.p2))
+    for line, pid in rom.pal_list(CAP_PALS):
+        L.p2[line - 32] = rom.palette(pid)
+    hgt = L.lv['size_y'] * 32
+    syn = {}
+    for X, Y in caps:
+        t = CAP_CELLS[two]
+        while rom.b[t] != 0xFF:
+            dx, dy, cols, rows, attr = rom.b[t:t + 5]
+            t += 5
+            cx0, cy0 = (X + dx - 0x13) // 8, (hgt - 1 - (Y - dy + 0x2F)) // 8
+            for cy in range(cy0, cy0 + rows):
+                for cx in range(cx0, cx0 + cols):
+                    bx, by = cx >> 2, cy >> 2
+                    if (bx, by) not in syn:
+                        blk = [list(r) for r in L.block(L.b2[by][bx])]
+                        bid = 0x10000 + len(syn)
+                        L._blk[bid] = blk
+                        L.b2[by][bx] = bid
+                        syn[(bx, by)] = blk
+                    blk = syn[(bx, by)]
+                    e2 = blk[cy & 3][cx & 3]
+                    tl = e2 & 0x1FF
+                    if 0x140 <= tl < 0x140 + len(L.tiles) - base:
+                        L.coll_alias[base + tl - 0x140] = tl
+                        tl = base + tl - 0x140
+                    blk[cy & 3][cx & 3] = (e2 & 0xC000) | tl | (attr & 0x1E) << 8
+    # its closed look's dome panels (the sprites that fly off at the burst as pieces): drawn into the
+    # background here (the GBC's 10 sprites a line would drop some), cells removable (L.walls) so that
+    # the burst takes them away (src/boss.s cap_burst: wall_rm); the switch and the base stay sprites.
+    # (the first sprite of a script lies on top: the panels lie under them)
+    st = rom.ptr(OBJPTRLIST + 4 * (0x10 - 1))
+    closed = _spr_entries(rom, (rom.u32(st + 3) & 0xFFFFFF) - 0x200000)
+    panels = {spr for o in CAP_PIECES for spr, _ in _spr_entries(rom, o)}
+    pals = [rom.palette(p) for p in CAP_SPAL]
+    L.ovl = getattr(L, 'ovl', [None])
+    syn1, cells = {}, set()
+    for X, Y in caps:
+        px = {}
+        for spr, slot in reversed(closed):
+            if spr not in panels:
+                continue
+            for t, x, y in sonic.sprite_list(rom, spr):
+                tp = rom.tile_px(rom.b[sonic.SPR_TILES + 16 * t:sonic.SPR_TILES + 16 * t + 16])
+                for yy in range(8):
+                    for xx in range(8):
+                        if tp[yy][xx]:
+                            px[(X + x + xx, hgt - 1 - Y + y + yy)] = pals[slot][tp[yy][xx] - 1]
+        for c in sorted({(x >> 3, y >> 3) for x, y in px}):
+            cx, cy = c
+            grid = [[px.get((8 * cx + x, 8 * cy + y)) for x in range(8)] for y in range(8)]
+            bx, by = cx >> 2, cy >> 2
+            if (bx, by) not in syn1:
+                blk = [list(r) for r in L.block(L.b1[by][bx])]
+                bid = 0x20000 + len(syn1)
+                L._blk[bid] = blk
+                L.b1[by][bx] = bid
+                syn1[(bx, by)] = blk
+            blk = syn1[(bx, by)]
+            assert blk[cy & 3][cx & 3] & 0x1FF == 0, 'capsule panels over plane 1'
+            L.ovl.append(grid)
+            blk[cy & 3][cx & 3] = (len(L.ovl) - 1) << 16
+            cells.add(c)
+    return cells
+
+
 def bow_code(flags, syms):
     """src/bow.s for WRAM 7 $D300: assembled at $5300 and at $5400 (bank 1 as a stand-in); the bytes that
     differ by one are the high bytes of its own addresses, moved by $80 to $D3xx"""
@@ -264,7 +375,10 @@ def level_banks(rom, index, bank0):
 
 
 def _level_banks(rom, index, bank0):
-    L = Level(rom, index).merge(wall_cells(rom, index))
+    L = Level(rom, index)
+    L.coll_alias = {}
+    cap = capsules(rom, L, index)
+    L.merge(wall_cells(rom, index) | cap)
     if index in boss.LEVEL_BOSS:                     # (a boss's arena: palettes 0-3 only, boss.py)
         L.arena = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index]).values())
         L.arena_k = 4
@@ -333,7 +447,10 @@ def _level_banks(rom, index, bank0):
     ct = [lv_u16 for lv_u16 in (L.rom.u16(lv['coll'] + 2 * t) for t in range(L.n))]
 
     def cline(e):
+        if e >> 16:                                  # (the capsule's panels: plane 1 empty)
+            e = 0
         t = e & 0x1FF
+        t = L.coll_alias.get(t, t)
         v = ct[t] if t < len(ct) else 0
         return 2 * v + (e >> 15 & 1)
     for m0 in range(0, len(pl), 512):

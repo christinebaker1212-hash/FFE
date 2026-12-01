@@ -102,21 +102,29 @@ class Level:
         for cx, cy in removable:
             if 0 <= cx < lv['size_x'] * 4 and 0 <= cy < lv['size_y'] * 4:
                 key = self.entry(cx, cy)
-                if key[0] & 0x1FF and key not in self.rings:
+                if (key[0] & 0x1FF or key[0] >> 16) and key not in self.rings:
                     walls.add(key)
         self.walls = sorted(walls)
         for k in self.walls:
             if (0, k[1]) not in self.uses:
                 self.uses[(0, k[1])] += 1
+        cb = getattr(self, 'cap_base', None)       # (the capsule's cells, build.py capsules: seen once,
+        if cb is not None:                          #   at the act's end: weighted to keep their colours)
+            for k in self.uses:
+                if (k[1] & 0x1FF) >= cb:
+                    self.uses[k] *= self.CAP_W
         self.cells = {}
         self.colsets = {}
         self.front = {}                         # plane 1's opaque pixels (the NGPC draws plane 1
         for key in self.uses:                   #   in front of the player, plane 2 behind)
-            px = merged_cell(self.tiles, self.n, self.p1, self.p2, self.bg, *key)
+            px = merged_cell(self.tiles, len(self.tiles), self.p1, self.p2, self.bg, key[0] & 0xFFFF, key[1])
+            if key[0] >> 16:                    # (build.py capsules: sprite pixels over the cell)
+                g = self.ovl[key[0] >> 16]
+                px = [[g[y][x] if g[y][x] is not None else px[y][x] for x in range(8)] for y in range(8)]
             e1 = key[0]
             t1 = e1 & 0x1FF
             fm = [[False] * 8 for _ in range(8)]
-            if t1 < self.n:
+            if t1 < len(self.tiles):
                 for y in range(8):
                     for x in range(8):
                         sy = 7 - y if e1 & 0x4000 else y
@@ -131,6 +139,7 @@ class Level:
         return self
 
     RING_PAL = False
+    CAP_W = 300
     REFINE = 30                                 # refinement rounds (_refine)
     RING_W = 4                                  # (a ring pixel's error counts this much more)
 
@@ -374,7 +383,7 @@ class Level:
         for f in range(4):
             tp = self.rom.tile_px(frames[64 * f + 16 * (t1 - 1):64 * f + 16 * t1])
             c1 = (e1 >> 9) & 15
-            base = merged_cell(self.tiles, self.n, self.p1, self.p2, self.bg, 0x1FF, e2)
+            base = merged_cell(self.tiles, len(self.tiles), self.p1, self.p2, self.bg, 0x1FF, e2)
             ix = []
             for y in range(8):
                 row = []

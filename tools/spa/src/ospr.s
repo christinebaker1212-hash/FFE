@@ -59,21 +59,42 @@ fc_get:     ld a, 6
             ld l, a
             ld h, high(FCH)
             ld [fc_hp], a
-            ld a, [hl]                      ; (not there: a new frame; a sprite whose hint a
-            cp FC_N                         ;   collision took is loaded again, rarely)
-            jp nc, fc_new
+            ld a, [hl]                      ; (not there: the entries searched, then a new frame:
+            cp FC_N                         ;   two sprites drawn each step whose hints collide
+            jr nc, .scan                    ;   would otherwise load each other out every step)
             ld c, a
             call fc_ent
             ld a, [hl+]
             cp e
-            jp nz, fc_new
+            jr nz, .scan
             ld a, [hl]
             cp d
-            jp nz, fc_new
-            ld a, FC_N
+            jr nz, .scan
+.fnd:       ld a, FC_N
             sub c
             ld b, a
             jr .hit
+.scan:      ld c, 0
+.sl:        ld a, c
+            call fc_ent
+            ld a, [hl+]
+            cp e
+            jr nz, .sn
+            ld a, [hl]
+            cp d
+            jr z, .sf
+.sn:        inc c
+            ld a, c
+            cp FC_N
+            jr c, .sl
+            jp fc_new
+.sf:        push hl                         ; (found: the hint is it again)
+            ld a, [fc_hp]
+            ld l, a
+            ld h, high(FCH)
+            ld [hl], c
+            pop hl
+            jr .fnd
 .hit:       inc hl                          ; found: stamp, ready?
             inc hl
             ld a, [hl+]
