@@ -317,8 +317,9 @@ def main():
     fbanks[bestb] = bytearray(best.bank(rom, encoder()))
     evxb = fnext + 9                                           # events beyond scripts (src/evx.s)
     fxb = fnext + 10                                           # the attack animations (src/fx.s)
-    fnext += 11
-    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb)
+    shopb = fnext + 11                                         # shops, the inn, the ferries (src/shop.s)
+    fnext += 12
+    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb)
     consts.update(btldata.FXG)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
@@ -347,7 +348,8 @@ def main():
                   MSG_F=int(a[a.index('--msgfrom') + 1], 0) if '--msgfrom' in a else 0)
     consts.update(F_MAP=ftest[0], F_X=ftest[1], F_Y=ftest[2],
                   F_EV=int(a[a.index('--event') + 1], 0) if '--event' in a else 0,
-                  F_BTL=int(a[a.index('--battle') + 1], 0) if '--battle' in a else 0)
+                  F_BTL=int(a[a.index('--battle') + 1], 0) if '--battle' in a else 0,
+                  F_SHOP=int(a[a.index('--shop') + 1], 0) if '--shop' in a else 0)
     src = ''.join('%s = $%X\n' % kv for kv in consts.items())
     src += open(os.path.join(ROOT, 'tools', 'gb', 'rt', 'hw.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'core.s')).read() + '\n'
@@ -355,8 +357,8 @@ def main():
     src += open(os.path.join(HERE, 'src', 'vwf.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
-    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s', 'shop.s'])
-    for f in ('btl0.s', 'btl.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s'):
+    src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
+    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
@@ -382,6 +384,7 @@ def main():
     if '--event' in a: flags.add('EVTEST')
     if '--trap38' in a: flags.add('TRAP38')
     if '--mendtest' in a: flags.add('MENDTEST')
+    if '--shop' in a: flags.add('SHOPTEST')
     if '--msgtest' in a:                                       # (test builds: every message of table T
         flags.add('MSGTEST')                                   #   shown in turn, from id --msgfrom)
     if '--battle' in a: flags.add('BTLTEST')

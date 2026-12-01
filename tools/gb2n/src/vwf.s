@@ -1235,8 +1235,10 @@ vw_typing:  xor a
             ld [vw_r0], a
             ret
 .draw:      call ty_snap                    ; (the cells as they are: the tiles kept where unchanged)
+            ld a, [vw_r0]                   ; (the first row kept: vw_render clears vw_r0)
+            push af
             call vw_render
-            ld a, [vw_r0]
+            pop af
             ld b, a
 .r:         push bc
             ld a, b

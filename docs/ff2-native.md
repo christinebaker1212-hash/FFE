@@ -495,3 +495,13 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   lists from zero.
 - **SGB packet timing and place() overlaps**: already in FF2 (packets spaced by `SGB_GAP`, pulses of FF1's
   length; `place()` refuses overlaps).
+
+### Section 2: FF1's conveniences adapted to FF2 (2026-12-01)
+- **Room first**: `shop.s` (shops, inn, ferries, statue) moved out of bank 1 into its own bank (`SHOP_BANK`);
+  its calls into bank 1 go through `FAR UI_BANK` (the word lists it passes are bank-1 strings). Bank 1 now
+  has about 1.3 KB free. Test hook `--shop N` opens keeper N at field start. Checked: buy, sell, the price
+  question, the inn (Color / plain Game Boy / SGB, strict checker 0).
+- **Found with it**: the typewriter's row copy started from row 0 instead of the first typed row (`vw_render`
+  clears `vw_r0` when it ends), so each typing step copied the menus' buffer rows into BG rows 21-31; they
+  scrolled into view as a garbled strip at the bottom of the map after a long message (seen after the inn).
+  Fixed (the start row kept across the drawing).

@@ -153,6 +153,16 @@ map_main:   call map_load
             call fcall                      ; (a new place: its name in a banner, FF1's rule)
             db UIGFX_BANK
             dw bn_check
+            if SHOPTEST                     ; (test builds: keeper F_SHOP at once)
+            ld a, F_SHOP
+            ld [t_npc], a
+            ld a, SHOP_BANK
+            ld hl, shop_go
+            call bank_call
+            ld a, UI_BANK
+            ld hl, dlg_close
+            call bank_call
+            endif
             if MSGTEST                      ; (test builds: every message of table MSG_T in turn,
             ld a, MSG_F                     ;   A / B through the pages; the id in f_tmp + 3)
 .mt:        ld [f_tmp + 3], a
@@ -2789,7 +2799,7 @@ fld_talk:   call fld_ahead
             ld [t_npc], a                   ; shops, the inn, the ferries, the statue (shop.s)
             ld a, 1
             ld [f_frz], a
-            ld a, UI_BANK
+            ld a, SHOP_BANK
             ld hl, shop_go
             call bank_call
             ld a, UI_BANK

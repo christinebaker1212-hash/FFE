@@ -10,7 +10,7 @@ sh_list:    ds 16           ; its data (FF2's $7B00)
 sh_k:       ds 1            ; the entry under the hand
 sh_amt:     ds 2            ; an amount (FF2's $61 / $62)
 
-section bank 1, $7800
+section bank SHOP_BANK, $4000      ; (its own bank: bank 1 was full; bank 1's routines by FAR)
 shop_go:    xor a
             ld [t_ev], a
             ld a, [t_npc]
@@ -34,7 +34,7 @@ shop_items: and $1F
 .ch:        ld hl, sh_words
             ld b, 3
             xor a
-            call ov_menu
+            FAR UI_BANK, ov_menu
             and a
             jr z, .buy
             dec a
@@ -43,7 +43,7 @@ shop_items: and $1F
             jr .ch
 .buy:       call sh_buy
             jr .ch
-.end:       call ov_hide
+.end:       FAR UI_BANK, ov_hide
             ld c, $10                       ; "Please come again!"
             jp sys_msg
 
@@ -99,11 +99,11 @@ sh_buy:     ld hl, save_page + $60
             jr .l
 .b:         ld a, SFX_OK
             ld [sfx_req], a
-            call dhand_off
+            FAR UI_BANK, dhand_off
             ret
 .a:         ld a, SFX_OK
             ld [sfx_req], a
-            call dhand_off
+            FAR UI_BANK, dhand_off
             ld a, [sh_k]
             add a, a
             ld e, a
@@ -143,7 +143,7 @@ sh_buy:     ld hl, save_page + $60
             jp sys_msg
 
 ; the buy list: four items, their prices right, the party's gil below
-sh_bdraw:   call dlg_begin
+sh_bdraw:   FAR UI_BANK, dlg_begin
             ld b, 0
 .e:         push bc
             ld a, b
@@ -161,7 +161,7 @@ sh_bdraw:   call dlg_begin
             ld b, 12
             pop af
             ld d, S_WHITE | S_COND
-            call tx_name
+            FAR UI_BANK, tx_name
             pop hl
             ld a, [hl]
             call price
@@ -176,14 +176,14 @@ sh_bdraw:   call dlg_begin
             ld c, a
             ld b, 150
             ld a, S_WHITE | S_COND | S_RIGHT
-            call tx_num
+            FAR UI_BANK, tx_num
             pop bc
             inc b
             ld a, b
             cp 4
             jr nz, .e
             call sh_gil
-            call dlg_render
+            FAR UI_BANK, dlg_render
             ; fall through
 sh_bhand:   ld a, [sh_k]
             add a, DLG_TOP
@@ -193,18 +193,20 @@ sh_bhand:   ld a, [sh_k]
             sub 4
             ld c, a
             ld b, 12 - 17
-            jp dhand
+            FAR UI_BANK, dhand
+            ret
 ; the party's gil on the window's last row: "Gil" and the amount
 sh_gil:     ld hl, s_gil
             ld b, 100
             ld c, DLG_TOP + 4
             ld a, S_DIM | S_COND
-            call tx
+            FAR UI_BANK, tx
             ld hl, save_page + $1C
             ld b, 150
             ld c, DLG_TOP + 4
             ld a, S_GOLD | S_COND | S_RIGHT
-            jp tx_num24
+            FAR UI_BANK, tx_num24
+            ret
 
 ; ---- sell (0E/8F98): the bag's list; key items refused; the price asked, Yes / No
 sh_sell:    ld c, $0A                       ; "What will you sell me?"
@@ -217,7 +219,7 @@ sh_sell:    ld c, $0A                       ; "What will you sell me?"
             xor a
             ld [tk_k], a
             ld [tk_top], a
-.draw:      call tk_ldraw
+.draw:      FAR UI_BANK, tk_ldraw
 .l:         call tk_lmove
             jr c, .l
             and a
@@ -243,9 +245,9 @@ sh_sell:    ld c, $0A                       ; "What will you sell me?"
             ld hl, yn_words
             ld b, 2
             xor a
-            call ov_menu
+            FAR UI_BANK, ov_menu
             push af
-            call ov_hide
+            FAR UI_BANK, ov_hide
             pop af
             and a
             jr nz, .draw
@@ -267,7 +269,7 @@ sh_sell:    ld c, $0A                       ; "What will you sell me?"
             ld c, $09
             call sys_msg
             jr sh_sell
-.b:         call dhand_off
+.b:         FAR UI_BANK, dhand_off
             ld c, $09
             jp sys_msg
 
@@ -282,9 +284,9 @@ inn_run:    call inn_cost
             ld hl, yn_words
             ld b, 2
             xor a
-            call ov_menu
+            FAR UI_BANK, ov_menu
             push af
-            call ov_hide
+            FAR UI_BANK, ov_hide
             pop af
             and a
             jr nz, .no
@@ -477,9 +479,9 @@ ferry_ship: ld a, [save_page + $0C]
             ld hl, yn_words
             ld b, 2
             xor a
-            call ov_menu
+            FAR UI_BANK, ov_menu
             push af
-            call ov_hide
+            FAR UI_BANK, ov_hide
             pop af
             and a
             jr nz, .no
@@ -502,9 +504,9 @@ ferry_air:  ld c, $14
             ld hl, yn_words
             ld b, 2
             xor a
-            call ov_menu
+            FAR UI_BANK, ov_menu
             push af
-            call ov_hide
+            FAR UI_BANK, ov_hide
             pop af
             and a
             ret nz
@@ -515,9 +517,9 @@ ferry_air:  ld c, $14
             ld hl, fa_words
             ld b, 4
             xor a
-            call ov_menu
+            FAR UI_BANK, ov_menu
             push af
-            call ov_hide
+            FAR UI_BANK, ov_hide
             pop af
             cp $FF
             ret z
@@ -554,7 +556,8 @@ ferry_air:  ld c, $14
 ; ---- helpers
 ; system message C, the window left up
 sys_msg:    xor a
-            jp dlg_msg
+            FAR UI_BANK, dlg_msg
+            ret
 ; A = price index -> sh_amt (0E/8000 + 2 A)
 price:      ld l, a
             ld h, 0
@@ -685,15 +688,15 @@ tk_lmove:   call wait_frame
             jr c, .p0
             sub 2 * TK_ROWS - 2
 .p0:        ld [tk_top], a
-            call tk_ldraw
+            FAR UI_BANK, tk_ldraw
             scf
             ret
-.hd:        call tk_lhand
+.hd:        FAR UI_BANK, tk_lhand
 .c:         scf
             ret
 .a:         ld a, SFX_OK
             ld [sfx_req], a
-            call dhand_off
+            FAR UI_BANK, dhand_off
             ld a, 1
             and a
             ret
