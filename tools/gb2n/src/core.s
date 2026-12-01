@@ -680,7 +680,9 @@ pal_upd:    ld a, [sgb_on]                  ; (the Super Game Boy: full dark = m
 ; ---- the next frame: wait for the V-Blank handler, then read the joypad. The check and the halt
 ; with interrupts off: an interrupt between them cannot make the wait miss a frame.
 wait_frame: call wait_vbl
-            call sgb_tick
+            push hl                         ; (HL kept: sgb_tick takes it when a packet goes out,
+            call sgb_tick                   ;   an SGB-only fault for callers holding a pointer)
+            pop hl
             call bub_tick
             ; fall through
 read_pad:   push bc

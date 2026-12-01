@@ -475,3 +475,23 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   when it fits) and no line ends on a new sentence's first word; over the whole script lone last words went
   from 343 to 45 and such lines from 128 to 27 (the rest do not fit otherwise), for 10 more pages of about
   1000. The price question (selling) is FF2's dialogue window, so it starts on the first row already.
+
+### Section 4: FF1's bug classes searched in FF2's code (2026-12-01)
+- **Register pairs writing into $0000-$7FFF**: SameBoy write watch over field, menus, a battle, a save and a
+  suspend point: every write is a bank select from the banking routines (`far_byte`, `fcall`, `bank_call`,
+  `far_copy`, the music timer, the field's strip / tile loaders), and cart RAM is switched only by `sram_on` /
+  `sram_off`, always in pairs. Nothing stray.
+- **A wait clobbering its caller's registers**: `wait_frame` could lose HL on the Super Game Boy when a packet
+  went out (`sgb_tick`); it now keeps BC, DE and HL on every system. A scan of every call to a waiting routine
+  found no register used afterwards without being reloaded (the routines keep what their callers hold).
+- **RAM overlaps**: one found and fixed (the renderer's new variables over `pal_out`, above); `rammap.py` 0;
+  nothing else lives in the save page or its native part.
+- **Waits that never end**: the frame wait returns at once with the LCD off; the three LY busy waits run only
+  with the LCD on, where LY always reaches 144.
+- **The V-Blank handler and the Color's VRAM bank**: the handler never touches VRAM (OAM DMA, scroll, LCDC,
+  palette registers), so a bank-1 write in the main code cannot be redirected.
+- **Stale state**: per-battle counters: the A-repeat count is cleared at each battle's start; armed STAT
+  interrupts after an effect ends are now harmless (above). Builders start each screen's window and display
+  lists from zero.
+- **SGB packet timing and place() overlaps**: already in FF2 (packets spaced by `SGB_GAP`, pulses of FF1's
+  length; `place()` refuses overlaps).
