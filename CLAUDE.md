@@ -1581,7 +1581,7 @@ the statues show their own Fiend (Earthgift's showed Marilith; the pictures' ord
 - Lot Check (`docs/gb-release-checks.md`): met for the native build (strict SameBoy checker 0 on
   DMG / CGB / SGB, cart RAM enabled only around each access, checksummed saves with error screens,
   soft reset, boot clearing, wording, documented hidden codes); the owner's hardware run passed.
-- FF2: separate session (`docs/ff2-gb-brief.md`, then `docs/gb-native-reuse.md`). FF3 (GBC
+- FF2: separate session (`docs/ff2-gb-brief.md`, then `docs/gb-native-reuse.md`; FF1's polish to carry over: `docs/ff1-polish-for-ff2.md`). FF3 (GBC
   only): separate session (`docs/ff3-gb-brief.md`); its status will be in `docs/ff3-gb-status.md`.
   Open owner decision for both: the base (the disassembly as `CLAUDE.md` says, or a native rewrite
   as FF1 did; the briefs recommend the rewrite).
