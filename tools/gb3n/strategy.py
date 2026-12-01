@@ -128,9 +128,9 @@ def paginate(paras, width):
     rows = []
     for k, (col, lines) in enumerate(paras):
         if k:
-            rows.append((0, b'', True, True))
+            rows.append((0, b'', True, True, True))
         for i, ln in enumerate(lines):
-            rows.append((col, ln, i == len(lines) - 1, ln[-1:] in (b'\xbe', b'\xc4', b'\xc5')))
+            rows.append((col, ln, i == len(lines) - 1, ln[-1:] in (b'\xbe', b'\xc4', b'\xc5'), i == 0))
 
     def fits(rs):
         return len(rs) <= MAX_LINES and sum(cells(r[1], width) for r in rs) <= POOL - HEAD_TILES
@@ -154,6 +154,9 @@ def paginate(paras, width):
             if not fits(pg):
                 break
             pen = 0 if j == n_rows or rows[j - 1][2] else 3 if rows[j - 1][3] else 12
+            if j < n_rows and not rows[j - 1][2] and (rows[j][2] or rows[j - 1][4]):
+                pen += 40                   # (a paragraph's last line alone at a page's top, or its first
+                                            #   alone at a page's foot)
             if j == n_rows and i > 0 and all(r[0] == 1 for r in pg) and len(pg) <= 2:
                 pen += 40
             if j < n_rows:
