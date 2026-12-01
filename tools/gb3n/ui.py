@@ -45,7 +45,7 @@ def width(s):
     w = 0
     for c in s:
         if c == 0xFF: w += 3
-        elif 0x50 <= c < 0x70: w = (w + 7) // 8 * 8 + 8
+        elif 0x50 <= c < 0x80: w = (w + 7) // 8 * 8 + 8     # (icons $50-$7F, as ui.s u_text: the spell icons too)
         elif FIRST <= c <= LAST: w += len(glyph_cols(text.DEC.get(c, ''))) + 1
     return w
 

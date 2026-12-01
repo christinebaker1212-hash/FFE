@@ -999,3 +999,22 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     learn a spell, three a level (3D/A15F); then Teach it now? (item.s itx_teach). The old Equip screen (unreachable
     since the rebuilt one) removed from CODE1 for room. Noted for the owner: the translation names the Sight spell
     item "Sightro" (item table and an NPC line) while the spell table says "Sight"; left as the translation has it.
+  - Bestiary Strategy pages (2026-12-01, owner's task): the 攻略法 notes of cour89.com's FF3 bestiary (pages 1-197 of the
+    DS / PSP remake; 193 matched to FF3's monsters by their Japanese names, all 193 names checked against the ROM's:
+    #112 Sea Dragon is the remake's alone, and pages 191, 196 and 197 do not exist on the site) translated faithfully into `tools/gb3n/strategy_en.py`, with
+    this project's names (the ROM's: the remake's Flame Rod / Ice Rod / Light Rod are FF3's Burning / Freezing / Shining
+    Staff, which cast Fire / Blizzard / Thunder when used - checked in the weapon records). Each note was checked against
+    the user's ROM (monster records 30/8000: weak elements byte 5, strong byte 11 with the absorb bit in byte 13, attack
+    ailment byte 10 with FF3's status-2 bit; the special-attack script 30/9200 and its rate byte 3, a percent a turn with
+    no HP condition, the script's 8 entries picked at random; the item set 10/9B80: drops by FF3's table 48/48/48/48/24/
+    24/12/4 of 256, Steal from the first four at 48/48/48/112, at any job level). Where the remake differs (often: weapon-
+    type weaknesses, ailments on hits, magic the NES monster never casts, HP, Steal's job-level rule, the Mognet events,
+    Darkness / Advance commands, Bronze Knuckles and other remake items) the page says so in a "Note:" after the text, in
+    the label colour; the text stays as the author wrote it. Every entry lists the claims its text and note rely on;
+    `tools/gb3n/strategy.py` checks all of them against the ROM at build time and stops on a mismatch, resolves every
+    {Name} against the ROM's item / spell names (their in-game icons in place of the site's ● / 「」 marks) and refuses
+    an unknown one, wraps the lines to 144 pixels of the small font (at most 4 icons a line) and pages them within the
+    menus' tile pool (fewest pages, breaks after paragraphs or sentences, the credit never alone). Data: banks 130-134.
+    In the game (`bst.s st_page`): A on a monster's page opens its Strategy pages (name and page / pages on row 1, the
+    lines from row 3, the credit "Strategy: cour89.com FF3 Kanzen Kouryaku, translated with thanks" at the end: the font
+    has no kana / kanji), left / right turn the pages, A the next (on the last page: back), B back to the monster.

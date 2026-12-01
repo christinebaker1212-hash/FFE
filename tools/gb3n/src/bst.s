@@ -565,7 +565,12 @@ bs_page:
 .l:         call wait_vbl
             call u_keys
             ld a, [m_new]
-            and 3
+            bit 0, a                        ; A: its Strategy pages (st_page)
+            jr z, .nb
+            call st_page
+            jr c, .re
+            jr .l
+.nb:        and 2
             jr nz, .x
             ld a, [m_new]
             and $30
@@ -600,6 +605,186 @@ bs_page:
             ld [bs_top], a
 .t:         call u_fadeout
             jp u_mpal                       ; (the pool's tiles and pictures: the UI's again)
+; ---- a monster's Strategy pages (owner, 2026-12-01: cour89.com's notes, translated, with this Game Pak's
+; notes; laid out at build time: strategy.py): left / right turn the pages, A the next (on the last: back),
+; B back; carry if shown (the monster's page drawn again). None: the page stays, the buzz
+st_page:    ld a, [bs_cur]                  ; its entry: STR_BANK0 $4000 + 3 id (bank, address)
+            ld l, a
+            ld h, 0
+            ld e, l
+            ld d, h
+            add hl, hl
+            add hl, de
+            ld de, $4000
+            add hl, de
+            ld de, st_ent
+            ld bc, 3
+            ld a, STR_BANK0
+            call rd_copy
+            ld a, [st_ent]
+            and a
+            jr nz, .y
+            ld a, $86
+            ld [S49], a
+            ret                             ; (NC)
+.y:         ld hl, st_ent + 1               ; the page count
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [st_ent]
+            call rd_byte
+            ld [st_np], a
+            ld a, $85
+            ld [S49], a
+            call u_fadeout
+            xor a
+            ld [st_pg], a
+.re:        call st_scr
+            call u_flush
+            call u_fadein
+.l:         call wait_vbl
+            call u_keys
+            ld a, [m_new]
+            bit 1, a
+            jr nz, .x
+            ld b, 1
+            bit 0, a
+            jr nz, .nx
+            ld b, 0
+            bit 4, a
+            jr nz, .nx
+            bit 5, a
+            jr z, .l
+            ld a, [st_pg]                   ; left: the page before
+            and a
+            jr z, .l
+            dec a
+            jr .go
+.nx:        ld a, [st_pg]                   ; right / A: the next; A on the last: back
+            inc a
+            ld c, a
+            ld a, [st_np]
+            cp c
+            ld a, c
+            jr nz, .go
+            dec b
+            jr z, .x
+            jr .l
+.go:        ld [st_pg], a
+            ld a, $98
+            ld [S49], a
+            call u_fadeout
+            jr .re
+.x:         ld a, $85
+            ld [S49], a
+            call u_fadeout
+            scf
+            ret
+; the page st_pg: the window (0,0,20,18), the monster's name and "page / pages" (row 1), the lines from
+; row 3 (each: its colour, the codes, 0)
+st_scr:     call oam_hide
+            call bs_dirty                   ; (the monster's picture went into VRAM over the pool)
+            call u_sv2                      ; (BG 0 / 7: the UI's again - bs_pal set the monster's)
+            ld hl, U_PALS
+            ld de, u_palt
+            ld bc, 8
+            call memcpy
+            ld hl, U_PALS + 7 * 8
+            ld de, u_palt + 7 * 8
+            ld bc, 8
+            call memcpy
+            call u_svr
+            call u_cls
+            ld bc, $0000
+            ld de, $1412
+            call u_box
+            xor a
+            ld [u_pool], a
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld a, [bs_cur]
+            ld hl, BS_NAME
+            call u_fstr
+            ld bc, $0101
+            call u_text
+            ld a, UP_LABEL                  ; "n/m"
+            ld [u_pal], a
+            ld hl, mn_buf
+            ld a, [st_pg]
+            add a, $81
+            ld [hl+], a
+            ld a, $C7
+            ld [hl+], a
+            ld a, [st_np]
+            add a, $80
+            ld [hl+], a
+            ld [hl], 0
+            ld bc, $1301
+            ld hl, mn_buf
+            call u_textr
+            ld hl, st_ent + 1               ; past the page count and the pages before
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            inc hl
+            ld a, [st_pg]
+            ld b, a
+.pg:        ld a, b
+            and a
+            jr z, .p0
+            push bc
+            ld a, [st_ent]
+            call rd_byte                    ; its line count
+            ld b, a
+.ln:        inc hl                          ; (the colour byte)
+.ch:        ld a, [st_ent]
+            call rd_byte
+            and a
+            jr nz, .ch
+            dec b
+            jr nz, .ln
+            pop bc
+            dec b
+            jr .pg
+.p0:        ld a, [st_ent]
+            call rd_byte
+            ld [st_nl], a
+            ld a, 3
+            ld [st_row], a
+.row:       ld a, [st_ent]                  ; a line: its colour, then the codes into U_FBUF
+            call rd_byte
+            and a
+            ld a, UP_WHITE
+            jr z, .c
+            ld a, UP_LABEL
+.c:         ld [u_pal], a
+            ld de, U_FBUF                   ; (u_fstr's buffer: WRAM 2, as u_text reads it)
+.cp:        ld a, [st_ent]
+            call rd_byte
+            ld [de], a
+            inc de
+            and a
+            jr nz, .cp
+            push hl
+            ld a, [st_row]
+            ld c, a
+            ld b, 1
+            ld hl, U_FBUF
+            ld a, [hl]
+            and a
+            call nz, u_text
+            pop hl
+            ld a, [st_row]
+            inc a
+            ld [st_row], a
+            ld a, [st_nl]
+            dec a
+            ld [st_nl], a
+            jr nz, .row
+            ld a, 1
+            ld [uf_req], a
+            ret
+
 ; the page: the picture window (0,0,20,14), the values (0,14,20,4)
 bs_pscr:    call oam_hide
             call u_cls
@@ -951,3 +1136,8 @@ bs_y0:      ds 1
 bs_r:       ds 1
 bs_c:       ds 1
 bs_t:       ds 1
+st_ent:     ds 3
+st_np:      ds 1
+st_pg:      ds 1
+st_nl:       ds 1
+st_row:     ds 1
