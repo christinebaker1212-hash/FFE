@@ -229,7 +229,9 @@ VRAM) and the member-choice hand off the screen's edge (now visible, the command
 frames with every tile really sent (the 4 reported before relied partly on tiles never sent); menu -> field 2.
 FF3, 2026-12-01 (last; owner: "Nintendo first party quality"): fixed the title's file screen losing its bottom row (a row
 send split over two V-Blanks went to the wrong rows: any screen sent in two V-Blanks), Bestiary garbage after a monster page;
-Save on the background fade (9 -> 2-3 black frames), place names in towns' shops / inns. Details: `docs/ff3-native.md`.
+Save on the background fade (9 -> 2-3 black frames), place names in towns' shops / inns; then the Equip list's corner garbage
+(a V-Blank send running into drawing), no Potion wasted at full HP, "cost  40 Gil", the Job picture, the title's resume
+question in the menus' style. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

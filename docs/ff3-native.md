@@ -846,3 +846,17 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     only, H-Blank runs by line 137, Lot Check 13/13; save to a file and its listing; a battle start to finish.
   - Black frames now: field -> menu 5 (kept 2), menu -> field 2 (world map 6), Item / Magic 1, Equip / Config 2,
     Status 3, Save 2-3, backs 2.
+  - Then (same day): **the Equip list's top-left window corner turned to garbage** - a send judged to fit one V-Blank
+    (14 blocks a line, no set-up per DMA) ran its last rows at line 153 and on into line 0's drawing, where a CGB's DMA
+    writes land on the address the PPU reads (the window map's first cells got an attribute byte). Each DMA now counts
+    3 blocks of set-up (`uflush.s uf_totc`; SameBoy measures ~10.5 blocks a line with them). The DMA check (scratch
+    dmachk) now flags any GDMA that could pass the end of line 153 (start anywhere in its line, 14.3 blocks a line):
+    clean over menus, Save, world map, shops, battle, title / Extras / Bestiary.
+  - **A Potion at full HP is no longer used up** (FF1's convenience; FF3 already keeps cure items with nothing to cure:
+    `item.s it_effect`). The item / magic target windows' names and hand a cell right, clear of the pictures.
+  - **"cost  40 Gil"**: the inn's cost and the shop's total are one string (three `u_text` calls each began on a cell).
+  - **The Job screen's picture at (10, 8)** as Status / Magic / Equip (at 16 its outline touched the name).
+  - **The title's "Continue from Suspend point?"** in the menus' style (`nme.s cs_ask`: the main menu's Suspend box,
+    small font, Yes first) instead of the old large-font window over a flat screen.
+  - Checked and left as FF3 has it: shop bulk prices (10 at once for 10 x price less 51/256: 12 Potions 1502), "Replace
+    data?" for an empty file, the dialogue's balanced line breaks.
