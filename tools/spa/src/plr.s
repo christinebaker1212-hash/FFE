@@ -47,6 +47,8 @@ plr_init:   ld hl, PL
             ld [scr_y], a
             ld [scr_y1], a
             xor a
+            ld [ow_x], a                    ; (byte_67B4 / 67B5 = 1: the camera both ways)
+            ld [ow_y], a
             ld [scr_x + 1], a
             ld [scr_y + 1], a
             ld [scr_y1 + 1], a
@@ -1962,7 +1964,12 @@ look_cam:   ld b, a
             ld [P_3C], a
             cp $1E
             ret nz
-.go:        ld a, [scr_y]
+.go:        ld a, [ow_y]                    ; (one way: no looking up, Plr_MoveScrPosY)
+            and a
+            jr z, .g2
+            bit 7, b
+            ret nz
+.g2:        ld a, [scr_y]
             add a, b
             cp 8
             jr c, .lo
@@ -3742,6 +3749,14 @@ cam_follow: ld a, [death]
             ret nz
             call plr_lock
 cam_fol0:                                   ; (the level's start: the camera placed, no lock yet)
+            ld a, [cam_x]                   ; (the camera before: one way, CamFollowPlrX / Y)
+            ld [ow_cx], a
+            ld a, [cam_x + 1]
+            ld [ow_cx + 1], a
+            ld a, [cam_y]
+            ld [ow_cy], a
+            ld a, [cam_y + 1]
+            ld [ow_cy + 1], a
             ld b, $30
             ld a, [P_SF]
             bit 7, a
@@ -3801,6 +3816,7 @@ cam_fol0:                                   ; (the level's start: the camera pla
             sbc d
             ld [cam_y + 1], a
             call cam_clamp
+            call cam_ow
             ld a, [scr_y1]                  ; then the screen y back towards scr_y1 by 4
             ld b, a
             ld a, [scr_y]
@@ -3819,6 +3835,47 @@ cam_fol0:                                   ; (the level's start: the camera pla
             ld a, -4
 .ay:        add a, c
             ld [scr_y], a
+            ret
+
+; the one-way camera (byte_67B5 clear: X never back left, after limits; byte_67B4 clear: Y never up
+; while the player's screen y is at or below scr_y1)
+cam_ow:     ld a, [ow_x]
+            and a
+            jr z, .y
+            ld hl, cam_x
+            ld a, [ow_cx]
+            sub [hl]
+            inc hl
+            ld a, [ow_cx + 1]
+            sbc [hl]
+            jr c, .y                        ; (new > old: on)
+            bit 7, a                        ; (signed: new < old -> old)
+            jr nz, .y
+            ld a, [ow_cx]
+            ld [cam_x], a
+            ld a, [ow_cx + 1]
+            ld [cam_x + 1], a
+.y:         ld a, [ow_y]
+            and a
+            ret z
+            ld a, [scr_y1]
+            ld b, a
+            ld a, [scr_y]
+            cp b
+            ret c
+            ld hl, cam_y                    ; (the screen y target is top-down: CamFollowPlrY's
+            ld a, [hl+]                     ;   blocked move is the camera's up, cam_y less)
+            ld b, [hl]
+            ld hl, ow_cy
+            sub [hl]
+            inc hl
+            ld a, b
+            sbc [hl]
+            ret nc                          ; (new >= old: on)
+            ld a, [ow_cy]
+            ld [cam_y], a
+            ld a, [ow_cy + 1]
+            ld [cam_y + 1], a
             ret
 
 ; Plr_LockScrX (byte_6714: every level but Sky Chase and Last Utopia, Game_StartPlay; not Chaotic Space):
@@ -3890,6 +3947,8 @@ sn_s:       ds 2
 sn_c:       ds 2
 at_x:       ds 2
 at_y:       ds 2
+ow_cx:      ds 2                            ; (the camera before this step's follow: cam_ow; ends
+ow_cy:      ds 2                            ;   at $C47E, coll.s's from $C480)
 
 section hram, $FFA0
 r1_l:       ds 1

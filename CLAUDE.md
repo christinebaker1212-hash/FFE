@@ -196,7 +196,8 @@ work remaining, scope and plan. Commit and push it with the work.
   hits, hammer, defeat, escape), the camera's InitCamera limits, Plr_LockScrX; the end-of-act capsule (its
   body and dome panels drawn into the background at build time, switch / base as sprites; opens, bursts,
   pieces, animals, act clear); a sprite frame cache fault (two sprites with one hint slot reloaded each other
-  every step) fixed. Next: bosses 1-6, then the task list in `docs/spa-plan.md` "Tasks".
+  every step) fixed; the boss trigger at the NGPC's place (a table read one entry early) and its one-way camera.
+  Next: bosses 1-6, then the task list in `docs/spa-plan.md` "Tasks".
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

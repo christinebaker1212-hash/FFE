@@ -353,7 +353,7 @@ osnd:       jp snd_play
 
 ; ---- obj12: the boss (BossObjPrgm): its ID from the entry; waits for the player's touch on its body
 ; box (BossBdyBoxes), then its BossN_Load
-BOSSBDY    = $3A067F
+BOSSBDY    = $3A0683                ; BossBdyBoxes
 ngp_3A0614: call o_ent
             ld a, [t_ent + 6]
             ld e, a
@@ -504,6 +504,8 @@ HAM_PW     = $3A1671
 HAM_FLY    = $3A18AC
 EXPL_ANI   = $3A0BCE
 boss0_load: call bo_hits
+            ld a, 1                         ; (SetCamOneWayY)
+            ld [ow_y], a
             ld a, 1                         ; (sub_39D0AA: the boss's music kept; the player in front)
             ld [bgm_lock], a
             ld hl, P_SF
@@ -1576,7 +1578,15 @@ bo_escape:  xor a
             ld a, [P_X]
             sub c
             ld [scr_x], a
-            call bo_kids
+            ld a, 1                         ; (Boss0_EndCamX: SetCamOneWayX; sub_39D0B9: up to
+            ld [ow_x], a                    ;   Cosmic Casino 2, SetCamOneWayY)
+            ld a, [cur_level]
+            add a, LVL_BASE
+            cp 6
+            jr nc, .oy
+            ld a, 1
+            ld [ow_y], a
+.oy:        call bo_kids
             jp obj_kill
 .em:        call obj_addspd
             jp o_anim
@@ -2205,6 +2215,8 @@ boss_end:
 section wram, $C0B9                 ; (after game.s cur_level .. plr_start)
 bo_shp:     ds 3
 cap_k:      ds 2                            ; (the capsule: an animal's table index, a bank byte)
+ow_x:       ds 1                            ; byte_67B5 / 67B4 inverted: 1 = the camera one way (no
+ow_y:       ds 1                            ;   scrolling back left / down); 0 from the player's start
 
 section bank 0, scr_end0                ; (the fixed bank's last bytes)
 ; the level's start (game.s level_load): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1

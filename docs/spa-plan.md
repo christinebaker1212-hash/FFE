@@ -239,7 +239,11 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
    the burst (three pieces, three animals, then one every 3-10 steps for 90 steps), then the Act Clear theme and
    the results. Found with it: the sprite frame cache forgot a loaded frame when another sprite drawn each step
    took its hint slot (both loaded again every step, so one of them was missing every other step): a miss now
-   searches the entries first (ospr.s fc_get). Left: the trigger timing (fires ~100 px early), Boss0_EndCamX.
+   searches the entries first (ospr.s fc_get). The boss's trigger box was read one table entry early (BossBdyBoxes
+   is $3A0683): it now fires at x 5482 as the NGPC's (~5486). The one-way camera (byte_67B4 / 67B5): Boss0_Load stops
+   the camera moving up while the player is at or below its screen height, the escape (Boss0_EndCamX, sub_39D0B9)
+   also stops it scrolling back left, until the next act (plr.s cam_ow). The capsules of levels 3 and 5 (the
+   other layout, Obj10_Cells1) checked too.
 3. Bosses 1-6. 4. Zone objects CC..LU. 5. Title cards, results, pause, game over / continue, intro, voice, demo.
 6. Special stages, Chaotic Space, ending. 7. Rooms (Trial, Duel, Puzzle), saves. 8. Player features (ring scatter,
    shield, invincibility, shoes, camera edge push), options in play. 9. Sound hookups, headroom, Lot Check, docs.
