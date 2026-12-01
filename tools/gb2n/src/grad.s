@@ -352,6 +352,9 @@ gr_mkramp:  call cf_rgb
             ld a, c
             cp 3
             jr nz, .comp
+            call fcall                      ; (the LCD colours: the ramp corrected too)
+            db UIGFX_BANK
+            dw cc_ramp
             ret
 
 

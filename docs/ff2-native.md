@@ -577,3 +577,11 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   window (B1 items that change the approved layout), water animation / reflections in towns, Optimize,
   SELECT showing another member, secret codes, Bestiary rewards. FF2's own animations, deaths, shoves and
   bubbles stay until the owner picks.
+- **LCD colours** (2026-12-01; FF1 items 31 / 38, its curves and saturation step): Config on the Color offers
+  Default / GBC / GBA (`ext_page + 9`). The correction runs in one place, `pal_upd`, over the faded palettes on
+  their way to the screen (every screen goes through it: menus, field, battle, sprites), and over the
+  gradient's colour ramp; DMG / SGB are untouched. Checked on the main menu, field and a battle (strict
+  checker 0).
+- **Still open in section 1**: the file screens showing each file in its own window colour. Each file already
+  keeps its own colour (Config lives in the file's native part); showing four colours at once needs the
+  gradient to make a ramp per window instead of one per screen (grad.s), not done yet.

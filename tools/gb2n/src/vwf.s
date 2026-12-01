@@ -52,6 +52,7 @@ ty_tot:     ds 1            ;   the page's letters
 ty_row:     ds 1            ;   the row the last step reached
 ty_r1:      ds 1            ;   the last row of this step
 ty_lim:     ds 1            ;   the letters typed
+cc_rgb:     ds 3            ; the LCD correction's channels
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
@@ -1566,3 +1567,134 @@ bn_check:   ld a, [f_wld]
             or $60
             ldh [rLCDC], a
             ret
+
+; ---- the Color's LCD colours (FF1's correction, src/cc.s there; Config: Default, GBC Corrected, GBA
+; Corrected): each channel through the mode's curve (GBC deepens the mid-tones its panel washes out,
+; GBA lifts them for its darker screen), then the saturation raised (GBC by half the distance from the
+; channels' grey, GBA by a quarter). pal_upd runs it over the faded palettes (pal_out), grad.s over the
+; gradient's ramp
+cc_pal:     ld hl, pal_out
+            ld b, 64
+; B colours at HL corrected in place
+cc_run:     ld a, [hl+]
+            ld e, a
+            ld a, [hl-]
+            ld d, a
+            push hl
+            push bc
+            call cc_fix
+            pop bc
+            pop hl
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            dec b
+            jr nz, cc_run
+            ret
+cc_ramp:    ld hl, gr_ramp
+            ld b, 32
+            ld a, [CF_LCD]
+            and a
+            ret z
+            jr cc_run
+; DE = an RGB555 colour -> DE corrected (CF_LCD 1 / 2)
+cc_fix:     ld a, [CF_LCD]
+            and a
+            ret z
+            cp 3
+            ret nc
+            dec a
+            swap a
+            add a, a                        ; 32 (mode - 1)
+            ld c, a
+            ld a, e                         ; red
+            and 31
+            call .lut
+            ld [cc_rgb], a
+            ld a, d                         ; green: E bits 5-7, D bits 0-1
+            and 3
+            ld b, a
+            ld a, e
+            swap a
+            rrca
+            and 7
+            ld e, a
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            or e
+            call .lut
+            ld [cc_rgb + 1], a
+            ld a, d                         ; blue
+            rrca
+            rrca
+            and 31
+            call .lut
+            ld [cc_rgb + 2], a
+            ld hl, cc_rgb                   ; the grey: (r + g + b) / 3
+            ld a, [hl+]
+            add a, [hl]
+            inc hl
+            add a, [hl]
+            ld b, 0
+.d3:        sub 3
+            jr c, .dx
+            inc b
+            jr .d3
+.dx:        ld hl, cc_rgb                   ; each channel: c + (c - grey) / 2 (GBC) or / 4 (GBA)
+            ld e, 3
+.s:         ld a, [hl]
+            sub b
+            sra a
+            ld d, a
+            ld a, c
+            and a
+            ld a, d
+            jr z, .k
+            sra a
+.k:         add a, [hl]
+            bit 7, a
+            jr z, .pz
+            xor a
+.pz:        cp 32
+            jr c, .w
+            ld a, 31
+.w:         ld [hl+], a
+            dec e
+            jr nz, .s
+            ld a, [cc_rgb + 1]              ; packed again
+            ld b, a
+            swap a
+            add a, a
+            and $E0
+            ld e, a
+            ld a, [cc_rgb]
+            or e
+            ld e, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            and 3
+            ld d, a
+            ld a, [cc_rgb + 2]
+            add a, a
+            add a, a
+            or d
+            ld d, a
+            ret
+.lut:       push hl                         ; A = cc_lut[mode][A]
+            add a, c
+            ld l, a
+            ld h, 0
+            push de
+            ld de, cc_lut
+            add hl, de
+            pop de
+            ld a, [hl]
+            pop hl
+            ret
+cc_lut:     db 0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 31
+            db 0, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 24, 25, 26, 27, 27, 28, 29, 30, 30, 31

@@ -18,6 +18,7 @@ rOCPS      = $FF6A
 rOCPD      = $FF6B
 SAVE_PAGE  = $D000          ; FF2's save page ($6000-$62FF on the NES) lives here
 SATTR_OFS  = $300           ; sattr - smap
+CF_LCD     = $D309          ; Config's LCD colours (ext_page + 9): 0 Default, 1 GBC Corrected, 2 GBA Corrected
 CF_TSPD    = $D308          ; Config's Text Speed (ext_page + 8): 0 Normal, 1 Fast, 2 Faster, 3 Instant, 4 Slow
 PT_F       = $D304          ; play time (the save's native part: ext_page + 4-7)
 PT_M       = $D306
@@ -673,6 +674,12 @@ pal_upd:    ld a, [sgb_on]                  ; (the Super Game Boy: full dark = m
             pop hl
             dec b
             jr nz, .l
+            ld a, [CF_LCD]                  ; (the Color's LCD colours: FF1's correction)
+            and a
+            jr z, .p
+            ld a, UIGFX_BANK
+            ld hl, cc_pal
+            call bank_call
 .p:         ld a, 1
             ld [pal_pend], a
             ret

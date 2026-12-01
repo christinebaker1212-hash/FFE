@@ -22,7 +22,7 @@ CF_WB      = ext_page + 3
 
 section bank 1, $7A00
 config_run: ld hl, cf_rows_c
-            ld a, 9
+            ld a, 10
             ld e, a
             ldh a, [is_cgb]
             and a
@@ -105,15 +105,15 @@ cf_id:      ld a, [cf_tab]
             ld a, [hl]
             ret
 
-cf_rows_c:  db 0, 7, 8, 1, 2, 3, 4, 5, 6
+cf_rows_c:  db 0, 7, 8, 9, 1, 2, 3, 4, 5, 6
 cf_rows_d:  db 0, 7, 8, 1, 6
-cf_ys:      db 4, 5, 6, 8, 10, 11, 12, 14, 16  ; (the Color's rows: speeds and retarget together, the
-                                                ;   window colour together)
+cf_ys:      db 4, 5, 6, 7, 9, 11, 12, 13, 15, 16   ; (the Color's rows: speeds, retarget and LCD
+                                                ;   together, the window colour together)
 
 ; A = row k -> A = its screen row
 cf_y:       ld e, a
             ld a, [cf_n]
-            cp 9
+            cp 10
             ld a, e
             jr z, .t
             add a, a
@@ -174,7 +174,23 @@ cf_change:  and a
             xor $04
             ld [CF_FLAGS], a
             ret
-.n8:        cp 5
+.n8:        cp 9
+            jr nz, .n9
+            ld a, [CF_LCD]                  ; LCD colours 0-2 (left / right)
+            bit 5, b
+            jr z, .lr
+            and a
+            ret z
+            dec a
+            jr .ls
+.lr:        cp 2
+            ret nc
+            inc a
+.ls:        ld [CF_LCD], a
+            xor a                           ; (the gradient's ramp made again)
+            ld [gr_rrgb + 3], a
+            ret
+.n9:        cp 5
             jr nz, .col
             ld a, [CF_FLAGS]                ; Gradient
             xor $02
@@ -365,7 +381,20 @@ cf_val:     cp 7
             dec e
             jr nz, .ts
             jr .w
-.nt:        cp 8
+.nt:        cp 9
+            jr nz, .nt9
+            ld a, [CF_LCD]                  ; (LCD colours: the mode's word)
+            ld hl, cf_lcd
+            and a
+            jr z, .w
+            ld e, a
+.lk:        ld a, [hl+]
+            and a
+            jr nz, .lk
+            dec e
+            jr nz, .lk
+            jp .w
+.nt9:       cp 8
             jr nz, .nt2
             ld a, [CF_FLAGS]                ; (Auto Retarget: on when bit 2 is set)
             bit 2, a
@@ -425,6 +454,8 @@ cf_lbls:    db @"Battle speed", 0
             db @"Return to Default", 0
             db @"Text speed", 0
             db @"Auto retarget", 0
+            db @"LCD colours", 0
+cf_lcd:     db @"Default", 0, @"GBC", 0, @"GBA", 0
 cf_spd:     db @"Slow", 0, @"Normal", 0, @"Fast", 0, @"Faster", 0, @"Instant", 0
 cf_on:      db @"On", 0
 cf_off:     db @"Off", 0
