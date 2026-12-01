@@ -12,10 +12,8 @@ PAD_DOWN   = $80
 MM_CMDS    = 9
 
 section wram, $D580
-mm_cur:     ds 1            ; the command under the hand (kept: cursor memory)
 mm_k:       ds 1            ; member being drawn
 mm_row:     ds 1            ; its first row
-mm_mem:     ds 1            ; the member under the hand (kept)
 
 section bank 1, $5000
 menu_main:  ld a, 1

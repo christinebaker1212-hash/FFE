@@ -8,7 +8,6 @@
 
 section wram, $D5A0
 st_k:       ds 1            ; member shown
-st_page:    ds 1            ; 0 / 1 (kept: cursor memory)
 st_off:     ds 2            ; st_row: the record-2 offset, the row
 stat_prev:  ds 4 * 6        ; base stats at the last battle's start (the battle sets them; 0: none)
 

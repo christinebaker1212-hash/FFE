@@ -27,7 +27,7 @@ cur_y:      ds 1
 ps_st:      ds 2            ; put_str: its row's first cell
 wl_n:       ds 1            ; windows drawn on the screen being built (the Color's gradient)
 wl:         ds 4 * WL_MAX   ;   x, y, w, h each
-section wram, $D5C8
+section wram, $CFE1          ; (not under the battle's random table $D580-$D67F)
 dl_n:       ds 1            ; display list items
 heap_p:     ds 2            ; the next free heap byte
 tx_x:       ds 1

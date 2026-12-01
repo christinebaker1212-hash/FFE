@@ -4,7 +4,6 @@
 ; keyword memory is filled when a word is learned.)
 
 section wram, $D6C8
-wd_k:       ds 1            ; word under the hand (kept)
 wd_n:       ds 1            ; words learned
 
 section bank 1, $7900

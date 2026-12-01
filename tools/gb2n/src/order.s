@@ -6,7 +6,6 @@
 ; present, B back.
 
 section wram, $D6C0
-or_k:       ds 1            ; member under the hand (kept: cursor memory)
 or_d:       ds 1            ; member being drawn
 or_r:       ds 1            ; its first row
 

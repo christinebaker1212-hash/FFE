@@ -64,6 +64,17 @@ section wram, $CD40
 pal_out:    ds 128          ; the palettes sent (pal_buf at the fade's level)
 section wram, $D000
 save_page:  ds $300         ; FF2's save page (the NES's $6000-$62FF)
+section wram, $D56C           ; the menus' cursor memory (kept across battles: not in the battle's shared RAM)
+mm_cur:     ds 1            ; the command under the hand (kept: cursor memory)  (menu.s)
+mm_mem:     ds 1            ; the member under the hand (kept)  (menu.s)
+st_page:    ds 1            ; 0 / 1 (kept: cursor memory)  (status.s)
+mg_cur:     ds 1            ; slot under the hand (kept)  (magic.s)
+tg_cur:     ds 1            ; target hand (kept)  (magic.s)
+it_cur:     ds 1            ; slot under the hand (kept)  (items.s)
+eq_cur:     ds 1            ; slot under the hand (kept)  (equip.s)
+or_k:       ds 1            ; member under the hand (kept: cursor memory)  (order.s)
+wd_k:       ds 1            ; word under the hand (kept)  (words.s)
+sv_k:       ds 1            ; file under the hand (kept)  (save.s)
 section wram, $D300
 ext_page:   ds $100         ; the native game's own part of a save (Config, keyword memory, Bestiary, ...)
 

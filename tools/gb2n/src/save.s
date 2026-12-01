@@ -18,7 +18,6 @@ SVS_WORDS  = 40
 SV_EXT_SUM = $3FC           ; (within a file)
 
 section wram, $D6D8
-sv_k:       ds 1            ; file under the hand (kept)
 sv_yes:     ds 1            ; Yes / No hand
 sv_sum:     ds 2
 sv_m:       ds 1

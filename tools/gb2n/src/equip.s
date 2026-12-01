@@ -10,7 +10,6 @@ EQ_SLOTS   = 7
 
 section wram, $D680
 eq_mk:      ds 1            ; member
-eq_cur:     ds 1            ; slot under the hand (kept)
 eq_n:       ds 1            ; items in the list
 eq_lc:      ds 1            ; list hand
 eq_list:    ds 33           ; bag slots in the list

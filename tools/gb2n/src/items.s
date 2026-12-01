@@ -10,7 +10,6 @@ IT_ROWS    = 13
 IT_SLOTS   = 33             ; 32 items and the bin
 
 section wram, $D640
-it_cur:     ds 1            ; slot under the hand (kept)
 it_top:     ds 1
 it_sel:     ds 1            ; first chosen slot ($FF: none)
 it_item:    ds 1            ; the item being used

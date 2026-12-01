@@ -15,7 +15,6 @@ MG_SLOTS   = 17             ; 16 spells and the 'forget' slot
 
 section wram, $D600
 mg_k:       ds 1            ; caster
-mg_cur:     ds 1            ; slot under the hand (kept)
 mg_top:     ds 1            ; first slot shown
 mg_sel:     ds 1            ; first chosen slot ($FF: none)
 mg_lvl:     ds 1            ; casting: the spell's level (0-based)
@@ -24,7 +23,6 @@ mg_base:    ds 1            ; Cure's base (40 one, 10 all)
 mg_mask:    ds 1            ; status bits cured (Raise $80, Esuna by level)
 rng_i:      ds 1            ; FF2's random number: index ($F5) and direction ($F6)
 rng_d:      ds 1
-tg_cur:     ds 1            ; target hand (kept)
 
 section bank 1, $6000
 ; A = member: the Magic screen until B
