@@ -959,3 +959,23 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     full one (`text.py pages`); people facing the party: FF3's own rule kept (those with movement type & $30 = 0 turn,
     event.s); the place-name banner: FF3's own map titles kept; rows ahead: FF3's 32 x 32 ring already draws them out of
     view (walk checked); play time: not yet (bank 0 has ~20 bytes; it needs a frame counter in the V-Blank).
+
+  - Section 1, more (2026-12-01, later): the target windows show "<item> xN" (long names cut with ".") or the caster's
+    "MP cur/max" for the spell's level (Modern: the pool; `itm.s im_tcnt`, `mgm.s mgm_tmp`), redrawn after each use;
+    play time on the main menu (`main.s pt_tick`: the V-Blank counts frames into FF3's unused save bytes $6038-$603C,
+    held while a save sums and copies; the Gil window joined to the commands by a divider for Gil / Capacity / Time /
+    place; a 4-line place drops Capacity as before; the file screen has no free row for it); parked vehicles already
+    anchored (their y + SCY constant through a step); boarding as FF1 [61]: the party walks into the ship / canoe (the
+    vehicle drawn at its tile, the leading half hidden from half way, vehicle and song at the step's end:
+    `veh.s veh_set / veh_pon / veh_ph`) and sinks into the airship / Nautilus (16 frames, the airship in front:
+    `vehx.s veh_sink`; veh_a moved to CODE10 for bank 0 room); sound: FF3's GB sweep was already off (the NES
+    sweep runs in software), the map song already continues through menus and dialogue; pulse volume changes by
+    zombie-mode steps instead of restarts (FF1's rule and boot test: `snd.s out_pulse`, `cfgs.s boot_snd`); the music
+    at the NES's 60.0988 Hz from the timer (`snd.s snd_tmr`: TMA 120 + 40/128; ticks from line 124 held to the line
+    handler's sound point; measured tempo ratio 1.0066 against the old build); silent mending of impossible records on
+    every load (`mpx.s sv_mend`: job, level, job levels, HP / max HP, Dead with HP, HP 0 alive, charges; the title's
+    file load had not clamped MP either); the soft reset from every frame wait (fades, cutscenes), the buttons let go
+    before the restart, opposite directions filtered (`main.s wait_vbl / soft_rst / read_pad`); Lot Check wording
+    already as FF1's. Checked in SameBoy: strict checker 0 (12-path suite, boarding, sinking, title, prologue), GDMA /
+    H-Blank DMA checkers 0, Lot Check 13/13. Not yet: LCD colour modes (Default / GBC / GBA Corrected: every palette
+    path - pal_up, the gradient's line writes, the Bestiary, Config - needs the correction).

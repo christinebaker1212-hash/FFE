@@ -525,6 +525,17 @@ wait_vbl:   ld a, [bv_on]                   ; (battle: the windows' changed rows
             ldh a, [vbl_flag]
             and a
             jr z, .w
+            ld a, $10                       ; (FF1's [50]: the soft reset from every frame wait,
+            ldh [rP1], a                    ;   fades and cutscenes included - A + B + Start +
+            ldh a, [rP1]                    ;   Select held)
+            ldh a, [rP1]
+            ldh a, [rP1]
+            and $0F
+            jr z, soft_rst
+            ld a, $30
+            ldh [rP1], a
+            ld a, 1
+            and a
             ret
 
 ; ---- V-Blank: OAM, scroll, queued metatiles
@@ -650,7 +661,19 @@ read_pad:   ld a, $20
             cpl
             and $0F
             or b
-            ldh [pad], a
+            ld b, a                         ; (Lot Check: opposite directions held together count
+            and $30                         ;   as neither)
+            cp $30
+            jr nz, .h
+            res 4, b
+            res 5, b
+.h:         ld a, b
+            and $C0
+            cp $C0
+            ld a, b
+            jr nz, .v
+            and $3F
+.v:         ldh [pad], a
             ld a, $30
             ldh [rP1], a
             ldh a, [pad]                    ; A + B + Start + Select: the soft reset (Lot Check:
@@ -661,6 +684,14 @@ soft_rst:   di                              ; (also event $D8: event.s)
             xor a
             ld [$0000], a
             ldh [rNR52], a
+            ld a, $10                       ; (the buttons let go first: the title takes none of
+            ldh [rP1], a                    ;   them as input - FF1's [50])
+.u:         ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            and $0F
+            cp $0F
+            jr nz, .u
             ld a, $11
             jp start
 

@@ -238,6 +238,10 @@ Rods; Ur sells only Poisona in FF3's data), battle Magic / Item lists open, clos
 two-column pages), back-out keeps the member forward, numerals in front of the party and centred, Equip label room, Suspend /
 Save questions without stepwise hiding, no white frame at reset, torch passages kept through a battle. Status garble not
 reproduced. Next: the owner's FF1-polish list (`docs/ff1-polish-for-ff3.md`, MP options) and the Bestiary Strategy pages.
+FF3, 2026-12-01 (FF1 polish, Section 1): repeated heals show "<item> xN" / "MP cur/max"; play time on the main menu; walking
+into the ship / canoe and sinking into the airship; zombie-mode volume steps and the music at 60.0988 Hz from the timer;
+silent save mending; soft reset from every wait. Next: LCD colour modes, Section 2 (shops, magic shop, results window,
+targeting), battle B1, B3 mock-ups, the bug search, the Bestiary Strategy pages. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
