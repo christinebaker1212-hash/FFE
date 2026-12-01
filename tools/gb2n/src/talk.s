@@ -2,7 +2,7 @@
 ; talk.py (what FF2's people routines 0E/9923 do). talk_npc: A = the person's id -> A = the message,
 ; t_resp filled (answers to keywords / key items), t_ev (an event to run), t_btl (a battle).
 
-TK_NOPS    = 29
+
 
 section wram, $D4A0
 t_npc:      ds 1            ; FF2's $A0
@@ -131,7 +131,7 @@ tk_run:     ld a, [hl+]
 
 tk_ops:     dw tk_ret, tk_ifs, tk_ifc, tk_map, tk_ev, tk_set, tk_show, tk_hide, tk_btl, tk_ifnomain
             dw tk_poke, tk_ifbit, tk_ifnbit, tk_goto, tk_additem, tk_guest, tk_song, tk_or, tk_and, tk_eor
-            dw tk_set44, tk_iffull, tk_clr, tk_evv
+            dw tk_set44, tk_iffull, tk_clr, tk_evv, tk_ifnpc, tk_addu, tk_remove, tk_end, tk_nop
 
 ; A = t_buf[k at HL] (HL past)
 tk_slot:    ld a, [hl+]

@@ -329,7 +329,13 @@ def main():
     tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)
     assert len(tk_scr) <= 0x7000 - TK_SCR, 'talk scripts: %d bytes' % len(tk_scr)
     tk_idx = b''.join(bytes([b, a & 0xFF, a >> 8]) for key in ('sys', 'b', 'a', 'ev') for b, a in tidx[key])
-    consts.update(TALK_BANK=TALK, TK_DATA=TK_DATA, TK_TAB=TK_TAB, TK_TIDX=TK_TIDX)
+    consts.update(TALK_BANK=TALK, TK_DATA=TK_DATA, TK_TAB=TK_TAB, TK_TIDX=TK_TIDX,
+                  TK_NOPS=max(v for v in talk.OPS.values() if v != 0xFF) + 1)
+
+    import re                                   # (every op the scripts use has an entry in talk.s's table)
+    tsrc = open(os.path.join(HERE, 'src', 'talk.s')).read()
+    tops = re.search(r'^tk_ops:(.*?)\n\n', tsrc, re.S | re.M).group(1)
+    assert len(re.findall(r'tk_\w+', tops)) == consts['TK_NOPS'], 'talk.s tk_ops does not cover talk.OPS'
     ftest = [0, 0, 0]
     if '--field' in a:                                         # (test builds: the field on map M at X, Y)
         ftest = [int(v, 0) for v in a[a.index('--field') + 1].split(',')]
@@ -370,6 +376,7 @@ def main():
     flags = {'EQTEST'} if '--eqtest' in a else set()
     if '--field' in a: flags.add('F_TEST')
     if '--event' in a: flags.add('EVTEST')
+    if '--trap38' in a: flags.add('TRAP38')
     if '--msgtest' in a:                                       # (test builds: every message of table T
         flags.add('MSGTEST')                                   #   shown in turn, from id --msgfrom)
     if '--battle' in a: flags.add('BTLTEST')

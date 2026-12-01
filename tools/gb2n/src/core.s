@@ -72,6 +72,10 @@ hram_dma:   ds 10
 is_cgb:     ds 1
 tmp:        ds 4
 
+            if TRAP38
+section bank 0, $0038
+            jp trap38
+            endif
 section bank 0, $0040
             jp vblank
 section bank 0, $0048
@@ -673,6 +677,23 @@ read_pad:   push bc
             ld [pad_new], a
             ret
 
+            if TRAP38
+trap38:     di                              ; (debug builds: where an rst $38 came from -> $DFF0)
+            ld [$DFF6], sp
+            pop hl
+            ld a, l
+            ld [$DFF0], a
+            ld a, h
+            ld [$DFF1], a
+            pop hl
+            ld a, l
+            ld [$DFF2], a
+            ld a, h
+            ld [$DFF3], a
+            ld a, [rombank]
+            ld [$DFF4], a
+.h:         jr .h
+            endif
 ; ---- copies
 ; HL -> DE, BC bytes
 memcpy:     ld a, b
