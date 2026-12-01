@@ -25,7 +25,7 @@ BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=
           BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500, BX_BUB=0x7510)
 # BT bank layout
 BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00,
-          BT_MONW=0x6D00, BT_MONN=0x6E00)
+          BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00)
 
 
 def battle(rom, bid):
@@ -225,16 +225,17 @@ def bt_bank(enc, rom=None):
                                for c in [enc.get(ch, 0xFF) for ch in t])
         names = {e['id']: e['en'].rstrip(' ') for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'monsters.json')))}
         q = 0x6E80
+        NW = 46                             # (a line's room beside the count: FF1's names window)
         for i in range(128):
             n = names.get(i, '')
             form = [n]
-            if wid(n) > 48:
+            if wid(n) > NW:
                 cands = []
                 for k in range(1, len(n)):
                     if n[k] == ' ': a, b = n[:k], n[k + 1:]
                     elif n[k - 1] != ' ' and n[k] != '-' and n[k - 1] != '-': a, b = n[:k] + '-', n[k:]
                     else: continue
-                    if wid(a) <= 48 and wid(b) <= 48:          # (a space first; else a break before
+                    if wid(a) <= NW and wid(b) <= NW:          # (a space first; else a break before
                         v = 'aeiouyAEIOUY'                       #   a consonant then a vowel)
                         good = n[k] == ' ' or (n[k] not in v and k + 1 < len(n) and n[k + 1] in v and k >= 2)
                         cands.append((0 if n[k] == ' ' else 1 if good else 2, abs(wid(a) - wid(b)), a, b))
@@ -245,7 +246,18 @@ def bt_bank(enc, rom=None):
             g[BT['BT_MONN'] - 0x4000 + i] = len(form)
             g[q - 0x4000:q - 0x4000 + len(blob)] = blob
             q += len(blob)
-        assert q <= 0x8000
+        for i in range(128):                # one line each (more than four rows): the name cut with
+            n = names.get(i, '')            #   '.' to fit beside the count (FF1's "Tyrannosa. 1")
+            s = n
+            if wid(n) > NW:
+                s = n
+                while s and wid(s.rstrip(' ') + '.') > NW: s = s[:-1]
+                s = s.rstrip(' ') + '.'
+            blob = codes(s) + b'\x00'
+            g[BT['BT_MONS'] - 0x4000 + 2 * i:BT['BT_MONS'] - 0x4000 + 2 * i + 2] = bytes([q & 0xFF, q >> 8])
+            g[q - 0x4000:q - 0x4000 + len(blob)] = blob
+            q += len(blob)
+        assert q <= BT['BT_MONS'], 'monster names: %X' % q
     if rom is not None:                     # the world sprites (02/9000-9AFF), the ferry (00/9580)
         b2, b0 = rom.bank(2), rom.bank(0)
         v = b''.join(F.nes2gb(b2[o:o + 16]) for o in range(0x1000, 0x1B00, 16))

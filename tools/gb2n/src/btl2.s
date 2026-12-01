@@ -42,6 +42,9 @@ c_bub:      ds 4            ; the status bubble (0B/92E5: 0-6, $FF none)
 c_bld:      ds 4            ;   the one whose tiles are loaded
 bs_ntile:   ds 1            ; the monster tiles loaded (0 .. bs_ntile - 1; the next free one)
 bs_wlh:     ds 2            ; the windows shown (a sum of the window list: bs_wup)
+bs_nw:      ds 1            ; targeting: the names window shown in place of the commands
+bs_tt:      ds 1            ;   the target kind asked (0 fight)
+bs_tmp:     ds 1            ; the names window: the first item of a name
 
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
@@ -1406,7 +1409,7 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
             cp 4
             jr nc, .n
             ld a, c
-            ld hl, BT_MON
+            ld hl, BT_MONS                  ; (one line each: the short form, cut with '.')
             push bc
             ld a, [bs_two]
             and a
@@ -1415,6 +1418,8 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
             ld hl, BT_MONW
 .s1:        call bs_str
             pop bc
+            ld a, [dl_n]                    ; (its items: cut short of the count)
+            ld [bs_tmp], a
             ld a, [bs_n]
             add a, BS_WROW + 1
             ld c, a
@@ -1422,6 +1427,7 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
             ld hl, bs_line
             ld a, S_WHITE | S_COND
             FAR UI_BANK, tx
+            call bs_ncut
             ld hl, bs_line                  ; (rows used: a line break makes two)
             ld b, 1
 .cr:        ld a, [hl+]
@@ -1434,6 +1440,16 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
 .cx:        ld a, [bs_n]
             add a, b
             ld [bs_n], a
+            ld a, [bs_i]                    ; the count on the name's last row (FF1's rule)
+            call bs_ncount
+            ld l, a
+            ld h, 0
+            ld a, [bs_n]
+            add a, BS_WROW
+            ld c, a
+            ld b, 54
+            ld a, S_DIM | S_COND | S_RIGHT
+            FAR UI_BANK, tx_num
 .n:         ld a, [bs_i]
             inc a
             ld [bs_i], a
@@ -1912,8 +1928,10 @@ bs_back:    ld [bs_i], a
 ; members first, 2 the monsters first. Up / down a slot, left / right two slots; past the ends the
 ; members (and back); above the first or below the last: all (not fighting). A: the target (+$2B:
 ; member, $80 | slot, $08 all members, $88 all monsters), NC; B: carry
-bs_target:  ld b, a
+bs_target:  ld [bs_tt], a
+            ld b, a
             xor a
+            ld [bs_nw], a
             ld [bs_tc], a
             ld [bs_td], a
             ld [bs_te], a
@@ -1949,7 +1967,8 @@ bs_target:  ld b, a
             jr nz, .mf
 .ms:        ld a, c
             ld [bs_td], a
-.loop:      call bs_thand
+.loop:      call bs_tnames                  ; (on the monsters: their names window, FF1's rule)
+            call bs_thand
             call wait_frame
             ld a, [pad_new]
             ld b, a
@@ -2089,8 +2108,36 @@ bs_target:  ld b, a
 .b:         call bs_handoff
             ld b, $FF
             FAR UI_BANK, hand2_at
-            scf
+            ld a, [bs_nw]                   ; (the commands back for Fight; spells redraw their list)
+            and a
+            jr z, .bx
+            ld a, [bs_tt]
+            and a
+            call z, bs_cmdwin
+.bx:        scf
             ret
+; the fight's targeting: the monsters' names window in place of the commands while the hand is on
+; the monsters, the commands back on the members (spells: their list stays)
+bs_tnames:  ld a, [bs_tt]
+            and a
+            ret nz
+            ld a, [bs_t0]
+            and a
+            jr z, .c
+            ld a, [bs_nw]
+            and a
+            ret nz
+            inc a
+            ld [bs_nw], a
+            ld b, $FF                       ; (the parked command hand away with its window)
+            FAR UI_BANK, hand2_at
+            jp bs_party
+.c:         ld a, [bs_nw]
+            and a
+            ret z
+            xor a
+            ld [bs_nw], a
+            jp bs_cmdwin
 ; (A74A) up among the monsters
 bs_tup:     ld a, [bs_td]
             and $0F
@@ -3537,4 +3584,42 @@ bs_swap:    ld a, [bs_tc]
             ld a, [z_9E]                    ; the equipment's values again (battle mode)
             FAR UI_BANK, eq_update
             and a
+            ret
+
+; the names window: the items from bs_tmp on (one name's lines) cut at pixel 47, short of the count
+bs_ncut:    ld a, [bs_tmp]
+            ld b, a
+            ld a, [dl_n]
+            sub b
+            ret z
+            ld c, a
+            ld l, b
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, dl + 6
+            add hl, de
+.l:         ld [hl], 47
+            ld de, 8
+            add hl, de
+            dec c
+            jr nz, .l
+            ret
+; A = slot -> A = how many living slots hold its monster
+bs_ncount:  ld e, a
+            ld d, 0
+            ld hl, b_slot
+            add hl, de
+            ld c, [hl]
+            ld hl, b_slot
+            ld b, 8
+            ld e, 0
+.l:         ld a, [hl+]
+            cp c
+            jr nz, .n
+            inc e
+.n:         dec b
+            jr nz, .l
+            ld a, e
             ret

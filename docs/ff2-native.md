@@ -540,3 +540,16 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   main menu), Dead and Stone in red on the Color, the other ailments in gold; the word is FF2's first ailment
   by its own order (`status_word`). The accents' colour 1 is red in battle (both window groups); battle text
   had no use for the green.
+- **B1, names window** (FF1 items 41-42, audit A4): each name with its count of living monsters on its last
+  row (the count kept clear of the window's frame); a name too wide beside its count takes its two-line form
+  (now split at 46 pixels, `btldata.py`), and when the names need a line each, a short form cut with '.'
+  (FF1's "Tyrannosa. 1"), made at build time from the script's names. While the Fight hand is on the
+  monsters, the names window stands in for the command window (the commands back on the members or with B);
+  FF2's own targeting moves stay as they are. Spells keep their list window while choosing.
+- **B1, as FF2 already has it**: windows change in place (`bs_wup`); ailments named by FF2's order; Battle
+  Speed is FF2's message speed; holding A selects quickly (above); per-battle counters cleared (above). The
+  items tied to damage numbers (result before animation, effects then numbers then deaths, the number and
+  flinch on the spell's own target) wait on the owner's choice of numbers (B3); FF2's own order of effects,
+  messages and deaths is kept meanwhile. The top window for spell names and the bottom target-name window
+  change the approved battle layout (FF2's message window already names the spell and the target), so they
+  go to the owner with the B3 mock-ups rather than being built.
