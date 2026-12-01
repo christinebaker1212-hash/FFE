@@ -443,7 +443,9 @@ main:       call wa_vbl                     ; (the frame wait, the world maps' w
             ldh a, [is_world]
             and a
             jr z, .tk
-            call veh_a
+            ld a, CODE10                    ; (vehx.s)
+            ld hl, veh_a
+            call far_call
             jr .st
 .tk:        call talk
 .st:
@@ -1410,6 +1412,7 @@ move:       ld a, [moving]
             xor a
             ld [moving], a
             ld [mcount], a
+            call veh_pon                    ; (a vehicle walked into: now)
             ld a, [act]
             and a
             jr nz, do_act
@@ -1734,6 +1737,7 @@ make_oam:   ld a, [pl_hide]                 ; (C9: the party hidden)
             add a, 8
             ld c, a
             call .spr                       ; BR
+            call veh_ph                     ; (walking into a vehicle: veh.s)
             ld a, CODE6                     ; (3E/D9A7: halves behind the BG: wipe.s pl_pri)
             ld hl, pl_pri
             jp far_call

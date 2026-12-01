@@ -508,6 +508,9 @@ def engine_src(rom=None):
     c, r = split(rd('cfgs'))                      # (Config's settings in cart RAM)
     codes.append(c)
     rams.append(r)
+    c, r = split(rd('vehx'))                      # (the vehicles' A button: veh.s)
+    codes.append(c)
+    rams.append(r)
     if rom is not None:
         import soundtest
         codes.append(soundtest.code_data(rom))
