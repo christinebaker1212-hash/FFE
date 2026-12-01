@@ -231,7 +231,8 @@ FF3, 2026-12-01 (last; owner: "Nintendo first party quality"): fixed the title's
 send split over two V-Blanks went to the wrong rows: any screen sent in two V-Blanks), Bestiary garbage after a monster page;
 Save on the background fade (9 -> 2-3 black frames), place names in towns' shops / inns; then the Equip list's corner garbage
 (a V-Blank send running into drawing), no Potion wasted at full HP, "cost  40 Gil", the Job picture, the title's resume
-question in the menus' style. Details: `docs/ff3-native.md`.
+question in the menus' style; battle lists keep the party in view, Order's stray mark, map loads (battle end 18 -> 10
+black frames), world-map close 6 -> 3. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

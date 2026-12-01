@@ -54,6 +54,13 @@ Commit messages end with the attribution lines the session gives you; never put 
 
 ## Task list (current, 2026-11-29)
 
+### Done 2026-12-01, last+ (see docs/ff3-native.md, "toward first-party quality", all its items)
+- Also: Equip list corner garbage (a V-Blank send running into drawing: uf_totc counts each DMA's set-up), Potion at
+  full HP kept, inn "cost  40", Job picture, resume question in the menus' style, battle lists hide only the members
+  under them, Order's stray mark (outline cell bank), map loads behind black (battle end 18 -> 10), world close 6 -> 3.
+  Scratch checks to keep using: dmachk (GDMA may not pass line 153), chkbuf (fixed tiles in bank 1), the states are
+  per build (regenerate with tourall.sh; a state saved inside a code bank that changed runs garbage).
+
 ### Done 2026-12-01, last (see docs/ff3-native.md, "toward first-party quality")
 - Title file screen's bottom row (split row send), Bestiary list garbage after a page, Save on the background fade,
   place names in untitled maps. Black frames: field -> menu 5 (kept 2), close 2 (world 6), Item / Magic 1, Equip /

@@ -872,3 +872,8 @@ routine does. Only *data* comes from the user's ROM at build time. The recompile
     the pool's VRAM bank 0 in its attribute (bank 0's tile $44 showed). Fixed tiles get bank 1 back (`ul.s`). The canvas
     check (scratch chkbuf, used by the menu tour) now also counts fixed tiles without bank 1: 0 over menus, sub-screens,
     Save, Config pages, Order, shops / inn, title / Extras / Bestiary / name entry.
+  - **World-map menu close 6 -> 3 black frames**: the close's mirror-only pass during the fade (`uflush.s fld_mir`)
+    leaves out the vehicles' tiles from $80 - they have no 8 x 16 mirror, and vcopy sent them to VRAM bank 1 by the
+    V-Blanks (where the fading menu shows; they arrived two black frames late); fld_gfx's copy pass at black sends them.
+  - Black frames now: field -> menu 5 (kept 2), close 2 (world map 3), Item / Equip 1, Magic 1, Config 2, Status 3,
+    Save 3 / back 3-4, backs 2, battle end 10.
