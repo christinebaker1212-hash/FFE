@@ -294,8 +294,10 @@ im_tuse:    ld a, [it_cur]
             ld a, [u_eres]
             and a
             jr z, .used
-            ld a, $86                       ; (no effect: FF3 does not use it)
+            ld a, $86                       ; (no effect: FF3 does not use it; FF1's message)
             ld [S49], a
+            ld a, $7B
+            call im_tmsg
             jr .l
 .used:      ld a, $A3
             ld [S49], a

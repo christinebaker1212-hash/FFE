@@ -348,8 +348,19 @@ mgm_cast:   call u_sout
             ld a, [u_eres]
             and a
             jr z, .done
-            ld a, $86                       ; (no effect: FF3 does not cast it)
-            ld [S49], a
+            ld a, $86                       ; (no effect: FF3 does not cast it; FF1's message, then
+            ld [S49], a                     ;   the prompt back)
+            ld a, $7B
+            call im_tprompt
+            ld a, 1
+            ld [uf_req], a
+            call u_flusht
+            call im_wkey
+            ld a, $73
+            call im_tprompt
+            ld a, 1
+            ld [uf_req], a
+            call u_flusht
             jr .l
 .done:      ld a, $A3
             ld [S49], a

@@ -281,6 +281,7 @@ def code_data(rom, rgb555, group_world, bank, bank12):
         return b'\x01'.join(text.encode(x) for x in lines)
     msgs = [wrap(i) for i in range(0x5A, 0x7A)]         # (FF3's prompts / messages $5A-$79)
     msgs.append(text.encode('Not enough MP.'))          # ($7A: Modern MP, mpx.s / magic.s mg_mpok)
+    msgs.append(text.encode("It wouldn't have any effect."))   # ($7B: FF1's, healing with nothing to heal)
     far += strtab('U_MSG', msgs)
     far += strtab('U_MJOB', [wrap(0x3A)])               # (the Job screen: $013A)
     src += db('U_ITEMW', text.encode(clean(text.decode(text.raw_string(rom, 't8200', 0x35)))) + b'\0')
