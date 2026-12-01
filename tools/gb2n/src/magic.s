@@ -191,7 +191,23 @@ mg_draw:    call scr_new
             ld a, c
             cp 8 + MG_ROWS
             jr nz, .r
-            call mg_info
+            xor a                           ; no spell at all: a word in the empty list
+            ld [mg_slot], a
+            call mg_ptr
+            ld b, 16
+            xor a
+.e:         or [hl]
+            inc hl
+            dec b
+            jr nz, .e
+            and a
+            jr nz, .ne
+            ld hl, mg_none
+            ld b, 16
+            ld c, 9
+            ld a, S_DIM
+            call tx
+.ne:        call mg_info
             call scr_show
             jp mg_hands
 
@@ -971,6 +987,7 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
 mg_lbl:     db @"Spell", 0, @"Lv", 0, @"MP", 0
 mg_how:     db @"Use  Swap  Forget", 0
 mg_cost:    db @"MP cost", 0
+mg_none:    db @"No spells learned", 0
 mg_nxt:     db @"Next level", 0
 mg_forg:    db @"Forget", 0
 tg_ttl:     db @"On whom?", 0

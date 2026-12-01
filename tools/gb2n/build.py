@@ -332,6 +332,10 @@ def main():
     consts.update(TALK_BANK=TALK, TK_DATA=TK_DATA, TK_TAB=TK_TAB, TK_TIDX=TK_TIDX,
                   TK_NOPS=max(v for v in talk.OPS.values() if v != 0xFF) + 1)
 
+    import kwmem, maps as MP                    # the Words screen's keyword memory: names, places
+    km_blob, km_n, km_town = kwmem.blob(rom, encoder(), kwmem.map_links(rom, lambda m: kwmem.tprop_of(rom, MP, m)))
+    KM_BASE = 0x7400
+    consts.update(KM_BASE=KM_BASE, KM_NAMES=KM_BASE + 352, KM_PLACES=KM_BASE + 352 + 32 * km_n, KM_TOWN=km_town)
     import re                                   # (every op the scripts use has an entry in talk.s's table)
     tsrc = open(os.path.join(HERE, 'src', 'talk.s')).read()
     tops = re.search(r'^tk_ops:(.*?)\n\n', tsrc, re.S | re.M).group(1)
@@ -420,6 +424,7 @@ def main():
     place(banks, TALK, TK_TAB, tk_tab)                        # their scripts (talk.py)
     place(banks, TALK, TK_SCR, tk_scr)
     place(banks, TALK, TK_TIDX, tk_idx)                       # the messages' places (dtext.py)
+    place(banks, TALK, KM_BASE, km_blob)                      # who said a word, where (kwmem.py)
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())

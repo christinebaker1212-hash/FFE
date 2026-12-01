@@ -132,6 +132,7 @@ wd_draw:    call scr_new
             ld c, 12
             ld d, S_GOLD
             call tx_name
+            call wd_mem
             call scr_show
             ; fall through
 wd_hand:    ld a, [wd_k]
@@ -158,3 +159,79 @@ wd_xy:      ld b, 12
 
 wd_ttl:     db @"Words", 0
 wd_none:    db @"No words yet", 0
+
+; the chosen word's memory (dlg.s kw_learn: ext_page KW_MEM + 2 (id - $F0) = who, where): 'Told by' the
+; person's name (kwmem.py; people $60 and up: a townsperson), 'Where' the place of the map
+wd_mem:     ld a, [wd_k]
+            ld e, a
+            ld d, 0
+            ld hl, save_page + $80
+            add hl, de
+            ld a, [hl]
+            sub $F0
+            add a, a
+            ld e, a
+            ld hl, ext_page + KW_MEM
+            add hl, de
+            ld a, [hl+]
+            ld c, [hl]
+            ld b, a
+            or c
+            ret z                           ; (learned before the memory: nothing)
+            push bc
+            ld a, b
+            cp $60
+            ld a, KM_TOWN
+            jr nc, .tw
+            ld l, b
+            ld h, 0
+            ld de, KM_BASE
+            add hl, de
+            ld a, TALK_BANK
+            call far_byte
+.tw:        and a
+            jr z, .nw
+            ld de, KM_NAMES - 32
+            call wd_str
+            ld hl, wd_by
+            ld c, 14
+            call wd_line
+.nw:        pop bc
+            ld l, c
+            ld h, 0
+            ld de, KM_BASE + 96
+            add hl, de
+            ld a, TALK_BANK
+            call far_byte
+            and a
+            ret z
+            ld de, KM_PLACES - 32
+            call wd_str
+            ld hl, wd_at
+            ld c, 15
+            ; fall through
+; a label (HL, dim) and str_buf (white) on row C
+wd_line:    push bc
+            ld b, 8
+            ld a, S_DIM | S_COND
+            call tx
+            pop bc
+            ld hl, str_buf
+            ld b, 56
+            ld a, S_WHITE
+            jp tx
+; entry A (1-based) of the 32-byte strings at DE + 32 -> str_buf (24)
+wd_str:     ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, str_buf
+            ld bc, 24
+            ld a, TALK_BANK
+            jp far_copy
+wd_by:      db @"Told by", 0
+wd_at:      db @"Where", 0
