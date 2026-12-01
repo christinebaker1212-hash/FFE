@@ -2747,7 +2747,9 @@ fld_talk:   call fld_ahead
             call bank_call
             jr .show2
 .look:      xor a                           ; no one: a chest, a locked door, or nothing there
-            ld [t_tab], a                   ;   (0F/CD85: system messages)
+            ld [t_tab], a                   ;   (0F/CD85: system messages; no event or battle from
+            ld [t_ev], a                    ;   a talk before)
+            ld [t_btl], a
             call fld_chest
             ld [t_res], a
 .show:
@@ -2772,6 +2774,7 @@ fld_talk:   call fld_ahead
             ld a, [t_btl]
             and a
             jr z, .nb
+            ld a, [t_bid]
             ld [f_btl], a
             ld a, 1
             ld [f_bgo], a
@@ -2969,7 +2972,9 @@ fld_chest:  call fld_props
             ld a, [f_p45]
             cp $E0
             jr c, .it
-            and $1F                         ; a monster in it
+            and $1F                         ; a monster in it (battle 0 too: 0F/EF6F)
+            ld [t_bid], a
+            ld a, 1
             ld [t_btl], a
             call .open
             ld a, $4C

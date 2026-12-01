@@ -15,6 +15,7 @@ t_end:      ds 1            ; the talk ends (FF2 closes its windows)
 t_treas:    ds 1            ; the chest opened (FF2's $45): its item for $02, gil for $03
 t_item:     ds 1
 t_gil:      ds 2
+t_bid:      ds 1            ; the battle (t_btl: asked; battle 0 too, as FF2's $6A with $44 = $20)
 
 section bank 9, $7000
 ; ---- after an answer (t_npc, t_kw): what follows it, if anything (talk.py KW / IT)
@@ -231,6 +232,8 @@ tk_hide:    ld a, [hl+]                     ; clear the switch and hide the firs
 .x:         pop hl
             jp tk_run
 tk_btl:     call tk_slot
+            ld [t_bid], a
+            ld a, 1
             ld [t_btl], a
             jp tk_run
 tk_ifnomain: push hl                        ; no main character fit (0F/F308: Firion, Maria, Guy all
