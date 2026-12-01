@@ -19,9 +19,12 @@ tl_flow:    ld a, CODE11                    ; the default window colour and grad
             ld [menu_on], a
             call sus_check                  ; a suspend point?
             jr c, .nosus
-            ld hl, s_cs1                    ; Continue from Suspend point?
-            call tl_ask
-            jr c, .nosus
+            ld a, CODE13                    ; Continue from Suspend point? (nme.s: the menus' style)
+            ld hl, cs_ask
+            call far_call
+            ld a, [u_eres]
+            and a
+            jr nz, .nosus
             call sus_load
             call sus_erase
             ld a, 2
@@ -118,52 +121,6 @@ sus_load:   call sus_on
 .pd:        ld a, [opt_spd]
             ld [msg_speed], a
             jp sus_off
-
-; a question in two GB-word lines (HL, then the string after it) with Yes / No: carry = no
-tl_ask:     push hl
-            call m_clear
-            ld bc, $0003
-            ld de, $1407
-            call m_box
-            pop hl
-            ld bc, $0104
-            call m_str                      ; (line 1, then the strings that follow it)
-            ld bc, $0105
-            call m_str
-            ld hl, s_yes
-            ld bc, $0307
-            call m_str
-            ld hl, s_no
-            ld bc, $0A07
-            call m_str
-            ld a, 1
-            ld [m_dirty], a
-            xor a
-            ld [sv_yn], a                   ; (Yes first)
-.l:         ld a, [sv_yn]
-            ld b, 8 + 1 * 8
-            and a
-            jr z, .x
-            ld b, 8 + 8 * 8
-.x:         ld c, 16 + 7 * 8 - 4
-            call cursor_at
-            call wait_vbl
-            call read_pad
-            call m_keys
-            ld a, [m_new]
-            bit 0, a
-            jr nz, .a
-            and $30
-            jr z, .l
-            ld a, [sv_yn]
-            xor 1
-            ld [sv_yn], a
-            jr .l
-.a:         ld a, [sv_yn]
-            and a
-            ret z
-            scf
-            ret
 
 ; the prophecy's next byte from bank CODE10 (HL + 1)
 pr_get:     ld a, CODE10

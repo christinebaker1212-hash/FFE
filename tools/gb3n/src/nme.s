@@ -417,6 +417,74 @@ ne_dup:     call ne_fill
             and a
             ret
 
+
+; ---- the title's suspend point question (title.s tl_flow): "Continue from / Suspend point?" Yes / No in the
+; menus' style - the main menu's Suspend question's box (it was the old window in the large font over a
+; flat screen); Yes first, B for No. u_eres: 0 Yes, 1 No; left black
+cs_ask:     call u_open
+            ld bc, $0205
+            ld de, $1007
+            call u_box
+            xor a
+            ld [u_pool], a
+            ld a, UP_WHITE
+            ld [u_pal], a
+            ld bc, $0406
+            ld hl, U_SUS
+.ln:        push bc
+            call u_text
+            pop bc
+            dec hl
+            ld a, [hl+]
+            cp 1
+            jr nz, .yn
+            inc c
+            jr .ln
+.yn:        ld bc, $0609
+            ld hl, U_YES
+            call u_text
+            ld bc, $0C09
+            ld hl, U_NO
+            call u_text
+            call u_flush
+            call u_fadein
+            xor a
+            ld [mn_t], a
+.l:         ld a, [mn_t]                    ; the hand: Yes (cell 6) / No (cell 12)
+            add a, a
+            ld b, a
+            add a, a
+            add a, b
+            add a, 6
+            ld b, a
+            ld c, $09
+            call u_hand
+            call wait_vbl
+            call u_keys
+            ld a, [m_new]
+            bit 1, a
+            jr nz, .no
+            bit 0, a
+            jr nz, .a
+            and $30
+            jr z, .l
+            ld a, [mn_t]
+            xor 1
+            ld [mn_t], a
+            ld a, $98
+            ld [S49], a
+            jr .l
+.no:        ld a, 1
+            ld [mn_t], a
+.a:         ld a, $85
+            ld [S49], a
+            call u_hoff
+            call u_fadeout
+            call oam_hide
+            ld a, [mn_t]
+            ld [u_eres], a
+            ret
+
 section wram, $DFB0                         ; (WRAM 2: the file screen's bytes, not open now)
 ne_k:       ds 1
 ne_buf:     ds 8
