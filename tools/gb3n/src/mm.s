@@ -16,7 +16,6 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             xor a
             ld [mn_cur], a
 .re:        call mn_drawc
-            call mn_hnd                     ; (the hand with the view)
             call u_flush
 .re1:       call u_fadein
             ld a, [mc_drawn]                ; (drawn afresh: kept from now on, a part each frame)
@@ -85,7 +84,6 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             call svm_save
             call u_mpal                     ; (the pictures: the files' were shown)
             call mn_drawc
-            call mn_hnd
             call u_flush
             call u_gron                     ; (the gradient as Config has it: at black)
             jp .re1

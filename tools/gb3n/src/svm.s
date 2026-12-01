@@ -11,7 +11,6 @@ svm_save:   xor a
             ld [svm_mode], a
             ld [sv_cur], a
             call svm_scr
-            call svm_fhand                  ; (the hand with the view)
             call u_flush
             call u_fadein
 .l:         call svm_fhand
@@ -54,7 +53,6 @@ svm_load:   call u_open
             ld a, 3                         ; (New Game first: 3D/BA44)
             ld [sv_cur], a
             call svm_scr
-            call svm_fhand                  ; (the hand with the view)
             call u_flush
             call u_fadein
 .l:         call svm_fhand

@@ -141,7 +141,6 @@ xm_open:    call u_openb                    ; (from the field: opened and closed
 xm_run:     xor a
             ld [xm_cur], a
 .re:        call xm_scr
-            call .h                         ; (the hand with the view)
             call u_flush
             call u_fadein
 .l:         call .h
@@ -234,8 +233,6 @@ st_open:    call oam_hide
             ld hl, U_SONG
             call u_text
             call .num
-            ld bc, $0305                    ; (the hand with the view)
-            call u_hand
             call u_flush
             call u_fadein
 .l:         ld bc, $0305
@@ -359,7 +356,6 @@ bs_open:    call bs_load
             ld [bs_cur], a
             ld [bs_top], a
 .re:        call bs_scr
-            call .h                         ; (the hand with the view)
             call u_flush
             call u_fadein
 .l:         call .h
