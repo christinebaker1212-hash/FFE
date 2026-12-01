@@ -11,6 +11,7 @@ svm_save:   xor a
             ld [svm_mode], a
             ld [sv_cur], a
             call svm_scr
+            call svm_fhand                  ; (the hand with the view)
             call u_flush
             call u_fadein
 .l:         call svm_fhand
@@ -37,11 +38,11 @@ svm_save:   xor a
             call svm_note
             ld hl, U_OFF                    ; "You can turn the power off now." (the GB: no RESET)
             call svm_note
-.x:         ld a, $85
-            ld [S49], a
-            call u_fadeout
+.x:         ld a, $85                       ; (the main menu drawn while this fades: its
+            ld [S49], a                     ;   gradient switch at black - mm.s)
+            call u_fadeoutb
             call u_hoff
-            call svm_grback
+            call u_wcol
             jp oam_hide
 .back:      call svm_redraw
             jr .l
@@ -53,6 +54,7 @@ svm_load:   call u_open
             ld a, 3                         ; (New Game first: 3D/BA44)
             ld [sv_cur], a
             call svm_scr
+            call svm_fhand                  ; (the hand with the view)
             call u_flush
             call u_fadein
 .l:         call svm_fhand
@@ -236,12 +238,10 @@ svm_scr:    call oam_hide
             jr nz, .f
             ld a, 64                        ; (the four ramps through the fades)
             ld [u_gnr], a
-            ld a, [wp_on]                   ; (the gradient on: the files' colours show)
-            and a
-            jr nz, .g
-            ld a, 2
-            ld [wp_on], a
-.g:         ld a, 1
+            ld a, CODE10                    ; (the gradient on: the files' colours show)
+            ld hl, fd_wpon
+            call far_call
+            ld a, 1
             ld [uf_req], a
             ret
 ; the divider across row C: its ends on the frame (the right one x-flipped)

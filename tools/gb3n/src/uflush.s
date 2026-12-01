@@ -3744,6 +3744,20 @@ fd_tick:    ld a, [fd_n]
             ld a, 1
             ldh [gr_held], a
             ret
+; (svm.s svm_scr) the gradient on for the files' colours - at the fade-in if the view before is
+; fading out now (switched on mid-fade its lines showed ramps the fade had not made)
+fd_wpon:    ld a, [wp_on]
+            and a
+            ret nz
+            ld a, [fd_n]
+            and a
+            jr nz, .h
+            ld a, 2
+            ld [wp_on], a
+            ret
+.h:         ld a, 1
+            ldh [gr_held], a
+            ret
 ; until a background fade is done
 fd_wait:    ld a, [fd_n]
             and a
@@ -4020,9 +4034,13 @@ fi_chk:     ld hl, fi_rdy
             ld b, 128
             call .cmp
             ret nz
+            call fi_gn                      ; (the count too: the file screen's 64 set after
+            ld c, a                         ;   the step was made from 16)
             ld a, 6
             ldh [rSVBK], a
             ld a, [FD_RN]
+            cp c
+            ret nz
             add a, a
             ld b, a
             ld hl, GR_BASE
@@ -4044,22 +4062,25 @@ fi_chk:     ld hl, fi_rdy
             dec b
             jr nz, .cmp
             ret
+; A = the ramps in use (as u_grramp: 16 if none, 64 at most; WRAM 2 selected after)
+fi_gn:      ld a, 2
+            ldh [rSVBK], a
+            ld a, [u_gnr]
+            and a
+            jr nz, .g1
+            ld a, 16
+.g1:        cp 65
+            ret c
+            ld a, 64
+            ret
 ; the fade-in's source: the target palettes (u_palt) and ramps (GR_BASE, u_gnr of them) -> FD_PB / FD_RB /
 ; FD_RN (WRAM 6 selected after)
 fi_src:     ld hl, u_palt                   ; the source: the target palettes (WRAM 2 -> 6)
             ld de, FD_PB
             ld b, 128
             call fi_x26
-            ld a, 2
-            ldh [rSVBK], a
-            ld a, [u_gnr]                   ; the ramps in use (as u_grramp: 16 if none, 64 at most)
-            and a
-            jr nz, .g1
-            ld a, 16
-.g1:        cp 65
-            jr c, .g0
-            ld a, 64
-.g0:        push af
+            call fi_gn
+            push af
             add a, a
             ld b, a
             ld hl, GR_BASE
@@ -4121,9 +4142,7 @@ mc_sig:     ld hl, GS
             ld d, a
             dec b
             jr nz, .l
-            ld a, 1
-            ldh [rSVBK], a
-            ld a, [M_ENT + 8]               ; (the place: WRAM 1)
+            ld a, [m_place]                 ; (the place: main.s mp_set)
             add a, e
             ld e, a
             ldh a, [is_world]

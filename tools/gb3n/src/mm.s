@@ -16,16 +16,13 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             xor a
             ld [mn_cur], a
 .re:        call mn_drawc
+            call mn_hnd                     ; (the hand with the view)
             call u_flush
-            call u_fadein
+.re1:       call u_fadein
             ld a, [mc_drawn]                ; (drawn afresh: kept from now on, a part each frame)
             and a
             call nz, mc_begin
-.l:         ld a, [mn_cur]                  ; the hand at the command
-            inc a
-            ld c, a
-            ld b, 14
-            call u_hand
+.l:         call mn_hnd
             call mc_step
             call wait_vbl
             call u_keys
@@ -84,10 +81,14 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
 .ni:
             cp 6
             jr nz, .nsv
-            call u_fadeout                  ; Save: rebuilt (svm.s)
+            call u_fadeoutb                 ; Save: rebuilt (svm.s)
             call svm_save
             call u_mpal                     ; (the pictures: the files' were shown)
-            jp .re
+            call mn_drawc
+            call mn_hnd
+            call u_flush
+            call u_gron                     ; (the gradient as Config has it: at black)
+            jp .re1
 .nsv:
             call mn_pick                    ; Magic, Equip, Status, Job: a member first
             jr c, .l
@@ -461,6 +462,12 @@ mn_mpic:    ld a, [u_k]
             jp u_pic
 
 ; the main menu: the kept one put back (uflush.s mc_put) or drawn afresh (mc_drawn 1: kept after)
+; the hand at the command
+mn_hnd:     ld a, [mn_cur]
+            inc a
+            ld c, a
+            ld b, 14
+            jp u_hand
 mn_drawc:   ld a, CODE10
             ld hl, mc_put
             call far_call
@@ -542,13 +549,8 @@ mn_draw:    call u_cls
             and a
             ld hl, U_WORLD
             jr nz, .pl
-            ld a, 1                         ; (the map's title id: its name from CODE12; M_ENT is in
-            ldh [rSVBK], a                  ;   WRAM 1 - read with bank 2 in, the place shown was
-            ld a, [M_ENT + 8]               ;   whatever WRAM 2 held there)
-            ld b, a
-            ld a, 2
-            ldh [rSVBK], a
-            ld a, b
+            ld a, [m_place]                 ; (the map's title id + 1, kept through untitled maps:
+            dec a                           ;   main.s mp_set; its name from CODE12)
             ld hl, mn_none                  ; ($FF: a map with no title - FF3 shows no banner for it -
             cp $FF                          ;   no place line either; t8200's entry $FF is a name)
             jr z, .pl

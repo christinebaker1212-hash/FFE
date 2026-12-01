@@ -140,6 +140,21 @@ vc_hb:      di                              ; (the line read and the start toget
             ei
             cp 144
             call c, wait_vbl
+            di                              ; (in the V-Blank: a general DMA, 12 blocks a
+            ldh a, [rLY]                    ;  line to line 150)
+            sub 150
+            jr nc, .s0
+            cpl
+            inc a
+            ld c, a
+            add a, a
+            add a, c
+            add a, a
+            add a, a
+            ld c, a
+            ld b, 0
+            jr .r
+.s0:        ei
 .s:         ldh a, [rLY]                    ; (to the V-Blank's end)
             cp 144
             jr nc, .s
@@ -148,6 +163,7 @@ vc_hb:      di                              ; (the line read and the start toget
             ld a, 136
             sub b
             ld c, a                         ; C = the room (9-136 blocks), 128 at most
+            ld b, $80                       ; (H-Blank mode)
             cp 129
             jr c, .r
             ld c, 128
@@ -169,7 +185,7 @@ vc_hb:      di                              ; (the line read and the start toget
             ldh [rVBK], a
             ld a, c
             dec a
-            or $80
+            or b
             ldh [rHDMA5], a
 .w:         ldh a, [rHDMA5]                 ; (done: $FF)
             inc a
@@ -278,7 +294,10 @@ start:      di
             ld a, 4                         ; (facing down)
             ld [facing], a
             call snd_init
-            ld a, CODE11                    ; (Config's settings: cart RAM, else the defaults)
+            ld a, CODE11                    ; (Config's settings: the defaults, then cart RAM's -
+            ld hl, cf_defs                  ;   cfgs.s)
+            call far_call
+            ld a, CODE10
             ld hl, cfg_load
             call far_call
             call pal_up                     ; (black: nothing shows white)
@@ -683,7 +702,7 @@ load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 
             ld bc, 32
             call memcpy
             ld a, [M_ENT + 8]               ; the map title (shown once the map is up, when
-            ld [m_title2], a                ;   arriving from a world map: fix:E8C6)
+            call mp_set                     ;   arriving from a world map: fix:E8C6)
             call init_trig
             call load_npcs
             jp .gfx
@@ -715,8 +734,8 @@ load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 
             call memcpy
             ld a, 1
             ldh [is_world], a
-            ld a, $FF
-            ldh [cmask], a
+            call mp_wc                      ; (cmask $FF; no place)
+            nop
             ld a, [px]                      ; (no position: FF3's new-game one, 41 + 7, 47 + 7)
             inc a
             jr nz, .wp
@@ -2097,3 +2116,17 @@ gr_held:    ds 1                            ; (ui.s: the menus' gradient paused 
 hufl:       ds 1                            ; (uflush: bit 0 a pool tile marked since the hidden bank
                                             ;   was full, bit 1 a send running; the last free HRAM byte:
                                             ;   Z_, FF3's $18-$5F, from $FFB0)
+; the place the main menu names (mm.s): a map's title, kept through the maps with none (a town's shops,
+; inns: FF3 titles only the town) - stored + 1, 0 none (a world map; boot)
+section bank 0, $3E6C
+mp_set:     ld [m_title2], a
+            cp $FF
+            ret z
+            jr mp_w
+mp_wc:      ld a, $FF
+            ldh [cmask], a
+mp_w:       inc a
+            ld [m_place], a
+            ret
+section wram, $C393
+m_place:    ds 1
