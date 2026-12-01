@@ -34,6 +34,8 @@ scr_tickf  = SCRW + 40             ; (the screen's per-step routine while fading
 sv_pp      = SCRW + 42             ; the pad at the last step
 sv_sp      = SCRW + 43             ; the keys pressed since the last step
 sv_save    = SCRW + 44             ; the title: a save to continue
+sv_it      = SCRW + 45             ; a menu's items (pmenu, 2)
+sv_cc      = SCRW + 47             ;   its B code
 sv_e       = SCRW + 48             ; the entries: up to 8 x (rows, destination (2), map source (2),
                                    ;   attribute source (2))
 sv_gs      = SCRW + 112            ; a screen's groups' states (scr_grp; 8)
@@ -48,11 +50,12 @@ title_far:  call oam_init                   ; (the OAM DMA routine in HRAM; it m
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             jp scr_title
-; BC bytes of the screen's data bank (sv_bk) at HL -> DE; the caller's bank back (cur_rb)
-dcopy:      ldh a, [cur_rb]                 ; (cur_rb follows the mapping: the sound's interrupt
-            push af                         ;   maps it back)
+; BC bytes of the screen's data bank (256 + sv_bk) at HL -> DE; the caller's bank back (cur_rb);
+; interrupts held meanwhile (theirs map banks 0-255)
+dcopy:      di
+            ld a, 1
+            ld [MBC5_BANKH], a
             ld a, [sv_bk]
-            ldh [cur_rb], a
             ld [MBC5_BANKL], a
 .l:         ld a, [hl+]
             ld [de], a
@@ -61,14 +64,17 @@ dcopy:      ldh a, [cur_rb]                 ; (cur_rb follows the mapping: the s
             ld a, b
             or c
             jr nz, .l
-            pop af
-            ldh [cur_rb], a
+            xor a
+            ld [MBC5_BANKH], a
+            ldh a, [cur_rb]
             ld [MBC5_BANKL], a
-            ret
-; C + 1 blocks of 16 bytes by general DMA, bank A at HL -> DE (VRAM bank as set); the caller's bank
+            reti
+; C + 1 blocks of 16 bytes by general DMA, bank 256 + A at HL -> DE (VRAM bank as set); the caller's bank
 ; back (interrupts off meanwhile: no bank change between)
 vdma:       di
             ld [MBC5_BANKL], a
+            ld a, 1
+            ld [MBC5_BANKH], a
             ld a, h
             ldh [rHDMA1], a
             ld a, l
@@ -79,6 +85,8 @@ vdma:       di
             ldh [rHDMA4], a
             ld a, c
             ldh [rHDMA5], a
+            xor a
+            ld [MBC5_BANKH], a
             ldh a, [cur_rb]
             ld [MBC5_BANKL], a
             reti
@@ -774,10 +782,12 @@ scr_tick:   ld hl, scr_tickf
             ld l, a
             jp hl
 scr_none:   ret
-set_tick:   ld a, l
+set_tick:   push af                         ; (A kept)
+            ld a, l
             ld [scr_tickf], a
             ld a, h
             ld [scr_tickf + 1], a
+            pop af
             ret
 ; the palette state A of the screen (screens.py build: states): its BG palettes as the target
 scr_pst:    ld l, a
@@ -906,7 +916,7 @@ sw_title:   and a
             call snd_play
             call scr_black
             xor a
-            jp room_sel
+            jp go_room
 .lim:       ld c, a                         ; (no save: START and GO TO ROOM only)
             ld a, [sv_save]
             and a
@@ -986,26 +996,35 @@ t_tick:     ld hl, sv_at
 .seq:       db 0, 4, 1, 2, 2, 2, 3, 4, 2, 2, 1, 2
 .ys:        db MENU_Y1, MENU_Y1, MENU_Y2, MENU_Y0, MENU_Y1, MENU_Y2
 
-; ---- Room Select (ShowGoToRoom: the Options music after 15 steps, group $0F $31; loc_3CCBF4 with
-; loc_3E5062): faded in; the item A selected; its highlight (a palette state) blinks, 5 steps on, 5 off
-; (DoRoomSelection); the pad moves by the item's table; A: Menu Select, the item flashes 30 steps
-; (on at (count & 3) = 2, off at 0), faded out, its room; B: Menu Cancel, faded out, the title
-room_sel:   ld [sv_cur], a
-            ld hl, room_tick
-            call set_tick
-            ld a, 15
-            ld [sv_ct2], a                  ; (the music's delay)
-            ld hl, SCRT_ROOM
+; ---- the palette-highlight menus (loc_3E5062 with DoRoomSelection): HL = a descriptor (screen,
+; items: code, up, right, down, left ($FF none); the code for B), A = the item first selected. Faded
+; in; the item's highlight (palette state item + 1) blinks, 5 steps on, 5 off; the pad moves by the
+; item's row (KeyMask2Dir: up, right, down, left), Cursor Move; A: Menu Select, the item flashes 30
+; steps (on at (count & 3) = 2, off at 0), faded out: A = its code; B: Menu Cancel, faded out: A =
+; the B code. The screen's tick (scr_tickf) runs each step
+pmenu:      ld [sv_cur], a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld [sv_it], a
+            ld a, [hl+]
+            ld [sv_it + 1], a
+            ld a, [hl]
+            ld [sv_cc], a
+            ld h, d
+            ld l, e
             call scr_load
             xor a
             ld [sv_ct], a
             call fade_in
 .m:         call scr_step
-            call room_tick
+            call scr_tick
             ld a, [sv_sp]
             and $0F
             jr z, .k
-            call room_dir
+            call pm_dir
             jr .m
 .k:         ld a, [sv_sp]
             bit 4, a
@@ -1015,8 +1034,8 @@ room_sel:   ld [sv_cur], a
             ld hl, $81                      ; (Menu Cancel)
             call snd_play
             call fade_out
-            ld a, 1
-            jp sw_title
+            ld a, [sv_cc]
+            ret
 .bl:        ld hl, sv_ct                    ; the blink
             inc [hl]
             ld a, [hl]
@@ -1037,7 +1056,7 @@ room_sel:   ld [sv_cur], a
             ld a, 30
             ld [sv_ct], a
 .f:         call scr_step
-            call room_tick
+            call scr_tick
             ld hl, sv_ct
             dec [hl]
             ld a, [hl]
@@ -1056,13 +1075,26 @@ room_sel:   ld [sv_cur], a
             and a
             jr nz, .f
             call fade_out
-            ld a, [sv_cur]                  ; the rooms (RoomJumpTbl)
-            cp 3
-            jp z, opt_room
-            jp room_sel
-; a move: the item's table (KeyDirMask: up 1, right 2, down 3, left 4); the old item plain, the new
+            call pm_item
+            ld a, [hl]
+            ret
+; HL = the item's row of the table (5 bytes)
+pm_item:    ld a, [sv_cur]
+            ld c, a
+            add a, a
+            add a, a
+            add a, c
+            ld c, a
+            ld b, 0
+            ld hl, sv_it
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            add hl, bc
+            ret
+; a move: the item's row (KeyMask2Dir: up 1, right 2, down 3, left 4); the old item plain, the new
 ; one's blink restarted (on at the next step)
-room_dir:   ld b, 0
+pm_dir:     ld b, 1
             bit 2, a
             jr nz, .d
             inc b
@@ -1072,16 +1104,13 @@ room_dir:   ld b, 0
             bit 3, a
             jr nz, .d
             inc b
-.d:         ld a, [sv_cur]
-            add a, a
-            add a, a
-            add a, b
-            ld hl, room_tab
-            add a, l
-            ld l, a
-            jr nc, .h
-            inc h
-.h:         ld a, [hl]
+.d:         push bc
+            call pm_item
+            pop bc
+            ld c, b
+            ld b, 0
+            add hl, bc
+            ld a, [hl]
             cp $FF
             ret z
             ld [sv_cur], a
@@ -1092,7 +1121,46 @@ room_dir:   ld b, 0
             ld a, 4
             ld [sv_ct], a
             ret
-; a Room Select step: the Options music, its delay (DoDelayedBGM)
+
+; ---- GO TO ROOM (ShowGoToRoom: the Options music after 15 steps, group $0F $31, DoDelayedBGM) and its
+; rooms (RoomJumpTbl): Room Select (loc_3CCBF4: B to the title), Game Option (r1B), Puzzle Room (r1D);
+; A = Room Select's item first selected
+go_room:    push af
+            ld a, 15
+            ld [sv_ct2], a                  ; (the music's delay)
+            pop af
+room_sel:   ld hl, room_tick
+            call set_tick
+            ld hl, pm_room
+            call pmenu
+            cp $1B
+            jp z, opt_room
+            cp $1D
+            ld a, 0
+            jr z, puz_room
+            ld a, [sv_cc]                   ; (B: the title)
+            ld b, a
+            ld a, [sv_sp]
+            bit 5, a
+            jr z, .r
+            ld a, 1
+            jp sw_title
+.r:         ld a, [sv_cur]                  ; (Trial / Duel Room: not yet)
+            jr room_sel
+puz_room:   ld hl, room_tick
+            call set_tick
+            ld hl, pm_puz
+            call pmenu
+            cp 1                            ; (B: Room Select, PUZZLE ROOM)
+            ld a, 2
+            jr z, room_sel
+            ld a, [sv_cur]                  ; (Build / View / Initialize: not yet)
+            jr puz_room
+pm_room:    dw SCRT_ROOM, room_tab
+            db $FF
+pm_puz:     dw SCRT_PUZ, puz_tab
+            db 1
+; a GO TO ROOM step: the Options music, its delay (DoDelayedBGM)
 room_tick:  ld hl, sv_ct2
             ld a, [hl]
             and a
@@ -1103,6 +1171,7 @@ room_tick:  ld hl, sv_ct2
             call snd_group
             ld hl, $31
             jp snd_play
+puz_tab:    incbin_bytes PUZ_TAB
 room_tab:   incbin_bytes ROOM_TAB
 
 ; ---- a row for the next V-Blank: HL = its 20 map bytes, then 20 attribute bytes (the data bank),

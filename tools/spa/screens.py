@@ -380,7 +380,26 @@ def all_screens(rom):
     out['room'] = c.build(states=states, rows=Composer.fit_rows([c]))
     out['room_items'] = ROOM_ITEMS
     out['opt'] = options_screen(rom)
+    # Puzzle Room (loc_3E414E: stru_3E42C7; the two Sonics: Spr_053E / 053F at (80, 152), palettes
+    # $A7 / $A8, baked in; the items' highlights (off_3E4243): palette states 1-3)
+    c = Composer(rom, anim={ln for st, *_ in PUZ_ITEMS for ln in st})
+    c.load_tiles(PUZ_TILES)
+    c.load_pals(PUZ_PALS)
+    c.plane(2, PUZ_MAP2)
+    c.plane(1, PUZ_MAP1)
+    c.sprite(0x94C6, 0x50, 0x98, 0xA7)
+    c.sprite(0x9514, 0x50, 0x98, 0xA8)
+    out['puz'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in PUZ_ITEMS],
+                         rows=Composer.fit_rows([c]))
+    out['puz_items'] = PUZ_ITEMS
     return out
+
+
+PUZ_TILES, PUZ_PALS, PUZ_MAP1, PUZ_MAP2 = 0x04AA32, 0x1D4BD0, 0x05446E, 0x054172
+# (highlight palettes, the room, up / right / down / left): BUILD, VIEW, PUZZLE INITIALIZE
+PUZ_ITEMS = [({33: 0xAB, 34: 0xAC, 36: 0xAE}, 0x04, (None, 1, 2, None)),
+             ({35: 0xAD, 36: 0xAF}, 0x1E, (None, None, 2, 0)),
+             ({16: 0xB0}, 0x25, (0, None, None, None))]
 
 
 # ---- Game Option (loc_3CC52A: OptScr_*; ShowVal_*, OptScr_ShowLife, OptScr_ShowSel)

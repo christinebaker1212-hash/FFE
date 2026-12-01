@@ -413,7 +413,7 @@ def screen_data(sd, syms, bank, last):
     `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
     out, tabs = [], []
     used = 0
-    for name in ('sega', 'title', 'room', 'opt'):
+    for name in ('sega', 'title', 'room', 'opt', 'puz'):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -436,7 +436,7 @@ def screen_data(sd, syms, bank, last):
             name.upper(), name, t0, len(d['tiles']) - t0, name, name,
             'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
             'scr_%s_op' % name if ob else 0))
-        tabs.append('            db %d, %d' % (bank, len(d['states'])))
+        tabs.append('            db %d, %d' % (bank - 256, len(d['states'])))
         if rv:                                       # (row variants: scr.s scr_grp)
             tabs.append('SCRR_%s:' % name.upper())
             for i, (r, mult, data) in enumerate(rv):
@@ -459,7 +459,10 @@ def screen_data(sd, syms, bank, last):
     for i, y in enumerate(sd['title_obj']['ys']):
         syms['MENU_Y%d' % i] = y
     syms['OPT_NV'] = bytes(sd['opt']['nvals'])
-    syms['ROOM_TAB'] = bytes(0xFF if v is None else v for *_, dirs in sd['room_items'] for v in dirs)
+    syms['ROOM_TAB'] = bytes(b for *_, code, dirs in sd['room_items']
+                             for b in [code] + [0xFF if v is None else v for v in dirs])
+    syms['PUZ_TAB'] = bytes(b for *_, code, dirs in sd['puz_items']
+                            for b in [code] + [0xFF if v is None else v for v in dirs])
     f = lambda n: n * 2 + (n >> 3)                    # (additive: the NGPC's GlobalFadeLine)
     syms['S_FADETAB'] = bytes(f(max(0, (v >> 1) + lv - 15)) for lv in range(16) for v in range(32))
     return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
@@ -538,8 +541,8 @@ def main():
     scr_bank = max(sbanks_snd) + 1                   # the screens: code, then their data
     assert scr_bank + 1 < LVL_BANK0
     sdata, stabs = screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms,
-                               nxt, 255)                 # (the screens' data at the ROM's end)
-    nxt = syms['SCR_LBANK'] + 1
+                               256, 511)                 # (the screens' data: banks 256+, scr.s)
+    nxt = max(nxt, syms['SCR_LBANK'] + 1)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
     r = asm(src, syms=syms)
