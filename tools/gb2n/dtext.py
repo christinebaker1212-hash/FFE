@@ -53,8 +53,8 @@ class Layout:
                     b = bytes([int(m.group(3), 16)]); out.append((b, self.width(b), 'w'))
                 elif c == '18':
                     nm = self.names.get(int(p, 16), '')
-                    for k, part in enumerate(nm.split(' ')):
-                        if k: out.append((b'\xff', self.width(b'\xff'), 's'))
+                    for k, part in enumerate(nm.split(' ')):      # (a name never wraps: 'S')
+                        if k: out.append((b'\xff', self.width(b'\xff'), 'S'))
                         b = self.letters(part); out.append((b, self.width(b), 'w'))
                 elif c == '16':
                     out.append((b'', 0, 'k'))          # (the keyword's id: the next name)
@@ -128,6 +128,14 @@ class Layout:
             if page and len(page) + len(ls) > DLG_LINES and len(ls) <= DLG_LINES:
                 while page and not page[-1]: page.pop()
                 pages.append(page); page = []
+            while len(page) + len(ls) > DLG_LINES:  # (too long for the page: it ends where a
+                head, rest = self.split(p, DLG_LINES - len(page), not page)  # sentence or
+                if head is None:                                             # clause does)
+                    if page:
+                        pages.append(page); page = []; continue
+                    break
+                page += self.flow(head); pages.append(page); page = []
+                p = rest; ls = self.flow(p)
             for l in ls:
                 if len(page) == DLG_LINES:
                     pages.append(page); page = []
@@ -135,11 +143,40 @@ class Layout:
                 page.append(l)
         while page and not page[-1]: page.pop()
         if page: pages.append(page)
-        if len(pages) > 1 and len(pages[-1]) < 3 and len(pages[-2]) == DLG_LINES:
+        if len(pages) > 1 and len(pages[-1]) < 3 and len(pages[-2]) == DLG_LINES \
+                and not self.ends(pages[-2][-1]):
             move = min(2, 3 - len(pages[-1]))       # (no page of one or two lines after a full one)
             pages[-1] = pages[-2][-move:] + pages[-1]
             pages[-2] = pages[-2][:-move]
         return pages
+
+    SENT = re.compile(r'(?:[.!?]+|\.\.\.)["\'\)]*(?= )')
+    CLAUSE = re.compile(r'[,;:]["\'\)]*(?= )|(?<=[a-z]) -(?= )')
+
+    def split(self, p, room, words=False):
+        """the longest head of paragraph p ending a sentence (else a clause; with words, else a word)
+        that flows into at most room lines (and at least 2, or the whole room when it is short) ->
+        (head, rest), or (None, None)"""
+        pats = [self.SENT, self.CLAUSE] + ([re.compile(r'\S(?= )')] if words else [])
+        for pat in pats:
+            best = None
+            for m in pat.finditer(p):
+                head, rest = p[:m.end()], p[m.end():].lstrip(' ')
+                if not rest: break
+                n = len(self.flow(head))
+                if n > room: break
+                if n >= min(2, room): best = (head, rest)
+            if best: return best
+        return None, None
+
+    def ends(self, line):
+        """a line whose last word ends a sentence"""
+        b = b''.join(t[0] for t in line if t[2] == 'w')
+        tail = bytes(c for c in b[-3:])
+        ends = {self.enc.get(c) for c in '.!?'}
+        q = {self.enc.get(c) for c in '"\')'}
+        while tail and tail[-1] in q: tail = tail[:-1]
+        return bool(tail) and tail[-1] in ends
 
     def encode(self, text, kwids):
         """text -> runtime bytes; kwids: the keyword ids in order (from {16:..}{18:id})"""
