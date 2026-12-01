@@ -370,11 +370,13 @@ mm_member:  ld a, [mm_k]
             push hl
             ld de, 8
             add hl, de
+            call hp_low                     ; (under a quarter or down: the accent ink, FF1's rule)
             ld b, 87
             ld a, [mm_row]
             inc a
             ld c, a
-            ld a, S_WHITE | S_RIGHT | S_COND
+            ld a, S_RIGHT | S_COND
+            or d
             call tx_cm
             pop hl
             push hl
@@ -413,6 +415,39 @@ mm_member:  ld a, [mm_k]
             ld c, a
             ld d, 52
             jp bar
+
+; HL = current, maximum HP (16 bits) -> D = S_GOLD (Color) / S_DIM if current is 0 or under a
+; quarter of the maximum, else S_WHITE (HL kept)
+hp_low:     push hl
+            push bc
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            srl d                           ; (maximum / 4)
+            rr e
+            srl d
+            rr e
+            ld a, c                         ; current < max / 4 (current 0 included)?
+            sub e
+            ld a, b
+            sbc a, d
+            jr c, .lo
+            ld a, b
+            or c
+            ld d, S_WHITE
+            jr nz, .x
+.lo:        ldh a, [is_cgb]                 ; (the Color: the accent ink; the plain Game Boy and
+            and a                           ;   the Super Game Boy: grey, their accent being white)
+            ld d, S_GOLD
+            jr nz, .x
+            ld d, S_DIM
+.x:         pop bc
+            pop hl
+            ret
 
 ; HL = current, maximum (16 bits) -> E = 52 x current / maximum (both scaled to 8 bits first)
 hp_frac:    ld a, [hl+]
