@@ -460,12 +460,10 @@ in_speech:  call in_clear
             ld b, 1
             call u_text
             jr .n
-.num:       ld a, [sp_n]                    ; the cost's line: before, the number, after
-            inc a
-            ld c, a
-            ld b, 1
-            ld hl, IN_PRE
-            call u_text
+.num:       ld a, [sp_n]                    ; the cost's line: before, the number, after - one
+            inc a                           ;   string ($DB80, WRAM 2: cfg.s CF_BUF, Config not
+            ld c, a                         ;   open): three u_text calls each began on a cell,
+            ld b, 1                         ;   "cost  40 Gil" with a gap of up to 7 pixels
             push bc
             ld a, [sh_val]
             ld e, a
@@ -474,9 +472,18 @@ in_speech:  call in_clear
             ld a, [sh_val + 2]
             ld c, a
             call sp_n24
-            pop bc
-            call u_text
+            push hl
+            ld de, $DB80
+            ld hl, IN_PRE
+            call bx_cp
+            pop hl
+            call bx_cp
             ld hl, IN_SUF
+            call bx_cp
+            xor a
+            ld [de], a
+            pop bc
+            ld hl, $DB80
             call u_text
 .n:         ld a, [sp_n]
             inc a
@@ -1142,10 +1149,15 @@ sp_mdraw:   ld bc, $0101
             ld d, a
             ld a, [sh_val + 2]
             ld c, a
-            call sp_n24
-            ld bc, $0102
-            call u_text
+            call sp_n24                     ; (the number and " Gil." as one string: two calls
+            ld de, $DB80                    ;   left a gap - as in_speech)
+            call bx_cp
             ld hl, SP_V2
+            call bx_cp
+            xor a
+            ld [de], a
+            ld bc, $0102
+            ld hl, $DB80
             call u_text
             jr .x
 ; CDE -> HL = its digits (sp_nb)
