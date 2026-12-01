@@ -530,3 +530,7 @@ Audit of FF2's code against the list (status before this work; "has" = already i
 - **Owner to decide** (not built): Optimize (FF2's weight / evasion trade-off has no single best answer),
   SELECT showing another member on the map (FF2's leader and its guests are part of the story), secret codes
   (FF2 has no EXP: multipliers would act on gil and growth), Bestiary rewards.
+- **Banner hand-off** (2026-12-01): a battle started while the place-name banner was up (a test battle right
+  after a map load; in play, an event battle on entering) kept its STAT cut running and the battle's windows
+  never showed. The banner now comes down at every screen change: `scr_show` (menus, shops' screens), `bs_open`
+  (every battle), map loads and the dialogue window.

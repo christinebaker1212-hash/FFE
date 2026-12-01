@@ -866,6 +866,7 @@ handx_at:   ld a, b
 scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it before it shows)
             and a
             ret nz
+            call bn_off                     ; (the field's place-name banner down)
             call sgb_menu                   ; (a Super Game Boy: the menus' colours)
             ld a, [scr_quiet]
             and a

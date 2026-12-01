@@ -46,7 +46,8 @@ bs_wlh:     ds 2            ; the windows shown (a sum of the window list: bs_wu
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
 ; are shown, the battle's song, a fade in, the party comes in from the right
-bs_open:    xor a
+bs_open:    call bn_off                     ; (the field's place-name banner down first)
+            xor a
             ld [fx_act], a
             ld a, $36
             ld [fx_w + $F6], a              ; (fx.s fx_dmgb)
