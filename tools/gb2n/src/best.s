@@ -77,11 +77,7 @@ bst_run:    ld [bst_mode], a
 .ok:        ld a, [bst_mode]
             and a
             jr nz, .f
-            call bst_page
-.w:         call wait_frame
-            ld a, [pad_new]
-            and PAD_A | PAD_B
-            jr z, .w
+            call sp_run
             jr .dr
 .f:         call bst_fight
             jr .dr
@@ -326,6 +322,7 @@ bst_page:   ld b, $FF
             ld a, [hl]
             ld hl, bst_typ
             call bst_bits
+            call sp_ctr
             FAR UI_BANK, scr_show
             ld b, $FF
             FAR UI_BANK, hand_at
@@ -1319,3 +1316,190 @@ rw_none:    db @"- -", 0
 rw_hint:    db @"The Boss Rush keeps nothing", 1, @"but its best time.", 0
 rush_out:   db @"Defeated", 0, @"Cleared!", 0, @"Cleared!", 0
 rush_rec:   db @"A new record!", 0
+
+; ==== the data and Strategy pages (strategy.py; owner, 2026-12-02, FF3's rules): page 1 is the values page
+; above, then the entry's pages (index STR_BANK $4000 + 3 m: bank, address; an entry: its page count, per
+; page segments row, x, style, codes, 0, a 0 row ending it). Left / Right / A turn the pages (A on the last
+; one goes back), B back; the counter "n / m" beside the name.
+section wram, $D4F9
+sp_pg:      ds 1            ; the page shown (0: the values page)
+sp_n:       ds 1            ; pages
+sp_b:       ds 1            ; the entry's bank, its pointer
+sp_p:       ds 2
+
+section bank BEST_BANK, $6C00
+sp_run:     xor a
+            ld [sp_pg], a
+            inc a
+            ld [sp_n], a
+            ld a, [bst_k]                   ; the entry: its bank, address, page count
+            ld l, a
+            add a, a
+            add a, l
+            ld l, a
+            ld h, high($4000)
+            ld a, STR_BANK
+            call far_byte
+            and a
+            jr z, .dr
+            ld [sp_b], a
+            inc hl
+            ld a, STR_BANK
+            call far_byte
+            ld [sp_p], a
+            inc hl
+            ld a, STR_BANK
+            call far_byte
+            ld [sp_p + 1], a
+            call sp_byte
+            inc a
+            ld [sp_n], a
+.dr:        ld a, [sp_pg]
+            and a
+            jr nz, .dp
+            call bst_page
+            jr .w
+.dp:        call sp_draw
+.w:         call wait_frame
+            ld a, [pad_new]
+            ld b, a
+            bit 1, b
+            ret nz
+            ld a, [sp_n]
+            cp 2
+            jr c, .one
+            bit 5, b
+            jr nz, .prev
+            ld a, b
+            and PAD_A | PAD_RIGHT
+            jr z, .w
+            ld a, [sp_pg]
+            inc a
+            ld hl, sp_n
+            cp [hl]
+            jr c, .set
+            bit 0, b                        ; (A on the last page: back; Right: stays)
+            ret nz
+            jr .w
+.prev:      ld a, [sp_pg]
+            and a
+            jr z, .w
+            dec a
+.set:       ld [sp_pg], a
+            ld a, SFX_MOVE
+            call sfx_play
+            ld a, 2                         ; (in place)
+            ld [scr_quiet], a
+            jr .dr
+.one:       bit 0, b
+            ret nz
+            jr .w
+
+; the entry's byte at sp_p (bank sp_b) -> A
+sp_byte:    push hl
+            ld a, [sp_p]
+            ld l, a
+            ld a, [sp_p + 1]
+            ld h, a
+            ld a, [sp_b]
+            call far_byte
+            pop hl
+            ret
+
+; page sp_pg (1 up): the window, the name and the counter, the page's segments
+sp_draw:    ld b, $FF
+            FAR UI_BANK, hand_at
+            FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 0
+            ld de, 20 * 256 + 18
+            FAR UI_BANK, win
+            ld a, [bst_k]                   ; the name
+            add a, a
+            ld l, a
+            ld h, 0
+            ld de, BST_NAMES
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld bc, 8 * 256 + 1
+            ld a, S_GOLD
+            call bst_tx
+            call sp_ctr
+            ld a, [sp_p]                    ; the page's start: past the count and the pages before
+            ld l, a
+            ld a, [sp_p + 1]
+            ld h, a
+            inc hl
+            ld a, [sp_pg]
+            ld c, a
+.pg:        dec c
+            jr z, .seg
+.sk:        ld a, [sp_b]                    ; a page skipped: segments to its 0 row
+            call far_byte
+            inc hl
+            and a
+            jr z, .pg
+            inc hl
+            inc hl
+.sk2:       ld a, [sp_b]
+            call far_byte
+            inc hl
+            and a
+            jr nz, .sk2
+            jr .sk
+.seg:       ld a, [sp_b]                    ; row (0: the page's end), x, style, codes -> bs_line
+            call far_byte
+            and a
+            jr z, .x
+            inc hl
+            ld c, a
+            ld a, [sp_b]
+            call far_byte
+            inc hl
+            ld b, a
+            ld a, [sp_b]
+            call far_byte
+            inc hl
+            push af
+            push bc
+            ld de, bs_line
+.cp:        ld a, [sp_b]
+            call far_byte
+            inc hl
+            ld [de], a
+            inc de
+            and a
+            jr nz, .cp
+            pop bc
+            pop af
+            push hl
+            ld hl, bs_line
+            FAR UI_BANK, tx
+            pop hl
+            jr .seg
+.x:         FAR UI_BANK, scr_show
+            ld b, $FF
+            FAR UI_BANK, hand_at
+            ret
+
+; the counter "n/m" right of the name (entries of more than one page)
+sp_ctr:     ld a, [sp_n]
+            cp 2
+            ret c
+            FAR UI_BANK, gl_clear
+            ld a, [sp_pg]
+            inc a
+            ld l, a
+            ld h, 0
+            FAR UI_BANK, gl_num
+            ld a, T_SLASH
+            FAR UI_BANK, gl_add
+            ld a, [sp_n]
+            ld l, a
+            ld h, 0
+            FAR UI_BANK, gl_num
+            ld bc, 151 * 256 + 1
+            ld a, S_DIM | S_RIGHT
+            FAR UI_BANK, tx_glv
+            ret

@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 
 ELEM = ['Ice', 'Body', 'Poison', 'Death', 'Bolt', 'Mind', 'Fire', 'Matter']     # bits 7-0
-TYPES = ['Undead', 'Werebeast', 'Dragon', 'Mage', 'Giant', 'Earth', 'Aquatic', 'Magic beast']
+TYPES = ['Undead', 'Werebeast', 'Dragon', 'Mage', 'Giant', 'Heavy', 'Aquatic', 'Aerial']
 S_WHITE, S_DIM, S_GOLD = 0, 1, 2
 
 

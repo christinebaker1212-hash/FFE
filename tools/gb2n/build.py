@@ -319,6 +319,12 @@ def main():
     fxb = fnext + 10                                           # the attack animations (src/fx.s)
     shopb = fnext + 11                                         # shops, the inn, the ferries (src/shop.s)
     fnext += 12
+    import strategy                                            # the Bestiary's data / Strategy pages
+    strb = fnext
+    for b, blob in strategy.bank_data(rom, encoder(), strb, ROM_BANKS - strb).items():
+        fbanks[b] = bytearray(blob)
+        fnext = max(fnext, b + 1)
+    consts.update(STR_BANK=strb)
     consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb)
     gift = [e['id'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json'))) if e['en'] == 'Ribbon']
     consts.update(GIFT_ITEM=gift[0] if gift else 0)             # (the Bestiary's gift: FF2's Ribbon)
