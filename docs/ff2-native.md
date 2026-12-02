@@ -740,3 +740,16 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   the names window empty), and FF2's damage (attack .. 2 x attack) and spell power ranges were low. `brnd` keeps B now;
   checked: those formations have their monsters, Dispel / Barrier lines, the names windows; strict checker 0 from power-on
   through New Game and a Dispel battle on Color and plain Game Boy.
+
+### The title screen (owner, 2026-12-02)
+- The FF I-II cartridge's title (owner's choice after the mock-up `build/mock/title_mock.png`, layout A): SquareSoft
+  (faded in, held 150 frames), FF2's card, the prophecy before the title (A shows a fading page at once / turns a whole
+  one; START skips to the title from the card or the prophecy), then the stacked, centred FINAL FANTASY II: FINAL slides
+  in from the right as 8 x 16 sprites while FANTASY II scrolls in from the left (the window hiding the scroll's wrap),
+  64 frames eased out; FINAL drawn onto the map, the underline a cell a frame, the (c) 1994 SQUARE line, New Game /
+  Continue (greyed with no file or suspend point), FF2's hand. The art: `tools/gbtitle` (extracted once from the
+  cartridge, committed: owner allowed art in the repo), laid out by `tools/gbtitle/title.py` at build time into bank 60
+  (`build.py title_art`). Spec and the plan for FF1 / FF3: `docs/gb-title-screen.md`.
+- Fixed on the way: the title's row copy returned with BC used up (the slide hung).
+- Checked from power-on with the strict SameBoy checker 0 on Color, plain Game Boy and Super Game Boy: the whole
+  sequence, START during the card, A through every prophecy page, New Game into naming.
