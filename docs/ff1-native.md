@@ -1344,3 +1344,26 @@ one reaches parity, so the owner can keep playing).
     the statues assumed Lich first, so Earthgift (sealed until the Lich) and Hellfire (until Marilith) had each other's.
     postgame.fiend_graphic now finds the picture of the orb's Fiend in the user's ROM.
 
+76. Owner (2026-12-02): "There is a handoff that describes a more detailed Bestiary from FF3 - implement it" (FF3's
+    Bestiary data and Strategy pages, `docs/bestiary-strategy.md` and its FF1 prompt `docs/bestiary-strategy-prompt.md`,
+    both brought over from the FF3 work; the FF1 section of the first records what FF1 does).
+    - A on an entry now opens its pages: data pages, then Strategy pages ("n/m" at the header's right end); A or Right
+      the next, Left the one before, A on the last page or B back to the entry (`src/extras.s bs_detail2`).
+    - Data pages (`bestiary.py`, replacing the one detail page; FF1 has no item drops or Steal): Attack (damage x hits),
+      Accuracy, Mag.Def, Inflict; Spells and Skills with their chance per turn and the order they are used in (FF1 walks
+      each list in turn: Enemy_DoAi, `btl3.s bt_en_ai`; one name with different effects shown with them: Glare(Stone),
+      Glare(Death), Glare(Numb), Glare(Damage)); Fight's chance; Found. Pages grow to fit (Chaos: 3). Banks 118 (+117)
+      and, with the GBA ROM, 119 (+123): a 3-byte index (bank, address) per entry.
+    - Strategy pages for all 128 monsters (`strategy_en.py`, 210 pages, Chaos 5): from cour89.com's FF1 notes (115
+      monster pages, 13 boss pages; the author's permission and the credit in `docs/credits.md`, not in the game), set
+      to the user's ROM: no drops or remake items, no Defend command, no remake HP, places or group sizes; advice changed
+      with the facts (the Rune Blade only on mages; the Flame Sword for the Vampire). `strategy.py` checks every claim
+      against the ROM at build time (elements, categories, ailments, spells and skills with their effects, weapons'
+      elements / categories, what items cast, numbers) and stops the build on any mismatch, unknown name or character
+      the font lacks.
+    - Drawn in the battle's small font (6 lines a page on every other row, tiles $92-$FD) by a renderer in bank 107
+      (`sg_line` / `sg_out`, glyphs `sg_glyphs` from battle.vwf_source and the icons' tiles): the menu font's colours,
+      on the Color in VRAM bank 1 (the window cells' attribute) with the letter shadow. Item / spell names with icons.
+      Page breaks: fewest pages, breaks at paragraph ends, else sentence ends, no lone line.
+    - Checked in SameBoy: Goblin, Fire Lizard, Pirate, Garland (4 pages), Beholder, Lich, Chaos on the Color and the
+      plain Game Boy (strict Lot Check checker and VRAM checker 0), the Super Game Boy (mGBA).

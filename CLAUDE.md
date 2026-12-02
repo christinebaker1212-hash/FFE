@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-11-29: the Bestiary's rewards)
+# GB port status (last updated 2026-12-02: the Bestiary's data and Strategy pages)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1468,6 +1468,9 @@ Strict checker and VRAM checker 0 on Color / DMG / SGB.
 Owner (2026-11-29, Pocket photos), fixed (item 74): sealed shrines' statues block the door; their words readable on the
 plain Game Boy (a screen of their own; the overworld has no room for the font) and clean on the Color. Then (item 75):
 the statues show their own Fiend (Earthgift's showed Marilith; the pictures' order is not the orbs').
+Owner (2026-12-02), done (item 76): FF3's detailed Bestiary in FF1: data pages (attack, spells / skills with their
+chances and order, places) and Strategy pages for all 128 monsters (from cour89.com's notes, set to the ROM and checked
+at build time; drawn in the small font), A / Left / Right / B as FF3 (docs/bestiary-strategy.md).
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

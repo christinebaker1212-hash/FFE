@@ -77,7 +77,14 @@ def blocks(img, e, places):
             act += order('Spells', pm, [strtab_get(img, 0x7400, x) for x in sp])
         if ab and rec[1]:
             ps = (1 - pm) * rec[1] / 129
-            act += order('Skills', ps, [strtab_get(img, 0x7400, 0x42 + x) for x in ab])
+            nm = {x: strtab_get(img, 0x7400, 0x42 + x).strip() for x in ab}
+            base = dict(nm)
+            for x in ab:                                # (one name, different effects: Glare(Stone), ...)
+                if len({img[0x1900 + 8 * (0x42 + y):0x1900 + 8 * (0x42 + y) + 5] for y in ab if base[y] == base[x]}) > 1:
+                    r = img[0x1900 + 8 * (0x42 + x):0x1900 + 8 * (0x42 + x) + 8]
+                    eff = [AILS[b] for b in range(8) if r[1] >> b & 1] if r[4] == 3 else ['Damage']
+                    nm[x] = nm[x] + battle.enc('(%s)' % '/'.join(eff))
+            act += order('Skills', ps, [nm[x] for x in ab])
     if act:
         act += [battle.enc('Fight').ljust(VCOL, b' ') + battle.enc(pct(1 - pm - ps, 1))]
     else:
