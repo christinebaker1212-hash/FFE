@@ -6,7 +6,9 @@ rows, build.py bs_dos), the texts ($0A between rows, 0 at the end) from $4200.""
 import battle, data, ui
 
 BSD_BANK = 118
-COLS, VCOL, ROWS, MAXLEN = 18, 8, 13, 320       # text columns 1-18; values from column 9 (offset 8); 13 rows
+BSD_BANK2 = 119                                 # (the Dawn of Souls page's entries)
+BSD_MORE = {BSD_BANK: [117], BSD_BANK2: [123]}  # (where each spills over)
+COLS, VCOL, ROWS, MAXLEN = 18, 9, 13, 320       # text columns 1-18; values from column 10 (offset 9); 13 rows
 AILS = ['Death', 'Stone', 'Poison', 'Blind', 'Numb', 'Sleep', 'Mute', 'Confuse']    # FF1's ailment bits 0-7
 # FF1's battles met by talking (no domain, no floor tile): their places (the project's place names)
 TALK_PLACES = {15: ['Pravoka'], 16: ['Pravoka'], 60: ['Earth Cave'], 105: ['Temple of Chaos'], 113: ['Northwest Castle'],
@@ -46,31 +48,76 @@ def lines(label, items):
     return below
 
 
-def text(img, e, places):
-    """monster e of the battle data bank image img: its page's rows"""
+def pct(n, d):
+    return '%d%%' % int(100 * n / d + 0.5)
+
+
+def blocks(img, e, places):
+    """monster e's data, as blocks of rows (a block never split across pages): its attack, what it does
+    on its turn (FF1 Enemy_DoAi, btl3.s bt_en_ai: a spell when random 0..128 is under the magic rate,
+    else a skill when another is under the skill rate, else Fight; spells and skills each in their
+    list's order, a counter each, $FF entries skipped), where it is met"""
     st = img[0x0C00 + 20 * e:0x0C00 + 20 * e + 20]
-    rows = []
+    out = []
+    atk = [battle.enc('Attack').ljust(VCOL, b' ') + battle.enc('%d x%d' % (st[12], max(1, st[10]))),
+           battle.enc('Accuracy').ljust(VCOL, b' ') + battle.enc('%d' % st[11]),
+           battle.enc('Mag.Def').ljust(VCOL, b' ') + battle.enc('%d' % st[17])]
+    ail = [AILS[b] for b in range(8) if st[15] >> b & 1]
+    atk += lines('Inflict', [battle.enc(a) for a in ail] or [battle.enc('None')])
+    out.append(atk)
     ai = st[7]
+    act = []
+    pm = ps = 0
     if ai != 0xFF:
         rec = img[0x1600 + 16 * ai:0x1600 + 16 * ai + 16]
-        sp, ab = [], []
-        for s in rec[2:10]:
-            if s != 0xFF and s not in sp: sp.append(s)
-        for a in rec[11:15]:
-            if a != 0xFF and a not in ab: ab.append(a)
-        if sp and rec[0]: rows += lines('Spells', [strtab_get(img, 0x7400, s) for s in sp])
-        if ab and rec[1]: rows += lines('Skills', [strtab_get(img, 0x7400, 0x42 + a) for a in ab])
-    ail = [AILS[b] for b in range(8) if st[15] >> b & 1]
-    if ail: rows += lines('Inflict', [battle.enc(a) for a in ail])
-    rows += lines('Found', [battle.enc(p) for p in places] or [battle.enc('Unknown')])
-    if len(rows) > ROWS:                                # (the places shortened first: a row kept)
-        keep = ROWS - (len(rows) - len(lines('Found', [battle.enc(p) for p in places])))
-        rows = rows[:len(rows) - len(lines('Found', [battle.enc(p) for p in places]))] + \
-            lines('Found', [battle.enc(p) for p in places])[:max(1, keep)]
-    assert len(rows) <= ROWS, (e, rows)
-    s = b'\n'.join(r.rstrip(b' ') for r in rows) + b'\0'
-    assert len(s) <= MAXLEN, (e, len(s))
-    return s
+        sp = [x for x in rec[2:10] if x != 0xFF]
+        ab = [x for x in rec[11:15] if x != 0xFF]
+        if sp and rec[0]:
+            pm = rec[0] / 129
+            act += order('Spells', pm, [strtab_get(img, 0x7400, x) for x in sp])
+        if ab and rec[1]:
+            ps = (1 - pm) * rec[1] / 129
+            act += order('Skills', ps, [strtab_get(img, 0x7400, 0x42 + x) for x in ab])
+    if act:
+        act += [battle.enc('Fight').ljust(VCOL, b' ') + battle.enc(pct(1 - pm - ps, 1))]
+    else:
+        act = [battle.enc('Fight only')]
+    out.append(act)
+    out.append(lines('Found', [battle.enc(p) for p in places] or [battle.enc('Unknown')]))
+    return out
+
+
+def order(label, p, names):
+    """'Spells 31% of turns, in turn:' and the list numbered (one name alone when it is the only one)"""
+    head = battle.enc(label).ljust(VCOL, b' ') + battle.enc(pct(p, 1))
+    its = [names[0]] if len(set(names)) == 1 else [battle.enc('%d' % (i + 1)) + n for i, n in enumerate(names)]
+    rows, cur = [], b''
+    for it in its:                                      # (packed from column 2)
+        if cur and len(cur) + 1 + len(it) > COLS - 1:
+            rows.append(cur); cur = it
+        else:
+            cur = cur + b' ' + it if cur else it
+    return [head] + [b' ' + r for r in rows + [cur]]
+
+
+def pages(img, e, places):
+    """the data pages: blocks packed onto pages of ROWS rows, a blank row between blocks"""
+    pgs, cur = [], []
+    for blk in blocks(img, e, places):
+        need = len(blk) + (1 if cur else 0)
+        if cur and len(cur) + need > ROWS:
+            pgs.append(cur); cur = []
+        if cur: cur.append(b'')
+        cur += blk
+        while len(cur) > ROWS:                          # (a block longer than a page: split)
+            pgs.append(cur[:ROWS]); cur = cur[ROWS:]
+    if cur: pgs.append(cur)
+    out = []
+    for pg in pgs:
+        t = b'\n'.join(r.rstrip(b' ') for r in pg) + b'\0'
+        assert len(t) <= MAXLEN, (e, len(t))
+        out.append(t)
+    return out
 
 
 def ff1_places(rom, pg_extra=None):
@@ -137,15 +184,29 @@ def bank(rom, dos_rows=None):
                     if n not in pg_extra[rec]: pg_extra[rec].append(n)
     img = battle.data_bank(rom)
     places = ff1_places(rom, pg_extra)
-    texts = [text(img, e, places[e]) for e in range(128)]
-    dtexts = [text(i_, e, p) for i_, e, p in (dos_rows or [])]
-    out = bytearray(b'\xff' * 0x4000)
-    at = 0x4200
-    body = bytearray()
-    for k, t in enumerate(texts):
-        out[2 * k:2 * k + 2] = (at + len(body)).to_bytes(2, 'little'); body += t
-    for k, t in enumerate(dtexts):
-        out[0x100 + 2 * k:0x100 + 2 * k + 2] = (at + len(body)).to_bytes(2, 'little'); body += t
-    assert 0x200 + len(body) + MAXLEN <= 0x4000, len(body)      # (extras.s copies MAXLEN bytes)
-    out[0x200:0x200 + len(body)] = body
-    return bytes(out)
+    ents = [pages(img, e, places[e]) for e in range(128)]
+    dents = [pages(i_, e, p) for i_, e, p in (dos_rows or [])]
+    return pack(ents, BSD_BANK), pack(dents, BSD_BANK2)
+
+
+def pack(ents, bank0):
+    """{bank: bytes}: at bank0 $4000 an index of 3 bytes per entry (bank, address); an entry: the page count, a
+    pointer per page, the pages; an entry never crosses a bank (and extras.s may copy MAXLEN past a page)"""
+    out = {bank0: bytearray(b'\xff' * 0x4000)}
+    spare = list(BSD_MORE[bank0])
+    bk, at = bank0, 0x4000 + 3 * max(1, len(ents))
+    for k, pgs in enumerate(ents):
+        tab = bytearray([len(pgs)]); p0 = at + 1 + 2 * len(pgs); blob = bytearray()
+        for t in pgs:
+            tab += (p0 + len(blob)).to_bytes(2, 'little'); blob += t
+        if at + len(tab) + len(blob) + MAXLEN > 0x8000:
+            assert spare, 'bestiary: no room'
+            bk, at = spare.pop(0), 0x4000
+            out[bk] = bytearray(b'\xff' * 0x4000)
+            tab = bytearray([len(pgs)]); p0 = at + 1 + 2 * len(pgs); blob = bytearray()
+            for t in pgs:
+                tab += (p0 + len(blob)).to_bytes(2, 'little'); blob += t
+        out[bk][at - 0x4000:at - 0x4000 + len(tab) + len(blob)] = tab + blob
+        out[bank0][3 * k:3 * k + 3] = bytes([bk]) + at.to_bytes(2, 'little')
+        at += len(tab) + len(blob)
+    return out

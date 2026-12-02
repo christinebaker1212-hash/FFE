@@ -1856,65 +1856,7 @@ section bank 107, $5600                     ; (free space)
 ; where it is met (bestiary.py: laid out at build time in bank BSD_BANK); left / right the next met
 ; one, A back to the entry (NC), B to the list (C)
 BSD_MAX    = 320
-bs_detail:  call scr_open
-            ld bc, $0000
-            ld de, $1403
-            call scr_win
-            ld bc, $0101
-            call pen_at
-            ld a, [bs_cur]
-            call bs_name
-            ld hl, BS_NM
-            call pen_str
-            ld bc, $0003
-            ld de, $140F
-            call scr_win
-            ld a, [bs_cur]                  ; its text: the pointer, then the text
-            ld l, a
-            ld h, 0
-            add hl, hl
-            ld a, [bs_pg]
-            and a
-            jr z, .p
-            inc h
-.p:         ld de, $4000
-            add hl, de
-            ld de, BS_ST
-            ld bc, 2
-            ld a, BSD_BANK
-            call far_copy
-            ld a, [BS_ST]
-            ld l, a
-            ld a, [BS_ST + 1]
-            ld h, a
-            ld de, BS_ART                   ; (the picture's buffer: free on this page)
-            ld bc, BSD_MAX
-            ld a, BSD_BANK
-            call far_copy
-            ld bc, $0104
-            call pen_at
-            ld hl, BS_ART
-            call pen_str
-            call scr_show
-.l:         call scr_frame
-            ldh a, [pad_new]
-            bit 1, a
-            jr nz, .b
-            bit 0, a
-            jr nz, .a
-            ld b, 1
-            bit 4, a
-            jr nz, .mv
-            ld b, $FF
-            bit 5, a
-            jr z, .l
-.mv:        call bs_next
-            jr z, .l
-            jr bs_detail
-.b:         scf
-            ret
-.a:         and a                           ; (A: NC)
-            ret
+bs_detail:  jp bs_detail2                    ; (the pages: bank 107 $60C9)
 ; the next met one in direction B (1 / $FF; wraps) -> bs_cur, NZ; Z if none other
 bs_next:    ld a, [bs_n]
             dec a
@@ -3189,4 +3131,393 @@ rg_talk:    ld a, [talk_id]                 ; (only the greeter has this kind)
             ld a, h
             ld [dlg_ptr + 1], a
             ld a, 1
+            ret
+
+; ---- an entry's pages (owner, 2026-12-02: FF3's Bestiary, docs/bestiary-strategy.md): its data pages
+; (bestiary.py: attack, what it does on its turn with the chances and the order, where it is met; BSD_BANK,
+; the Dawn of Souls page's in BSD_BANK2), then FF1's Strategy pages (strategy.py, in the small font). A or
+; Right the next page, Left the one before; A on the last one or B: back to the entry
+BD_PG      = bt_stage + 100 ; the page shown
+BD_ND      = bt_stage + 101 ; data pages
+BD_NS      = bt_stage + 102 ; Strategy pages
+BD_X       = bt_stage + 103 ; the small font's pen (pixels)
+BD_SB      = bt_stage + 104 ; the Strategy entry's bank
+BD_TAB     = bt_stage + 105 ; the data entry: count, a pointer per page (17)
+BD_STAB    = bt_stage + 122 ; the Strategy entry: count, a pointer per page (17)
+BD_DB      = bt_stage + 140 ; the data entry's bank
+BD_CNT     = bt_stage + 141 ; "n/m" (4)
+SG_T0      = $92            ; the Strategy lines' tiles: 6 x 18 from $92 (the picture's, free here)
+
+section bank 107, $60C9
+bs_detail2: xor a
+            ld [BD_PG], a
+.pg:        call scr_open
+            ld bc, $0000
+            ld de, $1403
+            call scr_win
+            ld bc, $0101
+            call pen_at
+            ld a, [bs_cur]
+            call bs_name
+            ld hl, BS_NM
+            call pen_str
+            call bd_info
+            ld a, [BD_ND]                   ; "n/m" at the header's right end (more than one page)
+            ld b, a
+            ld a, [BD_NS]
+            add a, b
+            cp 2
+            jr c, .nc
+            add a, $30
+            ld [BD_CNT + 2], a
+            ld a, $2F                       ; "/"
+            ld [BD_CNT + 1], a
+            ld a, [BD_PG]
+            add a, $31
+            ld [BD_CNT], a
+            xor a
+            ld [BD_CNT + 3], a
+            ld bc, $1001
+            call pen_at
+            ld hl, BD_CNT
+            call pen_str
+.nc:        ld bc, $0003
+            ld de, $140F
+            call scr_win
+            ld a, [BD_ND]
+            ld b, a
+            ld a, [BD_PG]
+            cp b
+            jr nc, .st
+            add a, a                        ; a data page: its text (big font)
+            ld e, a
+            ld d, 0
+            ld hl, BD_TAB + 1
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, BS_ART
+            ld bc, BSD_MAX
+            ld a, [BD_DB]
+            call far_copy
+            ld bc, $0104
+            call pen_at
+            ld hl, BS_ART
+            call pen_str
+            jr .sh
+.st:        sub b
+            call bd_strat
+.sh:        call scr_show
+.l:         call scr_frame
+            ldh a, [pad_new]
+            bit 1, a                        ; B: the entry
+            jr nz, .x
+            ld b, a
+            ld a, [BD_ND]
+            ld c, a
+            ld a, [BD_NS]
+            add a, c
+            ld c, a                         ; C = the pages
+            bit 0, b                        ; A: the next, after the last the entry
+            jr nz, .nx
+            bit 4, b                        ; Right: the next
+            jr nz, .rt
+            bit 5, b                        ; Left: the one before
+            jr z, .l
+            ld a, [BD_PG]
+            and a
+            jr z, .l
+            dec a
+            jr .go
+.rt:        ld a, [BD_PG]
+            inc a
+            cp c
+            jr nc, .l
+            jr .go
+.nx:        ld a, [BD_PG]
+            inc a
+            cp c
+            jr nc, .x
+.go:        ld [BD_PG], a
+            jp .pg
+.x:         and a                           ; (NC: the entry)
+            ret
+; the entry's page tables: data (BD_TAB, BD_ND), Strategy (BD_STAB, BD_NS; FF1's page only)
+bd_info:    ld a, [bs_pg]
+            and a
+            ld a, BSD_BANK
+            jr z, .b
+            ld a, BSD_BANK2
+.b:         ld [BD_DB], a
+            ld a, [bs_cur]                  ; its index entry: bank, address
+            ld l, a
+            ld h, 0
+            ld e, l
+            ld d, h
+            add hl, hl
+            add hl, de
+            ld de, $4000
+            add hl, de
+            ld de, BD_TAB
+            ld bc, 3
+            ld a, [BD_DB]
+            call far_copy
+            ld a, [BD_TAB]
+            ld [BD_DB], a
+            ld a, [BD_TAB + 1]
+            ld l, a
+            ld a, [BD_TAB + 2]
+            ld h, a
+            ld de, BD_TAB
+            ld bc, 17
+            ld a, [BD_DB]
+            call far_copy
+            ld a, [BD_TAB]
+            ld [BD_ND], a
+            xor a
+            ld [BD_NS], a
+            ld a, [bs_pg]
+            and a
+            ret nz
+            ld a, [bs_cur]                  ; Strategy: its index entry (bank, address; bank 0 none)
+            ld l, a
+            ld h, 0
+            ld e, l
+            ld d, h
+            add hl, hl
+            add hl, de
+            ld de, $4000
+            add hl, de
+            ld de, BD_STAB
+            ld bc, 3
+            ld a, STR_BANK0
+            call far_copy
+            ld a, [BD_STAB]
+            and a
+            ret z
+            ld [BD_SB], a
+            ld a, [BD_STAB + 1]
+            ld l, a
+            ld a, [BD_STAB + 2]
+            ld h, a
+            ld de, BD_STAB
+            ld bc, 17
+            ld a, [BD_SB]
+            call far_copy
+            ld a, [BD_STAB]
+            ld [BD_NS], a
+            ret
+bd_stl:     db "Strategy", 0
+
+section bank 107, $6C08
+; Strategy page A: "Strategy", then its lines ($0A between, 0 at the end) in the small font, a line every
+; other row from row 6 (tiles SG_T0 + 18 line; the LCD is off)
+bd_strat:   add a, a
+            ld e, a
+            ld d, 0
+            ld hl, BD_STAB + 1
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, BS_ART
+            ld bc, BSD_MAX
+            ld a, [BD_SB]
+            call far_copy
+            ld bc, $0104
+            call pen_at
+            ld hl, bd_stl
+            call pen_str
+            ld hl, BS_ART
+            ld c, 0
+.ln:        ld a, [hl]
+            and a
+            ret z
+            push bc
+            call sg_line
+            pop bc
+            push hl
+            push bc
+            ld a, c                         ; its tiles: SG_T0 + 18 C
+            add a, a
+            add a, a
+            add a, a
+            add a, c
+            add a, a
+            add a, SG_T0
+            push af
+            call sg_out
+            pop af
+            pop bc
+            push bc
+            push af
+            ld a, c                         ; its cells: row 6 + 2 C, columns 1-18
+            add a, a
+            add a, 6
+            ld c, a
+            ld b, 1
+            call cell_addr
+            pop af
+            ld b, 18
+.cl:        ld [hl+], a
+            inc a
+            dec b
+            jr nz, .cl
+            pop bc
+            pop hl
+            inc c
+            ld a, c
+            cp 6
+            jr c, .ln
+            ret
+; the line at HL into vw_buf (1 bit a pixel, 8 bytes a tile, 18 tiles) -> HL after it ($0A passed;
+; at the page's end left on its 0). The battle's small font: a glyph's width + 1, a blank 3
+sg_line:    push hl
+            ld hl, vw_buf
+            ld b, 18 * 8
+            xor a
+            ld [BD_X], a
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            pop hl
+.c:         ld a, [hl+]
+            and a
+            jr z, .end
+            cp $0A
+            ret z
+            cp $20
+            jr nz, .g
+            ld a, [BD_X]
+            add a, 3
+            ld [BD_X], a
+            jr .c
+.g:         push hl
+            dec a                           ; its glyph: sg_glyphs + 9 (code - 1)
+            ld l, a
+            ld h, 0
+            ld e, l
+            ld d, h
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, sg_glyphs
+            add hl, de
+            ld a, [hl+]                     ; its width
+            and a
+            jr z, .nx
+            push af
+            ld a, [BD_X]
+            and $F8
+            ld e, a
+            ld d, high(vw_buf)
+            ld b, 8
+.r:         ld a, [BD_X]
+            and 7
+            ld c, a
+            push hl
+            ld a, [hl]
+            ld l, a
+            ld h, 0
+            ld a, c
+            and a
+            jr z, .ns
+.sh:        srl l
+            rr h
+            dec c
+            jr nz, .sh
+.ns:        ld a, [de]
+            or l
+            ld [de], a
+            ld a, e
+            add a, 8
+            ld c, a
+            push de
+            ld e, c
+            ld a, [de]
+            or h
+            ld [de], a
+            pop de
+            inc e
+            pop hl
+            inc hl
+            dec b
+            jr nz, .r
+            pop af
+            inc a
+            ld b, a
+            ld a, [BD_X]
+            add a, b
+            ld [BD_X], a
+.nx:        pop hl
+            jr .c
+.end:       dec hl
+            ret
+; vw_buf -> 18 tiles at tile A ($80-$FF: $8000 + 16 A) in the menu font's colours: DMG ink shade 0 on
+; shade 3; the Color ink 3 on 2 with the letters' shadow (colour 0 below right of an ink pixel)
+sg_out:     ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $8000
+            add hl, de
+            ld d, h
+            ld e, l
+            ldh a, [is_cgb]                 ; (the Color: VRAM bank 1, as the window cells' attribute)
+            and a
+            jr z, .b0
+            ld a, 1
+            ldh [rVBK], a
+.b0:        ld hl, vw_buf
+            ld b, 18 * 8
+.p:         ld c, 0
+            ld a, l
+            and 7
+            jr z, .s
+            push hl
+            dec l
+            ld a, [hl]
+            srl a
+            ld c, a
+            ld a, l
+            cp 8
+            jr c, .nl
+            sub 8
+            ld l, a
+            ld a, [hl]
+            rrca
+            and $80
+            or c
+            ld c, a
+.nl:        pop hl
+.s:         ldh a, [is_cgb]
+            and a
+            jr z, .dmg
+            ld a, [hl]
+            ld [de], a
+            inc de
+            ld a, c
+            cpl
+            or [hl]
+            ld [de], a
+            inc de
+            jr .n
+.dmg:       ld a, [hl]
+            cpl
+            ld [de], a
+            inc de
+            ld [de], a
+            inc de
+.n:         inc l
+            dec b
+            jr nz, .p
+            ldh a, [is_cgb]
+            and a
+            ret z
+            xor a
+            ldh [rVBK], a
             ret

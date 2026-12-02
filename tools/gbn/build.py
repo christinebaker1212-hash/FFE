@@ -106,7 +106,7 @@ def pg_defs(rom):
             ('pg_npool', 4), ('pg_ent', 4), ('pg_door', 8), ('pg_orb', 4), ('pg_pool', 8), ('pg_tl', 8),
             ('pg_fixed', 16), ('pg_evt', 2)))
     import bestiary
-    return ('PG_ON = %d\nBSD_BANK = %d\n' % (1 if postgame.GBA_PATH else 0, bestiary.BSD_BANK) +
+    return ('PG_ON = %d\nBSD_BANK = %d\nBSD_BANK2 = %d\n' % (1 if postgame.GBA_PATH else 0, bestiary.BSD_BANK, bestiary.BSD_BANK2) +
             'PGM_MAP0 = %d\nPGM_END = %d\nPG_STPAL = %d\n' % (postgame.PG_MAP0, postgame.PG_END,
                                                             postgame.statue(rom)[2]) +
             src + postgame.text_source() + postgame.items_source() + pg_people(rom) + bs_dos(rom) + __import__('cert').source())
@@ -1036,6 +1036,7 @@ def main():
            snd_tables(rom) +
            'section bank 104, $6000\n' +              # (the small font's glyphs: bank BTL6)
            battle.vwf_source() + ui.status_words() + ui_strings() + ui.loc_source() +
+           ('STR_BANK0 = %d\n' % __import__('strategy').STR_BANK0) + __import__('strategy').glyph_source(rom, ff3) +
            domains_source(rom))
     import re                                    # (constants from every module first: the
     defs = [l for l in src.split('\n') if re.match(r'^[A-Za-z_]\w*\s+=', l)]   #   assembler
@@ -1056,8 +1057,14 @@ def main():
         assert b not in banks, 'bank %d used by code and data' % b
         banks[b] = blob
     import bestiary                              # (the Bestiary's detail pages)
-    assert bestiary.BSD_BANK not in banks, 'bank %d taken' % bestiary.BSD_BANK
-    banks[bestiary.BSD_BANK] = bytearray(bestiary.bank(rom, BS_DOS_ROWS))
+    for part in bestiary.bank(rom, BS_DOS_ROWS):
+        for b, blob in part.items():
+            assert b not in banks, 'bank %d taken' % b
+            banks[b] = bytearray(blob)
+    import strategy                              # (the Bestiary's Strategy pages: strategy_en.py)
+    for b, blob in strategy.banks(rom, ff3, battle.data_bank(rom)).items():
+        assert b not in banks, 'bank %d taken' % b
+        banks[b] = blob
     import spelldesc                             # (the magic shops' descriptions: no other data there)
     assert bytes(banks[spelldesc.SDESC_BANK][:128]) == spelldesc.bank()[:128], 'spell descriptions overwritten'
     img = make_rom(banks, 'FF1 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03,
