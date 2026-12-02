@@ -1022,3 +1022,13 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     SameBoy (Color): all 320 pages of the 193 monsters opened and turned with the strict checker on: 0; the 12-path
     suite and the battle-finishes check 0; Lot Check 13/13; the Color-only screen on a Game Boy. Fixed on the way:
     ui.width did not count the spell icons ($70-$7F) as the cells u_text gives them (lines with one ran off the window).
+  - Strategy pages rewritten to the NES game (owner, 2026-12-02: "remove the credits from the game itself ... edit and
+    adjust all entries to match their NES counterparts EXACTLY ... changing fight strategies when applicable"): each of
+    the 193 entries is now one page of strategy built on the user's ROM, with no notes: weaknesses, resistances and
+    absorbed elements (30/8000 bytes 5 / 11 / 13), what its attacks inflict (byte 10), what it casts and how often
+    (the script 30/9200 and its rate), hits per attack (the attack multiplier of stat set 30/9000 + 3 x byte 9), HP,
+    drops and Steal (10/9B80). Weapons named for their element were checked in 30/9400 byte 0 (spears and the Air Knife
+    wind, the Serpent Sword lightning, the Wightslayer and Holy Lance holy, the Salamander Sword fire, the Freeze
+    Blade ice, the Kotetsu / Ashura / Kiku-ichimonji / Masamune dark). Places, events and rules only the remake has were
+    taken out; splitting is named only where the monster casts Multiply. The credit line is gone from the game
+    (docs/credits.md keeps it); the page counter shows only for entries of more than one page.
