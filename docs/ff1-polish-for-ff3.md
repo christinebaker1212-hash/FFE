@@ -119,8 +119,9 @@ forward. **Check off what is there first; only verify it against the FF1 item.**
 - **Remembered command / target per member** (done as Config's Cursor), **Auto Retarget** off by default
   [30] (check FF3's own retarget rule first), **free targeting by direction** [12].
 - **Select on the map** shows the next standing member (done: B + Select).
-- **Secret codes** [37, 45], if the owner wants them: multipliers for EXP, gil and Capacity; No Encounters;
-  Save anywhere.
+- **Secret codes** [37, 45]: done 2026-12-02 (`src/kn.s`): the Konami Code on Order (EXP / Gil / Capacity
+  multipliers) and the Sound Test code (to 128X, No Encounters, Save anywhere with the place kept). The Konami
+  Code's LCD row waits for the LCD colour modes.
 - **Bestiary rewards** [73], if the owner wants them for FF3:
   - certificate on the Game Boy Printer (works on a Color);
   - gold windows;

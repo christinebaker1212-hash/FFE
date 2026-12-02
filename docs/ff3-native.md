@@ -1044,3 +1044,13 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     drops (entry 19's drop sentence went; entry 18's "and bows": FF3's bows have no element); the script shown in
     order only for monsters met in FF3's boss battles (battle count byte bit 6) and in no random encounter (the
     first version went by picture size: Vulcan shown in order, Unne and nine other bosses at random).
+  - The two hidden codes from FF1 (owner, 2026-12-02: FF3 was missing them; `src/kn.s`, docs/gb-release-checks.md
+    "FF3 native build: hidden features"): the Konami Code on the Order screen marks the file (save byte $6015) and
+    Config's Game page shows EXP / Gil / Capacity multipliers (Normal-12X); the Sound Test code (songs 1 9 9 2 1 1 2
+    4) arms the next file loaded: multipliers to 128X, No Encounters ($601F; enc.s / vehx.s keep the roll, no
+    battle), Save on every map with the exact place kept per file (cart RAM $B800 + $80 file: kn_plsave /
+    kn_plload; loading resumes there as a suspend point). The level check repeats while an EXP multiplier is on
+    (FF3 levels a member once a battle). Fixed on the way: the Sound Test opened on a file's Gil + 1 (xm_song
+    shares $DFB1 with svm.s's SVB). Not yet: the Konami Code's LCD colour mode - FF3 has no LCD colour modes yet
+    (the corrected copy has to reach the V-Blank upload, the masked loads' sends and the three gradients' line
+    writes).

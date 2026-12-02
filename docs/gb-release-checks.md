@@ -330,6 +330,21 @@ Found and fixed:
 - RAM bank selects use banks 0-2 only (header: 32 KB, 4 banks).
 Result: 0 findings and VRAM / OAM checker 0 on every run after the fixes.
 
+## FF3 native build: hidden features (4.3, 2026-12-02)
+Two player-reachable hidden features, as FF1's (game features, not debug code; to be listed on a submission
+sheet; `tools/gb3n/src/kn.s`):
+- the Konami Code on the Order screen (Up Up Down Down Left Right Left Right B A): the file is marked (FF3's
+  unused save byte $6015) and Config's Game page shows EXP / Gil / Capacity multipliers (Normal, 2X, 4X, 8X,
+  12X; Capacity 255 at most, as FF3's);
+- the Sound Test code (songs 1 9 9 2 1 1 2 4 played in a row), then a file loaded: both marks; the multipliers
+  go to 128X, Config shows No Encounters (random battles off, story battles kept), and the main menu's Save
+  works on every map, the exact place kept with the file (cart RAM $B800 + $80 file, with its own sum, valid
+  only with the file it was saved with).
+Checked in SameBoy with the strict checker on (0): code entry, Config's rows, a battle at 12X / 4X / 2X (EXP
+12 -> 144 a member, levels 1 -> 4 in one battle), Save in Altar Cave, a soft reset, the code played, a file
+without the codes loaded (both marks), the saved file resumed on its square, 300 steps on the world map and in a
+dungeon with No Encounters (no battle; without it one in 64).
+
 ## Release gate
 
 Before any release, record in `CLAUDE.md` / `docs/gb-handoff.md` that each item above was
