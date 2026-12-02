@@ -204,7 +204,8 @@ EL_X0, EL_DX, EL_ROW = 8, 21, 3             # the element row: glyph sprites on 
 
 
 def el_tiles():
-    """7 sprite tiles (GB 2bpp: colour 3 the glyph, colour 1 its shadow down-right) and 7 OBJ palettes"""
+    """7 sprite tile pairs (GB 2bpp: colour 3 the glyph, colour 1 its shadow down-right; a blank tile below, the
+    menus' sprites being 8 x 16) and 7 OBJ palettes"""
     tiles, pals = bytearray(), bytearray()
     for e in EL_ORDER:
         (r, g, b), rows = EL_GLYPH[e]
@@ -221,6 +222,7 @@ def el_tiles():
             lo = sum(1 << (7 - x) for x in range(8) if px[y][x] & 1)
             hi = sum(1 << (7 - x) for x in range(8) if px[y][x] & 2)
             tiles += bytes([lo, hi])
+        tiles += bytes(16)              # (the menus' sprites are 8 x 16: the tile below blank)
         for c in ((0, 0, 0), (0, 0, 3), (12, 12, 12), (r, g, b)):
             v = c[0] | c[1] << 5 | c[2] << 10
             pals += bytes([v & 255, v >> 8])
@@ -367,8 +369,8 @@ def build(rom, width, bank0):
 
 
 N_MON = 0xE7                    # FF3's monsters $00-$E6 (bst.s BS_N)
-EL_TILES = 0x4300               # (STR_BANK0: the element glyphs' tiles, 7 x 16)
-EL_PALS = 0x4380                #   their OBJ palettes, 7 x 8
+EL_TILES = 0x4300               # (STR_BANK0: the element glyphs' tiles, 7 x 2 x 16)
+EL_PALS = 0x43E0                #   their OBJ palettes, 7 x 8
 
 
 if __name__ == '__main__':

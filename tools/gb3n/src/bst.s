@@ -11,8 +11,8 @@ BS_SEEN    = $DFE0              ; WRAM 2: the bits while the Bestiary shows
 BS_REC     = $D980              ; WRAM 2: the monster's BS_GFX record (32)
 BS_ST      = $D9F0              ; WRAM 2: its BS_STAT record (8)
 BS_ROWS    = 13
-EL_TILES   = $4300              ; STR_BANK0: the elements' glyphs (strategy.py), 7 tiles
-EL_PALS    = $4380              ;   their OBJ palettes, 7 x 8
+EL_TILES   = $4300              ; STR_BANK0: the elements' glyphs (strategy.py), 7 x 2 tiles (8 x 16)
+EL_PALS    = $43E0              ;   their OBJ palettes, 7 x 8
 
 ; ---- the battle (btl.s mon_set): the set's monsters marked as met
 bs_mark:    call bx_on
@@ -643,7 +643,7 @@ st_page:    ld a, [bs_cur]                  ; its entry: STR_BANK0 $4000 + 3 id 
             ld [vc_src], a                  ;   members' picture tiles: none on these screens; u_mpal
             ld hl, EL_TILES                 ;   sends them again when a screen needs them)
             ld de, $8000
-            ld b, 7
+            ld b, 14
             ld a, 1
             call vcopyx
             call u_sv2                      ; their colours -> OBJ palettes 0-6
@@ -808,7 +808,7 @@ st_scr:     call oam_hide
 .done:      ld a, 1
             ld [uf_req], a
             ret
-; the element row: 7 sprites (OAM 0-6) on row 3, glyph k at x 8 + 21 k + 5, tile k of VRAM bank 1,
+; the element row: 7 sprites (OAM 0-6) on row 3, glyph k at x 8 + 21 k + 5, tile 2 k of VRAM bank 1,
 ; OBJ palette k (strategy.py EL_X0 / EL_DX / EL_ROW)
 st_els:     push hl
             ld hl, oam_buf
@@ -825,8 +825,10 @@ st_els:     push hl
             add a, c
             add a, 21
             ld [hl+], a
-            ld a, c
+            ld a, c                         ; (tile 2 k: 8 x 16 sprites, the tile below blank)
+            add a, a
             ld [hl+], a
+            ld a, c
             or 8
             ld [hl+], a
             inc c
