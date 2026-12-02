@@ -2811,12 +2811,14 @@ fld_talk:   call fld_ahead
             ld [t_npc], a                   ; shops, the inn, the ferries, the statue (shop.s)
             ld a, 1
             ld [f_frz], a
+            call fld_park                   ; (the shop's comparisons use the field's map RAM)
             ld a, SHOP_BANK
             ld hl, shop_go
             call bank_call
             ld a, UI_BANK
             ld hl, dlg_close
             call bank_call
+            call fld_unpark
             xor a
             ld [f_frz], a
             ld [f_btn], a
@@ -2870,6 +2872,25 @@ fld_talk:   call fld_ahead
             xor a
             ld [f_btn], a
             ld [f_frz], a
+            ret
+
+; ---- the field's map and tile properties parked in cartridge RAM ($B900-$BDFF, bank 0) while code
+; that shares their RAM runs over the map (the shop's Equip-it-now comparisons use $D800, the field's
+; tile properties: without this, a step after buying read stray triggers and ran random story events)
+FPARK      = $B900          ; (tprop $D800-$D8FF, then fmap $D900-$DCFF: one block)
+fld_park:   ld hl, tprop
+            ld de, FPARK
+            jr fld_pk
+fld_unpark: ld hl, FPARK
+            ld de, tprop
+fld_pk:     ld a, $0A                       ; (cartridge RAM on only while copying)
+            ld [$0000], a
+            xor a
+            ld [$4000], a
+            ld bc, 256 + 1024
+            call memcpy
+            xor a
+            ld [$0000], a
             ret
 
 ; ---- the person whose cell (by their sub position) is f_tx, f_ty (0F/CCDE) -> HL, carry; they turn
