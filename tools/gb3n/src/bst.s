@@ -11,6 +11,8 @@ BS_SEEN    = $DFE0              ; WRAM 2: the bits while the Bestiary shows
 BS_REC     = $D980              ; WRAM 2: the monster's BS_GFX record (32)
 BS_ST      = $D9F0              ; WRAM 2: its BS_STAT record (8)
 BS_ROWS    = 13
+EL_TILES   = $4300              ; STR_BANK0: the elements' glyphs (strategy.py), 7 tiles
+EL_PALS    = $4380              ;   their OBJ palettes, 7 x 8
 
 ; ---- the battle (btl.s mon_set): the set's monsters marked as met
 bs_mark:    call bx_on
@@ -637,6 +639,20 @@ st_page:    ld a, [bs_cur]                  ; its entry: STR_BANK0 $4000 + 3 id 
             ld a, $85
             ld [S49], a
             call u_fadeout
+            ld a, STR_BANK0                 ; the elements' glyphs -> VRAM bank 1 tiles $00-$06 (the
+            ld [vc_src], a                  ;   members' picture tiles: none on these screens; u_mpal
+            ld hl, EL_TILES                 ;   sends them again when a screen needs them)
+            ld de, $8000
+            ld b, 7
+            ld a, 1
+            call vcopyx
+            call u_sv2                      ; their colours -> OBJ palettes 0-6
+            ld hl, EL_PALS
+            ld de, u_palt + 64
+            ld bc, 56
+            ld a, STR_BANK0
+            call rd_copy
+            call u_svr
             xor a
             ld [st_pg], a
 .re:        call st_scr
@@ -655,9 +671,9 @@ st_page:    ld a, [bs_cur]                  ; its entry: STR_BANK0 $4000 + 3 id 
             jr nz, .nx
             bit 5, a
             jr z, .l
-            ld a, [st_pg]                   ; left: the page before
+            ld a, [st_pg]                   ; left: the page before (the first: the picture again)
             and a
-            jr z, .l
+            jr z, .x
             dec a
             jr .go
 .nx:        ld a, [st_pg]                   ; right / A: the next; A on the last: back
@@ -707,25 +723,22 @@ st_scr:     call oam_hide
             call u_fstr
             ld bc, $0101
             call u_text
-            ld a, [st_np]                   ; "n/m" (only with more than one page)
-            cp 2
-            jr c, .one
-            ld a, UP_LABEL
+            ld a, UP_LABEL                  ; "n/m": the picture is page 1
             ld [u_pal], a
             ld hl, mn_buf
             ld a, [st_pg]
-            add a, $81
+            add a, $82
             ld [hl+], a
             ld a, $C7
             ld [hl+], a
             ld a, [st_np]
-            add a, $80
+            add a, $81
             ld [hl+], a
             ld [hl], 0
             ld bc, $1301
             ld hl, mn_buf
             call u_textr
-.one:       ld hl, st_ent + 1               ; past the page count and the pages before
+            ld hl, st_ent + 1               ; past the page count and the pages before
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -735,32 +748,37 @@ st_scr:     call oam_hide
 .pg:        ld a, b
             and a
             jr z, .p0
-            push bc
-            ld a, [st_ent]
-            call rd_byte                    ; its line count
-            ld b, a
-.ln:        inc hl                          ; (the colour byte)
-.ch:        ld a, [st_ent]
+            inc hl                          ; (its flags)
+.sk:        ld a, [st_ent]                  ; a piece: row ($FF: the page's end), x, attribute, codes, 0
+            call rd_byte
+            cp $FF
+            jr z, .sn
+            inc hl
+            inc hl
+.sc:        ld a, [st_ent]
             call rd_byte
             and a
-            jr nz, .ch
-            dec b
-            jr nz, .ln
-            pop bc
-            dec b
+            jr nz, .sc
+            jr .sk
+.sn:        dec b
             jr .pg
-.p0:        ld a, [st_ent]
+.p0:        ld a, [st_ent]                  ; the flags: bit 0 the element row
             call rd_byte
-            ld [st_nl], a
-            ld a, 3
+            and 1
+            call nz, st_els
+.seg:       ld a, [st_ent]
+            call rd_byte
+            cp $FF
+            jr z, .done
             ld [st_row], a
-.row:       ld a, [st_ent]                  ; a line: its colour, then the codes into U_FBUF
+            ld a, [st_ent]
             call rd_byte
-            and a
-            ld a, UP_WHITE
-            jr z, .c
-            ld a, UP_LABEL
-.c:         ld [u_pal], a
+            ld [st_x], a
+            ld a, [st_ent]
+            call rd_byte
+            ld [st_at], a
+            and $7F
+            ld [u_pal], a
             ld de, U_FBUF                   ; (u_fstr's buffer: WRAM 2, as u_text reads it)
 .cp:        ld a, [st_ent]
             call rd_byte
@@ -771,21 +789,51 @@ st_scr:     call oam_hide
             push hl
             ld a, [st_row]
             ld c, a
-            ld b, 1
+            ld a, [st_x]
+            srl a
+            srl a
+            srl a
+            ld b, a
             ld hl, U_FBUF
-            ld a, [hl]
-            and a
-            call nz, u_text
-            pop hl
-            ld a, [st_row]
-            inc a
-            ld [st_row], a
-            ld a, [st_nl]
-            dec a
-            ld [st_nl], a
-            jr nz, .row
-            ld a, 1
+            ld a, [st_at]
+            bit 7, a
+            jr nz, .rt
+            ld a, [st_x]                    ; (the pen inside the first cell)
+            and 7
+            call u_text0
+            jr .nx
+.rt:        call u_textr                    ; (x: its right edge, a cell's)
+.nx:        pop hl
+            jr .seg
+.done:      ld a, 1
             ld [uf_req], a
+            ret
+; the element row: 7 sprites (OAM 0-6) on row 3, glyph k at x 8 + 21 k + 5, tile k of VRAM bank 1,
+; OBJ palette k (strategy.py EL_X0 / EL_DX / EL_ROW)
+st_els:     push hl
+            ld hl, oam_buf
+            ld c, 0
+.e:         ld a, 3 * 8 + 16
+            ld [hl+], a
+            ld a, c                         ; x + 8: 21 + 21 k
+            add a, a
+            add a, a
+            ld b, a
+            add a, a
+            add a, a
+            add a, b
+            add a, c
+            add a, 21
+            ld [hl+], a
+            ld a, c
+            ld [hl+], a
+            or 8
+            ld [hl+], a
+            inc c
+            ld a, c
+            cp 7
+            jr nz, .e
+            pop hl
             ret
 
 ; the page: the picture window (0,0,20,14), the values (0,14,20,4)
@@ -1160,5 +1208,6 @@ bs_t:       ds 1
 st_ent:     ds 3
 st_np:      ds 1
 st_pg:      ds 1
-st_nl:       ds 1
 st_row:     ds 1
+st_x:       ds 1
+st_at:      ds 1

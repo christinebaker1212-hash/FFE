@@ -182,24 +182,176 @@ def paginate(paras, width):
     return [[(r[0], r[1]) for r in p] for p in pages]
 
 
+UP_WHITE, UP_LABEL, UP_YELLOW, UP_GREEN, UP_GREY, UP_RED = 1, 2, 3, 4, 5, 6     # ui.s palettes
+RIGHT = 0x80                    # (a segment's attribute: x is its right edge)
+EL_ORDER = ('fire', 'ice', 'lightning', 'wind', 'earth', 'holy', 'dark')
+# the elements' glyphs (our own drawing: FF3 has no element icons), 8 x 8, and their colours
+EL_GLYPH = {
+    'fire': ((31, 15, 5), ["...#....", "..##....", "..###.#.", ".#####..", ".##.###.", "###.###.", ".#####..", "..###..."]),
+    'ice': ((17, 27, 31), ["...#....", "#..#..#.", ".#.#.#..", "..###...", "#######.", "..###...", ".#.#.#..", "#..#..#."]),
+    'lightning': ((31, 28, 7), ["....##..", "...##...", "..##....", ".######.", "....##..", "...##...", "..##....", ".#......"]),
+    'wind': ((15, 28, 17), ["........", ".####...", "#....#..", "..###.#.", ".#...#..", "..##.#..", "....#...", "........"]),
+    'earth': ((25, 18, 11), ["........", "...##...", "..####..", ".###.##.", "######.#", "#.######", "########", "........"]),
+    'holy': ((31, 31, 25), ["...#....", "...#....", "#######.", "...#....", "...#....", "...#....", "...#....", "........"]),
+    'dark': ((23, 15, 31), ["..###...", ".##.....", "##......", "##......", "##......", ".##.....", "..###...", "........"]),
+}
+ST_WORDS = {'poison': 'Poison', 'blind': 'Blind', 'mini': 'Mini', 'silence': 'Silence', 'toad': 'Toad',
+            'stone': 'Stone', 'death': 'Death', 'paralysis': 'Paralysis', 'sleep': 'Sleep',
+            'confusion': 'Confusion', 'gradual-stone': 'Slow stone'}
+DROP_W = (48, 48, 48, 48, 24, 24, 12, 4)    # FF3's drop table (btlwin.s drop_t), of 256
+STEAL_W = (48, 48, 48, 112)                 # Steal (btlact2.s act_steal), of 256
+EL_X0, EL_DX, EL_ROW = 8, 21, 3             # the element row: glyph sprites on row 3, marks on row 4
+
+
+def el_tiles():
+    """7 sprite tiles (GB 2bpp: colour 3 the glyph, colour 1 its shadow down-right) and 7 OBJ palettes"""
+    tiles, pals = bytearray(), bytearray()
+    for e in EL_ORDER:
+        (r, g, b), rows = EL_GLYPH[e]
+        px = [[0] * 9 for _ in range(9)]
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch == '#':
+                    px[y + 1][x + 1] = px[y + 1][x + 1] or 1
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch == '#':
+                    px[y][x] = 3
+        for y in range(8):
+            lo = sum(1 << (7 - x) for x in range(8) if px[y][x] & 1)
+            hi = sum(1 << (7 - x) for x in range(8) if px[y][x] & 2)
+            tiles += bytes([lo, hi])
+        for c in ((0, 0, 0), (0, 0, 3), (12, 12, 12), (r, g, b)):
+            v = c[0] | c[1] << 5 | c[2] << 10
+            pals += bytes([v & 255, v >> 8])
+    return bytes(tiles), bytes(pals)
+
+
+def fix(b):
+    """codes the small font draws: FF3's $C9 apostrophe as ours"""
+    return bytes(0xC0 if c == 0xC9 else c for c in b)
+
+
+def ab_codes(rom, x):
+    raw = text.raw_string(rom, 'names8800', 0xC8 + x)
+    return fix(bytes(c for c in raw if c >= 0x50))
+
+
+def data_pages(rom, m, width):
+    """the monster's data pages: [(flags, [(row, x, attr, codes)])]; flags bit 0: the element row"""
+    r = rom.b(0x30, 0x8000 + 16 * m, 16)
+    f = facts(rom, m)
+    enc = text.encode
+    pct = lambda v: enc('%d%%' % int(v + 0.5))
+    a = []
+    for k, e in enumerate(EL_ORDER):
+        bit = EL[e]
+        mk, col = (('Weak', UP_GREEN) if f['weak'] & bit else ('Abs', UP_RED) if f['absorb'] & bit else
+                   ('Res', UP_GREY) if f['resist'] & bit else ('-', UP_WHITE))
+        cx = EL_X0 + k * EL_DX + 9
+        a.append((EL_ROW + 1, cx - width(enc(mk)) // 2, col, enc(mk)))
+    hits = f['hits']
+    a.append((6, 8, UP_LABEL, enc('Attack')))
+    att = '%d hit%s' % (hits, '' if hits == 1 else 's')
+    sts = [ST_WORDS[k] for k in ('poison', 'blind', 'mini', 'silence', 'toad', 'stone', 'death', 'paralysis',
+                                  'sleep', 'confusion', 'gradual-stone') if k in f['st']]
+    if sts and width(enc(att + ', ' + ', '.join(sts))) <= 152 - 56:
+        a.append((6, 56, UP_WHITE, enc(att + ', ' + ', '.join(sts))))
+        row = 7
+    else:
+        a.append((6, 56, UP_WHITE, enc(att)))
+        row = 7
+        if sts:
+            a.append((7, 56, UP_WHITE, enc(', '.join(sts))))
+            row = 8
+    cp = rom.b(0x39, 0xB2AE + m, 1)[0]
+    a.append((row, 8, UP_LABEL, enc('Capacity')))
+    a.append((row, 152, UP_WHITE | RIGHT, enc(str(cp))))
+    row += 2
+    rate = r[3]
+    sc = list(rom.b(0x30, 0x9200 + 8 * r[14], 8))
+    boss = rom.b(0x2E, 0x8B00 + m, 1)[0] >> 5 == 6
+    a.append((row, 8, UP_LABEL, enc('Uses')))
+    if not rate:
+        a.append((row, 40, UP_WHITE, enc('Fight only')))
+    elif boss:
+        a.append((row, 40, UP_WHITE, enc('In this order, %d%% of turns' % rate)))
+        for k, x in enumerate(sc):
+            rr, cx = row + 1 + k // 2, 8 + (k % 2) * 72
+            a.append((rr, cx, UP_YELLOW, enc(str(k + 1))))
+            nmc = ab_codes(rom, x)
+            assert width(nmc) <= 64, 'strategy: monster $%02X: %r too wide for two columns' % (m, nmc)
+            a.append((rr, cx + 8, UP_WHITE, nmc))
+    else:
+        agg = {}
+        for x in sc:
+            key = ab_codes(rom, x)
+            agg[key] = agg.get(key, 0) + rate / 8
+        rows = sorted(agg.items(), key=lambda t: -t[1]) + [(enc('Fight'), 100 - rate)]
+        for k, (nmc, v) in enumerate(rows):
+            a.append((row + 1 + k, 16, UP_WHITE, nmc))
+            a.append((row + 1 + k, 152, UP_YELLOW | RIGHT, pct(v)))
+    assert max(s_[0] for s_ in a) <= 16, 'strategy: monster $%02X: its data page runs past row 16' % m
+    pages = [(1, a)]
+    items = rom.b(0x10, 0x9B80 + 8 * (r[15] & 0x1F), 8)
+
+    def block(label, ws):
+        agg = {}
+        for i, w in zip(items, ws):
+            agg[i] = agg.get(i, 0) + w
+        out = [(label, None)]
+        for i, w in sorted(agg.items(), key=lambda t: -t[1]):
+            nmc = fix(text.item_name(rom, i).lstrip(b'\xff'))
+            assert 16 + width(nmc) + 4 <= 152 - width(pct(w * 100 / 256)), 'strategy: %r too wide' % nmc
+            out.append((nmc, pct(w * 100 / 256)))
+        return out
+    b_, row = [], 3
+    for blk in (block('Drops', DROP_W), block('Steal', STEAL_W)):
+        if b_ and row + len(blk) - 1 > 16:
+            pages.append((0, b_))
+            b_, row = [], 3
+        for k, (nmc, v) in enumerate(blk):
+            if v is None:
+                b_.append((row, 8, UP_LABEL, enc(nmc)))
+            else:
+                b_.append((row, 16, UP_WHITE, nmc))
+                b_.append((row, 152, UP_YELLOW | RIGHT, v))
+            row += 1
+        row += 1
+    pages.append((0, b_))
+    return pages
+
+
+def page_bytes(flags, segs):
+    b = bytearray([flags])
+    for row, x, attr, codes in segs:
+        assert sum(1 for c in codes if 0x50 <= c < 0x80) <= 4
+        b += bytes([row, x, attr]) + codes + b'\0'
+    return bytes(b + b'\xff')
+
+
 def build(rom, width, bank0):
+    """every monster's pages after its picture: its data pages (from the ROM), then its strategy (if any)"""
     nm = names(rom)
     seen = set()
-    entries = {}
+    strat = {}
     for page, m, body, claims in S.ENTRIES:
         assert m not in seen, 'strategy: monster $%02X twice' % m
         seen.add(m)
         check(rom, page, m, claims, facts(rom, m))
-        pages = paginate([(0, wrap(encode(body, nm, page), width))], width)
-        assert len(pages) <= 9, 'strategy: page %d: %d pages' % (page, len(pages))
-        b = bytearray([len(pages)])
-        for p in pages:
-            b.append(len(p))
-            for col, ln in p:
-                b += bytes([col]) + ln + b'\0'
-        entries[m] = bytes(b)
-    banks = {bank0: bytearray(0x300)}
+        strat[m] = paginate([(0, wrap(encode(body, nm, page), width))], width)
+    entries = {}
+    for m in range(N_MON):
+        pages = [page_bytes(fl, sg) for fl, sg in data_pages(rom, m, width)]
+        for p in strat.get(m, []):
+            pages.append(page_bytes(0, [(3 + k, 8, UP_WHITE, ln) for k, (col, ln) in enumerate(p)]))
+        assert len(pages) <= 8, 'strategy: monster $%02X: %d pages' % (m, len(pages))
+        entries[m] = bytes([len(pages)]) + b''.join(pages)
+    tiles, pals = el_tiles()
+    banks = {bank0: bytearray(0x400)}
     idx = banks[bank0]
+    idx[EL_TILES - 0x4000:EL_TILES - 0x4000 + len(tiles)] = tiles
+    idx[EL_PALS - 0x4000:EL_PALS - 0x4000 + len(pals)] = pals
     bank, data = bank0, banks[bank0]
     for m in sorted(entries):
         e = entries[m]
@@ -212,6 +364,11 @@ def build(rom, width, bank0):
     for b in banks.values():
         b.extend(bytes(0x4000 - len(b)))
     return banks, {m: e[0] for m, e in entries.items()}
+
+
+N_MON = 0xE7                    # FF3's monsters $00-$E6 (bst.s BS_N)
+EL_TILES = 0x4300               # (STR_BANK0: the element glyphs' tiles, 7 x 16)
+EL_PALS = 0x4380                #   their OBJ palettes, 7 x 8
 
 
 if __name__ == '__main__':
