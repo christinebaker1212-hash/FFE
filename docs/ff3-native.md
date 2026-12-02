@@ -1056,3 +1056,19 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   - The Bestiary code (owner, 2026-12-02: Up Up Up Down Down Down Left Left Left Right Right Right on the Bestiary's
     list, `bst.s bs_kfeed`): every monster marked as met in the Bestiary's cart RAM record ($AE00, its check redone;
     kept for all files), FF3's magic sound, the list drawn again (1/231 -> 231/231); listed for Lot Check.
+  - Owner (2026-12-02): songs skipping in battle; KO'd members gaining EXP and healed by Potions.
+    - Music: the timer counts ticks at the NES's 60.0988 Hz, the sound plays them at the line handler's sound point
+      once a frame (59.73 Hz). Every 2.7 s the tick's moment passes the sound point, and the few lines of jitter there
+      (heavier when battle actions start) gave 0, 2, 0, 2 sound frames for ~25 frames: the music stuttering in bursts.
+      Measured with test counters in SameBoy (frames 87-116, 253-277, 414-438, ... of a battle). Now `snd.s snd_dq`
+      keeps a one-tick buffer (the count -1 to 2, snd_tv bits 0-1 = count + 1): one sound frame each frame, a tick
+      early when it is late, a second one only when a whole tick is spare. 4000 battle frames: 3972 frames of one, 20
+      single catch-ups (one each ~160 frames, as the two rates need), no tick lost. The LCD-off path (the timer plays
+      at once) leaves none pending.
+    - EXP: `btlwin.s` - the results window's snapshot (`rs_snap`, FF1's [18, 46]) had been put between FF3's member
+      offset and its dead / stone test (35/BD9B), so the test read a stat byte and KO'd members gained EXP (and could
+      level up). The offset is read again. Checked: members KO'd mid-battle keep their EXP, the others gain it.
+    - Potions: not reproduced. FF3's own rules are in place and checked in SameBoy: in battle every item but Phoenix
+      Down (and Soft on stone) goes through 35/A3D7, which drops dead / stone targets (a Potion on a KO'd member: no
+      effect, HP stays 0); in the field the Item menu says "It wouldn't have any effect." for a KO'd member (pre-battle
+      KO and KO in battle both tried). Asked the owner where it happened.

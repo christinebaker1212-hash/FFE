@@ -95,7 +95,7 @@ snd_frame:  ld a, [snd_on]
 
 ; the timer (FF1's [30]): the music at the NES's 60.0988 Hz, not the GB's 59.73 (8192 Hz / 136.31:
 ; TMA 120, one count more when the fraction carries - 5/16 a tick, snd_tv bits 4-7 by adds of 80).
-; The timer only counts the ticks (snd_tv bits 0-1, two at most); the sound itself still runs at the
+; The timer only counts the ticks (snd_tv bits 0-1: the count + 1, -1 to 2); the sound itself still runs at the
 ; line handler's sound point (text.s stat_isr, line 47; wipe.s during the encounter transition), once
 ; for each tick counted - now and then twice - so nothing new interrupts the frame: run from the timer
 ; at any line, a sound frame (up to 76 lines with the gradient's line interrupts) ran into the V-Blank
@@ -116,15 +116,19 @@ snd_tmr:    push af
             ldh a, [rLCDC]
             bit 7, a
             jr z, .now
-            ld a, [hl]
+            ld a, [hl]                      ; (the count + 1: at most 2 ticks pending)
             and 3
-            cp 2
+            cp 3
             jr nc, .x
             inc [hl]
 .x:         pop hl
             pop af
             reti
-.now:       ei
+.now:       ld a, [hl]                      ; (none pending when the LCD comes back: not one ahead,
+            and $F0                         ;   which would skip the first frame's step)
+            or 1
+            ld [hl], a
+            ei
             push bc
             push de
             call snd_frame
@@ -133,13 +137,24 @@ snd_tmr:    push af
             pop hl
             pop af
             ret
+; the sound point's frame of sound (text.s stat_isr; wipe.s): one tick a frame, up to one early (the
+; count then -1), a second one only when a whole tick is spare. The ticks come at 60.0988 Hz, the
+; frames at 59.73: each 2.7 s the tick's moment passes the sound point, and the frames' few lines of
+; jitter there gave 0, 2, 0, 2 ticks for ~25 frames - the music stuttering in bursts (owner, 2026-12-02:
+; songs skipping in battle). Now jitter is absorbed: one catch-up every 2.7 s, as the rates need.
 snd_dq:     ld hl, snd_tv
             ld a, [hl]
             and 3
-            ret z
+            ret z                           ; (one ahead already)
             dec [hl]
             call snd_frame
-            jr snd_dq
+            ld hl, snd_tv
+            ld a, [hl]
+            and 3
+            cp 2
+            ret c
+            dec [hl]                        ; (a whole tick spare: caught up)
+            jp snd_frame
 
 ; play song A (FF3: $7F43 = A, $7F42 = 1; the driver takes the song's bank when it starts it)
 snd_song:   ld [S43], a
@@ -1913,7 +1928,7 @@ o_lastv:    ds 4
 section wram, $C3E7
 snd_zmb:    ds 1                            ; 1: zombie-mode volume steps work (cfgs.s boot_snd)
 section wram, $C30F
-snd_tv:     ds 1                            ; bits 0-1: ticks counted; bits 4-7: the fraction
+snd_tv:     ds 1                            ; bits 0-1: the ticks counted + 1 (snd_dq); bits 4-7: the fraction
 
 section wram, $C3A0
 o_per:      ds 4                            ; the pulses' NES periods (CH1, CH2)

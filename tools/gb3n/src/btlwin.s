@@ -275,7 +275,9 @@ victory:    xor a
 .its:       call rs_show
 .chr:       call chr_ofs                    ; each living member
             call rs_snap                    ; (what it has now: rs_lv shows what rose)
-            inc a
+            ld a, [BZ + $5F]                ; (the offset again: rs_snap left a stat in A, so the
+            inc a                           ;   dead / stone test read the wrong byte and KO'd
+                                            ;   members gained EXP - owner, 2026-12-02)
             ld c, a
             ld a, $5B
             call zpy
