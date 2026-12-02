@@ -87,6 +87,9 @@ or_kon:     ld a, [or_kn]
             ld a, [CF_CODE]
             or $C0
             ld [CF_CODE], a
+            call fcall                      ; (kept in the cartridge's record: every file, Extras)
+            db BEST_BANK
+            dw gx_save
             ld a, SFX_OK
             call sfx_play
 .tk:        xor a

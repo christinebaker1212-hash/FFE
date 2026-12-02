@@ -31,8 +31,13 @@ section bank TITLE_BANK, $4000
 ; ==== from the boot
 t_boot:     call t_logo                     ; SquareSoft (the FF I-II cartridge's logo)
             call t_prologue                 ; FF2's card and prophecy (A pages, START skips)
-            call t_title                    ; the title: A = 0 New Game, 1 Continue
-            and a
+            call t_title                    ; the title: A = 0 New Game, 1 Continue, 2 Extras
+.x:         cp 2
+            jr nz, .nx
+            FAR BEST_BANK, ex_open          ; Extras (its only door), then the title again
+            call t_tback
+            jr .x
+.nx:        and a
             jp z, t_new
             FAR UI_BANK, sus_check          ; a suspend point: continue from it?
             jr nc, t_menu
@@ -131,7 +136,9 @@ t_read:     FAR UI_BANK, sram_on
             jp rec_mend
 
 ; the load menu: four files (sharing their frames), New Game below
-t_ldraw:    FAR UI_BANK, scr_new
+t_ldraw:    ld hl, t_ngw
+t_ldrw:     push hl                         ; (HL: the bottom window's word)
+            FAR UI_BANK, scr_new
             ld a, low(t_fcol)               ; (each file in its own window colour, FF1's rule)
             ld [scr_hk], a
             ld a, high(t_fcol)
@@ -157,7 +164,7 @@ t_ldraw:    FAR UI_BANK, scr_new
             ld bc, 0 * 256 + 14             ; New Game
             ld de, 20 * 256 + 4
             FAR UI_BANK, win
-            ld hl, t_ngw
+            pop hl
             ld bc, 24 * 256 + 15
             ld a, S_GOLD
             call t_tx
@@ -243,6 +250,54 @@ t_file:     ld [t_m], a
             ld a, S_DIM
             FAR UI_BANK, tx
             ret
+; Extras' party (the Arena, the Boss Rush, the Ribbon): the four files, A on one in use loads it (nothing
+; of it written back unless the Ribbon is taken); carry when B
+t_pick:     FAR UI_BANK, sv_scan
+            ld a, [sv_k]
+            and 3
+            ld [t_k], a
+            ld hl, t_pkw
+            call t_ldrw
+.in:        call t_lhand
+            call wait_frame
+            ld a, [pad_new]
+            ld b, a
+            bit 1, b
+            jr nz, .b
+            bit 0, b
+            jr nz, .a
+            ld a, [t_k]
+            bit 7, b
+            jr z, .u
+            inc a
+.u:         bit 6, b
+            jr z, .s
+            dec a
+.s:         and 3
+            ld hl, t_k
+            cp [hl]
+            jr z, .in
+            ld [hl], a
+            ld a, SFX_MOVE
+            call sfx_play
+            jr .in
+.a:         ld a, [t_k]
+            rrca
+            rrca
+            ld l, a
+            ld h, high(SV_SUMMARY)
+            ld a, [hl]
+            cp 1
+            jr nz, .err
+            ld a, SFX_OK
+            call sfx_play
+            call t_read
+            and a
+            ret
+.err:       call snd_err
+            jr .in
+.b:         scf
+            ret
 t_lhand:    ld a, [t_k]
             cp 4
             ld c, 15 * 8 - 4
@@ -312,6 +367,7 @@ t_new:      ld hl, save_page                ; (00/8AE0 -> $6000, 00/8AC0 -> $604
             ld bc, $100
             xor a
             call memset
+            FAR BEST_BANK, gx_apply         ; (the cartridge's record: monsters met, codes, ...)
             call t_names
             ld hl, save_page + $1C2         ; the fourth's name is the guest's too ($6276)
             ld de, save_page + $276
@@ -829,7 +885,8 @@ tt_row:     push bc
 ; (the screen scrolled; the window hides its wrap round the 256-pixel map), FINAL drawn in, the
 ; underline drawn left to right, the (c) line and New Game / Continue (greyed with nothing to
 ; continue); A or START chooses. -> A = 0 New Game, 1 Continue; the LCD off, the menus' state back
-t_title:    call ti_cls
+t_title:    call tt_song                    ; (the prologue's song under the title, also when START
+            call ti_cls                     ;   skipped the intro before it began)
             xor a
             ld [menu_snd], a
             call tt_load
@@ -912,63 +969,57 @@ t_title:    call ti_cls
             pop bc
             dec c
             jr nz, .ul
-            FAR UI_BANK, sv_scan            ; something to continue: a file or a suspend point
-            ld c, 0
-            ld hl, SV_SUMMARY
-            ld b, 4
-.f:         ld a, [hl]
-            cp 1
-            jr nz, .f1
-            inc c
-.f1:        ld de, 64
-            add hl, de
-            dec b
-            jr nz, .f
-            push bc
-            FAR UI_BANK, sus_check
-            pop bc
-            jr nc, .ns
-            inc c
-.ns:        ld a, c
-            ld [tt_ok], a
+            call tt_scan
             ld b, TT_CP
             ld hl, TT_MAP
             call tt_row
-            ld b, TT_MN0
-.mn:        ld hl, TT_MAP
-            ld a, b
-            cp TT_CROW
-            jr nz, .mr
-            ld a, [tt_ok]
-            and a
-            jr nz, .mr
-            ld hl, TT_CGREY - 20 * TT_CROW  ; (greyed: nothing to continue)
-.mr:        call tt_row
-            inc b
-            ld a, b
-            cp TT_MN1
-            jr nz, .mn
+            call tt_mrows
             ld a, [tt_ok]                   ; the hand: Continue when there is something
             and a
             jr z, .k
             ld a, 1
 .k:         ld [tt_k], a
+; the menu: New Game, Continue (greyed with nothing to continue), and one further down a page with
+; Extras alone (docs/gb-title-screen.md "Extras"); A / START picks -> A = tt_k
+tt_menu:
 .mh:        call tt_hand
 .ml:        call wait_frame
             ld a, [pad_new]
             ld b, a
             and PAD_A | PAD_START
             jr nz, .go
-            ld a, b
-            and PAD_UP | PAD_DOWN
+            ld a, [tt_ok]                   ; C = the last choice on the first page
+            and a
+            jr z, .c
+            ld a, 1
+.c:         ld c, a
+            ld a, [tt_k]
+            bit 7, b
+            jr nz, .dn
+            bit 6, b
             jr z, .ml
-            ld a, [tt_ok]
+            cp 2                            ; up: from Extras back to the first page's last
+            jr z, .up2
             and a
             jr z, .ml
-            ld a, [tt_k]
-            xor 1
+            dec a
+            jr .mv
+.up2:       ld a, c
             ld [tt_k], a
-            ld a, SFX_MOVE
+            call tt_mrows
+            jr .snd
+.dn:        cp 2                            ; down: past the last choice, the Extras page
+            jr z, .ml
+            cp c
+            jr z, .dn2
+            inc a
+            jr .mv
+.dn2:       ld a, 2
+            ld [tt_k], a
+            call tt_xrows
+            jr .snd
+.mv:        ld [tt_k], a
+.snd:       ld a, SFX_MOVE
             call sfx_play
             jr .mh
 .go:        ld a, SFX_OK
@@ -990,6 +1041,122 @@ t_title:    call ti_cls
             ld [scr_quiet], a               ; (the next screen fades in)
             ld a, [tt_k]
             ret
+; something to continue (a file or a suspend point) -> tt_ok; the cartridge's Extras record brought up
+; to date (best.s gx_sync)
+tt_scan:    FAR UI_BANK, sv_scan
+            ld c, 0
+            ld hl, SV_SUMMARY
+            ld b, 4
+.f:         ld a, [hl]
+            cp 1
+            jr nz, .f1
+            inc c
+.f1:        ld de, 64
+            add hl, de
+            dec b
+            jr nz, .f
+            push bc
+            FAR UI_BANK, sus_check
+            pop bc
+            jr nc, .ns
+            inc c
+.ns:        ld a, c
+            ld [tt_ok], a
+            FAR BEST_BANK, gx_sync
+            ret
+; the menu's rows: New Game / Continue (Continue greyed with nothing to continue)
+tt_mrows:   ld b, TT_MN0
+.mn:        ld hl, TT_MAP
+            ld a, b
+            cp TT_CROW
+            jr nz, .mr
+            ld a, [tt_ok]
+            and a
+            jr nz, .mr
+            ld hl, TT_CGREY - 20 * TT_CROW  ; (greyed: nothing to continue)
+.mr:        call tt_row
+            inc b
+            ld a, b
+            cp TT_MN1
+            jr nz, .mn
+            ret
+; the prologue's song (FF2's song 1, 0E/B906) unless it is playing (asked again it would stop)
+tt_song:    ld a, [MW + $25]
+            cp 1
+            ret z
+            ld a, $41
+            ld [MZ + $E0], a
+            ret
+; the menu's rows with Extras alone
+tt_xrows:   ld b, TT_MN0
+.l:         ld hl, TT_XM - 20 * TT_MN0
+            call tt_row
+            inc b
+            ld a, b
+            cp TT_MN1
+            jr nz, .l
+            ret
+; back from Extras: the finished title drawn at once (no slide) and faded in, the Extras page, the
+; title's song again if the Sound Test changed it
+t_tback:    FAR UI_BANK, fade_out
+            ld b, $FF
+            FAR UI_BANK, hand_at
+            call wait_frame
+            ld hl, pal_buf                  ; (the menus' palette 0, put back after the title)
+            ld de, ti_pal
+            ld bc, 8
+            call memcpy
+            call ti_loff
+            xor a
+            ld [gr_cur], a
+            ld [gr_next], a                 ; (the LCD switched on takes it: none here)
+            ld [menu_snd], a
+            ldh [rSCX], a
+            ldh [rSCY], a
+            ld [scx_v], a
+            ld [scy_v], a
+            ld hl, oam_buf                  ; (no sprites but the hand)
+            ld bc, 160
+            xor a
+            call memset
+            ldh a, [is_cgb]                 ; (the Color: attributes all palette 0)
+            and a
+            jr z, .nc
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, $9800
+            ld bc, $400
+            xor a
+            call memset
+            xor a
+            ldh [rVBK], a
+.nc:        call tt_load
+            ld hl, TT_MAP
+            call tt_map
+            call tt_scan
+            call tt_xrows
+            call tt_pal
+            ld a, 4
+            ld [fade_lv], a
+            ld a, %00110110
+            ld [dmg_b0], a
+            call sgb_menu
+            call pal_upd
+            call pal_send
+            ld a, 167
+            ldh [rWX], a
+            ld a, $83                       ; LCD on (the menus' LCDC: the hand's 8 x 8 sprites)
+            ldh [rLCDC], a
+            call tt_song
+            ld a, 2
+            ld [tt_k], a
+            call tt_hand
+            ld a, 3                         ; fade in
+.fi:        call tt_lv
+            dec a
+            cp $FF
+            jr nz, .fi
+            jp tt_menu
 ; row B of the map at HL (bank TT_BANK) -> ti_sl (20 bytes)
 tt_row0:    ld h, 0
             ld l, b
@@ -1059,12 +1226,15 @@ tt_frame:   ld a, [ti_k]
             sub b
 .w:         ld [ti_t], a
             ret
-; the hand beside New Game / Continue
+; the hand beside New Game / Continue / Extras
 tt_hand:    ld a, [tt_k]
             and a
             ld bc, (TT_NX - 18) * 256 + TT_NY - 4
             jr z, .h
+            dec a
             ld bc, (TT_CX - 18) * 256 + TT_CY - 4
+            jr z, .h
+            ld bc, (TT_XX - 18) * 256 + TT_XY - 4
 .h:         FAR UI_BANK, hand_at
             ret
 
@@ -1648,6 +1818,7 @@ t_ending:   ld sp, $E000
 .end:       call wait_frame
             jr .end
 t_dash:     db @"-", 0
+t_pkw:      db @"Whose party?", 0
 t_span:     db @"MMMMMMMMMM", 0
 t_sel0:     db @"SELECT: a b c", 0
 t_sel1:     db @"SELECT: A B C", 0
@@ -1689,7 +1860,8 @@ t_wait:     push de
 ; 9999 and max MP up to 999 (FF2's caps), HP / MP no more than their maximum, a dead member at 0 HP,
 ; a present member at 0 HP dead (FF2 marks the dead at 0 HP); without the Konami Code's mark the LCD
 ; colours Default (FF1's rule: the option is hidden then)
-rec_mend:   ld a, [CF_CODE]
+rec_mend:   FAR BEST_BANK, gx_apply         ; (the cartridge's record: monsters met, codes, ...)
+            ld a, [CF_CODE]
             bit 6, a
             jr nz, .lc
             xor a

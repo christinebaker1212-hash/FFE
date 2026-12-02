@@ -1,4 +1,5 @@
-; FF2 native engine: Extras (bank 1). Our own code, the approved mock-up's Extras with FF1's extras:
+; FF2 native engine: Extras' RAM. Our own code, the approved mock-up's Extras with FF1's extras, opened
+; only from the title screen (one further down than its last choice: docs/gb-title-screen.md "Extras"):
 ; the Sound Test (FF2's 31 songs from the user's ROM through the native driver, src/snd.s), the
 ; Bestiary and the Arena (with the battle); settings live in Config only. Up / down choose, A, B back.
 ; Two more once earned: Codes (the Sound Test code: gil / growth multipliers, no encounters) and
@@ -25,9 +26,3 @@ ex_f:       ds 2            ; frames at a battle's start
 ex_i:       ds 1            ; the Boss Rush's battle
 rw_n:       ds 1            ; Rewards: rows shown
 rw_ids:     ds 3
-
-section bank 1, $7E80
-extras_run: call fcall
-            db BEST_BANK
-            dw ex_main
-            ret

@@ -9,7 +9,7 @@ PAD_RIGHT  = $10
 PAD_LEFT   = $20
 PAD_UP     = $40
 PAD_DOWN   = $80
-MM_CMDS    = 9
+MM_CMDS    = 8              ; (Extras: from the title screen only)
 
 section wram, $D580
 mm_k:       ds 1            ; member being drawn
@@ -68,11 +68,7 @@ menu_main:  ld a, 1
             jr nz, .ns
             call save_run
             jr .re
-.ns:        cp 8                            ; Extras
-            jr nz, .nx
-            call extras_run
-            jr .re
-.nx:        cp 1                            ; Magic
+.ns:        cp 1                            ; Magic
             jr z, .who
             cp 2                            ; Equip
             jr z, .who
@@ -252,15 +248,15 @@ mm_draw:    call scr_new
             ld d, 12
             ld e, 18
             call win
-            ld b, 12
+            ld b, 12                        ; commands (rows 1-8)
             ld c, 0
             ld d, 8
-            ld e, 11
+            ld e, 10
             call win
-            ld b, 12
-            ld c, 11
+            ld b, 12                        ; play time, gil, words
+            ld c, 10
             ld d, 8
-            ld e, 7
+            ld e, 8
             call win
             xor a
             ld [mm_k], a

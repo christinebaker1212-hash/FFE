@@ -10,6 +10,10 @@ Owner's decisions (2026-12-02, binding for FF1, FF2 and FF3):
 - **The prologue plays before the title** (not after New Game): **A** shows the rest of a page that
   is still fading in, and on a whole page turns to the next; **START skips** the whole prologue
   straight to the title.
+- **Extras are opened only from the title** (owner, 2026-12-02, all three games): one press further
+  down than the menu's last choice turns the menu into a page showing only **"Extras"**; ↑ goes back
+  to New Game / Continue; A opens Extras. This is the **only** way into Extras: any other entry (a
+  main-menu command, a title-screen key, a menu item) is removed. See §5.6.
 - **Game art may live in the repo** (owner, 2026-12-02). The title art is extracted once from the
   cartridge into `tools/gbtitle/art/` and committed; each game's build lays it out.
 
@@ -25,15 +29,19 @@ same in FF1 (`tools/gbn`) and FF3 (its GBC port), and the spec any change to FF2
 | 1 | SquareSoft | the logo, centred, faded in from black (Color / SGB) or white (plain Game Boy), held, faded out | A or START: fade out early | 16 + 150 + 16 frames |
 | 2 | The game's own opening card (optional, per game) | FF2: its staff card (0F/F476: typed letter by letter, each letter rolling down into its cell with the rest of the row rolling along) | START: straight to the title; any button ends the card's hold | ~600 frames + hold 540 |
 | 3 | Prologue | the game's prologue, a paragraph a page, lines fading in two at a time; the page waits for A | A: whole page now / next page; START: to the title | 63 frames per pair of lines |
-| 4 | Title | FINAL slides in from the right and FANTASY <n> from the left (64 frames, eased), the underline draws left to right (20 frames), the © line and the menu appear | ↑ ↓ choose; A or START picks | — |
+| 4 | Title | FINAL slides in from the right and FANTASY <n> from the left (64 frames, eased), the underline draws left to right (20 frames), the © line and the menu appear | ↑ ↓ choose; ↓ past the last choice: the Extras page; A or START picks | — |
 | 5 | → New Game | the game's New Game (party / names) | | |
 | 5 | → Continue | the game's suspend prompt, then its file screen | | |
+| 5 | → Extras | Extras (no file loaded: the cartridge's record, §5.6); B back to the title, drawn at once (no slide), faded in, on the Extras page | | |
 
 All of 1–4 is on one blue screen: there is no LCD-off between them, so no white flash on the
 Color. The LCD goes off once, in V-Blank, when the title hands over (step 5).
 
 Music: silent for 1–2 (FF2's card is silent on the NES), the game's prologue song from 3, carried
-through the title into the file screen / New Game without a restart.
+through the title into the file screen / New Game without a restart. **The prologue song plays
+under the title** (owner, 2026-12-02): when START skipped the prologue before its song began, the
+title starts it; back from Extras it starts again only if the Sound Test changed it (asking a song
+that is already playing would stop it in FF2's driver: check the current song first).
 
 ---
 
@@ -189,22 +197,64 @@ the same tiles read right everywhere:
 5. **The underline**, a cell a frame from the left (20 frames).
 6. Something to continue? A file in use (the save summaries) or a suspend point. Then the © row and
    the menu rows (Continue's row from the greyed copy when there is nothing).
-7. **The menu:** the hand on Continue when there is something to continue, else on New Game (it
-   cannot move then); ↑ ↓ swap with the move sound; A or START picks with the confirm sound.
+7. **The menu:** the hand on Continue when there is something to continue, else on New Game; ↑ ↓
+   move with the move sound (no wrap); **↓ on the last choice** (Continue, or New Game when Continue
+   is greyed) redraws the three menu rows from the composer's `extras_rows` ("Extras" alone at
+   y = (Y_NEW + Y_CONT) / 2 = 112, in the menu words' column) with the hand beside it; **↑ there**
+   redraws New Game / Continue with the hand on the last choice; ↓ on Extras does nothing. A or
+   START picks with the confirm sound.
 8. **Hand-over:** fade out (the menus' `fade_out`), hand hidden, LCD off in V-Blank, the menus'
    Color palette 0 put back, the renderer's tile checks cleared (`tsum`: the screen tiles hold the
-   title's now), `scr_quiet` 0 so the next screen fades in. Returns 0 New Game / 1 Continue.
+   title's now), `scr_quiet` 0 so the next screen fades in. Returns 0 New Game / 1 Continue /
+   2 Extras.
 
 ### 5.5 Boot order (FF2's `t_boot`)
 
 ```
 t_boot:  call t_logo        ; SquareSoft
          call t_prologue    ; card + prophecy (START returns early)
-         call t_title       ; A = 0 New Game, 1 Continue
-         and a
+         call t_title       ; A = 0 New Game, 1 Continue, 2 Extras
+.x:      cp 2
+         jr nz, .nx
+         FAR BEST_BANK, ex_open   ; Extras (no file: the cartridge's record)
+         call t_tback       ; the finished title at once, faded in, Extras page -> A
+         jr .x
+.nx:     and a
          jp z, t_new        ; the game's New Game
          ...                ; the suspend prompt, then the file screen (t_menu)
 ```
+
+### 5.6 Extras from the title
+
+Extras used to show the loaded file's data (monsters met, codes, rewards, best times) and fight with
+its party. From the title no file is loaded, so:
+
+- **The cartridge's record** (FF2: `GX`, cart RAM bank 0 `$BE00`, 25 bytes: `'X' '2'`, the 16 bytes
+  of monsters met, the codes byte, the rewards byte (bit 1 gold windows), the Boss Rush's best time
+  (3), a 16-bit sum of the 23 bytes before; RAM enabled only around each access). Per game, put it
+  in free cart RAM outside the files, the suspend point and any scratch areas, with a mark and a sum.
+- `gx_sync` (every time the title's menu appears): every file in use and the suspend point add their
+  monsters met to the record; a record not there yet (the first boot after the update) starts from
+  them — their codes OR'd, gold windows if any file had them, the first best time found.
+- `gx_view` (Extras opening, and after each of its screens): the save page and native part cleared
+  (no party, default Config, default window colour), then the record copied in. Extras' screens run
+  unchanged on that.
+- `gx_apply` (a file or suspend point loaded, New Game): the record's monsters OR'd into the file's,
+  its codes, gold windows and best time taken. So a code found or the Bestiary completed in Extras
+  counts in every file.
+- `gx_save` (each of Extras' screens closing, saving, suspending, a code entered in game such as
+  FF1's Konami Code): the native part's monsters OR'd into the record, its codes / gold windows /
+  best time written.
+- **A party when one is needed** (Arena, Boss Rush, a reward put in a bag): a file list like the
+  load screen's with "Whose party?" in the bottom window; A on a file in use loads it (`t_read`),
+  B goes back. The fight keeps nothing (the save page restored after it, as before); a reward item
+  is put in that file's bag and the file is saved (`sv_write`), once per file.
+- Gold windows become a flag in the record (`cf_rgb` returns gold while it is set) instead of
+  rewriting the file's window colour; choosing a colour in Config clears it.
+- **Back to the title:** fade out, LCD off in V-Blank, the title drawn whole (tiles, map, the menu
+  rows from `extras_rows`), Color attributes cleared, `gr_cur` **and `gr_next` cleared** (the LCD
+  switch-on hands `gr_next` to the gradient: the last menu's gradient would play over the title),
+  the title's palette at fade level 4, LCD on, the song checked, faded in, hand on Extras.
 
 ---
 
@@ -224,15 +274,24 @@ t_boot:  call t_logo        ; SquareSoft
   suspend point: Continue opens that screen.
 - Check FF1's extras on the title it replaced: "Bestiary Complete" and the gold SGB border once the
   Bestiary is complete (item 73) must move to this title (e.g. a line under the menu and the gold
-  border), and the Extras (Sound Test / Bestiary / Arena / Boss Rush) need a way in — a third menu
-  word "Extras" under Continue at y 136 would collide with the © line: put the © line at y 136 and
-  Extras at y 128 only after measuring; or open Extras with SELECT on the title. Ask the owner.
+  border).
+- **Extras:** FF1 has them on its old title ("Extras" there, docs/ff1-native.md item 33/73) — remove
+  that entry and any other; the only door is §5.6's Extras page. FF1's record holds its Bestiary
+  (128 monsters, plus the Dawn of Souls page's met bits when the GBA ROM is given), the Sound Test
+  code's flags, gold windows, the Boss Rush's best time; the Arena and the Boss Rush take a party
+  from §5.6's file list (FF1's three files). The Collector's Ring stays Cornelia's greeter's (it is
+  in the game, not in Extras).
 
 ### FF2 (`tools/gb2n`, done)
 
 - `tools/gb2n/build.py` `title_art` (bank 60), `tools/gb2n/src/title.s` (`t_logo`, `t_title`,
   `ti_*` prologue), checked 2026-12-02 on Color, plain Game Boy, Super Game Boy with the strict
   SameBoy checker 0 from power-on through New Game.
+- Extras (2026-12-02): `tt_menu` / `tt_xrows` / `t_tback` / `t_pick` in `title.s`; the record
+  (`gx_*`, `ex_open`, `ex_keep`, `ex_pty`) in `best.s`; "Extras" taken off the main menu (8 commands:
+  the command window 10 rows, the time / gil / words window below it 8 rows). Checked: Extras page
+  both ways, Extras without a file, Bestiary from the record, an Arena fight from the title with a
+  file's party, back to the title, Continue, the main menu.
 
 ### FF3 (GBC only)
 
@@ -242,6 +301,8 @@ t_boot:  call t_logo        ; SquareSoft
 - Prologue: FF3's own opening text (the crystal's monologue) with the same paging and fades.
 - The Color allows smoother touches if the owner wants them (e.g. the logo faded from the blue with
   palette steps instead of only sliding); keep the same layout and timing otherwise.
+- Extras: only through §5.6's page; if the FF3 port grows Extras elsewhere (a main-menu item, a
+  title key), they move here.
 
 ---
 
@@ -269,7 +330,10 @@ t_boot:  call t_logo        ; SquareSoft
 2. Strict checker 0 for each run of §7.
 3. The title's tiles ≤ 224, FINAL and FANTASY never sharing a tile row (the composer asserts both).
 4. The wrap: shots of slide frames 0–20 show no FANTASY pixels at the right edge.
-5. After the hand-over the next screen's tiles are clean (no title tiles in menus: the renderer's
+5. The Extras page: ↓ from the last choice with and without a file, ↑ back, Extras opened, each of
+   its screens, the party list (B and a file), back to the title (no gradient over it, the song
+   playing), then New Game and Continue from there.
+6. After the hand-over the next screen's tiles are clean (no title tiles in menus: the renderer's
    cache was cleared) and the Color's palette 0 is the menus' again.
 
 ---

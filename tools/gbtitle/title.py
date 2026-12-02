@@ -9,6 +9,9 @@ compose(numeral, glyph) -> dict:
              the map rows each part uses (r1 exclusive)
   cont_grey  20 bytes: the "Continue" row with the greyed tiles (no file to continue)
   menu_xy    ((x, y) New Game, (x, y) Continue): the words' first pixel, for the hand
+  extras_rows the menu rows (rows['menu']) with "Extras" alone: one further down than the last choice
+             the menu shows this page instead (docs/gb-title-screen.md "Extras")
+  extras_xy  (x, y) of "Extras" (the hand)
   spr_tiles  the "FINAL" word as 8 x 16 sprites: 8 columns x 3 rows, 2 tiles each (index 3 white)
   spr_xy     (x, y) of the word's top left when landed (sprite k: column k % 8, row k // 8)
   fantasy_x  the "FANTASY <numeral>" line's left pixel when landed
@@ -26,6 +29,7 @@ ART2IDX = [2, 3, 0, 1]                      # art index (blue, white, grey, red)
 GREY_IDX = 0                                # a greyed word: dark grey letters
 # layout (pixels): the screen 160 x 144; parts on whole tile rows so they can be shown in stages
 Y_FINAL, Y_FANTASY, Y_UNDER, Y_NEW, Y_CONT, Y_COPY = 8, 56, 98, 104, 120, 136
+Y_EXTRAS = (Y_NEW + Y_CONT) // 2           # "Extras" alone, centred in the menu block
 UNDER_W = 140
 
 
@@ -106,6 +110,11 @@ def compose(n, glyph):
     grey = scr.copy()
     m = cont_c >= 0
     grey[Y_CONT:Y_CONT + 8, mx:][m[:, :160 - mx]] = GREY_IDX
+    xpage = scr.copy()                                 # the Extras page: the menu rows blank, "Extras"
+    xpage[Y_NEW:Y_CONT + 8, :] = 2
+    ext_c, _ = text_px('Extras', glyph, 3)
+    m = ext_c >= 0
+    xpage[Y_EXTRAS:Y_EXTRAS + 8, mx:][m[:, :160 - mx]] = 3
     # the SquareSoft screen
     logo = np.full((144, 160), 2, np.uint8)
     sq = art('squaresoft')
@@ -127,6 +136,7 @@ def compose(n, glyph):
         return out
     title_map = tmap(scr)
     gmap = tmap(grey)
+    xmap = tmap(xpage)
     logo_map = tmap(logo)
     assert len(tiles) <= 224, 'title tiles: %d' % len(tiles)
     rows = dict(final=(Y_FINAL // 8, (Y_FINAL + 40 + 7) // 8), fantasy=(Y_FANTASY // 8, (Y_FANTASY + 40 + 7) // 8),
@@ -144,6 +154,7 @@ def compose(n, glyph):
             st += tile_of(spr[16 * r + 8 * half:16 * r + 8 * half + 8, 8 * c:8 * c + 8])
     return dict(tiles=b''.join(tiles), logo_map=bytes(logo_map), title_map=bytes(title_map), rows=rows,
                 cont_grey=bytes(gmap[20 * cr:20 * cr + 20]), menu_xy=((mx, Y_NEW), (mx, Y_CONT)),
+                extras_rows=bytes(xmap[20 * rows['menu'][0]:20 * rows['menu'][1]]), extras_xy=(mx, Y_EXTRAS),
                 spr_tiles=bytes(st), spr_xy=(fx, Y_FINAL), fantasy_x=fanx, colours=COLOURS)
 
 

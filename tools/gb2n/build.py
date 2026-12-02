@@ -491,6 +491,7 @@ def title_art(rom, fbanks):
     add('TT_LOGO', d['logo_map'])
     add('TT_MAP', d['title_map'])
     add('TT_CGREY', d['cont_grey'])
+    add('TT_XM', d['extras_rows'])                         # the menu rows with "Extras" alone
     add('TT_SPR', d['spr_tiles'])
     N = 64                                                 # the slide: 64 frames, eased out
     fx, fy = d['spr_xy']
@@ -504,7 +505,7 @@ def title_art(rom, fbanks):
                 TT_FR0=r['final'][0], TT_FR1=r['final'][1], TT_FN0=r['fantasy'][0], TT_FN1=r['fantasy'][1],
                 TT_UL=r['underline'][0], TT_CP=r['copyright'][0], TT_MN0=r['menu'][0], TT_MN1=r['menu'][1],
                 TT_CROW=cy // 8, TT_NX=nx, TT_NY=ny, TT_CX=cx, TT_CY=cy, TT_WY=r['fantasy'][0] * 8,
-                TT_FANX=d['fantasy_x'])
+                TT_FANX=d['fantasy_x'], TT_XX=d['extras_xy'][0], TT_XY=d['extras_xy'][1])
     return bytes(blob), cons
 
 def intro_source(rom, g, widths, paras, codes):
@@ -686,7 +687,7 @@ def strings_source(section=True):
     out += 'yn_words: db %s\n' % choices(0x18)          # Yes / No
     out += 'fa_words: db %s\n' % choices(0x15, True)    # the airship's four places
     out += 'mm_words:\n'                     # the field menu's commands, one after another
-    for v in ('Items', 'Magic', 'Equip', 'Status', 'Words', 'Order', 'Config', 'Save', 'Extras'):
+    for v in ('Items', 'Magic', 'Equip', 'Status', 'Words', 'Order', 'Config', 'Save'):   # (Extras: from the title only)
         out += '    db %s, 0\n' % ', '.join('$%02X' % b for b in ff2_codes(v, enc))
     return out
 

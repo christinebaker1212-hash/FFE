@@ -149,6 +149,9 @@ sv_addr:    add a, a
 ; FF2's check bytes in the save page (fix:DA8F: $62FE = $5A, $62FF = the sum of the page with
 ; $62FF = 0, inverted), the native mark and sum, then file A written
 sv_write:   push af
+            call fcall                      ; (this file's monsters, codes and best time into the
+            db BEST_BANK                    ;   cartridge's record: the title's Extras)
+            dw gx_save
             ld hl, save_page + $2FF
             ld [hl], 0
             dec hl
@@ -619,7 +622,10 @@ sus_run:    call scr_new
             jr z, .w
             ret
 ; the game -> the suspend point
-sus_write:  call sram_on
+sus_write:  call fcall                      ; (as a save: into the cartridge's record)
+            db BEST_BANK
+            dw gx_save
+            call sram_on
             ld hl, save_page
             ld de, SUS
             ld bc, $400

@@ -592,17 +592,250 @@ ex_main:    ld a, 1
             and a
             jr nz, .n0
             call snt_run
-            jr ex_main
+            jr .k
 .n0:        cp 3
             jr nc, .n3
-            dec a                           ; Bestiary (0), Arena (1)
-            call bst_run
-            jr ex_main
+            dec a                           ; Bestiary (0), Arena (1: a file's party first)
+            jr z, .b
+            call ex_pty
+            jr c, ex_main
+            ld a, 1
+.b:         call bst_run
+            jr .k
 .n3:        jr nz, .n4
             call cd_run
-            jr ex_main
+            jr .k
 .n4:        call rw_run
+.k:         call ex_keep
             jr ex_main
+
+; ---- Extras from the title (its only door, docs/gb-title-screen.md "Extras"): no file is loaded, so
+; Extras shows the cartridge's own record (GX, cartridge RAM bank 0 $BE00): every monster met in any
+; file or the suspend point, the codes, the gold windows and the Boss Rush's best time. A file loads
+; it (gx_apply: rec_mend, New Game); saving, suspending and the Konami Code write back (gx_save).
+; Layout: 'X' '2', met (16), CF_CODE, rewards (bit 1 gold windows), the best time (3), a 16-bit sum of
+; the 23 bytes before. RAM enabled only around each access (Lot Check).
+GX         = $BE00
+
+; the title's Extras: the cartridge's record as the native part, no party
+ex_open:    call gx_sync
+            call gx_view
+            FAR UI_BANK, cf_apply
+            jp ex_main
+; after each of Extras' screens: whatever changed into the record, then the record shown again
+ex_keep:    call gx_save
+            call gx_view
+            FAR UI_BANK, cf_apply
+            ret
+; a file's party for the Arena / Boss Rush / the Ribbon (the title's file list): carry when none chosen
+ex_pty:     FAR TITLE_BANK, t_pick
+            ret c
+            FAR UI_BANK, cf_apply           ; (the file in its own colours)
+            and a
+            ret
+
+; every file in use and the suspend point into the record (the title: SV_SUMMARY scanned); a record
+; not there yet starts from them (their codes, gold windows, the first best time)
+gx_sync:    FAR UI_BANK, sus_check
+            ld a, 0
+            rla
+            push af
+            FAR UI_BANK, sram_on
+            ld c, 0
+            call gx_ok
+            jr z, .f
+            call gx_zero
+            inc c
+.f:         ld e, 0
+.fl:        ld a, e
+            rrca
+            rrca
+            ld l, a
+            ld h, high(SV_SUMMARY)
+            ld a, [hl]
+            cp 1
+            jr nz, .nx
+            ld a, e
+            add a, a
+            add a, a
+            add a, $A3
+            ld h, a
+            push de
+            call gx_src
+            pop de
+.nx:        inc e
+            ld a, e
+            cp 4
+            jr nz, .fl
+            pop af
+            and a
+            jr z, .s
+            ld h, high($B300)               ; (the suspend point's native part: save.s SUS + $300)
+            call gx_src
+.s:         call gx_seal
+            FAR UI_BANK, sram_off
+            ret
+; H = a source's native part ($xx00, RAM on), C = 1 when the record starts from the sources
+gx_src:     ld l, $80
+            push bc
+            call gx_or
+            pop bc
+            ld a, c
+            and a
+            ret z
+            ld l, low(CF_CODE)
+            ld a, [hl+]
+            ld b, a
+            ld a, [GX + 18]
+            or b
+            ld [GX + 18], a
+            ld a, [hl+]
+            and 2
+            ld b, a
+            ld a, [GX + 19]
+            or b
+            ld [GX + 19], a
+            ld a, [GX + 20]
+            ld b, a
+            ld a, [GX + 21]
+            or b
+            ld b, a
+            ld a, [GX + 22]
+            or b
+            ret nz
+            ld a, [hl+]
+            ld [GX + 20], a
+            ld a, [hl+]
+            ld [GX + 21], a
+            ld a, [hl]
+            ld [GX + 22], a
+            ret
+; the record as the native part (save page and native part cleared first: no party, default Config)
+gx_view:    ld hl, save_page
+            ld bc, $400
+            xor a
+            call memset
+            FAR UI_BANK, sram_on
+            call gx_ok
+            jr nz, .x
+            ld hl, GX + 2
+            ld de, BST_SEEN
+            ld bc, 16
+            call memcpy
+            ld a, [GX + 18]
+            ld [CF_CODE], a
+            ld a, [GX + 19]
+            and 2
+            ld [CF_RWD], a
+            ld hl, GX + 20
+            ld de, CF_RUSH
+            ld bc, 3
+            call memcpy
+.x:         FAR UI_BANK, sram_off
+            ret
+; the native part into the record: its monsters added, its codes, gold windows and best time kept
+gx_save:    FAR UI_BANK, sram_on
+            call gx_ok
+            call nz, gx_zero
+            ld hl, BST_SEEN
+            call gx_or
+            ld a, [CF_CODE]
+            ld [GX + 18], a
+            ld a, [CF_RWD]
+            and 2
+            ld [GX + 19], a
+            ld hl, CF_RUSH
+            ld de, GX + 20
+            ld bc, 3
+            call memcpy
+            call gx_seal
+            FAR UI_BANK, sram_off
+            ret
+; a file just loaded (or a new game): the record's monsters added, its codes, gold windows, best time
+gx_apply:   FAR UI_BANK, sram_on
+            call gx_ok
+            jr nz, .x
+            ld hl, GX + 2
+            ld de, BST_SEEN
+            ld b, 16
+.o:         ld a, [de]
+            or [hl]
+            ld [de], a
+            inc hl
+            inc de
+            dec b
+            jr nz, .o
+            ld a, [GX + 18]
+            ld [CF_CODE], a
+            ld a, [GX + 19]
+            and 2
+            ld b, a
+            ld a, [CF_RWD]
+            and 1
+            or b
+            ld [CF_RWD], a
+            ld hl, GX + 20
+            ld de, CF_RUSH
+            ld bc, 3
+            call memcpy
+.x:         FAR UI_BANK, sram_off
+            ret
+; HL = 16 bytes of monsters met: added into the record's
+gx_or:      ld de, GX + 2
+            ld b, 16
+.l:         ld a, [de]
+            or [hl]
+            ld [de], a
+            inc hl
+            inc de
+            dec b
+            jr nz, .l
+            ret
+; Z when the record is whole (RAM on)
+gx_ok:      ld a, [GX]
+            cp $58
+            ret nz
+            ld a, [GX + 1]
+            cp $32
+            ret nz
+            push bc
+            call gx_sum
+            pop bc
+            ld a, [GX + 23]
+            cp e
+            ret nz
+            ld a, [GX + 24]
+            cp d
+            ret
+; DE = the sum of the record's first 23 bytes
+gx_sum:     ld hl, GX
+            ld de, 0
+            ld b, 23
+.l:         ld a, [hl+]
+            add a, e
+            ld e, a
+            jr nc, .n
+            inc d
+.n:         dec b
+            jr nz, .l
+            ret
+gx_seal:    ld a, $58
+            ld [GX], a
+            ld a, $32
+            ld [GX + 1], a
+            call gx_sum
+            ld a, e
+            ld [GX + 23], a
+            ld a, d
+            ld [GX + 24], a
+            ret
+gx_zero:    ld hl, GX
+            ld b, 25
+            xor a
+.l:         ld [hl+], a
+            dec b
+            jr nz, .l
+            ret
 
 ; the items shown: the three, Codes once the code is found, Rewards once every monster is met
 ex_list:    ld hl, ex_ids
@@ -1033,32 +1266,27 @@ rw_run:     ld hl, rw_ids
             call tb_a
             and a
             jr nz, .n0
+            call ex_pty                     ; (a file's party)
+            jr c, .dr
             call rush_go
+            call ex_keep
             jr .dr
 .n0:        dec a
             jr nz, .n1
-            call rw_isg                     ; gold windows on / off
-            jr nz, .gon
-            ld a, [CF_FLAGS]
-            and $7F
-            ld [CF_FLAGS], a
-            jr .gx
-.gon:       ld a, [CF_FLAGS]
-            or $80
-            ld [CF_FLAGS], a
-            ld a, GOLD_R
-            ld [CF_WR], a
-            ld a, GOLD_G
-            ld [CF_WG], a
-            ld a, GOLD_B
-            ld [CF_WB], a
-.gx:        FAR UI_BANK, cf_apply
+            ld hl, CF_RWD                   ; gold windows on / off (cf_rgb; a colour chosen in Config
+            ld a, [hl]                      ;   ends them)
+            xor 2
+            ld [hl], a
+            call gx_save
+            FAR UI_BANK, cf_apply
             ld a, SFX_OK
             call sfx_play
             ld a, 2
             ld [scr_quiet], a
             jr .dr
-.n1:        ld a, [CF_RWD]                  ; the Ribbon, once, into the bag
+.n1:        call ex_pty                     ; the Ribbon, once a file, into its bag (the file saved)
+            jr c, .dr
+            ld a, [CF_RWD]
             bit 0, a
             jr nz, .no
             ld hl, save_page + $60
@@ -1070,30 +1298,21 @@ rw_run:     ld hl, rw_ids
             dec b
             jr nz, .f
 .no:        call snd_err
-            jr .l
+            jr .rb
 .put:       ld [hl], GIFT_ITEM
             ld hl, CF_RWD
             set 0, [hl]
+            ld a, [t_k]
+            FAR UI_BANK, sv_write
             ld a, SFX_OK
             call sfx_play
-            ld a, 2
-            ld [scr_quiet], a
+.rb:        call ex_keep
             jr .dr
 
 ; Z when the windows are gold
-rw_isg:     ld a, [CF_FLAGS]
-            bit 7, a
-            jr z, .no
-            ld a, [CF_WR]
-            cp GOLD_R
-            ret nz
-            ld a, [CF_WG]
-            cp GOLD_G
-            ret nz
-            ld a, [CF_WB]
-            cp GOLD_B
-            ret
-.no:        or 1
+rw_isg:     ld a, [CF_RWD]
+            cpl
+            and 2
             ret
 
 rw_draw:    ld hl, rw_ttl

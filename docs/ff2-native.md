@@ -753,3 +753,23 @@ Audit of FF2's code against the list (status before this work; "has" = already i
 - Fixed on the way: the title's row copy returned with BC used up (the slide hung).
 - Checked from power-on with the strict SameBoy checker 0 on Color, plain Game Boy and Super Game Boy: the whole
   sequence, START during the card, A through every prophecy page, New Game into naming.
+
+### Extras only from the title (owner, 2026-12-02; all three games)
+- One press further down than the title menu's last choice (Continue, or New Game when Continue is greyed) turns the
+  menu into a page with "Extras" alone (composed by `tools/gbtitle` as `extras_rows`, y 112); up goes back; A opens
+  Extras. It is the only door: "Extras" is gone from the main menu (8 commands; the command window 10 rows, the
+  time / gil / words window 8 rows; bank 1's `extras_run` removed).
+- No file is loaded at the title, so Extras show the cartridge's record (`best.s` `gx_*`, cart RAM bank 0 $BE00 with a
+  mark and a sum): monsters met in every file and the suspend point (brought up to date whenever the title's menu
+  shows), the codes, gold windows, the Boss Rush's best time. A file loaded or a New Game takes the record's monsters,
+  codes, gold windows and best time; saving, suspending and the Konami Code on Order write back. The first boot after
+  the update builds the record from the files (their codes OR'd, the first best time).
+- The Arena, the Boss Rush and the Ribbon ask "Whose party?" (the four files; B back): the fight keeps nothing as
+  before; the Ribbon goes into that file's bag and the file is saved (once a file). Gold windows are a flag (`cf_rgb`
+  returns gold while set); choosing a colour in Config ends them.
+- Back from Extras the title is drawn whole at once and faded in, the hand on Extras. The prologue's song plays under
+  the title (also when START skipped the prologue before it began) and starts again after the Sound Test changed it.
+  Fixed on the way: the menus' last gradient played over the title (the LCD switch-on hands `gr_next` to the gradient).
+- Checked from power-on, strict SameBoy checker 0 on Color, plain Game Boy and Super Game Boy: the page both ways,
+  Extras with no file, the picker, back to the title, New Game; with a file (Color): the Bestiary from the record (its
+  met monsters), an Arena fight with the file's party to the end and back, Continue, the main menu without Extras.
