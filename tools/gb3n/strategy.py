@@ -6,7 +6,7 @@ place of the site's marks), and every claim an entry makes is checked against th
 records 30/8000, their special-attack scripts 30/9200, item sets 10/9B80): the build stops on a mismatch.
 
 Layout: the small font (ui.width) in lines of 144 pixels (the window's cells 1-18), at most 4 icons a line
-(ui.s u_text); the text, then "Note: ..." and the credit as paragraphs of their own (label colour). Pages
+(ui.s u_text). No credit line in the game (owner, 2026-12-02: docs/credits.md keeps it). Pages
 hold up to MAX_LINES lines and as many text tiles as the menus' pool leaves beside the header (ui.s
 U_NPOOL); a page break falls between paragraphs or sentences where it can, never leaving a lone line.
 
@@ -59,7 +59,7 @@ def facts(rom, m):
     else:
         sts = {k for k, v in ST1.items() if st & v}
     items = rom.b(0x10, 0x9B80 + 8 * (r[15] & 0x1F), 8)
-    return dict(hp=r[1] | r[2] << 8, weak=r[5], resist=r[11] & ~r[5] & 0xFE,
+    return dict(hits=rom.b(0x30, 0x9000 + 3 * r[9], 1)[0], hp=r[1] | r[2] << 8, weak=r[5], resist=r[11] & ~r[5] & 0xFE,
                 absorb=(r[11] & ~r[5] & 0xFE) if r[13] & 1 else 0, st=sts,
                 casts={attack_name(rom, x) for x in sc} if r[3] else set(),
                 drops=[plain(text.item_name(rom, i)) for i in items])
@@ -73,7 +73,11 @@ def check(rom, page, m, claims, f):
               'undead': lambda: f['weak'] & 0x80, 'st': lambda: v in f['st'], 'nost': lambda: not f['st'],
               'casts': lambda: v in f['casts'], 'nocast': lambda: not f['casts'],
               'drop': lambda: v in f['drops'], 'steal': lambda: v in f['drops'][:4]}
-        if c.startswith('hp<'):
+        if c.startswith('hp='):
+            good = f['hp'] == int(c[3:])
+        elif c.startswith('hits='):
+            good = f['hits'] == int(c[5:])
+        elif c.startswith('hp<'):
             good = f['hp'] < int(c[3:])
         elif c.startswith('hp>'):
             good = f['hp'] > int(c[3:])
@@ -182,15 +186,11 @@ def build(rom, width, bank0):
     nm = names(rom)
     seen = set()
     entries = {}
-    for page, m, body, note, claims in S.ENTRIES:
+    for page, m, body, claims in S.ENTRIES:
         assert m not in seen, 'strategy: monster $%02X twice' % m
         seen.add(m)
         check(rom, page, m, claims, facts(rom, m))
-        paras = [(0, wrap(encode(body, nm, page), width))]
-        if note:
-            paras.append((1, wrap(encode('Note: ' + note, nm, page), width)))
-        paras.append((1, wrap(encode(S.CREDIT, nm, page), width)))
-        pages = paginate(paras, width)
+        pages = paginate([(0, wrap(encode(body, nm, page), width))], width)
         assert len(pages) <= 9, 'strategy: page %d: %d pages' % (page, len(pages))
         b = bytearray([len(pages)])
         for p in pages:
@@ -225,11 +225,8 @@ if __name__ == '__main__':
     if len(sys.argv) > 1:
         m = int(sys.argv[1], 0)
         nm = names(rom)
-        for page, mm, body, note, claims in S.ENTRIES:
+        for page, mm, body, claims in S.ENTRIES:
             if mm == m:
-                paras = [(0, wrap(encode(body, nm, page), ui.width))]
-                if note: paras.append((1, wrap(encode('Note: ' + note, nm, page), ui.width)))
-                paras.append((1, wrap(encode(S.CREDIT, nm, page), ui.width)))
-                for k, p in enumerate(paginate(paras, ui.width)):
+                for k, p in enumerate(paginate([(0, wrap(encode(body, nm, page), ui.width))], ui.width)):
                     print('--- page', k + 1)
                     for col, ln in p: print('%s %3d %s' % ('*' if col else ' ', cells(ln, ui.width), text.decode(ln)))

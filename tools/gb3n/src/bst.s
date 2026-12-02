@@ -707,7 +707,10 @@ st_scr:     call oam_hide
             call u_fstr
             ld bc, $0101
             call u_text
-            ld a, UP_LABEL                  ; "n/m"
+            ld a, [st_np]                   ; "n/m" (only with more than one page)
+            cp 2
+            jr c, .one
+            ld a, UP_LABEL
             ld [u_pal], a
             ld hl, mn_buf
             ld a, [st_pg]
@@ -722,7 +725,7 @@ st_scr:     call oam_hide
             ld bc, $1301
             ld hl, mn_buf
             call u_textr
-            ld hl, st_ent + 1               ; past the page count and the pages before
+.one:       ld hl, st_ent + 1               ; past the page count and the pages before
             ld a, [hl+]
             ld h, [hl]
             ld l, a
