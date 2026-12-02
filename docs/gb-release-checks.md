@@ -331,7 +331,7 @@ Found and fixed:
 Result: 0 findings and VRAM / OAM checker 0 on every run after the fixes.
 
 ## FF3 native build: hidden features (4.3, 2026-12-02)
-Two player-reachable hidden features, as FF1's (game features, not debug code; to be listed on a submission
+Three player-reachable hidden features, two of them as FF1's (game features, not debug code; to be listed on a submission
 sheet; `tools/gb3n/src/kn.s`):
 - the Konami Code on the Order screen (Up Up Down Down Left Right Left Right B A): the file is marked (FF3's
   unused save byte $6015) and Config's Game page shows EXP / Gil / Capacity multipliers (Normal, 2X, 4X, 8X,
@@ -340,6 +340,9 @@ sheet; `tools/gb3n/src/kn.s`):
   go to 128X, Config shows No Encounters (random battles off, story battles kept), and the main menu's Save
   works on every map, the exact place kept with the file (cart RAM $B800 + $80 file, with its own sum, valid
   only with the file it was saved with).
+- the Bestiary code (owner, 2026-12-02: Up Up Up Down Down Down Left Left Left Right Right Right on the
+  Bestiary's list): every monster marked as met (cart RAM $AE00 with its check; kept for all files), FF3's
+  magic sound; the last Right is used up. Checked: 1/231 -> 231/231, the record and its check byte, pages open.
 Checked in SameBoy with the strict checker on (0): code entry, Config's rows, a battle at 12X / 4X / 2X (EXP
 12 -> 144 a member, levels 1 -> 4 in one battle), Save in Altar Cave, a soft reset, the code played, a file
 without the codes loaded (both marks), the saved file resumed on its square, 300 steps on the world map and in a

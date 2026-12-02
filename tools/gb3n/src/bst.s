@@ -394,13 +394,19 @@ bs_open:    call bs_load
             xor a
             ld [bs_cur], a
             ld [bs_top], a
+            ld [kn_st], a                   ; (the Bestiary code from its start: bs_kfeed)
 .re:        call bs_scr
             call u_flush
             call u_fadein
 .l:         call .h
             call wait_vbl
             call u_keys
-            ld a, [m_new]
+            call bs_kfeed
+            jr nc, .k
+            call bs_scr                     ; (the code: every monster met, the list again)
+            call u_flush
+            jr .l
+.k:         ld a, [m_new]
             bit 1, a
             jr nz, .x
             bit 0, a
@@ -473,6 +479,82 @@ bs_open:    call bs_load
             ld c, a
             ld b, 7
             jp u_hand
+; the Bestiary code (owner, 2026-12-02): Up Up Up Down Down Down Left Left Left Right Right Right on the
+; list marks every monster as met (cart RAM BS_AT, kept for all files; FF3's magic sound). m_new as the list
+; should act on it (the last Right used up); carry once the code is complete (kn_st: the keys matched - free
+; here, the Order screen's Konami Code sets it from its start too)
+BS_CODE:    db $40, $40, $40, $80, $80, $80, $20, $20, $20, $10, $10, $10
+bs_kfeed:   ld a, [m_new]
+            and a
+            ret z                           ; (carry clear)
+            ld b, a
+            ld a, [kn_st]
+            ld e, a
+            ld d, 0
+            ld hl, BS_CODE
+            add hl, de
+            ld a, b
+            cp [hl]
+            jr nz, .miss
+            inc e
+            ld a, e
+            ld [kn_st], a
+            cp 12
+            ccf
+            ret nc                          ; (not yet: the key acts as usual)
+            xor a
+            ld [kn_st], a
+            ld [m_new], a
+            call bx_on                      ; all BS_N bits, the header and the check
+            ld hl, BS_AT
+            ld a, $42
+            ld [hl+], a
+            ld a, $45
+            ld [hl+], a
+            ld bc, $2000                    ; (B = 32 bytes, C = the bits still to set)
+            ld c, BS_N
+            ld d, 0                         ; (the sum)
+.b:         ld a, c
+            cp 8
+            jr c, .part
+            ld a, $FF
+            jr .w
+.part:      ld e, a                         ; (the last byte: its low C bits; then none)
+            xor a
+            inc e
+            jr .pe
+.pl:        scf
+            rla
+.pe:        dec e
+            jr nz, .pl
+.w:         ld [hl+], a
+            add a, d
+            ld d, a
+            ld a, c
+            sub 8
+            jr nc, .c
+            xor a
+.c:         ld c, a
+            dec b
+            jr nz, .b
+            ld a, d
+            cpl
+            ld [hl], a
+            call bx_off
+            call bs_load
+            ld a, $A3
+            ld [S49], a
+            scf
+            ret
+.miss:      ld a, b                         ; (a key off the code: from the start; an Up begins it
+            cp $40                          ;   again)
+            ld a, 0
+            jr nz, .z
+            inc a
+.z:         ld [kn_st], a
+            and a                           ; (carry clear)
+            ret
+
 ; every pool tile missing from both VRAM banks: the page's picture went straight into VRAM bank 1 ($8700
 ; on) over the pool, and tiles drawn again with the pixels U_BUF holds are not marked - the list came back
 ; with picture bits in a row's numbers and dashes

@@ -1053,3 +1053,6 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     (FF3 levels a member once a battle). Fixed on the way: the Sound Test opened on a file's Gil + 1 (xm_song
     shares $DFB1 with svm.s's SVB). No LCD colour row or LCD colour modes in FF3 (owner, 2026-12-02: "I don't
     want that LCD row ... We'll leave it at this").
+  - The Bestiary code (owner, 2026-12-02: Up Up Up Down Down Down Left Left Left Right Right Right on the Bestiary's
+    list, `bst.s bs_kfeed`): every monster marked as met in the Bestiary's cart RAM record ($AE00, its check redone;
+    kept for all files), FF3's magic sound, the list drawn again (1/231 -> 231/231); listed for Lot Check.
