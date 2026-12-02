@@ -243,6 +243,38 @@ def ab_codes(rom, x):
     return fix(bytes(c for c in raw if c >= 0x50))
 
 
+_ORDER = {}
+
+
+def in_order(rom):
+    """the monsters that use their script in order (31/A866: battles whose count byte, 2E/8000 + 2 id + 1, has
+    bit 6 set - FF3's boss battles), and are met in no random encounter (the groups the world maps and dungeon
+    maps use: 2E/9D40, 2E/9CF0, 2E/9D00, 2E/92F0; 8 battle ids a group at 2E/94F0, + 256 outside world 0)"""
+    if id(rom) in _ORDER:
+        return _ORDER[id(rom)]
+    bt, st, cn = rom.b(0x2E, 0x8000, 0x400), rom.b(0x2E, 0x8400, 0x600), rom.b(0x2E, 0x8A00, 0x100)
+
+    def mons(i):
+        c = bt[2 * i + 1]
+        ms, cnt = st[6 * bt[2 * i] + 2:6 * bt[2 * i] + 6], cn[4 * (c & 0x3F):4 * (c & 0x3F) + 4]
+        return {ms[k] for k in range(4) if cnt[k]}, bool(c & 0x40)
+    sets, one = rom.b(0x2E, 0x94F0, 0x800), rom.b(0x2E, 0x9D40, 16)
+    reach = set()
+    for g, offs in ([(g, (0,)) for g in list(one[0:2]) + list(rom.b(0x2E, 0x9CF0, 16))] +
+                    [(g, (256,)) for g in list(one[2:6]) + list(rom.b(0x2E, 0x9D00, 64))] +
+                    [(g, (0, 256)) for g in rom.b(0x2E, 0x92F0, 0x200)]):
+        reach |= {b + o for b in sets[8 * g:8 * g + 8] for o in offs}
+    flagged, rnd = set(), set()
+    for i in range(512):
+        ms, f = mons(i)
+        if f:
+            flagged |= ms
+        elif i in reach:
+            rnd |= ms
+    _ORDER[id(rom)] = flagged - rnd
+    return _ORDER[id(rom)]
+
+
 def data_pages(rom, m, width):
     """the monster's data pages: [(flags, [(row, x, attr, codes)])]; flags bit 0: the element row"""
     r = rom.b(0x30, 0x8000 + 16 * m, 16)
@@ -276,11 +308,10 @@ def data_pages(rom, m, width):
     row += 2
     rate = r[3]
     sc = list(rom.b(0x30, 0x9200 + 8 * r[14], 8))
-    boss = rom.b(0x2E, 0x8B00 + m, 1)[0] >> 5 == 6
     a.append((row, 8, UP_LABEL, enc('Uses')))
     if not rate:
         a.append((row, 40, UP_WHITE, enc('Fight only')))
-    elif boss:
+    elif m in in_order(rom) and len(set(sc)) > 1:
         a.append((row, 40, UP_WHITE, enc('In this order, %d%% of turns' % rate)))
         for k, x in enumerate(sc):
             rr, cx = row + 1 + k // 2, 8 + (k % 2) * 72

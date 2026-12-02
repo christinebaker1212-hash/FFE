@@ -81,8 +81,14 @@ the user's ROM at build time (`tools/gb3n/strategy.py data_pages`); spell and it
 - **Uses** (owner: "there are enemies that will use far more attacks than that. Plan for that"): a monster that
   never uses a special attack shows "Fight only". Ordinary monsters: one line per attack with its chance per turn,
   rate x (its script entries / 8), then Fight (Kumkum: Breakga, Thundaga, Death 20%, Blizzaga, Firaga 10%, Fight
-  20%). Bosses (graphics class 6) use their script in order: "In this order, N% of turns" and the 8 numbered
-  steps in two columns. The page is checked at build time to stay inside the window.
+  20%). A monster uses its script in order only in battles whose count byte (2E/8000 + 2 id + 1) has bit 6 set
+  (FF3's boss battles: 31/A866 after the flags are rotated), so `strategy.py in_order` reads the battle table: in
+  order = met in such a battle and in no random encounter (the groups the world maps and dungeon maps use). Those
+  get "In this order, N% of turns" and the 8 numbered steps in two columns, unless the script is one attack eight
+  times (order changes nothing: plain lines as above). Ten bosses have a mixed script in order (Unne among
+  them). A first version used the picture size (graphics class 6) and was wrong both ways
+  (Vulcan shown in order, Unne at random); checked against the event battles (F7 xx) of the listing's event dump.
+  The page is checked at build time to stay inside the window.
 - **Drops**: the chance a defeated monster leaves each item, as FF3's victory code does it (35/BC7E): first a roll
   of random 0..6 (fix:FBEF, rounded) below the top three bits of record byte 15 (21 / 64 / 107 / 149 / 192 / 235 /
   256 of 256; 0 = never), then the eight slots of 10/9B80 + 8 x (byte 15 & $1F) at 48/48/48/48/24/24/12/4 of 256.

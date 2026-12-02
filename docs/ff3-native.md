@@ -1041,4 +1041,6 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     then the 8 slots; 184 monsters never drop) and Steal (the item a successful Steal takes). Everything decided:
     docs/bestiary-strategy.md "Data pages". Fixed on the way: a dark ghost under the fire glyph (the glyphs had used
     OAM 0-6, which ul.s outlines as a member picture); the strategy checker now knows a monster with roll 0 never
-    drops (entry 19's drop sentence went; entry 18's "and bows": FF3's bows have no element).
+    drops (entry 19's drop sentence went; entry 18's "and bows": FF3's bows have no element); the script shown in
+    order only for monsters met in FF3's boss battles (battle count byte bit 6) and in no random encounter (the
+    first version went by picture size: Vulcan shown in order, Unne and nine other bosses at random).
