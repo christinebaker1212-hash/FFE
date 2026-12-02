@@ -335,7 +335,7 @@ Two player-reachable hidden features, as FF1's (game features, not debug code; t
 sheet; `tools/gb3n/src/kn.s`):
 - the Konami Code on the Order screen (Up Up Down Down Left Right Left Right B A): the file is marked (FF3's
   unused save byte $6015) and Config's Game page shows EXP / Gil / Capacity multipliers (Normal, 2X, 4X, 8X,
-  12X; Capacity 255 at most, as FF3's);
+  12X; Capacity 255 at most, as FF3's; no LCD colour row, unlike FF1's: owner, 2026-12-02);
 - the Sound Test code (songs 1 9 9 2 1 1 2 4 played in a row), then a file loaded: both marks; the multipliers
   go to 128X, Config shows No Encounters (random battles off, story battles kept), and the main menu's Save
   works on every map, the exact place kept with the file (cart RAM $B800 + $80 file, with its own sum, valid

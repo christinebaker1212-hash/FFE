@@ -1051,6 +1051,5 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     battle), Save on every map with the exact place kept per file (cart RAM $B800 + $80 file: kn_plsave /
     kn_plload; loading resumes there as a suspend point). The level check repeats while an EXP multiplier is on
     (FF3 levels a member once a battle). Fixed on the way: the Sound Test opened on a file's Gil + 1 (xm_song
-    shares $DFB1 with svm.s's SVB). Not yet: the Konami Code's LCD colour mode - FF3 has no LCD colour modes yet
-    (the corrected copy has to reach the V-Blank upload, the masked loads' sends and the three gradients' line
-    writes).
+    shares $DFB1 with svm.s's SVB). No LCD colour row or LCD colour modes in FF3 (owner, 2026-12-02: "I don't
+    want that LCD row ... We'll leave it at this").

@@ -2,7 +2,7 @@
 ; two cheat codes). Both are listed for Lot Check (docs/gb-release-checks.md 4.3).
 ; - The Konami Code (Up Up Down Down Left Right Left Right B A) on the Order screen marks the file
 ;   (KN_MARK in FF3's unused save byte $6015): Config's Game page then shows the EXP / Gil / Capacity
-;   multipliers (Normal, 2X, 4X, 8X, 12X) and the LCD colour mode.
+;   multipliers (Normal, 2X, 4X, 8X, 12X). (No LCD colour row: owner, 2026-12-02.)
 ; - The Sound Test code (songs 1 9 9 2 1 1 2 4 played in a row: bst.s sc_feed) arms sc_arm; the next save
 ;   loaded, a file or the suspend point, gets SC_MARK and KN_MARK (sc_apply): the multipliers go to 128X,
 ;   No Encounters appears, and the main menu's Save works on every map, the exact place kept with the file

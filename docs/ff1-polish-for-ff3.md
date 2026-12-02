@@ -65,8 +65,7 @@ forward. **Check off what is there first; only verify it against the FF1 item.**
 - One palette path: the shadows written by every scene, the V-Blank sending what changed, fades never
   reading palette RAM back [55]. Every screen and map load writes the window palettes itself [38].
 - Text shadow with the windows' colour 0 at a quarter of the window colour; no shadow on icons [57, 60].
-- LCD colour modes Default / GBC / GBA Corrected, checked pixel by pixel against the computed correction
-  [31, 38]. Return to Default [58].
+- ~~LCD colour modes~~ Not for FF3 (owner, 2026-12-02: "I don't want that LCD row"). Return to Default [58].
 - Gradient details: starts 3 lines into each window's top row; fades with the screen; no frame of
   full-colour gradient under black palettes; each save file keeps its own colour and gradient [23, 29, 57,
   62, 63].
@@ -120,8 +119,8 @@ forward. **Check off what is there first; only verify it against the FF1 item.**
   [30] (check FF3's own retarget rule first), **free targeting by direction** [12].
 - **Select on the map** shows the next standing member (done: B + Select).
 - **Secret codes** [37, 45]: done 2026-12-02 (`src/kn.s`): the Konami Code on Order (EXP / Gil / Capacity
-  multipliers) and the Sound Test code (to 128X, No Encounters, Save anywhere with the place kept). The Konami
-  Code's LCD row waits for the LCD colour modes.
+  multipliers) and the Sound Test code (to 128X, No Encounters, Save anywhere with the place kept). No LCD row
+  (owner, 2026-12-02: not wanted).
 - **Bestiary rewards** [73], if the owner wants them for FF3:
   - certificate on the Game Boy Printer (works on a Color);
   - gold windows;

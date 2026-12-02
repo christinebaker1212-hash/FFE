@@ -59,7 +59,7 @@ Commit messages end with the attribution lines the session gives you; never put 
   checks the claims and {Names} against the ROM, lays out and pages the text (banks 130-134); `bst.s st_page`.
   Scratchpad tests: `pv/strat.py` (boot -> title -> Extras -> Bestiary, bs_cur poked), `pv/stall.py` (every page,
   strict checker on). The source pages are kept in the scratchpad (`cour/`, `cour.json`), never committed.
-- Open from the polish list: LCD colour modes, the results-window / Auto Retarget note, B3 mock-ups (wait for the
+- Open from the polish list (LCD colour modes dropped: owner, 2026-12-02): the results-window / Auto Retarget note, B3 mock-ups (wait for the
   owner), Status garble (#73, not reproduced).
 
 ### Done 2026-12-01, last+ (see docs/ff3-native.md, "toward first-party quality", all its items)
