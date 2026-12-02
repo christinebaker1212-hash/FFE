@@ -1,6 +1,6 @@
 ; ---- svm.s (bank CODE11): the file screen (FF3's save menu 3D/A897 and load menu 3D/B9F6, rebuilt for
 ; the owner's polish pass, 2026-11-28). Top (0,0,20,3): Save: "Please choose the file to save to."
-; ($014B); Load: New Game and the Battle Speed (left / right). The files (0,5,20,13), 4 rows each: the
+; ($014B); Load (the title's Continue): the Battle Speed (left / right), B back to the title. The files (0,5,20,13), 4 rows each: the
 ; first member's battle picture, its name and LV, the other three names, Gil (an empty file: nothing).
 ; Save: "This erases old data." Yes / No ($014C), "Saving is complete." ($014D), the GB's power-off
 ; note; FF3's format and checks (save.s). Lot Check: cart RAM on only around each access (save.s).
@@ -46,12 +46,25 @@ svm_save:   xor a
 .back:      call svm_redraw
             jr .l
 
-; ---- Load (the title): u_eres = 0 New Game, 1 a file loaded
+; ---- Load (the title's Continue): u_eres = 1 a file loaded, 2 B (back to the title). New Game and Extras
+; are on the title now (owner, 2026-12-02: the title's Extras the only way in); the top keeps the speed
 svm_load:   call u_open
             ld a, 1
             ld [svm_mode], a
-            ld a, 3                         ; (New Game first: 3D/BA44)
-            ld [sv_cur], a
+            xor a                           ; (the hand on the first file in use)
+.ff:        ld [sv_cur], a
+            ld a, CODE1
+            ld hl, svm_vf
+            call far_call
+            ld a, [u_eres]
+            and a
+            ld a, [sv_cur]
+            jr z, .f0
+            inc a
+            cp 3
+            jr nz, .ff
+            xor a
+.f0:        ld [sv_cur], a
             call svm_scr
             call u_flush
             call u_fadein
@@ -61,6 +74,8 @@ svm_load:   call u_open
             ld a, [m_new]
             bit 0, a
             jr nz, .a
+            bit 1, a
+            jr nz, .b
             ld b, a
             and $30                         ; left / right: the speed (1-8)
             jr z, .ud
@@ -82,10 +97,6 @@ svm_load:   call u_open
             call svm_ud
             jr .l
 .a:         ld a, [sv_cur]
-            cp 4
-            jr z, .ext
-            cp 3
-            jr z, .new
             ld [mgm_t], a
             ld a, CODE1
             ld hl, svx_load
@@ -107,79 +118,37 @@ svm_load:   call u_open
             ld a, 1
             ld [u_eres], a
             ret
-.ext:       ld a, $85                       ; Extras (FF1's: on the title)
+.b:         ld a, $85                       ; B: the title again (title.s tl_flow)
             ld [S49], a
-            call u_fadeout
-            call svm_grback
-            ld a, CODE13                    ; (bst.s)
-            ld hl, xm_run
-            call far_call
-            ld a, 1
-            ld [svm_mode], a
-            call svm_scr
-            call u_flush
-            call u_fadein
-            jp .l
-.new:       ld a, $85                       ; (3D/BAC6: the speed -> $6010)
-            ld [S49], a
-            ld a, [opt_spd]
-            ld [GS + $10], a
-            call u_fadeout
             call u_hoff
+            call u_fadeout
             call svm_grback
             call oam_hide
-            xor a
+            ld a, 2
             ld [u_eres], a
             ret
 
-; up / down (A = the new keys): the files (and New Game, 3, above them on the title)
-svm_ud:     ld b, a                         ; (title: New Game 3, Extras 4, then the files)
+; up / down (A = the new keys): the files
+svm_ud:     ld b, a
             ld a, [sv_cur]
             bit 6, b
             jr z, .d
-            cp 3
-            ret z
-            cp 4
-            jr nz, .u0
-            ld a, 3
-            jr .s
-.u0:        and a
-            jr nz, .u
-            ld a, [svm_mode]
             and a
             ret z
-            ld a, 4
-            jr .s
-.u:         dec a
+            dec a
             jr .s
 .d:         bit 7, b
             ret z
-            cp 3
-            jr nz, .d4
-            ld a, 4
-            jr .s
-.d4:        cp 4
-            jr nz, .dn
-            xor a
-            jr .s
-.dn:        cp 2
+            cp 2
             ret z
             inc a
 .s:         ld [sv_cur], a
             ld a, $98
             ld [S49], a
             ret
-; the hand: at file f's picture (rows 7 + 4 f), or at New Game
+; the hand: at file f's picture (rows 7 + 4 f)
 svm_fhand:  ld a, [sv_cur]
-            cp 3
-            jr c, .f
-            sub 3                           ; (New Game row 1, Extras row 3)
             add a, a
-            inc a
-            ld c, a
-            ld b, 3
-            jp u_hand
-.f:         add a, a
             add a, a
             add a, 7
             ld c, a
@@ -265,7 +234,7 @@ svm_grback: call u_wcol
             jp u_gron
 svm_redraw: call svm_scr
             jp u_flush
-; the top: the save's question, or New Game and the speed (pool 0-19)
+; the top: the save's question, or the speed (pool 0-19)
 svm_top:    ld bc, $0101
 .cl:        push bc
             ld a, U_FILL
@@ -291,15 +260,9 @@ svm_top:    ld bc, $0101
             ld hl, U_SV0
             call u_text
             jr .x
-.ld:        ld bc, $0301
-            ld hl, U_NEWG
-            call u_text
-            ld bc, $0303
-            ld hl, U_EXT
-            call u_text
-            ld a, UP_LABEL
+.ld:        ld a, UP_LABEL                  ; (the middle row: "Battle Speed" .. n)
             ld [u_pal], a
-            ld bc, $0B01
+            ld bc, $0302
             ld hl, U_SPD
             call u_text
             ld a, UP_WHITE
@@ -309,7 +272,7 @@ svm_top:    ld bc, $0101
             ld e, a
             ld d, 0
             call u_ntoa
-            ld bc, $1301
+            ld bc, $1102
             call u_textr
 .x:         ld a, 1
             ld [uf_req], a

@@ -286,9 +286,10 @@ CODE14 = 102                            # the menus' picture outlines (ul.s)
 CODE13_MODULES = ('shp', 'nme', 'bst', 'wsel')
 CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm')
 CODE15 = 128                            # Config and the newer screens / MP helpers on a third copy of the UI
-CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn')
+CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn', 'ttl')
 MPD_BANK = 129                          # the MP modes' data: Modern costs / weights, Adjusted's DS tables
 STR_BANK0 = 130                         # the Bestiary's Strategy pages (strategy.py): banks 130-
+TTL_BANK = 160                          # the title screen (title.py title_bank, src/ttl.s; tools/gbtitle's art)
 WATER_BANK = 99                         # the world maps' moving water (water.py, src/water.s): 99-101
 W0B_BANK = 117                          # NES bank 0B (world map sprites) as 512 GB tiles
 MGFX_BANK0 = 90                         # monster graphics (NES banks $20-$27, $0C-$0D) as GB tiles: 90-94
@@ -634,6 +635,10 @@ def main():
     sb_, _ = strategy.build(rom, ui_.width, STR_BANK0)
     assert max(sb_) < 160, max(sb_)
     banks.update(sb_)
+    import title as title_                                    # the title screen (ttl.s)
+    tb_, tt_syms, _ = title_.title_bank(rgb555)
+    assert TTL_BANK not in banks and TTL_BANK not in sb_
+    banks[TTL_BANK] = tb_
     for grp in range(3):
         w = group_world(grp)
         tt = bytearray(0x4000)
@@ -673,12 +678,13 @@ def main():
                        'NPCG_BANK0': NPCG_BANK0, 'TXT_BANK': TXT_BANK, **gb_text_syms(rom), 'EVT_BANK': EVT_BANK,
                        'GAME_BANK': GAME_BANK, 'TT_BANK': TT_BANK, 'MENU_BANK': MENU_BANK,
                        'JOB_BANK': JOB_BANK, 'CODE1': CODE1, 'SND_BANK0': SND_BANK0, 'ITEMN_BANK0': ITEMN_BANK0, 'BDATA_BANK': BDATA_BANK, 'CODE2': CODE2, 'MGFX_BANK0': MGFX_BANK0, 'CHGFX_BANK': CHGFX_BANK, 'BDATA2_BANK': BDATA2_BANK, 'BTXT_BANK': BTXT_BANK, 'CODE3': CODE3, 'CODE4': CODE4, 'BDATA3_BANK': BDATA3_BANK,
-                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'CODE15': CODE15, 'MPD_BANK': MPD_BANK, 'STR_BANK0': STR_BANK0, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
+                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'CODE15': CODE15, 'MPD_BANK': MPD_BANK, 'STR_BANK0': STR_BANK0, 'TTL_BANK': TTL_BANK, **tt_syms, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
                        'TEST_SONG': int(opt['--song'], 0) if opt['--song'] else 255,
                        'SND_MASK': int(os.environ.get('GB_SND_MASK', 'FF'), 16),     # (test builds: NR51)
                        'DLG_TEST': int(opt['--dlg'].split(':')[1], 0) if opt['--dlg'] else 0,
                        'DLG_TEST_T': int(opt['--dlg'].split(':')[0], 0) if opt['--dlg'] else 0})
     assert not any(b in r.banks for b in sb_), 'the Strategy pages over code'
+    assert TTL_BANK not in r.banks, 'the title bank over code'
     for b, d in banks.items(): r.banks[b] = bytearray(d)
     prerender.splice(r.banks, pr_patch)
     cb = r.banks.setdefault(CODE5, bytearray(0x4000))

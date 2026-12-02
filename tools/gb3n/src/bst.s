@@ -136,10 +136,7 @@ bs_seen:    push bc
             and a
             ret
 
-; ---- Extras: Sound Test, Bestiary
-xm_open:    call u_openb                    ; (from the field: opened and closed here)
-            call xm_run
-            jp u_close
+; ---- Extras: Sound Test, Bestiary (the title's Extras - the only way in: owner, 2026-12-02 - ttl.s)
 xm_run:     xor a
             ld [xm_cur], a
 .re:        call xm_scr
@@ -316,7 +313,10 @@ st_open:    xor a                           ; (song 1: xm_song shares its byte w
 .x:         ld a, $85
             ld [S49], a
             call u_fadeout
-            ld a, 1                         ; (the title's song again: Extras is on the title)
+            ld a, [S43]                     ; (the title's song again, Extras being on the title -
+            cp 1                            ;   unless it is what plays: never restarted, owner)
+            ret z
+            ld a, 1
             jp snd_song
 .num:       ld bc, $0306                    ; (the song's lines cleared)
 .cl:        push bc

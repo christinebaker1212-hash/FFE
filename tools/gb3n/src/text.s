@@ -588,6 +588,9 @@ gr_stat:    push de
             ld a, d
             ld [c], a
             dec c
+.w3:        ldh a, [rSTAT]                  ; (again every two palettes: from an H-Blank's end two
+            and 2                           ;   still fit in the OAM scan after it - six after one
+            jr nz, .w3                      ;   check ran into the drawing on late entries)
             ld a, $9C
             ld [c], a
             inc c
@@ -604,6 +607,9 @@ gr_stat:    push de
             ld a, d
             ld [c], a
             dec c
+.w5:        ldh a, [rSTAT]                  ; (again every two palettes: from an H-Blank's end two
+            and 2                           ;   still fit in the OAM scan after it - six after one
+            jr nz, .w5                      ;   check ran into the drawing on late entries)
             ld a, $AC
             ld [c], a
             inc c

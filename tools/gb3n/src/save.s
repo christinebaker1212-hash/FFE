@@ -167,6 +167,17 @@ sv_valid:   add a, a
             scf
             ret
 
+; (svm.s svm_load, through far_call - flags not returned: u_eres) u_eres = 1 if file sv_cur is not in use
+svm_vf:     ld a, [sv_cur]
+            call sv_valid
+            push af
+            call sram_off
+            pop af
+            sbc a, a
+            and 1
+            ld [u_eres], a
+            ret
+
 ; ---- for the rebuilt file screen (svm.s, CODE11); SVB: valid, Gil (3), the save count, then for
 ; each member: job, level, name (6)
 SVB        = $DFB0              ; (WRAM 2: the menus' bank)

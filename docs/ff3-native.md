@@ -1072,3 +1072,21 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
       Down (and Soft on stone) goes through 35/A3D7, which drops dead / stone targets (a Potion on a KO'd member: no
       effect, HP stays 0); in the field the Item menu says "It wouldn't have any effect." for a KO'd member (pre-battle
       KO and KO in battle both tried). Asked the owner where it happened.
+
+### 2026-12-02, the new title screen (owner: docs/gb-title-screen.md; Extras only from the title)
+- Boot order: the SquareSoft logo (faded in from black, held, faded into the blue), the prophecy (FF3's own
+  line fade, now before the title; A shows a page whole / turns it, START skips), then the Final Fantasy I-II
+  cartridge's title: FINAL slides in from the right as sprites, FANTASY III from the left by the BG scroll
+  (the window hides the 256-pixel wrap), 64 frames eased; the underline drawn left to right; "(c) 1994 SQUARE";
+  New Game / Continue (greyed with nothing to continue). Code: `src/ttl.s` (CODE15), `src/title.s tl_flow`;
+  art: `tools/gbtitle` (committed, owner), laid out by `title.py title_bank` into bank 160.
+- Extras (Sound Test, Bestiary) only from the title: one Down past the last choice shows "Extras" alone, Up
+  brings the two back; back from Extras the title fades in with the hand on Extras. Removed from the file
+  screen (svm.s: load mode's top line is Battle Speed alone) and the unused Select menu.
+- Song 1 from the prophecy on through the title, Extras, the file screen, the suspend question and New Game
+  (never restarted; bst.s xm_run's exit no longer restarts it either).
+- Continue: the suspend question if a point is kept (B: the title), else / then the file screen (B: the title).
+- Fixed on the way (both older than the title, found by the strict checker from power-on): the boot's black
+  palette upload ran at any line with the LCD on (main.s start: now in a V-Blank), and the gradient's line
+  handler (text.s gr_stat) wrote six palettes after one mode check, running into the drawing when entered late
+  (now checked again every two palettes).

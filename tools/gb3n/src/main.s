@@ -306,7 +306,13 @@ start:      di
             ld a, CODE10
             ld hl, cfg_load
             call far_call
-            call pal_up                     ; (black: nothing shows white)
+            ldh a, [rLCDC]                  ; (in a V-Blank: palette writes in the frame's lines
+            bit 7, a                        ;   are dropped by the hardware - Lot Check, the strict
+            jr z, .pu                       ;   checker; interrupts are still off here)
+.pw:        ldh a, [rLY]
+            cp 144
+            jr c, .pw
+.pu:        call pal_up                     ; (black: nothing shows white)
             ld a, LCDC_ON
             ldh [rLCDC], a
             ld a, 1

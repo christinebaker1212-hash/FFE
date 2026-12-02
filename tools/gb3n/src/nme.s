@@ -420,7 +420,7 @@ ne_dup:     call ne_fill
 
 ; ---- the title's suspend point question (title.s tl_flow): "Continue from / Suspend point?" Yes / No in the
 ; menus' style - the main menu's Suspend question's box (it was the old window in the large font over a
-; flat screen); Yes first, B for No. u_eres: 0 Yes, 1 No; left black
+; flat screen); Yes first. u_eres: 0 Yes, 1 No (the file screen), 2 B (the title again); left black
 cs_ask:     call u_open
             ld bc, $0205
             ld de, $1007
@@ -474,7 +474,7 @@ cs_ask:     call u_open
             ld a, $98
             ld [S49], a
             jr .l
-.no:        ld a, 1
+.no:        ld a, 2                         ; (B: back to the title - title.s tl_flow)
             ld [mn_t], a
 .a:         ld a, $85
             ld [S49], a

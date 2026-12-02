@@ -1,4 +1,5 @@
-; ---- the Select menu: OPTIONS (battle message speed, music and sound volume) / SUSPEND
+; ---- the Select menu: OPTIONS (battle message speed, music and sound volume) / SUSPEND (no Extras: the
+; title's is the only way in, owner 2026-12-02)
 sel_open:   call menu_pals
             call hand_ld
             call font_box
@@ -13,11 +14,8 @@ sel_open:   call menu_pals
             ld hl, s_opt
             ld bc, $0201
             call m_str
-            ld hl, s_ext
-            ld bc, $0202
-            call m_str
             ld hl, s_sus
-            ld bc, $0203
+            ld bc, $0202
             call m_str
             ld a, 5 * 8                     ; (the window cut under the box)
             call win_cut
@@ -40,19 +38,9 @@ sel_open:   call menu_pals
             ld b, a
             and $C0
             jr z, .l
-            ld a, [m_cur]                   ; up / down: Options, Extras, Suspend (wrapping)
-            bit 6, b
-            jr z, .dn
-            dec a
-            cp $FF
-            jr nz, .us
-            ld a, 2
-            jr .us
-.dn:        inc a
-            cp 3
-            jr c, .us
-            xor a
-.us:        ld [m_cur], a
+            ld a, [m_cur]                   ; up / down: Options, Suspend
+            xor 1
+            ld [m_cur], a
             jr .l
 .a:         ld a, [m_cur]
             and a
@@ -61,16 +49,8 @@ sel_open:   call menu_pals
             xor a
             ld [m_cur], a
             jr .top
-.ex:        dec a
-            jr nz, .sus
-            ld a, CODE13                    ; (bst.s: the Sound Test, the Bestiary)
-            ld hl, xm_open
-            call far_call
+.ex:        call suspend
             ld a, 1
-            ld [m_cur], a
-            jr .top
-.sus:       call suspend
-            ld a, 2
             ld [m_cur], a
             jr .top
 
