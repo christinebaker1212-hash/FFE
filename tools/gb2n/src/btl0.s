@@ -31,9 +31,11 @@ brnd:       push bc
             jr nc, .r
             inc h
 .r:         ld d, [hl]                      ; D = r
+            push bc                         ; (bmul8 takes B: the minimum, added at the end)
             push de
             call bmul8                       ; HL = range x r
             pop de
+            pop bc
             xor a
             add hl, hl                      ; (2 range r + range + 256) / 512
             rla

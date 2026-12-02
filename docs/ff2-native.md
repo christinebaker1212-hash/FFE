@@ -721,3 +721,22 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   mark too (FF1's carries the Konami Code's).
 - **Bestiary code** (owner): Up Up Up Down Down Down Left Left Left Right Right Right on the Bestiary's list marks
   every monster some battle holds as met (128 / 128; the Rewards open), with the confirm sound.
+
+### Owner's report (2026-12-02, later): battle messages, Dispel, monster names
+- **Dispel's line** read "LightningThe barrier vanished!!": FF2 joins an entry with bit 7 to the one before on the same
+  line (いなづま + バリアがきえた!! = "Lightning barrier vanished!!"); the English script's other joined parts start with a
+  space (" is blocked!!", " aura envelops them!", " went up!!"), Dispel's ($5A) was a sentence. The build gives it its
+  joined form (" barrier vanished!!", from the script's text) and Dispel's $55 Death's name ("Death blocked" read as
+  blocked twice). A joined line wider than the window's 144 pixels (condensed) drops trailing '!' (`bs_fit`, the
+  condensed advances in the battle text bank at `BT_WID`): "Transformation attack is blocked" fits.
+- **Monster names cut** ("Sea Snak", "Dual Hea"): a text item's limit is the pen's x (a letter is drawn only if it starts
+  left of it), and the names window set it to 47 / 40 as if it were a width; and the names were laid out for 46 pixels
+  though the count takes cell 6. Names now fit x 8-47 (btldata NW 41: else two lines, or cut with '.' when they do not
+  all fit), the limit is x 48, and the count is one letter of its own width (tx_num's wider field cleared the name's
+  last pixels).
+- **Empty battles / low rolls (FF2's random from min to max)**: `bmul8` uses B as its loop counter and `brnd` added B
+  (the minimum) after calling it, so every roll from min to max came out 0 .. max - min since the battle engine's first
+  pass: formations with a minimum count of monsters could have none (battles $09, $0A, $89, $8B with no monster,
+  the names window empty), and FF2's damage (attack .. 2 x attack) and spell power ranges were low. `brnd` keeps B now;
+  checked: those formations have their monsters, Dispel / Barrier lines, the names windows; strict checker 0 from power-on
+  through New Game and a Dispel battle on Color and plain Game Boy.

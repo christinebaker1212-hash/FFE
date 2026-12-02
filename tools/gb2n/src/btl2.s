@@ -1453,16 +1453,19 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
 .cx:        ld a, [bs_n]
             add a, b
             ld [bs_n], a
-            ld a, [bs_i]                    ; the count on the name's last row (FF1's rule)
-            call bs_ncount
-            ld l, a
-            ld h, 0
+            ld a, [bs_i]                    ; the count on the name's last row (FF1's rule): one
+            call bs_ncount                  ;   letter (1-8) of its own width (tx_num's wider field
+            add a, $80                      ;   cleared the name's last pixels)
+            ld [bs_line], a
+            xor a
+            ld [bs_line + 1], a
             ld a, [bs_n]
             add a, BS_WROW
             ld c, a
             ld b, 54
+            ld hl, bs_line
             ld a, S_DIM | S_COND | S_RIGHT
-            FAR UI_BANK, tx_num
+            FAR UI_BANK, tx
 .n:         ld a, [bs_i]
             inc a
             ld [bs_i], a
@@ -2418,6 +2421,7 @@ bs_queue:   ld a, [b_msgq]
             cp $FF
             jr z, .nx
             call bs_mtext                   ; -> bs_line
+            call bs_fit
             ld a, [bs_qln]                  ; (the line's cells blank first)
             inc a
             add a, BS_WROW
@@ -2469,6 +2473,53 @@ bs_queue:   ld a, [b_msgq]
             and a
             jr nz, .go
             ret
+; bs_line within the window's 144 pixels (condensed): trailing '!' dropped while wider (a joined
+; message: "Transformation attack is blocked!!")
+bs_fit:     ld de, bs_line
+            ld hl, 0
+.l:         ld a, [de]
+            and a
+            jr z, .e
+            push de
+            push hl
+            ld l, a
+            ld h, 0
+            ld de, BT_WID
+            add hl, de
+            ld a, BT_BANK
+            call far_byte
+            pop hl
+            ld e, a
+            ld d, 0
+            add hl, de
+            pop de
+            inc de
+            jr .l
+.e:         ld a, h                         ; (sum of advances - 1 = the width)
+            and a
+            jr nz, .w
+            ld a, l
+            cp 146
+            ret c
+.w:         ld a, e
+            cp low(bs_line)
+            jr nz, .t
+            ld a, d
+            cp high(bs_line)
+            ret z
+.t:         dec de
+            push de
+            ld hl, BT_WID + 256
+            ld a, BT_BANK
+            call far_byte
+            pop de
+            ld b, a
+            ld a, [de]
+            cp b
+            ret nz
+            xor a
+            ld [de], a
+            jr bs_fit
 ; drop line 3's text items (a new message replaces the last)
 bs_mclr3:   ld a, [bs_qln]
             add a, BS_WROW + 1
@@ -3685,7 +3736,8 @@ bs_ncut:    ld a, [bs_tmp]
             add hl, hl
             ld de, dl + 6
             add hl, de
-.l:         ld [hl], 47
+.l:         ld [hl], 48                     ; (the pen's limit, x 48: names fit x 8-47 by their forms
+                                            ;   (btldata), the count's cell 6 its own)
             ld de, 8
             add hl, de
             dec c

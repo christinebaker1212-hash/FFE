@@ -25,7 +25,7 @@ BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=
           BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500, BX_BUB=0x7510, BX_POP=0x7700)
 # BT bank layout
 BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00,
-          BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00)
+          BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00, BT_WID=0x5F00)
 
 
 def battle(rom, bid):
@@ -242,21 +242,32 @@ def bt_bank(enc, rom=None):
     p = BT['BT_STR']
     for key, f, n in (('BT_MSG', 'battle_msgs', 128), ('BT_MON', 'monsters', 128), ('BT_ATK', 'battle_magic', 128)):
         d = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', f + '.json')))}
+        if key == 'BT_MSG':                 # Dispel's two parts are one line (bit 7 joins them, as
+            t = d[0x5A]                     #   FF2's いなづま + バリアがきえた!!): "Lightning barrier
+            if t.startswith('The '):        #   vanished!!"; its $55 is Death's barrier ("Death
+                t = ' ' + t[4].lower() + t[5:]   #   blocked" reads twice blocked)
+            d[0x5A] = t
+            d[0x55] = d[0x43]
         base = BT[key]
         for i in range(n):
             s = codes(d.get(i, '').rstrip(' ')) + b'\x00'
             g[base - 0x4000 + 2 * i:base - 0x4000 + 2 * i + 2] = bytes([p & 0xFF, p >> 8])
             g[p - 0x4000:p - 0x4000 + len(s)] = s
             p += len(s)
-    assert p <= BT['BV_VEH'], 'battle words: %d bytes' % (p - 0x4000)
+    assert p <= BT['BT_WID'], 'battle words: %d bytes' % (p - 0x4000)
     if rom is not None:                     # the names window's forms (cols 0-7: 48 pixels of the
         import gfx                          #   condensed letters): a name too wide on two lines,
         gl = gfx.glyphs(rom, enc)           #   split at a space or hyphenated, each line fitting
         def wid(t): return sum(((8 if gl[0x900 + 9 * c + 8] & 0x80 else gl[0x900 + 9 * c + 8]) + 1)
                                for c in [enc.get(ch, 0xFF) for ch in t])
+        for c in range(256):                # the condensed letters' advances (a joined message
+            w = gl[0x900 + 9 * c + 8]       #   measured, bs_fit), then the code of '!'
+            g[BT['BT_WID'] - 0x4000 + c] = (8 if w & 0x80 else w) + 1
+        g[BT['BT_WID'] - 0x4000 + 256] = enc['!']
         names = {e['id']: e['en'].rstrip(' ') for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'monsters.json')))}
         q = 0x6E80
-        NW = 46                             # (a line's room beside the count: FF1's names window)
+        NW = 41                             # (a line's room beside the count: cells 1-5, x 8-47, the
+                                            #   count in cell 6 of its own; wid counts the last gap)
         for i in range(128):
             n = names.get(i, '')
             form = [n]
