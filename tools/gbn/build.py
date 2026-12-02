@@ -96,6 +96,56 @@ def magic_defs(rom):
     return '\n'.join(out) + '\n'
 
 
+TT_BANK = 88                                    # the title (src/title.s code at $4000, data at $6000)
+
+
+def title_source():
+    """the title screen (docs/gb-title-screen.md): the Final Fantasy I-II cartridge's art laid out by
+    tools/gbtitle for FINAL FANTASY I in the menus' letters, as data in bank TT_BANK from $6000 (tiles, the
+    SquareSoft map, the title map, the greyed Continue row, the lone Extras row, the Bestiary Complete row,
+    FINAL's sprite tiles, the slide's tables, the colours) and its constants"""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'gbtitle'))
+    import title as T, latin_font
+    def glyph(ch):
+        if ch == ' ': return [0] * 8, 8
+        t = latin_font.tile(ch, fg=3, bg=2)
+        return [t[r] & t[8 + r] for r in range(8)], 8
+    Y_EXT, Y_BEST = 112, 0
+    d = T.compose('I', glyph, extras=(('ext', 'Extras', Y_EXT, False), ('best', 'Bestiary Complete', Y_BEST, True)))
+    n = len(d['tiles']) // 16
+    assert n <= 224, 'title tiles: %d' % n
+    blob, cons = bytearray(), {}
+    def add(name, data_):
+        cons[name] = 0x6000 + len(blob)
+        blob.extend(data_)
+    add('TT_TILES', d['tiles'])
+    add('TT_LOGO', d['logo_map'])
+    add('TT_MAP', d['title_map'])
+    add('TT_CGREY', d['cont_grey'])
+    add('TT_EXT', d['extra']['ext'])
+    add('TT_BEST', d['extra']['best'])
+    add('TT_SPR', d['spr_tiles'])
+    N = 64                                                 # the slide: 64 frames, eased out
+    fx, fy = d['spr_xy']
+    ease = [(1 - k / (N - 1)) ** 2 for k in range(N)]       # (the part still to travel)
+    add('TT_SLX', bytes(fx + round((168 - fx) * e) for e in ease))
+    add('TT_SLD', bytes(round((d['fantasy_x'] + d['fantasy_w']) * e) for e in ease))
+    add('TT_PAL', b''.join(((r >> 3) | (g >> 3) << 5 | (b >> 3) << 10).to_bytes(2, 'little') for r, g, b in d['colours']))
+    assert len(blob) <= 0x2000, 'title data: %d bytes' % len(blob)
+    (nx, ny), (cx, cy) = d['menu_xy']
+    r = d['rows']
+    cons.update(TT_BANK=TT_BANK, TT_N=N, TT_SPY=fy, TT_NT1=min(n, 128), TT_NT2=n - min(n, 128),
+                TT_FR0=r['final'][0], TT_FR1=r['final'][1], TT_FN0=r['fantasy'][0], TT_FN1=r['fantasy'][1],
+                TT_UL=r['underline'][0], TT_CP=r['copyright'][0], TT_MN0=r['menu'][0], TT_MN1=r['menu'][1],
+                TT_CROW=cy // 8, TT_NX=nx, TT_NY=ny, TT_CX=cx, TT_CY=cy, TT_EROW=Y_EXT // 8, TT_EY=Y_EXT,
+                TT_BROW=Y_BEST // 8, TT_WY=r['fantasy'][0] * 8, TT_FANX=d['fantasy_x'])
+    out = ['%s = $%04X' % kv if isinstance(kv[1], int) and kv[1] > 255 else '%s = %d' % kv for kv in sorted(cons.items())]
+    out.append('section bank %d, $6000' % TT_BANK)
+    for i in range(0, len(blob), 16):
+        out.append('            db ' + ', '.join('$%02X' % b for b in blob[i:i + 16]))
+    return '\n'.join(out) + '\n'
+
+
 def pg_defs(rom):
     import postgame
     if postgame.GBA_PATH:
@@ -1007,6 +1057,7 @@ def main():
            open(os.path.join(HERE, 'src', 'text.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'screens.s')).read() + '\n' +
+           open(os.path.join(HERE, 'src', 'title.s')).read() + '\n' + title_source() +
            open(os.path.join(HERE, 'src', 'menu.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'shop.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'ul.s')).read() + '\n' +

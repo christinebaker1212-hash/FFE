@@ -245,10 +245,10 @@ start:      di
             ld hl, ng_main
             call bank_call
             ld a, [sus_res]                 ; (a suspend point resumed: the map as after a
-            and a                           ;   menu, palettes cycled in)
+            and a                           ;   menu, the title's question screen faded out,
             jr z, .nsr
-            call map_reload
-            jp main
+            call map_reload                 ;   faded in as from a file: ng_in at .nr, owner
+            jr .nr                          ;   2026-12-02)
 .nsr:       call ng_out                     ; (a new game: the party screen fades out with
                                             ;   its music, the world fades in: pal.s)
             ld a, [unsram + $10]            ; (new game or continue: the save page's

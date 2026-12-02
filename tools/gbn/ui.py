@@ -64,7 +64,6 @@ def gfx_bank(rom):
 
 NAME_GRID = ['ABCDEFGHI', 'JKLMNOPQR', 'STUVWXYZ ', 'abcdefghi', 'jklmnopqr',
              "stuvwxyz'", '012345678', '9.,-!?&…(', '):;/+%"[]']   # (9 x 9, in a window)
-TITLE = ['Continue', 'New Game', 'Battle Speed', 'Extras']   # (owner, 2026-11-25: 'Battle Speed')
 SAVE_ERROR = ('SAVE DATA ERROR\n\nThe saved game in\nthe Game Pak is\ndamaged.\n\n'
               'Press the A Button\nto erase it.')     # (Lot Check: Nintendo's names)
 SUSP_ERROR = ('SUSPEND DATA ERROR\n\nThe suspended game\nin the Game Pak is\ndamaged.\n\n'
@@ -79,7 +78,6 @@ def strings():
     """{name: encoded} for the screens"""
     import ff1_items
     out = {}
-    for i, t in enumerate(TITLE): out['title%d' % i] = enc(t)
     out['saverr'] = enc(SAVE_ERROR)
     out['suserr'] = enc(SUSP_ERROR)
     # Suspend (the recompiled build's wording): 18 letters a line

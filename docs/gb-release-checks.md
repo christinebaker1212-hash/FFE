@@ -331,6 +331,12 @@ Found and fixed:
 - Opposite directions: Up + Down / Left + Right held together count as neither (`pad_opp`).
 - RAM bank selects use banks 0-2 only (header: 32 KB, 4 banks).
 Result: 0 findings and VRAM / OAM checker 0 on every run after the fixes.
+Title screen (2026-12-02, `src/title.s`): the strict checker and the VRAM / OAM checker 0 on Color,
+DMG and SGB from power-on through the SquareSoft logo, the prologue (waited out / START), the slide
+(window and sprites over the BG, LCDC set in V-Blank), Down to Extras and back, Extras -> Bestiary
+and back, the Bestiary code, New Game, and Continue with a suspend point. The checker core is built
+from SameBoy ea667ad + `tools/gb/sameboy/sameboy-ffe.patch` (`make libretro`, single job: a parallel
+build races on `pb12`); check that it fires with a ROM that reads $FEA0 before trusting a clean run.
 
 ## Release gate
 

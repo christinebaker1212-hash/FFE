@@ -757,6 +757,16 @@ yn_susc2:   xor a
             ld a, 2
             ld d, 1
             jp yn_ask
+; the title's question on a screen of its own (screens.s ng_qscr: opened, not shown yet): drawn,
+; then the screen faded in with it
+yn_susc1s:  xor a
+            ld [yn_at], a
+            ld hl, str_ysusc1
+            ld a, 2
+            ld d, 0
+            call yn_open
+            call scr_show
+            jp yn_loop
 str_ysusq:  db "Suspend and quit?", 0
 str_ysusc1: db "Continue from", $0A, "Suspend Point?", 0
 str_ysusc2: db "Load save and lose", $0A, "the Suspend Point?", 0

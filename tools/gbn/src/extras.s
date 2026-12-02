@@ -1326,41 +1326,6 @@ sv_fix:     call sc_apply                   ; (the Sound Test code played: this 
             ld [SV_AIR], a
             jp sv_chfix
 
-; the title menu's up / down: Continue 0, New Game 1, Extras 3 (Continue left out while there is
-; nothing to continue)
-ng_ud:      ldh a, [pad_new]
-            ld b, a
-            ld a, [ng_cur]
-            bit 6, b
-            jr nz, .u
-            inc a
-            cp 2
-            jr nz, .d1
-            inc a
-.d1:        cp 4
-            jr c, .z
-            xor a
-            jr .z
-.u:         dec a
-            cp 2
-            jr nz, .u1
-            dec a
-.u1:        cp $FF
-            jr nz, .z
-            ld a, 3
-.z:         and a
-            jr nz, .s
-            ld a, [ng_lock]
-            and a
-            ld a, 0
-            jr z, .s
-            bit 6, b
-            ld a, 3
-            jr nz, .s
-            ld a, 1
-.s:         ld [ng_cur], a
-            ret
-
 section bank 0, $17B0
 ; the battle's enemies generated, then the met ones marked (bs_mark)
 bs_seen0:   call bt_prep
@@ -2666,28 +2631,22 @@ scr_dmgp2:  call .p
 
 
 section bank 107, $6400                     ; (free space)
-; ---- the title once the Bestiary holds all 128 (owner, 2026-11-29): a window "Bestiary Complete"
-; above the menu, and on the Super Game Boy the border in gold (LCD off: right after scr_open; the
-; border's transfer uses VRAM $8000-$8FFF and the map: the hand's tiles loaded again)
+; ---- the title once the Bestiary holds all 128 (owner, 2026-11-29): A = 1 (title.s draws Bestiary
+; Complete at its top), and on the Super Game Boy the border in gold (LCD off: right after scr_open;
+; the border's transfer uses VRAM $8000-$8FFF and the map: the hand's tiles loaded again); A = 0 if not
 tm_draw:    call bs_on
             call cm_chk
             push af
             call bs_off
             pop af
+            ld a, 0
             ret nz
-            ld bc, $0001
-            ld de, $1403
-            call scr_win
-            ld bc, $0102
-            call pen_at
-            ld hl, tm_txt
-            call pen_str
             ld a, [sgb_on]
             and a
-            ret z
+            jr z, .x
             ld a, [sgb_reg]
             cp 9
-            ret z
+            jr z, .x
             ld a, SGB_BANK
             ld hl, sgb_gold
             call bank_call
@@ -2695,8 +2654,9 @@ tm_draw:    call bs_on
             ld hl, U_CURDMG
             ld de, $8000 + 16 * CUR_TILE
             ld bc, 64
-            jp far_copy
-tm_txt:     db "Bestiary Complete", 0
+            call far_copy
+.x:         ld a, 1
+            ret
 
 section wram, $CC8F                         ; (free: rammap.py)
 ar_on:      ds 1                            ; a battle of the Arena / the Boss Rush: no reward, no

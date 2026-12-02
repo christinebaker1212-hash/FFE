@@ -529,111 +529,43 @@ ng_main:    ld a, F3_BANK                   ; (the title and a new game: the def
             call sus_erase
 .uok:       xor a
             ld [sus_res], a
-            ldh a, [soft_rst]               ; the prologue first (not after a soft reset)
+            ldh a, [soft_rst]               ; (after a game over / soft reset: the title at once,
+            ld [fd_wh], a                   ;   faded in from white, as the restart's blank screen)
             and a
-            jr nz, .np
+            jr nz, .sl
+            ld a, TT_BANK                   ; SquareSoft, then the prologue (its crystal theme
+            ld hl, t_logo                   ;   plays on into the title: title.s)
+            call bank_call
             ld a, TALL_BANK                 ; (the prologue: bank 113)
             ld hl, pro_show
             call bank_call
-.np:        ld a, TR_MINIMAP                ; FF1 IntroTitlePrepare: the crystal theme
-            call snd_track
-            ldh a, [soft_rst]               ; (after a game over / soft reset: the title fades
-            ld [fd_wh], a                   ;   in from white, as the restart's blank screen)
-            call scr_open
-            ld b, 4                         ; title menu (the GB layout: three boxes, centred:
-            ld c, 5                         ;   owner, 2026-11-22)
-            ld d, 12
-            ld e, 3
-            call scr_win
-            ld c, 8
-            call scr_win
-            ld b, 1
-            ld c, 11
-            ld d, 18
-            call scr_win
-            call ttl_ext                    ; (Extras: the sound test, the bestiary: extras.s)
-            ld bc, $0606
-            ld hl, str_title0
-            call scr_str
-            ld bc, $0609
-            ld hl, str_title1
-            call scr_str
-            ld bc, $030C
-            ld hl, str_title2
-            call scr_str
-            ld bc, $070F                    ; (centred in its box; owner, 2026-11-26)
-            ld hl, str_title3
-            call scr_str
-            call .rate
-            call eqm_pal                    ; (Color: the grey of a closed choice)
-            call ng_cont                    ; a save or a suspend point: Continue first
-            ld a, 0
-            jr nc, .sv
-            ld hl, smap + $300 + 6 * 32 + 5 ; (nothing to continue: Continue grey, the
-            ld b, 10                        ;   hand stays on New Game)
-.gy:        ld [hl], $0C
-            inc hl
-            dec b
-            jr nz, .gy
-            ld a, 1
-.sv:        ld [ng_cur], a
-            ld [ng_lock], a
-            call scr_show
-.t:         ld a, [ng_cur]                  ; the hand at Continue (row 6) / New Game (9),
-            ld c, a                         ;   column 8
-            add a, a
-            add a, c
-            add a, 6
-            ld c, a
-            ld b, 6
-            cp 15                           ; (Extras: its word a column on)
-            jr nz, .h
-            inc b
-.h:         call cur_txt
-            call scr_frame
-            ldh a, [pad_new]
-            ld b, a
-            and $C0                         ; up / down: Continue <-> New Game (FF1: the select
-            jr z, .lr                       ;   sound)
-            ld a, EXTRA_BANK                ; (Continue / New Game / Extras: extras.s)
-            ld hl, ng_ud
+.sl:        xor a                           ; the title with its slide
+            jr .tt
+.np:        ld a, 1                         ; the title at once (a question answered No, a file
+.tt:        ld [tt_q], a                    ;   screen left)
+            ld a, TT_BANK                   ; New Game / Continue; Extras one Down past Continue
+            ld hl, t_title                  ;   (owner, 2026-12-02: the only way in): title.s
             call bank_call
-            ld a, SFX_SEL
-            ld [sfx_req], a
-            jr .t
-.lr:        ld a, b                         ; left / right: FF1's respond rate 1-8 (battle
-            and $30                         ;   messages' wait)
-            jr z, .ab
-            ld a, [respond]
-            bit 4, b
-            jr z, .lf
-            inc a
-            jr .rs
-.lf:        dec a
-.rs:        and 7
-            ld [respond], a
-            call .rate
-            call scr_upd
-            jr .t
-.ab:        ld a, b
-            and $09                         ; A or Start
-            jr z, .t
-            call opt_save0                  ; (the message speed kept, as in Options)
-            ld a, [ng_cur]
-            cp 3
+            cp 2
             jr z, .ext
             and a
-            jr nz, .new
+            jr z, .new
             call sus_state                  ; Continue: a suspend point first
             dec a
             jr nz, .cs
-            ld a, PK_BANK                   ; Continue from Suspend point? (in place)
-            ld hl, yn_susc1
+            call scr_open                   ; Continue from Suspend point? (its own screen,
+            ld a, PK_BANK                   ;   faded in with it: the title's tiles hold the
+            ld hl, yn_susc1s                ;   letters' cells)
             call bank_call
             and a
             jr nz, .cn
-            call sus_load                   ; Yes: the point (erased) and the map
-            ld a, 1
+            call sus_load                   ; Yes: the point (erased) and the map, faded in as
+            xor a                           ;   from a file (owner, 2026-12-02: it went white,
+            ld [pc_req], a                  ;   black, then FF1's palette cycle): main.s ng_in
+            ld [fd_wh], a
+            inc a
+            ld [ng_new], a
+            ld [fd_in], a
             ld [sus_res], a
             ret
 .cn:        call sv_any                     ; No: with a save, Continue from last save?
@@ -647,14 +579,15 @@ ng_main:    ld a, F3_BANK                   ; (the title and a new game: the def
             jp c, .np
             jp sus_erase
 .cs:        call sv_any                     ; a saved game: which file (loc.s)
-            jp c, .t
+            jp c, .np
             call file_load
             jp c, .np
             ret
-.ext:       ld a, EXTRA_BANK                ; the extras (extras.s), then the title again
-            ld hl, ex_menu
+.ext:       ld a, EXTRA_BANK                ; the extras (extras.s), then the title again, the
+            ld hl, ex_menu                  ;   hand on Extras
             call bank_call
-            jp .np
+            ld a, 2
+            jr .tt
 .new:       ld a, F3_BANK                   ; CLASSIC or MODERN first (owner; loc.s)
             ld hl, ng_mode
             call bank_call
@@ -667,12 +600,6 @@ ng_main:    ld a, F3_BANK                   ; (the title and a new game: the def
             ld a, 1                         ; (main.s: the fade into the world, pal.s)
             ld [ng_new], a
             ret
-.rate:      ld a, [respond]                 ; the rate's digit after Battle Speed (column 16:
-            add a, FONT_D0 + 1              ;   one column clear of the frame on each side)
-            ld hl, smap + 12 * 32 + 16
-            ld [hl], a
-            ret
-
 ; NC: something to continue (a save, or a good suspend point)
 ng_cont:    call sv_any
             ret nc
@@ -1685,9 +1612,8 @@ pro_show:   ld a, TR_MINIMAP
             call .c3
             ld hl, pr_rgb
             call .c1
-.npd:       call pr_first                   ; (the first page from power-on: white first)
-            call scr_show
-            call pr_first2
+.npd:       call scr_show                   ; (from black: the SquareSoft screen comes first now,
+                                            ;   pr_first's white start is for a first screen only)
             xor a
             ld [pr_i], a
 .ln:        call pr_lptr                    ; (an empty line: nothing to fade)
@@ -3016,7 +2942,7 @@ zz_end_7500:
 section wram, $CD00
 scr_t0:     ds 1
 scr_t1:     ds 1
-ng_cur:     ds 1
+            ds 1                            ; (free: the old title's ng_cur)
 pg_mem:     ds 1
 pg_t:       ds 1
 pg_class:   ds 4
@@ -3069,7 +2995,7 @@ sus_k:      ds 1
 sus_top:    ds 1
 sus_yr:     ds 1
 sus_res:    ds 1                            ; the title resumed a suspend point
-ng_lock:    ds 1                            ; the title: nothing to continue
+            ds 1                            ; (free: the old title's ng_lock)
 ni_case:    ds 1                            ; name entry: 0 capitals, 1 small letters, 2 signs
 ni_pre:     ds 1                            ; name entry: the name is a preset (Start)
 sus_bk:     ds 1                            ; the suspend routines' cart RAM bank - 1 (0: the point)
@@ -3240,12 +3166,3 @@ section wram, $CFBE
 sf_hk:      ds 1                            ; 1: rows redrawn in place, the hand kept
 
 section bank 2, $7E60                       ; (free space)
-; the title's Extras box; then (extras.s tm_draw) the Bestiary's completion mark and the gold SGB
-; border (the LCD still off: before scr_show)
-ttl_ext:    ld b, 4
-            ld c, 14
-            ld d, 12
-            call scr_win
-            ld a, EXTRA_BANK
-            ld hl, tm_draw
-            jp bank_call

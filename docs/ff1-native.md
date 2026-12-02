@@ -1381,3 +1381,21 @@ one reaches parity, so the owner can keep playing).
       0:00), the magic sound, the list drawn again with the count at 128/128. Works on either page and in the Arena's pick.
     - Checked in SameBoy on the Color and the plain Game Boy: 0/128 -> 128/128, the Certificate in Extras, the Beholder's
       pages (VRAM checker 0).
+78. Owner (2026-12-02): "Let's implement the new title screen from the plan. The extras menu will be accessed by pressing
+    one down further on the title screen, changing the option to only show Extras. This will be the ONLY way to access this
+    menu in all 3 games ... when choosing Continue, the screen flashes white, but starts with the menus first - it seems to
+    be a different fade than anything else in the game. Reconcile." and "the prologue music should play during the new
+    title screen."
+    - The title of `docs/gb-title-screen.md` (the Final Fantasy I・II cartridge's): SquareSoft, FF1's prologue (START skips),
+      FINAL sliding in from the right and FANTASY I from the left, the underline drawn, then New Game / Continue on the
+      cartridge's blue (black on the plain Game Boy). `src/title.s` (`t_logo`, `t_title`, bank 88), `build.py
+      title_source`; the old title screen (with Battle Speed: it is in Config) removed.
+    - Extras: Down past Continue shows "Extras" alone; Up brings the two words back; B in Extras returns with "Extras"
+      showing. The title is the only way in (it already was in FF1). The rule for FF2 / FF3 is in the shared plan.
+    - The crystal theme starts with the prologue and plays on through the title into New Game / the file screen.
+    - "Bestiary Complete" (top row) and the gold SGB border on this title once all 128 are met.
+    - Continue: the title fades out like every screen; the suspend question is drawn before the screen shows, so it
+      fades in with its window (no window on black first, no white flash); Yes fades out and the map fades in as a file
+      load does (`ng_in`). The intro no longer starts from a white frame.
+    - Checked in SameBoy (Color / DMG / SGB) with the strict Lot Check checker and the VRAM checker: 0 from power-on through
+      every path above; the SGB border in mGBA.

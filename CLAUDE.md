@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-02: the Bestiary's spell columns and its completion code)
+# GB port status (last updated 2026-12-02: the new title screen)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1472,6 +1472,9 @@ Owner (2026-12-02), done (item 76): FF3's detailed Bestiary in FF1: data pages (
 chances and order, places) and Strategy pages for all 128 monsters (from cour89.com's notes, set to the ROM and checked
 at build time; drawn in the small font), A / Left / Right / B as FF3 (docs/bestiary-strategy.md). Then (item 77):
 spells / skills one per row in fixed columns; Up x3 Down x3 Left x3 Right x3 on the Bestiary list completes it.
+Then (item 78): the new title screen (docs/gb-title-screen.md: SquareSoft, the prologue first with the crystal theme
+playing on through the title, FINAL / FANTASY I sliding in, New Game / Continue); Extras only from the title (Down past
+Continue shows "Extras" alone; the rule for all three games is in that doc); Continue fades as every screen.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
