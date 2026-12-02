@@ -35,8 +35,11 @@ tl_flow:    ld a, CODE15                    ; the default window colour and grad
             call far_call
             ld a, [u_eres]
             cp 1
-            jr z, .out
-            ld a, CODE15                    ; New Game: the Game Style (MP: gst.s), then the name
+            jr nz, .ng
+            ld a, [kn_plc]                  ; (a file with its place, the Sound Test code's Save: 2,
+            inc a                           ;   resumed there as a suspend point - kn.s)
+            jr .out
+.ng:        ld a, CODE15                    ; New Game: the Game Style (MP: gst.s), then the name
             ld hl, gst_open                 ;   entry (nme.s)
             call far_call
             ld a, CODE13
@@ -124,6 +127,9 @@ sus_load:   call sus_on
 .pd:        ld a, [opt_spd]
             ld [msg_speed], a
             call sus_off
+            ld a, CODE15                    ; (the Sound Test code just played: the point gets it -
+            ld hl, sc_apply                 ;   kn.s)
+            call far_call
             ld a, CODE15                    ; (impossible records mended, MP within its mode's
             ld hl, sv_mend                  ;   max: mpx.s)
             jp far_call

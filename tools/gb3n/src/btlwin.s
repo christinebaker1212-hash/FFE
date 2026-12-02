@@ -212,6 +212,7 @@ victory:    xor a
             ld a, [hl]
             cp 4
             jp nz, .type
+            call kn_rew                     ; (the hidden codes' multipliers: kn.s)
             ld hl, GS + $1C                 ; gil
             ld a, [W7 + $7427]
             add a, [hl]
@@ -228,6 +229,7 @@ victory:    xor a
             srl a
             srl a
             inc a
+            call kn_cpx
             ld [W7 + $742A], a
             ld b, a
             ld a, [GS + $1B]
@@ -531,6 +533,8 @@ victory:    xor a
             inc hl
             dec b
             jr nz, .mp
+            call kn_lvrep                   ; (an EXP multiplier: the next level too while the
+            jp z, .lvl                      ;   experience reaches it - FF1's [46]; kn.s)
 .next:      call rs_lv                      ; (its level / job level ups and what rose)
             ld a, [BZ + $52]
             inc a
@@ -540,6 +544,91 @@ victory:    xor a
             ret
 .say:       ld [W7 + $78DA], a
             jp act_script
+
+; ---- the hidden codes' multipliers (kn.s; FF1's [37, 45, 46]): on a file with the Konami Code the battle's
+; experience and Gil times the file's factors (kept at 65535: the results show 16 bits), Capacity in kn_cpx
+; (255 at most, as FF3's), and the level check repeated while an EXP multiplier is on (FF3 levels a member
+; once a battle: 128X would stop at one level a fight)
+KN_FAC:     db 1, 2, 4, 8, 12, 24, 48, 64, 128
+kn_rew:     ld a, [KN_MARK]
+            cp $A5
+            ret nz
+            ld a, [KN_EXP]
+            ld hl, W7 + $7424
+            call kn_m24
+            ld a, [KN_GIL]
+            ld hl, W7 + $7427
+; the 24-bit amount at HL times factor A (0 Normal: as it is), 65535 at most (65536 or more: as it is)
+kn_m24:     and a
+            ret z
+            cp 9
+            ret nc
+            ld e, a
+            ld d, 0
+            push hl
+            ld hl, KN_FAC
+            add hl, de
+            ld b, [hl]
+            pop hl
+            inc hl
+            inc hl
+            ld a, [hl-]
+            and a
+            ret nz
+            ld a, [hl-]
+            ld d, a
+            ld e, [hl]
+            push hl
+            ld hl, 0
+.m:         add hl, de
+            jr c, .cap
+            dec b
+            jr nz, .m
+            jr .st
+.cap:       ld hl, $FFFF
+.st:        ld d, h
+            ld e, l
+            pop hl
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ret
+; A = the Capacity won -> A times the file's factor, 255 at most
+kn_cpx:     ld c, a
+            ld a, [KN_MARK]
+            cp $A5
+            jr nz, .x
+            ld a, [KN_CP]
+            and a
+            jr z, .x
+            cp 9
+            jr nc, .x
+            ld e, a
+            ld d, 0
+            ld hl, KN_FAC
+            add hl, de
+            ld b, [hl]
+            xor a
+.m:         add a, c
+            jr c, .cap
+            dec b
+            jr nz, .m
+            ret
+.cap:       ld a, $FF
+            ret
+.x:         ld a, c
+            ret
+; Z: the level check again (a file with the Konami Code and an EXP multiplier)
+kn_lvrep:   ld a, [KN_MARK]
+            cp $A5
+            ret nz
+            ld a, [KN_EXP]
+            and a
+            jr z, .no
+            xor a
+            ret
+.no:        or 1
+            ret
 
 ; ---- the results (FF1's polish [18, 46], FF3's own lines): the page built in RES_BUF (FF3's unused
 ; $7100 page), its lines ended by $01 (btlmsg.s msg_wput breaks there), four a page in the message

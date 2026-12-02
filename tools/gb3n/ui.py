@@ -159,7 +159,10 @@ GB_WORDS = {'U_STRAT': 'A: Data', 'U_LV': 'LV', 'U_HP': 'HP', 'U_GIL': 'Gil', 'U
             'U_DEF0': 'Return to Default', 'U_BDASH': 'B Dash', 'U_CURS': 'Cursor', 'U_RED': 'Red',
             'U_GRN': 'Green', 'U_BLU': 'Blue', 'U_GRAD': 'Gradient', 'U_ON': 'On', 'U_OFFW': 'Off',
             'U_REMEM': 'Remember', 'U_RESET': 'Reset', 'U_DASH': '------', 'U_GAMEP': 'Game',
-            'U_MPMD': 'MP', 'U_GSTY': 'Game Style', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern', 'U_TIME': 'Time'}
+            'U_MPMD': 'MP', 'U_GSTY': 'Game Style', 'U_MPCL': 'Classic', 'U_MPAD': 'Adjusted', 'U_MPMO': 'Modern', 'U_TIME': 'Time',
+            'U_KEXP': 'EXP', 'U_KGIL': 'Gil', 'U_KCP': 'Capacity', 'U_NOENC': 'No Encounters',
+            'U_KN0': 'Normal', 'U_KN1': '2X', 'U_KN2': '4X', 'U_KN3': '8X', 'U_KN4': '12X', 'U_KN5': '24X',
+            'U_KN6': '48X', 'U_KN7': '64X', 'U_KN8': '128X'}
 
 
 def sight_data(rom, rgb555):
@@ -220,6 +223,10 @@ CFG_HELP = [
     "Classic: each spell level has its own charges.",
     "Adjusted: each spell level holds more charges as members level up.",
     "Modern: one pool of MP for each member; every spell has its own cost.",
+    "The experience each battle gives, multiplied.",
+    "The Gil each battle gives, multiplied.",
+    "The Capacity each battle gives, multiplied (255 at most).",
+    "On: no random battles. Battles in the story still take place.",
 ]
 
 

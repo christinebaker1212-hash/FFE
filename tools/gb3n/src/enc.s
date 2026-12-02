@@ -59,6 +59,9 @@ enc_map:    ld a, [ev_on]                   ; (none while an event runs: $6C)
             ld a, b
             cp c
             ret nc                          ; (rnd >= rate)
+            ld a, [SC_NOENC]                ; (the Sound Test code's No Encounters: the roll kept,
+            and a                           ;   no battle - kn.s)
+            ret nz
             ld a, [cur_map]
             ld l, a
             ld h, high(ENC_GRP0)

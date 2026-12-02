@@ -55,10 +55,9 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             ld a, [mn_cur]                  ; (the command at the hand: MM_ORD)
             call mn_id
             ld [mn_cmd], a
-            cp 6                            ; Save: world maps only
-            jr nz, .ns
-            ldh a, [is_world]
-            and a
+            cp 6                            ; Save: world maps only (FF3), anywhere with the
+            jr nz, .ns                      ;   Sound Test code (kn.s)
+            call mn_svok
             jr nz, .ns
             ld a, $86
             ld [S49], a
@@ -67,7 +66,7 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             ld [S49], a
             ld a, [mn_cmd]
             cp 4
-            jp z, mn_order
+            jp z, mn_order0
             cp 8
             jp z, mn_sus
             cp 7
@@ -230,7 +229,13 @@ mn_pick:    ld a, [mn_mem]
 .k:         call u_handp
             call wait_vbl
             call u_keys
-            ld a, [m_new]
+            ld a, [mn_cmd]                  ; (Order: the Konami Code - kn.s)
+            cp 4
+            jr nz, .nk
+            ld a, CODE15
+            ld hl, kn_feed
+            call far_call
+.nk:        ld a, [m_new]
             bit 1, a
             jr nz, .b
             bit 0, a
@@ -364,6 +369,8 @@ mn_sus:     ld bc, $0405                    ; (cells 4-18: clear of the party's 
             jp mn_open.l
 
 ; Order (3D/A696): a member's battle row toggled ($620F + $40 m bit 0); again until B
+mn_order0:  xor a                           ; (the Konami Code from its start: kn.s)
+            ld [kn_st], a
 mn_order:   call mn_pick
             jp c, mn_open.l                 ; (B: back to the commands as they are; it went through
                                             ;   .re, the menu drawn again and faded in from black)
@@ -409,6 +416,18 @@ mn_order:   call mn_pick
             call u_handp
             call u_fadein                   ; (u_cut: its outline with it, ul.s)
             jr mn_order
+
+; Save open: NZ on a world map (FF3), or anywhere on a file with the Sound Test code (kn.s)
+mn_svok:    ldh a, [is_world]
+            and a
+            ret nz
+            ld a, [SC_MARK]
+            cp $5A
+            jr nz, .no
+            and a
+            ret
+.no:        xor a
+            ret
 
 mn_back:    call u_fadeout
             call oam_hide
@@ -511,8 +530,7 @@ mn_draw:    call u_cls
             pop af
             cp 6
             jr nz, .cw
-            ldh a, [is_world]
-            and a
+            call mn_svok
             jr nz, .cw
             ld a, UP_GREY
             ld [u_pal], a

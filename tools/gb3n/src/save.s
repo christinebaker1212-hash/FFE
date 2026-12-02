@@ -82,6 +82,9 @@ sv_count:   call sram_on
 ; the save: 3D/AE5C (position, checksum), the count + 1 (99 -> 1), the block to file sv_cur
 sv_write:   ld a, 1                         ; (the play time held: its bytes in the sum as copied)
             ld [pt_hold], a
+            ldh a, [is_world]               ; (off a world map - the Sound Test code's Save: FF3's
+            and a                           ;   world position kept, the place with the file: kn.s)
+            jr z, .nw
             ld a, [cur_world]
             ld [GS + $08], a
             xor a
@@ -92,7 +95,7 @@ sv_write:   ld a, 1                         ; (the play time held: its bytes in 
             ld a, [py]
             sub 7
             ld [GS + $0A], a
-            xor a
+.nw:        xor a
             ld [GS + $1A], a
             ld a, $5A
             ld [GS + $19], a
@@ -281,7 +284,10 @@ svx_save:   call sv_count
             add a, e
             cpl
             ld [hl], a
-            jp sram_off
+            call sram_off
+            ld a, CODE15                    ; (the Sound Test code: the place with the file - kn.s)
+            ld hl, kn_plsave
+            jp far_call
 ; load file mgm_t: u_eres 0 (loaded into the save block), 1 (not valid)
 svx_load:   ld a, 1
             ld [u_eres], a
@@ -304,7 +310,13 @@ svx_load:   ld a, 1
             ld [win_b], a
             ld a, [SVC + 3]
             ld [opt_grad], a
-.nc:        ld a, CODE15                    ; (impossible records mended, MP within its mode's
+.nc:        ld a, CODE15                    ; (the Sound Test code just played: this file gets it;
+            ld hl, sc_apply                 ;   its place, if it has one - kn.s)
+            call far_call
+            ld a, CODE15
+            ld hl, kn_plload
+            call far_call
+            ld a, CODE15                    ; (impossible records mended, MP within its mode's
             ld hl, sv_mend                  ;   max: mpx.s)
             call far_call
             xor a

@@ -122,13 +122,26 @@ cf_hand:    ld a, [cf_cur]
             jp u_handf
 ; the settings on the page: cf_count -> A; cf_id -> A = the setting's id (0 Battle Speed, 1 Text
 ; Speed, 2 Volume, 3 Controls, 4 Window, 5 Return to Default, 6 B Dash, 7 Cursor, 8 Red, 9 Green,
-; 10 Blue, 11 Gradient, 12 Game, 13 MP - the save's MP mode, mpx.s)
+; 10 Blue, 11 Gradient, 12 Game, 13 MP - the save's MP mode, mpx.s; the hidden codes' (kn.s): 14 EXP,
+; 15 Gil, 16 Capacity - the Konami Code, 17 No Encounters - the Sound Test code)
 cf_count:   ld a, [cf_pg]
+            cp 3
+            jr z, .g
             ld e, a
             ld d, 0
             ld hl, CF_PGN
             add hl, de
             ld a, [hl]
+            ret
+.g:         ld a, [KN_MARK]                 ; Game: MP; the multipliers with the Konami Code, No
+            cp $A5                          ;   Encounters with the Sound Test code (kn.s)
+            ld a, 1
+            ret nz
+            ld a, [SC_MARK]
+            cp $5A
+            ld a, 4
+            ret nz
+            inc a
             ret
 cf_id:      ld a, [cf_cur]
 cf_ida:     ld c, a                         ; (CF_PGS: the page's ids, 7 a page)
@@ -167,7 +180,7 @@ CF_PGN:     db 7, 2, 4, 1
 CF_PGS:     db 0, 1, 2, 3, 4, 12, 5         ; Config
             db 6, 7, 0, 0, 0, 0, 0          ; Controls
             db 8, 9, 10, 11, 0, 0, 0        ; Window
-            db 13, 0, 0, 0, 0, 0, 0         ; Game
+            db 13, 14, 15, 16, 17, 0, 0     ; Game
 ; left / right (B = the keys) on setting A
 cf_change:  ld e, a
             ld d, 0
@@ -181,7 +194,15 @@ cf_change:  ld e, a
             ld hl, CF_MAX
             add hl, de
             ld c, [hl]                      ; C = its count
-            pop hl
+            ld a, e                         ; (the multipliers: to 128X with the Sound Test code)
+            sub 14
+            cp 3
+            jr nc, .cn
+            ld a, [SC_MARK]
+            cp $5A
+            jr nz, .cn
+            ld c, 9
+.cn:        pop hl
             ld a, c                         ; (two choices: they turn over; a gauge stops at its
             cp 2                            ;   ends, as Nintendo's sliders)
             ld a, [hl]
@@ -221,8 +242,8 @@ cf_change:  ld e, a
 .hp:        call cf_help
             jp u_flush
 CF_VAR:     dw opt_spd, opt_txt, opt_bgm, 0, 0, 0, opt_dash, opt_curm, win_r, win_g, win_b, opt_grad
-            dw 0, MP_MODE
-CF_MAX:     db 8, 5, 8, 1, 1, 1, 2, 2, 32, 32, 32, 2, 1, 3
+            dw 0, MP_MODE, KN_EXP, KN_GIL, KN_CP, SC_NOENC
+CF_MAX:     db 8, 5, 8, 1, 1, 1, 2, 2, 32, 32, 32, 2, 1, 3, 5, 5, 5, 2
 
 ; the settings take effect: the battle speed into the save block, the volume (NR50), the windows'
 ; colour and the gradient (shown at once)
@@ -501,9 +522,33 @@ cf_var:     push de
             ld l, a
             pop de
             ret
-; HL = the word of setting cf_i (6 B Dash, 7 Cursor, 11 Gradient, 13 MP)
+; HL = the word of setting cf_i (6 B Dash, 7 Cursor, 11 Gradient, 13 MP, 14-16 the multipliers, 17 No
+; Encounters)
 cf_word:    ld a, [cf_i]
-            cp 13
+            cp 14
+            jr c, .w0
+            cp 17
+            jr z, .ne
+            call cf_var
+            ld a, [hl]
+            add a, a
+            push de
+            ld e, a
+            ld d, 0
+            ld hl, CF_XN
+            add hl, de
+            pop de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ret
+.ne:        ld a, [SC_NOENC]                ; (Off 0, On 1)
+            ld hl, U_OFFW
+            and a
+            ret z
+            ld hl, U_ON
+            ret
+.w0:        cp 13
             jr z, .mp
             cp 7
             jr z, .cur
@@ -532,6 +577,7 @@ cf_word:    ld a, [cf_i]
             ld hl, U_MPMO
             ret
 CF_PIPS:    db 8, 5, 7
+CF_XN:      dw U_KN0, U_KN1, U_KN2, U_KN3, U_KN4, U_KN5, U_KN6, U_KN7, U_KN8
 ; the help for the row at the hand (rows 14-16, pool 130-183)
 cf_help:    ld c, 14
 .cl:        push bc
@@ -548,7 +594,11 @@ cf_help:    ld c, 14
             ld a, CODE10                    ; (the texts: ui.py CFG_HELP in bank CODE10)
             ld [u_fbk], a
             call cf_id
-            cp 13                           ; (MP: the mode's own description)
+            cp 14                           ; (the hidden codes' rows: after MP's three)
+            jr c, .h0
+            add a, 2
+            jr .h
+.h0:        cp 13                           ; (MP: the mode's own description)
             jr nz, .h
             ld a, [MP_MODE]
             add a, 13
@@ -565,7 +615,7 @@ cf_help:    ld c, 14
             inc c
             jr .ln
 CF_NAME:    dw U_SPD, U_TSPD, U_VOL, U_CTRL, U_WIN, U_DEF0, U_BDASH, U_CURS, U_RED, U_GRN, U_BLU, U_GRAD
-            dw U_GAMEP, U_MPMD
+            dw U_GAMEP, U_MPMD, U_KEXP, U_KGIL, U_KCP, U_NOENC
 
 section wram, $DFDC                         ; (WRAM 2: after svm.s's)
 cf_pg:      ds 1

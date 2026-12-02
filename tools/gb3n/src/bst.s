@@ -205,9 +205,45 @@ xm_scr:     call oam_hide
             ld [uf_req], a
             ret
 
+; the Sound Test code (owner, 2026-12-02, FF1's [45]): songs 1 9 9 2 1 1 2 4 played in a row arm it
+; (sc_arm, kn.s: the next save loaded gets it); FF3's magic sound confirms
+SC_SEQ:     db 1, 9, 9, 2, 1, 1, 2, 4
+sc_feed:    ld a, [xm_song]                 ; B = the song's number (1-65)
+            inc a
+            ld b, a
+            ld a, [sc_q]
+            ld e, a
+            ld d, 0
+            ld hl, SC_SEQ
+            add hl, de
+            ld a, b
+            cp [hl]
+            jr nz, .miss
+            inc e
+            ld a, e
+            cp 8
+            jr c, .st
+            ld a, $5A
+            ld [sc_arm], a
+            ld a, $A3
+            ld [S49], a
+            ld e, 0
+.st:        ld a, e
+            ld [sc_q], a
+            ret
+.miss:      ld a, b                         ; (a song off the code: from the start; song 1 begins
+            cp 1                            ;   it again)
+            ld a, 0
+            jr nz, .z
+            inc a
+.z:         ld [sc_q], a
+            ret
+
 ; ---- the Sound Test: "Song", its number / 65, its name (Zophar's Domain's titles, up to 3 rows:
 ; soundtest.py); Now playing after A
-st_open:    call oam_hide
+st_open:    xor a                           ; (song 1: xm_song shares its byte with svm.s's SVB, the
+            ld [xm_song], a                 ;   file screen's peek - it opened on a file's Gil + 1)
+            call oam_hide
             call u_cls
             ld bc, $0000
             ld de, $1403
@@ -265,6 +301,7 @@ st_open:    call oam_hide
             jr .l
 .play:      ld a, [xm_song]
             call snd_song
+            call sc_feed                    ; (the Sound Test code)
             ld a, 136                       ; "Now playing" (after the name: 80 + 5 + 3 x 16)
             ld [u_pool], a
             ld a, UP_YELLOW

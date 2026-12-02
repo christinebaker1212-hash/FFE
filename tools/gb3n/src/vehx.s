@@ -248,6 +248,9 @@ enc_world:  ld a, [ev_on]
             ld a, b
             cp c
             ret nc
+            ld a, [SC_NOENC]                ; (the Sound Test code's No Encounters - kn.s)
+            and a
+            ret nz
             ld a, [cur_world]               ; the group (3D/BCD1)
             and a
             jr nz, .g2
