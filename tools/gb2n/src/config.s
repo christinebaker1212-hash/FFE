@@ -29,7 +29,15 @@ config_run: ld hl, cf_rows_c
             jr nz, .c
             ld hl, cf_rows_d
             ld e, 5
-.c:         ld a, l
+.c:         ld a, [CF_CODE]                 ; (LCD colours only once the Konami Code is in: FF1)
+            bit 6, a
+            jr nz, .c2
+            ld a, e
+            cp 10
+            jr nz, .c2
+            ld hl, cf_rows_c9
+            ld e, 9
+.c2:        ld a, l
             ld [cf_tab], a
             ld a, h
             ld [cf_tab + 1], a
@@ -107,20 +115,26 @@ cf_id:      ld a, [cf_tab]
 
 cf_rows_c:  db 0, 7, 8, 9, 1, 2, 3, 4, 5, 6
 cf_rows_d:  db 0, 7, 8, 1, 6
+cf_rows_c9: db 0, 7, 8, 1, 2, 3, 4, 5, 6
+cf_ys9:     db 4, 5, 6, 8, 10, 11, 12, 14, 15
 cf_ys:      db 4, 5, 6, 7, 9, 11, 12, 13, 15, 16   ; (the Color's rows: speeds, retarget and LCD
                                                 ;   together, the window colour together)
 
 ; A = row k -> A = its screen row
 cf_y:       ld e, a
+            ld d, 0
             ld a, [cf_n]
+            ld hl, cf_ys
             cp 10
-            ld a, e
             jr z, .t
+            ld hl, cf_ys9
+            cp 9
+            jr z, .t
+            ld a, e
             add a, a
             add a, 4
             ret
-.t:         ld d, 0
-            ld hl, cf_ys
+.t:
             add hl, de
             ld a, [hl]
             ret

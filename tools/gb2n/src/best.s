@@ -18,6 +18,7 @@ bst_mode:   ds 1            ; 0 Bestiary, 1 Arena
 ar_on:      ds 1            ; an Arena fight: no game over
 bst_n:      ds 1
 bst_row:    ds 1
+bst_cn:     ds 1            ; the Bestiary's code: presses matched so far
 
 section bank BEST_BANK, $5800
 ; A = 0 the Bestiary, 1 the Arena
@@ -28,7 +29,13 @@ bst_run:    ld [bst_mode], a
 .l:         call wait_frame
             ld a, [pad_new]
             ld b, a
-            bit 1, b
+            and a
+            call nz, bst_code
+            jr nc, .nc
+            ld a, 2                         ; (completed: drawn again in place)
+            ld [scr_quiet], a
+            jr .dr
+.nc:        bit 1, b
             ret nz
             bit 0, b
             jr nz, .a
@@ -81,6 +88,69 @@ bst_run:    ld [bst_mode], a
             jr .dr
 .f:         call bst_fight
             jr .dr
+
+; ---- the Bestiary's code (owner): Up Up Up Down Down Down Left Left Left Right Right Right on its
+; list completes it: every monster some battle holds marked as met (as bst_all counts them). B = the
+; press (kept, the hand still moves); carry: completed now
+bst_code:   ld a, [bst_mode]
+            and a
+            ret nz                          ; (the Arena: no)
+            ld a, [bst_cn]
+            ld e, a
+            ld d, 0
+            ld hl, bst_cseq
+            add hl, de
+            ld a, [hl]
+            cp b
+            jr z, .ok
+            xor a                           ; (wrong: from the start; this press may begin it)
+            ld [bst_cn], a
+            ld a, [bst_cseq]
+            cp b
+            ret nz
+            ld a, 1
+            ld [bst_cn], a
+            and a
+            ret
+.ok:        ld a, e
+            inc a
+            ld [bst_cn], a
+            cp 12
+            ccf
+            ret nc
+            xor a
+            ld [bst_cn], a
+            push bc
+            ld c, 0
+.m:         ld hl, BST_ARENA
+            ld a, c
+            call tb_a
+            cp $FF
+            jr z, .n
+            ld a, c                         ; met: its bit set
+            srl a
+            srl a
+            srl a
+            ld hl, BST_SEEN
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, c
+            and 7
+            call bit_mask
+            or [hl]
+            ld [hl], a
+.n:         inc c
+            bit 7, c
+            jr z, .m
+            ld a, SFX_OK
+            call sfx_play
+            pop bc
+            scf
+            ret
+bst_cseq:   db PAD_UP, PAD_UP, PAD_UP, PAD_DOWN, PAD_DOWN, PAD_DOWN
+            db PAD_LEFT, PAD_LEFT, PAD_LEFT, PAD_RIGHT, PAD_RIGHT, PAD_RIGHT
 
 ; A = monster -> A = its page's first monster
 bst_pg:     push bc
@@ -725,8 +795,8 @@ snt_run:    xor a
             inc de
             dec b
             jr nz, .cp
-            ld a, [CF_CODE]                 ; found: Codes opens in Extras
-            or $80
+            ld a, [CF_CODE]                 ; found: Codes opens in Extras (and LCD colours in Config,
+            or $C0                          ;   FF1's Sound Test code carries the Konami Code's mark)
             ld [CF_CODE], a
             ld a, 1
             ld [ex_msg], a

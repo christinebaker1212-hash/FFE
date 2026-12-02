@@ -8,6 +8,7 @@
 section wram, $D6C0
 or_d:       ds 1            ; member being drawn
 or_r:       ds 1            ; its first row
+or_kn:      ds 1            ; the Konami Code: presses matched so far
 
 section bank 1, $7800
 order_run:  ld a, [or_k]
@@ -19,7 +20,11 @@ order_run:  ld a, [or_k]
 .dr:        call or_draw
 .l:         call wait_frame
             ld a, [pad_new]
+            and a
+            jr z, .l
             ld b, a
+            call or_kon                     ; (Z: the code took the press)
+            jr z, .l
             bit 1, b
             ret nz
             bit 0, b
@@ -49,6 +54,44 @@ order_run:  ld a, [or_k]
             jr .dr
 .er:        call snd_err                    ; (FF2's error sound, fix:DE67)
             jr .l
+
+; ---- FF1's Konami Code on the Formation menu (here Order): Up Up Down Down Left Right Left Right B A
+; (the B held back, the A used up) marks the file (CF_CODE bits 6-7): Config shows LCD colours (the
+; Color) and Extras opens Codes (the gil and growth multipliers, No Encounters). B = the press; Z taken
+or_kon:     ld a, [or_kn]
+            ld e, a
+            ld d, 0
+            ld hl, or_kseq
+            add hl, de
+            ld a, [hl]
+            cp b
+            jr z, .ok
+            xor a                           ; (wrong: from the start; this press may begin it)
+            ld [or_kn], a
+            ld a, [or_kseq]
+            cp b
+            jr nz, .no
+            ld a, 1
+            ld [or_kn], a
+.no:        or 1
+            ret
+.ok:        ld a, e
+            inc a
+            ld [or_kn], a
+            cp 9
+            jr z, .tk
+            cp 10
+            jr nz, .no
+            xor a
+            ld [or_kn], a
+            ld a, [CF_CODE]
+            or $C0
+            ld [CF_CODE], a
+            ld a, SFX_OK
+            call sfx_play
+.tk:        xor a
+            ret
+or_kseq:    db PAD_UP, PAD_UP, PAD_DOWN, PAD_DOWN, PAD_LEFT, PAD_RIGHT, PAD_LEFT, PAD_RIGHT, PAD_B, PAD_A
 
 ; A = member -> HL = its row byte ($6235 + 64 k)
 or_rowp:    call rec_k

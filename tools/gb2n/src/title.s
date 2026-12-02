@@ -1264,8 +1264,14 @@ t_wait:     push de
 
 ; ---- a loaded file's impossible records mended, silently (FF1's rule, FF2's limits): max HP up to
 ; 9999 and max MP up to 999 (FF2's caps), HP / MP no more than their maximum, a dead member at 0 HP,
-; a present member at 0 HP dead (FF2 marks the dead at 0 HP)
-rec_mend:   xor a
+; a present member at 0 HP dead (FF2 marks the dead at 0 HP); without the Konami Code's mark the LCD
+; colours Default (FF1's rule: the option is hidden then)
+rec_mend:   ld a, [CF_CODE]
+            bit 6, a
+            jr nz, .lc
+            xor a
+            ld [CF_LCD], a
+.lc:        xor a
 .m:         push af
             rrca
             rrca

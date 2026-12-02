@@ -694,3 +694,30 @@ Audit of FF2's code against the list (status before this work; "has" = already i
     entry; the strict checker caught the echo-RAM read).
   - Checked: every page of all 128 monsters opened in SameBoy on Color, plain Game Boy and SGB (396 pages each), strict
     checker and VRAM checker 0.
+
+### Owner's report (2026-12-02): story events in strange places, the intro; codes
+- **Fake Hilda in the weapon shop (fixed).** The shop's Equip-it-now comparisons (rules.s, `eq_*` at $D800) share
+  RAM with the field's tile properties (`tprop` $D800-$D8FF), and the shop runs over the map without the reload a
+  menu gets. After buying a weapon, 99 bytes of tile properties were stray: the next step read a "trigger" with
+  event $0A, FF2's Lamia Queen scene (Hilda's room, 0E/9B59), in Altair's weapon shop; any event could start this
+  way. Now the field's tile properties and map ($D800-$DCFF) are parked in cartridge RAM bank 0 $B900-$BDFF while
+  a shop runs (`fld_park` / `fld_unpark`). Checked: buying, the tables unchanged, walking runs no event; Ask /
+  Learn / Items leave them unchanged too. Also checked against FF2: the switches after the opening equal the NES's,
+  the doors' trigger numbering is FF2's raster order, event $0A comes only from person $03 (map 3, after event 9).
+- **The intro as FF2 shows it** (owner: "doesn't match FF2's style, doesn't even fade in"). The splash card
+  (0F/F476): its lines read from the user's ROM (0F/F692) and drawn in FF2's own splash letters (bank 9 $B000),
+  typed a letter at a time, each letter rolling down into its cell over four frames while the rest of the row rolls
+  with it (FF2's trail), held 540 frames or until a button. Lines wider than 20 cells split after "BY"; two rows
+  a line. Then the prophecy (0E/B890): song 1, blue, the lines fading in two at a time through grey, light grey to
+  white (FF2's 16-pixel bands, 64 frames each). FF2 shows it on one screen; at 160 x 144 even the condensed letters
+  need 19 rows, so it is a paragraph a page (lines pre-rendered at build time in the menus' letters, 152 pixels),
+  each held 7 seconds and faded out; the last waits. A or B ends it at any time (0E/B9B0); the load menu then fades
+  in with song 1 again (0E/B642 -> B906). BG only, tiles in $8800 mode below the shared ones, the renderer's tile
+  checks cleared after. Color, plain Game Boy (black), Super Game Boy (the menus' blue); strict checker 0.
+- **FF1's Konami Code** (owner): Up Up Down Down Left Right Left Right B A on the Order screen (FF1's Formation;
+  the B held back, the A used up, the confirm sound) marks the file (`CF_CODE` bits 6-7): Config shows **LCD
+  colours** (Color) and Extras opens Codes (Gil / Growth multipliers, No Encounters). Without the mark the LCD row is
+  hidden and a loaded file's colours go back to Default (`rec_mend`). The Sound Test code (1 9 8 8 1 2 1 7) sets the
+  mark too (FF1's carries the Konami Code's).
+- **Bestiary code** (owner): Up Up Up Down Down Down Left Left Left Right Right Right on the Bestiary's list marks
+  every monster some battle holds as met (128 / 128; the Rewards open), with the confirm sound.
