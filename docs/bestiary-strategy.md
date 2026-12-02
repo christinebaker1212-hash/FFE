@@ -57,8 +57,9 @@ implements them. FF1 and FF2 follow the same rules (prompt: `docs/bestiary-strat
   does not have and any character the font cannot draw.
 - Layout at build time: the small font, lines of 144 pixels, at most 4 icons a line, pages within the menus'
   tile pool, breaks after paragraphs or sentences, no lone last line. All 193 entries fit one page each.
-- Data: ROM banks 130-131 (index of 256 x 3 bytes, then the entries).
-- In the game (`tools/gb3n/src/bst.s st_page`): A on a met monster's page opens its Strategy page ("A: Strategy"
+- Data: ROM banks 130-134 (index of 256 x 3 bytes, the element glyphs and palettes, then the pages; with the data
+  pages below).
+- In the game (`tools/gb3n/src/bst.s st_page`): A on a met monster's page opens its pages (now "A: Data"
   set into the picture window's frame shows it has one); Left / Right / A turn pages when there are several
   (A on the last one goes back), B back. The page counter shows only for entries of more than one page.
 - Checks run: every page opened in SameBoy (Color) with the strict Lot Check checker at 0; Lot Check 13/13.
@@ -67,18 +68,33 @@ implements them. FF1 and FF2 follow the same rules (prompt: `docs/bestiary-strat
 - `ui.width` did not count the spell icons ($70-$7F) as the icon cells `u_text` gives them: lines with a spell
   icon ran off the window. Fixed for every screen.
 
-## Data pages (proposed 2026-12-02; mock-ups sent, waiting for the owner)
-Pages: 1 the picture (LV, HP, EXP, Gil, as now), then the data pages, then the strategy. All values from the ROM.
-- Elements: the seven elements as a grid of our own small element glyphs (FF3 has no element icons), each
-  marked Weak (green) / Res (grey) / Abs (red) / -. In the game the glyphs would be sprites, each with its own
-  OBJ palette, so each element keeps its colour.
-- Attack: hits per attack and the ailments its hits cause.
-- Uses (owner: "there are enemies that will use far more attacks than that. Plan for that"): the script holds 8
-  entries, up to 6 different ones in FF3 (the final bosses; Kumkum, Hellcan Mage, Pygman 5).
-  - Ordinary monsters pick one of the 8 at random on a special-attack turn: each attack gets a line with its own
-    chance per turn, rate x (its entries / 8), and Fight the rest (Kumkum: Death 20%, Breakga 20%, Thundaga
-    20%, Fight 20%, Blizzaga 10%, Firaga 10%).
-  - Bosses use the script in order: the 8 steps numbered, in two columns, with the special-attack rate.
-  - The data pages are laid out at build time and grow to fit: elements, attack and uses on one page; drops (every
-    item with its chance from the 8 slots), Steal (every item with its chance from the 4) and Capacity on the next.
-- Mock-up scripts: the session scratchpad's `mock/bmock.py`, `mock/bmock2.py` (not in the repository).
+## Data pages (built 2026-12-02; owner: "Black magic should be Black. White magic should be white ... Other than this, proceed.")
+Pages: 1 the picture (LV, HP, EXP, Gil, as before), then the data pages, then the strategy. Every value is read from
+the user's ROM at build time (`tools/gb3n/strategy.py data_pages`); spell and item names keep the game's own icons
+(black magic black, white magic white, as in every other menu).
+- **Elements**: a row of seven small element glyphs (our own drawings, FF3 has no element icons): fire, ice,
+  lightning, wind, earth, holy, dark. In the game they are sprites (OAM 24-30: entries 0-23 are the members'
+  pictures, which `ul.s` outlines), each with its own OBJ palette, so each keeps its colour. Under each: Weak
+  (green), Abs (red), Res (grey) or - (white). Weakness wins over resistance, as in FF3's damage code.
+- **Attack**: hits per attack and what its hits inflict, in the game's words (gradual stone is "Petrifying", the
+  battle message's word). **Capacity**: 39/B2AE.
+- **Uses** (owner: "there are enemies that will use far more attacks than that. Plan for that"): a monster that
+  never uses a special attack shows "Fight only". Ordinary monsters: one line per attack with its chance per turn,
+  rate x (its script entries / 8), then Fight (Kumkum: Breakga, Thundaga, Death 20%, Blizzaga, Firaga 10%, Fight
+  20%). Bosses (graphics class 6) use their script in order: "In this order, N% of turns" and the 8 numbered
+  steps in two columns. The page is checked at build time to stay inside the window.
+- **Drops**: the chance a defeated monster leaves each item, as FF3's victory code does it (35/BC7E): first a roll
+  of random 0..6 (fix:FBEF, rounded) below the top three bits of record byte 15 (21 / 64 / 107 / 149 / 192 / 235 /
+  256 of 256; 0 = never), then the eight slots of 10/9B80 + 8 x (byte 15 & $1F) at 48/48/48/48/24/24/12/4 of 256.
+  FF3's random table is a permutation of 0..255, so these figures are exact. Under 10%: one decimal (a drop can be
+  0.1%). 184 of the 231 monsters never drop anything ("None"); most others drop on 8% of defeats; the Dragon Zombie,
+  Iron Claw and Terrible Dragon on every one.
+- **Steal**: which item a successful Steal takes (the first four slots, 48/48/48/112 of 256; an empty slot fails).
+  Whether it succeeds depends on the thief (level + job level), so it is not shown.
+- The pages grow to fit: Drops and Steal share a page when they fit (the blank row between them dropped if that
+  makes them fit), else Steal takes the next one. 655 pages over the 231 monsters, ROM banks 130-134.
+- The strategy checker reads drops the same way: a `drop:` claim on a monster whose roll is 0 stops the build (it
+  caught one entry, page 19, now rewritten; entry 18's "and bows" went too: FF3's bows carry no element).
+- In the game: A from the picture page opens the data pages ("A: Data" in the picture window's frame); Left /
+  Right / A turn pages (A on the last goes back), B back; the page counter in the header.
+- Mock-up scripts (not in the repository): the session scratchpad's `mock/bmock.py`, `mock/bmock2.py`.

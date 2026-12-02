@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-02: FF3 Bestiary decisions, FF1 / FF2 prompt)
+# GB port status (last updated 2026-12-02: FF3 Bestiary data pages)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -245,7 +245,7 @@ magic shop descriptions / Teach it now?. Fixed the same day: fights stalling aft
 version; the corrected ROM sent). Next: results window, targeting, LCD colour modes, battle B1, B3 mock-ups, the bug
 search, the Bestiary Strategy pages. Details: `docs/ff3-native.md`.
 FF3, 2026-12-01 (owner's task): the Bestiary's Strategy pages - cour89.com's 攻略法 notes for 193 monsters translated (`tools/gb3n/strategy_en.py`), each checked against the user's ROM with a Note: where the remake differs; `strategy.py` checks every claim and name at build time and lays the pages out; A on a monster's page opens them (`bst.s st_page`). Fixed on the way: ui.width did not count the spell icons. Next: LCD colour modes, the results-window note, B3 mock-ups.
-FF3, 2026-12-02: the Strategy pages rewritten to the NES game (no notes, no credit in the game, every fact checked against the ROM at build time); the first battle's gradient after a New Game and the dialogue box's frame / space tiles fixed; Lot Check wording (no other release named in any game text). Everything decided for the Bestiary: `docs/bestiary-strategy.md`; the prompt for FF1 / FF2: `docs/bestiary-strategy-prompt.md`. Waiting on the owner: the data-page mock-up. Open: the "Defense" letter (not reproduced; screen asked for).
+FF3, 2026-12-02: the Strategy pages rewritten to the NES game (no notes, no credit in the game, every fact checked against the ROM at build time); the first battle's gradient after a New Game and the dialogue box's frame / space tiles fixed; Lot Check wording (no other release named in any game text). Everything decided for the Bestiary: `docs/bestiary-strategy.md`; the prompt for FF1 / FF2: `docs/bestiary-strategy-prompt.md`. Then the Bestiary data pages (elements as coloured glyphs, attack, uses with each attack's chance / bosses' order, drops by FF3's own victory roll, Steal) between the picture and the strategy (`docs/bestiary-strategy.md` "Data pages"). Open: the "Defense" letter (not reproduced; screen asked for).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

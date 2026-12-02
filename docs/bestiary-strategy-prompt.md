@@ -30,7 +30,9 @@ Add Strategy pages to FF1's Bestiary, as FF3 has them (`docs/bestiary-strategy.m
    ROM and stops the build on a mismatch, refuses unknown names and characters the font lacks, and lays the
    pages out for the small font. A on a met monster's page opens it; Left / Right / A turn pages; B back.
 7. Plan for the data pages too (`docs/bestiary-strategy.md`, "Data pages"): monsters with many attacks get one
-   line per attack with its chance, bosses with fixed patterns their order, and the pages grow to fit.
+   line per attack with its chance, bosses with fixed patterns their order, and the pages grow to fit. Work drop
+   chances out from the game's own victory code, not the item table alone (FF3 first rolls whether anything drops
+   at all; most of its monsters never drop), and make the strategy checker read drops the same way.
 8. Check every page in SameBoy with the strict checker at 0 on Color, DMG and SGB; log the work in
    `docs/ff1-native.md`; commit and push; send me a release ROM.
 
@@ -59,6 +61,7 @@ it). If FF2 has no Bestiary yet, build FF1's (`tools/gbn` Extras) first, adapted
 6. Build step and checks as FF3's (`tools/gb3n/strategy.py` is the model): claims checked against the ROM at
    build time, unknown names refused, pages laid out for the small font; A / Left / Right / B as FF3.
 7. Plan for the data pages too (`docs/bestiary-strategy.md`, "Data pages"): monsters with many attacks get one
-   line per attack with its chance, bosses with fixed patterns their order, and the pages grow to fit.
+   line per attack with its chance, bosses with fixed patterns their order, and the pages grow to fit. Drop chances
+   from the game's own victory code, not the item table alone, and the strategy checker reading drops the same way.
 8. Strict checker at 0 on every system FF2 runs on; log the work in FF2's status doc; commit and push; send me a
    release ROM.

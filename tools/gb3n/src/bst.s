@@ -801,7 +801,7 @@ st_scr:     call oam_hide
 .done:      ld a, 1
             ld [uf_req], a
             ret
-; the element row: 7 sprites (OAM 0-6) on row 3, glyph k at x 8 + 21 k + 5, tile 2 k of VRAM bank 1,
+; the element row: 7 sprites (OAM 24-30) on row 3, glyph k at x 8 + 21 k + 5, tile 2 k of VRAM bank 1,
 ; OBJ palette k (strategy.py EL_X0 / EL_DX / EL_ROW)
 st_els:     push hl
             xor a                           ; (no member picture sent meanwhile: they share these tiles -
@@ -813,8 +813,8 @@ st_els:     push hl
             ld b, 14
             ld a, 1
             call vcopyx
-            ld hl, oam_buf
-            ld c, 0
+            ld hl, oam_buf + 4 * 24         ; (OAM 24-30: 0-23 are the members' pictures, which ul.s
+            ld c, 0                         ;   outlines - a glyph in 0 got a picture's outline)
 .e:         ld a, 3 * 8 + 16
             ld [hl+], a
             ld a, c                         ; x + 8: 21 + 21 k

@@ -1032,3 +1032,13 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     Blade ice, the Kotetsu / Ashura / Kiku-ichimonji / Masamune dark). Places, events and rules only the remake has were
     taken out; splitting is named only where the monster casts Multiply. The credit line is gone from the game
     (docs/credits.md keeps it); the page counter shows only for entries of more than one page.
+  - Bestiary data pages (owner, 2026-12-02: "the first page is the image, then the really cool 'effective/not
+    effective' and more information about gil and items ... then the strategy"; "plan for" monsters with many attacks;
+    black magic black, white magic white): between the picture page and the strategy, pages built from the ROM by
+    `strategy.py data_pages`: a row of seven element glyphs (sprites OAM 24-30, own OBJ palettes; under each Weak /
+    Abs / Res / -), Attack (hits, what they inflict), Capacity, Uses (Fight only; one line per attack with its chance;
+    bosses: the 8 steps in order); then Drops (FF3's victory roll, 35/BC7E: random 0..6 below byte 15's top 3 bits,
+    then the 8 slots; 184 monsters never drop) and Steal (the item a successful Steal takes). Everything decided:
+    docs/bestiary-strategy.md "Data pages". Fixed on the way: a dark ghost under the fire glyph (the glyphs had used
+    OAM 0-6, which ul.s outlines as a member picture); the strategy checker now knows a monster with roll 0 never
+    drops (entry 19's drop sentence went; entry 18's "and bows": FF3's bows have no element).

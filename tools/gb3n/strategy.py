@@ -62,7 +62,8 @@ def facts(rom, m):
     return dict(hits=rom.b(0x30, 0x9000 + 3 * r[9], 1)[0], hp=r[1] | r[2] << 8, weak=r[5], resist=r[11] & ~r[5] & 0xFE,
                 absorb=(r[11] & ~r[5] & 0xFE) if r[13] & 1 else 0, st=sts,
                 casts={attack_name(rom, x) for x in sc} if r[3] else set(),
-                drops=[plain(text.item_name(rom, i)) for i in items])
+                drops=[plain(text.item_name(rom, i)) for i in items if i] if r[15] >> 5 else [],
+                steal=[plain(text.item_name(rom, i)) for i in items[:4] if i])
 
 
 def check(rom, page, m, claims, f):
@@ -72,7 +73,7 @@ def check(rom, page, m, claims, f):
               'absorb': lambda: f['absorb'] & EL[v], 'noweak': lambda: not f['weak'],
               'undead': lambda: f['weak'] & 0x80, 'st': lambda: v in f['st'], 'nost': lambda: not f['st'],
               'casts': lambda: v in f['casts'], 'nocast': lambda: not f['casts'],
-              'drop': lambda: v in f['drops'], 'steal': lambda: v in f['drops'][:4]}
+              'drop': lambda: v in f['drops'], 'steal': lambda: v in f['steal']}
         if c.startswith('hp='):
             good = f['hp'] == int(c[3:])
         elif c.startswith('hits='):
@@ -197,8 +198,11 @@ EL_GLYPH = {
 }
 ST_WORDS = {'poison': 'Poison', 'blind': 'Blind', 'mini': 'Mini', 'silence': 'Silence', 'toad': 'Toad',
             'stone': 'Stone', 'death': 'Death', 'paralysis': 'Paralysis', 'sleep': 'Sleep',
-            'confusion': 'Confusion', 'gradual-stone': 'Slow stone'}
+            'confusion': 'Confusion', 'gradual-stone': 'Petrifying'}
 DROP_W = (48, 48, 48, 48, 24, 24, 12, 4)    # FF3's drop table (btlwin.s drop_t), of 256
+# whether a defeated monster drops anything (35/BC7E): random 0..6 (fix:FBEF, rounded) below the item byte's top
+# three bits; FF3's random table is a permutation of 0..255, so these are exact, of 256
+DROP_ROLL = (0, 21, 64, 107, 149, 192, 235, 256)
 STEAL_W = (48, 48, 48, 112)                 # Steal (btlact2.s act_steal), of 256
 EL_X0, EL_DX, EL_ROW = 8, 21, 3             # the element row: glyph sprites on row 3, marks on row 4
 
@@ -297,27 +301,40 @@ def data_pages(rom, m, width):
     pages = [(1, a)]
     items = rom.b(0x10, 0x9B80 + 8 * (r[15] & 0x1F), 8)
 
-    def block(label, ws):
+    def pc1(v):                                 # under 10%: one decimal (a drop can be 0.1%)
+        return enc('%d%%' % int(v + 0.5)) if v >= 9.95 else enc('%.1f%%' % v)
+
+    def block(label, ws, scale):
         agg = {}
         for i, w in zip(items, ws):
-            agg[i] = agg.get(i, 0) + w
+            if i and scale:                     # (item 0: nothing - Steal fails, no drop)
+                agg[i] = agg.get(i, 0) + w
         out = [(label, None)]
         for i, w in sorted(agg.items(), key=lambda t: -t[1]):
             nmc = fix(text.item_name(rom, i).lstrip(b'\xff'))
-            assert 16 + width(nmc) + 4 <= 152 - width(pct(w * 100 / 256)), 'strategy: %r too wide' % nmc
-            out.append((nmc, pct(w * 100 / 256)))
+            v = pc1(w * scale * 100 / 65536)
+            assert 16 + width(nmc) + 4 <= 152 - width(v), 'strategy: %r too wide' % nmc
+            out.append((nmc, v))
+        if not agg:
+            out.append((enc('None'), b''))
         return out
     b_, row = [], 3
-    for blk in (block('Drops', DROP_W), block('Steal', STEAL_W)):
+    # Drops: the chance a defeated monster leaves each item (the roll, then the slot); Steal: which item a
+    # successful Steal takes (its success depends on the thief's level and job level, not on the monster)
+    for blk in (block('Drops', DROP_W, DROP_ROLL[r[15] >> 5]), block('Steal', STEAL_W, 256)):
         if b_ and row + len(blk) - 1 > 16:
-            pages.append((0, b_))
-            b_, row = [], 3
+            if row - 1 + len(blk) - 1 <= 16:    # fits without the blank row between the blocks
+                row -= 1
+            else:
+                pages.append((0, b_))
+                b_, row = [], 3
         for k, (nmc, v) in enumerate(blk):
             if v is None:
                 b_.append((row, 8, UP_LABEL, enc(nmc)))
             else:
                 b_.append((row, 16, UP_WHITE, nmc))
-                b_.append((row, 152, UP_YELLOW | RIGHT, v))
+                if v:
+                    b_.append((row, 152, UP_YELLOW | RIGHT, v))
             row += 1
         row += 1
     pages.append((0, b_))
