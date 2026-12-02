@@ -66,7 +66,7 @@ def blocks(img, e, places):
     atk += lines('Inflict', [battle.enc(a) for a in ail] or [battle.enc('None')])
     out.append(atk)
     ai = st[7]
-    act = []
+    act = []                                            # (blocks: the spells, the skills, Fight with the last)
     pm = ps = 0
     if ai != 0xFF:
         rec = img[0x1600 + 16 * ai:0x1600 + 16 * ai + 16]
@@ -74,7 +74,7 @@ def blocks(img, e, places):
         ab = [x for x in rec[11:15] if x != 0xFF]
         if sp and rec[0]:
             pm = rec[0] / 129
-            act += order('Spells', pm, [strtab_get(img, 0x7400, x) for x in sp])
+            act.append(order('Spells', pm, [strtab_get(img, 0x7400, x) for x in sp]))
         if ab and rec[1]:
             ps = (1 - pm) * rec[1] / 129
             nm = {x: strtab_get(img, 0x7400, 0x42 + x).strip() for x in ab}
@@ -84,27 +84,28 @@ def blocks(img, e, places):
                     r = img[0x1900 + 8 * (0x42 + x):0x1900 + 8 * (0x42 + x) + 8]
                     eff = [AILS[b] for b in range(8) if r[1] >> b & 1] if r[4] == 3 else ['Damage']
                     nm[x] = nm[x] + battle.enc('(%s)' % '/'.join(eff))
-            act += order('Skills', ps, [nm[x] for x in ab])
+            act.append(order('Skills', ps, [nm[x] for x in ab]))
     if act:
-        act += [battle.enc('Fight').ljust(VCOL, b' ') + battle.enc(pct(1 - pm - ps, 1))]
+        act[-1] = act[-1] + [battle.enc('Fight').ljust(VCOL, b' ') + battle.enc(pct(1 - pm - ps, 1))]
     else:
-        act = [battle.enc('Fight only')]
-    out.append(act)
+        act = [[battle.enc('Fight only')]]
+    out += act
     out.append(lines('Found', [battle.enc(p) for p in places] or [battle.enc('Unknown')]))
     return out
 
 
 def order(label, p, names):
-    """'Spells 31% of turns, in turn:' and the list numbered (one name alone when it is the only one)"""
+    """'Spells 31%' and the list below, one per row in fixed columns (owner, 2026-12-02: evenly spaced): the
+    turn number at column 2, a spell's icon at column 3, the name from column 4 (one name alone, unnumbered,
+    when it is the only one)"""
     head = battle.enc(label).ljust(VCOL, b' ') + battle.enc(pct(p, 1))
-    its = [names[0]] if len(set(names)) == 1 else [battle.enc('%d' % (i + 1)) + n for i, n in enumerate(names)]
-    rows, cur = [], b''
-    for it in its:                                      # (packed from column 2)
-        if cur and len(cur) + 1 + len(it) > COLS - 1:
-            rows.append(cur); cur = it
-        else:
-            cur = cur + b' ' + it if cur else it
-    return [head] + [b' ' + r for r in rows + [cur]]
+    one = len(set(names)) == 1
+    rows = []
+    for i, n in enumerate(names[:1] if one else names):
+        r = b' ' + (b' ' if one else battle.enc('%d' % (i + 1))) + (n if n[:1] < b' ' else b' ' + n)
+        assert len(r) <= COLS, r
+        rows.append(r)
+    return [head] + rows
 
 
 def pages(img, e, places):

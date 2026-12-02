@@ -307,6 +307,7 @@ bs_aw      = bt_sbuf + 34
 bs_ah      = bt_sbuf + 35
 bs_w       = bt_sbuf + 36
 bs_h       = bt_sbuf + 37
+bs_kc      = bt_sbuf + 38   ; the Bestiary code's watch: keys matched so far (bs_kfeed)
 BS_NM      = bt_stage + 200 ; a name (20)
 BS_ST      = bt_stage + 232 ; the stats (20)
 BS_ART     = $C500          ; the picture's cells (tile, attribute; GR_A / GR_B: only used
@@ -314,7 +315,7 @@ BS_ART     = $C500          ; the picture's cells (tile, attribute; GR_A / GR_B:
 
 bs_main:    xor a
             ld [bs_pg], a
-            call bs_page
+            call bs_page0                   ; (bs_page; the code's watch cleared)
 .re:        call bs_lscr
 .l:         ld a, [sf_row]                  ; (the list's rows all up: the hand's rule as
             cp 18                           ;   on every screen again)
@@ -332,7 +333,7 @@ bs_main:    xor a
             ld b, 3
             call cur_txt
             call scr_frame
-            call bs_flip
+            call bs_flipk                   ; (bs_flip; the code entered: every monster met)
             call bs_pad
             bit 1, a
             jr nz, .bx
@@ -3521,3 +3522,120 @@ sg_out:     ld l, a
             xor a
             ldh [rVBK], a
             ret
+
+section bank 107, $5630                     ; (free space)
+; ---- the Bestiary code (owner, 2026-12-02): Up Up Up Down Down Down Left Left Left Right Right Right
+; on the list marks every monster met: FF1's 128 and, with the Dawn of Souls ROM, the post-game's
+; page; the completion record as the battle that meets the 128th makes it (cm_new: the party loaded,
+; if any; none on the title's Extras: blank names). bs_flipk: bs_flip, then the watch
+bs_kseq:    db $40, $40, $40, $80, $80, $80, $20, $20, $20, $10, $10, $10
+bs_kfeed:   ldh a, [pad_new]
+            and a
+            jr z, .no
+            ld b, a
+            ld a, [bs_kc]
+            ld e, a
+            ld d, 0
+            ld hl, bs_kseq
+            add hl, de
+            ld a, b
+            cp [hl]
+            jr nz, .miss
+            inc e
+            ld a, e
+            ld [bs_kc], a
+            cp 12
+            jr z, .ok
+.no:        xor a
+            ret
+.miss:      cp $40                          ; (a key off the code: from the start; an Up begins
+            ld a, 0                         ;   it again, a fourth Up keeps the three)
+            jr nz, .z
+            ld a, e
+            cp 3
+            jr z, .z
+            ld a, 1
+.z:         ld [bs_kc], a
+            xor a
+            ret
+.ok:        xor a
+            ld [bs_kc], a
+            call bs_kall
+            ld a, SFX_MAGIC
+            ld [sfx_req], a
+            ld a, [bs_cur]                  ; the page's bits again, the hand kept; the list
+            push af                         ;   drawn again (out of the caller: bs_main's .re)
+            ld a, [bs_top]
+            push af
+            call bs_page
+            pop af
+            ld [bs_top], a
+            pop af
+            ld [bs_cur], a
+            call bs_home
+            xor a
+            ld [sf_hk], a
+            pop hl
+            jp bs_main.re
+bs_page0:   xor a
+            ld [bs_kc], a
+            jp bs_page
+bs_flipk:   call bs_flip
+            jp bs_kfeed
+bs_kall:    call bs_on
+            ld hl, BS_RAM                   ; FF1's 128
+            ld a, $42
+            ld [hl+], a
+            ld a, $45
+            ld [hl+], a
+            ld b, 16
+            ld a, $FF
+.f:         ld [hl+], a
+            dec b
+            jr nz, .f
+            call bs_chk
+            ld [hl], c
+            call cm_new                     ; (the completion record, once)
+            ld hl, CM_RAM + 2               ; (no party loaded: the title's Extras; its names
+            ld b, 24                        ;   blank, not code 0)
+.nm:        ld a, [hl]
+            and a
+            jr nz, .nn
+            ld [hl], $20
+.nn:        inc hl
+            dec b
+            jr nz, .nm
+            call cm_chk
+            ld [hl], c
+            ld a, BS_DN                     ; the Dawn of Souls page's BS_DN
+            and a
+            jr z, .x
+            ld hl, BS2_RAM
+            ld a, $44
+            ld [hl+], a
+            ld a, $53
+            ld [hl+], a
+            ld c, BS_DN
+            ld b, 9
+.d:         ld a, c
+            cp 8
+            jr c, .p
+            sub 8
+            ld c, a
+            ld a, $FF
+            jr .s
+.p:         ld d, a                         ; (the last byte: its low C bits)
+            inc d
+            xor a
+.pp:        dec d
+            jr z, .s0
+            scf
+            rla
+            jr .pp
+.s0:        ld c, 0
+.s:         ld [hl+], a
+            dec b
+            jr nz, .d
+            call bs_chk2
+            ld [hl], c
+.x:         jp bs_off

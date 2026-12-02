@@ -1367,3 +1367,17 @@ one reaches parity, so the owner can keep playing).
       Page breaks: fewest pages, breaks at paragraph ends, else sentence ends, no lone line.
     - Checked in SameBoy: Goblin, Fire Lizard, Pirate, Garland (4 pages), Beholder, Lich, Chaos on the Color and the
       plain Game Boy (strict Lot Check checker and VRAM checker 0), the Super Game Boy (mGBA).
+77. Owner (2026-12-02): "The spells list in the Bestiary has weird formatting - could they not be evenly spaced so that
+    they always appear at a certain part of the screen?" and "up up up, down down down, left left left, right right
+    right should complete the Bestiary when performed on the Bestiary screen."
+    - Spells and Skills on the data pages: one per row in fixed columns (`bestiary.py order`): the turn number at column
+      2, a spell's icon at column 3, the name from column 4 (skills: a blank where the icon goes, so names line up). The
+      Spells and Skills lists are blocks of their own (Fight with the last), so a long list moves to the next page whole
+      (most monsters 1 page, 27 two or three; Chaos 3).
+    - The code on the Bestiary list (`src/extras.s bs_kfeed`, watched from `bs_flipk` each frame; Up Up Up Down Down Down
+      Left Left Left Right Right Right, a fourth Up keeps the three): every monster met (FF1's 128 in cart RAM `BS_RAM`
+      and, with the Dawn of Souls ROM, all of that page in `BS2_RAM`), the completion record made as by the battle that
+      meets the 128th (`cm_new`: the loaded party's names; none loaded on the title's Extras: blank names, play time
+      0:00), the magic sound, the list drawn again with the count at 128/128. Works on either page and in the Arena's pick.
+    - Checked in SameBoy on the Color and the plain Game Boy: 0/128 -> 128/128, the Certificate in Extras, the Beholder's
+      pages (VRAM checker 0).

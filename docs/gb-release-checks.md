@@ -289,12 +289,14 @@ items are simpler than for the recompiled build above.
   inert). The Bestiary's rewards (2026-11-29) are not hidden: they appear in Extras / on the title once the
   Bestiary holds all 128 (Certificate with Game Boy Printer printing, Gold windows, Arena, Boss Rush, the
   Collector's Ring; the Game Boy Printer is named as such; printing switches the Color to single speed by the
-  documented speed switch, in V-Blank, and back). Two player-reachable hidden features, to be listed on a submission sheet (they are
-  game features, not debug code; both tested on all three systems):
+  documented speed switch, in V-Blank, and back). Three player-reachable hidden features, to be listed on a submission sheet (they are
+  game features, not debug code; the first two tested on all three systems, the third on the Color and the plain Game Boy):
   - the Konami Code on the Formation screen (Up Up Down Down Left Right Left Right B A):
     Config gains LCD colour mode (Color) and EXP / Gold multipliers;
   - the Sound Test code (songs 1 9 9 2 1 1 2 4 played in order), then a save loaded: EXP /
-    Gold up to 128X, No Encounters, Save anywhere (the main menu's Quit becomes Save).
+    Gold up to 128X, No Encounters, Save anywhere (the main menu's Quit becomes Save);
+  - the Bestiary code on the Bestiary list (Up Up Up Down Down Down Left Left Left Right Right Right,
+    2026-12-02): every monster marked as met, so the Bestiary's rewards open.
 
 ### Strict checker (2026-11-25, owner: "pass even the most stringent and picky of lot checkers")
 A SameBoy core with a Lot Check checker (`tools/gb/sameboy/sameboy-ffe.patch`, env
