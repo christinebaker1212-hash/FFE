@@ -462,6 +462,100 @@ def bank1_source(files):
     return '\n'.join(ram) + '\nsection bank 1, $4000\n' + '\n'.join(code) + '\n' + strings_source(False) + '\n'
 
 
+def intro_source(rom, g, widths, paras, codes):
+    """the start as FF2 shows it (0F/F476 splash, 0E/B890 prophecy), its data from the user's ROM:
+    t_crt: the splash's letters (bank 9 $B000 + 16 code, FF2's own font) as GB tiles from tile 2 (FF2's
+    letter pixel 1 -> colour 3, the rest 2); t_crx: its lines (0F/F692: $FE a line down, $FF the end),
+    each split at "BY" when wider than 20 cells, centred: row, column, count, tile numbers (0 a space),
+    $FF ends; t_prl: the prophecy (the English script's text $49), a paragraph a page wrapped to 152
+    pixels in the menus' letters and drawn here: per page the line count, then per line its row,
+    first column, cell count and 8 bytes a cell (1 bit a pixel, bit 7 left), $00 ends"""
+    b9, fix = rom.bank(9), rom.bank(15)
+    o, lines, cur, gap = 0x3692, [], [], []
+    while fix[o] != 0xFF:
+        c = fix[o]; o += 1
+        if c == 0xFE:
+            if cur or not lines: lines.append(cur); gap.append(0); cur = []
+            gap[-1] += 1
+        else: cur.append(c)
+    if cur: lines.append(cur); gap.append(1)
+    def strip(l):
+        while l and l[0] == 0: l = l[1:]
+        while l and l[-1] == 0: l = l[:-1]
+        return l
+    used, rows, row = [], [], 1
+    for l, n in zip(lines, gap):
+        l = strip(l)
+        parts = [l]
+        if len(l) > 20:
+            by = [i for i in range(len(l) - 2) if l[i:i + 3] == [2, 25, 0]]      # 'B', 'Y', space
+            k = by[0] + 2 if by else max(i for i in range(21) if l[i] == 0)
+            parts = [strip(l[:k]), strip(l[k:])]
+        for part in parts:
+            assert len(part) <= 20, 'the splash line is too wide'
+            rows.append((row, (20 - len(part)) // 2, part)); row += 2
+            used += [c for c in part if c and c not in used]
+        row += 1 if n > 1 else 0                            # (FF2's two rows a line, more after a gap)
+    assert row <= 19, 'the splash is too tall'
+    tid = {c: 2 + k for k, c in enumerate(used)}
+    out = 't_crt: db %d\n' % len(used)
+    for c in used:
+        t = b9[0x3000 + 16 * c:0x3010 + 16 * c]
+        gb = bytearray()
+        for r in range(8):
+            p0, p1 = t[r], t[8 + r]
+            ink = p0 & ~p1 & 0xFF                                   # (FF2's pixel 1)
+            gb += bytes([ink, 0xFF])                                # 3 on 2
+        out += '    db %s\n' % ', '.join('$%02X' % b for b in gb)
+    out += 't_crx:\n'
+    for r, x, part in rows:
+        out += '    db %d, %d, %d, %s\n' % (r, x, len(part), ', '.join(str(tid.get(c, 0)) for c in part))
+    out += '    db $FF\n'
+    def wid(cs): return sum(widths.get(c, 6) for c in cs) - 1
+    out += 't_prl:\n'
+    for para in paras:
+        words, pl, cur = para.replace('\n', ' ').split(), [], []
+        for w in words:
+            t = ' '.join(cur + [w])
+            if cur and wid(codes(t)) > 152: pl.append(' '.join(cur)); cur = [w]
+            else: cur.append(w)
+        if cur: pl.append(' '.join(cur))
+        assert len(pl) <= 16, 'a prologue page is too long'
+        top = (18 - len(pl)) // 2
+        out += '    db %d\n' % len(pl)
+        for k, l in enumerate(pl):
+            cs = codes(l)
+            w = wid(cs)
+            x0 = (160 - w) // 2
+            bits = [0] * 168
+            x = x0
+            for c in cs:
+                gw = g[9 * c + 8]
+                if not (gw & 0x80):
+                    for r in range(8):
+                        for bx in range(8):
+                            if g[9 * c + r] & (0x80 >> bx): bits[r * 0 + x + bx] |= 1 << r
+                x += widths.get(c, 6)
+            c0, c1 = x0 // 8, (x0 + w - 1) // 8
+            cells = bytearray()
+            for cx in range(c0, c1 + 1):
+                for r in range(8):
+                    v = 0
+                    for bx in range(8):
+                        if bits[cx * 8 + bx] & (1 << r): v |= 0x80 >> bx
+                    cells.append(v)
+            out += '    db %d, %d, %d, %s\n' % (top + k, c0, c1 - c0 + 1, ', '.join('$%02X' % b for b in cells))
+    out += '    db 0\n'
+    nes = fdata_rgb()
+    out += 't_pal: dw %s\n' % ', '.join('$%04X' % nes[c] for c in (0x00, 0x10, 0x02, 0x30))
+    return out
+
+
+def fdata_rgb():
+    b = fdata.nes_rgb555()
+    return [b[2 * c] | b[2 * c + 1] << 8 for c in range(64)]
+
+
 def title_source(widths, rom):
     """the start's texts (title.s), from the English script: the prologue (system text $49) a
     paragraph a page, wrapped to 144 pixels in the menus' letters and centred (page: first row, then
@@ -472,24 +566,8 @@ def title_source(widths, rom):
     sysj = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'system.json')))}
     def codes(t): return [enc.get(ch, 0xFF) for ch in t]
     def wid(cs): return sum(widths.get(c, 6) for c in cs)
-    out = 'section bank %d, $7000\n' % TITLE
-    out += 't_prol:\n'
-    for para in sysj[0x49].split('\n\n'):
-        words = para.replace('\n', ' ').split(' ')
-        lines, cur = [], []
-        for w in words:
-            t = ' '.join(cur + [w])
-            if cur and wid(codes(t)) > 144: lines.append(' '.join(cur)); cur = [w]
-            else: cur.append(w)
-        if cur: lines.append(' '.join(cur))
-        top = max(1, (18 - len(lines)) // 2)
-        out += '    db %d\n' % top
-        for l in lines:
-            cs = codes(l)
-            x = 8 + (144 - wid(cs)) // 2
-            out += '    db %d, %s, 0\n' % (x, ', '.join('$%02X' % c for c in cs))
-        out += '    db $FF\n'
-    out += '    db $FE\n'
+    out = 'section bank %d, $6000\n' % TITLE
+    out += intro_source(rom, gfx.glyphs(rom, enc), widths, sysj[0x49].split('\n\n'), codes)
     endj = {e['id']: e['en'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'ending.json')))}
     def centred(t):
         cs = codes(t)

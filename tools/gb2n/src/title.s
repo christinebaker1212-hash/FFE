@@ -12,6 +12,19 @@ t_p:        ds 1            ; the letter being written (0-5)
 t_pg:       ds 2            ; the prologue's page
 t_pc:       ds 1            ; the name grid's page (0 capitals, 1 small letters)
 
+section wram, $D700         ; (shared) the intro's state (before any battle or menu)
+ti_sp:      ds 2            ; the stack on entering (A / B end it from anywhere)
+ti_sl:      ds 16           ; the rolling tile
+ti_prev:    ds 16           ; the letter before
+ti_cur:     ds 2            ; the letter (its tile in ROM)
+ti_buf:     ds 16
+ti_ln:      ds 4 * 16       ; the page's lines: first tile, cells, their bits
+ti_n:       ds 1
+ti_p:       ds 2            ; the map cell being written
+ti_pal:     ds 8            ; the menus' palette 0, kept
+ti_k:       ds 1
+ti_t:       ds 1
+
 section bank TITLE_BANK, $4000
 ; ==== from the boot
 t_boot:     call t_prologue
@@ -622,47 +635,518 @@ t_nhand:    ld a, [t_k]                     ; on the grid: left of the letter
             FAR UI_BANK, hand2_at
             ret
 
-; ---- the prologue (0E/B890; the script's text): a page at a time, faded in; A the next page, B ends
-t_prologue: ld hl, t_prol
-.pg:        ld a, [hl]
-            cp $FE
+; ---- the start as FF2 shows it: the splash (0F/F476: its lines typed letter by letter on blue, each
+; letter rolling down into its cell, the rest of the row rolling with it), then the prophecy (0E/B890:
+; song 1, blue, the lines fading in two at a time: FF2's 16-pixel bands, 64 frames each). FF2 has the
+; prophecy on one screen; at 160 x 144 it is a paragraph a page, each page held, then faded out. A or
+; B ends it at any time (0E/B9B0); the last page waits for them. Data: build.py intro_source
+t_prologue: ld [ti_sp], sp
+            call ti_iscr
+            call ti_credits
+            call ti_proph
+; the end (0E/B8FE: the screen off): faded out, the LCD off, the menus' state back
+ti_iend:     ld hl, ti_sp
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld sp, hl
+            ld a, 4
+            ld [fade_lv], a
+            call pal_upd
+            call wait_frame
+            call wait_frame
+            call ti_loff
+            ld hl, ti_pal
+            ld de, pal_buf
+            ld bc, 8
+            call memcpy
+            ld hl, tsum                     ; (the menus' screen tiles hold the intro's now)
+            ld bc, 2 * T_PRIV
+            xor a
+            call memset
+            xor a
+            ld [scr_quiet], a               ; (the load menu fades in)
+            ld a, $41                       ; (0E/B642 -> 0E/B906: the load menu plays song 1)
+            ld [MZ + $E0], a
+            ret
+
+; the LCD off in V-Blank (Lot Check)
+ti_loff:     ldh a, [rLCDC]
+            bit 7, a
             ret z
-            push hl
-            FAR UI_BANK, scr_new
-            ld bc, 0 * 256 + 0
-            ld de, 20 * 256 + 18
-            FAR UI_BANK, win
+            di
+.w:         ldh a, [rLY]
+            cp 145
+            jr c, .w
+            xor a
+            ldh [rLCDC], a
+            ei
+            ret
+
+; the intro's screen: blue everywhere (tile 0: colour 2), BG only, FF2's colours (0 grey $00, 1 light
+; grey $10, 2 blue $02, 3 white $30; the plain Game Boy black, the Super Game Boy the menus' blue)
+ti_iscr:     call ti_loff
+            xor a
+            ld [gr_cur], a
+            ld hl, pal_buf
+            ld de, ti_pal
+            ld bc, 8
+            call memcpy
+            ld hl, t_pal
+            ld de, pal_buf
+            ld bc, 8
+            call memcpy
+            ld hl, $9000
+            ld b, 8
+.t:         xor a
+            ld [hl+], a
+            dec a
+            ld [hl+], a
+            dec b
+            jr nz, .t
+            ld hl, $9800
+            ld bc, $400
+            xor a
+            call memset
+            ldh a, [is_cgb]
+            and a
+            jr z, .nc
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, $9800
+            ld bc, $400
+            xor a
+            call memset
+            xor a
+            ldh [rVBK], a
+.nc:        xor a
+            ldh [rSCX], a
+            ldh [rSCY], a
+            ld [fade_lv], a
+            ld a, %00110110
+            ld [dmg_b0], a
+            call sgb_menu
+            call pal_upd
+            call pal_send                   ; (the LCD off: now)
+            ld a, $81                       ; LCD on, tiles in $8800 mode, map $9800, BG only
+            ldh [rLCDC], a
+            ret
+
+; A = tile id -> HL = its address ($8800 mode)
+ti_tadr:     ld l, a
+            ld h, 0
+            bit 7, a
+            jr z, .p
+            dec h
+.p:         add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, $90
+            ld h, a
+            ret
+; tile A <- the 16 bytes at HL
+ti_tput:     push hl
+            call ti_tadr
+            ld d, h
+            ld e, l
             pop hl
-            ld a, [hl+]                     ; the page's first row
-            ld c, a
-.ln:        ld a, [hl]
-            cp $FF
-            jr z, .end
-            ld b, a
+            ld bc, 16
+            jp vram_copy
+; B into the map at HL (in drawing's gaps)
+ti_put1:     di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld [hl], b
+            ei
+            ret
+; tile A from ti_p to the row's column 20
+ti_rest:     ld b, a
+            ld a, [ti_p]
+            ld l, a
+            ld a, [ti_p + 1]
+            ld h, a
+.l:         ld a, l
+            and 31
+            cp 20
+            ret nc
+            call ti_put1
             inc hl
+            jr .l
+; the whole screen blue again
+ti_cls:      ld hl, $9800
+            ld c, 18
+.r:         ld a, l
+            ld [ti_p], a
+            ld a, h
+            ld [ti_p + 1], a
             push bc
-            ld a, S_WHITE
-            call t_tx
-            pop bc
-            inc c
-            jr .ln
-.end:       inc hl
             push hl
-            call t_show
-            ld b, 0                         ; A or a while: the next page; B: no more
-.w:         push bc
+            xor a
+            call ti_rest
+            pop hl
+            ld bc, 32
+            add hl, bc
+            pop bc
+            dec c
+            jr nz, .r
+            ret
+; C = row, B = column -> ti_p
+ti_at:       ld l, c
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, b
+            add a, l
+            ld [ti_p], a
+            ld a, h
+            adc a, $98
+            ld [ti_p + 1], a
+            ret
+ti_blk16:    db 0, $FF, 0, $FF, 0, $FF, 0, $FF, 0, $FF, 0, $FF, 0, $FF, 0, $FF
+
+; ---- the splash (0F/F476): its letters (tiles 2 on), its lines; held 540 frames or until a button
+ti_credits:  ld hl, t_crt
+            ld a, [hl+]
+            ld b, a
+            ld a, 2
+.lt:        push af
+            push bc
+            call ti_tput                     ; (HL past the tile)
+            pop bc
+            pop af
+            inc a
+            dec b
+            jr nz, .lt
+            ld hl, t_crx
+.line:      ld a, [hl+]
+            cp $FF
+            jr z, .hold
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld [ti_k], a
+            push hl
+            call ti_at
+            ld hl, ti_blk16                  ; (a line starts from the blue: 0F/F587)
+            ld de, ti_prev
+            ld bc, 16
+            call memcpy
+            pop hl
+.ch:        ld a, [hl+]
+            push hl
+            call ti_type
+            pop hl
+            ld a, [ti_k]
+            dec a
+            ld [ti_k], a
+            jr nz, .ch
+            push hl
+            call wait_frame                 ; (0F/F562: the rest of the row blue)
+            xor a
+            call ti_rest
+            pop hl
+            jr .line
+.hold:      ld bc, 540                      ; (0F/F534: until a button or a while)
+.hw:        push bc
             call wait_frame
             pop bc
             ld a, [pad_new]
-            bit 1, a
-            jr nz, .skip
-            bit 0, a
-            jr nz, .nx
+            and a
+            ret nz
+            dec bc
+            ld a, b
+            or c
+            jr nz, .hw
+            ret
+
+; A = a letter's tile (0: a space): it rolls into its cell over 4 frames (0F/F59F)
+ti_type:     push af
+            and a
+            ld hl, ti_blk16
+            jr z, .g
+            sub 2
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, t_crt + 1
+            add hl, de
+.g:         ld a, l
+            ld [ti_cur], a
+            ld a, h
+            ld [ti_cur + 1], a
+            call wait_frame
+            ld a, 1                         ; the rest of the row: the rolling tile (0F/F5E3)
+            call ti_rest
+            ld c, 2                         ; four steps of two rows (0F/F5F5)
+.s:         push bc
+            call ti_roll
+            call wait_frame
+            ld hl, ti_sl
+            ld a, 1
+            call ti_tput
+            pop bc
+            inc c
+            inc c
+            ld a, c
+            cp 10
+            jr nz, .s
+            call wait_frame                 ; the letter's own tile in its cell (0F/F651)
+            pop af
+            ld b, a
+            ld a, [ti_p]
+            ld l, a
+            ld a, [ti_p + 1]
+            ld h, a
+            call ti_put1
+            inc hl
+            ld a, l
+            ld [ti_p], a
+            ld a, h
+            ld [ti_p + 1], a
+            ld a, [ti_cur]                  ; (the next letter pushes this one down)
+            ld l, a
+            ld a, [ti_cur + 1]
+            ld h, a
+            ld de, ti_prev
+            ld bc, 16
+            jp memcpy
+; ti_sl: the letter's last C rows over the previous tile's first 8 - C (C = 2, 4, 6, 8)
+ti_roll:     push bc
+            ld a, [ti_cur]
+            ld l, a
+            ld a, [ti_cur + 1]
+            ld h, a
+            ld a, 8
+            sub c
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .a
+            inc h
+.a:         ld de, ti_sl
+            ld a, c
+            add a, a
+            ld b, a
+.c1:        ld a, [hl+]
+            ld [de], a
+            inc de
             dec b
-            jr nz, .w
-.nx:        pop hl
+            jr nz, .c1
+            pop bc
+            ld a, 8
+            sub c
+            ret z
+            add a, a
+            ld b, a
+            ld hl, ti_prev
+.c2:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c2
+            ret
+
+; ---- the prophecy (0E/B890)
+ti_proph:    ld a, $41                       ; (0E/B906: song 1)
+            ld [MZ + $E0], a
+            call ti_cls
+            ld hl, t_prl
+.pg:        call ti_ipage
+            push hl
+            xor a                           ; the lines two at a time (0E/B932)
+.pair:      ld [ti_k], a
+            ld c, 0                         ; grey, light grey, white (0E/B965: FF2's $00, $10,
+            call ti_pfade                    ;   $20 / $30, 16 frames a level)
+            ld c, 1
+            call ti_pfade
+            ld c, 3
+            call ti_pfade
+            ld a, [ti_k]
+            add a, 2
+            ld hl, ti_n
+            cp [hl]
+            jr c, .pair
+            pop hl
+            ld a, [hl]
+            and a
+            jr z, .last
+            push hl
+            ld b, 0                         ; a page held (7 seconds), then faded out
+            call ti_wait
+            ld b, 164
+            call ti_wait
+            ld c, 1
+            call ti_pall
+            ld c, 0
+            call ti_pall
+            ld c, 2
+            call ti_pall
+            call ti_cls
+            pop hl
             jr .pg
-.skip:      pop hl
+.last:      ld b, 0                         ; (0E/B944: the last page until A or B)
+            call ti_wait
+            jr .last
+
+; lines ti_k, ti_k + 1 to level C, then 21 frames
+ti_pfade:    ld a, [ti_k]
+            push bc
+            call ti_lcode
+            pop bc
+            ld a, [ti_k]
+            inc a
+            ld hl, ti_n
+            cp [hl]
+            jr nc, .w
+            call ti_lcode
+.w:         ld b, 21
+            jp ti_wait
+; every line of the page to level C, then 6 frames
+ti_pall:     xor a
+.l:         push af
+            push bc
+            call ti_lcode
+            pop bc
+            pop af
+            inc a
+            ld hl, ti_n
+            cp [hl]
+            jr c, .l
+            ld b, 6
+            ; fall through
+; B frames (0: 256); A or B: the end (0E/B9B0)
+ti_wait:     push bc
+            call wait_frame
+            pop bc
+            ld a, [pad_new]
+            and PAD_A | PAD_B
+            jp nz, ti_iend
+            dec b
+            jr nz, ti_wait
+            ret
+; line A (C = 0 grey, 1 light grey, 2 hidden, 3 white): its cells drawn in that colour on the blue
+ti_lcode:    add a, a
+            add a, a
+            add a, low(ti_ln)
+            ld l, a
+            ld a, 0
+            adc a, high(ti_ln)
+            ld h, a
+            ld a, [hl+]
+            ld [ti_t], a                    ; first tile
+            ld a, [hl+]
+            ld b, a                         ; cells
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a                         ; their bits
+.cell:      push bc
+            ld de, ti_buf
+            ld b, 8
+.r:         ld a, [hl+]
+            push hl
+            ld h, a                         ; H = the row's bits
+            xor a
+            bit 0, c
+            jr z, .p0
+            ld a, h
+.p0:        ld [de], a
+            inc de
+            ld a, $FF
+            bit 1, c
+            jr nz, .p1
+            ld a, h
+            cpl
+.p1:        ld [de], a
+            inc de
+            pop hl
+            dec b
+            jr nz, .r
+            push hl
+            ld hl, ti_buf
+            ld a, [ti_t]
+            push af
+            call ti_tput
+            pop af
+            inc a
+            ld [ti_t], a
+            pop hl
+            pop bc
+            dec b
+            jr nz, .cell
+            ret
+; the page at HL: its lines' tiles hidden, the map, ti_ln / ti_n; HL past it
+ti_ipage:     ld a, [hl+]
+            ld [ti_n], a
+            ld b, a
+            ld de, ti_ln
+            ld a, 1
+            ld [ti_t], a                    ; (tiles from 1)
+.l:         push bc
+            ld a, [hl+]                     ; row, column, cells
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            push af
+            push hl
+            push de
+            call ti_at
+            pop de
+            pop hl
+            pop af
+            ld b, a
+            ld a, [ti_t]                    ; ti_ln: first tile, cells, bits
+            ld [de], a
+            inc de
+            ld a, b
+            ld [de], a
+            inc de
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            inc de
+            push de
+.c:         push bc                         ; each cell: hidden, then mapped
+            push hl
+            ld hl, ti_blk16
+            ld a, [ti_t]
+            call ti_tput
+            ld a, [ti_t]
+            ld b, a
+            inc a
+            ld [ti_t], a
+            ld a, [ti_p]
+            ld l, a
+            ld a, [ti_p + 1]
+            ld h, a
+            call ti_put1
+            inc hl
+            ld a, l
+            ld [ti_p], a
+            ld a, h
+            ld [ti_p + 1], a
+            pop hl
+            ld bc, 8
+            add hl, bc
+            pop bc
+            dec b
+            jr nz, .c
+            pop de
+            pop bc
+            dec b
+            jr nz, .l
             ret
 
 ; HL = a text in this bank, B, C, A as tx: copied to RAM, then shown; HL past its 0
