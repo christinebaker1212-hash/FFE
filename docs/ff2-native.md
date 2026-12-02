@@ -661,3 +661,36 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   from all four sides (their frame held on every captured frame of the dialogue; strict checker 0). Re-checked
   with it, the other section 1 items for the field and sound: no stale rows while scrolling, FF2's doors, the
   music clock at 60.0988 Hz, wave RAM, zombie-mode volume steps, and the hardware wording.
+- **Bestiary: data and Strategy pages** (owner, 2026-12-02: "the handoff that describes a more detailed Bestiary
+  from FF3"; its rules `docs/bestiary-strategy.md` on the FF3 branch, binding for all three games). A on a met
+  monster: page 1 FF2's values (as before, now with the page counter), then the data page(s), then its Strategy;
+  Left / Right / A turn the pages with the menus' fade (A on the last one goes back), B back.
+  - **Data** (`tools/gb2n/strategy.py`, read from the user's ROM at build time the way FF2's own code reads it):
+    "On hit" (the record's special 0C/9868 +$1D: status 1 or 2 by its bits, or drain HP / drain MP / extra damage /
+    heals); **Actions** with the chance per turn while it has MP (0C/A35E: one of 0C/8D73's 8 entries by a roll of
+    0-99 against 100 80 60 40 30 20 10 5; attack 0C/8336 gives the spell and its level; Fight and Run counted
+    too), "Fight only" when it has no MP or no set; **Drops** with their chances (05/A9D3: one roll of 0-99 per
+    defeated monster against 05/AA4F into its set 05/B800, gil amounts from 05/B9E0). The rolls are FF2's (0F/FD11
+    over the battle's random table, which 0B/97D5 makes a permutation of 0-255), so the figures are exact. A page
+    that cannot hold actions and drops gets a second (12 of 128).
+  - **Strategy** (`tools/gb2n/strategy_en.py`, 128 entries, one page each): written from the 攻略法 notes of
+    cour89.com's FF2 guide (for the PSP / iOS / Android release; permission and credit in `docs/credits.md`, not in
+    the game), matched by the Japanese names in `script/ff2/monsters.json` (123 at once; five the site marks
+    "main story" / "first" / "second" by hand). Every fact is set to the user's ROM: HP from the ROM (the site's
+    remake HP differs: Behemoth 1620, not 2000), weaknesses / resistances / absorptions, types, what its hits
+    inflict, its actions and drops. Left out: places and formations the ROM cannot confirm, spell targets and
+    effects of monster attacks not read here, every equipment protection the site names, and anything only the
+    remake has. A monster both weak to and resisting one element (the Stone and Mythril Golems) is not said to be
+    weak to it. Each entry carries claims (weak / resist / absorb / type / undead / st / special / casts / runs /
+    drop / nodrop / hp / mp / hits); `strategy.check` tests every one at build time and stops the build on a
+    mismatch (it caught item names with their icon marks), refuses unknown {Names} and letters the font lacks.
+    The site's pages 129-170 and 901 are monsters that exist only in the remake's extra chapter: no FF2 entry.
+  - **Layout**: the condensed letters, lines of the window's width (x 8-151), rows 3-16, pages within the
+    renderer's tiles; a two-page text splits near the middle after a sentence. The renderer's text heap is 288
+    bytes; a page's texts past 200 bytes go to $D800-$D8FF (the field's tile properties, idle in the menus and
+    loaded again by every return to the map), so every Strategy fits one page. Data in ROM banks 57-59.
+  - Found on the way: the Bestiary's types "Earth" and "Magic beast" are FF2's Heavy and Aerial (the site's
+    重量級 / 浮遊 match those bits); renamed. The entry index read 3 x m in 8 bits (monsters 86 up read a wrong
+    entry; the strict checker caught the echo-RAM read).
+  - Checked: every page of all 128 monsters opened in SameBoy on Color, plain Game Boy and SGB (396 pages each), strict
+    checker and VRAM checker 0.

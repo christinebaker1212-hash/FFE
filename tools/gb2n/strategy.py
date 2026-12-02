@@ -102,7 +102,7 @@ def facts(rom, m):
             g = b5[0x39E0 + 2 * (i & 15)] | b5[0x39E1 + 2 * (i & 15)] << 8
             key = '%d Gil' % g
         else:
-            key = items.get(i, '?%02X' % i)
+            key = re.sub(r'\[[0-9A-F]{2}\]', '', items.get(i, '?%02X' % i)).strip()
         drops[key] = drops.get(key, 0) + dch[e]
     return dict(s, spec=spec, st=st, special=sp, acts=acts, drops=drops,
                 undead=bool(s['typ'] & 0x80), types={k for k, v in TYPE_BITS.items() if s['typ'] & v},
@@ -121,6 +121,7 @@ def check(page, m, claims, f):
             good = {'weak': lambda: f['weak'] & EL_BITS[v], 'resist': lambda: f['strong'] & EL_BITS[v],
                     'absorb': lambda: f['absorb'] & EL_BITS[v], 'noweak': lambda: not f['weak'],
                     'type': lambda: v in f['types'], 'undead': lambda: f['undead'],
+                    'notundead': lambda: not f['undead'],
                     'st': lambda: v in f['st'], 'nost': lambda: not f['st'],
                     'special': lambda: v in f['special'],
                     'casts': lambda: v in f['casts'], 'nocast': lambda: not f['casts'],
@@ -135,8 +136,8 @@ S_WHITE, S_DIM, S_GOLD, S_ACC, S_COND, S_RIGHT = 0, 1, 2, 3, 4, 8
 X0, XR = 8, 151                 # (the window's text area: x 8 .. 151)
 ROW0, ROWN = 3, 16              # (text rows under the name; row 1 the name and the page counter)
 POOL = 196                      # (text tiles a page may take: the renderer's $E0 less the header's)
-HEAP = 240                      # (text bytes a page may hold: the renderer's heap, 288, less the name and
-                                #   the page counter)
+HEAP = 420                      # (text bytes a page may hold: the renderer's heap to 200 bytes, the name and
+                                #   the counter among them, then $D800-$D8FF: best.s sp_draw)
 ON_HIT = {'drainhp': 'Drains HP', 'drainmp': 'Drains MP', 'ripper': 'Extra damage', 'heal': 'Heals'}
 
 
@@ -269,6 +270,23 @@ def strategy_pages(fonts, nm, text, page):
         cur.append(ln)
     if cur:
         pages.append(cur)
+    if len(pages) == 2:                                 # (two pages: split near the middle, after a
+        rs = [ln for ln in rows]                        #   sentence where possible: no lone last line)
+        fits = lambda pg: (len(pg) <= ROWN - ROW0 + 1 and sum(map(cells, pg)) <= POOL
+                           and sum(len(x) + 1 for x in pg) <= HEAP)
+        ends = {fonts.enc[c] for c in '.!?:' if c in fonts.enc}
+        best = None
+        for i in range(1, len(rs)):
+            a, b = [x for x in rs[:i]], [x for x in rs[i:]]
+            while b and b[0] == b'': b = b[1:]
+            while a and a[-1] == b'': a = a[:-1]
+            if not a or not b or not fits(a) or not fits(b):
+                continue
+            pen = abs(len(a) - len(b)) + (0 if a[-1][-1:] and a[-1][-1] in ends else 4)
+            if best is None or pen < best[0]:
+                best = (pen, a, b)
+        if best:
+            pages = [best[1], best[2]]
     return [[(ROW0 + i, X0, S_WHITE | S_COND, ln) for i, ln in enumerate(p) if ln] for p in pages]
 
 

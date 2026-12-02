@@ -478,7 +478,7 @@ bst_weak:   db @"Weak", 0
 bst_abs:    db @"Absorb", 0
             db @"Ice", 0, @"Body", 0, @"Poison", 0, @"Death", 0, @"Bolt", 0, @"Mind", 0, @"Fire", 0, @"Matter", 0
 bst_typ:    db @"Type", 0
-            db @"Undead", 0, @"Werebeast", 0, @"Dragon", 0, @"Mage", 0, @"Giant", 0, @"Earth", 0, @"Aquatic", 0, @"Magic beast", 0
+            db @"Undead", 0, @"Werebeast", 0, @"Dragon", 0, @"Mage", 0, @"Giant", 0, @"Heavy", 0, @"Aquatic", 0, @"Aerial", 0
 
 ; ==== Extras (the menu from the main menu; src/extras.s keeps its RAM), the Sound Test, Codes, Rewards
 BST_RUSH   = $57C0          ; (best.py: the Boss Rush's battles, $FF ends)
@@ -1332,12 +1332,15 @@ sp_run:     xor a
             ld [sp_pg], a
             inc a
             ld [sp_n], a
-            ld a, [bst_k]                   ; the entry: its bank, address, page count
+            ld a, [bst_k]                   ; the entry: its bank, address, page count ($4000 + 3 m)
             ld l, a
-            add a, a
-            add a, l
-            ld l, a
-            ld h, high($4000)
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, de
+            ld de, $4000
+            add hl, de
             ld a, STR_BANK
             call far_byte
             and a
@@ -1386,10 +1389,8 @@ sp_run:     xor a
             jr z, .w
             dec a
 .set:       ld [sp_pg], a
-            ld a, SFX_MOVE
+            ld a, SFX_MOVE                  ; (the menus' fade between pages: a whole new page)
             call sfx_play
-            ld a, 2                         ; (in place)
-            ld [scr_quiet], a
             jr .dr
 .one:       bit 0, b
             ret nz
@@ -1448,7 +1449,17 @@ sp_draw:    ld b, $FF
             and a
             jr nz, .sk2
             jr .sk
-.seg:       ld a, [sp_b]                    ; row (0: the page's end), x, style, codes -> bs_line
+.seg:       ld a, [heap_p + 1]              ; (the texts' heap past 200 bytes: the rest of the page in
+            cp high(heap)                   ;   $D800-$D8FF, the field's tile properties, which every
+            jr nz, .hp                      ;   return to the map loads again; strategy.py HEAP)
+            ld a, [heap_p]
+            cp low(heap + 200)
+            jr c, .hp
+            xor a
+            ld [heap_p], a
+            ld a, $D8
+            ld [heap_p + 1], a
+.hp:        ld a, [sp_b]                    ; row (0: the page's end), x, style, codes -> bs_line
             call far_byte
             and a
             jr z, .x
