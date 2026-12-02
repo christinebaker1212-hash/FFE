@@ -639,13 +639,6 @@ st_page:    ld a, [bs_cur]                  ; its entry: STR_BANK0 $4000 + 3 id 
             ld a, $85
             ld [S49], a
             call u_fadeout
-            ld a, STR_BANK0                 ; the elements' glyphs -> VRAM bank 1 tiles $00-$06 (the
-            ld [vc_src], a                  ;   members' picture tiles: none on these screens; u_mpal
-            ld hl, EL_TILES                 ;   sends them again when a screen needs them)
-            ld de, $8000
-            ld b, 14
-            ld a, 1
-            call vcopyx
             call u_sv2                      ; their colours -> OBJ palettes 0-6
             ld hl, EL_PALS
             ld de, u_palt + 64
@@ -811,6 +804,15 @@ st_scr:     call oam_hide
 ; the element row: 7 sprites (OAM 0-6) on row 3, glyph k at x 8 + 21 k + 5, tile 2 k of VRAM bank 1,
 ; OBJ palette k (strategy.py EL_X0 / EL_DX / EL_ROW)
 st_els:     push hl
+            xor a                           ; (no member picture sent meanwhile: they share these tiles -
+            ld [uj_pend], a                 ;   one left pending from an earlier screen landed over a glyph)
+            ld a, STR_BANK0                 ; the glyphs -> VRAM bank 1 tiles $00-$0D (the members'
+            ld [vc_src], a                  ;   picture tiles: none on these screens; u_mpal sends
+            ld hl, EL_TILES                 ;   them again when a screen needs them)
+            ld de, $8000
+            ld b, 14
+            ld a, 1
+            call vcopyx
             ld hl, oam_buf
             ld c, 0
 .e:         ld a, 3 * 8 + 16
