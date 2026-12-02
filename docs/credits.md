@@ -18,4 +18,7 @@ Sources the project's tools and features draw on, with thanks.
 
   ("Thank you for writing; I'm glad you enjoy the site. No problem at all: translate it however suits your
   project. Thank you for crediting the source too. I'm cheering on the project!")
+- **ファイナルファンタジー / ファイナルファンタジー2 完全攻略** (cour89.com/ff1/, cour89.com/ff2/): the owner also has the
+  same author's permission (2026-12-02) to translate these two sites for FF1's and FF2's Bestiary Strategy pages,
+  credited here (not in the games).
 - **Zophar's Domain** (zophar.net): FF3 Sound Test song titles.

@@ -7,7 +7,8 @@ implements them. FF1 and FF2 follow the same rules (prompt: `docs/bestiary-strat
 - Source: the 攻略法 (strategy) notes of "ファイナルファンタジー3 完全攻略", cour89.com/ff3/monsters/001-197.php
   (a guide to the DS / PSP / iOS / Android remake).
 - The author gave permission by e-mail (2026-12-01) to translate the site for this project, credited; the reply
-  is quoted in `docs/credits.md`. The credit lives in `docs/credits.md` only (owner, 2026-12-02: "remove the
+  is quoted in `docs/credits.md`. The owner has the same author's permission for the FF1 and FF2 sites too
+  (2026-12-02). The credit lives in `docs/credits.md` only (owner, 2026-12-02: "remove the
   credits from the game itself").
 - The site's pages are never committed: they were fetched politely (plain requests, slowly), kept in the session
   scratchpad, and only our English text is in the repository.
@@ -66,8 +67,18 @@ implements them. FF1 and FF2 follow the same rules (prompt: `docs/bestiary-strat
 - `ui.width` did not count the spell icons ($70-$7F) as the icon cells `u_text` gives them: lines with a spell
   icon ran off the window. Fixed for every screen.
 
-## Proposed next (mock-up sent 2026-12-02, waiting for the owner)
-A data page between the picture page and the strategy: the seven elements as a grid of our own small element
-glyphs marked Weak (green) / Res (grey) / Abs (red) / -, hits per attack and the ailments its attacks cause, what
-it uses with its rate (spell icons), the three likeliest drops and the likeliest Steal with their chances (FF3's
-item icons), and Capacity. Mock-up script: the session scratchpad's `mock/bmock.py` (not in the repository).
+## Data pages (proposed 2026-12-02; mock-ups sent, waiting for the owner)
+Pages: 1 the picture (LV, HP, EXP, Gil, as now), then the data pages, then the strategy. All values from the ROM.
+- Elements: the seven elements as a grid of our own small element glyphs (FF3 has no element icons), each
+  marked Weak (green) / Res (grey) / Abs (red) / -. In the game the glyphs would be sprites, each with its own
+  OBJ palette, so each element keeps its colour.
+- Attack: hits per attack and the ailments its hits cause.
+- Uses (owner: "there are enemies that will use far more attacks than that. Plan for that"): the script holds 8
+  entries, up to 6 different ones in FF3 (the final bosses; Kumkum, Hellcan Mage, Pygman 5).
+  - Ordinary monsters pick one of the 8 at random on a special-attack turn: each attack gets a line with its own
+    chance per turn, rate x (its entries / 8), and Fight the rest (Kumkum: Death 20%, Breakga 20%, Thundaga
+    20%, Fight 20%, Blizzaga 10%, Firaga 10%).
+  - Bosses use the script in order: the 8 steps numbered, in two columns, with the special-attack rate.
+  - The data pages are laid out at build time and grow to fit: elements, attack and uses on one page; drops (every
+    item with its chance from the 8 slots), Steal (every item with its chance from the 4) and Capacity on the next.
+- Mock-up scripts: the session scratchpad's `mock/bmock.py`, `mock/bmock2.py` (not in the repository).

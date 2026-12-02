@@ -11,9 +11,8 @@ Add Strategy pages to FF1's Bestiary, as FF3 has them (`docs/bestiary-strategy.m
 
 1. Source: the monster strategy notes of cour89.com's FF1 guide (the "完全攻略" series; find the monster pages
    under cour89.com/ff1/, as FF3's are at cour89.com/ff3/monsters/001-197.php). Fetch them slowly with plain
-   requests, keep them in your scratchpad, never commit them. The author's permission (quoted in
-   `docs/credits.md`) was given for the FF3 site: before publishing anything, ask me whether it covers the FF1
-   pages, and add an FF1 line to `docs/credits.md` once it does. No credit line in the game.
+   requests, keep them in your scratchpad, never commit them. The author's permission covers the FF1 site
+   (`docs/credits.md`, 2026-12-02). The credit stays in `docs/credits.md`; no credit line in the game.
 2. Match each site entry to FF1's monster by its Japanese name (check every match against the ROM's names; list
    the site pages that have no NES monster: remake-only monsters).
 3. Write each entry as a fight strategy for the monster as the NES game plays it: translate the note, then set
@@ -30,7 +29,9 @@ Add Strategy pages to FF1's Bestiary, as FF3 has them (`docs/bestiary-strategy.m
 6. Build step as FF3's: a text file (page, monster, text, claims), a checker that tests every claim against the
    ROM and stops the build on a mismatch, refuses unknown names and characters the font lacks, and lays the
    pages out for the small font. A on a met monster's page opens it; Left / Right / A turn pages; B back.
-7. Check every page in SameBoy with the strict checker at 0 on Color, DMG and SGB; log the work in
+7. Plan for the data pages too (`docs/bestiary-strategy.md`, "Data pages"): monsters with many attacks get one
+   line per attack with its chance, bosses with fixed patterns their order, and the pages grow to fit.
+8. Check every page in SameBoy with the strict checker at 0 on Color, DMG and SGB; log the work in
    `docs/ff1-native.md`; commit and push; send me a release ROM.
 
 ---
@@ -42,9 +43,8 @@ it). If FF2 has no Bestiary yet, build FF1's (`tools/gbn` Extras) first, adapted
 
 1. Source: the monster strategy notes of cour89.com's FF2 guide (the "完全攻略" series; find the monster pages
    under cour89.com/ff2/). Fetch slowly with plain requests, keep them in your scratchpad, never commit them.
-   The author's permission (quoted in `docs/credits.md`) was given for the FF3 site: before publishing anything,
-   ask me whether it covers the FF2 pages, and add an FF2 line to `docs/credits.md` once it does. No credit line
-   in the game.
+   The author's permission covers the FF2 site (`docs/credits.md`, 2026-12-02). The credit stays in
+   `docs/credits.md`; no credit line in the game.
 2. Match each site entry to FF2's monster by its Japanese name; check every match against the ROM's names and
    list the site pages with no NES monster.
 3. Write each entry as a fight strategy for the monster as the NES game plays it: translate, then set every fact
@@ -58,5 +58,7 @@ it). If FF2 has no Bestiary yet, build FF1's (`tools/gbn` Extras) first, adapted
 5. Spell and item names drawn with their in-game icons.
 6. Build step and checks as FF3's (`tools/gb3n/strategy.py` is the model): claims checked against the ROM at
    build time, unknown names refused, pages laid out for the small font; A / Left / Right / B as FF3.
-7. Strict checker at 0 on every system FF2 runs on; log the work in FF2's status doc; commit and push; send me a
+7. Plan for the data pages too (`docs/bestiary-strategy.md`, "Data pages"): monsters with many attacks get one
+   line per attack with its chance, bosses with fixed patterns their order, and the pages grow to fit.
+8. Strict checker at 0 on every system FF2 runs on; log the work in FF2's status doc; commit and push; send me a
    release ROM.
