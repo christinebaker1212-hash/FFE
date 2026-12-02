@@ -24,10 +24,16 @@ ti_p:       ds 2            ; the map cell being written
 ti_pal:     ds 8            ; the menus' palette 0, kept
 ti_k:       ds 1
 ti_t:       ds 1
+tt_k:       ds 1            ; the title's hand: 0 New Game, 1 Continue
+tt_ok:      ds 1            ; a file or a suspend point to continue
 
 section bank TITLE_BANK, $4000
 ; ==== from the boot
-t_boot:     call t_prologue
+t_boot:     call t_logo                     ; SquareSoft (the FF I-II cartridge's logo)
+            call t_prologue                 ; FF2's card and prophecy (A pages, START skips)
+            call t_title                    ; the title: A = 0 New Game, 1 Continue
+            and a
+            jp z, t_new
             FAR UI_BANK, sus_check          ; a suspend point: continue from it?
             jr nc, t_menu
             FAR UI_BANK, scr_new
@@ -643,31 +649,423 @@ t_nhand:    ld a, [t_k]                     ; on the grid: left of the letter
 t_prologue: ld [ti_sp], sp
             call ti_iscr
             call ti_credits
-            call ti_proph
-; the end (0E/B8FE: the screen off): faded out, the LCD off, the menus' state back
-ti_iend:     ld hl, ti_sp
+            jp ti_proph
+; START: the stack as on entering, back to the caller (the title follows on the same blue screen)
+ti_iend:    ld hl, ti_sp
             ld a, [hl+]
             ld h, [hl]
             ld l, a
             ld sp, hl
+            ret
+
+
+; ==== the title screen (docs/gb-title-screen.md): the Final Fantasy I-II cartridge's art laid out at build
+; time (tools/gbtitle, build.py title_art: bank TT_BANK). Every system: the menus' shading (index 2 the
+; blue / black background, 3 white, 0 dark grey, 1 red / light grey)
+
+; ---- SquareSoft (the cartridge's first screen): faded in, held, faded out; A or START shortens it
+t_logo:     ld hl, pal_buf                  ; (the menus' palette 0, put back after the title)
+            ld de, ti_pal
+            ld bc, 8
+            call memcpy
+            call ti_loff
+            xor a
+            ld [gr_cur], a
+            ld [menu_snd], a
+            ldh [rSCX], a
+            ldh [rSCY], a
+            ld [scx_v], a
+            ld [scy_v], a
+            ldh a, [is_cgb]                 ; (the Color: attributes all palette 0)
+            and a
+            jr z, .nc
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, $9800
+            ld bc, $800
+            xor a
+            call memset
+            xor a
+            ldh [rVBK], a
+.nc:        ld hl, $9800                    ; (both maps blue: the window's too)
+            ld bc, $800
+            xor a
+            call memset
+            call tt_load
+            ld hl, TT_LOGO
+            call tt_map
+            call tt_pal
             ld a, 4
             ld [fade_lv], a
+            ld a, %00110110
+            ld [dmg_b0], a
+            call sgb_menu
             call pal_upd
+            call pal_send
+            ld a, $81                       ; LCD on, tiles in $8800 mode, BG only
+            ldh [rLCDC], a
+            ld a, 3                         ; fade in
+.fi:        call tt_lv
+            dec a
+            cp $FF
+            jr nz, .fi
+            ld b, 150                       ; held
+.h:         push bc
             call wait_frame
+            pop bc
+            ld a, [pad_new]
+            and PAD_A | PAD_START
+            jr nz, .fo
+            dec b
+            jr nz, .h
+.fo:        ld a, 1                         ; faded out (the card comes in at once, as FF2's)
+.fl:        call tt_lv
+            inc a
+            cp 5
+            jr nz, .fl
+            ret
+; fade level A for 4 frames (A kept)
+tt_lv:      push af
+            ld [fade_lv], a
+            call pal_upd
+            ld b, 4
+.w:         push bc
+            call wait_frame
+            pop bc
+            dec b
+            jr nz, .w
+            pop af
+            ret
+; the title's colours into the Color's BG palette 0
+tt_pal:     ld hl, TT_PAL
+            ld de, pal_buf
+            ld bc, 8
+            ld a, TT_BANK
+            jp far_copy
+; the title's tiles -> ids 0.. ($9000, then $8800); with the LCD on in drawing's gaps
+tt_load:    ld hl, TT_TILES
+            ld de, $9000
+            ld bc, TT_NT1 * 16
+            call tt_vcopy
+            ld de, $8800
+            ld bc, TT_NT2 * 16
+; HL (bank TT_BANK) -> DE (VRAM), BC bytes (16 a time); HL, DE left past them
+tt_vcopy:   ld a, b
+            or c
+            ret z
+            push bc
+            push de
+            push hl
+            ld de, ti_buf
+            ld bc, 16
+            ld a, TT_BANK
+            call far_copy
+            pop hl
+            ld de, 16
+            add hl, de
+            pop de
+            push hl
+            ld hl, ti_buf
+            ld bc, 16
+            call vram_copy
+            pop hl
+            pop bc
+            ld a, c
+            sub 16
+            ld c, a
+            jr nc, tt_vcopy
+            dec b
+            jr tt_vcopy
+; the 18 rows of the map at HL (bank TT_BANK, 20 bytes a row)
+tt_map:     ld b, 0
+.l:         push bc
+            push hl
+            call tt_row
+            pop hl
+            pop bc
+            inc b
+            ld a, b
+            cp 18
+            jr nz, .l
+            ret
+; row B of the map at HL -> the screen's row B (BC kept)
+tt_row:     push bc
+            push bc
+            push hl
+            ld h, 0
+            ld l, b
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, de                      ; 20 B
+            pop de
+            add hl, de
+            ld de, ti_sl
+            ld bc, 20
+            ld a, TT_BANK
+            call far_copy
+            pop bc
+            ld l, b
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $9800
+            add hl, de
+            ld d, h
+            ld e, l
+            ld hl, ti_sl
+            ld bc, 20
+            call vram_copy
+            pop bc
+            ret
+
+; ---- the title (the cartridge's): FINAL slides in from the right (sprites), FANTASY II from the left
+; (the screen scrolled; the window hides its wrap round the 256-pixel map), FINAL drawn in, the
+; underline drawn left to right, the (c) line and New Game / Continue (greyed with nothing to
+; continue); A or START chooses. -> A = 0 New Game, 1 Continue; the LCD off, the menus' state back
+t_title:    call ti_cls
+            xor a
+            ld [menu_snd], a
+            call tt_load
+            ld hl, TT_SPR                   ; FINAL as 8 x 16 sprites (tiles 4 on)
+            ld de, $8040
+            ld bc, 24 * 32
+            call tt_vcopy
+            call tt_pal
+            xor a
+            ld [fade_lv], a
+            call pal_upd
+            ld a, TT_WY
+            ldh [rWY], a
+            ld a, 167
+            ldh [rWX], a
+            xor a
+            call tt_frame
+            ld a, $E7                       ; LCD on, window ($9C00), 8 x 16 sprites, BG ($8800 mode)
+            ld [vb_lcdc], a
+            call wait_frame
+            ld a, [ti_t]
+            ldh [rWX], a
+            ld b, TT_FN0                    ; FANTASY II on the map (scrolled out of sight)
+.fn:        ld hl, TT_MAP
+            call tt_row
+            inc b
+            ld a, b
+            cp TT_FN1
+            jr nz, .fn
+            xor a                           ; the slide
+.sl:        ld [ti_k], a
+            call tt_frame
+            call wait_frame
+            ld a, [ti_t]
+            ldh [rWX], a
+            ld a, [ti_k]
+            inc a
+            cp TT_N
+            jr c, .sl
+            ld b, TT_FR0                    ; FINAL onto the map, then the sprites off
+.fr:        ld hl, TT_MAP
+            call tt_row
+            inc b
+            ld a, b
+            cp TT_FR1
+            jr nz, .fr
+            ld hl, oam_buf + 32
+            ld b, 24
+.hs:        ld [hl], 0
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, .hs
+            ld a, 167
+            ldh [rWX], a
+            ld a, $83                       ; (the menus' LCDC: 8 x 8 sprites for the hand)
+            ld [vb_lcdc], a
+            call wait_frame
+            ld b, TT_UL                     ; the underline, a cell a frame
+            ld hl, TT_MAP
+            push bc
+            call tt_row0
+            pop bc
+            ld hl, $9800 + 32 * TT_UL
+            ld de, ti_sl
+            ld c, 20
+.ul:        ld a, [de]
+            ld b, a
+            call ti_put1
+            inc hl
+            inc de
+            push bc
+            push de
+            push hl
+            call wait_frame
+            pop hl
+            pop de
+            pop bc
+            dec c
+            jr nz, .ul
+            FAR UI_BANK, sv_scan            ; something to continue: a file or a suspend point
+            ld c, 0
+            ld hl, SV_SUMMARY
+            ld b, 4
+.f:         ld a, [hl]
+            cp 1
+            jr nz, .f1
+            inc c
+.f1:        ld de, 64
+            add hl, de
+            dec b
+            jr nz, .f
+            push bc
+            FAR UI_BANK, sus_check
+            pop bc
+            jr nc, .ns
+            inc c
+.ns:        ld a, c
+            ld [tt_ok], a
+            ld b, TT_CP
+            ld hl, TT_MAP
+            call tt_row
+            ld b, TT_MN0
+.mn:        ld hl, TT_MAP
+            ld a, b
+            cp TT_CROW
+            jr nz, .mr
+            ld a, [tt_ok]
+            and a
+            jr nz, .mr
+            ld hl, TT_CGREY - 20 * TT_CROW  ; (greyed: nothing to continue)
+.mr:        call tt_row
+            inc b
+            ld a, b
+            cp TT_MN1
+            jr nz, .mn
+            ld a, [tt_ok]                   ; the hand: Continue when there is something
+            and a
+            jr z, .k
+            ld a, 1
+.k:         ld [tt_k], a
+.mh:        call tt_hand
+.ml:        call wait_frame
+            ld a, [pad_new]
+            ld b, a
+            and PAD_A | PAD_START
+            jr nz, .go
+            ld a, b
+            and PAD_UP | PAD_DOWN
+            jr z, .ml
+            ld a, [tt_ok]
+            and a
+            jr z, .ml
+            ld a, [tt_k]
+            xor 1
+            ld [tt_k], a
+            ld a, SFX_MOVE
+            call sfx_play
+            jr .mh
+.go:        ld a, SFX_OK
+            call sfx_play
+            FAR UI_BANK, fade_out
+            ld b, $FF
+            FAR UI_BANK, hand_at
             call wait_frame
             call ti_loff
             ld hl, ti_pal
             ld de, pal_buf
             ld bc, 8
             call memcpy
-            ld hl, tsum                     ; (the menus' screen tiles hold the intro's now)
+            ld hl, tsum                     ; (the menus' screen tiles hold the title's now)
             ld bc, 2 * T_PRIV
             xor a
             call memset
             xor a
-            ld [scr_quiet], a               ; (the load menu fades in)
-            ld a, $41                       ; (0E/B642 -> 0E/B906: the load menu plays song 1)
-            ld [MZ + $E0], a
+            ld [scr_quiet], a               ; (the next screen fades in)
+            ld a, [tt_k]
+            ret
+; row B of the map at HL (bank TT_BANK) -> ti_sl (20 bytes)
+tt_row0:    ld h, 0
+            ld l, b
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, hl
+            add hl, de
+            ld de, TT_MAP
+            add hl, de
+            ld de, ti_sl
+            ld bc, 20
+            ld a, TT_BANK
+            jp far_copy
+; the slide's frame ti_k: FINAL's sprites at its x, the scroll, WX for the window (-> ti_t)
+tt_frame:   ld a, [ti_k]
+            ld e, a
+            ld d, 0
+            ld hl, TT_SLX
+            add hl, de
+            ld a, TT_BANK
+            call far_byte
+            ld c, a                         ; FINAL's x
+            ld hl, oam_buf + 32
+            ld b, 0
+.s:         ld a, b
+            and $F8
+            add a, a
+            add a, TT_SPY + 16
+            ld [hl+], a
+            ld a, b
+            and 7
+            add a, a
+            add a, a
+            add a, a
+            add a, c
+            add a, 8
+            jr nc, .x
+            xor a
+.x:         ld [hl+], a
+            ld a, b
+            add a, a
+            add a, 4
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            inc b
+            ld a, b
+            cp 24
+            jr nz, .s
+            ld a, [ti_k]
+            ld e, a
+            ld d, 0
+            ld hl, TT_SLD
+            add hl, de
+            ld a, TT_BANK
+            call far_byte
+            ld [scx_v], a
+            ld b, a                         ; the wrapped copy shows from x = FANX + 256 - d
+            ld a, TT_FANX + 96
+            cp b
+            ld a, 167
+            jr nc, .w
+            ld a, low(TT_FANX + 263)
+            sub b
+.w:         ld [ti_t], a
+            ret
+; the hand beside New Game / Continue
+tt_hand:    ld a, [tt_k]
+            and a
+            ld bc, (TT_NX - 18) * 256 + TT_NY - 4
+            jr z, .h
+            ld bc, (TT_CX - 18) * 256 + TT_CY - 4
+.h:         FAR UI_BANK, hand_at
             ret
 
 ; the LCD off in V-Blank (Lot Check)
@@ -685,13 +1083,20 @@ ti_loff:     ldh a, [rLCDC]
 
 ; the intro's screen: blue everywhere (tile 0: colour 2), BG only, FF2's colours (0 grey $00, 1 light
 ; grey $10, 2 blue $02, 3 white $30; the plain Game Boy black, the Super Game Boy the menus' blue)
-ti_iscr:     call ti_loff
-            xor a
-            ld [gr_cur], a
-            ld hl, pal_buf
-            ld de, ti_pal
+ti_iscr:     ldh a, [rLCDC]                  ; (on: after the SquareSoft screen, faded out)
+            bit 7, a
+            jr z, .off
+            call ti_cls
+            ld hl, t_pal
+            ld de, pal_buf
             ld bc, 8
             call memcpy
+            xor a
+            ld [fade_lv], a
+            call pal_upd
+            jp wait_vbl
+.off:       xor a
+            ld [gr_cur], a
             ld hl, t_pal
             ld de, pal_buf
             ld bc, 8
@@ -848,14 +1253,14 @@ ti_credits:  ld hl, t_crt
             ld [ti_k], a
             jr nz, .ch
             push hl
-            call wait_frame                 ; (0F/F562: the rest of the row blue)
+            call ti_wf                 ; (0F/F562: the rest of the row blue)
             xor a
             call ti_rest
             pop hl
             jr .line
 .hold:      ld bc, 540                      ; (0F/F534: until a button or a while)
 .hw:        push bc
-            call wait_frame
+            call ti_wf
             pop bc
             ld a, [pad_new]
             and a
@@ -884,13 +1289,13 @@ ti_type:     push af
             ld [ti_cur], a
             ld a, h
             ld [ti_cur + 1], a
-            call wait_frame
+            call ti_wf
             ld a, 1                         ; the rest of the row: the rolling tile (0F/F5E3)
             call ti_rest
             ld c, 2                         ; four steps of two rows (0F/F5F5)
 .s:         push bc
             call ti_roll
-            call wait_frame
+            call ti_wf
             ld hl, ti_sl
             ld a, 1
             call ti_tput
@@ -900,7 +1305,7 @@ ti_type:     push af
             ld a, c
             cp 10
             jr nz, .s
-            call wait_frame                 ; the letter's own tile in its cell (0F/F651)
+            call ti_wf                 ; the letter's own tile in its cell (0F/F651)
             pop af
             ld b, a
             ld a, [ti_p]
@@ -956,35 +1361,39 @@ ti_roll:     push bc
             jr nz, .c2
             ret
 
-; ---- the prophecy (0E/B890)
-ti_proph:    ld a, $41                       ; (0E/B906: song 1)
+; ---- the prophecy (0E/B890): a page's lines fade in two at a time; A shows the rest of the page at
+; once, A on a whole page fades it out and turns to the next (the last: the title); START ends it
+ti_proph:   ld a, $41                       ; (0E/B906: song 1)
             ld [MZ + $E0], a
             call ti_cls
             ld hl, t_prl
 .pg:        call ti_ipage
             push hl
-            xor a                           ; the lines two at a time (0E/B932)
+            xor a
 .pair:      ld [ti_k], a
             ld c, 0                         ; grey, light grey, white (0E/B965: FF2's $00, $10,
-            call ti_pfade                    ;   $20 / $30, 16 frames a level)
+            call ti_pfade                   ;   $20 / $30, 16 frames a level)
+            jr c, .all
             ld c, 1
             call ti_pfade
+            jr c, .all
             ld c, 3
             call ti_pfade
+            jr c, .all
             ld a, [ti_k]
             add a, 2
             ld hl, ti_n
             cp [hl]
             jr c, .pair
-            pop hl
-            ld a, [hl]
-            and a
-            jr z, .last
-            push hl
-            ld b, 0                         ; a page held (7 seconds), then faded out
-            call ti_wait
-            ld b, 164
-            call ti_wait
+            jr .hold
+.all:       ld c, 3                         ; (A: the whole page at once)
+            call ti_pset
+.hold:      call ti_wf                      ; the page until A
+            ld a, [pad_new]
+            bit 0, a
+            jr z, .hold
+            ld a, SFX_MOVE
+            call sfx_play
             ld c, 1
             call ti_pall
             ld c, 0
@@ -993,13 +1402,13 @@ ti_proph:    ld a, $41                       ; (0E/B906: song 1)
             call ti_pall
             call ti_cls
             pop hl
-            jr .pg
-.last:      ld b, 0                         ; (0E/B944: the last page until A or B)
-            call ti_wait
-            jr .last
+            ld a, [hl]
+            and a
+            jr nz, .pg
+            ret
 
-; lines ti_k, ti_k + 1 to level C, then 21 frames
-ti_pfade:    ld a, [ti_k]
+; lines ti_k, ti_k + 1 to level C, then 21 frames; carry: A was pressed
+ti_pfade:   ld a, [ti_k]
             push bc
             call ti_lcode
             pop bc
@@ -1011,8 +1420,14 @@ ti_pfade:    ld a, [ti_k]
             call ti_lcode
 .w:         ld b, 21
             jp ti_wait
-; every line of the page to level C, then 6 frames
-ti_pall:     xor a
+; every line of the page to level C, then 6 frames (presses ignored)
+ti_pall:    call ti_pset
+            ld b, 6
+            call ti_wait
+            and a
+            ret
+; every line of the page to level C at once
+ti_pset:    xor a
 .l:         push af
             push bc
             call ti_lcode
@@ -1022,18 +1437,26 @@ ti_pall:     xor a
             ld hl, ti_n
             cp [hl]
             jr c, .l
-            ld b, 6
-            ; fall through
-; B frames (0: 256); A or B: the end (0E/B9B0)
-ti_wait:     push bc
-            call wait_frame
+            ret
+; B frames (0: 256); carry when A is pressed (START: the end, ti_wf)
+ti_wait:    push bc
+            call ti_wf
             pop bc
             ld a, [pad_new]
-            and PAD_A | PAD_B
-            jp nz, ti_iend
+            bit 0, a
+            jr nz, .a
             dec b
             jr nz, ti_wait
+            and a
             ret
+.a:         scf
+            ret
+; a frame; START ends the start's story at once (the title next)
+ti_wf:      call wait_frame
+            ld a, [pad_new]
+            bit 3, a
+            ret z
+            jp ti_iend
 ; line A (C = 0 grey, 1 light grey, 2 hidden, 3 white): its cells drawn in that colour on the blue
 ti_lcode:    add a, a
             add a, a

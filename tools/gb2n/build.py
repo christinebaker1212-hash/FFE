@@ -38,6 +38,7 @@ TITLE = 14                                            # the game's start (src/ti
 VEH = 15                                              # vehicles (src/veh.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
+TT_BANK = 60                                          # the title screen's art (tools/gbtitle)
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
 # Tiles: a tile id is FF2's letter code. Ids $80-$FF ($8800-$8FFF, shared by both screen halves) are
@@ -333,6 +334,8 @@ def main():
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
     consts.update(btldata.BT)
+    tt_blob, tt_consts = title_art(rom, fbanks)                # the title screen (tools/gbtitle)
+    consts.update(tt_consts)
     assert fnext <= ROM_BANKS, 'text: %d banks' % fnext
     TK_DATA, TK_TAB, TK_TIDX, TK_SCR = 0x4000, 0x5800, 0x5A00, 0x6600
     tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)
@@ -432,6 +435,7 @@ def main():
     place(banks, FDATA, 0x4000, fdb)                          # the field's data bank (fdata.py)
     place(banks, fxb, 0x6000, btldata.fx_gfx(rom))            # the attack animations' graphics
     for b, blob in fbanks.items(): place(banks, b, 0x4000, bytes(blob))
+    place(banks, TT_BANK, 0x4000, tt_blob)
     place(banks, TALK, TK_DATA, talk.script_data(rom))         # people's script data (0E/8200, 8300)
     place(banks, TALK, TK_TAB, tk_tab)                        # their scripts (talk.py)
     place(banks, TALK, TK_SCR, tk_scr)
@@ -461,6 +465,47 @@ def bank1_source(files):
             (ram if mode == 'ram' else code).append(l)
     return '\n'.join(ram) + '\nsection bank 1, $4000\n' + '\n'.join(code) + '\n' + strings_source(False) + '\n'
 
+
+def title_art(rom, fbanks):
+    """the title screen (docs/gb-title-screen.md): the Final Fantasy I-II cartridge's art laid out by
+    tools/gbtitle for FINAL FANTASY II in the menus' letters; bank TT_BANK from $4000: tiles, the
+    SquareSoft map, the title map, the greyed Continue row, the FINAL sprites' tiles, the slide's
+    tables (FINAL's x, FANTASY II's scroll, per frame), the 4 colours (RGB555)"""
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'gbtitle'))
+    import title as T
+    assert TT_BANK not in fbanks, 'the title bank is taken'
+    enc = encoder()
+    g = gfx.glyphs(rom, enc)
+    def glyph(ch):
+        c = enc[ch]
+        if ch == ' ': return [0] * 8, 4
+        w = g[9 * c + 8]
+        return list(g[9 * c:9 * c + 8]), (8 if w & 0x80 else w) + 1
+    d = T.compose('II', glyph)
+    n = len(d['tiles']) // 16
+    blob = bytearray(d['tiles'])
+    cons = dict(TT_NT=n, TT_TILES=0x4000)
+    def add(name, data):
+        cons[name] = 0x4000 + len(blob)
+        blob.extend(data)
+    add('TT_LOGO', d['logo_map'])
+    add('TT_MAP', d['title_map'])
+    add('TT_CGREY', d['cont_grey'])
+    add('TT_SPR', d['spr_tiles'])
+    N = 64                                                 # the slide: 64 frames, eased out
+    fx, fy = d['spr_xy']
+    ease = [(1 - k / (N - 1)) ** 2 for k in range(N)]       # (the part still to travel)
+    add('TT_SLX', bytes(fx + round((168 - fx) * e) for e in ease))
+    add('TT_SLD', bytes(round((d['fantasy_x'] + 116) * e) for e in ease))
+    add('TT_PAL', b''.join(gfx.w16(gfx.rgb5(c)) for c in d['colours']))
+    (nx, ny), (cx, cy) = d['menu_xy']
+    r = d['rows']
+    cons.update(TT_BANK=TT_BANK, TT_N=N, TT_SPY=fy, TT_NT1=min(n, 128), TT_NT2=n - min(n, 128),
+                TT_FR0=r['final'][0], TT_FR1=r['final'][1], TT_FN0=r['fantasy'][0], TT_FN1=r['fantasy'][1],
+                TT_UL=r['underline'][0], TT_CP=r['copyright'][0], TT_MN0=r['menu'][0], TT_MN1=r['menu'][1],
+                TT_CROW=cy // 8, TT_NX=nx, TT_NY=ny, TT_CX=cx, TT_CY=cy, TT_WY=r['fantasy'][0] * 8,
+                TT_FANX=d['fantasy_x'])
+    return bytes(blob), cons
 
 def intro_source(rom, g, widths, paras, codes):
     """the start as FF2 shows it (0F/F476 splash, 0E/B890 prophecy), its data from the user's ROM:
