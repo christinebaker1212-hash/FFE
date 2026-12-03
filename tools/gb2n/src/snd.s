@@ -1125,9 +1125,11 @@ aw:         push af
             and $C0                         ;   the tick's writes are done (vol_apply: with
             ld [hl+], a                     ;   the note's restart, if one follows, so the
             ld a, e                         ;   old note never plays at the new volume)
-            and $0F
-            call p58
-            ld b, a
+            and $0F                         ; (the NES's 16 steps as they are: FF2's
+            ld b, a                         ;   envelopes step 9-7-6-5-4; scaled to 7/8 (FF1's
+                                            ;   balance) the steps 4 / 5 and 12 / 13 merged,
+                                            ;   the prelude's echo held its tail; owner,
+                                            ;   2026-12-03)
             ld a, c
             add a, low(snd_tv)
             ld l, a
@@ -1385,22 +1387,6 @@ nr30_w:     and a                           ; (off while sounding, a Color: when
             ld [tri_on], a
             ret
 
-
-; the pulses at 7/8 of FF1's volume: the voices' balance measured against FF1's NSF (libgme,
-; the owner's soundtrack): triangle / pulse 1 = 0.87 on the NES; the GB wave channel at full
-; level against pulses at 7/8 gives 0.86. A = 0-15 -> (7 A + 4) >> 3
-p58:        push bc
-            ld b, a
-            add a, a
-            add a, a
-            add a, a
-            sub b
-            add a, 4
-            srl a
-            srl a
-            srl a
-            pop bc
-            ret
 
 vol_apply:  ld c, 0
             call .one

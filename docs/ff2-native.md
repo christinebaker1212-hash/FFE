@@ -821,3 +821,15 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   people; rebuilt after menus and battles (the map loader resets it).
 - Checked: strict SameBoy checker 0 on Color, plain Game Boy and Super Game Boy (walking over Paloom's bridges and
   canals, a menu round trip, talking); walking speed equal to the build without reflections on both systems.
+
+### Owner's report (2026-12-03, later): the prelude's note ends
+- "Prelude music ... the ends of notes are being held different." The driver was not at fault: its RAM equals FF2's
+  own driver tick for tick through the prologue and the title (song 1 checked frame by frame in SameBoy against
+  FF2's code in py65), the ticks come at the NES's 60.0988 Hz, and the GB channels' envelopes (measured per voice
+  in SameBoy recordings, one channel to the speakers at a time) step exactly where FF2's do. The levels were not:
+  the output layer, taken from FF1, played the pulses at 7/8 of the NES volume (FF1's balance against its
+  triangle), and with 16 NES steps folded into 14 the steps 4 / 5 and 12 / 13 merged. FF2 shapes its notes with
+  software envelopes at low volumes: the prelude's echo voice steps 9-7-6-5-4, and its last step vanished (the
+  tail held for three ticks instead of fading); the lead voice's 15-13-11-9-7 came out unevenly (13-11-10-8-6).
+  The earlier translated build played the NES steps as they are. Now the native port does too (`snd.s` `aw` .vol,
+  `p58` removed): both voices' levels in the NES's exact ratios (9:7:6:5:4, 15:13:11:9:7).
