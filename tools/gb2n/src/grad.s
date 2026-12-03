@@ -34,6 +34,8 @@ section wram, $D900
 gr_lista:   ds $1F0         ; the two line lists (pages GR_BUF_A, GR_BUF_B)
 section wram, $DB00
 gr_listb:   ds $1F0
+section wram, $CFF9         ; (free: before the battle's $D000)
+gr_gen:     ds 1            ; records built (each gr_recs: 1 more)
 section wram, $DD00
 gw_s:       ds 9 * 16       ; records: first line, end line, lines, ramp index, step error,
                             ;   palette, second palette ($FF none), shown from line, to line
@@ -535,7 +537,9 @@ gr_cells:   xor a
 
 ; the records: each window (its group's two palettes, all its lines), then each portrait (its
 ; palette, the ramp of the window it sits in, shown on its 4 rows)
-gr_recs:    ld de, gw_s
+gr_recs:    ld hl, gr_gen                   ; (the records go over the field reflection's kept
+            inc [hl]                        ;   base: refl.s rf_bcg)
+            ld de, gw_s
             xor a
             ld [gr_rn], a
             ld [gr_wk], a

@@ -19,7 +19,7 @@ section wram, $DD90         ; (shared) the field's reflection, over the battle s
 rf_buf:     ds 64           ; the four tiles as shown (near left, near right, far left, far right)
 rf_key:     ds 16           ; what they were made from: frame, leader, the plain Game Boy's OBP0 /
 rf_new:     ds 16           ;   OBP1, each sprite's clip (above the split, below it, the rows above)
-rf_padx:    ds 1            ; (free)
+rf_bcg:     ds 1            ; gr_gen when rf_bc was kept (a gradient built since: not kept)
 rf_vis:     ds 1            ; the sprites with a pixel over water (bits 0-3), their palettes (4-7)
 rf_tc:      ds 1            ; the flags' first tile column / row ($FF: none kept)
 rf_tr:      ds 1
@@ -119,7 +119,11 @@ refl_draw:  ld a, [f_wld]
 .nb:        ld a, [rf_bcv]                  ; (the base before: the walk's other step, kept: the
             cp $A5                          ;   plain Game Boy took 69 lines to make one, and the
             jr nz, .nk                      ;   reflection lagged its steps by 3 frames; owner,
-            ld hl, rf_bck                   ;   2026-12-03)
+            ld a, [gr_gen]                  ;   2026-12-03; not when a screen's gradient records
+            ld hl, rf_bcg                   ;   have been over it since)
+            cp [hl]
+            jr nz, .nk
+            ld hl, rf_bck
             ld de, rf_new
             ld b, 4
 .kc:        ld a, [de]
@@ -140,6 +144,8 @@ refl_draw:  ld a, [f_wld]
             call rf_bswap
             ld a, $A5
             ld [rf_bcv], a
+            ld a, [gr_gen]
+            ld [rf_bcg], a
 .nv:        ld hl, rf_new
             ld de, rf_bk
             ld bc, 4
