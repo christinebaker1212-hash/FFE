@@ -295,7 +295,7 @@ def world_blob(rom):
     chr_ = rom.bank(2)[0:0x1000]
     pal = list(rom.bank(0)[0x0380:0x03A0])
     sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
-    out = []
+    out, water_banks = [], []
     for mode in ('cgb', 'dmg'):
         ids, tiles, pairs = {}, [], []
         corners = bytearray(520)
@@ -312,12 +312,141 @@ def world_blob(rom):
                     ids[key] = len(tiles); tiles.append(g); pairs.append((t, p))
                 corners[4 * m + q] = ids[key]
         assert len(tiles) <= 0xFF, 'world tiles: %d' % len(tiles)     # (ids $00-$FE: sprites use $00-$7F of $8000)
+        wbank = world_water(mt, at, tp, rows, used, chr_, pal, sl, mode, corners, tiles)
+        water_banks.append(wbank)
         blob = bytearray(corners) + bytes(36) + bytes([len(tiles) & 0xFF])
         for t, p in pairs: blob += bytes([t, p])
         blob += bytes(0x500 - len(blob))                  # (the GB tiles at + $500: wld_load)
         blob += b''.join(tiles)
         out.append(bytes(blob))
-    return out[0], out[1], bytes(tp)
+    return out[0], out[1], bytes(tp), water_banks
+
+
+# the world map's moving water (owner, 2026-12-03: "re-use FF1's ocean animation logic"; tools/gbn
+# build.py water_anim): the open sea's 16 x 16 picture moves as Final Fantasy Legend III's water, made
+# finer: four bands of 4 lines, each a pixel sideways per 16 frames, in turn 4 frames apart (order 0, 2,
+# 1, 3): 64 steps, one per 4 frames. Every world tile with sea or river water in it is a slot: its water
+# pixels show the moving picture at its corner, its land as drawn (the shore's light foam, reached from
+# the land through light pixels within 3 steps, stays). Rivers and lakes move downwards, a pixel per 16
+# frames, two steps after the sea's band (r = ((s + 2) / 4) & 15). The world blob's tiles become step 0.
+# Bank (one for the Color, one for the plain Game Boy): $4040 + 2 r the river's step r, $4080 + 2 s the
+# sea's step s: lists of records (VRAM address, bit 0 set: 16 bytes, else 8; the bytes), a zero word
+# ending each, from $4100 (each step's list: what changes from the step before)
+W_ORDER = (0, 2, 1, 3)
+
+
+def world_water(mt, at, tp, rows, used, chr_, pal, sl, mode, corners, tiles):
+    freq = {}
+    for r_ in rows:
+        for v in r_: freq[v & 0x7F] = freq.get(v & 0x7F, 0) + 1
+
+    def kind(m):
+        if at[m] & 3 != 2: return None
+        k = tp[2 * m] & 0x0F
+        return 'sea' if k in (0x0B, 0x0F) else 'river' if k == 0x0D else None
+
+    def dec(t):
+        d = chr_[16 * t:16 * t + 16]
+        return [[(d[r] >> (7 - c) & 1) | ((d[8 + r] >> (7 - c) & 1) << 1) for c in range(8)] for r in range(8)]
+
+    def img16(m):
+        q = [dec(t) for t in mt[m]]
+        return [[q[(y >= 8) * 2 + (x >= 8)][y & 7][x & 7] for x in range(16)] for y in range(16)]
+
+    def shift(img, j, vert):
+        if vert:
+            return [[img[(y - j) % 16][x] for x in range(16)] for y in range(16)]
+        sh_b = [((j + 3 - W_ORDER[b]) // 4) % 16 for b in range(4)]
+        return [[img[y][(x - sh_b[y // 4]) % 16] for x in range(16)] for y in range(16)]
+    sea = max((m for m in used if kind(m) == 'sea' and freq.get(m)), key=lambda m: freq[m])
+    riv = max((m for m in used if kind(m) == 'river' and freq.get(m)), key=lambda m: freq[m])
+    WATER = (2, 3)                                      # (palette 2's two blues)
+    def nbr(m):
+        c = {}
+        for y in range(256):
+            for x in range(256):
+                if rows[y][x] & 0x7F == m:
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        k_ = kind(rows[(y + dy) & 255][(x + dx) & 255] & 0x7F)
+                        if k_: c[k_] = c.get(k_, 0) + 1
+        return max(c, key=c.get) if c else None
+    def wpix(m): return sum(v in WATER for r_ in img16(m) for v in r_)
+    uses = []                                           # (metatile, corner, mask, vertical, source)
+    for m in used:
+        if at[m] & 3 != 2 or not freq.get(m): continue
+        k_ = kind(m) or (nbr(m) if wpix(m) >= 64 else None)   # (marshes: a few dots, under 64)
+        if not k_: continue
+        img = img16(m)
+        foam, front = set(), [(x, y) for y in range(16) for x in range(16) if img[y][x] not in WATER]
+        for d in range(3):
+            nxt = []
+            for x, y in front:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        a_, b_ = x + dx, y + dy
+                        if 0 <= a_ < 16 and 0 <= b_ < 16 and img[b_][a_] == 2 and (a_, b_) not in foam:
+                            foam.add((a_, b_)); nxt.append((a_, b_))
+            front = nxt
+        if k_ == 'river':                               # (a river filling every corner with one tile:
+            src = m if kind(m) == 'river' and len(set(mt[m])) == 1 else riv   #   its own picture)
+        else:
+            src = sea
+        for q in range(4):
+            qy, qx = q >> 1, q & 1
+            pure = all(img[qy * 8 + y][qx * 8 + x] in WATER for y in range(8) for x in range(8))
+            mask = [[img[qy * 8 + y][qx * 8 + x] in WATER and (pure or (qx * 8 + x, qy * 8 + y) not in foam)
+                     for x in range(8)] for y in range(8)]
+            if any(any(r_) for r_ in mask): uses.append((m, q, mask, k_ == 'river', src))
+    shm = [[SH2IDX[sl[pal[0] if i == 0 else pal[4 * p + i]]] for i in range(4)] for p in range(4)]
+    def enc(px, p):
+        out = bytearray()
+        for y in range(8):
+            lo = hi = 0
+            for x in range(8):
+                v = px[y][x] if mode == 'cgb' else shm[p][px[y][x]]
+                lo |= (v & 1) << (7 - x); hi |= (v >> 1) << (7 - x)
+            out += bytes([lo, hi])
+        return bytes(out)
+    slots, bad = {}, set()                              # GB tile -> (vertical, pictures)
+    for m, q, mask, vert, src in uses:
+        gid = corners[4 * m + q]
+        px = dec(mt[m][q])
+        simg = img16(src)
+        pics = []
+        for j in range(16 if vert else 64):
+            sh = shift(simg, j, vert)
+            qy, qx = q >> 1, q & 1
+            pics.append(enc([[sh[qy * 8 + y][qx * 8 + x] if mask[y][x] else px[y][x] for x in range(8)]
+                             for y in range(8)], 2))
+        if gid in slots and slots[gid] != (vert, pics): bad.add(gid)
+        slots[gid] = (vert, pics)
+    for g in bad: del slots[g]                          # (a tile drawn two ways stays still)
+    for g, (vert, pics) in slots.items(): tiles[g] = pics[0]
+    def va(t): return (0x9000 + 16 * t) if t < 128 else (0x8800 + 16 * (t - 128))
+    b = bytearray(b'\xff' * 0x4000)
+    pos = [0x4100]
+    def put_list(recs):
+        a_ = pos[0]
+        blob = b''.join(recs) + b'\x00\x00'
+        b[a_ - 0x4000:a_ - 0x4000 + len(blob)] = blob
+        pos[0] += len(blob)
+        assert pos[0] <= 0x8000, 'world water: %d bytes' % pos[0]
+        return a_
+    for vert, n, base in ((True, 16, 0x40), (False, 64, 0x80)):
+        for j in range(n):
+            recs = []
+            for g in sorted(slots):
+                v_, pics = slots[g]
+                if v_ != vert: continue
+                old, new = pics[(j - 1) % n], pics[j]
+                d0, d1 = old[:8] != new[:8], old[8:] != new[8:]
+                if d0 and d1: recs.append((va(g) | 1).to_bytes(2, 'little') + new)
+                elif d0: recs.append(va(g).to_bytes(2, 'little') + new[:8])
+                elif d1: recs.append((va(g) + 8).to_bytes(2, 'little') + new[8:])
+            a_ = put_list(recs)
+            b[base + 2 * j:base + 2 * j + 2] = a_.to_bytes(2, 'little')
+    print('world water (%s): %d slots (%d still), %d bytes, ids %02X-%02X' % (mode, len(slots), len(bad), pos[0] - 0x4000, min(slots), max(slots)))
+    return bytes(b)
 
 
 def recode(g, sh):

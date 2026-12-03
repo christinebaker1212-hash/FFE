@@ -28,6 +28,12 @@ npc_tb:     ds NPC_N        ;   their first sprite tile
 f_ovr:      ds 1            ; the choice window (Ask / Learn / Items) is over the map: people under it hidden
 section wram, $C240
 f_strip:    ds 12 * 10      ; a strip of metatiles to draw: BG address, 4 tiles, 4 attributes
+section wram, $D4BA           ; (free: between shop.s and dlg.s's tk_cur)
+wa_t:       ds 1            ; the world map's water: frames shown (a step every 4), the pending lists
+wa_sp:      ds 2            ;   (sea, river; 0: none) in WA_CGB / WA_DMG (fdata.py world_water)
+wa_rp:      ds 2
+section wram, $D49F           ; (free: between core.s and talk.s)
+wa_bud:     ds 1            ;   bytes left this frame for H-Blank copies
 section wram, $DF00
 f_map:      ds 1            ; $48 map id
 f_x:        ds 1            ; $29, $2A the view's top-left cell (the party at + 7)
@@ -367,6 +373,9 @@ bn_off:     ld a, [bn_on]
 
 ; ---- one frame: wait, then the step under way (0F/CDD0, 0F/CE6F)
 fld_frame:  call wait_frame
+            ld a, [f_wld]                   ; (the world map: its water, in this V-Blank)
+            and a
+            call nz, wa_tick
             ld a, [f_ev]                    ; (presses kept until the party is still; none
             and a                           ;   during an event: 0F/DB5C reads no joypad then)
             jr nz, .np
@@ -3228,6 +3237,11 @@ face_ok:    ld a, [f_face]
 wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's colours)
             call sgb_map
             xor a
+            ld [wa_t], a                    ; (the water: the tile set's pictures are step 0)
+            ld [wa_sp], a
+            ld [wa_sp + 1], a
+            ld [wa_rp], a
+            ld [wa_rp + 1], a
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
@@ -3824,4 +3838,150 @@ rows_fix:   ld a, [save_page + $2F5]
             ld de, save_page + $2F5
 .set:       ld a, 1
             ld [de], a
+            ret
+
+; ---- the world map's moving water (fdata.py world_water; FF1's sea, tools/gbn src/wanim.s): the copy
+; lists in WA_CGB / WA_DMG, the routine at $7C00 in both (build.py copies it)
+WA_HB = 48
+wa_tick:    ldh a, [is_cgb]
+            and a
+            ld a, WA_DMG
+            jr z, .d
+            ld a, WA_CGB
+.d:         ld hl, wa_run
+            jp bank_call
+
+section bank WA_CGB, $7C00
+; a new step every 4 frames once the last one's lists are copied (none skipped: each holds only what
+; changes); records copied while the V-Blank lasts (LY 144-151), the rest the next frame
+wa_run:     ldh a, [rLCDC]
+            bit 7, a
+            ret z
+            ld hl, wa_t                     ; (every frame counts; a step's start waits only while
+            inc [hl]                        ;   the last one's copies are still pending)
+            ld a, [hl]
+            and 3
+            jr nz, .copy
+            ld a, [wa_sp]
+            ld hl, wa_sp + 1
+            or [hl]
+            ld hl, wa_rp
+            or [hl]
+            inc hl
+            or [hl]
+            ld hl, wa_t
+            jr z, .new
+            dec [hl]
+            jr .copy
+.new:       ld a, [hl]                      ; s = (t / 4) & 63: the sea's list
+            rrca
+            rrca
+            and 63
+            ld c, a
+            add a, a
+            ld l, a
+            ld h, $40
+            set 7, l
+            ld a, [hl+]
+            ld [wa_sp], a
+            ld a, [hl]
+            ld [wa_sp + 1], a
+            ld a, c                         ; the river's step r = ((s + 2) / 4) & 15, new when
+            add a, 2                        ;   (s + 2) & 3 = 0
+            ld b, a
+            and 3
+            jr nz, .copy
+            ld a, b
+            rrca
+            rrca
+            and 15
+            add a, a
+            add a, $40
+            ld l, a
+            ld h, $40
+            ld a, [hl+]
+            ld [wa_rp], a
+            ld a, [hl]
+            ld [wa_rp + 1], a
+.copy:      ldh a, [is_cgb]
+            and a
+            jr z, .nv
+            xor a
+            ldh [rVBK], a
+.nv:        ld a, WA_HB                     ; (bytes this frame may copy outside the V-Blank, two
+            ld [wa_bud], a                  ;   an H-Blank, as strip_send: the field's own rows fit)
+            ld hl, wa_sp
+            call .list
+            ret c
+            ld hl, wa_rp
+.list:      ld a, [hl+]                     ; the list at [HL] (0: none); C: out of time
+            ld d, [hl]
+            ld e, a
+            or d
+            ret z
+            push hl
+            ld h, d
+            ld l, e
+.rec:       ld a, [hl]                      ; (the end: a zero word)
+            inc hl
+            or [hl]
+            dec hl
+            jr z, .end0
+            ld b, 8
+            bit 0, [hl]
+            jr z, .r8
+            ld b, 16
+.r8:        ldh a, [rLY]                    ; (in the V-Blank: a record, under a line)
+            sub 144
+            cp 8
+            jr c, .vb
+            ld a, [wa_bud]                  ; (else in H-Blanks, while the budget lasts)
+            sub b
+            jr c, .late
+            ld [wa_bud], a
+            ld a, [hl+]
+            and $FE
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            srl b
+.hb:        di
+.hw:        ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .hw
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ei
+            dec b
+            jr nz, .hb
+            jr .rec
+.vb:        ld a, [hl+]
+            and $FE
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+.b8:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .b8
+            jr .rec
+.end0:      inc hl
+            inc hl
+.end:       pop hl                          ; (done: the pointer 0)
+            xor a
+            ld [hl-], a
+            ld [hl], a
+            ret
+.late:      ld d, h                         ; (the rest next frame)
+            ld e, l
+            pop hl
+            ld a, d
+            ld [hl-], a
+            ld [hl], e
+            scf
             ret
