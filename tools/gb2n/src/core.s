@@ -308,6 +308,7 @@ rf_vcopy:   ldh a, [is_cgb]
             ret
 .d:         ld a, [rf_set]
             xor 4
+            and 4                           ; (0 / 4 only: never another tile range)
             ld [rf_set], a
             swap a
             ld e, a

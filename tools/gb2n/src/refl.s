@@ -191,7 +191,8 @@ refl_draw:  ld a, [f_wld]
             ld a, [rf_set]                  ;   reflection in step with the party's frame)
             jr z, .ts
             xor 4
-.ts:        add a, b
+.ts:        and 4
+            add a, b
             add a, RF_T
             ld [hl+], a
             ld a, c                         ; the source's palette (bit 4)
@@ -958,7 +959,9 @@ rf_bswap:   ld hl, rf_base
             ret
 
 ; ---- a map's sprites loaded (fld_gfx_spr): nothing kept
-refl_new:   ld a, $FF
+refl_new:   xor a                           ; (the tile set: rf_set lies under the battle's random
+            ld [rf_set], a                  ;   table, and a value besides 0 / 4 pointed the
+            ld a, $FF                       ;   reflection at people's tiles after any battle)
             ld [rf_key], a
             ld [rf_tc], a
             ld [rf_bk], a

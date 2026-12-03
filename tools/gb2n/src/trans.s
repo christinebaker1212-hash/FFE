@@ -8,7 +8,7 @@
 TR_B0      = $C0            ; frame tables: page n SCX by line, n + 1 SCY (bytes $00-$8F); battle
 TR_B1      = $C3            ;   RAM, free while the field hands over (the battle clears it)
 
-section wram, $C4A0
+section wram, $C4A0         ; (shared) the menus' attribute rows 12-17: no menu while the field hands over
 tr_k:       ds 1            ; the frame
 tr_x0:      ds 1            ; the field's scroll
 tr_y0:      ds 1
