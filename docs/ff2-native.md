@@ -982,3 +982,36 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   each used bank (runs of 64+ filler bytes).
 - Checked in SameBoy: the full ROM boots through the title, prologue and New Game to name entry, and a field
   battle from the world map returns to the field, on Color, plain Game Boy and SGB; strict checker 0 on all three.
+
+### Owner's reports (2026-12-03, later): Equip SELECT, the bridge reflection, the gradient, a lost battle
+- SELECT on an equipped slot in Equip shows that weapon's / armour's description, as in the lists (Optimize moved
+  to START; the screen's help line says so).
+- The town reflection garbled on Altea's bridge (owner's video): the reflection's tile set (`rf_set`, 0 or 4) lies
+  in WRAM under the battle's random table, so after any battle it held a stray value: the reflection's sprites
+  pointed at people's tiles, and its copy into VRAM, at a misaligned address, hit the hand's tiles. `refl_new`
+  (every map load) now resets it, and every reader masks it to bit 2. The reflection's kept base (under the menus'
+  gradient records) is used only if no gradient was built since (`gr_gen`, counted by `gr_recs`).
+- The gradient breaking with the cursor's position (owner's video): records on consecutive lines were lost when the
+  STAT handler entered late behind the hand's sprite (H-Blank already begun); a late entry now waits for a fresh
+  H-Blank, a line later, and takes both records. The town water copy was kept inside V-Blank (`wa_run`).
+- A lost battle outside the scripted ones crashed (black screen on the Color): the game over restart jumped to
+  `start` without the console flag in A, so the Color ran as a plain Game Boy with Color-only writes. A restart
+  (soft reset, game over) now goes through `restart`, which passes $11 on a Color, as the boot does.
+
+### Audit (owner, 2026-12-03): unfinished paths
+- Swept every source file for placeholders, "later" / "for now" notes, refusals and fallbacks, and compared the
+  menus' item / spell / save rules, the vehicles and the talk / event ops with FF2's code. The one gap: the field
+  spells Warp ("Dejon" in the translation, $D0) and Teleport ($E6) were refused in the Magic menu. Everything else
+  matches FF2 (items: key items and equipment do nothing, spell books teach, Cottage only on the world map; saving
+  only on the world map; every vehicle; battle Gear; talk op 8 is FF2's own no-op).
+- Warp / Teleport now as FF2 (0E/AB75-AC15, A83A): only on a normal map (the world map: error sound); a map with
+  00/9400 bit 7 set (towns, castles, the final dungeons: `FD_NOWARP` in the field's data bank) shows "There is an
+  invisible energy field here, and you cannot warp!" and spends nothing; otherwise MP and 2 exp as every cast,
+  FF2's words about the spell (a six-line window), the menus close and the field moves the party (`fld.s .back`,
+  `f_warp`): Warp goes back level + 1 maps along the way it came (FF2 unwinds its map recursion; past the first map
+  it reaches the world map), Teleport goes to the world map and leaves the caster HP / (16 - level), the level
+  after this cast's growth, at least 1.
+- Checked in SameBoy (test builds with pokes): Teleport (HP 1000 -> 62, MP and exp paid), Warp levels 1-3 from two
+  maps deep (one map back, two, the world map), level 6 from the first map, the energy-field refusal; Color, plain
+  Game Boy and SGB, strict checker 0. The full ROM's boot, opening and a battle round trip: strict checker 0 on all
+  three.
