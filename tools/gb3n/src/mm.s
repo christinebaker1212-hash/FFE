@@ -555,9 +555,12 @@ mn_draw:    call u_cls
             jr z, .pl
             ld hl, U_TITLE
             call u_fstr
-.pl:        push hl
-            ld c, $0E
-            ld b, 0
+.pl:        push hl                         ; (the lines centred in the window's rows 11-16: Gil,
+            ld b, 0                         ;   Capacity, Time, then the place - no place or 1 line:
+            ld c, $0F                       ;   rows 12-15, 2 or 3 lines: 11-16, 4: Capacity's row
+            ld a, [hl]                      ;   taken; at the top they left the window's lower half
+            and a                           ;   empty, owner)
+            jr z, .c3
 .cn:        ld a, [hl+]
             and a
             jr z, .c4
@@ -566,6 +569,9 @@ mn_draw:    call u_cls
             inc b
             jr .cn
 .c4:        ld a, b
+            and a
+            jr z, .c3
+            dec c
             cp 3
             jr c, .c3
             dec c
@@ -586,13 +592,18 @@ mn_draw:    call u_cls
             jr .ln
 .gil:       ld a, UP_LABEL                  ; Gil, Capacity
             ld [u_pal], a
-            ld bc, $0C0B
+            call mn_grow
+            ld c, a
+            ld b, $0C
             ld hl, U_GIL
             call u_text
             ld a, [mn_row]
-            cp $0E
-            jr nz, .nc
-            ld bc, $0C0C
+            cp $0D
+            jr z, .nc
+            call mn_grow
+            inc a
+            ld c, a
+            ld b, $0C
             ld hl, U_CAP
             call u_text
 .nc:        ld a, UP_WHITE
@@ -604,18 +615,30 @@ mn_draw:    call u_cls
             ld a, [GS + $1E]
             ld c, a
             call mn_gil
-            ld bc, $130B
+            call mn_grow
+            ld c, a
+            ld b, $13
             call u_textr
             call mn_time
             ld a, [mn_row]
-            cp $0E
-            ret nz
+            cp $0D
+            ret z
             ld a, [GS + $1B]
             ld e, a
             ld d, 0
             call u_ntoa
-            ld bc, $130C
+            call mn_grow
+            inc a
+            ld c, a
+            ld b, $13
             jp u_textr
+; A = Gil's row: three above the place's first (mn_row), two when Capacity's row went to the place
+mn_grow:    ld a, [mn_row]
+            sub 3
+            cp $0A
+            ret nz
+            inc a
+            ret
 ; the play time (FF1's [22]: main.s pt_tick) "h:mm", 999:59 at most, on the row before the place
 mn_time:    ld a, UP_LABEL
             ld [u_pal], a

@@ -175,7 +175,70 @@ kn_plload:  xor a
             jr .p
 .pd:        ld a, 1
             ld [kn_plc], a
-            jr kn_ramoff
+            call kn_ramoff
+            jp mp_find                      ; (the main menu's place for it)
+
+; m_place (main.s mp_set) for a save loaded straight into its map - a suspend point (title.s sus_load) or a
+; Sound Test file's place (kn_plload): walking in had kept the last titled map's name through the untitled
+; ones (a dungeon's lower floors, a town's shops); a load has none, and the main menu showed no place. So:
+; the map's own title, else the nearest titled map below it in the map stack; a world map below it ends
+; the search (none: as FF3 coming from it). The map itself is loaded after this: mp_set keeps the value
+; over an untitled map, replaces it with a titled one's.
+mp_find:    xor a
+            ld [m_place], a
+            ld a, [cur_grp]
+            ld b, a
+            ld a, [cur_map]
+            ld c, a
+            ld a, [stk_n]
+.l:         push af
+            call .t
+            jr c, .x                        ; (a world map)
+            cp $FF
+            jr nz, .y
+            pop af
+            and a
+            ret z
+            dec a                           ; the stack's entry A: group, map
+            push af
+            add a, a
+            add a, a
+            ld l, a
+            ld h, 0
+            ld de, stack
+            add hl, de
+            ld a, [hl+]
+            ld b, a
+            ld c, [hl]
+            pop af
+            jr .l
+.y:         inc a
+            ld [m_place], a
+.x:         pop af
+            ret
+; group B, map C: A = its title (bank MT_BANK + group, $4000 + 64 map + 8); carry for a world map
+.t:         ld a, b
+            cp 3
+            ccf
+            ret c
+            add a, MT_BANK
+            ld l, c
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            set 3, l
+            ld e, a
+            ld a, h
+            add a, $40
+            ld h, a
+            ld a, e
+            call rd_byte
+            and a                           ; (no carry)
+            ret
 
 ; the place: as selmenu.s sus_pos (group, map, x, y, facing, world, the map stack: that table is in CODE1)
 KN_POS:     db 1

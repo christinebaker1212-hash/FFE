@@ -1090,3 +1090,9 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   palette upload ran at any line with the LCD on (main.s start: now in a V-Blank), and the gradient's line
   handler (text.s gr_stat) wrote six palettes after one mode check, running into the drawing when entered late
   (now checked again every two palettes).
+- Main menu (owner: Gil / Capacity / Time "top heavy", no place shown): the window's lines are centred in its six
+  rows (no place or a 1-line one: rows 12-15; 2-3 lines: 11-16; 4: Capacity's row taken, as before); and a save
+  loaded straight into an untitled map (a suspend point, a Sound Test file's place) now names the place
+  (kn.s mp_find: the map's title, else the nearest titled map below it in the map stack - what walking in had
+  kept). Maps with no title of their own and none below them (the opening Altar Cave floors, which FF3 never
+  names) still show none.

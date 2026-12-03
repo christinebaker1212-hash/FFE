@@ -181,6 +181,9 @@ sus_load:   call sus_on
             ld a, CODE15                    ; (the Sound Test code just played: the point gets it -
             ld hl, sc_apply                 ;   kn.s)
             call far_call
+            ld a, CODE15                    ; (the main menu's place: kn.s)
+            ld hl, mp_find
+            call far_call
             ld a, CODE15                    ; (impossible records mended, MP within its mode's
             ld hl, sv_mend                  ;   max: mpx.s)
             jp far_call
