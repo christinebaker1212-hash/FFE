@@ -378,11 +378,12 @@ im_tuse:    ld a, [it_cur]
             ld a, $86
             ld [S49], a
             ret
-.br:        call im_dec
-            ld a, $A3
+.br:        call im_dec                     ; (out of the Item screen as Sight is: the minimap, then
+            ld a, $A3                       ;   the main menu again, mm.s .sight)
             ld [S49], a
-            call u_fadeout
-            jp wm_sight
+            ld a, 2
+            ld [mgm_quit], a
+            ret
 .otter:     call im_flags                   ; "Can't Warp." where the map's flag bit 6 is set; else
             bit 6, a                        ;   "Warp to the outside" ($65), A: one used, out as Exit
             ld a, $78                       ;   (3D/A011); B: back

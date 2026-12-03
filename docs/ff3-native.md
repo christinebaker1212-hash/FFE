@@ -1164,3 +1164,10 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   tiles hold the widest name with its count / price (12 / 14). In the dialogue a name longer than a line less its
   "!" breaks at a blank ("Ring of / Protection!"), and on a page's last line it starts the next page (the chest
   messages: three of these items are in chests).
+- Little People's Bread from the Item screen (found while checking the names): it opened the minimap from inside the
+  Item screen and came back to a black screen and a garbled main menu. It now leaves the Item screen first, as Sight
+  does from Magic (`itm.s .br`: `mgm_quit` = 2, then the main menu's `.sight` path shows the minimap).
+- Locked doors (found while checking the key items): FF3's tile type 6 was not handled, so a door the Thief or the
+  Magic Key unlocks never opened. Now as FF3 (fix:E6A8): with $6021 bit 6 set (event switch $0E: the Thief's
+  ability or the key's event) the door opens with sound $92 like a type-5 door, and the next step clears the bit
+  (fix:E38B) (`main.s .t6`, `.go2`). Checked: the Magic Key on map 78 opens the door, walking on locks it again.

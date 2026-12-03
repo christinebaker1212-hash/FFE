@@ -1370,7 +1370,7 @@ move:       ld a, [moving]
             dec a
             jr z, .t5                       ; 5 door
             dec a
-            ret z                           ; 6 locked door (the unlock flag: later)
+            jr z, .t6                       ; 6 locked door
             cp $0C - 6
             jr c, .def                      ; 2, 3, 7-B: no trigger
             cp $0F - 6
@@ -1455,6 +1455,11 @@ move:       ld a, [moving]
             jr .ta
 .t1:        ld a, $C0
             jr .ta
+.t6:        ld a, [GS + $21]                ; (fix:E6A8: open once unlocked - event switch $0E, set by
+            bit 6, a                        ;   a Thief or the Magic Key's event $B2; else impassable)
+            ret z
+            ld a, $92                       ; (its sound, $12)
+            ld [$CC49], a
 .t5:        push de                         ; the door shown open (metatile $7E)
             call map_at
             pop de
@@ -1462,7 +1467,9 @@ move:       ld a, [moving]
             call q_mt
 .t4:        ld a, $80
 .ta:        ld [act], a
-.go2:       call g_push
+.go2:       ld hl, GS + $21                 ; (a step: the door unlocked no more, fix:E38B)
+            res 6, [hl]
+            call g_push
             ld a, 1
             ld [moving], a
             xor a
