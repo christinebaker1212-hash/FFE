@@ -1096,3 +1096,13 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   (kn.s mp_find: the map's title, else the nearest titled map below it in the map stack - what walking in had
   kept). Maps with no title of their own and none below them (the opening Altar Cave floors, which FF3 never
   names) still show none.
+- Fixed (owner, 2026-12-03: garbage over the title as it fades after Continue / New Game): after a visit to
+  Extras, its fade-out had left `uf_dark` (the menus' "the screen is black") set while the title faded back in;
+  `tt_done` re-arms the V-Blank's fill of the hidden VRAM bank, which with `uf_dark` set fills bank 1 - the
+  title's own tiles - while the title still showed. `tt_done` now clears `uf_dark` (the next fade-out sets it
+  again once black). Checked on every path back to the title (Extras, the file screen's B) with Continue and
+  New Game, frame by frame; strict checker 0, lotcheck 13/13.
+- Bestiary Strategy pages (owner: "all gone", Cloud of Darkness): all 193 are in place (after the data pages:
+  picture, Data, Drops / Steal, Strategy). 38 monsters never had one: the source's 197 monster pages do not
+  cover the bosses and summons ($C9-$E6: Bahamut ... both Cloud of Darkness forms) nor Captain, Phoenix,
+  Nept Dragon, Hobgoblin, Xande Clone, Amon, Spriggan, Terrible Dragon, Hecatoncheir.

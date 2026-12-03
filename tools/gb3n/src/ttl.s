@@ -242,6 +242,10 @@ tt_done:    ld a, 2
             call .f
             xor a
             ld [uf_shok], a
+            ld [uf_dark], a                 ; (shown, not black: Extras' fade-out left it 1, and the
+                                            ;   V-Blank's fill then sent the next screen's tiles into
+                                            ;   bank 1 - over the title's - during its fade-out; the
+                                            ;   fade-out sets it again once black)
             ld hl, hufl
             set 0, [hl]
             ret
