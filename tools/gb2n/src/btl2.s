@@ -58,7 +58,16 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld a, $36
             ld [fx_w + $F6], a              ; (fx.s fx_dmgb)
             call bs_fadeout
-            call bs_lcdoff
+            xor a
+            ld [gr_next], a
+            ld a, 4                         ; (black whatever the screen before left: the Color's
+            ld [fade_lv], a                 ;   load is seen through the palettes)
+            call pal_upd
+            call wait_vbl
+            call wait_vbl
+            ldh a, [is_cgb]                 ; the plain Game Boy / SGB: the load with the LCD off;
+            and a                           ;   the Color: on, behind black palettes (an LCD that
+            call z, bs_lcdoff               ;   is off is white on a Color: no white frames)
             ld a, [b_id]                    ; (a Super Game Boy: the battle's colours)
             call sgb_btl
             ld hl, oam_buf
@@ -68,11 +77,11 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld hl, $9800                    ; the battlefield blank, the window layer outside
             ld bc, $400
             ld a, BS_MBLANK
-            call memset
+            call vram_set
             ld hl, $9C00
             ld bc, 32 * 6
             ld a, T_OUTS
-            call memset
+            call vram_set
             ldh a, [is_cgb]
             and a
             jr z, .nc
@@ -81,29 +90,29 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld hl, $9800
             ld bc, $400
             ld a, BS_PALA
-            call memset
+            call vram_set
             ld hl, $9C00
             ld bc, 32 * 6
             xor a
-            call memset
+            call vram_set
             xor a
             ldh [rVBK], a
 .nc:        ld a, UIGFX_BANK                ; the menus' shared tiles, FF2's hand (sprite tiles 0-3)
             ld hl, UG_SHARED
             ld de, $8E00
             ld bc, 32 * 16
-            call far_copy
+            call bs_vcopy
             ld a, UIGFX_BANK
             ld hl, UG_HAND
             ld de, $8000
             ld bc, 64
-            call far_copy
+            call bs_vcopy
             ld a, BX_BANK                   ; the popping numbers' tiles (sprite tiles $04-$10)
             ld hl, BX_POP
             ld de, $8000 + 16 * 4
             ld bc, 13 * 16
-            call far_copy
-            ld hl, $97F0                    ; the blank tile: colour 0 (the Color) / index 2 (black
+            call bs_vcopy
+            ld hl, bs_line + 16             ; the blank tile: colour 0 (the Color) / index 2 (black
             ld b, 8                         ;   on the plain Game Boy's BGP $36)
             ldh a, [is_cgb]
             ld c, a
@@ -117,6 +126,10 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
 .b0:        ld [hl+], a
             dec b
             jr nz, .bl
+            ld hl, bs_line + 16
+            ld de, $97F0
+            ld bc, 16
+            call vram_copy
             ld hl, tsum                     ; (the screen tiles hold something else now)
             ld bc, 2 * T_PRIV
             xor a
@@ -201,15 +214,42 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             jr nz, .in
             ret
 
+; ---- from ROM bank A: HL -> VRAM DE, BC bytes (a multiple of 16), the LCD on or off (16 at a time
+; through bs_line + 16)
+bs_vcopy:   push af
+            push bc
+            push de
+            ld de, bs_line + 16
+            ld bc, 16
+            call far_copy
+            pop de
+            push hl
+            ld hl, bs_line + 16
+            ld bc, 16
+            call vram_copy
+            pop hl                          ; (far_copy moved HL on)
+            pop bc
+            ld a, c
+            sub 16
+            ld c, a
+            ld a, b
+            sbc a, 0
+            ld b, a
+            or c
+            jr z, .x
+            pop af
+            jr bs_vcopy
+.x:         pop af
+            ret
+
 ; ---- the battle over: fade out, the field takes over (it loads its map again)
 bs_leave:   xor a
             ld [pad_aon], a
             ld [bub_on], a
             ld [dmg_spl], a                 ; (the plain Game Boy's split off)
             call bs_fadeout
-            call bs_lcdoff
-            xor a
-            ld [gr_cur], a
+            xor a                           ; (the LCD stays on: off is white on a Color; the
+            ld [gr_cur], a                  ;   palettes are black / the plain Game Boy's white)
             ld [gr_next], a
             ld [scx_v], a
             ld [scy_v], a
@@ -223,11 +263,15 @@ bs_leave:   xor a
             call memset
             xor a
             ld [menu_snd], a
-            ld a, LCDC_UI                   ; (the LCD on again, black: the field draws its map)
+            call wait_vbl                   ; (the field's LCDC from the V-Blank: no torn frame)
+            ld a, LCDC_UI
             ldh [rLCDC], a
             ret
 
-bs_fadeout: ld a, [fade_lv]
+bs_fadeout: call wait_vbl                   ; (the gradient off while fading, as ui.s fade_out;
+            xor a                           ;   from a V-Blank on: no half-drawn frame)
+            ld [gr_cur], a
+            ld a, [fade_lv]
             cp 4
             ret nc
             inc a
@@ -469,7 +513,7 @@ bs_mtiles:  ld hl, heap
             ld e, a
             ld d, $98
             add hl, de
-            ld [hl], c
+            call bs_vput                    ; (the Color: the LCD on)
             ldh a, [is_cgb]
             and a
             jr z, .na
@@ -477,10 +521,10 @@ bs_mtiles:  ld hl, heap
             ldh [rVBK], a
             ld a, [z_00 + 1]
             and a
-            ld a, BS_PALA
+            ld c, BS_PALA
             jr z, .pa
-            ld a, BS_PALB
-.pa:        ld [hl], a
+            ld c, BS_PALB
+.pa:        call bs_vput
             xor a
             ldh [rVBK], a
 .na:        ld a, [bs_line]
@@ -502,6 +546,14 @@ bs_mtiles:  ld hl, heap
             jp nz, .slot
             ld a, [bs_n]                    ; (kept: the next free tile, for fx.s's death copies)
             ld [bs_ntile], a
+            ret
+; [HL] = C in VRAM, the LCD on or off (in STAT mode 0 / 1)
+bs_vput:    di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld [hl], c
+            ei
             ret
 ; the boss block's palette (0B/9216 + 9 (class - 9)): block (row / 2) x (width / 2) + column / 2
 bs_bpal:    push bc

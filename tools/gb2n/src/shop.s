@@ -365,6 +365,31 @@ inn_run:    call inn_cost
             jp sys_msg
 .stay:      ld c, $0F                       ; "Good night, sweet dreams..."
             call sys_msg
+            ld a, [gr_next]                 ; the night: the screen fades to black, a pause, back
+            push af                         ;   (the window's gradient off meanwhile: it is not
+            xor a                           ;   faded by the palettes)
+            ld [gr_next], a
+            call wait_vbl
+            call wait_vbl
+            call fld_fadeout
+            ld b, 40
+.nt:        push bc
+            call wait_vbl
+            pop bc
+            dec b
+            jr nz, .nt
+            ld a, 3                         ; (fld_fadein's steps; its sprite redraw needs the
+.ni:        push af                         ;   field's bank, and nothing moves here)
+            ld [fade_lv], a
+            call pal_upd
+            call wait_vbl
+            call wait_vbl
+            pop af
+            dec a
+            cp $FF
+            jr nz, .ni
+            pop af
+            ld [gr_next], a
             ld hl, save_page + $100         ; HP and MP to their maximum (0E/8DD2): the fit
             ld b, 4                         ;   members in a used slot
 .h:         push hl

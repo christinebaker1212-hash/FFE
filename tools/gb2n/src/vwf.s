@@ -56,6 +56,8 @@ ty_r1:      ds 1            ;   the last row of this step
 ty_lim:     ds 1            ;   the letters typed
 cc_rgb:     ds 3            ; the LCD correction's channels
 vw_ck:      ds 1            ; vw_crc's second check (bytes rotated and added)
+vw_yo:      ds 1            ; the item's pixel rows moved by this (S_HALF texts: +4 on their row, -4 on
+                            ;   the next; others 0)
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
@@ -153,12 +155,35 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             ld [vw_item + 1], a
             inc hl
             inc hl
+            xor a
+            ld [vw_yo], a
             ld a, [vw_row]
             cp [hl]
+            jr z, .on
+            dec a                           ; (S_HALF text from the row above: its lower half)
+            cp [hl]
             jr nz, .nx
+            inc hl
+            bit 5, [hl]
+            dec hl
+            jr z, .nx
             dec hl
             dec hl
             ld a, [hl]
+            cp 1
+            jr nz, .nx
+            ld a, -4
+            ld [vw_yo], a
+            jr .nt0
+.on:        inc hl
+            bit 5, [hl]
+            dec hl
+            jr z, .on0
+            ld a, 4
+            ld [vw_yo], a
+.on0:       dec hl
+            dec hl
+.nt0:       ld a, [hl]
             and a
             jr z, .nx                       ; (dropped: under a later window)
             cp 1
@@ -939,6 +964,11 @@ vw_icon:    ld a, b
 vw_plot:    ld a, b
             and a
             ret z
+            ld a, [vw_yo]                   ; (S_HALF: the pixel row moved; rows off this tile row
+            add a, c                        ;   drawn on the other)
+            cp 8
+            ret nc
+            ld c, a
             ld a, [vw_x]
             ld d, a
             and 7

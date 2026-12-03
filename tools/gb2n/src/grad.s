@@ -145,7 +145,17 @@ gr_build:   xor a
             ld a, [hl]
             cp b
             jr z, .nx0                      ; (no change)
-            ld a, [gr_nw]                   ; room in the H-Blank for both
+            call gr_same                    ; the same colour at the new index (a dark or plain
+            jr nz, .diff                    ;   colour has fewer shades than the ramp's 32 steps):
+            ld [hl], b                      ;   the index moves on, nothing written (the list's
+            bit 7, c                        ;   room kept for the windows further down)
+            jr nz, .nx0
+            ld a, c
+            ld [gr_p], a
+            call .pc
+            ld [hl], b
+            jr .nx0
+.diff:      ld a, [gr_nw]                   ; room in the H-Blank for both
             inc a
             bit 7, c
             jr nz, .one
@@ -226,6 +236,33 @@ gr_build:   xor a
             ld [gr_de], a
             ld a, d
             ld [gr_de + 1], a
+            ret
+
+; Z when ramp[A] and ramp[B] are the same colour (keeps B, C, HL)
+gr_same:    push hl
+            push de
+            add a, a
+            add a, low(gr_ramp)
+            ld e, a
+            ld a, high(gr_ramp)
+            adc a, 0
+            ld d, a
+            ld a, b
+            add a, a
+            add a, low(gr_ramp)
+            ld l, a
+            ld a, high(gr_ramp)
+            adc a, 0
+            ld h, a
+            ld a, [de]
+            cp [hl]
+            jr nz, .x
+            inc de
+            inc hl
+            ld a, [de]
+            cp [hl]
+.x:         pop de
+            pop hl
             ret
 
 ; palette A's colour 2 at ramp index B -> (BCPS, low, high) at DE (keeps B, C, HL)

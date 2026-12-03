@@ -14,6 +14,7 @@ MM_CMDS    = 8              ; (Extras: from the title screen only)
 section wram, $D580
 mm_k:       ds 1            ; member being drawn
 mm_row:     ds 1            ; its first row
+mm_hs:      ds 1            ; S_HALF (three lines centred beside the portrait) or 0 (an ailment: four)
 
 section bank 1, $5000
 menu_main:  ld a, 1
@@ -204,13 +205,20 @@ pick_member: ld a, [mm_mem]
             ret
 .b:         ld a, $FF
             ret
-.hand:      ld a, [mm_mem]                  ; at the name: x 19, y 8 + 32 k - 4
+.hand:      ld a, [mm_mem]                  ; at the name: x 19, y 8 + 32 k - 4 (+ 4: the lines
+            call mm_half                    ;   centred, mm_member)
+            srl a
+            srl a
+            srl a
+            ld c, a
+            ld a, [mm_mem]
             add a, a
             add a, a
             add a, a
             add a, a
             add a, a
             add a, 4
+            add a, c
             ld c, a
             ld b, 19
             jp hand_at
@@ -277,30 +285,30 @@ mm_draw:    call scr_new
             ld a, c
             cp 1 + MM_CMDS
             jr nz, .cmd
-            ld hl, s_time                   ; play time, gil, words
+            ld hl, s_time                   ; play time, gil, words (rows 12.5-15.5: centred)
             ld b, 104
-            ld c, 13
-            ld a, S_DIM | S_COND
+            ld c, 12
+            ld a, S_DIM | S_COND | S_HALF
             call tx
             call pt_text
             ld b, 150
-            ld c, 13
-            ld a, S_WHITE | S_RIGHT | S_COND
+            ld c, 12
+            ld a, S_WHITE | S_RIGHT | S_COND | S_HALF
             call tx
             ld hl, s_gil
             ld b, 104
-            ld c, 14
-            ld a, S_DIM | S_COND
+            ld c, 13
+            ld a, S_DIM | S_COND | S_HALF
             call tx
             ld hl, save_page + $1C
             ld b, 150
-            ld c, 14
-            ld a, S_WHITE | S_RIGHT | S_COND
+            ld c, 13
+            ld a, S_WHITE | S_RIGHT | S_COND | S_HALF
             call tx_num24
             ld hl, mm_wds
             ld b, 104
-            ld c, 15
-            ld a, S_DIM | S_COND
+            ld c, 14
+            ld a, S_DIM | S_COND | S_HALF
             call tx
             call wd_count
             ld l, a
@@ -312,14 +320,15 @@ mm_draw:    call scr_new
             ld hl, 16
             call gl_num
             ld b, 150
-            ld c, 15
-            ld a, S_WHITE | S_RIGHT | S_COND
+            ld c, 14
+            ld a, S_WHITE | S_RIGHT | S_COND | S_HALF
             call tx_glv
             call scr_show
             jp mm_hand
 mm_wds:     db @"Words", 0
 
-; member mm_k: portrait, name, HP, MP, a bar or the ailment (absent members: nothing)
+; member mm_k: portrait; name, HP, MP centred beside it (half a row down), or with the first ailment
+; in pink as a fourth line (absent members: nothing)
 mm_member:  ld a, [mm_k]
             call mem_here
             ret nz
@@ -328,6 +337,9 @@ mm_member:  ld a, [mm_k]
             add a, a
             inc a
             ld [mm_row], a                  ; row 1 + 4 k
+            ld a, [mm_k]
+            call mm_half
+            ld [mm_hs], a
             ld a, [mm_k]
             call rec_k
             push hl
@@ -346,21 +358,24 @@ mm_member:  ld a, [mm_k]
             ld a, [mm_row]
             ld c, a
             ld e, 6
-            ld a, S_WHITE
+            ld a, [mm_hs]
+            or S_WHITE
             call tx_n
             ld hl, s_hp                     ; HP, MP: label, current/max right-aligned at 88
             ld b, 36
             ld a, [mm_row]
             inc a
             ld c, a
-            ld a, S_DIM | S_COND
+            ld a, [mm_hs]
+            or S_DIM | S_COND
             call tx
             ld hl, s_mp
             ld b, 36
             ld a, [mm_row]
             add a, 2
             ld c, a
-            ld a, S_DIM | S_COND
+            ld a, [mm_hs]
+            or S_DIM | S_COND
             call tx
             pop hl
             push hl
@@ -371,7 +386,8 @@ mm_member:  ld a, [mm_k]
             ld a, [mm_row]
             inc a
             ld c, a
-            ld a, S_RIGHT | S_COND
+            ld a, [mm_hs]
+            or S_RIGHT | S_COND
             or d
             call tx_cm
             pop hl
@@ -382,14 +398,16 @@ mm_member:  ld a, [mm_k]
             ld a, [mm_row]
             add a, 2
             ld c, a
-            ld a, S_WHITE | S_RIGHT | S_COND
+            ld a, [mm_hs]
+            or S_WHITE | S_RIGHT | S_COND
             call tx_cm
             pop hl
-            push hl
-            inc hl                          ; the first ailment in pink, else the HP bar
+            ld a, [mm_hs]                   ; the first ailment in pink, the fourth line
+            and a
+            ret nz
+            inc hl
             ld a, [hl]
             call status_word
-            jr z, .bar
             ld a, d
             ld b, 36
             ld hl, mm_row
@@ -398,19 +416,17 @@ mm_member:  ld a, [mm_k]
             inc c
             inc c
             ld d, S_GOLD | S_COND
-            call tx_sys
-            pop hl
+            jp tx_sys
+
+; A = member -> A = S_HALF when it has no ailment (three lines, centred), else 0
+mm_half:    call rec_k
+            inc hl
+            ld a, [hl]
+            call status_word
+            ld a, S_HALF
+            ret z
+            xor a
             ret
-.bar:       pop hl
-            ld de, 8
-            add hl, de
-            call hp_frac                    ; E = 52 x HP / max
-            ld b, 36
-            ld a, [mm_row]
-            add a, 3
-            ld c, a
-            ld d, 52
-            jp bar
 
 ; HL = current, maximum HP (16 bits) -> D = S_GOLD (Color) / S_DIM if current is 0 or under a
 ; quarter of the maximum, else S_WHITE (HL kept)

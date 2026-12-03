@@ -773,3 +773,22 @@ Audit of FF2's code against the list (status before this work; "has" = already i
 - Checked from power-on, strict SameBoy checker 0 on Color, plain Game Boy and Super Game Boy: the page both ways,
   Extras with no file, the picker, back to the title, New Game; with a file (Color): the Bestiary from the record (its
   met monsters), an Arena fight with the file's party to the end and back, Continue, the main menu without Extras.
+
+### Owner's report (2026-12-02, later): main menu details, fades, no HP bars
+- The gil window had no gradient: `grad.s` `gr_same` skips a line whose colours are unchanged, so windows whose lines
+  share a colour no longer lose theirs. The fourth file on the file screen took the third's colours: `title.s`
+  `t_fgrad` builds each file's gradient lines; `t_fcol` leaves the plain window colour alone while a gradient is on.
+- The hand: its pointing finger lines up with the text's middle (`ui.s` HAND_DY = 4), not the whole picture.
+- Main menu: the HP bars are gone and each member's lines are centred beside the portrait. The renderer can draw a
+  text half a row lower (`vwf.s` style bit S_HALF, `vw_yo`): name / HP / MP sit centred; a member with an ailment shows
+  it as a fourth line in pink (no shift). The bottom window's time / gil / words are centred the same way, and the
+  member hand follows the name.
+- Fades where a scene changes: the Color no longer shows white during loads. Its LCD stays on behind black palettes
+  and VRAM is written in STAT modes 0/1 (`core.s` `vram_set`, `btl2.s` `bs_vput` / `bs_vcopy`, the title's exits via
+  `ti_loffd`); the plain Game Boy and Super Game Boy keep their LCD-off loads. Battles fade out to black and back in
+  (`bs_fadeout` turns the gradient off from a V-Blank first: it ignores the fade level). `fade_out` starts from the
+  level it is at, so a dark screen is not shown again. After the Black Knights' wipe in the opening, the screen stays
+  black for 45 frames before Altair fades in. Staying at an inn fades to black (white on the plain Game Boy), pauses,
+  and fades back (`shop.s` `inn_run`).
+- Checked with the strict SameBoy checker, 0 faults on Color, plain Game Boy and Super Game Boy, through: New Game →
+  the opening battle → Altair → the main menu; the file screen; Extras → back to the title; the inn.

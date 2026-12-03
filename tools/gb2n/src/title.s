@@ -377,6 +377,12 @@ t_new:      ld hl, save_page                ; (00/8AE0 -> $6000, 00/8AC0 -> $604
             ld [f_on], a
             ld a, $7F
             FAR BTL_BANK, battle_go
+            ld b, 45                        ; (black a moment: the wipe-out, then Altair fades in)
+.hb:        push bc
+            call wait_frame
+            pop bc
+            dec b
+            jr nz, .hb
             ld a, $80                       ; the fourth away ($62F5)
             ld [save_page + $2F5], a
             ld a, [save_page + $10]         ; the world map's view from the save page (0F/C072)
@@ -1028,7 +1034,7 @@ tt_menu:
             ld b, $FF
             FAR UI_BANK, hand_at
             call wait_frame
-            call ti_loff
+            call ti_loffd                   ; (the Color: the LCD stays on, black: no white frames)
             ld hl, ti_pal
             ld de, pal_buf
             ld bc, 8
@@ -1106,7 +1112,7 @@ t_tback:    FAR UI_BANK, fade_out
             ld de, ti_pal
             ld bc, 8
             call memcpy
-            call ti_loff
+            call ti_loffd                   ; (the Color: the LCD stays on, black)
             xor a
             ld [gr_cur], a
             ld [gr_next], a                 ; (the LCD switched on takes it: none here)
@@ -1127,7 +1133,7 @@ t_tback:    FAR UI_BANK, fade_out
             ld hl, $9800
             ld bc, $400
             xor a
-            call memset
+            call vram_set
             xor a
             ldh [rVBK], a
 .nc:        call tt_load
@@ -1238,7 +1244,11 @@ tt_hand:    ld a, [tt_k]
 .h:         FAR UI_BANK, hand_at
             ret
 
-; the LCD off in V-Blank (Lot Check)
+; the LCD off in V-Blank (Lot Check); ti_loffd: not on the Color (an LCD that is off is white there:
+; the loads after it run with the LCD on, behind black palettes)
+ti_loffd:    ldh a, [is_cgb]
+            and a
+            ret nz
 ti_loff:     ldh a, [rLCDC]
             bit 7, a
             ret z
@@ -2056,6 +2066,9 @@ t_fcol:     ldh a, [is_cgb]
             ld [hl+], a
             ld a, [pal_buf + 7]
             ld [hl], a
+            ld a, [gr_next]                 ; (the gradient on: the files' colours go into its
+            and a                           ;   list instead, t_fgrad; the cells keep the
+            jr nz, .n                       ;   windows' palettes)
             ld a, [t_pg]                    ; its cells: rows 3 k .. 3 k + 3
             ld c, a
             add a, a
@@ -2111,20 +2124,26 @@ t_fcol:     ldh a, [is_cgb]
             ret
 .ix:        db 1, 3, 4, 5
 
-; the gradient's line list (the screen being shown: gr_next) rewritten for the files' palettes: each
-; write of a file palette's colour 2 gets the file's colour at the same step of the ramp (the window
-; colour down to a third: v = c - (c - c / 3) x step / 31 per channel, as grad.s makes it)
+; the gradient's line list (the screen being shown: gr_next) rewritten for the files' colours: a write
+; of a window palette's colour 2 (group A 0 / 2, B 6 / 7) on the lines of a file's window in that group
+; (file k: lines 24 k .. 24 k + 31) gets the file's colour at the same step of the ramp (the window
+; colour down to a third: v = c - (c - c / 3) x step / 31 per channel, as grad.s makes it). The files
+; keep the windows' palettes: their lines tell them apart (adjacent windows are in different groups)
 t_fgrad:    ld a, [gr_next]
             and a
             ret z
             ld h, a
             ld l, 0
+            xor a
+            ld [t_p], a                     ; (the line)
             ld b, [hl]                      ; line 0's writes
             inc hl
             call .ents
-.ln:        ld a, [hl+]                     ; then entries: line, count, writes; $FF the end
+.ln:        ld a, [hl+]                     ; then entries: line - 1, count, writes; $FF the end
             cp $FF
             ret z
+            inc a
+            ld [t_p], a
             ld b, [hl]
             inc hl
             call .ents
@@ -2143,12 +2162,9 @@ t_fgrad:    ld a, [gr_next]
             rrca
             rrca
             and 7
-            ld e, a                         ; the palette -> its file (palettes 1, 3, 4, 5)
-            ld d, 0
+            ld e, a                         ; the palette and the line -> the file
             push hl
-            ld hl, .pf
-            add hl, de
-            ld a, [hl]
+            call .fk
             ld [t_pc], a
             cp 4
             jr nc, .skp
@@ -2241,7 +2257,46 @@ t_fgrad:    ld a, [gr_next]
             ld d, a
             pop hl
             ret
-.pf:        db 4, 0, 4, 1, 2, 3, 4, 4       ; (palette -> file; 4 none)
+; E = a palette, t_p = the line -> A = the file whose window it colours there (4 none)
+.fk:        ld a, e
+            ld d, 0
+            and a
+            jr z, .g
+            cp 2
+            jr z, .g
+            inc d
+            cp 6
+            jr z, .g
+            cp 7
+            jr z, .g
+            ld a, 4
+            ret
+.g:         push hl
+            ld hl, gr_grp                   ; (windows 0-3: the files, drawn first)
+            ld a, [t_p]
+            ld c, 0
+.k:         ld b, a                         ; B = line - 24 k
+            cp 32
+            jr nc, .nk
+            ld a, [hl]
+            cp d
+            jr z, .fd
+.nk:        ld a, b
+            sub 24
+            jr c, .no
+            inc hl
+            inc c
+            ld b, a
+            ld a, c
+            cp 4
+            ld a, b
+            jr nz, .k
+.no:        ld a, 4
+            pop hl
+            ret
+.fd:        ld a, c
+            pop hl
+            ret
 ; A = a channel c -> c - (c - c / 3) x step / 31
 .ch:        push hl
             push de

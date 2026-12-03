@@ -1067,3 +1067,23 @@ vram_copy:  ldh a, [rLCDC]
             or c
             jr nz, .l
             ret
+; ---- VRAM fill (as memset) with the LCD on or off: HL, BC bytes (even), A; two bytes per check
+vram_set:   ld d, a
+            ldh a, [rLCDC]
+            bit 7, a
+            ld a, d
+            jr z, memset
+.l:         di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld a, d
+            ld [hl+], a
+            ld [hl+], a
+            ei
+            dec bc
+            dec bc
+            ld a, b
+            or c
+            jr nz, .l
+            ret

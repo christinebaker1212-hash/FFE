@@ -14,6 +14,7 @@ S_ACC      = 3
 S_COND     = 4
 S_RIGHT    = 8
 S_INK      = $10            ; (unseen ink: the cells it covers always get tiles)
+S_HALF     = $20            ; (4 pixels lower: over its row's lower half and the next row's upper)
 UIG_RNG    = UG_RNG
 LCDC_UI    = $83            ; LCD on, BG tiles $8800 mode, map $9800, sprites on
 
@@ -785,6 +786,9 @@ gl_draw:    ld a, [gl_n]
             ret
 
 ; ---- the hand cursor at pixel (B, C) ($FF: hidden): OAM entries 0-3
+; (callers give the hand's box centred on the text: y = text row x 8 - 4; FF2's finger is in the
+; hand's upper half, so the sprite goes HAND_DY lower to put the finger at the text's middle)
+HAND_DY    = 4
 hand_at:    ld a, b
             ld [cur_x], a
             ld a, c
@@ -802,7 +806,7 @@ hand_put:   ld hl, oam_buf
             bit 1, e
             jr z, .y
             add a, 8
-.y:         add a, 16
+.y:         add a, 16 + HAND_DY
             ld [hl+], a
             ld a, b
             bit 0, e
@@ -839,7 +843,7 @@ handx_at:   ld a, b
             bit 1, e
             jr z, .y
             add a, 8
-.y:         add a, 16
+.y:         add a, 16 + HAND_DY
             ld [hl+], a
             ld a, b
             bit 0, e
@@ -1047,7 +1051,10 @@ fade_out:   xor a                           ; (the gradient off while fading)
             ld a, 4
             ld [fade_lv], a
             jp pal_upd
-.d:         ld a, 1
+.d:         ld a, [fade_lv]                 ; (from the level it is at: a screen already dark is
+            cp 4                            ;   not shown again on the way down)
+            ret nc
+            inc a
 .l:         push af
             ld [fade_lv], a
             call pal_upd
