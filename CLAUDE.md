@@ -254,6 +254,8 @@ FF3, 2026-12-03 (owner's list): Select on an item shows its description (Item, E
 checked against the ROM: `itemdesc.py`, `src/idsc.s`); FF3's B item select (key items on people / locked doors) added;
 the 38 missing Strategy pages; Phoenix Down; the sell window's How many? box with its own gradient (`u_boxtop`); item
 names in full everywhere (NAME_BANK; were cut at 15 letters), "R.Hand" / "L.Hand" in Equip.
+Fixed on the way: Bread from the Item screen (black screen, garbled menu); locked doors (FF3's tile type 6) now
+open for the Thief / Magic Key.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
