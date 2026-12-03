@@ -18,7 +18,7 @@ crosses a bank."""
 import re
 import battle, names, text
 
-STR_BANK0 = 121
+STR_BANK0 = 220                                 # (on to 231 at most: 119-215 are the post-game's banks)
 WIDTH, LINES = 144, 6
 ELEM = {'status': 0x01, 'stone': 0x02, 'time': 0x04, 'death': 0x08, 'fire': 0x10, 'ice': 0x20, 'bolt': 0x40,
         'earth': 0x80}

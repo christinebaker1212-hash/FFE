@@ -515,3 +515,12 @@ Color only" screen on older systems.
 - A talk kind no object uses (FF1's kind 0: object 0 only) can carry a new routine without growing the table.
 - Shell heredocs: an unquoted `<<EOF` turns `\\x` into `\x` before Python sees it; a replace() that silently finds
   nothing makes a test look like a game bug. Assert the replace happened.
+
+## Build with and without the optional ROMs (2026-12-03)
+- FF1's post-game reads the user's Dawn of Souls GBA ROM when it is in `roms/`; without it the builder leaves the
+  shrines out and their banks (119-215) empty. Items 76-77 (the Bestiary's detail / Strategy pages) were only built
+  without it: their banks (119, 121, 123) and a code section placed right after an 8-byte stub table (`bs_dtab`,
+  528 bytes with the GBA ROM) collided, and the new skill rows met Dawn of Souls names (a skill listed twice, effect
+  tags too long for 18 columns). Fixed: the tables in banks 216-217 / 220+, `bs_dtab` at 107:$6820, tags once per
+  skill, "(Dmg)", a too-long tag on the next row. Before calling a change done, build both ways
+  (`build.py` and `build.py --gba /nonexistent --out build/nogba.gb`).

@@ -6,8 +6,8 @@ rows, build.py bs_dos), the texts ($0A between rows, 0 at the end) from $4200.""
 import battle, data, ui
 
 BSD_BANK = 118
-BSD_BANK2 = 119                                 # (the Dawn of Souls page's entries)
-BSD_MORE = {BSD_BANK: [117], BSD_BANK2: [123]}  # (where each spills over)
+BSD_BANK2 = 216                                 # (the Dawn of Souls page's entries)
+BSD_MORE = {BSD_BANK: [117], BSD_BANK2: [217]}  # (where each spills over; 119-215: the post-game's banks)
 COLS, VCOL, ROWS, MAXLEN = 18, 9, 13, 320       # text columns 1-18; values from column 10 (offset 9); 13 rows
 AILS = ['Death', 'Stone', 'Poison', 'Blind', 'Numb', 'Sleep', 'Mute', 'Confuse']    # FF1's ailment bits 0-7
 # FF1's battles met by talking (no domain, no floor tile): their places (the project's place names)
@@ -79,10 +79,11 @@ def blocks(img, e, places):
             ps = (1 - pm) * rec[1] / 129
             nm = {x: strtab_get(img, 0x7400, 0x42 + x).strip() for x in ab}
             base = dict(nm)
-            for x in ab:                                # (one name, different effects: Glare(Stone), ...)
+            for x in dict.fromkeys(ab):                 # (one name, different effects: Glare(Stone), ...;
+                                                        #   a skill listed twice tagged once)
                 if len({img[0x1900 + 8 * (0x42 + y):0x1900 + 8 * (0x42 + y) + 5] for y in ab if base[y] == base[x]}) > 1:
                     r = img[0x1900 + 8 * (0x42 + x):0x1900 + 8 * (0x42 + x) + 8]
-                    eff = [AILS[b] for b in range(8) if r[1] >> b & 1] if r[4] == 3 else ['Damage']
+                    eff = [AILS[b] for b in range(8) if r[1] >> b & 1] if r[4] == 3 else ['Dmg']
                     nm[x] = nm[x] + battle.enc('(%s)' % '/'.join(eff))
             act.append(order('Skills', ps, [nm[x] for x in ab]))
     if act:
@@ -102,7 +103,12 @@ def order(label, p, names):
     one = len(set(names)) == 1
     rows = []
     for i, n in enumerate(names[:1] if one else names):
-        r = b' ' + (b' ' if one else battle.enc('%d' % (i + 1))) + (n if n[:1] < b' ' else b' ' + n)
+        lead = b' ' + (b' ' if one else battle.enc('%d' % (i + 1)))
+        r = lead + (n if n[:1] < b' ' else b' ' + n)
+        k = n.find(battle.enc('('))
+        if len(r) > COLS and k > 0:                     # (a name with its effect too long for the row: the
+            rows.append(lead + b' ' + n[:k])             #   effect on the next, under the name)
+            r = b'   ' + n[k:]
         assert len(r) <= COLS, r
         rows.append(r)
     return [head] + rows

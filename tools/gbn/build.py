@@ -170,7 +170,7 @@ def bs_dos(rom):
     first: its data, domain, graphics, silhouette and Super Game Boy banks, its id there, the fiend picture's
     first cell, the shrine (BS_DN 0 without the GBA ROM: no page)"""
     import postgame, pgbattle
-    out = ['section bank 107, $6C00', 'bs_dtab:']
+    out = ['section bank 107, $6820', 'bs_dtab:']          # (8 bytes a monster, up to 92: free to $6AFF)
     if not postgame.GBA_PATH:
         return '\n'.join(['BS_DN = 0'] + out + ['            ds 8']) + '\n'
     t = [None] * pgbattle.DOS_N

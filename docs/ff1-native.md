@@ -1399,3 +1399,11 @@ one reaches parity, so the owner can keep playing).
       load does (`ng_in`). The intro no longer starts from a white frame.
     - Checked in SameBoy (Color / DMG / SGB) with the strict Lot Check checker and the VRAM checker: 0 from power-on through
       every path above; the SGB border in mGBA.
+79. Owner (2026-12-03): "Rebuild with DoS data." (the Dawn of Souls GBA ROM, SHA-1 as gba.py expects, put in `roms/`).
+    - The build with it failed where items 76-77 had only been built without it: the Bestiary's Dawn of Souls entries
+      and the Strategy pages sat in the post-game's banks (now 216-217 and 220+), `bs_dtab` grew into code at 107:$6C08
+      (now at $6820), and the skill rows met a skill listed twice and effect tags too long for 18 columns (tagged once,
+      "(Dmg)", a long tag on the row under its name, e.g. Earth Plant's "Poison Gas / (Stone)").
+    - Checked in SameBoy (Color, DMG; strict checker and VRAM checker 0): the Bestiary code, FF1's and the Dawn of
+      Souls page (66 monsters, each entry's data pages), Strategy pages; the build without the GBA ROM unchanged.
+    - Known: a 15-letter name ("Yamatano Orochi") touches the header's page count ("1/2").
