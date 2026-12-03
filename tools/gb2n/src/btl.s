@@ -2031,8 +2031,9 @@ bt_acts:    xor a
             jr nz, .nx
             ld a, $18                       ; Won the battle!!
             ld [b_msgq], a
-            FAR BTL2_BANK, bs_msgq
+            FAR BTL2_BANK, bs_msgk
             call bt_rows2
+            FAR BTL2_BANK, bs_vdance        ; (0C/ABDF: the victory song and poses)
             call bt_save
             ld a, 1
             ld [b_end], a

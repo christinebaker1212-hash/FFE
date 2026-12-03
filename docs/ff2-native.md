@@ -913,3 +913,16 @@ Audit of FF2's code against the list (status before this work; "has" = already i
     `win` now marks the rows it covers in that case (`vw_dt0` / `vw_dt1`) and they are always drawn.
 - Checked: Items, Equip (pages, two descriptions in a row), armour and item shops' buy / sell lists on Color and
   DMG; the 25-screen menu tour pixel-identical; strict checker 0 on Color / DMG / SGB.
+
+### Owner's report (2026-12-03): no victory music; members snap back after a command
+- Victory as FF2 (0C/ABDF -> 0B/ADBF, "characters run off-screen"): after "You won!" the window stays up while
+  FF2's victory song plays (0B/9309, song $15) and every member not dead or stone takes the victory pose (5) and
+  back (pose xor 4) three times, 24 frames apart; then the gil / growth / items messages as before
+  (`btl2.s` bs_vdance, bs_msgk: the message without bringing the party window back).
+- A member who stepped forward to choose a command now walks back 2 px a frame in the walking pose (as FF2's
+  0B/A512 moves), after the command and after its action; it jumped back to its place before (`bs_back`).
+- Checked with the Land Turtle (HP poked low) on Color, plain Game Boy and SGB: song request, poses, window
+  kept; strict checker 0 on all three.
+- Test harness note: the scratch SameBoy runner had been given model names SameBoy does not know ("dmg",
+  "GameBoy"), which run as a Color; the item-description and shop checks above were redone on a real Game Boy /
+  Super Game Boy model (pictures right, strict checker 0).

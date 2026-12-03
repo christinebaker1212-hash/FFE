@@ -1986,7 +1986,55 @@ bs_step:    ld [bs_i], a
             dec b
             jr nz, .l
             ret
-bs_back:    ld [bs_i], a
+bs_back:    ld b, a                         ; (walks back, 2 px a frame, as FF2's 0B/A512 moves;
+            ld e, a                         ;   it jumped back before: owner, 2026-12-03)
+            ld d, 0
+            ld hl, c_pose
+            add hl, de
+            ld a, [hl]
+            cp 8
+            ld a, b
+            jr z, .snap
+            push bc
+            call bs_basex
+            pop bc
+            ld c, a                         ; B = member, C = its place
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            cp c
+            ld a, b
+            jr nc, .snap
+            ld hl, c_pose                   ; the walking pose
+            add hl, de
+            ld [hl], 2
+            ld [bs_i], a
+            push bc
+            call bs_ptile
+            pop bc
+.l:         ld e, b
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            add a, 2
+            cp c
+            jr c, .mv
+            ld a, c
+.mv:        ld [hl], a
+            push bc
+            call bs_sprites                 ; (it counts in bs_i: the member stays in B)
+            call wait_frame
+            pop bc
+            ld e, b
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            cp c
+            jr c, .l
+            ld a, b
+.snap:      ld [bs_i], a
             call bs_basex
             ld c, a
             ld a, [bs_i]
@@ -2441,11 +2489,12 @@ bs_msg1:    push af
             ld b, 32
             jp bs_wait                      ; (the actions follow: their messages replace it)
 ; the queue's messages, one after another (0C/AB0D), then the idle windows
-bs_msgq:    call bs_mwin
+bs_msgq:    call bs_msgk
+            jp bs_party
+bs_msgk:    call bs_mwin                    ; (the window kept: "You won!" through the victory poses)
             xor a
             ld [bs_qln], a
-            call bs_queue
-            jp bs_party
+            jp bs_queue
 bs_wait:    push bc
             call wait_frame
             pop bc
@@ -2940,6 +2989,57 @@ bs_runoff:  ld b, 12
             dec b
             jr nz, .l
             ret
+
+; ---- the party's victory (0B/ADBF, after "You won!"): FF2's victory song (0B/9309), the able members'
+; victory pose (5) and back (pose xor 4) three times 24 frames apart; then their poses by status again
+bs_vdance:  ld hl, BD_SONGS + 3
+            ld a, BD11
+            call far_byte
+            ld [MZ + $E0], a
+            ld bc, $0005
+            call .pose
+            ld a, 3
+.r:         push af
+            ld b, 24
+.w:         push bc
+            call wait_frame
+            pop bc
+            dec b
+            jr nz, .w
+            ld bc, $FF04
+            call .pose
+            pop af
+            dec a
+            jr nz, .r
+            jp bs_sall
+; every member not dead or stone (FF2: status pose < 3): pose = (pose & B) xor C, shown
+.pose:      xor a
+.p:         ld [bs_i], a
+            push bc
+            call ent
+            ld de, 8
+            add hl, de
+            ld a, [hl]
+            pop bc
+            and $C0
+            jr nz, .pn
+            ld a, [bs_i]
+            ld e, a
+            ld d, 0
+            ld hl, c_pose
+            add hl, de
+            ld a, [hl]
+            and b
+            xor c
+            ld [hl], a
+            push bc
+            call bs_ptile
+            pop bc
+.pn:        ld a, [bs_i]
+            inc a
+            cp 4
+            jr nz, .p
+            jp bs_sprites
 
 ; ---- victory messages ---------------------------------------------------------------------------
 ; HL = gil found: "<n> Gil obtained" (05/A4C8)
