@@ -15,7 +15,7 @@ Bank layout:
 VRAM: tile ids 128-255 ($8800-$8FFF) are shared by both screens; ids 0-127 are the screen's own
 pool, at $8000 (LCDC bit 4 set) or $9000 (clear); maps $9800 / $9C00 (bit 3). A screen is built
 in the hidden half and shown by one LCDC write (src/ui.s)."""
-import os, sys, json
+import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb')); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -39,7 +39,7 @@ BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/b
 TITLE = 14                                            # the game's start (src/title.s)
 VEH = 15                                              # vehicles (src/veh.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
-ROM_BANKS = 64
+ROM_BANKS = 256                                       # 4 MB on MBC5, as FF1 (owner, 2026-12-03: room); 64+ unused yet
 TT_BANK = 60                                          # the title screen's art (tools/gbtitle)
 RF_BANK = 63                                          # the towns' reflection (src/refl.s)
 WA_CGB, WA_DMG = 61, 62                               # the world map's water: copy lists, the routine at $7C00
@@ -463,6 +463,15 @@ def main():
     open(out[:-3] + '.lab', 'w').write(''.join('%04x %s\n' % (v, n) for n, v in sorted(r.labels.items(), key=lambda x: x[1])
                                                if isinstance(v, int) and 0xC000 <= v < 0x10000))
     if tk_unknown: print('people routines not written yet: %d' % len(tk_unknown))
+    empty = [b for b in range(ROM_BANKS) if img[b * 0x4000:(b + 1) * 0x4000].count(0xFF) == 0x4000]
+    if os.environ.get('GB2N_SPACE'):                           # room left: runs of 64+ filler bytes per bank
+        tot = 0                                                #   (approximate: $FF data counts as free)
+        for b in range(ROM_BANKS):
+            free = sum(len(m) for m in re.findall(rb'\xff{64,}', img[b * 0x4000:(b + 1) * 0x4000]))
+            tot += free
+            if b not in empty: print('space bank %3d: %5d free' % (b, free))
+        print('space total: %d KB free of %d KB' % (tot // 1024, ROM_BANKS * 16))
+    print('ROM %d banks: %d empty, the last used %d' % (ROM_BANKS, len(empty), max(b for b in range(ROM_BANKS) if b not in empty)))
     print('wrote %s (%d KB), bank 0 %d bytes, bank 1 %d bytes; field: %s, banks %d-%d' % (out, len(img) // 1024, len(r.banks[0]), len(r.banks.get(1, b'')), fst, FDATA_FIRST, fnext - 1))
 
 

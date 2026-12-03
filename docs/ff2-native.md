@@ -970,3 +970,15 @@ Audit of FF2's code against the list (status before this work; "has" = already i
     without a jump.
 - Checked in SameBoy: throne room, a town (map 5) and the world map, Color / plain Game Boy / SGB; return to the
   field after the battle (scroll, sprites, music, STAT restored); strict checker 0 on all three.
+
+### Owner's request (2026-12-03): a 4 MB ROM, as FF1
+- FF2 was already on MBC5 (cartridge type $1B: MBC5 + RAM + battery, from the start); what was small was the ROM:
+  1 MB (64 banks, every one in use). It is now 4 MB (256 banks, header size code 7), as FF1 (`build.py`
+  ROM_BANKS). Banks 64-255 are empty: 192 banks, 3 MB for new data and code.
+- Nothing in the code limited banks to 64: every bank switch writes the whole number to MBC5's low bank register
+  (`MBC5_BANKL`, banks 0-255; the high register is only for 256+), and no bank number is stored in 6 bits (the
+  `and $3F` sites are map coordinates and NES colours).
+- `build.py` now prints how many banks are empty and the last one used; env `GB2N_SPACE=1` lists the room left in
+  each used bank (runs of 64+ filler bytes).
+- Checked in SameBoy: the full ROM boots through the title, prologue and New Game to name entry, and a field
+  battle from the world map returns to the field, on Color, plain Game Boy and SGB; strict checker 0 on all three.
