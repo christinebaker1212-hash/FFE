@@ -926,3 +926,23 @@ Audit of FF2's code against the list (status before this work; "has" = already i
 - Test harness note: the scratch SameBoy runner had been given model names SameBoy does not know ("dmg",
   "GameBoy"), which run as a Color; the item-description and shop checks above were redone on a real Game Boy /
   Super Game Boy model (pictures right, strict checker 0).
+
+### Owner's request (2026-12-03): monsters flash when they act (as FF1's port / Dawn of Souls)
+- A monster about to act flashes after its first message line, before its attack: a white silhouette and the
+  picture in turn, twice, 4 frames each (`fx.s` fx_eflash, from fx_attack for a monster's first target; not for a
+  paralysed or sleeping one, which has no animation).
+  - Color: the monster's cells switched to BG palette 5 (black, then white x 3; a portrait palette the battle
+    does not use) and back to their own attributes; no tiles change.
+  - Plain Game Boy / SGB: each tile of the monster gets a silhouette copy (shade index 3 where it has a pixel,
+    the black index 2 elsewhere) in a tile no cell shows (fx_pool's list, as the death strips use); its cells
+    point at the copies and back. Other monsters of the same kind share those tiles and are not touched. With too
+    few free tiles there is no flash.
+  - Bosses (12 x 12 tiles, too large for the box tables): the Color turns both monster palettes white; the plain
+    Game Boy / SGB set the battlefield's shades to white over black (BGP $30 above the windows' line-95 split;
+    bosses fight alone).
+- Found on the way: with the split on, nothing wrote BGP above line 95 again after the first frame (only a palette
+  update did), so the split's top shades (the boss fade's darker steps too) held for one frame. The V-Blank now
+  sends them every frame while the split is on (`core.s`). The flash keeps the split on until the normal shades
+  are back, since turning it off mid-frame showed the window frame in the flash's shades for a frame.
+- Checked: Grenades (Color: six, the acting one flashes), Sergeants x 4 (plain Game Boy), the White Dragon (Color,
+  plain Game Boy, SGB); strict checker 0 on all three.

@@ -67,10 +67,14 @@ fx_attack:  ld a, 1
             call fx_clr
             ld a, [z_26]
             cp 4
-            jr nc, .t
+            jr nc, .m
             ld a, [z_2B]
             and a
             call z, fx_swing
+            jr .t
+.m:         ld a, [z_2B]                    ; (a monster: it flashes first)
+            and a
+            call z, fx_eflash
 .t:         call fx_target
             call fx_clr
             call fx_bg0
@@ -3573,6 +3577,249 @@ fx_rsh:     and a
             jp nz, .r
             ret
 .back:      ret                             ; (nothing: shared tiles were never changed)
+; ---- a monster about to act flashes (owner, 2026-12-03: as FF1's GB port / Dawn of Souls): a white
+; silhouette and the picture in turn, twice, 4 frames each. The Color: its cells in palette 5 (black,
+; white x 3: a portrait palette, unused in battle); the plain Game Boy / SGB: its cells moved to
+; silhouette copies of their tiles from the pool (none when the pool is short; the tiles themselves
+; never change). Bosses: the Color turns their palettes white in turn; the plain Game Boy / SGB the
+; battlefield's shades (BGP above the windows: bosses fight alone)
+fx_eflash:  ld a, [z_26]
+            sub 4
+            ld [fx_ds], a
+            ld e, a
+            ld d, 0
+            ld hl, b_cls
+            add hl, de
+            ld a, [hl]
+            cp 9
+            jp nc, .boss
+            call fx_dbox
+            call fx_dread
+            ldh a, [is_cgb]
+            and a
+            jr nz, .cg
+            call fx_pool
+            call fx_esil
+            ret c
+            jr .go
+.cg:        ld de, pal_buf + 8 * 5
+            ld a, $0F
+            FAR BTL2_BANK, bs_rgb
+            call .wh
+            call pal_upd
+            call wait_frame
+.go:        ld b, 2
+.l:         push bc
+            ld a, 1
+            call fx_eput
+            ld a, 4
+            call fx_wait
+            xor a
+            call fx_eput
+            ld a, 4
+            call fx_wait
+            pop bc
+            dec b
+            jr nz, .l
+            ret
+.boss:      ldh a, [is_cgb]
+            and a
+            jr nz, .bc
+            ld b, 2                         ; (the plain Game Boy / SGB: the battlefield's shades
+.dl:        push bc                         ;   white over black, BGP $30 above the windows)
+            ld a, $30
+            call fx_btop
+            call pal_upd
+            ld a, 4
+            call fx_wait
+            ld a, [fx_dmgb]                 ; (the split kept: turned off mid-frame, the windows
+            ld [dmg_b0], a                  ;   would show the flash's shades for a frame)
+            call pal_upd
+            ld a, 4
+            call fx_wait
+            pop bc
+            dec b
+            jr nz, .dl
+            ld a, [fx_dmgb]
+            jp fx_btop
+.bc:        ld b, 2
+.bl:        push bc
+            ld de, pal_buf + 8 * BS_PALA + 2
+            call .wh
+            ld de, pal_buf + 8 * BS_PALB + 2
+            call .wh
+            call pal_upd
+            ld a, 4
+            call fx_wait
+            ld a, [b_pal]
+            ld de, pal_buf + 8 * BS_PALA
+            FAR BTL2_BANK, bs_bgpal
+            ld a, [b_pal + 1]
+            ld de, pal_buf + 8 * BS_PALB
+            FAR BTL2_BANK, bs_bgpal
+            call pal_upd
+            ld a, 4
+            call fx_wait
+            pop bc
+            dec b
+            jr nz, .bl
+            ret
+.wh:        ld a, $30                       ; three colours white at DE
+            FAR BTL2_BANK, bs_rgb
+            ld a, $30
+            FAR BTL2_BANK, bs_rgb
+            ld a, $30
+            FAR BTL2_BANK, bs_rgb
+            ret
+; the box's cells: A = 1 the silhouette, 0 the picture (fx_dread's tiles / attributes)
+fx_eput:    ld [fz + 8], a
+            xor a
+.r:         ld [fz + 2], a
+            ld c, 0
+.c:         push bc
+            call fx_didx
+            ld a, [hl]
+            cp BS_MBLANK
+            jr z, .n
+            ld b, a                         ; B = the tile, E = its attribute (the Color) / copy
+            ld de, $48
+            add hl, de
+            ld e, [hl]
+            ldh a, [is_cgb]
+            and a
+            jr nz, .cg
+            ld a, [fz + 8]
+            and a
+            jr z, .dt
+            ld b, e
+.dt:        ld a, [fz + 2]
+            call fx_dcell
+            ld a, b
+            call fx_vwr
+            jr .n
+.cg:        ld b, e
+            ld a, [fz + 8]
+            and a
+            jr z, .ca
+            ld a, e
+            and $F8
+            or 5
+            ld b, a
+.ca:        ld a, [fz + 2]
+            call fx_dcell
+            ld a, 1
+            ldh [rVBK], a
+            ld a, b
+            call fx_vwr
+            xor a
+            ldh [rVBK], a
+.n:         pop bc
+            inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .c
+            ld a, [fz + 2]
+            inc a
+            ld hl, fx_dh
+            cp [hl]
+            jr nz, .r
+            ret
+; the plain Game Boy: each tile of the box a silhouette copy from the pool (white, shade index 3,
+; where it has a pixel; black, index 2, elsewhere), the box's copies at fx_w + $48; C: the pool short
+fx_esil:    ld a, [fx_dw]
+            ld b, a
+            ld a, [fx_dh]
+            ld c, a
+            xor a
+.m:         add a, b
+            dec c
+            jr nz, .m
+            ld [fz + 9], a                  ; the box's cells
+            ld b, a
+            ld a, $48
+            call fx_wp
+            ld a, BS_MBLANK
+.i:         ld [hl+], a
+            dec b
+            jr nz, .i
+            xor a
+.k:         ld [fz + 10], a
+            call fx_wp
+            ld a, [hl]
+            cp BS_MBLANK
+            jp z, .nx
+            ld [fz + 11], a                 ; the tile
+            ld a, [fz + 10]
+            add a, $48
+            call fx_wp
+            ld a, [hl]
+            cp BS_MBLANK
+            jp nz, .nx                      ; (it has its copy)
+            ld a, [fx_dn]
+            and a
+            jr z, .short
+            dec a
+            ld [fx_dn], a
+            add a, $90
+            call fx_wp
+            ld a, [hl]
+            ld [fz + 12], a                 ; the copy
+            cp $80
+            call nc, fx_tsum0
+            ld a, [fz + 10]                 ; every cell from here showing the tile: the copy
+            ld c, a
+.j:         ld a, c
+            call fx_wp
+            ld a, [fz + 11]
+            cp [hl]
+            jr nz, .jn
+            ld a, c
+            add a, $48
+            call fx_wp
+            ld a, [fz + 12]
+            ld [hl], a
+.jn:        inc c
+            ld a, [fz + 9]
+            cp c
+            jr nz, .j
+            ld a, [fz + 11]                 ; the silhouette
+            call fx_taddr
+            ld de, rowbuf
+            ld b, 16
+.rd:        call fx_vrd
+            ld [de], a
+            inc hl
+            inc de
+            dec b
+            jr nz, .rd
+            ld hl, rowbuf
+            ld b, 8
+.s:         ld a, [hl+]
+            ld c, a
+            ld a, [hl-]
+            cpl
+            or c
+            ld [hl+], a
+            ld a, $FF
+            ld [hl+], a
+            dec b
+            jr nz, .s
+            ld a, [fz + 12]
+            call fx_taddr
+            ld d, h
+            ld e, l
+            ld hl, rowbuf
+            ld bc, 16
+            call vram_copy
+.nx:        ld a, [fz + 10]
+            inc a
+            ld hl, fz + 9
+            cp [hl]
+            jp nz, .k
+            and a
+            ret
+.short:     scf
+            ret
 ; A = a tile -> A = how many cells of the box (fx_dx .. fx_dh) show it
 fx_inbox:   ld [fz + 5], a
             xor a

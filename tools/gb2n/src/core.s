@@ -246,8 +246,9 @@ vblank:     push af
             ld [vb_lcdc], a
             ld a, [gr_next]                 ; (the new screen's gradient with it)
             ld [gr_cur], a
-.nf:        ld a, [pal_pend]
-            and a
+.nf:        ld a, [pal_pend]                ; (the plain Game Boy's battle split: BGP above line 95
+            ld hl, dmg_spl                  ;   written again each frame, line 95 changed it)
+            or [hl]
             call nz, pal_send
             call gr_frame
             ld hl, frames
