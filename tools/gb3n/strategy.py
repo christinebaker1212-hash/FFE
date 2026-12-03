@@ -66,6 +66,13 @@ def facts(rom, m):
                 steal=[plain(text.item_name(rom, i)) for i in items[:4] if i])
 
 
+def in_battles(rom):
+    """every monster in any of FF3's 512 battles' monster sets (2E/8000 -> 2E/8400 + 6 set, ids at + 2..5; any
+    slot, a slot of count 0 too: a monster's Summoning Magic calls from its own set, btlmagic.s eff_summon)"""
+    bt, st = rom.b(0x2E, 0x8000, 0x400), rom.b(0x2E, 0x8400, 0x600)
+    return {st[6 * bt[2 * i] + 2 + k] for i in range(512) for k in range(4)}
+
+
 def check(rom, page, m, claims, f):
     for c in [c.strip() for c in claims.split(';') if c.strip()]:
         k, _, v = c.partition(':')
@@ -73,7 +80,8 @@ def check(rom, page, m, claims, f):
               'absorb': lambda: f['absorb'] & EL[v], 'noweak': lambda: not f['weak'],
               'undead': lambda: f['weak'] & 0x80, 'st': lambda: v in f['st'], 'nost': lambda: not f['st'],
               'casts': lambda: v in f['casts'], 'nocast': lambda: not f['casts'],
-              'drop': lambda: v in f['drops'], 'steal': lambda: v in f['steal']}
+              'drop': lambda: v in f['drops'], 'steal': lambda: v in f['steal'],
+              'resistall': lambda: f['resist'] & 0xFE == 0xFE, 'nobattle': lambda: m not in in_battles(rom)}
         if c.startswith('hp='):
             good = f['hp'] == int(c[3:])
         elif c.startswith('hits='):

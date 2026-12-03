@@ -36,7 +36,7 @@ implements them. FF1 and FF2 follow the same rules (prompt: `docs/bestiary-strat
 ## Facts each entry may state, and where they come from (FF3 NES, bank $30 / $10)
 - Weak / resisted / absorbed elements: monster record 30/8000 + 16 id, bytes 5 / 11 (strong, minus the weak
   ones) / 13 bit 0 (absorb the strong ones). Weakness wins over resistance in FF3's damage code.
-- Undead: weak to holy (FF3's own test); healing magic and items hurt them, Raise / Phoenix Tail kill them.
+- Undead: weak to holy (FF3's own test); healing magic and items hurt them, Raise / Phoenix Down (the GB build's name for Phoenix Tail) kill them.
 - What its attacks inflict: byte 10 (bit 0 set: status 2 = paralysis / sleep / confusion / gradual stone).
 - What it casts and how often: the script 30/9200 + 8 x byte 14 (8 entries picked at random) and the rate,
   byte 3, a percent each turn with no HP condition. Script entry $39 is Flame (only when the rate is not 0).
@@ -52,11 +52,15 @@ implements them. FF1 and FF2 follow the same rules (prompt: `docs/bestiary-strat
 ## How it is built and checked
 - Text: `tools/gb3n/strategy_en.py`, one entry per monster: (site page number, FF3 monster id, text, claims).
 - Every entry lists the claims its text relies on (weak:E, resist:E, absorb:E, noweak, undead, st:S, nost,
-  casts:X, nocast, drop:I, steal:I, hp=N / hp<N / hp>N, hits=N). `tools/gb3n/strategy.py` checks all of them
+  casts:X, nocast, drop:I, steal:I, hp=N / hp<N / hp>N, hits=N, resistall, nobattle). `tools/gb3n/strategy.py` checks all of them
   against the user's ROM at build time and stops the build on any mismatch; it also refuses a {Name} the ROM
   does not have and any character the font cannot draw.
 - Layout at build time: the small font, lines of 144 pixels, at most 4 icons a line, pages within the menus'
-  tile pool, breaks after paragraphs or sentences, no lone last line. All 193 entries fit one page each.
+  tile pool, breaks after paragraphs or sentences, no lone last line. All 231 entries (every monster $00-$E6) fit one page each.
+- The 38 the site had no page for (owner, 2026-12-03: "write the 38 missing Strategy pages"): our own words in the same
+  voice, pages 196-233, held to the same rules. Places are named only where sure (the Altar Cave's Land Turtle); five
+  monsters are in no battle's monster set at all (Captain, Phoenix, Hobgoblin, Spriggan, Terrible Dragon: checked by
+  the `nobattle` claim over FF3's 512 battles, slots of count 0 included, as Summoning Magic calls from them) and say so.
 - Data: ROM banks 130-134 (index of 256 x 3 bytes, the element glyphs and palettes, then the pages; with the data
   pages below).
 - In the game (`tools/gb3n/src/bst.s st_page`): A on a met monster's page opens its pages (now "A: Data"

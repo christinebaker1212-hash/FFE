@@ -8,10 +8,28 @@ NES PRG addressing: 8 KB banks; `pa(bank, cpu)` = PRG offset of CPU address cpu 
 B8 = 0x2000
 
 
+# names the Game Boy build changes from the NES translation (owner, 2026-12-03: "you must change
+# Phoenix Tail to Phoenix Down. It is tradition in the US."): the English ROM's own bytes, replaced
+# where they are found (same length, so every table and pointer stays as it is); the NES
+# translation itself (script/ff3) keeps the Japanese's literal name
+GB_NAMES = (('Phoenix Tail', 'Phoenix Down'),)
+
+
 class Rom:
     def __init__(self, path):
         d = open(path, 'rb').read()
-        self.prg = d[16:16 + d[4] * 0x4000]
+        prg = bytearray(d[16:16 + d[4] * 0x4000])
+        from text import ENC
+        for old, new in GB_NAMES:
+            a = bytes(ENC[c] for c in old); b = bytes(ENC[c] for c in new)
+            assert len(a) == len(b)
+            n = 0
+            k = prg.find(a)
+            while k >= 0:
+                prg[k:k + len(a)] = b; n += 1
+                k = prg.find(a, k + len(a))
+            assert n, 'GB_NAMES: %r not found in the English ROM' % old
+        self.prg = bytes(prg)
 
     def pa(self, bank, cpu):
         return bank * B8 + (cpu & 0x1FFF)
