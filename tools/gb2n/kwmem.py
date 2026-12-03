@@ -76,6 +76,27 @@ def groups(rom, links):
     return root
 
 
+def shared(rom, links):
+    """maps reached from the entrances of two named places that are no entrance's own map"""
+    b0 = rom.bank(0)
+    tops = {b0[0x3480 + i] for i in range(64)}
+    reach = {}
+    for i in range(64):
+        m = b0[0x3480 + i]
+        if (i and m == 0) or i not in PLACE:
+            continue
+        seen, st = set(), [m]
+        while st:
+            a = st.pop()
+            if a in seen:
+                continue
+            seen.add(a)
+            st += sorted(b for b in links.get(a, ()) if b not in tops)   # (not into another place)
+        for a in seen:
+            reach.setdefault(a, set()).add(PLACE[i])
+    return sorted(m for m, v in reach.items() if len(v) > 1 and m not in tops)
+
+
 def blob(rom, enc, links):
     root = groups(rom, links)
     names = list(WHO) + [TOWNSPERSON]
@@ -88,6 +109,8 @@ def blob(rom, enc, links):
     for m, e in root.items():
         if e in PLACE:
             where[m] = places.index(PLACE[e]) + 1
+    for m in shared(rom, links):                  # (an interior two towns share, as Palm's and Poft's
+        where[m] = 0                              #   shops: no place of its own, no banner)
     def s32(t):
         b = bytes(enc[c] for c in t)
         assert len(b) < 24, t

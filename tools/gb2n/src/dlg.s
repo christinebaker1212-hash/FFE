@@ -635,6 +635,7 @@ ov_menu:    ld [ov_k], a
             ld a, S_WHITE
             call tx
             call ov_show
+            call fld_spr_fd                 ; (people behind the window hidden)
 .up:        call .hand
 .l:         call wait_frame
             ld a, [pad_new]
@@ -1053,7 +1054,7 @@ dhand:      ld hl, oam_buf + 4 * 36
             bit 1, e
             jr z, .y
             add a, 8
-.y:         add a, 16
+.y:         add a, 16 + HAND_DY
             ld [hl+], a
             ld a, b
             bit 0, e
@@ -1101,6 +1102,7 @@ ov_show:    ld a, [f_ntile]
             ld [vw_cap], a
             ld a, 1
             ld [tk_ov], a
+            ld [f_ovr], a
             ld c, 6                         ; rows 6-10, columns 13-19 -> the BG map
 .r:         ld b, 13
 .c:         push bc
@@ -1181,4 +1183,6 @@ ov_hide:    ld a, [tk_ov]
             ret z
             xor a
             ld [tk_ov], a
-            jp fld_redraw
+            ld [f_ovr], a
+            call fld_redraw
+            jp fld_spr_fd                   ; (people behind it shown again)

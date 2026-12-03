@@ -70,8 +70,7 @@ def door_cells(rom, m, mm, tp):
     for y in range(32):
         for x in range(32):
             c = mm[y][x]
-            if c >= 0x39: continue
-            p = tp[2 * c]
+            p = tp[2 * c]                     # (doors are metatile $3A and the locked $50-$5F)
             if 0x10 <= p < 0x40 and (p & 0x30) >= 0x20: out.append((x, y))
     return out
 
@@ -131,13 +130,17 @@ class Field:
             return pid[(t, p)]
         used = set(range(0x40, 0x80)) | {0x38, 0x16}
         doorp = set()
+        pup, pdn = {}, {}                     # (the palettes above doors and of doors: commonest)
         for m in maps_:
             mm = M.metamap(self.rom, m)
             used |= set(c for r in mm for c in r if c < 0x39)
             for x, y in door_cells(self.rom, m, mm, tp):
-                doorp.add(a[mm[y][x]])
+                d = a[mm[y][x]]
                 up = mm[y - 1][x] if y > 0 else 0x38
-                doorp.add(a[up if up < 0x39 else 0x38])
+                u = a[up if up < 0x39 or up >= 0x40 else 0x38]
+                doorp |= {d, u}
+                pdn[d] = pdn.get(d, 0) + 1
+                pup[u] = pup.get(u, 0) + 1
         corners = bytearray(130 * 4)
         for c in sorted(used):
             for q in range(4):
@@ -146,10 +149,11 @@ class Field:
         for p in sorted(doorp):
             for q, t in enumerate((0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11)):
                 doors[8 * p + q] = get(t, p)
-        p0 = min(doorp) if doorp else 0
-        for q in range(4):                    # (128 / 129: the door halves with the first palette)
-            corners[128 * 4 + q] = doors[8 * p0 + q]
-            corners[129 * 4 + q] = doors[8 * p0 + 4 + q]
+        pu = max(pup, key=pup.get) if pup else 0
+        pd = max(pdn, key=pdn.get) if pdn else 0
+        for q in range(4):                    # (128 / 129: the door's top with the wall's palette
+            corners[128 * 4 + q] = doors[8 * pu + q]      #   above it, its open half with the door's)
+            corners[129 * 4 + q] = doors[8 * pd + 4 + q]
         assert len(pairs) <= NPAIR, 'combo %d: %d tiles' % (k, len(pairs))
         sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
         shades = bytearray(4)                 # (shade -> the colour index giving it through the

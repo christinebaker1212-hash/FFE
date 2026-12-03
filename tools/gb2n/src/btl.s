@@ -305,16 +305,91 @@ bt_main:    ld a, 1                         ; (A held repeats in battle; its cou
             ld a, [b_type]
             cp 1
             jr z, .round                    ; (surprised: no commands)
+            ld a, 1                         ; (cursor sounds only while commands are chosen)
+            ld [menu_snd], a
 .cmd:       FAR BTL2_BANK, bs_command       ; z_9E's command (B: back to the one before)
             ld a, [z_9E]
             cp 4
             jr nz, .cmd
-.round:     FAR BTL2_BANK, bs_cmdoff
+.round:     xor a                           ; (no sounds from presses while the round plays)
+            ld [menu_snd], a
+            FAR BTL2_BANK, bs_cmdoff
             call bt_round
             FAR BTL2_BANK, bs_sall
             ld a, [b_end]
             and a
             jr z, .loop
+            ret
+
+; the formation centred in the battlefield (owner: the monsters' backs were cut off at the left):
+; its columns (b_x: everything placed from them follows) moved so its middle is at NES x 90, the
+; middle of x 20-159 (SCX 20, the party's column right of it), kept within columns 3-19
+bt_centre:  ld bc, $FF00                    ; B = the first column, C = the end
+            ld e, 0
+            ld d, 0
+.l:         ld hl, b_slot
+            add hl, de
+            ld a, [hl]
+            inc a
+            jr z, .n
+            ld hl, b_x
+            add hl, de
+            ld a, [hl]
+            cp b
+            jr nc, .a
+            ld b, a
+.a:         ld hl, b_w
+            add hl, de
+            add a, [hl]
+            cp c
+            jr c, .n
+            ld c, a
+.n:         inc e
+            ld a, e
+            cp 8
+            jr nz, .l
+            ld a, c
+            and a
+            ret z
+            ld a, b                         ; shift = (22 - first - end) / 2 (+ 64: compared
+            add a, c                        ;   unsigned)
+            ld d, a
+            ld a, 22
+            sub d
+            sra a
+            add a, 64
+            ld d, a
+            ld a, 20 + 64                   ; at most 20 - end
+            sub c
+            cp d
+            jr nc, .mx
+            ld d, a
+.mx:        ld a, 3 + 64                    ; at least 3 - first
+            sub b
+            cp d
+            jr c, .mn
+            ld d, a
+.mn:        ld a, d
+            sub 64
+            ret z
+            ld d, a
+            ld e, 0
+.s:         ld hl, b_slot
+            ld c, e
+            ld b, 0
+            add hl, bc
+            ld a, [hl]
+            inc a
+            jr z, .sn
+            ld hl, b_x
+            add hl, bc
+            ld a, [hl]
+            add a, d
+            ld [hl], a
+.sn:        inc e
+            ld a, e
+            cp 8
+            jr nz, .s
             ret
 
 ; B frames
@@ -895,8 +970,9 @@ bt_boss:    xor a
             ld a, c
             ld [b_x], a
             ; fall through
-; 0B/9A97: the slots' copy, monsters remaining
-bt_left:    xor a
+; 0B/9A97: the slots' copy, monsters remaining (the formation centred first)
+bt_left:    call bt_centre
+            xor a
             ld [b_left], a
             ld hl, b_slot
             ld de, b_slot2
@@ -1863,6 +1939,8 @@ bt_acts:    xor a
             ld a, [z_A6]
             and a
             jr nz, .nth
+            call bt_mretgt                  ; (a monster at a fallen member: another member
+            jp nc, .one                     ;   standing, picked as its turn runs)
             call bt_retgt                   ; (Config's Auto Retarget, off by default: another
             jp nc, .one                     ;   standing monster; else FF2's wasted action)
             jr .ne
@@ -2256,6 +2334,95 @@ bt_defeat:  ld hl, btl_recs + 8
             scf
             ret
 .alive:     and a
+            ret
+
+; a monster's single action at a member who fell (or turned to stone) since it chose: a standing
+; member picked at random as its turn runs (owner's rule; FF2 wastes it). Fight: the front row
+; first, as FF2 chooses (0C/A522); the times-targeted count (evasion growth) moves with it.
+; NC: retargeted; carry: a member acting, a monster target, or no member standing
+bt_mretgt:  ld a, [z_26]
+            cp 4
+            ret c
+            GET p_9F, $2B
+            bit 7, a
+            scf
+            ret nz
+            ld [z_4E], a                    ; (the old target)
+            GET p_9F, $2A
+            and a
+            ld d, 0                         ; D = pass: 0 front row only (Fight), 1 any row
+            jr z, .p
+            inc d
+.p:         ld e, 0                         ; E = the standing members' mask
+            ld c, 0
+.l:         ld a, c
+            call ent
+            push de
+            ld de, 8
+            add hl, de
+            pop de
+            ld a, [hl]
+            and $C0
+            jr nz, .n
+            ld a, d
+            and a
+            jr nz, .y
+            ld a, c                         ; (the back row: save page $200 + 64 m + $35 bit 0)
+            rrca
+            rrca
+            and $C0
+            add a, $35
+            ld l, a
+            ld h, high(save_page) + 2
+            bit 0, [hl]
+            jr nz, .n
+.y:         ld a, c
+            call bit_mask
+            or e
+            ld e, a
+.n:         inc c
+            ld a, c
+            cp 4
+            jr nz, .l
+            ld a, e
+            and a
+            jr nz, .pick
+            inc d
+            ld a, d
+            cp 2
+            jr c, .p
+            scf
+            ret
+.pick:      push de                         ; a random one of them
+            ld b, 0
+            ld a, 3
+            call brnd
+            pop de
+            ld c, a
+            call bit_mask
+            and e
+            jr z, .pick
+            ld a, c
+            PUT p_9F, $2B
+            GET p_9F, $2A
+            and a
+            ld hl, b_phit
+            jr z, .h
+            ld hl, b_mhit
+.h:         push hl
+            ld a, [z_4E]
+            ld e, a
+            ld d, 0
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, .h0
+            dec [hl]
+.h0:        pop hl
+            ld e, c
+            add hl, de
+            inc [hl]
+            and a
             ret
 
 ; Auto Retarget (Config, off by default; FF1's option): a single action at a fallen monster goes to

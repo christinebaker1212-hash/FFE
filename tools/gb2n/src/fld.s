@@ -25,6 +25,7 @@ npc:        ds 16 * NPC_N   ; people (FF2's $7500 records: id, flags, dest x, y,
 npc2:       ds 4 * NPC_N    ;   and FF2's $7400 bytes: tile props under, shown, animation speed,
                             ;   movement wait
 npc_tb:     ds NPC_N        ;   their first sprite tile
+f_ovr:      ds 1            ; the choice window (Ask / Learn / Items) is over the map: people under it hidden
 section wram, $C240
 f_strip:    ds 12 * 10      ; a strip of metatiles to draw: BG address, 4 tiles, 4 attributes
 section wram, $DF00
@@ -385,7 +386,17 @@ fld_frame:  call wait_frame
             or b
             cp 8
             ret nz
+            ld a, [f_wld]                   ; (the world map, 0F/C0E7: on foot only, bit 4: the
+            and a                           ;   forests hide the party's lower half)
+            jr z, .np6
+            ld a, [f_veh]
+            cp 1
+            ret nz
             ld a, [f_p44]
+            and $10
+            ld [f_p43], a
+            ret
+.np6:       ld a, [f_p44]
             and 6
             ld [f_p43], a
             ret
@@ -945,6 +956,7 @@ fld_step:   ld a, [f_x]
 .ds:        ld b, 2
 .s1:        ld a, b
 .sp:        ld [f_spd], a
+            and a                           ; (no carry: fld_input reads carry as "a menu was open")
             ret
 
 ; ---- is a person at (f_tx, f_ty)? carry: yes (0F/CC5B: their destination cell, or the cell they
@@ -1267,6 +1279,7 @@ map_load:   call bn_off
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
+            ld [f_ovr], a
             dec a
             ld [f_wtop], a
             ld hl, FD_TPROP                 ; tile properties
@@ -1333,8 +1346,11 @@ map_load:   call bn_off
             db UI_BANK                      ;   tile set overwrites ids $E0-$FE, so a dialogue
             dw shared_load                  ;   after the world map had broken frames)
             call fld_pal
-            ld a, 4                         ; facing down (0F/D0F1)
+            call face_ok                    ; the facing kept through doors, stairs and menus
+            jr z, .fk                       ;   (owner, 2026-12-03; FF2 faces down: 0F/D0F1);
+            ld a, 4
             ld [f_face], a
+.fk:
             ld a, [f_x]                     ; the party's cell: its priority bits; a trigger tile
             add a, 7                        ;   under it (0F/D10B)
             call cmk
@@ -1937,13 +1953,14 @@ fld_pal_w:  ld hl, FD_GPAL                  ; (the world map: the generic palett
             ld de, f_strip
             ld bc, 32
             call memcpy
-fld_pal_c:  xor a
+            jr fp_lead                      ; (palette 3 stays the forests' greens: the Color's
+fld_pal_c:  xor a                           ;   windows have palettes of their own)
             ld [f_strip + 13], a
             ld a, $02
             ld [f_strip + 14], a
             ld a, $30
             ld [f_strip + 15], a
-            ld hl, save_page + $100         ; the leader's colour (00/83A0) -> colours $12, $16
+fp_lead:    ld hl, save_page + $100         ; the leader's colour (00/83A0) -> colours $12, $16
             ld b, 4
 fp_ld:        inc hl
             ld a, [hl-]
@@ -2157,12 +2174,8 @@ fld_sprites: ld hl, oam_buf
             ld d, h
             ld e, l                         ; DE = the frame's 4 (tile, flags)
             pop hl
-            ld a, [f_wld]                   ; (the world map: never behind it, FF2's $43 stays 0
-            and a                           ;   there)
-            ld a, 0
-            jr nz, .pr
             ld a, [f_p43]
-.pr:        ld [f_pri], a
+            ld [f_pri], a
             ld bc, $706C
             xor a
             call spr4
@@ -2217,7 +2230,18 @@ spr4:       ld [f_tb], a
             dec a
             cp c
             jr c, .skip
-            ld a, [f_wbot]                  ; (behind the banner: hidden; 0 no banner)
+            ld a, [f_ovr]                   ; (behind the choice window, screen cells 13-19 x
+            and a                           ;   6-10: NES x >= 137, y 88-134, hidden)
+            jr z, .nov
+            ld a, b
+            cp 137
+            jr c, .nov
+            ld a, c
+            cp 88
+            jr c, .nov
+            cp 135
+            jr c, .skip
+.nov:       ld a, [f_wbot]                  ; (behind the banner: hidden; 0 no banner)
             and a
             jr z, .vis
             dec a
@@ -3187,6 +3211,19 @@ strip_one:  ld [f_vmt], a
             ld a, 1
             jp strip_send
 
+; ---- Z: f_face is one direction (1, 2, 4 or 8), as a load keeps it
+face_ok:    ld a, [f_face]
+            and a
+            jr z, .no
+            cp $10
+            jr nc, .no
+            ld b, a
+            dec a
+            and b
+            ret
+.no:        or 1
+            ret
+
 ; ---- the world map (0F/C832): its tile properties, tile set, palettes, the party, the view, song 4
 wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's colours)
             call sgb_map
@@ -3281,8 +3318,11 @@ wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's col
             ld [f_props + 4], a
             ld [f_props + 5], a
             call fld_pal_w
+            call face_ok                    ; (the facing kept, as on the maps)
+            jr z, .fk
             ld a, 4
             ld [f_face], a
+.fk:
             xor a
             ld [f_p43], a
             ld [f_p44], a

@@ -158,7 +158,7 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             call pal_upd
             ld a, $E3                       ; LCD on: window map $9C00, BG tiles $8800 mode
             ldh [rLCDC], a
-            ld a, 1
+            xor a                           ; (cursor sounds: on while commands are chosen, btl.s)
             ld [menu_snd], a
             ld a, [gr_next]
             ld [gr_cur], a
@@ -1970,10 +1970,11 @@ bs_step:    ld [bs_i], a
             ret z
             ld [hl], 2
             call bs_ptile
+            ld a, [bs_i]                    ; (C = the member: bs_sprites counts in bs_i)
+            ld c, a
             ld b, 4
 .l:         push bc
-            ld a, [bs_i]
-            ld e, a
+            ld e, c
             ld d, 0
             ld hl, c_x
             add hl, de
