@@ -792,3 +792,32 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   and fades back (`shop.s` `inn_run`).
 - Checked with the strict SameBoy checker, 0 faults on Color, plain Game Boy and Super Game Boy, through: New Game →
   the opening battle → Altair → the main menu; the file screen; Extras → back to the title; the inn.
+
+### Owner's report (2026-12-03): battle, field, water
+- Battle: a monster whose chosen member fell (or turned to stone) before its turn picks a standing member as the
+  turn runs (`btl.s` `bt_mretgt`; Fight: the front row first, as FF2 chooses; the times-targeted count for evasion
+  growth moves with it). Checked: three members felled mid-round, the bomb that had chosen one of them hit Minwu.
+  Party members no longer drift forward while commands are chosen (`btl2.s` counts the member in `bs_i`); button
+  presses during attacks make no cursor sounds (the sounds are on only while commands are chosen). Formations are
+  centred in the monster area (`bt_centre`), so no monster's back is cut off at the left edge.
+- Menus: the hand's finger points at the text's middle on every menu, overlay windows included.
+- Field: people standing under the Ask / Learn / Items window are hidden while it is over the map (`f_ovr`, screen
+  cells 13-19 x 6-10). The facing is kept through doors, stairs and menus (`face_ok`); the door tiles no longer
+  turn into stone; interiors shared between towns show no town name. The world map: holding B (dash) no longer
+  blinks the screen black or stops the party; palette 3 stays the forests' greens (no blue trees, no grey sand: the
+  leader's colour goes to the sprite palette only); the forests hide the party's lower half on foot (FF2's 0F/C0E7).
+- The world map's sea and rivers move as FF1's (`fdata.py` `world_water`, lists made at build time from the user's
+  ROM in the water banks WA_CGB / WA_DMG; copied in V-Blank and H-Blanks, `wa_tick` every frame).
+- The towns' water moves as FF1's in every town whose tile set has FF2's town water (maps 5, 6, 7, 8, 10, 11, 12,
+  64; `town_water`: 32 steps of the water, its shadowed edge and corner, a step every 8 frames); the plain Game Boy
+  shades that water light grey with white specks so it shows against the paths.
+- The party's reflection in the towns' water, as FF1's (`src/refl.s`, bank RF_BANK): the leader's four tiles mirrored
+  below its feet, each pixel shown only over water (a water flag per metatile quarter, made at build time), the far
+  row wavering a pixel; the Color blends the leader's palettes half way to the water (OBJ 5 / 6), the plain Game Boy
+  and Super Game Boy draw it a shade lighter. Speed (0 lost frames on the plain Game Boy, measured against a build
+  without it): the flipped / lighter tiles are made only when the pose changes (cached under the battle's zero page,
+  `rf_base`), each frame only the clip is remade when it changes, and the tiles are copied in V-Blank into the
+  second of two tile sets ($70-$73 / $74-$77) which is shown once whole. Hidden behind the dialogue window like the
+  people; rebuilt after menus and battles (the map loader resets it).
+- Checked: strict SameBoy checker 0 on Color, plain Game Boy and Super Game Boy (walking over Paloom's bridges and
+  canals, a menu round trip, talking); walking speed equal to the build without reflections on both systems.
