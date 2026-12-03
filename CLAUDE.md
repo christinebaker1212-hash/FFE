@@ -1477,6 +1477,8 @@ playing on through the title, FINAL / FANTASY I sliding in, New Game / Continue)
 Continue shows "Extras" alone; the rule for all three games is in that doc); Continue fades as every screen.
 Then (item 79): the build with the Dawn of Souls ROM fixed (the Bestiary pages' banks / table had only been built
 without it); build both ways before calling a change done (docs/gb-lessons.md).
+Then (item 80): the title's hand back in its own colours on the Color (FINAL's letters moved to OBJ palette 4);
+volume steps no longer split by interrupts (brief wrong levels at note ends, all screens).
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

@@ -1407,3 +1407,17 @@ one reaches parity, so the owner can keep playing).
     - Checked in SameBoy (Color, DMG; strict checker and VRAM checker 0): the Bestiary code, FF1's and the Dawn of
       Souls page (66 monsters, each entry's data pages), Strategy pages; the build without the GBA ROM unchanged.
     - Known: a 15-letter name ("Yamatano Orochi") touches the header's page count ("1/2").
+80. Owner (2026-12-03): "Cursor looks strange" (the title's hand a white blob on the Color) and "prelude music for some
+    reason sounds different than usual, like the ends of notes are being held different".
+    - The hand uses OBJ palette 3, and the title had set palette 3 to all white for FINAL's letters. FINAL now uses OBJ
+      palette 4 (`src/title.s` `tt_load`, attribute $14); the plain Game Boy was not affected.
+    - Music: in SameBoy the new prologue / title prelude writes the same registers, with the same tick timing, as the old
+      title's (both builds logged frame by frame). What was found: a volume step can be cut by an interrupt
+      (about 0.3 % of steps, old and new builds alike, more often on screens with line interrupts). A step down on the
+      Color is $F7 then $F8 (the first write inverts the level); on the plain Game Boy it is up to 15 $F8 adds. A handler
+      between them plays the inverted or an in-between level for its length, at the quiet end of a note. The step writes,
+      and the volume + restart pair of a note start, now run with interrupts off (`vol_low` di, `ei` after the writes,
+      `.vr`); interrupted steps 15 -> 0 over the same run. The wait for the Color's low output phase still runs with
+      interrupts on.
+    - Checked in SameBoy (Color, DMG; strict checker and VRAM checker 0) from power-on to the title and New Game; the build
+      without the GBA ROM too.

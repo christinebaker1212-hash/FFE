@@ -166,6 +166,12 @@ Color only" screen on older systems.
   a row counter overflowing at 36 tiles).
 
 ## Music: check the engine and the sound hardware separately (2026-11-22)
+- **Multi-write register steps must not be split by an interrupt (2026-12-03).** A zombie-mode step down
+  is $F7 then $F8 on a Color (the first write inverts the level) and up to 15 $F8 adds on a plain Game Boy;
+  if the music runs with interrupts on, a line / V-Blank handler between the writes plays the wrong level
+  for its whole length (FF1: 0.3 % of steps, at the quiet ends of notes). Wrap each group in di / ei.
+  Find it with the watch core over $FF00-$FF7F: any other I/O write between a group's writes is a handler.
+  sbsh's `--model` takes SameBoy's names ("Game Boy", "Game Boy Color"); "dmg" silently runs a Color.
 - **Engine first, exactly:** run the game's own music code (6502, from the ROM) in py65 from the
   GB engine's RAM state at a frame and compare the next frames' channel RAM and register values
   (FF1: every song, fresh and after the town theme: identical). Audio comparisons cannot prove

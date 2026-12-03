@@ -7,8 +7,8 @@
 ; the only way into the Extras (owner). The art and its layout: tools/gbtitle, laid out by
 ; build.py title_source in this bank from $6000 (TT_*).
 ; BG tiles: the title's in $8800 mode (0-127 at $9000, the rest at $8800), on the Color in VRAM
-; bank 0 with palette 0; FINAL's sprite tiles at $8040 (tiles 4-51), OBJ palette 3 (Color; scr_open
-; and the map loads set palettes 0-3 again) / OBP1 (kept and put back).
+; bank 0 with palette 0; FINAL's sprite tiles at $8040 (tiles 4-51), OBJ palette 4 (Color; palette 3
+; is the hand's: white there made it a blob, owner 2026-12-03) / OBP1 (kept and put back).
 
 section wram, $CCEB                         ; (free: rammap.py)
 tt_k:       ds 1                            ; the hand: 0 New Game, 1 Continue, 2 Extras
@@ -278,7 +278,7 @@ tt_load:    xor a
             ld a, $80
             ld b, 8
             call pal_blk
-            ld a, $98                       ; OBJ palette 3: white (FINAL's letters)
+            ld a, $A0                       ; OBJ palette 4: white (FINAL's letters)
             call ocps_w
             ld b, 4
 .ow:        ld a, $FF
@@ -394,7 +394,7 @@ tt_frame:   ld e, a
             add a, a
             add a, 4
             ld [hl+], a
-            ld a, $13                       ; (OBJ palette 3 / OBP1)
+            ld a, $14                       ; (OBJ palette 4 / OBP1)
             ld [hl+], a
             inc b
             ld a, b

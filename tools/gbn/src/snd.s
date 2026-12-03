@@ -977,6 +977,7 @@ vol_apply:  ld c, 0
             ldh [c], a
             ldh [c], a
             ldh [c], a
+            ei                              ; (vol_low: di)
             ret
 .pr:        ld [hl], d
             ld [hl], e
@@ -1038,6 +1039,7 @@ vol_apply:  ld c, 0
             ld [hl], e
             nop
             nop
+            ei                              ; (vol_low: di)
             ret
 .vs:        ld a, b
             ld [de], a
@@ -1054,14 +1056,16 @@ vol_apply:  ld c, 0
             ld a, b
             swap a
             or $08
-            ld [hl+], a
-            inc l
+            di                              ; (the volume and the restart together: a zombie
+            ld [hl+], a                     ;   write to a playing note, held by an interrupt,
+            inc l                           ;   changed its level meanwhile)
             ld [hl], d
+            ei
             ret
 ; a Color: wait (briefly) for channel C's output to be 0, so the writes are not heard
 vol_low:    ldh a, [is_cgb]
             and a
-            ret z
+            jr z, .d
             push bc
             ld a, c
             and a
@@ -1076,7 +1080,9 @@ vol_low:    ldh a, [is_cgb]
             dec b
             jr nz, .q
 .x:         pop bc
-            ret
+.d:         di                              ; (the writes that follow with no interrupt between:
+            ret                             ;   a handler between $F7 and $F8 played the inverted
+                                            ;   level meanwhile: note ends changed, owner 2026-12-03)
 ; pulse C silenced as the NES's $4015 does: volume 0 with the DAC on (turning it off moves the
 ; output level: a pop), muted until its next note
 sq_silence: ld a, c
