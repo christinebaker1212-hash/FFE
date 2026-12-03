@@ -999,6 +999,8 @@ item_menu:  xor a
             jr nz, .lb
             bit 0, a
             jp nz, it_use
+            bit 2, a                        ; SELECT: the item's description (idesc.s)
+            jr nz, .sel
             and $C0
             jr z, .l
             ld b, a
@@ -1031,6 +1033,14 @@ item_menu:  xor a
 .rd:        call it_draw
             call scr_upd
             jr .l
+.sel:       ld a, [it_cur]
+            ld e, a
+            ld d, 0
+            ld hl, it_box
+            add hl, de
+            ld a, [hl]
+            call id_item
+            jp .l
 .lb:        xor a                           ; B: back to the commands
             ld [it_inl], a
             ld a, [it_desc]

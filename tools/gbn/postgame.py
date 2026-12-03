@@ -816,9 +816,10 @@ def text_source():
 # Dawn of Souls English. Effects of the consumables (FINAL FANTASY wiki) as FF1's spells or our routines:
 # (name, Dawn of Souls item number, battle magic (FF1 spell or our $5C-$5F; None: not in battle), MP effect in
 # battle (md_mp: 1 a charge a level, 2 two, 3 all, 4 everyone's all, 5 all and HP), field use)
+# (Phoenix Down: no battle spell: FF1's Raise does nothing in battle, so it is used from the menu only; 2026-12-03)
 NEW_CONS = [('Hi-Potion', 1, 0x5C, 0, 'hp'), ('X-Potion', 2, 48, 0, 'hpfull'), ('Ether', 3, 0x5E, 1, 'ether'),
             ('Turbo Ether', 4, 0x5E, 2, 'ether2'), ('Dry Ether', 5, 0x5E, 3, 'etherx'),
-            ('Elixir', 6, 48, 5, 'elixir'), ('Megalixir', 7, 0x5F, 4, 'mega'), ('Phoenix Down', 8, 33, 0, 'life'),
+            ('Elixir', 6, 48, 5, 'elixir'), ('Megalixir', 7, 0x5F, 4, 'mega'), ('Phoenix Down', 8, None, 0, 'life'),
             ('Remedy', 9, 0x5D, 0, 'cure'), ('Eye Drops', 12, 8, 0, None), ('Echo Grass', 13, 27, 0, None),
             ('Emergency Exit', 14, None, 0, 'exit'), ("Spider's Silk", 18, 15, 0, None),
             ('White Fang', 19, 31, 0, None), ('Red Fang', 20, 20, 0, None), ('Blue Fang', 21, 22, 0, None),
@@ -917,7 +918,11 @@ def pgbattle_spell(s):
     """a Dawn of Souls weapon / armour spell byte -> FF1's (spell number + 1; 0 none)"""
     import pgbattle
     f = pgbattle.gba_spell(s) if s else None
-    return f + 1 if f is not None else 0
+    if f in FIELD_ONLY: f = None                    # (no battle effect in FF1's data: "Ineffective" in battle, so
+    return f + 1 if f is not None else 0            #   none: the Sage's Staff's Raise; owner, 2026-12-03)
+
+
+FIELD_ONLY = (33, 38, 40, 41, 56)  # FF1 spells with no battle effect (Raise, Teleport, Stona, Escape Teleport, Arise)
 
 
 USES = [None, 'hp', 'cure', 'ether', 'mega', 'apple5', 'hpfull', 'ether2', 'etherx', 'elixir', 'life', 'exit',

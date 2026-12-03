@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: the build with the Dawn of Souls ROM)
+# GB port status (last updated 2026-12-03: item descriptions on SELECT)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1479,6 +1479,9 @@ Then (item 79): the build with the Dawn of Souls ROM fixed (the Bestiary pages' 
 without it); build both ways before calling a change done (docs/gb-lessons.md).
 Then (item 80): the title's hand back in its own colours on the Color (FINAL's letters moved to OBJ palette 4);
 volume steps no longer split by interrupts (brief wrong levels at note ends, all screens).
+Then (item 81): the place banner steady while walking on DMG / SGB; SELECT on an item (Items, Equip, Packs, shops)
+shows our own description of it (tools/gbn/itemdesc.py, src/idesc.s; Packs' Drop moved to START); Phoenix Down and the
+Sage's Staff no longer cast Raise in battle (no effect there in FF1).
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

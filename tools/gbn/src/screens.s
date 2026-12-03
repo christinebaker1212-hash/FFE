@@ -2153,8 +2153,8 @@ eqm_main:   ld [eqm_m], a
             jp nz, .exit
             bit 0, a
             jr nz, .a
-            bit 2, a                        ; (SELECT: the packs)
-            jp nz, eqm_pk
+            bit 2, a                        ; (SELECT: the item in the slot described, idesc.s;
+            jp nz, .sel                     ;   on Optimize / Packs: the packs)
             ld hl, eqm_t
             bit 6, a
             jr nz, .up
@@ -2179,6 +2179,8 @@ eqm_main:   ld [eqm_m], a
             jr .l
 .dn:        call eqm_odn
             jr .l
+.sel:       call eqm_sel                    ; (idesc.s; Optimize / Packs: the packs)
+            jp .l
 .a:         ld a, [eqm_ot]                  ; Optimize (owner, 2026-11-22)
             and a
             jr z, .list
@@ -2207,6 +2209,8 @@ eqm_main:   ld [eqm_m], a
             jr nz, .back
             bit 0, a
             jr nz, .take
+            bit 2, a                        ; (SELECT: the entry's item described)
+            jr nz, .lsel
             ld hl, eqm_c
             bit 6, a
             jr nz, .lu
@@ -2239,6 +2243,8 @@ eqm_main:   ld [eqm_m], a
             sub 4
             ld [hl], a
             jr .ld
+.lsel:      call eqm_lsel                   ; (idesc.s)
+            jp .lw
 .take:      call eqm_entry
             call eqm_apply
 .back:      call eqm_sdraw                  ; the slots and the stats again
@@ -2898,6 +2904,7 @@ eqm_cp:     ld [eqm_sv], a
             jr nz, .m
             ret
 
+section bank 2, $4646                       ; (moved: the Equip screen's section was full)
 ; member A's stats with the current equipment -> eqm_v (Attack, Accuracy, Defense, Evasion)
 eqm_calc:   ld [eqm_k], a
             ld a, 1

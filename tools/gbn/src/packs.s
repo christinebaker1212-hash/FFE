@@ -4,7 +4,7 @@
 ; the Equip screen (its Packs entry, or SELECT): one member's four weapons and four armour (worn ones
 ; marked E), left / right the next member. A on an item not worn: Give it to another member (each
 ; shown with its free slots of that kind); to a full pack: pick the item it trades places with
-; (FF1's Trade). SELECT on an item not worn: Drop it (Yes / No). The packs stay tidy: worn first,
+; (FF1's Trade). START on an item not worn: Drop it (Yes / No); SELECT: its description (idesc.s). The packs stay tidy: worn first,
 ; then by item, empty slots last. Worn items stay put (the Equip screen changes them).
 PK_BANK    = 107
 pk_m       = eqm_bk                         ; member shown
@@ -30,8 +30,10 @@ pk_main9:   xor a
             jr nz, .x
             bit 0, a
             jr nz, .give
-            bit 2, a
+            bit 3, a                        ; (START: Drop; SELECT: the item described)
             jr nz, .drop
+            bit 2, a
+            jr nz, .desc
             ld hl, pk_c
             bit 6, a
             jr nz, .up
@@ -100,6 +102,21 @@ pk_main9:   xor a
             jp .l
 .no:        call sfx_err
             jr .l
+.desc:      call pk_srcp                    ; the item under the hand (worn or not): idesc.s
+            ld a, [hl]
+            and $7F
+            jr z, .no
+            ld b, a
+            ld a, [pk_c]
+            and 4                           ; (Z: a weapon)
+            ld a, b
+            call gcodez7
+            ld e, a
+            ld d, 0
+            ld a, SCR_BANK
+            ld hl, id_sel
+            call bank_call
+            jp .l
 
 ; the hand: row 6-9 (weapons) or 11-14 (armour), the item's name at column 2
 pk_hnd:     ld a, [pk_c]
@@ -530,7 +547,7 @@ pk_tidy:    xor a
             ret
 
 str_pk:     db "Packs", 0
-str_pkh:    db "A:Give SELECT:Drop", 0
+str_pkh:    db "A:Give START:Drop", 0
 str_pkto:   db "Give to:", 0
 str_pkfull: db ": pack full.", 0
 str_pktr:   db "Trade the", 0
@@ -839,4 +856,4 @@ pk_note:    ld a, 1
             ld a, 1
             ld [gr_dirty], a
             ret
-str_pknote: db "Weapons and armour", $0A, "go between members", $0A, "in Packs (SELECT).", 0
+str_pknote: db "Weapons and armour", $0A, "go between members", $0A, "in Packs.", 0

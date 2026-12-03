@@ -358,6 +358,13 @@ def data_banks(rom, ff3=None, init=None):
     import spelldesc                                           # (the magic shops' descriptions)
     assert spelldesc.SDESC_BANK not in banks
     banks[spelldesc.SDESC_BANK] = bytearray(spelldesc.bank())
+    import itemdesc, ff1_items                                 # (SELECT on an item: src/idesc.s)
+    nmo = {k: ff1_items.T[k] for k in list(range(1, 18)) + list(range(22, 108)) if ff1_items.T.get(k)}
+    nmo.update({k: v[1] for k, v in names.OVERRIDE.items()})
+    nmo.update({k: v[1] for k, v in names.EXTRA.items()})
+    for b, blob in zip((itemdesc.IDESC_BANK, itemdesc.IDESC_BANK2), itemdesc.banks(nmo)):
+        assert b not in banks, 'bank %d taken' % b
+        banks[b] = bytearray(blob)
     place(banks, COMMON, 0x5D40, b''.join(data.rgb555(c).to_bytes(2, 'little') for c in range(64)))
     banks[3] = bytearray(ui.gfx_bank(rom))                     # UI_GFX
     for b, blob in text.dialogue_banks(90).items():
@@ -1081,6 +1088,8 @@ def main():
            open(os.path.join(HERE, 'src', 'sgbx.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'extras.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'packs.s')).read() + '\n' +
+           ('IDESC_BANK = %d\n' % __import__('itemdesc').IDESC_BANK) +
+           open(os.path.join(HERE, 'src', 'idesc.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'pgen.s')).read() + '\n' + ui.pg_source() +
            pg_defs(rom) + open(os.path.join(HERE, 'src', 'pg.s')).read() + '\n' +
            open(os.path.join(HERE, 'src', 'snd.s')).read() + '\nsection bank 7, $4400\n' + sound.engine_source() + '\n' +
@@ -1118,6 +1127,9 @@ def main():
         banks[b] = blob
     import spelldesc                             # (the magic shops' descriptions: no other data there)
     assert bytes(banks[spelldesc.SDESC_BANK][:128]) == spelldesc.bank()[:128], 'spell descriptions overwritten'
+    import itemdesc
+    assert banks[itemdesc.IDESC_BANK][3:6] != b'\xff\xff\xff' and \
+        all(x == 0xFF for x in banks[itemdesc.IDESC_BANK2][-64:]), 'item descriptions overwritten'
     img = make_rom(banks, 'FF1 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03,
                    sgb=True, cgb=0x80)
     open(out, 'wb').write(img)

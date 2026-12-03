@@ -1135,6 +1135,8 @@ sh_pick:    ld a, [sh_sell]                 ; (selling: Everyone / a member's pa
             jr nz, .b
             bit 0, a
             jr nz, .a
+            bit 2, a                        ; (SELECT: the item's description, idesc.s)
+            jr nz, .sel
             and $30                         ; (left / right: selling, another pack)
             jp nz, sh_lrb
             ldh a, [pad_new]
@@ -1172,6 +1174,8 @@ sh_pick:    ld a, [sh_sell]                 ; (selling: Everyone / a member's pa
             jr nc, .l
             ld [hl], a
             jp .rd
+.sel:       call id_shop
+            jp .l
 .a:         ld a, [sh_cur]                  ; the item and its price
             ld e, a
             ld d, 0

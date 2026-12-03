@@ -1421,3 +1421,30 @@ one reaches parity, so the owner can keep playing).
       interrupts on.
     - Checked in SameBoy (Color, DMG; strict checker and VRAM checker 0) from power-on to the title and New Game; the build
       without the GBA ROM too.
+81. Owner (2026-12-03): "On DMG and SGB, the location border that appears when entering a location, if moving, will
+    jitter and shift position instead of staying fixed. Pressing Select on an item (even in shops!) should show text that
+    describes what that item does ... 1: accurate 2: not too terse, with some personality similar to the official writing
+    already in place; use that voice 3: explains the technical without getting too technical that the player cannot make
+    discoveries."
+    - Banner: on busy walking V-Blanks (DMG / SGB) the window position was set after line 0, so the banner started a few
+      lines down. The V-Blank handler now sets the window (`box_vbl`) first, before the sprite DMA (`src/main.s`).
+      Checked in SameBoy (DMG, Color) and mGBA (SGB): steady while walking in every direction.
+    - Item descriptions: our own text for every item the game can list (195: key items, FF1's and Dawn of Souls'
+      consumables, all weapons and armour, the Collector's Ring), in `tools/gbn/itemdesc.py`, read against the ROM's data
+      (stats, elements, enemy categories, spells cast, who may equip) and the native item routines. Words, not numbers
+      ("a fair bit of HP", "hits harder against the undead"); the translation's voice. Up to 6 lines of 18 under the
+      item's icon and name, typed at the game's text speed; ROM banks 82 / 83 (a 3-byte table per name index, then the
+      texts). Built with or without the Dawn of Souls ROM (only the items that exist get text; a missing text fails the
+      build).
+    - SELECT shows it (`src/idesc.s`) on the Items screen (consumables and Key Items), the Equip screen (the slot under the
+      hand, and the candidate list; on Optimize / Packs SELECT still opens the packs), Packs (Drop moved to START; the
+      hint and note say so) and the shops' buy and sell lists. Magic shops already show their spell's text (item 47):
+      SELECT there gives the error sound, as does an empty slot or Remove. The lower half of the screen (map rows 9-17,
+      their colours), the gradient's window list and the sprites are kept in cart RAM bank 3 (on only around the copies)
+      and put back when A, B or SELECT closes the window.
+    - Found while checking the texts: Phoenix Down used in battle cast FF1's Raise, which has no battle effect; the
+      Sage's Staff cast Raise in battle too. Phoenix Down is now a menu item only (it revives outside battle, as its
+      text says), and Dawn of Souls gear whose spell has no battle effect in FF1 casts nothing
+      (`postgame.FIELD_ONLY`).
+    - Checked in SameBoy (Color, DMG: Items, Dawn of Souls consumables, Equip slots and list, Packs, weapon shop buy /
+      sell, item shop) and mGBA (SGB); strict checker and VRAM checker 0; the build without the GBA ROM too.
