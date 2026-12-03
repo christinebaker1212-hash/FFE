@@ -373,9 +373,7 @@ bn_off:     ld a, [bn_on]
 
 ; ---- one frame: wait, then the step under way (0F/CDD0, 0F/CE6F)
 fld_frame:  call wait_frame
-            ld a, [f_wld]                   ; (the world map: its water, in this V-Blank)
-            and a
-            call nz, wa_tick
+            call wa_tick                    ; (the world map's / a town's water, in this V-Blank)
             ld a, [f_ev]                    ; (presses kept until the party is still; none
             and a                           ;   during an event: 0F/DB5C reads no joypad then)
             jr nz, .np
@@ -1351,6 +1349,11 @@ map_load:   call bn_off
             call trig_init
             call npc_load
             call fld_gfx
+            xor a                           ; (no water list pending: a world map's would land in
+            ld [wa_sp], a                   ;   this tile set; the towns' water keeps its step)
+            ld [wa_sp + 1], a
+            ld [wa_rp], a
+            ld [wa_rp + 1], a
             call fcall                      ; (the window frames' shared tiles: the world map's
             db UI_BANK                      ;   tile set overwrites ids $E0-$FE, so a dialogue
             dw shared_load                  ;   after the world map had broken frames)
@@ -1828,6 +1831,8 @@ spr_copy:   push de
 ; C = NES tile, A = palette: its group graphics (Color: as they are; plain Game Boy: each colour index
 ; through the palette's shade map) -> f_strip (16 bytes). The tile set's bank is mapped on return.
 tile_get:   push af
+            ld a, c                         ; (the NES tile, for the towns' water below)
+            ld [f_shc], a
             ld a, [f_map]                   ; the group's graphics: bank, address
             ld l, a
             ld h, 0
@@ -1875,7 +1880,19 @@ tile_get:   push af
             ld b, 0                         ; the plain Game Boy: re-code with the shade map
             ld hl, f_shm
             add hl, bc
-            ld a, [hl]
+            ld e, [hl]
+            ld a, c                         ; (the towns' water, its shadow and their corner: shadow
+            cp 2                            ;   dark, water light, specks white, as Gatea's palette
+            jr nz, .ns                      ;   shades them, so the moving water shows; fdata.py
+            ld a, [f_shc]                   ;   town_water)
+            cp $20
+            jr z, .ws
+            cp $30
+            jr z, .ws
+            cp $31
+            jr nz, .ns
+.ws:        ld e, WT_SHM
+.ns:        ld a, e
             ld [f_shc], a
             ld hl, f_strip
             ld b, 8
@@ -3857,6 +3874,9 @@ section bank WA_CGB, $7C00
 wa_run:     ldh a, [rLCDC]
             bit 7, a
             ret z
+            ld a, [f_wld]
+            and a
+            jr z, .town
             ld hl, wa_t                     ; (every frame counts; a step's start waits only while
             inc [hl]                        ;   the last one's copies are still pending)
             ld a, [hl]
@@ -3977,6 +3997,51 @@ wa_run:     ldh a, [rLCDC]
             ld [hl-], a
             ld [hl], a
             ret
+; a town's water (fdata.py town_water): the map's slot at TW_TAB + map ($FF: none); a band step when
+; t & 7 = 4, its list TW_LIST + 1 KB slot + 32 (t / 8 & 31), once the last one is copied
+.town:      ld a, [f_map]
+            ld l, a
+            ld h, high(TW_TAB)
+            ld a, [hl]
+            cp $FF
+            ret z
+            add a, a
+            add a, a
+            add a, high(TW_LIST)
+            ld b, a                         ; B = the slot's high byte
+            ld hl, wa_t
+            inc [hl]
+            ld a, [hl]
+            and 7
+            cp 4
+            jr nz, .tc
+            ld a, [wa_sp]
+            ld c, a
+            ld a, [wa_sp + 1]
+            or c
+            jr z, .tn
+            dec [hl]                        ; (the last list still pending: this step waits)
+            jr .tc
+.tn:        ld a, [hl]                      ; (t / 8 & 31) * 32 = (t & $F8) * 4
+            and $F8
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, b
+            ld [wa_sp + 1], a
+            ld a, l
+            ld [wa_sp], a
+.tc:        ldh a, [is_cgb]
+            and a
+            jr z, .tv
+            xor a
+            ldh [rVBK], a
+.tv:        ld a, WA_HB
+            ld [wa_bud], a
+            ld hl, wa_sp
+            jp .list
 .late:      ld d, h                         ; (the rest next frame)
             ld e, l
             pop hl

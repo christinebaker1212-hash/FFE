@@ -299,7 +299,7 @@ def main():
     fbanks[wbank] = wimg
     fnext = wbank + 1
     consts.update(WROW_BANK=wrow, W_BANK=wbank, W_CGB=0x40, W_DMG=0x56, W_PROPS=0x6C00)
-    consts.update(WA_CGB=WA_CGB, WA_DMG=WA_DMG)                # (its moving water: fdata.world_water)
+    consts.update(WA_CGB=WA_CGB, WA_DMG=WA_DMG, TW_TAB=fdata.TW_TAB, TW_LIST=fdata.TW_LIST, WT_SHM=fdata.WT_SHM)              # (its moving water: fdata.world_water)
     evbank = fnext                                             # FF2's event scripts (bank 13 as it is)
     fbanks[evbank] = bytearray(rom.bank(13))
     fnext = evbank + 1
@@ -440,6 +440,8 @@ def main():
     place(banks, TT_BANK, 0x4000, tt_blob)
     place(banks, WA_CGB, 0x4000, wwat[0][:0x3C00])            # (the water's lists; its routine at $7C00,
     place(banks, WA_DMG, 0x4000, wwat[1][:0x3C00])            #   assembled in WA_CGB, copied)
+    for wb, part in zip((WA_CGB, WA_DMG), fdata.town_water(fdata.Field(rom))):   # (the towns' water)
+        for a_, blob in part.items(): place(banks, wb, a_, blob)
     banks[WA_DMG][0x3C00:0x4000] = banks[WA_CGB][0x3C00:0x4000]
     place(banks, TALK, TK_DATA, talk.script_data(rom))         # people's script data (0E/8200, 8300)
     place(banks, TALK, TK_TAB, tk_tab)                        # their scripts (talk.py)

@@ -465,3 +465,67 @@ def recode(g, sh):
 def world_rows_blob(rom):
     """the 256 rows of 256 metatiles (64 KB: four banks, row y at bank y / 64, $4000 + 256 (y & 63))"""
     return b''.join(M.world_rows(rom))
+
+# the towns' water (owner, 2026-12-03: "re-use FF1's town water ... for all towns"; tools/gbn build.py
+# town_water / town_water2): tileset 0's open water, its shadowed water and the corner where the
+# shadow's edge meets open water move as FF1's: two bands of 4 lines, each a pixel sideways per 16
+# frames, the bands 8 frames apart; 64 steps of 4 frames, the odd ones moving a band. The corner: each
+# row up to its last shadow pixel the shadow's picture, after it the water's. Copy lists per combo
+# (a step's band rows of the three tiles: 32 bytes) at TW_LIST + 1 KB slot in each water bank, the
+# slot of each map at TW_TAB + map ($FF: none). fld.s wa_run.
+TW_TAB, TW_LIST = 0x7B00, 0x6000
+TW_SH = [3, 2, 1, 0]                     # (the plain Game Boy's shades of the three water tiles: fld.s tile_get)
+WT_SHM = sum(SH2IDX[v] << (2 * i) for i, v in enumerate(TW_SH))
+TW_SHIFT = lambda j, y: ((j + 3 - 2 * (y // 4)) // 4) % 8
+
+
+def town_water(f):
+    """(Color part, plain Game Boy part): {address: bytes} for the water banks"""
+    ref = f.group_tiles((0, 0))
+    def dec(t): return [[(t[2 * y] >> (7 - x) & 1) | (t[2 * y + 1] >> (7 - x) & 1) << 1 for x in range(8)]
+                        for y in range(8)]
+    def enc(px):
+        return bytes(b for row in px for b in (sum((v & 1) << (7 - x) for x, v in enumerate(row)),
+                                               sum((v >> 1) << (7 - x) for x, v in enumerate(row))))
+    def frame(px, j): return [[px[y][(x - TW_SHIFT(j, y)) % 8] for x in range(8)] for y in range(8)]
+    cpx, spx = dec(ref[16 * 0x31:16 * 0x31 + 16]), dec(ref[16 * 0x30:16 * 0x30 + 16])
+    shc = max(range(4), key=lambda v: sum(r.count(v) for r in spx))       # (the shadow's colour)
+    edge = [max([x for x in range(8) if cpx[y][x] == shc] or [-1]) for y in range(8)]
+    tab = bytearray(b'\xff' * 256)
+    parts = ({}, {})
+    nslot = 0
+    for k, ((gk, pal), maps_) in enumerate(f.combos):
+        corners, pairs, shades, doors = f.combo_data(k)
+        pid = {tp: i for i, tp in enumerate(pairs)}
+        gt = f.group_tiles(gk)
+        ids = [pid.get((t, 2)) for t in (0x20, 0x30, 0x31)]
+        assert all(i is None or gt[16 * t:16 * t + 16] == ref[16 * t:16 * t + 16]
+                   for i, t in zip(ids, (0x20, 0x30, 0x31))), 'combo %d: other tiles as town water' % k
+        if ids[0] is None: continue
+        if ids[1] is None: ids[2] = None
+        base = TW_LIST + 0x400 * nslot
+        assert base + 0x400 <= TW_TAB, 'town water: %d slots' % (nslot + 1)
+        for mi, mode in enumerate(('cgb', 'dmg')):
+            sh = [SH2IDX[v] for v in TW_SH]
+            def pic(t): return dec(gt[16 * t:16 * t + 16] if mode == 'cgb' else
+                                   recode(gt[16 * t:16 * t + 16], sh))
+            wp, sp = pic(0x20), pic(0x30) if ids[1] is not None else None
+            blob = bytearray()
+            for s in range(32):
+                j = 2 * s + 1
+                o = 0 if j % 4 == 1 else 8                     # (the band that moves: rows 0-3 / 4-7)
+                fw = enc(frame(wp, j))
+                recs = [(ids[0], fw)]
+                if sp is not None:
+                    fs = enc(frame(sp, j))
+                    fsp, fwp = frame(sp, j), frame(wp, j)
+                    fc = enc([[fsp[y][x] if x <= edge[y] else fwp[y][x] for x in range(8)] for y in range(8)])
+                    recs += [(ids[1], fs)] + ([(ids[2], fc)] if ids[2] is not None else [])
+                lst = b''.join((0x9000 + 16 * i + o).to_bytes(2, 'little') + p[o:o + 8] for i, p in recs) + b'\0\0'
+                blob += lst + b'\xff' * (32 - len(lst))
+            parts[mi][base] = bytes(blob)
+        for m in maps_: tab[m] = nslot
+        nslot += 1
+    for p in parts: p[TW_TAB] = bytes(tab)
+    print('town water: %d tile sets, maps %s' % (nslot, [m for m in range(256) if tab[m] != 0xFF]))
+    return parts
