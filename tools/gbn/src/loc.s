@@ -3394,15 +3394,13 @@ ngm_no:     db "No", 0
 ngm_q0:     db "OK to begin in", 0
 ngm_qc:     db "Classic style?", 0
 ngm_qm:     db "Modern style?", 0
-ngm_dc:     db "The game's own", $0A, "rules: spells use", $0A, "charges, restored", $0A
-            db "at Inns and with", $0A, "Cottages. No dash;", $0A, "targets stay put.", $0A
-            db $0A, "Change any of this", $0A, "later in Config.", 0
-ngm_dm:     db "Spells share one", $0A, "MP pool. Hold the", $0A, "B Button to dash.", $0A
-            db "A fallen target is", $0A, "replaced; battle", $0A, "cursors are kept.", $0A
-            db $0A, "Change any of this", $0A, "later in Config.", 0
-ngm_dmc:    db "Spells share one", $0A, "MP pool. Hold the", $0A, "B Button to dash.", $0A
-            db "A fallen target is", $0A, "replaced; battle", $0A, "cursors are kept;", $0A
-            db "windows shaded.", $0A, "Change any of this", $0A, "later in Config.", 0
+ngm_dc:     db "Original rules.", $0A, $0A, "Spells use charges", $0A, "for each level.", $0A
+            db "No dashing.", $0A, $0A, $0A, "Change these later", $0A, "in Config.", 0
+ngm_dm:     db "Modern comforts.", $0A, $0A, "Spells use MP.", $0A, "B Button to dash.", $0A
+            db "Smarter targeting.", $0A, $0A, $0A, "Change these later", $0A, "in Config.", 0
+ngm_dmc:    db "Modern comforts.", $0A, $0A, "Spells use MP.", $0A, "B Button to dash.", $0A
+            db "Smarter targeting.", $0A, "Shaded windows.", $0A, $0A, "Change these later", $0A
+            db "in Config.", 0
 
 section wram, $DAFC
 ngm_cur:    ds 1

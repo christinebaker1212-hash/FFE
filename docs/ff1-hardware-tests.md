@@ -30,7 +30,7 @@ on a SNES), **CGB** (Game Boy Color), **GBA** (if you have one; it runs the Colo
 - [ ] Once all 128 are met (the next battle records it): Extras → Certificate; SELECT toggles Gold windows (Color: gold
   frames and letters everywhere; plain Game Boy: the ornate frame on menus); A with a Game Boy Printer connected
   prints the certificate (about 25 seconds), without one: "Game Boy Printer not connected."
-- [ ] The title shows "Bestiary Complete"; on a Super Game Boy the border turns gold on the title.
+- [ ] On a Super Game Boy the border turns gold on the title (no "Bestiary Complete" text: removed 2026-12-03).
 - [ ] Extras → Arena: pick a file, pick a monster (SELECT for Dawn of Souls'), fight; nothing changes in the file.
   Boss Rush (Chaos met): nine fights in a row, the time and the best time.
 - [ ] Cornelia's greeter ("This is Cornelia, city of dreams...") gives the Collector's Ring once all 128 are met.

@@ -1459,3 +1459,16 @@ one reaches parity, so the owner can keep playing).
       it works mid-battle.
     - Checked in SameBoy (Color, DMG) and mGBA (SGB): revive, count down by one, a living target refused with the count kept; Potion unchanged
       (heals, count down); strict checker and VRAM checker 0; the build without the GBA ROM too.
+83. Owner (2026-12-03): "Please more properly center the statues on the world map for the DoS content - and rewrite the
+    Classic/Modern selection to be less text-dense, but still descriptive of what it actually does", then "The Lich is
+    centered over the door, but it is not covering the bottom. All should be shifted down to cover the bottom" and
+    "Remove the 'Bestiary Complete' text at the top of the title."
+    - Statues: each is now centred on its door by its own outline at build time (`postgame.statue`). The Lich's picture
+      fills only the right three quarters of its box, so Earthgift's statue stood 4 px right of the door; the other three
+      were within half a pixel. All four drawn 4 px lower (`pg_statue`: OAM y + 7 - 16), so the stone covers the door
+      down to its bottom edge. Checked in SameBoy at all four doors (Color; DMG at Earthgift).
+    - Game Style (`src/loc.s` ngm_dc / ngm_dm / ngm_dmc): a short headline, the style's differences in short lines, and one
+      footer: Classic "Original rules. / Spells use charges / for each level. / No dashing."; Modern "Modern comforts. /
+      Spells use MP. / B Button to dash. / Smarter targeting." (the Color adds "Shaded windows."); both end "Change these
+      later in Config." Checked on Color and DMG.
+    - Title: the "Bestiary Complete" row is gone (`tt_best` returns at once); the gold SGB border stays as the reward.

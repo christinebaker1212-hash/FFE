@@ -232,8 +232,9 @@ t_boot:  call t_logo        ; SquareSoft
 - `title.py` `compose(..., extras=((key, text, y, centred), ...))` renders extra text rows
   (`d['extra'][key]`, 20 tiles): FF1 uses "Extras" (y 112, the New Game row: the menu's third state)
   and "Bestiary Complete" (y 0, centred) — FF2 / FF3 can pass the same.
-- The Bestiary's rewards on this title: "Bestiary Complete" on the top row and the gold SGB border
-  (`tm_draw`, extras.s) once all 128 are met.
+- The Bestiary's reward on this title: the gold SGB border (`tm_draw`, extras.s) once all 128 are
+  met. (The "Bestiary Complete" row at the top was removed, owner 2026-12-03: `tt_best` draws
+  nothing; FF2 / FF3 should leave it off too.)
 - Music: the prologue's crystal theme starts with the prologue and runs on through the title, into
   New Game / the file screen; coming back from Extras it is not restarted unless another song played.
 - After a soft reset (or Suspend and quit) the logo and prologue are skipped: the title shows at once

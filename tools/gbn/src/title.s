@@ -357,13 +357,8 @@ tt_one:     ld hl, TT_ZERO
             ld hl, TT_EXT
             ld a, TT_EROW
             jr tt_r20
-; "Bestiary Complete" at the top once all 128 are met
-tt_best:    ld a, [tt_bc]
-            and a
-            ret z
-            ld hl, TT_BEST
-            ld a, TT_BROW
-            jr tt_r20
+; (the "Bestiary Complete" line at the top: removed, owner 2026-12-03; the gold SGB border stays)
+tt_best:    ret
 TT_ZERO:    ds 20
 
 ; the slide's frame A: FINAL's sprites at its x, the scroll, WX for the window (-> tt_t)

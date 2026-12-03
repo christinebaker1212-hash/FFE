@@ -1015,6 +1015,10 @@ def statue(rom, k=0):
             if out[y][x] == 0 and any(0 <= y + b < 32 and 0 <= x + a < 32 and out[y + b][x + a] in (1, 2)
                                       for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 out[y][x] = 3
+    xs = [x for y in range(32) for x in range(32) if out[y][x]]       # (centred on the door by its own outline:
+    dx = (32 - (max(xs) - min(xs) + 1)) // 2 - min(xs)                #   the Lich's picture fills only its right
+    if dx:                                                            #   side; owner, 2026-12-03)
+        out = [[row[x - dx] if 0 <= x - dx < 32 else 0 for x in range(32)] for row in out]
     def tile(r, c, remap):
         b = bytearray()
         for y in range(8):

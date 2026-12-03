@@ -2271,8 +2271,8 @@ pg_statue:  ld a, PG_ON                     ; (built without the Dawn of Souls R
             ld c, a
             call ob_step
             ld a, c
-            add a, 3 - 16
-            ld c, a
+            add a, 7 - 16                   ; (4 px lower: the stone covers the door's bottom edge;
+            ld c, a                         ;   owner, 2026-12-03)
             ld de, oam_buf + 96
             ld h, ST_TILE
             ld l, 4

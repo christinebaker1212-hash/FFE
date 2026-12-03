@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: Phoenix Down in battle)
+# GB port status (last updated 2026-12-03: statues, Game Style text, title)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1483,6 +1483,9 @@ Then (item 81): the place banner steady while walking on DMG / SGB; SELECT on an
 shows our own description of it (tools/gbn/itemdesc.py, src/idesc.s; Packs' Drop moved to START); Phoenix Down and the
 Sage's Staff no longer cast Raise in battle (no effect there in FF1).
 Then (item 82): Phoenix Down revives in battle as in Dawn of Souls (1 HP, its own effect `ef_revive`).
+Then (item 83): the shrine statues centred on their doors (Earthgift's Lich was 4 px right) and 4 px lower so they cover
+the doors; the Game Style descriptions rewritten short (headline, the differences, a Config footer); no "Bestiary
+Complete" on the title (the gold SGB border stays).
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
