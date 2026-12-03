@@ -70,7 +70,8 @@ sh_load:    add a, a
             ld a, FD_BANK
             jp far_copy
 
-; ---- buy (0E/8F3F): the bag full -> $08; the list; A: the price taken, the item first in the bag
+; ---- buy (0E/8F3F): the bag full -> $08; the list; A: the party with it, OK to buy? (consumables: how
+; many), the price taken, the item first in the bag; Equip it / Learn it now?, "Thank you", the list again
 sh_buy:     ld hl, save_page + $60
             ld b, 32
 .f:         ld a, [hl+]
@@ -148,6 +149,8 @@ sh_buy:     ld hl, save_page + $60
             ld a, [hl-]                     ; the price index
             ld c, a
             ld b, [hl]                      ; the item
+            ld a, b
+            ld [sh_item], a
             ld a, 1
             ld [sh_q], a
             ld a, b                         ; consumables: how many (FF1's rule; FF2's bag holds one
@@ -159,30 +162,59 @@ sh_buy:     ld hl, save_page + $60
             pop bc
             and a
             jp z, .draw
-.one:       push bc
+            jr .pay
+.one:       push bc                         ; (the bag full since: FF2's message)
+            call sh_free
+            pop bc
+            jr nc, .ok1
+            ld c, $08
+            call sys_msg
+            jp .draw
+.ok1:       push bc                         ; the party with it (books: who can learn it), OK to buy?
+            ld a, [sh_item]
+            cp $98
+            jr c, .oe
+            ld a, 2
+            call sh_bdraw2
+            jr .oq
+.oe:        ld a, 2
+            call sh_cdraw
+.oq:        ld hl, yn_words
+            ld b, 2
+            xor a
+            FAR UI_BANK, ov_menu
+            push af
+            FAR UI_BANK, ov_hide
+            pop af
+            pop bc
+            and a
+            jp nz, .draw
+.pay:       push bc
             ld a, c
             call price
             call gil_take
             pop bc
             jr nc, .paid
             ld c, $07                       ; "not enough money"
-            jp sys_msg
+            call sys_msg
+            jp .draw
 .paid:      push bc
             call .put1
             pop bc
             ld hl, sh_q
             dec [hl]
-            jr nz, .one
+            jr nz, .pay
             ld a, b
             ld [sh_item], a
-            ld c, $09                       ; "Thank you very much."
+            cp $98                          ; spell books: Learn it now?
+            jr c, .ne
+            call sh_learn
+            jr .ty
+.ne:        call sh_eqok                    ; weapons and armour: Equip it now? (FF1's rule)
+            call nc, sh_offer
+.ty:        ld c, $09                       ; "Thank you very much. Anything else?", then the list
             call sys_msg
-            ld a, [sh_item]                 ; spell books: Learn it now?
-            cp $98
-            jp nc, sh_learn
-            call sh_eqok                    ; weapons and armour: Equip it now? (FF1's rule)
-            ret c
-            jp sh_offer
+            jp .draw
 .put1:      ld hl, save_page + $7F          ; the bag down one to its first empty slot, the item
             ld de, save_page + $60          ;   first (0E/90C4)
             push bc
@@ -917,17 +949,22 @@ sh_unput:   call sh_rec
             ld [hl], a
             ret
 
-; the comparison in the dialogue window (A = 0: the item's name on the first row, 1: Equip it now?)
+; the comparison in the dialogue window (A = 0: the item's name on the first row, 1: Equip it now?,
+; 2: OK to buy?)
 sh_cdraw:   push af
             FAR UI_BANK, dlg_begin
             pop af
+            cp 2
+            jr z, .ob
             and a
             jr z, .nm
             ld hl, s_eqnow
-            ld bc, 12 * 256 + DLG_TOP
+.oq:        ld bc, 12 * 256 + DLG_TOP
             ld a, S_GOLD | S_COND
             call sh_tx
             jr .lb
+.ob:        ld hl, s_okbuy
+            jr .oq
 .nm:        ld a, [sh_item]
             ld bc, 12 * 256 + DLG_TOP
             ld d, S_GOLD | S_COND
@@ -1214,6 +1251,7 @@ sh_free:    ld hl, save_page + $60
             ret
 
 s_eqnow:    db @"Equip it now?", 0
+s_okbuy:    db @"OK to buy?", 0
 s_sold:     db @"Sell me the old one?", 0
 s_atk:      db @"Attack", 0
 s_def:      db @"Def", 0
@@ -1404,17 +1442,21 @@ sh_bk:      call sh_rec
 .known:     pop hl
             ld a, 1
             ret
-; the book's page in the dialogue window (A = 0: its name first, 1: Learn it now?)
+; the book's page in the dialogue window (A = 0: its name first, 1: Learn it now?, 2: OK to buy?)
 sh_bdraw2:  push af
             FAR UI_BANK, dlg_begin
             pop af
+            cp 2
+            jr z, .ob
             and a
             jr z, .nm
             ld hl, s_learn
-            ld bc, 12 * 256 + DLG_TOP
+.oq:        ld bc, 12 * 256 + DLG_TOP
             ld a, S_GOLD | S_COND
             call sh_tx
             jr .ms
+.ob:        ld hl, s_okbuy
+            jr .oq
 .nm:        ld a, [sh_item]
             ld bc, 12 * 256 + DLG_TOP
             ld d, S_GOLD | S_COND

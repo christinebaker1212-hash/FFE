@@ -882,3 +882,13 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   - Checked: 25 menu screens, a battle, a shop and the dialogue test pixel-identical to the old renderer on
     Color and DMG (only timing moved: battle animation and typing a few frames sooner); strict checker 0 on
     Color / DMG / SGB; `rammap.py` 0 overlaps.
+
+### Owner's request (2026-12-03): the shop's buy flow
+- "Welcome > Buy > list > select item > preview everyone's stats if equipped > OK to buy? > Equip it now? > who >
+  Thank you, anything else? lingering, with the list after." A on a weapon or armour now shows the party's values
+  with it ("OK to buy?" over FF1's comparison), Yes / No; a spell book shows who can learn it the same way.
+  Yes: the gil taken, then Equip it now? (or Learn it now?), the member, the old item offered back; then
+  "Thank you very much. Anything else?" until a press, and the buy list again (it went back to Buy / Sell / Pass).
+  Not enough gil or a full bag: FF2's message, then the list. Consumables keep How many / Total as the
+  confirmation. Checked in an armour shop (Color), a magic shop (Color) and an item shop (DMG); strict checker 0
+  on Color / DMG / SGB in all three.
