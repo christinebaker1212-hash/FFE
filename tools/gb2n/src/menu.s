@@ -91,7 +91,10 @@ menu_main:  ld a, 1
             call magic_run
             jr .re
 .st:        call status_run
-.re:        call mm_draw
+.re:        ld a, [f_warp]                  ; (a field spell cast: back to the field)
+            and a
+            jp nz, fade_out
+            call mm_draw
             jr .loop
 .back:      call mm_hand
             jr .loop

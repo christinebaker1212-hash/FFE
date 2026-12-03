@@ -34,6 +34,9 @@ wa_sp:      ds 2            ;   (sea, river; 0: none) in WA_CGB / WA_DMG (fdata.
 wa_rp:      ds 2
 section wram, $D49F           ; (free: between core.s and talk.s)
 wa_bud:     ds 1            ;   bytes left this frame for H-Blank copies
+section wram, $CFFA
+f_warp:     ds 1            ; a field spell from the menus: Warp's maps back, $FF Teleport
+
 section wram, $DF00
 f_map:      ds 1            ; $48 map id
 f_x:        ds 1            ; $29, $2A the view's top-left cell (the party at + 7)
@@ -201,7 +204,7 @@ map_main:   call map_load
             and $E0
             jr nz, .trig
             call fld_input
-            jr c, map_main                  ; (back from a menu: the map again)
+            jr c, .back                     ; (back from a menu: the map again)
 .mv:        call fld_sprites
             jr .loop
 .trig:      ld b, a
@@ -234,12 +237,23 @@ map_main:   call map_load
             inc a
             ld [f_wld], a
             jp map_main
+.back:      ld a, [f_warp]                  ; Warp / Teleport cast in the menus (magic.s, 0E/ABDB:
+            and a                           ;   FF2 unwinds its map recursion level + 1 times;
+            jp z, map_main                  ;   past the first map: the world map)
+            ld b, a
+            xor a
+            ld [f_warp], a
+            ld [f_p44], a
+            ld a, [f_dep]
+            sub b
+            jr c, .top
+            jr .pstk
 .prev:      call fld_fadeout                ; $40: back to the map before
             ld a, [f_dep]
             and a
             jr z, .top
             dec a
-            ld [f_dep], a
+.pstk:      ld [f_dep], a
             ld c, a
             add a, a
             add a, c

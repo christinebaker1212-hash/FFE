@@ -3,13 +3,15 @@
 ; (spell and level / exp), the slot after the 16th forgets the spell. Casting needs the caster not
 ; dead / stone / forgetful ($6101 & $D0), MP >= level; it costs level MP and gives 2 exp (level up at
 ; 100, up to 16; 0E/AC85). Field spells: Cure ($D4), Raise ($D5), Esuna ($D7) on one member or all
-; (0E/A61B, A6A5, A6F4); Teleport / Dejon need the field (refused here for now).
+; (0E/A61B, A6A5, A6F4); Warp ($D0) and Teleport ($E6) close the menus and move the party (0E/AB75).
 ; Screen (the approved mock-up): the member header, the list (6 rows, scrolling: level, a bar to the
 ; next level, MP cost), the chosen spell's level, cost and progress below.
 
 SP_CURE    = $D4
 SP_RAISE   = $D5
 SP_ESUNA   = $D7
+SP_WARP    = $D0
+SP_TELE    = $E6
 MG_ROWS    = 6
 MG_SLOTS   = 17             ; 16 spells and the 'forget' slot
 
@@ -85,6 +87,9 @@ magic_run:  ld [mg_k], a
             ld [mg_sel], a
             jp .draw
 .cast:      call mg_cast                    ; (the parked hand stays while the target is chosen)
+            ld a, [f_warp]                  ; (Warp / Teleport: the menus close)
+            and a
+            ret nz
             ld a, $FF
             ld [mg_sel], a
             call tg_hoff
@@ -428,7 +433,11 @@ mg_cast:    ld a, [mg_cur]
             jr z, .raise
             cp SP_ESUNA
             jr z, .esuna
-            jp snd_err                      ; (Teleport / Dejon: with the field)
+            cp SP_WARP
+            jp z, mg_warp
+            cp SP_TELE
+            jp z, mg_warp
+            jp snd_err
 .cure:      ld hl, cure_cast                ; (cast again and again while the MP lasts; the
             jr .go                          ;   target window stays, FF1's rule; refused: an
 .raise:     ld a, $80                       ;   error sound, choose again)
@@ -538,6 +547,74 @@ mg_spent:   ld a, [mg_k]
             xor a
             ld [de], a
             ret
+
+; ---- Warp / Teleport (A = the spell; 0E/AB75, ABB3): on a normal map only (the world map: refused);
+; a map with 00/9400 bit 7: "invisible energy field", nothing spent; else MP and exp as every cast,
+; FF2's words about the spell, the menus closed, and the field moves the party (fld.s .back): Warp
+; level + 1 maps back the way it came, Teleport to the world map, costing the caster HP / (16 -
+; level), the level after this cast's growth (0E/A83A; 1 HP at least)
+mg_warp:    ld b, a
+            ld a, [f_on]
+            and a
+            jp z, snd_err
+            ld a, [f_wld]
+            and a
+            jp nz, snd_err
+            push bc
+            ld hl, FD_NOWARP
+            ld a, [f_map]
+            add a, l
+            ld l, a
+            ld a, FD_BANK
+            call far_byte
+            pop bc
+            bit 7, a
+            jr z, .ok
+            ld a, $47
+            jr mg_wmsg
+.ok:        push bc
+            call mg_spent
+            pop bc
+            ld a, b
+            cp SP_WARP
+            jr z, .w
+            ld a, $3B
+            call mg_wmsg
+            call mg_ptr
+            ld a, [de]
+            xor $0F
+            inc a
+            ld c, a
+            ld a, [mg_k]
+            call rec_k
+            ld de, 8
+            add hl, de
+            push hl
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            call div16_8
+            ld a, d
+            or e
+            jr nz, .h
+            inc e
+.h:         pop hl
+            ld a, e
+            ld [hl+], a
+            ld [hl], d
+            ld a, $FF
+            jr .go
+.w:         ld a, $37
+            call msg_wait
+            ld a, [mg_lvl]
+            inc a
+.go:        ld [f_warp], a
+            ret
+; FF2's words about the spell: a window of six lines (rows 10-17) until A or B
+mg_wmsg:    ld c, 10
+            ld e, 8
+            call msg_at
+            jp msg_show
 
 esuna_tbl:  db $00, $02, $06, $0E, $1E, $3E, $7E, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE, $FE
 
