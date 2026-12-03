@@ -1121,3 +1121,12 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   (fades in / out over 12 frames), tiles made in the frame and sent by DMA into one of two sets ($F8-$FF, VRAM
   bank 1) in the V-Blank. 0 lag frames, VRAM checker 0, strict checker 0, lotcheck 13/13. Not done: castle moats
   (tileset 3) and tileset 5's water (FF3 draws them with other tiles; ask the owner).
+- Prelude note ends (owner, 2026-12-03: "the ends of notes are being held different"): the driver was checked
+  against FF3's own (the owner's NSF in py65: 1988 frames of the title's prelude identical in order), and in
+  SameBoy the channels play exactly the volume the driver asks for every frame (0 frames off in ~2000 per pulse;
+  each note falls in the NES's two-frame steps, CGB-C and CGB-E rules both). The weak point was the boot test
+  (`cfgs.s boot_snd`): it only tried a step up, and the step down ($F7 then $F8, the hardware's rule) is taken
+  as +1 by some emulators - there every fading note rose instead of dying away. As FF1 does, the test now also
+  tries one step down; where it does not come back to 1, `snd_zmb` = 3 and a step of n down is 16 - n steps up
+  (the level wraps round; `snd.s out_pulse .zd`). Checked in SameBoy on both paths (the fallback forced):
+  volumes exact; strict checker 0, lotcheck 13/13, a battle to its end.

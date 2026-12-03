@@ -1556,7 +1556,14 @@ out_pulse:  ld a, d
             jr .f
 .zd:        cpl
             inc a
+            ld d, a                         ; D = steps down
+            ld a, [snd_zmb]                 ; (3: the two-write step does not work here -
+            bit 1, a                        ;   cfgs.s boot_snd: 16 - n steps up, the level
+            jr z, .zl                       ;   wrapping round to n lower)
+            ld a, 16
+            sub d
             ld d, a
+            jr .zu
 .zl:        ld a, $F7
             ld [c], a
             ld a, $F8
@@ -1926,7 +1933,8 @@ o_ch:       ds 1
 o_hi:       ds 1
 o_lastv:    ds 4
 section wram, $C3E7
-snd_zmb:    ds 1                            ; 1: zombie-mode volume steps work (cfgs.s boot_snd)
+snd_zmb:    ds 1                            ; 1: zombie-mode volume steps work; 3: only steps up
+                                            ;   (down as 16 - n up); 0: restarts (cfgs.s boot_snd)
 section wram, $C30F
 snd_tv:     ds 1                            ; bits 0-1: the ticks counted + 1 (snd_dq); bits 4-7: the fraction
 

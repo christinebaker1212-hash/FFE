@@ -136,21 +136,35 @@ boot_snd:   call snd_init
             ldh [rNR14], a                  ; frequency $7C0, restart
             call .wt                        ; (the hardware ignores a write until the envelope
             call .mx                        ;   clock's first tick, 1/64 s)
-            ld d, b
+            ld d, b                         ; D = the level before
             ld a, $08
             ldh [rNR12], a                  ; zombie: + 1
             call .mx
+            ld e, b                         ; E = after the step up
+            ld a, $F7                       ; a step down as FF3 does it (snd.s out_pulse: $F7,
+            ldh [rNR12], a                  ;   $F8 - the hardware's and accurate emulators'
+            ld a, $F8                       ;   rule; some emulators add 1 instead, and every
+            ldh [rNR12], a                  ;   fading note then rose: owner, 2026-12-03, the
+            call .mx                        ;   prelude's note ends): B = back to 1?
             xor a
             ldh [rNR12], a                  ; (channel 1 off again)
             pop af
             ldh [rNR51], a
             ld a, d
             cp 1
+            ret nz                          ; (PCM12 unreadable: as the hardware)
+            ld a, e
+            cp 1
+            jr z, .no                       ; (1 then 1: no zombie mode)
+            cp 2
             ret nz
             ld a, b
             cp 1
-            ret nz
-            xor a
+            ret z                           ; (the two-write step works)
+            ld a, 3                         ; zombie mode, steps down as 16 - n steps up
+            ld [snd_zmb], a
+            ret
+.no:        xor a
             ld [snd_zmb], a
             ret
 .wt:        ld de, $8000                    ; (~55 ms at double speed)
