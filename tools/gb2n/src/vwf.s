@@ -63,6 +63,9 @@ vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
 vw_rid:     ds 18           ; each row's first screen tile in the last drawing
 
+section wram, $D561         ; (free: before title.s)
+vw_dcap:    ds 1            ; the default end of the tiles a drawing may take (0: T_PRIV)
+
 section wram, $C5D0
 vw_prev:    ds 28           ; the screen tiles the last drawing used (one bit per id $00-$DF)
 section wram, $D4D4
@@ -97,6 +100,9 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             ld [vw_p1], a
             ld [vw_p2], a
             ld a, [vw_cap]
+            and a
+            jr nz, .hi
+            ld a, [vw_dcap]                 ; (the field's choice window in $D0-$DF: dlg.s ov_show)
             and a
             jr nz, .hi
             ld a, T_PRIV

@@ -1090,9 +1090,15 @@ ov_begin:   xor a
             ld a, high(heap)
             ld [heap_p + 1], a
             ret
-ov_show:    ld a, [f_ntile]
-            ld [vw_base], a
-            ld a, $80
+ov_show:    ld a, [f_ntile]                 ; (the tile set's free ids when 16 are left; else the
+            cp $71                          ;   dialogue's top 16, $D0-$DF, the dialogue kept below
+            ld b, $80                       ;   them while the window is up (vw_dcap). Town tile set
+            jr c, .lo                       ;   5 has 127 tiles: the window had one, the hand and a
+            ld a, $D0                       ;   scrap of a letter; owner, 2026-12-03)
+            ld [vw_dcap], a
+            ld b, T_PRIV
+.lo:        ld [vw_base], a
+            ld a, b
             ld [vw_cap], a
             ld a, UIGFX_BANK
             ld hl, vw_render
@@ -1182,6 +1188,7 @@ ov_hide:    ld a, [tk_ov]
             and a
             ret z
             xor a
+            ld [vw_dcap], a
             ld [tk_ov], a
             ld [f_ovr], a
             call fld_redraw

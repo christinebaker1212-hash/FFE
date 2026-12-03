@@ -5,9 +5,10 @@
 ; quarter: the clip follows the map pixel by pixel while the party steps), the far row wavering a
 ; pixel. The Color: the leader's palettes blended half way to the town water's colour (OBJ 5 / 6);
 ; the plain Game Boy / Super Game Boy: each shade one step lighter (the lightest gone, the water
-; showing through). Its four tiles are made in rf_buf when what they show changes and copied to
-; sprite tiles $70-$73 at the start of the next frame, before the reflection's lines are drawn
-; (rf_copy from wa_tick); its OAM entries come after the people's (dropped when there is no room).
+; showing through). Its four tiles are made in rf_buf when what they show changes and copied to the
+; hidden set of sprite tiles ($70-$73 / $74-$77) by the next V-Blank's handler (rf_vcopy, core.s:
+; FF2's music timer drifts through the V-Blank and held the main loop past it), its sprites already
+; pointing at that set; its OAM entries come after the people's (dropped when there is no room).
 RF_T       = $70            ; the reflection's sprite tiles ($8700)
 RF_Y       = $7C            ; its NES y (the party's $6C + 16), x $70
 RF_LINE    = 76             ; the reflection's first screen line: its copy must end before it
@@ -18,7 +19,7 @@ section wram, $DD90         ; (shared) the field's reflection, over the battle s
 rf_buf:     ds 64           ; the four tiles as shown (near left, near right, far left, far right)
 rf_key:     ds 16           ; what they were made from: frame, leader, the plain Game Boy's OBP0 /
 rf_new:     ds 16           ;   OBP1, each sprite's clip (above the split, below it, the rows above)
-rf_pend:    ds 1            ; bytes of rf_buf still to copy (0: none)
+rf_padx:    ds 1            ; (free)
 rf_vis:     ds 1            ; the sprites with a pixel over water (bits 0-3), their palettes (4-7)
 rf_tc:      ds 1            ; the flags' first tile column / row ($FF: none kept)
 rf_tr:      ds 1
@@ -49,6 +50,16 @@ rf_bpal:    ds 1            ;   the four sprites' palettes (bits 4-7)
 
 section wram, $C540         ; (shared) under the battle's zero page: kept on the field
 rf_base:    ds 64           ; the four tiles flipped and (the plain Game Boy) lighter, before the clip
+
+section wram, $D562         ; (not shared: the V-Blank handler reads it in battles too)
+rf_pend:    ds 1            ; 64: rf_buf made, copied by the next V-Blank (rf_vcopy, core.s)
+
+section wram, $DD00         ; (shared) over the gradient's records: menus only (refl_new after one)
+rf_bc:      ds 64           ; the base before the last one (walking: the other step's), with its
+rf_bck:     ds 5            ;   rf_bk / rf_bpal
+rf_bcv:     ds 1            ;   $A5: kept
+rf_lk:      ds 2            ; the OBPs rf_r0 / rf_r1 were made for
+rf_lkv:     ds 1            ;   $A5: made
 
 section wram, $DDFE         ; (free: after btl2.s)
 rf_gid:     ds 1            ; the leader's graphics
@@ -105,10 +116,31 @@ refl_draw:  ld a, [f_wld]
             dec b
             jr nz, .bc
             jr .mk
-.nb:        ldh a, [rLY]
+.nb:        ld a, [rf_bcv]                  ; (the base before: the walk's other step, kept: the
+            cp $A5                          ;   plain Game Boy took 69 lines to make one, and the
+            jr nz, .nk                      ;   reflection lagged its steps by 3 frames; owner,
+            ld hl, rf_bck                   ;   2026-12-03)
+            ld de, rf_new
+            ld b, 4
+.kc:        ld a, [de]
+            cp [hl]
+            jr nz, .nk
+            inc hl
+            inc de
+            dec b
+            jr nz, .kc
+            call rf_bswap
+            jr .mk
+.nk:        ldh a, [rLY]
             cp RF_BLATE
             jr nc, .oam
-            ld hl, rf_new
+            ld a, [rf_bk]                   ; (the base now kept as the one before)
+            inc a
+            jr z, .nv
+            call rf_bswap
+            ld a, $A5
+            ld [rf_bcv], a
+.nv:        ld hl, rf_new
             ld de, rf_bk
             ld bc, 4
             call memcpy
@@ -154,8 +186,12 @@ refl_draw:  ld a, [f_wld]
             ld a, [rf_wave]
             add a, e
 .x:         ld [hl+], a
-            ld a, [rf_set]
-            add a, b
+            ld a, [rf_pend]                 ; (a copy pending: the set it fills, copied by the
+            and a                           ;   next V-Blank's handler right after this OAM: the
+            ld a, [rf_set]                  ;   reflection in step with the party's frame)
+            jr z, .ts
+            xor 4
+.ts:        add a, b
             add a, RF_T
             ld [hl+], a
             ld a, c                         ; the source's palette (bit 4)
@@ -381,14 +417,29 @@ rf_wtile:   ld a, d
 rf_base_mk: ldh a, [is_cgb]
             and a
             jr nz, .c
-            ld a, [rf_bk + 2]
+            ld a, [rf_lkv]                  ; (the recode masks kept while the OBPs are)
+            cp $A5
+            jr nz, .lm
+            ld a, [rf_lk]
+            ld hl, rf_bk + 2
+            cp [hl]
+            jr nz, .lm
+            ld a, [rf_lk + 1]
+            inc hl
+            cp [hl]
+            jr z, .c
+.lm:        ld a, [rf_bk + 2]
+            ld [rf_lk], a
             call rf_lite
             ld hl, rf_r0
             call rf_rm
             ld a, [rf_bk + 3]
+            ld [rf_lk + 1], a
             call rf_lite
             ld hl, rf_r1
             call rf_rm
+            ld a, $A5
+            ld [rf_lkv], a
 .c:         xor a
             ld [rf_bpal], a
             ld b, 0
@@ -888,72 +939,22 @@ refl_pal:   ldh a, [is_cgb]
             jr nz, .c
             ret
 
-; ---- the next frame's start (wa_tick): rf_buf -> the hidden tile set while the V-Blank lasts (the rest
-; the next V-Blank); once whole, that set is shown (refl_draw's next entries)
-rf_copy:    ldh a, [rLCDC]
-            bit 7, a
-            ret z
-            ldh a, [is_cgb]
-            and a
-            jr z, .nv
-            xor a
-            ldh [rVBK], a
-.nv:        ld a, [rf_pend]
-            ld c, a
-            ld a, 64
-            sub c
-            ld b, a                         ; B = the bytes done
-            ld a, [rf_set]
-            xor 4
-            swap a
-            add a, b
-            ld e, a
-            ld d, $80 + RF_T / 16
-            ld a, b
-            add a, low(rf_buf)
-            ld l, a
-            ld a, high(rf_buf)
-            adc a, 0
-            ld h, a
-.lp:        ldh a, [rLY]
-            sub 144
-            cp 8
-            jr nc, .late
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
+; ---- the base and the one before swapped (rf_base / rf_bc, rf_bk + rf_bpal / rf_bck)
+rf_bswap:   ld hl, rf_base
+            ld de, rf_bc
+            ld b, 64
+            call .sw
+            ld hl, rf_bk
+            ld de, rf_bck
+            ld b, 5
+.sw:        ld c, [hl]
+            ld a, [de]
+            ld [hl+], a
             ld a, c
-            sub 8
-            ld c, a
-            jr nz, .lp
-            ld [rf_pend], a
-            ld a, [rf_set]
-            xor 4
-            ld [rf_set], a
-            ret
-.late:      ld a, c
-            ld [rf_pend], a
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .sw
             ret
 
 ; ---- a map's sprites loaded (fld_gfx_spr): nothing kept
@@ -961,6 +962,8 @@ refl_new:   ld a, $FF
             ld [rf_key], a
             ld [rf_tc], a
             ld [rf_bk], a
+            ld [rf_bcv], a
+            ld [rf_lkv], a
             xor a
             ld [rf_pend], a
             ld [rf_vis], a

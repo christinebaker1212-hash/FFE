@@ -3871,13 +3871,7 @@ rows_fix:   ld a, [save_page + $2F5]
 ; ---- the world map's moving water (fdata.py world_water; FF1's sea, tools/gbn src/wanim.s): the copy
 ; lists in WA_CGB / WA_DMG, the routine at $7C00 in both (build.py copies it)
 WA_HB = 48
-wa_tick:    ld a, [rf_pend]                 ; (the reflection's tiles first: refl.s)
-            and a
-            jr z, .nr
-            ld a, RF_BANK
-            ld hl, rf_copy
-            call bank_call
-.nr:        ldh a, [is_cgb]
+wa_tick:    ldh a, [is_cgb]
             and a
             ld a, WA_DMG
             jr z, .d

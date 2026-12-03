@@ -833,3 +833,21 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   tail held for three ticks instead of fading); the lead voice's 15-13-11-9-7 came out unevenly (13-11-10-8-6).
   The earlier translated build played the NES steps as they are. Now the native port does too (`snd.s` `aw` .vol,
   `p58` removed): both voices' levels in the NES's exact ratios (9:7:6:5:4, 15:13:11:9:7).
+
+### Owner's report (2026-12-03, last): the towns' choice window, the reflection
+- "In towns the command window isn't drawing correctly ... the reflections are split up and garbled." Two faults,
+  neither the water's:
+  - The Ask / Learn / Items window drew its letters into the tile set's free ids (up to $7F). Town tile set 5
+    (Altea and three other maps) has 127 tiles, so the window got one: the hand and a scrap of a letter. It now
+    takes the dialogue's top 16 ids ($D0-$DF) when fewer than 16 are free, and the dialogue's drawings keep below
+    them while it is up (`vw_dcap`); Ask's list and the answers no longer touch its letters (`dlg.s` ov_show).
+  - The reflection's tiles were copied at the start of the main loop's frame, inside the V-Blank. FF2's music
+    runs on its own 60.0988 Hz timer, drifting through the V-Blank; while its tick (about 20 lines on the plain
+    Game Boy) sat there, the main loop came back after the V-Blank and the copy never started, for stretches of
+    frames. The reflection then showed an old pose over the moving party. The copy is now in the V-Blank handler
+    (`core.s` rf_vcopy), right after the OAM, whose reflection sprites already point at the set it fills: the
+    reflection is in step with the party's frame. The plain Game Boy took 69 lines to make a pose's base (the
+    flipped, lighter tiles); the walk's other step is now kept (`rf_bc`, over the gradient's records: menus only)
+    and the lighter-shade masks are made once per OBP. Checked frame by frame (reflection pixels against the
+    party's flipped tiles) walking along Altea's stream: mismatched frames 72 -> 14 of 324 on the plain Game Boy,
+    23 -> 6 on the Color, all single frames at a turn or a scrolling frame. Strict checker 0 on Color / DMG / SGB.

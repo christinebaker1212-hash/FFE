@@ -229,6 +229,9 @@ vblank:     push af
             push de
             push hl
             call hram_dma
+            ld a, [rf_pend]                 ; (the town reflection's tiles: refl.s)
+            and a
+            call nz, rf_vcopy
             ld a, [scx_v]
             ldh [rSCX], a
             ld a, [scy_v]
@@ -280,6 +283,45 @@ vblank:     push af
             pop bc
             pop af
             reti
+
+; ---- the reflection's tiles (refl.s rf_buf, 64 bytes) into the hidden set, which is then shown: in
+; the V-Blank handler, right after the OAM that points at it
+rf_vcopy:   ldh a, [is_cgb]
+            and a
+            jr z, .d
+            ldh a, [rVBK]
+            push af
+            xor a
+            ldh [rVBK], a
+            call .d
+            pop af
+            ldh [rVBK], a
+            ret
+.d:         ld a, [rf_set]
+            xor 4
+            ld [rf_set], a
+            swap a
+            ld e, a
+            ld d, $87                       ; (refl.s RF_T $70: $8700)
+            ld hl, rf_buf
+            ld b, 16
+.l:         ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .l
+            xor a
+            ld [rf_pend], a
+            ret
 
 ; ---- the windows' gradient (the Color): a list per screen (grad.s gr_build): the colours for line
 ; 0, written here in V-Blank, then entries (LYC line, count, (BCPS, low, high) x count) up to $FF;
