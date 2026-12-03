@@ -412,8 +412,9 @@ def ul_masks(rom):
     src = rom.prg[0x14 * 0x4000:0x15 * 0x4000]
     gfx = b''.join(nes2gb(src[16 * t:16 * t + 16]) for t in range(1024))
     out = bytearray()
-    for job in range(1024 // 42):
-        til = gfx[job * 0x2A0:job * 0x2A0 + 96]
+    for job in range(1024 // 42 + 8):                   # (24 + i: the guests' pictures, FF3 3F/E034:
+        til = gfx[job * 0x2A0:job * 0x2A0 + 96] if job < 24 else gfx[0x3C00 + 0x60 * (job - 24):][:96]
+                                                        #   $3C00 + $60 i; ui.s u_gst, ul.s)
         S = [0] * 26
         for c in range(24):
             o = (c // 8) * 32 + (c & 7) * 2
@@ -542,6 +543,9 @@ def engine_src(rom=None):
     c, r = split(rd('uflush'))                    # (the menus' one-step sends: ui.s u_flush)
     codes.append(c)
     rams.append(r)
+    if rom is not None:
+        import ui
+        codes.append(ui.guest_cols(rom))
     c, r = split(rd('cfgs'))                      # (Config's settings in cart RAM)
     codes.append(c)
     rams.append(r)

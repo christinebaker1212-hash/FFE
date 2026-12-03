@@ -865,7 +865,7 @@ mx_magic:   ld a, [W7 + $7E88]              ; the spell's sound
 .sp:        ld a, [W7 + $7E99]              ; split (2F/B93A): the type into the first free slot
             cp $FF
             ret z
-            ld c, a
+spl_anim:   ld c, a
             ld hl, W7 + $7DA7
             ld b, 0
 .s1:        ld a, [hl]

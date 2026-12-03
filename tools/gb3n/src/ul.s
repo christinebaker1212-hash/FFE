@@ -85,7 +85,7 @@ ul_run:     ldh a, [rSVBK]
             call ul_pic
             ld a, [ul_m]
             inc a
-            cp 4
+            cp 5                            ; (4: the guest's picture on the main menu, mm.s mn_guest)
             jr nz, .m
             call ul_sums
 .x:         pop af
@@ -94,7 +94,7 @@ ul_run:     ldh a, [rSVBK]
 ; NZ: a member's picture is shown (OAM entry 6 m: y 1-159, tile U_PIC + 6 m)
 ul_any:     ld hl, oam_buf
             ld c, U_PIC
-            ld b, 4
+            ld b, 5                         ; (4: the guest's)
 .m:         ld a, [hl]
             and a
             jr z, .n
@@ -227,6 +227,16 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             sub U_PIC
             cp e
             ret nz                          ; (not a picture there)
+            cp 24                           ; (slot 4: the guest's - VRAM bank 0, OBJ palette 4 - only
+            jr c, .pk                       ;   with a guest: mm.s mn_guest)
+            inc l
+            ld a, [hl]
+            cp 4
+            ret nz
+            ld a, [GUEST]
+            and a
+            ret z
+.pk:
             ld a, [ul_py]
             and 7
             ret nz                          ; (pictures sit on rows)
@@ -241,11 +251,18 @@ ul_pic:     ld a, [ul_m]                    ; OAM entry 6 m: y, x, tile U_PIC + 
             srl a
             ld [ul_bx], a
             ld a, [ul_m]                    ; its job's outline rows (build.py ul_masks: UL_MSK +
-            add a, low(UL_JOB)              ;   78 job; made per send here before, a frame of the
-            ld l, a                         ;   main menu's opening)
+            cp 4                            ;   78 job; made per send here before, a frame of the
+            jr c, .jb                       ;   main menu's opening; slot 4, the guest: 24 + (guest -
+            ld a, [GUEST]                   ;   1) & 7, FF3 3F/E034's pictures)
+            dec a
+            and 7
+            add a, 24
+            jr .jg
+.jb:        add a, low(UL_JOB)
+            ld l, a
             ld h, high(UL_JOB)
             ld a, [hl]
-            ld l, a
+.jg:        ld l, a
             ld h, 0
             ld d, h
             ld e, l

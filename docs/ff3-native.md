@@ -1171,3 +1171,21 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   Magic Key unlocks never opened. Now as FF3 (fix:E6A8): with $6021 bit 6 set (event switch $0E: the Thief's
   ability or the key's event) the door opens with sound $92 like a type-5 door, and the next step clears the bit
   (fix:E38B) (`main.s .t6`, `.go2`). Checked: the Magic Key on map 78 opens the door, walking on locks it again.
+
+### 2026-12-03 (last), the guest on the main menu, the whole-game hunt
+- The guest (owner: "The Guest DOES have free space - move the Gil/Capacity/Time up, and place them below ... ONLY
+  reposition when a guest is actually there. Otherwise, keep its normal position, and better center that position"):
+  with a guest in the party (GS+$0B) the main menu's lower window shows Gil / Capacity / Time on its rows 11-13 and the
+  guest's picture below them (`mm.s mn_guest`; OAM 24-29, OBJ palette 4, the picture in VRAM bank 0 $8180 as slot 4 of
+  `uflush.s uf_pics` / `hb_pics`). Its tiles are FF3's guest pictures (CHGFX $7C00 + 96 (guest - 1)); its colours FF3's
+  own (3C/82D8 + $19, the sprite colour sets at 7F/E1CC; Toad colours when the whole party is a Toad, as FF3), made by
+  `ui.py guest_cols` at build time; the outline from `build.py ul_masks` (masks 24-31). The field's tiles under it are
+  sent back when the menu closes (`uflush.s ug_back`). The place line has no room then and is left out while a guest
+  is there. Without a guest the window is centred on what it shows: Gil / Capacity / Time on rows 13-15 with no place,
+  one row higher for 1-2 place lines, two for 3, three for 4 (Capacity left out then, as before).
+- The dialogue's $0C code (found in the hunt): the shown member's name (GS+$0E), as FF3 - it printed the first
+  member's name ("Doga: <leader> and the others..." named the wrong one after Select had changed the shown member).
+- Monsters that split (found in the hunt): FF3's 31/BF53 after a character's weapon hits was missing (`btlmagic.s
+  f_split`, called from `btlfight.s` at 31/A28D): a living monster with byte $38 = $4F splits into the first free slot
+  unless both hands' weapons carry the no-split flag; the copy appears with "Divided" (`btlfx.s spl_anim`). Checked on
+  formation 131 (the Death Claws split).

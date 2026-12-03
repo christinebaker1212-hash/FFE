@@ -449,6 +449,47 @@ mn_back:    call u_fadeout
             ret
 
 mn_none:    db 0
+; the guest (FF3 $600B; 3C/80CB, called at 3D/A5B3 / A6D7: its picture in the main menu's guest window).
+; None: Z, its sprites hidden. Else NZ: its picture (FF3 3F/E034: CHGFX_BANK $7C00 + $60 ((guest - 1)
+; & 7), 6 tiles -> VRAM bank 0 tiles $18-$1D - the menu's bank 1 has none free; the field's, loaded
+; again at close: ui.s u_closeb) sent with the canvas (uflush.s uf_pics, picture 4), its colours (3C/8119:
+; palette $82D8 [$19 + guest - 1], all members toads 3C/8224: palette 2 - ui.py U_GCOL / U_GTOAD) ->
+; OBJ palette 4, the sprites (OAM 24-29) centred in the window's rows 14-16, outlined as the members'
+; (ul.s slot 4)
+mn_guest:   ld a, [GUEST]
+            and a
+            jr nz, .g
+            ld hl, oam_buf + 4 * 24
+            ld b, 6
+.h:         ld [hl+], a
+            inc l
+            inc l
+            inc l
+            dec b
+            jr nz, .h
+            xor a
+            ret
+.g:         ld a, CODE10                    ; (its tiles and colours: uflush.s ug_req)
+            ld hl, ug_req
+            call far_call
+            ld a, [u_k]                     ; the sprites: x 116 - the window's middle, 124 - y 112
+            push af
+            ld a, 4
+            ld [u_k], a
+            ld b, 116
+            ld c, 112
+            call u_pic
+            ld hl, oam_buf + 4 * 24 + 3
+            ld de, 4
+            ld b, 6
+.a:         ld [hl], 4                      ; (OBJ palette 4, VRAM bank 0)
+            add hl, de
+            dec b
+            jr nz, .a
+            pop af
+            ld [u_k], a
+            or 1
+            ret
 ; member u_k's picture (sprites, its job's tiles and colours)
 mn_mpic:    ld a, [u_k]
             add a, a
@@ -484,7 +525,7 @@ mn_drawc:   ld a, CODE10
             ld a, [hl]
             cp 4
             jr nz, .p
-            ret
+            jp mn_guest
 mc_begin:   ld a, CODE10
             ld hl, mc_begin9
             jp far_call
@@ -505,7 +546,8 @@ mn_draw:    call u_cls
             call u_box
             ld bc, $0B0A                    ; (Gil, Capacity, Time; the place below: 3 lines, or 4
             ld de, $0908                    ;   from Capacity's row - joined to the commands'
-            call u_box                      ;   window by a divider, as the file screen's parts)
+            call u_box                      ;   window by a divider, as the file screen's parts; with a
+                                            ;   guest its picture below them instead: mn_guest)
             call mn_div
             xor a
             ld [u_k], a
@@ -547,7 +589,12 @@ mn_draw:    call u_cls
             ld a, [hl]
             cp MM_N
             jr nz, .c
-            ldh a, [is_world]               ; the place first (its lines: 4 take Capacity's row)
+            call mn_guest                   ; a guest (owner, 2026-12-03): Gil, Capacity, Time on the
+            jr z, .np                       ;   window's top rows, its picture below (FF3 3C/80CB: the
+            ld a, $0E                       ;   main menu's guest window); no place line - no room
+            ld [mn_row], a
+            jr .gil
+.np:        ldh a, [is_world]               ; the place first (its lines: 4 take Capacity's row)
             and a
             ld hl, U_WORLD
             jr nz, .pl
@@ -558,12 +605,13 @@ mn_draw:    call u_cls
             jr z, .pl
             ld hl, U_TITLE
             call u_fstr
-.pl:        push hl                         ; (the lines centred in the window's rows 11-16: Gil,
-            ld b, 0                         ;   Capacity, Time, then the place - no place or 1 line:
-            ld c, $0F                       ;   rows 12-15, 2 or 3 lines: 11-16, 4: Capacity's row
-            ld a, [hl]                      ;   taken; at the top they left the window's lower half
-            and a                           ;   empty, owner)
-            jr z, .c3
+.pl:        push hl                         ; (the lines centred in the window's inside - lines 88-138,
+            ld b, 0                         ;   under the divider - as near as whole rows go: Gil,
+            ld c, $10                       ;   Capacity, Time, then the place - no place: rows 13-15,
+            ld a, [hl]                      ;   1 or 2 lines: 12-15 / 12-16, 3: 11-16, 4: Capacity's
+            and a                           ;   row taken; at the top they left the window's lower
+            jr z, .c3                       ;   half empty, owner; centred better, owner 2026-12-03)
+            dec c
 .cn:        ld a, [hl+]
             and a
             jr z, .c4
@@ -572,8 +620,8 @@ mn_draw:    call u_cls
             inc b
             jr .cn
 .c4:        ld a, b
-            and a
-            jr z, .c3
+            cp 2
+            jr c, .c3
             dec c
             cp 3
             jr c, .c3

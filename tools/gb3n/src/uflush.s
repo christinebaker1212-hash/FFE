@@ -1773,8 +1773,8 @@ uf_cost:    ld a, 7
             ld e, a
 .rn:        inc c
             jr .r
-.rd:        ld a, [uj_pend]                 ; the pictures: 6 + 2 each
-            ld b, 4
+.rd:        ld a, [uj_pend]                 ; the pictures: 6 + 2 each (4: the guest's)
+            ld b, 5
 .p:         rrca
             jr nc, .pn
             push af
@@ -2210,8 +2210,14 @@ hb_pics:    ld a, [uf_dark]
             ld e, a
             ld a, 6
             ld [vc_left], a
+            pop bc                          ; (picture 4, the guest: VRAM bank 0 - uf_pics)
+            push bc
+            ld a, b
+            cp 4
             ld a, 1
-            ld [vc_bank], a
+            jr c, .vb
+            xor a
+.vb:        ld [vc_bank], a
             ld a, CHGFX_BANK
             call hb_romb
             pop bc
@@ -2786,8 +2792,12 @@ uf_pics:    ld b, 0
             ld a, c
             and $F0
             ldh [rHDMA4], a
-            ld a, 1
-            ldh [rVBK], a
+            ld a, b                         ; (VRAM bank 1; picture 4, the main menu's guest: bank 0
+            cp 4                            ;   tiles $18-$1D, the field's - ui.s u_closeb loads them
+            ld a, 1                         ;   again; mm.s mn_guest)
+            jr c, .vb
+            xor a
+.vb:        ldh [rVBK], a
             ld c, 6 - 1
             ld a, CHGFX_BANK
             call dma_romb
@@ -2795,6 +2805,101 @@ uf_pics:    ld b, 0
             ldh [rVBK], a
 .n:         inc b
             jr .l
+
+; the main menu's guest (mm.s mn_guest): its picture (FF3 3F/E034: CHGFX_BANK $7C00 + $60 ((guest - 1) & 7))
+; sent with the canvas as picture 4 (uf_pics: VRAM bank 0 tiles $18-$1D), its colours (ui.py U_GCOL; all
+; members toads: U_GTOAD) -> OBJ palette 4 colours 1-3
+ug_req:     ld a, [GUEST]
+            dec a
+            push af
+            and 7                           ; $7C00 + 96 i
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, de
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $7C00
+            add hl, de
+            ld a, l
+            ld [uj_src + 8], a
+            ld a, h
+            ld [uj_src + 9], a
+            ld a, [uj_pend]
+            or $10
+            ld [uj_pend], a
+            pop af
+            and $0F
+            ld e, a
+            add a, a
+            add a, e
+            ld e, a
+            ld d, 0
+            ld hl, U_GCOL
+            add hl, de
+            ld a, [GS + $102]
+            ld b, a
+            ld a, [GS + $142]
+            and b
+            ld b, a
+            ld a, [GS + $182]
+            and b
+            ld b, a
+            ld a, [GS + $1C2]
+            and b
+            bit 5, a
+            jr z, .c
+            ld hl, U_GTOAD
+.c:         ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld de, u_palt + 64 + 4 * 8 + 2
+            ld b, 3
+.o:         push bc
+            push de
+            call nes_col                    ; ([HL++] -> A, D)
+            ld b, d
+            pop de
+            ld [de], a
+            inc de
+            ld a, b
+            ld [de], a
+            inc de
+            pop bc
+            dec b
+            jr nz, .o
+            pop af
+            ldh [rSVBK], a
+            ret
+; (ui.s u_closeb, black, the menu's sprites gone) with a guest the main menu's picture was in VRAM bank 0's
+; tiles $18-$1D: the field's again (as load_map), the world map's water redrawn whole
+ug_back:    ld a, [GUEST]
+            and a
+            ret z
+            xor a
+            ldh [wa_ok], a
+            ldh [wa_hi], a
+            ld a, [uf_dark]
+            ld [vc_blk], a
+            ld a, [M_ENT + 2]
+            ld [vc_src], a
+            ld a, [M_ENT + 3]
+            add a, high(16 * $18)
+            ld h, a
+            ld l, low(16 * $18)
+            ld de, $8000 + 16 * $18
+            ld b, 6
+            xor a
+            call vcopyx
+            xor a
+            ld [vc_blk], a
+            ret
 
 ; ---- V-Blank (the handler's end, main.s uf_vbl: this bank mapped): a menu's hidden VRAM bank gets the
 ; pool tiles it lacks in what is left of this V-Blank (the flip then has little to send), then a
@@ -4724,7 +4829,7 @@ uf_shok:    ds 1                            ; 1: WRAM 6 holds what VRAM shows
 uf_dark:    ds 1                            ; 1: the screen is black (a fade): a plain send
 uj_pend:    ds 1                            ; the pictures chosen, not sent (bit m)
 uf_pal:     ds 1                            ; their colours to upload with them
-uj_src:     ds 8                            ; their tiles' ROM addresses (CHGFX_BANK)
+uj_src:     ds 10                           ; their tiles' ROM addresses (CHGFX_BANK; 4: the guest's, mm.s)
 uf_rm:      ds 3                            ; rows (18 bits)
 uf_front:   ds 1                            ; the VRAM bank the shown canvas's pool cells use
 uf_ub:      ds 1                            ; (uf_up: the bank)

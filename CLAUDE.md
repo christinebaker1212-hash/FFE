@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: FF3 item descriptions, item select, full names)
+# GB port status (last updated 2026-12-03: FF3 guest on the main menu, splitting monsters)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -256,6 +256,8 @@ the 38 missing Strategy pages; Phoenix Down; the sell window's How many? box wit
 names in full everywhere (NAME_BANK; were cut at 15 letters), "R.Hand" / "L.Hand" in Equip.
 Fixed on the way: Bread from the Item screen (black screen, garbled menu); locked doors (FF3's tile type 6) now
 open for the Thief / Magic Key.
+FF3, 2026-12-03 (last): the main menu shows a guest's picture below Gil / Capacity / Time (only with a guest; the place
+line left out then), the normal layout centred; dialogue code $0C names the shown member; monsters split as FF3 (31/BF53).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

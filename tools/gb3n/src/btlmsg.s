@@ -548,8 +548,10 @@ sc_num:     ld a, [ba_dirty]                ; (an animation used their tiles: lo
             call wait_vbl                   ; (the party back to sprites 0-23, 24-39 clear)
             ld a, 64
             call num_rotl
-            ld a, [W7 + $7EE1]              ; (the split animation: later)
-            ret
+            ld a, [W7 + $7EE1]              ; 34/8463: a weapon's split - the new monster shown
+            bit 7, a                        ;   (2F/B93A, btlfx.s)
+            ret nz
+            jp spl_anim
 
 ; oam_buf rotated left by A bytes (three reversals: 0..A-1, A..159, all)
 num_rotl:   ld c, a

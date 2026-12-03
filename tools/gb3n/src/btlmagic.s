@@ -1042,7 +1042,11 @@ spl_none:   ld a, $FF
 ; 31/B9A0: the monster in slot $18 copied to slot $1C (31/B9AB), its status buffers cleared
 spl_copy:   ld a, $FF
             ld [W7 + $78D8], a
-            ld a, [BZ + $18]
+            call spl_cp1
+            jr spl_clr
+; 31/B9AB copy monster properties: slot $18's 64 bytes to slot $1C, its flags (monster, no item /
+; magic flags), byte $2E cleared; $20 / $21 the new one
+spl_cp1:    ld a, [BZ + $18]
             call rec_ptr
             ld de, $0100
             add hl, de
@@ -1076,7 +1080,7 @@ spl_copy:   ld a, $FF
             ld [hl+], a
             inc hl
             ld [hl], 0
-            ; (fall through)
+            ret
 ; 31/B9ED clear target status ($1C)
 spl_clr:    ld a, [BZ + $1C]
             add a, a
@@ -1089,6 +1093,127 @@ spl_clr:    ld a, [BZ + $1C]
             ld hl, BZ + $F0
             add hl, de
             ld [hl], a
+            ret
+
+; 31/BF53 split monster (after a character's weapon hits): a living monster (no status in $E8 /
+; $E0 of its two buffers) whose byte $38 is $4F ("split"), hit at least once, splits into the first
+; free slot unless both hands' weapons have bit 1 of their byte $16 / $1B set (bare hands or a
+; shield split it) - the new one a copy with no status, "Divided" queued; $7EE1 its type for the
+; damage numerals' end (btlmsg.s: 2F/B93A)
+f_split:    xor a
+            ld [BZ + $18], a
+            call tgt_flags
+            bit 7, a
+            ret z                           ; (a character)
+            ld a, [BZ + $64]
+            ld e, a
+            ld d, 0
+            ld hl, BZ + $E0
+            add hl, de
+            ld a, [hl+]
+            and $E8
+            ret nz
+            ld a, [hl]
+            and $E0
+            ret nz
+            ld c, $38
+            ld a, $70
+            call zpy
+            ld a, [hl]
+            cp $4F
+            ret nz
+            ld a, [BZ + $BB]
+            ld b, a
+            ld a, [BZ + $BC]
+            or b
+            ret z
+            ld c, $31                       ; the right hand: a weapon?
+            call .hand
+            jr z, .lft
+            ld c, $16
+            call .flag
+            jr z, .go
+            ld c, $32                       ; (its flag set: the left hand's weapon decides; none: no split)
+            call .hand
+            ret z
+            ld c, $1B
+            call .flag
+            jr z, .go
+            ret
+.lft:       ld c, $32                       ; (31/BF9D: no right weapon - the left one, or none: split)
+            call .hand
+            jr z, .go
+            ld c, $1B
+            call .flag
+            ret nz
+.go:        ld hl, W7 + $7DA7               ; 31/BFAE: the first free slot of 6
+            ld c, 0
+.f:         ld a, [hl+]
+            cp $FF
+            jr z, .got
+            inc c
+            ld a, c
+            cp 6
+            jr nz, .f
+            ret
+.got:       ld a, c
+            ld [BZ + $1C], a
+            ld e, c
+            ld d, 0
+            ld hl, W7 + $7EC4
+            add hl, de
+            ld [hl], 0
+            sla e
+            ld hl, BZ + $E0
+            add hl, de
+            ld [hl], 0
+            ld a, [BZ + $68]                ; ($7BE1: bit [$68] cleared)
+            and 7
+            call bitmask
+            cpl
+            ld hl, W7 + $7BE1
+            and [hl]
+            ld [hl], a
+            call tgt_flags
+            and 7
+            ld [BZ + $18], a
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $7DA7
+            add hl, de
+            ld a, [hl]
+            ld [W7 + $7EE1], a
+            call spl_cp1
+            ld a, [BZ + $1C]                ; (its status bytes 1-2 cleared)
+            call rec_ptr
+            ld de, $0101
+            add hl, de
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            ld a, [W7 + $78EE]              ; "Divided" at $78DA + $78EE (FF3 does not count it)
+            ld e, a
+            ld d, 0
+            ld hl, W7 + $78DA
+            add hl, de
+            ld [hl], $6F
+            ret
+; C = the attacker's byte: Z if no weapon (0 or a shield, bit 7)
+.hand:      ld a, $6E
+            call zpy
+            ld a, [hl]
+            and a
+            ret z
+            bit 7, a
+            jr z, .h1
+            xor a
+            ret
+.h1:        or 1                            ; (NZ)
+            ret
+; C = the attacker's byte: Z if its bit 1 is clear
+.flag:      ld a, $6E
+            call zpy
+            bit 1, [hl]
             ret
 
 ; 31/B51F attack effect $12: self-destruct (damage = current hp x 4; at full hp nothing)

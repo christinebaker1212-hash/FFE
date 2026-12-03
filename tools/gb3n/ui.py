@@ -338,6 +338,16 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     return src
 
 
+def guest_cols(rom):
+    """the main menu's guest picture colours (uflush.s ug_req, bank CODE10): FF3 3C/8119, palette id
+    $82D8[$19 + guest - 1] - 0-2, else 3 - of the menu's sprite palettes (fix:E1CC); all members toads
+    3C/8224: palette 2. 16 x 3 NES colours, then the toads' 3"""
+    spr = rom.b(0x7F, 0xE1CC, 16)
+    gp = b''.join(spr[4 * min(i, 3) + 1:4 * min(i, 3) + 4] for i in rom.b(0x3C, 0x82D8 + 0x19, 16))
+    db = lambda label, data: '%s:\n    db %s\n' % (label, ', '.join(str(v) for v in data))
+    return db('U_GCOL', gp) + db('U_GTOAD', spr[9:12])
+
+
 def ps_data(bank):
     """the menus' glyphs pre-shifted for ui.s / uts.s (bank CODE14 at $5000): glyph g (code $80 + g,
     up to MENU_LAST), pen offset s (0-7): 16 bytes at UT_PS + 128 g + 16 s, the 8 rows' left byte

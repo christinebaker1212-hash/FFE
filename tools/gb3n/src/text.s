@@ -122,8 +122,12 @@ t_page:     ld a, 1
             ld c, a
 .num:       call t_num
             jp .ch
-.c10:       cp $10
-            jp c, .ch                       ; ($04, $06-$0F: later)
+.c10:       cp $0C
+            jr nz, .c10b
+            ld a, [GS + $0E]                ; $0C: the showing member's name (fix:EFF0: $6106 + [$600E])
+            jr .nmo
+.c10b:      cp $10
+            jp c, .ch                       ; ($06-$0B, $0D-$0F: menu codes FF3's own menus use)
             call t_skip1                    ; $10-$27: one parameter byte
             ld a, b
             cp $18
@@ -143,7 +147,7 @@ t_page:     ld a, 1
             and 3                           ; $10-$13: a character's name ($6106 + $40 n)
             rrca
             rrca
-            add a, 6
+.nmo:       add a, 6
             ld l, a
             ld h, high(GS + $100)
             ld b, 6

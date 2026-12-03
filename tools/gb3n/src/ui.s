@@ -156,7 +156,9 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             call font_back
             xor a
             ld [vc_blk], a
-.nf:
+.nf:        ld a, CODE10                    ; (with a guest the main menu's picture was in VRAM bank 0's
+            ld hl, ug_back                  ;   field tiles: uflush.s)
+            call far_call
             ld a, CODE10                    ; (the field's sprite tiles: uflush.s fld_gfx)
             ld hl, fld_gfx
             call far_call

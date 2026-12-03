@@ -1625,7 +1625,8 @@ fe_end:     ld a, [BZ + $74]                ; 31/A264: running members can't def
 .x:         call atk_flags
             bit 7, a
             ret nz
-            ld c, $31                       ; (split monsters: later) the numbers of hits shown
+            call f_split                    ; (31/A28D: btlmagic.s)
+            ld c, $31                       ; the numbers of hits shown
             ld a, $6E
             call zpy
             ld a, [hl]
