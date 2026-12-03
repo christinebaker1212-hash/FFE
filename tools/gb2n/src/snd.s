@@ -193,7 +193,9 @@ snd_tick:   ld a, [tri_lc]                  ; (the triangle's linear counter)
             ld [sfx_err], a
             call sfx_errf
             jr .sw
-.mu:        call mus_update
+.mu:        ld a, [tr_mute]                 ; (held: the encounter transition, trans.s)
+            and a
+            call z, mus_update
 .sw:        call sw_tick
             call sw_tick
             jp vol_apply

@@ -946,3 +946,27 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   are back, since turning it off mid-frame showed the window frame in the flash's shades for a frame.
 - Checked: Grenades (Color: six, the acting one flashes), Sergeants x 4 (plain Game Boy), the White Dragon (Color,
   plain Game Boy, SGB); strict checker 0 on all three.
+
+### Owner's request (2026-12-03): FF1's encounter transition
+- A battle from the field (random encounters, event and talk battles: everything through `fld.s` .batl; not the
+  Arena / Bestiary / Boss Rush) now opens with FF1's transition (`src/trans.s`, tables `trans.py`, from
+  `tools/gbn/battle.py` trans_tables / `loc.s` bt_trans2): 8 frames of two white flashes over the still map, 24
+  of the map swirling (a rolling ripple) and drawn in towards the party's line, 16 of its lines parting (every
+  other one left / right) as the picture folds onto the party and fades to white, 5 white; the battle then loads
+  and fades in from white.
+  - Per line SCX / SCY: 48 frames x 288 bytes in ROM bank 5 at $4400 (after FF2's armour / weapon tables; the
+    ROM is full otherwise), each frame's colour level after them. Copied per frame into two WRAM page pairs
+    ($C0/$C1, $C3/$C4: battle RAM, free while the field hands over), the field's scroll added; the STAT mode-0
+    interrupt writes line LY + 1's values in each H-Blank (`core.s` stat_rx, at the top of stat_isr, by HRAM
+    `hrx`; gr_frame leaves the STAT interrupt on while it is set).
+  - Only the party's four sprites stay; they follow the twist at their line (screen line 69).
+  - Sound: FF2's own encounter sound (0F/DC6A): the music held (`tr_mute`, snd_tick skips mus_update; $4015 = $08
+    silences pulses and triangle), the noise at full volume, its period (frame / 2) | 3, restarted each frame.
+    The battle's song releases the hold.
+  - Colours: the Color mixes the palettes towards white (`tr_wh`: pal_upd's white path, c + (31 - c) w / 8; $80
+    makes it follow fade_lv x 2, which bs_open's fade-in uses; the window gradient waits until the fade is done).
+    The plain Game Boy lightens the shades (its fades go to white anyway). The Super Game Boy lightens for the
+    flashes and darkens for the fold, as all its fades end in black, so the battle's fade-in from black follows
+    without a jump.
+- Checked in SameBoy: throne room, a town (map 5) and the world map, Color / plain Game Boy / SGB; return to the
+  field after the battle (scroll, sprites, music, STAT restored); strict checker 0 on all three.

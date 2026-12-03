@@ -269,6 +269,9 @@ map_main:   call map_load
             jp z, .mv
             xor a
             ld [f_bgo], a
+            call fcall                      ; (FF1's encounter transition: trans.s)
+            db BTL_BANK
+            dw fld_trans
             ld a, [f_btl]
             call fcall
             db BTL_BANK

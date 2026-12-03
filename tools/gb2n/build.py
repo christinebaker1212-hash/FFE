@@ -31,6 +31,7 @@ import btldata
 import itemdesc
 import sgb2
 import best
+import trans
 
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, DESC, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
@@ -336,6 +337,7 @@ def main():
     gift = [e['id'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json'))) if e['en'] == 'Ribbon']
     consts.update(GIFT_ITEM=gift[0] if gift else 0)             # (the Bestiary's gift: FF2's Ribbon)
     consts.update(btldata.FXG)
+    consts.update(trans.consts(), TR_BANK=PROPS)                # the encounter transition (trans.py, src/trans.s)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
@@ -375,7 +377,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
-    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s'):
+    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s', 'trans.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
@@ -438,6 +440,7 @@ def main():
     place(banks, TESTSAVE, 0x4000, save)
     if '--sndtest' in a: place(banks, TESTSAVE, 0x4300, st)
     place(banks, PROPS, 0x4000, rom.bank(12)[0:0x400])        # FF2's armour / weapon tables (0C/8000, 0C/80F6)
+    place(banks, PROPS, trans.TAB, trans.tables())             # the encounter transition's scroll tables
     place(banks, MUS, 0x4000, sound.mus_bank(rom))            # FF2's songs and driver tables, the period table
     place(banks, FDATA, 0x4000, fdb)                          # the field's data bank (fdata.py)
     place(banks, fxb, 0x6000, btldata.fx_gfx(rom))            # the attack animations' graphics

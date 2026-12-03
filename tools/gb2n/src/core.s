@@ -87,6 +87,8 @@ wd_k:       ds 1            ; word under the hand (kept)  (words.s)
 sv_k:       ds 1            ; file under the hand (kept)  (save.s)
 section wram, $D563           ; (free single bytes)
 pt_hold:    ds 1            ; 1: the play time not counted (a save being summed and written)
+tr_wh:      ds 1            ; the Color's palettes mixed towards white: 1-8 that level, $80 fade_lv x 2 (trans.s)
+tr_mute:    ds 1            ; 1: the music held (the encounter transition: its noise alone)
 section wram, $D576           ; (free single bytes)
 dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect (FF2's flash), else
                             ;   its fades lighten to white
@@ -106,6 +108,7 @@ section hram, $FF80
 hram_dma:   ds 10
 is_cgb:     ds 1
 tmp:        ds 4
+hrx:        ds 1            ; the encounter transition: the SCX page the STAT handler reads (0: off; trans.s)
 
             if TRAP38
 section bank 0, $0038
@@ -352,7 +355,10 @@ gr_frame:   ld a, [gr_cur]
             ld a, 95
             ldh [rLYC], a
             ret
-.off:       ldh a, [rIE]
+.off:       ldh a, [hrx]                    ; (the encounter transition's lines: trans.s)
+            and a
+            ret nz
+            ldh a, [rIE]
             and $FD
             ldh [rIE], a
             ret
@@ -397,7 +403,23 @@ gr_frame:   ld a, [gr_cur]
 ; H-Blank awaited and the colours written at its start (at most GR_WMAX: they end within H-Blank
 ; and the next line's OAM scan, never in drawing time); LYC set to the next entry's line ($FF:
 ; none). Entered late (H-Blank already begun): a fresh H-Blank, a line later
+stat_rx:    push hl                         ; (the encounter transition: line LY + 1's SCX / SCY
+            ld h, a                         ;   from pages hrx / hrx + 1, in this H-Blank: trans.s)
+            ldh a, [rLY]
+            inc a
+            ld l, a
+            ld a, [hl]
+            ldh [rSCX], a
+            inc h
+            ld a, [hl]
+            ldh [rSCY], a
+            pop hl
+            pop af
+            reti
 stat_isr:   push af
+            ldh a, [hrx]
+            and a
+            jr nz, stat_rx
             ld a, [bn_on]                   ; (the banner: the window hidden from line 24, by WX in
             and a                           ;   line 23's H-Blank: FF1's rule, not LCDC)
             jr z, .nb
@@ -672,7 +694,14 @@ pal_upd:    ld a, [sgb_on]                  ; (the Super Game Boy: full dark = m
 .ns:        ldh a, [is_cgb]
             and a
             jr z, .p
-            ld a, [fade_lv]
+            ld a, [tr_wh]                   ; (the encounter transition's white: trans.s)
+            and a
+            jr z, .nw
+            ld a, BTL_BANK
+            ld hl, tr_white
+            call bank_call
+            jr .cc
+.nw:        ld a, [fade_lv]
             ld c, a
             ld hl, pal_buf
             ld de, pal_out
@@ -726,7 +755,7 @@ pal_upd:    ld a, [sgb_on]                  ; (the Super Game Boy: full dark = m
             pop hl
             dec b
             jr nz, .l
-            ld a, [CF_LCD]                  ; (the Color's LCD colours: FF1's correction)
+.cc:        ld a, [CF_LCD]                  ; (the Color's LCD colours: FF1's correction)
             and a
             jr z, .p
             ld a, UIGFX_BANK

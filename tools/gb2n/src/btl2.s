@@ -160,8 +160,13 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ldh [rLCDC], a
             xor a                           ; (cursor sounds: on while commands are chosen, btl.s)
             ld [menu_snd], a
+            ld a, [tr_wh]                   ; (after the encounter transition: the gradient once
+            and a                           ;   the fade from white is done)
+            jr nz, .ng
             ld a, [gr_next]
             ld [gr_cur], a
+.ng:        xor a                           ; (the music back: trans.s held it)
+            ld [tr_mute], a
             ld a, [b_cls]                   ; the song (0B/9306: a boss's unless the B battle)
             ld e, 0
             cp 9
@@ -186,6 +191,13 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             dec a
             cp $FF
             jr nz, .fi
+            ld a, [tr_wh]
+            and a
+            jr z, .in
+            xor a
+            ld [tr_wh], a
+            ld a, [gr_next]
+            ld [gr_cur], a
 .in:        call wait_vbl                   ; the party comes in (2 px a frame)
             ld c, 0
             ld b, 0
@@ -244,6 +256,8 @@ bs_vcopy:   push af
 
 ; ---- the battle over: fade out, the field takes over (it loads its map again)
 bs_leave:   xor a
+            ld [tr_mute], a
+            ld [tr_wh], a
             ld [pad_aon], a
             ld [bub_on], a
             ld [dmg_spl], a                 ; (the plain Game Boy's split off)
@@ -1759,6 +1773,9 @@ bs_wup2:    ld a, $80
             xor a
             ldh [rVBK], a
 .g:         call wait_vbl
+            ld a, [tr_wh]                   ; (fading in from the encounter transition's white:
+            and a                           ;   the gradient after it, bs_open)
+            ret nz
             ld a, [gr_next]
             ld [gr_cur], a
             ret
