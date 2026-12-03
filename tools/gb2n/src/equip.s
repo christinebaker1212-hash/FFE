@@ -60,7 +60,9 @@ equip_run:  ld [eq_mk], a
             call eqs_hand
             jr .loop
 .a:         call eq_choose
-            jr .draw
+            ld a, 2                         ; (back from the list in place: the Equip screen fades only
+            ld [scr_quiet], a               ;   coming in, going out and to another member; owner,
+            jr .draw                        ;   2026-12-03)
 
 eqs_hand:   ld a, [eq_cur]                  ; slot rows 7 + k
             add a, 7

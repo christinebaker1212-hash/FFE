@@ -429,6 +429,7 @@ def main():
         for _ in range(8): c = ((c << 1) ^ 0x1021) & 0xFFFF if c & 0x8000 else (c << 1) & 0xFFFF
         crc[i] = c
     place(banks, UIGFX, 0x7E00, bytes(c >> 8 for c in crc) + bytes(c & 0xFF for c in crc))
+    place(banks, UIGFX, 0x7000, bytes(((b >> k) | (b << (8 - k))) & 0xFF for k in range(8) for b in range(256)))
     place(banks, UIGFX, 0x6100, pids)
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))

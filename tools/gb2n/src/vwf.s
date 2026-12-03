@@ -13,6 +13,7 @@ UG_PALS    = $5600          ; Color palettes BG 0-7, OBJ 0-7
 UG_RNG     = $5700          ; FF2's random number table
 UG_PORT    = $5800          ; portraits (12 x 12 tiles, palette slots applied)
 UG_PPAL    = $6100          ; each portrait's palette (0-3)
+UG_ROR     = $7000          ; rotation tables: page s = each byte rotated right by s (s 0-7)
 UG_CRCH    = $7E00          ; CRC-16 tables (high bytes, low bytes): a tile's check (tsum)
 UG_CRCL    = $7F00
 DL_MAX     = 64
@@ -63,6 +64,21 @@ vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
 vw_rid:     ds 18           ; each row's first screen tile in the last drawing
 
+section wram, $CD39         ; vw_gfast (a letter's rows at once)
+vw_gn:      ds 1            ; rows to draw
+vw_gc:      ds 1            ; the pen's cell
+vw_gsh:     ds 1            ;   and its shift
+vw_gp:      ds 2            ; rowbuf: the cell's current pixel row
+vw_gal:     ds 1            ; bits drawn in the cell
+
+section wram, $CDD8         ; the row skip (vw_skip)
+vw_sgu:     ds 1            ; scr_show: an in-place drawing (rows unchanged since the last: not drawn)
+vw_kept:    ds 1            ;   scr_new kept the last drawing's cells (smap_keep)
+vw_sgv:     ds 2            ; the row's signature (stored in sattr columns 28-29, 30 = vw_gen: valid)
+vw_sgf:     ds 1            ; 1: a portrait on the row (always drawn)
+vw_gen:     ds 1            ; the menus' signatures' generation: any other drawing moves it on (theirs
+                            ;   may cover menu rows; and the field's variables share sattr's rows)
+
 section wram, $D561         ; (free: before title.s)
 vw_dcap:    ds 1            ; the default end of the tiles a drawing may take (0: T_PRIV)
 
@@ -80,7 +96,14 @@ vw_old:     ds 1            ; the cell's tile in the last drawing (scr_new keeps
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
 ; windows); changed tiles to VRAM (vram_copy: the LCD on)
-vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept from new pictures)
+vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' row signatures void)
+            bit 7, a
+            jr nz, .gk
+            ld hl, vw_gen
+            inc [hl]
+            jr nz, .gk
+            inc [hl]
+.gk:        ld hl, vw_cur                   ; (the tiles on screen now: kept from new pictures)
             ld de, vw_prev
             ld b, 28
 .cp:        ld a, [hl+]
@@ -136,7 +159,21 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             add hl, de
             ld a, [vw_id]
             ld [hl], a
-            ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
+            ld a, [vw_sgu]                  ; (an in-place drawing: a row as in the last drawing
+            bit 7, a                        ;   keeps its tiles, not drawn again)
+            jr z, .dr
+            call vw_sig
+            ld a, [vw_sgu]
+            and 3
+            jr z, .dr
+            ld a, [vw_r0]
+            and a
+            jr nz, .dr
+            call vw_sgok
+            jr nz, .dr
+            call vw_skip
+            jr c, .sk
+.dr:        ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
             ld b, 20 * 8
 .cl:        xor a
             ld [hl+], a
@@ -212,6 +249,9 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             ld h, a
             jr .it
 .done:      call vw_cells                   ; the inked cells: tiles, map
+.sk:        ld a, [vw_sgu]
+            bit 7, a
+            call nz, vw_sgst
             ld a, [vw_row]
             inc a
             ld [vw_row], a
@@ -220,6 +260,302 @@ vw_render:  ld hl, vw_cur                   ; (the tiles on screen now: kept fro
             jr nz, .row
             xor a
             ld [vw_r0], a
+            ld [vw_kept], a
+            ret
+
+; ---- the row skip. A row's signature: CRC-16 over the drawing's tile range, the row's smap cells
+; (its windows, the cells pictures above already took) and every display-list item drawn on it (an
+; S_HALF text from the row above too), texts with their letters. In an in-place drawing (vw_sgu),
+; after scr_new kept the last drawing's cells, a row whose signature is the one stored in its sattr
+; columns 28-29 (30 = $5A) is not drawn again: its cells take their last tiles back (vw_skip). Rows
+; with a portrait are always drawn (it fills the rows below). The Equip screen's list took 25 frames
+; to draw over the slots and back; owner, 2026-12-03: instant
+vw_sig:     ld de, $FFFF
+            ld a, [vw_lo]
+            call .b
+            ld a, [vw_hi]
+            call .b
+            xor a
+            ld [vw_tmp + 4], a              ; (1: a portrait on the row, or windows not all recorded)
+            ld a, [wl_n]                    ; the windows over the row (their frames are never
+            cp WL_MAX                       ;   inked; win records them, WL_MAX at most)
+            jr c, .wk
+            ld a, 1
+            ld [vw_tmp + 4], a
+            jr .we
+.wk:        and a
+            jr z, .we
+            ld hl, wl
+.w:         push af
+            inc hl
+            ld a, [vw_row]                  ; y <= row < y + h
+            sub [hl]
+            jr c, .wn
+            inc hl
+            inc hl
+            cp [hl]
+            dec hl
+            dec hl
+            jr nc, .wn
+            dec hl
+            ld b, 4
+.w4:        ld a, [hl+]
+            push bc
+            call .b
+            pop bc
+            dec b
+            jr nz, .w4
+            dec hl
+            dec hl
+            dec hl
+.wn:        inc hl
+            inc hl
+            inc hl
+            pop af
+            dec a
+            jr nz, .w
+.we:        xor a
+            ld [vw_sgf], a
+            ld a, [dl_n]                    ; a portrait over the row (4 rows from its item's)
+            and a
+            jr z, .pe
+            ld hl, dl
+.pc:        push af
+            ld a, [hl]
+            cp 3
+            jr nz, .pn
+            inc hl
+            inc hl
+            ld a, [vw_row]
+            sub [hl]
+            dec hl
+            dec hl
+            cp 4
+            jr nc, .pn
+            ld a, 1
+            ld [vw_sgf], a
+.pn:        ld bc, 8
+            add hl, bc
+            pop af
+            dec a
+            jr nz, .pc
+.pe:        ld a, [dl_n]
+            and a
+            jr z, .e
+            ld hl, dl
+.it:        push af
+            push hl
+            inc hl
+            inc hl
+            ld a, [vw_row]
+            cp [hl]
+            jr z, .on
+            dec a
+            cp [hl]
+            jr nz, .nx
+            inc hl
+            bit 5, [hl]
+            jr z, .nx
+            pop hl
+            push hl
+            ld a, [hl]
+            cp 1
+            jr nz, .nx
+            ld a, $A5                       ; (from the row above)
+            call .b
+            jr .fe
+.on:        pop hl
+            push hl
+            ld a, [hl]
+            cp 3
+            jr nz, .fe
+            ld a, 1
+            ld [vw_sgf], a
+.fe:        pop hl
+            push hl
+            ld b, 8
+.f8:        ld a, [hl+]
+            push bc
+            call .b
+            pop bc
+            dec b
+            jr nz, .f8
+            pop hl
+            push hl
+            ld a, [hl]
+            cp 1
+            jr nz, .nx
+            ld bc, 4
+            add hl, bc
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+.tl:        ld a, [hl+]
+            push af
+            call .b
+            pop af
+            and a
+            jr nz, .tl
+.nx:        pop hl
+            ld bc, 8
+            add hl, bc
+            pop af
+            dec a
+            jr nz, .it
+.e:         ld a, e
+            ld [vw_sgv], a
+            ld a, d
+            ld [vw_sgv + 1], a
+            ret
+.b:         xor d                           ; (A into the CRC DE; BC changed)
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ret
+
+; HL = sattr + 32 vw_row + 28
+vw_sgad:    ld a, [vw_row]
+            ld c, a
+            ld b, 28
+            call cell
+            ld de, SATTR_OFS
+            add hl, de
+            ret
+
+; Z when the row's stored signature is vw_sgv and valid, and no portrait is on it
+vw_sgok:    ld a, [vw_tmp + 4]
+            ld b, a
+            ld a, [vw_sgf]
+            or b
+            jr nz, .no
+            call vw_sgad
+            ld a, [vw_sgv]
+            cp [hl]
+            ret nz
+            inc hl
+            ld a, [vw_sgv + 1]
+            cp [hl]
+            ret nz
+            inc hl
+            ld a, [vw_gen]
+            cp [hl]
+            ret
+.no:        or 1
+            ret
+
+; the row's signature stored (not valid for typewriter text: its letters come a few at a time)
+vw_sgst:    call vw_sgad
+            ld a, [vw_sgv]
+            ld [hl+], a
+            ld a, [vw_sgv + 1]
+            ld [hl+], a
+            ld a, [vw_lim]
+            ld b, a
+            ld a, [ty_on]
+            or b
+            ld a, [vw_gen]
+            jr z, .v
+            xor a
+.v:         ld [hl], a
+            ret
+
+; the row as in the last drawing: each cell whose last tile was one of the drawing's own gets it
+; back (smap; sattr from WRAM bank 2 on the Color, smap_keep), marked used. Carry: done; NC: one of
+; those tiles is taken by this drawing already (the row is drawn)
+vw_skip:    ld c, 0
+.c1:        push bc
+            ld b, c
+            ld a, [vw_row]
+            ld c, a
+            call vw_oldk
+            pop bc
+            ld a, [vw_old]
+            call .inr
+            jr nc, .n1
+            push bc
+            ld b, c
+            ld a, [vw_row]
+            ld c, a
+            call cell
+            pop bc
+            ld a, [vw_old]
+            cp [hl]
+            jr z, .n1
+            ld hl, vw_cur
+            push bc
+            call vb_bit
+            pop bc
+            and [hl]
+            ret nz
+.n1:        inc c
+            ld a, c
+            cp 20
+            jr nz, .c1
+            ld c, 0
+.c2:        push bc
+            ld b, c
+            ld a, [vw_row]
+            ld c, a
+            call vw_oldk
+            ld a, [vw_old]
+            call .inr
+            jr nc, .n2
+            call cell
+            ld a, [vw_old]
+            ld [hl], a
+            ld de, SATTR_OFS
+            add hl, de
+            ld a, [vw_kept]                 ; (no scr_new: the attribute is still there)
+            and a
+            jr z, .na
+            ldh a, [is_cgb]
+            and a
+            jr z, .na
+            push hl
+            ld a, h
+            add a, $0D
+            ld h, a
+            di
+            ld a, 2
+            ldh [rSVBK], a
+            ld e, [hl]
+            ld a, 1
+            ldh [rSVBK], a
+            ei
+            pop hl
+            ld [hl], e
+.na:        ld a, [vw_row]
+            ld [vw_lrow], a
+            ld hl, vw_id
+            inc [hl]
+            ld a, [vw_old]
+            ld hl, vw_cur
+            call vb_bit
+            or [hl]
+            ld [hl], a
+.n2:        pop bc
+            inc c
+            ld a, c
+            cp 20
+            jr nz, .c2
+            scf
+            ret
+.inr:       ld e, a                         ; A = a tile id -> carry when vw_lo <= A < vw_hi
+            ld a, [vw_hi]
+            ld d, a
+            ld a, e
+            cp d
+            ret nc
+            ld a, [vw_lo]
+            ld d, a
+            ld a, e
+            cp d
+            ccf
             ret
 
 ; the row's inked cells: the next screen tile each, sent if changed; smap / sattr
@@ -467,6 +803,16 @@ vb_bit:     ld b, a
             dec b
             jr nz, .l
 .d:         ret
+
+; B = column, C = row -> vw_old: the cell's tile in the last drawing; without scr_new (vw_kept 0) the
+; cell still holds it
+vw_oldk:    ld a, [vw_kept]
+            and a
+            jr nz, vw_old_at
+            call cell
+            ld a, [hl]
+            ld [vw_old], a
+            ret
 
 ; B = column, C = row -> vw_old: the cell's tile in the last drawing (scr_new keeps the old cells:
 ; columns 0-11 in smap's columns 20-31, 12-19 in sattr's 20-27)
@@ -874,19 +1220,8 @@ vw_glyph:   ld b, a
             inc a
             ld [vw_x], a
             ld c, 1
-.sr:        ld a, [hl+]
-            and a
-            jr z, .sn
-            push hl
-            push bc
-            ld b, a
-            call vw_plot
-            pop bc
-            pop hl
-.sn:        inc c
-            ld a, c
-            cp 8
-            jr nz, .sr
+            ld b, 7                         ; (rows 0-6 at pixel rows 1-7)
+            call vw_gfast
             ld a, [vw_x]
             dec a
             ld [vw_x], a
@@ -894,24 +1229,185 @@ vw_glyph:   ld b, a
             ld [vw_col], a
             pop hl
 .ink:       ld c, 0                         ; rows 0-7
-.r:         ld a, [hl+]
-            and a
-            jr z, .nr
-            push hl
-            push bc
-            ld b, a
-            call vw_plot                    ; row C, bits B at the pen
-            pop bc
-            pop hl
-.nr:        inc c
-            ld a, c
-            cp 8
-            jr nz, .r
+            ld b, 8
+            call vw_gfast
             ld a, [vw_tmp]
             inc a
             ld hl, vw_x
             add a, [hl]
             ld [hl], a
+            ret
+
+; ---- B rows of a letter from HL drawn at the pen from pixel row C (+ vw_yo), colour vw_col: as
+; vw_plot row by row, the cell, shift and buffer place worked out once (the menus' drawing took 32
+; frames for a full Equip screen, two thirds of it in vw_plot / vw_set; owner: instant)
+vw_gfast:   ld a, [vw_yo]
+            add a, c
+            cp 8
+            jr c, .in
+            bit 7, a                        ; (above the tile row: the first rows skipped)
+            ret z
+            cpl
+            inc a                           ; A = rows above
+            ld e, a
+            ld a, b
+            sub e
+            ret c
+            ret z
+            ld b, a
+            ld d, 0
+            add hl, de
+            xor a
+.in:        ld c, a                         ; C = first pixel row
+            ld a, 8
+            sub c
+            cp b
+            jr nc, .n
+            ld b, a
+.n:         ld a, b
+            ld [vw_gn], a
+            ld d, h                         ; DE = the letter's rows
+            ld e, l
+            ld a, [vw_x]
+            ld l, a
+            and 7
+            push af
+            add a, high(UG_ROR)
+            ld [vw_gsh], a                  ; (the rotation table's page)
+            pop af
+            ld b, $FF                       ; B = the left cell's bits: $FF >> shift
+            jr z, .m0
+.m:         srl b
+            dec a
+            jr nz, .m
+.m0:        ld a, l
+            srl a
+            srl a
+            srl a
+            cp 20
+            ret nc
+            ld [vw_gc], a
+            ld l, a                         ; rowbuf + 16 cell + 2 row
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, c
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, low(rowbuf)
+            add a, l
+            ld [vw_gp], a
+            ld a, high(rowbuf)
+            adc a, h
+            ld [vw_gp + 1], a
+            xor a
+            ld [vw_gal], a
+.r:         ld a, [de]                      ; each row: rotated by the shift (one table look),
+            inc de                          ;   its left part (B) to the cell, the rest to the next
+            and a
+            jr z, .nx
+            ld l, a
+            ld a, [vw_gsh]
+            ld h, a
+            ld c, [hl]
+            ld a, [vw_gal]
+            or c
+            ld [vw_gal], a
+            ld hl, vw_gp
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, c
+            and b
+            call nz, .ap
+            ld a, b
+            cpl
+            and c
+            jr z, .nx
+            ld c, a
+            ld a, [vw_gc]
+            cp 19
+            jr nc, .nx
+            ld a, l
+            add a, 16
+            ld l, a
+            jr nc, .h2
+            inc h
+.h2:        ld a, c
+            call .ap
+.nx:        ld hl, vw_gp                    ; (the next pixel row)
+            ld a, [hl]
+            add a, 2
+            ld [hl+], a
+            jr nc, .nc
+            inc [hl]
+.nc:        ld hl, vw_gn
+            dec [hl]
+            jr nz, .r
+            ld a, [vw_gc]                   ; the cells inked
+            ld e, a
+            ld d, 0
+            ld hl, ink
+            add hl, de
+            ld a, [vw_cls]
+            ld d, a
+            ld a, [vw_gal]
+            and b
+            jr z, .k1
+            ld [hl], 1
+            push hl
+            ld a, l
+            add a, 20
+            ld l, a
+            jr nc, .h3
+            inc h
+.h3:        ld [hl], d
+            pop hl
+.k1:        ld a, b
+            cpl
+            ld e, a
+            ld a, [vw_gal]
+            and e
+            ret z
+            ld a, [vw_gc]
+            cp 19
+            ret nc
+            inc hl
+            ld [hl], 1
+            ld a, l
+            add a, 20
+            ld l, a
+            jr nc, .h4
+            inc h
+.h4:        ld [hl], d
+            ret
+; mask A into the pixel row at HL (low, high plane) in colour vw_col; HL kept
+.ap:        push de
+            ld e, a
+            ld a, [vw_col]
+            ld d, a
+            ld a, e
+            bit 0, d
+            jr z, .l0
+            or [hl]
+            jr .l1
+.l0:        cpl
+            and [hl]
+.l1:        ld [hl+], a
+            ld a, e
+            bit 1, d
+            jr z, .h0
+            or [hl]
+            jr .h1
+.h0:        cpl
+            and [hl]
+.h1:        ld [hl-], a
+            pop de
             ret
 
 ; an icon (B = code): its 2-bit tile drawn at the pen (colour 1 and 3 pixels; 0 and 2 leave the

@@ -153,6 +153,8 @@ scr_new:    ld b, $FF
             ld hl, smap
             ld c, 18
             call smap_keep
+            ld a, 1                         ; (the last drawing's cells kept: vwf.s may skip rows)
+            ld [vw_kept], a
             xor a
             ld [wl_n], a
             ld [dl_n], a
@@ -889,9 +891,14 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             call hand_put
 .kh:        call ui_accents
             call pal_upd
+            ld a, [scr_quiet]               ; (a menu drawing, bit 7; in place, bits 0-1: rows as in
+            or $80                          ;   the last drawing not drawn again)
+            ld [vw_sgu], a
             ld a, UIGFX_BANK
             ld hl, vw_render
             call bank_call                  ; texts, bars, portraits -> tiles, smap / sattr
+            xor a
+            ld [vw_sgu], a
             call gr_build                   ; (the Color: palettes per window group, gradient)
             ld a, [scr_hkb]                 ; (a screen's own palettes over that: the file screen)
             and a
@@ -965,9 +972,13 @@ scr_rows:   ld a, b
             ld a, c
             ld [vw_r1], a
             push bc
+            ld a, $80                       ; (a menu drawing: its rows' signatures kept)
+            ld [vw_sgu], a
             ld a, UIGFX_BANK
             ld hl, vw_render
             call bank_call
+            xor a
+            ld [vw_sgu], a
             pop bc
             ld a, c
             sub b

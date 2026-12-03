@@ -1004,7 +1004,40 @@ smap_keep:
             push hl
             ld de, SATTR_OFS
             add hl, de
-            ld b, 20
+            ldh a, [is_cgb]                 ; (the Color: the old attributes into WRAM bank 2 at
+            and a                           ;   sattr + $D00, for the renderer's rows not drawn
+            jr z, .nk                       ;   again: vwf.s vw_skip; four at a time, interrupts
+            push hl                         ;   held only that long)
+            push bc
+            ld d, h
+            ld e, l
+            ld a, d
+            add a, $0D
+            ld d, a
+            ld b, 5
+.kc:        di
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, 1
+            ldh [rSVBK], a
+            ei
+            dec b
+            jr nz, .kc
+            pop bc
+            pop hl
+.nk:        ld b, 20
             xor a
 .k3:        ld [hl+], a
             dec b

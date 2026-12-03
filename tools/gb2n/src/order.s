@@ -51,7 +51,10 @@ order_run:  ld a, [or_k]
             xor 1
             ld [hl], a
             call or_check
-            jr .dr
+            ld a, 2                         ; (the row change in place, the hand kept: never a fade;
+            ld [scr_quiet], a               ;   owner, 2026-12-03)
+            call or_draw
+            jr .l
 .er:        call snd_err                    ; (FF2's error sound, fix:DE67)
             jr .l
 

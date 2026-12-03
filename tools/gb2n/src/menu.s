@@ -205,22 +205,15 @@ pick_member: ld a, [mm_mem]
             ret
 .b:         ld a, $FF
             ret
-.hand:      ld a, [mm_mem]                  ; at the name: x 19, y 8 + 32 k - 4 (+ 4: the lines
-            call mm_half                    ;   centred, mm_member)
-            srl a
-            srl a
-            srl a
+.hand:      ld a, [mm_mem]                  ; at the portrait's left side, its middle (owner,
+            add a, a                        ;   2026-12-03: not the name): the picture stands at
+            add a, a                        ;   x 8, y 8 + 32 k, 32 high; the hand at the screen's
+            add a, a                        ;   edge, 4 pixels of it cut off (as FF1's), the
+            add a, a                        ;   finger just over the picture's edge, y 24 + 32 k
+            add a, a
+            add a, 16
             ld c, a
-            ld a, [mm_mem]
-            add a, a
-            add a, a
-            add a, a
-            add a, a
-            add a, a
-            add a, 4
-            add a, c
-            ld c, a
-            ld b, 19
+            ld b, $FC
             jp hand_at
 
 ; A = status byte ($6101) -> D = FF2's word for its first ailment (dead $FD, stone $FC, toad $FB,

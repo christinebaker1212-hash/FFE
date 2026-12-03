@@ -865,3 +865,20 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   `translations/ff2_names.py`, the glossary), its description "The down of the immortal bird Phoenix" (was "tail").
   Same length on the NES. Found on the way: `build/ff2_en.nes` had been built before the 2026-12-01 script fixes
   (Tobul, quotes); it is rebuilt (tools/ff2/insert.py from build/ff2_mmc5.nes) for every GB build from now on.
+
+### Owner's report (2026-12-03): menu hands and fades; quicker in-place redraws (FF3's lessons)
+- Main menu, choosing a member: the hand now points at the left middle of the portrait, not at the name
+  (`menu.s` pick_member).
+- Equip fades only on entering, leaving and changing member; choosing a slot and going back to the slots is
+  instant (`equip.s`, `scr_quiet` 2). Order's front / back row change no longer fades (`order.s`).
+- Speed, from FF3's menu work (`docs/ff3-native.md` on its branch: pre-shifted glyphs, nothing drawn twice):
+  - glyphs are plotted a row at a time from build-time rotation tables (`vw_gfast`, tables at UIGFX $7000)
+    instead of pixel by pixel;
+  - menu redraws without a fade skip every row whose contents did not change: each row's signature (CRC of
+    the row's items, texts, the windows over it and the style) is kept in its sattr spare cells 28-30, with a
+    generation byte that every non-menu drawing bumps. A matching row keeps its old tiles (`vw_skip`, the old
+    cells from smap_keep). Rows with a portrait over them are always drawn.
+  - Equip's list <-> slots redraw: 32 frames -> 2 on the Color, the same on the plain Game Boy.
+  - Checked: 25 menu screens, a battle, a shop and the dialogue test pixel-identical to the old renderer on
+    Color and DMG (only timing moved: battle animation and typing a few frames sooner); strict checker 0 on
+    Color / DMG / SGB; `rammap.py` 0 overlaps.
