@@ -28,12 +28,25 @@ equip_run:  ld [eq_mk], a
             ret nz
             bit 0, b
             jr nz, .a
-            bit 2, b                        ; SELECT: Optimize (FF1's, FF2's values)
-            jr z, .ns
+            bit 3, b                        ; START: Optimize (FF1's, FF2's values; SELECT until
+            jr z, .nst                      ;   the owner asked for descriptions there, 2026-12-03)
             call eq_opt
             ld a, 2                         ; (in place)
             ld [scr_quiet], a
             jr .draw
+.nst:       bit 2, b                        ; SELECT: the equipped item's description (owner,
+            jr z, .ns                       ;   2026-12-03; an empty slot: the error sound)
+            call eq_slotp
+            ld a, [hl]
+            and a
+            jr z, .se
+            cp $30                          ; (bare hands)
+            jr z, .se
+            call it_desc
+            jr z, .loop
+            jr .draw
+.se:        call snd_err
+            jr .loop
 .ns:        ld a, b
             and PAD_LEFT | PAD_RIGHT
             jr z, .ud
@@ -102,7 +115,7 @@ eqs_draw:   call scr_new
             ld c, 1
             ld a, S_GOLD | S_RIGHT
             call tx
-            ld hl, eq_sel                   ; (SELECT: Optimize)
+            ld hl, eq_sel                   ; (START: Optimize)
             ld b, 150
             ld c, 4
             ld a, S_DIM | S_COND | S_RIGHT
@@ -456,7 +469,7 @@ eq_lbls:    db @"Right hand", 0
             db @"Item", 0
 eq_rem:     db @"(empty)", 0
 
-eq_sel:     db @"SELECT Optimize", 0
+eq_sel:     db @"START Optimize", 0
 ; ---- Optimize (FF1's convenience, FF2's rules decide): member eq_mk's slots filled from the bag by
 ; FF2's own values (eq_menu): the right hand the weapon of the worn one's skill with the most Attack
 ; (FF2's weapon skills grow by use; a bow only for a bow, as it takes both hands), then the left hand

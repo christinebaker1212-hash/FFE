@@ -3965,10 +3965,12 @@ wa_run:     ldh a, [rLCDC]
             bit 0, [hl]
             jr z, .r8
             ld b, 16
-.r8:        ldh a, [rLY]                    ; (in the V-Blank: a record, under a line)
-            sub 144
-            cp 8
+.r8:        di                              ; (in the V-Blank: a record, under a line; not from
+            ldh a, [rLY]                    ;   line 151, and with interrupts held: the music's
+            sub 144                         ;   tick within one carried its end into drawing time,
+            cp 7                            ;   lines 1 / 14, owner's Altea video 2026-12-03)
             jr c, .vb
+            ei
             ld a, [wa_bud]                  ; (else in H-Blanks, while the budget lasts)
             sub b
             jr c, .late
@@ -4003,6 +4005,7 @@ wa_run:     ldh a, [rLCDC]
             inc de
             dec b
             jr nz, .b8
+            ei
             jr .rec
 .end0:      inc hl
             inc hl

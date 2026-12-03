@@ -252,7 +252,7 @@ battle_go:  ld [b_id], a
             FAR BTL2_BANK, bs_leave
             ld a, $40
             ld [MZ + $E0], a
-            jp start
+            jp restart                      ; (A = $11 on a Color: start reads it)
 .lv:        FAR BTL2_BANK, bs_leave
             ld a, [b_end]
             ret

@@ -486,8 +486,27 @@ stat_isr:   push af
             dec b
             jr nz, .wr
             ld a, [hl]                      ; the next entry's line ($FF: none)
+            ld b, a
+            ldh a, [rLY]                    ; (already there: this entry's writes ran into the
+            cp b                            ;   next line, a sprite on the line shortening its
+            jr c, .arm                      ;   H-Blank; its LYC would never come this frame and
+            inc hl                          ;   the gradient stopped there, owner 2026-12-03: the
+            ld b, [hl]                      ;   entry now, from the next H-Blank)
+            inc hl
+            jr .wr
+.arm:       ld a, b
             ldh [rLYC], a
-            ld a, l
+            ldh a, [rLY]                    ; (the line came while LYC was written, its interrupt
+            cp b                            ;   not raised: the entry now too)
+            jr c, .ok
+            ldh a, [rIF]
+            bit 1, a
+            jr nz, .ok
+            inc hl
+            ld b, [hl]
+            inc hl
+            jr .wr
+.ok:        ld a, l
             ld [gr_ptr], a
             ld a, h
             ld [gr_ptr + 1], a
@@ -784,12 +803,7 @@ read_pad:   push bc
             ld a, [pad]                     ;   title, FF1's rule)
             and a
             jr nz, .rl
-            ldh a, [is_cgb]                 ; (start reads A: $11 on a Color)
-            and a
-            ld a, $01
-            jr z, .sr
-            ld a, $11
-.sr:        jp start
+            jp restart
 .nsr:       ld a, [menu_snd]                ; (menus: FF2's cursor sounds: the confirm sound for
             and a                           ;   A / B (0E/905E), the move sound for a direction)
             jr z, .ns
@@ -999,6 +1013,14 @@ far_byte:   push bc
             ld a, b
             pop bc
             ret
+
+; ---- a restart from the title (soft reset, a lost battle): start reads A, $11 on a Color
+restart:    ldh a, [is_cgb]
+            and a
+            ld a, $01
+            jp z, start
+            ld a, $11
+            jp start
 
 ; ---- C rows of smap from HL cleared for a new drawing (T_OUTS, attributes 0), each cell's tile kept
 ; for the renderer (vw_old_at: columns 0-11 in smap's columns 20-31, 12-19 in sattr's 20-27)
