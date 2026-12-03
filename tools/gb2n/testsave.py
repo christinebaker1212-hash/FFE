@@ -39,7 +39,7 @@ def main():
     for k, kw in enumerate(['Mythril', 'Great Battleship', 'Wild Rose', 'Palamecia', 'Airship', "Goddess's Bell",
                             'Sunfire', 'Mysidia', 'Book of Ultima']):
         page[0x80 + k] = [i for n, i in nm.items() if n == kw and i >= 0xF0][0]
-    inv = ['Potion', 'Potion', 'Potion', 'Antidote', 'Eye Drops', 'Phoenix Tail', 'Ether', 'Elixir', 'Cottage',
+    inv = ['Potion', 'Potion', 'Potion', 'Antidote', 'Eye Drops', 'Phoenix Down', 'Ether', 'Elixir', 'Cottage',
            'Book of Holy', '[73]Mythril Sword', '[6F]Mythril Shield', 'Garlic', 'High Potion']
     for k, it in enumerate(inv):
         page[0x60 + k] = nm[it]

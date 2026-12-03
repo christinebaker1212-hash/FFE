@@ -48,7 +48,7 @@ S = {
 47:' Cures someone who has been turned into a frog.\n On whom will you use it?',
 48:" When someone has forgotten their magic, give their\n head a jolt with this mallet and it\n comes back. On whom will you use it?",
 49:' Eye drops that restore eyesight.\n On whom will you use it?',
-50:' The tail of the immortal bird Phoenix,\n which brings the dead back to life.\n Whom will you revive?',
+50:' The down of the immortal bird Phoenix,\n which brings the dead back to life.\n Whom will you revive?',
 51:' Fully restores HP/MP.\n On whom will you use it?',
 52:" Whose MP will you restore?",
 53:' Greatly restores HP.\n On whom will you use it?',

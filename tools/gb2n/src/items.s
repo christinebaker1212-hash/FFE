@@ -1,7 +1,7 @@
 ; FF2 native engine: Items (bank 1). Our own code, FF2's rules from its item menu (0E/AEC5, A86E,
 ; A9AA, AA4F): an item chosen, then a second slot: the same slot uses it, another swaps the two, the
 ; slot after the 32nd discards it (not key items, ids < $10). Usable: $10-$1B on one member (Potion
-; 30 + (0..29), Antidote / Golden Needle / Cross / Maiden's Kiss / Mallet / Eye Drops / Phoenix Tail
+; 30 + (0..29), Antidote / Golden Needle / Cross / Maiden's Kiss / Mallet / Eye Drops / Phoenix Down
 ; cure their ailment, Elixir HP and MP full, Ether MP 20 + (0..19), High Potion 100 + (0..99)),
 ; Cottage everyone's HP / MP full (not where $2D bit 0 is set); spell books $98-$BF teach their spell
 ; ($C0 + book - $98) to one member, with FF2's messages (system text $3D, $3E, $4D).
@@ -403,7 +403,7 @@ it_heal:    push hl
             call hp_cap
             and a
             ret
-it_cures:   db $04, $40, $08, $20, $10, $02, $80   ; Antidote .. Phoenix Tail
+it_cures:   db $04, $40, $08, $20, $10, $02, $80   ; Antidote .. Phoenix Down
 ; carry if HL's member is dead or stone
 alive:      push hl
             inc hl

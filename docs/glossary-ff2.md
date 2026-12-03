@@ -30,7 +30,7 @@ All renderings are from the Japanese. `{18:xx}` inserts entry xx of `script/ff2/
 ## Things
 だいせんかん Great Battleship · ひくうせん Airship · たつまき Tornado (the Emperor's cyclone) ·
 のばら Wild Rose (password and crest) · たいようのほのお Sunfire · エギルのたいまつ Egil's Torch ·
-めがみのベル Goddess's Bell · ひりゅう Wyvern · りゅうきし Dragon Knight · フェニックスのお Phoenix Tail ·
+めがみのベル Goddess's Bell · ひりゅう Wyvern · りゅうきし Dragon Knight · フェニックスのお Phoenix Down (owner, 2026-12-03; was Phoenix Tail) ·
 アダマンタイマイ Adamantaimai (adamant + taimai, the hawksbill turtle) · クアール Coeurl · ベルゼブル Beelzebul
 
 ## Style

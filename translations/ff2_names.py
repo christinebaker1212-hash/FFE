@@ -9,7 +9,7 @@ T = {
  1:'Ring', 2:'Canoe', 3:'Pass', 4:'Mythril', 5:'Snowcraft', 6:"Goddess's Bell", 7:"Egil's Torch",
  8:'Sunfire', 9:'Pendant', 10:'Wyvern Egg', 11:'White Mask', 12:'Black Mask', 13:'Crystal Rod',
  14:'Wyvern', 15:'????', 16:'Potion', 17:'Antidote', 18:'Golden Needle', 19:'Cross', 20:"Maiden's Kiss",
- 21:'Mallet', 22:'Eye Drops', 23:'Phoenix Tail', 24:'Elixir', 25:'Ether', 26:'High Potion', 27:'Cottage',
+ 21:'Mallet', 22:'Eye Drops', 23:'Phoenix Down', 24:'Elixir', 25:'Ether', 26:'High Potion', 27:'Cottage',
  28:'Wind Flute', 29:'Earth Drum', 30:'Garlic', 31:'Unicorn Horn', 32:'Antarctic Wind', 33:"Sage's Wisdom",
  34:"Saint's Heart", 35:'Hermes Shoes', 36:'Spider Silk', 37:'Bell of Silence', 38:'Hourglass',
  39:"Reaper's Statue", 40:"Bacchus's Wine", 41:'Sulfuric Acid Bottle', 42:'Sleep Grass', 43:'Chill Shell',

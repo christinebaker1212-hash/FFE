@@ -859,3 +859,9 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   also makes the cartridge-wide record first, so it always met the V-Blank there. The play time is now held while a file
   is summed and written (`pt_hold`, `save.s` sv_write). Checked on a blank cartridge from the world map: file 1 was
   "damaged" after the first save before, "in use" now, on Color / DMG / SGB; strict checker 0.
+
+### Owner's request (2026-12-03): Phoenix Down
+- "Phoenix Tail -> Phoenix Down" (owner: "you must change"): the item's name in `script/ff2/names.json` (and
+  `translations/ff2_names.py`, the glossary), its description "The down of the immortal bird Phoenix" (was "tail").
+  Same length on the NES. Found on the way: `build/ff2_en.nes` had been built before the 2026-12-01 script fixes
+  (Tobul, quotes); it is rebuilt (tools/ff2/insert.py from build/ff2_mmc5.nes) for every GB build from now on.
