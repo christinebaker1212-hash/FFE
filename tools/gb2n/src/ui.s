@@ -199,7 +199,27 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             ld hl, wl_n
             inc [hl]
             pop hl
-.nr:        call dl_cover                   ; (texts under it hidden)
+.nr:        ld a, [vw_kept]                 ; (over the last drawing's cells without scr_new:
+            and a                           ;   they no longer hold their tiles, so those rows
+            jr nz, .nk                      ;   are drawn again, never skipped: vwf.s vw_sgok)
+            ld a, [vw_dt1]
+            and a
+            ld a, c
+            jr z, .d0
+            ld a, [vw_dt0]
+            cp c
+            jr c, .d1
+            ld a, c
+.d0:        ld [vw_dt0], a
+.d1:        ld a, c
+            add a, e
+            push hl
+            ld hl, vw_dt1
+            cp [hl]
+            jr c, .d2
+            ld [hl], a
+.d2:        pop hl
+.nk:        call dl_cover                   ; (texts under it hidden)
             ld a, A_WIN
             ld [tmp + 1], a
             push bc

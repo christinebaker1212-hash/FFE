@@ -14,6 +14,8 @@ eq_n:       ds 1            ; items in the list
 eq_lc:      ds 1            ; list hand
 eq_list:    ds 33           ; bag slots in the list
 eq_slot:    ds 1            ; record offset of the chosen slot
+eq_sv:      ds 4            ; the display list as eq_choose found it (dl_n, heap_p, wl_n): each list
+                            ;   drawing (a page, after a description) starts again from there
 
 section bank 1, $7600
 ; A = member: Equip until B
@@ -184,6 +186,14 @@ eq_choose:  call eq_build
             ret z
             xor a
             ld [eq_lc], a
+            ld a, [dl_n]
+            ld [eq_sv], a
+            ld a, [heap_p]
+            ld [eq_sv + 1], a
+            ld a, [heap_p + 1]
+            ld [eq_sv + 2], a
+            ld a, [wl_n]
+            ld [eq_sv + 3], a
             call eql_draw
 .l:         call wait_frame
             ld a, [pad_new]
@@ -192,6 +202,8 @@ eq_choose:  call eq_build
             ret nz
             bit 0, b
             jr nz, .a
+            bit 2, b                        ; SELECT: the item's description (the list again after)
+            jr nz, .ds
             ld a, [eq_n]
             ld c, a
             ld a, [eq_lc]
@@ -218,6 +230,20 @@ eq_choose:  call eq_build
             call eql_draw
             jr .l
 .h:         call eql_hand
+            jr .l
+.ds:        ld a, [eq_lc]
+            ld e, a
+            ld d, 0
+            ld hl, eq_list
+            add hl, de
+            ld a, [hl]
+            call inv_ptr
+            ld a, [hl]
+            and a
+            jr z, .l
+            call it_desc
+            jr z, .l
+            call eql_draw
             jr .l
 .a:         ld a, [eq_lc]                   ; swap: bag slot <-> the equipment slot
             ld e, a
@@ -354,7 +380,15 @@ eq_fits:    ld b, a
             jr .ok
 
 ; the list window (rows 8-17), the page of eq_lc (over the slots: an update in place)
-eql_draw:   ld b, 0
+eql_draw:   ld a, [eq_sv]                   ; (from the display list eq_choose found: no texts
+            ld [dl_n], a                    ;   piling up on the heap page after page)
+            ld a, [eq_sv + 1]
+            ld [heap_p], a
+            ld a, [eq_sv + 2]
+            ld [heap_p + 1], a
+            ld a, [eq_sv + 3]
+            ld [wl_n], a
+            ld b, 0
             ld c, 8
             ld d, 20
             ld e, 10

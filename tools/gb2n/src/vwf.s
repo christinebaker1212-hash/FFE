@@ -78,6 +78,8 @@ vw_sgv:     ds 2            ; the row's signature (stored in sattr columns 28-29
 vw_sgf:     ds 1            ; 1: a portrait on the row (always drawn)
 vw_gen:     ds 1            ; the menus' signatures' generation: any other drawing moves it on (theirs
                             ;   may cover menu rows; and the field's variables share sattr's rows)
+vw_dt0:     ds 1            ; rows vw_dt0 .. vw_dt1 - 1 always drawn: a window drawn over the last
+vw_dt1:     ds 1            ;   drawing's cells without scr_new (they no longer hold their tiles; 0: none)
 
 section wram, $D561         ; (free: before title.s)
 vw_dcap:    ds 1            ; the default end of the tiles a drawing may take (0: T_PRIV)
@@ -261,6 +263,8 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
             xor a
             ld [vw_r0], a
             ld [vw_kept], a
+            ld [vw_dt0], a
+            ld [vw_dt1], a
             ret
 
 ; ---- the row skip. A row's signature: CRC-16 over the drawing's tile range, the row's smap cells
@@ -433,6 +437,14 @@ vw_sgok:    ld a, [vw_tmp + 4]
             ld a, [vw_sgf]
             or b
             jr nz, .no
+            ld a, [vw_row]                  ; (under a window drawn since: drawn)
+            ld hl, vw_dt0
+            cp [hl]
+            jr c, .dk
+            inc hl
+            cp [hl]
+            jr c, .no
+.dk:
             call vw_sgad
             ld a, [vw_sgv]
             cp [hl]

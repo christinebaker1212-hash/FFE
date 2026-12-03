@@ -892,3 +892,24 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   Not enough gil or a full bag: FF2's message, then the list. Consumables keep How many / Total as the
   confirmation. Checked in an armour shop (Color), a magic shop (Color) and an item shop (DMG); strict checker 0
   on Color / DMG / SGB in all three.
+
+### Owner's request (2026-12-03): SELECT on any item shows its description
+- SELECT on an item in the Items menu, in Equip's candidate list, and in a shop's buy and sell lists opens a
+  description window until A, B or SELECT; the list is the same after. The texts are our own English
+  (`tools/gb2n/itemdesc.py`, ROM bank 7 from $4000: a pointer per item id, then the texts), written in the voice
+  of FF2's own item and spell lines from what the ROM's data says each item does (NES bank 12: weapons' element,
+  monster-type and spell bytes, armours' resistances and boosts, items' attack entries, spell properties): e.g.
+  the Wind Flute casts Tornado (double damage to flying monsters), Sage's Wisdom / Saint's Heart set Intelligence /
+  Spirit to 99 for the battle, Bacchus's Wine is Berserk with an evasion cost, the Blood Sword drains HP and the
+  undead turn it back, the Masamune casts Haste on the party. Key items, consumables, shields, weapons, armour
+  and every spell book have one. Laid out at build time in the condensed letters, one page of up to 5 lines of
+  140 pixels (the build stops with the list of any text that does not fit).
+- Found on the way, two renderer faults, both fixed:
+  - Equip's list added its window and texts on top of the display list at every page and after each
+    description; the heap of texts overran into the next variables (garbled names). The list now starts from the
+    display list as eq_choose found it (`eq_sv`).
+  - The row skip assumed, without scr_new, that every cell still holds its last tile; a window drawn over the
+    last drawing (eql_draw's) overwrites those cells, and a row with an unchanged signature came back blank.
+    `win` now marks the rows it covers in that case (`vw_dt0` / `vw_dt1`) and they are always drawn.
+- Checked: Items, Equip (pages, two descriptions in a row), armour and item shops' buy / sell lists on Color and
+  DMG; the 25-screen menu tour pixel-identical; strict checker 0 on Color / DMG / SGB.

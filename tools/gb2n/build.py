@@ -28,11 +28,12 @@ import fdata
 import dtext
 import talk
 import btldata
+import itemdesc
 import sgb2
 import best
 
 HDR, NBANK = 16, 0x4000
-CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, FIELD, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, DESC, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/btl*.s)
 TITLE = 14                                            # the game's start (src/title.s)
 VEH = 15                                              # vehicles (src/veh.s)
@@ -276,6 +277,7 @@ def main():
     enc0 = encoder()                                           # dialogue text (dtext.py) after the field's data
     g = gfx.glyphs(rom, enc0)
     widths = {c: (8 if g[9 * c + 8] & 0x80 else g[9 * c + 8]) + 1 for c in range(256)}
+    cwidths = {c: (8 if g[2304 + 9 * c + 8] & 0x80 else g[2304 + 9 * c + 8]) + 1 for c in range(256)}
     texts = dtext.build(rom, enc0, widths)
     tb = [fnext, 0x4000]
     def talloc(blob):
@@ -345,7 +347,7 @@ def main():
     tk_tab, tk_scr, tk_unknown = talk.build(rom, TK_SCR - 512)
     assert len(tk_scr) <= 0x7000 - TK_SCR, 'talk scripts: %d bytes' % len(tk_scr)
     tk_idx = b''.join(bytes([b, a & 0xFF, a >> 8]) for key in ('sys', 'b', 'a', 'ev') for b, a in tidx[key])
-    consts.update(TALK_BANK=TALK, TK_DATA=TK_DATA, TK_TAB=TK_TAB, TK_TIDX=TK_TIDX,
+    consts.update(DESC_BANK=DESC, TALK_BANK=TALK, TK_DATA=TK_DATA, TK_TAB=TK_TAB, TK_TIDX=TK_TIDX,
                   TK_NOPS=max(v for v in talk.OPS.values() if v != 0xFF) + 1)
 
     import kwmem, maps as MP                    # the Words screen's keyword memory: names, places
@@ -451,6 +453,7 @@ def main():
     place(banks, TALK, TK_SCR, tk_scr)
     place(banks, TALK, TK_TIDX, tk_idx)                       # the messages' places (dtext.py)
     place(banks, TALK, KM_BASE, km_blob)                      # who said a word, where (kwmem.py)
+    place(banks, DESC, 0x4000, itemdesc.blob(enc0, cwidths))    # the items' descriptions (SELECT; condensed)
     img = make_rom(banks, 'FF2 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())

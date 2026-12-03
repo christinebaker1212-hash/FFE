@@ -35,6 +35,8 @@ items_run:  ld a, $FF
             jr .loop
 .nb:        bit 0, b
             jr nz, .a
+            bit 2, b                        ; SELECT: the item's description
+            jr nz, .ds
             ld a, [it_cur]
             bit 7, b
             jr z, .nd
@@ -53,6 +55,16 @@ items_run:  ld a, $FF
             jr nz, .draw
             call it_hands
             jr .loop
+.ds:        ld a, [it_cur]
+            cp 32
+            jr nc, .loop
+            call inv_ptr
+            ld a, [hl]
+            and a
+            jr z, .loop
+            call it_desc
+            jr z, .loop
+            jp .draw
 .a:         ld a, [it_sel]
             cp $FF
             jr nz, .second
@@ -535,6 +547,59 @@ msg_show:   ld a, $FF
             ld a, [pad_new]
             and PAD_A | PAD_B
             jr z, .w
+            ret
+
+; ---- item A's description (itemdesc.py, DESC_BANK) -> msg_buf; NZ, or Z when it has none
+desc_get:   ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $4000
+            add hl, de
+            ld a, DESC_BANK
+            call far_byte
+            ld e, a
+            inc hl
+            ld a, DESC_BANK
+            call far_byte
+            ld d, a
+            or e
+            ret z
+            ld h, d
+            ld l, e
+            ld de, msg_buf
+            ld bc, 160
+            ld a, DESC_BANK
+            call far_copy
+            ld a, 1
+            and a
+            ret
+; SELECT on item A (the menus): its description in a window over rows 11-17 until A or B, at once
+; (no fade); Z: it has none (the error sound)
+it_desc:    call desc_get
+            jr nz, .y
+            call snd_err
+            xor a
+            ret
+.y:         ld a, SFX_OK
+            ld [sfx_req], a
+            ld b, 0
+            ld c, 11
+            ld d, 20
+            ld e, 7
+            call win
+            ld hl, msg_buf
+            ld b, 12
+            ld c, 12
+            ld a, S_WHITE | S_COND
+            call tx
+            ld a, 2
+            ld [scr_quiet], a
+            call msg_show
+            ld a, SFX_OK
+            ld [sfx_req], a
+            ld a, 2                         ; (the screen again, at once)
+            ld [scr_quiet], a
+            and a
             ret
 
 it_ttl:     db @"Items", 0

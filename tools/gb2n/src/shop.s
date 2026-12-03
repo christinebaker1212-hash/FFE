@@ -90,7 +90,7 @@ sh_buy:     ld hl, save_page + $60
             jr nz, .b
             bit 0, a
             jr nz, .a
-            bit 2, a                        ; SELECT: the party with the item (FF1's preview)
+            bit 2, a                        ; SELECT: the item's description
             jr nz, .cmp
             ld b, a
             ld a, [sh_k]
@@ -114,28 +114,9 @@ sh_buy:     ld hl, save_page + $60
             ld [sfx_req], a
             FAR UI_BANK, dhand_off
             ret
-.cmp:       call sh_kitem                   ; (weapons, armour and spell books)
-            cp $98
-            jr c, .cq
-            ld a, SFX_OK
-            ld [sfx_req], a
-            FAR UI_BANK, dhand_off
-            xor a
-            call sh_bdraw2
-            jr .cw
-.cq:        call sh_eqok
-            jr c, .l
-            ld a, SFX_OK
-            ld [sfx_req], a
-            FAR UI_BANK, dhand_off
-            xor a
-            call sh_cdraw
-.cw:        call wait_frame
-            ld a, [pad_new]
-            and $07
-            jr z, .cw
-            ld a, SFX_OK
-            ld [sfx_req], a
+.cmp:       call sh_kitem                   ; SELECT: the item's description
+            call sh_desc
+            jp z, .l
             jp .draw
 .a:         ld a, SFX_OK
             ld [sfx_req], a
@@ -319,7 +300,18 @@ sh_sell:    ld c, $0A                       ; "What will you sell me?"
             jr c, .l
             and a
             jr z, .b
-            ld a, [tk_k]                    ; A on an item
+            cp 2
+            jr nz, .ia
+            ld a, [tk_k]                    ; SELECT: the item's description
+            ld e, a
+            ld d, 0
+            ld hl, tk_list
+            add hl, de
+            ld a, [hl]
+            call sh_desc
+            jr z, .l
+            jr .draw
+.ia:        ld a, [tk_k]                    ; A on an item
             ld e, a
             ld d, 0
             ld hl, tk_list
@@ -770,6 +762,8 @@ tk_lmove:   call wait_frame
             jr nz, .b
             bit 0, a
             jr nz, .a
+            bit 2, a
+            jr nz, .s
             ld b, a
             ld a, [tk_k]
             bit 6, b
@@ -823,6 +817,36 @@ tk_lmove:   call wait_frame
 .b:         ld a, SFX_OK
             ld [sfx_req], a
             xor a
+            ret
+.s:         ld a, 2                         ; (SELECT: A = 2, NC)
+            and a
+            ret
+
+; SELECT on item A in a shop: its description in the dialogue window until A, B or SELECT, then
+; NZ (the list to be drawn again); Z: it has none (the error sound)
+sh_desc:    FAR UI_BANK, desc_get
+            and a
+            jr nz, .y
+            call snd_err
+            xor a
+            ret
+.y:         ld a, SFX_OK
+            ld [sfx_req], a
+            FAR UI_BANK, dhand_off
+            FAR UI_BANK, dlg_begin
+            ld hl, msg_buf
+            ld bc, 12 * 256 + DLG_TOP
+            ld a, S_WHITE | S_COND
+            FAR UI_BANK, tx
+            FAR UI_BANK, dlg_render
+.w:         call wait_frame
+            ld a, [pad_new]
+            and $07
+            jr z, .w
+            ld a, SFX_OK
+            ld [sfx_req], a
+            ld a, 1
+            and a
             ret
 
 
