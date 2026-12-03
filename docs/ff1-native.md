@@ -1443,8 +1443,19 @@ one reaches parity, so the owner can keep playing).
       their colours), the gradient's window list and the sprites are kept in cart RAM bank 3 (on only around the copies)
       and put back when A, B or SELECT closes the window.
     - Found while checking the texts: Phoenix Down used in battle cast FF1's Raise, which has no battle effect; the
-      Sage's Staff cast Raise in battle too. Phoenix Down is now a menu item only (it revives outside battle, as its
-      text says), and Dawn of Souls gear whose spell has no battle effect in FF1 casts nothing
+      Sage's Staff cast Raise in battle too. Phoenix Down was made a menu item only (item 82 then made it revive in
+      battle), and Dawn of Souls gear whose spell has no battle effect in FF1 casts nothing
       (`postgame.FIELD_ONLY`).
     - Checked in SameBoy (Color, DMG: Items, Dawn of Souls consumables, Equip slots and list, Packs, weapon shop buy /
       sell, item shop) and mGBA (SGB); strict checker and VRAM checker 0; the build without the GBA ROM too.
+82. Owner (2026-12-03): "Make Phoenix Down revive in battle like Dawn of Souls."
+    - Phoenix Down in battle is battle magic $60 of its own (`battle.pg_revive`: FF1's Raise record with effect 19, power 1,
+      stored after the messages at B_MAGIC + $368 = $5C68; `bt_mload` reads it there). Effect 19 (`ef_revive`, src/btl3.s,
+      bank 6 $6C00) clears the target's Dead bit and sets HP to 1 (as the menu's use, `pg_use1`), shows the green 1, the
+      member gets up (crouching, as any member under 1/4 HP) and the message "<user> -> <target> / Back on their feet!".
+      A living or stoned member is refused on the target screen with "It wouldn't have any effect." (as the Potion at
+      full HP, `bt_target_heal`), so no feather is spent; a target revived by someone else before the turn comes gets
+      "Had no effect" and the feather is used. The Sage's Staff still casts nothing in battle. Its description now says
+      it works mid-battle.
+    - Checked in SameBoy (Color, DMG) and mGBA (SGB): revive, count down by one, a living target refused with the count kept; Potion unchanged
+      (heals, count down); strict checker and VRAM checker 0; the build without the GBA ROM too.

@@ -125,6 +125,12 @@ def pg_magic(md):
     return bytes(hi + rem + eth + meg)
 
 
+def pg_revive(md):
+    """Phoenix Down in battle (magic $60, Dawn of Souls: owner, 2026-12-03): the Potion's record (one member) with
+    our revive effect (19, src/btl3.s ef_revive) and power 1: back with 1 HP, as from the menu"""
+    r = bytearray(md[8 * 0x40:8 * 0x41]); r[1] = 1; r[4] = 19
+    return bytes(r)
+
 def data_bank(rom):
     import ff1_monsters, ff1_battle
     b = bytearray(b'\xff' * 0x4000)
@@ -137,7 +143,8 @@ def data_bank(rom):
     put(0x5600, rom.rd(BANK_BTLC, ENEMY_AI, 44 * 16))
     md = magic_data(rom)                                              # (+ the post-game's items:
     put(0x5900, md + pg_magic(md))                                    #   $5C-$5F)
-    put(0x5C00, rom.rd(BANK_BTLC, MAGIC_MSGS, 0x5C) + bytes([0, 0, 0, 24]))
+    put(0x5C00, rom.rd(BANK_BTLC, MAGIC_MSGS, 0x5C) + bytes([0, 0, 0, 24, 0]))
+    put(0x5C68, pg_revive(md))                                       # (Phoenix Down: magic $60, src/btl3.s B_PDOWN)
     put(0x5C80, rom.rd(BANK_BTLC, BTL_PALS, 64 * 4))
     put(0x5E00, dmg_shades(rom))
     names = strtab(0x6200, [enc(n) for n in ff1_monsters.M[:128]])

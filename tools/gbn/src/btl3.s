@@ -5,6 +5,8 @@
 ; element, target, effect, graphic, palette); names: battle data $7400.
 
 B_MAGIC    = $5900
+B_PDOWN    = $5C68          ; (Phoenix Down's record, magic $60: after the messages; battle.py)
+EF_REVIVE  = 19
 B_MAGMSG   = $5C00
 B_AI       = $5600
 B_ATKNAME  = $7400
@@ -406,7 +408,10 @@ bt_mload:   ld [mg_id], a
             add hl, hl
             ld de, B_MAGIC
             add hl, de
-            ld de, mg_d
+            cp $60                          ; (Phoenix Down: its record after the messages)
+            jr nz, .c
+            ld hl, B_PDOWN
+.c:         ld de, mg_d
             ld bc, 8
             ldh a, [hbt_db]
             jp far_copy
@@ -579,14 +584,20 @@ bt_cast_pl: ld [mg_def], a
             ld a, [mg_def]
             call bt_msg_to_pl
             call bt_msg_spell
-            ld a, [mg_def]                  ; dead / stone: ineffective
-            call ch_rec
+            ld a, [mg_def]                  ; dead / stone: ineffective (Phoenix Down: the
+            call ch_rec                     ;   dead only)
             inc hl
+            ld a, [mg_d + 4]
+            cp EF_REVIVE
             ld a, [hl]
+            jr z, .rv
             and AIL_DEAD | AIL_STONE
             jr z, .ok
-            ld a, M_NOEFFECT
+.ne:        ld a, M_NOEFFECT
             jp bt_msg_end1
+.rv:        and AIL_DEAD | AIL_STONE
+            cp AIL_DEAD
+            jr nz, .ne
 .ok:        ld a, [mg_def]                  ; (the first member stands under the top window:
             and a                           ;   off, the effect and its number seen)
             call z, bt_ban_off
@@ -807,7 +818,7 @@ bt_effect:  ld a, [dv_player]               ; (the number and the flinch: this t
             xor a
             ld [mg_conn], a
             ld a, [mg_d + 4]
-            cp 19
+            cp 20
             jr c, .j
             xor a
 .j:         add a, a
@@ -887,7 +898,7 @@ bt_curetab: db $29, $11, $27, $29, $06, $0E, $4A, $20
 
 bt_eff_tbl: dw ef_none, ef_damage, ef_undead, ef_ail, ef_slow, ef_morale, ef_heal, ef_heal
             dw ef_cure, ef_absorb, ef_resist, ef_atk, ef_fast, ef_atk2, ef_evdown, ef_cureall
-            dw ef_evup, ef_remres, ef_ail2
+            dw ef_evup, ef_remres, ef_ail2, ef_revive
 
 ef_none:    ld a, M_NOEFFECT
             jp bt_msg_line
@@ -1549,13 +1560,37 @@ bt_pl_item: inc hl
             jp bt_cast
 
 ; a member for an HP-recovering spell / the Potion: one at full HP refused with the message
+; (Phoenix Down: one not fallen, or stoned)
 ; bt_s_noeff (owner, 2026-11-22), the hand back where it was; A = member, C set on B
+section bank 6, $6C00                       ; (free space)
+; Phoenix Down (Dawn of Souls, owner 2026-12-03): KO lifted, back with the record's HP (as from the menu: 1);
+; our line (FF1's "cured" message for KO is "Life was taken..."), then the green number
+ef_revive:  call mg_mark
+            xor a
+            ld [bt_hp0], a
+            ld [bt_hp0 + 1], a
+            ld [dv_hp + 1], a
+            ld a, [mg_d + 1]
+            ld [dv_hp], a
+            ld a, [dv_ail]
+            and $FF - AIL_DEAD
+            ld [dv_ail], a
+            ld [mg_ail0], a                 ; (no ailment change left for bt_effect's messages)
+            call bt_msg_head
+            ld hl, .s
+            call bt_msg_row
+            jp bt_healnum
+.s:         db "Back on their feet!", 0
+section bank 6, $6C69                       ; (free space: the main section was full)
 bt_target_heal:
             call bt_target_member
 .c:         ret c
             push af
             call ch_rec
             inc hl                          ; (dead / stone: as FF1, allowed)
+            ld a, [mg_d + 4]                ; (Phoenix Down: only on the fallen, not the stoned)
+            cp EF_REVIVE
+            jr z, .rv
             ld a, [hl-]
             cp 1
             jr z, .ok
@@ -1574,7 +1609,7 @@ bt_target_heal:
             ld a, [hl]
             cp d
             jr nz, .ok
-            pop af
+.no:        pop af
             call sfx_err
             call bt_msg_new
             ld hl, bt_s_noeff
@@ -1586,6 +1621,11 @@ bt_target_heal:
 .ok:        pop af
             and a
             ret
+.rv:        ld a, [hl]
+            and AIL_DEAD | AIL_STONE
+            cp AIL_DEAD
+            jr z, .ok
+            jr .no
 bt_s_noeff: db "It wouldn't have any effect.", 0
 
 section wram, $C680

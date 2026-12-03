@@ -1948,11 +1948,13 @@ md_menu:    ld hl, md_list
 .en:        call c_tenemy
             ret c
             jr .set
-.me:        ld a, [mg_d + 4]                ; (HP recovery: not on a member at full HP)
+.me:        ld a, [mg_d + 4]                ; (HP recovery: not on a member at full HP;
+            cp EF_REVIVE                    ;   Phoenix Down: only on the fallen)
+            jr z, .th
             and $FE
             cp 6
             jr nz, .mm
-            call c_theal
+.th:        call c_theal
             ret c
             jr .set
 .mm:        call c_tmember

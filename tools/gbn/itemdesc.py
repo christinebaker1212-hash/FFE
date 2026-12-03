@@ -54,7 +54,7 @@ DESC = {
     'Dry Ether': "Fills one ally's magic all the way back up, on every spell level.",
     'Elixir': "The real thing! One ally's HP and magic restored completely.",
     'Megalixir': "An Elixir for everyone at once: the whole party's HP and magic restored completely.",
-    'Phoenix Down': "A feather warm with life. Brings a fallen ally back on their feet, outside battle.",
+    'Phoenix Down': "A feather warm with life. Brings a fallen ally back on their feet, even mid-battle. Barely, mind you.",
     'Remedy': "In battle it cures nearly any ailment but stone. Outside battle it only bothers with poison.",
     'Eye Drops': "Clears the eyes of one blinded ally. Only in battle.",
     'Echo Grass': "A grass that coaxes the voice back. Cures one ally's silence in battle.",

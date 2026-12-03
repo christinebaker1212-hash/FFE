@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: item descriptions on SELECT)
+# GB port status (last updated 2026-12-03: Phoenix Down in battle)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1482,6 +1482,7 @@ volume steps no longer split by interrupts (brief wrong levels at note ends, all
 Then (item 81): the place banner steady while walking on DMG / SGB; SELECT on an item (Items, Equip, Packs, shops)
 shows our own description of it (tools/gbn/itemdesc.py, src/idesc.s; Packs' Drop moved to START); Phoenix Down and the
 Sage's Staff no longer cast Raise in battle (no effect there in FF1).
+Then (item 82): Phoenix Down revives in battle as in Dawn of Souls (1 HP, its own effect `ef_revive`).
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
