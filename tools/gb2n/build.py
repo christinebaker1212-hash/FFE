@@ -39,6 +39,7 @@ VEH = 15                                              # vehicles (src/veh.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 64
 TT_BANK = 60                                          # the title screen's art (tools/gbtitle)
+RF_BANK = 63                                          # the towns' reflection (src/refl.s)
 WA_CGB, WA_DMG = 61, 62                               # the world map's water: copy lists, the routine at $7C00
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
@@ -299,7 +300,8 @@ def main():
     fbanks[wbank] = wimg
     fnext = wbank + 1
     consts.update(WROW_BANK=wrow, W_BANK=wbank, W_CGB=0x40, W_DMG=0x56, W_PROPS=0x6C00)
-    consts.update(WA_CGB=WA_CGB, WA_DMG=WA_DMG, TW_TAB=fdata.TW_TAB, TW_LIST=fdata.TW_LIST, WT_SHM=fdata.WT_SHM)              # (its moving water: fdata.world_water)
+    consts.update(WA_CGB=WA_CGB, WA_DMG=WA_DMG, TW_TAB=fdata.TW_TAB, TW_LIST=fdata.TW_LIST, WT_SHM=fdata.WT_SHM,
+                  RF_BANK=RF_BANK, RF_WF=fdata.RF_WF, RF_TAB=fdata.RF_TAB, RF_REV=fdata.RF_REV)              # (its moving water: fdata.world_water)
     evbank = fnext                                             # FF2's event scripts (bank 13 as it is)
     fbanks[evbank] = bytearray(rom.bank(13))
     fnext = evbank + 1
@@ -371,7 +373,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
-    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s'):
+    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
@@ -440,8 +442,8 @@ def main():
     place(banks, TT_BANK, 0x4000, tt_blob)
     place(banks, WA_CGB, 0x4000, wwat[0][:0x3C00])            # (the water's lists; its routine at $7C00,
     place(banks, WA_DMG, 0x4000, wwat[1][:0x3C00])            #   assembled in WA_CGB, copied)
-    for wb, part in zip((WA_CGB, WA_DMG), fdata.town_water(fdata.Field(rom))):   # (the towns' water)
-        for a_, blob in part.items(): place(banks, wb, a_, blob)
+    for wb, part in zip((WA_CGB, WA_DMG, RF_BANK), fdata.town_water(fdata.Field(rom))):   # (the towns'
+        for a_, blob in part.items(): place(banks, wb, a_, blob)                           #   water, reflection)
     banks[WA_DMG][0x3C00:0x4000] = banks[WA_CGB][0x3C00:0x4000]
     place(banks, TALK, TK_DATA, talk.script_data(rom))         # people's script data (0E/8200, 8300)
     place(banks, TALK, TK_TAB, tk_tab)                        # their scripts (talk.py)

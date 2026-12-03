@@ -474,6 +474,7 @@ def world_rows_blob(rom):
 # (a step's band rows of the three tiles: 32 bytes) at TW_LIST + 1 KB slot in each water bank, the
 # slot of each map at TW_TAB + map ($FF: none). fld.s wa_run.
 TW_TAB, TW_LIST = 0x7B00, 0x6000
+RF_WF, RF_TAB, RF_REV = 0x7000, 0x7E00, 0x7F00    # (the reflection's bank: src/refl.s)
 TW_SH = [3, 2, 1, 0]                     # (the plain Game Boy's shades of the three water tiles: fld.s tile_get)
 WT_SHM = sum(SH2IDX[v] << (2 * i) for i, v in enumerate(TW_SH))
 TW_SHIFT = lambda j, y: ((j + 3 - 2 * (y // 4)) // 4) % 8
@@ -492,7 +493,8 @@ def town_water(f):
     shc = max(range(4), key=lambda v: sum(r.count(v) for r in spx))       # (the shadow's colour)
     edge = [max([x for x in range(8) if cpx[y][x] == shc] or [-1]) for y in range(8)]
     tab = bytearray(b'\xff' * 256)
-    parts = ({}, {})
+    parts = ({}, {}, {})                                 # (the water banks, the reflection's bank)
+    wf = bytearray()
     nslot = 0
     for k, ((gk, pal), maps_) in enumerate(f.combos):
         corners, pairs, shades, doors = f.combo_data(k)
@@ -524,8 +526,15 @@ def town_water(f):
                 lst = b''.join((0x9000 + 16 * i + o).to_bytes(2, 'little') + p[o:o + 8] for i, p in recs) + b'\0\0'
                 blob += lst + b'\xff' * (32 - len(lst))
             parts[mi][base] = bytes(blob)
+        wids = set(i for i in ids if i is not None)     # (the reflection: each metatile's water
+        for m_ in range(128):                            #   quarters, bit (x & 1) + 2 (y & 1))
+            wf.append(sum(1 << q for q in range(4) if corners[4 * m_ + q] in wids))
         for m in maps_: tab[m] = nslot
         nslot += 1
-    for p in parts: p[TW_TAB] = bytes(tab)
+    for p in parts[:2]: p[TW_TAB] = bytes(tab)
+    assert len(wf) <= RF_TAB - RF_WF
+    parts[2][RF_WF] = bytes(wf)
+    parts[2][RF_TAB] = bytes(tab)
+    parts[2][RF_REV] = bytes(int('{:08b}'.format(i)[::-1], 2) for i in range(256))
     print('town water: %d tile sets, maps %s' % (nslot, [m for m in range(256) if tab[m] != 0xFF]))
     return parts

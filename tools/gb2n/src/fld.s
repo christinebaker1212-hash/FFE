@@ -1754,8 +1754,12 @@ fld_gfx_spr: ld hl, save_page + $100        ; the party's leader: the first not 
             ld l, 0
 .lf:        ld a, [hl]
             and $0F
+            ld [rf_gid], a
             ld de, $8000
             call spr_copy
+            ld a, RF_BANK
+            ld hl, refl_new
+            call bank_call
             ld a, UIGFX_BANK                ; the hand (dialogue choices) -> sprite tiles $7C-$7F
             ld hl, UG_HAND
             ld de, f_strip
@@ -2016,6 +2020,9 @@ fp_lf:        ld a, [hl]
             ld de, pal_buf + 64
             ld b, 16
             call fp_rgb
+            ld a, RF_BANK                   ; (the reflection's OBJ 5 / 6)
+            ld hl, refl_pal
+            call bank_call
             ld a, UI_BANK                   ; (the Color: the dialogue window's palettes 4 / 5, the
             ld hl, ui_winpal                ;   hand's OBJ 4)
             call bank_call
@@ -2195,6 +2202,7 @@ fld_sprites: ld hl, oam_buf
             ld a, [hl]
             or b
             ld e, a
+            ld [rf_fo], a                   ; (its reflection: refl.s)
             ld hl, FD_PFRM
             add hl, de
             ld d, h
@@ -2212,6 +2220,9 @@ fld_sprites: ld hl, oam_buf
             db VEH_BANK
             dw veh_parked
 .npc:       call npc_all
+            call fcall                      ; (the party's reflection in a town's water)
+            db RF_BANK
+            dw refl_draw
             ld a, l                         ; hide the rest
 .h:         cp 160
             ret nc
@@ -3860,7 +3871,13 @@ rows_fix:   ld a, [save_page + $2F5]
 ; ---- the world map's moving water (fdata.py world_water; FF1's sea, tools/gbn src/wanim.s): the copy
 ; lists in WA_CGB / WA_DMG, the routine at $7C00 in both (build.py copies it)
 WA_HB = 48
-wa_tick:    ldh a, [is_cgb]
+wa_tick:    ld a, [rf_pend]                 ; (the reflection's tiles first: refl.s)
+            and a
+            jr z, .nr
+            ld a, RF_BANK
+            ld hl, rf_copy
+            call bank_call
+.nr:        ldh a, [is_cgb]
             and a
             ld a, WA_DMG
             jr z, .d
