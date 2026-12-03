@@ -501,6 +501,9 @@ main:       call wa_vbl                     ; (the frame wait, the world maps' w
             call g_draw
             call npc_frame
             call veh_late
+            ld a, CODE9                     ; (a town's water: the party's reflection, refl.s)
+            ld hl, rf_frame
+            call far_call
             ldh a, [is_world]               ; (the world map's objects: anim.s)
             and a
             jr z, .nw

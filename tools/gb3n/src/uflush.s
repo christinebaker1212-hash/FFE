@@ -3395,7 +3395,8 @@ fp_vbl:     ld a, [fp_n]
             ret
 ; (V-Blank, main.s via cx10, after the sprites) the UI's tiles (ut_vbl9), then while a background fade
 ; runs the hidden bank's tiles first - its palette and ramp copies left them no room at the end (uf_vble)
-uf_vbe:     ld a, [ut_due]
+uf_vbe:     call rf_vbl                     ; (the reflection's tiles: reflv.s)
+            ld a, [ut_due]
             and a
             call nz, ut_vbl9
             ld a, [uf_pl]

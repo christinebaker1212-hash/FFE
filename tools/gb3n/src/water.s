@@ -1,4 +1,5 @@
-; ---- water.s (bank 0's free space): the world maps' moving water (owner, 2026-11-28: FF1's logic,
+; ---- water.s (bank 0's free space): the world maps' and the towns' moving water (owner, 2026-11-28 /
+; 2026-12-03: FF1's logic; towns: twater.py, a town's tables in its entry's bytes 14 / 15),
 ; coastlines too; tables: water.py, banks WATER_BANK-). wa_vbl is the main loop's frame wait: on a
 ; world map (0-3) with the picture on, one water step a frame: a new sea step every 4 frames (lists
 ; from the step before), the rivers' 2 frames later when theirs changes; a list goes to VRAM bank 0
@@ -11,7 +12,7 @@ wa_vbl:     call wait_vbl
             ldh [rSVBK], a                  ;   screen before left, the main loop runs with it)
             ldh a, [is_world]
             and a
-            ret z
+            jp z, wa_town
             ld a, [cur_world]
             cp 4
             ret nc
@@ -22,20 +23,39 @@ wa_vbl:     call wait_vbl
             push af
             ldh a, [wa_hi]                  ; (a list under way: on with it; else the next)
             and a
-            jr nz, .cp
+            jr nz, wa_vcp
             ld a, CODE13                    ; (wsel.s)
             ld hl, wa_sel
             call far_call
-.cp:        call wa_cp
+wa_vcp:     call wa_cp
             pop af
             ld [MBC5_BANKL], a
             ret
+
+section bank 0, $3E40                       ; (free: the generated stubs end below, bank0_end)
 wa_vcopy:   push af
             xor a
             ldh [wa_ok], a
             ldh [wa_hi], a
             pop af
             jp vcopy
+wa_town:    ld a, [M_ENT + 14]              ; a town with water (its tables' bank: twater.py; wsel.s
+            and a                           ;   wt_sel)
+            ret z
+            ldh a, [rLCDC]
+            add a, a
+            ret nc
+            ldh a, [wa_hi]                  ; (a step staged, not sent yet: reflv.s tw_vbl)
+            and a
+            ret nz
+            ld a, [rom_bank]
+            push af
+            ld a, CODE13
+            ld hl, wt_sel
+            call far_call
+            pop af
+            ld [MBC5_BANKL], a
+            ret
 
 section bank 0, $3F80
 ; the list under way to VRAM bank 0, a record at a time while the V-Blank lasts (lines 144-151)

@@ -1106,3 +1106,18 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   picture, Data, Drops / Steal, Strategy). 38 monsters never had one: the source's 197 monster pages do not
   cover the bosses and summons ($C9-$E6: Bahamut ... both Cloud of Darkness forms) nor Captain, Phoenix,
   Nept Dragon, Hobgoblin, Xande Clone, Amon, Spriggan, Terrible Dragon, Hecatoncheir.
+- Towns' moving water and the party's reflection (owner, 2026-12-03: "re-use FF1's town water and reflection
+  logic for all towns"; tools/gbn's logic, our own code here). `tools/gb3n/twater.py` finds tileset 4's water
+  (the open-water tile, its shadow, the shadow's corner, the shore lines) in each town graphics subset, from the
+  user's ROM, and makes FF1's two-band moving pictures (64 steps, one per 4 frames; step 0 is each tile as drawn,
+  so nothing jumps after a load or a menu) plus each tile's water mask for the reflection: 11 variants for 24
+  maps, banks 161-166 (the map entry's bytes 14 / 15). A step is staged in WRAM 1 during the frame
+  (`src/wsel.s tw_stage`) and sent by a general DMA per tile early in the V-Blank handler (`src/reflv.s`): copied
+  after the handler, a 5-tile step began at lines 146-150 and sometimes showed split over two frames. After a
+  menu closes (`ui.s u_closeb`) the current step and the reflection are drawn at once under the black screen.
+  The reflection (`src/refl.s`, CODE9): the leader's four sprites mirrored below the party (OAM after the
+  people), each tile cut to the water's pixels under it (masks from twater.py, 2 tiles combined per row by the
+  sprite's X), wavering a pixel at the far row, drawn in OBJ palettes 6 / 7 faded towards the water's colour
+  (fades in / out over 12 frames), tiles made in the frame and sent by DMA into one of two sets ($F8-$FF, VRAM
+  bank 1) in the V-Blank. 0 lag frames, VRAM checker 0, strict checker 0, lotcheck 13/13. Not done: castle moats
+  (tileset 3) and tileset 5's water (FF3 draws them with other tiles; ask the owner).

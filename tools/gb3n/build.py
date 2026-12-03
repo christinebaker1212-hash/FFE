@@ -141,6 +141,13 @@ def pack(rom):
             e[16:48] = rom.map_palettes(mid, w)                        # NES colours
             bd_col0(e)
             ent[g][64 * mid:64 * mid + 64] = e
+    import twater                                                      # the towns' moving water:
+    tw_b, tw_e, tw_info = twater.build(rom, nes2gb, group_world, TWAT_BANK0)   #   entry bytes 14 / 15
+    for (g, mid), (b, page) in tw_e.items():
+        ent[g][64 * mid + 14], ent[g][64 * mid + 15] = b, page
+    assert not set(tw_b) & set(banks)
+    banks.update(tw_b)
+    print('town water:', tw_info)
     for g in range(3): banks[MT_BANK + g] = ent[g]
     sp = bytearray(b'\xFF' * 0x4000)
     for job in range(0x20):
@@ -289,6 +296,7 @@ CODE15 = 128                            # Config and the newer screens / MP help
 CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn', 'ttl')
 MPD_BANK = 129                          # the MP modes' data: Modern costs / weights, Adjusted's DS tables
 STR_BANK0 = 130                         # the Bestiary's Strategy pages (strategy.py): banks 130-
+TWAT_BANK0 = 161                        # the towns' moving water (twater.py, src/water.s): 161-
 TTL_BANK = 160                          # the title screen (title.py title_bank, src/ttl.s; tools/gbtitle's art)
 WATER_BANK = 99                         # the world maps' moving water (water.py, src/water.s): 99-101
 W0B_BANK = 117                          # NES bank 0B (world map sprites) as 512 GB tiles
@@ -426,7 +434,7 @@ def engine_src(rom=None):
         codes.append(shop.code_data(rom))
     # the battle banks: calls between them go through bank-0 stubs (A passed and returned)
     lab = lambda t: set(re.findall(r'^([A-Za-z_]\w*):', t, re.M))
-    bb = [(CODE2, CODE2_MODULES), (CODE3, CODE3_MODULES), (CODE4, CODE4_MODULES), (CODE7, ('btlanim',)), (CODE8, ('btlfx',)), (CODE9, ('btlsum',))]
+    bb = [(CODE2, CODE2_MODULES), (CODE3, CODE3_MODULES), (CODE4, CODE4_MODULES), (CODE7, ('btlanim',)), (CODE8, ('btlfx',)), (CODE9, ('btlsum', 'refl'))]
     srcs = [[split(rd(m)) for m in mods] for _, mods in bb]
     labs = [set().union(*(lab(c) for c, _ in ss)) for ss in srcs]
     owner = {}
@@ -511,6 +519,9 @@ def engine_src(rom=None):
     codes.append(c)
     rams.append(r)
     c, r = split(rd('vehx'))                      # (the vehicles' A button: veh.s)
+    codes.append(c)
+    rams.append(r)
+    c, r = split(rd('reflv'))                     # (the reflection's V-Blank part: refl.s)
     codes.append(c)
     rams.append(r)
     if rom is not None:

@@ -165,6 +165,9 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             xor a                           ;   party's sprite lit on the black screen)
             ldh [pal_dirty], a
             ei                              ; (BG / OBJ 4-7: the dialogue window's)
+            ld a, CODE9                     ; (OBJ 6 / 7 the reflection's again, in the fade's target:
+            ld hl, rf_pal                   ;   refl.s)
+            call far_call
             call u_sv2
             ld hl, pal_sh
             ld de, u_palt
@@ -178,7 +181,12 @@ u_closeb:   ld a, CODE10                    ; (the fade-out in the background, t
             ldh [pal_dirty], a
             ld a, 1
             ldh [rSVBK], a
-            ret
+            ld a, CODE13                    ; (a town's moving water at its step: wsel.s wt_now)
+            ld hl, wt_now
+            call far_call
+            ld a, CODE9                     ; (the party's reflection on it: refl.s)
+            ld hl, rf_now
+            jp far_call
 
 ; the UI's tiles -> VRAM bank 1: frames, fill, black, the hand, the icons
 u_tiles:    ld a, MENU_BANK                 ; (menu.py: icons, frames, hand, fill, black, dividers,

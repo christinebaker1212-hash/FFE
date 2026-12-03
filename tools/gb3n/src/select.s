@@ -68,7 +68,10 @@ char_pal:   ld a, [GS + $0E]
             call .two
             ld de, pal_sh + 64 + 12
             call .two
-            jp rbank
+            call rbank
+            ld a, CODE9                     ; (the reflection's colours from these: refl.s)
+            ld hl, rf_pal
+            jp far_call
 .two:       call .one
 .one:       push de
             call nes_col                    ; ([HL++] -> A, D)
