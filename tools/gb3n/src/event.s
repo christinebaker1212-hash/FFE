@@ -78,9 +78,10 @@ talk:       ld a, [px]                      ; the facing tile (fix:E4E9)
             cp d
             jr nz, .n0
             pop hl
-            ld a, [tk_b]                    ; (B: someone there, fix:EAD0)
+            ld a, [tk_b]                    ; (B: someone there, fix:EAD0: FF3's item select)
             and a
-            ret nz
+            ld a, [hl]
+            jp nz, isel_npc
             inc l                           ; type & $30 = 0: it turns to the party
             ld a, [hl]
             dec l
@@ -100,9 +101,16 @@ talk:       ld a, [px]                      ; the facing tile (fix:E4E9)
             ld l, a
             cp $C0
             jr c, .l
-            ld a, [tk_b]                    ; (B, no one: the guest, fix:EA56)
-            and a
-            jp nz, g_talk
+            ld a, [tk_b]                    ; (B, no one: a locked door, fix:EAB3, else the guest,
+            and a                           ;   fix:EA56)
+            jr z, .tr
+            push de
+            call map_at
+            pop de
+            ld c, a
+            ld hl, isel_door
+            jr isel_c
+.tr:
             jp treasure                     ; (no one: treasures, locked doors: fix:E917)
 .found:     ld a, [hl]                      ; the npc's script: 2C/8200 (world 0) / 2C/8400
             ld [ev_npc], a
@@ -150,6 +158,19 @@ talk:       ld a, [px]                      ; the facing tile (fix:E4E9)
             jr nz, .cp
             call ev_check                   ; -> event id
             and a
+            ret z
+            jp ev_start
+
+; B facing npc A (fix:EAD0; no one: itm.s isel_door, a locked door is npc $DF, fix:EAC0): FF3's item
+; select (itm.s isel_go)
+isel_npc:   ld [ev_npc], a
+            ld hl, isel_go
+isel_c:     ld a, CODE11
+            call far_call                   ; -> B = the event (0: none; $FF: not a door, the guest)
+            ld a, b
+            inc a
+            jp z, g_talk
+            dec a
             ret z
             jp ev_start
 
@@ -261,6 +282,7 @@ ev_trig:    ld a, h
 
 ; 3C/9319: the first block whose switches hold: A = its event id
 ev_check:   ld hl, EV_TRIG
+ev_chkhl:
 .b:         ld a, [hl]
             cp $FF
             jr nz, .c

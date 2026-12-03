@@ -79,6 +79,8 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
             jr nz, .bb
             bit 0, a
             jr nz, .ba
+            bit 2, a
+            jr nz, .bsel
             ld c, $FF                       ; (up: -1, down: +1; empty slots passed over)
             bit 6, a
             jr nz, .bt
@@ -102,6 +104,13 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
             call sp_desc
             call u_flush
             jr .bl
+.bsel:      ld a, [sh_lc]                   ; Select: the item's description (idsc.s; a spell: a buzz,
+            add a, low(EV_TRIG + 1)         ;   its words are in the message window already)
+            ld l, a
+            ld h, high(EV_TRIG + 1)
+            ld a, [hl]
+            call sp_idesc
+            jp .bl
 .bb:        call sp_ok
             jr .back
 .ba:        call sp_ok
@@ -145,6 +154,8 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
             jr nz, .sb
             bit 0, a
             jr nz, .sa
+            bit 2, a
+            jr nz, .ssel
             ld b, a
             ld a, [sh_cur]
             bit 6, b
@@ -182,6 +193,13 @@ shp_open:   call u_openb                    ; (the field fades while the shop is
             call sp_list
             call u_flush
             jr .sl
+.ssel:      ld a, [sh_cur]                  ; Select: the item's description (an empty slot: a buzz)
+            add a, low(GS + $C0)
+            ld l, a
+            ld h, high(GS + $C0)
+            ld a, [hl]
+            call sp_idesc
+            jp .sl
 .sb:        call sp_ok
             jp .back
 .sa:        ld a, CODE1                     ; (refused, empty: the error sound)
@@ -633,6 +651,31 @@ sp_msgid:   ld hl, SP_MIDS
             ret
 SP_MIDS:    db $26, $27, $28, $29, $2A, $2B, $2C, $6C, $51, $52, $53, $54, $55, $56, $57, $58
 
+; Select on item A in a list (owner, 2026-12-03: "Pressing Select on an item (even in shops!)"): its
+; description (idsc.s id_page, CODE15), then the shop as it was (the message, the choices, the list and
+; its hands); nothing (0) or no description: a buzz, nothing redrawn
+sp_idesc:   and a
+            jr z, .bz
+            ld [id_item], a
+            ld a, CODE15
+            ld hl, id_page
+            call far_call
+            ld a, [u_eres]
+            and a
+            ret z
+            call sp_scr
+            ld a, [sh_mode]
+            and a
+            call z, sp_desc                 ; (buying: a spell's words, else the message)
+            call sp_cdraw
+            call sp_list
+            call sp_lhand
+            call u_flush
+            jp u_fadein
+.bz:        ld a, $86
+            ld [S49], a
+            ret
+
 sp_ok:      ld a, $85
             ld [S49], a
             ret
@@ -649,7 +692,9 @@ sp_mv:      push af
 ; Selling (sh_mode 1, bag slot sh_cur, item sh_id): 1 to the count carried, the total FF3's sale
 ; price (the price x the count / 2, as its 1 / All: sp_sval); A sells (sp_sell). B: neither.
 SPQ_N      = $DB80                           ; (WRAM 2: the number's string)
-sp_qty:     ld a, 1
+sp_qty:     ld a, $FF
+            ld [sq_nw], a
+            ld a, 1
             ld [sh_n], a
             call sp_qcost
             ld a, [sh_cap]                  ; (no room for even one: FF3's message at once)
@@ -664,7 +709,8 @@ sp_qty:     ld a, 1
             jr z, .bx
             ld bc, $0000
             ld de, $1407
-.bx:        call u_box
+.bx:        call u_boxtop                   ; (its own gradient while it shows)
+            ld [sq_nw], a
             call sp_qlab
             call sp_qval
             call u_flush
@@ -713,7 +759,8 @@ sp_qty:     ld a, 1
             call sp_qval
             call u_flush
             jr .l
-.buy:       ld a, [sh_mode]
+.buy:       call sq_unbox
+            ld a, [sh_mode]
             and a
             jr nz, .sell
             ld a, CODE1
@@ -732,6 +779,7 @@ sp_qty:     ld a, 1
             call sp_gil
             jr .cl
 .no:        call sp_ok
+            call sq_unbox
             call sp_top
 .cl:        ld a, [e_ids + 24]
             and a
@@ -746,6 +794,14 @@ sp_qty:     ld a, 1
             call sp_mdraw
             call sp_gil
             jr .cl
+; How many?'s box gone: the gradient's windows as before it (none when the box was never drawn)
+sq_unbox:   ld a, [sq_nw]
+            cp $FF
+            ret z
+            call u_boxend
+            ld a, $FF
+            ld [sq_nw], a
+            ret
 ; ---- weapons / armour (FF1's [14], FF3's slots and job rules: shop.s shx_pv / shx_eqp): A on one
 ; turns the goods window into the party preview - the item and Attack or Defense on row 9, each member
 ; on rows 11-14 with the value now and with it (green better, red worse) or Can't use - with How many?
@@ -966,9 +1022,9 @@ sp_eqnow:   ld hl, e_ids                    ; (anyone? equipment 1; a spell 1 or
             ld a, 16
             jr nz, .qm
             ld a, 20
-.qm:        call sp_yn
-            ret c
-            ret nz
+.qm:        call sp_yn                      ; (No / B: Anything else? and Buy / Sell / Exit again, as
+            jp c, .x                        ;   after equipping - Equip it now? and Yes / No stayed)
+            jp nz, .x
             ld hl, e_ids                    ; the hand on the first who can
             xor a
 .f:         ld [e_ids + 26], a
@@ -1966,6 +2022,7 @@ sp_row:     ld a, [sh_k]
 
 section wram, $DFB0                         ; (WRAM 2: shared with the file screen's bytes)
 sp_msg:     ds 1
+sq_nw:      ds 1                            ; (How many?'s box: the gradient's windows before it; $FF none)
 sp_set:     ds 1
 sp_ch:      ds 1
 sp_n:       ds 1

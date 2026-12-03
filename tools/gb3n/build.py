@@ -224,6 +224,29 @@ def trig_src(rom):
         ', '.join(str(v) for v in tt), ', '.join(str(v) for v in to))
 
 
+def item_names(rom):
+    """NAME_BANK: every item / spell name in full ($4000 + 32 id: icon, letters, 0; ui.s u_iname) and the
+    dialogue's copy ($6000 + 32 id: tname.s, from column 1 before "!": GB_W letters less one; a longer one
+    breaks ($01) at its last blank that leaves the first line short enough, and byte 31 = 1: on a page's
+    last line it starts the next page)"""
+    import text
+    b = bytearray(0x4000)
+    for i in range(256):
+        nm = text.item_name(rom, i)
+        assert len(nm) <= 22, (hex(i), nm)                     # (u_iname copies 23 bytes: the 0 within)
+        b[32 * i:32 * i + len(nm)] = nm
+        d = bytearray(nm)
+        ls = [k for k, c in enumerate(d) if c >= 0x80 and not (k == 0 and c == 0xFF)]
+        if len(ls) > text.GB_W - 1:                           # (letters past the line, its "!" too)
+            lead = ls[0]
+            cut = max(k for k, c in enumerate(d) if c == 0xFF and k > lead and k - lead <= text.GB_W)
+            d[cut] = 0x01
+            assert len(d) - cut - 1 <= text.GB_W - 1
+            b[0x2000 + 32 * i + 31] = 1                       # (two lines: tname.s)
+        b[0x2000 + 32 * i:0x2000 + 32 * i + len(d)] = d
+    return b
+
+
 def snd_tab():
     """NES pulse / triangle period t -> GB 11-bit frequency (2 bytes, little endian): the same
     pitch (pulse: 1789773 / 16 (t + 1) = 131072 / (2048 - x); triangle: / 32 and 65536: the same x)"""
@@ -263,7 +286,7 @@ RELEASE = False
 MODULES = ('npc', 'text', 'event', 'menucore', 'select', 'snd', 'enc', 'btlbase', 'veh', 'guest')   # bank 0
 SND_BANK0 = 81                          # sound: FF3 bank $36 at $4000 + a song bank ($37, $38, $39,
                                         #   $09) at $6000: banks 81-84
-CODE1_MODULES = ('menu', 'selmenu', 'item', 'magic', 'equip', 'job', 'save', 'title', 'shop')  # bank CODE1
+CODE1_MODULES = ('menu', 'selmenu', 'item', 'magic', 'equip', 'job', 'save', 'title', 'shop', 'tname')  # bank CODE1
 ITEMN_BANK0 = 85                        # condensed item names (shop.py): banks 85-87
 BDATA_BANK = 88                         # battle data (encounter tables, formations, monsters)
 CODE2 = 89                              # battle code: the game logic
@@ -293,9 +316,13 @@ CODE14 = 102                            # the menus' picture outlines (ul.s)
 CODE13_MODULES = ('shp', 'nme', 'bst', 'wsel')
 CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm')
 CODE15 = 128                            # Config and the newer screens / MP helpers on a third copy of the UI
-CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn', 'ttl')
+CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn', 'ttl', 'idsc')
 MPD_BANK = 129                          # the MP modes' data: Modern costs / weights, Adjusted's DS tables
 STR_BANK0 = 130                         # the Bestiary's Strategy pages (strategy.py): banks 130-
+ITD_BANK0 = 150                         # the item descriptions (itemdesc.py, src/idsc.s): banks 150-
+NAME_BANK = 159                         # the item / spell names in full (the GAME_BANK table stops at 15
+                                        #   letters): $4000 + 32 id the menus', $6000 + 32 id the dialogue's
+                                        #   (a name too long for a line after its first word(s): $01 there)
 TWAT_BANK0 = 161                        # the towns' moving water (twater.py, src/water.s): 161-
 TTL_BANK = 160                          # the title screen (title.py title_bank, src/ttl.s; tools/gbtitle's art)
 WATER_BANK = 99                         # the world maps' moving water (water.py, src/water.s): 99-101
@@ -568,6 +595,7 @@ def main():
     for i in range(256):
         nm = text.item_name(rom, i)[:15]
         g[0x0400 + 16 * i:0x0400 + 16 * i + len(nm)] = nm
+    banks[NAME_BANK] = item_names(rom)
     g[0x1400:0x1800] = rom.new_game_state()                    # $5400: the new-game save block
     g[0x1800:0x1880] = rom.b(0, 0x9690, 128)                   # $5800: walking character colours
     g[0x2000:0x2800] = rom.prg[0x30 * 0x2000 + 0x1400:0x30 * 0x2000 + 0x1C00]   # $6000: 30/9400
@@ -644,8 +672,14 @@ def main():
     banks[MPD_BANK] = md
     import strategy                                           # the Bestiary's Strategy pages (bst.s st_page)
     sb_, _ = strategy.build(rom, ui_.width, STR_BANK0)
-    assert max(sb_) < 160, max(sb_)
+    assert max(sb_) < ITD_BANK0, max(sb_)
     banks.update(sb_)
+    import itemdesc                                           # the item descriptions (Select: idsc.s id_page)
+    ib_, _ = itemdesc.build(rom, ui_.width, ITD_BANK0)
+    assert max(ib_) < NAME_BANK, max(ib_)
+    assert max(ib_) < 160, max(ib_)
+    banks.update(ib_)
+    sb_ = {**sb_, **ib_}
     import title as title_                                    # the title screen (ttl.s)
     tb_, tt_syms, _ = title_.title_bank(rgb555)
     assert TTL_BANK not in banks and TTL_BANK not in sb_
@@ -689,7 +723,7 @@ def main():
                        'NPCG_BANK0': NPCG_BANK0, 'TXT_BANK': TXT_BANK, **gb_text_syms(rom), 'EVT_BANK': EVT_BANK,
                        'GAME_BANK': GAME_BANK, 'TT_BANK': TT_BANK, 'MENU_BANK': MENU_BANK,
                        'JOB_BANK': JOB_BANK, 'CODE1': CODE1, 'SND_BANK0': SND_BANK0, 'ITEMN_BANK0': ITEMN_BANK0, 'BDATA_BANK': BDATA_BANK, 'CODE2': CODE2, 'MGFX_BANK0': MGFX_BANK0, 'CHGFX_BANK': CHGFX_BANK, 'BDATA2_BANK': BDATA2_BANK, 'BTXT_BANK': BTXT_BANK, 'CODE3': CODE3, 'CODE4': CODE4, 'BDATA3_BANK': BDATA3_BANK,
-                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'CODE15': CODE15, 'MPD_BANK': MPD_BANK, 'STR_BANK0': STR_BANK0, 'TTL_BANK': TTL_BANK, **tt_syms, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
+                       'CODE5': CODE5, 'CUTD': CUTD, 'CUTD2': CUTD2, 'CODE6': CODE6, 'W0B_BANK': W0B_BANK, 'CODE7': CODE7, 'CODE8': CODE8, 'CODE9': CODE9, 'TRANS_BANK': TRANS_BANK, 'CODE10': CODE10, 'CODE11': CODE11, 'CODE12': CODE12, 'CODE13': CODE13, 'CODE14': CODE14, 'CODE15': CODE15, 'MPD_BANK': MPD_BANK, 'STR_BANK0': STR_BANK0, 'ITD_BANK0': ITD_BANK0, 'NAME_BANK': NAME_BANK, 'TTL_BANK': TTL_BANK, **tt_syms, 'PRX_BANK': PRX_BANK, 'MAGG': MAGG, 'FXD': FXD, 'WATER_BANK': WATER_BANK, **cut_syms,
                        'TEST_SONG': int(opt['--song'], 0) if opt['--song'] else 255,
                        'SND_MASK': int(os.environ.get('GB_SND_MASK', 'FF'), 16),     # (test builds: NR51)
                        'DLG_TEST': int(opt['--dlg'].split(':')[1], 0) if opt['--dlg'] else 0,

@@ -8,7 +8,10 @@ IM_ROWS    = 12
 IM_RT      = 12                 ; pool tiles a row
 IM_T0      = 24                 ; (pool tiles 0-23: the title / a message, two lines)
 
-itm_open:   call oam_hide
+itm_open:   xor a
+            ld [it_pick], a
+            ld [mgm_quit], a                ; (the Sea Otter Head: Exit's way out, mm.s)
+itm_go:     call oam_hide
             xor a
             ld [it_cur], a
             ld [it_top], a
@@ -34,6 +37,8 @@ itm_open:   call oam_hide
             jr nz, .b
             bit 0, a
             jr nz, .a
+            bit 2, a
+            jp nz, .sel
             ld hl, it_cur
             bit 6, a
             jr z, .d
@@ -80,10 +85,35 @@ itm_open:   call oam_hide
             jr .l
 .x:         ld a, $85
             ld [S49], a
-            jp u_fadeoutb                   ; (the main menu drawn while this fades: ui.s)
+            ld a, [it_pick]
+            and a
+            jp z, u_fadeoutb                ; (the main menu drawn while this fades: ui.s)
+            xor a                           ; (picking: none - isel_open fades)
+            ld [it_res], a
+            ret
 .a:         ld a, $85
             ld [S49], a
-            ld a, [it_mark]
+            ld a, [it_pick]
+            and a
+            jr z, .a0
+            call im_id                      ; picking (isel_open): the item at the hand; an empty
+            jr z, .bz                       ;   slot buzzes
+            ld [it_res], a
+            ret
+.bz:        ld a, $86
+            ld [S49], a
+            jp .l
+.sel:       call im_id                      ; Select: its description (idsc.s), then this screen again
+            jr z, .bz
+            ld [id_item], a
+            ld a, CODE15
+            ld hl, id_page
+            call far_call
+            ld a, [u_eres]
+            and a
+            jp nz, .re
+            jp .l
+.a0:        ld a, [it_mark]
             cp $FF
             jr nz, .two
             ld a, [it_cur]                  ; first A: mark
@@ -127,8 +157,92 @@ itm_open:   call oam_hide
 .use:       ld a, $FF
             ld [it_mark], a
             call im_tuse
+            ld a, [mgm_quit]                ; (the Sea Otter Head: out, as Exit - mm.s)
+            and a
+            jr nz, .quit
             call u_sout
             jp .re
+.quit:      call u_fadeout
+            call u_hoff
+            jp oam_hide
+; the item at the hand (A, Z if none)
+im_id:      ld a, [it_cur]
+            add a, low(GS + $C0)
+            ld l, a
+            ld h, high(GS + $C0)
+            ld a, [hl]
+            and a
+            ret
+
+; FF3's item select (3C/8DE3: B facing someone, event.s isel_npc): the bag, A picks (an empty slot
+; buzzes), B none; the field back -> A = the item (0: none)
+; ---- FF3's item select (fix:EAD0 / 3C/8DE3): B facing someone opens the Item screen to pick from; a key /
+; usable item ($98-$AF) runs its script for that npc: 2C/8800 + 2 (item - $98) (2C/8830 off world 0; the
+; script's first byte its npc, then conditionals as a trigger's, 3C/92EE), fix:EAEC. -> B = the event (0:
+; none). Called from bank 0 (event.s isel_npc), which starts the event.
+; isel_door: B facing no one, C = the facing tile: an entrance tile $90-$9F (M_P1 bit 7) is a locked door,
+; npc $DF (fix:EAB3); anything else: B = $FF (the guest, fix:EA56)
+isel_door:  ld l, c
+            ld h, high(M_P1)
+            ld b, $FF
+            bit 7, [hl]
+            ret z
+            ld a, c
+            sub $90
+            cp $10
+            ret nc
+            ld a, $DF
+            ld [ev_npc], a
+isel_go:    call isel_open
+            ld a, b
+            ld b, 0
+            cp $B0
+            ret nc
+            sub $98
+            ret c
+            add a, a
+            ld l, a
+            ld a, [cur_world]
+            and a
+            jr z, .w
+            ld a, l
+            add a, $30
+            ld l, a
+.w:         ld h, $48                       ; (GB $4800 of EVT_BANK: 2C/8800)
+            ld a, EVT_BANK
+            call rd_byte
+            push af
+            ld a, EVT_BANK
+            call rd_byte
+            sub $40                         ; (a CPU address in 2C/2D -> the GB bank's)
+            ld h, a
+            pop af
+            ld l, a
+            ld de, EV_TRIG
+            ld bc, 64
+            ld a, EVT_BANK
+            call rd_copy
+            ld a, [ev_npc]
+            ld b, a
+            ld a, [EV_TRIG]
+            cp b
+            ld b, 0
+            ret nz
+            ld hl, EV_TRIG + 1
+            call ev_chkhl
+            ld b, a
+            ret
+
+isel_open:  call u_openb
+            ld a, 1
+            ld [it_pick], a
+            call itm_go
+            ld a, [it_res]
+            push af
+            call u_close
+            pop af
+            ld b, a                         ; (B: far_call loses A)
+            ret
 
 ; the screen: the title, the bag's rows
 im_scr:     call oam_hide
@@ -235,14 +349,64 @@ im_tuse:    ld a, [it_cur]
             ld [it_id], a
             cp $C8                          ; a spell: taught
             jr nc, .ok
-            cp $A6                          ; (FF3 3D/A04B: $A6-$AF usable; Midgard Bread and
-            jr c, .no                       ;   the Otter's Head later)
+            cp $A4                          ; (FF3 3D/A047: Little People's Bread)
+            jr z, .bread
+            cp $B0                          ; (3D/A069: the Sea Otter Head)
+            jr z, .otter
+            cp $A6                          ; (3D/A04B: $A6-$AF usable)
+            jr c, .no
             cp $B0
-            jr c, .ok
-.no:        ld a, $86
+            jr nc, .no
+            cp $AB                          ; (3D/A057: Maiden's Kiss, Lucky Mallet: not where the
+            jr z, .size                     ;   map's flag bit 5 is set)
+            cp $AD
+            jr nz, .ok
+.size:      call im_flags
+            bit 5, a
+            jr z, .ok
+            ld a, $77                       ; "Can't change size."
+            jr .msg
+.no:        ld a, $5A                       ; "It can't be used."
+.msg:       push af
+            ld a, $86
             ld [S49], a
-            ld a, $5A                       ; "It can't be used."
+            pop af
             jp im_msg
+.bread:     ldh a, [is_world]               ; on a world map: one used, the minimap (3D/A006: FF3's
+            and a                           ;   Sight's, sight.s); else the error sound
+            jr nz, .br
+            ld a, $86
+            ld [S49], a
+            ret
+.br:        call im_dec
+            ld a, $A3
+            ld [S49], a
+            call u_fadeout
+            jp wm_sight
+.otter:     call im_flags                   ; "Can't Warp." where the map's flag bit 6 is set; else
+            bit 6, a                        ;   "Warp to the outside" ($65), A: one used, out as Exit
+            ld a, $78                       ;   (3D/A011); B: back
+            jr nz, .msg
+            ld a, $65
+            call im_tprompt
+            ld a, 1
+            ld [uf_req], a
+            call u_flusht
+            call im_wkey
+            push af
+            call im_mback
+            pop af
+            bit 1, a
+            jr z, .warp
+            ld a, $85
+            ld [S49], a
+            ret
+.warp:      call im_dec
+            ld a, $DD                       ; (the warp sound, 3C/958C)
+            ld [S49], a
+            ld a, $C1
+            ld [mgm_quit], a
+            ret
 .ok:        call u_sout
             call im_tscr
             call u_flush
@@ -477,7 +641,8 @@ im_msg:     call im_tprompt
             ld [uf_req], a
             call u_flusht
             call im_wkey
-            ld bc, $0101
+; the list's title back after a message
+im_mback:   ld bc, $0101
 .cl:        push bc
             ld a, U_FILL
             call u_cell
@@ -499,6 +664,24 @@ im_msg:     call im_tprompt
             ld a, 1
             ld [uf_req], a
             jp u_flusht
+; the map's flags (FF3 $53: magic.s mgx_flags) -> A
+im_flags:   ld a, CODE1
+            ld hl, mgx_flg9
+            call far_call
+            ld a, [u_eres]
+            ret
+; one of item it_cur used up
+im_dec:     ld a, [it_cur]
+            add a, low(GS + $E0)
+            ld l, a
+            ld h, high(GS + $E0)
+            dec [hl]
+            ret nz
+            ld a, l
+            sub $20
+            ld l, a
+            ld [hl], 0
+            ret
 im_wkey:    call wait_vbl
             call u_keys
             ld a, [m_new]
@@ -604,3 +787,14 @@ im_tmem:    ld a, [mn_mem + 1]
 section wram, $CEFE                         ; (after mm.s's)
 im_k:       ds 1
 im_s:       ds 1
+section wram, $D979                         ; (WRAM 2, the menus' bank: after ui.s GR_TOP)
+it_pick:    ds 1                            ; picking for isel_open
+it_res:     ds 1                            ;   its result
+id_item:    ds 1                            ; idsc.s: the item shown
+id_np:      ds 1                            ;   its pages
+id_pg:      ds 1                            ;   the page shown
+id_row:     ds 1
+id_x:       ds 1
+section wram, $DF98                         ; (WRAM 2: after ui.s u_nbuf, before jbm.s's)
+id_ent:     ds 3                            ;   its entry (bank, address)
+id_at:      ds 1

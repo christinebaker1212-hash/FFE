@@ -88,7 +88,15 @@ t_page:     ld a, 1
             cp $02
             jr nz, .c3
             ld a, [t_item]                  ; $02: the item's name (fix:EF5B)
-            jr .name
+            ld c, 1
+.name:      ld d, a                         ; (tname.s: in full, two lines if need be)
+            ld a, CODE1
+            ld hl, t_name
+            call far_call
+            ld a, b
+            and a
+            jp z, .ch
+            jp rbank                        ; (NZ: the page ends, the name starts the next)
 .c3:        cp $03
             jr nz, .c4
             ld a, [t_item]                  ; $03: its price (treasure gil: fix:EF6A)
@@ -121,42 +129,8 @@ t_page:     ld a, 1
             cp $18
             jr nz, .c14
             ld a, c                         ; $18: an item's name (parameter)
-.name:      ld l, a                         ; GAME_BANK $4400 + 16 id
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, $4400
-            add hl, de
-            ld b, 16
-            ld a, 1
-            ld [t_lead], a                  ; (leading blanks dropped)
-.nc:        ld a, GAME_BANK
-            ld [MBC5_BANKL], a
-            ld a, [hl+]
-            and a
-            jp z, .ch
-            cp $70                          ; (menu icons not in dialogue: fix:EF0E)
-            jr c, .ns
-            cp $FF
-            jr nz, .nf
-            ld a, [t_lead]
-            and a
-            jr nz, .ns
-            ld a, $FF
-.nf:        push af
-            xor a
-            ld [t_lead], a
-            pop af
-            push hl
-            push bc
-            call t_putc
-            pop bc
-            pop hl
-.ns:        dec b
-            jr nz, .nc
-            jp .ch
+            ld c, 2
+            jr .name
 .c14:       ld a, b
             cp $14
             jr nz, .nm

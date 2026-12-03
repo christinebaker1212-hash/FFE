@@ -75,7 +75,10 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             jr nz, .ni
             call u_fadeoutb                 ; (the next view drawn while this one fades: ui.s)
             call itm_open
-            jp .re
+            ld a, [mgm_quit]                ; (the Sea Otter Head: out as Exit)
+            and a
+            jp z, .re
+            jp .mq
 .ni:
             cp 6
             jr nz, .nsv
@@ -108,7 +111,7 @@ mn_open:    call u_openb                    ; (the field fades while the menu is
             pop bc
             ld a, b
             call mgm_open
-            ld a, [mgm_quit]                ; Exit / Warp: out of the menu, the map changes
+.mq:        ld a, [mgm_quit]                ; Exit / Warp: out of the menu, the map changes
             and a
             jp z, .re
             cp 2

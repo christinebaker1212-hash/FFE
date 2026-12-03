@@ -51,8 +51,13 @@ def raw_string(rom, table, i):
     return bytes(out)
 
 
+LIG_S = 0xC9                    # the English insert's "'s" as one tile (only "Little People's Bread"):
+APOS_S = b'\xc0\xb6'             #   ' and s here (our small font has its own code there: ui.py ARROW)
+
+
 def item_name(rom, i):
-    """an item / spell name (names table 18/8800 + 2 i, base bank 82), encoded, no terminator"""
+    """an item / spell name (names table 18/8800 + 2 i, base bank 82), encoded, no terminator (the
+    insert's "'s" tile as two letters)"""
     po = rom.pa(0x18, 0x8800) + 2 * i
     lo, hi = rom.prg[po], rom.prg[po + 1]
     o = rom.pa(82 + (hi >> 5), ((hi & 0x1F) | 0x80) << 8 | lo)
@@ -60,7 +65,7 @@ def item_name(rom, i):
     while rom.prg[o]:
         c = rom.prg[o]; o += 1
         if c >= 0x28: out.append(c)
-    return bytes(out)
+    return bytes(out).replace(bytes([LIG_S]), APOS_S)
 
 
 def decode(b):
@@ -298,6 +303,7 @@ def pack_battle(rom, bank0):
     for i in range(1280):
         s = raw_string(rom, 'names8800', i) if i < 1024 else raw_string(rom, 't8200', i - 1024)
         if len(s) > 120: s = b''                       # (past the table's real entries)
+        if i < 256: s = s.replace(bytes([LIG_S]), APOS_S)   # (the item / spell names: "'s" as two letters)
         s += b'\0'
         if a + len(s) > 0x4000:
             b += 1; a = 0; banks[b] = bytearray(0x4000)

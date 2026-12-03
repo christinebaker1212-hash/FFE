@@ -266,7 +266,11 @@ def code_data(rom, rgb555, group_world, bank, bank12):
     for k, v in GB_WORDS.items():
         src += db(k, text.encode(v) + b'\0')
     w = menu.rom_words(rom)                             # (FF3's: the slots, Remove Equipment)
-    slots = [w['s_rh'], w['s_lh'], w['s_head'], w['s_body'], w['s_arms']]
+    def hand(t):                                        # (FF3's "Right Hand" / "Left Hand" as "R.Hand" /
+        a, b = t.split()                                #   "L.Hand": the full item names, 90 px at most,
+        return a[0] + '.' + b                           #   from cell 7 beside them, eqm.s eq_items)
+    slots = [hand(w['s_rh']), hand(w['s_lh']), w['s_head'], w['s_body'], w['s_arms']]
+    assert max(width(text.encode(x)) for x in slots) <= 8 * 7 - 24 - 3
     src += strtab('U_SLOTN', [text.encode(x) for x in slots])
     src += db('U_REM', text.encode(w['s_rem']) + b'\0')
     src += db('U_ATK', text.encode(w['s_atk'].rstrip('…').strip()) + b'\0')

@@ -25,6 +25,8 @@ eqm_open:   ld [m_i], a
             jr nz, .x
             bit 0, a
             jr nz, .a
+            bit 2, a
+            jr nz, .sel
             ld hl, eq_row
             bit 6, a
             jr z, .d
@@ -94,6 +96,26 @@ eqm_open:   ld [m_i], a
             jp .l
 .re1:       call u_sout                     ; (back from a list: a cut, no fade)
             jp .re
+.sel:       ld a, [eq_row]                  ; Select on a slot: its item's description (idsc.s)
+            cp 5
+            jr nc, .bz
+            call eq_slotitem
+            and a
+            jr z, .bz
+            call eq_desc
+            jp nz, .re
+            jp .l
+.bz:        ld a, $86
+            ld [S49], a
+            jp .l
+; id_item = A: its description (idsc.s id_page, CODE15), faded out at the end; NZ shown
+eq_desc:    ld [id_item], a
+            ld a, CODE15
+            ld hl, id_page
+            call far_call
+            ld a, [u_eres]
+            and a
+            ret
 
 ; the hand at row eq_row (rows 6-10 the slots, 12 Optimize, 13 Remove Equipment)
 eq_rowhand: ld a, [eq_row]
@@ -175,7 +197,7 @@ eq_items:   xor a
             ld a, [eq_t]                    ; (the cells first blank)
             add a, 6
             ld c, a
-            ld b, 9
+            ld b, 7                         ; (cells 7-18: the full names, 90 px at most)
 .cl:        push bc
             ld a, U_FILL
             call u_cell
@@ -195,7 +217,7 @@ eq_items:   xor a
             ld a, [eq_t]
             add a, 6
             ld c, a
-            ld b, 9
+            ld b, 7
             call u_text
             pop hl
             ld a, [eq_t]                    ; (the hands: their count, for arrows)
@@ -433,6 +455,8 @@ eq_list:    ld a, CODE1
             jr nz, .b
             bit 0, a
             jr nz, .a
+            bit 2, a
+            jr nz, .sel
             ld hl, eq_sel
             bit 6, a
             jr z, .d
@@ -488,6 +512,19 @@ eq_list:    ld a, CODE1
 .b:         ld a, $85
             ld [S49], a
             ret
+.sel:       call eq_lentry                  ; Select: the entry's description (Remove: a buzz)
+            cp $FE
+            jr nc, .sbz
+            add a, low(GS + $C0)
+            ld l, a
+            ld h, high(GS + $C0)
+            ld a, [hl]
+            call eq_desc
+            jp nz, .re
+            jp .l
+.sbz:       ld a, $86
+            ld [S49], a
+            jp .l
 .a:         call eq_lentry                  ; A = the bag index, $FE Remove, $FF none
             cp $FF
             jr z, .l

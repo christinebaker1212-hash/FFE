@@ -1130,3 +1130,37 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   tries one step down; where it does not come back to 1, `snd_zmb` = 3 and a step of n down is 16 - n steps up
   (the level wraps round; `snd.s out_pulse .zd`). Checked in SameBoy on both paths (the fallback forced):
   volumes exact; strict checker 0, lotcheck 13/13, a battle to its end.
+
+### 2026-12-03 (later), the owner's list: item descriptions, the shop flow, the sell box's gradient, full names
+- Item descriptions (owner: "Pressing Select on an item (even in shops!) should show text that describes what
+  that item does ... accurate, not too terse, with some personality ... explains the technical without getting
+  too technical"): Select on an item in the Item screen, both Equip screens and the shops' buy / sell lists opens
+  its page(s) over the whole screen (`src/idsc.s`, CODE15; A / Right / Left turn pages, A on the last, B or
+  Select close; a buzz where an entry has none: the Remove row, empty slots). The words are ours
+  (`tools/gb3n/itemdesc_en.py`, in the voice of the English insert's own lines); `itemdesc.py` checks every claim
+  an entry makes against the user's ROM at build time (elements, ailments, spells cast, ammunition, back-row
+  weapons, resistances / weaknesses by FF3's rule, immunities, stat bonuses, who may equip it, the healing items'
+  amounts, the item-select scripts) and adds the numbers from the ROM (Attack / Hit rate, Defense / Evasion rate /
+  Magic defense, the +5 bonuses, the jobs). Banks 150-151. The battle Item list has none (FF3's grid has no free
+  button there).
+- FF3's item select (B facing someone or something: `src/event.s isel_npc`, `src/itm.s isel_go`) was missing:
+  key items such as the Magic Key on locked doors, Nept's Eye, the Dwarf's Horn and the Lute could not be used.
+  The Item list opens to pick one; FF3's script table (2C/8800 + 2 (id - $98), the other worlds +$30) and its
+  switch checks decide the event, as 3F/EAF6 does. Locked doors (tiles $90-$9F with M_P1 bit 7) as FF3's npc $DF.
+- The shop flow (owner: list > stats preview > OK to buy? > Equip it now? > who > anything else): already ours
+  since 2026-12-01 - the preview is the party's Attack / Defense after equipping, How many? is the "OK to buy?"
+  (A buys, B backs out), then Equip it now? and the member, then "Thank you so much! Anything else?". Fixed in it:
+  B on Equip it now? left the shop's loop (it now returns to the list).
+- The sell window's gradient (owner: "the selling window's gradient doesn't go all the way down"): How many?'s
+  box over the list took the list window's ramp (each row takes the outermost window's), so it never darkened at
+  its bottom. A window drawn by `ui.s u_boxtop` now has its own ramp while it shows (`GR_TOP`, `u_grwin .wd`),
+  closed by `u_boxend`; the shops' How many? box uses it.
+- Full item names (found while checking): the menus and the dialogue read a 16-byte names table, so 29 names were
+  cut at 15 letters ("Ring of Protec", "Turtle Shell C", "Three-Section"), and the English insert's "'s" tile ($C9,
+  only in Little People's Bread) showed as our preview arrow. NAME_BANK (159) now holds every name in full
+  (`build.py item_names`: $4000 + 32 id for the menus, `ui.s u_iname`; $6000 + 32 id for the dialogue,
+  `src/tname.s`, CODE1), "'s" as ' and s everywhere (`text.item_name`, the battle strings, the Bestiary). Room: the
+  Equip slots' labels are "R.Hand" / "L.Hand" and the names start at cell 7 (90 px at most); the item / shop rows'
+  tiles hold the widest name with its count / price (12 / 14). In the dialogue a name longer than a line less its
+  "!" breaks at a blank ("Ring of / Protection!"), and on a page's last line it starts the next page (the chest
+  messages: three of these items are in chests).

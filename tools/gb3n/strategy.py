@@ -242,8 +242,8 @@ def el_tiles():
 
 
 def fix(b):
-    """codes the small font draws: FF3's $C9 apostrophe as ours"""
-    return bytes(0xC0 if c == 0xC9 else c for c in b)
+    """codes the small font draws: the English insert's $C9 ("'s" as one tile) as ' and s"""
+    return b.replace(bytes([text.LIG_S]), text.APOS_S)
 
 
 def ab_codes(rom, x):

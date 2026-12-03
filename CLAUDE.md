@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: FF3 prelude note ends)
+# GB port status (last updated 2026-12-03: FF3 item descriptions, item select, full names)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -250,6 +250,10 @@ FF3, 2026-12-02 (owner): the new title screen from `docs/gb-title-screen.md`: Sq
 FF3, 2026-12-03: garbage over the title fading after Continue / New Game (after Extras) fixed (`ttl.s tt_done` clears `uf_dark`); the 38 monsters without Strategy pages (bosses, summons) named in `docs/ff3-native.md`. Then FF1's town water and the party's reflection in all of FF3's towns with water (`twater.py`, `src/refl.s`, `src/reflv.s`, `src/wsel.s`; 24 maps; a step sent whole in one V-Blank by DMA). Open: castle moats / tileset 5 water (owner).
 FF3, 2026-12-03 (later): prelude note ends - the boot sound test now also tries a volume step down (as FF1); players that
 get the two-write step wrong (fading notes rose) use steps up that wrap round (`cfgs.s boot_snd`, `snd.s out_pulse`).
+FF3, 2026-12-03 (owner's list): Select on an item shows its description (Item, Equip, shops; words ours, every claim
+checked against the ROM: `itemdesc.py`, `src/idsc.s`); FF3's B item select (key items on people / locked doors) added;
+the 38 missing Strategy pages; Phoenix Down; the sell window's How many? box with its own gradient (`u_boxtop`); item
+names in full everywhere (NAME_BANK; were cut at 15 letters), "R.Hand" / "L.Hand" in Equip.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

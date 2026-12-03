@@ -625,6 +625,10 @@ mgx_check:  ld a, 1
             jr z, .r
             xor a
             jr .r
+; (itm.s im_flags: far_call keeps no A) -> u_eres
+mgx_flg9:   call mgx_flags
+            ld [u_eres], a
+            ret
 ; the map's flags (FF3 $53: 39/BC00 + map, 39/BD00 off world 0; 0 on a world map)
 mgx_flags:  ldh a, [is_world]
             and a

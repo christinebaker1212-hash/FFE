@@ -32,6 +32,7 @@ U_GLT      = $D974
 U_GLE      = $D975
 U_GLM      = $D976
 U_GLV      = $D977
+GR_TOP     = $D978              ; (WRAM 2: a window on top of the others, u_boxtop: its record + 1; 0 none)
 u_mjb      = $D96C              ;   (u_mpal: the pictures' tiles gathered in WRAM 7 U_MJS, one copy)
 U_MJS      = $DB80              ; (WRAM 7: 4 x 96, free while u_mpal runs: u_cut's and ul.s's later)              ;   (u_grramp: the ramps in use x 16: 16, or 64 on the file screen)
 u_fbk      = $D96A              ;   (u_fstrb: the strings' bank)
@@ -43,7 +44,7 @@ U_LINE     = $DE00              ; WRAM 2: a line's 1-bit rows (8 a tile, 20 tile
 UT_L       = $DEA0              ; WRAM 2: a line's glyphs waiting for uts.s: glyph (code - $80), pen
 UT_LMAX    = 32
 u_palt     = $DF00              ; WRAM 2: the fades' target palettes (BG 0-7, OBJ 0-7)
-u_nbuf     = $DF80              ; WRAM 2: an item's name (17)
+u_nbuf     = $DF80              ; WRAM 2: an item's name (24)
 UP_WHITE   = 1
 UP_LABEL   = 2
 UP_YELLOW  = 3
@@ -632,11 +633,35 @@ u_cls:      xor a                           ; (a new view: the pool's tiles from
             ld [u_dlo], a
             ld [u_dhi], a
             ld [GR_NW], a                   ; (the gradient's windows: none yet)
+            ld [GR_TOP], a
             ld [u_gramp], a
             inc a                           ; (the records to make again: u_grbuild)
             ld [GR_DIRTY], a
             ld a, 16
             ld [u_gnr], a
+            ret
+
+; a window over the others, closed again by u_boxend (owner, 2026-12-03: the sell window's How many? box
+; took the window under it's gradient, so it never got dark at its bottom): as u_box, and while it shows
+; its rows take its own ramp. -> A = the windows recorded before it, for u_boxend
+u_boxtop:   ld a, [GR_NW]
+            push af
+            call u_box
+            ld a, [GR_NW]
+            ld b, a
+            pop af
+            cp b
+            ret z                           ; (not recorded: 8 already)
+            ld a, b
+            ld [GR_TOP], a
+            dec a
+            ret
+; A = u_boxtop's count: the windows back to those before it, none on top (the records made again)
+u_boxend:   ld [GR_NW], a
+            xor a
+            ld [GR_TOP], a
+            inc a
+            ld [GR_DIRTY], a
             ret
 
 ; a window: B, C = left, top cell; D, E = width, height (its rows kept for the gradient)
@@ -1229,7 +1254,7 @@ u_ntoa:     ld hl, u_num
             ld [hl+], a
             ret
 
-; item A's name (GAME_BANK $4400 + 16 id: icon + letters, a leading blank dropped) -> u_nbuf,
+; item A's name (NAME_BANK $4000 + 32 id: icon + letters in full, a leading blank dropped) -> u_nbuf,
 ; HL = it
 u_iname:    ld l, a
             ld h, 0
@@ -1237,14 +1262,15 @@ u_iname:    ld l, a
             add hl, hl
             add hl, hl
             add hl, hl
-            ld de, $4400
+            add hl, hl
+            ld de, $4000
             add hl, de
             ld de, u_nbuf
-            ld bc, 16
-            ld a, GAME_BANK
+            ld bc, 23                       ; (22 at most and the 0: build.py item_names)
+            ld a, NAME_BANK
             call rd_copy
             xor a
-            ld [u_nbuf + 16], a
+            ld [u_nbuf + 23], a
             ld hl, u_nbuf
 .sk:        ld a, [hl]
             cp $FF
@@ -1585,6 +1611,8 @@ u_grbt:     call u_sv2
             ld a, 1
             ld [GR_NW], a
             ld [GR_DIRTY], a
+            xor a
+            ld [GR_TOP], a
             xor a                           ; (its ramp: the windows' colour. Left unset, it kept
             ld [GR_WR], a                   ;   whatever WRAM 2 held - the title's prophecy text
             ld [u_gramp], a                 ;   (then PR_BUF): levels $F0-$FF, $FF = a second sound frame
@@ -1828,7 +1856,36 @@ u_grwin:    ld a, $FE
             inc hl
             dec e
             jr nz, .w
-.wd:        ld a, b
+.wd:        ld a, [GR_TOP]                  ; (a window on top of the others, u_boxtop: its own ramp
+            and a                           ;   where it covers them)
+            jr z, .wd2
+            dec a
+            ld e, a
+            add a, a
+            add a, low(GR_WIN)
+            ld l, a
+            ld h, high(GR_WIN)
+            ld a, c
+            cp [hl]
+            jr c, .wd2                      ; (row < its top)
+            ld a, [hl+]
+            push af
+            add a, [hl]
+            dec a
+            cp c
+            jr c, .wp                       ; (row > its top + h - 1)
+            pop af
+            ld b, a
+            ld d, [hl]
+            ld a, e
+            add a, low(GR_WR)
+            ld l, a
+            ld h, high(GR_WR)
+            ld a, [hl]
+            ld [U_GLK], a
+            jr .wd2
+.wp:        pop af
+.wd2:       ld a, b
             cp $FF
             jr z, .wx
             add a, a                        ; 8 top + 3
