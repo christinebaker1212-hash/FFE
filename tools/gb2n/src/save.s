@@ -149,6 +149,10 @@ sv_addr:    add a, a
 ; FF2's check bytes in the save page (fix:DA8F: $62FE = $5A, $62FF = the sum of the page with
 ; $62FF = 0, inverted), the native mark and sum, then file A written
 sv_write:   push af
+            ld a, 1                         ; (the play time, in the summed part, held until the
+            ld [pt_hold], a                 ;   file is written: the V-Blank's count landed between
+                                            ;   the sum and the copy, and a save read back damaged;
+                                            ;   owner, 2026-12-03)
             call fcall                      ; (this file's monsters, codes and best time into the
             db BEST_BANK                    ;   cartridge's record: the title's Extras)
             dw gx_save
@@ -186,6 +190,8 @@ sv_write:   push af
             ld hl, save_page
             ld bc, $400
             call memcpy
+            xor a
+            ld [pt_hold], a
             jp sram_off
 
 ; HL, BC bytes -> DE = 16-bit sum

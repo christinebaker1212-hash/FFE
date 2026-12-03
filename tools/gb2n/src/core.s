@@ -85,6 +85,8 @@ eq_cur:     ds 1            ; slot under the hand (kept)  (equip.s)
 or_k:       ds 1            ; member under the hand (kept: cursor memory)  (order.s)
 wd_k:       ds 1            ; word under the hand (kept)  (words.s)
 sv_k:       ds 1            ; file under the hand (kept)  (save.s)
+section wram, $D563           ; (free single bytes)
+pt_hold:    ds 1            ; 1: the play time not counted (a save being summed and written)
 section wram, $D576           ; (free single bytes)
 dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect (FF2's flash), else
                             ;   its fades lighten to white
@@ -253,7 +255,10 @@ vblank:     push af
             jr nz, .f
             inc hl
             inc [hl]
-.f:         ld hl, PT_F                     ; play time: frames, seconds, minutes, hours (99:59)
+.f:         ld a, [pt_hold]                 ; (held while a save sums and copies it: save.s)
+            and a
+            jr nz, .pt
+            ld hl, PT_F                     ; play time: frames, seconds, minutes, hours (99:59)
             inc [hl]
             ld a, [hl]
             cp 60

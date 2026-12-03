@@ -851,3 +851,11 @@ Audit of FF2's code against the list (status before this work; "has" = already i
     and the lighter-shade masks are made once per OBP. Checked frame by frame (reflection pixels against the
     party's flipped tiles) walking along Altea's stream: mismatched frames 72 -> 14 of 324 on the plain Game Boy,
     23 -> 6 on the Color, all single frames at a turn or a scrolling frame. Strict checker 0 on Color / DMG / SGB.
+
+### Owner's report (2026-12-03, last): the first save read back damaged
+- "The first save that is made is always a damaged save file, if you save again, it will properly save." The play
+  time (`PT_F`, counted in the V-Blank) lies in the file's summed part; summing it and copying 1 KB to cart RAM takes
+  about a frame, and a V-Blank between the sum and the copy wrote a different time than the one summed. The first save
+  also makes the cartridge-wide record first, so it always met the V-Blank there. The play time is now held while a file
+  is summed and written (`pt_hold`, `save.s` sv_write). Checked on a blank cartridge from the world map: file 1 was
+  "damaged" after the first save before, "in use" now, on Color / DMG / SGB; strict checker 0.
