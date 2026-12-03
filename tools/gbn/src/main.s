@@ -351,6 +351,10 @@ vblank:     push af
 .v2:
             ld hl, frame
             inc [hl]
+            call box_vbl                    ; (the banner / box window first: behind the long
+                                            ;   work the plain Game Boy's walking V-Blanks set
+                                            ;   WX after line 0, the window began lines down
+                                            ;   and the banner jumped; owner, 2026-12-03)
             call rf_dma                     ; (OAM; then the reflection's masked tiles: refl.s)
             ldh a, [scx]
             ldh [rSCX], a
@@ -365,7 +369,6 @@ vblank:     push af
             and a
             call nz, bg_pal
             call pal_up                     ; (the palette shadows, when changed: pal.s)
-            call box_vbl
             call pt_tick
             call gr_vbl                     ; (the windows' gradient: text.s)
             call ap_vbl                     ; (the airship's view: air.s)
