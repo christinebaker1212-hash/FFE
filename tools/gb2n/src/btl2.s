@@ -2664,9 +2664,12 @@ bs_thand:   ld a, [bs_t0]
 ; A = slot -> B, C = the hand's place
 bs_mhpos:   ld e, a
             ld d, 0
+            push de
+            call bs_mleft                   ; (the picture's first inked column in its middle
+            pop de                          ;   rows: FF1's boss hand at the real left edge)
             ld hl, b_x
             add hl, de
-            ld a, [hl]
+            add a, [hl]
             add a, a
             add a, a
             add a, a
@@ -2690,6 +2693,78 @@ bs_mhpos:   ld e, a
             add a, c
             sub 8
             ld c, a
+            ret
+; E = slot -> A = the first column (from b_x) holding a tile other than the blank in the picture's
+; middle rows (its height less a quarter at the top and bottom); 0 when none (BG map in VRAM)
+bs_mleft:   ld hl, b_w
+            add hl, de
+            ld a, [hl]
+            and a
+            ret z
+            ld [bb_gl], a
+            ld hl, b_h
+            add hl, de
+            ld a, [hl]
+            ld c, a
+            srl a
+            srl a
+            ld b, a
+            ld a, c
+            sub b
+            sub b
+            jr nz, .h
+            inc a
+.h:         ld [bb_gl + 1], a
+            ld hl, b_y
+            add hl, de
+            ld a, [hl]
+            add a, b
+            and 31
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, $98
+            ld h, a
+            push hl
+            ld hl, b_x
+            add hl, de
+            ld a, [hl]
+            pop hl
+            add a, l
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         ld b, 0
+.col:       push hl
+            ld a, [bb_gl + 1]
+            ld c, a
+.row:       di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld a, [hl]
+            ei
+            cp BS_MBLANK
+            jr nz, .got
+            ld de, 32
+            add hl, de
+            dec c
+            jr nz, .row
+            pop hl
+            inc hl
+            inc b
+            ld a, [bb_gl]
+            cp b
+            jr nz, .col
+            xor a
+            ret
+.got:       pop hl
+            ld a, b
             ret
 ; A = member -> B, C
 bs_chpos:   and 3
