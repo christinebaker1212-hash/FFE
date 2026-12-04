@@ -121,7 +121,11 @@ fx_wait:    push af
             pop af
 .l:         push af
             call wait_frame
-            pop af
+            ld a, [rp_on]                   ; (a spell's ripple on its target: its next copies)
+            and a
+            jr z, .nr
+            FAR BTL5_BANK, rp_step
+.nr:        pop af
             dec a
             jr nz, .l
             ld a, [fx_pn]
@@ -1543,7 +1547,19 @@ fx_magic:   ld a, [b_anim]
             ld a, [hl+]
             ld h, [hl]
             ld l, a
+            push hl
+            ld a, [b_anim]                  ; (FF1's ripple on a monster target, by the spell's
+            cp 7                            ;   element: not for 7, the monster recoloured)
+            jr z, .nr
+            ld a, [z_26]
+            call ent
+            ld de, $28
+            add hl, de
+            ld a, [hl]
+            FAR BTL5_BANK, rp_start
+.nr:        pop hl
             call .go
+            FAR BTL5_BANK, rp_stop
             call fx_clr
             jp fx_w1
 .go:        jp hl
@@ -2763,7 +2779,12 @@ fx_kill:    ld a, [z_27]
 ; step (4 frames), the rows erased six steps behind it; here the strips' pixels are put into copies
 ; of the cells' tiles (the Color: VRAM bank 1; the plain Game Boy: tiles past the battle's), the same
 ; picture without FF2's 36 sprites. Bosses: their palettes faded out; the Emperor: dissolved
-fx_die:     ld [fx_ds], a
+fx_die:     push af                         ; (a ripple on it: its own cells back first)
+            push bc
+            FAR BTL5_BANK, rp_stop
+            pop bc
+            pop af
+            ld [fx_ds], a
             ld a, b
             ld [fx_dt], a
             and a
