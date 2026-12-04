@@ -3577,11 +3577,14 @@ fx_rsh:     and a
             jp nz, .r
             ret
 .back:      ret                             ; (nothing: shared tiles were never changed)
-; ---- a monster about to act flashes (owner, 2026-12-03: as FF1's GB port / Dawn of Souls): a white
-; silhouette and the picture in turn, twice, 4 frames each. The Color: its cells in palette 5 (black,
-; white x 3: a portrait palette, unused in battle); the plain Game Boy / SGB: its cells moved to
-; silhouette copies of their tiles from the pool (none when the pool is short; the tiles themselves
-; never change). Bosses: the Color turns their palettes white in turn; the plain Game Boy / SGB the
+; ---- a monster about to act flashes (owner, 2026-12-03 / 12-04: FF1's GB port's flash, from Dawn of
+; Souls). The Color, as FF1's: a white silhouette, then a black one with a white one-pixel outline,
+; twice, 4 frames each: outline tiles (fx_eol: the body colour 2, the outline round it colour 1) in
+; VRAM bank 1 at the monster's tile numbers, its cells to them in palette 5 (a portrait palette,
+; unused in battle) set black / black / white / white, then black / white / black / black. The plain
+; Game Boy / SGB, as FF1's there: a white silhouette and the picture in turn (its cells moved to
+; silhouette copies of their tiles from the pool; none when the pool is short). Bosses, as FF1's
+; fiends, 4 times: the Color turns their palettes white in turn; the plain Game Boy / SGB the
 ; battlefield's shades (BGP above the windows: bosses fight alone)
 fx_eflash:  ld a, [z_26]
             sub 4
@@ -3602,12 +3605,30 @@ fx_eflash:  ld a, [z_26]
             call fx_esil
             ret c
             jr .go
-.cg:        ld de, pal_buf + 8 * 5
-            ld a, $0F
-            FAR BTL2_BANK, bs_rgb
-            call .wh
+.cg:        call fx_eol
+            ld a, $30                       ; white: colours 2, 3
+            call .p5
             call pal_upd
             call wait_frame
+            ld b, 2
+.cl:        push bc
+            ld a, $30
+            call .p5
+            call pal_upd
+            ld a, 1
+            call fx_eput
+            ld a, 4
+            call fx_wait
+            ld a, $0F                       ; black, the outline white (colour 1)
+            call .p5
+            call pal_upd
+            ld a, 4
+            call fx_wait
+            pop bc
+            dec b
+            jr nz, .cl
+            xor a
+            jp fx_eput
 .go:        ld b, 2
 .l:         push bc
             ld a, 1
@@ -3622,10 +3643,25 @@ fx_eflash:  ld a, [z_26]
             dec b
             jr nz, .l
             ret
+.p5:        push af                         ; palette 5: black, ~A, ~A, A ($30 white / $0F black;
+            ld de, pal_buf + 8 * 5          ;   colour 2 unused: the gradient's)
+            ld a, $0F
+            FAR BTL2_BANK, bs_rgb
+            pop af
+            push af
+            xor $3F
+            FAR BTL2_BANK, bs_rgb
+            pop af
+            push af
+            xor $3F
+            FAR BTL2_BANK, bs_rgb
+            pop af
+            FAR BTL2_BANK, bs_rgb
+            ret
 .boss:      ldh a, [is_cgb]
             and a
             jr nz, .bc
-            ld b, 2                         ; (the plain Game Boy / SGB: the battlefield's shades
+            ld b, 4                         ; (the plain Game Boy / SGB: the battlefield's shades
 .dl:        push bc                         ;   white over black, BGP $30 above the windows)
             ld a, $30
             call fx_btop
@@ -3642,7 +3678,7 @@ fx_eflash:  ld a, [z_26]
             jr nz, .dl
             ld a, [fx_dmgb]
             jp fx_btop
-.bc:        ld b, 2
+.bc:        ld b, 4
 .bl:        push bc
             ld de, pal_buf + 8 * BS_PALA + 2
             call .wh
@@ -3671,6 +3707,202 @@ fx_eflash:  ld a, [z_26]
             ld a, $30
             FAR BTL2_BANK, bs_rgb
             ret
+; the Color: the box's tiles (fx_dread) as outline tiles in VRAM bank 1 at the same numbers, a tile
+; row at a time: the body (any pixel) colour 3, the pixels next to it (8 ways, inside the box's drawn
+; cells) colour 1. rowbuf: the mask's 10 pixel rows (8r - 1 .. 8r + 8) x w bytes, then the tile.
+FX_ML      = rowbuf
+FX_MT      = rowbuf + 80
+fx_eol:     xor a
+.tr:        ld [fz + 13], a                 ; tile row r
+            ld b, 0                         ; mask rows k = 0-9: pixel row 8r - 1 + k
+.mk:        push bc
+            ld a, [fz + 13]
+            add a, a
+            add a, a
+            add a, a
+            dec a
+            add a, b
+            ld [fz + 14], a                 ; the pixel row (wraps below 0: out)
+            ld c, 0
+.mc:        push bc
+            call .mrow                      ; A = the mask byte of pixel row fz + 14, column C
+            pop bc
+            push af
+            ld a, b                         ; FX_ML + 8 k + c
+            add a, a
+            add a, a
+            add a, a
+            add a, c
+            ld e, a
+            ld d, 0
+            ld hl, FX_ML
+            add hl, de
+            pop af
+            ld [hl], a
+            inc c
+            ld a, [fx_dw]
+            cp c
+            jr nz, .mc
+            pop bc
+            inc b
+            ld a, b
+            cp 10
+            jr nz, .mk
+            ld c, 0                         ; each cell of the row
+.cc:        ld a, [fz + 13]
+            ld [fz + 2], a
+            push bc
+            call fx_didx
+            pop bc
+            ld a, [hl]
+            cp BS_MBLANK
+            jp z, .cn
+            ld [fz + 15], a
+            ld b, 0                         ; its 8 rows
+.yr:        push bc
+            ld a, b                         ; HL = FX_ML + 8 (y + 1) + c: this row
+            inc a
+            add a, a
+            add a, a
+            add a, a
+            add a, c
+            ld e, a
+            ld d, 0
+            ld hl, FX_ML
+            add hl, de
+            push hl
+            ld de, -8
+            add hl, de
+            call .dil
+            ld [fz + 16], a
+            pop hl
+            push hl
+            call .dil
+            ld hl, fz + 16
+            or [hl]
+            ld [hl], a
+            pop hl
+            push hl
+            ld de, 8
+            add hl, de
+            call .dil
+            ld hl, fz + 16
+            or [hl]
+            ld d, a
+            pop hl
+            ld a, [hl]                      ; the body
+            ld e, a
+            cpl
+            and d                           ; the outline: next to the body, not on it
+            ld d, a
+            pop bc
+            push bc
+            ld a, b
+            add a, a
+            ld l, a
+            ld h, 0
+            push de
+            ld de, FX_MT
+            add hl, de
+            pop de
+            ld a, d                         ; (the body colour 3: the gradient repaints
+            or e                            ;   colour 2 of this palette line by line)
+            ld [hl+], a
+            ld [hl], e
+            pop bc
+            inc b
+            ld a, b
+            cp 8
+            jr nz, .yr
+            push bc
+            ld a, [fz + 15]
+            call fx_taddr
+            ld d, h
+            ld e, l
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, FX_MT
+            ld bc, 16
+            call vram_copy
+            xor a
+            ldh [rVBK], a
+            pop bc
+.cn:        inc c
+            ld a, [fx_dw]
+            cp c
+            jp nz, .cc
+            ld a, [fz + 13]
+            inc a
+            ld hl, fx_dh
+            cp [hl]
+            jp nz, .tr
+            ret
+; A = the 8 pixels of mask row HL (FX_ML + 8 k + c) and their neighbours left and right (C = c)
+.dil:       push bc
+            ld a, [hl]
+            ld b, a
+            srl a
+            or b
+            ld d, a
+            ld a, b
+            add a, a
+            or d
+            ld d, a
+            ld a, c                         ; the byte to the left: its last pixel
+            and a
+            jr z, .dl
+            dec hl
+            ld a, [hl+]
+            rrca
+            and $80
+            or d
+            ld d, a
+.dl:        ld a, c                         ; the byte to the right: its first pixel
+            inc a
+            ld b, a
+            ld a, [fx_dw]
+            cp b
+            jr z, .dr
+            inc hl
+            ld a, [hl]
+            rlca
+            and 1
+            or d
+            ld d, a
+.dr:        ld a, d
+            pop bc
+            ret
+; A = the mask (any pixel) of pixel row fz + 14 of column C (0 outside the box or on a blank cell)
+.mrow:      ld a, [fz + 14]
+            ld b, a
+            srl a
+            srl a
+            srl a
+            ld hl, fx_dh
+            cp [hl]
+            jr nc, .m0
+            ld [fz + 2], a
+            call fx_didx
+            ld a, [hl]
+            cp BS_MBLANK
+            jr z, .m0
+            call fx_taddr
+            ld a, b
+            and 7
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .m1
+            inc h
+.m1:        call fx_vrd
+            ld b, a
+            inc hl
+            call fx_vrd
+            or b
+            ret
+.m0:        xor a
+            ret
+
 ; the box's cells: A = 1 the silhouette, 0 the picture (fx_dread's tiles / attributes)
 fx_eput:    ld [fz + 8], a
             xor a
@@ -3702,8 +3934,8 @@ fx_eput:    ld [fz + 8], a
             and a
             jr z, .ca
             ld a, e
-            and $F8
-            or 5
+            and $F0
+            or $08 | 5                      ; (VRAM bank 1: the outline tile; palette 5)
             ld b, a
 .ca:        ld a, [fz + 2]
             call fx_dcell
