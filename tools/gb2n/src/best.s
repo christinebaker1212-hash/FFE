@@ -107,8 +107,10 @@ bst_code:   ld a, [bst_mode]
             ld [bst_cn], a
             ld a, [bst_cseq]
             cp b
-            ret nz
-            ld a, 1
+            jr z, .s1
+            and a                           ; (NC: cp leaves carry for a press above Up: Down)
+            ret
+.s1:        ld a, 1
             ld [bst_cn], a
             and a
             ret

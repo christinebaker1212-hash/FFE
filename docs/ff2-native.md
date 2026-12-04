@@ -1117,3 +1117,14 @@ of tools/gbn) compared with FF2 item by item:
   poisoned member healed on the map is FF2's Poison; Venom stays). FF2 writes Poison, Silence, Paralysis, Confusion
   and Forgot in narrow tiles ($D0-$EE) that are our narrow digits, so Poison read "01234"; they are spelt in our
   letters at build time, Paralysis and Confusion as "Numb" and "Dazed" to fit (build.py `NARROW_WORDS`).
+
+### Owner, 2026-12-04 (night): the Bestiary list, the suspend prompt
+- **Bestiary list would not scroll down**: its secret-code check (UUU DDD LLL RRR) answers "completed" with carry,
+  and a wrong first press ended in `cp b / ret nz`, which leaves carry set for any press above Up's bit: Down. Every
+  Down redrew the list in place instead of moving. The wrong-press path returns with carry clear now (`bst_code`);
+  the code still completes (checked: 128/128).
+- **"Continue from the suspend point?" dark and frameless** (owner's photo, Pocket): the title fades out before the
+  prompt, and the prompt went straight to `sv_ynq`, which redraws in place without a fade, so the window stayed at
+  black: text and frame black, only the gradient showing. The question fades in first (`t_show`), and it is drawn in
+  the suspend point's own window colour (its Config bytes and rewards, SUS + $300, as loading it sets them).
+- Strict checker 0 on Color / plain Game Boy / SGB for both screens.

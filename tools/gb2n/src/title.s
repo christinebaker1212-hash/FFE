@@ -41,6 +41,13 @@ t_boot:     call t_logo                     ; SquareSoft (the FF I-II cartridge'
             jp z, t_new
             FAR UI_BANK, sus_check          ; a suspend point: continue from it?
             jr nc, t_menu
+            FAR UI_BANK, sram_on            ; (the question in the suspend point's own window colour:
+            ld hl, SUS + $300               ;   its Config bytes and rewards, as loading it sets them)
+            ld de, ext_page
+            ld bc, 12
+            call memcpy
+            FAR UI_BANK, sram_off
+            FAR UI_BANK, cf_apply
             FAR UI_BANK, scr_new
             ld bc, 0 * 256 + 4
             ld de, 20 * 256 + 14
@@ -52,7 +59,8 @@ t_boot:     call t_logo                     ; SquareSoft (the FF I-II cartridge'
             ld bc, 16 * 256 + 8
             ld a, S_WHITE
             call t_tx
-            xor a                           ; (Yes / No as the save menu's)
+            call t_show                     ; (faded in from the title's fade-out: sv_ynq only adds
+            xor a                           ;   Yes / No in place) (Yes / No as the save menu's)
             ld [sv_yes], a
             FAR UI_BANK, sv_ynq
             jr nc, t_menu
