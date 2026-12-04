@@ -26,7 +26,7 @@ BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=
 # BT bank layout
 BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00,
           BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00, BT_WID=0x5F00,
-          BT_EMPTY=0x5EFF)
+          BT_EMPTY=0x5EFF, BT_NWIDE=0x5EDF)
 
 
 def battle(rom, bid):
@@ -292,7 +292,7 @@ def bt_bank(enc, rom=None):
             g[base - 0x4000 + 2 * i:base - 0x4000 + 2 * i + 2] = bytes([p & 0xFF, p >> 8])
             g[p - 0x4000:p - 0x4000 + len(s)] = s
             p += len(s)
-    assert p <= BT['BT_EMPTY'], 'battle words: %d bytes' % (p - 0x4000)
+    assert p <= BT['BT_NWIDE'], 'battle words: %d bytes' % (p - 0x4000)
     g[BT['BT_EMPTY'] - 0x4000] = 0          # (an empty string: what an id past a table's end reads)
     if rom is not None:                     # the names window's forms (cols 0-7: 48 pixels of the
         import gfx                          #   condensed letters): a name too wide on two lines,
@@ -303,6 +303,17 @@ def bt_bank(enc, rom=None):
             w = gl[0x900 + 9 * c + 8]       #   measured, bs_fit), then the code of '!'
             g[BT['BT_WID'] - 0x4000 + c] = (8 if w & 0x80 else w) + 1
         g[BT['BT_WID'] - 0x4000 + 256] = enc['!']
+        allnames = json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json')))
+        def rwid(t):                        # (the regular letters; an icon [nn] 9)
+            ic = 9 if re.match(r'\[..\]', t) else 0
+            t = re.sub(r'\[..\]', '', t)
+            return ic + sum(((8 if gl[9 * c + 8] & 0x80 else gl[9 * c + 8]) + 1)
+                            for c in [enc.get(ch, 0xFF) for ch in t]) - 1
+        bits = bytearray(32)                # the Gear window's names (x 62-151): too wide in the
+        for e in allnames:                  #   regular letters: condensed (bit per code)
+            if 0 <= e['id'] < 256 and rwid(e['en']) > 89:
+                bits[e['id'] >> 3] |= 1 << (e['id'] & 7)
+        g[BT['BT_NWIDE'] - 0x4000:BT['BT_NWIDE'] - 0x4000 + 32] = bits
         names = {e['id']: e['en'].rstrip(' ') for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'monsters.json')))}
         q = 0x6E80
         NW = 41                             # (a line's room beside the count: cells 1-5, x 8-47, the

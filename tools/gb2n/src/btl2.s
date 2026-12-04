@@ -49,6 +49,9 @@ bs_mc:      ds 4            ; each member's last command (Cursor Memory)
 bs_mt:      ds 4            ;   and last monster targeted ($FF none)
 bs_gl:      ds 1            ; the results page's growth lines so far (1-3)
 
+section wram, $C5BA          ; (free)
+bs_itm:     ds 4            ; each member's item / weapon used this round ($FF none): its name on top
+
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
 ; are shown, the battle's song, a fade in, the party comes in from the right
@@ -1945,6 +1948,9 @@ bs_windows: ret                             ; (drawn by bs_open)
 bs_command: ld a, [z_9E]
             ld e, a
             ld d, 0
+            ld hl, bs_itm                   ; (no item chosen yet)
+            add hl, de
+            ld [hl], $FF
             ld hl, b_cf1
             add hl, de
             ld [hl], 0
@@ -2950,6 +2956,27 @@ bs_sid:     cp 128                          ; (past the tables: the empty string
             ld h, a
             ld l, e
             ret
+; A = an item / weapon code -> bs_line = its name (the menus' names, NAMES_BANK)
+bs_iname:   ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $4000
+            add hl, de
+            ld a, NAMES_BANK
+            call far_byte
+            ld e, a
+            inc hl
+            ld a, NAMES_BANK
+            call far_byte
+            ld h, a
+            ld l, e
+            ld de, bs_line
+            ld bc, 24
+            ld a, NAMES_BANK
+            call far_copy
+            xor a
+            ld [bs_line + 24], a
+            ret
 ; A = member -> bs_line = its name (6 letters, trailing blanks dropped); DE at the end
 bs_mname:   and 3
             rrca
@@ -2989,6 +3016,22 @@ bs_show:    ld a, [z_E1]
             ld a, [z_E4]                    ; a spell: its name and level in the top window
             cp $64
             jr c, .nb
+            ld a, [z_26]                    ; (an item or a weapon used: its own name, FF1's
+            cp 4                            ;   rule; the spell's for magic)
+            jr nc, .sp
+            ld e, a
+            ld d, 0
+            ld hl, bs_itm
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jr z, .sp
+            call bs_iname
+            ld a, [bs_line]
+            and a
+            jr z, .nb
+            jr .op
+.sp:        ld a, [z_E4]
             sub $64                         ; (0C/ACF3)
             ld hl, BT_ATK
             call bs_str
@@ -3004,7 +3047,7 @@ bs_show:    ld a, [z_E1]
             ld h, 0
             pop de
             call bs_num
-            ld hl, bs_line
+.op:        ld hl, bs_line
             FAR BTL5_BANK, bb_open
 .nb:        call bs_anim
             ld a, [z_27]                    ; (FF1: the top window closes before an effect drawn
@@ -4012,8 +4055,35 @@ bs_glist:   call bs_mwin
             add a, BS_WROW + 1
             ld c, a
             pop af
-            ld b, 76
-            ld d, S_WHITE
+            push af                         ; (a name too wide for x 62-151 in the regular
+            push bc                         ;   letters: condensed; btldata BT_NWIDE)
+            ld c, a
+            srl a
+            srl a
+            srl a
+            ld e, a
+            ld d, 0
+            ld hl, BT_NWIDE
+            add hl, de
+            ld a, BT_BANK
+            call far_byte
+            ld b, a
+            ld a, c
+            and 7
+            inc a
+            ld c, a
+            ld a, b
+.bt:        rrca
+            dec c
+            jr nz, .bt
+            rlca                            ; (the bit into bit 0... carry: the bit)
+            and 1
+            add a, a
+            add a, a                        ; (S_COND = 4)
+            ld d, a
+            pop bc
+            pop af
+            ld b, 62
             FAR UI_BANK, tx_name
 .nn:        pop af
             inc a
@@ -4026,7 +4096,7 @@ bs_glist:   call bs_mwin
             pop bc
             ld b, 16
             ld hl, bs_line
-            ld a, S_DIM
+            ld a, S_DIM | S_COND            ; (condensed: the names from x 62)
             FAR UI_BANK, tx
             ret
 bs_ghand:   ld a, [bs_k]
@@ -4149,6 +4219,16 @@ bs_use:     ld a, [bs_k]
             ld hl, b_cf1
             add hl, de
             ld [hl], c
+            ld a, [bs_k]                    ; (the item, for its name in the top window: FF1)
+            add a, $1C
+            call bs_r1
+            ld b, [hl]
+            ld a, [z_9E]
+            ld e, a
+            ld d, 0
+            ld hl, bs_itm
+            add hl, de
+            ld [hl], b
             and a
             ret
 .no:        scf
