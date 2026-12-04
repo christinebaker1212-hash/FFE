@@ -1971,11 +1971,12 @@ bs_command: ld a, [z_9E]
             pop af
 .nc:        and $C8
             jr nz, .skip
-            ld a, [z_9E]                    ; a step forward
-            call bs_step
             call bs_mem                     ; (Cursor Memory: the member's last command, FF1's rule;
             ld [bs_k], a                    ;   else Fight, FF2's start)
-            call bs_cmdwin
+            call bs_cmdwin                  ; (the commands up first, then the step: FF1, owner)
+            call bs_cmdhand
+            ld a, [z_9E]                    ; a step forward
+            call bs_step
 .in:        call bs_cmdhand
             call wait_frame
             ld a, [pad_new]
@@ -2000,7 +2001,11 @@ bs_command: ld a, [z_9E]
             ld hl, bs_mc
             add hl, de
             ld a, [bs_k]
-            ld [hl], a
+            cp 1                            ; (Run is never remembered: FF1, owner)
+            jr nz, .rm
+            xor a
+.rm:        ld [hl], a
+            ld a, [bs_k]
             and a
             jr z, .fight
             cp 1
@@ -2499,6 +2504,7 @@ bs_tnames:  ld a, [bs_tt]
             ld [bs_nw], a
             ld b, $FF                       ; (the parked command hand away with its window)
             FAR UI_BANK, hand2_at
+            call bs_handoff                 ; (and the command hand: not a frame over the names)
             jp bs_party
 .c:         ld a, [bs_nw]
             and a
