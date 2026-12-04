@@ -44,6 +44,8 @@ fx_dw       = fx_w + $FB
 fx_dh       = fx_w + $FC
 fx_db       = fx_w + $FD
 fx_dn       = fx_w + $FE
+fx_hd       = fx_w + $FF    ; a fight on a monster, FF1's swing per hit: bit 7 on, bit k hand k's hits already
+                            ;   shown with its swings (fx_hits skips it)
 section wram, $D79C         ; (shared) past the battle's $7CB0-$7D7A (the field items' message buffer: no battle then)
 b_anim:     ds 1            ; $7CB0 the magic animation, $7CB1 its palette, $29 the spell's level
 b_apal:     ds 1
@@ -415,7 +417,22 @@ fx_mpal:    call fx_slot
             ret
 
 ; ---- the attacker: a member's swing or cast (0B/B07D) -------------------------------------------
-fx_swing:   ld a, [z_26]                    ; 0B/B469: the hands' animation types
+fx_swing:   xor a                           ; (FF1: a swing per hit, each hit's burst on the monster
+            ld [fx_hd], a                   ;   after its swing, when a fight lands on a monster)
+            ld a, [z_27]
+            cp 4
+            jr c, .ni
+            ld a, [z_28]
+            and $C0
+            cp $C0
+            jr nz, .ni
+            ld a, $80
+            ld [fx_hd], a
+            ld hl, FXG_HIT                  ; (the hits' tiles, as fx_hits)
+            ld de, $8000 + 16 * ($44 + FX_DT)
+            ld bc, 96
+            call fx_tiles
+.ni:        ld a, [z_26]                    ; 0B/B469: the hands' animation types
             rrca
             rrca
             and $C0
@@ -635,31 +652,103 @@ fx_sw5:     ld a, 6
             sub 1
             jr nc, .l
             jp fx_bg0
-; 1, 2: a blade, four swings (0B/B4E5)
-fx_sw1:     ld a, 4
+; 1, 2: a blade (0B/B4E5: four swings); FF1 (owner, 2026-11-23): a swing per hit, 1 to 8, each followed
+; by that hit's slash or burst on the monster
+fx_sw1:     call fx_nsw
 .l:         ld [fz + $18], a
+            ld a, 2                         ; (raised, then down: one swing)
+.p:         push af
             xor a
             call fx_bsfx
             call fx_pose
             ld a, [fz + $16]
             xor 1
             ld [fz + $16], a
+            pop af
+            dec a
+            jr nz, .p
+            call fx_hitk
             ld a, [fz + $18]
             dec a
             jr nz, .l
             ret
+; this hand's swings: its share of the hits (the right hand the larger half when both hold a weapon),
+; at least 1, at most 8 together
+fx_nsw:     ld a, [z_9C]
+            cp 9
+            jr c, .c
+            ld a, 8
+.c:         ld b, a
+            ld a, [fx_t + 1]                ; (the left hand used: the hits shared)
+            and a
+            jr z, .one
+            ld a, [fx_t]
+            and a
+            jr z, .one
+            ld a, [fx_k]
+            and a
+            ld a, b
+            jr z, .lft
+            inc a                           ; right: (h + 1) / 2
+.lft:       srl a                           ; left: h / 2
+            ld b, a
+.one:       ld a, b
+            and a
+            ret nz
+            inc a
+            ret
+; after a swing: hand fx_k's hit on the monster, once (fx_hd on: a fight that landed; slash or burst)
+fx_hitk:    ld a, [fx_hd]
+            bit 7, a
+            ret z
+            ld a, [z_9C]                    ; (more swings than hits: no burst for the extra)
+            and a
+            ret z
+            ld a, [fx_k]
+            ld e, a
+            ld d, 0
+            ld hl, fx_t
+            add hl, de
+            ld a, [hl]
+            cp 3
+            ret nc                          ; (arrows: FF2's volleys after the swings)
+            and a
+            ret z
+            push af
+            ld a, [fx_k]                    ; (this hand done: fx_hits skips it)
+            inc a
+            ld b, a
+            xor a
+            scf
+.b:         rla
+            dec b
+            jr nz, .b
+            ld hl, fx_hd
+            or [hl]
+            ld [hl], a
+            pop af
+            dec a
+            jp z, fx_slash1
+            ld a, 2
+            call fx_burstn
+            call fx_clr
+            jp fx_hpal                      ; (the burst's colours: the weapon's again)
 ; 3: fists, (hits + 2) x 2 punches (0B/B4FC)
 fx_sw3:     ld a, 3
             ld [fz + $19], a
-            ld a, [z_9C]
-            add a, 2
-            add a, a
+            call fx_nsw                     ; (FF1: a punch per hit, 1 to 8, each with its burst)
 .l:         ld [fz + $18], a
+            ld a, 2
+.p:         push af
             ld a, 1
             call fx_bsfx
             call fx_pose
             ld hl, fz + $16
             inc [hl]
+            pop af
+            dec a
+            jr nz, .p
+            call fx_hitk
             ld a, [fz + $18]
             dec a
             jr nz, .l
@@ -1022,6 +1111,13 @@ fx_hits:    ld hl, FXG_HIT                  ; (FF2's tiles $44-$49: 09/9320)
             call fx_tiles
             xor a
 .k:         ld [fx_k], a
+            ld b, a                         ; (shown with its swings already: FF1's swing per hit)
+            inc b
+            ld a, [fx_hd]
+.kb:        rrca
+            dec b
+            jr nz, .kb
+            jr c, .kn
             call fx_hpal
             ld a, [fx_k]
             ld e, a
@@ -1030,7 +1126,7 @@ fx_hits:    ld hl, FXG_HIT                  ; (FF2's tiles $44-$49: 09/9320)
             add hl, de
             ld a, [hl]
             call fx_hit1
-            ld a, [fx_k]
+.kn:        ld a, [fx_k]
             inc a
             cp 2
             jr nz, .k
@@ -1085,7 +1181,7 @@ fx_slash:   xor a
             ld a, 1                         ; shown one by one ...
 .s:         ld [fz + 7], a
             ld b, 0
-            call .draw
+            call fx_sldraw
             call fx_w1
             ld a, [fz + 7]
             inc a
@@ -1096,7 +1192,7 @@ fx_slash:   xor a
             ld b, a
             ld a, 4
             ld [fz + 7], a
-            call .draw
+            call fx_sldraw
             call fx_w1
             ld a, [fz + 8]
             inc a
@@ -1110,7 +1206,7 @@ fx_slash:   xor a
             ld [fz + 2], a
             jr nz, .rep
             ret
-.draw:      push bc                         ; sprites B .. fz + 7 - 1
+fx_sldraw:  push bc                         ; sprites B .. fz + 7 - 1
             call fx_clr
             pop bc
 .dl:        ld a, b
@@ -1149,6 +1245,61 @@ fx_slash:   xor a
             pop bc
             inc b
             jr .dl
+; FF1's swing per hit: one slash, quick (two sprites a frame, in and out), each hit the other way
+fx_slash1:  ld a, 7
+            call fx_bsfx
+            ld a, [fz + 2]                  ; (alternate directions)
+            xor $40
+            ld [fz + 2], a
+            and a
+            ld b, 1
+            ld c, -8 & $FF
+            jr z, .d
+            ld b, -2 & $FF
+            ld c, 8
+.d:         ld a, c
+            ld [fz + 5], a
+            call fx_slot
+            ld hl, b_w
+            add hl, de
+            ld a, [hl]
+            srl a
+            add a, b
+            ld hl, b_x
+            add hl, de
+            add a, [hl]
+            add a, a
+            add a, a
+            add a, a
+            ld [fz + 4], a
+            ld hl, b_h
+            add hl, de
+            ld a, [hl]
+            srl a
+            sub 2
+            ld hl, b_y
+            add hl, de
+            add a, [hl]
+            add a, a
+            add a, a
+            add a, a
+            ld [fz + 6], a
+            ld a, 2
+            ld [fz + 7], a
+            ld b, 0
+            call fx_sldraw
+            call fx_w1
+            ld a, 4
+            ld [fz + 7], a
+            ld b, 0
+            call fx_sldraw
+            call fx_w1
+            call fx_w1
+            ld b, 2
+            call fx_sldraw
+            call fx_w1
+            jp fx_clr
+
 ; 2: a burst at random places in the monster, blinking, hits x 2 times (0B/B344)
 fx_burst:   ld b, $16
             ld c, $26
@@ -1157,6 +1308,13 @@ fx_burst:   ld b, $16
             ld a, [z_9C]
             add a, a
             ret z
+; A = blinks (two a hit)
+fx_burstn:  push af
+            ld b, $16
+            ld c, $26
+            ld d, $30
+            call fx_ecol
+            pop af
 .l:         ld [fz + $17], a
             ld a, 8
             call fx_bsfx
