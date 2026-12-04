@@ -354,19 +354,9 @@ sc_msg:     ld a, [W7 + $78EE]
             inc [hl]
             inc [hl]
             jr .show
-.item:      call .save
-            ld a, [W7 + $78E4]              ; the item's name ($78E4) in front
-            ld b, 0
-            call bstr
-            ld hl, btl_str + 1
-            ld de, btl_str
-            ld bc, 31
-            call memcpy
-            ld a, $FF
-            ld [btl_str + 15], a
-            xor a
-            ld [btl_str + 16], a
-            jr .cat
+.item:      ld a, [W7 + $78E4]              ; the item's name ($78E4) after it, in full (the English
+            call bm_iname                   ;   order "Treasure  Potion", btlwin.s rs_item)
+            jr .show
 .num:       call .save                      ; the number ($78E4 + $78EF) in front
             ld a, [W7 + $78EF]
             ld e, a
@@ -412,6 +402,47 @@ sc_msg:     ld a, [W7 + $78EE]
             ld de, win_buf + 40
             ld bc, 64
             jp memcpy
+
+; item A's name (NAME_BANK $4000 + 32 id) appended to btl_str after a blank, its icon dropped (as
+; btlwin.s rs_iname)
+bm_iname:   ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $4000
+            add hl, de
+            ld de, win_buf + 41
+            ld bc, 23
+            ld a, NAME_BANK
+            call rd_copy
+            xor a
+            ld [win_buf + 64], a
+            ld a, $FF
+            ld [win_buf + 40], a
+            ld hl, win_buf + 40
+            ld a, [win_buf + 41]
+            cp $80
+            jr c, .i
+            inc a
+            jr nz, .a
+.i:         ld a, $FF
+            ld [win_buf + 41], a
+            inc hl
+.a:         ld de, btl_str
+.e:         ld a, [de]
+            and a
+            jr z, .c
+            inc de
+            jr .e
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            and a
+            jr nz, .c
+            ret
 
 ; DE in decimal at btl_str (no leading zeros; 5 cells at most), 0-ended
 dec5:       ld hl, btl_str + 5

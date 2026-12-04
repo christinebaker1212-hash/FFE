@@ -716,24 +716,42 @@ rs_num:     push de
             call dec5
             call rs_cat
             jp rs_add
-; an item line: item A, then message $29 (as FF3's)
+; an item line: message $29, then item A's name in full ("Treasure: Potion": the English order; FF3's
+; Japanese put the name first, and the name was cut at 15 letters)
 rs_item:    push af
             ld a, $29
             call rs_msg
-            call rs_save
             pop af
-            ld b, 0
-            call bstr
-            ld hl, btl_str + 1              ; (its icon off, as sc_msg)
-            ld de, btl_str
-            ld bc, 31
-            call memcpy
-            ld a, $FF
-            ld [btl_str + 15], a
-            xor a
-            ld [btl_str + 16], a
-            call rs_cat
+            call rs_iname
             jp rs_add
+; item A's name (NAME_BANK $4000 + 32 id) appended to btl_str after a blank, its icon dropped
+rs_iname:   ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $4000
+            add hl, de
+            ld de, win_buf + 41
+            ld bc, 23                       ; (22 at most and the 0: build.py item_names)
+            ld a, NAME_BANK
+            call rd_copy
+            xor a
+            ld [win_buf + 64], a
+            ld a, $FF
+            ld [win_buf + 40], a
+            ld hl, win_buf + 40
+            ld a, [win_buf + 41]            ; (an icon, or a blank in its place: one blank kept)
+            cp $80
+            jr c, .i
+            inc a
+            jr nz, .a
+.i:         ld a, $FF
+            ld [win_buf + 41], a
+            inc hl
+.a:         jp rs_app
 ; HL = the member's record ($6100 + $40 m)
 rs_rec:     ld a, [BZ + $5F]
             ld l, a

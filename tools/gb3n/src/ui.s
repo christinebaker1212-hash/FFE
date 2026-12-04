@@ -500,7 +500,7 @@ u_fadein0:  call u_fdw
             ld hl, fi_in9                   ;   fi_in9)
             jp far_call
 u_pstep:    ld [u_k], a
-            call u_sv2
+u_pstep0:   call u_sv2                      ; (u_pstep0: u_k set by the caller - btlgfx.s btl_end)
             ld hl, u_palt
             ld de, pal_sh
             ld b, 64

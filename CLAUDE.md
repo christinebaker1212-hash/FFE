@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: FF3 guest on the main menu, splitting monsters)
+# GB port status (last updated 2026-12-04: FF3 one-frame flashes)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -258,6 +258,10 @@ Fixed on the way: Bread from the Item screen (black screen, garbled menu); locke
 open for the Thief / Magic Key.
 FF3, 2026-12-03 (last): the main menu shows a guest's picture below Gil / Capacity / Time (only with a guest; the place
 line left out then), the normal layout centred; dialogue code $0C names the shown member; monsters split as FF3 (31/BF53).
+FF3, 2026-12-04 (owner: the title shown whole for a frame, then blanked): the prophecy's first page flashed in its
+old palettes for a frame (`pal_dirty` not set: `title.s`); the battle's end showed the windows flat for a frame (gradient
+off before the black: `btlgfx.s btl_end`); the results' "PotionTreasure:" now "Treasure: Potion" in full. Found with a
+one-frame flash finder over the whole flow (details: `docs/ff3-native.md`).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

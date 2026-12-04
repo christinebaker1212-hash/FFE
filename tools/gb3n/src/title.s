@@ -229,6 +229,9 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798; on through the ti
             ld a, $10
             ld hl, pal_sh + 8 * PR_DONE + 6
             call pr_set
+            ld a, 1                         ; (uploaded by the V-Blank below, before the window shows:
+            ldh [pal_dirty], a              ;   without it the first page showed whole for a frame in
+                                            ;   palettes 4-6's old colours - green - then blanked)
             ld a, low(TL_PRO)               ; (the pages read from bank CODE10 as they are drawn:
             ld [tl_ptr], a                  ;   copied into WRAM 2 at $D800 they ran over the menus'
             ld a, high(TL_PRO)              ;   gradient tables and counts, which stay in use: black

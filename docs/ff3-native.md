@@ -1189,3 +1189,21 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   f_split`, called from `btlfight.s` at 31/A28D): a living monster with byte $38 = $4F splits into the first free slot
   unless both hands' weapons carry the no-split flag; the copy appears with "Divided" (`btlfx.s spl_anim`). Checked on
   formation 131 (the Death Claws split).
+
+### 2026-12-04, pictures shown for a frame before they should be
+- The owner: "the title screen - it shows the full title for a frame, then blanks out and does the title animation ...
+  It shows up in some other little places, too." Found with a one-frame flash finder (SameBoy, every frame captured: a
+  frame far from both its neighbours, or a full picture right before a flat one) run over boot / prophecy / title, New
+  Game, Continue, Extras, soft reset, menus, walking, a battle won and a battle lost.
+- The prophecy (`title.s tl_prophecy`): its first page showed whole for one frame, green, before it blanked and the
+  lines faded in. Palettes 4-6 (hidden / fading / shown) were set in `pal_sh` but `pal_dirty` was not, so the window
+  came on with the colours those palettes held before (the shown text in every line). Now uploaded in the V-Blank
+  before the window shows. Finder: 0 frames over 1500 frames of prophecy and title.
+- The battle's end ("The enemies were wiped out!", the results, a party wiped out): the gradient was turned off before
+  the black, so the windows showed flat for one frame. `btlgfx.s btl_end` now sets the black palettes and the
+  gradient's ramp at black in one V-Blank, as a fade's last step (`ui.s u_pstep0`), and only then turns the gradient off.
+- The results' treasure line read "PotionTreasure:" (FF3's Japanese order, and the name cut at 15 letters). Now
+  "Treasure: Potion" with the full name from NAME_BANK, its icon dropped (`btlwin.s rs_iname`; the battle message's
+  item type the same, `btlmsg.s bm_iname`; message $29 is the only one of that type). The widest, "Treasure:
+  Three-Section Staff", is 138 of the line's 144 pixels.
+- Left as they are (the finder's other hits): the encounter transition's white flashes and the fade to white are meant.
