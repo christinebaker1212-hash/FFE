@@ -13,7 +13,7 @@ UG_PALS    = $5600          ; Color palettes BG 0-7, OBJ 0-7
 UG_RNG     = $5700          ; FF2's random number table
 UG_PORT    = $5800          ; portraits (12 x 12 tiles, palette slots applied)
 UG_PPAL    = $6100          ; each portrait's palette (0-3)
-UG_ROR     = $7000          ; rotation tables: page s = each byte rotated right by s (s 0-7)
+UG_ROR     = $7600          ; rotation tables: page s = each byte rotated right by s (s 0-7)
 UG_CRCH    = $7E00          ; CRC-16 tables (high bytes, low bytes): a tile's check (tsum)
 UG_CRCL    = $7F00
 DL_MAX     = 64
@@ -59,6 +59,8 @@ cc_rgb:     ds 3            ; the LCD correction's channels
 vw_ck:      ds 1            ; vw_crc's second check (bytes rotated and added)
 vw_yo:      ds 1            ; the item's pixel rows moved by this (S_HALF texts: +4 on their row, -4 on
                             ;   the next; others 0)
+vw_mx:      ds 1            ; the Color with the party's accents (acc_a 1: accent colour 1 white): white and
+                            ;   accent ink in one cell, both shown (vw_set)
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
@@ -189,6 +191,15 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
 .ci:        ld [hl+], a
             dec b
             jr nz, .ci
+            ldh a, [is_cgb]                 ; (white and accent ink sharing cells: vw_set)
+            and a
+            jr z, .mx
+            ld a, [acc_a]
+            cp 1
+            ld a, 0
+            jr nz, .mx
+            inc a
+.mx:        ld [vw_mx], a
             ld hl, dl                       ; the items on this row
             ld a, [dl_n]
             and a
@@ -1250,10 +1261,26 @@ vw_glyph:   ld b, a
             ld [hl], a
             ret
 
+; vw_gfast row by row (vw_plot: each row through vw_set)
+vw_gslow:   ld a, [hl+]
+            push hl
+            push bc
+            ld b, a
+            call vw_plot
+            pop bc
+            pop hl
+            inc c
+            dec b
+            jr nz, vw_gslow
+            ret
+
 ; ---- B rows of a letter from HL drawn at the pen from pixel row C (+ vw_yo), colour vw_col: as
 ; vw_plot row by row, the cell, shift and buffer place worked out once (the menus' drawing took 32
 ; frames for a full Equip screen, two thirds of it in vw_plot / vw_set; owner: instant)
-vw_gfast:   ld a, [vw_yo]
+vw_gfast:   ld a, [vw_mx]                   ; (white and accent ink sharing cells: row by row
+            and a                           ;   through vw_set)
+            jr nz, vw_gslow
+            ld a, [vw_yo]
             add a, c
             cp 8
             jr c, .in
@@ -1530,12 +1557,16 @@ vw_set:     and a
             ld h, 0
             ld bc, ink
             add hl, bc
+            ld a, [vw_mx]
+            and a
+            jr nz, vw_mix
             ld [hl], 1
             ld bc, 20
             add hl, bc
             ld a, [vw_cls]
             ld [hl], a
             pop bc
+vw_put:
             ld l, d                         ; rowbuf + 16 cell + 2 row
             ld h, 0
             add hl, hl
@@ -1572,6 +1603,60 @@ vw_set:     and a
             and e
             ld [hl], a
             ret
+
+; the Color, the party's accents (vw_mx): a cell holding white and accent ink (the main menu's lines are
+; half a row down: a low HP's digits share cells with the name above and the MP below; owner,
+; 2026-12-04, the colour covered part of the numbers) keeps the accent palette, its white (and grey) as
+; the accent's colour 1, white (gfx.py ACC_SETS 'pink'). HL = ink[cell], D = cell, C = row, B = mask,
+; BC pushed
+vw_mix:     ld a, [hl]
+            ld [hl], 1
+            ld bc, 20
+            add hl, bc
+            and a
+            ld a, [vw_cls]
+            jr z, .new                      ; (the cell's first ink)
+            cp [hl]
+            jr z, .new
+            and a
+            jr z, .keep                     ; white ink into an accent cell
+            ld [hl], a                      ; accent ink into a white cell: its pixels made accent
+            ld l, d                         ;   colour 1 (colour 3 and 1 -> 1: the high plane
+            ld h, 0                         ;   cleared where the low is set)
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld bc, rowbuf
+            add hl, bc
+            ld b, 8
+.cv:        ld a, [hl+]
+            cpl
+            and [hl]
+            ld [hl+], a
+            dec b
+            jr nz, .cv
+            pop bc
+            jp vw_put
+.new:       ld [hl], a
+            pop bc
+            jp vw_put
+.keep:      ld a, [vw_col]                  ; (colours 1 and 3 as 1; 0 and 2 kept)
+            and 1
+            jr z, .kp
+            ld a, [vw_col]
+            push af
+            ld a, 1
+            ld [vw_col], a
+            pop af
+            pop bc
+            push af
+            call vw_put
+            pop af
+            ld [vw_col], a
+            ret
+.kp:        pop bc
+            jp vw_put
 
 ; ---- a bar item (HL): x, width, filled pixels; the accent palette's track (colour 0) and fill
 ; (colour 1): rows 2 and 5 track, rows 3 and 4 fill then track

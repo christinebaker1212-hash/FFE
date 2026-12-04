@@ -297,7 +297,8 @@ bt_main:    ld a, 1                         ; (A held repeats in battle; its cou
             swap a
             ld [z_AB], a
             FAR BTL2_BANK, bs_windows       ; names, the party
-            ld b, 32
+            FAR BTL2_BANK, bs_walkin        ; (FF1: the party walks in from the right)
+            ld b, 8
             call bt_wait
 .loop:      call bt_mact                    ; the monsters choose
             xor a
@@ -2031,6 +2032,7 @@ bt_acts:    xor a
             jr nz, .nx
             ld a, $18                       ; Won the battle!!
             ld [b_msgq], a
+            FAR BTL2_BANK, bs_vsong
             FAR BTL2_BANK, bs_msgk
             call bt_rows2
             FAR BTL2_BANK, bs_vdance        ; (0C/ABDF: the victory song and poses)

@@ -107,10 +107,10 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld de, $8000
             ld bc, 64
             call bs_vcopy
-            ld a, BX_BANK                   ; the popping numbers' tiles (sprite tiles $04-$10)
-            ld hl, BX_POP
-            ld de, $8000 + 16 * 4
-            ld bc, 13 * 16
+            ld a, BX_BANK                   ; the popping numbers' tiles (sprite tiles $04-$10) and
+            ld hl, BX_POP                   ;   the labels' (CRITICAL! $11-$16, HITS $17-$19, HIT
+            ld de, $8000 + 16 * 4           ;   $1A-$1C)
+            ld bc, 25 * 16
             call bs_vcopy
             ld hl, bs_line + 16             ; the blank tile: colour 0 (the Color) / index 2 (black
             ld b, 8                         ;   on the plain Game Boy's BGP $36)
@@ -1144,6 +1144,61 @@ bs_sall:    xor a
             jp bs_sprites
 
 ; A = member -> A = its x when standing (front 140, back 144)
+; damage to the target: a member who can move is knocked back 8 px (FF1, owner 2026-11-22) and slides
+; back 1 px a frame while the number pops (b4_pop: bs_flslide)
+bs_flinch:  ld a, [z_27]
+            cp 4
+            ret nc
+            ld b, a
+            call bs_canmv
+            ret nz
+            ld a, b
+            ld [fl_m], a
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            add a, 8
+            ld [hl], a
+            ld a, 8
+            ld [fl_x], a
+            jp bs_sprites
+; one frame of the slide (A = 0: all of it at once)
+bs_flslide: ld b, a
+            ld a, [fl_x]
+            and a
+            ret z
+            ld c, a
+            ld a, [fl_m]
+            ld e, a
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld a, b
+            and a
+            jr nz, .one
+            ld a, [hl]
+            sub c
+            ld [hl], a
+            xor a
+            jr .st
+.one:       dec [hl]
+            ld a, c
+            dec a
+.st:        ld [fl_x], a
+            jp bs_sprites
+
+; carry: member bs_i drawn mirrored (bs_flip; A, F only)
+bs_isfl:    push bc
+            ld a, [bs_i]
+            inc a
+            ld b, a
+            ld a, [bs_flip]
+.r:         rrca
+            dec b
+            jr nz, .r
+            pop bc
+            ret
+
 bs_basex:   rrca
             rrca
             and $C0
@@ -1268,8 +1323,12 @@ bs_sprites: ld hl, BS_OAM
             add a, b
             add a, 16
             ld [hl+], a
-            ld a, c
-            add a, e
+            call bs_isfl                    ; (mirrored: the columns the other way, X flip)
+            ld a, e
+            jr nc, .uf
+            ld a, 8
+            sub e
+.uf:        add a, c
             add a, 8
             ld [hl+], a
             pop bc
@@ -1277,8 +1336,11 @@ bs_sprites: ld hl, BS_OAM
             ld a, e
             add a, d
             ld [hl+], a
+            call bs_isfl
             ld a, b
-            ld [hl+], a
+            jr nc, .ua
+            or $20
+.ua:        ld [hl+], a
 .nx:        inc d
             ld a, d
             cp 6
@@ -1538,6 +1600,15 @@ bs_wnames:  ld bc, 0 * 256 + BS_WROW        ; names: the distinct monsters alive
             cp 8
             jr nz, .l
             ret
+BP_NAME    = 72             ; the party window's columns (owner, 2026-12-04: names, HP, MP and the
+BP_CUR     = 117            ;   ailment never move with their length): the name from 72; HP current
+BP_SLASH   = 119            ;   ending at 117 (four narrow digits), the slash, the maximum ending at
+BP_MAX     = 137            ;   137, MP ending at 151; an ailment: "HP/word", the word after the
+BP_MP      = 151            ;   slash in place of the maximum and MP
+BP_WORD    = 123            ; (an ailment: "HP/word", FF1's party lines)
+N_DIGIT0   = $D0            ; (gfx.py: the narrow digits, slash)
+N_SLASH    = $DA
+bs_hpc     = bs_line + 4    ; (the HP's ink, while its line is drawn)
 bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, MP
             ld de, 12 * 256 + 6
             FAR UI_BANK, win
@@ -1560,7 +1631,7 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld a, [bs_i]
             add a, BS_WROW + 1
             ld c, a
-            ld b, 73
+            ld b, BP_NAME
             ld e, 6
             ld a, S_WHITE | S_COND
             FAR UI_BANK, tx_n
@@ -1582,9 +1653,18 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld a, [bs_i]
             add a, BS_WROW + 1
             ld c, a
-            ld b, 116
-            ld a, S_WHITE | S_RIGHT | S_COND
-            FAR UI_BANK, tx_num
+            ld b, BP_CUR
+            ld a, S_WHITE | S_RIGHT
+            call bs_nnum
+            FAR UI_BANK, gl_clear           ; the slash (FF1's "HP/word" party lines)
+            ld a, N_SLASH
+            FAR UI_BANK, gl_add
+            ld a, [bs_i]
+            add a, BS_WROW + 1
+            ld c, a
+            ld b, BP_SLASH
+            ld a, S_WHITE
+            call bs_ngl
             ld a, [bs_i]                    ; (Dead / Stone in red on the Color, other ailments gold)
             call ent
             ld bc, 8
@@ -1603,7 +1683,7 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld a, [bs_i]
             add a, BS_WROW + 1
             ld c, a
-            ld b, 120
+            ld b, BP_WORD
             ld a, d
             ld d, e
             FAR UI_BANK, tx_sys
@@ -1626,14 +1706,39 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld [bs_line + 1], a
             ld hl, bs_line                  ; (under a quarter: yellow on the Color, grey ink on the
             FAR UI_BANK, hp_low             ;   plain Game Boy: FF1's rule)
+            ld a, d
+            ld [bs_hpc], a
+            ld a, [bs_i]                    ; current HP, slash, maximum: fixed columns (narrow digits)
+            add a, BS_WROW + 1
+            ld c, a
+            ld b, BP_CUR
+            ld hl, bs_line
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [bs_hpc]
+            or S_RIGHT
+            call bs_nnum
+            FAR UI_BANK, gl_clear
+            ld a, N_SLASH
+            FAR UI_BANK, gl_add
             ld a, [bs_i]
             add a, BS_WROW + 1
             ld c, a
-            ld b, 134
-            ld hl, bs_line
-            ld a, S_RIGHT | S_COND
-            or d
-            FAR UI_BANK, tx_cm
+            ld b, BP_SLASH
+            ld a, [bs_hpc]
+            call bs_ngl
+            ld a, [bs_i]
+            add a, BS_WROW + 1
+            ld c, a
+            ld b, BP_MAX
+            ld hl, bs_line + 2
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [bs_hpc]
+            or S_RIGHT
+            call bs_nnum
             ld a, [bs_i]                    ; MP
             call ent
             ld de, $0C
@@ -1644,13 +1749,28 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             ld a, [bs_i]
             add a, BS_WROW + 1
             ld c, a
-            ld b, 151
-            ld a, S_DIM | S_RIGHT | S_COND
-            FAR UI_BANK, tx_num
+            ld b, BP_MP
+            ld a, S_DIM | S_RIGHT
+            call bs_nnum
 .n:         ld a, [bs_i]
             inc a
             cp 4
             jp nz, .m
+            ret
+; HL = a number, B = x (S_RIGHT: its last pixel), C = row, A = style: in the narrow digits
+bs_nnum:    push af
+            push bc
+            FAR UI_BANK, gl_clear
+            FAR UI_BANK, gl_num
+            pop bc
+            pop af
+; the glyph list (gl) with FF2's digits and slash made narrow, as a text (A, B, C as tx)
+bs_ngl:     push af
+            push bc
+            FAR UI_BANK, gl_narrow
+            pop bc
+            pop af
+            FAR UI_BANK, tx_glv
             ret
 ; A = string id, HL = its table (BT bank) -> bs_line (0-terminated)
 bs_str:     ld e, a
@@ -1750,8 +1870,17 @@ bs_wup:     ld hl, wl_n                     ; the same windows as shown: their t
             call bs_rows
 bs_wup2:    ld a, $80
             ld [vw_base], a
+            ld a, [bb_on]                   ; (the top window up: its letters' tiles, from $DF down,
+            cp 1                            ;   kept from the renderer: btl5.s bb_take)
             ld a, $E0
-            ld [vw_cap], a
+            jr nz, .cap
+            ld a, [bb_ids]
+            and a
+            ld a, $E0
+            jr z, .cap
+            ld a, [bb_ids]
+            inc a
+.cap:       ld [vw_cap], a
             ld a, UIGFX_BANK
             ld hl, vw_render
             call bank_call
@@ -1972,9 +2101,8 @@ bs_handoff: ld b, $FF
 bs_hand:    FAR UI_BANK, hand_at
             ret
 ; the command window closed: the names again
-bs_cmdoff:  jp bs_handoff                   ; (the round's first message replaces the command window;
-                                            ;   redrawing the names / party windows first only blanked
-                                            ;   them for a moment)
+bs_cmdoff:  call bs_handoff                 ; (FF1's quiet window: the round shows the names and the
+            jp bs_party                     ;   party, not a message window)
 
 ; A = member: a step forward (8 px, the walking pose) / back to its place
 bs_step:    ld [bs_i], a
@@ -1989,14 +2117,15 @@ bs_step:    ld [bs_i], a
             call bs_ptile
             ld a, [bs_i]                    ; (C = the member: bs_sprites counts in bs_i)
             ld c, a
-            ld b, 4
+            ld b, 2                         ; (FF1's dart: 4 px a frame, 2 frames)
 .l:         push bc
             ld e, c
             ld d, 0
             ld hl, c_x
             add hl, de
-            dec [hl]
-            dec [hl]
+            ld a, [hl]
+            sub 4
+            ld [hl], a
             call bs_sprites
             call wait_frame
             pop bc
@@ -2034,7 +2163,7 @@ bs_back:    ld b, a                         ; (walks back, 2 px a frame, as FF2'
             ld hl, c_x
             add hl, de
             ld a, [hl]
-            add a, 2
+            add a, 4                        ; (FF1's dart back: 4 px a frame)
             cp c
             jr c, .mv
             ld a, c
@@ -2745,66 +2874,19 @@ bs_mname:   and 3
 bs_mgone:   FAR FX_BANK, fx_die
             ret
 
-; ---- 0C/A98C: an action shown (style A): attacker > target / hits or spell / damage or Miss /
-; the messages; the monsters killed taken off (0C/AAA7); the windows back
+; ---- 0C/A98C: an action shown, FF1's way (owner, 2026-12-04: "a true evolution of FF1's system"): a
+; spell, ability or item named in the top window (btl5.s) while it is cast; no window for what the
+; numbers show (the hits: a gold "n HITS" over the attacker; the damage, healing or MISS popping over
+; the target, CRITICAL! above it); the bottom window only for what the numbers cannot show (FF2's
+; status messages); the monsters killed taken off (0C/AAA7); the names / party windows up to date
 bs_show:    ld a, [z_E1]
             cp $FF
             ret z
-            call bs_mwin
-            ld a, [z_E1]                    ; line 0: attacker (> target)
-            ld de, bs_line
-            call bs_ename
-            ld a, [z_E3]
-            cp 8
-            jr z, .l0
-            ld a, $FF                       ;  > 
-            ld [de], a
-            inc de
-            ld a, ARROW
-            ld [de], a
-            inc de
-            ld a, $FF
-            ld [de], a
-            inc de
-            ld a, [z_E3]
-            call bs_ename
-.l0:        xor a
-            ld hl, bs_line
-            call bs_mline
-            call bs_wup                     ; (0C/A9DF: the attack's animation after its first line)
-            call bs_anim
-            GET p_9F, $2A                   ; (none for $FE, nor a paralyzed or sleeping attacker)
-            cp $FE
-            jr z, .na
-            GET p_9F, 9
-            and $48
-            jr nz, .na
-            FAR FX_BANK, fx_attack
-            ld a, 1
-            ld [z_2B], a
-.na:        ld a, [z_E4]                    ; line 1: hits, or the spell's name
-            and a
-            jr z, .l2
+            FAR BTL5_BANK, bq_filt          ; (the queue without what the numbers show)
+            ld a, [z_E4]                    ; a spell: its name and level in the top window
             cp $64
-            jr nc, .spell
-            ld l, a
-            ld h, 0
-            ld de, bs_line
-            call bs_num
-            push de
-            ld a, $0B                       ; hits (1: the word without its s)
-            ld hl, BT_MSG
-            call bs_sid
-            pop de
-            call bs_cat
-            ld a, [z_E4]
-            dec a
-            jr nz, .l1
-            dec de
-            xor a
-            ld [de], a
-            jr .l1
-.spell:     sub $64                         ; the spell's name and level (0C/ACF3)
+            jr c, .nb
+            sub $64                         ; (0C/ACF3)
             ld hl, BT_ATK
             call bs_str
             ld a, $FF
@@ -2816,13 +2898,35 @@ bs_show:    ld a, [z_E1]
             ld h, 0
             pop de
             call bs_num
-.l1:        ld a, 1
             ld hl, bs_line
-            call bs_mline
-.l2:        ld a, $FF                       ; the result as a popping number (owner's choice from the
-            ld [fz + 20], a                   ;   mock-ups), once the window's lines are up: healing in
-            ld a, [bs_hf]                   ;   green, the damage, or MISS; the window keeps only what
-            and a                           ;   a number cannot show
+            FAR BTL5_BANK, bb_open
+.nb:        call bs_anim
+            ld a, [z_27]                    ; (FF1: the top window closes before an effect drawn
+            and a                           ;   under it: the first member stands there)
+            jr nz, .nu
+            FAR BTL5_BANK, bb_close
+.nu:        GET p_9F, $2A                   ; (none for $FE, nor a paralyzed or sleeping attacker)
+            cp $FE
+            jr z, .na
+            GET p_9F, 9
+            and $48
+            jr nz, .na
+            FAR FX_BANK, fx_attack
+            ld a, 1
+            ld [z_2B], a
+.na:        ld a, [z_E4]                    ; (a fight's hits: the label over the attacker)
+            and a
+            jr z, .l2
+            cp $64
+            jr nc, .l2
+            ld [pop_hc], a
+            ld a, [pop_lb]
+            or 2
+            ld [pop_lb], a
+.l2:        ld a, $FF                       ; the result as a popping number: healing in green, the
+            ld [fz + 20], a                 ;   damage, or MISS
+            ld a, [bs_hf]
+            and a
             jr z, .l2d
             xor a
             ld [bs_hf], a
@@ -2841,22 +2945,40 @@ bs_show:    ld a, [z_E1]
             ld [bs_hv + 1], a
             xor a
 .pk:        ld [fz + 20], a
-.l3:        call bs_wup2
-            ld a, [fz + 20]
+.l3:        ld a, [fz + 20]
             cp $FF
+            jr nz, .pp
+            ld a, [pop_lb]                  ; (no number: the labels alone)
+            and a
             jr z, .np
-            FAR BTL4_BANK, b4_pop
-.np:
-            call bs_kill
             ld a, 3
+.pp:        push af                         ; (the numbers never under the top window)
+            FAR BTL5_BANK, bb_close
+            pop af
+            push af
+            and a                           ; (damage to a member: FF1's flinch)
+            call z, bs_flinch
+            pop af
+            FAR BTL4_BANK, b4_pop
+.np:        call bs_kill
+            ld a, [b_msgq]                  ; what the numbers cannot show
+            cp $FF
+            jr z, .nm
+            call bs_mwin
+            xor a
             ld [bs_qln], a
             call bs_queue
-            ld a, [z_26]                    ; (the attacker back in its place)
+.nm:        ld a, [z_26]                    ; (the attacker back in its place)
             cp 4
             jr nc, .w
             call bs_back
-.w:         ret                             ; (the names / party windows: at the round's end; between
-                                            ;   actions the next message follows at once)
+.w:         ld a, [z_A6]                    ; (an action on all: the top window stays for the
+            cp 2                            ;   next target)
+            jr nc, .x
+            FAR BTL5_BANK, bb_close
+            xor a                           ; (the next action may open it again)
+            ld [bb_dn], a
+.x:         jp bs_party
 ; A = an attacker / target as shown (members 0-3, monster id | $80) -> its name at DE (DE at its 0)
 bs_ename:   bit 7, a
             jr nz, .m
@@ -2990,30 +3112,179 @@ bs_kill:    ld a, [z_E1]
 bs_spose2:  call bs_spose
             jp bs_sprites
 
-; ---- the party ran (0B/AE6E): they turn and run off to the right
-bs_runoff:  ld b, 12
-.l:         push bc
-            ld hl, c_x
-            ld b, 4
-.m:         ld a, [hl]
-            add a, 2
-            ld [hl+], a
-            dec b
-            jr nz, .m
+; ---- the party ran (0B/AE6E; FF1's run off, owner 2026-11-23): the members who can move turn
+; round (mirrored), a step sound, a moment, then run off to the right 3 px a frame, the walking pose
+; every 4 frames; the fallen and the stone stay
+bs_runoff:  ld a, SFX_MOVE
+            ld [sfx_req], a
+            xor a
+            ld b, a
+.t:         call bs_canmv
+            jr nz, .tn
+            ld e, b
+            ld d, 0
+            ld hl, bs_bit
+            add hl, de
+            ld a, [bs_flip]
+            or [hl]
+            ld [bs_flip], a
+.tn:        inc b
+            ld a, b
+            cp 4
+            jr c, .t
             call bs_sprites
+            ld b, 10
+.w:         push bc
             call wait_frame
             pop bc
             dec b
-            jr nz, .l
+            jr nz, .w
+.f:         ld c, 0                         ; members still on the screen
+            ld b, 0
+.m:         call bs_canmv
+            jr nz, .nx
+            ld e, b
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            cp 168
+            jr nc, .nx
+            add a, 3
+            ld [hl], a
+            inc c
+            call bs_wpose
+.nx:        inc b
+            ld a, b
+            cp 4
+            jr c, .m
+            ld a, c
+            and a
+            ret z
+            push bc
+            call bs_sprites
+            call wait_frame
+            pop bc
+            jr .f
+; member B's pose: walking (2) / standing (1) every 4 frames
+bs_wpose:   push bc
+            ld a, b
+            ld [bs_i], a
+            ld hl, c_pose
+            add hl, de
+            ld a, [frames]
+            and 4
+            rrca
+            rrca
+            inc a                           ; (1 / 2)
+            cp [hl]
+            ld [hl], a
+            call nz, bs_ptile
+            pop bc
             ret
+bs_canmv:   ld a, b                         ; NZ: member B cannot move (off, fallen, stone)
+            push bc
+            ld e, a
+            ld d, 0
+            ld hl, c_on
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, bs_cn
+            ld hl, c_pose
+            add hl, de
+            ld a, [hl]
+            cp 8
+            jr z, bs_cn
+            ld hl, c_look
+            add hl, de
+            ld a, [hl]
+            and 4
+            pop bc
+            ret
+bs_cn:        or 1
+            pop bc
+            ret
+; ---- the party walks in from the right before the first command (FF1, owner 2026-11-22): each
+; member who can move from past the screen's edge (8 px apart), 2 px a frame, the walking pose every
+; 4 frames; then everyone's natural pose
+bs_walkin:  xor a
+            ld [bs_flip], a
+            ld [fl_x], a
+            ld [bb_dn], a
+            ld b, a
+.i:         call bs_canmv
+            jr nz, .n
+            ld e, b
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            add a, 160
+            ld [hl], a
+.n:         inc b
+            ld a, b
+            cp 4
+            jr c, .i
+.f:         ld c, 0
+            ld b, 0
+.m:         call bs_canmv
+            jr nz, .nx
+            ld a, b
+            push bc
+            call bs_basex
+            pop bc
+            ld l, a                         ; L = its place
+            ld e, b
+            ld d, 0
+            push hl
+            ld hl, c_x
+            add hl, de
+            ld a, [hl]
+            pop de
+            cp e
+            jr z, .nx0
+            jr c, .nx0
+            sub 2
+            cp e
+            jr nc, .s
+            ld a, e
+.s:         ld e, b
+            ld d, 0
+            ld hl, c_x
+            add hl, de
+            ld [hl], a
+            inc c
+            call bs_wpose
+            jr .nx
+.nx0:       ld e, b
+            ld d, 0
+.nx:        inc b
+            ld a, b
+            cp 4
+            jr c, .m
+            ld a, c
+            and a
+            jr z, .d
+            push bc
+            call bs_sprites
+            call wait_frame
+            pop bc
+            jr .f
+.d:         call bs_sall                    ; (their natural poses)
+            jp bs_sprites
 
 ; ---- the party's victory (0B/ADBF, after "You won!"): FF2's victory song (0B/9309), the able members'
 ; victory pose (5) and back (pose xor 4) three times 24 frames apart; then their poses by status again
-bs_vdance:  ld hl, BD_SONGS + 3
-            ld a, BD11
+bs_vsong:   ld hl, BD_SONGS + 3             ; (the song with "Won the battle!!", not after it:
+            ld a, BD11                      ;   owner, 2026-12-04, it started late)
             call far_byte
             ld [MZ + $E0], a
-            ld bc, $0005
+            ret
+bs_vdance:  ld bc, $0005
             call .pose
             ld a, 3
 .r:         push af

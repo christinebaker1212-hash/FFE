@@ -119,6 +119,43 @@ POP_GLYPHS = {   # (our own 5 x 6 letters for the popping numbers: 0-9, M, I, S)
     'S': ['.####', '#....', '.###.', '....#', '....#', '####.']}
 
 
+LABEL_GLYPHS = {     # (the labels' letters, proportional: CRITICAL! and HIT(S), FF1's gold labels)
+    'C': ['.###', '#...', '#...', '#...', '#...', '.###'], 'R': ['###.', '#..#', '###.', '#.#.', '#..#', '#..#'],
+    'I': ['###', '.#.', '.#.', '.#.', '.#.', '###'], 'T': ['#####', '..#..', '..#..', '..#..', '..#..', '..#..'],
+    'A': ['.##.', '#..#', '#..#', '####', '#..#', '#..#'], 'L': ['#...', '#...', '#...', '#...', '#...', '####'],
+    '!': ['#', '#', '#', '#', '.', '#'], 'H': ['#..#', '#..#', '####', '#..#', '#..#', '#..#'],
+    'S': ['.###', '#...', '.##.', '...#', '...#', '###.']}
+LABELS = (('CRITICAL!', 6), ('HITS', 3), ('HIT', 3))
+
+
+def label_tiles():
+    """the labels' sprite tiles, each word pre-composed in its tiles (CRITICAL! 6, HITS 3, HIT 3): ink colour 2
+    (the Color: gold; the plain Game Boy: white), a 1-pixel outline in colour 1, 1 pixel between letters"""
+    out = b''
+    for word, nt in LABELS:
+        w = 8 * nt
+        px = [[0] * w for _ in range(8)]
+        ink, x = set(), 1
+        for ch in word:
+            g = LABEL_GLYPHS[ch]
+            for r, row in enumerate(g):
+                for c, v in enumerate(row):
+                    if v == '#': ink.add((x + c, 1 + r))
+            x += len(g[0]) + 1
+        assert x <= w, word
+        for (a, b) in ink:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if 0 <= a + dx < w and 0 <= b + dy < 8: px[b + dy][a + dx] = 1
+        for (a, b) in ink: px[b][a] = 2
+        for k in range(nt):
+            for row in px:
+                seg = row[8 * k:8 * k + 8]
+                out += bytes([sum(1 << (7 - i) for i in range(8) if seg[i] & 1),
+                              sum(1 << (7 - i) for i in range(8) if seg[i] & 2)])
+    return out
+
+
 def pop_tiles():
     """the popping numbers' sprite tiles (13: 0-9, M, I, S): the letter in colour 3 at x 1-5, y 1-6, a
     1-pixel outline around it in colour 1 (Game Boy 2bpp)"""
@@ -182,7 +219,7 @@ def bx_bank(rom):
     put(BX['BX_PROB'], rom.bank(15)[0x05C8:0x0608])            # 0F/C5C8: the battle chances
     put(BX['BX_NG'], b0[0x0AC0:0x0B00] + b0[0x0F80:0x1100])     # new game: 00/8AC0-8AFF, 00/8F80-90FF
     put(BX['BX_POBJ'], party_obj(rom))
-    put(BX['BX_POP'], pop_tiles())
+    put(BX['BX_POP'], pop_tiles() + label_tiles())
     b9 = rom.bank(9)                        # 09/9BC0: the status bubbles (7 x 4 tiles: two frames of two;
     put(BX['BX_BUB'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1BC0, 0x1BC0 + 7 * 64, 16)))   # 0B/AF56 via fix:FBBA)
     put(BX['BX_CHR0'], b''.join(F.nes2gb(b9[o:o + 16]) for o in range(0x1C00, 0x1E00, 16)))

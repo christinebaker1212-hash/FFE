@@ -22,6 +22,17 @@ T_BLANK = 0xFF              # window inside (colour 2)
 ICON_LO, ICON_HI = 0x6E, 0x7B
 ARROW = 0xC7                # our arrow (battle messages: attacker > target)
 ARROW_ROWS = ['', '   #', '    #', '######', '    #', '   #', '', '']
+# narrow digits (3 pixels wide, 4 apart) and slash for the battle's party window: its name, HP current /
+# maximum and MP in fixed columns (FF2's HP reaches 9999); a figure space (a digit's width, no ink) that
+# pads a maximum to four digits so 'current/maximum' keeps its slash in place on every row
+N_DIGIT0, N_SLASH, FIG_SP, N_FIGSP = 0xD0, 0xDA, 0xDB, 0xDC
+N_DIGITS = [
+    ['.#.', '#.#', '#.#', '#.#', '#.#', '#.#', '.#.'], ['.#.', '##.', '.#.', '.#.', '.#.', '.#.', '###'],
+    ['##.', '..#', '..#', '.#.', '#..', '#..', '###'], ['##.', '..#', '..#', '.#.', '..#', '..#', '##.'],
+    ['#.#', '#.#', '#.#', '###', '..#', '..#', '..#'], ['###', '#..', '##.', '..#', '..#', '..#', '##.'],
+    ['.##', '#..', '#..', '##.', '#.#', '#.#', '.#.'], ['###', '..#', '..#', '.#.', '.#.', '.#.', '.#.'],
+    ['.#.', '#.#', '#.#', '.#.', '#.#', '#.#', '.#.'], ['.#.', '#.#', '#.#', '.##', '..#', '..#', '##.']]
+N_SLASH_ROWS = ['..#', '..#', '.#.', '.#.', '.#.', '#..', '#..']
 
 # colours (mock-up values)
 OUT = (0, 8, 32)
@@ -73,6 +84,15 @@ def glyphs(rom, enc):
                 for r, row in enumerate(ARROW_ROWS):
                     rows[r] = sum(0x80 >> x for x, v in enumerate(row) if v == '#')
                 w = 6
+            elif N_DIGIT0 <= c <= N_SLASH:
+                g = N_SLASH_ROWS if c == N_SLASH else N_DIGITS[c - N_DIGIT0]
+                for r, row in enumerate(g):
+                    rows[r] = sum(0x80 >> x for x, v in enumerate(row) if v == '#')
+                w = 3
+            elif c == FIG_SP:
+                w = 4
+            elif c == N_FIGSP:
+                w = 3
             elif ch == ' ':
                 w = 3
             elif ch:
@@ -86,6 +106,8 @@ def glyphs(rom, enc):
                                 bits |= 0x80 >> x
                                 w = max(w, x + 1)
                         if r + dy < 8: rows[r + dy] = bits
+                    if ch in '0123456789':
+                        w = 4                       # (all digits one width: numbers keep their columns)
             out += bytes(rows) + bytes([w])
     return bytes(out)
 
@@ -196,7 +218,8 @@ def palettes(rom):
 
 ACC_SETS = {                # a window group's accent colours: (bar track, bar / marks, headings)
     'gold': (TRACK, GREEN, YEL),        # 0: the default
-    'pink': (TRACK, GREEN, PINK),       # 1: the main menu's party (ailments in pink)
+    'pink': (OUT, WHITE, PINK),         # 1: the main menu's party (ailments in pink; colour 1 white,
+                                        #   colour 0 the letter shadow: white and pink in one cell)
     'cyan': (TRACK, CYAN, YEL),         # 2: skill and spell bars
 }
 ACC_ORDER = ('gold', 'pink', 'cyan')

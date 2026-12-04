@@ -241,7 +241,24 @@ vblank:     push af
             ldh [rSCX], a
             ld a, [scy_v]
             ldh [rSCY], a
-            ld a, [vb_lcdc]
+            ld a, [bb_on]                   ; (the battle's top window, btl5.s: lines 0-23 from BG
+            and a                           ;   rows 24-26, the sprites off; the STAT handler puts
+            jr z, .nbb                      ;   the scroll and the sprites back at line 23)
+            dec a
+            jr nz, .bbg
+            ldh [rSCX], a
+            ld a, 192                       ; (btl5.s BB_SCY)
+            ldh [rSCY], a
+            ldh a, [rLCDC]
+            and $FD
+            ldh [rLCDC], a
+            jr .nbb
+.bbg:       xor a                           ; (going: the sprites back, the split over)
+            ld [bb_on], a
+            ldh a, [rLCDC]
+            or 2
+            ldh [rLCDC], a
+.nbb:       ld a, [vb_lcdc]
             and a
             jr z, .nf
             ldh [rLCDC], a
@@ -254,6 +271,20 @@ vblank:     push af
             or [hl]
             call nz, pal_send
             call gr_frame
+            ld a, [bb_on]                   ; (the top window: LYC 23 first)
+            cp 1
+            jr nz, .nb2
+            ld a, 23
+            ldh [rLYC], a
+            ld a, $40
+            ldh [rSTAT], a
+            ldh a, [rIF]
+            and $FD
+            ldh [rIF], a
+            ldh a, [rIE]
+            or 2
+            ldh [rIE], a
+.nb2:
             ld hl, frames
             inc [hl]
             jr nz, .f
@@ -421,6 +452,46 @@ stat_isr:   push af
             ldh a, [hrx]
             and a
             jr nz, stat_rx
+            ld a, [bb_on]                   ; (the battle's top window: line 23's H-Blank, the
+            cp 1                            ;   battle's scroll and the sprites back; then the
+            jr nz, .nbb                     ;   gradient's first entry / the plain Game Boy's 95)
+            ldh a, [rLY]
+            cp 24
+            jr nc, .nbb
+.bbw:       ldh a, [rSTAT]
+            and 3
+            jr nz, .bbw
+            ld a, [scy_v]
+            ldh [rSCY], a
+            ld a, [scx_v]
+            ldh [rSCX], a
+            ldh a, [rLCDC]
+            or 2
+            ldh [rLCDC], a
+            push hl
+            ld l, $FF
+            ldh a, [is_cgb]
+            and a
+            jr z, .bbd
+            ld a, [gr_cur]
+            and a
+            jr z, .bbl
+            ld hl, gr_ptr
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld l, [hl]
+            jr .bbl
+.bbd:       ld a, [dmg_spl]
+            and a
+            jr z, .bbl
+            ld l, 95
+.bbl:       ld a, l
+            ldh [rLYC], a
+            pop hl
+            pop af
+            reti
+.nbb:
             ld a, [bn_on]                   ; (the banner: the window hidden from line 24, by WX in
             and a                           ;   line 23's H-Blank: FF1's rule, not LCDC)
             jr z, .nb

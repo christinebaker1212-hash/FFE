@@ -1015,3 +1015,35 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   maps deep (one map back, two, the world map), level 6 from the first map, the energy-field refusal; Color, plain
   Game Boy and SGB, strict checker 0. The full ROM's boot, opening and a battle round trip: strict checker 0 on all
   three.
+
+### Owner, 2026-12-04: FF1's battle system folded in ("a true evolution of FF1's system")
+- Work in progress on this branch (btl5.s, btl4.s, core.s): FF1's top window naming a spell during its cast (BG
+  rows 24-26 shown on lines 0-23 by a scroll split), FF1's quiet message window (no window for what the numbers
+  show: hits, damage, misses, defeats, "HP recovered"), gold CRITICAL! and "n HITS" labels as pop-ups over the
+  target / attacker, the victory song started with "Won the battle!!", the enemy flash as FF1's.
+- Fixed columns (owner: names, HP, MP and the ailment must not move with their length). The battle's party window:
+  the name from x 72, HP current ending at 117, the slash at 119, the maximum ending at 137, MP ending at 151, an
+  ailment's word from 121, in narrow 3-pixel digits (gfx.py N_DIGIT0 $D0-$D9, N_SLASH $DA): the window's 80 pixels
+  hold a name and 9999/9999 and 999 only so. Everywhere: every digit one width (4 pixels, '1' included), and
+  'current/maximum' (ui.s tx_cm) pads the maximum to four digits with a figure space ($DB), so the slash and both
+  numbers keep their places on every row. The main menu's and Status's HP / MP lines use the narrow digits too
+  (`tx_cmn`: 9999/9999 beside the label in 52 pixels), and the Words count. Checked with a save holding 1234/2000,
+  301/330, 99/790 and 7/175 on Color / plain Game Boy / SGB, strict checker 0.
+- Ailments as FF1's party lines: "HP/word" (owner: a slash between the HP and the ailment), the HP ending at 117,
+  the narrow slash at 119, the word from 123.
+- The top window as FF1's: it closes before an effect drawn under it (the first member stands there), always
+  before the numbers pop, and stays closed for the action's other targets (btl5.s `bb_dn`); held 60 frames
+  (BB_HOLD). Crash fixed on the way: btl5.s called vwf.s's `vb_bit` in bank 2 straight from bank 64 (RST $38 and a
+  wiped stack); btl5.s has its own copy (`bb_bit`).
+- FF1's party moves (owner's FF1 items 22-24): the party walks in from the right before the first command
+  (`bs_walkin`: each member who can move from x 160 + 8k, 2 px a frame, the walking pose every 4 frames); the dart
+  (`bs_step` 2 frames of 4 px, `bs_back` 4 px a frame); members flinch when hit (knocked back 8 px, sliding back a
+  pixel a frame while the number pops: `bs_flinch` / `bs_flslide`, not for a heal or a MISS); escaping, the members
+  who can move turn round (mirrored sprites: `bs_flip`, OAM X flip with the columns swapped), a step sound, a
+  moment, then run off to the right 3 px a frame (`bs_runoff`); the fallen and the stone stay.
+- Low HP's colour on the main menu (owner: it did not cover the whole number): the Color picks a cell's palette per
+  8x8 cell and the main menu's lines sit half a row down, so the digits shared cells with the name above and the MP
+  below and the last line drawn won. With the party's accents (acc_a 1, Color) a cell holding white and accent ink
+  now keeps the accent palette and shows its white as the accent's colour 1, made white (gfx.py ACC_SETS 'pink':
+  shadow, white, pink; vwf.s `vw_mx` / `vw_mix`, letters drawn row by row there: `vw_gslow`). The Status screen's HP
+  takes the low-HP colour too. The rotation tables moved to bank 2 $7600 (bank 2's code had reached $7000).

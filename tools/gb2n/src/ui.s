@@ -522,7 +522,16 @@ s_x:        db @"x", 0
 ; [HL] = current, [HL + 2] = maximum (16 bits): 'current/maximum'
 tx_cm:      push af
             push bc
-            ld a, [hl+]
+            call cm_gl
+            jr tx_gl
+; the same in the narrow digits (the party's compact lines: main menu, Status; 9999/9999 fits)
+tx_cmn:     push af
+            push bc
+            call cm_gl
+            call gl_narrow
+            jr tx_gl
+; [HL] = current, [HL + 2] = maximum -> gl
+cm_gl:      ld a, [hl+]
             ld e, a
             ld a, [hl+]
             ld d, a
@@ -537,7 +546,43 @@ tx_cm:      push af
             ld a, $7A                       ; ('/')
             call gl_add
             pop hl
-            call gl_num
+            ld de, -1000                    ; (the maximum padded to four digits: the slash and both
+            call .pad                       ;   numbers in the same places on every row)
+            ld de, -100
+            call .pad
+            ld de, -10
+            call .pad
+            jp gl_num
+.pad:       push hl
+            add hl, de
+            pop hl
+            ret c
+            ld a, $DB                       ; (a figure space: gfx.FIG_SP)
+            jp gl_add
+; gl's FF2 digits, slash and figure spaces -> the narrow ones (gfx.N_DIGIT0 / N_SLASH / N_FIGSP)
+gl_narrow:  ld a, [gl_n]
+            and a
+            ret z
+            ld c, a
+            ld hl, gl
+.c:         ld a, [hl]
+            cp $7A                          ; ('/')
+            jr nz, .f
+            ld a, $DA
+            jr .w
+.f:         cp $DB
+            jr nz, .d
+            ld a, $DC
+            jr .w
+.d:         sub $80                         ; (FF2's digits $80-$89)
+            cp 10
+            jr nc, .n
+            add a, $D0
+.w:         ld [hl], a
+.n:         inc hl
+            dec c
+            jr nz, .c
+            ret
 tx_gl:      ld a, [gl_n]                    ; the glyph list as a text
             ld c, a
             ld b, 0

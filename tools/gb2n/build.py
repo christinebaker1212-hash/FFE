@@ -36,6 +36,7 @@ import trans
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, DESC, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/btl*.s)
+BTL5 = 64                                             # the battle's FF1-style touches (src/btl5.s)
 TITLE = 14                                            # the game's start (src/title.s)
 VEH = 15                                              # vehicles (src/veh.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
@@ -339,7 +340,7 @@ def main():
     consts.update(btldata.FXG)
     consts.update(trans.consts(), TR_BANK=PROPS)                # the encounter transition (trans.py, src/trans.s)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
-                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, TITLE_BANK=TITLE, VEH_BANK=VEH)
+                  BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, BTL5_BANK=BTL5, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
     consts.update(btldata.BT)
     tt_blob, tt_consts = title_art(rom, fbanks)                # the title screen (tools/gbtitle)
@@ -377,7 +378,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
-    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s', 'trans.s'):
+    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'btl5.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s', 'trans.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
@@ -433,7 +434,7 @@ def main():
         for _ in range(8): c = ((c << 1) ^ 0x1021) & 0xFFFF if c & 0x8000 else (c << 1) & 0xFFFF
         crc[i] = c
     place(banks, UIGFX, 0x7E00, bytes(c >> 8 for c in crc) + bytes(c & 0xFF for c in crc))
-    place(banks, UIGFX, 0x7000, bytes(((b >> k) | (b << (8 - k))) & 0xFF for k in range(8) for b in range(256)))
+    place(banks, UIGFX, 0x7600, bytes(((b >> k) | (b << (8 - k))) & 0xFF for k in range(8) for b in range(256)))
     place(banks, UIGFX, 0x6100, pids)
     place(banks, NAMES, 0x4000, names_bank(rom))
     place(banks, NAMES, 0x6000, sys_words(rom))

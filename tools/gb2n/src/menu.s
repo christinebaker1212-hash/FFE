@@ -315,6 +315,7 @@ mm_draw:    call scr_new
             call gl_add
             ld hl, 16
             call gl_num
+            call gl_narrow                  ; (clear of the label)
             ld b, 150
             ld c, 14
             ld a, S_WHITE | S_RIGHT | S_COND | S_HALF
@@ -385,7 +386,7 @@ mm_member:  ld a, [mm_k]
             ld a, [mm_hs]
             or S_RIGHT | S_COND
             or d
-            call tx_cm
+            call tx_cmn
             pop hl
             push hl
             ld de, 12
@@ -396,7 +397,7 @@ mm_member:  ld a, [mm_k]
             ld c, a
             ld a, [mm_hs]
             or S_WHITE | S_RIGHT | S_COND
-            call tx_cm
+            call tx_cmn
             pop hl
             ld a, [mm_hs]                   ; the first ailment in pink, the fourth line
             and a

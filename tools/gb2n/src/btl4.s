@@ -726,12 +726,17 @@ b4_gmul:    ld a, [CF_CODE]
             jr nz, .l
             ret
 
-; ---- the popping numbers (FF3's style; chosen for FF2 from the mock-ups, 2026-12-01): A = 0 the damage
-; (white), 1 healing (green), 2 MISS; bs_hv the number. Centred over the target (z_27: a member's
-; sprite, a monster's box), it rises 9 pixels, falls back, rests, and is gone (40 frames). Sprite tiles
-; $04-$10 (bs_open), OAM 0-5 (the hands' and the effects': free while an action is shown); Color OBJ 6 / 7,
-; plain Game Boy OBP0 (white letters, dark outline).
+;---- the popping numbers (FF3's style; chosen for FF2 from the mock-ups, 2026-12-01): A = 0 the damage
+; (white), 1 healing (green), 2 MISS, 3 no number (the labels alone); bs_hv the number. Centred over the
+; target (z_27: a member's sprite, a monster's box), it rises 9 pixels, falls back, rests, and is gone (40
+; frames). FF1's gold labels with it (owner, 2026-12-04; pop_lb): CRITICAL! above the number, moving with
+; it; "n HITS" over the attacker (z_26), still. Sprite tiles $04-$1C (bs_open); sixteen sprites, OAM 0-7 and
+; 32-39 (the effects' and the bubbles': idle while the numbers show, the bubbles back after); Color OBJ 6 /
+; 7 for the number, OBJ 5 gold for the labels (put back after); plain Game Boy OBP0 (white, dark outline).
 POP_T0     = $04
+POP_CRIT   = $11
+POP_HITS   = $17
+POP_HIT    = $1A
 
 section wram, $D4F6
 bs_hv:      ds 2            ; the number
@@ -743,9 +748,20 @@ pop_x      = fz + 22
 pop_y      = fz + 23
 pop_t      = fz + 24        ; the tiles (5)
 pop_s      = fz + 29        ; a digit written
+pop_hx     = rowbuf + 248   ; the hits label: x, y, tiles (2 digits + 3), count
+pop_hy     = rowbuf + 249
+pop_ht     = rowbuf + 250
+pop_hn     = rowbuf + 255
+pop_o5     = rowbuf + 240   ; OBJ 5 before (8 bytes)
+pop_sl     = rowbuf + 256   ; the next sprite slot (0-15)
 
 section bank BTL4_BANK, $4600
 b4_pop:     ld [pop_k], a
+            xor a
+            ld [pop_n], a
+            ld a, [pop_k]
+            cp 3
+            jp z, .lab
             cp 2
             jr nz, .num
             ld hl, pop_t                    ; MISS
@@ -763,25 +779,276 @@ b4_pop:     ld [pop_k], a
             ld a, [bs_hv + 1]
             ld h, a
             ld de, pop_t
-            xor a
-            ld [pop_s], a
-            ld bc, 10000
-            call .dig
-            ld bc, 1000
-            call .dig
-            ld bc, 100
-            call .dig
-            ld bc, 10
-            call .dig
-            ld a, l
-            add a, POP_T0
-            ld [de], a
-            inc de
+            call b4_digits
             ld a, e
             sub low(pop_t)
 .n:         ld [pop_n], a
-            ld a, [z_27]                    ; the place: a member's sprite (16 x 24), a monster's box
-            cp 4
+.lab:       ld a, [z_27]                    ; the place: a member's sprite (16 x 24), a monster's box
+            call b4_place                   ; -> B = centre x, C = y
+            ld a, [pop_n]                   ; the first letter's x: the centre - 3 per letter
+            ld e, a
+            add a, a
+            add a, e
+            ld e, a
+            ld a, b
+            sub e
+            ld [pop_x], a
+            ld a, c
+            ld [pop_y], a
+            xor a                           ; the hits label: over the attacker, in the screen
+            ld [pop_hn], a
+            ld a, [pop_lb]
+            bit 1, a
+            jr z, .nh
+            ld a, [pop_hc]
+            ld l, a
+            ld h, 0
+            ld de, pop_ht
+            call b4_digits
+            ld a, [pop_hc]
+            dec a
+            ld a, POP_HITS
+            jr nz, .hs
+            ld a, POP_HIT
+.hs:        ld [de], a
+            inc de
+            inc a
+            ld [de], a
+            inc de
+            inc a
+            ld [de], a
+            inc de
+            ld a, e
+            sub low(pop_ht)
+            ld [pop_hn], a
+            ld a, [z_26]
+            call b4_place
+            ld a, c                         ; (above: a member's head / the box's middle - 12)
+            sub 12
+            jr nc, .hy
+            xor a
+.hy:        ld [pop_hy], a
+            ld a, [pop_hn]                  ; x = centre - (digits x 6 + 27) / 2, within 0..160 - w
+            sub 3
+            ld e, a
+            add a, a
+            add a, e
+            add a, 13
+            ld e, a
+            ld a, b
+            sub e
+            jr nc, .hx
+            xor a
+.hx:        ld d, a
+            ld a, [pop_hn]
+            sub 3
+            ld e, a
+            add a, a
+            add a, e
+            add a, a
+            add a, 27
+            ld e, a
+            ld a, 160
+            sub e
+            cp d
+            jr c, .hx2
+            ld a, d
+.hx2:       ld [pop_hx], a
+.nh:        ld a, [dmg_o0]                  ; (the hand's OBP0, hidden now: 1 black, 3 white)
+            ld [pop_o], a
+            ld a, $0C
+            ld [dmg_o0], a
+            ld a, 1                         ; (the bubbles' sprites taken meanwhile)
+            ld [fx_act], a
+            xor a
+            ld [bub_on], a
+            ld hl, pal_buf + 64 + 40        ; OBJ 5: gold (kept, put back after)
+            ld de, pop_o5
+            ld bc, 8
+            call memcpy
+            ld hl, pal_buf + 64 + 40
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld a, $5F
+            ld [hl+], a
+            ld a, $27
+            ld [hl+], a
+            ld a, $5F
+            ld [hl+], a
+            ld a, $27
+            ld [hl], a
+            call pal_upd
+            ld hl, pop_dy                   ; the frames
+.f:         ld a, [hl+]
+            cp $80
+            jp z, .end
+            push hl
+            ld [pop_s], a                   ; (this frame's rise)
+            xor a
+            ld [pop_sl], a
+            ld a, [pop_n]                   ; the number
+            and a
+            jr z, .f1
+            ld b, a
+            ld a, [pop_y]
+            ld hl, pop_s
+            sub [hl]
+            ld d, a
+            ld a, [pop_x]
+            ld e, a
+            ld hl, pop_t
+            ld a, [pop_k]
+            cp 1
+            ld c, 6
+            jr nz, .f0
+            inc c
+.f0:        call b4_row
+.f1:        ld a, [pop_lb]                  ; CRITICAL!: above the number, centred on it
+            bit 0, a
+            jr z, .f2
+            ld a, [pop_y]
+            ld hl, pop_s
+            sub [hl]
+            sub 9
+            ld d, a
+            ld a, [pop_x]
+            ld e, a
+            ld a, [pop_n]
+            ld c, a
+            add a, a
+            add a, c
+            add a, e                        ; the number's centre
+            sub 24
+            jr nc, .cx
+            xor a
+.cx:        cp 160 - 48
+            jr c, .cx2
+            ld a, 160 - 48
+.cx2:       ld e, a
+            ld hl, b4_crit
+            ld b, 6
+            ld c, $85                       ; (OBJ 5; 8-pixel steps)
+            call b4_row
+.f2:        ld a, [pop_hn]                  ; the hits label
+            and a
+            jr z, .f3
+            ld b, a
+            ld a, [pop_hy]
+            ld d, a
+            ld a, [pop_hx]
+            ld e, a
+            ld hl, pop_ht
+            ld c, $45                       ; (OBJ 5; digits 6 apart, the word's tiles 8)
+            call b4_row
+.f3:        ld a, [pop_sl]                  ; the slots not used: hidden
+.hz:        cp 16
+            jr nc, .fw
+            push af
+            call b4_slot
+            ld [hl], 0
+            pop af
+            inc a
+            jr .hz
+.fw:        ld a, 1                         ; (a flinching member slides back)
+            FAR BTL2_BANK, bs_flslide
+            call wait_frame
+            pop hl
+            jp .f
+.end:       xor a                           ; (a flinch not finished: back in place)
+            FAR BTL2_BANK, bs_flslide
+            xor a                           ; gone
+.hd:        push af
+            call b4_slot
+            ld [hl], 0
+            pop af
+            inc a
+            cp 16
+            jr nz, .hd
+            ld hl, pop_o5                   ; OBJ 5 back
+            ld de, pal_buf + 64 + 40
+            ld bc, 8
+            call memcpy
+            call wait_frame
+            ld a, [pop_o]
+            ld [dmg_o0], a
+            call pal_upd
+            xor a
+            ld [fx_act], a
+            FAR BTL2_BANK, bs_sprites       ; (the bubbles back)
+            ret
+; A = slot (0-15) -> HL = its OAM entry (0-7, 32-39)
+b4_slot:    cp 8
+            jr c, .l
+            add a, 24
+.l:         add a, a
+            add a, a
+            ld l, a
+            ld h, high(oam_buf)
+            ret
+; B sprites from tiles at HL, at y D (above the line), x E; C: bits 0-3 the Color palette, bit 7 every
+; step 8 pixels, bit 6 digits 6 apart and the word's tiles 8 (else every step 6)
+b4_row:     ld a, [pop_sl]
+            cp 16
+            ret nc
+            inc a
+            ld [pop_sl], a
+            dec a
+            push hl
+            call b4_slot                    ; HL = the OAM entry
+            ld a, d
+            add a, 16
+            ld [hl+], a
+            ld a, e
+            add a, 8
+            ld [hl+], a
+            ld a, l
+            ldh [tmp], a
+            ld a, h
+            ldh [tmp + 1], a
+            pop hl
+            ld a, [hl+]                     ; the tile
+            push hl
+            push af
+            ldh a, [tmp]
+            ld l, a
+            ldh a, [tmp + 1]
+            ld h, a
+            pop af
+            ld [hl+], a
+            push af
+            ldh a, [is_cgb]
+            and a
+            jr z, .p
+            ld a, c
+            and 15
+.p:         ld [hl], a
+            pop af                          ; the step
+            bit 7, c
+            jr nz, .s8
+            bit 6, c
+            jr z, .s6
+            cp POP_CRIT
+            jr nc, .s8
+            pop hl                          ; (the last digit before the word: 3 pixels more)
+            push hl
+            ld a, [hl]
+            cp POP_CRIT
+            ld a, 9
+            jr nc, .s
+.s6:        ld a, 6
+            jr .s
+.s8:        ld a, 8
+.s:         add a, e
+            ld e, a
+            pop hl
+            dec b
+            jr nz, b4_row
+            ret
+; A = a member / monster slot + 4 -> B = the centre x, C = the y the number sits at (screen)
+b4_place:   cp 4
             jr nc, .mon
             ld e, a
             ld d, 0
@@ -795,7 +1062,7 @@ b4_pop:     ld [pop_k], a
             ld a, [hl]
             add a, 6
             ld c, a
-            jr .pl
+            ret
 .mon:       sub 4
             ld e, a
             ld d, 0
@@ -821,77 +1088,26 @@ b4_pop:     ld [pop_k], a
             add a, a
             sub 48 + 4
             ld c, a
-.pl:        ld a, [pop_n]                   ; the first letter's x: the centre - 3 per letter
-            ld e, a
-            add a, a
-            add a, e
-            ld e, a
-            ld a, b
-            sub e
-            ld [pop_x], a
-            ld a, c
-            ld [pop_y], a
-            ld a, [dmg_o0]                  ; (the hand's OBP0, hidden now: 1 black, 3 white)
-            ld [pop_o], a
-            ld a, $0C
-            ld [dmg_o0], a
-            call pal_upd
-            ld hl, pop_dy                   ; the frames
-.f:         ld a, [hl+]
-            cp $80
-            jr z, .end
-            push hl
-            ld e, a
-            ld a, [pop_y]
-            sub e
-            add a, 16
-            ld d, a                         ; OAM y
-            ld a, [pop_x]
-            add a, 8
-            ld e, a                         ; OAM x
-            ld hl, oam_buf
-            ld bc, pop_t
-            ld a, [pop_n]
-.s:         push af
-            ld a, d
-            ld [hl+], a
-            ld a, e
-            ld [hl+], a
-            add a, 6
-            ld e, a
-            ld a, [bc]
-            inc bc
-            ld [hl+], a
-            ldh a, [is_cgb]                 ; (Color: OBJ 6, healing 7; the plain Game Boy: OBP0)
-            and a
-            jr z, .dmg
-            ld a, [pop_k]
-            cp 1
-            ld a, 6
-            jr nz, .dmg
-            inc a
-.dmg:       ld [hl+], a
-            pop af
-            dec a
-            jr nz, .s
-            call wait_frame
-            pop hl
-            jr .f
-.end:       ld hl, oam_buf                  ; gone
-            ld b, 6
-.h:         ld [hl], 0
-            inc hl
-            inc hl
-            inc hl
-            inc hl
-            dec b
-            jr nz, .h
-            call wait_frame
-            ld a, [pop_o]
-            ld [dmg_o0], a
-            jp pal_upd
+            ret
+; HL = a number -> its digits' tiles at DE (leading zeros dropped), DE after them
+b4_digits:  xor a
+            ld [pop_s], a
+            ld bc, 10000
+            call b4_dig
+            ld bc, 1000
+            call b4_dig
+            ld bc, 100
+            call b4_dig
+            ld bc, 10
+            call b4_dig
+            ld a, l
+            add a, POP_T0
+            ld [de], a
+            inc de
+            ret
+b4_crit:    db POP_CRIT, POP_CRIT + 1, POP_CRIT + 2, POP_CRIT + 3, POP_CRIT + 4, POP_CRIT + 5
 ; HL = the number, BC = a power of ten: HL / BC's digit at DE (not while still a leading zero), HL the rest
-.dig:       ld a, $FF
+b4_dig:     ld a, $FF
 .ds:        inc a
             push af
             ld a, l

@@ -535,17 +535,19 @@ mem_hdr:    ld [mem_k], a
             push hl
             ld de, 8
             add hl, de
+            call hp_low                     ; (low HP in the accent ink, as the main menu)
             ld b, 88
             ld c, 2
-            ld a, S_WHITE | S_COND | S_RIGHT
-            call tx_cm
+            ld a, S_COND | S_RIGHT
+            or d
+            call tx_cmn
             pop hl
             ld de, 12
             add hl, de
             ld b, 88
             ld c, 3
             ld a, S_WHITE | S_COND | S_RIGHT
-            jp tx_cm
+            jp tx_cmn
 
 ; HL = record 1 of member mem_k / st_k
 mem_rec:    ld a, [mem_k]
