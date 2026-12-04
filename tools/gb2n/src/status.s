@@ -568,20 +568,26 @@ rec_k:      push de
             ret
 rec_ptr:    jr rec_ptr0
 
-; A = status byte -> portrait (b14:8852): dead 11, stone 10, toad 9, else the id ([HL] & $0F)
-portrait_id: ld d, 11
+; A = status byte -> portrait. FF2 (b14:8852) shows its pictures 11 / 10 / 9 for dead / stone / toad:
+; a grave mound, a frog (on a stone member) and a sword. Here: dead = the member's own portrait
+; darkened, in grey (bit 7: vwf.s vw_ptake), stone = its own in grey (bit 6), toad = the frog (10),
+; else the id ([HL] & $0F)
+portrait_id: ld d, $80
             add a, a
             jr c, .q
-            dec d
+            ld d, $40
             add a, a
             jr c, .q
-            dec d
             add a, a
-            jr c, .q
+            jr c, .t
             ld a, [hl]
             and $0F
             ret
-.q:         ld a, d
+.t:         ld a, 10
+            ret
+.q:         ld a, [hl]
+            and $0F
+            or d
             ret
 
 ; A = member -> Z when present (bit 7 of $6235 + 64 k clear)

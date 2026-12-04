@@ -1731,8 +1731,12 @@ vw_port:    inc hl
             ld [vw_tmp], a                  ; cell x
             inc hl
             inc hl
-            ld a, [hl]                      ; portrait id
+            ld a, [hl]                      ; portrait id (bit 7: dead, bit 6: stone; status.s)
             ld [vw_tmp + 1], a
+            and $C0
+            ld a, 1                         ; (dead / stone: FF2's grey portrait palette, slot 1)
+            jr nz, .pg
+            ld a, [vw_tmp + 1]
             ld e, a
             ld d, 0
             ld hl, UG_PPAL
@@ -1742,8 +1746,9 @@ vw_port:    inc hl
             ld hl, port_slot
             add hl, de
             ld a, [hl]
-            ld [vw_tmp + 2], a              ; its Color palette
+.pg:        ld [vw_tmp + 2], a              ; its Color palette
             ld a, [vw_tmp + 1]              ; source: UG_PORT + 192 id
+            and $0F
             ld l, a
             ld h, 0
             add hl, hl
@@ -1781,7 +1786,7 @@ vw_port:    inc hl
             call vw_old_at
             pop hl
             push hl
-            call vw_take
+            call vw_ptake
             pop hl
             jr nc, .tk
             pop bc                          ; (no tile left)
@@ -1810,6 +1815,60 @@ vw_port:    inc hl
             jr nz, .t
             ret
 port_slot:  db 3, 4, 5, 1
+; vw_take for a portrait's tile at HL: a dead member's darkened (slots: brightest -> middle, middle ->
+; darkest; the window's kept), a stone one's washed on the plain Game Boy (darkest -> middle; the Color
+; shows it in grey), made in 16 bytes on the stack (no RAM free here)
+vw_ptake:   ld a, [vw_tmp + 1]
+            and $C0
+            jp z, vw_take
+            ld d, h
+            ld e, l
+            add sp, -16
+            ld hl, sp + 0
+            ld a, 8
+            ldh [tmp], a
+.r:         ld a, [de]
+            ld b, a                         ; plane 0
+            inc de
+            ld a, [de]
+            ld c, a                         ; plane 1
+            inc de
+            ld a, [vw_tmp + 1]
+            bit 7, a
+            jr z, .st
+            ld a, c
+            and b
+            ld [hl+], a
+            ld a, b
+            cpl
+            and c
+            ld [hl+], a
+            jr .nx
+.st:        ldh a, [is_cgb]
+            and a
+            jr nz, .sc
+            ld a, c
+            cpl
+            or b
+            ld b, a
+.sc:        ld a, b
+            ld [hl+], a
+            ld a, c
+            ld [hl+], a
+.nx:        ldh a, [tmp]
+            dec a
+            ldh [tmp], a
+            jr nz, .r
+            ld hl, sp + 0
+            call vw_take
+            ld b, a
+            sbc a, a                        ; (its carry kept across the stack's release)
+            ld c, a
+            add sp, 16
+            ld a, c
+            rlca
+            ld a, b
+            ret
 
 ; ---- typewriter text (FF1's rule): the field's dialogue page built with vw_lim = 1 and shown; its
 ; letters drawn a few at a time at ty_rate letters a second (A held: twice as fast), the window's
