@@ -2198,6 +2198,8 @@ bs_back:    ld b, a                         ; (walks back, 2 px a frame, as FF2'
 ; members (and back); above the first or below the last: all (not fighting). A: the target (+$2B:
 ; member, $80 | slot, $08 all members, $88 all monsters), NC; B: carry
 bs_target:  ld [bs_tt], a
+            FAR BTL5_BANK, bb_tclose        ; (bb_tl: none shown)
+            ld a, [bs_tt]
             ld b, a
             xor a
             ld [bs_nw], a
@@ -2240,6 +2242,7 @@ bs_target:  ld [bs_tt], a
             call bs_tmem
 .loop:      call bs_tnames                  ; (on the monsters: their names window, FF1's rule)
             call bs_thand
+            call bs_tbn                     ; (the target's name: FF1's window, at the bottom)
             call wait_frame
             ld a, [pad_new]
             ld b, a
@@ -2247,6 +2250,13 @@ bs_target:  ld [bs_tt], a
             jp nz, .a
             bit 1, b
             jp nz, .b
+            bit 2, b                        ; (SELECT: the name window off / on: FF1, owner)
+            jr z, .ns
+            ld a, [bb_hide]
+            xor 1
+            ld [bb_hide], a
+            jr .loop
+.ns:
             ld a, [bs_t0]
             and a
             jp z, .chars
@@ -2380,12 +2390,14 @@ bs_target:  ld [bs_tt], a
             ld de, $2B
             add hl, de
             ld [hl], b
+            FAR BTL5_BANK, bb_tclose
             call bs_handoff
             ld b, $FF
             FAR UI_BANK, hand2_at
             and a
             ret
-.b:         call bs_handoff
+.b:         FAR BTL5_BANK, bb_tclose
+            call bs_handoff
             ld b, $FF
             FAR UI_BANK, hand2_at
             ld a, [bs_nw]                   ; (the commands back for Fight; spells redraw their list)
@@ -2395,6 +2407,82 @@ bs_target:  ld [bs_tt], a
             and a
             call z, bs_cmdwin
 .bx:        scf
+            ret
+; the target's name in FF1's window (btl5.s bb_tname) while the hand is on one monster or member;
+; none for all, or after SELECT
+bs_tbn:     ld a, [bb_hide]
+            and a
+            ld a, $FF
+            jr nz, .k
+            ld a, [bs_t0]
+            and a
+            jr z, .c
+            ld a, [bs_td]
+            bit 7, a
+            ld a, $FF
+            jr nz, .k
+            ld a, [bs_td]                   ; (a monster in the field's upper half: the window at
+            and 7                           ;   the bottom, else at the top: FF1's first rule,
+            push af                         ;   the window never over the hand)
+            call bs_mhpos
+            pop af
+            or $10
+            ld b, a
+            ld a, c
+            cp 48
+            ld a, b
+            jr c, .k
+            or $40
+            jr .k
+.c:         ld a, [bs_tc]
+            bit 7, a
+            ld a, $FF
+            jr nz, .k
+            ld a, [bs_tc]
+            and 3
+            or $20
+.k:         ld hl, bb_tl
+            cp [hl]
+            ret z
+            ld [hl], a
+            cp $FF
+            jr z, .off
+            ld b, 72                        ; (bb_tyn: the line)
+            bit 6, a
+            jr z, .ty
+            ld b, 0
+.ty:        push af
+            ld a, b
+            ld [bb_tyn], a
+            pop af
+            bit 4, a
+            jr z, .mem
+            and 7                           ; (a slot no monster holds: no window; FF1's guard)
+            ld e, a
+            ld d, 0
+            ld hl, b_slot
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jr z, .off
+            or $80
+            jr .nm
+.mem:       and 3
+            ld e, a
+            ld a, [c_on + 3]                ; (no fourth member: no window)
+            add a, 3
+            dec a
+            cp e
+            jr c, .off
+            ld a, e
+.nm:        ld de, bs_line
+            call bs_ename
+            xor a
+            ld [de], a
+            ld hl, bs_line
+            FAR BTL5_BANK, bb_tname
+            ret
+.off:       FAR BTL5_BANK, bb_tclose
             ret
 ; the fight's targeting: the monsters' names window in place of the commands while the hand is on
 ; the monsters, the commands back on the members (spells: their list stays)

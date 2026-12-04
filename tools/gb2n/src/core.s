@@ -244,7 +244,15 @@ vblank:     push af
             ld a, [bb_on]                   ; (the battle's top window, btl5.s: lines 0-23 from BG
             and a                           ;   rows 24-26, the sprites off; the STAT handler puts
             jr z, .nbb                      ;   the scroll and the sprites back at line 23)
-            dec a
+            cp 3                            ; (the target's name window: at the top, its rows
+            jr nz, .nb3                     ;   from line 0 (the STAT handler puts the scroll
+            ld a, [bb_ty]                   ;   back at line 23); at the bottom: nothing here,
+            and a                           ;   the STAT handler at line 71)
+            jr nz, .nbb
+            ld a, [bb_sy]
+            ldh [rSCY], a
+            jr .nbb
+.nb3:       dec a
             jr nz, .bbg
             ldh [rSCX], a
             ld a, 192                       ; (btl5.s BB_SCY)
@@ -271,11 +279,19 @@ vblank:     push af
             or [hl]
             call nz, pal_send
             call gr_frame
-            ld a, [bb_on]                   ; (the top window: LYC 23 first)
-            cp 1
-            jr nz, .nb2
+            ld a, [bb_on]                   ; (the top window: LYC 23 first; the target's name
+            cp 1                            ;   window at the bottom: 71)
             ld a, 23
-            ldh [rLYC], a
+            jr z, .lyb
+            ld a, [bb_on]
+            cp 3
+            jr nz, .nb2
+            ld a, [bb_ty]
+            and a
+            ld a, 23
+            jr z, .lyb
+            ld a, 71
+.lyb:       ldh [rLYC], a
             ld a, $40
             ldh [rSTAT], a
             ldh a, [rIF]
@@ -453,8 +469,10 @@ stat_isr:   push af
             and a
             jr nz, stat_rx
             ld a, [bb_on]                   ; (the battle's top window: line 23's H-Blank, the
-            cp 1                            ;   battle's scroll and the sprites back; then the
-            jr nz, .nbb                     ;   gradient's first entry / the plain Game Boy's 95)
+            cp 3                            ;   battle's scroll and the sprites back; then the
+            jr z, .bbt                      ;   gradient's first entry / the plain Game Boy's 95)
+            cp 1
+            jr nz, .nbb
             ldh a, [rLY]
             cp 24
             jr nc, .nbb
@@ -468,7 +486,7 @@ stat_isr:   push af
             ldh a, [rLCDC]
             or 2
             ldh [rLCDC], a
-            push hl
+.bbn:       push hl
             ld l, $FF
             ldh a, [is_cgb]
             and a
@@ -491,6 +509,28 @@ stat_isr:   push af
             pop hl
             pop af
             reti
+.bbt:       ldh a, [rLY]                    ; (the target's name window, btl5.s bb_tname: at the
+            cp 80                           ;   top, line 23's H-Blank puts the scroll back; at
+            jr nc, .nbb                     ;   the bottom, line 71's shows BG rows 24-26 / 27-29
+            push bc                         ;   on lines 72-95)
+            ld b, a
+            ld a, [scy_v]
+            ld c, a
+            ld a, b
+            cp 30
+            jr c, .btw
+            ld a, [bb_ty]
+            and a
+            jr z, .btw
+            ld a, [bb_sy]
+            ld c, a
+.btw:       ldh a, [rSTAT]
+            and 3
+            jr nz, .btw
+            ld a, c
+            ldh [rSCY], a
+            pop bc
+            jr .bbn
 .nbb:
             ld a, [bn_on]                   ; (the banner: the window hidden from line 24, by WX in
             and a                           ;   line 23's H-Blank: FF1's rule, not LCDC)

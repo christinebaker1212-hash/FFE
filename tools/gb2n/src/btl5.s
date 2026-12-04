@@ -29,6 +29,20 @@ bs_flip:    ds 1            ; members drawn mirrored (bit k: member k; the run o
 fl_m:       ds 1            ; a member's flinch: the member (FF1: knocked back 8 px, sliding back)
 fl_x:       ds 1            ;   pixels still to slide
 
+section wram, $CFFB          ; (free)
+bb_sy:      ds 1            ; the target's name window: SCY from line 72 (120: rows 24-26, 144: 27-29)
+bb_w:       ds 1            ; the window's inside in cells (the top one: 18)
+bb_mode:    ds 1            ; building the target's name window (narrow, its own rows)
+bb_tl:      ds 1            ; the target whose name it shows ($FF none)
+bb_set:     ds 1            ; its rows / tiles being built: 0 rows 24-26, tiles from $DF; 1 27-29, $D3
+
+section wram, $CF9E          ; (free)
+bb_ty:      ds 1            ; the target's name window's first line: 0 (top) or 72 (bottom)
+bb_tyn:     ds 1            ;   the one asked for (bs_tbn)
+
+section wram, $CDE6          ; (free)
+bb_hide:    ds 1            ; SELECT turned the target's name window off (kept for the battle)
+
 section bank BTL5_BANK, $4000
 ; ---- the top window: HL = the text (FF2 letter codes, 0 at the end; WRAM). Already shown: kept
 bb_open:    ld a, [bb_dn]                   ; (closed for this action already: not again for its
@@ -37,7 +51,18 @@ bb_open:    ld a, [bb_dn]                   ; (closed for this action already: n
             ld a, [bb_on]
             cp 1
             ret z
-            push hl
+            cp 3                            ; (a target's name window still up: gone first)
+            call z, bb_tclose
+            ld a, BB_MAXT
+            ld [bb_w], a
+            xor a
+            ld [bb_mode], a
+            ld [bb_ids], a
+            call bb_build
+            jp bb_topput
+; HL = the text -> rowbuf + 160: the window's map, 3 rows of bb_w + 2 cells (the letters in free
+; tiles from bb_ids down); bb_mode: bb_w from the text's width
+bb_build:   push hl
             ld hl, rowbuf                   ; the letters' 1-bit rows: 18 cells x 8
             ld bc, 8 * BB_MAXT
             xor a
@@ -52,7 +77,22 @@ bb_open:    ld a, [bb_dn]                   ; (closed for this action already: n
             add a, e
             ld e, a
             jr .w
-.wd:        ld a, 8 * BB_MAXT
+.wd:        ld a, [bb_mode]                 ; (the target's name: as wide as the name, 2 px
+            and a                           ;   either side at least)
+            jr z, .wf
+            ld a, e
+            add a, 11
+            srl a
+            srl a
+            srl a
+            cp 14
+            jr c, .wm
+            ld a, 14
+.wm:        ld [bb_w], a
+.wf:        ld a, [bb_w]
+            add a, a
+            add a, a
+            add a, a
             sub e
             jr nc, .wc
             xor a
@@ -69,7 +109,8 @@ bb_open:    ld a, [bb_dn]                   ; (closed for this action already: n
 .cd:        ld hl, rowbuf + 160             ; its map: 3 rows x 20 cells
             ld a, T_FRAME
             ld [hl+], a
-            ld b, 18
+            ld a, [bb_w]
+            ld b, a
             ld a, T_FRAME + 1
 .t:         ld [hl+], a
             dec b
@@ -78,9 +119,7 @@ bb_open:    ld a, [bb_dn]                   ; (closed for this action already: n
             ld [hl+], a
             ld a, T_FRAME + 3
             ld [hl+], a
-            xor a                           ; each inked cell takes a free screen tile
-            ld [bb_ids], a
-            ld c, 0
+            ld c, 0                         ; each inked cell takes a free screen tile
 .m:         push hl
             ld a, c                         ; any ink in cell c?
             add a, a
@@ -107,21 +146,23 @@ bb_open:    ld a, [bb_dn]                   ; (closed for this action already: n
             pop hl
 .p:         ld [hl+], a
             inc c
-            ld a, c
-            cp BB_MAXT
+            ld a, [bb_w]
+            cp c
             jr nz, .m
             ld a, T_FRAME + 4
             ld [hl+], a
             ld a, T_FRAME + 5
             ld [hl+], a
-            ld b, 18
+            ld a, [bb_w]
+            ld b, a
             ld a, T_FRAME + 6
 .b:         ld [hl+], a
             dec b
             jr nz, .b
             ld a, T_FRAME + 7
             ld [hl], a
-            ld hl, rowbuf + 160             ; to BG rows 24-26 (not shown yet)
+            ret
+bb_topput:  ld hl, rowbuf + 160             ; to BG rows 24-26 (not shown yet)
             ld de, $9800 + 32 * BB_ROW
             ld c, 3
 .r:         push bc
@@ -184,6 +225,195 @@ bb_close:   ld a, [bb_on]
             ld [bb_dn], a
             call wait_frame
             jp wait_frame
+
+; ---- the target's name while it is chosen (FF1: owner, 2026-11-23/24; at the bottom, where the hand is):
+; HL = the name. A window as wide as the name on lines 72-95, over a copy of the battlefield's rows
+; there (BG rows 15-17 -> 24-26 or 27-29, the other set than the one shown: no frame of garbage between
+; targets), shown by the STAT handler's scroll at line 71 (core.s); the sprites stay on (the hand)
+bb_tname:   push hl
+            ld a, [bb_on]
+            cp 1                            ; (an action's top window: not here)
+            jr z, .x
+            cp 3
+            ld a, 0
+            jr nz, .s0
+            ld a, [bb_set]                  ; (shown: the other set)
+            xor 1
+.s0:        ld [bb_set], a
+            and a
+            ld a, $DF
+            jr z, .t0
+            ld a, $D3                       ; (names: 12 cells at most)
+.t0:        ld [bb_ids], a
+            ld a, 1
+            ld [bb_mode], a
+            pop hl
+            call bb_build
+            xor a
+            ld [bb_mode], a
+            call bb_tput
+            ld a, [bb_set]                  ; SCY: line bb_ty shows row 24 / 27
+            and a
+            ld a, 192
+            jr z, .y
+            ld a, 216
+.y:         ld hl, bb_tyn
+            sub [hl]
+            di                              ; (the scroll and its line together)
+            ld [bb_sy], a
+            ld a, [bb_tyn]
+            ld [bb_ty], a
+            ld a, 3
+            ld [bb_on], a
+            ei
+            jp wait_frame
+.x:         pop hl
+            ret
+; the target's name window gone (at once)
+bb_tclose:  ld a, $FF
+            ld [bb_tl], a
+            ld a, [bb_on]
+            cp 3
+            ret nz
+            xor a
+            ld [bb_on], a
+            jp wait_frame
+; rowbuf + 160 (bb_w + 2 cells x 3) into BG rows 24 + 3 bb_set.. over a copy of rows 15-17, centred in
+; the monsters' columns (screen 0-16; map column = screen + 2: SCX 20)
+bb_tput:    ld a, [bb_w]
+            add a, 2
+            ld [bb_gl + 1], a               ; the width
+            ld b, a
+            ld a, 17
+            sub b
+            jr nc, .c
+            xor a
+.c:         srl a
+            add a, 2
+            ld [bb_gl], a                   ; its first map column
+            ld c, 0
+.r:         push bc
+            ld a, [bb_tyn]                  ; source row 6 + ty / 8 + c, destination 24 + 3 set + c
+            srl a
+            srl a
+            srl a
+            add a, 6
+            add a, c
+            call .addr
+            push hl
+            ld de, rowbuf + 256
+            ld b, 32
+            call bb_vread
+            ldh a, [is_cgb]
+            and a
+            jr z, .na
+            pop hl
+            push hl
+            ld a, 1
+            ldh [rVBK], a
+            ld de, rowbuf + 288
+            ld b, 32
+            call bb_vread
+            xor a
+            ldh [rVBK], a
+.na:        pop hl
+            pop bc
+            push bc
+            ld a, [bb_gl + 1]               ; the window's row c over the copy
+            ld b, a
+            ld hl, rowbuf + 160
+            ld a, c
+            and a
+            jr z, .w0
+.wr:        ld a, l
+            add a, b
+            ld l, a
+            jr nc, .wn
+            inc h
+.wn:        dec c
+            jr nz, .wr
+.w0:        ld a, [bb_gl]
+            ld e, a
+            ld d, 0
+            push hl
+            ld hl, rowbuf + 256
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+.wc:        ld a, [hl+]
+            ld [de], a
+            push de                         ; (its attribute: the windows' palette 0)
+            ld a, e
+            add a, 32
+            ld e, a
+            jr nc, .wa
+            inc d
+.wa:        xor a
+            ld [de], a
+            pop de
+            inc de
+            dec b
+            jr nz, .wc
+            pop bc
+            push bc
+            ld a, [bb_set]                  ; to row 24 + 3 set + c
+            ld b, a
+            add a, a
+            add a, b
+            add a, 24
+            add a, c
+            call .addr
+            ld d, h
+            ld e, l
+            push de
+            ld hl, rowbuf + 256
+            ld bc, 32
+            call vram_copy
+            pop de
+            ldh a, [is_cgb]
+            and a
+            jr z, .nb
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, rowbuf + 288
+            ld bc, 32
+            call vram_copy
+            xor a
+            ldh [rVBK], a
+.nb:        pop bc
+            inc c
+            ld a, c
+            cp 3
+            jp nz, .r
+            ret
+.addr:      ld l, a                         ; A = a row -> HL = $9800 + 32 A
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            add a, $98
+            ld h, a
+            ret
+; VRAM HL -> DE, B bytes (even), two per check of STAT mode 0 / 1
+bb_vread:   di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ei
+            dec b
+            dec b
+            jr nz, bb_vread
+            ret
 
 ; A = a letter -> A = its advance (width + 1; an icon 9)
 bb_adv:     push hl
