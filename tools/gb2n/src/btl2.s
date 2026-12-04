@@ -1773,7 +1773,12 @@ bs_ngl:     push af
             FAR UI_BANK, tx_glv
             ret
 ; A = string id, HL = its table (BT bank) -> bs_line (0-terminated)
-bs_str:     ld e, a
+bs_str:     cp 128                          ; (an id past the tables' 128: nothing; FF1's guard
+            jr c, .ok                       ;   against a window of garbage, owner 2026-11-26)
+            ld hl, BT_EMPTY
+            ld de, bs_line
+            jr bs_cat
+.ok:        ld e, a
             ld d, 0
             add hl, de
             add hl, de
@@ -2928,7 +2933,11 @@ bs_mtext:   bit 7, a
             pop bc
             jr .msg
 ; A = string id, HL = table -> HL = the string (BT bank)
-bs_sid:     ld e, a
+bs_sid:     cp 128                          ; (past the tables: the empty string)
+            jr c, .ok
+            ld hl, BT_EMPTY
+            ret
+.ok:        ld e, a
             ld d, 0
             add hl, de
             add hl, de
@@ -2983,6 +2992,9 @@ bs_show:    ld a, [z_E1]
             sub $64                         ; (0C/ACF3)
             ld hl, BT_ATK
             call bs_str
+            ld a, [bs_line]                 ; (no name: no window)
+            and a
+            jr z, .nb
             ld a, $FF
             ld [de], a
             inc de

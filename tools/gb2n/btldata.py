@@ -25,7 +25,8 @@ BX = dict(BX_PAL1=0x4000, BX_PAL2=0x4080, BX_PAL3=0x4100, BX_RGB=0x4180, BX_SSH=
           BX_SHADE=0x4240, BX_CANON=0x4640, BX_CHR0=0x4E00, BX_CHR=0x5000, BX_PROB=0x7300, BX_NG=0x7340, BX_POBJ=0x7500, BX_BUB=0x7510, BX_POP=0x7700)
 # BT bank layout
 BT = dict(BT_MSG=0x4000, BT_MON=0x4100, BT_ATK=0x4200, BT_STR=0x4300, BV_VEH=0x6000, BV_FERRY=0x6B00,
-          BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00, BT_WID=0x5F00)
+          BT_MONW=0x6D00, BT_MONN=0x6E00, BT_MONS=0x7F00, BT_WID=0x5F00,
+          BT_EMPTY=0x5EFF)
 
 
 def battle(rom, bid):
@@ -291,7 +292,8 @@ def bt_bank(enc, rom=None):
             g[base - 0x4000 + 2 * i:base - 0x4000 + 2 * i + 2] = bytes([p & 0xFF, p >> 8])
             g[p - 0x4000:p - 0x4000 + len(s)] = s
             p += len(s)
-    assert p <= BT['BT_WID'], 'battle words: %d bytes' % (p - 0x4000)
+    assert p <= BT['BT_EMPTY'], 'battle words: %d bytes' % (p - 0x4000)
+    g[BT['BT_EMPTY'] - 0x4000] = 0          # (an empty string: what an id past a table's end reads)
     if rom is not None:                     # the names window's forms (cols 0-7: 48 pixels of the
         import gfx                          #   condensed letters): a name too wide on two lines,
         gl = gfx.glyphs(rom, enc)           #   split at a space or hyphenated, each line fitting
