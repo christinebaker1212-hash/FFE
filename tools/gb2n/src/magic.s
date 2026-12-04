@@ -462,8 +462,10 @@ mg_cast:    ld a, [mg_cur]
             call mg_spent
             call mg_again
             jr c, .q
-.no:        call c, snd_err
-            call tg_loop
+.no:        jr nc, .nr
+            ld hl, mg_draw
+            call tg_refuse
+.nr:        call tg_loop
             jr .t
 .q:         xor a
             ld [tg_what], a
@@ -1126,8 +1128,14 @@ tg_draw:    ld b, 3                         ; over the list: rows 6-17
             call win
             ld hl, tg_ttl
             ld b, 40
-            ld c, 7
+            ld a, [tg_msg]                  ; (a refusal: FF1's words in its place)
+            and a
             ld a, S_GOLD
+            jr z, .tt
+            ld hl, tg_noef
+            ld b, 33                        ; (inside the frame: x 32-151)
+            ld a, S_WHITE | S_COND
+.tt:        ld c, 7
             call tx
             xor a
 .m:         push af
@@ -1195,7 +1203,33 @@ mg_nxt:     db @"Next level", 0
 mg_forg:    db @"Forget", 0
 tg_ttl:     db @"On whom?", 0
 tg_all:     db @"All", 0
+tg_noef:    db @"It wouldn't have any effect.", 0
+
+; ---- a refusal on the target window (FF1, owner 2026-11-22): the error sound and FF1's words (It wouldn't have
+; any effect) in place of the title, until a press or about a second and a half; HL = the screen's
+; builder (tg_again)
+tg_refuse:  push hl
+            call snd_err
+            ld a, 1
+            ld [tg_msg], a
+            pop hl
+            push hl
+            call tg_again
+            ld b, 90
+.w:         push bc
+            call wait_frame
+            pop bc
+            ld a, [pad_new]
+            and PAD_A | PAD_B
+            jr nz, .x
+            dec b
+            jr nz, .w
+.x:         xor a
+            ld [tg_msg], a
+            pop hl
+            jp tg_again
 
 section wram, $D620
 mg_slot:    ds 1
+tg_msg:     ds 1            ; tg_draw: the refusal's words in place of the title
 mg_fn:      ds 2            ; the spell's cast routine (cast again and again)

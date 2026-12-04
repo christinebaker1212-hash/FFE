@@ -729,8 +729,8 @@ b4_gmul:    ld a, [CF_CODE]
 ;---- the popping numbers (FF3's style; chosen for FF2 from the mock-ups, 2026-12-01): A = 0 the damage
 ; (white), 1 healing (green), 2 MISS, 3 no number (the labels alone); bs_hv the number. Centred over the
 ; target (z_27: a member's sprite, a monster's box), it rises 9 pixels, falls back, rests, and is gone (40
-; frames). FF1's gold labels with it (owner, 2026-12-04; pop_lb): CRITICAL! above the number, moving with
-; it; "n HITS" over the attacker (z_26), still. Sprite tiles $04-$1C (bs_open); sixteen sprites, OAM 0-7 and
+; frames). FF1's gold labels with it (owner, 2026-12-04; pop_lb): CRITICAL! a line under the hits label (or
+; under the number, moving with it); "n HITS" over a monster attacker (z_26), left of a member's head, still. Sprite tiles $04-$1C (bs_open); sixteen sprites, OAM 0-7 and
 ; 32-39 (the effects' and the bubbles': idle while the numbers show, the bubbles back after); Color OBJ 6 /
 ; 7 for the number, OBJ 5 gold for the labels (put back after); plain Game Boy OBP0 (white, dark outline).
 POP_T0     = $04
@@ -823,7 +823,27 @@ b4_pop:     ld [pop_k], a
             ld [pop_hn], a
             ld a, [z_26]
             call b4_place
-            ld a, c                         ; (above: a member's head / the box's middle - 12)
+            ld a, [z_26]                    ; a member: left of its sprite at its head, right-aligned
+            cp 4                            ;   (nothing over the figure)
+            jr nc, .hm
+            ld a, c
+            sub 4
+            ld [pop_hy], a
+            ld a, [pop_hn]                  ; x = centre - 10 - (digits x 6 + 24)
+            sub 3
+            ld e, a
+            add a, a
+            add a, e
+            add a, a
+            add a, 34
+            ld e, a
+            ld a, b
+            sub e
+            jr nc, .hl
+            xor a
+.hl:        ld [pop_hx], a
+            jr .nh
+.hm:        ld a, c                         ; (above: the box's middle - 12)
             sub 12
             jr nc, .hy
             xor a
@@ -889,60 +909,16 @@ b4_pop:     ld [pop_k], a
             ld [pop_s], a                   ; (this frame's rise)
             xor a
             ld [pop_sl], a
-            ld a, [pop_n]                   ; the number
-            and a
-            jr z, .f1
-            ld b, a
-            ld a, [pop_y]
-            ld hl, pop_s
-            sub [hl]
-            ld d, a
-            ld a, [pop_x]
-            ld e, a
-            ld hl, pop_t
-            ld a, [pop_k]
-            cp 1
-            ld c, 6
-            jr nz, .f0
-            inc c
-.f0:        call b4_row
-.f1:        ld a, [pop_lb]                  ; CRITICAL!: above the number, centred on it
-            bit 0, a
-            jr z, .f2
-            ld a, [pop_y]
-            ld hl, pop_s
-            sub [hl]
-            sub 9
-            ld d, a
-            ld a, [pop_x]
-            ld e, a
-            ld a, [pop_n]
-            ld c, a
-            add a, a
-            add a, c
-            add a, e                        ; the number's centre
-            sub 24
-            jr nc, .cx
-            xor a
-.cx:        cp 160 - 48
-            jr c, .cx2
-            ld a, 160 - 48
-.cx2:       ld e, a
-            ld hl, b4_crit
-            ld b, 6
-            ld c, $85                       ; (OBJ 5; 8-pixel steps)
-            call b4_row
-.f2:        ld a, [pop_hn]                  ; the hits label
-            and a
-            jr z, .f3
-            ld b, a
-            ld a, [pop_hy]
-            ld d, a
-            ld a, [pop_hx]
-            ld e, a
-            ld hl, pop_ht
-            ld c, $45                       ; (OBJ 5; digits 6 apart, the word's tiles 8)
-            call b4_row
+            ld a, [z_27]                    ; (whatever lies over a member's sprites takes the
+            cp 4                            ;   first slots, OAM 0-7, in front of the members)
+            jr nc, .om
+            call b4_pnum
+            call b4_phits
+            call b4_pcrit
+            jr .f3
+.om:        call b4_phits
+            call b4_pcrit
+            call b4_pnum
 .f3:        ld a, [pop_sl]                  ; the slots not used: hidden
 .hz:        cp 16
             jr nc, .fw
@@ -979,6 +955,96 @@ b4_pop:     ld [pop_k], a
             ld [fx_act], a
             FAR BTL2_BANK, bs_sprites       ; (the bubbles back)
             ret
+; this frame's number (pop_s: its rise)
+b4_pnum:    ld a, [pop_n]
+            and a
+            ret z
+            ld b, a
+            ld a, [pop_y]
+            ld hl, pop_s
+            sub [hl]
+            ld d, a
+            ld a, [pop_x]
+            ld e, a
+            ld hl, pop_t
+            ld a, [pop_k]
+            cp 1
+            ld c, 6
+            jr nz, .c
+            inc c
+.c:         jp b4_row
+; the hits label, still
+b4_phits:   ld a, [pop_hn]
+            and a
+            ret z
+            ld b, a
+            ld a, [pop_hy]
+            ld d, a
+            ld a, [pop_hx]
+            ld e, a
+            ld hl, pop_ht
+            ld c, $45                       ; (OBJ 5; digits 6 apart, the word's tiles 8)
+            jp b4_row
+; CRITICAL!: a line under what it would cover (FF1, owner 2026-11-25): under the hits label, centred on
+; it; without one, under the number, moving with it
+b4_pcrit:   ld a, [pop_lb]
+            bit 0, a
+            ret z
+            ld a, [pop_hn]
+            and a
+            jr z, .un
+            ld a, [pop_hy]
+            add a, 10
+            ld d, a
+            ld a, [z_26]                    ; (a member's: right-aligned with it)
+            cp 4
+            jr nc, .hc
+            ld a, [pop_hn]                  ; x + digits x 6 + 24 - 48
+            sub 3
+            ld e, a
+            add a, a
+            add a, e
+            add a, a
+            ld e, a
+            ld a, [pop_hx]
+            add a, e
+            sub 24
+            jr nc, .x1
+            xor a
+            jr .x1
+.hc:        ld a, [pop_hn]                  ; the label's centre: x + (digits x 6 + 27) / 2
+            sub 3
+            ld e, a
+            add a, a
+            add a, e
+            add a, 13
+            ld e, a
+            ld a, [pop_hx]
+            add a, e
+            jr .x
+.un:        ld a, [pop_y]
+            ld hl, pop_s
+            sub [hl]
+            add a, 10
+            ld d, a
+            ld a, [pop_n]                   ; the number's centre: x + 3 per digit
+            ld c, a
+            add a, a
+            add a, c
+            ld e, a
+            ld a, [pop_x]
+            add a, e
+.x:         sub 24
+            jr nc, .x1
+            xor a
+.x1:        cp 160 - 48
+            jr c, .x2
+            ld a, 160 - 48
+.x2:        ld e, a
+            ld hl, b4_crit
+            ld b, 6
+            ld c, $85                       ; (OBJ 5; 8-pixel steps)
+            jp b4_row
 ; A = slot (0-15) -> HL = its OAM entry (0-7, 32-39)
 b4_slot:    cp 8
             jr c, .l

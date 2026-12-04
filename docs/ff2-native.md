@@ -1047,3 +1047,44 @@ Audit of FF2's code against the list (status before this work; "has" = already i
   now keeps the accent palette and shows its white as the accent's colour 1, made white (gfx.py ACC_SETS 'pink':
   shadow, white, pink; vwf.s `vw_mx` / `vw_mix`, letters drawn row by row there: `vw_gslow`). The Status screen's HP
   takes the low-HP colour too. The rotation tables moved to bank 2 $7600 (bank 2's code had reached $7000).
+
+### Owner, 2026-12-04 (later): every item of the list finished, FF1's battle history read through
+The owner's list ("dead portraits, a 1 px portrait outline as FF1 / FF3, the victory theme late, FF1's quiet
+messages and critical / heal pop-ups, the enemy flash as Dawn of Souls"), then FF1's whole battle history (git log
+of tools/gbn) compared with FF2 item by item:
+- One swing per hit (1-8) with its slash / burst on the target, the hit count after the swings (aefcf56).
+- The target's name in FF1's window while choosing: at the bottom for upper targets, at the top otherwise; SELECT
+  hides it for the battle (cfb1d8d).
+- The command window drawn before the member steps forward; Run never remembered; no command hand over the names
+  (e8e2c29).
+- Battle string lookups guarded: an id past its table reads an empty string, and an empty string opens no top
+  window (8568262). Items and weapons used in battle are named in the top window. The Gear window's names fit:
+  condensed labels, wide names condensed (8aaf5a0).
+- The target hand at the picture's first inked column, in its middle rows (the bosses' real left edge, dfb329f).
+- FF1's spell ripple, on the target monster only (by element). It is prepared a slice a frame, so no frame runs
+  long: DMG and Color timings equal the build without it (3d7aa1d).
+- Dead members' own portrait darkened in grey, stone members' in grey (the plain Game Boy: washed out), toads the
+  frog; FF2 drew a grave mound and a frog (status.s `portrait_id`, vwf.s `vw_ptake`, c4e7765).
+- FF1's black outline on the portraits, Color only (src/ol.s). Each portrait's see-through pixels next to the
+  figure, and its gaps, turn black, as six 8 x 16 sprites in VRAM bank 1 made at build time (gfx.py `ol_tiles`).
+  While outlines show, the hands are two 8 x 16 sprites. Off when the menus hand back to the field, a battle or the
+  title. The plain Game Boy's and SGB's windows are black, so they have none (FF1's rule). Limit: the ring stops at
+  the 24 x 32 box (430865b).
+- Victory theme: checked in SameBoy. The song is requested 6 frames before "Won the battle!!" shows (bs_vsong ahead
+  of the message, since fc4f113).
+- CRITICAL! as FF1's (b486c58), a line under what it would cover. It used to sit right above the damage number and
+  touched it, and with a critical the hit label's word went into OAM 32+, behind the attacker's sprite (only the
+  "1" showed). Now:
+  - a member's "n HITS" sits left of its head, right-aligned;
+  - CRITICAL! goes a line under the hits label, or under the number (moving with it) when there is none;
+  - whatever lies over a member's sprite takes the first sprite slots (OAM 0-7): the labels when a member attacks,
+    the number when a member is hit (btl4.s `b4_pnum` / `b4_phits` / `b4_pcrit`).
+  Checked on Color and the plain Game Boy, strict checker 0.
+- FF1's "It wouldn't have any effect." on the menus' target window (1992acb). A Cure, Potion, Antidote, ... the
+  member cannot take now shows FF1's words in place of "On whom?", with the error sound, until a press or 1.5
+  seconds (magic.s `tg_refuse`, `tg_msg`). Battle keeps FF2's rule: Cure on a member at full HP is allowed there,
+  since casting raises the spell's level.
+- Checked and kept as FF2: "Had no effect" for an attack that cannot reach the back row; monster abilities named
+  with their level ("Self-Destruct 3", 0C/ACF3). FF2 battle items come from each member's own item slots, not the bag.
+- Checks: the release ROM (boot, prologue) and test builds (battle 1 and the Grenade fight, the Items target
+  window), strict checker 0 on Color, the plain Game Boy and SGB.

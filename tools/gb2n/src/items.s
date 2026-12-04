@@ -278,7 +278,8 @@ it_use:     ld a, [it_cur]
             ld hl, it_draw
             call tg_again
             jr .o2
-.ore:       call snd_err
+.ore:       ld hl, it_draw
+            call tg_refuse
 .o2:        call tg_loop
             jr .o1
 .oq:        xor a
