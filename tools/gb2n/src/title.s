@@ -764,6 +764,7 @@ t_logo:     ld hl, pal_buf                  ; (the menus' palette 0, put back af
             call sgb_menu
             call pal_upd
             call pal_send
+            FAR OL_BANK, ol_off             ; (the menus' portrait outlines off)
             ld a, $81                       ; LCD on, tiles in $8800 mode, BG only
             ldh [rLCDC], a
             ld a, 3                         ; fade in
@@ -910,6 +911,7 @@ t_title:    call tt_song                    ; (the prologue's song under the tit
             ldh [rWX], a
             xor a
             call tt_frame
+            FAR OL_BANK, ol_off             ; (the menus' portrait outlines off)
             ld a, $E7                       ; LCD on, window ($9C00), 8 x 16 sprites, BG ($8800 mode)
             ld [vb_lcdc], a
             call wait_frame

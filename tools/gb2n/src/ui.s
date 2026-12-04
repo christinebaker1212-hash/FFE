@@ -867,6 +867,9 @@ hand_put:   ld hl, oam_buf
             ld b, a
             ld a, [cur_y]
             ld c, a
+            ldh a, [ol_on]                  ; (portraits' outlines: 8 x 16 sprites)
+            and a
+            jp nz, hand16
             ld d, 0
             ld e, 0                         ; (rows 0, 1 x columns 0, 1)
 .e:         ld a, c
@@ -891,17 +894,58 @@ hand_put:   ld hl, oam_buf
             cp 4
             jr nz, .e
             ret
-.hide:      xor a
+.hide:      ldh a, [ol_on]
+            and a
+            jp nz, hand16h
+            xor a
             ld b, 16
 .h:         ld [hl+], a
             dec b
             jr nz, .h
             ret
+; the hand as two 8 x 16 sprites (ol.s: while outlines show), OAM 4 n -> 2 n (HL: oam_buf + 16 n)
+hand16:     srl l
+            ld a, c
+            add a, 16 + HAND_DY
+            ld [hl+], a
+            ld a, b
+            add a, 8
+            ld [hl+], a
+            ld a, $7C                       ; (TL / BL)
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ld a, c
+            add a, 16 + HAND_DY
+            ld [hl+], a
+            ld a, b
+            add a, 16
+            ld [hl+], a
+            ld a, $7E                       ; (TR / BR)
+            ld [hl+], a
+            xor a
+            ld [hl], a
+            ret
+hand16h:    srl l
+            xor a
+            ld [hl+], a
+            inc l
+            inc l
+            inc l
+            ld [hl], a
+            ret
 
 ; ---- a second hand (choosing a pair: Magic, Items, Order) at pixel (B, C), B = $FF: hidden; OAM 4-7
 hand2_at:   ld hl, oam_buf + 16
 ; a hand at B, C (B = $FF: hidden) in the OAM entries at HL (4 sprites)
-handx_at:   ld a, b
+handx_at:   ldh a, [ol_on]
+            and a
+            jr z, .h8
+            ld a, b
+            cp $FF
+            jp z, hand16h
+            jp hand16
+.h8:        ld a, b
             cp $FF
             jr z, .hide
             ld d, 0
@@ -965,6 +1009,9 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             xor a
             ld [vw_sgu], a
             call gr_build                   ; (the Color: palettes per window group, gradient)
+            call fcall            ; (the Color: the portraits' outlines)
+            db OL_BANK
+            dw ol_show
             ld a, [scr_hkb]                 ; (a screen's own palettes over that: the file screen)
             and a
             jr z, .nh

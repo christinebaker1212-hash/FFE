@@ -209,7 +209,7 @@ def palettes(rom):
     b0 = rom.bank(0)
     hc = [b0[0x3BE + k] & 0x3F for k in range(4)]
     hrgb = [((nr[c] >> 16) & 255, (nr[c] >> 8) & 255, nr[c] & 255) for c in hc]
-    obj = [[(0, 0, 0), hrgb[1], hrgb[2], hrgb[3]]] * 8
+    obj = [[(0, 0, 0), hrgb[1], hrgb[2], hrgb[3]]] * 7 + [[(0, 0, 0)] * 4]   # OBJ 7: the outlines' black
     out = bytearray()
     for p in bg + obj:
         for c in p: out += w16(rgb5(c))
@@ -231,3 +231,51 @@ def acc_sets():
         a, b, c = ACC_SETS[k]
         out += w16(rgb5(a)) + w16(rgb5(b)) + w16(rgb5(c))
     return bytes(out)
+
+
+def ol_tiles(rom):
+    """the portraits' outlines (src/ol.s; FF1's rule, gbn ul.s): per portrait the see-through pixels
+    touching the figure above, below, left or right, and every see-through pixel not reached from the
+    box's edges (the gaps inside the figure), as colour 1; six 8 x 16 sprites (sprite s = 2 column +
+    half: tiles 2 s, 2 s + 1), 12 portraits x 192 bytes"""
+    b9, fix = rom.bank(9), rom.bank(31)
+    out = bytearray()
+    for i in range(12):
+        o = fix[0x276A + i] * 16
+        px = [[0] * 24 for _ in range(32)]
+        for t in range(12):
+            nt = b9[o + 16 * t:o + 16 * t + 16]
+            for r in range(8):
+                for x in range(8):
+                    px[(t // 3) * 8 + r][(t % 3) * 8 + x] = ((nt[r] >> (7 - x)) & 1) | (((nt[8 + r] >> (7 - x)) & 1) << 1)
+        ext, st = set(), [(x, y) for x in range(24) for y in (0, 31)] + [(x, y) for y in range(32) for x in (0, 23)]
+        while st:
+            x, y = st.pop()
+            if (x, y) in ext or not (0 <= x < 24 and 0 <= y < 32) or px[y][x]:
+                continue
+            ext.add((x, y))
+            st += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        opq = lambda x, y: 0 <= x < 24 and 0 <= y < 32 and px[y][x] != 0
+        m = [[0] * 24 for _ in range(32)]
+        for y in range(32):
+            for x in range(24):
+                if px[y][x]:
+                    continue
+                if (x, y) not in ext or any(opq(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    m[y][x] = 1
+        for s in range(6):
+            c, h = s // 2, s % 2
+            for tt in range(2):
+                for r in range(8):
+                    y = 16 * h + 8 * tt + r
+                    b = 0
+                    for x in range(8):
+                        b |= m[y][8 * c + x] << (7 - x)
+                    out += bytes([b, 0])
+    return bytes(out)
+
+
+def hand16(rom):
+    """FF2's hand in 8 x 16 order (TL, BL, TR, BR) for the outlines' sprite mode (src/ol.s)"""
+    h = hand(rom)
+    return h[0:16] + h[32:48] + h[16:32] + h[48:64]

@@ -127,7 +127,18 @@ field_world: xor a
 
 ; ---- the field from a map and position (a new game, a test build): A = map, B = x, C = y (the
 ; party's cell)
-field_start: ld [f_map], a
+field_start: push af                         ; (the menus' portrait outlines off: 8 x 8 sprites)
+            push bc
+            push de
+            push hl
+            call fcall
+            db OL_BANK
+            dw ol_off
+            pop hl
+            pop de
+            pop bc
+            pop af
+            ld [f_map], a
             ld a, b
             sub 7
             and $3F

@@ -159,6 +159,7 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld a, 3
             ld [fade_lv], a
             call pal_upd
+            FAR OL_BANK, ol_off             ; (the menus' portrait outlines off: 8 x 8 sprites)
             ld a, $E3                       ; LCD on: window map $9C00, BG tiles $8800 mode
             ldh [rLCDC], a
             xor a                           ; (cursor sounds: on while commands are chosen, btl.s)

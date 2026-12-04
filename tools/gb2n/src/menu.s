@@ -102,10 +102,18 @@ menu_main:  ld a, 1
 ; ---- from the field (bank_call, the screen faded out): the menus' palettes, hand and tile record
 ; back, then the field menu; back to the field faded out
 menu_field: call ui_restore
-            jp menu_main
+            call menu_main
+            call fcall             ; (back to the field: 8 x 8 sprites)
+            db OL_BANK
+            dw ol_off
+            ret
 order_field: call ui_restore
             call order_run
-            jp fade_out
+            call fade_out
+            call fcall
+            db OL_BANK
+            dw ol_off
+            ret
 ui_restore: call shared_load                 ; (the world map's tiles reach ids $E0-$FE)
             ld a, UIGFX_BANK                ; FF2's hand -> sprite tiles 0-3 (the field's party
             ld hl, UG_HAND                  ;   graphics were there; LCD on: through WRAM)
