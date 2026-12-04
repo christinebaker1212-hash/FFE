@@ -57,10 +57,20 @@ save_run:   ld a, [world_map]
             jr z, .w
             call sv_ask
             jr nc, .dr
-.w:         ld a, [sv_k]
+.w:         ld a, [f_veh]                      ; where the party is (0F/DA8F: $42, $27, $28 -> $6018,
+            ld [save_page + $18], a         ;   $6010, $6011; saving is on the world map only):
+            ld a, [f_x]                     ;   a loaded file starts there (owner 2026-12-04: it
+            ld [save_page + $10], a         ;   started at sea)
+            ld a, [f_y]
+            ld [save_page + $11], a
+            ld a, [sv_k]
             call sv_write
             call sv_scan
+            ld a, 1                         ; (the files redrawn under the message, one fade for
+            ld [scr_hold], a                ;   both: owner 2026-12-04, saving faded twice)
             call sv_draw
+            xor a
+            ld [scr_hold], a
             ld a, $2A                       ; Save complete!
             call msg_wait
             ret

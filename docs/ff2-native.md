@@ -1088,3 +1088,32 @@ of tools/gbn) compared with FF2 item by item:
   with their level ("Self-Destruct 3", 0C/ACF3). FF2 battle items come from each member's own item slots, not the bag.
 - Checks: the release ROM (boot, prologue) and test builds (battle 1 and the Grenade fight, the Items target
   window), strict checker 0 on Color, the plain Game Boy and SGB.
+
+### Owner, 2026-12-04 (last): appearance flashes, numbers, targeting, saves, the inn, battle ailments
+- **Shown a frame early (the owner's universal bug).** `vbl_done` is a sticky flag: a V-Blank that passed while a
+  screen loaded leaves it set, so the `wait_frame` meant to apply a new LCDC (`vb_lcdc`) returned at once and the
+  new screen was drawn under the old settings for a frame. The title showed the finished FANTASY II, then blanked
+  and slid in. `wait_vbl` now waits one more V-Blank when a switch is pending (core.s), for every screen that
+  switches this way. Checked frame by frame: the title's rows go up only after the switch.
+- **The party walked in twice.** `bs_open` slid the party to its places and `bs_walkin` then sent it back past
+  the edge and walked it in again. Now only `bs_walkin` brings it in; members who cannot move start at their place.
+- **Damage numbers on members** sit left of the sprite, right-aligned (FF1), with CRITICAL! right-aligned under
+  them. Before, they lay over the figure: on the plain Game Boy a sprite further left wins, so MISS and numbers
+  were cut by the member. Monsters' numbers are kept within the screen (btl4.s `b4_pop`, `b4_pcrit`).
+- **Targeting monsters by direction**: up / down / left / right go to the nearest monster that way on the screen
+  (the distance that way plus twice the distance across; a fight's back row left out; btl2.s `bs_tdir`). With none
+  that way, FF2's own steps: up / down through the list and to all, left / right to the members.
+- **Saving faded twice** (the redrawn file list, then the message): the list is now built under the message, one
+  fade (save.s, `scr_hold`).
+- **A loaded file started at sea**: nothing wrote the party's world position. FF2 copies $42, $27, $28 to $6018,
+  $6010, $6011 when saving (0F/DA8F); the save now does too. Files saved with earlier builds keep their old
+  position: save them again once.
+- **The inn**: FF2's inn event ($14) walks the party into the bed, tints the map blue for the night ($E8), gets up
+  and leaves the room (to the town): being sent outside is FF2's. Our night (fade, pause) ran before the walk, so
+  nothing happened in bed. It now runs at the script's $E8: fade to black, a pause, back in FF2's blue, then the
+  party gets up (evx.s `ev_night`).
+- **Battle ailments on the party lines**: only status 1 (Venom, Blind, ...) was named. The battle's own status 2
+  (Poison, Sleep, Silence, Paralysis, Confusion, Tiny) is named now too. FF2 cures those at a battle's end (the
+  poisoned member healed on the map is FF2's Poison; Venom stays). FF2 writes Poison, Silence, Paralysis, Confusion
+  and Forgot in narrow tiles ($D0-$EE) that are our narrow digits, so Poison read "01234"; they are spelt in our
+  letters at build time, Paralysis and Confusion as "Numb" and "Dazed" to fit (build.py `NARROW_WORDS`).

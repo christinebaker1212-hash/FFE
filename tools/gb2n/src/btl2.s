@@ -52,6 +52,13 @@ bs_gl:      ds 1            ; the results page's growth lines so far (1-3)
 section wram, $C5BA          ; (free)
 bs_itm:     ds 4            ; each member's item / weapon used this round ($FF none): its name on top
 
+section hram, $FFD8         ; (free) bs_tdir's search
+bt_dx:      ds 1
+bt_dy:      ds 1
+bt_dd:      ds 1
+bt_db:      ds 1
+bt_ds:      ds 1
+
 section bank BTL2_BANK, $4000
 ; ==== the battle's screen: the field fades out, everything is loaded with the LCD off, the monsters
 ; are shown, the battle's song, a fade in, the party comes in from the right
@@ -202,33 +209,7 @@ bs_open:    call bn_off                     ; (the field's place-name banner dow
             ld [tr_wh], a
             ld a, [gr_next]
             ld [gr_cur], a
-.in:        call wait_vbl                   ; the party comes in (2 px a frame)
-            ld c, 0
-            ld b, 0
-.im:        ld e, b
-            ld d, 0
-            ld hl, c_x
-            add hl, de
-            push hl
-            ld a, b
-            call bs_basex
-            pop hl
-            cp [hl]
-            jr z, .id
-            dec [hl]
-            dec [hl]
-            inc c
-.id:        inc b
-            ld a, b
-            cp 4
-            jr nz, .im
-            push bc
-            call bs_sprites
-            pop bc
-            ld a, c
-            and a
-            jr nz, .in
-            ret
+.in:        ret                             ; (the party comes in with bs_walkin, btl.s: once)
 
 ; ---- from ROM bank A: HL -> VRAM DE, BC bytes (a multiple of 16), the LCD on or off (16 at a time
 ; through bs_line + 16)
@@ -1645,8 +1626,15 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             add hl, de
             ld a, [hl]
             FAR UI_BANK, status_word
+            jr nz, .wd
+            ld a, [bs_i]                    ; (else the battle's own (status 2: Poison, Sleep, ...),
+            call ent                        ;   owner 2026-12-04: a poisoned member showed nothing)
+            ld de, 9
+            add hl, de
+            ld a, [hl]
+            FAR UI_BANK, status_word2
             jr z, .hp
-            push de
+.wd:        push de
             ld a, [bs_i]
             call ent
             ld de, $0A
@@ -2286,23 +2274,41 @@ bs_target:  ld [bs_tt], a
             bit 5, b
             jp nz, .left
             jr .loop
-.up:        call bs_tup
+.up:        ld d, 0                         ; (a single monster: the nearest one in the pressed
+            call bs_tdir                    ;   direction on the screen, owner 2026-12-04; none
+            jr nc, .loop                    ;   that way: FF2's own steps)
+            call bs_tup
             jr .loop
-.down:      call bs_tdown
+.down:      ld d, 1
+            call bs_tdir
+            jr nc, .loop
+            call bs_tdown
             jr .loop
-.right:     ld a, [bs_td]                   ; (A798)
+.right:     ld d, 3                         ; (none that way from a single monster: the members,
+            call bs_tdir                    ;   FF2's past the end)
+            jp nc, .loop
+            ld a, [bs_td]
+            bit 7, a
+            jr z, .toc0
+.rt2:       ld a, [bs_td]                   ; (A798)
             cp 6
             jr nc, .toc0
             add a, 2
             ld [bs_td], a
             call bs_mok0
-            jr c, .right
+            jr c, .rt2
             jr .loop
 .toc0:      xor a
             ld [bs_t0], a
             ld [bs_tc], a
             jr .loop
-.left:      ld a, [bs_td]                   ; (A7B3)
+.left:      ld d, 2
+            call bs_tdir
+            jp nc, .loop
+            ld a, [bs_td]
+            bit 7, a
+            jr z, .tocn
+.lt2:       ld a, [bs_td]                   ; (A7B3)
             bit 7, a
             jr nz, .tocn
             cp 2
@@ -2310,7 +2316,7 @@ bs_target:  ld [bs_tt], a
             sub 2
             ld [bs_td], a
             call bs_mtry
-            jr c, .left
+            jr c, .lt2
             jp .loop
 .tocn:      xor a
             ld [bs_t0], a
@@ -2560,6 +2566,118 @@ bs_tdown:   ld a, [bs_td]
             and a
             jr nz, bs_tdown
             ret
+; D = 0 up, 1 down, 2 left, 3 right: from the single monster bs_td to the nearest one that way on
+; the screen (picture middles in half cells; the distance that way + twice the distance across), a
+; fight's back row left out. NC: bs_td set; carry: none that way (or all monsters chosen)
+bs_tdir:    ld a, d
+            ldh [bt_dd], a
+            ld a, [bs_td]
+            bit 7, a
+            jr nz, .none
+            ld e, a
+            call .mid                       ; B, C = its middle
+            ld a, b
+            ldh [bt_dx], a
+            ld a, c
+            ldh [bt_dy], a
+            ld a, $FF
+            ldh [bt_db], a                  ; (the best distance so far)
+            ldh [bt_ds], a                  ; (its slot)
+            ld e, 7
+.sl:        ld a, [bs_td]
+            cp e
+            jr z, .nx
+            ld d, 0
+            ld hl, b_slot
+            add hl, de
+            ld a, [hl]
+            cp $FF
+            jr z, .nx
+            ld a, [bs_te]
+            and a
+            jr z, .ok
+            ld hl, b_rowf
+            add hl, de
+            ld a, [hl]
+            and a
+            jr nz, .nx
+.ok:        call .mid
+            ldh a, [bt_dx]                  ; B = dx, C = dy (signed: this one less the first)
+            ld d, a
+            ld a, b
+            sub d
+            ld b, a
+            ldh a, [bt_dy]
+            ld d, a
+            ld a, c
+            sub d
+            ld c, a
+            ldh a, [bt_dd]                  ; -> B = that way, C = across (left / right: as
+            cp 2                            ;   they are)
+            jr nc, .h
+            ld a, b                         ; (up / down: B = dy, C = dx)
+            ld b, c
+            ld c, a
+.h:         ldh a, [bt_dd]
+            and 1
+            jr nz, .p
+            xor a                           ; (up / left: that way is negative)
+            sub b
+            ld b, a
+.p:         ld a, b
+            and a
+            jr z, .nx
+            bit 7, a
+            jr nz, .nx
+            ld a, c                         ; |across| x 2 + that way
+            bit 7, a
+            jr z, .ab
+            cpl
+            inc a
+.ab:        add a, a
+            jr c, .nx
+            add a, b
+            jr c, .nx
+            ld b, a
+            ldh a, [bt_db]
+            cp b
+            jr c, .nx
+            jr z, .nx
+            ld a, b
+            ldh [bt_db], a
+            ld a, e
+            ldh [bt_ds], a
+.nx:        dec e
+            bit 7, e
+            jr z, .sl
+            ldh a, [bt_ds]
+            cp $FF
+            jr z, .none
+            ld [bs_td], a
+            and a
+            ret
+.none:      scf
+            ret
+; E = slot -> B = 2 b_x + b_w, C = 2 b_y + b_h (its picture's middle in half cells); D = 0, E kept
+.mid:       ld d, 0
+            ld hl, b_x
+            add hl, de
+            ld a, [hl]
+            add a, a
+            ld hl, b_w
+            add hl, de
+            add a, [hl]
+            ld b, a
+            ld hl, b_y
+            add hl, de
+            ld a, [hl]
+            add a, a
+            ld hl, b_h
+            add hl, de
+            add a, [hl]
+            ld c, a
+            ret
+
 ; bs_td: carry when no monster there or (fighting) in the back row
 bs_mtry:    ld a, [bs_td]
             ld e, a
@@ -3439,7 +3557,7 @@ bs_walkin:  xor a
             ld [bb_dn], a
             ld b, a
 .i:         call bs_canmv
-            jr nz, .n
+            jr nz, .p
             ld e, b
             ld d, 0
             ld hl, c_x
@@ -3449,6 +3567,16 @@ bs_walkin:  xor a
             add a, a
             add a, a
             add a, 160
+            ld [hl], a
+            jr .n
+.p:         ld a, b                         ; (one who cannot move: at its place from the start)
+            push bc
+            call bs_basex
+            pop bc
+            ld e, b
+            ld d, 0
+            ld hl, c_x
+            add hl, de
             ld [hl], a
 .n:         inc b
             ld a, b

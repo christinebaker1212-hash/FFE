@@ -785,14 +785,41 @@ b4_pop:     ld [pop_k], a
 .n:         ld [pop_n], a
 .lab:       ld a, [z_27]                    ; the place: a member's sprite (16 x 24), a monster's box
             call b4_place                   ; -> B = centre x, C = y
-            ld a, [pop_n]                   ; the first letter's x: the centre - 3 per letter
+            ld a, [z_27]                    ; a member: left of its sprite, right-aligned, nothing
+            cp 4                            ;   over the figure (FF1; the plain Game Boy shows the
+            jr nc, .nm                      ;   sprite further left in front, owner 2026-12-04)
+            ld a, [pop_n]                   ; x = centre - 10 - 6 per letter
+            ld e, a
+            add a, a
+            add a, e
+            add a, a
+            add a, 10
+            ld e, a
+            ld a, b
+            sub e
+            jr nc, .nx
+            xor a
+            jr .nx
+.nm:        ld a, [pop_n]                   ; a monster: the centre - 3 per letter, in the screen
             ld e, a
             add a, a
             add a, e
             ld e, a
             ld a, b
             sub e
-            ld [pop_x], a
+            jr nc, .nm1
+            xor a
+.nm1:       ld d, a
+            ld a, e
+            add a, e
+            add a, 2
+            ld e, a
+            ld a, 160
+            sub e
+            cp d
+            jr c, .nx
+            ld a, d
+.nx:        ld [pop_x], a
             ld a, c
             ld [pop_y], a
             xor a                           ; the hits label: over the attacker, in the screen
@@ -1027,7 +1054,22 @@ b4_pcrit:   ld a, [pop_lb]
             sub [hl]
             add a, 10
             ld d, a
-            ld a, [pop_n]                   ; the number's centre: x + 3 per digit
+            ld a, [z_27]                    ; (a member's: right-aligned with the number, left of
+            cp 4                            ;   the sprite)
+            jr nc, .um
+            ld a, [pop_n]                   ; x + 6 per digit - 46
+            ld c, a
+            add a, a
+            add a, c
+            add a, a
+            ld e, a
+            ld a, [pop_x]
+            add a, e
+            sub 46
+            jr nc, .x1
+            xor a
+            jr .x1
+.um:        ld a, [pop_n]                   ; the number's centre: x + 3 per digit
             ld c, a
             add a, a
             add a, c

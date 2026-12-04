@@ -229,6 +229,11 @@ pick_member: ld a, [mm_mem]
 
 ; A = status byte ($6101) -> D = FF2's word for its first ailment (dead $FD, stone $FC, toad $FB,
 ; forgot $FA, curse $F9, venom $F8, blind $F7); Z when none
+; status 2 (the battle's own: confuse, paralysis, tiny, mute, sleep, poison) -> D = $F5 .. $F0
+status_word2: and $FC
+            ret z
+            ld d, $F5
+            jr status_word.l
 status_word: and $FE
             ret z
             ld d, $FD

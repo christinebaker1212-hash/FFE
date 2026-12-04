@@ -125,6 +125,12 @@ def ff2_codes(s, enc):
     return bytes(enc.get(ch, 0xFF) for ch in s)
 
 
+# FF2's status words drawn in its narrow tiles (Poison, Silence, Paralysis, Confusion, Forgot): the codes
+# $D0-$EE are our narrow digits, so these are spelt in our letters (owner 2026-12-04: Poison showed
+# as 01234); Paralysis and Confusion as short forms (about 29 pixels on the battle's party lines)
+NARROW_WORDS = {0xF0: 'Poison', 0xF2: 'Silence', 0xF4: 'Numb', 0xF5: 'Dazed', 0xFA: 'Forgot'}
+
+
 def sys_words(rom):
     """FF2's system text (bank 10 pointers $8400: messages 0-$4F, status words and handedness $F0-$FF)
     in its letter codes, at $6000 in the names bank: index (256 x 2), strings ending in 0 (codes kept:
@@ -147,6 +153,9 @@ def sys_words(rom):
         if i == 0x2A:                             # ('Save complete!': the Game Boy needs no RESET
             bang = encoder()['!']                 #   button advice)
             if bang in t: t = t[:t.index(bang) + 1]
+        if i in NARROW_WORDS:                     # (FF2's status words in its narrow tiles $D0-$EE,
+            enc = encoder()                       #   our narrow digits here: spelt in our letters,
+            t = bytes(enc[ch] for ch in NARROW_WORDS[i])  # short enough for the party lines)
         if i == 0x28:                             # (each of its lines on its own)
             t = b'\x01'.join(rewrap(l.strip(b'\xff'), 18) for l in t.split(b'\x01'))
         elif i < 0x50: t = rewrap(t, 18)

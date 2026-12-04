@@ -668,6 +668,16 @@ wait_vbl:   ldh a, [rLCDC]                  ; (FF1's wait: HALT with interrupts 
             jr .w
 .got:       xor a
             ld [vbl_done], a
+            ld a, [vb_lcdc]                 ; (a screen switch pending (vb_lcdc): the V-Blank that
+            and a                           ;   set vbl_done came before it, so one more: the old
+            ret z                           ;   screen never shows what is drawn for the new one;
+.w2:        ld a, [vbl_done]                ;   owner 2026-12-04, the title shown for a frame)
+            and a
+            jr nz, .g2
+            halt
+            jr .w2
+.g2:        xor a
+            ld [vbl_done], a
             ret
 
 ; ---- the Color: B blocks of 16 bytes HL -> DE by general DMA, 8 blocks at a time in V-Blank (LY

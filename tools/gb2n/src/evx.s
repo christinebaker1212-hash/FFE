@@ -370,7 +370,7 @@ ev_cmdx:    cp 1
 .n2:        cp 3
             jr z, ev_tint
             cp 8
-            jr z, ev_tint
+            jr z, ev_night
             cp 4
             jr nz, .n4
             ld b, 64                        ; $E4: people dance (03/AD28): they move a while
@@ -403,6 +403,41 @@ ev_cmdx:    cp 1
             pop bc
             dec b
             jr nz, .l9
+            ret
+; $E8: the inn's night (its only use, event $14, the party in bed): the screen fades to black, a
+; pause, back in FF2's blue; then the party gets up and leaves (owner 2026-12-04: the night came
+; before the walk to the bed, nothing happened in it)
+ev_night:   ld a, [fade_lv]
+.o:         inc a
+            push af
+            ld [fade_lv], a
+            call pal_upd
+            ld b, 4
+            call ev_vb
+            pop af
+            cp 4
+            jr c, .o
+            ld b, 60
+            call ev_vb
+            ld a, 8
+            call ev_tint
+            ld a, 3
+.i:         push af
+            ld [fade_lv], a
+            call pal_upd
+            ld b, 4
+            call ev_vb
+            pop af
+            dec a
+            cp $FF
+            jr nz, .i
+            ret
+; B V-Blanks
+ev_vb:      push bc
+            call wait_vbl
+            pop bc
+            dec b
+            jr nz, ev_vb
             ret
 ; $E3 red, $E8 blue (0F/DCE3): the map's colours (BG palettes 0-3) as shades of red / blue on the
 ; Color, until the map loads again; the plain Game Boy: its shades stay
