@@ -42,9 +42,9 @@ def gb(t, remap=(0, 1, 2, 3)):
     return bytes(out)
 
 
-# the gold colours (RGB555, before the LCD colour mode): the frame's band, the line and the letters
-GOLD_BAND = (21, 13, 3)
-GOLD_LINE = (31, 27, 13)
+# the gold colour (RGB555, before the LCD colour mode): the frame's band only; its lines and the letters
+# stay white (colour 3, shared with every white element; owner, 2026-12-05)
+GOLD_BAND = (27, 19, 5)
 
 
 def rgb555(c): return c[0] | c[1] << 5 | c[2] << 10
@@ -67,5 +67,5 @@ def source():
     import text
     rg = ('RING_ID = %d\nRING_OBJ = $%02X\nsection bank 107, $7700\nrg_t1:\n' % (RING_ID, RING_OBJ) + db(text.encode_dialogue(RING_T1)) +
           'rg_t2:\n' + db(text.encode_dialogue(RING_T2)))
-    return (rg + 'GS_BAND = $%04X\nGS_LINE = $%04X\n' % (rgb555(GOLD_BAND), rgb555(GOLD_LINE)) +
+    return (rg + 'GS_BAND = $%04X\n' % rgb555(GOLD_BAND) +
             'section bank 107, $6E40\ngs_tcgb:\n' + db(cgb) + 'gs_tdmg:\n' + db(dmg))

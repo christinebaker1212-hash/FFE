@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-03: statues, Game Style text, title)
+# GB port status (last updated 2026-12-05: Gold windows keep white letters)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1486,6 +1486,7 @@ Then (item 82): Phoenix Down revives in battle as in Dawn of Souls (1 HP, its ow
 Then (item 83): the shrine statues centred on their doors (Earthgift's Lich was 4 px right) and 4 px lower so they cover
 the doors; the Game Style descriptions rewritten short (headline, the differences, a Config footer); no "Bestiary
 Complete" on the title (the gold SGB border stays).
+Then (item 84): Gold windows gild only the frame's band; letters and frame lines stay white.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

@@ -1322,7 +1322,8 @@ one reaches parity, so the owner can keep playing).
       $C8, the Color at single speed while printing), the title's "Bestiary Complete" and the SGB border in gold
       (region 9), the Collector's Ring (armour 71: defence 6, resists Stone) from Cornelia's greeter (object $36,
       talk kind 0: FF1's kind 0 was nobody's).
-    - Gold windows: on the Color the windows' band and line and the letters gold (gs_wpal in opt_wpal); on the plain
+    - Gold windows: on the Color the windows' frame band gold (gs_wpal in opt_wpal; its lines and the letters stay
+      white since item 84); on the plain
       Game Boy the menus' frame ornate (scr_dmgp2, moved out of bank 0: it lays the frame tiles while a screen opens).
     - Arena (Extras, a good save file and a monster met): the file screen, then the Bestiary's list as the picker
       (both pages); the file's party reloaded before every fight; no reward (ar_on: bt_vchk), no game over, no ending
@@ -1472,3 +1473,11 @@ one reaches parity, so the owner can keep playing).
       Spells use MP. / B Button to dash. / Smarter targeting." (the Color adds "Shaded windows."); both end "Change these
       later in Config." Checked on Color and DMG.
     - Title: the "Bestiary Complete" row is gone (`tt_best` returns at once); the gold SGB border stays as the reward.
+84. Owner (2026-12-05): "The gold window color bestiary reward is changing the border, but changes the white text from
+    white. Keep elements that would be white properly white."
+    - Window palette 7's colour 3 is shared by the letters and the frame's lines, so Gold windows made both gold. Now
+      `gs_wpal` sets only colour 1 (the frame's band) to gold, a little brighter (`cert.GOLD_BAND` = 27, 19, 5); colour 3
+      stays FF1's white, so letters, the frame's lines and the certificate's text are white. GOLD_LINE removed. Checked
+      in SameBoy on the Color (party screen with the style on and off); the plain Game Boy / SGB never used the colours.
+    - Also looked for the owner's one-frame flash of the finished title before its slide: not seen on this build (Color,
+      every frame from the prologue's fade-out to the menu); the owner closed it (seen on other branches).

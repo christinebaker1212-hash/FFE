@@ -1048,8 +1048,9 @@ ttl_wdef:   call gs_load                    ; (the Gold windows style: extras.s,
             jp opt_wpal
 
 section bank 99, $6A70                      ; (free space)
-; the Gold windows (owner, 2026-11-29: the Bestiary completed): the frame's band and line and the
-; letters in gold (cert.py), on the Color; the certificate shows them always (cf_frm)
+; the Gold windows (owner, 2026-11-29: the Bestiary completed): the frame's band in gold (cert.py), on
+; the Color; colour 3 stays white (owner, 2026-12-05: the letters and the frame's lines keep their white);
+; the certificate shows them always (cf_frm)
 gs_wpal:    ld a, [gs_on]
             ld hl, cf_frm
             or [hl]
@@ -1058,10 +1059,6 @@ gs_wpal:    ld a, [gs_on]
             ld [win_pal + 2], a
             ld a, high(GS_BAND)
             ld [win_pal + 3], a
-            ld a, low(GS_LINE)
-            ld [win_pal + 6], a
-            ld a, high(GS_LINE)
-            ld [win_pal + 7], a
             jp wp_dark
 ; gs_on from cart RAM bank 1 (GS_RAM: "GS", the flag, the flag xor $A5; Lot Check: on only meanwhile)
 gs_load:    ld a, $0A
