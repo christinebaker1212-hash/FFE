@@ -1153,3 +1153,39 @@ of tools/gbn) compared with FF2 item by item:
   every key-item follow-up, all chests and exits, all 254 battles, the ending.
 - Known, not blocking: FF2 draws the Dreadnought flying (launch, docking, explosion: 03/A5B8, A62F, A71B) with
   sprites; the GB shows these three as screen shakes (switches and positions as FF2's).
+
+### Owner, 2026-12-05: Extras, Bestiary, Config as FF1's (its latest branch)
+- Owner: "make the options, Bestiary, everything in the extras menu identical to its appearance in FF1 on the
+  latest branch - that includes the reward appearance like the gold windows." Reference: FF1's
+  `tools/gbn/src/extras.s` / `loc.s` on `claude/compassionate-bell-bo3yq2`, its screens captured side by side.
+  FF2's own letters and window frame stay (the approved mock-up design); layouts, contents, availability and page
+  structure follow FF1.
+- **Extras** (`src/best.s`, RAM `src/extras.s`): FF1's list (header window with the gold title, Sound Test,
+  Bestiary, then Certificate / Arena / Boss Rush once earned) and FF1's Sound Test page. The Codes and Rewards
+  entries are gone, as in FF1: the codes live in Config's Game page, the reward is given in the world.
+- **Bestiary**: FF1's list (title and count, thirteen a page) and FF1's entry page: the monster's picture from the
+  user's ROM (`best.pictures`, bank BPIC_BANK, loaded into tiles above the text's at `vw_cap`, its palettes into
+  BG 4-5 on the Color, `bp_hook`), small monsters beside a stats window (HP, MP, Attack, Defense, Evade, M.Def),
+  large ones (bosses, the Emperor) over a one-window summary (HP, Attack); Weak / Resist / Absorb below. Left /
+  Right step through the monsters met, A opens the detail pages (FF1's header + body windows; FF2's Strategy
+  pages with their heading), B back to the list.
+- **Certificate** (every monster met): FF1's layout (the party's names, the time, the gold frame); SELECT switches
+  the Gold windows on / off (the frame swap of the earlier entry, every window); A asks for the Game Boy Printer
+  ("not connected", as FF1 without one).
+- **The reward in the world** (FF1's Collector's Ring from Cornelia's greeter): once the Bestiary is complete, an
+  Altair townsperson by the entrance (person $66, always there) gives FF2's Ribbon (`rb_talk`, best.s; the words
+  are a new system message, `dtext.GIFT_MSG`); a full bag: FF2's "can't carry any more" message, given next time.
+- **Config** (`src/cfg.s`, its own bank CFG_BANK 66; `src/config.s` keeps the colours, volume and cursor memory in
+  bank 1): FF1's pages. Config: Battle Speed, Text Speed, Volume, Controls ▸, Window ▸ (the Color), Game ▸ (once
+  the Sound Test code is in). Controls: B Dash, Cursor (Remember / Reset), Auto Retarget. Window: Window Red /
+  Green / Blue, Gradient, LCD (after the Konami Code), Return to Default (window colour, gradient, LCD). Game:
+  Gil (Normal / 2X / 4X / 8X), Growth (Normal / 2X / 4X), No Encounters. FF1's look: the page's name in gold in
+  the header, Title Case labels from row 5, white values at the right, a ▸ glyph (`gfx.PAGE_ARROW`) for pages;
+  A or Right opens a page, B returns with the hand on it, B on Config leaves. New for FF2: Volume (master volume,
+  NR50, kept as ext_page + 15 = steps below full; applied by `cf_vol` on every screen build and when a file or
+  the suspend point loads) and B Dash (CF_FLAGS bit 3 stops the field's dash). Not taken: FF1's Modern MP (FF2
+  has no charges) and the plain Game Boy's Window Black / White (FF2's portraits share those shades): on the plain
+  Game Boy / SGB there is no Window page, as on FF1's SGB.
+- Checked on Color, plain Game Boy and SGB: every page, page in / out, each setting changed, Return to Default, the
+  codes, Volume in NR50, the Ribbon given once; strict checker 0 on all three (Config tour, Extras / Bestiary tour);
+  `rammap.py` 0 overlaps.

@@ -66,6 +66,7 @@ t_boot:     call t_logo                     ; SquareSoft (the FF I-II cartridge'
             jr nc, t_menu
             FAR UI_BANK, fade_out           ; (the gradient off, dark: as the menus leave)
             FAR UI_BANK, sus_load           ; the game as it was
+            FAR UI_BANK, cf_vol
             call rec_mend
             xor a
             ld [f_ev], a
@@ -417,6 +418,7 @@ t_new:      ld hl, save_page                ; (00/8AE0 -> $6000, 00/8AC0 -> $604
 
 ; a loaded file onto the world map where it was saved ($6010, $6011; vehicle $6018)
 t_world:    FAR UI_BANK, fade_out           ; (the gradient off, dark: as the menus leave)
+            FAR UI_BANK, cf_vol             ; (the file's Volume)
             ld a, [save_page + $10]
             ld [f_x], a
             ld a, [save_page + $11]

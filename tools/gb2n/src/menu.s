@@ -63,7 +63,9 @@ menu_main:  ld a, 1
             jr .re
 .no:        cp 6                            ; Config
             jr nz, .nc
-            call config_run
+            call fcall
+            db CFG_BANK
+            dw config_go
             jr .re
 .nc:        cp 7                            ; Save
             jr nz, .ns

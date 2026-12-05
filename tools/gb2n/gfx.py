@@ -22,6 +22,8 @@ T_BLANK = 0xFF              # window inside (colour 2)
 ICON_LO, ICON_HI = 0x6E, 0x7B
 ARROW = 0xC7                # our arrow (battle messages: attacker > target)
 ARROW_ROWS = ['', '   #', '    #', '######', '    #', '   #', '', '']
+PAGE_ARROW = 0xC8           # a page's arrow (Config: FF1's triangle after Controls / Window / Game)
+PAGE_ROWS = ['#', '##', '###', '####', '###', '##', '#', '']
 # narrow digits (3 pixels wide, 4 apart) and slash for the battle's party window: its name, HP current /
 # maximum and MP in fixed columns (FF2's HP reaches 9999); a figure space (a digit's width, no ink) that
 # pads a maximum to four digits so 'current/maximum' keeps its slash in place on every row
@@ -84,6 +86,10 @@ def glyphs(rom, enc):
                 for r, row in enumerate(ARROW_ROWS):
                     rows[r] = sum(0x80 >> x for x, v in enumerate(row) if v == '#')
                 w = 6
+            elif c == PAGE_ARROW:
+                for r, row in enumerate(PAGE_ROWS):
+                    rows[r] = sum(0x80 >> x for x, v in enumerate(row) if v == '#')
+                w = 4
             elif N_DIGIT0 <= c <= N_SLASH:
                 g = N_SLASH_ROWS if c == N_SLASH else N_DIGITS[c - N_DIGIT0]
                 for r, row in enumerate(g):

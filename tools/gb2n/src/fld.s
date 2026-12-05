@@ -979,6 +979,9 @@ fld_step:   ld a, [f_x]
             ld a, [pad]
             bit 1, a
             jr z, .s1
+            ld a, [ext_page]                ; (Config's B Dash: off with bit 3)
+            bit 3, a
+            jr nz, .s1
             ld a, [f_wld]
             and a
             jr z, .ds

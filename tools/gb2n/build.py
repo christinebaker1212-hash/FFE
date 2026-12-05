@@ -45,6 +45,7 @@ ROM_BANKS = 256                                       # 4 MB on MBC5, as FF1 (ow
 PIC_BANK = 100                                        # the Bestiary's pictures (9 banks)
 TT_BANK = 60                                          # the title screen's art (tools/gbtitle)
 RF_BANK = 63                                          # the towns' reflection (src/refl.s)
+CFG_BANK = 66                                         # Config's pages (src/cfg.s)
 WA_CGB, WA_DMG = 61, 62                               # the world map's water: copy lists, the routine at $7C00
 asm_sm83.PROTECT_RAM[:] = [(0xD000, 0xD2FF)]          # FF2's save page: only its own section
 
@@ -339,6 +340,7 @@ def main():
     fxb = fnext + 10                                           # the attack animations (src/fx.s)
     shopb = fnext + 11                                         # shops, the inn, the ferries (src/shop.s)
     fnext += 12
+    cfgb = CFG_BANK                                            # Config's pages (src/cfg.s)
     import strategy                                            # the Bestiary's data / Strategy pages
     strb = fnext
     for b, blob in strategy.bank_data(rom, encoder(), strb, ROM_BANKS - strb).items():
@@ -349,13 +351,13 @@ def main():
     for k, blob in enumerate(best.pictures(rom, best.arena_ids(rom))):
         fbanks[picb + k] = bytearray(blob)
     consts.update(BPIC_BANK=picb)
-    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb)
+    consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb, CFG_BANK=cfgb)
     gift = [e['id'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json'))) if e['en'] == 'Ribbon']
     consts.update(GIFT_ITEM=gift[0] if gift else 0)             # (the Bestiary's gift: FF2's Ribbon)
     consts.update(GIFT_MSG=dtext.GIFT_MSG, GREET_NPC=0x66)     # (Altair's townsperson by the entrance, always there: best.s rb_talk)
     consts.update(btldata.FXG)
     consts.update(trans.consts(), TR_BANK=PROPS)                # the encounter transition (trans.py, src/trans.s)
-    consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
+    consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW, PAGE_ARROW=gfx.PAGE_ARROW,
                   BTL_BANK=BTL, BTL2_BANK=BTL2, BTL3_BANK=BTL3, BTL4_BANK=BTL4, BTL5_BANK=BTL5, OL_BANK=OL, TITLE_BANK=TITLE, VEH_BANK=VEH)
     consts.update(btldata.BX)
     consts.update(btldata.BT)
@@ -394,7 +396,7 @@ def main():
     src += open(os.path.join(HERE, 'src', 'fld.s')).read() + '\n'
     src += open(os.path.join(HERE, 'src', 'talk.s')).read() + '\n'
     src += bank1_source(['ui.s', 'menu.s', 'status.s', 'magic.s', 'items.s', 'rules.s', 'equip.s', 'order.s', 'words.s', 'config.s', 'grad.s', 'save.s', 'extras.s', 'dlg.s'])
-    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'btl5.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s', 'trans.s', 'ol.s'):
+    for f in ('btl0.s', 'btl.s', 'shop.s', 'btl2.s', 'btl3.s', 'btl4.s', 'btl5.s', 'title.s', 'veh.s', 'sgb.s', 'best.s', 'evx.s', 'fx.s', 'refl.s', 'trans.s', 'ol.s', 'cfg.s'):
         src += open(os.path.join(HERE, 'src', f)).read() + '\n'
     src += title_source(widths, rom)
     fx = rom.bank(15)                                          # vehicles' frames (0F/E31F, E36F, E3AF)
