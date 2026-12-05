@@ -1264,3 +1264,22 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   choice), the name from cell 10 and the HP right-aligned to cell 19 from cell 15, or 14 when the HP is 33 px or more
   (`bv_wid`). Both numbers now have their 1-px gaps at every HP; only a name of six wide letters ("MMMMMM", 35 px) beside a
   four-digit HP loses gaps, in the name. The left window keeps its 10 columns (monster names reach 79 px).
+
+### 2026-12-05, playthrough sweep (continued): the Salamander to Saronia
+- Played on with the scratch bot (never committed) from the Dwarf's Horn: the Salamander, the Living Forest, the Gear of
+  Time, the Enterprise's flight, the descent off the floating continent (metatile $64 on world 0 -> world 2 / 3 at
+  (32,222), `veh.s .air`), the flooded world's ship and Elia (item select: a Potion on npc 02, event 96), the Water Cave
+  and Kraken (battle 67), the surface rising, Goldor's manor (Magic Key on the locked door: event B2; battle 68, the chain
+  let go), sailing world 3, the Enterprise shot down over Saronia (trigger 11, event 25), Alus joining (map 76, event 53),
+  and the castle scene with Garuda (event 9E, battle 69). Checked, not faults: the Enterprise's white / orange sprite is
+  the same tiles and palette on every world (it only shows less over Saronia's white castle); disembarking onto an
+  entrance does not enter it (3E/C5B5), FF3's statues on world 3 reset the game by design ($D8) when walked through early.
+- Fixed: event party steps one short after a repeat. FF3 clears the buttons ($20) at the start of every event command it
+  runs (3B/A067), but the frame that reads a $FE n repeat runs none (fix:D247), so the last step's direction is used once
+  more there: "C3 FE 0E" walks 15 tiles, not 14. Saronia's throne scene relies on it: the 15th step lands on the tower
+  door, map 23 loads mid-event and the script goes on there with map 23's people (the king appears in slot 0). With 14
+  steps the party stopped below the door, the second C3 entered the tower late, and the king's walk waited forever on a
+  hidden object. `event.s ev_step .exec` now clears `ev_pad` per command run (and `ev_start`), `main.s` no longer clears
+  it per frame. Checked against the NES itself (cynes, `build/ff3/cave.state` with the native build's save block
+  poked in, map 22 entered by a poked entrance): the party's and the king's positions match frame for frame through the
+  king's room to the battle.

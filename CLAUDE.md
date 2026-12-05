@@ -270,6 +270,9 @@ sprite reloaded after every menu (it showed menu leftovers); Mini on all opens t
 (Antidote to the sick man), the hidden road, the Nepto temple, the Giant Rat, the Fang of Water, the Enterprise, the Toad pools, Gutsco and the
 Crystal of Fire, the Dwarf's Horn play. Details:
 `docs/ff3-native.md`.
+FF3, 2026-12-05 (later): the sweep on to Saronia (Salamander, Living Forest, Gear of Time, the descent, Elia, Kraken, Goldor,
+the Enterprise shot down, Alus, Garuda); fixed event party steps after a $FE repeat (FF3 keeps the last direction for the
+fetch frame: Saronia's throne scene walks onto the tower door and goes on in the king's room; checked against the NES).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

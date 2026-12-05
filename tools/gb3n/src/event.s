@@ -356,6 +356,7 @@ ev_start:   ld l, a
             xor a
             ld [ev_rep], a
             ld [ev_w75], a
+            ld [ev_pad], a
             ret
 
 ; one command (fix:D219): $FE n repeats the next command n times; $E4-$FC take a parameter
@@ -405,8 +406,10 @@ ev_step:    ld a, [ev_rep]
             ret nc
             inc [hl]
             ret
-.exec:      ld a, [ev_cmd]
-            cp $C0
+.exec:      xor a                           ; (3B/A067: every command run clears the buttons, $20;
+            ld [ev_pad], a                  ;   a $FE fetch runs none, so the last step repeats once
+            ld a, [ev_cmd]                  ;   more there - Saronia's throne scene walks onto the
+            cp $C0                          ;   tower door that way, fix:D247)
             jp c, ev_npc_cmd
             cp $D0
             jp c, ev_pl_cmd

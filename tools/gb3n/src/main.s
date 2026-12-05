@@ -447,11 +447,9 @@ main:       call wa_vbl                     ; (the frame wait, the world maps' w
 .nt:        ld a, [ev_on]                   ;   an event: one command, its party moves only
             and a
             jr z, .inp
-            call ev_step
-            ld a, [ev_pad]
+            call ev_step                    ; (ev_pad: the last command's step, kept through a $FE
+            ld a, [ev_pad]                  ;   fetch frame as FF3's $20 - ev_step)
             ld [mpad], a
-            xor a
-            ld [ev_pad], a
             jr .mv
 .inp:       ld a, [cut_req]                 ;   a cutscene pending (fix:E2F8)
             and a
