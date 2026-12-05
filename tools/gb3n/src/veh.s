@@ -535,14 +535,28 @@ veh_parked: ld hl, oam_buf + 4 * 36
             ld hl, ppx
             ld a, $20
             jr .drawh
-.np:        ld a, [GS + $20]
-            ld c, a
-            and 1
-            jr nz, .nau
-            ld a, c
-            and $20
-            jr nz, .air
-            ld a, [VEH]                     ; the ship (not while on it or the Enterprise)
+.np:        ld a, [GS + $20]                ; the Nautilus (3E/DB09: $6020 bit 0, not aboard,
+            and 1                           ;   $6000 set)
+            jr z, .na
+            ld a, [VEH]
+            cp 5
+            jr z, .na
+            ld a, [GS + $00]
+            and a
+            jr nz, .ap
+.na:        ld a, [GS + $20]                ; the airship (3E/DB2F: $6020 bit 6, not aboard, its
+            bit 6, a                        ;   world); with bit 6 set there is no ship (3E/DAD4:
+            jr z, .sh                       ;   LSR / AND #$20 tests bit 6 - read as bit 5 here
+            ld a, [VEH]                     ;   before, which hid Saronia's airship)
+            cp 6
+            ret z
+            call .world
+            ret nz
+            jr .ap
+.sh:        ld a, [GS + $20]                ; the ship (3E/DAD4: no Nautilus, not on it or the
+            and 1                           ;   Enterprise, its world, $6000 set)
+            ret nz
+            ld a, [VEH]
             cp 3
             ret z
             cp 4
@@ -555,21 +569,6 @@ veh_parked: ld hl, oam_buf + 4 * 36
             ld e, 0
             ld a, $50
             jr .draw
-.nau:       ld a, [VEH]                     ; (3E/DB09)
-            cp 5
-            ret z
-            ld a, [GS + $00]
-            and a
-            ret z
-            jr .ap
-.air:       ld a, c                         ; (3E/DB2F)
-            and $40
-            ret z
-            ld a, [VEH]
-            cp 6
-            ret z
-            call .world
-            ret nz
 .ap:        ld e, $10
             ld a, $68
 .draw:      ld hl, GS + $01
