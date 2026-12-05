@@ -651,17 +651,9 @@ ev_pl_cmd:  and $0F
             jr z, .hd6
             cp $0E
             ret nz
-            xor a                           ; CE: off the vehicle, the Invincible left here
-            ld [GS + $0F], a
-            ld a, [cur_world]
-            ld [GS + $07], a
-            ld a, [px]
-            ld [GS + $05], a
-            ld a, [py]
-            ld [GS + $06], a
-            ld a, 1
-            ld [GS + $04], a
-            ret
+            ld a, CODE10                    ; CE: off the vehicle, the Invincible left here (vehx.s)
+            ld hl, veh_ceoff
+            jp far_call
 .sh7:       ld hl, pl_hide
             res 7, [hl]
             ret

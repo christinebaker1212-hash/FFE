@@ -97,6 +97,33 @@ veh_5f:     ld a, [px]
             jp z, veh_inv
             set 7, [hl]
             jp veh_inv
+; 3B/A199 event $CE: off the vehicle, the Invincible parked at the world position ($27 / $28: on a map
+; that is the map stack's first entry, the world tile the party went in from)
+veh_ceoff:  xor a
+            ld [GS + $0F], a
+            ld a, [cur_world]
+            ld [GS + $07], a
+            ld a, [px]
+            ld b, a
+            ld a, [py]
+            ld c, a
+            ldh a, [is_world]
+            and a
+            jr nz, .w
+            ld a, [stk_n]
+            and a
+            jr z, .w
+            ld a, [stack + 2]
+            ld b, a
+            ld a, [stack + 3]
+            ld c, a
+.w:         ld a, b
+            ld [GS + $05], a
+            ld a, c
+            ld [GS + $06], a
+            ld a, 1
+            ld [GS + $04], a
+            ret
 ; the party sinks into the airship standing at its tile (FF1's [61]): 16 frames, the airship in front
 ; (its sprites swapped into OAM 0-3), the party's lower half hidden for 8, then all of it for 8
 veh_sink:   ld c, 16
