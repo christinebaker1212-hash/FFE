@@ -1222,3 +1222,8 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     battle's reload); the prologue / epilogue's return (`event.s cut_go`, also 3F/E7F8) sets it too.
   - Bank 0 room: the $D9 / $DE / $DF event commands moved to CODE10 behind rst $30 stubs (test builds had overflowed
     bank 0 by the 17 bytes of the test hooks since the triggers' stubs).
+  - **The canoe never moved** (since 2026-11-29): `veh.s veh_step` compared the vehicle with 3 for the ship's blocks and
+    then returned `ret c` for every other vehicle with the compare's borrow still set (canoe = 2 < 3), so every canoe step
+    was refused. The ship's check now runs only for the ship; no other `cp` / `ret c` pair of this kind in the engine.
+  - Then: Sasune (Cid joins), Takka's ram (switch $14), the canoe across the lake, the airship blasting the boulder
+    (event $11), Canaan (Cid leaves, event $34) and the giant bird to Dragon's Peak (world trigger 2, map 92) all play.
