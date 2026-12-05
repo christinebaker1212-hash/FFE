@@ -997,6 +997,7 @@ bs_art:     ld a, b
             ld de, $8920
             ld bc, $6E0
             call memcpy
+            call bs_wht
             ldh a, [is_cgb]
             and a
             jr nz, .pal
@@ -1196,6 +1197,30 @@ bs_bp:      ld l, a
             pop hl
             dec b
             jr nz, .c
+            ret
+; the picture's tiles ($8920, LCD off) on Options' White windows (DMG, not the SGB): scr_dmgp2's BGP
+; shows value v as shade 3 - v, so the black battlefield (3) is the white window and the enemy's
+; values 0 / 1 / 2 become 2 / 1 / 0: one shade darker than in battle, none lost in the white
+; (a row's bits: lo kept, hi = not (lo xor hi))
+bs_wht:     ldh a, [is_cgb]
+            and a
+            ret nz
+            ld a, [sgb_on]
+            and a
+            ret nz
+            ld a, [opt_dmgw]
+            and a
+            ret z
+            ld hl, $8920
+            ld bc, $6E0 / 2
+.r:         ld a, [hl+]
+            xor [hl]
+            cpl
+            ld [hl+], a
+            dec bc
+            ld a, b
+            or c
+            jr nz, .r
             ret
 
 section bank 107, $5800                     ; (free space: the first section was full)

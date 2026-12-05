@@ -7,6 +7,7 @@
 U_ORBDMG   = $7300
 U_ORBCGB   = $7480
 U_ORBPAL   = $7600
+U_ORBWHT   = $7700            ; (DMG, Options' White windows)
 U_EXPTBL   = $7610
 ORB_TILE   = $80            ; orb tiles at BG $80- ($8800): 16 lit (4 a orb), 4 unlit
 ORB_UNLIT  = $90

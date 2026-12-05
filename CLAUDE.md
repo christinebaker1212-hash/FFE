@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: DMG readability on original screens)
+# GB port status (last updated 2026-12-05: White windows' orbs / Bestiary pictures)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1489,6 +1489,8 @@ Complete" on the title (the gold SGB border stays).
 Then (item 84): Gold windows gild only the frame's band; letters and frame lines stay white.
 Then (item 85): DMG readable on an original, unlit screen: light overworld grass, dark dungeon floors lifted and their
 patterns calmed under the party, grey menu ink two shades from the window, a dark hand on White windows.
+Then (item 86): White windows no longer show background pictures as negatives: the orbs' highlights white (a set of
+their own), the Bestiary's pictures one shade darker on the white; Black stays the default.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

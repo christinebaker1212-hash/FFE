@@ -1510,3 +1510,21 @@ one reaches parity, so the owner can keep playing).
       SameBoy DMG shots of the overworld, eight dungeons, menus in both window colours; mGBA SGB overworld and menus.
       Strict checker (SB_LCHK) and VRAM checker 0 on DMG and SGB (SameBoy), 6000 frames of random play each in a
       town with menus, two dungeons and the overworld. Built with and without the GBA ROM.
+86. Owner (2026-12-05): "There are certain elements on the white menu that look odd, like the top right reflection of
+    the orbs being black instead of white. Fix small issues like this, keep black the default, and release."
+    - Cause: Options' White windows (plain Game Boy, not the SGB) invert the whole background by BGP %00011011, so every
+      background picture showed as a negative: the orbs' white highlights black, the Bestiary's enemy pictures as
+      negatives. Text, frames and the item / spell icons read as ink and stay inverted (dark on white).
+    - Orbs (`ui.py` `ORB_WHITE`, bank UI_GFX $7700 `U_ORBWHT`, chosen in `packs.s` `orb_gfx9`): a set of their own for
+      White windows, with values that the inverted BGP shows as white window and white highlights, the lit bodies dark
+      grey and the unlit ones light grey (Black windows: lit light grey, unlit dark grey on black).
+    - Bestiary pictures (`extras.s` `bs_wht`, after the picture's tiles move to $8920): the battle's black (3) stays the
+      window, the enemy's values 0 / 1 / 2 become 2 / 1 / 0 (per row: lo kept, hi = not (lo xor hi)), so the enemy
+      shows one shade darker than in battle on the white window, as the White windows' sprites do (`DMG_OBP`), and no
+      shade is lost in the white.
+    - Checked in SameBoy (DMG, both window colours): main menu (orbs lit and unlit), Items, Equip, Status, Config, title,
+      Game Style, Extras, Sound Test, the Bestiary list, pictures (Hellhound, Ogre), data pages; the name entry, party and
+      Formation screens use sprites (unchanged). Black stays the default. Strict checker (SB_LCHK, positive control
+      checked) and VRAM checker 0: White-window tours on DMG and SGB, 6000 frames of random play (DMG). Built with and
+      without the GBA ROM.
+    - Not changed: field dialogue boxes stay black in both window colours (the field's font tiles are its own).

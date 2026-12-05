@@ -636,8 +636,17 @@ section bank 107, $7200                     ; (free space)
 ; orb tiles to BG $80- (LCD off); CGB: the lit orbs' palette as BG palette 6 (from menu.s)
 orb_gfx9:    ldh a, [is_cgb]
             and a
-            ld hl, U_ORBDMG
+            jr nz, .c
+            ld hl, U_ORBDMG                 ; DMG: Options' White windows (not the SGB) their own
+            ld a, [sgb_on]                  ;   set (scr_dmgp2's BGP shows it inverted)
+            and a
+            jr nz, .t
+            ld a, [opt_dmgw]
+            and a
             jr z, .t
+            ld hl, U_ORBWHT
+            jr .t
+.c:
             ld hl, U_ORBPAL
             ld de, scr_buf
             ld bc, 8

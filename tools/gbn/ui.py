@@ -4,7 +4,8 @@ English (our own text). Bank UI_GFX: $4000 class sprites for DMG (12 x 32 tiles,
 class's palette), $5800 for CGB, $7000 cursor (DMG), $7040 cursor (CGB), $7080 cursor 2 x 2
 table, $7100 CGB OBJ palettes (4, from FF1's battle sprite palettes), $7120 class -> palette,
 $7140 class starting stats (12 x 16), $7300 orb tiles (DMG: 16 lit + 4 unlit),
-$7480 for CGB, $7600 the lit orbs' CGB palette."""
+$7480 for CGB, $7600 the lit orbs' CGB palette, $7700 orb tiles for Options' White windows
+(DMG; the screen's BGP inverts them back: white highlights, grey bodies on the white window)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -14,6 +15,10 @@ import data, text
 
 BANK_BTLCHR, BAT_SPR, BAT_OBJ = 9, 0x9000, 0xA800
 BANK_ORBCHR, ORB_CHR = 0x0D, 0xB600      # FF1 lut_OrbCHR: menu tiles $60-$7F (orbs)
+# White windows (BGP %00011011 shows data value v as shade 3 - v): the window and the highlights
+# white, the lit body dark grey, the unlit body light grey (black windows: light / dark grey);
+# NES colour -> data: lit (black, white, window blue, light blue), unlit (-, body, window, highlight)
+ORB_WHITE = ((0, 3, 3, 1), (0, 2, 3, 3))
 START_STATS = 0xB040                   # BANK_STARTINGSTATS (0): 16 bytes per class
 
 
@@ -57,6 +62,7 @@ def gfx_bank(rom):
         t16 = orb[16 * (t - 0x60):16 * (t - 0x60) + 16]
         blob[0x3300 + 16 * i:0x3310 + 16 * i] = data.gb_tile(t16, (3, 0, 3, 1) if i < 16 else text.DMG_WIN)
         blob[0x3480 + 16 * i:0x3490 + 16 * i] = data.gb_tile(t16)
+        blob[0x3700 + 16 * i:0x3710 + 16 * i] = data.gb_tile(t16, ORB_WHITE[i >= 16])
     blob[0x3600:0x3608] = b''.join(data.rgb555(c).to_bytes(2, 'little') for c in lit)
     blob[0x3610:0x3610 + 49 * 3] = rom.rd(0x0B, 0x9000, 49 * 3)                # FF1 lut_ExpToAdvance
     return bytes(blob)
