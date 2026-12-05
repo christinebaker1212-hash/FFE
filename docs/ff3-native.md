@@ -1321,3 +1321,8 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   3A/91C8). The mountain-ringed area of map 49 (35, 108) is closed to every airship (property 1 bit 4, mask $10 for
   vehicles 4-7, 3E/C6CD) and is reached by the Invincible's jump over the one-tile ridges, e.g. (53, 93) -> (53, 96):
   played in the engine. The flame passages ($5B / $5C -> +2, event $71) open as in FF3.
+  The Shinobi guarding the Kiku-ichimonji near Falgabard (map 51, npc $93, event $A4: BATTLE $7E, switch $45, item
+  $34) is battle $17E: FF3's battle flags are the world id ($78, 3E/C053) and init battle (2E/9E8E) sets the battle id's
+  msb whenever they are not 0, so every battle after the floating continent uses the upper 256 (the engine passes
+  cur_world the same way). Played: beaten, switch $45 set, the sword given. (The bot's party had kept Tozus' Mini, so
+  every hit did 1, as FF3's rule says; a bot fault.)
