@@ -1244,6 +1244,18 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     battle $4F) falls to item attacks (a mini party's hits do 1 damage, as in FF3); Nept's Eye ($9B), then B on the statue
     ($68, event B0): the dragon's speech, the Fang of Water. FF3's battle item list takes A twice on an item (pick, then use;
     a second item or a hand would swap), as on the NES. All of it plays.
+  - The Enterprise: boarded by stepping onto it, sailed round the inner sea (towns 55-66, map 93). The channel at
+    (67,32) stays shut while $6020 bit 2 (switch 2) is on (3E/C4B8, `veh.s veh_sxb`), as on the NES. The Toad sage
+    (map 68 via 67 at (31,48), npc $85, event 85: spell $F6) is reachable by ship on the near side. Two pools ask for an
+    all-Toad party ($76, from the statuses when the trigger is stepped on, `event.s trig_ev` -> `ev_vsw`): map 124 at
+    (17,13) (trigger $2A, event 45 -> map 125) and map 90 at (5,7) (trigger $29, event 43 -> map 116). Field Toad toggles
+    on each target and a toad may still cast it (3C/9971, `magic.s`); in the test the statuses were set directly.
+  - Through 125-133 to the Crystal of Fire room (134): Gutsco (battle $50, npc $90, present from the start in FF3's data),
+    then the crystal (npc $91, event 87: switch 2 off, the party put out on the world map): the channel opens.
+    Through 116-118 to map 119: battle $51, then npc $9C (event 89) gives the Dwarf's Horn ($9A); B with it on the dwarf
+    $A1 in map 86 (item select: event B1): Gutsco's theft scene, the crowd ($5A) in map 107 gone (switch $57).
+    The test bot took the lake route before the horn, an order FF3's data allows (nothing gates map 124 or the sage but
+    Toad). All of it plays.
 
 ### 2026-12-05, battle party window: HP not squeezed (owner: "the first set of numbers ... crunched and compressed")
 - The party lines gave the name cells 10-13 and HP cells 14-18 of a 10-column window, so "9999/9999" (35 px) had 32 and
