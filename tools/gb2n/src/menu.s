@@ -221,8 +221,8 @@ gw_frames:  ld hl, UG_SHARED + 16 * (T_FRAME - $E0)
             jr nz, .h
             ret
 ; NZ: the Gold windows are on
-gw_on:      ld a, [CF_RWD]
-            and 2
+gw_on:      ld a, [CF_RWD]                  ; (bit 2: the Certificate showing)
+            and 6
             ret
 ; A = the frame cells' attribute (the Color with the Gold windows: the accent palette, its colour 3 gold)
 gw_fa:      ldh a, [is_cgb]

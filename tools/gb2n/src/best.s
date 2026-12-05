@@ -11,6 +11,17 @@ BST_STATS  = $4000
 BST_ARENA  = $4800
 BST_NAMES  = $4880
 BST_ROWS   = 12
+CM_EXT     = ext_page + $90
+SNT_N      = 28             ; the Sound Test's songs
+GX         = $BE00          ; the cartridge's record (Extras from the title)
+GX_CM      = GX + $20
+CM_LEN     = 26
+BST_LAST   = $57F0          ; (best.py: the final battle's monster, the Boss Rush's door)
+CF_SUM     = ex_t           ; the printer's packet sum (2), its answers, the band being sent
+CF_AL      = ex_t + 2
+CF_ST      = ex_f
+CF_SEEN    = ex_f + 1
+CF_BAND    = ex_i
 
 section wram, $CDE0
 bst_k:      ds 1            ; the monster under the hand (kept)
@@ -501,6 +512,7 @@ bst_fight:  ld a, [bst_k]
             ld [ar_on], a
             pop af
             FAR BTL_BANK, battle_go
+            ld [ex_msg], a
             xor a
             ld [ar_on], a
             FAR UI_BANK, sram_on
@@ -512,7 +524,32 @@ bst_fight:  ld a, [bst_k]
             FAR UI_BANK, ui_restore
             ld a, 1
             ld [menu_snd], a
+            ld a, [ex_msg]                  ; FF1's outcome window (0, 6, 20, 5), its line on row 8
+            dec a
+            ld hl, ar_out
+            call ex_nth
+            push hl
+            FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 6
+            ld de, 20 * 256 + 5
+            FAR UI_BANK, win
+            pop hl
+            ld bc, 16 * 256 + 8
+            ld a, S_WHITE
+            call bst_tx
+; shown, the hand off; A or B
+ex_wab:     FAR UI_BANK, scr_show
+            ld b, $FF
+            FAR UI_BANK, hand_at
+.w:         call wait_frame
+            ld a, [pad_new]
+            and PAD_A | PAD_B
+            jr z, .w
+            ld a, 2
+            ld [scr_quiet], a
             ret
+ar_out:     db @"Victory!", 0, @"Escaped.", 0
+ar_lost:    db @"The party fell.", 0
 
 bst_w0:     db @"Bestiary", 0
 bst_w1:     db @"Arena", 0
@@ -586,25 +623,30 @@ ex_main:    ld a, 1
 .nu:        ld [ex_k], a
             call ex_hand
             jr .l
-.a:         ld a, [ex_k]
-            call ex_idk
+.a:         ld a, [ex_k]                    ; FF1's list: Sound Test, Bestiary, Certificate, Arena,
+            call ex_idk                     ;   Boss Rush
             and a
             jr nz, .n0
             call snt_run
             jr .k
-.n0:        cp 3
-            jr nc, .n3
-            dec a                           ; Bestiary (0), Arena (1: a file's party first)
-            jr z, .b
-            call ex_pty
+.n0:        dec a
+            jr nz, .n1
+            call bst_run                    ; (A = 0: the Bestiary)
+            jr .k
+.n1:        dec a
+            jr nz, .n2
+            call ce_run
+            jr .k
+.n2:        dec a
+            jr nz, .n3
+            call ex_pty                     ; the Arena: a file's party, then the list
             jr c, ex_main
             ld a, 1
-.b:         call bst_run
+            call bst_run
             jr .k
-.n3:        jr nz, .n4
-            call cd_run
-            jr .k
-.n4:        call rw_run
+.n3:        call ex_pty                     ; the Boss Rush: a file's party
+            jr c, ex_main
+            call rush_go
 .k:         call ex_keep
             jr ex_main
 
@@ -614,7 +656,6 @@ ex_main:    ld a, 1
 ; it (gx_apply: rec_mend, New Game); saving, suspending and the Konami Code write back (gx_save).
 ; Layout: 'X' '2', met (16), CF_CODE, rewards (bit 1 gold windows), the best time (3), a 16-bit sum of
 ; the 23 bytes before. RAM enabled only around each access (Lot Check).
-GX         = $BE00
 
 ; the title's Extras: the cartridge's record as the native part, no party
 ex_open:    call gx_sync
@@ -675,7 +716,9 @@ gx_sync:    FAR UI_BANK, sus_check
             FAR UI_BANK, sram_off
             ret
 ; H = a source's native part ($xx00, RAM on), C = 1 when the record starts from the sources
-gx_src:     ld l, $80
+gx_src:     ld l, $90                       ; (its Certificate's record)
+            call cm_into
+            ld l, $80
             push bc
             call gx_or
             pop bc
@@ -730,6 +773,12 @@ gx_view:    ld hl, save_page
             ld de, CF_RUSH
             ld bc, 3
             call memcpy
+            ld hl, GX_CM                    ; the Certificate's record
+            call cm_chk
+            jr nz, .x
+            ld de, CM_EXT
+            ld bc, CM_LEN + 3
+            call memcpy
 .x:         FAR UI_BANK, sram_off
             ret
 ; the native part into the record: its monsters added, its codes, gold windows and best time kept
@@ -747,6 +796,8 @@ gx_save:    FAR UI_BANK, sram_on
             ld de, GX + 20
             ld bc, 3
             call memcpy
+            ld hl, CM_EXT
+            call cm_into
             call gx_seal
             FAR UI_BANK, sram_off
             ret
@@ -836,23 +887,41 @@ gx_zero:    ld hl, GX
             jr nz, .l
             ret
 
-; the items shown: the three, Codes once the code is found, Rewards once every monster is met
+; the items shown (FF1's rules): Sound Test, Bestiary; the Certificate once its record is there (every monster met); the
+; Arena once a file is in use and a monster met; the Boss Rush once a file is in use and the Emperor met
 ex_list:    ld hl, ex_ids
             xor a
             ld [hl+], a
             inc a
             ld [hl+], a
-            inc a
-            ld [hl+], a
-            ld c, 3
-            ld a, [CF_CODE]
-            bit 7, a
-            jr z, .c
+            ld c, 2
+            push hl
+            ld hl, CM_EXT                   ; (the Certificate: its record)
+            call cm_chk
+            pop hl
+            jr nz, .a
+            ld [hl], 2
+            inc hl
+            inc c
+.a:         call ex_files
+            jr z, .r
+            push hl
+            ld hl, BST_SEEN                 ; any monster met
+            ld b, 16
+            xor a
+.s:         or [hl]
+            inc hl
+            dec b
+            jr nz, .s
+            pop hl
+            and a
+            jr z, .r
             ld [hl], 3
             inc hl
             inc c
-.c:         call bst_all
-            jr nz, .r
+            ld a, [BST_LAST]                ; the Emperor (the final battle's monster: best.py)
+            call bst_seen
+            jr z, .r
             ld [hl], 4
             inc c
 .r:         ld a, c
@@ -862,6 +931,25 @@ ex_list:    ld hl, ex_ids
             ret c
             xor a
             ld [ex_k], a
+            ret
+; NZ when a save file is in use (SV_SUMMARY: the title read them)
+ex_files:   push hl
+            push bc
+            ld hl, SV_SUMMARY
+            ld b, 4
+.f:         ld a, [hl]
+            cp 1
+            jr z, .y
+            ld a, l
+            add a, 64
+            ld l, a
+            dec b
+            jr nz, .f
+            xor a
+            jr .x
+.y:         or 1
+.x:         pop bc
+            pop hl
             ret
 
 ; A = k -> A = ex_ids[k]
@@ -907,45 +995,33 @@ bst_all:    push hl
             pop hl
             ret
 
-; B = row of the windows' split, E = the lower window's rows: the two windows and the title (HL)
+; FF1's Extras screens: the header window (0, 0, 20, 3) with its title (HL) in white at (1, 1), the
+; list window (0, 3, 20, 15) under it
 ex_frame:   push hl
-            push de
             FAR UI_BANK, scr_new
             ld bc, 0 * 256 + 0
-            ld de, 20 * 256 + 4
+            ld de, 20 * 256 + 3
             FAR UI_BANK, win
-            pop de
-            ld bc, 0 * 256 + 4
-            ld d, 20
+            ld bc, 0 * 256 + 3
+            ld de, 20 * 256 + 15
             FAR UI_BANK, win
             pop hl
             ld bc, 8 * 256 + 1
-            ld a, S_GOLD
+            ld a, S_WHITE
             jp bst_tx
 
 ex_draw:    ld hl, ex_ttl
-            ld e, 14
             call ex_frame
-            ld d, 5                         ; names (rows 5 + 2 k), notes right
+            ld d, 5                         ; the labels at column 4, rows 5 + 2 k
             ld e, 0
 .i:         push de
             ld a, e
             call ex_idk
-            push af
             ld hl, ex_names
             call ex_nth
-            ld b, 20
+            ld b, 32
             ld c, d
             ld a, S_WHITE
-            call bst_tx
-            pop af
-            pop de
-            push de
-            ld hl, ex_notes
-            call ex_nth
-            ld b, 150
-            ld c, d
-            ld a, S_DIM | S_COND | S_RIGHT
             call bst_tx
             pop de
             inc d
@@ -957,19 +1033,21 @@ ex_draw:    ld hl, ex_ttl
             FAR UI_BANK, scr_show
             ; fall through
 ex_hand:    ld a, [ex_k]
-ex_handr:   add a, a                        ; (A = a row from 0: rows 5 + 2 n)
+ex_handr:   add a, a                        ; (A = a row from 0: rows 5 + 2 n; the label at x 32)
             add a, 5
             add a, a
             add a, a
             add a, a
             sub 4
             ld c, a
-            ld b, 2
+            ld b, 14
             FAR UI_BANK, hand_at
             ret
 
-; ---- the Sound Test: left / right (up / down) a song, A plays it, B back. The code: eight songs
-; played in a row (FF2's release, 1988-12-17: 1 9 8 8 1 2 1 7) opens Codes.
+; ---- the Sound Test (FF1's): left / right a song, A plays it ("Now playing" under its name), B back.
+; FF2's songs by our names, where FF2 plays them (snt_ids: the same song once). The code: eight songs
+; played in a row (FF2's release, 1988-12-17: 1 9 8 8 1 2 1 7, the numbers shown) opens Codes in
+; Config's Game page: a sound only, as FF1's.
 snt_run:    xor a
             ld [ex_msg], a
 .dr:        call snt_draw
@@ -981,30 +1059,34 @@ snt_run:    xor a
             bit 0, b
             jr nz, .a
             ld a, b
-            and PAD_LEFT | PAD_RIGHT | PAD_UP | PAD_DOWN
+            and PAD_LEFT | PAD_RIGHT
             jr z, .l
             ld a, [ex_song]
             bit 4, b
             jr nz, .up
-            bit 7, b
-            jr nz, .up
             dec a
             cp $FF
             jr nz, .s
-            ld a, EX_SONGS - 1
+            ld a, SNT_N - 1
             jr .s
 .up:        inc a
-            cp EX_SONGS
+            cp SNT_N
             jr c, .s
             xor a
 .s:         ld [ex_song], a
+            xor a
+            ld [ex_msg], a
             ld a, 2                         ; (in place, the hand kept)
             ld [scr_quiet], a
             jr .dr
 .a:         ld a, [ex_song]                 ; FF2's pending song: bit 6 + the song
+            ld hl, snt_ids
+            call tb_a
             or $40
             ld [MZ + $E0], a
-            ld hl, ex_hist                  ; the number shown (1-31) into the code's history
+            ld a, 1
+            ld [ex_msg], a
+            ld hl, ex_hist                  ; the number shown (1-28) into the code's history
             ld b, 7
 .sh:        inc hl
             ld a, [hl-]
@@ -1016,381 +1098,77 @@ snt_run:    xor a
             ld [hl], a
             ld a, [CF_CODE]
             bit 7, a
-            jr nz, .l
+            jr nz, .dq
             ld hl, ex_hist
             ld de, cd_seq
             ld b, 8
 .cp:        ld a, [de]
             cp [hl]
-            jr nz, .l
+            jr nz, .dq
             inc hl
             inc de
             dec b
             jr nz, .cp
-            ld a, [CF_CODE]                 ; found: Codes opens in Extras (and LCD colours in Config,
-            or $C0                          ;   FF1's Sound Test code carries the Konami Code's mark)
+            ld a, [CF_CODE]                 ; found: Codes in Config (and LCD colours, FF1's Sound Test
+            or $C0                          ;   code carries the Konami Code's mark)
             ld [CF_CODE], a
-            ld a, 1
-            ld [ex_msg], a
             ld a, SFX_OK
             call sfx_play
-            ld a, 2
+.dq:        ld a, 2
             ld [scr_quiet], a
             jr .dr
 
 snt_draw:   ld hl, ex_names
-            ld e, 8
             call ex_frame
-            ld hl, ex_song_w
-            ld bc, 20 * 256 + 6
+            ld hl, ex_song_w                ; "Song" at (2, 5), the number from column 10
+            ld bc, 16 * 256 + 5
             ld a, S_WHITE
             call bst_tx
-            FAR UI_BANK, gl_clear           ; 'n / 31'
             ld a, [ex_song]
             inc a
             ld l, a
             ld h, 0
-            FAR UI_BANK, gl_num
-            ld a, $FF
-            FAR UI_BANK, gl_add
-            ld a, T_SLASH
-            FAR UI_BANK, gl_add
-            ld a, $FF
-            FAR UI_BANK, gl_add
-            ld hl, EX_SONGS
-            FAR UI_BANK, gl_num
-            ld bc, 150 * 256 + 6
-            ld a, S_WHITE | S_COND | S_RIGHT
-            FAR UI_BANK, tx_glv
-            ld hl, ex_hint
-            ld a, [ex_msg]
+            ld bc, 95 * 256 + 5
+            ld a, S_WHITE | S_RIGHT
+            FAR UI_BANK, tx_num
+            ld hl, snt_of
+            ld bc, 104 * 256 + 5
+            ld a, S_WHITE
+            call bst_tx
+            ld a, [ex_song]                 ; its name at (2, 7)
+            ld hl, snt_nm
+            call ex_nth
+            ld bc, 16 * 256 + 7
+            ld a, S_WHITE
+            call bst_tx
+            ld a, [ex_msg]                  ; "Now playing" at (2, 8)
             and a
             jr z, .h
-            ld hl, ex_found
-.h:         ld bc, 20 * 256 + 9
-            ld a, S_DIM | S_COND
+            ld hl, snt_now
+            ld bc, 16 * 256 + 8
+            ld a, S_WHITE
             call bst_tx
+.h:         ld c, 10                        ; the hints at rows 10, 12, 14
+.hl:        push bc
+            ld a, c
+            sub 10
+            srl a
+            ld hl, ex_hint
+            call ex_nth
+            pop bc
+            push bc
+            ld b, 16
+            ld a, S_WHITE
+            call bst_tx
+            pop bc
+            inc c
+            inc c
+            ld a, c
+            cp 16
+            jr c, .hl
             FAR UI_BANK, scr_show
-            ld bc, 2 * 256 + 6 * 8 - 4
+            ld bc, 0 * 256 + 5 * 8 - 4      ; (the hand before "Song")
             FAR UI_BANK, hand_at
-            ret
-
-; ---- Codes: Gil x1 / x2 / x4 / x8, Growth x1 / x2 / x4 (a skill's or spell's experience per battle),
-; Encounters On / Off. Up / down a row, left / right or A change it, B back. (FF2 has no experience
-; points: its rewards are gil and growth, so the multipliers go there.)
-cd_run:     xor a
-            ld [ex_r], a
-.dr:        call cd_draw
-.l:         call wait_frame
-            ld a, [pad_new]
-            ld b, a
-            bit 1, b
-            ret nz
-            ld a, [ex_r]
-            bit 7, b
-            jr z, .nd
-            inc a
-            cp 3
-            jr c, .mv
-            xor a
-            jr .mv
-.nd:        bit 6, b
-            jr z, .nu
-            dec a
-            cp $FF
-            jr nz, .mv
-            ld a, 2
-.mv:        ld [ex_r], a
-            call ex_handr
-            jr .l
-.nu:        ld c, 1
-            ld a, b
-            and PAD_A | PAD_RIGHT
-            jr nz, .ch
-            bit 5, b
-            jr z, .l
-            ld c, $FF
-.ch:        ld a, [ex_r]
-            ld hl, cd_n
-            call tb_a
-            ld d, a
-            ld a, [ex_r]
-            push bc
-            push de
-            call cd_get
-            pop de
-            pop bc
-            add a, c
-            cp $FF
-            jr nz, .c1
-            ld a, d
-            dec a
-.c1:        cp d
-            jr c, .c2
-            xor a
-.c2:        ld c, a
-            ld a, [ex_r]
-            call cd_put
-            ld a, SFX_MOVE
-            call sfx_play
-            ld a, 2
-            ld [scr_quiet], a
-            jr .dr
-
-; A = row -> A = its value (keeps DE)
-cd_get:     ld hl, cd_sh
-            call tb_a
-            ld b, a
-            ld a, [CF_CODE]
-            inc b
-.s:         dec b
-            jr z, .x
-            rrca
-            jr .s
-.x:         and 3
-            ret
-; A = row, C = its new value
-cd_put:     ld hl, cd_sh
-            call tb_a
-            ld b, a
-            ld a, 3
-            ld e, c
-            inc b
-.s:         dec b
-            jr z, .x
-            add a, a
-            sla e
-            jr .s
-.x:         cpl
-            ld d, a
-            ld a, [CF_CODE]
-            and d
-            or e
-            ld [CF_CODE], a
-            ret
-
-cd_draw:    ld hl, ex_codes
-            ld e, 14
-            call ex_frame
-            ld d, 0
-.r:         push de
-            ld a, d
-            ld hl, cd_lbl
-            call ex_nth
-            ld a, d
-            add a, a
-            add a, 5
-            ld c, a
-            ld b, 20
-            ld a, S_WHITE
-            call bst_tx
-            pop de
-            push de
-            ld a, d
-            call cd_get
-            ld e, a
-            ld a, d
-            ld hl, cd_vb
-            call tb_a
-            add a, e
-            ld hl, cd_vals
-            call ex_nth
-            ld a, d
-            add a, a
-            add a, 5
-            ld c, a
-            ld b, 150
-            ld a, S_WHITE | S_RIGHT
-            call bst_tx
-            pop de
-            inc d
-            ld a, d
-            cp 3
-            jr nz, .r
-            ld hl, cd_hint
-            ld bc, 20 * 256 + 13
-            ld a, S_DIM | S_COND
-            call bst_tx
-            FAR UI_BANK, scr_show
-            ld a, [ex_r]
-            jp ex_handr
-
-; ---- Rewards (every monster met): the Boss Rush (FF2's bosses one after another, the party as it is,
-; nothing of it kept but the best time), the Gold windows (the frame: gw_frames), a Ribbon once.
-rw_run:     ld hl, rw_ids
-            xor a
-            ld [hl+], a
-            ld c, 3
-            ld [hl], 1                      ; (the Gold windows: both systems, FF1's ornate frame)
-            inc hl
-            ld [hl], 2
-            ld a, c
-            ld [rw_n], a
-            xor a
-            ld [ex_r], a
-.dr:        call rw_draw
-.l:         call wait_frame
-            ld a, [pad_new]
-            ld b, a
-            bit 1, b
-            ret nz
-            ld a, [rw_n]
-            ld c, a
-            ld a, [ex_r]
-            bit 7, b
-            jr z, .nd
-            inc a
-            cp c
-            jr c, .mv
-            xor a
-            jr .mv
-.nd:        bit 6, b
-            jr z, .nu
-            dec a
-            cp $FF
-            jr nz, .mv
-            ld a, c
-            dec a
-.mv:        ld [ex_r], a
-            call ex_handr
-            jr .l
-.nu:        bit 0, b
-            jr z, .l
-            ld a, [ex_r]
-            ld hl, rw_ids
-            call tb_a
-            and a
-            jr nz, .n0
-            call ex_pty                     ; (a file's party)
-            jr c, .dr
-            call rush_go
-            call ex_keep
-            jr .dr
-.n0:        dec a
-            jr nz, .n1
-            ld hl, CF_RWD                   ; the Gold windows on / off (gw_frames: the frame)
-            ld a, [hl]
-            xor 2
-            ld [hl], a
-            call gx_save
-            FAR UI_BANK, cf_apply
-            ld a, SFX_OK
-            call sfx_play
-            ld a, 2
-            ld [scr_quiet], a
-            jr .dr
-.n1:        call ex_pty                     ; the Ribbon, once a file, into its bag (the file saved)
-            jr c, .dr
-            ld a, [CF_RWD]
-            bit 0, a
-            jr nz, .no
-            ld hl, save_page + $60
-            ld b, 32
-.f:         ld a, [hl]
-            and a
-            jr z, .put
-            inc hl
-            dec b
-            jr nz, .f
-.no:        call snd_err
-            jr .rb
-.put:       ld [hl], GIFT_ITEM
-            ld hl, CF_RWD
-            set 0, [hl]
-            ld a, [t_k]
-            FAR UI_BANK, sv_write
-            ld a, SFX_OK
-            call sfx_play
-.rb:        call ex_keep
-            jr .dr
-
-; Z when the windows are gold
-rw_isg:     ld a, [CF_RWD]
-            cpl
-            and 2
-            ret
-
-rw_draw:    ld hl, rw_ttl
-            ld e, 14
-            call ex_frame
-            ld hl, rw_all
-            ld bc, 150 * 256 + 1
-            ld a, S_DIM | S_COND | S_RIGHT
-            call bst_tx
-            ld d, 0
-.r:         push de
-            ld hl, rw_ids
-            ld a, d
-            call tb_a
-            ld e, a
-            ld hl, rw_lbl
-            call ex_nth
-            ld a, d
-            add a, a
-            add a, 5
-            ld c, a
-            ld b, 20
-            ld a, S_WHITE
-            push de
-            call bst_tx
-            pop de
-            ld a, d
-            add a, a
-            add a, 5
-            ld c, a
-            ld a, e
-            and a
-            jr nz, .v1
-            call rush_best                  ; the best time, or none
-            jr .nx
-.v1:        dec a
-            jr nz, .v2
-            push bc
-            call rw_isg
-            pop bc
-            ld hl, rw_on
-            jr z, .vt
-            ld hl, rw_off
-            jr .vt
-.v2:        ld hl, rw_take
-            ld a, [CF_RWD]
-            bit 0, a
-            jr z, .vt
-            ld hl, rw_got
-.vt:        ld b, 150
-            ld a, S_WHITE | S_RIGHT
-            call bst_tx
-.nx:        pop de
-            inc d
-            ld a, [rw_n]
-            cp d
-            jr nz, .r
-            ld hl, rw_hint
-            ld bc, 20 * 256 + 13
-            ld a, S_DIM | S_COND
-            call bst_tx
-            FAR UI_BANK, scr_show
-            ld a, [ex_r]
-            jp ex_handr
-
-; C = text row: the best time right at x 150, or '- -' when there is none
-rush_best:  ld hl, CF_RUSH
-            ld a, [hl+]
-            or [hl]
-            inc hl
-            or [hl]
-            jr nz, .t
-            ld hl, rw_none
-            ld b, 150
-            ld a, S_DIM | S_RIGHT
-            jp bst_tx
-.t:         push bc
-            ld hl, CF_RUSH
-            call rush_text
-            pop bc
-            ld b, 150
-            ld a, S_WHITE | S_RIGHT
-            FAR UI_BANK, tx_glv
             ret
 
 ; HL = a time in frames (24 bits) -> 'h:mm:ss' in the line buffer (gl_)
@@ -1540,66 +1318,72 @@ rush_go:    FAR UI_BANK, sram_on
             FAR UI_BANK, ui_restore
             ld a, 1
             ld [menu_snd], a
-            ld hl, rw_lbl                   ; the outcome: cleared / defeated, the time, a record
-            ld e, 8
-            call ex_frame
-            ld a, [ex_msg]
-            ld hl, rush_out
-            call ex_nth
-            ld bc, 20 * 256 + 6
+            ld a, [ex_msg]                  ; cleared: FF1's window (0, 4, 20, 9); lost: the Arena's
+            and a
+            jr nz, .cl
+            FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 6
+            ld de, 20 * 256 + 5
+            FAR UI_BANK, win
+            ld hl, ar_lost
+            ld bc, 16 * 256 + 8
             ld a, S_WHITE
             call bst_tx
-            ld a, [ex_msg]
-            and a
-            jr z, .sh
+            jp ex_wab
+.cl:        FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 4
+            ld de, 20 * 256 + 9
+            FAR UI_BANK, win
+            ld hl, rush_done
+            ld bc, 8 * 256 + 6
+            ld a, S_WHITE
+            call bst_tx
+            ld hl, rush_tm
+            ld bc, 16 * 256 + 8
+            ld a, S_WHITE
+            call bst_tx
             ld hl, ex_t
             call rush_text
-            ld bc, 150 * 256 + 6
-            ld a, S_WHITE | S_RIGHT
+            ld bc, 64 * 256 + 8
+            ld a, S_WHITE
+            FAR UI_BANK, tx_glv
+            ld hl, rush_bt
+            ld bc, 16 * 256 + 10
+            ld a, S_WHITE
+            call bst_tx
+            ld hl, CF_RUSH
+            call rush_text
+            ld bc, 64 * 256 + 10
+            ld a, S_WHITE
             FAR UI_BANK, tx_glv
             ld a, [ex_msg]
             cp 2
-            jr nz, .sh
+            jp nz, ex_wab
             ld hl, rush_rec
-            ld bc, 20 * 256 + 9
-            ld a, S_GOLD
+            ld bc, 16 * 256 + 11
+            ld a, S_WHITE
             call bst_tx
-.sh:        FAR UI_BANK, scr_show
-            ld b, $FF
-            FAR UI_BANK, hand_at
-.w:         call wait_frame
-            ld a, [pad_new]
-            and PAD_A | PAD_B
-            jr z, .w
-            ld a, 2
-            ld [scr_quiet], a
-            ret
+            jp ex_wab
 
 ex_ttl:     db @"Extras", 0
-ex_names:   db @"Sound Test", 0, @"Bestiary", 0, @"Arena", 0, @"Codes", 0, @"Rewards", 0
-ex_notes:   db @"31 songs", 0, @"monsters met", 0, @"fight one met", 0, @"secret", 0, @"all met", 0
+ex_names:   db @"Sound Test", 0, @"Bestiary", 0, @"Certificate", 0, @"Arena", 0, @"Boss Rush", 0
 ex_song_w:  db @"Song", 0
-ex_hint:    db @"Control Pad: song", 1, @"A Button: play", 0
-ex_found:   db @"A secret opened in Extras!", 0
+snt_of:     db @"/ 28", 0
+snt_now:    db @"Now playing", 0
+ex_hint:    db @"Control Pad: song", 0, @"A Button: play", 0, @"B Button: back", 0
 cd_seq:     db 1, 9, 8, 8, 1, 2, 1, 7
-ex_codes:   db @"Codes", 0
-cd_lbl:     db @"Gil", 0, @"Growth", 0, @"Encounters", 0
-cd_sh:      db 0, 2, 4
-cd_n:       db 4, 3, 2
-cd_vb:      db 0, 4, 7
-cd_vals:    db @"x1", 0, @"x2", 0, @"x4", 0, @"x8", 0, @"x1", 0, @"x2", 0, @"x4", 0, @"On", 0, @"Off", 0
-cd_hint:    db @"Left / Right: change", 0
-rw_ttl:     db @"Rewards", 0
-rw_all:     db @"Bestiary complete", 0
-rw_lbl:     db @"Boss Rush", 0, @"Gold windows", 0, @"Ribbon", 0
-rw_on:      db @"On", 0
-rw_off:     db @"Off", 0
-rw_take:    db @"Take it", 0
-rw_got:     db @"Taken", 0
-rw_none:    db @"- -", 0
-rw_hint:    db @"The Boss Rush keeps nothing", 1, @"but its best time.", 0
-rush_out:   db @"Defeated", 0, @"Cleared!", 0, @"Cleared!", 0
+rush_done:  db @"Boss Rush cleared!", 0
+rush_tm:    db @"Time", 0
+rush_bt:    db @"Best", 0
 rush_rec:   db @"A new record!", 0
+snt_ids:    db 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
+            db 27, 28, 29, 30
+snt_nm:     db @"Prologue", 0, @"Revival", 0, @"Chocobo", 0, @"Main Theme", 0, @"Key Item", 0
+            db @"Treasure", 0, @"New Word", 0, @"Danger", 0, @"Pandaemonium", 0, @"Ancient Castle", 0
+            db @"Mysidian Tower", 0, @"Imperial Army", 0, @"Dungeon", 0, @"Town", 0, @"Rebel Army", 0
+            db @"Battle", 0, @"Boss Battle", 0, @"Final Battle", 0, @"Victory", 0, @"Dead Music", 0
+            db @"Lamia Queen", 0, @"Awakening", 0, @"Imperial Attack", 0, @"Escape!", 0
+            db @"Celebration", 0, @"The Emperor's Return", 0, @"Finale", 0, @"Minwu's Sacrifice", 0
 
 ; ==== the data and Strategy pages (strategy.py; owner, 2026-12-02, FF3's rules): page 1 is the values page
 ; above, then the entry's pages (index STR_BANK $4000 + 3 m: bank, address; an entry: its page count, per
@@ -1798,3 +1582,561 @@ sp_ctr:     ld a, [sp_n]
             ld a, S_DIM | S_RIGHT
             FAR UI_BANK, tx_glv
             ret
+
+; ==== FF1's Certificate (owner, 2026-12-05: Extras as FF1's): the party who met all 128 monsters, the play
+; time then; in FF1's ornate gold frame (CF_RWD bit 2 while it shows: gw_on); SELECT the Gold windows on /
+; off for the whole cartridge; A prints it on the Game Boy Printer. The record (a file's native part
+; CM_EXT, 29 bytes: 'C' 'M', the four names (FF2's letter codes, 6 each, $FF none), hours, minutes, a check:
+; the 26 bytes after the mark xor'ed from $5A) is made by the battle that completes a file's Bestiary
+; (cm_new) and kept in the cartridge's record (GX + $20: gx_src / gx_save; gx_view shows it).
+
+section bank BEST_BANK, $7000
+; HL = a record: Z when whole (keeps HL)
+cm_chk:     push hl
+            ld a, [hl+]
+            cp $43
+            jr nz, .x
+            ld a, [hl+]
+            cp $4D
+            jr nz, .x
+            ld b, CM_LEN
+            ld c, $5A
+.c:         ld a, [hl+]
+            xor c
+            ld c, a
+            dec b
+            jr nz, .c
+            ld a, [hl]
+            cp c
+.x:         pop hl
+            ret
+; HL = a record: its check written
+cm_seal:    ld [hl], $43
+            inc hl
+            ld [hl], $4D
+            inc hl
+            ld b, CM_LEN
+            ld c, $5A
+.c:         ld a, [hl+]
+            xor c
+            ld c, a
+            dec b
+            jr nz, .c
+            ld [hl], c
+            ret
+; after a battle's monsters are marked: the file's record made if its Bestiary is now whole (once)
+cm_new:     ld hl, CM_EXT
+            call cm_chk
+            ret z
+            call bst_all
+            ret nz
+            ld hl, CM_EXT + 2               ; the names (an absent member: blanks)
+            ld de, save_page + $102
+            ld b, 4
+.n:         push bc
+            push de
+            ld a, e                         ; (present: $6235 + 64 k bit 7 clear)
+            add a, $33
+            ld e, a
+            inc d
+            ld a, [de]
+            dec d
+            pop de
+            push de
+            ld c, 6
+            bit 7, a
+            jr nz, .b
+.c:         ld a, [de]
+            ld [hl+], a
+            inc de
+            dec c
+            jr nz, .c
+            jr .nx
+.b:         ld a, $FF
+.bl:        ld [hl+], a
+            dec c
+            jr nz, .bl
+.nx:        pop de
+            ld a, e
+            add a, 64
+            ld e, a
+            pop bc
+            dec b
+            jr nz, .n
+            ld a, [PT_H]
+            ld [hl+], a
+            ld a, [PT_M]
+            ld [hl], a
+            ld hl, CM_EXT
+            jp cm_seal
+
+; HL = a source's record (cartridge RAM on): into the cartridge's when that has none (keeps BC, DE)
+cm_into:    call cm_chk
+            ret nz
+            push hl
+            ld hl, GX_CM
+            call cm_chk
+            pop hl
+            ret z
+            push de
+            push bc
+            ld de, GX_CM
+            ld bc, CM_LEN + 3
+            call memcpy
+            pop bc
+            pop de
+            ret
+
+ce_run:     ld hl, CF_RWD                   ; (the frame gold while it shows)
+            set 2, [hl]
+            FAR UI_BANK, cf_apply
+.dr:        call ce_draw
+.l:         call wait_frame
+            ld a, [pad_new]
+            bit 1, a
+            jr nz, .x
+            bit 2, a
+            jr nz, .sel
+            bit 0, a
+            jr z, .l
+            call ce_print
+            jr .l
+.sel:       ld hl, CF_RWD                   ; the Gold windows, kept in the cartridge's record
+            ld a, [hl]
+            xor 2
+            ld [hl], a
+            call gx_save
+            ld a, SFX_MOVE
+            call sfx_play
+            ld a, 2
+            ld [scr_quiet], a
+            jr .dr
+.x:         ld hl, CF_RWD
+            res 2, [hl]
+            FAR UI_BANK, cf_apply
+            ret
+
+ce_draw:    call ce_base
+            ld hl, ce_h1                    ; the hints
+            ld bc, 16 * 256 + 15
+            ld a, S_WHITE
+            call bst_tx
+            ld hl, ce_h2
+            ld bc, 16 * 256 + 16
+            ld a, S_WHITE
+            call bst_tx
+            FAR UI_BANK, scr_show
+            ld b, $FF
+            FAR UI_BANK, hand_at
+            ret
+; the certificate but its rows 15-16
+ce_base:    FAR UI_BANK, scr_new
+            ld bc, 0 * 256 + 0
+            ld de, 20 * 256 + 18
+            FAR UI_BANK, win
+            ld hl, ce_txt                   ; the fixed lines: x, row, style, text
+.t:         ld a, [hl+]
+            cp $FF
+            jr z, .nm
+            ld b, a
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            push hl
+            call bst_tx
+            pop hl
+.sk:        ld a, [hl+]
+            and a
+            jr nz, .sk
+            jr .t
+.nm:        ld hl, CM_EXT + 2               ; the names at (3, 7) (11, 7) (3, 8) (11, 8)
+            ld bc, 24 * 256 + 7
+            call ce_name
+            ld bc, 88 * 256 + 7
+            call ce_name
+            ld bc, 24 * 256 + 8
+            call ce_name
+            ld bc, 88 * 256 + 8
+            call ce_name
+            FAR UI_BANK, gl_clear           ; the play time h:mm from column 12
+            ld a, [CM_EXT + 26]
+            ld l, a
+            ld h, 0
+            FAR UI_BANK, gl_num
+            ld a, [CM_EXT + 27]             ; (':' and two digits)
+            call rush_2d
+            ld bc, 96 * 256 + 12
+            ld a, S_WHITE
+            FAR UI_BANK, tx_glv
+            ld hl, ce_off                   ; the Gold windows' state at column 15
+            ld a, [CF_RWD]
+            and 2
+            jr z, .g
+            ld hl, ce_on
+.g:         ld bc, 120 * 256 + 14
+            ld a, S_WHITE
+            jp bst_tx
+; HL = a name (6 letters), B, C: drawn; HL past it
+ce_name:    push hl
+            ld e, 6
+            ld a, S_WHITE
+            FAR UI_BANK, tx_n
+            pop hl
+            ld de, 6
+            add hl, de
+            ret
+ce_txt:     db 80, 1, S_WHITE | S_CTR, @"Certificate", 0
+            db 80, 2, S_WHITE | S_CTR, @"of the Bestiary", 0
+            db 80, 4, S_WHITE | S_CTR, @"This certifies the", 0
+            db 80, 5, S_WHITE | S_CTR, @"rebels of the Wild Rose", 0
+            db 80, 10, S_WHITE | S_CTR, @"met all 128 of the", 0
+            db 80, 11, S_WHITE | S_CTR, @"world's monsters.", 0
+            db 16, 12, S_WHITE, @"Play time", 0
+            db 16, 14, S_WHITE, @"Gold windows", 0
+            db $FF
+ce_h1:      db @"(SELECT Button)", 0
+ce_h2:      db @"A Button: Print", 0
+ce_on:      db @"On", 0
+ce_off:     db @"Off", 0
+ce_msgs:    db @"Printing...", 0, 0
+            db @"Printed.", 0, 0
+            db @"Game Boy Printer", 0, @"not connected.", 0
+            db @"Game Boy Printer", 0, @"error. Check it.", 0
+
+; ---- printing: rows 15-16 tell how it goes; the hints again after a button or 3 seconds
+ce_print:   xor a
+            call ce_msg
+            call gp_run                     ; A: 0 printed, 1 no printer, 2 an error
+            inc a
+            call ce_msg
+            ld b, 180
+.w:         push bc
+            call wait_frame
+            pop bc
+            ld a, [pad_new]
+            and $0F
+            jr nz, .r
+            dec b
+            jr nz, .w
+.r:         ld a, 2
+            ld [scr_quiet], a
+            jp ce_draw
+; A = a message (0 printing, 1 printed, 2 no printer, 3 an error): its two lines over the hints
+ce_msg:     add a, a
+            ld hl, ce_msgs
+            call ex_nth
+            push hl
+            call ce_base
+            pop hl
+            push hl
+            ld bc, 16 * 256 + 15
+            ld a, S_WHITE
+            call bst_tx
+            pop hl
+.s:         ld a, [hl+]
+            and a
+            jr nz, .s
+            ld bc, 16 * 256 + 16
+            ld a, S_WHITE
+            call bst_tx
+            ld a, 2
+            ld [scr_quiet], a
+            FAR UI_BANK, scr_show
+            ld b, 4                         ; (shown before the printer takes the CPU)
+.w:         push bc
+            call wait_frame
+            pop bc
+            dec b
+            jr nz, .w
+            ret
+
+; ---- the Game Boy Printer (FF1's: the link port, its protocol: $88 $33, command, 0, length, data, sum, then
+; two bytes back: alive $81, the status). The picture: the screen's cells as they are in VRAM (rows 14-16
+; inside the frame blank: the hints), printed with palette $C8 (FF2's indices: 0 shadow and 2 inside white, 1
+; grey dark grey, 3 letters and lines black); 9 bands of 2 rows. On the Color the link clock at single speed
+; (8192 Hz, as the printer expects): the speed switched for the print (gp_spd). A: 0 printed, 1 no printer, 2
+; an error
+gp_run:     call gp_spd
+            call gp_init
+            jr nz, .np
+            ld b, 4
+            call gp_wait
+            xor a
+            ld [CF_BAND], a
+.bd:        call gp_data
+            jr nz, .np
+            ld hl, CF_BAND
+            inc [hl]
+            ld a, [hl]
+            cp 9
+            jr c, .bd
+            ld c, 4                         ; the end of the data: an empty data packet
+            ld de, 0
+            call gp_head
+            call gp_tail
+            jr nz, .np
+            ld c, 2                         ; print: 1 sheet, margins 1 / 3, palette, exposure
+            ld de, 4
+            call gp_head
+            ld a, 1
+            call gp_ts
+            ld a, $13
+            call gp_ts
+            ld a, $C8
+            call gp_ts
+            ld a, $40
+            call gp_ts
+            call gp_tail
+            jr nz, .np
+            xor a
+            ld [CF_SEEN], a
+            ld de, 1800                     ; (30 seconds at most)
+.po:        push de
+            ld b, 15
+            call gp_wait
+            ld c, $0F                       ; the status
+            ld de, 0
+            call gp_head
+            call gp_tail
+            pop de
+            jr nz, .np
+            ld a, [CF_ST]
+            and $E0                         ; (paper jam, temperature, battery)
+            jr nz, .er
+            ld a, [CF_ST]
+            and $02                         ; (printing)
+            jr z, .ni
+            ld [CF_SEEN], a
+            jr .nx
+.ni:        ld a, [CF_SEEN]
+            and a
+            jr nz, .ok
+            ld a, e                         ; (never seen printing within 5 seconds: done)
+            cp low(1800 - 300)
+            jr nz, .nx
+            ld a, d
+            cp high(1800 - 300)
+            jr z, .ok
+.nx:        ld a, e
+            sub 15
+            ld e, a
+            jr nc, .po1
+            dec d
+.po1:       bit 7, d
+            jr z, .po
+.ok:        xor a
+            jr .x
+.np:        ld a, 1
+            jr .x
+.er:        ld a, 2
+.x:         push af
+            call gp_spd
+            pop af
+            ret
+; B frames
+gp_wait:    push bc
+            call wait_vbl
+            pop bc
+            dec b
+            jr nz, gp_wait
+            ret
+; init: NZ if no printer answers
+gp_init:    ld c, 1
+            ld de, 0
+            call gp_head
+            jp gp_tail
+; band CF_BAND (rows 2 n, 2 n + 1): 640 bytes; NZ if no printer
+gp_data:    ld c, 4
+            ld de, 640
+            call gp_head
+            ld a, [CF_BAND]
+            add a, a
+            ld c, a                         ; C = the row
+            call .row
+            inc c
+            call .row
+            jp gp_tail
+.row:       ld b, 0
+.cl:        push bc
+            ld a, c                         ; (rows 14-16 inside the frame: blank)
+            cp 14
+            jr c, .k
+            cp 17
+            jr nc, .k
+            ld a, b
+            and a
+            jr z, .k
+            cp 19
+            jr z, .k
+            ld b, 8
+.bl:        xor a
+            call gp_ts
+            ld a, $FF
+            call gp_ts
+            dec b
+            jr nz, .bl
+            jr .nc
+.k:         ld l, c                         ; the cell in the map shown
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, l
+            add a, b
+            ld l, a
+            ldh a, [rLCDC]
+            ld d, $98
+            bit 3, a
+            jr z, .m
+            ld d, $9C
+.m:         ld a, h
+            add a, d
+            ld h, a
+            push hl
+            ld d, 0
+            call vr_rd                      ; the tile
+            pop hl
+            ld e, a
+            ld d, 1                         ; (its attributes: bit 3 the bank)
+            call vr_rd
+            ld d, 0
+            bit 3, a
+            jr z, .b0
+            inc d
+.b0:        ld l, e                         ; its data ($8800 addressing unless LCDC bit 4)
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ldh a, [rLCDC]
+            bit 4, a
+            ld a, $80
+            jr nz, .ad
+            bit 7, e
+            jr nz, .ad
+            ld a, $90
+.ad:        add a, h
+            ld h, a
+            ld b, 16
+.sb:        call vr_rd
+            inc hl
+            push hl
+            call gp_ts
+            pop hl
+            dec b
+            jr nz, .sb
+.nc:        pop bc
+            inc b
+            ld a, b
+            cp 20
+            jr c, .cl
+            ret
+; HL = a VRAM address, D = its bank (the Color) -> A = the byte (outside mode 3, interrupts held)
+vr_rd:      di
+            ldh a, [is_cgb]
+            and a
+            jr z, .w
+            ld a, d
+            ldh [rVBK], a
+.w:         ldh a, [rSTAT]
+            and 2
+            jr nz, .w
+            ld a, [hl]
+            push af
+            ldh a, [is_cgb]
+            and a
+            jr z, .x
+            xor a
+            ldh [rVBK], a
+.x:         pop af
+            reti
+; a packet's head: command C, length DE (the sum from the command on)
+gp_head:    ld a, $88
+            call gp_tx
+            ld a, $33
+            call gp_tx
+            xor a
+            ld [CF_SUM], a
+            ld [CF_SUM + 1], a
+            ld a, c
+            call gp_ts
+            xor a
+            call gp_ts
+            ld a, e
+            call gp_ts
+            ld a, d
+            jp gp_ts
+; its tail: the sum, then alive and the status; NZ if not alive
+gp_tail:    ld a, [CF_SUM]
+            call gp_tx
+            ld a, [CF_SUM + 1]
+            call gp_tx
+            xor a
+            call gp_tx
+            ld [CF_AL], a
+            xor a
+            call gp_tx
+            ld [CF_ST], a
+            ld a, [CF_AL]
+            cp $81
+            ret
+; a byte counted in the sum (keeps BC, DE)
+gp_ts:      push af
+            push hl
+            ld hl, CF_SUM
+            add a, [hl]
+            ld [hl+], a
+            jr nc, .n
+            inc [hl]
+.n:         pop hl
+            pop af
+; a byte out, the printer's byte back (internal clock; a second at most: no printer reads $FF)
+gp_tx:      ldh [rSB], a
+            ld a, $81
+            ldh [$FF02], a
+            push bc
+            ld bc, 0
+.w:         ldh a, [$FF02]
+            rlca
+            jr nc, .d
+            dec bc
+            ld a, b
+            or c
+            jr nz, .w
+.d:         pop bc
+            ldh a, [rSB]
+            ret
+; the Color's speed switched (single <-> double): the link clock 8192 Hz for the printer; the music's
+; timer reload as at boot for the new speed
+gp_spd:     ldh a, [is_cgb]
+            and a
+            ret z
+            call wait_vbl
+            di
+            ldh a, [rIE]
+            push af
+            xor a
+            ldh [rIE], a
+            ld a, $30
+            ldh [rP1], a
+            ld a, 1
+            ldh [rKEY1], a
+            stop
+            nop
+            ldh a, [rKEY1]
+            bit 7, a
+            ld a, 188
+            ld b, 40
+            jr z, .t
+            ld a, 120
+            ld b, 79
+.t:         ld [tm_base], a
+            ldh [rTMA], a
+            ld a, b
+            ld [tm_frac], a
+            pop af
+            ldh [rIE], a
+            reti

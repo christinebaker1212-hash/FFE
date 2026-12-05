@@ -229,6 +229,7 @@ battle_go:  ld [b_id], a
             pop hl
 .sx:        dec b
             jr nz, .sn
+            FAR BEST_BANK, cm_new           ; (the Certificate's record when the Bestiary is whole)
             call bt_stats
             FAR BTL2_BANK, bs_open          ; the screen, the monsters, the party coming in
             call bt_main

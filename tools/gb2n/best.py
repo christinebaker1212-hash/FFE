@@ -59,6 +59,7 @@ def bank(rom, enc):
     out = bytes(d) + bytes(nb)
     assert len(out) <= RUSH_AT, len(out)
     out = out + bytes(RUSH_AT - len(out)) + bytes(boss_rush(rom)) + b'\xff'
+    out = out + bytes(0x17F0 - len(out)) + bytes([last_boss(rom)])      # BST_LAST
     assert len(out) <= 0x1800, len(out)
     return out
 
@@ -80,3 +81,12 @@ def boss_rush(rom):
         seen.add(m)
         out.append((stats(rom, m)['hp'], bid))
     return [b for _, b in sorted(out)][:24]
+
+
+def last_boss(rom):
+    """the final battle's ($7E) first monster: the Emperor (the Boss Rush opens once he is met)"""
+    b11 = rom.bank(11)
+    p = b11[0x0620 + 8 * 0x7E:0x0628 + 8 * 0x7E]
+    m = b11[0x0AA0 + 4 * p[5]]
+    assert m < 128, m
+    return m

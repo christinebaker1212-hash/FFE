@@ -1147,7 +1147,19 @@ vw_text:    push hl
             ld [vw_fnt], a
             ld a, d
             ld [vw_fnt + 1], a
-            bit 3, b
+            bit 6, b                        ; centred (S_CTR): x = the middle - width / 2
+            jr z, .nc
+            push hl
+            push bc
+            call vw_width
+            srl a
+            ld b, a
+            ld a, [vw_x]
+            sub b
+            ld [vw_x], a
+            pop bc
+            pop hl
+.nc:        bit 3, b
             jr z, .go
             push hl                         ; right-aligned: x = right edge - (width - 1)
             call vw_width

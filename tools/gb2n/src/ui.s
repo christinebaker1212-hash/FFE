@@ -15,6 +15,7 @@ S_COND     = 4
 S_RIGHT    = 8
 S_INK      = $10            ; (unseen ink: the cells it covers always get tiles)
 S_HALF     = $20            ; (4 pixels lower: over its row's lower half and the next row's upper)
+S_CTR      = $40            ; (centred on x)
 UIG_RNG    = UG_RNG
 LCDC_UI    = $83            ; LCD on, BG tiles $8800 mode, map $9800, sprites on
 
