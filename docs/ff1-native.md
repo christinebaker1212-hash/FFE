@@ -1528,3 +1528,28 @@ one reaches parity, so the owner can keep playing).
       checked) and VRAM checker 0: White-window tours on DMG and SGB, 6000 frames of random play (DMG). Built with and
       without the GBA ROM.
     - Not changed: field dialogue boxes stay black in both window colours (the field's font tiles are its own).
+87. Owner (2026-12-05): "Make the field dialogue boxes follow the White setting too. Additionally, bestiary entries must
+    have a 1px black outline, similar to the party members. Finally, invert the colors of the windowskin border, so it
+    matches the original window colors, with white in the middle, grey outlining."
+    - Frames on White (`extras.s` `wfr_set`, bank 107): the menus' frame tiles (font codes $10-$18 at $9100) are rewritten
+      whenever a screen's font loads (LCD off) and when Config's Window changes (LCD on, a byte at a time in STAT mode 0 / 1),
+      recoded so that the inverted BGP shows them as on Black windows: dark grey / white / dark grey lines, with white round
+      them instead of black (data v: 0 -> 3, 1 -> 2, 2 -> 1, 3 -> 3; per row lo = not lo or hi, hi = not hi or lo). The Gold
+      windows' ornate frame (`gs_tdmg`) goes through the same recoding. `wfr_cur` ($C99F) remembers what $9100 holds, so an
+      unchanged frame is not rewritten with the LCD on. Not on the Color or SGB.
+    - Field boxes (`font_map9`, moved from bank 0 to bank 107 with `fm_wht`): the field uses the identity BGP, so on White
+      its font tiles themselves are recoded when the map's font loads: the frame codes' black (3) becomes white (0), so the
+      frame looks like the menus' White frame; letters and icons are inverted (black on white). Indoor maps and towns only:
+      the overworld has no room for the font and shows no boxes (its statues' words use a screen of their own). A change in
+      Config takes effect on closing the menu (the map reloads its font).
+    - Bestiary outline (`extras.s` `bs_ol` / `ol_tl` / `ol_mk` / `ol_cell`, bank 107, after `bs_wht`, LCD off): every
+      window pixel next to an enemy pixel (left, right, above, below, across cell borders) becomes black, one pixel wide,
+      as round the party's pictures. Where the picture meets its box's edge or a blank cell (the font's shared blank
+      tile, which cannot be drawn on), the enemy's own edge pixels turn black instead. Built row by row from VRAM with
+      the row above's original bottom masks kept, in the field metatile queue ($C700-$C88F, unused on Bestiary screens).
+      White windows only: on Black windows and on the Color / SGB the pictures sit on black, where an outline cannot show.
+    - Checked in SameBoy (DMG): field box (Cornelia), main menu, Items, Config and Window toggled live, Gold frames, the
+      Bestiary (Hellhound, Ogre, Cobra, Skeleton, the four Fiends' forms, Chaos), Black windows unchanged, battle windows
+      unchanged (they stay black). Color Bestiary with a white window colour (pictures on black). Strict checker (SB_LCHK,
+      positive control 3 lines) and VRAM checker 0: White tours on DMG and SGB, Bestiary tour, a Color tour, 3 x 8000
+      frames of random play with White on, an overworld battle with White on. Built with and without the GBA ROM.

@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: White windows' orbs / Bestiary pictures)
+# GB port status (last updated 2026-12-05: White frames / field boxes / Bestiary outline)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1491,6 +1491,8 @@ Then (item 85): DMG readable on an original, unlit screen: light overworld grass
 patterns calmed under the party, grey menu ink two shades from the window, a dark hand on White windows.
 Then (item 86): White windows no longer show background pictures as negatives: the orbs' highlights white (a set of
 their own), the Bestiary's pictures one shade darker on the white; Black stays the default.
+Then (item 87): White windows' frames as the Black ones (grey lines, white middle, white round them; Gold frames too, Config
+switches them live), field dialogue boxes white on White, a 1-pixel black outline round the Bestiary's pictures on White.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

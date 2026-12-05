@@ -1092,6 +1092,7 @@ bs_art:     ld a, b
             pop af
             dec a
             jr nz, .cr
+            call bs_ol                      ; (White windows: its black outline)
             call .clr
             ld a, [bs_aw]                   ; centred in the area
             ld hl, bs_w
@@ -2628,17 +2629,7 @@ gp_spd:     ldh a, [is_cgb]
 ; ---- the plain Game Boy's screen shades (moved from bank 0), and the Gold windows' frame laid on
 ; a screen being opened (LCD off; the certificate always)
 scr_dmgp2:  call .p
-            ldh a, [rLCDC]
-            bit 7, a
-            ret nz
-            ld a, [gs_on]
-            ld hl, cf_frm
-            or [hl]
-            ret z
-            ld hl, gs_tdmg
-            ld de, $9100
-            ld bc, 9 * 16
-            jp memcpy
+            jp wfr_set                      ; (the frame tiles for the window colour, gold)
 .p:         ld a, [sgb_on]
             and a
             jr nz, .b
@@ -3624,3 +3615,574 @@ bs_kall:    call bs_on
             call bs_chk2
             ld [hl], c
 .x:         jp bs_off
+
+
+section bank 107, $53E0                     ; (free space)
+; ---- Options' White windows (plain Game Boy, not the SGB; owner, 2026-12-05): Z when they are off
+wht_on:     ldh a, [is_cgb]
+            and a
+            jr nz, .n
+            ld a, [sgb_on]
+            and a
+            jr nz, .n
+            ld a, [opt_dmgw]
+            and a
+            ret
+.n:         xor a
+            ret
+
+; the menus' frame tiles (font codes $10-$18 at $9100): the Gold windows' set or the font's; on White
+; windows recoded so the inverted BGP shows them as on black windows (grey lines round a white one) with
+; the black round them white (data v: 0 -> 3, 1 -> 2, 2 -> 1, 3 -> 3: lo = not lo or hi, hi = not hi
+; or lo). Written whenever the colour is applied: LCD on (Config's Window), a byte at a time in mode 0 / 1
+wfr_cur    = $C99F          ; what $9100 holds: bit 1 gold, bit 0 White (free byte, cleared at boot)
+wfr_set:    ldh a, [is_cgb]
+            and a
+            ret nz
+            call wht_on
+            ld c, a
+            ld a, [gs_on]
+            ld hl, cf_frm
+            or [hl]
+            jr z, .g0
+            ld a, 2
+.g0:        or c
+            ld hl, wfr_cur
+            ld b, [hl]
+            ld [hl], a
+            ld c, a
+            ldh a, [rLCDC]                  ; LCD off (a screen's font just loaded): always;
+            bit 7, a                        ;   on: only a change
+            jr z, .go
+            ld a, c
+            cp b
+            ret z
+.go:        ld b, 0
+.t:         push bc
+            ld a, [gs_on]
+            ld hl, cf_frm
+            or [hl]
+            jr z, .f
+            ld l, b                         ; gold: gs_tdmg + 16 n (this bank)
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, gs_tdmg
+            add hl, de
+            ld de, alt_buf
+            ld bc, 16
+            call memcpy
+            jr .r
+.f:         ld l, b                         ; the font's: C_FONTDMG + $100 + 16 n
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, C_FONTDMG + $100
+            add hl, de
+            ld de, alt_buf
+            ld bc, 16
+            ld a, COMMON
+            call far_copy
+.r:         call wht_on
+            jr z, .w
+            ld hl, alt_buf
+            ld c, 8
+.m:         ld a, [hl+]                     ; lo, hi -> not lo or hi, not hi or lo
+            ld d, a
+            ld e, [hl]
+            cpl
+            or e
+            dec hl
+            ld [hl+], a
+            ld a, e
+            cpl
+            or d
+            ld [hl+], a
+            dec c
+            jr nz, .m
+.w:         pop bc
+            push bc
+            ld l, b                         ; -> $9100 + 16 n
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $9100
+            add hl, de
+            ld d, h
+            ld e, l
+            ld hl, alt_buf
+            ld c, 16
+.b:         ld b, [hl]
+            inc hl
+            ldh a, [rLCDC]
+            bit 7, a
+            jr z, .o
+            di
+.s:         ldh a, [rSTAT]
+            and 2
+            jr nz, .s
+            ld a, b
+            ld [de], a
+            ei
+            jr .k
+.o:         ld a, b
+            ld [de], a
+.k:         inc de
+            dec c
+            jr nz, .b
+            pop bc
+            inc b
+            ld a, b
+            cp 9
+            jr c, .t
+            ret
+
+; load_map (LCD off): the map's font table to font_tbl; DMG: the font into the map's free tiles
+; (icons $01-$1F, frame $10-$18, letters), then White windows' recoding (fm_wht)
+font_map9:  ld a, [map_bank]
+            ld hl, M_FONT
+            ld de, font_tbl
+            ld bc, 128
+            call far_copy
+            ldh a, [is_cgb]
+            and a
+            ret nz
+            ldh a, [maptype]
+            and a
+            ret nz                          ; (the overworld shows no text box)
+            ld c, $01
+.l:         ld l, c                         ; tile for code C
+            ld h, high(font_tbl)
+            ld a, [hl]
+            and a
+            jr z, .n
+            call tile_addr                  ; DE = VRAM of BG tile A
+            ld a, c                         ; HL = C_FONTDMG + 16 code
+            swap a
+            ld l, a
+            and $0F
+            add a, high(C_FONTDMG)
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            push bc
+            ld bc, 16
+            ld a, COMMON
+            call far_copy
+            pop bc
+.n:         inc c
+            bit 7, c
+            jr z, .l
+; the field's text tiles (text.s font_map, LCD off: font_tbl's codes in the map's free tiles) on White
+; windows: the identity BGP shows them as they are, so letters and icons inverted (dark on white), the
+; frame's black (3) white, its grey and white lines kept
+fm_wht:     call wht_on
+            ret z
+            ld c, $01
+.l:         ld l, c
+            ld h, high(font_tbl)
+            ld a, [hl]
+            and a
+            jr z, .n
+            call tile_addr                  ; DE = its VRAM
+            ld h, d
+            ld l, e
+            ld b, 8
+            ld a, c
+            sub $10
+            cp 9
+            jr c, .fr
+.x:         ld a, [hl]                      ; letters, icons: every value 3 - v
+            cpl
+            ld [hl+], a
+            ld a, [hl]
+            cpl
+            ld [hl+], a
+            dec b
+            jr nz, .x
+            jr .n
+.fr:        ld a, [hl+]                     ; frame: 3 -> 0 (m = lo and hi off in both)
+            ld d, a
+            and [hl]
+            cpl
+            ld e, a
+            ld a, [hl]
+            and e
+            ld [hl-], a
+            ld a, d
+            and e
+            ld [hl+], a
+            inc hl
+            dec b
+            jr nz, .fr
+.n:         inc c
+            bit 7, c
+            jr z, .l
+            ret
+
+section bank 107, $7060                     ; (free space)
+; ---- the Bestiary picture's 1-pixel black outline on White windows (owner, 2026-12-05: as the
+; party's pictures have; LCD off, after bs_wht, BS_ART / bs_w x bs_h filled). An enemy pixel is a value
+; other than 3 (the window); a window pixel next to one (left, right, above, below, also across
+; cells) becomes 0 (black there); where the enemy meets the box's edge or a blank cell, whose tile is
+; the font's and shared, its own edge pixels become black instead. Row by row: this row's masks from
+; VRAM, the row above's bottom masks kept from before it was outlined, the row below's top masks read
+; before it is (buffers in the field's metatile queue, unused here)
+OL_M       = $C708          ; masks, 8 a column; columns -1 .. 16 ($C700-$C78F), 0 outside
+OL_U       = $C800          ; the row above's bottom masks (16)
+OL_D       = $C810          ; the row below's top masks
+OL_T       = $C821          ; this row's tiles (0 blank), x -1 .. 16
+OL_TU      = $C841          ; the row above's
+OL_TD      = $C861          ; the row below's
+ol_y       = $C880
+ol_x       = $C881
+ol_r       = $C882
+ol_c       = $C883
+ol_e       = $C884          ; bit 0 left, 1 right, 2 above, 3 below: no neighbour there
+ol_p       = $C885          ; 2: the cell's tile in VRAM
+
+bs_ol:      call wht_on
+            ret z
+            ld hl, OL_U
+            ld b, 16
+            xor a
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            ld hl, OL_TU - 1
+            ld b, 18
+.z2:        ld [hl+], a
+            dec b
+            jr nz, .z2
+            ld [ol_y], a
+.row:       ld a, [ol_y]
+            ld de, OL_T
+            call ol_tl
+            ld a, [ol_y]
+            inc a
+            ld de, OL_TD
+            call ol_tl
+            ld hl, OL_M - 8
+            ld b, 18 * 8
+            xor a
+.z3:        ld [hl+], a
+            dec b
+            jr nz, .z3
+            ld de, OL_T                     ; this row's masks
+            ld hl, OL_M
+            ld a, [bs_w]
+            ld b, a
+.lm:        ld a, [de]
+            inc de
+            push bc
+            ld c, 0
+.lr:        push af
+            call ol_mk
+            ld [hl+], a
+            pop af
+            inc c
+            bit 3, c
+            jr z, .lr
+            pop bc
+            dec b
+            jr nz, .lm
+            ld de, OL_TD                    ; the row below's top masks
+            ld hl, OL_D
+            ld a, [bs_w]
+            ld b, a
+.ld:        ld a, [de]
+            inc de
+            push bc
+            ld c, 0
+            call ol_mk
+            pop bc
+            ld [hl+], a
+            dec b
+            jr nz, .ld
+            xor a
+            ld [ol_x], a
+.cx:        ld a, [ol_x]
+            ld e, a
+            ld d, 0
+            ld hl, OL_T
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, .nx
+            push hl
+            ld l, a                         ; tile t: $8800 + 16 t
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $8800
+            add hl, de
+            ld a, l
+            ld [ol_p], a
+            ld a, h
+            ld [ol_p + 1], a
+            pop hl
+            ld c, 0
+            dec hl
+            ld a, [hl]
+            and a
+            jr nz, .f1
+            set 0, c
+.f1:        inc hl
+            inc hl
+            ld a, [hl]
+            and a
+            jr nz, .f2
+            set 1, c
+.f2:        ld de, OL_TU - OL_T - 1
+            add hl, de
+            ld a, [hl]
+            and a
+            jr nz, .f3
+            set 2, c
+.f3:        ld de, OL_TD - OL_TU
+            add hl, de
+            ld a, [hl]
+            and a
+            jr nz, .f4
+            set 3, c
+.f4:        ld a, c
+            ld [ol_e], a
+            call ol_cell
+.nx:        ld a, [ol_x]
+            inc a
+            ld [ol_x], a
+            ld hl, bs_w
+            cp [hl]
+            jr c, .cx
+            ld hl, OL_M + 7                 ; the next row's "above": these, unoutlined
+            ld de, OL_U
+            ld b, 16
+.cu:        ld a, [hl]
+            ld [de], a
+            inc de
+            ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .cu2
+            inc h
+.cu2:       dec b
+            jr nz, .cu
+            ld hl, OL_T - 1
+            ld de, OL_TU - 1
+            ld b, 18
+.ct:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .ct
+            ld a, [ol_y]
+            inc a
+            ld [ol_y], a
+            ld hl, bs_h
+            cp [hl]
+            jp c, .row
+            ret
+
+section bank 107, $7260                     ; (free space)
+; row A's tiles -> DE (x 0 ..; 0 for a blank, and outside the box; DE - 1 .. DE + 16 cleared first)
+ol_tl:      push af
+            ld h, d
+            ld l, e
+            dec hl
+            ld b, 18
+            xor a
+.c:         ld [hl+], a
+            dec b
+            jr nz, .c
+            pop af
+            ld hl, bs_h
+            cp [hl]
+            ret nc
+            ld b, a
+            inc b
+            ld hl, BS_ART
+            ld a, [bs_w]
+            add a, a
+            ld c, a
+.m:         dec b
+            jr z, .g
+            ld a, l
+            add a, c
+            ld l, a
+            jr nc, .m
+            inc h
+            jr .m
+.g:         ld a, [bs_w]
+            ld b, a
+.x:         ld a, [hl+]
+            inc hl
+            cp $12
+            jr nc, .k
+            xor a
+.k:         ld [de], a
+            inc de
+            dec b
+            jr nz, .x
+            ret
+
+; A = tile (0: none), C = row -> A = its enemy mask (1: a value other than 3)
+ol_mk:      and a
+            ret z
+            push hl
+            push de
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $8800
+            add hl, de
+            ld a, c
+            add a, a
+            ld e, a
+            ld d, 0
+            add hl, de
+            ld a, [hl+]
+            and [hl]
+            cpl
+            pop de
+            pop hl
+            ret
+
+; the cell [ol_x] of this row: its 8 rows outlined in VRAM (ol_p)
+ol_cell:    ld a, [ol_x]
+            add a, a
+            add a, a
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, OL_M
+            add hl, de
+            xor a
+            ld [ol_r], a
+.r:         ld a, [hl]
+            ld [ol_c], a
+            ld b, a                         ; left and right within the cell
+            srl b
+            add a, a
+            or b
+            ld b, a
+            push hl
+            ld de, $FFF8                    ; the cell to the left: its bit 0 next to bit 7
+            add hl, de
+            ld a, [hl]
+            rrca
+            and $80
+            or b
+            ld b, a
+            ld de, 16                       ; to the right: its bit 7 next to bit 0
+            add hl, de
+            ld a, [hl]
+            rlca
+            and 1
+            or b
+            ld b, a
+            pop hl
+            ld a, [ol_r]                    ; above
+            and a
+            jr nz, .u1
+            push hl
+            ld a, [ol_x]
+            ld e, a
+            ld d, 0
+            ld hl, OL_U
+            add hl, de
+            ld a, [hl]
+            pop hl
+            jr .u2
+.u1:        dec hl
+            ld a, [hl+]
+.u2:        or b
+            ld b, a
+            ld a, [ol_r]                    ; below
+            cp 7
+            jr nz, .d1
+            push hl
+            ld a, [ol_x]
+            ld e, a
+            ld d, 0
+            ld hl, OL_D
+            add hl, de
+            ld a, [hl]
+            pop hl
+            jr .d2
+.d1:        inc hl
+            ld a, [hl-]
+.d2:        or b
+            ld b, a
+            ld a, [ol_c]
+            cpl
+            and b
+            ld b, a                         ; B: window pixels next to the enemy
+            ld a, [ol_e]
+            ld c, a
+            bit 0, c
+            jr z, .e1
+            ld a, [ol_c]
+            and $80
+            or b
+            ld b, a
+.e1:        bit 1, c
+            jr z, .e2
+            ld a, [ol_c]
+            and 1
+            or b
+            ld b, a
+.e2:        ld a, [ol_r]
+            and a
+            jr nz, .e3
+            bit 2, c
+            jr z, .e3
+            ld a, [ol_c]
+            or b
+            ld b, a
+.e3:        ld a, [ol_r]
+            cp 7
+            jr nz, .e4
+            bit 3, c
+            jr z, .e4
+            ld a, [ol_c]
+            or b
+            ld b, a
+.e4:        push hl
+            ld a, [ol_p]
+            ld l, a
+            ld a, [ol_p + 1]
+            ld h, a
+            ld a, [ol_r]
+            add a, a
+            ld e, a
+            ld d, 0
+            add hl, de
+            ld a, b                         ; those pixels 0
+            cpl
+            ld c, a
+            ld a, [hl]
+            and c
+            ld [hl+], a
+            ld a, [hl]
+            and c
+            ld [hl], a
+            pop hl
+            inc hl
+            ld a, [ol_r]
+            inc a
+            ld [ol_r], a
+            cp 8
+            jp c, .r
+            ret

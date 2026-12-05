@@ -45,45 +45,9 @@ text_pals:  ld a, $B8                       ; BG palette 7 (the window colours: 
             ret
 
 ; load_map (LCD off), DMG: the font into the map's free tiles; the table kept in WRAM
-font_map:   ld a, [map_bank]
-            call sbank
-            ld hl, M_FONT
-            ld de, font_tbl
-            ld bc, 128
-            call memcpy
-            ldh a, [is_cgb]
-            and a
-            ret nz
-            ldh a, [maptype]
-            and a
-            ret nz                          ; (the overworld shows no text box)
-            ld c, $01                       ; (icons $01-$1F, frame $10-$18, letters)
-.l:         ld a, c                         ; tile for code C
-            ld l, a
-            ld h, high(font_tbl)
-            ld a, [hl]
-            and a
-            jr z, .n
-            call tile_addr                  ; DE = VRAM of BG tile A
-            ld a, c                         ; HL = C_FONTDMG + 16 code
-            swap a
-            ld l, a
-            and $0F
-            add a, high(C_FONTDMG)
-            ld h, a
-            ld a, l
-            and $F0
-            ld l, a
-            ld a, COMMON
-            call sbank
-            push bc
-            ld bc, 16
-            call memcpy
-            pop bc
-.n:         inc c
-            bit 7, c
-            jr z, .l
-            ret
+font_map:   ld a, EXTRA_BANK                ; (moved to bank 107, extras.s font_map9: bank 0
+            ld hl, font_map9                ;   was full; Options' White windows there too)
+            jp bank_call
 
 ; A = BG tile number ($8800 addressing) -> DE = its VRAM address
 tile_addr:  push hl
