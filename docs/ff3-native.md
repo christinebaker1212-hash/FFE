@@ -1207,3 +1207,18 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   item type the same, `btlmsg.s bm_iname`; message $29 is the only one of that type). The widest, "Treasure:
   Three-Section Staff", is 138 of the line's 144 pixels.
 - Left as they are (the finder's other hits): the encounter transition's white flashes and the fade to white are meant.
+
+### 2026-12-05, playthrough sweep: the story chain to the Sealed Cave and the Jinn
+- A bot (scratch, never committed) plays the story with the release ROM: Ur, the Nepto shrine trigger, Cid's airship,
+  the Sealed Cave (maps 103-106), the Jinn and Sasune. Engine faults it found and fixed:
+  - World-map event triggers (FF3 3E/C6DF: a tile with p2 bit 7 runs trigger p2 & $7F for any vehicle) were missing:
+    the trigger at (90,59) that opens map 95 (Cid's airship) never fired (`vehx.s vstep`, `event.s trig_id`).
+  - The boulder at (81,54) on world 0 (3E/C603: refused on foot, by chocobo and by airship while $6020 bit 0 is set).
+  - The vehicle event switches (3B ev_vsw: the airship / chocobo flags) and landing (`vehx.s veh_land` used map_at,
+    which leaves the world tiles' ROM bank mapped in banked code: a hang on every landing; now `map_atb`).
+  - **A battle's reload kept no npcs:** FF3 reloads the map after a battle (3F/E7F8) without loading its npcs again, so
+    what an event moved, showed or hid stays. Ours reloaded the npc list, so the Jinn's event (2D/A6A5) waited forever
+    for an object hidden mid-move ("13 13" after battle $4E). `cfgs.s pass_np` keeps them when `pass_bt` is set (a
+    battle's reload); the prologue / epilogue's return (`event.s cut_go`, also 3F/E7F8) sets it too.
+  - Bank 0 room: the $D9 / $DE / $DF event commands moved to CODE10 behind rst $30 stubs (test builds had overflowed
+    bank 0 by the 17 bytes of the test hooks since the triggers' stubs).

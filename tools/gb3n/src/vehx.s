@@ -383,3 +383,41 @@ vsw_veh:    ld a, [VEH]
             set 7, [hl]
             ret
 .t:         db $08, $04, $10, $20
+
+; event commands moved out of bank 0 (event.s ev_chain / ev_surf / ev_hp1: rst $30 stubs)
+; $D9 the ship chained up at (169, 184) on world 3
+ev_chainx:  ld a, $A9
+            ld [GS + $01], a
+            ld a, $B8
+            ld [GS + $02], a
+            ld a, 1
+            ld [GS + $00], a
+            ld a, 3
+            ld [GS + $03], a
+            ld a, [GS + $20]
+            or $20
+            ld [GS + $20], a
+            ret
+; $DE the surface world emerges (the world 3 from now on)
+ev_surfx:   ld a, [GS + $11]
+            or $80
+            ld [GS + $11], a
+            ld a, 3
+            ld [cur_world], a
+            ret
+; $DF HP 1 for those at 0
+ev_hp1x:    ld hl, GS + $10C
+            ld b, 4
+.l:         ld a, [hl+]
+            or [hl]
+            dec hl
+            jr nz, .n
+            ld [hl], 1
+.n:         ld a, l
+            add a, $40
+            ld l, a
+            jr nc, .c
+            inc h
+.c:         dec b
+            jr nz, .l
+            ret

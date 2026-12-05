@@ -773,46 +773,25 @@ cut_go:     ld b, a
             ld hl, cut_end                  ; ($82: the ending, for tests)
 .g:         ld a, CODE5
             call far_call
+            ldh a, [is_world]               ; (fix:E7F8, as a battle's: the npcs and passages
+            xor 1                           ;   kept - cfgs.s pass_np)
+            ld [pass_bt], a
             ld a, $FF                       ; (no map title)
             ld [m_title], a
             ld [m_title2], a
             jp load_map
 ; $D9 the ship chained up at (169, 184) on world 3
-ev_chain:   ld a, $A9
-            ld [GS + $01], a
-            ld a, $B8
-            ld [GS + $02], a
-            ld a, 1
-            ld [GS + $00], a
-            ld a, 3
-            ld [GS + $03], a
-            ld a, [GS + $20]
-            or $20
-            ld [GS + $20], a
-            ret
-; $DE the surface world emerges (the world 3 from now on)
-ev_surf:    ld a, [GS + $11]
-            or $80
-            ld [GS + $11], a
-            ld a, 3
-            ld [cur_world], a
-            ret
-; $DF HP 1 for those at 0
-ev_hp1:     ld hl, GS + $10C
-            ld b, 4
-.l:         ld a, [hl+]
-            or [hl]
-            dec hl
-            jr nz, .n
-            ld [hl], 1
-.n:         ld a, l
-            add a, $40
-            ld l, a
-            jr nc, .c
-            inc h
-.c:         dec b
-            jr nz, .l
-            ret
+ev_chain:   rst $30                         ; (vehx.s: bank 0's room; btlbase.s far_s)
+            db CODE10
+            dw ev_chainx
+; $DE the surface world emerges (vehx.s)
+ev_surf:    rst $30
+            db CODE10
+            dw ev_surfx
+; $DF HP 1 for those at 0 (vehx.s)
+ev_hp1:     rst $30
+            db CODE10
+            dw ev_hp1x
 ; $E8 / $E9 clear / set status (all members): $6102 and / or the parameter
 ev_stclr:   ld c, 0
             jr ev_st

@@ -316,6 +316,15 @@ pass_ev:    ld a, [pass_b]
             or b
             ld d, a
             jp q_mt
+; load_map: the passages, then the map's npcs - but a battle's reload keeps them as they are
+; (fix:E7F8 has no load npcs: an event's moved / shown / hidden objects stay; far_call's bank back)
+pass_np:    ld a, [pass_bt]
+            push af
+            call pass_re
+            pop af
+            and a
+            ret nz
+            jp load_npcs
 pass_re:    ld a, [pass_bt]                 ; (only a battle's reload keeps them: leaving the map
             and a                           ;   closes them, as in FF3)
             jr z, .clr

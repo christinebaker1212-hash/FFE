@@ -805,9 +805,8 @@ load_map:   ld a, 1                         ; (the map's tables go to WRAM bank 
             call mp_set                     ;   arriving from a world map: fix:E8C6)
             call init_trig
             ld a, CODE10                    ; (the passages opened on this map: again after a
-            ld hl, pass_re                  ;   battle's reload - cfgs.s)
+            ld hl, pass_np                  ;   battle's reload; then the npcs - cfgs.s)
             call far_call
-            call load_npcs
             jp .gfx
 .world:     sub 3                           ; world map w: its entry and entrance table (bank
             ld [cur_world], a               ;   WLD_BANK $7000 / $7400 + 64 w)
