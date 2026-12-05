@@ -84,6 +84,10 @@ mp_s       = $FFFA              ; a spell ($C8-$FF) / a mode
 mp_v       = $FFFB              ; a 16-bit result (2)
 mp_t       = $FFFD              ; (2)
 
+MSTK       = $D700              ; WRAM 5: the map stack, STK_MAX entries of group, map, x, y (FF3 keeps
+STK_MAX    = 45                 ;   them on the CPU stack: 3F/E2A1, refused below SP $20 - 45 maps under
+                                ;   a world map; bank 5's S16 area ends at $D64B, Sight uses the bank
+                                ;   only on a world map, where the stack is empty)
 N_ANIM     = $DD00              ; 3B/B41A animation frames (CGB attributes), 256 bytes (WRAM bank 1)
 N_RNG      = $CD00              ; fix:FE00 random number table
 EV_DLG     = $C600              ; FF3 $0740: the person's dialogue ids (32)
@@ -356,16 +360,22 @@ start:      di
             ld [cur_grp], a                 ;   FF3's start position ($6009 / $600A + 7)
             ld [cur_map], a
             ld [cur_world], a
-            ld a, 3
-            ld [stack], a
-            xor a
-            ld [stack + 1], a
-            ld a, [GS + $09]
-            add a, 7
-            ld [stack + 2], a
             ld a, [GS + $0A]
             add a, 7
-            ld [stack + 3], a
+            ld c, a
+            ld a, [GS + $09]
+            add a, 7
+            ld b, a
+            xor a
+            call stk_at
+            ld a, 3
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            ld [hl], c
+            call stk_end
             ld a, 1
             ld [stk_n], a
             ld a, $FF
@@ -1489,6 +1499,22 @@ move:       ld a, [moving]
             jr nz, do_act
 .sc:        jp set_scroll
 
+; HL = the map stack's entry A (MSTK + 4 A) with WRAM 5 selected, E = the bank before (stk_end)
+stk_at:     add a, a
+            add a, a
+            add a, low(MSTK)
+            ld l, a
+            ld a, 0
+            adc a, high(MSTK)
+            ld h, a
+            ldh a, [rSVBK]
+            ld e, a
+            ld a, 5
+            ldh [rSVBK], a
+            ret
+stk_end:    ld a, e
+            ldh [rSVBK], a
+            ret
 ; ---- the trigger of the tile just reached (FF3 fix:E26A): $80 entrance: the map, group and
 ; position pushed, the destination map (entrance id -> M_ENT + 48) at its start; $40 exit:
 ; back to the pushed map and position; $C0 exit to the world map (the bottom of the stack
@@ -1499,7 +1525,12 @@ do_act:     ld b, a
             ld a, b
             cp $20
             jp z, battle_go                 ; (a random battle: act_id = battle id)
-            push bc                         ; (FF3: the screen wiped out before the change)
+            cp $80                          ; (an entrance with the map stack full: ignored, before
+            jr nz, .wo                      ;   the wipe - FF3 3F/E299 refuses it below SP $20 and
+            ld a, [stk_n]                   ;   goes on with the map)
+            cp STK_MAX
+            ret nc
+.wo:        push bc                         ; (FF3: the screen wiped out before the change)
             call wipe_out0
             pop bc
             xor a
@@ -1510,21 +1541,12 @@ do_act:     ld b, a
             cp $80
             jr nz, .exit
             call .push
-            jp c, wp_undo
             jr .ent
 .push:      ld a, [stk_n]
-            cp 16
-            ccf
-            ret c
             inc a
             ld [stk_n], a
             dec a
-            add a, a
-            add a, a
-            ld l, a
-            ld h, 0
-            ld de, stack
-            add hl, de
+            call stk_at
             ld a, [cur_grp]
             ld [hl+], a
             ld a, [cur_map]
@@ -1533,8 +1555,7 @@ do_act:     ld b, a
             ld [hl+], a
             ld a, [py]
             ld [hl], a
-            and a
-            ret
+            jp stk_end
 .ent:       ld a, [act_id]
             and $0F
             add a, low(M_ENT + 48)
@@ -1571,12 +1592,7 @@ do_act:     ld b, a
             jp z, wp_undo
 .pop:       dec a
             ld [stk_n], a
-            add a, a
-            add a, a
-            ld l, a
-            ld h, 0
-            ld de, stack
-            add hl, de
+            call stk_at
             ld a, [hl+]
             ld [cur_grp], a
             ld a, [hl+]
@@ -1585,6 +1601,7 @@ do_act:     ld b, a
             ld [px], a
             ld a, [hl]
             ld [py], a
+            call stk_end
             jp load_map
 ; $C0 exit to the world map (fix:E2CE): the world map of $6008 at the map exit's place (00/8880
 ; x, 00/88C0 y by $0730 & $3F), the map stack emptied
@@ -2181,7 +2198,6 @@ tr_id:      ds 1
 act:        ds 1                            ; trigger at the step's end: 0 none, $80 entrance
 act_id:     ds 1                            ;   (id), $40 previous map, $C0 world map
 stk_n:      ds 1                            ; map stack: entries of group, map, x, y
-stack:      ds 4 * 16
 pal_sh:     ds 128
 cur_map:    ds 1
 cur_grp:    ds 1

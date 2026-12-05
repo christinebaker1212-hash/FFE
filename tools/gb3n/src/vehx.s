@@ -325,10 +325,14 @@ veh_ceoff:  xor a
             ld a, [stk_n]
             and a
             jr z, .w
-            ld a, [stack + 2]
+            xor a
+            call stk_at
+            inc hl
+            inc hl
+            ld a, [hl+]
             ld b, a
-            ld a, [stack + 3]
-            ld c, a
+            ld c, [hl]
+            call stk_end
 .w:         ld a, b
             ld [GS + $05], a
             ld a, c

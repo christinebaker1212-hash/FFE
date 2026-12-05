@@ -157,6 +157,10 @@ sus_load:   call sus_on
             ld de, sus_vars
             ld bc, sus_end - sus_vars
             call memcpy
+            ldh a, [rSVBK]                  ; (the map stack: WRAM 5)
+            push af
+            ld a, 5
+            ldh [rSVBK], a
             ld de, $B500                    ; the place (the order of sus_pos)
             ld hl, sus_pos
 .p:         ld a, [hl+]
@@ -175,7 +179,10 @@ sus_load:   call sus_on
             pop hl
             inc hl
             jr .p
-.pd:        ld a, [opt_spd]
+.pd:
+            pop af
+            ldh [rSVBK], a
+            ld a, [opt_spd]
             ld [msg_speed], a
             call sus_off
             ld a, CODE15                    ; (the Sound Test code just played: the point gets it -

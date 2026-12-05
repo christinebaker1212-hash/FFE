@@ -6,10 +6,10 @@
 ; - The Sound Test code (songs 1 9 9 2 1 1 2 4 played in a row: bst.s sc_feed) arms sc_arm; the next save
 ;   loaded, a file or the suspend point, gets SC_MARK and KN_MARK (sc_apply): the multipliers go to 128X,
 ;   No Encounters appears, and the main menu's Save works on every map, the exact place kept with the file
-;   (kn_plsave / kn_plload: cart RAM bank 0 $B800 + $80 file).
+;   (kn_plsave / kn_plload: cart RAM bank 0 $B800 + $100 file).
 ; (KN_*, SC_*: main.s, assembled before this bank)
 KN_PL      = $B800              ; the places: $5A, the file's check byte ($601A), sus_pos's blocks, the
-KN_PLN     = 2 + 7 + 64 + 1     ;   complement of the sum of the first KN_PLN - 1 bytes
+KN_PLN     = 2 + 7 + 4 * STK_MAX + 1 ;   complement of the sum of the first KN_PLN - 1 bytes
 
 ; the Order screen's keys (mm.s mn_pick while the command is Order): m_new as the screen should act on
 ; it - the B after the eight directions held back (else it would leave), the A that ends the code used up
@@ -82,6 +82,10 @@ kn_plsave:  call kn_plhl
             ld [hl+], a
             ld d, h
             ld e, l
+            ldh a, [rSVBK]                  ; (the map stack: WRAM 5)
+            push af
+            ld a, 5
+            ldh [rSVBK], a
             ld hl, KN_POS
 .p:         ld a, [hl+]
             and a
@@ -99,7 +103,10 @@ kn_plsave:  call kn_plhl
             pop hl
             inc hl
             jr .p
-.pd:        pop hl
+.pd:
+            pop af
+            ldh [rSVBK], a
+            pop hl
             call kn_plsum
             cpl
             ld [hl], a
@@ -107,12 +114,8 @@ kn_ramoff:  xor a
             ld [$0000], a
             ret
 ; HL = the place of file mgm_t
-kn_plhl:    ld a, [mgm_t]
-            rrca
-            and $80
-            ld l, a
+kn_plhl:    ld l, 0                         ; ($100 a file: the map stack's 45 entries)
             ld a, [mgm_t]
-            srl a
             add a, high(KN_PL)
             ld h, a
             ret
@@ -156,6 +159,10 @@ kn_plload:  xor a
             inc hl
             ld d, h
             ld e, l
+            ldh a, [rSVBK]                  ; (the map stack: WRAM 5)
+            push af
+            ld a, 5
+            ldh [rSVBK], a
             ld hl, KN_POS
 .p:         ld a, [hl+]
             and a
@@ -173,7 +180,10 @@ kn_plload:  xor a
             pop hl
             inc hl
             jr .p
-.pd:        ld a, 1
+.pd:
+            pop af
+            ldh [rSVBK], a
+            ld a, 1
             ld [kn_plc], a
             call kn_ramoff
             jp mp_find                      ; (the main menu's place for it)
@@ -201,15 +211,11 @@ mp_find:    xor a
             ret z
             dec a                           ; the stack's entry A: group, map
             push af
-            add a, a
-            add a, a
-            ld l, a
-            ld h, 0
-            ld de, stack
-            add hl, de
+            call stk_at
             ld a, [hl+]
             ld b, a
             ld c, [hl]
+            call stk_end
             pop af
             jr .l
 .y:         inc a
@@ -255,8 +261,8 @@ KN_POS:     db 1
             dw cur_world
             db 1
             dw stk_n
-            db 64
-            dw stack
+            db 4 * STK_MAX                  ; (WRAM 5: the copies select it)
+            dw MSTK
             db 0
 
 section wram, $C0D4                         ; (free: after equip.s's T74 $C0A0-$C0D3, before $C0D8)

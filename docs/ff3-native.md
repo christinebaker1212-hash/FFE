@@ -1048,7 +1048,7 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     "FF3 native build: hidden features"): the Konami Code on the Order screen marks the file (save byte $6015) and
     Config's Game page shows EXP / Gil / Capacity multipliers (Normal-12X); the Sound Test code (songs 1 9 9 2 1 1 2
     4) arms the next file loaded: multipliers to 128X, No Encounters ($601F; enc.s / vehx.s keep the roll, no
-    battle), Save on every map with the exact place kept per file (cart RAM $B800 + $80 file: kn_plsave /
+    battle), Save on every map with the exact place kept per file (cart RAM $B800 + $100 file: kn_plsave /
     kn_plload; loading resumes there as a suspend point). The level check repeats while an EXP multiplier is on
     (FF3 levels a member once a battle). Fixed on the way: the Sound Test opened on a file's Gil + 1 (xm_song
     shares $DFB1 with svm.s's SVB). No LCD colour row or LCD colour modes in FF3 (owner, 2026-12-02: "I don't

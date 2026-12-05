@@ -242,6 +242,10 @@ sus_save:   ld a, $0A
             ld de, $B400
             ld bc, sus_end - sus_vars
             call memcpy
+            ldh a, [rSVBK]                  ; (the map stack: WRAM 5)
+            push af
+            ld a, 5
+            ldh [rSVBK], a
             ld hl, sus_pos                  ; the place: group, map, x, y, facing, world, the
             ld de, $B500                    ;   map stack
 .p:         ld a, [hl+]
@@ -261,6 +265,8 @@ sus_save:   ld a, $0A
             inc hl
             jr .p
 .pd:
+            pop af
+            ldh [rSVBK], a
             ld hl, $B000                    ; (Lot Check: the point checked: $B7FE = the complement
             ld bc, $07FE                    ;   of the sum of $B000-$B7FD)
             ld e, 0
@@ -295,8 +301,8 @@ sus_pos:    db 1
             dw cur_world
             db 1
             dw stk_n
-            db 64
-            dw stack
+            db 4 * STK_MAX                  ; (WRAM 5: the copies select it)
+            dw MSTK
             db 0
 
 ; ---- canvas helpers for these boxes
