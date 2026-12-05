@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-04: FF3 one-frame flashes)
+# GB port status (last updated 2026-12-05: FF3 playthrough sweep, the Invincible)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -276,6 +276,11 @@ fetch frame: Saronia's throne scene walks onto the tower door and goes on in the
 FF3, 2026-12-05 (last): the sweep on through the Nautilus, diving, the sea-floor cave (Magic Key doors) and Noah's Lute;
 fixed a map cell left from the last map (VRAM queue entry counted before it was written), vehicle steps as FF3 (canoe /
 ship enter and fight, chocobo never, airships fight but no entrances, the Nautilus enters sea-floor caves).
+FF3, 2026-12-05 (later still): the Invincible obtained and flown; fixed: nobody could leave it (switch $5F never set /
+cleared: 3E/C292), event $CE parked it at the inside's coordinates, boarding it is B on foot (was A), and its jump as FF3
+(rise and fall with the shadow on the ground, three steps at the top with C65D's checks, a jump in place, no buttons
+meanwhile; it was three unchecked steps with no arc). Checked: world 3's (96, 218-219) barrier is FF3's Nautilus-only
+passage.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
