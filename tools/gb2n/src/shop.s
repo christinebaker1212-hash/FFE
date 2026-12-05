@@ -23,6 +23,7 @@ sh_tot:     ds 3            ;   their price
 section bank SHOP_BANK, $4000      ; (its own bank: bank 1 was full; bank 1's routines by FAR)
 shop_go:    xor a
             ld [t_ev], a
+            ld [tk_ov], a                   ; (shared with the menus' rows: no window up yet)
             ld a, [t_npc]
 ; ---- A = the keeper (FF2's people $C0-$DF)
 shop_run:   cp $E0

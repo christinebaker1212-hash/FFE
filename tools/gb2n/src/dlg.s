@@ -569,7 +569,8 @@ talk_ui:    ld a, [t_res]
             ld [tk_kw0], a
             xor a
             ld [tk_cur], a
-.ch:        call tk_choice                  ; -> A = 0-2, $FF B
+            ld [tk_ov], a                   ; (no choice window up yet: the byte is shared with the
+.ch:        call tk_choice                  ;   menus' attribute rows, which leave anything there)                  ; -> A = 0-2, $FF B
             cp $FF
             jr z, .end
             ld [tk_cur], a
