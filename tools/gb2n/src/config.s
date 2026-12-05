@@ -231,9 +231,7 @@ cf_change:  and a
             ret
 
 ; the window colour made explicit (bit 7 of CF_FLAGS) before it is changed
-cf_rgb_set: ld hl, CF_RWD                   ; (a colour chosen: the gold windows end)
-            res 1, [hl]
-            ld hl, CF_FLAGS
+cf_rgb_set: ld hl, CF_FLAGS
             bit 7, [hl]
             ret nz
             set 7, [hl]
@@ -246,14 +244,7 @@ cf_rgb_set: ld hl, CF_RWD                   ; (a colour chosen: the gold windows
             ret
 
 ; -> D, E, A = the window colour's red, green, blue
-cf_rgb:     ld a, [CF_RWD]                  ; the Bestiary's gold windows (best.s GOLD_R/G/B)
-            bit 1, a
-            jr z, .c
-            ld d, 14
-            ld e, 10
-            ld a, 1
-            ret
-.c:         ld a, [CF_FLAGS]
+cf_rgb:     ld a, [CF_FLAGS]                ; (the Gold windows change the frame, not this: gw_frames)
             bit 7, a
             jr nz, .s
             ld d, CF_DEF_R
@@ -268,7 +259,8 @@ cf_rgb:     ld a, [CF_RWD]                  ; the Bestiary's gold windows (best.
             ret
 
 ; the window colour into the palettes (colour 2 of BG 0, 2-7), sent at the next V-Blank
-cf_apply:   call cf_rgb                     ; RGB555: r | g << 5 | b << 10
+cf_apply:   call gw_frames                  ; (the frame: FF2's or the Gold windows')
+            call cf_rgb                     ; RGB555: r | g << 5 | b << 10
             ld b, a                         ; (b)
             ld a, e
             swap a

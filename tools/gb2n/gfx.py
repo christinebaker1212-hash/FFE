@@ -148,6 +148,25 @@ def shared(rom):
     return b''.join(t.get(i, blank) for i in range(0xE0, 0x100))
 
 
+# the Gold windows (the Bestiary's reward; owner 2026-12-05: the frame changes, the window colour and
+# the letters stay): FF1's ornate frame (tools/gbn/cert.py, drawn for the ports: no game data), a double
+# line on the band with a stud in each corner, in FF2's frame indices (0 outside, 1 band, 2 inside,
+# 3 line); in T_FRAME order (TL, T, TR, L, R, BL, B, BR). The plain Game Boy shades them as FF2's frame;
+# the Color draws frame cells with the window's accent palette (colour 3 gold, 0 the dark outside):
+# band gold, line dark, inside the window's colour (its gradient)
+GOLD_TL = ['00000000', '03111111', '01333333', '01311111', '01313333', '01313111', '01313122', '01313122']
+GOLD_T = ['00000000', '11111111', '33333333', '11111111', '33333333', '11111111', '22222222', '22222222']
+GOLD_L = ['01313122'] * 8
+
+
+def gold_frames(cgb):
+    hf = lambda t: [r[::-1] for r in t]
+    vf = lambda t: t[::-1]
+    m = (0, 3, 2, 0) if cgb else (0, 1, 2, 3)
+    ts = [GOLD_TL, GOLD_T, hf(GOLD_TL), GOLD_L, hf(GOLD_L), vf(GOLD_TL), vf(GOLD_T), vf(hf(GOLD_TL))]
+    return b''.join(tile_rows([[m[int(c)] for c in r] for r in t]) for t in ts)
+
+
 def hand(rom):
     """FF2's hand cursor (09/89C0, 4 tiles: TL TR BL BR), sprite tiles 0-3"""
     b9 = rom.bank(9)

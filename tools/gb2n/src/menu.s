@@ -171,6 +171,7 @@ shared_load: ld hl, UG_SHARED
             pop bc
             dec b
             jr nz, .c
+            call gw_frames
             ldh a, [is_cgb]
             and a
             ret nz
@@ -186,6 +187,51 @@ shared_load: ld hl, UG_SHARED
             ld de, $8000 + 16 * T_OUTS
             ld bc, 16
             jp vram_copy
+
+; the windows' frame (ids T_FRAME..+7, VRAM $8F70): FF2's, or the Gold windows' (the Bestiary's reward,
+; CF_RWD bit 1: FF1's ornate frame, gold on the Color), LCD on or off
+gw_frames:  ld hl, UG_SHARED + 16 * (T_FRAME - $E0)
+            call gw_on
+            jr z, .s
+            ld hl, UG_GOLDD
+            ldh a, [is_cgb]
+            and a
+            jr z, .s
+            ld hl, UG_GOLDC
+.s:         ld de, $8F70
+            ld b, 2
+.h:         push bc
+            push de
+            push hl
+            ld de, f_strip
+            ld bc, 64
+            ld a, UIGFX_BANK
+            call far_copy
+            pop hl
+            pop de
+            push hl
+            ld hl, f_strip
+            ld bc, 64
+            call vram_copy
+            pop hl
+            ld bc, 64
+            add hl, bc
+            pop bc
+            dec b
+            jr nz, .h
+            ret
+; NZ: the Gold windows are on
+gw_on:      ld a, [CF_RWD]
+            and 2
+            ret
+; A = the frame cells' attribute (the Color with the Gold windows: the accent palette, its colour 3 gold)
+gw_fa:      ldh a, [is_cgb]
+            and a
+            ret z
+            call gw_on
+            ret z
+            ld a, A_ACC
+            ret
 
 ; the hand on the party (main menu shown): up / down, A -> A = member, B -> $FF (cursor memory)
 pick_member: ld a, [mm_mem]

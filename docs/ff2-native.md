@@ -1128,3 +1128,13 @@ of tools/gbn) compared with FF2 item by item:
   black: text and frame black, only the gradient showing. The question fades in first (`t_show`), and it is drawn in
   the suspend point's own window colour (its Config bytes and rewards, SUS + $300, as loading it sets them).
 - Strict checker 0 on Color / plain Game Boy / SGB for both screens.
+
+### Owner, 2026-12-05: the Gold windows change the frame
+- Owner: "the gold window reward is not actually changing the window border, it changes the colour; anyone can do
+  that. Change the border, but keep white text white." The reward no longer touches the window colour (Config's
+  stays the player's). It swaps the windows' frame tiles (ids $F7-$FE) for FF1's ornate gold frame (FF1's
+  `cert.py` design redrawn in `gfx.py GOLD_*`): on the Color in the accent palette's gold (its line colour 3 gold on
+  every accent set), on the plain Game Boy / SGB in four shades. Letters stay white. `gw_frames` (menu.s) loads the
+  frame set on every screen build and Config change; `win` gives frame cells the gold palette (`gw_fa`).
+- Checked with the reward on: Extras, Bestiary, main menu and its sub-screens, name entry, battle windows, on Color,
+  plain Game Boy and SGB; strict checker 0 on all three.

@@ -220,7 +220,7 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             ld [hl], a
 .d2:        pop hl
 .nk:        call dl_cover                   ; (texts under it hidden)
-            ld a, A_WIN
+            call gw_fa                      ; (the frame's cells: the Gold windows' palette)
             ld [tmp + 1], a
             push bc
             push de
@@ -252,6 +252,10 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             ld a, T_FRAME + 3
             call put_cell
             inc hl
+            ld a, [tmp + 1]
+            push af
+            ld a, A_WIN
+            ld [tmp + 1], a
             ld a, d
             sub 2
             ld b, a
@@ -260,6 +264,8 @@ win:        ld a, [wl_n]                    ; (recorded for the gradient)
             inc hl
             dec b
             jr nz, .mi
+            pop af
+            ld [tmp + 1], a
             ld a, T_FRAME + 4
             call put_cell
             pop de
@@ -1159,7 +1165,10 @@ ui_accents: ld a, [acc_a]
             inc de
             inc de
             inc de
-            ld bc, 2
+            call gw_on                      ; (the Gold windows: colour 3 gold in every set, the
+            jr z, .c3                       ;   frame's band; the party's pink ailments too)
+            ld hl, UG_ACC + 4
+.c3:        ld bc, 2
             ld a, UIGFX_BANK
             jp far_copy                     ; colour 3
 

@@ -554,9 +554,6 @@ bst_typ:    db @"Type", 0
 
 ; ==== Extras (the menu from the main menu; src/extras.s keeps its RAM), the Sound Test, Codes, Rewards
 BST_RUSH   = $57C0          ; (best.py: the Boss Rush's battles, $FF ends)
-GOLD_R     = 14             ; the gold windows' colour (RGB, 0-31)
-GOLD_G     = 10
-GOLD_B     = 1
 
 section bank BEST_BANK, $6000
 ex_main:    ld a, 1
@@ -1219,18 +1216,14 @@ cd_draw:    ld hl, ex_codes
             jp ex_handr
 
 ; ---- Rewards (every monster met): the Boss Rush (FF2's bosses one after another, the party as it is,
-; nothing of it kept but the best time), gold windows (the Color), a Ribbon once.
+; nothing of it kept but the best time), the Gold windows (the frame: gw_frames), a Ribbon once.
 rw_run:     ld hl, rw_ids
             xor a
             ld [hl+], a
-            ld c, 2
-            ldh a, [is_cgb]
-            and a
-            jr z, .d
-            ld [hl], 1
+            ld c, 3
+            ld [hl], 1                      ; (the Gold windows: both systems, FF1's ornate frame)
             inc hl
-            inc c
-.d:         ld [hl], 2
+            ld [hl], 2
             ld a, c
             ld [rw_n], a
             xor a
@@ -1275,8 +1268,8 @@ rw_run:     ld hl, rw_ids
             jr .dr
 .n0:        dec a
             jr nz, .n1
-            ld hl, CF_RWD                   ; gold windows on / off (cf_rgb; a colour chosen in Config
-            ld a, [hl]                      ;   ends them)
+            ld hl, CF_RWD                   ; the Gold windows on / off (gw_frames: the frame)
+            ld a, [hl]
             xor 2
             ld [hl], a
             call gx_save

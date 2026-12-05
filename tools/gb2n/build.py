@@ -435,6 +435,8 @@ def main():
     place(banks, UIGFX, 0x5300, gfx.shared(rom))
     place(banks, UIGFX, 0x5500, gfx.hand(rom))
     place(banks, UIGFX, 0x5540, gfx.acc_sets())
+    place(banks, UIGFX, 0x5560, gfx.gold_frames(True))          # the Gold windows' frame (Color, plain GB)
+    place(banks, UIGFX, 0x6110, gfx.gold_frames(False))
     place(banks, UIGFX, 0x5600, gfx.palettes(rom))
     place(banks, UIGFX, 0x5700, rom.bank(31)[0x3900:0x3A00])   # FF2's random number table (fix $F900)
     place(banks, UIGFX, 0x5800, port)
