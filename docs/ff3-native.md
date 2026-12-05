@@ -1303,3 +1303,15 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   3E/C942). Fixed: event $CE parked the Invincible at the party's position inside map 180 instead of the world tile
   (FF3 3B/A199 stores $27 / $28; here the map stack's first entry: `vehx.s veh_ceoff`). Both in the vehicle bank;
   bank 0 is full (the first version did not assemble: overlap at 00:3E40).
+- The Invincible's jump rewritten from FF3 (3D/B66F, 3E/C20E, 3E/D622 / D97E, 3C/87A1): A always jumps (sound $2C;
+  in place when the tile three on has properties 1 & $30), the ship rises a pixel every other frame to 16 up, takes
+  three steps at the top (FF3's $AF = 2, set again as the first step starts) and comes down (landing sound $26); its
+  shadow stays on the ground (y $77, every other frame). Each step skips the passability test but takes C65D's look at
+  the tile: a trigger's event, an entrance's flag dropped, the battle check; properties 1 bits $C0 left (or an event
+  begun) end the jump after that step. No buttons while it jumps (3E/C1EA). Before: no rise, no sound, three steps
+  with no checks, nothing when the tile was blocked. `vehx.s veh_jump / inv_jmove / inv_jdraw`; `veh_jn` holds FF3's
+  $A6, with the top's steps left in its count bits (bank 0 WRAM has no free byte).
+- Boarding the parked Invincible is B on foot (3E/C282 -> C27F -> C942), as in FF3; A on foot boards only Cid's airship
+  or the Nautilus (3E/C303 / C328). The engine boarded it with A and ignored B (`vehx.s veh_bx / veh_binv`).
+- Checked, not a fault: world 3's triggers $10 / $14 at (96, 219) / (96, 218) push the party back (event $24) unless
+  switch $7C - the Nautilus flag that 3C/9274 sets from the vehicle - is on: a Nautilus-only passage.

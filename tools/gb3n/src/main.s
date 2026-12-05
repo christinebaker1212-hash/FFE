@@ -456,7 +456,10 @@ main:       call wa_vbl                     ; (the frame wait, the world maps' w
             jr z, .inp0
             call cut_go
             jp main
-.inp0:      ld a, [pad_new]                 ;   A: talk (fix:EA26); on a world map the vehicles
+.inp0:      ld a, [veh_jn]                  ;   (no buttons while the Invincible jumps: 3E/C1EA)
+            and a
+            jr nz, .mv
+            ld a, [pad_new]                 ;   A: talk (fix:EA26); on a world map the vehicles
             bit 0, a                        ;     (fix:C2B7)
             jr z, .st
             ldh a, [is_world]
@@ -1292,10 +1295,15 @@ move:       ld a, [moving]
             jr nz, .step
             call g_waits                    ; (world maps: the party waits for the guest)
             ret nz
-            ld a, [veh_jn]                  ; (the Invincible's jump: its steps, fix:C20E)
-            and a
-            jp nz, .jump
-            ld a, [mpad]
+            ld a, [veh_jn]                  ; (the Invincible's jump: its steps, fix:C20E -
+            and a                           ;   vehx.s inv_jmove)
+            jr z, .nj
+            call inv_jmove__f
+            dec a
+            jp z, .go2
+            dec a
+            ret nz
+.nj:        ld a, [mpad]
             ld b, a
             ld de, $0001                    ; D = dy, E = dx (two's complement)
             bit 4, b
@@ -1426,27 +1434,6 @@ move:       ld a, [moving]
             call far_call
             pop hl
             pop de
-            jr .go2
-.jump:      dec a
-            ld [veh_jn], a
-            jr nz, .j1
-            ld a, $A8                       ; (landing: sound $26)
-            ld [$CC49], a                   ; (snd.s S49)
-.j1:        ld a, [facing]                  ; the step in the facing direction, no checks
-            ld de, $0001
-            bit 0, a
-            jr nz, .j2
-            ld e, $FF
-            bit 1, a
-            jr nz, .j2
-            ld de, $0100
-            bit 2, a
-            jr nz, .j2
-            ld d, $FF
-.j2:        ld a, e
-            ld [mdx], a
-            ld a, d
-            ld [mdy], a
             jr .go2
 .t0:        ld a, $40
             jr .ta

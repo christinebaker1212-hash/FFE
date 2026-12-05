@@ -33,25 +33,36 @@ veh_a:      ld a, [VEH]
             ld a, [GS + $00]
             and a
             ret z
-            call .here
+            call veh_here
             ret nz
             call veh_sink
             ld a, 5
             jr veh_board
-.f2:        ld a, [GS + $20]
-            bit 6, a
-            jr z, .inv
+.f2:        ld a, [GS + $20]                ; (3E/C328: the Nautilus, else nothing - the parked
+            bit 6, a                        ;   Invincible is B's, 3E/C27F)
+            ret z
             ld a, [GS + $03]
             ld b, a
             ld a, [cur_world]
             cp b
             ret nz
-            call .here
-            jr nz, .inv
+            call veh_here
+            ret nz
             call veh_sink
             ld a, 6
             jr veh_board
-.inv:       ld a, [GS + $04]                ; 3E/C942: the Invincible here: its inside
+; 3E/C282 B on the world map (veh.s veh_b): on foot the parked Invincible (3E/C27F), aboard it its
+; inside (3E/C292; not while jumping, 3E/C28E)
+veh_bx:     ld a, [VEH]
+            and a
+            jr z, veh_binv
+            cp 7
+            ret nz
+            ld a, [veh_jn]
+            and a
+            ret nz
+            jp veh_5f
+veh_binv:   ld a, [GS + $04]                ; 3E/C942: the Invincible here: its inside
             and a
             ret z
             ld a, [GS + $07]
@@ -70,7 +81,7 @@ veh_a:      ld a, [VEH]
             cp b
             ret nz
             jp veh_5f
-.here:      ld a, [GS + $01]                ; Z if the parked vehicle is at the party's tile
+veh_here:   ld a, [GS + $01]                ; Z if the parked vehicle is at the party's tile
             ld b, a
             ld a, [px]
             cp b
@@ -80,6 +91,207 @@ veh_a:      ld a, [VEH]
             ld a, [py]
             cp b
             ret
+; ---- the Invincible's jump (A aboard). veh_jn is FF3's $A6: bit 7 jumping, bit 6 in place (the tile
+; three on not clear to land), bits 0-4 the height count (up every other frame, 3E/D622). At count
+; $0F (the top) FF3 sets $AF = 2 and sets it again as the first step starts (3E/D97E, the count
+; still $0F): three steps. Here the top is bit 5 with the steps left in bits 0-1 - FF3 holds the count
+; at $10 ($A6 = $90) all that while, so the count's bits are free. Each step (3E/C20E) takes C65D's
+; look at the tile: its passability not asked, but a trigger's event, an entrance's flag dropped
+; (airships, 3E/C6C5) and the battle check as a step's; property 1 bits $C0 left (or an event
+; begun) end the jump after that step. Then down the count to $1F, the landing sound $26.
+; 3D/B66F: A aboard
+veh_jump:   ld a, [facing]
+            ld de, $0003                    ; (D = dy, E = dx: three tiles on)
+            bit 0, a
+            jr nz, .t
+            ld e, $FD
+            bit 1, a
+            jr nz, .t
+            ld de, $0300
+            bit 2, a
+            jr nz, .t
+            ld d, $FD
+.t:         ld a, [px]
+            add a, e
+            ld e, a
+            ld a, [py]
+            add a, d
+            ld d, a
+            call map_atb
+            ld l, a
+            ld h, high(M_P1)
+            ld a, [hl]
+            and $30
+            ld a, $81                       ; (3D/B6B8: the tile clear - the jump moves)
+            jr z, .s
+            ld a, $C1                       ; (else it jumps in place)
+.s:         ld [veh_jn], a
+            ld a, $AC                       ; (sound $2C)
+            ld [$CC49], a
+            ret
+
+; 3E/C20E the jump's steps (main.s move, instead of the pad): A = 0 none, 1 a step (mdx / mdy,
+; ppx / ppy set: main.s .go2 takes it), 2 the usual movement (an event's moves: FF3 runs the event
+; to its end inside the step, the jump waiting)
+inv_jmove:  ldh a, [is_world]
+            and a
+            jr nz, .w
+            xor a                           ; (off the world map: no jump left)
+            ld [veh_jn], a
+            ld a, 2
+            ret
+.w:         ld a, [ev_on]
+            and a
+            ld a, 2
+            ret nz
+            ld a, [veh_jn]
+            bit 5, a                        ; (only at the top, steps left: 3E/C212 / C214)
+            jr z, .none
+            and 3
+            jr z, .none
+            ld hl, veh_jn
+            dec [hl]
+            ld a, [facing]                  ; the step (3E/C21E, C65D)
+            ld de, $0001
+            bit 0, a
+            jr nz, .d
+            ld e, $FF
+            bit 1, a
+            jr nz, .d
+            ld de, $0100
+            bit 2, a
+            jr nz, .d
+            ld d, $FF
+.d:         ld a, e
+            ld [mdx], a
+            ld a, d
+            ld [mdy], a
+            ld a, [px]
+            add a, e
+            ld e, a
+            ld [ppx], a
+            ld a, [py]
+            add a, d
+            ld d, a
+            ld [ppy], a
+            call map_atb
+            ld [veh_tile], a
+            ld l, a
+            ld h, high(M_P1)
+            ld a, [hl]
+            ld [veh_p1], a
+            and $10                         ; (the Invincible's mask, 3E/C6CD: impassable - the step
+            jr z, .pass                     ;   taken all the same, its flags as they are)
+            ld a, [veh_p1]
+            and $C0
+            jr .end
+.pass:      ld a, [veh_p1]
+            bit 7, a
+            jr z, .nt
+            ld a, [veh_tile]                ; (3E/C6DF: a trigger - its event; C911 drops bit 7)
+            ld l, a
+            ld h, high(M_P2)
+            ld a, [hl]
+            bit 7, a
+            jr z, .ent
+            and $7F
+            call trig_id
+            ld a, [ev_on]                   ; ($6C: an event begun ends the jump)
+            jr .end
+.ent:       ld a, [veh_p1]                  ; (3E/C6C5: an entrance - bit 7 dropped, bit 6 left)
+            and $40
+            jr .end
+.nt:        bit 6, a                        ; (3E/C6F7: the battle check)
+            jr z, .end
+            call enc_world
+            ld a, 1                         ; (bit 6: the jump ends)
+.end:       and a
+            jr z, .go
+            ld a, $A0                       ; (3E/C229: $A6 = $90, $AF = 0 - held, no steps left)
+            ld [veh_jn], a
+.go:        ld a, 1
+            ret
+.none:      xor a
+            ret
+
+; 3E/D622 / D97E each frame (veh.s veh_late): the count, the hold at the top, the landing; the
+; Invincible at its height and its shadow (3C/87A1: the shadow on the ground, $77, every other
+; frame). Frozen while an event runs (FF3's event runs inside the step)
+inv_jdraw:  ld a, [ev_on]
+            and a
+            jr nz, .h
+            ld a, [veh_jn]
+            bit 5, a
+            jr nz, .top
+            ld b, a
+            ld a, [fcnt]                    ; (up every other frame: $F0 LSR / ADC)
+            rrca
+            ld a, b
+            adc a, 0
+            ld b, a
+            and $1F
+            jr nz, .up
+            ld [veh_jn], a                  ; (count $20: landed, sound $26)
+            ld a, $A8
+            ld [$CC49], a
+            ld a, low(VEH_Y)
+            call veh_tab
+            jr .dr
+.up:        ld a, b
+            ld [veh_jn], a
+            cp $8F                          ; (the top, moving: three steps)
+            jr nz, .h
+            ld a, $A3
+            ld [veh_jn], a
+            jr .h
+.top:       and 3
+            jr nz, .h
+            ld a, [moving]
+            and a
+            jr nz, .h
+            ld a, $90                       ; (the steps done: down from $10)
+            ld [veh_jn], a
+.h:         ld a, [veh_jn]                  ; FF3's y: $60 + (count < $10: -count - 1; else count - 32;
+            bit 5, a                        ;   held: -16)
+            ld b, $F0
+            jr nz, .y
+            and $1F
+            cp $10
+            jr nc, .dn
+            cpl
+            ld b, a
+            jr .y
+.dn:        xor $E0
+            ld b, a
+.y:         ld a, b
+            add a, $60
+.dr:        add a, PY0 + 16 - $6F
+            ld [inv_y], a
+            ld a, PX0 + 8
+            ld [inv_x], a
+            ld a, [inv_f]
+            ld e, a
+            ld d, 0
+            ld hl, INV_LISTS
+            add hl, de
+            ld a, SPR_BANK
+            call rd_byte
+            ld e, a
+            ld a, SPR_BANK
+            call rd_byte
+            ld d, a
+            ld hl, INV_LISTS - $83E0
+            add hl, de
+            ld de, oam_buf + 4 * 8
+            call inv_draw.list
+            ld a, [fcnt]
+            rra
+            ret nc
+            ld b, PX0 + 8
+            ld c, $77 + PY0 + 16 - $6F
+            ld hl, INV_LISTS + $8608 - $83E0
+            jp inv_draw.s
+
 ; 3E/C292 into the Invincible: the tile below - properties 1 & $81 (an entrance, or no ground to
 ; stand on) - sets switch $5F, else clears it; the inside's deck exit (map 180's trigger $3D) lets the
 ; party off only with $5F clear (3E/C2A3)

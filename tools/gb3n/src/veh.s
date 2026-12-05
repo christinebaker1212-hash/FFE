@@ -207,6 +207,12 @@ veh_world:  ld [cur_world], a
 ; map_at for the banked code (vehx.s): on a world map it maps the tiles' ROM bank; code_bank back
 map_atb:    call map_at
             jp rbank
+inv_jmove__f: rst $30                       ; (vehx.s: the Invincible's jump)
+            db CODE10
+            dw inv_jmove
+inv_jdraw__f: rst $30
+            db CODE10
+            dw inv_jdraw
 vstep__f:   rst $30                         ; (btlbase.s far_s: A and the flags returned)
             db CODE10
             dw vstep
@@ -514,7 +520,12 @@ veh_late:   call inv_parked
             ld a, [VEH]
             cp 7
             jr nz, veh_parked
-            ld a, low(VEH_Y)
+            ld a, [veh_jn]                  ; (jumping: vehx.s inv_jdraw, 3E/D622)
+            and a
+            jr z, .nj
+            call inv_jdraw__f
+            jr veh_parked
+.nj:        ld a, low(VEH_Y)
             call veh_tab
             add a, PY0 + 16 - $6F
             ld c, a
@@ -613,35 +624,6 @@ veh_parked: ld hl, oam_buf + 4 * 36
             ld b, a
             ld a, [cur_world]
             cp b
-            ret
-
-; 3D/B66F the Invincible's jump: three tiles on if the tile there lets it land (properties
-; 1 & $30 clear), three steps the move makes regardless of the tiles between
-veh_jump:   ld a, [facing]
-            ld de, $0003                    ; (D = dy, E = dx)
-            bit 0, a
-            jr nz, .t
-            ld e, $FD
-            bit 1, a
-            jr nz, .t
-            ld de, $0300
-            bit 2, a
-            jr nz, .t
-            ld d, $FD
-.t:         ld a, [px]
-            add a, e
-            ld e, a
-            ld a, [py]
-            add a, d
-            ld d, a
-            call map_at
-            ld l, a
-            ld h, high(M_P1)
-            ld a, [hl]
-            and $30
-            ret nz
-            ld a, 3
-            ld [veh_jn], a
             ret
 
 ; 3E/D666 the parked Invincible (not while aboard): at ($6005, $6006 - 1) on world $6007, frame
@@ -792,15 +774,9 @@ inv_draw:   ld [veh_off8], a
             inc e
             jr .s
 
-; 3E/C282 B on the world map: aboard the Invincible, its inside (3E/C292)
-veh_b:      ld a, [VEH]
-            cp 7
-            ret nz
-            ld a, [veh_jn]                  ; (not while jumping: 3E/C28E)
-            and a
-            ret nz
-            ld a, CODE10                    ; (switch $5F first: vehx.s veh_5f, bank 0 room)
-            ld hl, veh_5f
+; 3E/C282 B on the world map
+veh_b:      ld a, CODE10                    ; (vehx.s veh_bx: on foot the parked Invincible,
+            ld hl, veh_bx                   ;   aboard its inside; bank 0 room)
             jp far_call
 veh_inv:    xor a                           ; (the world map's entrance 0)
             ld [act_id], a
