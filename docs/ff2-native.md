@@ -1138,3 +1138,18 @@ of tools/gbn) compared with FF2 item by item:
   frame set on every screen build and Config change; `win` gives frame cells the gold palette (`gw_fa`).
 - Checked with the reward on: Extras, Bestiary, main menu and its sub-screens, name entry, battle windows, on Color,
   plain Game Boy and SGB; strict checker 0 on all three.
+
+### Owner, 2026-12-05: "ensure the game is beatable start to finish" (sweep)
+- Every trigger-tile event entered from its real cell (scratch `sd/tsweep.py`, `dbg6.py`, `dbg7.py`, boosted party,
+  monsters cleared): the Dark Knight's capture (event 6, map $6B -> the dungeon $6D), Cid's death (map $72 -> $73),
+  the Emperor's first defeat (event 7, map $B1: the three battles, Fynn's celebration, the soldier's news, Hilda),
+  Pandaemonium's entrance (map $EA -> $ED), map $D7's, the opening's (map 0, done once). Every one runs to its end.
+  The two that seemed to stop were the driver's: its party was wiped (game over, as FF2), and teleporting to event 7
+  without Hilda's and Gordon's Fynn switches (5, $0F; set by normal play) leaves the people the script moves hidden,
+  as on the NES.
+- The world map's special places, each from its cell with the key item: the crystal rod (Mysidia's tower opens,
+  map $92), the Leviathan (script $16, map $BD), the Sunfire (event 6, the Dreadnought docks), the wyvern (event 2,
+  flies the party to its entrance). Earlier checks stand: all 26 scripts against the NES, every person's routine,
+  every key-item follow-up, all chests and exits, all 254 battles, the ending.
+- Known, not blocking: FF2 draws the Dreadnought flying (launch, docking, explosion: 03/A5B8, A62F, A71B) with
+  sprites; the GB shows these three as screen shakes (switches and positions as FF2's).
