@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: FF3 playthrough sweep, the map stack)
+# GB port status (last updated 2026-12-05: FF3 playthrough sweep to THE END)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -285,6 +285,9 @@ FF3, 2026-12-05 (night): the sweep through the Cave of Darkness, Doga's Grotto, 
 Eureka; fixed: the map stack held 16 maps and the screen was wiped out before a refused entrance (black at Eureka's
 stairs): now FF3's depth (45 maps, 3F/E299's SP $20 limit; the stack in WRAM 5 $D700), a full-stack entrance ignored before
 the wipe, the suspend point / Sound Test places keep all 45. Release ROM sent. The bot is on the tower's top (203).
+FF3, 2026-12-05 (last): the sweep to THE END - the tower's top, Xande, the World of Darkness' four guardians, the Cloud
+of Darkness, the epilogue and the credits: **beatable from New Game to the end**. Fixed: a bar under THE END (credits rows
+written to VRAM after the frame wait ran into drawing time: `cut.s cs_vput`). Release ROM sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

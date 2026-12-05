@@ -2002,7 +2002,7 @@ cr_put:     ld hl, CS_TXT
             push hl
             ld b, 18
 .c:         ld a, [hl+]
-            ld [de], a
+            call cs_vput
             inc de
             dec b
             jr nz, .c
@@ -2018,6 +2018,23 @@ cr_put:     ld hl, CS_TXT
 .n:         pop bc
             dec c
             jr nz, .r
+            ret
+
+; A into VRAM [DE] outside mode 3 (the credits' rows are written after a frame wait, but the V-Blank's
+; own work can leave too little of it: the last cells of THE END page's row 20 were lost, the staff page's
+; $FF tiles left as a bar under the logo)
+cs_vput:    push bc
+            ld b, a
+.w:         di
+            ldh a, [rSTAT]
+            and 2
+            jr z, .ok
+            ei
+            jr .w
+.ok:        ld a, b
+            ld [de], a
+            ei
+            pop bc
             ret
 
 ; 1F/BC02 each member: walks in, swings, name and level, cheers, walks out
@@ -2351,7 +2368,7 @@ cr_bb15:    ld a, [cr_ac]
             ret
 .col:       ld b, 14
 .c:         ld a, [hl]
-            ld [de], a
+            call cs_vput
             ld a, l
             add a, 32
             ld l, a

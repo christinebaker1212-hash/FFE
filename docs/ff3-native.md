@@ -1347,3 +1347,15 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   file at $B800) keep all 45 entries. Checked: refused at 45 with the map kept, entered at 44, popped 45 -> 43, a
   suspend point with 45 entries restored whole. After Eureka the way on is the teleporter room's door (74 / 75
   (14, 20)) to 156 and up through 188-196 to 203.
+- The sweep to the end: up the tower (188-196, 203), Xande (204: battles $73, $79), the World of Darkness (205, 206,
+  210-212, 216; the four guardians in 220-223: battles $74-$77, the Two-Headed Dragon $75 among them), the Cloud of
+  Darkness (217: battle $78), the epilogue, the credits and THE END - **the game plays from New Game to its end**.
+  (The Two-Headed Dragon wiped the bot's poked party; the NES does the same with that party from the same save block,
+  battle id + $100 as on world 3 (3E/C053: Y = world id, the boss half), so not an engine fault: the bot now refills
+  HP and lifts FF3's instant deaths in battle. "LVA0" on the epilogue's cards is the bot's level poke: FF3 keeps the
+  level minus one, 1F/BC67 shows it plus one.)
+  Found there: a light-blue bar under THE END - row 20's last nine cells kept the staff page's $FF tiles (solid in
+  the ending graphics). cr_put (and the reveal's column writer) wrote VRAM straight after the frame wait, and the
+  V-Blank's own work left too little of it, so the row's second half landed in drawing time and was lost. Both now
+  write through cs_vput (each byte outside mode 3, interrupts off for the check and the write). Checked: THE END
+  page clean, the strict SameBoy checker 0 from the epilogue through the credits to THE END.
