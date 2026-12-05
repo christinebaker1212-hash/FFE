@@ -16,6 +16,7 @@ SNT_N      = 28             ; the Sound Test's songs
 GX         = $BE00          ; the cartridge's record (Extras from the title)
 GX_CM      = GX + $20
 CM_LEN     = 26
+BST_PIC    = $4000          ; (in BPIC_BANK: the pictures' index)
 BST_LAST   = $57F0          ; (best.py: the final battle's monster, the Boss Rush's door)
 CF_SUM     = ex_t           ; the printer's packet sum (2), its answers, the band being sent
 CF_AL      = ex_t + 2
@@ -95,7 +96,7 @@ bst_run:    ld [bst_mode], a
 .ok:        ld a, [bst_mode]
             and a
             jr nz, .f
-            call sp_run
+            call be_run
             jr .dr
 .f:         call bst_fight
             jr .dr
@@ -346,9 +347,7 @@ bst_hand:   ld a, [bst_k]
 bst_page:   ld b, $FF
             FAR UI_BANK, hand_at
             FAR UI_BANK, scr_new
-            ld bc, 0 * 256 + 0
-            ld de, 20 * 256 + 18
-            FAR UI_BANK, win
+            call be_wins
             ld a, [bst_k]                   ; the name
             add a, a
             ld l, a
@@ -359,7 +358,7 @@ bst_page:   ld b, $FF
             ld h, [hl]
             ld l, a
             ld bc, 8 * 256 + 1
-            ld a, S_GOLD
+            ld a, S_WHITE
             call bst_tx
             ld hl, bst_lab                  ; the labels: row, x, text
 .lb:        ld a, [hl+]
@@ -368,7 +367,7 @@ bst_page:   ld b, $FF
             ld c, a
             ld a, [hl+]
             ld b, a
-            ld a, S_DIM
+            ld a, S_WHITE
             push hl
             call bst_tx
             pop hl
@@ -407,8 +406,10 @@ bst_page:   ld b, $FF
             FAR UI_BANK, tx_num
             pop hl
             jr .vl
-.vx:        ld a, 11                        ; elements and types, from row 11
+.vx:        ld a, 12                        ; elements and types, from row 12
             ld [bst_row], a
+            ld a, 56
+            ld [bst_wx], a
             call bst_rec                    ; resisted, weak, absorbed: the elements' words
             ld de, 12
             add hl, de
@@ -459,7 +460,7 @@ bst_bits:   and a
             ret nc
             ld c, a
             ld b, 8
-            ld a, S_DIM
+            ld a, S_WHITE
             push de
             push hl
             call bst_tx
@@ -508,7 +509,8 @@ bst_bits:   and a
             ld hl, bs_line + 24
             ld a, [bst_row]
             ld c, a
-            ld b, 56
+            ld a, [bst_wx]
+            ld b, a
             ld a, S_WHITE | S_COND
             FAR UI_BANK, tx
             ld hl, bst_row
@@ -583,30 +585,30 @@ bst_w0:     db @"Bestiary", 0
 bst_w1:     db @"Arena", 0
 bst_of:     db @"/128", 0
 bst_unk:    db @"-  -  -  -  -", 0
-bst_lab:    db 3, 8, @"HP", 0
-            db 3, 84, @"MP", 0
-            db 5, 8, @"Attack", 0
-            db 5, 96, @"x", 0
-            db 6, 8, @"Accuracy", 0
-            db 6, 130, @"%", 0
-            db 7, 8, @"Defense", 0
-            db 8, 8, @"Evasion", 0
-            db 8, 96, @"x", 0
-            db 8, 130, @"%", 0
-            db 9, 8, @"M.Def", 0
+bst_lab:    db 4, 8, @"HP", 0
+            db 4, 84, @"MP", 0
+            db 6, 8, @"Attack", 0
+            db 6, 96, @"x", 0
+            db 7, 8, @"Accuracy", 0
+            db 7, 130, @"%", 0
+            db 8, 8, @"Defense", 0
+            db 9, 8, @"Evasion", 0
             db 9, 96, @"x", 0
             db 9, 130, @"%", 0
+            db 10, 8, @"M.Def", 0
+            db 10, 96, @"x", 0
+            db 10, 130, @"%", 0
             db 0
-bst_val:    db 3, 72, 0, 1                  ; row, x (right), offset, 2 bytes?
-            db 3, 144, 2, 1
-            db 5, 92, 4, 0
-            db 5, 128, 6, 0
-            db 6, 128, 5, 0
-            db 7, 128, 7, 0
-            db 8, 92, 8, 0
-            db 8, 128, 9, 0
-            db 9, 92, 10, 0
-            db 9, 128, 11, 0
+bst_val:    db 4, 72, 0, 1                  ; row, x (right), offset, 2 bytes?
+            db 4, 144, 2, 1
+            db 6, 92, 4, 0
+            db 6, 128, 6, 0
+            db 7, 128, 5, 0
+            db 8, 128, 7, 0
+            db 9, 92, 8, 0
+            db 9, 128, 9, 0
+            db 10, 92, 10, 0
+            db 10, 128, 11, 0
             db 0
 bst_res:    db @"Resist", 0
             db @"Ice", 0, @"Body", 0, @"Poison", 0, @"Death", 0, @"Bolt", 0, @"Mind", 0, @"Fire", 0, @"Matter", 0
@@ -1507,9 +1509,7 @@ sp_byte:    push hl
 sp_draw:    ld b, $FF
             FAR UI_BANK, hand_at
             FAR UI_BANK, scr_new
-            ld bc, 0 * 256 + 0
-            ld de, 20 * 256 + 18
-            FAR UI_BANK, win
+            call be_wins
             ld a, [bst_k]                   ; the name
             add a, a
             ld l, a
@@ -1520,7 +1520,7 @@ sp_draw:    ld b, $FF
             ld h, [hl]
             ld l, a
             ld bc, 8 * 256 + 1
-            ld a, S_GOLD
+            ld a, S_WHITE
             call bst_tx
             call sp_ctr
             ld a, [sp_p]                    ; the page's start: past the count and the pages before
@@ -1607,7 +1607,7 @@ sp_ctr:     ld a, [sp_n]
             ld h, 0
             FAR UI_BANK, gl_num
             ld bc, 151 * 256 + 1
-            ld a, S_DIM | S_RIGHT
+            ld a, S_WHITE | S_RIGHT
             FAR UI_BANK, tx_glv
             ret
 
@@ -2168,3 +2168,487 @@ gp_spd:     ldh a, [is_cgb]
             pop af
             ldh [rIE], a
             reti
+
+; ==== FF1's entry page (owner, 2026-12-05: the Bestiary as FF1's): the monster's picture as its Arena battle
+; shows it (best.py pictures: BPIC_BANK, its index at $4000 + 4 m), FF2's values beside it, its weak and
+; resisted elements below. A small monster (8 x 8 tiles at most): picture in cells 0-7 of rows 3-10 on the
+; black, the name in a header window, the values in window (8, 3, 12, 8), the elements in (0, 11, 20, 7). A
+; large one: the picture over rows 0-11, one window (0, 12, 20, 6) with the name, HP and attack, the elements.
+; Left / Right the next monster met, A its pages (sp_run), B the list. The picture's tiles take the screen
+; tiles below $E0 (vw_cap keeps the texts under them), its cells and the Color's palettes 4 / 5 go in from
+; scr_show's hook (bp_hook) before the map is sent; the renderer's checks of those tiles are voided.
+section wram, $D7FB
+bp_b:       ds 1            ; the picture's bank, its entry
+bp_p:       ds 2
+bp_w:       ds 1            ; its size (tiles)
+bp_h:       ds 1
+section wram, $D4FE
+bst_wx:     ds 1            ; bst_bits: the words' x
+bp_n:       ds 1            ; the picture's tiles
+
+section bank BEST_BANK, $7600
+be_run:     call be_draw
+.w:         call wait_frame
+            ld a, [pad_new]
+            ld b, a
+            bit 1, b
+            ret nz
+            bit 0, b
+            jr z, .na
+            ld a, SFX_OK
+            call sfx_play
+            call sp_run
+            jr be_run
+.na:        ld a, b
+            and PAD_LEFT | PAD_RIGHT
+            jr z, .w
+            ld a, [bst_k]                   ; the next met monster that way (wrapping)
+            ld c, a
+.nx:        bit 4, b
+            jr z, .lf
+            inc a
+            jr .m
+.lf:        dec a
+.m:         and $7F
+            cp c
+            jr z, .w                        ; (the only one met)
+            ld d, a
+            call bst_seen
+            ld a, d
+            jr z, .nx
+            ld [bst_k], a
+            ld a, SFX_MOVE
+            call sfx_play
+            jr be_run
+
+; the entry page of bst_k
+be_draw:    ld b, $FF
+            FAR UI_BANK, hand_at
+            call bp_load
+            FAR UI_BANK, scr_new
+            call bp_big
+            jr nc, .sm
+            ld bc, 0 * 256 + 12             ; a large one: one window under the picture
+            ld de, 20 * 256 + 6
+            FAR UI_BANK, win
+            ld c, 13
+            call be_name
+            ld hl, be_hp
+            ld bc, 8 * 256 + 14
+            ld a, S_WHITE
+            call bst_tx
+            ld hl, be_atk
+            ld bc, 80 * 256 + 14
+            ld a, S_WHITE
+            call bst_tx
+            ld bc, 64 * 256 + 14            ; HP, attack
+            ld e, 0
+            ld d, 1
+            call be_val
+            ld bc, 151 * 256 + 14
+            ld e, 6
+            ld d, 0
+            call be_val
+            ld a, 15
+            jr .el
+.sm:        ld bc, 0 * 256 + 0              ; a small one: the header, the values, the elements
+            ld de, 20 * 256 + 3
+            FAR UI_BANK, win
+            ld bc, 8 * 256 + 3
+            ld de, 12 * 256 + 8
+            FAR UI_BANK, win
+            ld bc, 0 * 256 + 11
+            ld de, 20 * 256 + 7
+            FAR UI_BANK, win
+            ld c, 1
+            call be_name
+            ld hl, be_lab                   ; HP, MP, Attack, Defense, Evade, M.Def
+            ld c, 4
+.lb:        ld b, 72
+            ld a, S_WHITE
+            push bc
+            push hl
+            call bst_tx
+            pop hl
+            pop bc
+.sk:        ld a, [hl+]
+            and a
+            jr nz, .sk
+            inc c
+            ld a, c
+            cp 10
+            jr c, .lb
+            ld hl, be_vals                  ; record offset, 2 bytes?, '%' after it?
+            ld c, 4
+.vl:        ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            push hl
+            push af
+            ld b, 144
+            push bc
+            call be_val
+            pop bc
+            pop af
+            and a
+            jr z, .np
+            ld hl, be_pc
+            ld b, 145
+            ld a, S_WHITE
+            push bc
+            call bst_tx
+            pop bc
+.np:        pop hl
+            inc c
+            ld a, c
+            cp 10
+            jr c, .vl
+            ld a, 12
+.el:        ld [bst_row], a                 ; weak, resisted, absorbed
+            ld a, 64
+            ld [bst_wx], a
+            call bst_rec
+            ld de, 13
+            add hl, de
+            push hl
+            ld a, [hl]
+            ld hl, bst_weak
+            call bst_bita
+            pop hl
+            dec hl
+            push hl
+            ld a, [hl]
+            ld hl, bst_res
+            call bst_bita
+            pop hl
+            inc hl
+            inc hl
+            ld a, [hl]
+            ld hl, bst_abs
+            call bst_bits
+            ld a, [bp_n]                    ; the picture: tiles below $E0, from the hook
+            ld b, a
+            ld a, T_PRIV
+            sub b
+            ld [vw_cap], a
+            ld a, BEST_BANK
+            ld [scr_hkb], a
+            ld a, low(bp_hook)
+            ld [scr_hk], a
+            ld a, high(bp_hook)
+            ld [scr_hk + 1], a
+            FAR UI_BANK, scr_show
+            xor a
+            ld [vw_cap], a
+            ld b, $FF
+            FAR UI_BANK, hand_at
+            ret
+; as bst_bits, the line always shown (FF1's): no bits 'None', all 'All'
+bst_bita:   and a
+            jr z, .w
+            cp $FF
+            jp nz, bst_bits
+.w:         push af
+            ld a, [bst_row]
+            ld c, a
+            ld b, 8
+            ld a, S_WHITE
+            call bst_tx
+            pop af
+            ld hl, be_none
+            and a
+            jr z, .t
+            ld hl, be_all
+.t:         ld a, [bst_row]
+            ld c, a
+            ld a, [bst_wx]
+            ld b, a
+            ld a, S_WHITE
+            call bst_tx
+            ld hl, bst_row
+            inc [hl]
+            ret
+be_none:    db @"None", 0
+be_all:     db @"All", 0
+; the name at x 8, row C
+be_name:    push bc
+            ld a, [bst_k]
+            add a, a
+            ld l, a
+            ld h, 0
+            ld de, BST_NAMES
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            pop bc
+            ld b, 8
+            ld a, S_WHITE
+            jp bst_tx
+; the record's value at offset E (D: two bytes) right-aligned at B, row C
+be_val:     push bc
+            call bst_rec
+            ld a, l
+            add a, e
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld a, d
+            and a
+            ld d, 0
+            jr z, .one
+            ld d, [hl]
+.one:       ld h, d
+            ld l, e
+            pop bc
+            ld a, S_WHITE | S_RIGHT
+            FAR UI_BANK, tx_num
+            ret
+; FF1's details pages: the header (0, 0, 20, 3), the body (0, 3, 20, 15)
+be_wins:    ld bc, 0 * 256 + 0
+            ld de, 20 * 256 + 3
+            FAR UI_BANK, win
+            ld bc, 0 * 256 + 3
+            ld de, 20 * 256 + 15
+            FAR UI_BANK, win
+            ret
+be_hp:      db @"HP", 0
+be_atk:     db @"Attack", 0
+be_pc:      db @"%", 0
+be_lab:     db @"HP", 0, @"MP", 0, @"Attack", 0, @"Defense", 0, @"Evade", 0, @"M.Def", 0
+be_vals:    db 0, 1, 0,  2, 1, 0,  6, 0, 0,  7, 0, 0,  9, 0, 1,  11, 0, 1
+
+; ---- the picture: bp_b / bp_p / bp_w / bp_h / bp_n for bst_k
+bp_load:    ld a, [bst_k]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld de, BST_PIC
+            add hl, de
+            ld a, BPIC_BANK
+            call far_byte
+            add a, BPIC_BANK
+            ld [bp_b], a
+            inc hl
+            ld a, BPIC_BANK
+            call far_byte
+            ld e, a
+            inc hl
+            ld a, BPIC_BANK
+            call far_byte
+            ld d, a
+            ld h, d
+            ld l, e
+            ld a, l
+            ld [bp_p], a
+            ld a, h
+            ld [bp_p + 1], a
+            ld a, [bp_b]
+            ld b, a
+            call far_byte
+            ld [bp_w], a
+            inc hl
+            ld a, b
+            call far_byte
+            ld [bp_h], a
+            inc hl
+            ld a, b
+            call far_byte
+            ld [bp_n], a
+            ret
+; carry: a large picture (wider or higher than 8 tiles)
+bp_big:     ld a, [bp_w]
+            cp 9
+            ccf
+            ret c
+            ld a, [bp_h]
+            cp 9
+            ccf
+            ret
+
+; scr_show's hook: the picture's tiles to VRAM, its cells into smap / sattr, the Color's palettes
+bp_hook:    ld a, [bp_p]                    ; HL = the palettes
+            ld l, a
+            ld a, [bp_p + 1]
+            ld h, a
+            inc hl
+            inc hl
+            inc hl
+            ldh a, [is_cgb]
+            and a
+            jr z, .nc
+            push hl
+            ld de, pal_buf + 4 * 8
+            ld bc, 16
+            ld a, [bp_b]
+            call far_copy
+            ld a, [pal_buf]                 ; (its backdrop: the menus' outside colour)
+            ld [pal_buf + 4 * 8], a
+            ld [pal_buf + 5 * 8], a
+            ld a, [pal_buf + 1]
+            ld [pal_buf + 4 * 8 + 1], a
+            ld [pal_buf + 5 * 8 + 1], a
+            pop hl
+.nc:        ld de, 16                       ; past them: the map
+            add hl, de
+            push hl                         ; (the map kept)
+            ld a, [bp_w]                    ; past it: the tiles (the plain Game Boy's past the Color's)
+            ld c, a
+            ld a, [bp_h]
+            ld b, a
+            ld d, 0
+            ld e, c
+.wh:        add hl, de
+            dec b
+            jr nz, .wh
+            ldh a, [is_cgb]
+            and a
+            jr nz, .cg
+            ld a, [bp_n]
+            ld e, a
+            ld d, 0
+            ld b, 16
+.n16:       add hl, de
+            dec b
+            jr nz, .n16
+.cg:        ld a, [bp_n]                    ; the tiles $E0 - n .. $DF
+            ld b, a
+            ld a, T_PRIV
+            sub b
+            ld c, a
+.t:         push bc
+            push hl
+            ld de, bs_line
+            ld bc, 16
+            ld a, [bp_b]
+            call far_copy
+            pop hl
+            pop bc
+            push bc
+            push hl
+            ld a, c                         ; the tile's address ($8800 mode)
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $8000
+            bit 7, c
+            jr nz, .hi
+            ld de, $9000
+.hi:        add hl, de
+            ld d, h
+            ld e, l
+            ld hl, bs_line
+            ld bc, 16
+            call vram_copy
+            pop hl
+            pop bc
+            push hl                         ; (its checks void: the renderer sends it again later)
+            ld l, c
+            ld h, 0
+            ld de, tsum3
+            add hl, de
+            ld [hl], 0
+            ld l, c
+            ld h, 0
+            add hl, hl
+            ld de, tsum
+            add hl, de
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            pop hl
+            ld de, 16
+            add hl, de
+            inc c
+            dec b
+            jr nz, .t
+            ld hl, vw_gen                   ; (the menus' row signatures void)
+            inc [hl]
+            jr nz, .g
+            inc [hl]
+.g:         call bp_big                     ; the cells: centred in cells 0-7 of rows 3-10, or rows 0-11
+            ld a, [bp_w]
+            ld b, a
+            ld a, [bp_h]
+            ld c, a
+            jr c, .lg
+            ld a, 8
+            sub b
+            srl a
+            ld d, a                         ; D = x0
+            ld a, 8
+            sub c
+            srl a
+            add a, 3
+            ld e, a                         ; E = y0
+            jr .xy
+.lg:        ld a, 20
+            sub b
+            srl a
+            ld d, a
+            ld a, 12
+            sub c
+            srl a
+            ld e, a
+.xy:        ld l, e                         ; HL = smap + 32 y0 + x0
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, d
+            add a, l
+            ld l, a
+            ld de, smap
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl                          ; HL = the map
+            ld a, [bp_h]
+            ld c, a
+.r:         push de
+            ld a, [bp_w]
+            ld b, a
+.c:         ld a, [bp_b]
+            call far_byte
+            inc hl
+            push af
+            and $7F
+            push hl
+            ld hl, bp_n
+            ld l, [hl]
+            ld h, a
+            ld a, T_PRIV
+            sub l
+            add a, h
+            ld [de], a                      ; the tile
+            pop hl
+            pop af
+            rlca
+            and 1
+            add a, 4
+            push hl
+            ld hl, sattr - smap
+            add hl, de
+            ld [hl], a                      ; palette 4 / 5, VRAM bank 0
+            pop hl
+            inc de
+            dec b
+            jr nz, .c
+            pop de
+            push hl
+            ld hl, 32
+            add hl, de
+            ld d, h
+            ld e, l
+            pop hl
+            dec c
+            jr nz, .r
+            ret

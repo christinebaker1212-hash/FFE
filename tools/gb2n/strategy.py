@@ -134,9 +134,10 @@ def check(page, m, claims, f):
 # ---- layout (the menus' renderer, src/vwf.s: a letter advances its width + 1, an icon 9, a space 4)
 S_WHITE, S_DIM, S_GOLD, S_ACC, S_COND, S_RIGHT = 0, 1, 2, 3, 4, 8
 X0, XR = 8, 151                 # (the window's text area: x 8 .. 151)
-ROW0, ROWN = 3, 16              # (text rows under the name; row 1 the name and the page counter)
-POOL = 196                      # (text tiles a page may take: the renderer's $E0 less the header's)
-HEAP = 420                      # (text bytes a page may hold: the renderer's heap to 200 bytes, the name and
+ROW0, ROWN = 4, 16              # (text rows in the body window (0, 3, 20, 15); FF1's header window holds the
+                                #   name and the page counter on row 1)
+POOL = 188                      # (text tiles a page may take: the renderer's $E0 less the header's)
+HEAP = 408                      # (text bytes a page may hold: the renderer's heap to 200 bytes, the name and
                                 #   the counter among them, then $D800-$D8FF: best.s sp_draw)
 ON_HIT = {'drainhp': 'Drains HP', 'drainmp': 'Drains MP', 'ripper': 'Extra damage', 'heal': 'Heals'}
 
@@ -189,10 +190,10 @@ def pct(v):
 def data_pages(fonts, f):
     """the data pages: what its hits do, its actions with their chances, its drops with theirs"""
     T = fonts.text
-    segs = [(ROW0, X0, S_DIM, T('On hit'))]
+    segs = [(ROW0, X0, S_WHITE, T('On hit'))]
     eff = [ST_WORD[k] for b, k in ST1 + ST2 if k in f['st']] + [ON_HIT[k] for k in ('drainhp', 'drainmp', 'ripper', 'heal') if k in f['special']]
     segs.append((ROW0, XR, S_WHITE | S_RIGHT, T(', '.join(eff) if eff else '-')))
-    act = [(ROW0 + 2, X0, S_DIM, T('Actions'))]
+    act = [(ROW0 + 2, X0, S_WHITE, T('Actions'))]
     if not f['acts']:
         act.append((ROW0 + 3, X0, S_WHITE, T('Fight only')))
     else:
@@ -204,7 +205,7 @@ def data_pages(fonts, f):
     drops = sorted(f['drops'].items(), key=lambda kv: -kv[1])
     nm = name_table(fonts)
     def dseg(r0):
-        out = [(r0, X0, S_DIM, T('Drops'))]
+        out = [(r0, X0, S_WHITE, T('Drops'))]
         if not drops:
             out.append((r0 + 1, X0, S_WHITE, T('None')))
         for k, (d, v) in enumerate(drops):
@@ -253,7 +254,7 @@ def encode(fonts, nm, text, page):
 def strategy_pages(fonts, nm, text, page):
     """the text in paragraphs ('\n\n'), the condensed letters, lines of the window's width; pages of at
     most the window's rows and the pool's tiles, broken after a paragraph or a sentence where they can"""
-    rows = []
+    rows = []                                           # (FF1's page: 'Strategy' on its first row)
     for k, para in enumerate(text.split('\n\n')):
         if k:
             rows.append(b'')
@@ -261,7 +262,7 @@ def strategy_pages(fonts, nm, text, page):
     cells = lambda ln: (fonts.width(ln, True) + 7) // 8
     pages, cur = [], []
     for ln in rows:
-        if cur and (len(cur) >= ROWN - ROW0 + 1 or sum(map(cells, cur + [ln])) > POOL
+        if cur and (len(cur) >= ROWN - ROW0 or sum(map(cells, cur + [ln])) > POOL
                     or sum(len(x) + 1 for x in cur + [ln]) > HEAP):
             pages.append(cur)
             cur = []
@@ -272,7 +273,7 @@ def strategy_pages(fonts, nm, text, page):
         pages.append(cur)
     if len(pages) == 2:                                 # (two pages: split near the middle, after a
         rs = [ln for ln in rows]                        #   sentence where possible: no lone last line)
-        fits = lambda pg: (len(pg) <= ROWN - ROW0 + 1 and sum(map(cells, pg)) <= POOL
+        fits = lambda pg: (len(pg) <= ROWN - ROW0 and sum(map(cells, pg)) <= POOL
                            and sum(len(x) + 1 for x in pg) <= HEAP)
         ends = {fonts.enc[c] for c in '.!?:' if c in fonts.enc}
         best = None
@@ -287,7 +288,8 @@ def strategy_pages(fonts, nm, text, page):
                 best = (pen, a, b)
         if best:
             pages = [best[1], best[2]]
-    return [[(ROW0 + i, X0, S_WHITE | S_COND, ln) for i, ln in enumerate(p) if ln] for p in pages]
+    return [[(ROW0, X0, S_WHITE, fonts.text('Strategy'))] +
+            [(ROW0 + 1 + i, X0, S_WHITE | S_COND, ln) for i, ln in enumerate(p) if ln] for p in pages]
 
 
 def bank_data(rom, enc, first_bank, nbanks):
