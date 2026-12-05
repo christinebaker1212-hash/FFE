@@ -140,8 +140,9 @@ veh_step:   ld [veh_p1], a
             jr nc, .air
             cp 1
             jr z, .ch
-            cp 3                            ; (the ship: FF3's own blocks first, 3E/C4B8)
-            call z, veh_sxb
+            cp 3                            ; (the ship: FF3's own blocks first, 3E/C4B8; the canoe
+            jr nz, .vs                      ;   must not keep cp 3's borrow: every canoe step blocked)
+            call veh_sxb
             ret c
 .vs:        or 1                            ; (canoe / ship / chocobo: a plain step)
             ret
