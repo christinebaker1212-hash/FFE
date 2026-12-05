@@ -1229,6 +1229,14 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     (event $11), Canaan (Cid leaves, event $34) and the giant bird to Dragon's Peak (world trigger 2, map 92) all play.
   - The bird's nest (map 94) and Bahamut ($55): FF3's must-flee fight (34/9E3C puts the max HP's high byte back into the
     current HP before each of his actions: he cannot be beaten by design, as on the NES); Run works and the event goes on.
+  - **The guest's sprite showed the menus' leftovers** (Desch after the nest: a pink blob with "89" from the battle numerals):
+    the menus use VRAM bank 1's sprite tiles and their closes (`menu.s menu_close`, `uflush.s fld_gp` / `fld_mir`) reloaded
+    the people, the party and the vehicles but not the guest's tiles $10-$1F. They call `guest.s g_tiles` now (g_gfx's
+    tiles without the world map colours); the status event (`event.s`, 3B/BA5D) reloads the guest too, so an all-toad or
+    all-mini party has a toad / mini guest as in FF3.
+  - After Bahamut: the party lands at (90,81) on world 0, boxed in with the forest of springs (map 185) and the entrance
+    at (95,96), which FF3 opens only for an all-mini party ($77, 3C/9274): job change to White Wizard, Mini taught from
+    the bag (event 7C's gift), cast on all from the Magic screen; then (95,96) leads into map 43. All of it plays.
 
 ### 2026-12-05, battle party window: HP not squeezed (owner: "the first set of numbers ... crunched and compressed")
 - The party lines gave the name cells 10-13 and HP cells 14-18 of a 10-column window, so "9999/9999" (35 px) had 32 and

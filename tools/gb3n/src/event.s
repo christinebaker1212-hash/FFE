@@ -815,7 +815,8 @@ ev_st:      ld hl, GS + $102
             inc h
 .c:         dec b
             jr nz, .l
-            jp char_gfx
+            call char_gfx
+            jp g_gfx                        ; (3B/BA5D: the guest's too - toad / mini when all are)
 ev_hp:      ld hl, GS + $10C                ; max HP ($610E) -> HP ($610C), each character
             ld b, 4
 .l:         ld a, l

@@ -348,7 +348,11 @@ spin_face:  ld a, [GS + $2F]
 
 ; 3B/BA5D the guest's graphics (16 tiles -> VRAM bank 1 $8100) and, on world maps, its colours
 ; (00/96F8 + 2 (guest - 1) -> OBJ palette 2 colours 2-3, colour 1 black)
-g_gfx:      ld a, [GUEST]
+g_gfx:      call g_tiles
+            jr g_pal
+; the tiles alone (the menus' closes, uflush.s fld_gp / fld_mir, menu.s menu_close: the menus use VRAM bank
+; 1's sprite tiles, and the guest's were left out - Desch's sprite showed the menus' leftovers)
+g_tiles:    ld a, [GUEST]
             and a
             ret z
             ld b, a
@@ -388,7 +392,7 @@ g_gfx:      ld a, [GUEST]
             ld de, $8100
             ld b, 16
             ld a, 1
-            call vcopyx
+            jp vcopyx
 g_pal:      ldh a, [is_world]
             and a
             ret z

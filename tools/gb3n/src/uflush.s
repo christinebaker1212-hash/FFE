@@ -3368,6 +3368,7 @@ fld_gfx:    ld a, [uf_dark]                 ; (black: the copies by H-Blank DMA 
 fld_gp:     ld [vc_mode], a
             call npc_gfx
             call char_gfx
+            call g_tiles
             jp veh_gfx
 ; (fd_close, during the fade) the mirror-only pass: as fld_gp 2, the vehicles' tiles from $80 left out - they
 ; have no mirror, and vcopy sent them to VRAM by the V-Blanks: into the menu's bank 1 while it showed, and
@@ -3376,6 +3377,7 @@ fld_mir:    ld a, 2
             ld [vc_mode], a
             call npc_gfx
             call char_gfx
+            call g_tiles
             ldh a, [is_world]               ; (veh.s veh_gfx's lists)
             and a
             ret z

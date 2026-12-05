@@ -539,6 +539,7 @@ menu_close: call oam_hide
             call font_back
             call npc_gfx
             call char_gfx                   ; (the party's tiles too)
+            call g_tiles                    ; (and the guest's)
             call veh_gfx
             xor a
             ld [menu_on], a
