@@ -1237,6 +1237,13 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   - After Bahamut: the party lands at (90,81) on world 0, boxed in with the forest of springs (map 185) and the entrance
     at (95,96), which FF3 opens only for an all-mini party ($77, 3C/9274): job change to White Wizard, Mini taught from
     the bag (event 7C's gift), cast on all from the Magic screen; then (95,96) leads into map 43. All of it plays.
+  - The tiny village (maps 43-50): an Antidote bought in the item shop (map 46, npc $E3) and given with B to the sick
+    villager ($56, item select 2C/8800 + 2 * $17: event B6) opens the wall passages; Shelco's stairs (45 -> 122 / 123)
+    and the hidden road (179, 183) lead out to world 0 at (86,92). In the Viking area the Nepto temple (96) sends an
+    all-mini party into the statue at (7,5) (trigger $25: SW $77 on, $52 off; event 3F -> map 97); the Giant Rat (map 100,
+    battle $4F) falls to item attacks (a mini party's hits do 1 damage, as in FF3); Nept's Eye ($9B), then B on the statue
+    ($68, event B0): the dragon's speech, the Fang of Water. FF3's battle item list takes A twice on an item (pick, then use;
+    a second item or a hand would swap), as on the NES. All of it plays.
 
 ### 2026-12-05, battle party window: HP not squeezed (owner: "the first set of numbers ... crunched and compressed")
 - The party lines gave the name cells 10-13 and HP cells 14-18 of a 10-column window, so "9999/9999" (35 px) had 32 and

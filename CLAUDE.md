@@ -266,7 +266,8 @@ FF3, 2026-12-05 (owner: "ensure the game is beatable start to finish"): playthro
 event triggers (Cid's airship), the boulder, vehicle event switches, airship landing hang, and npcs kept through a battle's
 reload (the Jinn's event hung); bank 0 room for test builds; the canoe moving again; Canaan, Dragon's Peak, Bahamut (flee).
 Battle party window one column wider (over the left window's frame): HP current / max no longer squeezed. The guest's
-sprite reloaded after every menu (it showed menu leftovers); Mini on all opens the way past Bahamut. Details:
+sprite reloaded after every menu (it showed menu leftovers); Mini on all opens the way past Bahamut; the tiny village
+(Antidote to the sick man), the hidden road, the Nepto temple, the Giant Rat and the Fang of Water play. Details:
 `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
