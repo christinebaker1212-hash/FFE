@@ -88,6 +88,32 @@ def map_shades(pals):
     return out
 
 
+LIFT_KEEP = {43}                        # the Undersea Shrine's floors share one look (their water moves
+                                        #   as one picture set per shading: build.shrine_water)
+
+
+def floor_lift(msh, bg, prop, tsa, mt_pal, chr_, freq):
+    """DMG, a standard map (owner, 2026-12-05: readable on an original screen, small and badly lit):
+    when the floor the party walks on is mostly dark grey (FF1's dark grey $00 / dark blues and
+    browns), its brightness group goes to light grey and the groups above it to white; black stays
+    black. The floor: the colour with the most pixels on walkable metatiles (FF1 TP_NOMOVE clear)."""
+    cnt = {}
+    for mt, f in freq.items():
+        if not f or prop[2 * mt] & 1: continue
+        p = mt_pal[mt]
+        for k in range(4):
+            t16 = chr_[16 * tsa[128 * k + mt]:16 * tsa[128 * k + mt] + 16]
+            for y in range(8):
+                for x in range(8):
+                    c = bg[p][(t16[y] >> (7 - x) & 1) | (t16[8 + y] >> (7 - x) & 1) << 1]
+                    cnt[c] = cnt.get(c, 0) + f
+    tot = sum(cnt.values()) or 1
+    dark = sum(n for c, n in cnt.items() if msh.get(c) == 2)
+    if dark * 4 < tot or dark < sum(n for c, n in cnt.items() if msh.get(c) in (0, 1)):
+        return msh
+    return {c: (3 if s == 3 else max(0, s - 1)) for c, s in msh.items()}
+
+
 def obj_shades(p):
     """DMG sprite palette: colour 1-3 by brightness, darkest black (an outline on any
     ground), brightest white, the middle one light or dark grey"""
@@ -159,10 +185,10 @@ DOOR_MTS = (0x36, 0x37, 0x3B)           # FF1's door metatiles (drawn at run tim
 FONT_CODES = list(range(0x10, 0x19)) + list(range(0x20, 0x80))   # frame $10-$18, text $20-$7F
 
 
-def sgb_cols(bg, chr_, tsa, mt_pal, freq):
+def sgb_cols(bg, chr_, tsa, mt_pal, freq, msh=None):
     """SGB: one palette for a map (its screen scrolls): for each DMG shade (map_shades) the
     NES colour with the most pixels on the map in that shade -> 4 x RGB555"""
-    msh = map_shades(bg)
+    msh = msh or map_shades(bg)
     cnt = {}
     for mt, f in freq.items():
         if not f: continue
@@ -225,6 +251,7 @@ def map_pack(rom, m, cls=0, ov=None):
     pal[0x12], pal[0x16] = mpal[0], mpal[1]
     chr_ = ov.get('chr') or rom.rd(BANK_TILESETCHR, 0x8000 + 0x800 * ts, 0x800)
     var = {}; dmg_tiles = bytearray(); mt_dmg = {}; cgb_bg = {}; nes_bg = {}
+    freq = {m_: mp_.count(m_) for m_ in set(mp_)}
     for room, off in (('out', 0), ('in', 0x20)):
         bg = [[pal[off]] + list(pal[off + 4 * p + 1:off + 4 * p + 4]) for p in range(4)]
         cgb_bg[room] = b''.join(rgb555(c).to_bytes(2, 'little') for p in range(4) for c in bg[p])
@@ -232,6 +259,8 @@ def map_pack(rom, m, cls=0, ov=None):
         if room == 'in' and not doors:
             mt_dmg[room] = mt_dmg['out']; continue
         msh = map_shades(bg)
+        if m not in LIFT_KEEP or ov: msh = floor_lift(msh, bg, t['prop'], t['tsa'], t['mt_pal'], chr_, freq)
+        if room == 'out': msh_out = msh
         tbl = bytearray(512)
         for k in range(4):
             for mt in used:
@@ -258,7 +287,7 @@ def map_pack(rom, m, cls=0, ov=None):
                 cgb_bg_in=cgb_bg['in'], cgb_obj=cgb_obj, party_dmg=party, objs=objs,
                 party_perm=party_perms(rom, pal), nes_bg=nes_bg['out'] + nes_bg['in'],
                 sgb=sgb_cols([[pal[0]] + list(pal[4 * p + 1:4 * p + 4]) for p in range(4)], chr_,
-                             t['tsa'], t['mt_pal'], {m_: mp_.count(m_) for m_ in set(mp_)}),
+                             t['tsa'], t['mt_pal'], freq, msh_out),
                 font_tbl=bytes(font_tbl))
 
 
@@ -280,6 +309,13 @@ def ow_row(rom, row):
     return bytes(out[:256].ljust(256, b'\0'))
 
 
+# the overworld's DMG shades (owner, 2026-12-05: readable on an original screen, small and badly
+# lit): map_shades' brightness rule made the grass, where the party walks, dark grey. The same three
+# colour groups (so the SGB's one map palette, sgb_cols, keeps its green / blue / light blue) with
+# their greys exchanged: grass, forest body and courtyards white; sea, forest highlights and
+# mountains dark grey; waves, castle walls and sand light grey. Colours not listed: map_shades.
+OW_SHADES = {0x0F: 3, 0x1A: 0, 0x19: 0, 0x10: 0, 0x21: 2, 0x27: 2, 0x29: 2, 0x31: 1, 0x30: 1, 0x37: 1}
+
 OW_MT_PATCH = {}                        # overworld metatile -> (metatile it copies, properties)
 OW_ROW_PATCH = []                       # (x, y, metatile) changed on the overworld
 
@@ -299,6 +335,7 @@ def ow_pack(rom, cls=0):
     chr_ = rom.rd(BANK_MAPCHR, OW_CHR, 0x1000)
     bg = [[pal[0]] + list(pal[4 * p + 1:4 * p + 4]) for p in range(4)]
     msh = map_shades(bg)
+    msh.update({c: s for c, s in OW_SHADES.items() if c in msh})
     var = {}; dmg = bytearray(); tbl = bytearray(512)
     for k in range(4):
         for mt in range(128):
@@ -328,7 +365,7 @@ def ow_pack(rom, cls=0):
                 veh_cgb=b''.join(gb_tile(vch[16 * t:16 * t + 16]) for t in range(96)),
                 veh_dmg=b''.join(spr_rank_tile(vch[16 * t:16 * t + 16], sppal[2]) for t in range(96)),
                 mt_dmg=bytes(tbl), dmg_tiles=bytes(dmg), font_tbl=bytes(font_tbl),
-                rows=rows, sgb=sgb_cols(bg, chr_, tsa, mt_pal, freq),
+                rows=rows, sgb=sgb_cols(bg, chr_, tsa, mt_pal, freq, msh),
                 nes_bg=bytes(c for p in range(4) for c in bg[p]) * 2,
                 start=(rom.rd(BANK_SMINFO, INIT_UNSRAM + 0x10) + 7) & 0xFF,
                 start_y=(rom.rd(BANK_SMINFO, INIT_UNSRAM + 0x11) + 7) & 0xFF)

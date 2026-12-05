@@ -4213,7 +4213,13 @@ alt_get:    push hl
 ; tile C ($C0 + C) from key E: the DMG font's glyph (text shade 0) in shade 1 or (key bit 7) 2
 alt_mk:     ld a, e
             ld [alt_k], a
-            ld a, c
+            ld a, [sgb_on]                  ; (plain Game Boy, owner 2026-12-05: the grey ink
+            and a                           ;   in shade 1 as the gold, two steps from the
+            jr nz, .k                       ;   window on both window colours; shade 2 sat one
+            ld a, e                         ;   step from it, lost on an unlit screen)
+            and $7F
+            ld [alt_k], a
+.k:         ld a, c
             ld [alt_t], a
             ld a, e
             and $7F

@@ -2622,8 +2622,8 @@ scr_dmgp2:  call .p
             jr z, .b
             ld a, %00011011
             call bgp_w
-            ld a, DMG_OBP_BLK
-            jp obp0_w
+            ld a, DMG_OBP                   ; (white windows: the hand / pictures with their
+            jp obp0_w                       ;   black outline, not the black windows' pale set)
 .b:         ld a, %11100100
             call bgp_w
             ld a, DMG_OBP_BLK
