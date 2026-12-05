@@ -90,3 +90,65 @@ def last_boss(rom):
     m = b11[0x0AA0 + 4 * p[5]]
     assert m < 128, m
     return m
+
+
+def pictures(rom, arena):
+    """the Bestiary's pictures (owner, 2026-12-05: FF1's entry page): each monster as its Arena battle
+    shows it (that battle's graphics set, palettes and the monster's size class), made from the user's
+    ROM. Blob: $4000 + 4 m: bank offset (from the first picture bank), address; an entry: width, height,
+    tiles n, the Color's two palettes (RGB555, 16 bytes), the map (w x h: tile index | $80 the second
+    palette), n Color tiles (colour indices), n plain Game Boy tiles (shaded for BGP $36, the
+    battle's shade map). Returns the banks' contents (16 KB each)."""
+    import btldata as B, fdata as F
+    b11 = rom.bank(11)
+    cn = B.canon(rom)
+    rgb = F.nes_rgb555()
+    entries = []
+    for m in range(128):
+        bid = arena[m]
+        if bid == 0xFF:
+            entries.append(None); continue
+        bd = B.battle(rom, bid & 0x7F)
+        p = bd['p']
+        ms = list(b11[0x0AA0 + 4 * p[5]:0x0AA4 + 4 * p[5]])
+        k = ms.index(m)
+        cl = bd['cls'][k]
+        tl, (w, h) = B.class_tiles(rom, cl)
+        gs = bd['gset']
+        bank, base = rom.bank(7 + (gs >> 2)), (gs & 3) * 0x0E00
+        sl = F.shade_levels(bd['cols'][0] + bd['cols'][1])
+        shades = [[F.SH2IDX[sl[c]] for c in bd['cols'][q]] for q in range(2)]
+        uniq, mp = {}, []
+        for i, t in enumerate(tl):
+            t = cn[gs * 0xE0 + t - 0x20] if t >= 0x20 else 0
+            pal = bd['pal'][k]
+            if cl >= 9:
+                bw = 9 if cl == 15 else 6
+                r, col = divmod(i, w)
+                blk = (r >> 1) * bw + (col >> 1)
+                a = b11[0x1216 + 9 * (cl - 9) + (blk >> 2)]
+                pal = (a >> (6 - 2 * (blk & 3))) & 1
+            key = (t, pal) if t else (0, 0)
+            if key not in uniq: uniq[key] = len(uniq)
+            mp.append(uniq[key] | (pal << 7))
+        cgb, dmg = bytearray(), bytearray()
+        for (t, pal), _ in sorted(uniq.items(), key=lambda x: x[1]):
+            g = F.nes2gb(bank[base + 16 * (t - 0x20):base + 16 * (t - 0x20) + 16]) if t else bytes(16)
+            cgb += g
+            dmg += F.recode(g, shades[pal])
+        pals = bytearray()
+        for q in range(2):
+            for c in bd['cols'][q]: pals += rgb[2 * (c & 0x3F):2 * (c & 0x3F) + 2]
+        assert len(uniq) <= 128, (m, len(uniq))
+        entries.append(bytes([w, h, len(uniq)]) + bytes(pals) + bytes(mp) + bytes(cgb) + bytes(dmg))
+    banks, cur = [], bytearray(0x200)
+    idx = bytearray(0x200)
+    for m, e in enumerate(entries):
+        if e is None: continue
+        if len(cur) + len(e) > 0x4000:
+            banks.append(cur); cur = bytearray()
+        idx[4 * m:4 * m + 3] = bytes([len(banks), (0x4000 + len(cur)) & 0xFF, (0x4000 + len(cur)) >> 8])
+        cur += e
+    banks.append(cur)
+    banks[0][0:0x200] = idx
+    return [bytes(b) + b'\xff' * (0x4000 - len(b)) for b in banks]

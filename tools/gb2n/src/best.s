@@ -10,7 +10,7 @@ BST_SEEN   = ext_page + $80
 BST_STATS  = $4000
 BST_ARENA  = $4800
 BST_NAMES  = $4880
-BST_ROWS   = 12
+BST_ROWS   = 13
 CM_EXT     = ext_page + $90
 SNT_N      = 28             ; the Sound Test's songs
 GX         = $BE00          ; the cartridge's record (Extras from the title)
@@ -167,17 +167,16 @@ bst_cseq:   db PAD_UP, PAD_UP, PAD_UP, PAD_DOWN, PAD_DOWN, PAD_DOWN
 
 ; A = monster -> A = its page's first monster
 bst_pg:     push bc
-            ld b, 0
-.l:         cp BST_ROWS
+            ld c, 0
+.l:         sub BST_ROWS
             jr c, .x
-            sub BST_ROWS
-            inc b
+            ld b, a
+            ld a, c
+            add a, BST_ROWS
+            ld c, a
+            ld a, b
             jr .l
-.x:         ld a, b
-            add a, a                        ; x 12
-            add a, b
-            add a, a
-            add a, a
+.x:         ld a, c
             pop bc
             ret
 
@@ -219,7 +218,7 @@ bst_tx:     push af
             FAR UI_BANK, tx
             ret
 
-; the list: title and count, twelve monsters a page (numbers right), the hand
+; the list (FF1's): title and count, thirteen monsters a page, the hand
 bst_list:   FAR UI_BANK, scr_new
             ld bc, 0 * 256 + 0
             ld de, 20 * 256 + 3
@@ -233,9 +232,9 @@ bst_list:   FAR UI_BANK, scr_new
             jr z, .t
             ld hl, bst_w1
 .t:         ld bc, 8 * 256 + 1
-            ld a, S_GOLD
+            ld a, S_WHITE
             call bst_tx
-            ld hl, BST_SEEN                 ; met: n / 128
+            ld hl, BST_SEEN                 ; met: n/128
             ld c, 16
             ld b, 0
 .cn:        ld a, [hl+]
@@ -254,18 +253,17 @@ bst_list:   FAR UI_BANK, scr_new
             FAR UI_BANK, tx_num
             ld hl, bst_of
             ld bc, 126 * 256 + 1
-            ld a, S_DIM
+            ld a, S_WHITE
             call bst_tx
             ld a, [bst_k]
             call bst_pg
             ld [bst_n], a
             ld a, 4
             ld [bst_row], a
-.r:         ld a, [bst_n]
+.r:         ld a, [bst_n]                   ; FF1's rows: a met one's name; else its number and dashes
             cp 128
             jr nc, .rx
             call bst_seen
-            ld hl, bst_unk
             jr z, .u
             ld a, [bst_n]                   ; the name
             add a, a
@@ -276,21 +274,51 @@ bst_list:   FAR UI_BANK, scr_new
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-.u:         ld a, [bst_row]
-            ld c, a
-            ld b, 32
-            ld a, S_WHITE
-            call bst_tx
-            ld a, [bst_n]                   ; its number
-            inc a
-            ld l, a
-            ld h, 0
             ld a, [bst_row]
             ld c, a
-            ld b, 151
-            ld a, S_DIM | S_COND | S_RIGHT
-            FAR UI_BANK, tx_num
-            ld hl, bst_n
+            ld b, 24
+            ld a, S_WHITE
+            call bst_tx
+            jr .nx
+.u:         FAR UI_BANK, gl_clear           ; '001'
+            ld a, [bst_n]
+            inc a
+            ld b, 0
+.h:         cp 100
+            jr c, .hd
+            sub 100
+            inc b
+            jr .h
+.hd:        ld c, a
+            ld a, b
+            add a, T_DIGIT0
+            FAR UI_BANK, gl_add
+            ld a, c
+            ld b, 0
+.t2:        cp 10
+            jr c, .td
+            sub 10
+            inc b
+            jr .t2
+.td:        ld c, a
+            ld a, b
+            add a, T_DIGIT0
+            FAR UI_BANK, gl_add
+            ld a, c
+            add a, T_DIGIT0
+            FAR UI_BANK, gl_add
+            ld a, [bst_row]
+            ld c, a
+            ld b, 24
+            ld a, S_WHITE
+            FAR UI_BANK, tx_glv
+            ld hl, bst_unk
+            ld a, [bst_row]
+            ld c, a
+            ld b, 56
+            ld a, S_WHITE
+            call bst_tx
+.nx:        ld hl, bst_n
             inc [hl]
             ld hl, bst_row
             inc [hl]
@@ -310,7 +338,7 @@ bst_hand:   ld a, [bst_k]
             add a, a
             sub 4
             ld c, a
-            ld b, 15
+            ld b, 6
             FAR UI_BANK, hand_at
             ret
 
@@ -554,7 +582,7 @@ ar_lost:    db @"The party fell.", 0
 bst_w0:     db @"Bestiary", 0
 bst_w1:     db @"Arena", 0
 bst_of:     db @"/128", 0
-bst_unk:    db @"- - - - -", 0
+bst_unk:    db @"-  -  -  -  -", 0
 bst_lab:    db 3, 8, @"HP", 0
             db 3, 84, @"MP", 0
             db 5, 8, @"Attack", 0

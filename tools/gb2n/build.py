@@ -42,6 +42,7 @@ TITLE = 14                                            # the game's start (src/ti
 VEH = 15                                              # vehicles (src/veh.s)
 FDATA_FIRST = 16                                      # the field's maps, tile sets, graphics
 ROM_BANKS = 256                                       # 4 MB on MBC5, as FF1 (owner, 2026-12-03: room); 64+ unused yet
+PIC_BANK = 100                                        # the Bestiary's pictures (9 banks)
 TT_BANK = 60                                          # the title screen's art (tools/gbtitle)
 RF_BANK = 63                                          # the towns' reflection (src/refl.s)
 WA_CGB, WA_DMG = 61, 62                               # the world map's water: copy lists, the routine at $7C00
@@ -344,6 +345,10 @@ def main():
         fbanks[b] = bytearray(blob)
         fnext = max(fnext, b + 1)
     consts.update(STR_BANK=strb)
+    picb = PIC_BANK                                            # the Bestiary's pictures (best.pictures)
+    for k, blob in enumerate(best.pictures(rom, best.arena_ids(rom))):
+        fbanks[picb + k] = bytearray(blob)
+    consts.update(BPIC_BANK=picb)
     consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb)
     gift = [e['id'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json'))) if e['en'] == 'Ribbon']
     consts.update(GIFT_ITEM=gift[0] if gift else 0)             # (the Bestiary's gift: FF2's Ribbon)
