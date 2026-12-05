@@ -144,18 +144,22 @@ veh_step:   ld [veh_p1], a
             jr nz, .vs                      ;   must not keep cp 3's borrow: every canoe step blocked)
             call veh_sxb
             ret c
-.vs:        or 1                            ; (canoe / ship / chocobo: a plain step)
-            ret
-.ch:        ld a, [veh_p1]                  ; (the chocobo: no entrances, no battles)
-            bit 7, a
+.vs:        xor a                           ; (canoe / ship: an ordinary step - 3E/C52D / C545:
+            ret                             ;   C65D's entrance and battle flags kept, so a canoe
+                                            ;   enters a riverside town and both meet battles at
+                                            ;   enc_world's canoe / ship rates)
+.ch:        ld a, [veh_p1]                  ; (the chocobo: no entrances, no battles - 3E/C50B,
+            bit 7, a                        ;   3D/BCB2)
             scf
             ret nz
-            jr .vs
-.air:       ld a, [cur_world]               ; (airships: no triggers, no battles; 3E/C556)
+            or 1
+            ret
+.air:       ld a, [cur_world]               ; (airships, 3E/C556)
             and a
             jr z, .w0
-            cp 4
-            jr z, .ok
+            cp 4                            ; (underwater: an ordinary step - 3E/C6BD keeps the
+            ret z                           ;   entrance flag, so the Nautilus sails into a cave on
+                                            ;   the sea floor; battles at the underwater rate)
             ld a, [ppx]                     ; (the flooded / surface world: (32, 224) goes back up
             cp $20                          ;   to the floating continent, 3E/C966)
             jr nz, .ok
@@ -189,8 +193,9 @@ veh_step:   ld [veh_p1], a
             jr z, veh_world
             inc a
             jr veh_world
-.ok:        or 1
-            ret
+.ok:        ld a, [veh_p1]                  ; (no entrances - 3E/C6C5 drops the flag - but the
+            and $80                         ;   battle check on other tiles: enc_world's airship
+            ret                             ;   rule, 3D/BCB2; NZ on an entrance / trigger)
 ; world A at (px, py): the world map loaded (the step dropped: carry)
 veh_world:  ld [cur_world], a
             add a, 3

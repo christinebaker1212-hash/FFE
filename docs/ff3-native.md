@@ -1283,3 +1283,16 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   it per frame. Checked against the NES itself (cynes, `build/ff3/cave.state` with the native build's save block
   poked in, map 22 entered by a poked entrance): the party's and the king's positions match frame for frame through the
   king's room to the battle.
+
+### 2026-12-05 (later), playthrough sweep: the Nautilus, the sea floor, Noah's Lute
+- Played on from Saronia (scratch bot): the Nautilus (Doga), diving (world 3 tile $1E with switch 07), the sea-floor
+  cave (maps 122-132, its locked doors opened with the Magic Key) and Noah's Lute (map 131, event 59).
+- Fixed: a map cell left from the previous map (seen in map 164's first view). `main.s q_mt` counted a queue entry
+  before writing it; a V-Blank between the two flushed the half-made entry and reset the count, so the finished entry
+  was never sent. The entry is now written first and `q_n` set after it.
+- Fixed: the Nautilus not entering sea-floor caves, and steps by vehicle not following FF3: canoe and ship steps are
+  ordinary steps (entrances and battles, 3E/C52D / C545), the chocobo never enters and never fights (3E/C50B, 3D/BCB2),
+  airships drop entrances (3E/C6C5) but keep the battle check of `enc_world` (3D/BCB2), and underwater the Nautilus keeps
+  the entrance flag (3E/C6BD) (`veh.s veh_step`). The parked Nautilus is drawn by `$6020` bit 6 (`veh_parked`).
+- Checked, not faults: FF3's map trigger types C-E are chests (blocked; opened with A), not warps; the party hidden in a
+  wall passage is FF3's own tile priority ($70).

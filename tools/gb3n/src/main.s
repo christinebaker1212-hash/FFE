@@ -1902,14 +1902,10 @@ q_mt:       ld a, e
             ld a, [q_n]
             cp QMAX
             ret nc                          ; (full: dropped; the queue holds a line)
-            ld l, a
-            inc a
-            ld [q_n], a
-            ld a, l                         ; entry = qbuf + 8 n
-            add a, a
-            add a, a
-            add a, a
-            ld l, a
+            add a, a                        ; entry = qbuf + 8 n, q_n set after it is whole (the
+            add a, a                        ;   V-Blank's q_flush can come between: counted first,
+            add a, a                        ;   it wrote a half-made entry and the whole one was
+            ld l, a                         ;   lost past its reset - a cell left from the last map)
             ld h, high(qbuf)
             ld a, e                         ; BG address = $9800 + (y & 15) * 64 + (x & 15) * 2
             and $0F
@@ -1942,7 +1938,13 @@ q_mt:       ld a, e
             inc b
             ld a, [bc]                      ; (ATTR: the NES attribute = CGB palette 0-3)
             and 3
-            ld [hl+], a
+            ld [hl], a
+            ld a, l                         ; q_n = (8 n + 6 + 2) / 8 (a flush meanwhile: the
+            add a, 2                        ;   entries before it written again, as they were)
+            rra
+            rrca
+            rrca
+            ld [q_n], a
             ld a, [q_direct]
             and a
             ret z
