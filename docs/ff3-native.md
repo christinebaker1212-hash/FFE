@@ -1326,3 +1326,11 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   msb whenever they are not 0, so every battle after the floating continent uses the upper 256 (the engine passes
   cur_world the same way). Played: beaten, switch $45 set, the sword given. (The bot's party had kept Tozus' Mini, so
   every hit did 1, as FF3's rule says; a bot fault.)
+  Doga's Village (map 242) is reached only by the Nautilus' dive: down at a world-3 tile $1E (event switch 7, set in
+  the Magic Circle Cave), along the sea floor, up in Doga's lake (3E/C786); played. Doga's Manor (57-59) lies behind
+  the canyon at (96, 218): its trigger ($14) runs event $29 for the Nautilus / Invincible (switch 120 on, one step in)
+  and $2A on the way out, and (96, 219)'s trigger ($10) turns walkers back (event $24), as FF3; played with the
+  Nautilus. The Cave of Darkness (map 137, (212, 94)) sits in a pocket of valleys north of Amur that only the
+  Invincible's jumps reach (FF3 3D/B66F: a jump moves only when the tile three on has property 1 & $30 clear, its
+  steps end early on an impassable tile with & $C0 or a passable one with bit 6); flown there and entered, every jump
+  landing where FF3's rule puts it.
