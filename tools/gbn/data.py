@@ -88,15 +88,19 @@ def map_shades(pals):
     return out
 
 
-LIFT_KEEP = {43}                        # the Undersea Shrine's floors share one look (their water moves
+LIFT_KEEP = set(range(42, 47))          # the Undersea Shrine's floors share one look (their water moves
                                         #   as one picture set per shading: build.shrine_water)
 
 
 def floor_lift(msh, bg, prop, tsa, mt_pal, chr_, freq):
-    """DMG, a standard map (owner, 2026-12-05: readable on an original screen, small and badly lit):
-    when the floor the party walks on is mostly dark grey (FF1's dark grey $00 / dark blues and
-    browns), its brightness group goes to light grey and the groups above it to white; black stays
-    black. The floor: the colour with the most pixels on walkable metatiles (FF1 TP_NOMOVE clear)."""
+    """DMG, a standard map (owner, 2026-12-05: readable on an original screen, small and badly lit).
+    The floor: the colour with the most pixels on walkable metatiles (FF1 TP_NOMOVE clear).
+    - When the floor is mostly dark grey (FF1's dark grey $00 / dark blues and browns), its brightness
+      group goes to light grey and the groups above it to white; black stays black.
+    - The floor's own pattern is calmed (the party's black outline must stand out on it): on walkable
+      metatiles of a lifted map black details become dark grey; on a black floor the lighter details
+      go one shade darker (white -> light grey, light grey -> dark grey).
+    Returns (shades, calm: shade -> shade for walkable metatiles, or None)."""
     cnt = {}
     for mt, f in freq.items():
         if not f or prop[2 * mt] & 1: continue
@@ -107,11 +111,15 @@ def floor_lift(msh, bg, prop, tsa, mt_pal, chr_, freq):
                 for x in range(8):
                     c = bg[p][(t16[y] >> (7 - x) & 1) | (t16[8 + y] >> (7 - x) & 1) << 1]
                     cnt[c] = cnt.get(c, 0) + f
-    tot = sum(cnt.values()) or 1
+    if not cnt: return msh, None
+    tot = sum(cnt.values())
+    floor = max(cnt, key=lambda c: cnt[c])
+    if msh.get(floor) == 3:
+        return msh, (0x1, 0x2, 0x2, 0x3).__getitem__
     dark = sum(n for c, n in cnt.items() if msh.get(c) == 2)
     if dark * 4 < tot or dark < sum(n for c, n in cnt.items() if msh.get(c) in (0, 1)):
-        return msh
-    return {c: (3 if s == 3 else max(0, s - 1)) for c, s in msh.items()}
+        return msh, None
+    return {c: (3 if s == 3 else max(0, s - 1)) for c, s in msh.items()}, (0, 1, 2, 2).__getitem__
 
 
 def obj_shades(p):
@@ -258,14 +266,17 @@ def map_pack(rom, m, cls=0, ov=None):
         nes_bg[room] = bytes(c for p in range(4) for c in bg[p])
         if room == 'in' and not doors:
             mt_dmg[room] = mt_dmg['out']; continue
-        msh = map_shades(bg)
-        if m not in LIFT_KEEP or ov: msh = floor_lift(msh, bg, t['prop'], t['tsa'], t['mt_pal'], chr_, freq)
+        msh, calm = map_shades(bg), None
+        if m not in LIFT_KEEP or ov:
+            msh, calm = floor_lift(msh, bg, t['prop'], t['tsa'], t['mt_pal'], chr_, freq)
         if room == 'out': msh_out = msh
         tbl = bytearray(512)
         for k in range(4):
             for mt in used:
                 nt, p = t['tsa'][128 * k + mt], t['mt_pal'][mt]
-                key = (nt, tuple(msh[c] for c in bg[p]))
+                sh = tuple(msh[c] for c in bg[p])
+                if calm and not t['prop'][2 * mt] & 1: sh = tuple(calm(x) for x in sh)
+                key = (nt, sh)
                 if key not in var:
                     var[key] = len(var)
                     dmg_tiles += gb_tile(chr_[16 * nt:16 * nt + 16], key[1])
