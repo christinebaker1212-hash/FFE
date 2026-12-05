@@ -1481,3 +1481,30 @@ one reaches parity, so the owner can keep playing).
       in SameBoy on the Color (party screen with the style on and off); the plain Game Boy / SGB never used the colours.
     - Also looked for the owner's one-frame flash of the finished title before its slide: not seen on this build (Color,
       every frame from the prologue's fade-out to the menu); the owner closed it (seen on other branches).
+85. Owner (2026-12-05): "Ensure that the DMG/SGB graphics and palettes on all screens are readable, and would appear
+    well on an original display, not just an emulator screen. Take account for the small size and poor lighting
+    conditions present in the original display."
+    - Method: screens captured in SameBoy (DMG) and mGBA (SGB), then drawn through a model of the unlit DMG-01 / Pocket
+      screen (its four greens / greys, pixel shadow on the backplane, pixel grid, slight blur), plus a map of pixels
+      whose neighbours differ only by one step in the light pair (white / light grey) or the dark pair (dark grey /
+      black), the pairs an unlit screen merges. Scratch tools (not in the repo): rd/lcd.py, rd/maps.py (every map
+      pre-shaded offline), rd/floor.py (the walkable floor's colours per map).
+    - Overworld (`data.OW_SHADES`): FF1's brightness rule made the grass dark grey. The same three colour groups
+      with their greys exchanged: grass, forest body and courtyards white; sea, forest highlights and mountains dark
+      grey; waves, castle walls and sand light grey. The SGB's one map palette keeps its green / blue / light blue
+      because the groups are unchanged (`sgb_cols` takes the shades). The water animation and reflections follow
+      (they are built from the shaded tiles).
+    - Dungeons (`data.floor_lift`): the floor is the colour with the most pixels on walkable metatiles. A mostly
+      dark-grey floor ($00 castles, Sky Castle, Temple of Fiends upper floors, Dwarf Cave, Marsh B3) goes to light
+      grey, the colours above it to white. On walkable metatiles the floor's own pattern is calmed so the party's
+      black outline stands out: black details on a lifted floor become dark grey; on a black floor (Earth Cave,
+      Gurgu, Ice, Marsh, Temple of Fiends) the lighter details go one shade darker. Walls, outlines and objects keep
+      black. The Undersea Shrine keeps one look on all five floors (`LIFT_KEEP`: its water is one picture set per
+      shading). The post-game floors follow the same rule.
+    - Menus (plain Game Boy): the grey "closed" ink (unavailable choices, dead members) used shade 2, one step from
+      the window in both window colours. It now uses shade 1 like the gold labels (`alt_key`), two steps away. On
+      White windows the hand and the pictures use the black-outlined sprite palette (`DMG_OBP`) instead of the black
+      windows' pale one (the hand was nearly invisible on white).
+    - Checked: battle, title, prologue, name entry and black-window menus already read well in the model (white text
+      on black, light enemy pictures); SGB screens on a TV are unaffected apart from the overworld's palette order.
+      SameBoy DMG shots of the overworld, eight dungeons, menus in both window colours; mGBA SGB overworld and menus.

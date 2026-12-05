@@ -114,12 +114,12 @@ def floor_lift(msh, bg, prop, tsa, mt_pal, chr_, freq):
     if not cnt: return msh, None
     tot = sum(cnt.values())
     floor = max(cnt, key=lambda c: cnt[c])
+    dark = sum(n for c, n in cnt.items() if msh.get(c) == 2)
+    if dark * 4 >= tot and dark >= sum(n for c, n in cnt.items() if msh.get(c) in (0, 1)):
+        return {c: (3 if s == 3 else max(0, s - 1)) for c, s in msh.items()}, (0, 1, 2, 2).__getitem__
     if msh.get(floor) == 3:
         return msh, (0x1, 0x2, 0x2, 0x3).__getitem__
-    dark = sum(n for c, n in cnt.items() if msh.get(c) == 2)
-    if dark * 4 < tot or dark < sum(n for c, n in cnt.items() if msh.get(c) in (0, 1)):
-        return msh, None
-    return {c: (3 if s == 3 else max(0, s - 1)) for c, s in msh.items()}, (0, 1, 2, 2).__getitem__
+    return msh, None
 
 
 def obj_shades(p):

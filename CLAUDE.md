@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: Gold windows keep white letters)
+# GB port status (last updated 2026-12-05: DMG readability on original screens)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1487,6 +1487,8 @@ Then (item 83): the shrine statues centred on their doors (Earthgift's Lich was 
 the doors; the Game Style descriptions rewritten short (headline, the differences, a Config footer); no "Bestiary
 Complete" on the title (the gold SGB border stays).
 Then (item 84): Gold windows gild only the frame's band; letters and frame lines stay white.
+Then (item 85): DMG readable on an original, unlit screen: light overworld grass, dark dungeon floors lifted and their
+patterns calmed under the party, grey menu ink two shades from the window, a dark hand on White windows.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
