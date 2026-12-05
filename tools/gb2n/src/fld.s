@@ -2916,7 +2916,14 @@ fld_talk:   call fld_ahead
             call nz, ev_init
             ret
 .person:    ld [t_npc], a
-            ld a, TALK_BANK
+            cp GREET_NPC                    ; (Altair's greeter: the Bestiary's gift, best.s rb_talk)
+            jr nz, .tk
+            ld a, BEST_BANK
+            ld hl, rb_talk
+            call bank_call
+            and a
+            jr nz, .show2
+.tk:        ld a, TALK_BANK
             ld hl, talk_go
             call bank_call
             jr .show2

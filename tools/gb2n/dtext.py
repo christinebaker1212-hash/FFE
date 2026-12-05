@@ -17,6 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 
+GIFT_MSG = 90                # a system message of our own (an id FF2 leaves empty)
+GIFT_TEXT = ("Every monster in the world, met and recorded? Remarkable! "
+             "Please, take this {02}. It suits a scholar of the wilds.")
 DLG_W = 140                 # text pixels on a line
 DLG_LINES = 5
 NAME_W = 54                 # a member's name counted at its widest: six of the widest letters
@@ -236,6 +239,9 @@ def build(rom, enc, widths):
                                                 #   FF2 aligned them with spaces in its fixed letters)
             if t.startswith(' '): t = t[1:].replace('\n ', '\n')
             tab[e['id']] = L.encode(t, kw_ids(t)) if t else b'\x00'
+        if key == 'sys':                        # (the Bestiary's gift: Altair's greeter, best.s rb_talk)
+            assert tab[GIFT_MSG] == b'\x00'
+            tab[GIFT_MSG] = L.encode(GIFT_TEXT, [])
         out[key] = tab
     return out
 

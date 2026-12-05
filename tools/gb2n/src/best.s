@@ -1619,8 +1619,39 @@ sp_ctr:     ld a, [sp_n]
 ; (cm_new) and kept in the cartridge's record (GX + $20: gx_src / gx_save; gx_view shows it).
 
 section bank BEST_BANK, $7000
-; HL = a record: Z when whole (keeps HL)
+; ---- FF1's Collector's Ring, FF2's way (owner, 2026-12-05: Extras as FF1's): Altair's greeter (person
+; GREET_NPC, words that never change) gives a file whose Bestiary is whole (its Certificate record) the
+; Ribbon (GIFT_ITEM) once (CF_RWD bit 0, kept in the file); a full bag: FF2's own "belongings full".
+; A = 1 with t_tab / t_res set (fld.s fld_talk shows it), else 0 (his words)
+rb_talk:    ld hl, CM_EXT
+            call cm_chk
+            jr nz, .no
+            ld a, [CF_RWD]
+            bit 0, a
+            jr nz, .no
+            xor a
+            ld [t_tab], a
+            ld [t_ev], a
+            ld [t_btl], a
+            ld a, GIFT_ITEM
+            ld [t_item], a
+            call item_add
+            ld a, 3                         ; (no room)
+            jr c, .say
+            ld hl, CF_RWD
+            set 0, [hl]
+            ld a, $47                       ; (the key item's jingle)
+            ld [MZ + $E0], a
+            ld a, GIFT_MSG
+.say:       ld [t_res], a
+            ld a, 1
+            ret
+.no:        xor a
+            ret
+
+; HL = a record: Z when whole (keeps HL, BC)
 cm_chk:     push hl
+            push bc
             ld a, [hl+]
             cp $43
             jr nz, .x
@@ -1636,7 +1667,8 @@ cm_chk:     push hl
             jr nz, .c
             ld a, [hl]
             cp c
-.x:         pop hl
+.x:         pop bc
+            pop hl
             ret
 ; HL = a record: its check written
 cm_seal:    ld [hl], $43

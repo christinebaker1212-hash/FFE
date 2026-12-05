@@ -352,6 +352,7 @@ def main():
     consts.update(SGB_BANK=sgbb, BEST_BANK=bestb, EVX_BANK=evxb, FX_BANK=fxb, SHOP_BANK=shopb)
     gift = [e['id'] for e in json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json'))) if e['en'] == 'Ribbon']
     consts.update(GIFT_ITEM=gift[0] if gift else 0)             # (the Bestiary's gift: FF2's Ribbon)
+    consts.update(GIFT_MSG=dtext.GIFT_MSG, GREET_NPC=0x66)     # (Altair's townsperson by the entrance, always there: best.s rb_talk)
     consts.update(btldata.FXG)
     consts.update(trans.consts(), TR_BANK=PROPS)                # the encounter transition (trans.py, src/trans.s)
     consts.update(BD5=bd5, BD11=bd11, BD12=bd12, BGFX_BANK=bgfx, BX_BANK=bx, BT_BANK=bt, ARROW=gfx.ARROW,
