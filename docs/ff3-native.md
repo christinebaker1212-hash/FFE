@@ -1315,3 +1315,9 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   or the Nautilus (3E/C303 / C328). The engine boarded it with A and ignored B (`vehx.s veh_bx / veh_binv`).
 - Checked, not a fault: world 3's triggers $10 / $14 at (96, 219) / (96, 218) push the party back (event $24) unless
   switch $7C - the Nautilus flag that 3C/9274 sets from the vehicle - is on: a Nautilus-only passage.
+- Checked, not faults (2026-12-05 sweep): Odin (event $57, npc $CD in maps 29 / 30 / 34, one layout with three
+  arrival points from map properties bytes 0-1) is optional; his room is reached only through map 34, from the world
+  entrance 25 -> map 224 -> 225 -> 227 -> 228 -> 34 (entrance ids count each type's trigger tiles in layout order,
+  3A/91C8). The mountain-ringed area of map 49 (35, 108) is closed to every airship (property 1 bit 4, mask $10 for
+  vehicles 4-7, 3E/C6CD) and is reached by the Invincible's jump over the one-tile ridges, e.g. (53, 93) -> (53, 96):
+  played in the engine. The flame passages ($5B / $5C -> +2, event $71) open as in FF3.
