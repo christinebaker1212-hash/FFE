@@ -388,6 +388,10 @@ Color only" screen on older systems.
   `hexdump` stand-in that prints `0x%02x, ` per byte; `build/sbsh` command `v` returns the count of
   CPU writes the hardware dropped (VRAM in mode 3, OAM in modes 2-3), stderr lists the first 40 with
   bank:PC and LY.
+- **Check that the checker is loaded.** `build/sbsh` loads `build/sameboy_libretro.so` (or `SBSH_CORE`); an unpatched
+  core has no `GB_vchk_n` / `GB_lchk_n` and every count reads 0 without complaint (found 2026-12-05 after the
+  container was rebuilt). `nm -D` the core for `GB_lchk_n`, and run a positive control (the old recompiled
+  `build/ff1_gb.gb` with `SB_LCHK=1` prints LCHK lines at once).
 - Test-start builds (`--start`) have a party with 0 HP: give it stats with `--init` (character
   records at save page $100 + $40 n: HP $0A, max $0C, strength $10, damage $20, hit $21, level $26)
   before testing battles, or the game-over path resets RAM.

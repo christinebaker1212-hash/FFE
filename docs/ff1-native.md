@@ -1508,3 +1508,5 @@ one reaches parity, so the owner can keep playing).
     - Checked: battle, title, prologue, name entry and black-window menus already read well in the model (white text
       on black, light enemy pictures); SGB screens on a TV are unaffected apart from the overworld's palette order.
       SameBoy DMG shots of the overworld, eight dungeons, menus in both window colours; mGBA SGB overworld and menus.
+      Strict checker (SB_LCHK) and VRAM checker 0 on DMG and SGB (SameBoy), 6000 frames of random play each in a
+      town with menus, two dungeons and the overworld. Built with and without the GBA ROM.
