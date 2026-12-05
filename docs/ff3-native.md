@@ -1296,3 +1296,10 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   the entrance flag (3E/C6BD) (`veh.s veh_step`). The parked Nautilus is drawn by `$6020` bit 6 (`veh_parked`).
 - Checked, not faults: FF3's map trigger types C-E are chests (blocked; opened with A), not warps; the party hidden in a
   wall passage is FF3's own tile priority ($70).
+- The Invincible (event A3 in map 180, its inside): A on board is FF3's jump (3E/C2FD), B goes inside; the party gets
+  off through the inside's deck exit (map 180 trigger $3D, event 5B) only with switch $5F clear. Fixed: B never set
+  or cleared $5F (FF3 3E/C292: the tile below, properties 1 & $81 -> set, else clear), so the deck exit stayed shut
+  after event A2 set it, and nobody could leave the Invincible (`vehx.s veh_5f`, also for boarding it from outside,
+  3E/C942). Fixed: event $CE parked the Invincible at the party's position inside map 180 instead of the world tile
+  (FF3 3B/A199 stores $27 / $28; here the map stack's first entry: `vehx.s veh_ceoff`). Both in the vehicle bank;
+  bank 0 is full (the first version did not assemble: overlap at 00:3E40).
