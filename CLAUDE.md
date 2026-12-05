@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: FF3 playthrough sweep, the Invincible)
+# GB port status (last updated 2026-12-05: FF3 playthrough sweep, the map stack)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -281,6 +281,10 @@ cleared: 3E/C292), event $CE parked it at the inside's coordinates, boarding it 
 (rise and fall with the shadow on the ground, three steps at the top with C65D's checks, a jump in place, no buttons
 meanwhile; it was three unchecked steps with no arc). Checked: world 3's (96, 218-219) barrier is FF3's Nautilus-only
 passage.
+FF3, 2026-12-05 (night): the sweep through the Cave of Darkness, Doga's Grotto, the Fang barriers, the Crystal Tower and
+Eureka; fixed: the map stack held 16 maps and the screen was wiped out before a refused entrance (black at Eureka's
+stairs): now FF3's depth (45 maps, 3F/E299's SP $20 limit; the stack in WRAM 5 $D700), a full-stack entrance ignored before
+the wipe, the suspend point / Sound Test places keep all 45. Release ROM sent. The bot is on the tower's top (203).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

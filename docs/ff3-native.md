@@ -1334,3 +1334,16 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   Invincible's jumps reach (FF3 3D/B66F: a jump moves only when the tile three on has property 1 & $30 clear, its
   steps end early on an impassable tile with & $C0 or a passable one with bit 6); flown there and entered, every jump
   landing where FF3's rule puts it.
+- The sweep through the Cave of Darkness, Doga's Grotto (battles $6B / $80, the Syrcus and Eureka Keys), the four
+  Fang barriers (world-3 triggers $0B-$0E: events $1D / $1F / $20 / $21 on foot with their switches, $1C pushing a
+  vehicle back) and the canyon trigger $14 into the Crystal Tower's basin, the tower (181-187, 148-151, 219; battle
+  $6C) and Eureka (231-241: guardians $6D-$71, the hidden passages of 241) - all as FF3.
+  Found there: the map stack was 16 deep and the engine wiped the screen out before refusing an entrance, so Eureka's
+  teleporters (each pass two maps: the warp room 73, then the floor) left a black screen at 238's stairs. FF3 keeps
+  the stack on the CPU stack (3F/E2A1: x, y and map pushed, then a recursive map main) and refuses an entrance while
+  SP is below $20 (3F/E299), before any sound or wipe; from a world map's SP $FB that is 45 maps. Now: STK_MAX 45, the
+  stack in WRAM 5 $D700 (bank 5's battle area ends at $D64B; Sight uses the bank only on a world map, where the stack
+  is empty), a full-stack entrance ignored before the wipe; the suspend point and the Sound Test places (now $100 a
+  file at $B800) keep all 45 entries. Checked: refused at 45 with the map kept, entered at 44, popped 45 -> 43, a
+  suspend point with 45 entries restored whole. After Eureka the way on is the teleporter room's door (74 / 75
+  (14, 20)) to 156 and up through 188-196 to 203.
