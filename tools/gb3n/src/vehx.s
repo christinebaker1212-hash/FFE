@@ -127,7 +127,7 @@ veh_land:   ld a, [px]
             ld e, a
             ld a, [py]
             ld d, a
-            call map_at
+            call map_atb                    ; (veh.s: map_at maps the world's ROM bank, this one back)
             ld [veh_tile], a
             ld l, a
             ld h, high(M_P1)
@@ -317,3 +317,69 @@ enc_world:  ld a, [ev_on]
 .g4:        ld l, 6                         ; underwater $9D46
             jr .g1
 
+
+; 3E/C65D (C6D5 -> C6DF, C911) then C603, for the world map step that passed the passability
+; check (veh.s veh_step; veh_p1 / veh_tile the tile): a tile whose property 2 has bit 7 set runs
+; trigger event (property 2 & $7F) with any vehicle, not during an event (fix:E6C6: 2C/8880);
+; then the boulder at (81, 54) on the floating continent (3E/C603, from C513 on foot / by chocobo
+; and C590 by airship, not the canoe or the ship) refuses the step while $6020 bit 0 is set: carry
+vstep:      ld a, [veh_p1]
+            rla
+            jr nc, .bld
+            ld a, [veh_tile]
+            ld l, a
+            ld h, high(M_P2)
+            ld a, [hl]
+            bit 7, a
+            jr z, .bld
+            ld b, a
+            ld a, [ev_on]
+            and a
+            jr nz, .bld
+            ld a, b
+            and $7F
+            call trig_id                    ; (event.s: its bank back on return)
+.bld:       ld a, [VEH]
+            sub 2
+            cp 2
+            jr c, .no                       ; (the canoe, the ship)
+            ld a, [cur_world]
+            and a
+            jr nz, .no
+            ld a, [GS + $20]
+            rrca
+            jr nc, .no
+            ld a, [ppx]
+            cp $51
+            jr nz, .no
+            ld a, [ppy]
+            cp $36
+            jr nz, .no
+            scf
+            ret
+.no:        and a
+            ret
+
+; 3C/9274 (its end, from event.s ev_vsw): the vehicle's event flag set (VEH: FF3's $42 / $46):
+; the chocobo $6021 bit 7 (switch $0F), the Enterprise $602F bit 3 ($7B), Cid's airship bit 2
+; ($7A), the Nautilus bit 4 ($7C), the Invincible bit 5 ($7D)
+vsw_veh:    ld a, [VEH]
+            cp 1
+            jr z, .cho
+            sub 4
+            ret c
+            cp 4
+            ret nc
+            ld hl, .t
+            add a, l
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         ld a, [GS + $2F]
+            or [hl]
+            ld [GS + $2F], a
+            ret
+.cho:       ld hl, GS + $21
+            set 7, [hl]
+            ret
+.t:         db $08, $04, $10, $20

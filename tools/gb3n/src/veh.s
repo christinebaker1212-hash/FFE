@@ -131,6 +131,8 @@ veh_step:   ld [veh_p1], a
             and b
             cp b
             jr z, veh_block
+            call vstep__f                   ; (vehx.s: a world event trigger, the boulder: carry = stop)
+            ret c
             ld a, [VEH]
             and a
             ret z                           ; (on foot: the usual checks)
@@ -195,6 +197,13 @@ veh_world:  ld [cur_world], a
             call load_map
             scf
             ret
+
+; map_at for the banked code (vehx.s): on a world map it maps the tiles' ROM bank; code_bank back
+map_atb:    call map_at
+            jp rbank
+vstep__f:   rst $30                         ; (btlbase.s far_s: A and the flags returned)
+            db CODE10
+            dw vstep
 
 ; the vehicle can't go there (3E/C51B, C52B, C541): board the canoe or the ship, or get off
 veh_block:  ld a, [VEH]

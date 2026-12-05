@@ -222,7 +222,7 @@ trig_ev:    add a, low(M_TT + 16)
             ld l, a
             ld h, high(M_TT + 16)
             ld a, [hl]
-            ld l, a
+trig_id:    ld l, a                         ; (A = the trigger id, fix:E6C6: a world map's from vehx.s)
             ld h, 0
             add hl, hl
             ld de, $4880
@@ -236,8 +236,10 @@ trig_ev:    add a, low(M_TT + 16)
             call ev_vsw
             call ev_check
             and a
-            ret z
-            jp ev_start
+            call nz, ev_start
+            ld a, [code_bank]               ; (the caller's bank back: vehx.s runs from CODE10)
+            ld [MBC5_BANKL], a
+            ret
 
 ; 3C/9274: the toad / mini event switches from the party, the vehicle flags cleared
 ev_vsw:     ld a, [GS + $102]
@@ -268,7 +270,10 @@ ev_vsw:     ld a, [GS + $102]
             ld a, [GS + $2F]
             and $C3
             ld [GS + $2F], a
-            ret
+            jp vswv__f                      ; (the vehicle's flag: vehx.s)
+vswv__f:    rst $30                         ; (btlbase.s far_s)
+            db CODE10
+            dw vsw_veh
 
 ; HL = CPU address of a trigger script -> 64 bytes to EV_TRIG (fix:EA1B)
 ev_trig:    ld a, h
