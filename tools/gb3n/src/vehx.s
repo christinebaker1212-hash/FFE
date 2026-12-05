@@ -69,7 +69,7 @@ veh_a:      ld a, [VEH]
             ld a, [py]
             cp b
             ret nz
-            jp veh_inv
+            jp veh_5f
 .here:      ld a, [GS + $01]                ; Z if the parked vehicle is at the party's tile
             ld b, a
             ld a, [px]
@@ -80,6 +80,23 @@ veh_a:      ld a, [VEH]
             ld a, [py]
             cp b
             ret
+; 3E/C292 into the Invincible: the tile below - properties 1 & $81 (an entrance, or no ground to
+; stand on) - sets switch $5F, else clears it; the inside's deck exit (map 180's trigger $3D) lets the
+; party off only with $5F clear (3E/C2A3)
+veh_5f:     ld a, [px]
+            ld e, a
+            ld a, [py]
+            ld d, a
+            call map_atb
+            ld l, a
+            ld h, high(M_P1)
+            ld a, [hl]
+            and $81
+            ld hl, GS + $2B
+            res 7, [hl]
+            jp z, veh_inv
+            set 7, [hl]
+            jp veh_inv
 ; the party sinks into the airship standing at its tile (FF1's [61]): 16 frames, the airship in front
 ; (its sprites swapped into OAM 0-3), the party's lower half hidden for 8, then all of it for 8
 veh_sink:   ld c, 16
