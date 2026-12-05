@@ -273,6 +273,9 @@ Crystal of Fire, the Dwarf's Horn play. Details:
 FF3, 2026-12-05 (later): the sweep on to Saronia (Salamander, Living Forest, Gear of Time, the descent, Elia, Kraken, Goldor,
 the Enterprise shot down, Alus, Garuda); fixed event party steps after a $FE repeat (FF3 keeps the last direction for the
 fetch frame: Saronia's throne scene walks onto the tower door and goes on in the king's room; checked against the NES).
+FF3, 2026-12-05 (last): the sweep on through the Nautilus, diving, the sea-floor cave (Magic Key doors) and Noah's Lute;
+fixed a map cell left from the last map (VRAM queue entry counted before it was written), vehicle steps as FF3 (canoe /
+ship enter and fight, chocobo never, airships fight but no entrances, the Nautilus enters sea-floor caves).
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
