@@ -30,10 +30,11 @@ def px_weight(mt, attr, chr_, counts, pal):
     return w
 
 
-def shade_cols(cols, weight=None):
+def shade_cols(cols, weight=None, sl=None, bright0=False):
     """four RGB555 colours for the shades of a list of NES colours (by pixels using them when
-    weight is given, else repeats count as use)"""
-    sl = F.shade_levels(cols)
+    weight is given, else repeats count as use; sl: the shading when not by brightness; bright0:
+    shade 0 the brightest colour)"""
+    sl = sl or F.shade_levels(cols)
     out = b''
     for s in range(4):
         cand = [c for c in set(cols) if sl[c] == s]
@@ -41,7 +42,10 @@ def shade_cols(cols, weight=None):
             def sat(c):
                 r, g, b = F.rgb(c)
                 return max(r, g, b) - min(r, g, b)
-            c = max(cand, key=lambda c: ((weight or {}).get(c, 0), cols.count(c), sat(c)))
+            if bright0 and s == 0:
+                c = max(cand, key=F.lum)
+            else:
+                c = max(cand, key=lambda c: ((weight or {}).get(c, 0), cols.count(c), sat(c)))
             out += gfx.w16(gfx.rgb5(F.rgb(c)))
         else:
             out += gfx.w16(gfx.rgb5(GREYS[s]))
@@ -61,7 +65,8 @@ def bank(rom):
     mt, at, tp = M.world_tables(rom)
     cnt = Counter(c & 0x7F for r in M.world_rows(rom) for c in r)
     w = px_weight(mt, at, rom.bank(2)[0:0x1000], cnt, pal)
-    blob[0x1908:0x1910] = shade_cols([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)], w)
+    blob[0x1908:0x1910] = shade_cols([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)], w,
+                                     F.world_levels(pal), True)      # (white waves, snow, sand)
     f = F.Field(rom)
     assert len(f.combos) * 8 <= 0x600, len(f.combos)
     for k, ((gk, pal), maps_) in enumerate(f.combos):

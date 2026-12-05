@@ -64,6 +64,30 @@ def shade_levels(colours):
     return {c: rank[round(lum(c))] for c in colours}
 
 
+def world_levels(pal):
+    """the world map's plain Game Boy shades (0 white .. 3 black), by the palettes' roles rather than
+    brightness alone: brightness put the light grassland and the sea in one shade (light grey; on the
+    Super Game Boy both blue), so coasts showed only by texture on an unlit DMG screen. Now the sea
+    (palette 2) light grey with white waves, the land's colours dark grey (green on the Super Game
+    Boy), greys light grey (mountains' rock), the brightest colours white"""
+    sl = {pal[0]: 3}
+    for p in range(4):
+        for v in (1, 2, 3):
+            c = pal[4 * p + v]
+            if p == 2 and v > 1:
+                o = pal[4 * p + 5 - v]
+                sl[c] = 0 if lum(c) > lum(o) else 1
+            elif (c & 0x0F) >= 0x0D:
+                sl[c] = 3
+            elif lum(c) >= 190:
+                sl[c] = 0
+            elif c & 0x0F == 0:
+                sl[c] = 1
+            else:
+                sl[c] = 2
+    return sl
+
+
 def door_cells(rom, m, mm, tp):
     """cells whose metatile is a door (tile property $44: $10-$3F with bits $30 = $20 / $30)"""
     out = []
@@ -181,11 +205,14 @@ def nes_rgb555():
 
 
 def spr_shades():
-    """NES colour -> plain Game Boy shade for sprites (0 white .. 3 black)"""
+    """NES colour -> plain Game Boy shade for sprites (0 white .. 3 black): no dark grey, so a figure
+    is a black outline round light colours and stands out from any ground on an unlit DMG screen
+    (the maps' floors, forests and grass are mostly dark grey there); fld.s fp_obp darkens a light
+    outline colour to dark grey"""
     out = bytearray()
     for c in range(64):
         l = lum(c)
-        out.append(3 if l < 40 else 2 if l < 110 else 1 if l < 180 else 0)
+        out.append(3 if l < 40 else 1 if l < 180 else 0)
     return bytes(out)
 
 
@@ -296,7 +323,7 @@ def world_blob(rom):
                   {0x34, 0x69, 0x51, 0x52, 0x53, 0x54, 0x65, 0x66})  #   by the story: 0F/D9A3, evx.s)
     chr_ = rom.bank(2)[0:0x1000]
     pal = list(rom.bank(0)[0x0380:0x03A0])
-    sl = shade_levels([pal[0]] + [pal[4 * p + v] for p in range(4) for v in (1, 2, 3)])
+    sl = world_levels(pal)
     out, water_banks = [], []
     for mode in ('cgb', 'dmg'):
         ids, tiles, pairs = {}, [], []

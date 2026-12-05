@@ -2116,7 +2116,10 @@ fp_rgb:       ld a, [hl+]
 fp_obp:       push af                         ; B, C, A = colours 1-3 -> OBP (colour 0 clear)
             ld a, b
             call fp_sh
-            add a, a
+            cp 3                            ; (colour 1, the outline: dark grey at least)
+            jr z, .o
+            ld a, 2
+.o:         add a, a
             add a, a
             ld d, a
             ld a, c

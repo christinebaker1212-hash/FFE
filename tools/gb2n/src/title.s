@@ -1156,8 +1156,8 @@ t_tback:    FAR UI_BANK, fade_out
             call tt_pal
             ld a, 4
             ld [fade_lv], a
-            ld a, %00110110
-            ld [dmg_b0], a
+            ld a, %00110101                 ; (index 0 light grey on the title: the greyed Continue and
+            ld [dmg_b0], a                  ;   the (c) line, dark grey on black, unreadable unlit)
             call sgb_menu
             call pal_upd
             call pal_send

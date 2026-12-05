@@ -1189,3 +1189,35 @@ of tools/gbn) compared with FF2 item by item:
 - Checked on Color, plain Game Boy and SGB: every page, page in / out, each setting changed, Return to Default, the
   codes, Volume in NR50, the Ribbon given once; strict checker 0 on all three (Config tour, Extras / Bestiary tour);
   `rammap.py` 0 overlaps.
+
+## Owner, 2026-12-05: plain Game Boy / Super Game Boy readable on the original screens
+
+Owner: "Ensure that the DMG/SGB graphics and palettes on all screens are readable, and would appear well on an
+original display, not just an emulator screen. Take account for the small size and poor lighting conditions."
+
+Method: every screen captured on the plain Game Boy and the Super Game Boy (title, intro, name entry, field
+in castles / towns / shops, the world map at several places, dialogue, every menu, Config, Extras, Bestiary,
+battle phases) and viewed through a simulation of the unlit DMG-01 screen (its four olive shades with the
+contrast squeezed to about 3:1, the pixel grid, a little smear). Rule taken from it: whatever must be found
+at a glance (the party, people, text, coasts) never relies on dark grey against black or on two neighbouring
+shades alone. Found and fixed:
+
+- **Field sprites** (fdata.spr_shades, fld.s fp_obp): people's and the leader's clothes came out dark grey,
+  the same shade as most floors, forests and grass, so only their faces showed (the party all but vanished in
+  forests). Sprites now use no dark grey: black outline, clothes light grey, skin / white white; a light
+  outline colour becomes dark grey at least.
+- **Battle members** (btldata.party_obj): the 16 x 24 members were mostly dark grey on the black battlefield.
+  Now light grey and white, split at their palette's largest brightness gap (stone members a flat light grey).
+  Monster pictures keep all three shades (large enough for detail; their rims are light).
+- **World map** (fdata.world_levels, sgb2): by brightness alone the light grassland and the sea fell in one
+  shade: on the plain Game Boy coasts showed only by texture, and on the Super Game Boy both were blue (the
+  one world colour for that shade). Shades now by role: the sea light grey with white waves (SGB blue / white),
+  land dark grey (SGB green), the mountains' rock light grey, the brightest colours white (snow, sand). The
+  Color's world map is unchanged (byte-identical captures).
+- **Title** (title.s): the greyed Continue and the (c) line were dark grey on black; light grey now (still
+  dimmer than New Game's white). The shared title art is untouched; only FF2's plain Game Boy palette.
+
+Checked and kept: menus / dialogue / shops (white text on black windows, light grey labels; SGB black or blue
+windows with white text), name entry, Config, Extras / Bestiary lists. Strict checker 0 on plain Game Boy,
+SGB and Color (cold boot through field, menus, world map, a battle, a shop; title / Extras / Config);
+`rammap.py` 0 overlaps.

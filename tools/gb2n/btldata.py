@@ -180,12 +180,17 @@ def pop_tiles():
 def party_obj(rom):
     """the plain Game Boy's members' sprites (palettes $7E, $7F): OBP1, the re-coding of palette 0
     members to it and of stone members (2 bits per index), both by brightness rank inside each palette (darkest colour dark
-    grey, then light grey, the brightest white: on the black battlefield every colour stays apart)"""
+    grey before: now light grey / white only, see ranks)"""
     b0 = rom.bank(0)
     def ranks(p):
+        # (no dark grey: a small figure in dark grey on the black battlefield vanishes on an unlit
+        # DMG screen; light grey and white, split at the largest brightness gap)
         cs = [b0[0x1700 + p], b0[0x1780 + p], b0[0x1800 + p]]
         ls = sorted(set(round(F.lum(c & 0x3F)) for c in cs), reverse=True)
-        sh = {1: [1], 2: [0, 2], 3: [0, 1, 2]}[len(ls)]
+        if len(ls) == 3:
+            sh = [0, 0 if ls[0] - ls[1] < ls[1] - ls[2] else 1, 1]
+        else:
+            sh = {1: [1], 2: [0, 1]}[len(ls)]
         return [sh[ls.index(round(F.lum(c & 0x3F)))] for c in cs]
     r1, r0, rs = ranks(0x7F), ranks(0x7E), ranks(0x7D)
     obp = r1[0] << 2 | r1[1] << 4 | r1[2] << 6
