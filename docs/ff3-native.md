@@ -1227,3 +1227,13 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
     was refused. The ship's check now runs only for the ship; no other `cp` / `ret c` pair of this kind in the engine.
   - Then: Sasune (Cid joins), Takka's ram (switch $14), the canoe across the lake, the airship blasting the boulder
     (event $11), Canaan (Cid leaves, event $34) and the giant bird to Dragon's Peak (world trigger 2, map 92) all play.
+  - The bird's nest (map 94) and Bahamut ($55): FF3's must-flee fight (34/9E3C puts the max HP's high byte back into the
+    current HP before each of his actions: he cannot be beaten by design, as on the NES); Run works and the event goes on.
+
+### 2026-12-05, battle party window: HP not squeezed (owner: "the first set of numbers ... crunched and compressed")
+- The party lines gave the name cells 10-13 and HP cells 14-18 of a 10-column window, so "9999/9999" (35 px) had 32 and
+  `bv_draw` dropped the current HP's letter gaps. The party window is now (9, 0, 11, 6): its left frame lies over the left
+  window's right frame (`btlui.s pw_edge` puts it back on top whenever the left window is drawn again: commands, target
+  choice), the name from cell 10 and the HP right-aligned to cell 19 from cell 15, or 14 when the HP is 33 px or more
+  (`bv_wid`). Both numbers now have their 1-px gaps at every HP; only a name of six wide letters ("MMMMMM", 35 px) beside a
+  four-digit HP loses gaps, in the name. The left window keeps its 10 columns (monster names reach 79 px).

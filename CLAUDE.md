@@ -264,7 +264,9 @@ off before the black: `btlgfx.s btl_end`); the results' "PotionTreasure:" now "T
 one-frame flash finder over the whole flow (details: `docs/ff3-native.md`).
 FF3, 2026-12-05 (owner: "ensure the game is beatable start to finish"): playthrough sweep by a scratch bot; fixed world-map
 event triggers (Cid's airship), the boulder, vehicle event switches, airship landing hang, and npcs kept through a battle's
-reload (the Jinn's event hung); bank 0 room for test builds. Continuing past Sasune. Details: `docs/ff3-native.md`.
+reload (the Jinn's event hung); bank 0 room for test builds; the canoe moving again; Canaan, Dragon's Peak, Bahamut (flee).
+Battle party window one column wider (over the left window's frame): HP current / max no longer squeezed. Details:
+`docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

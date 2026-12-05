@@ -77,7 +77,7 @@ bstr:       ld l, a
 
 ; ---- the windows as the mock-up (owner's polish pass, 2026-11-28; small font: btlvwf.s): the left
 ; window (0, 0, 10, 6) for the commands, the target's name and the action's lines; the party window
-; (10, 0, 10, 6): per member the name (yellow while it chooses or acts) and HP current / maximum
+; (9, 0, 11, 6; its left frame over the left window's right one, kept on top by pw_edge): per member the name (yellow while it chooses or acts) and HP current / maximum
 ; (yellow below a quarter, grey when fallen). A battle message covers both (btlmsg.s).
 hp_win:     call bv_clrall                  ; (both windows drawn again: every string gone first)
             xor a
@@ -85,8 +85,8 @@ hp_win:     call bv_clrall                  ; (both windows drawn again: every s
             ld bc, $0000
             ld de, $0A06
             call w_box
-            ld bc, $0A00
-            ld de, $0A06
+            ld bc, $0900                    ; (one column more than the left window leaves: its
+            ld de, $0B06                    ;   frame over the left one's right frame - pw_edge)
             call w_box
             xor a
 .m:         ld [btl_m], a
@@ -97,7 +97,10 @@ hp_win:     call bv_clrall                  ; (both windows drawn again: every s
             jr nz, .m
             ret
 
-; member btl_m's line
+; member btl_m's line: the name from cell 10, HP current / maximum right-aligned to cell 19 ("9999/9999"
+; is 35 pixels: then cells 14-18 for it, 10-13 for the name; owner, 2026-12-05: the current HP was
+; squeezed into four cells)
+HPT         = btl_str + 80                  ; (the name's palette, the HP's)
 hp_line:    ld a, [btl_m]                   ; the name (GS + $106 + 64 m), its blanks after off
             rrca
             rrca
@@ -110,15 +113,10 @@ hp_line:    ld a, [btl_m]                   ; the name (GS + $106 + 64 m), its b
             ld b, a
             ld a, [btl_m]
             cp b
-            ld e, BVP_W
+            ld a, BVP_W
             jr nz, .w
-            ld e, BVP_Y
-.w:         inc a
-            ld c, a
-            ld b, 11
-            ld d, 15
-            ld hl, btl_str
-            call bv_put
+            ld a, BVP_Y
+.w:         ld [HPT], a
             ld a, [btl_m]                   ; HP: $7575 + 64 m + 3 (current, maximum)
             rrca
             rrca
@@ -136,7 +134,7 @@ hp_line:    ld a, [btl_m]                   ; the name (GS + $106 + 64 m), its b
             ld b, [hl]
             push bc
             push de
-            ld hl, btl_str
+            ld hl, btl_str + 32
             call bnum
             ld [hl], $C7                    ; "/"
             inc hl
@@ -174,15 +172,54 @@ hp_line:    ld a, [btl_m]                   ; the name (GS + $106 + 64 m), its b
             ld a, BVP_W
             jr nc, .p
             ld a, BVP_Y
-.p:         or BVF_R
+.p:         ld [HPT + 1], a
+            ld hl, btl_str + 32
+            call bv_wid
+            ld d, 15                        ; D = the split: the name to it, the HP from it
+            cp 33
+            jr c, .put
+            dec d
+.put:       push de
+            ld a, [HPT]
             ld e, a
             ld a, [btl_m]
             inc a
             ld c, a
-            ld b, 15
-            ld d, 19
+            ld b, 10
             ld hl, btl_str
+            call bv_put
+            pop de
+            ld a, [HPT + 1]
+            or BVF_R
+            ld e, a
+            ld b, d
+            ld a, [btl_m]
+            inc a
+            ld c, a
+            ld d, 19
+            ld hl, btl_str + 32
             jp bv_put
+
+; the width in pixels of the string HL as bv_draw measures it -> A
+bv_wid:     ld c, 0
+.l:         ld a, [hl+]
+            and a
+            jr z, .e
+            cp $FF
+            jr z, .sp
+            call bv_cw
+            add a, c
+            ld c, a
+            jr .l
+.sp:        ld a, c
+            add a, 3
+            ld c, a
+            jr .l
+.e:         ld a, c
+            and a
+            ret z
+            dec a
+            ret
 
 ; 6 name letters HL -> DE, 0-ended, the blanks after the last letter off
 nm6:        ld b, 6
@@ -305,6 +342,28 @@ w_box:      push bc
             ld [m_dirty], a
             ret
 
+; the party window's left frame (column 9) over the left window's right one again: the party window
+; stays on top when the left window is drawn anew
+pw_edge:    call cv2
+            ld a, [m_tattr]
+            ld [m_attr], a
+            ld bc, $0900
+            ld a, $F7
+            call m_put2
+            ld l, 4
+.m:         inc c
+            ld a, $FA
+            call m_put2
+            dec l
+            jr nz, .m
+            inc c
+            ld a, $FC
+            call m_put2
+            call cv3
+            ld a, 1
+            ld [m_dirty], a
+            ret
+
 ; ---- the command window (34/9A69): the member's four commands ($7400-$7403; row changes
 ; $7404 / $7405 = 2 / 3), names $0620 + id, in the left window from column 2
 cmd_win:    ld a, 2
@@ -330,6 +389,7 @@ cmd_win:    ld a, 2
             ld bc, $0000
             ld de, $0A06
             call w_box
+            call pw_edge
             xor a
 .c:         ld [btl_m], a
             ld e, a
@@ -982,6 +1042,7 @@ tg_key:     ld b, a
             ld bc, $0000
             ld de, $0A06
             call w_box
+            call pw_edge
             pop bc
             ld a, b
             cp $F0
