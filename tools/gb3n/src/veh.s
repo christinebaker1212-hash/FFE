@@ -796,7 +796,23 @@ inv_draw:   ld [veh_off8], a
 veh_b:      ld a, [VEH]
             cp 7
             ret nz
-veh_inv:    xor a                           ; (the world map's entrance 0)
+            ld a, [veh_jn]                  ; (not while jumping: 3E/C28E)
+            and a
+            ret nz
+veh_inv:    ld a, [px]                      ; 3E/C292: the tile below - properties 1 & $81 (an
+            ld e, a                         ;   entrance, or no ground to stand on) - sets switch
+            ld a, [py]                      ;   $5F, else clears it: the inside's deck exit (map
+            ld d, a                         ;   180's trigger $3D) lets the party off only with
+            call map_at                     ;   $5F clear (3E/C2A3)
+            ld l, a
+            ld h, high(M_P1)
+            ld a, [hl]
+            and $81
+            ld hl, GS + $2B
+            res 7, [hl]
+            jr z, .in
+            set 7, [hl]
+.in:        xor a                           ; (the world map's entrance 0)
             ld [act_id], a
             ld a, $90
             ld [act], a
