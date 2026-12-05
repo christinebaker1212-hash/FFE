@@ -4211,15 +4211,8 @@ alt_get:    push hl
 .x:         pop hl
             ret
 ; tile C ($C0 + C) from key E: the DMG font's glyph (text shade 0) in shade 1 or (key bit 7) 2
-alt_mk:     ld a, e
-            ld [alt_k], a
-            ld a, [sgb_on]                  ; (plain Game Boy, owner 2026-12-05: the grey ink
-            and a                           ;   in shade 1 as the gold, two steps from the
-            jr nz, .k                       ;   window on both window colours; shade 2 sat one
-            ld a, e                         ;   step from it, lost on an unlit screen)
-            and $7F
-            ld [alt_k], a
-.k:         ld a, c
+alt_mk:     call alt_key
+            ld a, c
             ld [alt_t], a
             ld a, e
             and $7F
@@ -4716,6 +4709,17 @@ opt_reset:  call opt_wdef
             call scr_dmgpal
 .r:         call opt_rows
             jp scr_upd
+
+section bank 99, $7DE8                      ; (free space)
+; alt_mk's key (E): on the plain Game Boy (owner, 2026-12-05) the grey ink in shade 1 as the gold, two
+; steps from the window in both window colours; shade 2 sat one step from it, lost on an unlit screen
+alt_key:    ld a, [sgb_on]
+            and a
+            ld a, e
+            jr nz, .k
+            and $7F
+.k:         ld [alt_k], a
+            ret
 
 ; ---- a window colour per file (owner, 2026-11-26): kept in the save page's unused bytes ($F6: blue
 ; | $80 when kept, $FE: red | $20 gradient off, $FF: green), set when the file is loaded; on the
