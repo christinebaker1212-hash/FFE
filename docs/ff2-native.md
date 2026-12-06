@@ -1246,3 +1246,8 @@ hidden door. Found and fixed:
   low water mark over the walk is $DFA8, clear of the block's end ($DF79). Strict checker 0 (Color / DMG / SGB).
 - Walked on: the White Mask (14 maps deep), the statue's Kashuon switch, Big Horn and the Black Mask, the
   Doppelganger in the Mysidia cave.
+- **Back rows never recomputed** (btl.s, round end): FF2 reruns its back-row rule (0B/9A30) at the end of
+  every round (0C/AC13), so once the front row falls the back row can be hit; the port ran it only at the
+  battle's setup. With the front row gone, Fight's target choice found no monster and Down (FF2's own loop
+  at 0B/A76E) spun for good: the game froze (Red / Yellow Souls in the Mysidia cave). Found by the walk.
+- Walked on: the Crystal Rod (the Mysidia cave nests 10 maps).

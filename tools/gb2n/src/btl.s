@@ -2060,6 +2060,9 @@ bt_acts:    xor a
             ld [b_type], a
             call bt_recover
             ret c
+            call bt_rows                    ; (0C/AC13 -> 0B/9A30: the back rows again: with the front
+                                            ;   row gone, the back row can be hit; else Fight's target
+                                            ;   choice found no monster and Down looped for good)
             call bt_rows2
             FAR BTL2_BANK, bs_party
             ret
