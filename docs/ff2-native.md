@@ -1221,3 +1221,23 @@ Checked and kept: menus / dialogue / shops (white text on black windows, light g
 windows with white text), name entry, Config, Extras / Bestiary lists. Strict checker 0 on plain Game Boy,
 SGB and Color (cold boot through field, menus, world map, a battle, a shop; title / Extras / Config);
 `rammap.py` 0 overlaps.
+
+## 2026-12-06: walking playthrough (in progress)
+
+Owner: "Start a walking playthrough to the end, fixing bugs along the way, graphical and otherwise." The party
+walks every step from New Game (scratch harness: a planner over FF2's map, tile-property, entrance and event
+data from the ROM, real presses in SameBoy, random battles fought); events, keywords and items are given the
+way a player would. Walked so far: Altair, Gatea, Paloom / Poft, Salamand, Bafsk, Semitt Falls, Kashuon,
+the Dreadnought, Deist (Pendant, Wyvern Egg, the spring), the Lamia Queen in Altair, the coliseum, Paul,
+Hilda's rescue, Fynn retaken (Gottos), the keywords Mysidia / Book of Ultima / Mask / Ekmetoteroes and the
+hidden door. Found and fixed:
+
+- **Talk Items list** (dlg.s): long key-item names ran into the second column; one column now.
+- **People after a battle or a menu** (fld.s `f_keep`): the port reloaded the map's people after every battle
+  and every menu; FF2 re-inits the map (0F/D07B) without its people load (0F/D083), so people an event hid or
+  moved stay so. Visible as the Lamia Queen's fake Hilda standing again in the weapon shop's only doorway after
+  the fight (the party could not leave). Cleared on the world map (it has no people), so a world battle does
+  not leave the next town empty.
+- **Map nesting deeper than 8** (fld.s `.ent`, open): the port refuses to enter a map when 8 are nested; FF2
+  recurses on the CPU stack with no such limit. The White Mask's route (Kashuon, the hidden door, the
+  tunnels to $55 / $56) nests 15 deep, Pandaemonium 11 and the Mysidian Tower 10. Being fixed next.
