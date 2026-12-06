@@ -102,6 +102,8 @@ f_r7:       ds 1
 f_tm:       ds 1            ; the tile fld_props looked at (veh.s: snow)
 f_air:      ds 1            ; the airship's height (NES y; $4F flying)
 f_bgo:      ds 1            ; a battle asked for (f_btl; any id, 0 too)
+f_keep:     ds 1            ; back from a battle or a menu: the people stay as they were (0F/D07B
+                            ;   re-inits the map without 0F/D083's people load)
 
 section hram, $FF90
 cmask:      ds 1            ; map coordinates' mask: $3F normal maps, $FF the world map
@@ -250,7 +252,7 @@ map_main:   call map_load
             jp map_main
 .back:      ld a, [f_warp]                  ; Warp / Teleport cast in the menus (magic.s, 0E/ABDB:
             and a                           ;   FF2 unwinds its map recursion level + 1 times;
-            jp z, map_main                  ;   past the first map: the world map)
+            jr z, .keep                     ;   past the first map: the world map)
             ld b, a
             xor a
             ld [f_warp], a
@@ -301,6 +303,8 @@ map_main:   call map_load
             call fcall
             db BTL_BANK
             dw battle_go
+.keep:      ld a, 1                         ; (an event's people hidden before its battle stay
+            ld [f_keep], a                  ;   hidden: the Lamia Queen's fake Hilda)
             jp map_main
 .wtrig:     bit 7, a                        ; the world map: $80 an entrance (00/B400-B480)
             jr z, .batl
@@ -1312,8 +1316,11 @@ map_load:   call bn_off
 .cm:        ldh [cmask], a
             ld a, [f_wld]
             and a
-            jp nz, wld_load
-            xor a
+            jr z, .nw
+            xor a                           ; (the world map has no people: nothing kept)
+            ld [f_keep], a
+            jp wld_load
+.nw:        xor a
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
@@ -1378,7 +1385,11 @@ map_load:   call bn_off
             ld bc, 1024
             call far_copy
             call trig_init
-            call npc_load
+            ld a, [f_keep]
+            and a
+            call z, npc_load
+            xor a
+            ld [f_keep], a
             call fld_gfx
             xor a                           ; (no water list pending: a world map's would land in
             ld [wa_sp], a                   ;   this tile set; the towns' water keeps its step)
