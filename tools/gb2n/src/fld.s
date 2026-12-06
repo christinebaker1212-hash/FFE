@@ -58,12 +58,11 @@ f_caddr:    ds 1
 f_rng:      ds 1            ; $F4 people's random number index
 f_rate:     ds 1            ; $F8 random battle rate
 f_npck:     ds 1            ; $4A the person whose random move is next (x 16)
+F_DEPN     = 16
 f_dep:      ds 1            ; maps entered (FF2's recursion)
-f_stk:      ds 3 * 8        ;   x, y, map of each
+f_stk:      ds 3 * F_DEPN   ;   x, y, map of each (FF2 recurses on the CPU stack, no limit: the White
+                            ;   Mask's rooms nest 15 deep, Pandaemonium 11)
 f_on:       ds 1            ; 1: the field is up (the menus return to it)
-f_tk:       ds 1            ; $88 trigger index while numbering
-f_tn:       ds 7            ; $61-$67 trigger metatile counters
-f_props:    ds 16           ; the map's properties (00/A000)
 f_vs:       ds 1            ; people's graphics slots used
 f_vg:       ds 7            ;   their graphics ids
 f_tmp:      ds 4
@@ -107,6 +106,10 @@ f_keep:     ds 1            ; back from a battle or a menu: the people stay as t
 
 section hram, $FF90
 cmask:      ds 1            ; map coordinates' mask: $3F normal maps, $FF the world map
+section hram, $FFE0           ; (free; rebuilt by every map load, so not in the suspend point's $DF00-$DF7F)
+f_tk:       ds 1            ; $88 trigger index while numbering
+f_tn:       ds 7            ; $61-$67 trigger metatile counters
+f_props:    ds 16           ; the map's properties (00/A000)
 
 section bank 0, $2000
 ; A = a map coordinate wrapped (cmask)
@@ -338,7 +341,7 @@ map_main:   call map_load
             ld [f_p44], a
             jp map_main
 .ent:       ld a, [f_dep]                   ; $80: into map $45 (at its start, 00/B000-B100)
-            cp 8
+            cp F_DEPN
             jr nc, .stay
             ld c, a
             inc a

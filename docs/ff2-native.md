@@ -1238,6 +1238,11 @@ hidden door. Found and fixed:
   moved stay so. Visible as the Lamia Queen's fake Hilda standing again in the weapon shop's only doorway after
   the fight (the party could not leave). Cleared on the world map (it has no people), so a world battle does
   not leave the next town empty.
-- **Map nesting deeper than 8** (fld.s `.ent`, open): the port refuses to enter a map when 8 are nested; FF2
+- **Map nesting deeper than 8** (fld.s `.ent`): the port refused to enter a map when 8 were nested; FF2
   recurses on the CPU stack with no such limit. The White Mask's route (Kashuon, the hidden door, the
-  tunnels to $55 / $56) nests 15 deep, Pandaemonium 11 and the Mysidian Tower 10. Being fixed next.
+  tunnels to $55 / $56) nests 15 deep, Pandaemonium 11, the Mysidian Tower and the Mysidia cave 10. Now 16
+  (`F_DEPN`); the stack (`f_stk`, 48 bytes) stays in the suspend point's $DF00 block, and the per-map arrays
+  that are rebuilt on every load (`f_tk`, `f_tn`, `f_props`) moved to HRAM $FFE0 to make room. The GB stack's
+  low water mark over the walk is $DFA8, clear of the block's end ($DF79). Strict checker 0 (Color / DMG / SGB).
+- Walked on: the White Mask (14 maps deep), the statue's Kashuon switch, Big Horn and the Black Mask, the
+  Doppelganger in the Mysidia cave.
