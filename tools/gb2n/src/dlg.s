@@ -736,14 +736,17 @@ tk_list_run: ld [tk_mode], a
             bit 0, a
             jr nz, .a
             ld b, a
+            call tk_cols                    ; (C = entries a row: 2 keywords, 1 item)
             ld a, [tk_k]
-            bit 6, b                        ; up / down: a row (2), left / right: a column
+            bit 6, b                        ; up / down: a row, left / right: a column (keywords)
             jr z, .nu
-            sub 2
+            sub c
 .nu:        bit 7, b
             jr z, .nd
-            add a, 2
-.nd:        bit 5, b
+            add a, c
+.nd:        dec c
+            jr z, .nr
+            bit 5, b
             jr z, .nlf
             dec a
 .nlf:       bit 4, b
@@ -760,7 +763,10 @@ tk_list_run: ld [tk_mode], a
             ld [hl], a
             ld a, SFX_MOVE
             ld [sfx_req], a
-            ld a, [tk_top]                  ; (the page: 2 TK_ROWS entries)
+            ld a, [tk_mode]                 ; (the page: 2 TK_ROWS keywords, TK_ROWS items)
+            and a
+            jr nz, .pi
+            ld a, [tk_top]
             ld b, a
             ld a, [tk_k]
             sub b
@@ -774,6 +780,18 @@ tk_list_run: ld [tk_mode], a
             sub 2 * TK_ROWS - 2
 .p0:        ld [tk_top], a
             jr .draw
+.pi:        ld a, [tk_top]                  ; (items: one a row, the list scrolled a row)
+            ld b, a
+            ld a, [tk_k]
+            sub b
+            jr c, .pu
+            cp TK_ROWS
+            jr c, .hd
+            ld a, [tk_k]
+            sub TK_ROWS - 1
+            jr .p0
+.pu:        ld a, [tk_k]
+            jr .p0
 .hd:        call tk_lhand
             jr .l
 .b:         ld a, SFX_OK
@@ -838,8 +856,19 @@ tk_ldraw:   call dlg_begin
 .e:         ld a, [tk_n]
             cp c
             jr z, .done
+            push bc
+            call tk_cols
+            ld a, c
+            pop bc
+            push bc
+            ld c, a
             ld a, b
+            dec c                           ; (items: one column of TK_ROWS)
+            jr z, .one
             cp 2 * TK_ROWS
+            jr .chk
+.one:       cp TK_ROWS
+.chk:       pop bc
             jr z, .done
             push bc
             ld e, c
@@ -848,15 +877,9 @@ tk_ldraw:   call dlg_begin
             add hl, de
             ld a, [hl]
             push af
-            ld a, b                         ; column b & 1 (x 12 / 84), row DLG_TOP + b / 2
-            and 1
-            ld a, 12
-            jr z, .x
-            ld a, 84
-.x:         ld d, a
-            ld a, b
-            srl a
-            add a, DLG_TOP
+            call tk_bpos                    ; column (x 12 / 84), row DLG_TOP + its row
+            ld d, a
+            ld a, c
             ld c, a
             ld b, d
             pop af
@@ -873,14 +896,10 @@ tk_lhand:   ld a, [tk_top]
             ld a, [tk_k]
             sub b
             ld b, a
-            and 1
-            ld a, 12 - 17
-            jr z, .x
-            ld a, 84 - 17
-.x:         ld d, a
-            ld a, b
-            srl a
-            add a, DLG_TOP
+            call tk_bpos
+            sub 17
+            ld d, a
+            ld a, c
             add a, a
             add a, a
             add a, a
@@ -888,6 +907,30 @@ tk_lhand:   ld a, [tk_top]
             ld c, a
             ld b, d
             jp dhand
+
+; C = the list's entries a row: 2 keywords (two columns), 1 item (item names up to 90 pixels wide)
+tk_cols:    ld a, [tk_mode]
+            and a
+            ld c, 2
+            ret z
+            dec c
+            ret
+; B = the entry on the page -> A = its x (12 / 84), C = its text row (DLG_TOP + row); B kept
+tk_bpos:    call tk_cols
+            dec c
+            ld a, b
+            jr z, .one
+            srl a
+.one:       add a, DLG_TOP
+            ld c, a
+            ld a, [tk_mode]
+            and a
+            ld a, 12
+            ret nz
+            bit 0, b
+            ret z
+            ld a, 84
+            ret
 
 ; ---- Learn: the person's words again on the page with keywords, the hand on each; A learns it
 tk_learn:   ld a, [tk_kw0]                  ; (FF2's 0E/933B: nothing when the greeting had no
