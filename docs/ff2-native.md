@@ -1277,3 +1277,25 @@ hidden door. Found and fixed:
   9%, tile checks 5%. Without the gradient: 11 frames. Not yet fixed. On the way, `vw_gsafe` (vwf.s): with
   the party's accent colours on (`vw_mx`) a letter now takes the fast path unless a cell it touches holds ink
   of the other kind (pictures identical).
+- Walked on: Cid in Paul's house (map $80, his talk sets $6004 = 4: the airship is the party's, event $19),
+  the ship to the canoe crossings and on foot to Poft, the airship to Palamecia (landing on its castle cell
+  with the wyvern carried enters $62BE = entrance 18, veh.s as 0F/C7C0), the pit in the castle's first room
+  (event $13: map $3F, then $73) and the castle's floors. No game fault on the way; the walker learnt to back
+  out of one-wide corridors when a person comes the other way (Paul's house) and to cross the world map leg
+  by leg along a full search (the ship's place kept).
+- Walked on: Leon's event at the top of Palamecia's castle (map $7C, he joins), the Jade Passage (world
+  entrance 29, open after Leon's event), Pandaemonium to its last floor (map $F9), the Emperor (event $0F:
+  battle $7E, his dissolve), the ending in Fynn's throne room (entrance $FF: map $FF, the party in the middle
+  of its red carpet, the pillars and thrones off to the sides as on the NES), the epilogue, the 18 credits
+  pages and THE END. No game fault in the story; the walk is done from New Game to THE END.
+- **The Color's fades lost the gradient** (ui.s `fade_out` / `fade_in`, new `gr_fsc`): both switched the
+  windows' gradient off, so every screen change on the Color (menus, sub-screens, the title's pages, the
+  ending's credits) showed one frame of the windows in their full flat colour, then faded flat. Now the
+  gradient fades with the screen, as FF1's (owner, 2026-11-23: the gradient is the windows' colour): each fade
+  step copies the line list with every colour scaled as pal_upd scales the palettes (>> level, components
+  masked) into the other list page and shows that. Fading out goes a level at a time from the list shown into
+  the page not shown, so a page being played is never rewritten; fading in scales the new screen's list, and
+  from the second step on (the page then being played) the copy starts in the middle of a frame, behind the
+  lines drawn, and runs ahead of the next frame's lines: no band where old and new colours meet. Black: no
+  list. A next list the fade darkened is dropped (`gr_next` 0). Checked frame by frame: credits pages, the
+  main menu opening, Items and back, the menu closing to the map.

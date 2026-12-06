@@ -1176,27 +1176,54 @@ ui_accents: ld a, [acc_a]
 ; ---- fades (both systems, the hands hidden): 4 steps of 2 frames, out to black (the Color, the
 ; Super Game Boy) or white (the plain Game Boy: its switched-off colour), so a screen built behind it
 ; is never seen
-fade_out:   xor a                           ; (the gradient off while fading)
-            ld [gr_cur], a
-            ld a, [sgb_on]                  ; (the Super Game Boy: black at once; pal_upd masks
+fade_out:   ld a, [sgb_on]                  ; (the Super Game Boy: black at once; pal_upd masks
             and a                           ;   it, as its darkened menu shades are FF2's blue)
             jr z, .d
+            xor a
+            ld [gr_cur], a
             ld a, 4
             ld [fade_lv], a
             jp pal_upd
-.d:         ld a, [fade_lv]                 ; (from the level it is at: a screen already dark is
+.d:         xor a
+            ld [gr_p], a                    ; (pages the fade darkens: bit 0 A, bit 1 B)
+            ld a, [fade_lv]                 ; (from the level it is at: a screen already dark is
             cp 4                            ;   not shown again on the way down)
-            ret nc
+            jr nc, .x
             inc a
 .l:         push af
             ld [fade_lv], a
             call pal_upd
-            call wait_vbl
+            ld a, [fade_lv]                 ; (the Color's gradient a level darker with the screen,
+            cp 4                            ;   from the list shown into the other page: FF1's rule,
+            jr c, .g                        ;   the gradient is the windows' colour; it was switched
+            xor a                           ;   off, and the windows faded flat after a frame of
+            ld [gr_cur], a                  ;   their full flat colour; black: none)
+            jr .k
+.g:         ld a, [gr_cur]
+            and a
+            ld c, 1
+            call nz, gr_fsc
+.k:         call wait_vbl
             call wait_vbl
             pop af
             inc a
             cp 5
             jr nz, .l
+.x:         xor a                           ; (black: no gradient; a next list the fade darkened
+            ld [gr_cur], a                  ;   is not shown later)
+            ld a, [gr_p]
+            ld b, a
+            ld a, [gr_next]
+            cp $D9                          ; (grad.s GR_BUF_A)
+            jr nz, .nb
+            bit 0, b
+            jr nz, .dn
+.nb:        cp $DB                          ; (GR_BUF_B)
+            ret nz
+            bit 1, b
+            ret z
+.dn:        xor a
+            ld [gr_next], a
             ret
 fade_in:    xor a
             ld [gr_cur], a
@@ -1210,11 +1237,117 @@ fade_in:    xor a
 .l:         push af
             ld [fade_lv], a
             call pal_upd
-            call wait_vbl
+            ld a, [gr_next]                 ; (the Color's gradient brighter with the screen: the
+            and a                           ;   new screen's list scaled into the other page; level
+            jr z, .k                        ;   0: the list itself)
+            ld b, a
+            ld a, [fade_lv]
+            and a
+            jr z, .f
+            ld c, a
+            ld a, b
+            call gr_fsc
+            jr .k
+.f:         ld a, b
+            ld [gr_cur], a
+.k:         call wait_vbl
             call wait_vbl
             pop af
             dec a
             cp $FF
             jr nz, .l
+            ret
+
+; ---- the Color's gradient faded: the line list at page A (grad.s: line 0's count and colour writes,
+; then entries LYC, count, writes, up to an LYC of $FF) copied to the other page with each colour
+; >> C, its components masked (as pal_upd), and shown from the next V-Blank (gr_cur). fade_out
+; scales the list being shown a level at a time into the page not shown (never one being played);
+; fade_in scales the new screen's list (the page then shown is rewritten in double speed, ahead of
+; the lines being drawn)
+gr_fsc:     ld b, a
+            xor $D9 ^ $DB                   ; (the other page: grad.s GR_BUF_A / B)
+            ld d, a
+            ld e, 0
+            push de                         ; (the page: D moves on in a list over 256 bytes)
+            cp $D9                          ; (the page darkened: gr_p bit 0 A, bit 1 B, for
+            ld a, 1                         ;   fade_out; gr_p is grad.s's, free outside gr_build)
+            jr z, .pa
+            inc a
+.pa:        ld hl, gr_p
+            or [hl]
+            ld [hl], a
+            ld h, b                         ; (B: the source page)
+            ld l, 0
+            ld a, [gr_cur]                  ; (the page being shown, fade_in: rewritten from the
+            cp d                            ;   middle of a frame on, behind the lines drawn, so
+            jr nz, .nw                      ;   the rest of it shows the old colours and the next
+            ldh a, [rLCDC]                  ;   frame, the copy ahead of its lines, the new ones;
+            bit 7, a                        ;   no band where they meet)
+            jr z, .nw
+.ly:        ldh a, [rLY]
+            sub 72
+            cp 144 - 72
+            jr nc, .ly
+.nw:        ld a, c
+            ld [gr_tmp], a                  ; (gr_tmp: grad.s, free outside gr_build)
+            dec a
+            add a, a
+            push hl
+            ld hl, fmask
+            add a, l
+            ld l, a
+            ld a, h
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ld [gr_tmp + 1], a
+            ld a, [hl]
+            ld [gr_tmp + 2], a
+            pop hl
+            ld a, [hl+]                     ; line 0's writes
+            ld [de], a
+            inc de
+            call .wr
+.e:         ld a, [hl+]                     ; entries: LYC ($FF: the end), count, writes
+            ld [de], a
+            inc de
+            inc a
+            jr z, .x
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            call .wr
+            jr .e
+.x:         pop de
+            ld a, d
+            ld [gr_cur], a
+            ret
+.wr:        and a                           ; A writes: BCPS, colour low, high
+            ret z
+            ld b, a
+.w:         ld a, [hl+]
+            ld [de], a
+            inc de
+            push bc
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [gr_tmp]
+.s:         srl b
+            rr c
+            dec a
+            jr nz, .s
+            ld a, [gr_tmp + 1]
+            and c
+            ld [de], a
+            inc de
+            ld a, [gr_tmp + 2]
+            and b
+            ld [de], a
+            inc de
+            pop bc
+            dec b
+            jr nz, .w
             ret
 
