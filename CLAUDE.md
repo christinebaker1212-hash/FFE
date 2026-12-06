@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: FF3 playthrough sweep to THE END)
+# GB port status (last updated 2026-12-06: FF3 continuous sweep, one game New Game to THE END)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -288,6 +288,9 @@ the wipe, the suspend point / Sound Test places keep all 45. Release ROM sent. T
 FF3, 2026-12-05 (last): the sweep to THE END - the tower's top, Xande, the World of Darkness' four guardians, the Cloud
 of Darkness, the epilogue and the credits: **beatable from New Game to the end**. Fixed: a bar under THE END (credits rows
 written to VRAM after the frame wait ran into drawing time: `cut.s cs_vput`). Release ROM sent.
+FF3, 2026-12-06 (owner: "sweep again ... without segments"): one game from New Game to THE END on the current build,
+resumed only from its own states after bot fixes; no engine fault found (the epilogue's blue town and grey flyover are
+FF3's own effects). Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

@@ -1359,3 +1359,22 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   V-Blank's own work left too little of it, so the row's second half landed in drawing time and was lost. Both now
   write through cs_vput (each byte outside mode 3, interrupts off for the check and the write). Checked: THE END
   page clean, the strict SameBoy checker 0 from the epilogue through the credits to THE END.
+
+### 2026-12-06, continuous sweep: one game from New Game to THE END (owner: "without segments")
+- One game played by the scratch bot from New Game to THE END on the current build (the release of 2026-12-05,
+  unchanged). The run stopped only where the bot itself could not go on; each time it was fixed and the same game
+  went on from its own last state, never from another game's state. The order differed from the segmented sweep:
+  the Crystal Tower's basin came before Doga's Grotto, Eureka before the tower's top. Everything else matched it:
+  the Mini / Toad passages, the dives to the sea-floor caves, the Invincible (Cid inside, switch $5F), Doga's Manor
+  (switch $77), the Fang barriers, Unne's Adamantite rocks (map 164, switch $38), Eureka's teleporters (73 between
+  floors, the stack 12 deep after the round trips), the tower (188-196, 203), Xande, the four guardians, the Cloud
+  of Darkness, the epilogue, the credits and THE END.
+- **No engine fault found.** What I checked on the way and found faithful: npcs wandering onto stairs (3B/B0C5); the
+  epilogue's blue town (event $D2, fix:D3AF: background colours darkened to blue and back); the flyover's grey frames
+  (1F/B6D1: greyscale every other frame until $B7 = 5); "LVA0" on the cast cards (the bot's level poke $63; FF3 keeps
+  level - 1, 1F/BC67 shows it + 1; the poke is now $62).
+- Test aids (the bot only, never in the ROM): level 99 / 9999 HP / maxed stats, HP refilled and instant deaths lifted in
+  battle, No Encounters (the game's own Sound Test code option), Magic Keys, Bomb's Right Arm x99 for the Mini fights,
+  Run in the long flee fights. Bot logic added for this run: casting Mini / Toad at triggers that need it, dives to
+  world-4 entrances, a way out of the tower's pocket by its other doors, Cid on the Invincible, event warps as map
+  links (only the warp's last map counts as its destination: 73 is a passing map).
