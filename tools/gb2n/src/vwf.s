@@ -1275,6 +1275,52 @@ vw_glyph:   ld b, a
             ld [hl], a
             ret
 
+; vw_mx: Z when the cells the pen's letter touches (its cell, the next when shifted) hold no ink or
+; ink of this text's kind (vw_cls): vw_mix would change nothing there. HL, DE, BC kept
+vw_gsafe:   push hl
+            push de
+            ld a, [vw_x]
+            ld d, a
+            srl a
+            srl a
+            srl a
+            cp 20
+            jr nc, .ok
+            ld e, a
+            call .cell
+            jr nz, .x
+            ld a, d
+            and 7
+            jr z, .ok
+            ld a, e
+            inc a
+            cp 20
+            jr nc, .ok
+            ld e, a
+            call .cell
+            jr .x
+.ok:        xor a
+.x:         pop de
+            pop hl
+            ret
+.cell:      ld a, e
+            add a, low(ink)
+            ld l, a
+            ld a, high(ink)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            and a
+            ret z
+            ld a, l
+            add a, 20
+            ld l, a
+            jr nc, .c1
+            inc h
+.c1:        ld a, [vw_cls]
+            cp [hl]
+            ret
+
 ; vw_gfast row by row (vw_plot: each row through vw_set)
 vw_gslow:   ld a, [hl+]
             push hl
@@ -1292,8 +1338,11 @@ vw_gslow:   ld a, [hl+]
 ; vw_plot row by row, the cell, shift and buffer place worked out once (the menus' drawing took 32
 ; frames for a full Equip screen, two thirds of it in vw_plot / vw_set; owner: instant)
 vw_gfast:   ld a, [vw_mx]                   ; (white and accent ink sharing cells: row by row
-            and a                           ;   through vw_set)
-            jr nz, vw_gslow
+            and a                           ;   through vw_set, only where a cell the letter
+            jr z, .fast                     ;   touches holds ink of the other kind; a battle's
+            call vw_gsafe                   ;   window texts took 9 frames when every letter
+            jr nz, vw_gslow                 ;   went row by row)
+.fast:
             ld a, [vw_yo]
             add a, c
             cp 8

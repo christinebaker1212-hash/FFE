@@ -1266,3 +1266,14 @@ hidden door. Found and fixed:
   (insert.py `WIDE_NAMES`), two narrow letters sharing one 8-pixel glyph (one in its condensed form in the
   regular font).
 - Walked on: the four crystals and the Book of Ultima (FF2's event then puts the party outside the tower).
+- Walked on: Hilda in Fynn (the Cyclone), the Pendant to the mirror (the wyvern hatches), the wyvern from the
+  world map (its four special cells around the island at 74,72), the Cyclone's 12 floors to the Emperor and
+  the battles with him (event $07), back to Fynn.
+- **Measured: choosing Fight takes 15 frames on the Color** (B back to the commands 16), at double speed. A
+  profile in SameBoy (scratch build of the core with an instruction histogram per bank:pc, switched on and
+  off between frames) shows the whole battle text screen drawn again when only the left window changes
+  (commands -> names): letters 25% (each drawn twice on the Color: ink and shadow), the gradient's line
+  interrupt 14% (it waits for the H-Blank from the line's start), the row loop 13%, the gradient list rebuilt
+  9%, tile checks 5%. Without the gradient: 11 frames. Not yet fixed. On the way, `vw_gsafe` (vwf.s): with
+  the party's accent colours on (`vw_mx`) a letter now takes the fast path unless a cell it touches holds ink
+  of the other kind (pictures identical).
