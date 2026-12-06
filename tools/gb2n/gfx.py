@@ -115,7 +115,50 @@ def glyphs(rom, enc):
                     if ch in '0123456789':
                         w = 4                       # (all digits one width: numbers keep their columns)
             out += bytes(rows) + bytes([w])
+        for c, (rows, w) in wide_names(font).items():   # (a guest's name longer than the name field)
+            o = (len(out) // (256 * 9)) * 256 * 9 - 256 * 9 + 9 * c
+            out[o:o + 9] = bytes(rows) + bytes([w])
     return bytes(out)
+
+
+def _letter(font, ch):
+    g = font.get(ch) or LF.G.get(ch)
+    rows, w = [0] * 8, 0
+    dy = 1 if ch in LF.DESC else 0
+    for r, row in enumerate(g):
+        for x, v in enumerate(row):
+            if v == '#':
+                if r + dy < 8: rows[r + dy] |= 0x80 >> x
+                w = max(w, x + 1)
+    return rows, w
+
+
+def wide_names(font):
+    """insert.py WIDE_NAMES: a guest name of 7+ letters stored as 6 codes of its own (the English NES
+    build draws it on 6 tiles there): here those codes are 6 glyphs that spell it, narrow neighbours
+    sharing one (each glyph at most 8 pixels; the renderer's 1-pixel gap kept inside a shared one)"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ff2insert', os.path.join(HERE, '..', 'ff2', 'insert.py'))
+    ins = importlib.util.module_from_spec(spec); spec.loader.exec_module(ins)
+    out = {}
+    for name, base in ins.WIDE_NAMES.items():
+        forms = [[_letter(font, ch), _letter(LF.COND, ch)] for ch in name]
+        gl = [f[0] for f in forms]
+        while len(gl) > 6:                      # (the pair that fits with the fewest condensed forms)
+            best = None
+            for k in range(len(gl) - 1):
+                for n, (fa, fb) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))):
+                    (ra, wa), (rb, wb) = forms[k][fa], forms[k + 1][fb]
+                    if wa + 1 + wb <= 8 and (best is None or (n > 0, wa + wb) < best[0]):
+                        best = ((n > 0, wa + wb), k, ([a | (b >> (wa + 1)) for a, b in zip(ra, rb)], wa + 1 + wb))
+            assert best, name
+            k, g = best[1], best[2]
+            gl[k:k + 2] = [g]; forms[k:k + 2] = [[g, g]]
+        while len(gl) < 6:
+            gl.append(([0] * 8, 0))
+        for i, g in enumerate(gl):
+            out[base + i] = g
+    return out
 
 
 def icons(rom):

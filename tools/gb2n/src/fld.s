@@ -58,10 +58,12 @@ f_caddr:    ds 1
 f_rng:      ds 1            ; $F4 people's random number index
 f_rate:     ds 1            ; $F8 random battle rate
 f_npck:     ds 1            ; $4A the person whose random move is next (x 16)
-F_DEPN     = 16
-f_dep:      ds 1            ; maps entered (FF2's recursion)
-f_stk:      ds 3 * F_DEPN   ;   x, y, map of each (FF2 recurses on the CPU stack, no limit: the White
-                            ;   Mask's rooms nest 15 deep, Pandaemonium 11)
+F_DEPN     = 40
+F_STK      = $B800          ; (cartridge RAM bank 0, on only around each access; save.s keeps a copy
+                            ;   in the suspend point)
+f_dep:      ds 1            ; maps entered (FF2's recursion): x, y, map of each at F_STK (FF2 recurses
+                            ;   on the CPU stack down to $20 (0F/CAC1), about 44 deep: the White
+                            ;   Mask's rooms nest 15, the Mysidian Tower 17)
 f_on:       ds 1            ; 1: the field is up (the menus return to it)
 f_vs:       ds 1            ; people's graphics slots used
 f_vg:       ds 7            ;   their graphics ids
@@ -270,19 +272,15 @@ map_main:   call map_load
             jr z, .top
             dec a
 .pstk:      ld [f_dep], a
-            ld c, a
-            add a, a
-            add a, c
-            ld e, a
-            ld d, 0
-            ld hl, f_stk
-            add hl, de
+            call fstk_at
             ld a, [hl+]
             ld [f_x], a
             ld a, [hl+]
             ld [f_y], a
             ld a, [hl]
             ld [f_map], a
+            xor a
+            ld [$0000], a
             jp map_main
 .top:       ld a, [f_wx]                    ; (the first map: back to the world map where it was)
             ld [f_x], a
@@ -347,18 +345,15 @@ map_main:   call map_load
             inc a
             ld [f_dep], a
             ld a, c
-            add a, a
-            add a, c
-            ld e, a
-            ld d, 0
-            ld hl, f_stk
-            add hl, de
+            call fstk_at
             ld a, [f_x]
             ld [hl+], a
             ld a, [f_y]
             ld [hl+], a
             ld a, [f_map]
             ld [hl], a
+            xor a
+            ld [$0000], a
             call fld_fadeout
             ld a, [f_p45]
             ld [f_map], a
@@ -378,6 +373,19 @@ map_main:   call map_load
             and $3F
             ld [f_y], a
             jp map_main
+
+; HL = level A's record at F_STK, cartridge RAM bank 0 on (the caller switches it off)
+fstk_at:    ld c, a
+            add a, a
+            add a, c
+            add a, low(F_STK)
+            ld l, a
+            ld h, high(F_STK)
+            ld a, $0A
+            ld [$0000], a
+            xor a
+            ld [$4000], a
+            ret
 
 ; ---- the place-name banner: its frames counted, then taken off (the window layer off unless the
 ; dialogue window is up); bn_off also as a map loads

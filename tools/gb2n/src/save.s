@@ -601,7 +601,8 @@ sv_draw:    call scr_new
 ; and a 16-bit sum; the title offers to continue from it
 SUS        = $B000
 SUS_FLD    = $B400
-SUS_MARK   = $B480          ; 'S' '2', then the sum of $B000-$B47F
+SUS_STK    = $B480          ; the field's map stack (fld.s F_STK, 40 levels)
+SUS_MARK   = $B4F8          ; 'S' '3', then the sum of $B000-$B4F7
 sus_run:    call scr_new
             ld bc, 0 * 256 + 4
             ld de, 20 * 256 + 14
@@ -650,9 +651,13 @@ sus_write:  call fcall                      ; (as a save: into the cartridge's r
             ld de, SUS_FLD
             ld bc, $80
             call memcpy
+            ld hl, F_STK
+            ld de, SUS_STK
+            ld bc, 3 * F_DEPN
+            call memcpy
             ld a, $53
             ld [SUS_MARK], a
-            ld a, $32
+            ld a, $33
             ld [SUS_MARK + 1], a
             ld hl, SUS
             ld bc, SUS_MARK - SUS
@@ -668,7 +673,7 @@ sus_check:  call sram_on
             cp $53
             jr nz, .no
             ld a, [SUS_MARK + 1]
-            cp $32
+            cp $33
             jr nz, .no
             ld hl, SUS
             ld bc, SUS_MARK - SUS
@@ -694,6 +699,10 @@ sus_load:   call sram_on
             ld hl, SUS_FLD
             ld de, f_map
             ld bc, $80
+            call memcpy
+            ld hl, SUS_STK
+            ld de, F_STK
+            ld bc, 3 * F_DEPN
             call memcpy
             jp sram_off
 

@@ -1251,3 +1251,18 @@ hidden door. Found and fixed:
   battle's setup. With the front row gone, Fight's target choice found no monster and Down (FF2's own loop
   at 0B/A76E) spun for good: the game froze (Red / Yellow Souls in the Mysidia cave). Found by the walk.
 - Walked on: the Crystal Rod (the Mysidia cave nests 10 maps).
+- Walked on: the Leviathan, Richard joins, the Roundworm, the ship, the Mysidian Tower (the Rod at its door),
+  the three mages, Minwu breaking the seal.
+- **Map nesting deeper than 16** (fld.s, save.s): the Mysidian Tower nests 17 (its Ultima room behind Minwu's
+  door): at 16 the door reloaded the same floor, people Minwu's event had hidden came back and blocked the way.
+  FF2's own limit is its CPU stack ($20 at 0F/CAC1: about 44 maps). Now 40 (`F_DEPN`), the stack moved out of
+  WRAM (no room left) to cartridge RAM bank 0 `F_STK` = $B800 (on only around each push / pop; Extras use
+  $B500-$B7FF from the title only); the suspend point carries a copy (`SUS_STK` $B480, mark 'S' '3' at $B4F8;
+  older suspend points are not offered, since the field block's layout changed). Checked: suspend at depth 17,
+  stack cleared, soft reset, Continue: all 17 levels back.
+- **Richard's name blank** (gfx.py `wide_names`): the English NES build stores the guest's 7-letter name as six
+  codes of its own ($E0-$E5, drawn on six tiles there); our proportional font had no glyphs for them, so menus,
+  battle and dialogue showed nothing. Those codes now get glyphs spelling the name from the translation
+  (insert.py `WIDE_NAMES`), two narrow letters sharing one 8-pixel glyph (one in its condensed form in the
+  regular font).
+- Walked on: the four crystals and the Book of Ultima (FF2's event then puts the party outside the tower).
