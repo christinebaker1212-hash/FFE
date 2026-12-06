@@ -1553,3 +1553,22 @@ one reaches parity, so the owner can keep playing).
       unchanged (they stay black). Color Bestiary with a white window colour (pictures on black). Strict checker (SB_LCHK,
       positive control 3 lines) and VRAM checker 0: White tours on DMG and SGB, Bestiary tour, a Color tour, 3 x 8000
       frames of random play with White on, an overworld battle with White on. Built with and without the GBA ROM.
+88. Owner (2026-12-06): "Please send me a save file made right before the Chaos fight, suspended in the final room, with
+    Dune, Spud, Jojo, and Leo, with the DoS content completed."
+    - Found on the way and fixed: the equipment adjust (menu.s eq_one) added a weapon's hit rate to the record's byte with no
+      limit, so a Lv 50 Knight (157) with the Ultima Weapon (100, from the Dawn of Souls ROM) showed Accuracy 1 and missed
+      nearly every swing. Now at most 255; the part cut off is kept in the record's unused byte $27 and given back when the
+      equipment comes off (eq_hadd / eq_hsub, bank 2 $5F80), so the base never drifts; the modulo-256 way back also mends a
+      record saved wrapped before. The battle's hit chance already limits hit rate + 168 to 255.
+    - The save (made with a test build and the game's own code, never committed): a test ROM (build.py --init with the save
+      page, --start 59,15,22, --battle 0) with promoted classes at level 0, 990000 EXP and the EXP code's multi-level-up for one
+      battle (lv_all: Knight 999 HP, Master 999, Red Wizard 628, Black Wizard 498), then Equip -> Optimize for each, HP / MP
+      topped up, the code bits cleared, the party walked to the throne room's door (15,20) and Main menu -> Quit -> Suspend.
+      Story: the ROM's initial flags with Garland, the princess, Astos, the Vampire, Nerrick, Titan, the sub engineer, the plates,
+      the black orb, the four Fiends and the Sage's guide hidden; the princess, the fairy and the pirates' townsfolk shown;
+      Bikke, the elf prince, the smith, Unne and Bahamut done; ship, airship, bridge, canoe, canal blown, four orbs lit, the key
+      items handed over as at that point. Dawn of Souls: every shrine's four bosses beaten, the three fixed chests opened,
+      its consumables, its best gear (Ultima Weapon, Crystal set, Hero's Shield, Ragnarok, Lightbringer, ...). Bestiary: all of
+      FF1's monsters but Chaos (127/128) and the Dawn of Souls page complete (66/66, BS_DN = 66 in this build). Play time 31:47.
+    - Checked in SameBoy on the release ROM (Color and DMG): Continue resumes in the Temple of Chaos at the throne room's door;
+      the three Garlands' speeches lead to the Chaos battle with the party at full strength. Built with and without the GBA ROM.

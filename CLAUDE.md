@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-05: White frames / field boxes / Bestiary outline)
+# GB port status (last updated 2026-12-06: weapon hit rate capped / pre-Chaos save)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1493,6 +1493,8 @@ Then (item 86): White windows no longer show background pictures as negatives: t
 their own), the Bestiary's pictures one shade darker on the white; Black stays the default.
 Then (item 87): White windows' frames as the Black ones (grey lines, white middle, white round them; Gold frames too, Config
 switches them live), field dialogue boxes white on White, a 1-pixel black outline round the Bestiary's pictures on White.
+Then (item 88): a pre-Chaos suspend save for the owner (made with a test build, not committed); found with it: a weapon's hit
+rate wrapped past 255 (Lv 50 Knight + Ultima Weapon showed Accuracy 1), now capped with the cut-off kept for the way back.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

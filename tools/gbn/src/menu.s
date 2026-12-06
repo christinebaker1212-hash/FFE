@@ -2232,15 +2232,13 @@ eq_one:     and $7F
             ld a, [eq_adj]
             and a
             jr z, .wsub
-            ld a, [hl]
-            add a, b
+            call eq_hadd                    ; on: hit rate + the weapon's (at most 255)
             ld [hl-], a
             ld a, [hl]
             add a, c
             ld [hl], a
             ret
-.wsub:      ld a, [hl]
-            sub b
+.wsub:      call eq_hsub                    ; off: hit rate - the weapon's
             ld [hl-], a
             ld a, [hl]
             sub c
@@ -2608,6 +2606,36 @@ mm_plc:     ld a, [SC_MARK]
             call pen_str
             jp mm_place
 .s:         db "Save", 0
+
+section bank 2, $5F80                       ; (free space)
+; the hit rate at HL (record + $21) with weapon hit B: on at most 255 (a Lv 50 Knight's 157 +
+; the Ultima Weapon's 100 wrapped to 1: owner's save, 2026-12-06), what is cut off kept in the
+; record's unused $27; off: + what was cut off - B (modulo 256: also right for a record saved
+; wrapped before) -> A
+eq_hadd:    ld a, [hl]
+            add a, b
+            ret nc
+            inc a
+            ld e, a
+            ld a, l
+            add a, 6
+            ld l, a
+            ld [hl], e
+            sub 6
+            ld l, a
+            ld a, $FF
+            ret
+eq_hsub:    push hl
+            ld a, l
+            add a, 6
+            ld l, a
+            ld e, [hl]
+            ld [hl], 0
+            pop hl
+            ld a, [hl]
+            add a, e
+            sub b
+            ret
 
 section bank 2, $7CA0                       ; (free space: the prologue moved to bank 113)
 ; the target screen's last text row (owner, 2026-11-26): the caster's MP (tg_k 1: the level's
