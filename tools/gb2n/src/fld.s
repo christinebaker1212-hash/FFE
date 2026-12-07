@@ -179,7 +179,7 @@ field_start: push af                         ; (the menus' portrait outlines off
 ; ---- map main (0F/CA41): load the map, then the frame loop
 map_main:   call map_load
             call fcall                      ; (a new place: its name in a banner, FF1's rule)
-            db UIGFX_BANK
+            db OL_BANK
             dw bn_check
             if SHOPTEST                     ; (test builds: keeper F_SHOP at once)
             ld a, F_SHOP

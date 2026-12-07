@@ -331,23 +331,207 @@ ms_roff:    xor a
             ld [$0000], a
             ret
 
+; ---- the main menu put back (ms_in) with every row's signature its stored one (vwf.s vw_sgall): each
+; cell's last tile back in one pass, as vw_skip / vw_pdo gave them back row by row. Carry: done (vwf.s
+; goes on after its row loop); no carry: the rows as usual
+ms_fast:    ldh a, [is_cgb]                 ; (plain Game Boy / SGB only: the Color's copy is quick)
+            and a
+            jr nz, .no
+            ld a, [vw_sgu]
+            and 3
+            jr z, .no
+            ld a, [vw_kept]
+            and a
+            jr z, .no
+            ld a, [vw_r1]
+            cp 18
+            jr nz, .no
+            ld a, [vw_r0]
+            ld hl, vw_row
+            or [hl]
+            ld hl, vw_kc
+            or [hl]
+            ld hl, vw_sgw
+            or [hl]
+            ld hl, vw_dt1
+            or [hl]
+            jr nz, .no
+            ld hl, vw_sgm                   ; (rows 0-17 all as stored)
+            ld a, [hl+]
+            and [hl]
+            inc hl
+            inc a
+            jr nz, .no
+            ld a, [hl]
+            and 3
+            cp 3
+            jr nz, .no
+            ld a, [vw_id]                   ; (each row's first tile: as the loop leaves it)
+            ld hl, vw_rid
+            ld b, 18
+.id:        ld [hl+], a
+            dec b
+            jr nz, .id
+            xor a
+            ld [vw_sgr], a
+            ld hl, smap
+.r:         call sgb_pump
+            push hl
+            ldh a, [is_cgb]
+            and a
+            jr z, .d
+            di
+            ld a, 2
+            ldh [rSVBK], a
+.d:         ld d, h                         ; DE = the row's cells; last tiles: columns 0-11 at
+            ld e, l                         ;   smap + 20, 12-19 at sattr + 20
+            ld bc, 20
+            add hl, bc
+            ld b, 12
+.c1:        ld a, [hl+]                     ; (the last tile: the drawing's -> the cell, marked)
+            push hl
+            ld hl, vw_lo
+            cp [hl]
+            jr c, .n1
+            inc hl
+            cp [hl]
+            jr nc, .n1
+            ld [de], a
+            push af
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(vw_cur)
+            ld l, a
+            ld a, high(vw_cur)
+            adc a, 0
+            ld h, a
+            pop af
+            push hl
+            and 7
+            add a, low(ms_bits)
+            ld l, a
+            ld a, high(ms_bits)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
+            or [hl]
+            ld [hl], a
+            ldh a, [is_cgb]                 ; (the Color: its attribute from smap_keep's copy, WRAM
+            and a                           ;   bank 2 at the cell + $1000)
+            jr z, .k1
+            ld a, d
+            add a, high($1000)
+            ld h, a
+            ld l, e
+            ld l, [hl]
+            ld a, d
+            add a, high(SATTR_OFS)
+            ld h, a
+            ld a, l
+            ld l, e
+            ld [hl], a
+.k1:        ld a, [vw_sgr]
+            ld [vw_lrow], a
+.n1:        pop hl
+            inc de
+            dec b
+            jr nz, .c1
+            ld bc, SATTR_OFS - 12
+            add hl, bc
+            ld b, 8
+.c2:        ld a, [hl+]                     ; (the last tile: the drawing's -> the cell, marked)
+            push hl
+            ld hl, vw_lo
+            cp [hl]
+            jr c, .n2
+            inc hl
+            cp [hl]
+            jr nc, .n2
+            ld [de], a
+            push af
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(vw_cur)
+            ld l, a
+            ld a, high(vw_cur)
+            adc a, 0
+            ld h, a
+            pop af
+            push hl
+            and 7
+            add a, low(ms_bits)
+            ld l, a
+            ld a, high(ms_bits)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
+            or [hl]
+            ld [hl], a
+            ldh a, [is_cgb]                 ; (the Color: its attribute from smap_keep's copy, WRAM
+            and a                           ;   bank 2 at the cell + $1000)
+            jr z, .k2
+            ld a, d
+            add a, high($1000)
+            ld h, a
+            ld l, e
+            ld l, [hl]
+            ld a, d
+            add a, high(SATTR_OFS)
+            ld h, a
+            ld a, l
+            ld l, e
+            ld [hl], a
+.k2:        ld a, [vw_sgr]
+            ld [vw_lrow], a
+.n2:        pop hl
+            inc de
+            dec b
+            jr nz, .c2
+            ldh a, [is_cgb]
+            and a
+            jr z, .e
+            ld a, 1
+            ldh [rSVBK], a
+            ei
+.e:         pop hl
+            ld bc, 32
+            add hl, bc
+            ld a, [vw_sgr]
+            inc a
+            ld [vw_sgr], a
+            cp 18
+            jr nz, .r
+            scf
+            ret
+.no:        and a
+            ret
+ms_bits:    db 1, 2, 4, 8, 16, 32, 64, 128
+
 ; the LCD off inside a V-Blank (Lot Check), waiting with interrupts on (the music's timer); nothing
 ; if off already
 ms_loff:    ldh a, [rLCDC]
             bit 7, a
             ret z
-.v:         call wait_vbl
-            di
+.v:         di                              ; (in a V-Blank already: now)
             ldh a, [rLY]
             cp 144
             jr c, .n
             cp 153
             jr c, .ok
 .n:         ei
+            call wait_vbl
             jr .v
 .ok:        ldh a, [rLCDC]
             res 7, a
             ldh [rLCDC], a
+            xor a                           ; (no V-Blank flag left over for after)
+            ld [vbl_done], a
             ei
             ret
 
@@ -512,8 +696,60 @@ ms_rest:    call ms_ron
 .cp:        ldh a, [is_cgb]
             and a
             jr nz, .tx
+            ldh a, [rLCDC]                  ; (the LCD off: 16 bytes straight, tiles 16-aligned)
+            bit 7, a
+            jr z, .c16
             ld bc, 16
             call vram_copy
+            jr .tx
+.c16:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
             jr .tx
 .tn:        ld hl, tsum                     ; (not the snapshot's: unknown)
             ld b, 0
@@ -645,10 +881,7 @@ ms_rest:    call ms_ron
             ldh a, [is_cgb]
             and a
             call nz, .dw
-            ldh a, [rLCDC]                  ; (on again: ms_loff)
-            set 7, a
-            ldh [rLCDC], a
-            jp ms_roff
+            jp ms_roff                      ; (the LCD off still: scr_show switches it on, built)
 .dma:       ldh [rHDMA1], a                 ; A = the source's high byte, B the VRAM offset's,
             xor a                           ;   C = blocks - 1: H-Blank DMA started
             ldh [rHDMA2], a
@@ -1293,7 +1526,13 @@ fs_save:    ldh a, [fs_ph]
             ld a, [f_wld]                   ; (1 a map, 2 the world map)
             inc a
             ldh [fs_ok], a
-            ret
+            ldh a, [is_cgb]                 ; (the plain Game Boy white, the Super Game Boy masked:
+            and a                           ;   the LCD off until the menu is built, its loads at full
+            ret nz                          ;   speed; scr_show switches it on)
+            ld a, [fade_lv]
+            cp 4
+            ret c
+            jp ms_loff
 fs_rest4:   call fs_loff                    ; (the plain Game Boy: the rest with the LCD off)
             ldh a, [fs_src]
             ld l, a
@@ -1510,5 +1749,113 @@ fs_lon:     xor a
             ld [$0000], a
             ldh a, [rLCDC]
             set 7, a
+            ldh [rLCDC], a
+            ret
+
+; ---- the field's place-name banner (FF1's rule; ol.s's bank: vwf.s's bank 2 is full): entering a map of a place other than the last one
+; named (the Words screen's map -> place table, kwmem.py), its name centred in a 3-row window at the top
+; for 150 frames; the window layer from line 0, cut at line 24 (core.s gr_frame / stat_isr)
+bn_check:   ld a, [f_wld]
+            and a
+            jr z, .t
+            xor a                           ; (the world map: the next place is named again)
+            ld [bn_last], a
+            ret
+.t:         ld a, [f_map]
+            ld l, a
+            ld h, 0
+            ld de, KM_BASE + 96
+            add hl, de
+            ld a, TALK_BANK
+            call far_byte
+            and a
+            ret z
+            ld hl, bn_last
+            cp [hl]
+            ret z
+            ld [hl], a
+            ld l, a                         ; the name -> str_buf
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, KM_PLACES - 32
+            add hl, de
+            ld de, str_buf
+            ld bc, 24
+            ld a, TALK_BANK
+            call far_copy
+            ld hl, smap + 32 * 11           ; rows 11-13 built (the dialogue's rows and tiles)
+            ld c, 3
+            call smap_keep
+            xor a
+            ld [wl_n], a
+            ld [dl_n], a
+            ld [vw_lim], a
+            ld a, low(heap)
+            ld [heap_p], a
+            ld a, high(heap)
+            ld [heap_p + 1], a
+            ld bc, 0 * 256 + 11
+            ld de, 20 * 256 + 3
+            call fcall
+            db UI_BANK
+            dw win
+            ld hl, UG_GLYPH                 ; centred: x = (160 - width) / 2 (the regular letters)
+            ld a, l
+            ld [vw_fnt], a
+            ld a, h
+            ld [vw_fnt + 1], a
+            ld hl, str_buf
+            call fcall
+            db UIGFX_BANK
+            dw vw_width
+            ld b, a
+            ld a, 160
+            sub b
+            srl a
+            ld b, a
+            ld c, 12
+            ld hl, str_buf
+            xor a                           ; (S_WHITE)
+            call fcall
+            db UI_BANK
+            dw tx
+            ld a, $80
+            ld [vw_base], a
+            ld a, 11
+            ld [vw_from], a
+            call fcall
+            db UIGFX_BANK
+            dw vw_render
+            xor a
+            ld [vw_from], a
+            ld [vw_base], a
+            ld a, 11
+            call fcall
+            db UIGFX_BANK
+            dw ty_mrow
+            ld a, 12
+            call fcall
+            db UIGFX_BANK
+            dw ty_mrow
+            ld a, 13
+            call fcall
+            db UIGFX_BANK
+            dw ty_mrow
+            ld a, 150
+            ld [bn_t], a
+            ld a, 71                        ; (sprites above line 24 hidden: NES y 71)
+            ld [f_wbot], a
+            ld a, 1
+            ld [bn_on], a
+            xor a
+            ldh [rWY], a
+            ld a, 7
+            ldh [rWX], a
+            ldh a, [rLCDC]
+            or $60
             ldh [rLCDC], a
             ret

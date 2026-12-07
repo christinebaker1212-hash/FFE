@@ -1400,4 +1400,17 @@ hidden door. Found and fixed:
   is left), Color 7. Checked: strict checker 0 on Color / plain Game Boy / SGB, RAM map 0 overlaps, the menu tour
   against the build before (Color 0 of 38 shots differ; plain Game Boy / SGB only people standing elsewhere after
   the faster close), SGB boot and intro.
-- Next: the sub-screens, other transitions.
+- **The main menu's rows rebuilt straight from the snapshot** (plain Game Boy / SGB; `vwf.s vw_sgall`, `ol.s ms_fast`):
+  the renderer's row signatures are now built in one pass over the windows and display list (`vw_sgall`, replaces
+  the per-row `vw_sig`), so a drawing knows at once whether every row is as stored; when the main menu's snapshot
+  went back and all 18 rows match, its cells take their last tiles back in one sweep (no per-row skip work), the
+  copy of the snapshot runs unrolled with the LCD off, and the LCD stays off until the menu is built (`scr_show`
+  switches it on). The field's put-back copy (`fs_save`) also leaves the LCD off at level 4. `memcpy` / `memset`
+  8 bytes a pass. The Color keeps its own path (its copy is H-Blank DMA, already short). Measured from the picture
+  (frames until settled / black or white frames): plain Game Boy 38 / 25 -> 34 / 21, SGB 31 / 25 -> 28 / 22, Color
+  28 / 12. Checked: menu tour against the build before (Color 0 differences; plain Game Boy / SGB: people standing
+  elsewhere on the field after the faster screens; the Order screen's first A press, which the build before
+  dropped, now taken), renderer state (cells, tiles) the same after the menu, Items and Equip, the place-name
+  banner (its code moved to `ol.s`'s bank: vwf.s's bank 2 was full), strict checker 0 on Color / plain Game Boy /
+  SGB, RAM map 0 overlaps.
+- Next: the sub-screens (Equip / Status open 43-47 frames on the plain Game Boy), other transitions.

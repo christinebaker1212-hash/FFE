@@ -63,6 +63,12 @@ vw_yo:      ds 1            ; the item's pixel rows moved by this (S_HALF texts:
                             ;   the next; others 0)
 vw_mx:      ds 1            ; the Color with the party's accents (acc_a 1: accent colour 1 white): white and
                             ;   accent ink in one cell, both shown (vw_set)
+section wram, $CDCC          ; (vw_sgall: rows by bit)
+vw_sgm:     ds 3            ; rows whose signature is the stored one
+vw_sgp:     ds 3            ; rows with a portrait's item on them
+vw_sgw:     ds 1            ; 1: windows not all recorded (no row kept)
+vw_sgr:     ds 1            ; the row being signed
+vw_sgn:     ds 1            ; rows left
 section wram, $CDE8
 vw_r0:      ds 1            ; rows drawn: 0 every row; else rows vw_r0 .. vw_r1 - 1 from the
 vw_r1:      ds 1            ;   tiles the last whole drawing gave them (their cells' count unchanged)
@@ -179,6 +185,16 @@ vw_render:  ldh a, [ms_on]                  ; (another drawing: the screen no lo
             add hl, de
             ld a, [hl]
 .st:        ld [vw_id], a
+            ld a, [vw_sgu]                  ; (an in-place drawing: every row's signature first)
+            bit 7, a
+            call nz, vw_sgall
+            ldh a, [ms_in]                  ; (the main menu put back, every row as stored: all its
+            and a                           ;   cells' last tiles back at once, ol.s ms_fast)
+            jr z, .row
+            call fcall
+            db OL_BANK
+            dw ms_fast
+            jp c, .lp
 .row:       call sgb_pump                   ; (a Super Game Boy: the screen's packets meanwhile)
             ld a, [vw_row]                  ; (the row's first tile kept)
             ld e, a
@@ -190,7 +206,7 @@ vw_render:  ldh a, [ms_on]                  ; (another drawing: the screen no lo
             ld a, [vw_sgu]                  ; (an in-place drawing: a row as in the last drawing
             bit 7, a                        ;   keeps its tiles, not drawn again)
             jr z, .dr
-            call vw_sig
+            call vw_sgld
             ld a, [vw_sgu]
             and 3
             jr z, .dr
@@ -317,16 +333,13 @@ vw_render:  ldh a, [ms_on]                  ; (another drawing: the screen no lo
             ld h, a
             jr .it
 .done:      call vw_cells                   ; the inked cells: tiles, map
-.sk:        ld a, [vw_sgu]
-            bit 7, a
-            call nz, vw_sgst
-            ld a, [vw_row]
+.sk:        ld a, [vw_row]
             inc a
             ld [vw_row], a
             ld hl, vw_r1
             cp [hl]
             jr nz, .row
-            call vw_lput
+.lp:        call vw_lput
 .fin:       xor a
             ldh [vw_kdn], a
             ld [vw_r0], a
@@ -343,104 +356,183 @@ vw_render:  ldh a, [ms_on]                  ; (another drawing: the screen no lo
 ; portrait fills its row and the 3 below, which hold its item in their signatures (kept only under
 ; the same portrait); its own row is kept with them (vw_pdo). The Equip screen's list took 25 frames
 ; to draw over the slots and back; owner, 2026-12-03: instant
-vw_sig:     ld de, $FFFF
+vw_sgall:   ld de, $FFFF                    ; (rowbuf: each row's CRC, free until a row is drawn)
             ld a, [vw_lo]
-            call .b
+            call vw_crc1
             ld a, [vw_hi]
-            call .b
+            call vw_crc1
+            ld hl, rowbuf
+            ld b, 18
+.i:         ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            dec b
+            jr nz, .i
+            ld hl, vw_sgm                   ; (the bits: matches, portraits, windows unrecorded)
+            ld b, 7
             xor a
-            ld [vw_tmp + 4], a              ; (1: a portrait on the row, or windows not all recorded)
-            ld a, [wl_n]                    ; the windows over the row (their frames are never
-            cp WL_MAX                       ;   inked; win records them, WL_MAX at most)
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            ld a, [wl_n]                    ; the windows over each row (their frames are never
+            cp WL_MAX                       ;   inked; win records them, WL_MAX at most): x, y, w, h
             jr c, .wk
             ld a, 1
-            ld [vw_tmp + 4], a
+            ld [vw_sgw], a
             jr .we
 .wk:        and a
             jr z, .we
             ld hl, wl
 .w:         push af
             inc hl
-            ld a, [vw_row]                  ; y <= row < y + h
-            sub [hl]
-            jr c, .wn
+            ld a, [hl+]
+            ld [vw_sgr], a                  ; (rows y .. y + h - 1)
             inc hl
-            inc hl
-            cp [hl]
+            ld a, [hl-]
             dec hl
             dec hl
+            and a
+            jr z, .wn
+            ld [vw_sgn], a
+.wr:        ld a, [vw_sgr]
+            cp 18
             jr nc, .wn
-            dec hl
-            ld b, 4
-.w4:        ld a, [hl+]
-            push bc
-            call .b
-            pop bc
-            dec b
+            call vw_sgget
+            push hl
+            ld a, 4
+.w4:        push af
+            ld a, [hl+]
+            call vw_crc1
+            pop af
+            dec a
             jr nz, .w4
-            dec hl
-            dec hl
-            dec hl
-.wn:        inc hl
-            inc hl
-            inc hl
+            pop hl
+            call vw_sgput
+            ld a, [vw_sgr]
+            inc a
+            ld [vw_sgr], a
+            ld a, [vw_sgn]
+            dec a
+            ld [vw_sgn], a
+            jr nz, .wr
+.wn:        ld bc, 4
+            add hl, bc
             pop af
             dec a
             jr nz, .w
-.we:        xor a                           ; the items: one walk (a portrait fills its item's
-            ld [vw_sgf], a                  ;   row and the 3 below: its item in their signatures,
-            ld a, [dl_n]                    ;   so they are kept only under the same portrait; a
-            and a                           ;   text from the row above (bit 5) in this one's)
-            jr z, .e
-            ld b, a                         ; (B: items left, C: the row, HL: the item's row byte)
-            ld a, [vw_row]
-            ld c, a
-            ld hl, dl + 2
-.it:        ld a, c
-            sub [hl]
-            jr z, .on
+.we:        ld a, [dl_n]                    ; the items, in their order (a portrait in its row and the
+            and a                           ;   3 below, marked on its own; a text from the row above,
+            jr z, .ie                       ;   bit 5, in this one's after $A5)
+            ld hl, dl
+.it:        push af
+            inc hl
+            inc hl
+            ld a, [hl-]
+            dec hl
+            cp 18
+            jr nc, .in
+            ld [vw_sgr], a
+            call .fi
+            ld a, [hl]
+            cp 3
+            jr nz, .i1
+            push hl
+            ld a, [vw_sgr]
+            ld hl, vw_sgp
+            call vw_sgbs
+            pop hl
+            ld a, 3
+.ip:        push af
+            ld a, [vw_sgr]
+            inc a
+            cp 18
+            jr nc, .ipx
+            ld [vw_sgr], a
+            call .fi
+            pop af
             dec a
-            jr z, .ab
-            cp 3
-            jr c, .pt
-.nx:        ld a, l
-            add a, 8
-            ld l, a
-            jr nc, .n1
-            inc h
-.n1:        dec b
-            jr nz, .it
-            jr .e
-.pt:        call .ty                        ; (2-3 rows below: a portrait's)
-            cp 3
-            jr z, .h8
-            jr .nx
-.ab:        call .ty                        ; (the row below: a portrait's, or a text's from the
-            cp 3                            ;   row above)
-            jr z, .h8
-            cp 1
-            jr nz, .nx
+            jr nz, .ip
+            jr .in
+.ipx:       pop af
+            jr .in
+.i1:        cp 1
+            jr nz, .in
+            inc hl
+            inc hl
             inc hl
             bit 5, [hl]
             dec hl
-            jr z, .nx
-            push bc
+            dec hl
+            dec hl
+            jr z, .in
+            ld a, [vw_sgr]
+            inc a
+            cp 18
+            jr nc, .in
+            ld [vw_sgr], a
+            call vw_sgget
             ld a, $A5
-            call .b
-            pop bc
-            jr .h8
-.on:        call .ty                        ; (its own row: a portrait's marked, vw_pdo)
-            cp 3
-            jr nz, .h8
-            ld a, 1
-            ld [vw_sgf], a
-.h8:        push bc
+            call vw_crc1
+            call .f8
+            call vw_sgput
+.in:        ld bc, 8
+            add hl, bc
+            pop af
+            dec a
+            jr nz, .it
+.ie:        ld a, [vw_row]                  ; rows vw_row .. vw_r1 - 1: compared with the stored
+            ld [vw_sgr], a                  ;   (sattr columns 28-29, 30 = vw_gen: valid), then stored
+.cs:        call vw_sgget                   ;   (not valid for typewriter text: its letters come a
+            ld a, [vw_sgr]                  ;   few at a time)
+            ld c, a
+            ld b, 28
+            call cell
+            ld bc, SATTR_OFS
+            add hl, bc
+            ld a, [hl+]
+            cp e
+            jr nz, .cn
+            ld a, [hl+]
+            cp d
+            jr nz, .cn
+            ld a, [vw_gen]
+            cp [hl]
+            jr nz, .cn
             push hl
-            dec hl
-            dec hl
-            push hl
-.f8:        ld a, [hl+]                     ; (its 8 bytes, the CRC step inline: dl's items are
-            xor d                           ;   8-aligned)
+            ld a, [vw_sgr]
+            ld hl, vw_sgm
+            call vw_sgbs
+            pop hl
+.cn:        ld a, l
+            and $E0
+            add a, 28
+            ld l, a
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            ld a, [vw_lim]
+            ld b, a
+            ld a, [ty_on]
+            or b
+            ld a, [vw_gen]
+            jr z, .v
+            xor a
+.v:         ld [hl], a
+            ld a, [vw_sgr]
+            inc a
+            ld [vw_sgr], a
+            ld hl, vw_r1
+            cp [hl]
+            jr nz, .cs
+            ret
+.fi:        call vw_sgget                   ; HL = an item: into row vw_sgr's CRC (HL kept)
+            call .f8
+            jp vw_sgput
+.f8:        push hl                         ; (its 8 bytes; a text: its letters, the 0 too)
+.l8:        ld a, [hl+]
+            xor d
             ld c, a
             ld b, high(UG_CRCH)
             ld a, [bc]
@@ -451,12 +543,13 @@ vw_sig:     ld de, $FFFF
             ld e, a
             ld a, l
             and 7
-            jr nz, .f8
+            jr nz, .l8
             pop hl
             ld a, [hl]
             cp 1
-            jr nz, .h9
-            ld bc, 4                        ; (a text: its letters)
+            ret nz
+            push hl
+            ld bc, 4
             add hl, bc
             ld a, [hl+]
             ld h, [hl]
@@ -475,40 +568,70 @@ vw_sig:     ld de, $FFFF
             pop af
             and a
             jr nz, .tl
-.h9:        pop hl
-            pop bc
-            jr .nx
-.ty:        dec hl                          ; HL = an item's row byte -> A = its type
-            dec hl
-            ld a, [hl+]
+            pop hl
+            ret
+; DE = row vw_sgr's CRC (rowbuf), stored back; HL kept
+vw_sgget:   push hl
+            call vw_sgrp
+            ld e, [hl]
             inc hl
+            ld d, [hl]
+            pop hl
             ret
-.e:         ld a, e
-            ld [vw_sgv], a
-            ld a, d
-            ld [vw_sgv + 1], a
+vw_sgput:   push hl
+            call vw_sgrp
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            pop hl
             ret
-.b:         xor d                           ; (A into the CRC DE; BC changed)
-            ld c, a
-            ld b, high(UG_CRCH)
-            ld a, [bc]
-            xor e
-            ld d, a
-            ld b, high(UG_CRCL)
-            ld a, [bc]
-            ld e, a
+vw_sgrp:    ld a, [vw_sgr]
+            add a, a
+            add a, low(rowbuf)
+            ld l, a
+            ld a, high(rowbuf)
+            adc a, 0
+            ld h, a
             ret
-
-; HL = sattr + 32 vw_row + 28
-vw_sgad:    ld a, [vw_row]
-            ld c, a
-            ld b, 28
-            call cell
-            ld de, SATTR_OFS
-            add hl, de
+; A = a row, HL = 3 bytes of row bits: its bit set (vw_sgbs), or NZ when set (vw_sgbt); BC kept
+vw_sgbs:    call vw_sgbp
+            or [hl]
+            ld [hl], a
             ret
-
-; Z when the row's stored signature is vw_sgv and valid, and no portrait is on it
+vw_sgbt:    call vw_sgbp
+            and [hl]
+            ret
+vw_sgbp:    push bc
+            ld b, a
+            srl a
+            srl a
+            srl a
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, b
+            and 7
+            inc a
+            ld b, a
+            xor a
+            scf
+.r:         rla
+            dec b
+            jr nz, .r
+            pop bc
+            ret
+; the row's bits for vw_sgok / vw_pdo (vw_sgall's)
+vw_sgld:    ld a, [vw_sgw]
+            ld [vw_tmp + 4], a
+            ld a, [vw_row]
+            ld hl, vw_sgp
+            call vw_sgbt
+            jr z, .n
+            ld a, 1
+.n:         ld [vw_sgf], a
+            ret
+; Z when the row's signature is its stored one and valid (vw_sgall), and no portrait is on it
 vw_sgok:    ld a, [vw_tmp + 4]
             and a
             jr nz, .no
@@ -519,36 +642,13 @@ vw_sgok:    ld a, [vw_tmp + 4]
             inc hl
             cp [hl]
             jr c, .no
-.dk:
-            call vw_sgad
-            ld a, [vw_sgv]
-            cp [hl]
-            ret nz
-            inc hl
-            ld a, [vw_sgv + 1]
-            cp [hl]
-            ret nz
-            inc hl
-            ld a, [vw_gen]
-            cp [hl]
+.dk:        ld a, [vw_row]
+            ld hl, vw_sgm
+            call vw_sgbt
+            jr z, .no
+            xor a
             ret
 .no:        or 1
-            ret
-
-; the row's signature stored (not valid for typewriter text: its letters come a few at a time)
-vw_sgst:    call vw_sgad
-            ld a, [vw_sgv]
-            ld [hl+], a
-            ld a, [vw_sgv + 1]
-            ld [hl+], a
-            ld a, [vw_lim]
-            ld b, a
-            ld a, [ty_on]
-            or b
-            ld a, [vw_gen]
-            jr z, .v
-            xor a
-.v:         ld [hl], a
             ret
 
 ; the row as in the last drawing: each cell whose last tile was one of the drawing's own gets it
@@ -3198,101 +3298,4 @@ ty_speed:   ld a, [CF_TSPD]
             ret
 .t:         db 21, 32, 60, 0, 12
 
-; ---- the field's place-name banner (FF1's rule): entering a map of a place other than the last one
-; named (the Words screen's map -> place table, kwmem.py), its name centred in a 3-row window at the top
-; for 150 frames; the window layer from line 0, cut at line 24 (core.s gr_frame / stat_isr)
-bn_check:   ld a, [f_wld]
-            and a
-            jr z, .t
-            xor a                           ; (the world map: the next place is named again)
-            ld [bn_last], a
-            ret
-.t:         ld a, [f_map]
-            ld l, a
-            ld h, 0
-            ld de, KM_BASE + 96
-            add hl, de
-            ld a, TALK_BANK
-            call far_byte
-            and a
-            ret z
-            ld hl, bn_last
-            cp [hl]
-            ret z
-            ld [hl], a
-            ld l, a                         ; the name -> str_buf
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, KM_PLACES - 32
-            add hl, de
-            ld de, str_buf
-            ld bc, 24
-            ld a, TALK_BANK
-            call far_copy
-            ld hl, smap + 32 * 11           ; rows 11-13 built (the dialogue's rows and tiles)
-            ld c, 3
-            call smap_keep
-            xor a
-            ld [wl_n], a
-            ld [dl_n], a
-            ld [vw_lim], a
-            ld a, low(heap)
-            ld [heap_p], a
-            ld a, high(heap)
-            ld [heap_p + 1], a
-            ld bc, 0 * 256 + 11
-            ld de, 20 * 256 + 3
-            call fcall
-            db UI_BANK
-            dw win
-            ld hl, UG_GLYPH                 ; centred: x = (160 - width) / 2 (the regular letters)
-            ld a, l
-            ld [vw_fnt], a
-            ld a, h
-            ld [vw_fnt + 1], a
-            ld hl, str_buf
-            call vw_width
-            ld b, a
-            ld a, 160
-            sub b
-            srl a
-            ld b, a
-            ld c, 12
-            ld hl, str_buf
-            xor a                           ; (S_WHITE)
-            call fcall
-            db UI_BANK
-            dw tx
-            ld a, $80
-            ld [vw_base], a
-            ld a, 11
-            ld [vw_from], a
-            call vw_render
-            xor a
-            ld [vw_from], a
-            ld [vw_base], a
-            ld a, 11
-            call ty_mrow
-            ld a, 12
-            call ty_mrow
-            ld a, 13
-            call ty_mrow
-            ld a, 150
-            ld [bn_t], a
-            ld a, 71                        ; (sprites above line 24 hidden: NES y 71)
-            ld [f_wbot], a
-            ld a, 1
-            ld [bn_on], a
-            xor a
-            ldh [rWY], a
-            ld a, 7
-            ldh [rWX], a
-            ldh a, [rLCDC]
-            or $60
-            ldh [rLCDC], a
-            ret
 

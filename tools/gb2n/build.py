@@ -267,7 +267,7 @@ def place(banks, bank, addr, blob):
     assert o + len(blob) <= NBANK, 'bank %d overflow at %04X' % (bank, addr)
     if len(b) < o:                      # (a code bank shorter than the place: padded, not appended)
         b.extend(b'\xff' * (o - len(b)))
-    assert len(b) <= o or not any(x != 0xFF for x in b[o:o + len(blob)]), 'bank %d: data over code at %04X' % (bank, addr)
+    assert len(b) <= o or not any(x != 0xFF for x in b[o:o + len(blob)]), 'bank %d: data over code at %04X (code to %04X)' % (bank, addr, len(b) + (0x4000 if bank else 0))
     b[o:o + len(blob)] = blob
 
 

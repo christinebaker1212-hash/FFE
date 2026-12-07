@@ -1040,28 +1040,103 @@ trap38:     di                              ; (debug builds: where an rst $38 ca
             endif
 ; ---- copies
 ; HL -> DE, BC bytes
-memcpy:     ld a, b
-            or c
+memcpy:     ld a, b                         ; (BC mod 8 bytes one by one, then 8 at a time;
+            or c                            ;   ends as before: BC 0, A 0, Z, no carry)
             ret z
-.l:         ld a, [hl+]
+            ld a, c
+            and 7
+            jr z, .e
+.o:         push af
+            ld a, [hl+]
             ld [de], a
             inc de
-            dec bc
+            pop af
+            dec a
+            jr nz, .o
+.e:         srl b
+            rr c
+            srl b
+            rr c
+            srl b
+            rr c
             ld a, b
             or c
-            jr nz, .l
+            ret z
+            ld a, c
+            and a
+            jr z, .b
+            inc b
+.b:
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .b
+            dec b
+            jr nz, .b
+            xor a
             ret
-; HL, BC bytes of A
+; HL, BC bytes of A (8 at a time, as memcpy; ends BC 0, D = A, E kept, A 0, Z)
 memset:     ld d, a
             ld a, b
             or c
             ret z
-.l:         ld a, d
+.o:         ld a, c                         ; (E kept)
+            and 7
+            jr z, .e
+            ld a, d
             ld [hl+], a
             dec bc
+            jr .o
+.e:         srl b
+            rr c
+            srl b
+            rr c
+            srl b
+            rr c
             ld a, b
             or c
-            jr nz, .l
+            ret z
+            ld a, c
+            and a
+            jr z, .p
+            inc b
+.p:         ld a, d
+.b:
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            dec c
+            jr nz, .b
+            dec b
+            jr nz, .b
+            xor a
             ret
 ; from ROM bank A: HL -> DE, BC bytes (returns with the caller's bank mapped; rombank always
 ; names the bank mapped, so an interrupt that switches banks puts the right one back)
