@@ -20,7 +20,8 @@ veh_a:      ld a, [VEH]
             ld [ch_b2], a
             xor a
             ld [VEH], a
-            jp snd_world
+            call snd_world
+            jp g_init                       ; (3E/C2FA: the guest out at the party's tile)
 .ship:      ld a, [GS + $20]                ; (the ship takes off as the Enterprise)
             and $30
             cp $10
@@ -35,6 +36,7 @@ veh_a:      ld a, [VEH]
             ret z
             call veh_here
             ret nz
+            call g_await                    ; (3E/C34F: the guest catches up first)
             call veh_sink
             ld a, 5
             jr veh_board
@@ -48,6 +50,7 @@ veh_a:      ld a, [VEH]
             ret nz
             call veh_here
             ret nz
+            call g_await
             call veh_sink
             ld a, 6
             jr veh_board
@@ -345,7 +348,7 @@ veh_ceoff:  xor a
 veh_sink:   ld c, 16
 .f:         push bc
             call make_oam
-            call veh_late
+            call veh_late0
             ld hl, oam_buf
             ld de, oam_buf + 4 * 36
             ld b, 16
@@ -360,6 +363,10 @@ veh_sink:   ld c, 16
             pop bc
             push bc
             xor a
+            ld [oam_buf + 16], a            ; (the guest, in the party's tile: hidden with it)
+            ld [oam_buf + 20], a
+            ld [oam_buf + 24], a
+            ld [oam_buf + 28], a
             ld [oam_buf + 4 * 37], a
             ld [oam_buf + 4 * 39], a
             ld a, c
@@ -373,6 +380,25 @@ veh_sink:   ld c, 16
             dec c
             jr nz, .f
             ret
+; 3E/C34F boarding the Enterprise / Nautilus on foot (vehx.s): 3E/C379, and while the guest catches up
+; the frames go on with the party standing (FF3 presses A again each frame, 3E/C357, until it has)
+g_await:    call g_waits
+            ret z
+.f:         call wa_vbl
+            call g_frame
+            call calc_pp
+            call make_oam
+            call g_draw
+            call npc_frame
+            call veh_late
+            ld a, CODE6
+            ld hl, w_objs
+            call far_call
+            ld a, [g_wait]
+            and a
+            jr nz, .f
+            ret
+
 ; 3E/C35C: board vehicle A
 veh_board:  ld [VEH], a
             ld b, $AD
@@ -381,6 +407,7 @@ veh_board:  ld [VEH], a
             ld b, $AA
 .s:         ld a, b
             ld [S49], a
+            call va_lift                    ; (3E/C370)
             jp snd_world
 ; 3E/C7A5: land the airship where property 1 allows (the Enterprise lands as the ship)
 veh_land:   ld a, [px]
@@ -401,8 +428,8 @@ veh_land:   ld a, [px]
             ret nz
             ld a, $AD
             ld [S49], a
-            ld a, 3
-            jp veh_world
+            call va_lift                    ; (3E/D697: up out of sight)
+            jp veh_surf                     ; (veh.s: world 3, then va_upw)
 .l:         ld a, low(VEH_LAND)
             call veh_tab
             ld b, a
@@ -411,17 +438,20 @@ veh_land:   ld a, [px]
             jr z, .land
             ld a, [cur_world]               ; (no landing; the surface world's deep sea, tile $1E:
             cp 3                            ;   the Nautilus dives, $6020 bit 7)
-            ret nz
+            jr nz, .no
             ld a, [veh_tile]
             cp $1E
-            ret nz
+            jr nz, .no
             ld a, [GS + $20]
             bit 7, a
-            ret z
+            jr z, .no
             ld a, $A9
             ld [S49], a
+            call va_dive                    ; (3E/D6F2)
             ld a, 4
             jp veh_world
+.no:        scf                             ; (3E/C7F6: down and up again)
+            jp va_land
 .land:
             ld a, [px]
             ld [GS + $01], a
@@ -441,9 +471,25 @@ veh_land:   ld a, [px]
             ld c, $A4
 .n:         ld a, c
             ld [S49], a
+            push bc
+            and a                           ; (3E/C83F: down, the Enterprise turning into the ship)
+            call va_land
+            pop bc
             ld a, b
             ld [VEH], a
-            jp snd_world
+            call snd_world
+            jp g_init                       ; (3E/C84E)
+
+; the airships' lift-off and landing: vanim.s (bank CODE9: A and the flags passed, rst $30)
+va_lift:    rst $30
+            db CODE9
+            dw va_liftx
+va_land:    rst $30
+            db CODE9
+            dw va_landx
+va_dive:    rst $30
+            db CODE9
+            dw va_divex
 
 ; 3E/CD7E the step speed (pixels a frame): underwater 1; speed 8 starts a step at 4
 

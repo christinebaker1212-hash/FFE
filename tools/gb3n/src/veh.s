@@ -6,6 +6,9 @@
 ; The parked vehicle: $6000 shown, $6001 / $6002 its tile, $6003 its world; flags $6020.
 VEH_TILES  = $6000              ; SPR_BANK: 0B/8800 (96 tiles: sprite tiles $20-$7F)
 VEH_FR     = $7F50              ;   3E/DCAA vehicle frames (GB attributes)
+VEH_SH     = $7F90              ;   3E/DCEA the airship's shadow (GB attributes)
+VEH_TF     = $7300              ;   0B/B100 the Enterprise turning (16 frames x 4 tiles), 0B/AC00 the
+VEH_SPL    = $7740              ;   ship's 4 tiles ($7700); 3D/BEE9 the splash (y, tile, attr, x)
 VEH_Y      = $7FA0              ;   3E/D8CA the sprite's y by vehicle
 VEH_MASK   = $7FA8              ;   3E/C6CD impassable when (property 1 & mask) = mask
 VEH_LAND   = $7FB0              ;   3E/C851 no landing where (property 1 & it)
@@ -204,6 +207,17 @@ veh_world:  ld [cur_world], a
             scf
             ret
 
+; (vehx.s veh_land) surfacing: world 3, then the Nautilus up from the sea (3E/C182-C197)
+veh_surf:   ld a, 4                         ; (3E/C859: facing down)
+            ld [facing], a
+            ld a, 3
+            call veh_world
+            ld a, CODE9
+            ld hl, va_upw
+            call far_call
+            scf
+            ret
+
 ; map_at for the banked code (vehx.s): on a world map it maps the tiles' ROM bank; code_bank back
 map_atb:    call map_at
             jp rbank
@@ -244,7 +258,13 @@ veh_off:    ld a, [veh_p1]
             ld a, b
             cp 3
             call z, veh_park
-            call snd_world
+            ld a, [GS + $0B]                ; (3E/C5C1: the guest out at the party's tile, waited
+            and a                           ;   for)
+            jr z, .s
+            call g_init
+            ld a, 1
+            ld [g_wait], a
+.s:         call snd_world
             or 1
             ret
 ; 3E/C59E: the ship parked at the party's tile
@@ -510,16 +530,68 @@ veh_oam:    ldh a, [is_world]
             ret
 veh_offs:   db 0, $38, $20, $50, $68, $68, $68, $68
 
+; 3E/D9DA the airship's shadow on the ground under it: every other frame (odd $F0), the 3E/DCEA
+; sprites' upper row at FF3's (x $70, y $77) - OAM 4-5 (npc_frame hid them; the guest is not out)
+veh_sh:     ld a, [fcnt]
+            rrca
+            ret nc
+            ld hl, VEH_SH
+            ld de, oam_buf + 16
+            ld b, 2
+.s:         ld a, PY0 + 16 + $77 - $6F
+            ld [de], a
+            inc de
+            ld a, b
+            dec a
+            ld a, PX0 + 16
+            jr z, .x
+            ld a, PX0 + 8
+.x:         ld [de], a
+            inc de
+            ld a, SPR_BANK
+            call rd_byte                    ; (tile: $C0 + it, 3E/D9E7)
+            add a, $C0
+            ld [de], a
+            inc de
+            ld a, SPR_BANK
+            call rd_byte
+            ld [de], a
+            inc de
+            inc hl
+            inc hl
+            dec b
+            jr nz, .s
+            ret
+
 ; the parked vehicle (3E/DAD4 ship, DB09, DB2F airships) -> OAM 36-39
 ; after the people's sprites (npc_frame hides the rest): the Invincible (OAM 8-31), the parked
 ; vehicle (36-39)
-veh_late:   call inv_parked
+veh_late:   call veh_late0
+            ldh a, [is_world]               ; (3E/D899: the world map's sprites drawn in the other
+            and a                           ;   order every other frame - the guest and the parked
+            ret z                           ;   vehicle take turns in front; on the frames without
+            ld a, [fcnt]                    ;   the airship's shadow in slots 4-5, 3E/D9DA)
+            rrca
+            ret c
+            ld hl, oam_buf + 16
+            ld de, oam_buf + 4 * 36
+            ld b, 16
+.s:         ld a, [de]
+            ld c, [hl]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .s
+            ret
+veh_late0:  call inv_parked
             ldh a, [is_world]
             and a
             jr z, veh_parked
             ld a, [VEH]
             cp 7
-            jr nz, veh_parked
+            jr nz, veh_shad
             ld a, [veh_jn]                  ; (jumping: vehx.s inv_jdraw, 3E/D622)
             and a
             jr z, .nj
@@ -532,6 +604,9 @@ veh_late:   call inv_parked
             ld b, PX0 + 8
             ld a, [inv_f]
             call inv_draw
+            jr veh_parked
+veh_shad:   cp 4                            ; (3E/D93C: the airships' shadow)
+            call nc, veh_sh
 veh_parked: ld hl, oam_buf + 4 * 36
             ld a, $F0
             ld [hl], a

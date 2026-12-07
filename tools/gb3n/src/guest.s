@@ -27,8 +27,13 @@ g_reset:    xor a
             ld [g_dir], a
             ret
 
-; 3D/B6DA a step of the party (facing): pushed onto the queue
-g_push:     ld a, [g_q + 2]
+; 3D/B6DA a step of the party (facing): pushed onto the queue. (FF3's queue holds 4 steps: a step the
+; guest has not taken by then is dropped and its path leaves the party's - through walls. FF3's party
+; never outruns it; ours can, with B Dash (FF1's): the guest then makes that step at once, g_catch)
+g_push:     ld a, [g_q + 3]
+            and a
+            call nz, g_catch__f
+            ld a, [g_q + 2]
             ld [g_q + 3], a
             ld a, [g_q + 1]
             ld [g_q + 2], a
@@ -39,144 +44,14 @@ g_push:     ld a, [g_q + 2]
             ld [g_q], a
             ret
 
-; 3D/B78A each frame: follow, then a step's pixels
-g_frame:    ld a, [GUEST]
-            and a
-            jr z, g_reset
-            ld a, [g_wait]
-            and a
-            jr nz, .f
-            ldh a, [is_world]
-            and a
-            jr z, .f
-            ld a, [GS + $0F]                ; (in a vehicle: reset)
-            and a
-            jr nz, g_reset
-.f:         call g_follow
-            ld a, [g_spd]
-            and a
-            ret z
-            ld b, a
-            ld a, [g_dir]
-            rrca
-            jr nc, .l
-            ld a, [g_sx]                    ; right
-            add a, b
-            and $0F
-            ld [g_sx], a
-            ret nz
-            ld hl, g_x
-            inc [hl]
-            jr .end
-.l:         rrca
-            jr nc, .d
-            ld a, [g_sx]                    ; left
-            sub b
-            jr nc, .l1
-            ld hl, g_x
-            dec [hl]
-.l1:        and $0F
-            ld [g_sx], a
-            ret nz
-            jr .end
-.d:         rrca
-            jr nc, .u
-            ld a, [g_sy]                    ; down
-            add a, b
-            and $0F
-            ld [g_sy], a
-            ret nz
-            ld hl, g_y
-            inc [hl]
-            jr .end
-.u:         ld a, [g_sy]                    ; up
-            sub b
-            jr nc, .u1
-            ld hl, g_y
-            dec [hl]
-.u1:        and $0F
-            ld [g_sy], a
-            ret nz
-.end:       ldh a, [cmask]                  ; (the map's wrap)
-            ld b, a
-            ld a, [g_x]
-            and b
-            ld [g_x], a
-            ld a, [g_y]
-            and b
-            ld [g_y], a
-            xor a
-            ld [g_spd], a
-            ret
+g_catch__f: rst $30                         ; (vanim.s)
+            db CODE9
+            dw g_catch
 
-; 3D/B716 the next step from the queue: 4 behind (speed 1-2 by the random table), 3 behind,
-; 2 behind (every other 16 frames unless waited for: speed 1), 1 behind: facing only
-g_follow:   ld a, [g_spd]
-            and a
-            ret nz
-            ld a, [g_q + 3]
-            and a
-            jr z, .q3
-            ld b, a
-            xor a
-            ld [g_q + 3], a
-            ld a, b
-.go:        and $0F
-            ld [g_dir], a
-            ld a, [fcnt]
-            ld l, a
-            ld h, high(N_RNG)
-            ld a, [hl]
-            and 2
-            jr nz, .s
-            or 1
-.s:         ld [g_spd], a
-            ret
-.q3:        ld a, [g_q + 2]
-            and a
-            jr z, .q2
-            ld b, a
-            xor a
-            ld [g_q + 2], a
-            ld a, b
-            jr .go
-.q2:        ld a, [g_q + 1]
-            and a
-            jr z, .q1
-            ld a, [g_wait]
-            and a
-            jr nz, .q2a
-            ld a, [fcnt]
-            and $10
-            ret nz
-.q2a:       ld a, [g_q + 1]
-            ld b, a
-            xor a
-            ld [g_q + 1], a
-            ld a, b
-            call .go
-            ld a, 1
-            ld [g_spd], a
-            ret
-.q1:        ld a, [g_q]
-            and $0F
-            ld [g_dir], a
-            ldh a, [is_world]
-            and a
-            jr z, .w0
-            ld a, [g_wait]
-            and a
-            ret z
-            ld a, [g_q]
-            and a
-            jr z, .w0
-            ld [g_q + 1], a
-            xor a
-            ld [g_q], a
-            jr .q2a
-.w0:        xor a
-            ld [g_wait], a
-            ret
+; 3D/B78A each frame: vanim.s g_framex
+g_frame:    rst $30
+            db CODE9
+            dw g_framex
 
 ; fix:C379 (world maps) the party standing with steps queued: it waits for the guest. NZ = wait
 g_waits:    ldh a, [is_world]
@@ -426,6 +301,9 @@ g_pal:      ldh a, [is_world]
             ld a, c
             cp low(pal_sh + 64 + 16 + 8)
             jr nz, .pc
+            ld a, [vc_blk]                  ; (a load behind black, main.s load_map: shown with the
+            and a                           ;   map once drawn - shown now, a guest's map showed its
+            ret nz                          ;   rows being drawn when that took frames)
             ld a, 1
             ldh [pal_dirty], a
             ret

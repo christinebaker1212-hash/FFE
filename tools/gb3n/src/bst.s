@@ -11,6 +11,8 @@ BS_SEEN    = $DFE0              ; WRAM 2: the bits while the Bestiary shows
 BS_REC     = $D980              ; WRAM 2: the monster's BS_GFX record (32)
 BS_ST      = $D9F0              ; WRAM 2: its BS_STAT record (8)
 BS_ROWS    = 13
+AR_TAB     = $7A00              ; BDATA_BANK: per monster the Arena's battle id, low byte then high bit
+                                ;   ($FF none: build.py arena_table, arena.s)
 EL_TILES   = $4300              ; STR_BANK0: the elements' glyphs (strategy.py), 7 x 2 tiles (8 x 16)
 EL_PALS    = $43E0              ;   their OBJ palettes, 7 x 8
 
@@ -136,10 +138,19 @@ bs_seen:    push bc
             and a
             ret
 
-; ---- Extras: Sound Test, Bestiary (the title's Extras - the only way in: owner, 2026-12-02 - ttl.s)
+; ---- Extras: Sound Test, Bestiary, then the Arena and the Boss Rush with FF1's conditions (arena.s;
+; the title's Extras - the only way in: owner, 2026-12-02 - ttl.s)
 xm_run:     xor a
+            ld [xm_keep], a
+.re:        call xm_rows
+            ld a, [xm_keep]                 ; (the row last chosen - kept in bank 0: the file screen
+            ld [xm_cur], a                  ;   and the battles use WRAM 2's bytes; a row gone
+            ld hl, xm_n                     ;   since: the first)
+            cp [hl]
+            jr c, .r0
+            xor a
             ld [xm_cur], a
-.re:        call xm_scr
+.r0:        call xm_scr
             call u_flush
             call u_fadein
 .l:         call .h
@@ -150,11 +161,23 @@ xm_run:     xor a
             jr nz, .x
             bit 0, a
             jr nz, .a
+            ld b, a
             and $C0
             jr z, .l
+            ld hl, xm_n
             ld a, [xm_cur]
-            xor 1
-            ld [xm_cur], a
+            bit 6, b
+            jr z, .dn
+            and a
+            jr nz, .u1
+            ld a, [hl]
+.u1:        dec a
+            jr .st
+.dn:        inc a
+            cp [hl]
+            jr c, .st
+            xor a
+.st:        ld [xm_cur], a
             ld a, $98
             ld [S49], a
             jr .l
@@ -162,12 +185,28 @@ xm_run:     xor a
             ld [S49], a
             call u_fadeout
             ld a, [xm_cur]
+            ld [xm_keep], a
+            ld a, [xm_cur]                  ; the row's id: 0 Sound Test, 1 Bestiary, 2 Arena,
+            ld e, a                         ;   3 Boss Rush
+            ld d, 0
+            ld hl, xm_ids
+            add hl, de
+            ld a, [hl]
             and a
-            jr nz, .bs
+            jr nz, .g1
             call st_open
             jr .re
-.bs:        call bs_open
+.g1:        dec a
+            jr nz, .g2
+            call bs_open
             jr .re
+.g2:        dec a
+            ld hl, ar_main
+            jr z, .g3
+            ld hl, br_main
+.g3:        ld a, CODE15
+            call far_call
+            jp .re
 .x:         ld a, $85
             ld [S49], a
             jp u_fadeout
@@ -177,6 +216,50 @@ xm_run:     xor a
             ld c, a
             ld b, 3
             jp u_hand
+; the rows (xm_n, xm_ids): Sound Test and Bestiary always; the Arena once a save file is good and a
+; monster has been met, the Boss Rush once a file is good and the Cloud of Darkness ($E5) has been met
+; (FF1's, tools/gbn/src/extras.s ar_avail / br_avail)
+xm_rows:    xor a
+            ld [xm_ids], a
+            inc a
+            ld [xm_ids + 1], a
+            ld a, 2
+            ld [xm_n], a
+            ld c, 0                         ; a good file?
+.f:         ld a, c
+            ld [sv_cur], a
+            push bc
+            ld a, CODE1
+            ld hl, svm_vf
+            call far_call
+            pop bc
+            ld a, [u_eres]
+            and a
+            jr z, .ok
+            inc c
+            ld a, c
+            cp 3
+            jr nz, .f
+            ret
+.ok:        call bs_load                    ; (bs_cnt, BS_SEEN)
+            ld a, [bs_cnt]
+            and a
+            ret z
+            ld a, 2
+            call .add
+            ld a, $E5
+            call bs_seen
+            ret z
+            ld a, 3
+.add:       ld hl, xm_n
+            ld e, [hl]
+            inc [hl]
+            ld d, 0
+            ld hl, xm_ids
+            add hl, de
+            ld [hl], a
+            ret
+XM_LAB:     dw U_STT, U_BST, XM_ARN, XM_BRS
 xm_scr:     call oam_hide
             call u_cls
             ld bc, $0000
@@ -192,12 +275,31 @@ xm_scr:     call oam_hide
             call u_text
             ld a, UP_WHITE
             ld [u_pal], a
-            ld bc, $0305
-            ld hl, U_STT
+            xor a
+.r:         ld [bs_k], a
+            ld e, a
+            ld d, 0
+            ld hl, xm_ids
+            add hl, de
+            ld a, [hl]
+            add a, a
+            ld e, a
+            ld hl, XM_LAB
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [bs_k]
+            add a, a
+            add a, 5
+            ld c, a
+            ld b, 3
             call u_text
-            ld bc, $0307
-            ld hl, U_BST
-            call u_text
+            ld a, [bs_k]
+            inc a
+            ld hl, xm_n
+            cp [hl]
+            jr c, .r
             ld a, 1
             ld [uf_req], a
             ret
@@ -395,6 +497,13 @@ bs_open:    call bs_load
             ld [bs_cur], a
             ld [bs_top], a
             ld [kn_st], a                   ; (the Bestiary code from its start: bs_kfeed)
+            ld a, [ar_mode]                 ; (the Arena's pick: the hand where it was - arena.s)
+            and a
+            jr z, .re
+            ld a, [ar_cur]
+            ld [bs_cur], a
+            ld a, [ar_top]
+            ld [bs_top], a
 .re:        call bs_scr
             call u_flush
             call u_fadein
@@ -458,8 +567,31 @@ bs_open:    call bs_load
 .l2:        jp .l
 .a:         ld a, [bs_cur]
             call bs_seen
-            jr nz, .pg
-            ld a, $86
+            jr z, .no
+            ld a, [ar_mode]
+            and a
+            jr z, .pg
+            ld a, [bs_cur]                  ; the Arena: a monster FF3 has a battle for (arena.s
+            ld l, a                         ;   AR_TAB; $FF: none)
+            ld h, 0
+            add hl, hl
+            ld de, AR_TAB + 1
+            add hl, de
+            ld a, BDATA_BANK
+            call rd_byte
+            inc a
+            jr z, .no
+            ld a, [bs_cur]
+            ld [ar_mon], a
+            ld [ar_cur], a
+            ld a, [bs_top]
+            ld [ar_top], a
+            ld a, 1
+            ld [ar_sel], a
+            ld a, $85
+            ld [S49], a
+            jp u_fadeout
+.no:        ld a, $86
             ld [S49], a
             jp .l
 .pg:        ld a, $85
@@ -589,7 +721,11 @@ bs_scr:     call oam_hide
             ld [u_pal], a
             ld bc, $0101
             ld hl, U_BST
-            call u_text
+            ld a, [ar_mode]                 ; (the Arena's pick: its name)
+            and a
+            jr z, .t
+            ld hl, XM_ARN
+.t:         call u_text
             ld a, UP_WHITE
             ld [u_pal], a
             ld a, [bs_cnt]                  ; met / all

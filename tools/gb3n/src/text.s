@@ -130,6 +130,8 @@ t_page:     ld a, 1
             jp c, .ch                       ; ($06-$0B, $0D-$0F: menu codes FF3's own menus use)
             call t_skip1                    ; $10-$27: one parameter byte
             ld a, b
+            cp $23
+            jr z, .art
             cp $18
             jr nz, .c14
             ld a, c                         ; $18: an item's name (parameter)
@@ -164,6 +166,39 @@ t_page:     ld a, 1
             jr .ch
 .put:       call t_putc
             jr .ch
+.art:       ld a, [t_item]                  ; $23: "was a" / "was an" / "were" / "was" before the item's
+            ld l, a                         ;   name (chestgr.py: NAME_BANK $6000 + 32 id + 30)
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $6000 + 30
+            add hl, de
+            ld a, NAME_BANK
+            call rd_byte
+            and 3
+            ld e, a
+            add a, a
+            add a, a
+            add a, a
+            sub e                           ; (7 bytes a word)
+            ld e, a
+            ld d, 0
+            ld hl, t_words
+            add hl, de
+.artc:      ld a, [hl+]
+            and a
+            jp z, .ch
+            push hl
+            call t_putc
+            pop hl
+            jr .artc
+t_words:    db $BA, $A4, $B6, $FF, $A4, 0, 0            ; was a
+            db $BA, $A4, $B6, $FF, $A4, $B1, 0          ; was an
+            db $BA, $A8, $B5, $A8, 0, 0, 0              ; were
+            db $BA, $A4, $B6, 0, 0, 0, 0                ; was
 
 ; CDE = 24-bit number (C high) -> its digits (no leading zeros)
 t_num:      ld a, c

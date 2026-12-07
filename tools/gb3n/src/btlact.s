@@ -364,6 +364,9 @@ exec_action:
             ld a, [W7 + $7E9A]
             or $80
             ld [W7 + $7E9A], a
+            ld a, [ar_on]                   ; (none in the Arena: Bahamut and the Cloud's first form
+            and a                           ;   can be beaten there - arena.s)
+            jr nz, .live
             ld a, [W7 + $7CED]              ; (battles $55 / $79 / $90: max HP into the hi byte)
             cp $55
             jr nz, .b1

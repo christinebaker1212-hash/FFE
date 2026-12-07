@@ -161,6 +161,14 @@ def pack(rom):
     sp[0x2000:0x2600] = b''.join(nes2gb(vt[16 * k:16 * k + 16]) for k in range(96))
     vf = rom.b(0x7E, 0xDCAA, 0x40)                             # $7F50: 3E/DCAA vehicle frames
     sp[0x3F50:0x3F90] = bytes(v if k % 2 == 0 else cv(v) for k, v in enumerate(vf))
+    sh = rom.b(0x7E, 0xDCEA, 8)                                # $7F90: 3E/DCEA the airship's shadow
+    sp[0x3F90:0x3F98] = bytes(v if k % 2 == 0 else cv(v) for k, v in enumerate(sh))
+    tf = rom.prg[0x0B * 0x2000 + 0x1100:0x0B * 0x2000 + 0x1500]   # $7300: 0B/B100 the Enterprise turning
+    sp[0x3300:0x3700] = b''.join(nes2gb(tf[16 * k:16 * k + 16]) for k in range(64))   #   (16 x 4 tiles)
+    ts = rom.prg[0x0B * 0x2000 + 0x0C00:0x0B * 0x2000 + 0x0C40]   # $7700: 0B/AC00 the ship's 4 tiles
+    sp[0x3700:0x3740] = b''.join(nes2gb(ts[16 * k:16 * k + 16]) for k in range(4))
+    sl = rom.b(0x3D, 0xBEE9, 32)                               # $7740: 3D/BEE9 the splash (y, tile,
+    sp[0x3740:0x3760] = bytes(cv(v) if k % 4 == 2 else v for k, v in enumerate(sl))   #   attr, x)
     sp[0x3FA0:0x3FA8] = rom.b(0x7E, 0xD8CA, 8)                 # $7FA0: y by vehicle
     sp[0x3FA8:0x3FB0] = rom.b(0x7E, 0xC6CD, 8)                 # $7FA8: passability masks
     sp[0x3FB0:0x3FB8] = rom.b(0x7E, 0xC851, 8)                 # $7FB0: landing masks
@@ -244,6 +252,9 @@ def item_names(rom):
             assert len(d) - cut - 1 <= text.GB_W - 1
             b[0x2000 + 32 * i + 31] = 1                       # (two lines: tname.s)
         b[0x2000 + 32 * i:0x2000 + 32 * i + len(d)] = d
+    import chestgr                                            # (byte 30: the chest messages' "was a" /
+    for i, c in enumerate(chestgr.classes(rom)):              #   "was an" / "were" / "was", text.s $23)
+        b[0x2000 + 32 * i + 30] = c
     return b
 
 
@@ -316,7 +327,7 @@ CODE14 = 102                            # the menus' picture outlines (ul.s)
 CODE13_MODULES = ('shp', 'nme', 'bst', 'wsel')
 CODE11_MODULES = ('ui', 'mm', 'eqm', 'itm', 'mgm', 'sight', 'sts', 'jbm', 'svm')
 CODE15 = 128                            # Config and the newer screens / MP helpers on a third copy of the UI
-CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn', 'ttl', 'idsc')
+CODE15_MODULES = ('cfg', 'mpx', 'gst', 'kn', 'ttl', 'idsc', 'arena')
 MPD_BANK = 129                          # the MP modes' data: Modern costs / weights, Adjusted's DS tables
 STR_BANK0 = 130                         # the Bestiary's Strategy pages (strategy.py): banks 130-
 ITD_BANK0 = 150                         # the item descriptions (itemdesc.py, src/idsc.s): banks 150-
@@ -376,6 +387,43 @@ def wipe_tables():
     return '\n'.join(out) + '\n'
 
 
+def arena_table(rom):
+    """arena.s AR_TAB (BDATA_BANK $7A00): per monster $00-$E6 the battle the Arena fights it in - FF3's
+    own battles only (2E/8000: set, count byte; 2E/8400 + 6 set: monsters in bytes 2-5): a boss battle
+    (count bit 6) with the monster alone, else a battle with it alone, else the first that has it; the
+    battle id's low byte, then its high bit (the boss half, btl.s btl_init: $7CEE). Battle $179 (the
+    Cloud's scripted first fight: no defeat, 2F/B261) left out - $190 holds the same set. $FF $FF: in
+    no battle"""
+    bt, ms = rom.b(0x2E, 0x8000, 0x400), rom.b(0x2E, 0x8400, 0x600)
+    best = {}
+    for i in range(512):
+        if i == 0x179:
+            continue
+        s, c = bt[2 * i], bt[2 * i + 1]
+        mons = [m for m in ms[6 * s + 2:6 * s + 6] if m != 0xFF]
+        for m in set(mons):
+            alone = all(x == m for x in mons)
+            key = (0 if (c & 0x40 and alone) else 1 if alone else 2, i)
+            if m not in best or key < best[m]:
+                best[m] = key
+    out = bytearray()
+    for m in range(0xE7):
+        out += bytes((best[m][1] & 0xFF, best[m][1] >> 8)) if m in best else b'\xFF\xFF'
+    return bytes(out)
+
+
+def arena_strings(full):
+    """the Extras' Arena / Boss Rush words (FF1's, tools/gbn/src/extras.s): the two labels for bst.s's
+    list (CODE13: XM_*), all of them for arena.s (CODE15: U_*)"""
+    import text
+    words = [('XM_ARN', 'Arena'), ('XM_BRS', 'Boss Rush')] if not full else [('U_ARN', 'Arena'), ('U_BRS', 'Boss Rush')]
+    if full:
+        words += [('U_ARWON', 'Victory!'), ('U_ARLOST', 'The party fell.'), ('U_ARRAN', 'Escaped.'),
+                  ('U_BRDONE', 'Boss Rush cleared!'), ('U_BRTM', 'Time'), ('U_BRBT', 'Best'),
+                  ('U_BRNEW', 'A new record!')]
+    return '\n'.join('%s: db %s' % (k, ', '.join('$%02X' % v for v in text.encode(w) + b'\0')) for k, w in words)
+
+
 def ui13(rom, rd, split, rams, bank=None, mods=None, suf='__13'):
     """bank CODE13: the screens of CODE13_MODULES on their own copy of the menus' UI library (ui.s's
     code and its data, every ROM label renamed with __13; its RAM, equates and CODE12's strings
@@ -400,6 +448,7 @@ def ui13(rom, rd, split, rams, bank=None, mods=None, suf='__13'):
         import shop, title
         out.append(shop.ui_data(rom))
         out.append(title.ne_data(rom))
+    out.append(arena_strings(bank == CODE15))
     out.append('section bank %d, $7FB0' % bank)
     out.append(ren(aligned))
     return '\n'.join(out)
@@ -462,7 +511,7 @@ def engine_src(rom=None):
         codes.append(shop.code_data(rom))
     # the battle banks: calls between them go through bank-0 stubs (A passed and returned)
     lab = lambda t: set(re.findall(r'^([A-Za-z_]\w*):', t, re.M))
-    bb = [(CODE2, CODE2_MODULES), (CODE3, CODE3_MODULES), (CODE4, CODE4_MODULES), (CODE7, ('btlanim',)), (CODE8, ('btlfx',)), (CODE9, ('btlsum', 'refl'))]
+    bb = [(CODE2, CODE2_MODULES), (CODE3, CODE3_MODULES), (CODE4, CODE4_MODULES), (CODE7, ('btlanim',)), (CODE8, ('btlfx',)), (CODE9, ('btlsum', 'refl', 'vanim'))]
     srcs = [[split(rd(m)) for m in mods] for _, mods in bb]
     labs = [set().union(*(lab(c) for c, _ in ss)) for ss in srcs]
     owner = {}
@@ -641,6 +690,7 @@ def main():
     bd[0x23D0:0x2400] = rom.b(0x2E, 0x91A0, 48)                # $63D0: 2E/91A0 item spells
     bd[0x2F00:0x2F20] = rom.b(0x34, 0x83F8, 0x20)              # $6F00: 34/83F8 attack animation ids
     bd[0x3000:0x3000 + 16 * len(DN_GLYPHS)] = dn_tiles()       # $7000: numeral sprites (0-9, M I S)
+    bd[0x3A00:0x3A00 + 2 * 0xE7] = arena_table(rom)            # $7A00: the Arena's battle per monster
     for k, a in enumerate((0x9100, 0x9200, 0x9300)):           # $6400: general use palettes
         bd[0x2400 + 0x100 * k:0x2500 + 0x100 * k] = rom.b(0, a, 0x100)
     banks[BDATA_BANK] = bd

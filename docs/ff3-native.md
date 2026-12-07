@@ -1383,3 +1383,48 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
 - The cartridge header's title is "FINAL FANTASY 3" (was "FF3 NATIVE"). A Color-only header has 15 title bytes
   ($0134-$0142, the Color flag $C0 at $0143), so "FINAL FANTASY III" (17) cannot fit; the owner chose this form.
   Lot Check 13/13, strict checker 0. Release ROM sent.
+
+### 2026-12-07, the guest, the airships, Arena / Boss Rush, chest grammar (owner's list)
+- **The guest (follower).** Three faults, all ours:
+  - Through walls: FF3's queue of the party's steps holds four (3D/B6DA); a step the guest has not taken by then is
+    dropped and its path leaves the party's. FF3's party never outruns it; ours can, with FF1's B Dash. Now a step
+    about to be dropped is made at once (`vanim.s g_catch`), and while the party dashes the guest's frame runs twice
+    (`g_framex`), so it stays two to four steps behind on the party's own path, as in FF3's walk.
+  - Labored world-map steps: `main.s move` waited for the guest before every step on a world map. FF3 waits only
+    where its 3E/C379 is called: an entrance stepped onto on foot (3E/C1B0) and boarding the Enterprise / Nautilus
+    on foot (3E/C34F). Now the party walks a step every 16 frames with the guest a step behind; on a world-map
+    entrance it stops until the guest has caught up into its tile, then goes in (`act_hold` / `act_held`, `g_await`).
+    An event's entrance never waits (the opening's fall into the Altar Cave).
+  - The guest after a vehicle: FF3 puts it at the party's tile when the party gets off (3E/C2FA chocobo, 3E/C5C1
+    ship / canoe, 3E/C84E landing); ours kept its old place, so it showed there, away from the party. Now `g_init`
+    at each of those, and while the party sinks into an airship the guest sinks with it.
+- **Airships.** FF3's shadow under a flying airship (3E/D9DA: every other frame, OAM 4-5, `veh.s veh_sh`); FF3's
+  lift-off and landing (3E/D697-D81D, `vanim.s`): a pixel every other frame from y $6F to $5F and back, a refused
+  landing dips and rises again (3E/C7F6), the Enterprise turns from the ship into the airship and back (3E/D77D,
+  D789, its frames from 0B/B100), the Nautilus dives into its splash (3E/D6F2, 3D/BEB7) and rises from the sea after
+  surfacing (3E/C18A); on the world maps the guest and the parked vehicle take turns in front every other frame
+  (3E/D899), so a parked craft is not hidden under the guest.
+- **Arena and Boss Rush** in Extras, with FF1's unlock rules (`extras.s ar_avail` / `br_avail`): the Arena with a
+  good save file and a monster met; the Boss Rush with a good save file and the final boss (the Cloud of Darkness,
+  monster $E5) met. Code `src/arena.s` (bank CODE15), strings and the Arena's battle table from `build.py`
+  (`arena_table`: for each monster FF3's own battle with it alone, a boss battle first; BDATA_BANK $7A00).
+  - Arena: a file's party (the file screen) against any monster met (the Bestiary's list, "Arena" in its header;
+    monsters with no battle of their own beep). The party is the file's again before each fight; nothing is kept
+    (no EXP, Gil, items or game over: no victory screen, the Invincible bosses can be hurt). Victory! / The party
+    fell. / Escaped., then back to the list on the same monster.
+  - Boss Rush: Xande, the four guardians and the Cloud of Darkness in a row, each on its own map's backdrop, no
+    healing between, timed by the play-time clock from 0. A loss or escape ends it. Cleared: "Boss Rush cleared!",
+    Time and Best (h:mm:ss), "A new record!" when it is kept. The best time is in cart RAM bank 0 $AE40 ("BR",
+    hours, minutes, seconds, a check byte), read and written with cart RAM on only around the access.
+  - The Extras hand stays on the row it came back from (`xm_keep`).
+- **Chest messages** (owner's rules): "Inside the chest, there was a Potion! / an Elixir! / were Wooden Arrows! /
+  was 500 Gil! / was Excalibur!". Every item and spell gets a class at build time (`tools/gb3n/chestgr.py`: plural
+  names "were"; unique and proper names, mass nouns (... Armor / Mail / Garb) and spells "was"; else "a" or, before
+  a vowel sound, "an"; "a Eureka Key"), kept in byte 30 of the name's dialogue copy (NAME_BANK) and printed by text
+  code {23:00} (`text.s`). Names keep their usual casing. Every name the rules list is checked against the ROM.
+- Checked in SameBoy: New Game into the Altar Cave; chests with a Potion, an Elixir, Wooden Arrows, Tyrfing, Tusk
+  Shell Armor, Fira, Leather Armor and Gil; the guest walking, held at a cave entrance, boarding / flying / landing
+  the Nautilus (refused over forest), coming back out at the party's tile and following; the Arena (win, back to the
+  list, back to Extras); the Boss Rush (a loss to the Two-Headed Dragon; a clear with the time kept, a slower clear
+  leaving it). Found on the way: the first version of the entrance hold clobbered A before `do_act`, so New Game's
+  entrance ran as an exit (back to the world map); fixed before release.

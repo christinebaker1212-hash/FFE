@@ -432,6 +432,9 @@ main:       call wa_vbl                     ; (the frame wait, the world maps' w
             ld a, [act]                     ;   a pending trigger (from an event)
             and a
             jr z, .na
+            call act_held                   ;   (an entrance a step put on hold for the guest: its
+            jp nz, .mv                      ;   frames go on - not an event's, which go at once)
+            ld a, [act]                     ;   (do_act takes the trigger in A)
             call do_act
             jr main
             ld a, [m_title]                 ;   the map's title (fix:E24D)
@@ -1303,7 +1306,8 @@ tr_sw:      push af                         ; (A = treasure id)
 move:       ld a, [moving]
             and a
             jr nz, .step
-            call g_waits                    ; (world maps: the party waits for the guest)
+            ld a, [g_wait]                  ; (no steps while the party waits for the guest - an
+            and a                           ;   entrance, boarding: 3E/C243, fix:E220)
             ret nz
             ld a, [veh_jn]                  ; (the Invincible's jump: its steps, fix:C20E -
             and a                           ;   vehx.s inv_jmove)
@@ -1496,8 +1500,37 @@ move:       ld a, [moving]
             call veh_pon                    ; (a vehicle walked into: now)
             ld a, [act]
             and a
-            jr nz, do_act
+            jr z, .sc
+            call act_hold
+            jr nz, .sc
+            ld a, [act]                     ; (do_act takes the trigger in A)
+            jp do_act
 .sc:        jp set_scroll
+
+; 3E/C1B0 a world map's entrance stepped onto on foot with the guest's steps queued: held (NZ) until it
+; has caught up - into the party's tile (guest.s g_follow) - as FF3 does; in a vehicle the guest is not
+; out. (Only from a step, as FF3's check of the player's triggers: an event's entrance goes at once.)
+act_hold:   ld a, [act]
+            cp $90
+            jr nz, .no
+            ld a, [ev_on]                   ; (an event's steps: no check of the player's triggers)
+            and a
+            jr nz, .no
+            ld a, [GS + $0F]
+            and a
+            jp z, g_waits
+.no:        xor a
+            ret
+
+; NZ while an entrance stepped onto waits for the guest (act_hold set g_wait; g_follow clears it)
+act_held:   ld a, [act]
+            cp $90
+            jr nz, .no
+            ld a, [g_wait]
+            and a
+            ret
+.no:        xor a
+            ret
 
 ; HL = the map stack's entry A (MSTK + 4 A) with WRAM 5 selected, E = the bank before (stk_end)
 stk_at:     add a, a

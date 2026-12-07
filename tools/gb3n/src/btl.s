@@ -130,7 +130,12 @@ btl_flash:  ld a, $95
             jp wait_vbl
 
 ; 3A/8533: the battle bg and flags of the map (39/BC00 + map; 39/BD00 off world 0)
-btl_bg:     ld a, [cur_map]
+btl_bg:     ld a, [ar_on]                   ; (the Arena / the Boss Rush: its own - arena.s)
+            and a
+            jr z, .m
+            ld a, [ar_bg]
+            ret
+.m:         ld a, [cur_map]
             ld l, a
             ld h, $5C                       ; (JOB_BANK: FF3 bank $39, NES $A000, at $4000)
             ld a, [cur_grp]

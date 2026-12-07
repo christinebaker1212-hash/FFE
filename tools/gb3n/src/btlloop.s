@@ -88,7 +88,9 @@ btl_loop:   call turn_start                 ; 34/81C3
             ld a, [W7 + $78D3]
             bit 7, a
             jr nz, .cons                    ; (defeated)
-            call victory                    ; 35/BB49
+            ld a, [ar_on]                   ; (the Arena / the Boss Rush: no rewards - arena.s)
+            and a
+            call z, victory                 ; 35/BB49
 .save:      call btl_save                   ; 34/8306
             ld a, [W7 + $78BA]
             and 8

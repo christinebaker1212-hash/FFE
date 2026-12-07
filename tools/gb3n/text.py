@@ -111,6 +111,7 @@ def vlen(s):
             elif c in ('02', '18'): n += 16                              # item names
             elif c in ('03', '04', '05'): n += 6                         # amounts
             elif c == '08': n += 4
+            elif c == '23': n += 6                                       # "was an" (chestgr.py)
             elif c == '14': n = int(m.group(2), 16)                      # column
             i = m.end(); continue
         n += 1; i += 1
@@ -280,11 +281,15 @@ def paragraphs_simple(text, nes_w=NES_W):
 def pack(rom, bank0):
     """{bank: bytes}: an index at bank0 $4000 (4 tables x 256 ids x 3 bytes: bank, address) and
     the strings from bank0 $4C00 on"""
+    import chestgr
     banks = {bank0: bytearray(0x4000)}
     b, a = bank0, 0x0C00
     for t, (name, _, _) in enumerate(TABLES[:4]):
         for i in range(256):
-            s = gb_string(decode(raw_string(rom, name, i))) + b'\0'
+            if name == 't8200' and i in chestgr.CHEST_TEXT:   # (the chest messages: chestgr.py)
+                s = encode(chestgr.CHEST_TEXT[i]) + b'\0'
+            else:
+                s = gb_string(decode(raw_string(rom, name, i))) + b'\0'
             if a + len(s) > 0x4000:
                 b += 1; a = 0; banks[b] = bytearray(0x4000)
             banks[b][a:a + len(s)] = s
