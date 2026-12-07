@@ -391,74 +391,97 @@ vw_sig:     ld de, $FFFF
             ld a, [dl_n]                    ;   so they are kept only under the same portrait; a
             and a                           ;   text from the row above (bit 5) in this one's)
             jr z, .e
-            ld hl, dl
-.it:        push af
-            inc hl
-            inc hl
+            ld b, a                         ; (B: items left, C: the row, HL: the item's row byte)
             ld a, [vw_row]
+            ld c, a
+            ld hl, dl + 2
+.it:        ld a, c
             sub [hl]
-            dec hl
-            dec hl
             jr z, .on
             dec a
             jr z, .ab
             cp 3
-            jr nc, .nx
-            ld a, [hl]                      ; (2-3 rows below: a portrait's)
+            jr c, .pt
+.nx:        ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .n1
+            inc h
+.n1:        dec b
+            jr nz, .it
+            jr .e
+.pt:        call .ty                        ; (2-3 rows below: a portrait's)
             cp 3
             jr z, .h8
             jr .nx
-.ab:        ld a, [hl]                      ; (the row below: a portrait's, or a text's from the
+.ab:        call .ty                        ; (the row below: a portrait's, or a text's from the
             cp 3                            ;   row above)
             jr z, .h8
             cp 1
             jr nz, .nx
             inc hl
-            inc hl
-            inc hl
             bit 5, [hl]
             dec hl
-            dec hl
-            dec hl
             jr z, .nx
+            push bc
             ld a, $A5
             call .b
+            pop bc
             jr .h8
-.on:        ld a, [hl]                      ; (its own row: a portrait's marked, vw_pdo)
+.on:        call .ty                        ; (its own row: a portrait's marked, vw_pdo)
             cp 3
             jr nz, .h8
             ld a, 1
             ld [vw_sgf], a
-.h8:        push hl
-            ld b, 8
-.f8:        ld a, [hl+]
-            push bc
-            call .b
-            pop bc
-            dec b
+.h8:        push bc
+            push hl
+            dec hl
+            dec hl
+            push hl
+.f8:        ld a, [hl+]                     ; (its 8 bytes, the CRC step inline: dl's items are
+            xor d                           ;   8-aligned)
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
+            ld a, l
+            and 7
             jr nz, .f8
             pop hl
             ld a, [hl]
             cp 1
-            jr nz, .nx
-            push hl                         ; (a text: its letters)
-            ld bc, 4
+            jr nz, .h9
+            ld bc, 4                        ; (a text: its letters)
             add hl, bc
             ld a, [hl+]
             ld h, [hl]
             ld l, a
 .tl:        ld a, [hl+]
             push af
-            call .b
+            xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
             pop af
             and a
             jr nz, .tl
-            pop hl
-.nx:        ld bc, 8
-            add hl, bc
-            pop af
-            dec a
-            jr nz, .it
+.h9:        pop hl
+            pop bc
+            jr .nx
+.ty:        dec hl                          ; HL = an item's row byte -> A = its type
+            dec hl
+            ld a, [hl+]
+            inc hl
+            ret
 .e:         ld a, e
             ld [vw_sgv], a
             ld a, d

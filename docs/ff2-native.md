@@ -1329,3 +1329,27 @@ hidden door. Found and fixed:
   and nothing more. Checked in SameBoy with the header's RAM size patched to 8 KB (message on Color / plain
   Game Boy) and as built (straight to the logo).
 - **Header title "FINAL FANTASY 2"** (owner; 15 characters, the most a header with the Color flag holds).
+
+## 2026-12-07: opening the main menu from the field (slowdown audit)
+
+- **Black frames between the field's fade-out and the menu's fade-in** (owner: no needless slowdowns). Measured
+  as frames at fade level 4 from the press: Color 38, plain Game Boy 54. Now 12 / 23, every picture identical to
+  a full draw (snapshot against full draw at each step of a menu tour; the tour against the build before: 0 of
+  38 shots differ on the Color).
+  - **Snapshot** (`ol.s ms_save` / `ms_rest`, cartridge RAM bank 2): once the main menu has faded in, its tile
+    images, cells, attributes and the renderer's row state are copied out; opening it again from the field
+    puts them back (only when the menu's display list hashes the same, `ms_tee`). The Color copies the tiles
+    by H-Blank DMA. `ms_save` runs after the fade-in, not in the black.
+  - **Gradient line lists cached** (`ol.s gq_look` / `gq_store`, bank 3, 8 entries by their window records and
+    ramp): `gr_build` takes a list it has made before.
+  - **Renderer**: `vw_skip` walks a row by pointer (the cells' tiles marked, the kept cells checked and
+    copied in one pass); `vw_sig` walks the display list once per row, its CRC inline; portrait rows kept with
+    the rows below them (`vw_pdo`).
+  - **`vram_copy` on the Color**: 16-byte-aligned copies with the LCD on go by H-Blank DMA when the source is
+    ROM bank 0, cartridge RAM or WRAM bank 0 (never switchable ROM: the music's timer interrupt switches ROM
+    banks; a first version read it and garbled a portrait).
+- Checked: battle on the Color (a forced battle's round, every shot clean), strict checker 0 on Color / plain
+  Game Boy / SGB (it caught a Color-register read on the plain Game Boy in `ms_rest`: fixed), RAM map 0
+  overlaps (new HRAM `gq_init` / `gq_vic` / `gq_slot` at $FFDD-$FFDF).
+- Left on the plain Game Boy's 23: the renderer's row checks (~66k cycles), putting back 186 tiles by CPU
+  (~56k), the music, restoring the shared tiles. Next: the return to the field and the sub-screens.

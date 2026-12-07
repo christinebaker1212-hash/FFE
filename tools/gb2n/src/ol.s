@@ -428,7 +428,14 @@ ms_save:    call ms_ron
 ; WRAM bank 2 at sattr + $D00), its signatures, checks and tiles in use; the other tiles' checks
 ; unknown (the field drew over them)
 ms_rest:    call ms_ron
-            ld c, 0                         ; tiles: each one the snapshot used
+            ldh a, [is_cgb]                 ; (the Color: all 224 tiles by H-Blank DMA, ids $00-$7F
+            and a                           ;   now, $80-$DF after; the CPU meanwhile on the rest;
+            jr z, .t0                       ;   the ones not the snapshot's are unknown anyway)
+            ld a, high(MS_IMG)
+            ld b, $10
+            ld c, $7F
+            call .dma
+.t0:        ld c, 0                         ; tiles: each one the snapshot used
 .t:         push bc
             ld a, c
             srl a
@@ -469,7 +476,10 @@ ms_rest:    call ms_ron
 .lo:        ld a, d
             add a, high($9000)
             ld d, a
-.cp:        ld bc, 16
+.cp:        ldh a, [is_cgb]
+            and a
+            jr nz, .tx
+            ld bc, 16
             call vram_copy
             jr .tx
 .tn:        ld hl, tsum                     ; (not the snapshot's: unknown)
@@ -509,7 +519,15 @@ ms_rest:    call ms_ron
             ld a, c
             cp T_PRIV
             jp nz, .t
-            ld de, MS_MAP                   ; the old cells
+            ldh a, [is_cgb]
+            and a
+            jr z, .t1
+            call .dw
+            ld a, high(MS_IMG) + 8
+            ld b, $08
+            ld c, $5F
+            call .dma
+.t1:        ld de, MS_MAP                   ; the old cells
             ld hl, smap + 20
             ld c, 18
 .om:        push bc
@@ -591,7 +609,25 @@ ms_rest:    call ms_ron
             call memcpy
             ld a, [MS_GEN]
             ld [vw_gen], a
+            ldh a, [is_cgb]
+            and a
+            call nz, .dw
             jp ms_roff
+.dma:       ldh [rHDMA1], a                 ; A = the source's high byte, B the VRAM offset's,
+            xor a                           ;   C = blocks - 1: H-Blank DMA started
+            ldh [rHDMA2], a
+            ld a, b
+            ldh [rHDMA3], a
+            xor a
+            ldh [rHDMA4], a
+            ld a, c
+            or $80
+            ldh [rHDMA5], a
+            ret
+.dw:        ldh a, [rHDMA5]                 ; (until it is done: $FF; the Color only)
+            inc a
+            jr nz, .dw
+            ret
 
 ; (moved from vwf.s: bank 2 full)
 ; ---- the Color's LCD colours (FF1's correction, src/cc.s there; Config: Default, GBC Corrected, GBA

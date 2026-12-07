@@ -1300,10 +1300,84 @@ fcall:      ld [fc_a], a
             ret
 
 ; ---- VRAM with the LCD on: HL -> DE, BC bytes (BC even), two bytes per check of STAT mode 0 / 1,
-; interrupts off from the check to the writes. With the LCD off: straight copy.
+; interrupts off from the check to the writes; the Color with no gradient being played (its colours
+; are written in H-Blank too), all 16-aligned, from ROM bank 0 / cartridge RAM / work RAM bank 0: by
+; H-Blank DMA, a block a line.
+; With the LCD off: straight copy. HL, DE end past the bytes, BC 0
 vram_copy:  ldh a, [rLCDC]
             bit 7, a
             jr z, memcpy
+            ldh a, [is_cgb]
+            and a
+            jr z, .l
+            ld a, [gr_cur]
+            and a
+            jr nz, .l
+            ld a, l
+            or e
+            or c
+            and $0F
+            jr nz, .l
+            ld a, h                         ; (from ROM bank 0, cartridge RAM or work RAM bank 0:
+            cp $40                          ;   memory no interrupt maps another bank over while
+            jr c, .h0                       ;   the blocks go, one an H-Blank; the music switches
+            cp $A0                          ;   ROM banks)
+            jr c, .l
+            cp $D0
+            jr nc, .l
+.h0:        ld a, b
+            or c
+            ret z
+.h:         ld a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, d
+            ldh [rHDMA3], a
+            ld a, e
+            ldh [rHDMA4], a
+            ld a, b
+            cp 8
+            jr c, .hs
+            ld a, $FF                       ; (2 KB a run)
+            ldh [rHDMA5], a
+            ld a, h
+            add a, 8
+            ld h, a
+            ld a, d
+            add a, 8
+            ld d, a
+            ld a, b
+            sub 8
+            ld b, a
+            call .hw
+            ld a, b
+            or c
+            jr nz, .h
+            ret
+.hs:        push bc
+            swap a
+            ld b, a
+            ld a, c
+            swap a
+            and $0F
+            or b
+            dec a
+            or $80
+            ldh [rHDMA5], a
+            pop bc
+            add hl, bc
+            ld a, e
+            add a, c
+            ld e, a
+            ld a, d
+            adc a, b
+            ld d, a
+            ld bc, 0
+.hw:        ldh a, [rHDMA5]
+            inc a
+            jr nz, .hw
+            ret
 .l:         di
 .w:         ldh a, [rSTAT]
             bit 1, a

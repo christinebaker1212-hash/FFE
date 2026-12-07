@@ -1025,13 +1025,6 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             xor a
             ld [vw_sgu], a
             ldh [ms_in], a
-            ldh a, [ms_on]                  ; (the main menu: the snapshot taken again)
-            and a
-            jr z, .m1
-            ld a, OL_BANK
-            ld hl, ms_save
-            call bank_call
-.m1:
             call gr_build                   ; (the Color: palettes per window group, gradient)
             call fcall            ; (the Color: the portraits' outlines)
             db OL_BANK
@@ -1077,7 +1070,12 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             call hand_put
             xor a
             ld [scr_quiet], a
-            ret
+            ldh a, [ms_on]                  ; (the main menu: the snapshot taken again, once shown)
+            and a
+            ret z
+            ld a, OL_BANK
+            ld hl, ms_save
+            jp bank_call
 .rows:      ld c, 18                        ; 18 rows of 20 cells: smap / sattr (HL) -> DE
 rows_n:                                     ; (C rows)
 .r:         push bc
