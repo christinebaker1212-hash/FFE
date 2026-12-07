@@ -1430,4 +1430,10 @@ hidden door. Found and fixed:
   Diamond Breastplate, Sulfuric Acid Bottle, Mythril Armor) goes on the third. The monster chest (message 76) uses the
   same words. Only the native port: the NES patch keeps FF2's own wording. Checked on the Color and the plain Game Boy
   with chests set to each kind of item, gil and a monster chest.
+- Translation review (owner, 2026-12-07): `tools/ff2/textdoc.py export OUT.xlsx` writes every line of FF2's English
+  (script/ff2 JSON: dialogue, events, system, battle, names, monsters, ending; the native port's own texts: menu strings
+  in src/*.s, item descriptions, Bestiary notes, chest / gift messages, keyword-memory names and places) as one sheet
+  per area, a stable ID per row; `check IN.xlsx` lists the owner's corrections and any changed codes, `apply IN.xlsx`
+  writes them into their sources (textdoc_apply.py: each checked against the text it replaces). The sheet goes to the
+  owner only (build/text, never committed). On "Please reinsert": apply, rebuild, the full regression.
 - Next: the sub-screens' renderer time, other transitions.
