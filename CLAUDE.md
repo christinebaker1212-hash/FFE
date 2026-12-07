@@ -1461,9 +1461,10 @@ title), the title / New Game in the default window colour; the ROM is now built 
 Owner (2026-11-29, "let's do literally everything"), done (item 73): the Bestiary's Dawn of Souls page (SELECT; only met
 ones, only with the GBA ROM, not part of the 128) and detail pages (A: spells, skills, ailments, places); once all 128
 are met: a certificate printable on the Game Boy Printer, Gold windows (Color: gold frames and letters; plain Game Boy:
-ornate menu frame), "Bestiary Complete" on the title and a gold SGB border there, the Arena (any save file's party
-against any monster met; nothing kept), the Boss Rush (Fiends twice, Chaos; best time kept), the Collector's Ring from
-Cornelia's greeter. Fixed on the way: Scarmiglione's second form picture, the Bestiary hanging on B / A after a scroll.
+ornate menu frame), "Bestiary Complete" on the title and a gold SGB border there, the Collector's Ring from
+Cornelia's greeter; earlier in Extras: the Arena (once a save file exists and a monster is met: any file's party against
+any monster met; nothing kept), the Boss Rush (once a save file exists and Chaos is met; Fiends twice, Chaos; best
+time kept). Fixed on the way: Scarmiglione's second form picture, the Bestiary hanging on B / A after a scroll.
 Strict checker and VRAM checker 0 on Color / DMG / SGB.
 Owner (2026-11-29, Pocket photos), fixed (item 74): sealed shrines' statues block the door; their words readable on the
 plain Game Boy (a screen of their own; the overworld has no room for the font) and clean on the Color. Then (item 75):

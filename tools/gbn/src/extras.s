@@ -1887,7 +1887,8 @@ gs_on:      ds 1                            ; the Gold windows style (gs_load)
 
 section bank 107, $5A00                     ; (free space)
 ; ---- the Extras list (owner, 2026-11-29: the Bestiary's rewards): Sound Test, Bestiary, then the
-; Certificate once the Bestiary holds all 128 (CM_RAM), the Arena and the Boss Rush (BX6: ar_*)
+; Certificate once the Bestiary holds all 128 (cf_ok), the Arena once a save file is good and a monster is
+; met (ar_avail), the Boss Rush once a save file is good and Chaos is met (br_avail; BX6: ar_*)
 EX_IDS     = 5
 ex_menu2:   xor a
             ld [ex_cur], a
