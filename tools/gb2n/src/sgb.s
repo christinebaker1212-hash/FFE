@@ -21,12 +21,14 @@ section wram, $CDC0
 sgb_on:     ds 1
 sgb_qn:     ds 1
 sgb_qi:     ds 1
-sgb_gap:    ds 2            ; (frames when the last packet went out)
+sgb_gap:    ds 1            ; (tm_cnt when the last packet went out)
+tm_cnt:     ds 1            ; the music timer's ticks (snd.s timer_int: 60 a second, the LCD on or off)
 sgb_mode:   ds 1            ; what the palettes show: 1 menus, 2 a map (sgb_cur its combination), 3 battle
 sgb_cur:    ds 1
 sgb_arg:    ds 1
 sgb_tmp:    ds 1            ; (the mask mode)
 sgb_tk:     ds 1            ; frame waits / ticks still to pass before the next packet (0: free)
+sgb_atr:    ds 1            ; the last attributes sent: 0 the whole screen palette 0 (SG_ALL0), else other / unknown
 sgb_mk:     ds 1            ; the screen masked black (sgb_mask 2)
 
 section bank 0, $3E00
@@ -83,15 +85,20 @@ sgb_tick:   ld a, [sgb_on]
             and a
             ret z
             call sg_rdy
-            jr nc, .s
+            jr nc, sg_next
             ld a, [sgb_tk]                  ; (not yet: one tick counted)
             dec a
             ld [sgb_tk], a
             ret
-.s:         ld a, [sgb_qi]
+; the next queued packet out (none: nothing)
+sg_next:    ld a, [sgb_qi]
             ld hl, sgb_qn
             cp [hl]
-            ret nc
+            jr c, .q
+            xor a                           ; (none: the next may go at once, sgb_tk 0)
+            ld [sgb_tk], a
+            ret
+.q:
             inc a
             ld [sgb_qi], a
             dec a
@@ -100,67 +107,49 @@ sgb_tick:   ld a, [sgb_on]
             push hl
             ld l, a
             ld h, high(sgb_q)
-            call sgb_send
+            ld a, [hl]                      ; (ATTR_BLK: which one, sgb_atr)
+            cp $21
+            jr nz, .sd
+            push hl
+            inc hl
+            inc hl
+            inc hl
+            ld a, [hl+]                     ; (the palettes byte | the top row: 0 only for SG_ALL0)
+            inc hl
+            or [hl]
+            ld [sgb_atr], a
+            pop hl
+.sd:        call sgb_send
             pop hl
             jp sg_stamp
-; C: fewer than SGB_GAP V-Blanks since the last packet (the frame counter: time spent loading
-; counts too) and fewer than SGB_GAP ticks / frame waits (the count while interrupts are held, as
-; in the encounter transition); the LCD off: ready. Keeps BC, DE, HL
-sg_rdy:     ldh a, [rLCDC]
-            add a, a
-            ccf
-            ret nc
-            ld a, [sgb_tk]
+; C: not yet SGB_GAP + 1 music timer ticks since the last packet (time spent loading counts too, the
+; LCD on or off; + 1: the last one may have gone just before a tick) nor SGB_GAP ticks / frame waits
+; counted (sgb_tk: while interrupts are held, as in the encounter transition). Keeps BC, DE, HL
+sg_rdy:     ld a, [sgb_tk]
             and a
             ret z
-            push de
             push hl
-.rd:        ld a, [frames + 1]              ; (both bytes from one count: the handler may run
-            ld d, a                         ;   between the reads)
-            ld a, [frames]
-            ld e, a
-            ld a, [frames + 1]
-            cp d
-            jr nz, .rd
             ld hl, sgb_gap
-            ld a, e
+            ld a, [tm_cnt]
             sub [hl]
-            ld e, a
-            inc hl
-            ld a, d
-            sbc [hl]
-            jr nz, .y                       ; (256 frames or more)
-            ld a, e
-            cp SGB_GAP
-            jr .x
-.y:         and a
-.x:         pop hl
-            pop de
+            cp SGB_GAP + 1
+            pop hl
             ret
 ; the time of a packet sent (keeps BC, DE, HL)
 sg_stamp:   ld a, SGB_GAP
             ld [sgb_tk], a
-            push hl
-.rd:        ld a, [frames + 1]
-            ld h, a
-            ld a, [frames]
-            ld l, a
-            ld a, [frames + 1]
-            cp h
-            jr nz, .rd
-            ld a, l
+            ld a, [tm_cnt]
             ld [sgb_gap], a
-            ld a, h
-            ld [sgb_gap + 1], a
-            pop hl
             ret
 ; the queue's next packet now if its time has come, from long loads (keeps every register but F)
 sgb_pump:   push af
             ld a, [sgb_on]
             and a
             jr z, .x
+            call sg_rdy                     ; (only the timer: no tick counted, it may run often)
+            jr c, .x
             push hl
-            call sgb_tick
+            call sg_next
             pop hl
 .x:         pop af
             ret
@@ -256,12 +245,9 @@ sgb_detect: xor a
             ld [sgb_qn], a
             ld [sgb_qi], a
             ld [sgb_mode], a
-            ld [sgb_tk], a
-            ld a, low(-SGB_GAP)             ; (the first packet at once: as if sent SGB_GAP frames
-            ld [sgb_gap], a                 ;   before the counter's 0)
-            ld a, high(-SGB_GAP)
-            ld [sgb_gap + 1], a
-            xor a
+            ld [sgb_tk], a                  ; (0: the first packet at once)
+            inc a
+            ld [sgb_atr], a                 ; (the attributes unknown)
             ld b, 6
             call sgb_delay
             ld hl, SG_MLT2
@@ -420,8 +406,7 @@ sg_menu:    ld a, [sgb_mode]
             ld hl, SG_MENU
             ld de, SG_MENU
             call sg_pal01
-            ld hl, SG_ALL0
-            jp sg_put
+            jr sg_all0
 ; the combination ($FF the world)
 sg_map:     ld a, [sgb_arg]
             ld b, a
@@ -451,6 +436,11 @@ sg_map:     ld a, [sgb_arg]
 .w:         ld d, h
             ld e, l
             call sg_pal01
+; the whole screen palette 0 queued, unless the last attributes sent were those (sg_new dropped any
+; not sent yet: sgb_atr is what the Super Game Boy has)
+sg_all0:    ld a, [sgb_atr]
+            and a
+            ret z
             ld hl, SG_ALL0
             jp sg_put
 ; A = the battle: palette 0 its monsters' colours, 1 the menus' (the windows: rows 12-17)

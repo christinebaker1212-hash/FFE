@@ -179,7 +179,8 @@ vw_render:  ldh a, [ms_on]                  ; (another drawing: the screen no lo
             add hl, de
             ld a, [hl]
 .st:        ld [vw_id], a
-.row:       ld a, [vw_row]                  ; (the row's first tile kept)
+.row:       call sgb_pump                   ; (a Super Game Boy: the screen's packets meanwhile)
+            ld a, [vw_row]                  ; (the row's first tile kept)
             ld e, a
             ld d, 0
             ld hl, vw_rid

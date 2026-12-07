@@ -1386,4 +1386,18 @@ hidden door. Found and fixed:
   interrupts). Black frames measured from the picture: opening the main menu 40 -> 28, closing it 18 -> 6
   (world map 19 -> 7). Checked: boot, the intro battle, a field battle's transition and colours, strict
   checker 0 on Color / plain Game Boy / SGB.
+- **Super Game Boy packets by the music timer** (`sgb.s`): the V-Blank count stops while the LCD is off and froze
+  the queue through LCD-off loads; packets are now spaced by the music timer's ticks (`tm_cnt`, counted in
+  `timer_int`, LCD on or off; 5 ticks = at least 4 frames), or 4 frame waits while interrupts are held (the
+  encounter transition). Long loads send the next packet as soon as its time comes (`sgb_pump`: the main menu's
+  build rows, its snapshot copy, the field's put-back copy); the pump never counts frame waits. The all-palette-0
+  attribute packet is skipped when it is already in force (`sgb_atr`).
+- **Plain Game Boy / SGB menu snapshot copied with the LCD off** (`ol.s ms_loff`): once the screen is white /
+  masked (fade level 4), the main menu's tiles go back with the LCD off (switched off only inside V-Blank)
+  instead of in H-Blank bursts.
+- Black frames now: opening the main menu plain Game Boy 23 -> 21, SGB 28 -> 26 (from the picture), Color 13;
+  closing plain Game Boy 9, SGB 8 (mask, the map's colours, unmask: the SGB's 4-frame packet spacing is all that
+  is left), Color 7. Checked: strict checker 0 on Color / plain Game Boy / SGB, RAM map 0 overlaps, the menu tour
+  against the build before (Color 0 of 38 shots differ; plain Game Boy / SGB only people standing elsewhere after
+  the faster close), SGB boot and intro.
 - Next: the sub-screens, other transitions.

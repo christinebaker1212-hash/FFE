@@ -331,6 +331,26 @@ ms_roff:    xor a
             ld [$0000], a
             ret
 
+; the LCD off inside a V-Blank (Lot Check), waiting with interrupts on (the music's timer); nothing
+; if off already
+ms_loff:    ldh a, [rLCDC]
+            bit 7, a
+            ret z
+.v:         call wait_vbl
+            di
+            ldh a, [rLY]
+            cp 144
+            jr c, .n
+            cp 153
+            jr c, .ok
+.n:         ei
+            jr .v
+.ok:        ldh a, [rLCDC]
+            res 7, a
+            ldh [rLCDC], a
+            ei
+            ret
+
 ; scr_show, a main-menu drawing, the screen dark: put the snapshot back (a drawing with a fade), go on
 ; in place on it (no other drawing since the last one), or leave it out (ms_on 0)
 ms_pre:     xor a
@@ -438,13 +458,18 @@ ms_save:    call ms_ron
 ms_rest:    call ms_ron
             ldh a, [is_cgb]                 ; (the Color: all 224 tiles by H-Blank DMA, ids $00-$7F
             and a                           ;   now, $80-$DF after; the CPU meanwhile on the rest;
-            jr z, .t0                       ;   the ones not the snapshot's are unknown anyway)
+            jr z, .t00                      ;   the ones not the snapshot's are unknown anyway)
             ld a, high(MS_IMG)
             ld b, $10
             ld c, $7F
             call .dma
+            jr .t0
+.t00:       ld a, [fade_lv]                 ; (the plain Game Boy white, the Super Game Boy masked:
+            cp 4                            ;   the LCD off meanwhile, each tile copied at once
+            call nc, ms_loff                ;   instead of a few bytes an H-Blank)
 .t0:        ld c, 0                         ; tiles: each one the snapshot used
-.t:         push bc
+.t:         call sgb_pump                   ; (a Super Game Boy: the menus' packets meanwhile)
+            push bc
             ld a, c
             srl a
             srl a
@@ -620,6 +645,9 @@ ms_rest:    call ms_ron
             ldh a, [is_cgb]
             and a
             call nz, .dw
+            ldh a, [rLCDC]                  ; (on again: ms_loff)
+            set 7, a
+            ldh [rLCDC], a
             jp ms_roff
 .dma:       ldh [rHDMA1], a                 ; A = the source's high byte, B the VRAM offset's,
             xor a                           ;   C = blocks - 1: H-Blank DMA started
@@ -1454,6 +1482,7 @@ fs_rest:    xor a
             inc e
             jr nz, .c
             inc d
+            call sgb_pump                   ; (a Super Game Boy: the map's colours meanwhile)
             dec b
             jr nz, .c
             call fs_lon

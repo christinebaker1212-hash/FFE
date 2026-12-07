@@ -140,6 +140,8 @@ snd_init:   ld hl, snd_sh                   ; (the output layer's state; the dri
 timer_int:  ei                              ; (at once: the gradient's H-Blank handler must
             push af                         ;   not wait behind this one)
             push hl
+            ld hl, tm_cnt                   ; (the clock of the Super Game Boy's packets: sgb.s)
+            inc [hl]
             ld a, [tm_acc]
             ld hl, tm_frac
             add a, [hl]
