@@ -464,26 +464,11 @@ b_hand:     ld hl, oam_buf + 4 * 36
             ld a, b
             cp $FF
             jr nz, hand_put
-            xor a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl], a
-            ret
-; a hand's four sprites at HL (HL += 16), its tip at B, C
-hand_put:   ld de, hand_spr
+            ld b, 16
+            jp oam_clr
+; a hand's four sprites at HL (HL += 16), its tip at B, C (DE kept)
+hand_put:   push de
+            ld de, hand_spr
             ld a, 4
 .l:         push af
             ld a, [de]                      ; dy, dx, tile, attr
@@ -505,6 +490,7 @@ hand_put:   ld de, hand_spr
             pop af
             dec a
             jr nz, .l
+            pop de
             ret
 hand_spr:   db 0, 0, HAND_T + 0, 3 | 8
             db 8, 0, HAND_T + 2, 3 | 8
@@ -1027,93 +1013,69 @@ mem_hxy:    ld b, a
 ; one target: sprites 24-35 hidden (the hand is b_hand's)
 TH_M       = btl_spr + 20                   ; (the targets left to draw, the frame's half)
 TH_F       = btl_spr + 21
-ts_hands:   ld a, [BZ + $AD]
+ts_hands:   ld d, 8                         ; D: 8 monsters ($AD), 4 members ($AE)
+            ld a, [BZ + $AD]
             and a
-            jr nz, .mon
+            jr nz, .n
+            ld d, 4
             ld a, [BZ + $AE]
             and $F0
-            call .many
+.n:         ld c, a                         ; B = how many
+            ld b, 0
+.nb:        add a, a
+            jr nc, .nz
+            inc b
+.nz:        and a
+            jr nz, .nb
+            ld a, b
+            cp 2
             jr c, ts_hoff
-            ld [TH_M], a
-            ld hl, oam_buf + 4 * 24
-            ld e, 0
-.cl:        ld a, [TH_M]
-            add a, a
-            ld [TH_M], a
-            jr nc, .cn
-            push hl
-            push de
-            ld a, e
-            call mem_hxy
-            pop de
-            pop hl
-            call hand_put
-.cn:        inc e
-            ld a, e
-            cp 4
-            jr nz, .cl
-            jr .rest
-.mon:       call .many
-            jr c, ts_hoff
-            ld [TH_M], a
-            ld a, d
             cp 5
-            jr c, .m4
+            ld a, c
+            jr c, .h4
             ld hl, TH_F
             inc [hl]
             bit 0, [hl]
-            ld a, [TH_M]
-            jr z, .lo
-            and $0F
-            jr .m3
-.lo:        and $F0
-.m3:        ld [TH_M], a
-.m4:        ld a, [btl_tgt]
+            ld c, $F0
+            jr z, .hf
+            ld c, $0F
+.hf:        and c
+.h4:        ld [TH_M], a
+            ld a, [btl_tgt]
             push af
             ld hl, oam_buf + 4 * 24
             ld e, 0
-.ml:        ld a, [TH_M]
+.l:         ld a, [TH_M]
             add a, a
             ld [TH_M], a
-            jr nc, .mn
+            jr nc, .x
             push hl
             push de
             ld a, e
+            bit 3, d
+            jr z, .c
             ld [btl_tgt], a
             call mon_cursor
-            pop de
+            jr .p
+.c:         call mem_hxy
+.p:         pop de
             pop hl
             call hand_put
-.mn:        inc e
+.x:         inc e
             ld a, e
-            cp 8
-            jr nz, .ml
+            cp d
+            jr nz, .l
             pop af
             ld [btl_tgt], a
-.rest:      ld a, l                         ; (the sprites left over hidden)
+.r:         ld a, l                         ; (the sprites left over hidden)
             cp low(oam_buf + 4 * 40)
             ret z
             xor a
             ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            ld [hl+], a
-            jr .rest
-; A = the mask: D = its bits; carry if fewer than two (A kept)
-.many:      ld c, a
-            ld d, 0
-.mb:        add a, a
-            jr nc, .mz
-            inc d
-.mz:        and a
-            jr nz, .mb
-            ld a, d
-            cp 2
-            ld a, c
-            ret
+            jr .r
 ts_hoff:    ld hl, oam_buf + 4 * 24         ; sprites 24-35 hidden
-            xor a
             ld b, 12 * 4
+oam_clr:    xor a                           ; B bytes at HL cleared
 .h:         ld [hl+], a
             dec b
             jr nz, .h
@@ -1210,18 +1172,24 @@ tg_key:     ld b, a
             ld hl, btl_str
             jp bv_put
 
-; 32/9B8C: the input; groups refused unless $B3
+; 32/9B8C: the input; groups refused unless $B3 (the place kept on the stack, as FF3's: ts_free's
+; num_xy uses btl_tmp)
 ts_input:   ld a, [BZ + $AD]
-            ld [btl_tmp], a
+            ld h, a
             ld a, [BZ + $AE]
-            ld [btl_tmp + 1], a
+            ld l, a
+            push hl
             ld a, [BZ + $AF]
-            ld [btl_tmp + 2], a
+            ld d, a
             ld a, [BZ + $B0]
-            ld [btl_tmp + 3], a
+            ld e, a
+            push de
             ld a, [BZ + $B1]
-            ld [btl_tmp2], a
+            push af
             call ts_key
+            pop bc                          ; B = $B1, D / E = $AF / $B0, H / L = $AD / $AE
+            pop de
+            pop hl
             ld a, [BZ + $B3]
             and a
             ret nz
@@ -1230,16 +1198,16 @@ ts_input:   ld a, [BZ + $AD]
             ret z
             and a
             ret z
-            ld a, [btl_tmp2]
+            ld a, b
             ld [BZ + $B1], a
-            ld a, [btl_tmp + 3]
-            ld [BZ + $B0], a
-            ld a, [btl_tmp + 2]
+            ld a, d
             ld [BZ + $AF], a
-            ld a, [btl_tmp + 1]
-            ld [BZ + $AE], a
-            ld a, [btl_tmp]
+            ld a, e
+            ld [BZ + $B0], a
+            ld a, h
             ld [BZ + $AD], a
+            ld a, l
+            ld [BZ + $AE], a
             ret
 
 ; 32/9BCD (one button alone)

@@ -1428,3 +1428,19 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   list, back to Extras); the Boss Rush (a loss to the Two-Headed Dragon; a clear with the time kept, a slower clear
   leaving it). Found on the way: the first version of the entrance hold clobbered A before `do_act`, so New Game's
   entrance ran as an exit (back to the world map); fixed before release.
+
+### 2026-12-07 (later), one target or all (owner: "pressing left on the furthest enemy, or right on the party")
+- **FF3's left / right in target selection** (32/9C34, 9C3F): in a normal battle Right is 9CDC (on past the
+  monsters to a member, on a member all members) and Left is 9C80 (on a member back to the monsters, past the
+  furthest monster all the monsters); a back attack swaps them. Ours had them the wrong way round on the monster
+  side (patched on the member side), and FF1's free targeting (`ts_free`) kept the place when nothing lay that
+  way, so the switch to all monsters never ran. Now `ts_free`, with no monster in the pressed direction, takes FF3's
+  edge: towards the party a member, away from it all monsters (`ts_allm`). As in FF3, an action that does not
+  allow groups ($B3 bit 0 clear: Fight, single-target spells and items) refuses the switch and keeps its target.
+- **A hand on every target** when several are chosen (all monsters, all of a kind, all members): sprites 24-39 hold
+  four hands, steady; five to eight monsters show FF3's halves, slots 0-3 and 4-7, on alternate frames (32/9A93; the
+  sprite budget is four hands). At most 6 sprites on a line. `btlui.s ts_hands`.
+- Fixed with it: `ts_input` kept the place to restore in `btl_tmp`, which `ts_free`'s `num_xy` uses, so a refused
+  switch left garbage targets; it now keeps them on the stack, as FF3's PHA / PLA.
+- Checked in SameBoy (a Red Mage with every spell, forced battles 0 and 3): Fira left past the last goblin to All
+  and back, right to a member and to all members and back; Break and Fight refusing both; six monsters alternating.

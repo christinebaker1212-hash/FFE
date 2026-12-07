@@ -297,6 +297,9 @@ full pace on the world maps (waits only at an entrance stepped onto and when boa
 party's tile after a vehicle; airships cast FF3's shadow and lift off / land / dive / surface with FF3's animations;
 Arena and Boss Rush in Extras with FF1's unlock rules (best time kept in cart RAM); chest messages "was a / was an /
 were / was" by each item's class (`chestgr.py`). Release ROM sent. Details: `docs/ff3-native.md`.
+FF3, 2026-12-07 (owner): one target or all as FF3 (32/9C34): Left past the furthest monster all monsters, Right on a
+member all members (refused for single-target actions), a hand on every target (five or more monsters: FF3's halves
+on alternate frames); a refused switch no longer leaves garbage targets. Release ROM sent. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
