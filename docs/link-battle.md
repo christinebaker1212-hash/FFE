@@ -1,8 +1,9 @@
 # Link Battle: cross-game multiplayer for FF1, FF2 and FF3 on Game Boy — design spec
 
 Status: **draft for the owner's approval** (2026-12-07). Nothing here is built yet. Mock-ups:
-`docs/link-battle/mockups/` (made by `tools/link/mockups.py`). The figures in them are
-placeholders: the build will use each game's own sprites from the user's ROMs.
+made by `tools/link/mockups.py`. With the ROMs in `roms/` they show the games' own battle
+sprites (`tools/link/sprites.py`) and go to `build/link-mockups/` (not committed: game graphics);
+without them, stand-in figures, in `docs/link-battle/mockups/`.
 
 "Link Battle" is a working name.
 
@@ -33,7 +34,7 @@ late-game party feels.
 | R5 | Bring the save file's party, or one fully custom party (own game only: owner, 2026-12-07) | Sections 5 and 8 |
 | R6 | Loosely balanced to FF3's standard | Section 7 |
 | R7 | Sprites of all three games in the battle | Section 9 |
-| R8 | A battle system of its own, with its own animations, using all three games' graphics sparingly | Section 6 |
+| R8 | One unified battle system **akin to FF4's, without the ATB**, in the **true side view** (owner, 2026-12-07; replaces the first wording, "a system of its own"), using all three games' graphics sparingly | Section 6 |
 | R9 | Unlocked before a new game has begun | Section 10 |
 
 Also decided by the owner on 2026-12-07: every build needs **both** NES ROMs (FF I・II and FF III).
@@ -134,7 +135,7 @@ once, both drop back and draw new intervals.
 - Packet: `$A5 type seq len payload[0..64] crc16`. ACK / NAK, up to 8 resends, then
   "Link lost" (m16). Nothing waits on a timer measured in CPU time; timeouts count frames.
 - Throughput: about 1 KB per second at 8192 Hz. A party record (section 5, about 300 bytes)
-  takes under half a second. A round's orders (about 24 bytes) are not noticeable.
+  takes under half a second. A command (about 8 bytes) is not noticeable.
 
 ### 4.4 Session
 
@@ -144,19 +145,19 @@ once, both drop back and draw new intervals.
 | 2 | RULE | the leader's rule: level cap, round limit (section 6.7); the follower shows it and accepts or leaves |
 | 3 | PARTY | each side's Universal Party Record, in chunks |
 | 4 | READY | both pressed A on the versus screen (m10) |
-| 5 | ROUND (repeated) | the four orders of the side, plus the CRC-32 of the battle state after the last round |
+| 5 | TURN (repeated) | the command of the member whose turn it is (sent by its owner), plus the CRC-32 of the battle state before it |
 | 6 | RESULT | win / loss / draw, kept in each cartridge's record |
 
 ### 4.5 Determinism
 
 Both cartridges run the same battle code on the same inputs, so they compute the same battle.
-Only orders cross the cable.
+Only the players' commands cross the cable.
 
 - The seed is a mix of both halves, and the RNG is the module's own 32-bit xorshift (no game's RNG
   table).
 - Integer arithmetic only. Nothing in the battle reads timers, LY, frame counts or the model.
   Animations may look different per model, but the battle state never does.
-- Each ROUND carries the state CRC. A mismatch is a bug: the battle ends as no contest and both
+- Each TURN carries the state CRC. A mismatch is a bug: the battle ends as no contest and both
   sides keep the round number for the report.
 
 ## 5. The Universal Party Record (UPR)
@@ -175,80 +176,96 @@ module's tables.
 Total about 320 bytes. The adapter's save reader fills it for files 1-3. Custom parties are
 stored as UPRs in cart RAM.
 
-## 6. The battle system (R8): draft rules
+## 6. The battle system (R8): FF4's style, turn based
 
-Only the arrangement and the rules below are new. Its own pieces are simultaneous orders, a
-visible resolution strip, Stance and Focus, none of which FF1-3 have in this form. None of the
-three games' turn structure, rows or MP or charge systems is used as is.
+Owner, 2026-12-07: **a single, unified battle system akin to FF4's, without the ATB, in the true
+side view.** It borrows FF4's look and flow, not its real-time gauge, and uses no game's code.
 
-### 6.1 Arena and layout
+### 6.1 The screen (mock-ups m11-m13)
 
-Two parties of four face each other: the rival above, facing down, and you below, seen from
-behind (layout A, m11-m12). The figures are the games' 16 x 16 field sprites. Those have front and
-back frames for every class and job, and all eight fit the hardware: 8 objects on any line
-(8 x 16 mode), under the limit of 10. Layout C (m13) adds a close-up band with the two acting
-members' own battle sprites for each action. Layout B (m14) is the games' side view, for
-comparison. **The owner picks one** (Q1).
+- **Side view.** The rival's party stands on the left, facing right; their own battle sprites
+  are mirrored. Your party stands on the right, facing left, as in all three games. Each
+  side stands in two rows, front and back, staggered as in FF4.
+- **Every figure is its game's own battle sprite** (16 x 24, every pose): FF1's classes, FF2's
+  characters and guests, FF3's jobs. Weapons swing with their own game's weapon sprites.
+- **The window at the bottom**, as FF4 lays it out: the active member's commands on the left,
+  the party's names and HP on the right. Only the four commands of the member whose turn it is
+  are shown.
+- Sprites per line: at most one figure per side on any line (the rows are staggered), plus
+  a weapon and the numbers. That is well under the hardware's 10.
 
-### 6.2 A round
+### 6.2 Turns (no ATB)
 
-1. **Orders, both players at once.** Each player gives their four members one order each:
-   Attack, Signature, Magic, Item or Guard, with a target, plus a Stance (6.4). Nobody waits
-   through the other side's turns. The top line shows when the rival is done (m11). An optional
-   order timer is part of the rule (Q7).
-2. **Resolution.** When both sides are locked in, all eight actions run in the order of the
-   strip (m12). The order is speed plus a small roll, minus the order's weight. Guard always goes
-   first, quick items and attacks come early, big spells late.
-3. **End of round.** Statuses tick (poison, regen) and Focus rises (6.5).
+- Each round, all eight members act once, in order of Agility plus a small roll. The order
+  is never shown.
+- **The player picks a member's command when that member's turn comes**, as in FF4. The member
+  steps forward and its command window opens. On the other cartridge the top line reads "Rival
+  is choosing". Nothing runs in real time, so nobody is rushed. An optional time limit per
+  choice is part of the rule (Q7).
+- **Cast times, FF4's way:** a spell chosen on a member's turn can go off later in the same
+  round. Each spell's delay moves it down the order, and the caster shows its casting pose
+  until then. A hit on the caster does not interrupt the spell (to tune).
+- Defend and Row are instant, from the left side of the command window as in FF4.
 
-### 6.3 Orders
+### 6.3 Commands
 
-| Order | Effect |
+| Command | Effect |
 |---|---|
-| Attack | One strike with the equipped weapon (both hands where the game allows it). Its power includes the member's mastery (FF1 level-based hits, FF2 weapon skill, FF3 job level), shown as one blow, not a string of hits |
-| Signature | The member's special: FF3 job commands (table below); FF1 and FF2 members are an open question (Q4) |
-| Magic | A known spell, paid in Focus |
-| Item | An item from the party pack (FF1, FF3), the member's own two slots (FF2), or equipment that casts a spell when used (FF1 and others) |
-| Guard | Damage taken halved this round, +2 Focus, resolves first |
+| Fight | Strike with the equipped weapon(s). Its power includes the member's mastery (FF1 level-based hits, FF2 weapon skill, FF3 job level), shown FF4-style as one swing with one number |
+| Special | The member's own command: FF3 job commands (table below); FF1 and FF2 members are an open question (Q4) |
+| Magic | Known spells in the game's own groups (White / Black / Summon in FF3; FF1's and FF2's lists), paid in MP |
+| Item | The party pack (FF1, FF3), the member's own two slots (FF2), or equipment that casts a spell when used |
+| Defend / Row | Left on the command window: Defend halves damage until the member's next turn; Row swaps front and back |
 
-FF3's job commands as Signatures (first draft):
+FF3's job commands (first draft):
 
 | Command (project names) | In the Link Battle |
 |---|---|
-| Jump (Dragon Knight) | Leaves the arena this round, cannot be targeted, lands first next round for x2 |
+| Jump (Dragon Knight) | Leaves the screen and cannot be targeted, lands on its next turn for x2 |
 | Steal (Thief) | Takes one item from the rival's pack for this battle |
-| See Through (Scholar) | Shows a rival's HP, Focus, weak points and status for the rest of the battle |
-| Terrain (Geomancer) | An elemental strike chosen by the round number (the arena "shifts") |
-| Charge (Karateka) | Stores power: the next Attack x2 (x3 after two Charges) |
+| See Through (Scholar) | Shows a rival's HP, MP, weak points and status for the rest of the battle |
+| Terrain (Geomancer) | An elemental strike chosen by the round number |
+| Charge (Karateka) | The next Fight x2 (x3 after two Charges) |
 | Throw (Ninja) | Throws a weapon or shuriken from the pack: strong, cannot miss |
 | Sing / Scare / Cheer (Bard) | Party-wide buff or rival-wide debuff for 3 rounds |
-| Summons (Illusionist, Summoner, Sage) | Under Magic: big area spells at a high Focus cost |
-| Bolt (any) | Not offered: there is no escape in a duel. "Yield" in the order menu gives up |
+| Summons (Illusionist, Summoner, Sage) | Under Magic, as in FF3 |
+| Bolt (any) | Not offered: there is no escape in a duel. Yield (under Item) gives up |
 
-### 6.4 Stance (new)
+### 6.4 What a turn looks like (FF4's presentation)
 
-Each member's order carries a Stance: **Press** (deals x1.25, takes x1.25) or **Hold** (deals
-x0.8, takes x0.8). It is chosen with SELECT while ordering and shown in the order window (m11).
-It replaces rows: FF1 has none, FF2 and FF3 do.
+1. The active member steps forward out of its row.
+2. **Fight:** the attack pose, the weapon's own sprite swinging, a hit flash on the target, and the
+   damage number bouncing above it (FF4's bounce). The target shows its hurt pose.
+3. **Magic:** the casting pose and glow, the spell's name in a box at the top, then the effect over
+   the target or targets, then the numbers.
+4. The member steps back. KO'd members lie down in their game's own KO pose; low HP shows
+   the kneeling pose.
 
-### 6.5 Focus (new): the one magic resource
+Effects are space-saving: the spell graphics of all three games are sorted into families
+(fire, ice, bolt, holy, dark, cure, status, summons) and each family has one animation,
+recoloured per element and tier.
 
-- FF1 and FF3 count charges per spell level. FF2 counts MP. In the battle, all of these become
-  **Focus**, a pool per member.
-- Starting Focus is the member's magic capacity on FF3's scale (section 7). For FF1/FF3 that
-  is the sum of charges, weighted by spell level; for FF2 it is MP.
-- A spell costs Focus by its tier, the same table for every game.
-- Focus regenerates +1 each round and +2 more on Guard, so a long battle never runs dry entirely
-  and spellcasters stay in it.
+### 6.5 MP: one magic resource, as FF4
 
-### 6.6 Effects that need a rule in a duel
+- FF2 counts MP; FF1 and FF3 count charges per spell level. In the battle, every member
+  has one MP pool, as in FF4.
+- FF2's MP is put on the common scale (section 7). FF1/FF3 charges become MP: each level's
+  charges times that level's cost, summed.
+- Each spell costs MP by its tier, from one table for all three games.
+
+### 6.6 Rows
+
+Back row: physical damage dealt and taken with melee weapons is halved; bows, spells and Throw
+are not affected. FF1 has no rows, so its members get them here like everyone else.
+
+### 6.7 Effects that need a rule in a duel
 
 Instant death and petrification (FF1 Death, Kill, Break; FF2 Death, Break, Toad; FF3 Death,
-Break, Toad and the like) can end a duel in one round. Draft: these keep their effect, but
-their success chance is capped (25%) and set against the target's Will, so they are a gamble,
-not a sure win (Q3). Escape, Teleport and Warp spells are not offered.
+Break, Toad and the like) could end a duel in one turn. Draft: these keep their effect, but
+their success chance is capped (25%) and set against the target's magic defence (Q3).
+Escape, Teleport and Warp spells are not offered.
 
-### 6.7 The rule (agreed before each battle)
+### 6.8 The rule (agreed before each battle)
 
 - **Level cap:** the Universal level limit (30 / 50 / 70 / 99). A member above it is scaled down
   for this battle only; nothing is saved.
@@ -256,7 +273,7 @@ not a sure win (Q3). Escape, Teleport and Warp spells are not offered.
   total HP left wins; equal shares are a draw.
 - The leading cartridge's rule applies, and it is shown to both before READY (m10).
 
-### 6.8 Results
+### 6.9 Results
 
 Win, loss or draw is shown with a few numbers (m15). Each cartridge keeps a record per rival
 game in cart RAM. Battles change nothing in the save files: no EXP, items or gil.
@@ -274,7 +291,7 @@ game's own scale" and then put at the same point on FF3's.
 | Magic | charges, 8 levels, max 9 | MP 999, spell levels 1-16 | charges, 8 levels, max 9 |
 | Mastery | hits grow with level / class | weapon skills 1-16 | job level 1-99 |
 
-**Method.** For every battle number (HP, Power, Hit, Guard, Evade, Magic, Will, Speed, Focus), each
+**Method.** For every battle number (HP, MP, Attack, Hit, Defence, Evade, Magic, Magic Defence, Agility), each
 game has a piecewise-linear map onto FF3's value. It has three anchors:
 
 1. **Start:** a new party of that game maps to a new FF3 party.
@@ -306,7 +323,7 @@ for every spell of the three games.
 
 | Game | Pages |
 |---|---|
-| FF1 | Basic (class: all 12, the promoted included; name; level 1-50; max HP; Str / Agi / Int / Vit / Luck) · Equipment (weapon + 4 armour, only what the class may equip; equipment with a use-spell shows it, m05) · Magic (8 levels, 3 of 4 spells per level as in FF1, charges 1-9 per level, m06) · Items (potions) |
+| FF1 | Basic (class: all 12, the promoted included; name; level 1-50; max HP; Str / Agi / Int / Vit / Luck) · Equipment (weapon + 4 armour, only what the class may equip; equipment with a use-spell shows it, m05) · Magic (8 levels, 3 of 4 spells per level as in FF1, charges 1-9 per level, which become MP, m06) · Items (potions) |
 | FF2 | Basic (name; max HP / MP; the six stats) · Equipment · Weapon skills (8 x 1-16, m07) · Magic (up to 16 spells, each level 1-16) · Battle items (2 slots each). The fourth member is chosen from Minwu, Josef, Gordon, Leila, Richard and Leon (m03) |
 | FF3 | Job (all 22 from the start; job level 1-99; level 1-99; stats, m08) · Equipment (hands, head, body, arms; job rules) · Magic (spells the job can cast, charges per level) · Items (the party pack) |
 
@@ -318,27 +335,24 @@ for every spell of the three games.
 
 ## 9. Graphics and space (R7, R8)
 
-- **Sprites from all three games** come from the user's ROMs at build time. For each class,
-  job, character and guest the module stores: field sprites (front and back, 2 frames each,
-  16 x 16) for the arena, the 8 x 8 heads for the order strip, and the battle sprite poses
-  (16 x 24) for layout C. The plain Game Boy gets pre-shaded copies made by the build (the
-  method the FF1/FF2 ports already use), so FF3's figures show on a DMG facing an FF1 cartridge.
-- **Animations of its own, from shared tiles.** One small set of effect tiles is drawn from all
-  three games' spell and weapon effects: flame, ice, bolt, light, dark, slash, impact, sparkle.
-  It is recoloured per element and animated by our own motion scripts (paths, scaling by tile
-  choice, raster wobble where the FF1 port's `fx.s` already does it). Every spell family uses
-  these few tiles instead of carrying each game's full animation set.
+- **Sprites from all three games** come from the user's ROMs at build time
+  (`tools/link/sprites.py` reads them, the same places the native ports read): FF1's 12 class
+  sets (32 tiles each), FF2's character and guest sets (32 tiles each), FF3's job sets (42 tiles
+  each), each with its game's palettes. The weapon sprites and spell graphics come from the same
+  ROMs. The plain Game Boy gets pre-shaded copies made by the build, as the ports already do, so
+  FF3's figures show on a DMG facing an FF1 cartridge.
+- **Space-saving effects:** one shared set of effect tiles per spell family, taken from the three
+  games' spell graphics, recoloured per element (section 6.4), instead of each game's full sets.
 - **Windows and font:** the mock-ups show one universal look, with the project's own font. The
   other choice is each player seeing their own game's window frame and font, which the module can
   hold all three of (Q2).
 - **Budget (estimates, to be measured):**
-  - ROM: code 60-100 KB, sprites ~250 KB with DMG copies, effects ~30 KB, tables and names
-    ~70 KB; under 512 KB, which is 32 banks.
+  - ROM: code 60-100 KB, battle sprites ~30 KB (+ ~30 KB pre-shaded DMG copies), weapons and
+    effects ~40 KB, tables and names ~70 KB; under 512 KB, which is 32 banks.
   - Work RAM: under 8 KB (battle state ~1 KB, two UPRs, buffers).
-  - VRAM (DMG, 384 tiles): font ~96, windows ~12, stage ~24, 8 figures x 2 frames ~64, heads 8,
-    effects ~48, close-up ~24.
+  - VRAM (DMG, 384 tiles): font ~96, windows ~12, backdrop ~32, 8 figures x 6 tiles for the shown
+    pose (swapped per pose) 48, weapons ~16, effects ~64, numbers ~12.
   - Cart RAM: ~1.5 KB (3 custom parties, records).
-  - Sprites per line: 8 of 10 in the arena. The mock-up script checks this on every screen.
 
 ## 10. Before a new game (R9), title and cart RAM
 
@@ -383,12 +397,12 @@ for every spell of the three games.
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q1 | Battle layout A (arena, field figures), B (side view) or C (A + close-up band)? | C: own identity, every game's battle sprites still seen, fits the DMG |
+| Q1 | Battle layout | **Decided (owner, 2026-12-07): the true side view, FF4-style turns without the ATB** |
 | Q2 | One universal window look, or each player's own game's frame and font? | Universal: the mode reads as its own system |
 | Q3 | Instant death and petrification in a duel: capped chance (draft), off, or as in the games? | Capped |
-| Q4 | Give FF1 and FF2 members a Signature (from FF1 class / FF2 best weapon skill), so FF3's job commands aren't a free edge? | Yes; drafts for approval before L6 |
+| Q4 | Give FF1 and FF2 members a Special command (from the FF1 class / the FF2 character), as every FF4 character has one, so FF3's job commands aren't a free edge? | Yes; drafts for approval before L6 |
 | Q5 | Default rule: level cap 99, 30 rounds? | Yes |
 | Q6 | Link battles use the original games' data, so a game thread's rebalancing doesn't reach them unless brought into the module | Yes (it is what keeps R2) |
-| Q7 | Order timer per round (off / 30 s / 60 s)? | Off by default, in the rule |
+| Q7 | Time limit per choice (off / 15 s / 30 s)? | Off by default, in the rule |
 | Q8 | At L7: copy `tools/link/` into the three game branches and add the ownership line to their `CLAUDE.md` | Yes, when we get there |
 | Q9 | If 32 common free banks can't be found: all three to 8 MB ROMs? | Yes |

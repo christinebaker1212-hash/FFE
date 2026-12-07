@@ -12,6 +12,7 @@ import os, sys
 from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import latin_font as LF
 
 W, H, SCALE = 160, 144, 3
@@ -86,15 +87,31 @@ def figure(kind, head):
 
 
 # ---- example parties (names from the translation; classes / jobs are the games' own) ----
-def M(name, cls, colour, head='hair', lv=0, hp=0, fp=0, st=''):
-    return dict(name=name, cls=cls, col=colour, head=head, lv=lv, hp=hp, fp=fp, st=st)
+def M(name, cls, colour, head='hair', lv=0, hp=0, fp=0, st='', src=None):
+    return dict(name=name, cls=cls, col=colour, head=head, lv=lv, hp=hp, fp=fp, st=st, src=src)
 
-FF1_PARTY = [M('Kirin', 'Knight', 'red', 'hair', 50, 4310, 0), M('Sora', 'Ninja', 'green', 'hood', 50, 3880, 6),
-             M('Tetsu', 'Super Monk', 'orange', 'hair', 50, 4980, 0), M('Yuki', 'White Wizard', 'white', 'hat', 50, 2940, 22)]
-FF2_PARTY = [M('Firion', 'Firion', 'navy', 'hair', 0, 6120, 9), M('Maria', 'Maria', 'purple', 'hair', 0, 4870, 18),
-             M('Guy', 'Guy', 'brown', 'hair', 0, 7400, 4), M('Minwu', 'Minwu (guest)', 'white', 'hood', 0, 4100, 24)]
-FF3_PARTY = [M('Luneth', 'Dragon Knight', 'blue', 'hair', 62, 5210, 4), M('Arc', 'Sage', 'crimson', 'hat', 62, 3460, 26),
-             M('Refia', 'Ninja', 'teal', 'hood', 62, 4790, 3), M('Ingus', 'Viking', 'gold', 'hair', 62, 6300, 0)]
+# FF1 classes 0-11 (Warrior .. Black Wizard), FF3 jobs 0-21 (Onion Knight .. Ninja), FF2 ids as the save
+# record's character id (0 Firion, 1 Maria, 2 Guy, then the guests: to be confirmed on the contact sheet)
+
+FF1_PARTY = [M('Kirin', 'Knight', 'red', 'hair', 50, 4310, 0, src=(1, 6, 0)),
+             M('Sora', 'Ninja', 'green', 'hood', 50, 3880, 60, src=(1, 7, 0)),
+             M('Tetsu', 'Super Monk', 'orange', 'hair', 50, 4980, 0, src=(1, 8, 0)),
+             M('Yuki', 'White Wizard', 'white', 'hat', 50, 2940, 220, src=(1, 10, 0))]
+FF2_PARTY = [M('Firion', 'Firion', 'navy', 'hair', 0, 6120, 90, src=(2, 0, 0)),
+             M('Maria', 'Maria', 'purple', 'hair', 0, 4870, 410, src=(2, 1, 0)),
+             M('Guy', 'Guy', 'brown', 'hair', 0, 7400, 40, src=(2, 2, 0)),
+             M('Minwu', 'Minwu (guest)', 'white', 'hood', 0, 4100, 520, src=(2, 3, 0))]
+FF3_PARTY = [M('Luneth', 'Dragon Knight', 'blue', 'hair', 62, 5210, 40, src=(3, 11, 0)),
+             M('Arc', 'Sage', 'crimson', 'hat', 62, 3460, 380, src=(3, 20, 1)),
+             M('Refia', 'Ninja', 'teal', 'hood', 62, 4790, 30, src=(3, 21, 2)),
+             M('Ingus', 'Viking', 'gold', 'hair', 62, 6300, 0, src=(3, 12, 3))]
+
+# poses inside each game's set (index into its pose table) and the tile order of a pose:
+# checked by eye on tools/link/sprites.py's contact sheets
+POSE = {1: dict(stand=0, attack=2, cast=3, hurt=4, order='rows'),
+        2: dict(stand=0, attack=1, cast=4, hurt=2, order='rows'),
+        3: dict(stand=0, attack=2, cast=4, hurt=5, order='rows')}
+ROMS = None          # tools/link/sprites.Roms when the user's ROMs are in roms/
 
 
 # ---- the screen ----------------------------------------------------------------------------
@@ -196,6 +213,27 @@ class Screen:
         body = m['col'] if self.mode == 'cgb' else ('rival' if rival else m['col'])
         self.sprite(figure(kind, m['head']), x, y, body, flip)
 
+    def pic(self, m, x, y, pose='stand', flip=False, rival=False):
+        """member m's battle picture (16 x 24): the game's own sprite from the ROM, else the stand-in"""
+        if ROMS is not None and m.get('src'):
+            g, i, mem = m['src']
+            P = POSE[g]
+            im = ROMS.picture(g, i, P[pose], member=mem, order=P['order'], flip=flip)
+            for yy in range(24):
+                for xx in range(16):
+                    r, gg, b, a = im.getpixel((xx, yy))
+                    if a:
+                        c = (r, gg, b)
+                        if self.mode == 'dmg':
+                            l = 0.299 * r + 0.587 * gg + 0.114 * b
+                            c = S3 if l < 50 else S2 if l < 120 else S1 if l < 190 else S0
+                        self.px(x + xx, y + yy, c)
+            self.objs.append((x, y, 16, 24))
+            return
+        kind = 'act' if pose == 'attack' else 'side'
+        body = m['col'] if self.mode == 'cgb' else ('rival' if rival else m['col'])
+        self.sprite(figure(kind, m['head']), x, y, body, flip=flip)
+
     def head(self, m, x, y, rival=False, count=False):
         body = m['col'] if self.mode == 'cgb' else ('rival' if rival else m['col'])
         self.sprite(HEAD, x, y, body, count=count)
@@ -266,7 +304,7 @@ def m02(s):
     s.win(0, 9, 20, 9)
     for i, m in enumerate(FF1_PARTY):
         cx, cy = 1 + (i % 2) * 9, 10 + (i // 2) * 3
-        s.fig(m, 'front', cx * 8, cy * 8)
+        s.pic(m, cx * 8, cy * 8 - 4)
         s.text(cx + 2, cy, m['name']); s.text(cx + 2, cy + 1, 'Lv%d' % m['lv'], s.p['dim'])
     s.text(1, 16, 'Played 12:41', s.p['dim'])
 
@@ -279,7 +317,7 @@ def m03(s):
     s.win(0, 1, 20, 13)
     for i, m in enumerate(FF2_PARTY):
         y = 2 + i * 3
-        s.fig(m, 'front', 16, y * 8 + 2)
+        s.pic(m, 16, y * 8 - 2)
         s.text(5, y, m['name'])
         if i == 3:
             s.text(5, y + 1, 'Guest', s.p['dim']); s.text(11, y + 1, '<Minwu>', s.p['hi'])
@@ -308,7 +346,7 @@ def m04(s):
             ('Int', '19'), ('Vit', '64'), ('Luck', '33')]
     for i, (a, b) in enumerate(rows):
         s.text(2, 4 + i, a, s.p['dim']); s.text(9, 4 + i, b)
-    s.fig(FF1_PARTY[0], 'front', 128, 64)
+    s.pic(FF1_PARTY[0], 128, 60)
     s.text(1, 12, 'Battle Lv99 HP4310', s.p['good'])
     editor_foot(s)
 
@@ -373,7 +411,7 @@ def m07(s):
 
 @screen('m08', 'Member editor, page 1: job (FF3)',
         "All 22 jobs from the start, job level 1-99, level 1-99, the stats by hand within FF3's caps. The "
-        "job's own command (Jump here) becomes this member's Signature order in the battle.")
+        "job's own command (Jump here) is this member's Special command in the battle.")
 def m08(s):
     head_line(s, 'Luneth', '1 Job', '1/4')
     s.win(0, 1, 20, 13)
@@ -383,8 +421,8 @@ def m08(s):
             ('Sta', '70'), ('Int', '22'), ('Spr', '30')]
     for i, (a, b) in enumerate(rows):
         s.text(2, 4 + i, a, s.p['dim']); s.text(9, 4 + i, b)
-    s.fig(FF3_PARTY[0], 'front', 128, 64)
-    s.text(1, 12, 'Signature: Jump', s.p['good'])
+    s.pic(FF3_PARTY[0], 128, 60)
+    s.text(1, 12, 'Special: Jump', s.p['good'])
     editor_foot(s)
 
 
@@ -400,122 +438,119 @@ def m09(s):
     s.win(0, 11, 20, 7)
     s.text(1, 12, 'Party: Custom A', s.p['dim'])
     for i, m in enumerate(FF1_PARTY):
-        s.fig(m, 'front', 16 + i * 36, 13 * 8 + 2)
+        s.pic(m, 16 + i * 36, 13 * 8 - 2)
     s.text(1, 16, 'B: back', s.p['dim'])
 
 
 @screen('m10', 'Versus: both parties and the rule',
-        "Each side sees its own party below and the rival above, with the rival's game. The version check "
-        "has already passed. The rule (level cap, round limit) is the one the first cartridge to connect "
-        "had set, shown to both before either accepts.")
+        "The rival on the left, you on the right, as in the battle. The rival's game and level are shown and "
+        "the version check has already passed. The rule (level cap, round limit) is the leading cartridge's, "
+        "shown to both before either accepts.")
 def m10(s):
     s.stage(0, 18)
-    s.win(0, 0, 20, 5)
-    s.text(1, 1, 'RIVAL  FF3  Lv62', s.p['hi'])
-    s.text(1, 2, 'Luneth  Arc', None); s.text(1, 3, 'Refia   Ingus', None)
+    s.win(0, 0, 10, 4); s.win(10, 0, 10, 4)
+    s.text(1, 1, 'RIVAL', s.p['hi']); s.text(1, 2, 'FF3 Lv62')
+    s.text(11, 1, 'YOU', s.p['hi']); s.text(11, 2, 'FF1 Lv50')
     for i, m in enumerate(FF3_PARTY):
-        s.fig(m, 'front', 16 + i * 36, 42, rival=True)
+        s.pic(m, 20 + (i % 2) * 12, 34 + i * 18, flip=True, rival=True)
     s.otext(72, 62, 'VS', s.p['hi'], s.p['outline'])
     for i, m in enumerate(FF1_PARTY):
-        s.fig(m, 'back', 16 + i * 36, 76)
-    s.win(0, 12, 20, 6)
-    s.text(1, 13, 'YOU  FF1  Lv50', s.p['hi'])
-    s.text(1, 14, 'Kirin   Sora'); s.text(1, 15, 'Tetsu   Yuki')
-    s.text(1, 16, 'Rule: Lv99, 30 rds', s.p['dim'])
+        s.pic(m, 124 - (i % 2) * 12, 34 + i * 18)
+    s.win(0, 14, 20, 4)
+    s.text(1, 15, 'Rule: Lv99, 30 rds', s.p['dim'])
+    s.text(1, 16, 'A: ready  B: leave')
 
 
-# battle stage: rival row y 12 (bars y 30), own row y 52 (bars y 70); bottom window rows 11-17
-def battle_stage(s, rival, own, act=None, hit=None, rival_hp=None, own_hp=None, rival_side=False,
-                 hide_own=False):
-    s.stage(0, 11)
+# ---- the battle: true side view, FF4-style turns without the ATB --------------------------------
+# rival on the left facing right (mirrored), you on the right; rows staggered (front nearer the middle);
+# figures at y 2, 25, 48, 71 (one line shared at most); the window rows 12-17: commands | names and HP
+ROWY = [2, 25, 48, 71]
+
+def side_stage(s, rival, own, rival_rows=(0, 1, 0, 1), own_rows=(0, 1, 0, 1), act=None, act_side='o',
+               poses=None, hurt=()):
+    s.stage(0, 12)
+    poses = poses or {}
     for i, m in enumerate(rival):
-        x = 20 + i * 34
-        s.fig(m, 'front', x, 12 + (6 if hit == i else 0), rival=not rival_side)
-        s.bar(x - 2, 31, 20, (rival_hp or [1, 1, 1, 1])[i], s.p['good'])
+        x = 34 - 14 * rival_rows[i] + (16 if act_side == 'r' and act == i else 0)
+        pose = poses.get(('r', i), 'hurt' if ('r', i) in hurt else 'stand')
+        s.pic(m, x, ROWY[i], pose=pose, flip=True, rival=True)
     for i, m in enumerate(own):
-        x = 20 + i * 34
-        if hide_own:
-            continue
-        s.fig(m, 'back', x, 52 - (8 if act == i else 0), rival=rival_side)
-        s.bar(x - 2, 71, 20, (own_hp or [1, 1, 1, 1])[i], s.p['good'])
+        x = 110 + 14 * own_rows[i] - (16 if act_side == 'o' and act == i else 0)
+        pose = poses.get(('o', i), 'hurt' if ('o', i) in hurt else 'stand')
+        s.pic(m, x, ROWY[i], pose=pose)
 
 
-@screen('m11', 'Battle (layout A): orders, both players at once',
-        "Seen here from the FF3 player's side (rival: FF1). Your party from behind, the rival facing you: "
-        "field-sized figures (16 x 16), so all eight fit the Game Boy's sprite limits. Both players give their "
-        "four orders at the same time, nobody waits through the other's turns; the top line says when the "
-        "rival is done. HP of everyone stays visible as bars; the window shows the member being ordered.")
+def side_window(s, own, cmds=None, active=None, note=None):
+    if cmds is not None:
+        s.win(0, 12, 8, 6)
+        for k, c in enumerate(cmds):
+            s.text(2, 13 + k, c)
+        s.text(1, 13, '>')
+        s.win(7, 12, 13, 6)
+        x0 = 8
+    else:
+        s.win(0, 12, 20, 6)
+        x0 = 2
+    if note:
+        s.text(1, 13, note[0], s.p['hi']); s.text(1, 14, note[1], s.p['dim'])
+        return
+    for i, m in enumerate(own):
+        hi = s.p['hi'] if i == active else None
+        s.text(x0, 13 + i, m['name'], hi)
+        s.text(x0 + 7, 13 + i, '%4d' % m['hp'], hi)
+        if cmds is None:
+            s.text(x0 + 12, 13 + i, 'MP%4d' % m['fp'], s.p['dim'])
+
+
+def number(s, x, y, v):
+    s.otext(x, y, str(v), s.p['win'][3], s.p['outline'])
+
+
+@screen('m11', 'Battle: your turn (seen from FF3, rival FF1)',
+        "The true side view: the rival's party on the left in their own battle sprites, facing right; yours on "
+        "the right. FF4's flow without the ATB: when Luneth's turn comes he steps forward and his commands "
+        "open (Fight, his job's Jump, Magic, Item; left for Defend / Row). The hand picks a target.")
 def m11(s):
-    battle_stage(s, FF1_PARTY, FF3_PARTY, act=0, rival_hp=[0.8, 0.6, 1, 0.9], own_hp=[0.7, 0.9, 1, 1])
-    s.otext(4, 1, 'Round 3', s.p['win'][3], s.p['outline'])
-    s.otext(78, 1, 'Rival done', s.p['hi'], s.p['outline'])
-    s.win(0, 11, 20, 7)
-    m = FF3_PARTY[0]
-    s.text(1, 12, m['name'], s.p['hi'])
-    s.text(1, 13, 'HP 3650', None); s.text(1, 14, 'Focus 4', s.p['dim'])
-    s.text(1, 15, 'Stance', s.p['dim']); s.text(1, 16, ' Press', s.p['hi'])
-    for i, c in enumerate(['Attack', 'Jump', 'Magic', 'Item', 'Guard']):
-        s.text(11, 12 + i, c)
-    s.text(10, 13, '>')
+    side_stage(s, FF1_PARTY, FF3_PARTY, act=0)
+    s.text(0, 0, '}', s.p['hi'], dx=56, dy=ROWY[1] + 8)
+    side_window(s, FF3_PARTY, cmds=['Fight', 'Jump', 'Magic', 'Item'], active=0)
 
 
-def order_strip(s, order, own, rival):
-    s.rect(0, 0, W, 10, s.p['outline'])
-    for k, (side, i) in enumerate(order):
-        m = (own if side == 'o' else rival)[i]
-        s.head(m, 8 + k * 12, 1, rival=(side == 'r'))
-    s.rect(6, 9, 12, 1, s.p['hi'])
-
-
-ORDER = [('o', 0), ('r', 2), ('o', 1), ('r', 0), ('r', 1), ('o', 3), ('o', 2), ('r', 3)]
-
-
-@screen('m12', 'Battle (layout A): the round plays out',
-        "From the FF1 player's side. After both lock in, the round runs in the order on the top strip "
-        "(each member's speed and the weight of the order). The actor steps forward, the target recoils, the "
-        "number shows over it. The animations are the mode's own, built from effect tiles of all three games.")
+@screen('m12', 'Battle: Fight (seen from FF1, rival FF3)',
+        "Kirin steps forward and swings (the attack pose; in the build the weapon's own sprite too), the "
+        "target recoils in its hurt pose and the number bounces over it, as in FF4.")
 def m12(s):
-    battle_stage(s, FF3_PARTY, FF1_PARTY, act=0, hit=1, rival_hp=[0.9, 0.55, 1, 0.8], own_hp=[1, 0.8, 1, 0.9])
-    order_strip(s, ORDER, FF1_PARTY, FF3_PARTY)
-    for k in range(5):                                   # the mode's own slash over the target
-        s.rect(56 + k * 3, 16 + k * 3, 3, 1, s.p['hi'])
-    s.otext(48, 38, '2140', s.p['win'][3], s.p['outline'])
-    s.win(0, 11, 20, 7)
-    for i, t in enumerate(['Kirin: Excalibur', 'Arc takes 2140.', 'Holy: weak!']):
-        s.text(1, 12 + i, t, s.p['hi'] if i == 0 else None)
+    side_stage(s, FF3_PARTY, FF1_PARTY, act=0, poses={('o', 0): 'attack'}, hurt=[('r', 1)])
+    for k in range(5):
+        s.rect(26 + k * 3, ROWY[1] + 2 + k * 4, 3, 1, s.p['hi'])
+    number(s, 18, ROWY[1] - 6, 2140)
+    side_window(s, FF1_PARTY)
 
 
-@screen('m13', 'Battle (layout C): A with a duel close-up',
-        "As A, but while a member acts a band shows the actor's and the target's own battle sprites (16 x 24) "
-        "from their games, facing each other, for the action's animation; your row is hidden under the band "
-        "meanwhile. Only those two sprites are loaded, which keeps it inside the plain Game Boy's tile memory.")
+@screen('m13', 'Battle: Magic with a cast time (FF2, rival FF3)',
+        "Maria casts: the casting pose, the spell's name at the top, the effect over every target, the "
+        "numbers. Spells with a cast time are chosen on the caster's turn and go off later in the round, "
+        "FF4's way. Effects are one shared animation per spell family, recoloured.")
 def m13(s):
-    battle_stage(s, FF3_PARTY, FF1_PARTY, hit=1, rival_hp=[0.9, 0.55, 1, 0.8], hide_own=True)
-    order_strip(s, ORDER, FF1_PARTY, FF3_PARTY)
-    s.win(0, 4, 20, 7)
-    s.sprite(SIDE_ACT, 96, 44, FF1_PARTY[0]['col'] if s.mode == 'cgb' else 'red')
-    s.sprite(SIDE, 52, 44, FF3_PARTY[1]['col'] if s.mode == 'cgb' else 'rival', flip=True)
-    for k in range(6):
-        s.rect(72 + k * 2, 46 + k * 3, 3, 1, s.p['hi'])
-    s.otext(16, 52, '2140', s.p['win'][3], s.p['outline'])
-    s.win(0, 11, 20, 7)
-    for i, t in enumerate(['Kirin: Excalibur', 'Arc takes 2140.', 'Holy: weak!']):
-        s.text(1, 12 + i, t, s.p['hi'] if i == 0 else None)
+    side_stage(s, FF3_PARTY, FF2_PARTY, act=1, poses={('o', 1): 'cast'}, hurt=[('r', 0), ('r', 2)])
+    s.win(6, 0, 9, 3)
+    s.text(7, 1, 'Fire 12', s.p['hi'])
+    for t, x0 in ((0, 34), (2, 34)):                   # stand-in flame: the build uses the shared fire tiles
+        for k in range(12):
+            s.rect(x0 + (k * 5) % 14, ROWY[t] + 20 - (k * 7) % 18, 2, 3, s.p['bad'])
+    number(s, 2, ROWY[0] + 8, 1880)
+    number(s, 2, ROWY[2] + 8, 1745)
+    side_window(s, FF2_PARTY)
 
 
-@screen('m14', 'Battle (layout B, for comparison): side view',
-        "The three games' own arrangement: rival on the left, you on the right, battle sprites. Closest to "
-        "FF1-3, so the least like a system of its own; here so you can compare. Party as a list below.")
+@screen('m14', "Battle: the rival's turn (FF2 side)",
+        "While the rival chooses, your window says so and their member stands forward. Only the chosen "
+        "command crosses the cable, then both cartridges show the same action.")
 def m14(s):
-    s.stage(0, 11)
-    for i, m in enumerate(FF3_PARTY):
-        s.sprite(figure('side', m['head']), 22 + (i % 2) * 8, 2 + i * 20, m['col'] if s.mode == 'cgb' else 'rival', flip=True)
-    for i, m in enumerate(FF1_PARTY):
-        s.sprite(figure('side', m['head']), 122 - (i % 2) * 8, 2 + i * 20, m['col'] if s.mode == 'cgb' else 'red')
-    s.win(0, 11, 20, 7)
-    for i, m in enumerate(FF1_PARTY):
-        s.text(2, 12 + i, m['name']); s.text(9, 12 + i, '%4d' % m['hp']); s.text(14, 12 + i, 'F%d' % m['fp'], s.p['dim'])
-    s.text(1, 12, '>')
+    side_stage(s, FF3_PARTY, FF2_PARTY, act=2, act_side='r')
+    side_window(s, FF2_PARTY, cmds=[], active=None)
+    s.win(0, 12, 8, 6)
+    s.text(1, 13, 'Rival', s.p['hi']); s.text(1, 14, 'picks', s.p['dim']); s.text(1, 15, 'a move', s.p['dim'])
 
 
 @screen('m15', 'Result',
@@ -526,7 +561,7 @@ def m15(s):
     s.win(2, 1, 16, 3)
     s.text(6, 2, 'VICTORY', s.p['hi'])
     for i, m in enumerate(FF1_PARTY):
-        s.fig(m, 'front', 24 + i * 32, 40)
+        s.pic(m, 24 + i * 32, 34, pose='attack' if i == 0 else 'stand')
     s.win(0, 8, 20, 10)
     s.text(1, 9, 'Rounds      7'); s.text(1, 10, 'Damage   18420'); s.text(1, 11, 'Best: Kirin', s.p['good'])
     s.text(1, 13, 'Record vs FF3', s.p['dim']); s.text(1, 14, ' 3 won  1 lost', s.p['dim'])
@@ -559,7 +594,7 @@ PAGE = """<!DOCTYPE html>
    IDEA: a cartridge's instruction-booklet spread, each screen numbered for a yes / no.
    PICTURE: the Game Boy screens themselves, at whole-pixel scale, Color beside plain Game Boy.
    COLOUR and TYPE: console charcoal ground, booklet off-white cards, one accent (the A-button red); Silkscreen for ids, Inter for text.
-   LAYOUT: title band, the three battle layouts large, then every screen in order, questions last. */
+   LAYOUT: title band, the four battle screens large, then every screen in order, questions last. */
 :root{color-scheme:light dark;--bg:light-dark(#e9e7e1,#16171c);--card:light-dark(#fbfaf6,#22242b);--ink:light-dark(#17181c,#ecebe6);--mute:light-dark(#5d5f66,#a3a5ad);--red:#c8364e;--line:light-dark(#d6d3ca,#33363f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -572,7 +607,7 @@ h2{font:600 24px/1.2 Inter,sans-serif;margin:0 0 6px}
 .top{background:#1d1f26;color:#ecebe6}.top .lead{color:#b9bbc3}
 .top b{color:#fff}
 img{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;height:auto;border-radius:4px}
-.lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
 .lay figure{margin:0}.lay figcaption{margin-top:8px;font-size:15px;color:#b9bbc3}
 .lay .id{color:#fff}
 .id{font:400 15px Silkscreen,monospace;color:var(--red)}
@@ -586,12 +621,12 @@ img{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:10
 table{border-collapse:collapse;width:100%;font-size:15px}
 td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
 th{font-weight:600}td:first-child{font:400 14px Silkscreen,monospace;color:var(--red);white-space:nowrap}
-@media(max-width:900px){.lay{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:900px){.lay{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style></head><body>
 <section class="band top"><div class="wrap">
 <h1>Link Battle: mock-ups</h1>
-<p class="lead">Cross-game battles between the FF1, FF2 and FF3 Game Boy cartridges. Each screen is 160&times;144, drawn with the project&rsquo;s own font, in <b>Game Boy Color</b> colours and on the <b>plain Game Boy</b>. The figures are placeholders: the build uses each game&rsquo;s own sprites from your ROMs. Reply by number (for example &ldquo;m11 no, m13 yes&rdquo;). The full design is in <code>docs/link-battle.md</code>.</p>
+<p class="lead">Cross-game battles between the FF1, FF2 and FF3 Game Boy cartridges: the true side view, FF4-style turns without the ATB. Each screen is 160&times;144, drawn with the project&rsquo;s own font, in <b>Game Boy Color</b> colours and on the <b>plain Game Boy</b>. __FIGS__ Reply by number (for example &ldquo;m11 yes, m13 change&rdquo;). The full design is in <code>docs/link-battle.md</code>.</p>
 <div class="lay">__LAYOUTS__</div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -609,13 +644,12 @@ th{font-weight:600}td:first-child{font:400 14px Silkscreen,monospace;color:var(-
 """
 
 QUESTIONS = [
-    ('Q1', 'Battle layout A (arena, field figures), B (side view) or C (A with a close-up band)?', 'C'),
     ('Q2', "One universal window look, or each player's own game's frame and font?", 'Universal'),
     ('Q3', 'Instant death and petrification in a duel: capped chance, off, or as in the games?', 'Capped at 25%, against Will'),
-    ('Q4', "Give FF1 and FF2 members a Signature order, so FF3's job commands aren't a free edge?", 'Yes; drafts for your approval'),
+    ('Q4', "Give FF1 and FF2 members a Special command, as every FF4 character has one, so FF3's job commands aren't a free edge?", 'Yes; drafts for your approval'),
     ('Q5', 'Default rule: level cap 99, 30 rounds?', 'Yes'),
     ('Q6', "Link battles use the original games' data, so one game thread's rebalancing doesn't reach them until brought in on purpose", 'Yes: it is what keeps parity'),
-    ('Q7', 'Order timer per round (off / 30 s / 60 s)?', 'Off by default, set in the rule'),
+    ('Q7', 'Time limit per choice (off / 15 s / 30 s)?', 'Off by default, set in the rule'),
     ('Q8', 'When building starts in the games: copy the module into the three game branches and add an ownership rule to their CLAUDE.md', 'Yes, at that stage'),
     ('Q9', "If 32 common free ROM banks can't be found: all three to 8 MB ROMs?", 'Yes'),
 ]
@@ -626,7 +660,7 @@ def write_index(out):
     e = html.escape
     by = {sid: (title, note) for sid, title, note, fn in SCREENS}
     lay = []
-    for sid, label in (('m11', 'Layout A: arena'), ('m13', 'Layout C: A with close-up'), ('m14', 'Layout B: side view')):
+    for sid, label in (('m11', 'Your turn'), ('m12', 'Fight'), ('m13', 'Magic'), ('m14', "Rival's turn")):
         lay.append('<figure><img src="%s_cgb.png" alt="%s" width="480" height="432"><figcaption><span class="id">%s</span> %s</figcaption></figure>'
                    % (sid, e(label), sid, e(label)))
     cards = []
@@ -636,12 +670,19 @@ def write_index(out):
                      '<div><img src="%s_dmg.png" alt="%s, plain Game Boy" width="480" height="432" loading="lazy"><small>Game Boy</small></div>'
                      '</div><p>%s</p></article>' % (sid, sid, e(title), sid, e(title), sid, e(title), e(note)))
     qs = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (q, e(t), e(r)) for q, t, r in QUESTIONS)
-    page = PAGE.replace('__LAYOUTS__', ''.join(lay)).replace('__CARDS__', ''.join(cards)).replace('__QUESTIONS__', qs)
+    figs = ("Every figure is its game&rsquo;s own battle sprite, read from your ROMs." if ROMS is not None else
+            "The figures are stand-ins: with your ROMs in place every figure is its game&rsquo;s own battle sprite.")
+    page = PAGE.replace('__FIGS__', figs).replace('__LAYOUTS__', ''.join(lay)).replace('__CARDS__', ''.join(cards)).replace('__QUESTIONS__', qs)
     open(os.path.join(out, 'index.html'), 'w').write(page)
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else 'docs/link-battle/mockups'
+    global ROMS
+    import sprites
+    R = sprites.Roms(os.environ.get('ROMDIR', 'roms'))
+    ROMS = R if R.ok else None
+    default = 'build/link-mockups' if ROMS else 'docs/link-battle/mockups'
+    out = sys.argv[1] if len(sys.argv) > 1 else default
     os.makedirs(out, exist_ok=True)
     for sid, title, note, fn in SCREENS:
         for mode in ('cgb', 'dmg'):
