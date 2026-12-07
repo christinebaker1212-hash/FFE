@@ -139,9 +139,22 @@ dlg_page:   ld hl, win_buf                  ; frame and blank inside
             jr z, .nl
             cp $02
             jr z, .item
+            cp $0B                          ; "was a" / "was an" / "were" / "was": the item's (names.py
+            jr z, .phr                      ;   phrase table N_PHR, its strings at N_PHRS)
             call code_tile
             ld [hl+], a
             jr .ch
+.phr:       push de
+            ld a, NAMES
+            call sbank
+            call dlg_nidx
+            push hl
+            ld hl, N_PHR
+            add hl, de
+            ld e, [hl]
+            ld d, high(N_PHRS)
+            pop hl
+            jr .in
 .item:      push de                         ; the item name (names bank), then the text again
             ld a, NAMES
             call sbank
@@ -158,8 +171,18 @@ dlg_page:   ld hl, win_buf                  ; frame and blank inside
             inc de
             and a
             jr z, .ie
+            cp $0A                          ; (the chest phrase's line breaks)
+            jr z, .inl
             call code_tile
             ld [hl+], a
+            jr .in
+.inl:       ld a, b                         ; next line: 20 cells on
+            add a, 20
+            ld b, a
+            ld l, a
+            ld a, h
+            adc a, 0
+            ld h, a
             jr .in
 .ie:        ld a, [dlg_bank]
             call sbank
@@ -182,6 +205,7 @@ dlg_page:   ld hl, win_buf                  ; frame and blank inside
             jr .up
 .end:       xor a
             ld [dlg_more], a
+            ld [dlg_nhi], a                 ; (a chest's name index used: pg_nidx)
 .up:        xor a
             ld [win_up], a
             jp tw_prep

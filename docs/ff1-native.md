@@ -1572,3 +1572,21 @@ one reaches parity, so the owner can keep playing).
       FF1's monsters but Chaos (127/128) and the Dawn of Souls page complete (66/66, BS_DN = 66 in this build). Play time 31:47.
     - Checked in SameBoy on the release ROM (Color and DMG): Continue resumes in the Temple of Chaos at the throne room's door;
       the three Garlands' speeches lead to the Chaos battle with the party at full strength. Built with and without the GBA ROM.
+89. Owner (2026-12-07): chest messages with subject-verb agreement, articles and the item's own casing ("Inside the chest,
+    there was a Potion!" / "an Ether!" / "were Wooden Arrows!" / "was 500 Gil!" / "was Excalibur!"); then: "Mythril
+    Gauntlets appear to overflow the text box, and the word wrapping could be more intelligent."
+    - GB build only (the NES translation's dialogue 240 is unchanged): text.py GB_DLG[$F0] = "Inside the chest," + code $0B
+      (the phrase) + $02 (the name) + "!". names.py chest_lines classifies every name index (FF1's items / weapons / armour,
+      the gold amounts, Dawn of Souls' consumables and gear): gold "was", plurals (Clothes, *Gloves, *Gauntlets, Eye Drops,
+      Hermes' Shoes) "were", proper names (Excalibur, Masamune, Murasame, Ragnarok, Ultima Weapon, Sasuke's Katana, ...) and
+      uncounted things (*Armor, *Mail, Gaia Gear, Black Garb, powders, Echo Grass, Spider's Silk, Adamantite) "was", the rest
+      "a" / "an" by the first letter (X-Potion: "an"). Names keep their casing.
+    - Line breaks chosen per name at build time: as few lines as possible, the longest as short as possible, "a" / "an" kept
+      with the name where it fits: "there was" / "a Potion!", "there was a Tent!", "there was a" / "Diamond Bracelet!",
+      "there was 680 Gil!". The phrases (with their breaks) at names bank $6800, one low byte per name index at $7E00
+      (text.s .phr prints the phrase and follows its $0A breaks). Mythril / Giant's / Diamond Gauntlets (17 letters: with the
+      icon their "!" ran into the frame) are shown without their icon in this message (names 256 + $40-$42, pg_nidx).
+    - dlg_nhi is now cleared at the end of every text (the message asks for the name index twice), so a full-pack gear chest
+      no longer leaves it set for the next gold chest. The field font gets the post-game names' letters (DMG: "X" of X-Potion).
+    - Checked in SameBoy, Color and DMG: 15 names through a test hook (not committed), a real gold chest; VRAM/OAM checker 0.
+      Built with and without the GBA ROM.

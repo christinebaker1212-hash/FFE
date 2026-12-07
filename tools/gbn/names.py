@@ -143,6 +143,85 @@ EXTRA = {}              # name index 256 + k -> (icon, name): the post-game's co
 N_W, N_A = 64, 72       # (the equipment tables' room: weapons, armour)
 
 
+# The chest message (owner, 2026-12-07): "Inside the chest, there was a Potion!" / "was an Ether!" /
+# "were Wooden Arrows!" / "was 500 Gil!" / "was Excalibur!": per name a phrase by what the name is.
+# Names keep their own casing.
+PHR = {'a': 'was a', 'an': 'was an', 'were': 'were', 'was': 'was'}
+DLG_W = 18
+# names that are plural (no article, "were")
+PHR_PLURAL = {'Clothes', "Hermes' Shoes", 'Eye Drops'}
+PHR_PLURAL_END = ('Gauntlets', 'Gloves')
+# proper names (unique blades, a named owner's): "was", no article
+PHR_PROPER = {'Excalibur', 'Masamune', 'Murasame', 'Kotetsu', 'Kikuichimonji', 'Asura', 'Ragnarok',
+              'Lightbringer', 'Braveheart', 'Deathbringer', 'Ultima Weapon', "Sasuke's Katana",
+              'Thor Hammer'}
+# what is not counted one by one (armour, mail, powders, herbs): "was", no article
+PHR_MASS = {'Waking Medicine', 'Nitro Powder', 'Adamantite', 'Water of Air', 'Echo Grass',
+            "Spider's Silk", 'Gaia Gear', 'Black Garb'}
+PHR_MASS_END = (' Armor', ' Mail')
+# the chest message's copies, without the icon, of the names too long for their "!" (pg.s pg_nidx): name index
+# 256 + $40 + n (unused: the post-game's consumables are 256 + 0-36, the gold amounts 256 + $6C-$AF)
+PHR_ALT = {0x140: 103, 0x141: 105, 0x142: 106}     # Mythril / Giant's / Diamond Gauntlets
+
+
+def phrase_of(k, name):
+    if (108 <= k < 176 and k not in OVERRIDE) or 0x6C <= k - 256 < 0xB0 or not name:
+        return 'was'                                  # gold amounts (108-175: the post-game's gear there)
+    if name in PHR_PLURAL or name.endswith(PHR_PLURAL_END):
+        return 'were'
+    if name in PHR_PROPER or name in PHR_MASS or name.endswith(PHR_MASS_END):
+        return 'was'
+    return 'an' if name[0] in 'AEIOU' or name.startswith('X-') else 'a'
+
+
+def plain_name(k):
+    import ff1_items
+    if k in PHR_ALT: k = PHR_ALT[k]
+    if k < 256:
+        return OVERRIDE[k][1] if k in OVERRIDE else ff1_items.T.get(k, '')
+    if k in EXTRA: return EXTRA[k][1]
+    return ff1_items.T.get(k - 256, '') if 0x6C <= k - 256 < 0xB0 else ''
+
+
+def chest_lines(k, w):
+    """the chest message's text after "Inside the chest," up to the name (name index k, w cells wide
+    with its icon), its line breaks chosen for this name: as few lines as possible, the longest as
+    short as possible; "a" / "an" kept with the name where it fits ("there was" / "a Potion!")"""
+    words = ['there'] + PHR[phrase_of(k, plain_name(k))].split()
+    unit = w + 1                                      # (the name and its "!")
+    assert unit <= DLG_W, (k, plain_name(k))
+    toks = [(t, len(t)) for t in words] + [('', unit)]
+    if words[-1] in ('a', 'an') and len(words[-1]) + 1 + unit <= DLG_W:
+        toks[-2:] = [(words[-1] + ' ', len(words[-1]) + 1 + unit)]
+    best = None
+    for mask in range(1 << (len(toks) - 1)):          # (a line break after token i where bit i)
+        lines, cur = [], [toks[0]]
+        for i, t in enumerate(toks[1:]):
+            if mask >> i & 1: lines.append(cur); cur = [t]
+            else: cur.append(t)
+        lines.append(cur)
+        lens = [sum(n for _, n in ln) + len(ln) - 1 for ln in lines]
+        if max(lens) > DLG_W: continue
+        key = (len(lines), max(lens), mask)
+        if best is None or key < best[0]: best = (key, lines)
+    out = '\n'.join(' '.join(t for t, _ in ln) for ln in best[1])
+    return out if out.endswith((' ', '\n')) else out + ' '
+
+
+def chest_phrases(width):
+    """(the phrases' bytes at $6800, per name index (0-511) the low byte of its phrase)"""
+    strs, lo, tbl = b'', {}, bytearray()
+    alt = {v: k for k, v in PHR_ALT.items()}
+    for k in range(512):
+        w = width[alt.get(k, k)]                      # (a name the message shows without its icon: pg_nidx)
+        t = chest_lines(k, w) if w else 'there was '
+        if t not in lo:
+            lo[t] = len(strs); strs += bytes(0x0A if ch == '\n' else ord(ch) for ch in t) + b'\0'
+        tbl.append(lo[t])
+    assert len(strs) <= 0x100, len(strs)
+    return strs, bytes(tbl)
+
+
 def text_codes(name):
     import text
     return [text.code_of(ch) for ch in name]
@@ -252,10 +331,17 @@ def names_bank(rom, ff3=None):
             body += bytes([ICONS[ic][0]]) + bytes(text_codes(name)) + b'\0'
         elif 0x6C <= k - 256 < 0xB0:                   # (FF1's gold amounts: their own names)
             body += bytes(text_codes(ff1_items.T.get(k - 256, ''))) + b'\0'
+        elif k in PHR_ALT:                             # (the chest message's copy of a name too long for its
+            body += name_codes(rom, PHR_ALT[k], icons=False) + b'\0'   #   "!" with its icon: without it)
         else: body += b'\0'
     blob[0:0x400] = ptrs
     blob[0x400:0x400 + len(body)] = body
     assert 0x400 + len(body) <= 0x2000, hex(len(body))
+    width = [body[int.from_bytes(ptrs[2 * k:2 * k + 2], 'little') - 0x4400:].index(0) for k in range(512)]
+    strs, tbl = chest_phrases(width)
+    assert all(x == 0xFF for x in blob[0x2800:0x2900]) and all(x == 0xFF for x in blob[0x3E00:0x4000])
+    blob[0x2800:0x2800 + len(strs)] = strs            # $6800 the chest message's phrases, $7E00 one per name
+    blob[0x3E00:0x4000] = tbl                         #   index (its phrase's low byte: text.s .phr)
     e = equip_tables(rom)
     assert len(e['wstat']) <= 8 * N_W and len(e['astat']) <= 4 * N_A and len(e['atype']) <= N_A
     blob[0x2000:0x2000 + len(e['wstat'])] = e['wstat']        # $6000 weapons (8 bytes), $6200 armour (4),

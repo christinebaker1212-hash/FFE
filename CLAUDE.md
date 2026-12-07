@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-06: weapon hit rate capped / pre-Chaos save)
+# GB port status (last updated 2026-12-07: chest messages with was / were / a / an)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1496,6 +1496,8 @@ Then (item 87): White windows' frames as the Black ones (grey lines, white middl
 switches them live), field dialogue boxes white on White, a 1-pixel black outline round the Bestiary's pictures on White.
 Then (item 88): a pre-Chaos suspend save for the owner (made with a test build, not committed); found with it: a weapon's hit
 rate wrapped past 255 (Lv 50 Knight + Ultima Weapon showed Accuracy 1), now capped with the cut-off kept for the way back.
+Then (item 89): chest messages with agreement and articles ("there was a Potion!", "were Thief's Gloves!", "was 680 Gil!",
+"was Excalibur!"), line breaks chosen per item at build time; the 17-letter Gauntlets without their icon so the "!" fits.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to

@@ -2131,7 +2131,8 @@ pg_owst:    call ow_bc
 
 section bank PGM_BANK, $6380
 ; dlg_item, dlg_nhi -> DE = the item's name index (names.py): dlg_nhi 1: 256 + dlg_item (Dawn of Souls'
-; consumables), 2: dlg_item (the gear); 0: FF1's codes, a gold amount's name at 256 + its code; dlg_nhi cleared
+; consumables), 2: dlg_item (the gear); 0: FF1's codes, a gold amount's name at 256 + its code (dlg_nhi
+; cleared at the text's end: text.s, which asks twice: the phrase, then the name)
 pg_nidx:    ld a, [dlg_item]
             ld e, a
             ld d, 0
@@ -2140,16 +2141,29 @@ pg_nidx:    ld a, [dlg_item]
             jr nz, .x
             ld a, e
             cp $6C
-            ret c
-            cp $B0
+            jr nc, .g
+            cp 103                          ; (names one cell too long for the chest message's "!":
+            jr z, .a0                       ;   their copies with "ts" in one cell, names.py PHR_ALT)
+            cp 105
+            jr z, .a1
+            cp 106
+            ret nz
+            ld e, $42
+            inc d
+            ret
+.a0:        ld e, $40
+            inc d
+            ret
+.a1:        ld e, $41
+            inc d
+            ret
+.g:         cp $B0
             ret nc
             inc d
             ret
 .x:         dec a
-            jr nz, .y
+            ret nz
             inc d
-.y:         xor a
-            ld [dlg_nhi], a
             ret
 
 section bank PGM_BANK, $6400

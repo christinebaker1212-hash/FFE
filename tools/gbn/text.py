@@ -96,6 +96,8 @@ def field_codes():
         t = t.replace('{02}', '')
         used |= set(code_of(ch) for ch in t if ch != '\n')
     used.add(0x20)
+    for t in [GB_DLG[k] for k in GB_DLG] + [n for _, n in names.EXTRA.values()] + [n for _, n in names.OVERRIDE.values()]:
+        used |= set(code_of(ch) for ch in t if ch != '\n')
     return list(range(0x10, 0x19)) + sorted(c for c in used if 0x20 <= c < 0x80) + names.ICON_CODES
 
 
@@ -309,6 +311,18 @@ def layout_pages(text, width=DLG_W, h=DLG_H):
     return pages
 
 
+# GB-only dialogue (the NES translation keeps its own): the chest message (owner, 2026-12-07) with the
+# item's phrase ($0B: "there was a" / "an" / "were" / "was" with the line breaks chosen for the name,
+# names.py chest_lines) and name ($02)
+GB_DLG = {0xF0: 'Inside the chest,\n\x0b\x02!'}
+
+
+def gb_dialogue(k):
+    """dialogue k as the GB build shows it: bytes as text.s prints them"""
+    t = GB_DLG[k]
+    return bytes(0x0A if ch == '\n' else ord(ch) if ch < ' ' else code_of(ch) for ch in t) + b'\0'
+
+
 def encode_dialogue(text):
     """reflowed as the GB layout (the Japanese breaks are layout breaks): 18 columns, pages of
     6 lines"""
@@ -329,7 +343,7 @@ def dialogue_banks(bank0):
     tbl = bytearray(768); banks = {bank0: bytearray()}
     b, addr = bank0, 0x4300
     for k in range(256):
-        s = encode_dialogue(ff1_dialogue.D.get(k, ''))
+        s = gb_dialogue(k) if k in GB_DLG else encode_dialogue(ff1_dialogue.D.get(k, ''))
         if addr + len(s) > 0x8000:
             b += 1; addr = 0x4000; banks[b] = bytearray()
         tbl[3 * k:3 * k + 3] = bytes([b, addr & 0xFF, addr >> 8])

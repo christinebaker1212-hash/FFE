@@ -566,6 +566,8 @@ NAMES      = 4                  ; names bank: $4000 name pointers, $7000 prices,
 N_PRICE    = $7000
 N_TREAS    = $7200
 N_GOLD     = $6600
+N_PHR      = $7E00          ; names bank: per name index the low byte of its chest phrase (names.py)
+N_PHRS     = $6800          ;   "there was" / "a " ..., its line breaks (0A) chosen for the name
 ITEMS      = $D020              ; (FF1 items = save page + $20; gold = + $1C, 3 bytes)
 GOLD       = $D01C
 DLG_TCGET  = $F0
