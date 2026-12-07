@@ -1379,4 +1379,11 @@ hidden door. Found and fixed:
   of map / world map the copy is of. Frames at level 4 closing the menus on the world map: plain Game Boy
   25 -> 11, SGB 19 -> 5, Color 11 -> 7. Checked against a full reload while walking: tile data and cells
   identical at every water step both runs reached (Color / plain Game Boy / SGB); strict checker 0.
+- **Super Game Boy packets timed by the frame counter** (`sgb.s sg_rdy` / `sg_stamp`): a screen's colour packets
+  went out 4 frame waits apart, so a load with no frame waits in it (a menu built, a map put back) left them
+  all for the fade-in, the screen masked black meanwhile. A packet now goes once 4 V-Blanks have passed since
+  the last (the frame counter), or 4 ticks (the old count, for the encounter transition, which holds
+  interrupts). Black frames measured from the picture: opening the main menu 40 -> 28, closing it 18 -> 6
+  (world map 19 -> 7). Checked: boot, the intro battle, a field battle's transition and colours, strict
+  checker 0 on Color / plain Game Boy / SGB.
 - Next: the sub-screens, other transitions.

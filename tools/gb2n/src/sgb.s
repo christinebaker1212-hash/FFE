@@ -21,11 +21,12 @@ section wram, $CDC0
 sgb_on:     ds 1
 sgb_qn:     ds 1
 sgb_qi:     ds 1
-sgb_gap:    ds 1
+sgb_gap:    ds 2            ; (frames when the last packet went out)
 sgb_mode:   ds 1            ; what the palettes show: 1 menus, 2 a map (sgb_cur its combination), 3 battle
 sgb_cur:    ds 1
 sgb_arg:    ds 1
-sgb_tmp:    ds 16
+sgb_tmp:    ds 1            ; (the mask mode)
+sgb_tk:     ds 1            ; frame waits / ticks still to pass before the next packet (0: free)
 sgb_mk:     ds 1            ; the screen masked black (sgb_mask 2)
 
 section bank 0, $3E00
@@ -81,11 +82,11 @@ sgb_send:   push bc
 sgb_tick:   ld a, [sgb_on]
             and a
             ret z
-            ld a, [sgb_gap]
-            and a
-            jr z, .s
+            call sg_rdy
+            jr nc, .s
+            ld a, [sgb_tk]                  ; (not yet: one tick counted)
             dec a
-            ld [sgb_gap], a
+            ld [sgb_tk], a
             ret
 .s:         ld a, [sgb_qi]
             ld hl, sgb_qn
@@ -101,8 +102,67 @@ sgb_tick:   ld a, [sgb_on]
             ld h, high(sgb_q)
             call sgb_send
             pop hl
-            ld a, SGB_GAP
+            jp sg_stamp
+; C: fewer than SGB_GAP V-Blanks since the last packet (the frame counter: time spent loading
+; counts too) and fewer than SGB_GAP ticks / frame waits (the count while interrupts are held, as
+; in the encounter transition); the LCD off: ready. Keeps BC, DE, HL
+sg_rdy:     ldh a, [rLCDC]
+            add a, a
+            ccf
+            ret nc
+            ld a, [sgb_tk]
+            and a
+            ret z
+            push de
+            push hl
+.rd:        ld a, [frames + 1]              ; (both bytes from one count: the handler may run
+            ld d, a                         ;   between the reads)
+            ld a, [frames]
+            ld e, a
+            ld a, [frames + 1]
+            cp d
+            jr nz, .rd
+            ld hl, sgb_gap
+            ld a, e
+            sub [hl]
+            ld e, a
+            inc hl
+            ld a, d
+            sbc [hl]
+            jr nz, .y                       ; (256 frames or more)
+            ld a, e
+            cp SGB_GAP
+            jr .x
+.y:         and a
+.x:         pop hl
+            pop de
+            ret
+; the time of a packet sent (keeps BC, DE, HL)
+sg_stamp:   ld a, SGB_GAP
+            ld [sgb_tk], a
+            push hl
+.rd:        ld a, [frames + 1]
+            ld h, a
+            ld a, [frames]
+            ld l, a
+            ld a, [frames + 1]
+            cp h
+            jr nz, .rd
+            ld a, l
             ld [sgb_gap], a
+            ld a, h
+            ld [sgb_gap + 1], a
+            pop hl
+            ret
+; the queue's next packet now if its time has come, from long loads (keeps every register but F)
+sgb_pump:   push af
+            ld a, [sgb_on]
+            and a
+            jr z, .x
+            push hl
+            call sgb_tick
+            pop hl
+.x:         pop af
             ret
 ; B frames of busy waiting (boot: about 4 frames between packets)
 sgb_delay:  push bc
@@ -118,25 +178,23 @@ sgb_delay:  push bc
 ; MASK_EN (A = 0 shown, 2 black) once the packets before it are out: a fade's black on the Super Game
 ; Boy whatever the palette's darkest colour is (the menus' is FF2's window blue). Keeps BC, DE, HL
 sgb_mask0:  push hl                         ; (masking: only the gap waited for, before the
-            ld [sgb_tmp + 15], a            ;   packets queued)
+            ld [sgb_tmp], a            ;   packets queued)
             ld l, a
-.g:         ld a, [sgb_gap]
-            and a
-            jr z, sgb_mask.s
+.g:         call sg_rdy
+            jr nc, sgb_mask.s
             call wait_vbl
-            ld a, [sgb_gap]
+            ld a, [sgb_tk]
             dec a
-            ld [sgb_gap], a
+            ld [sgb_tk], a
             jr .g
 sgb_mask:   push hl
-            ld [sgb_tmp + 15], a            ; (the mode, kept for sgb_mk)
+            ld [sgb_tmp], a            ; (the mode, kept for sgb_mk)
             ld l, a
             ld a, [sgb_on]
             and a
             jr z, .x
-.w:         ld a, [sgb_gap]                 ; (the queue and the gap first)
-            and a
-            jr nz, .f
+.w:         call sg_rdy                     ; (the queue and the gap first)
+            jr c, .f
             ld a, [sgb_qi]
             ld h, a
             ld a, [sgb_qn]
@@ -145,15 +203,14 @@ sgb_mask:   push hl
 .f:         call wait_vbl
             call sgb_tick
             jr .w
-.s:         ld a, [sgb_tmp + 15]            ; (the mode again: sgb_tick takes L)
+.s:         ld a, [sgb_tmp]            ; (the mode again: sgb_tick takes L)
             and a
             ld hl, sg_mk0
             jr z, .p
             ld hl, sg_mk2
 .p:         call sgb_send
-            ld a, SGB_GAP
-            ld [sgb_gap], a
-            ld a, [sgb_tmp + 15]
+            call sg_stamp
+            ld a, [sgb_tmp]
             ld [sgb_mk], a
 .x:         pop hl
             ret
@@ -198,8 +255,13 @@ sgb_detect: xor a
             ld [sgb_on], a
             ld [sgb_qn], a
             ld [sgb_qi], a
-            ld [sgb_gap], a
             ld [sgb_mode], a
+            ld [sgb_tk], a
+            ld a, low(-SGB_GAP)             ; (the first packet at once: as if sent SGB_GAP frames
+            ld [sgb_gap], a                 ;   before the counter's 0)
+            ld a, high(-SGB_GAP)
+            ld [sgb_gap + 1], a
+            xor a
             ld b, 6
             call sgb_delay
             ld hl, SG_MLT2
