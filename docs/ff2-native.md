@@ -1299,3 +1299,24 @@ hidden door. Found and fixed:
   lines drawn, and runs ahead of the next frame's lines: no band where old and new colours meet. Black: no
   list. A next list the fade darkened is dropped (`gr_next` 0). Checked frame by frame: credits pages, the
   main menu opening, Items and back, the menu closing to the map.
+
+## 2026-12-07: the Fight redraw, the flinch scaled
+
+- **Fight / B in battle (owner: instant).** The bottom windows were drawn again whole on every change
+  (display list for both windows, three CRC checks, the renderer, 240 bytes to VRAM): 13 frames to the names
+  window, 16 back. Now (`btl2.s bs_wup`, `vwf.s`): the party window's cells are kept as shown when what it shows
+  is unchanged (`bs_ph`: a Fletcher check of who is in, names, ailments, HP, MP, accents, the windows reaching
+  column 8; its texts are then not even built: `bs_wparty` draws the frame, `bs_wptxt` the texts only when
+  needed); the kept cells given back in one pass (`vw_kpre`); the commands / names side taken from a two-slot
+  cache in cartridge RAM bank 1 when its display list and tiles match (`vw_lget` / `vw_lput`, RAM on only
+  around each access); only columns 0-7 copied to VRAM when the party is kept; no V-Blank wait when the same
+  windows stay (the hand and the target's window follow in the same frame). Color: the names window 1 frame
+  after the press, hand and target window 3; plain Game Boy 3 / 5 (was 13 / 16). The zombie-mode test moved
+  to the outlines' bank (bank 2 full). Tools (scratch): an instruction trace in the SameBoy core (bank, PC, SP)
+  and inclusive per-routine costs from it.
+- **Flinch by damage (owner).** A member's knock-back and its slide back (1 px a frame) are 8 x damage / max
+  HP pixels, rounded up, 1 to 8 (`bs_flamt`): a glancing blow 1 px for one frame, a blow of the max HP or more
+  (one that kills from full health) the old 8. Checked on the same hit with max HP 9999 / 3000 / 1000 / 600 /
+  450 / 400 / 30: 1, 1, 3, 5, 7, 8, 8.
+- Strict checker 0 on Color / plain Game Boy / SGB; RAM map 0 overlaps.
+

@@ -41,6 +41,18 @@ gw_s:       ds 9 * 16       ; records: first line, end line, lines, ramp index, 
                             ;   palette, second palette ($FF none), shown from line, to line
 
 section bank 1, $7400
+; the same windows as the list shown (gr_cur): the cells' palettes only, the list kept
+gr_keep:    ldh a, [is_cgb]
+            and a
+            ret z
+            ld a, [wl_n]
+            and a
+            ret z
+            call gr_groups
+            call gr_cells
+            ld a, [gr_cur]
+            ld [gr_next], a
+            ret
 gr_build:   xor a
             ld [gr_next], a
             ldh a, [is_cgb]

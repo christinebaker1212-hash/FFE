@@ -215,3 +215,68 @@ ol_oamclr:  ld hl, oam_buf
             dec b
             jr nz, .c
             ret
+
+; ---- (moved from vwf.s: bank 2 full) the Color's zombie-mode test (FF1's, docs/gb-lessons.md): volume changes inside a note use
+; NRx2 = $08 (+1 to the playing volume: no restart, no click). Hardware and accurate emulators do
+; it; some emulators ignore it on the Color (mGBA 0.10: the envelopes are lost). A silent note at
+; volume 1, its level read back from PCM12 ($FF76), one $08 write, read again: 1 then 2 = zombie
+; mode works; 1 then 1 = it does not (volume changes restart the note instead); anything else
+; (PCM12 unreadable, as on some Color revisions in double speed): kept as the hardware's rule. The
+; two-write step down ($F7, $F8) checked too (else fifteen steps up)
+snd_ztest:  xor a
+            ldh [$FF25], a                  ; (nothing to the speakers)
+            ldh [$FF10], a
+            ld a, $80
+            ldh [$FF11], a                  ; 50 % duty
+            ld a, $18
+            ldh [$FF12], a                  ; volume 1, up, no envelope steps
+            ld a, $C0
+            ldh [$FF13], a
+            ld a, $87
+            ldh [$FF14], a                  ; frequency $7C0, restart
+            call .zwait                     ; (the hardware ignores a write until the envelope
+            call .zmax                      ;   clock's first tick, 1/64 s)
+            ld d, b                         ; D = the level before
+            ld a, $08
+            ldh [$FF12], a                  ; zombie: + 1
+            call .zmax                      ; B = after
+            push bc
+            ld hl, $FF12                    ; a step down as two writes: back to 1?
+            ld [hl], $F7
+            ld [hl], $F8
+            call .zmax
+            ld a, b
+            cp 1
+            jr z, .pk
+            xor a
+            ld [snd_pair], a                ; (no: steps down by fifteen steps up)
+.pk:        pop bc
+            xor a
+            ldh [$FF12], a                  ; (channel 1 off again)
+            ld a, $FF
+            ldh [$FF25], a
+            ld a, d
+            cp 1
+            ret nz
+            ld a, b
+            cp 1
+            ret nz
+            xor a
+            ld [snd_zmb], a
+            ret
+.zwait:     ld de, $4000                    ; (~55 ms at double speed's worst)
+.zw:        dec de
+            ld a, d
+            or e
+            jr nz, .zw
+            ret
+.zmax:      ld bc, 0                        ; B = the highest level of 256 reads
+.zr:        ldh a, [$FF76]
+            and $0F
+            cp b
+            jr c, .zn
+            ld b, a
+.zn:        dec c
+            jr nz, .zr
+            ret
+

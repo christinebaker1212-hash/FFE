@@ -110,7 +110,7 @@ snd_init:   ld hl, snd_sh                   ; (the output layer's state; the dri
             and a
             jr z, .nz
             push hl
-            ld a, UIGFX_BANK
+            ld a, OL_BANK
             ld hl, snd_ztest
             call bank_call
             pop hl

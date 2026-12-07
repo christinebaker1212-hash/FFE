@@ -49,9 +49,21 @@ bs_mc:      ds 4            ; each member's last command (Cursor Memory)
 bs_mt:      ds 4            ;   and last monster targeted ($FF none)
 bs_gl:      ds 1            ; the results page's growth lines so far (1-3)
 
+section wram, $C59D          ; (free) the party window kept (bs_wup2)
+bs_kdl:     ds 2            ; the drawing's check there (vw_ksd)
+bs_kok:     ds 1            ;   valid
+section wram, $D6DD          ; (free)
+bs_kcl:     ds 2            ;   and its cells' (vw_ksn)
+bs_gk:      ds 1            ; bs_wup: the same windows as shown (the gradient's lists kept)
+
 section wram, $C5BA          ; (free)
 bs_itm:     ds 4            ; each member's item / weapon used this round ($FF none): its name on top
 
+section hram, $FF99         ; (free)
+bs_ppend:   ds 1            ; the party window's frame drawn, its texts not yet (bs_wup: only when
+bs_kph:     ds 1            ;   its cells are not kept); bs_kdl is the party's check (bs_ph), not vw_ksd's
+bs_kpk:     ds 1            ;   (this drawing's kind)
+bs_rw:      ds 1            ; bs_rows: the columns copied (8: the party window kept as shown)
 section hram, $FFD8         ; (free) bs_tdir's search
 bt_dx:      ds 1
 bt_dy:      ds 1
@@ -65,6 +77,10 @@ section bank BTL2_BANK, $4000
 bs_open:    call bn_off                     ; (the field's place-name banner down first)
             xor a
             ld [fx_act], a
+            ld [bs_kok], a
+            ld a, UIGFX_BANK                ; (the windows' cache void: vwf.s vw_lget)
+            ld hl, vw_linv
+            call bank_call
             ld a, $36
             ld [fx_w + $F6], a              ; (fx.s fx_dmgb)
             call bs_fadeout
@@ -1139,14 +1155,72 @@ bs_flinch:  ld a, [z_27]
             ret nz
             ld a, b
             ld [fl_m], a
+            call bs_flamt                   ; (as far as the blow is heavy: owner, 2026-12-07)
+            ld [fl_x], a
+            ld c, a
+            ld a, [fl_m]
+            ld e, a
+            ld d, 0
             ld hl, c_x
             add hl, de
             ld a, [hl]
-            add a, 8
+            add a, c
             ld [hl], a
-            ld a, 8
-            ld [fl_x], a
             jp bs_sprites
+; A = the knock-back in pixels (= its frames sliding back), 1-8: 8 x the damage (bs_hv) / the member's
+; max HP, rounded up; a blow of the max HP or more (one that kills from full health) 8, a glancing one 1
+bs_flamt:   ld a, [fl_m]
+            call ent
+            ld de, $0E
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a                         ; HL = max HP
+            ld a, [bs_hv]
+            ld e, a
+            ld a, [bs_hv + 1]
+            ld d, a                         ; DE = the damage
+            ld a, h
+            or l
+            jr z, .max
+            ld a, e
+            sub l
+            ld a, d
+            sbc a, h
+            jr nc, .max
+.sc:        ld a, h                         ; (both under 4096: 8 x the damage in 16 bits)
+            cp $10
+            jr c, .go
+            srl h
+            rr l
+            srl d
+            rr e
+            jr .sc
+.go:        sla e
+            rl d
+            sla e
+            rl d
+            sla e
+            rl d
+            ld b, h
+            ld c, l
+            ld a, 1
+.k:         push af                         ; the least k with k x max HP >= 8 x damage
+            ld a, l
+            sub e
+            ld a, h
+            sbc a, d
+            jr nc, .kd
+            add hl, bc
+            pop af
+            inc a
+            cp 8
+            jr c, .k
+            ret
+.kd:        pop af
+            ret
+.max:       ld a, 8
+            ret
 ; one frame of the slide (A = 0: all of it at once)
 bs_flslide: ld b, a
             ld a, [fl_x]
@@ -1465,6 +1539,7 @@ bs_wnew:    ld hl, smap + 32 * BS_WROW
             ld c, 6
             call smap_keep
             xor a
+            ldh [bs_ppend], a
             ld [wl_n], a
             ld [dl_n], a
             ld a, low(heap)
@@ -1594,10 +1669,15 @@ BP_WORD    = 123            ; (an ailment: "HP/word", FF1's party lines)
 N_DIGIT0   = $D0            ; (gfx.py: the narrow digits, slash)
 N_SLASH    = $DA
 bs_hpc     = bs_line + 4    ; (the HP's ink, while its line is drawn)
-bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, MP
-            ld de, 12 * 256 + 6
-            FAR UI_BANK, win
-            xor a
+bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, MP (the window
+            ld de, 12 * 256 + 6             ;   now, its texts in bs_wup: none while its cells are
+            FAR UI_BANK, win                ;   kept as shown)
+            ld a, 1
+            ldh [bs_ppend], a
+            ret
+; the party window's texts (bs_wup)
+bs_wptxt:   xor a
+            ldh [bs_ppend], a
 .m:         ld [bs_i], a
             ld e, a
             ld d, 0
@@ -1749,6 +1829,77 @@ bs_wparty:  ld bc, 8 * 256 + BS_WROW        ; the party: name, HP current/max, M
             cp 4
             jp nz, .m
             ret
+; DE = a check of everything the party window's texts show (bs_wptxt: who is in, names, ailments,
+; HP, MP; the accents, the shadow) and of the windows from column 8 (Fletcher's sums)
+bs_ph:      ld de, 0
+            ld hl, c_on
+            ld b, 4
+            call .add
+            ld hl, save_page + $100 + 2     ; (names: records 1 + 2, 64 bytes apart)
+            ld c, 4
+.nm:        ld b, 6
+            push hl
+            call .add
+            pop hl
+            ld a, l
+            add a, 64
+            ld l, a
+            jr nc, .nh
+            inc h
+.nh:        dec c
+            jr nz, .nm
+            ld hl, btl_recs + 8             ; (status 1, 2, HP, MP, HP max: 48 bytes apart)
+            ld c, 4
+.rc:        ld b, 8
+            push hl
+            call .add
+            pop hl
+            ld a, l
+            add a, 48
+            ld l, a
+            jr nc, .rh
+            inc h
+.rh:        dec c
+            jr nz, .rc
+            ld hl, acc_a
+            ld b, 2
+            call .add
+            ld hl, vw_shd
+            ld b, 1
+            call .add
+            ld a, [wl_n]
+            and a
+            ret z
+            ld c, a
+            ld hl, wl
+.w:         push hl                         ; (the windows reaching column 8)
+            ld a, [hl+]
+            inc hl
+            add a, [hl]
+            pop hl
+            cp 9
+            jr c, .wn
+            ld b, 4
+            call .add
+            jr .wx
+.wn:        inc hl
+            inc hl
+            inc hl
+            inc hl
+.wx:        ld a, c
+            add a, e
+            ld e, a
+            dec c
+            jr nz, .w
+            ret
+.add:       ld a, [hl+]
+            add a, d
+            ld d, a
+            add a, e
+            ld e, a
+            dec b
+            jr nz, .add
+            ret
 ; HL = a number, B = x (S_RIGHT: its last pixel), C = row, A = style: in the narrow digits
 bs_nnum:    push af
             push bc
@@ -1815,7 +1966,7 @@ bs_wup:     ld hl, wl_n                     ; the same windows as shown: their t
             jr nz, .chg
             ld a, [hl]
             cp d
-            jr z, bs_wup2
+            jr z, .same
 .chg:       ld a, d
             ld [hl-], a
             ld [hl], e
@@ -1865,7 +2016,12 @@ bs_wup:     ld hl, wl_n                     ; the same windows as shown: their t
 .blank:     ld hl, smap + 32 * BS_WROW      ;   else shown first without their texts (no old text
             ld de, $9C00                    ;   on tiles being drawn again)
             call bs_rows
-bs_wup2:    ld a, $80
+            jr bs_wup2
+.same:      ld a, 1
+            jr bs_wup3
+bs_wup2:    xor a
+bs_wup3:    ld [bs_gk], a
+            ld a, $80
             ld [vw_base], a
             ld a, [bb_on]                   ; (the top window up: its letters' tiles, from $DF down,
             cp 1                            ;   kept from the renderer: btl5.s bb_take)
@@ -1878,16 +2034,108 @@ bs_wup2:    ld a, $80
             ld a, [bb_ids]
             inc a
 .cap:       ld [vw_cap], a
+            ld a, 8                         ; (the party window: its cells kept as shown when
+            ld [vw_kc], a                   ;   nothing in it or on its cells changed since the
+            ld a, BS_WROW                   ;   last drawing; the commands / names window beside
+            ld [vw_kr], a                   ;   it changes at once: owner, 2026-12-07)
+            ldh a, [bs_ppend]               ; (the party window: its check from what it shows;
+            ldh [bs_kpk], a                 ;   else the display list's, vw_ksd)
+            and a
+            jr z, .kd
+            call bs_ph
+            jr .kq
+.kd:        ld a, UIGFX_BANK
+            ld hl, vw_ksd
+            call bank_call
+.kq:        push de
+            ld a, [bs_kok]
+            and a
+            jr z, .nk
+            ldh a, [bs_kpk]
+            ld hl, bs_kph
+            cp [hl]
+            jr nz, .nk
+            ld hl, bs_kdl
+            ld a, [hl+]
+            cp e
+            jr nz, .nk
+            ld a, [hl]
+            cp d
+            jr nz, .nk
+            ld a, UIGFX_BANK
+            ld hl, vw_ksk
+            call bank_call
+            ld hl, bs_kcl
+            ld a, [hl+]
+            cp e
+            jr nz, .nk
+            ld a, [hl]
+            cp d
+            jr z, .kk
+.nk:        xor a
+            ld [vw_kc], a
+            ldh a, [bs_ppend]               ; (not kept: the party's texts drawn)
+            and a
+            call nz, bs_wptxt
+.kk:        ld a, UIGFX_BANK
+            ld hl, vw_render
+            call bank_call
+            ld a, [vw_kc]                   ; (the kept tiles out of range after all, vw_kpre: drawn
+            and a                           ;   again whole, the party's texts too)
+            jr nz, .kr
+            ldh a, [bs_ppend]
+            and a
+            jr z, .kr
+            call bs_wptxt
             ld a, UIGFX_BANK
             ld hl, vw_render
             call bank_call
+.kr:        ld a, [vw_kc]                   ; (kept: the cells as they were, vw_ksk's check holds)
+            and a
+            ld a, 20
+            jr z, .kw
+            ld a, 8
+.kw:        ldh [bs_rw], a
+            ld a, [vw_kc]
+            and a
+            ld a, 8
+            ld [vw_kc], a
+            pop de
+            ld hl, bs_kdl
+            ld a, e
+            ld [hl+], a
+            ld [hl], d
+            jr nz, .ks
+            ld a, UIGFX_BANK
+            ld hl, vw_ksn
+            call bank_call
+            ld hl, bs_kcl
+            ld a, e
+            ld [hl+], a
+            ld [hl], d
+.ks:        ldh a, [bs_kpk]
+            ldh [bs_kph], a
+            ld a, 1
+            ld [bs_kok], a
             xor a
+            ld [vw_kc], a
             ld [vw_base], a
             ld [vw_cap], a
+            ld a, [bs_gk]                   ; (the same windows over a gradient shown: its lists
+            and a                           ;   as they are, the cells' palettes only)
+            jr z, .gb
+            ld a, [gr_cur]
+            and a
+            jr z, .gb
+            FAR UI_BANK, gr_keep
+            jr .gd
+.gb:        ld a, 20                        ; (new windows: every cell's palette may change)
+            ldh [bs_rw], a
             FAR UI_BANK, gr_build
+.gd:
             ld hl, smap + 32 * BS_WROW
             ld de, $9C00
-            call bs_rows
+            call bs_rowsn
             ldh a, [is_cgb]
             and a
             jr z, .g
@@ -1895,21 +2143,37 @@ bs_wup2:    ld a, $80
             ldh [rVBK], a
             ld hl, sattr + 32 * BS_WROW
             ld de, $9C00
-            call bs_rows
+            call bs_rowsn
             xor a
             ldh [rVBK], a
-.g:         call wait_vbl
+.g:         ld a, [bs_gk]                   ; (the same windows: no V-Blank waited for, the hand and
+            and a                           ;   the target's window drawn in this frame too)
+            jr z, .gw
+            ld a, [tr_wh]
+            and a
+            jr nz, .gw
+            ldh a, [is_cgb]
+            and a
+            ret z
+            ld a, [gr_cur]
+            and a
+            ret nz
+.gw:        call wait_vbl
             ld a, [tr_wh]                   ; (fading in from the encounter transition's white:
             and a                           ;   the gradient after it, bs_open)
             ret nz
             ld a, [gr_next]
             ld [gr_cur], a
             ret
-bs_rows:    ld c, 6
+bs_rows:    ld a, 20
+            ldh [bs_rw], a
+bs_rowsn:   ld c, 6
 .r:         push bc
             push hl
             push de
-            ld bc, 20
+            ldh a, [bs_rw]
+            ld c, a
+            ld b, 0
             call vram_copy
             pop de
             pop hl

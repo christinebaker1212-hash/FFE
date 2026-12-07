@@ -99,6 +99,19 @@ vw_p2:      ds 1            ;   tile this drawing has not used
 vw_tid:     ds 1
 vw_old:     ds 1            ; the cell's tile in the last drawing (scr_new keeps it: vw_old_at)
 
+section wram, $CD3F
+vw_kc:      ds 1            ; columns vw_kc .. 19 kept from the last drawing (0: none; the battle's
+section wram, $CDE7         ;   party window while its commands / names window changes: vw_kpre)
+vw_kr:      ds 1            ;   on rows vw_kr .. 17
+section wram, $C5BE
+vw_krow:    ds 1            ; the row being drawn is a kept one
+section hram, $FF91
+vw_rmask:   ds 3            ; the rows with an item drawn on them (bit per row: vw_rany)
+vw_lkey:    ds 2            ; the other side's check (vw_lget), for vw_lput
+vw_lslot:   ds 1            ; the cache slot used last
+vw_lok:     ds 1            ;   vw_lkey made: the drawing is stored after (vw_lput)
+vw_kdn:     ds 1            ; the kept cells given back already (vw_kpre: one pass)
+
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
 ; windows); changed tiles to VRAM (vram_copy: the LCD on)
@@ -117,6 +130,7 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
             inc de
             dec b
             jr nz, .cp
+            call vw_rmk                     ; (the rows with items)
             ld a, [vw_lim]                  ; (typewriter text: the letters allowed)
             ld [vw_left], a
             ld a, [vw_r0]                   ; (the last inked row: from the first drawn)
@@ -145,6 +159,9 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
 .cc:        ld [hl+], a
             dec b
             jr nz, .cc
+            call vw_kpre                    ; (kept cells: their tiles taken first)
+            call vw_lget                    ; (the other side as drawn before: from the cache)
+            jp c, .fin
             ld a, 18
             ld [vw_r1], a
             ld a, [vw_from]
@@ -179,7 +196,20 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
             jr nz, .dr
             call vw_skip
             jr c, .sk
-.dr:        ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
+.dr:        call vw_rany                    ; (nothing on the row: not drawn)
+            jp nc, .sk
+            xor a                           ; (a kept row: its cells from vw_kc keep their tiles,
+            ld [vw_krow], a                 ;   its items there are not drawn)
+            ld a, [vw_kc]
+            and a
+            jr z, .dr1
+            ld a, [vw_row]
+            ld hl, vw_kr
+            cp [hl]
+            jr c, .dr1
+            ld a, 1
+            ld [vw_krow], a
+.dr1:       ld hl, rowbuf                   ; the row buffer blank (colour 2: low 0, high $FF)
             ld b, 20 * 8
 .cl:        xor a
             ld [hl+], a
@@ -211,7 +241,19 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
             ld [vw_item], a
             ld a, h
             ld [vw_item + 1], a
+            ld a, [vw_krow]                 ; (in the kept columns: not drawn)
+            and a
+            jr z, .ik
+            ld a, [vw_kc]
+            add a, a
+            add a, a
+            add a, a
+            ld b, a
             inc hl
+            ld a, [hl-]
+            cp b
+            jr nc, .nx
+.ik:        inc hl
             inc hl
             xor a
             ld [vw_yo], a
@@ -273,7 +315,9 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
             ld hl, vw_r1
             cp [hl]
             jr nz, .row
-            xor a
+            call vw_lput
+.fin:       xor a
+            ldh [vw_kdn], a
             ld [vw_r0], a
             ld [vw_kept], a
             ld [vw_dt0], a
@@ -585,7 +629,18 @@ vw_skip:    ld c, 0
 
 ; the row's inked cells: the next screen tile each, sent if changed; smap / sattr
 vw_cells:   ld c, 0
-.c:         ld hl, ink
+.c:         ld a, [vw_krow]                 ; (a kept cell: its last tile back)
+            and a
+            jr z, .c0
+            ld a, [vw_kc]
+            dec a
+            cp c
+            jr nc, .c0
+            ldh a, [vw_kdn]
+            and a
+            jp z, .kp
+            jp .n
+.c0:        ld hl, ink
             ld b, 0
             add hl, bc
             ld a, [hl]
@@ -647,6 +702,791 @@ vw_cells:   ld c, 0
             ld a, c
             cp 20
             jr nz, .c
+            ret
+.kp:        push bc
+            call vw_kcell
+            pop bc
+            jr .n
+
+; ---- a kept cell (column C, row vw_row) given its last tile back, when one of the drawing's own
+; (smap; the Color's attribute from smap_keep's copy)
+vw_kcell:   ld b, c
+            ld a, [vw_row]
+            ld c, a
+            call vw_old_at
+            ld a, [vw_old]
+            call vw_kin
+            ret nc
+            call cell
+            ld [hl], e
+            ldh a, [is_cgb]
+            and a
+            jr z, .ka
+            ld de, SATTR_OFS
+            add hl, de
+            push hl
+            ld a, h
+            add a, $0D
+            ld h, a
+            di
+            ld a, 2
+            ldh [rSVBK], a
+            ld e, [hl]
+            ld a, 1
+            ldh [rSVBK], a
+            ei
+            pop hl
+            ld [hl], e
+.ka:        ld a, [vw_row]
+            ld [vw_lrow], a
+            ld hl, vw_id
+            inc [hl]
+            ret
+
+; A = a tile id -> E = A, carry when vw_lo <= A < vw_hi (BC kept)
+vw_kin:     ld e, a
+            ld a, [vw_hi]
+            ld d, a
+            ld a, e
+            cp d
+            ret nc
+            ld a, [vw_lo]
+            ld d, a
+            ld a, e
+            cp d
+            ccf
+            ret
+
+; NC when no item is drawn on row vw_row (vw_rmask); vw_rbit: row A
+vw_rany:    ld a, [vw_row]
+vw_rbit:    ld c, a
+            srl a
+            srl a
+            srl a
+            add a, low(vw_rmask)
+            ld l, a
+            ld h, $FF
+            ld a, c
+            and 7
+            ld b, a
+            ld a, [hl]
+            inc b
+.s:         rrca
+            dec b
+            jr nz, .s
+            ret
+; vw_rmask: each item's row, an S_HALF text's row below too
+vw_rmk:     ld hl, vw_rmask
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld a, [dl_n]
+            and a
+            ret z
+            ld b, a
+            ld hl, dl
+.i:         ld a, [hl+]                     ; type
+            ld e, a
+            inc hl
+            ld a, [hl+]                     ; row
+            ld c, a
+            call .set
+            ld a, e
+            cp 1
+            jr nz, .n
+            bit 5, [hl]                     ; (style)
+            jr z, .n
+            inc c
+            call .set
+.n:         ld a, l
+            add a, 5
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         dec b
+            jr nz, .i
+            ret
+.set:       ld a, c                         ; row C's bit (HL kept)
+            cp 24
+            ret nc
+            push hl
+            srl a
+            srl a
+            srl a
+            add a, low(vw_rmask)
+            ld l, a
+            ld h, $FF
+            ld a, c
+            and 7
+            ld d, a
+            ld a, 1
+            jr z, .d
+.sl:        add a, a
+            dec d
+            jr nz, .sl
+.d:         or [hl]
+            ld [hl], a
+            pop hl
+            ret
+
+; ---- the other side's cache (cartridge RAM bank 1, on only around each access). A drawing that
+; keeps columns vw_kc.. on rows vw_kr..17 (the battle's party window) remembers its other side's cells
+; (two drawings of it: the commands, the monsters' names); drawn again with the same items, and its
+; tiles still holding their pictures (tsum) and none on screen in the kept part, its cells are put back
+; and nothing is drawn (owner, 2026-12-07: the Fight / B windows at once)
+LC_BASE    = $A000          ; slot k at + $80 k: $A5, check (2), tiles' check (2), tiles (60), attributes
+vw_lon:     ld a, $0A
+            ld [$0000], a
+            ld a, 1
+            ld [$4000], a
+            ret
+vw_loff:    xor a
+            ld [$4000], a
+            ld [$0000], a
+            ret
+; the slots void (a new battle)
+vw_linv:    call vw_lon
+            xor a
+            ld [LC_BASE], a
+            ld [LC_BASE + $80], a
+            jr vw_loff
+; -> A = the other side's cells (Z, NC: none or too many), vw_tmp + 2 = A
+vw_ln:      ld a, [vw_kr]
+            ld b, a
+            ld a, 18
+            sub b
+            jr c, .no
+            jr z, .no
+            ld b, a
+            ld a, [vw_kc]
+            and a
+            jr z, .no
+            ld c, a
+            xor a
+.m:         add a, c
+            cp 61
+            jr nc, .no
+            dec b
+            jr nz, .m
+            ld [vw_tmp + 2], a
+            and a
+            ret
+.no:        xor a
+            ret
+; carry: the other side put back from the cache (vw_cur marked)
+vw_lget:    xor a
+            ldh [vw_lok], a
+            ld a, [vw_kc]
+            and a
+            ret z
+            ld a, [vw_kr]                   ; (an item on a row above: drawn)
+            and a
+            jr z, .r0
+            ld b, a
+.ra:        ld a, b
+            dec a
+            push bc
+            call vw_rbit
+            pop bc
+            jr c, .nc
+            dec b
+            jr nz, .ra
+.r0:        call vw_ln
+            ret z
+            ld a, 1
+            ld [vw_tmp + 3], a
+            ld a, 3                         ; the other side's check
+            call vw_ksig
+            ld a, e
+            ldh [vw_lkey], a
+            ld a, d
+            ldh [vw_lkey + 1], a
+            ld a, 1
+            ldh [vw_lok], a
+            call vw_lon
+            ld hl, LC_BASE
+            call .slot
+            jr c, .hit
+            ld hl, LC_BASE + $80
+            call .slot
+            jr c, .hit
+            call vw_loff
+.nc:        and a
+            ret
+.hit:       ld a, l                         ; (the slot used last)
+            rlca
+            and 1
+            ldh [vw_lslot], a
+            xor a
+            ldh [vw_lok], a
+            call vw_loff
+            scf
+            ret
+.slot:      ld a, l
+            ld [vw_tmp], a
+            ld a, h
+            ld [vw_tmp + 1], a
+            ld a, [hl+]
+            cp $A5
+            jr nz, .sn
+            ldh a, [vw_lkey]
+            cp [hl]
+            jr nz, .sn
+            inc hl
+            ldh a, [vw_lkey + 1]
+            cp [hl]
+            jr nz, .sn
+            inc hl
+            push hl
+            call vw_lsum                    ; DE: the tiles' check now (carry: one taken or out of range)
+            pop hl
+            jr c, .sn
+            ld a, [hl+]
+            cp e
+            jr nz, .sn
+            ld a, [hl]
+            cp d
+            jr nz, .sn
+            call vw_lmark                   ; the cells back
+            call vw_lcells
+            ld a, [vw_tmp]
+            ld l, a
+            ld a, [vw_tmp + 1]
+            ld h, a
+            scf
+            ret
+.sn:        ld a, [vw_tmp]
+            ld l, a
+            ld a, [vw_tmp + 1]
+            ld h, a
+            and a
+            ret
+; the slot at vw_tmp: its tiles' check -> DE; carry when a tile is out of the drawing's range or taken
+vw_lsum:    ld de, $FFFF
+            ld a, [vw_tmp + 2]
+            ld b, a
+            ld a, [vw_tmp]
+            add a, 5
+            ld l, a
+            ld a, [vw_tmp + 1]
+            adc a, 0
+            ld h, a
+.l:         ld a, [hl+]
+            push hl
+            push bc
+            call .one
+            pop bc
+            pop hl
+            ret c
+            dec b
+            jr nz, .l
+            and a
+            ret
+.one:       cp T_PRIV
+            jr nc, .x
+            ld c, a
+            ld hl, vw_hi
+            cp [hl]
+            ccf
+            ret c
+            ld hl, vw_lo
+            cp [hl]
+            ret c
+            ld a, [vw_tmp + 3]              ; (vw_lget: none taken by the kept cells)
+            and a
+            jr z, .nt
+            ld a, c
+            push de
+            ld hl, vw_cur
+            call vb_bit
+            pop de
+            and [hl]
+            scf
+            ret nz
+.nt:        ld a, c
+            call .mix
+            ld l, c
+            ld h, 0
+            add hl, hl
+            ld bc, tsum
+            add hl, bc
+            ld a, [hl+]
+            call .mix
+            ld a, [hl]
+.mix:       xor e
+            ld e, a
+            ld a, d
+            rla
+            rl e
+            rl d
+.x:         and a
+            ret
+; the slot's tiles marked used
+vw_lmark:   ld a, [vw_tmp + 2]
+            ld b, a
+            ld a, [vw_tmp]
+            add a, 5
+            ld l, a
+            ld a, [vw_tmp + 1]
+            adc a, 0
+            ld h, a
+.l:         ld a, [hl+]
+            cp T_PRIV
+            jr nc, .n
+            push hl
+            push bc
+            ld hl, vw_cur
+            call vb_bit
+            or [hl]
+            ld [hl], a
+            pop bc
+            pop hl
+.n:         dec b
+            jr nz, .l
+            ret
+; the other side's cells from the slot at vw_tmp (columns 0 .. vw_kc - 1, rows vw_kr..17), then the
+; kept cells their last tiles
+vw_lcells:  ld a, [vw_tmp]
+            add a, 5
+            ld e, a
+            ld a, [vw_tmp + 1]
+            adc a, 0
+            ld d, a                         ; DE: the tiles, DE + $3C the attributes
+            ld a, [vw_kr]
+            ld c, a
+.r:         push bc
+            ld b, 0
+            call cell
+            ld a, [vw_kc]
+            ld b, a
+.c:         ld a, [de]
+            ld [hl], a
+            push hl
+            push de
+            ld a, e
+            add a, $3C
+            ld e, a
+            jr nc, .h
+            inc d
+.h:         ld a, h
+            add a, high(SATTR_OFS)
+            ld h, a
+            ld a, [de]
+            ld [hl], a
+            pop de
+            pop hl
+            inc de
+            inc hl
+            dec b
+            jr nz, .c
+            pop bc
+            inc c
+            ld a, c
+            cp 18
+            jr nz, .r
+            ret
+; after a whole drawing with vw_lkey made: its other side into the slot not used last
+vw_lput:    ldh a, [vw_lok]
+            and a
+            ret z
+            xor a
+            ldh [vw_lok], a
+            ld a, [vw_kc]
+            and a
+            ret z
+            call vw_ln
+            ret z
+            xor a
+            ld [vw_tmp + 3], a
+            ldh a, [vw_lslot]
+            xor 1
+            ldh [vw_lslot], a
+            rrca
+            and $80
+            ld [vw_tmp], a
+            ld e, a
+            ld a, high(LC_BASE)
+            ld [vw_tmp + 1], a
+            ld d, a
+            call vw_lon
+            xor a
+            ld [de], a                      ; (void while written)
+            ld a, e
+            add a, 5
+            ld e, a
+            ld a, [vw_kr]
+            ld c, a
+.r:         push bc
+            ld b, 0
+            call cell
+            ld a, [vw_kc]
+            ld b, a
+.c:         ld a, [hl]
+            ld [de], a
+            push hl
+            push de
+            ld a, e
+            add a, $3C
+            ld e, a
+            ld a, h
+            add a, high(SATTR_OFS)
+            ld h, a
+            ld a, [hl]
+            ld [de], a
+            pop de
+            pop hl
+            inc de
+            inc hl
+            dec b
+            jr nz, .c
+            pop bc
+            inc c
+            ld a, c
+            cp 18
+            jr nz, .r
+            call vw_lsum                    ; (a tile out of range: not kept)
+            jr c, .x
+            ld a, [vw_tmp]
+            ld l, a
+            ld a, [vw_tmp + 1]
+            ld h, a
+            ld a, $A5
+            ld [hl+], a
+            ldh a, [vw_lkey]
+            ld [hl+], a
+            ldh a, [vw_lkey + 1]
+            ld [hl+], a
+            ld a, e
+            ld [hl+], a
+            ld [hl], d
+.x:         jp vw_loff
+
+; ---- the kept cells (vw_kc, vw_kr: a whole drawing): each one's last tile, when one of the
+; drawing's own, marked used before anything is drawn (no new picture goes into it). A last tile
+; past the drawing's range (vw_hi: the battle's top window took that end): nothing kept
+vw_kpre:    ld a, [vw_kc]
+            and a
+            ret z
+            ld a, [vw_kr]                   ; (first: every kept tile in range, else none kept)
+            ld c, a
+.r:         call .row
+.c:         call .old
+            cp T_PRIV
+            jr nc, .n
+            ld e, a
+            ld a, [vw_hi]
+            dec a
+            cp e
+            jr c, .no
+.n:         inc hl
+            inc b
+            ld a, b
+            cp 20
+            jr nz, .c
+            inc c
+            ld a, c
+            cp 18
+            jr nz, .r
+            ld a, [vw_kr]                   ; (then each one's tile back in smap / sattr, marked used)
+            ld c, a
+.r2:        call .row
+.c2:        call .old
+            ld e, a
+            ld a, [vw_hi]
+            dec a
+            cp e
+            jr c, .n2
+            ld a, [vw_lo]
+            ld d, a
+            ld a, e
+            cp d
+            jr c, .n2
+            ld [hl], e
+            push hl
+            push bc
+            ld a, e
+            ld hl, vw_cur
+            call vb_bit
+            or [hl]
+            ld [hl], a
+            pop bc
+            pop hl
+            ld a, c
+            ld [vw_lrow], a
+            push hl
+            ld a, [vw_id]
+            inc a
+            ld [vw_id], a
+            ldh a, [is_cgb]
+            and a
+            jr z, .a2
+            ld de, SATTR_OFS
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, h
+            add a, $0D
+            ld h, a
+            di
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [hl]
+            ld [de], a
+            ld a, 1
+            ldh [rSVBK], a
+            ei
+.a2:        pop hl
+.n2:        inc hl
+            inc b
+            ld a, b
+            cp 20
+            jr nz, .c2
+            inc c
+            ld a, c
+            cp 18
+            jr nz, .r2
+            ld a, 1
+            ldh [vw_kdn], a
+            ret
+.row:       ld a, [vw_kc]                   ; B = vw_kc, HL = its cell on row C
+            ld b, a
+            jp cell
+.old:       push hl                         ; A = the cell's last tile (smap_keep's copy)
+            ld a, b
+            cp 12
+            ld de, 20
+            jr c, .s
+            ld de, SATTR_OFS + 8
+.s:         add hl, de
+            ld a, [hl]
+            pop hl
+            ret
+.no:        xor a
+            ld [vw_kc], a
+            ld hl, vw_cur
+            ld b, 28
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            ret
+
+macro VCRC                                  ; A into the CRC DE (BC changed)
+            call vw_crc1
+endm
+vw_crc1:    xor d
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            inc b
+            ld a, [bc]
+            ld e, a
+            ret
+
+; ---- a check of what the kept region shows (vw_kc, vw_kr) -> DE. A = 0: the drawing's part there
+; (the accents, the windows from column vw_kc, the items from its pixel, texts by their letters);
+; 3: the same for the other side (columns, pixels before vw_kc); 1: the kept cells as smap_keep kept
+; them (the last drawing's), 2: as smap holds them; each cell's tile with what the tile holds (tsum)
+vw_ksd:     xor a
+            jr vw_ksig
+vw_ksk:     ld a, 1
+            jr vw_ksig
+vw_ksn:     ld a, 2
+vw_ksig:    ld de, $FFFF
+            cp 1
+            jp z, .cl
+            cp 2
+            jp z, .cl
+            ld [vw_tmp + 4], a              ; (0 the kept side, 3 the other)
+            ld a, [vw_kc]
+            VCRC
+            ld a, [vw_tmp + 4]
+            VCRC
+            ld a, [acc_a]
+            VCRC
+            ld a, [acc_b]
+            VCRC
+            ld a, [vw_shd]
+            VCRC
+            ld a, [wl_n]
+            and a
+            jr z, .we
+            ld hl, wl
+.w:         push af
+            ld a, [vw_kc]
+            ld b, a
+            ld a, [hl]
+            call .side
+            jr nc, .wn
+            ld a, [hl+]
+            VCRC
+            ld a, [hl+]
+            VCRC
+            ld a, [hl+]
+            VCRC
+            ld a, [hl-]
+            VCRC
+            dec hl
+            dec hl
+.wn:        inc hl
+            inc hl
+            inc hl
+            inc hl
+            pop af
+            dec a
+            jr nz, .w
+.we:        ld a, [dl_n]
+            and a
+            ret z
+            ld hl, dl
+.it:        push af
+            push hl
+            ld a, [vw_kc]
+            add a, a
+            add a, a
+            add a, a
+            ld b, a
+            inc hl
+            ld a, [hl-]
+            call .side
+            jr nc, .nx
+            ld a, [hl]
+            cp 1
+            jr z, .tx
+            ld a, 8                         ; (bars, portraits: their 8 bytes)
+.f8:        push af
+            ld a, [hl+]
+            VCRC
+            pop af
+            dec a
+            jr nz, .f8
+            jr .nx
+.tx:        ld a, [hl+]                     ; (texts: type, x, row, style, width, fill, letters)
+            VCRC
+            ld a, [hl+]
+            VCRC
+            ld a, [hl+]
+            VCRC
+            ld a, [hl+]
+            VCRC
+            inc hl
+            inc hl
+            ld a, [hl+]
+            VCRC
+            ld a, [hl-]
+            VCRC
+            dec hl
+            ld a, [hl-]
+            ld l, [hl]
+            ld h, a
+.tl:        ld a, [hl+]
+            and a
+            jr z, .nx
+            VCRC
+            jr .tl
+.nx:        pop hl
+            ld bc, 8
+            add hl, bc
+            pop af
+            dec a
+            jr nz, .it
+            ret
+.side:      cp b                            ; A = x against B: carry when on the side asked
+            jr c, .lo
+            ld a, [vw_tmp + 4]              ; (x >= B: mode 0)
+            cp 1
+            ret
+.lo:        ld a, [vw_tmp + 4]              ; (x < B: mode 3)
+            cp 3
+            ccf
+            ret
+.cl:        ld [vw_tmp + 4], a              ; (each byte: E xor it, DE rotated left)
+            ld a, [vw_kr]
+            ld c, a
+.r:         push bc
+            ld b, 0                         ; HL = smap + 32 row
+            ld l, c
+            ld h, b
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld bc, smap
+            add hl, bc
+            ld a, [vw_kc]
+            ld b, a
+.c:         push hl
+            ld a, [vw_tmp + 4]
+            cp 2
+            ld a, b
+            jr z, .cu
+            cp 12
+            jr nc, .ch
+            add a, 20
+            jr .cu
+.ch:        push de
+            ld de, SATTR_OFS + 8
+            add hl, de
+            pop de
+.cu:        add a, l
+            ld l, a
+            jr nc, .cg
+            inc h
+.cg:        ld a, [hl]
+            ld c, a
+            xor e
+            ld e, a
+            ld a, d
+            rla
+            rl e
+            rl d
+            ld a, c
+            cp T_PRIV
+            jr nc, .cn
+            ld l, c
+            ld h, 0
+            add hl, hl
+            push bc
+            ld bc, tsum
+            add hl, bc
+            ld a, [hl+]
+            xor e
+            ld e, a
+            ld a, d
+            rla
+            rl e
+            rl d
+            ld a, [hl]
+            xor e
+            ld e, a
+            ld a, d
+            rla
+            rl e
+            rl d
+            pop bc
+.cn:        pop hl
+            inc b
+            ld a, b
+            cp 20
+            jr nz, .c
+            pop bc
+            inc c
+            ld a, c
+            cp 18
+            jr nz, .r
+            ret
+.b:         xor d                           ; (A into the CRC DE; BC changed)
+            ld c, a
+            ld b, high(UG_CRCH)
+            ld a, [bc]
+            xor e
+            ld d, a
+            ld b, high(UG_CRCL)
+            ld a, [bc]
+            ld e, a
             ret
 
 ; ---- a screen tile for the picture at HL (16 bytes; HL kept) -> vw_tid (and A), carry: none left.
@@ -2206,70 +3046,6 @@ ty_speed:   ld a, [CF_TSPD]
             ld [ty_rate], a                 ; (kept there: bank_call takes A)
             ret
 .t:         db 21, 32, 60, 0, 12
-
-; ---- the Color's zombie-mode test (FF1's, docs/gb-lessons.md): volume changes inside a note use
-; NRx2 = $08 (+1 to the playing volume: no restart, no click). Hardware and accurate emulators do
-; it; some emulators ignore it on the Color (mGBA 0.10: the envelopes are lost). A silent note at
-; volume 1, its level read back from PCM12 ($FF76), one $08 write, read again: 1 then 2 = zombie
-; mode works; 1 then 1 = it does not (volume changes restart the note instead); anything else
-; (PCM12 unreadable, as on some Color revisions in double speed): kept as the hardware's rule. The
-; two-write step down ($F7, $F8) checked too (else fifteen steps up)
-snd_ztest:  xor a
-            ldh [$FF25], a                  ; (nothing to the speakers)
-            ldh [$FF10], a
-            ld a, $80
-            ldh [$FF11], a                  ; 50 % duty
-            ld a, $18
-            ldh [$FF12], a                  ; volume 1, up, no envelope steps
-            ld a, $C0
-            ldh [$FF13], a
-            ld a, $87
-            ldh [$FF14], a                  ; frequency $7C0, restart
-            call .zwait                     ; (the hardware ignores a write until the envelope
-            call .zmax                      ;   clock's first tick, 1/64 s)
-            ld d, b                         ; D = the level before
-            ld a, $08
-            ldh [$FF12], a                  ; zombie: + 1
-            call .zmax                      ; B = after
-            push bc
-            ld hl, $FF12                    ; a step down as two writes: back to 1?
-            ld [hl], $F7
-            ld [hl], $F8
-            call .zmax
-            ld a, b
-            cp 1
-            jr z, .pk
-            xor a
-            ld [snd_pair], a                ; (no: steps down by fifteen steps up)
-.pk:        pop bc
-            xor a
-            ldh [$FF12], a                  ; (channel 1 off again)
-            ld a, $FF
-            ldh [$FF25], a
-            ld a, d
-            cp 1
-            ret nz
-            ld a, b
-            cp 1
-            ret nz
-            xor a
-            ld [snd_zmb], a
-            ret
-.zwait:     ld de, $4000                    ; (~55 ms at double speed's worst)
-.zw:        dec de
-            ld a, d
-            or e
-            jr nz, .zw
-            ret
-.zmax:      ld bc, 0                        ; B = the highest level of 256 reads
-.zr:        ldh a, [$FF76]
-            and $0F
-            cp b
-            jr c, .zn
-            ld b, a
-.zn:        dec c
-            jr nz, .zr
-            ret
 
 ; ---- the field's place-name banner (FF1's rule): entering a map of a place other than the last one
 ; named (the Words screen's map -> place table, kwmem.py), its name centred in a 3-row window at the top
