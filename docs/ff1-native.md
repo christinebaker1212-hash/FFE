@@ -1590,3 +1590,17 @@ one reaches parity, so the owner can keep playing).
       no longer leaves it set for the next gold chest. The field font gets the post-game names' letters (DMG: "X" of X-Potion).
     - Checked in SameBoy, Color and DMG: 15 names through a test hook (not committed), a real gold chest; VRAM/OAM checker 0.
       Built with and without the GBA ROM.
+90. Owner (2026-12-07): "an editable document of every line of text in the game ... when I tell you 'Please reinsert' you will
+    reinsert the new translation, then do a regression test across the game." `tools/gbn/textdump.py`:
+    - `export OUT.xlsx`: every string literal of translations/ff1_*.py, the native build's text tables (ui, itemdesc,
+      spelldesc, strategy_en, pgevents, postgame, cert, bestiary, shrines, pgbattle, names, text) and the `db "..."` strings of
+      src/*.s, kept only if the built ROM shows it (letters found in `build/Final Fantasy.gb`). Lookup keys and references to a
+      name defined elsewhere are left out. One row each: ID (file:line:col), area, table / entry, the Japanese original from
+      script/ff1 where there is one, the English, an empty correction column, layout notes, a fingerprint of the text.
+    - `reinsert IN.xlsx [--dry]`: each filled correction replaces its literal in place after the fingerprint is checked
+      (nothing is written if any row no longer matches); renamed item / monster names are renamed where other tables use
+      them as keys. Control characters show as {^0B}; long multi-line literals are split again as adjacent literals.
+    - Checked: a no-op sheet changes nothing; every row + "Z" changes exactly the 1989 exported strings and 120 key
+      references, the sources still compile. The spreadsheet is sent to the owner, never committed.
+    - After a reinsert: build with and without the GBA ROM (the builders' width asserts catch long text), then the
+      regression tour in SameBoy (Color / DMG / SGB, strict + VRAM checkers 0).

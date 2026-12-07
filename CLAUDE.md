@@ -122,7 +122,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-07: chest messages with was / were / a / an)
+# GB port status (last updated 2026-12-07: translation review export / reinsert tool)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -1498,6 +1498,9 @@ Then (item 88): a pre-Chaos suspend save for the owner (made with a test build, 
 rate wrapped past 255 (Lv 50 Knight + Ultima Weapon showed Accuracy 1), now capped with the cut-off kept for the way back.
 Then (item 89): chest messages with agreement and articles ("there was a Potion!", "were Thief's Gloves!", "was 680 Gil!",
 "was Excalibur!"), line breaks chosen per item at build time; the 17-letter Gauntlets without their icon so the "!" fits.
+Then (item 90): `tools/gbn/textdump.py`: every shown string (1989) exported to a spreadsheet for the owner's review
+(not committed); `reinsert` writes corrections back by fingerprint-checked IDs. Waiting for the owner's "Please reinsert",
+then build both ways and a regression tour.
 
 ## Remaining
 - **FF1 (native build): finished (owner, 2026-11-26):** the owner played it through from New Game to
