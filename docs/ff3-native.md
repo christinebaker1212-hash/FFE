@@ -1378,3 +1378,8 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   Run in the long flee fights. Bot logic added for this run: casting Mini / Toad at triggers that need it, dives to
   world-4 entrances, a way out of the tower's pocket by its other doors, Cid on the Invincible, event warps as map
   links (only the warp's last map counts as its destination: 73 is a passing map).
+
+### 2026-12-07, header title (owner)
+- The cartridge header's title is "FINAL FANTASY 3" (was "FF3 NATIVE"). A Color-only header has 15 title bytes
+  ($0134-$0142, the Color flag $C0 at $0143), so "FINAL FANTASY III" (17) cannot fit; the owner chose this form.
+  Lot Check 13/13, strict checker 0. Release ROM sent.

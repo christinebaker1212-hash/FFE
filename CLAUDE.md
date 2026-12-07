@@ -291,6 +291,7 @@ written to VRAM after the frame wait ran into drawing time: `cut.s cs_vput`). Re
 FF3, 2026-12-06 (owner: "sweep again ... without segments"): one game from New Game to THE END on the current build,
 resumed only from its own states after bot fixes; no engine fault found (the epilogue's blue town and grey flyover are
 FF3's own effects). Details: `docs/ff3-native.md`.
+FF3, 2026-12-07 (owner): header title "FINAL FANTASY 3" (15 bytes, the most a Color-only header holds); release ROM sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

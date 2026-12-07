@@ -776,7 +776,7 @@ def main():
     c9[0x2000:0x4000] = rom.b(0x32, 0x8000, 0x2000)            # $6000: 32
     size = 2
     while size < max(r.banks) + 1: size *= 2
-    rom_bytes = make_rom(r.banks, 'FF3 NATIVE', cart_type=0x1B, rom_banks=size, ram_size_code=0x02, cgb=0xC0)
+    rom_bytes = make_rom(r.banks, 'FINAL FANTASY 3', cart_type=0x1B, rom_banks=size, ram_size_code=0x02, cgb=0xC0)
     open(opt['--out'], 'wb').write(rom_bytes)
     uni = ''.join('%02x:4000 uniform_data_%d\n' % (b, b) for b in range(len(rom_bytes) // 0x4000)
                   if len(set(rom_bytes[b * 0x4000:(b + 1) * 0x4000])) == 1 and rom_bytes[b * 0x4000] != 0xFF
