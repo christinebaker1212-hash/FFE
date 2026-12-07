@@ -1130,7 +1130,7 @@ def main():
     import itemdesc
     assert banks[itemdesc.IDESC_BANK][3:6] != b'\xff\xff\xff' and \
         all(x == 0xFF for x in banks[itemdesc.IDESC_BANK2][-64:]), 'item descriptions overwritten'
-    img = make_rom(banks, 'FF1 NATIVE', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03,
+    img = make_rom(banks, 'FINAL FANTASY', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03,
                    sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())
