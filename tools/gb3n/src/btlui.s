@@ -1208,27 +1208,15 @@ ts_key:     ld a, [btl_new]
             ld [BZ + $AD], a
             ld [BZ + $AE], a
             ret
-.right:     call ts_flip                    ; (a back attack, or the hand on the party: the other
-            jr z, ts_right                  ;   way, so the direction of the enemies leads to them)
-            jr ts_left
-.left:      call ts_flip
-            jr z, ts_left
-            jr ts_right
-; Z: FF3's sense of left / right; NZ: swapped (a back attack, or a member / all members chosen,
-; the party's side: FF3's "right" there leads back to the monsters)
-ts_flip:    ld b, 0
-            ld a, [W7 + $78C3]
+.right:     call ts_flip                    ; 32/9C34: right is 9CDC (towards the party's side:
+            jr z, ts_right                  ;   past the monsters a member, on a member all
+            jr ts_left                      ;   members), 9C80 in a back attack
+.left:      call ts_flip                    ; 32/9C3F: left is 9C80 (past the furthest monster
+            jr z, ts_left                   ;   all monsters, on a member the monsters), 9CDC in
+            jr ts_right                     ;   a back attack
+; 32/90D2: Z in a back attack ($78C3 = $88)
+ts_flip:    ld a, [W7 + $78C3]
             cp $88
-            jr nz, .a
-            inc b
-.a:         ld a, [BZ + $B1]
-            cp 4
-            jr c, .b
-            cp 6
-            jr nc, .b
-            inc b
-.b:         ld a, b
-            and 1
             ret
 ; 32/9C80
 ts_right:   ld a, [BZ + $B1]
