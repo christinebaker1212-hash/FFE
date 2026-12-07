@@ -1413,4 +1413,21 @@ hidden door. Found and fixed:
   dropped, now taken), renderer state (cells, tiles) the same after the menu, Items and Equip, the place-name
   banner (its code moved to `ol.s`'s bank: vwf.s's bank 2 was full), strict checker 0 on Color / plain Game Boy /
   SGB, RAM map 0 overlaps.
-- Next: the sub-screens (Equip / Status open 43-47 frames on the plain Game Boy), other transitions.
+- **Every faded menu screen built with the LCD off** (plain Game Boy / SGB, `ui.s scr_show`): once the fade has reached
+  white / the SGB mask, the LCD goes off (inside a V-Blank) for the build, so its tile copies no longer wait for
+  H-Blank. Sub-screens open about a frame sooner on the plain Game Boy (Equip 43 -> 42, Status 47 -> 46), two to three on
+  the SGB (Equip 29 -> 27, Status 36 -> 33). Most of what is left is the renderer itself (letters, tile checks: about 26
+  frames of full CPU for Equip). Checked: strict checker 0 on Color / plain Game Boy / SGB, menu tour against the build
+  before (SGB 0 differences; plain Game Boy only the same people-on-the-field shots as before).
+- **Chest messages with English grammar** (owner, 2026-12-07; `grammar.py`, `dtext.py CHEST_TEXT`, `dlg.s` codes $06 /
+  $08): "Inside the chest, there was a Potion!", "... was an Ether!", "... were Eye Drops!", "... was Masamune!", "... was
+  500 Gil!". A table in the names bank (`NAME_GRAM`, built from the English names) gives each item its form: a / an
+  (by sound: an Hourglass, a Unicorn Horn), plural "were" with no article (Eye Drops, Hermes Shoes, gloves and
+  gauntlets, Clothes), "was" with no article for unique and proper names (Excalibur, Masamune, Defender, Icebrand,
+  Yoichi's Bow, Egil's Torch, the Goddess's Bell) and mass nouns (Garlic, Spider Silk, Sleep Grass, Mythril, the
+  armours). The names keep the ROM's casing and icons, as in the menus. "Inside the chest, there" is wider than a line,
+  so "there ..." starts the second line, and a name too wide to follow it (measured in the real letters at build time:
+  Diamond Breastplate, Sulfuric Acid Bottle, Mythril Armor) goes on the third. The monster chest (message 76) uses the
+  same words. Only the native port: the NES patch keeps FF2's own wording. Checked on the Color and the plain Game Boy
+  with chests set to each kind of item, gil and a monster chest.
+- Next: the sub-screens' renderer time, other transitions.

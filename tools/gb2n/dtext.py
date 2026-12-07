@@ -20,6 +20,14 @@ sys.path.insert(0, HERE)
 GIFT_MSG = 90                # a system message of our own (an id FF2 leaves empty)
 GIFT_TEXT = ("Every monster in the world, met and recorded? Remarkable! "
              "Please, take this {02}. It suits a scholar of the wilds.")
+# the chest messages (owner, 2026-12-07): the verb and article follow the item (grammar.py; code $06 =
+# "was a" / "was an" / "were" / "was" + the item's name); the NES patch keeps FF2's own wording
+# ("Inside the chest, there" is wider than a line: "there" starts the second; a name too wide to follow
+# it goes on the third: {06} = the verb, article and (fitting) name with its "!", {08} = the name and "!"
+# when it did not fit, else nothing)
+CHEST_TEXT = {1: ' Inside the chest,\n there {06}\n {08}',
+              2: ' Inside the chest,\n there was {03} Gil!',
+              76: ' Inside the chest,\n there {06}\n {08}\n Suddenly, monsters appeared!'}
 DLG_W = 140                 # text pixels on a line
 DLG_LINES = 5
 NAME_W = 54                 # a member's name counted at its widest: six of the widest letters
@@ -67,6 +75,10 @@ class Layout:
                     out.append((b'\x07', NAME_W, 'w'))
                 elif c == '02':
                     out.append((b'\x02', 80, 'w'))
+                elif c == '06':                 # (was / were, the article, the name if it fits)
+                    out.append((b'\x06', 100, 'w'))
+                elif c == '08':                 # (the name, when it did not)
+                    out.append((b'\x08', DLG_W, 'w'))
                 elif c == '03':
                     out.append((b'\x03', 30, 'w'))
                 elif c == '04':
@@ -238,6 +250,9 @@ def build(rom, enc, widths):
                     t = q + '\n' + '\n'.join(' %s: %s Gil' % (pl.strip(), f) for pl, f in fares)
                                                 #   FF2 aligned them with spaces in its fixed letters)
             if t.startswith(' '): t = t[1:].replace('\n ', '\n')
+            if key == 'sys' and e['id'] in CHEST_TEXT:     # (its lines kept apart: each starts with a space)
+                assert '{02}' in t or '{03}' in t, 'chest message %d moved' % e['id']
+                t = CHEST_TEXT[e['id']][1:]
             tab[e['id']] = L.encode(t, kw_ids(t)) if t else b'\x00'
         if key == 'sys':                        # (the Bestiary's gift: Altair's greeter, best.s rb_talk)
             assert tab[GIFT_MSG] == b'\x00'

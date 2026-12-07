@@ -276,6 +276,51 @@ dlg_close:  xor a
             ldh [rLCDC], a
             jp fld_spr_fd
 
+; A = the chest item's grammar byte (grammar.py: bits 0-1 the form, bit 2 the name on the next line)
+dl_gram:    ld a, [t_item]
+            ld l, a
+            ld h, 0
+            ld bc, NAME_GRAM
+            add hl, bc
+            ld a, NAMES_BANK
+            jp far_byte
+; the string at HL (ending in 0) -> DE
+dl_put:     ld a, [hl+]
+            and a
+            ret z
+            ld [de], a
+            inc de
+            jr dl_put
+; the chest item's name -> DE (names bank, via str_buf)
+dl_iname:   push de
+            ld a, [t_item]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            ld de, $4000
+            add hl, de
+            ld a, NAMES_BANK
+            call far_byte
+            ld e, a
+            inc hl
+            ld a, NAMES_BANK
+            call far_byte
+            ld h, a
+            ld l, e
+            ld de, str_buf
+            ld bc, 24
+            ld a, NAMES_BANK
+            call far_copy
+            pop de
+            ld hl, str_buf
+            jr dl_put
+dl_gtab:    dw dl_ga, dl_gan, dl_gwere, dl_gwas  ; (dlg_fill's $06)
+dl_ga:      db @"was a ", 0
+dl_gan:     db @"was an ", 0
+dl_gwere:   db @"were ", 0
+dl_gwas:    db @"was ", 0
+dl_gex:     db @"!", 0
+
 ; one line of the message at HL -> dl_line (members' names filled in, keywords noted); A = the
 ; byte that ended it ($00 end, $01 next line, $0C next page), HL past it. C = the line's row
 dlg_fill:   ld de, dl_line
@@ -296,6 +341,10 @@ dlg_fill:   ld de, dl_line
             jr z, .guest
             cp $02
             jr z, .item
+            cp $06
+            jr z, .gram
+            cp $08
+            jr z, .gram8
             cp $03
             jr z, .gil
             cp $04
@@ -317,38 +366,41 @@ dlg_fill:   ld de, dl_line
             call .name
             pop hl
             jr .c
-.item:      push hl                         ; the chest's item: its name (names bank)
-            push bc
-            push de
-            ld a, [t_item]
+.gram:      push hl                         ; the chest's item read after "there": was a / was an /
+            push bc                         ;   were / was (grammar.py's table, names bank), then its
+            call dl_gram                    ;   name and "!" when they fit on this line (owner,
+            push af                         ;   2026-12-07)
+            and 3
+            add a, a
             ld l, a
             ld h, 0
-            add hl, hl
-            ld de, $4000
-            add hl, de
-            ld a, NAMES_BANK
-            call far_byte
-            ld e, a
-            inc hl
-            ld a, NAMES_BANK
-            call far_byte
-            ld h, a
-            ld l, e
-            ld de, str_buf
-            ld bc, 24
-            ld a, NAMES_BANK
-            call far_copy
-            pop de
-            ld hl, str_buf
-.ic:        ld a, [hl+]
-            and a
-            jr z, .ie
-            ld [de], a
-            inc de
-            jr .ic
-.ie:        pop bc
+            ld bc, dl_gtab
+            add hl, bc
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call dl_put
+            pop af
+            bit 2, a
+            jr nz, .gx
+.gn:        call dl_iname
+            ld hl, dl_gex
+            call dl_put
+.gx:        pop bc
             pop hl
-            jr .c
+            jp .c
+.gram8:     push hl                         ; the name and "!" on a line of their own: only when they did
+            push bc                         ;   not fit after the verb
+            call dl_gram
+            bit 2, a
+            jr nz, .gn
+            jr .gx
+.item:      push hl                         ; the chest's item: its name (names bank)
+            push bc
+            call dl_iname
+            pop bc
+            pop hl
+            jp .c
 .gil:       push hl                         ; the chest's gil: its digits
             push bc
             push de

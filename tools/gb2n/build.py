@@ -35,6 +35,7 @@ import trans
 
 HDR, NBANK = 16, 0x4000
 CORE, UI, UIGFX, NAMES, TESTSAVE, PROPS, MUS, DESC, FDATA, TALK = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+NAME_GRAM = 0x5F00                  # (names bank: each item's was / were and article, grammar.py)
 BTL, BTL2, BTL3, BTL4 = 10, 11, 12, 13                # the battle's code (src/btl*.s)
 BTL5 = 64                                             # the battle's FF1-style touches (src/btl5.s)
 OL = 65                                               # the portraits' outlines (src/ol.s)
@@ -229,7 +230,7 @@ def literals(src, enc):
     return re.sub(r'@"([^"]*)"', lambda m: ', '.join('$%02X' % b for b in ff2_codes(m.group(1), enc)), src)
 
 
-def names_bank(rom):
+def names_bank(rom, gram=bytes(256)):
     """FF2's 256 names from the English ROM (bank 10, pointers $8200) in FF2's letter codes (= tile
     ids): index at $4000 (2 bytes each, bank-3 addresses), strings ending in 0"""
     b10 = rom.bank(10)
@@ -242,7 +243,25 @@ def names_bank(rom):
         a = base + len(data)
         idx += bytes([a & 0xFF, a >> 8])
         data += bytes(b10[o:e]) + b'\0'
-    return bytes(idx + data)
+    out = bytes(idx + data)                 # the chest messages' was / were and article (grammar.py)
+    assert 0x4000 + len(out) <= NAME_GRAM, 'names over the grammar table'
+    return out + bytes(NAME_GRAM - 0x4000 - len(out)) + gram
+
+
+def chest_grammar(rom, enc, widths):
+    """grammar.py's form per item (bits 0-1) and bit 2: the name on a line of its own (the chest message's
+    second line, "there was a Potion!", holds only what fits beside "there "; dtext CHEST_TEXT)"""
+    import grammar
+    gram = bytearray(grammar.table(json.load(open(os.path.join(ROOT, 'script', 'ff2', 'names.json')))))
+    nb = names_bank(rom)
+    def wid(cs): return sum(widths.get(c, 6) for c in cs)
+    room = dtext.DLG_W - wid(ff2_codes('there ', enc))
+    for i in range(256):
+        a = nb[2 * i] | nb[2 * i + 1] << 8
+        name = nb[a - 0x4000:nb.index(0, a - 0x4000)]
+        if wid(ff2_codes(grammar.WORDS[gram[i]], enc)) + wid(name) + wid(ff2_codes('!', enc)) > room:
+            gram[i] |= 4
+    return bytes(gram)
 
 
 def palettes():
@@ -280,7 +299,7 @@ def main():
     rom = Rom(nes)
     consts = dict(T_BLANK=gfx.T_BLANK, T_FRAME=gfx.T_FRAME, T_OUTS=gfx.T_OUTS, T_BAR0=gfx.T_BAR0, ICON_LO=gfx.ICON_LO,
                   T_SLASH=T_SLASH, T_DIGIT0=T_DIGIT0, T_ICON0=T_ICON0,
-                  UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, TESTSAVE_BANK=TESTSAVE, MUS_BANK=MUS)
+                  UI_BANK=UI, UIGFX_BANK=UIGFX, NAMES_BANK=NAMES, NAME_GRAM=NAME_GRAM, TESTSAVE_BANK=TESTSAVE, MUS_BANK=MUS)
     sound.check(rom)
     consts.update(sound.consts(rom))
     fbanks = {}
@@ -458,7 +477,7 @@ def main():
     place(banks, UIGFX, 0x6100, pids)
     place(banks, OL, 0x6000, gfx.ol_tiles(rom))                # the portraits' outlines (src/ol.s)
     place(banks, OL, 0x6900, gfx.hand16(rom))
-    place(banks, NAMES, 0x4000, names_bank(rom))
+    place(banks, NAMES, 0x4000, names_bank(rom, chest_grammar(rom, enc0, widths)))
     place(banks, NAMES, 0x6000, sys_words(rom))
     place(banks, TESTSAVE, 0x4000, save)
     if '--sndtest' in a: place(banks, TESTSAVE, 0x4300, st)

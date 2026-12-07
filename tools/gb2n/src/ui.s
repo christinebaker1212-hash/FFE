@@ -1002,7 +1002,16 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             ld a, OL_BANK
             ld hl, ms_pre
             call bank_call
-.m0:        ld a, [cur_x]                   ; (the hands hidden while drawing; scr_quiet 2: a
+.m0:        ldh a, [is_cgb]                 ; (plain Game Boy / SGB, the screen white / masked: built
+            and a                           ;   with the LCD off, switched off inside a V-Blank; on
+            jr nz, .m1                      ;   again below, built)
+            ld a, [fade_lv]
+            cp 4
+            jr c, .m1
+            call fcall
+            db OL_BANK
+            dw ms_loff
+.m1:        ld a, [cur_x]                   ; (the hands hidden while drawing; scr_quiet 2: a
             push af                         ;   redraw in place, the hand stays)
             ld a, [scr_quiet]
             cp 2
