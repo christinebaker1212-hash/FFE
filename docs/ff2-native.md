@@ -1320,3 +1320,12 @@ hidden door. Found and fixed:
   450 / 400 / 30: 1, 1, 3, 5, 7, 8, 8.
 - Strict checker 0 on Color / plain Game Boy / SGB; RAM map 0 overlaps.
 
+- **Cartridge RAM banking check at boot (owner, after asking whether the bank-1 cache passes Lot Check).** The
+  cache keeps to rule 2.3 (RAM on only around each access; the strict checker's battle goes through Fight / B)
+  and the saves are in bank 0, but a Game Pak whose RAM does not bank (a flash cart set to 8 KB) would make
+  bank 1 the same memory as bank 0 and the cache would overwrite file 1. `title.s t_ramchk` (first thing in
+  `t_boot`): each bank's byte at $BFFF kept, a marker per bank written and read back, the bytes put back; on a
+  mismatch a window "This Game Pak's save memory cannot be used with this game. Please check the Game Pak."
+  and nothing more. Checked in SameBoy with the header's RAM size patched to 8 KB (message on Color / plain
+  Game Boy) and as built (straight to the logo).
+- **Header title "FINAL FANTASY 2"** (owner; 15 characters, the most a header with the Color flag holds).

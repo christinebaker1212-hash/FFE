@@ -29,7 +29,8 @@ tt_ok:      ds 1            ; a file or a suspend point to continue
 
 section bank TITLE_BANK, $4000
 ; ==== from the boot
-t_boot:     call t_logo                     ; SquareSoft (the FF I-II cartridge's logo)
+t_boot:     call t_ramchk                   ; (Lot Check: the Game Pak's RAM banks separate)
+            call t_logo                     ; SquareSoft (the FF I-II cartridge's logo)
             call t_prologue                 ; FF2's card and prophecy (A pages, START skips)
             call t_title                    ; the title: A = 0 New Game, 1 Continue, 2 Extras
 .x:         cp 2
@@ -1844,6 +1845,85 @@ t_pkw:      db @"Whose party?", 0
 t_span:     db @"MMMMMMMMMM", 0
 t_sel0:     db @"SELECT: a b c", 0
 t_sel1:     db @"SELECT: A B C", 0
+; ---- boot: the game keeps the saves in cartridge RAM bank 0 and work data in banks 1-3 (32 KB,
+; MBC5). A Game Pak (a flash cart set to 8 KB) whose RAM banks are one would overwrite the saves:
+; then a message instead of the game. Each bank's byte at $BFFF is kept, a marker written to every
+; bank, read back, and the bytes put back (bs_line: free at boot). RAM on only during the check.
+t_ramchk:   ld a, $0A
+            ld [$0000], a
+            ld hl, bs_line
+            ld c, 0
+.sv:        ld a, c
+            ld [$4000], a
+            ld a, [$BFFF]
+            ld [hl+], a
+            inc c
+            ld a, c
+            cp 4
+            jr nz, .sv
+            ld c, 0
+.wr:        ld a, c
+            ld [$4000], a
+            add a, $A5
+            ld [$BFFF], a
+            inc c
+            ld a, c
+            cp 4
+            jr nz, .wr
+            ld bc, 0                        ; C = bank, B = banks read back wrong
+.vf:        ld a, c
+            ld [$4000], a
+            add a, $A5
+            ld e, a
+            ld a, [$BFFF]
+            cp e
+            jr z, .ok
+            inc b
+.ok:        inc c
+            ld a, c
+            cp 4
+            jr nz, .vf
+            ld hl, bs_line
+            ld c, 0
+.rs:        ld a, c
+            ld [$4000], a
+            ld a, [hl+]
+            ld [$BFFF], a
+            inc c
+            ld a, c
+            cp 4
+            jr nz, .rs
+            xor a
+            ld [$4000], a
+            ld [$0000], a
+            ld a, b
+            and a
+            ret z
+            FAR UI_BANK, scr_new            ; the message, then nothing more
+            ld bc, 0 * 256 + 4
+            ld de, 20 * 256 + 10
+            FAR UI_BANK, win
+            ld hl, t_rambad
+            ld b, 16
+            ld c, 6
+.ln:        ld a, [hl]
+            and a
+            jr z, .sh
+            push bc
+            ld a, S_WHITE
+            call t_tx
+            pop bc
+            inc c
+            jr .ln
+.sh:        call t_show
+.stop:      halt
+            jr .stop
+t_rambad:   db @"This Game Pak's", 0
+            db @"save memory cannot", 0
+            db @"be used with this", 0
+            db @"game. Please check", 0
+            db @"the Game Pak.", 0
+            db 0
 t_susq:     db @"Continue from the", 0
             db @"suspend point?", 0
 ; a full-screen window
