@@ -899,7 +899,7 @@ pal_upd:    ld a, [sgb_on]                  ; (the Super Game Boy: full dark = m
 .cc:        ld a, [CF_LCD]                  ; (the Color's LCD colours: FF1's correction)
             and a
             jr z, .p
-            ld a, UIGFX_BANK
+            ld a, OL_BANK
             ld hl, cc_pal
             call bank_call
 .p:         ld a, 1
@@ -1320,6 +1320,37 @@ vram_copy:  ldh a, [rLCDC]
             ld a, b
             or c
             jr nz, .l
+            ret
+; ---- the main menu's snapshot (ol.s): tile vw_tid's picture at HL (16 bytes) into cartridge RAM
+; bank 2 at $A000 + 16 id (RAM on only for the copy); registers kept but A
+ms_tee:     push hl
+            push de
+            push bc
+            ld a, [vw_tid]
+            swap a
+            ld e, a
+            and $0F
+            add a, $A0
+            ld d, a
+            ld a, e
+            and $F0
+            ld e, a
+            ld a, $0A
+            ld [$0000], a
+            ld a, 2
+            ld [$4000], a
+            ld b, 16
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            xor a
+            ld [$4000], a
+            ld [$0000], a
+            pop bc
+            pop de
+            pop hl
             ret
 ; ---- VRAM fill (as memset) with the LCD on or off: HL, BC bytes (even), A; two bytes per check
 vram_set:   ld d, a

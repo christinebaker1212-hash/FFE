@@ -68,6 +68,10 @@ gr_build:   xor a
             ret nz
             call gr_mkramp
             call gr_recs
+            call fcall                      ; (the same records and ramp as a list kept: taken
+            db OL_BANK                      ;   back, ol.s)
+            dw gq_look
+            ret c
             ld a, [gr_cur]                  ; the list not shown
             cp GR_BUF_A
             ld a, GR_BUF_A
@@ -231,6 +235,9 @@ gr_build:   xor a
             ld [de], a
             ld a, [gr_pg]
             ld [gr_next], a
+            call fcall                      ; (kept: ol.s)
+            db OL_BANK
+            dw gq_store
             ret
 .cnt:       ld a, [gr_nw]
             inc a
@@ -404,7 +411,7 @@ gr_mkramp:  call cf_rgb
             cp 3
             jr nz, .comp
             call fcall                      ; (the LCD colours: the ramp corrected too)
-            db UIGFX_BANK
+            db OL_BANK
             dw cc_ramp
             ret
 

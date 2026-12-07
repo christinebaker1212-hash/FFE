@@ -20,6 +20,16 @@ section hram, $FFD0         ; (free)
 ol_on:      ds 1            ; 1 while outlines (and 8 x 16 sprites) are in use
 ol_ids:     ds 4            ; the portrait whose outline is in VRAM bank 1 at 12 k ($FF: none)
 ol_k:       ds 1
+ms_in:      ds 1            ; the main menu's snapshot put back for this drawing (ms_pre)
+section hram, $FF9D         ; (free) the main menu's snapshot (ms_save)
+ms_val:     ds 1            ;   taken since the boot
+ms_ok:      ds 1            ;   the screen shows it (no other drawing since)
+ms_on:      ds 1            ;   this drawing is the main menu's (mm_draw; tiles kept: ms_tee)
+
+section hram, $FFDD         ; (free) the gradient lists kept (gq_look)
+gq_init:    ds 1            ;   the cache cleared since the boot
+gq_vic:     ds 1            ;   the next entry to replace
+gq_slot:    ds 1            ;   the entry being filled ($FF: none)
 
 section bank OL_BANK, $4000
 ; scr_show (the display list drawn): the outlines of its portraits
@@ -280,3 +290,690 @@ snd_ztest:  xor a
             jr nz, .zr
             ret
 
+
+; ---- the main menu's snapshot (owner, 2026-12-07: menus instant). Opening the menu from the field
+; drew it from nothing: 38 frames of black on the Color, 54 on the plain Game Boy (every letter
+; plotted, every tile checked and sent). The last main-menu drawing is kept in cartridge RAM bank 2
+; (on only around each copy; the boot checks the Game Pak banks its RAM, title.s t_ramchk): the
+; tiles it took (MS_IMG + 16 id: each tile vw_take gave it, ms_tee), its cells and attributes, its
+; rows' signatures, the tiles' checks and which tiles it used. The next main-menu drawing with a fade
+; (from the field, back from a sub-screen) puts that back while the screen is black (ms_rest) and is
+; drawn in place on it: rows whose contents did not change keep their tiles (vwf.s vw_skip); the
+; rest is drawn as usual and the snapshot is taken again (ms_save). The snapshot stands alone: a
+; drawing in between (another screen, the field) never touches it. Kept in high RAM: ms_val (a
+; snapshot taken since the boot), ms_ok (the screen shows the snapshot's picture: no other drawing
+; since), ms_on (this drawing is the main menu's), ms_in (put back for this drawing).
+MS_IMG     = $A000          ; the tiles' pictures (ids $00-$DF)
+MS_MAP     = $B000          ; cells, rows 0-17 x columns 0-19
+MS_ATR     = MS_MAP + 360   ;   their attributes
+MS_SIG     = MS_ATR + 360   ;   sattr columns 28-30 (the rows' signatures)
+MS_TS      = MS_SIG + 54    ; tsum
+MS_T3      = MS_TS + 2 * T_PRIV ; tsum3
+MS_CUR     = MS_T3 + T_PRIV ; vw_cur (28), vw_rid (18), vw_gen
+MS_RID     = MS_CUR + 28
+MS_GEN     = MS_RID + 18
+
+ms_ron:     ld a, $0A
+            ld [$0000], a
+            ld a, 2
+            ld [$4000], a
+            ret
+ms_roff:    xor a
+            ld [$4000], a
+            ld [$0000], a
+            ret
+
+; scr_show, a main-menu drawing, the screen dark: put the snapshot back (a drawing with a fade), go on
+; in place on it (no other drawing since the last one), or leave it out (ms_on 0)
+ms_pre:     xor a
+            ldh [ms_in], a
+            ld a, [scr_quiet]
+            and a
+            jr nz, .q
+            ldh a, [ms_val]
+            and a
+            ret z                           ; (none yet: drawn whole, taken after)
+            call ms_rest
+            ld a, 1
+            ldh [ms_in], a
+            ret
+.q:         ldh a, [ms_ok]
+            and a
+            ret nz
+            xor a
+            ldh [ms_on], a
+            ret
+
+; 18 rows of 20 cells: HL = the screen's (rows of 32), DE = the snapshot's (rows of 20); B = 1: to the
+; snapshot, 0: from it
+ms_rows:    ld c, 18
+.r:         push bc
+            push hl
+            ld c, 20
+.c:         bit 0, b
+            jr z, .f
+            ld a, [hl+]
+            ld [de], a
+            jr .n
+.f:         ld a, [de]
+            ld [hl+], a
+.n:         inc de
+            dec c
+            jr nz, .c
+            pop hl
+            ld bc, 32
+            add hl, bc
+            pop bc
+            dec c
+            jr nz, .r
+            ret
+
+; the drawing just made, as the snapshot (vw_render's view: before the outlines and gradient)
+ms_save:    call ms_ron
+            ld hl, smap
+            ld de, MS_MAP
+            ld b, 1
+            call ms_rows
+            ld hl, sattr
+            ld de, MS_ATR
+            ld b, 1
+            call ms_rows
+            ld hl, sattr + 28               ; the signatures
+            ld de, MS_SIG
+            ld c, 18
+.sg:        ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, l
+            add a, 29
+            ld l, a
+            jr nc, .s1
+            inc h
+.s1:        dec c
+            jr nz, .sg
+            ld hl, tsum
+            ld de, MS_TS
+            ld bc, 2 * T_PRIV
+            call memcpy
+            ld hl, tsum3
+            ld de, MS_T3
+            ld bc, T_PRIV
+            call memcpy
+            ld hl, vw_cur
+            ld de, MS_CUR
+            ld bc, 28
+            call memcpy
+            ld hl, vw_rid
+            ld de, MS_RID
+            ld bc, 18
+            call memcpy
+            ld a, [vw_gen]
+            ld [MS_GEN], a
+            call ms_roff
+            ld a, 1
+            ldh [ms_val], a
+            ldh [ms_ok], a
+            xor a
+            ldh [ms_on], a
+            ret
+
+; the snapshot back, as the last drawing: its tiles to VRAM, its cells as the old cells scr_new keeps
+; (vwf.s vw_old_at: columns 0-11 in smap's 20-31, 12-19 in sattr's 20-27; the Color's attributes in
+; WRAM bank 2 at sattr + $D00), its signatures, checks and tiles in use; the other tiles' checks
+; unknown (the field drew over them)
+ms_rest:    call ms_ron
+            ld c, 0                         ; tiles: each one the snapshot used
+.t:         push bc
+            ld a, c
+            srl a
+            srl a
+            srl a
+            ld e, a
+            ld d, 0
+            ld hl, MS_CUR
+            add hl, de
+            ld a, c
+            and 7
+            ld b, a
+            ld a, [hl]
+            inc b
+.tb:        rrca
+            dec b
+            jr nz, .tb
+            jr nc, .tn
+            ld a, c                         ; HL = MS_IMG + 16 id, DE = its VRAM
+            swap a
+            ld l, a
+            and $0F
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            push hl
+            ld de, MS_IMG
+            add hl, de
+            pop de
+            ld a, c
+            cp $80
+            jr c, .lo
+            ld a, d
+            add a, high($8800 - $800)
+            ld d, a
+            jr .cp
+.lo:        ld a, d
+            add a, high($9000)
+            ld d, a
+.cp:        ld bc, 16
+            call vram_copy
+            jr .tx
+.tn:        ld hl, tsum                     ; (not the snapshot's: unknown)
+            ld b, 0
+            add hl, bc
+            add hl, bc
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            pop bc
+            push bc
+            jr .tz
+.tx:        pop bc
+            push bc
+            ld hl, MS_TS                    ; (the snapshot's: its check)
+            ld b, 0
+            add hl, bc
+            add hl, bc
+            ld e, l
+            ld d, h
+            ld hl, tsum
+            add hl, bc
+            add hl, bc
+            ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl], a
+            ld hl, MS_T3
+            add hl, bc
+            ld a, [hl]
+            ld hl, tsum3
+            add hl, bc
+            ld [hl], a
+.tz:        pop bc
+            inc c
+            ld a, c
+            cp T_PRIV
+            jp nz, .t
+            ld de, MS_MAP                   ; the old cells
+            ld hl, smap + 20
+            ld c, 18
+.om:        push bc
+            push hl
+            ld b, 12
+.o1:        ld a, [de]
+            ld [hl+], a
+            inc de
+            dec b
+            jr nz, .o1
+            ld bc, SATTR_OFS - 12           ; (sattr's 20-27)
+            add hl, bc
+            ld b, 8
+.o2:        ld a, [de]
+            ld [hl+], a
+            inc de
+            dec b
+            jr nz, .o2
+            pop hl
+            ld bc, 32
+            add hl, bc
+            pop bc
+            dec c
+            jr nz, .om
+            ldh a, [is_cgb]                 ; (the Color: the old attributes)
+            and a
+            jr z, .na
+            ld hl, sattr + $D00
+            ld de, MS_ATR
+            ld c, 18
+.ar:        push bc
+            push hl
+            ld b, 20
+.a1:        ld a, [de]
+            inc de
+            ld c, a
+            di
+            ld a, 2
+            ldh [rSVBK], a
+            ld [hl], c
+            ld a, 1
+            ldh [rSVBK], a
+            ei
+            inc hl
+            dec b
+            jr nz, .a1
+            pop hl
+            ld bc, 32
+            add hl, bc
+            pop bc
+            dec c
+            jr nz, .ar
+.na:        ld hl, sattr + 28               ; the signatures
+            ld de, MS_SIG
+            ld c, 18
+.sg:        ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, [de]
+            ld [hl+], a
+            inc de
+            ld a, l
+            add a, 29
+            ld l, a
+            jr nc, .s1
+            inc h
+.s1:        dec c
+            jr nz, .sg
+            ld hl, MS_CUR
+            ld de, vw_cur
+            ld bc, 28
+            call memcpy
+            ld hl, MS_RID
+            ld de, vw_rid
+            ld bc, 18
+            call memcpy
+            ld a, [MS_GEN]
+            ld [vw_gen], a
+            jp ms_roff
+
+; (moved from vwf.s: bank 2 full)
+; ---- the Color's LCD colours (FF1's correction, src/cc.s there; Config: Default, GBC Corrected, GBA
+; Corrected): each channel through the mode's curve (GBC deepens the mid-tones its panel washes out,
+; GBA lifts them for its darker screen), then the saturation raised (GBC by half the distance from the
+; channels' grey, GBA by a quarter). pal_upd runs it over the faded palettes (pal_out), grad.s over the
+; gradient's ramp
+cc_pal:     ld hl, pal_out
+            ld b, 64
+; B colours at HL corrected in place
+cc_run:     ld a, [hl+]
+            ld e, a
+            ld a, [hl-]
+            ld d, a
+            push hl
+            push bc
+            call cc_fix
+            pop bc
+            pop hl
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            dec b
+            jr nz, cc_run
+            ret
+cc_ramp:    ld hl, gr_ramp
+            ld b, 32
+            ld a, [CF_LCD]
+            and a
+            ret z
+            jr cc_run
+; DE = an RGB555 colour -> DE corrected (CF_LCD 1 / 2)
+cc_fix:     ld a, [CF_LCD]
+            and a
+            ret z
+            cp 3
+            ret nc
+            dec a
+            swap a
+            add a, a                        ; 32 (mode - 1)
+            ld c, a
+            ld a, e                         ; red
+            and 31
+            call .lut
+            ld [cc_rgb], a
+            ld a, d                         ; green: E bits 5-7, D bits 0-1
+            and 3
+            ld b, a
+            ld a, e
+            swap a
+            rrca
+            and 7
+            ld e, a
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            or e
+            call .lut
+            ld [cc_rgb + 1], a
+            ld a, d                         ; blue
+            rrca
+            rrca
+            and 31
+            call .lut
+            ld [cc_rgb + 2], a
+            ld hl, cc_rgb                   ; the grey: (r + g + b) / 3
+            ld a, [hl+]
+            add a, [hl]
+            inc hl
+            add a, [hl]
+            ld b, 0
+.d3:        sub 3
+            jr c, .dx
+            inc b
+            jr .d3
+.dx:        ld hl, cc_rgb                   ; each channel: c + (c - grey) / 2 (GBC) or / 4 (GBA)
+            ld e, 3
+.s:         ld a, [hl]
+            sub b
+            sra a
+            ld d, a
+            ld a, c
+            and a
+            ld a, d
+            jr z, .k
+            sra a
+.k:         add a, [hl]
+            bit 7, a
+            jr z, .pz
+            xor a
+.pz:        cp 32
+            jr c, .w
+            ld a, 31
+.w:         ld [hl+], a
+            dec e
+            jr nz, .s
+            ld a, [cc_rgb + 1]              ; packed again
+            ld b, a
+            swap a
+            add a, a
+            and $E0
+            ld e, a
+            ld a, [cc_rgb]
+            or e
+            ld e, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            and 3
+            ld d, a
+            ld a, [cc_rgb + 2]
+            add a, a
+            add a, a
+            or d
+            ld d, a
+            ret
+.lut:       push hl                         ; A = cc_lut[mode][A]
+            add a, c
+            ld l, a
+            ld h, 0
+            push de
+            ld de, cc_lut
+            add hl, de
+            pop de
+            ld a, [hl]
+            pop hl
+            ret
+cc_lut:     db 0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 31
+            db 0, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 24, 25, 26, 27, 27, 28, 29, 30, 30, 31
+
+; ---- the gradient's line lists kept (the Color): grad.s gr_build makes the same list from the same
+; records (gw_s, after gr_recs) and ramp, so the last GQ_N lists are kept in cartridge RAM bank 3 with
+; those inputs and taken back when they match (64k instructions a list). Entry (GQ_SZ bytes): $A5,
+; check (2), key length, list length (2); key from +$10 (the records, their count, the ramp's 64
+; bytes); the list from +$100. Cleared once after each boot (gq_init)
+GQ_N       = 8
+GQ_SZ      = $400
+GQ_KEY     = $10
+GQ_LIST    = $100
+gq_ron:     ld a, $0A
+            ld [$0000], a
+            ld a, 3
+            ld [$4000], a
+            ret
+; -> carry: the list for these records is in the page not shown (gr_next set); NC: none (its key
+; written into the entry to fill: gq_store after the list is made)
+gq_look:    call gq_ron
+            ldh a, [gq_init]
+            and a
+            jr nz, .i
+            ld hl, $A000
+            ld b, GQ_N
+.c:         ld [hl], a
+            ld a, h
+            add a, high(GQ_SZ)
+            ld h, a
+            xor a
+            dec b
+            jr nz, .c
+            inc a
+            ldh [gq_init], a
+.i:         call gq_sum                     ; DE: the key's check, B its length
+            ld hl, $A000
+            ld c, GQ_N
+.e:         ld a, [hl+]
+            cp $A5
+            jr nz, .en
+            ld a, [hl+]
+            cp e
+            jr nz, .en1
+            ld a, [hl+]
+            cp d
+            jr nz, .en2
+            ld a, [hl]
+            cp b
+            jr nz, .en2
+            push bc
+            push de
+            push hl
+            call gq_cmp
+            pop hl
+            pop de
+            pop bc
+            jr z, .hit
+.en2:       dec hl
+.en1:       dec hl
+.en:        dec hl
+            ld a, h
+            add a, high(GQ_SZ)
+            ld h, a
+            dec c
+            jr nz, .e
+            ldh a, [gq_vic]                 ; none: the key into the next entry
+            ldh [gq_slot], a
+            inc a
+            and GQ_N - 1
+            ldh [gq_vic], a
+            call gq_ent
+            xor a
+            ld [hl+], a                     ; (not valid until gq_store)
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            ld a, b
+            ld [hl], a
+            ld a, l
+            and $F0
+            add a, GQ_KEY
+            ld l, a
+            ld d, h
+            ld e, l
+            ld hl, gw_s
+            ld a, [gr_rn]
+            ld c, a
+            add a, a
+            add a, a
+            add a, a
+            add a, c                        ; (9 bytes a record)
+            ld c, a
+            call .cp
+            ld a, [gr_rn]
+            ld [de], a
+            inc de
+            ld hl, gr_ramp
+            ld c, 64
+            call .cp
+            call ms_roff
+            and a
+            ret
+.cp:        ld a, c
+            and a
+            ret z
+.cl:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .cl
+            ret
+.hit:       ld a, l                         ; HL = the entry + 3
+            and $F0
+            ld l, a
+            inc l
+            inc l
+            inc l
+            inc l
+            ld a, [hl+]                     ; the list's length
+            ld c, a
+            ld b, [hl]
+            ld l, low(GQ_LIST)
+            inc h
+            ld a, [gr_cur]                  ; into the page not shown
+            cp GR_BUF_A
+            ld a, GR_BUF_A
+            jr nz, .pg
+            ld a, GR_BUF_B
+.pg:        ld [gr_next], a
+            ld d, a
+            ld e, 0
+.hl:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, .hl
+            ld a, $FF
+            ldh [gq_slot], a
+            call ms_roff
+            scf
+            ret
+; HL = entry gq_slot's start
+gq_ent:     ldh a, [gq_slot]
+            add a, a
+            add a, a
+            add a, high($A000)
+            ld h, a
+            ld l, 0
+            ret
+; the key (records, count, ramp) -> DE its check, B its length
+gq_sum:     ld de, 0
+            ld a, [gr_rn]
+            ld c, a
+            add a, a
+            add a, a
+            add a, a
+            add a, c
+            ld c, a
+            add a, 65
+            ld b, a
+            ld hl, gw_s
+            call .s
+            ld a, [gr_rn]
+            call .b
+            ld hl, gr_ramp
+            ld c, 64
+.s:         ld a, c
+            and a
+            ret z
+.sl:        ld a, [hl+]
+            call .b
+            dec c
+            jr nz, .sl
+            ret
+.b:         xor e                           ; (DE rotated left, the byte added)
+            ld e, a
+            sla e
+            rl d
+            jr nc, .b1
+            inc e
+.b1:        ret
+; Z when the key at entry HL & $FFF0 + GQ_KEY equals the records', count's and ramp's
+gq_cmp:     ld a, l
+            and $F0
+            add a, GQ_KEY
+            ld l, a
+            ld de, gw_s
+            ld a, [gr_rn]
+            ld c, a
+            add a, a
+            add a, a
+            add a, a
+            add a, c
+            ld c, a
+            call .c
+            ret nz
+            ld a, [gr_rn]
+            cp [hl]
+            ret nz
+            inc hl
+            ld de, gr_ramp
+            ld c, 64
+.c:         ld a, c
+            and a
+            ret z
+.cl:        ld a, [de]
+            cp [hl]
+            ret nz
+            inc de
+            inc hl
+            dec c
+            jr nz, .cl
+            ret
+; the list just made (page gr_next, DE at its $FF) into entry gq_slot, made valid
+gq_store:   ldh a, [gq_slot]
+            cp $FF
+            ret z
+            push de
+            call gq_ron
+            pop de
+            inc de                          ; length = DE + 1 - the page
+            ld a, [gr_next]
+            ld b, a
+            ld a, d
+            sub b
+            ld b, a
+            ld c, e
+            call gq_ent
+            ld l, 4
+            ld a, c
+            ld [hl+], a
+            ld a, b
+            ld [hl], a
+            push hl
+            ld l, low(GQ_LIST)
+            inc h
+            ld a, [gr_next]
+            ld d, a
+            ld e, 0
+.c:         ld a, [de]
+            ld [hl+], a
+            inc de
+            dec bc
+            ld a, b
+            or c
+            jr nz, .c
+            pop hl
+            ld l, 0
+            ld [hl], $A5
+            ld a, $FF
+            ldh [gq_slot], a
+            jp ms_roff

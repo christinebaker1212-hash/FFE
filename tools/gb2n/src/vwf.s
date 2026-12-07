@@ -115,7 +115,11 @@ vw_kdn:     ds 1            ; the kept cells given back already (vw_kpre: one pa
 section bank 2, $6200
 ; ---- every row of the display list into screen tiles and smap / sattr (smap cells already hold the
 ; windows); changed tiles to VRAM (vram_copy: the LCD on)
-vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' row signatures void)
+vw_render:  ldh a, [ms_on]                  ; (another drawing: the screen no longer the main
+            and a                           ;   menu's snapshot, ol.s)
+            jr nz, .mo
+            ldh [ms_ok], a
+.mo:        ld a, [vw_sgu]                  ; (not a menu drawing: the menus' row signatures void)
             bit 7, a
             jr nz, .gk
             ld hl, vw_gen
@@ -194,8 +198,14 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
             jr nz, .dr
             call vw_sgok
             jr nz, .dr
+            xor a                           ; (a portrait on the row: the 3 rows below it still
+            call vw_pdo                     ;   on their last tiles, none taken again yet)
+            jr nz, .dr
             call vw_skip
-            jr c, .sk
+            jr nc, .dr
+            ld a, 1                         ; (and given them back: vw_pdo)
+            call vw_pdo
+            jr .sk
 .dr:        call vw_rany                    ; (nothing on the row: not drawn)
             jp nc, .sk
             xor a                           ; (a kept row: its cells from vw_kc keep their tiles,
@@ -328,8 +338,9 @@ vw_render:  ld a, [vw_sgu]                  ; (not a menu drawing: the menus' ro
 ; (its windows, the cells pictures above already took) and every display-list item drawn on it (an
 ; S_HALF text from the row above too), texts with their letters. In an in-place drawing (vw_sgu),
 ; after scr_new kept the last drawing's cells, a row whose signature is the one stored in its sattr
-; columns 28-29 (30 = $5A) is not drawn again: its cells take their last tiles back (vw_skip). Rows
-; with a portrait are always drawn (it fills the rows below). The Equip screen's list took 25 frames
+; columns 28-29 (30 = $5A) is not drawn again: its cells take their last tiles back (vw_skip). A
+; portrait fills its row and the 3 below, which hold its item in their signatures (kept only under
+; the same portrait); its own row is kept with them (vw_pdo). The Equip screen's list took 25 frames
 ; to draw over the slots and back; owner, 2026-12-03: instant
 vw_sig:     ld de, $FFFF
             ld a, [vw_lo]
@@ -375,65 +386,50 @@ vw_sig:     ld de, $FFFF
             pop af
             dec a
             jr nz, .w
-.we:        xor a
-            ld [vw_sgf], a
-            ld a, [dl_n]                    ; a portrait over the row (4 rows from its item's)
-            and a
-            jr z, .pe
+.we:        xor a                           ; the items: one walk (a portrait fills its item's
+            ld [vw_sgf], a                  ;   row and the 3 below: its item in their signatures,
+            ld a, [dl_n]                    ;   so they are kept only under the same portrait; a
+            and a                           ;   text from the row above (bit 5) in this one's)
+            jr z, .e
             ld hl, dl
-.pc:        push af
-            ld a, [hl]
-            cp 3
-            jr nz, .pn
+.it:        push af
             inc hl
             inc hl
             ld a, [vw_row]
             sub [hl]
             dec hl
             dec hl
-            cp 4
-            jr nc, .pn
-            ld a, 1
-            ld [vw_sgf], a
-.pn:        ld bc, 8
-            add hl, bc
-            pop af
-            dec a
-            jr nz, .pc
-.pe:        ld a, [dl_n]
-            and a
-            jr z, .e
-            ld hl, dl
-.it:        push af
-            push hl
-            inc hl
-            inc hl
-            ld a, [vw_row]
-            cp [hl]
             jr z, .on
             dec a
-            cp [hl]
-            jr nz, .nx
-            inc hl
-            bit 5, [hl]
-            jr z, .nx
-            pop hl
-            push hl
-            ld a, [hl]
+            jr z, .ab
+            cp 3
+            jr nc, .nx
+            ld a, [hl]                      ; (2-3 rows below: a portrait's)
+            cp 3
+            jr z, .h8
+            jr .nx
+.ab:        ld a, [hl]                      ; (the row below: a portrait's, or a text's from the
+            cp 3                            ;   row above)
+            jr z, .h8
             cp 1
             jr nz, .nx
-            ld a, $A5                       ; (from the row above)
+            inc hl
+            inc hl
+            inc hl
+            bit 5, [hl]
+            dec hl
+            dec hl
+            dec hl
+            jr z, .nx
+            ld a, $A5
             call .b
-            jr .fe
-.on:        pop hl
-            push hl
-            ld a, [hl]
+            jr .h8
+.on:        ld a, [hl]                      ; (its own row: a portrait's marked, vw_pdo)
             cp 3
-            jr nz, .fe
+            jr nz, .h8
             ld a, 1
             ld [vw_sgf], a
-.fe:        pop hl
-            push hl
+.h8:        push hl
             ld b, 8
 .f8:        ld a, [hl+]
             push bc
@@ -442,10 +438,10 @@ vw_sig:     ld de, $FFFF
             dec b
             jr nz, .f8
             pop hl
-            push hl
             ld a, [hl]
             cp 1
             jr nz, .nx
+            push hl                         ; (a text: its letters)
             ld bc, 4
             add hl, bc
             ld a, [hl+]
@@ -457,8 +453,8 @@ vw_sig:     ld de, $FFFF
             pop af
             and a
             jr nz, .tl
-.nx:        pop hl
-            ld bc, 8
+            pop hl
+.nx:        ld bc, 8
             add hl, bc
             pop af
             dec a
@@ -490,9 +486,7 @@ vw_sgad:    ld a, [vw_row]
 
 ; Z when the row's stored signature is vw_sgv and valid, and no portrait is on it
 vw_sgok:    ld a, [vw_tmp + 4]
-            ld b, a
-            ld a, [vw_sgf]
-            or b
+            and a
             jr nz, .no
             ld a, [vw_row]                  ; (under a window drawn since: drawn)
             ld hl, vw_dt0
@@ -536,95 +530,144 @@ vw_sgst:    call vw_sgad
 ; the row as in the last drawing: each cell whose last tile was one of the drawing's own gets it
 ; back (smap; sattr from WRAM bank 2 on the Color, smap_keep), marked used. Carry: done; NC: one of
 ; those tiles is taken by this drawing already (the row is drawn)
-vw_skip:    ld c, 0
-.c1:        push bc
-            ld b, c
-            ld a, [vw_row]
-            ld c, a
-            call vw_oldk
-            pop bc
-            ld a, [vw_old]
-            call .inr
-            jr nc, .n1
-            push bc
-            ld b, c
-            ld a, [vw_row]
-            ld c, a
-            call cell
-            pop bc
-            ld a, [vw_old]
-            cp [hl]
-            jr z, .n1
-            ld hl, vw_cur
-            push bc
-            call vb_bit
-            pop bc
-            and [hl]
-            ret nz
-.n1:        inc c
-            ld a, c
-            cp 20
-            jr nz, .c1
-            ld c, 0
-.c2:        push bc
-            ld b, c
-            ld a, [vw_row]
-            ld c, a
-            call vw_oldk
-            ld a, [vw_old]
-            call .inr
-            jr nc, .n2
-            call cell
-            ld a, [vw_old]
-            ld [hl], a
-            ld de, SATTR_OFS
+vw_skip:    ld a, [vw_row]                  ; HL = the row in smap
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, smap
             add hl, de
-            ld a, [vw_kept]                 ; (no scr_new: the attribute is still there)
+            ld d, h
+            ld e, l
+            ld c, 0
+            ld a, [vw_kept]                 ; (no scr_new: the cells hold their tiles: marked only)
             and a
-            jr z, .na
+            jr nz, .kp
+            ld b, 20
+            call .cp
+            jr .end
+.kp:        push hl                         ; last tiles: columns 0-11 at smap + 20, 12-19 at
+            ld bc, 20                       ;   sattr + 20
+            add hl, bc
+            ld b, 12
+            call .ck
+            jr nz, .no
+            ld bc, SATTR_OFS - 12
+            add hl, bc
+            ld b, 8
+            call .ck
+            jr nz, .no
+            pop hl
+            ld d, h
+            ld e, l
+            ld bc, 20
+            add hl, bc
+            ld c, b                         ; (C: a cell given back)
+            ld b, 12
+            call .cp
+            push de
+            ld de, SATTR_OFS - 12
+            add hl, de
+            pop de
+            ld b, 8
+            call .cp
+.end:       ld a, c
+            and a
+            jr z, .e1
+            ld a, [vw_row]
+            ld [vw_lrow], a
+.e1:        scf
+            ret
+.no:        pop hl
+            xor a
+            ret
+.ck:        ld a, [hl+]                     ; B cells from DE, last tiles from HL: NZ when one
+            ld c, a                         ;   differs, is the drawing's and taken already
+            ld a, [de]
+            inc de
+            cp c
+            jr z, .kn
+            push hl
+            call .bit
+            jr nc, .kx
+            and [hl]
+            jr nz, .kf
+.kx:        pop hl
+.kn:        dec b
+            jr nz, .ck
+            xor a
+            ret
+.kf:        pop hl
+            ret
+.cp:        ld a, [hl+]                     ; B cells to DE from HL, those of the drawing's tiles
+            push hl                         ;   marked; C = 1 when one was
+            push bc
+            ld c, a
+            call .bit
+            jr nc, .cx
+            or [hl]
+            ld [hl], a
+            ld a, c
+            ld [de], a
+            ld a, [vw_kept]                 ; (the Color after scr_new: the attribute from WRAM
+            and a                           ;   bank 2, smap_keep's copy)
+            jr z, .cy
             ldh a, [is_cgb]
             and a
-            jr z, .na
-            push hl
-            ld a, h
-            add a, $0D
+            jr z, .cy
+            ld a, d
+            add a, high($1000)
             ld h, a
+            ld l, e
             di
             ld a, 2
             ldh [rSVBK], a
-            ld e, [hl]
+            ld c, [hl]
             ld a, 1
             ldh [rSVBK], a
             ei
-            pop hl
-            ld [hl], e
-.na:        ld a, [vw_row]
-            ld [vw_lrow], a
-            ld hl, vw_id
-            inc [hl]
-            ld a, [vw_old]
-            ld hl, vw_cur
-            call vb_bit
-            or [hl]
-            ld [hl], a
-.n2:        pop bc
-            inc c
-            ld a, c
-            cp 20
-            jr nz, .c2
-            scf
+            ld a, d
+            add a, high(SATTR_OFS)
+            ld h, a
+            ld [hl], c
+.cy:        pop bc
+            ld c, 1
+            jr .cz
+.cx:        pop bc
+.cz:        pop hl
+            inc de
+            dec b
+            jr nz, .cp
             ret
-.inr:       ld e, a                         ; A = a tile id -> carry when vw_lo <= A < vw_hi
-            ld a, [vw_hi]
-            ld d, a
-            ld a, e
-            cp d
+.bit:       ld a, c                         ; C = a tile -> carry when vw_lo <= C < vw_hi, HL its
+            ld hl, vw_hi                    ;   byte in vw_cur, A its bit
+            cp [hl]
             ret nc
-            ld a, [vw_lo]
-            ld d, a
-            ld a, e
-            cp d
+            dec hl
+            cp [hl]
             ccf
+            ret nc
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(vw_cur)
+            ld l, a
+            ld h, high(vw_cur)
+            ld a, c
+            cpl
+            inc a
+            and 7
+            add a, high(UG_ROR)
+            push hl
+            ld h, a
+            ld l, 1
+            ld a, [hl]
+            pop hl
+            scf
             ret
 
 ; the row's inked cells: the next screen tile each, sent if changed; smap / sattr
@@ -741,6 +784,90 @@ vw_kcell:   ld b, c
             ld [vw_lrow], a
             ld hl, vw_id
             inc [hl]
+            ret
+
+; ---- a portrait's own row kept (vw_skip): the 3 rows under it, which it fills, are not drawn by it
+; this time. A = 0: Z when their cells' last tiles are all free still (none taken by this drawing),
+; NZ otherwise; A = 1: those cells given their last tiles back (as vw_kcell, marked in use). The rows
+; below then keep or draw as usual (their signatures hold the portrait's item: the same picture)
+vw_pdo:     ld [vw_tmp + 3], a
+            ld a, [vw_sgf]
+            and a
+            ret z
+            ld a, [vw_row]
+            ld [vw_tmp + 4], a              ; (vw_sgok's: read before this)
+            ld hl, dl
+            ld a, [dl_n]
+.p:         push af
+            ld a, [hl]
+            cp 3
+            jr nz, .n
+            inc hl
+            ld c, [hl]                      ; C = its first column
+            inc hl
+            ld a, [vw_tmp + 4]
+            cp [hl]
+            dec hl
+            dec hl
+            jr nz, .n
+            push hl
+            ld d, 3
+.r:         ld a, [vw_row]
+            inc a
+            ld [vw_row], a
+            ld b, 3
+.c:         push bc
+            push de
+            ld a, [vw_tmp + 3]
+            and a
+            jr z, .ck
+            call vw_kcell                   ; (C = the column, the row vw_row)
+            ld a, [vw_old]
+            call vw_kin
+            jr nc, .cn
+            ld hl, vw_cur
+            call vb_bit
+            or [hl]
+            ld [hl], a
+            jr .cn
+.ck:        ld b, c
+            ld a, [vw_row]
+            ld c, a
+            call vw_old_at
+            ld a, [vw_old]
+            call vw_kin
+            jr nc, .cn
+            ld hl, vw_cur
+            call vb_bit
+            and [hl]
+            jr z, .cn
+            pop de                          ; (taken: the row is drawn)
+            pop bc
+            pop hl
+            pop af
+            ld a, [vw_tmp + 4]
+            ld [vw_row], a
+            or 1
+            ret
+.cn:        pop de
+            pop bc
+            inc c
+            dec b
+            jr nz, .c
+            dec c
+            dec c
+            dec c
+            dec d
+            jr nz, .r
+            ld a, [vw_tmp + 4]
+            ld [vw_row], a
+            pop hl
+.n:         ld bc, 8
+            add hl, bc
+            pop af
+            dec a
+            jr nz, .p
+            xor a
             ret
 
 ; A = a tile id -> E = A, carry when vw_lo <= A < vw_hi (BC kept)
@@ -1579,8 +1706,11 @@ vw_take:    push hl
             call vb_bit
             or [hl]
             ld [hl], a
-            ld a, [vw_tid]
             pop hl
+            ldh a, [ms_on]                  ; (the main menu: the tile kept in its snapshot)
+            and a
+            call nz, ms_tee
+            ld a, [vw_tid]
             and a
             ret
 .none:      pop hl
@@ -1870,13 +2000,10 @@ vw_crc:     push hl                         ; (the second check: each byte added
             inc e
             ret
 
-; tile A from HL (16 bytes): sent to VRAM unless tsum says it holds them already
+; tile A from HL (16 bytes), DE = their check and vw_ck the second (vw_take's vw_crc: it was
+; worked out a second time here, a third of a menu's drawing): sent to VRAM unless tsum says the
+; tile holds them already
 vw_tile:    push af
-            push hl
-            call vw_crc                     ; DE = the check (never 0)
-            pop hl
-            pop af
-            push af
             push hl
             ld l, a
             ld h, 0
@@ -3145,133 +3272,3 @@ bn_check:   ld a, [f_wld]
             ldh [rLCDC], a
             ret
 
-; ---- the Color's LCD colours (FF1's correction, src/cc.s there; Config: Default, GBC Corrected, GBA
-; Corrected): each channel through the mode's curve (GBC deepens the mid-tones its panel washes out,
-; GBA lifts them for its darker screen), then the saturation raised (GBC by half the distance from the
-; channels' grey, GBA by a quarter). pal_upd runs it over the faded palettes (pal_out), grad.s over the
-; gradient's ramp
-cc_pal:     ld hl, pal_out
-            ld b, 64
-; B colours at HL corrected in place
-cc_run:     ld a, [hl+]
-            ld e, a
-            ld a, [hl-]
-            ld d, a
-            push hl
-            push bc
-            call cc_fix
-            pop bc
-            pop hl
-            ld a, e
-            ld [hl+], a
-            ld a, d
-            ld [hl+], a
-            dec b
-            jr nz, cc_run
-            ret
-cc_ramp:    ld hl, gr_ramp
-            ld b, 32
-            ld a, [CF_LCD]
-            and a
-            ret z
-            jr cc_run
-; DE = an RGB555 colour -> DE corrected (CF_LCD 1 / 2)
-cc_fix:     ld a, [CF_LCD]
-            and a
-            ret z
-            cp 3
-            ret nc
-            dec a
-            swap a
-            add a, a                        ; 32 (mode - 1)
-            ld c, a
-            ld a, e                         ; red
-            and 31
-            call .lut
-            ld [cc_rgb], a
-            ld a, d                         ; green: E bits 5-7, D bits 0-1
-            and 3
-            ld b, a
-            ld a, e
-            swap a
-            rrca
-            and 7
-            ld e, a
-            ld a, b
-            add a, a
-            add a, a
-            add a, a
-            or e
-            call .lut
-            ld [cc_rgb + 1], a
-            ld a, d                         ; blue
-            rrca
-            rrca
-            and 31
-            call .lut
-            ld [cc_rgb + 2], a
-            ld hl, cc_rgb                   ; the grey: (r + g + b) / 3
-            ld a, [hl+]
-            add a, [hl]
-            inc hl
-            add a, [hl]
-            ld b, 0
-.d3:        sub 3
-            jr c, .dx
-            inc b
-            jr .d3
-.dx:        ld hl, cc_rgb                   ; each channel: c + (c - grey) / 2 (GBC) or / 4 (GBA)
-            ld e, 3
-.s:         ld a, [hl]
-            sub b
-            sra a
-            ld d, a
-            ld a, c
-            and a
-            ld a, d
-            jr z, .k
-            sra a
-.k:         add a, [hl]
-            bit 7, a
-            jr z, .pz
-            xor a
-.pz:        cp 32
-            jr c, .w
-            ld a, 31
-.w:         ld [hl+], a
-            dec e
-            jr nz, .s
-            ld a, [cc_rgb + 1]              ; packed again
-            ld b, a
-            swap a
-            add a, a
-            and $E0
-            ld e, a
-            ld a, [cc_rgb]
-            or e
-            ld e, a
-            ld a, b
-            rrca
-            rrca
-            rrca
-            and 3
-            ld d, a
-            ld a, [cc_rgb + 2]
-            add a, a
-            add a, a
-            or d
-            ld d, a
-            ret
-.lut:       push hl                         ; A = cc_lut[mode][A]
-            add a, c
-            ld l, a
-            ld h, 0
-            push de
-            ld de, cc_lut
-            add hl, de
-            pop de
-            ld a, [hl]
-            pop hl
-            ret
-cc_lut:     db 0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 31
-            db 0, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20, 21, 22, 23, 24, 24, 25, 26, 27, 27, 28, 29, 30, 30, 31

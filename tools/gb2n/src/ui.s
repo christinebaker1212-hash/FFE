@@ -996,7 +996,13 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
             ld a, [scr_quiet]
             and a
             call z, fade_out
-            ld a, [cur_x]                   ; (the hands hidden while drawing; scr_quiet 2: a
+            ldh a, [ms_on]                  ; (the main menu: its snapshot back, ol.s)
+            and a
+            jr z, .m0
+            ld a, OL_BANK
+            ld hl, ms_pre
+            call bank_call
+.m0:        ld a, [cur_x]                   ; (the hands hidden while drawing; scr_quiet 2: a
             push af                         ;   redraw in place, the hand stays)
             ld a, [scr_quiet]
             cp 2
@@ -1008,13 +1014,24 @@ scr_show:   ld a, [scr_hold]                ; (built only: a window goes over it
 .kh:        call ui_accents
             call pal_upd
             ld a, [scr_quiet]               ; (a menu drawing, bit 7; in place, bits 0-1: rows as in
-            or $80                          ;   the last drawing not drawn again)
+            or $80                          ;   the last drawing not drawn again; the main menu's
+            ld b, a                         ;   snapshot put back: in place too)
+            ldh a, [ms_in]
+            or b
             ld [vw_sgu], a
             ld a, UIGFX_BANK
             ld hl, vw_render
             call bank_call                  ; texts, bars, portraits -> tiles, smap / sattr
             xor a
             ld [vw_sgu], a
+            ldh [ms_in], a
+            ldh a, [ms_on]                  ; (the main menu: the snapshot taken again)
+            and a
+            jr z, .m1
+            ld a, OL_BANK
+            ld hl, ms_save
+            call bank_call
+.m1:
             call gr_build                   ; (the Color: palettes per window group, gradient)
             call fcall            ; (the Color: the portraits' outlines)
             db OL_BANK
