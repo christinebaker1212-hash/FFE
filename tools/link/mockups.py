@@ -108,9 +108,9 @@ FF3_PARTY = [M('Luneth', 'Dragon Knight', 'blue', 'hair', 62, 5210, 40, src=(3, 
 
 # poses inside each game's set (index into its pose table) and the tile order of a pose:
 # checked by eye on tools/link/sprites.py's contact sheets
-POSE = {1: dict(stand=0, attack=2, cast=3, hurt=4, order='rows'),
-        2: dict(stand=0, attack=1, cast=4, hurt=2, order='rows'),
-        3: dict(stand=0, attack=2, cast=4, hurt=5, order='rows')}
+POSE = {1: dict(stand=0, attack=2, cast=4, hurt=6, order='rows'),
+        2: dict(stand=0, attack=2, cast=4, hurt=6, order='rows'),
+        3: dict(stand=0, attack=3, cast=4, hurt=6, order='rows')}
 ROMS = None          # tools/link/sprites.Roms when the user's ROMs are in roms/
 
 
@@ -139,7 +139,7 @@ class Screen:
             for x in range(W):
                 c = st[1] if band else st[2]
                 if self.mode == 'dmg':
-                    c = S1 if (x + y) % 4 else S0
+                    c = S1 if (x % 8 == 4 and y % 8 == 4) else S0      # a plain field, dotted
                 self.px(x, y, c)
         for x in range(0, W, 2):                 # the centre line between the two parties
             self.px(x, 56 if rows > 10 else top * 8 + rows * 4, st[3])
@@ -219,15 +219,16 @@ class Screen:
             g, i, mem = m['src']
             P = POSE[g]
             im = ROMS.picture(g, i, P[pose], member=mem, order=P['order'], flip=flip)
-            for yy in range(24):
-                for xx in range(16):
-                    r, gg, b, a = im.getpixel((xx, yy))
-                    if a:
-                        c = (r, gg, b)
-                        if self.mode == 'dmg':
-                            l = 0.299 * r + 0.587 * gg + 0.114 * b
-                            c = S3 if l < 50 else S2 if l < 120 else S1 if l < 190 else S0
-                        self.px(x + xx, y + yy, c)
+            px = [(xx, yy, im.getpixel((xx, yy))) for yy in range(24) for xx in range(16)]
+            shade = {}
+            if self.mode == 'dmg':
+                # an OBJ palette: the set's three colours by brightness -> white, dark grey, black
+                lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+                cols = sorted({c[:3] for _, _, c in px if c[3]}, key=lum, reverse=True)
+                shade = dict(zip(cols, [S1, S2, S3][3 - len(cols):] if len(cols) <= 3 else [S0, S1, S2, S3]))
+            for xx, yy, c in px:
+                if c[3]:
+                    self.px(x + xx, y + yy, shade.get(c[:3], c[:3]))
             self.objs.append((x, y, 16, 24))
             return
         kind = 'act' if pose == 'attack' else 'side'
@@ -304,7 +305,7 @@ def m02(s):
     s.win(0, 9, 20, 9)
     for i, m in enumerate(FF1_PARTY):
         cx, cy = 1 + (i % 2) * 9, 10 + (i // 2) * 3
-        s.pic(m, cx * 8, cy * 8 - 4)
+        s.pic(m, cx * 8 - 4, cy * 8 - 4)
         s.text(cx + 2, cy, m['name']); s.text(cx + 2, cy + 1, 'Lv%d' % m['lv'], s.p['dim'])
     s.text(1, 16, 'Played 12:41', s.p['dim'])
 
@@ -317,7 +318,7 @@ def m03(s):
     s.win(0, 1, 20, 13)
     for i, m in enumerate(FF2_PARTY):
         y = 2 + i * 3
-        s.pic(m, 16, y * 8 - 2)
+        s.pic(m, 16, y * 8 - 4)
         s.text(5, y, m['name'])
         if i == 3:
             s.text(5, y + 1, 'Guest', s.p['dim']); s.text(11, y + 1, '<Minwu>', s.p['hi'])
@@ -375,7 +376,7 @@ def m05(s):
 @screen('m06', 'Member editor, page 3: magic (FF1)',
         "FF1's eight spell levels: the left column (level, charges) picks a level and sets its charges (1-9, set by hand); the "
         "right window lists that level's spells this class may learn, three of four as in FF1, names in full. "
-        "In battle the charges become Focus (spec, section 5).")
+        "In battle the charges become MP, one pool for all three games (spec, section 6).")
 def m06(s):
     head_line(s, 'Yuki', '3 Magic', '3/4')
     s.win(0, 1, 5, 13)
@@ -386,7 +387,7 @@ def m06(s):
     for i, (n, on) in enumerate([('Curaga', 1), ('Gadia', 0), ('Magic Barrier', 1), ('Raheala', 1)]):
         s.text(6, 4 + i, n, None if on else s.p['dim'])
     s.text(6, 9, 'grey: not', s.p['dim']); s.text(6, 10, 'learned', s.p['dim'])
-    s.text(6, 12, 'Battle Focus22', s.p['good'])
+    s.text(6, 12, 'Battle MP 220', s.p['good'])
     s.win(0, 14, 20, 4)
     s.text(1, 15, 'A: learn / forget', s.p['dim']); s.text(1, 16, 'left/right charges', s.p['dim'])
 
@@ -528,19 +529,19 @@ def m12(s):
 
 
 @screen('m13', 'Battle: Magic with a cast time (FF2, rival FF3)',
-        "Maria casts: the casting pose, the spell's name at the top, the effect over every target, the "
+        "Maria casts: the casting pose, the spell's name and level where the commands were, the effect over every target, the "
         "numbers. Spells with a cast time are chosen on the caster's turn and go off later in the round, "
         "FF4's way. Effects are one shared animation per spell family, recoloured.")
 def m13(s):
     side_stage(s, FF3_PARTY, FF2_PARTY, act=1, poses={('o', 1): 'cast'}, hurt=[('r', 0), ('r', 2)])
-    s.win(6, 0, 9, 3)
-    s.text(7, 1, 'Fire 12', s.p['hi'])
     for t, x0 in ((0, 34), (2, 34)):                   # stand-in flame: the build uses the shared fire tiles
         for k in range(12):
             s.rect(x0 + (k * 5) % 14, ROWY[t] + 20 - (k * 7) % 18, 2, 3, s.p['bad'])
     number(s, 2, ROWY[0] + 8, 1880)
     number(s, 2, ROWY[2] + 8, 1745)
-    side_window(s, FF2_PARTY)
+    side_window(s, FF2_PARTY, cmds=[], active=1)
+    s.win(0, 12, 8, 6)
+    s.text(1, 13, 'Fire', s.p['hi']); s.text(1, 14, 'Lv 12', s.p['dim'])
 
 
 @screen('m14', "Battle: the rival's turn (FF2 side)",
@@ -561,7 +562,7 @@ def m15(s):
     s.win(2, 1, 16, 3)
     s.text(6, 2, 'VICTORY', s.p['hi'])
     for i, m in enumerate(FF1_PARTY):
-        s.pic(m, 24 + i * 32, 34, pose='attack' if i == 0 else 'stand')
+        s.pic(m, 24 + i * 32, 34, pose='cast')            # the games' own cheer: arms up
     s.win(0, 8, 20, 10)
     s.text(1, 9, 'Rounds      7'); s.text(1, 10, 'Damage   18420'); s.text(1, 11, 'Best: Kirin', s.p['good'])
     s.text(1, 13, 'Record vs FF3', s.p['dim']); s.text(1, 14, ' 3 won  1 lost', s.p['dim'])

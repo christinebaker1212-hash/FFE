@@ -3,14 +3,14 @@
     python3 tools/link/sprites.py [ROMDIR] [OUTDIR]     contact sheets of every set and pose
 
 Where each game keeps them (the readers the native ports already use):
-- FF1 (first half of FF I・II): class c's 32 tiles at bank 9 $9000 + $200 c; the pose table (8 x 6
-  tiles) found through DrawCharacter's operand in bank 12 (tools/gbn/battle.py obj_bank); the four
+- FF1 (first half of FF I・II): class c's 32 tiles at bank 9 $9000 + $200 c; the pose table (8 x 4
+  bytes: each row's first tile, two tiles a row) found through DrawCharacter's operand in bank 12 (tools/gbn/battle.py obj_bank); the four
   battle sprite palettes and the class -> palette list found by their bytes in the fixed bank
   (tools/gbn/ui.py gfx_bank).
 - FF2 (second half): character id's 32 tiles at bank 9 $9E00 + $200 id; the pose table at
   0B/9288 (6 tiles a pose); the palette bit per id at 0B/925A (sprite palette $7E + bit, colours
   from 00/9700, 9780, 9800) (tools/gb2n/btldata.py, src/btl2.s).
-- FF3: the battle characters at 16 KB bank $14, 42 tiles a job (the standing pose first, 2 x 3);
+- FF3: the battle characters at 16 KB bank $14, 42 tiles a job; poses from the frame table 32/972E;
   palette id 2E/9E4A by member for job 0, 2E/9E4E by job; colours 2E/8C00 + 3 ((id + $FC) & $FF)
   (tools/gb3n/build.py ul_masks, src/ui.s u_mpal).
 Pose numbering and tile order inside a pose are checked by eye on the contact sheets.
@@ -83,7 +83,8 @@ class Roms:
         m = [m for m in re.finditer(rb'\xB9..\x18\x7D(..)\x8D', b12, re.S) if m.group(1)[1] >= 0x80]
         assert len(m) == 1, 'FF1 pose table not found'
         a = int.from_bytes(m[0].group(1), 'little') - 0x8000
-        self.ff1_poses = [list(b12[a + 6 * p:a + 6 * p + 6]) for p in range(8)]
+        # 8 poses x 4 bytes: the first tile of each of the three rows (two tiles a row), then 0
+        self.ff1_poses = [[t + k for t in b12[a + 4 * p:a + 4 * p + 3] for k in (0, 1)] for p in range(8)]
 
     # ---- sets: (tiles as 16-byte strings, palette as 4 RGB, pose list of 6 tile numbers) ----
     def ff1_set(self, cls):
@@ -107,7 +108,12 @@ class Roms:
         pid = self.rd3(0x2E, 0x9E4A + member, 1)[0] if job == 0 else self.rd3(0x2E, 0x9E4E + job, 1)[0]
         cols = self.rd3(0x2E, 0x8C00 + 3 * ((pid + 0xFC) & 0xFF), 3)
         pal = [rgb(0x0F)] + [rgb(c) for c in cols]
-        poses = [list(range(6 * k, 6 * k + 6)) for k in range(7)]     # 7 poses of 6, in order
+        # the frame table 32/972E (6 tiles a frame, src/btlgfx.s): below $80 a tile of the job's set,
+        # $B9 and up the swing / arms-up tiles the game loads from the set's tiles 14 and up
+        fr = self.rd3(0x32, 0x972E, 6 * 9)
+        rel = lambda t: t - 0xB9 + 14 if t >= 0xB9 else t
+        poses = [[rel(t) for t in fr[6 * f:6 * f + 6]] for f in (2, 1, 5, 6, 4, 8, 3)]
+        # 0 stand, 1 step, 2 wind-up, 3 swing, 4 arms up, 5 facing front, 6 kneel
         return tiles, pal, poses
 
     def picture(self, game, ident, pose=0, member=0, order='rows', flip=False):

@@ -188,6 +188,11 @@ side view.** It borrows FF4's look and flow, not its real-time gauge, and uses n
   side stands in two rows, front and back, staggered as in FF4.
 - **Every figure is its game's own battle sprite** (16 x 24, every pose): FF1's classes, FF2's
   characters and guests, FF3's jobs. Weapons swing with their own game's weapon sprites.
+  The poses are the games' own, read through their own pose tables (`tools/link/sprites.py`):
+  FF1 and FF2 stand, attack, arms up (casting) and kneel; FF3's frame table adds a wind-up
+  and a swing. The win screen shows every member's arms-up cheer. On DMG each set's three
+  colours become light grey, dark grey and black by brightness, so a white robe still shows on
+  the light field.
 - **The window at the bottom**, as FF4 lays it out: the active member's commands on the left,
   the party's names and HP on the right. Only the four commands of the member whose turn it is
   are shown.
@@ -236,8 +241,9 @@ FF3's job commands (first draft):
 1. The active member steps forward out of its row.
 2. **Fight:** the attack pose, the weapon's own sprite swinging, a hit flash on the target, and the
    damage number bouncing above it (FF4's bounce). The target shows its hurt pose.
-3. **Magic:** the casting pose and glow, the spell's name in a box at the top, then the effect over
-   the target or targets, then the numbers.
+3. **Magic:** the casting pose and glow, the spell's name and level where the commands were (a
+   box at the top would cover a front-row figure on a 20-tile screen), then the effect over the
+   target or targets, then the numbers.
 4. The member steps back. KO'd members lie down in their game's own KO pose; low HP shows
    the kneeling pose.
 
