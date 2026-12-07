@@ -1353,3 +1353,25 @@ hidden door. Found and fixed:
   overlaps (new HRAM `gq_init` / `gq_vic` / `gq_slot` at $FFDD-$FFDF).
 - Left on the plain Game Boy's 23: the renderer's row checks (~66k cycles), putting back 186 tiles by CPU
   (~56k), the music, restoring the shared tiles. Next: the return to the field and the sub-screens.
+
+## 2026-12-07: back to the field from the menus (slowdown audit)
+
+- **Closing the menus** reloaded the whole map: its tile set, the cells, the people's pictures. Frames at fade
+  level 4 from the B press: plain Game Boy 30 -> 9, Color 10 -> 7, SGB 2.
+  - **The field's VRAM kept** (`ol.s fs_*`, cartridge RAM bank 4: the header's RAM is now 64 KB; old 32 KB
+    saves still load, `t_ramchk` checks all 8 banks). While the field fades out (`fld_fadeout`'s frame waits),
+    `fs_step` copies tile images $8000-$9BFF and the cells (Color: and their attributes from bank 1) in
+    H-Blank bursts (4 bytes a line on the plain Game Boy, 8 on the Color's double speed, 16-byte chunks in
+    V-Blank) while the screen is still showing. The plain Game Boy and SGB finish the rest with the LCD off
+    once the screen is white / masked (`fs_rest4`; switched off only inside V-Blank). Not on the world map,
+    not while the place-name banner shows.
+  - **Put back** (`fs_rest`, called by `map_load`) when the map and position match the copy: tile images and
+    cells by `vram_copy` (H-Blank DMA on the Color), or LCD off in V-Blank on the plain Game Boy; then
+    `fld_gfx`'s tile set, `shared_load`, `fld_drawall` and the people's pictures are skipped. Everything else
+    (people, palettes, SGB colours, water, reflections) set up as before.
+- Checked: closing with the copy against closing with a full reload (poke `fs_ok` 0), across walking steps and
+  a second menu cycle: Color and SGB identical, plain Game Boy one person's walking frame (timing). The menu
+  tour against the build before: Color 0 of 38 shots differ; plain Game Boy / SGB only where the test's
+  presses landed on other frames (the same screens when driven one press at a time). Strict checker 0 on
+  Color / plain Game Boy / SGB; RAM map 0 overlaps (HRAM $FFD7, $FFF8-$FFFE).
+- Next: the world map's menu return (`wld_load` reloads in full), the sub-screens, other transitions.

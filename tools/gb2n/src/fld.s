@@ -588,7 +588,13 @@ fld_input:  ld a, [f_btn]
             jr .call
 .order:     ld hl, order_field
 .call:      push hl
+            call fcall                      ; (the field's VRAM kept through the menus: copied
+            db OL_BANK                      ;   in the fade, ol.s fs_init / fs_step / fs_save)
+            dw fs_init
             call fld_fadeout
+            call fcall
+            db OL_BANK
+            dw fs_save
             call fld_hide
             xor a
             ld [scx_v], a
@@ -1401,15 +1407,22 @@ map_load:   call bn_off
             call z, npc_load
             xor a
             ld [f_keep], a
+            call fcall                      ; (back from the menus: the field's VRAM put back,
+            db OL_BANK                      ;   ol.s fs_rest; fs_did then skips the loads below)
+            dw fs_rest
             call fld_gfx
             xor a                           ; (no water list pending: a world map's would land in
             ld [wa_sp], a                   ;   this tile set; the towns' water keeps its step)
             ld [wa_sp + 1], a
             ld [wa_rp], a
             ld [wa_rp + 1], a
+            ldh a, [fs_did]
+            and a
+            jr nz, .sh
             call fcall                      ; (the window frames' shared tiles: the world map's
             db UI_BANK                      ;   tile set overwrites ids $E0-$FE, so a dialogue
             dw shared_load                  ;   after the world map had broken frames)
+.sh:
             call fld_pal
             call face_ok                    ; the facing kept through doors, stairs and menus
             jr z, .fk                       ;   (owner, 2026-12-03; FF2 faces down: 0F/D0F1);
@@ -1449,7 +1462,11 @@ map_load:   call bn_off
             add hl, de
             ld a, [hl]
             ld [f_rate], a
-            call fld_drawall
+            ldh a, [fs_did]
+            and a
+            call z, fld_drawall
+            xor a
+            ldh [fs_did], a
             call fld_cam
             xor a
             ld [f_btn], a
@@ -1764,6 +1781,9 @@ fld_gfx:    ld a, [f_cbank]
             ld a, [hl+]
             ld b, a                         ; B = tiles
             ld [f_ntile], a
+            ldh a, [fs_did]                 ; (put back: ol.s fs_rest)
+            and a
+            jr nz, .sk
             ld de, $9000
 .t:         push bc
             ld a, d                         ; (tile 128 on: $8800)
@@ -1790,7 +1810,7 @@ fld_gfx:    ld a, [f_cbank]
             pop bc
             dec b
             jr nz, .t
-            ld a, FD_BANK
+.sk:        ld a, FD_BANK
             ld [rombank], a
             ld [MBC5_BANKL], a
 fld_gfx_spr: ld hl, save_page + $100        ; the party's leader: the first not dead / stone / toad
@@ -1822,6 +1842,9 @@ fld_gfx_spr: ld hl, save_page + $100        ; the party's leader: the first not 
             ld de, $87C0
             ld bc, 64
             call vram_copy
+            ldh a, [fs_did]                 ; (put back: ol.s fs_rest)
+            and a
+            ret nz
             ld hl, f_vg                     ; people's graphics
             ld a, [f_vs]
             and a
@@ -2170,12 +2193,17 @@ fld_fadeout: ld a, [fade_lv]
 .l:         push af
             ld [fade_lv], a
             call pal_upd
-            call wait_vbl
-            call wait_vbl
+            call .w
+            call .w
             pop af
             inc a
             cp 5                            ; (then black: the load behind it unseen)
             jr nz, .l
+            ret
+.w:         call wait_vbl
+            call fcall                      ; (the menus asked for: the field's VRAM copied
+            db OL_BANK                      ;   meanwhile, ol.s fs_step)
+            dw fs_step
             ret
 fld_fadein: ld a, 2
 .l:         push af

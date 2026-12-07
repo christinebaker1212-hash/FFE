@@ -1859,7 +1859,7 @@ t_ramchk:   ld a, $0A
             ld [hl+], a
             inc c
             ld a, c
-            cp 4
+            cp 8
             jr nz, .sv
             ld c, 0
 .wr:        ld a, c
@@ -1868,7 +1868,7 @@ t_ramchk:   ld a, $0A
             ld [$BFFF], a
             inc c
             ld a, c
-            cp 4
+            cp 8
             jr nz, .wr
             ld bc, 0                        ; C = bank, B = banks read back wrong
 .vf:        ld a, c
@@ -1881,7 +1881,7 @@ t_ramchk:   ld a, $0A
             inc b
 .ok:        inc c
             ld a, c
-            cp 4
+            cp 8
             jr nz, .vf
             ld hl, bs_line
             ld c, 0
@@ -1891,7 +1891,7 @@ t_ramchk:   ld a, $0A
             ld [$BFFF], a
             inc c
             ld a, c
-            cp 4
+            cp 8
             jr nz, .rs
             xor a
             ld [$4000], a

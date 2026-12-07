@@ -480,7 +480,7 @@ def main():
     place(banks, TALK, TK_TIDX, tk_idx)                       # the messages' places (dtext.py)
     place(banks, TALK, KM_BASE, km_blob)                      # who said a word, where (kwmem.py)
     place(banks, DESC, 0x4000, itemdesc.blob(enc0, cwidths))    # the items' descriptions (SELECT; condensed)
-    img = make_rom(banks, 'FINAL FANTASY 2', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x03, sgb=True, cgb=0x80)
+    img = make_rom(banks, 'FINAL FANTASY 2', cart_type=0x1B, rom_banks=ROM_BANKS, ram_size_code=0x05, sgb=True, cgb=0x80)
     open(out, 'wb').write(img)
     open(out[:-3] + '.sym', 'w').write(r.sym_file())
     open(out[:-3] + '.lab', 'w').write(''.join('%04x %s\n' % (v, n) for n, v in sorted(r.labels.items(), key=lambda x: x[1])

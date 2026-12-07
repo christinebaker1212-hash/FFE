@@ -31,6 +31,14 @@ gq_init:    ds 1            ;   the cache cleared since the boot
 gq_vic:     ds 1            ;   the next entry to replace
 gq_slot:    ds 1            ;   the entry being filled ($FF: none)
 
+section hram, $FFF8         ; (free) the field's VRAM kept through the menus (fs_save)
+fs_ok:      ds 1            ;   in cartridge RAM bank 4
+fs_key:     ds 3            ;   its map, x, y
+fs_did:     ds 1            ;   map_load: put back (fs_rest)
+fs_src:     ds 2            ;   the next byte copied (fs_step)
+section hram, $FFD7         ; (free)
+fs_ph:      ds 1            ;   0 none, 1 tiles and map, 2 the Color's attributes, 3 done
+
 section bank OL_BANK, $4000
 ; scr_show (the display list drawn): the outlines of its portraits
 ol_show:    ldh a, [is_cgb]
@@ -1013,3 +1021,463 @@ gq_store:   ldh a, [gq_slot]
             ld a, $FF
             ldh [gq_slot], a
             jp ms_roff
+
+; ---- the field's VRAM kept through the menus: tiles $8000-$97FF and the BG map $9800-$9BFF (the Color:
+; also its attributes, VRAM bank 1) copied to cartridge RAM bank 4 while the field fades out (fs_step:
+; a few bytes in each line's H-Blank and OAM search, the frame's lines 0-135 each fade frame), the rest
+; once it is dark (fs_save: the plain Game Boy / Super Game Boy with the LCD off from a V-Blank, the
+; screen white or masked; the Color on in the same way, the screen black). Back on the same map with the
+; party where it was (map_load: fs_rest), copied back (the LCD off again / H-Blank DMA), and the tile
+; set, people's graphics, shared tiles and rows not made again (fs_did)
+FS_BANK     equ 4
+FS_END      equ $9C                         ; (the source's end: high byte)
+
+; from fld_input, the menus asked for: the copy begins with the fade (not on the world map, nor while
+; the place name's banner shows: its split would wait for the copy's lines)
+fs_init:    xor a
+            ldh [fs_ok], a
+            ldh [fs_ph], a
+            ld a, [f_wld]
+            ld hl, bn_on
+            or [hl]
+            ret nz
+            ldh [fs_src], a
+            ld a, $80
+            ldh [fs_src + 1], a
+            ld a, 1
+            ldh [fs_ph], a
+            ret
+; (fld_fadeout, after each V-Blank: lines 0-135 of this frame)
+fs_step:    ldh a, [fs_ph]
+            and a
+            ret z
+            cp 3
+            ret z
+            ldh a, [is_cgb]                 ; (the plain Game Boy white already: the rest at once,
+            ld hl, sgb_on                   ;   the LCD off; not the Super Game Boy: its mask comes
+            or [hl]                         ;   by packet)
+            jr nz, .nw
+            ld a, [fade_lv]                 ; (level 3: every shade white already)
+            cp 3
+            jr nc, fs_rest4
+.nw:        ld a, $0A
+            ld [$0000], a
+            ld a, FS_BANK
+            ld [$4000], a
+            ldh a, [fs_src]
+            ld l, a
+            ldh a, [fs_src + 1]
+            ld h, a
+            ld c, low(rSTAT)
+            ld b, 0                         ; (B: lines copied in this call)
+.ln:        ldh a, [fs_ph]                  ; DE = the copy's place: + $2000 (bank 1: + $2400)
+            cp 1
+            ld a, $20
+            jr z, .o0
+            ld a, $24
+.o0:        add a, h
+            ld d, a
+            ld e, l
+            ldh a, [rLY]
+            cp 136
+            jr c, .hb
+            cp 145                          ; (the V-Blank, its handler done: 16 at a time; else
+            jr c, .wt                       ;   wait: up to line 135 once, then the frame is over)
+            cp 152
+            jr c, .vb
+.wt:        bit 0, b
+            jr z, .ln
+            jr .out
+.vb:        di
+            ldh a, [is_cgb]
+            and a
+            jr z, .v0
+            ldh a, [fs_ph]
+            dec a
+            ldh [rVBK], a
+.v0:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ldh a, [is_cgb]
+            and a
+            jr z, .v1
+            xor a
+            ldh [rVBK], a
+.v1:        ei
+            jr .nx
+.hb:        ld b, 1
+.m3:        ldh a, [c]                      ; (a line's drawing, then its H-Blank: with the OAM search
+            and 3                           ;   after it, at least 41 cycles with 10 sprites on the
+            cp 3                            ;   line, 82 in double speed)
+            jr nz, .m3
+            di
+            ldh a, [c]
+            and 3
+            cp 3
+            jr nz, .rt
+            ldh a, [is_cgb]
+            and a
+            jr nz, .c
+.m0:        ldh a, [c]
+            bit 1, a
+            jr nz, .m0
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ei
+            jr .nx
+.c:         ldh a, [fs_ph]
+            cp 1
+            jr z, .m1
+            ld a, 1
+            ldh [rVBK], a
+.m1:        ldh a, [c]
+            bit 1, a
+            jr nz, .m1
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            xor a
+            ldh [rVBK], a
+            ei
+.nx:        ld a, h
+            cp FS_END
+            jr nz, .ln
+            ld h, $98                       ; (the BG map's end: the Color its attributes next, else
+            ldh a, [is_cgb]                 ;   done)
+            and a
+            ldh a, [fs_ph]
+            jr z, .dm
+            inc a
+            jr .ph
+.dm:        ld a, 3
+.ph:        ldh [fs_ph], a
+            cp 3
+            jr nz, .ln
+.out:       ld a, l
+            ldh [fs_src], a
+            ld a, h
+            ldh [fs_src + 1], a
+            xor a
+            ld [$4000], a
+            ld [$0000], a
+            ret
+.rt:        ei
+            jr .m3
+; (fld_input, the field faded out: the copy finished, kept for map_load)
+fs_save:    ldh a, [fs_ph]
+            and a
+            ret z
+            cp 3
+            jr z, .k
+            ldh a, [is_cgb]
+            and a
+            jr z, .d
+.cl:        call fs_step                    ; (the Color: as in the fade, the screen black)
+            ldh a, [fs_ph]
+            cp 3
+            jr nz, .cl
+            jr .k
+.d:         call fs_rest4
+.k:         xor a
+            ldh [fs_ph], a
+            ld a, [f_map]
+            ldh [fs_key], a
+            ld a, [f_x]
+            ldh [fs_key + 1], a
+            ld a, [f_y]
+            ldh [fs_key + 2], a
+            ld a, 1
+            ldh [fs_ok], a
+            ret
+fs_rest4:   call fs_loff                    ; (the plain Game Boy: the rest with the LCD off)
+            ldh a, [fs_src]
+            ld l, a
+            ldh a, [fs_src + 1]
+            ld h, a
+            ld a, h
+            add a, $20
+            ld d, a
+            ld e, l
+            ld a, l                         ; (to the page's end 4 at a time, then whole pages)
+            and a
+            jr z, .pg
+.r:         ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            jr nz, .r
+            inc d
+.pg:        ld a, h
+            cp FS_END
+            jr z, .e
+.c:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            jr nz, .c
+            inc d
+            jr .pg
+.e:         ld a, 3
+            ldh [fs_ph], a
+            jp fs_lon
+fs_rest:    xor a
+            ldh [fs_did], a
+            ldh a, [fs_ok]
+            and a
+            ret z
+            xor a
+            ldh [fs_ok], a
+            ld a, [f_wld]
+            and a
+            ret nz
+            ld a, [f_map]
+            ld b, a
+            ldh a, [fs_key]
+            cp b
+            ret nz
+            ld a, [f_x]
+            ld b, a
+            ldh a, [fs_key + 1]
+            cp b
+            ret nz
+            ld a, [f_y]
+            ld b, a
+            ldh a, [fs_key + 2]
+            cp b
+            ret nz
+            ldh a, [is_cgb]
+            and a
+            jr z, .d
+            ld a, $0A                       ; (the Color: H-Blank DMA, the screen black)
+            ld [$0000], a
+            ld a, FS_BANK
+            ld [$4000], a
+            ld hl, $A000
+            ld de, $8000
+            ld bc, $1C00
+            call vram_copy
+            ld a, 1
+            ldh [rVBK], a
+            ld hl, $BC00
+            ld de, $9800
+            ld bc, $0400
+            call vram_copy
+            xor a
+            ldh [rVBK], a
+            ld [$4000], a
+            ld [$0000], a
+            jr .y
+.d:         call fs_loff
+            ld hl, $A000
+            ld de, $8000
+            ld b, 28
+.c:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            jr nz, .c
+            inc d
+            dec b
+            jr nz, .c
+            call fs_lon
+.y:         ld a, 1
+            ldh [fs_did], a
+            ret
+; the LCD off at line 144 itself (Lot Check), cartridge RAM bank 4 on; fs_lon: back
+fs_loff:    di
+.w:         ldh a, [rLY]                    ; (in a V-Blank already: now)
+            cp 144
+            jr c, .w
+            cp 153
+            jr nc, .w
+            ldh a, [rLCDC]
+            res 7, a
+            ldh [rLCDC], a
+            ei
+            ld a, $0A
+            ld [$0000], a
+            ld a, FS_BANK
+            ld [$4000], a
+            ret
+fs_lon:     xor a
+            ld [$4000], a
+            ld [$0000], a
+            ldh a, [rLCDC]
+            set 7, a
+            ldh [rLCDC], a
+            ret
