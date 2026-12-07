@@ -463,7 +463,7 @@ b_keys:     call wait_vbl
 b_hand:     ld hl, oam_buf + 4 * 36
             ld a, b
             cp $FF
-            jr nz, .s
+            jr nz, hand_put
             xor a
             ld [hl+], a
             ld [hl+], a
@@ -482,7 +482,8 @@ b_hand:     ld hl, oam_buf + 4 * 36
             ld [hl+], a
             ld [hl], a
             ret
-.s:         ld de, hand_spr
+; a hand's four sprites at HL (HL += 16), its tip at B, C
+hand_put:   ld de, hand_spr
             ld a, 4
 .l:         push af
             ld a, [de]                      ; dy, dx, tile, attr
@@ -954,6 +955,7 @@ target_sel: xor a
             jr nz, .l
             ld b, $FF
             call b_hand
+            call ts_hoff
             ld a, [BZ + $B4]
             and a
             ret z
@@ -976,7 +978,8 @@ ts_show:    ld a, [BZ + $AD]
             ld [btl_tgt], a
             call tg_show
             call mon_cursor
-            jp b_hand
+            call b_hand
+            jp ts_hands
 .c:         ld a, [BZ + $AE]
             ld b, 0
 .n:         add a, a
@@ -997,7 +1000,12 @@ ts_show:    ld a, [BZ + $AD]
             or $E0
 .k:         call tg_key
             pop bc
-            ld a, b                         ; member b: left of its sprite
+            ld a, b
+            call mem_hxy
+            call b_hand
+            jp ts_hands
+; member A's hand: B, C left of its sprite, the finger at its middle (its top + 12)
+mem_hxy:    ld b, a
             add a, a
             add a, b
             add a, a
@@ -1006,13 +1014,110 @@ ts_show:    ld a, [BZ + $AD]
             add a, low(oam_buf)
             ld l, a
             ld h, high(oam_buf)
-            ld a, [hl+]                     ; (the finger at the member's middle: its top + 12)
+            ld a, [hl+]
             sub 16 - 9
             ld c, a
             ld a, [hl]
             sub 8 + 16
             ld b, a
-            jp b_hand
+            ret
+
+; several targets chosen (all monsters / of a kind, all members): a hand on each, sprites 24-39
+; (four hands; five or more monsters: FF3's halves on alternate frames, slots 0-3 / 4-7, 32/9A93);
+; one target: sprites 24-35 hidden (the hand is b_hand's)
+TH_M       = btl_spr + 20                   ; (the targets left to draw, the frame's half)
+TH_F       = btl_spr + 21
+ts_hands:   ld a, [BZ + $AD]
+            and a
+            jr nz, .mon
+            ld a, [BZ + $AE]
+            and $F0
+            call .many
+            jr c, ts_hoff
+            ld [TH_M], a
+            ld hl, oam_buf + 4 * 24
+            ld e, 0
+.cl:        ld a, [TH_M]
+            add a, a
+            ld [TH_M], a
+            jr nc, .cn
+            push hl
+            push de
+            ld a, e
+            call mem_hxy
+            pop de
+            pop hl
+            call hand_put
+.cn:        inc e
+            ld a, e
+            cp 4
+            jr nz, .cl
+            jr .rest
+.mon:       call .many
+            jr c, ts_hoff
+            ld [TH_M], a
+            ld a, d
+            cp 5
+            jr c, .m4
+            ld hl, TH_F
+            inc [hl]
+            bit 0, [hl]
+            ld a, [TH_M]
+            jr z, .lo
+            and $0F
+            jr .m3
+.lo:        and $F0
+.m3:        ld [TH_M], a
+.m4:        ld a, [btl_tgt]
+            push af
+            ld hl, oam_buf + 4 * 24
+            ld e, 0
+.ml:        ld a, [TH_M]
+            add a, a
+            ld [TH_M], a
+            jr nc, .mn
+            push hl
+            push de
+            ld a, e
+            ld [btl_tgt], a
+            call mon_cursor
+            pop de
+            pop hl
+            call hand_put
+.mn:        inc e
+            ld a, e
+            cp 8
+            jr nz, .ml
+            pop af
+            ld [btl_tgt], a
+.rest:      ld a, l                         ; (the sprites left over hidden)
+            cp low(oam_buf + 4 * 40)
+            ret z
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            jr .rest
+; A = the mask: D = its bits; carry if fewer than two (A kept)
+.many:      ld c, a
+            ld d, 0
+.mb:        add a, a
+            jr nc, .mz
+            inc d
+.mz:        and a
+            jr nz, .mb
+            ld a, d
+            cp 2
+            ld a, c
+            ret
+ts_hoff:    ld hl, oam_buf + 4 * 24         ; sprites 24-35 hidden
+            xor a
+            ld b, 12 * 4
+.h:         ld [hl+], a
+            dec b
+            jr nz, .h
+            ret
 
 ; the target's window (the mock-up): while a command's target is chosen, the left window shows the
 ; monster's name and how many of its kind stand (all: FF3's "All"; a member: empty)
@@ -1433,8 +1538,9 @@ ts_chr:     ld a, [BZ + $B2]
             ret
 ; FF1's free targeting (owner): from the monster at the grid place ($AF, $B0), the nearest living
 ; one in direction A (R $10, L $20, U $40, D $80) by their centres on the screen (the distance
-; along the direction + twice the distance across); carry and chosen (ts_mon) if there is one,
-; else no carry and the place kept (FF3's own move follows: off the right edge, the party)
+; along the direction + twice the distance across), chosen (ts_mon) if there is one; else past
+; the edge towards the party a member, past the furthest monster all of them (FF3's switch from
+; one target to all, kept only when the action allows groups), up / down the next one in order
 TF         = btl_spr                        ; (scratch: cx, cy, best place, score lo / hi, the
                                             ;   direction, the place kept, the place tried)
 ts_free:    ld [TF + 5], a
@@ -1555,15 +1661,26 @@ ts_free:    ld [TF + 5], a
             ld a, [TF + 2]                  ; the best place
             cp $FF
             jr nz, .got
-            ld a, [TF + 6]                  ; none that way (FF1): right, the party (FF3's
-            call .set                       ;   move); up / down, the next living one in
-            ld a, [TF + 5]                  ;   order; left, the place kept
-            bit 4, a
-            jr z, .nr
+            ld a, [TF + 6]                  ; none that way (FF1): towards the party, a member;
+            call .set                       ;   away from it, all the monsters (FF3 32/9C80 /
+            ld a, [TF + 5]                  ;   9CDC: refused by ts_input unless the action
+            and $30                         ;   allows groups); up / down, the next living one
+            jr z, .nr                       ;   in order
+            ld b, a
+            call ts_flip                    ; (a back attack: the party on the left)
+            ld a, b
+            jr nz, .nf
+            xor $30
+.nf:        bit 4, a
+            jr z, .away
             call ts_chr
             scf
             ret
-.nr:        and $C0
+.away:      call ts_allm
+            scf
+            ret
+.nr:        ld a, [TF + 5]
+            and $C0
             jr z, .keep
             ld a, [TF + 6]
             ld [TF + 7], a
