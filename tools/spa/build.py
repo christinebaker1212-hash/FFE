@@ -792,6 +792,8 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'wb').write(data)
     open(os.path.splitext(out)[0] + '.sym', 'w').write(r.sym_file())
+    open(os.path.splitext(out)[0] + '.ram', 'w').write(''.join(     # (the RAM labels: tests, gap checks)
+        '%04x %s\n' % (a, n) for a, n in sorted((a, n) for n, a in r.labels.items() if n not in r.label_bank)))
     print('wrote %s: %d KB' % (out, len(data) // 1024))
 
 

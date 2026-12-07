@@ -66,9 +66,11 @@ samp_init:  ld a, T_SAMP
             ret
 #else
 samp_init:  ret
+#endif
 ; ---- the boss (boss.s, bow.s; bo_v bit 0: its map composited into the background): the step's
-; overlay (BOW_BUILD, WRAM 7), a map copy every step, and the step's sprites, Sonic's tiles and scroll
-; held for the V-Blank whose flip shows that copy (bo_vblk), so the boss's parts never part
+; overlay (BOW_BUILD, WRAM 7) and a map copy every step. The copy shows a V-Blank later (the flip, vbl_isr),
+; with the step's own picture; the sprites that are parts of the boss (record +7F) stay where they were
+; in the picture between (obj hd: o_hd)
 bo_step:    ldh a, [bo_v]
             rra
             ret nc
@@ -78,25 +80,6 @@ bo_step:    ldh a, [bo_v]
             ld a, 1
             ldh [rSVBK], a
             ld [map_dirty], a
-            ld a, [cam_x]
-            ldh [bo_scx], a
-            ldh a, [bo_shk]
-            ld b, a
-            ld a, [cam_y]
-            add a, b
-            ldh [bo_scy], a
-            ret
-bo_oam:     ldh a, [bo_v]
-            rra
-            jp nc, hram_dma
-            ret
-bo_sprup:   ldh a, [bo_v]
-            rra
-            jp nc, spr_upload
-            ret
-bo_scroll:  ldh a, [bo_v]
-            rra
-            jp nc, set_scroll
             ret
 bo_vblk:    push bc
             push de
@@ -107,19 +90,7 @@ bo_vblk:    push bc
             push af
             ldh a, [cur_rb]
             push af
-            ldh a, [bo_flp]
-            and a
-            jr z, .v
-            ldh a, [bo_v]
-            rra
-            jr nc, .v
-            call hram_dma
-            call spr_upload
-            ldh a, [bo_scx]
-            ldh [rSCX], a
-            ldh a, [bo_scy]
-            ldh [rSCY], a
-.v:         ld a, 7
+            ld a, 7
             ldh [rSVBK], a
             call BOW_VBL
             pop af
@@ -133,7 +104,44 @@ bo_vblk:    push bc
             pop de
             pop bc
             ret
-#endif
+; ---- 60 pictures a second from the game's 30 steps (the NGPC game steps every second frame: spa.asm
+; WaitSomeFrames). A step's sprites are built twice: the OAM shadow (the step's picture) and OAMMID
+; (WRAM 2: the picture between the step before and this one, each sprite moved back by half of what its
+; object moved on screen, spr.s mid_seg). The step's first V-Blank shows the one between, with the scroll
+; half way (pres_mid, pres_scr); the V-Blank in the middle of the next step shows the step itself (vbl_isr).
+pres_mid:   ld a, 2
+            ldh [rSVBK], a
+            ld a, high(OAMMID)
+            call hram_dma + 2
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+pres_scr:   ldh a, [bo_shk]
+            ld b, a
+            ld a, [mid_scx]
+            ldh [rSCX], a
+            ld a, [mid_scy]
+            add a, b
+            ldh [rSCY], a
+            ld a, [cam_x]
+            ldh [full_scx], a
+            ld a, [cam_y]
+            add a, b
+            ldh [full_scy], a
+            ld a, 1
+            ldh [pres_f], a
+            ret
+; A (a move on screen, signed) -> A its half, B the move; 32 or more either way (a jump): 0, 0
+half8:      ld b, a
+            add a, 32
+            cp 64
+            jr nc, .j
+            ld a, b
+            sra a
+            ret
+.j:         xor a
+            ld b, a
+            ret
 section bank 0, $0100
             nop
             jp start
@@ -262,7 +270,23 @@ vbl_isr:    push af
             jr nz, .x
             xor a
             ldh [in_step], a
-            push bc
+            ldh a, [pres_f]                 ; the step's own picture (the one between showed a frame ago);
+            and a                           ;   with a boss in the background only once its map is up
+            jr z, .np
+            xor a
+            ldh [pres_f], a
+            ldh a, [bo_v]
+            rra
+            jr nc, .pf
+            ldh a, [map_fl]
+            and a
+            jr nz, .np
+.pf:        call hram_dma
+            ldh a, [full_scx]
+            ldh [rSCX], a
+            ldh a, [full_scy]
+            ldh [rSCY], a
+.np:        push bc
             push de
             push hl
             ldh a, [rSVBK]
@@ -379,7 +403,30 @@ map_fl:     ds 1                            ; 1: the hidden BG map whole once th
 map_bk:     ds 1                            ; the hidden BG map's address high ($98 / $9C; view.s)
 bo_v:       ds 1                            ; the boss (boss.s): bit 0 its map shown, bit 1 palettes due
 bo_flp:     ds 1                            ; (a map flip in this V-Blank)
-bo_scx:     ds 1                            ; (the scroll held for that flip)
+pres_f:     ds 1                            ; (the step's own picture due in the next V-Blank: vbl_isr)
+
+section hram, $FFB7
+fstep:      ds 1                            ; the step's stamp (1-255) and the one before (obj hd: +7A)
+fprev:      ds 1
+m_hy:       ds 1                            ; spr.s mid_seg: the segment's half move, its ends
+m_hx:       ds 1
+m_st:       ds 1
+m_end:      ds 1
+full_scx:   ds 1                            ; (the step's scroll, held for vbl_isr)
+full_scy:   ds 1
+
+section wram, $C148
+pcam_x:     ds 1                            ; plr.s pres_cam: the camera a step ago (low bytes),
+pcam_y:     ds 1
+hs_x:       ds 1                            ;   half the move of what stands still in the level,
+hs_y:       ds 1
+mid_scx:    ds 1                            ;   the scroll of the picture between
+mid_scy:    ds 1
+ha_x:       ds 1                            ;   and what a part of the boss in the background adds (o_hd)
+ha_y:       ds 1
+p_psx:      ds 2                            ; (Sonic's screen position a step ago, low bytes: x, y)
+so_mid:     ds 1                            ; (spr_q: the requests' picture between too)
+hud_md:     ds 1                            ; (the HUD's entries changed: copied to OAMMID)
 
 section bank 2, $4000
 ; ---- not a Game Boy Color: the message (the game's own font from the ROM, this bank's $7000)

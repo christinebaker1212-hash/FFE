@@ -5161,6 +5161,231 @@ spiny_vs:   dw $84, 0, 0, $2200, $FFFF
             dw SPINYSHT & $FFFF
             db SPINYSHT >> 16
 
+; ---- BadnikDestroy: the player bounces when coming down onto it; then the explosion
+bd_go:
+            ld a, [P_FL]                    ; in the air and above it: rebound
+            bit 1, a
+            jr z, .x
+            ld a, $16
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, [P_Y]
+            sub e
+            ld a, [P_Y + 1]
+            sbc d
+            jr c, .x
+            ld hl, P_FL
+            set 3, [hl]
+.x:         ld a, 1
+            call pal_rem
+            xor a
+            call pal_rem
+            ld a, $2E                       ; (no more hits)
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            xor a
+            ld b, 8
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            call st_read
+            call rbank                    ; the structure's +8 -> +0D (bit 2: an animal inside)
+            ld a, [t_st + 8]
+            ld e, a
+            ld a, $0D
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], e
+            bit 2, e
+            jr z, .ex
+            ld hl, 100                      ; (sub_39CCEB: 100 points)
+            call add_score
+            call rng_next                   ; a Flicky: FlickyPals / FlickySprs [RNG & 3]
+            ld a, l
+            and 3
+            add a, a
+            push af
+            ld hl, FLICKYPAL & $FFFF
+            ld b, FLICKYPAL >> 16
+            call ngp_get_w
+            call rbank
+            ld a, 1
+            call o_pal
+            pop af
+            add a, a
+            ld hl, FLICKYSPR & $FFFF
+            ld b, FLICKYSPR >> 16
+            call ngp_get_w
+            call rbank
+            ld a, $3A
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ld a, $18
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a                     ; (+1A)
+            ld [hl+], a
+            ld a, $80                       ; (+1C: up at $480)
+            ld [hl+], a
+            ld [hl], $04
+.ex:        ld hl, EXPLODE & $FFFF          ; the explosion's script (AniScr_39F768), palette $89
+            ld b, EXPLODE >> 16
+            call o_script
+            ld hl, $89
+            xor a
+            call o_pal
+            ld hl, $99                      ; (object destroyed)
+            call snd_play
+            ld hl, .run
+            ld a, OBJB
+            jp obj_setprg
+.run:       call .fl
+            call o_anim
+            ret nc
+            ld a, $0D
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            bit 2, [hl]
+            jr z, .end
+            ld a, $10                       ; the animal 20 steps more
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 20
+            ld hl, .fly
+            ld a, OBJB
+            jp obj_setprg
+.fly:       call .fl
+            ld a, $10
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            dec [hl]
+            ret nz
+.end:       call obj_deact_gone
+            jp obj_kill
+.fl:        ld a, $0D                       ; the animal: +18 (8.8 height) += +1C, +1C - $40
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            bit 2, [hl]
+            ret z
+            ld a, $1C
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld a, $18
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            add a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl], a
+            ld e, a                         ; (the height's whole part, unsigned)
+            ld a, $1C
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            sub $40
+            ld [hl+], a
+            ld a, [hl]
+            sbc 0
+            ld [hl], a
+            push de
+            call o_scr
+            pop de
+            ld a, [o_sy]                    ; (up: the screen Y - height)
+            sub e
+            ld [o_sy], a
+            ld a, [o_sy + 1]
+            sbc 0
+            ld [o_sy + 1], a
+            ld a, $28
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld c, [hl]
+            ld a, $3A
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld e, [hl]
+            inc hl
+            ld d, [hl]
+            ld a, $14
+            ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            jp o_putspr
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1

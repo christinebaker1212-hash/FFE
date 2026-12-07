@@ -700,15 +700,95 @@ o_putspr:   ld b, a
             inc l
             ld a, [o_sx]
             ld [hl+], a
+            ld d, a
             ld a, [o_sx + 1]
             ld [hl+], a
             ld a, [o_sy]
             ld [hl+], a
+            ld e, a
             ld a, [o_sy + 1]
             ld [hl+], a
             ld [hl], b
             inc l
-            ld [hl], c
+            ld a, c                         ; the palette, the object in bits 3-7 (ospr.s spr_q)
+            and 7
+            ld c, a
+            ldh a, [oi]
+            add a, a
+            add a, a
+            add a, a
+            or c
+            ld [hl], a
+            ; (fall through)
+; the object's half move on screen for the picture between two steps (main.s pres_mid), once a step from
+; its first request: D, E = that one's screen x, y (low bytes). Record +7A the step's stamp, +7B / +7C
+; the position then, +7D / +7E the half move (x, y); +7F set: a part of the boss in the background, which
+; shows a V-Blank later (the whole move, less the camera's half). A new object, a jump: as what stands still.
+o_hd:       ldh a, [oi]
+            cp NOBJ
+            ret nc
+            ldh a, [oz]
+            or $7A
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ldh a, [fstep]
+            cp [hl]
+            ret z
+            ld b, [hl]
+            ld [hl+], a
+            ldh a, [fprev]
+            cp b
+            jr nz, .new
+            ld a, d
+            sub [hl]
+            ld [hl], d
+            inc l
+            ld b, a
+            ld a, e
+            sub [hl]
+            ld [hl], e
+            inc l
+            ld c, a                         ; B, C = the moves
+            inc l
+            inc l
+            ld a, [hl]
+            dec l
+            dec l
+            and a
+            jr nz, .att
+            ld a, b
+            add a, 32
+            cp 64
+            jr nc, .st
+            ld a, b
+            sra a
+            ld b, a
+            ld a, c
+            add a, 32
+            cp 64
+            jr nc, .st
+            ld a, c
+            sra a
+            ld [hl], b
+            inc l
+            ld [hl], a
+            ret
+.att:       ld a, [ha_x]
+            add a, b
+            ld [hl+], a
+            ld a, [ha_y]
+            add a, c
+            ld [hl], a
+            ret
+.new:       ld [hl], d
+            inc l
+            ld [hl], e
+            inc l
+.st:        ld a, [hs_x]
+            ld [hl+], a
+            ld a, [hs_y]
+            ld [hl], a
             ret
 
 ; the HUD's request (as o_putspr): sprite DE at (C, o_sy), flags $18, palette hud_pal -> HUDQ; a request

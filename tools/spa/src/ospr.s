@@ -567,9 +567,34 @@ spr_q:      and a
             ld d, a
             ld a, [hl+]                     ; flags: H (bit 7), V (bit 6)
             ldh [s_fl], a
-            ld a, [hl]                      ; the palette
+            ld a, [hl]                      ; the palette; bits 3-7 the object (o_putspr, an_put)
             and 7
             ldh [s_attr], a
+            ld a, [so_mid]                  ; the picture between: the object's half move (+7D, +7E; obj.s
+            and a                           ;   o_hd), or what stands still in the level
+            jr z, .nm
+            ld a, [hl]
+            rrca
+            rrca
+            rrca
+            and $1F
+            cp NOBJ
+            jr nc, .st
+            ld l, $7D
+            srl a
+            jr nc, .ev
+            ld l, $FD
+.ev:        add a, high(OBJS)
+            ld h, a
+            ld a, [hl+]
+            ldh [m_hx], a
+            ld a, [hl]
+            jr .sy
+.st:        ld a, [hs_x]
+            ldh [m_hx], a
+            ld a, [hs_y]
+.sy:        ldh [m_hy], a
+.nm:
             ld hl, 64                       ; (more than 64 px off the screen: nothing to show, no
             add hl, bc                      ;   frame to load: X + 64 >= 160 + 128)
             ld a, h
@@ -659,9 +684,11 @@ spr_q:      and a
             ld a, 1
             ldh [rSVBK], a
             pop de
+            ld a, e
+            ldh [m_st], a
 .c:         ld a, e
             cp 160
-            jr nc, .nx
+            jr nc, .nx2
             ldh a, [s_ym]                   ; y = base + (dy ^ mask): 1-159
             xor [hl]
             inc hl
@@ -723,11 +750,13 @@ spr_q:      and a
             dec a
             ldh [s_cnt], a
             jr nz, .c
-            jr .nx2
+.nx2:       ld a, [so_mid]
+            and a
+            call nz, mid_seg
+            jr .nx
 .off:       ld a, 1
             ldh [rSVBK], a
             pop de
-.nx2:
 .nx:        ld hl, so_i
             inc [hl]
             ld a, [so_n]
@@ -808,7 +837,9 @@ hud_go:     ld a, 6
             ld h, high(hud_fn)
             ld [hl], b
             pop hl
-.take:      ld b, 8                         ; into HUDB, unmarked, its OAM entries rebuilt
+.take:      ld a, 1
+            ld [hud_md], a
+            ld b, 8                         ; into HUDB, unmarked, its OAM entries rebuilt
 .cp:        ld a, [de]
             ld [hl+], a
             inc e

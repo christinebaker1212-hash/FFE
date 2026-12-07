@@ -184,10 +184,10 @@ game_loop:  call wait_vbl
             call prof_go
             call hd_pause
             call prof_mk
-            call bo_oam                     ; the step's VRAM work, in the V-Blank (a boss: main.s bo_vblk)
+            call pres_mid                   ; the step's VRAM work, in the V-Blank (main.s: the picture between)
             call pal_vbl
             call prof_mk
-            call bo_sprup
+            call spr_upload
             call prof_mk
             call fc_upload
             call prof_mk
@@ -196,7 +196,7 @@ game_loop:  call wait_vbl
             call hd_resume
             call prof_mk
             call map_copy                   ; (after every general DMA: one would stop it)
-            call bo_scroll
+            call pres_scr
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
             call prof_mk
@@ -229,6 +229,9 @@ game_loop:  call wait_vbl
             and a
             call nz, ref_chk
             call prof_mk
+.pw:        ldh a, [in_step]                ; (the V-Blank in the middle of the step shows the step
+            and a                           ;   before from the OAM shadow: built after it)
+            jr nz, .pw
             call spr_build
             call prof_mk
             call prof_end

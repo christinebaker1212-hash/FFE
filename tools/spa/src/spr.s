@@ -30,9 +30,19 @@ oam_init:   ld hl, .code
             ld a, $FF
             ld [spr_cur], a
             ld [spr_cur + 1], a
+            ld a, 2                         ; (and the picture between: main.s pres_mid; after the
+            ldh [rSVBK], a                  ;   palettes, which are written in the V-Blank)
+            ld hl, OAMMID
+            ld bc, 160
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            xor a
+            ld [so_mid], a
+            ldh [pres_f], a
             ret
-.code:      di                              ; (no interrupt while the DMA runs: ROM unreadable)
-            ld a, high(OAMBUF)
+.code:      ld a, high(OAMBUF)              ; (hram_dma + 2: the page in A)
+            di                              ; (no interrupt while the DMA runs: ROM unreadable)
             ldh [rDMA], a
             ld a, 40
 .w:         dec a
@@ -151,8 +161,34 @@ spr_build:  ld a, [plr_spr + 1]
             sbc d
             ld [spr_sy + 1], a
             ld a, [hud_on]                  ; the HUD's entries are first (ospr.s hud_go writes
-            ld e, a                         ;   them there when they change)
-            ld d, high(OAMBUF)
+            ld e, a                         ;   them there when they change: then copied to the
+            ld d, high(OAMBUF)              ;   picture between as they are)
+            ld hl, hud_md
+            ld a, [hl]
+            and a
+            jr z, .nh
+            xor a
+            ld [hl], a
+            ldh [m_st], a
+            ldh [m_hy], a
+            ldh [m_hx], a
+            call mid_seg
+.nh:        ld a, e
+            ldh [m_st], a
+            ld hl, p_psx                    ; Sonic's half move on screen
+            ld a, [spr_sx]
+            ld c, a
+            sub [hl]
+            ld [hl], c
+            inc hl
+            call half8
+            ldh [m_hx], a
+            ld a, [spr_sy]
+            ld c, a
+            sub [hl]
+            ld [hl], c
+            call half8
+            ldh [m_hy], a
             ld a, [spr_n]
             and a
             jr z, .hide
@@ -274,21 +310,76 @@ spr_build:  ld a, [plr_spr + 1]
             dec a
             ldh [s_cnt], a
             jr nz, .e
-.hide:      call spr_objs                   ; the objects' sprites
+.hide:      call mid_seg
+            ld a, 1
+            ld [so_mid], a
+            call spr_objs                   ; the objects' sprites
+            xor a
+            ld [so_mid], a
             ld a, [spr_le]                  ; the rest hidden: only those shown last time
             ld c, a
             ld a, e
             ld [spr_le], a
-.hide2:     ld a, e
+            cp 160
+            ret nc
+            xor a                           ; (a cell cut off by the screen's side left its y here)
+            ld [de], a
+            ld a, e
             cp c
             ret nc
-            xor a
+            ld a, 2
+            ldh [rSVBK], a
+            ld l, e
+            ld h, high(OAMMID)
+.hide2:     xor a
             ld [de], a
+            ld [hl], a
+            ld a, e
+            add a, 4
+            ld e, a
+            ld l, a
+            cp c
+            jr c, .hide2
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+
+; the OAM shadow's entries from m_st up to E into the picture between (OAMMID, WRAM 2), moved back by
+; (m_hx, m_hy); DE kept, WRAM 1 left
+mid_seg:    ldh a, [m_st]
+            cp e
+            ret nc
+            ld l, a
+            ld h, high(OAMMID)
+            ld a, e
+            ldh [m_end], a
+            ld e, l
+            ld a, 2
+            ldh [rSVBK], a
+            ldh a, [m_hy]
+            ld b, a
+            ldh a, [m_hx]
+            ld c, a
+.l:         ld a, [de]
             inc e
+            sub b
+            ld [hl+], a
+            ld a, [de]
             inc e
+            sub c
+            ld [hl+], a
+            ld a, [de]
             inc e
+            ld [hl+], a
+            ld a, [de]
             inc e
-            jr .hide2
+            ld [hl+], a
+            ldh a, [m_end]
+            cp e
+            jr nz, .l
+            ld a, 1
+            ldh [rSVBK], a
+            ret
 
 spr_end:
 
@@ -305,4 +396,4 @@ spr_le:     ds 1
 section hram, $FFC0
 t_tile:     ds 1
 t_oy:       ds 1
-hram_dma:   ds 12
+hram_dma:   ds 12                           ; (11 bytes)

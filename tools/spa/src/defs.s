@@ -67,6 +67,7 @@ MAPA       = $CC00
 OBJS       = $D100
 NOBJ       = 28
 OAMBUF     = $C000                 ; the OAM shadow (spr.s)
+OAMMID     = $DE00                 ; (WRAM 2) the OAM of the picture between two steps (main.s pres_mid)
 ; the boss compositor (bow.s, WRAM 7; boss.s): code, the level's boss directory (a copy of the level
 ; header's $4F00), its variables and buffers
 BOW        = $D340                 ; (code, up to $580 bytes; the sound driver's RAM ends at $D33A)

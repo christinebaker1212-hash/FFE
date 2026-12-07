@@ -1054,6 +1054,9 @@ bo_follow:  ld a, $12
             call pg8
             ld e, a
             ld a, $14
+            call os8
+            ld e, 1                         ; (a part of the boss in the background: oapi.s o_hd)
+            ld a, $7F
             jp os8
 
 ; ---- Boss_Eggface: Eggman's face, by its boss's flags (+38: bit 3 beaten, 6 hidden, 2 hurt, 4 laugh,

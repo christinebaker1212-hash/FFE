@@ -63,6 +63,48 @@ plr_frame:  ld hl, P_STATE
             call jp_hl
             xor a                           ; (sub_39BE0E: the push boxes used)
             ld [pb_n], a
+            call plr_endpos
+; the camera's move this step for the picture between two steps (main.s pres_mid): half of what a thing
+; standing still in the level moves on screen (hs), the scroll half way (mid_sc), what a part of a boss in
+; the background adds (ha: its picture changes a V-Blank later); the step's stamp
+pres_cam:   ld hl, pcam_x
+            ld a, [cam_x]
+            ld c, a
+            ld a, [hl]
+            ld [hl], c
+            inc hl
+            sub c
+            call half8
+            ld d, a
+            sub b
+            ld [ha_x], a
+            ld a, [cam_y]
+            ld c, a
+            ld a, [hl]
+            ld [hl], c
+            inc hl
+            sub c
+            call half8
+            ld e, a
+            sub b
+            ld [ha_y], a
+            ld [hl], d
+            inc hl
+            ld [hl], e
+            inc hl
+            ld a, [cam_x]
+            add a, d
+            ld [hl+], a
+            ld a, [cam_y]
+            add a, e
+            ld [hl], a
+            ldh a, [fstep]
+            ldh [fprev], a
+            inc a
+            jr nz, .s
+            inc a
+.s:         ldh [fstep], a
+            ret
 plr_endpos: ld a, [P_X]
             ld [P_PX], a
             ld a, [P_X + 1]
