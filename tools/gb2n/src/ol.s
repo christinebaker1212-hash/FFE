@@ -1037,9 +1037,8 @@ FS_END      equ $9C                         ; (the source's end: high byte)
 fs_init:    xor a
             ldh [fs_ok], a
             ldh [fs_ph], a
-            ld a, [f_wld]
-            ld hl, bn_on
-            or [hl]
+            ld a, [bn_on]
+            and a
             ret nz
             ldh [fs_src], a
             ld a, $80
@@ -1263,7 +1262,8 @@ fs_save:    ldh a, [fs_ph]
             ldh [fs_key + 1], a
             ld a, [f_y]
             ldh [fs_key + 2], a
-            ld a, 1
+            ld a, [f_wld]                   ; (1 a map, 2 the world map)
+            inc a
             ldh [fs_ok], a
             ret
 fs_rest4:   call fs_loff                    ; (the plain Game Boy: the rest with the LCD off)
@@ -1355,10 +1355,12 @@ fs_rest:    xor a
             ldh a, [fs_ok]
             and a
             ret z
+            dec a
+            ld b, a
             xor a
             ldh [fs_ok], a
             ld a, [f_wld]
-            and a
+            cp b
             ret nz
             ld a, [f_map]
             ld b, a

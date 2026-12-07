@@ -3355,12 +3355,19 @@ face_ok:    ld a, [f_face]
 ; ---- the world map (0F/C832): its tile properties, tile set, palettes, the party, the view, song 4
 wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's colours)
             call sgb_map
+            call fcall                      ; (back from the menus: the world's VRAM put back,
+            db OL_BANK                      ;   ol.s fs_rest; its water's step and lists kept)
+            dw fs_rest
+            ldh a, [fs_did]
+            and a
+            jr nz, .wk
             xor a
             ld [wa_t], a                    ; (the water: the tile set's pictures are step 0)
             ld [wa_sp], a
             ld [wa_sp + 1], a
             ld [wa_rp], a
             ld [wa_rp + 1], a
+.wk:        xor a
             ld [f_spd], a
             ld [f_sx], a
             ld [f_sy], a
@@ -3392,6 +3399,9 @@ wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's col
             jr nz, .c
             ld a, W_DMG
 .c:         ld [f_caddr], a
+            ldh a, [fs_did]
+            and a
+            jr nz, .tk
             ld a, W_BANK                    ; tiles (GB format at + $400)
             ld [rombank], a
             ld [MBC5_BANKL], a
@@ -3437,7 +3447,7 @@ wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's col
             pop bc
             dec b
             jr nz, .t
-            ld a, FD_BANK
+.tk:        ld a, FD_BANK
             ld [rombank], a
             ld [MBC5_BANKL], a
             call fld_gfx_spr                ; the party, the hand
@@ -3466,7 +3476,11 @@ wld_load:   ld a, $FF                       ; (a Super Game Boy: the world's col
             ld a, [f_y]
             add a, 7
             ld [f_my], a
-            call fld_drawall
+            ldh a, [fs_did]
+            and a
+            call z, fld_drawall
+            xor a
+            ldh [fs_did], a
             call fld_cam
             xor a
             ld [f_btn], a

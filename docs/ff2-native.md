@@ -1374,4 +1374,9 @@ hidden door. Found and fixed:
   tour against the build before: Color 0 of 38 shots differ; plain Game Boy / SGB only where the test's
   presses landed on other frames (the same screens when driven one press at a time). Strict checker 0 on
   Color / plain Game Boy / SGB; RAM map 0 overlaps (HRAM $FFD7, $FFF8-$FFFE).
-- Next: the world map's menu return (`wld_load` reloads in full), the sub-screens, other transitions.
+- **The world map too** (`wld_load`): its tile set and cells put back the same way, its water's step and pending
+  lists kept (the lists hold only what changes, so the tiles must stay at their step); the key also holds which
+  of map / world map the copy is of. Frames at level 4 closing the menus on the world map: plain Game Boy
+  25 -> 11, SGB 19 -> 5, Color 11 -> 7. Checked against a full reload while walking: tile data and cells
+  identical at every water step both runs reached (Color / plain Game Boy / SGB); strict checker 0.
+- Next: the sub-screens, other transitions.
