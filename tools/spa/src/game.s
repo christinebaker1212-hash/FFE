@@ -196,12 +196,12 @@ game_loop:  call wait_vbl
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
             call prof_mk
-            call read_pad
-            call bank_plr
-            call pad_ngp
-            call plr_frame
+            ld a, [pre_f]                   ; the player's step: made already in the step before's spare time
+            and a                           ;   (pre_run), or now
+            call z, plr_step
+            xor a
+            ld [pre_f], a
             call prof_mk
-            call bank0x
             ld hl, fc_tick
             inc [hl]
             call obj_tick
@@ -228,9 +228,11 @@ game_loop:  call wait_vbl
 .pw:        ldh a, [in_step]                ; (the V-Blank in the middle of the step shows the step
             and a                           ;   before from the OAM shadow: built after it)
             jr nz, .pw
+            call rq_safe                    ; (ring.s: the rings' / walls' squares drawn again, the map's copy over)
             call spr_build
             call prof_mk
             call prof_end
+            call pre_run
             jp game_loop
 .clear:     ld a, [cur_level]
             inc a
@@ -245,6 +247,35 @@ game_loop:  call wait_vbl
             bit 7, a
             jp z, level_load
             jp title_far
+; the player's step (the pad, PlayerMain): no video memory work, nothing the pending picture reads but the
+; scroll (main.s pres_scr: kept aside)
+plr_step:   call read_pad
+            call bank_plr
+            call pad_ngp
+            call plr_frame
+            jp bank0x
+; a step that ended early (in its second frame, before line PRE_LY): the next step's player stage now, in the
+; time the step would wait for its V-Blank; the next step is that much shorter. Not with a boss in the
+; background (its picture follows the camera).
+PRE_LY     = 56
+pre_run:    ldh a, [bo_v]
+            and a
+            ret nz
+            ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            dec a
+            ret nz
+            ldh a, [rLY]
+            cp 144
+            jr nc, .go
+            cp PRE_LY
+            ret nc
+.go:        call pres_snap
+            ld a, 1
+            ld [pre_f], a
+            jr plr_step
 
 #if T_SAMP
 ; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,

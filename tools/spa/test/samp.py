@@ -3,7 +3,8 @@
 label with --loc); --in NAME: only the samples taken with routine NAME (a top-level label) on... the samples whose
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
-    python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME]"""
+    python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
+--byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
 import bisect
 import collections
 import re
@@ -52,6 +53,10 @@ if __name__ == '__main__':
     cnt, cl = collections.Counter(), collections.Counter()
     last = None
     lagm = '--lag' in sys.argv                      # (only the 5 frames before each lag frame found)
+    frm = int(sys.argv[sys.argv.index('--from') + 1]) if '--from' in sys.argv else 0
+    byobj = '--byobj' in sys.argv                   # (by the object program running: the slot's, read with the samples)
+    n0 = n - frm
+    inobj = '--inobj' in sys.argv                   # (only the samples taken in the object loop)
     lg = e.r(R['lag_n'], 1)[0]
     for i in range(n):
         e.f(1, 'r' if i % 90 < 80 else 'ra')
@@ -70,16 +75,23 @@ if __name__ == '__main__':
                     cnt[t] += 1
                     if only is None or t == only:
                         cl[name(loc, bank, pc)] += 1
-        elif i % 12 == 11:
+        elif i % 12 == 11 and i >= frm:
             p = int.from_bytes(e.R(7, 0xDFF0, 2), 'little')
             ring = e.R(7, 0xD400, 0xB00)
             k = (p - 0xD400) // 8
             if last is None:
                 last = k
+            prg = e.R(4, 0xD100, 28 * 0x80) if byobj else None
             while last != k:
                 s = ring[last * 8:last * 8 + 8]
                 pc, bank = s[0] | s[1] << 8, s[6]
                 t = name(top, bank, pc)
+                if inobj and s[4] >= 28:
+                    last = (last + 1) % 0x160
+                    continue
+                if byobj and s[4] < 28:
+                    o = prg[s[4] * 0x80:s[4] * 0x80 + 3]
+                    t = 'object ' + name(loc, o[2], o[0] | o[1] << 8)
                 cnt[t] += 1
                 if only is None or t == only:
                     cl[name(loc, bank, pc)] += 1
@@ -87,8 +99,8 @@ if __name__ == '__main__':
     e.q()
     tot = sum(cnt.values())
     print('%d samples (17.6 a frame)' % tot)
-    for t, c in (cl if '--loc' in sys.argv or only else cnt).most_common(40):
+    for t, c in (cl if '--loc' in sys.argv or only else cnt).most_common(None if '--all' in sys.argv else 40):
         if lagm:
             print('%-28s %5.1f%%' % (t, 100 * c / tot))
         else:
-            print('%-28s %5.1f%%  %6.1f lines a step' % (t, 100 * c / tot, c / tot * 308 * (tot / (n * 17.56))))
+            print('%-28s %5.1f%%  %6.1f lines a step' % (t, 100 * c / tot, c / tot * 308 * (tot / (n0 * 17.56))))

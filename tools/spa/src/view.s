@@ -210,7 +210,8 @@ sub16:      ld a, [hl]
             ret
 
 ; carry: the step has run long (past line SC_LATE of its second frame, or later): the drawn region may
-; lag up to RM - 1 lines behind the camera (the margin is RM cells: the screen stays covered)
+; lag SC_DEF line behind the camera. Not more: the map shows a frame or two after it is drawn (map_copy, and
+; after its tiles), and the camera moves up to two cells a step; the margin is RM cells
 sc_late:    ldh a, [vbl_last]
             ld b, a
             ldh a, [vbl_cnt]
@@ -361,10 +362,10 @@ scroll_cells:
             jr nz, .left
             or c
             jr z, .y
-            call sc_late                    ; (a long step: two columns may wait for the next)
+            call sc_late                    ; (a long step: a column may wait for the next)
             jr nc, .rgo
             ld a, c
-            cp RM
+            cp SC_DEF + 1
             jr c, .y
 .rgo:       ld a, [dc0]                     ; right: column dc0 leaves, dc0 + RW enters
             ld [vx], a
@@ -384,7 +385,7 @@ scroll_cells:
 .left:      call sc_late
             jr nc, .lgo
             ld a, c
-            cp 256 - (RM - 1)
+            cp 256 - SC_DEF
             jr nc, .y
 .lgo:       ld a, [dc0]                     ; left: column dc0 + RW - 1 leaves, dc0 - 1 enters
             add a, RW - 1
@@ -412,10 +413,10 @@ scroll_cells:
             jr nz, .up
             or c
             ret z
-            call sc_late                    ; (a long step: two rows may wait for the next)
+            call sc_late                    ; (a long step: a row may wait for the next)
             jr nc, .dgo
             ld a, c
-            cp RM
+            cp SC_DEF + 1
             ret c
 .dgo:       ld a, [dr0]                     ; down: row dr0 leaves, dr0 + RH enters
             ld [vy], a
@@ -435,7 +436,7 @@ scroll_cells:
 .up:        call sc_late
             jr nc, .ugo
             ld a, c
-            cp 256 - (RM - 1)
+            cp 256 - SC_DEF
             ret nc
 .ugo:       ld a, [dr0]                     ; up: row dr0 + RH - 1 leaves, dr0 - 1 enters
             add a, RH - 1

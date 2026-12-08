@@ -110,18 +110,33 @@ pres_mid:   ld a, 2
             ret
 pres_scr:   ldh a, [bo_shk]
             ld b, a
-            ld a, [mid_scx]
+            ld a, [pre_f]                   ; (the next step's player stage already made, game.s pre_run: the
+            and a                           ;   picture's scroll as kept before it)
+            call z, pres_snap
+            ld hl, ps_sc
+            ld a, [hl+]
             ldh [rSCX], a
-            ld a, [mid_scy]
+            ld a, [hl+]
             add a, b
             ldh [rSCY], a
-            ld a, [cam_x]
+            ld a, [hl+]
             ldh [full_scx], a
-            ld a, [cam_y]
+            ld a, [hl]
             add a, b
             ldh [full_scy], a
             ld a, 1
             ldh [pres_f], a
+            ret
+; the finished step's scroll (the picture between, the step's own) -> ps_sc; B kept
+pres_snap:  ld hl, ps_sc
+            ld a, [mid_scx]
+            ld [hl+], a
+            ld a, [mid_scy]
+            ld [hl+], a
+            ld a, [cam_x]
+            ld [hl+], a
+            ld a, [cam_y]
+            ld [hl], a
             ret
 ; A (a move on screen, signed) -> A its half, B the move; 32 or more either way (a jump): 0, 0
 half8:      ld b, a
@@ -428,6 +443,8 @@ ha_y:       ds 1
 p_psx:      ds 2                            ; (Sonic's screen position a step ago, low bytes: x, y)
 so_mid:     ds 1                            ; (spr_q: the requests' picture between too)
 hud_md:     ds 1                            ; (the HUD's entries changed: copied to OAMMID)
+pre_f:      ds 1                            ; (game.s pre_run: the next step's player stage is made)
+ps_sc:      ds 4                            ; (the finished step's scroll: mid x, y, full x, y)
 
 section bank 2, $4000
 ; ---- not a Game Boy Color: the message (the game's own font from the ROM, this bank's $7000)

@@ -500,7 +500,62 @@ wpt:        ldh a, [c_y]                    ; Y >= height: none
             and a
             ret
 ; the four cells of the 16 x 16 at (t_wx, t_wy) drawn again
-redo4:      call cell_redo
+; (queued: rq. The cells are drawn again by rq_run once no copy of the map's mirror is on its way (game.s, after
+; the wait in the middle of the step): a mirror cell changed under the H-Blank copy, its tiles done and its
+; attributes still to come, showed the old tile in the new colours for a frame: a collected ring's square)
+redo4:      ld a, [rq_n]
+            cp RQ_N
+            call nc, rq_run                 ; (full: the queued ones now)
+            ld a, [rq_n]
+            ld l, a
+            inc a
+            ld [rq_n], a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld de, rq
+            add hl, de
+            ldh a, [t_wx]
+            ld [hl+], a
+            ldh a, [t_wx + 1]
+            ld [hl+], a
+            ldh a, [t_wy]
+            ld [hl+], a
+            ldh a, [t_wy + 1]
+            ld [hl], a
+            ret
+; the queued squares drawn, when no map copy is running (WRAM 1)
+rq_safe:    ld a, [rq_n]
+            and a
+            ret z
+            ld a, [hd_attr]                 ; (its attributes still to start)
+            and a
+            ret nz
+            ldh a, [rHDMA5]
+            bit 7, a
+            ret z
+rq_run:     ld a, [rq_n]
+            and a
+            ret z
+            dec a
+            ld [rq_n], a
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            ld de, rq
+            add hl, de
+            ld a, [hl+]
+            ldh [t_wx], a
+            ld a, [hl+]
+            ldh [t_wx + 1], a
+            ld a, [hl+]
+            ldh [t_wy], a
+            ld a, [hl]
+            ldh [t_wy + 1], a
+            call .four
+            jr rq_run
+.four:      call cell_redo
             ldh a, [t_wx]
             add a, 1
             ldh [t_wx], a
@@ -733,6 +788,10 @@ rbw:        ds 2
 rings:      ds 2
 ring_fr:    ds 1
 ring_t:     ds 1
+
+section wram, $C492                 ; (after coll.s's variables; the level's RAM: cleared at each load)
+rq_n:       ds 1                            ; (redo4: the squares to draw again, cell x, y: 4 bytes each)
+rq:         ds 4 * RQ_N
 
 section hram, $FFE0
 t_rk:       ds 1

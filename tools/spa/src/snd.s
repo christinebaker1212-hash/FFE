@@ -245,6 +245,56 @@ snd_frame:  push bc
             pop de
             pop bc
             ret
+; the sound's byte at HL (its bank: sg_bank) -> A, HL + 1 (from the driver's bank)
+snd_rd:     ld a, [sg_bank]
+            ld [MBC5_BANKL], a
+            ld a, [hl+]
+            push af
+            ld a, SND_BANK
+            ld [MBC5_BANKL], a
+            pop af
+            ret
+; the event at sg_pos (its bank: sg_bank) -> EVB (5 bytes; from the driver's bank)
+snd_ev:     ld hl, sg_pos
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [sg_bank]
+            ld [MBC5_BANKL], a
+            ld de, EVB
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
+            ld a, SND_BANK
+            ld [MBC5_BANKL], a
+            ret
+; the start: sound on, the driver cleared (game start)
+snd_init:   ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, SND_BANK
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            call snd_init_b
+            pop af
+            ldh [rSVBK], a
+            ret
+snd_end0:
+
+section bank SND_BANK, $4000
+; (test builds, --sndprof: here, the fixed bank is full; called with this bank mapped)
 #if T_SNDPROF
 snd_prof:   ldh a, [rLY]
             ld hl, prf_ly
@@ -316,55 +366,6 @@ snd_prof:   ldh a, [rLY]
 #else
 snd_prof:   ret
 #endif
-; the sound's byte at HL (its bank: sg_bank) -> A, HL + 1 (from the driver's bank)
-snd_rd:     ld a, [sg_bank]
-            ld [MBC5_BANKL], a
-            ld a, [hl+]
-            push af
-            ld a, SND_BANK
-            ld [MBC5_BANKL], a
-            pop af
-            ret
-; the event at sg_pos (its bank: sg_bank) -> EVB (5 bytes; from the driver's bank)
-snd_ev:     ld hl, sg_pos
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld a, [sg_bank]
-            ld [MBC5_BANKL], a
-            ld de, EVB
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl]
-            ld [de], a
-            ld a, SND_BANK
-            ld [MBC5_BANKL], a
-            ret
-; the start: sound on, the driver cleared (game start)
-snd_init:   ldh a, [rSVBK]
-            push af
-            ld a, 7
-            ldh [rSVBK], a
-            ld a, SND_BANK
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            call snd_init_b
-            pop af
-            ldh [rSVBK], a
-            ret
-snd_end0:
-
-section bank SND_BANK, $4000
 snd_init_b: ld hl, SND_TK                   ; (WRAM 7 $D100-$D2FF)
             ld bc, $0200
             xor a

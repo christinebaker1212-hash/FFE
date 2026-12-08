@@ -5520,6 +5520,8 @@ bd_go:
             ld hl, FLICKYPAL & $FFFF
             ld b, FLICKYPAL >> 16
             call ngp_get_w_r
+            ld h, d                         ; (the word read: DE)
+            ld l, e
             ld a, 1
             call o_pal
             pop af

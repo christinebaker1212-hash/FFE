@@ -130,6 +130,8 @@ do_anim:    xor a
             ld [an_p + 1], a
             ld a, [hl]
             ld [an_p + 2], a
+            xor a
+            ld [an_ok], a
 an_next:    call an_fill
             ld a, [AN_CMD]
             cp 15
@@ -147,37 +149,27 @@ an_next:    call an_fill
             jp hl
 an_tab:     dw an_end, an_sprw, an_jump, an_wait, an_sprfp, an_cp1, an_cp2, an_cp4, an_frame
             dw an_call, an_cond, an_sound, an_plr, an_pal, an_sprf
-; the script pointer an_p mapped -> HL
-an_map:     ld a, [an_p + 2]               ; (the last mapping kept while an_p is the same)
-            ld b, a
-            ld a, [an_p]
-            ld l, a
-            ld a, [an_p + 1]
-            ld h, a
-            ld a, [an_ck]
-            cp l
-            jr nz, .m
-            ld a, [an_ck + 1]
-            cp h
-            jr nz, .m
-            ld a, [an_ck + 2]
-            cp b
-            jr nz, .m
+; the script pointer an_p mapped -> HL (BC clobbered). The mapping is kept while the pointer only moves on
+; (an_adv moves it along; an_ok 0: an_p was set anew, or it left the chunk)
+an_map:     ld a, [an_ok]
+            and a
+            jr z, .m
             ld a, [an_cb]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ldh [dbank], a
-            ld a, [an_ch]
+            ld hl, an_ch
+            ld a, [hl+]
+            ld h, [hl]
             ld l, a
-            ld a, [an_ch + 1]
-            ld h, a
             ret
-.m:         ld a, l
-            ld [an_ck], a
-            ld a, h
-            ld [an_ck + 1], a
-            ld a, b
-            ld [an_ck + 2], a
+.m:         ld hl, an_p
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, [hl]
+            ld h, a
+            ld l, c
             call ngp_map
             ldh a, [dbank]
             ld [an_cb], a
@@ -185,6 +177,8 @@ an_map:     ld a, [an_p + 2]               ; (the last mapping kept while an_p i
             ld [an_ch], a
             ld a, h
             ld [an_ch + 1], a
+            ld a, 1
+            ld [an_ok], a
             ret
 ; the command at an_p: its first 8 bytes -> AN_CMD (an_b reads them; BC, DE kept)
 an_fill:    push bc
@@ -239,15 +233,29 @@ an_b:       add a, low(AN_CMD)
             ld h, high(AN_CMD)
             ld a, [hl]
             ret
-; an_p += A
-an_adv:     ld hl, an_p
+; an_p += A (C clobbered); the mapping with it
+an_adv:     ld c, a
+            ld hl, an_p
+            add a, [hl]
+            ld [hl+], a
+            jr nc, .k
+            inc [hl]
+            jr nz, .k
+            inc hl
+            inc [hl]
+.k:         ld hl, an_ok
+            ld a, [hl+]
+            and a
+            ret z
+            ld a, c                         ; (an_ch follows an_ok)
             add a, [hl]
             ld [hl+], a
             ret nc
             inc [hl]
-            ret nz
-            inc hl
-            inc [hl]
+            bit 7, [hl]
+            ret z
+            xor a                           ; (over the chunk's end: mapped anew)
+            ld [an_ok], a
             ret
 ; the script offset stored (+1E = an_p)
 an_store:   ldh a, [oz]
@@ -283,8 +291,7 @@ an_twset:   push af
 an_end:     scf
             ret
 ; 01 dd ssss: the sprite, then wait dd frames (0: for ever)
-an_sprw:    ld a, 1
-            call an_b
+an_sprw:    ld a, [AN_CMD + 1]
             and a
             jr z, .show
             ld b, a
@@ -321,11 +328,9 @@ an_sprite_def:
             ldh a, [an_drew]
             and a
             ret nz
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld e, a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld d, a
             ldh a, [oz]
             or $14
@@ -347,25 +352,23 @@ an_sprite_def:
             jp an_put
 ; 02 aaaaaa: continue there
 an_jump:    call an_store
-            ld a, 1
-            call an_b
+            ld a, [AN_CMD + 1]
             ld e, a
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld d, a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld [an_p + 2], a
             ld a, e
             ld [an_p], a
             ld a, d
             ld [an_p + 1], a
+            xor a
+            ld [an_ok], a
             jp an_next
 ; 03 dd: wait (0: for ever)
 an_wait:    ld a, 1
             ldh [an_drew], a
-            ld a, 1
-            call an_b
+            ld a, [AN_CMD + 1]
             and a
             ret z                           ; (carry clear)
             ld b, a
@@ -400,8 +403,7 @@ an_sprfp:   call an_sfp
 an_sfp:     ldh a, [an_drew]
             and a
             ret nz
-            ld a, 1                         ; flags = object flags xor (ff & $C0)
-            call an_b
+            ld a, [AN_CMD + 1]                         ; flags = object flags xor (ff & $C0)
             ld c, a
             and $C0
             ld b, a
@@ -428,17 +430,13 @@ an_sfp:     ldh a, [an_drew]
             ld h, a
             ld a, [hl]
             ld [an_pl], a
-            ld a, 4
-            call an_b
+            ld a, [AN_CMD + 4]
             ld [an_dx], a
-            ld a, 5
-            call an_b
+            ld a, [AN_CMD + 5]
             ld [an_dy], a
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld e, a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld d, a
             ld a, [an_f]                    ; (mirrored: the offsets negated)
             bit 7, a
@@ -463,8 +461,7 @@ an_cp2:     ld b, 2
 an_cp4:     ld b, 4
 an_cp:      ld a, b
             ld [an_n], a
-            ld a, 1
-            call an_b
+            ld a, [AN_CMD + 1]
             ld [an_o], a
             ld c, 2
 .c:         ld a, c
@@ -495,8 +492,7 @@ an_cp:      ld a, b
             jp an_next
 ; 08 oo nn + nn commands: [obj + oo] < nn: draw command number [obj + oo] (0E: 4 bytes, else 04:
 ; 6 bytes), then past them all
-an_frame:   ld a, 1
-            call an_b
+an_frame:   ld a, [AN_CMD + 1]
             ld l, a
             ldh a, [oz]
             or l
@@ -504,11 +500,9 @@ an_frame:   ld a, 1
             ldh a, [oz + 1]
             ld h, a
             ld e, [hl]
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld [an_n], a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld b, 6
             cp $0E
             jr nz, .s
@@ -552,6 +546,8 @@ an_frame:   ld a, 1
             ld [an_p + 1], a
             ld a, [an_sv + 2]
             ld [an_p + 2], a
+            xor a
+            ld [an_ok], a
 .past:      ld a, [an_n]                    ; past: 3 + nn x size
             ld c, a
             ld a, 3
@@ -565,14 +561,11 @@ an_frame:   ld a, 1
             jp an_next
 ; 09 aaaaaa: our routine for that address (none: skipped)
 an_call:    call an_store
-            ld a, 1
-            call an_b
+            ld a, [AN_CMD + 1]
             ld e, a
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld d, a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld b, a
             ld h, d
             ld l, e
@@ -584,8 +577,7 @@ an_call:    call an_store
             call an_store
             jp an_next
 ; 0A oo op vv aaaaaa: [obj + oo] op vv: continue at aaaaaa
-an_cond:    ld a, 1
-            call an_b
+an_cond:    ld a, [AN_CMD + 1]
             ld l, a
             ldh a, [oz]
             or l
@@ -593,26 +585,23 @@ an_cond:    ld a, 1
             ldh a, [oz + 1]
             ld h, a
             ld e, [hl]
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld d, a
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             call cmp_op                     ; E op D -> carry: true
             jr nc, .no
-            ld a, 4
-            call an_b
+            ld a, [AN_CMD + 4]
             ld e, a
-            ld a, 5
-            call an_b
+            ld a, [AN_CMD + 5]
             ld d, a
-            ld a, 6
-            call an_b
+            ld a, [AN_CMD + 6]
             ld [an_p + 2], a
             ld a, e
             ld [an_p], a
             ld a, d
             ld [an_p + 1], a
+            xor a
+            ld [an_ok], a
             call an_store
             jp an_next
 .no:        ld a, 7
@@ -667,11 +656,9 @@ cmp_op:     cp 8
             and a
             ret
 ; 0B ssss: a sound
-an_sound:   ld a, 1                         ; (asB_PlaySound: the word after it)
-            call an_b
+an_sound:   ld a, [AN_CMD + 1]                         ; (asB_PlaySound: the word after it)
             ld l, a
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld h, a
             call snd_play
             ld a, 3
@@ -682,15 +669,12 @@ an_plr:     ld a, 4
             call an_adv
             jp an_next
 ; 0D pp iiii: palette slot pp: palette iiii
-an_pal:     ld a, 1
-            call an_b
+an_pal:     ld a, [AN_CMD + 1]
             push af
             call pal_rem
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld l, a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld h, a
             pop af
             call pal_add
@@ -705,8 +689,7 @@ an_sprf:    call an_sf
 an_sf:      ldh a, [an_drew]
             and a
             ret nz
-            ld a, 1
-            call an_b
+            ld a, [AN_CMD + 1]
             ld c, a
             and $C0
             ld b, a
@@ -736,11 +719,9 @@ an_sf:      ldh a, [an_drew]
             xor a
             ld [an_dx], a
             ld [an_dy], a
-            ld a, 2
-            call an_b
+            ld a, [AN_CMD + 2]
             ld e, a
-            ld a, 3
-            call an_b
+            ld a, [AN_CMD + 3]
             ld d, a
             ; (fall through)
 ; a sprite request: sprite DE at the object's screen position (+12 / +16 hold it while the script
@@ -2235,9 +2216,10 @@ obj2_end:
 section wram, $C640
 score:      ds 4                            ; the score (sub_39CCEB)
 an_p:       ds 3
-an_ck:      ds 3
-an_cb:      ds 1
-an_ch:      ds 2
+an_ok:      ds 1                            ; (an_map: the mapping below is an_p's)
+an_ch:      ds 2                            ;   (the mapped address; after an_ok: an_adv)
+an_cb:      ds 1                            ;   (its bank)
+            ds 2
 an_f:       ds 1
 an_pl:      ds 1
 an_dx:      ds 1

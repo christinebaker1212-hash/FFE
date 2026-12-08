@@ -958,7 +958,10 @@ pb_obj:     ds 2
 pb_list:    ds 110
 sn_ang:     ds 1
 pt_buf:     ds 4
-rng_s1:     ds 2
-rng_s2:     ds 2
+            ds 4
 o_sx:       ds 2
 o_sy:       ds 2
+
+section wram, $C0F6                 ; (after obj2.s's pn_s; outside the level's RAM, cleared at each load: the
+rng_s1:     ds 2                    ;   generator's state lasts the whole game, as the original's)
+rng_s2:     ds 2

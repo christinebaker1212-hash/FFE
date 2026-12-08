@@ -670,6 +670,9 @@ def ram_check(src):
     areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)
               if b > a and (0xC000 <= a < 0xD000 or a >= 0xFF80)]
     areas.sort()
+    if os.environ.get('SPA_RAMMAP'):                # (the map and its gaps, for placing a new area)
+        for (a0, b0, n0), (a1, b1, n1) in zip(areas, areas[1:] + [(0xD000, 0, '')]):
+            print('$%04X-$%04X %s%s' % (a0, b0 - 1, n0, '   (free: %d)' % (a1 - b0) if a1 > b0 and a0 < 0xD000 else ''))
     bad = ['$%04X-$%04X (%s) and $%04X-$%04X (%s)' % (a0, b0 - 1, n0, a1, b1 - 1, n1)
            for (a0, b0, n0), (a1, b1, n1) in zip(areas, areas[1:]) if a1 < b0]
     if bad:
