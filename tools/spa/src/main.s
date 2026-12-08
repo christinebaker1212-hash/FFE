@@ -81,6 +81,23 @@ bo_step:    ldh a, [bo_v]
             ldh [rSVBK], a
             ld [map_dirty], a
             ret
+; the boss's tiles made by the last step (bo_v bit 3) up, with room in this V-Blank (else with the flip)
+bo_tup:     ldh a, [bo_v]
+            bit 3, a
+            ret z
+            ldh a, [rLY]
+            cp 144
+            ret c
+            cp 149
+            ret nc
+            ld a, 7
+            ldh [rSVBK], a
+            di
+            call BOW_TUP
+            ei
+            ld a, 1
+            ldh [rSVBK], a
+            ret
 bo_vblk:    push bc
             push de
             push hl
@@ -230,6 +247,8 @@ memcpy:     ld a, [hl+]
 
 ; ---- V-Blank: counted; the main loop does the frame's VRAM work right after its wait
 vbl_isr:    push af
+            xor a                           ; (banks 0-255 here: cur_rbh)
+            ld [MBC5_BANKH], a
             ldh a, [vbl_cnt]
             inc a
             ldh [vbl_cnt], a
@@ -301,7 +320,9 @@ vbl_isr:    push af
             pop hl
             pop de
             pop bc
-.x:         pop af
+.x:         ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
+            pop af
             reti
 
 ; wait for the game step: the NGPC game runs at 30 steps a second (spa.asm WaitSomeFrames with
@@ -401,7 +422,7 @@ in_step:    ds 1
 cur_rb:     ds 1                            ; (the ROM bank mapped: interrupts restore it)
 map_fl:     ds 1                            ; 1: the hidden BG map whole once the H-Blank copy ends
 map_bk:     ds 1                            ; the hidden BG map's address high ($98 / $9C; view.s)
-bo_v:       ds 1                            ; the boss (boss.s): bit 0 its map shown, bit 1 palettes due
+bo_v:       ds 1                            ; the boss (boss.s): bit 0 its map shown, bit 1 palettes due, bit 3 tiles due
 bo_flp:     ds 1                            ; (a map flip in this V-Blank)
 pres_f:     ds 1                            ; (the step's own picture due in the next V-Blank: vbl_isr)
 
@@ -414,6 +435,8 @@ m_st:       ds 1
 m_end:      ds 1
 full_scx:   ds 1                            ; (the step's scroll, held for vbl_isr)
 full_scy:   ds 1
+cur_rbh:    ds 1                            ; the ROM bank's bit 8 as mapped (bow.s: the boss's data; interrupts
+                                            ;   work with banks 0-255 and put it back)
 
 section wram, $C148
 pcam_x:     ds 1                            ; plr.s pres_cam: the camera a step ago (low bytes),

@@ -192,6 +192,7 @@ game_loop:  call wait_vbl
             call fc_upload
             call prof_mk
             call flush
+            call bo_tup                     ; (the boss's tiles, with room left: bow.s)
             call prof_mk
             call hd_resume
             call prof_mk
@@ -716,5 +717,5 @@ opt_tmo:    ds 1                            ;   TimeOverOption (1 on)
 opt_lives:  ds 1                            ;   LifeCntOption (1, 3, 5)
 opt_apo:    ds 1                            ;   AutoPowerOff (1 on)
 
-section wram, $C1C8
+section wram, $C4D8                 ; (after AN_CMD; it lay over ospr.s's HUD variables at $C1C8)
 prof_t:     ds 36                           ; (test builds' stage times)

@@ -5166,10 +5166,8 @@ bd_go:
             ld a, [P_FL]                    ; in the air and above it: rebound
             bit 1, a
             jr z, .x
-            ld a, $16
-            ld l, a
             ldh a, [oz]
-            or l
+            or $16
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5187,10 +5185,8 @@ bd_go:
             call pal_rem
             xor a
             call pal_rem
-            ld a, $2E                       ; (no more hits)
-            ld l, a
             ldh a, [oz]
-            or l
+            or $2E                          ; (no more hits)
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5203,10 +5199,8 @@ bd_go:
             call rbank                    ; the structure's +8 -> +0D (bit 2: an animal inside)
             ld a, [t_st + 8]
             ld e, a
-            ld a, $0D
-            ld l, a
             ldh a, [oz]
-            or l
+            or $0D
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5232,20 +5226,16 @@ bd_go:
             ld b, FLICKYSPR >> 16
             call ngp_get_w
             call rbank
-            ld a, $3A
-            ld l, a
             ldh a, [oz]
-            or l
+            or $3A
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld [hl], e
             inc hl
             ld [hl], d
-            ld a, $18
-            ld l, a
             ldh a, [oz]
-            or l
+            or $18
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5271,19 +5261,15 @@ bd_go:
 .run:       call .fl
             call o_anim
             ret nc
-            ld a, $0D
-            ld l, a
             ldh a, [oz]
-            or l
+            or $0D
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             bit 2, [hl]
             jr z, .end
-            ld a, $10                       ; the animal 20 steps more
-            ld l, a
             ldh a, [oz]
-            or l
+            or $10                          ; the animal 20 steps more
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5292,10 +5278,8 @@ bd_go:
             ld a, OBJB
             jp obj_setprg
 .fly:       call .fl
-            ld a, $10
-            ld l, a
             ldh a, [oz]
-            or l
+            or $10
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5303,29 +5287,23 @@ bd_go:
             ret nz
 .end:       call obj_deact_gone
             jp obj_kill
-.fl:        ld a, $0D                       ; the animal: +18 (8.8 height) += +1C, +1C - $40
-            ld l, a
-            ldh a, [oz]
-            or l
+.fl:        ldh a, [oz]
+        or $0D                              ; the animal: +18 (8.8 height) += +1C, +1C - $40
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             bit 2, [hl]
             ret z
-            ld a, $1C
-            ld l, a
             ldh a, [oz]
-            or l
+            or $1C
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld a, [hl+]
             ld c, a
             ld b, [hl]
-            ld a, $18
-            ld l, a
             ldh a, [oz]
-            or l
+            or $18
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5336,10 +5314,8 @@ bd_go:
             adc a, b
             ld [hl], a
             ld e, a                         ; (the height's whole part, unsigned)
-            ld a, $1C
-            ld l, a
             ldh a, [oz]
-            or l
+            or $1C
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -5358,28 +5334,22 @@ bd_go:
             ld a, [o_sy + 1]
             sbc 0
             ld [o_sy + 1], a
-            ld a, $28
-            ld l, a
             ldh a, [oz]
-            or l
+            or $28
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld c, [hl]
-            ld a, $3A
-            ld l, a
             ldh a, [oz]
-            or l
+            or $3A
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld e, [hl]
             inc hl
             ld d, [hl]
-            ld a, $14
-            ld l, a
             ldh a, [oz]
-            or l
+            or $14
             ld l, a
             ldh a, [oz + 1]
             ld h, a

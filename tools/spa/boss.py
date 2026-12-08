@@ -10,9 +10,10 @@ Colours: during the fight the arena's cells use BG palettes 0 .. K - 1 only (the
 packed so: convert.Level.arena), the boss's palettes K .. 7: each is [an arena colour, the NGPC
 line's colours 1-3], so a boss pixel's NGPC colour number (1-3) is its GBC colour number in any boss
 palette: the boss's pixels are kept as the NGPC's 2-bit numbers, shifted by the sub-cell offset
-(strips), and a cell picks the boss palette drawing its pixels best (a table by offset and cell). The
-arena's pixels in a covered cell: the arena cell's colours redrawn in each boss palette (the nearest
-colour; a table by level cell). Only BossObjPtrList, the boss structures, their tile maps, tiles and
+(strips), and a cell picks the boss palette drawing its pixels best (a table by offset and cell); the strips are made for every boss
+palette (a pixel of another line's tile as the nearest of the palette's colours), so the game only
+copies. The arena's pixels in a covered cell: the arena cell's colours redrawn in each boss palette
+(the nearest colour; the area's cells as a grid of numbers, $FE: all the boss palettes' colour 0, nothing to draw). Only BossObjPtrList, the boss structures, their tile maps, tiles and
 palettes are read from the user's ROM.
 """
 from collections import Counter
@@ -168,35 +169,45 @@ def boss_data(L, li, cell_id):
             return [0, 1, 2, 3]
         return [0] + [min((1, 2, 3), key=lambda i: dist(b.lines[l][v - 1], pals[P][i])) for v in (1, 2, 3)]
     out = {}
-    tl = {}
+    nmax = 0
+    # the arena: each area cell in each boss palette (nearest colour of 4), and the area's grid of them
+    area = area_keys(L, li, bid)
+    keys = sorted(set(area.values()))
+    num = {}
+    ent = [bytearray() for _ in range(NP)]
+    for k in keys:
+        pal = L.pals[L.cell_pal[k]]
+        ix = L.gbc_index(k)
+        cols = [[pal[i] for i in row] for row in ix]
+        num[k] = len(num)
+        for P in range(NP):
+            ent[P] += gb_tile_rows([[min(range(4), key=lambda i: (dist(c, pals[P][i]), i)) for c in row] for row in cols])
+    assert len(num) <= 254
+    for P in range(NP):
+        out['ae%d' % P] = bytes(ent[P])
+    plain = {k for k, n in num.items() if not any(any(ent[P][16 * n:16 * n + 16]) for P in range(NP))}
+    gx0, gx1 = min(c[0] for c in area), max(c[0] for c in area)
+    gy0, gy1 = min(c[1] for c in area), max(c[1] for c in area)
+    GW, GH = gx1 - gx0 + 1, gy1 - gy0 + 1
+    assert GW <= 255 and GH <= 255
+    out['gr'] = bytes((0xFE if area[(x, y)] in plain else num[area[(x, y)]]) if (x, y) in area else 0xFF
+                      for y in range(gy0, gy0 + GH) for x in range(gx0, gx0 + GW))
+    # for each flip and sub-cell X offset a block (in one bank): 8 pointers (by the Y offset) to the
+    # lists of the cells holding boss pixels, the lists, then the strips: for each boss palette, the
+    # map's pixels as that palette's colour numbers by cell column (CW) and pixel row (SR: 8 rows of
+    # margin above and below).
+    # A list's record: cell row (the end: $FF), cell column, the cell's attribute (boss palette K + P,
+    # VRAM bank 1, counted), the address of its 8 rows in its palette's strip, 3 P (bit 7: all of the
+    # cell is the boss: no arena under it), and when not all boss the cell's place in the grid
+    # (row * GW + column). The addresses are relative to the block (out['rel...']: where they are).
+    SSZ = CW * SR * 2
     for f in (0, 1):
         img = b.image(bool(f))
-        # tile lines (flipped: columns mirrored)
-        t = bytearray(b'\xff' * (W * H))
-        for i, e in enumerate(b.ents):
-            if 0 <= (e & 0x1FF) - TILE0 < len(b.tiles):
-                r, c = i // W, i % W
-                if f:
-                    c = W - 1 - c
-                if any(img[r * 8 + y][c * 8 + x] for y in range(8) for x in range(8)):
-                    t[r * W + c] = lidx[(e >> 9) & 15]
-        tl[f] = t
-        out['tl%d' % f] = bytes(t)
         for sx in range(8):
-            d = bytearray()
-            for cc in range(CW):
-                for yy in range(SR):
-                    iy = yy - 8
-                    row = []
-                    for x in range(8):
-                        ix = cc * 8 + x - sx
-                        v = img[iy][ix][1] if 0 <= iy < H * 8 and 0 <= ix < W * 8 and img[iy][ix] else 0
-                        row.append(v)
-                    d += gb_tile_rows([row])
-            out['st%d%d' % (f, sx)] = bytes(d)
-        pt = bytearray()
-        for sy in range(8):
-            for sx in range(8):
+            recs = []
+            for sy in range(8):
+                d = bytearray()
+                n = 0
                 for cr in range(CH):
                     for cc in range(CW):
                         px = []
@@ -206,44 +217,55 @@ def boss_data(L, li, cell_id):
                                 if 0 <= iy < H * 8 and 0 <= ix < W * 8 and img[iy][ix]:
                                     px.append(img[iy][ix])
                         if not px:
-                            pt.append(0xFF)
                             continue
-                        best = min(range(NP), key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
-                                                                for l, v in px), P))
-                        ident = all(remap(l, best) == [0, 1, 2, 3] for l in {l for l, _ in px})
-                        pt.append(best | (0x80 if ident else 0))
-        out['pt%d' % f] = bytes(pt)
-    rm = bytearray()                            # per (line, P): the low / high planes' source masks
-    for l in lines:
-        for P in range(NP):
-            m = remap(l, P)
-            rm += bytes([sum(1 << v for v in (1, 2, 3) if m[v] & 1), sum(1 << v for v in (1, 2, 3) if m[v] & 2)])
-    out['rm'] = bytes(rm)
-    # the arena: each area cell in each boss palette (nearest colour of 4)
-    area = area_keys(L, li, bid)
-    keys = sorted(set(area.values()))
-    aidx = bytearray(b'\xff' * 2048)
-    ent = []
-    for k in keys:
-        pal = L.pals[L.cell_pal[k]]
-        ix = L.gbc_index(k)
-        cols = [[pal[i] for i in row] for row in ix]
-        blob = bytearray()
-        for P in range(NP):
-            blob += gb_tile_rows([[min(range(4), key=lambda i: (dist(c, pals[P][i]), i)) for c in row] for row in cols])
-        aidx[cell_id[k]] = len(ent)
-        ent.append(bytes(blob))
-    assert len(ent) <= 255
-    out['ai'] = bytes(aidx)
-    for g in range(0, len(ent), 64):
-        out['ae%d' % (g // 64)] = b''.join(ent[g:g + 64])
+                        n += 1
+                        P = min(range(NP), key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
+                                                             for l, v in px), P))
+                        st = P * SSZ + cc * SR * 2 + (8 * cr + 8 - sy) * 2
+                        full = len(px) == 64
+                        d += bytes([cr, cc, (K + P) | 0x18, st & 255, st >> 8, 3 * P | (0x80 if full else 0)])
+                        if not full:
+                            g = cr * GW + cc
+                            d += bytes([g & 255, g >> 8])
+                d.append(0xFF)
+                nmax = max(nmax, n)
+                recs.append(bytes(d))
+            blob = bytearray(16)
+            rel = []
+            for sy in range(8):
+                blob[2 * sy:2 * sy + 2] = bytes([len(blob) & 255, len(blob) >> 8])
+                rel.append(2 * sy)
+                blob += recs[sy]
+            sbase = len(blob)
+            for sy in range(8):                     # (the strips' addresses: + the strips' place)
+                o = blob[2 * sy] | blob[2 * sy + 1] << 8
+                while blob[o] != 0xFF:
+                    v = (blob[o + 3] | blob[o + 4] << 8) + sbase
+                    blob[o + 3:o + 5] = bytes([v & 255, v >> 8])
+                    rel.append(o + 3)
+                    o += 6 if blob[o + 5] & 0x80 else 8
+            for P in range(NP):
+                rmp = {l: remap(l, P) for l in lines}
+                for cc in range(CW):
+                    for yy in range(SR):
+                        iy = yy - 8
+                        row = []
+                        for x in range(8):
+                            ix = cc * 8 + x - sx
+                            p = img[iy][ix] if 0 <= iy < H * 8 and 0 <= ix < W * 8 else None
+                            row.append(rmp[p[0]][p[1]] if p else 0)
+                        blob += gb_tile_rows([row])
+            assert len(blob) <= 0x4000, 'boss strips: more than a bank'
+            out['st%d%d' % (f, sx)] = bytes(blob)
+            out['rel%d%d' % (f, sx)] = rel
+    assert nmax <= 58, 'boss map: more cells than the buffers hold'
     pb = bytearray()
     for P in pals + deads:
         for c in P:
             v = rgb555(c)
             pb += bytes([v & 255, v >> 8])
     out['dir'] = dict(W=W, H=H, CW=CW, CH=CH, A=b.ax, C=b.cy, K=K, NP=NP, SR=SR, pals=bytes(pb),
-                      nl=len(lines), nae=len(ent), bid=bid)
+                      nl=len(lines), nae=len(num), bid=bid, nmax=nmax, gx0=gx0, gy0=gy0, GW=GW, GH=GH)
     return out
 
 

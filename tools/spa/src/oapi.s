@@ -71,10 +71,8 @@ pb_add2:    ld c, a
             call hb_near
 .far:       pop bc
             ret nc
-            ld a, $14
-            ld l, a
             ldh a, [oz]
-            or l
+            or $14
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -103,10 +101,8 @@ pb_add2:    ld c, a
             ld [pb_c], a
             ld a, b
             ld [pb_pos + 4], a
-            ld a, $12
-            ld l, a
             ldh a, [oz]
-            or l
+            or $12
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -114,10 +110,8 @@ pb_add2:    ld c, a
             ld [pb_pos], a
             ld a, [hl]
             ld [pb_pos + 1], a
-            ld a, $16
-            ld l, a
             ldh a, [oz]
-            or l
+            or $16
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -549,10 +543,8 @@ os8:        ld l, a
             ld [hl], e
             ret
 ; the level entry (+2A) -> t_ent (10 bytes)
-o_ent:      ld a, $2A
-            ld l, a
-            ldh a, [oz]
-            or l
+o_ent:      ldh a, [oz]
+      or $2A
             ld l, a
             ldh a, [oz + 1]
             ld h, a

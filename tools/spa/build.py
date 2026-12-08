@@ -34,6 +34,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb'))
 from asm_sm83 import asm, make_rom          # noqa: E402
+import asm_sm83                             # noqa: E402
 from rom import Rom, DEFAULT_ROM            # noqa: E402
 from convert import Level                   # noqa: E402
 import sonic                                # noqa: E402
@@ -42,11 +43,12 @@ import screens                              # noqa: E402
 import boss                                 # noqa: E402
 
 LVL_BANK0 = 16
+BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
 LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
 SPR_BANK = 4
 BOSSB = 15                                       # the bosses' code (boss.s); bow.s goes there too
-BOW_LEN = 0x580                                  # (bow.s: WRAM 7 $D340-$D8BF)
+BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
 SCRIPTS_AT = 0x1000                              # (the player's scripts: up to 2 KB, TAB + $1000)
@@ -340,9 +342,10 @@ def bow_code(flags, syms):
     return bytes(a)
 
 
-def level_banks(rom, index, bank0):
+def level_banks(rom, index, bank0, hb):
     """{bank: 16 KB} for one level and the info line (cached in build/spa_cache by the ROM and the
-    converter's sources; the bank numbers are relative inside the cache)"""
+    converter's sources; the bank numbers are relative inside the cache); the boss's data goes to
+    the banks from hb on (256 and up: bow.s maps them with the bank's bit 8 set)"""
     import hashlib
     import pickle
     h = hashlib.sha1()
@@ -358,20 +361,23 @@ def level_banks(rom, index, bank0):
         os.makedirs(cdir, exist_ok=True)
         pickle.dump((rel, info, n, start), open(cf, 'wb'))
     banks = {}
+    nb = sum(1 for k in rel if k >= 1000)
     for k, v in rel.items():
         v = bytearray(v)
         if k == 0:                                   # (the header's bank numbers)
             for o in (8, 9, 10, 11, 0x52):
                 v[o] += bank0
-            if v[0xF00] == 1:                        # (the boss directory's banks)
-                for o in list(range(0xF90, 0xFC0, 3)) + list(range(0xFC0, 0xFDE, 3)):
+            if v[0xF00] == 1:                        # (the boss directory's banks: the low byte)
+                for o in range(0xF90, 0xFDB, 3):
                     if v[o + 1] or v[o + 2]:
-                        v[o] += bank0
+                        v[o] += hb - 256
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
-        banks[k + bank0] = v
-    info = info.replace('banks 0-', 'banks %d-' % bank0)
-    return banks, info, n + bank0, start
+        banks[k - 1000 + hb if k >= 1000 else k + bank0] = v
+    info = re.sub(r'banks 0-(\d+)', lambda m: 'banks %d-%d' % (bank0, bank0 + int(m.group(1))), info)
+    if nb:
+        info += ', the boss in banks %d-%d' % (hb, hb + nb - 1)
+    return banks, info, n + bank0, start, hb + nb
 
 
 def _level_banks(rom, index, bank0):
@@ -496,45 +502,45 @@ def _level_banks(rom, index, bank0):
     hdr[0x50:0x52] = bytes([start_y & 255, start_y >> 8])
     banks[bank0] = hdr
     bd = boss.boss_data(L, index, cell_id)
-    if bd:                                           # the boss's data: directory at $4F00 (boss.py, bow.s)
-        free = {bank0: 0x1000}
-        for k, v in banks.items():
-            if k != bank0:
-                free[k] = len(v)
-
-        def put(name):
+    low = max(banks)
+    if bd:                                           # the boss's data: directory at $4F00 (boss.py, bow.s);
+        free = {}                                    # its blobs in banks of their own (keys 1000 + j: they
+                                                     # go to ROM banks 256 and up, level_banks)
+        def put(name, align=1, rel=()):
             blob = bd[name]
-            fit = [k for k in sorted(free) if 0x4000 - free[k] >= len(blob)]
-            k = fit[0] if fit else bank0
-            assert 0x4000 - free[k] >= len(blob), 'boss data: no room for ' + name
-            if k != bank0:
-                banks[k] = bytearray(banks[k]) + bytes(free[k] - len(banks[k]))
-                banks[k][free[k]:free[k] + len(blob)] = blob
+            fit = [k for k in sorted(free) if 0x4000 - (-(-free[k] // align) * align) >= len(blob)]
+            if not fit:
+                k = 1000 + len(free)
+                free[k] = 0
+                banks[k] = bytearray()
             else:
-                hdr[free[k]:free[k] + len(blob)] = blob
+                k = fit[0]
+            free[k] = -(-free[k] // align) * align
+            banks[k] = bytearray(banks[k]) + bytes(free[k] - len(banks[k])) + blob
             a = 0x4000 + free[k]
+            for o in rel:                            # (the blob's own addresses)
+                v = (banks[k][free[k] + o] | banks[k][free[k] + o + 1] << 8) + a
+                banks[k][free[k] + o:free[k] + o + 2] = bytes([v & 255, v >> 8])
             free[k] += len(blob)
-            return bytes([k, a & 255, a >> 8])
+            return bytes([k - 1000, a & 255, a >> 8])
         d = bd['dir']
         hdr[0xF00:0x1000] = bytes(0x100)
-        hdr[0xF00:0xF0C] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], d['SR'],
-                                  d['nl'], d['bid']])
+        hdr[0xF00:0xF0D] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], d['SR'],
+                                  d['nl'], d['bid'], d['nmax']])
         n = d['NP'] * 8
         hdr[0xF10:0xF10 + n] = d['pals'][:n]
         hdr[0xF50:0xF50 + n] = d['pals'][n:]
-        hdr[0xF00:0x1000] = hdr[0xF00:0x1000]
-        for f in (0, 1):
+        assert d['NP'] <= 6
+        for f in (0, 1):                             # (bank, address) records: the level_banks relocation
             for sx in range(8):
                 o = 0xF90 + 3 * (8 * f + sx)
-                hdr[o:o + 3] = put('st%d%d' % (f, sx))
-            hdr[0xFC0 + 3 * f:0xFC3 + 3 * f] = put('pt%d' % f)
-            hdr[0xFC6 + 3 * f:0xFC9 + 3 * f] = put('tl%d' % f)
-        hdr[0xFCC:0xFCF] = put('rm')
-        hdr[0xFCF:0xFD2] = put('ai')
-        for j in range(4):
-            if 'ae%d' % j in bd:
-                hdr[0xFD2 + 3 * j:0xFD5 + 3 * j] = put('ae%d' % j)
-    last = max(banks)
+                hdr[o:o + 3] = put('st%d%d' % (f, sx), 1, bd['rel%d%d' % (f, sx)])
+        hdr[0xFC6:0xFC9] = put('gr')
+        for j in range(d['NP']):
+            hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
+        hdr[0xFE8:0xFEE] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'], d['GH']])
+        banks[bank0] = hdr
+    last = low
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
         lv['index'], sx, sy, len(cell_keys), len(pairs), L.stats(), bank0, last)
     return banks, info, last + 1, L.start
@@ -654,6 +660,22 @@ def screen_data(sd, syms, bank, last):
     return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
 
 
+def ram_check(src):
+    """No two RAM areas of the fixed work RAM ($C000-$CFFF) or HRAM may overlap: the sources' RAM
+    sections and the buffers that are only addresses (defs.s and others)."""
+    fixed = {'OAMBUF': 160, 'HUDB': 80, 'HUDQ': 80, 'CK8': 128, 'PL': 0x50, 'AN_CMD': 8, 'IDBUF': 64,
+             'HBL': 192, 'HBC': 128, 'MAPT': 0x800}
+    at = {n: int(re.search(r'^%s\s*=\s*\$([0-9A-Fa-f]{4})' % n, src, re.M).group(1), 16) for n in fixed}
+    areas = [(at[n], at[n] + z, n) for n, z in fixed.items()] + [(0xC780, 0xC800, 'the stack')]
+    areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)
+              if b > a and (0xC000 <= a < 0xD000 or a >= 0xFF80)]
+    areas.sort()
+    bad = ['$%04X-$%04X (%s) and $%04X-$%04X (%s)' % (a0, b0 - 1, n0, a1, b1 - 1, n1)
+           for (a0, b0, n0), (a1, b1, n1) in zip(areas, areas[1:]) if a1 < b0]
+    if bad:
+        raise SystemExit('RAM overlap: ' + '; '.join(bad))
+
+
 def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
@@ -673,9 +695,9 @@ def main():
                         if b[p + 2 + 10 * j] == 0x0C:
                             b[p + 2 + 10 * j + 6] = int(a[a.index('--monitem') + 1])
         rom.b = bytes(b)
-    lb, hdr_banks, nxt = {}, [], LVL_BANK0
+    lb, hdr_banks, nxt, hb = {}, [], LVL_BANK0, BOSS_BANK0
     for i in (range(first, first + 1) if only else range(13)):
-        b, info, nxt2, _ = level_banks(rom, i, nxt)
+        b, info, nxt2, _, hb = level_banks(rom, i, nxt, hb)
         print('level ' + info)
         lb.update(b)
         hdr_banks.append(nxt)
@@ -728,12 +750,16 @@ def main():
     assert scr_bank + 1 < LVL_BANK0
     sdata, stabs = screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms,
                                256, 511)                 # (the screens' data: banks 256+, scr.s)
-    nxt = max(nxt, syms['SCR_LBANK'] + 1)
+    assert syms['SCR_LBANK'] < BOSS_BANK0 and hb <= 512, 'the high banks: screens to %d, bosses to %d' % (syms['SCR_LBANK'], hb)
+    assert nxt <= 256, 'the low banks: %d' % nxt
+    nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['BOW_LEN'] = BOW_LEN
-    r = asm(src, syms=syms)
+    del asm_sm83.RAM_SECTIONS[:]
+    r = asm(src + '\nsection wram, $C000\n', syms=syms)      # (the last RAM section closed for the check)
+    ram_check(src)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
     if code:                                        # our routines by original address (code_find)
@@ -743,6 +769,7 @@ def main():
     banks = dict(r.banks)
     bow = bow_code(flags, dict(syms, **r.labels))   # the boss compositor, relocated to WRAM 7 $D300
     assert len(bow) <= BOW_LEN, 'bow.s: %d bytes' % len(bow)
+    print('bow.s: %d bytes of %d' % (len(bow), BOW_LEN))
     a = r.labels['bow_rom'] - 0x4000
     bb = bytearray(banks[BOSSB])
     bb[a:a + len(bow)] = bow

@@ -1666,8 +1666,12 @@ stat_isr:   push af
             ldh [rLCDC], a
             ld a, 72
             ldh [rLYC], a
+            xor a                           ; (the sound's banks: 0-255; cur_rbh)
+            ld [MBC5_BANKH], a
             ei                              ; the frame's sound (snd.s), the line 72 interrupt
             call snd_frame                  ;   free to come in
+            ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
             pop af
             ret
 .nt:        cp HUD_BOT

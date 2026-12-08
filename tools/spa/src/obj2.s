@@ -8,10 +8,8 @@ section bank 0, obj_end
 ; set_script: B:HL = the script (SetAniScriptObj)
 set_script: push hl
             push bc
-            ld a, $1E
-            ld l, a
             ldh a, [oz]
-            or l
+            or $1E
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -98,10 +96,8 @@ do_sprite_anim:
 ; DoAnimScript: the script at +1E; carry when it ended
 do_anim:    xor a
             ldh [an_drew], a
-            ld a, $22                       ; timer += speed
-            ld l, a
             ldh a, [oz]
-            or l
+            or $22                          ; timer += speed
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -115,20 +111,16 @@ do_anim:    xor a
             ld a, [hl]
             adc a, b
             ld b, a
-            ld a, $22
-            ld l, a
             ldh a, [oz]
-            or l
+            or $22
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld [hl], c
             inc hl
             ld [hl], b
-            ld a, $1E                       ; the script -> an_p (original address), mapped
-            ld l, a
             ldh a, [oz]
-            or l
+            or $1E                          ; the script -> an_p (original address), mapped
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -258,10 +250,8 @@ an_adv:     ld hl, an_p
             inc [hl]
             ret
 ; the script offset stored (+1E = an_p)
-an_store:   ld a, $1E
-            ld l, a
-            ldh a, [oz]
-            or l
+an_store:   ldh a, [oz]
+            or $1E
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -273,20 +263,16 @@ an_store:   ld a, $1E
             ld [hl], a
             ret
 ; the timer's frames (+23) -> A
-an_tw:      ld a, $23
-            ld l, a
-            ldh a, [oz]
-            or l
+an_tw:      ldh a, [oz]
+      or $23
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld a, [hl]
             ret
 an_twset:   push af
-            ld a, $23
-            ld l, a
             ldh a, [oz]
-            or l
+            or $23
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -341,19 +327,15 @@ an_sprite_def:
             ld a, 3
             call an_b
             ld d, a
-            ld a, $14
-            ld l, a
             ldh a, [oz]
-            or l
+            or $14
             ld l, a
             ldh a, [oz + 1]
             ld h, a
             ld a, [hl]
             ld [an_f], a
-            ld a, $26
-            ld l, a
             ldh a, [oz]
-            or l
+            or $26
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -427,10 +409,8 @@ an_sfp:     ldh a, [an_drew]
             and 1                           ; the palette: +27 + (ff & 1)
             ld c, a
             push bc
-            ld a, $14
-            ld l, a
             ldh a, [oz]
-            or l
+            or $14
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -734,10 +714,8 @@ an_sf:      ldh a, [an_drew]
             and 1
             ld c, a
             push bc
-            ld a, $14
-            ld l, a
             ldh a, [oz]
-            or l
+            or $14
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -771,10 +749,8 @@ an_put:     ld a, [sprq_n]
             cp SPRQ_MAX
             ret nc
             push de                         ; (the sprite)
-            ld a, $12                       ; x = +12 + dx -> an_x, y = +16 + dy -> BC
-            ld l, a
             ldh a, [oz]
-            or l
+            or $12                          ; x = +12 + dx -> an_x, y = +16 + dy -> BC
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -988,10 +964,8 @@ pal_add:    ld [pa_s], a
             or $80
             ld [hl], a
             ld c, a
-            ld a, $26
-            ld l, a
             ldh a, [oz]
-            or l
+            or $26
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -1025,10 +999,8 @@ pal_add:    ld [pa_s], a
             pop hl
             ld [hl], a
             ld c, a
-            ld a, $26
-            ld l, a
             ldh a, [oz]
-            or l
+            or $26
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -2050,10 +2022,8 @@ hb_obj:     push de
             ld [de], a
             inc de
             push de
-            ld a, $12
-            ld l, a
             ldh a, [oz]
-            or l
+            or $12
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -2266,10 +2236,8 @@ add_score:  ld a, [score]
 ; SomeObjDestruct: a level object loads again later (LvlObjFlags bit 0 off) unless its structure's +8
 ; bit 0 is clear: then never again (bit 2)
 obj_deact_gone:
-            ld a, $3C
-            ld l, a
             ldh a, [oz]
-            or l
+            or $3C
             ld l, a
             ldh a, [oz + 1]
             ld h, a

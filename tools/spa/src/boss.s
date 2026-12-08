@@ -16,20 +16,13 @@ bo_init:    ld a, 7
             ld a, [lvl_bank]                ; (the level's header: main.s bo_bcopy maps it)
             ld hl, $4F00
             ld de, BW_DIR
-            ld bc, $E0
+            ld bc, $F0
             call bo_bcopy
-            ld a, [D_CW]                    ; CW x CH, W x H, SR x 2
-            ld b, a
-            ld a, [D_CH]
-            ld c, a
-            xor a
-.m:         add a, b
-            dec c
-            jr nz, .m
-            ld [D_CWH], a
-            ld c, a
-            ld a, 128                       ; the first slot's tile: 128 - CWH; VRAM $9000 + 16 t
-            sub c
+            ld a, [D_NMAX]                  ; the first slot's tile: 128 - the slots (two sets of NMAX);
+            ld c, a                         ;   VRAM $9000 + 16 t, the second set 16 NMAX on
+            add a, a
+            cpl
+            add a, 129
             ld [D_SLOT], a
             ld l, a
             ld h, 0
@@ -43,23 +36,18 @@ bo_init:    ld a, 7
             ld [D_VRAM], a
             ld a, h
             ld [D_VRAM + 1], a
-            ld a, [D_W]
-            ld b, a
-            ld a, [D_H]
-            ld c, a
-            xor a
-.m2:        add a, b
-            dec c
-            jr nz, .m2
-            ld [D_WH], a
-            ld a, [D_SR]
-            ld l, a
-            ld h, 0
-            add hl, hl
+            ld e, c
+            ld d, 0
+            ld b, 4
+.v1:        sla e
+            rl d
+            dec b
+            jr nz, .v1
+            add hl, de
             ld a, l
-            ld [D_SR2], a
+            ld [D_VR1], a
             ld a, h
-            ld [D_SR2 + 1], a
+            ld [D_VR1 + 1], a
             ld a, [D_K]                     ; the level's palettes K-7 (header $4010 + 8 K)
             add a, a
             add a, a
@@ -74,7 +62,8 @@ bo_init:    ld a, 7
             xor a
             ld [bw_req], a
             ld [bw_np], a
-            ld [bo_fb7], a
+            ld [bw_nt], a
+            ld [bw_set], a
             ld [bw_last], a
             ld a, $FF
             ld [bw_last + 5], a
@@ -87,6 +76,212 @@ bo_init:    ld a, 7
             ld a, 3                         ; overlay on, palettes due
             ldh [bo_v], a
             ret
+
+; ---- the compositor's step (bow.s bw_build, WRAM 7 mapped): the map's cell origin and offset, the cells
+; inside the drawn region, each boss palette's strip, the place in the arena's grid, the loop's start
+bo_pre:     call bo_rngs
+            ; the block for the flip and X offset (D_ST[8 flip + sx]: bank, address)
+            ld a, [bw_flip]
+            add a, a
+            add a, a
+            add a, a
+            ld c, a
+            ld a, [bw_sx]
+            add a, c
+            ld c, a
+            add a, a
+            add a, c
+            add a, low(D_ST)
+            ld l, a
+            ld h, high(D_ST)
+            ld a, [hl+]
+            ld [bw_stb], a
+            ld a, [hl+]
+            ld [bw_rp], a
+            ld a, [hl]
+            ld [bw_rp + 1], a
+            ; the map's place in the arena's grid (bw_gok: all of it inside): row * GW + column
+            xor a
+            ld [bw_gok], a
+            ld a, [D_GX0]
+            ld e, a
+            ld a, [D_GX0 + 1]
+            ld d, a
+            ld a, [bw_cx0]
+            sub e
+            ld c, a                         ; C = the column
+            ld a, [bw_cx0 + 1]
+            sbc d
+            jr nz, .ng
+            ld a, [D_CW]
+            add a, c
+            jr c, .ng
+            ld b, a
+            ld a, [D_GW]
+            cp b
+            jr c, .ng
+            ld a, [D_GY0]
+            ld e, a
+            ld a, [D_GY0 + 1]
+            ld d, a
+            ld a, [bw_cy0]
+            sub e
+            ld l, a                         ; L = the row
+            ld a, [bw_cy0 + 1]
+            sbc d
+            jr nz, .ng
+            ld a, [D_CH]
+            add a, l
+            jr c, .ng
+            ld b, a
+            ld a, [D_GH]
+            cp b
+            jr c, .ng
+            ld a, [D_GW]
+            ld e, a
+            ld d, 0
+            ld a, l
+            ld hl, 0
+            ld b, 8
+.gm:        add hl, hl
+            add a, a
+            jr nc, .g1
+            add hl, de
+.g1:        dec b
+            jr nz, .gm
+            add hl, bc                      ; (B = 0)
+            ld a, [D_GR + 1]
+            ld e, a
+            ld a, [D_GR + 2]
+            ld d, a
+            add hl, de
+            ld a, l
+            ld [bw_gr], a
+            ld a, h
+            ld [bw_gr + 1], a
+            ld a, 1
+            ld [bw_gok], a
+.ng:        ret
+; the map's cell origin and offset, the cells inside the drawn region
+bo_rngs:
+            ; cell origin and offset: cx0 = mx >> 3, sx = mx & 7 (16 bits, signed), the same in Y
+            ld a, [bw_mx]
+            ld l, a
+            and 7
+            ld [bw_sx], a
+            ld a, [bw_mx + 1]
+            ld h, a
+            call bo_sra3
+            ld a, l
+            ld [bw_cx0], a
+            ld a, h
+            ld [bw_cx0 + 1], a
+            ld a, [bw_my]
+            ld l, a
+            and 7
+            ld [bw_sy], a
+            ld a, [bw_my + 1]
+            ld h, a
+            call bo_sra3
+            ld a, l
+            ld [bw_cy0], a
+            ld a, h
+            ld [bw_cy0 + 1], a
+            ; the cells in the drawn region's inner part (columns dc0 + 3 .. dc0 + RW - 4, rows dr0 + 3 ..
+            ; dr0 + RH - 4: never a line the scrolling draws): cc from dc0 + 3 - cx0, RW - 6 of them
+            ld a, [dc0]
+            ld l, a
+            ld a, [dc0 + 1]
+            ld h, a
+            ld a, [bw_cx0]
+            ld e, a
+            ld a, [bw_cx0 + 1]
+            ld d, a
+            ld a, [D_CW]
+            ld c, a
+            ld b, RW - 6
+            call bo_rng
+            ld a, d
+            ld [bw_ca], a
+            ld a, e
+            ld [bw_cb], a
+            ld a, [dr0]
+            ld l, a
+            ld a, [dr0 + 1]
+            ld h, a
+            ld a, [bw_cy0]
+            ld e, a
+            ld a, [bw_cy0 + 1]
+            ld d, a
+            ld a, [D_CH]
+            ld c, a
+            ld b, RH - 6
+            call bo_rng
+            ld a, d
+            ld [bw_ra], a
+            ld a, e
+            ld [bw_rb], a
+            ld b, 1                         ; bw_clip: not all of the map's cells inside
+            ld a, [bw_ca]
+            or d
+            jr nz, .cl
+            ld a, [D_CH]
+            cp e
+            jr nz, .cl
+            ld a, [D_CW]
+            ld e, a
+            ld a, [bw_cb]
+            cp e
+            jr nz, .cl
+            dec b
+.cl:        ld a, b
+            ld [bw_clip], a
+            ret
+
+; HL >>= 3 (signed)
+bo_sra3:    ld b, 3
+.s:         sra h
+            rr l
+            dec b
+            jr nz, .s
+            ret
+; the cells of 0 .. C - 1 in a window of B cells from HL + 3 - DE (16 bits, signed): D = the first,
+; E = the last + 1 (none: D = E = 0)
+bo_rng:     inc hl
+            inc hl
+            inc hl
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            jr nz, .neg
+            ld a, l                         ; from 0 on: the first is it (past the last cell: none)
+            cp c
+            jr nc, .none
+            ld d, a
+            add a, b
+            jr c, .lim
+            cp c
+            jr c, .e
+.lim:       ld a, c
+.e:         ld e, a
+            ret
+.neg:       inc a                           ; before 0 (below -256: none): from cell 0, if it reaches it
+            jr nz, .none
+            ld d, a
+            ld a, l
+            add a, b
+            jr nc, .none
+            jr z, .none
+            cp c
+            jr c, .e
+            jr .lim
+.none:      xor a
+            ld d, a
+            ld e, a
+            ret
+
 
 ; ---- the boss's palettes: A = 1 normal, 2 hit, 3 the level's again (in the next V-Blank)
 bo_pal:     ld c, a
@@ -138,10 +333,8 @@ bo_map:     call bo_shtick                  ; (DoShakeCamera)
             call os8
 .pos:       ld a, 7
             ldh [rSVBK], a
-            ld a, $3A                       ; (the object's RAM is WRAM 4: read before the switch)
-            ld l, a
             ldh a, [oz]
-            or l
+            or $3A                          ; (the object's RAM is WRAM 4: read before the switch)
             ld l, a
             ldh a, [oz + 1]
             ld h, a
@@ -2235,14 +2428,8 @@ bo_lvl:     xor a
             ld a, [$4F00]
             dec a
             ret nz
-            ld a, [$4F03]
-            ld b, a
-            ld a, [$4F04]
-            ld c, a
-            xor a
-.m:         add a, b                        ; CW x CH
-            dec c
-            jr nz, .m
+            ld a, [$4F0C]                   ; (the slots: two sets of the most cells of the boss at once)
+            add a, a
             ld b, a
             ld a, 2
             ldh [rSVBK], a
