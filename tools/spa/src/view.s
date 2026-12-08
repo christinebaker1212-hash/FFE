@@ -1896,6 +1896,7 @@ t_by:       ds 1
 t_gb:       ds 1                ; (fetch_row: the grid row's bank, address)
 t_ga:       ds 2
 t_end:      ds 1                ; (line_put: the line's end in IDBUF)
+lv_dark:    ds 1                ; (game.s: the level's steps still to run behind black)
 
 section wram, $C100
 hd_rem:     ds 1

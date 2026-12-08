@@ -316,10 +316,13 @@ wait_vbl:   call oq_idle                    ; (released lines' counts in the spa
             ld a, 1
 .nz:        bit 7, a
             jr nz, .w
-            ldh a, [lag_n]                  ; (late: the next V-Blank, for the V-Blank work)
+            ldh a, [lv_dark]                ; (late: the next V-Blank, for the V-Blank work; counted,
+            and a                           ;   but not behind a level's black start)
+            jr nz, .dk
+            ldh a, [lag_n]
             inc a
             ldh [lag_n], a
-            ldh a, [vbl_cnt]
+.dk:        ldh a, [vbl_cnt]
             inc a
             ld b, a
 .w:         ldh a, [rHDMA5]                 ; (an H-Blank DMA does not run while halted)

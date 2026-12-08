@@ -153,16 +153,8 @@ level_load: xor a
             call spr_upload
             ld a, $9C                       ; (the BG map shown: $9800; copies into $9C00 first)
             ldh [map_bk], a
-            ldh a, [cur_rb]                 ; the level's palettes last (the screen black till then)
-            push af
-            ld a, [lvl_bank]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            call lv_vbl
-            call bg_pals
-            pop af
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            ld a, 6                         ; (the level's palettes after its first five steps: lv_show)
+            ldh [lv_dark], a
             ld a, 72                        ; the line interrupt for the attributes copy
             ldh [rLYC], a
             ld a, $40
@@ -173,14 +165,17 @@ level_load: xor a
             ldh [rIF], a
             ld a, 3 + T_SAMP * 4
             ldh [rIE], a
-            ld a, %10000111                 ; LCD on, BG + 8x16 sprites, tiles $8800 mode, map $9800
-            ldh [rLCDC], a
+            ld a, %10000101                 ; LCD on, BG, 8x16 sprites (off until lv_show), tiles $8800 mode,
+            ldh [rLCDC], a                  ;   map $9800
             ldh a, [vbl_cnt]
             ldh [vbl_last], a
             ; (falls through into the game step: nothing may be placed here)
 
 ; ---- the game step
 game_loop:  call wait_vbl
+            ldh a, [lv_dark]
+            and a
+            call nz, lv_show
             call prof_go
             call hd_pause
             call prof_mk
@@ -612,6 +607,25 @@ ref_chk:    call oq_flush                   ; (the released lines' counts first)
 #else
 ref_chk:    ret
 #endif
+; ---- a level's first five steps run behind black (the objects are loaded in the first two, their first runs
+; and their sprites' loads in the next take several frames: no picture stands still for them, and the HUD's
+; digits are there when it shows); then, in a step's V-Blank, the level's palettes and the sprites on
+lv_show:    dec a
+            ldh [lv_dark], a
+            ret nz
+            ldh a, [cur_rb]
+            push af
+            ld a, [lvl_bank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            call bg_pals
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ldh a, [rLCDC]
+            or 2
+            ldh [rLCDC], a
+            ret
 ; ---- a level loaded with the display on (it goes off only at boot): first black palettes and no
 ; sprites, in a V-Blank; the tiles and the map then in V-Blanks (lv_flush), the palettes too (lv_vbl)
 lv_black:   ldh a, [rLCDC]

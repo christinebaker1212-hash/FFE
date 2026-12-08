@@ -168,6 +168,8 @@ ngp_39F7DA: call o_ent
             ld a, OBJB
             jp obj_setprg
 .run:       call obj_offkill
+            call o_idle
+            ret c
             ld e, 0
             ld a, $43
             call os8
@@ -739,6 +741,8 @@ ngp_39F9D8: call o_ent
             ld a, OBJB
             jp obj_setprg
 .run:       call obj_offkill
+            call o_idle
+            ret c
             call o_hurt
             ld a, $41
             call og8
@@ -1905,6 +1909,108 @@ hud_reset:  ld hl, HUDB
             ld [hud_on], a
             jp rbank
 
+; ---- pal_near's search (obj2.s; here for the fixed bank's room): the wanted palette's colours in pn_c -> A =
+; the loaded palette nearest in colour (4-7)
+pal_near2:
+            ld a, $FF
+            ld [pn_best], a
+            ld a, 4
+            ld [pn_s], a
+            ld b, 0                         ; B: the slot (0-3)
+.s:         ld a, b
+            add a, a
+            add a, a
+            add a, a
+            add a, low(pal_buf) + 2
+            ld l, a
+            ld a, high(pal_buf)
+            adc 0
+            ld h, a
+            ld de, pn_c
+            ld c, 0                         ; C: the error (saturating at 255)
+.k:         push bc
+            ld a, [de]                      ; wanted: E:D-like word in (pn_c), loaded at (HL)
+            ld c, a
+            inc de
+            ld a, [de]
+            ld b, a
+            inc de
+            push de
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            push hl
+            call .diff                      ; A = |dr| + |dg| + |db|
+            pop hl
+            pop de
+            pop bc
+            add a, c
+            jr nc, .ok
+            ld a, $FF
+.ok:        ld c, a
+            ld a, e
+            sub low(pn_c) + 6
+            jr nz, .k
+            ld a, [pn_best]
+            cp c
+            jr c, .n
+            jr z, .n
+            ld a, c
+            ld [pn_best], a
+            ld a, b
+            add a, 4
+            ld [pn_s], a
+.n:         inc b
+            ld a, b
+            cp 4
+            jr nz, .s
+            ld a, [pn_s]
+            ret
+; BC, DE two RGB555 colours -> A = the sum of their components' differences
+.diff:      ld a, c                         ; red: bits 0-4
+            and 31
+            ld h, a
+            ld a, e
+            and 31
+            call .ad
+            ld l, a
+            ld a, c                         ; green: bits 5-9
+            srl b
+            rr c
+            srl d
+            rr e
+            ld a, c
+            srl a
+            srl a
+            srl a
+            srl a
+            and 31
+            ld h, a
+            ld a, e
+            srl a
+            srl a
+            srl a
+            srl a
+            and 31
+            call .ad
+            add a, l
+            ld l, a
+            ld a, b                         ; blue: bits 10-14 (now 9-13: B bits 1-5)
+            srl a
+            and 31
+            ld h, a
+            ld a, d
+            srl a
+            and 31
+            call .ad
+            add a, l
+            ret
+.ad:        sub h                           ; |A - H|
+            ret nc
+            cpl
+            inc a
+            ret
 objs_end:
 
 ; ---- Obj1C: breakable wall (Obj1C_Load). Entry +6: the blocks (0: 1), +7: the direction of the next
