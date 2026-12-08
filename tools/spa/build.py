@@ -789,6 +789,9 @@ def main():
         syms['NGPCODE'] = b''.join(struct.pack('<I', o)[:3] + struct.pack('<HB', a, b)
                                    for o, a, b in code) + b'\xff\xff'
         r = asm(src, syms=syms)
+        moved = [n for o, a, b in code for n in ['ngp_%06X' % o] if r.labels[n] != a]
+        assert not moved, 'routines moved once the program table had its length (it must be the last thing ' \
+                          'in its bank): ' + ' '.join(moved[:8])
     banks = dict(r.banks)
     bow = bow_code(flags, dict(syms, **r.labels))   # the boss compositor, relocated to WRAM 7 $D300
     assert len(bow) <= BOW_LEN, 'bow.s: %d bytes' % len(bow)

@@ -119,6 +119,81 @@ do_anim:    xor a
             ld [hl], c
             inc hl
             ld [hl], b
+            ; the frame kept (+50: an_keep): the script still at the place it was decoded for, and its wait
+            ; not over: the pieces from the slot, nothing read from the script
+            ldh a, [oz]
+            or $50
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            and a
+            jr z, .slow
+            ld c, a                         ; (the kind: $80 a sprite and its wait, else pieces + 1)
+            ld d, h
+            ld a, l
+            xor $51 ^ $1E
+            ld e, a                         ; DE = +1E, HL = +51
+            ld a, [de]
+            cp [hl]
+            jr nz, .slow
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .slow
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .slow
+            inc l
+            ld a, [hl+]                     ; (the wait; HL = +55)
+            and a
+            jr z, .kgo
+            ld b, a
+            ld a, e
+            add a, 3
+            ld e, a                         ; (+23: the timer's frames)
+            ld a, [de]
+            cp b
+            jr nc, .slow
+.kgo:       bit 7, c
+            jr nz, .k1
+            dec c
+.kp:        push bc
+            call .kcp
+            push hl
+            ld a, [AN_CMD]
+            cp 4
+            jr nz, .ke
+            call an_sfp
+            jr .kn
+.ke:        call an_sf
+.kn:        pop hl
+            pop bc
+            dec c
+            jr nz, .kp
+            ld a, 1                         ; (as an_wait leaves it)
+            ldh [an_drew], a
+            and a
+            ret
+.k1:        call .kcp                       ; (01 dd ssss)
+            ld a, $10
+            ld [an_f], a
+            call an_sprite_def
+            and a
+            ret
+.kcp:       ld de, AN_CMD                   ; a kept command: 6 bytes
+            ld b, 6
+.kc:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .kc
+            ret
+.slow:      xor a
+            ld [an_rec], a
             ldh a, [oz]
             or $1E                          ; the script -> an_p (original address), mapped
             ld l, a
@@ -138,7 +213,15 @@ an_next:    call an_fill
             jr c, .ok
             scf                             ; (an unknown command: ended)
             ret
-.ok:        add a, a
+.ok:        cp 5                            ; (an_keep: only sprites and their wait from the script's place
+            jr c, .rk                       ;   are kept; any other command: not this time)
+            cp 14
+            jr z, .rk
+            ld b, a
+            ld a, $FF
+            ld [an_rec], a
+            ld a, b
+.rk:        add a, a
             ld l, a
             ld h, 0
             ld de, an_tab
@@ -288,6 +371,76 @@ an_twset:   push af
             ld [hl], a
             ret
 
+; ---- the frame a script waits on, kept in the object's slot (+50: the kind, $80 = one sprite command 01, else
+; its sprite commands (04 / 0E) + 1; +51 the script's place (3); +54 the wait; +55 the commands, 6 bytes each):
+; while the script stays there and the wait lasts, do_anim draws from it. The script is ROM: what was decoded
+; for a place holds for good.
+; a sprite command (04 / 0E) of this step noted (an_rb), when only such ones came before it
+an_recp:    ld a, [an_rec]
+            cp 3
+            jr nc, .bad
+            ld l, a
+            add a, a
+            add a, l
+            add a, a
+            add a, low(an_rb)
+            ld l, a
+            ld h, high(an_rb)
+            ld de, AN_CMD
+            ld b, 6
+.c:         ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .c
+            ld hl, an_rec
+            inc [hl]
+            ret
+.bad:       ld a, $FF
+            ld [an_rec], a
+            ret
+; kept: A = the kind; the place: +1E as it is (nothing stored since the step's start, or the command's own place)
+an_keep:    ld c, a
+            ldh a, [oz]
+            or $50
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], c
+            inc l
+            ld d, h
+            ld a, l
+            xor $51 ^ $1E
+            ld e, a
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            ld a, [AN_CMD + 1]              ; (the wait: both commands have it there)
+            ld [hl+], a
+            ld de, AN_CMD                   ; (01: the command itself)
+            ld b, 6
+            bit 7, c
+            jr nz, .c
+            ld de, an_rb                    ; (the sprite commands noted)
+            ld a, c
+            dec a
+            ld b, a
+            add a, a
+            add a, b
+            add a, a
+            ld b, a
+.c:         ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .c
+            ret
+
 an_end:     scf
             ret
 ; 01 dd ssss: the sprite, then wait dd frames (0: for ever)
@@ -301,11 +454,17 @@ an_sprw:    ld a, [AN_CMD + 1]
             jr c, .show
             sub b                           ; more: on to the next
             call an_twset
+            ld a, $FF
+            ld [an_rec], a
             ld a, 4
             call an_adv
             call an_store
             jp an_next
 .show:      call an_store
+            ld a, [an_rec]                  ; (the script's first command this step: kept, an_keep)
+            and a
+            ld a, $80
+            call z, an_keep
             ld a, $10                       ; (the sprite, default flags and palette)
             ld [an_f], a
             call an_sprite_def
@@ -351,7 +510,9 @@ an_sprite_def:
             ld [an_dy], a
             jp an_put
 ; 02 aaaaaa: continue there
-an_jump:    call an_store
+an_jump:    ld a, $FF
+            ld [an_rec], a
+            call an_store
             ld a, [AN_CMD + 1]
             ld e, a
             ld a, [AN_CMD + 2]
@@ -370,7 +531,7 @@ an_wait:    ld a, 1
             ldh [an_drew], a
             ld a, [AN_CMD + 1]
             and a
-            ret z                           ; (carry clear)
+            jr z, .no                       ; (for ever)
             ld b, a
             call an_tw
             cp b
@@ -378,11 +539,19 @@ an_wait:    ld a, 1
             jr z, .eq
             sub b
             call an_twset
+            ld a, $FF
+            ld [an_rec], a
             ld a, 2
             call an_adv
             call an_store
             jp an_next
-.no:        and a
+.no:        ld a, [an_rec]                  ; (1-3 sprites from the script's place, then this wait: kept)
+            dec a
+            cp 3
+            jr nc, .nk
+            add a, 2
+            call an_keep
+.nk:        and a
             ret
 .eq:        sub b
             call an_twset
@@ -396,7 +565,8 @@ an_wait:    ld a, 1
             scf
             ret
 ; 04 ff ssss xx yy: the sprite at an offset (mirrored with the flags)
-an_sprfp:   call an_sfp
+an_sprfp:   call an_recp
+            call an_sfp
             ld a, 6
             call an_adv
             jp an_next
@@ -682,7 +852,8 @@ an_pal:     ld a, [AN_CMD + 1]
             call an_adv
             jp an_next
 ; 0E ff ssss: the sprite with flags (and palette slot ff & 1)
-an_sprf:    call an_sf
+an_sprf:    call an_recp
+            call an_sf
             ld a, 4
             call an_adv
             jp an_next
@@ -828,49 +999,20 @@ an_put:     ld a, [sprq_n]
 .off:       pop de
             ret
 
-; ---- program lookup: B:HL an original address -> HL our routine, A its bank (carry: none). NGP_CODE
-; (build.py): entries of 6 bytes sorted by address: address (3), routine (2), bank
+; ---- program lookup: B:HL an original address -> HL our routine, A its bank (carry: none). The search and its
+; table are in the objects' bank (objs.s code_find_b: the fixed bank's room); the caller's bank (hbank) mapped after
 code_find:  ld a, l
             ld [cf_a], a
             ld a, h
             ld [cf_a + 1], a
             ld a, b
             ld [cf_a + 2], a
-            ld hl, ngp_code
-.l:         ld a, [hl]                      ; (linear: the table ends with $FF)
-            cp $FF
-            jr nz, .c
-            inc hl
-            ld a, [hl]
-            dec hl
-            cp $FF
-            jr nz, .c
-            scf
-            ret
-.c:         push hl
-            ld de, cf_a
-            ld b, 3
-.m:         ld a, [de]
-            cp [hl]
-            jr nz, .x
-            inc hl
-            inc de
-            dec b
-            jr nz, .m
-            ld a, [hl+]
-            ld e, a
-            ld a, [hl+]
-            ld d, a
-            ld a, [hl]
-            pop hl
+            ld hl, code_find_b
+            ld a, OBJB
+            call far_call
             ld h, d
             ld l, e
-            and a
             ret
-.x:         pop hl
-            ld de, 6
-            add hl, de
-            jr .l
 ; call HL in bank A, the caller's bank back (hbank)
 far_call:   ld c, a                         ; (HL routine, A bank; returns its A, flags, BC, DE)
             ldh a, [hbank]
@@ -2209,7 +2351,6 @@ plr_hit:    ld a, [death]
 
 chunkmap:   incbin_bytes CHUNKMAP
 lvlobjs:    incbin_bytes LVLOBJS
-ngp_code:   incbin_bytes NGPCODE
 
 obj2_end:
 
@@ -2266,6 +2407,10 @@ section wram, $C0EE                 ; (after game.s's opt_apo)
 pn_c:       ds 6
 pn_best:    ds 1
 pn_s:       ds 1
+
+section wram, $C6DB                 ; (after ospr.s's variables)
+an_rec:     ds 1                            ; (an_keep: the sprite commands noted this step; $FF: not kept)
+an_rb:      ds 18                           ;   (they: 3 x 6 bytes)
 
 section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
 hb_r1:      ds 8

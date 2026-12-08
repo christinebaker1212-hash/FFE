@@ -1715,21 +1715,32 @@ ngp_39FB34: call o_ent
 ; hud_on bytes; per request hud_off, hud_len) are rebuilt only for a changed request
 hud_go:     ld a, 6
             ldh [rSVBK], a
-            ld hl, hud_fn                   ; the shown frames kept
+            ld de, hud_fn                   ; the shown frames kept (ospr.s fc_ent: FC + 8 x frame, its step at + 4)
+            ldh a, [fc_tick]
+            ld c, a
             ld b, HUD_N
-.st:        ld a, [hl+]
+.st:        ld a, [de]
+            inc e
             cp FC_N
             jr nc, .sn
-            push hl
-            call fc_ent
-            ld a, l
-            add a, 4
+            add a, a
+            add a, a
+            or 2
             ld l, a
-            ldh a, [fc_tick]
-            ld [hl], a
-            pop hl
+            ld h, high(FC) >> 1
+            add hl, hl
+            ld [hl], c
 .sn:        dec b
             jr nz, .st
+            ld hl, hud_pd                   ; (no request marked: most steps)
+            xor a
+            ld b, HUD_N
+.any:       or [hl]
+            inc l
+            dec b
+            jr nz, .any
+            and a
+            jr z, .x
             xor a
             ld [hud_i], a
 .l:         ld a, [hud_i]                   ; the marked requests
@@ -1908,6 +1919,43 @@ hud_reset:  ld hl, HUDB
             xor a
             ld [hud_on], a
             jp rbank
+
+; ---- obj2.s code_find's search: the original address cf_a -> DE our routine, A its bank (carry: none). NGP_CODE
+; (build.py): entries of 6 bytes sorted by address: address (3), routine (2), bank; the table ends with $FFFF
+code_find_b:
+            ld hl, ngp_code
+.l:         ld a, [hl]
+            cp $FF
+            jr nz, .c
+            inc hl
+            ld a, [hl]
+            dec hl
+            cp $FF
+            jr nz, .c
+            scf
+            ret
+.c:         push hl
+            ld de, cf_a
+            ld b, 3
+.m:         ld a, [de]
+            cp [hl]
+            jr nz, .x
+            inc hl
+            inc de
+            dec b
+            jr nz, .m
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl]
+            pop hl
+            and a
+            ret
+.x:         pop hl
+            ld de, 6
+            add hl, de
+            jr .l
 
 ; ---- pal_near's search (obj2.s; here for the fixed bank's room): the wanted palette's colours in pn_c -> A =
 ; the loaded palette nearest in colour (4-7)
@@ -5658,6 +5706,9 @@ bd_go:
             ld h, a
             ld a, [hl]
             jp o_putspr
+
+; (the last thing in this bank: build.py makes the table from the routines' addresses, and its length changes)
+ngp_code:   incbin_bytes NGPCODE
 
 section wram, $C300
 sh_c:       ds 2
