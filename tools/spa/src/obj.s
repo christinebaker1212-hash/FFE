@@ -211,63 +211,10 @@ obj_tick:   call ngp_cam
             ldh [hbank], a
             ret
 #if T_PROFO
-; test builds (--prof): the object's program before its run, its lines added up by program
-prof_o1:    ldh a, [rLY]
-            ld hl, po_t
-            sub [hl]
-            jr nc, .p
-            add a, 154
-.p:         ld c, a                         ; C = lines
-            ld a, 7
-            ldh [rSVBK], a
-            ld hl, $DC00
-            ld b, 64
-.f:         ld a, [hl]                      ; (this program's entry, or a free one)
-            inc hl
-            or [hl]
-            dec hl
-            jr z, .new
-            ld a, [po_a]
-            cp [hl]
-            jr nz, .n
-            inc hl
-            ld a, [po_a + 1]
-            cp [hl]
-            dec hl
-            jr z, .add
-.n:         ld de, 8
-            add hl, de
-            dec b
-            jr nz, .f
-            jr .x
-.new:       ld a, [po_a]
-            ld [hl+], a
-            ld a, [po_a + 1]
-            ld [hl+], a
-            ld a, [po_a + 2]
-            ld [hl-], a
-            dec hl
-.add:       inc hl
-            inc hl
-            inc hl
-            ld a, [hl]                      ; (+3: the most lines in one step)
-            cp c
-            jr nc, .mx
-            ld [hl], c
-.mx:        inc hl
-            ld a, [hl]
-            add a, c
-            ld [hl+], a
-            ld a, [hl]
-            adc a, 0
-            ld [hl+], a
-            inc [hl]
-            jr nz, .x
-            inc hl
-            inc [hl]
-.x:         ld a, 4
-            ldh [rSVBK], a
-            ret
+; test builds (--profobj): the object's lines added up by program (plr.s prof_o1b, bank 1)
+prof_o1:    ld hl, prof_o1b
+            ld a, 1
+            jp far_call
 #else
 prof_o0:
 prof_o1:    ret
@@ -1132,7 +1079,8 @@ o_idle:     call is_on_screen
             ret
 .near:      and a
             ret
-; IsOnScreen: carry when off (X - camera X + 64 >= 288, or Y - camera Y + 64 >= 280)
+; IsOnScreen: carry when off (X - camera X + 64 >= 288, or Y - camera Y + 64 >= 280; unsigned, as the original:
+; up to 64 px before the screen's left / bottom edge is on)
 is_on_screen:
             ldh a, [oz]
             or $12
@@ -1142,20 +1090,26 @@ is_on_screen:
             ld a, [hl+]
             ld e, a
             ld d, [hl]
-            ld a, [ncam_x]
-            ld l, a
-            ld a, [ncam_x + 1]
-            ld h, a
+            ld hl, ncam_x
             ld a, e
-            sub l
-            ld l, a
+            sub [hl]
+            inc hl
+            ld e, a
             ld a, d
-            sbc h
-            ld h, a
-            ld de, 64 - 288
-            add hl, de
-            ret c
-            ldh a, [oz]
+            sbc [hl]
+            ld d, a
+            ld a, e
+            add a, 64
+            ld e, a
+            ld a, d
+            adc a, 0
+            jr z, .y                        ; (0-255)
+            dec a
+            jr nz, .off
+            ld a, e
+            cp 288 - 256
+            jr nc, .off
+.y:         ldh a, [oz]
             or $16
             ld l, a
             ldh a, [oz + 1]
@@ -1163,18 +1117,29 @@ is_on_screen:
             ld a, [hl+]
             ld e, a
             ld d, [hl]
-            ld a, [ncam_y]
-            ld l, a
-            ld a, [ncam_y + 1]
-            ld h, a
+            ld hl, ncam_y
             ld a, e
-            sub l
-            ld l, a
+            sub [hl]
+            inc hl
+            ld e, a
             ld a, d
-            sbc h
-            ld h, a
-            ld de, 64 - 280
-            add hl, de
+            sbc [hl]
+            ld d, a
+            ld a, e
+            add a, 64
+            ld e, a
+            ld a, d
+            adc a, 0
+            jr z, .on
+            dec a
+            jr nz, .off
+            ld a, e
+            cp 280 - 256
+            ccf
+            ret
+.on:        and a
+            ret
+.off:       scf
             ret
 
 obj_end:

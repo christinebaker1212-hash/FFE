@@ -4,51 +4,10 @@ section bank 0, coll_end
 ; tiles 0-25 by DMA when it changes, in the same V-Blank as the OAM that shows it.
 
 
-; the OAM DMA routine, copied to HRAM
-oam_init:   ld hl, .code
-            ld de, hram_dma
-            ld b, .end - .code
-.c:         ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .c
-            ld hl, OAMBUF
-            ld bc, 160
-            call memclr
-            ld a, 1                         ; OBJ palettes 0-3: Sonics (bank 1 tables)
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, $80
-            ldh [rOCPS], a
-            ld hl, T_OBJPAL
-            ld b, 32
-.p:         ld a, [hl+]
-            ldh [rOCPD], a
-            dec b
-            jr nz, .p
-            ld a, $FF
-            ld [spr_cur], a
-            ld [spr_cur + 1], a
-            ld a, 2                         ; (and the picture between: main.s pres_mid; after the
-            ldh [rSVBK], a                  ;   palettes, which are written in the V-Blank)
-            ld hl, OAMMID
-            ld bc, 160
-            call memclr
+; the OAM DMA routine into HRAM, the OAM shadows cleared, Sonic's palettes (plr.s oam_init_b: the fixed bank's room)
+oam_init:   ld hl, oam_init_b
             ld a, 1
-            ldh [rSVBK], a
-            xor a
-            ld [so_mid], a
-            ldh [pres_f], a
-            ret
-.code:      ld a, high(OAMBUF)              ; (hram_dma + 2: the page in A)
-            di                              ; (no interrupt while the DMA runs: ROM unreadable)
-            ldh [rDMA], a
-            ld a, 40
-.w:         dec a
-            jr nz, .w
-            reti
-.end:
+            jp far_call
 
 ; in the V-Blank: the frames tiles when they changed
 spr_upload: ld a, [spr_pend]

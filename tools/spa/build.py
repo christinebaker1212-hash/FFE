@@ -41,6 +41,7 @@ import sonic                                # noqa: E402
 import sound                                # noqa: E402
 import screens                              # noqa: E402
 import boss                                 # noqa: E402
+import anitab                               # noqa: E402
 
 LVL_BANK0 = 16
 BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
@@ -773,6 +774,14 @@ def main():
     sdata, stabs = screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms,
                                256, 511)                 # (the screens' data: banks 256+, scr.s)
     assert syms['SCR_LBANK'] < BOSS_BANK0 and hb <= 512, 'the high banks: screens to %d, bosses to %d' % (syms['SCR_LBANK'], hb)
+    cok = {cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)}
+    atab = anitab.table(rom, lambda s: s in cok)     # the scripts' steps, made here (anitab.py; obj2.s do_anim):
+    ani_bank = syms['SCR_LBANK'] + 1                 #   banks 256 and up (the low ones are full), after the screens'
+    ani_dir, ani_banks = anitab.pack(atab, ani_bank)
+    assert ani_bank >= 256 and ani_bank + 1 + len(ani_banks) <= BOSS_BANK0, 'no room for the scripts\' table: %d' % ani_bank
+    syms['ANI_BANK'] = ani_bank & 255
+    print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
+        nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
     assert nxt <= 256, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
@@ -836,6 +845,9 @@ def main():
         banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for k, c in enumerate(chunks):
         banks[ngp_bank + k] = bytearray(rom.b[c << 14:(c + 1) << 14])
+    banks[ani_bank] = bytearray(ani_dir)
+    for k, d in enumerate(ani_banks):
+        banks[ani_bank + 1 + k] = bytearray(d)
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
           (len(sbanks) - 1, most, len(scripts)))
     size = 2

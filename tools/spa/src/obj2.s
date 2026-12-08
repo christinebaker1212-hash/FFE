@@ -133,6 +133,60 @@ do_anim:    xor a
             inc e
             ld a, [de]
             ld b, a
+            inc e
+            ld a, [de]                      ; (no script: the original reads its command at address 0, the I/O
+            and a                           ;   page: 00, ended)
+            jr z, .null
+            ; the ROM's table first (anitab.py: every case of every script place, made when the ROM is built):
+            ; the directory by the place's low 10 bits, then that bucket's entries one after the other
+            ld a, b
+            and 3
+            ld h, a
+            ld l, c
+            ld d, h
+            ld e, l
+            add hl, hl
+            add hl, de
+            set 6, h
+            ld a, 1                         ; (the table's banks: 256 and up; cur_rbh: the interrupts' way back)
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, ANI_BANK
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [hl+]
+            and a
+            jr z, .rno
+            ld e, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, e
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ldh a, [oz + 1]
+            ld d, a
+.rl:        ld a, [hl]
+            cp c
+            jr nz, .rno
+            push hl
+            call .try
+            pop hl
+            jr nc, .hit
+            ld a, l                         ; (6 entries a page)
+            add a, 42
+            ld l, a
+            cp 252
+            jr nz, .rl
+            inc h
+            ld l, 0
+            jr .rl
+.rno:       xor a                           ; not there (a script the table's maker could not follow): the
+            ldh [an_tf], a                  ;   table in RAM, kept as the scripts run
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ldh a, [oz + 1]
+            ld d, a
             call an_ent
             push hl
             call .try
@@ -244,7 +298,10 @@ do_anim:    xor a
             jr z, .kx
             ld a, 1                         ; (as an_wait leaves it)
             ldh [an_drew], a
-.kx:        ld a, c                         ; (carry: the script ended there)
+.kx:        xor a                           ; (the banks below 256 again)
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, c                         ; (carry: the script ended there)
             rlca
             rlca
             ret
@@ -257,6 +314,8 @@ do_anim:    xor a
             call an_sprite_def
             pop bc
             jr .kx
+.null:      scf
+            ret
 ; the entry at HL for the place BC (D: the object's page): carry when it is not this step's case. The kind -> an_tg
 .try:       ld a, [hl+]
             cp c
@@ -2544,53 +2603,9 @@ obj_deact_gone:
 ; ---- Plr_TakeHit: nothing while invulnerable / invincible / dead; a shield is lost; with no rings
 ; the player dies, else the rings are lost (ScatterRings: later) and Plr_Hurt; 150 frames
 ; invulnerable; carry when hurt
-plr_hit:    ld a, [death]
-            and a
-            ret nz
-            ld a, [P_INV]
-            ld b, a
-            ld a, [P_INV + 1]
-            or b
-            ret nz
-            ld hl, P_FL
-            bit 6, [hl]
-            ret nz
-            bit 5, [hl]
-            jr z, .r
-            res 5, [hl]
-            ld hl, $87                      ; (Plr_LoseShield)
-            call snd_play
-            jr .hurt
-.r:         ld a, [rings]
-            ld b, a
-            ld a, [rings + 1]
-            or b
-            jr nz, .lose
-            ld hl, $87                      ; (Plr_Death)
-            call snd_play
-            ld a, 1                         ; (DoDeath 1)
-            ld [death], a
-            ld hl, p_death
+plr_hit:    ld hl, plr_hit_b                ; (in the player's bank: plr.s)
             ld a, 1
-            call far_call
-            and a
-            ret
-.lose:      xor a
-            ld [rings], a
-            ld [rings + 1], a
-            ld hl, $88                      ; (ScatterRings: Ring Loss)
-            call snd_play
-.hurt:      ld hl, p_hurt
-            ld a, l
-            ld [P_STATE], a
-            ld a, h
-            ld [P_STATE + 1], a
-            ld a, 150
-            ld [P_INV], a
-            xor a
-            ld [P_INV + 1], a
-            scf
-            ret
+            jp far_call
 
 chunkmap:   incbin_bytes CHUNKMAP
 lvlobjs:    incbin_bytes LVLOBJS
@@ -2669,6 +2684,7 @@ an_ry:      ds 1
 section hram, $FF98
 an_tg:      ds 1                            ; (do_anim: the kept entry's kind)
 an_tf:      ds 1                            ; (do_anim .try: a kept case met with the other outcome)
+pl_cost:    ds 1                            ; (game.s plr_step: the player stage's lines last time)
 
 section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
 hb_r1:      ds 8

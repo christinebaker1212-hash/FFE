@@ -253,15 +253,26 @@ game_loop:  call wait_vbl
             jp title_far
 ; the player's step (the pad, PlayerMain): no video memory work, nothing the pending picture reads but the
 ; scroll (main.s pres_scr: kept aside)
-plr_step:   call read_pad
+plr_step:   ldh a, [rLY]
+            push af
+            call read_pad
             call bank_plr
             call pad_ngp
             call plr_frame
-            jp bank0x
-; a step that ended early (in its second frame, before line PRE_LY): the next step's player stage now, in the
-; time the step would wait for its V-Blank; the next step is that much shorter. Not with a boss in the
-; background (its picture follows the camera).
-PRE_LY     = 56
+            call bank0x
+            pop bc                          ; (its lines -> pl_cost, for pre_run)
+            ldh a, [rLY]
+            sub b
+            jr nc, .k
+            add a, 154
+.k:         ldh [pl_cost], a
+            ret
+; a step that ended with time to its V-Blank (the last player stage's lines, PRE_MIN at least, and PRE_RES more;
+; a late step too: it waits for the V-Blank after): the next step's player stage now, in the time the step would
+; wait; the next step is that much shorter. Not in its own V-Blank's lines (on time: the V-Blank work now), and
+; not with a boss in the background (its picture follows the camera).
+PRE_MIN    = 44
+PRE_RES    = 16
 pre_run:    ldh a, [bo_v]
             and a
             ret nz
@@ -269,12 +280,22 @@ pre_run:    ldh a, [bo_v]
             ld b, a
             ldh a, [vbl_cnt]
             sub b
-            dec a
-            ret nz
+            ld c, a                         ; (C: the frames since the step began, 1 or more)
             ldh a, [rLY]
             cp 144
-            jr nc, .go
-            cp PRE_LY
+            jr c, .t
+            dec c
+            dec c
+            ret z
+            jr .go
+.t:         ld b, a
+            ldh a, [pl_cost]
+            cp PRE_MIN
+            jr nc, .m
+            ld a, PRE_MIN
+.m:         add a, b
+            ret c
+            cp 144 - PRE_RES
             ret nc
 .go:        call pres_snap
             ld a, 1

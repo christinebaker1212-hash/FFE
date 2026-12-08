@@ -3748,6 +3748,156 @@ land_speed: ld a, [P_XSP]
             ld [P_GSP + 1], a
             ret
 
+; ---- Plr_TakeHit (obj2.s plr_hit calls it): carry when hurt
+plr_hit_b:  ld a, [death]
+            and a
+            ret nz
+            ld a, [P_INV]
+            ld b, a
+            ld a, [P_INV + 1]
+            or b
+            ret nz
+            ld hl, P_FL
+            bit 6, [hl]
+            ret nz
+            bit 5, [hl]
+            jr z, .r
+            res 5, [hl]
+            ld hl, $87                      ; (Plr_LoseShield)
+            call snd_play
+            jr .hurt
+.r:         ld a, [rings]
+            ld b, a
+            ld a, [rings + 1]
+            or b
+            jr nz, .lose
+            ld hl, $87                      ; (Plr_Death)
+            call snd_play
+            ld a, 1                         ; (DoDeath 1)
+            ld [death], a
+            call p_death
+            and a
+            ret
+.lose:      xor a
+            ld [rings], a
+            ld [rings + 1], a
+            ld hl, $88                      ; (ScatterRings: Ring Loss)
+            call snd_play
+.hurt:      ld hl, p_hurt
+            ld a, l
+            ld [P_STATE], a
+            ld a, h
+            ld [P_STATE + 1], a
+            ld a, 150
+            ld [P_INV], a
+            xor a
+            ld [P_INV + 1], a
+            scf
+            ret
+
+; the OAM DMA routine, copied to HRAM
+oam_init_b: ld hl, .code
+            ld de, hram_dma
+            ld b, .end - .code
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld hl, OAMBUF
+            ld bc, 160
+            call memclr
+            ld a, $80                       ; OBJ palettes 0-3: Sonics (this bank's tables)
+            ldh [rOCPS], a
+            ld hl, T_OBJPAL
+            ld b, 32
+.p:         ld a, [hl+]
+            ldh [rOCPD], a
+            dec b
+            jr nz, .p
+            ld a, $FF
+            ld [spr_cur], a
+            ld [spr_cur + 1], a
+            ld a, 2                         ; (and the picture between: main.s pres_mid; after the
+            ldh [rSVBK], a                  ;   palettes, which are written in the V-Blank)
+            ld hl, OAMMID
+            ld bc, 160
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            xor a
+            ld [so_mid], a
+            ldh [pres_f], a
+            ret
+.code:      ld a, high(OAMBUF)              ; (hram_dma + 2: the page in A)
+            di                              ; (no interrupt while the DMA runs: ROM unreadable)
+            ldh [rDMA], a
+            ld a, 40
+.w:         dec a
+            jr nz, .w
+            reti
+.end:
+
+#if T_PROFO
+; test builds (--prof): the object's program before its run, its lines added up by program
+prof_o1b:   ldh a, [rLY]
+            ld hl, po_t
+            sub [hl]
+            jr nc, .p
+            add a, 154
+.p:         ld c, a                         ; C = lines
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, $DC00
+            ld b, 64
+.f:         ld a, [hl]                      ; (this program's entry, or a free one)
+            inc hl
+            or [hl]
+            dec hl
+            jr z, .new
+            ld a, [po_a]
+            cp [hl]
+            jr nz, .n
+            inc hl
+            ld a, [po_a + 1]
+            cp [hl]
+            dec hl
+            jr z, .add
+.n:         ld de, 8
+            add hl, de
+            dec b
+            jr nz, .f
+            jr .x
+.new:       ld a, [po_a]
+            ld [hl+], a
+            ld a, [po_a + 1]
+            ld [hl+], a
+            ld a, [po_a + 2]
+            ld [hl-], a
+            dec hl
+.add:       inc hl
+            inc hl
+            inc hl
+            ld a, [hl]                      ; (+3: the most lines in one step)
+            cp c
+            jr nc, .mx
+            ld [hl], c
+.mx:        inc hl
+            ld a, [hl]
+            add a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, 0
+            ld [hl+], a
+            inc [hl]
+            jr nz, .x
+            inc hl
+            inc [hl]
+.x:         ld a, 4
+            ldh [rSVBK], a
+            ret
+#endif
+
 ; SetCameraLimits' limits (the original's coordinates: X as cam_x, Y as the screen bottom's level Y
 ; - 1, ncam_y)
 cam_lim:    ld a, [lim_en]
