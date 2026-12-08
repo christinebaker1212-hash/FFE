@@ -144,8 +144,8 @@ def boss_data(L, li, cell_id):
     for row in b.image():                       # (a line its list does not load: the level's plane-1 line)
         for p in row:
             if p and p[0] not in b.lines:
-                b.lines[p[0]] = L.p1[p[0]]
-                b.dead.setdefault(p[0], L.p1[p[0]])
+                b.lines[p[0]] = [c & 0xFFF for c in L.p1[p[0]]]     # (without convert.py's cycle tags)
+                b.dead.setdefault(p[0], b.lines[p[0]])
     K = L.arena_k
     NP = 8 - K
     used = Counter(p[0] for row in b.image() for p in row if p)

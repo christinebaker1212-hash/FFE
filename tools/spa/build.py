@@ -37,6 +37,7 @@ from asm_sm83 import asm, make_rom          # noqa: E402
 import asm_sm83                             # noqa: E402
 from rom import Rom, DEFAULT_ROM            # noqa: E402
 from convert import Level                   # noqa: E402
+import convert                              # noqa: E402
 import sonic                                # noqa: E402
 import sound                                # noqa: E402
 import screens                              # noqa: E402
@@ -53,6 +54,7 @@ BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
 SCRIPTS_AT = 0x1000                              # (the player's scripts: up to 2 KB, TAB + $1000)
+BGC_TAB = 0x5000                                 # bank 2: the levels' palette cycles (bgc.s)
 
 
 def rgb555(c12):
@@ -416,6 +418,26 @@ def _level_banks(rom, index, bank0):
         for k, c in enumerate(pal):
             v = rgb555(c)
             hdr[0x10 + 8 * p + 2 * k:0x12 + 8 * p + 2 * k] = bytes([v & 255, v >> 8])
+    # the palette cycles (convert.py Level.cyc / cyc_tags; bgc.s): at $900 the count, then for each cycle its
+    # states, its entries, the states (steps, palette number) and, palette by palette, the entries (BCPS
+    # value, colour low, high)
+    cy = bytearray()
+    ncy = 0
+    for kc, st in enumerate(L.cyc_states):
+        aff = [(p, k, L.cyc_tags[(c >> 12) - 1][1]) for p, pal in enumerate(pals) for k, c in enumerate(pal)
+               if c >> 12 and L.cyc_tags[(c >> 12) - 1][0] == kc]
+        if not aff:
+            continue
+        ncy += 1
+        assert len(aff) <= 64 and len(st) < 256 and all(0 < n < 256 for n, _ in st)
+        cy += bytes([len(st), len(aff)]) + b''.join(bytes(x) for x in st)
+        for j in range(1 + max(q for _, q in st)):
+            for p, k, traj in aff:
+                v = rgb555(traj[j])
+                cy += bytes([0x80 | 8 * p + 2 * k, v & 255, v >> 8])
+    assert len(cy) < 0x4F0
+    hdr[0x900] = ncy
+    hdr[0x901:0x901 + len(cy)] = cy
     rw = set(L.rings) | set(L.walls)                 # (bit 4: a ring's or a wall's cell, view.s line_put)
     for i, k in enumerate(cell_keys):
         hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0) | (0x10 if k in rw else 0)
@@ -725,6 +747,22 @@ def main():
         lb.update(b)
         hdr_banks.append(nxt)
         nxt = nxt2
+    convert.TRAJ.clear()                            # (the last level's cycle tags: not for the screens)
+    bgc = bytearray(2 * 13)                         # bank 2 BGC_TAB: the levels' palette cycles (bgc.s): a word
+    for n, hbk in enumerate(hdr_banks):             #   a level (0: none) -> the count, the cycles' addresses, the
+        h = lb[hbk]                                 #   cycles as in the level's header
+        if not h[0x900]:
+            continue
+        at = BGC_TAB + len(bgc)
+        bgc[2 * n:2 * n + 2] = bytes([at & 255, at >> 8])
+        o, ads, blob = 0x901, [], bytearray()
+        for _ in range(h[0x900]):
+            ln = 2 + 2 * h[o] + (1 + max(h[o + 3:o + 3 + 2 * h[o]:2])) * h[o + 1] * 3
+            ads.append(at + 1 + 2 * h[0x900] + len(blob))
+            blob += h[o:o + ln]
+            o += ln
+        bgc += bytes([h[0x900]]) + b''.join(bytes([v & 255, v >> 8]) for v in ads) + blob
+    assert len(bgc) <= 0x2000
     if '--pos' in a:                                # (tests: start the first level at X,Y)
         x, y = (int(v) for v in a[a.index('--pos') + 1].split(','))
         d = bytearray(lb[hdr_banks[0]])
@@ -734,7 +772,7 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -760,7 +798,7 @@ def main():
     syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            'NGPCODE': b'\xff\xff', 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
+            'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
@@ -829,6 +867,8 @@ def main():
     fb = bytearray(banks.get(2, bytearray()))
     fb = fb + bytes(0x4000 - len(fb))
     fb[0x3000:0x3000 + len(font)] = font             # bank 2 $7000: font tiles $20-$7F
+    assert not any(fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)]), 'bank 2: code over BGC_TAB'
+    fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)] = bgc
     banks[2] = fb
     banks[LINE_BANK] = sonic.coll_lines(rom)
     assert SPR_BANK + len(sbanks) <= LVL_BANK0

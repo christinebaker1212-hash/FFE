@@ -13,13 +13,36 @@ from collections import Counter, defaultdict
 from rom import Rom, rgb
 
 
-def dist(a, b):
-    """(a colour's bits 12+ tag the palette line of an animated one: screens.py; two colours of
-    different tags never stand for each other)"""
+TRAJ = {}                   # a level's cycle tags (set by Level._use): tag -> (cycle, colours by palette, shares)
+ANIM = 4                    # (a cycling colour drawn still: its mean distance over the states, ANIM times)
+BLINK = 2                   # (a still colour drawn with a cycling one weighs double: it would blink)
+
+
+def dist0(a, b):
     ra, ga, ba = rgb(a & 0xFFF)
     rb, gb, bb = rgb(b & 0xFFF)
-    d = (ra - rb) ** 2 * 3 + (ga - gb) ** 2 * 4 + (ba - bb) ** 2 * 2
-    return d if a >> 12 == b >> 12 else d + 1000000
+    return (ra - rb) ** 2 * 3 + (ga - gb) ** 2 * 4 + (ba - bb) ** 2 * 2
+
+
+def dist(a, b):
+    """how far colour b is from a when it stands for it. A colour's bits 12+ tag an animated one. A level's
+    palette cycles (TRAJ): the distance is the mean over the cycle's time (a cycling colour drawn still is
+    wrong in some states only; a still one drawn with a cycling colour blinks: the worst state, BLINK times).
+    Other tags (screens.py: the palette line of an animated one): two colours of different tags never stand
+    for each other"""
+    ta, tb = a >> 12, b >> 12
+    if ta == tb:
+        return dist0(a, b)
+    A, B = TRAJ.get(ta), TRAJ.get(tb)
+    if (ta and not A) or (tb and not B):
+        return dist0(a, b) + 1000000
+    if A and B:
+        if A[0] == B[0]:
+            return sum(w * dist0(x, y) for x, y, w in zip(A[1], B[1], A[2]))
+        return sum(u * w * dist0(x, y) for x, u in zip(A[1], A[2]) for y, w in zip(B[1], B[2]))
+    if A:
+        return ANIM * sum(w * dist0(x, b) for x, w in zip(A[1], A[2]))
+    return BLINK * max(dist0(a, y) for y in B[1])
 
 
 def merged_cell(tiles, n, p1, p2, bg, e1, e2):
@@ -47,10 +70,16 @@ def merged_cell(tiles, n, p1, p2, bg, e1, e2):
     return out
 
 
-def reduce4(px, counts):
+def reduce4(px, counts, wcnt=None):
     """colours of a cell down to 4: the least used merged into their nearest kept colour"""
     cols = sorted(counts, key=lambda c: -counts[c])
     keep, drop = cols[:4], cols[4:]
+    if drop and any(c >> 12 in TRAJ for c in cols):     # (with a level's cycling colours: the four that leave
+        from itertools import combinations             #   the smallest error, by dist's rules for them; wcnt:
+        wc = wcnt or counts                             #   the pixels' weights, a ring's count more)
+        keep = list(min(combinations(cols, 4), key=lambda k: sum(n * min(dist(c, x) for x in k)
+                                                                  for c, n in wc.items() if c not in k)))
+        drop = [c for c in cols if c not in keep]
     m = {c: c for c in keep}
     for c in drop:
         m[c] = min(keep, key=lambda k: dist(c, k))
@@ -67,9 +96,50 @@ class Level:
         self.bg = rom.palette(lv['bg_pal'])[0]
         self.b1 = rom.block_ids(lv, 1)
         self.b2 = rom.block_ids(lv, 2)
+        # the level's palette cycles (rom.pal_cycles): a colour that changes carries a tag in its bits 12+ (its
+        # number + 1 in cyc_tags: the cycle and the colour's values in the cycle's palettes), so the packing
+        # keeps it apart from every other colour and the build can list where it ended up. The NGPC changes
+        # the last palette line holding the id, in each plane (GetBGPalIDs), or one slot.
+        # cyc_states: per cycle [(steps, palette number)]; cyc_w: the palettes' shares of the cycle's time
+        self.cyc = rom.pal_cycles(lv)[:4]
+        self.cyc_tags, self.cyc_states, self.cyc_w = [], [], []
+        for k, (base, lst, slot) in enumerate(self.cyc):
+            pids = []
+            for _, pid in lst:
+                if pid not in pids:
+                    pids.append(pid)
+            tot = sum(n for n, _ in lst)
+            self.cyc_states.append([(n, pids.index(pid)) for n, pid in lst])
+            self.cyc_w.append(tuple(sum(n for n, q in lst if q == pid) / tot for pid in pids))
+            for plane, pl in ((1, self.p1), (2, self.p2)):
+                if slot is None:
+                    ids = rom.level_pal_ids(lv, plane)
+                    at = [i for i, v in enumerate(ids) if v == base]
+                    if not at:
+                        continue
+                    ln = at[-1]
+                elif slot >> 4 == plane and (slot & 15) < len(pl):
+                    ln = slot & 15
+                else:
+                    continue
+                line = list(rom.palette(pids[0]))
+                for i in range(3):
+                    traj = tuple(rom.palette(pid)[i] for pid in pids)
+                    if len(set(traj)) > 1:
+                        if (k, traj) not in self.cyc_tags:
+                            self.cyc_tags.append((k, traj))
+                        line[i] = traj[0] | (self.cyc_tags.index((k, traj)) + 1) << 12
+                pl[ln] = line
+        assert len(self.cyc_tags) < 16
+        Level._use(self)
         self._blk = {}
         self.cells = None                       # (e1, e2) -> merged 8x8 colours
         self.uses = Counter()
+
+    def _use(self):
+        """this level's cycle tags for dist (one level is converted at a time)"""
+        TRAJ.clear()                                # (other users of the packing, without cycles: none)
+        TRAJ.update({n + 1: (k, t, self.cyc_w[k]) for n, (k, t) in enumerate(getattr(self, 'cyc_tags', ()))})
 
     def block(self, b):
         if b not in self._blk:
@@ -85,6 +155,7 @@ class Level:
     def merge(self, removable=()):
         """removable: cells (cx, cy) whose plane-1 tile an object can remove (the breakable walls,
         spa.asm sub_3986F5): each needs its (0, plane 2) variant too"""
+        Level._use(self)
         lv = self.lv
         for by in range(lv['size_y']):
             for bx in range(lv['size_x']):
@@ -113,6 +184,7 @@ class Level:
             for k in self.uses:
                 if (k[1] & 0x1FF) >= cb:
                     self.uses[k] *= self.CAP_W
+        ringset = set(self.rings)
         self.cells = {}
         self.colsets = {}
         self.front = {}                         # plane 1's opaque pixels (the NGPC draws plane 1
@@ -133,7 +205,13 @@ class Level:
             self.front[key] = fm
             cnt = Counter(c for row in px for c in row)
             if len(cnt) > 4:
-                px, keep = reduce4(px, cnt)
+                wc = None
+                if key in ringset:
+                    wc = Counter()
+                    for y in range(8):
+                        for x in range(8):
+                            wc[px[y][x]] += self.RING_C if fm[y][x] else 1
+                px, keep = reduce4(px, cnt, wc)
             self.cells[key] = px
             self.colsets[key] = frozenset(c for row in px for c in row)
         return self
@@ -142,6 +220,9 @@ class Level:
     CAP_W = 300
     REFINE = 30                                 # refinement rounds (_refine)
     RING_W = 4                                  # (a ring pixel's error counts this much more)
+    RING_C = 3                                  # (and, in a cell with cycling colours, the ring itself this much
+                                                #   more than what is behind it: a ring keeps its colours there,
+                                                #   the cell may stand still)
 
     def pack_palettes(self, npal=8):
         """8 palettes of 4 colours, by agglomerative clustering of the cells' colour sets: each
@@ -149,6 +230,7 @@ class Level:
         merge for free (the most shared colours first); then, while more than npal remain, the pair
         whose merge costs least (its 4 most-drawn colours kept, the others' pixels x distance to
         the nearest kept)"""
+        Level._use(self)
         # the rings (as the NGPC: white, yellow, dark gold) get a palette of their own with the colour
         # most often behind them; the ring cells over it alone then show exactly
         ringpal = None
@@ -164,6 +246,22 @@ class Level:
             if bg:
                 ringpal = sorted(rc | {bg.most_common(1)[0][0]})
                 npal -= 1
+        # rings over cycling colours (a waterfall): the search below does not find a palette with the ring's and
+        # the cycle's colours by single swaps, so it starts with the four colours that draw those cells best
+        rcyc = None
+        rk = [k for k in rings if any(c >> 12 in TRAJ for c in self.colsets[k])]
+        if rk and npal > 4 and not getattr(self, 'arena', ()):
+            from itertools import combinations
+            rw = Counter()
+            for k in rk:
+                fm = self.front[k]
+                for y, row in enumerate(self.cells[k]):
+                    for x, c in enumerate(row):
+                        rw[c] += self.uses[k] * (self.RING_C if fm[y][x] else 1)
+            cols = [c for c, _ in rw.most_common(10)]
+            rcyc = sorted(min(combinations(cols, min(4, len(cols))), key=lambda p: sum(
+                n * min(dist(c, x) for x in p) for c, n in rw.items())))
+            npal -= 1
         cw = defaultdict(Counter)                  # colour set -> colour -> pixels drawn
         for key, px in self.cells.items():
             s = self.colsets[key]
@@ -210,6 +308,8 @@ class Level:
         self.pals = [sorted(c for c, _ in w.most_common(4)) for w in clusters]
         if ringpal:
             self.pals.append(ringpal)
+        if rcyc:
+            self.pals.append(rcyc)
         arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 8)
         if arena:                                   # (a boss's arena: its cells on palettes 0 .. arena_k - 1,
             import copy                             #   the others free for the boss: palettes 0 .. arena_k - 1
@@ -255,9 +355,10 @@ class Level:
         for r, k in enumerate(keys):
             w = self.uses[k] * (getattr(self, 'RING_W', 1) if k in rings else 1) * \
                 (getattr(self, 'ARENA_W', 1) if k in getattr(self, 'arena', ()) else 1)
-            for row in self.cells[k]:
-                for c in row:
-                    W[r, ci[c]] += w
+            fm = self.front[k] if k in rings and any(c >> 12 in TRAJ for c in self.colsets[k]) else None
+            for y, row in enumerate(self.cells[k]):
+                for x, c in enumerate(row):
+                    W[r, ci[c]] += w * self.RING_C if fm and fm[y][x] else w
         pals = [[ci[c] for c in p] for p in self.pals]
 
         arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 8)
@@ -321,6 +422,7 @@ class Level:
         1-3 cover sprites, colour 0 does not); each palette's colour 0 becomes the colour most of its
         priority cells show behind the foreground, and a foreground pixel of that colour takes a copy
         of it at another index (or the nearest other colour when the palette is full)"""
+        Level._use(self)
         from collections import Counter
         self.prio = {k: any(any(r) for r in self.front[k]) for k in self.cells}
         back = [Counter() for _ in self.pals]   # behind the foreground, in priority cells

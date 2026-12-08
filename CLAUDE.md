@@ -210,6 +210,9 @@ work remaining, scope and plan. Commit and push it with the work.
   (65 minutes of bot play over the 13 levels): 6 frames. The fixed bank and the low 256 banks are full: new code
   in banks through `far_call`, new data in banks 256+ (`cur_rbh`). Tests: `tools/spa/test/` (lag.py, same.py,
   sheet.py, samp.py, profobj.py). Details: `docs/spa-plan.md` "60 pictures a second".
+  Then (2026-12-08): the levels' palette cycles (waterfalls, sea, lights: `rom.py pal_cycles`, colour tags
+  through `convert.py`'s packing, `src/bgc.s` in bank 2); the lives start at 2 as the original. The original runs
+  for reference in `build/ext/beetle-ngp-libretro` (how: `docs/spa-plan.md`).
   Next: the rest of the lag spots, then bosses 1-6 and the 1:1 audit (objects by zone, menus, UI, sound).
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

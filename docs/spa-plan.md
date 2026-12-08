@@ -207,6 +207,40 @@ the owner's ROM byte for byte.
     each of the 13 levels: 65 minutes of play): 6 lag frames in all (was 16 before the script table and the
     on-screen fix; hundreds before the 60-picture work began). Left: Gigantic Angel 2's long fall (objects,
     two rows and a column of scroll a step, several steps in a row), single steps in NSI 2, Secret Plant.
+  - Next for speed (all six sit in stretches of sustained fast scrolling, 2.5-4 map lines a step): the line
+    writer. A line costs about 141 M-cycles a cell (fetch 39, slot lookup 47, mirror + count 55) and its release
+    39. Plan: the fetch and the lookup in one pass straight from the block's cells (no IDBUF round trip), the
+    mirror written in that pass, the counts in a second pass over the mirror (SLOT_REF is in WRAM 2, CELL_SLOT
+    fills WRAM 1: one pass for all is not possible); about 30 M-cycles a cell less (3.8 lines a row).
+- **The levels' palette cycles (2026-12-08; the original's LvlInit_* palette objects, sub_39E892: waterfalls,
+  the sea's glitter, lights):**
+  - `rom.py pal_cycles(lv)` reads each level's init routine: (base palette id, [(steps, palette id)]) per
+    cycle; the NGPC changes the last palette line of each plane holding the base id (GetBGPalIDs).
+  - `convert.py`: the colours that change carry a tag in their bits 12+ (`Level.cyc_tags`: cycle, the colour's
+    values through the states) through the merge and the palette packing. `dist()` knows the tags (`TRAJ`): a
+    cycling colour drawn still costs its mean distance over the states x `ANIM` (4); a still colour drawn with
+    a cycling one its worst state x `BLINK` (2); two cycling colours their mean distance state by state.
+    `reduce4` keeps the four colours with the least error in a cell with tags. Rings over cycling colours: the
+    ring's pixels weigh `RING_C` (3) more there and the packing starts with a palette made for those cells (a
+    ring keeps its gold; its cell's water may stand still).
+  - `build.py`: per cycle the BG palette entries the tags ended up in, state by state (level header $900; all
+    levels' in bank 2 `BGC_TAB`). `src/bgc.s` (bank 2): `bgc_tick` each step (through `b2_step`, with the ring
+    animation's far call), `bgc_vbl` in the step's V-Blank writes the entries of the cycles that changed
+    (`game.s bgc_go`: not behind the level's black start). With a boss shown the palettes 4-7 are the boss's:
+    not written; all cycles are due again when it goes.
+  - Checked against the original in the NGPC emulator (below): NSI's waterfall and sea, AR's waterfall, GA,
+    CC's big cycles. The waterfall now also shows the sprites behind it through its holes, as the NGPC (the
+    holes' colour became colour 0 of its palette).
+  - Cost: the cycling colours cannot share a palette entry with equal still ones, so a few cells lose a
+    colour (NSI: the tan line at the waterfall's foot is pale).
+  - Not animated yet (too few pixels to win a palette: they stand still in their first state): Secret Plant
+    2's green lamp (cycle $124, 462 pixels), Cosmic Casino's red / yellow lamp ($1AA) and two of the three
+    colours of its sign ($17D). To do them: tile animation (as the rings) with still colours, or a palette
+    freed by the zone's objects work.
+- The original for reference: `build/ext/beetle-ngp-libretro` through `build/sbsh3` (`Emu(rom, core=...)`):
+  title: Start, then A twice (libretro B). Any level: a scratch copy of the ROM with LevelTable's entry N
+  copied over entry 0 (14 bytes at $39DE1A + 14 N; scratchpad ngplv.py; never committed).
+- Found with it and fixed: the lives start at the option less one (ResetLifeCntr: the HUD shows 2), not 3.
 - Test tools (`tools/spa/test/`, need `build/sbsh3` from setup_env.sh; run from the repository root):
   `lag.py ROM FRAMES WORKERS --steps --period N [--levels A,B]` (lag frames, checker violations, hangs),
   `same.py ROM_A ROM_B FRAMES STEP WORKERS` (two builds' pictures by game step), `sheet.py` (screenshot sheets,
@@ -224,8 +258,9 @@ the owner's ROM byte for byte.
   50 side spring, 51/52 crushers, 53 arrow, 54-57 platforms, 5A/5B switches, 5C, 5D, 60 lava, 61
   corkscrew, 62 Shellcracker, 63 Slicer, 64 Asteron; all zones: 10 capsule, 11 special-stage ring,
   12 bosses (BG composite, see above), 27 platform (NSI 2).
-- Per-level init routines (LevelTable's LvlInit_*): palette cycling (word_39E8CC lists: waterfalls,
-  lights) and their object updaters (loc_3D9F2F AR, loc_3E0BAE GA, loc_3E3F68 AB) - not yet.
+- Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
+  left still); their object updaters (loc_3D9F2F AR, loc_3E3106 / sub_3D06DE CC, loc_3E0BAE GA,
+  loc_3E3F68 / sub_3E402E AB) - not yet.
 - Water (curWaterLevel: SP 2, AR 1-2): IsPosInWater is a stub (wtr_lvl = 0); the player's water
   physics, drowning, the water surface.
 - Known: only four OBJ palettes for objects (four are Sonic's): with more palette ids on screen the

@@ -104,6 +104,66 @@ class Rom:
             o += 2
         return out
 
+    def level_pal_ids(self, lv, plane):
+        """the plane's palette ids, as level_pals lists their colours"""
+        o = lv['pal1'] if plane == 1 else lv['pal2']
+        out = []
+        while self.u16(o) != 0xFFFF and len(out) < 16:
+            out.append(self.u16(o))
+            o += 2
+        return out
+
+    # ---- a level's palette cycles: LevelTable's init routine (LvlInit_*) sets up one or two objects that each
+    # change up to two background palettes in turn (spa.asm loc_39E83D, sub_39E86D, sub_39E892): LD WA, id /
+    # LD XIX, list / LD BC, id (FFFF: none) / LD XIY, list; a list: words (steps, palette id), FFFF ends
+    def _cyc_list(self, o):
+        out = []
+        while self.u16(o) != 0xFFFF and len(out) < 16:
+            out.append((self.u16(o), self.u16(o + 2)))
+            o += 4
+        return out
+
+    def _cyc_pair(self, o):
+        b = self.b
+        if not (0 <= o < len(b) - 16 and b[o] == 0x30 and b[o + 3] == 0x44 and b[o + 8] == 0x31):
+            return None
+        out = [(self.u16(o + 1), self._cyc_list(self.u32(o + 4) - ROM_BASE), None)]
+        if b[o + 11] == 0x45 and self.u16(o + 9) != 0xFFFF:
+            out.append((self.u16(o + 9), self._cyc_list(self.u32(o + 12) - ROM_BASE), None))
+        return out
+
+    def _cyc_timer(self, o):
+        """Aerobase's timer object (spa.asm loc_3E3F68: the rocket flames): a counter 1 .. period - 1, 0, each
+        step; below a threshold the palette is table[counter mod 3], from it on one of two by the counter's
+        bit 0; onto one palette slot ($22: plane 2's line 2). As a cycle of one-step states from step 1 on"""
+        b = self.b
+        if not (0 <= o < len(b) - 96 and b[o + 33:o + 35] == b'\xd8\xcf' and b[o + 43:o + 45] == b'\xd8\xcf' and
+                b[o + 56] == 0x30 and b[o + 61] == 0x30 and b[o + 64] == 0x23 and b[o + 74:o + 76] == b'\xc9\x0a'):
+            return None
+        period, thr, odd, even = self.u16(o + 35), self.u16(o + 45), self.u16(o + 57), self.u16(o + 62)
+        slot, div, tab = b[o + 65], b[o + 76], self.u32(o + 84) - ROM_BASE
+        pal = lambda t: self.u16(tab + 2 * (t % div)) if t < thr else (odd if (t - thr) & 1 else even)
+        return [(None, [(1, pal((j + 1) % period)) for j in range(period)], slot)]
+
+    def pal_cycles(self, lv):
+        """[(the palette id cycled, [(steps, palette id), ..], None), ..]: up to 4 (two objects of two); and
+        (None, the list, the palette slot) for a cycle onto one slot ($10 + n: plane 1's line n, $20 + n: plane
+        2's), whatever it holds; its first state stands from the level's start"""
+        b, o, out = self.b, lv['post'] - ROM_BASE, []
+        for _ in range(16):
+            if b[o] == 0x0E:                        # RET
+                break
+            if b[o] == 0x1D:                        # CALL
+                o += 4
+            elif b[o] == 0x40 and b[o + 5] == 0x1D:  # LD XWA, object / CALL AddObjToGblList: a second pair?
+                a = self.u32(o + 1) - ROM_BASE
+                out += self._cyc_pair(a) or self._cyc_timer(a) or []
+                o += 9
+            else:
+                out += self._cyc_pair(o) or []
+                break
+        return out
+
     def block_ids(self, lv, plane):
         o = lv['blk1'] if plane == 1 else lv['blk2']
         sx, sy = lv['size_x'], lv['size_y']

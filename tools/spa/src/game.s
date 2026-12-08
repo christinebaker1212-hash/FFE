@@ -7,7 +7,8 @@
 section bank 0, main_end
 game_start: xor a
             ld [cur_level], a
-            ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's)
+            ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's less one: the HUD starts at 2)
+            dec a
             ld [lives], a
             ld a, START_LEVEL
             ld [cur_level], a
@@ -181,6 +182,9 @@ game_loop:  call wait_vbl
             call prof_mk
             call pres_mid                   ; the step's VRAM work, in the V-Blank (main.s: the picture between)
             call pal_vbl
+            ld a, [bgc_pend]                ; (bgc.s: the level's palette cycles, the colours that changed)
+            and a
+            call nz, bgc_go
             call prof_mk
             call spr_upload
             call prof_mk
@@ -208,7 +212,7 @@ game_loop:  call wait_vbl
             call prof_mk
             call ring_coll
             call prof_mk
-            ld hl, ring_anim                ; (ring.s, bank 2)
+            ld hl, b2_step                  ; (bank 2: bgc.s bgc_tick, ring.s ring_anim)
             ld a, 2
             call far_call
             call prof_mk
@@ -624,6 +628,12 @@ ref_chk:    ret
 ; ---- a level's first five steps run behind black (the objects are loaded in the first two, their first runs
 ; and their sprites' loads in the next take several frames: no picture stands still for them, and the HUD's
 ; digits are there when it shows); then, in a step's V-Blank, the level's palettes and the sprites on
+bgc_go:     ldh a, [lv_dark]                ; (not behind black: they stay due)
+            and a
+            ret nz
+            ld hl, bgc_vbl
+            ld a, 2
+            jp far_call
 lv_show:    dec a
             ldh [lv_dark], a
             ret nz
