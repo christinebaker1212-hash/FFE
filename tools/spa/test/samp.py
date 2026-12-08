@@ -4,7 +4,7 @@ label with --loc); --in NAME: only the samples taken with routine NAME (a top-le
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
     python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
-    [--prog NAME] [--stage NAME] [--bystage]
+    [--prog NAME] [--stage NAME] [--bystage] [--period N]
 --stage: only the samples of that stage of the step (prof.py's names: plr, obj, scroll, spr ...); --bystage: by stage;
 --heavy N: only the steps with N samples or more (a sample: 8.75 lines; 31: 271 lines), with --stage / --bystage / --loc
 --prog: only the samples taken while an object with that program (as --byobj names it) ran; --byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
@@ -45,7 +45,7 @@ def name(tab, bank, pc):
 
 if __name__ == '__main__':
     rom, lv = sys.argv[1], int(sys.argv[2])
-    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog', '--stage', '--heavy')]
+    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog', '--stage', '--heavy', '--period')]
     n = int(a[0]) if a else 1800
     only = sys.argv[sys.argv.index('--in') + 1] if '--in' in sys.argv else None
     R = ram(rom)
@@ -66,8 +66,17 @@ if __name__ == '__main__':
     cur, pstage, nheavy = [], 0, 0
     inobj = '--inobj' in sys.argv                   # (only the samples taken in the object loop)
     lg = e.r(R['lag_n'], 1)[0]
+    period = int(sys.argv[sys.argv.index('--period') + 1]) if '--period' in sys.argv else 0
+    bsteps, btk = 0, e.r(R['fc_tick'], 1)[0]
     for i in range(n):
-        e.f(1, 'r' if i % 90 < 80 else 'ra')
+        if period:                                  # (--period N: lag.py's --steps bot, a jump every N steps)
+            t = e.r(R['fc_tick'], 1)[0]
+            bsteps += (t - btk) & 255
+            btk = t
+            k = bsteps + e.r(R['pre_f'], 1)[0]
+            e.f(1, 'r' if k % period < period - 5 else 'ra')
+        else:
+            e.f(1, 'r' if i % 90 < 80 else 'ra')
         if lagm:
             l = e.r(R['lag_n'], 1)[0]
             if l != lg:

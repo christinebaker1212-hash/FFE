@@ -1,7 +1,9 @@
 """Lag check: a minute of a simple bot (right, a jump every 90 frames) on each level; the lag frames counted
 (lag_n: a game step that ran past its two frames), the VRAM/OAM checker's violations, where the camera got to,
 and whether the game stopped stepping (a hang).
-    python3 tools/spa/test/lag.py [ROM] [FRAMES] [WORKERS]"""
+    python3 tools/spa/test/lag.py [ROM] [FRAMES] [WORKERS] [--steps [--period N]]
+--steps: the bot's input by the player's game step (a jump every 45 steps), not by frame: the same route in every
+build, whatever its lag, so two builds' lag can be compared (by frame, a lag frame moves every later jump)."""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from emu import Emu, ram, ROOT
@@ -14,8 +16,16 @@ def one(args):
     last = e.r(R['lag_n'], 1)[0]
     lags, where = 0, []
     tick, still, froze = e.r(R['fc_tick'], 1)[0], 0, None
+    steps, tk = 0, tick
     for i in range(n):
-        e.f(1, 'r' if i % 90 < 80 else 'ra')
+        if BYSTEP:                                  # (the player's step to come: the steps made + the one made ahead)
+            t = e.r(R['fc_tick'], 1)[0]
+            steps += (t - tk) & 255
+            tk = t
+            k = steps + e.r(R['pre_f'], 1)[0]
+            e.f(1, 'r' if k % PERIOD < PERIOD - 5 else 'ra')
+        else:
+            e.f(1, 'r' if i % 90 < 80 else 'ra')
         if i % 30 == 29:
             t = e.r(R['fc_tick'], 1)[0]             # (no game step for 10 seconds: a hang, or the game is over)
             still = still + 1 if t == tick else 0
@@ -25,14 +35,23 @@ def one(args):
             l = e.r(R['lag_n'], 1)[0]
             if l != last:
                 lags += (l - last) & 255
-                where.append((i, int.from_bytes(e.r(R['cam_x'], 2), 'little')))
+                where.append((steps if BYSTEP else i, int.from_bytes(e.r(R['cam_x'], 2), 'little')))
                 last = l
-    r = 'level %2d: lag %2d, violations %s, camera X %5d, lag at (frame, X) %s%s' % (
-        lv, lags, e.v(), int.from_bytes(e.r(R['cam_x'], 2), 'little'), where[:6],
+    r = 'level %2d: lag %2d, violations %s, camera X %5d, lag at (%s, X) %s%s' % (
+        lv, lags, e.v(), int.from_bytes(e.r(R['cam_x'], 2), 'little'), 'step' if BYSTEP else 'frame', where[:6],
         '' if froze is None else '  NO GAME STEPS from frame %d on' % froze)
     e.q()
     return r
 
+
+BYSTEP = '--steps' in sys.argv
+if BYSTEP:
+    sys.argv.remove('--steps')
+PERIOD = 45                                         # (--period N: a jump every N steps, with --steps)
+if '--period' in sys.argv:
+    i = sys.argv.index('--period')
+    PERIOD = int(sys.argv[i + 1])
+    del sys.argv[i:i + 2]
 
 if __name__ == '__main__':
     rom = sys.argv[1] if len(sys.argv) > 1 else ROOT + '/build/spa.gbc'

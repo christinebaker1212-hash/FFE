@@ -96,6 +96,7 @@ do_sprite_anim:
 ; DoAnimScript: the script at +1E; carry when it ended
 do_anim:    xor a
             ldh [an_drew], a
+            ldh [an_tf], a
             ldh a, [oz]
             or $22                          ; timer += speed
             ld l, a
@@ -322,6 +323,17 @@ do_anim:    xor a
             xor b
             pop bc
             rrca                            ; (bit 4 against the outcome: carry when they differ)
+            ret nc
+            ld a, 1                         ; (the place and the wait as kept, the other outcome: an_tf, for .slow)
+            ldh [an_tf], a
+            scf
+            ret
+; carry clear... the entry at HL: Z when its place is BC
+.km:        ld a, [hl+]
+            cp c
+            ret nz
+            ld a, [hl]
+            cp b
             ret
 ; the coordinate at [DE] + the bound at [HL] (its reach + 64, then 2 x reach + the screen's extent - 256):
 ; carry when no piece can be within 64 px of the screen
@@ -346,8 +358,45 @@ do_anim:    xor a
 .ff:        inc l
             scf
             ret
-.slow:      xor a
-            ld [an_rec], a
+            ; (BC: the place, HL: the pair's second entry.) The step is noted for the table (an_keep) only when it
+            ; may be kept: the place seen the step before (left there below), or its other case kept. A kept case's
+            ; other outcome: one step in four (two objects taking turns would write it again every step). A place
+            ; new here: left in the pair's first entry, nothing noted
+.slow:      ldh a, [an_tf]
+            and a
+            jr nz, .s4
+            push hl
+            call .km
+            pop hl
+            jr z, .sn0
+            ld a, l
+            xor $80
+            ld l, a
+            push hl
+            call .km
+            pop hl
+            jr z, .sn0
+            ld a, c
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            ldh a, [oz + 1]
+            ld d, a
+            ldh a, [oz]
+            or $20
+            ld e, a
+            ld a, [de]
+            ld [hl+], a
+            ld [hl], 0
+            jr .sff
+.s4:        ldh a, [fc_tick]
+            and 3
+            jr z, .sn0
+.sff:       ld a, $FF
+            jr .sn1
+.sn0:       xor a
+.sn1:       ld [an_rec], a
+            xor a
             ld [an_wd], a
             ld [an_wn], a
             ld [an_gf], a
@@ -807,9 +856,13 @@ an_cp2:     ld b, 2
 an_cp4:     ld b, 4
 an_cp:      ld a, b
             ld [an_n], a
-            ld hl, an_note_b                ; (noted for an_keep)
+            ld a, [an_rec]                  ; (noted for an_keep, when the step may be kept)
+            inc a
+            jr z, .nq
+            ld hl, an_note_b
             ld a, OBJB
             call far_call
+.nq:
             ld a, [AN_CMD + 1]
             ld [an_o], a
             ld c, 2
@@ -941,10 +994,13 @@ an_cond:    ld a, [AN_CMD + 1]
             sbc a, a
             ld b, a
             push bc
-            ld hl, an_gnote_b               ; (noted for an_keep)
+            ld a, [an_rec]                  ; (noted for an_keep, when the step may be kept)
+            inc a
+            jr z, .nq
+            ld hl, an_gnote_b
             ld a, OBJB
             call far_call
-            pop bc
+.nq:        pop bc
             inc b
             jr nz, .no
             ld a, [AN_CMD + 4]
@@ -2612,6 +2668,7 @@ an_ry:      ds 1
 
 section hram, $FF98
 an_tg:      ds 1                            ; (do_anim: the kept entry's kind)
+an_tf:      ds 1                            ; (do_anim .try: a kept case met with the other outcome)
 
 section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
 hb_r1:      ds 8

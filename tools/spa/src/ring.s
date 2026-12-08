@@ -250,13 +250,16 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
             add a, a
             ld l, a
             ld h, high(RSLOT)
-.s:         ld a, c
-            ld de, ra_n
-            ld a, [de]
+            ld a, [ra_n]                    ; B = the cells to look at: (n - 1 - q) / 4 + 1 (none: q past the last)
             dec a
-            cp c
+            sub c
             jr c, .sd
-            ld a, [hl+]
+            rrca
+            rrca
+            and $3F
+            inc a
+            ld b, a
+.s:         ld a, [hl+]
             or [hl]
             jr nz, .h
 .sn:        ld a, l
@@ -267,7 +270,9 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
 .s1:        ld a, c
             add a, 4
             ld c, a
-            jr .s
+            dec b
+            jr nz, .s
+            jr .sd
 .h:         push hl                         ; (a slot: the drawn map uses it? then listed)
             push bc
             ld a, [hl-]

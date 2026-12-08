@@ -1971,23 +1971,7 @@ an_keep_b:  ld a, b
             ld a, l                         ; (the wait just over: the other of the pair)
             xor $80
             ld l, a
-.p:         ld a, [hl+]                     ; kept only the second time running a step leaves from this place (the
-            cp c                            ;   first time just its place, kind 0: scripts that never stay or come
-            jr nz, .cand                    ;   back, and two scripts sharing the entry, cost three bytes a step)
-            ld a, [hl-]
-            cp b
-            jr z, .full
-            inc l
-.cand:      dec l
-            ld a, c
-            ld [hl+], a
-            ld a, b
-            ld [hl+], a
-            ld a, [an_k + 2]
-            ld [hl+], a
-            ld [hl], 0
-            ret
-.full:      ld a, c
+.p:         ld a, c                         ; (obj2.s do_anim .slow: only a step that may be kept comes here)
             ld [hl+], a
             ld a, b
             ld [hl+], a
