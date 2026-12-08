@@ -284,6 +284,7 @@ pre_run:    ldh a, [bo_v]
 #if T_SAMP
 ; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
 ; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
+SAMP_SG    = $FFEE
 samp_isr:   push af
             push hl
             ldh a, [rSVBK]
@@ -313,6 +314,8 @@ samp_isr:   push af
             ldh a, [oi]                     ; (NOBJ outside the object loop)
             ld [de], a
             inc de
+            ldh a, [SAMP_SG]                ; (the step's stage)
+            ld [de], a
             inc de
             ldh a, [cur_rb]
             ld [de], a
@@ -373,9 +376,19 @@ prof_end:   ld a, 3
             ldh [rSVBK], a
             ret
 #else
+#if T_SAMP
+prof_go:    ld a, 1                         ; (--samp: the step's stage with each sample, as prof.py numbers them)
+            ldh [SAMP_SG], a
+            ret
+prof_mk:    ldh a, [SAMP_SG]
+            inc a
+            ldh [SAMP_SG], a
+prof_end:   ret
+#else
 prof_go:
 prof_mk:
 prof_end:   ret
+#endif
 #endif
 ; RestoreBGM: the level's music (or the invincibility theme), sped up again with speed shoes; not
 ; while locked (a boss, the act's end)

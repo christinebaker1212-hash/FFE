@@ -37,7 +37,9 @@ bg_pals:    ld a, $80
 
 ; the camera: SetCameraLimits' limits (else the level's), then inside the level: 0 .. size * 32 - 160 / - 144 (last:
 ; a camera outside the level would make scroll_cells redraw thousands of lines)
-cam_clamp:  call cam_lim
+cam_clamp:  ld hl, cam_lim                  ; (plr.s, bank 1)
+            ld a, 1
+            call far_call
             ld a, [lim_en]                  ; (B: the object's limits; none: the level's, InitCamera:
             ld b, a                         ;   X 64 .. size * 32 - 224, Y 64 .. size * 32 - 216, the
             ld hl, 0                        ;   NGPC never shows a level's outer 64 px; then always
@@ -83,70 +85,6 @@ cam_clamp:  call cam_lim
             add hl, de
             ld de, cam_y
             jp clamp_hi
-; SetCameraLimits' limits (the original's coordinates: X as cam_x, Y as the screen bottom's level Y
-; - 1, ncam_y)
-cam_lim:    ld a, [lim_en]
-            bit 0, a
-            jr z, .y
-            ld a, [cam_x]
-            ld l, a
-            ld a, [cam_x + 1]
-            ld h, a
-            ld a, [lim_x1]
-            ld e, a
-            ld a, [lim_x1 + 1]
-            ld d, a
-            call cps                        ; x < end, else end
-            jr c, .x0
-            ld h, d
-            ld l, e
-.x0:        ld a, [lim_x0]
-            ld e, a
-            ld a, [lim_x0 + 1]
-            ld d, a
-            call cps                        ; x >= start, else start
-            jr nc, .xs
-            ld h, d
-            ld l, e
-.xs:        ld a, l
-            ld [cam_x], a
-            ld a, h
-            ld [cam_x + 1], a
-.y:         ld a, [lim_en]
-            bit 1, a
-            ret z
-            call cam_ny                     ; HL = ncam_y
-            ld a, [lim_y1]
-            ld e, a
-            ld a, [lim_y1 + 1]
-            ld d, a
-            call cps
-            jr c, .y0
-            ld h, d
-            ld l, e
-.y0:        ld a, [lim_y0]
-            ld e, a
-            ld a, [lim_y0 + 1]
-            ld d, a
-            call cps
-            jr nc, .ys
-            ld h, d
-            ld l, e
-.ys:        ld d, h                         ; cam_y = height - 152 - ncam_y
-            ld e, l
-            ld a, [lv_h]
-            sub 152
-            ld l, a
-            ld a, [lv_h + 1]
-            sbc 0
-            ld h, a
-            ld a, l
-            sub e
-            ld [cam_y], a
-            ld a, h
-            sbc d
-            ld [cam_y + 1], a
-            ret
 ; ncam_y (height - 152 - cam_y) -> HL
 cam_ny:     ld a, [cam_y]
             ld e, a
@@ -209,13 +147,15 @@ sub16:      ld a, [hl]
             ld [hl], a
             ret
 
-; carry: the step has run long (past line SC_LATE of its second frame, or later): the drawn region may
-; lag SC_DEF line behind the camera. Not more: the map shows a frame or two after it is drawn (map_copy, and
-; after its tiles), and the camera moves up to two cells a step; the margin is RM cells
+; carry: the step would not end in time with the region's lines still to draw (C: this direction's, signed; B: the
+; other direction's still to come): in its second frame, the line now + SC_LN a line to draw + SC_RES for what
+; follows (the sprites) past line 144; or later still. The drawn region may then lag SC_DEF line behind the
+; camera. Not more: the map shows a frame or two after it is drawn (map_copy, and after its tiles), and the
+; camera moves up to two cells a step; the margin is RM cells. C kept
 sc_late:    ldh a, [vbl_last]
-            ld b, a
+            ld l, a
             ldh a, [vbl_cnt]
-            sub b
+            sub l
             cp 2
             ccf
             ret c
@@ -224,10 +164,34 @@ sc_late:    ldh a, [vbl_last]
             ldh a, [rLY]
             cp 144
             jr nc, .e                       ; (its V-Blank: early in the frame)
-            cp SC_LATE
+            add a, SC_RES
+            ld l, a
+            ld a, c
+            bit 7, a
+            jr z, .p
+            cpl
+            inc a
+.p:         add a, b
+            ld b, a                         ; (B = the lines to draw: 1 or more)
+            ld a, l
+.l:         add a, SC_LN
+            ret c
+            dec b
+            jr nz, .l
+            cp 145
             ccf
             ret
 .e:         and a
+            ret
+; the rows still to draw (|cy - dr0|, the low byte: few) -> B (C kept)
+sc_rows:    ld a, [cy]
+            ld hl, dr0
+            sub [hl]
+            bit 7, a
+            jr z, .p
+            cpl
+            inc a
+.p:         ld b, a
             ret
 set_scroll: ld a, [cam_x]
             ldh [rSCX], a
@@ -362,6 +326,7 @@ scroll_cells:
             jr nz, .left
             or c
             jr z, .y
+            call sc_rows
             call sc_late                    ; (a long step: a column may wait for the next)
             jr nc, .rgo
             ld a, c
@@ -382,7 +347,8 @@ scroll_cells:
             ld [vx + 1], a
             call put_col
             jr .x
-.left:      call sc_late
+.left:      call sc_rows
+            call sc_late
             jr nc, .lgo
             ld a, c
             cp 256 - SC_DEF
@@ -413,6 +379,7 @@ scroll_cells:
             jr nz, .up
             or c
             ret z
+            ld b, 0
             call sc_late                    ; (a long step: a row may wait for the next)
             jr nc, .dgo
             ld a, c
@@ -433,7 +400,8 @@ scroll_cells:
             ld [vy + 1], a
             call put_rowr
             jr .y
-.up:        call sc_late
+.up:        ld b, 0
+            call sc_late
             jr nc, .ugo
             ld a, c
             cp 256 - SC_DEF

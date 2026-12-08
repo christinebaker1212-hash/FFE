@@ -1957,95 +1957,136 @@ code_find_b:
             add hl, de
             jr .l
 
-; obj2.s an_keep: the frame kept: B = the kind; the place: an_k
+; obj2.s an_keep: the step kept: B = the kind; the place: an_k
 an_keep_b:  ld a, b
-            push af
+            ld [an_kt], a
             ld a, [an_k]
             ld c, a
             ld a, [an_k + 1]
             ld b, a
             call an_ent
+            ld a, [an_kt]
+            bit 7, a
+            jr z, .p
+            ld a, l                         ; (the wait just over: the other of the pair)
+            xor $80
+            ld l, a
+.p:         ld a, [hl+]                     ; kept only the second time running a step leaves from this place (the
+            cp c                            ;   first time just its place, kind 0: scripts that never stay or come
+            jr nz, .cand                    ;   back, and two scripts sharing the entry, cost three bytes a step)
+            ld a, [hl-]
+            cp b
+            jr z, .full
+            inc l
+.cand:      dec l
             ld a, c
             ld [hl+], a
             ld a, b
             ld [hl+], a
             ld a, [an_k + 2]
             ld [hl+], a
-            pop af
-            ld c, a
+            ld [hl], 0
+            ret
+.full:      ld a, c
             ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            ld a, [an_k + 2]
+            ld [hl+], a
+            ld a, [an_gf]
+            ld b, a
+            ld a, [an_kt]
+            or b
+            ld [hl+], a
+            ld c, a                         ; C = the kind
             ld a, [AN_CMD + 1]              ; (the wait: both commands have it there)
             ld [hl+], a
-            ld a, [an_wd]
-            ld [hl+], a
-            push hl
-            ld de, AN_CMD                   ; (01: the command itself)
-            ld b, 6
-            bit 7, c
-            jr nz, .c
-            ld de, an_rb                    ; (the sprite commands noted)
-            ld a, c
-            dec a
-            ld b, a
-            add a, a
-            add a, b
-            add a, a
-            ld b, a
-.c:         ld a, [de]
-            ld [hl+], a
-            inc e
-            dec b
-            jr nz, .c
-            pop hl
-            push hl
-            ld a, [an_wd]
-            and a
-            jr z, .nw
-            ld b, a
-            ld a, l
-            add a, 18
-            ld l, a
-            ld a, [an_wn]
-            ld [hl+], a
-            ld de, an_wb
-.w:         ld a, [de]
-            ld [hl+], a
-            inc e
-            dec b
-            jr nz, .w
-.nw:        pop hl                          ; the pieces' reach (+37): the largest offsets either way
-            ld de, 0                        ; (D: X, E: Y)
-            bit 7, c
-            jr nz, .rs                      ; (01: at the object's place)
-            dec c
-.r:         ld a, [hl]
-            cp 4
-            jr nz, .rn                      ; (0E: no offset)
-            push hl
-            inc l
-            inc l
-            inc l
-            inc l
-            ld a, [hl+]
-            call .abs
-            cp d
-            jr c, .rx
-            ld d, a
-.rx:        ld a, [hl]
-            call .abs
-            cp e
-            jr c, .ry
+            ldh a, [oz]                     ; the script pointer as the step leaves it
+            or $1E
             ld e, a
-.ry:        pop hl
-.rn:        ld a, l
-            add a, 6
-            ld l, a
-            dec c
-            jr nz, .r
-.rs:        ld a, l                         ; (HL: +6 + 6 x pieces -> +37)
-            and $80
-            or $75
-            ld l, a
+            ldh a, [oz + 1]
+            ld d, a
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            ld a, [an_g]                    ; the condition, the writes' number
+            ld [hl+], a
+            ld a, [an_wn]
+            swap a
+            ld b, a
+            ld a, [an_g + 1]
+            and $0F
+            or b
+            ld [hl+], a
+            ld a, [an_g + 2]
+            ld [hl+], a
+            push hl                         ; (+11: the reach, below)
+            inc l
+            inc l
+            inc l
+            inc l
+            xor a
+            ld [an_rx], a
+            ld [an_ry], a
+            ld a, c
+            and 7
+            cp 4
+            jr z, .spr
+            ld b, a
+            ld de, an_rb
+.pc:        ld a, [de]                      ; a sprite command noted (cmd, ff, the sprite, the offsets) -> 5 bytes
+            inc e
+            cp 4
+            jr z, .p4
+            ld a, [de]
+            inc e
+            or 2                            ; (0E: no offsets)
+            ld [hl+], a
+            call .two
+            inc e
+            inc e
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            jr .pn
+.p4:        ld a, [de]
+            inc e
+            and $FD
+            ld [hl+], a
+            call .two
+            ld a, [de]
+            inc e
+            ld [hl+], a
+            push hl
+            ld hl, an_rx
+            call .max
+            pop hl
+            ld a, [de]
+            inc e
+            ld [hl+], a
+            push hl
+            ld hl, an_ry
+            call .max
+            pop hl
+.pn:        dec b
+            jr nz, .pc
+            jr .wr
+.spr:       xor a                           ; (01: the sprite, at the object's place)
+            ld [hl+], a
+            ld a, [AN_CMD + 2]
+            ld [hl+], a
+            ld a, [AN_CMD + 3]
+            ld [hl+], a
+.wr:        pop hl                          ; the reach (+11)
+            ld a, [an_rx]
+            ld d, a
+            ld a, [an_ry]
+            ld e, a
             ld a, d
             cp 112
             jr nc, .none
@@ -2065,16 +2106,83 @@ an_keep_b:  ld a, b
             ld a, e
             add a, a
             add a, 16
-            ld [hl], a
-            ret
-.none:      ld [hl], 0
-            ret
-.abs:       bit 7, a
+            ld [hl+], a
+            jr .w0
+.none:      xor a
+            ld [hl+], a
+            inc l
+            inc l
+            inc l
+.w0:        ld a, [an_wd]                   ; the writes (+30)
+            and a
             ret z
+            ld b, a
+            ld a, l
+            add a, 15
+            ld l, a
+            ld de, an_wb
+.w:         ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .w
+            ret
+.two:       ld a, [de]
+            inc e
+            ld [hl+], a
+            ld a, [de]
+            inc e
+            ld [hl+], a
+            ret
+.max:       bit 7, a                        ; [HL] = max([HL], |A|)
+            jr z, .m1
             cpl
             inc a
+.m1:        cp [hl]
+            ret c
+            ld [hl], a
             ret
-
+; obj2.s an_cond: the condition (AN_CMD; B = $FF true, 0 not) noted for an_keep: one a step, on nothing the
+; step's writes so far changed
+an_gnote_b: ld a, [an_gf]
+            and a
+            jr nz, .bad
+            ld a, [AN_CMD + 1]
+            ld c, a                         ; C = oo
+            ld a, [an_wn]
+            and a
+            jr z, .ok
+            ld d, a
+            ld hl, an_wb
+.l:         ld a, [hl+]                     ; (a write's offset .. offset + length - 1)
+            ld e, a
+            ld a, c
+            sub e
+            ld e, [hl]
+            jr c, .n
+            cp e
+            jr c, .bad
+.n:         ld a, e
+            add a, l
+            ld l, a
+            inc l
+            dec d
+            jr nz, .l
+.ok:        ld a, b
+            and $10
+            or $20
+            ld [an_gf], a
+            ld hl, an_g
+            ld a, c
+            ld [hl+], a
+            ld a, [AN_CMD + 2]
+            ld [hl+], a
+            ld a, [AN_CMD + 3]
+            ld [hl], a
+            ret
+.bad:       ld a, $FF
+            ld [an_rec], a
+            ret
 ; obj2.s an_cp: a write to the object (B bytes) noted for an_keep: up to two, before any sprite
 an_note_b:  ld a, [an_rec]
             and a

@@ -4,13 +4,17 @@ label with --loc); --in NAME: only the samples taken with routine NAME (a top-le
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
     python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
-    [--prog NAME]
+    [--prog NAME] [--stage NAME] [--bystage]
+--stage: only the samples of that stage of the step (prof.py's names: plr, obj, scroll, spr ...); --bystage: by stage;
+--heavy N: only the steps with N samples or more (a sample: 8.75 lines; 31: 271 lines), with --stage / --bystage / --loc
 --prog: only the samples taken while an object with that program (as --byobj names it) ran; --byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
 import bisect
 import collections
 import re
 import sys
 from emu import Emu, ram
+from prof import NAMES as PN
+NAMES = PN + ['wait', 'wait']                # (after the step's last mark: the player's stage ahead, the wait)
 
 
 def symbols(rom):
@@ -41,7 +45,7 @@ def name(tab, bank, pc):
 
 if __name__ == '__main__':
     rom, lv = sys.argv[1], int(sys.argv[2])
-    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog')]
+    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog', '--stage', '--heavy')]
     n = int(a[0]) if a else 1800
     only = sys.argv[sys.argv.index('--in') + 1] if '--in' in sys.argv else None
     R = ram(rom)
@@ -56,6 +60,10 @@ if __name__ == '__main__':
     n0 = n - frm
     prog = sys.argv[sys.argv.index('--prog') + 1] if '--prog' in sys.argv else None     # (only that program's objects)
     pr = lambda prg, o: (prg[o * 0x80 + 2], prg[o * 0x80] | prg[o * 0x80 + 1] << 8)
+    stage = sys.argv[sys.argv.index('--stage') + 1] if '--stage' in sys.argv else None  # (only that stage's samples)
+    bystage = '--bystage' in sys.argv
+    heavy = int(sys.argv[sys.argv.index('--heavy') + 1]) if '--heavy' in sys.argv else 0  # (only steps of N samples +)
+    cur, pstage, nheavy = [], 0, 0
     inobj = '--inobj' in sys.argv                   # (only the samples taken in the object loop)
     lg = e.r(R['lag_n'], 1)[0]
     for i in range(n):
@@ -72,6 +80,10 @@ if __name__ == '__main__':
                     sm = ring[q * 8:q * 8 + 8]
                     pc, bank = sm[0] | sm[1] << 8, sm[6]
                     t = name(top, bank, pc)
+                    if bystage:                     # (--lag --bystage: the lagging steps' samples by stage)
+                        t = 'stage ' + NAMES[min(sm[5], len(NAMES) - 1)]
+                    elif stage and NAMES[min(sm[5], len(NAMES) - 1)] != stage:
+                        continue
                     cnt[t] += 1
                     if only is None or t == only:
                         cl[name(loc, bank, pc)] += 1
@@ -86,9 +98,33 @@ if __name__ == '__main__':
                 s = ring[last * 8:last * 8 + 8]
                 pc, bank = s[0] | s[1] << 8, s[6]
                 t = name(top, bank, pc)
+                if heavy:                           # (the samples by step: a step ends when the stage number falls)
+                    if s[5] < pstage:
+                        if sum(1 for x in cur if x[2]) >= heavy:
+                            nheavy += 1
+                            for t2, l2, busy in cur:
+                                if busy:
+                                    cnt[t2] += 1
+                                    cl[l2] += 1
+                        cur = []
+                    pstage = s[5]
+                    if '--bystage' in sys.argv:
+                        t = 'stage ' + NAMES[min(s[5], len(NAMES) - 1)]
+                    busy = s[5] < 17 and not (s[5] == 16 and t == 'game_loop')    # (not the waits)
+                    if not stage or NAMES[min(s[5], len(NAMES) - 1)] == stage:
+                        cur.append((t, name(loc, bank, pc), busy))
+                    else:
+                        cur.append(('(other stages)', '(other stages)', busy))
+                    last = (last + 1) % 0x160
+                    continue
                 if inobj and s[4] >= 28:
                     last = (last + 1) % 0x160
                     continue
+                if stage and NAMES[min(s[5], len(NAMES) - 1)] != stage:
+                    last = (last + 1) % 0x160
+                    continue
+                if bystage:
+                    t = 'stage ' + NAMES[min(s[5], len(NAMES) - 1)]
                 if prog and (s[4] >= 28 or name(loc, *pr(prg, s[4])) != prog):
                     last = (last + 1) % 0x160
                     continue
@@ -100,6 +136,11 @@ if __name__ == '__main__':
                 last = (last + 1) % 0x160
     e.q()
     tot = sum(cnt.values())
+    if heavy:
+        print('%d steps of %d busy samples (%d lines) or more: %.1f samples a step' % (nheavy, heavy, heavy * 8.75, tot / max(1, nheavy)))
+        for t, c in (cl if '--loc' in sys.argv else cnt).most_common(None if '--all' in sys.argv else 45):
+            print('%-28s %5.1f%%  %6.1f lines a step' % (t, 100 * c / tot, c / max(1, nheavy) * 8.75))
+        sys.exit()
     print('%d samples (17.6 a frame)' % tot)
     for t, c in (cl if '--loc' in sys.argv or only else cnt).most_common(None if '--all' in sys.argv else 40):
         if lagm:

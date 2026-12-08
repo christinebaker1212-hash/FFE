@@ -364,7 +364,7 @@ obj_new:    ld c, a
             pop hl
             scf
             ret
-.got:       push de                         ; cleared (but +50..+78: obj2.s an_ent's table), then the program
+.got:       push de                         ; cleared (but +50..+79: obj2.s an_ent's table), then the program
             ld h, d
             ld l, e
             ld b, $50
@@ -373,10 +373,10 @@ obj_new:    ld c, a
             dec b
             jr nz, .c
             ld a, l
-            add a, $29
+            add a, $2A
             ld l, a
             xor a
-            ld b, 7
+            ld b, 6
 .c2:        ld [hl+], a
             dec b
             jr nz, .c2
@@ -505,26 +505,29 @@ ld_screen:  ld a, [ld_sy]
             or h
             ret z
             ld a, [hl+]                     ; count, first slot
-            ld [ld_n], a
+            ld b, a
             ld a, [hl+]
-            ld [ld_slot], a
-.e:         ld a, [ld_slot]                 ; LvlObjFlags & 5: loaded, or gone
             ld e, a
             ld d, high(LVLOBJF)
-            ld a, [de]
+.e:         ld a, [de]                      ; LvlObjFlags & 5: loaded, or gone (most of them: a short loop)
             and 5
             jr nz, .nx
-            push hl
-            call ld_entry
-            pop hl
-.nx:        ld de, 8
-            add hl, de
-            ld a, [ld_slot]
-            inc a
+            ld a, e
             ld [ld_slot], a
-            ld a, [ld_n]
-            dec a
-            ld [ld_n], a
+            push hl
+            push de
+            push bc
+            call ld_entry
+            pop bc
+            pop de
+            pop hl
+.nx:        ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .n2
+            inc h
+.n2:        inc e
+            dec b
             jr nz, .e
             ret
 ; one level object at HL (X, Y, always active, the entry's address), slot ld_slot

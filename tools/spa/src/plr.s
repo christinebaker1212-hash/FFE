@@ -3748,6 +3748,71 @@ land_speed: ld a, [P_XSP]
             ld [P_GSP + 1], a
             ret
 
+; SetCameraLimits' limits (the original's coordinates: X as cam_x, Y as the screen bottom's level Y
+; - 1, ncam_y)
+cam_lim:    ld a, [lim_en]
+            bit 0, a
+            jr z, .y
+            ld a, [cam_x]
+            ld l, a
+            ld a, [cam_x + 1]
+            ld h, a
+            ld a, [lim_x1]
+            ld e, a
+            ld a, [lim_x1 + 1]
+            ld d, a
+            call cps                        ; x < end, else end
+            jr c, .x0
+            ld h, d
+            ld l, e
+.x0:        ld a, [lim_x0]
+            ld e, a
+            ld a, [lim_x0 + 1]
+            ld d, a
+            call cps                        ; x >= start, else start
+            jr nc, .xs
+            ld h, d
+            ld l, e
+.xs:        ld a, l
+            ld [cam_x], a
+            ld a, h
+            ld [cam_x + 1], a
+.y:         ld a, [lim_en]
+            bit 1, a
+            ret z
+            call cam_ny                     ; HL = ncam_y
+            ld a, [lim_y1]
+            ld e, a
+            ld a, [lim_y1 + 1]
+            ld d, a
+            call cps
+            jr c, .y0
+            ld h, d
+            ld l, e
+.y0:        ld a, [lim_y0]
+            ld e, a
+            ld a, [lim_y0 + 1]
+            ld d, a
+            call cps
+            jr nc, .ys
+            ld h, d
+            ld l, e
+.ys:        ld d, h                         ; cam_y = height - 152 - ncam_y
+            ld e, l
+            ld a, [lv_h]
+            sub 152
+            ld l, a
+            ld a, [lv_h + 1]
+            sbc 0
+            ld h, a
+            ld a, l
+            sub e
+            ld [cam_y], a
+            ld a, h
+            sbc d
+            ld [cam_y + 1], a
+            ret
+
 ; ---- Death_Normal: up at 8, falling (gravity $80, at most $F00), in front of everything, no
 ; game.s's step. CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, carry when the
 ; player has fallen off the screen (sub_39C218: screen Y >= $B8)
