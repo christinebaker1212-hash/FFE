@@ -200,15 +200,18 @@ pr_get:     ld a, CODE10
             jp rd_byte
 ; ---- the prophecy as FF3 shows it (3A/8726-3A/8883): the screen NES blue ($02); each page's lines
 ; 16 pixels apart, each line hidden (ink blue), then faded in (ink $00 -> $10 -> $20 -> $30, a step
-; every 16 frames, on odd frames a step lower: FF3's flicker), then shown in light grey ($10) while
-; the next one fades in. Before the title (docs/gb-title-screen.md, owner 2026-12-02): A while a page
-; fades in shows all of it, A on a whole page fades it out (grey, then gone) and turns to the next - the
+; every 16 frames, on odd frames a step lower: FF3's flicker), then kept at that white while the next
+; one fades in (FF3 drops it to light grey $10; owner, 2026-12-08: kept at the brightest). Before the
+; title (docs/gb-title-screen.md, owner 2026-12-02): A while a page fades in shows all of it, A on a
+; whole page fades it out (light grey, grey, then gone) and turns to the next - the
 ; last: the title; START at any time: the title at once. The page waits for A. CGB palettes 4 / 5 / 6 =
 ; hidden / fading / shown, on the SquareSoft screen's blue; left all blue at the end (the title's slide
 ; begins on it: ttl.s; the menus bring their own palettes: ui.s u_open).
 PR_HID     = 4
 PR_FADE    = 5
 PR_DONE    = 6
+PR_INK     = $30                        ; the shown lines' ink: the white they faded in to (owner,
+                                        ;   2026-12-08: FF3 drops them to light grey $10)
 pr_prev    = xtr_k                      ; (the encounter transition's bytes: free at the title)
 pr_f       = xtr_k + 1
 pr_v       = xtr_k + 2
@@ -233,7 +236,7 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798; on through the ti
             ld [hl+], a
             dec b
             jr nz, .pb
-            ld a, $10
+            ld a, PR_INK
             ld hl, pal_sh + 8 * PR_DONE + 6
             call pr_set
             ld a, 1                         ; (uploaded by the V-Blank below, before the window shows:
@@ -315,7 +318,7 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798; on through the ti
             ld a, [m_dirty]                 ;   is back: the last page faded out with it)
             and a
             jr nz, .md
-            ld a, $10
+            ld a, PR_INK
             ld hl, pal_sh + 8 * PR_DONE + 6
             call pr_set
             xor a
@@ -324,7 +327,7 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798; on through the ti
             call pr_row
             call pr_fade
             jr c, .key
-            ld a, PR_DONE                   ; then shows in grey
+            ld a, PR_DONE                   ; then stays at that white (PR_INK)
             call pr_row
             ld hl, pr_k
             inc [hl]
@@ -349,7 +352,9 @@ tl_prophecy: ld a, 1                        ; song 1 (3A/8798; on through the ti
             cp [hl]
             jr nz, .al
             jr .wait
-.turn:      ld a, $00                       ; A on a whole page: grey, then gone (6 frames each)
+.turn:      ld a, $10                       ; A on a whole page: light grey, grey, then gone (the
+            call pr_out                     ;   fade-in's steps back down, 6 frames each)
+            ld a, $00
             call pr_out
             ld a, $02
             call pr_out

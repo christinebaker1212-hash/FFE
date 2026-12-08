@@ -305,6 +305,8 @@ FF3, 2026-12-08 (owner): parked ship / airship no longer shown every 16 tiles (8
 menus' colours; Minimum from the map works as FF3 (refused only on FF3's bit-5 maps); battle Magic list: Left / Right
 turn pages, opens on the first castable spell or, with Cursor: Remember, the last one used; battle commands' Cursor:
 Remember now carries over between turns. Release ROM sent. Details: `docs/ff3-native.md`.
+FF3, 2026-12-08 (later, owner): the intro's lines stay at the white they fade in to (FF3 dropped them to light grey);
+release ROM sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

@@ -1478,3 +1478,9 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   no further, Left back; Blind cast in round 1, round 2's A opens Magic on Blind; Cursor: Reset opens on Fight and
   the top spell.
 - build.py: bank 0's limit noted as $3E40 (water.s's fixed block; the assembler refuses overlaps), not $3E00.
+
+### 2026-12-08 (later), the intro's lines stay white (owner: "after the intro text fades in, it goes one color darker")
+- The prophecy before the title: each line fades in to white ($30) and then, as on the Famicom (3A/87E6), dropped to
+  light grey ($10) while the next line faded in. Now the shown lines keep the white (`title.s PR_INK`); A on a whole
+  page steps them down light grey, grey, then gone (it went grey, then gone). Checked in SameBoy: shown lines stay
+  (239, 239, 239) through the page; the page turn 156 -> 82 -> blue.
