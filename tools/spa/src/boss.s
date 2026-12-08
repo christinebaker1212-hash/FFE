@@ -560,7 +560,7 @@ ngp_3A0614: call o_ent
             call oset3
             ld hl, .run
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             call o_touch
             ret nc
@@ -1103,7 +1103,7 @@ boss0_dead: ld b, $02
             call os8
             ld hl, boss0_defeated
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 ; Boss0_Defeated: hops and falls with explosions every four frames; then its tile map and children
 ; gone, the escape
 boss0_defeated:
@@ -1396,7 +1396,7 @@ b0_hammer:  xor a
             call os16
             ld hl, .wt
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .wt:        ld a, $3B                       ; Boss0_HammerWt
             call pg8
             ld e, a
@@ -1713,7 +1713,7 @@ bo_escape:  xor a
             call os8
             ld hl, .e2
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .e2:        ld a, $3D
             call odec
             jr nz, .em
@@ -1732,7 +1732,7 @@ bo_escape:  xor a
             call os8
             ld hl, .e3
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .e3:        ld a, $3D
             call odec
             jr nz, .em
@@ -1747,7 +1747,7 @@ bo_escape:  xor a
             call oset
 .e4:        ld hl, .e5
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .e5:        call is_on_screen0
             jr nc, .em
             ld e, $14
@@ -1755,7 +1755,7 @@ bo_escape:  xor a
             call os8
             ld hl, .e6
             ld a, BOSSB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .e6:        ld a, $3D
             call odec
             jr nz, .em

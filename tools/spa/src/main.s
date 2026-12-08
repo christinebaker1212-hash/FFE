@@ -35,9 +35,9 @@ prof_o0:    dec l                           ; (HL = base + 1)
             ret
 #endif
 section bank 0, $0040
-            jp vbl_isr
-section bank 0, $0048
-            jp stat_isr
+            jp vbl_vec                      ; (RAM: jp vbl_isr / jp stat_isr, or a screen's per-line
+section bank 0, $0048                       ;   palette program: scr.s vec_init, hc_sw)
+            jp stat_vec
 section bank 0, $0050
 #if T_SAMP
             jp samp_isr

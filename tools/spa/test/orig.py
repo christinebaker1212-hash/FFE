@@ -1,8 +1,10 @@
 """The original (the owner's ROM in the NGPC emulator, build/ext/beetle-ngp-libretro through build/sbsh3) beside the
 port, the same input step by step: the player's state compared (position with its fractions, speeds, angle,
-flags, action) and, with --pic, pictures side by side.
+flags, action) and the camera and, with --pic, pictures side by side.
     python3 tools/spa/test/orig.py LEVEL SCRIPT [--rom build/spa.gbc] [--all] [--pic OUT.png EVERY] [--from STEP]
-    [--t0 N] [--off K]
+    [--t0 N] [--off K] [--objs A B RANGE]
+--objs: at the steps A..B, both games' objects within RANGE px of the player (the original's list from
+RootObj_Next; the port's slots in WRAM 4): routine, position with fractions, speeds, +20..+2F.
 SCRIPT: items N:keys, N game steps with the keys held (r l u d, a = jump, - none), e.g. "60:r 20:- 30:ra 100:r".
 LEVEL 0-12. A level other than 0: a scratch copy of the ROM in build/ (git-ignored) in which the level's start
 (sub_39E1AB) takes that number in place of the one it is given, so the title's START goes there.
@@ -21,6 +23,7 @@ CORE = os.path.join(ROOT, 'build', 'ext', 'beetle-ngp-libretro', 'mednafen_ngp_l
 NGC = os.path.join(ROOT, 'roms', 'spa.ngc')
 LVSET = 0x39E1AB - 0x200000                     # sub_39E1AB: LD A, (XIZ+0Ch) / LD (CurLevel), A
 PLAYER = 0x6708                                 # PlayerObject (the port's PL has the same offsets)
+CAMERA = 0x506C                                 # Plane2_PosX, Plane2_PosY (the port: obj.s scam_x, scam_y)
 LTIME = 0x67CC                                  # LevelTime: the level's steps (the port's lvl_time)
 # the fields compared: name, offset, bytes
 FIELDS = [('flags', 0x0B, 1), ('angle', 0x10, 1), ('x.f', 0x11, 1), ('x', 0x12, 2), ('sprfl', 0x14, 1), ('y.f', 0x15, 1),
@@ -37,7 +40,9 @@ class Orig:
             assert b[LVSET:LVSET + 3] == bytes.fromhex('8e0c21')
             b[LVSET:LVSET + 3] = bytes([0x21, level, 0])        # LD A, level / NOP
             rom = os.path.join(ROOT, 'build', 'spa_lv%d.ngc' % level)
-            open(rom, 'wb').write(b)
+            if not os.path.exists(rom) or open(rom, 'rb').read() != b:      # (not written again: runs side by side)
+                open(rom + '.tmp%d' % os.getpid(), 'wb').write(b)
+                os.replace(rom + '.tmp%d' % os.getpid(), rom)
         self.e = e = Emu(rom, core=CORE)
         e.f(600)
         e.f(4, 't')
@@ -84,7 +89,7 @@ class Orig:
 
 class Port:
     def __init__(self, rom, level=0, t0=120):
-        self.e, self.R = Emu(rom), ram(rom)
+        self.e, self.R, self.rom = Emu(rom), ram(rom), rom
         e, R = self.e, self.R
         e.start()
         e.P(0, R['cur_level'], '%02X' % ((level - 1) % 13))     # the level loaded anew (as same.py)
@@ -137,6 +142,51 @@ class Port:
         return e.r(0xC400, 0x50)                   # (defs.s PL)
 
 
+def objects(o, p, po, rng):
+    """both games' objects within rng px of the original's player, as lines"""
+    import bisect
+    import re
+    global _SYM
+    try:
+        _SYM
+    except NameError:
+        _SYM = {}
+        for l in open(p.rom[:-4] + '.sym'):
+            m = re.match(r'([0-9a-f]+):([0-9a-f]{4}) (\S+)', l)
+            if m:
+                _SYM.setdefault(int(m.group(1), 16), []).append((int(m.group(2), 16), m.group(3)))
+        for b in _SYM:
+            _SYM[b].sort()
+
+    def nm(b, a):
+        t = _SYM.get(b if a >= 0x4000 else 0, [])
+        i = bisect.bisect_right(t, (a, '~')) - 1
+        return t[i][1] if i >= 0 else '?'
+    px, py = val(po, 0x12, 2), val(po, 0x16, 2)
+    out = []
+    a, seen = int.from_bytes(o.mem(0x4020, 2), 'little'), set()     # RootObj_Next; +6: the next record
+    while a not in seen and 0x4026 <= a < 0x7000 and len(seen) < 80:
+        seen.add(a)
+        ob = o.mem(a, 0x50)
+        x, y = val(ob, 0x12, 2), val(ob, 0x16, 2)
+        if abs(x - px) < rng and abs(y - py) < rng:
+            out.append('   orig %04X %06X           x %d.%03d y %d.%03d xsp %d ysp %d  %s' % (
+                a, int.from_bytes(ob[0:4], 'little') & 0xFFFFFF, x, ob[0x11], y, ob[0x15], val(ob, 0x1A, 2),
+                val(ob, 0x1C, 2), ob[0x20:0x30].hex()))
+        a = int.from_bytes(ob[6:8], 'little')
+    ob = p.e.R(4, 0xD100, 28 * 0x80)                                # (defs.s OBJS: 28 slots of $80)
+    for i in range(28):
+        t = ob[i * 0x80:(i + 1) * 0x80]
+        if not (t[0] | t[1]):
+            continue
+        x, y = val(t, 0x12, 2), val(t, 0x16, 2)
+        if abs(x - px) < rng and abs(y - py) < rng:
+            out.append('   port %2d %-18s x %d.%03d y %d.%03d xsp %d ysp %d  %s' % (
+                i, nm(t[2], t[0] | t[1] << 8), x, t[0x11], y, t[0x15], val(t, 0x1A, 2), val(t, 0x1C, 2),
+                t[0x20:0x30].hex()))
+    return out
+
+
 def script(s):
     out = []
     for it in s.split():
@@ -159,6 +209,7 @@ if __name__ == '__main__':
     every = int(a[a.index('--pic') + 2]) if pic else 0
     t0 = int(a[a.index('--t0') + 1]) if '--t0' in a else 120
     off = int(a[a.index('--off') + 1]) if '--off' in a else 0
+    ob = [int(v) for v in a[a.index('--objs') + 1:a.index('--objs') + 4]] if '--objs' in a else None
     o, p = Orig(lv, t0), Port(rom, lv, t0 + off)
     ims, bad = [], 0
     lo, lp = o.time(), p.time()
@@ -174,12 +225,21 @@ if __name__ == '__main__':
             continue
         lo, lp = to, tp
         d = [f for f, of, ln in FIELDS if (val(po, of, ln) ^ val(pp, of, ln)) & MASK.get(f, 0xFFFF)]
+        co, cp = o.mem(CAMERA, 4), p.e.r(p.R['scam_x'], 4)   # the cameras (the port's in the original's terms)
+        if co != cp:
+            d.append('camera')
         if (d or '--all' in a) and n >= frm:
             bad += bool(d)
             if bad <= 40 or '--all' in a:
                 print('step %4d keys %-3s %s' % (n + 1, k or '-', '  '.join(
                     '%s %d/%d' % (f, val(po, of, ln), val(pp, of, ln)) for f, of, ln in FIELDS
-                    if f in d or ('--all' in a and f in ('x', 'y', 'gsp', 'xsp', 'ysp', 'angle')))))
+                    if f in d or ('--all' in a and f in ('x', 'y', 'gsp', 'xsp', 'ysp', 'angle'))) + (
+                    '  camera %d,%d/%d,%d' % (val(co, 0, 2), val(co, 2, 2), val(cp, 0, 2), val(cp, 2, 2))
+                    if 'camera' in d else '')))
+        if ob and ob[0] <= n + 1 <= ob[1]:
+            print('step %4d  player %d,%d / %d,%d' % (n + 1, val(po, 0x12, 2), val(po, 0x16, 2), val(pp, 0x12, 2),
+                                                     val(pp, 0x16, 2)))
+            print('\n'.join(objects(o, p, po, ob[2])))
         if pic and n % every == every - 1:
             from PIL import Image
             row = []

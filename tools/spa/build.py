@@ -652,6 +652,20 @@ def screen_data(sd, syms, bank, last):
             'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
             'scr_%s_op' % name if ob else 0))
         tabs.append('            db %d, %d' % (bank - 256, len(d['states'])))
+        hc = d.get('hc')                             # (a per-line palette program: scr.s hc_load)
+        if hc:
+            if used + len(hc) > 0x4000:
+                bank, used = bank + 1, 0
+            assert bank <= last, 'screen data banks'
+            out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
+            used += len(hc)
+            syms['SCR_%s_H' % name.upper()] = hc
+            out.append('scr_%s_h: incbin_bytes SCR_%s_H' % (name, name.upper()))
+            tabs.append('            dw scr_%s_h, %d' % (name, len(hc)))
+            tabs.append('            db %d' % (bank - 256))
+        else:
+            tabs.append('            dw 0, 0')
+            tabs.append('            db 0')
         if rv:                                       # (row variants: scr.s scr_grp)
             tabs.append('SCRR_%s:' % name.upper())
             for i, (r, mult, data) in enumerate(rv):

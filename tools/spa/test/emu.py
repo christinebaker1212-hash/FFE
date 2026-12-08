@@ -61,9 +61,10 @@ class Emu:
             pass
 
     def start(self, R=None, level=0):
-        """from power on to the first level in play (title: Start, menu: A); then to level `level` (0-12)"""
+        """from power on to the first level in play (PRESS "A" BUTTON: A, the menu's START: A); then to level
+        `level` (0-12)"""
         self.f(700)
-        self.f(4, 't')
+        self.f(4, 'a')
         self.f(200)
         self.f(4, 'a')
         self.f(200)

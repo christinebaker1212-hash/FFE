@@ -31,6 +31,14 @@ def tmap(rom, o):
     return [[rom.u16(o + 4 + 2 * (y * w + x)) for x in range(w)] for y in range(h)]
 
 
+# per-line palettes (build_hc; scr.s): the program's place in WRAM, the entry in fixed RAM, the exits
+# (scr.s hc_stub, copied to HC_RAM), the cycles of palette writes an H-Blank has room for
+HC_ORG, HC_VEC, HC_RAM = 0xD000, 0xC0A4, 0xC980
+HC_EXIT, HC_EXS = HC_RAM, HC_RAM + 6
+HC_FIRST = HC_ORG + 78                         # (the first H-Blank's piece)
+HC_W = 96                                      # (SameBoy: writes reach line drawing from about 118 on)
+
+
 class Composer:
     """one screen: the planes' pixels (12-bit colours, None = transparent) on a 160 x 152 canvas.
     Palette lines listed in anim (a highlight, a blend: their colours change at run time) tag their
@@ -241,6 +249,241 @@ class Composer:
         return dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=out_states[0],
                     states=out_states, rows=rows)
 
+    def build_hc(self, variants=(), rows=None, W=HC_W, snd_line=40, weights=None):
+        """as build(), with the BG palettes rewritten line by line (scr.s hc_*): 'hc' is the program,
+        an image for WRAM $D000: the 64 bytes of line 0's palettes, the BCPS index of the first
+        write, then a piece of code for each H-Blank that loads the colours the next line needs
+        (at most W cycles of writes: HC_W). Cells keep one palette number; what colours it holds
+        changes down the screen, so a cell can show more than four colours and the screen more
+        than 32: the NGPC's two planes and sprites, each with its own palette.
+          - a line of a cell with more than 4 colours: its least used merged into the nearest;
+          - the cells of a row share 8 palettes: a local search for the split with the smallest
+            error (per line the colours of a palette's cells, 4 kept);
+          - the palettes' 4 entries down the screen: a colour replaces the entry needed latest
+            again; loads go in the H-Blanks between the entry's last use and the colour's first,
+            earliest deadline first."""
+        from itertools import combinations
+        rows = rows or list(range(144))
+        canv = (self,) + tuple(variants)
+
+        def d0(a, b):
+            return sum((((a >> s) & 15) - ((b >> s) & 15)) ** 2 for s in (0, 4, 8))
+
+        def line4(seg):
+            cnt = Counter(seg)
+            if len(cnt) <= 4:
+                return seg
+            keep = min(combinations(sorted(cnt), 4), key=lambda k: sum(
+                n * min(d0(c, x) for x in k) for c, n in cnt.items() if c not in k))
+            m = {c: min(keep, key=lambda k: d0(c, k)) for c in cnt}
+            return tuple(m[c] for c in seg)
+        cells = [[[tuple(line4(tuple(cv.pixel(cx * 8 + x, rows[cy * 8 + y]) & 0xFFF for x in range(8)))
+                         for y in range(8)) for cx in range(20)] for cy in range(18)] for cv in canv]
+        memo = {}
+
+        def keep4(h):
+            if h not in memo:
+                cols = sorted(h, key=lambda cw: (-cw[1], cw[0]))
+                if len(cols) <= 4:
+                    memo[h] = (frozenset(c for c, _ in cols), 0)
+                else:
+                    memo[h] = min(((frozenset(k), sum(w * min(d0(c, x) for x in k) for c, w in cols
+                                                      if c not in k))
+                                   for k in combinations([c for c, _ in cols[:7]], 4)),
+                                  key=lambda r: (r[1], sorted(r[0])))
+            return memo[h]
+        need = [[frozenset()] * 144 for _ in range(8)]
+        slot_of = []
+        for cy in range(18):
+            wt = Counter()
+            for i, ck in enumerate(cells):
+                for k in ck[cy]:
+                    wt[k] += weights[i] if weights else 4 if i == 0 else 1
+            items = sorted(wt, key=lambda k: (-sum(len(set(r)) for r in k), k))
+            hist = {k: [Counter(r) for r in k] for k in items}
+            prev = [need[s][cy * 8 - 1] if cy else frozenset() for s in range(8)]
+
+            def lines(members):
+                out = []
+                for y in range(8):
+                    h = Counter()
+                    for k in members:
+                        for c, n in hist[k][y].items():
+                            h[c] += n * wt[k]
+                    out.append(keep4(frozenset(h.items())))
+                return out
+
+            def err(members, s):
+                ls = lines(members)
+                return sum(e for _, e in ls) + 30 * sum(len(ls[y][0] - prev[s]) for y in range(2))
+            mem, errs, asg = [[] for _ in range(8)], [0] * 8, {}
+            for k in items:
+                d, s = min((err(mem[s] + [k], s) - errs[s], s) for s in range(8))
+                mem[s].append(k)
+                errs[s] += d
+                asg[k] = s
+            for _ in range(6):
+                moved = False
+                for k in items:
+                    s0 = asg[k]
+                    m0 = [x for x in mem[s0] if x != k]
+                    e0 = err(m0, s0)
+                    d, s = min([(errs[s0] - e0, s0)] + [(err(mem[s] + [k], s) - errs[s], s)
+                                                         for s in range(8) if s != s0],
+                               key=lambda r: (r[0], r[1] != s0, r[1]))
+                    if s != s0:
+                        mem[s0], errs[s0] = m0, e0
+                        mem[s].append(k)
+                        errs[s] += d
+                        asg[k] = s
+                        moved = True
+                if not moved:
+                    break
+            for s in range(8):
+                for y, (kept, _) in enumerate(lines(mem[s])):
+                    need[s][cy * 8 + y] = kept
+            slot_of.append(asg)
+        # the entries down the screen
+        loads, init = [], [[0] * 4 for _ in range(8)]
+        for s in range(8):
+            ent, last, fresh = [None] * 4, [-1] * 4, [True] * 4
+
+            def nextuse(c, y):
+                return next((yy for yy in range(y, 144) if c in need[s][yy]), 999)
+            for y in range(144):
+                for c in sorted(need[s][y]):
+                    if c in ent:
+                        continue
+                    e = max((e for e in range(4) if ent[e] not in need[s][y]),
+                            key=lambda e: (1000 if ent[e] is None else nextuse(ent[e], y), -e))
+                    if fresh[e]:
+                        init[s][e] = c
+                    else:
+                        loads.append((y, last[e] + 1, s, e, c))
+                    ent[e], fresh[e] = c, False
+                for e in range(4):
+                    if ent[e] in need[s][y]:
+                        last[e] = y
+
+        def runs(sel):
+            a = sorted((4 * s + e, c) for _, _, s, e, c in sel)
+            out = []
+            for i, (ad, c) in enumerate(a):
+                if i and a[i - 1][0] == ad - 1:
+                    out[-1][1].append(c)
+                else:
+                    out.append((ad, [c]))
+            return out
+
+        def cost(sel):
+            return sum(5 + 6 * len(cs) for _, cs in runs(sel))
+        prog, pend, late = [[] for _ in range(145)], sorted(loads), 0
+        for b in range(1, 144):
+            sel, rest = [], []
+            for ld in pend:
+                if ld[1] <= b and cost(sel + [ld]) <= W:
+                    sel.append(ld)
+                else:
+                    rest.append(ld)
+            pend = rest
+            late += sum(1 for ld in pend if ld[0] <= b)
+            prog[b] = sel
+        state, cur = [], [r[:] for r in init]
+        for y in range(144):
+            for _, _, s, e, c in prog[y]:
+                cur[s][e] = c
+            state.append([r[:] for r in cur])
+        # tiles (deduplicated, left-right flips too), maps
+        tiles, tid, maps, wrong = [], {}, [], 0
+        for ci, ck in enumerate(cells):
+            mp, at = bytearray(), bytearray()
+            for cy in range(18):
+                for cx in range(20):
+                    k = ck[cy][cx]
+                    s = slot_of[cy][k]
+                    ix = []
+                    for y in range(8):
+                        pal = state[cy * 8 + y][s]
+                        r = []
+                        for c in k[y]:
+                            if c not in pal:
+                                wrong += ci == 0
+                                c = min(pal, key=lambda p: d0(p, c))
+                            r.append(pal.index(c))
+                        ix.append(tuple(r))
+                    ix = tuple(ix)
+                    fx = tuple(r[::-1] for r in ix)
+                    if ix in tid:
+                        n, fl = tid[ix], 0
+                    elif fx in tid:
+                        n, fl = tid[fx], 0x20
+                    else:
+                        n, fl = len(tiles), 0
+                        tid[ix] = n
+                        tiles.append(ix)
+                    assert n < 512, 'a screen has more than 512 tiles'
+                    mp.append(n & 255 ^ 0x80)
+                    at.append(s | (8 if n >= 256 else 0) | fl)
+            maps.append(bytes(mp) + bytes(at))
+        tb = bytearray()
+        for t in tiles:
+            for row in t:
+                tb += bytes([sum((v & 1) << (7 - x) for x, v in enumerate(row)),
+                             sum((v >> 1 & 1) << (7 - x) for x, v in enumerate(row))])
+        # the program
+        VEC = HC_VEC + 10                               # (the entry's jump operand: scr.s stat_vec)
+        img = bytearray(b''.join(struct.pack('<H', rgb555(c)) for p in init for c in p))
+        lb = [b for b in range(1, 144) if prog[b]]
+        img.append(0x80 | (runs(prog[lb[0]])[0][0] * 2 if lb else 0))
+        she = HC_ORG + len(img)                         # shared ends: the next piece's low byte in A
+        img += bytes([0xEA, VEC & 255, VEC >> 8, 0xC3, HC_EXIT & 255, HC_EXIT >> 8])
+        shp = HC_ORG + len(img)
+        img += bytes([0xEA, VEC & 255, VEC >> 8, 0xE1, 0xC3, HC_EXIT & 255, HC_EXIT >> 8])
+        V0, V1 = [VEC & 255, VEC >> 8], [(VEC + 1) & 255, (VEC + 1) >> 8]
+
+        def piece(b, n, far):
+            """the code of H-Blank b (the one before line b); n: the next piece's address"""
+            if b == 144:                                # (line 143's: nothing; the V-Blank starts over)
+                return bytes([0xC3, HC_EXIT & 255, HC_EXIT >> 8])
+            c, rs = bytearray(), runs(prog[b])
+            if rs:
+                c += bytes([0xE5, 0x21, 0x69, 0xFF])    # push hl / ld hl, rBCPD
+                for i, (ad, cs) in enumerate(rs):
+                    if i:
+                        c += bytes([0x3E, 0x80 | ad * 2, 0xE0, 0x68])
+                    for col in cs:
+                        v = rgb555(col)
+                        c += bytes([0x36, v & 255, 0x36, v >> 8])
+                nx = next((x for x in lb if x > b), None)
+                if nx:                                  # (the next writes' index: set here, out of
+                    c += bytes([0x3E, 0x80 | runs(prog[nx])[0][0] * 2, 0xE0, 0x68])   # their window)
+            if far or b == snd_line:
+                c += bytes([0x3E, n >> 8, 0xEA] + V1)
+            c += bytes([0x3E, n & 255])
+            if b == snd_line:                           # (the frame's sound after this one)
+                c += bytes([0xEA] + V0 + ([0xE1] if rs else []) + [0xC3, HC_EXS & 255, HC_EXS >> 8])
+            else:
+                t = shp if rs else she
+                c += bytes([0xC3, t & 255, t >> 8])
+            return bytes(c)
+        far = set()                                     # (pieces whose next one is in another page)
+        while True:
+            addr, pos = {}, HC_ORG + len(img)
+            for b in range(1, 145):
+                addr[b] = pos
+                pos += len(piece(b, 0, b in far))
+            new = far | {b for b in range(1, 144) if addr[b + 1] >> 8 != addr[b] >> 8}
+            if new == far:
+                break
+            far = new
+        assert addr[1] == HC_FIRST
+        for b in range(1, 145):
+            img += piece(b, addr.get(b + 1, 0), b in far)
+        assert len(img) <= 0x1000, 'a screen\'s palette program is over 4 KB'
+        pals = bytes(img[:64])
+        return dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=pals, states=[pals], rows=rows,
+                    hc=bytes(img), hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
+
     @staticmethod
     def _map(bg, keys, tiles, tid, mp, at):
         for key in keys:
@@ -364,7 +607,8 @@ def all_screens(rom):
     menus.sprite(SPR_ROOM, MENU_X, MENU_Y[2], 0x25F)
     cvs = var + [blank, press, menu, menus]
     rows = Composer.fit_rows(cvs)
-    out['title'] = var[0].build(variants=tuple(cvs[1:]), rows=rows)
+    out['title'] = var[0].build_hc(variants=tuple(cvs[1:]), rows=rows,       # (the picture's weights: the
+                                   weights=(1, 1, 1, 1, 3, 3, 3, 3))          #   text rows always show a text)
     tb, fr = obj_frames(rom, [SPR_CURSOR])
     out['title_obj'] = dict(tiles=tb, frames=fr, pals=obj_pal(rom, 0x78),
                             ys=[gby(rows, y) for y in MENU_Y])

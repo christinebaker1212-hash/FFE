@@ -219,6 +219,12 @@ work remaining, scope and plan. Commit and push it with the work.
   shimmering. NSI 1-2 and Secret Plant 1-2: identical to the NGPC over two 900-step input scripts.
   Next: the rest of the lag spots, then bosses 1-6 and the 1:1 audit (objects by zone, menus, UI, sound),
   each level checked with orig.py as its objects are finished.
+- **Owner (2026-12-08, later; binding order):** the single-step audit tabled; first the title screen (garbled
+  graphics, not 1:1), then level intros (title cards), outros (act results), level transitions, the camera after
+  an act; the physics "seem wrong" (to be looked at). Details: `docs/spa-plan.md` "Owner's priorities".
+  Done so far: per-line palettes for screens (`screens.py build_hc`, `scr.s hc_*`: the BG palettes rewritten in
+  every H-Blank by a program in WRAM 5, interrupts through RAM vectors `stat_vec` / `vbl_vec`), the title in
+  the NGPC's colours, PRESS "A" BUTTON with the copyright line, then the menu. Next: the ring animation, the demo.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

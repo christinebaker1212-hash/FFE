@@ -353,3 +353,50 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 3. Bosses 1-6. 4. Zone objects CC..LU. 5. Title cards, results, pause, game over / continue, intro, voice, demo.
 6. Special stages, Chaotic Space, ending. 7. Rooms (Trial, Duel, Puzzle), saves. 8. Player features (ring scatter,
    shield, invincibility, shoes, camera edge push), options in play. 9. Sound hookups, headroom, Lot Check, docs.
+
+## Owner's priorities (2026-12-08): title screen, level intros / outros / transitions, end-of-act camera
+The single-step audit is tabled (its open findings are listed below). Order: the title screen (garbled
+graphics, not 1:1), then title cards, act results and the change of level, the camera after an act, and the
+owner's remark that the physics seem wrong (measured identical to the NGPC with held inputs on four levels;
+the port samples the pad up to a frame early and shows each step a frame later: to be looked at).
+
+### Per-line palettes (screens.py `build_hc`, scr.s `hc_*`)
+The NGPC's title is two planes and sprites, each with its own palettes: 65 of its cells hold 5-8 colours and
+a row needs up to 13, so 8 palettes of 4 gave wrong colours ("garbled"). A screen can now carry a palette
+program: its 8 BG palettes are rewritten down the screen, in the H-Blanks.
+- Build: per row the cells are split over 8 palettes by a local search on the picture's error (per line, a
+  palette keeps the 4 colours its cells need there); each palette entry gets the colours it holds down the
+  screen (the entry needed latest again is replaced); the loads are placed in the H-Blanks between an entry's
+  last use and the colour's first need, earliest deadline first, at most `HC_W` (96) cycles of writes each.
+  The title: 344 loads, 439 tiles, 3.9 KB of program; about 1% of the pixels take a neighbouring colour
+  (the old build: the ring, Sonic's face and the islands in wrong colours).
+- The program is code: a piece per H-Blank (`ld [hl], n` on BCPD: 6 cycles a colour) that sets the next
+  piece's address. It runs from WRAM bank 5 (free until a level loads). The STAT interrupt (mode 0, every
+  line) enters through 12 bytes of RAM at `stat_vec` ($C0A4), the V-Blank through `vbl_vec` ($FF9B): in the
+  game they hold `jp stat_isr` / `jp vbl_isr` (4 cycles more per interrupt); with a program, `hc_ent` and the
+  V-Blank routine that writes line 0's palettes and starts over. The frame's sound runs after one of the
+  pieces, interrupts on. `dcopy` no longer holds interrupts (it sets the bank shadows first).
+- Timing checked in SameBoy with the strict checker (`SB_LCHK=1`: PAL-MODE3-W): writes reach line drawing
+  from a budget of about 118 on; 96 leaves room for a sprite on the line and a 6-cycle instruction.
+- The program runs while the screen shows whole (fade level 15); a fade or black uses the plain palettes.
+
+### The title's states (scr.s)
+SEGA screen -> (A / B: the menu at once, with the music) -> fade out -> the title animation (ShowTitleAnim:
+the ring's arrival, not here yet: its steps are counted off the 690) -> PRESS "A" BUTTON (the music, the
+copyright line, the words 10 steps on / off, Sonic's first frame 10 steps longer) -> A: the menu (START /
+GO TO ROOM, CONTINUE with a save). 690 steps without A, or 900 on the menu without a key: the demo (not
+here yet: the SEGA screen again).
+Next: the ring animation (ShowTitleAnim: planes scrolled in from -80, three sparkles, the ring's 6 frames,
+Sonic's jump in 6 frames with sprites, the palette fade to the title), the demo (DemoKeys), the SEGA voice.
+
+### Found by the single-step comparison (tabled)
+- 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through
+  into the new routine): `call obj_setprg` and on, in objs.s / boss.s (platforms, monitors' icons, badniks,
+  the boss's parts).
+- Not done: the original's object pool (30 records, a LIFO free list, records not cleared: a reused record
+  keeps stale fractions, which a Spiny's shot shows as a sub-pixel difference); children run in the step
+  that makes them (the original inserts them after their maker); Secret Plant 2's second Spiny fires a
+  straight shot the port lacks (loc_3D3A83); a flags difference in Secret Plant 2 at step 400; the death
+  sequence a step early.
+- Lag after these changes: period 31, level 0: 1 frame (step 224); was 0.
+

@@ -43,7 +43,7 @@ ngp_3A0514: call o_ent
             call os8
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             ld a, [P_Y]                     ; the player's Y in the span, now or before?
             ld c, a
@@ -166,7 +166,7 @@ ngp_39F7DA: call o_ent
             call os8
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             call o_idle
             ret c
@@ -251,7 +251,7 @@ ngp_3D459C: call o_ent
             call m_pal                      ; the item's palette into slot 1
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       ld a, $46                       ; the picture: icon 2 steps, screen 1 step
             call og8
             and a
@@ -522,7 +522,7 @@ m_remains:  call m_child
             call o_script
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       ld a, $12
             call og16
             ld a, [P_X]
@@ -601,7 +601,7 @@ m_icon:     call m_child
             call m_pal
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       ld a, $49
             call og8
             and a
@@ -739,7 +739,7 @@ ngp_39F9D8: call o_ent
             call o_set3
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             call o_idle
             ret c
@@ -940,7 +940,7 @@ ngp_3CE40E: ld e, $10
             call os8
             ld hl, .wait
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .wait:      call o_touch
             jr nc, .draw
             ld hl, 4
@@ -1144,7 +1144,7 @@ ngp_3A033A: call o_ent
             call os8
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             call o_anim
             ld a, $45
@@ -1659,7 +1659,7 @@ ngp_39FB34: call o_ent
             call os16
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             ld a, $42
             call og16
@@ -2331,7 +2331,7 @@ ngp_3CFB78: call o_ent
             jr nz, .next
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             ld a, [P_FL]
             bit 2, a
@@ -2597,7 +2597,7 @@ ngp_3D70D4: call o_ent
             call os8
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call obj_offkill
             ld a, $2E
             call ozf
@@ -2637,7 +2637,7 @@ ring_sparkle:
             call o_script
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call o_anim
             ret nc
             jp obj_kill
@@ -5852,7 +5852,7 @@ bd_go:
             call snd_play
             ld hl, .run
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .run:       call .fl
             call o_anim
             ret nc
@@ -5871,7 +5871,7 @@ bd_go:
             ld [hl], 20
             ld hl, .fly
             ld a, OBJB
-            jp obj_setprg
+            call obj_setprg             ; (and on into it, as the original)
 .fly:       call .fl
             ldh a, [oz]
             or $10

@@ -130,3 +130,7 @@ BW_LP      = BW_V + $40            ; the level's palettes K-7 (64)
 BW_L0      = BW_V + $80            ; the mirror's entries under the boss (4 bytes a cell: place, attribute,
                                    ;   tile; up to 58)
 BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up to 58)
+; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
+stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)
+vbl_vec    = $FF9B                 ; the V-Blank's: jp vbl_isr / the program's (3 bytes of HRAM)
+hc_sv      = $FF8F                 ; (the WRAM bank an H-Blank piece interrupted)
