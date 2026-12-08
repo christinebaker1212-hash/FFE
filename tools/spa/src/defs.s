@@ -60,6 +60,7 @@ CK8        = $C380                 ; (coll.s c_line: 16 tiles' collision lines, 
 RW         = 29                    ; the drawn region: columns cx .. cx + 28, rows cy .. cy + 26 (cx, cy:
 SC_DEF     = 1                     ; (view.s sc_late: the lines a long step may leave for the next)
 RQ_N       = 11                    ; ring.s redo4: the queue of squares to draw again
+RA_LATE    = 16                    ; ring.s ring_anim: the second frame's line from which the rings' next frame waits
 SC_LATE    = 30                    ; (view.s sc_late: lines a step may defer from here on)
 RH         = 27                    ;   the camera's cell - RM), a margin of RM cells round the screen
 RM         = 4                     ;   (the map shows up to two frames after it is drawn: view.s map_copy)

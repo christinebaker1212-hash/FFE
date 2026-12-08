@@ -237,7 +237,13 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
             ld [ra_n], a
             ld a, 3
             ldh [rSVBK], a
-            ld a, [ra_q]                    ; cells q, q + 4, ... (C), RSLOT + 2 q on by 8 (HL)
+            ld a, [ra_w]                    ; (the next frame waited a step, ra_late: now, before this step's
+            and a                           ;   quarter joins the list)
+            jr z, .nw
+            xor a
+            ld [ra_w], a
+            call .adv
+.nw:        ld a, [ra_q]                    ; cells q, q + 4, ... (C), RSLOT + 2 q on by 8 (HL)
             ld c, a
             add a, a
             ld l, a
@@ -288,13 +294,30 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
 .sd:        ld a, [ra_q]
             and a
             jr nz, .x
-            ld a, [ring_fr]                 ; the 4th step: the next frame, the list's tiles
+            ldh a, [vbl_last]               ; the 4th step: the next frame, the list's tiles. A game step that
+            ld b, a                         ;   is late already (RA_LATE lines into its second frame) leaves
+            ldh a, [vbl_cnt]                ;   them to the next one: the rings turn a step later, in time again
+            sub b                           ;   at the frame after
+            jr z, .now
+            ldh a, [rLY]
+            cp 144
+            jr nc, .now
+            cp RA_LATE
+            jr c, .now
+            ld a, 1
+            ld [ra_w], a
+            jr .x
+.now:       call .adv
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+.adv:       ld a, [ring_fr]
             inc a
             and 3
             ld [ring_fr], a
             ld a, [rp_n]
             and a
-            jr z, .x
+            ret z
             ld b, a
             ld hl, RPEND
 .u:         ld a, [hl+]
@@ -329,8 +352,6 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
             jr nz, .u
             xor a
             ld [rp_n], a
-.x:         ld a, 1
-            ldh [rSVBK], a
             ret
 ; ring cell t_rk placed with the slot it has (BC: slot low, attribute): its tile brought up to date
 ; when the animation went on without it (RFRM); BC, DE, HL kept
@@ -555,20 +576,34 @@ rq_run:     ld a, [rq_n]
             ldh [t_wy + 1], a
             call .four
             jr rq_run
-.four:      call cell_redo
-            ldh a, [t_wx]
-            add a, 1
-            ldh [t_wx], a
-            ldh a, [t_wx + 1]
-            adc a, 0
-            ldh [t_wx + 1], a
-            call cell_redo
+.four:      call row_redo2                  ; (the square: two rows of two cells)
             ldh a, [t_wy]
             add a, 1
             ldh [t_wy], a
             ldh a, [t_wy + 1]
             adc a, 0
             ldh [t_wy + 1], a
+; the two cells right from (t_wx, t_wy) drawn again (t_wx, t_wy kept): at once when both are in the drawn region
+row_redo2:  ldh a, [t_wx]                   ; dc0 <= x, x + 1 < dc0 + RW
+            ld hl, dc0
+            sub [hl]
+            ld c, a
+            ldh a, [t_wx + 1]
+            inc hl
+            sbc [hl]
+            jr nz, .one
+            ld a, c
+            cp RW - 1
+            jr nc, .one
+            ld b, 2
+            jp cell_redo.row
+.one:       call cell_redo                  ; (at the region's edge: each on its own)
+            ldh a, [t_wx]
+            add a, 1
+            ldh [t_wx], a
+            ldh a, [t_wx + 1]
+            adc a, 0
+            ldh [t_wx + 1], a
             call cell_redo
             ldh a, [t_wx]
             sub 1
@@ -576,7 +611,7 @@ rq_run:     ld a, [rq_n]
             ldh a, [t_wx + 1]
             sbc 0
             ldh [t_wx + 1], a
-            jp cell_redo
+            ret
 
 ; ---- the breakable walls' blocks (sub_3986F5 x 4): the 32 x 32 about (HL, DE) removed from plane 1
 ; (its four 16 x 16 bits set, the cells drawn again); object service (WRAM 4, the caller's bank back)
@@ -686,7 +721,8 @@ cell_redo:  ldh a, [t_wx]                   ; dc0 <= x < dc0 + RW, dr0 <= y < dr
             ld a, c
             cp RW
             ret nc
-            ldh a, [t_wy]
+            ld b, 1
+.row:       ldh a, [t_wy]                   ; (B cells of the row)
             ld hl, dr0
             sub [hl]
             ld c, a
@@ -705,8 +741,9 @@ cell_redo:  ldh a, [t_wx]                   ; dc0 <= x < dc0 + RW, dr0 <= y < dr
             ld [vy], a
             ldh a, [t_wy + 1]
             ld [vy + 1], a
+            ld a, b
+            ldh [t_rn], a
             ld a, 1
-            ld b, 1
             call line_out_n
             ldh a, [t_wx]
             push af
@@ -716,10 +753,11 @@ cell_redo:  ldh a, [t_wx]                   ; dc0 <= x < dc0 + RW, dr0 <= y < dr
             push af
             ldh a, [t_wy + 1]
             push af
-            ld a, 1
+            ldh a, [t_rn]
             call fetch_row_n
+            ldh a, [t_rn]
+            ld b, a
             ld a, 1
-            ld b, 1
             call line_put
             pop af
             ldh [t_wy + 1], a
@@ -788,6 +826,7 @@ rbw:        ds 2
 rings:      ds 2
 ring_fr:    ds 1
 ring_t:     ds 1
+ra_w:       ds 1                            ; (ring_anim: the steps the next frame has waited)
 
 section wram, $C492                 ; (after coll.s's variables; the level's RAM: cleared at each load)
 rq_n:       ds 1                            ; (redo4: the squares to draw again, cell x, y: 4 bytes each)
@@ -797,3 +836,4 @@ section hram, $FFE0
 t_rk:       ds 1
 t_wx:       ds 2
 t_wy:       ds 2
+t_rn:       ds 1                            ; (cell_redo: the cells of the row)
