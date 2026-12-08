@@ -215,15 +215,19 @@ the owner's ROM byte for byte.
 - **The levels' palette cycles (2026-12-08; the original's LvlInit_* palette objects, sub_39E892: waterfalls,
   the sea's glitter, lights):**
   - `rom.py pal_cycles(lv)` reads each level's init routine: (base palette id, [(steps, palette id)]) per
-    cycle; the NGPC changes the last palette line of each plane holding the base id (GetBGPalIDs).
+    cycle; the NGPC changes the last palette line of each plane holding the base id (GetBGPalIDs). Aerobase's
+    rocket flames (the timer object loc_3E3F68: a palette onto slot $22 every step, a 160-step pattern) are
+    read from that object's code as one more cycle, of 160 one-step states onto that slot.
   - `convert.py`: the colours that change carry a tag in their bits 12+ (`Level.cyc_tags`: cycle, the colour's
     values through the states) through the merge and the palette packing. `dist()` knows the tags (`TRAJ`): a
     cycling colour drawn still costs its mean distance over the states x `ANIM` (4); a still colour drawn with
-    a cycling one its worst state x `BLINK` (2); two cycling colours their mean distance state by state.
+    a cycling one its worst state x `BLINK` (2); two cycling colours their mean distance over the
+    cycle's time.
     `reduce4` keeps the four colours with the least error in a cell with tags. Rings over cycling colours: the
     ring's pixels weigh `RING_C` (3) more there and the packing starts with a palette made for those cells (a
     ring keeps its gold; its cell's water may stand still).
-  - `build.py`: per cycle the BG palette entries the tags ended up in, state by state (level header $900; all
+  - `build.py`: per cycle its states (steps, palette number) and, palette by palette, the BG palette entries
+    the tags ended up in (level header $900; all
     levels' in bank 2 `BGC_TAB`). `src/bgc.s` (bank 2): `bgc_tick` each step (through `b2_step`, with the ring
     animation's far call), `bgc_vbl` in the step's V-Blank writes the entries of the cycles that changed
     (`game.s bgc_go`: not behind the level's black start). With a boss shown the palettes 4-7 are the boss's:
