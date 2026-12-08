@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-06: FF3 continuous sweep, one game New Game to THE END)
+# GB port status (last updated 2026-12-08: FF3 owner fixes - vehicles, spell icons, battle Magic list)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -300,6 +300,11 @@ were / was" by each item's class (`chestgr.py`). Release ROM sent. Details: `doc
 FF3, 2026-12-07 (owner): one target or all as FF3 (32/9C34): Left past the furthest monster all monsters, Right on a
 member all members (refused for single-target actions), a hand on every target (five or more monsters: FF3's halves
 on alternate frames); a refused switch no longer leaves garbage targets. Release ROM sent. Details: `docs/ff3-native.md`.
+FF3, 2026-12-08 (owner): parked ship / airship no longer shown every 16 tiles (8-bit screen position wrapped:
+`veh.s veh_near`); spell icons in the dialogue lines that name spells (`text.py SPELL_ICONS`), icons in the box in the
+menus' colours; Minimum from the map works as FF3 (refused only on FF3's bit-5 maps); battle Magic list: Left / Right
+turn pages, opens on the first castable spell or, with Cursor: Remember, the last one used; battle commands' Cursor:
+Remember now carries over between turns. Release ROM sent. Details: `docs/ff3-native.md`.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 

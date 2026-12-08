@@ -524,7 +524,8 @@ tw_page9:   ld a, [wp_on]                   ; (the box's colour and gradient: ui
             jr z, .d0
             inc a
 .d0:        push af
-            ld a, 1
+            ld a, [win_dirty]               ; (t_putc may have asked for the attributes too: an
+            or 1                            ;   icon's cell, bit 1)
             ld [win_dirty], a
             pop af
             ret

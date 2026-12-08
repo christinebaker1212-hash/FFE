@@ -119,9 +119,8 @@ bmagic_menu: ld a, [W7 + $7ED8]
             cp $18
             jr nz, .cj
             xor a
-            ld [MG_ROW], a
             ld [BZ + $25], a
-            ld [MG_COL], a
+            call bmg_mem                    ; (A = 0: the hand's first place, MG_ROW / MG_COL)
             call tall_open
             call bmg_draw
             call tall_show
@@ -147,13 +146,10 @@ bmagic_menu: ld a, [W7 + $7ED8]
             jr z, .left
             cp $10
             jr nz, .in
-            call .nextlv                    ; right: the next level down
-            jr .l
-.left:      ld a, [MG_ROW]
-            and a
-            jr z, .l
-            dec a
-            ld [MG_ROW], a
+            ld a, $80                       ; right / left: the page after / before (bmg_mem;
+            jr .pm                          ;   owner: quick to swap through the levels)
+.left:      ld a, $81
+.pm:        call bmg_mem
             jr .l
 .down:      ld a, [MG_COL]
             cp 2
@@ -262,7 +258,10 @@ bmagic_menu: ld a, [W7 + $7ED8]
             cp 1
             jr z, .err
             jr .b                           ; (cancelled)
-.set:       ld a, [bmg_id]
+.set:       ld a, [bmg_id]                  ; (remembered for Config's Cursor: Remember)
+            inc a
+            call bmg_mem
+            ld a, [bmg_id]
             add a, $C8
             push af
             ld a, [BZ + $52]
@@ -616,3 +615,4 @@ bmg_num:     ld b, $80
 section wram, $DF20
 bmg_shown:   ds $18              ; (WRAM bank 3, FF3's unused $7F20-)
 bmg_id:     ds 1
+bmg_last:   ds 4                ; the members' last spells + 1 (0: none; kept between battles)

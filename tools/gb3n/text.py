@@ -238,8 +238,57 @@ def pages(paras, width=GB_W, lines=GB_LINES):
     return out
 
 
-def gb_string(text):
-    """the NES text -> GB pages (encoded)"""
+# the dialogue lines that name a spell as a spell: its icon before the name, as the menus and the chest
+# messages show it (the Famicom's dialogue has none: its font had no room for icons in text). The icon
+# byte is the name's own from the names table (text.item_name); (table, id) -> [(name, occurrences or
+# None = every one)]. Bahamut / Leviathan as beings are left alone.
+SPELL_ICONS = {
+    ('t8000', 49): [('Teleport', None)],
+    ('t8000', 145): [('Catastrophe', None)],
+    ('t8000', 146): [('Leviathan', [1])],            # ("Got the summon magic Leviathan!", not the speaker)
+    ('t8000', 167): [('Minimum', None)],
+    ('t8000', 181): [('Minimum', None)],
+    ('t8400', 11): [('Cure', None)],
+    ('t8400', 59): [('Cure', None)],
+    ('t8400', 80): [('Minimum', None)],
+    ('t8400', 83): [('Aero', None)],
+    ('t8400', 106): [('Sightro', None)],
+    ('t8400', 179): [('Toad', None)],
+    ('t8400', 214): [('Minimum', None)],
+    ('t8600', 37): [('Teleport', None)],
+}
+
+
+def spell_icon(rom, name):
+    """'[XX]' for a spell's name (the names table's icon byte), from the user's ROM"""
+    for i in range(0xC8, 0x100):
+        n = decode(item_name(rom, i))
+        m = re.match(r'\[([0-9A-F]{2})\](.*)$', n)
+        if m and m.group(2) == name: return '[%s]' % m.group(1)
+    raise ValueError('no spell called %r' % name)
+
+
+def add_icons(paras, rom, marks):
+    """the icons of SPELL_ICONS into the paragraphs (whole words; the counts are checked)"""
+    out = list(paras)
+    for name, which in marks:
+        ic = spell_icon(rom, name); k = 0; done = 0
+        pat = re.compile(r'(?<![\w\]])' + re.escape(name) + r'\b')
+        for j, p in enumerate(out):
+            def sub(m):
+                nonlocal k, done
+                hit = which is None or k in which; k += 1
+                if hit: done += 1; return ic + m.group(0)
+                return m.group(0)
+            out[j] = pat.sub(sub, p)
+        want = k if which is None else len(which)
+        if done != want or done == 0:
+            raise ValueError('spell icon %r: %d of %d placed' % (name, done, want))
+    return out
+
+
+def gb_string(text, rom=None, marks=None):
+    """the NES text -> GB pages (encoded); marks: SPELL_ICONS' list for this string"""
     if not text: return b''
     one_row = text.startswith('{0E}')
     if one_row: text = text[4:]
@@ -247,6 +296,7 @@ def gb_string(text):
     if re.search(r'\{1[4-7]:', text):
         return encode(text)
     paras = paragraphs_simple(text, MENU_W if one_row else NES_W)
+    if marks: paras = add_icons(paras, rom, marks)
     return encode('\f'.join('\n'.join(p) for p in pages(paras)))
 
 
@@ -289,7 +339,7 @@ def pack(rom, bank0):
             if name == 't8200' and i in chestgr.CHEST_TEXT:   # (the chest messages: chestgr.py)
                 s = encode(chestgr.CHEST_TEXT[i]) + b'\0'
             else:
-                s = gb_string(decode(raw_string(rom, name, i))) + b'\0'
+                s = gb_string(decode(raw_string(rom, name, i)), rom, SPELL_ICONS.get((name, i))) + b'\0'
             if a + len(s) > 0x4000:
                 b += 1; a = 0; banks[b] = bytearray(0x4000)
             banks[b][a:a + len(s)] = s

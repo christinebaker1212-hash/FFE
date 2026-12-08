@@ -543,7 +543,7 @@ def engine_src(rom=None):
     cs = [[xcalls(c, bank) for c, _ in ss] for (bank, _), ss in zip(bb, srcs)]
     codes.insert(len(MODULES), ''.join(
         '%s__f: rst $30\n db %d\n dw %s\n' % (n, b, n) for n, b in sorted(used.items())) +   # (main.s rst_far)
-        'bank0_end:\n')                 # (bank 0's code ends here: free up to $3E00)
+        'bank0_end:\n')                 # (bank 0's code ends here: free up to $3E40, water.s; the assembler refuses overlaps)
     for (bank, _), c1, ss in zip(bb, cs, srcs):
         codes.append('section bank %d, $4000' % bank)
         for c, (_, r) in zip(c1, ss):

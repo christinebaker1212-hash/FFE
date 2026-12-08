@@ -652,12 +652,12 @@ b_back:     ld a, [BZ + $52]
 ; a command was taken, 0 = back (B on a later member)
 cmd_input:  call bv_wait                    ; (the hand once the window's words show)
             ld a, [opt_curm]                ; (Config's Cursor: Remember starts on the command the
-            and a                           ;   member chose last, $7AC3 + member; Reset on Fight)
-            jr nz, .c0
+            and a                           ;   member chose last, cmd_last + member - FF3 clears
+            jr nz, .c0                      ;   its own $7AC3 every turn; Reset on Fight)
             ld a, [BZ + $52]
             ld e, a
             ld d, 0
-            ld hl, W7 + $7AC3
+            ld hl, cmd_last
             add hl, de
             ld a, [hl]
             cp 4
@@ -725,6 +725,9 @@ cmd_input:  call bv_wait                    ; (the hand once the window's words 
             ld c, a
             ld b, 0
             ld hl, W7 + $7AC3
+            add hl, bc
+            ld [hl], e
+            ld hl, cmd_last
             add hl, bc
             ld [hl], e
             ld hl, W7 + $7400
@@ -1910,6 +1913,9 @@ btl_new:    ds 1
 btl_tgt:    ds 1
 btl_px:     ds 1
 btl_py:     ds 1
+section wram, $DF51                         ; (WRAM 3: free after btlitem.s's it_col0)
+cmd_last:   ds 4                            ; the members' last commands (Cursor: Remember; kept
+                                            ;   between turns and battles)
 section wram, $DF55                         ; (WRAM 3: after btlmsg.s's)
 btl_tw:     ds 1                            ; the target's window on, the target it shows
 btl_tws:    ds 1

@@ -599,6 +599,86 @@ act_defend: ld a, $3E
             ld [hl], a
             ret
 
+; ---- the battle Magic list's hand (btlmagm.s; here for the room, owner 2026-12-08). A = 0: its first place:
+; with Config's Cursor on Remember the member's last spell if it is still on the list, else the first spell
+; the job can cast from the highest level down (row 0 is the highest level with MP, which may hold none),
+; none at all the top (MG_ROW / MG_COL: BZ + $24 / $26). A = 1-$38: remember spell A - 1 for the member ($52). A = $80 / $81: the page
+; after / before (two levels a page), the same place; on the last page only if it holds a level
+bmg_mem:    and a
+            jr z, .start
+            bit 7, a
+            jr nz, .page
+            ld b, a
+            ld a, [BZ + $52]
+            ld e, a
+            ld d, 0
+            ld hl, bmg_last
+            add hl, de
+            ld [hl], b
+            ret
+.page:      rra
+            ld a, [BZ + $24]
+            jr c, .back
+            ld hl, BZ + $46                 ; (the last row)
+            ld b, a
+            or 1
+            cp [hl]                         ; (no row after this page)
+            ret nc
+            ld a, b
+            add a, 2
+            cp [hl]
+            jr c, .set
+            ld a, [hl]
+            jr .set
+.back:      sub 2
+            ret c
+.set:       ld [BZ + $24], a
+            ret
+.start:     ld a, [opt_curm]
+            and a
+            jr nz, .first
+            ld a, [BZ + $52]
+            ld e, a
+            ld d, 0
+            ld hl, bmg_last
+            add hl, de
+            ld a, [hl]
+            and a
+            jr z, .first
+            dec a
+            ld b, a
+            ld hl, W7 + $7400
+            ld c, 0
+.f:         ld a, [hl+]
+            cp b
+            jr z, .at
+            inc c
+            ld a, c
+            cp $18
+            jr nz, .f
+.first:     ld hl, W7 + $7400
+            ld c, 0
+.g:         ld a, [hl+]
+            cp $FF
+            jr nz, .at
+            inc c
+            ld a, c
+            cp $18
+            jr nz, .g
+            ld c, 0
+.at:        ld b, 0                         ; C = 3 row + column
+.d:         ld a, c
+            cp 3
+            jr c, .e
+            sub 3
+            ld c, a
+            inc b
+            jr .d
+.e:         ld [BZ + $26], a
+            ld a, b
+            ld [BZ + $24], a
+            ret
+
 section wram, $DF70
 btl_atk:    ds 1
 qs_x:       ds 1

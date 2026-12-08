@@ -1444,3 +1444,37 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   switch left garbage targets; it now keeps them on the stack, as FF3's PHA / PLA.
 - Checked in SameBoy (a Red Mage with every spell, forced battles 0 and 3): Fira left past the last goblin to All
   and back, right to a member and to all members and back; Break and Fight refusing both; six monsters alternating.
+
+### 2026-12-08, Minimum, a stray ship / airship, battle Magic list (owner)
+- **Ship / airship shown every 16 tiles** (owner: "showing the ship or Airship every x amount of tiles"): the parked
+  vehicles' screen position was taken from the tile difference times 16 in 8 bits, so a vehicle 16, 32, ... tiles
+  away in either direction came round onto the screen (the airship parked at (44, 125) showed at (44, 61)). Now a
+  parked ship / airship / Nautilus / Invincible is drawn only within 8 tiles of the party (`veh.s veh_near`, the
+  difference taken mod 256 so the world maps' wrap is kept); the Invincible kept its own check that its anchor tile
+  is on the screen. Checked in SameBoy with the vehicles poked 2 and 16 tiles from the party: the release before
+  showed the ghosts, this build shows only the real ones.
+- **Minimum from the map**: casting works as FF3's field magic (3C/9ABF -> 9AA5): it toggles Mini on one member or
+  all, refused with "Can't change size." only on the maps whose flags byte ($53, 39/BC00 / 39/BD00) has bit 5 set
+  (Tozus and its back passage among them: there the party must stay small), and never on a world map. Tested on a
+  world map (one member, all, and back). Nothing found to fix; the owner is asked where it failed.
+- **Spell icons in dialogue** (owner: "Minimum does not have the proper icon"): the lines that name a spell as a
+  spell now show its icon before the name, as the menus and the chest messages do: "Got [white]Minimum from Desch.",
+  "Received the magic [white]Toad!", "Got the summon magic [summon]Catastrophe!", ... (`text.py SPELL_ICONS`: 13
+  strings; the icon byte is the name's own from FF3's names table; every placement counted at build time). The
+  Famicom's dialogue has no icons (checked in the Japanese ROM). Bahamut / Leviathan as beings are left alone.
+- **Icons in the dialogue box drawn in the menus' colours**: FF3's icon tiles $70-$75 (ring, star, summon, white,
+  black) took the letters' palette DG_Q, whose colour 1 is the letters' shadow (the summon orb came out navy); a cell
+  printed with an icon now takes the frame's palette (black, grey, the gradient, white), as in the menus (`text.s
+  t_putc`). Found with it: the page drawer (`wipe.s`) set `win_dirty` to 1, dropping the attributes' bit, so
+  attribute changes made while a page was typed never reached the screen; it now ORs.
+- **Battle Magic list** (owner: "easier to swap through ... start at the highest level achieved, or if cursor memory
+  is on, at the last Magic you used. Left and right should quickly jump to the next pages"): Left / Right turn the
+  page (two levels), keeping the place (`btlact.s bmg_mem`, called from `btlmagm.s`; bank 110 had no room); the list
+  opens on the first spell the job can cast from the highest level down (FF3's top row is the highest level with
+  MP, which can hold no spells), or with Config's Cursor on Remember on the member's last spell (`bmg_last`, kept
+  between battles). Found with it: the battle commands' Cursor: Remember never carried over to the next turn (it
+  read FF3's $7AC3, which FF3 clears at every turn's start); it now has its own `cmd_last`. Checked in SameBoy: a
+  Red Mage with only Lv1 spells opens on Fire (Lv8 empty); with every spell opens on Lv4's Break, Right to Lv2 and
+  no further, Left back; Blind cast in round 1, round 2's A opens Magic on Blind; Cursor: Reset opens on Fight and
+  the top spell.
+- build.py: bank 0's limit noted as $3E40 (water.s's fixed block; the assembler refuses overlaps), not $3E00.

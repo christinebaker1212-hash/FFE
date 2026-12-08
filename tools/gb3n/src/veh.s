@@ -608,11 +608,8 @@ veh_late0:  call inv_parked
 veh_shad:   cp 4                            ; (3E/D93C: the airships' shadow)
             call nc, veh_sh
 veh_parked: ld hl, oam_buf + 4 * 36
-            ld a, $F0
-            ld [hl], a
-            ld [oam_buf + 4 * 37], a
-            ld [oam_buf + 4 * 38], a
-            ld [oam_buf + 4 * 39], a
+            ld b, 4
+            call veh_hide
             ldh a, [is_world]
             and a
             ret z
@@ -665,6 +662,8 @@ veh_parked: ld hl, oam_buf + 4 * 36
 .draw:      ld hl, GS + $01
 .drawh:     ld [veh_off8], a
             push de
+            call veh_near
+            jr nc, .off
             ld a, [hl+]                     ; on screen: (tile x 16 - SCX), (tile y 16 - SCY)
             swap a
             and $F0
@@ -701,6 +700,33 @@ veh_parked: ld hl, oam_buf + 4 * 36
             cp b
             ret
 
+; B sprites from HL hidden
+veh_hide:   ld [hl], $F0
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            dec b
+            jr nz, veh_hide
+            ret
+; carry if the vehicle's tile ([HL] x, [HL + 1] y) is within 8 tiles of the party's: the screen
+; position below is taken mod 256 pixels, which would show the vehicle again every 16 tiles
+veh_near:   inc hl
+            ld a, [py]
+            ld b, a
+            ld a, [hl-]
+            sub b
+            add a, 8
+            cp 17
+            ret nc
+            ld a, [px]
+            ld b, a
+            ld a, [hl]
+            sub b
+            add a, 8
+            cp 17
+            ret
+
 ; 3E/D666 the parked Invincible (not while aboard): at ($6005, $6006 - 1) on world $6007, frame
 ; (frames & $10) x 2
 inv_parked: ldh a, [is_world]                 ; (world maps: OAM 8-31 cleared first; 4-7
@@ -708,16 +734,7 @@ inv_parked: ldh a, [is_world]                 ; (world maps: OAM 8-31 cleared fi
             ret z
             ld hl, oam_buf + 4 * 8
             ld b, 24
-.c:         ld [hl], $F0
-            inc hl
-            inc hl
-            inc hl
-            inc hl
-            dec b
-            jr nz, .c
-            ldh a, [is_world]
-            and a
-            ret z
+            call veh_hide
             ld a, [VEH]
             cp 7
             ret z
@@ -729,6 +746,9 @@ inv_parked: ldh a, [is_world]                 ; (world maps: OAM 8-31 cleared fi
             ld a, [cur_world]
             cp b
             ret nz
+            ld hl, GS + $05
+            call veh_near
+            ret nc
             ld a, [GS + $05]
             swap a
             and $F0

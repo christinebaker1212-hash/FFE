@@ -344,7 +344,21 @@ t_putc:     ld b, a
             jr c, .p
             ld b, $FF
 .p:         ld [hl], b
-            ld hl, t_col
+            inc h                           ; (win_attr = win_buf + $100)
+            ld a, b
+            sub $70
+            cp 6
+            ld a, [win_attr]                ; FF3's icons $70-$75 (spell / item names): the frame's
+            jr c, .ic                       ;   palette, the menus' icon colours; the rest DG_Q
+            and $F8
+            or DG_Q
+.ic:        cp [hl]
+            jr z, .s
+            ld [hl], a
+            ld a, [win_dirty]
+            or 2
+            ld [win_dirty], a
+.s:         ld hl, t_col
             inc [hl]
             ret
 
