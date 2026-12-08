@@ -208,7 +208,9 @@ game_loop:  call wait_vbl
             call prof_mk
             call ring_coll
             call prof_mk
-            call ring_anim
+            ld hl, ring_anim                ; (ring.s, bank 2)
+            ld a, 2
+            call far_call
             call prof_mk
             call time_tick
             call prof_mk
@@ -217,7 +219,9 @@ game_loop:  call wait_vbl
             ld a, [lvl_state]               ; the act cleared (sub_39EA85: 4): the next level
             cp 4
             jr z, .clear
-            call death_chk
+            ld hl, death_chk                ; (plr.s)
+            ld a, 1
+            call far_call
             jr c, .next
             call scroll_cells
             call bo_step
@@ -454,61 +458,6 @@ time_tick:  ld a, [death]
             ret nz
             inc hl
             inc [hl]
-            ret
-
-; CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, carry when the
-; player has fallen off the screen (sub_39C218: screen Y >= $B8)
-death_chk:  ld a, [death]
-            and a
-            jr nz, .dead
-            ld a, [P_Y + 1]
-            bit 7, a
-            jr nz, .die
-            and a
-            ret nz
-            ld a, [P_Y]
-            cp 64
-            ret nc
-.die:       ld hl, $87                      ; (CheckDeathPit: Death)
-            call snd_play
-            ld a, 1
-            ld [death], a
-            call bank_plr
-            call p_death
-            jp bank0x
-.dead:      ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y
-            ld l, a
-            ld a, [lv_h + 1]
-            ld h, a
-            dec hl
-            ld a, [P_Y]
-            ld e, a
-            ld a, [P_Y + 1]
-            ld d, a
-            ld a, l
-            sub e
-            ld l, a
-            ld a, h
-            sbc d
-            ld h, a
-            ld a, [cam_y]
-            ld e, a
-            ld a, [cam_y + 1]
-            ld d, a
-            ld a, l
-            sub e
-            ld l, a
-            ld a, h
-            sbc d
-            ld h, a
-            bit 7, h
-            ret nz                          ; (above the screen)
-            ld de, $B8 - 8                  ; (the NGPC screen is 8 lines taller)
-            ld a, l
-            sub e
-            ld a, h
-            sbc d
-            ccf
             ret
 
 ; the player's bank mapped (hbank: the bank-0 services give it back)

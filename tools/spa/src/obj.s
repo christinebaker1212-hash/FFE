@@ -364,14 +364,22 @@ obj_new:    ld c, a
             pop hl
             scf
             ret
-.got:       push de                         ; cleared, then the program
+.got:       push de                         ; cleared (but +50..+78: obj2.s an_ent's table), then the program
             ld h, d
             ld l, e
-            ld b, $80
+            ld b, $50
             xor a
 .c:         ld [hl+], a
             dec b
             jr nz, .c
+            ld a, l
+            add a, $29
+            ld l, a
+            xor a
+            ld b, 7
+.c2:        ld [hl+], a
+            dec b
+            jr nz, .c2
             pop de
             pop hl
             ld a, l

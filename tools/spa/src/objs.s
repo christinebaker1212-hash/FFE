@@ -1957,6 +1957,158 @@ code_find_b:
             add hl, de
             jr .l
 
+; obj2.s an_keep: the frame kept: B = the kind; the place: an_k
+an_keep_b:  ld a, b
+            push af
+            ld a, [an_k]
+            ld c, a
+            ld a, [an_k + 1]
+            ld b, a
+            call an_ent
+            ld a, c
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            ld a, [an_k + 2]
+            ld [hl+], a
+            pop af
+            ld c, a
+            ld [hl+], a
+            ld a, [AN_CMD + 1]              ; (the wait: both commands have it there)
+            ld [hl+], a
+            ld a, [an_wd]
+            ld [hl+], a
+            push hl
+            ld de, AN_CMD                   ; (01: the command itself)
+            ld b, 6
+            bit 7, c
+            jr nz, .c
+            ld de, an_rb                    ; (the sprite commands noted)
+            ld a, c
+            dec a
+            ld b, a
+            add a, a
+            add a, b
+            add a, a
+            ld b, a
+.c:         ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .c
+            pop hl
+            push hl
+            ld a, [an_wd]
+            and a
+            jr z, .nw
+            ld b, a
+            ld a, l
+            add a, 18
+            ld l, a
+            ld a, [an_wn]
+            ld [hl+], a
+            ld de, an_wb
+.w:         ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .w
+.nw:        pop hl                          ; the pieces' reach (+37): the largest offsets either way
+            ld de, 0                        ; (D: X, E: Y)
+            bit 7, c
+            jr nz, .rs                      ; (01: at the object's place)
+            dec c
+.r:         ld a, [hl]
+            cp 4
+            jr nz, .rn                      ; (0E: no offset)
+            push hl
+            inc l
+            inc l
+            inc l
+            inc l
+            ld a, [hl+]
+            call .abs
+            cp d
+            jr c, .rx
+            ld d, a
+.rx:        ld a, [hl]
+            call .abs
+            cp e
+            jr c, .ry
+            ld e, a
+.ry:        pop hl
+.rn:        ld a, l
+            add a, 6
+            ld l, a
+            dec c
+            jr nz, .r
+.rs:        ld a, l                         ; (HL: +6 + 6 x pieces -> +37)
+            and $80
+            or $75
+            ld l, a
+            ld a, d
+            cp 112
+            jr nc, .none
+            ld a, e
+            cp 120
+            jr nc, .none
+            ld a, d
+            add a, 64
+            ld [hl+], a
+            ld a, d
+            add a, a
+            add a, 32
+            ld [hl+], a
+            ld a, e
+            add a, 64
+            ld [hl+], a
+            ld a, e
+            add a, a
+            add a, 16
+            ld [hl], a
+            ret
+.none:      ld [hl], 0
+            ret
+.abs:       bit 7, a
+            ret z
+            cpl
+            inc a
+            ret
+
+; obj2.s an_cp: a write to the object (B bytes) noted for an_keep: up to two, before any sprite
+an_note_b:  ld a, [an_rec]
+            and a
+            jr nz, .bad
+            ld hl, an_wn
+            ld a, [hl]
+            cp 2
+            jr nc, .bad
+            inc [hl]
+            ld hl, an_wd
+            ld e, [hl]
+            ld a, b
+            add a, 2
+            add a, e
+            ld [hl], a
+            ld a, e
+            add a, low(an_wb)
+            ld l, a
+            ld h, high(an_wb)
+            ld a, [AN_CMD + 1]
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
+            ld de, AN_CMD + 2
+.rc:        ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .rc
+            ret
+.bad:       ld a, $FF
+            ld [an_rec], a
+            ret
+
 ; ---- pal_near's search (obj2.s; here for the fixed bank's room): the wanted palette's colours in pn_c -> A =
 ; the loaded palette nearest in colour (4-7)
 pal_near2:

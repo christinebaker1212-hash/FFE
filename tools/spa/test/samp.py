@@ -4,7 +4,8 @@ label with --loc); --in NAME: only the samples taken with routine NAME (a top-le
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
     python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
---byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
+    [--prog NAME]
+--prog: only the samples taken while an object with that program (as --byobj names it) ran; --byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
 import bisect
 import collections
 import re
@@ -40,12 +41,9 @@ def name(tab, bank, pc):
 
 if __name__ == '__main__':
     rom, lv = sys.argv[1], int(sys.argv[2])
-    a = [x for x in sys.argv[3:] if not x.startswith('--')]
+    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog')]
     n = int(a[0]) if a else 1800
     only = sys.argv[sys.argv.index('--in') + 1] if '--in' in sys.argv else None
-    if only:
-        a = [x for x in a if x != only]
-        n = int(a[0]) if a else 1800
     R = ram(rom)
     top, loc = symbols(rom)
     e = Emu(rom)
@@ -56,6 +54,8 @@ if __name__ == '__main__':
     frm = int(sys.argv[sys.argv.index('--from') + 1]) if '--from' in sys.argv else 0
     byobj = '--byobj' in sys.argv                   # (by the object program running: the slot's, read with the samples)
     n0 = n - frm
+    prog = sys.argv[sys.argv.index('--prog') + 1] if '--prog' in sys.argv else None     # (only that program's objects)
+    pr = lambda prg, o: (prg[o * 0x80 + 2], prg[o * 0x80] | prg[o * 0x80 + 1] << 8)
     inobj = '--inobj' in sys.argv                   # (only the samples taken in the object loop)
     lg = e.r(R['lag_n'], 1)[0]
     for i in range(n):
@@ -81,7 +81,7 @@ if __name__ == '__main__':
             k = (p - 0xD400) // 8
             if last is None:
                 last = k
-            prg = e.R(4, 0xD100, 28 * 0x80) if byobj else None
+            prg = e.R(4, 0xD100, 28 * 0x80) if byobj or prog else None
             while last != k:
                 s = ring[last * 8:last * 8 + 8]
                 pc, bank = s[0] | s[1] << 8, s[6]
@@ -89,9 +89,11 @@ if __name__ == '__main__':
                 if inobj and s[4] >= 28:
                     last = (last + 1) % 0x160
                     continue
+                if prog and (s[4] >= 28 or name(loc, *pr(prg, s[4])) != prog):
+                    last = (last + 1) % 0x160
+                    continue
                 if byobj and s[4] < 28:
-                    o = prg[s[4] * 0x80:s[4] * 0x80 + 3]
-                    t = 'object ' + name(loc, o[2], o[0] | o[1] << 8)
+                    t = 'object ' + name(loc, *pr(prg, s[4]))
                 cnt[t] += 1
                 if only is None or t == only:
                     cl[name(loc, bank, pc)] += 1

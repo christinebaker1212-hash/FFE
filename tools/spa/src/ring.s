@@ -225,6 +225,8 @@ ring_evict: call ring_k
             pop hl
             ret
 
+ring_mid:
+section bank 2, b2_end              ; (ring_anim: game.s calls it by far_call; the fixed bank's room)
 ; every 4 game steps the next frame: every ring cell with a slot gets it (through the tile queue)
 ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring cells looked at:
             inc [hl]                        ;   those with a slot the drawn map uses go on the
@@ -353,6 +355,7 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
             xor a
             ld [rp_n], a
             ret
+section bank 0, ring_mid
 ; ring cell t_rk placed with the slot it has (BC: slot low, attribute): its tile brought up to date
 ; when the animation went on without it (RFRM); BC, DE, HL kept
 ring_fresh: push bc

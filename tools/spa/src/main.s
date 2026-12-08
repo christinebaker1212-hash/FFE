@@ -489,3 +489,4 @@ ncg_b2:     ld sp, $C800
 .s:         halt
             jr .s
 ncg_txt:    db "This Game Pak works", 1, "only on the Game Boy", 1, "Color.", 0
+b2_end:

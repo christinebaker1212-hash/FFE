@@ -3749,6 +3749,59 @@ land_speed: ld a, [P_XSP]
             ret
 
 ; ---- Death_Normal: up at 8, falling (gravity $80, at most $F00), in front of everything, no
+; game.s's step. CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, carry when the
+; player has fallen off the screen (sub_39C218: screen Y >= $B8)
+death_chk:  ld a, [death]
+            and a
+            jr nz, .dead
+            ld a, [P_Y + 1]
+            bit 7, a
+            jr nz, .die
+            and a
+            ret nz
+            ld a, [P_Y]
+            cp 64
+            ret nc
+.die:       ld hl, $87                      ; (CheckDeathPit: Death)
+            call snd_play
+            ld a, 1
+            ld [death], a
+            jp p_death
+.dead:      ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y
+            ld l, a
+            ld a, [lv_h + 1]
+            ld h, a
+            dec hl
+            ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld a, [cam_y]
+            ld e, a
+            ld a, [cam_y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            bit 7, h
+            ret nz                          ; (above the screen)
+            ld de, $B8 - 8                  ; (the NGPC screen is 8 lines taller)
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            ccf
+            ret
+
 ; collision; the camera stays (sub_39C9D9 returns while DeathMode is set)
 p_death:    call set_air
             ld hl, ANI_DYING
