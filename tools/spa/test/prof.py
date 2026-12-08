@@ -11,6 +11,7 @@ from emu import Emu, ram
 NAMES = ['start', 'hd_pause', 'oam+pal', 'sprup', 'fc_up', 'flush', 'hd_res', 'mapcopy', 'plr', 'objload', 'obj',
          'ringc', 'ringa', 'time', 'lvl', 'scroll', 'spr']
 BNAMES = NAMES[:15] + ['scroll', 'boss', 'spr']
+LONG = 6          # the longest steps listed per level (those of 285 lines or more)
 
 
 def steps_of(e, seen, nm):
@@ -55,6 +56,11 @@ def report(lv, lag, steps, names=NAMES):
     print('level %2d: steps %4d lag %d  median %3d  95%% %3d  max %3d lines (of 298)  worst: %s' % (
         lv, len(tot), lag, tot[len(tot) // 2], tot[int(len(tot) * .95)], tot[-1],
         ' '.join('%s %d' % (names[i], d[i]) for i in range(last + 1) if d[i] >= 8)))
+    for w in sorted(steps, key=lambda s: -s[last])[:LONG]:
+        if w[last] < 285:
+            break
+        d = [w[0]] + [w[i] - w[i - 1] for i in range(1, last + 1)]
+        print('    %3d lines: %s' % (w[last], ' '.join('%s %d' % (names[i], d[i]) for i in range(last + 1) if d[i] >= 8)))
 
 
 def boss(rom):

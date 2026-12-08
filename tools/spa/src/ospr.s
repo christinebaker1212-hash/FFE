@@ -13,6 +13,7 @@ section bank 0, obj2_end
 FC         = $DE00
 FC_N       = 48
 FCH        = $DF80                ; (WRAM 6) the hint table: 64 FC numbers ($FF none)
+FCK        = $DFC0                ; (WRAM 6) each FC entry's key: its sprite's low byte (fc_get's search)
 FC_OWN0    = $D200
 UPQ        = $D300
 UPQ_N      = 32
@@ -74,21 +75,29 @@ fc_get:     ld a, 6
             sub c
             ld b, a
             jr .hit
-.scan:      ld c, 0
-.sl:        ld a, c
+.scan:      ld hl, FCK                      ; (the entries' keys: their sprites' low bytes)
+            ld b, FC_N
+.sl:        ld a, [hl+]
+            cp e
+            jr z, .sm
+.sn:        dec b
+            jr nz, .sl
+            jp fc_new
+.sm:        push hl                         ; (a key like it: the entry itself)
+            ld a, l
+            sub low(FCK) + 1
+            ld c, a
             call fc_ent
             ld a, [hl+]
             cp e
-            jr nz, .sn
+            jr nz, .sx
             ld a, [hl]
             cp d
             jr z, .sf
-.sn:        inc c
-            ld a, c
-            cp FC_N
-            jr c, .sl
-            jp fc_new
-.sf:        push hl                         ; (found: the hint is it again)
+.sx:        pop hl
+            jr .sn
+.sf:        pop af                          ; (found: the hint is it again)
+            push hl
             ld a, [fc_hp]
             ld l, a
             ld h, high(FCH)
@@ -179,6 +188,12 @@ fc_new:     ld a, [upq_n]                   ; (the upload queue full: not now)
             ld [hl+], a
             ld a, [fc_sa + 1]
             ld [hl], a
+            pop af
+            push af
+            add a, low(FCK)                 ; (its key)
+            ld l, a
+            ld h, high(FCK)
+            ld [hl], e
             pop af
             push af
             inc a                           ; the cells' owner
@@ -336,6 +351,12 @@ fc_drop:    push af
             xor a
             ld [hl+], a
             ld [hl], a
+            pop af
+            push af
+            add a, low(FCK) - 1
+            ld l, a
+            ld h, high(FCK)
+            ld [hl], 0
             pop af
             ld hl, FC_OWN0
             ld e, 112
@@ -764,204 +785,10 @@ spr_q:      and a
             jr nz, .r
             ret
 
-; ---- the HUD's sprites (objs.s hud_load fills HUDQ with hud_qn requests; hq_put marks the changed ones
-; in hud_pd): a request's frame shows once it is ready (until then the one before it: no blank digit
-; while a new one uploads); the shown frames are kept (stamped) every step; their OAM entries (HUDOAM,
-; hud_on bytes; per request hud_off, hud_len) are rebuilt only for a changed request
-hud_go:     ld a, 6
-            ldh [rSVBK], a
-            ld hl, hud_fn                   ; the shown frames kept
-            ld b, HUD_N
-.st:        ld a, [hl+]
-            cp FC_N
-            jr nc, .sn
-            push hl
-            call fc_ent
-            ld a, l
-            add a, 4
-            ld l, a
-            ldh a, [fc_tick]
-            ld [hl], a
-            pop hl
-.sn:        dec b
-            jr nz, .st
-            xor a
-            ld [hud_i], a
-.l:         ld a, [hud_i]                   ; the marked requests
-            ld c, a
-            add a, low(hud_pd)
-            ld l, a
-            ld h, high(hud_pd)
-            ld a, [hl]
-            and a
-            jr z, .nx
-            ld a, c
-            add a, a
-            add a, a
-            add a, a
-            ld c, a
-            add a, low(HUDQ)
-            ld e, a
-            ld d, high(HUDQ)                ; DE = wanted
-            ld a, c
-            add a, low(HUDB)
-            ld l, a
-            ld h, high(HUDB)                ; HL = shown
-            ld a, [de]
-            cp [hl]
-            jr nz, .new
-            inc e
-            inc l
-            ld a, [de]
-            cp [hl]
-            dec e
-            dec l
-            jr z, .take
-.new:       push de                         ; another sprite: once ready
-            push hl
-            ld a, [de]
-            ld c, a
-            inc e
-            ld a, [de]
-            ld d, a
-            ld e, c
-            call fc_get
-            pop hl
-            pop de
-            jr c, .nx                       ; (not ready: the shown one kept, still marked)
-            ld b, a
-            push hl
-            ld a, [hud_i]
-            add a, low(hud_fn)
-            ld l, a
-            ld h, high(hud_fn)
-            ld [hl], b
-            pop hl
-.take:      ld a, 1
-            ld [hud_md], a
-            ld b, 8                         ; into HUDB, unmarked, its OAM entries rebuilt
-.cp:        ld a, [de]
-            ld [hl+], a
-            inc e
-            dec b
-            jr nz, .cp
-            ld a, [hud_i]
-            ld c, a
-            add a, low(hud_pd)
-            ld l, a
-            ld h, high(hud_pd)
-            ld [hl], 0
-            ld a, [hud_on]                  ; (none built yet: all of them)
-            and a
-            jr z, .all
-            ld a, c                         ; this one in place: the same length, or all again
-            add a, low(hud_off)
-            ld l, a
-            ld h, high(hud_off)
-            ld a, [hl]
-            add a, low(HUDOAM)
-            ld e, a
-            ld d, high(HUDOAM)
-            push de
-            ld a, c
-            add a, a
-            add a, a
-            add a, a
-            add a, low(HUDB)
-            ld l, a
-            ld h, high(HUDB)
-            ld a, 1
-            call spr_q
-            ld a, 6
-            ldh [rSVBK], a
-            pop bc
-            ld a, e
-            sub c
-            ld b, a
-            ld a, [hud_i]
-            add a, low(hud_len)
-            ld l, a
-            ld h, high(hud_len)
-            ld a, [hl]
-            cp b
-            jr nz, .all
-.nx:        ld hl, hud_i
-            inc [hl]
-            ld a, [hl]
-            cp HUD_N
-            jr nz, .l
-.x:         ld a, 4
-            ldh [rSVBK], a
+; (for the objects' bank, objs.s hud_go: its bank mapped again after)
+fc_get_r:   call fc_get
             jp rbank
-.all:       ld de, HUDOAM                   ; every request again, each one's place and length kept
-            xor a
-            ld [hud_j], a
-.a:         ld a, [hud_j]
-            ld c, a
-            add a, low(hud_off)
-            ld l, a
-            ld h, high(hud_off)
-            ld a, e
-            sub low(HUDOAM)
-            ld [hl], a
-            push de
-            ld a, c
-            add a, a
-            add a, a
-            add a, a
-            add a, low(HUDB)
-            ld l, a
-            ld h, high(HUDB)
-            ld a, 1
-            call spr_q
-            pop bc
-            ld a, e
-            sub c
-            ld b, a
-            ld a, [hud_j]
-            add a, low(hud_len)
-            ld l, a
-            ld h, high(hud_len)
-            ld [hl], b
-            ld hl, hud_j
-            inc [hl]
-            ld a, [hl]
-            cp HUD_N
-            jr nz, .a
-            ld a, e
-            sub low(HUDOAM)
-            ld [hud_on], a
-            ld a, 6
-            ldh [rSVBK], a
-            jr .nx
-; the HUD's state at a level's start: nothing shown
-hud_reset:  ld hl, HUDB
-            ld b, HUD_N * 8
-            ld a, $FF
-.b:         ld [hl+], a
-            dec b
-            jr nz, .b
-            ld hl, hud_fn
-            ld b, HUD_N
-.f:         ld [hl+], a
-            dec b
-            jr nz, .f
-            ld hl, HUDQ
-            ld b, HUD_N * 8
-.q:         ld [hl+], a
-            dec b
-            jr nz, .q
-            ld [hud_lt], a
-            ld [hud_lt + 1], a
-            ld [hud_kp], a
-            ld [hud_kf], a
-            ld [hud_rk], a
-            ld [hud_rk + 1], a
-            ld [hud_lk], a
-            ld a, 29
-            ld [hud_fr], a
-            xor a
-            ld [hud_on], a
+spr_q_r:    call spr_q
             jp rbank
 
 ospr_end:

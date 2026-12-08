@@ -1,71 +1,46 @@
 ; ---- Sonic Pocket Adventure for Game Boy Color: boot, interrupts, frame wait, joypad.
 ; Our own code (no game code); the game's data comes from the owner's ROM at build time.
 
+#if T_PROF
+section bank 0, $0000
+; test builds (--prof): a step's marks (game.s prof_end keeps them)
+prof_go:    xor a
+            ld [prof_i], a
+prof_mk:    ld a, [prof_i]
+            cp 18
+            ret nc
+            inc a
+            ld [prof_i], a
+            dec a
+            add a, a
+            add a, low(prof_t)
+            ld l, a
+            ld h, high(prof_t)
+            ldh a, [rLY]
+            ld [hl+], a
+            ldh a, [vbl_cnt]
+            ld [hl], a
+            ret
+#endif
+#if T_PROFO
+prof_o0:    dec l                           ; (HL = base + 1)
+            ld a, [hl+]
+            ld [po_a], a
+            ld a, [hl+]
+            ld [po_a + 1], a
+            ld a, [hl]
+            ld [po_a + 2], a
+            ldh a, [rLY]
+            ld [po_t], a
+            ret
+#endif
 section bank 0, $0040
             jp vbl_isr
 section bank 0, $0048
             jp stat_isr
 section bank 0, $0050
 #if T_SAMP
-; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
-; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
-samp_isr:   push af
-            push hl
-            ldh a, [rSVBK]
-            push af
-            push de
-            push bc
-            ld a, 7
-            ldh [rSVBK], a
-            ld hl, $DFF0
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld a, h
-            sub $D4
-            cp $0B
-            jr c, .k
-            ld hl, $D400
-.k:         ld d, h
-            ld e, l
-            ld hl, sp + 10
-            ld b, 4
-.c:         ld a, [hl+]                     ; (PC, then the stack word above; then the object running)
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .c
-            ldh a, [oi]                     ; (NOBJ outside the object loop)
-            ld [de], a
-            inc de
-            inc de
-            ldh a, [cur_rb]
-            ld [de], a
-            inc de
-            ldh a, [rLY]
-            ld [de], a
-            inc de
-            ld a, e
-            ld [$DFF0], a
-            ld a, d
-            ld [$DFF1], a
-            pop bc
-            pop de
-            pop af
-            ldh [rSVBK], a
-            pop hl
-            pop af
-            reti
-samp_init:  ld a, T_SAMP
-            and a
-            ret z
-            ld a, 256 - 125                 ; (every 2000 M-cycles: 65536 Hz x 2)
-            ldh [rTMA], a
-            ld a, 6
-            ldh [rTAC], a
-            ret
-#else
-samp_init:  ret
+            jp samp_isr
 #endif
 ; ---- the boss (boss.s, bow.s; bo_v bit 0: its map composited into the background): the step's
 ; overlay (BOW_BUILD, WRAM 7) and a map copy every step. The copy shows a V-Blank later (the flip, vbl_isr),

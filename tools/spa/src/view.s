@@ -764,28 +764,67 @@ put_rowr:   ld c, 1
 ; | in use; none: 0, 0), then (WRAM 2) the slots' counts up, the map's slots and the map mirror
 line_put:   ldh [t_step], a
             ld a, b
-            ldh [t_n], a
-            ldh [t_c2], a
-            ld hl, IDBUF
-.a:         ld a, [hl+]
-            ld e, a
-            ld a, [hl-]
-            ld d, a
-            and e
+            add a, a
+            ldh [t_end], a                  ; (IDBUF is page-aligned: the line's end)
+            ld de, IDBUF
+.a:         ld a, [de]                      ; the cell
+            ld l, a
+            inc e
+            ld a, [de]
+            ld h, a
+            and l
             inc a
             jr z, .an                       ; ($FFFF)
-            push hl
-            ld h, d                         ; CELL_SLOT (WRAM 1): slot low, attribute | in use
-            ld l, e                         ;   (bit 4: a ring's or a wall's cell)
-            add hl, hl
-            ld bc, CELL_SLOT
+            add hl, hl                      ; CELL_SLOT (WRAM 1): slot low, attribute | in use
+            ld bc, CELL_SLOT                ;   (bit 4: a ring's or a wall's cell)
             add hl, bc
             ld a, [hl+]
             ld c, a
             ld b, [hl]
             bit 4, b
-            jr z, .ar
-            call .pos                       ; (its level position, for the ring's bit)
+            jr nz, .ring
+            bit 6, b
+            jr z, .new
+.ak:        ld a, b
+            ld [de], a
+            dec e
+            ld a, c
+            ld [de], a
+            inc e
+.aw:        inc e
+            ldh a, [t_end]
+            cp e
+            jr nz, .a
+            jr .map
+.an:        xor a
+            ld [de], a
+            dec e
+            ld [de], a
+            inc e
+            jr .aw
+.new:       ld a, $FF                       ; no slot yet (not a ring: t_rk none): DE = the cell, HL = its
+            ldh [t_rk], a                   ;   CELL_SLOT + 1
+            push de
+            ld a, [de]
+            ld b, a
+            dec e
+            ld a, [de]
+            ld e, a
+            ld d, b
+            call slot_new
+            pop de
+            jr .ak
+.ring:      ld a, e                         ; (the cell's number along the line, for its level position)
+            srl a
+            ldh [t_c2], a
+            push de
+            ld a, [de]
+            ld b, a
+            dec e
+            ld a, [de]
+            ld e, a
+            ld d, b
+            call .pos
             call ring_sub                   ; (a ring: collected -> its variant; t_rk)
             ld h, d
             ld l, e
@@ -796,142 +835,116 @@ line_put:   ldh [t_step], a
             ld c, a
             ld b, [hl]
             bit 6, b                        ; (a ring with a slot: its frame up to date)
-            jr z, .as
+            jr z, .rnew
             ldh a, [t_rk]
             cp 184
             call c, ring_fresh
+            pop de
             jr .ak
-.ar:        ld a, $FF                       ; (not a ring: t_rk none)
-            ldh [t_rk], a
-.as:        bit 6, b
-            call z, slot_new                ; (DE = the cell, HL = its CELL_SLOT + 1)
-.ak:        pop hl
-            ld [hl], c
-            inc l
-            ld [hl], b
-            inc l
-            jr .aw
-.an:        xor a
-            ld [hl+], a
-            ld [hl+], a
-.aw:
-.wn:        ldh a, [t_c2]
-            dec a
-            ldh [t_c2], a
-            jr nz, .a
-            call map_ofs                    ; then the map (WRAM 2: SLOT_REF; the mirror)
-            ld a, l
-            ldh [t_ofs], a
-            ld a, h
-            ldh [t_ofs + 1], a
+.rnew:      call slot_new
+            pop de
+            jr .ak
+.map:       call map_ofs                    ; then the map (WRAM 2: SLOT_REF; the mirror MAPT + ofs, its
+            ld a, h                         ;   attributes at + $400: bit 4 = counted, for line_out)
+            add a, high(MAPT)
+            ld d, a
+            ld e, l
             ld a, 2
             ldh [rSVBK], a
-            ld de, IDBUF
+            ld hl, IDBUF
             ldh a, [t_step]
-            cp 1
+            dec a
             jr z, .br
-.bc:        ld a, [de]
+.bc:        ld a, [hl+]                     ; a column: slot low, attribute | in use
             ld c, a
-            inc e
-            ld a, [de]
+            ld a, [hl+]
+            bit 6, a
+            jr z, .bcn                      ; (none: the mirror keeps its tile, not counted)
             ld b, a
-            inc e
-            ldh a, [t_ofs]                  ; the mirror (MAPT + ofs; MAPA = MAPT + $400)
-            ld l, a
-            ldh a, [t_ofs + 1]
-            add a, high(MAPT)
-            ld h, a
-            bit 6, b
-            jr z, .bcn                       ; (none: the mirror keeps its tile, not counted)
-            ld [hl], c
-            set 2, h
+            ld a, c
+            ld [de], a
+            set 2, d
             ld a, b
             and $8F
-            or $10                          ; (bit 4: counted, for line_out; unused by the LCD)
-            ld [hl], a
+            or $10
+            ld [de], a
             ld a, b                         ; the slot's count up (SLOT_REF + slot)
             and 8
             rrca
             rrca
             rrca
             add a, high(SLOT_REF)
-            ld h, a
-            ld l, c
-            inc [hl]                        ; (255 sticks: a cell on 255+ map places keeps its slot;
-            jr nz, .bco                       ;   8 bits would wrap and free it while in use)
-            dec [hl]
-            jr .bco
-.bcn:       set 2, h
-            res 4, [hl]
-.bco:        ldh a, [t_ofs]                  ; (down: + 32, wrapping in the 1024)
+            ld b, a
+            ld a, [bc]
+            inc a                           ; (255 sticks: a cell on 255+ map places keeps its slot;
+            jr z, .bco                      ;   8 bits would wrap and free it while in use)
+            ld [bc], a
+.bco:       ld a, e                         ; (down: + 32, wrapping in the 1024)
             add a, 32
-            ldh [t_ofs], a
+            ld e, a
             jr nc, .cd
-            ldh a, [t_ofs + 1]
+            ld a, d
             inc a
             and 3
-            ldh [t_ofs + 1], a
-.cd:        ldh a, [t_n]
-            dec a
-            ldh [t_n], a
+            or high(MAPT)
+            ld d, a
+            jr .ce
+.cd:        res 2, d
+.ce:        ldh a, [t_end]
+            cp l
             jr nz, .bc
             jr .bx
-.br:        ld a, [de]
-            ld c, a
-            inc e
+.bcn:       set 2, d
             ld a, [de]
+            res 4, a
+            ld [de], a
+            jr .bco
+.br:        ld a, [hl+]                     ; a row
+            ld c, a
+            ld a, [hl+]
+            bit 6, a
+            jr z, .brn
             ld b, a
-            inc e
-            ldh a, [t_ofs]                  ; the mirror (MAPT + ofs; MAPA = MAPT + $400)
-            ld l, a
-            ldh a, [t_ofs + 1]
-            add a, high(MAPT)
-            ld h, a
-            bit 6, b
-            jr z, .brn                       ; (none: the mirror keeps its tile, not counted)
-            ld [hl], c
-            set 2, h
+            ld a, c
+            ld [de], a
+            set 2, d
             ld a, b
             and $8F
-            or $10                          ; (bit 4: counted, for line_out; unused by the LCD)
-            ld [hl], a
-            ld a, b                         ; the slot's count up (SLOT_REF + slot)
+            or $10
+            ld [de], a
+            ld a, b
             and 8
             rrca
             rrca
             rrca
             add a, high(SLOT_REF)
-            ld h, a
-            ld l, c
-            inc [hl]                        ; (255 sticks: a cell on 255+ map places keeps its slot;
-            jr nz, .bro                       ;   8 bits would wrap and free it while in use)
-            dec [hl]
-            jr .bro
-.brn:       set 2, h
-            res 4, [hl]
-.bro:        ldh a, [t_ofs]                  ; (right: + 1 in the row of 32)
-            ld l, a
-            and $E0
-            ld c, a
-            ld a, l
+            ld b, a
+            ld a, [bc]
             inc a
-            and 31
-            or c
-            ldh [t_ofs], a
-            ldh a, [t_n]
-            dec a
-            ldh [t_n], a
+            jr z, .bro
+            ld [bc], a
+.bro:       res 2, d                        ; (right: + 1 in the row of 32)
+            ld a, e
+            inc a
+            xor e
+            and $1F
+            xor e
+            ld e, a
+            ldh a, [t_end]
+            cp l
             jr nz, .br
 .bx:        ld a, 1
             ldh [rSVBK], a
             ld [map_dirty], a
             ret
+.brn:       set 2, d
+            ld a, [de]
+            res 4, a
+            ld [de], a
+            jr .bro
 ; the cell's level position: (vx, vy) + the cells done along the line -> t_wx, t_wy (BC, DE, HL kept)
 .pos:       push hl
-            ldh a, [t_c2]                   ; done = count - left
-            ld l, a
-            ldh a, [t_n]
-            sub l
+            ldh a, [t_c2]                   ; (the cells done)
             ld l, a
             ld h, 0
             ld a, [vx]
@@ -1223,7 +1236,9 @@ idle_up:    ld a, [tq_n]
             ldh [rSVBK], a
             ret
 
-; ---- the cells of a line into IDBUF ($FFFF outside the level)
+; ---- the cells of a line into IDBUF ($FFFF outside the level). The level's grid: one word per block of 4 x 4
+; cells (its row's bank and address at $4E00 + 3 row in the level's bank); a block: 32 bytes (bank mb_bank + id >> 9,
+; $4000 + 32 (id & 511)), its cells by row, 2 bytes each
 ; column vx from row vy, RH cells
 fetch_col:  ld hl, IDBUF
             ld a, RH
@@ -1243,46 +1258,112 @@ fetch_col:  ld hl, IDBUF
             ldh [t_bx], a
             ld a, d
             ldh [t_bx + 1], a
+            bit 7, d                        ; (left of the level, or past its width: none)
+            jr nz, .alln
+            ld a, [lv_sx]
+            ld c, a
+            ld a, [lv_sx + 1]
+            ld b, a
+            ld a, e
+            sub c
+            ld a, d
+            sbc b
+            jr nc, .alln
             ld a, [vy]
             ld c, a
             ld a, [vy + 1]
             ld b, a                         ; BC = the row (16 bits)
-.blk:       push hl                         ; the block of row BC (0-1023: block rows to 255)
-            push bc
-            ld a, b
+.blk:       ld a, b                         ; the block of row BC (0-1023: block rows to 255)
             cp 4
             jr nc, .out                     ; (negative, or past)
+            push hl
             ld a, c
-            srl b
+            ld h, b
+            srl h
             rra
-            srl b
+            srl h
             rra
-            ld c, a
-            ldh a, [t_bx]
+            ld e, a                         ; E = the block row
+            ld a, [lv_sy]
+            dec a
+            cp e
+            jr c, .outp
+            ld a, [lvl_bank]                ; the grid row
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld l, e
+            ld h, 0
+            ld d, h
+            add hl, hl
+            add hl, de
+            ld de, $4E00
+            add hl, de
+            ld a, [hl+]
+            ldh [t_gb], a                   ; (its bank)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ldh a, [t_bx]                   ; + 2 block column
             ld e, a
             ldh a, [t_bx + 1]
             ld d, a
-            call blk_ptr
-            jr c, .out
-            ldh a, [t_cc]                   ; + 2 column + 8 (row & 3)
-            add a, l
+            add hl, de
+            add hl, de
+            jr .gr
+.outp:      pop hl
+.out:       ld a, $FF
+            ld [hl+], a
+            ld [hl+], a
+            ldh a, [t_n]
+            dec a
+            ldh [t_n], a
+            ret z
+            inc bc
+            jr .blk
+.alln:      ld a, $FF
+            ld b, RH * 2
+.af:        ld [hl+], a
+            dec b
+            jr nz, .af
+            ret
+.gr:        ldh a, [t_gb]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [hl+]                     ; the block's id
+            ld e, a
+            ld d, [hl]
+            ld a, d
+            srl a
             ld l, a
-            pop bc
-            push bc
-            ld a, c
+            ld a, [mb_bank]
+            add a, l
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld l, e
+            ld a, d
+            and 1
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            set 6, h
+            ld a, c                         ; + 2 column + 8 (row & 3)
             and 3
             add a, a
             add a, a
             add a, a
+            ld e, a
+            ldh a, [t_cc]
+            add a, e
             add a, l
-            ld l, a
+            ld e, a
             ld d, h
-            ld e, l
-            pop bc
             pop hl
 .cl:        ld a, [de]                      ; this block's cells down the column
             ld [hl+], a
-            inc de
+            inc e
             ld a, [de]
             ld [hl+], a
             ld a, e
@@ -1296,17 +1377,6 @@ fetch_col:  ld hl, IDBUF
             ld a, c
             and 3
             jr nz, .cl
-            jr .blk
-.out:       pop bc
-            pop hl
-            ld a, $FF
-            ld [hl+], a
-            ld [hl+], a
-            ldh a, [t_n]
-            dec a
-            ldh [t_n], a
-            ret z
-            inc bc
             jr .blk
 
 ; row vy from column vx, RW cells
@@ -1331,43 +1401,137 @@ fetch_row_n:
             rra
             srl b
             rra
-            ldh [t_by], a
+            ld c, a                         ; C = the block row
+            ld a, [lv_sy]
+            dec a
+            cp c
+            jr c, .alln
+            ld a, [lvl_bank]                ; the grid row's bank and address (t_gb, t_ga)
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            push hl
+            ld l, c
+            ld h, 0
+            ld b, h
+            add hl, hl
+            add hl, bc
+            ld bc, $4E00
+            add hl, bc
+            ld a, [hl+]
+            ldh [t_gb], a
+            ld a, [hl+]
+            ldh [t_ga], a
+            ld a, [hl]
+            ldh [t_ga + 1], a
+            pop hl
             ld a, [vx]
             ld e, a
             ld a, [vx + 1]
             ld d, a                         ; DE = the column (16 bits)
-.blk:       push hl
-            push de
-            ld a, e
+.blk:       ld a, e                         ; BC = the block column
             ld b, d
             sra b
-            rr e
+            rra
             sra b
-            rr e
-            ld d, b
-            and 3
-            add a, a
-            ldh [t_c2], a                   ; (2 (column & 3))
-            ldh a, [t_by]
+            rra
             ld c, a
-            call blk_ptr
-            jr c, .out
+            bit 7, b
+            jr nz, .out
+            push hl
+            ld hl, lv_sx
+            sub [hl]
+            inc hl
+            ld a, b
+            sbc [hl]
+            jr nc, .outp
+            ldh a, [t_gb]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ldh a, [t_ga]
+            ld l, a
+            ldh a, [t_ga + 1]
+            ld h, a
+            add hl, bc
+            add hl, bc
+            ld a, [hl+]                     ; the block's id
+            ld c, a
+            ld b, [hl]
+            ld a, b
+            srl a
+            ld l, a
+            ld a, [mb_bank]
+            add a, l
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld l, c
+            ld a, b
+            and 1
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            set 6, h
+            ld a, e                         ; + 8 (row & 3) + 2 (column & 3)
+            and 3
+            jr nz, .part
+            ldh a, [t_n]                    ; a whole block's row: 4 cells at once
+            cp 4
+            jr c, .part0
+            sub 4
+            ldh [t_n], a
             ldh a, [t_cc]
             add a, l
-            ld l, a
-            ldh a, [t_c2]
-            add a, l
-            ld l, a
+            ld c, a
             ld b, h
-            ld c, l
-            pop de
+            pop hl
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            inc c
+            ld a, [bc]
+            ld [hl+], a
+            ldh a, [t_n]
+            and a
+            ret z
+            inc de
+            inc de
+            inc de
+            inc de
+            jr .blk
+.part0:     xor a
+.part:      add a, a
+            ld c, a
+            ldh a, [t_cc]
+            add a, c
+            add a, l
+            ld c, a
+            ld b, h
             pop hl
 .cl:        ld a, [bc]                      ; this block's cells along the row
             ld [hl+], a
-            inc bc
+            inc c
             ld a, [bc]
             ld [hl+], a
-            inc bc
+            inc c
             ldh a, [t_n]
             dec a
             ldh [t_n], a
@@ -1377,9 +1541,8 @@ fetch_row_n:
             and 3
             jr nz, .cl
             jr .blk
-.out:       pop de
-            pop hl
-            ld a, $FF
+.outp:      pop hl
+.out:       ld a, $FF
             ld [hl+], a
             ld [hl+], a
             ldh a, [t_n]
@@ -1730,6 +1893,9 @@ t_cc:       ds 1
 t_c2:       ds 1
 t_bx:       ds 2
 t_by:       ds 1
+t_gb:       ds 1                ; (fetch_row: the grid row's bank, address)
+t_ga:       ds 2
+t_end:      ds 1                ; (line_put: the line's end in IDBUF)
 
 section wram, $C100
 hd_rem:     ds 1

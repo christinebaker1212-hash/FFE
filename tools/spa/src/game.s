@@ -251,37 +251,72 @@ game_loop:  call wait_vbl
             jp z, level_load
             jp title_far
 
+#if T_SAMP
+; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
+; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
+samp_isr:   push af
+            push hl
+            ldh a, [rSVBK]
+            push af
+            push de
+            push bc
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, $DFF0
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, h
+            sub $D4
+            cp $0B
+            jr c, .k
+            ld hl, $D400
+.k:         ld d, h
+            ld e, l
+            ld hl, sp + 10
+            ld b, 4
+.c:         ld a, [hl+]                     ; (PC, then the stack word above; then the object running)
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ldh a, [oi]                     ; (NOBJ outside the object loop)
+            ld [de], a
+            inc de
+            inc de
+            ldh a, [cur_rb]
+            ld [de], a
+            inc de
+            ldh a, [rLY]
+            ld [de], a
+            inc de
+            ld a, e
+            ld [$DFF0], a
+            ld a, d
+            ld [$DFF1], a
+            pop bc
+            pop de
+            pop af
+            ldh [rSVBK], a
+            pop hl
+            pop af
+            reti
+samp_init:  ld a, T_SAMP
+            and a
+            ret z
+            ld a, 256 - 125                 ; (every 2000 M-cycles: 65536 Hz x 2)
+            ldh [rTMA], a
+            ld a, 6
+            ldh [rTAC], a
+            ret
+#else
+samp_init:  ret
+#endif
 ; ---- test builds (--prof): each stage of the step records the line (LY) and V-Blank count it ended on;
 ; the last 16 steps are kept in WRAM 3 at $DC00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DC00: per object program
 ; 64 x (address, bank, 0, lines, steps))
 #if T_PROF
-prof_go:    ld a, T_PROF
-            and a
-            ret z
-            xor a
-            ld [prof_i], a
-prof_mk:    ld a, T_PROF
-            and a
-            ret z
-            ld a, [prof_i]
-            cp 18
-            ret nc
-            inc a
-            ld [prof_i], a
-            dec a
-            add a, a
-            add a, low(prof_t)
-            ld l, a
-            ld h, high(prof_t)
-            ldh a, [rLY]
-            ld [hl+], a
-            ldh a, [vbl_cnt]
-            ld [hl], a
-            ret
-prof_end:   ld a, T_PROF
-            and a
-            ret z
-            ld a, 3
+prof_end:   ld a, 3
             ldh [rSVBK], a
             ld a, [prof_r]
             inc a
@@ -304,13 +339,6 @@ prof_end:   ld a, T_PROF
             ld [hl+], a
             dec b
             jr nz, .c
-            ld de, PL                       ; (+36: the player's state, X, Y, flags, speed)
-            ld b, 24
-.p:         ld a, [de]
-            inc de
-            ld [hl+], a
-            dec b
-            jr nz, .p
             ld a, 1
             ldh [rSVBK], a
             ret
@@ -319,30 +347,6 @@ prof_go:
 prof_mk:
 prof_end:   ret
 #endif
-; PlayLevelBGM: the level's sound group and music (the NGPC: NSI 1 .. GA 2 groups $10-$1B with
-; songs $32-$3D, Last Utopia $1E / $40, Chaotic Space $1D / $3F)
-lvl_bgm:    ld a, [cur_level]
-            add a, LVL_BASE
-            ld b, $1E
-            ld c, $40
-            cp 12
-            jr z, .g
-            ld b, $1D
-            ld c, $3F
-            cp 13
-            jr z, .g
-            ld c, a
-            add a, $10
-            ld b, a
-            ld a, c
-            add a, $32
-            ld c, a
-.g:         ld a, b
-            call snd_group
-            ld l, c
-            ld h, 0
-            jp snd_play
-
 ; RestoreBGM: the level's music (or the invincibility theme), sped up again with speed shoes; not
 ; while locked (a boss, the act's end)
 restore_bgm: ld a, [bgm_lock]

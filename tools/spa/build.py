@@ -676,6 +676,25 @@ def ram_check(src):
         raise SystemExit('RAM overlap: ' + '; '.join(bad))
 
 
+def bank_check(src):
+    """Code in a ROM bank of its own must not call a fixed-bank routine that returns with another bank mapped (the
+    original's data, a block, the sprite collection): the return would land in that bank. Such calls go through
+    wrappers that map the caller's bank again (st_read_r, ngp_get_w_r, ngp_byte, fc_get_r, spr_q_r)."""
+    leaves = {'ngp_map', 'ngp_rd', 'st_read', 'ngp_get_w', 'blk_ptr', 'blk_ptrc', 'coll_find', 'fc_get', 'fc_new',
+              'spr_q'}
+    banked, bad = False, []
+    for ln, l in enumerate(src.split('\n'), 1):
+        m = re.match(r'\s*section\s+(\w+)\s*(\w*)', l)
+        if m:
+            banked = m.group(1) == 'bank' and m.group(2) != '0'
+            continue
+        m = re.match(r'(?:\S+:)?\s*(?:call|jp|jr)\s+(?:n?[zc]\s*,\s*)?(\w+)\s*(?:;|$)', l)
+        if banked and m and m.group(1) in leaves:
+            bad.append('line %d: %s' % (ln, l.strip()))
+    if bad:
+        raise SystemExit('banked code calls a routine that leaves another bank mapped:\n  ' + '\n  '.join(bad))
+
+
 def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
@@ -760,6 +779,7 @@ def main():
     del asm_sm83.RAM_SECTIONS[:]
     r = asm(src + '\nsection wram, $C000\n', syms=syms)      # (the last RAM section closed for the check)
     ram_check(src)
+    bank_check(src)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
     if code:                                        # our routines by original address (code_find)

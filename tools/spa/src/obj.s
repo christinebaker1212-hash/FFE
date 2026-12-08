@@ -181,15 +181,15 @@ obj_tick:   call ngp_cam
             ldh [oz], a
             ld a, h
             ldh [oz + 1], a
-            ld a, T_PROFO                    ; (test builds: the object's lines)
-            and a
-            call nz, prof_o0
+#if T_PROFO
+            call prof_o0                    ; (test builds: the object's lines)
+#endif
             call obj_go
 .ret:       ld a, 4                         ; (KillObject comes back here)
             ldh [rSVBK], a
-            ld a, T_PROFO
-            and a
-            call nz, prof_o1
+#if T_PROFO
+            call prof_o1
+#endif
 .nx:        ldh a, [oi]                     ; (the next slot: base + $80)
             inc a
             ldh [oi], a
@@ -212,24 +212,7 @@ obj_tick:   call ngp_cam
             ret
 #if T_PROFO
 ; test builds (--prof): the object's program before its run, its lines added up by program
-prof_o0:    ld a, T_PROFO
-            and a
-            ret z
-            ld a, l                         ; (HL = base + 1)
-            dec l
-            ld a, [hl+]
-            ld [po_a], a
-            ld a, [hl+]
-            ld [po_a + 1], a
-            ld a, [hl]
-            ld [po_a + 2], a
-            ldh a, [rLY]
-            ld [po_t], a
-            ret
-prof_o1:    ld a, T_PROFO
-            and a
-            ret z
-            ldh a, [rLY]
+prof_o1:    ldh a, [rLY]
             ld hl, po_t
             sub [hl]
             jr nc, .p
@@ -250,13 +233,6 @@ prof_o1:    ld a, T_PROFO
             inc hl
             ld a, [po_a + 1]
             cp [hl]
-            dec hl
-            jr nz, .n
-            inc hl
-            inc hl
-            ld a, [po_a + 2]
-            cp [hl]
-            dec hl
             dec hl
             jr z, .add
 .n:         ld de, 8

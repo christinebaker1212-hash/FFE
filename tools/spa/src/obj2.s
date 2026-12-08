@@ -2206,6 +2206,16 @@ badnik_destroy:
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             jp bd_go
+; (for code in a bank of its own: a routine that leaves the data's bank mapped cannot return there; these map
+; the caller's bank, hbank, again. build.py bank_check refuses the plain calls in banked code)
+st_read_r:  call st_read
+            jp rbank
+ngp_get_w_r: call ngp_get_w
+            jp rbank
+; the byte at B:HL (original data) -> A
+ngp_byte:   call ngp_map
+            ld a, [hl]
+            jp rbank
 ; the word at B:HL + A (original data) -> DE
 ngp_get_w:  add a, l
             ld l, a
