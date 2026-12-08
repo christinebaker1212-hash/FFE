@@ -3748,6 +3748,83 @@ land_speed: ld a, [P_XSP]
             ld [P_GSP + 1], a
             ret
 
+; the camera: SetCameraLimits' limits (else the level's), then inside the level: 0 .. size * 32 - 160 / - 144 (last:
+; a camera outside the level would make scroll_cells redraw thousands of lines)
+cam_clamp:  call cam_lim
+            ld a, [lim_en]                  ; (B: the object's limits; none: the level's, InitCamera:
+            ld b, a                         ;   X 64 .. size * 32 - 224, Y 64 .. size * 32 - 216, the
+            ld hl, 0                        ;   NGPC never shows a level's outer 64 px; then always
+            ld de, -160                     ;   inside the level, 0 .. size * 32 - 160 / - 144)
+            bit 0, b
+            jr nz, .x0
+            ld l, 64
+            ld de, -224
+.x0:        push de
+            ld de, cam_x
+            call clamp_lo
+            ld a, [lv_sx]
+            ld l, a
+            ld a, [lv_sx + 1]
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            pop de
+            add hl, de
+            ld de, cam_x
+            call clamp_hi
+            ld hl, 0
+            ld de, -144
+            bit 1, b
+            jr nz, .y0
+            ld l, 64
+            ld de, -216
+.y0:        push de
+            ld de, cam_y
+            call clamp_lo
+            ld a, [lv_sy]
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            pop de
+            add hl, de
+            ld de, cam_y
+            jp clamp_hi
+clamp_hi:   ld a, [de]
+            sub l
+            inc de
+            ld a, [de]
+            sbc h
+            dec de
+            ret c
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            ret
+; [DE] (16 bits, signed) at least HL
+clamp_lo:   ld a, [de]
+            sub l
+            inc de
+            ld a, [de]
+            sbc h
+            dec de
+            bit 7, a
+            ret z
+            ld a, l
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            ret
+
 ; ---- Plr_TakeHit (obj2.s plr_hit calls it): carry when hurt
 plr_hit_b:  ld a, [death]
             and a

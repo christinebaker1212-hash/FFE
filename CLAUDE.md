@@ -167,7 +167,7 @@ work remaining, scope and plan. Commit and push it with the work.
   `docs/spa-plan.md` "Tasks" 1). Task list: `docs/spa-plan.md` "Tasks".
 - Same rules as the FF ports: tools only in the repo, every game byte from the owner's ROM at build time;
   a native SM83 engine written from what the disassembly says the game does (no emulation, no code
-  translation); Game Boy Color only; Lot Check standards; 0 lag; no flicker; no subagents; a ROM sent
+  translation); Game Boy Color only; Lot Check standards; 0 lag; no subagents; a ROM sent
   to the owner with each visible change. Code in `tools/spa/`.
 - Status (2026-11-30): all 13 levels with the original's physics, rings, lives, HUD; object engine with
   springs, monitors, spikes, star posts, signpost / next act, platforms; Neo South Island and Secret
@@ -198,6 +198,19 @@ work remaining, scope and plan. Commit and push it with the work.
   pieces, animals, act clear); a sprite frame cache fault (two sprites with one hint slot reloaded each other
   every step) fixed; the boss trigger at the NGPC's place (a table read one entry early) and its one-way camera.
   Next: bosses 1-6, then the task list in `docs/spa-plan.md` "Tasks".
+- **Owner (2026-12-02 on; binding):** 60 pictures a second at all times ("rewrite as much as possible to maintain
+  60"); flicker is allowed where it looks good on real hardware, and where the NGPC game flickers this one does
+  too (replaces "no flicker"); everything animated in the original animated here, 1:1 with the NGPC release "but
+  faster, smoother, less laggy"; glitches noticed get fixed without asking; after lag is gone, every gameplay
+  element, menu and UI checked 1:1 against the NGPC; each feature-complete level played through with plain input.
+- Status (2026-12-08): 60 pictures from the game's 30 steps (each step shown as the picture between and the step:
+  OAMMID / the OAM shadow, `game.s game_loop`, `main.s vbl_isr`); the next step's player stage done ahead in
+  spare time (`pre_run`); animation scripts' steps made at build time from the owner's ROM
+  (`tools/spa/anitab.py`, ROM banks 260-267, `obj2.s do_anim`); the boss overlay at 60. Lag on the test routes
+  (65 minutes of bot play over the 13 levels): 6 frames. The fixed bank and the low 256 banks are full: new code
+  in banks through `far_call`, new data in banks 256+ (`cur_rbh`). Tests: `tools/spa/test/` (lag.py, same.py,
+  sheet.py, samp.py, profobj.py). Details: `docs/spa-plan.md` "60 pictures a second".
+  Next: the rest of the lag spots, then bosses 1-6 and the 1:1 audit (objects by zone, menus, UI, sound).
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

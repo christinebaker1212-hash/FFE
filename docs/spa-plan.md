@@ -15,7 +15,13 @@ the owner's ROM byte for byte.
   (physics, collision, objects, camera, bosses, special stages, menus), so it plays as the NGPC
   original. No emulation, no code translation.
 - Game Boy Color only (CGB flag $C0, a "Game Boy Color only" screen on older systems), MBC5.
-- Nintendo Lot Check standards before any release; 0 lag frames; no flicker; no subagents.
+- Nintendo Lot Check standards before any release; 0 lag frames; no subagents.
+- Owner (2026-12-02 on): **60 pictures a second at all times** ("rewrite as much as possible to maintain 60");
+  **flicker is allowed where it looks good on real hardware, and where the NGPC game flickers this one does too**
+  (replaces the earlier "no flicker"); everything animated in the original is animated here, 1:1 with the NGPC
+  release "but faster, smoother, less laggy"; glitches noticed on the way get fixed without asking; once lag is
+  gone, every gameplay element, menu and UI is checked 1:1 against the NGPC; each level, once feature complete,
+  is played through with plain input (no cheats, no save states).
 
 ## The NGPC game in short (from the disassembly)
 - CPU TLCS-900H at 6.144 MHz (32-bit registers), Z80 sound CPU + T6W28 PSG (3 squares + noise,
@@ -44,8 +50,8 @@ the owner's ROM byte for byte.
   from the bottom of the view (Sonic stays where the NGPC places him on screen).
 - **Sprites:** 40 (10 a line): Sonic / Tails as their two layered parts in 8 x 16 sprites, built
   from the NGPC frames at build time; tiles streamed per frame. Objects get GBC OBJ palettes from
-  a small allocator (8 palettes of 3 colours). Never flicker: big static objects drawn into the
-  BG where needed.
+  a small allocator (8 palettes of 3 colours). Big static objects are drawn into the BG where
+  needed; flicker only as the NGPC game uses it, or where more than 10 sprites share a line.
 - **Sound:** our own driver playing the original sequence data (format: the archive's
   `sound-driver` docs and `spa_drv.c`): the three squares on pulse 1, pulse 2 and the wave
   channel, noise on noise; the "SEGA" voice through the wave channel.
@@ -165,6 +171,49 @@ the owner's ROM byte for byte.
   inline_fields), the drawn region 29 x 27 (margin RM = 4: a late step may leave 3 lines), test
   tools: a timer PC sampler (--samp) and --profobj. Bot minute per level: lag 0 everywhere but
   NSI 3 (1 frame rolling at top speed).
+- 60 pictures a second (2026-12-02 .. 12-08; commits 21a23db .. this one). The NGPC game steps 30 times a second;
+  here every step is shown as two pictures:
+  - **The loop** (`game.s game_loop`): wait for the V-Blank; the step's video work (`pres_mid`, palettes, OAM,
+    sprite tiles, the tile queue, the map copy); then the logic (player, objects, rings, level, scroll), then
+    `spr_build`, which makes the step's sprites twice: the OAM shadow, and OAMMID (WRAM 2) with every sprite
+    moved back by half of what its object moved on screen (`o_hd`, `mid_seg`). The V-Blank at a step's start shows
+    the picture between (OAMMID, the scroll half way); the V-Blank in its middle (`vbl_isr`, `in_step`) shows
+    the step itself. A step has two frames (about 308 lines of CPU); one that is not done by its second V-Blank
+    costs a lag frame (`lag_n`, counted in `wait_vbl`).
+  - **Work done ahead** (`game.s pre_run`): with time left before the V-Blank, the next step's player stage runs
+    in this step's spare time (sized by its measured cost, `pl_cost`; `pres_snap` keeps the scroll the pending
+    picture needs). Not with a boss on. Tried and dropped: the next step's scroll lines ahead too (no lag
+    frame fewer on the routes; a line with many new tiles can take 45+ lines and run past the V-Blank).
+  - **Scroll** (`view.s`): region 29 x 27 cells, margin 4; a late step may leave one line for the next
+    (`sc_late`, SC_DEF); released lines' slot counts in spare time (`oq`).
+  - **Animation scripts** (`obj2.s do_anim`): what a script does from a place in one step (sprites, writes to
+    the object, one tested byte, the wait, where it is after) is **made at build time** from the owner's ROM
+    (`tools/spa/anitab.py`: every pointer to a whole script, then every place a step can leave the script at;
+    1312 places, 2593 cases; checked equal to what the engine's own interpreter records). In the ROM: banks
+    260-267, a directory by the place's low 10 bits, 42-byte entries, 6 a page. `do_anim` looks there first
+    (99.9 % of steps on the test routes); a small table in RAM (the same entry format, kept as scripts run) and
+    the interpreter remain for what the walker cannot follow. An object without a script is not interpreted
+    (the original reads a 00 at address 0: ended).
+  - **The boss overlay** rebuilt for 60 pictures (strips per palette at build time, two sets of VRAM slots).
+  - Fixed on the way: `is_on_screen` as the original (X - camera X + 64 < 288, Y + 64 < 280: objects were
+    dropped up to 64 px before the left / bottom edge), animal colours and the random generator, ring pickups'
+    wrong-colour square, a crash when a badnik is destroyed (banked code calling routines that leave another
+    bank mapped: `bank_check` in build.py now refuses that), a ghost sprite at the screen edge.
+  - **The fixed bank is full** (about 180 bytes free; test builds need about 90 of them). New code goes into a
+    bank and is called through `far_call` (HL routine, A bank); `bank_check` (build.py) lists the routines
+    banked code must not call. The low 256 banks are full too: new data goes to banks 256+ (`cur_rbh` is the
+    bank's bit 8 for the interrupt handlers: set it with MBC5_BANKH, clear it after).
+  - Lag on the test routes (the bot by player step, jump periods 23 / 31 / 45 / 64 / 200 steps, 3600 frames on
+    each of the 13 levels: 65 minutes of play): 6 lag frames in all (was 16 before the script table and the
+    on-screen fix; hundreds before the 60-picture work began). Left: Gigantic Angel 2's long fall (objects,
+    two rows and a column of scroll a step, several steps in a row), single steps in NSI 2, Secret Plant.
+- Test tools (`tools/spa/test/`, need `build/sbsh3` from setup_env.sh; run from the repository root):
+  `lag.py ROM FRAMES WORKERS --steps --period N [--levels A,B]` (lag frames, checker violations, hangs),
+  `same.py ROM_A ROM_B FRAMES STEP WORKERS` (two builds' pictures by game step), `sheet.py` (screenshot sheets,
+  `--boss` for the `--one --level 1 --pos 5250,560 --boss1` build), `samp.py` (a `--samp` build: sampling
+  profile by routine / stage / object program; `--heavy N` only the long steps), `profobj.py` (a `--profobj`
+  build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
+
 ### Work list (kept current)
 - Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
   (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge
@@ -180,10 +229,8 @@ the owner's ROM byte for byte.
 - Water (curWaterLevel: SP 2, AR 1-2): IsPosInWater is a stub (wtr_lvl = 0); the player's water
   physics, drowning, the water surface.
 - Known: only four OBJ palettes for objects (four are Sonic's): with more palette ids on screen the
-  newest objects borrow palette 4 (wrong colours). Speed: a few steps a minute still run over (scroll
-  bursts with many objects); next: the animation scripts precompiled at build time, the object loop.
-- Space: bank 0 ends near $38xx (about 1.8 KB left; its gaps were closed); object bank 8 near $6618; banks 7 and 9-15 are
-  free for more object code (bank-8 helpers then need far calls or copies).
+  newest objects borrow the nearest palette. Speed: see "60 pictures a second" above.
+- Space: bank 0 is full (see above); the NGPCODE table must stay last in bank 8.
 - Tests: `--one --level N --loadall --pos X,Y` builds; scratch tools run.py / objdump.py / ents.py /
   mapshot.py / drive2.py (bot) in the session scratchpad.
 
