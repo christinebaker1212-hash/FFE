@@ -1437,3 +1437,25 @@ hidden door. Found and fixed:
   writes them into their sources (textdoc_apply.py: each checked against the text it replaces). The sheet goes to the
   owner only (build/text, never committed). On "Please reinsert": apply, rebuild, the full regression.
 - Next: the sub-screens' renderer time, other transitions.
+
+## 2026-12-08: the save-memory check never stops the game (owner's ModRetro Chromatic)
+
+- **Owner's report:** on a ModRetro Chromatic the boot showed "This Game Pak's save memory cannot be used with this
+  game. Please check the Game Pak." and nothing more: a dead end. Cause: since the field copy moved to bank 4 the
+  header asked for 64 KB of cartridge RAM ($0149 = $05), which few Game Paks and flash carts give; a cart with 32 KB
+  repeats its banks from bank 4 on, so the old check (all 8 banks, any mismatch -> stop) failed.
+- **Header back to 32 KB** ($0149 = $03, as FF1's native build). The working copies moved into banks 1-3: the field's
+  VRAM copy to bank 1 (`ol.s FS_BANK`), the battle window cache to bank 2 $AE00-$AEFF (`vwf.s LC_BASE`, after the menu
+  snapshot $A000-$ADFF), the gradient lists stay in bank 3. Bank 0 keeps the saves, the suspend point and the map stack.
+- **The check counts banks instead of judging** (`title.s t_ramchk`, `core.s ram_nb`): markers written to banks 3, 2,
+  1, 0 and read back from bank 0 up; `ram_nb` = how many leading banks hold their own marker (0-4); only those banks'
+  bytes are put back. Every cache asks `ram_nb` first and is simply not used when its bank is missing: the field copy
+  (`fs_init`, bank 1), the menu snapshot (`ms_on`, bank 2), the battle cache (`vw_linv` / `vw_ln` / `vw_lput`, bank 2),
+  the gradient lists (`gq_look` / `gq_store`, bank 3). Fewer banks only means the old, slower paths (the menus reload
+  the map, the battle rebuilds both windows): pictures the same.
+- **No dead end:** with 8 KB the game plays and saves as normal; only a Game Pak with no save memory at all gets a
+  window ("This Game Pak has no save memory, so the game cannot be saved. Press the A Button to play anyway."), and A
+  or START goes on to the title.
+- Checked in SameBoy with the header patched to 32 KB, 8 KB and none: `ram_nb` 4 / 1 / 0, new game, field, menus and
+  a battle on Color and plain Game Boy; the warning only with none. Menu tour against the build before; strict checker
+  0 on Color / plain Game Boy / SGB; RAM map 0 overlaps.

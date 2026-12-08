@@ -40,6 +40,10 @@ State, FF1:
 - SGB $03, CGB $80.
 - Licensee: old code $33, new code "00".
 
+State, FF2 (native): $0147 = $1B, RAM code $03 (32 KB, 4 banks: bank 0 saves / suspend point /
+map stack, banks 1-3 speed caches). The boot counts the banks that work (`ram_nb`) and leaves out the
+caches of missing ones; only a Game Pak with no save memory gets a warning, and A goes on (never a dead end).
+
 FF3 must use CGB $C0. Check every flag against the board the ROM is meant for.
 
 1.4 **Unused ROM space** is padded consistently ($FF or $00), with no leftover data.

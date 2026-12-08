@@ -1046,7 +1046,14 @@ gq_ron:     ld a, $0A
             ret
 ; -> carry: the list for these records is in the page not shown (gr_next set); NC: none (its key
 ; written into the entry to fill: gq_store after the list is made)
-gq_look:    call gq_ron
+gq_look:    ld a, [ram_nb]                  ; (bank 3 missing: never kept, NC)
+            cp 4
+            jr nc, .ram
+            ld a, $FF
+            ldh [gq_slot], a
+            and a
+            ret
+.ram:       call gq_ron
             ldh a, [gq_init]
             and a
             jr nz, .i
@@ -1247,6 +1254,9 @@ gq_cmp:     ld a, l
 gq_store:   ldh a, [gq_slot]
             cp $FF
             ret z
+            ld a, [ram_nb]                  ; (bank 3 missing: never written)
+            cp 4
+            ret c
             push de
             call gq_ron
             pop de
@@ -1284,13 +1294,13 @@ gq_store:   ldh a, [gq_slot]
             jp ms_roff
 
 ; ---- the field's VRAM kept through the menus: tiles $8000-$97FF and the BG map $9800-$9BFF (the Color:
-; also its attributes, VRAM bank 1) copied to cartridge RAM bank 4 while the field fades out (fs_step:
+; also its attributes, VRAM bank 1) copied to cartridge RAM bank 1 while the field fades out (fs_step:
 ; a few bytes in each line's H-Blank and OAM search, the frame's lines 0-135 each fade frame), the rest
 ; once it is dark (fs_save: the plain Game Boy / Super Game Boy with the LCD off from a V-Blank, the
 ; screen white or masked; the Color on in the same way, the screen black). Back on the same map with the
 ; party where it was (map_load: fs_rest), copied back (the LCD off again / H-Blank DMA), and the tile
 ; set, people's graphics, shared tiles and rows not made again (fs_did)
-FS_BANK     equ 4
+FS_BANK     equ 1                       ; (needs ram_nb 2: fs_init)
 FS_END      equ $9C                         ; (the source's end: high byte)
 
 ; from fld_input, the menus asked for: the copy begins with the fade (not on the world map, nor while
@@ -1301,6 +1311,10 @@ fs_init:    xor a
             ld a, [bn_on]
             and a
             ret nz
+            ld a, [ram_nb]                  ; (a Game Pak with fewer RAM banks: the map is loaded again)
+            cp FS_BANK + 1
+            ret c
+            xor a
             ldh [fs_src], a
             ld a, $80
             ldh [fs_src + 1], a

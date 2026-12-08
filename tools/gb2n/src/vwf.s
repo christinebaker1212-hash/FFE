@@ -1086,10 +1086,10 @@ vw_rmk:     ld hl, vw_rmask
 ; (two drawings of it: the commands, the monsters' names); drawn again with the same items, and its
 ; tiles still holding their pictures (tsum) and none on screen in the kept part, its cells are put back
 ; and nothing is drawn (owner, 2026-12-07: the Fight / B windows at once)
-LC_BASE    = $A000          ; slot k at + $80 k: $A5, check (2), tiles' check (2), tiles (60), attributes
+LC_BASE    = $AE00          ; (bank 2, after the menu snapshot's tiles; needs ram_nb 3) slot k at + $80 k: $A5, check (2), tiles' check (2), tiles (60), attributes
 vw_lon:     ld a, $0A
             ld [$0000], a
-            ld a, 1
+            ld a, 2
             ld [$4000], a
             ret
 vw_loff:    xor a
@@ -1097,13 +1097,21 @@ vw_loff:    xor a
             ld [$0000], a
             ret
 ; the slots void (a new battle)
-vw_linv:    call vw_lon
+vw_linv:    ld a, [ram_nb]                  ; (bank 2 missing: no slots at all)
+            cp 3
+            ret c
+            call vw_lon
             xor a
             ld [LC_BASE], a
             ld [LC_BASE + $80], a
             jr vw_loff
 ; -> A = the other side's cells (Z, NC: none or too many), vw_tmp + 2 = A
-vw_ln:      ld a, [vw_kr]
+vw_ln:      ld a, [ram_nb]                  ; (bank 2 missing: none, drawn as usual)
+            cp 3
+            jr nc, .ram
+            xor a
+            ret
+.ram:       ld a, [vw_kr]
             ld b, a
             ld a, 18
             sub b
@@ -1341,6 +1349,9 @@ vw_lcells:  ld a, [vw_tmp]
 vw_lput:    ldh a, [vw_lok]
             and a
             ret z
+            ld a, [ram_nb]
+            cp 3
+            ret c
             xor a
             ldh [vw_lok], a
             ld a, [vw_kc]

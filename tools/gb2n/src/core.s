@@ -89,6 +89,8 @@ section wram, $D563           ; (free single bytes)
 pt_hold:    ds 1            ; 1: the play time not counted (a save being summed and written)
 tr_wh:      ds 1            ; the Color's palettes mixed towards white: 1-8 that level, $80 fade_lv x 2 (trans.s)
 tr_mute:    ds 1            ; 1: the music held (the encounter transition: its noise alone)
+section wram, $CDD5           ; (free)
+ram_nb:     ds 1            ; the Game Pak's cartridge RAM banks that work (title.s t_ramchk: 0-4)
 section wram, $D576           ; (free single bytes)
 dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect (FF2's flash), else
                             ;   its fades lighten to white

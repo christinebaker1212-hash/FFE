@@ -381,7 +381,11 @@ mm_draw:    call scr_new
             ld c, 14
             ld a, S_WHITE | S_RIGHT | S_COND | S_HALF
             call tx_glv
-            ld a, 1                         ; (the main menu's snapshot: ol.s)
+            ld a, [ram_nb]                  ; (the main menu's snapshot: ol.s; in bank 2, so only
+            cp 3                            ;   with a Game Pak whose RAM has it)
+            ld a, 0
+            adc a, 0
+            xor 1
             ldh [ms_on], a
             call scr_show
             xor a

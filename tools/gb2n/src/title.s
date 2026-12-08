@@ -1845,10 +1845,17 @@ t_pkw:      db @"Whose party?", 0
 t_span:     db @"MMMMMMMMMM", 0
 t_sel0:     db @"SELECT: a b c", 0
 t_sel1:     db @"SELECT: A B C", 0
-; ---- boot: the game keeps the saves in cartridge RAM bank 0 and work data in banks 1-3 (32 KB,
-; MBC5). A Game Pak (a flash cart set to 8 KB) whose RAM banks are one would overwrite the saves:
-; then a message instead of the game. Each bank's byte at $BFFF is kept, a marker written to every
-; bank, read back, and the bytes put back (bs_line: free at boot). RAM on only during the check.
+; ---- boot (Lot Check; owner, 2026-12-08: never a dead end): the saves, suspend point and the field's
+; map stack are in cartridge RAM bank 0; banks 1-3 only hold caches that make screens faster (1 the
+; field kept through the menus, 2 the main menu's snapshot and the battle windows, 3 the gradient
+; lists). The header asks for 32 KB (MBC5, as FF1), but a Game Pak (a flash cart, a clone) may give
+; fewer banks, and then the higher numbers reach the lower banks again: a cache written there would
+; overwrite the saves. So the banks are counted: each one's byte at $BFFF kept (bs_line: free at
+; boot), a marker written to banks 3, 2, 1, 0 in that order, read back from bank 0 up: ram_nb = the
+; banks before the first that does not hold its own marker (a bank that comes back as a lower one
+; shows that lower bank's marker); the bytes put back. A cache whose bank is missing is left out (the
+; screens are drawn as they were before it). RAM on only during the count. No RAM at all (ram_nb 0):
+; a message that the game cannot be saved, then the game (A Button)
 t_ramchk:   ld a, $0A
             ld [$0000], a
             ld hl, bs_line
@@ -1859,53 +1866,55 @@ t_ramchk:   ld a, $0A
             ld [hl+], a
             inc c
             ld a, c
-            cp 8
+            cp 4
             jr nz, .sv
-            ld c, 0
+            ld c, 3
 .wr:        ld a, c
             ld [$4000], a
             add a, $A5
             ld [$BFFF], a
-            inc c
-            ld a, c
-            cp 8
-            jr nz, .wr
-            ld bc, 0                        ; C = bank, B = banks read back wrong
+            dec c
+            bit 7, c
+            jr z, .wr
+            ld c, 0                         ; C = banks that hold their own marker
 .vf:        ld a, c
             ld [$4000], a
             add a, $A5
             ld e, a
             ld a, [$BFFF]
             cp e
-            jr z, .ok
-            inc b
-.ok:        inc c
+            jr nz, .nb
+            inc c
             ld a, c
-            cp 8
+            cp 4
             jr nz, .vf
-            ld hl, bs_line
+.nb:        ld a, c
+            ld [ram_nb], a
+            ld hl, bs_line                  ; (the bytes back: only the banks that are really there)
+            ld b, c
             ld c, 0
-.rs:        ld a, c
+            inc b
+.rs:        dec b
+            jr z, .rd
+            ld a, c
             ld [$4000], a
             ld a, [hl+]
             ld [$BFFF], a
             inc c
-            ld a, c
-            cp 8
-            jr nz, .rs
-            xor a
+            jr .rs
+.rd:        xor a
             ld [$4000], a
             ld [$0000], a
-            ld a, b
+            ld a, [ram_nb]
             and a
-            ret z
-            FAR UI_BANK, scr_new            ; the message, then nothing more
-            ld bc, 0 * 256 + 4
-            ld de, 20 * 256 + 10
+            ret nz
+            FAR UI_BANK, scr_new            ; no RAM: say so, then play on (A Button)
+            ld bc, 0 * 256 + 3
+            ld de, 20 * 256 + 12
             FAR UI_BANK, win
             ld hl, t_rambad
             ld b, 16
-            ld c, 6
+            ld c, 5
 .ln:        ld a, [hl]
             and a
             jr z, .sh
@@ -1916,13 +1925,17 @@ t_ramchk:   ld a, $0A
             inc c
             jr .ln
 .sh:        call t_show
-.stop:      halt
-            jr .stop
-t_rambad:   db @"This Game Pak's", 0
-            db @"save memory cannot", 0
-            db @"be used with this", 0
-            db @"game. Please check", 0
-            db @"the Game Pak.", 0
+.wa:        call wait_frame
+            ld a, [pad_new]
+            and PAD_A | PAD_START
+            jr z, .wa
+            ret
+t_rambad:   db @"This Game Pak has no", 0
+            db @"save memory, so the", 0
+            db @"game cannot be saved.", 0
+            db @" ", 0
+            db @"Press the A Button", 0
+            db @"to play anyway.", 0
             db 0
 t_susq:     db @"Continue from the", 0
             db @"suspend point?", 0
