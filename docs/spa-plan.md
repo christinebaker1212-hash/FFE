@@ -242,10 +242,30 @@ the owner's ROM byte for byte.
     colours of its sign ($17D). To do them: tile animation (as the rings) with still colours, or a palette
     freed by the zone's objects work.
 - The original for reference: `build/ext/beetle-ngp-libretro` through `build/sbsh3` (`Emu(rom, core=...)`):
-  title: Start, then A twice (libretro B). Any level: a scratch copy of the ROM with LevelTable's entry N
-  copied over entry 0 (14 bytes at $39DE1A + 14 N; scratchpad ngplv.py; never committed).
+  title: Start, then A twice (libretro B). Any level: a scratch copy of the ROM in `build/` (never committed)
+  whose level start (sub_39E1AB) takes the number N in place of the one it is given (`LD A, N / NOP` over
+  `LD A, (XIZ+0Ch)`). Copying LevelTable's entry N over entry 0 is NOT enough: the object list goes by
+  CurLevel, so the map gets level 0's objects.
 - Found with it and fixed: the lives start at the option less one (ResetLifeCntr: the HUD shows 2), not 3.
+- **The original beside the port (2026-12-08): `tools/spa/test/orig.py LEVEL "N:keys ..."`** runs both with the
+  same input by game step and compares the player's state (position with fractions, speeds, angle, flags,
+  action), `--pic OUT.png EVERY` pictures side by side; a life lost realigns both at the level's start. The
+  port's state is read after the step's objects (a frame after a step made ahead by pre_run). Found with it:
+  - **The objects ran a step ahead of the player.** The original moves the camera once a step, before the
+    object list (RefreshCameras in the root task), from the speeds the player's routine set the step before
+    (SetCameraMove): the loader (LoadObjects), IsOnScreen, the off-screen kill and the range checks
+    (GetCameraPos) see the step before's camera; only sprites are placed with the player's own predicted
+    camera (PlrPlane2Pos: ConvertToScrPos, DoSpriteAnimat, AddSprObj_Plane2). The port used this step's
+    camera for all, so everything loaded one step early: a Chopper hit Sonic a step before the original's.
+    Now `obj.s ngp_cam` keeps both: `ncam` (the real camera, the step before's) and `scam` (the sprites').
+  - Checked after it, two input scripts of 900 steps each: Neo South Island 1, 2 and Secret Plant 1, 2
+    identical to the original in every compared field (but the two speeds in the first step of a death: the
+    port sets them at once, the original a step later; the positions are the same).
+  - The sea's glitter on the boss level (NSI 2) blinked (dots / plain) where the original alternates two dot
+    patterns: the arena's four palettes had dropped one of the cycle's two phases. `convert.py dist`: two
+    phases of one cycle drawn as one cost ANIM times too (they would move together). Both phases animated now.
 - Test tools (`tools/spa/test/`, need `build/sbsh3` from setup_env.sh; run from the repository root):
+  `orig.py` (above),
   `lag.py ROM FRAMES WORKERS --steps --period N [--levels A,B]` (lag frames, checker violations, hangs),
   `same.py ROM_A ROM_B FRAMES STEP WORKERS` (two builds' pictures by game step), `sheet.py` (screenshot sheets,
   `--boss` for the `--one --level 1 --pos 5250,560 --boss1` build), `samp.py` (a `--samp` build: sampling

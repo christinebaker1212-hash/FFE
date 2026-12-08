@@ -2,20 +2,26 @@
 port, the same input step by step: the player's state compared (position with its fractions, speeds, angle,
 flags, action) and, with --pic, pictures side by side.
     python3 tools/spa/test/orig.py LEVEL SCRIPT [--rom build/spa.gbc] [--all] [--pic OUT.png EVERY] [--from STEP]
+    [--t0 N] [--off K]
 SCRIPT: items N:keys, N game steps with the keys held (r l u d, a = jump, - none), e.g. "60:r 20:- 30:ra 100:r".
-LEVEL 0-12. A level other than 0: a scratch copy of the ROM in build/ (git-ignored) with LevelTable's entry
-copied over entry 0, so the title's START goes there.
+LEVEL 0-12. A level other than 0: a scratch copy of the ROM in build/ (git-ignored) in which the level's start
+(sub_39E1AB) takes that number in place of the one it is given, so the title's START goes there.
+Both run without input to the level's step N (--t0, 120: LevelTime / lvl_time), the port K steps more (--off), so
+that the objects are in the same phase when the script starts.
+A life lost (the level's time back at its start in either): both run on without input to the level's step N again,
+and the script goes on from there (the steps the restart took are not compared).
 Both games make a step every second frame. The port's player stage can run a step ahead (game.s pre_run):
-its player steps are counted as fc_tick + pre_f, and its state is taken when that count goes up."""
+its player steps are counted as fc_tick + pre_f, and its state is taken when that count goes up, or a frame
+later when the step was made ahead (after that step's objects, which can move the player: springs, hits)."""
 import os
 import sys
 from emu import Emu, ram, ROOT
 
 CORE = os.path.join(ROOT, 'build', 'ext', 'beetle-ngp-libretro', 'mednafen_ngp_libretro.so')
 NGC = os.path.join(ROOT, 'roms', 'spa.ngc')
-LEVELTABLE = 0x39DE1A - 0x200000                # (14 bytes a level)
+LVSET = 0x39E1AB - 0x200000                     # sub_39E1AB: LD A, (XIZ+0Ch) / LD (CurLevel), A
 PLAYER = 0x6708                                 # PlayerObject (the port's PL has the same offsets)
-GTIMER = 0x4000
+LTIME = 0x67CC                                  # LevelTime: the level's steps (the port's lvl_time)
 # the fields compared: name, offset, bytes
 FIELDS = [('flags', 0x0B, 1), ('angle', 0x10, 1), ('x.f', 0x11, 1), ('x', 0x12, 2), ('sprfl', 0x14, 1), ('y.f', 0x15, 1),
           ('y', 0x16, 2), ('gsp', 0x18, 2), ('xsp', 0x1A, 2), ('ysp', 0x1C, 2), ('move', 0x49, 1)]
@@ -24,11 +30,12 @@ KEYS = {'a': 'b', 'b': 'a'}                     # (the NGPC's A is libretro B)
 
 
 class Orig:
-    def __init__(self, level=0):
+    def __init__(self, level=0, t0=120):
         rom = NGC
         if level:
             b = bytearray(open(NGC, 'rb').read())
-            b[LEVELTABLE:LEVELTABLE + 14] = b[LEVELTABLE + 14 * level:LEVELTABLE + 14 * level + 14]
+            assert b[LVSET:LVSET + 3] == bytes.fromhex('8e0c21')
+            b[LVSET:LVSET + 3] = bytes([0x21, level, 0])        # LD A, level / NOP
             rom = os.path.join(ROOT, 'build', 'spa_lv%d.ngc' % level)
             open(rom, 'wb').write(b)
         self.e = e = Emu(rom, core=CORE)
@@ -39,29 +46,33 @@ class Orig:
         e.f(200)
         e.f(4, 'b')
         self.steps = 0
-        # into the level: the player object's X set and standing for a while
-        idle, last = 0, None
-        for i in range(900):
+        # into the level, to its step t0 (LevelTime counts the steps): the frame it shows on
+        for i in range(3000):
             e.f(1)
-            p = self.mem(PLAYER, 0x20)
-            st = (p[0x12:0x14], p[0x16:0x18], p[0:4])
-            ok = p[0x12:0x14] not in (b'\x00\x00', b'\xff\xff') and p[0:4] != b'\xff\xff\xff\xff'
-            idle = idle + 1 if st == last and ok else 0
-            last = st
-            if idle >= 60:
+            if int.from_bytes(self.mem(LTIME, 2), 'little') == t0 and self.mem(PLAYER, 4) != b'\xff\xff\xff\xff':
                 break
-        # the frame after which a step's result shows: the global timer's change
-        t = self.mem(GTIMER, 2)
-        for i in range(8):
-            e.f(1)
-            u = self.mem(GTIMER, 2)
-            if u != t:
-                break
-            t = u
+        else:
+            raise SystemExit('the original did not reach the level')
 
     def mem(self, a, n=1):
         i = a - 0x4000
         return self.e.R(i >> 12, 0xD000 + (i & 0xFFF), n)
+
+    def time(self):
+        return int.from_bytes(self.mem(LTIME, 2), 'little')
+
+    def again(self, t0, last):
+        """a life lost: on, without input, to the level's start again (its time back below the last one seen) and
+        to its step t0"""
+        for i in range(6000):
+            if self.time() < min(last, t0):
+                break
+            self.e.f(1)
+        for i in range(3000):
+            if self.time() == t0:
+                return
+            self.e.f(1)
+        raise SystemExit('the original did not start the level again')
 
     def step(self, keys):
         """a game step with the keys held: two frames"""
@@ -72,27 +83,44 @@ class Orig:
 
 
 class Port:
-    def __init__(self, rom, level=0):
+    def __init__(self, rom, level=0, t0=120):
         self.e, self.R = Emu(rom), ram(rom)
         e, R = self.e, self.R
         e.start()
         e.P(0, R['cur_level'], '%02X' % ((level - 1) % 13))     # the level loaded anew (as same.py)
         e.P(0, R['lvl_state'], '04')
-        idle, t = 0, e.r(R['fc_tick'], 1)[0]
-        for i in range(2000):
+        for i in range(300):                        # (the load: the level's time back at 0)
             e.f(1)
-            u = e.r(R['fc_tick'], 1)[0]
-            if u != t and idle >= 8:
+            if not any(e.r(R['lvl_time'], 2)) and i > 30:
                 break
-            idle = idle + 1 if u == t else 0
-            t = u
-        e.f(120)                                    # (standing, as the original's wait)
+        for i in range(3000):                       # to its player step t0 (lvl_time and the step made ahead)
+            e.f(1)
+            if int.from_bytes(e.r(R['lvl_time'], 2), 'little') + e.r(R['pre_f'], 1)[0] >= t0:
+                break
         self.t = e.r(R['fc_tick'], 1)[0]
         self.k = e.r(R['pre_f'], 1)[0]
         self.lag0 = e.r(R['lag_n'], 1)[0]
 
-    def step(self, keys):
-        """the frames until the next player step is made, the keys held"""
+    def time(self):
+        return int.from_bytes(self.e.r(self.R['lvl_time'], 2), 'little')
+
+    def again(self, t0, last):
+        e, R = self.e, self.R
+        for i in range(6000):
+            if self.time() < min(last, t0):
+                break
+            e.f(1)
+        for i in range(3000):
+            if self.time() + e.r(R['pre_f'], 1)[0] >= t0:
+                break
+            e.f(1)
+        self.t = e.r(R['fc_tick'], 1)[0]
+        self.k = e.r(R['pre_f'], 1)[0]
+
+    def step(self, keys, nxt=None):
+        """the frames until the next player step is made, the keys held. A step made ahead (pre_run: the objects
+        of that step have not run yet): one frame more, the next step's keys held (the pad is read by the player's
+        stage only), so that the state is the one after the step's objects, as the original's"""
         e, R = self.e, self.R
         for i in range(600):
             e.f(1, keys or '-')
@@ -102,6 +130,10 @@ class Port:
             self.t, self.k = t, k
             if d > 0:
                 break
+        if self.k:
+            e.f(1, (keys if nxt is None else nxt) or '-')
+            self.t = e.r(R['fc_tick'], 1)[0]
+            self.k = e.r(R['pre_f'], 1)[0]
         return e.r(0xC400, 0x50)                   # (defs.s PL)
 
 
@@ -125,10 +157,22 @@ if __name__ == '__main__':
     frm = int(a[a.index('--from') + 1]) if '--from' in a else 0
     pic = a[a.index('--pic') + 1] if '--pic' in a else None
     every = int(a[a.index('--pic') + 2]) if pic else 0
-    o, p = Orig(lv), Port(rom, lv)
+    t0 = int(a[a.index('--t0') + 1]) if '--t0' in a else 120
+    off = int(a[a.index('--off') + 1]) if '--off' in a else 0
+    o, p = Orig(lv, t0), Port(rom, lv, t0 + off)
     ims, bad = [], 0
+    lo, lp = o.time(), p.time()
     for n, k in enumerate(keys):
-        po, pp = o.step(k), p.step(k)
+        po, pp = o.step(k), p.step(k, keys[n + 1] if n + 1 < len(keys) else k)
+        to, tp = o.time(), p.time()
+        if to < lo or tp < lp:                      # a life lost (the level's time back): both from its start again
+            print('step %4d: the level again (the original%s, the port%s)' % (
+                n + 1, '' if to < lo else ' not yet', '' if tp < lp else ' not yet'))
+            o.again(t0, lo)
+            p.again(t0 + off, lp)
+            lo, lp = o.time(), p.time()
+            continue
+        lo, lp = to, tp
         d = [f for f, of, ln in FIELDS if (val(po, of, ln) ^ val(pp, of, ln)) & MASK.get(f, 0xFFFF)]
         if (d or '--all' in a) and n >= frm:
             bad += bool(d)

@@ -43,12 +43,12 @@ do_sprite_anim:
             ld a, [hl-]
             ld d, a                         ; DE = X (kept)
             push de
-            ld a, [ncam_x]
+            ld a, [scam_x]
             ld c, a
             ld a, e
             sub c
             ld [hl+], a
-            ld a, [ncam_x + 1]
+            ld a, [scam_x + 1]
             ld c, a
             ld a, d
             sbc c
@@ -60,10 +60,10 @@ do_sprite_anim:
             ld a, [hl-]
             ld b, a                         ; BC = Y (kept)
             push bc
-            ld a, [ncam_y]
+            ld a, [scam_y]
             add a, 151
             ld e, a
-            ld a, [ncam_y + 1]
+            ld a, [scam_y + 1]
             adc a, 0
             ld d, a
             ld a, e

@@ -643,9 +643,9 @@ o_atan:     ld a, l
 ; ConvertToScrPos: the object's position -> o_sx, o_sy (screen)
 o_scr:      ld a, $12
             call og16
-            ld a, [ncam_x]
+            ld a, [scam_x]
             ld e, a
-            ld a, [ncam_x + 1]
+            ld a, [scam_x + 1]
             ld d, a
             ld a, l
             sub e
@@ -657,10 +657,10 @@ o_scr:      ld a, $12
             call og16
             ld d, h
             ld e, l
-            ld a, [ncam_y]
+            ld a, [scam_y]
             add a, 151
             ld l, a
-            ld a, [ncam_y + 1]
+            ld a, [scam_y + 1]
             adc a, 0
             ld h, a
             ld a, l

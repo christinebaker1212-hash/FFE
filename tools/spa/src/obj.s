@@ -140,11 +140,22 @@ obj_level_init:
             inc [hl]
             ret
 
-; the original's camera: X = cam_x, Y (bottom-up, the 152-line screen's bottom) = height - 152 - cam_y
-ngp_cam:    ld a, [cam_x]
-            ld [ncam_x], a
+; the original's cameras, for the objects. scam: the one the player's stage of this step made (PlrPlane2Pos: sprites
+; are placed with it); ncam: the real one (GetCameraPos: loading, IsOnScreen, off-screen kill, ranges), which the
+; original moves once a step before the object list runs (RefreshCameras), so it is the step before's.
+; X = cam_x, Y (bottom-up, the 152-line screen's bottom) = height - 152 - cam_y
+ngp_cam:    ld hl, scam_x
+            ld de, ncam_x
+            ld b, 4
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld a, [cam_x]
+            ld [scam_x], a
             ld a, [cam_x + 1]
-            ld [ncam_x + 1], a
+            ld [scam_x + 1], a
             ld a, [lv_h]
             ld l, a
             ld a, [lv_h + 1]
@@ -157,10 +168,10 @@ ngp_cam:    ld a, [cam_x]
             ld d, a
             ld a, l
             sub e
-            ld [ncam_y], a
+            ld [scam_y], a
             ld a, h
             sbc d
-            ld [ncam_y + 1], a
+            ld [scam_y + 1], a
             ret
 
 ; ---- the objects' step: load what comes near (LoadObjects), then run every object
@@ -1182,3 +1193,7 @@ ob_x1:      ds 2
 ob_y0:      ds 2
 ob_y1:      ds 2
 po_t:       ds 1
+
+section wram, $C0A0                 ; (a gap below game.s's cur_level)
+scam_x:     ds 2                            ; (ngp_cam: the sprites' camera, X then Y)
+scam_y:     ds 2

@@ -213,7 +213,12 @@ work remaining, scope and plan. Commit and push it with the work.
   Then (2026-12-08): the levels' palette cycles (waterfalls, sea, lights: `rom.py pal_cycles`, colour tags
   through `convert.py`'s packing, `src/bgc.s` in bank 2); the lives start at 2 as the original. The original runs
   for reference in `build/ext/beetle-ngp-libretro` (how: `docs/spa-plan.md`).
-  Next: the rest of the lag spots, then bosses 1-6 and the 1:1 audit (objects by zone, menus, UI, sound).
+  Then (2026-12-08, later): `tools/spa/test/orig.py` runs the original and the port with the same input, step by
+  step. Found and fixed with it: the objects ran a step ahead of the player (the original's loader / off-screen
+  checks see the step before's camera: `obj.s ngp_cam`, ncam / scam); the boss level's sea blinked instead of
+  shimmering. NSI 1-2 and Secret Plant 1-2: identical to the NGPC over two 900-step input scripts.
+  Next: the rest of the lag spots, then bosses 1-6 and the 1:1 audit (objects by zone, menus, UI, sound),
+  each level checked with orig.py as its objects are finished.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

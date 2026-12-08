@@ -146,6 +146,8 @@ level_load: xor a
             call plr_init
             call cam_fol0
             call bank0x
+            call ngp_cam                    ; (obj.s: the objects' two cameras, both the start's)
+            call ngp_cam
             call draw_all
             call lv_flush                   ; (everything, in the V-Blanks)
             call set_scroll

@@ -3652,9 +3652,9 @@ pipe_lid:   ld a, 8
             push hl
             call o_scr
             pop hl
-            ld a, [ncam_x]
+            ld a, [scam_x]
             ld e, a
-            ld a, [ncam_x + 1]
+            ld a, [scam_x + 1]
             ld d, a
             ld a, l
             sub e

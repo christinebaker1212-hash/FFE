@@ -37,8 +37,8 @@ def dist(a, b):
     if (ta and not A) or (tb and not B):
         return dist0(a, b) + 1000000
     if A and B:
-        if A[0] == B[0]:
-            return sum(w * dist0(x, y) for x, y, w in zip(A[1], B[1], A[2]))
+        if A[0] == B[0]:                    # (two phases of one cycle as one: they would move together, ANIM times)
+            return ANIM * sum(w * dist0(x, y) for x, y, w in zip(A[1], B[1], A[2]))
         return sum(u * w * dist0(x, y) for x, u in zip(A[1], A[2]) for y, w in zip(B[1], B[2]))
     if A:
         return ANIM * sum(w * dist0(x, b) for x, w in zip(A[1], A[2]))
