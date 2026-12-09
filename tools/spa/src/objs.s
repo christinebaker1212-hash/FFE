@@ -1023,8 +1023,8 @@ ngp_3CE40E: ld e, $10
 sign_end:   ld a, [lim_en]
             bit 0, a
             jr nz, .l
-            ld a, [lv_w]                    ; (no limits yet: the level's: width - 160)
-            sub 160
+            ld a, [lv_w]                    ; (no limits yet: the level's, InitCamera's: width - 224)
+            sub 224
             ld [lim_x1], a
             ld a, [lv_w + 1]
             sbc 0
