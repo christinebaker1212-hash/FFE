@@ -169,6 +169,189 @@ bgc_vbl:    ld a, [cur_level]
             dec b
             jr nz, .c
             ret
+; ---- the fade to black after an act (Game_ClearWait -> Game_StartFade / Game_FadeOut): the level goes on (drawn,
+; its objects run) while the global fade (SetGlobalFade: added to every colour's red, green and blue) goes one step
+; darker every second step, 15 steps; the step after the last, Game_AfterAct (game.s: the next level). Here the
+; palettes as shown are read once (fd_vbl, the V-Blank after the first step) into FD_BUF, darkened there a step at
+; a time (2 of 31 a component; the last step black), and written whole in the V-Blank after; meanwhile the object
+; palettes and the cycles are not written (game.s); the act results' line colours (res.s RS_EV) darkened in place.
+FD_BUF     = $DC00                  ; (WRAM 6) the BG palettes, then the OBJ palettes (64 bytes each)
+
+; a step of the fade (game.s, while lvl_state is 4): carry once it is over
+fd_step:    ldh a, [fd_f]
+            bit 7, a
+            jr nz, .on
+            ld a, $81                       ; (bit 0: the palettes read in the next V-Blank)
+            ldh [fd_f], a
+            xor a
+            ldh [fd_lv], a
+            ld a, 2                         ; (Game_ClearWait's step, then Game_StartFade's: the first step
+            ldh [fd_t], a                   ;   darker two steps after that)
+            and a
+            ret
+.on:        ldh a, [fd_lv]
+            cp 15
+            ccf
+            ret c
+            ldh a, [fd_t]                   ; (every second step: the delay 1, as the original's)
+            dec a
+            ldh [fd_t], a
+            bit 7, a
+            ret z
+            ld a, 1
+            ldh [fd_t], a
+            ldh a, [fd_lv]
+            inc a
+            ldh [fd_lv], a
+            ld b, a
+            ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, FD_BUF
+            ld c, 64
+            call fd_dk
+            ldh a, [rs_mc]                  ; the act results' line colours (WRAM 2 RS_EV: 24 bytes a record, P's
+            and a                           ;   4 colours at +4, Q's at +13; kinds 0 and $10; the end: line $FF)
+            jr z, .nr
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, RS_EV
+.r:         ld a, [hl+]
+            inc a
+            jr z, .nr
+            ld a, [hl+]
+            and $EF
+            jr nz, .rn
+            push hl
+            inc hl
+            inc hl
+            ld c, 4
+            call fd_dk
+            inc hl
+            ld c, 4
+            call fd_dk
+            pop hl
+.rn:        ld de, 22
+            add hl, de
+            jr .r
+.nr:        pop af
+            ldh [rSVBK], a
+            ldh a, [fd_f]                   ; (written in the next V-Blank)
+            or 2
+            ldh [fd_f], a
+            and a
+            ret
+
+; C colours at HL one fade step darker (B: the step; 15 black); HL after them
+fd_dk:      ld a, b
+            cp 15
+            jr nz, .l
+            xor a
+.z:         ld [hl+], a
+            ld [hl+], a
+            dec c
+            jr nz, .z
+            ret
+.l:         ld a, [hl+]                     ; (a component under 2 made 2, then 2 off each: no borrows between)
+            ld e, a
+            ld d, [hl]
+            and $1E
+            jr nz, .r
+            ld a, e
+            and $E0
+            or 2
+            ld e, a
+.r:         ld a, e
+            and $C0
+            jr nz, .g
+            ld a, d
+            and 3
+            jr nz, .g
+            ld a, e
+            and $1F
+            or $40
+            ld e, a
+.g:         ld a, d
+            and $78
+            jr nz, .b
+            ld a, d
+            and $83
+            or 8
+            ld d, a
+.b:         ld a, e
+            sub $42
+            dec hl
+            ld [hl+], a
+            ld a, d
+            sbc 8
+            ld [hl+], a
+            dec c
+            jr nz, .l
+            ret
+
+; the step's V-Blank (game.s, while fd_f is set): the palettes read (bit 0) or the darkened ones written (bit 1)
+fd_vbl:     ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ldh a, [fd_f]
+            bit 0, a
+            jr z, .w
+            res 0, a
+            ldh [fd_f], a
+            ld hl, FD_BUF
+            ld de, rBCPS
+            call .rd
+            ld de, rOCPS
+            call .rd
+            jr .x
+.w:         bit 1, a
+            jr z, .x
+            res 1, a
+            ldh [fd_f], a
+            ld hl, FD_BUF
+            ld a, $80
+            ldh [rBCPS], a
+            ldh [rOCPS], a
+            ld c, low(rBCPD)
+            ld b, 16
+.wb:        ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            dec b
+            jr nz, .wb
+            ld c, low(rOCPD)
+            ld b, 16
+.wo:        ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            dec b
+            jr nz, .wo
+.x:         pop af
+            ldh [rSVBK], a
+            ret
+.rd:        ld b, 0                         ; (64 bytes: the index set for each, as reading does not count up)
+.rl:        ld a, b
+            ld c, e
+            ldh [c], a
+            inc c
+            ldh a, [c]
+            ld [hl+], a
+            inc b
+            bit 6, b
+            jr z, .rl
+            ret
 bgc_end:
 
 section wram, $C160                 ; (the level's RAM, cleared at each load: a gap after obj2.s's variables)

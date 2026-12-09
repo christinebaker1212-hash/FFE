@@ -128,6 +128,7 @@ level_load: xor a
             xor a
             ld [death], a
             ld [g_fade], a
+            ldh [fd_f], a
             ld [lvl_state], a
             ld [bgm_cnt], a                 ; (ResetLvlCntrs)
             ld [bgm_lock], a
@@ -183,10 +184,18 @@ game_loop:  call wait_vbl
             call hd_pause
             call prof_mk
             call pres_mid                   ; the step's VRAM work, in the V-Blank (main.s: the picture between)
-            call pal_vbl
+            ldh a, [fd_f]                   ; (the fade after an act: its palettes only, bgc.s fd_vbl)
+            and a
+            jr z, .pv
+            ld hl, fd_vbl
+            ld a, 2
+            call far_call
+            jr .pd
+.pv:        call pal_vbl
             ld a, [bgc_pend]                ; (bgc.s: the level's palette cycles, the colours that changed)
             and a
             call nz, bgc_go
+.pd:
             call prof_mk
             call spr_upload
             call prof_mk
@@ -228,9 +237,14 @@ game_loop:  call wait_vbl
             call prof_mk
             call lvl_tick
             call prof_mk
-            ld a, [lvl_state]               ; the act cleared (sub_39EA85: 4): the next level
+            ld a, [lvl_state]               ; the act cleared (sub_39EA85: 4): the fade, then the next level
             cp 4
-            jr z, .clear
+            jr nz, .nc
+            ld hl, fd_step                  ; (bgc.s)
+            ld a, 2
+            call far_call
+            jr c, .clear
+.nc:
             ld hl, death_chk                ; (plr.s)
             ld a, 1
             call far_call
