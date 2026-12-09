@@ -569,11 +569,21 @@ lv_set:     ld a, [lp_x]                    ; (the player's start, for plr_init:
 lv_white:   ldh a, [rLCDC]
             bit 7, a
             ret z
+            ld a, $FF
+            call lv_fill
+lv_hdx:     ldh a, [rHDMA5]                 ; then the display off (white too: the load at full speed), in a
+            bit 7, a                        ;   V-Blank (lcd_off), an H-Blank copy stopped first
+            jr nz, .o
+            xor a
+            ldh [rHDMA5], a
+.o:         jp lcd_off
+; every BG / OBJ colour A ($FF white, 0 black) and no sprites, in a V-Blank
+lv_fill:    push af
             call lv_vbl
             ld a, $80
             ldh [rBCPS], a
             ldh [rOCPS], a
-            ld a, $FF
+            pop af
             ld b, 64
 .p:         ldh [rBCPD], a
             ldh [rOCPD], a
@@ -582,13 +592,110 @@ lv_white:   ldh a, [rLCDC]
             ld hl, OAMBUF
             ld bc, 160
             call memclr
-            call hram_dma
-            ldh a, [rHDMA5]                 ; then the display off (white too: the load at full speed), in a
-            bit 7, a                        ;   V-Blank (lcd_off), an H-Blank copy stopped first
-            jr nz, .o
+            jp hram_dma
+
+; ---- the demo (LoadDemoPlay, DemoKeys_Proc / _Init / _Finish, DemoPlay_Wait). The title's countdown starts it
+; (scr.s t_demo: dm_on, then game_start); the two demos alternate (dm_id): Demo_LevelList's level, the random
+; numbers from $1999, the recorded keys (build.py demo_tab: pairs of steps, NGPC keys) as the player's keys (plr.s
+; pad_ngp). The original reads them once a step from the demo's start and its play (LevelTime 1) begins at the
+; 70th read; here the reads start with the play (the load and the title card take other numbers of steps), as the
+; original's 70th, and GlobalTimer is set to the original's there. A or B (the real keys): the title; the 630th
+; step from the start (LevelTime 560): the SEGA screen, the screen black at once (SetEmptyWindow), the title music
+; loaded (LoadSoundGroup 1).
+DM_SKIP    = 70                                 ; (the reads before the play)
+DM_END     = 560                                ; (the play's last step shown)
+dm_init:    ld a, [dm_on]                   ; (game.s game_start)
+            and a
+            ret z
+            ld a, 1
+            ld [dm_on], a
+            ld a, [dm_id]
+            ld e, a
+            ld d, 0
+            ld hl, DEMO_TAB
+            add hl, de
+            ld a, [hl]
+            ld [cur_level], a
+            ld hl, DEMO_TAB + 2
+            ld a, e
+            and a
+            jr z, .k
+            ld hl, DEMO_TAB + 2 + $60
+.k:         ld a, [hl+]                     ; (the first keys' steps, the reads before the play taken off)
+            sub DM_SKIP
+            ld [dm_dly], a
+            ld a, l
+            ld [dm_ptr], a
+            ld a, h
+            ld [dm_ptr + 1], a
+            ld a, e
+            xor 1
+            ld [dm_id], a
+            ld hl, $1999                    ; (SetRNGState: the demo plays the same each time)
+            jp rng_seed
+; the demo's keys for this player step (NGPC bits; plr.s pad_ngp): none before the play
+dm_keys:    ld a, [lvl_time]
+            ld b, a
+            ld a, [lvl_time + 1]
+            or b
+            ret z
+            ld a, [dm_on]
+            dec a
+            jr nz, .p
+            ld a, 2
+            ld [dm_on], a
+            ld a, DM_SKIP                   ; (GlobalTimer: 0 at the demo's start, its reads before the play)
+            ld [g_timer], a
+            xor a
+            ld [g_timer + 1], a
+.p:         ld a, [dm_ptr]
+            ld l, a
+            ld a, [dm_ptr + 1]
+            ld h, a
+            ld a, [dm_dly]
+            dec a
+            ld [dm_dly], a
+            jr nz, .k
+            inc hl
+            ld a, [hl+]
+            ld [dm_dly], a
+            ld a, l
+            ld [dm_ptr], a
+            ld a, h
+            ld [dm_ptr + 1], a
+.k:         ld a, [hl]
+            ret
+; a step of the demo (ring.s b2_step, from game.s game_loop): its end
+dm_tick:    ld a, [dm_on]
+            and a
+            ret z
+            ldh a, [pad]                    ; (A or B, the real keys: DemoPlay_Wait's BIOS_Joypad)
+            and $30
+            ld b, 1
+            jr nz, .end
+            ld a, [lvl_time]
+            cp low(DM_END)
+            ret nz
+            ld a, [lvl_time + 1]
+            cp high(DM_END)
+            ret nz
+            ld b, 2
+.end:       xor a
+            ld [dm_on], a
+            ld a, b
+            ld [dm_x], a
+            xor a
+            call lv_fill
+            ldh a, [rHDMA5]                 ; (an H-Blank copy stopped)
+            bit 7, a
+            jr nz, .h
             xor a
             ldh [rHDMA5], a
-.o:         jp lcd_off
+.h:         ld hl, $7F                      ; (the music stopped, the title's sounds loaded)
+            call snd_play
+            ld a, 1
+            call snd_group
+            jp title_far                    ; (scr.s scr_title: dm_x 1 the title, 2 the SEGA screen)
 #if T_SAMP
 ; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
 ; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
@@ -661,6 +768,14 @@ samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped
             ret
 #endif
 bgc_end:
+
+section wram, $C0CC                 ; (outside the level's RAM: the demo, bgc.s dm_*)
+dm_on:      ds 1                            ; 0 no demo, 1 its load / card, 2 its play
+dm_id:      ds 1                            ; the next demo (0, 1)
+dm_ptr:     ds 2                            ; its keys now
+section wram, $C0FE
+dm_dly:     ds 1                            ; their steps left
+dm_x:       ds 1                            ; the demo over: 1 to the title, 2 to the SEGA screen (scr.s scr_title)
 
 section wram, $C160                 ; (the level's RAM, cleared at each load: a gap after obj2.s's variables)
 bgc_pend:   ds 1                            ; the cycles whose colours are due (a bit each)

@@ -245,7 +245,10 @@ work remaining, scope and plan. Commit and push it with the work.
   screen's edge: identical); the next step's player stage ahead as a coroutine stopped by the V-Blank (game.s
   co_*), `sc_late` in a step's first frame too (docs/spa-plan.md "Work done ahead"). Next: demo, special stages.
   Then: level loads with the display off behind white (9 frames for ~35; memclr unrolled, the map's tiles copied
-  once); the card's Sonic still ~14 frames later than the NGPC's after a reload. Next: demo, special stages.
+  once); the card's Sonic still ~14 frames later than the NGPC's after a reload.
+  Then: the demo (both demos' keys from the owner's ROM, alternating, A / B to the title, the SEGA screen after 630
+  steps; docs/spa-plan.md "The demo"): NSI 1 identical to the NGPC's; Cosmic Casino 1 waits for the zone's objects.
+  Fixed with it: monitors rolled into on the ground hopped instead of breaking. Next: special stages.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

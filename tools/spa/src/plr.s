@@ -1383,7 +1383,10 @@ set_ang_e:  ld a, e
             ret
 
 ; ---- the joypad in the NGPCs order (bit 0 up, 1 down, 2 left, 3 right, 4 A, 5 B)
-pad_ngp:    ld a, [cd_on]                   ; (none while the title card shows: the original's player takes the
+pad_ngp:    ld a, [dm_on]                   ; (the demo: its recorded keys, bgc.s dm_keys)
+            and a
+            jr nz, .dm
+            ld a, [cd_on]                   ; (none while the title card shows: the original's player takes the
             and a                           ;   keys from Game_StartPlay on)
             jr nz, .no
             ldh a, [pad]
@@ -1396,6 +1399,20 @@ pad_ngp:    ld a, [cd_on]                   ; (none while the title card shows: 
 .no:        xor a
             ld [jhold], a
             ld [jpress], a
+            ret
+.dm:        ld hl, dm_keys
+            ld a, 2
+            call far_call
+            ld b, a
+            ld a, [cd_on]
+            and a
+            jr nz, .no
+            ld a, [jhold]                   ; (SetJoypadMask: pressed = held now, not before)
+            cpl
+            and b
+            ld [jpress], a
+            ld a, b
+            ld [jhold], a
             ret
 .cv:        ld c, a
             ld b, 0

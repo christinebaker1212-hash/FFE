@@ -19,6 +19,9 @@ game_start: xor a
             ldh a, [vbl_cnt]
             ld l, a
             call rng_seed
+            ld hl, dm_init                  ; (the demo: its level, its random numbers; bgc.s)
+            ld a, 2
+            call far_call
             ; (fall through)
 ; a level from its start (ResetLvlCntrs, sub_39E221: no star post)
 level_new:  ld a, 1

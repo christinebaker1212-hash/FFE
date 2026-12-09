@@ -318,7 +318,7 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 - [x] Music and sound effects (our driver; title, levels, jingles) [~ objects' sounds]
 - [~] SEGA screen [x] (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps) [ ] its voice
   (8 kHz PCM), title menu [x] (START / GO TO ROOM; CONTINUE with a save [ ]), intro animation [ ]
-  (ShowTitleAnim), demo play [ ] (690 / 900 steps idle)
+  (ShowTitleAnim), demo play [x] (690 / 900 steps idle; NSI 1 as the NGPC, Cosmic Casino 1 waits for its objects)
 - [ ] Pause (OPTION -> Start), reset (A + B + Start + Select, Lot Check)
 - [ ] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
   (continue screen; flowers in special stages give continues), CONTINUE from the save
@@ -488,6 +488,28 @@ a step at a time (2 of 31 a component, the last step black) and written whole in
 the object palettes and the palette cycles are not written; the act results' line colours (RS_EV) are darkened
 in place. Palette RAM is read and written only outside mode 3, the index set for each byte (the results' line
 interrupt sets it too). Lag 0.
+
+### The demo (bgc.s `dm_*`, plr.s `pad_ngp`, scr.s `t_demo`)
+As LoadDemoPlay / DemoKeys_Proc / DemoPlay_Wait, checked against the original running its demos:
+- The title's countdowns (690 steps from the title animation, 900 idle on the title) start it: the two demos
+  alternate (NSI 1, Cosmic Casino 1: Demo_LevelList), the random numbers from $1999, pause off (the port has none
+  yet), the level started as by START.
+- The recorded keys come from the owner's ROM at build time (build.py `demo_tab`: Demo_PtrList's two records,
+  pairs of steps and NGPC keys, in bank 2 DEMO_TAB) and replace the player's keys a step at a time (plr.s
+  `pad_ngp` through `dm_keys`; none while the title card shows, as the original's player).
+- The original reads a key every step from the demo's start, and its play (LevelTime 1) begins at the 70th read:
+  the port's load and card take other numbers of steps, so its reads start with the play, as the original's
+  70th, and GlobalTimer is set to the original's there.
+- A or B (the real keys, as DemoPlay_Wait's BIOS_Joypad) ends it with the title and its music; the 630th step
+  from the start (LevelTime 560) with the SEGA screen; the screen black at once (SetEmptyWindow), the music
+  stopped, the title's sounds loaded.
+- Checked by the key record's position (one read a player step): NSI 1 identical to the original's player
+  (position, fractions, speeds) over the whole demo. Found with it: a monitor that Sonic rolled into on the ground
+  hopped instead of breaking (objs.s `m_below` returned the attack check's carry; sub_39CE44 clears it): fixed.
+  Cosmic Casino 1 parts at step 122, where the original's Sonic bounces off Obj35 (the port has no Cosmic Casino
+  objects yet): it comes right with the zone's objects.
+- Known: the port reaches the demo ~200 frames later than the original after power on (the Color's boot
+  animation, ~150 frames, and the title's few frames).
 
 ### The death, time over, GAME OVER / TIME OVER and the load (bgc.s `dth_*`, plr.s `p_tmo`, game.s)
 As the NGPC (Game_InLevel, CheckTimeOver, Game_GetOverTxt), checked frame by frame against the original:

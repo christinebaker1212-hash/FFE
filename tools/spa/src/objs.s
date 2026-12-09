@@ -387,7 +387,7 @@ m_pal:      ld a, $42
 ; sub_39CE44: the player in the air, going up, below it -> carry
 m_below:    ld a, [P_FL]
             bit 1, a
-            ret z
+            jr z, .no                       ; (on the ground: no; carry cleared, as sub_39CE44's RCF)
             ld a, [P_YSP + 1]
             bit 7, a
             jr nz, .no

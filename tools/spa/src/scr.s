@@ -1036,6 +1036,14 @@ scr_show:   ld a, 15
 ; started: LoadTitleScr); faded out (FadeOutToBlack): the title animation (LoadTitleAnim)
 scr_title:  ld sp, $C800
             call vec_init
+            ld hl, dm_x                     ; (the demo's end: A / B, the title with its music; else the SEGA
+            ld a, [hl]                      ;   screen)
+            ld [hl], 0
+            dec a
+            jr nz, .s
+            inc a
+            jp sw_title
+.s:
             ld hl, scr_none
             call set_tick
             ld hl, SCRT_SEGA
@@ -1553,9 +1561,11 @@ tm_dec:     ld hl, sv_tm
             ld [hl-], a
             or [hl]
             ret
-; the demo (StartDemoPlay; LoadSegaScreen after it): not here yet, the SEGA screen again
+; the demo (StartDemoPlay, LoadDemoPlay: bgc.s dm_*; after it the SEGA screen, or the title on A / B)
 t_demo:     call scr_black
-            jp scr_title
+            ld a, 1
+            ld [dm_on], a
+            jp game_start
 
 ; ---- the title (SwitchToTitle; A = 1: the title music started, group 1 $21): shown at once (no
 ; fade); Sonic wags his finger (AniScr_3E3B2A); the menu: START / GO TO ROOM (CONTINUE between them

@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'gb'))
 from asm_sm83 import asm, make_rom          # noqa: E402
 import asm_sm83                             # noqa: E402
-from rom import Rom, DEFAULT_ROM            # noqa: E402
+from rom import Rom, DEFAULT_ROM, ROM_BASE  # noqa: E402
 from convert import Level                   # noqa: E402
 import convert                              # noqa: E402
 import sonic                                # noqa: E402
@@ -58,6 +58,8 @@ RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 
 TAB = 0x6800                                     # bank 1 tables (with the player)
 SCRIPTS_AT = 0x1000                              # (the player's scripts: up to 2 KB, TAB + $1000)
 BGC_TAB = 0x5000                                 # bank 2: the levels' palette cycles (bgc.s)
+DEMO_LEVELS, DEMO_PTRS = 0x23B052, 0x23C330         # Demo_LevelList, Demo_PtrList (the owner's ROM)
+DEMO_TAB = 0x6F00                                # bank 2: the demos' levels and recorded keys (bgc.s dm_*)
 
 
 def rgb555(c12):
@@ -779,6 +781,17 @@ def screen_data(sd, syms, bank, last):
     return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
 
 
+def demo_tab(rom):
+    """The demos (LoadDemoPlay, DemoKeys_Init): Demo_LevelList's two levels, then each demo's recorded keys from
+    Demo_PtrList (pairs: steps, NGPC keys), $60 bytes each (DemoKeys_Init's record size)."""
+    lv = rom.b[DEMO_LEVELS - ROM_BASE:DEMO_LEVELS - ROM_BASE + 2]
+    out = bytearray(lv)
+    for k in range(2):
+        a = rom.u32(DEMO_PTRS - ROM_BASE + 4 * k) - ROM_BASE
+        out += rom.b[a:a + 0x60]
+    return bytes(out)
+
+
 def ram_check(src):
     """No two RAM areas of the fixed work RAM ($C000-$CFFF) or HRAM may overlap: the sources' RAM
     sections and the buffers that are only addresses (defs.s and others)."""
@@ -911,7 +924,7 @@ def main():
     syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
+            'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
@@ -986,6 +999,9 @@ def main():
     fb[0x3800:0x4000] = pal_canon(rom)               # bank 2 $7800: the palette ids' colours (bgc.s pal_canon)
     assert not any(fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)]), 'bank 2: code over BGC_TAB'
     fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)] = bgc
+    dm = demo_tab(rom)                               # bank 2 DEMO_TAB: the demos (bgc.s dm_*)
+    assert BGC_TAB + len(bgc) <= DEMO_TAB and not any(fb[DEMO_TAB - 0x4000:DEMO_TAB - 0x4000 + len(dm)])
+    fb[DEMO_TAB - 0x4000:DEMO_TAB - 0x4000 + len(dm)] = dm
     banks[2] = fb
     banks[LINE_BANK] = sonic.coll_lines(rom)
     assert SPR_BANK + len(sbanks) <= LVL_BANK0
