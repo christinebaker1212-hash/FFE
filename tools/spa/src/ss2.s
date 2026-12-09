@@ -4182,7 +4182,7 @@ ssm_add:    add a, a
             ld c, 45
             jr z, .b
             or $22
-            ld c, 30
+            ld c, 31
             jr .k
 .b:         or 1
             push af
@@ -4404,10 +4404,14 @@ ssm_lt:     dec a
             ret
 .w:         dec a
             jr nz, .fly
+            inc l                           ; (SSLtr_InitA: its first step, the one it is added in, neither drawn
+            ld a, [hl-]                     ;   nor counted: the wait 31 for its 30)
+            cp 31
+            jr z, .wt
             push hl                         ; SSLtr_Wait: drawn; its wait over: flying off
             call ssm_ld
             pop hl
-            inc l
+.wt:        inc l
             dec [hl]
             ld a, [hl-]
             and a

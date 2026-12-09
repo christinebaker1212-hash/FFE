@@ -1188,8 +1188,10 @@ ss_script:  ld hl, ss_sp
             and a
             ret
 .tab:       dw .c0, .c1, .c2, .c3, .c2, .c3, .c2, .c3, .c8, .c9, .ca, .cb, .cc
-.c0:        ld a, [de]                      ; Wait n (its low byte)
-            ld [ss_sw], a
+.c0:        ld a, [de]                      ; Wait n (the whole count: 85 steps from TubeDir 1 to 0 in stage 1, as the
+            ld [ss_sw], a                   ;   NGPC; after a GoSub / Return the count is $FFFF)
+            xor a
+            ld [ss_sw + 1], a
             inc hl
             jr .sp
 .c1:        ld a, [de]                      ; TubeDir d
