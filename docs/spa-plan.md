@@ -621,9 +621,31 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 - Fixed with it: the interrupt routines' RAM copy had grown past $CE00 into the stage's variables (the CPU ran
   into empty ROM at the stage's start); a dead copy routine removed, and the build now refuses a copy that
   reaches the variables. The `--pjchk` build's counters moved to $C400 (PL, free in the stage).
-- Next: the results (SSRes_*: the tally, a continue from the flowers), pause in the stage, the Game Option's
-  SPECIAL STAGE entry; then the timing against the original (orig.py style), and the lag left in bomb bends
-  (stages 3, 5, 6: 3-6 frames lost per 2400).
+- The results (2026-12-09; SSRes_Init .. SSRes_Exit, SpcStg_ShowRes: tools/spa/ssres.py at build time,
+  src/ssr.s `ssr_run`, called by ss.s ss_run after the fade to white):
+  - Data from the owner's ROM at build time:
+    - the tiles: TDat_250462 and the font letters SSRes_Fonts loads;
+    - the three pictures: SONIC GOT A, CHAOS EMERALD!, SPECIAL STAGE;
+    - the label rows, CONTINUE +1, the digits and the emerald (DrawLargeNumber's four letters);
+    - SSRes_PalLst's palettes and FadeOutToBlack's 16 levels (bank 376, SSR_B);
+    - the slide: each band's X per step of SlideBands_In, and which rows SSRes_Slide draws whole after it.
+  - Plane 1 maps to the Color's BG map cell for cell. The scroll bands are SCX per band: LYC on the line before
+    a band, SCX written in that line's H-Blank, and the lines above the first band take the last band's X.
+  - The map is written into a WRAM shadow, rows 1-16. The rows that changed go up by general DMA in the V-Blank
+    after the step, together with the bands' X and the sprites.
+  - The NGPC's plane-1 palettes 5-12 become BG palettes 0-7. Emeralds 3-5 (palettes 13-15) are 8x16 sprites in
+    OBJ palettes 0-2, moved with band 2.
+  - The states follow the original: Init, the Act Clear music ($24), the slide (38 steps), 60 steps, then the
+    tally. The tally counts one ring a step (GetCountStep's step is never read) and the clear bonus 2 a step,
+    into the score by 100s; A / B held adds it all at once. The counting sound plays every 3 steps, then $A6.
+  - 45 steps later CONTINUE +1 appears when a flower was got: sound group $0B, sound $C6, blinking 15 / 15 over
+    120 steps (otherwise a 10-step wait). Then the fade to black, a level every 2 steps, and the next act.
+  - Checked in SameBoy: the clear gives 277 rings -> 47700 with the clear bonus (the original's frame shows the
+    same 47700); the failure shows SPECIAL STAGE with the ring bonus only.
+- Added with it: the continues counter (`conts`, AddContinue). The score and the continues are now cleared at a
+  new game (ResetGameCntrs: bgc.s dm_init); the port had kept the old score.
+- Next: pause in the stage, the Game Option's SPECIAL STAGE entry; then the timing against the original
+  (orig.py style), and the lag left in bomb bends (stages 3, 5, 6: 3-6 frames lost per 2400).
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

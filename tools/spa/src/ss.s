@@ -137,6 +137,7 @@ ss_run:     xor a
             cp SS_DONE
             jr nz, .loop
             call ss_idle                    ; (the uploads over)
+            call ssr_run                    ; the results (ssr.s)
             di                              ; the game's interrupt routines again, then the display off
             xor a
             ldh [rSTAT], a
@@ -1695,6 +1696,7 @@ ssram_end:
 section wram, $C63D                 ; (outside the level's RAM)
 ss_go:      ds 1                            ; DoSpecialStage: the act's end goes to the special stage
 ss_emr:     ds 1                            ; the emeralds got (SetEmerald: bit by stage; game.s game_start)
+conts:      ds 1                            ; the continues (AddContinue: ssr.s; game.s game_start)
 
 section wram, $CE00
 SSV:

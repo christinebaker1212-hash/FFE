@@ -259,8 +259,10 @@ work remaining, scope and plan. Commit and push it with the work.
   30 steps a second over the run but one 50-frame window (13-14 objects in a bend). Then (2026-12-09) the stage's
   states as the original's: START, GET n RINGS!, the checkpoint signs, the failure (the tube slowing to a stop),
   the clear (CLEAR!, the emerald, its music, GOT A CHAOS EMERALD!, the emerald recorded); rows of more than 10
-  sprites shown from a reversed OAM every other frame. Next: the results, pause, the Game Option's SPECIAL STAGE
-  (docs/spa-plan.md "The special stage").
+  sprites shown from a reversed OAM every other frame. Then (2026-12-09) the stage's results (ssres.py, src/ssr.s):
+  the rows sliding in by scroll bands (SCX per band in line interrupts), emeralds, the tally into the score, CONTINUE
+  +1 for a flower (continues counted), the fade to black, the next act; the score and continues now cleared at a new
+  game. Next: pause, the Game Option's SPECIAL STAGE (docs/spa-plan.md "The special stage").
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

@@ -39,6 +39,7 @@ from rom import Rom, DEFAULT_ROM, ROM_BASE  # noqa: E402
 from convert import Level                   # noqa: E402
 import convert                              # noqa: E402
 import sonic                                # noqa: E402
+import ssres                                # noqa: E402
 import sound                                # noqa: E402
 import screens                              # noqa: E402
 import boss                                 # noqa: E402
@@ -50,6 +51,7 @@ import sstage                               # noqa: E402
 LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
 SS_BDB = 352                                     # the turns' tables (3 x 8 banks, ss.s bd_tl)
+SSR_B = 376                                      # the special stage's results: tiles, palettes (ssres.py, ssr.s)
 SS_PJB = 380                                     # the objects' projection table (4 banks, ss.s pj_tl)
 BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
 LINE_BANK = 3
@@ -1010,7 +1012,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1089,6 +1091,11 @@ def main():
     syms['SS_EPAL'] = b''.join(b'\0\0' + b''.join(struct.pack('<H', rgb555(c)) for c in rom.palette(rom.u16(0x1C9DE5 + 2 * k)))
                                for k in range(8))                 # SSEmeraldPals, by stage
     syms['SS_MSG'], syms['SS_MSGO'] = ss_msg_data(rom)
+    srd, srt, srn, srp = ssres.build(rom)                         # the results (ssr.s; tiles and palettes in SSR_B)
+    for k, v in srd.items():
+        syms['SSR_' + k.upper()] = v
+    syms['SSR_B'] = SSR_B & 255
+    syms['SSR_NT'] = srn
     syms['SS_OSZ'] = rom.b[0x1C9FEA:0x1C9FEA + 24]                 # SSObjSizes (depth limit, size)
     syms['SS_RING'] = ss_ring_sprites(rom)
     syms['SS_BOMB'] = ss_bomb_sprites(rom)
@@ -1120,6 +1127,7 @@ def main():
     assert 0xC500 + L['ssc_end'] - L['ssc'] <= 0xC5B0 and 0xC5B0 + L['ss_rd4_end'] - L['ss_rd4'] <= 0xC600, 'SS RAM copies'
     assert 0xCC00 + L['ssram_end'] - L['ssram'] <= L['SSV'], 'the special stage\'s interrupt routines (ss.s ssram, ' \
         'copied to $CC00) reach its variables at $%04X' % L['SSV']
+    assert L['sr_v1'] <= 0xCC80 and 0xCD00 + L['sr_isr_end'] - L['sr_isr'] <= L['SSV'], 'ssr.s RAM'   # (SRP, SR_ISR)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
     if code:                                        # our routines by original address (code_find)
@@ -1197,6 +1205,8 @@ def main():
         banks[SS_PJB + k] = bytearray(          #   s2m50 / s2sd give it, for d, n < 256: d >> 6 the bank)
             min(n * 50 // (300 - d), 255) for d in range(64 * k, 64 * k + 64) for n in range(256))
     assert max(ssb) < SS_BDB, 'the special stage\'s banks run into the turns\' tables'
+    assert SS_BDB + 24 <= SSR_B < SS_PJB and len(srt) + len(srp) <= 0x4000
+    banks[SSR_B] = bytearray(srt + srp)
     for k, t in enumerate(bend_tabs):
         for j in range(8):
             banks[SS_BDB + 8 * k + j] = bytearray(t[0x4000 * j:0x4000 * (j + 1)])

@@ -604,7 +604,14 @@ lv_fill:    push af
 ; loaded (LoadSoundGroup 1).
 DM_SKIP    = 70                                 ; (the reads before the play)
 DM_END     = 560                                ; (the play's last step shown)
-dm_init:    ld a, [dm_on]                   ; (game.s game_start)
+dm_init:    xor a                           ; (game.s game_start; ResetGameCntrs: the score, the continues)
+            ld hl, score
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld [conts], a
+            ld a, [dm_on]
             and a
             ret z
             ld a, 1
