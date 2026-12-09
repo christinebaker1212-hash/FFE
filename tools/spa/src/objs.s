@@ -3301,6 +3301,8 @@ ngp_3DB098: ld de, $9AA4                    ; (+3E: the flicker's bits $E3999AA4
             ret nc
             ld hl, $A5                      ; (the special stage's warp: SetSpcStageWarp)
             call snd_play
+            ld a, 1
+            ld [ss_go], a
             call obj_deact_gone
             xor a
             call pal_rem

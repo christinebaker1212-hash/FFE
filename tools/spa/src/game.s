@@ -31,6 +31,7 @@ level_new:  ld a, 1
 ; ---- the level cur_level, with the LCD off
 level_load: xor a
             ldh [$FF24], a                  ; (the sound held while loading: silent)
+            ld [ss_go], a                   ; (no special stage: ss.s)
             ld hl, lv_white                 ; (white, then the display off: Game_LoadLvl's MakeScreenWhite;
             ld a, 2                         ;   bgc.s)
             call far_call
@@ -244,7 +245,13 @@ game_loop:  call wait_vbl
             call far_call
             call pre_run
             jp game_loop
-.clear:     ld a, [cur_level]
+.clear:     ld a, [ss_go]                   ; (the special stage first: ss.s)
+            and a
+            jr z, .cn
+            ld hl, ss_run
+            ld a, CARDB
+            call far_call
+.cn:        ld a, [cur_level]
             inc a
             cp N_LEVELS
             jr c, .cl

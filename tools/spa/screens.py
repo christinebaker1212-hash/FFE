@@ -505,7 +505,7 @@ class Composer:
         sites, line_of = [], {}
         img = image(final, sites)
         out = dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=img[:64], states=[img[:64]], rows=rows,
-                   hc=img, hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
+                   hc=img, state=state, slot_of=slot_of, hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
         if states:
             ims = [image(f) for f in states] + [img]
             ch = lambda o, d: any(m[o] != img[o] or m[o + d] != img[o + d] for m in ims)

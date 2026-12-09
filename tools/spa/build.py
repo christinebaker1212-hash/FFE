@@ -45,8 +45,10 @@ import boss                                 # noqa: E402
 import anitab                               # noqa: E402
 import card                                 # noqa: E402
 import results                              # noqa: E402
+import sstage                               # noqa: E402
 
 LVL_BANK0 = 16
+SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
 BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
 LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
@@ -897,7 +899,7 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -952,6 +954,7 @@ def main():
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB
+    syms['SS_DIR'] = SS_BANK0 & 255
     assert scr_bank < CARDB, 'the screens\' code reaches the card\'s bank'
     syms['BOW_LEN'] = BOW_LEN
     del asm_sm83.RAM_SECTIONS[:]
@@ -1021,6 +1024,10 @@ def main():
     banks[ani_bank] = bytearray(ani_dir)
     for k, d in enumerate(ani_banks):
         banks[ani_bank + 1 + k] = bytearray(d)
+    ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)
+    assert ani_bank + 1 + len(ani_banks) <= SS_BANK0 and max(ssb) < BOSS_BANK0, 'the special stage\'s banks'
+    banks.update(ssb)
+    print('the special stage: banks %d-%d' % (SS_BANK0, max(ssb)))
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
           (len(sbanks) - 1, most, len(scripts)))
     size = 2

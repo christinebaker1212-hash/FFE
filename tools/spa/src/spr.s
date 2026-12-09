@@ -148,6 +148,9 @@ spr_build:  ld a, [plr_spr + 1]
             ld [hl], c
             call half8
             ldh [m_hy], a
+            ld a, [ss_go]                   ; (the special stage's ring touched: not drawn, ss.s)
+            and a
+            jr nz, .hide
             ld a, [spr_n]
             and a
             jr z, .hide
