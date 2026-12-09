@@ -405,6 +405,37 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             ldh [rSVBK], a
             ret
 
+; ---- the special stage's pause (ShowPause_Spc: its box on plane 1, which the NGPC does not show over the tube:
+; the stage stops with its sound, the music goes on): ss.s ss_run after the step's wait
+ss_pz:      call pz_pad
+            ld a, b
+            and a
+            ret z
+            ld a, [ss_st]
+            cp SS_PLAY
+            ret nz
+            ld a, [ssp_f10]                 ; (PauseEnable_Off: byte_6910 bit 0 set with it)
+            rra
+            ret c
+            ld a, [ss_pzen]
+            and a
+            ret z
+            ld hl, $88                      ; PlaySound $88
+            call snd_play
+.lp:        ldh a, [vbl_cnt]                ; (a frame: the V-Blank's uploads and sound go on)
+            ld b, a
+.w:         halt
+            ldh a, [vbl_cnt]
+            cp b
+            jr z, .w
+            call pz_pad
+            ld a, b
+            and a
+            jr z, .lp
+            ldh a, [vbl_cnt]                ; (the step goes on now)
+            ld [ss_vl], a
+            ret
+
 ; stat_vec (11 of its 12 bytes): the line interrupt into WRAM 2
 pzent:      push af
             ldh a, [rSVBK]

@@ -263,6 +263,11 @@ work remaining, scope and plan. Commit and push it with the work.
   the rows sliding in by scroll bands (SCX per band in line interrupts), emeralds, the tally into the score, CONTINUE
   +1 for a flower (continues counted), the fade to black, the next act; the score and continues now cleared at a new
   game. Next: pause, the Game Option's SPECIAL STAGE (docs/spa-plan.md "The special stage").
+  Then (2026-12-09): the stage's timing as the NGPC's (script waits set the whole count; in-place message letters
+  start a step later); the pause (pause.s): levels with the NGPC's PAUSE bar (window layer, borrowed cache slots,
+  palette 7 swapped in H-Blank), the special stage frozen without a bar as the original shows it; music on, the game
+  resumes exactly. The Game Option's SPECIAL STAGE waits for saves / puzzle progress. Known: tube pictures show 4
+  frames after their step (the NGPC 2). Next: the lag in bomb bends, the picture timing.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

@@ -319,7 +319,8 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 - [~] SEGA screen [x] (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps) [ ] its voice
   (8 kHz PCM), title menu [x] (START / GO TO ROOM; CONTINUE with a save [ ]), intro animation [ ]
   (ShowTitleAnim), demo play [x] (690 / 900 steps idle; NSI 1 as the NGPC, Cosmic Casino 1 waits for its objects)
-- [ ] Pause (OPTION -> Start), reset (A + B + Start + Select, Lot Check)
+- [~] Pause (OPTION -> Start) [x] (levels: the PAUSE bar; special stage: frozen, no bar, as the NGPC shows it),
+  reset (A + B + Start + Select, Lot Check) [ ]
 - [ ] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
   (continue screen; flowers in special stages give continues), CONTINUE from the save
 - [ ] Bosses: NSI, SP, CC, Knuckles (AR), Mecha Sonic (Aerobase), GA, LU, Chaotic Space; capsules
@@ -644,8 +645,39 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
     same 47700); the failure shows SPECIAL STAGE with the ring bonus only.
 - Added with it: the continues counter (`conts`, AddContinue). The score and the continues are now cleared at a
   new game (ResetGameCntrs: bgc.s dm_init); the port had kept the old score.
-- Next: pause in the stage, the Game Option's SPECIAL STAGE entry; then the timing against the original
-  (orig.py style), and the lag left in bomb bends (stages 3, 5, 6: 3-6 frames lost per 2400).
+- Timing against the original (scratch scripts: the original's SpcStg State object at RAM 40B2, ReachSSChkpnt,
+  EnoughSSRings, SSNextTubeDir, SSCurTubeDir at 68F0-68F3 frame by frame beside the port's). Two faults fixed:
+  - the script's Wait set only the count's low byte; the original sets the whole word, and after a GoSub, GoTo or
+    Return the count is $FFFF, so the next Wait ran at once. Now the gaps between the turn commands are 170 and
+    450 frames in both;
+  - letters that appear in place (SSLtr_InitA) wait from the step after they are added (InitA runs in the step
+    they are added in and only sets the next state); the rings-needed message lasted a step less (84 frames for 86).
+  Now every state change and script event is on the original's frame, counted from the tube's start.
+  Known: each tube picture shows 4 frames after the step that picks it (the NGPC: 2), because its tiles, map and
+  attributes take three V-Blanks. To be fixed by staging the next picture a step early or by H-Blank DMA.
+- The pause (pause.s ss_pz): Option (Start) stops the stage with sound $88 from SpcStg_PauseOn (the rings-needed
+  message) until the controls lock (PauseEnable_Off with byte_6910 bit 0). The NGPC loads its box on plane 1
+  (LoadPause_Spc), but the tube covers it there and the original shows no bar (seen in the emulator, two places);
+  the port shows none either. The music goes on.
+- The Game Option's SPECIAL STAGE (OptScr_SSPlay: the score cleared, stage 0, then stage k while emerald k is held,
+  a failure ends it, after the 6th AllClear_Load) needs GetPuzzleOpts >= 2 and emerald 0: it waits for the saves and
+  the puzzle's progress.
+- Next: the lag left in bomb bends (stages 3, 5, 6: 3-6 frames lost per 2400), the picture timing above.
+
+### The pause (pause.s; pause.c)
+- Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state
+  changes or the player dies: no card, no demo, no death, level state 0), sound $88, the game stops, the music goes
+  on; Option again goes on from the same step. The NGPC shows three rows of the small font's space tile with PAUSE
+  in the middle row on lines 64-87 (the port's lines; plane 2 brought in front by timer 0 at line 65, scrolled 4
+  pixels left), in front of the sprites. Here the window layer on those lines, its rows 0-2 of the hidden BG map
+  (the next map copy rewrites it whole before it shows), 7 tiles made at build time (build.py pause_data: the space
+  and the six cells PAUSE crosses, SmallFnt_Space and Text_Pause from the owner's ROM) put into cache slots no cell
+  on the screen uses (saved and put back by general DMA), BG priority over the sprites, and BG palette 7 swapped for
+  the level's plane-2 palette 0 (white, grey, black) in the H-Blank before line 64 and back after line 87 (the line
+  interrupt in WRAM 2 through stat_vec, HUD_TOP's sound kept). A press while a map copy is going on waits a step.
+- Checked: the bar matches the original's picture; a run with four pauses and one without end identical (player
+  state and pictures at four places); VRAM checker 0 (the checks of the mode and the accesses with interrupts off).
+- The special stage: see "The special stage".
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

@@ -131,6 +131,7 @@ ss_run:     xor a
             ei
 ; the steps (30 a second, as the game's)
 .loop:      call ss_wait
+            call ss_pz                      ; (pause.s: Option pauses the stage)
             call ss_step
             call ss_half
             ld a, [ss_st]
@@ -437,7 +438,9 @@ ss_ctl:     ld a, [ss_ph]
             call ss_script
             ld a, PH_PAUSE
             jr .ph
-.goal:      xor a                           ; SpcStg_PauseOn / SpcStg_ShowGoal: the rings needed (SSMsg_GoalInit)
+.goal:      ld a, 1                         ; SpcStg_PauseOn (PauseEnable_Set) / SpcStg_ShowGoal: the rings needed
+            ld [ss_pzen], a                 ;   (SSMsg_GoalInit)
+            xor a
             ld [ss_sig], a
             ld a, [ss_rchk]
             ld b, a
@@ -1750,4 +1753,5 @@ ss_sig:     ds 1
 ss_en:      ds 1
 ss_ms:      ds 1                            ; the message object's state (1-2 the opening one's, 3 the goal's), count
 ss_mt:      ds 1
+ss_pzen:    ds 1                            ; PauseEnable (SpcStg_PauseOn; off with byte_6910 bit 0: pause.s ss_pz)
 ssv_end:
