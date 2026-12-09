@@ -381,13 +381,36 @@ program: its 8 BG palettes are rewritten down the screen, in the H-Blanks.
 - The program runs while the screen shows whole (fade level 15); a fade or black uses the plain palettes.
 
 ### The title's states (scr.s)
-SEGA screen -> (A / B: the menu at once, with the music) -> fade out -> the title animation (ShowTitleAnim:
-the ring's arrival, not here yet: its steps are counted off the 690) -> PRESS "A" BUTTON (the music, the
-copyright line, the words 10 steps on / off, Sonic's first frame 10 steps longer) -> A: the menu (START /
-GO TO ROOM, CONTINUE with a save). 690 steps without A, or 900 on the menu without a key: the demo (not
-here yet: the SEGA screen again).
-Next: the ring animation (ShowTitleAnim: planes scrolled in from -80, three sparkles, the ring's 6 frames,
-Sonic's jump in 6 frames with sprites, the palette fade to the title), the demo (DemoKeys), the SEGA voice.
+SEGA screen -> (A / B: the menu at once, with the music) -> fade out -> the title animation -> PRESS "A"
+BUTTON (the music, the copyright line, the words 10 steps on / off, Sonic's first frame 10 steps longer) -> A:
+the menu (START / GO TO ROOM, CONTINUE with a save). 690 steps without A, or 900 on the menu without a key: the
+demo (not here yet: the SEGA screen again).
+
+### The title animation (ShowTitleAnim; screens.py `title_anim`, scr.s `t_anim`)
+Compared frame by frame with the original (scratch tools: every frame of both, the frames where the picture
+changes, matched at an offset of 188 frames):
+- A: the ring and the logo's first rows come down from 80 lines above, a line a step (the first 16 unseen). The
+  picture is one screen with a palette program (`tanim`: 393 tiles); the scroll is SCY plus a stream that
+  moves the program's start (palettes, first write, first piece) a line a step (`hcs`, scr.s `ta_scroll`);
+  the rows below the picture are the backdrop. Three sparkles (sprites; 6 frames, 2 steps each). Identical to
+  the original but for the 152 lines on 144 (rows dropped where the picture repeats).
+- B: the logo rises in 6 steps; C: Sonic jumps out of the ring in 16 steps: plane pictures at steps 2, 5, 8, 11,
+  14 (each a map variant of the one screen), the sprites' scripts from step 1 (the third from step 6).
+- D: one black step, then the title (its own palette program, 491 tiles) fades in from black, 16 a step
+  (word_3E78FA), as states of the program (`hcp` / `hcv` / `hcl`: the colours that change, their values at each
+  state, each one's H-Blank; scr.s `ta_fade`). A state is patched behind the beam (each piece once its H-Blank
+  has run: the frame shows the old state whole, the next the new one; the next state's records are staged in
+  the step's idle frame, `ta_pre`). Sonic's last frames are map variants: arms crossed from step 8, the salute
+  from 12, pointing (the title's first frame) from 14. The PRESS state starts at step 13 while the fade still
+  runs (loc_3E375B: the copyright line, the title music), PRESS "A" BUTTON from step 15, then on / off every 10.
+- Loads with the display on: the tiles by H-Blank DMA with interrupts off (the sound switches ROM banks), the
+  program's head and shared ends outside its WRAM bank (the title's 4095 bytes of pieces fill the bank).
+- Known differences: the black before the title lasts 8 frames for the original's 2 (the title's load: 7.9 KB of
+  tiles at 2.3 KB a frame, map, program). To do: load the title during C (tiles numbered with the last
+  pictures' tiles, the program in another WRAM bank, the map at $9C00), then only a switch in the black step.
+  The music's first sound frame takes over a frame of CPU (seen with the sampler), so the step after it takes 3
+  frames: pointing and PRESS a frame late. To look at: the driver's song start (also a lag source in levels).
+Next: the demo (DemoKeys), the SEGA voice.
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

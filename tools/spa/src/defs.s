@@ -134,3 +134,6 @@ BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up 
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)
 vbl_vec    = $FF9B                 ; the V-Blank's: jp vbl_isr / the program's (3 bytes of HRAM)
 hc_sv      = $FF8F                 ; (the WRAM bank an H-Blank piece interrupted)
+hc_sf      = $FFDF                 ; the frame's sound still to run (scr.s hc_stub)
+vh_t       = $FFE6                 ; (scr.s vhdma: a transfer's bytes, 2)
+sv_v0      = $FFEE                 ; (scr.s scr_lon: the variant a load shows first; then 0)

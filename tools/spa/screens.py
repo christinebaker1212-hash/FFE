@@ -34,8 +34,8 @@ def tmap(rom, o):
 # per-line palettes (build_hc; scr.s): the program's place in WRAM, the entry in fixed RAM, the exits
 # (scr.s hc_stub, copied to HC_RAM), the cycles of palette writes an H-Blank has room for
 HC_ORG, HC_VEC, HC_RAM = 0xD000, 0xC0A4, 0xC980
-HC_EXIT, HC_EXS = HC_RAM, HC_RAM + 6
-HC_FIRST = HC_ORG + 78                         # (the first H-Blank's piece)
+HC_SHP, HC_SHE, HC_EXIT = HC_RAM, HC_RAM + 1, HC_RAM + 4   # (scr.s hc_stub: pop hl / ld [VEC], a / the end)
+HC_ST = 0xCF80                                  # (the V-Blank's start as it is: scr.s hc_st)
 HC_W = 96                                      # (SameBoy: writes reach line drawing from about 118 on)
 
 
@@ -249,7 +249,7 @@ class Composer:
         return dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=out_states[0],
                     states=out_states, rows=rows)
 
-    def build_hc(self, variants=(), rows=None, W=HC_W, snd_line=40, weights=None):
+    def build_hc(self, variants=(), rows=None, W=HC_W, weights=None, key=None, states=(), scroll=0):
         """as build(), with the BG palettes rewritten line by line (scr.s hc_*): 'hc' is the program,
         an image for WRAM $D000: the 64 bytes of line 0's palettes, the BCPS index of the first
         write, then a piece of code for each H-Blank that loads the colours the next line needs
@@ -261,7 +261,16 @@ class Composer:
             error (per line the colours of a palette's cells, 4 kept);
           - the palettes' 4 entries down the screen: a colour replaces the entry needed latest
             again; loads go in the H-Blanks between the entry's last use and the colour's first,
-            earliest deadline first."""
+            earliest deadline first.
+        key: a pixel's value -> its colour's key (default its 12 bits; a tag above them keeps colours
+        apart that only end up equal). states: functions key -> 12-bit colour, the program's colours
+        at each state of a fade: 'hcp': the colours that change (the count of those in the start's
+        palettes: a byte; of those in the pieces: a word; then each one's address: its low byte's,
+        the high byte's the next or, in a piece, the one after; the start's in its copy at HC_ST),
+        'hcv': their values at each state, then in the program as it is (scr.s hc_patch). scroll: K > 0: 'hcs', the stream that takes
+        the V-Blank's start (palettes, index, piece) from the picture's line K up to line 0, a line a
+        step (scr.s hc_scr), for a picture that comes down from above the screen; 'blank': a cell
+        (map, attribute byte) that is the backdrop below the picture."""
         from itertools import combinations
         rows = rows or list(range(144))
         canv = (self,) + tuple(variants)
@@ -277,7 +286,8 @@ class Composer:
                 n * min(d0(c, x) for x in k) for c, n in cnt.items() if c not in k))
             m = {c: min(keep, key=lambda k: d0(c, k)) for c in cnt}
             return tuple(m[c] for c in seg)
-        cells = [[[tuple(line4(tuple(cv.pixel(cx * 8 + x, rows[cy * 8 + y]) & 0xFFF for x in range(8)))
+        key = key or (lambda v: v & 0xFFF)
+        cells = [[[tuple(line4(tuple(key(cv.pixel(cx * 8 + x, rows[cy * 8 + y])) for x in range(8)))
                          for y in range(8)) for cx in range(20)] for cy in range(18)] for cv in canv]
         memo = {}
 
@@ -430,19 +440,21 @@ class Composer:
             for row in t:
                 tb += bytes([sum((v & 1) << (7 - x) for x, v in enumerate(row)),
                              sum((v >> 1 & 1) << (7 - x) for x, v in enumerate(row))])
-        # the program
+        # the program: the V-Blank's start (line 0's palettes, the first write's index, the first piece),
+        # the shared ends, a piece for each H-Blank
         VEC = HC_VEC + 10                               # (the entry's jump operand: scr.s stat_vec)
-        img = bytearray(b''.join(struct.pack('<H', rgb555(c)) for p in init for c in p))
-        lb = [b for b in range(1, 144) if prog[b]]
-        img.append(0x80 | (runs(prog[lb[0]])[0][0] * 2 if lb else 0))
-        she = HC_ORG + len(img)                         # shared ends: the next piece's low byte in A
-        img += bytes([0xEA, VEC & 255, VEC >> 8, 0xC3, HC_EXIT & 255, HC_EXIT >> 8])
-        shp = HC_ORG + len(img)
-        img += bytes([0xEA, VEC & 255, VEC >> 8, 0xE1, 0xC3, HC_EXIT & 255, HC_EXIT >> 8])
         V0, V1 = [VEC & 255, VEC >> 8], [(VEC + 1) & 255, (VEC + 1) >> 8]
+        lb = [b for b in range(1, 144) if prog[b]]
+        she, shp = HC_SHE, HC_SHP
 
-        def piece(b, n, far):
-            """the code of H-Blank b (the one before line b); n: the next piece's address"""
+        def first(k):
+            """the BCPS index of the first write after line k"""
+            nx = next((x for x in lb if x > k), None)
+            return 0x80 | (runs(prog[nx])[0][0] * 2 if nx else 0)
+
+        def piece(b, n, far, colf, sites=None):
+            """the code of H-Blank b (the one before line b); n: the next piece's address; sites: the
+            places of its colours' low bytes"""
             if b == 144:                                # (line 143's: nothing; the V-Blank starts over)
                 return bytes([0xC3, HC_EXIT & 255, HC_EXIT >> 8])
             c, rs = bytearray(), runs(prog[b])
@@ -452,37 +464,79 @@ class Composer:
                     if i:
                         c += bytes([0x3E, 0x80 | ad * 2, 0xE0, 0x68])
                     for col in cs:
-                        v = rgb555(col)
+                        v = rgb555(colf(col))
+                        if sites is not None:
+                            sites.append(len(c) + 1)
                         c += bytes([0x36, v & 255, 0x36, v >> 8])
-                nx = next((x for x in lb if x > b), None)
-                if nx:                                  # (the next writes' index: set here, out of
-                    c += bytes([0x3E, 0x80 | runs(prog[nx])[0][0] * 2, 0xE0, 0x68])   # their window)
-            if far or b == snd_line:
+                if any(x > b for x in lb):              # (the next writes' index: set here, out of
+                    c += bytes([0x3E, first(b), 0xE0, 0x68])                           # their window)
+            if far:
                 c += bytes([0x3E, n >> 8, 0xEA] + V1)
-            c += bytes([0x3E, n & 255])
-            if b == snd_line:                           # (the frame's sound after this one)
-                c += bytes([0xEA] + V0 + ([0xE1] if rs else []) + [0xC3, HC_EXS & 255, HC_EXS >> 8])
-            else:
-                t = shp if rs else she
-                c += bytes([0xC3, t & 255, t >> 8])
-            return bytes(c)
+            t = shp if rs else she
+            return bytes(c + bytes([0x3E, n & 255, 0xC3, t & 255, t >> 8]))
         far = set()                                     # (pieces whose next one is in another page)
         while True:
-            addr, pos = {}, HC_ORG + len(img)
+            addr, pos = {}, HC_ORG
             for b in range(1, 145):
                 addr[b] = pos
-                pos += len(piece(b, 0, b in far))
+                pos += len(piece(b, 0, b in far, lambda c: 0))
             new = far | {b for b in range(1, 144) if addr[b + 1] >> 8 != addr[b] >> 8}
             if new == far:
                 break
             far = new
-        assert addr[1] == HC_FIRST
-        for b in range(1, 145):
-            img += piece(b, addr.get(b + 1, 0), b in far)
-        assert len(img) <= 0x1000, 'a screen\'s palette program is over 4 KB'
-        pals = bytes(img[:64])
-        return dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=pals, states=[pals], rows=rows,
-                    hc=bytes(img), hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
+
+        def head(k, colf):
+            return (b''.join(struct.pack('<H', rgb555(colf(c))) for p in state[k] for c in p) +
+                    bytes([first(k), addr[k + 1] & 255, addr[k + 1] >> 8]))
+
+        def image(colf, sites=None):
+            """the V-Blank's start (67 bytes: to HC_ST), then the pieces (to HC_ORG)"""
+            img = bytearray(head(0, colf))
+            for b in range(1, 145):
+                assert HC_ORG + len(img) - 67 == addr[b]
+                ps = []
+                img += piece(b, addr.get(b + 1, 0), b in far, colf, ps)
+                if sites is not None:
+                    sites += [addr[b] + x for x in ps]
+                    line_of.update({addr[b] + x: b for x in ps})
+            assert len(img) - 67 <= 0x1000, 'a screen\'s palette program is over 4 KB: %d' % (len(img) - 67)
+            return bytes(img)
+        final = lambda c: c & 0xFFF
+        sites, line_of = [], {}
+        img = image(final, sites)
+        out = dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=img[:64], states=[img[:64]], rows=rows,
+                   hc=img, hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
+        if states:
+            ims = [image(f) for f in states] + [img]
+            ch = lambda o, d: any(m[o] != img[o] or m[o + d] != img[o + d] for m in ims)
+            hs = [2 * i for i in range(32) if ch(2 * i, 1)]                 # (image offsets)
+            ps = [a - HC_ORG + 67 for a in sites if ch(a - HC_ORG + 67, 2)]
+            out['hcp'] = struct.pack('<BH', len(hs), len(ps)) + b''.join(struct.pack('<H', a) for a in
+                                                                         [HC_ST + o for o in hs] + [HC_ORG + o - 67 for o in ps])
+            out['hcv'] = [bytes(m[o + d] for o, dd in [(o, 1) for o in hs] + [(o, 2) for o in ps]
+                                for d in (0, dd)) for m in ims]
+            out['hcl'] = [line_of[HC_ORG + o - 67] for o in ps]     # (each piece site's H-Blank)
+        if scroll:
+            # line K's start; then, for each line up (k = K .. 1): line k - 1's index and piece, the
+            # count of entries that the H-Blank before line k loaded, and for each its byte in the
+            # palettes and the colour it held before
+            st = bytearray(head(scroll, final))
+            for k in range(scroll, 0, -1):
+                st += head(k - 1, final)[64:]
+                st.append(len(prog[k]))
+                for _, _, sl, e, _ in prog[k]:
+                    st += bytes([2 * (4 * sl + e)]) + struct.pack('<H', rgb555(final(state[k - 1][sl][e])))
+            out['hcs'] = bytes(st)
+            back = key(self.backdrop)                   # a cell that is the backdrop below the picture
+            for cx in range(20):
+                k = cells[0][17][cx]
+                if all(c == back for r in k for c in r):
+                    sl = slot_of[17][k]
+                    if back in state[143][sl]:
+                        out['blank'] = (maps[0][17 * 20 + cx], maps[0][360 + 17 * 20 + cx])
+                        break
+            assert 'blank' in out, 'no backdrop cell in the last row'
+        return out
 
     @staticmethod
     def _map(bg, keys, tiles, tid, mp, at):
@@ -546,6 +600,25 @@ SPR_CURSOR = 0x2F5E                                             # Spr_0200_2F5E
 TITLE_SONIC_A = [0x92A6, 0x92D4, 0x9302, 0x9330]                # Spr_0536 .. 0539 (palette $25C)
 TITLE_SONIC_B = [0x935E, 0x93B8, 0x9412, 0x946C]                # Spr_053A .. 053D (palette $25B)
 MENU_X, MENU_Y = 0x28, (0x7B, 0x85, 0x8F)                       # loc_3E39CD; word_3E36C0
+# the title animation (ShowTitleAnim): the ring (its tiles, palette list, planes; three sparkles), the
+# logo rising under it (six frames: their tiles at $83, planes), Sonic bursting out (six pictures of
+# 9 x 8 cells at (5, 0) of plane 1, tiles at 0 / $32 in turn, each from the step its sprites change
+# (1, 4, 7, 10, 13); three sprites' scripts at (80, 76): (frame, steps); the third made with the third
+# picture, from step 5), the title's lines faded in from black (word_3E78FA)
+TA_TILES, TA_PALS, TA_MAP1, TA_MAP2 = 0x08A3FA, 0x1E78D8, 0x08EC58, 0x08E95C
+TA_LOGO = 0x08D75A
+TA_LOGO1 = [0x08FAD4, 0x08FE4C, 0x0901C4, 0x09053C, 0x0908B4, 0x090D6C]     # off_3E7926
+TA_LOGO2 = [0x08F918, 0x08FC90, 0x090008, 0x090380, 0x0906F8, 0x090A70]     # off_3E7956
+TA_SONIC = [0x08AC2C, 0x08AEBE, 0x08B1A0, 0x08B462, 0x08B704, 0x08BA06]     # off_3E790E
+TA_SMAP = [0x08EF54, 0x08EFE8, 0x08F07C, 0x08F110, 0x08F1A4, 0x08F238]      # off_3E793E
+TA_S1 = [(0xC3F8, 1), (0xC3FE, 3), (0xC414, 3), (0xC436, 3), (0xC440, 3), (0xC44E, 3)]              # palette $25D
+TA_S2 = [(0xC45C, 1), (0xC462, 3), (0xC468, 3), (0xC46E, 3), (0xC478, 3), (0xC48E, 3), (0xC4B4, 8),
+         (0xC4E2, 4), (0xC508, 2)]                                                                   # $25C
+TA_S3 = [(0xC52E, 2), (0xC538, 3), (0xC54A, 3), (0xC564, 3), (0xC582, 8), (0xC5D8, 4), (0xC626, 2)]  # $25B
+TA_SPARK = [0x02D8, 0x02DE, 0x02E8, 0x02F2, 0x02FC, 0x0306]     # AniScr_3E7D82: Spr_000B .. 0010, palette $1B
+TA_SPARK_AT = [(0x28, 0x22), (0x52, 0x11), (0x86, 0x14)]        # (where they end: 80 lines below their start)
+TA_SCROLL = 80
+TA_FADE = (16, 17, 18, 19, 20, 21, 32, 33, 48)                  # word_3E78FA's lines
 ROOM_TILES, ROOM_PALS = 0x044368, 0x1CCB4E                      # stru_3CCB62: TDat_244368, word_3CCB4E
 ROOM_MAP1, ROOM_MAP2 = 0x051E4A, 0x051B4E                       # TMap_251E4A, TMap_251B4E
 # Room Select's items (off_3CCB7C: highlight / normal palette, the room, up / right / down / left)
@@ -567,6 +640,52 @@ def blend(rom, src, dst, state):
     return out
 
 
+def ta_frame(script, t):
+    for o, n in script:
+        if t < n:
+            return o
+        t -= n
+    return None
+
+
+def ta_sprites(c, t):
+    """the title animation's sprites at its step t (from Sonic's first picture) drawn into c"""
+    for scr, pal, t0 in ((TA_S3, 0x25B, 6), (TA_S2, 0x25C, 1), (TA_S1, 0x25D, 1)):
+        o = ta_frame(scr, t - t0) if t >= t0 else None
+        if o is not None:
+            c.sprite(o, 80, 76, pal)
+    return c
+
+
+def title_anim(rom):
+    """the title animation's pictures in order: the ring, the six of the logo, Sonic's sixteen steps"""
+    out = []
+    a = Composer(rom, backdrop=0)
+    a.load_tiles(TA_TILES)
+    a.load_pals(TA_PALS)
+    a.plane(2, TA_MAP2)
+    a.plane(1, TA_MAP1)
+    out.append(a.copy())
+    a.load_tiles(TA_LOGO, 0x83)
+    for i in range(6):
+        cy, h = (8, 11) if i < 5 else (0, 19)
+        a.clear(1, 0, cy, 20, h)
+        a.clear(2, 0, cy, 20, h)
+        a.plane(1, TA_LOGO1[i], 0, cy, w=20, h=h)
+        a.plane(2, TA_LOGO2[i], 0, cy, w=20, h=h)
+        out.append(a.copy())
+    shown = None
+    for t in range(16):                             # (picture i from step 3i - 1: with the sprites' frames)
+        i = (t + 1) // 3
+        if i != shown:
+            shown = i
+            a.load_tiles(TA_SONIC[i], 0x32 if i & 1 else 0)
+            a.clear(1, 5, 0, 9, 8)
+            a.plane(1, TA_SMAP[i], 5, 0, w=9, h=8)
+        out.append(ta_sprites(a.copy(), t))
+    return out
+
+
 def all_screens(rom):
     """{name: data}: the BG of each screen (maps: its variants; states: palette sets) and OBJ parts"""
     out = {}
@@ -583,7 +702,7 @@ def all_screens(rom):
     # on a line); 4 the copyright line (TMap_28F8C4, rows 17-18); 5 it and PRESS "A" BUTTON (blinking
     # every 10 steps, loc_3E37C0); 6 the menu: START, GO TO ROOM; 7 with a save: START, CONTINUE,
     # GO TO ROOM (loc_3E39CD); the screen's 152 lines on 144: Composer.fit_rows
-    c = Composer(rom, backdrop=rom.palette(591)[0])
+    c = Composer(rom, backdrop=rom.palette(591)[0], anim=TA_FADE)
     c.load_tiles(TITLE_TILES)
     c.load_pals(TITLE_PALS)
     c.plane(2, TITLE_MAP2)
@@ -605,10 +724,30 @@ def all_screens(rom):
     menus.sprite(SPR_START, MENU_X, MENU_Y[0], 0x25F)
     menus.sprite(SPR_CONT, MENU_X, MENU_Y[1], 0x25F)
     menus.sprite(SPR_ROOM, MENU_X, MENU_Y[2], 0x25F)
-    cvs = var + [blank, press, menu, menus]
-    rows = Composer.fit_rows(cvs)
-    out['title'] = var[0].build_hc(variants=tuple(cvs[1:]), rows=rows,       # (the picture's weights: the
-                                   weights=(1, 1, 1, 1, 3, 3, 3, 3))          #   text rows always show a text)
+    # 8-10: the end of the animation (its steps 17-30: the sprites' last frames while the lines fade in
+    # from black, 14 states and the colours themselves: FadePalLine, 16 a step); the animation's own
+    # pictures: the screen 'tanim' (the same lines left out in both, so nothing jumps between them)
+    ends = [ta_sprites(c.copy(), t) for t in (18, 25, 29)]  # (29: the last frames, held: asEnd)
+    cvs = var + [blank, press, menu, menus] + ends
+    ta = title_anim(rom)
+    rows = Composer.fit_rows(cvs + ta)
+    key = lambda v: (v & 0xFFF) | (0x1000 if v >> 12 else 0)
+    fade = lambda k: (lambda c: blend(rom, [0], [c & 0xFFF], 16 * k)[0] if c >> 12 else c)
+    out['title'] = var[0].build_hc(variants=tuple(cvs[1:]), rows=rows, key=key,   # (the picture's weights: the
+                                   weights=(1, 1, 1, 1, 3, 3, 3, 3) + (1,) * 3,   #   text rows always show a text)
+                                   states=[fade(k) for k in range(1, 15)])
+    sig, seq, tv = {}, [], []                       # (the animation's pictures: each once)
+    for cv in ta:
+        k = tuple(cv.pixel(x, y) for y in rows for x in range(160))
+        if k not in sig:
+            sig[k] = len(tv)
+            tv.append(cv)
+        seq.append(sig[k])
+    out['tanim'] = tv[0].build_hc(variants=tuple(tv[1:]), rows=rows, scroll=TA_SCROLL)
+    out['tanim']['seq'] = seq[1:]
+    tb, fr = obj_frames(rom, TA_SPARK)
+    out['tanim_obj'] = dict(tiles=tb, frames=[fr[o] for o in TA_SPARK], pals=obj_pal(rom, 0x1B),
+                            at=[(x, gby(rows, y)) for x, y in TA_SPARK_AT])
     tb, fr = obj_frames(rom, [SPR_CURSOR])
     out['title_obj'] = dict(tiles=tb, frames=fr, pals=obj_pal(rom, 0x78),
                             ys=[gby(rows, y) for y in MENU_Y])

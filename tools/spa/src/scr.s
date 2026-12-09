@@ -47,11 +47,20 @@ sv_hcb     = SCRW + 126            ;   its bank (- 256)
 sv_hcon    = SCRW + 104            ; the program runs (hc_sw)
 sv_hcw     = SCRW + 105            ;   wanted: the screen shown whole (hc_want)
 sv_tm      = SCRW + 106            ; the title's countdown to the demo (2)
+sv_mbk     = SCRW + 127            ; the maps' bank (- 256: the screen's table, after sv_hcb)
+sv_scy     = SCRW + 108            ; SCY (scr_vbl)
+sv_ss      = SCRW + 109            ; the title animation: its scroll stream's place (2)
+sv_ta      = SCRW + 111            ;   a counter
+sv_fv      = $CFCA                 ; (ta_fade: the frame it began in)
+sv_npre    = $CFC3                 ; (no ta_pre this step)
+sv_fst     = $CFC4                 ; (the fade state staged at SCRF: ta_pre)
+HC_ST      = $CF80                 ; the V-Blank's start: line 0's palettes, the first write's index, the
+                                   ;   first piece (67 bytes; 64-aligned; screens.py HC_ST)
 HC_RAM     = SCRW + $80            ; the program's fixed-RAM routines (hc_stub: 128 bytes at most)
 HC_ORG     = $D000                 ; the program itself: WRAM bank HC_WB (free until a level loads)
 HC_WB      = 5
-HC_FIRST   = HC_ORG + 78           ; (its first H-Blank's piece: screens.py build_hc)
 SCRQ       = $CA00                 ; the staging area (16-aligned for the DMA; up to $CFFF)
+SCRF       = $CC00                 ; (a fade state's records: scr.s ta_fade; up to HC_ST)
 
 section bank 0, snd_end0
 ; title_far: the SEGA screen, the title and its menu (bank SCR_BANK); it ends in game_start
@@ -71,6 +80,9 @@ dcopy:      ldh a, [cur_rb]
             ld a, [sv_bk]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
+            ld a, b                         ; (BC = 0: an H-Blank DMA, HDMA5 = E, its source and
+            or c                            ;   destination set; waited for: vhdma)
+            jr z, .h
 .l:         ld a, [hl+]
             ld [de], a
             inc de
@@ -78,34 +90,20 @@ dcopy:      ldh a, [cur_rb]
             ld a, b
             or c
             jr nz, .l
-            xor a
+.x:         xor a
             ldh [cur_rbh], a
             ld [MBC5_BANKH], a
             pop af
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             reti
-; C + 1 blocks of 16 bytes by general DMA, bank 256 + A at HL -> DE (VRAM bank as set); the caller's bank
-; back (interrupts off meanwhile: no bank change between)
-vdma:       di
-            ld [MBC5_BANKL], a
-            ld a, 1
-            ld [MBC5_BANKH], a
-            ld a, h
-            ldh [rHDMA1], a
-            ld a, l
-            ldh [rHDMA2], a
-            ld a, d
-            ldh [rHDMA3], a
+.h:         di                              ; (no interrupts meanwhile: the sound maps its own banks)
             ld a, e
-            ldh [rHDMA4], a
-            ld a, c
             ldh [rHDMA5], a
-            xor a
-            ld [MBC5_BANKH], a
-            ldh a, [cur_rb]
-            ld [MBC5_BANKL], a
-            reti
+.w:         ldh a, [rHDMA5]                 ; (done: bit 7 set)
+            rla
+            jr nc, .w
+            jr .x
 scr_end0:
 
 section bank SCR_BANK, $4000
@@ -123,6 +121,8 @@ scr_frame:  ldh a, [vbl_cnt]
 ; the V-Blank's work for a screen: OAM, palettes, the staged map rectangles
 scr_vbl:    call hram_dma
             call hc_sw
+            ld a, [sv_scy]
+            ldh [rSCY], a
             ld a, [sv_dirty]
             and a
             jr z, .r
@@ -393,7 +393,7 @@ scr_q:      ld [sv_qa], a
 .rl:        push af
             push hl
             ld bc, 20
-            call dcopy
+            call mcopy
             pop hl
             ld bc, 20
             add hl, bc
@@ -410,15 +410,19 @@ scr_q:      ld [sv_qa], a
 ; ---- a screen loaded with the LCD off; HL = its table (this bank; words: tiles, bank 0 bytes, bank 1
 ; bytes, maps (720 bytes each: map, attributes), palette states (64 bytes each), OBJ tiles, their
 ; bytes, OBJ palettes; then the data's bank, the states); variant 0, state 0; black until shown
-scr_load:   call hc_kill
+scr_load:   ldh a, [rLCDC]                  ; (the display on: the program goes off in the V-Blank
+            bit 7, a                        ;   that brings black, scr_lon)
+            call z, hc_kill
             call .ld
             jp hc_load
 .ld:        ld de, sv_tab
             ld bc, 18
             call memcpy
-            ld de, sv_hc                    ; (then the per-line palette program: address, bytes, bank)
-            ld bc, 5
+            ld de, sv_hc                    ; (then the per-line palette program: address, bytes, bank;
+            ld bc, 6                        ;   the maps' bank)
             call memcpy
+            xor a
+            ld [sv_scy], a
             ldh a, [rLCDC]                  ; (the display on: loaded behind black, no white frame)
             bit 7, a
             jp nz, scr_lon
@@ -515,10 +519,10 @@ scr_load:   call hc_kill
             or c
             ret z
             jp dcopy
-.map:       ld a, 18                        ; 18 rows of 20 at HL -> DE (rows of 32), through dcopy
+.map:       ld a, 18                        ; 18 rows of 20 at HL -> DE (rows of 32), through mcopy
 .mr:        push af
             ld bc, 20
-            call dcopy
+            call mcopy
             ld a, e
             add a, 12
             ld e, a
@@ -529,8 +533,8 @@ scr_load:   call hc_kill
             jr nz, .mr
             ret
 
-; scr_load with the display on: black palettes and no sprites first, then the tiles by general DMA
-; in the V-Blanks (48 blocks each), the map through the staging rows, the palettes (still black)
+; scr_load with the display on: black palettes and no sprites first, then the tiles by H-Blank DMA
+; (vhdma), the map through the staging rows, the palettes (still black)
 scr_lon:    xor a
             ldh [in_step], a                ; (a level's uploads and map copies: none now)
             ldh [map_fl], a
@@ -587,10 +591,12 @@ scr_lon:    xor a
             xor a
             ld de, $8000
             call .job
-            xor a                           ; the map (variant 0)
+            ldh a, [sv_v0]                  ; the map (variant 0, or the one asked for: sv_v0)
             ld b, 0
             ld c, 18
             call scr_q
+            xor a
+            ldh [sv_v0], a
             call scr_frame
             ld hl, sv_tab + 8               ; palettes (black until shown)
             call .w
@@ -607,75 +613,88 @@ scr_lon:    xor a
             ld h, [hl]
             ld l, a
             ret
-; BC bytes (16s) at HL (the data bank) -> DE, VRAM bank A: 768 a V-Blank (48 blocks)
+; BC bytes (16s) at HL (the data bank) -> DE, VRAM bank A: by H-Blank DMA (vhdma; behind black)
 .job:       ldh [rVBK], a
-.jl:        ld a, b
+            ld a, b
             or c
             jr z, .jx
-            push bc
-            push de
-            push hl
-            call scr_frame
-            pop hl
-            pop de
-            pop bc
-            ld a, b                         ; n = min(BC, 768) -> sv_tr, sv_tg
-            cp 3
-            jr c, .sm
-            ld a, low(768)
-            ld [sv_tr], a
-            ld a, high(768)
-            ld [sv_tg], a
-            jr .dn
-.sm:        ld a, c
-            ld [sv_tr], a
-            ld a, b
-            ld [sv_tg], a
-.dn:        push bc
-            push de
-            push hl
-            ld a, [sv_tr]                   ; C = n / 16 - 1
-            swap a
-            and $0F
-            ld c, a
-            ld a, [sv_tg]
-            swap a
-            and $F0
-            or c
-            dec a
-            ld c, a
-            ld a, [sv_bk]
-            call vdma
-            pop hl
-            pop de
-            pop bc
-            ld a, [sv_tr]                   ; HL, DE += n; BC -= n
-            add a, l
-            ld l, a
-            ld a, [sv_tg]
-            adc a, h
-            ld h, a
-            ld a, [sv_tr]
-            add a, e
-            ld e, a
-            ld a, [sv_tg]
-            adc a, d
-            ld d, a
-            push hl
-            ld hl, sv_tr
-            ld a, c
-            sub [hl]
-            ld c, a
-            inc hl                          ; (sv_tg)
-            ld a, b
-            sbc [hl]
-            ld b, a
-            pop hl
-            jr .jl
+            call vhdma
 .jx:        xor a
             ldh [rVBK], a
             ret
 
+; BC bytes (16s) of the data bank (sv_bk) at HL (16-aligned) -> DE (VRAM bank as set) by H-Blank DMA,
+; 2048 at a time (16 a line: about 2.3 KB a frame); for loads behind black (scr_lon)
+vhdma:      ld a, b                         ; n = min(BC, 2048) -> vh_t
+            or c
+            ret z
+            ld a, b
+            cp 8
+            jr c, .sm
+            xor a
+            ldh [vh_t], a
+            ld a, 8
+            jr .go
+.sm:        ld a, c
+            ldh [vh_t], a
+            ld a, b
+.go:        ldh [vh_t + 1], a
+            ld a, h                         ; the source, the destination
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            ld a, d
+            ldh [rHDMA3], a
+            ld a, e
+            ldh [rHDMA4], a
+            push bc
+            push de
+            ldh a, [vh_t + 1]               ; n / 16 - 1, bit 7: H-Blank DMA
+            swap a
+            and $F0
+            ld b, a
+            ldh a, [vh_t]
+            swap a
+            and $0F
+            or b
+            dec a
+            or $80
+            ld e, a
+            ld bc, 0
+            call dcopy
+            pop de
+            ldh a, [vh_t]                   ; HL, DE += n; BC -= n
+            ld c, a
+            ldh a, [vh_t + 1]
+            ld b, a
+            add hl, bc
+            ld a, e
+            add a, c
+            ld e, a
+            ld a, d
+            adc a, b
+            ld d, a
+            pop bc
+            push hl
+            ld hl, vh_t
+            ld a, c
+            sub [hl]
+            ld c, a
+            inc l
+            ld a, b
+            sbc [hl]
+            ld b, a
+            pop hl
+            jr vhdma
+; dcopy from the maps' bank (sv_mbk)
+mcopy:      ld a, [sv_bk]
+            push af
+            ld a, [sv_mbk]
+            ld [sv_bk], a
+            call dcopy
+            pop af
+            ld [sv_bk], a
+            ret
 ; ---- fades: pal_cur = pal_tgt with sv_lvl - 15 added to each of R, G, B (4 bits, clamped: the NGPC's
 ; GlobalFadeLine; fade_tab); uploaded in the next V-Blank
 fade_set:   ld a, [sv_lvl]                  ; DE = fade_tab + 32 level (32-aligned: no carry below)
@@ -786,11 +805,17 @@ hc_load:    ld hl, sv_hc                    ; the program into its bank, the fix
             ld l, a
             or h
             ret z
+            ld bc, 67                       ; (its pieces: after the V-Blank start)
+            add hl, bc
             push hl
             ld hl, sv_hcn
             ld a, [hl+]
             ld b, [hl]
             ld c, a
+            ld hl, -67
+            add hl, bc
+            ld b, h
+            ld c, l
             pop hl
             ld a, HC_WB
             ldh [rSVBK], a
@@ -800,10 +825,17 @@ hc_load:    ld hl, sv_hc                    ; the program into its bank, the fix
             ld [sv_bk], a
             ld de, HC_ORG
             call dcopy
-            pop af
-            ld [sv_bk], a
             ld a, 1
             ldh [rSVBK], a
+            ld hl, sv_hc                    ; (its V-Blank start to HC_ST)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, HC_ST
+            ld bc, 67
+            call dcopy
+            pop af
+            ld [sv_bk], a
             ld hl, hc_stub
             ld de, HC_RAM
             ld bc, hc_stub_end - hc_stub
@@ -870,15 +902,24 @@ hc_ent:     push af
             ldh [hc_sv], a
             ld a, HC_WB
             ldh [rSVBK], a
-            jp HC_FIRST
-; the routines copied to HC_RAM (screens.py: HC_EXIT = HC_RAM, HC_EXS = HC_RAM + 6)
-hc_stub:    ldh a, [hc_sv]                  ; a piece's end
+            jp HC_ORG                       ; (set by hc_s_vin before the first H-Blank)
+; the routines copied to HC_RAM (screens.py HC_SHP, HC_SHE, HC_EXIT): a piece's ends (HL pushed or not;
+; A: the next piece's address, low); once a frame, from line 39 on, the frame's sound (as view.s
+; stat_isr; interrupts on: the pieces go on over it)
+hc_stub:    pop hl
+            ld [stat_vec + 10], a
+            ldh a, [hc_sv]
             ldh [rSVBK], a
-            pop af
+            ldh a, [rLY]
+            cp 39
+            jr c, .r
+            ldh a, [hc_sf]
+            and a
+            jr nz, .s
+.r:         pop af
             reti
-            ldh a, [hc_sv]                  ; the end with the frame's sound (as view.s stat_isr)
-            ldh [rSVBK], a
-            xor a
+.s:         xor a
+            ldh [hc_sf], a
             ld [MBC5_BANKH], a
             ei
             call snd_frame
@@ -892,25 +933,21 @@ hc_s_vbl:   push af                         ; the V-Blank: line 0's palettes, th
             pop hl
             pop af
             jp vbl_isr
-hc_s_vin:   ldh a, [rSVBK]                  ; line 0's palettes (the program's first 64 bytes), the first
-            push af                         ;   write's index (the next byte), the first piece
-            ld a, HC_WB
-            ldh [rSVBK], a
-            ld a, $80
-            ldh [rBCPS], a
-            ld hl, HC_ORG
+hc_s_vin:   ld a, $80                       ; line 0's palettes, the first write's index, the first piece
+            ldh [rBCPS], a                  ;   (HC_ST)
+            ld hl, HC_ST
 .l:         ld a, [hl+]
             ldh [rBCPD], a
             bit 6, l
             jr z, .l
-            ld a, [hl]
+            ld a, [hl+]
             ldh [rBCPS], a
-            ld a, low(HC_FIRST)
+            ld a, [hl+]
             ld [stat_vec + 10], a
-            ld a, high(HC_FIRST)
+            ld a, [hl]
             ld [stat_vec + 11], a
-            pop af
-            ldh [rSVBK], a
+            ld a, 1
+            ldh [hc_sf], a
             ret
 hc_stub_end:
 ; fades (FadeInFromBlack / FadeOutToBlack): the global fade -15 .. 0 (levels 0 .. 15), a level a step;
@@ -936,7 +973,7 @@ fade:       ld [sv_t], a
 ; ---- steps: the game's 30 a second (WaitSomeFrames, FrameWaitCnt 2): two frames; sv_sp: the keys
 ; pressed since the last step (JoypadPress)
 scr_step:   call scr_frame
-            call scr_frame
+scr_step1:  call scr_frame
             ldh a, [pad]
             ld hl, sv_pp
             ld b, [hl]
@@ -1033,34 +1070,457 @@ scr_title:  ld sp, $C800
             ld a, 1
             jp sw_title
 
-; ---- the title animation (LoadTitleAnim: 690 steps in all, then the demo; ShowTitleAnim: the ring's
-; arrival is not here yet, its steps are counted off) ends in PRESS "A" BUTTON (loc_3E375B): the title
-; music, the copyright line, Sonic's first frame held 10 steps more (AniScr_3E3B22), the words 10 steps
-; on, 10 off (loc_3E37C0); A: Menu Select, the menu (sub_23B1DC: SwitchToTitle, no new music)
-T_ANIM     = 170                    ; (the steps of the part not shown)
+; ---- the title animation (LoadTitleAnim: 690 steps from here to the demo; ShowTitleAnim). A: the
+; ring comes down from above (the cameras at -80, a line a step), three sparkles with it, twinkling
+; (loc_3E7AD5; sound $83 at step 11); B: the SONIC logo rises under it (6 pictures, a step each);
+; C: Sonic bursts out (16 steps); D: a blank step, then the title, its sky / ground lines faded in from
+; black (word_3E78FA: 16 a step, screens.py states) while Sonic's sprites end; then PRESS "A" BUTTON
+; (loc_3E375B). A at any time before it: the title at once with its music (LoadTitleScr)
+TA_W0      = 10                     ; (steps from the load to the ring's first line)
+TA_W1      = 32                     ; (steps with the ring at rest before the logo)
 t_anim:     ld a, 1
             call snd_group
+            ld a, low(690)
+            ld [sv_tm], a
+            ld a, high(690)
+            ld [sv_tm + 1], a
+            xor a
+            ld [sv_ct2], a                  ; (steps since the load: the sound at 11)
+            ld hl, ta_tick
+            call set_tick
+            ld hl, SCRT_TANIM
+            call scr_load
+            call ta_blank                   ; (the BG rows below the picture: the backdrop)
+            ld hl, scr_tanim_hcs            ; the scroll stream -> SCRQ, its start -> HC_ST
+            ld de, SCRQ
+            ld bc, SCRN_TANIM_HCS
+            ld a, [sv_bk]
+            push af
+            ld a, SCRB_TANIM_HCS
+            ld [sv_bk], a
+            call dcopy
+            pop af
+            ld [sv_bk], a
+            ld hl, SCRQ
+            ld de, HC_ST
+            ld bc, 67
+            call memcpy
+            ld a, low(SCRQ + 67)
+            ld [sv_ss], a
+            ld a, high(SCRQ + 67)
+            ld [sv_ss + 1], a
+            ld a, TA_SCROLL
+            ld [sv_scy], a
+            ld a, TA_SCROLL
+            ld [sv_ta], a                   ; (the sparkles: lines above where they end)
+            xor a
+            ld [sv_anim], a                 ; (their frame, its steps)
+            ld a, 2
+            ld [sv_at], a
+            call ta_spk
+            call scr_show
+            ld a, TA_W0
+            call ta_steps
+            ld b, TA_SCROLL                 ; A: a line a step
+.sc:        push bc
+            call ta_scroll
+            ld hl, sv_scy
+            dec [hl]
+            ld hl, sv_ta
+            dec [hl]
+            call ta_step
+            pop bc
+            dec b
+            jr nz, .sc
+            ld a, TA_W1
+            call ta_steps
+            ld hl, scr_none                 ; B, C: the sparkles gone; a picture a step
+            call set_tick
+            ld hl, OAMBUF
+            ld bc, 24
+            call memclr
+            ld hl, ta_seq
+            ld b, 22
+.pc:        push bc
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld c, a
+            push hl
+            ld a, d
+            call scr_q
+            call ta_step
+            pop hl
+            pop bc
+            dec b
+            jr nz, .pc
+            call tm_dec                     ; D: blank (SetEmptyWindow: the load's own), the title with
+            ld a, 8                         ;   Sonic's sprites at step 17 (variant 8)
+            ldh [sv_v0], a
             ld hl, SCRT_TITLE
             call scr_load
-            ld hl, $21
-            call snd_play
+            call ta_frames
+            ld a, $FF
+            ld [sv_fst], a
             xor a
-            ld [sv_anim], a
-            ld a, 14
+            ld [sv_npre], a
+            call ta_fade
+            call scr_show                   ; (state 0 a step: the program on from the next V-Blank)
+            ld a, 1
+            call ta_pre
+            call ta_step
+            ld hl, ta_ends
+.d:         ld a, [hl+]                     ; (each step: the fade's next state; Sonic's frame)
+            cp $FF
+            jr z, .dx
+            push hl
+            call ta_act
+            pop hl
+            ld a, [hl+]
+            push hl
+            push af
+            call ta_fade
+            call z, scr_frame               ; (the step's first frame)
+            pop af
+            inc a                           ; (the next state staged in the second)
+            cp SCRS_TITLE
+            call c, ta_pre
+            call scr_tick
+            call scr_step1
+            call ta_st2
+            pop hl
+            jr .d
+.dx:        jp t_press
+; Sonic's frames on the title (variants 8 .. 10: steps 17, 24, 28) and the fade's states (16 .. 224 a
+; step, then the colours themselves: 14) for the steps 18 .. 31
+ta_ends:    db 0, 1,  0, 2,  0, 3,  0, 4,  0, 5,  0, 6,  0, 7,  9, 8,  0, 9,  0, 10,  0, 11,  10, 12
+            db $80, 13,  1, 14,  $FF
+; a fade step's other change (shown with its state): 8 .. 10 Sonic's frames, 1 the title's first (pointing),
+; $80 the PRESS state's start (loc_3E375B, while the fade still runs: the copyright line, the title music)
+ta_act:     and a
+            ret z
+            cp $80
+            jr z, .p
+            cp 1
+            jr nz, end_var
+            xor a
+            jr end_var
+.p:
+            ld a, 1                         ; (the music: queued after the next state's staging, ta_pre)
+            ld [sv_npre], a
+            ld a, 4
+            jp txt_var
+ta_seq:     incbin_bytes TA_SEQ         ; (each step of B, C: the picture, its first row, rows: build.py)
+ta_spk_t:   incbin_bytes TA_SPK         ; (the sparkles' frames: cells, (dy, dx, tile) x 2)
+ta_spx:     incbin_bytes TA_SPX         ; (their x, the line where they end)
+; the rows of Sonic's last frames from variant A
+end_var:    ld b, END_R0
+            ld c, END_NR
+            jp scr_q
+; the staged rows up before the screen shows
+ta_frames:  call scr_frame
+            ld a, [sv_nq]
+            and a
+            jr nz, ta_frames
+            ret
+; A steps of the animation
+ta_steps:   push af
+            call ta_step
+            pop af
+            dec a
+            jr nz, ta_steps
+            ret
+; a step of the animation: its tick, the sound at step 11, the countdown; A: the title
+ta_step:    call scr_tick
+            call scr_step
+ta_st2:     call tm_dec
+            ld hl, sv_ct2
+            inc [hl]
+            ld a, [hl]
+            cp 11
+            jr nz, .a
+            ld hl, $83
+            call snd_play
+.a:         ld a, [sv_sp]
+            bit 4, a
+            ret z
+            ld sp, $C800                    ; (LoadTitleScr: the title at once, its music)
+            ld a, 1
+            jp sw_title
+; the sparkles' step: their frame (2 steps each, 6 frames), their sprites
+ta_tick:    ld hl, sv_at
+            dec [hl]
+            jr nz, ta_spk
+            ld [hl], 2
+            ld a, [sv_anim]
+            inc a
+            cp 6
+            jr c, .f
+            xor a
+.f:         ld [sv_anim], a
+; the three sparkles (OAM 0-5): frame sv_anim, sv_ta lines above where they end
+ta_spk:     ld a, [sv_anim]                 ; DE = the frame's cells (7 bytes a frame)
+            ld e, a
+            add a, a
+            add a, a
+            add a, a
+            sub e
+            add a, low(ta_spk_t)
+            ld e, a
+            ld a, high(ta_spk_t)
+            adc a, 0
+            ld d, a
+            ld hl, OAMBUF
+            ld bc, ta_spx
+            ld a, 3
+.s:         push af
+            push de
+            ld a, [de]                      ; (cells)
+            inc de
+            push af
+            call .c
+            pop af
+            dec a
+            jr z, .h
+            call .c
+            jr .n
+.h:         xor a                           ; (the second: hidden)
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+.n:         inc bc
+            inc bc
+            pop de
+            pop af
+            dec a
+            jr nz, .s
+            ret
+.c:         ld a, [bc]                      ; a cell (DE): y = the end's + dy - sv_ta + 16; x + dx + 8
+            ld [sv_tr], a                   ;   (BC: x, the end's y)
+            inc bc
+            ld a, [bc]
+            dec bc
+            ld [sv_tg], a
+            push bc
+            ld a, [de]
+            inc de
+            ld b, a
+            ld a, [sv_tg]
+            add a, b
+            ld b, a
+            ld a, [sv_ta]
+            ld c, a
+            ld a, b
+            sub c
+            add a, 16
+            ld [hl+], a
+            ld a, [de]
+            inc de
+            ld b, a
+            ld a, [sv_tr]
+            add a, b
+            add a, 8
+            ld [hl+], a
+            pop bc
+            ld a, [de]
+            inc de
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ret
+; the BG map's rows 18 - 27 the backdrop cell (the ring's start: the lines below the picture)
+ta_blank:   call ta_frames
+            ld hl, SCRQ
+            ld bc, 320
+            ld e, TA_BLKT
+            call .f
+            ld bc, 320
+            ld e, TA_BLKA
+            call .f
+            ld hl, sv_e
+            ld a, 10
+            ld [hl+], a
+            ld a, low($9800 + 18 * 32)
+            ld [hl+], a
+            ld a, high($9800 + 18 * 32)
+            ld [hl+], a
+            ld a, low(SCRQ)
+            ld [hl+], a
+            ld a, high(SCRQ)
+            ld [hl+], a
+            ld a, low(SCRQ + 320)
+            ld [hl+], a
+            ld a, high(SCRQ + 320)
+            ld [hl], a
+            ld a, 1
+            ld [sv_nq], a
+            jp ta_frames
+.f:         ld a, e
+            ld [hl+], a
+            dec bc
+            ld a, b
+            or c
+            jr nz, .f
+            ret
+; the scroll a line up (screens.py build_hc: scroll): the next line's index and first piece, the
+; palette entries the H-Blank before the line had loaded, back (HC_ST)
+ta_scroll:  ld hl, sv_ss
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, HC_ST + 64
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            ld a, [hl+]                     ; (entries)
+            and a
+            jr z, .x
+            ld b, a
+.e:         ld a, [hl+]
+            add a, low(HC_ST)
+            ld e, a
+            ld d, high(HC_ST)
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            dec b
+            jr nz, .e
+.x:         ld a, l
+            ld [sv_ss], a
+            ld a, h
+            ld [sv_ss + 1], a
+            ret
+; the fade's state A (0 .. 14) into the program (screens.py hcp / hcv; build.py: records of an address
+; and the colour's two bytes; the V-Blank start's in HC_ST, the pieces' in WRAM bank HC_WB, the high
+; byte two after the low)
+ta_fade:    ld b, a
+            jr ta_fade0
+; fade state A's records -> SCRF (ta_fade's, staged in a step's idle frame)
+ta_pre:     ld b, a
+            call ta_stg
+            ld hl, sv_npre                  ; (the title music, PRESS "A" BUTTON, loc_3E375B: asked
+            ld a, [hl]                      ;   for here, its first sound frame (about 60 lines) falls
+            ld [hl], 0                      ;   in the next step's patch, which waits for the beam)
+            and a
+            ret z
+            ld hl, $21
+            jp snd_play
+ta_stg:     ld a, b
+            ld [sv_fst], a
+            ld hl, scr_title_hcr
+            ld de, SCRL_TITLE
+            and a
+            jr z, .s
+.m:         add hl, de
+            dec a
+            jr nz, .m
+.s:         ld de, SCRF
+            ld bc, SCRL_TITLE
+            ld a, [sv_bk]
+            push af
+            ld a, SCRB_TITLE_HCR
+            ld [sv_bk], a
+            call dcopy
+            pop af
+            ld [sv_bk], a
+            ret
+; the title's fade state A: the colours in the program, behind the beam; NZ: done after the frame's end,
+; its V-Blank work done here (a frame of the step used)
+ta_fade0:   ld a, [sv_fst]                  ; (staged already: ta_pre)
+            cp b
+            call nz, ta_stg
+            ldh a, [vbl_cnt]                ; (the frame it starts in)
+            push af
+            ld [sv_fv], a
+            ld hl, SCRF                     ; the start's colours (for the next V-Blank)
+            ld b, [hl]
+            inc hl
+            ld d, high(HC_ST)
+.h:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            dec b
+            jr nz, .h
+            ld a, HC_WB                     ; the pieces', each once its H-Blank is past: the frame
+            ldh [rSVBK], a                  ;   shows the old state whole, the next the new one
+.v0:        ldh a, [rLY]                    ; (from the frame's first line: not in the V-Blank before)
+            cp 144
+            jr nc, .v0
+.g:         ld a, [hl+]
+            cp $FF
+            jr z, .x
+            ld c, a
+.w:         ldh a, [rLY]                    ; (no wait once the frame is over: held up by an
+            cp c                            ;   interrupt, the rest at once)
+            jr nc, .d
+            ld a, [sv_fv]
+            ld b, a
+            ldh a, [vbl_cnt]
+            cp b
+            jr z, .w
+.d:         ld a, [hl+]
+            ld d, a
+            ld b, [hl]
+            inc hl
+.p:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            dec b
+            jr nz, .p
+            jr .g
+.x:         ld a, 1
+            ldh [rSVBK], a
+            pop af                          ; (past the frame's end, still in the V-Blank: its work
+            ld b, a                         ;   now; NZ: a frame of the step used)
+            ldh a, [vbl_cnt]
+            cp b
+            ret z
+            ldh a, [rLY]
+            cp 144
+            jr nc, .v
+            xor a
+            ret
+.v:         call scr_vbl
+            ld hl, sv_fr
+            inc [hl]
+            call read_pad
+            or 1
+            ret
+
+; ---- PRESS "A" BUTTON (loc_3E375B): the title music, the copyright line, Sonic's first frame held 10
+; steps more (AniScr_3E3B22), the words 10 steps on, 10 off (loc_3E37C0); A: Menu Select, the menu
+; (sub_23B1DC: SwitchToTitle, no new music); the countdown's end: the demo
+t_press:    xor a                           ; (the music, the copyright line, Sonic's first frame:
+            ld [sv_anim], a                 ;   the fade's last steps, ta_ends)
+            ld a, 13
             ld [sv_at], a
             ld a, 5                         ; (variant 5: the copyright line and the words)
             call txt_var
-            ld a, 10
+            ld a, 9
             ld [sv_ct], a
             ld a, 1
             ld [sv_ct2], a
-            ld a, low(690 - T_ANIM)
-            ld [sv_tm], a
-            ld a, high(690 - T_ANIM)
-            ld [sv_tm + 1], a
             ld hl, t_fing
             call set_tick
-            call scr_show
 .l:         call scr_step
             call t_fing
             ld hl, sv_ct

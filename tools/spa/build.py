@@ -628,15 +628,32 @@ def screen_data(sd, syms, bank, last):
     `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
     out, tabs = [], []
     used = 0
-    for name in ('sega', 'title', 'room', 'opt', 'puz'):
+    def alloc(data, sym, label):
+        """data at the next place in the banks (a part whole in one bank); its bank"""
+        nonlocal bank, used
+        assert len(data) <= 0x4000, label
+        if used + len(data) > 0x4000:
+            bank, used = bank + 1, 0
+        assert bank <= last, 'screen data banks'
+        out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
+        used += len(data)
+        syms[sym] = data
+        out.append('%s: incbin_bytes %s' % (label, sym))
+        return bank
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz'):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
-        parts = [('t', d['tiles']), ('m', b''.join(d['maps'])), ('p', b''.join(d['states']))] + (
+        maps = b''.join(d['maps'])
+        parts = [('t', d['tiles']), ('m', maps), ('p', b''.join(d['states']))] + (
             [('ot', ob['tiles']), ('op', ob['pals'])] if ob else []) + [
             ('r%d' % i, data) for i, (r, mult, data) in enumerate(rv)]
         size = sum(len(x) for _, x in parts)
+        if size > 0x4000:                            # (the maps in a bank of their own: scr.s sv_mbk)
+            parts = [x for x in parts if x[0] != 'm']
+            size -= len(maps)
         assert size <= 0x4000, name
+        used = (used + 15) & ~15                     # (the tiles 16-aligned: the DMA)
         if used + size > 0x4000:
             bank, used = bank + 1, 0
         assert bank <= last, 'screen data banks'
@@ -646,26 +663,56 @@ def screen_data(sd, syms, bank, last):
             k = 'SCR_%s_%s' % (name.upper(), part.upper())
             syms[k] = data
             out.append('scr_%s_%s: incbin_bytes %s' % (name, part, k))
+        dbank = bank
+        mbank = dbank if any(x[0] == 'm' for x in parts) else alloc(maps, 'SCR_%s_M' % name.upper(),
+                                                                     'scr_%s_m' % name)
         t0 = min(d['ntiles'], 256) * 16
         tabs.append('SCRT_%s: dw scr_%s_t, %d, %d, scr_%s_m, scr_%s_p, %s, %d, %s' % (
             name.upper(), name, t0, len(d['tiles']) - t0, name, name,
             'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
             'scr_%s_op' % name if ob else 0))
-        tabs.append('            db %d, %d' % (bank - 256, len(d['states'])))
+        tabs.append('            db %d, %d' % (dbank - 256, len(d['states'])))
         hc = d.get('hc')                             # (a per-line palette program: scr.s hc_load)
         if hc:
-            if used + len(hc) > 0x4000:
-                bank, used = bank + 1, 0
-            assert bank <= last, 'screen data banks'
-            out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
-            used += len(hc)
-            syms['SCR_%s_H' % name.upper()] = hc
-            out.append('scr_%s_h: incbin_bytes SCR_%s_H' % (name, name.upper()))
+            hb = alloc(hc, 'SCR_%s_H' % name.upper(), 'scr_%s_h' % name)
             tabs.append('            dw scr_%s_h, %d' % (name, len(hc)))
-            tabs.append('            db %d' % (bank - 256))
+            tabs.append('            db %d' % (hb - 256))
         else:
             tabs.append('            dw 0, 0')
             tabs.append('            db 0')
+        tabs.append('            db %d' % (mbank - 256))
+        hcr = b''                                    # (a fade: each state's records: address, values)
+        if d.get('hcp'):
+            nh, np_ = struct.unpack_from('<BH', d['hcp'])
+            ad = struct.unpack_from('<%dH' % (nh + np_), d['hcp'], 3)
+            # each state (scr.s ta_fade): the start's colours (count; low byte of the address in HC_ST's
+            # page, the two bytes), then the pieces' by H-Blank b (patched once line b is reached, behind
+            # the beam: b, the page, count; low byte, the two bytes (the second 2 on)); $FF
+            sts = []
+            for v in d['hcv']:
+                st = bytearray([nh])
+                for i in range(nh):
+                    assert ad[i] >> 8 == 0xCF
+                    st += bytes([ad[i] & 255, v[2 * i], v[2 * i + 1]])
+                grp = None
+                for i in range(nh, nh + np_):
+                    k = (d['hcl'][i - nh], ad[i] >> 8)
+                    if k != grp:
+                        grp = k
+                        st += bytes([k[0], k[1], 0])
+                        cnt = len(st) - 1
+                    st[cnt] += 1
+                    st += bytes([ad[i] & 255, v[2 * i], v[2 * i + 1]])
+                st.append(0xFF)
+                sts.append(bytes(st))
+            assert len(set(map(len, sts))) == 1 and len(sts[0]) <= 0x380, len(sts[0])
+            hcr = b''.join(sts)
+            syms.update({'SCRL_%s' % name.upper(): len(sts[0]), 'SCRS_%s' % name.upper(): len(d['hcv'])})
+        for k, data in (('hcs', d.get('hcs')), ('hcr', hcr)):           # (the scroll stream, the fade: scr.s)
+            if data:
+                syms['SCRB_%s_%s' % (name.upper(), k.upper())] = alloc(
+                    data, 'SCR_%s_%s' % (name.upper(), k.upper()), 'scr_%s_%s' % (name, k)) - 256
+                syms['SCRN_%s_%s' % (name.upper(), k.upper())] = len(data)
         if rv:                                       # (row variants: scr.s scr_grp)
             tabs.append('SCRR_%s:' % name.upper())
             for i, (r, mult, data) in enumerate(rv):
@@ -683,6 +730,24 @@ def screen_data(sd, syms, bank, last):
     tr = diff_rows(m, range(4, 8))
     assert ar[-1] < tr[0], 'the title: animation and text rows overlap'
     syms.update(ANIM_R0=ar[0], ANIM_NR=ar[-1] - ar[0] + 1, TXT_R0=tr[0], TXT_NR=tr[-1] - tr[0] + 1)
+    er = diff_rows(m, range(8, 11))                  # (the animation's end on the title: Sonic's last frames)
+    syms.update(END_R0=er[0], END_NR=er[-1] - er[0] + 1)
+    t = sd['tanim']                                  # the animation: each step's picture, its rows that change
+    m, seq, prev = t['maps'], t['seq'], 0
+    tseq = bytearray()
+    for v in seq:
+        r = diff_rows(m, [v], prev) or [0]
+        tseq += bytes([v, r[0], r[-1] - r[0] + 1])
+        prev = v
+    syms['TA_SEQ'] = bytes(tseq)
+    syms.update(TA_BLKT=t['blank'][0], TA_BLKA=t['blank'][1], TA_SCROLL=screens.TA_SCROLL)
+    o = sd['tanim_obj']                              # its sparkles: 6 frames of up to 2 cells (dy, dx, tile)
+    spk = bytearray()
+    for cells in o['frames']:
+        assert len(cells) <= 2
+        spk += bytes([len(cells)] + [v & 255 for c in cells for v in c] + [0] * (6 - 3 * len(cells)))
+    syms['TA_SPK'] = bytes(spk)
+    syms['TA_SPX'] = bytes(v for xy in o['at'] for v in xy)
     (dy, dx, t), = sd['title_obj']['frames'][screens.SPR_CURSOR]
     syms.update(CUR_DY=dy, CUR_DX=dx, CUR_T=t)
     for i, y in enumerate(sd['title_obj']['ys']):

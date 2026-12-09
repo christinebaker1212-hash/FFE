@@ -224,7 +224,12 @@ work remaining, scope and plan. Commit and push it with the work.
   an act; the physics "seem wrong" (to be looked at). Details: `docs/spa-plan.md` "Owner's priorities".
   Done so far: per-line palettes for screens (`screens.py build_hc`, `scr.s hc_*`: the BG palettes rewritten in
   every H-Blank by a program in WRAM 5, interrupts through RAM vectors `stat_vec` / `vbl_vec`), the title in
-  the NGPC's colours, PRESS "A" BUTTON with the copyright line, then the menu. Next: the ring animation, the demo.
+  the NGPC's colours, PRESS "A" BUTTON with the copyright line, then the menu. Then (2026-12-09) the title
+  animation as the NGPC's, checked frame by frame (ring dropping in with sparkles, logo rise, Sonic's jump, the
+  title fading in a step at a time with Sonic's last frames, PRESS phase starting during the fade: `screens.py
+  title_anim`, `scr.s t_anim` / `ta_fade`); loads behind black by H-Blank DMA; a sound bank-shadow fault fixed.
+  Known: the black before the title is 8 frames for the NGPC's 2 (load), PRESS a frame late (the music start's
+  heavy first sound frame). Next: title cards (level intros), act results, level transitions, then the demo.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

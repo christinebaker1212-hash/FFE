@@ -218,6 +218,11 @@ snd_frame:  push bc
             jr nz, .x
             inc a
             ld [busy], a
+            ldh a, [cur_rbh]                ; (banks 0-255 meanwhile, as the callers map them: in the
+            push af                         ;   shadow too, an interrupt over the sound maps it back)
+            xor a
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
             ldh a, [cur_rb]
             push af
             ld a, SND_BANK
@@ -237,6 +242,8 @@ snd_frame:  push bc
             pop af
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
+            pop af
+            ldh [cur_rbh], a
             xor a
             ld [busy], a
 .x:         pop af
