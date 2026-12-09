@@ -189,7 +189,10 @@ def pictures(rom):
                 tab = _table(out)
                 assert len(tab) <= 512, 'a tube picture\'s palette table: %d bytes' % len(tab)
                 rec = bytes([out['ntiles']]) + struct.pack('<H', len(tab)) + bytes(13)
-                rec += out['tiles'][:16 * out['ntiles']] + mp[:360] + bytes(a & 0x67 for a in mp[360:720]) + tab
+                rec += out['tiles'][:16 * out['ntiles']]   # (map, attributes for VRAM bank 0 / 1: rows of 32, ss.s's
+                for part in (mp[:360], bytes(a & 0x67 for a in mp[360:720]), bytes(a & 0x67 | 8 for a in mp[360:720])):
+                    rec += b''.join(part[20 * r:20 * r + 20] + bytes(12) for r in range(18))  # DMA from ROM)
+                rec += tab
                 memo[k] = rec
             lst.append(memo[k])
         recs.append(lst)

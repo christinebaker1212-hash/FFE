@@ -253,7 +253,11 @@ work remaining, scope and plan. Commit and push it with the work.
   tube's pictures composed at build time with per-line palettes (3 palette sets, banks 300-335), double-buffered by
   general DMA, its turns from the stage scripts, the fades from / to white, music, back to the next act. Then Sonic
   and his shadow in the tube (src/ss2.s: the original's states, speeds, jump, landing, projection with the bends;
-  sprite palettes from the ROM). Next: rings / bombs / flowers, messages, results.
+  sprite palettes from the ROM). Then (2026-12-09) the stage's rings / bombs / flowers, the ring counter, the rings
+  dropped on a bomb hit, and a speed pass (build-time projection and bend tables, the OAM written by a loop in RAM,
+  pictures uploaded straight from ROM, late steps caught up; a V-Blank DMA that could run into the picture fixed):
+  30 steps a second over the run but one 50-frame window (13-14 objects in a bend). Next: messages, fail / clear,
+  emerald, results (docs/spa-plan.md "The special stage").
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

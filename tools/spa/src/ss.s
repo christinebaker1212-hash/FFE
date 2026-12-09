@@ -4,7 +4,7 @@ section bank CARDB, res_end
 ; act's end with the warp set (game.s, objs.s Obj11's touch: ss_go), the stage cur_level / 2; the game goes on with
 ; the next level after it.
 ; The tube: its pictures composed at build time (sstage.py: one BG picture for the NGPC's two planes, the
-; palettes written line by line); a picture's tiles, map and attributes go by general DMA in the V-Blanks into
+; palettes written line by line); a picture's tiles, map and attributes go by general DMA from ROM in the V-Blanks into
 ; the hidden buffer (VRAM bank 0 / 1 tiles from $8800, BG map $9800 / $9C00), shown from the V-Blank after the
 ; last (LCDC bit 3); its palette table (line 0's, then the colours to load before given lines) in a table buffer
 ; read by the line interrupt (ss_stat: the line before's LYC, then its H-Blank). The fades: the tables made
@@ -13,10 +13,9 @@ section bank CARDB, res_end
 
 SST0       = $C800                  ; the palette tables (512 bytes each: sstage.py checks)
 SST1       = $CA00
+SSRDRAM    = $C5B0                  ; ss_rd4's copy (after ss2.s ssc's at $C500: the level's work RAM)
 SSRAM      = $CC00                  ; the interrupt routines' copy (ssram .. ssram_end)
-SSSTG      = $D000                  ; (WRAM 3) the hidden picture's map (18 rows of 32) and attributes
-SSSTA      = $D240
-SSTMP      = $D480                  ; (WRAM 3) a picture's map, attributes and palette table as read
+SSTMP      = $D480                  ; (WRAM 3) a picture's palette table as read, at +720
 SS_WB      = 3
 SS_DIRA    = $7000                  ; (the directory bank: sstage.py pack)
 SS_INIT    = 0                      ; SpcStg_Init's wait (15 steps of white)
@@ -47,6 +46,10 @@ ss_run:     xor a
             ld hl, ssram                    ; the interrupt routines into RAM
             ld de, SSRAM
             ld bc, ssram_end - ssram
+            call memcpy
+            ld hl, ss_rd4                   ; (and the ROM reads)
+            ld de, SSRDRAM
+            ld bc, ss_rd4_end - ss_rd4
             call memcpy
             ld hl, SSV                      ; the variables
             ld bc, ssv_end - SSV
@@ -115,7 +118,7 @@ ss_run:     xor a
             ldh [rSCY], a
             ldh [rSCX], a
             ldh [rIF], a
-            ld a, 3
+            ld a, 3 + T_SAMP * 4            ; (--samp: the sampler's timer too)
             ldh [rIE], a
             ldh a, [vbl_cnt]
             ld [ss_vl], a
@@ -164,7 +167,12 @@ ss_wait:    ld a, [ss_vl]
             jr z, .go
             halt
             jr .w
-.go:        ldh a, [vbl_cnt]
+.go:        cp 2                            ; (a step a frame late: the next one starts at once, on the
+            jr nc, .rs                      ;   steps' time again when it is lighter; later: from now)
+            ld a, b
+            ld [ss_vl], a
+            ret
+.rs:        ldh a, [vbl_cnt]
             ld [ss_vl], a
             ret
 
@@ -185,7 +193,16 @@ ss_half:    ld a, [ss_vl]
             ret nc
             ld hl, ssp_oam
             ld a, SS2B
-            jp far_call
+            call far_call
+#if T_SSPROF
+            push af                         ; (--ssprof: the stage's time, frame count and line)
+            ldh a, [vbl_cnt]
+            ld [$CFDC], a
+            ldh a, [rLY]
+            ld [$CFDD], a
+            pop af
+#endif
+            ret
 
 ; until the uploads and the flip are over
 ss_idle:    ld a, [ss_jn]
@@ -223,22 +240,82 @@ ss_step:    ld a, [ss_st]
             call far_call
             call ss_opal
             jp ss_fade
-.s1:        call ss_fade
-            ld hl, ssp_step                 ; the objects (ss2.s; before the tube, as in the original's list:
-            ld a, SS2B                      ;   their frames asked for early, up in the V-Blank between)
+.s1:
+#if T_SSPROF
+            push af
+            ldh a, [vbl_cnt]
+            ld [$CFD0], a
+            ldh a, [rLY]
+            ld [$CFD1], a
+            pop af
+#endif
+            call ss_fade                    ; (the original's list: the stage, the objects its script made, the
+            ld hl, ssp_pre                  ;   tube, Sonic, the rings he drops, his shadow; ss2.s)
+            ld a, SS2B
             call far_call
+#if T_SSPROF
+            push af                         ; (--ssprof: the stage's time, frame count and line)
+            ldh a, [vbl_cnt]
+            ld [$CFD2], a
+            ldh a, [rLY]
+            ld [$CFD3], a
+            pop af
+#endif
+            call ss_spc
+#if T_SSPROF
+            push af                         ; (--ssprof: the stage's time, frame count and line)
+            ldh a, [vbl_cnt]
+            ld [$CFD4], a
+            ldh a, [rLY]
+            ld [$CFD5], a
+            pop af
+#endif
+            ld hl, ssp_objs
+            ld a, SS2B
+            call far_call
+#if T_SSPROF
+            push af                         ; (--ssprof: the stage's time, frame count and line)
+            ldh a, [vbl_cnt]
+            ld [$CFD6], a
+            ldh a, [rLY]
+            ld [$CFD7], a
+            pop af
+#endif
+            call ss_tube
+#if T_SSPROF
+            push af                         ; (--ssprof: the stage's time, frame count and line)
+            ldh a, [vbl_cnt]
+            ld [$CFD8], a
+            ldh a, [rLY]
+            ld [$CFD9], a
+            pop af
+#endif
+            ld hl, ssp_son                  ; (their frames asked for at the end, up in the V-Blank between)
+            ld a, SS2B
+            call far_call
+#if T_SSPROF
+            push af                         ; (--ssprof: the stage's time, frame count and line)
+            ldh a, [vbl_cnt]
+            ld [$CFDA], a
+            ldh a, [rLY]
+            ld [$CFDB], a
+            pop af
+#endif
             ld a, [ss_opr]                  ; (their palettes changed)
             and a
-            call nz, ss_opal
-            call ss_tube
-            ld a, [ss_st]
+            ret z
+            jp ss_opal
+; SpcStg's states after the fade-in began
+ss_spc:     ld a, [ss_st]
             cp SS_FADEIN
             jr nz, .s2
             ld a, [ss_fdir]                 ; SpcStg_WaitFade: the fade over: the script (SpcStg_Start)
             and a
             ret nz
-            ld a, SS_PLAY
+            ld a, SS_PLAY                   ; (SpcStg_Start: the ring count, the script)
             ld [ss_st], a
+            ld a, 1
+            ld [ssp_on], a
             jp ss_script
 .s2:        cp SS_PLAY
             jr nz, .s3
@@ -424,8 +501,8 @@ ss_show:    push af
             call ss_rdf
             ld a, SS_WB
             ldh [rSVBK], a
-            ld a, [ss_hd]                   ; the map, attributes, table: to SSTMP
-            ld l, a
+            ld a, [ss_hd]                   ; the palette table (after the tiles, the map and the two attributes'
+            ld l, a                         ;   versions: 3 x 576) to SSTMP + 720
             ld h, 0
             add hl, hl
             add hl, hl
@@ -438,35 +515,19 @@ ss_show:    push af
             ld a, [ss_prec + 2]
             ld d, a
             add hl, de
-            push hl
+            ld a, l
+            ld [ss_mpa], a                  ; (the map's address)
+            ld a, h
+            ld [ss_mpa + 1], a
+            ld de, 3 * 576
+            add hl, de
             ld a, [ss_hd + 1]
             ld c, a
             ld a, [ss_hd + 2]
             ld b, a
-            ld hl, 720
-            add hl, bc
-            ld b, h
-            ld c, l
-            pop hl
-            ld de, SSTMP
+            ld de, SSTMP + 720
             ld a, [ss_prec]
             call ss_rdf
-            ld a, [ss_buf]                  ; the hidden buffer: its VRAM bank bit in the attributes
-            xor 1
-            rrca
-            rrca
-            rrca
-            rrca
-            rrca                            ; (8)
-            push af
-            ld b, 0
-            ld hl, SSTMP
-            ld de, SSSTG
-            call ss_stage
-            pop bc
-            ld hl, SSTMP + 360
-            ld de, SSSTA
-            call ss_stage
             ld hl, ss_prec
             call ss_table0                  ; (SSTMP + 720: read already)
             ld hl, ss_jobs                  ; the uploads: tiles, map, attributes
@@ -489,10 +550,22 @@ ss_show:    push af
             ld [hl+], a
             ld a, [ss_hd]
             ld [hl+], a
-            ld de, SSSTG                    ; (WRAM: bank byte $FF)
+            ld a, [ss_mpa]                  ; the map (ROM), then the attributes for the hidden buffer's VRAM bank
+            ld e, a
+            ld a, [ss_mpa + 1]
+            ld d, a
             ld c, 0
             call .job
-            ld de, SSSTA
+            push hl
+            ld hl, 576
+            ld a, [ss_buf]
+            and 1
+            jr nz, .a0
+            add hl, hl                      ; (VRAM bank 1's: the second)
+.a0:        add hl, de
+            ld d, h
+            ld e, l
+            pop hl
             ld c, 1
             call .job
             ld a, [ss_hd]                   ; (no tiles: from the map's job)
@@ -508,8 +581,9 @@ ss_show:    push af
             ld a, h
             ld [ss_jp + 1], a
             ret
-.job:       ld a, $FF
+.job:       ld a, [ss_prec]                 ; (the picture's bank)
             ld [hl+], a
+            ld a, 1
             ld [hl+], a
             ld a, e
             ld [hl+], a
@@ -531,26 +605,6 @@ ss_show:    push af
             ld [hl+], a
             ld a, 36
             ld [hl+], a
-            ret
-
-; 18 rows of 20 at HL into rows of 32 at DE (attributes: | B)
-ss_stage:   ld c, 18
-.r:         push bc
-            ld c, 20
-.c:         ld a, [hl+]
-            or b
-            ld [de], a
-            inc de
-            dec c
-            jr nz, .c
-            ld a, e
-            add a, 12
-            ld e, a
-            jr nc, .n
-            inc d
-.n:         pop bc
-            dec c
-            jr nz, .r
             ret
 
 ; the palette table of the record at HL (bank, address: its head in ss_hd) into the hidden table, faded
@@ -576,7 +630,7 @@ ss_table:   push hl
             dec b
             jr nz, .m
             add hl, de
-            ld de, 16 + 720
+            ld de, 16 + 3 * 576
             add hl, de
             ld a, SS_WB
             ldh [rSVBK], a
@@ -764,6 +818,7 @@ ss_script:  ld hl, ss_sp
             ld de, ss_cb + 1
             cp 13
             jr nc, .ret
+            ld [ss_cmd], a
             add a, a
             ld c, a
             ld b, 0
@@ -793,9 +848,11 @@ ss_script:  ld hl, ss_sp
             ld [ss_ndir], a
             inc hl
             jr .next
-.c2:        inc hl                          ; Ring / Bomb / Flower a (the objects: later)
+.c2:        call .obj                       ; Ring / Bomb / Flower a
+            inc hl
             jr .next
-.c3:        inc de                          ; RingWait / BombWait / FlowerWait a w16
+.c3:        call .obj                       ; RingWait / BombWait / FlowerWait a w16
+            inc de
             ld a, [de]
             ld [ss_sw], a
             inc de
@@ -839,6 +896,23 @@ ss_script:  ld hl, ss_sp
             ld a, h
             ld [ss_sp + 1], a
             jp ss_script
+.obj:       push hl                         ; the object (ss2.s ssp_add): B the type, E the angle
+            push de
+            ld a, [de]
+            ld e, a
+            ld a, [ss_cmd]
+            sub 2
+            srl a                           ; (0 ring, 1 bomb, 2 flower: type 3)
+            cp 2
+            jr nz, .o1
+            inc a
+.o1:        ld b, a
+            ld hl, ssp_add
+            ld a, SS2B
+            call far_call
+            pop de
+            pop hl
+            ret
 .next:      push hl                         ; the next command at once
             ld de, ss_cb
             ld bc, 4
@@ -848,7 +922,60 @@ ss_script:  ld hl, ss_sp
 
 ; ---- ROM reads: BC bytes at HL of the directory bank (ss_rdd) or of bank 256 + A (ss_rdf) to DE
 ss_rdd:     ld a, SS_DIR
-ss_rdf:     jp SSRAM + ss_rd - ssram
+ss_rdf:     jp SSRDRAM                      ; (ss_rd4)
+
+; BC (> 0) bytes from ROM bank 256 + A at HL to DE, four a pass; the caller's bank (hbank) back (copied to SSRDRAM
+; with the interrupt routines: relative jumps only)
+ss_rd4:     ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, 1
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, c
+            and 3
+            jr z, .q
+.r:         ld a, [hl+]                     ; (BC mod 4 first)
+            ld [de], a
+            inc de
+            dec bc
+            ld a, c
+            and 3
+            jr nz, .r
+.q:         srl b
+            rr c
+            srl b
+            rr c
+            ld a, b
+            or c
+            jr z, .x
+            ld a, c
+            and a
+            jr z, .l
+            inc b
+.l:         ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .l
+            dec b
+            jr nz, .l
+.x:         xor a
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ldh a, [hbank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ret
+ss_rd4_end:
 
 ; HL: BC bytes of A
 ss_fill:    ld e, a
@@ -1018,8 +1145,9 @@ ss_vbl:     push af
             push af
             ldh a, [rVBK]
             push af
-.j:         ldh a, [rLY]
-            cp 151
+.j:         ldh a, [rLY]                    ; (only in lines 144-150: a V-Blank begun late uploads nothing; a
+            sub 144                         ;   piece started at 151-152 was found to end in line 0's drawing)
+            cp 151 - 144
             jr nc, .jx
             ld a, [ss_jp]
             ld l, a
@@ -1192,6 +1320,7 @@ ss_tw:      ds 1                            ; its wait (SSTube.unk_48)
 ss_tdel:    ds 1                            ; byte_68F4: its delay
 ss_ndir:    ds 1                            ; SSNextTubeDir, SSCurTubeDir
 ss_cdir:    ds 1
+ss_cmd:     ds 1                            ; the script's command being run
 ss_sp:      ds 2                            ; the script's place, its GoSub's way back, its wait (16 bits)
 ss_ret:     ds 2
 ss_sw:      ds 2
@@ -1213,6 +1342,7 @@ ss_hd:      ds 3                            ; a record's head as read: tiles, th
 ss_jn:      ds 1                            ; the uploads left, the one going on, the list (8 bytes each: source
 ss_jp:      ds 2                            ;   bank low, high ($FF $FF WRAM 3), source, destination, VRAM bank,
 ss_jobs:    ds 24                           ;   blocks)
+ss_mpa:     ds 2                            ; the picture's map in ROM (its attributes after: 576 each)
 ss_tp:      ds 2                            ; the line interrupt: the table's next load, its state (1: H-Blank)
 ss_sm:      ds 1
 ss_oam:     ds 1                            ; the OAM shadow up in the V-Blank

@@ -795,6 +795,28 @@ def demo_tab(rom):
     return bytes(out)
 
 
+def ss_ring_sprites(rom):
+    """the special stage ring's script (AniScr_3CA1F2): three tests of +46 (1-3) to the phases' frames, the frame
+    choice by +45 (5 sprites), a wait of 1 and a jump back: its sprites, 4 phases x 5 sizes (collection offsets)"""
+    b, p = rom.b, 0x1CA1F2
+    tg = {}
+    for k in range(3):
+        assert b[p] == 0x0A and b[p + 1] == 0x46 and b[p + 2] == b[0x1CA1F2 + 2] and b[p + 3] == k + 1, 'AniScr_3CA1F2'
+        tg[k + 1] = (b[p + 4] | b[p + 5] << 8 | b[p + 6] << 16) - 0x200000
+        p += 7
+    tg[0] = p
+    out = b''
+    for ph in range(4):
+        t = tg[ph]
+        assert b[t:t + 3] == b'\x08\x45\x05', 'AniScr_3CA1F2'
+        for i in range(5):
+            e = t + 3 + 4 * i
+            assert b[e] == 0x0E and b[e + 1] == 0, 'AniScr_3CA1F2'
+            out += b[e + 2:e + 4]
+        assert b[t + 23:t + 25] == b'\x03\x01' and b[t + 25] == 0x02, 'AniScr_3CA1F2'
+    return out
+
+
 def ram_check(src):
     """No two RAM areas of the fixed work RAM ($C000-$CFFF) or HRAM may overlap: the sources' RAM
     sections and the buffers that are only addresses (defs.s and others)."""
@@ -851,7 +873,7 @@ def bank_check(src):
             banked = m.group(1) == 'bank' and m.group(2) != '0'
             continue
         m = re.match(r'(?:\S+:)?\s*(?:call|jp|jr)\s+(?:n?[zc]\s*,\s*)?(\w+)\s*(?:;|$)', l)
-        if banked and m and m.group(1) in leaves:
+        if banked and m and m.group(1) in leaves and '(from RAM)' not in l:     # (code copied to RAM maps banks freely)
             bad.append('line %d: %s' % (ln, l.strip()))
     if bad:
         raise SystemExit('banked code calls a routine that leaves another bank mapped:\n  ' + '\n  '.join(bad))
@@ -906,7 +928,7 @@ def main():
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
-             'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a}
+             'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
                   for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
@@ -965,16 +987,49 @@ def main():
     syms['CARDB'] = CARDB
     syms['SS_DIR'] = SS_BANK0 & 255
     syms['SS2B'] = SS2B
+    syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)
+    sv = [int.from_bytes(syms['SS_SINE'][2 * i:2 * i + 2], 'little', signed=True) for i in range(320)]
+    xy = b''
+    for r in (0x68, 0x62, 0x7A):                                       # (ss2.s ss_proj: the objects' radii)
+        for v in ([sv[a + 64] * r >> 8 for a in range(256)], [sv[a] * r >> 8 for a in range(256)]):
+            xy += bytes(n & 255 for n in v) + bytes((n >> 8) & 255 for n in v)
+    syms['SS_XY'] = xy
+    bt = bytes((((-d) & 255) * 0x4A >> 8) - 10 & 255 for d in range(256))     # (ss2.s bd_a1: the turn's angle)
+    for e, n in ((170, 284), (200, 304), (190, 304)):                # (bd_dep: |r2| x E / N, |r2| < 512)
+        bt += bytes(min(i * e // n, 255) for i in range(512))
+    syms['SS_BEND'] = bt
     syms['SS_ACOS'] = rom.b[0x1CA861:0x1CA861 + 257]              # SqrVals (sub_3CA962)
     syms['SS_PALS'] = b''.join(b'\0\0' + b''.join(struct.pack('<H', rgb555(c)) for c in rom.palette(i))
                                for i in (0, 1, 0x9D, 0x9C, 0x9E, 0xEF, 8, 0x15C, 7))
+    syms['SS_OSZ'] = rom.b[0x1C9FEA:0x1C9FEA + 24]                 # SSObjSizes (depth limit, size)
+    syms['SS_RING'] = ss_ring_sprites(rom)
+    syms['SS_HIDE'] = rom.b[0x1CAED8:0x1CAED8 + 32]                # SSHideSide, SSHideDown
+    syms['SS_RANG'] = rom.b[0x1CACFB:0x1CACFB + 8]                 # SSRingAngles
+    def spr16(o):                                                 # a sprite pointer -> its collection offset
+        v = rom.u32(o)
+        assert 0x200000 <= v < 0x210000, hex(v)
+        return v - 0x200000
+    osh = b''                                                     # Plr_ShadowPtrs: 16 angles x (flags, 5 sizes)
+    for i in range(16):
+        v = rom.u32(0x1CA2FC + 4 * i)
+        q = v & 0xFFFFFF
+        if q == 0:
+            osh += bytes(11)
+        else:
+            osh += bytes([v >> 24]) + b''.join(struct.pack('<H', spr16(q - 0x200000 + 4 * k)) for k in range(5))
+    syms['SS_OSH'] = osh
+    syms['SS_DIGS'] = b''.join(struct.pack('<H', spr16(0x1C9DBD + 4 * k)) for k in range(10))   # BigRingNumOfs
+    assert rom.b[0x1C9DA4] == 0x43, 'SSRingCnt_Main'                # (LD XHL, Spr_022C: the ring beside the count)
+    syms['SS_RICON'] = struct.pack('<H', spr16(0x1C9DA5))
     assert scr_bank < CARDB, 'the screens\' code reaches the card\'s bank'
     syms['BOW_LEN'] = BOW_LEN
     del asm_sm83.RAM_SECTIONS[:]
     r = asm(src + '\nsection wram, $C000\n', syms=syms)      # (the last RAM section closed for the check)
     ram_check(src)
     bank_check(src)
+    L = r.labels                                    # (the special stage's RAM copies: ss2.s ssc, ss.s ss_rd4 in $C500-$C5FF)
+    assert 0xC500 + L['ssc_end'] - L['ssc'] <= 0xC5B0 and 0xC5B0 + L['ss_rd4_end'] - L['ss_rd4'] <= 0xC600, 'SS RAM copies'
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
     if code:                                        # our routines by original address (code_find)

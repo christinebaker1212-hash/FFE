@@ -1,27 +1,57 @@
 section bank SS2B, $4000
 ; ---- the special stage's objects (SpcStgSonic, SpcStgPlrShadow; special_stage_objects.c), their sprites,
 ; the tube's projection (SSGetScrPos: DoSineLookup, SSTubeBend, SSProjectPos). Run from ss.s through far_call
-; (bank SS2B): ssp_init at SpcStg_Spawn, ssp_step each step after.
+; (bank SS2B): ssp_init at SpcStg_Spawn, ssp_pre, ssp_objs, ssp_son each step after.
 ; Objects in WRAM 4's slots (OBJS, 128 bytes, the original's offsets; +00 our routine; +50-+79 do_anim's
 ; table, never used here). Their positions (+12, +16) are the NGPC's screen's; the sprites 4 lines up (the
 ; tube's pictures start at its line 4).
-ss_sine:    incbin_bytes SS_SINE            ; ($4000: SineVals, 320 words, the cosine from +$80)
+ss_qsq:     incbin_bytes SS_QSQ             ; ($4000: n^2 / 4 for n = 0 .. 511, the low bytes, then the high)
+ss_xy:      incbin_bytes SS_XY              ; ($4400: radii $68, $62, $7A: cos x r >> 8 (low, high), sin x r >> 8 (low,
+                                            ;   high), 256 angles each, as ss_proj's s2mvr)
+ss_bend:    incbin_bytes SS_BEND            ; ($5000: the turns' angles by the depth's low byte (bd_a1), then for bend 1-2,
+                                            ;   3, 4 min(n x E / N, 255) for n = 0 .. 511 (bd_dep), two pages each)
+ss_sine:    incbin_bytes SS_SINE            ; ($5700: SineVals, 320 words, the cosine from +$80)
 ss_acos:    incbin_bytes SS_ACOS            ; (SqrVals: 257 bytes)
 ss_pals:    incbin_bytes SS_PALS            ; (the OBJ palettes' colours: ss.s ss_opb; then palette 7, Sonic's last)
+ss_osz:     incbin_bytes SS_OSZ             ; (SSObjSizes)
+ss_ring:    incbin_bytes SS_RING            ; (AniScr_3CA1F2's sprites: 4 phases x 5 sizes)
+ss_hide:    incbin_bytes SS_HIDE            ; (SSHideSide, SSHideDown)
+ss_rang:    incbin_bytes SS_RANG            ; (SSRingAngles)
+ss_osh:     incbin_bytes SS_OSH             ; (Plr_ShadowPtrs: 16 angles x (flags, the 5 sizes' sprites))
+ss_digs:    incbin_bytes SS_DIGS            ; (BigRingNumOfs)
+ss_ricon:   incbin_bytes SS_RICON           ; (the ring beside the count)
 
 SON        = OBJS                   ; Sonic
 SHD        = OBJS + $80             ; his shadow
+SSPFC      = $D000                  ; (WRAM 4: the level's object flags, cleared at each level's start) the
+SSPOW      = SSPFC + $80            ; (WRAM 4) the step's requests' makers (their object's slot: ss_rq0, ssp_draw;
+SSPLK      = SSPFC + $A0            ;   the counter's digits and ring 28-33), then by maker the last frame drawn:
+SSPLM      = SSPFC + $C8            ;   its key's low byte, its entry (ssq: shown a step more while the new one waits)
+                                    ;   pre-pass's sprite and entry per request position (4 bytes each)
+SSQRAM     = $C500                  ; (ssq's copy: the level's work RAM, cleared at each load; IDBUF, HBL)
 
 ; ---- begun (SpcStg_Spawn: CurSSRings 0, Sonic added)
-ssp_init:   ld a, 4
+ssp_init:   ld hl, ssc                      ; the OAM builder's cell loop into RAM
+            ld de, SSQRAM
+            ld bc, ssc_end - ssc
+            call memcpy
+            ld a, 4
             ldh [rSVBK], a
-            ld hl, OBJS
-            ld bc, NOBJ * $80
+            ld hl, SSPFC                    ; (the frame cache, the objects)
+            ld bc, OBJS - SSPFC + NOBJ * $80
             call memclr
+            ld hl, SSPLM                    ; (no maker's frame yet)
+            ld b, 34
+            ld a, $FF
+.m:         ld [hl+], a
+            dec b
+            jr nz, .m
             ld hl, SSPV
             ld bc, sspv_end - SSPV
             call memclr
             xor a
+            ld [ssp_dgk], a                 ; (the count of the cleared digits: 0)
+            ld [ssp_dgk + 1], a
             ld [so_mid], a
             ld a, 3
             ld [ssp_c3], a
@@ -42,8 +72,87 @@ ssp_init:   ld a, 4
             ld [ss_opr], a
             ret
 
-; ---- each step: the stage's own (SpcStg_EachFrm, before the others), the objects, their sprites
-ssp_step:   ldh a, [fc_tick]
+; ---- each step: the stage's own (SpcStg_EachFrm, before the others), then (ss.s) its script; ssp_objs the
+; objects it made (linked after it: the newest first) and the ring count, ss.s the tube, ssp_son Sonic, the rings
+; he dropped (linked after him) and his shadow; their frames asked for at the end
+#if T_SSPROF
+; (--ssprof) the time: vbl_cnt x 154 + LY -> HL
+ssp_tn:     ldh a, [vbl_cnt]
+            ld l, a
+            ld h, 0
+            ld d, h
+            ld e, l
+            add hl, hl                      ; x 2
+            push hl
+            add hl, hl
+            add hl, hl                      ; x 8
+            push hl
+            add hl, hl                      ; x 16
+            push hl
+            add hl, hl
+            add hl, hl
+            add hl, hl                      ; x 128
+            pop de
+            add hl, de
+            pop de
+            add hl, de
+            pop de
+            add hl, de
+            ldh a, [rLY]
+            ld e, a
+            ld d, 0
+            add hl, de
+            ret
+ssp_tb:     push af
+            push bc
+            push de
+            push hl
+            call ssp_tn
+            ld a, l
+            ld [$CFEA], a
+            ld a, h
+            ld [$CFEB], a
+            pop hl
+            pop de
+            pop bc
+            pop af
+            ret
+; acc[A] ($CFE0 + 2 A) += now - start (flags, BC, DE, HL kept)
+ssp_te:     push bc
+            push de
+            push hl
+            push af
+            call ssp_tn
+            ld a, [$CFEA]
+            ld e, a
+            ld a, [$CFEB]
+            ld d, a
+            ld a, l
+            sub e
+            ld e, a
+            ld a, h
+            sbc a, d
+            ld d, a
+            pop af
+            push af
+            add a, a
+            add a, $E0
+            ld l, a
+            ld h, $CF
+            ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl], a
+            pop af
+            pop hl
+            pop de
+            pop bc
+            ret
+#endif
+
+ssp_pre:    ldh a, [fc_tick]
             inc a
             ldh [fc_tick], a
             call read_pad
@@ -51,7 +160,9 @@ ssp_step:   ldh a, [fc_tick]
             ld a, 1
             call far_call
             ld hl, ssp_p7                   ; CHG 0, (word_6906 + 1)
-            inc [hl]
+            ld a, [hl]
+            xor 1
+            ld [hl], a
             ld hl, ssp_c3                   ; byte_6908: a step every third step (0-3)
             dec [hl]
             jr nz, .c
@@ -66,52 +177,1183 @@ ssp_step:   ldh a, [fc_tick]
             ld [sprq_n], a
             dec a
             ldh [oi], a                     ; (no object number: an_put's half move, o_hd, skipped)
-            ld hl, OBJS
-.o:         ld a, [hl+]
-            ld e, a
-            ld a, [hl-]
-            ld d, a
-            or e
-            jr z, .n
-            ld a, l
-            ldh [oz], a
-            ld a, h
-            ldh [oz + 1], a
-            push hl
-            ld hl, .r
-            push hl
-            push de
-            ret                             ; (to the object's routine)
-.r:         ld a, 4
+            ret
+
+ssp_objs:   ld a, 4
             ldh [rSVBK], a
-            pop hl
-.n:         ld de, $80
-            add hl, de
-            ld a, h
-            cp high(OBJS + NOBJ * $80)
-            jr c, .o
+            ld hl, ssl_a
+            call ss_runl
+            jp ssp_cnt
+
+ssp_son:    ld a, 4
+            ldh [rSVBK], a
+            ld hl, SON
+            call ss_call
+            ld hl, ssl_b
+            call ss_runl
+            ld hl, SHD
+            call ss_call
+            ld a, 4
+            ldh [rSVBK], a
             ld a, [sprq_n]                  ; the requests' frames asked for now (fc_get: uploaded in the next
             and a                           ;   V-Blank; the OAM made after it, ssp_oam)
             ret z
-            ld b, a
-            ld hl, SPRQ
-.f:         push bc
-            push hl
-            ld a, 4
+            ld b, a                         ; (from the last: Sonic, his shadow, the counter first in the
+            dec a                           ;   V-Blank's uploads, the stage's objects after)
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+.f:         push bc                         ; (each position's sprite and entry of the step before, SSPFC: the
+            push hl                         ;   same objects come in the same order; the entry still that
+            ld a, 4                         ;   sprite's: only stamped, as fc_get's hit)
             ldh [rSVBK], a
             ld a, [hl+]
             ld e, a
             ld d, [hl]
-            call fc_get_r
+            dec l
+            srl l                           ; (8 i -> 4 i)
+            ld h, high(SSPFC)
+            ld a, [hl+]
+            cp e
+            jr nz, .get
+            ld a, [hl+]
+            cp d
+            jr nz, .get
+            ld a, [hl]
+            ld c, a                         ; (the entry)
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, c
+            call fc_ent
+            ld a, [hl+]
+            cp e
+            jr nz, .get
+            ld a, [hl+]
+            cp d
+            jr nz, .get
+            inc hl
+            bit 7, [hl]                     ; (+3 bit 7: ready; +4 the stamp)
+            jr z, .get
+            inc hl
+            ldh a, [fc_tick]
+            ld [hl], a
+            ld a, c
+            jr .fr
+.get:       call fc_get_r
+            jr nc, .gf
+            ld a, $FF                       ; (not ready: ssq asks again)
+.gf:        ld c, a
+            ld a, 4
+            ldh [rSVBK], a
             pop hl
+            push hl
+            push hl
+            srl l
+            ld h, high(SSPFC)
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            ld [hl], c
+            pop hl
+            ld a, c
+.fr:        pop hl
+            ld c, a
+            ld a, l                         ; ssp_fe: the frame's entry
+            rrca
+            rrca
+            rrca
+            and $1F
+            add a, low(ssp_fe)
+            ld e, a
+            ld d, high(ssp_fe)
+            ld a, c
+            ld [de], a
             pop bc
             ld a, l
-            add a, 8
+            sub 8
             ld l, a
             dec b
             jr nz, .f
             ld a, 4
             ldh [rSVBK], a
+            ret
+
+; run the object in slot HL (its routine at +00, none: 0)
+ss_call:    ld a, [hl+]
+            ld e, a
+            ld a, [hl-]
+            ld d, a
+            or e
+            ret z
+            ld a, l
+            ldh [oz], a
+            ld a, h
+            ldh [oz + 1], a
+            push de
+            ret
+
+; HL = slot C
+ss_slot:    ld a, c
+            rrca
+            and $80
+            ld l, a
+            ld a, c
+            srl a
+            add a, high(OBJS)
+            ld h, a
+            ret
+
+; run the objects of list HL (a count, then slot numbers) in its order; one that removed itself leaves it
+ss_runl:    ld a, l
+            ld [ssl_p], a
+            ld a, h
+            ld [ssl_p + 1], a
+            xor a
+            ld [ssl_i], a
+.l:         call .e
+            ld a, [ssl_i]
+            cp b
+            ret nc
+            call ss_slot
+            call ss_call
+            ld a, 4
+            ldh [rSVBK], a
+            call .e
+            call ss_slot
+            ld a, [hl+]
+            or [hl]
+            jr z, .rm
+            ld hl, ssl_i
+            inc [hl]
+            jr .l
+.rm:        ld a, [ssl_i]                   ; (out of the list: the ones after it down)
+            inc a
+            ld c, a
+            ld a, b
+            dec a
+            ld [de], a
+            sub c
+            add a, 2
+            ld b, a                         ; (n - i - 1 moved, +1 for the loop's first test)
+            ld a, e
+            add a, c
+            ld l, a
+            ld h, d
+.m:         dec b
+            jr z, .l
+            inc l
+            ld a, [hl-]
+            ld [hl+], a
+            jr .m
+.e:         ld a, [ssl_p]                   ; DE = the list, B = its count, C = entry ssl_i's slot
+            ld e, a
+            ld a, [ssl_p + 1]
+            ld d, a
+            ld a, [de]
+            ld b, a
+            ld a, [ssl_i]
+            inc a
+            add a, e
+            ld l, a
+            ld h, d
+            ld c, [hl]
+            ret
+
+; a free slot (2 .. NOBJ - 1), +00 .. +4F cleared (+50 .. +79: do_anim's table), its routine DE, at the front of
+; list HL -> carry, HL = the slot; no carry: none free (the original's NoObject: the command does nothing)
+ss_new:     ld a, l
+            ld [ssl_w], a
+            ld a, h
+            ld [ssl_w + 1], a
+            ld c, 2
+.f:         ld a, c
+            cp NOBJ
+            ret nc
+            call ss_slot
+            ld a, [hl+]
+            or [hl]
+            jr z, .got
+            inc c
+            jr .f
+.got:       dec hl
+            push hl
+            ld b, $50
+            xor a
+.z:         ld [hl+], a
+            dec b
+            jr nz, .z
+            pop hl
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl-], a
+            push hl
+            ld a, [ssl_w]
+            ld l, a
+            ld a, [ssl_w + 1]
+            ld h, a
+            ld a, [hl]
+            inc [hl]
+            ld b, a
+            add a, l
+            ld l, a
+.s:         ld a, b
+            and a
+            jr z, .i
+            ld a, [hl+]
+            ld [hl-], a
+            dec l
+            dec b
+            jr .s
+.i:         inc l
+            ld [hl], c
+            pop hl
+            scf
+            ret
+
+; HL = the object's (oz) byte A
+sso_f:      ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ret
+
+; the object's routine HL from its next step
+sso_set:    ld a, l
+            ld e, h
+            push af
+            xor a
+            call sso_f
+            pop af
+            ld [hl+], a
+            ld [hl], e
+            ret
+
+; KillObjectTree
+sso_kill:   xor a
+            call sso_f
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            ret
+
+; ---- a ring, bomb, emerald or flower (SpcStg_Object; ss.s's script adds them: ssp_add, B the type: 0 ring,
+; 1 bomb, 2 emerald, 3 flower; E the angle round the tube)
+ssp_add:    ld a, 4
+            ldh [rSVBK], a
+            push bc
+            push de
+            ld hl, ssl_a
+            ld de, sso_init
+            call ss_new
+            pop de
+            pop bc
+            ret nc
+            ld a, l
+            or $43
+            ld l, a
+            ld [hl], e
+            inc l
+            ld [hl], b
+            ret
+
+sso_init:   ld a, $45
+            call sso_f
+            ld [hl], 0
+            ldh a, [oz]                       ; (AddObjPalette 0, C 1: palette 0, the shadows')
+            or $28
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 0
+            ldh a, [oz]
+            or $0E
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, low(1000)
+            ld [hl+], a
+            ld [hl], high(1000)
+            ldh a, [oz]
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], $18
+            ldh a, [oz]
+            or $44
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            cp 1
+            jr z, .bomb
+            cp 3
+            jr z, .flw
+            cp 2
+            jr z, .emr
+            ld b, 2                         ; a ring: AniScr_3CA1F2, palette $9D
+            ld hl, $A1F2
+            jr .st
+.bomb:      ld b, 3                         ; a bomb: AniScr_3CA27B, palette $9C
+            ld hl, $A27B
+.st:        push bc
+            ld b, $3C
+            call ssp_scr
+            pop bc
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], b
+            ld de, $06AA                    ; ssobj_SetStart: depth $32, speed $6AA, radius $68
+            ld b, $68
+            jr .set
+.flw:       ld a, [ssp_nofl]                ; a flower (none in a stage from the Game Option: SpcStg +3B)
+            and a
+            jp nz, sso_kill
+            ld hl, $A2AD                    ; AniScr_3CA2AD, palette $9E
+            ld b, $3C
+            call ssp_scr
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 4
+            ld de, $06AA
+            ld b, $62
+            jr .set
+.emr:       ld hl, $A294                    ; the emerald: AniScr_3CA294, the stage's palette (in slot 3)
+            ld b, $3C
+            call ssp_scr
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 3
+            ld de, $0355
+            ld b, $62
+.set:       ld a, $3A
+            call sso_f
+            ld a, $32
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            ldh a, [oz]
+            or $18
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, b
+            ld [hl+], a
+            ld [hl], 0
+            ldh a, [oz]                       ; Param: word_6906's low byte, which the objects toggle
+            or $0D
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [ssp_p6]
+            ld [hl], a
+            xor 1
+            ld [ssp_p6], a
+            ld hl, sso_main
+            call sso_set
+            ; (fall through)
+; ssobj_Main: down the tube, gone out of its range, hidden by the turn, placed by its size, touching Sonic
+sso_main:   ld a, $3C                       ; ssobj_Approach: depth (+38, 32 bits) += speed << 8
+            call sso_f
+            ld e, [hl]
+            inc l
+            ld d, [hl]
+            ld a, d
+            rla
+            sbc a, a
+            ld c, a
+            ld a, l
+            xor $3D ^ $39
+            ld l, a
+            ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl+], a
+            ld a, [hl]
+            adc a, c
+            ld [hl-], a
+            ld d, a
+            ld e, [hl]                      ; DE = the depth (+3A)
+            ldh a, [oz]
+            or $44
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            cp 2
+            jr nz, .ne
+            ld a, d                         ; the emerald stops at $E0
+            and a
+            jr nz, .es
+            ld a, e
+            cp $E0
+            jr c, .ne
+.es:        ld a, $3A
+            call sso_f
+            ld a, $E0
+            ld [hl+], a
+            ld [hl], 0
+            ldh a, [oz]
+            or $45
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 4
+            ld de, $E0
+            call sso_pos
+            ld hl, sso_drw
+            call sso_set
+            jp sso_drw
+.ne:        ld a, d                         ; gone below depth $0A or past $FA
+            and a
+            jp nz, sso_kill
+            ld a, e
+            cp $0A
+            jp c, sso_kill
+            cp $FB
+            jp nc, sso_kill
+            ldh a, [oz]                       ; hidden by the turn: not drawn
+            or $43
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld b, [hl]
+            call sso_hid
+            ret c
+            push de
+            call sso_pos
+            ld a, [pj_d]                    ; its size by the depth as bent
+            ld e, a
+            ld a, [pj_d + 1]
+            ld d, a
+            call sso_size
+            ld b, a
+            ldh a, [oz]
+            or $45
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], b
+            pop de
+            ldh a, [oz]
+            or $44
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            cp 2
+            jp z, sso_drw
+            ld a, [SON + $40]               ; ssobj_ChkSonic: within 8 of his depth, 16 px of him
+            ld c, a
+            ld a, e
+            sub c
+            ld e, a
+            ld a, d
+            sbc a, 0
+            ld d, a
+            bit 7, d
+            jr z, .p
+            xor a
+            sub e
+            ld e, a
+            ld a, 0
+            sbc a, d
+            ld d, a
+.p:         ld a, d
+            and a
+            jp nz, sso_drw
+            ld a, e
+            cp 9
+            jp nc, sso_drw
+            ldh a, [oz]
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld de, SON + $12
+            call sso_nr
+            jp nc, sso_drw
+            ldh a, [oz]
+            or $16
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld de, SON + $16
+            call sso_nr
+            jp nc, sso_drw
+            ldh a, [oz]
+            or $44
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            cp 1
+            jr z, .bomb
+            cp 3
+            jr z, .flw
+            call rng_next                   ; a ring: its sparkle flipped and moved at random
+            ld d, h
+            ld e, l
+            ldh a, [oz]
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            and $3F
+            bit 0, e
+            jr z, .f1
+            or $80
+.f1:        bit 0, d
+            jr z, .f2
+            or $40
+.f2:        ld [hl], a
+            ld a, e
+            and 15
+            sub 8
+            ld c, a
+            ldh a, [oz]
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            call sso_adds
+            ld a, d
+            and 15
+            sub 8
+            ld c, a
+            ldh a, [oz]
+            or $16
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            call sso_adds
+            call sso_k5dc
+            ld hl, $A364                    ; AniScr_3CA364: the sparkle
+            ld b, $3C
+            call ssp_scr
+            ld hl, $009A
+            call snd_play
+            ld hl, ssp_rng                  ; CurSSRings + 1
+            inc [hl]
+            jr nz, .r1
+            inc hl
+            inc [hl]
+.r1:        jr .end
+.bomb:      ld a, [ssp_f10]                 ; ssobj_HurtSonic: not while in the air or blinking
+            and 6
+            jp nz, sso_drw
+            ld hl, ssp_f11
+            set 1, [hl]
+            call sso_k5dc
+            ld hl, $A381                    ; AniScr_3CA381: the explosion, palette $15C
+            ld b, $3C
+            call ssp_scr
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 7
+            jr .end
+.flw:       call sso_k5dc                   ; a flower: the sparkle, palette $9D, a continue
+            ld hl, $A364
+            ld b, $3C
+            call ssp_scr
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 2
+            ld a, 1
+            ld [ssp_flw], a
+            ld hl, $00C5
+            call snd_play
+.end:       ld hl, sso_end
+            call sso_set
+; ssobj_Sparkle, ssobj_EndAnim: the script to its end, then gone
+sso_end:    call ssp_draw
+            ret nc
+            jp sso_kill
+
+; a ring drawn (AniScr_3CA1F2: the sprite by +46 and +45, no offset): its flags +14, palette +27, key +0E
+sso_ring:   ld a, $46
+            call sso_f
+            ld a, [hl-]
+            ld c, a
+            add a, a
+            add a, a
+            add a, c                        ; (x 5)
+            add a, [hl]
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, ss_ring
+            add hl, de
+            ld a, [hl+]
+            ld [ssr_s], a
+            ld a, [hl]
+            ld [ssr_s + 1], a
+            ldh a, [oz]
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            ld [ssr_f], a
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            ld [ssr_p], a
+            ldh a, [oz]
+            or $0E
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld [ssr_k], a
+            ld a, [hl]
+            ld [ssr_k + 1], a
+            ldh a, [oz]
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ldh a, [oz]
+            or $16
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld c, a
+            ld b, [hl]
+            ld h, d
+            ld l, e
+            jp ss_rq
+
+; the key $5DC
+sso_k5dc:   ld a, $0E
+            call sso_f
+            ld a, low($5DC)
+            ld [hl+], a
+            ld [hl], high($5DC)
+            ret
+
+; [HL] (16 bits) += C (signed)
+sso_adds:   ld a, c
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl]
+            add a, c
+            ld [hl+], a
+            ld a, [hl]
+            adc a, b
+            ld [hl], a
+            ret
+
+; carry: |[DE] - [HL]| <= $10 (16 bits)
+sso_nr:     ld a, [de]
+            sub [hl]
+            ld c, a
+            inc de
+            inc l
+            ld a, [de]
+            sbc a, [hl]
+            ld b, a
+            bit 7, b
+            jr z, .p
+            xor a
+            sub c
+            ld c, a
+            ld a, 0
+            sbc a, b
+            ld b, a
+.p:         ld a, b
+            and a
+            ret nz
+            ld a, c
+            cp $11
+            ret
+
+; SSGetScrPos at the angle +43, depth DE, radius +18 -> +12, +16
+sso_pos:    ld a, $18
+            call sso_f
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            push hl
+            ldh a, [oz]
+            or $43
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            pop hl
+            call ss_proj
+            ld d, h
+            ld e, l
+            ldh a, [oz]
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], e
+            inc l
+            ld [hl], d
+            ldh a, [oz]
+            or $16
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], c
+            inc l
+            ld [hl], b
+            ret
+
+; ssobj_GetSize: the size (0-4) for the depth DE (SSObjSizes)
+sso_size:   ld hl, ss_osz
+.l:         ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, c
+            sub e
+            ld a, b
+            sbc a, d
+            bit 7, a
+            jr z, .y
+            inc hl
+            inc hl
+            jr .l
+.y:         ld a, [hl]
+            ret
+
+; ssobj_ChkHidden: carry when the angle B at the depth E (0-255) is behind the turn (SSCurTubeDir)
+sso_hid:    ld a, [ss_cdir]
+            and $F0
+            cp $10
+            jr z, .s
+            cp $20
+            jr z, .s2
+            cp $40
+            jr z, .dn
+            and a
+            ret
+.s2:        ld a, b                         ; (the other side: -(angle + $40) - $40)
+            add a, $40
+            cpl
+            inc a
+            sub $40
+            ld b, a
+.s:         ld hl, ss_hide
+            jr .t
+.dn:        ld hl, ss_hide + 16
+.t:         ld a, b
+            swap a
+            and 15
+            add a, l
+            ld l, a
+            ld a, h
+            adc a, 0
+            ld h, a
+            ld a, e
+            cp [hl]
+            ret
+
+; sub_3CA002: drawn (its key by the depth, the phase for the ring's turning), its shadow every other step
+sso_drw:    ld a, $3A
+            call sso_f
+            ld a, [hl+]
+            ld d, [hl]
+            add a, low(1000)
+            ld e, a
+            ld a, d
+            adc a, high(1000)
+            ld d, a
+            ldh a, [oz]
+            or $0E
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], e
+            inc l
+            ld [hl], d
+            ld a, [ssp_68]
+            ld b, a
+            ldh a, [oz]
+            or $46
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], b
+            ldh a, [oz]
+            or $44
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            cp 3
+            jr nz, .d
+            ldh a, [oz]                       ; (the flower's palette blinks: $9E / $EF)
+            or $3E
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld b, 4
+            bit 1, [hl]
+            jr z, .pl
+            inc b
+.pl:        ld a, $27
+            call sso_f
+            ld [hl], b
+.d:         and a                           ; a ring: its script picks ss_ring[phase +46][size +45] each step
+            jr nz, .an
+            call sso_ring
+            jr .dn
+.an:        call ssp_draw
+.dn:        ld a, $3E
+            call sso_f
+            inc [hl]
+            jr nz, .i
+            inc l
+            inc [hl]
+.i:         ld a, $43
+            call sso_f
+            ld a, [hl]
+            sub 8
+            cp $70
+            ret c                           ; (high on the tube: no shadow)
+            ldh a, [oz]
+            or $0D
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [ssp_p7]
+            cp [hl]
+            ret nz                          ; (every other step, by its parity)
+            ldh a, [oz]
+            or $43
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            swap a
+            and 15
+            ld c, a                         ; Plr_ShadowPtrs[angle >> 4]: ss_osh + 11 x
+            add a, a
+            add a, a
+            add a, c
+            add a, a
+            add a, c
+            ld c, a
+            ld b, 0
+            ld hl, ss_osh
+            add hl, bc
+            ld a, [hl+]
+            or $18
+            ld [ssr_f], a
+            push hl
+            ldh a, [oz]
+            or $45
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            add a, a
+            pop hl
+            add a, l
+            ld l, a
+            ld a, h
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            or h
+            ret z
+            ld a, l
+            ld [ssr_s], a
+            ld a, h
+            ld [ssr_s + 1], a
+            ldh a, [oz]
+            or $28
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            ld [ssr_p], a
+            ld a, low($320)
+            ld [ssr_k], a
+            ld a, high($320)
+            ld [ssr_k + 1], a
+            ldh a, [oz]
+            or $3A
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld e, [hl]
+            inc l
+            ld d, [hl]
+            ldh a, [oz]
+            or $43
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            ld hl, $7A
+            call ss_proj
+            jp ss_rq
+
+; ---- AddSpriteObject: sprite ssr_s at X HL, Y BC (the NGPC's screen), flags ssr_f, palette slot ssr_p, key
+; ssr_k; none hidden, far off the screen (X + $40 > $120, Y + $40 > $118) or with the list full
+ss_rq:
+#if T_SSPROF
+            call ssp_tb
+            call ss_rq0
+            ld a, 2
+            jp ssp_te
+#endif
+ss_rq0:     ld a, [ssr_f]
+            and $18
+            ret z
+            push hl
+            ld de, $40
+            add hl, de
+            ld de, $121
+            call .cmp
+            pop hl
+            ret nc
+            push hl
+            ld h, b
+            ld l, c
+            ld de, $40
+            add hl, de
+            ld de, $119
+            call .cmp
+            pop hl
+            ret nc
+            ld a, [sprq_n]
+            cp SPRQ_MAX
+            ret nc
+            ld e, a
+            inc a
+            ld [sprq_n], a
+            push hl
+            ld a, e                         ; (the maker: the object's slot)
+            add a, low(SSPOW)
+            ld l, a
+            ld h, high(SSPOW)
+            ldh a, [oz + 1]
+            sub high(OBJS)
+            add a, a
+            ld d, a
+            ldh a, [oz]
+            rlca
+            and 1
+            or d
+            ld [hl], a
+            ld a, e
+            add a, a
+            ld l, a
+            ld h, high(ssp_key)
+            ld a, [ssr_k]
+            ld [hl+], a
+            ld a, [ssr_k + 1]
+            ld [hl], a
+            ld a, e
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            pop de
+            ld a, [ssr_s]
+            ld [hl+], a
+            ld a, [ssr_s + 1]
+            ld [hl+], a
+            ld a, e
+            ld [hl+], a
+            ld a, d
+            ld [hl+], a
+            ld a, c                         ; (4 lines up)
+            sub 4
+            ld [hl+], a
+            ld a, b
+            sbc a, 0
+            ld [hl+], a
+            ld a, [ssr_f]
+            ld [hl+], a
+            ld a, [ssr_p]
+            or $F8
+            ld [hl], a
+            ret
+.cmp:       ld a, l                         ; carry: HL < DE
+            sub e
+            ld a, h
+            sbc a, d
+            ret
+
+; ---- the ring count (SSRingCnt_Main): in big digits, placed by its number of digits, the ring beside it
+ssp_cnt:    ld a, [ssp_on]
+            and a
+            ret z
+            ld a, 6                         ; (palette 8)
+            ld [ssr_p], a
+            ld a, $18
+            ld [ssr_f], a
+            ld a, low($7D0)
+            ld [ssr_k], a
+            ld a, high($7D0)
+            ld [ssr_k + 1], a
+            ld a, [ssp_rng]
+            ld l, a
+            ld a, [ssp_rng + 1]
+            ld h, a
+            ld e, $34                       ; DrawDecNumber's X: $34 (< 10), $38, $3C (100 and more)
+            ld a, h
+            and a
+            jr nz, .x3
+            ld a, l
+            cp 10
+            jr c, .x1
+            cp 100
+            jr c, .x2
+.x3:        ld e, $3C
+            jr .x1
+.x2:        ld e, $38
+.x1:        ld a, e
+            ld [ssr_x], a
+            ld a, [ssp_dgk]                 ; (the digits made again only when the count changed)
+            cp l
+            jr nz, .ch
+            ld a, [ssp_dgk + 1]
+            cp h
+            jr z, .dd
+.ch:        ld a, l
+            ld [ssp_dgk], a
+            ld a, h
+            ld [ssp_dgk + 1], a
+            ld de, ssp_dg + 5               ; its five digits, the last first
+            ld c, 5
+.dv:        push bc
+            push de
+            ld c, 10
+            call s2d8
+            pop de
+            dec de
+            ld [de], a
+            pop bc
+            dec c
+            jr nz, .dv
+.dd:        ld b, 5                         ; from the first: leading zeros not drawn (the last always)
+            ld c, 0
+            ld hl, ssp_dg
+.dg:        ld a, [hl+]
+            push hl
+            push bc
+            and a
+            jr nz, .dw
+            ld e, a
+            ld a, b
+            cp 2
+            jr c, .dw0
+            ld a, c
+            and a
+            jr z, .dn
+.dw0:       ld a, e
+.dw:        add a, a
+            ld e, a
+            ld d, 0
+            ld hl, ss_digs
+            add hl, de
+            ld a, [hl+]
+            ld [ssr_s], a
+            ld a, [hl]
+            ld [ssr_s + 1], a
+            pop bc                          ; (the maker: each digit's place its own, 28-32: oz as slot 27 + B's)
+            push bc
+            ld a, 27
+            add a, b
+            srl a
+            push af
+            add a, high(OBJS)
+            ldh [oz + 1], a
+            pop af
+            ld a, 0
+            rra
+            ldh [oz], a
+            ld a, [ssr_x]
+            ld l, a
+            ld h, 0
+            ld bc, $18
+            call ss_rq
+            pop bc
+            ld c, 1
+            push bc
+.dn:        ld hl, ssr_x
+            ld a, [hl]
+            add a, 8
+            ld [hl], a
+            pop bc
+            pop hl
+            dec b
+            jr nz, .dg
+            ld a, high(OBJS) + 16           ; (the ring's maker: 33)
+            ldh [oz + 1], a
+            ld a, $80
+            ldh [oz], a
+            ld a, [ss_ricon]
+            ld [ssr_s], a
+            ld a, [ss_ricon + 1]
+            ld [ssr_s + 1], a
+            ld hl, $50
+            ld bc, $10
+            jp ss_rq
+
+; HL / C (8 bits) -> HL, the remainder A
+s2d8:       xor a
+            ld b, 16
+.l:         add hl, hl
+            rla
+            jr c, .s
+            cp c
+            jr c, .n
+.s:         sub c
+            inc l
+.n:         dec b
+            jr nz, .l
             ret
 
 ; the requests into the OAM, the nearer first (the key +0E: larger in front); the OAM shadow up in the next
@@ -121,67 +1363,74 @@ ssp_oam:    xor a
             ld a, [sprq_n]
             and a
             jr z, .sd
-            ld b, a                         ; insertion sort of the request numbers by key, larger first
-            ld c, 1                         ;   (equal ones in their order)
-            xor a
-            ld [ssp_ord], a
+            ld a, $FF                       ; the requests by key, larger first, equal ones in their order, linked
+            ld [ssp_ord], a                 ;   in their order (ssp_ord: the links, +30 the first, +31 the last):
+            xor a                           ;   one not larger than the last after it, else before the first not
+            ld [ssp_ord + 30], a            ;   as large from the start (the keys rise but for the shadows': both
+            ld [ssp_ord + 31], a            ;   at once)
+            ld c, a
+.i:         inc c
+            ld a, [sprq_n]
+            cp c
+            jr z, .sd
+            jr c, .sd
             ld h, high(ssp_key)
-.i:         ld a, c
-            cp b
-            jr nc, .sd
+            ld a, c
             add a, a
             ld l, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]                      ; DE = the key of request C
-            ld a, c
-            add a, low(ssp_ord)
-            ld l, a
-.j:         ld a, l
-            cp low(ssp_ord)
-            jr z, .put
-            dec a
-            ld l, a
-            ld a, [hl]
-            push hl
+            ld a, [ssp_ord + 31]
             add a, a
             ld l, a
             ld a, [hl+]
             sub e
             ld a, [hl]
             sbc a, d
-            pop hl
-            jr nc, .pt1
+            jr c, .hd                       ; (the last's key smaller)
+            ld a, [ssp_ord + 31]
+            add a, low(ssp_ord)
+            ld l, a
+            ld h, high(ssp_ord)
+            ld [hl], c
+            ld a, c
+            ld [ssp_ord + 31], a
+            add a, low(ssp_ord)
+            ld l, a
+            ld [hl], $FF
+            jr .i
+.hd:        ld b, low(ssp_ord) + 30         ; (B: the link to change; a smaller key comes before the end)
+.w:         ld h, high(ssp_ord)
+            ld l, b
+            ld a, [hl]
+            add a, a
+            ld l, a
+            ld h, high(ssp_key)
             ld a, [hl+]
-            ld [hl-], a
-            jr .j
-.pt1:       inc l
-.put:       ld [hl], c
-            inc c
+            sub e
+            ld a, [hl]
+            sbc a, d
+            jr c, .ins                      ; (that key smaller)
+            srl l
+            ld a, l
+            add a, low(ssp_ord)
+            ld b, a
+            jr .w
+.ins:       ld h, high(ssp_ord)
+            ld l, b
+            ld a, [hl]
+            ld [hl], c
+            ld e, a
+            ld a, c
+            add a, low(ssp_ord)
+            ld l, a
+            ld [hl], e
             jr .i
 .sd:        ld de, OAMBUF
             ld a, [sprq_n]
             and a
-            jr z, .h
-            ld b, a
-            ld c, 0
-.q:         push bc
-            ld a, c
-            add a, low(ssp_ord)
-            ld l, a
-            ld h, high(ssp_ord)
-            ld a, [hl]
-            add a, a
-            add a, a
-            add a, a
-            ld l, a
-            ld h, high(SPRQ)
-            ld a, 1
-            call spr_q_r
-            pop bc
-            inc c
-            dec b
-            jr nz, .q
+            call nz, ssq
 .h:         ld a, e                         ; the rest hidden
             cp 160
             jr nc, .x
@@ -195,6 +1444,295 @@ ssp_oam:    xor a
             ldh [rSVBK], a
             ld [ss_oam], a
             ret
+
+; ---- the step's sprites into OAM (DE): the requests in ssp_ord's order, as ospr.s spr_q (without its picture
+; between), the frames the pre-pass found (ssp_fe: the entry, $FF: fc_get again); the cells by ssc (in RAM)
+ssq:        ld de, OAMBUF
+            ld a, [ssp_ord + 30]
+.q:         cp $FF
+            ret z
+            ld [ssq_i], a
+            push de                         ; (the OAM pointer)
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, [hl+]                     ; the sprite
+            ldh [s_spr], a
+            ld a, [hl+]
+            ldh [s_spr + 1], a
+            ld a, [hl+]                     ; X -> BC, Y -> DE
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]                     ; flags: H (bit 7), V (bit 6)
+            ldh [s_fl], a
+            ld a, [hl]                      ; the palette (into bit 4 when 8 or more)
+            and $0F
+            cp 8
+            jr c, .pp
+            add a, 8
+.pp:        ldh [s_attr], a
+            ld hl, 64                       ; (more than 64 px off the screen: nothing to show, no
+            add hl, bc                      ;   frame to load: X + 64 >= 160 + 128)
+            ld a, h
+            and a
+            jr z, .xo
+            dec a
+            jr nz, .off
+            ld a, l
+            cp 32
+            jr nc, .off
+.xo:        ld hl, 64
+            add hl, de
+            ld a, h
+            and a
+            jr z, .yo
+            dec a
+            jr nz, .off
+            ld a, l
+            cp 16
+            jr nc, .off
+.yo:        ldh a, [s_fl]                   ; the cells' bases: Y + 16 + dy, or Y + 1 + ~dy (V);
+            bit 6, a                        ;   X + 8 + dx, or X + 1 + ~dx (H)
+            ld hl, 16
+            ld a, 0
+            jr z, .v
+            ld l, 1
+            dec a
+.v:         ldh [s_ym], a
+            add hl, de
+            ld a, l
+            ldh [s_yl], a
+            ld a, h
+            ldh [s_yh], a
+            ldh a, [s_fl]
+            bit 7, a
+            ld hl, 8
+            ld a, 0
+            jr z, .hf
+            ld l, 1
+            dec a
+.hf:        ldh [s_xm], a
+            add hl, bc
+            ld a, l
+            ldh [s_xl], a
+            ld a, h
+            ldh [s_xh], a
+            ld a, [ssq_i]                   ; the frame: the pre-pass's entry, or fc_get again
+            add a, low(ssp_fe)
+            ld l, a
+            ld h, high(ssp_fe)
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [hl]
+            cp $FF
+            jr nz, .got
+            ldh a, [s_spr]
+            ld e, a
+            ldh a, [s_spr + 1]
+            ld d, a
+            call fc_get_r
+            jr nc, .got
+            call ssq_fb                     ; (still not up: the maker's frame of the step before, a step more)
+            jr c, .off
+.got:       ld c, a
+            call ssq_rec
+            ld a, c
+            pop de
+            call SSQRAM                     ; (ssc)
+            jr .nx
+.off:       ld a, 1
+            ldh [rSVBK], a
+            pop de
+.nx:        ld a, [ssq_i]
+            add a, low(ssp_ord)
+            ld l, a
+            ld h, high(ssp_ord)
+            ld a, [hl]
+            jr .q
+
+; request ssq_i's maker drew frame C (WRAM 6 mapped; kept)
+ssq_rec:    ld a, c
+            call fc_ent
+            ld b, [hl]
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, [ssq_i]
+            add a, low(SSPOW)
+            ld l, a
+            ld h, high(SSPOW)
+            ld a, [hl]
+            add a, low(SSPLK)
+            ld l, a
+            ld [hl], b
+            add a, SSPLM - SSPLK
+            ld l, a
+            ld [hl], c
+            ld a, 6
+            ldh [rSVBK], a
+            ret
+; request ssq_i's maker's last frame -> A (carry: none, or no longer its: another key, not ready, not drawn in the
+; step before); stamped
+ssq_fb:     ld a, 4
+            ldh [rSVBK], a
+            ld a, [ssq_i]
+            add a, low(SSPOW)
+            ld l, a
+            ld h, high(SSPOW)
+            ld a, [hl]
+            add a, low(SSPLK)
+            ld l, a
+            ld b, [hl]
+            add a, SSPLM - SSPLK
+            ld l, a
+            ld c, [hl]
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, c
+            cp FC_N
+            ccf
+            ret c
+            call fc_ent
+            ld a, [hl]
+            cp b
+            scf
+            ret nz
+            inc l
+            inc l
+            inc l
+            bit 7, [hl]
+            scf
+            ret z
+            inc l
+            ldh a, [fc_tick]
+            sub [hl]
+            cp 2
+            ccf
+            ret c
+            ldh a, [fc_tick]
+            ld [hl], a
+            ld a, c
+            and a
+            ret
+
+; the frame A's cells into OAM at DE (as ospr.s spr_q; WRAM 6 mapped; ssc .. ssc_end copied to SSQRAM by ssp_init:
+; it maps the frame's bank itself; relative jumps only); ROM bank SS2B back
+ssc:
+            call fc_ent                     ; (WRAM 6) the frame: cell, count, bank, address
+            inc hl
+            inc hl
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            and $7F
+            ldh [s_cnt], a
+            inc hl
+            ld a, [hl+]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ldh a, [s_attr]                 ; the attribute: palette, flips (H: bit 5, V: bit 6),
+            ld b, a                         ;   VRAM bank
+            ldh a, [s_fl]
+            bit 7, a
+            jr z, .a1
+            set 5, b
+.a1:        bit 6, a
+            jr z, .a2
+            set 6, b
+.a2:
+            ld a, c                         ; tile: cell < 64: 2 c (bank 0), else 2 (c - 64) + 32
+            cp 64
+            jr c, .t0
+            sub 64 - 16
+            set 3, b
+.t0:        add a, a
+            ldh [s_tile], a
+            ld a, b
+            ldh [s_attr], a
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, e
+            ldh [m_st], a
+.c:         ld a, e
+            cp 160
+            jr nc, .nx
+            ldh a, [s_ym]                   ; y = base + (dy ^ mask): 1-159
+            xor [hl]
+            inc hl
+            ld c, a
+            ldh a, [s_yl]
+            add a, c
+            ld b, a
+            ldh a, [s_yh]
+            adc a, 0
+            bit 7, c
+            jr z, .y1
+            dec a
+.y1:        jr nz, .sk1
+            ld a, b
+            dec a
+            cp 159
+            jr nc, .sk1
+            ld a, b
+            ld [de], a
+            ldh a, [s_xm]                   ; x = base + (dx ^ mask): 1-167
+            xor [hl]
+            inc hl
+            ld c, a
+            ldh a, [s_xl]
+            add a, c
+            ld b, a
+            ldh a, [s_xh]
+            adc a, 0
+            bit 7, c
+            jr z, .x1
+            dec a
+.x1:        jr nz, .sk
+            ld a, b
+            dec a
+            cp 167
+            jr nc, .sk
+            inc e
+            ld a, b
+            ld [de], a
+            inc e
+            ldh a, [s_tile]
+            ld [de], a
+            inc e
+            ldh a, [s_attr]
+            ld [de], a
+            inc e
+            jr .sk
+.sk1:       inc hl
+.sk:        ldh a, [s_tile]                 ; the next cell (cell 64: VRAM bank 1, tile 32)
+            add a, 2
+            cp 128
+            jr nz, .t
+            ldh a, [s_attr]
+            set 3, a
+            ldh [s_attr], a
+            ld a, 32
+.t:         ldh [s_tile], a
+            ldh a, [s_cnt]
+            dec a
+            ldh [s_cnt], a
+            jr nz, .c
+.nx:        ld a, SS2B
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ret
+ssc_end:
 
 ; DoAnimScript for the object at oz (its sprites 4 lines up), the requests with its key; none while hidden
 ; (+14 bits 3-4 clear); carry: the script ended
@@ -211,8 +1749,18 @@ ssp_draw:   ld a, [sprq_n]
             ld [hl+], a
             jr nc, .d
             dec [hl]
-.d:         ld hl, do_anim
+.d:
+#if T_SSPROF
+            call ssp_tb
+#endif
+            ld hl, do_anim
             call b0_call
+#if T_SSPROF
+            push af
+            ld a, 1
+            call ssp_te
+            pop af
+#endif
             pop hl
             push af
             ld a, [hl]
@@ -253,6 +1801,24 @@ ssp_draw:   ld a, [sprq_n]
             inc l
             dec d
             jr nz, .k
+            ld a, [sprq_n]                  ; (their maker, as ss_rq0's: SSPOW)
+            sub e
+            ld d, a
+            ld a, e
+            add a, low(SSPOW)
+            ld l, a
+            ld h, high(SSPOW)
+            ldh a, [oz + 1]
+            sub high(OBJS)
+            add a, a
+            ld c, a
+            ldh a, [oz]
+            rlca
+            and 1
+            or c
+.o:         ld [hl+], a
+            dec d
+            jr nz, .o
 .x:         pop af
             ret
 
@@ -513,8 +2079,224 @@ son_hitw:   ld hl, SON + $3E
             call son_set
             jp son_com
 
-; the rings he drops (SSSonic_DropRng: the lost rings, with the rings' objects)
-son_drop:   ret
+; SSSonic_DropRng: up to six of his rings (CurSSRings' low byte) fly out at SSRingAngles about his angle, with
+; the ring loss sound; linked after him (run after him, the newest first)
+son_drop:   ld a, [ssp_rng]
+            and a
+            ret z
+            cp 7
+            jr c, .n
+            ld a, 6
+.n:         ld [ssp_dn], a
+.l:         ld hl, ssl_b
+            ld de, slr_init
+            call ss_new
+            jr nc, .nx
+            ld a, l
+            or $12
+            ld l, a
+            ld a, [SON + $12]
+            ld [hl+], a
+            ld a, [SON + $13]
+            ld [hl], a
+            ld a, l
+            xor $13 ^ $16
+            ld l, a
+            ld a, [SON + $16]
+            ld [hl+], a
+            ld a, [SON + $17]
+            ld [hl], a
+            ld a, l
+            xor $17 ^ $3A
+            ld l, a
+            ld a, [ssp_dn]                  ; its flicker's phase: (n mod 2) + 1
+            and 1
+            inc a
+            ld [hl], a
+            push hl
+            ld a, [ssp_dn]                  ; its angle: SSRingAngles[n - 1] + his
+            dec a
+            ld e, a
+            ld d, 0
+            ld hl, ss_rang
+            add hl, de
+            ld a, [SON + $3B]
+            add a, [hl]
+            call ss_sc
+            ld a, [pj_c]                    ; speed: cos x $200 >> 8, sin x -$600 >> 8
+            ld l, a
+            ld a, [pj_c + 1]
+            ld h, a
+            ld de, $0200
+            call s2mul
+            pop bc
+            ld a, c
+            xor $3A ^ $1A
+            ld c, a
+            ld a, l
+            ld [bc], a
+            inc c
+            ld a, h
+            ld [bc], a
+            inc c
+            push bc
+            ld a, [pj_s]
+            ld l, a
+            ld a, [pj_s + 1]
+            ld h, a
+            ld de, $FA00
+            call s2mul
+            pop bc
+            ld a, l
+            ld [bc], a
+            inc c
+            ld a, h
+            ld [bc], a
+.nx:        ld hl, ssp_dn
+            dec [hl]
+            jr nz, .l
+            ld hl, $0088
+            jp snd_play
+
+; ---- a ring he dropped (SSLostRing): flies out and falls, flickering; gone after 120 steps or off the screen
+slr_init:   ld a, $45
+            call sso_f
+            ld [hl], 4
+            ld hl, $A18A                    ; AniScr_3CA18A, palette $9D, key $4B0
+            ld b, $3C
+            call ssp_scr
+            ldh a, [oz]
+            or $0E
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, low($4B0)
+            ld [hl+], a
+            ld [hl], high($4B0)
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], 2
+            ldh a, [oz]
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld [hl], $18
+            ldh a, [oz]
+            or $38
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, 120
+            ld [hl+], a
+            ld [hl], 0
+            ld hl, slr_fly
+            call sso_set
+slr_fly:    ld a, $38
+            call sso_f
+            ld a, [hl]
+            sub 1
+            ld [hl+], a
+            ld e, a
+            ld a, [hl]
+            sbc a, 0
+            ld [hl], a
+            or e
+            jp z, sso_kill
+            ldh a, [oz]                       ; off the screen: X + $10 >= $C0, Y + $20 >= $D8
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, $10
+            add hl, de
+            ld a, h
+            and a
+            jp nz, sso_kill
+            ld a, l
+            cp $C0
+            jp nc, sso_kill
+            ldh a, [oz]
+            or $16
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, $20
+            add hl, de
+            ld a, h
+            and a
+            jp nz, sso_kill
+            ld a, l
+            cp $D8
+            jp nc, sso_kill
+            ldh a, [oz]                       ; speed Y + $60, then moved
+            or $1C
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            add a, $60
+            ld [hl+], a
+            jr nc, .y
+            inc [hl]
+.y:         ld a, $1A
+            call sso_f
+            ld d, h
+            ld e, l
+            ldh a, [oz]
+            or $11
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            call son_addv
+            ldh a, [oz]
+            or $1C
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld d, h
+            ld e, l
+            ldh a, [oz]
+            or $15
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            call son_addv
+            ldh a, [oz]                       ; seen one step in two
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            and $E7
+            ld [hl], a
+            ldh a, [oz]
+            or $3A
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            dec [hl]
+            jr nz, .d
+            ld [hl], 2
+            ldh a, [oz]
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            or $18
+            ld [hl], a
+.d:         call ssp_draw
+            ret
 
 ; SubSSRings: A rings fewer (not below 0)
 ssp_subr:   ld e, a
@@ -1019,36 +2801,76 @@ ss_acs:     ld a, h
 
 ; ---- the tube's projection
 ; ss_proj (SSGetScrPos): angle A, depth DE, radius HL -> HL = screen X, BC = Y (the NGPC's); pj_d the depth
-ss_proj:    push hl
-            push de
-            call ss_sc
-            pop de
+ss_proj:
+#if T_SSPROF
+            push af
+            call ssp_tb
+            pop af
+            call ss_proj0
+            push af
+            ld a, 0
+            call ssp_te
+            pop af
+            ret
+#endif
+ss_proj0:   ld [pj_r], a                    ; (the angle)
             ld a, e
             ld [pj_d], a
             ld a, d
             ld [pj_d + 1], a
+            ld a, h                         ; the objects' radii: x, y from ss_xy (made at build time as below)
+            and a
+            jr nz, .gen
+            ld a, l
+            ld b, high(ss_xy)
+            cp $68
+            jr z, .tab
+            ld b, high(ss_xy) + 4
+            cp $62
+            jr z, .tab
+            ld b, high(ss_xy) + 8
+            cp $7A
+            jr nz, .gen
+.tab:       ld a, [pj_r]
+            ld l, a
+            ld h, b
+            ld a, [hl]
+            ld [pj_x], a
+            inc h
+            ld a, [hl]
+            ld [pj_x + 1], a
+            inc h
+            ld a, [hl]
+            ld [pj_y], a
+            inc h
+            ld a, [hl]
+            ld [pj_y + 1], a
+            jr .bend
+.gen:       push hl
+            ld a, [pj_r]
+            call ss_sc
             pop de                          ; DoSineLookup: x = cos x r >> 8, y = sin x r >> 8
             push de
             ld a, [pj_c]
-            ld l, a
+            ld c, a
             ld a, [pj_c + 1]
-            ld h, a
-            call s2mul
+            ld b, a
+            call s2mvr
             ld a, l
             ld [pj_x], a
             ld a, h
             ld [pj_x + 1], a
             pop de
             ld a, [pj_s]
-            ld l, a
+            ld c, a
             ld a, [pj_s + 1]
-            ld h, a
-            call s2mul
+            ld b, a
+            call s2mvr
             ld a, l
             ld [pj_y], a
             ld a, h
             ld [pj_y + 1], a
-            ld a, [ss_cdir]                 ; SSTubeBend
+.bend:      ld a, [ss_cdir]                 ; SSTubeBend
             and $F0
             cp $10
             call z, bend1
@@ -1070,16 +2892,16 @@ ss_proj:    push hl
             ld a, h
             sbc a, d
             ld b, a
-            push bc
+            ld a, c
+            ld [pj_dd], a
+            ld a, b
+            ld [pj_dd + 1], a
             ld a, [pj_x]
             ld l, a
             ld a, [pj_x + 1]
             ld h, a
-            ld de, 50
-            call s2mul
-            pop bc
-            push bc
-            call s2div
+            call s2m50
+            call s2sd
             ld de, 80
             add hl, de
             ld a, l
@@ -1092,10 +2914,12 @@ ss_proj:    push hl
             ld a, [pj_y + 1]
             adc a, 0
             ld h, a
-            ld de, 50
-            call s2mul
-            pop bc
-            call s2div
+            call s2m50
+            ld a, [pj_dd]
+            ld c, a
+            ld a, [pj_dd + 1]
+            ld b, a
+            call s2sd
             ld a, 64
             sub l
             ld c, a
@@ -1114,8 +2938,7 @@ bend1:      ld hl, 300                      ; r1 = 300 - x, r2 = 180 - x
             call bd_sub
             call bd_a1
             call bd_xz
-            ld bc, 284
-            ld de, 170
+            ld b, high(ss_bend) + 1
             ld hl, 255 - 30
             call bd_dep
             ld hl, 300                      ; x = 300 - (cos x r1 >> 8)
@@ -1131,8 +2954,7 @@ bend2:      ld hl, 300
             call bd_add
             call bd_a1
             call bd_xz
-            ld bc, 284
-            ld de, 170
+            ld b, high(ss_bend) + 1
             ld hl, 255 - 30
             call bd_dep
             ld hl, -300                     ; x = (cos x r1 >> 8) - 300
@@ -1148,8 +2970,7 @@ bend3:      ld hl, 250                      ; r1 = 250 - y, r2 = 200 - y
             call bd_suby
             call bd_a3
             call bd_xz
-            ld bc, 304
-            ld de, 200
+            ld b, high(ss_bend) + 3
             ld hl, 255 - 10
             call bd_dep
             ld hl, 250
@@ -1165,8 +2986,7 @@ bend4:      ld hl, 275
             call bd_addy
             call bd_a3
             call bd_xz
-            ld bc, 304
-            ld de, 190
+            ld b, high(ss_bend) + 5
             ld hl, 255 - 10
             call bd_dep
             ld hl, -275
@@ -1226,14 +3046,9 @@ bd_a:       ld a, [bc]
             ret
 ; the turn's angle from the depth: ((256 - depth) & $FF) x $4A >> 8 - 10 (bd_a3: x $40 >> 8)
 bd_a1:      ld a, [pj_d]
-            cpl
-            inc a
             ld l, a
-            ld h, 0
-            ld de, $4A
-            call s2mul
-            ld a, [mq + 1]
-            sub 10
+            ld h, high(ss_bend)
+            ld a, [hl]
             jp ss_sc
 bd_a3:      ld a, [pj_d]
             cpl
@@ -1247,10 +3062,10 @@ bd_xz:      ld a, [pj_r1]
             ld a, [pj_r1 + 1]
             ld d, a
             ld a, [pj_c]
-            ld l, a
+            ld c, a
             ld a, [pj_c + 1]
-            ld h, a
-            call s2mul
+            ld b, a
+            call s2mvr
             ld a, l
             ld [pj_r1], a
             ld a, h
@@ -1260,33 +3075,51 @@ bd_xz:      ld a, [pj_r1]
             ld a, [pj_r2 + 1]
             ld d, a
             ld a, [pj_s]
-            ld l, a
+            ld c, a
             ld a, [pj_s + 1]
-            ld h, a
-            call s2mul
+            ld b, a
+            call s2mvr
             ld a, l
             ld [pj_r2], a
             ld a, h
             ld [pj_r2 + 1], a
             ret
-; the depth: HL - pj_r2 x DE / BC
-bd_dep:     push hl
-            push bc
+; the depth: HL - pj_r2 x E / N (DIVS: toward 0), the quotients from ss_bend's pages B, B + 1 (|r2| < 512)
+bd_dep:     ld a, [pj_r2 + 1]
+            ld e, a
+            ld d, a
             ld a, [pj_r2]
-            ld l, a
-            ld a, [pj_r2 + 1]
-            ld h, a
-            call s2mul
-            pop bc
-            call s2div
-            ld d, h
-            ld e, l
-            pop hl
+            bit 7, d
+            jr z, .p
+            cpl
+            add a, 1
+            ld c, a
+            ld a, d
+            cpl
+            adc a, 0
+            ld d, a
+            ld a, c
+.p:         ld c, a
+            ld a, d
+            and 1
+            add a, b
+            ld b, a
+            ld a, [bc]
+            ld c, a
+            bit 7, e
+            jr nz, .n
             ld a, l
-            sub e
+            sub c
             ld [pj_d], a
             ld a, h
-            sbc a, d
+            sbc a, 0
+            ld [pj_d + 1], a
+            ret
+.n:         ld a, l
+            add a, c
+            ld [pj_d], a
+            ld a, h
+            adc a, 0
             ld [pj_d + 1], a
             ret
 ; HL - pj_r1, HL + pj_r1 -> HL
@@ -1306,6 +3139,321 @@ bd_radd:    ld a, [pj_r1]
             ld a, [pj_r1 + 1]
             ld d, a
             add hl, de
+            ret
+
+; ---- fast arithmetic for the projection
+; A x E (unsigned 8 bits) -> HL, by quarter squares: f(a + b) - f(|a - b|), f(n) = n^2 / 4 (D, E kept)
+s2m8:       ld c, a
+            add a, e
+            ld l, a
+            ld a, high(ss_qsq)
+            adc a, 0
+            ld h, a
+            ld a, c
+            sub e
+            jr nc, .p
+            cpl
+            inc a
+.p:         ld c, a
+            ld a, [hl]
+            inc h
+            inc h
+            ld b, [hl]
+            ld l, c
+            ld h, high(ss_qsq)
+            sub [hl]
+            ld c, a
+            inc h
+            inc h
+            ld a, b
+            sbc a, [hl]
+            ld h, a
+            ld l, c
+            ret
+
+; v BC (a sine table entry, -256 .. 256) x r DE (|r| < 1024) >> 8 -> HL (as MULS and its bits 8-23: rounded down)
+s2mvr:        ld a, b
+            xor d
+            ld [pj_sg], a                   ; (the product's sign)
+            bit 7, b
+            jr z, .v
+            xor a
+            sub c
+            ld c, a
+            ld a, 0
+            sbc a, b
+            ld b, a
+.v:         bit 7, d
+            jr z, .r
+            xor a
+            sub e
+            ld e, a
+            ld a, 0
+            sbc a, d
+            ld d, a
+.r:         ld a, b                         ; |v| = 256: P = |r| << 8
+            and a
+            jr z, .m
+            ld h, e
+            ld c, d
+            ld l, 0
+            jr .s
+.m:         ld a, c                         ; P = |v| x lo(r) + |v| x hi(r) << 8 (X:H:L)
+            ld [pj_t], a
+            call s2m8
+            ld c, 0
+            ld a, d
+            and a
+            jr z, .s
+            ld b, a
+            ld a, [pj_t]
+            ld e, a
+.a:         ld a, h
+            add a, e
+            ld h, a
+            jr nc, .a1
+            inc c
+.a1:        dec b
+            jr nz, .a
+.s:         ld a, [pj_sg]                   ; >= 0: P >> 8; < 0: -((P + 255) >> 8)
+            bit 7, a
+            jr nz, .n
+            ld l, h
+            ld h, c
+            ret
+.n:         ld a, l
+            and a
+            ld l, h
+            ld h, c
+            jr z, .ng
+            inc hl
+.ng:        xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc a, h
+            ld h, a
+            ret
+
+; HL x 50 (16 bits)
+s2m50:        add hl, hl
+            ld d, h
+            ld e, l                         ; x 2
+            add hl, hl
+            add hl, hl
+            add hl, hl                      ; x 16
+            push hl
+            add hl, hl                      ; x 32
+            pop bc
+            add hl, bc
+            add hl, de
+            ld a, [pj_dd]
+            ld c, a
+            ld a, [pj_dd + 1]
+            ld b, a
+            ret
+
+; HL (signed) / BC (> 0) -> HL, toward 0 (DIVS)
+s2sd:       bit 7, h
+            jr z, s2ud
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc a, h
+            ld h, a
+            call s2ud
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc a, h
+            ld h, a
+            ret
+
+; HL / BC (unsigned, BC > 0) -> HL, rounded down: the quotient below 256 (H < BC), else 255 (the projection
+; and the turns: off the screen there; the turns' quotients stay below 231)
+s2ud:       ld a, b
+            and a
+            jr nz, .w
+            ld a, h
+            cp c
+            jr nc, .cl
+            sla l
+            rla
+            jr c, .s0
+            cp c
+            jr c, .n0
+.s0:        sub c
+            inc l
+.n0:
+            sla l
+            rla
+            jr c, .s1
+            cp c
+            jr c, .n1
+.s1:        sub c
+            inc l
+.n1:
+            sla l
+            rla
+            jr c, .s2
+            cp c
+            jr c, .n2
+.s2:        sub c
+            inc l
+.n2:
+            sla l
+            rla
+            jr c, .s3
+            cp c
+            jr c, .n3
+.s3:        sub c
+            inc l
+.n3:
+            sla l
+            rla
+            jr c, .s4
+            cp c
+            jr c, .n4
+.s4:        sub c
+            inc l
+.n4:
+            sla l
+            rla
+            jr c, .s5
+            cp c
+            jr c, .n5
+.s5:        sub c
+            inc l
+.n5:
+            sla l
+            rla
+            jr c, .s6
+            cp c
+            jr c, .n6
+.s6:        sub c
+            inc l
+.n6:
+            sla l
+            rla
+            jr c, .s7
+            cp c
+            jr c, .n7
+.s7:        sub c
+            inc l
+.n7:
+            ld h, 0
+            ret
+.cl:        ld hl, 255
+            ret
+.w:         ld d, 0                         ; (BC >= 256: the rest 16 bits)
+            ld e, h
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m0
+            ld d, a
+            ld e, h
+            inc l
+.m0:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m1
+            ld d, a
+            ld e, h
+            inc l
+.m1:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m2
+            ld d, a
+            ld e, h
+            inc l
+.m2:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m3
+            ld d, a
+            ld e, h
+            inc l
+.m3:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m4
+            ld d, a
+            ld e, h
+            inc l
+.m4:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m5
+            ld d, a
+            ld e, h
+            inc l
+.m5:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m6
+            ld d, a
+            ld e, h
+            inc l
+.m6:
+            sla l
+            rl e
+            rl d
+            ld a, e
+            sub c
+            ld h, a
+            ld a, d
+            sbc a, b
+            jr c, .m7
+            ld d, a
+            ld e, h
+            inc l
+.m7:
+            ld h, 0
             ret
 
 ; the sine table's entries for angle A -> pj_s (sin), pj_c (cos)
@@ -1437,10 +3585,15 @@ s2udv:       ld hl, 0
             ld a, e
             ret
 
+section wram, ssv_end                ; (after ss.s's variables)
+ssp_fe:     ds SPRQ_MAX                     ; the requests' frames (the pre-pass's fc_get: the entry, $FF)
+ssq_i:      ds 1
+ssp_dgk:    ds 2                            ; the count ssp_dg's digits are of (ssp_init: 0, as the digits)
+ssp_fend:
 section wram, $CF00                 ; (in MAPT, as ss.s's: the special stage's own)
 SSPV:
 ssp_key:    ds 60                           ; the requests' keys (page-aligned), their order
-ssp_ord:    ds 30
+ssp_ord:    ds 32
 ssp_q0:     ds 1
 ssp_f10:    ds 1                            ; byte_6910, byte_6911
 ssp_f11:    ds 1
@@ -1458,4 +3611,24 @@ pj_y:       ds 2
 pj_d:       ds 2
 pj_r1:      ds 2
 pj_r2:      ds 2
+pj_r:       ds 1
+pj_sg:      ds 1
+pj_t:       ds 1
+pj_dd:      ds 2
+ssl_a:      ds 28                           ; the run lists: the stage's (before the tube), Sonic's (after him)
+ssl_b:      ds 28
+ssl_p:      ds 2
+ssl_i:      ds 1
+ssl_w:      ds 2
+ssr_s:      ds 2                            ; ss_rq's sprite, flags, palette, key; the count's X, digits
+ssr_f:      ds 1
+ssr_p:      ds 1
+ssr_k:      ds 2
+ssr_x:      ds 1
+ssp_dg:     ds 5
+ssp_p6:     ds 1                            ; word_6906's low byte (the objects' parity)
+ssp_nofl:   ds 1                            ; SpcStg +3B: no flowers (the Game Option's stage)
+ssp_flw:    ds 1                            ; SpcStg's Angle: a flower got (a continue)
+ssp_on:     ds 1                            ; byte_6909: the ring count shown
+ssp_dn:     ds 1
 sspv_end:

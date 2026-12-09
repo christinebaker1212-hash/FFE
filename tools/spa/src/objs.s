@@ -2861,6 +2861,32 @@ pal_near2:
             cpl
             inc a
             ret
+; (moved from oapi.s: only the objects call them)
+; CheckPuzzlePart A -> Z: not found yet (object service: WRAM 4 after)
+puz_chk:    ld l, a
+            ld h, high(PUZMEM)
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl]
+            cp $FF
+            push af
+            ld a, 4
+            ldh [rSVBK], a
+            pop af
+            ret
+; SetPuzzlePart A
+puz_set:    ld l, a
+            ld h, high(PUZMEM)
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [hl]
+            cp $FF
+            jr nz, .x
+            ld [hl], $FE
+.x:         ld a, 4
+            ldh [rSVBK], a
+            ret
+
 objs_end:
 
 ; ---- Obj1C: breakable wall (Obj1C_Load). Entry +6: the blocks (0: 1), +7: the direction of the next

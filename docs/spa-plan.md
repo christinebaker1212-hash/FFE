@@ -564,8 +564,34 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   (BANKH 0 there: the tube's pictures are read from banks 300+). The shadow flickers every other step as the
   original's script. Found: a relaxed `jr` in the RAM copy jumped into ROM (the build now refuses absolute jumps
   inside ssram); the 24-bit add lost its carry (the jump flew off).
-- Next: rings / bombs / flowers, the ring counter, lost rings, messages (START, GET n RINGS!, checkpoints), fail /
-  clear, emeralds, the results, the Game Option's SPECIAL STAGE entry.
+- Third part (2026-12-09): the stage script's objects (rings, bombs, flowers: SSObj_*, their sizes from SSObjSizes,
+  the hit test against Sonic, the ring's sparkle at random), the ring counter in big digits (SSRingCnt_Main) and
+  the rings Sonic drops when a bomb hits him; all in ss2.s, run in the original's order.
+- Speed (to hold 30 steps a second with 12-14 objects in a bend):
+  - The projection: the three object radii's x / y for every angle made at build time (`SS_XY`), the bends' turn
+    angle by the depth's low byte and the depth term min(n x E / N, 255) for |r2| < 512 as tables (`SS_BEND`);
+    quarter-square multiplies, an unrolled 8-bit-quotient division (s2ud). Checked: the objects and sprite
+    requests identical to the computed version over 575 steps.
+  - The sprites: requests sorted by depth key into a linked list (tail append / head walk), the OAM written by a
+    cell loop copied to RAM ($C500, `ssc`) with the frame bank mapped once a sprite; frame-cache entries looked up
+    once per request position and kept (WRAM 4 `SSPFC`); the counter's digits only when the count changes.
+  - The pictures: map and attributes uploaded straight from ROM (the record keeps them at 32-byte rows), only the
+    palette table read into WRAM; reads from banks 256+ by a copy in RAM ($C5B0, `ss_rd4`).
+  - A frame not up yet when the OAM is built (the step's logic ran past the middle V-Blank): the frame the same
+    object drew in the step before is shown a step more (by maker, `SSPOW` / `SSPLK` / `SSPLM`: its key and
+    readiness checked, and drawn in the step before) instead of nothing; the frame pre-pass runs from the last
+    request (Sonic, his shadow and the counter's frames first in the V-Blank's uploads). The counter's digit had
+    blinked out for a step at most count changes.
+  - Steps a frame late catch up (the next one starts at once while it is lighter); later by 2 frames: from now.
+  - Fixed: the V-Blank's DMA could run into the visible lines when the V-Blank began late (it now starts a piece
+    only in lines 144-150; pieces started in 151-152 were found to end in line 0's drawing); an attribute address that lost its carry.
+  - Lag now: 25 steps every 50 frames over the 1600-frame run but one window (frames 1100-1150, 13-14 objects in a
+    bend: 23). The time is spread (animation scripts ~40 lines a step, sprite building ~20%, projection, line
+    interrupts): left for the speed pass after the stage is complete.
+- Next: messages (START, GET n RINGS!, checkpoints), fail / clear, emeralds, the results, the Game Option's SPECIAL
+  STAGE entry; then the timing against the original (orig.py style: the original runs its script after the START
+  message, so the counts' times can only be compared once the messages are in; the per-ring times, 10 frames
+  apart, already match).
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

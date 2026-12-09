@@ -806,31 +806,6 @@ puz_init:   ld a, 7
             ld a, 1
             ldh [rSVBK], a
             ret
-; CheckPuzzlePart A -> Z: not found yet (object service: WRAM 4 after)
-puz_chk:    ld l, a
-            ld h, high(PUZMEM)
-            ld a, 7
-            ldh [rSVBK], a
-            ld a, [hl]
-            cp $FF
-            push af
-            ld a, 4
-            ldh [rSVBK], a
-            pop af
-            ret
-; SetPuzzlePart A
-puz_set:    ld l, a
-            ld h, high(PUZMEM)
-            ld a, 7
-            ldh [rSVBK], a
-            ld a, [hl]
-            cp $FF
-            jr nz, .x
-            ld [hl], $FE
-.x:         ld a, 4
-            ldh [rSVBK], a
-            ret
-
 ; SetRNGState HL (0: $1999)
 rng_seed:   ld a, h
             or l
