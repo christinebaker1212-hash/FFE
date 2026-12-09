@@ -49,6 +49,7 @@ import sstage                               # noqa: E402
 
 LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
+SS_PJB = 380                                     # the objects' projection table (4 banks, ss.s pj_tl)
 BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
 LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
@@ -817,6 +818,20 @@ def ss_ring_sprites(rom):
     return out
 
 
+def ss_bomb_sprites(rom):
+    """the special stage bomb's script (AniScr_3CA27B): the frame choice by +45 (5 sprites, flags 0), a wait for
+    ever (each step the frame picked again by the size): its 5 sprites"""
+    b, t = rom.b, 0x1CA27B
+    assert b[t:t + 3] == b'\x08\x45\x05', 'AniScr_3CA27B'
+    out = b''
+    for i in range(5):
+        e = t + 3 + 4 * i
+        assert b[e] == 0x0E and b[e + 1] == 0, 'AniScr_3CA27B'
+        out += b[e + 2:e + 4]
+    assert b[t + 23:t + 25] == b'\x03\x00', 'AniScr_3CA27B'
+    return out
+
+
 def ram_check(src):
     """No two RAM areas of the fixed work RAM ($C000-$CFFF) or HRAM may overlap: the sources' RAM
     sections and the buffers that are only addresses (defs.s and others)."""
@@ -986,6 +1001,7 @@ def main():
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB
     syms['SS_DIR'] = SS_BANK0 & 255
+    syms['SS_PJB'] = SS_PJB & 255
     syms['SS2B'] = SS2B
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)
@@ -1004,6 +1020,7 @@ def main():
                                for i in (0, 1, 0x9D, 0x9C, 0x9E, 0xEF, 8, 0x15C, 7))
     syms['SS_OSZ'] = rom.b[0x1C9FEA:0x1C9FEA + 24]                 # SSObjSizes (depth limit, size)
     syms['SS_RING'] = ss_ring_sprites(rom)
+    syms['SS_BOMB'] = ss_bomb_sprites(rom)
     syms['SS_HIDE'] = rom.b[0x1CAED8:0x1CAED8 + 32]                # SSHideSide, SSHideDown
     syms['SS_RANG'] = rom.b[0x1CACFB:0x1CACFB + 8]                 # SSRingAngles
     def spr16(o):                                                 # a sprite pointer -> its collection offset
@@ -1102,7 +1119,11 @@ def main():
     ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)
     assert ani_bank + 1 + len(ani_banks) <= SS_BANK0 and max(ssb) < BOSS_BANK0, 'the special stage\'s banks'
     banks.update(ssb)
-    print('the special stage: banks %d-%d' % (SS_BANK0, max(ssb)))
+    assert max(ssb) < SS_PJB, 'the special stage\'s banks run into the projection table'
+    for k in range(4):                          # (ss2.s ss_proj0, ss.s pj_tl: n x 50 / (300 - d), at most 255, as
+        banks[SS_PJB + k] = bytearray(          #   s2m50 / s2sd give it, for d, n < 256: d >> 6 the bank)
+            min(n * 50 // (300 - d), 255) for d in range(64 * k, 64 * k + 64) for n in range(256))
+    print('the special stage: banks %d-%d, the projection table %d-%d' % (SS_BANK0, max(ssb), SS_PJB, SS_PJB + 3))
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
           (len(sbanks) - 1, most, len(scripts)))
     size = 2

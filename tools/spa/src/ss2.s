@@ -15,6 +15,7 @@ ss_acos:    incbin_bytes SS_ACOS            ; (SqrVals: 257 bytes)
 ss_pals:    incbin_bytes SS_PALS            ; (the OBJ palettes' colours: ss.s ss_opb; then palette 7, Sonic's last)
 ss_osz:     incbin_bytes SS_OSZ             ; (SSObjSizes)
 ss_ring:    incbin_bytes SS_RING            ; (AniScr_3CA1F2's sprites: 4 phases x 5 sizes)
+ss_bomb:    incbin_bytes SS_BOMB            ; (AniScr_3CA27B's sprites: 5 sizes)
 ss_hide:    incbin_bytes SS_HIDE            ; (SSHideSide, SSHideDown)
 ss_rang:    incbin_bytes SS_RANG            ; (SSRingAngles)
 ss_osh:     incbin_bytes SS_OSH             ; (Plr_ShadowPtrs: 16 angles x (flags, the 5 sizes' sprites))
@@ -913,7 +914,7 @@ sso_ring:   ld a, $46
             ld d, 0
             ld hl, ss_ring
             add hl, de
-            ld a, [hl+]
+sso_rqs:    ld a, [hl+]
             ld [ssr_s], a
             ld a, [hl]
             ld [ssr_s + 1], a
@@ -959,6 +960,18 @@ sso_ring:   ld a, $46
             ld h, d
             ld l, e
             jp ss_rq
+
+; a bomb drawn (AniScr_3CA27B: the sprite by +45, flags +14, palette +27, key +0E, as the ring)
+sso_bomb:   ld a, $45
+            call sso_f
+            ld a, [hl]
+            add a, a
+            add a, low(ss_bomb)
+            ld l, a
+            ld a, high(ss_bomb)
+            adc a, 0
+            ld h, a
+            jp sso_rqs
 
 ; the key $5DC
 sso_k5dc:   ld a, $0E
@@ -1137,8 +1150,12 @@ sso_drw:    ld a, $3A
             call sso_f
             ld [hl], b
 .d:         and a                           ; a ring: its script picks ss_ring[phase +46][size +45] each step
-            jr nz, .an
-            call sso_ring
+            jr z, .rg
+            dec a                           ; a bomb: AniScr_3CA27B, ss_bomb[size +45] (its wait for ever re-picks
+            jr nz, .an                      ;   the frame each step, as the ring's)
+            call sso_bomb
+            jr .dn
+.rg:        call sso_ring
             jr .dn
 .an:        call ssp_draw
 .dn:        ld a, $3E
@@ -1246,22 +1263,29 @@ ss_rq:
 ss_rq0:     ld a, [ssr_f]
             and $18
             ret z
-            push hl
-            ld de, $40
-            add hl, de
-            ld de, $121
-            call .cmp
-            pop hl
+            ld a, l                         ; X + $40 < $121, Y + $40 < $119
+            add a, $40
+            ld e, a
+            ld a, h
+            adc a, 0
+            jr z, .xo
+            dec a
+            ret nz
+            ld a, e
+            cp $21
             ret nc
-            push hl
-            ld h, b
-            ld l, c
-            ld de, $40
-            add hl, de
-            ld de, $119
-            call .cmp
-            pop hl
+.xo:        ld a, c
+            add a, $40
+            ld e, a
+            ld a, b
+            adc a, 0
+            jr z, .yo
+            dec a
+            ret nz
+            ld a, e
+            cp $19
             ret nc
+.yo:
             ld a, [sprq_n]
             cp SPRQ_MAX
             ret nc
@@ -1466,6 +1490,7 @@ ssp_oam:    xor a
             xor a                           ;   one not larger than the last after it, else before the first not
             ld [ssp_ord + 30], a            ;   as large from the start (the keys rise but for the shadows': both
             ld [ssp_ord + 31], a            ;   at once)
+            ld [ssp_r], a
             ld c, a
 .i:         inc c
             ld a, [sprq_n]
@@ -1479,6 +1504,33 @@ ssp_oam:    xor a
             ld a, [hl+]
             ld e, a
             ld d, [hl]                      ; DE = the key of request C
+            ld a, [ssp_r]                   ; (a key equal to ssp_r's, the last placed of its key: right after
+            add a, a                        ;   it, as the walk would place it; rows of objects share a depth)
+            ld l, a
+            ld a, [hl+]
+            cp e
+            jr nz, .ne
+            ld a, [hl]
+            cp d
+            jr nz, .ne
+            ld a, [ssp_r]
+            add a, low(ssp_ord)
+            ld l, a
+            ld h, high(ssp_ord)
+            ld a, [hl]
+            ld [hl], c
+            ld b, a
+            ld a, c
+            add a, low(ssp_ord)
+            ld l, a
+            ld [hl], b
+            ld a, c
+            ld [ssp_r], a
+            inc b
+            jr nz, .i
+            ld [ssp_ord + 31], a            ; (it was the last)
+            jr .i
+.ne:
             ld a, [ssp_ord + 31]
             add a, a
             ld l, a
@@ -1515,7 +1567,9 @@ ssp_oam:    xor a
             add a, low(ssp_ord)
             ld b, a
             jr .w
-.ins:       ld h, high(ssp_ord)
+.ins:       ld a, c
+            ld [ssp_r], a
+            ld h, high(ssp_ord)
             ld l, b
             ld a, [hl]
             ld [hl], c
@@ -1549,6 +1603,11 @@ ssq:        ld de, OAMBUF
             ld a, [ssp_ord + 30]
 .q:         cp $FF
             ret z
+            ld b, a                         ; (the OAM full: the rest not shown, their frames not needed)
+            ld a, e
+            cp 160
+            ret nc
+            ld a, b
             ld [ssq_i], a
             push de                         ; (the OAM pointer)
             add a, a
@@ -2969,7 +3028,75 @@ ss_proj0:   ld [pj_r], a                    ; (the angle)
             ld [pj_dd], a
             ld a, b
             ld [pj_dd + 1], a
+            ld a, [pj_d + 1]                ; (depth < 256, |x| and |y + 20| < 256: both quotients from the
+            and a                           ;   table, ss.s pj_tl; C: their signs)
+            jr nz, .slow
+            ld c, a
+            ld a, [pj_x + 1]
+            and a
+            jr z, .xp
+            inc a
+            jr nz, .slow
             ld a, [pj_x]
+            cpl
+            inc a
+            jr z, .slow
+            ld d, a
+            set 0, c
+            jr .xd
+.xp:        ld a, [pj_x]
+            ld d, a
+.xd:        ld a, [pj_y]
+            add a, 20
+            ld e, a
+            ld a, [pj_y + 1]
+            adc a, 0
+            jr z, .yp
+            inc a
+            jr nz, .slow
+            ld a, e
+            cpl
+            inc a
+            jr z, .slow
+            ld e, a
+            set 1, c
+.yp:        push bc
+            ld a, [pj_d]
+            call PJRAM
+            pop bc
+            ld l, d                         ; x: +-q + 80
+            ld h, 0
+            bit 0, c
+            jr z, .xq
+            xor a
+            sub d
+            ld l, a
+            sbc a, a
+            ld h, a
+.xq:        ld a, l
+            add a, 80
+            ld l, a
+            ld [pj_x], a
+            ld a, h
+            adc a, 0
+            ld h, a
+            ld [pj_x + 1], a
+            bit 1, c                        ; y: 64 - +-q
+            jr z, .yq
+            ld a, e
+            add a, 64
+            ld c, a
+            ld a, 0
+            adc a, 0
+            ld b, a
+            ret
+.yq:        ld a, 64
+            sub e
+            ld c, a
+            sbc a, a
+            ld b, a
+            ret
+.slow:      ld a, [pj_x]
             ld l, a
             ld a, [pj_x + 1]
             ld h, a
@@ -3661,6 +3788,7 @@ s2udv:       ld hl, 0
 section wram, ssv_end                ; (after ss.s's variables)
 ssp_fe:     ds SPRQ_MAX                     ; the requests' frames (the pre-pass's fc_get: the entry, $FF)
 ssq_i:      ds 1
+ssp_r:      ds 1                            ; (ssp_oam: the last request placed by its key)
 ssp_dgk:    ds 2                            ; the count ssp_dg's digits are of (ssp_init: 0, as the digits)
 ssp_fend:
 section wram, $CF00                 ; (in MAPT, as ss.s's: the special stage's own)

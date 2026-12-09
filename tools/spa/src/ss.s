@@ -13,6 +13,7 @@ section bank CARDB, res_end
 
 SST0       = $C800                  ; the palette tables (512 bytes each: sstage.py checks)
 SST1       = $CA00
+PJRAM      = HUDB                  ; pj_tl's copy (the HUD's requests as shown: reset at each level's start, hud_reset)
 SSRDRAM    = $C5B0                  ; ss_rd4's copy (after ss2.s ssc's at $C500: the level's work RAM)
 SSRAM      = $CC00                  ; the interrupt routines' copy (ssram .. ssram_end)
 SSTMP      = $D480                  ; (WRAM 3) a picture's palette table as read, at +720
@@ -50,6 +51,10 @@ ss_run:     xor a
             ld hl, ss_rd4                   ; (and the ROM reads)
             ld de, SSRDRAM
             ld bc, ss_rd4_end - ss_rd4
+            call memcpy
+            ld hl, pj_tl
+            ld de, PJRAM
+            ld bc, pj_tl_end - pj_tl
             call memcpy
             ld hl, SSV + 1                  ; the variables (the stage kept)
             ld bc, ssv_end - SSV - 1
@@ -158,7 +163,12 @@ ss_run:     xor a
             jp far_call
 
 ; wait for the step's V-Blank (every second one)
-ss_wait:    ld a, [ss_vl]
+ss_wait:
+#if T_SAMP
+            xor a
+            ldh [SAMP_SG], a
+#endif
+            ld a, [ss_vl]
             add a, 2
             ld b, a
 .w:         ldh a, [vbl_cnt]
@@ -177,7 +187,12 @@ ss_wait:    ld a, [ss_vl]
             ret
 
 ; the V-Blank between two steps (the sprites' frames up), then the step's sprites (ss2.s ssp_oam)
-ss_half:    ld a, [ss_vl]
+ss_half:
+#if T_SAMP
+            ld a, 8
+            ldh [SAMP_SG], a
+#endif
+            ld a, [ss_vl]
             inc a
             ld b, a
 .w:         ldh a, [vbl_cnt]
@@ -194,6 +209,12 @@ ss_half:    ld a, [ss_vl]
             ld hl, ssp_oam
             ld a, SS2B
             call far_call
+#if T_SAMP
+            push af
+            ld a, 7
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af                         ; (--ssprof: the stage's time, frame count and line)
             ldh a, [vbl_cnt]
@@ -241,6 +262,12 @@ ss_step:    ld a, [ss_st]
             call ss_opal
             jp ss_fade
 .s1:
+#if T_SAMP
+            push af
+            ld a, 1
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af
             ldh a, [vbl_cnt]
@@ -253,6 +280,12 @@ ss_step:    ld a, [ss_st]
             ld hl, ssp_pre                  ;   tube, Sonic, the rings he drops, his shadow; ss2.s)
             ld a, SS2B
             call far_call
+#if T_SAMP
+            push af
+            ld a, 2
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af                         ; (--ssprof: the stage's time, frame count and line)
             ldh a, [vbl_cnt]
@@ -262,6 +295,12 @@ ss_step:    ld a, [ss_st]
             pop af
 #endif
             call ss_spc
+#if T_SAMP
+            push af
+            ld a, 3
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af                         ; (--ssprof: the stage's time, frame count and line)
             ldh a, [vbl_cnt]
@@ -273,6 +312,12 @@ ss_step:    ld a, [ss_st]
             ld hl, ssp_objs
             ld a, SS2B
             call far_call
+#if T_SAMP
+            push af
+            ld a, 4
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af                         ; (--ssprof: the stage's time, frame count and line)
             ldh a, [vbl_cnt]
@@ -282,6 +327,12 @@ ss_step:    ld a, [ss_st]
             pop af
 #endif
             call ss_tube
+#if T_SAMP
+            push af
+            ld a, 5
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af                         ; (--ssprof: the stage's time, frame count and line)
             ldh a, [vbl_cnt]
@@ -293,6 +344,12 @@ ss_step:    ld a, [ss_st]
             ld hl, ssp_son                  ; (their frames asked for at the end, up in the V-Blank between)
             ld a, SS2B
             call far_call
+#if T_SAMP
+            push af
+            ld a, 6
+            ldh [SAMP_SG], a
+            pop af
+#endif
 #if T_SSPROF
             push af                         ; (--ssprof: the stage's time, frame count and line)
             ldh a, [vbl_cnt]
@@ -976,6 +1033,35 @@ ss_rd4:     ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 ss_rd4_end:
+
+; the projection table (build.py SS_PJB, 4 banks: n x 50 / (300 - d), at most 255; d >> 6 the bank, (d & 63, n)
+; the place): A = d, D / E = two n -> D / E their quotients (ss2.s ss_proj0; run from PJRAM)
+pj_tl:      ld b, a
+            rlca
+            rlca
+            and 3
+            add a, SS_PJB
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, 1
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, b
+            and 63
+            or $40
+            ld h, a
+            ld l, d
+            ld d, [hl]
+            ld l, e
+            ld e, [hl]
+            xor a
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, SS2B                      ; (called from ss2.s only)
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ret
+pj_tl_end:
 
 ; HL: BC bytes of A
 ss_fill:    ld e, a
