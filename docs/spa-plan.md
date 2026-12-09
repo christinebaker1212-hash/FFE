@@ -667,8 +667,14 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 - The Game Option's SPECIAL STAGE (OptScr_SSPlay: the score cleared, stage 0, then stage k while emerald k is held,
   a failure ends it, after the 6th AllClear_Load) needs GetPuzzleOpts >= 2 and emerald 0: it waits for the saves and
   the puzzle's progress.
-- Next: the lag left in bomb bends (now 1-2 steps lost per 2400 frames on stages 3 and 6; the objects' pass takes
-  about two thirds of a step there).
+- The tube's uploads were starved in bomb bends: the sprites' frames (fc_upload) go first in the V-Blank and took it
+  all, so a picture's tiles waited 3-4 V-Blanks. Its pieces now also run in lines 151-152 (8 blocks there, 16 before:
+  a piece of 16 started there ran into line 0), and every picture shows on time. The sprite cache's fc_drop frees the
+  frame's run of cells (as fc_slot does) instead of scanning all 112 cells (about 4 lines a frame dropped); the slot
+  clear in ss_new 8 bytes a pass. Levels: the same game state (same.py: two pictures apart on level 1, a sprite frame
+  ready a frame sooner).
+- Next: the lag left in bomb bends (1 step lost per 2400 frames on stages 3 and 6: 10 of 145 steps there run a few
+  percent over; the time is spread over the objects, the animation scripts, the sprite cache and the projection).
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

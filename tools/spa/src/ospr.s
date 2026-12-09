@@ -345,14 +345,19 @@ fc_alloc:   ld a, 3
             jr nz, .t
             scf
             ret
-; frame A - 1 forgotten: its entry cleared, every cell it owns freed, its queued upload void
+; frame A - 1 forgotten: its entry cleared, its run of cells freed, its queued upload void
 fc_drop:    push af
             dec a
             call fc_void
             call fc_ent
             xor a
             ld [hl+], a
-            ld [hl], a
+            ld [hl+], a
+            ld e, [hl]                      ; (its cells: a run, as fc_slot frees them)
+            inc hl
+            ld a, [hl]
+            and $7F
+            ld d, a
             pop af
             push af
             add a, low(FCK) - 1
@@ -360,8 +365,9 @@ fc_drop:    push af
             ld h, high(FCK)
             ld [hl], 0
             pop af
-            ld hl, FC_OWN0
-            ld e, 112
+            ld l, e
+            ld h, high(FC_OWN0)
+            ld e, d
 .d:         cp [hl]
             jr nz, .dn
             ld [hl], 0

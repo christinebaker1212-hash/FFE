@@ -496,9 +496,16 @@ ss_new:     ld a, l
             jr .f
 .got:       dec hl
             push hl
-            ld b, $50
+            ld b, $50 / 8                   ; (8 a pass)
             xor a
 .z:         ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
             dec b
             jr nz, .z
             pop hl

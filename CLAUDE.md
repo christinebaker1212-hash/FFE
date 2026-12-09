@@ -268,7 +268,8 @@ work remaining, scope and plan. Commit and push it with the work.
   palette 7 swapped in H-Blank), the special stage frozen without a bar as the original shows it; music on, the game
   resumes exactly. The Game Option's SPECIAL STAGE waits for saves / puzzle progress. Then: tube pictures shown 2
   frames after their step as the NGPC's (staged in the steps between: ss.s ss_pre / ss_peek / ss_hold; was 5).
-  Next: the last lag in bomb bends (1-2 steps per 2400 frames).
+  The tube's uploads also in lines 151-152 (sprite frames had starved them in bomb bends), fc_drop by its run of
+  cells. Next: the last lag in bomb bends (1 step per 2400 frames on stages 3 and 6).
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

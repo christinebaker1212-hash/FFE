@@ -60,8 +60,8 @@ ss_run:     xor a
             ld hl, SSV + 1                  ; the variables (the stage kept)
             ld bc, ssv_end - SSV - 1
             call memclr
-            ld hl, ss_pf
-            ld bc, 4
+            ld hl, SSV2
+            ld bc, ssv2_end - SSV2
             call memclr
             ld hl, OAMBUF
             ld bc, 160
@@ -1641,10 +1641,15 @@ ss_vbl:     push af
             push af
             ldh a, [rVBK]
             push af
-.j:         ldh a, [rLY]                    ; (only in lines 144-150: a V-Blank begun late uploads nothing; a
-            sub 144                         ;   piece started at 151-152 was found to end in line 0's drawing)
-            cp 151 - 144
+.j:         ldh a, [rLY]                    ; (only in lines 144-152: a V-Blank begun late uploads nothing; a
+            sub 144                         ;   piece of 16 started at 151-152 was found to end in line 0's
+            cp 153 - 144                    ;   drawing: there 8)
             jr nc, .jx
+            cp 151 - 144
+            ld a, 16
+            jr c, .lm
+            rrca
+.lm:        ld e, a
             ld a, [ss_jp]
             ld l, a
             ld a, [ss_jp + 1]
@@ -1671,10 +1676,10 @@ ss_vbl:     push af
             ldh [rHDMA3], a
             ld a, [hl+]
             ldh [rVBK], a
-            ld a, [hl]                      ; blocks left: this piece
-            cp 17
+            ld a, [hl]                      ; blocks left: this piece (up to E)
+            cp e
             jr c, .all
-            ld a, 16
+            ld a, e
 .all:       ld b, a
             dec a
             ldh [rHDMA5], a                 ; (general: done when this returns)
@@ -1805,7 +1810,7 @@ ss_go:      ds 1                            ; DoSpecialStage: the act's end goes
 ss_emr:     ds 1                            ; the emeralds got (SetEmerald: bit by stage; game.s game_start)
 conts:      ds 1                            ; the continues (AddContinue: ssr.s; game.s game_start)
 
-section wram, $CE00
+section wram, $CE0C                 ; (after ssram's copy at SSRAM: up to $CE0B)
 SSV:
 ss_stg:     ds 1                            ; the stage (0-7), its palette set (first: not cleared at the start)
 ss_set:     ds 1
@@ -1840,18 +1845,8 @@ ss_hd:      ds 3                            ; a record's head as read: tiles, th
 ss_jn:      ds 1                            ; the uploads left, the one going on, the list (8 bytes each: source
 ss_jp:      ds 2                            ;   bank low, high ($FF $FF WRAM 3), source, destination, VRAM bank,
 ss_jobs:    ds 24                           ;   blocks)
-ss_mpa:     ds 2                            ; the picture's map in ROM (its attributes after: 576 each)
-ss_tp:      ds 2                            ; the line interrupt: the table's next load, its state (1: H-Blank)
-ss_sm:      ds 1
-ss_oam:     ds 1                            ; the OAM shadow up in the V-Blank
-ss_lk:      ds 1                            ; a table being made: no flip
 ss_opb:     ds 64                           ; the sprites' palettes (ss2.s), faded, up in the V-Blank, changed
 ss_opf:     ds 64
-ss_opd:     ds 1
-ss_opr:     ds 1
-ss_ph:      ds 1                            ; SpcStg's state in SS_PLAY (PH_*), its count (unk_48), the child's
-ss_t2:      ds 1                            ;   signal, EnoughSSRings
-ss_sig:     ds 1
 ss_en:      ds 1
 ss_ms:      ds 1                            ; the message object's state (1-2 the opening one's, 3 the goal's), count
 ss_mt:      ds 1
@@ -1859,7 +1854,19 @@ ss_pzen:    ds 1                            ; PauseEnable (SpcStg_PauseOn; off w
 ssv_end:
 
 section wram, $CFE0                 ; (after ss2.s's $CF00 section; cleared at the stage's start: ss_run)
+SSV2:
+ss_mpa:     ds 2                            ; the picture's map in ROM (its attributes after: 576 each)
+ss_tp:      ds 2                            ; the line interrupt: the table's next load, its state (1: H-Blank)
+ss_sm:      ds 1
+ss_oam:     ds 1                            ; the OAM shadow up in the V-Blank
+ss_lk:      ds 1                            ; a table being made: no flip
+ss_opd:     ds 1
+ss_opr:     ds 1
+ss_ph:      ds 1                            ; SpcStg's state in SS_PLAY (PH_*), its count (unk_48), the child's
+ss_t2:      ds 1                            ;   signal, EnoughSSRings
+ss_sig:     ds 1
 ss_pf:      ds 1                            ; a picture staged early (ss_pre), its number and set, the V-Blanks
 ss_pfp:     ds 1                            ;   before it shows ($FF: until its BGData)
 ss_pfs:     ds 1
 ss_hold:    ds 1
+ssv2_end:
