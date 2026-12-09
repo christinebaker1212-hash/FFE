@@ -319,8 +319,12 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 - [~] SEGA screen [x] (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps) [ ] its voice
   (8 kHz PCM), title menu [x] (START / GO TO ROOM; CONTINUE with a save [ ]), intro animation [ ]
   (ShowTitleAnim), demo play [x] (690 / 900 steps idle; NSI 1 as the NGPC, Cosmic Casino 1 waits for its objects)
-- [~] Pause (OPTION -> Start) [x] (levels: the PAUSE bar; special stage: frozen, no bar, as the NGPC shows it),
-  reset (A + B + Start + Select, Lot Check) [ ]
+- [x] Pause (OPTION -> Start) [x] (levels: the PAUSE bar; special stage: frozen, no bar, as the NGPC shows it),
+  reset (A + B + Start + Select, Lot Check) [x] (main.s read_pad and pause.s pz_pad -> pause.s soft_rst: interrupts
+  off, an H-Blank copy stopped, cart RAM off, the display off in V-Blank, the sound off, then the boot: memory cleared,
+  sound, options, the SEGA screen. Checked from a level, a paused level, the special stage and the title: VRAM
+  checker 0, a new game after it as from power-on. Screens that read no keys (title cards, act results, loads) take
+  it at their end. The boot's clear_ram moved to pause.s's bank for the room in bank 0)
 - [ ] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
   (continue screen; flowers in special stages give continues), CONTINUE from the save
 - [ ] Bosses: NSI, SP, CC, Knuckles (AR), Mecha Sonic (Aerobase), GA, LU, Chaotic Space; capsules

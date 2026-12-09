@@ -208,7 +208,11 @@ start:      di
             ldh [rP1], a
             stop
 .ds:        call lcd_off
-            call clear_ram
+            ld a, 1                         ; (far_call keeps the bank it found: HRAM is not set yet)
+            ldh [hbank], a
+            ld hl, clear_ram                ; (pause.s, with the soft reset)
+            ld a, CARDB
+            call far_call
             call snd_init
             call opt_init
             xor a
@@ -228,33 +232,6 @@ lcd_off:    ldh a, [rLCDC]
             ldh a, [rLCDC]
             res 7, a
             ldh [rLCDC], a
-            ret
-
-; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
-clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
-            ld bc, $0780
-            call memclr
-            ld hl, $C800
-            ld bc, $0800
-            call memclr
-            ld a, 1
-.b:         ldh [rSVBK], a
-            push af
-            ld hl, $D000
-            ld bc, $1000
-            call memclr
-            pop af
-            inc a
-            cp 8
-            jr nz, .b
-            ld a, 1
-            ldh [rSVBK], a
-            ld hl, $FF80
-            ld b, $7F
-            xor a
-.h:         ld [hl+], a
-            dec b
-            jr nz, .h
             ret
 
 memclr:     push de                         ; (HL, BC bytes: 8 a pass; DE kept)
@@ -475,7 +452,14 @@ read_pad:   ld a, $20
             ldh [pad_new], a
             ld a, b
             ldh [pad], a
-            ret
+            or $0F                          ; A + B + Select + Start: the soft reset (pause.s soft_rst; Lot Check)
+            inc a
+            ret nz
+            di
+            ld [MBC5_BANKH], a
+            ld a, CARDB
+            ld [MBC5_BANKL], a
+            jp soft_rst
 
 ; ---- not a Game Boy Color: the message (bank 2, with the font it uses)
 not_cgb:    ld a, 2

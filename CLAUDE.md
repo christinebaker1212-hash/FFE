@@ -269,7 +269,8 @@ work remaining, scope and plan. Commit and push it with the work.
   resumes exactly. The Game Option's SPECIAL STAGE waits for saves / puzzle progress. Then: tube pictures shown 2
   frames after their step as the NGPC's (staged in the steps between: ss.s ss_pre / ss_peek / ss_hold; was 5).
   The tube's uploads also in lines 151-152 (sprite frames had starved them in bomb bends), fc_drop by its run of
-  cells. Next: the last lag in bomb bends (1 step per 2400 frames on stages 3 and 6).
+  cells. The soft reset (A+B+Select+Start: main.s read_pad / pause.s pz_pad -> pause.s soft_rst -> the boot).
+  Next: the last lag in bomb bends (1 step per 2400 frames on stages 3 and 6), bosses 1-6, the 1:1 audit.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

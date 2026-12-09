@@ -60,6 +60,11 @@ pz_pad:     ld a, $10                       ; (the buttons' row: Start is bit 3)
             ld a, $30
             ldh [rP1], a
             ld a, b
+            and $0F                         ; (A + B + Select + Start: the soft reset, here too)
+            jr nz, .k
+            di
+            jp soft_rst
+.k:         ld a, b
             cpl
             and 8
             ld hl, pz_prv
@@ -516,6 +521,60 @@ pzisr:      ldh a, [rLYC]
             ldh [rLCDC], a
             jp cd_xs
 pzram_end:
+
+; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
+clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
+            ld bc, $0780
+            call memclr
+            ld hl, $C800
+            ld bc, $0800
+            call memclr
+            ld a, 1
+.b:         ldh [rSVBK], a
+            push af
+            ld hl, $D000
+            ld bc, $1000
+            call memclr
+            pop af
+            inc a
+            cp 8
+            jr nz, .b
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, $FF80
+            ld b, $7F
+            xor a
+.h:         ld [hl+], a
+            dec b
+            jr nz, .h
+            ret
+
+
+; ---- the soft reset (main.s read_pad: A + B + Select + Start held; Lot Check): interrupts off, an H-Blank copy
+; stopped, the display off in V-Blank, then the boot (start: the memory cleared, the sound, the options, the
+; title). Entered with interrupts off and this bank mapped (ROM bank bit 8 clear)
+soft_rst:   ld sp, $C800
+            ldh a, [rHDMA5]                 ; (bit 7 clear: an H-Blank copy running)
+            rlca
+            jr c, .nd
+            xor a
+            ldh [rHDMA5], a
+.nd:        xor a
+            ldh [rIE], a
+            ldh [rIF], a
+            ldh [rSTAT], a
+            ld [MBC5_RAMG], a               ; (cart RAM off)
+            call lcd_off
+            xor a
+            ldh [rSCX], a
+            ldh [rSCY], a
+            ldh [rWY], a
+            ldh [rVBK], a
+            ldh [rNR52], a                  ; (the sound off: snd_init starts it again)
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, $11                       ; (a Game Boy Color: we run on nothing else)
+            jp start
 
 pz_dat:     incbin_bytes PZ_DAT             ; the box's palette (8 bytes), its 7 tiles
 pz_end:
