@@ -1459,3 +1459,23 @@ hidden door. Found and fixed:
 - Checked in SameBoy with the header patched to 32 KB, 8 KB and none: `ram_nb` 4 / 1 / 0, new game, field, menus and
   a battle on Color and plain Game Boy; the warning only with none. Menu tour against the build before; strict checker
   0 on Color / plain Game Boy / SGB; RAM map 0 overlaps.
+
+## 2026-12-09: scrambled portraits and battle text left behind (owner's report)
+
+- **Owner's report:** "sprite corruption" on the save screen, on Maria and Guy when inspecting equipment, and battle
+  text not cleared. All three reproduced on the build sent on 2026-12-08 (57307a21) and fixed.
+- **Portraits (Equip slot list, Save's "Data will be written" question):** an in-place drawing (`scr_quiet`, no fade)
+  compared a portrait's rows with the copy `smap_keep` makes at `scr_new`, i.e. the screen *before* the current one
+  (`vw_kept` is 0 then, but `vw_pdo` still read the copy). Equip's slot list after the main menu, or Save's question when
+  A is pressed on a used file without moving first, then skipped or mapped portrait cells by the main menu's tiles.
+  `vw_pdo` now reads the current cell when `vw_kept` is 0. The typing snapshot (`ty_snap`) goes through
+  `smap_snap` (core.s: the copy without touching the outline / attribute state, `sk_cp`); `ty_speed` moved to dlg.s
+  (bank 2 full).
+- **Battle text left behind** ("The monsters strike first!" leaving letters under the next message): the kept
+  party-window check (`vw_ksig` mode 0) hashed only windows / texts wholly on its side of column 8; a full-width
+  message window crossing it was not counted, so the old text's cells were kept. Windows that cross the column now
+  make the check hash all texts (`.wside` / `.dside`).
+- Checked: Equip of every member with the slot list, back and member switching; Save (file screen, question at once and
+  after moving, both answers, saving over a file); the strike-first message; on Color and plain Game Boy. Menu tour
+  identical to the build before on both; Fight / B redraw frames unchanged (Color 2-5, plain Game Boy 5); strict
+  checker 0 on Color / plain Game Boy / SGB; RAM map 0 overlaps.

@@ -91,6 +91,7 @@ tr_wh:      ds 1            ; the Color's palettes mixed towards white: 1-8 that
 tr_mute:    ds 1            ; 1: the music held (the encounter transition: its noise alone)
 section wram, $CDD5           ; (free)
 ram_nb:     ds 1            ; the Game Pak's cartridge RAM banks that work (title.s t_ramchk: 0-4)
+sk_cp:      ds 1            ; smap_snap: the cells only copied (not cleared)
 section wram, $D576           ; (free single bytes)
 dmg_fx:     ds 1            ; 1: the plain Game Boy darkens for a fade_lv effect (FF2's flash), else
                             ;   its fades lighten to white
@@ -1223,7 +1224,11 @@ restart:    ldh a, [is_cgb]
 
 ; ---- C rows of smap from HL cleared for a new drawing (T_OUTS, attributes 0), each cell's tile kept
 ; for the renderer (vw_old_at: columns 0-11 in smap's columns 20-31, 12-19 in sattr's 20-27)
-smap_keep:
+smap_keep:  xor a
+            jr smap_k
+; the same without clearing (the cells and attributes stay): the last drawing's tiles as they are now
+smap_snap:  ld a, 1
+smap_k:     ld [sk_cp], a
 .r:         push hl
             ld d, h
             ld e, l
@@ -1234,8 +1239,11 @@ smap_keep:
             add hl, de
             ld [hl], a
             pop hl
+            ld a, [sk_cp]
+            and a
+            jr nz, .s1
             ld [hl], T_OUTS
-            inc hl
+.s1:        inc hl
             inc de
             dec b
             jr nz, .k1
@@ -1246,8 +1254,11 @@ smap_keep:
             add hl, de
             ld [hl], a
             pop hl
+            ld a, [sk_cp]
+            and a
+            jr nz, .s2
             ld [hl], T_OUTS
-            inc hl
+.s2:        inc hl
             inc de
             dec b
             jr nz, .k2
@@ -1288,12 +1299,15 @@ smap_keep:
             jr nz, .kc
             pop bc
             pop hl
-.nk:        ld b, 20
+.nk:        ld a, [sk_cp]
+            and a
+            jr nz, .s3
+            ld b, 20
             xor a
 .k3:        ld [hl+], a
             dec b
             jr nz, .k3
-            pop hl
+.s3:        pop hl
             ld de, 32
             add hl, de
             dec c

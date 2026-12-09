@@ -942,14 +942,35 @@ vw_pdo:     ld [vw_tmp + 3], a
             ld b, 3
 .c:         push bc
             push de
+            ld a, [vw_kept]                 ; (an in-place drawing, no scr_new: the cells hold their
+            and a                           ;   tiles still; smap_keep's copy is an older screen's:
+            jr nz, .kp                      ;   Maria's portrait on Firion's main-menu tiles)
+            ld b, c
+            ld a, [vw_row]
+            ld c, a
+            call cell
+            ld a, [hl]
+            ld [vw_old], a
             ld a, [vw_tmp + 3]
+            and a
+            jr z, .ck2
+            ld a, [vw_old]
+            call vw_kin
+            jr nc, .cn
+            ld a, [vw_row]
+            ld [vw_lrow], a
+            ld hl, vw_id
+            inc [hl]
+            ld a, e
+            jr .mk
+.kp:        ld a, [vw_tmp + 3]
             and a
             jr z, .ck
             call vw_kcell                   ; (C = the column, the row vw_row)
             ld a, [vw_old]
             call vw_kin
             jr nc, .cn
-            ld hl, vw_cur
+.mk:        ld hl, vw_cur
             call vb_bit
             or [hl]
             ld [hl], a
@@ -958,7 +979,7 @@ vw_pdo:     ld [vw_tmp + 3], a
             ld a, [vw_row]
             ld c, a
             call vw_old_at
-            ld a, [vw_old]
+.ck2:       ld a, [vw_old]
             call vw_kin
             jr nc, .cn
             ld hl, vw_cur
@@ -1562,6 +1583,8 @@ vw_ksig:    ld de, $FFFF
             cp 2
             jp z, .cl
             ld [vw_tmp + 4], a              ; (0 the kept side, 3 the other)
+            xor a                           ; (a window across the line: set by .wside)
+            ld [vw_tmp + 3], a
             ld a, [vw_kc]
             VCRC
             ld a, [vw_tmp + 4]
@@ -1579,8 +1602,7 @@ vw_ksig:    ld de, $FFFF
 .w:         push af
             ld a, [vw_kc]
             ld b, a
-            ld a, [hl]
-            call .side
+            call .wside
             jr nc, .wn
             ld a, [hl+]
             VCRC
@@ -1612,7 +1634,7 @@ vw_ksig:    ld de, $FFFF
             ld b, a
             inc hl
             ld a, [hl-]
-            call .side
+            call .dside
             jr nc, .nx
             ld a, [hl]
             cp 1
@@ -1654,6 +1676,36 @@ vw_ksig:    ld de, $FFFF
             pop af
             dec a
             jr nz, .it
+            ret
+; HL = a window (x, y, w, h): carry when on the side asked. The kept side also has every window that
+; runs across the line (the message window: cells of the kept side drawn by it), and then all texts
+; (a text from the left can run over the line: "The monsters strike first!" left on the kept cells)
+.wside:     ld a, [vw_tmp + 4]
+            cp 3
+            ld a, [hl]
+            jr z, .side
+            cp b
+            jr nc, .wy
+            inc hl
+            inc hl
+            add a, [hl]
+            dec hl
+            dec hl
+            cp b
+            jr z, .wno
+            jr c, .wno
+            ld a, 1
+            ld [vw_tmp + 3], a
+.wy:        scf
+            ret
+.wno:       and a
+            ret
+.dside:     ld c, a
+            ld a, [vw_tmp + 3]
+            and a
+            ld a, c
+            jr z, .side
+            scf
             ret
 .side:      cp b                            ; A = x against B: carry when on the side asked
             jr c, .lo
@@ -3253,35 +3305,7 @@ ty_mrow:    ld l, a
 ; 0-11 into smap's columns 20-31, 12-19 into sattr's 20-27
 ty_snap:    ld hl, smap + 32 * 11
             ld c, 7
-.r:         push hl
-            ld d, h
-            ld e, l
-            ld b, 12
-.k1:        ld a, [hl+]
-            push hl
-            ld hl, 20
-            add hl, de
-            ld [hl], a
-            pop hl
-            inc de
-            dec b
-            jr nz, .k1
-            ld b, 8
-.k2:        ld a, [hl+]
-            push hl
-            ld hl, SATTR_OFS + 8
-            add hl, de
-            ld [hl], a
-            pop hl
-            inc de
-            dec b
-            jr nz, .k2
-            pop hl
-            ld de, 32
-            add hl, de
-            dec c
-            jr nz, .r
-            ret
+            jp smap_snap
 
 ; a soft click on the noise channel (free in the field: FF2's songs leave it alone)
 ty_click:   ld a, $3C
@@ -3294,19 +3318,5 @@ ty_click:   ld a, $3C
             ldh [$FF23], a                  ; NR44: start, stopped by the length
             ret
 
-; -> ty_rate = Config's Text Speed in letters a second (0: at once); stored 0 Normal, 1 Fast, 2 Faster,
-; 3 Instant, 4 Slow (zero: the default)
-ty_speed:   ld a, [CF_TSPD]
-            cp 5
-            jr c, .k
-            xor a
-.k:         ld e, a
-            ld d, 0
-            ld hl, .t
-            add hl, de
-            ld a, [hl]
-            ld [ty_rate], a                 ; (kept there: bank_call takes A)
-            ret
-.t:         db 21, 32, 60, 0, 12
 
 

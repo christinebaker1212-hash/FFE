@@ -154,9 +154,7 @@ dlg_page:   ld hl, smap + 32 * DLG_ROW      ; rows 11-17: the window
             ld [vw_base], a
             ld a, DLG_ROW                   ; (only the window's rows)
             ld [vw_from], a
-            ld a, UIGFX_BANK
-            ld hl, ty_speed
-            call bank_call
+            call ty_speed
             ld a, [ty_rate]                 ; typewriter text: the first letter, then the rest
             and a
             jr z, .at
@@ -1289,3 +1287,18 @@ ov_hide:    ld a, [tk_ov]
             ld [f_ovr], a
             call fld_redraw
             jp fld_spr_fd                   ; (people behind it shown again)
+
+; -> ty_rate = Config's Text Speed in letters a second (0: at once); stored 0 Normal, 1 Fast, 2 Faster,
+; 3 Instant, 4 Slow (zero: the default)
+ty_speed:   ld a, [CF_TSPD]
+            cp 5
+            jr c, .k
+            xor a
+.k:         ld e, a
+            ld d, 0
+            ld hl, .t
+            add hl, de
+            ld a, [hl]
+            ld [ty_rate], a                 ; (moved from vwf.s: its bank was full)
+            ret
+.t:         db 21, 32, 60, 0, 12
