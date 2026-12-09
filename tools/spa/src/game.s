@@ -334,6 +334,19 @@ samp_isr:   push af
             push af
             push de
             push bc
+#if T_SAMP6
+            ld a, 6                         ; (--samp6: WRAM 6 $D600-$DBFF, the pointer at $DCFE: a boss level)
+            ldh [rSVBK], a
+            ld hl, $DCFE
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, h
+            sub $D6
+            cp $06
+            jr c, .k
+            ld hl, $D600
+#else
             ld a, 7
             ldh [rSVBK], a
             ld hl, $DFF0
@@ -345,6 +358,7 @@ samp_isr:   push af
             cp $0B
             jr c, .k
             ld hl, $D400
+#endif
 .k:         ld d, h
             ld e, l
             ld hl, sp + 10
@@ -367,9 +381,15 @@ samp_isr:   push af
             ld [de], a
             inc de
             ld a, e
+#if T_SAMP6
+            ld [$DCFE], a
+            ld a, d
+            ld [$DCFF], a
+#else
             ld [$DFF0], a
             ld a, d
             ld [$DFF1], a
+#endif
             pop bc
             pop de
             pop af

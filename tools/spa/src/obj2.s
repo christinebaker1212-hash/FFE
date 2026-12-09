@@ -1359,7 +1359,11 @@ pal_add:    ld [pa_s], a
             ld l, a
             ld a, [pa_id + 1]
             ld h, a
-            ld b, 4                         ; the id already loaded?
+            call pal_son                    ; (colours equal to one of Sonic's palettes: his, no slot taken)
+            jr nc, .ns
+            pop hl
+            jr .bw
+.ns:        ld b, 4                         ; the id already loaded?
             ld de, pal_ids
 .f:         ld a, [de]
             cp l
@@ -1386,7 +1390,7 @@ pal_add:    ld [pa_s], a
             jr nz, .g
             call pal_near                   ; (none free: the loaded palette nearest in colour,
             pop hl                          ;   borrowed: bit 7, so pal_rem leaves its owners alone)
-            or $80
+.bw:        or $80
             ld [hl], a
             ld c, a
             ldh a, [oz]
@@ -2665,6 +2669,9 @@ section wram, $C0EE                 ; (after game.s's opt_apo)
 pn_c:       ds 6
 pn_best:    ds 1
 pn_s:       ds 1
+
+section wram, $C0FD                 ; (after spr.s's sp_rc)
+pn_x:       ds 1                            ; (objs.s pal_mkf: the slot pal_near2 leaves out, + 1; 0 none)
 
 section wram, $C6DB                 ; (after ospr.s's variables)
 an_rec:     ds 1                            ; (an_keep: the sprite commands noted this step; $FF: not kept)

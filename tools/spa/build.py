@@ -798,6 +798,20 @@ def ram_check(src):
         raise SystemExit('RAM overlap: ' + '; '.join(bad))
 
 
+def son_pals(rom):
+    """the object palette ids whose colours are one of Sonic's GBC OBJ palettes 0-3 (obj2.s pal_add uses his: the
+    four shared ones are few): id low, high, palette; then $FF $FF"""
+    sp = [list(p) for p in sonic.obj_palettes(rom)]
+    out = bytearray()
+    for pid in range(1024):
+        if 0x03C748 + 6 * pid + 6 > len(rom.b):         # (PALCOLL)
+            break
+        p = list(rom.palette(pid))
+        if p in sp:
+            out += bytes([pid & 255, pid >> 8, sp.index(p)])
+    return bytes(out) + b'\xff\xff'
+
+
 def bank_check(src):
     """Code in a ROM bank of its own must not call a fixed-bank routine that returns with another bank mapped (the
     original's data, a block, the sprite collection): the return would land in that bank. Such calls go through
@@ -865,7 +879,7 @@ def main():
         d[14:16] = bytes([x & 255, x >> 8])
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
-    flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a,
+    flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
                   for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s'))
@@ -892,9 +906,9 @@ def main():
     nxt += len(chunks)
     lol = [rom.u32(LVLOBJLIST + 4 * i) for i in (range(first, first + 1) if only else range(13))]
     syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
-            'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
+            'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST, 'SON_PALS': son_pals(rom),
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
+            'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
@@ -996,6 +1010,8 @@ def main():
     open(out, 'wb').write(data)
     n = r.labels['rsram_end'] - r.labels['rsram']                 # the act results' RAM code (res.s RS_RAM: up to
     assert n <= 0x300, 'res.s rsram: %d bytes, over 768' % n      #   $DB00, RS_SLL)
+    n = r.labels['rspq_end'] - r.labels['rspq']                   # (res.s RS_PQ: $DCA0 up to RS_RUN)
+    assert n <= 0x60, 'res.s rspq: %d bytes, over 96' % n
     open(os.path.splitext(out)[0] + '.sym', 'w').write(r.sym_file())
     open(os.path.splitext(out)[0] + '.ram', 'w').write(''.join(     # (the RAM labels: tests, gap checks)
         '%04x %s\n' % (a, n) for a, n in sorted((a, n) for n, a in r.labels.items() if n not in r.label_bank)))

@@ -994,7 +994,15 @@ ngp_3CE40E: ld e, $10
 .w30:       ld a, $40
             call ozf
             dec [hl]
+            jr z, .w0
+            ld a, [hl]                      ; (the results' copies made ahead: res.s rs_prep)
+            cp 20
             jr nz, .draw
+            ld hl, rs_prep
+            ld a, CARDB
+            call far_call
+            jr .draw
+.w0:
             ld hl, .face
             ld a, OBJB
             call obj_setprg
@@ -2559,13 +2567,142 @@ an_note_b:  ld a, [an_rec]
 
 ; ---- pal_near's search (obj2.s; here for the fixed bank's room): the wanted palette's colours in pn_c -> A =
 ; the loaded palette nearest in colour (4-7)
+; ---- pal_mkf: palette id DE for the current object, with every shared slot taken (the results' ACT and
+; digits, which the NGPC shows in their colours at once): the slot with the fewest owners (not the object's
+; own; the last of equals) is handed over: its owners take the loaded palette nearest to it, borrowed (bit 7,
+; as pal_add's), and its count goes to 0, so pal_add loads the id there
+pal_mkf:    ld h, d
+            ld l, e
+            call pal_son
+            ret c
+            ld b, 4
+            ld hl, pal_ids
+.f:         ld a, [hl+]
+            cp e
+            jr nz, .n1
+            ld a, [hl]
+            cp d
+            ret z                           ; (loaded)
+.n1:        inc hl
+            ld a, [hl+]
+            and a
+            ret z                           ; (a free one)
+            dec b
+            jr nz, .f
+            ld a, 4
+            ldh [rSVBK], a
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld d, a
+            ld e, [hl]                      ; (D, E: the object's own)
+            ld hl, pal_ids + 2
+            ld bc, $FFFF                    ; B: the fewest, C: its slot
+            ld a, 4
+            ld [pn_s], a                    ; (pn_s: GBC palette 4 + the slot looked at)
+.v:         ld a, [pn_s]
+            cp d
+            jr z, .vn
+            cp e
+            jr z, .vn
+            ld a, [hl]
+            cp b
+            jr z, .t
+            jr nc, .vn
+.t:         ld b, a
+            ld a, [pn_s]
+            sub 4
+            ld c, a
+.vn:        inc hl
+            inc hl
+            inc hl
+            ld a, [pn_s]
+            inc a
+            ld [pn_s], a
+            cp 8
+            jr nz, .v
+            ld a, c
+            cp 4
+            ret nc                          ; (all the object's own)
+            add a, a                        ; its colours -> pn_c
+            add a, a
+            add a, a
+            add a, low(pal_buf) + 2
+            ld l, a
+            ld a, high(pal_buf)
+            adc 0
+            ld h, a
+            ld de, pn_c
+            ld b, 6
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld a, c
+            inc a
+            ld [pn_x], a
+            push bc
+            call pal_near2
+            pop bc
+            or $80
+            ld e, a                         ; E: the owners' new palette
+            xor a
+            ld [pn_x], a
+            ld a, c
+            add a, 4
+            ld d, a                         ; D: the slot's GBC palette
+            ld hl, OBJS + $26
+            ld b, NOBJ
+.o:         ld a, [hl]
+            and $7F
+            cp d
+            jr nz, .o1
+            ld [hl], e
+.o1:        inc l
+            ld a, [hl]
+            and $7F
+            cp d
+            jr nz, .o2
+            ld [hl], e
+.o2:        inc l
+            ld a, [hl]
+            and $7F
+            cp d
+            jr nz, .o3
+            ld [hl], e
+.o3:        ld a, l
+            add a, $80 - 2
+            ld l, a
+            jr nc, .o4
+            inc h
+.o4:        dec b
+            jr nz, .o
+            ld a, c                         ; its count 0
+            add a, a
+            add a, c
+            add a, low(pal_ids) + 2
+            ld l, a
+            ld a, high(pal_ids)
+            adc 0
+            ld h, a
+            ld [hl], 0
+            ret
+
 pal_near2:
             ld a, $FF
             ld [pn_best], a
             ld a, 4
             ld [pn_s], a
             ld b, 0                         ; B: the slot (0-3)
-.s:         ld a, b
+.s:         ld a, [pn_x]                    ; (pal_mkf: one left out, its number + 1)
+            dec a
+            cp b
+            jr z, .n
+            ld a, b
             add a, a
             add a, a
             add a, a

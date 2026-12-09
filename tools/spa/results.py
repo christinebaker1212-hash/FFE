@@ -293,7 +293,10 @@ class Results:
                 t = list(sg[3]) + [sg[3][-1]] * (2 - len(sg[3])) if sg[3] else []
                 best = min(combinations(cand, n), key=lambda s: sum(w * min(dist0(c, x) for x in s + tuple(t))
                                                                      for c, w in h.items()))
-                sg[2] = list(best) + t
+                use = Counter()                 # (the most used first: colour 0, which a sprite behind covers,
+                for c, w in h.items():          #   res.s rs_sbx: Sonic between the letters)
+                    use[min(best, key=lambda x: dist0(c, x))] += w
+                sg[2] = sorted(best, key=lambda x: -use[x]) + t
                 err += sum(w * min(dist0(c, x) for x in sg[2]) for c, w in h.items())
         self.segs = segs
         return err
@@ -430,8 +433,16 @@ def signpost(rom, lvlobjlist, index):
     return None
 
 
+# the capsule acts' cameras at the results (measured in play: DoActClear's X, the boss arena's Y, which the
+# one-way camera keeps while Sonic stands on the capsule; levels 3 and 5 when their bosses are in)
+CAP_CAMS = {1: (5920, 550)}
+
+
 def end_camera(rom, L, lvlobjlist, index):
     """the camera the act ends at (sign_end: the left limit = width - 224; Y where the signpost leaves it)"""
+    if index in CAP_CAMS:
+        assert CAP_CAMS[index][0] == L.lv['size_x'] * 32 - 224
+        return CAP_CAMS[index]
     s = signpost(rom, lvlobjlist, index)
     if s is None or index not in RES_LEVELS:
         return None
@@ -487,8 +498,8 @@ def pack(rom, L, index, lvlobjlist):
     id, the act sprite's script); $4010 the bands (TCard_BandsIn: the first line, then delay, speed, X, lines);
     $4040 the line events (EV_LEN bytes: line - 1, kind (0 colours: then the palettes written (bit 0 P, bit 1
     Q), P's BCPS and 4 colours, Q's; 1 the attributes' copy, 2 the HUD's bottom, $FF the end)); $4200 the
-    states (10 bytes: tiles' bank, address, uploads, their pool numbers' address, cells' address, cells); then
-    the lists (cells: row | $80 for Q, column, pool number)"""
+    states (10 bytes: tiles' bank, address, uploads, their pool numbers' address, cells' address, the level's
+    cells back); then the lists (cells: P's new ones, Q's, the level's back: see below)"""
     cam = end_camera(rom, L, lvlobjlist, index)
     o = TCARD_PTS - ROM_BASE
     pl = p24(rom, o)
@@ -580,20 +591,24 @@ def pack(rom, L, index, lvlobjlist):
         return k, 0x4000 + a
     lists, prev, ncl = [], {}, []
     for k, st in enumerate(sts):                # (the lists in bank 0: res.s reads them from there)
-        cl = bytearray()                        # the cells that change from the state before (res.s rs_pic: never
-        now = {(r, c): (X, slot) for (r, c), X, slot in st['cells']}   # skipped): new ones, and the level's
-        for (r, c) in sorted(set(now) | set(prev)):                   # cells back: the mirror cell at the
-            off = ((cy >> 3) + r & 31) * 32 + ((cx >> 3) + c & 31)     # record's camera (bits 8-9; 15: Q, 14:
-            if (r, c) not in now:                                      # the level's), the pool number / the
-                i = (r - rt) * 21 + c                                  # level's cell (res.s RS_SAVE)
+        # the cells that change from the state before (res.s rs_picd: never skipped), the mirror cell at the
+        # record's camera: P's new ones (offset low, its page + 1, pool number; then a 0 page), Q's the same
+        # (res.s rspq), then the level's cells back (offset low, page | $40, the level's cell: res.s RS_SAVE)
+        now = {(r, c): (X, slot) for (r, c), X, slot in st['cells']}
+        grp = {'P': bytearray(), 'Q': bytearray(), 'L': bytearray()}
+        for (r, c) in sorted(set(now) | set(prev)):
+            off = ((cy >> 3) + r & 31) * 32 + ((cx >> 3) + c & 31)
+            if (r, c) not in now:
+                i = (r - rt) * 21 + c
                 assert 0 <= i < 256 and c < 21, 'results: a level cell past the saved rows'
-                cl += bytes([off & 255, off >> 8 | 0x40, i])
+                grp['L'] += bytes([off & 255, off >> 8 | 0x40, i])
             elif prev.get((r, c)) != now[(r, c)]:
                 X, slot = now[(r, c)]
-                cl += bytes([off & 255, off >> 8 | (0x80 if X == 'Q' else 0), slot])
+                grp[X] += bytes([off & 255, (off >> 8) + 1, slot])
         prev = now
-        assert len(cl) // 3 <= 255, 'results: a picture of more than 255 changed cells'
-        ncl.append(len(cl) // 3)
+        cl = grp['P'] + bytes(2) + grp['Q'] + bytes(2) + grp['L']
+        assert len(grp['L']) // 3 <= 255, 'results: a picture of more than 255 level cells back'
+        ncl.append(len(grp['L']) // 3)
         ub, ua = put(bytes(s for s, _ in st['ups']))
         cb, ca = put(bytes(cl))
         assert ub == 0 and cb == 0, 'results: the lists past bank 0'

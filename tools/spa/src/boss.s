@@ -1975,8 +1975,15 @@ cap_free:   call o_anim
             call cap_rnd
 .w:         ld a, $40
             call odec
+            jr z, .end
+            ld a, [hl]                      ; (the results' copies made ahead: res.s rs_prep)
+            cp 20
             jp nz, cap_solid
-            ld a, 3                         ; SetClearPose
+            ld hl, rs_prep
+            ld a, CARDB
+            call far_call
+            jp cap_solid
+.end:       ld a, 3                         ; SetClearPose
             ld [lvl_state], a
             ld hl, $24                      ; (Act Clear)
             call snd_play

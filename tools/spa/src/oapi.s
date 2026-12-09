@@ -885,6 +885,28 @@ dma_wait:   ldh a, [rHDMA5]
             jr nz, dma_wait
             ret
 
+; palette id HL equal in colour to one of Sonic's GBC OBJ palettes 0-3 (build.py son_pals) -> A that palette, carry
+pal_son:    ld de, son_pals
+.l:         ld a, [de]
+            inc de
+            ld b, a
+            ld a, [de]
+            inc de
+            cp $FF
+            ret z
+            cp h
+            ld a, [de]
+            inc de
+            jr nz, .l
+            ld c, a
+            ld a, b
+            cp l
+            jr nz, .l
+            ld a, c
+            scf
+            ret
+son_pals:   incbin_bytes SON_PALS
+
 oapi_end:
 
 section wram, $C200
