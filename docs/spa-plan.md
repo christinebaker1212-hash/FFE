@@ -582,6 +582,10 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
     readiness checked, and drawn in the step before) instead of nothing; the frame pre-pass runs from the last
     request (Sonic, his shadow and the counter's frames first in the V-Blank's uploads). The counter's digit had
     blinked out for a step at most count changes.
+  - Sprite limits (30 requests, 40 OAM entries): with ~30 bombs in view (stage 2 on) the stage's objects kept 7
+    requests free for the counter, Sonic and his shadow; past 23 the farthest (lowest depth key) are dropped first
+    (`ssp_prune`). Sonic and the counter had vanished for ~30 frames in stage 2's bomb fields.
+  - Fixed: the special stage's variables' clear wiped the stage number (`ss_stg`): every special stage was stage 1's.
   - Steps a frame late catch up (the next one starts at once while it is lighter); later by 2 frames: from now.
   - Fixed: the V-Blank's DMA could run into the visible lines when the V-Blank began late (it now starts a piece
     only in lines 144-150; pieces started in 151-152 were found to end in line 0's drawing); an attribute address that lost its carry.

@@ -51,8 +51,8 @@ ss_run:     xor a
             ld de, SSRDRAM
             ld bc, ss_rd4_end - ss_rd4
             call memcpy
-            ld hl, SSV                      ; the variables
-            ld bc, ssv_end - SSV
+            ld hl, SSV + 1                  ; the variables (the stage kept)
+            ld bc, ssv_end - SSV - 1
             call memclr
             ld hl, OAMBUF
             ld bc, 160
@@ -1309,7 +1309,7 @@ ss_go:      ds 1                            ; DoSpecialStage: the act's end goes
 
 section wram, $CE00
 SSV:
-ss_stg:     ds 1                            ; the stage (0-7), its palette set
+ss_stg:     ds 1                            ; the stage (0-7), its palette set (first: not cleared at the start)
 ss_set:     ds 1
 ss_st:      ds 1                            ; SpcStg's state (SS_*)
 ss_t:       ds 1                            ; its count

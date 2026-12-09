@@ -25,8 +25,8 @@ SON        = OBJS                   ; Sonic
 SHD        = OBJS + $80             ; his shadow
 SSPFC      = $D000                  ; (WRAM 4: the level's object flags, cleared at each level's start) the
 SSPOW      = SSPFC + $80            ; (WRAM 4) the step's requests' makers (their object's slot: ss_rq0, ssp_draw;
-SSPLK      = SSPFC + $A0            ;   the counter's digits and ring 28-33), then by maker the last frame drawn:
-SSPLM      = SSPFC + $C8            ;   its key's low byte, its entry (ssq: shown a step more while the new one waits)
+SSPLK      = SSPFC + $A0            ;   the counter's digits and ring 28-33), then by maker its last ready frame: the
+SSPLM      = SSPFC + $C8            ;   step (fc_tick), the entry (ssq: shown a step more while the new one waits)
                                     ;   pre-pass's sprite and entry per request position (4 bytes each)
 SSQRAM     = $C500                  ; (ssq's copy: the level's work RAM, cleared at each load; IDBUF, HBL)
 
@@ -183,7 +183,86 @@ ssp_objs:   ld a, 4
             ldh [rSVBK], a
             ld hl, ssl_a
             call ss_runl
+            call ssp_prune
             jp ssp_cnt
+
+; the stage's objects keep SSP_RES requests free for the counter, Sonic and his shadow: past that
+; the farthest (lowest key) go first, the last request moved into its place (key, sprite, maker)
+SSP_RES    = 7
+ssp_prune:  ld a, 4
+            ldh [rSVBK], a
+.again:     ld a, [sprq_n]
+            cp SPRQ_MAX - SSP_RES + 1
+            ret c
+            ld b, a                         ; (find the lowest key: C its index)
+            ld hl, ssp_key
+            ld de, $FFFF
+            ld c, 0
+            ld a, 0
+.f:         push af
+            ld a, [hl+]
+            sub e
+            ld a, [hl]
+            sbc a, d
+            jr nc, .nl
+            dec l
+            ld e, [hl]
+            inc l
+            ld d, [hl]
+            pop af
+            ld c, a
+            push af
+.nl:        inc l
+            pop af
+            inc a
+            cp b
+            jr c, .f
+            dec b                           ; (B: the last; C: the lowest)
+            ld a, b
+            ld [sprq_n], a
+            cp c
+            jr z, .again
+            ld a, b                         ; key
+            add a, a
+            ld l, a
+            ld h, high(ssp_key)
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a
+            ld a, c
+            add a, a
+            ld l, a
+            ld [hl], e
+            inc l
+            ld [hl], d
+            ld a, b                         ; maker
+            add a, low(SSPOW)
+            ld l, a
+            ld h, high(SSPOW)
+            ld e, [hl]
+            ld a, c
+            add a, low(SSPOW)
+            ld l, a
+            ld [hl], e
+            ld a, b                         ; sprite (8 bytes)
+            add a, a
+            add a, a
+            add a, a
+            ld e, a
+            ld d, high(SPRQ)
+            ld a, c
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            ld b, 8
+.c:         ld a, [de]
+            inc e
+            ld [hl+], a
+            dec b
+            jr nz, .c
+            jr .again
 
 ssp_son:    ld a, 4
             ldh [rSVBK], a
@@ -271,7 +350,26 @@ ssp_son:    ld a, 4
             ld d, high(ssp_fe)
             ld a, c
             ld [de], a
-            pop bc
+            inc c                           ; (ready: the maker's frame and the step, SSPLM / SSPLK, for ssq's
+            jr z, .nr                       ;   fallback)
+            dec c
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, e
+            sub low(ssp_fe) - low(SSPOW)
+            ld e, a
+            ld d, high(SSPOW)
+            ld a, [de]
+            add a, low(SSPLM)
+            ld e, a
+            ld a, c
+            ld [de], a
+            ld a, e
+            sub SSPLM - SSPLK
+            ld e, a
+            ldh a, [fc_tick]
+            ld [de], a
+.nr:        pop bc
             ld a, l
             sub 8
             ld l, a
@@ -1543,10 +1641,7 @@ ssq:        ld de, OAMBUF
             jr nc, .got
             call ssq_fb                     ; (still not up: the maker's frame of the step before, a step more)
             jr c, .off
-.got:       ld c, a
-            call ssq_rec
-            ld a, c
-            pop de
+.got:       pop de
             call SSQRAM                     ; (ssc)
             jr .nx
 .off:       ld a, 1
@@ -1559,28 +1654,8 @@ ssq:        ld de, OAMBUF
             ld a, [hl]
             jr .q
 
-; request ssq_i's maker drew frame C (WRAM 6 mapped; kept)
-ssq_rec:    ld a, c
-            call fc_ent
-            ld b, [hl]
-            ld a, 4
-            ldh [rSVBK], a
-            ld a, [ssq_i]
-            add a, low(SSPOW)
-            ld l, a
-            ld h, high(SSPOW)
-            ld a, [hl]
-            add a, low(SSPLK)
-            ld l, a
-            ld [hl], b
-            add a, SSPLM - SSPLK
-            ld l, a
-            ld [hl], c
-            ld a, 6
-            ldh [rSVBK], a
-            ret
-; request ssq_i's maker's last frame -> A (carry: none, or no longer its: another key, not ready, not drawn in the
-; step before); stamped
+; request ssq_i's maker's last frame -> A (carry: none, or not from the step before or this one: it may be another
+; sprite's now; not ready); stamped
 ssq_fb:     ld a, 4
             ldh [rSVBK], a
             ld a, [ssq_i]
@@ -1590,21 +1665,24 @@ ssq_fb:     ld a, 4
             ld a, [hl]
             add a, low(SSPLK)
             ld l, a
-            ld b, [hl]
+            ldh a, [fc_tick]
+            sub [hl]
+            ld b, a
+            ld a, l
             add a, SSPLM - SSPLK
             ld l, a
             ld c, [hl]
             ld a, 6
             ldh [rSVBK], a
+            ld a, b
+            cp 2
+            ccf
+            ret c
             ld a, c
             cp FC_N
             ccf
             ret c
             call fc_ent
-            ld a, [hl]
-            cp b
-            scf
-            ret nz
             inc l
             inc l
             inc l
@@ -1612,11 +1690,6 @@ ssq_fb:     ld a, 4
             scf
             ret z
             inc l
-            ldh a, [fc_tick]
-            sub [hl]
-            cp 2
-            ccf
-            ret c
             ldh a, [fc_tick]
             ld [hl], a
             ld a, c
