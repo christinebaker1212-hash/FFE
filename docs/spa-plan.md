@@ -451,7 +451,7 @@ sprite), the zone's name and ZONE slide in, ACT (sprites) arrives, the level fad
   HUD_TMP); the zero-rings flash and the ring icon follow GlobalTimer (g_timer) as the original's.
 - Checked against the original frame by frame (NSI 1): white to fade start 98 frames in both; HUD at the same
   step; with right held from START, Sonic's X identical from the play's start. Known: the level's load behind
-  black takes ~30 frames for the original's 7 (the card starts that much later); the slide-out is 1-3 frames
+  white takes 9 frames with the display off for the original's 4 black (the card starts ~14 frames later); the slide-out is 1-3 frames
   later than the original's, which catches up after a slow step there. Sky Chase / Last Utopia: no HUD until
   Tails's plane / the Knuckles fight (not in the port yet). All 13 levels and star-post restarts (both camera
   sides) run with the card; lag 0 at every card, VRAM checker 0.
@@ -498,14 +498,18 @@ As the NGPC (Game_InLevel, CheckTimeOver, Game_GetOverTxt), checked frame by fra
   (y $4C); A / B skips (sound 0). Then the global fade (`fd_step`) and the restart / title.
 - The words are sprites from the owner's ROM: TIME OVER as one sprite cut freely into cells (sonic.py
   `FREE_CUT`), GAME OVER split at build time into GAME and OVER (`synth_sprites`) so each slides as on the NGPC.
-- Loads behind white with the display on (Game_LoadLvl's MakeScreenWhite), not black.
+- Loads behind white (Game_LoadLvl's MakeScreenWhite), not black: the Color shows white with the display off, so
+  the load turns it off in a V-Blank (bgc.s `lv_white`, an H-Blank copy stopped first) and runs at full speed:
+  the RAM clears (`lv_clr`, memclr 8 bytes a pass), the map's tiles copied once (view.s `fl_tiles`, not a GDMA per
+  row), then the display on with the first step.
 - The clock flashes red from 9:00 (DoHUD_Main: LevelTime >= 16200, Time Over on, GlobalTimer bit 4): red digits
   and colon in the HUD's palette $20 (objs.s `hud_trd`).
 - Object palettes with the same colours share a GBC slot (build.py `pal_canon`, bank 2 $7800): the red clock
   no longer borrowed a slot and showed yellow.
 - orig.py sets the port's GlobalTimer to the original's after the start (the flashes and cycles keep step).
-Lag 0 and 0 VRAM / OAM violations on all 13 levels' bot minute. Known: the port's load takes ~35 frames for the
-NGPC's 2-7.
+Lag 0 and 0 VRAM / OAM violations on all 13 levels' bot minute. The load: 9 frames with the display off (was ~35
+with it on) for the NGPC's 4 black frames. Known: the card's Sonic shows ~14 frames later than on the NGPC after a
+reload (white 305-323 for the NGPC's 306-309: the load, then the card's objects made over the first steps).
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

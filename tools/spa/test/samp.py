@@ -1,4 +1,4 @@
-"""Where the time goes, from a --samp build (src/main.s samp_isr: the timer samples the program counter every
+"""Where the time goes, from a --samp build (src/bgc.s samp_isr, from main.s samp_vec: the timer samples the program counter every
 2000 M-cycles into WRAM 7 $D400-$DEFF): the bot's FRAMES frames on level LV, the samples by routine (and by local
 label with --loc); --in NAME: only the samples taken with routine NAME (a top-level label) on... the samples whose
 own routine is NAME.

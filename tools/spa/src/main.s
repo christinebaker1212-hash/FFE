@@ -34,6 +34,21 @@ prof_o0:    dec l                           ; (HL = base + 1)
             ld [po_t], a
             ret
 #endif
+#if T_SAMP
+section bank 0, $0000                       ; (not with --prof: it uses $0000 too)
+samp_vec:   push af                         ; (test builds: the sampler, bgc.s samp_isr in bank 2)
+            ld a, 2
+            ld [MBC5_BANKL], a
+            xor a
+            ld [MBC5_BANKH], a
+            call samp_isr
+            ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
+            ldh a, [cur_rb]
+            ld [MBC5_BANKL], a
+            pop af
+            reti
+#endif
 section bank 0, $0040
             jp vbl_vec                      ; (RAM: jp vbl_isr / jp stat_isr, or a screen's per-line
 ; the title card's line interrupt's way out (card.s cdisr runs in WRAM 2: the WRAM bank it found is
@@ -46,7 +61,7 @@ section bank 0, $0048                       ;   palette program: scr.s vec_init,
             jp stat_vec
 section bank 0, $0050
 #if T_SAMP
-            jp samp_isr
+            jp samp_vec
 #endif
 ; ---- the boss (boss.s, bow.s; bo_v bit 0: its map composited into the background): the step's
 ; overlay (BOW_BUILD, WRAM 7) and a map copy every step. The copy shows a V-Blank later (the flip, vbl_isr),
@@ -155,6 +170,17 @@ half8:      ld b, a
 .j:         xor a
             ld b, a
             ret
+; (oapi.s, here for room) the object's word at offset A -> HL (BC, DE kept)
+og16:       ld l, a
+            ldh a, [oz]
+            or l
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ret
 section bank 0, $0100
             nop
             jp start
@@ -225,12 +251,43 @@ clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
             jr nz, .h
             ret
 
-memclr:     xor a
+memclr:     push de                         ; (HL, BC bytes: 8 a pass; DE kept)
+            ld e, c
+            ld a, c
+            and 7
+            jr z, .b
+            ld d, a
+            xor a
+.o:         ld [hl+], a
+            dec d
+            jr nz, .o
+.b:         srl b
+            rr e
+            srl b
+            rr e
+            srl b
+            rr e
+            ld a, e
+            or b
+            jr z, .x
+            ld a, e
+            and a
+            jr z, .s
+            inc b
+.s:         xor a
+.l:         ld [hl+], a
             ld [hl+], a
-            dec bc
-            ld a, b
-            or c
-            jr nz, memclr
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            dec e
+            jr nz, .l
+            dec b
+            jr nz, .l
+.x:         pop de
             ret
 memcpy:     ld a, [hl+]
             ld [de], a

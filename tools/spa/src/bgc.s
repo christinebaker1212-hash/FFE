@@ -563,6 +563,103 @@ lv_set:     ld a, [lp_x]                    ; (the player's start, for plr_init:
             ld [bgm_cnt], a                 ; (ResetLvlCntrs)
             ld [bgm_lock], a
             ret
+; ---- a level's load: first white palettes (the original's load behind white, MakeScreenWhite, which its title
+; card starts from) and no sprites, in a V-Blank, then the display off (a Game Boy Color shows white): the tiles and
+; the map at full speed (lv_flush: flush_all); with the display on, in V-Blanks (lv_flush, lv_vbl)
+lv_white:   ldh a, [rLCDC]
+            bit 7, a
+            ret z
+            call lv_vbl
+            ld a, $80
+            ldh [rBCPS], a
+            ldh [rOCPS], a
+            ld a, $FF
+            ld b, 64
+.p:         ldh [rBCPD], a
+            ldh [rOCPD], a
+            dec b
+            jr nz, .p
+            ld hl, OAMBUF
+            ld bc, 160
+            call memclr
+            call hram_dma
+            ldh a, [rHDMA5]                 ; then the display off (white too: the load at full speed), in a
+            bit 7, a                        ;   V-Blank (lcd_off), an H-Blank copy stopped first
+            jr nz, .o
+            xor a
+            ldh [rHDMA5], a
+.o:         jp lcd_off
+#if T_SAMP
+; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
+; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
+samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped this bank)
+            ldh a, [rSVBK]
+            push af
+            push de
+            push bc
+#if T_SAMP6
+            ld a, 6                         ; (--samp6: WRAM 6 $D600-$DBFF, the pointer at $DCFE: a boss level)
+            ldh [rSVBK], a
+            ld hl, $DCFE
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, h
+            sub $D6
+            cp $06
+            jr c, .k
+            ld hl, $D600
+#else
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, $DFF0
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, h
+            sub $D4
+            cp $0B
+            jr c, .k
+            ld hl, $D400
+#endif
+.k:         ld d, h
+            ld e, l
+            ld hl, sp + 12
+            ld b, 4
+.c:         ld a, [hl+]                     ; (PC, then the stack word above; then the object running)
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ldh a, [oi]                     ; (NOBJ outside the object loop)
+            ld [de], a
+            inc de
+            ldh a, [SAMP_SG]                ; (the step's stage)
+            ld [de], a
+            inc de
+            ldh a, [cur_rb]
+            ld [de], a
+            inc de
+            ldh a, [rLY]
+            ld [de], a
+            inc de
+            ld a, e
+#if T_SAMP6
+            ld [$DCFE], a
+            ld a, d
+            ld [$DCFF], a
+#else
+            ld [$DFF0], a
+            ld a, d
+            ld [$DFF1], a
+#endif
+            pop bc
+            pop de
+            pop af
+            ldh [rSVBK], a
+            pop hl
+            ret
+#endif
 bgc_end:
 
 section wram, $C160                 ; (the level's RAM, cleared at each load: a gap after obj2.s's variables)

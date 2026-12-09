@@ -244,6 +244,8 @@ work remaining, scope and plan. Commit and push it with the work.
   13 levels. Then: the camera after an act checked against the NGPC (stops at the signpost, Sonic held at the
   screen's edge: identical); the next step's player stage ahead as a coroutine stopped by the V-Blank (game.s
   co_*), `sc_late` in a step's first frame too (docs/spa-plan.md "Work done ahead"). Next: demo, special stages.
+  Then: level loads with the display off behind white (9 frames for ~35; memclr unrolled, the map's tiles copied
+  once); the card's Sonic still ~14 frames later than the NGPC's after a reload. Next: demo, special stages.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

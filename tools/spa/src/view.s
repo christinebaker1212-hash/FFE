@@ -242,12 +242,12 @@ draw_all:   call cam_cells
             jr nz, .r
             ret
 
-; after a row of draw_all: with the display off, the tiles (and the map) at once; with it on (a level
-; loaded behind black), the queue kept short: emptied in the V-Blanks once it holds 128 (game.s lv_flush
+; after a row of draw_all: with the display off, the tiles at once (the map once, at the end: game.s
+; lv_flush); with it on, the queue kept short: emptied in the V-Blanks once it holds 128 (game.s lv_flush
 ; does the rest and the map)
 fl_rows:    ldh a, [rLCDC]
             bit 7, a
-            jp z, flush_all
+            jp z, fl_tiles
 .w:         ld a, [tq_n]
             cp 128
             ret c
@@ -1567,13 +1567,15 @@ blk_ptrc:   ld a, [bp_r]
 ; ---- the queues to VRAM: in the V-Blank while it lasts (flush), or all with the LCD off (flush_all)
 flush_all:  ld a, 1
             jr fl_go
+fl_tiles:   ld a, 2                         ; (LCD off: the tiles only, the map later)
+            jr fl_go
 flush:      xor a
 fl_go:      ldh [t_flall], a
             ld a, 3
             ldh [rSVBK], a
             ldh a, [t_flall]                ; (LCD off: the map mirror too, by DMA)
-            and a
-            jr z, .t0
+            dec a
+            jr nz, .t0
             call map_gdma
 .t0:        ld a, 3                         ; tiles: one DMA each from ROM
             ldh [rSVBK], a

@@ -28,8 +28,11 @@ level_new:  ld a, 1
 ; ---- the level cur_level, with the LCD off
 level_load: xor a
             ldh [$FF24], a                  ; (the sound held while loading: silent)
-            call lv_white                   ; (the display stays on, white: Game_LoadLvl's MakeScreenWhite)
-            ld a, 1                         ; V-Blank interrupt only while loading
+            ld hl, lv_white                 ; (white, then the display off: Game_LoadLvl's MakeScreenWhite;
+            ld a, 2                         ;   bgc.s)
+            call far_call
+            call samp_init                  ; V-Blank interrupt only while loading (test builds, --samp: the
+            ld a, 1 + T_SAMP * 4            ;   sampler too)
             ldh [rIE], a
             xor a
             ldh [rSTAT], a
@@ -400,78 +403,7 @@ co_long:    pop hl                          ; (too deep: it runs on)
             jp vbl_tail
 
 #if T_SAMP
-; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
-; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
-SAMP_SG    = $FFEE
-samp_isr:   push af
-            push hl
-            ldh a, [rSVBK]
-            push af
-            push de
-            push bc
-#if T_SAMP6
-            ld a, 6                         ; (--samp6: WRAM 6 $D600-$DBFF, the pointer at $DCFE: a boss level)
-            ldh [rSVBK], a
-            ld hl, $DCFE
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld a, h
-            sub $D6
-            cp $06
-            jr c, .k
-            ld hl, $D600
-#else
-            ld a, 7
-            ldh [rSVBK], a
-            ld hl, $DFF0
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld a, h
-            sub $D4
-            cp $0B
-            jr c, .k
-            ld hl, $D400
-#endif
-.k:         ld d, h
-            ld e, l
-            ld hl, sp + 10
-            ld b, 4
-.c:         ld a, [hl+]                     ; (PC, then the stack word above; then the object running)
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .c
-            ldh a, [oi]                     ; (NOBJ outside the object loop)
-            ld [de], a
-            inc de
-            ldh a, [SAMP_SG]                ; (the step's stage)
-            ld [de], a
-            inc de
-            ldh a, [cur_rb]
-            ld [de], a
-            inc de
-            ldh a, [rLY]
-            ld [de], a
-            inc de
-            ld a, e
-#if T_SAMP6
-            ld [$DCFE], a
-            ld a, d
-            ld [$DCFF], a
-#else
-            ld [$DFF0], a
-            ld a, d
-            ld [$DFF1], a
-#endif
-            pop bc
-            pop de
-            pop af
-            ldh [rSVBK], a
-            pop hl
-            pop af
-            reti
+SAMP_SG    = $FFEE                     ; (the step's stage with each sample: bgc.s samp_isr)
 samp_init:  ld a, T_SAMP
             and a
             ret z
@@ -774,26 +706,6 @@ lv_show:    dec a
             or 2
             ldh [rLCDC], a
             ret
-; ---- a level loaded with the display on (it goes off only at boot): first white palettes (the original's load
-; behind white, MakeScreenWhite, which its title card starts from) and no sprites, in a V-Blank; the tiles and the
-; map then in V-Blanks (lv_flush), the palettes too (lv_vbl)
-lv_white:   ldh a, [rLCDC]
-            bit 7, a
-            ret z
-            call lv_vbl
-            ld a, $80
-            ldh [rBCPS], a
-            ldh [rOCPS], a
-            ld a, $FF
-            ld b, 64
-.p:         ldh [rBCPD], a
-            ldh [rOCPD], a
-            dec b
-            jr nz, .p
-            ld hl, OAMBUF
-            ld bc, 160
-            call memclr
-            jp hram_dma
 ; the next V-Blank's start (the display on; at once when it is off)
 lv_vbl:     ldh a, [rLCDC]
             bit 7, a

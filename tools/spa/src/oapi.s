@@ -502,17 +502,7 @@ pb_u:       call pb_ld
             jr .l
 
 ; ---- small services for the object programs (any bank)
-; the object's word at offset A -> HL (BC, DE kept)
-og16:       ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ret
+; the object's word at offset A -> HL: og16 (main.s)
 ; the object's word at offset A <- DE (BC kept)
 os16:       ld l, a
             ldh a, [oz]
