@@ -25,6 +25,7 @@ LVSET = 0x39E1AB - 0x200000                     # sub_39E1AB: LD A, (XIZ+0Ch) / 
 PLAYER = 0x6708                                 # PlayerObject (the port's PL has the same offsets)
 CAMERA = 0x506C                                 # Plane2_PosX, Plane2_PosY (the port: obj.s scam_x, scam_y)
 LTIME = 0x67CC                                  # LevelTime: the level's steps (the port's lvl_time)
+GTIMER = 0x4000                                 # GlobalTimer: +1 a step, never reset (the port's g_timer)
 # the fields compared: name, offset, bytes
 FIELDS = [('flags', 0x0B, 1), ('angle', 0x10, 1), ('x.f', 0x11, 1), ('x', 0x12, 2), ('sprfl', 0x14, 1), ('y.f', 0x15, 1),
           ('y', 0x16, 2), ('gsp', 0x18, 2), ('xsp', 0x1A, 2), ('ysp', 0x1C, 2), ('move', 0x49, 1)]
@@ -211,6 +212,11 @@ if __name__ == '__main__':
     off = int(a[a.index('--off') + 1]) if '--off' in a else 0
     ob = [int(v) for v in a[a.index('--objs') + 1:a.index('--objs') + 4]] if '--objs' in a else None
     o, p = Orig(lv, t0), Port(rom, lv, t0 + off)
+    # GlobalTimer's phase (the speed shoes' count, the swinging platforms) depends on the time spent before the level:
+    # the port's set to the original's (the original counts it at a step's start, the port at its end, the port's
+    # start a step behind: the same number here)
+    gt = int.from_bytes(o.mem(GTIMER, 2), 'little')
+    p.e.P(0, p.R['g_timer'], '%02X%02X' % (gt & 255, gt >> 8))
     ims, bad = [], 0
     lo, lp = o.time(), p.time()
     for n, k in enumerate(keys):
