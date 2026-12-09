@@ -319,7 +319,10 @@ vbl_isr:    push af
             pop hl
             pop de
             pop bc
-.x:         ldh a, [cur_rbh]
+.x:         ld a, [co_st]                   ; (the next step's player stage running in the spare time:
+            dec a                           ;   stopped here, game.s co_susp)
+            jp z, co_susp
+vbl_tail:   ldh a, [cur_rbh]
             ld [MBC5_BANKH], a
             pop af
             reti

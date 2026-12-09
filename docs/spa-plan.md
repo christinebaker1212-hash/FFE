@@ -180,9 +180,19 @@ the owner's ROM byte for byte.
     the picture between (OAMMID, the scroll half way); the V-Blank in its middle (`vbl_isr`, `in_step`) shows
     the step itself. A step has two frames (about 308 lines of CPU); one that is not done by its second V-Blank
     costs a lag frame (`lag_n`, counted in `wait_vbl`).
-  - **Work done ahead** (`game.s pre_run`): with time left before the V-Blank, the next step's player stage runs
-    in this step's spare time (sized by its measured cost, `pl_cost`; `pres_snap` keeps the scroll the pending
-    picture needs). Not with a boss on. Tried and dropped: the next step's scroll lines ahead too (no lag
+  - **Work done ahead** (`game.s pre_run`): the next step's player stage runs in this step's spare time
+    (`pres_snap` keeps the scroll the pending picture needs). Not with a boss on. Since 2026-12-09 a coroutine:
+    begun with any time left before line 140 (`PRE_END`; during the act results only with room for a whole
+    stage, `PRE_RS`, as they draw in the spare time); if the V-Blank comes first, `vbl_isr` stops it (`co_susp`:
+    its part of the stack, SP to `co_msp`, about 26-60 bytes, kept in WRAM 6 `CO_BUF` $D180), the V-Blank work
+    goes on on time, and the step resumes it where the player stage runs (`co_resume`: copied back to the same
+    place; pre_run and game_loop call at the same depth). Before, it ran only when the whole stage (~70 lines)
+    fitted: after one long step the stage stayed inside every step while the load stayed high; now it moves back
+    to the spare time within a few steps. `sc_late` also checks in a step's first frame (a step has 298 lines
+    after its V-Blank work), SC_LN 32 (a column or row costs ~25 lines, 33 at the 90th percentile). Known
+    lag spots (hold right with jumps, NSI 1): x 555-597 (a column of new cells, 107 lines, with rings collected),
+    x ~3590 (rings scattered on a hit): the objects and the player stage near the limit there; the old build had
+    them too. Tried and dropped: the next step's scroll lines ahead too (no lag
     frame fewer on the routes; a line with many new tiles can take 45+ lines and run past the V-Blank).
   - **Scroll** (`view.s`): region 29 x 27 cells, margin 4; a late step may leave one line for the next
     (`sc_late`, SC_DEF); released lines' slot counts in spare time (`oq`).

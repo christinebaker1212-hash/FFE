@@ -71,9 +71,10 @@ sub16:      ld a, [hl]
 
 ; carry: the step would not end in time with the region's lines still to draw (C: this direction's, signed; B: the
 ; other direction's still to come): in its second frame, the line now + SC_LN a line to draw + SC_RES for what
-; follows (the sprites) past line 144; or later still. The drawn region may then lag SC_DEF line behind the
-; camera. Not more: the map shows a frame or two after it is drawn (map_copy, and after its tiles), and the
-; camera moves up to two cells a step; the margin is RM cells. C kept
+; follows (the sprites) past line 144 (in its first frame: past 298 lines from its start); or later still. The
+; drawn region may then lag SC_DEF line behind the camera. Not more: the map shows a frame or two after it is
+; drawn (map_copy, and after its tiles), and the camera moves up to two cells a step; the margin is RM cells.
+; C kept
 sc_late:    ldh a, [vbl_last]
             ld l, a
             ldh a, [vbl_cnt]
@@ -82,7 +83,7 @@ sc_late:    ldh a, [vbl_last]
             ccf
             ret c
             dec a
-            ret nz                          ; (the first frame: carry clear)
+            jr nz, .f1
             ldh a, [rLY]
             cp 144
             jr nc, .e                       ; (its V-Blank: early in the frame)
@@ -104,6 +105,26 @@ sc_late:    ldh a, [vbl_last]
             ccf
             ret
 .e:         and a
+            ret
+.f1:        ldh a, [rLY]                    ; the first frame: the line now + 154 (to the second) as above,
+            cp 144                          ;   against 298 (its V-Blank at the start: early)
+            jr nc, .e
+            sub 298 - 255
+            jr c, .e
+            ld l, a
+            ld a, c
+            bit 7, a
+            jr z, .fp
+            cpl
+            inc a
+.fp:        add a, b
+            ld b, a
+            ld a, SC_RES
+.fl:        add a, SC_LN
+            ret c
+            dec b
+            jr nz, .fl
+            add a, l
             ret
 ; the rows still to draw (|cy - dr0|, the low byte: few) -> B (C kept)
 sc_rows:    ld a, [cy]

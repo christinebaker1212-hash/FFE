@@ -2691,7 +2691,6 @@ an_ry:      ds 1
 section hram, $FF98
 an_tg:      ds 1                            ; (do_anim: the kept entry's kind)
 an_tf:      ds 1                            ; (do_anim .try: a kept case met with the other outcome)
-pl_cost:    ds 1                            ; (game.s plr_step: the player stage's lines last time)
 
 section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
 hb_r1:      ds 8

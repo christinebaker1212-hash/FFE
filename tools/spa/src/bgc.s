@@ -505,6 +505,64 @@ pal_canon:  ld a, [pa_id + 1]
 .son:       ld a, e
             scf
             ret
+; (game.s level_load) the level's RAM cleared: counters, hit box cache, work RAM, map mirror, tile queue
+lv_clr:
+            xor a
+            ld [ctr_a], a
+            ld [ctr_a + 1], a
+            ld [ctr_b], a
+            ld [ctr_b + 1], a
+            ld hl, HBC                      ; (the hit box cache: no keys)
+            ld bc, 128
+            call memclr
+            ld hl, $C100                    ; work RAM of the level: view, player, collision, sprites
+            ld bc, $0500
+            call memclr
+            ld hl, $C800                    ; the map mirror
+            ld bc, $0800
+            call memclr
+            ld a, 3                         ; the tile queue
+            ldh [rSVBK], a
+            ld hl, $D000
+            ld bc, $1000
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+; (game.s level_load, after the header) the player's start and the time from the star post, the width, the counters
+lv_set:     ld a, [lp_x]                    ; (the player's start, for plr_init: the star post)
+            ld [plr_start], a
+            ld a, [lp_x + 1]
+            ld [plr_start + 1], a
+            ld a, [lp_y]
+            ld [plr_start + 2], a
+            ld a, [lp_y + 1]
+            ld [plr_start + 3], a
+            ld a, [lp_time]                 ; the time from the star post
+            ld [lvl_time], a
+            ld a, [lp_time + 1]
+            ld [lvl_time + 1], a
+            ld a, [lv_sx]                   ; width in pixels
+            ld l, a
+            ld a, [lv_sx + 1]
+            ld h, a
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, l
+            ld [lv_w], a
+            ld a, h
+            ld [lv_w + 1], a
+            xor a
+            ld [death], a
+            ld [g_fade], a
+            ldh [fd_f], a
+            ld [lvl_state], a
+            ld [bgm_cnt], a                 ; (ResetLvlCntrs)
+            ld [bgm_lock], a
+            ret
 bgc_end:
 
 section wram, $C160                 ; (the level's RAM, cleared at each load: a gap after obj2.s's variables)

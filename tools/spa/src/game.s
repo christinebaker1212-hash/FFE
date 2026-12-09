@@ -34,27 +34,9 @@ level_load: xor a
             xor a
             ldh [rSTAT], a
             ldh [rVBK], a
-            xor a
-            ld [ctr_a], a
-            ld [ctr_a + 1], a
-            ld [ctr_b], a
-            ld [ctr_b + 1], a
-            ld hl, HBC                      ; (the hit box cache: no keys)
-            ld bc, 128
-            call memclr
-            ld hl, $C100                    ; work RAM of the level: view, player, collision, sprites
-            ld bc, $0500
-            call memclr
-            ld hl, $C800                    ; the map mirror
-            ld bc, $0800
-            call memclr
-            ld a, 3                         ; the tile queue
-            ldh [rSVBK], a
-            ld hl, $D000
-            ld bc, $1000
-            call memclr
-            ld a, 1
-            ldh [rSVBK], a
+            ld hl, lv_clr                   ; the level's RAM cleared (bgc.s)
+            ld a, 2
+            call far_call
             ld a, 1                         ; the level's header bank (bank 1 table)
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -101,38 +83,9 @@ level_load: xor a
             ld [lp_y], a
             ld a, [$4051]
             ld [lp_y + 1], a
-.lp:        ld a, [lp_x]                    ; (the player's start, for plr_init: the star post)
-            ld [plr_start], a
-            ld a, [lp_x + 1]
-            ld [plr_start + 1], a
-            ld a, [lp_y]
-            ld [plr_start + 2], a
-            ld a, [lp_y + 1]
-            ld [plr_start + 3], a
-            ld a, [lp_time]                 ; the time from the star post
-            ld [lvl_time], a
-            ld a, [lp_time + 1]
-            ld [lvl_time + 1], a
-            ld a, [lv_sx]                   ; width in pixels
-            ld l, a
-            ld a, [lv_sx + 1]
-            ld h, a
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld a, l
-            ld [lv_w], a
-            ld a, h
-            ld [lv_w + 1], a
-            xor a
-            ld [death], a
-            ld [g_fade], a
-            ldh [fd_f], a
-            ld [lvl_state], a
-            ld [bgm_cnt], a                 ; (ResetLvlCntrs)
-            ld [bgm_lock], a
+.lp:        ld hl, lv_set                   ; (bgc.s: the start, time, width, counters)
+            ld a, 2
+            call far_call
             call cells_init
             call bo_lvl                     ; (the boss's VRAM slots kept: main.s)
             call ring_init
@@ -218,8 +171,11 @@ game_loop:  call wait_vbl
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
             call prof_mk
-            ld a, [pre_f]                   ; the player's step: made already in the step before's spare time
-            and a                           ;   (pre_run), or now
+            ld a, [co_st]                   ; the player's step: begun in the step before's spare time and
+            cp 2                            ;   stopped by its V-Blank (co_susp): the rest now; made already
+            call z, co_resume               ;   (pre_run); or now
+            ld a, [pre_f]
+            and a
             call z, plr_step
             xor a
             ld [pre_f], a
@@ -295,54 +251,153 @@ game_loop:  call wait_vbl
             jp title_far
 ; the player's step (the pad, PlayerMain): no video memory work, nothing the pending picture reads but the
 ; scroll (main.s pres_scr: kept aside)
-plr_step:   ldh a, [rLY]
-            push af
-            call read_pad
+plr_step:   call read_pad
             call bank_plr
             call pad_ngp
             call plr_frame
-            call bank0x
-            pop bc                          ; (its lines -> pl_cost, for pre_run)
-            ldh a, [rLY]
-            sub b
-            jr nc, .k
-            add a, 154
-.k:         ldh [pl_cost], a
-            ret
-; a step that ended with time to its V-Blank (the last player stage's lines, PRE_MIN at least, and PRE_RES more;
-; a late step too: it waits for the V-Blank after): the next step's player stage now, in the time the step would
-; wait; the next step is that much shorter. Not in its own V-Blank's lines (on time: the V-Blank work now), and
-; not with a boss in the background (its picture follows the camera).
-PRE_MIN    = 44
-PRE_RES    = 16
+            jp bank0x
+; the next step's player stage in the step's spare time (pre_run), as a coroutine: begun with time left before
+; line PRE_END (or in a V-Blank not the step's own), and if the V-Blank comes first, vbl_isr stops it there
+; (co_susp: its part of the stack, from SP to co_msp, kept in WRAM 6 CO_BUF; the step's V-Blank work goes on
+; on time) and the step goes on with it where the player stage runs (co_resume: the stack copied back to the
+; same place; pre_run and game_loop call at the same depth). Not with a boss in the background (its picture
+; follows the camera).
+PRE_END    = 140
+PRE_RS     = 52
+CO_BUF     = $D180                          ; (WRAM 6, between the ring bitmap and ospr.s's FC_OWN0)
+CO_MAX     = 128
 pre_run:    ldh a, [bo_v]
             and a
             ret nz
-            ldh a, [vbl_last]
-            ld b, a
-            ldh a, [vbl_cnt]
-            sub b
-            ld c, a                         ; (C: the frames since the step began, 1 or more)
             ldh a, [rLY]
             cp 144
             jr c, .t
-            dec c
-            dec c
+            ldh a, [vbl_last]               ; (in the step's own V-Blank: its V-Blank work now)
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            cp 2
             ret z
             jr .go
 .t:         ld b, a
-            ldh a, [pl_cost]
-            cp PRE_MIN
-            jr nc, .m
-            ld a, PRE_MIN
-.m:         add a, b
-            ret c
-            cp 144 - PRE_RES
+            ldh a, [rs_mc]                  ; (the act's results draw in the spare time: only with room for a
+            and a                           ;   whole player stage then)
+            ld a, b
+            jr z, .e
+            cp PRE_RS
+            ret nc
+.e:         cp PRE_END
             ret nc
 .go:        call pres_snap
             ld a, 1
             ld [pre_f], a
-            jr plr_step
+co_run:     push af                         ; (the caller's banks; co_ret)
+            ldh a, [cur_rb]
+            push af
+            ldh a, [cur_rbh]
+            push af
+            ldh a, [rSVBK]
+            push af
+            ldh a, [rVBK]
+            push af
+            ld [co_msp], sp
+            ld a, 1
+            ld [co_st], a
+            call plr_step
+            di
+            xor a
+            ld [co_st], a
+            jr co_ret
+co_resume:  push af
+            ldh a, [cur_rb]
+            push af
+            ldh a, [cur_rbh]
+            push af
+            ldh a, [rSVBK]
+            push af
+            ldh a, [rVBK]
+            push af                         ; (SP = co_msp again)
+            di
+            ld a, 3
+            ld [co_st], a
+            ld a, [co_len]
+            ld c, a
+            cpl
+            inc a
+            ld e, a
+            ld d, $FF
+            ld hl, sp + 0
+            add hl, de
+            ld sp, hl
+            ld d, h
+            ld e, l
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, CO_BUF
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c
+            pop hl
+            pop de
+            pop bc
+            jr co_ret
+; (vbl_isr, co_st 1: AF and the return pushed) the coroutine stopped, back to pre_run's caller
+co_susp:    ldh a, [cur_rb]
+            push af
+            ldh a, [cur_rbh]
+            push af
+            ldh a, [rSVBK]
+            push af
+            ldh a, [rVBK]
+            push af
+            push bc
+            push de
+            push hl
+            ld hl, sp + 0
+            ld a, [co_msp]
+            sub l
+            ld c, a
+            ld a, [co_msp + 1]
+            sbc h
+            jr nz, co_long
+            ld a, c
+            cp CO_MAX + 1
+            jr nc, co_long
+            ld [co_len], a
+            ld a, 6
+            ldh [rSVBK], a
+            ld de, CO_BUF
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .c
+            ld a, 2
+            ld [co_st], a
+            ld a, [co_msp]
+            ld l, a
+            ld a, [co_msp + 1]
+            ld h, a
+            ld sp, hl
+co_ret:     pop af                          ; the banks as pushed, AF, back with interrupts on
+            ldh [rVBK], a
+            pop af
+            ldh [rSVBK], a
+            pop af
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            pop af
+            reti
+co_long:    pop hl                          ; (too deep: it runs on)
+            pop de
+            pop bc
+            add sp, 8
+            jp vbl_tail
 
 #if T_SAMP
 ; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
@@ -831,3 +886,8 @@ opt_apo:    ds 1                            ;   AutoPowerOff (1 on)
 
 section wram, $C4D8                 ; (after AN_CMD; it lay over ospr.s's HUD variables at $C1C8)
 prof_t:     ds 36                           ; (test builds' stage times)
+
+section wram, $C4FC                 ; (the level's RAM, cleared at each load; IDBUF from $C500)
+co_st:      ds 1                            ; pre_run's coroutine: 0 none, 1 running, 2 stopped, 3 running again
+co_msp:     ds 2                            ; (the caller's SP, its banks pushed)
+co_len:     ds 1                            ; (its stack's length, kept in CO_BUF)
