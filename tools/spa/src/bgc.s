@@ -311,47 +311,51 @@ fd_vbl:     ldh a, [rSVBK]
             res 1, a
             ldh [fd_f], a
             ld hl, FD_BUF
-            ld a, $80
-            ldh [rBCPS], a
-            ldh [rOCPS], a
-            ld c, low(rBCPD)
-            ld b, 16
-.wb:        ld a, [hl+]
-            ldh [c], a
-            ld a, [hl+]
-            ldh [c], a
-            ld a, [hl+]
-            ldh [c], a
-            ld a, [hl+]
-            ldh [c], a
-            dec b
-            jr nz, .wb
-            ld c, low(rOCPD)
-            ld b, 16
-.wo:        ld a, [hl+]
-            ldh [c], a
-            ld a, [hl+]
-            ldh [c], a
-            ld a, [hl+]
-            ldh [c], a
-            ld a, [hl+]
-            ldh [c], a
-            dec b
-            jr nz, .wo
+            ld de, rBCPS
+            call .wr
+            ld de, rOCPS
+            call .wr
 .x:         pop af
             ldh [rSVBK], a
             ret
-.rd:        ld b, 0                         ; (64 bytes: the index set for each, as reading does not count up)
-.rl:        ld a, b
+; (64 bytes; palette RAM not while a line is drawn: past the V-Blank in the H-Blanks, the index set for each
+; byte, as reading does not count up and the act results' line interrupt sets it too)
+.rd:        ld b, 0
+.rl:        di
+            ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .rw
+            ld a, b
             ld c, e
             ldh [c], a
             inc c
             ldh a, [c]
+            ei
             ld [hl+], a
             inc b
             bit 6, b
             jr z, .rl
             ret
+.rw:        ei
+            jr .rl
+.wr:        ld b, 0
+.wl:        di
+            ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .ww
+            ld a, b
+            ld c, e
+            ldh [c], a
+            inc c
+            ld a, [hl+]
+            ldh [c], a
+            ei
+            inc b
+            bit 6, b
+            jr z, .wl
+            ret
+.ww:        ei
+            jr .wl
 bgc_end:
 
 section wram, $C160                 ; (the level's RAM, cleared at each load: a gap after obj2.s's variables)

@@ -468,6 +468,17 @@ in bands, counts the bonuses into the score, waits, then the next act.
 - Lag: signpost acts (levels 0, 2, 4, 6) 0; the capsule act (level 1): 0 in the results' slide. Test builds:
   `--samp6` (a sampler in WRAM 6, usable on boss levels). Known: Sky Chase's Tornado is not in the port yet.
 
+### The fade after an act (Game_ClearWait / Game_StartFade / Game_FadeOut; bgc.s `fd_*`)
+Once the results end (level state 4) the NGPC fades the screen to black with the global fade (SetGlobalFade:
+the same amount taken from every colour's red, green and blue), a step every second game step, 15 steps, while the
+level goes on (drawn, its objects run); the step after the last, Game_AfterAct and the next level (its load
+behind white, then the title card). Last Utopia fades to white instead (not done: its ending is not in yet).
+Here: the palettes as shown are read once into WRAM 6 `FD_BUF` (the V-Blank after the first step), darkened there
+a step at a time (2 of 31 a component, the last step black) and written whole in the next step's V-Blank; meanwhile
+the object palettes and the palette cycles are not written; the act results' line colours (RS_EV) are darkened
+in place. Palette RAM is read and written only outside mode 3, the index set for each byte (the results' line
+interrupt sets it too). Lag 0.
+
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through
   into the new routine): `call obj_setprg` and on, in objs.s / boss.s (platforms, monitors' icons, badniks,
