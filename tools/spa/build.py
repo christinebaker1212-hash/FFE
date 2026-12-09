@@ -803,6 +803,14 @@ def ram_check(src):
     areas = [(at[n], at[n] + z, n) for n, z in fixed.items()] + [(0xC780, 0xC800, 'the stack')]
     areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)
               if b > a and (0xC000 <= a < 0xD000 or a >= 0xFF80)]
+    # (the special stage's variables live in MAPT: no level map then; checked among themselves)
+    m0 = at['MAPT']
+    inner = sorted(x for x in areas if x[2] != 'MAPT' and m0 <= x[0] and x[1] <= m0 + 0x800)
+    areas = [x for x in areas if x not in inner]
+    bad = ['$%04X-$%04X (%s) and $%04X-$%04X (%s)' % (a0, b0 - 1, n0, a1, b1 - 1, n1)
+           for (a0, b0, n0), (a1, b1, n1) in zip(inner, inner[1:]) if a1 < b0]
+    if bad:
+        raise SystemExit('RAM overlap in MAPT: ' + '; '.join(bad))
     areas.sort()
     if os.environ.get('SPA_RAMMAP'):                # (the map and its gaps, for placing a new area)
         for (a0, b0, n0), (a1, b1, n1) in zip(areas, areas[1:] + [(0xD000, 0, '')]):

@@ -109,9 +109,8 @@ ss_run:     xor a
             call snd_group
             ld a, $87                       ; the display: BG $9800, tiles from $8800, 8 x 16 sprites
             ldh [rLCDC], a
-            ld a, 4
+            xor a                           ; (the pictures start at the NGPC's line 4: no scroll)
             ldh [rSCY], a
-            xor a
             ldh [rSCX], a
             ldh [rIF], a
             ld a, 3
@@ -727,14 +726,11 @@ ss_script:  ld hl, ss_sp
             ld hl, .tab
             add hl, bc
             ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ex_hl:
-            pop bc                          ; (BC: past the command's byte)
-            push hl
-            ld h, b
-            ld l, c
-            ret                             ; (to the command: HL past its byte, DE its arguments)
+            ld b, [hl]
+            ld c, a
+            pop hl                          ; (HL: past the command's byte)
+            push bc
+            ret                             ; (to the command: DE its arguments)
 .ret:       and a
             ret
 .sp:        ld a, l

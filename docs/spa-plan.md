@@ -533,6 +533,30 @@ Lag 0 and 0 VRAM / OAM violations on all 13 levels' bot minute. The load: 9 fram
 with it on) for the NGPC's 4 black frames. Known: the card's Sonic shows ~14 frames later than on the NGPC after a
 reload (white 305-323 for the NGPC's 306-309: the load, then the card's objects made over the first steps).
 
+### The special stage (SpcStg_*, SSTube, DoSpcStgScript; sstage.py, src/ss.s in bank CARDB)
+Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss_run` before the next level).
+- The tube: the original builds each picture from two planes (plane 2 behind, reloaded only when its map changes,
+  mirrored by the script) and its palette list per line. At build time (sstage.py) the tube script's graph is
+  walked from Tube_Straight1 (BGData / DirJump / Jump / ChangePal / CurDir; ChangePal's table and plane 2's state
+  are part of a node), each picture composed and fitted to the Color by `build_hc` (at most 256 tiles, per-line
+  palettes: a table of line 0's 32 colours and the loads, colour runs, for each line that changes), for each of
+  the three palette sets (stages {1,2,7}, {3,4}, {5,6}). ROM banks 300-335: the directory (the graph's
+  instructions, the stage scripts with pointers rewritten, the stage -> set table, each set's record list), then
+  the records (tiles, map, attributes, table).
+- At run time: two VRAM buffers (bank 0 tiles + map $9800, bank 1 tiles + map $9C00), the next picture uploaded
+  by general DMA in the V-Blanks (about 3), then shown with its table at a V-Blank (LCDC bit 3); the line
+  interrupt writes each line's runs in the H-Blank before it (LYC one line before, then the mode-0 interrupt;
+  consecutive lines stay in mode 0). The code that runs in interrupts is copied to $CC00 (SSRAM), the variables
+  at $CE00: the level map's RAM is free during the stage.
+- The original's timing: 15 white steps, sound $2C, the fade from white (a level each 3 steps), the tube a picture
+  each 4 steps (8 frames); the stage script (Wait / TubeDir / objects / GoTo / Checkpoint / Finish / GoSub /
+  Return / $FF rings needed, with its 16-bit wait and the re-entry quirk) drives the turns; Finish waits 10 steps,
+  then the fade to white (delay 3 here; the original's EnoughSSRings + 2), the next level.
+- Found: the pictures start at the NGPC's line 4, so no scroll (SCY 4 had put every palette change 4 lines off).
+- Done so far (first part): tube, turns, fades, music, the script, the return. Next: Sonic and his shadow and
+  controls, rings / bombs / flowers, the ring counter, messages (START, GET n RINGS!, checkpoints), fail / clear,
+  emeralds, the results, the Game Option's SPECIAL STAGE entry.
+
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through
   into the new routine): `call obj_setprg` and on, in objs.s / boss.s (platforms, monitors' icons, badniks,
