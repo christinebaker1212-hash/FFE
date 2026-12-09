@@ -446,6 +446,28 @@ sprite), the zone's name and ZONE slide in, ACT (sprites) arrives, the level fad
   Tails's plane / the Knuckles fight (not in the port yet). All 13 levels and star-post restarts (both camera
   sides) run with the card; lag 0 at every card, VRAM checker 0.
 
+### The act results (TCard results / Game_ActClear; results.py, src/res.s in bank CARDB)
+The NGPC slides "SONIC GOT THROUGH ACT n" and the TIME BONUS / RING BONUS / TOTAL SCORE lines in over the level
+in bands, counts the bonuses into the score, waits, then the next act.
+- Build (results.py, from the owner's ROM): the end camera (signpost acts: from the signpost's place; capsule
+  acts: `CAP_CAMS`, measured: level 1 (5920, 550); levels 3 / 5 once their bosses are in); the text layer's
+  pictures as the bands move (states), drawn into the level's cells at that camera with two spare palettes P
+  and Q rewritten in H-Blank along the rows; a pool of free VRAM slots for their tiles; each state's changed
+  cells (P's new ones, Q's, then the level's cells back from the saved rows); the level colours in a band
+  sorted by use, the most used as colour 0 (so BG priority over Sonic leaves him visible between letters).
+- Run time (res.s): `rs_prep` makes the copies (RAM code, header, events, the new cells' loop `rspq` into
+  WRAM 2 $DCA0) a little before the act ends (the signpost's count 20 / the capsule's), `rs_setup` the pool and
+  Sonic's box (`rs_sbox`: the letter cells over him get BG priority, `rs_sbp`), the step after the rows under
+  the pictures are saved (`rs_rsave`, WRAM 7). A picture is drawn in a step's spare time (`rs_gl` from main.s
+  wait_vbl) or at the next step's start; a step that drew one does not also build the next one's tile runs
+  (`RS_DRW`). New cells go straight from the ROM through `rspq` (about 40 cycles a cell; the old copy-and-loop
+  took 120). The numbers' digits are cached per line (BCD), the ACT / digit palettes taken back from objects
+  when all four object palettes are in use (objs.s `pal_mkf`).
+- Sprites: the digits, ACT and Sonic can put more than 10 sprites on a line: the overflowing lines rotate
+  (flicker) as the NGPC's does there; the TIME BONUS row flickers while it counts.
+- Lag: signpost acts (levels 0, 2, 4, 6) 0; the capsule act (level 1): 0 in the results' slide. Test builds:
+  `--samp6` (a sampler in WRAM 6, usable on boss levels). Known: Sky Chase's Tornado is not in the port yet.
+
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through
   into the new routine): `call obj_setprg` and on, in objs.s / boss.s (platforms, monitors' icons, badniks,

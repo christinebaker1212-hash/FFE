@@ -23,7 +23,7 @@ RS_RAM     = $D800                 ; the RAM code (rsram, up to 768 bytes; stat_
 RS_SLL     = $DB00                 ; the pool's slots: low bytes (from the pool number RS_K1 on: VRAM bank 1)
 RS_CEL     = $DC00                 ; a picture's cells that change (row | $80 for Q, column | $80 for the level's, pool number;
                                    ;   48 at a time)
-RS_PQ      = $DCA0                 ; the new cells' loop (rspq, up to 96 bytes; after RS_CEL; rs_setup)
+RS_PQ      = $DCA0                 ; the new cells' loop (rspq, up to 96 bytes; after RS_CEL; rs_cp)
 RS_UPS     = $DC00                 ; its new tiles' pool numbers (rs_ups: before or after the cells, never with them)
 RS_RUN     = $DD00                 ; the tile runs to upload (2 bytes: tile, VRAM bank 1 ($80) | tiles - 1; up to 54:
                                    ;   kept while the next picture's cells are written)
@@ -149,6 +149,10 @@ rs_cp:      ld a, 2
             ld hl, rsram                    ; the RAM code
             ld de, RS_RAM
             ld bc, rsram_end - rsram
+            call memcpy
+            ld hl, rspq                     ; the new cells' loop (RS_PQ)
+            ld de, RS_PQ
+            ld bc, rspq_end - rspq
             call memcpy
             ld a, [lvl_bank]                ; the first bank (the level header's $4055)
             ld hl, $4055
@@ -1259,11 +1263,7 @@ rs_setup:   ld a, 2
             ld a, h
             cp high(SLOT_REF) + 2
             jr c, .f
-.fd:        ld hl, rspq                     ; (the new cells' loop: RS_PQ; the first picture can be drawn in
-            ld de, RS_PQ                    ;   this step's spare time)
-            ld bc, rspq_end - rspq
-            call memcpy
-            call rs_pre                     ; (the first picture's tiles: up in the next V-Blank)
+.fd:        call rs_pre                     ; (the first picture's tiles: up in the next V-Blank)
 .isr:       ldh a, [map_bk]                 ; the line interrupt: rsisr (stat_ent jumps to $D800), from the
             ld [RS_BK], a                   ;   first event below the line drawn now
             di
@@ -2367,7 +2367,7 @@ rsrc:       ldh [cur_rb], a
             ret
 rsram_end:
 
-; ---- copied to WRAM 2 RS_PQ (rs_setup): only relative jumps inside -----------------------------------------
+; ---- copied to WRAM 2 RS_PQ (rs_cp): only relative jumps inside -----------------------------------------
 ; a picture's new cells of one palette: HL = their list in ROM bank 256 + A (results.py: offset low, the mirror
 ; page + 1, pool number; up to a page 0), B = the palette (P / Q), C = RS_K1 (pool numbers from it on: VRAM
 ; bank 1); HL after the list's end, B, C kept
