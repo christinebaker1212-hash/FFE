@@ -49,6 +49,12 @@ samp_vec:   push af                         ; (test builds: the sampler, bgc.s s
             pop af
             reti
 #endif
+#if T_TRAP
+section bank 0, $0038                       ; (test builds: rst $38 = a jump into empty ROM: SP kept, stopped)
+            di
+            ld [$CFF0], sp
+.h:         jr .h
+#endif
 section bank 0, $0040
             jp vbl_vec                      ; (RAM: jp vbl_isr / jp stat_isr, or a screen's per-line
 ; the title card's line interrupt's way out (card.s cdisr runs in WRAM 2: the WRAM bank it found is

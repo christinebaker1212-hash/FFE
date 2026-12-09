@@ -55,6 +55,7 @@ SND_BANK = 9                                     # the sound driver; its sounds 
 SPR_BANK = 4
 BOSSB = 15                                       # the bosses' code (boss.s); bow.s goes there too
 CARDB = 14                                       # the title cards (card.s)
+SS2B = 255                                       # the special stage's objects (ss2.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
@@ -905,9 +906,9 @@ def main():
         d[0x50:0x52] = bytes([y & 255, y >> 8])
         lb[hdr_banks[0]] = d
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
-             'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a}
+             'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -956,13 +957,18 @@ def main():
     syms['ANI_BANK'] = ani_bank & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= 256, 'the low banks: %d' % nxt
+    assert nxt <= SS2B, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB
     syms['SS_DIR'] = SS_BANK0 & 255
+    syms['SS2B'] = SS2B
+    syms['SS_SINE'] = sonic.sine_table(rom)
+    syms['SS_ACOS'] = rom.b[0x1CA861:0x1CA861 + 257]              # SqrVals (sub_3CA962)
+    syms['SS_PALS'] = b''.join(b'\0\0' + b''.join(struct.pack('<H', rgb555(c)) for c in rom.palette(i))
+                               for i in (0, 1, 0x9D, 0x9C, 0x9E, 0xEF, 8, 0x15C, 7))
     assert scr_bank < CARDB, 'the screens\' code reaches the card\'s bank'
     syms['BOW_LEN'] = BOW_LEN
     del asm_sm83.RAM_SECTIONS[:]
@@ -979,6 +985,12 @@ def main():
         assert not moved, 'routines moved once the program table had its length (it must be the last thing ' \
                           'in its bank): ' + ' '.join(moved[:8])
     banks = dict(r.banks)
+    for a0, a1 in (('ssram', 'ssram_end'),):       # code copied to RAM: no absolute jump into its ROM copy (a jr
+        lo, hi = r.labels[a0], r.labels[a1]          #   the assembler made a jp)
+        cb = banks[r.label_bank[a0]]
+        bad = ['$%04X' % a for a in range(lo, hi - 2) if cb[a - 0x4000] in (0xC3, 0xC2, 0xCA, 0xD2, 0xDA, 0xCD, 0xC4, 0xCC, 0xD4, 0xDC)
+               and lo <= (cb[a - 0x3FFF] | cb[a - 0x3FFE] << 8) < hi]
+        assert not bad, '%s: an absolute jump into the ROM copy at %s' % (a0, ' '.join(bad))
     bow = bow_code(flags, dict(syms, **r.labels))   # the boss compositor, relocated to WRAM 7 $D300
     assert len(bow) <= BOW_LEN, 'bow.s: %d bytes' % len(bow)
     print('bow.s: %d bytes of %d' % (len(bow), BOW_LEN))

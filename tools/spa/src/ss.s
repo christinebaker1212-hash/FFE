@@ -54,6 +54,8 @@ ss_run:     xor a
             ld hl, OAMBUF
             ld bc, 160
             call memclr
+            ld a, 1                         ; (the OAM up, empty, in the first V-Blank)
+            ld [ss_oam], a
             ld a, 1                         ; the BG maps: tile $80 (the buffers' first), palette 0 (white)
             ldh [rVBK], a
             ld hl, $9800
@@ -121,6 +123,7 @@ ss_run:     xor a
 ; the steps (30 a second, as the game's)
 .loop:      call ss_wait
             call ss_step
+            call ss_half
             ld a, [ss_st]
             cp SS_DONE
             jr nz, .loop
@@ -165,6 +168,25 @@ ss_wait:    ld a, [ss_vl]
             ld [ss_vl], a
             ret
 
+; the V-Blank between two steps (the sprites' frames up), then the step's sprites (ss2.s ssp_oam)
+ss_half:    ld a, [ss_vl]
+            inc a
+            ld b, a
+.w:         ldh a, [vbl_cnt]
+            sub b
+            bit 7, a
+            jr z, .go
+            halt
+            jr .w
+.go:        ld a, [ss_st]
+            cp SS_FADEIN
+            ret c
+            cp SS_DONE
+            ret nc
+            ld hl, ssp_oam
+            ld a, SS2B
+            jp far_call
+
 ; until the uploads and the flip are over
 ss_idle:    ld a, [ss_jn]
             ld b, a
@@ -194,10 +216,20 @@ ss_step:    ld a, [ss_st]
             ld [ss_fdir], a
             ld a, SS_FADEIN
             ld [ss_st], a
-            ld a, 3                         ; SpcStg_Spawn: the tube (SSTube_SetWait's first count)
+            ld a, 3                         ; SpcStg_Spawn: the tube (SSTube_SetWait's first count), Sonic
             ld [ss_tw], a
+            ld hl, ssp_init
+            ld a, SS2B
+            call far_call
+            call ss_opal
             jp ss_fade
 .s1:        call ss_fade
+            ld hl, ssp_step                 ; the objects (ss2.s; before the tube, as in the original's list:
+            ld a, SS2B                      ;   their frames asked for early, up in the V-Blank between)
+            call far_call
+            ld a, [ss_opr]                  ; (their palettes changed)
+            and a
+            call nz, ss_opal
             call ss_tube
             ld a, [ss_st]
             cp SS_FADEIN
@@ -295,6 +327,19 @@ ss_refade:  ld a, 1                         ; (no flip while a table is being ma
             ld [ss_flip], a
 .u:         xor a
             ld [ss_lk], a
+            ; (on: the sprites' palettes too)
+; the sprites' palettes (ss_opb) faded (ss_opf), up in the next V-Blank
+ss_opal:    xor a
+            ld [ss_opd], a
+            ld [ss_opr], a
+            ld hl, ss_opb
+            ld de, ss_opf
+            ld b, 32
+.c:         call ss_col
+            dec b
+            jr nz, .c
+            ld a, 1
+            ld [ss_opd], a
             ret
 
 ; HL: 64 bytes of white (or the fade's backdrop), then the end
@@ -926,9 +971,49 @@ ss_vbl:     push af
             ld a, [ss_oam]                  ; the sprites
             and a
             call nz, hram_dma
+            ld a, [ss_opd]                  ; their palettes
+            and a
+            jr z, .np
+            xor a
+            ld [ss_opd], a
+            ld a, $80
+            ldh [rOCPS], a
+            ld hl, ss_opf
+            ld c, low(rOCPD)
+            ld b, 16
+.op:        ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            dec b
+            jr nz, .op
+.np:        ld a, [upq_n]                   ; their frames (ospr.s fc_upload: its banks back after)
+            and a
+            jr z, .nu
+            ldh a, [cur_rb]
+            push af
+            ldh a, [rSVBK]
+            push af
+            xor a                           ; (the frames' banks: 0-255; the step may be reading a picture
+            ld [MBC5_BANKH], a              ;   from 256 and up)
+            call fc_upload
+            ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
+            pop af
+            ldh [rSVBK], a
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            xor a
+            ldh [rVBK], a
+.nu:
             ld a, [ss_jn]                   ; the uploads: pieces of up to 16 blocks while the V-Blank lasts
             and a
-            jr z, .snd
+            jp z, SSRAM + .snd - ssram      ; (run in RAM: the copy's address)
             ldh a, [rSVBK]
             push af
             ldh a, [rVBK]
@@ -1132,4 +1217,8 @@ ss_tp:      ds 2                            ; the line interrupt: the table's ne
 ss_sm:      ds 1
 ss_oam:     ds 1                            ; the OAM shadow up in the V-Blank
 ss_lk:      ds 1                            ; a table being made: no flip
+ss_opb:     ds 64                           ; the sprites' palettes (ss2.s), faded, up in the V-Blank, changed
+ss_opf:     ds 64
+ss_opd:     ds 1
+ss_opr:     ds 1
 ssv_end:

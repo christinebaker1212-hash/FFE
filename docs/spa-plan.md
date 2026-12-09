@@ -553,9 +553,19 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   Return / $FF rings needed, with its 16-bit wait and the re-entry quirk) drives the turns; Finish waits 10 steps,
   then the fade to white (delay 3 here; the original's EnoughSSRings + 2), the next level.
 - Found: the pictures start at the NGPC's line 4, so no scroll (SCY 4 had put every palette change 4 lines off).
-- Done so far (first part): tube, turns, fades, music, the script, the return. Next: Sonic and his shadow and
-  controls, rings / bombs / flowers, the ring counter, messages (START, GET n RINGS!, checkpoints), fail / clear,
-  emeralds, the results, the Game Option's SPECIAL STAGE entry.
+- Done so far (first part): tube, turns, fades, music, the script, the return.
+- Second part (src/ss2.s, bank SS2B = 255): Sonic and his shadow as the original's SSSonic / SSShadow (states
+  idle / run / slip / to-bottom / jump / air / land / hurt / emerald; speeds, clamps, gravity, the landing test
+  x^2 + y^2 < $2059, the angle by o_atan) and the projection SSGetScrPos / SSTubeBend / SSProjectPos with the four
+  bends (turn angle, radii, depth from the tube's direction); the sine and SqrVals tables and the 9 sprite palettes
+  from the owner's ROM. Objects keep +00..+4F (do_anim's RAM table is in +50..+79). Order as the original: the
+  stage's EachFrm, Sonic, the shadow, then the tube; frames asked for at the step's end, the OAM built after the
+  step's middle V-Blank (`ss_half` -> `ssp_oam`, sorted by depth key), frames uploaded in the V-Blank by fc_upload
+  (BANKH 0 there: the tube's pictures are read from banks 300+). The shadow flickers every other step as the
+  original's script. Found: a relaxed `jr` in the RAM copy jumped into ROM (the build now refuses absolute jumps
+  inside ssram); the 24-bit add lost its carry (the jump flew off).
+- Next: rings / bombs / flowers, the ring counter, lost rings, messages (START, GET n RINGS!, checkpoints), fail /
+  clear, emeralds, the results, the Game Option's SPECIAL STAGE entry.
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

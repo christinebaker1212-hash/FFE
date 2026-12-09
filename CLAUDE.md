@@ -251,8 +251,9 @@ work remaining, scope and plan. Commit and push it with the work.
   Fixed with it: monitors rolled into on the ground hopped instead of breaking. Next: special stages.
   Then (2026-12-09): the special stage, first part (sstage.py, src/ss.s; docs/spa-plan.md "The special stage"): the
   tube's pictures composed at build time with per-line palettes (3 palette sets, banks 300-335), double-buffered by
-  general DMA, its turns from the stage scripts, the fades from / to white, music, back to the next act. Next: Sonic,
-  rings / bombs / flowers, messages, results.
+  general DMA, its turns from the stage scripts, the fades from / to white, music, back to the next act. Then Sonic
+  and his shadow in the tube (src/ss2.s: the original's states, speeds, jump, landing, projection with the bends;
+  sprite palettes from the ROM). Next: rings / bombs / flowers, messages, results.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
