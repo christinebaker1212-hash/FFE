@@ -234,8 +234,10 @@ work remaining, scope and plan. Commit and push it with the work.
   demo"): the zone title cards on every level and star-post restart (card.py, src/card.s; design in
   docs/spa-plan.md "The zone title card"), checked frame by frame against the NGPC (timing, Sonic behind the
   letters, the HUD a step after the play starts, no keys during the card); the HUD's first build in one go (it
-  was ~5 lag frames); the zero-rings flash on GlobalTimer. Next: act results, level transitions / the camera
-  after an act, demo, special stages.
+  was ~5 lag frames); the zero-rings flash on GlobalTimer. Then (2026-12-09) the act results (results.py, src/res.s) on signpost and
+  capsule acts: pictures drawn into the level at the end camera, Sonic behind the letters, bonuses counted, 0 lag
+  in the results (details: docs/spa-plan.md "The act results"). Next: level transitions / the camera after an act,
+  demo, special stages.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
