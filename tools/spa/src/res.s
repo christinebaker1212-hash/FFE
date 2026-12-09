@@ -18,7 +18,6 @@ section bank CARDB, cram_end
 ; WRAM 2 (the title card's area, free while the level plays; SLOT_REF ends at $D5FF, OAMMID starts at $DE00)
 RS_HDR     = $D600                 ; the header (16 bytes: states, pool, P, Q, camera x, y, events, row, rows, ..)
 RS_BAND    = $D610                 ; the bands (TCard_BandsIn: the first line, then delay, speed, X, lines)
-RS_EV      = $D640                 ; the line events (24 bytes each)
 RS_RAM     = $D800                 ; the RAM code (rsram, up to 768 bytes; stat_vec: card.s stat_ent jumps to $D800)
 RS_SLL     = $DB00                 ; the pool's slots: low bytes (from the pool number RS_K1 on: VRAM bank 1)
 RS_CEL     = $DC00                 ; a picture's cells that change (row | $80 for Q, column | $80 for the level's, pool number;

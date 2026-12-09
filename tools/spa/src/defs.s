@@ -133,6 +133,7 @@ BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up 
 ; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)
 vbl_vec    = $FF9B                 ; the V-Blank's: jp vbl_isr / the program's (3 bytes of HRAM)
+RS_EV      = $D640                 ; (WRAM 2, res.s) the act results' line events (24 bytes each; bgc.s fd_step)
 fd_lv      = $FFFC                 ; the fade after an act: its step (0-15), its delay, bit 7 on / bit 0 the palettes
 fd_t       = $FFFD                 ;   to read / bit 1 the darkened ones to write in the step's V-Blank (bgc.s fd_*)
 fd_f       = $FFFE
