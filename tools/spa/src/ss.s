@@ -363,44 +363,23 @@ ss_step:    ld a, [ss_st]
             and a
             ret z
             jp ss_opal
-; SpcStg's states after the fade-in began
+; SpcStg's states after the fade-in began: SS_PLAY runs ss_ctl (the stage's states, ss_ph) and then ss_mso (its message
+; object's, which runs after it: its signal seen by the stage a step later)
 ss_spc:     ld a, [ss_st]
             cp SS_FADEIN
             jr nz, .s2
-            ld a, [ss_fdir]                 ; SpcStg_WaitFade: the fade over: the script (SpcStg_Start)
+            ld a, [ss_fdir]                 ; SpcStg_WaitFade: the fade over: the opening message next
             and a
             ret nz
-            ld a, SS_PLAY                   ; (SpcStg_Start: the ring count, the script)
+            ld a, SS_PLAY
             ld [ss_st], a
-            ld a, 1
-            ld [ssp_on], a
-            jp ss_script
-.s2:        cp SS_PLAY
-            jr nz, .s3
-            call ss_script
-            ret nc
-            xor a                           ; the script's end: no turn, then a wait (SpcStg_RingWait)
-            ld [ss_ndir], a
-            ld a, 10
-            ld [ss_t], a
-            ld a, SS_END
-            ld [ss_st], a
+            xor a
+            ld [ss_ph], a
             ret
-.s3:        cp SS_END
+.s2:        cp SS_PLAY
             jr nz, .s4
-            ld hl, ss_t
-            dec [hl]
-            ret nz
-            ld a, 3                         ; FadeOutToWhite (Signal: EnoughSSRings + 2)
-            ld [ss_fsg], a
-            ld [ss_fdl], a
-            ld a, 1
-            ld [ss_fdir], a
-            ld a, SS_FADEOUT
-            ld [ss_st], a
-            ld hl, 0                        ; (the music off: PlaySound 0)
-            call snd_play
-            jp ss_fade
+            call ss_ctl
+            jp ss_mso
 .s4:        cp SS_FADEOUT
             ret nz
             ld a, [ss_fdir]
@@ -408,6 +387,316 @@ ss_spc:     ld a, [ss_st]
             ret nz
             ld a, SS_DONE
             ld [ss_st], a
+            ret
+
+PH_SMSG    = 0                         ; (ss_ph: SpcStg's states)
+PH_WMSG    = 1
+PH_START   = 2
+PH_PAUSE   = 3
+PH_WGOAL   = 4
+PH_MAIN    = 5
+PH_RWAIT   = 6
+PH_NGOAL   = 7
+PH_FAIL    = 8
+PH_FSLOW   = 9
+PH_FSTOP   = 10
+PH_FWT1    = 11
+PH_FWT2    = 12
+PH_END     = 13
+PH_CLR1    = 14
+PH_CSPAWN  = 15
+PH_EMUS    = 16
+PH_CLR2    = 17
+PH_GETE    = 18
+ss_ctl:     ld a, [ss_ph]
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, .tab
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jp hl
+.tab:       dw .smsg, .wmsg, .start, .goal, .wgoal, .main, .rwait, .ngoal, .fail, .fslow, .fstop, .fwt1, .fwt2
+            dw .ending, .clr1, .cspawn, .emus, .clr2, .gete
+.smsg:      ld b, 0                         ; SpcStg_StartMsg: the opening message (SSMsg_StartInit: its letters)
+            ld hl, ssm_addb
+            call .far
+            ld a, 1
+            ld [ss_ms], a
+            ld a, PH_WMSG
+            jr .ph
+.wmsg:      call .sig                       ; SpcStg_WaitMsg
+            ret z
+            ld a, PH_START
+            jr .ph
+.start:     ld a, 1                         ; SpcStg_Start: the ring count, the script
+            ld [ssp_on], a
+            call ss_script
+            ld a, PH_PAUSE
+            jr .ph
+.goal:      xor a                           ; SpcStg_PauseOn / SpcStg_ShowGoal: the rings needed (SSMsg_GoalInit)
+            ld [ss_sig], a
+            ld a, [ss_rchk]
+            ld b, a
+            ld hl, ssm_goalb
+            call .far
+            ld a, 3
+            ld [ss_ms], a
+            ld a, PH_WGOAL
+.ph:        ld [ss_ph], a
+            ret
+.wgoal:     call .sig                       ; SpcStg_WaitGoal: then SpcStg_Main at once
+            ret z
+            ld a, PH_MAIN
+            ld [ss_ph], a
+.main:      call ss_script                  ; SpcStg_Main
+            jr nc, .chk
+            xor a                           ; (the script's end: no turn; enough rings?; SpcStg_RingWait at once)
+            ld [ss_ndir], a
+            call .enough
+            ld a, 10
+            ld [ss_t2], a
+            ld a, PH_RWAIT
+            ld [ss_ph], a
+            jr .rwait
+.chk:       ld a, [ss_reach]                ; (a checkpoint: enough rings: the passed sign, SpcStg_NextGoal)
+            and a
+            ret z
+            xor a
+            ld [ss_reach], a
+            call .enough
+            ld a, [ss_en]
+            and a
+            jr z, .fset
+            xor a
+            ld [ss_sig], a
+            ld b, 1
+            ld hl, ssm_signb
+            call .far
+            ld a, PH_NGOAL
+            jr .ph
+.rwait:     ld hl, ss_t2                    ; SpcStg_RingWait
+            dec [hl]
+            ret nz
+            ld a, [ss_en]
+            and a
+            jr z, .fset
+.toclr:     ld hl, ssp_f10                  ; (PauseEnable_Off, byte_6910 bit 0: the controls locked, no turn; 30
+            set 0, [hl]                     ;   steps: SpcStg_ClrMsg1 at once)
+            xor a
+            ld [ss_ndir], a
+            ld a, 30
+            ld [ss_t2], a
+            ld a, PH_CLR1
+            ld [ss_ph], a
+            jr .clr1
+.ngoal:     call .sig                       ; SpcStg_NextGoal: the next checkpoint's rings, or the clear
+            ret z
+            ld a, [ss_nchk]
+            cp $FF
+            jr z, .toclr
+            ld [ss_rchk], a
+            jr .goal
+.fset:      ld hl, ssp_f10                  ; SpcStg_FailSet
+            set 0, [hl]
+            ld a, PH_FAIL
+            jr .ph
+.fail:      xor a                           ; SpcStg_Fail: the failed sign; SpcStg_FailSlow at once
+            ld [ss_sig], a
+            ld b, a
+            ld hl, ssm_signb
+            call .far
+            ld a, 1
+            ld [ss_t2], a
+            ld a, PH_FSLOW
+            ld [ss_ph], a
+.fslow:     call .slow                      ; SpcStg_FailSlow: the tube slower each 10 steps up to delay 8
+            ld a, [ss_tdel]
+            cp 8
+            ret c
+            ld hl, ssp_f10
+            set 3, [hl]
+            ld a, 10
+            ld [ss_t2], a
+            ld a, PH_FSTOP
+            ld [ss_ph], a
+.fstop:     call .slow                      ; SpcStg_FailStop: up to 15, then stopped
+            ld a, [ss_tdel]
+            cp 15
+            ret c
+            ld hl, ssp_f11
+            set 7, [hl]
+            ld a, $FF
+            ld [ss_tdel], a
+            ld a, 10
+            ld [ss_t2], a
+            ld a, PH_FWT1
+            ld [ss_ph], a
+.fwt1:      ld hl, ss_t2                    ; SpcStg_FailWt1
+            dec [hl]
+            ret nz
+            ld hl, ssp_f10
+            set 4, [hl]
+            ld a, 10
+            ld [ss_t2], a
+            ld a, PH_FWT2
+            jp .ph
+.fwt2:      ld hl, ss_t2                    ; SpcStg_FailWt2: SpcStg_Ending at once
+            dec [hl]
+            ret nz
+            ld hl, ssp_f11
+            set 3, [hl]
+            ld a, 30
+            ld [ss_t2], a
+            ld a, PH_END
+            ld [ss_ph], a
+.ending:    ld hl, ss_t2                    ; SpcStg_Ending
+            dec [hl]
+            ret nz
+            jp ss_fout
+.clr1:      ld hl, ss_t2                    ; SpcStg_ClrMsg1: the first clear sign
+            dec [hl]
+            ret nz
+            ld hl, ssp_f10
+            set 3, [hl]
+            xor a
+            ld [ss_sig], a
+            ld hl, ssm_clr1
+            call .far
+            ld a, PH_CSPAWN
+            jp .ph
+.cspawn:    call .sig                       ; SpcStg_ClrSpawn: the emerald (SpcStg_Object 2, angle $C0), the music
+            ret z                           ;   off, 60 steps (SpcStg_EmrMusic at once)
+            ld b, 2
+            ld e, $C0
+            ld hl, ssp_add
+            call .far
+            ld hl, 0
+            call snd_play
+            ld a, 60
+            ld [ss_t2], a
+            ld a, PH_EMUS
+            ld [ss_ph], a
+.emus:      ld hl, ss_t2                    ; SpcStg_EmrMusic: the count off, Sonic's pose (byte_6911 bit 2), the
+            dec [hl]                        ;   tube stopped, the emerald's music; 20 steps (SpcStg_ClrMsg2 at once)
+            ret nz
+            xor a
+            ld [ssp_on], a
+            ld hl, ssp_f11
+            ld a, [hl]
+            or $84
+            ld [hl], a
+            ld a, $FF
+            ld [ss_tdel], a
+            ld hl, $2D
+            call snd_play
+            ld a, 20
+            ld [ss_t2], a
+            ld a, PH_CLR2
+            ld [ss_ph], a
+.clr2:      ld hl, ss_t2                    ; SpcStg_ClrMsg2: the second clear sign
+            dec [hl]
+            ret nz
+            xor a
+            ld [ss_sig], a
+            ld hl, ssm_clr2
+            call .far
+            ld a, PH_GETE
+            jp .ph
+.gete:      call .sig                       ; SpcStg_GetEmr: the stage's emerald (below 6, not from the Game
+            ret z                           ;   Option), then the fade out
+            ld a, [ssp_nofl]
+            and a
+            jr nz, .ge
+            ld a, [ss_stg]
+            cp 6
+            jr nc, .ge
+            inc a
+            ld b, a
+            xor a
+            scf
+.gb:        rla
+            dec b
+            jr nz, .gb
+            ld hl, ss_emr
+            or [hl]
+            ld [hl], a
+.ge:        jp ss_fout
+.sig:       ld a, [ss_sig]                  ; (the child's signal, taken: NZ)
+            and a
+            ret z
+            xor a
+            ld [ss_sig], a
+            inc a
+            ret
+.enough:    ld a, [ssp_rng + 1]             ; EnoughSSRings: SSRingCheck <= CurSSRings
+            and a
+            ld a, 1
+            jr nz, .en
+            ld a, [ss_rchk]
+            ld b, a
+            ld a, [ssp_rng]
+            cp b
+            ld a, 1
+            jr nc, .en
+            xor a
+.en:        ld [ss_en], a
+            ret
+.slow:      ld hl, ss_t2
+            dec [hl]
+            ret nz
+            ld [hl], 10
+            ld hl, ss_tdel
+            inc [hl]
+            ret
+.far:       ld a, SS2B
+            jp far_call
+
+; SpcStg_FadeOut: the music off, the fade to white (its delay EnoughSSRings + 2)
+ss_fout:    ld a, [ss_en]
+            add a, 2
+            ld [ss_fsg], a
+            ld [ss_fdl], a
+            ld a, 1
+            ld [ss_fdir], a
+            ld a, SS_FADEOUT
+            ld [ss_st], a
+            ld hl, 0
+            call snd_play
+            jp ss_fade
+
+; the message object (SSMsg_StartWait / _StartEnd: its letters gone, 15 steps; SSMsg_GoalWait: its letters gone):
+; then the stage told
+ss_mso:     ld a, [ss_ms]
+            and a
+            ret z
+            ld hl, ssm_cnt                  ; (the letters alive now)
+            call ss_ctl.far
+            ld a, [ss_ms]
+            dec a
+            jr z, .sw
+            dec a
+            jr z, .se
+            ld a, [ssm_n]
+            and a
+            ret nz
+            jr .tell
+.sw:        ld a, [ssm_n]
+            and a
+            ret nz
+            ld a, 15
+            ld [ss_mt], a
+            ld a, 2
+            ld [ss_ms], a
+.se:        ld hl, ss_mt
+            dec [hl]
+            ret nz
+.tell:      xor a
+            ld [ss_ms], a
+            inc a
+            ld [ss_sig], a
             ret
 
 ; ---- the global fade (FadeInWht_Main / FadeOutWht_Main): a step after each delay (ss_fsg)
@@ -1092,27 +1381,6 @@ ss_fill:    ld e, a
 
 ; ---- copied to SSRAM: only relative jumps inside -------------------------------------------------------------
 ssram:
-; BC (> 0) bytes from ROM bank 256 + A at HL to DE; the caller's bank (hbank) back
-ss_rd:      ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, 1
-            ldh [cur_rbh], a
-            ld [MBC5_BANKH], a
-.c:         ld a, [hl+]
-            ld [de], a
-            inc de
-            dec bc
-            ld a, b
-            or c
-            jr nz, .c
-            xor a
-            ldh [cur_rbh], a
-            ld [MBC5_BANKH], a
-            ldh a, [hbank]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ret
-
 ; the V-Blank: counted; the flip (the hidden picture or table shown); line 0's palettes and the first line's
 ; interrupt; the uploads by general DMA with the time left; the frame's sound (interrupts on)
 ss_vbl:     push af
@@ -1198,9 +1466,26 @@ ss_vbl:     push af
             ldh a, [rIF]
             and $FD
             ldh [rIF], a
-            ld a, [ss_oam]                  ; the sprites
+            ld a, [ss_oam]                  ; the sprites (every other frame with the messages' cells reversed:
+            and a                           ;   ss2.s ssp_o2)
+            jr z, .no
+            ld a, [ss_o2]
             and a
-            call nz, hram_dma
+            jr z, .o1
+            ldh a, [vbl_cnt]
+            rrca
+            jr nc, .o1
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, high(OAMMID)
+            call hram_dma + 2
+            pop af
+            ldh [rSVBK], a
+            jr .no
+.o1:        call hram_dma
+.no:
             ld a, [ss_opd]                  ; their palettes
             and a
             jr z, .np
@@ -1409,6 +1694,7 @@ ssram_end:
 
 section wram, $C63D                 ; (outside the level's RAM)
 ss_go:      ds 1                            ; DoSpecialStage: the act's end goes to the special stage
+ss_emr:     ds 1                            ; the emeralds got (SetEmerald: bit by stage; game.s game_start)
 
 section wram, $CE00
 SSV:
@@ -1454,4 +1740,10 @@ ss_opb:     ds 64                           ; the sprites' palettes (ss2.s), fad
 ss_opf:     ds 64
 ss_opd:     ds 1
 ss_opr:     ds 1
+ss_ph:      ds 1                            ; SpcStg's state in SS_PLAY (PH_*), its count (unk_48), the child's
+ss_t2:      ds 1                            ;   signal, EnoughSSRings
+ss_sig:     ds 1
+ss_en:      ds 1
+ss_ms:      ds 1                            ; the message object's state (1-2 the opening one's, 3 the goal's), count
+ss_mt:      ds 1
 ssv_end:

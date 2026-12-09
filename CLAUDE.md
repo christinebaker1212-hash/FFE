@@ -256,8 +256,11 @@ work remaining, scope and plan. Commit and push it with the work.
   sprite palettes from the ROM). Then (2026-12-09) the stage's rings / bombs / flowers, the ring counter, the rings
   dropped on a bomb hit, and a speed pass (build-time projection and bend tables, the OAM written by a loop in RAM,
   pictures uploaded straight from ROM, late steps caught up; a V-Blank DMA that could run into the picture fixed):
-  30 steps a second over the run but one 50-frame window (13-14 objects in a bend). Next: messages, fail / clear,
-  emerald, results (docs/spa-plan.md "The special stage").
+  30 steps a second over the run but one 50-frame window (13-14 objects in a bend). Then (2026-12-09) the stage's
+  states as the original's: START, GET n RINGS!, the checkpoint signs, the failure (the tube slowing to a stop),
+  the clear (CLEAR!, the emerald, its music, GOT A CHAOS EMERALD!, the emerald recorded); rows of more than 10
+  sprites shown from a reversed OAM every other frame. Next: the results, pause, the Game Option's SPECIAL STAGE
+  (docs/spa-plan.md "The special stage").
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

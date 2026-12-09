@@ -387,7 +387,40 @@ def synth_sprites(rom):
             (last + 4, cut_cells({k: v for k, v in px.items() if k[0] >= split}, True))]
 
 
+# the special stage's message letters and clear signs (SSMsg_AddLtrs' tables, AniScr_3D455F / 3D4563): drawn in
+# palette $90 (white, black, black); here their colour 2 is made 3, so that they share the checkpoint sign's
+# palette $7D (white, orange, black: colour 2 only in its flag) in one Color palette (ss2.s ssm_*)
+SS_MSG_TABS = (0x3D3D9C, 0x3D3DDC, 0x3D3E37) + tuple(0x3D3E92 + 10 * k for k in range(10)) + (0x3D3F1E, 0x3D3F28)
+SS_CLR_SCRIPTS = (0x3D455F, 0x3D4563)
+
+
+def ss_msg_script(rom, a):
+    """the sprite of a message letter's script (one 01 command that stays)"""
+    o = a - 0x200000
+    assert rom.b[o] == 1 and rom.b[o + 1] == 0, hex(a)
+    return rom.u16(o + 2)
+
+
+def ss_msg_tables(rom):
+    """[[(kind, angle, y, x, sprite)]] of the message tables in SS_MSG_TABS' order"""
+    out = []
+    for a in SS_MSG_TABS:
+        o, t = a - 0x200000, []
+        while rom.b[o] != 0xFF:
+            kind, ang = rom.b[o], rom.b[o + 1]
+            y, x = struct.unpack_from('<hh', rom.b, o + 2)
+            t.append((kind, ang, y, x, ss_msg_script(rom, rom.u32(o + 6) & 0xFFFFFF)))
+            o += 9
+        out.append(t)
+    return out
+
+
+def ss_msg_sprites(rom):
+    return {e[4] for t in ss_msg_tables(rom) for e in t} | {ss_msg_script(rom, a) for a in SS_CLR_SCRIPTS}
+
+
 def collection_banks(rom):
+    recol = ss_msg_sprites(rom)
     syn = synth_sprites(rom)
     offs = collection_offsets(rom) + [k for k, _ in syn]
     dirb = bytearray(0x4000)
@@ -396,6 +429,8 @@ def collection_banks(rom):
     for n, o in enumerate(offs):
         dirb[2 * n:2 * n + 2] = struct.pack('<H', o)
         cells = dict(syn)[o] if o in dict(syn) else sprite_cells(rom, o)
+        if o in recol:
+            cells = [(dy, dx, [[3 if v == 2 else v for v in r] for r in rows]) for dy, dx, rows in cells]
         blob = bytearray()
         for dy, dx, rows in cells:
             blob += bytes([dy & 255, dx & 255])

@@ -21,6 +21,8 @@ ss_rang:    incbin_bytes SS_RANG            ; (SSRingAngles)
 ss_osh:     incbin_bytes SS_OSH             ; (Plr_ShadowPtrs: 16 angles x (flags, the 5 sizes' sprites))
 ss_digs:    incbin_bytes SS_DIGS            ; (BigRingNumOfs)
 ss_ricon:   incbin_bytes SS_RICON           ; (the ring beside the count)
+ss_msg:     incbin_bytes SS_MSG             ; (the messages' tables, signs: build.py ss_msg_data)
+ss_epal:    incbin_bytes SS_EPAL            ; (SSEmeraldPals: the emerald's palette by stage)
 
 SON        = OBJS                   ; Sonic
 SHD        = OBJS + $80             ; his shadow
@@ -29,6 +31,9 @@ SSPOW      = SSPFC + $80            ; (WRAM 4) the step's requests' makers (thei
 SSPLK      = SSPFC + $A0            ;   the counter's digits and ring 28-33), then by maker its last ready frame: the
 SSPLM      = SSPFC + $C8            ;   step (fc_tick), the entry (ssq: shown a step more while the new one waits)
                                     ;   pre-pass's sprite and entry per request position (4 bytes each)
+SSLT       = CK8                    ; the message letters (ssm_*)
+SSLN       = 12
+SSM_MK     = 40                     ; (their maker: none of SSPLK / SSPLM's, no fallback frame)
 SSQRAM     = $C500                  ; (ssq's copy: the level's work RAM, cleared at each load; IDBUF, HBL)
 
 ; ---- begun (SpcStg_Spawn: CurSSRings 0, Sonic added)
@@ -49,6 +54,9 @@ ssp_init:   ld hl, ssc                      ; the OAM builder's cell loop into R
             jr nz, .m
             ld hl, SSPV
             ld bc, sspv_end - SSPV
+            call memclr
+            ld hl, SSLT                     ; (no letters)
+            ld bc, SSLN * 9
             call memclr
             xor a
             ld [ssp_dgk], a                 ; (the count of the cleared digits: 0)
@@ -110,23 +118,23 @@ ssp_tb:     push af
             push hl
             call ssp_tn
             ld a, l
-            ld [$CFEA], a
+            ld [$C41A], a
             ld a, h
-            ld [$CFEB], a
+            ld [$C41B], a
             pop hl
             pop de
             pop bc
             pop af
             ret
-; acc[A] ($CFE0 + 2 A) += now - start (flags, BC, DE, HL kept)
+; acc[A] ($C410 + 2 A) += now - start (flags, BC, DE, HL kept)
 ssp_te:     push bc
             push de
             push hl
             push af
             call ssp_tn
-            ld a, [$CFEA]
+            ld a, [$C41A]
             ld e, a
-            ld a, [$CFEB]
+            ld a, [$C41B]
             ld d, a
             ld a, l
             sub e
@@ -184,16 +192,23 @@ ssp_objs:   ld a, 4
             ldh [rSVBK], a
             ld hl, ssl_a
             call ss_runl
+            call ssm_cnt
             call ssp_prune
+            call ssm_run
             jp ssp_cnt
 
-; the stage's objects keep SSP_RES requests free for the counter, Sonic and his shadow: past that
-; the farthest (lowest key) go first, the last request moved into its place (key, sprite, maker)
+; the stage's objects keep SSP_RES requests free for the counter, Sonic and his shadow, and the step's messages
+; theirs: past that the farthest (lowest key) go first, the last request moved into its place (key, sprite, maker)
 SSP_RES    = 7
 ssp_prune:  ld a, 4
             ldh [rSVBK], a
-.again:     ld a, [sprq_n]
-            cp SPRQ_MAX - SSP_RES + 1
+.again:     ld a, [ssm_c]
+            ld b, a
+            ld a, SPRQ_MAX - SSP_RES + 1
+            sub b
+            ld b, a
+            ld a, [sprq_n]
+            cp b
             ret c
             ld b, a                         ; (find the lowest key: C its index)
             ld hl, ssp_key
@@ -361,6 +376,8 @@ ssp_son:    ld a, 4
             ld e, a
             ld d, high(SSPOW)
             ld a, [de]
+            cp SSM_MK
+            jr nc, .nr
             add a, low(SSPLM)
             ld e, a
             ld a, c
@@ -629,9 +646,26 @@ sso_init:   ld a, $45
             ld de, $06AA
             ld b, $62
             jr .set
-.emr:       ld hl, $A294                    ; the emerald: AniScr_3CA294, the stage's palette (in slot 3)
-            ld b, $3C
+.emr:       ld hl, $A294                    ; the emerald: AniScr_3CA294, the stage's palette (SSEmeraldPals; in
+            ld b, $3C                       ;   slot 3: the bombs are gone)
             call ssp_scr
+            ld a, [ss_stg]
+            add a, a
+            add a, a
+            add a, a
+            ld e, a
+            ld d, 0
+            ld hl, ss_epal
+            add hl, de
+            ld de, ss_opb + 24
+            ld c, 8
+.ep:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .ep
+            ld a, 1
+            ld [ss_opr], a
             ldh a, [oz]
             or $27
             ld l, a
@@ -1142,13 +1176,29 @@ sso_drw:    ld a, $3A
             ld l, a
             ldh a, [oz + 1]
             ld h, a
-            ld b, 4
-            bit 1, [hl]
+            ld b, 0                         ;   (one flower in each stage's script: palette slot 4's colours
+            bit 1, [hl]                     ;   rewritten, slot 5 is the messages')
             jr z, .pl
             inc b
-.pl:        ld a, $27
-            call sso_f
-            ld [hl], b
+.pl:        ld a, [ssp_f4]
+            cp b
+            jr z, .p3
+            ld a, b
+            ld [ssp_f4], a
+            ld hl, ss_pals + 32
+            and a
+            jr z, .pc
+            ld hl, ss_pals + 72
+.pc:        ld de, ss_opb + 32
+            ld c, 8
+.pcl:       ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .pcl
+            ld a, 1
+            ld [ss_opr], a
+.p3:        ld a, 3
 .d:         and a                           ; a ring: its script picks ss_ring[phase +46][size +45] each step
             jr z, .rg
             dec a                           ; a bomb: AniScr_3CA27B, ss_bomb[size +45] (its wait for ever re-picks
@@ -1594,7 +1644,94 @@ ssp_oam:    xor a
             jr .h
 .x:         ld a, 1
             ldh [rSVBK], a
+            call ssp_o2
+            ld a, 1
             ld [ss_oam], a
+            ret
+
+; OAMMID (WRAM 2): the OAM with the messages' cells (palette slot 5) in reverse order, shown every other frame (ss.s
+; ss_vbl): the Color shows 10 sprites a line, a message's row has up to 19 cells: each shows every other frame at least
+ssp_o2:     xor a
+            ld [ss_o2], a
+            ld a, [ssm_c]
+            and a
+            ret z
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, OAMBUF
+            ld de, OAMMID
+            ld b, 160
+.cp:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .cp
+            ld b, 0                         ; (B the first's offset, C the last's: swapped, moved in)
+            ld c, 156
+            ld h, high(OAMBUF)
+.f:         ld a, b
+            cp c
+            jr nc, .x
+            ld l, b
+            call .is
+            jr z, .bk
+            ld a, b
+            add a, 4
+            ld b, a
+            jr .f
+.bk:        ld a, c
+            cp b
+            jr z, .x
+            jr c, .x
+            ld l, c
+            call .is
+            jr z, .sw
+            ld a, c
+            sub 4
+            ld c, a
+            jr .bk
+.sw:        ld d, high(OAMMID)
+            ld l, c
+            ld e, b
+            call .c4
+            ld l, b
+            ld e, c
+            call .c4
+            ld a, 1
+            ld [ss_o2], a
+            ld a, b
+            add a, 4
+            ld b, a
+            ld a, c
+            sub 4
+            ld c, a
+            jr .f
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+.is:        ld a, [hl]                      ; (entry L shown, palette 5: Z)
+            and a
+            jr z, .nz
+            inc l
+            inc l
+            inc l
+            ld a, [hl]
+            and 7
+            cp 5
+            ret
+.nz:        inc a
+            ret
+.c4:        ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
             ret
 
 ; ---- the step's sprites into OAM (DE): the requests in ssp_ord's order, as ospr.s spr_q (without its picture
@@ -1722,6 +1859,8 @@ ssq_fb:     ld a, 4
             ld l, a
             ld h, high(SSPOW)
             ld a, [hl]
+            cp SSM_MK
+            jr nc, .no
             add a, low(SSPLK)
             ld l, a
             ldh a, [fc_tick]
@@ -1753,6 +1892,10 @@ ssq_fb:     ld a, 4
             ld [hl], a
             ld a, c
             and a
+            ret
+.no:        ld a, 6
+            ldh [rSVBK], a
+            scf
             ret
 
 ; the frame A's cells into OAM at DE (as ospr.s spr_q; WRAM 6 mapped; ssc .. ssc_end copied to SSQRAM by ssp_init:
@@ -2947,13 +3090,13 @@ ss_proj:
 #endif
 #if T_PJCHK
 ; --pjchk: every projection made twice, with the tables (pj_force 0) and without (1): differences counted at pk_n
-pk_a = $CFD0
-pk_hl = $CFD1
-pk_de = $CFD3
-pk_o = $CFD5
-pj_force = $CFDF
-pk_n = $CFE0
-pk_t = $CFE2
+pk_a = $C400
+pk_hl = $C401
+pk_de = $C403
+pk_o = $C405
+pj_force = $C40F
+pk_n = $C410
+pk_t = $C412
             ld [pk_a], a
             ld a, l
             ld [pk_hl], a
@@ -3022,25 +3165,25 @@ pk_t = $CFE2
             pop hl
             ret
 .bad:       ld a, [pk_n]                    ; (the first difference kept: inputs and the table's results at
-            and a                           ;   $CFE4, the slow path's at $CFF0)
+            and a                           ;   $C414, the slow path's at $C420)
             jr nz, .b1
             pop hl
             push hl
             ld a, l
-            ld [$CFF0], a
+            ld [$C420], a
             ld a, h
-            ld [$CFF1], a
+            ld [$C421], a
             ld a, c
-            ld [$CFF2], a
+            ld [$C422], a
             ld a, b
-            ld [$CFF3], a
+            ld [$C423], a
             ld a, [pj_d]
-            ld [$CFF4], a
+            ld [$C424], a
             ld a, [pj_d + 1]
-            ld [$CFF5], a
+            ld [$C425], a
             push bc
             ld hl, pk_a
-            ld de, $CFE4
+            ld de, $C414
             ld c, 11
 .bc:        ld a, [hl+]
             ld [de], a
@@ -3990,6 +4133,604 @@ s2udv:       ld hl, 0
             ld a, e
             ret
 
+; ---- the messages (special_stage_messages.c): the letters of SSMsg_AddLtrs' tables (SSLtr_*), the checkpoint
+; sign (DoSSCheckpoint, SSChkpt_*), the clear signs (SSClrMsg1_*, SSClrMsg2_*). The letters live in SSLT (the
+; level's collision cache, free here): 9 bytes each: +0 the state (bits 0-1: 1 sliding in, 2 waiting, 3 flying off;
+; bit 5 kind A (in place at once, key $9C4, radius $800), bits 6-7 the flips), +1 the wait, +2 X (16.8: fraction,
+; low, high), +5 Y (8.8: fraction, the line, signed), +7 its table entry (kind, angle, Y, X (2), sprite (2)).
+; Drawn in palette slot 5 ($7D: build.py), maker SSM_MK (no fallback frame: ssq_fb). The stage's part (ss.s ss_spc)
+; adds them; ssm_cnt counts this step's sprites before the stage's objects are pruned, ssm_run moves and draws.
+ssm_o      = ss_msg + SS_MSGO                ; (the clear signs' and the checkpoint sign's sprites)
+
+; the letters of table A (0 Start, 1 Goal3, 2 Goal2, 3-12 Tens0-9, 13-14 Hundred1-2) added (SSMsg_AddLtrs; SSLtr_InitA:
+; in place, 30 steps; SSLtr_InitB: from line 0, 45 steps)
+ssm_add:    add a, a
+            ld l, a
+            ld h, 0
+            ld de, ss_msg
+            add hl, de
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            add hl, de
+.l:         ld a, [hl]
+            inc a
+            ret z
+            ld de, SSLT                     ; (a free place; none: the letter not added)
+            ld b, SSLN
+.f:         ld a, [de]
+            and a
+            jr z, .g
+            ld a, e
+            add a, 9
+            ld e, a
+            dec b
+            jr nz, .f
+            jr .nx
+.g:         push hl
+            ld a, [hl+]                     ; the kind: the flips (bits 0-1 -> 6-7), A or B
+            ld c, a
+            and 3
+            rrca
+            rrca
+            ld b, a
+            inc hl                          ; (the angle)
+            ld a, [hl+]
+            ld [ssm_y], a
+            bit 7, c
+            ld a, b
+            ld c, 45
+            jr z, .b
+            or $22
+            ld c, 30
+            jr .k
+.b:         or 1
+            push af
+            xor a
+            ld [ssm_y], a
+            pop af
+.k:         ld [de], a
+            inc e
+            ld a, c
+            ld [de], a
+            inc e
+            xor a
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            xor a
+            ld [de], a
+            inc e
+            ld a, [ssm_y]
+            ld [de], a
+            inc e
+            pop hl
+            ld a, l
+            ld [de], a
+            inc e
+            ld a, h
+            ld [de], a
+.nx:        ld bc, 7
+            add hl, bc
+            jr .l
+
+; (from ss.s by far_call: the argument in B)
+ssm_addb:   ld a, b
+            jp ssm_add
+ssm_goalb:  ld a, b
+            jp ssm_goal
+ssm_signb:  ld a, b
+            jp ssm_sign
+
+; the goal message for A rings (SSMsg_GoalInit: Goal2, or Goal3 and Hundred1 / 2 from 100; the tens' digit)
+ssm_goal:   ld c, 0
+            ld b, a
+            cp 100
+            jr c, .t
+            inc c
+            sub 100
+            ld b, a
+            cp 100
+            jr c, .h
+            inc c
+            sub 100
+            ld b, a
+.h:         push bc
+            ld a, 1
+            call ssm_add
+            pop bc
+            jr .d
+.t:         push bc
+            ld a, 2
+            call ssm_add
+            pop bc
+.d:         ld a, b                         ; (the tens: B / 10)
+            ld e, 0
+.q:         sub 10
+            jr c, .qd
+            inc e
+            jr .q
+.qd:        push bc
+            ld a, e
+            add a, 3
+            call ssm_add
+            pop bc
+            ld a, c
+            and a
+            ret z
+            add a, 12
+            jp ssm_add
+
+; the checkpoint sign: A 1 passed, 0 failed (DoSSCheckpoint: its sound; X $50, Y $30, speed Y -$FF, 32 steps)
+ssm_sign:   ld [sg_ps], a
+            ld hl, $00C4
+            and a
+            jr z, .s
+            ld l, $84
+.s:         call snd_play
+            ld a, 1
+            ld [sg_st], a
+            ld a, 32
+            ld [sg_t], a
+            xor a
+            ld [sg_yf], a
+            ld a, $30
+            ld [sg_y], a
+            ld a, low(-$FF)
+            ld [sg_vy], a
+            ld a, high(-$FF)
+            ld [sg_vy + 1], a
+            ret
+
+; the first clear sign (SSClrMsg1_Init: X $D0, Y $40, speed X -8), the second (SSClrMsg2_Show: X $50, Y $38, 60 steps)
+ssm_clr1:   ld a, 1
+            ld [cl_st], a
+            xor a
+            ld [cl_xf], a
+            ld [cl_x + 1], a
+            ld a, $D0
+            ld [cl_x], a
+            ret
+ssm_clr2:   ld a, 4
+            ld [cl_st], a
+            ld a, 60
+            ld [cl_t], a
+            ld a, $50
+            ld [cl_x], a
+            xor a
+            ld [cl_x + 1], a
+            ret
+
+; the letters alive -> ssm_n (the stage's part: ChkNextIsChild), and this step's message sprites -> ssm_c
+ssm_cnt:    ld hl, SSLT
+            ld bc, SSLN << 8
+.l:         ld a, [hl]
+            and 3
+            jr z, .n
+            inc c
+.n:         ld a, l
+            add a, 9
+            ld l, a
+            dec b
+            jr nz, .l
+            ld a, c
+            ld [ssm_n], a
+            ld a, [sg_st]                   ; (the sign: its flag and its line while shaking and shown)
+            dec a
+            cp 2
+            jr nc, .c
+            inc c
+            inc c
+.c:         ld a, [cl_st]
+            and a
+            jr z, .d
+            inc c
+.d:         ld a, c
+            ld [ssm_c], a
+            ret
+
+; each step (after the stage's objects were pruned): the letters, the checkpoint sign, the clear signs
+ssm_run:    ld a, [ssm_n]                   ; (the letters, the signs: the sign's last state draws nothing)
+            ld hl, sg_st
+            or [hl]
+            ld hl, cl_st
+            or [hl]
+            ret z
+            ld hl, SSLT
+            ld b, SSLN
+.l:         ld a, [hl]
+            and 3
+            jr z, .n
+            push bc
+            push hl
+            call ssm_lt
+            pop hl
+            pop bc
+.n:         ld a, l
+            add a, 9
+            ld l, a
+            dec b
+            jr nz, .l
+            ld a, [sg_st]
+            and a
+            call nz, ssm_sg
+            ld a, [cl_st]
+            and a
+            ret z
+            jp ssm_cl
+
+; letter HL (A: its state)
+ssm_lt:     dec a
+            jr nz, .w
+            ld a, l                         ; SSLtr_SlideIn: 3 lines down, drawn; at its line: waiting
+            add a, 6
+            ld e, a
+            ld d, h
+            ld a, [de]
+            add a, 3
+            ld [de], a
+            push hl
+            call ssm_ld
+            pop hl
+            ld a, l
+            add a, 7
+            ld e, a
+            ld d, h
+            ld a, [de]
+            ld c, a
+            inc e
+            ld a, [de]
+            ld b, a
+            inc bc
+            inc bc
+            ld a, [bc]                      ; (its line)
+            ld c, a
+            ld a, l
+            add a, 6
+            ld e, a
+            ld a, [de]
+            cp c
+            ret c
+            ld a, c
+            ld [de], a
+            ld a, [hl]
+            xor 3
+            ld [hl], a
+            ret
+.w:         dec a
+            jr nz, .fly
+            push hl                         ; SSLtr_Wait: drawn; its wait over: flying off
+            call ssm_ld
+            pop hl
+            inc l
+            dec [hl]
+            ld a, [hl-]
+            and a
+            ret nz
+            set 0, [hl]
+            ret
+.fly:       push hl                         ; SSLtr_FlyOff: its angle and radius (DoSineLookup): X += cos x r >> 8,
+            ld a, l                         ;   Y -= sin x r >> 8; drawn; gone off the screen (X < 0, > $A0, Y < 0)
+            add a, 7
+            ld l, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            inc hl
+            ld a, [hl]
+            call ss_sc
+            pop hl
+            push hl
+            ld de, $600
+            bit 5, [hl]
+            jr z, .r
+            ld d, $08
+.r:         push de
+            ld a, [pj_c]
+            ld c, a
+            ld a, [pj_c + 1]
+            ld b, a
+            call s2mvr
+            ld b, h
+            ld c, l
+            pop de
+            pop hl
+            push hl
+            push de
+            inc l
+            inc l
+            ld a, [hl]                      ; X (16.8) += BC (8.8)
+            add a, c
+            ld [hl+], a
+            ld a, b
+            rla
+            sbc a, a
+            ld d, a
+            ld a, [hl]
+            adc a, b
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl], a
+            pop de
+            ld a, [pj_s]
+            ld c, a
+            ld a, [pj_s + 1]
+            ld b, a
+            call s2mvr
+            ld d, h
+            ld e, l
+            pop hl
+            push hl
+            ld a, l
+            add a, 5
+            ld l, a
+            ld a, [hl]                      ; Y (8.8) -= the product
+            sub e
+            ld [hl+], a
+            ld a, [hl]
+            sbc a, d
+            ld [hl], a
+            pop hl
+            push hl
+            call ssm_ld
+            pop hl
+            push hl
+            inc l
+            inc l
+            inc l
+            ld a, [hl+]                     ; X (16 bits) in 0 .. $A0
+            ld c, a
+            ld a, [hl+]
+            and a
+            jr nz, .gone
+            ld a, c
+            cp $A1
+            jr nc, .gone
+            inc l
+            bit 7, [hl]
+            jr nz, .gone
+            pop hl
+            ret
+.gone:      pop hl
+            ld [hl], 0
+            ret
+
+; letter HL drawn: its sprite at X, Y, its flips, key $9C4 (kind A) or $7D0
+ssm_ld:     ld a, [hl]
+            ld c, a
+            and $C0
+            or $18
+            ld [ssm_y], a
+            ld de, $9C4
+            bit 5, c
+            jr nz, .k
+            ld de, $7D0
+.k:         ld a, e
+            ld [ssr_k], a
+            ld a, d
+            ld [ssr_k + 1], a
+            inc l
+            inc l
+            inc l
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            inc l
+            ld a, [hl+]                     ; (Y, signed)
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            push de
+            ld de, 5
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            pop hl
+            ld a, [ssm_y]
+            ; (on)
+; a message sprite: sprite DE at X HL, Y BC (the NGPC's screen), flags A, key ssr_k: palette slot 5, maker SSM_MK
+ssm_rq:     ld [ssr_f], a
+            ld a, e
+            ld [ssr_s], a
+            ld a, d
+            ld [ssr_s + 1], a
+            ld a, 5
+            ld [ssr_p], a
+            ld a, high(OBJS) + SSM_MK / 2
+            ldh [oz + 1], a
+            xor a
+            ldh [oz], a
+            ld a, 4
+            ldh [rSVBK], a
+            jp ss_rq
+
+; the checkpoint sign (SSChkpt_Shake: Y += its speed, the speed turned every 4th step, drawn, 32 steps; _Show: drawn
+; 3 steps; _End: 30 steps, then the stage told)
+ssm_sg:     dec a
+            jr nz, .s2
+            ld hl, sg_yf
+            ld a, [sg_vy]
+            add a, [hl]
+            ld [hl+], a
+            ld a, [sg_vy + 1]
+            adc a, [hl]
+            ld [hl], a
+            ld a, [sg_t]
+            and 3
+            jr nz, .d1
+            ld hl, sg_vy
+            xor a
+            sub [hl]
+            ld [hl+], a
+            ld a, 0
+            sbc a, [hl]
+            ld [hl], a
+.d1:        call .drw
+            ld hl, sg_t
+            dec [hl]
+            ret nz
+            ld a, $30
+            ld [sg_y], a
+            ld [hl], 3
+            ld a, 2
+            ld [sg_st], a
+            ret
+.s2:        dec a
+            jr nz, .s3
+            call .drw
+            ld hl, sg_t
+            dec [hl]
+            ret nz
+            ld [hl], 30
+            ld a, 3
+            ld [sg_st], a
+.s3:        ld hl, sg_t
+            dec [hl]
+            ret nz
+            xor a
+            ld [sg_st], a
+            inc a
+            ld [ss_sig], a
+            ret
+.drw:       ld a, $FF                       ; (the flag by AniScr_3D448E / 3D4496, then the line at X $50, Y $48)
+            ld [ssr_k], a
+            ld [ssr_k + 1], a
+            ld hl, ssm_o + 8 + 5
+            ld a, [sg_ps]
+            and a
+            jr z, .f
+            ld l, low(ssm_o + 8)
+            ld h, high(ssm_o + 8)
+.f:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            push af
+            ld a, [hl+]                     ; X: $50 + dx
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl]
+            push bc
+            ld c, a                         ; Y: the sign's + dy
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [sg_y]
+            add a, c
+            ld c, a
+            ld a, b
+            adc a, 0
+            ld b, a
+            pop hl
+            push de
+            ld de, $50
+            add hl, de
+            pop de
+            pop af
+            call ssm_rq
+            ld a, $FF
+            ld [ssr_k], a
+            ld [ssr_k + 1], a
+            ld hl, ssm_o + 6
+            ld a, [sg_ps]
+            and a
+            jr z, .t
+            ld hl, ssm_o + 4
+.t:         ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld hl, $50
+            ld bc, $48
+            ld a, $18
+            jp ssm_rq
+
+; the clear signs: 1-3 the first (SSClrMsg1_Fly: X -= 8, drawn, at X < $50 there, 30 steps; _Exit: X -= 8, drawn,
+; at X <= -$30 the stage told), 4 the second (drawn 60 steps, then the stage told); key 0
+ssm_cl:     cp 4
+            jr z, .c2
+            cp 2
+            jr z, .w
+            ld hl, cl_x                     ; (fly / exit: the fraction stays)
+            ld a, [hl]
+            sub 8
+            ld [hl+], a
+            ld a, [hl]
+            sbc a, 0
+            ld [hl], a
+            call .d1
+            ld a, [cl_st]
+            cp 3
+            jr z, .ex
+            ld a, [cl_x + 1]
+            and a
+            ret nz
+            ld a, [cl_x]
+            cp $50
+            ret nc
+            ld a, $50
+            ld [cl_x], a
+            ld a, 30
+            ld [cl_t], a
+            ld a, 2
+            ld [cl_st], a
+            ret
+.ex:        ld a, [cl_x]                    ; (X > -$30: on)
+            sub low(-$30) + 1
+            ld a, [cl_x + 1]
+            sbc a, high(-$30)
+            jr z, .x0
+            rla
+            ret nc
+            jr .tell
+.x0:        ret
+.w:         call .d1
+            ld hl, cl_t
+            dec [hl]
+            ret nz
+            ld a, 3
+            ld [cl_st], a
+            ret
+.c2:        ld hl, ssm_o + 2
+            ld bc, $38
+            call .dr
+            ld hl, cl_t
+            dec [hl]
+            ret nz
+.tell:      xor a
+            ld [cl_st], a
+            inc a
+            ld [ss_sig], a
+            ret
+.d1:        ld hl, ssm_o
+            ld bc, $40
+.dr:        xor a
+            ld [ssr_k], a
+            ld [ssr_k + 1], a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, [cl_x]
+            ld l, a
+            ld a, [cl_x + 1]
+            ld h, a
+            ld a, $18
+            jp ssm_rq
+
 section wram, ssv_end                ; (after ss.s's variables)
 ssp_fe:     ds SPRQ_MAX                     ; the requests' frames (the pre-pass's fc_get: the entry, $FF)
 ssq_i:      ds 1
@@ -4037,4 +4778,19 @@ ssp_nofl:   ds 1                            ; SpcStg +3B: no flowers (the Game O
 ssp_flw:    ds 1                            ; SpcStg's Angle: a flower got (a continue)
 ssp_on:     ds 1                            ; byte_6909: the ring count shown
 ssp_dn:     ds 1
+ssm_n:      ds 1                            ; the message letters alive, this step's message sprites (ssm_cnt)
+ssm_c:      ds 1
+ssm_y:      ds 1
+sg_st:      ds 1                            ; the checkpoint sign: its state (1 shaking, 2 shown, 3 waiting), steps,
+sg_t:       ds 1                            ;   passed, Y (8.8), its speed
+sg_ps:      ds 1
+sg_yf:      ds 1
+sg_y:       ds 1
+sg_vy:      ds 2
+cl_st:      ds 1                            ; the clear signs: the state (1-3 the first, 4 the second), steps, X (16.8)
+cl_t:       ds 1
+cl_xf:      ds 1
+cl_x:       ds 2
+ssp_f4:     ds 1                            ; palette slot 4 now: 0 $9E, 1 $EF (the flower's blink)
+ss_o2:      ds 1                            ; OAMMID: the OAM with the messages' cells reversed (ssp_oam)
 sspv_end:

@@ -603,10 +603,27 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
     (~28%), sprite building (~16%), the projection (~11%), requests and pruning (~8%), the frame pre-pass (~8%),
     line interrupts (~7%) and sound (~4%). Candidates: pruning folded into the sort (drop the sorted list's
     tail), a whole-sprite-on-screen path in `ssc`, the request routines merged.
-- Next: messages (START, GET n RINGS!, checkpoints), fail / clear, emeralds, the results, the Game Option's SPECIAL
-  STAGE entry; then the timing against the original (orig.py style: the original runs its script after the START
-  message, so the counts' times can only be compared once the messages are in; the per-ring times, 10 frames
-  apart, already match).
+- Fourth part (2026-12-09): the stage's states as SpcStg's (ss.s `ss_ctl`, `ss_ph`): the opening message, START
+  (SSMsg_Start), then the script; GET n RINGS! at each goal (Goal2 / Goal3 with Hundred1-2, the tens' digit);
+  at a checkpoint the sign (COOL! / NOT ENOUGH RINGS..., its hand, SSChkpt_Shake / _Show / _End, sounds $84 / $C4)
+  and the next goal, or the failure (the tube slower every 10 steps to delay 8, then 15, stopped, two waits,
+  the fade); at the end with enough rings the clear: CLEAR! flying in and out, the emerald (SpcStg_Object 2 at
+  angle $C0, its palette by stage from SSEmeraldPals), the count off, Sonic's pose, the emerald's music, GOT A
+  CHAOS EMERALD!, the emerald recorded (`ss_emr`, bit by stage below 6, not from the Game Option), the fade
+  (its delay EnoughSSRings + 2 as the original). The message object's signals reach the stage a step later as
+  in the original (`ss_mso` after `ss_ctl`). The letters (SSLtr_InitA / InitB, slide, wait, fly off on their
+  angle) in a 12-entry table in CK8 (ss2.s `ssm_*`), drawn in palette slot 5 ($7D). The messages' tables, the
+  clear signs and the checkpoint sign's sprites come from the owner's ROM (sonic.py SS_MSG_TABS,
+  build.py `ss_msg_data`).
+- Rows wider than 10 sprites (START with its two flags: 14 cells; GOT A CHAOS EMERALD!: 19): the Color shows 10 a
+  line, the NGPC all. Every other frame the OAM is shown from a copy with the messages' entries in reverse order
+  (`ssp_o2` -> OAMMID in WRAM 2, `ss_vbl`): the middle of a row always shows, its ends every other frame.
+- Fixed with it: the interrupt routines' RAM copy had grown past $CE00 into the stage's variables (the CPU ran
+  into empty ROM at the stage's start); a dead copy routine removed, and the build now refuses a copy that
+  reaches the variables. The `--pjchk` build's counters moved to $C400 (PL, free in the stage).
+- Next: the results (SSRes_*: the tally, a continue from the flowers), pause in the stage, the Game Option's
+  SPECIAL STAGE entry; then the timing against the original (orig.py style), and the lag left in bomb bends
+  (stages 3, 5, 6: 3-6 frames lost per 2400).
 
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through

@@ -8,6 +8,7 @@
 section bank 0, main_end
 game_start: xor a
             ld [cur_level], a
+            ld [ss_emr], a
             ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's less one: the HUD starts at 2)
             dec a
             ld [lives], a

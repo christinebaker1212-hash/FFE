@@ -854,6 +854,34 @@ def ss_bend_tables(sv, bt):
     return out
 
 
+def ss_msg_data(rom):
+    """the special stage's messages (ss2.s ssm_*): 15 tables' offsets (2 bytes each; SSMsgStart, Goal3, Goal2,
+    Tens0-9, Hundred1-2), then the tables: kind, angle, Y, X (2), sprite (2) a letter, $FF; then the clear signs'
+    sprites (CLEAR, the emerald's line: AniScr_3D455F / 3D4563) and the checkpoint sign's: the passed / failed
+    lines (DoSSCheckpoint's Spr_022D_34E0 / Spr_022E_34F6), the flag's sprite, flags, X, Y passed then failed
+    (AniScr_3D448E / 3D4496: 04 ff ssss xx yy, then a wait for ever)"""
+    tabs = sonic.ss_msg_tables(rom)
+    body, offs = b'', []
+    for t in tabs:
+        offs.append(2 * len(tabs) + len(body))
+        for kind, ang, y, x, spr in t:
+            assert 0 <= y < 256 and kind & 0x7C == 0
+            body += struct.pack('<BBBhH', kind, ang, y, x, spr)
+        body += b'\xff'
+    out = b''.join(struct.pack('<H', o) for o in offs) + body
+    tail = len(out)
+    out += b''.join(struct.pack('<H', sonic.ss_msg_script(rom, a)) for a in sonic.SS_CLR_SCRIPTS)
+    out += struct.pack('<HH', 0x34E0, 0x34F6)
+    for a in (0x3D448E, 0x3D4496):
+        o = a - ROM_BASE
+        assert rom.b[o] == 4 and rom.b[o + 6:o + 8] == b'\x03\x00', hex(a)
+        ff = rom.b[o + 1] & 0xC0                                  # (obj2.s an_sfp: the object's flags $18 xor
+        dx = rom.b[o + 4] - (rom.b[o + 4] & 128) * 2              #   ff, an offset negated when mirrored)
+        dy = rom.b[o + 5] - (rom.b[o + 5] & 128) * 2
+        out += struct.pack('<HBbb', rom.u16(o + 2), 0x18 ^ ff, -dx if ff & 0x80 else dx, -dy if ff & 0x40 else dy)
+    return out, tail
+
+
 def ss_bomb_sprites(rom):
     """the special stage bomb's script (AniScr_3CA27B): the frame choice by +45 (5 sprites, flags 0), a wait for
     ever (each step the frame picked again by the size): its 5 sprites"""
@@ -1056,7 +1084,11 @@ def main():
     bend_tabs = ss_bend_tables(sv, bt)
     syms['SS_ACOS'] = rom.b[0x1CA861:0x1CA861 + 257]              # SqrVals (sub_3CA962)
     syms['SS_PALS'] = b''.join(b'\0\0' + b''.join(struct.pack('<H', rgb555(c)) for c in rom.palette(i))
-                               for i in (0, 1, 0x9D, 0x9C, 0x9E, 0xEF, 8, 0x15C, 7))
+                               for i in (0, 1, 0x9D, 0x9C, 0x9E, 0x7D, 8, 0x15C, 7, 0xEF))
+    # (slot 5: the messages' $7D, the flower's blink $EF written into slot 4: ss2.s; one flower in each script)
+    syms['SS_EPAL'] = b''.join(b'\0\0' + b''.join(struct.pack('<H', rgb555(c)) for c in rom.palette(rom.u16(0x1C9DE5 + 2 * k)))
+                               for k in range(8))                 # SSEmeraldPals, by stage
+    syms['SS_MSG'], syms['SS_MSGO'] = ss_msg_data(rom)
     syms['SS_OSZ'] = rom.b[0x1C9FEA:0x1C9FEA + 24]                 # SSObjSizes (depth limit, size)
     syms['SS_RING'] = ss_ring_sprites(rom)
     syms['SS_BOMB'] = ss_bomb_sprites(rom)
@@ -1086,6 +1118,8 @@ def main():
     bank_check(src)
     L = r.labels                                    # (the special stage's RAM copies: ss2.s ssc, ss.s ss_rd4 in $C500-$C5FF)
     assert 0xC500 + L['ssc_end'] - L['ssc'] <= 0xC5B0 and 0xC5B0 + L['ss_rd4_end'] - L['ss_rd4'] <= 0xC600, 'SS RAM copies'
+    assert 0xCC00 + L['ssram_end'] - L['ssram'] <= L['SSV'], 'the special stage\'s interrupt routines (ss.s ssram, ' \
+        'copied to $CC00) reach its variables at $%04X' % L['SSV']
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))
     if code:                                        # our routines by original address (code_find)
