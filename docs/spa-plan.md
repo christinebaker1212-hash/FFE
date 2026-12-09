@@ -653,8 +653,13 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   - letters that appear in place (SSLtr_InitA) wait from the step after they are added (InitA runs in the step
     they are added in and only sets the next state); the rings-needed message lasted a step less (84 frames for 86).
   Now every state change and script event is on the original's frame, counted from the tube's start.
-  Known: each tube picture shows 4 frames after the step that picks it (the NGPC: 2), because its tiles, map and
-  attributes take three V-Blanks. To be fixed by staging the next picture a step early or by H-Blank DMA.
+  Each tube picture now shows in the V-Blank 2 frames after the step that picks it, as the NGPC's copy (it was 5):
+  its tiles, map and attributes take three or four V-Blanks, so the steps between pictures (ss.s ss_pre) walk the
+  tube's instructions with the turn asked so far (ss_peek, no CurDir), upload that picture into the hidden buffer
+  and hold it (ss_hold $FF); its BGData releases it (ss_hold 2, counted down in the V-Blank). If the turn asked
+  changes the picture, the staged one is dropped (ss_cancel) and the new one staged; if the BGData's picture is
+  still another, it is uploaded as before (late). Checked: the same pictures in the same order as before on stages
+  1, 4, 6; delays of 2 frames but in the fade-in's first pictures and in late steps (3-4).
 - The pause (pause.s ss_pz): Option (Start) stops the stage with sound $88 from SpcStg_PauseOn (the rings-needed
   message) until the controls lock (PauseEnable_Off with byte_6910 bit 0). The NGPC loads its box on plane 1
   (LoadPause_Spc), but the tube covers it there and the original shows no bar (seen in the emulator, two places);
@@ -662,7 +667,8 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 - The Game Option's SPECIAL STAGE (OptScr_SSPlay: the score cleared, stage 0, then stage k while emerald k is held,
   a failure ends it, after the 6th AllClear_Load) needs GetPuzzleOpts >= 2 and emerald 0: it waits for the saves and
   the puzzle's progress.
-- Next: the lag left in bomb bends (stages 3, 5, 6: 3-6 frames lost per 2400), the picture timing above.
+- Next: the lag left in bomb bends (now 1-2 steps lost per 2400 frames on stages 3 and 6; the objects' pass takes
+  about two thirds of a step there).
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

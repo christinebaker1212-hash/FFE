@@ -266,8 +266,9 @@ work remaining, scope and plan. Commit and push it with the work.
   Then (2026-12-09): the stage's timing as the NGPC's (script waits set the whole count; in-place message letters
   start a step later); the pause (pause.s): levels with the NGPC's PAUSE bar (window layer, borrowed cache slots,
   palette 7 swapped in H-Blank), the special stage frozen without a bar as the original shows it; music on, the game
-  resumes exactly. The Game Option's SPECIAL STAGE waits for saves / puzzle progress. Known: tube pictures show 4
-  frames after their step (the NGPC 2). Next: the lag in bomb bends, the picture timing.
+  resumes exactly. The Game Option's SPECIAL STAGE waits for saves / puzzle progress. Then: tube pictures shown 2
+  frames after their step as the NGPC's (staged in the steps between: ss.s ss_pre / ss_peek / ss_hold; was 5).
+  Next: the last lag in bomb bends (1-2 steps per 2400 frames).
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

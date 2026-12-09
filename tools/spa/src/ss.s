@@ -60,6 +60,9 @@ ss_run:     xor a
             ld hl, SSV + 1                  ; the variables (the stage kept)
             ld bc, ssv_end - SSV - 1
             call memclr
+            ld hl, ss_pf
+            ld bc, 4
+            call memclr
             ld hl, OAMBUF
             ld bc, 160
             call memclr
@@ -137,7 +140,10 @@ ss_run:     xor a
             ld a, [ss_st]
             cp SS_DONE
             jr nz, .loop
-            call ss_idle                    ; (the uploads over)
+            ld a, [ss_pf]                   ; (a staged picture dropped, the uploads over)
+            and a
+            call nz, ss_cancel
+            call ss_idle
             call ssr_run                    ; the results (ssr.s)
             di                              ; the game's interrupt routines again, then the display off
             xor a
@@ -786,7 +792,7 @@ ss_tube:    ld hl, ss_tw
             ld a, [hl]
             dec [hl]
             cp 2
-            ret nc
+            jr nc, ss_pre                   ; (a step between: the next picture staged early)
 .i:         ld hl, ss_ins
             ld a, [hl+]
             ld h, [hl]
@@ -820,7 +826,95 @@ ss_tube:    ld hl, ss_tw
             ld a, [ss_tdel]
             ld [ss_tw], a
             ld a, [ss_ib + 2]
-            ; (on)
+            ld b, a
+            ld a, [ss_pf]                   ; staged already (ss_pre): shown in the V-Blank 2 frames on, as the
+            and a                           ;   NGPC's copy shows it
+            jr z, .np
+            ld a, [ss_pfp]
+            cp b
+            jr nz, .cx
+            ld a, [ss_set]
+            ld hl, ss_pfs
+            cp [hl]
+            jr nz, .cx
+            xor a
+            ld [ss_pf], a
+            ld a, 2
+            ld [ss_hold], a
+            ret
+.cx:        push bc                         ; (another picture: that one as before, late)
+            call ss_cancel
+            pop bc
+.np:        ld a, b
+            jp ss_show
+; ---- the steps between: the next picture (the instructions walked with the turn asked now) uploaded into the
+; hidden buffer once the one before is shown, held (ss_hold $FF) until its BGData; staged again if the turn asked
+; changes the picture
+ss_pre:     ld a, [ss_pf]
+            and a
+            jr z, .new
+            call ss_peek
+            ld hl, ss_pfp
+            cp [hl]
+            jr nz, .chg
+            ld a, [ss_set]
+            ld hl, ss_pfs
+            cp [hl]
+            ret z
+.chg:       call ss_cancel
+.new:       ld a, [ss_jn]
+            ld b, a
+            ld a, [ss_flip]
+            or b
+            ret nz
+            call ss_peek
+            ld [ss_pfp], a
+            ld b, a
+            ld a, [ss_set]
+            ld [ss_pfs], a
+            ld a, $FF
+            ld [ss_hold], a
+            ld a, 1
+            ld [ss_pf], a
+            ld a, b
+            jr ss_show
+
+; the uploads of a staged picture dropped (its buffer hidden)
+ss_cancel:  di
+            xor a
+            ld [ss_jn], a
+            ld [ss_flip], a
+            ld [ss_hold], a
+            ld [ss_pf], a
+            ei
+            ret
+
+; A: the next BGData's picture, the instructions walked with the turn asked now (no CurDir)
+ss_peek:    ld hl, ss_ins
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+.i:         ld de, ss_ib
+            ld bc, 6
+            call ss_rdd
+            ld a, [ss_ib]
+            and a
+            jr z, .pic
+            dec a
+            jr nz, .n
+            ld a, [ss_ndir]
+            ld hl, ss_ib + 1
+            cp [hl]
+            ld hl, ss_ib + 2
+            jr z, .j
+.n:         ld hl, ss_ib + 4
+.j:         ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jr .i
+.pic:       ld a, [ss_ib + 2]
+            ret
+
 ; ---- picture A of the stage's set: read, staged, its uploads started (shown after them)
 ss_show:    push af
             call ss_idle                    ; (the one before up and shown)
@@ -1399,11 +1493,19 @@ ss_vbl:     push af
             ld a, [ss_lk]
             and a
             jr nz, .nf
-            ld a, [ss_flip]
+            ld hl, ss_hold                  ; (a staged picture: shown when its count, from its BGData, is over)
+            ld a, [hl]
+            inc a
+            cp 2
+            jr c, .hk
+            dec [hl]
+.hk:        ld a, [ss_flip]
             and a
             jr z, .nf
             dec a
             jr nz, .tb
+            or [hl]
+            jr nz, .nf
             ldh a, [rLCDC]                  ; (the picture: the other BG map)
             xor 8
             ldh [rLCDC], a
@@ -1755,3 +1857,9 @@ ss_ms:      ds 1                            ; the message object's state (1-2 th
 ss_mt:      ds 1
 ss_pzen:    ds 1                            ; PauseEnable (SpcStg_PauseOn; off with byte_6910 bit 0: pause.s ss_pz)
 ssv_end:
+
+section wram, $CFE0                 ; (after ss2.s's $CF00 section; cleared at the stage's start: ss_run)
+ss_pf:      ds 1                            ; a picture staged early (ss_pre), its number and set, the V-Blanks
+ss_pfp:     ds 1                            ;   before it shows ($FF: until its BGData)
+ss_pfs:     ds 1
+ss_hold:    ds 1
