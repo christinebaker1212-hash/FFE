@@ -787,68 +787,6 @@ o_hd:       ldh a, [oi]
             ld [hl], a
             ret
 
-; the HUD's request (as o_putspr): sprite DE at (C, o_sy), flags $18, palette hud_pal -> HUDQ; a request
-; unlike the last step's marks it (hud_pd) for ospr.s hud_go
-hq_put:     ld a, [hud_qn]
-            cp HUD_N
-            ret nc
-            ld b, a
-            inc a
-            ld [hud_qn], a
-            ld a, b
-            add a, a
-            add a, a
-            add a, a
-            add a, low(HUDQ)
-            ld l, a
-            ld h, high(HUDQ)
-            ld a, e
-            cp [hl]
-            jr nz, .d0
-            inc l
-            ld a, d
-            cp [hl]
-            jr nz, .d1
-            inc l
-            ld a, c
-            cp [hl]
-            jr nz, .d2
-            inc l
-            inc l
-            ld a, [o_sy]
-            cp [hl]
-            jr nz, .d4
-            inc l
-            inc l
-            inc l
-            ld a, [hud_pal]
-            cp [hl]
-            ret z
-            ld [hl], a
-            jr .m
-.d0:        ld [hl], e
-            inc l
-.d1:        ld [hl], d
-            inc l
-.d2:        ld [hl], c
-            inc l
-            ld [hl], 0
-            inc l
-.d4:        ld a, [o_sy]
-            ld [hl+], a
-            ld a, [o_sy + 1]
-            ld [hl+], a
-            ld [hl], $18
-            inc l
-            ld a, [hud_pal]
-            ld [hl], a
-.m:         ld a, b
-            add a, low(hud_pd)
-            ld l, a
-            ld h, high(hud_pd)
-            ld [hl], 1
-            ret
-
 ; 4 bytes of original data at B:HL -> pt_buf (any bank's caller)
 ngp_get4:   call ngp_map
             ld de, pt_buf

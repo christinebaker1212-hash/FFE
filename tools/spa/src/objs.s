@@ -1701,6 +1701,296 @@ ngp_39FB34: call o_ent
             call os16
 .draw:      jp o_anim
 
+; ---- more than 10 sprites on a line (the Color shows the first 10 by OAM order; the NGPC has no such limit):
+; the entries after the HUD's in units (Sonic's; then runs of the objects' entries with the same attribute bit 4,
+; their object's number's parity: an object's layers stay together and in order) rotated, a unit further each
+; picture: the picture between (OAMMID, shown first) starts with unit k, the step's own (the shadow) with k + 1,
+; the next step's with k + 2 and k + 3, so what a line drops changes every frame (flicker, as Game Boy games do
+; it) instead of losing the same sprites.
+; Line counts by a difference array (WRAM 6 SPL_CNT: +1 at y, -1 at y + 16, summed down the lines). Only with
+; 11 or more entries after the HUD's (fewer cannot fill a line but on the HUD's rows). sp_se, sp_end: Sonic's
+; entries' end, the shadow's end (spr.s spr_build). Run in the spare time after the step (game.s): skipped when
+; the step left too little of it (that step's pictures keep the order). DE kept; leaves WRAM 1.
+SPL_CNT    = $D400                          ; (WRAM 6, 256 bytes: zero between calls)
+SPL_U      = $D500                          ; (WRAM 6) the units' first entries
+sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s cd_rot orders the entries)
+            and a
+            ret nz
+            ldh a, [vbl_last]               ; (in the spare time after the step: none when it is late or
+            ld c, a                         ;   too near the V-Blank that shows the picture between)
+            ldh a, [vbl_cnt]
+            sub c
+            cp 2
+            ret nc
+            ldh a, [rLY]                    ; (the count: up to 10 lines; the rotation up to 14: double speed)
+            cp 132
+            ret nc
+            ld a, [hud_on]
+            ld c, a
+            ld a, [sp_end]
+            ld b, a                         ; B = the end
+            sub c
+            cp 11 * 4
+            ret c
+            push de
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, OAMBUF
+            ld d, high(SPL_CNT)
+.c:         ld e, [hl]                      ; y (1-159; 0 hidden: counted on lines above the screen)
+            ld a, [de]
+            inc a
+            ld [de], a
+            ld a, e
+            add a, 16
+            ld e, a
+            ld a, [de]
+            dec a
+            ld [de], a
+            ld a, l
+            add a, 4
+            ld l, a
+            cp b
+            jr c, .c
+            ld h, d                         ; the lines: 16 above the screen, 144 on it, 16 below (cleared)
+            ld l, 0
+            ld c, l
+            xor a
+            ld e, 16
+.p0:        add a, [hl]
+            ld [hl], c
+            inc l
+            dec e
+            jr nz, .p0
+            ld e, 144 / 4
+.p1:        add a, [hl]
+            ld [hl], c
+            inc l
+            cp 11
+            jr nc, .ov
+            add a, [hl]
+            ld [hl], c
+            inc l
+            cp 11
+            jr nc, .ov
+            add a, [hl]
+            ld [hl], c
+            inc l
+            cp 11
+            jr nc, .ov
+            add a, [hl]
+            ld [hl], c
+            inc l
+            cp 11
+            jr nc, .ov
+            dec e
+            jr nz, .p1
+            ld e, 16
+.p2:        ld [hl], c
+            inc l
+            dec e
+            jr nz, .p2
+            jr .x
+.ov:        ld [hl], c                      ; a line over 10: the rest cleared
+            inc l
+            ld a, l
+            cp 176
+            jr c, .ov
+            ldh a, [rLY]
+            cp 130
+            jr nc, .x
+            ld de, SPL_U                    ; the units
+            ld a, [hud_on]
+            ld c, a
+            ld a, [sp_se]
+            cp c
+            jr z, .s0
+            ld a, c                         ; Sonic's
+            ld [de], a
+            inc e
+.s0:        ld a, [sp_se]
+            ld l, a
+            ld h, high(OAMBUF)
+.un:        ld a, l
+            cp b
+            jr nc, .ue
+            ld [de], a                      ; an object run starts
+            inc e
+            or 3
+            ld l, a
+            ld a, [hl]
+            and $10
+            ld c, a
+.ur:        ld a, l
+            add a, 4
+            ld l, a
+            sub 3
+            cp b
+            jr nc, .ue
+            ld a, [hl]
+            and $10
+            cp c
+            jr z, .ur
+            ld a, l
+            and $FC
+            ld l, a
+            jr .un
+.ue:        ld a, e                         ; the count (SPL_U is page-aligned)
+            cp 2
+            jr c, .x
+            ld c, a
+            ld a, [sp_rc]
+.m:         cp c
+            jr c, .mk
+            sub c
+            jr .m
+.mk:        ld h, high(SPL_U)               ; k: the picture between's (shown first), k + 1 the step's,
+            ld l, a                         ;   k + 2 the next step's (mod the count)
+            ld d, [hl]
+            inc a
+            cp c
+            jr c, .m2
+            xor a
+.m2:        ld l, a
+            ld e, [hl]
+            inc a
+            cp c
+            jr c, .m3
+            xor a
+.m3:        ld [sp_rc], a
+            push de
+            ld a, [hud_on]
+            ld l, a
+            ld a, e
+            cp l
+            jr z, .r2
+            ld b, a
+            ld a, [sp_end]
+            ld c, a
+            ld h, high(OAMBUF)
+            call sp_rot
+.r2:        pop de
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [hud_on]
+            ld l, a
+            ld a, d
+            cp l
+            jr z, .x
+            ld b, a
+            ld a, [sp_end]
+            ld c, a
+            ld h, high(OAMMID)
+            call sp_rot
+.x:         ld a, 1
+            ldh [rSVBK], a
+            pop de
+            ret
+
+; entries [L, C) of page H rotated so the one at B comes first (L < B < C): three reversals
+sp_rot:     push hl
+            push bc
+            ld d, h
+            ld a, b
+            sub 4
+            ld e, a
+            call sp_rev
+            pop bc
+            pop hl
+            push hl
+            push bc
+            ld l, b
+            ld d, h
+            ld a, c
+            sub 4
+            ld e, a
+            call sp_rev
+            pop bc
+            pop hl
+            ld d, h
+            ld a, c
+            sub 4
+            ld e, a
+; entries L to E of page H (D = H) reversed in place
+sp_rev:     ld a, l
+            cp e
+            ret nc
+            ld b, 4
+.b:         ld c, [hl]
+            ld a, [de]
+            ld [hl+], a
+            ld a, c
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .b
+            ld a, e
+            sub 8
+            ld e, a
+            jr sp_rev
+
+; the HUD's request (as o_putspr): sprite DE at (C, o_sy), flags $18, palette hud_pal -> HUDQ; a request
+; unlike the last step's marks it (hud_pd) for ospr.s hud_go
+hq_put:     ld a, [hud_qn]
+            cp HUD_N
+            ret nc
+            ld b, a
+            inc a
+            ld [hud_qn], a
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            add a, low(HUDQ)
+            ld l, a
+            ld h, high(HUDQ)
+            ld a, e
+            cp [hl]
+            jr nz, .d0
+            inc l
+            ld a, d
+            cp [hl]
+            jr nz, .d1
+            inc l
+            ld a, c
+            cp [hl]
+            jr nz, .d2
+            inc l
+            inc l
+            ld a, [o_sy]
+            cp [hl]
+            jr nz, .d4
+            inc l
+            inc l
+            inc l
+            ld a, [hud_pal]
+            cp [hl]
+            ret z
+            ld [hl], a
+            jr .m
+.d0:        ld [hl], e
+            inc l
+.d1:        ld [hl], d
+            inc l
+.d2:        ld [hl], c
+            inc l
+            ld [hl], 0
+            inc l
+.d4:        ld a, [o_sy]
+            ld [hl+], a
+            ld a, [o_sy + 1]
+            ld [hl+], a
+            ld [hl], $18
+            inc l
+            ld a, [hud_pal]
+            ld [hl], a
+.m:         ld a, b
+            add a, low(hud_pd)
+            ld l, a
+            ld h, high(hud_pd)
+            ld [hl], 1
+            ret
+
 ; ---- the HUD's sprites (in this bank: the fixed bank is full; hud_load fills HUDQ with hud_qn requests; hq_put marks the changed ones
 ; in hud_pd): a request's frame shows once it is ready (until then the one before it: no blank digit
 ; while a new one uploads); the shown frames are kept (stamped) every step; their OAM entries (HUDOAM,

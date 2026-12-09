@@ -590,9 +590,12 @@ spr_q:      and a
             ld d, a
             ld a, [hl+]                     ; flags: H (bit 7), V (bit 6)
             ldh [s_fl], a
-            ld a, [hl]                      ; the palette; bits 3-7 the object (o_putspr, an_put)
-            and 7
-            ldh [s_attr], a
+            ld a, [hl]                      ; the palette; bits 3-7 the object (o_putspr, an_put); into bit 4
+            and $0F                         ;   (unused on the Color) the object's parity: objs.s sp_ovf's units
+            cp 8
+            jr c, .pp
+            add a, 8
+.pp:        ldh [s_attr], a
             ld a, [so_mid]                  ; the picture between: the object's half move (+7D, +7E; obj.s
             and a                           ;   o_hd), or what stands still in the level
             jr z, .nm

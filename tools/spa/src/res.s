@@ -40,6 +40,7 @@ RS_QN      = $DDBB                 ; the tile runs still to upload (rsvbl), thei
 RS_QB      = $DDBC
 RS_QP      = $DDBD
 RS_OZ      = $DDCC                 ; the results object (oz: rs_gl)
+RS_LW      = $DDCE                 ; (rsrec) the event's line when it was waited for, else $FF; (rsoam) its last line
 RS_PEND    = $DDCB                 ; 1: the picture's map copy due once the runs are up (rsvbl)
 RS_QS      = $DDBF                 ; the next run's source (2)
 RS_PV      = $DDC1                 ; 1: the pictures (the camera is the record's)
@@ -1591,9 +1592,17 @@ rsrec:      push hl                         ; (the next record's place first)
             pop hl
             ld a, [hl+]                     ; line
             ld d, a
+            ld a, $FF                       ; (the line begun: by the interrupt, its drawing likely over; the
+            ld [RS_LW], a                   ;   colours in its H-Blank, at once if it has come: waiting for the
+            ldh a, [rLY]                    ;   drawing first would miss it when the line has few sprites)
+            cp d
+            jr nc, .in
+            ld a, d                         ; (waited for: at its start, its drawing first: a line begins
+            ld [RS_LW], a                   ;   with a moment of mode 0)
 .wl:        ldh a, [rLY]
             cp d
             jr c, .wl
+.in:
             ld a, [hl+]                     ; kind
             ld e, a
             cp 2
@@ -1612,7 +1621,7 @@ rsrec:      push hl                         ; (the next record's place first)
             bit 0, b
             jr z, .oq
             ldh [rBCPS], a
-            ldh a, [rLY]                    ; (the line's H-Blank: late, the next one)
+            ld a, [RS_LW]                   ; (the line's H-Blank: late, the next one)
             cp d
             jr nz, .w0
 .w3:        ldh a, [rSTAT]
@@ -1650,7 +1659,7 @@ rsrec:      push hl                         ; (the next record's place first)
             inc h
 .oq1:       ld a, [hl+]
             ldh [rBCPS], a
-            ldh a, [rLY]
+            ld a, [RS_LW]
             cp d
             jr nz, .v0
 .v3:        ldh a, [rSTAT]
@@ -1871,7 +1880,20 @@ rsoam:      ld a, [hl+]
             ld a, [RS_OJ]
             and a
             call z, rs_plan
-.l:         ld a, [RS_PH]
+            ld hl, RS_EVP                   ; (no later than the line before the next record's: an entry
+            ld a, [hl+]                     ;   at most a line, the rest in the next job; the plan's time
+            ld h, [hl]                      ;   would otherwise make that record a line or two late)
+            ld l, a
+            ld a, [hl]
+            dec a
+            ld [RS_LW], a
+.l:         ldh a, [rLY]
+            ld c, a
+            ld a, [RS_LW]
+            cp c
+            jr c, .dn
+            jr z, .dn
+            ld a, [RS_PH]
             and a
             ld a, [RS_OWE]
             jr nz, .lm

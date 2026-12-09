@@ -255,6 +255,9 @@ game_loop:  call wait_vbl
 .nr:
             call prof_mk
             call prof_end
+            ld hl, sp_ovf                   ; (a line with more than 10 sprites: objs.s, in the spare time)
+            ld a, OBJB
+            call far_call
             call pre_run
             jp game_loop
 .clear:     ld a, [cur_level]

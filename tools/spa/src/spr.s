@@ -269,12 +269,16 @@ spr_build:  ld a, [plr_spr + 1]
             dec a
             ldh [s_cnt], a
             jr nz, .e
-.hide:      call mid_seg
+.hide:      ld a, e                         ; (Sonic's entries end: objs.s sp_ovf)
+            ld [sp_se], a
+            call mid_seg
             ld a, 1
             ld [so_mid], a
             call spr_objs                   ; the objects' sprites
             xor a
             ld [so_mid], a
+            ld a, e                         ; (a line with more than 10 sprites: the units rotated in the
+            ld [sp_end], a                  ;   spare time, objs.s sp_ovf from game.s)
             ld a, [spr_le]                  ; the rest hidden: only those shown last time
             ld c, a
             ld a, e
@@ -341,6 +345,11 @@ mid_seg:    ldh a, [m_st]
             ret
 
 spr_end:
+
+section wram, $C0FA                 ; (stat_vec is at $C0A4-$C0AF)
+sp_se:      ds 1                            ; (objs.s sp_ovf) Sonic's entries' end, the shadow's end, the rotation
+sp_end:     ds 1
+sp_rc:      ds 1
 
 section wram, $C4C0
 spr_cur:    ds 2
