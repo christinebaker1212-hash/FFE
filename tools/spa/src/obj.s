@@ -14,8 +14,6 @@ section bank 0, ring_end
 ; they run with WRAM 4 mapped.
 
 LVLOBJF    = $D000
-SPRQ       = $DF00          ; (WRAM 4) the step's sprite requests: sprite (2), x (2), y (2), flags,
-SPRQ_MAX   = 30             ;   palette (8 bytes)
 
 ; ---- original addresses: B = bits 16-23 ($20-$3F), HL = bits 0-15 -> HL in its GBC bank (mapped)
 ngp_map:    ld a, b

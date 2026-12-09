@@ -238,6 +238,10 @@ work remaining, scope and plan. Commit and push it with the work.
   capsule acts: pictures drawn into the level at the end camera, Sonic behind the letters, bonuses counted, 0 lag
   in the results (details: docs/spa-plan.md "The act results"). Next: level transitions / the camera after an act,
   demo, special stages.
+  Then (2026-12-09): the death as the NGPC (life lost on falling off screen, 50-step wait, then the fade), time over
+  at 9:59 with TIME OVER, GAME OVER (its music) sliding in, loads behind white, the clock's red flash from 9:00,
+  object palettes with the same colours sharing a slot (docs/spa-plan.md "The death, time over ..."). Lag 0 on all
+  13 levels. Next: the camera after an act, demo, special stages.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

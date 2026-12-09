@@ -798,18 +798,20 @@ def ram_check(src):
         raise SystemExit('RAM overlap: ' + '; '.join(bad))
 
 
-def son_pals(rom):
-    """the object palette ids whose colours are one of Sonic's GBC OBJ palettes 0-3 (obj2.s pal_add uses his: the
-    four shared ones are few): id low, high, palette; then $FF $FF"""
+def pal_canon(rom):
+    """bank 2 $7800 (bgc.s pal_canon): a word per object palette id (1024): one whose colours are one of Sonic's GBC OBJ
+    palettes 0-3 (obj2.s pal_add uses his) that palette | $F000; any other the lowest id with the same colours, so
+    palettes alike take one of the four shared GBC palettes (the original's objects use many ids of equal colours)"""
     sp = [list(p) for p in sonic.obj_palettes(rom)]
-    out = bytearray()
+    out, first = bytearray(), {}
     for pid in range(1024):
         if 0x03C748 + 6 * pid + 6 > len(rom.b):         # (PALCOLL)
-            break
-        p = list(rom.palette(pid))
-        if p in sp:
-            out += bytes([pid & 255, pid >> 8, sp.index(p)])
-    return bytes(out) + b'\xff\xff'
+            v = pid
+        else:
+            p = list(rom.palette(pid))
+            v = 0xF000 | sp.index(p) if p in sp else first.setdefault(tuple(p), pid)
+        out += bytes([v & 255, v >> 8])
+    return bytes(out)
 
 
 def bank_check(src):
@@ -905,8 +907,9 @@ def main():
     ngp_bank = nxt
     nxt += len(chunks)
     lol = [rom.u32(LVLOBJLIST + 4 * i) for i in (range(first, first + 1) if only else range(13))]
-    syms = {'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
-            'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST, 'SON_PALS': son_pals(rom),
+    syn = sonic.synth_sprites(rom)
+    syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
+            'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
@@ -979,6 +982,8 @@ def main():
     fb = bytearray(banks.get(2, bytearray()))
     fb = fb + bytes(0x4000 - len(fb))
     fb[0x3000:0x3000 + len(font)] = font             # bank 2 $7000: font tiles $20-$7F
+    assert 0x3000 + len(font) <= 0x3800
+    fb[0x3800:0x4000] = pal_canon(rom)               # bank 2 $7800: the palette ids' colours (bgc.s pal_canon)
     assert not any(fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)]), 'bank 2: code over BGC_TAB'
     fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)] = bgc
     banks[2] = fb

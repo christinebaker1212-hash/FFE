@@ -885,27 +885,23 @@ dma_wait:   ldh a, [rHDMA5]
             jr nz, dma_wait
             ret
 
-; palette id HL equal in colour to one of Sonic's GBC OBJ palettes 0-3 (build.py son_pals) -> A that palette, carry
-pal_son:    ld de, son_pals
-.l:         ld a, [de]
-            inc de
-            ld b, a
-            ld a, [de]
-            inc de
-            cp $FF
-            ret z
-            cp h
-            ld a, [de]
-            inc de
-            jr nz, .l
-            ld c, a
-            ld a, b
-            cp l
-            jr nz, .l
-            ld a, c
-            scf
+; palette id HL: colours equal to one of Sonic's GBC OBJ palettes 0-3 -> carry, A that palette; else HL (and pa_id)
+; the lowest id with the same colours (palettes alike share a GBC slot: the four shared ones are few), no carry.
+; (bgc.s pal_canon: build.py pal_canon's table)
+pal_son:    ld a, l
+            ld [pa_id], a
+            ld a, h
+            ld [pa_id + 1], a
+            ld hl, pal_canon
+            ld a, 2
+            call far_call
+            push af
+            ld a, [pa_id]
+            ld l, a
+            ld a, [pa_id + 1]
+            ld h, a
+            pop af
             ret
-son_pals:   incbin_bytes SON_PALS
 
 oapi_end:
 

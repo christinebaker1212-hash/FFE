@@ -305,8 +305,8 @@ def collection_offsets(rom):
     return out
 
 
-def sprite_cells(rom, o):
-    """[(dy, dx, 16 rows of 8 indices)] of the collection sprite at o"""
+def sprite_px(rom, o):
+    """{(x, y): colour index} of the collection sprite at o"""
     px = {}
     for t, x, y in sprite_list(rom, o):
         tp = rom.tile_px(rom.b[SPR_TILES + 16 * t:SPR_TILES + 16 * t + 16])
@@ -314,6 +314,23 @@ def sprite_cells(rom, o):
             for xx in range(8):
                 if tp[yy][xx]:
                     px[(x + xx, y + yy)] = tp[yy][xx]
+    return px
+
+
+# sprites cut row by row (cut_cells free): TIME OVER (Spr_02CD_465C: 11 cells on the grid, 10 so, which a line shows)
+FREE_CUT = {0x465C}
+
+
+def sprite_cells(rom, o):
+    """[(dy, dx, 16 rows of 8 indices)] of the collection sprite at o"""
+    return cut_cells(sprite_px(rom, o), o in FREE_CUT)
+
+
+def cut_cells(px, free_cut=False):
+    """the pixels {(x, y): index} cut into 8 x 16 cells: on one grid (the fewest cells, then the fewest on a line);
+    with free_cut, when that gives fewer cells and no more on a line, each 16-line row's cells placed on its own
+    pixels (from its leftmost column, the next cell at the next column not covered: a word's gap need not cost a
+    cell). (Not for every sprite: a different cut moves the frame cache's loads, and a heavy step can lag.)"""
     if not px:
         return []
     best = None
@@ -327,22 +344,58 @@ def sprite_cells(rom, o):
             if best is None or v < best[0]:
                 best = (v, ox, oy, d)
     _, ox, oy, d = best
+    places = [(cy * 16 + oy, cx * 8 + ox) for (cx, cy) in sorted(d, key=lambda t: (t[1], t[0]))]
+    free = None
+    for fy in range(16):
+        rows = {}
+        for (x, y) in px:
+            rows.setdefault((y - fy) // 16, set()).add(x)
+        cells = []
+        for cy in sorted(rows):
+            xs, i = sorted(rows[cy]), 0
+            while i < len(xs):
+                cells.append((cy * 16 + fy, xs[i]))
+                x0 = xs[i]
+                while i < len(xs) and xs[i] < x0 + 8:
+                    i += 1
+        v = (len(cells), max(Counter(y for y, _ in cells).values()), fy)
+        if free is None or v < free[0]:
+            free = (v, cells)
+    if free_cut and free[0][0] < len(places) and free[0][1] <= best[0][1]:
+        places = free[1]
     out = []
-    for (cx, cy) in sorted(d, key=lambda t: (t[1], t[0])):
-        x0, y0 = cx * 8 + ox, cy * 16 + oy
+    for y0, x0 in places:
         rows = [[px.get((x0 + x, y0 + y), 0) for x in range(8)] for y in range(16)]
         out.append((y0, x0, rows))
     return out
 
 
+# sprites made here, after the collection's own (keys after its last offset, so ospr.s coll_find finds them):
+# GAME OVER (Spr_02CC_4602, game.c Game_InitOvrTxt) is 11 cells on one line, one more than the Color shows, so it is
+# drawn as its two words, which objs.s sp_ovf then takes in turn (bgc.s dth_spr)
+GAME_OVER = 0x4602
+
+
+def synth_sprites(rom):
+    """[(key, cells)]: GAME and OVER of GAME OVER (split at the widest gap between its pixel columns)"""
+    last = collection_offsets(rom)[-1]
+    px = sprite_px(rom, GAME_OVER)
+    xs = sorted({x for x, _ in px})
+    gap = max(range(1, len(xs)), key=lambda i: xs[i] - xs[i - 1])
+    split = xs[gap]
+    return [(last + 2, cut_cells({k: v for k, v in px.items() if k[0] < split}, True)),
+            (last + 4, cut_cells({k: v for k, v in px.items() if k[0] >= split}, True))]
+
+
 def collection_banks(rom):
-    offs = collection_offsets(rom)
+    syn = synth_sprites(rom)
+    offs = collection_offsets(rom) + [k for k, _ in syn]
     dirb = bytearray(0x4000)
     assert len(offs) <= 0x800
     data = [bytearray()]
     for n, o in enumerate(offs):
         dirb[2 * n:2 * n + 2] = struct.pack('<H', o)
-        cells = sprite_cells(rom, o)
+        cells = dict(syn)[o] if o in dict(syn) else sprite_cells(rom, o)
         blob = bytearray()
         for dy, dx, rows in cells:
             blob += bytes([dy & 255, dx & 255])

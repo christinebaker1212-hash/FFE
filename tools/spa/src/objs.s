@@ -1345,6 +1345,7 @@ HEXNUM     = $39D4A4               ; HexNumSprites: 0-F
 HUDNUM     = $39D890               ; HUDNumbers: 0-9 (the zero rings' flash)
 HUDRING    = $28FC                 ; HUDRingSprPtrs: the ring icon's 4 frames, 6 apart
 HUDCOLON   = $02D2                 ; Spr_000A_02D2: ':'
+HUDCOLR    = $03D0                 ; Spr_002B_03D0: ':' with HUDNumbers (the time's red)
 HUDLIFE    = $2898                 ; Spr_0197_2898: Sonic's life icon
 hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zero rings' red (DoHUD_Main:
             xor a                           ;   its parent's palette $20, +0D -> +46)
@@ -1368,7 +1369,8 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld [hl], a
             ld hl, hud_chg
             inc [hl]
-.k1:        call hud_tm
+.k1:        call hud_trd
+            call hud_tm
             ld a, [g_timer]                 ; (GlobalTimerLo: ShowHUDRingIcon, the zero rings flash)
             and $0C
             ld hl, hud_kf
@@ -1396,7 +1398,16 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld a, 1
             ld [hud_red], a
             jr .rn
-.rf:        push hl
+.rf:        ldh a, [hud_tp]                 ; (the time's red from 9:00 needs it too)
+            and a
+            jr z, .rr
+            push hl
+            ld hl, $20
+            ld a, 1
+            call o_pal
+            pop hl
+            jr .rn
+.rr:        push hl
             ld a, 1
             call pal_rem
             pop hl
@@ -1405,8 +1416,12 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld a, [hud_chg]
             and a
             jp z, hud_go
-            ld a, $27                       ; the time: M:SS at (15, 15)
-            call og8
+            ldh a, [hud_tr]                 ; the time: M:SS at (15, 15)
+            and a
+            ld a, $27
+            jr z, .tp
+            inc a                           ; (red: the zero rings' palette)
+.tp:        call og8
             ld [hud_pal], a
             xor a
             ld [hud_qn], a
@@ -1417,7 +1432,11 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld c, 15
             call hud_q
             ld de, HUDCOLON
-            ld c, 23
+            ldh a, [hud_tr]
+            and a
+            jr z, .tc
+            ld de, HUDCOLR
+.tc:        ld c, 23
             call hq_put
             ld hl, hud_dt + 2
             ld c, 31
@@ -1425,7 +1444,10 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld hl, hud_dt + 4
             ld c, 39
             call hud_q
-            ld a, 31                        ; the rings: icon at (15, 31), 3 digits from 23
+            ld a, $27                       ; the rings: icon at (15, 31), 3 digits from 23 (the HUD's
+            call og8                        ;   palette again after the time's red)
+            ld [hud_pal], a
+            ld a, 31
             ld [o_sy], a
             ld a, [hud_kf]
             srl a
@@ -1516,7 +1538,7 @@ hud_tm:     ld a, [lvl_time]
             cp 10
             jr c, .m
             ld a, 9
-.m:         call hud_hexp
+.m:         call hud_tdp
             ld hl, hud_dt
             call hud_st
             pop af
@@ -1526,11 +1548,11 @@ hud_tm:     ld a, [lvl_time]
             call div16
             push af
             ld a, l
-            call hud_hexp
+            call hud_tdp
             ld hl, hud_dt + 2
             call hud_st
             pop af
-            call hud_hexp
+            call hud_tdp
             ld hl, hud_dt + 4
 hud_st:     ld [hl], e
             inc hl
@@ -1594,10 +1616,50 @@ hud_lv:     ld a, [lives]
 .l9:        call hud_hexp
             ld hl, hud_dl
             jr hud_st
+; the time's red (DoHUD_Main): from 9:00 (16200 steps) with Time Over on, while GlobalTimer's bit 4 is set,
+; HUDNumbers and Spr_002B_03D0 in the zero rings' palette (hud_tp: past 9:00, hud_tr: red now; a change: the
+; digits again, hud_tm made to take a time two apart)
+hud_trd:    ld b, 0
+            ld a, [opt_tmo]
+            and a
+            jr z, .s
+            ld a, [lvl_time]
+            sub low(16200)
+            ld a, [lvl_time + 1]
+            sbc high(16200)
+            jr c, .s
+            inc b
+.s:         ld a, b
+            ldh [hud_tp], a
+            and a
+            jr z, .t
+            ld a, [g_timer]
+            and $10
+            jr z, .t
+            ld a, 1
+.t:         ld c, a
+            ldh a, [hud_tr]
+            cp c
+            ret z
+            ld a, c
+            ldh [hud_tr], a
+            ld a, 1
+            ld [hud_chg], a
+            ld a, [lvl_time]
+            add a, 2
+            ld [hud_lt], a
+            ld a, [lvl_time + 1]
+            adc a, 0
+            ld [hud_lt + 1], a
+            ret
+; the time's digit A -> DE: HUDNumbers when red, else HexNumSprites
+hud_tdp:    ld b, a
+            ldh a, [hud_tr]
+            jr hud_dg
 ; digit A -> DE: HUDNumbers when red, else HexNumSprites
 hud_dgp:    ld b, a
             ld a, [hud_red]
-            and a
+hud_dg:     and a
             ld a, b
             jr z, hud_hexp
             ld hl, HUDNUM & $FFFF
@@ -2273,6 +2335,7 @@ hud_reset:  ld hl, HUDB
             jr nz, .q
             ld [hud_lt], a
             ld [hud_lt + 1], a
+            ldh [hud_tr], a
             ld [hud_kp], a
             ld [hud_kf], a
             ld [hud_rk], a
@@ -2575,6 +2638,8 @@ pal_mkf:    ld h, d
             ld l, e
             call pal_son
             ret c
+            ld d, h                         ; (the id of its colours)
+            ld e, l
             ld b, 4
             ld hl, pal_ids
 .f:         ld a, [hl+]

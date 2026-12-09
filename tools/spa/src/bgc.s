@@ -356,6 +356,155 @@ fd_vbl:     ldh a, [rSVBK]
             ret
 .ww:        ei
             jr .wl
+; ---- the player's death (game.s, each step after the objects while dead; time_tick makes the time over's):
+; Game_InLevel (the death seen: 50 steps), Game_DeathWait (then Game_GetOverTxt:
+; GAME OVER with no lives left, its music, 210 steps; TIME OVER after a time over, the star post's time cleared,
+; 30 steps; else the fade at once), Game_OverSlide (the text from x 240, 4 a step, to 80; the same step on),
+; Game_OverWait (its steps, or A / B: the music stopped), Game_FadeOut (fd_step, the text still drawn). Carry
+; when the fade is over (game.s: the level again, or the title)
+SPR_TOVER  = $465C                          ; Spr_02CD_465C (palette 0, at y $4C; GAME OVER: dth_spr)
+dth_step:
+            ld a, [dth_st]
+            and a
+            jr nz, .s1
+            inc a
+            ld [dth_st], a
+            ld a, 50
+            ld [dth_t], a
+.nc:        and a
+            ret
+.s1:        dec a
+            jr nz, .s2
+            ld hl, dth_t
+            dec [hl]
+            jr nz, .nc
+            ld a, [lives]
+            bit 7, a
+            ld bc, $01D2                    ; (B: GAME OVER, C: 210 steps)
+            jr nz, .tx
+            ld a, [death]
+            cp 2
+            jr nz, .fade
+            xor a
+            ld [lp_time], a
+            ld [lp_time + 1], a
+            ld bc, $021E
+.tx:        ld a, b
+            ld [dth_tx], a
+            ld a, c
+            ld [dth_t], a
+            dec b
+            jr nz, .ni
+            ld a, $0E                       ; (Game Over's music: group $0E, song $30)
+            call snd_group
+            ld hl, $30
+            call snd_play
+.ni:        ld a, 240
+            ld [dth_x], a
+            ld a, 2
+            ld [dth_st], a
+.sl:        call dth_spr
+            ld a, [dth_x]
+            sub 4
+            ld [dth_x], a
+            cp 81
+            jr nc, .nc
+            ld a, 80
+            ld [dth_x], a
+            ld a, 3
+            ld [dth_st], a
+            jr .nc
+.s2:        dec a
+            jr z, .sl
+            dec a
+            jr nz, .s4
+            call dth_spr
+            ld a, [jpress]
+            and $30
+            jr nz, .ab
+            ld hl, dth_t
+            dec [hl]
+            jr nz, .nc
+            jr .fade
+.ab:        ld hl, 0
+            call snd_play
+.fade:      ld a, 4
+            ld [dth_st], a
+            jr .nc
+.s4:        call dth_spr
+            jp fd_step
+; the death text's requests (WRAM 4 SPRQ, as objects' o_putspr; no object: they stand on the screen). GAME OVER as
+; its two words (build.py / sonic.py synth_sprites: 11 cells on a line), told apart for objs.s sp_ovf by the
+; object number's parity (bits 3-7 of the palette byte: $1E, $1F)
+dth_spr:    ld a, [dth_tx]
+            and a
+            ret z
+            dec a
+            jr z, .go
+            ld de, SPR_TOVER
+            ld b, $F8
+            jr dth_rq
+.go:        ld de, SPR_GAME
+            ld b, $F0
+            call dth_rq
+            ld de, SPR_OVER
+            ld b, $F8
+; sprite DE at (dth_x, $4C), palette byte B
+dth_rq:     ld a, 4
+            ldh [rSVBK], a
+            ld a, [sprq_n]
+            cp SPRQ_MAX
+            jr nc, .x
+            inc a
+            ld [sprq_n], a
+            dec a
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            ld [hl], e
+            inc l
+            ld [hl], d
+            inc l
+            ld a, [dth_x]
+            ld [hl+], a
+            ld [hl], 0
+            inc l
+            ld [hl], $4C
+            inc l
+            ld [hl], 0
+            inc l
+            ld [hl], $18
+            inc l
+            ld [hl], b
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+; ---- the palette id at pa_id (oapi.s pal_son): one of Sonic's colours -> carry, A his GBC OBJ palette; else pa_id
+; made the lowest id with the same colours, no carry (PAL_CANON, $7800: a word per id, build.py pal_canon)
+PAL_CANON  = $7800
+pal_canon:  ld a, [pa_id + 1]
+            and 3
+            ld h, a
+            ld a, [pa_id]
+            ld l, a
+            add hl, hl
+            ld de, PAL_CANON
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl]
+            cp $F0
+            jr nc, .son
+            ld [pa_id + 1], a
+            ld a, e
+            ld [pa_id], a
+            and a
+            ret
+.son:       ld a, e
+            scf
+            ret
 bgc_end:
 
 section wram, $C160                 ; (the level's RAM, cleared at each load: a gap after obj2.s's variables)
@@ -364,3 +513,8 @@ bgc_bo:     ds 1                            ; bo_v's bit 0 as last seen
 bgc_lim:    ds 1
 bgc_t:      ds 4                            ; the cycles' steps left in their state (0: the level's first step)
 bgc_s:      ds 4                            ; their states
+dth_st:     ds 1                            ; the death's state (dth_step): 0 alive, 1 the wait, 2 the slide, 3 the text, 4 the fade
+dth_t:      ds 1                            ; its steps left
+dth_x:      ds 1                            ; the text's x
+dth_lost:   ds 1                            ; the life lost (plr.s death_chk: the player off the screen)
+dth_tx:     ds 1                            ; the text: 0 none, 1 GAME OVER, 2 TIME OVER

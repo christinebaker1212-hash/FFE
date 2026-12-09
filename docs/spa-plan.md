@@ -479,6 +479,24 @@ the object palettes and the palette cycles are not written; the act results' lin
 in place. Palette RAM is read and written only outside mode 3, the index set for each byte (the results' line
 interrupt sets it too). Lag 0.
 
+### The death, time over, GAME OVER / TIME OVER and the load (bgc.s `dth_*`, plr.s `p_tmo`, game.s)
+As the NGPC (Game_InLevel, CheckTimeOver, Game_GetOverTxt), checked frame by frame against the original:
+- Time over: at LevelTime 17999 with Time Over on, sound $87 and the normal death (death mode 2).
+- The life is lost when Sonic falls off the screen's bottom (Death_ChkBelow), not when the next level loads.
+- Then a 50-step wait; GAME OVER if no lives are left (its music, 210 steps), else TIME OVER after a time over
+  (the star post's time cleared; 30 steps), else no text. The text slides in from x 240 by 4 a step to x 80
+  (y $4C); A / B skips (sound 0). Then the global fade (`fd_step`) and the restart / title.
+- The words are sprites from the owner's ROM: TIME OVER as one sprite cut freely into cells (sonic.py
+  `FREE_CUT`), GAME OVER split at build time into GAME and OVER (`synth_sprites`) so each slides as on the NGPC.
+- Loads behind white with the display on (Game_LoadLvl's MakeScreenWhite), not black.
+- The clock flashes red from 9:00 (DoHUD_Main: LevelTime >= 16200, Time Over on, GlobalTimer bit 4): red digits
+  and colon in the HUD's palette $20 (objs.s `hud_trd`).
+- Object palettes with the same colours share a GBC slot (build.py `pal_canon`, bank 2 $7800): the red clock
+  no longer borrowed a slot and showed yellow.
+- orig.py sets the port's GlobalTimer to the original's after the start (the flashes and cycles keep step).
+Lag 0 and 0 VRAM / OAM violations on all 13 levels' bot minute. Known: the port's load takes ~35 frames for the
+NGPC's 2-7.
+
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through
   into the new routine): `call obj_setprg` and on, in objs.s / boss.s (platforms, monitors' icons, badniks,

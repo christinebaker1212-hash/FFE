@@ -142,3 +142,7 @@ hc_sv      = $FF8F                 ; (the WRAM bank an H-Blank piece interrupted
 hc_sf      = $FFDF                 ; the frame's sound still to run (scr.s hc_stub)
 vh_t       = $FFE6                 ; (scr.s vhdma: a transfer's bytes, 2)
 sv_v0      = $FFEE                 ; (scr.s scr_lon: the variant a load shows first; then 0)
+SPRQ       = $DF00          ; (obj.s) (WRAM 4) the step's sprite requests: sprite (2), x (2), y (2), flags,
+SPRQ_MAX   = 30             ;   palette (8 bytes)
+hud_tr     = $FFCE                 ; (objs.s hud_trd) the time red now
+hud_tp     = $FFCF                 ;   the time past 9:00 with Time Over on

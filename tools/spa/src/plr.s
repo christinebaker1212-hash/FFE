@@ -4049,8 +4049,8 @@ cam_lim:    ld a, [lim_en]
             ret
 
 ; ---- Death_Normal: up at 8, falling (gravity $80, at most $F00), in front of everything, no
-; game.s's step. CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, carry when the
-; player has fallen off the screen (sub_39C218: screen Y >= $B8)
+; game.s's step. CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, when the player
+; has fallen off the screen (sub_39C218: screen Y >= $B8) a life is lost and the player waits (carry that step)
 death_chk:  ld a, [death]
             and a
             jr nz, .dead
@@ -4067,7 +4067,10 @@ death_chk:  ld a, [death]
             ld a, 1
             ld [death], a
             jp p_death
-.dead:      ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y
+.dead:      ld a, [dth_lost]                ; (Death_WaitState: the life lost, the player waits)
+            and a
+            ret nz
+            ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y
             ld l, a
             ld a, [lv_h + 1]
             ld h, a
@@ -4099,7 +4102,23 @@ death_chk:  ld a, [death]
             sub e
             ld a, h
             sbc d
-            ccf
+            ret c
+            ld a, 1                         ; off the screen: Death_LoseLife, then Death_WaitState
+            ld [dth_lost], a
+            ld hl, lives
+            dec [hl]
+            ld hl, p_dwait
+            call set_state
+            scf
+            ret
+p_dwait:    ret
+; CheckTimeOver's kill (bgc.s dth_step): DoDeath 2 (Death_Normal) with the death sound
+p_tmo:      ld hl, $87
+            call snd_play
+            ld a, 2
+            ld [death], a
+            call p_death
+            and a
             ret
 
 ; collision; the camera stays (sub_39C9D9 returns while DeathMode is set)

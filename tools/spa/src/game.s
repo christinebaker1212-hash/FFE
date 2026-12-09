@@ -1,8 +1,9 @@
 ; ---- Sonic Pocket Adventure for Game Boy Color: the game's flow. A level is loaded with the LCD off
 ; (level_load), then runs one game step every second frame (30 a second, as the NGPC game: spa.asm
 ; WaitSomeFrames with FrameWaitCnt 2). Death (spa.asm CheckDeathPit, DoDeath, Death_Normal,
-; sub_39C218): below Y 64 the player dies, jumps up and falls off the screen; then a life is lost and
-; the level starts again (lives below 0: the game starts over).
+; sub_39C218): below Y 64 the player dies, jumps up and falls off the screen (a life lost there); 50 steps after
+; the death, Time Over / Game Over slides in where due, the screen fades and the level starts again (lives below 0:
+; the game starts over). bgc.s dth_step.
 
 section bank 0, main_end
 game_start: xor a
@@ -27,7 +28,7 @@ level_new:  ld a, 1
 ; ---- the level cur_level, with the LCD off
 level_load: xor a
             ldh [$FF24], a                  ; (the sound held while loading: silent)
-            call lv_black                   ; (the display stays on, black: no white frame)
+            call lv_white                   ; (the display stays on, white: Game_LoadLvl's MakeScreenWhite)
             ld a, 1                         ; V-Blank interrupt only while loading
             ldh [rIE], a
             xor a
@@ -245,10 +246,17 @@ game_loop:  call wait_vbl
             call far_call
             jr c, .clear
 .nc:
-            ld hl, death_chk                ; (plr.s)
+            ld hl, death_chk                ; (plr.s: the pit, the fall off the screen and the life lost)
             ld a, 1
             call far_call
+            ld a, [death]
+            and a
+            jr z, .al
+            ld hl, dth_step                 ; (bgc.s: the death's wait, its text, the fade)
+            ld a, 2
+            call far_call
             jr c, .next
+.al:
             call scroll_cells
             call bo_step
             ld a, T_REFCHK                  ; (test builds: the slots' counts checked)
@@ -281,10 +289,8 @@ game_loop:  call wait_vbl
             xor a
 .cl:        ld [cur_level], a
             jp level_new
-.next:      ld a, [lives]                   ; a life lost: again, or from the start
-            dec a
-            ld [lives], a
-            bit 7, a
+.next:      ld a, [lives]                   ; after a death (the life lost as the player left the screen): again,
+            bit 7, a                        ;   or from the start
             jp z, level_load
             jp title_far
 ; the player's step (the pad, PlayerMain): no video memory work, nothing the pending picture reads but the
@@ -501,7 +507,7 @@ extra_life: ld hl, lives
             ld [bgm_cnt], a
             ret
 
-; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes)
+; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes; reaching it, the time over)
 ; GlobalTimer (+1 a step) and the level's own counters (LvlInit_SP1 / SP2: loc_3DA2D1, word_6930 mod
 ; $F8 and word_6932 mod $C0; LvlInit_CC: loc_3E3106, word_6930 mod 160)
 lvl_tick:   ld hl, g_timer
@@ -545,10 +551,21 @@ time_tick:  ld a, [death]
             ret c
             ld hl, lvl_time
             inc [hl]
-            ret nz
+            jr nz, .c
             inc hl
             inc [hl]
-            ret
+.c:         ld a, [lvl_time]                ; (CheckTimeOver: at 17999, with Time Over on, DoDeath 2)
+            cp low(17999)
+            ret nz
+            ld a, [lvl_time + 1]
+            cp high(17999)
+            ret nz
+            ld a, [opt_tmo]
+            and a
+            ret z
+            ld hl, p_tmo                    ; (plr.s)
+            ld a, 1
+            jp far_call
 
 ; the player's bank mapped (hbank: the bank-0 services give it back)
 bank_plr:   ld a, 1
@@ -702,16 +719,17 @@ lv_show:    dec a
             or 2
             ldh [rLCDC], a
             ret
-; ---- a level loaded with the display on (it goes off only at boot): first black palettes and no
-; sprites, in a V-Blank; the tiles and the map then in V-Blanks (lv_flush), the palettes too (lv_vbl)
-lv_black:   ldh a, [rLCDC]
+; ---- a level loaded with the display on (it goes off only at boot): first white palettes (the original's load
+; behind white, MakeScreenWhite, which its title card starts from) and no sprites, in a V-Blank; the tiles and the
+; map then in V-Blanks (lv_flush), the palettes too (lv_vbl)
+lv_white:   ldh a, [rLCDC]
             bit 7, a
             ret z
             call lv_vbl
             ld a, $80
             ldh [rBCPS], a
             ldh [rOCPS], a
-            xor a
+            ld a, $FF
             ld b, 64
 .p:         ldh [rBCPD], a
             ldh [rOCPD], a
