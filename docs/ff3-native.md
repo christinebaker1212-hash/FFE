@@ -1456,7 +1456,8 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
 - **Minimum from the map**: casting works as FF3's field magic (3C/9ABF -> 9AA5): it toggles Mini on one member or
   all, refused with "Can't change size." only on the maps whose flags byte ($53, 39/BC00 / 39/BD00) has bit 5 set
   (Tozus and its back passage among them: there the party must stay small), and never on a world map. Tested on a
-  world map (one member, all, and back). Nothing found to fix; the owner is asked where it failed.
+  world map (one member, all, and back). **Wrong: it did not work** (see 2026-12-09); that test had MP poked into
+  every level and a save whose byte $6002 happened to be small, so it missed the fault.
 - **Spell icons in dialogue** (owner: "Minimum does not have the proper icon"): the lines that name a spell as a
   spell now show its icon before the name, as the menus and the chest messages do: "Got [white]Minimum from Desch.",
   "Received the magic [white]Toad!", "Got the summon magic [summon]Catastrophe!", ... (`text.py SPELL_ICONS`: 13
@@ -1484,3 +1485,18 @@ battle B1 / B3, the FF1-bug search, then the Bestiary Strategy pages. Working or
   light grey ($10) while the next line faded in. Now the shown lines keep the white (`title.s PR_INK`); A on a whole
   page steps them down light grey, grey, then gone (it went grey, then gone). Checked in SameBoy: shown lines stay
   (239, 239, 239) through the page; the page turn 156 -> 82 -> blue.
+
+### 2026-12-09, Minimum (and every field spell) refused under Modern MP (owner)
+- Owner: Minimum plays the error sound from the main menu everywhere, for a White Mage or a Red Mage with MP to spare.
+  Cause (`magic.s mgx_check`): under Modern MP the cost check (`mg_mpok`) far-calls `mpf_short`, which returns with HL
+  in Modern's pool ($C830 + 2 member, H = $C8); the next test, "caster dead / stone / toad / silenced", set only L
+  (caster + 2) and so read $C8xx instead of $C9xx: for the first member $C802, a parked vehicle's coordinate, for the
+  others other GS bytes. Any value with bits 4-7 set refused the spell with the error sound: Cure, Minimum, Exit,
+  everything cast from the Magic screen. Classic and Adjusted were not affected. Fixed: H set to $C9 again after the
+  check. The other calls into mpx.s use no register afterwards (all checked).
+- Why it slipped through on 2026-12-08: the test poked spells and MP into a save that was on Classic MP and had 0 in
+  that byte. Checked now on the release ROM from a save file loaded at the title (no state from another build): White
+  Mage with Mini only and MP 5/5 3/3, as member 1 and member 3, Classic / Adjusted / Modern, vehicle byte $00 / $40 /
+  $C5: 18 of 18 cast (the build before: the error sound with $40 under Modern); a town (Classic / Adjusted / Modern
+  set through Config) casts too; the screen shows the target window, the member made small and the pool lower.
+

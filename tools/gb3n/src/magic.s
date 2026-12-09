@@ -563,6 +563,7 @@ mgx_check:  ld a, 1
             ld a, [mg_caster]
             add a, 2
             ld l, a
+            ld h, high(GS + $100)           ; (mg_mpok's Modern far call leaves HL in the pool)
             ld b, $F0
             ld a, [mg_id]
             cp $F6

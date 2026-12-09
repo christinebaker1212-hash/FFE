@@ -156,7 +156,7 @@ and no undocumented debug code.
 Update the status below as work goes on (about every 5 minutes of work): work done,
 work remaining, scope and plan. Commit and push it with the work.
 
-# GB port status (last updated 2026-12-08: FF3 owner fixes - vehicles, spell icons, battle Magic list)
+# GB port status (last updated 2026-12-09: FF3 field magic under Modern MP fixed)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
 (recompiled build, `tools/gb/`) is history and reference; the native build replaced it.
@@ -307,6 +307,9 @@ turn pages, opens on the first castable spell or, with Cursor: Remember, the las
 Remember now carries over between turns. Release ROM sent. Details: `docs/ff3-native.md`.
 FF3, 2026-12-08 (later, owner): the intro's lines stay at the white they fade in to (FF3 dropped them to light grey);
 release ROM sent.
+FF3, 2026-12-09 (owner): Minimum - and every spell cast from the Magic screen - refused with the error sound under Modern
+MP (the caster check read the MP pool's page after the far call: `magic.s mgx_check`); the 12-08 note that Mini worked
+was wrong (a poked test). Checked on the release ROM from a save file, all MP modes / members / maps; release ROM sent.
 **FF3 handoff and open task list: `docs/ff3-handoff.md`** (all of the owner's list done, audit included; next: the owner's play-test).
 **Handoff (recompiled build, historical): `docs/gb-handoff.md`.**
 
