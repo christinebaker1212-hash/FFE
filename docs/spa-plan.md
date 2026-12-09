@@ -412,6 +412,40 @@ changes, matched at an offset of 188 frames):
   frames: pointing and PRESS a frame late. To look at: the driver's song start (also a lag source in levels).
 Next: the demo (DemoKeys), the SEGA voice.
 
+### The zone title card (Game_TitleCard / ShowTitleCard; card.py, src/card.s in bank CARDB = 14)
+The NGPC draws the card on plane 1 (in front) over plane 2 at the player's start: white, the silhouette (a
+sprite), the zone's name and ZONE slide in, ACT (sprites) arrives, the level fades in from white behind the card
+(FadeInLevelPal, 15 steps), the card slides out, the play starts (Game_StartPlay).
+- Build (card.py, from the owner's ROM): per start place (the level's start and each star post) the screen
+  with the level's plane-2 cells only (plane-1 cells swapped for their plane-2 variants: a grid per place), and
+  the name's 11 pictures (TitleCard_Cam: NAME_X) drawn into the cells they cross (a pool of VRAM bank 1 slots,
+  tiles $80-$FF, sent with the map copy that shows them). The band rows (lines 56-95) use a spare palette P
+  rewritten in H-Blank per band of lines (the letters' colour, black, two level colours); 16 fade states of the
+  palettes and bands. Letter cells over Sonic's place (he stands at Game_StartCam's offsets) get the BG
+  priority bit, their level pixels colour 0: Sonic shows behind the letters, between them, as on the NGPC.
+  Data in card banks per level (directory, fade states, place records, tiles); records' cells are (row | $80
+  for priority, column).
+- Run time (src/card.s): `cd_setup` replaces draw_all in level_load (the player held, out of sight); `gc_*` are
+  the game object's states (Game_LoadLvl / Game_TitleCard signals 1 and 2, Game_FadeInPal, Game_InitCam,
+  Game_StartPlay). At signal 1 the player is shown (standing; no keys until the play: plr.s pad_ngp), the
+  objects' loader starts, the HUD object is made hidden (its frames load meanwhile; DoHUD_Main shows it a step
+  after Game_StartPlay: `b6714` = byte_6714, `cd_hud`). The card's interrupts: the line interrupt enters WRAM 2
+  through `stat_vec` (`stat_ent`: AF and SVBK pushed) and leaves through `cd_xs` in ROM (main.s $0043), the
+  V-Blank part through boss.s's BOW hook (a `jp` mirror at WRAM 2 BOW+7); both go back to stat_isr / vbl_isr at
+  the end. The bands are not written until the card's first palettes show (`CD_BL`: the load stays black).
+- Sprites: Sonic, the silhouette and ACT share lines (13 sprites; the GBC shows 10): `cd_rot` puts Sonic last in
+  the picture between two steps, so those lines alternate (Sonic's legs / ACT's cells at 30 Hz) instead of ACT
+  losing cells; it rotates only the entries in use (spr_le).
+- HUD: its first build waits until all its frames are ready and is made once (not once per request: that was
+  10 rebuilds, ~5 frames of lag), the entries after it (Sonic's) set aside and put back (objs.s hud_go,
+  HUD_TMP); the zero-rings flash and the ring icon follow GlobalTimer (g_timer) as the original's.
+- Checked against the original frame by frame (NSI 1): white to fade start 98 frames in both; HUD at the same
+  step; with right held from START, Sonic's X identical from the play's start. Known: the level's load behind
+  black takes ~30 frames for the original's 7 (the card starts that much later); the slide-out is 1-3 frames
+  later than the original's, which catches up after a slow step there. Sky Chase / Last Utopia: no HUD until
+  Tails's plane / the Knuckles fight (not in the port yet). All 13 levels and star-post restarts (both camera
+  sides) run with the card; lag 0 at every card, VRAM checker 0.
+
 ### Found by the single-step comparison (tabled)
 - 21 object set-up routines ran their first step a step late (the original's `LD (XIZ), XWA` falls through
   into the new routine): `call obj_setprg` and on, in objs.s / boss.s (platforms, monitors' icons, badniks,

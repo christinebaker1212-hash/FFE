@@ -36,6 +36,12 @@ prof_o0:    dec l                           ; (HL = base + 1)
 #endif
 section bank 0, $0040
             jp vbl_vec                      ; (RAM: jp vbl_isr / jp stat_isr, or a screen's per-line
+; the title card's line interrupt's way out (card.s cdisr runs in WRAM 2: the WRAM bank it found is
+; mapped back from here, ROM)
+cd_xs:      pop af
+            ldh [rSVBK], a
+            pop af
+            reti
 section bank 0, $0048                       ;   palette program: scr.s vec_init, hc_sw)
             jp stat_vec
 section bank 0, $0050

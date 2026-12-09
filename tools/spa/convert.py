@@ -152,9 +152,10 @@ class Level:
         return (self.block(self.b1[by][bx])[cy & 3][cx & 3],
                 self.block(self.b2[by][bx])[cy & 3][cx & 3])
 
-    def merge(self, removable=()):
+    def merge(self, removable=(), extra=()):
         """removable: cells (cx, cy) whose plane-1 tile an object can remove (the breakable walls,
-        spa.asm sub_3986F5): each needs its (0, plane 2) variant too"""
+        spa.asm sub_3986F5): each needs its (0, plane 2) variant too; extra: more cells (keys) to make
+        (card.py: the title cards' plane-2 variants)"""
         Level._use(self)
         lv = self.lv
         for by in range(lv['size_y']):
@@ -176,6 +177,9 @@ class Level:
                 if (key[0] & 0x1FF or key[0] >> 16) and key not in self.rings:
                     walls.add(key)
         self.walls = sorted(walls)
+        for k in extra:
+            if k not in self.uses:
+                self.uses[k] += 1
         for k in self.walls:
             if (0, k[1]) not in self.uses:
                 self.uses[(0, k[1])] += 1

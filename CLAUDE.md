@@ -229,7 +229,13 @@ work remaining, scope and plan. Commit and push it with the work.
   title fading in a step at a time with Sonic's last frames, PRESS phase starting during the fade: `screens.py
   title_anim`, `scr.s t_anim` / `ta_fade`); loads behind black by H-Blank DMA; a sound bank-shadow fault fixed.
   Known: the black before the title is 8 frames for the NGPC's 2 (load), PRESS a frame late (the music start's
-  heavy first sound frame). Next: title cards (level intros), act results, level transitions, then the demo.
+  heavy first sound frame).
+  Then (2026-12-09, owner: "title cards, act results, level transitions, camera after an act, special stages, and
+  demo"): the zone title cards on every level and star-post restart (card.py, src/card.s; design in
+  docs/spa-plan.md "The zone title card"), checked frame by frame against the NGPC (timing, Sonic behind the
+  letters, the HUD a step after the play starts, no keys during the card); the HUD's first build in one go (it
+  was ~5 lag frames); the zero-rings flash on GlobalTimer. Next: act results, level transitions / the camera
+  after an act, demo, special stages.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

@@ -1369,7 +1369,7 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld hl, hud_chg
             inc [hl]
 .k1:        call hud_tm
-            ld a, [fc_tick]
+            ld a, [g_timer]                 ; (GlobalTimerLo: ShowHUDRingIcon, the zero rings flash)
             and $0C
             ld hl, hud_kf
             cp [hl]
@@ -1390,7 +1390,7 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld a, 1                         ;   object palettes are few)
             call o_pal
             pop hl
-            ld a, [fc_tick]
+            ld a, [g_timer]
             bit 4, a
             jr z, .rn
             ld a, 1
@@ -1741,8 +1741,44 @@ hud_go:     ld a, 6
             jr nz, .any
             and a
             jr z, .x
-            xor a
+            ld a, [hud_on]                  ; (none shown yet: all at once, as the original's, once every frame is
+            and a                           ;   ready; their uploads asked for meanwhile)
+            jr nz, .go
+            ld de, HUDQ
+            ld b, HUD_N
+.pc:        push bc
+            push de
+            ld a, [de]
+            ld c, a
+            inc e
+            ld a, [de]
+            cp $FF
+            jr z, .pn
+            ld d, a
+            ld e, c
+            call fc_get_r
+.pn:        pop de
+            pop bc
+            jr c, .x
+            ld a, e
+            add a, 8
+            ld e, a
+            dec b
+            jr nz, .pc
+            ld a, [b6714]                   ; (hidden while byte_6714 = 0: the title card, Sky Chase, Last Utopia;
+            and a                           ;   and a step after Game_StartPlay)
+            jr z, .x
+            ld hl, cd_hud
+            ld a, [hl]
+            and a
+            jr z, .sh
+            dec [hl]
+            jr .x
+.sh:            ld a, 6
+            ldh [rSVBK], a
+.go:        xor a
             ld [hud_i], a
+            ld [hud_rb], a
 .l:         ld a, [hud_i]                   ; the marked requests
             ld c, a
             add a, low(hud_pd)
@@ -1807,9 +1843,9 @@ hud_go:     ld a, 6
             ld l, a
             ld h, high(hud_pd)
             ld [hl], 0
-            ld a, [hud_on]                  ; (none built yet: all of them)
+            ld a, [hud_on]                  ; (none built yet: all of them, once after the loop)
             and a
-            jr z, .all
+            jr z, .rb
             ld a, c                         ; this one in place: the same length, or all again
             add a, low(hud_off)
             ld l, a
@@ -1840,16 +1876,37 @@ hud_go:     ld a, 6
             ld h, high(hud_len)
             ld a, [hl]
             cp b
-            jr nz, .all
+            jr nz, .rb
 .nx:        ld hl, hud_i
             inc [hl]
             ld a, [hl]
             cp HUD_N
             jr nz, .l
+            ld a, [hud_rb]
+            and a
+            jr nz, .all
 .x:         ld a, 4
             ldh [rSVBK], a
             jp rbank
-.all:       ld de, HUDOAM                   ; every request again, each one's place and length kept
+.rb:        ld a, 1
+            ld [hud_rb], a
+            jr .nx
+.all:       ld a, 6                         ; every request again, each one's place and length kept; the
+            ldh [rSVBK], a                  ;   entries after them (Sonic's, shown by the V-Blank in the step's
+            ld a, [hud_on]                  ;   middle) set aside and put back after the new length
+            ld l, a
+            ld h, high(OAMBUF)
+            ld de, HUD_TMP
+.sv:        ld a, l
+            cp 160
+            jr nc, .sd
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            jr .sv
+.sd:        ld a, e
+            ld [HUD_TMP + $A0], a
+            ld de, HUDOAM
             xor a
             ld [hud_j], a
 .a:         ld a, [hud_j]
@@ -1889,7 +1946,24 @@ hud_go:     ld a, 6
             ld [hud_on], a
             ld a, 6
             ldh [rSVBK], a
-            jr .nx
+            ld hl, HUD_TMP + $A0
+            ld b, [hl]
+            ld l, low(HUD_TMP)
+.rs:        ld a, e
+            cp 160
+            jr nc, .x
+            ld a, b
+            and a
+            jr z, .rz
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr .rs
+.rz:        xor a
+            ld [de], a
+            inc e
+            jr .rs
 ; the HUD's state at a level's start: nothing shown
 hud_reset:  ld hl, HUDB
             ld b, HUD_N * 8

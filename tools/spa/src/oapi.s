@@ -565,6 +565,10 @@ o_st:       call st_read
             jp rbank
 o_anim:     call do_sprite_anim
             jp rbank
+; a routine that switches banks (HL), then the caller's bank back
+b0_call:    call .j
+            jp rbank
+.j:         jp hl
 o_pal:      call pal_add
             jp rbank
 o_touch:    call coll_touch

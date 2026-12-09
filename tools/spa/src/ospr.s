@@ -15,6 +15,8 @@ FC_N       = 48
 FCH        = $DF80                ; (WRAM 6) the hint table: 64 FC numbers ($FF none)
 FCK        = $DFC0                ; (WRAM 6) each FC entry's key: its sprite's low byte (fc_get's search)
 FC_OWN0    = $D200
+HUD_TMP    = $DD00                ; (WRAM 6) objs.s hud_go: the OAM shadow's entries after the HUD's (160 bytes, count)
+hud_rb     = $DDA1                ; (WRAM 6) hud_go: the HUD's entries to build again after its requests
 UPQ        = $D300
 UPQ_N      = 32
 

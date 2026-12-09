@@ -43,6 +43,7 @@ import sound                                # noqa: E402
 import screens                              # noqa: E402
 import boss                                 # noqa: E402
 import anitab                               # noqa: E402
+import card                                 # noqa: E402
 
 LVL_BANK0 = 16
 BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
@@ -50,6 +51,7 @@ LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
 SPR_BANK = 4
 BOSSB = 15                                       # the bosses' code (boss.s); bow.s goes there too
+CARDB = 14                                       # the title cards (card.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
@@ -352,7 +354,7 @@ def level_banks(rom, index, bank0, hb):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py', 'boss.py'):
+    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + bytes([index]))
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -376,10 +378,11 @@ def level_banks(rom, index, bank0, hb):
                         v[o] += hb - 256
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
+            v[0x54] += hb - 256                      # (the title card's banks: card.py)
         banks[k - 1000 + hb if k >= 1000 else k + bank0] = v
     info = re.sub(r'banks 0-(\d+)', lambda m: 'banks %d-%d' % (bank0, bank0 + int(m.group(1))), info)
     if nb:
-        info += ', the boss in banks %d-%d' % (hb, hb + nb - 1)
+        info += ', the boss and the title card in banks %d-%d' % (hb, hb + nb - 1)
     return banks, info, n + bank0, start, hb + nb
 
 
@@ -387,7 +390,8 @@ def _level_banks(rom, index, bank0):
     L = Level(rom, index)
     L.coll_alias = {}
     cap = capsules(rom, L, index)
-    L.merge(wall_cells(rom, index) | cap)
+    tcard = card.Card(rom, L, index, LVLOBJLIST, screens.PAL_BLEND)
+    L.merge(wall_cells(rom, index) | cap, extra=tcard.variants())
     if index in boss.LEVEL_BOSS:                     # (a boss's arena: palettes 0-3 only, boss.py)
         L.arena = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index]).values())
         L.arena_k = 4
@@ -563,6 +567,11 @@ def _level_banks(rom, index, bank0):
             hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
         hdr[0xFE8:0xFEE] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'], d['GH']])
         banks[bank0] = hdr
+    nk = 1000 + sum(1 for k in banks if k >= 1000)   # the title card's banks (card.py), after the boss's
+    for j, v in card.pack(tcard, cell_id, sonic.obj_palettes(rom)).items():
+        banks[nk + j] = v
+    hdr[0x54] = nk - 1000
+    banks[bank0] = hdr
     last = low
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
         lv['index'], sx, sy, len(cell_keys), len(pairs), L.stats(), bank0, last)
@@ -851,7 +860,7 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -904,6 +913,8 @@ def main():
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
+    syms['CARDB'] = CARDB
+    assert scr_bank < CARDB, 'the screens\' code reaches the card\'s bank'
     syms['BOW_LEN'] = BOW_LEN
     del asm_sm83.RAM_SECTIONS[:]
     r = asm(src + '\nsection wram, $C000\n', syms=syms)      # (the last RAM section closed for the check)

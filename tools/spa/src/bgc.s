@@ -12,7 +12,10 @@
 ; own palettes, and stays its first state's steps from the first step on, as the original.
 section bank 2, b2_end2
 ; a step (game.s through ring.s b2_step)
-bgc_tick:   ld a, [cur_level]
+bgc_tick:   ld a, [cd_on]                   ; (not while the title card's palettes show: card.s)
+            and a
+            ret nz
+            ld a, [cur_level]
             add a, a
             ld l, a
             ld h, high(BGC_TAB)

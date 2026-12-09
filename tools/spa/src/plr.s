@@ -1383,11 +1383,18 @@ set_ang_e:  ld a, e
             ret
 
 ; ---- the joypad in the NGPCs order (bit 0 up, 1 down, 2 left, 3 right, 4 A, 5 B)
-pad_ngp:    ldh a, [pad]
+pad_ngp:    ld a, [cd_on]                   ; (none while the title card shows: the original's player takes the
+            and a                           ;   keys from Game_StartPlay on)
+            jr nz, .no
+            ldh a, [pad]
             call .cv
             ld [jhold], a
             ldh a, [pad_new]
             call .cv
+            ld [jpress], a
+            ret
+.no:        xor a
+            ld [jhold], a
             ld [jpress], a
             ret
 .cv:        ld c, a
@@ -1944,6 +1951,7 @@ def_ani:    xor a
             ret
 
 ; ---- the states
+p_card:     ret                             ; (the title card: the player not run yet, card.s)
 p_stop:     xor a
             ld hl, P_GSP
             ld [hl+], a
@@ -4132,7 +4140,8 @@ p_death_l:  ld a, [P_YSP]
 ; ---- the camera (sub_39C9D9): the players screen X moves to $30 (facing right) / $70 (left) by
 ; 2 a frame, his screen Y back to 76 by 4; the camera keeps him there, inside the level
 cam_follow: ld a, [death]
-            and a
+            ld hl, cd_on                    ; (and not while the title card shows: card.s)
+            or [hl]
             ret nz
             call plr_lock
 cam_fol0:                                   ; (the level's start: the camera placed, no lock yet)
@@ -4267,12 +4276,9 @@ cam_ow:     ld a, [ow_x]
 
 ; Plr_LockScrX (byte_6714: every level but Sky Chase and Last Utopia, Game_StartPlay; not Chaotic Space):
 ; the player kept 12 .. 148 px from the screen's left edge, stopped there (ground and X speed 0)
-plr_lock:   ld a, [cur_level]
-            add a, LVL_BASE
-            cp 8
+plr_lock:   ld a, [b6714]                   ; (card.s cd_6714)
+            and a
             ret z
-            cp 12
-            ret nc
             ld a, [P_X]
             ld hl, cam_x
             sub [hl]

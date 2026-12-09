@@ -135,9 +135,6 @@ level_load: xor a
             call bo_lvl                     ; (the boss's VRAM slots kept: main.s)
             call ring_init
             call obj_level_init
-            ld hl, hud_load                 ; the HUD (DoHUD_Main) as an object, as the original
-            ld a, OBJB
-            call obj_new
             ld a, 1
             ldh [rSVBK], a
             call lv_vbl
@@ -148,7 +145,9 @@ level_load: xor a
             call bank0x
             call ngp_cam                    ; (obj.s: the objects' two cameras, both the start's)
             call ngp_cam
-            call draw_all
+            ld hl, cd_setup                 ; the title card (card.s), else the level's view and HUD at once
+            ld a, CARDB
+            call far_call
             call lv_flush                   ; (everything, in the V-Blanks)
             call set_scroll
             call spr_build
@@ -156,14 +155,15 @@ level_load: xor a
             call spr_upload
             ld a, $9C                       ; (the BG map shown: $9800; copies into $9C00 first)
             ldh [map_bk], a
-            ld a, 6                         ; (the level's palettes after its first five steps: lv_show)
-            ldh [lv_dark], a
-            ld a, 72                        ; the line interrupt for the attributes copy
-            ldh [rLYC], a
+            ld a, [cd_on]                   ; the line interrupt for the attributes copy (the card's: its
+            and a                           ;   first, HUD_TOP)
+            ld a, 72
+            jr z, .ly
+            ld a, HUD_TOP
+.ly:        ldh [rLYC], a
             ld a, $40
             ldh [rSTAT], a
             call samp_init
-            call lvl_bgm
             xor a
             ldh [rIF], a
             ld a, 3 + T_SAMP * 4
@@ -240,6 +240,13 @@ game_loop:  call wait_vbl
             jr nz, .pw
             call rq_safe                    ; (ring.s: the rings' / walls' squares drawn again, the map's copy over)
             call spr_build
+            ld a, [cd_on]                   ; (the title card: the picture between with Sonic last, card.s)
+            and a
+            jr z, .nr
+            ld hl, cd_rot
+            ld a, CARDB
+            call far_call
+.nr:
             call prof_mk
             call prof_end
             call pre_run
