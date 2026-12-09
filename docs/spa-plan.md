@@ -589,9 +589,20 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   - Steps a frame late catch up (the next one starts at once while it is lighter); later by 2 frames: from now.
   - Fixed: the V-Blank's DMA could run into the visible lines when the V-Blank began late (it now starts a piece
     only in lines 144-150; pieces started in 151-152 were found to end in line 0's drawing); an attribute address that lost its carry.
-  - Lag now: 25 steps every 50 frames over the 1600-frame run but one window (frames 1100-1150, 13-14 objects in a
-    bend: 23). The time is spread (animation scripts ~40 lines a step, sprite building ~20%, projection, line
-    interrupts): left for the speed pass after the stage is complete.
+  - Speed pass 2 (2026-12-09): bombs drawn by a direct table (`SS_BOMB`, the script's frame list read from the
+    owner's ROM and checked); the sort places a key equal to the last placed one right after it (rows of objects
+    share a depth) instead of walking the list; the projection SSProjectPos x 50 / (300 - depth) as a table
+    (`SS_PJB`, banks 380-383: depth < 256 and |x|, |y + 20| < 256) read by a routine in RAM (`pj_tl`, in the
+    HUD's buffer HUDB, free during the stage); the four bends' new coordinate and depth as tables by depth and
+    coordinate (`ss_bend_tables` in build.py mirrors the code: SS_BDB, banks 352-375, `bd_tl`); the slow paths
+    stay for what the tables do not cover. `--pjchk` builds run every projection both ways and count differences
+    (0 over ~60,000 projections on 7 stages). Lag measured on the release build only (lag4.py style: windows
+    where the stage plays; the profiling builds' timers cost ~14%) and with a cycle profiler in the SameBoy core
+    (scratch, not yet in tools/gb/sameboy): over 2400 frames stage 1 0 frames lost, 2 1, 3 12, 4 11, 5 8, 6 4,
+    7 0. What is left are steps of 2.5 frames in bends with many bombs, the time spread over the object scripts
+    (~28%), sprite building (~16%), the projection (~11%), requests and pruning (~8%), the frame pre-pass (~8%),
+    line interrupts (~7%) and sound (~4%). Candidates: pruning folded into the sort (drop the sorted list's
+    tail), a whole-sprite-on-screen path in `ssc`, the request routines merged.
 - Next: messages (START, GET n RINGS!, checkpoints), fail / clear, emeralds, the results, the Game Option's SPECIAL
   STAGE entry; then the timing against the original (orig.py style: the original runs its script after the START
   message, so the counts' times can only be compared once the messages are in; the per-ring times, 10 frames
