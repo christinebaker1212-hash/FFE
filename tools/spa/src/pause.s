@@ -1,0 +1,494 @@
+section bank CARDB, ssr_end
+; ---- the pause in a level (pause.c: CheckPauseBtn, ShowPause_Story, LoadPause_Box, ShowP_Stry_Tmr0, UnpauseGame).
+; The NGPC's Option (Start here) pauses the game with sound $88 while the level plays (Game_StartPlay's
+; PauseEnable_Set until the level's state changes or the player dies: here no card, no demo, no death, level state
+; 0); the game stops, the music goes on; Option again ends it. Its box: three rows of the small font's space tile
+; with PAUSE in the middle one (column 8, the plane scrolled 4 pixels left), in front of everything on lines 64-87
+; (the port's lines; the NGPC's timer at line 65) by a timer interrupt that scrolls plane 2 to it.
+; Here the window layer on those lines, its map rows 0-2 of the hidden BG map (not shown; the next map copy
+; rewrites it whole before it shows: view.s map_copy), its 7 tiles (build.py pause_data: the space and the six
+; cells PAUSE crosses, from the owner's ROM) in cache slots no cell on the screen uses (saved, put back after),
+; priority over the sprites, and BG palette 7 swapped for the box's colours (the level's plane-2 palette 0:
+; white, grey, black) in the H-Blank before line 64 and back after line 87.
+
+PZ_SAV     = $D600                  ; (WRAM 2: the card's / the act results' room, unused while the level plays)
+PZ_PAL     = $D670                  ; the slots' tiles as they were (7 x 16), palette 7 as it was
+PZ_BOX     = $D678                  ; the box's palette
+PZ_SL      = $D680                  ; the 7 slots: tile, attribute bank bit (8: VRAM bank 1)
+PZ_BM      = $D6A0                  ; the slots the screen's cells use (512 bits)
+PZ_K       = $D6E0                  ; (scratch)
+PZ_T       = $D6E1
+PZ_RAM     = $D800                  ; the line interrupt's copy
+PZ_Y0      = 64                     ; the box's lines
+PZ_Y1      = 87
+pz_isr     = PZ_RAM + pzisr - pzram
+
+; game.s game_loop, after the step's wait for its V-Blank: Option pressed -> the pause, until pressed again
+pz_chk:     call pz_pad
+            ld a, [pz_req]                  ; (or a press the step before that had to wait)
+            or b
+            ret z
+            xor a
+            ld [pz_req], a
+            ld a, [dm_on]                   ; (PauseEnable: the play, not the demo, the card, a death, the act's end)
+            ld hl, cd_on
+            or [hl]
+            ld hl, death
+            or [hl]
+            ld hl, lvl_state
+            or [hl]
+            ret nz
+            ldh a, [map_fl]                 ; a map copy still going on: the next step
+            ld hl, hd_attr
+            or [hl]
+            jr nz, .wt
+            ldh a, [rHDMA5]
+            bit 7, a
+            jr nz, pz_go
+.wt:        ld a, 1
+            ld [pz_req], a
+            ret
+
+; B: Start pressed since the last look (8), else 0
+pz_pad:     ld a, $10                       ; (the buttons' row: Start is bit 3)
+            ldh [rP1], a
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ld b, a
+            ld a, $30
+            ldh [rP1], a
+            ld a, b
+            cpl
+            and 8
+            ld hl, pz_prv
+            ld b, [hl]
+            ld [hl], a
+            ld a, b
+            cpl
+            and [hl]
+            ld b, a
+            ret
+
+; VRAM free to use (modes 0 and 1: then mode 2 too, at least 80 dots), interrupts off until the access is done
+pz_vw:      di
+.w:         ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ret
+
+; HL = tile A's VRAM address ($8800 mode)
+pz_ta:      ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            bit 7, a
+            ld a, $90
+            jr z, .l
+            ld a, $80
+.l:         add a, h
+            ld h, a
+            ret
+
+pz_go:      ld hl, $88                      ; PlaySound $88
+            call snd_play
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, PZ_BM
+            ld b, 64
+            xor a
+.c:         ld [hl+], a
+            dec b
+            jr nz, .c
+            ldh a, [rSCY]                   ; the screen's cells (19 rows, 21 columns of the shown map): their slots
+            rrca
+            rrca
+            rrca
+            and 31
+            ld d, a                         ; (D the row)
+            ld b, 19
+.r:         push bc
+            ldh a, [rSCX]
+            rrca
+            rrca
+            rrca
+            and 31
+            ld e, a                         ; (E the column)
+            ld b, 21
+.k:         ld a, d                         ; HL = the shown map + 32 row + column
+            and 31
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, e
+            and 31
+            or l
+            ld l, a
+            ldh a, [map_bk]
+            xor $98 ^ $9C
+            add a, h
+            ld h, a
+            call pz_vw
+            ld c, [hl]                      ; (the tile)
+            ld a, 1
+            ldh [rVBK], a
+            ld h, [hl]                      ; (its bank: attribute bit 3)
+            xor a
+            ldh [rVBK], a
+            ei
+            ld a, h
+            and 8                           ; slot = bank << 8 | tile: byte bank << 5 | tile >> 3, bit tile & 7
+            add a, a
+            add a, a
+            ld h, a
+            ld a, c
+            rrca
+            rrca
+            rrca
+            and 31
+            or h
+            add a, low(PZ_BM)
+            ld l, a
+            ld h, high(PZ_BM)
+            ld a, c
+            and 7
+            ld c, a
+            ld a, 1
+            jr z, .s
+.sh:        add a, a
+            dec c
+            jr nz, .sh
+.s:         or [hl]
+            ld [hl], a
+            inc e
+            dec b
+            jr nz, .k
+            pop bc
+            inc d
+            dec b
+            jr nz, .r
+            ld hl, PZ_BM                    ; the first 7 slots none of them uses
+            ld de, PZ_SL
+            ld bc, 7 << 8                   ; (B to find, C the tile)
+.fy:        ld a, l
+            sub low(PZ_BM)
+            and 32
+            rrca
+            rrca
+            ld [PZ_T], a                    ; (the bank bit: the bitmap's second half)
+            ld a, [hl+]
+            push hl
+            ld h, 8
+.fb:        rrca
+            jr c, .fu
+            ld l, a
+            ld a, c
+            ld [de], a
+            inc de
+            ld a, [PZ_T]
+            ld [de], a
+            inc de
+            ld a, l
+            dec b
+            jr z, .fd
+.fu:        inc c
+            dec h
+            jr nz, .fb
+            pop hl
+            jr .fy
+.fd:        pop hl
+            xor a                           ; each slot's tile saved, the box's written
+            ld [PZ_K], a
+.t:         ld a, [PZ_K]
+            add a, a
+            add a, low(PZ_SL)
+            ld l, a
+            ld h, high(PZ_SL)
+            ld a, [hl+]
+            ld c, [hl]
+            call pz_ta
+            ld a, c
+            rrca
+            rrca
+            rrca
+            ldh [rVBK], a
+            ld a, [PZ_K]
+            swap a
+            ld e, a
+            ld d, high(PZ_SAV)              ; (PZ_SAV + 16 k)
+            push hl
+            ld hl, pz_dat + 8
+            ld b, 0
+            ld c, a
+            add hl, bc
+            ld b, h
+            ld c, l
+            pop hl
+            ld a, 8
+.q:         push af
+            call pz_vw
+            ld a, [hl]
+            ld [de], a
+            inc de
+            ld a, [bc]
+            ld [hl+], a
+            inc bc
+            ld a, [hl]
+            ld [de], a
+            inc de
+            ld a, [bc]
+            ld [hl+], a
+            inc bc
+            ei
+            pop af
+            dec a
+            jr nz, .q
+            xor a
+            ldh [rVBK], a
+            ld hl, PZ_K
+            inc [hl]
+            ld a, [hl]
+            cp 7
+            jr c, .t
+            ldh a, [map_bk]                 ; the window's cells: rows 0-2 of the hidden map
+            ld h, a
+            ld l, 0
+            ld d, 0                         ; (D the row, E the column)
+.wr:        ld e, 0
+.wc:        xor a                           ; (the cell's tile: the space, PAUSE's six in the middle row's 7-12)
+            dec d
+            jr nz, .w0
+            ld a, e
+            sub 6
+            jr c, .w1
+            cp 7
+            jr c, .w0b
+.w1:        xor a
+            jr .w0b
+.w0:        xor a
+.w0b:       inc d
+            add a, a
+            add a, low(PZ_SL)
+            ld c, a
+            ld b, high(PZ_SL)
+            call pz_vw
+            ld a, [bc]
+            ld [hl], a
+            inc bc
+            ld a, 1
+            ldh [rVBK], a
+            ld a, [bc]
+            or $87                          ; (priority, palette 7)
+            ld [hl+], a
+            xor a
+            ldh [rVBK], a
+            ei
+            inc e
+            ld a, e
+            cp 20
+            jr c, .wc
+            ld bc, 12
+            add hl, bc
+            inc d
+            ld a, d
+            cp 3
+            jr c, .wr
+            ld e, 0                         ; palette 7 as it is
+            ld hl, PZ_PAL
+.pl:        call pz_vw
+            ld a, e
+            or $38
+            ldh [rBCPS], a
+            ldh a, [rBCPD]
+            ei
+            ld [hl+], a
+            inc e
+            ld a, e
+            cp 8
+            jr c, .pl
+            ld hl, pz_dat                   ; the box's
+            ld de, PZ_BOX
+            ld bc, 8
+            call memcpy
+            ld hl, pzram                    ; the line interrupt
+            ld de, PZ_RAM
+            ld bc, pzram_end - pzram
+            call memcpy
+            call wait_one                   ; shown from the next frame
+            di
+            ld hl, pzent
+            ld de, stat_vec
+            ld bc, pzent_end - pzent
+            call memcpy
+            ld a, PZ_Y0
+            ldh [rWY], a
+            ld a, 7
+            ldh [rWX], a
+            ldh a, [map_bk]
+            cp $9C
+            ldh a, [rLCDC]
+            jr nz, .m
+            set 6, a
+.m:         set 5, a
+            ldh [rLCDC], a
+            ei
+.lp:        call wait_one                   ; paused: the window on again in each V-Blank, Option looked at
+            ldh a, [rLCDC]
+            set 5, a
+            ldh [rLCDC], a
+            call pz_pad
+            ld a, b
+            and a
+            jr z, .lp
+            ldh a, [rLCDC]                  ; UnpauseGame: the window off, palette 7, the line interrupt, the slots
+            and $9F
+            ldh [rLCDC], a
+            ld a, $80 | $38
+            ldh [rBCPS], a
+            ld hl, PZ_PAL
+            ld b, 8
+.pr:        ld a, [hl+]
+            ldh [rBCPD], a
+            dec b
+            jr nz, .pr
+            ld hl, stat_vec
+            ld a, $C3
+            ld [hl+], a
+            ld a, low(stat_isr)
+            ld [hl+], a
+            ld [hl], high(stat_isr)
+            xor a
+            ld [PZ_K], a
+.g:         ld a, [PZ_K]                    ; (general DMA from PZ_SAV, a tile each)
+            add a, a
+            add a, low(PZ_SL)
+            ld l, a
+            ld h, high(PZ_SL)
+            ld a, [hl+]
+            ld c, [hl]
+            call pz_ta
+            ld a, c
+            rrca
+            rrca
+            rrca
+            ldh [rVBK], a
+            ld a, high(PZ_SAV)
+            ldh [rHDMA1], a
+            ld a, [PZ_K]
+            swap a
+            ldh [rHDMA2], a
+            ld a, h
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            xor a
+            ldh [rHDMA5], a
+            ld hl, PZ_K
+            inc [hl]
+            ld a, [hl]
+            cp 7
+            jr c, .g
+            xor a
+            ldh [rVBK], a
+            ldh a, [vbl_cnt]                ; (the step goes on in this V-Blank)
+            ldh [vbl_last], a
+            pop af
+            ldh [rSVBK], a
+            ret
+
+; stat_vec (11 of its 12 bytes): the line interrupt into WRAM 2
+pzent:      push af
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            jp pz_isr
+pzent_end:
+
+; WRAM 2 PZ_RAM: only relative jumps inside. HUD_TOP and HUD_BOT as view.s stat_isr (the sound at HUD_TOP); the
+; line before the box: the box's palette in its H-Blank; the box's last line: the window off and palette 7 back
+pzram:
+pzisr:      ldh a, [rLYC]
+            cp HUD_TOP
+            jr z, .top
+            cp HUD_BOT
+            jr z, .bot
+            push bc
+            push de
+            push hl
+            cp PZ_Y0 - 1
+            ldh a, [rLCDC]
+            ld hl, PZ_BOX
+            ld c, PZ_Y1
+            jr z, .p
+            res 5, a
+            ld hl, PZ_PAL
+            ld c, HUD_BOT
+.p:         ld e, a
+            ld a, c
+            ldh [rLYC], a
+            ld a, $80 | $38
+            ldh [rBCPS], a
+            ld c, low(rBCPD)
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            ld d, a
+.w:         ldh a, [rSTAT]                  ; (the line's H-Blank)
+            and 3
+            jr nz, .w
+            ld a, e
+            ldh [rLCDC], a
+            ld a, b
+            ldh [c], a
+            ld a, d
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            pop hl
+            pop de
+            pop bc
+            jp cd_xs
+.top:       ldh a, [rLCDC]
+            set 0, a
+            ldh [rLCDC], a
+            ld a, PZ_Y0 - 1
+            ldh [rLYC], a
+            xor a                           ; (the sound's banks: 0-255; cur_rbh)
+            ld [MBC5_BANKH], a
+            ei
+            call snd_frame
+            ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
+            jp cd_xs
+.bot:       ldh a, [rLCDC]
+            res 0, a
+            ldh [rLCDC], a
+            jp cd_xs
+pzram_end:
+
+pz_dat:     incbin_bytes PZ_DAT             ; the box's palette (8 bytes), its 7 tiles
+pz_end:
+
+section wram, $C1FC                 ; (after obj2.s's section at $C1EC)
+pz_prv:     ds 1                            ; Start held at the last look
+pz_req:     ds 1                            ; a press waiting for a map copy to end

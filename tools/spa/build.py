@@ -856,6 +856,31 @@ def ss_bend_tables(sv, bt):
     return out
 
 
+def pause_data(rom):
+    """the level's pause box (pause.c LoadPause_Box, pause.s): the box's palette (the levels' plane-2 palette 0:
+    colours 1-3 white, grey, black; colour 0 grey too) and 7 tiles: the small font's space, then the six cells
+    PAUSE crosses on the screen (the box's row of 21 font cells scrolled 4 pixels left, PAUSE from cell 8)"""
+    pal = rom.palette(rom.level_pal_ids(rom.level(0), 2)[0])
+    out = b''.join(struct.pack('<H', rgb555(c)) for c in [pal[1]] + pal)
+    font = rom.tiles(0x240F4A - 0x200000, 6)                      # SmallFnt_Space: the space, then the letters
+    text = []
+    o = 0x23BC97 - 0x200000                                       # Text_Pause
+    while rom.b[o]:
+        text.append(rom.b[o])
+        o += 1
+    cells = [0] * 21
+    cells[8:8 + len(text)] = text
+    strip = [[font[cells[x // 8]][y][x % 8] for x in range(168)] for y in range(8)]
+    for c in [None] + list(range(7, 13)):
+        px = font[0] if c is None else [row[8 * c + 4:8 * c + 12] for row in strip]
+        for row in px:
+            lo = sum((v & 1) << (7 - x) for x, v in enumerate(row))
+            hi = sum((v >> 1) << (7 - x) for x, v in enumerate(row))
+            out += bytes([lo, hi])
+    assert len(out) == 8 + 7 * 16
+    return out
+
+
 def ss_msg_data(rom):
     """the special stage's messages (ss2.s ssm_*): 15 tables' offsets (2 bytes each; SSMsgStart, Goal3, Goal2,
     Tens0-9, Hundred1-2), then the tables: kind, angle, Y, X (2), sprite (2) a letter, $FF; then the clear signs'
@@ -1012,7 +1037,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1095,6 +1120,7 @@ def main():
     for k, v in srd.items():
         syms['SSR_' + k.upper()] = v
     syms['SSR_B'] = SSR_B & 255
+    syms['PZ_DAT'] = pause_data(rom)
     syms['SSR_NT'] = srn
     syms['SS_OSZ'] = rom.b[0x1C9FEA:0x1C9FEA + 24]                 # SSObjSizes (depth limit, size)
     syms['SS_RING'] = ss_ring_sprites(rom)

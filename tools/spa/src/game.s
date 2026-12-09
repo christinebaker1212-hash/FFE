@@ -139,6 +139,9 @@ level_load: xor a
 
 ; ---- the game step
 game_loop:  call wait_vbl
+            ld hl, pz_chk                   ; (pause.s: Option pauses the game)
+            ld a, CARDB
+            call far_call
             ldh a, [lv_dark]
             and a
             call nz, lv_show
