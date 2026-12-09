@@ -13,7 +13,8 @@ section bank CARDB, res_end
 
 SST0       = $C800                  ; the palette tables (512 bytes each: sstage.py checks)
 SST1       = $CA00
-PJRAM      = HUDB                  ; pj_tl's copy (the HUD's requests as shown: reset at each level's start, hud_reset)
+PJRAM      = HUDB                  ; pj_tl's copy, then bd_tl's (BDRAM) (the HUD's requests as shown: reset at each level's start, hud_reset)
+BDRAM      = PJRAM + bd_tl - pj_tl
 SSRDRAM    = $C5B0                  ; ss_rd4's copy (after ss2.s ssc's at $C500: the level's work RAM)
 SSRAM      = $CC00                  ; the interrupt routines' copy (ssram .. ssram_end)
 SSTMP      = $D480                  ; (WRAM 3) a picture's palette table as read, at +720
@@ -1058,6 +1059,22 @@ pj_tl:      ld b, a
             ldh [cur_rbh], a
             ld [MBC5_BANKH], a
             ld a, SS2B                      ; (called from ss2.s only)
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ret
+; the turns' tables (build.py SS_BDB): A = the bank (256 + A), HL = the place -> D, E = its two bytes
+bd_tl:      ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, 1
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, [hl+]
+            ld d, a
+            ld e, [hl]
+            xor a
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, SS2B
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret

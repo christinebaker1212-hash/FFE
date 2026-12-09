@@ -2945,6 +2945,117 @@ ss_proj:
             pop af
             ret
 #endif
+#if T_PJCHK
+; --pjchk: every projection made twice, with the tables (pj_force 0) and without (1): differences counted at pk_n
+pk_a = $CFD0
+pk_hl = $CFD1
+pk_de = $CFD3
+pk_o = $CFD5
+pj_force = $CFDF
+pk_n = $CFE0
+pk_t = $CFE2
+            ld [pk_a], a
+            ld a, l
+            ld [pk_hl], a
+            ld a, h
+            ld [pk_hl + 1], a
+            ld a, e
+            ld [pk_de], a
+            ld a, d
+            ld [pk_de + 1], a
+            xor a
+            ld [pj_force], a
+            ld a, [pk_a]
+            call ss_proj0
+            ld a, l
+            ld [pk_o], a
+            ld a, h
+            ld [pk_o + 1], a
+            ld a, c
+            ld [pk_o + 2], a
+            ld a, b
+            ld [pk_o + 3], a
+            ld a, [pj_d]
+            ld [pk_o + 4], a
+            ld a, [pj_d + 1]
+            ld [pk_o + 5], a
+            ld a, 1
+            ld [pj_force], a
+            ld a, [pk_hl]
+            ld l, a
+            ld a, [pk_hl + 1]
+            ld h, a
+            ld a, [pk_de]
+            ld e, a
+            ld a, [pk_de + 1]
+            ld d, a
+            ld a, [pk_a]
+            call ss_proj0
+            push hl
+            push hl
+            ld hl, pk_t
+            inc [hl]
+            jr nz, .t0
+            inc hl
+            inc [hl]
+.t0:        pop hl
+            ld a, [pk_o]
+            cp l
+            jr nz, .bad
+            ld a, [pk_o + 1]
+            cp h
+            jr nz, .bad
+            ld a, [pk_o + 2]
+            cp c
+            jr nz, .bad
+            ld a, [pk_o + 3]
+            cp b
+            jr nz, .bad
+            ld hl, pk_o + 4
+            ld a, [pj_d]
+            cp [hl]
+            jr nz, .bad
+            inc hl
+            ld a, [pj_d + 1]
+            cp [hl]
+            jr nz, .bad
+            pop hl
+            ret
+.bad:       ld a, [pk_n]                    ; (the first difference kept: inputs and the table's results at
+            and a                           ;   $CFE4, the slow path's at $CFF0)
+            jr nz, .b1
+            pop hl
+            push hl
+            ld a, l
+            ld [$CFF0], a
+            ld a, h
+            ld [$CFF1], a
+            ld a, c
+            ld [$CFF2], a
+            ld a, b
+            ld [$CFF3], a
+            ld a, [pj_d]
+            ld [$CFF4], a
+            ld a, [pj_d + 1]
+            ld [$CFF5], a
+            push bc
+            ld hl, pk_a
+            ld de, $CFE4
+            ld c, 11
+.bc:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, .bc
+            pop bc
+.b1:        ld hl, pk_n
+            inc [hl]
+            jr nz, .b0
+            inc hl
+            inc [hl]
+.b0:        pop hl
+            ret
+#endif
 ss_proj0:   ld [pj_r], a                    ; (the angle)
             ld a, e
             ld [pj_d], a
@@ -3004,6 +3115,94 @@ ss_proj0:   ld [pj_r], a                    ; (the angle)
             ld [pj_y + 1], a
 .bend:      ld a, [ss_cdir]                 ; SSTubeBend
             and $F0
+            jr z, .pj
+            cp $50
+            jr nc, .pj
+            ld b, a                         ; (a depth < 256, the coordinate in -128..127: the turn from its
+            ld a, [pj_d + 1]                ;   table, ss.s bd_tl; bend2 is bend1 mirrored)
+            and a
+            jr nz, .bs
+#if T_PJCHK
+            ld a, [pj_force]
+            and a
+            jr nz, .bs
+#endif
+            ld hl, pj_x
+            ld a, b
+            cp $30
+            jr c, .bx
+            ld hl, pj_y
+.bx:        ld a, [hl+]
+            ld e, a
+            ld c, [hl]
+            rla
+            sbc a, a
+            cp c
+            jr nz, .bs
+            ld a, b
+            cp $20
+            jr nz, .b1
+            ld a, e
+            cpl
+            inc a
+            ld e, a
+            cp $80
+            jr z, .bs
+.b1:        push hl
+            push bc
+            ld a, b                         ; the table: bend 1 / 2: 0, 3: 8, 4: 16; + d >> 5
+            sub $10
+            jr z, .t1
+            sub $10
+            jr z, .t1
+            sub $10
+            ld a, 8
+            jr z, .t1
+            ld a, 16
+.t1:        ld c, a
+            ld a, [pj_d]
+            ld d, a
+            swap a
+            rrca
+            and 7
+            add a, c
+            add a, SS_BDB
+            ld c, a
+            ld a, d                         ; HL = $4000 + (d & 31) x 512 + e x 2
+            and 31
+            add a, a
+            or $40
+            ld h, a
+            ld a, e
+            add a, a
+            ld l, a
+            jr nc, .t2
+            inc h
+.t2:        ld a, c
+            call BDRAM
+            pop bc
+            pop hl
+            ld a, e                         ; the new depth
+            inc a
+            jr z, .bs
+            ld a, d                         ; the new coordinate
+            cp $80
+            jr z, .bs
+            ld a, b
+            cp $20
+            ld a, d
+            jr nz, .b2
+            cpl
+            inc a
+.b2:        dec hl                          ; (HL was the coordinate's high byte)
+            ld [hl+], a
+            rla
+            sbc a, a
+            ld [hl], a
+            ld a, e
+            ld [pj_d], a
+            jr .pj
+.bs:        ld a, b
             cp $10
             call z, bend1
             cp $20
@@ -3012,7 +3211,7 @@ ss_proj0:   ld [pj_r], a                    ; (the angle)
             call z, bend3
             cp $40
             call z, bend4
-            ; SSProjectPos: x x 50 / (300 - depth) + 80; 64 - (y + 20) x 50 / (300 - depth)
+.pj:        ; SSProjectPos: x x 50 / (300 - depth) + 80; 64 - (y + 20) x 50 / (300 - depth)
             ld a, [pj_d]
             ld e, a
             ld a, [pj_d + 1]
@@ -3031,6 +3230,12 @@ ss_proj0:   ld [pj_r], a                    ; (the angle)
             ld a, [pj_d + 1]                ; (depth < 256, |x| and |y + 20| < 256: both quotients from the
             and a                           ;   table, ss.s pj_tl; C: their signs)
             jr nz, .slow
+#if T_PJCHK
+            ld a, [pj_force]
+            and a
+            jr nz, .slow
+            xor a
+#endif
             ld c, a
             ld a, [pj_x + 1]
             and a
