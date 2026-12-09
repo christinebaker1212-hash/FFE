@@ -166,6 +166,8 @@ cd_setup:   xor a
             inc a
             ld [CD_BL], a
             call cd_draw                    ; the level with the plane-2 variants on the screen
+            xor a                           ; (the act's results' mid-step map copies off: res.s)
+            ldh [rs_mc], a
             ld hl, stat_ent                 ; the line interrupt's entry (stat_vec: 11 of its 12 bytes)
             ld de, stat_vec
             ld bc, stat_ent_end - stat_ent

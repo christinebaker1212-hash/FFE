@@ -44,6 +44,7 @@ import screens                              # noqa: E402
 import boss                                 # noqa: E402
 import anitab                               # noqa: E402
 import card                                 # noqa: E402
+import results                              # noqa: E402
 
 LVL_BANK0 = 16
 BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
@@ -354,7 +355,7 @@ def level_banks(rom, index, bank0, hb):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py'):
+    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py', 'results.py'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + bytes([index]))
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -379,6 +380,8 @@ def level_banks(rom, index, bank0, hb):
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
             v[0x54] += hb - 256                      # (the title card's banks: card.py)
+            if v[0x55] != 0xFF:                      # (the act results': results.py)
+                v[0x55] += hb - 256
         banks[k - 1000 + hb if k >= 1000 else k + bank0] = v
     info = re.sub(r'banks 0-(\d+)', lambda m: 'banks %d-%d' % (bank0, bank0 + int(m.group(1))), info)
     if nb:
@@ -571,6 +574,11 @@ def _level_banks(rom, index, bank0):
     for j, v in card.pack(tcard, cell_id, sonic.obj_palettes(rom)).items():
         banks[nk + j] = v
     hdr[0x54] = nk - 1000
+    rk = 1000 + sum(1 for k in banks if k >= 1000)   # the act results' banks (results.py), after the card's
+    rb = results.pack(rom, L, index, LVLOBJLIST)
+    for j, v in rb.items():
+        banks[rk + j] = v
+    hdr[0x55] = rk - 1000 if rb else 0xFF
     banks[bank0] = hdr
     last = low
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
@@ -860,7 +868,7 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -986,6 +994,8 @@ def main():
     data = make_rom(banks, 'SONIC POCKET', 0x1B, size, 0x02, cgb=0xC0)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'wb').write(data)
+    n = r.labels['rsram_end'] - r.labels['rsram']                 # the act results' RAM code (res.s RS_RAM: up to
+    assert n <= 0x300, 'res.s rsram: %d bytes, over 768' % n      #   $DB00, RS_SLL)
     open(os.path.splitext(out)[0] + '.sym', 'w').write(r.sym_file())
     open(os.path.splitext(out)[0] + '.ram', 'w').write(''.join(     # (the RAM labels: tests, gap checks)
         '%04x %s\n' % (a, n) for a, n in sorted((a, n) for n, a in r.labels.items() if n not in r.label_bank)))

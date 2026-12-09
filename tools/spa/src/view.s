@@ -1095,19 +1095,12 @@ idle_up:    ld a, [tq_n]
             ldh a, [rLY]
             cp 141
             jr nc, .x
-            cp HUD_TOP - 2                  ; (LYC lines HUD_TOP, 72, HUD_BOT: not near them)
-            jr c, .ok
-            cp HUD_TOP + 1
+            ld b, a                         ; (not within 2 lines before the next line interrupt:
+            ldh a, [rLYC]                   ;   HUD_TOP, 72, HUD_BOT, the results' colour lines)
+            sub b
+            cp 3
             jr c, .l
-            cp 70
-            jr c, .ok
-            cp 73
-            jr c, .l
-            cp HUD_BOT - 2
-            jr c, .ok
-            cp HUD_BOT + 1
-            jr c, .l
-.ok:        di
+            di
             call tq_prep
 .m3:        ldh a, [rSTAT]                  ; (drawing, then the H-Blank's start)
             and 3

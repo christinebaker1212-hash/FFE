@@ -1040,21 +1040,13 @@ sign_end:   ld a, [lim_en]
             ld [lvl_state], a
             ret
 
-; ---- the act's results (LoadTitleCard; its screen comes with the results / title cards): for now
-; the tally's time, then the next act
-results:    ld e, 150
-            ld a, $44
-            call os8
-            ld hl, .run
-            ld a, OBJB
-            jp obj_setprg
-.run:       ld a, $44
-            call ozf
-            dec [hl]
-            ret nz
-            ld a, 4                         ; sub_39EA85
-            ld [lvl_state], a
-            jp obj_kill
+; ---- the act's results (LoadTitleCard: res.s)
+results:    ld hl, rs_load                  ; (card.s / res.s)
+            ld a, CARDB
+            call obj_setprg
+            ld hl, rs_load
+            ld a, CARDB
+            jp far_call
 
 ; ---- Obj18-1B (and Aquatic Relix's 45-48): moving platforms (Obj_PltfrmLoad). Entry +6: speed,
 ; +8: direction (0 positive), +9: the range either side (0: still); structure +10: palette 2,
@@ -2715,6 +2707,114 @@ ring_sparkle:
 .run:       call o_anim
             ret nc
             jp obj_kill
+
+; ---- Obj11: the Special Stage ring (Obj11_Load .. Obj11_ChkOffScr). Under 50 rings hidden (CanShowSSRing);
+; with 50 its palette ($1B), drawn and touchable (WaitClear); from the act's clear on (GetClearTime: the signpost's
+; DoActClear, lvl_state 2) 30 steps more (Show), then 30 steps shown by the bits of +3E shifted out (Flicker),
+; then gone for good. Touched (DoSSRingWarp): the special stage's sound ($A5), the ring's sparkles
+ngp_3DB098: ld de, $9AA4                    ; (+3E: the flicker's bits $E3999AA4)
+            ld a, $3E
+            call os16
+            ld de, $E399
+            ld a, $40
+            call os16
+            ld e, $10
+            ld a, $14
+            call os8
+            ld hl, .chk
+            ld a, OBJB
+            call obj_setprg             ; (and on into it, as the original)
+.chk:       call .few                       ; Obj11_ChkRings
+            jp c, obj_offkill
+            ld hl, $1B
+            xor a
+            call o_pal
+            ld hl, .wait
+            ld a, OBJB
+            call obj_setprg
+.wait:      ld e, 30                        ; Obj11_WaitClear
+            ld a, $42
+            call os8
+            ld a, [lvl_state]
+            cp 2
+            jr c, .show
+            ld hl, .show
+            ld a, OBJB
+            call obj_setprg
+.show:      call .few                       ; Obj11_Show
+            jr nc, .on
+            xor a
+            call pal_rem
+            ld hl, .chk
+            ld a, OBJB
+            call obj_setprg
+            jp obj_offkill
+.on:        call .warp
+            ret c
+            ld a, $42
+            call ozf
+            dec [hl]
+            jr nz, .draw
+            ld [hl], 30
+            ld hl, .flk
+            ld a, OBJB
+            call obj_setprg
+            jr .flk
+.draw:      call o_anim
+            jp obj_offkill
+.flk:       ld a, $42                       ; Obj11_Flicker
+            call ozf
+            dec [hl]
+            jr z, .gone
+            call .warp
+            ret c
+            ld a, $3E                       ; the bits shifted up: shown ($10) when the top one goes out
+            call ozf
+            sla [hl]
+            inc hl
+            rl [hl]
+            inc hl
+            rl [hl]
+            inc hl
+            rl [hl]
+            ld a, 0
+            jr nc, .f
+            ld a, $10
+.f:         ld e, a
+            ld a, $14
+            call os8
+            jp o_anim
+.gone:      call obj_deact_gone             ; Obj11_Remove
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            jp obj_kill
+; carry: fewer than 50 rings
+.few:       ld a, [rings + 1]
+            and a
+            ret nz
+            ld a, [rings]
+            cp 50
+            ret
+; DoSSRingWarp: touched -> carry, the sparkles
+.warp:      ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            ret z
+            call o_touch
+            ret nc
+            ld hl, $A5                      ; (the special stage's warp: SetSpcStageWarp)
+            call snd_play
+            call obj_deact_gone
+            xor a
+            call pal_rem
+            call ring_sparkle
+            scf
+            ret
 
 ; ---- a thrown object (the parent's AddObjToGblList, then sub_3D3AF5 / sub_3D3B56 / sub_3D3AF9 on the
 ; child; its program loc_3D3AC6). HL = a parameter block (this bank): palette id (2), X / Y offset (2 + 2;

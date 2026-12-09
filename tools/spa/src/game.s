@@ -194,9 +194,15 @@ game_loop:  call wait_vbl
             call prof_mk
             call flush
             call bo_tup                     ; (the boss's tiles, with room left: bow.s)
+            ldh a, [rs_mc]                  ; (the act's results' tiles, with room left: res.s rs_vbk)
+            and a
+            call nz, rs_vbk
             call prof_mk
             call hd_resume
             call prof_mk
+            ldh a, [rs_mc]                  ; (the act's results: the picture due, before its map copy)
+            and a
+            call nz, rs_glk + 1
             call map_copy                   ; (after every general DMA: one would stop it)
             call pres_scr
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)

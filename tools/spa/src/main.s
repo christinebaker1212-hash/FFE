@@ -309,6 +309,9 @@ vbl_isr:    push af
             ldh a, [rVBK]
             push af
             call flush                      ; (it maps the step's bank back: cur_rb)
+            ldh a, [rs_mc]                  ; (the act's results: their tiles and picture's map copy:
+            and a                           ;   res.s rs_vbk)
+            call nz, rs_vbk
             pop af
             ldh [rVBK], a
             pop af
@@ -346,7 +349,10 @@ wait_vbl:   call oq_idle                    ; (released lines' counts in the spa
 .dk:        ldh a, [vbl_cnt]
             inc a
             ld b, a
-.w:         ldh a, [rHDMA5]                 ; (an H-Blank DMA does not run while halted)
+.w:         ldh a, [rs_mc]                  ; (the act's results: the next picture in the spare time, res.s rs_gl)
+            and a
+            call nz, rs_glk
+            ldh a, [rHDMA5]                 ; (an H-Blank DMA does not run while halted)
             bit 7, a
             jr z, .b
             ld a, [tq_n]                    ; (the free lines: queued tiles in the H-Blanks)

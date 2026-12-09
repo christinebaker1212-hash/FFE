@@ -1,0 +1,611 @@
+"""Sonic Pocket Adventure (GBC port): the act results (the end-of-act title card), worked out at build time from the
+owner's ROM.
+
+The NGPC prints the card on scroll plane 1 (in front, its camera at 0, 0) over the level's plane 2 at the act's end
+(title_cards.c LoadTitleCard / TCard_Text / TCard_SlideIn ..): SONIC GOT / THROUGH (TCard_SonicPTS: three tile maps)
+and the TIME BONUS / RING BONUS / TOTAL SCORE lines (font tiles, palette line 13), with their numbers (palette line
+14) printed as the bands bring them in. The bands (TCard_BandsIn, SetScrlBands) slide plane 1's X per band of lines
+(SlideBands_In, a step each game step) until all are at 0. The Game Boy Color has one background, so, as the zone
+title card (card.py), the card's letters are drawn into the level's cells here, for the camera the act ends at:
+
+- the slide's pictures (one per step until every band is in) each get the cells the letters cross; the numbers
+  (font digits in white and black, drawn as the bands bring them in) are sprites (src/res.s);
+- two spare palettes P and Q (the two fewest of those cell rows' cells use) are rewritten in H-Blank along the
+  rows: on a band of letter lines two of the level's colours and the letters' two (P: SONIC's blue and orange, or
+  the lines' yellow and black; Q: white and black), between them four of the level's; every row cell with letters
+  or with P or Q is drawn in those colours (the level's pixels the nearest).
+"""
+import os
+from collections import Counter
+from itertools import combinations
+
+ROM_BASE = 0x200000
+TCARD_PTS = 0x3CE98D                    # TCard_SonicPTS: palette list, then (tiles, first tile, maps)
+BANDS_IN = 0x3CE9DD                     # TCard_BandsIn: the first line, then (delay, speed, X, lines)
+TIME_BONUS, TIME_LIMS, COUNT_STEP = 0x3CEA0F, 0x3CEA33, 0x3CEA45
+LVL_ANI, ANI_TAB = 0x3CEA58, 0x3CEA50   # TCard_LvlAni, off_3CEA50: the act sprite's script
+FONT = 0x03F5CA                         # the font's tiles (ROM offset; code n at FONT + 16 n)
+LABELS = ((10, list(range(0x110, 0x116))),          # TCard_Text1-3: the lines' font codes, at column 2
+          (12, [0x116, 0x117, 0x118, 0x113, 0x114, 0x115]),
+          (15, list(range(0x119, 0x11F))))
+NUM_COL, NUM_LEN = 10, 8                # the numbers: plane-1 column 10, 8 digits (PrintBCDNum)
+LBL_PAL, NUM_PAL = 13, 14
+
+
+def p24(rom, o):
+    return (rom.u16(o) | rom.u8(o + 2) << 16) - ROM_BASE
+
+
+def dist0(a, b):
+    ra, ga, ba = a & 15, (a >> 4) & 15, (a >> 8) & 15
+    rb, gb, bb = b & 15, (b >> 4) & 15, (b >> 8) & 15
+    return (ra - rb) ** 2 * 3 + (ga - gb) ** 2 * 4 + (ba - bb) ** 2 * 2
+
+
+def bands_in(rom):
+    """(first line, [(delay, speed, X, lines)])"""
+    o = BANDS_IN - ROM_BASE
+    first, out = rom.u8(o), []
+    o += 1
+    while True:
+        d, s, x, n = rom.b[o:o + 4]
+        out.append([d, s, x, n])
+        o += 4
+        if n == 0xFF:
+            return first, out
+
+
+def slide(rom):
+    """the bands' X after each step of SlideBands_In, until all are 0 (the last state: all 0)"""
+    _, bands = bands_in(rom)
+    bands = [list(b) for b in bands]
+    out = []
+    while True:
+        moved = False
+        for b in bands:
+            if b[0]:
+                b[0] -= 1
+                moved = True
+            elif b[2]:
+                s = b[1]
+                x = (b[2] + s) & 255
+                if s >= 128:                # (negative: past 0 when the sum is not below the speed)
+                    if x >= s:
+                        x = 0
+                elif x < s:                 # (positive: past 255)
+                    x = 0
+                b[2] = x
+                moved = True
+        out.append([b[2] for b in bands])
+        if not moved:
+            return out
+
+
+def band_of(rom, y):
+    """the band whose X a screen line shows (lines above the first band: the last band's, set last)"""
+    first, bands = bands_in(rom)
+    first -= 1                              # (the timer's count: its interrupt at the end of line first - 1)
+    if y < first:
+        return len(bands) - 1
+    for i, b in enumerate(bands):
+        if b[3] == 0xFF or y < first + b[3]:
+            return i
+        first += b[3]
+    return len(bands) - 1
+
+
+def text_layer(rom):
+    """the card's letters on plane 1 at rest: {(x, y): (12-bit colour, kind)} (kind 'P' / 'Q'); and the numbers'
+    places [(x, y)] (8 digits from x)"""
+    o = TCARD_PTS - ROM_BASE
+    pl = p24(rom, o)
+    pal = {ln - 16: rom.palette(pid) for ln, pid in rom.pal_list(pl)}
+    o += 3
+    px = {}
+    while rom.u16(o) != 0xFFFF:
+        t = p24(rom, o)
+        base = rom.u16(o + 3)
+        tiles = rom.tile_data(t)
+        o += 5
+        while rom.u16(o) != 0xFFFF:
+            m = p24(rom, o)
+            va = rom.u16(o + 3)
+            o += 7
+            c0, r0 = ((va - 0x9000) // 2) % 32, ((va - 0x9000) // 2) // 32
+            bw, bh = rom.u8(m), rom.u8(m + 1)
+            for y in range(bh):
+                for x in range(bw):
+                    v = rom.u16(m + 4 + 2 * (y * bw + x))
+                    tn = (v & 0x1FF) - base
+                    if not 0 <= tn < len(tiles):
+                        continue
+                    pn = (v >> 9) & 15
+                    for yy in range(8):
+                        for xx in range(8):
+                            sx = 7 - xx if v & 0x8000 else xx
+                            sy = 7 - yy if v & 0x4000 else yy
+                            c = tiles[tn][sy][sx]
+                            if c:
+                                px[((c0 + x) * 8 + xx, (r0 + y) * 8 + yy)] = (pal[pn][c - 1], 'P' if pn == 15 else 'Q')
+        o += 2
+    for row, codes in LABELS:
+        for k, code in enumerate(codes):
+            g = rom.tile_px(rom.b[FONT + 16 * code:FONT + 16 * code + 16])
+            for yy in range(8):
+                for xx in range(8):
+                    if g[yy][xx]:
+                        px[((2 + k) * 8 + xx, row * 8 + yy)] = (pal[LBL_PAL][g[yy][xx] - 1], 'P')
+    nums = [(NUM_COL * 8, row * 8) for row, _ in LABELS]
+    return px, nums, pal
+
+
+def digits(rom, pal):
+    """the digits 0-9 as font tiles in palette 14's colours: [8 x 8 of 12-bit colour or None]"""
+    out = []
+    for d in range(10):
+        g = rom.tile_px(rom.b[FONT + 16 * (0x30 + d):FONT + 16 * (0x30 + d) + 16])
+        out.append([[pal[NUM_PAL][v - 1] if v else None for v in row] for row in g])
+    return out
+
+
+class Results:
+    def __init__(self, rom, L, cam):
+        self.rom, self.L = rom, L
+        self.cx, self.cy = cam
+        self.px, self.nums, self.pal = text_layer(rom)
+        self.states = slide(rom)
+
+    def key(self, r, c):
+        L = self.L
+        cx, cy = (self.cx >> 3) + c, (self.cy >> 3) + r
+        lv = L.lv
+        if not (0 <= cx < lv['size_x'] * 4 and 0 <= cy < lv['size_y'] * 4):
+            return None
+        k = L.entry(cx, cy)
+        if k[0] & 0x1FF or k[0] >> 16:      # (plane 1 is cleared at the act clear: DoActClear)
+            k = (0, k[1])
+        return k
+
+    def screen(self, xs):
+        """a state's letters on the screen {(x, y): (colour, kind)} and the numbers' screen x (None: off)"""
+        out = {}
+        for (x, y), v in self.px.items():
+            sx = (x - xs[band_of(self.rom, y)]) & 255
+            if sx < 160 and y < 144:
+                out[(sx, y)] = v
+        nx = []
+        for (x, y) in self.nums:
+            sx = (x - xs[band_of(self.rom, y)]) & 255
+            nx.append(sx if sx < 160 or sx > 256 - 64 else None)
+        return out, nx
+
+    def build(self):
+        """the pictures (per state the cells drawn, P or Q) and the palettes' segments, for the spare palettes
+        P, Q that lose the least colour"""
+        best = None
+        free = [p for p in range(8) if p >= len(self.L.pals) or not any(c >> 12 for c in self.L.pals[p])]
+        for P in free:                      # (not a palette with cycled colours: bgc.s writes those)
+            for Q in free:
+                if P != Q:
+                    self.pics_for(P, Q)
+                    err = self.colours()
+                    if best is None or err < best[0]:
+                        best = (err, P, Q)
+        self.pics_for(best[1], best[2])
+        self.colours()
+        return self.pics
+
+    def pics_for(self, P, Q):
+        rom, L = self.rom, self.L
+        fx, fy = self.cx & 7, self.cy & 7
+        # the numbers show from the step their band brings them to x 176-188 on (TCard_ChkBand: printed then)
+        shown, scr = [False] * len(self.nums), []
+        for xs in self.states:
+            s, nx = self.screen(xs)
+            for i, (x, y) in enumerate(self.nums):
+                if 0xB0 <= xs[band_of(rom, y)] < 0xBD:
+                    shown[i] = True
+            scr.append((s, [x if shown[i] else None for i, x in enumerate(nx)]))
+        self.scr = scr
+        # the letter lines (any state) -> the rows they cross
+        lines = {y for s, _ in scr for (_, y) in s}         # (the numbers: sprites, src/res.s)
+        rows = sorted({(y + fy) // 8 for y in lines})
+        self.rows = rows
+        self.P, self.Q = P, Q
+        stat = {(r, c) for r in rows for c in range(21) if self.key(r, c) is not None and
+                L.cell_pal[self.key(r, c)] in (P, Q)}
+        # the cells of each state: kind P or Q (the letters' most pixels; numbers Q)
+        pics = []
+        for s, nx in scr:
+            cnt = {}
+            for (x, y), (col, kind) in s.items():
+                cl = ((y + fy) // 8, (x + fx) // 8)
+                cnt.setdefault(cl, Counter())[kind] += 1
+            cells = {}
+            for cl in stat:
+                cells[cl] = 'P' if L.cell_pal[self.key(*cl)] == P else 'Q'
+            for cl, n in cnt.items():
+                if cl[1] < 21 and self.key(*cl) is not None:
+                    cells[cl] = n.most_common(1)[0][0]
+            pics.append(cells)
+        self.pics = pics
+        return pics
+
+    def colours(self):
+        """per palette (P, Q) the line segments: [(first line, last + 1, colours (4, 12-bit), text kind)], text
+        lines: two of the level's colours then the letters' two"""
+        rom, L = self.rom, self.L
+        fy = self.cy & 7
+        top, bot = self.rows[0] * 8 - fy, (self.rows[-1] + 1) * 8 - fy
+        self.top, self.bot = max(top, 0), min(bot, 144)
+        tcol = {'P': {}, 'Q': {}}                  # line -> the letters' colours (any state)
+        for s, nx in self.scr:
+            for (x, y), (c, kind) in s.items():
+                tcol[kind].setdefault(y, set()).add(c)
+        segs = {}
+        for X, pn in (('P', self.P), ('Q', self.Q)):
+            out = []
+            for y in range(self.top, self.bot):
+                t = tuple(sorted(tcol[X].get(y, ())))
+                assert len(t) <= 2, 'results: palette %s line %d: colours %s' % (X, y, t)
+                if out and out[-1][3] == t:
+                    out[-1][1] = y + 1
+                else:
+                    out.append([y, y + 1, None, t])
+            # a line with one of a neighbour's letter colours joins it (fewer palette writes)
+            k = 0
+            while k < len(out):
+                sg = out[k]
+                if len(sg[3]) == 1:
+                    for j in (k - 1, k + 1):
+                        if 0 <= j < len(out) and len(out[j][3]) == 2 and sg[3][0] in out[j][3]:
+                            out[j][0], out[j][1] = min(out[j][0], sg[0]), max(out[j][1], sg[1])
+                            del out[k]
+                            k -= 1
+                            break
+                k += 1
+            segs[X] = out
+        # the level's colours: the pixels each segment draws (all states), the nearest kept
+        fx = self.cx & 7
+        if not hasattr(self, 'gcache'):
+            self.gcache = {}
+        hist = {X: [Counter() for _ in segs[X]] for X in segs}
+        for k, (cells, (s, nx)) in enumerate(zip(self.pics, self.scr)):
+            for (r, c), X in cells.items():
+                if (r, c) not in self.gcache:
+                    self.gcache[(r, c)] = L.gbc_cell(self.key(r, c))
+                g = self.gcache[(r, c)]
+                for yy in range(8):
+                    y = r * 8 - fy + yy
+                    if not self.top <= y < self.bot:
+                        continue
+                    si = next(i for i, sg in enumerate(segs[X]) if sg[0] <= y < sg[1])
+                    for xx in range(8):
+                        if (c * 8 - fx + xx, y) not in s:
+                            hist[X][si][g[yy][xx] & 0xFFF] += 1
+        err = 0
+        for X in segs:
+            for sg, h in zip(segs[X], hist[X]):
+                n = 2 if sg[3] else 4
+                cand = [c for c, _ in h.most_common(10)] or [0]
+                while len(cand) < n:
+                    cand.append(cand[-1])
+                t = list(sg[3]) + [sg[3][-1]] * (2 - len(sg[3])) if sg[3] else []
+                best = min(combinations(cand, n), key=lambda s: sum(w * min(dist0(c, x) for x in s + tuple(t))
+                                                                     for c, w in h.items()))
+                sg[2] = list(best) + t
+                err += sum(w * min(dist0(c, x) for x in sg[2]) for c, w in h.items())
+        self.segs = segs
+        return err
+
+    def tiles(self):
+        """per state {(r, c): (kind, 16 bytes GB tile)}"""
+        L = self.L
+        fx, fy = self.cx & 7, self.cy & 7
+        out = []
+        for cells, (s, nx) in zip(self.pics, self.scr):
+            d = {}
+            for (r, c), X in cells.items():
+                g = L.gbc_cell(self.key(r, c))
+                rows = []
+                for yy in range(8):
+                    y = r * 8 - fy + yy
+                    sg = next((sg for sg in self.segs[X] if sg[0] <= y < sg[1]), None)
+                    row = []
+                    for xx in range(8):
+                        if sg is None:
+                            row.append(0)
+                            continue
+                        cols = sg[2]
+                        p = (c * 8 - fx + xx, y)
+                        if p in s:
+                            v = s[p][0]
+                            row.append(cols.index(v, 2) if sg[3] and v in cols[2:] else
+                                       min(range(4), key=lambda i: (dist0(v, cols[i]), i)))
+                        else:
+                            row.append(min(range(4), key=lambda i: (dist0(g[yy][xx] & 0xFFF, cols[i]), i)))
+                    rows.append(row)
+                b = bytearray()
+                for row in rows:
+                    lo = hi = 0
+                    for x, v in enumerate(row):
+                        lo |= (v & 1) << (7 - x)
+                        hi |= (v >> 1) << (7 - x)
+                    b += bytes([lo, hi])
+                d[(r, c)] = (X, bytes(b), rows)
+            out.append(d)
+        self.tl = out
+        return out
+
+    def alloc(self):
+        """slots of the pool per state: a tile shown in a state keeps its slot while the next shows it too (same
+        bytes); the new tiles take a block of slots neither the state before nor this one shows (state k+1's tiles go up while
+        state k, or k - 1 when the map is a step late, shows). Per state: the cells [(cell, kind, slot)] and the uploads [(slot, bytes)]"""
+        held, held2 = {}, {}                        # bytes -> slot (the state before's, the one before that)
+        states, peak = [], 0
+        for k, d in enumerate(self.tl):
+            need = sorted({b for (X, b, _) in d.values()})
+            now = {b: held[b] for b in need if b in held}
+            busy = set(held.values()) | set(held2.values())     # (the map can show a step late)
+            new = [b for b in need if b not in now]            # the new ones in the largest free gaps under
+            top = max(busy, default=-1) + 1                    #   the slots in use, then above them (few
+            gaps, g = [], []                                   #   runs to upload: res.s rs_ups)
+            for s in range(top + 1):
+                if s < top and s not in busy:
+                    g.append(s)
+                elif g:
+                    gaps.append(g)
+                    g = []
+            gaps.sort(key=lambda g: (-len(g), g[0]))
+            slots = sorted(s for g in gaps for s in g)[:0]
+            for g in gaps:
+                take = g[:len(new) - len(slots)]
+                slots += take
+            slots += range(top, top + len(new) - len(slots))
+            slots.sort()
+            ups = []
+            for b, s in zip(new, slots):
+                now[b] = s
+                ups.append((s, b))
+            peak = max(peak, len(busy | set(now.values())), max(now.values(), default=-1) + 1)
+            cells = [(cl, X, now[b]) for cl, (X, b, _) in sorted(d.items())]
+            states.append(dict(cells=cells, ups=ups))
+            held2, held = held, now
+        self.pool = peak
+        self.alloc_states = states
+        return states
+
+    def events(self):
+        """the palette writes along the lines: [(line, [(palette, first colour, [RGB555 ..])])] from the first
+        band's line to the last's end (the level's colours back there): at most one run of colours a palette"""
+        def c15(c):
+            r, g, b = c & 15, (c >> 4) & 15, (c >> 8) & 15
+            f = lambda v: v * 2 + (v >> 3)
+            return f(r) | f(g) << 5 | f(b) << 10
+        pals = self.L.pals + [self.L.pals[0]] * (8 - len(self.L.pals))
+        orig = {X: [c15(c) for c in (list(pals[pn]) + [pals[pn][0]] * 4)[:4]]
+                for X, pn in (('P', self.P), ('Q', self.Q))}
+        cur = {X: list(v) for X, v in orig.items()}
+        out = []
+        self._evcols = {}
+        for y in range(self.top, self.bot + 1):
+            ws = []
+            for X, pn in (('P', self.P), ('Q', self.Q)):
+                sg = next((sg for sg in self.segs[X] if sg[0] <= y < sg[1]), None)
+                want = orig[X] if sg is None else [c15(c) for c in sg[2]]
+                ch = [i for i in range(4) if want[i] != cur[X][i]]
+                if ch:
+                    ws.append((pn, ch[0], want[ch[0]:ch[-1] + 1]))
+                    cur[X] = want
+            if ws:
+                out.append((y, ws))
+                self._evcols[y] = (list(cur['P']), list(cur['Q']))
+        self.evs = out
+        return out
+
+
+SIGN_OBJ = 0x0F
+RES_LEVELS = (0, 2, 4, 6, 10)           # (the signpost acts checked so far; Sky Chase's camera is its own)
+EV_LEN = 24
+HUD_TOP, ATTR_LINE, HUD_BOT = 32, 72, 128
+
+
+def signpost(rom, lvlobjlist, index):
+    """the act's signpost (Obj0F): (X, Y) or None"""
+    o = rom.ptr(lvlobjlist + 4 * index)
+    if o < 0:
+        return None
+    w, h = rom.b[o], rom.b[o + 1]
+    seen = set()
+    for k in range(w * h):
+        off = rom.u16(o + 2 + 2 * k)
+        if not off or off in seen:
+            continue
+        seen.add(off)
+        p = o + 2 + off
+        for j in range(rom.b[p + 1]):
+            e = p + 2 + 10 * j
+            if rom.b[e] == SIGN_OBJ:
+                return rom.u16(e + 2), rom.u16(e + 4)
+    return None
+
+
+def end_camera(rom, L, lvlobjlist, index):
+    """the camera the act ends at (sign_end: the left limit = width - 224; Y where the signpost leaves it)"""
+    s = signpost(rom, lvlobjlist, index)
+    if s is None or index not in RES_LEVELS:
+        return None
+    w, h = L.lv['size_x'] * 32, L.lv['size_y'] * 32
+    return w - 224, h - 1 - (s[1] + 13) - 76
+
+
+def gb_tile(rows):
+    """an 8x8 tile of colour numbers in Game Boy form"""
+    out = bytearray()
+    for row in rows:
+        lo = hi = 0
+        for x, v in enumerate(row):
+            lo |= (v & 1) << (7 - x)
+            hi |= (v >> 1 & 1) << (7 - x)
+        out += bytes([lo, hi])
+    return bytes(out)
+
+
+def line_events(recs):
+    """the colour lines' records with the HUD's and the digits' (res.s rsisr): the attributes' copy merged into a
+    colour line's at 65-80 if any; the HUD's bottom; the digits' OAM jobs (kind 3: entries at most, one a line,
+    and the phase: 0 from line 34 the HUD rows' entries, 1 from line 64 any) in the lines no other record needs"""
+    lines = [r[0] for r in recs]
+    near = [i for i, ln in enumerate(lines) if 65 <= ln <= 80]
+    extra = [(ATTR_LINE, 1)] if not near else []
+    if near:
+        recs[near[0]][1] |= 0x10                # (kind 0 with the copy after the colours)
+    extra.append((HUD_BOT, 2))
+    for ln, kind in extra:
+        r = bytearray(EV_LEN)
+        r[0], r[1] = ln, kind
+        recs.append(r)
+    taken = sorted({r[0] for r in recs})
+    for lo, hi, ph in ((34, 47, 0), (64, 80, 1)):   # (digits from line 80: the jobs end before)
+        pts = [lo] + [ln for ln in taken if lo < ln < hi] + [hi]
+        for a, b in zip(pts, pts[1:]):
+            if b - a - 2 >= 1:
+                r = bytearray(EV_LEN)
+                r[0], r[1], r[2], r[3] = a, 3, b - a - 2, ph
+                recs.append(r)
+    recs.sort(key=lambda r: (r[0], r[1]))
+    end = bytearray(EV_LEN)
+    end[0], end[1] = 0xFF, 0xFF
+    recs.append(end)
+    assert len(recs) * EV_LEN <= 0x1C0
+    return recs
+
+
+def pack(rom, L, index, lvlobjlist):
+    """the act results' banks {relative bank: bytes} (src/res.s), or {} for an act without them. Bank 0:
+    $4000 the header (states, pool, P, Q, camera x, y, events, the first saved row, rows, the digits' palette
+    id, the act sprite's script); $4010 the bands (TCard_BandsIn: the first line, then delay, speed, X, lines);
+    $4040 the line events (EV_LEN bytes: line - 1, kind (0 colours: then the palettes written (bit 0 P, bit 1
+    Q), P's BCPS and 4 colours, Q's; 1 the attributes' copy, 2 the HUD's bottom, $FF the end)); $4200 the
+    states (10 bytes: tiles' bank, address, uploads, their pool numbers' address, cells' address, cells); then
+    the lists (cells: row | $80 for Q, column, pool number)"""
+    cam = end_camera(rom, L, lvlobjlist, index)
+    o = TCARD_PTS - ROM_BASE
+    pl = p24(rom, o)
+    digit_pid = dict(rom.pal_list(pl))[16 + NUM_PAL]
+    ani = rom.b[LVL_ANI - ROM_BASE + index]
+    script = ANI_TAB + rom.u16(ANI_TAB - ROM_BASE + 2 * ani)
+    first, bands = bands_in(rom)
+    bb = bytes([first]) + b''.join(bytes(b) for b in bands)
+    assert len(bb) <= 0x30
+    # the time bonus tables (TCard_TimeLims to $FFFF, TCard_TimeBonus: bonus, step) at $43A0 / $43C0
+    lims = bytearray()
+    k = 0
+    while True:
+        v = rom.u16(TIME_LIMS - ROM_BASE + 2 * k)
+        lims += v.to_bytes(2, 'little')
+        k += 1
+        if v == 0xFFFF:
+            break
+    assert len(lims) <= 0x20
+    tbon = rom.b[TIME_BONUS - ROM_BASE:TIME_BONUS - ROM_BASE + 4 * (k - 1)]
+    assert len(tbon) <= 0x40
+    # the digits' tiles at $4400 (res.s rs_digs: 8x16 sprites, the font's tile and a blank one)
+    dg = b''.join(gb_tile(rom.tile_px(rom.b[FONT + 16 * (0x30 + d):FONT + 16 * (0x30 + d) + 16]))
+                  + bytes(16) for d in range(10))
+    if cam is None:                             # (no picture: the numbers and the act sprite only)
+        b0 = bytearray(0x4400)
+        b0[0:16] = bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, digit_pid & 255, digit_pid >> 8, script & 255,
+                          (script >> 8) & 255, 0])
+        b0[0x10:0x10 + len(bb)] = bb
+        recs = line_events([])
+        b0[0x40:0x40 + EV_LEN * len(recs)] = b''.join(recs)
+        b0[0x3A0:0x3A0 + len(lims)] = lims
+        b0[0x3C0:0x3C0 + len(tbon)] = tbon
+        return {0: bytes(b0[:0x400]) + dg}
+    res = Results(rom, L, cam)
+    res.build()
+    res.tiles()
+    sts = res.alloc()
+    evs = res.events()
+    assert max(len(st['cells']) for st in sts) <= 170, 'results: cells'
+    assert len(res.rows) * 21 * 2 <= 0x800 and res.rows[-1] - res.rows[0] + 1 <= 24
+    assert res.pool <= 256 and len(sts) <= 40, 'results: pool %d, states %d' % (res.pool, len(sts))
+    if os.environ.get('SPA_RSTAT'): print('rstat pool', res.pool, max(len(s['ups']) for s in sts))
+    # the line events with the HUD's: the attributes' copy merged into a colour line's at 65-80 if any
+    recs = []
+    for y, ws in evs:
+        assert y - 1 > HUD_TOP and y - 1 < 143, 'results: event line %d' % y
+        r = bytearray(EV_LEN)
+        r[0] = y - 1
+        for pn, i0, cols in ws:
+            r[2] |= 1 << (0 if pn == res.P else 1)
+        cur = res._evcols[y]
+        for X in (0, 1):
+            pn = (res.P, res.Q)[X]
+            o = 3 + 9 * X
+            r[o] = 0x80 | 8 * pn
+            for i, v in enumerate(cur[X]):
+                r[o + 1 + 2 * i:o + 3 + 2 * i] = bytes([v & 255, v >> 8])
+        recs.append(r)
+    recs = line_events(recs)
+    # the header
+    rt = res.rows[0]
+    nrows = res.rows[-1] - rt + 1
+    b0 = bytearray(0x4000)
+    cx, cy = cam
+    b0[0:16] = bytes([len(sts), res.pool, res.P, res.Q, cx & 255, cx >> 8, cy & 255, cy >> 8, len(recs), rt, nrows,
+                      digit_pid & 255, digit_pid >> 8, script & 255, (script >> 8) & 255, 0])
+    b0[0x10:0x10 + len(bb)] = bb
+    b0[0x40:0x40 + EV_LEN * len(recs)] = b''.join(recs)
+    assert 0x200 + 10 * len(sts) <= 0x3A0
+    b0[0x3A0:0x3A0 + len(lims)] = lims
+    b0[0x3C0:0x3C0 + len(tbon)] = tbon
+    b0[0x400:0x400 + len(dg)] = dg
+    banks = {0: b0}
+    used = {0: 0x400 + len(dg)}
+
+    def put(blob, align=1):
+        for k in sorted(used):
+            a = -(-used[k] // align) * align
+            if a + len(blob) <= 0x4000:
+                break
+        else:
+            k = max(used) + 1
+            banks[k] = bytearray(0x4000)
+            used[k] = 0
+            a = 0
+        banks[k][a:a + len(blob)] = blob
+        used[k] = a + len(blob)
+        return k, 0x4000 + a
+    lists, prev, ncl = [], {}, []
+    for k, st in enumerate(sts):                # (the lists in bank 0: res.s reads them from there)
+        cl = bytearray()                        # the cells that change from the state before (res.s rs_pic: never
+        now = {(r, c): (X, slot) for (r, c), X, slot in st['cells']}   # skipped): new ones, and the level's
+        for (r, c) in sorted(set(now) | set(prev)):                   # cells back: the mirror cell at the
+            off = ((cy >> 3) + r & 31) * 32 + ((cx >> 3) + c & 31)     # record's camera (bits 8-9; 15: Q, 14:
+            if (r, c) not in now:                                      # the level's), the pool number / the
+                i = (r - rt) * 21 + c                                  # level's cell (res.s RS_SAVE)
+                assert 0 <= i < 256 and c < 21, 'results: a level cell past the saved rows'
+                cl += bytes([off & 255, off >> 8 | 0x40, i])
+            elif prev.get((r, c)) != now[(r, c)]:
+                X, slot = now[(r, c)]
+                cl += bytes([off & 255, off >> 8 | (0x80 if X == 'Q' else 0), slot])
+        prev = now
+        assert len(cl) // 3 <= 255, 'results: a picture of more than 255 changed cells'
+        ncl.append(len(cl) // 3)
+        ub, ua = put(bytes(s for s, _ in st['ups']))
+        cb, ca = put(bytes(cl))
+        assert ub == 0 and cb == 0, 'results: the lists past bank 0'
+        lists.append((ua, ca))
+    dgs = next(k for k in list(range(1, len(sts))) + [0] if sts[k]['ups'])   # (the digits' tiles go up after
+    b0[15] = dgs                                                              #   this one's: res.s rs_ups)
+    for k, st in enumerate(sts):
+        tiles = b''.join(b for _, b in st['ups']) + (dg if k == dgs else b'')
+        tb, ta = put(tiles, 16) if tiles else (0, 0x4000)
+        ua, ca = lists[k]
+        assert len(st['ups']) + (10 if k == dgs else 0) <= 54, 'results: more than 54 runs (res.s RS_RUN)'
+        b0[0x200 + 10 * k:0x20A + 10 * k] = bytes([tb, ta & 255, ta >> 8, len(st['ups']), ua & 255, ua >> 8,
+                                                   ca & 255, ca >> 8, ncl[k], 0])
+    n = max(banks) + 1
+    return {k: bytes(banks[k][:used[k]] if k == n - 1 else banks[k]) for k in range(n)}

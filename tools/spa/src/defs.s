@@ -133,6 +133,7 @@ BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up 
 ; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)
 vbl_vec    = $FF9B                 ; the V-Blank's: jp vbl_isr / the program's (3 bytes of HRAM)
+rs_mc      = $FF9E                 ; 1: map copies in the V-Blank in the middle of a step too (res.s, main.s)
 hc_sv      = $FF8F                 ; (the WRAM bank an H-Blank piece interrupted)
 hc_sf      = $FFDF                 ; the frame's sound still to run (scr.s hc_stub)
 vh_t       = $FFE6                 ; (scr.s vhdma: a transfer's bytes, 2)
