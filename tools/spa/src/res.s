@@ -474,9 +474,20 @@ rs_fn:      call cd_danim
             call og8
             dec [hl]
             jr nz, rs_end
+            ld a, $0D                       ; (Param bit 0: the act not ended, the creator told: Knuckles)
+            call og8
+            bit 0, a
+            jr nz, .p
             ld a, 4
             ld [lvl_state], a
-            ld hl, rs_idle
+            jr .i
+.p:         ld a, $08
+            call og16
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], 1
+.i:         ld hl, rs_idle
             ld a, CARDB
             call obj_setprg
             jr rs_end

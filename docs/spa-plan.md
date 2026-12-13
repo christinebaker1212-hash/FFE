@@ -728,7 +728,40 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   snd_play's body to bank 9 (a stub keeps the caller's banks as mapped: far_call would map back the last far_call's,
   not an object program's: 71 bytes). Tried and dropped: a fast path in spr_q for sprites wholly inside (extents made at
   build time): most requests are 1-2 cells (digits, shots), the check cost more than it saved.
-- Next: the CC boss (level 5), Knuckles (AR), Mecha Sonic (Aerobase, level 9), GA (level 11), LU (level 12).
+- Boss 2, Cosmic Casino 2 (Boss2_*, boss.s): the bouncing Eggmobile in its cage, the cage's lights (its palette
+  script), the floor piece, hits, defeat, escape. Checked against the NGPC with the same input through a whole fight
+  (bot runs with rings kept: `RKEEP`): its state identical step for step from the start through the fast phase (after
+  1800 steps) and the 8 hits to the defeat; after the escape the NGPC loses a step (its own lag), the port is then one
+  step ahead (the harness's `OSKIP` steps the original once more there). Fixed with it: the CC bumpers' angles
+  (Obj32 / Obj33), the player's position at the step's start for objects that read it (GetSavedPlrPos: plr.s `sv_px` /
+  `sv_py`), the death line at $B8. The red / green bar the port shows at the top right after the escape is the level's
+  own track, in view because the port's camera shows that part (not an object: both games' object lists match there).
+- Boss 3, Knuckles, Aquatic Relix 2 (boss_knuckles.c; src/knux.s in OBJ2B = bank 254 after objcc.s): the loader
+  (boss ID 3: boss.s `ngp_3A0614` -> `k3_load`), objKnuckles' states (intro: the player pushed in and held,
+  `p_kxhold` / `p_kxwait` in plr.s; wait, the first punch and the camera lock [$18C0, $18D0]; stand, punch, jump /
+  glide / drop / defend, spin charge / release, hurt, KO, the emerald), his flashing after a hit, his collision with
+  the level (Obj_AirColl7: `kx_air`, floor / ceiling / walls through coll.s chk1-4 on his plane), the results with
+  Param bit 0 (the act not ended: the creator told, res.s `rs_fn`). Checked against the NGPC: both games walk in from
+  the ledge above (X 6280, Y 960): intro, wait, lock, stand, the attacks identical step for step (the NGPC's attack
+  choice comes from its clock, so each run differs; the port takes the NGPC's random state each step: `RSYNC`). Found
+  with it: the edge checks read the object's byte after loading HL (og8 overwrites HL): his glide ended after a step.
+  The whole fight checked to the cutscene's start (RSEED: a fixed NGPC random state, so a run can be repeated): the
+  8 hits, the KO fall, the landings, the emerald, the results, the player's clear pose, the camera: identical step for
+  step. Found with it: (1) the port had no Act Clear pose at all (Game_ClearPose / Plr_ActClear / Plr_ActClrIdle): from
+  SetClearPose on, once on the ground, the player strikes the pose (script PAniScr_398A3C, facing left past screen X
+  $50) and only animates (plr.s `p_actclr` / `p_actidle`, checked in `plr_frame` before the player's state, flag
+  `cp_done`); for every act (signposts, capsules, Knuckles). (2) StartActClear clears the front plane's camera limits
+  (GetCameraPtr(0)), not the level camera's: the port had freed the level camera at every act's end (signpost,
+  capsule, Knuckles), so the camera could scroll back after DoActClear had fixed it. (3) The harness (orig.py
+  `Port.step`) read the port a frame early once the act's clock stopped (it waited for the clock to count the step):
+  now it waits for the step's objects by fc_tick then. Until the cutscene and Sky Chase exist, the act ends after the
+  results (EndActClear).
+- Harness (scratch cmp7.py, from the CC one): Knuckles found by his program range in both; `BXMIN` / `BXMAX` keep the bot
+  out of the arena's pit. Found on the way: the level cache (build/spa_cache) did not key on a test build's `--pos`
+  (a cached level kept an earlier test start: fixed), and the test driver's fixed title presses could miss the title
+  (emu.py `start` now presses A until a level, not the demo, runs).
+- Next: Knuckles' defeat and the cutscene with the hand-off to Sky Chase (Tails's plane), Mecha Sonic (Aerobase,
+  level 9), GA (level 11), LU (level 12).
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

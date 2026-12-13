@@ -146,7 +146,12 @@ class Port:
         for i in range(4):
             t = e.r(R['fc_tick'], 1)[0]
             if e.r(R['death'], 1)[0] or e.r(R['lvl_state'], 1)[0] >= 2:
-                self.off = (t - self.time()) & 255
+                if ((t - f) & 255) >= 128:          # (the clock stopped: the step's objects by fc_tick alone)
+                    e.f(1, (keys if nxt is None else nxt) or '-')
+                    self.t = e.r(R['fc_tick'], 1)[0]
+                    self.k = e.r(R['pre_f'], 1)[0]
+                    continue
+                self.off = (self.t - self.time()) & 255
                 break
             if ((t - f) & 255) < 128 and (self.time() + self.off - t) & 255 == 0:
                 break

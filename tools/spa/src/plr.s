@@ -64,7 +64,20 @@ plr_frame:  ld a, [P_X]                     ; (Game_InLevel's SavePlrPos, before
             ldh [sv_py], a
             ld a, [P_Y + 1]
             ldh [sv_py + 1], a
-            ld hl, P_STATE
+            ld a, [lvl_state]               ; (Game_ClearPose: from SetClearPose on, once on the ground)
+            cp 3
+            jr nz, .st
+            ld a, [P_FL]
+            bit 1, a
+            jr nz, .st
+            ld hl, cp_done
+            ld a, [hl]
+            and a
+            jr nz, .st
+            inc [hl]
+            ld hl, p_actclr
+            call set_state
+.st:        ld hl, P_STATE
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -4251,6 +4264,55 @@ p_death_l:  ld a, [P_YSP]
             ld [P_YSP + 1], a
 .g:         call add_speed
             jp setup_ani
+
+; Plr_KnuxHold (Knux_Intro, once the player lands): its waiting script, the standing box, facing right, its
+; signal (byte_6714) off; Plr_KnuxWait: the main action until Knux_LockCam's signal, then Plr_Stop (unless dying)
+p_kxhold:   ld hl, ANI_WAITSTART
+            call set_ani
+            call hb_unroll
+            ld hl, P_SF
+            res 7, [hl]
+            xor a
+            ld [b6714], a
+            ld hl, p_kxwait
+            call set_state
+p_kxwait:   call setup_ani
+            ld a, [b6714]
+            and a
+            ret z
+            ld a, [death]
+            and a
+            ret nz
+            ld hl, p_stop
+            jp set_state
+
+; Plr_ActClear (Game_ClearPose, from plr_frame): the Act Clear pose, facing left when more than $50 px from
+; the screen's left edge; then Plr_ActClrIdle: only DoPlrMainAction (the animation, the camera)
+p_actclr:   call hb_unroll
+            ld hl, ANI_ACTCLR
+            call set_ani
+            ld hl, P_SF
+            res 7, [hl]
+            ld a, [cam_x]
+            ld c, a
+            ld a, [P_X]
+            sub c
+            ld c, a
+            ld a, [cam_x + 1]
+            ld b, a
+            ld a, [P_X + 1]
+            sbc b
+            bit 7, a                        ; (signed: > $50)
+            jr nz, .s
+            and a
+            jr nz, .l
+            ld a, c
+            cp $51
+            jr c, .s
+.l:         set 7, [hl]
+.s:         ld hl, p_actidle
+            call set_state
+p_actidle:  jp setup_ani
 
 ; ---- the camera (sub_39C9D9): the players screen X moves to $30 (facing right) / $70 (left) by
 ; 2 a frame, his screen Y back to 76 by 4; the camera keeps him there, inside the level

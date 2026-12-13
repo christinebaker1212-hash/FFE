@@ -14,7 +14,8 @@ class Emu:
         env = dict(os.environ)
         if core:
             env['SBSH_CORE'] = core
-        a = [os.path.join(ROOT, 'build', exe), rom or os.path.join(ROOT, 'build', 'spa.gbc')]
+        self.rom = rom or os.path.join(ROOT, 'build', 'spa.gbc')
+        a = [os.path.join(ROOT, 'build', exe), self.rom]
         a += ['--model', model] if model else []
         self.p = subprocess.Popen(a, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                   cwd=ROOT, env=env, text=True)
@@ -68,6 +69,15 @@ class Emu:
         self.f(200)
         self.f(4, 'a')
         self.f(200)
+        Q = R or (ram(self.rom) if os.path.exists(os.path.splitext(self.rom)[0] + '.ram') else None)
+        if Q and 'dm_on' in Q:                  # (the presses missed: the demo, or the title still: A again)
+            for k in range(40):
+                t0 = self.r(Q['lvl_time'], 2)
+                self.f(20)
+                if not self.r(Q['dm_on'], 1)[0] and self.r(Q['lvl_time'], 2) != t0:
+                    break
+                self.f(4, 'a')
+                self.f(150)
         if level:
             self.P(0, R['cur_level'], '%02X' % (level - 1))
             self.P(0, R['lvl_state'], '04')

@@ -631,7 +631,14 @@ ngp_3A0614: call o_ent
             jp z, boss1_load
             dec a
             jp z, boss2_load
-            ret
+            dec a
+            ret nz
+            ld hl, k3_load                  ; (Boss3_Load: knux.s, in the objects' second bank)
+            ld a, OBJ2B
+            call obj_setprg
+            ld hl, k3_load
+            ld a, OBJ2B
+            jp far_call
 
 ; ---- shared: SetBossHits (Opts_BossHitCnt: 6 on easy, else 8), +3A / +38 / +3C 0, +3B 1
 bo_hits:    ld a, [opt_diff]
@@ -3030,9 +3037,7 @@ cap_free:   call o_anim
             ld [lvl_state], a
             ld hl, $24                      ; (Act Clear)
             call snd_play
-            xor a
-            ld [lim_en], a
-            ld hl, results
+            ld hl, results                  ; (StartActClear clears the front plane's limits: the level camera keeps its own)
             ld a, OBJB
             call obj_new
             ld hl, cap_done

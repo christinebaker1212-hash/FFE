@@ -1017,9 +1017,8 @@ ngp_3CE40E: ld e, $10
             call o_script
             ld a, 3
             ld [lvl_state], a
-            xor a                           ; sub_3CE4FD: no more camera limits; the results
-            ld [lim_en], a
-            ld hl, results
+            ld hl, results                  ; StartActClear (sub_3CE4FD): the results (the limits it clears are the front
+                                            ;   plane's, not the level camera's)
             call o_new
             ld hl, .draw
             ld a, OBJB

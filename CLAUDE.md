@@ -282,6 +282,11 @@ work remaining, scope and plan. Commit and push it with the work.
   All 13 levels' bot minutes still 0 lag. Sound requests can be heard a frame later (docs/spa-plan.md "The bosses").
   Then the fight's last lag frame (a V-Blank between the step's "still in the step" check and the sound's resume) fixed:
   the SP fight route 0 lag; bosses next.
+  Then (2026-12-13): boss 2 (Cosmic Casino) checked identical to the NGPC through a whole fight; boss 3, Knuckles (AR 2,
+  src/knux.s in bank 254): intro, camera lock, every attack, hits, KO, emerald, results, identical to the NGPC step for
+  step to the cutscene. Found with it: the Act Clear pose was missing for every act (plr.s p_actclr), and the act's end
+  freed the level camera (StartActClear only clears the front plane's limits). Next: the Knuckles cutscene and Sky
+  Chase's start, then bosses 4-6 and the 1:1 audit.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

@@ -2699,6 +2699,7 @@ pnc_ids:    ds 8                            ; (objs.s pal_nearc: pal_ids' ids wh
 
 section wram, $C4CC                 ; (the level's RAM, cleared at each load)
 pnc_tab:    ds 3                            ; (objs.s pal_nearc: the id, the answer | $80; 0 none)
+cp_done:    ds 1                            ; Game_ClearPose done (plr.s plr_frame)
 
 section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
 hb_r1:      ds 8
