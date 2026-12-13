@@ -929,7 +929,11 @@ checked off with what was done.
    build before had 1-3 changes on NSI 1-2, SP 2 and LU 1 and counts below the references on 11 levels; now 0 / 0.
 3. [ ] Bosses' graphical errors: Cosmic Casino's stale-class boxes when the Eggmobile moves sideways (and lag 29
    on a fixed fight), Sky Chase's red blocks beside the plane and grey / white boxes, the others checked again.
-4. [ ] The Room menu cannot be left.
+4. [x] The Room menu cannot be left. Two faults: B was tested after the menu's fade-out, whose steps had cleared the
+   pad's presses (so B reopened Room Select), and A on EXIT (code $FF, DoRoomJump's "end the rooms") went back to
+   Room Select. scr.s `pmenu` now returns carry for B; Room Select: B or EXIT -> the title; Puzzle Room: B -> Room
+   Select. Checked: title -> GO TO ROOM -> B / EXIT -> title, Puzzle Room -> B -> Room Select. (Trial / Duel Room and
+   the Puzzle Room's Build / View / Initialize still come back to their menu: item 5.)
 5. [ ] Every "later" / unfinished item, level by level from NSI 1: the single-step comparison's tabled items
    (object pool, SP 2's straight Spiny shot, the death a step early), water (SP 2, AR), the objects still to port,
    ring scatter, shield / invincibility / shoes visuals, the title's load (8 frames for 2), the card's Sonic after a

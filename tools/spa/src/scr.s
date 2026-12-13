@@ -1763,6 +1763,7 @@ pmenu:      ld [sv_cur], a
             call snd_play
             call fade_out
             ld a, [sv_cc]
+            scf                             ; (carry: B, which the fade's steps took out of sv_sp)
             ret
 .bl:        ld hl, sv_ct                    ; the blink
             inc [hl]
@@ -1805,6 +1806,7 @@ pmenu:      ld [sv_cur], a
             call fade_out
             call pm_item
             ld a, [hl]
+            and a
             ret
 ; HL = the item's row of the table (5 bytes)
 pm_item:    ld a, [sv_cur]
@@ -1861,17 +1863,16 @@ room_sel:   ld hl, room_tick
             call set_tick
             ld hl, pm_room
             call pmenu
+            jr c, .t                        ; (B: the title)
+            cp $FF                          ; (EXIT: the title, DoRoomJump's $FF)
+            jr z, .t
             cp $1B
             jp z, opt_room
             cp $1D
             ld a, 0
             jr z, puz_room
-            ld a, [sv_cc]                   ; (B: the title)
-            ld b, a
-            ld a, [sv_sp]
-            bit 5, a
-            jr z, .r
-            ld a, 1
+            jr .r
+.t:         ld a, 1
             jp sw_title
 .r:         ld a, [sv_cur]                  ; (Trial / Duel Room: not yet)
             jr room_sel
@@ -1879,9 +1880,8 @@ puz_room:   ld hl, room_tick
             call set_tick
             ld hl, pm_puz
             call pmenu
-            cp 1                            ; (B: Room Select, PUZZLE ROOM)
-            ld a, 2
-            jr z, room_sel
+            ld a, 2                         ; (B: Room Select, PUZZLE ROOM)
+            jr c, room_sel
             ld a, [sv_cur]                  ; (Build / View / Initialize: not yet)
             jr puz_room
 pm_room:    dw SCRT_ROOM, room_tab
