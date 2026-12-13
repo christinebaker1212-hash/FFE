@@ -895,6 +895,45 @@ dm_tick:    ld a, [dm_on]
             ld a, 1
             call snd_group
             jp title_far                    ; (scr.s scr_title: dm_x 1 the title, 2 the SEGA screen)
+#if T_SNAP
+; test builds (--snap): each step's state after its objects (game.s ref_chk), for orig.py: in cart RAM, 8 entries
+; of 32 bytes at $A000 (the player's +0B..+1E, +49, scam_x / scam_y, lvl_time), the count at $A100
+snap:       ld a, $0A
+            ld [$0000], a
+            ld hl, $A100
+            ld a, [hl]
+            inc [hl]
+            and 7
+            swap a
+            add a, a
+            ld e, a
+            ld d, $A0
+            ld hl, PL + $0B
+            ld c, $14
+.c:         ld a, [hl+]
+            ld [de], a
+            inc e
+            dec c
+            jr nz, .c
+            ld a, [PL + $49]
+            ld [de], a
+            inc e
+            ld hl, scam_x
+            ld c, 4
+.d:         ld a, [hl+]
+            ld [de], a
+            inc e
+            dec c
+            jr nz, .d
+            ld a, [lvl_time]
+            ld [de], a
+            inc e
+            ld a, [lvl_time + 1]
+            ld [de], a
+            xor a
+            ld [$0000], a
+            ret
+#endif
 #if T_SAMP
 ; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
 ; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)

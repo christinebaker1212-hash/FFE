@@ -209,7 +209,7 @@ game_loop:  call wait_vbl
 .al:
             call scroll_cells
             call bo_step
-            ld a, T_REFCHK                  ; (test builds: the slots' counts checked)
+            ld a, T_REFCHK + T_SNAP         ; (test builds: the slots' counts checked; --snap: the step's state)
             and a
             call nz, ref_chk
             call prof_mk
@@ -276,15 +276,15 @@ plr_step:   call read_pad
 ; line PRE_END (or in a V-Blank not the step's own), and if the V-Blank comes first, vbl_isr stops it there
 ; (co_susp: its part of the stack, from SP to co_msp, kept in WRAM 6 CO_BUF; the step's V-Blank work goes on
 ; on time) and the step goes on with it where the player stage runs (co_resume: the stack copied back to the
-; same place; pre_run and game_loop call at the same depth). Not with a boss in the background (its picture
-; follows the camera).
+; same place; pre_run and game_loop call at the same depth). Also with a boss in the background (identical to
+; the NGPC step for step: test/osnap.py), not during the title card (bo_v bit 7).
 PRE_END    = 140
 PRE_RS     = 52
 CO_BUF     = $D180                          ; (WRAM 6, between the ring bitmap and ospr.s's FC_OWN0)
 CO_MAX     = 128
 pre_run:    ldh a, [bo_v]
-            and a
-            ret nz
+            rla
+            ret c
             ldh a, [rLY]
             cp 144
             jr c, .t
@@ -702,7 +702,13 @@ ref_chk:    call oq_flush                   ; (the released lines' counts first)
             ret
 
 #else
+#if T_SNAP
+ref_chk:    ld hl, snap                     ; (--snap: bgc.s)
+            ld a, 2
+            jp far_call
+#else
 ref_chk:    ret
+#endif
 #endif
 ; ---- a level's first five steps run behind black (the objects are loaded in the first two, their first runs
 ; and their sprites' loads in the next take several frames: no picture stands still for them, and the HUD's

@@ -462,6 +462,9 @@ read_pad:   ld a, $20
             ldh [pad_new], a
             ld a, b
             ldh [pad], a
+#if T_SNAP
+            ret                             ; (--snap builds: no soft reset, for the room)
+#else
             or $0F                          ; A + B + Select + Start: the soft reset (pause.s soft_rst; Lot Check)
             inc a
             ret nz
@@ -470,6 +473,7 @@ read_pad:   ld a, $20
             ld a, CARDB
             ld [MBC5_BANKL], a
             jp soft_rst
+#endif
 
 ; ---- not a Game Boy Color: the message (bank 2, with the font it uses)
 not_cgb:    ld a, 2

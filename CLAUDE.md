@@ -292,8 +292,9 @@ work remaining, scope and plan. Commit and push it with the work.
   fixed; object palettes: a slot whose owners are far off screen is taken before borrowing (the emerald purple again).
   Sky Chase's hand-off (Tails's plane) still to do (interim: Sky Chase loads after the fade). Next: bosses 4-6.
   Then (2026-12-13): Sky Chase's plane through the boss compositor, its speed (the step's tiles from ROM sequences
-  made at build time, a resumable tile upload, the flip waiting for its tiles): lag on the bot's 3600 frames
-  871 -> 455; identical to the NGPC over 600 steps (pre_run stays off in boss levels: it broke 1:1); the plane's
+  made at build time, a resumable tile upload, the flip waiting for its tiles, the next step's
+  player stage made ahead in boss levels too): lag on the bot's 3600 frames 871 -> 202; identical to the NGPC over
+  600 steps (test/osnap.py: the port's state at each step's end, from a --snap build); the plane's
   garbage (merged cells read the wrong ROM bank), the sky's stripes and plain cloud edges fixed; the other 12
   levels picture-identical with 0 lag (docs/spa-plan.md "Sky Chase").
 

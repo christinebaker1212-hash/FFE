@@ -790,9 +790,11 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 - Tails's plane is the NGPC's scroll plane 1, drawn into the background by the boss compositor (bow.s / boss.s, the
   level's whole map as its arena, the propeller as the map's frames); Tails is a sprite (TlsPln_SCInit ..).
 - Speed (2026-12-13):
-  - `pre_run` (the next step's player stage in spare time) stays off in boss levels. Running it there cut the
-    lag most (45 -> 10 per 400 frames), but orig.py then differed from the NGPC from step 103 on (Sonic a
-    pixel ahead: the ground speed's phase). It needs an exact version before it can come back.
+  - `pre_run` (the next step's player stage in spare time) now also runs in boss levels (not during the title
+    card: bo_v bit 7). orig.py had seemed to show it breaking 1:1 there, but that was its sampling by frames: it
+    caught the player stage half made while the coroutine was stopped. `test/osnap.py` compares the port's state
+    as it is at each step's end (a `--snap` build writes it to cart RAM after the step's objects) with the
+    original's: identical over 600 steps.
   - `bw_build`: its clipping and the mirror pass patched into the code once a step (bw_clq's bounds, the per-row
     bases, the strip / grid tests: SMC in WRAM 7), so the loops test no flags.
   - The step's tiles from ROM: boss.py makes every record's tile for each frame and sub-pixel offset (8 x 8) in
@@ -810,8 +812,8 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
     cdv; main.s vbl_isr flips only without them): it waits until the boss's tiles that copy uses are all up.
   - `wait_vbl` took a step that reached its V-Blank in line 153 for a late one (LY reads 0 there) and waited a
     whole frame more; it reads the STAT mode now.
-  - Lag on the bot's 3600 frames (lag.py): 871 -> 455 frames (0 VRAM violations). orig.py `8 "600:r"`:
-    identical to the NGPC over 600 steps.
+  - Lag on the bot's 3600 frames (lag.py): 871 -> 202 frames (0 VRAM violations); osnap.py `8 600`: identical
+    to the NGPC over 600 steps. The boss fights of levels 1, 3 and 5: 0 lag.
 - Faults found on the way (fixed):
   - Cells merged with the arena read the strip from the grid's ROM bank (D_GR) instead of the strip's own
     (bw_stb). This made the red / yellow / cyan garbage on the plane; it came with the ROM tile sequences.
