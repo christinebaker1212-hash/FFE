@@ -716,7 +716,10 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   Sound: the live path (nothing made ahead) is register for register the build before's; made ahead, a request (an
   effect, a song) is heard up to a frame later (the frames already made do not have it), and a stop and a start in
   the same frame then skip the silent frame between (the notes and envelopes the same, a frame apart).
-  The bank-0 room for it: lvl_bgm to card.s, snd_init / snd_lt to bank 9, o_idle to objs.s, prof_end to plr.s.
+  The bank-0 room for it: lvl_bgm to card.s, snd_init / snd_lt to bank 9, o_idle to objs.s, prof_end to plr.s; then
+  snd_play's body to bank 9 (a stub keeps the caller's banks as mapped: far_call would map back the last far_call's,
+  not an object program's: 71 bytes). Tried and dropped: a fast path in spr_q for sprites wholly inside (extents made at
+  build time): most requests are 1-2 cells (digits, shots), the check cost more than it saved.
 - Next: the CC boss (level 5), Knuckles (AR), Mecha Sonic (Aerobase, level 9), GA (level 11), LU (level 12).
 
 ### The pause (pause.s; pause.c)

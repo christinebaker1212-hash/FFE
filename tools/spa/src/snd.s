@@ -140,74 +140,31 @@ section bank 0, oapi_end
 ; ---- the game's side (any bank): queue a request
 ; snd_play HL = sound ID (the game's: $20-$7E music, $80-$1FF effects, +$200 stops one, $7F stops
 ; the music, $00-$1F fade / tempo, $8080-$8086 mute / unmute / stop the effects)
-snd_play:   push af
+snd_play:   push af                         ; (its body in bank 9; the caller's banks, as mapped, back)
             push bc
+            push de
             push hl
-            ld b, h
-            ld c, l
-            ldh a, [rSVBK]
+            ldh a, [cur_rb]
             push af
-            ld a, 7
-            ldh [rSVBK], a
-            ld a, b
-            cp $80
-            jr nz, .q
-            ld a, c                         ; $8080-$8085: mute flags (PlaySound)
-            sub $80
-            cp 6
-            jr nc, .q
-            cp 3
-            ld hl, mute
-            jr nc, .un
-            inc a
-            or [hl]
-            ld [hl], a
-            jr .x
-.un:        sub 2                           ; 3 -> 1, 4 -> 2, 5 -> 3: cleared
-            cpl
-            and [hl]
-            ld [hl], a
-            jr .x
-.q:         ld a, b                         ; muted? (music < $80, effects $80+)
-            or a
-            jr nz, .fx
-            ld a, c
-            cp $20
-            jr c, .put
-            cp $7F
-            jr z, .put
-            cp $80
-            jr nc, .fx
-            ld a, [mute]
-            and 1
-            jr nz, .x
-            jr .put
-.fx:        ld a, b
-            cp $80
-            jr nc, .put
-            ld a, [mute]
-            and 2
-            jr nz, .x
-.put:       ld a, [qwr]
-            ld l, a
-            add a, 2
-            and 31
-            ld h, a
-            ld a, [qrd]
-            cp h
-            jr z, .x                        ; (full: dropped)
-            ld a, l
-            add a, low(SNDQ)
-            ld l, a
-            ld a, h
-            ld h, high(SNDQ)
-            ld [hl], c
-            inc l
-            ld [hl], b
-            ld [qwr], a
-.x:         pop af
-            ldh [rSVBK], a
+            ldh a, [cur_rbh]
+            push af
+            xor a
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, SND_BANK
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld d, h
+            ld e, l
+            call snd_playb
+            pop af
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
             pop hl
+            pop de
             pop bc
             pop af
             ret
@@ -2636,6 +2593,72 @@ tone:       ld a, b
             inc c
             ld a, $80
             jp SND_W
+; snd_play's body (bank 9, by far_call: DE = the ID)
+snd_playb:  ld b, d                         ; (snd_play: the ID in DE)
+            ld c, e
+            ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, b
+            cp $80
+            jr nz, .q
+            ld a, c                         ; $8080-$8085: mute flags (PlaySound)
+            sub $80
+            cp 6
+            jr nc, .q
+            cp 3
+            ld hl, mute
+            jr nc, .un
+            inc a
+            or [hl]
+            ld [hl], a
+            jr .x
+.un:        sub 2                           ; 3 -> 1, 4 -> 2, 5 -> 3: cleared
+            cpl
+            and [hl]
+            ld [hl], a
+            jr .x
+.q:         ld a, b                         ; muted? (music < $80, effects $80+)
+            or a
+            jr nz, .fx
+            ld a, c
+            cp $20
+            jr c, .put
+            cp $7F
+            jr z, .put
+            cp $80
+            jr nc, .fx
+            ld a, [mute]
+            and 1
+            jr nz, .x
+            jr .put
+.fx:        ld a, b
+            cp $80
+            jr nc, .put
+            ld a, [mute]
+            and 2
+            jr nz, .x
+.put:       ld a, [qwr]
+            ld l, a
+            add a, 2
+            and 31
+            ld h, a
+            ld a, [qrd]
+            cp h
+            jr z, .x                        ; (full: dropped)
+            ld a, l
+            add a, low(SNDQ)
+            ld l, a
+            ld a, h
+            ld h, high(SNDQ)
+            ld [hl], c
+            inc l
+            ld [hl], b
+            ld [qwr], a
+.x:         pop af
+            ldh [rSVBK], a
+            ret
 ; a sound register write into the frame's log (made ahead: snd_ahead; SND_W jumps here); A, HL kept
 gw_log:     push hl
             push af
