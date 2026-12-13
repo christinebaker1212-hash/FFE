@@ -229,8 +229,7 @@ bw_build:
             adc a, h
             ld h, a
             ld a, [D_GR]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             ld b, [hl]
 .nv:        ld a, b                         ; ($FF none, $F0-$FE all of it the boss palette's colour 0; an arena
             inc a                           ;   of several colours: $F0 + class, the row's class for P, else
@@ -301,6 +300,8 @@ bw_build:
             adc a, h
             ld h, a
             push hl
+            ld a, [bw_stb]                  ; (the strip's bank: the grid's is mapped)
+            call bw_map
             ld hl, sp + 4                   ; the strip into the tile's place, then over it: low = boss low |
             ld a, [hl+]                     ;   (arena low & ~boss high), high = boss high | (arena high &
             ld h, [hl]                      ;   ~boss low): the arena's pixel where the boss has colour 0
@@ -375,8 +376,7 @@ bw_build:
             and $F0
             ld e, a
 .plain:     ld a, [bw_stb]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             pop hl
 .pl2:       inc hl
             inc hl

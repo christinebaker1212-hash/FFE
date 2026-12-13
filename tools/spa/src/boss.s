@@ -758,6 +758,35 @@ bw_arm:     ldh a, [rLY]
             jr .r
 .o:         ldh a, [fx_lyc]
             jp set_lyc
+; the level's start (game.s level_load, far_call): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1
+; $9000-$97FF: slots 383 down) kept out of the tile cache, nothing shown (the directory's first bytes read
+; into the OAM shadow's free end: oam_init clears it after)
+bo_lvl:     xor a
+            ldh [bo_v], a
+            ldh [bo_flp], a
+            ldh [bo_shk], a
+            ld [bo_shp + 2], a
+            ld a, [lvl_bank]
+            ld hl, $4F00
+            ld de, OAMBUF + $60
+            ld bc, 13
+            call bo_bcopy
+            ld a, [OAMBUF + $60]
+            dec a
+            ret nz
+            ld a, [OAMBUF + $6C]            ; (the slots: two sets of the most cells of the boss at once)
+            add a, a
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, SLOT_REF + 383
+.r:         ld [hl], $FF
+            dec hl
+            dec b
+            jr nz, .r
+            ld a, 1
+            ldh [rSVBK], a
+            ret
 ; (main.s vbl_isr's, while bo_v is set: bw_vbl, card.s cdv) the hidden BG map whole (view.s map_copy), and the
 ; boss's tiles it uses up: shown (bo_flp)
 bo_flip:    ldh a, [map_fl]
@@ -847,7 +876,8 @@ bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank i
 ; the tiles made by the step up (in a V-Blank, VRAM bank 1; bo_v bit 3: due), resumable: first all of the
 ; list's from ROM (bow.s bw_tq: as boss.py made them; bw_tqd once done), only with the lines for them left
 ; (13 tiles a line); then those merged with the arena (BW_BUF, marked in BW_MB) over theirs, a byte of
-; marks at a time while the V-Blank lasts (a byte done is cleared); the rest in the next V-Blank (main.s
+; marks at a time until line 149 (the flip, the step's sprites and the rows' colours after it in the same
+; V-Blank: main.s vbl_isr); a byte done is cleared; the rest in the next V-Blank (main.s
 ; vbl_isr shows the copy that uses them only when all are up)
 bw_tup:     ldh a, [bo_v]
             bit 3, a
@@ -877,7 +907,7 @@ bw_tup:     ldh a, [bo_v]
             cp 144
             jr c, .x
             add a, c
-            cp 153
+            cp 150                          ; (lines kept for the flip, the step's sprites and rows' colours)
             jr nc, .x
             push hl
             ld a, [bw_nt]
@@ -897,7 +927,7 @@ bw_tup:     ldh a, [bo_v]
             ldh a, [rLY]
             cp 144
             jr c, .x
-            cp 152
+            cp 149
             jr nc, .x
             ld a, [hl]
             push hl
@@ -5316,32 +5346,6 @@ ow_x:       ds 1                            ; byte_67B5 / 67B4 inverted: 1 = the
 ow_y:       ds 1                            ;   scrolling back left / down); 0 from the player's start
 
 section bank 0, scr_end0                ; (the fixed bank's last bytes)
-; the level's start (game.s level_load): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1
-; $9000-$97FF: slots 383 down) kept out of the tile cache, nothing shown
-bo_lvl:     xor a
-            ldh [bo_v], a
-            ldh [bo_flp], a
-            ldh [bo_shk], a
-            ld [bo_shp + 2], a
-            ld a, [lvl_bank]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, [$4F00]
-            dec a
-            ret nz
-            ld a, [$4F0C]                   ; (the slots: two sets of the most cells of the boss at once)
-            add a, a
-            ld b, a
-            ld a, 2
-            ldh [rSVBK], a
-            ld hl, SLOT_REF + 383
-.r:         ld [hl], $FF
-            dec hl
-            dec b
-            jr nz, .r
-            ld a, 1
-            ldh [rSVBK], a
-            ret
 ; HL -> DE, BC bytes from ROM bank A; the caller's bank (hbank) back
 rw_arm:     ldh a, [bo_v]
             rra

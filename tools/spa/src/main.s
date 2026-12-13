@@ -304,8 +304,6 @@ vbl_isr:    push af
             ldh a, [rLCDC]
             xor 8
             ldh [rLCDC], a
-            ld a, 1                         ; (card.s: the copy shown)
-            ldh [bo_flp], a
 .nf:
             ldh a, [rLCDC]                  ; the HUD's top lines: sprites over the foreground
             res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
@@ -341,7 +339,8 @@ vbl_isr:    push af
             ldh [rSCX], a
             ldh a, [full_scy]
             ldh [rSCY], a
-.np:        push bc
+.np:        call rw_arm                     ; (the boss's rows' colours for this picture's scroll, before the
+            push bc                         ;   uploads: only in lines 144-151)
             push de
             push hl
             ldh a, [rSVBK]
@@ -359,8 +358,9 @@ vbl_isr:    push af
             pop hl
             pop de
             pop bc
+            jr .y
 .x:         call rw_arm                     ; (the boss's rows' colours for this picture's scroll)
-            ld a, [co_st]                   ; (a coroutine running in the spare time, game.s: stopped at the
+.y:         ld a, [co_st]                   ; (a coroutine running in the spare time, game.s: stopped at the
             dec a                           ;   step's V-Blank, co_susp; in the one in the middle of the step
             jr nz, vbl_tail                 ;   it runs on)
             push bc

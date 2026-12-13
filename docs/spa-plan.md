@@ -789,9 +789,10 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 ### Sky Chase (tails.s; the plane through the boss compositor)
 - Tails's plane is the NGPC's scroll plane 1, drawn into the background by the boss compositor (bow.s / boss.s, the
   level's whole map as its arena, the propeller as the map's frames); Tails is a sprite (TlsPln_SCInit ..).
-- Speed (2026-12-13; per 400 frames of play from the start: 177 steps and 45 lag frames before, now 195 and 9):
-  - `pre_run` (the next step's player stage in spare time) now also runs in boss levels; it had been off there.
-    This was the largest gain (45 -> 10).
+- Speed (2026-12-13):
+  - `pre_run` (the next step's player stage in spare time) stays off in boss levels. Running it there cut the
+    lag most (45 -> 10 per 400 frames), but orig.py then differed from the NGPC from step 103 on (Sonic a
+    pixel ahead: the ground speed's phase). It needs an exact version before it can come back.
   - `bw_build`: its clipping and the mirror pass patched into the code once a step (bw_clq's bounds, the per-row
     bases, the strip / grid tests: SMC in WRAM 7), so the loops test no flags.
   - The step's tiles from ROM: boss.py makes every record's tile for each frame and sub-pixel offset (8 x 8) in
@@ -799,16 +800,23 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
     step's sequence (bw_tq) and `bw_tup` sends it to the slot set by one general DMA from ROM (`bw_rdma`, bank 0).
     Only the cells merged with the arena are made in BW_BUF (marked in BW_MB, a bit per tile) and sent over them,
     one DMA per run of marked tiles. Full cells are not copied any more.
-  - The upload is resumable (`bw_tup`): the ROM part only with its lines left (13 tiles a line, plus 2; `bw_tqd`
-    once up), then the marked tiles a byte of marks at a time while the V-Blank lasts (line 151 at most; a byte
-    done is cleared); what is left goes in the next V-Blank. It runs first in the step's V-Blank (game.s: the map
-    copy waits for these tiles), and in the V-Blank in the step's middle or with a copy waiting.
+  - The upload is resumable (`bw_tup`). The ROM part runs only with its lines left (13 tiles a line, plus 2;
+    `bw_tqd` once up). Then the marked tiles go up a byte of marks at a time up to line 149 (a done byte is
+    cleared). Whatever is left goes in the next V-Blank. It runs after the flush in the step's V-Blank (game.s:
+    `bo_tup`; the map copy waits for these tiles). It also runs in the V-Blank in the step's middle, or when a copy
+    is waiting. There `rw_arm` (the row colours) runs before the flush, because lines 150-151 must stay free
+    for it.
   - The map flip with a boss or the title card is the BOW code's (`boss.s bo_flip`, called by bw_vbl and card.s
     cdv; main.s vbl_isr flips only without them): it waits until the boss's tiles that copy uses are all up.
   - `wait_vbl` took a step that reached its V-Blank in line 153 for a late one (LY reads 0 there) and waited a
     whole frame more; it reads the STAT mode now.
-  - Lag on the bot's 3600 frames (lag.py): 871 -> 305 frames; 400 frames from the start: 191 steps, 18 lag.
+  - Lag on the bot's 3600 frames (lag.py): 871 -> 455 frames (0 VRAM violations). orig.py `8 "600:r"`:
+    identical to the NGPC over 600 steps.
 - Faults found on the way (fixed):
+  - Cells merged with the arena read the strip from the grid's ROM bank (D_GR) instead of the strip's own
+    (bw_stb). This made the red / yellow / cyan garbage on the plane; it came with the ROM tile sequences.
+  - Row colours were left unarmed in some frames (cyan blocks): at the step's middle the upload, flip and OAM
+    DMA ran past line 151 before `rw_arm`.
   - LY reads 0 during most of line 153, so a room check "LY + need < 153" passed there and the upload ran into
     lines 0-5 (wrong slots and a disturbed map copy): the checks refuse below line 144. The interrupt's upload
     (no room check then) still ran past line 153 with many merged runs (stripes in the sky after a minute): now

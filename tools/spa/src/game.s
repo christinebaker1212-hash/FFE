@@ -67,7 +67,9 @@ level_load: xor a
             ld a, 2
             call far_call
             call cells_init
-            call bo_lvl                     ; (the boss's VRAM slots kept: main.s)
+            ld hl, bo_lvl                   ; (the boss's VRAM slots kept: boss.s)
+            ld a, BOSSB
+            call far_call
             call ring_init
             call obj_level_init
             ld a, 1
@@ -134,12 +136,12 @@ game_loop:  call wait_vbl
             call nz, bgc_go
 .pd:
             call prof_mk
-            call bo_tup                     ; (the boss's tiles first, with room: the map copy waits for them)
             call spr_upload
             call prof_mk
             call fc_upload
             call prof_mk
             call flush
+            call bo_tup                     ; (the boss's tiles, with room left: bw_tup)
             ldh a, [rs_mc]                  ; (the act's results' tiles, with room left: res.s rs_vbk)
             and a
             call nz, rs_vbk
@@ -280,7 +282,10 @@ PRE_END    = 140
 PRE_RS     = 52
 CO_BUF     = $D180                          ; (WRAM 6, between the ring bitmap and ospr.s's FC_OWN0)
 CO_MAX     = 128
-pre_run:    ldh a, [rLY]
+pre_run:    ldh a, [bo_v]
+            and a
+            ret nz
+            ldh a, [rLY]
             cp 144
             jr c, .t
             ldh a, [vbl_last]               ; (in the step's own V-Blank: its V-Blank work now)
