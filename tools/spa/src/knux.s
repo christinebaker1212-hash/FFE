@@ -207,7 +207,7 @@ k3_fout:    call k3_shk
             call k3_fade
             ld hl, k3_tosc
             jp ksetp
-; Boss3_ToSC: (Sky Chase's start comes later: until then the act ends here, black: EndActClear, its fade done)
+; Boss3_ToSC: the next level (Sky Chase) loaded for the scene before it, behind the black (sc_scn: card.s sc_setup)
 k3_tosc:    call k3_shk
             ld a, $0C
             call og8
@@ -216,6 +216,8 @@ k3_tosc:    call k3_shk
             ld hl, bo_kids
             ld a, BOSSB
             call far_call
+            ld a, 1
+            ld [sc_scn], a
             ld a, 15
             ldh [fd_lv], a
             ld a, 4
@@ -223,6 +225,58 @@ k3_tosc:    call k3_shk
             ld hl, k3_done
             jp ksetp
 k3_done:    ret
+
+; ---- the scene before Sky Chase (boss_knuckles.c Boss3_SCFadeIn .. Boss3_SCScroll; zone_sky_chase.c TailsCutscn_Main,
+; TailsCut_Fly; player_scenes.c Plr_SC*: plr.s p_scpun ..). Boss3_ToSC's InitLevel / DrawLvlPlane2 / FadeInLevelPal are
+; card.s sc_setup's: Sky Chase loaded behind black, the camera at X $40, NGPC Y $80, no title card, HUD or objects. Then
+; this object: the camera a pixel right each step, the screen faded in from black (delay 1), Sonic punched up from below
+; the screen onto Tails's plane; at the scene's step 10 (Param) the act ends (EndActClear: the fade to black) and Sky
+; Chase starts again, with its card. The player and the plane are at screen places in the original (SprFlags $18, plane
+; 1's camera set from the place): here level places made from them for the camera of the step's end.
+sc_main:    ldh a, [rLCDC]                  ; (the sprites on: level_load leaves them for lv_show)
+            or 2
+            ldh [rLCDC], a
+            ld hl, sc_pln                   ; TailsCutscn_Main (Boss3_ToSC's)
+            call o_newa
+            ld hl, kf_in                    ; Boss3_SCFadeIn: FadeInFromBlack, delay 1 (this object's Signal at its end)
+            ld e, 1
+            call k3_fade
+            ld hl, sc_pun
+            call ksetp
+; Boss3_SCPunch: once faded in, Sonic punched (Plr_SCPunched)
+sc_pun:     call sc_cam
+            ld a, $0C
+            call og8
+            and a
+            ret z
+            ld hl, p_scpun
+            ld a, l
+            ld [P_STATE], a
+            ld a, h
+            ld [P_STATE + 1], a
+            ld hl, sc_wend
+            jp ksetp
+; Boss3_SCWaitEnd: at the scene's step 10 the act's end (EndActClear; the next load is Sky Chase with its card)
+sc_wend:    call sc_cam
+            ld a, [P_PRM]
+            cp 10
+            ret nz
+            xor a
+            ld [sc_scn], a
+            ld hl, cur_level
+            dec [hl]
+            ld a, 4
+            ld [lvl_state], a
+            ld hl, sc_cam
+            jp ksetp
+; Boss3_SCScroll (SetCameraMove 1, $100, 0): the camera a pixel right
+sc_cam:     ld hl, cam_x
+            inc [hl]
+            ret nz
+            inc hl
+            inc [hl]
+            ret
+
 
 ; ---- FadeOutToBlack / FadeInFromBlack (palettes.c; bgc.s cf_*): +0C the delay, +3D its count, +3C the level
 ; (0 normal, 15 black); a level every delay + 1 steps; at the end the creator's Signal, the object gone
@@ -1964,3 +2018,6 @@ ke_spr:     call o_scr
             ld de, KX_EMSPR
             jp o_putspr
 knux_end:
+
+section wram, $C6FF                 ; (outside the level's RAM: kept through the load)
+sc_scn:     ds 1                            ; 1: the next level load is the scene before Sky Chase (knux.s sc_main)

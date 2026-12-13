@@ -68,7 +68,10 @@ cd_isr     = CD_RAM + cdisr - cram
 nx_tab:     db 140, 120, 100, 80, 60, 40, 32, 54, 76, 98, 120
 
 ; ---- level_load (game.s), in place of draw_all: the card's set-up, or the level as before when none
-cd_setup:   xor a
+cd_setup:   ld a, [sc_scn]                  ; (the scene before Sky Chase: sc_setup)
+            and a
+            jp nz, sc_setup
+            xor a
             ld [cd_on], a
             ld [b6714], a
             ld a, 2
@@ -226,6 +229,77 @@ cd_none:    ld a, 1
             ld a, 1
             ldh [rSVBK], a
             jp lvl_bgm
+; ---- the scene before Sky Chase (knux.s sc_main; boss_knuckles.c Boss3_ToSC: InitLevel, DrawLvlPlane2 at the camera X
+; $40, NGPC Y $80, FadeInLevelPal from black; the sounds $7F, $B3): the level drawn behind the black (bgc.s lv_white
+; kept the display on), no card, no HUD, no objects (the card's empty index), the player held out of sight; the fade's
+; full colours (bgc.s FD_ORG: the level's BG palettes, Sonic's sprites) and black now, the scene's object
+sc_setup:   ld a, 1
+            ldh [rSVBK], a
+            xor a
+            ld [cd_on], a
+            ld [b6714], a
+            ldh [bo_v], a
+            ldh [bo_shk], a
+            ldh [lv_dark], a
+            ldh [rs_mc], a
+            ld a, $40
+            ld [cam_x], a
+            xor a
+            ld [cam_x + 1], a
+            ld a, [lv_h]
+            ld l, a
+            ld a, [lv_h + 1]
+            ld h, a
+            ld de, -(152 + $80)
+            add hl, de
+            ld a, l
+            ld [cam_y], a
+            ld a, h
+            ld [cam_y + 1], a
+            call ngp_cam
+            call ngp_cam
+            ld hl, draw_all
+            call b0_call
+            ld a, CARDB
+            ld [lv_oidx], a
+            ld a, 2                         ; (the time stands, no pause)
+            ld [lvl_state], a
+            ld hl, P_STATE
+            ld a, low(p_card)
+            ld [hl+], a
+            ld [hl], high(p_card)
+            ld a, [P_Y + 1]
+            add a, $40
+            ld [P_Y + 1], a
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [lvl_bank]
+            ld hl, $4010
+            ld de, FD_ORG
+            ld bc, 64
+            call bo_bcopy
+            ld a, OBJB
+            ld hl, son_pals
+            ld de, FD_ORG + 64
+            ld bc, 32
+            call bo_bcopy
+            ld a, 1
+            ldh [rSVBK], a
+            ld b, 15
+            ld d, 0
+            ld hl, cf_lvl
+            ld a, 2
+            call far_call
+            ld hl, $7F
+            call snd_play
+            ld hl, $B3
+            call snd_play
+            ld hl, sc_main
+            ld a, OBJ2B
+            call obj_new
+            ld a, 1
+            ldh [rSVBK], a
+            ret
 ; PlayLevelBGM (here: the fixed bank is full; game.s restore_bgm far-calls it): the level's sound group and music (the NGPC: NSI 1 .. GA 2 groups $10-$1B with
 ; songs $32-$3D, Last Utopia $1E / $40, Chaotic Space $1D / $3F)
 lvl_bgm:    ld a, [cur_level]

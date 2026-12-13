@@ -768,4 +768,83 @@ ngp_3E292E: ld e, $3C
             ld hl, ring_sparkle
             ld a, OBJB
             jp far_call
+; ---- the scene before Sky Chase's plane (knux.s sc_main)
+; TailsCutscn_Main (TlsPln_Init): Tails's palette, the sprite's flags; the compositor's map (tp_show)
+sc_pln:     ld hl, TP_PAL
+            xor a
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld e, $20
+            ld a, $3A
+            call os8
+            ld e, 1
+            ld a, $3B
+            call os8
+            ld hl, sc_plw
+            call tsetp
+; (not shown while the screen fades in: the original's plane shows two steps after the punch, the step after the
+; player's Plr_SCPunched)
+sc_plw:     ld a, [P_STATE]
+            cp low(p_scfall)
+            ret nz
+            ld a, [P_STATE + 1]
+            cp high(p_scfall)
+            ret nz
+            ld hl, sc_fly
+            jp tsetp
+; TailsCut_Fly: at screen X $50, Y $4C until the scene's step 9, then at the player's place (GetPlayerPos); the
+; compositor's map there (TlsPln_Show's: plane 1's camera from the place), Tails's sprite, the propeller
+sc_fly:     ld bc, $50
+            ld de, $4C
+            ld a, [P_PRM]
+            cp 9
+            jr c, .p
+            ld a, [sc_sx + 1]
+            ld c, a
+            ld a, [sc_sx + 2]
+            ld b, a
+            ld a, [sc_sy + 1]
+            ld e, a
+            ld a, [sc_sy + 2]
+            ld d, a
+.p:         push de
+            ld a, [cam_x]                   ; X = the camera + x
+            add a, c
+            ld l, a
+            ld a, [cam_x + 1]
+            adc a, b
+            ld h, a
+            ld a, $12
+            call ts16
+            pop de
+            call sc_ly
+            ld a, $16
+            call ts16
+            jp tp_show
+; HL = the level Y at screen y DE (height - 1 - cam_y - y)
+sc_ly:      ld a, [lv_h]
+            sub 1
+            ld l, a
+            ld a, [lv_h + 1]
+            sbc 0
+            ld h, a
+            ld a, [cam_y]
+            ld c, a
+            ld a, [cam_y + 1]
+            ld b, a
+            ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc b
+            ld h, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ret
 tails_end:

@@ -862,9 +862,29 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   camera Game_InitObjs leaves (64) and sweeps on behind the card, so the first ring (296, 176) loads while it is
   still outside the view; the port's camera starts SC_CAM px on, where that ring is already in view: never loaded.
   card.s gc_wait1 now loads once with the camera SC_CAM px back. osnap.py `8 600`: identical.
+- The hand-off from Aquatic Relix 2 (2026-12-13; boss_knuckles.c Boss3_ToSC .. Boss3_SCScroll, zone_sky_chase.c
+  TailsCutscn_Main / TailsCut_Fly, player_scenes.c Plr_SC*): after the Knuckles cutscene's fade, `k3_tosc` sets
+  `sc_scn` ($C6FF) and ends the act: Sky Chase loads behind black (bgc.s `lv_white`, display on) and card.s
+  `sc_setup` replaces the card: camera X $40 / NGPC Y $80, no card, HUD or objects, the header's BG palettes and
+  Sonic's at level 15 (cf_lvl), the music. knux.s `sc_main`: the camera a pixel right each step, the fade in from
+  black (kf_in, delay 1); at its end the player's `p_scpun` (Plr_SCPunched: up from below at -$C00, $80 a step
+  down, the punch script), landing on the plane at screen Y $4C (`p_scfall`: Param 9, the plane script
+  PAniScr_39876C), Param 10 ends the act (the 30-step fade) and Sky Chase loads again with its card. The plane
+  (tails.s `sc_pln` / `sc_fly`) is shown from the step after the punch at its screen place, through the boss
+  compositor (the original keeps it hidden during the fade in too). The player and plane are at screen places in
+  the original (SprFlags $18): here level places made from the step-end camera. Timing checked against the NGPC:
+  punch at camera 95, landing at 132, Param 10 at 268, as the original's steps 32, 69, 205.
+  - The act's fade now also darkens the boss's row colours (boss.s `rw_tri`: each component 2 x fd_lv less, as
+    the palettes; `bw_arm` runs during fades too). The plane's dark reds go black before the bright cloud behind it:
+    the original's subtractive fade does the same.
+  - Found with it: a level loaded again found the last load's boss data in WRAM 7 (the compositor's state is not
+    all set by its start) and Sky Chase hung at its first step after the scene; `lv_clr` now clears WRAM 7 from
+    BW_DIR up (the sound's RAM below kept). A death in a boss level reloads it the same way.
+  - Checked: the whole flow from the Knuckles fight (a test build at the arena, `--level 7 --pos 6380,700`,
+    Knuckles poked to one hit): results, cutscene, the scene, Sky Chase's card, Sky Chase in play.
 - Still to do: the red blocks beside the plane (cells left over from the compositor's mirror, also in the build
-  before), Balkiry / Nebula / bombs against the original, the hand-off from Aquatic
-  Relix 2.
+  before), cells whose row class is the wrong arena colour (grey / white boxes where the plane meets the cloud:
+  one arena colour per boss palette per row), Balkiry / Nebula / bombs against the original.
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

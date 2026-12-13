@@ -4509,6 +4509,141 @@ p_arpun:    call add_speed
             jp set_state
 p_ardone:   ret
 
+; ---- the scene before Sky Chase (player_scenes.c Plr_SCPunched / SCFallToPln / SCOnPlane; knux.s sc_main): the player at
+; a screen place (SprFlags $18): sc_sx / sc_sy (fraction, word), its level place made for the camera at the step's end
+; (a pixel right of this one: Boss3_SCScroll); the speeds and Param from the scripts
+sc_sx      = PL + $40                       ; (the platform's bytes: no platforms in the scene)
+sc_sy      = PL + $43
+; Plr_SCPunched: at screen X $50, Y $A8 (below the screen), thrown up at 12 px a step
+p_scpun:    ld hl, sc_sx
+            xor a
+            ld [hl+], a
+            ld [hl], $50
+            inc hl
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], $A8
+            inc hl
+            ld [hl], a
+            ld hl, P_SF
+            res 7, [hl]
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld a, low(-$C00)
+            ld [P_YSP], a
+            ld a, high(-$C00)
+            ld [P_YSP + 1], a
+            ld hl, ANI_SCPUNCH
+            call set_ani
+            ld hl, p_scfall
+            call set_state
+; Plr_SCFallToPln: slowed by $80 a step; once falling at screen Y $4C or below: there, Param 9, the landing sounds, on
+; the plane
+p_scfall:   ld hl, P_YSP
+            ld a, [hl]
+            add a, $80
+            ld [hl+], a
+            jr nc, .s
+            inc [hl]
+.s:         call sc_move
+            ld a, [P_YSP + 1]
+            bit 7, a
+            jr nz, p_scani
+            ld a, [sc_sy + 1]               ; (signed: Y < $4C)
+            sub $4C
+            ld a, [sc_sy + 2]
+            sbc 0
+            bit 7, a
+            jr nz, p_scani
+            ld a, $4C
+            ld [sc_sy + 1], a
+            xor a
+            ld [sc_sy + 2], a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld a, 9
+            ld [P_PRM], a
+            ld hl, 0
+            call snd_play
+            ld hl, $B4
+            call snd_play
+            ld hl, ANI_SCPLANE
+            call set_ani
+            ld hl, p_scpln
+            call set_state
+; Plr_SCOnPlane: moved by the speeds, the script (it moves him right and sets Param 10)
+p_scpln:    call sc_move
+p_scani:    call ani_run
+; the level place: X = the camera + 1 + x, Y = height - 1 - cam_y - y
+            ld a, [sc_sx + 1]
+            ld l, a
+            ld a, [sc_sx + 2]
+            ld h, a
+            inc hl
+            ld a, [cam_x]
+            ld e, a
+            ld a, [cam_x + 1]
+            ld d, a
+            add hl, de
+            ld a, l
+            ld [P_X], a
+            ld a, h
+            ld [P_X + 1], a
+            ld a, [lv_h]
+            sub 1
+            ld l, a
+            ld a, [lv_h + 1]
+            sbc 0
+            ld h, a
+            ld a, [cam_y]
+            ld e, a
+            ld a, [cam_y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld a, [sc_sy + 1]
+            ld e, a
+            ld a, [sc_sy + 2]
+            ld d, a
+            ld a, l
+            sub e
+            ld [P_Y], a
+            ld a, h
+            sbc d
+            ld [P_Y + 1], a
+            ret
+; Obj_AddSpeedXY on the screen place
+sc_move:    ld hl, sc_sx
+            ld a, [P_XSP]
+            ld e, a
+            ld a, [P_XSP + 1]
+            ld d, a
+            call .add
+            ld hl, sc_sy
+            ld a, [P_YSP]
+            ld e, a
+            ld a, [P_YSP + 1]
+            ld d, a
+.add:       ld a, d
+            rla
+            sbc a, a
+            ld c, a
+            ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl+], a
+            ld a, [hl]
+            adc a, c
+            ld [hl], a
+            ret
+
 ; ---- the camera (sub_39C9D9): the players screen X moves to $30 (facing right) / $70 (left) by
 ; 2 a frame, his screen Y back to 76 by 4; the camera keeps him there, inside the level
 cam_follow: ld a, [death]

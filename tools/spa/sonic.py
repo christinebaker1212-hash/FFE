@@ -42,6 +42,7 @@ SCRIPTS = {
     'walkup': 0x198963, 'pipe': 0x1A0306, 'actclr': 0x198A3C,
     'arwalk': 0x198C20, 'arrecoil': 0x198CB9, 'arlie': 0x198CBF, 'arstand': 0x198CC5,
     'arlook': 0x198CD1, 'arwalkk': 0x198CD7, 'arpunch': 0x198D1B,   # the Knuckles cutscene (Plr_AR*)
+    'scpunch': 0x198A7F, 'scplane': 0x19876C,      # the scene before Sky Chase (Plr_SCPunched, Plr_SCFallToPln)
     'corkr': 0x19A014, 'corkl': 0x19A0D5,        # PAniList_CorkR / L: 16 entries of 5 bytes
 }
 

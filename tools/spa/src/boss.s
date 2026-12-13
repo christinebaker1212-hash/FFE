@@ -748,9 +748,6 @@ bw_arm:     ldh a, [rLY]
             ld a, [bw_pal]
             cp 3
             jr z, .o
-            ldh a, [fd_f]
-            and a
-            jr nz, .o
             ld hl, BW_RS
             ld a, [bw_rs]
             and a
@@ -1083,12 +1080,73 @@ rw_tri:     push hl
             or $80
             ld [de], a
             inc de
+            ldh a, [fd_f]                   ; (a fade on: the colour at its level, fd_lv, as the palettes)
+            rla
+            jr c, .fd
             ld a, [hl+]
             ld [de], a
             inc de
             ld a, [hl]
             ld [de], a
             inc de
+            pop hl
+            ret
+.fd:        push bc
+            push de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ldh a, [fd_lv]                  ; each component 2 n less (at least 0)
+            add a, a
+            ld b, a
+            ld a, e                         ; red
+            and $1F
+            sub b
+            jr nc, .r
+            xor a
+.r:         ld c, a
+            ld a, d                         ; green (lo bits 5-7, hi bits 0-1)
+            and 3
+            ld h, a
+            ld a, e
+            and $E0
+            or h
+            rlca
+            rlca
+            rlca
+            and $1F
+            sub b
+            jr nc, .g
+            xor a
+.g:         ld h, a
+            ld a, d                         ; blue (hi bits 2-6)
+            rrca
+            rrca
+            and $1F
+            sub b
+            jr nc, .b
+            xor a
+.b:         add a, a
+            add a, a
+            ld l, a
+            ld a, h
+            rrca
+            rrca
+            rrca
+            ld b, a
+            and 3
+            or l
+            ld d, a
+            ld a, b
+            and $E0
+            or c
+            pop hl
+            ld [hl+], a
+            ld [hl], d
+            inc hl
+            ld d, h
+            ld e, l
+            pop bc
             pop hl
             ret
 

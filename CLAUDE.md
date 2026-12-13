@@ -302,6 +302,9 @@ work remaining, scope and plan. Commit and push it with the work.
   (BW_RT) fixed; still open there: stale-class boxes when the Eggmobile moves sideways, lag 29 on a fixed fight.
   Then: Sky Chase's end and results as the NGPC's (end camera, no tile uploads without pictures, spare palettes
   with fewer cells), its first ring loaded as the original's loader does behind the card (osnap identical).
+  Then (2026-12-13): the hand-off from Aquatic Relix 2 to Sky Chase (Sonic punched up onto Tails's plane, the camera
+  scrolling, fades; timing identical to the NGPC's), the boss's row colours faded with the act's fade, WRAM 7's boss
+  data cleared at each level load (Sky Chase hung after the scene; a boss level's reload). Next: bosses 4-6.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

@@ -439,6 +439,8 @@ cf_cp1:     ld a, [hl+]
 cf_lvl:     ld a, d
             or $82
             ldh [fd_f], a
+            ld a, b                         ; (the level: the boss's row colours too, boss.s rw_tri)
+            ldh [fd_lv], a
             ldh a, [rSVBK]
             push af
             ld a, 6
@@ -679,6 +681,11 @@ lv_clr:
             ld hl, $D000
             ld bc, $1000
             call memclr
+            ld a, 7                         ; the boss's (BW_DIR on: a level loaded again, as Sky Chase after
+            ldh [rSVBK], a                  ;   its scene, finds nothing of its last load; the sound's RAM
+            ld hl, BW_DIR                   ;   below stays)
+            ld bc, $E000 - BW_DIR
+            call memclr
             ld a, 1
             ldh [rSVBK], a
             ret
@@ -758,7 +765,18 @@ lv_set:     ld hl, OAMBUF
 ; ---- a level's load: first white palettes (the original's load behind white, MakeScreenWhite, which its title
 ; card starts from) and no sprites, in a V-Blank, then the display off (a Game Boy Color shows white): the tiles and
 ; the map at full speed (lv_flush: flush_all); with the display on, in V-Blanks (lv_flush, lv_vbl)
-lv_white:   ldh a, [rLCDC]
+lv_white:   ld a, [sc_scn]                  ; (the scene before Sky Chase: loaded behind black, knux.s sc_main)
+            and a
+            jr z, .w
+            xor a
+            call lv_fill
+            ldh a, [rHDMA5]
+            bit 7, a
+            ret nz
+            xor a
+            ldh [rHDMA5], a
+            ret
+.w:         ldh a, [rLCDC]
             bit 7, a
             ret z
             ld a, $FF
