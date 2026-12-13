@@ -1068,6 +1068,7 @@ def main():
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
+    syms['SON_PALS'] = b''.join(struct.pack('<H', rgb555(c)) for p in sonic.obj_palettes(rom) for c in [p[0]] + p)
     for n, o in sstart.items():
         syms['ANI_' + n.upper()] = TAB + SCRIPTS_AT + o
     ssyms, sbanks_snd = sound.driver_banks(rom, SND_BANK + 1)

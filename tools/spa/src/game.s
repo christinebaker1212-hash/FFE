@@ -430,7 +430,7 @@ samp_init:  ld a, T_SAMP
 samp_init:  ret
 #endif
 ; ---- test builds (--prof): each stage of the step records the line (LY) and V-Blank count it ended on;
-; the last 16 steps are kept in WRAM 3 at $DC00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DC00: per object program
+; the last 16 steps are kept in WRAM 3 at $DC00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DE80: per object program
 ; 64 x (address, bank, 0, lines, steps))
 #if T_PROF
 prof_end:   ld a, 3

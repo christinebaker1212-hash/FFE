@@ -2757,6 +2757,64 @@ pal_mkf:    ld h, d
             ld [hl], 0
             ret
 
+; pal_near (obj2.s): the nearest palette to pa_id, kept for the same id while the loaded palettes' ids (pal_ids)
+; are the same (a script switching palettes each few steps, as the Secret Plant boss's shots, searched once)
+pal_nearc:  ld hl, pal_ids                  ; the loaded ids as when the answer was kept?
+            ld de, pnc_ids
+            ld b, 4
+.k:         ld a, [de]
+            cp [hl]
+            jr nz, .new
+            inc hl
+            inc de
+            ld a, [de]
+            cp [hl]
+            jr nz, .new
+            inc hl
+            inc hl
+            inc de
+            dec b
+            jr nz, .k
+            ld hl, pnc_tab                  ; the same id?
+            ld a, [pa_id]
+            cp [hl]
+            jr nz, .miss
+            inc hl
+            ld a, [pa_id + 1]
+            cp [hl]
+            jr nz, .miss
+            inc hl
+            ld a, [hl]
+            bit 7, a
+            jr z, .miss
+            and $7F
+            ret
+.new:       ld hl, pal_ids                  ; (no: the ids taken)
+            ld de, pnc_ids
+            ld b, 4
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            inc hl
+            dec b
+            jr nz, .c
+.miss:      call pal_ncol
+            call pal_near2
+            ld hl, pnc_tab
+            ld c, a
+            ld a, [pa_id]
+            ld [hl+], a
+            ld a, [pa_id + 1]
+            ld [hl+], a
+            ld a, c
+            or $80
+            ld [hl], a
+            ld a, c
+            ret
+son_pals:   incbin_bytes SON_PALS           ; (plr.s T_OBJPAL's copy: pal_near2)
 pal_near2:
             ld a, $FF
             ld [pn_best], a
@@ -2771,12 +2829,20 @@ pal_near2:
             add a, a
             add a, a
             add a, a
+            bit 5, a
+            jr nz, .sn
             add a, low(pal_buf) + 2
             ld l, a
             ld a, high(pal_buf)
             adc 0
             ld h, a
-            ld de, pn_c
+            jr .sh
+.sn:        add a, low(son_pals - 32 + 2)   ; (4-7: Sonic's GBC palettes 0-3)
+            ld l, a
+            ld a, high(son_pals - 32 + 2)
+            adc 0
+            ld h, a
+.sh:        ld de, pn_c
             ld c, 0                         ; C: the error (saturating at 255)
 .k:         push bc
             ld a, [de]                      ; wanted: E:D-like word in (pn_c), loaded at (HL)
@@ -2791,8 +2857,23 @@ pal_near2:
             ld a, [hl+]
             ld d, a
             push hl
+            ld a, b                         ; (black for a colour, or a colour for black: 4 x, the
+            or c                            ;   sprites' outlines are black)
+            jr z, .z1
+            ld a, d
+            or e
+.z1:        push af
             call .diff                      ; A = |dr| + |dg| + |db|
-            pop hl
+            ld l, a
+            pop af
+            ld a, l
+            jr nz, .d0
+            cp 64
+            jr c, .d5
+            ld a, 63
+.d5:        add a, a
+            add a, a
+.d0:        pop hl
             pop de
             pop bc
             add a, c
@@ -2809,11 +2890,18 @@ pal_near2:
             ld a, c
             ld [pn_best], a
             ld a, b
-            add a, 4
+            xor 4
             ld [pn_s], a
 .n:         inc b
+            ld a, [pn_x]                    ; (a borrower may take one of Sonic's too; pal_mkf hands
+            and a                           ;   over one of the 4 shared only)
             ld a, b
-            cp 4
+            jr nz, .n4
+            cp 8
+            jr nz, .s
+            ld a, [pn_s]
+            ret
+.n4:        cp 4
             jr nz, .s
             ld a, [pn_s]
             ret
@@ -2825,33 +2913,36 @@ pal_near2:
             and 31
             call .ad
             ld l, a
-            ld a, c                         ; green: bits 5-9
-            srl b
-            rr c
-            srl d
-            rr e
-            ld a, c
-            srl a
-            srl a
-            srl a
-            srl a
-            and 31
+            ld a, b                         ; green: bits 5-9 (C bits 5-7, B bits 0-1)
+            and 3
             ld h, a
+            ld a, c
+            and $E0
+            or h
+            rlca
+            rlca
+            rlca
+            ld h, a
+            ld a, d
+            and 3
+            ld c, a
             ld a, e
-            srl a
-            srl a
-            srl a
-            srl a
-            and 31
+            and $E0
+            or c
+            rlca
+            rlca
+            rlca
             call .ad
             add a, l
             ld l, a
-            ld a, b                         ; blue: bits 10-14 (now 9-13: B bits 1-5)
-            srl a
+            ld a, b                         ; blue: bits 10-14 (B bits 2-6)
+            rrca
+            rrca
             and 31
             ld h, a
             ld a, d
-            srl a
+            rrca
+            rrca
             and 31
             call .ad
             add a, l
@@ -3453,15 +3544,18 @@ cpw:        ld a, [bc]
             ld [hl], a
             ret
 ; loc_3D3A56: launched at angle +10, speed +18 (DoSineLookup; mirrored / flipped with its flags)
-proj_ang:   ld a, $18
+; (proj_spd: the speeds only)
+proj_spd:   ld a, $18
             call og16
             ld d, h
             ld e, l
             ld a, $10
             call og8
             call o_sine
+            push hl
             ld a, $14
             call og8
+            pop hl
             ld b, a
             bit 7, b
             jr z, .x
@@ -3485,7 +3579,8 @@ proj_ang:   ld a, $18
             ld a, $18
             call os16
             ld a, $3C
-            call os16
+            jp os16
+proj_ang:   call proj_spd
             jr proj.p
 proj:       ld a, $14                       ; mirrored: X speed the other way
             call og8
@@ -4032,6 +4127,106 @@ buz_shot:   dw $84, $0A, -$0A, $2200, $FFFF
             dw 0, 0, 0, 0
             dw $35BD
             db $3D
+; the Secret Plant boss's shot (Boss1_Main: loc_3D3A56, sub_3D3B63, sub_3D3AF9, AniScr_3A1FD5): angle B,
+; speed DE (boss.s, through far_call)
+b1_fire:    push bc
+            push de
+            ld hl, b1_shot
+            call shoot
+            pop de
+            pop bc
+            ret c
+            ld a, $18
+            call chf
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            ld a, $10
+            call chf
+            ld [hl], b
+            xor a
+            call chf
+            ld [hl], low(b1_sang)
+            inc hl
+            ld [hl], high(b1_sang)
+            ret
+; its flight as proj_ang / proj.run with its script (AniScr_3A1FD5) done here: the attack box HbAtk_3A1FF5, then
+; 2 steps each Spr_030C_4CB6 in palette $18A and Spr_030D_4CBC in palette $12F, round. Both palettes are taken
+; at once (slots 0 and 1), not swapped each 2 steps (the swap through the script interpreter and the palette
+; search cost ~13 lines a step a shot: lag with 3 shots out)
+B1_SHOTBOX = $3A1FF5
+b1_sang:    call proj_spd
+            ld hl, $18A
+            xor a
+            call o_pal
+            ld hl, $12F
+            ld a, 1
+            call o_pal
+            ld de, 0
+            ld a, $2E
+            call os16
+            ld a, $30
+            call os16
+            ld de, B1_SHOTBOX & $FFFF
+            ld a, $32
+            call os16
+            ld de, B1_SHOTBOX >> 16
+            ld a, $34
+            call os16
+            ld e, 0                         ; +44: the steps into the round of 4
+            ld a, $44
+            call os8
+            ld hl, .run
+            ld a, OBJB
+            call obj_setprg
+.run:       call obj_addspd                 ; (no gravity, no lowest speed, no life: proj.run's)
+            ld a, $44
+            call og8
+            inc a
+            and 3
+            ld e, a
+            ld a, $44
+            call os8
+            call o_scr
+            ld a, $44                       ; (0, 1 after the step's add: 1, 2 the first sprite)
+            call og8
+            dec a
+            cp 2
+            ld de, $4CB6
+            ld a, $27
+            jr c, .s
+            ld de, $4CBC
+            ld a, $28
+.s:         push de
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            pop de
+            call o_putspr
+            ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .on
+            call o_hurt
+            jr nc, .on
+            ld a, 8                         ; (the parent's +0C: $80)
+            call og16
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], $80
+.on:        call is_on_screen
+            ret nc
+            jp obj_kill
+b1_shot:    dw $18A, 0, 0, $2200, $FFFF
+            db $18
+            dw 0, 0, 0, 0
+            dw $1FD5
+            db $3A
 ; HL / DE (16-bit, unsigned) -> HL
 div_hd:     ld b, h
             ld c, l

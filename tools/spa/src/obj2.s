@@ -1437,7 +1437,11 @@ pal_add:    ld [pa_s], a
             ret
 ; the loaded palette (GBC OBJ 4-7) nearest to palette id pa_id -> A: the sum over its 3 colours of the
 ; RGB555 components' differences, least
-pal_near:   ld a, [pa_id]
+pal_near:   ld hl, pal_nearc                ; (objs.s: the answers kept while the same palettes are loaded)
+            ld a, OBJB
+            jp far_call
+; pal_near's colours of pa_id -> pn_c (from the objects' bank: the bank given back by rbank)
+pal_ncol:   ld a, [pa_id]
             ld l, a
             ld a, [pa_id + 1]
             ld h, a
@@ -1462,9 +1466,7 @@ pal_near:   ld a, [pa_id]
             pop hl
             dec b
             jr nz, .c
-            ld hl, pal_near2                ; (the search itself: the objects' bank)
-            ld a, OBJB
-            jp far_call
+            jp rbank
 ; pal_rem: slot A given back (RemoveObjPal)
 pal_rem:    ld c, a
             ld a, $27
@@ -2691,6 +2693,12 @@ an_ry:      ds 1
 section hram, $FF98
 an_tg:      ds 1                            ; (do_anim: the kept entry's kind)
 an_tf:      ds 1                            ; (do_anim .try: a kept case met with the other outcome)
+
+section wram, $C6C0                 ; (after the $C640 section, to ospr.s's at $C6C8)
+pnc_ids:    ds 8                            ; (objs.s pal_nearc: pal_ids' ids when its answer was kept)
+
+section wram, $C4CC                 ; (the level's RAM, cleared at each load)
+pnc_tab:    ds 3                            ; (objs.s pal_nearc: the id, the answer | $80; 0 none)
 
 section wram, $C1EC                 ; (after game.s's prof_t: the $C640 section had run 6 bytes into ospr.s's)
 hb_r1:      ds 8

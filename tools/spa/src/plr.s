@@ -3950,8 +3950,8 @@ prof_o1b:   ldh a, [rLY]
 .p:         ld c, a                         ; C = lines
             ld a, 7
             ldh [rSVBK], a
-            ld hl, $DC00
-            ld b, 64
+            ld hl, $DE80                     ; (below $E000; the boss compositor's BW_BUF before it)
+            ld b, 48
 .f:         ld a, [hl]                      ; (this program's entry, or a free one)
             inc hl
             or [hl]

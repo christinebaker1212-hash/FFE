@@ -19,7 +19,7 @@ palettes are read from the user's ROM.
 from collections import Counter
 
 BOSSLIST = 0x3A0663 - 0x200000                  # BossObjPtrList (7 structures; 3 is Knuckles, no map)
-LEVEL_BOSS = {1: 0}                              # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
+LEVEL_BOSS = {1: 0, 3: 1}                            # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
 LVLOBJLIST = 0x19F796                           # LvlObjList (13 levels)
 TILE0 = 0x17C                                   # LoadBossTiles: the boss's tiles from VRAM tile $17C
 # the area round the boss's entry (level px, Y bottom-up) whose cells stay on the arena's palettes and
@@ -62,7 +62,7 @@ class Boss:
         self.st = s
         tm = rom.ptr(s + 4)
         self.w, self.h = rom.b[tm], rom.b[tm + 1]
-        self.ents = [rom.u16(tm + 2 + 2 * i) for i in range(self.w * self.h)]
+        self.ents = [rom.u16(tm + 4 + 2 * i) for i in range(self.w * self.h)]
         self.tiles = rom.tile_data(rom.ptr(s + 8))
         self.ax, self.cy = rom.b[s + 12], rom.b[s + 13]
         # plane-1 palette lines 16-31 (pal_list destinations 16 + line)
