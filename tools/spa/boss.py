@@ -343,6 +343,9 @@ def boss_data(L, li, cell_id):
     SSZ = NCB * SR * 2
     PS = NP * NCP * SR * 2
     flips = (0, 1) if NF == 1 else (0,)
+    NFR = NF if NCP else 1                      # (the step's tiles in ROM, 'tq': by frame or by flip)
+    seqs = {}
+    rmps = [{l: remap(l, P) for l in lines} for P in range(NP)]
     for f in flips:
         imgs = [b.image(bool(f), frame=k) for k in range(NF)]
         for sx in range(8):
@@ -350,6 +353,7 @@ def boss_data(L, li, cell_id):
             for sy in range(8):
                 d = bytearray()
                 n = 0
+                tq = [bytearray() for _ in range(NFR)]
                 for cr in range(CH):
                     for cc in range(CW):
                         pxs = []
@@ -372,6 +376,17 @@ def boss_data(L, li, cell_id):
                         else:
                             st = NP * SSZ + (P * NCP + cc - NCB) * SR * 2 + (8 * cr + 8 - sy) * 2
                         full = all(len(px) == 64 for px in pxs)
+                        for k in range(NFR):            # (its tile as made when the arena under it is
+                            img = imgs[k if cc >= NCB else 0]   # its palette's colour 0)
+                            rows = []
+                            for y in range(8):
+                                row = []
+                                for x in range(8):
+                                    iy, ix = cr * 8 + y - sy, cc * 8 + x - sx
+                                    q = img[iy][ix] if 0 <= iy < H * 8 and 0 <= ix < W * 8 else None
+                                    row.append(rmps[P][q[0]][q[1]] if q else 0)
+                                rows.append(row)
+                            tq[k] += gb_tile_rows(rows)
                         d += bytes([cr, cc, (K + P) | 0x18, st & 255, st >> 8, 3 * P | P << 4 | (0x80 if full else 0)])
                         if not full:
                             g = cr * GW + cc
@@ -379,6 +394,8 @@ def boss_data(L, li, cell_id):
                 d.append(0xFF)
                 nmax = max(nmax, n)
                 recs.append(bytes(d))
+                for k in range(NFR):
+                    seqs[((k if NFR > 1 else f) * 8 + sx) * 8 + sy] = bytes(tq[k])
             blob = bytearray(16)
             rel = []
             for sy in range(8):
@@ -417,6 +434,19 @@ def boss_data(L, li, cell_id):
             out['st%d%d' % (f, sx)] = bytes(blob)
             out['rel%d%d' % (f, sx)] = rel
     assert nmax <= 58, 'boss map: more cells than the buffers hold'
+    # the step's tiles in ROM (bow.s, boss.s bw_tup: one general DMA): sequence J = (frame or flip x 8 + sx) x 8
+    # + sy, NMAX tiles each (the list's order), Q of them a bank
+    SEQ = nmax * 16
+    Q = 0x4000 // SEQ
+    nj = max(seqs) + 1
+    tqb = []
+    for j in range(nj):
+        if j % Q == 0:
+            tqb.append(bytearray())
+        t = seqs.get(j, b'')
+        tqb[-1] += t + bytes(SEQ - len(t))
+    out['tq'] = [bytes(x) for x in tqb]
+    out['tqq'] = Q
     assert not dyn or (nmax <= 45 and CH <= 7 and NP <= 6), 'an arena of several colours: BW_BUF / BW_RS, BW_RC'
     pb = bytearray()
     for P in pals + deads:

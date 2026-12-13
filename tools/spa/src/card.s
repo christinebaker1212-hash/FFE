@@ -1401,7 +1401,8 @@ cdisr:      ldh a, [rLYC]
             jr .x
 ; the V-Blank's part (bo_vblk: registers, banks kept; WRAM 2 mapped): the events from the first again, the
 ; staged palettes, the picture's tiles with the map copy that shows them; the card's interrupts off at its end
-cdv:        xor a
+cdv:        call bo_flip                    ; (the map flip: main.s vbl_isr leaves it to the BOW code)
+            xor a
             ld [CD_EVI], a
             ld a, [CD_PV]
             and a

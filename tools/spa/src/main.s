@@ -285,7 +285,12 @@ vbl_isr:    push af
             ldh a, [vbl_cnt]
             inc a
             ldh [vbl_cnt], a
-            ldh a, [map_fl]                  ; the hidden BG map whole (view.s map_copy): shown
+            ldh a, [bo_v]                   ; (with a boss or the title card, their V-Blank flips: boss.s bo_flip)
+            and a
+            jr z, .fl
+            call bo_vblk
+            jr .nf
+.fl:        ldh a, [map_fl]                 ; the hidden BG map whole (view.s map_copy): shown
             and a
             jr z, .nf
             ldh a, [rHDMA5]
@@ -299,11 +304,9 @@ vbl_isr:    push af
             ldh a, [rLCDC]
             xor 8
             ldh [rLCDC], a
-            ld a, 1                         ; (boss.s: the copy that carries the boss is up)
+            ld a, 1                         ; (card.s: the copy shown)
             ldh [bo_flp], a
-.nf:        ldh a, [bo_v]
-            and a
-            call nz, bo_vblk
+.nf:
             ldh a, [rLCDC]                  ; the HUD's top lines: sprites over the foreground
             res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
             ldh [rLCDC], a
@@ -383,9 +386,10 @@ wait_vbl:   call oq_idle                    ; (released lines' counts in the spa
             ldh a, [vbl_cnt]
             sub b
             jr nz, .nz
-            ldh a, [rLY]                    ; (its V-Blank already over: late too)
-            cp 144
-            jr nc, .go
+            ldh a, [rSTAT]                  ; (its V-Blank already over: late too; mode 1, as LY reads 0
+            and 3                           ;   in most of line 153)
+            dec a
+            jr z, .go
             ld a, 1
 .nz:        bit 7, a
             jr nz, .w

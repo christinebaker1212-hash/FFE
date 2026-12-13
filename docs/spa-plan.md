@@ -786,6 +786,44 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 - Next: Sky Chase's start (Tails's plane, the hand-off), Mecha Sonic (Aerobase, level 9), GA (level 11), LU
   (level 12).
 
+### Sky Chase (tails.s; the plane through the boss compositor)
+- Tails's plane is the NGPC's scroll plane 1, drawn into the background by the boss compositor (bow.s / boss.s, the
+  level's whole map as its arena, the propeller as the map's frames); Tails is a sprite (TlsPln_SCInit ..).
+- Speed (2026-12-13; per 400 frames of play from the start: 177 steps and 45 lag frames before, now 195 and 9):
+  - `pre_run` (the next step's player stage in spare time) now also runs in boss levels; it had been off there.
+    This was the largest gain (45 -> 10).
+  - `bw_build`: its clipping and the mirror pass patched into the code once a step (bw_clq's bounds, the per-row
+    bases, the strip / grid tests: SMC in WRAM 7), so the loops test no flags.
+  - The step's tiles from ROM: boss.py makes every record's tile for each frame and sub-pixel offset (8 x 8) in
+    record order (`tq`: one sequence per frame and offset, D_TQQ to a bank from D_TQB); `bo_pre` finds the
+    step's sequence (bw_tq) and `bw_tup` sends it to the slot set by one general DMA from ROM (`bw_rdma`, bank 0).
+    Only the cells merged with the arena are made in BW_BUF (marked in BW_MB, a bit per tile) and sent over them,
+    one DMA per run of marked tiles. Full cells are not copied any more.
+  - The upload is resumable (`bw_tup`): the ROM part only with its lines left (13 tiles a line, plus 2; `bw_tqd`
+    once up), then the marked tiles a byte of marks at a time while the V-Blank lasts (line 151 at most; a byte
+    done is cleared); what is left goes in the next V-Blank. It runs first in the step's V-Blank (game.s: the map
+    copy waits for these tiles), and in the V-Blank in the step's middle or with a copy waiting.
+  - The map flip with a boss or the title card is the BOW code's (`boss.s bo_flip`, called by bw_vbl and card.s
+    cdv; main.s vbl_isr flips only without them): it waits until the boss's tiles that copy uses are all up.
+  - `wait_vbl` took a step that reached its V-Blank in line 153 for a late one (LY reads 0 there) and waited a
+    whole frame more; it reads the STAT mode now.
+  - Lag on the bot's 3600 frames (lag.py): 871 -> 305 frames; 400 frames from the start: 191 steps, 18 lag.
+- Faults found on the way (fixed):
+  - LY reads 0 during most of line 153, so a room check "LY + need < 153" passed there and the upload ran into
+    lines 0-5 (wrong slots and a disturbed map copy): the checks refuse below line 144. The interrupt's upload
+    (no room check then) still ran past line 153 with many merged runs (stripes in the sky after a minute): now
+    resumable, above.
+  - The V-Blank handler runs with the ROM bank's high bit at 0 (its tile uploads read banks below 256);
+    `bo_vblk` must not restore `cur_rbh` (vbl_tail does). Doing so sent queued level tiles from banks 256 and up
+    whenever pre_run's player code was interrupted: plain tiles on the clouds' edges.
+  - `bw_rdma` leaves the high bit at 0, because it returns into bw_tup in the switched bank.
+- Measured costs per step left (lines): the compositor ~34, the frame wait ~17, sprites (spr_q 12, sp_ovf 9.5),
+  sound ~30 (in boss levels made ahead), the rings (tails.s / the ring objects ~29), tp_chase ~15. Lag frames are
+  steps where a coroutine resume, objects and the compositor's build fall together.
+- Still to do: the red blocks beside the plane (cells left over from the compositor's mirror, also in the build
+  before), the ring / clock offset, Balkiry / Nebula / bombs against the original, the chase's end and results
+  (RS_SAVE $D400 overlaps BOW), the hand-off from Aquatic Relix 2.
+
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state
   changes or the player dies: no card, no demo, no death, level state 0), sound $88, the game stops, the music goes

@@ -83,9 +83,15 @@ bo_init:    ld a, 7
             dec a
             ld [BW_RS + 19], a
             ld [BW_RS + 90 + 19], a
+            ld hl, BW_RC                    ; (no classes counted yet, BW_AP for none: bow.s bw_cnt, bw_ap)
+            ld b, 48
+            ld a, $FF
+.rc:        ld [hl+], a
+            dec b
+            jr nz, .rc
             call rc_clr
             ld hl, D_AE                     ; (the arena cells' places: one table for each palette; an arena of
-            ld de, BW_AP                    ;   several colours: bow.s bw_row's, row by row)
+            ld de, BW_AP                    ;   several colours: bow.s bw_ap, row by row)
             ld b, 18
 .ap:        ld a, [hl+]
             ld [de], a
@@ -106,6 +112,61 @@ bo_init:    ld a, 7
 ; ---- the compositor's step (bow.s bw_build, WRAM 7 mapped): the map's cell origin and offset, the cells
 ; inside the drawn region, each boss palette's strip, the place in the arena's grid, the loop's start
 bo_pre:     call bo_rngs
+            ; the step's tiles in ROM (boss.py 'tq'): sequence J = (frame or flip x 8 + sx) x 8 + sy, D_TQQ
+            ; of them a bank from D_TQB, NMAX tiles each; none merged yet (BW_MB, bw_nm)
+            ld hl, BW_MB
+            xor a
+            ld b, 10
+.mb:        ld [hl+], a
+            dec b
+            jr nz, .mb
+            ld a, [D_PCL]
+            inc a
+            ld a, [bw_flip]
+            jr z, .f1
+            srl a
+            jr .f2
+.f1:        and 1
+.f2:        add a, a
+            add a, a
+            add a, a
+            ld b, a
+            ld a, [bw_sx]
+            add a, b
+            add a, a
+            add a, a
+            add a, a
+            ld b, a
+            ld a, [bw_sy]
+            add a, b
+            ld c, 0
+            ld hl, D_TQQ
+.dv:        cp [hl]
+            jr c, .dd
+            sub [hl]
+            inc c
+            jr .dv
+.dd:        ld e, a
+            ld a, [D_TQB]
+            add a, c
+            ld [bw_tq], a
+            ld a, [D_NMAX]
+            ld c, a
+            ld b, 0
+            ld hl, $4000 / 16
+            inc e
+.ml:        dec e
+            jr z, .md
+            add hl, bc
+            jr .ml
+.md:        add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, l
+            ld [bw_tq + 1], a
+            ld a, h
+            ld [bw_tq + 2], a
             ; the block for the flip and X offset (D_ST[8 flip + sx]: bank, address; bw_flip bit 0 the flip,
             ; bits 1-2 a map's frame: the plane's propeller)
             ld a, [bw_flip]
@@ -400,7 +461,24 @@ bo_pcpy:    ld hl, D_PAL
 ; a palette's first need, also into bw_c0v and BW_PC); then for rows 1-7 the changes at their first line (n up to
 ; 3, n x BCPS, low, high; n $FF: no more rows). bow.s bw_arm writes the top ones in the V-Blank, view.s rw_ev the
 ; others in the H-Blank before each row
-bo_rwb:     ld de, BW_RS
+bo_rwb:     ld hl, BW_RC                    ; BW_AC: the classes of the palettes with cells in each row this step
+            ld de, BW_AC                    ;   (BW_RC's bit 4, cleared for the next step), $FF the others
+            ld b, 42
+.ef:        ld a, [hl]
+            cp $FF
+            jr z, .e1
+            res 4, [hl]
+            bit 4, a
+            jr nz, .e0
+            ld a, $FF
+            jr .e1
+.e0:        and 7
+.e1:        ld [de], a
+            inc e
+            inc hl
+            dec b
+            jr nz, .ef
+            ld de, BW_RS
             ld a, [bw_set]
             and a
             jr z, .s0
@@ -409,10 +487,10 @@ bo_rwb:     ld de, BW_RS
             ld [de], a
             inc de
             ld c, 0                         ; C = P
-.ip:        ld a, low(BW_RC)                ; its first row with a need
+.ip:        ld a, low(BW_AC)                ; its first row with a need
             add a, c
             ld l, a
-            ld h, high(BW_RC)
+            ld h, high(BW_AC)
             ld b, 7
 .ir:        ld a, [hl]
             cp $FF
@@ -473,7 +551,7 @@ bo_rwb:     ld de, BW_RS
             ld a, c
             cp 6
             jr c, .ip
-            ld hl, BW_RC + 41               ; B = the last row with a need
+            ld hl, BW_AC + 41               ; B = the last row with a need
             ld b, 42
 .lr:        ld a, [hl-]
             inc a
@@ -489,7 +567,7 @@ bo_rwb:     ld de, BW_RS
 .dv:        inc b
             sub 6
             jr nc, .dv
-.l1:        ld hl, BW_RC + 6                ; rows 1 to B: their changes
+.l1:        ld hl, BW_AC + 6                ; rows 1 to B: their changes
             ld a, b
             and a
             jr z, .end
@@ -532,12 +610,7 @@ bo_rwb:     ld de, BW_RS
             jr nz, .row
 .end:       ld a, $FF
             ld [de], a
-rc_clr:     ld hl, BW_RC                    ; (no rows' colours for the next step yet: bow.s bw_row)
-            ld b, 42
-            ld a, $FF
-.f:         ld [hl+], a
-            dec b
-            jr nz, .f
+rc_clr:     ld a, $FF                       ; (no row yet for the next step: bow.s bw_nr)
             ld [bw_cr], a
             ret
 ; (obj.s obj_level_init's start: no object, no sprite requests, no object palettes)
@@ -685,10 +758,38 @@ bw_arm:     ldh a, [rLY]
             jr .r
 .o:         ldh a, [fx_lyc]
             jp set_lyc
+; (main.s vbl_isr's, while bo_v is set: bw_vbl, card.s cdv) the hidden BG map whole (view.s map_copy), and the
+; boss's tiles it uses up: shown (bo_flp)
+bo_flip:    ldh a, [map_fl]
+            and a
+            ret z
+            ldh a, [rHDMA5]
+            bit 7, a
+            ret z
+            ldh a, [bo_v]
+            bit 3, a
+            ret nz
+            xor a
+            ldh [map_fl], a
+            ldh a, [map_bk]
+            xor $98 ^ $9C
+            ldh [map_bk], a
+            ldh a, [rLCDC]
+            xor 8
+            ldh [rLCDC], a
+            ld a, 1
+            ldh [bo_flp], a
+            ret
 ; ---- (bow.s, here for room: main.s bo_vblk maps this bank) the V-Blank: after the flip that shows a copy made with the boss's entries (bo_flp), the
 ; boss's tiles up (one general DMA: the buffer -> the slots); then palettes asked for (bo_v bit 1:
 ; bw_pal 1 normal, 2 hit, 3 the level's back)
-bw_vbl:     ldh a, [bo_flp]
+bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank in its middle, or with a copy
+            ld b, a                         ;   waiting for them (main.s bo_tup: at the step's, after the
+            ldh a, [map_fl]                 ;   rest of its work)
+            or b
+            call nz, bw_tup
+            call bo_flip
+            ldh a, [bo_flp]
             ld c, a                         ; (C: this V-Blank flipped)
             xor a
             ldh [bo_flp], a
@@ -709,7 +810,7 @@ bw_vbl:     ldh a, [bo_flp]
             and $FA
             ldh [bo_v], a
             jr .p
-.dma:       call bw_tup
+.dma:
 .p:         ldh a, [bo_v]
             bit 1, a
             ret z
@@ -743,34 +844,122 @@ bw_vbl:     ldh a, [bo_flp]
             dec b
             jr nz, .pl
             ret
-; the tiles made by the last step up into their slot set (one general DMA; bo_v bit 3: due)
-bw_tup:     ld hl, bo_v
-            bit 3, [hl]
+; the tiles made by the step up (in a V-Blank, VRAM bank 1; bo_v bit 3: due), resumable: first all of the
+; list's from ROM (bow.s bw_tq: as boss.py made them; bw_tqd once done), only with the lines for them left
+; (13 tiles a line); then those merged with the arena (BW_BUF, marked in BW_MB) over theirs, a byte of
+; marks at a time while the V-Blank lasts (a byte done is cleared); the rest in the next V-Blank (main.s
+; vbl_isr shows the copy that uses them only when all are up)
+bw_tup:     ldh a, [bo_v]
+            bit 3, a
             ret z
-            res 3, [hl]
             ld a, [bw_nt]
             and a
-            ret z
+            jr z, .done
             ld a, 1
             ldh [rVBK], a
-            ld a, high(BW_BUF)
-            ldh [rHDMA1], a
-            ld a, low(BW_BUF)
-            ldh [rHDMA2], a
             ld hl, D_VRAM
             ld a, [bw_set]
             and a
             jr z, .s0
             ld hl, D_VR1
 .s0:        ld a, [hl+]
-            ldh [rHDMA4], a
-            ld a, [hl]
-            ldh [rHDMA3], a
+            ld h, [hl]
+            ld l, a
+            ld a, [bw_tqd]
+            and a
+            jr nz, .rd
+            ld a, [bw_nt]
+            ld c, 1
+.r:         inc c
+            sub 13
+            jr nc, .r
+            ldh a, [rLY]                    ; (LY reads 0 during most of line 153)
+            cp 144
+            jr c, .x
+            add a, c
+            cp 153
+            jr nc, .x
+            push hl
             ld a, [bw_nt]
             dec a
+            ld b, a
+            call bw_rdma
+            pop hl
+            ld a, 1
+            ld [bw_tqd], a
+.rd:        ld d, h                         ; DE: the set's place
+            ld e, l
+            ld hl, BW_MB
+            ld c, 0                         ; C: the bit (tile + (BW_BUF / 16) & 63) of the byte's first
+.mb:        ld a, [hl]
+            and a
+            jr z, .mn
+            ldh a, [rLY]
+            cp 144
+            jr c, .x
+            cp 152
+            jr nc, .x
+            ld a, [hl]
+            push hl
+            push bc
+            ld b, a
+.bt:        srl b
+            jr c, .rs
+            inc c
+            ld a, b
+            and a
+            jr nz, .bt
+            jr .bd
+.rs:        ld h, c                         ; a run of marked tiles [H, C): one general DMA, BW_BUF + 16 of
+.rl:        inc c                           ;   them to the set's + 16 of them
+            srl b
+            jr c, .rl
+            push bc
+            ld a, c
+            sub h
+            dec a
+            ld b, a
+            ld a, h
+            sub (BW_BUF >> 4) & 63
+            swap a
+            ld c, a
+            and $0F
+            ld h, a
+            ld a, c
+            and $F0
+            ld l, a
+            add a, low(BW_BUF)
+            ldh [rHDMA2], a
+            ld a, h
+            adc a, high(BW_BUF)
+            ldh [rHDMA1], a
+            add hl, de
+            ld a, h
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            ld a, b
             ldh [rHDMA5], a
-            ldh a, [rHDMA5]                 ; (the CPU waits for a general DMA)
+            pop bc
+            inc c
+            ld a, b
+            and a
+            jr nz, .bt
+.bd:        pop bc
+            pop hl
+            ld [hl], 0
+.mn:        inc hl
+            ld a, c
+            and $F8
+            add a, 8
+            ld c, a
+            cp 64
+            jr c, .mb
+.done:      ld hl, bo_v
+            res 3, [hl]
             xor a
+            ld [bw_tqd], a
+.x:         xor a
             ldh [rVBK], a
             ret
 ; (oapi.s, here for room: game.s far_call) the puzzle's memory cleared
@@ -5172,11 +5361,9 @@ rw_arm:     ldh a, [bo_v]
             ld [MBC5_BANKH], a
             ret
 ; (main.s, here for room) the boss's tiles up in the step's V-Blank when there is room (bow.s / boss.s bw_tup)
-bo_tup:     ldh a, [rLY]                    ; (bw_tup: only when due, bo_v bit 3)
-            cp 144
-            ret c
-            cp 149
-            ret nc
+bo_tup:     ldh a, [bo_v]                   ; (bw_tup: only when due, bo_v bit 3; its own room checks)
+            bit 3, a
+            ret z
             ld a, 7
             ldh [rSVBK], a
             di
@@ -5185,8 +5372,68 @@ bo_tup:     ldh a, [rLY]                    ; (bw_tup: only when due, bo_v bit 3
             call bw_tup
             ldh a, [cur_rb]
             ld [MBC5_BANKL], a
+            ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
             ei
             ld a, 1
             ldh [rSVBK], a
+            ret
+; (bow.s, here for room; WRAM 7 mapped) until the map copy in flight is shown (an H-Blank copy does not run halted)
+bw_wait:    ld a, [hd_attr]
+            ld b, a
+            ld a, [hd_rem]
+            or b
+            ld b, a
+            ldh a, [map_fl]
+            or b
+            ret z
+            ldh a, [rHDMA5]                 ; (an H-Blank copy does not run while halted)
+            bit 7, a
+            jr z, bw_wait
+            halt
+            nop
+            jr bw_wait
+; (bow.s, here for room) the last step's entries back into the mirror
+bw_rest:    ld a, [bw_np]
+            and a
+            ret z
+            ld b, a
+            ld hl, BW_L0
+.r:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld [de], a
+            res 2, d
+            ld a, [hl+]
+            ld [de], a
+            dec b
+            jr nz, .r
+            xor a
+            ld [bw_np], a
+            inc a
+            ld [map_dirty], a
+            ret
+
+; (boss.s bw_tup, here: it maps the tiles' bank) B + 1 tiles from ROM at bw_tq (banks 256 and up) to HL
+bw_rdma:    ld a, 1
+            ld [MBC5_BANKH], a
+            ld a, [bw_tq]
+            ld [MBC5_BANKL], a
+            ld a, [bw_tq + 2]
+            ldh [rHDMA1], a
+            ld a, [bw_tq + 1]
+            ldh [rHDMA2], a
+            ld a, h
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            ld a, b
+            ldh [rHDMA5], a
+            xor a                           ; (back to bw_tup; bo_tup restores cur_rbh, vbl_isr at its end)
+            ld [MBC5_BANKH], a
+            ld a, BOSSB
+            ld [MBC5_BANKL], a
             ret
 bo_end0:

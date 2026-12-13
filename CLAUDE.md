@@ -291,6 +291,10 @@ work remaining, scope and plan. Commit and push it with the work.
   taken down, Knuckles' objects removed, the scene's objects); results colours / letter priority / bigger pictures
   fixed; object palettes: a slot whose owners are far off screen is taken before borrowing (the emerald purple again).
   Sky Chase's hand-off (Tails's plane) still to do (interim: Sky Chase loads after the fade). Next: bosses 4-6.
+  Then (2026-12-13): Sky Chase's plane through the boss compositor, its speed (pre_run in boss levels, the step's
+  tiles from ROM sequences made at build time, a resumable tile upload, the flip waiting for its tiles): lag on the
+  bot's 3600 frames 871 -> 305; the sky's stripes (uploads run past V-Blank) and plain cloud edges fixed; the other
+  12 levels picture-identical with 0 lag (docs/spa-plan.md "Sky Chase").
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

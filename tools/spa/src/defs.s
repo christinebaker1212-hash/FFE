@@ -110,6 +110,8 @@ D_GY0      = BW_DIR + $EA
 D_GW       = BW_DIR + $EC
 D_GH       = BW_DIR + $ED
 D_GWH      = BW_DIR + $EE          ; (GW's high byte)
+D_TQB      = BW_DIR + $E2          ; the first bank of the tiles in ROM (boss.py 'tq'), the sequences a bank
+D_TQQ      = BW_DIR + $E3
 D_NUM      = BW_DIR + $EF          ; (an arena of several colours: its cells; then one plain cell per class)
 BW_V       = BW_DIR + $F0
 bw_req     = BW_V + $00            ; the boss's map shown (boss.s)
@@ -128,7 +130,7 @@ bw_stb     = BW_V + $16            ; the block's bank, the list's address (first
 bw_rp      = BW_V + $17
 bw_nt      = BW_V + $19            ; the tiles made (in BW_BUF, to upload)
 bw_clip    = BW_V + $1A            ; not all of the map's cells are inside the drawn region
-bw_svp     = BW_V + $1C            ; the next record in the list
+bw_tq      = BW_V + $1B            ; (boss.s bo_pre) the step's tiles in ROM (boss.py 'tq'): bank (256 +), address
 bw_gr      = BW_V + $1E            ; the map's place in the grid; bw_gok: all of it inside the grid
 bw_gok     = BW_V + $20
 bw_ca      = BW_V + $21            ; the cells in the drawn region's inner part: columns [ca, cb), rows [ra, rb)
@@ -139,8 +141,8 @@ bw_fo      = BW_V + $25            ; (boss.s bo_pre) the frame's strips' offset 
 bw_c0v     = BW_V + $2E            ; (boss.s bo_rwb) each boss palette's colour 0 at the top rows (words; bit 15: none)
 rw_cur     = $DAD8                 ; (boss.s bo_rwb) each boss palette's colour 0 class as the rows go (6; after BW_L0)
 BW_AP      = $DADE                 ; (bow.s) the arena cells' places for each boss palette now (18: D_AE, or 'ae P_z')
-BW_Z       = $DAF0                 ; (bow.s bw_row) each boss palette's class for the row ($FF none; 6)
-BW_AC      = $DAA4                 ; (bow.s bw_row) the row's wrong pixels for each palette and class (48; BW_L0's
+BW_Z       = $DAF0                 ; (bow.s bw_cnt) the boss palettes with cells in the row counted (0; $FF none; 6)
+BW_AC      = $DAA4                 ; (bow.s bw_cnt) the row's wrong pixels for each palette and class (48; BW_L0's
                                    ;   end: NMAX 45 at most with an arena of several colours)
 bw_rs      = BW_V + $3E            ; the set of row colours shown (bw_set at the flip: bow.s bw_vbl)
 bw_cr      = BW_V + $3F            ; (bow.s bw_build) the record's cell row
@@ -148,14 +150,22 @@ BW_CC      = BW_V + $70            ; (bow.s bw_cc) the arena's main colours (8 w
 BW_LC      = BW_V + $28            ; (boss.s bo_lpal) a line's 3 colours as set by a palette list
 BW_PC      = $DC00                 ; the boss's palettes as uploaded (D_PAL / D_DEAD, lines changed by lists; 8 NP;
                                    ;   after the sound's log SLOG, $DB00-$DBFF)
-BW_RC      = $DC30                 ; (bow.s) the class of the arena colour each boss palette's colour 0 needs, per
-                                   ;   cell row (7 x 6; $FF none)
+BW_RC      = $DC30                 ; (bow.s bw_cnt) the class of the arena colour each boss palette's colour 0 needs,
+                                   ;   per cell row (7 x 6; $FF none counted yet), as counted last (kept from step to step);
+                                   ;   bit 4: the palette has cells in the row this step (bow.s bw_build, boss.s bo_rwb)
+BW_APK     = $DC5A                 ; (bow.s bw_ap) the class each boss palette's BW_AP entry is for (6; $FF none)
+bw_rr      = BW_V + $2B            ; (bow.s bw_build) the cell row whose classes are counted this step
+bw_rcb     = BW_V + $27            ; (bow.s bw_nr) the row's place in BW_RC (low byte)
+bw_rs0     = BW_V + $2C            ; (bow.s bw_nr) the row's first record (after its row byte)
 BW_RS      = $DF30                 ; (boss.s bo_rwb) two sets of row colours (90 bytes each; after BW_BUF: NMAX 45 at
                                    ;   most with an arena of several colours)
 D_OWN      = BW_DIR + $DB          ; each boss palette's NGPC palette slot (16 + its plane-1 line)
 BW_LP      = BW_V + $40            ; the level's palettes K-7 (64)
 BW_L0      = BW_V + $80            ; the mirror's entries under the boss (4 bytes a cell: place, attribute,
                                    ;   tile; up to 58)
+BW_MB      = $DAF6                 ; (bow.s) the tiles made in BW_BUF (merged with the arena): a bit by record (8)
+bw_nm      = $DAFE                 ; (bow.s) their count
+bw_tqd     = $DAFF                 ; (boss.s bw_tup) the ROM part of the step's tiles up
 BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up to 58)
 ; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)

@@ -134,12 +134,12 @@ game_loop:  call wait_vbl
             call nz, bgc_go
 .pd:
             call prof_mk
+            call bo_tup                     ; (the boss's tiles first, with room: the map copy waits for them)
             call spr_upload
             call prof_mk
             call fc_upload
             call prof_mk
             call flush
-            call bo_tup                     ; (the boss's tiles, with room left: bow.s)
             ldh a, [rs_mc]                  ; (the act's results' tiles, with room left: res.s rs_vbk)
             and a
             call nz, rs_vbk
@@ -280,10 +280,7 @@ PRE_END    = 140
 PRE_RS     = 52
 CO_BUF     = $D180                          ; (WRAM 6, between the ring bitmap and ospr.s's FC_OWN0)
 CO_MAX     = 128
-pre_run:    ldh a, [bo_v]
-            and a
-            ret nz
-            ldh a, [rLY]
+pre_run:    ldh a, [rLY]
             cp 144
             jr c, .t
             ldh a, [vbl_last]               ; (in the step's own V-Blank: its V-Blank work now)
@@ -422,9 +419,10 @@ co_susp:    ldh a, [cur_rb]
             ld a, [co_msp + 1]
             ld h, a
             ld sp, hl
-co_ret:     pop af                          ; the banks as pushed, AF, back with interrupts on
-            ldh [rVBK], a
-            pop af
+co_ret:     pop af                          ; the banks as pushed, AF, back with interrupts on; not the VRAM bank:
+            pop af                          ;   the map's H-Blank copies own it (view.s map_copy: 0 for the tiles,
+                                            ;   the line 72 interrupt 1 for the attributes), and a bank kept from
+                                            ;   another frame sent a copy's blocks to the other bank
             ldh [rSVBK], a
             pop af
             ldh [cur_rbh], a

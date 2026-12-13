@@ -409,6 +409,7 @@ def level_banks(rom, index, bank0, hb):
                 for o in range(0xF90, 0xFDB, 3):
                     if v[o + 1] or v[o + 2]:
                         v[o] += hb - 256
+                v[0xFE2] += hb - 256                 # (D_TQB)
             for y in range(v[2]):
                 v[0xE00 + 3 * y] += bank0
             v[0x54] += hb - 256                      # (the title card's banks: card.py)
@@ -637,6 +638,13 @@ def _level_banks(rom, index, bank0):
             for sx in range(8):
                 o = 0xF90 + 3 * (8 * f + sx)
                 hdr[o:o + 3] = put('st%d%d' % (f, sx), 1, bd['rel%d%d' % (f, sx)])
+        for j, blob in enumerate(bd['tq']):          # the step's tiles in ROM (boss.py 'tq', bow.s bw_tup): banks of
+            k = 1000 + len(free)                     #   their own, one after the other (D_TQB, D_TQQ)
+            free[k] = 0x4000
+            banks[k] = bytearray(blob)
+            if j == 0:
+                hdr[0xFE2] = k - 1000
+        hdr[0xFE3] = bd['tqq']
         if 'gc' in bd:                               # an arena of several colours (boss.py): D_AE P = the error
             ap = {}                                  #   table 'er P'; D_GC = the table of the 'ae P_z' after the
             for j in range(d['NP']):                 #   grid and the classes' colours; D_GCF on; D_NUM
