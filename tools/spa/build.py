@@ -60,6 +60,7 @@ SPR_BANK = 4
 BOSSB = 15                                       # the bosses' code (boss.s); bow.s goes there too
 CARDB = 14                                       # the title cards (card.s)
 SS2B = 255                                       # the special stage's objects (ss2.s)
+OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
@@ -138,7 +139,24 @@ def ngp_chunks(rom):
                     if 0x200000 <= v < 0x400000:
                         cs.add((v - 0x200000) >> 14)
                         cs.add(((v - 0x200000) >> 14) + 1)
+    cs.add(SYN_AT >> 14)                           # (a chunk of our own data where the original ROM is empty: syn_chunk)
     return sorted(cs)
+
+
+SYN_AT = 0x1F4000                                  # (the original's $3F4000: unused, all $FF)
+
+
+def syn_chunk(rom):
+    """data the original makes at run time that the port reads as original data (boxes by address): Obj68_Load's
+    two hit boxes for spike counts n = 0 .. 31 (12 bytes each: the body box x -8n, y 0, w 16n, h 24; the attack box
+    x 2 - 8n, y 23, w 16n - 4, h 3; byte arithmetic as WriteHitboxData's)"""
+    assert set(rom.b[SYN_AT:SYN_AT + 0x4000]) == {0xFF}, 'the original ROM at $3F4000 is not empty'
+    b = bytearray(rom.b[SYN_AT:SYN_AT + 0x4000])
+    for n in range(32):
+        c = 16 * n & 255
+        a = c >> 1
+        b[12 * n:12 * n + 12] = bytes([-a & 255, 0, c, 24, 0x80, 0x80, -(a - 2) & 255, 23, c - 4 & 255, 3, 0x80, 0x80])
+    return b
 
 
 class _Off:
@@ -885,6 +903,21 @@ def pause_data(rom):
     return out
 
 
+def cc_tabs(rom):
+    """Cosmic Casino's objects' tables (objcc.s), from the owner's ROM"""
+    r = lambda a, n: bytes(rom.b[a - 0x200000:a - 0x200000 + n])
+    o32 = bytes(rom.u32(0x1DE46D + 4 * i) - 0x3DE47D for i in range(4))   # off_3DE46D's lists' offsets
+    assert max(o32) < 14
+    o33 = b''
+    for i in range(7):                                                    # stru_3DE644: limit, list offset
+        e = 0x3DE644 + 8 * 0 + 4 * i
+        d = rom.u32(e - 0x200000 + 1) & 0xFFFFFF
+        assert 0x3DE660 <= d < 0x3DE68A
+        o33 += bytes([rom.b[e - 0x200000], d - 0x3DE660])
+    return {'CC_O32': o32 + r(0x3DE47D, 14) + r(0x3DE48B, 8),
+            'CC_O33': r(0x3DE62C, 24) + o33 + r(0x3DE660, 42) + r(0x3DE68A, 16)}
+
+
 def ss_msg_data(rom):
     """the special stage's messages (ss2.s ssm_*): 15 tables' offsets (2 bytes each; SSMsgStart, Goal3, Goal2,
     Tens0-9, Hundred1-2), then the tables: kind, angle, Y, X (2), sprite (2) a letter, $FF; then the clear signs'
@@ -931,7 +964,7 @@ def ram_check(src):
     """No two RAM areas of the fixed work RAM ($C000-$CFFF) or HRAM may overlap: the sources' RAM
     sections and the buffers that are only addresses (defs.s and others)."""
     fixed = {'OAMBUF': 160, 'HUDB': 80, 'HUDQ': 80, 'CK8': 128, 'PL': 0x50, 'AN_CMD': 8, 'IDBUF': 64,
-             'HBL': 192, 'HBC': 128, 'MAPT': 0x800}
+             'HBL': 192, 'HBC': 128, 'MAPT': 0x800, 'stat_vec': 12}
     at = {n: int(re.search(r'^%s\s*=\s*\$([0-9A-Fa-f]{4})' % n, src, re.M).group(1), 16) for n in fixed}
     areas = [(at[n], at[n] + z, n) for n, z in fixed.items()] + [(0xC780, 0xC800, 'the stack')]
     areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)
@@ -1043,7 +1076,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1100,7 +1133,7 @@ def main():
     syms['ANI_BANK'] = ani_bank & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= SS2B, 'the low banks: %d' % nxt
+    assert nxt <= OBJ2B, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
@@ -1110,6 +1143,8 @@ def main():
     syms['SS_PJB'] = SS_PJB & 255
     syms['SS_BDB'] = SS_BDB & 255
     syms['SS2B'] = SS2B
+    syms['OBJ2B'] = OBJ2B
+    syms.update(cc_tabs(rom))
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)
     sv = [int.from_bytes(syms['SS_SINE'][2 * i:2 * i + 2], 'little', signed=True) for i in range(320)]
@@ -1233,7 +1268,7 @@ def main():
     for k in range(4):
         banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for k, c in enumerate(chunks):
-        banks[ngp_bank + k] = bytearray(rom.b[c << 14:(c + 1) << 14])
+        banks[ngp_bank + k] = syn_chunk(rom) if c == SYN_AT >> 14 else bytearray(rom.b[c << 14:(c + 1) << 14])
     banks[ani_bank] = bytearray(ani_dir)
     for k, d in enumerate(ani_banks):
         banks[ani_bank + 1 + k] = bytearray(d)

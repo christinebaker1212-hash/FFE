@@ -1968,6 +1968,36 @@ def_ani:    xor a
             ret
 
 ; ---- the states
+; ---- Cosmic Casino's holds (Plr_ChrgSpGrab, Plr_FlipperGrab, Plr_CCPtsGrab; objcc.s sets them): curled up and
+; still (ground speed $200 for the angled frames); in the flipper's its speeds still move it (Plr_FlipperHeld)
+p_chgrab:   call cc_grab
+            ld hl, p_chheld
+            call set_state
+p_chheld:   jp setup_ani
+p_ptgrab:   call cc_grab
+            ld hl, p_ptheld
+            call set_state
+p_ptheld:   jp setup_ani
+p_flgrab:   call cc_grab
+            ld hl, p_flheld
+            call set_state
+p_flheld:   call add_speed
+            jp setup_ani
+cc_grab:    ld a, $FF
+            ld [P_ANI], a
+            ld [P_ANI + 1], a
+            xor a
+            ld [P_GSP], a
+            ld a, 2
+            ld [P_GSP + 1], a
+            call hb_roll
+            xor a
+            ld hl, P_XSP
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ret
 p_card:     ret                             ; (the title card: the player not run yet, card.s)
 p_stop:     xor a
             ld hl, P_GSP
