@@ -188,8 +188,8 @@ class Results:
             for Q in free:
                 if P != Q:
                     self.pics_for(P, Q)
-                    err = self.colours()
-                    if best is None or err < best[0]:
+                    err = (self.colours(), sum(len(c) for c in self.pics))    # (a tie: the fewer cells drawn;
+                    if best is None or err < best[0]:                          #   Sky Chase's sky as Q: all of it)
                         best = (err, P, Q)
         self.pics_for(best[1], best[2])
         self.colours()
@@ -474,7 +474,9 @@ CAP_CAMS = {1: (5920, 550)}
 
 # Knuckles' act (Aquatic Relix 2): the camera at his KO (Knux_LockCam holds X in [$18C0, $18D0], Y by the one-way
 # camera at screen Y $7B; measured in play: the right end, where the fight mostly ends)
-BOSS_CAMS = {7: (6352, 497)}
+# Sky Chase: the camera stops at the level's right end (X width - 224), Y where TlsPln_ToEnd's plane holds
+# it (measured in play, the original and the port alike); the plane has flown off (bo_off) before the results
+BOSS_CAMS = {7: (6352, 497), 8: (3744, 107)}
 
 
 def end_camera(rom, L, lvlobjlist, index):

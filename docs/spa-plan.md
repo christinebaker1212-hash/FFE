@@ -850,9 +850,21 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
 - Measured costs per step left (lines): the compositor ~34, the frame wait ~17, sprites (spr_q 12, sp_ovf 9.5),
   sound ~30 (in boss levels made ahead), the rings (tails.s / the ring objects ~29), tp_chase ~15. Lag frames are
   steps where a coroutine resume, objects and the compositor's build fall together.
+- The chase's end and results (2026-12-13): the plane drops Sonic on the girder, flies off (bo_off), the results
+  come as the original's (checked side by side). Fixed for it:
+  - The results had no pictures (Sky Chase had no end camera): results.py `BOSS_CAMS` 8 = (3744, 107), the camera
+    in the port's top-down Y (the NGPC's 157 counts from the bottom), measured in both games.
+  - With no pictures, `rs_pic` still queued picture 0's tiles through the pool list, which was never filled: they
+    went to slot 2, the sky's tile (letters all over the sky). `rs_pre` now does nothing without pictures.
+  - The spare palettes P / Q: with equal colour error the pair with fewer cells drawn wins (Sky Chase's sky
+    palette as Q made 211 cells a picture, over the 170 the code takes; Gigantic Angel 1: 3943 -> 1427 cells).
+- The ring count one below the original's from the start (2026-12-13): the original's object loader starts at the
+  camera Game_InitObjs leaves (64) and sweeps on behind the card, so the first ring (296, 176) loads while it is
+  still outside the view; the port's camera starts SC_CAM px on, where that ring is already in view: never loaded.
+  card.s gc_wait1 now loads once with the camera SC_CAM px back. osnap.py `8 600`: identical.
 - Still to do: the red blocks beside the plane (cells left over from the compositor's mirror, also in the build
-  before), the ring / clock offset, Balkiry / Nebula / bombs against the original, the chase's end and results
-  (RS_SAVE $D400 overlaps BOW), the hand-off from Aquatic Relix 2.
+  before), Balkiry / Nebula / bombs against the original, the hand-off from Aquatic
+  Relix 2.
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

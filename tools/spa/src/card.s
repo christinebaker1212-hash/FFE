@@ -783,6 +783,21 @@ gc_wait1:   call gc_bgm
             ld hl, tp_init
             ld a, OBJ2B
             call obj_new
+            ld a, [ncam_x]                  ; (the original's loader starts at the camera Game_InitObjs leaves,
+            sub SC_CAM                      ;   SC_CAM px back, and loads what is outside the view as it moves
+            ld [ncam_x], a                  ;   on behind the card: the objects only that sees (a ring at 296),
+            jr nc, .c0                      ;   loaded at once)
+            ld hl, ncam_x + 1
+            dec [hl]
+.c0:        ld hl, obj_load
+            ld a, CARDB
+            call far_call
+            ld a, [ncam_x]
+            add a, SC_CAM
+            ld [ncam_x], a
+            jr nc, .np
+            ld hl, ncam_x + 1
+            inc [hl]
 .np:        ld hl, gc_wait2
             ld a, CARDB
             jp obj_setprg

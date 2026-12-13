@@ -300,6 +300,8 @@ work remaining, scope and plan. Commit and push it with the work.
   Then: the CC fight's garbled boss (a palette-list scratch over the row counter), level tiles read from banks 256+
   after the row colours' set-up, Sonic's frame skipped on late boss steps, row colours kept by the level's cell row
   (BW_RT) fixed; still open there: stale-class boxes when the Eggmobile moves sideways, lag 29 on a fixed fight.
+  Then: Sky Chase's end and results as the NGPC's (end camera, no tile uploads without pictures, spare palettes
+  with fewer cells), its first ring loaded as the original's loader does behind the card (osnap identical).
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

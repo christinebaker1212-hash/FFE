@@ -1544,8 +1544,11 @@ rs_pic:     ld a, 2
             ld a, 4
             ldh [rSVBK], a
             ret
-; (WRAM 2) picture RS_PIC's tiles queued if not yet and the queue is free
-rs_pre:     ld a, [RS_PIC]
+; (WRAM 2) picture RS_PIC's tiles queued if not yet and the queue is free (none without the pictures: no pool then)
+rs_pre:     ld a, [RS_PV]
+            and a
+            ret z
+            ld a, [RS_PIC]
             ld b, a
             ld a, [RS_HDR + H_N]
             cp b
