@@ -1068,6 +1068,13 @@ def main():
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
+    sc = rom.b[0x3A1FFB - 0x200000:0x3A1FFB - 0x200000 + 22]   # AniScr_3A1FFB (boss 1's platform: boss.s b1_pdraw)
+    assert sc[0:2] == b'\x07\x2e' and sc[6:8] == b'\x07\x32' and sc[12:14] == b'\x0e\x00' and sc[16:18] == b'\x0e\x01' \
+        and sc[20] == 3 and sc[21] == 0, 'boss 1 platform script: not as expected'
+    syms['B1_PLTBOX'] = int.from_bytes(sc[2:6], 'little')
+    syms['B1_PLTATK'] = int.from_bytes(sc[8:12], 'little')
+    syms['B1_PLTS0'] = sc[14] | sc[15] << 8
+    syms['B1_PLTS1'] = sc[18] | sc[19] << 8
     syms['SON_PALS'] = b''.join(struct.pack('<H', rgb555(c)) for p in sonic.obj_palettes(rom) for c in [p[0]] + p)
     for n, o in sstart.items():
         syms['ANI_' + n.upper()] = TAB + SCRIPTS_AT + o

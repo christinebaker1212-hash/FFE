@@ -1817,6 +1817,8 @@ B1_SWAY    = $3A202D                ; Boss1_Sway
 B1_BDY     = $3A1FC9                ; HbBdy_3A1FC9
 B1_ATK     = $3A1FCF                ; HbAtk_3A1FCF
 B1_PLT     = $3A1FFB                ; AniScr_3A1FFB: a platform
+; (B1_PLTBOX, B1_PLTATK, B1_PLTS0, B1_PLTS1: its 07 2E / 07 32 writes and 0E 00 / 0E 01 sprites, read from the
+; script at build time: build.py)
 boss1_load: call bo_hits
             ld a, 1                         ; (sub_39D0AA 1: the boss's music kept; the player in front)
             ld [bgm_lock], a
@@ -2493,9 +2495,18 @@ b1_pinit:   push bc
             call os16
             ld a, $34
             call os16
-            ld hl, B1_PLT & $FFFF
-            ld b, B1_PLT >> 16
-            call oscr
+            ld de, B1_PLTBOX & $FFFF        ; (AniScr_3A1FFB's writes: its push and attack boxes; its two
+            ld a, $2E                       ;   sprites drawn by b1_pdraw)
+            call os16
+            ld de, B1_PLTBOX >> 16
+            ld a, $30
+            call os16
+            ld de, B1_PLTATK & $FFFF
+            ld a, $32
+            call os16
+            ld de, B1_PLTATK >> 16
+            ld a, $34
+            call os16
             ld de, $1000
             ld a, $0E
             call os16
@@ -2570,9 +2581,25 @@ b1_pfall:   call is_on_screen0
             ld e, l
             ld a, $1C
             call os16
-            jp o_anim
+            jp b1_pdraw
+; AniScr_3A1FFB's sprites (0E 00 / 0E 01: the object's flags, palette slots 0 and 1) each step
+b1_pdraw:   call o_scr
+            ld a, $27
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            ld de, B1_PLTS0
+            call o_putspr
+            ld a, $28
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            ld de, B1_PLTS1
+            jp o_putspr
 ; loc_3A1D89: animated; once out, swinging or opposite, then solid (top and sides)
-b1_pupd:    call o_anim
+b1_pupd:    call b1_pdraw
             ld a, $3B
             call og8
             cp 1
