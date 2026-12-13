@@ -47,9 +47,9 @@ ngp_3DECDC: ld e, $3C
             jr nc, .d
             ld a, $12                       ; GetSavedPlrPos's X - the flipper's (the sign of the 16 bits)
             call og16
-            ld a, [P_PX]
+            ld a, [sv_px]
             sub l
-            ld a, [P_PX + 1]
+            ld a, [sv_px + 1]
             sbc h
             and $80
             ld b, a
@@ -127,12 +127,12 @@ ngp_3DEBE8: ld e, $18
             call o_touch
             jp nc, obj_offkill
             ld hl, P_X                      ; (GetPlayerPos + GetSavedPlrPos) / 2 (16 bits), less the bumper's
-            ld de, P_PX
+            ld de, sv_px
             ld a, $12
             call cc_mid
             push hl
             ld hl, P_Y
-            ld de, P_PY
+            ld de, sv_py
             ld a, $16
             call cc_mid
             ld d, h
@@ -286,7 +286,7 @@ ngp_3DE2E0: call o_ent
             call og8
             cp 3
             jr nz, .rng
-            ld e, $80
+            ld a, $80
             call .s3f
             jr .side
 .rng:       ld a, $3E                       ; the face whose range holds the movement's angle (lo <= A < hi)
@@ -592,21 +592,41 @@ cc_o33b:    call cc_pang
             ld e, a
             ld a, $10
             call os8
-            ld a, [P_PX]
+            ld a, [sv_px]
             ld e, a
-            ld a, [P_PX + 1]
+            ld a, [sv_px + 1]
             ld d, a
             ld a, $3E
             call os16
-            ld a, [P_PY]
+            ldh a, [sv_py]
             ld e, a
-            ld a, [P_PY + 1]
+            ldh a, [sv_py + 1]
             ld d, a
             ld a, $40
             call os16
-            xor a                           ; (corner 0 at (0, 0): the bumper's own place)
-            ld hl, .zero
-            call .ang
+            ld a, $12                       ; the angle from the bumper to the player's last position
+            call og16
+            ld b, h
+            ld c, l
+            ld a, [sv_px]
+            sub c
+            ld l, a
+            ld a, [sv_px + 1]
+            sbc b
+            ld h, a
+            push hl
+            ld a, $16
+            call og16
+            ld b, h
+            ld c, l
+            ldh a, [sv_py]
+            sub c
+            ld e, a
+            ldh a, [sv_py + 1]
+            sbc b
+            ld d, a
+            pop hl
+            call o_atan
             ld hl, O33STR                   ; the first entry whose limit is at least the angle
 .f:         cp [hl]
             jr c, .g
@@ -709,18 +729,16 @@ cc_o33b:    call cc_pang
             add hl, bc
             ld a, $3E
             call .sub
+            pop de
             push hl
             ld a, $16
             call og16
-            pop bc
-            pop de
             add hl, de
             ld a, $40
             call .sub
             ld d, h
             ld e, l
-            ld h, b
-            ld l, c
+            pop hl
             jp o_atan
 .sub:       push hl
             call og16
@@ -734,7 +752,6 @@ cc_o33b:    call cc_pang
             sbc b
             ld h, a
             ret
-.zero:      dw 0, 0
 
 ; ---- Obj36: the rectangle bumper (Obj36_Load, Obj36_Flat / Slant / Slant2; entry +6: 0 flat, 1 slanted, 2
 ; slanted the other way). Five hits (+40); its attack box on the player: 100 points every step of the touch; a
@@ -777,9 +794,9 @@ ngp_3DEDF4: ld e, 0
             ld b, O36SHF >> 16
             call o_script
             call .ppos
-            ld a, [P_PY]                    ; (GetSavedPlrPos's Y - the bumper's: above or below)
+            ldh a, [sv_py]                    ; (GetSavedPlrPos's Y - the bumper's: above or below)
             sub l
-            ld a, [P_PY + 1]
+            ldh a, [sv_py + 1]
             sbc h
             ld bc, $600
             bit 7, a
@@ -909,9 +926,9 @@ ngp_3DEDF4: ld e, 0
 ; the sign of GetSavedPlrPos's Y - (the object's X + Y - the player's X) (cc_lin1), or - (the player's X - the object's X + its Y) (cc_lin2)
 cc_lin1:    ld a, $12
             call og16
-            ld a, [P_PX]
+            ld a, [sv_px]
             ld e, a
-            ld a, [P_PX + 1]
+            ld a, [sv_px + 1]
             ld d, a
             ld a, l
             sub e
@@ -922,10 +939,10 @@ cc_lin1:    ld a, $12
             jr cc_liny
 cc_lin2:    ld a, $12
             call og16
-            ld a, [P_PX]
+            ld a, [sv_px]
             sub l
             ld l, a
-            ld a, [P_PX + 1]
+            ld a, [sv_px + 1]
             sbc h
             ld h, a
 cc_liny:    push hl
@@ -933,9 +950,9 @@ cc_liny:    push hl
             call og16
             pop de
             add hl, de
-            ld a, [P_PY]
+            ldh a, [sv_py]
             sub l
-            ld a, [P_PY + 1]
+            ldh a, [sv_py + 1]
             sbc h
             ret
 ; the X speed turned and halved plus BC, at most $800 either way -> cc_xv
@@ -1931,19 +1948,19 @@ ngp_3D017C: ld hl, O4CBOX & $FFFF
             ret nc
             ld a, $12                       ; the angle from it to the player's last position
             call og16
-            ld a, [P_PX]
+            ld a, [sv_px]
             sub l
             ld c, a
-            ld a, [P_PX + 1]
+            ld a, [sv_px + 1]
             sbc h
             ld b, a
             push bc
             ld a, $16
             call og16
-            ld a, [P_PY]
+            ldh a, [sv_py]
             sub l
             ld e, a
-            ld a, [P_PY + 1]
+            ldh a, [sv_py + 1]
             sbc h
             ld d, a
             pop hl
@@ -2195,10 +2212,10 @@ ngp_3D07F3: call o_ent
             ret nc
             ld a, $12
             call og16
-            ld a, [P_PX]
+            ld a, [sv_px]
             sub l
             ld c, a
-            ld a, [P_PX + 1]
+            ld a, [sv_px + 1]
             sbc h
             ld b, a
             ld h, b
@@ -2214,10 +2231,10 @@ ngp_3D07F3: call o_ent
 .far:       push bc
             ld a, $16
             call og16
-            ld a, [P_PY]
+            ldh a, [sv_py]
             sub l
             ld e, a
-            ld a, [P_PY + 1]
+            ldh a, [sv_py + 1]
             sbc h
             ld d, a
             pop hl

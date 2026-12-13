@@ -964,7 +964,8 @@ def ram_check(src):
     """No two RAM areas of the fixed work RAM ($C000-$CFFF) or HRAM may overlap: the sources' RAM
     sections and the buffers that are only addresses (defs.s and others)."""
     fixed = {'OAMBUF': 160, 'HUDB': 80, 'HUDQ': 80, 'CK8': 128, 'PL': 0x50, 'AN_CMD': 8, 'IDBUF': 64,
-             'HBL': 192, 'HBC': 128, 'MAPT': 0x800, 'stat_vec': 12}
+             'HBL': 192, 'HBC': 128, 'MAPT': 0x800, 'stat_vec': 12, 'hc_sv': 1, 'vbl_vec': 3, 'rs_mc': 1,
+             'sv_py': 2, 'vh_t': 2, 'sv_v0': 1, 'hc_sf': 1, 'hud_tr': 1, 'hud_tp': 1, 'fd_lv': 1, 'fd_t': 1, 'fd_f': 1}
     at = {n: int(re.search(r'^%s\s*=\s*\$([0-9A-Fa-f]{4})' % n, src, re.M).group(1), 16) for n in fixed}
     areas = [(at[n], at[n] + z, n) for n, z in fixed.items()] + [(0xC780, 0xC800, 'the stack')]
     areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)

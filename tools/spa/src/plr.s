@@ -56,7 +56,15 @@ plr_init:   ld hl, PL
             ld hl, p_stop                   ; (loc_3997A3: standing, then Plr_Stop)
             jp set_state
 
-plr_frame:  ld hl, P_STATE
+plr_frame:  ld a, [P_X]                     ; (Game_InLevel's SavePlrPos, before the player: GetSavedPlrPos)
+            ld [sv_px], a
+            ld a, [P_X + 1]
+            ld [sv_px + 1], a
+            ld a, [P_Y]
+            ldh [sv_py], a
+            ld a, [P_Y + 1]
+            ldh [sv_py + 1], a
+            ld hl, P_STATE
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -4173,7 +4181,7 @@ death_chk:  ld a, [death]
             ld h, a
             bit 7, h
             ret nz                          ; (above the screen)
-            ld de, $B8 - 8                  ; (the NGPC screen is 8 lines taller)
+            ld de, $B8                      ; (the NGPC's line: the GBC shows its screen's top 144 lines)
             ld a, l
             sub e
             ld a, h
@@ -4472,3 +4480,6 @@ w86:        ds 2
 f1_l:       ds 1
 f1_h:       ds 1
 f1_e:       ds 1
+
+section wram, $C47E
+sv_px:      ds 2                            ; GetSavedPlrPos's X (sv_py: HRAM)
