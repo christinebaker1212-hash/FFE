@@ -716,6 +716,14 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   Sound: the live path (nothing made ahead) is register for register the build before's; made ahead, a request (an
   effect, a song) is heard up to a frame later (the frames already made do not have it), and a stop and a start in
   the same frame then skip the silent frame between (the notes and envelopes the same, a frame apart).
+  Then the last lag frame of the fight route found (test-only stage marks, the stage each V-Blank met, logged with each lag):
+  the step's end checked "still in the step" (snd_now), the V-Blank came between the check and the sound's resume, so
+  the coroutine ran on after its V-Blank to the end (none stops it then) and the next step began at line 15: late, a
+  frame lost. Now the check and the resume run with interrupts off (a V-Blank due stops the coroutine as it starts), and
+  snd_pre starts nothing after the step's V-Blank (co_run enables the interrupts once it is marked running). The fight
+  route 0 lag (also through Sonic's death); all 13 levels' bot minutes 0, sound register for register the build before.
+  Tried and dropped: the compositor's build after the sprites when the step reaches it in its second frame (with a room
+  check): more lag, not less.
   The bank-0 room for it: lvl_bgm to card.s, snd_init / snd_lt to bank 9, o_idle to objs.s, prof_end to plr.s; then
   snd_play's body to bank 9 (a stub keeps the caller's banks as mapped: far_call would map back the last far_call's,
   not an object program's: 71 bytes). Tried and dropped: a fast path in spr_q for sprites wholly inside (extents made at

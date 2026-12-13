@@ -256,11 +256,14 @@ game_loop:  call wait_vbl
             ld a, OBJB
             call far_call
             ld a, [co_st]                   ; (the sound's coroutine left stopped: its rest now, while the step
-            cp 2                            ;   lasts)
-            jr nz, .pr
+            cp 2                            ;   lasts; the check and the resume at once: a V-Blank due
+            jr nz, .pr                      ;   stops it as it starts, none after it lets it run late)
+            di
             call snd_now
-            jp z, game_loop
-            ld a, 1
+            jr nz, .rs2
+            ei
+            jp game_loop
+.rs2:       ld a, 1
             call co_resa
             ld a, [co_st]
             and a
@@ -342,6 +345,7 @@ co_run:     push af                         ; (HL: the coroutine's routine; the 
             ld [co_msp], sp
             ld a, 1
             ld [co_st], a
+            ei                              ; (snd_pre: checked with interrupts off)
             call far_call.go                ; (jp hl)
             di
             xor a
@@ -353,7 +357,11 @@ co_run:     push af                         ; (HL: the coroutine's routine; the 
 snd_pre:    ld a, [co_st]
             and a
             ret nz
-            ld hl, snd_ahd
+            di                              ; (not after the step's V-Blank: as at the step's end)
+            call snd_now
+            jr nz, .go
+            reti
+.go:        ld hl, snd_ahd
             jr co_run
 snd_ahd:    ld hl, snd_ahead
             ld a, SND_BANK

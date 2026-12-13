@@ -280,6 +280,8 @@ work remaining, scope and plan. Commit and push it with the work.
   its register writes logged and played at the HUD's line (snd.s snd_ahead / sl_play, game.s snd_pre); the compositor waits
   for a map copy that would only show at the step's V-Blank (bow.s bw_skip); sc_late keeps 50 more lines in boss fights.
   All 13 levels' bot minutes still 0 lag. Sound requests can be heard a frame later (docs/spa-plan.md "The bosses").
+  Then the fight's last lag frame (a V-Blank between the step's "still in the step" check and the sound's resume) fixed:
+  the SP fight route 0 lag; bosses next.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
