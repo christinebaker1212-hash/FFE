@@ -106,6 +106,7 @@ class Port:
         self.t = e.r(R['fc_tick'], 1)[0]
         self.k = e.r(R['pre_f'], 1)[0]
         self.lag0 = e.r(R['lag_n'], 1)[0]
+        self.off = (self.t - self.time()) & 255
 
     def time(self):
         return int.from_bytes(self.e.r(self.R['lvl_time'], 2), 'little')
@@ -122,6 +123,7 @@ class Port:
             e.f(1)
         self.t = e.r(R['fc_tick'], 1)[0]
         self.k = e.r(R['pre_f'], 1)[0]
+        self.off = (self.t - self.time()) & 255
 
     def step(self, keys, nxt=None):
         """the frames until the next player step is made, the keys held. A step made ahead (pre_run: the objects
@@ -136,7 +138,18 @@ class Port:
             self.t, self.k = t, k
             if d > 0:
                 break
-        if self.k:
+        # the step's objects (after the player stage made ahead, or a heavy step running past the frame's end):
+        # frames until its time_tick (after obj_tick) has counted it (lvl_time in step with fc_tick, by off)
+        f = (self.t + self.k) & 255
+        if not hasattr(self, 'off'):
+            self.off = (self.t - self.time()) & 255
+        for i in range(4):
+            t = e.r(R['fc_tick'], 1)[0]
+            if e.r(R['death'], 1)[0] or e.r(R['lvl_state'], 1)[0] >= 2:
+                self.off = (t - self.time()) & 255
+                break
+            if ((t - f) & 255) < 128 and (self.time() + self.off - t) & 255 == 0:
+                break
             e.f(1, (keys if nxt is None else nxt) or '-')
             self.t = e.r(R['fc_tick'], 1)[0]
             self.k = e.r(R['pre_f'], 1)[0]

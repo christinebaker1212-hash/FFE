@@ -3472,7 +3472,7 @@ B2_ESC     = $3A0BBE                ; off_3A0BBE: the escape's record
 B2_END     = $3A2582                ; (BossEscapeEnd's routine by +32: Boss2_EndScrPos)
 BO_T       = $DFF2                  ; (WRAM 4, after SPRQ: 14 bytes of scratch: bo_hbc, bo_lpal)
 boss2_load: ld hl, boss2_setup
-            call o_new
+            call o_newa
             jr c, .nf
             ld a, $12
             call og16
@@ -3679,7 +3679,7 @@ boss2_waitin:
             call odec
             ret nz
             ld hl, b2_pscr
-            call o_new
+            call o_newa
             jr c, .np
             ld hl, B2_PSCR & $FFFF
             ld a, $2A
@@ -3691,7 +3691,7 @@ boss2_waitin:
             ld [hl], B2_PSCR >> 16
             call bo_now
 .np:        ld hl, eggface
-            call o_new
+            call o_newa
             jr c, .nf
             ld hl, B2_FACE & $FFFF
             ld a, $2A
@@ -3810,7 +3810,7 @@ boss2_main: ld a, $38
             ld a, $3C
             call os8
             ld hl, bo_pflash
-            call o_new
+            call o_newa
             ld hl, $8B
             call snd_play
             ld hl, P_FL                     ; (PlrSetRebound)
@@ -4302,7 +4302,7 @@ boss2_dwait:
             and 3
             jr nz, b2_mapani
             ld hl, bo_expl
-            call o_new
+            call o_newa
             jr c, b2_mapani
             ld a, $12
             call og16

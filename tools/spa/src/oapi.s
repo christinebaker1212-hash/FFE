@@ -791,6 +791,8 @@ ngp_get4:   call ngp_map
 ; AddObjToGblList from an object: program HL (this bank) -> DE the new one (carry: none)
 o_new:      ldh a, [hbank]
             jp obj_new
+o_newa:     ldh a, [hbank]                  ; (a slot after this object's first)
+            jp obj_newa
 
 
 ; ---- the puzzle parts (PuzzleMemory: a byte per part, $FF not found, $FE found; WRAM 7 $D000; the

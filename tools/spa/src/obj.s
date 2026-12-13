@@ -297,11 +297,37 @@ obj_kill:   xor a
             ret
 ; a new object (AddObjToGblList): the first free slot with program HL in bank A, base -> DE;
 ; carry: none free
+; obj_newa: the same, a slot after the running object's first (AddObjToGblList puts the new object after
+; its maker in the list: it runs after it in every step), else the first free one
+obj_newa:   ld c, a
+            push hl
+            ld a, 4
+            ldh [rSVBK], a
+            ldh a, [oz]
+            ld e, a
+            ldh a, [oz + 1]
+            ld d, a
+.a:         ld a, e
+            add a, $80
+            ld e, a
+            jr nc, .b
+            inc d
+.b:         ld a, d
+            cp high(OBJS + NOBJ * $80)
+            jr nc, obj_new.all
+            ld a, [de]
+            inc de
+            ld l, a
+            ld a, [de]
+            dec de
+            or l
+            jr nz, .a
+            jr obj_new.got
 obj_new:    ld c, a
             push hl
             ld a, 4
             ldh [rSVBK], a
-            ld de, OBJS
+.all:       ld de, OBJS
             ld b, NOBJ
 .f:         ld a, [de]
             inc de
