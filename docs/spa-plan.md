@@ -815,6 +815,11 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   - Lag on the bot's 3600 frames (lag.py): 871 -> 202 frames (0 VRAM violations); osnap.py `8 600`: identical
     to the NGPC over 600 steps. The boss fights of levels 1, 3 and 5: 0 lag.
 - Faults found on the way (fixed):
+  - The red / yellow blocks beside the plane: the table of the arena's cells coded for each boss palette and
+    class (D_GC, NP x 8 bank / address entries, inside the grid's blob) kept bank numbers relative to the boss's
+    banks; `level_banks` relocated only the directory's own records. Wherever a level's boss banks do not start at
+    256 (Sky Chase), merged cells took their arena pixels from other data (unused ROM: colour 3). build.py now
+    relocates the table.
   - Cells merged with the arena read the strip from the grid's ROM bank (D_GR) instead of the strip's own
     (bw_stb). This made the red / yellow / cyan garbage on the plane; it came with the ROM tile sequences.
   - Row colours were left unarmed in some frames (cyan blocks): at the step's middle the upload, flip and OAM

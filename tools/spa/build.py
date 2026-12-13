@@ -400,6 +400,15 @@ def level_banks(rom, index, bank0, hb):
         pickle.dump((rel, info, n, start), open(cf, 'wb'))
     banks = {}
     nb = sum(1 for k in rel if k >= 1000)
+    h0 = rel[0]
+    if h0[0xF00] == 1 and h0[0xFC3] == 1:            # an arena of several colours: D_GC's table of the 'ae P_z'
+        gk = 1000 + h0[0xFC0]                        #   places (NP x 8, bank and address; in the grid's blob: not
+        o = h0[0xFC1] + (h0[0xFC2] << 8) - 0x4000    #   among the directory's records) to the banks from hb on
+        g = bytearray(rel[gk])
+        for i in range(8 * h0[0xF08]):
+            g[o + 3 * i] = (g[o + 3 * i] + hb - 256) & 255
+        rel = dict(rel)
+        rel[gk] = g
     for k, v in rel.items():
         v = bytearray(v)
         if k == 0:                                   # (the header's bank numbers)
