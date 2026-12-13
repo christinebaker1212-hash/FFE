@@ -912,3 +912,25 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   sequence a step early.
 - Lag after these changes: period 31, level 0: 1 frame (step 224); was 0.
 
+
+## Owner's list (2026-12-13)
+Owner: "start from the beginning, and work up to what we have now to improve it". In this order; each item
+checked off with what was done.
+1. [x] The Secret Plant pipe caps "just hold you" (owner's photos: SP 1, the cap at (1547, 592)). Breaking a cap
+   starts path type 2 (PathMove_InitRl): the port's `p_path` ran its set-up and returned without switching to the
+   path's run state, so every step put Sonic back at the path's first point. Now set-up then `.loop` (PathMove_Exec
+   from the next step), as PathMove_Init does for every type.
+2. [ ] Palettes changing / corrupted when moving fast (palette borrowing, row colours, cache slots).
+3. [ ] Bosses' graphical errors: Cosmic Casino's stale-class boxes when the Eggmobile moves sideways (and lag 29
+   on a fixed fight), Sky Chase's red blocks beside the plane and grey / white boxes, the others checked again.
+4. [ ] The Room menu cannot be left.
+5. [ ] Every "later" / unfinished item, level by level from NSI 1: the single-step comparison's tabled items
+   (object pool, SP 2's straight Spiny shot, the death a step early), water (SP 2, AR), the objects still to port,
+   ring scatter, shield / invincibility / shoes visuals, the title's load (8 frames for 2), the card's Sonic after a
+   reload, the last lag in bomb bends, the SEGA voice, the intro, saves / CONTINUE / options kept, the rooms (Trial,
+   Puzzle Build / View / Initialize, Ranking), the Game Option's SPECIAL STAGE.
+6. [ ] A playable Super Sonic (from the decomp): all seven Emeralds and 50 rings, the jump then the button in the
+   air with its hold time, its speeds, the ring drain, instant return to Sonic at 0 rings, its palette and music.
+7. [ ] Title-screen code Up x3, Down x3, Left x3, Right x3: all Emeralds.
+8. [ ] The 1:1 audit with the NGPC (orig.py / osnap.py level by level, menus, UI, sound).
+9. [ ] The later levels: bosses 4-6 (Aerobase, Gigantic Angel, Last Utopia), Chaotic Space, the endings.

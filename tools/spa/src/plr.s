@@ -515,12 +515,14 @@ p_path:     ld a, [PL + $0D]                ; PathMove_Init
             dec a
             jr z, .i1
             dec a
-            jr z, .i2
+            jr z, .t2
             call .i2
             ld a, 45
             ld [P_INV2], a
             ld a, $0F
             ld [P_GSP + 1], a
+            jr .loop
+.t2:        call .i2
             jr .loop
 .i2:        call pt_get                     ; types 2, 3: at the first point, $E00, rolling
             call pt_pos

@@ -306,6 +306,15 @@ work remaining, scope and plan. Commit and push it with the work.
   scrolling, fades; timing identical to the NGPC's), the boss's row colours faded with the act's fade, WRAM 7's boss
   data cleared at each level load (Sky Chase hung after the scene; a boss level's reload). Next: bosses 4-6.
 
+- **Owner (2026-12-13, late; binding order):** "start from the beginning, and work up to what we have now to improve
+  it": every "later" / unfinished item cleared from the to-do lists, level by level from NSI 1. Reported: a part of a
+  Secret Plant level that "just holds you" (photo: a box / shaft below a platform), palettes that "change and become
+  corrupted" when going fast, bosses with graphical errors, the Room menu cannot be left. Then: a playable Super
+  Sonic (transformation needs all Emeralds and 50 rings, jump then the button in the air with the hold time, ring
+  drain over time, its speeds, instant return to Sonic at 0 rings, its palette and music), and a title-screen code
+  (Up x3, Down x3, Left x3, Right x3) that gives all Emeralds. After that the 1:1 audit with the NGPC, then the later
+  levels (bosses 4-6 ...). Work list: `docs/spa-plan.md` "Owner's list (2026-12-13)".
+
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
 **Current FF1 build: the native rewrite (`tools/gbn/`, `docs/ff1-native.md`).** The long log below
