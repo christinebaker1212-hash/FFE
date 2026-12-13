@@ -1358,7 +1358,17 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             jp obj_setprg
 ; (the digits' sprites are worked out only when the values change: hud_dt time, hud_dr rings, hud_dl
 ; lives; the requests go to HUDQ, ospr.s hud_go shows them)
-.run:       xor a                           ; (nothing changed: the requests as they are)
+.run:       ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its palettes freed, its OAM entries
+            and a                           ;   left to the next sprite build, the object gone)
+            jr z, .on
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            xor a
+            ld [hud_on], a
+            jp obj_kill
+.on:        xor a                           ; (nothing changed: the requests as they are)
             ld [hud_chg], a
             ld a, $27
             call og8
@@ -2630,9 +2640,10 @@ an_note_b:  ld a, [an_rec]
 ; ---- pal_near's search (obj2.s; here for the fixed bank's room): the wanted palette's colours in pn_c -> A =
 ; the loaded palette nearest in colour (4-7)
 ; ---- pal_mkf: palette id DE for the current object, with every shared slot taken (the results' ACT and
-; digits, which the NGPC shows in their colours at once): the slot with the fewest owners (not the object's
-; own; the last of equals) is handed over: its owners take the loaded palette nearest to it, borrowed (bit 7,
-; as pal_add's), and its count goes to 0, so pal_add loads the id there
+; digits, which the NGPC shows in their colours at once): a slot whose owners are far off the view or the HUD's,
+; else the one another loaded palette matches best (not the object's own; the last of equals) is handed over: its
+; owners take the loaded palette nearest to it, borrowed (bit 7, as pal_add's), and its count goes to 0, so pal_add
+; loads the id there
 pal_mkf:    ld h, d
             ld l, e
             call pal_son
@@ -2663,34 +2674,61 @@ pal_mkf:    ld h, d
             ld a, [hl+]
             ld d, a
             ld e, [hl]                      ; (D, E: the object's own)
-            ld hl, pal_ids + 2
-            ld bc, $FFFF                    ; B: the fewest, C: its slot
-            ld a, 4
-            ld [pn_s], a                    ; (pn_s: GBC palette 4 + the slot looked at)
-.v:         ld a, [pn_s]
+            ld a, 1                         ; first a slot whose owners are far off the view or in screen
+            ld [ps_hud], a                  ;   places (the HUD: nearest colours do least harm there)
+            ld c, 4
+.pk:        ld a, c
+            cp d
+            jr z, .pn
+            cp e
+            jr z, .pn
+            push de
+            call pal_steal.chk
+            pop de
+            jr c, .pf
+.pn:        inc c
+            ld a, c
+            cp 8
+            jr nz, .pk
+            xor a
+            ld [ps_hud], a
+            ld bc, $FFFF                    ; else the slot whose colours another loaded palette comes nearest
+            xor a                           ;   (B: that error, C: the slot)
+            ld [ps_k], a
+.v:         ld a, [ps_k]
+            add a, 4
             cp d
             jr z, .vn
             cp e
             jr z, .vn
-            ld a, [hl]
+            push de
+            push bc
+            ld a, [ps_k]
+            ld c, a
+            call pm_err
+            pop bc
+            pop de
             cp b
             jr z, .t
             jr nc, .vn
 .t:         ld b, a
-            ld a, [pn_s]
-            sub 4
+            ld a, [ps_k]
             ld c, a
-.vn:        inc hl
-            inc hl
-            inc hl
-            ld a, [pn_s]
+.vn:        ld a, [ps_k]
             inc a
-            ld [pn_s], a
-            cp 8
+            ld [ps_k], a
+            cp 4
             jr nz, .v
             ld a, c
             cp 4
             ret nc                          ; (all the object's own)
+            jr .hd
+.pf:        xor a
+            ld [ps_hud], a
+            ld a, c
+            sub 4
+            ld c, a
+.hd:
             add a, a                        ; its colours -> pn_c
             add a, a
             add a, a
@@ -2756,6 +2794,169 @@ pal_mkf:    ld h, d
             ld [hl], 0
             ret
 
+; pal_add's last resort (obj2.s): with the camera's limits on (an arena: the camera stays there), a slot whose owners
+; are all far off screen (level objects: X from 256, 64 px or more outside the view) goes to the newcomer; its owners
+; borrow it from then on (bit 7: their pal_rem leaves it alone). The NGPC has 16 sprite palettes, the Game Boy Color
+; 4 for the objects: a star post behind Knuckles' arena kept two, so he and the emerald borrowed Sonic's.
+; -> carry and DE = the slot's count (pal_ids + 2 + 3 n), at 0
+pal_steal:  ld a, [lim_en]
+            and a
+            ret z
+            ld c, 4
+.s:         call .chk
+            jr c, .take
+            inc c
+            ld a, c
+            cp 8
+            jr nz, .s
+            and a
+            ret
+.chk:       ld hl, OBJS
+            ld b, NOBJ
+            ld e, 0                         ; (owners found)
+.l:         ld a, [hl+]
+            or [hl]
+            dec hl
+            jr z, .n
+            ld a, l
+            or $27
+            ld l, a
+            ld a, [hl+]
+            cp c
+            jr z, .ow
+            ld a, [hl]
+            cp c
+            jr nz, .nr
+.ow:        ld a, l
+            and $80
+            ld l, a
+            push de
+            call ps_off
+            pop de
+            ret nc                          ; (an owner near the view: carry clear)
+            inc e
+.nr:        ld a, l
+            and $80
+            ld l, a
+.n:         ld a, l
+            add a, $80
+            ld l, a
+            jr nc, .k
+            inc h
+.k:         dec b
+            jr nz, .l
+            ld a, e
+            and a
+            ret z
+            scf
+            ret
+.take:      ld hl, OBJS + $26               ; its owners: borrowers (+26 the default, +27 / +28 the slots)
+            ld b, NOBJ
+.t:         ld a, [hl]
+            cp c
+            jr nz, .t1
+            set 7, [hl]
+.t1:        inc l
+            ld a, [hl]
+            cp c
+            jr nz, .t2
+            set 7, [hl]
+.t2:        inc l
+            ld a, [hl]
+            cp c
+            jr nz, .t3
+            set 7, [hl]
+.t3:        ld a, l
+            add a, $80 - 2
+            ld l, a
+            jr nc, .tk
+            inc h
+.tk:        dec b
+            jr nz, .t
+            ld a, c
+            sub 4
+            ld e, a
+            add a, a
+            add a, e
+            add a, low(pal_ids) + 2
+            ld e, a
+            ld a, high(pal_ids)
+            adc a, 0
+            ld d, a
+            xor a
+            ld [de], a
+            scf
+            ret
+; object HL far off the view? (carry; X under 256: an object in screen places, only with ps_hud set)
+ps_off:     push bc
+            push hl
+            ld a, l
+            or $12
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, d
+            and a
+            jr nz, .w
+            ld a, [ps_hud]
+            and a
+            jr nz, .off
+            jr .on
+.w:         ld a, [cam_x]
+            ld c, a
+            ld a, [cam_x + 1]
+            ld b, a
+            call .rel                       ; X - camera + 64: off from 288 (64 past the right edge)
+            cp 2
+            jr nc, .off
+            dec a
+            jr nz, .y
+            ld a, e
+            cp $20
+            jr nc, .off
+.y:         pop hl
+            push hl
+            ld a, l
+            or $16
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, [cam_y]
+            ld c, a
+            ld a, [cam_y + 1]
+            ld b, a
+            call .rel                       ; Y: off from 280
+            cp 2
+            jr nc, .off
+            dec a
+            jr nz, .on
+            ld a, e
+            cp $18
+            jr nc, .off
+.on:        pop hl
+            pop bc
+            and a
+            ret
+.off:       pop hl
+            pop bc
+            scf
+            ret
+.rel:       ld a, e                         ; DE - BC + 64 -> DE, A = D
+            sub c
+            ld e, a
+            ld a, d
+            sbc a, b
+            ld d, a
+            ld a, e
+            add a, 64
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            ret
+
 ; pal_near (obj2.s): the nearest palette to pa_id, kept for the same id while the loaded palettes' ids (pal_ids)
 ; are the same (a script switching palettes each few steps, as the Secret Plant boss's shots, searched once)
 pal_nearc:  ld hl, pal_ids                  ; the loaded ids as when the answer was kept?
@@ -2812,6 +3013,34 @@ pal_nearc:  ld hl, pal_ids                  ; the loaded ids as when the answer 
             or $80
             ld [hl], a
             ld a, c
+            ret
+; (pal_mkf) slot C (0-3): the error of the loaded palette nearest to its colours, itself left out -> A
+pm_err:
+            push bc
+            ld a, c
+            add a, a
+            add a, a
+            add a, a
+            add a, low(pal_buf) + 2
+            ld l, a
+            ld a, high(pal_buf)
+            adc 0
+            ld h, a
+            ld de, pn_c
+            ld b, 6
+.ec:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .ec
+            ld a, c
+            inc a
+            ld [pn_x], a
+            call pal_near2
+            xor a
+            ld [pn_x], a
+            ld a, [pn_best]
+            pop bc
             ret
 son_pals:   incbin_bytes SON_PALS           ; (plr.s T_OBJPAL's copy: pal_near2)
 pal_near2:
@@ -6879,6 +7108,12 @@ o_idle:     call is_on_screen
             ret
 .near:      and a
             ret
+
+section wram, $C37F                 ; (after res.s rs_t7)
+ps_hud:     ds 1                            ; (pal_mkf: ps_off counts the HUD's screen places as off the view)
+
+section wram, $C4BF
+ps_k:       ds 1                            ; (pal_mkf: the slot looked at)
 
 section wram, $C300
 sh_c:       ds 2

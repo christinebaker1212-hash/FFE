@@ -760,8 +760,31 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   out of the arena's pit. Found on the way: the level cache (build/spa_cache) did not key on a test build's `--pos`
   (a cached level kept an earlier test start: fixed), and the test driver's fixed title presses could miss the title
   (emu.py `start` now presses A until a level, not the demo, runs).
-- Next: Knuckles' defeat and the cutscene with the hand-off to Sky Chase (Tails's plane), Mecha Sonic (Aerobase,
-  level 9), GA (level 11), LU (level 12).
+- The cutscene after Knuckles' results (Boss3_WaitEnd .. Boss3_FadeOut; knux.s `k3_wait` .. `k3_fout`, the fade
+  objects `kf_*`, the cutscene's objects `kc_*`): the screen fades out, the results are taken down (res.s `rs_gone`:
+  the level's cells under the letters written back from WRAM 7, the pictures' pool slots and the digits freed, the
+  P / Q spare palettes given their own colours again), the objects made by Knuckles and his children go (`k3_tree`:
+  creator chains up to 3 links), the scene's objects come in (Knuckles getting up, lying, hopping, the Eggmobile
+  flying in, the emerald taken, the shake and the punch, Eggman's escape, the debris), the fade out. Checked against
+  the NGPC with cmp7 (RSEED fixed): the player's state identical through the fight, the KO, the results and the
+  cutscene up to the hand-off. The hand-off to Sky Chase (Boss3_ToSC: Tails's plane flying in, Plr_SCPunched) is
+  not in yet (`k3_tosc` loads Sky Chase after the fade for now).
+- Found with it: (1) the results' colour lines when the end camera puts the card's first line above the HUD's
+  bottom (results.py `colours`: the first segment wraps round to the frame's top, so the next frame starts with the
+  card's colours; a blue bar above SONIC GOT before). (2) Sonic was in front of every P / Q cell in his box; now only
+  of the letters' cells (attribute bit 4 set by `rspq`: the page byte's bit 7 from results.py). (3) A results picture
+  could need more than 256 saved level cells and 54 runs (the cell index 9 bits, 88 runs). (4) The emerald and
+  Knuckles came out green / yellow: the off-screen star post held two of the four object palettes and `pal_mkf` (the
+  results' ACT / digits) took the emerald's. Now `pal_add` takes a slot whose owners are all well off screen before it
+  borrows the nearest one (objs.s `pal_steal`; the owners keep a borrowed slot until they come back and ask again),
+  `pal_mkf` first takes an off-screen or the HUD's slot, else the one whose owners lose least by borrowing
+  (`pm_err`), and the digits share the ACT sprite's palette when their colours 1 and 3 match (one slot, not two).
+- Known: on the score line Sonic, Knuckles, the emerald and the digits can pass 10 sprites a line (the digits are
+  placed mid-frame by `rsoam`, outside the level's sprite rotation, so the others drop out there); the pictures can
+  run 1-4 steps behind the slide on busy backgrounds (60 new tiles a picture at most); the HUD borrows a palette in
+  this act's results.
+- Next: Sky Chase's start (Tails's plane, the hand-off), Mecha Sonic (Aerobase, level 9), GA (level 11), LU
+  (level 12).
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

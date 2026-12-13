@@ -2739,7 +2739,7 @@ add_speed:  ld a, [P_YSP + 1]
             ld a, [hl]
             adc a, b
             ld [hl], a
-            ld a, [P_XSP + 1]
+add_spx:    ld a, [P_XSP + 1]                ; (Obj_AddSpeedX)
             ld c, a
             rla                             ; (the sign first: rla would lose the fraction's carry)
             sbc a, a
@@ -4313,6 +4313,132 @@ p_actclr:   call hb_unroll
 .s:         ld hl, p_actidle
             call set_state
 p_actidle:  jp setup_ani
+
+; ---- the Knuckles cutscene (player_scenes.c Plr_AR*): knux.s k3_stcut sets p_arwalk; the cutscene's steps are
+; counted in Param (PL + $0D, byte_6715: written by these scripts and the cutscene's objects)
+P_PRM      = PL + $0D
+; DoPlrMainAction with the script's end in carry
+ar_main:    call ani_run
+            push af
+            jr nc, .c
+            call ani_off
+.c:         call cam_follow
+            call plr_tail
+            pop af
+            ret
+; Plr_ARWalkEmer: facing right, walking with the emerald
+p_arwalk:   ld hl, P_SF
+            res 7, [hl]
+            ld hl, ANI_ARWALK
+            call set_ani
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld hl, p_arwlk
+            call set_state
+; Plr_ARWalking: to the script's end, then thrown back up by the earthquake (step 3)
+p_arwlk:    call add_spx
+            call ar_main
+            ret nc
+            ld hl, ANI_ARRECOIL
+            call set_ani
+            ld a, 3
+            ld [P_PRM], a
+            ld a, low(-$380)
+            ld [P_XSP], a
+            ld a, high(-$380)
+            ld [P_XSP + 1], a
+            ld a, low($600)
+            ld [P_YSP], a
+            ld a, high($600)
+            ld [P_YSP + 1], a
+            ld hl, p_arrec
+            jp set_state
+; Plr_ARRecoil: falling to Y $2B5, then lying down
+p_arrec:    ld hl, P_YSP
+            ld a, [hl]
+            sub $80
+            ld [hl+], a
+            jr nc, .s
+            dec [hl]
+.s:         call add_speed
+            ld a, [P_Y]
+            sub low($2B5)
+            ld a, [P_Y + 1]
+            sbc high($2B5)
+            bit 7, a                        ; (signed: Y < $2B5)
+            jr z, .m
+            ld a, low($2B5)
+            ld [P_Y], a
+            ld a, high($2B5)
+            ld [P_Y + 1], a
+            ld hl, p_arlie
+            call set_state
+.m:         jp ar_main
+; Plr_ARLieDown / Plr_ARLying: lying until step 4
+p_arlie:    ld hl, ANI_ARLIE
+            call set_ani
+            ld hl, p_arlyg
+            call set_state
+p_arlyg:    ld a, [P_PRM]
+            cp 4
+            jp nz, ar_main
+            ld hl, ANI_ARSTAND
+            call set_ani
+            ld hl, p_arstd
+            call set_state
+; Plr_ARStandUp: standing up until step 5, then looking up
+p_arstd:    ld a, [P_PRM]
+            cp 5
+            jp nz, ar_main
+            ld hl, ANI_ARLOOK
+            call set_ani
+            ld hl, p_arlk
+            call set_state
+; Plr_ARLookUp: until step 6, then walking toward Knuckles
+p_arlk:     call ar_main
+            ld a, [P_PRM]
+            cp 6
+            ret nz
+            ld hl, ANI_ARWALKK
+            call set_ani
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld hl, p_arwk
+            jp set_state
+; Plr_ARWalkKnux: to X $1943, then punched
+p_arwk:     call add_spx
+            call ar_main
+            ld a, [P_X]
+            sub low($1943)
+            ld a, [P_X + 1]
+            sbc high($1943)
+            bit 7, a
+            ret nz
+            ld hl, ANI_ARPUNCH
+            call set_ani
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld hl, p_arpun
+            jp set_state
+; Plr_ARPunched: thrown up to Y $37F (the script's speeds), then step 8; Plr_ARDone
+p_arpun:    call add_speed
+            call ar_main
+            ld a, [P_Y]
+            sub low($37F)
+            ld a, [P_Y + 1]
+            sbc high($37F)
+            bit 7, a
+            ret nz
+            ld a, 8
+            ld [P_PRM], a
+            ld hl, p_ardone
+            jp set_state
+p_ardone:   ret
 
 ; ---- the camera (sub_39C9D9): the players screen X moves to $30 (facing right) / $70 (left) by
 ; 2 a frame, his screen Y back to 76 by 4; the camera keeps him there, inside the level

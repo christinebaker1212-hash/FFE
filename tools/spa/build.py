@@ -417,9 +417,16 @@ def level_banks(rom, index, bank0, hb):
     return banks, info, n + bank0, start, hb + nb
 
 
+# places the player looks at long, whose cells are weighted in the palette packing (convert.py Level.merge
+# keep_areas: X0, X1, Y0, Y1 bottom-up, weight): Knuckles' arena (Aquatic Relix 2: its back wall, plane 2's
+# three purples, lost to the level's other colours otherwise; a short strip of water surface over bricks pays)
+KEEP_AREAS = {7: [(6320, 6530, 640, 880, 3)]}
+
+
 def _level_banks(rom, index, bank0):
     L = Level(rom, index)
     L.coll_alias = {}
+    L.keep_areas = KEEP_AREAS.get(index, [])
     cap = capsules(rom, L, index)
     tcard = card.Card(rom, L, index, LVLOBJLIST, screens.PAL_BLEND)
     L.merge(wall_cells(rom, index) | cap, extra=tcard.variants())

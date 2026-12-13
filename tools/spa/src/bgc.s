@@ -315,6 +315,13 @@ fd_vbl:     ldh a, [rSVBK]
             call .wr
             ld de, rOCPS
             call .wr
+            ldh a, [fd_f]                   ; (bit 2: a cutscene's fade in over: the palettes back to normal)
+            bit 2, a
+            jr z, .x
+            xor a
+            ldh [fd_f], a
+            ld a, $0F
+            ld [pal_dirty], a
 .x:         pop af
             ldh [rSVBK], a
             ret
@@ -356,6 +363,111 @@ fd_vbl:     ldh a, [rSVBK]
             ret
 .ww:        ei
             jr .wl
+; ---- the cutscenes' fades (FadeOutToBlack / FadeInFromBlack: SetGlobalFade, added to every colour's components;
+; knux.s counts their delays). As the act's fade: while fd_f is set only these palettes are written (game.s). The
+; palettes at full colour in FD_ORG: read from the palette RAM (cf_snap, in the next V-Blank; cf_keep the step
+; after) before a fade out; for a fade in the BG and OBJ 0-3 from there, OBJ 4-7 from the object palettes now
+; (pal_buf: those added meanwhile). Level n: each 5-bit component 2n less (at least 0); 15 black.
+FD_ORG     = $D600                  ; (WRAM 6)
+cf_snap:    ld a, $81
+            ldh [fd_f], a
+            ret
+cf_keep:    ld hl, FD_BUF
+            ld de, FD_ORG
+            jr cf_cp
+cf_tgt:     ld hl, pal_buf                  ; (the fade in's target: the object palettes added meanwhile)
+            ld de, FD_ORG + 96
+            ld c, 32
+            jr cf_cp0
+cf_cp:      ld c, 128
+cf_cp0:     ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            call cf_cp1
+            pop af
+            ldh [rSVBK], a
+            ret
+cf_cp1:     ld a, [hl+]
+            ld [de], a
+            inc de
+            dec c
+            jr nz, cf_cp1
+            ret
+; FD_BUF = FD_ORG at level B, written in the next V-Blank; D bit 2: the fade's end (fd_f cleared after the write)
+cf_lvl:     ld a, d
+            or $82
+            ldh [fd_f], a
+            ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, b
+            add a, a
+            ld b, a                         ; (2n)
+            ld hl, FD_ORG
+            ld de, FD_BUF
+.l:         push bc
+            ld a, [hl+]                     ; (lo: g2 g1 g0 r4..r0; hi: 0 b4..b0 g4 g3)
+            ld c, a
+            ld a, [hl+]
+            push hl
+            ld h, a
+            ld l, c                         ; (HL = the colour)
+            ld a, l                         ; red
+            and $1F
+            sub b
+            jr nc, .r
+            xor a
+.r:         ld c, a
+            push hl                         ; green: bits 5-9
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, h
+            and $1F
+            sub b
+            jr nc, .g
+            xor a
+.g:         pop hl
+            push af
+            ld a, h                         ; blue: bits 10-14
+            rra
+            rra
+            and $1F
+            sub b
+            jr nc, .b
+            xor a
+.b:         add a, a
+            add a, a
+            ld h, a                         ; (blue << 2)
+            pop af                          ; green: low 3 bits to bits 5-7, high 2 to bits 0-1 of the high byte
+            push af
+            rrca
+            rrca
+            rrca
+            and $03
+            or h
+            ld h, a
+            pop af
+            swap a
+            add a, a
+            and $E0
+            or c
+            ld [de], a
+            inc de
+            ld a, h
+            ld [de], a
+            inc de
+            pop hl
+            pop bc
+            ld a, e
+            cp low(FD_BUF + 128)
+            jr nz, .l
+            pop af
+            ldh [rSVBK], a
+            ret
+
 ; ---- the player's death (game.s, each step after the objects while dead; time_tick makes the time over's):
 ; Game_InLevel (the death seen: 50 steps), Game_DeathWait (then Game_GetOverTxt:
 ; GAME OVER with no lives left, its music, 210 steps; TIME OVER after a time over, the star post's time cleared,

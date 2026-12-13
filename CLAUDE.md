@@ -287,6 +287,10 @@ work remaining, scope and plan. Commit and push it with the work.
   step to the cutscene. Found with it: the Act Clear pose was missing for every act (plr.s p_actclr), and the act's end
   freed the level camera (StartActClear only clears the front plane's limits). Next: the Knuckles cutscene and Sky
   Chase's start, then bosses 4-6 and the 1:1 audit.
+  Then (2026-12-13): the Knuckles cutscene after his results, identical to the NGPC up to the hand-off (the results
+  taken down, Knuckles' objects removed, the scene's objects); results colours / letter priority / bigger pictures
+  fixed; object palettes: a slot whose owners are far off screen is taken before borrowing (the emerald purple again).
+  Sky Chase's hand-off (Tails's plane) still to do (interim: Sky Chase loads after the fade). Next: bosses 4-6.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

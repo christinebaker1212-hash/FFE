@@ -183,6 +183,12 @@ class Level:
         for k in self.walls:
             if (0, k[1]) not in self.uses:
                 self.uses[(0, k[1])] += 1
+        for x0, x1, y0, y1, w in getattr(self, 'keep_areas', ()):     # (build.py KEEP_AREAS: places looked at long,
+            h = lv['size_y'] * 32                                       #   a boss's arena: their cells weighted;
+            ks = {self.entry(cx, cy) for cy in range((h - y1) // 8, (h - y0) // 8 + 1)   #   X, Y bottom-up as the
+                  for cx in range(x0 // 8, x1 // 8 + 1)}                                  #   objects')
+            for k in ks:
+                self.uses[k] *= w
         cb = getattr(self, 'cap_base', None)       # (the capsule's cells, build.py capsules: seen once,
         if cb is not None:                          #   at the act's end: weighted to keep their colours)
             for k in self.uses:

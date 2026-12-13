@@ -40,6 +40,8 @@ SCRIPTS = {
     'spindash': 0x198BAA, 'lookup': 0x198BC6, 'dying': 0x198950, 'drown': 0x198956,
     'hurt': 0x19893D, 'spring1': 0x198A68, 'spring2': 0x198A85, 'spring2l': 0x198AD1,
     'walkup': 0x198963, 'pipe': 0x1A0306, 'actclr': 0x198A3C,
+    'arwalk': 0x198C20, 'arrecoil': 0x198CB9, 'arlie': 0x198CBF, 'arstand': 0x198CC5,
+    'arlook': 0x198CD1, 'arwalkk': 0x198CD7, 'arpunch': 0x198D1B,   # the Knuckles cutscene (Plr_AR*)
     'corkr': 0x19A014, 'corkl': 0x19A0D5,        # PAniList_CorkR / L: 16 entries of 5 bytes
 }
 

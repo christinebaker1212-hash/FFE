@@ -215,7 +215,7 @@ class Results:
         stat = {(r, c) for r in rows for c in range(21) if self.key(r, c) is not None and
                 L.cell_pal[self.key(r, c)] in (P, Q)}
         # the cells of each state: kind P or Q (the letters' most pixels; numbers Q)
-        pics = []
+        pics, lets = [], []
         for s, nx in scr:
             cnt = {}
             for (x, y), (col, kind) in s.items():
@@ -228,7 +228,9 @@ class Results:
                 if cl[1] < 21 and self.key(*cl) is not None:
                     cells[cl] = n.most_common(1)[0][0]
             pics.append(cells)
+            lets.append({cl for cl in cnt if cl[1] < 21 and self.key(*cl) is not None})
         self.pics = pics
+        self.letters = lets
         return pics
 
     def colours(self):
@@ -264,6 +266,32 @@ class Results:
                             k -= 1
                             break
                 k += 1
+            # lines above HUD_TOP + 2 (a camera a line or more below a cell's top: the first letter row starts there)
+            # keep the palette's own colours: no colour line before the HUD's (res.s rsisr; the letters from 34)
+            # When no cell outside the rows uses P or Q, the colour lines wrap round the frame instead (the last
+            # line's write sets the first segment's colours for the next frame's top: self.wrap).
+            lim = HUD_TOP + 2
+            self.wrap = False
+            if self.top < lim:
+                outside = [(r, c) for r in range((143 + fy) // 8 + 1) if r not in self.rows for c in range(21)
+                           if self.key(r, c) is not None and L.cell_pal[self.key(r, c)] in (self.P, self.Q)]
+                self.wrap = not outside
+                if self.wrap:
+                    assert not out[0][3] or out[0][0] >= lim
+                    out[0][0] = self.top
+                else:
+                    pals = self.L.pals + [self.L.pals[0]] * (8 - len(self.L.pals))
+                    own = (list(pals[pn]) + [pals[pn][0]] * 4)[:4]
+                    cut = []
+                    for sg in out:
+                        if sg[1] <= lim:
+                            assert not sg[3], 'results: letters above line %d' % lim
+                            continue
+                        if sg[0] < lim:
+                            assert not sg[3] or min(y for (_, y) in tcol[X]) >= lim
+                            sg[0] = lim
+                        cut.append(sg)
+                    out = [[self.top, lim, [c & 0xFFF for c in own], (), True]] + cut
             segs[X] = out
         # the level's colours: the pixels each segment draws (all states), the nearest kept
         fx = self.cx & 7
@@ -286,6 +314,9 @@ class Results:
         err = 0
         for X in segs:
             for sg, h in zip(segs[X], hist[X]):
+                if len(sg) > 4:                 # (the palette's own colours)
+                    err += sum(w * min(dist0(c, x) for x in sg[2]) for c, w in h.items())
+                    continue
                 n = 2 if sg[3] else 4
                 cand = [c for c, _ in h.most_common(10)] or [0]
                 while len(cand) < n:
@@ -388,6 +419,8 @@ class Results:
         pals = self.L.pals + [self.L.pals[0]] * (8 - len(self.L.pals))
         orig = {X: [c15(c) for c in (list(pals[pn]) + [pals[pn][0]] * 4)[:4]]
                 for X, pn in (('P', self.P), ('Q', self.Q))}
+        if self.wrap:                           # (from the last line to the next frame's first: the top's)
+            orig = {X: [c15(c) for c in self.segs[X][0][2]] for X in ('P', 'Q')}
         cur = {X: list(v) for X, v in orig.items()}
         out = []
         self._evcols = {}
@@ -410,6 +443,7 @@ class Results:
 SIGN_OBJ = 0x0F
 RES_LEVELS = (0, 2, 4, 6, 10)           # (the signpost acts checked so far; Sky Chase's camera is its own)
 EV_LEN = 24
+ACT_PID = 0x4D                          # (the ACT sprite's palette: TCard_SetAni, res.s rs_load)
 HUD_TOP, ATTR_LINE, HUD_BOT = 32, 72, 128
 
 
@@ -438,8 +472,15 @@ def signpost(rom, lvlobjlist, index):
 CAP_CAMS = {1: (5920, 550)}
 
 
+# Knuckles' act (Aquatic Relix 2): the camera at his KO (Knux_LockCam holds X in [$18C0, $18D0], Y by the one-way
+# camera at screen Y $7B; measured in play: the right end, where the fight mostly ends)
+BOSS_CAMS = {7: (6352, 497)}
+
+
 def end_camera(rom, L, lvlobjlist, index):
     """the camera the act ends at (sign_end: the left limit = width - 224; Y where the signpost leaves it)"""
+    if index in BOSS_CAMS:
+        return BOSS_CAMS[index]
     if index in CAP_CAMS:
         assert CAP_CAMS[index][0] == L.lv['size_x'] * 32 - 224
         return CAP_CAMS[index]
@@ -504,6 +545,13 @@ def pack(rom, L, index, lvlobjlist):
     o = TCARD_PTS - ROM_BASE
     pl = p24(rom, o)
     digit_pid = dict(rom.pal_list(pl))[16 + NUM_PAL]
+    # the digits use the font's colours 1 and 3 only: where the ACT sprite's palette ($4D, res.s rs_load) has the
+    # same there, they share it (one object palette slot of the four, not two: the boss acts' objects keep theirs)
+    used = {v for d in range(10) for row in rom.tile_px(rom.b[FONT + 16 * (0x30 + d):FONT + 16 * (0x30 + d) + 16])
+            for v in row} - {0}
+    dp, ap = rom.palette(digit_pid), rom.palette(ACT_PID)
+    if all(dp[v - 1] & 0xFFF == ap[v - 1] & 0xFFF for v in used):
+        digit_pid = ACT_PID
     ani = rom.b[LVL_ANI - ROM_BASE + index]
     script = ANI_TAB + rom.u16(ANI_TAB - ROM_BASE + 2 * ani)
     first, bands = bands_in(rom)
@@ -592,19 +640,19 @@ def pack(rom, L, index, lvlobjlist):
     lists, prev, ncl = [], {}, []
     for k, st in enumerate(sts):                # (the lists in bank 0: res.s reads them from there)
         # the cells that change from the state before (res.s rs_picd: never skipped), the mirror cell at the
-        # record's camera: P's new ones (offset low, its page + 1, pool number; then a 0 page), Q's the same
-        # (res.s rspq), then the level's cells back (offset low, page | $40, the level's cell: res.s RS_SAVE)
-        now = {(r, c): (X, slot) for (r, c), X, slot in st['cells']}
+        # record's camera: P's new ones (offset low, its page + 1 | $80 with letters, pool number; then a 0 page), Q's the same
+        # (res.s rspq), then the level's cells back (offset low, page | $40 | its index's bit 8 << 5, the level's cell's index: res.s RS_SAVE)
+        now = {(r, c): (X, slot, (r, c) in res.letters[k]) for (r, c), X, slot in st['cells']}
         grp = {'P': bytearray(), 'Q': bytearray(), 'L': bytearray()}
         for (r, c) in sorted(set(now) | set(prev)):
             off = ((cy >> 3) + r & 31) * 32 + ((cx >> 3) + c & 31)
             if (r, c) not in now:
                 i = (r - rt) * 21 + c
-                assert 0 <= i < 256 and c < 21, 'results: a level cell past the saved rows'
-                grp['L'] += bytes([off & 255, off >> 8 | 0x40, i])
+                assert 0 <= i < 512 and c < 21, 'results: a level cell past the saved rows'
+                grp['L'] += bytes([off & 255, off >> 8 | 0x40 | (i >> 8) << 5, i & 255])
             elif prev.get((r, c)) != now[(r, c)]:
-                X, slot = now[(r, c)]
-                grp[X] += bytes([off & 255, (off >> 8) + 1, slot])
+                X, slot, lt = now[(r, c)]
+                grp[X] += bytes([off & 255, (off >> 8) + 1 | (0x80 if lt else 0), slot])
         prev = now
         cl = grp['P'] + bytes(2) + grp['Q'] + bytes(2) + grp['L']
         assert len(grp['L']) // 3 <= 255, 'results: a picture of more than 255 level cells back'
@@ -613,13 +661,21 @@ def pack(rom, L, index, lvlobjlist):
         cb, ca = put(bytes(cl))
         assert ub == 0 and cb == 0, 'results: the lists past bank 0'
         lists.append((ua, ca))
+    # the palettes P, Q's own colours (RGB555) at $4390: the card taken down (res.s rs_gone) puts them back
+    pals = L.pals + [L.pals[0]] * (8 - len(L.pals))
+    for X, pn in enumerate((res.P, res.Q)):
+        for i, c in enumerate((list(pals[pn]) + [pals[pn][0]] * 4)[:4]):
+            f = lambda v: v * 2 + (v >> 3)
+            v = f(c & 15) | f((c >> 4) & 15) << 5 | f((c >> 8) & 15) << 10
+            b0[0x390 + 8 * X + 2 * i:0x392 + 8 * X + 2 * i] = bytes([v & 255, v >> 8])
+    assert len(sts) <= 40
     dgs = next(k for k in list(range(1, len(sts))) + [0] if sts[k]['ups'])   # (the digits' tiles go up after
     b0[15] = dgs                                                              #   this one's: res.s rs_ups)
     for k, st in enumerate(sts):
         tiles = b''.join(b for _, b in st['ups']) + (dg if k == dgs else b'')
         tb, ta = put(tiles, 16) if tiles else (0, 0x4000)
         ua, ca = lists[k]
-        assert len(st['ups']) + (10 if k == dgs else 0) <= 54, 'results: more than 54 runs (res.s RS_RUN)'
+        assert len(st['ups']) + (10 if k == dgs else 0) <= 88, 'results: more than 88 runs (res.s RS_RUN, $DD00-$DDAF)'
         b0[0x200 + 10 * k:0x20A + 10 * k] = bytes([tb, ta & 255, ta >> 8, len(st['ups']), ua & 255, ua >> 8,
                                                    ca & 255, ca >> 8, ncl[k], 0])
     n = max(banks) + 1

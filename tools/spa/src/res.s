@@ -24,7 +24,7 @@ RS_CEL     = $DC00                 ; a picture's cells that change (row | $80 fo
                                    ;   48 at a time)
 RS_PQ      = $DCA0                 ; the new cells' loop (rspq, up to 96 bytes; after RS_CEL; rs_cp)
 RS_UPS     = $DC00                 ; its new tiles' pool numbers (rs_ups: before or after the cells, never with them)
-RS_RUN     = $DD00                 ; the tile runs to upload (2 bytes: tile, VRAM bank 1 ($80) | tiles - 1; up to 54:
+RS_RUN     = $DD00                 ; the tile runs to upload (2 bytes: tile, VRAM bank 1 ($80) | tiles - 1; up to 88:
                                    ;   kept while the next picture's cells are written)
 RS_ON      = $DDB0                 ; the colour lines on (the map copy with the first picture shown)
 RS_CNT     = $DDB1                 ; the map flips to that one (0: not armed)
@@ -44,6 +44,7 @@ RS_SB      = $DDD0                 ; Sonic's cells (rs_sbox: first column, colum
 RS_DRW     = $DDD4                 ; 1: a picture drawn at this step's start (rs_gl): its next one's tiles not queued
                                    ;   in the step too (rs_pic)
 RS_SVD     = $DDD5                 ; 1: the rows under the pictures kept (rs_rsave; no picture drawn before)
+RS_NP      = $DDBE                 ; the pool's slots taken (rs_setup; rs_gone frees them)
 RS_PRP     = $DDCF                 ; the level | $80 when rs_prep made rs_load's copies
 RS_LW      = $DDCE                 ; (rsrec) the event's line when it was waited for, else $FF; (rsoam) its last line
 RS_PEND    = $DDCB                 ; 1: the picture's map copy due once the runs are up (rsvbl)
@@ -1140,7 +1141,8 @@ rs_sbox:    ld a, $80
 .r3:        xor a
             ld [RS_SB + 3], a
             ret
-; Sonic's cells that show a picture's (palette P or Q) get the background's priority (the mirror's attributes)
+; Sonic's cells that show a picture's letters (palette P or Q, bit 4 set by rspq) get the background's priority (the
+; mirror's attributes): the letters in front of the sprites as plane 1 on the NGPC, the level's pixels behind them
 rs_sbp:     ld a, [RS_SB + 1]
             and a
             ret z
@@ -1172,6 +1174,8 @@ rs_sbp:     ld a, [RS_SB + 1]
             add a, high(MAPT) + 4
             ld h, a
             ld a, [hl]
+            bit 4, a
+            jr z, .n
             and 7
             ld d, a
             ld a, [RS_HDR + H_P]
@@ -1273,7 +1277,9 @@ rs_setup:   ld a, 2
             ld a, h
             cp high(SLOT_REF) + 2
             jr c, .f
-.fd:        call rs_pre                     ; (the first picture's tiles: up in the next V-Blank)
+.fd:        ld a, e
+            ld [RS_NP], a
+            call rs_pre                     ; (the first picture's tiles: up in the next V-Blank)
 .isr:       ldh a, [map_bk]                 ; the line interrupt: rsisr (stat_ent jumps to $D800), from the
             ld [RS_BK], a                   ;   first event below the line drawn now
             di
@@ -1680,8 +1686,12 @@ rs_picd:    ld a, F_BG
             or 8
 .b0:        ld [hl], a
             jr .nx
-.rs:        ld e, a                         ; the level's cell (WRAM 7 RS_SAVE: tile, attribute)
-            ld d, 0
+.rs:        ld e, a                         ; the level's cell (WRAM 7 RS_SAVE: tile, attribute; its index's
+            ld a, b                         ;   bit 8 in bit 5)
+            and $20
+            swap a
+            rrca
+            ld d, a
             sla e
             rl d
             ld a, d
@@ -2388,9 +2398,11 @@ rspq:       ldh [cur_rb], a
             ld [MBC5_BANKH], a
 .g:         ld a, [hl+]
             ld e, a
-            ld a, [hl+]
+            ld a, [hl+]                     ; (page + 1 | $80: letters in the cell)
             and a
             jr z, .e
+            push af
+            and $7F
             add a, high(MAPT) - 1
             ld d, a
             ld a, [hl+]
@@ -2398,7 +2410,7 @@ rspq:       ldh [cur_rb], a
             ld l, a
             ld h, high(RS_SLL)
             ld a, [hl]                      ; tile = the slot's low byte, attribute = P / Q | its VRAM bank
-            ld [de], a
+            ld [de], a                      ;   (| $10 with letters: rs_sbp; the hardware ignores the bit)
             set 2, d
             ld a, l
             cp c
@@ -2407,6 +2419,12 @@ rspq:       ldh [cur_rb], a
             or 8
 .b:         ld [de], a
             pop hl
+            pop af
+            bit 7, a
+            jr z, .g
+            ld a, [de]
+            or $10
+            ld [de], a
             jr .g
 .e:         xor a
             ldh [cur_rbh], a
@@ -2416,6 +2434,140 @@ rspq:       ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 rspq_end:
+
+; the results taken down at once, the screen black (Boss3_StartCut: KillChildObjs takes Knuckles' card with him,
+; ClearScrollMap(0) clears its plane): the line interrupt and its colour lines off, the level's cells under the
+; pictures back (WRAM 7 RS_SAVE), the pool's and the digits' slots free again; the object itself: the caller's
+; (knux.s k3_tree). Every register; the WRAM bank kept
+rs_gone:    ldh a, [rs_mc]
+            and a
+            ret z
+            call rs_off
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [RS_SVD]
+            and a
+            jr z, .ns
+            ld a, [RS_PIC]
+            and a
+            jr z, .ns
+            ld a, [RS_HDR + H_ROW]          ; (rs_rsave the other way)
+            ld [rs_t1], a
+            ld a, [RS_HDR + H_ROWS]
+            ld [rs_t2], a
+            ld a, [RS_CX8]
+            ld [rs_t3], a
+            ld a, [RS_CY8]
+            ld [rs_t4], a
+            ld a, 7
+            ldh [rSVBK], a
+            ld de, RS_SAVE
+.sr:        call rs_rowp
+.sc:        ld a, [rs_t3]
+            add a, c
+            and 31
+            or b
+            ld l, a
+            ld a, [de]
+            inc de
+            ld [hl], a
+            set 2, h
+            ld a, [de]
+            inc de
+            ld [hl], a
+            res 2, h
+            inc c
+            ld a, c
+            cp 21
+            jr c, .sc
+            ld hl, rs_t1
+            inc [hl]
+            ld hl, rs_t2
+            dec [hl]
+            jr nz, .sr
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 1
+            ld [map_dirty], a
+.ns:        ld a, [RS_PV]                   ; the pool (taken with pictures only)
+            and a
+            jr z, .nd
+            ld a, [RS_K1]
+            ld e, a
+            ld a, [RS_NP]
+            ld b, a
+            ld c, 0
+.pl:        ld a, c
+            cp b
+            jr z, .nd
+            ld h, high(RS_SLL)
+            ld l, c
+            ld l, [hl]
+            ld h, high(SLOT_REF)
+            cp e
+            jr c, .p0
+            inc h
+.p0:        ld [hl], 0
+            inc c
+            jr .pl
+.nd:        ld de, RS_DT                    ; the digits' pairs
+.dl:        ld a, [de]
+            ld l, a
+            ld a, e
+            add a, RS_DA - RS_DT
+            ld c, a
+            ld b, d
+            ld a, [bc]
+            and 8
+            rrca
+            rrca
+            rrca
+            add a, high(SLOT_REF)
+            ld h, a
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            inc e
+            ld a, e
+            cp low(RS_DT + 10)
+            jr nz, .dl
+            ld a, [RS_PV]                   ; P's and Q's own colours into the fade's (bgc.s FD_ORG, WRAM 6: the
+            and a                           ;   colour lines can leave the card's there, results.py wrap)
+            jr z, .nw
+            ld hl, $4390
+            ld de, RS_CEL
+            ld bc, 16
+            ld a, [RS_RB]
+            call rs_rcopy
+            ld hl, RS_CEL
+            ld a, [RS_HDR + H_P]
+            call .op
+            ld a, [RS_HDR + H_Q]
+            call .op
+.nw:        pop af
+            ldh [rSVBK], a
+            ret
+.op:        add a, a
+            add a, a
+            add a, a
+            add a, low(FD_ORG)
+            ld e, a
+            ld d, high(FD_ORG)
+            ld b, 8
+.ob:        ld a, [hl+]
+            ld c, a
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, c
+            ld [de], a
+            inc de
+            ld a, 2
+            ldh [rSVBK], a
+            dec b
+            jr nz, .ob
+            ret
 
 ; the results over (the next level's load): the game's line interrupt again (the card's own later)
 rs_off:     di

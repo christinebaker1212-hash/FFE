@@ -52,16 +52,771 @@ k3_load:    ld hl, kx_init
             call os8
             ld hl, k3_wait
             call ksetp
-; Boss3_WaitEnd: (the cutscene and Sky Chase come later: until then the act ends here, EndActClear)
+; Boss3_WaitEnd: the fight over (his signal): the screen faded out (FadeOutToBlack, delay 1)
 k3_wait:    ld a, $0C
             call og8
             and a
             ret z
+            ld hl, kf_out
+            ld e, 1
+            call k3_fade
+            ld hl, k3_stcut
+            jp ksetp
+; a fade object (HL) with the delay E (its Signal); this object's Signal cleared
+k3_fade:    push de
+            call o_newa
+            pop bc
+            ld hl, $0C
+            add hl, de
+            ld [hl], c
+            ld e, 0
+            ld a, $0C
+            jp os8
+; the boss's steps in the cutscene: the camera's shake (DoShakeCamera: the global object's, each step)
+k3_shk:     ld hl, bo_shtick
+            ld a, BOSSB
+            jp far_call
+; Boss3_StartCut: once black: his objects gone, the camera's X held at $18C8, no HUD, the front plane cleared,
+; Sonic walking with the emerald from X $18E0 (Param 0), the cutscene's Knuckles, its music (sound group 6, $27),
+; the screen faded in (delay 1)
+k3_stcut:   call k3_shk
+            ld a, $0C
+            call og8
+            and a
+            ret z
+            ld hl, rs_gone                  ; (the card's plane cleared: res.s)
+            ld a, CARDB
+            call far_call
+            call k3_tree
+            ld a, low($18C8)
+            ld [lim_x0], a
+            ld [lim_x1], a
+            ld a, high($18C8)
+            ld [lim_x0 + 1], a
+            ld [lim_x1 + 1], a
+            ld hl, lim_en
+            set 0, [hl]
+            ld a, 1
+            ld [hud_gone], a
+            xor a
+            ld [PL + $0D], a
+            ld a, low($18E0)
+            ld [P_X], a
+            ld a, high($18E0)
+            ld [P_X + 1], a
+            ld hl, p_arwalk
+            ld a, l
+            ld [P_STATE], a
+            ld a, h
+            ld [P_STATE + 1], a
+            ld hl, kc_main
+            call o_newa
+            ld a, 6
+            call snd_group
+            ld hl, $27
+            call snd_play
+            ld hl, kf_in
+            ld e, 1
+            call k3_fade
+            ld hl, k3_wcut
+            jp ksetp
+; KillChildObjs: the objects after this one and deeper in the original's list, the whole subtree (Knuckles, his
+; results card and emerald): here those whose creators lead here in up to 3 links
+k3_tree:    ld hl, OBJS
+            ld b, NOBJ
+.l:         push bc
+            push hl
+            ld a, [hl+]
+            or [hl]
+            jr z, .n
+            dec hl
+            ld c, 3
+.u:         ld a, l
+            and $80
+            or $08
+            ld l, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ldh a, [oz]
+            cp l
+            jr nz, .x
+            ldh a, [oz + 1]
+            cp h
+            jr z, .k
+.x:         ld a, h
+            or l
+            jr z, .n
+            dec c
+            jr nz, .u
+            jr .n
+.k:         pop hl
+            push hl
+            call k3_zap
+.n:         pop hl
+            ld de, $80
+            add hl, de
+            pop bc
+            dec b
+            jr nz, .l
+            ret
+; object HL gone (its palettes given back: pal_rem works on oz)
+k3_zap:     ldh a, [oz]
+            push af
+            ldh a, [oz + 1]
+            push af
+            ld a, l
+            ldh [oz], a
+            ld a, h
+            ldh [oz + 1], a
+            push hl
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            pop hl
+            xor a
+            ld [hl+], a
+            ld [hl], a
+            pop af
+            ldh [oz + 1], a
+            pop af
+            ldh [oz], a
+            ret
+; Boss3_WaitCut / Boss3_FadeOut: the cutscene's end (Knuckles' signal), then the music stopped and the screen faded
+; out (delay 3)
+k3_wcut:    call k3_shk
+            ld a, $0C
+            call og8
+            and a
+            ret z
+            ld e, 0
+            ld a, $0C
+            call os8
+            ld hl, k3_fout
+            call ksetp
+k3_fout:    call k3_shk
+            ld a, $0C
+            call og8
+            and a
+            ret z
+            ld hl, 0
+            call snd_play
+            ld hl, kf_out
+            ld e, 3
+            call k3_fade
+            ld hl, k3_tosc
+            jp ksetp
+; Boss3_ToSC: (Sky Chase's start comes later: until then the act ends here, black: EndActClear, its fade done)
+k3_tosc:    call k3_shk
+            ld a, $0C
+            call og8
+            and a
+            ret z
+            ld hl, bo_kids
+            ld a, BOSSB
+            call far_call
+            ld a, 15
+            ldh [fd_lv], a
             ld a, 4
             ld [lvl_state], a
             ld hl, k3_done
             jp ksetp
 k3_done:    ret
+
+; ---- FadeOutToBlack / FadeInFromBlack (palettes.c; bgc.s cf_*): +0C the delay, +3D its count, +3C the level
+; (0 normal, 15 black); a level every delay + 1 steps; at the end the creator's Signal, the object gone
+kf_set:     ld a, $0C
+            call og8
+            ld e, a
+            ld a, $3D
+            jp os8
+kf_cnt:     ld a, $3D                       ; -> NZ while the count runs
+            call ozf
+            dec [hl]
+            bit 7, [hl]
+            ret
+kf_lvl:     ld a, $3C                       ; the level's palettes (D: 4 at the fade in's end)
+            call og8
+            ld b, a
+            ld hl, cf_lvl
+            ld a, 2
+            jp far_call
+kf_done:    ld a, $08
+            call og16
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], 1
+            jp obj_kill
+kf_out:     call kf_set
+            ld e, 0
+            ld a, $3C
+            call os8
+            ld hl, cf_snap                  ; (the palettes as they are, read in the next V-Blank)
+            ld a, 2
+            call far_call
+            ld hl, kf_outm
+            call ksetp
+kf_outm:    call kf_cnt
+            ret z
+            call kf_set
+            ld a, $3C
+            call ozf
+            ld a, [hl]
+            inc [hl]
+            and a
+            jr nz, .k
+            ld hl, cf_keep                  ; (the first step darker: the palettes read kept)
+            ld a, 2
+            call far_call
+.k:         ld d, 0
+            call kf_lvl
+            ld a, $3C
+            call og8
+            cp 15
+            ret nz
+            jr kf_done
+kf_in:      call kf_set
+            ld e, 15
+            ld a, $3C
+            call os8
+            ld hl, kf_inm
+            call ksetp
+kf_inm:     call kf_cnt
+            ret z
+            call kf_set
+            ld a, $3C
+            call ozf
+            dec [hl]
+            ld hl, cf_tgt                   ; (the object palettes added meanwhile: the fade's target)
+            ld a, 2
+            call far_call
+            ld a, $3C
+            call og8
+            ld d, 0
+            and a
+            jr nz, .l
+            ld d, 4
+.l:         call kf_lvl
+            ld a, $3C
+            call og8
+            and a
+            ret nz
+            jr kf_done
+
+; ---- the cutscene's objects (KnuxCutscn_*): Knuckles, Eggman, the emerald, a part, the debris; the cutscene's
+; steps from Param (PL + $0D)
+kc_prm:     ld a, [PL + $0D]
+            ret
+kc_scr:     jp o_script
+; KnuxCutscn_Main: Eggman made; Knuckles' palettes, standing up at X $1940, Y $2B5
+kc_main:    ld hl, kc_egg
+            call o_newa
+            call kx_pals
+            ld hl, $19E9
+            ld b, $3D
+            call kscr
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1FF6
+            ld a, $0E
+            call os16
+            ld de, $1940
+            ld a, $12
+            call os16
+            ld de, $2B5
+            ld a, $16
+            call os16
+            ld hl, kc_up
+            call ksetp
+kc_up:      call kc_prm
+            cp 1
+            jp nz, o_anim
+            ld hl, $1A15
+            ld b, $3D
+            call kscr
+            ld hl, kc_lie
+            call ksetp
+kc_lie:     call kc_prm
+            cp 2
+            jp nz, o_anim
+            ld hl, kc_wt3
+            call ksetp
+kc_wt3:     call kc_prm
+            cp 3
+            jp nz, o_anim
+            ld hl, KX_HURT & $FFFF
+            ld b, KX_HURT >> 16
+            call kscr
+            ld de, $100
+            ld a, $1A
+            call os16
+            ld de, $600
+            ld a, $1C
+            call os16
+            ld hl, kc_hop
+            call ksetp
+; KnuxCutscn_Hop: thrown up, back down to Y $2B5
+kc_hop:     ld de, -$80
+            ld a, $1C
+            call kadd16
+            call obj_addspd
+            ld a, $16
+            call og16
+            ld de, $2B5
+            call cps
+            jp nc, o_anim
+            ld a, $16
+            call os16
+            ld hl, $1A1F
+            ld b, $3D
+            call kscr
+            ld hl, kc_wt4
+            call ksetp
+kc_wt4:     call kc_prm
+            cp 4
+            jp nz, o_anim
+            ld hl, $1A29
+            ld b, $3D
+            call kscr
+            ld hl, kc_dmnd
+            call ksetp
+kc_dmnd:    call o_anim
+            call kc_prm
+            cp 6
+            ret nz
+            ld hl, $1A4B
+            ld b, $3D
+            call kscr
+            ld hl, kc_cry
+            jp ksetp
+kc_cry:     call o_anim
+            call kc_prm
+            cp 7
+            ret nz
+            ld hl, $1A6D
+            ld b, $3D
+            call kscr
+            ld hl, kc_pnch
+            jp ksetp
+kc_pnch:    call o_anim
+            call kc_prm
+            cp 8
+            ret nz
+            ld hl, $1A92
+            ld b, $3D
+            call kscr
+            ld e, $3C
+            ld a, $39
+            call os8
+            ld hl, kc_clps
+            jp ksetp
+; KnuxCutscn_Clps: 60 steps collapsed, then the boss told (the cutscene's end)
+kc_clps:    call o_anim
+            ld a, $39
+            call kdec
+            ret nz
+            ld a, $08
+            call og16
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], 1
+            ld hl, kc_end
+            jp ksetp
+kc_end:     jp o_anim
+
+; KnuxCutscn_Emrld: palette $1A6; at Sonic's side (his X + RadiusX, Y + RadiusY) until step 3
+kc_em:      ld hl, $1A6
+            xor a
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $200A
+            ld a, $0E
+            call os16
+            ld hl, $1824
+            ld b, $3D
+            call kscr
+            ld hl, kc_emhl
+            call ksetp
+kc_emhl:    ld a, [P_HW]
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld a, [P_X]
+            ld l, a
+            ld a, [P_X + 1]
+            ld h, a
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld a, [P_HH]
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld a, [P_Y]
+            ld l, a
+            ld a, [P_Y + 1]
+            ld h, a
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call o_anim
+            call kc_prm
+            cp 3
+            ret nz
+            ld de, -$D0
+            ld a, $1A
+            call os16
+            ld de, $600
+            ld a, $1C
+            call os16
+            ld hl, kc_emhp
+            jp ksetp
+; KnuxCutscn_EmHp: knocked left, X at least $1918, down to Y $2B2 at X $1918
+kc_emhp:    ld de, -$80
+            ld a, $1C
+            call kadd16
+            call obj_addspd
+            ld a, $12
+            call og16
+            ld de, $1918
+            call cps
+            jr nc, .x
+            ld a, $12
+            call os16
+.x:         ld a, $16
+            call og16
+            ld de, $2B3
+            call cps
+            jp nc, o_anim
+            ld de, $2B2
+            ld a, $16
+            call os16
+            ld de, $1918
+            ld a, $12
+            call os16
+            ld hl, kc_emwt
+            call ksetp
+kc_emwt:    call o_anim
+            call kc_prm
+            cp 4
+            ret nz
+            ld hl, kc_emcr
+            jp ksetp
+; KnuxCutscn_EmCr: carried by Eggman (his place, a pixel lower)
+kc_emcr:    call kc_cpos
+            ld a, $16
+            call og16
+            dec hl
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            jp o_anim
+; Obj_CopySpeed: the creator's X and Y
+kc_cpos:    ld a, $08
+            call og16
+            ld a, l
+            or $12
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            inc l
+            inc l
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            push hl
+            ld a, $12
+            call os16
+            pop de
+            ld a, $16
+            jp os16
+
+; KnuxCutscn_Egg: the emerald made; KnuxCutscn_EgIn: at step 3 Eggman crashes in from above (the big shake, his
+; part, palettes $157 / $156, at X $1918 from Y $33F at 5 px a step down, sounds $7F and $8A)
+kc_egg:     ld hl, kc_em
+            call o_newa
+            ld hl, kc_egin
+            call ksetp
+kc_egin:    call kc_prm
+            cp 3
+            ret nz
+            ld hl, $1844
+            ld b, $3D
+            ld a, l
+            ld [bo_shp], a
+            ld a, h
+            ld [bo_shp + 1], a
+            ld a, b
+            ld [bo_shp + 2], a
+            ld hl, kc_pt
+            call o_newa
+            ld hl, $157
+            xor a
+            call o_pal
+            ld hl, $156
+            ld a, 1
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1FF6
+            ld a, $0E
+            call os16
+            ld de, $1918
+            ld a, $12
+            call os16
+            ld de, $33F
+            ld a, $16
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld de, -$500
+            ld a, $1C
+            call os16
+            ld hl, $7F
+            call snd_play
+            ld hl, $8A
+            call snd_play
+            ld hl, $0C89
+            ld b, $3A
+            call kscr
+            ld hl, kc_egfl
+            call ksetp
+; KnuxCutscn_EgFl: down to Y $2B3, then 30 steps
+kc_egfl:    call obj_addspd
+            ld a, $16
+            call og16
+            ld de, $2B4
+            call cps
+            jp nc, o_anim
+            ld de, $2B3
+            ld a, $16
+            call os16
+            ld e, $1E
+            ld a, $39
+            call os8
+            ld hl, kc_egld
+            call ksetp
+; KnuxCutscn_EgLd: then step 4, his laugh ($28), 60 steps
+kc_egld:    ld a, $39
+            call kdec
+            jp nz, o_anim
+            ld a, 4
+            ld [PL + $0D], a
+            ld hl, $28
+            call snd_play
+            ld hl, $0C93
+            ld b, $3A
+            call kscr
+            ld e, $3C
+            ld a, $39
+            call os8
+            ld hl, kc_egtk
+            call ksetp
+; KnuxCutscn_EgTk: then up at 5 px a step ($AD)
+kc_egtk:    call o_anim
+            ld a, $39
+            call kdec
+            ret nz
+            ld hl, $AD
+            call snd_play
+            ld de, $500
+            ld a, $1C
+            call os16
+            ld hl, kc_egup
+            jp ksetp
+; KnuxCutscn_EgUp: at Y $2F3 step 5; KnuxCutscn_EgU2: at Y $33F the quake's script, 30 steps
+kc_egup:    call obj_addspd
+            call o_anim
+            ld a, $16
+            call og16
+            ld de, $2F3
+            call cps
+            ret c
+            ld a, 5
+            ld [PL + $0D], a
+            ld hl, kc_egu2
+            jp ksetp
+kc_egu2:    call obj_addspd
+            call o_anim
+            ld a, $16
+            call og16
+            ld de, $33F
+            call cps
+            ret c
+            ld hl, $181A
+            ld b, $3D
+            call kscr
+            ld e, $1E
+            ld a, $39
+            call os8
+            ld hl, kc_egsh
+            jp ksetp
+; KnuxCutscn_EgSh: debris for 30 steps; KnuxCutscn_EgQk: step 6, the quake's sound $B6; KnuxCutscn_EgDb: debris
+kc_egsh:    call kc_dbad
+            call o_anim
+            ld a, $39
+            call kdec
+            ret nz
+            ld hl, kc_egqk
+            jp ksetp
+kc_egqk:    ld a, 6
+            ld [PL + $0D], a
+            ld hl, $B6
+            call snd_play
+            ld hl, kc_egdb
+            call ksetp
+kc_egdb:    call kc_dbad
+            jp o_anim
+; KnuxCutscn_DbAd: a piece of debris every 8 steps (GlobalTimer)
+kc_dbad:    ld a, [g_timer]
+            and 7
+            ret nz
+            ld hl, kc_db
+            jp o_newa
+; KnuxCutscn_DbIn: palette $131; one of two sprites (the RNG's sign), at screen X GetRandom($90) + 8, Y -8;
+; KnuxCutscn_DbFl: falling faster each step (screen Y down), gone below line $A0
+kc_db:      ld hl, $131
+            xor a
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $200A
+            ld a, $0E
+            call os16
+            call rng_next
+            ld de, $5036
+            bit 7, l
+            jr z, .s
+            ld de, $5048
+.s:         ld a, $18
+            call os16
+            call rng_next                   ; (HL x $90) >> 16 = (HL x 9) >> 12
+            ld b, h
+            ld c, l
+            ld e, 0
+            add hl, hl
+            rl e
+            add hl, hl
+            rl e
+            add hl, hl
+            rl e
+            add hl, bc
+            ld a, e
+            adc a, 0
+            swap a
+            ld e, a
+            ld a, h
+            swap a
+            and $0F
+            or e
+            add a, 8
+            ld e, a
+            ld d, 0
+            ld a, $12
+            call os16
+            ld de, -8
+            ld a, $16
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld a, $1C
+            call os16
+            ld hl, kc_dbfl
+            call ksetp
+kc_dbfl:    ld de, $80
+            ld a, $1C
+            call kadd16
+            call obj_addspd
+            ld a, $16
+            call og16
+            ld de, $A1
+            call cps
+            jr c, .d
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            jp obj_kill
+.d:         ld a, l                         ; (its place is the screen's)
+            ld [o_sy], a
+            ld a, h
+            ld [o_sy + 1], a
+            ld a, $12
+            call og16
+            ld a, l
+            ld [o_sx], a
+            ld a, h
+            ld [o_sx + 1], a
+            ld a, $18
+            call og16
+            ld d, h
+            ld e, l
+            jr kc_put
+; KnuxCutscn_PtIn: palette $12F, Eggman's priority and flags; KnuxCutscn_Pt: at his place, Spr_036B_54EC
+kc_pt:      ld hl, $12F
+            xor a
+            call o_pal
+            ld a, $08
+            call og16
+            ld a, l
+            or $0E
+            ld l, a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            inc l
+            inc l
+            inc l
+            inc l
+            ld a, [hl]                      ; (+14)
+            push af
+            ld a, $0E
+            call os16
+            pop af
+            ld e, a
+            ld a, $14
+            call os8
+            ld hl, kc_ptm
+            call ksetp
+kc_ptm:     call kc_cpos
+            call o_scr
+            ld de, $54EC
+kc_put:     push de
+            ld a, $27
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            pop de
+            jp o_putspr
+; KnuxCutscn_Shk (its script's command 09): the small shake
+ngp_3D1E5C: ld a, low($1E66)
+            ld [bo_shp], a
+            ld a, high($1E66)
+            ld [bo_shp + 1], a
+            ld a, $3D
+            ld [bo_shp + 2], a
+            ret
 
 ; ---- objKnuckles: the hits (Opts_BossHitCnt), his palettes, standing, the player's screen height $7B and the
 ; camera one way up, at his spot

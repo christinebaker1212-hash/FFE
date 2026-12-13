@@ -1388,7 +1388,16 @@ pal_add:    ld [pa_s], a
             inc de
             dec b
             jr nz, .g
-            call pal_near                   ; (none free: the loaded palette nearest in colour,
+            ld hl, pal_steal                ; (none free: in an arena one whose owners are far off screen,
+            ld a, OBJB                      ;   objs.s)
+            call far_call
+            jr nc, .nst
+            ld a, [pa_id]
+            ld l, a
+            ld a, [pa_id + 1]
+            ld h, a
+            jr .new
+.nst:       call pal_near                   ; (none free: the loaded palette nearest in colour,
             pop hl                          ;   borrowed: bit 7, so pal_rem leaves its owners alone)
 .bw:        or $80
             ld [hl], a
@@ -2696,6 +2705,9 @@ an_tf:      ds 1                            ; (do_anim .try: a kept case met wit
 
 section wram, $C6C0                 ; (after the $C640 section, to ospr.s's at $C6C8)
 pnc_ids:    ds 8                            ; (objs.s pal_nearc: pal_ids' ids when its answer was kept)
+
+section wram, $C1FE                 ; (the level's RAM, cleared at each load)
+hud_gone:   ds 1                            ; RemoveHUD (byte_67C6 = 0: the HUD object goes, objs.s)
 
 section wram, $C4CC                 ; (the level's RAM, cleared at each load)
 pnc_tab:    ds 3                            ; (objs.s pal_nearc: the id, the answer | $80; 0 none)
