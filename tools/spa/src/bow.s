@@ -120,6 +120,9 @@ bw_build:
             ld a, 1                         ; (the boss's data: banks 256 and up, until the step's end)
             ldh [cur_rbh], a
             ld [MBC5_BANKH], a
+            ld a, [D_GCF]                   ; (an arena of several colours: colour 0 as under the boss)
+            and a
+            call nz, bw_col0
             ; the list of the cells holding boss pixels at this offset (the block's pointer by sy), and
             ; their tiles into the buffer one after the other
             ld a, [bw_stb]
@@ -577,6 +580,109 @@ bw_clq:     ld a, [bw_ra]
             ret
 
 ; ROM bank A mapped (the interrupts map cur_rb back)
+; the boss palettes' colour 0: the main colour of the arena cell under the map's middle (D_GC: 32 colours,
+; then a byte per grid cell), when it changes (uploaded with the palettes: bo_v bit 1)
+bw_col0:    ld a, [D_W]
+            add a, a
+            add a, a
+            ld e, a
+            ld hl, bw_mx
+            ld bc, D_GX0
+            call .cl
+            ret c
+            ld hl, D_GW
+            cp [hl]
+            ret nc
+            push af
+            ld a, [D_H]
+            add a, a
+            add a, a
+            ld e, a
+            ld hl, bw_my
+            ld bc, D_GY0
+            call .cl
+            pop bc                          ; (B: the column)
+            ret c
+            ld hl, D_GH
+            cp [hl]
+            ret nc
+            ld c, a                         ; 64 + row * GW + column
+            ld a, [D_GW]
+            ld e, a
+            ld d, 0
+            ld hl, 64
+            inc c
+.ml:        dec c
+            jr z, .md
+            add hl, de
+            jr .ml
+.md:        ld e, b
+            add hl, de
+            ld a, [D_GC + 1]
+            ld e, a
+            ld a, [D_GC + 2]
+            ld d, a
+            add hl, de
+            ld a, [D_GC]
+            call bw_map
+            ld a, [hl]
+            ld hl, bw_c0i
+            cp [hl]
+            ret z
+            ld [hl], a
+            add a, a
+            add a, e
+            ld l, a
+            ld a, d
+            adc 0
+            ld h, a
+            ld a, [hl+]
+            ld [bw_c0], a
+            ld a, [hl]
+            ld [bw_c0 + 1], a
+            ld hl, BW_PC                    ; (boss.s bo_pcpy does the same after a copy)
+            ld a, [D_NP]
+            ld b, a
+            ld de, 7
+.w:         ld a, [bw_c0]
+            ld [hl+], a
+            ld a, [bw_c0 + 1]
+            ld [hl], a
+            add hl, de
+            dec b
+            jr nz, .w
+            ld hl, bo_v
+            set 1, [hl]
+            ret
+; [HL] + E, in cells, - [BC] -> A (carry: outside 0-255)
+.cl:        ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld d, 0
+            add hl, de
+            srl h
+            rr l
+            srl h
+            rr l
+            srl h
+            rr l
+            ld a, [bc]
+            ld e, a
+            inc bc
+            ld a, [bc]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ret c
+            and a
+            jr nz, .o
+            ld a, l
+            ret
+.o:         scf
+            ret
 bw_map:     ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
@@ -694,12 +800,9 @@ bw_vbl:     ldh a, [bo_flp]
             res 1, a
             ldh [bo_v], a
             ld a, [bw_pal]
-            ld hl, D_PAL
-            dec a
-            jr z, .pw
-            ld hl, D_DEAD
-            dec a
-            jr z, .pw
+            ld hl, BW_PC
+            cp 3
+            jr nz, .pw
             ld hl, BW_LP
 .pw:        ld a, [D_K]
             add a, a

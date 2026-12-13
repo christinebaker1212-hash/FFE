@@ -115,12 +115,17 @@ def star_posts(rom, lvlobjlist, index):
     return [out[k] for k in sorted(out)]
 
 
+TEST_POS = None                                 # (build.py --pos: level index, X, Y)
+
+
 class Card:
     def __init__(self, rom, L, index, lvlobjlist, lut):
         self.rom, self.L, self.index, self.lut = rom, L, index, lut
         lv = L.lv
         self.hgt = lv['size_y'] * 32
         start = (0xFF, 0x70, lv['start_y'] + 13, 0)
+        if TEST_POS and TEST_POS[0] == index:   # (test builds' --pos: the first level starts there)
+            start = (0xFF, TEST_POS[1], TEST_POS[2], 0)
         self.places = [start] + star_posts(rom, lvlobjlist, index)
         self.cams = [self.cam(p) for p in self.places]
 

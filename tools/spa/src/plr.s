@@ -4168,7 +4168,19 @@ p_tmo:      ld hl, $87
             ret
 
 ; collision; the camera stays (sub_39C9D9 returns while DeathMode is set)
-p_death:    call set_air
+p_death:    xor a                           ; (DoDeath: no body / attack box, no shield or invincibility,
+            ld hl, P_BODY                   ;  its timer 200)
+            ld b, 8
+.cb:        ld [hl+], a
+            dec b
+            jr nz, .cb
+            ld [P_INV + 1], a
+            ld a, 200
+            ld [P_INV], a
+            ld hl, P_FL
+            res 6, [hl]
+            res 5, [hl]
+            call set_air
             ld hl, ANI_DYING
             call set_ani
             xor a

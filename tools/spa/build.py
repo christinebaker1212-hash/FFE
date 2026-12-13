@@ -577,6 +577,10 @@ def _level_banks(rom, index, bank0):
         hdr[0xFC6:0xFC9] = put('gr')
         for j in range(d['NP']):
             hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
+        if 'gc' in bd:                               # (D_GC: the arena's main colours, D_GCF: on)
+            hdr[0xFC0:0xFC3] = put('gc')
+            hdr[0xFC3] = 1
+        hdr[0xFDB:0xFDB + d['NP']] = d['own']         # (D_OWN: each boss palette's NGPC slot)
         hdr[0xFE8:0xFEE] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'], d['GH']])
         banks[bank0] = hdr
     nk = 1000 + sum(1 for k in banks if k >= 1000)   # the title card's banks (card.py), after the boss's
@@ -1004,6 +1008,8 @@ def main():
                         if b[p + 2 + 10 * j] == 0x0C:
                             b[p + 2 + 10 * j + 6] = int(a[a.index('--monitem') + 1])
         rom.b = bytes(b)
+    if '--pos' in a:                                # (tests: the title card's camera at the start too)
+        card.TEST_POS = (first,) + tuple(int(v) for v in a[a.index('--pos') + 1].split(','))
     lb, hdr_banks, nxt, hb = {}, [], LVL_BANK0, BOSS_BANK0
     for i in (range(first, first + 1) if only else range(13)):
         b, info, nxt2, _, hb = level_banks(rom, i, nxt, hb)

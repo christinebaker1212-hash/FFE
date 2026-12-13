@@ -19,13 +19,15 @@ palettes are read from the user's ROM.
 from collections import Counter
 
 BOSSLIST = 0x3A0663 - 0x200000                  # BossObjPtrList (7 structures; 3 is Knuckles, no map)
-LEVEL_BOSS = {1: 0, 3: 1}                            # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
+LEVEL_BOSS = {1: 0, 3: 1, 5: 2}                            # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
 LVLOBJLIST = 0x19F796                           # LvlObjList (13 levels)
 TILE0 = 0x17C                                   # LoadBossTiles: the boss's tiles from VRAM tile $17C
 # the area round the boss's entry (level px, Y bottom-up) whose cells stay on the arena's palettes and
 # get the boss's arena tables: the camera's view during the fight (DoBossCam_X / Y) and every place the
 # boss's map can cover, with a margin
-AREA = {0: (-240, 240, -200, 300)}
+DYN_ARENA = {2}                                 # (bosses over an arena of several colours: the boss palettes'
+                                                # colour 0 follows the arena under the boss: bow.s bw_col0)
+AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32)}
 
 
 def rgb555(c12):
@@ -175,14 +177,25 @@ def boss_data(L, li, cell_id):
     keys = sorted(set(area.values()))
     num = {}
     ent = [bytearray() for _ in range(NP)]
+    dyn = bid in DYN_ARENA
+    major, gcols = {}, []
     for k in keys:
         pal = L.pals[L.cell_pal[k]]
         ix = L.gbc_index(k)
         cols = [[pal[i] for i in row] for row in ix]
         num[k] = len(num)
+        if dyn:                                 # (its main colour is the boss palettes' colour 0 when the boss is
+            m = Counter(c & 0xFFF for row in cols for c in row).most_common(1)[0][0]    # over it: the others nearest
+            major[k] = m                                                                 # of colours 1-3)
+            if m not in gcols:
+                gcols.append(m)
+            for P in range(NP):
+                ent[P] += gb_tile_rows([[0 if c & 0xFFF == m else min((1, 2, 3), key=lambda i: (dist(c, pals[P][i]), i))
+                                         for c in row] for row in cols])
+            continue
         for P in range(NP):
             ent[P] += gb_tile_rows([[min(range(4), key=lambda i: (dist(c, pals[P][i]), i)) for c in row] for row in cols])
-    assert len(num) <= 254
+    assert len(num) <= 254, len(num)
     for P in range(NP):
         out['ae%d' % P] = bytes(ent[P])
     plain = {k for k, n in num.items() if not any(any(ent[P][16 * n:16 * n + 16]) for P in range(NP))}
@@ -192,6 +205,15 @@ def boss_data(L, li, cell_id):
     assert GW <= 255 and GH <= 255
     out['gr'] = bytes((0xFE if area[(x, y)] in plain else num[area[(x, y)]]) if (x, y) in area else 0xFF
                       for y in range(gy0, gy0 + GH) for x in range(gx0, gx0 + GW))
+    if dyn:                                     # the main colours (RGB555, 32 at most) by grid cell (after them)
+        assert len(gcols) <= 32
+        tb = bytearray(64)
+        for n, c in enumerate(gcols):
+            v = rgb555(c)
+            tb[2 * n:2 * n + 2] = bytes([v & 255, v >> 8])
+        tb += bytes(gcols.index(major[area[(x, y)]]) if (x, y) in area else 0
+                    for y in range(gy0, gy0 + GH) for x in range(gx0, gx0 + GW))
+        out['gc'] = bytes(tb)
     # for each flip and sub-cell X offset a block (in one bank): 8 pointers (by the Y offset) to the
     # lists of the cells holding boss pixels, the lists, then the strips: for each boss palette, the
     # map's pixels as that palette's colour numbers by cell column (CW) and pixel row (SR: 8 rows of
@@ -265,7 +287,8 @@ def boss_data(L, li, cell_id):
             v = rgb555(c)
             pb += bytes([v & 255, v >> 8])
     out['dir'] = dict(W=W, H=H, CW=CW, CH=CH, A=b.ax, C=b.cy, K=K, NP=NP, SR=SR, pals=bytes(pb),
-                      nl=len(lines), nae=len(num), bid=bid, nmax=nmax, gx0=gx0, gy0=gy0, GW=GW, GH=GH)
+                      nl=len(lines), nae=len(num), bid=bid, nmax=nmax, gx0=gx0, gy0=gy0, GW=GW, GH=GH,
+                      own=bytes(16 + l for l in plines))
     return out
 
 
