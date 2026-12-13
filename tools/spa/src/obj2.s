@@ -1397,8 +1397,9 @@ pal_add:    ld [pa_s], a
             ld a, [pa_id + 1]
             ld h, a
             jr .new
-.nst:       call pal_near                   ; (none free: the loaded palette nearest in colour,
-            pop hl                          ;   borrowed: bit 7, so pal_rem leaves its owners alone)
+.nst:       call pal_near                   ; (none free: the loaded palette nearest in colour, borrowed:
+            call pal_cnt                    ;   bit 7; counted, so the slot is not given to another id while
+            pop hl                          ;   the borrower shows it: its colours changed under it at speed)
 .bw:        or $80
             ld [hl], a
             ld c, a
@@ -1443,6 +1444,24 @@ pal_add:    ld [pa_s], a
             ldh a, [oz + 1]
             ld h, a
             ld [hl], c
+            ret
+; a borrower of slot A (bit 7 ignored) counted in the slot's count when it is one of the objects' (4-7); A kept
+pal_cnt:    push af
+            and $7F
+            sub 4
+            jr c, .x
+            ld c, a
+            add a, a
+            add a, c
+            add a, low(pal_ids) + 2
+            ld e, a
+            ld a, high(pal_ids)
+            adc 0
+            ld d, a
+            ld a, [de]
+            inc a
+            ld [de], a
+.x:         pop af
             ret
 ; the loaded palette (GBC OBJ 4-7) nearest to palette id pa_id -> A: the sum over its 3 colours of the
 ; RGB555 components' differences, least
@@ -1490,10 +1509,9 @@ pal_rem:    ld c, a
             ld [hl], $FF
             cp $FF
             ret z
+            and $7F                         ; (owners and borrowers both counted; Sonic's 0-3 never)
             sub 4
             ret c
-            cp 4                            ; (a borrowed one, bit 7: not ours to give back)
-            ret nc
             ld c, a
             add a, a
             add a, c

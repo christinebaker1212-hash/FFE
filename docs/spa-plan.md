@@ -920,7 +920,13 @@ checked off with what was done.
    starts path type 2 (PathMove_InitRl): the port's `p_path` ran its set-up and returned without switching to the
    path's run state, so every step put Sonic back at the path's first point. Now set-up then `.loop` (PathMove_Exec
    from the next step), as PathMove_Init does for every type.
-2. [ ] Palettes changing / corrupted when moving fast (palette borrowing, row colours, cache slots).
+2. [x] Palettes changing / corrupted when moving fast. The Color has 4 sprite palettes for the objects (the NGPC 16):
+   with all 4 taken, a newcomer borrows the loaded palette nearest in colour, but the borrower was not counted, so
+   when the slot's owners left it went to the next new object and the borrower showed that object's colours (at
+   speed objects come and go every few steps). Borrowers are now counted in the slot's count (obj2.s `pal_cnt`,
+   `pal_rem`; objs.s `pal_steal` / `pal_mkf` count the references they move). New check `test/palchk.py` (every
+   frame of the lag bot's minute on all 13 levels: an id changing under an object, counts against references): the
+   build before had 1-3 changes on NSI 1-2, SP 2 and LU 1 and counts below the references on 11 levels; now 0 / 0.
 3. [ ] Bosses' graphical errors: Cosmic Casino's stale-class boxes when the Eggmobile moves sideways (and lag 29
    on a fixed fight), Sky Chase's red blocks beside the plane and grey / white boxes, the others checked again.
 4. [ ] The Room menu cannot be left.

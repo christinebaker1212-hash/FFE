@@ -2770,12 +2770,14 @@ pal_mkf:    ld h, d
             cp d
             jr nz, .o2
             ld [hl], e
+            call .oc
 .o2:        inc l
             ld a, [hl]
             and $7F
             cp d
             jr nz, .o3
             ld [hl], e
+            call .oc
 .o3:        ld a, l
             add a, $80 - 2
             ld l, a
@@ -2792,6 +2794,11 @@ pal_mkf:    ld h, d
             adc 0
             ld h, a
             ld [hl], 0
+            ret
+.oc:        push de                         ; (a moved reference counted in its new slot E)
+            ld a, e
+            call pal_cnt
+            pop de
             ret
 
 ; pal_add's last resort (obj2.s): with the camera's limits on (an arena: the camera stays there), a slot whose owners
@@ -2850,8 +2857,9 @@ pal_steal:  ld a, [lim_en]
             ret z
             scf
             ret
-.take:      ld hl, OBJS + $26               ; its owners: borrowers (+26 the default, +27 / +28 the slots)
-            ld b, NOBJ
+.take:      ld hl, OBJS + $26               ; its owners: borrowers (+26 the default, +27 / +28 the slots,
+            ld b, NOBJ                      ;   counted in E: they stay in the slot's count)
+            ld e, 0
 .t:         ld a, [hl]
             cp c
             jr nz, .t1
@@ -2861,11 +2869,13 @@ pal_steal:  ld a, [lim_en]
             cp c
             jr nz, .t2
             set 7, [hl]
+            inc e
 .t2:        inc l
             ld a, [hl]
             cp c
             jr nz, .t3
             set 7, [hl]
+            inc e
 .t3:        ld a, l
             add a, $80 - 2
             ld l, a
@@ -2875,16 +2885,17 @@ pal_steal:  ld a, [lim_en]
             jr nz, .t
             ld a, c
             sub 4
-            ld e, a
+            ld d, a
             add a, a
-            add a, e
+            add a, d
             add a, low(pal_ids) + 2
-            ld e, a
+            ld l, a
             ld a, high(pal_ids)
             adc a, 0
-            ld d, a
-            xor a
-            ld [de], a
+            ld h, a
+            ld [hl], e
+            ld d, h
+            ld e, l
             scf
             ret
 ; object HL far off the view? (carry; X under 256: an object in screen places, only with ps_hud set)
