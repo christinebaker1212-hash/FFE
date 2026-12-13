@@ -693,7 +693,8 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   pictures were shifted); proj_ang's X speed was clobbered (og8 reads into HL: the Buzzers' shots too); the
   capsule held two palette slots while far off screen (now only within 64 px of the screen).
 - The shot (B1 shot, AniScr_3A1FD5 switches palettes every 2 steps through the script): native (objs.s b1_sang),
-  the palettes held for its life, the frames chosen by step: the fight's lag went from ~35 frames to 0.
+  the palettes held for its life, the frames chosen by step: the fight's lag went from ~35 frames to 2 on the test
+  route (2 steps where heavy object steps meet the overlay build: still to do).
 - Object palettes when the 4 shared GBC palettes are full (obj2.s pal_add -> pal_near -> objs.s pal_nearc /
   pal_near2): the nearest loaded palette is borrowed, Sonic's 4 palettes included (son_pals, from the ROM at build
   time); black against a colour (or a colour against black) counts 4 times (outlines); the colour distance read

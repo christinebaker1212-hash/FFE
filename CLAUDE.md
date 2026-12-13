@@ -274,7 +274,7 @@ work remaining, scope and plan. Commit and push it with the work.
   Then (2026-12-13): boss 1, Secret Plant (Eggmobile, swinging platforms, shots, hit, defeat, escape, capsule), its
   state identical to the NGPC's step for step; both bosses' maps were read an entry early (fixed); palette borrowing
   with Sonic's palettes, outlines weighted and green read whole (the NSI hammer red again); the shot native (lag ~35
-  -> 0 in the fight). Lag 0 / VRAM 0 on all 13 levels' bot minutes. Details: docs/spa-plan.md "The bosses".
+  -> 2 on the fight route; still to do). Lag 0 / VRAM 0 on all 13 levels' bot minutes. Details: docs/spa-plan.md "The bosses".
   Next: bosses 2-6, then the 1:1 audit.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
