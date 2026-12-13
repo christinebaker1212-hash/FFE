@@ -468,10 +468,33 @@ class Level:
     def _near(self, c, pal):
         return min(range(len(pal)), key=lambda i: (dist(c, pal[i]), i))
 
+    def pal_of(self, key):
+        """the colours the cell is drawn with (its palette, or the palette swapped in where it shows: pal_merge)"""
+        return getattr(self, 'pal_over', {}).get(key) or self.pals[self.cell_pal[key]]
+
+    def pal_merge(self, src, dst):
+        """palette src's cells onto palette dst (after priority()): where they show, dst holds src's colours
+        (a palette swapped by the camera's place: build.py, bgc.s); the palettes after src move down one"""
+        assert src > dst and len(self.pals[src]) == len(self.pals[dst]) == 4
+        self.pal_over = getattr(self, 'pal_over', {})
+        alt = self.pals[src]
+        moved = [k for k, p in self.cell_pal.items() if p == src]
+        assert not any(self.prio.get(k) for k in moved) or (src in self.dup) == (dst in self.dup)
+        for k, p in list(self.cell_pal.items()):
+            if p == src:
+                self.cell_pal[k] = dst
+                self.pal_over[k] = alt
+            elif p > src:
+                self.cell_pal[k] = p - 1
+        del self.pals[src]
+        self.dup = {(i - 1 if i > src else i): v for i, v in self.dup.items() if i != src}
+        self.pal_alt = (dst, alt, moved)
+        return self
+
     def gbc_index(self, key):
         """the cell's 8 x 8 palette indices (0-3)"""
         p = self.cell_pal[key]
-        pal = self.pals[p]
+        pal = Level.pal_of(self, key)          # (also screens.py's _Bg)
         pr = getattr(self, 'prio', {}).get(key, False)
         out = []
         for y, row in enumerate(self.cells[key]):
@@ -514,10 +537,10 @@ class Level:
 
     def gbc_cell(self, key):
         """the cell as the GBC shows it: each colour the nearest of its palette's"""
-        pal = self.pals[self.cell_pal[key]]
+        pal = Level.pal_of(self, key)
         return [[pal[i] for i in row] for row in self.gbc_index(key)]
 
     def stats(self):
-        exact = sum(1 for k, s in self.colsets.items() if s <= set(self.pals[self.cell_pal[k]]))
+        exact = sum(1 for k, s in self.colsets.items() if s <= set(self.pal_of(k)))
         return dict(cells=len(self.cells), palettes=len(self.pals), exact=exact,
                     remapped=len(self.cells) - exact)

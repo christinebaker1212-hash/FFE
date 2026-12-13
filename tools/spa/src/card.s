@@ -765,10 +765,25 @@ gc_wait1:   call gc_bgm
             ld a, low(p_stop)
             ld [hl+], a
             ld [hl], high(p_stop)
-            ld hl, hud_load                 ; the HUD (as the original's: made here, hidden until the play; its
+            ld a, [cur_level]               ; (Sky Chase: waiting for the plane, plr.s p_scwt0)
+            add a, LVL_BASE
+            cp 8
+            jr nz, .nw
+            ld hl, P_STATE
+            ld a, low(p_scwt0)
+            ld [hl+], a
+            ld [hl], high(p_scwt0)
+.nw:        ld hl, hud_load                 ; the HUD (as the original's: made here, hidden until the play; its
             ld a, OBJB                      ;   frames loaded meanwhile)
             call obj_new
-            ld hl, gc_wait2
+            ld a, [cur_level]               ; Sky Chase: Tails's plane (tails.s)
+            add a, LVL_BASE
+            cp 8
+            jr nz, .np
+            ld hl, tp_init
+            ld a, OBJ2B
+            call obj_new
+.np:        ld hl, gc_wait2
             ld a, CARDB
             jp obj_setprg
 ; Game_FadeInPal / Game_InitCam: the fade a state a step; the card gone: the play

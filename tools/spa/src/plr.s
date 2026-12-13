@@ -251,10 +251,10 @@ ride_move:  ld a, [P_40]
             sbc h
             ld h, a
             jr y_addnz
-.y1:        ld a, 1
-            ldh [rSVBK], a
+.y1:        ld a, 1                         ; (an object of the player's depth, Sky Chase's plane: X + 1 a step,
+            ldh [rSVBK], a                  ;   SpeedX $100 through Obj_AddSpeedX)
             ld hl, 1
-            jr y_addnz
+            jr x_addnz
 ; sub_3993CE: the platform under the feet (Y - (h + 8), X +/- w): kept in +40 with its position
 ride_chk:   ld a, [P_HH]
             add a, 8
@@ -4286,6 +4286,75 @@ p_kxwait:   call setup_ani
             ld hl, p_stop
             jp set_state
 
+; ---- Sky Chase's start (Plr_InitRout on level 8, Plr_WaitReady; card.s sets it): the waiting script, held in the
+; air (Tails's plane places him: tails.s) until byte_6714 (the plane in: the player's Signal), then Plr_Stop
+p_scwt0:    ld hl, ANI_WAITSTART
+            call set_ani
+            ld hl, p_scwt
+            call set_state
+p_scwt:     ld a, [b6714]
+            and a
+            jp z, setup_ani
+            ld hl, p_stop
+            call set_state
+            jp p_stop
+
+; ---- Sky Chase's end (player_scenes.c; tails.s sets them): Plr_PlnStand once the chase is over and the player
+; is on the plane: its waiting script, the standing box, on the ground facing right; Plr_PlnMoveToX: a pixel a
+; step toward screen X $20, standing on the plane (Plr_StandColl, Plr_ProbeGround, DoPlrMainAction)
+p_plnstd:   ld hl, ANI_WAITSTART
+            call set_ani
+            call hb_unroll
+            ld hl, P_FL
+            res 1, [hl]
+            ld hl, P_SF
+            res 7, [hl]
+            ld hl, p_plnmv
+            call set_state
+p_plnmv:    ld a, [cam_x]
+            ld c, a
+            ld a, [P_X]
+            sub c
+            ld c, a
+            ld a, [cam_x + 1]
+            ld b, a
+            ld a, [P_X + 1]
+            sbc b
+            jr nz, .hi
+            ld a, c
+            cp $20
+            jr z, .m0
+            jr c, .p
+.n:         ld de, -1
+            jr .m
+.hi:        bit 7, a
+            jr z, .n
+.p:         ld de, 1
+.m:         ld hl, P_X
+            ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl], a
+.m0:        call stand_full
+            call no_ground
+            jp setup_ani
+; Plr_PlnJumpOff (at the plane's end height): high into the air with the jump sound, the pad locked 25 steps
+p_plnjmp:   ld hl, $85
+            call snd_play
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld [P_YSP], a
+            ld a, $09
+            ld [P_YSP + 1], a
+            ld hl, ANI_JUMP
+            call set_ani
+            ld a, $19
+            ld [P_HURT], a
+            jp p_leave
+
 ; Plr_ActClear (Game_ClearPose, from plr_frame): the Act Clear pose, facing left when more than $50 px from
 ; the screen's left edge; then Plr_ActClrIdle: only DoPlrMainAction (the animation, the camera)
 p_actclr:   call hb_unroll
@@ -4447,6 +4516,15 @@ cam_follow: ld a, [death]
             or [hl]
             ret nz
             call plr_lock
+            ld a, [cur_level]               ; (Sky Chase: the camera a pixel right a step, CamFollowPlrX)
+            add a, LVL_BASE
+            cp 8
+            jr nz, cam_fol0
+            ld hl, cam_x
+            inc [hl]
+            jr nz, cam_fol0
+            inc hl
+            inc [hl]
 cam_fol0:                                   ; (the level's start: the camera placed, no lock yet)
             ld a, [cam_x]                   ; (the camera before: one way, CamFollowPlrX / Y)
             ld [ow_cx], a
@@ -4456,7 +4534,17 @@ cam_fol0:                                   ; (the level's start: the camera pla
             ld [ow_cy], a
             ld a, [cam_y + 1]
             ld [ow_cy + 1], a
-            ld b, $30
+            ld a, [cur_level]               ; (Sky Chase: the camera moved above, the player's X left alone;
+            add a, LVL_BASE                 ;   then the Y as everywhere: CamFollowPlrX)
+            cp 8
+            jr nz, .nsc
+            ld a, [cam_x]
+            ld c, a
+            ld a, [P_X]
+            sub c
+            ld [scr_x], a
+            jr .cy
+.nsc:       ld b, $30
             ld a, [P_SF]
             bit 7, a
             jr z, .t
@@ -4485,7 +4573,7 @@ cam_fol0:                                   ; (the level's start: the camera pla
             ld a, [P_X + 1]
             sbc 0
             ld [cam_x + 1], a
-            ld a, [lv_h]                    ; cam_y = (height - 1 - Y) - (3 when small) - screen y
+.cy:        ld a, [lv_h]                    ; cam_y = (height - 1 - Y) - (3 when small) - screen y
             ld l, a
             ld a, [lv_h + 1]
             ld h, a

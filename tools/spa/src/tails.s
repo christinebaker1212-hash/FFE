@@ -1,0 +1,771 @@
+section bank OBJ2B, knux_end
+; ---- Sky Chase: Tails's plane (zone_sky_chase.c: TlsPln_SCInit .. TlsPln_FlyOff), our own code from what the
+; original's does. The plane's tile map (the NGPC's scroll plane 1) is drawn into the background by the boss
+; compositor (boss.s, bow.s: the level's whole map is its arena, colour 0 follows the sky under it), its
+; propeller as the map's frames 0-2 (bw_flip bits 1-2); Tails is a sprite. +3C the dip, +3E its target (the
+; original's unk_3C / unk_3E); +3A the compositor's "shown" byte (bo_cam), +3B set until the compositor starts.
+
+TP_BOX     = $3DDC9E                ; HbBdy_3DDC9E: the plane's body box
+TP_SPR     = $610C                  ; Spr_03BD_610C: Tails in his seat
+TP_PAL     = $20D
+
+tsetp:      ld a, OBJ2B
+            jp obj_setprg
+; the object's word at A -> HL; DE kept
+tg16:       push de
+            call og16
+            pop de
+            ret
+; the object's word at A = HL
+ts16:       ld d, h
+            ld e, l
+            jp os16
+
+; ---- TlsPln_SCInit: Tails's palette, the sprite's flags, Y under the player's feet
+tp_init:    ld hl, TP_PAL
+            xor a
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld a, [PL + $0A]                ; (the player's depth: both made by the game object on the NGPC,
+            ld e, a                         ;   so the player stands on it moved a pixel a step, plr.s ride_move)
+            ld a, $0A
+            call os8
+            ld a, [P_HH]
+            ld c, a
+            ld a, [P_Y]
+            sub c
+            ld e, a
+            ld a, [P_Y + 1]
+            sbc 0
+            ld d, a
+            ld a, $16
+            call os16
+            ld hl, tp_wait
+            call tsetp
+; TlsPln_SCWait: the plane and the player held 24 px left of the screen until the level's state is 1 (the card
+; gone); then the box, the dip, the compositor (its palettes: SetPaletteList), the player's place, shown
+tp_wait:    ld a, [cam_x]                   ; (GetCameraPos: the step before's camera, a pixel left of this one in
+            sub $19                         ;   Sky Chase; the port's is held behind the card: card.py SC_CAM)
+            ld e, a
+            ld a, [cam_x + 1]
+            sbc 0
+            ld d, a
+            ld a, $12
+            call os16
+            ld a, e
+            ld [P_X], a
+            ld a, d
+            ld [P_X + 1], a
+            ld a, [lvl_state]               ; (the port's 0: the play; 2 while the card shows)
+            and a
+            ret nz
+            ld hl, TP_BOX & $FFFF
+            ld b, TP_BOX >> 16
+            ld a, $2E
+            call cc_set3
+            ld de, 0
+            ld a, $3C
+            call os16
+            ld de, 0
+            ld a, $3E
+            call os16
+            ld e, $20
+            ld a, $3A
+            call os8
+            ld e, 1                         ; (the compositor started once the card's V-Blank routine has
+            ld a, $3B                       ;   given the level's interrupts back: tp_show)
+            call os8
+            call tp_ppos
+            call tp_show
+            ld hl, tp_fly
+            jp tsetp
+; the player's position -> +12, +16
+tp_ppos:    ld a, [P_X]
+            ld e, a
+            ld a, [P_X + 1]
+            ld d, a
+            ld a, $12
+            call os16
+tp_py:      ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            ld a, $16
+            jp os16
+; the player's X -> +12
+tp_px:      ld a, [P_X]
+            ld e, a
+            ld a, [P_X + 1]
+            ld d, a
+            ld a, $12
+            jp os16
+
+; ---- TlsPln_FlyIn (after TlsPln_LoadTls): in from the left with the player on it, 3 px a step, until 48 px into
+; the screen; then the chase (byte_6714 set)
+tp_fly:     call tp_lim
+            ld de, 3
+            ld a, $12
+            call kadd16
+            ld a, e
+            ld [P_X], a
+            ld l, a
+            ld a, d
+            ld [P_X + 1], a
+            ld h, a
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, $30
+            call cps
+            push af
+            ld de, -20
+            ld a, $3C
+            call os16
+            call tp_sol
+            pop af
+            ret c
+            ld a, 1
+            ld [b6714], a
+            ld hl, tp_chase
+            jp tsetp
+
+; ---- TlsPln_Chase: the plane follows the player across, keeps near below him, dips under him and is flown
+; up and down while he stands; at X $E00 the chase's end
+tp_chase:   ld de, 0
+            ld a, $3E
+            call os16
+            call tp_px
+            call tp_near
+            call tp_lim
+            ld a, [P_FL]
+            bit 1, a
+            call z, tp_steer
+            call tp_dip
+            call tp_sol
+            ld a, $12
+            call tg16
+            ld de, $E00
+            call cps
+            ret c
+            ld hl, tp_chk
+            jp tsetp
+; TlsPln_ChkStand: once the player has landed, his standing state on the plane (Plr_PlnStand)
+tp_chk:     ld a, [P_FL]
+            bit 1, a
+            jr nz, tp_end
+            ld hl, p_plnstd
+            ld a, l
+            ld [P_STATE], a
+            ld a, h
+            ld [P_STATE + 1], a
+            ld hl, tp_end
+            call tsetp
+; TlsPln_ToEnd: carried to the height $E8 a pixel a step; at X $EC0 the camera's Y held where it is (its Y
+; limits both at the camera's Y, the X limits kept) and the player jumps off (Plr_PlnJumpOff)
+tp_end:     call tp_px
+            call tp_lim
+            ld a, $16
+            call tg16
+            ld de, $E8
+            call cps
+            ld de, 0
+            jr z, .s
+            ld de, 1
+            jr c, .s
+            ld de, -1
+.s:         ld a, $16
+            call kadd16
+            call tp_dip
+            call tp_sol
+            ld a, $12
+            call tg16
+            ld de, $EC0
+            call cps
+            ret c
+            call cam_ny
+            ld a, l
+            ld [lim_y0], a
+            ld [lim_y1], a
+            ld a, h
+            ld [lim_y0 + 1], a
+            ld [lim_y1 + 1], a
+            ld hl, lim_en
+            set 1, [hl]
+            ld hl, p_plnjmp
+            ld a, l
+            ld [P_STATE], a
+            ld a, h
+            ld [P_STATE + 1], a
+            ld hl, tp_off
+            jp tsetp
+; TlsPln_FlyOff: off to the right at 5 px a step; once 208 px into the screen the map and its palettes gone
+tp_off:     ld de, $500
+            ld a, $1A
+            call os16
+            call obj_addx
+            call tp_lim
+            call tp_dip
+            call o_scr
+            ld a, [o_sx]
+            ld l, a
+            ld a, [o_sx + 1]
+            ld h, a
+            ld de, $D0
+            call cps
+            ret c
+            ld hl, bo_off
+            ld a, BOSSB
+            call far_call
+            jp obj_kill
+
+; ---- TlsPln_Dip: the dip eased toward its target by at most 2 px a step, the plane moved with it
+tp_dip:     ld a, $3C
+            call tg16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call tg16
+            ld a, l
+            sub e
+            ld e, a
+            ld a, h
+            sbc d
+            ld d, a                         ; DE = target - dip
+            ld h, d
+            ld l, e
+            push de
+            ld de, -2
+            call cps
+            pop de
+            jr nc, .a
+            ld de, -2
+.a:         ld h, d
+            ld l, e
+            push de
+            ld de, 3
+            call cps
+            pop de
+            jr c, .b
+            ld de, 2
+.b:         push de
+            ld a, $3C
+            call kadd16
+            pop de
+            ld a, $16
+            jp kadd16
+; TlsPln_KeepNear: raised when the player is more than 100 px above it
+tp_near:    ld a, $16
+            call tg16
+            ld a, [P_Y]
+            sub l
+            ld l, a
+            ld a, [P_Y + 1]
+            sbc h
+            ld h, a
+            push hl
+            ld de, 101
+            call cps
+            pop hl
+            ret c
+            ld de, -100
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            jp kadd16
+; TlsPln_Steer (the player on the ground): not on the plane, X += 1/256 (Obj_AddSpeedX); on it, the dip's
+; target -20, up / down on the pad fly it up / down 2.5 px a step, no lower than $58
+tp_steer:   call cc_on
+            jr c, .on
+            ld de, 1
+            ld a, $1A
+            call os16
+            jp obj_addx
+.on:        ld de, -20
+            ld a, $3E
+            call os16
+            ld a, [jhold]
+            ld de, $280
+            bit 0, a
+            jr nz, .m
+            bit 1, a
+            ret z
+            ld de, -$280
+.m:         ld a, $1C
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            call obj_addspd
+            ld a, $16
+            call tg16
+            ld de, $58
+            call cps
+            ret nc
+            ld hl, $58
+            ld a, $16
+            jp ts16
+; DoYLimit240
+tp_ylim:    ld a, $16
+            call tg16
+            ld de, $F1
+            call cps
+            ret c
+            ld hl, $F0
+            ld a, $16
+            jp ts16
+; TlsPln_Solid: within its height, solid on top for the player (its box 13 px below the position)
+tp_sol:     call tp_ylim
+            ld de, -13
+            ld a, $16
+            call kadd16
+            ld a, 1
+            call pb_add
+            ld de, 13
+            ld a, $16
+            jp kadd16
+; TlsPln_LimDraw: the height limit, then shown (the propeller's frame with it)
+tp_lim:     call tp_ylim
+; TlsPln_Show: the compositor's map at the plane (SetCameraLock A $30, C 2: the build's), the propeller's frame
+; for GlobalTimer (Propl_TMapList: frames 0, 0, 1, 2), Tails's sprite
+tp_show:    ld a, $3B
+            call og8
+            and a
+            jr z, .cam
+            ldh a, [bo_v]                   ; (card.s: the card's V-Blank hook goes with bo_v at 0)
+            and a
+            jr nz, .spr
+            ld e, a
+            ld a, $3B
+            call os8
+            ld hl, bo_init                  ; (its map placed as +3A says: bo_cam)
+            ld a, BOSSB
+            call far_call
+            jr .frm
+.cam:       ld hl, bo_cam
+            ld a, BOSSB
+            call far_call
+.frm:
+            ld a, [g_timer]
+            and 3
+            jr z, .f
+            dec a
+.f:         add a, a
+            ld b, a
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [bw_flip]
+            and 1
+            or b
+            ld [bw_flip], a
+            ld a, 4
+            ldh [rSVBK], a
+.spr:       call o_scr
+            ld a, $27
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            ld de, TP_SPR
+            jp o_putspr
+; ---- Sky Chase's flying badniks (badniks.c Obj65_* Nebula, Obj66_* Balkiry, DoFlyBadnikFrm, SetObjScrX) and its
+; ring (zone_sky_chase.c Obj67_*). +40 / +41 the margins off the screen (Obj_ChkOffScrn), +3E the screen X
+; (SetObjScrX), +42 the Nebula's bomb dropped / the Balkiry's speed-up (word), +44 the Balkiry's kind
+SCRINGS    = $3E291E                ; RingSprFrmList: the ring's 4 frames
+SCRINGBOX  = $3E29DE                ; HbBdy_3E29DE
+BLKDIVE    = $3E2D4A                ; AniScr_3E2D4A: the Balkiry attacking
+; SetObjScrX: +3E = the object's X on the screen
+sc_scrx:    call o_scr
+            ld a, [o_sx]
+            ld e, a
+            ld a, [o_sx + 1]
+            ld d, a
+            ld a, $3E
+            jp os16
+; Obj_ChkOffScrn with the margins A (x), C (y) (ChkPosOffScrn: the step before's camera): carry when off
+sc_off:     ld b, a
+            push bc
+            ld a, $12                       ; X - camera + margin >= 2 margin + 160 (unsigned): off
+            call og16
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            pop bc
+            push bc
+            ld c, b
+            call .d
+            pop bc
+            ret c
+            ld a, $16
+            call og16
+            ld a, [ncam_y]
+            ld e, a
+            ld a, [ncam_y + 1]
+            ld d, a
+            ld b, $98                       ; (Y: 2 margin + 152)
+            jr .d2
+.d:         ld b, $A0                       ; (X: 2 margin + 160)
+.d2:        ld a, l                         ; HL - DE + C (16 bits) vs 2 C + B
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld e, c
+            ld d, 0
+            add hl, de
+            ld a, c
+            add a, a
+            ld e, a
+            ld a, 0
+            adc a, 0
+            ld d, a
+            ld a, e
+            add a, b
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            ld a, l                         ; carry: HL >= DE (unsigned)
+            sub e
+            ld a, h
+            sbc d
+            ccf
+            ret
+; Obj_OffScrnLeft: carry when out of the objects' range or 40 px or more left of the screen
+sc_offl:    call obj_blk
+            ret c
+            ld a, $12
+            call og16
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, $28
+            add hl, de
+            bit 7, h
+            scf
+            ret nz
+            and a
+            ret
+; gone: its level slot, its palettes (KilledObjState)
+sc_gone:    call obj_deact_gone
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            jp obj_kill
+; DoFlyBadnikFrm
+sc_frm:     ld a, $41
+            call og8
+            ld c, a
+            ld a, $40
+            call og8
+            call sc_off
+            jr c, .left
+            call o_anim
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .h
+            call o_atkby
+            jp c, badnik_destroy
+.h:         ld a, $32
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            call nz, o_hurt
+.left:      call sc_offl
+            ret nc
+            jr sc_gone
+; HL = the player's X - the object's X + DE
+sc_pdx:     push de
+            ld a, $12
+            call og16
+            ld a, [P_X]
+            sub l
+            ld l, a
+            ld a, [P_X + 1]
+            sbc h
+            ld h, a
+            pop de
+            add hl, de
+            ret
+
+; ---- Obj65: the Nebula
+ngp_3E22CA: ld hl, $89
+            ld a, 1
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1F9C
+            ld a, $0E
+            call os16
+            ld e, 0
+            ld a, $42
+            call os8
+            ld e, $0B
+            ld a, $40
+            call os8
+            ld a, $41
+            call os8
+            ld hl, .wait
+            call tsetp
+.wait:      ld a, $16                       ; Obj65_WaitPlr: the player level with or above it (PosY <= the
+            call og16                       ;   player's, unsigned) within 64 px across: floats up
+            ld a, [P_Y]
+            sub l
+            ld a, [P_Y + 1]
+            sbc h
+            jr c, .bomb
+            ld de, $41
+            call sc_pdx
+            ld de, -$82
+            add hl, de
+            jr c, .bomb
+            ld de, $180
+            ld a, $1C
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld hl, .float
+            call tsetp
+.float:     call sc_scrx                    ; Obj65_Float: rises slower each step, then sinks at up to 1.5 px
+            ld de, -4
+            ld a, $1C
+            call kadd16
+            bit 7, d                        ; (D:E < -$180: -$180)
+            jr z, .f1
+            ld a, e
+            sub low(-$180)
+            ld a, d
+            sbc high(-$180)
+            jr nc, .f1
+            ld de, -$180
+            ld a, $1C
+            call os16
+.f1:        call obj_addspd
+.bomb:      ld a, $42                       ; Obj65_ChkBomb: once, on the screen and the player within 28 px
+            call og8
+            and a
+            jp nz, sc_frm
+            call o_scr
+            ld a, [o_sy + 1]
+            and a
+            jp nz, sc_frm
+            ld a, [o_sy]
+            cp $98
+            jp nc, sc_frm
+            ld de, $1C
+            call sc_pdx
+            ld a, h
+            and a
+            jp nz, sc_frm
+            ld a, l
+            cp $38
+            jp nc, sc_frm
+            ld hl, nb_drop                  ; (the bomb: objs.s)
+            ld a, OBJB
+            call far_call
+            ld e, 1
+            ld a, $42
+            call os8
+            ld hl, $BC
+            call snd_play
+            jp sc_frm
+
+; ---- Obj66: the Balkiry (entry +6: its kind)
+ngp_3E2B9E: ld hl, $C1
+            ld a, 1
+            call o_pal
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $1F9C
+            ld a, $0E
+            call os16
+            ld de, 0
+            ld a, $1C
+            call os16
+            ld a, $42
+            call os16
+            ld de, -$100
+            ld a, $1A
+            call os16
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $44
+            call os8
+            ld e, $14
+            ld a, $40
+            call os8
+            ld e, $0C
+            ld a, $41
+            call os8
+            ld hl, .wait
+            call tsetp
+.wait:      call o_scr                      ; Obj66_WaitScr: under 180 px from the screen's left: flies (next step)
+            ld a, [o_sx + 1]
+            and a
+            ret nz
+            ld a, [o_sx]
+            cp $B4
+            ret nc
+            ld hl, .fly
+            jp tsetp
+.fly:       call sc_scrx                    ; Obj66_Fly: speeding up by +42 to at most 3 px a step
+            ld a, $42
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $1A
+            call kadd16
+            bit 7, d
+            jr z, .f1
+            ld a, e                         ; (D:E <= -$300: -$300)
+            sub low(-$2FF)
+            ld a, d
+            sbc high(-$2FF)
+            jr nc, .f1
+            ld de, -$300
+            ld a, $1A
+            call os16
+.f1:        call obj_addspd
+            ld a, $44
+            call og8
+            cp 4
+            jp nc, sc_frm
+            ld b, a
+            ld a, $3E                       ; (all kinds: under 136 px from the screen's left)
+            call og8
+            cp $88
+            jp nc, sc_frm
+            ld de, $FF80
+            ld a, $42
+            call os16
+            ld e, 4
+            ld a, $44
+            call os8
+            ld a, b
+            and a
+            jp z, sc_frm                    ; Obj66_Dash
+            dec a
+            ld de, -$100
+            jr z, .dive                     ; Obj66_DashDown
+            dec a
+            ld de, $100
+            jr z, .dive                     ; Obj66_DashUp
+            ld a, $16                       ; Obj66_DashAim: dy = the player's Y - its own
+            call og16
+            ld a, [P_Y]
+            sub l
+            ld l, a
+            ld a, [P_Y + 1]
+            sbc h
+            ld h, a
+            ld de, $18                      ; dy < -$18: down; dy <= $18: level; else up
+            add hl, de
+            ld de, -$100
+            bit 7, h
+            jr nz, .dive
+            ld de, -$31
+            add hl, de
+            ld de, $100
+            jr c, .dive
+            ld de, 0
+            ld a, $1C
+            call os16
+            jp sc_frm
+.dive:      ld a, $1C
+            call os16
+            ld hl, BLKDIVE & $FFFF
+            ld b, BLKDIVE >> 16
+            call o_script
+            jp sc_frm
+
+; ---- Obj67: the Sky Chase ring
+ngp_3E292E: ld e, $3C
+            ld a, $3E
+            call os8
+            ld hl, $1B
+            xor a
+            call o_pal
+            ld hl, 0
+            ld b, 0
+            ld a, $32
+            call cc_set3
+            ld hl, SCRINGBOX & $FFFF
+            ld b, SCRINGBOX >> 16
+            ld a, $2E
+            call cc_set3
+            ld e, $10
+            ld a, $14
+            call os8
+            ld hl, .run
+            call tsetp
+.run:       call sc_offl
+            jp c, sc_gone
+            ld a, $2E
+            call ozf
+            ld a, [hl+]
+            or [hl]
+            inc hl
+            or [hl]
+            jr z, .draw
+            call o_touch
+            jr c, .got
+.draw:      ld a, $10
+            ld c, a
+            call sc_off
+            ret c
+            ld a, [g_timer]                 ; its frame by GlobalTimer, a new one each 4 steps
+            and $0C
+            rrca
+            rrca
+            ld hl, SCRINGS & $FFFF
+            ld b, SCRINGS >> 16
+            call o_ptr4
+            push hl
+            call o_scr
+            ld a, $27
+            call og8
+            ld c, a
+            ld a, $14
+            call og8
+            pop de
+            jp o_putspr
+.got:       ld hl, 1
+            call add_rings
+            ld hl, $9A
+            call snd_play
+            xor a
+            call pal_rem
+            call obj_deact_gone
+            ld hl, ring_sparkle
+            ld a, OBJB
+            jp far_call
+tails_end:

@@ -14,7 +14,9 @@ game_start: xor a
             ld [lives], a
             ld a, START_LEVEL
             ld [cur_level], a
-            call puz_init
+            ld hl, puz_init                 ; (boss.s)
+            ld a, BOSSB
+            call far_call
             ldh a, [rDIV]                   ; InitializeRNG (the clock's minutes / seconds there)
             ld h, a
             ldh a, [vbl_cnt]
@@ -57,40 +59,10 @@ level_load: xor a
             ld [lvl_bank], a
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, [$4000]
-            ld [lv_sx], a
-            ld a, [$4001]
-            ld [lv_sx + 1], a
-            ld a, [$4002]
-            ld [lv_sy], a
-            ld a, [$4008]
-            ld [mb_bank], a
-            ld a, [$4009]
-            ld [cl_bank], a
-            ld a, [$400A]
-            ld [lv_coll], a
-            ld a, [$400C]
-            ld [lv_h], a
-            ld a, [$400D]
-            ld [lv_h + 1], a
-            ld a, [lp_new]                  ; a new level: the star post is its start
-            and a
-            jr z, .lp
-            xor a
-            ld [lp_new], a
-            ld [lp_time], a
-            ld [lp_time + 1], a
-            ld [lp_p2], a
-            dec a
-            ld [lp_id], a
-            ld a, [$400E]
-            ld [lp_x], a
-            ld a, [$400F]
-            ld [lp_x + 1], a
-            ld a, [$4050]
-            ld [lp_y], a
-            ld a, [$4051]
-            ld [lp_y + 1], a
+            ld hl, $4000                    ; its header into the OAM shadow (cleared by oam_init below; the
+            ld de, OAMBUF                   ;   display is off): bgc.s lv_set reads it
+            ld bc, $52
+            call memcpy
 .lp:        ld hl, lv_set                   ; (bgc.s: the start, time, width, counters)
             ld a, 2
             call far_call
@@ -179,6 +151,7 @@ game_loop:  call wait_vbl
             call nz, rs_glk + 1
             call map_copy                   ; (after every general DMA: one would stop it)
             call pres_scr
+            call rw_arm
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
             call prof_mk
@@ -573,6 +546,9 @@ time_tick:  ld a, [death]
             ld a, [lvl_state]               ; (stopped from the signpost on: byte_67D3 >= 2)
             cp 2
             ret nc
+            ld a, [b6714]                   ; (DoHUD_Frame's CheckTimeOver: not before byte_6714, Sky Chase's plane)
+            and a
+            ret z
             ld hl, lvl_time
             ld a, [hl+]
             ld h, [hl]

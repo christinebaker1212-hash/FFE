@@ -2623,7 +2623,6 @@ plr_hit:    ld hl, plr_hit_b                ; (in the player's bank: plr.s)
             jp far_call
 
 chunkmap:   incbin_bytes CHUNKMAP
-lvlobjs:    incbin_bytes LVLOBJS
 
 obj2_end:
 

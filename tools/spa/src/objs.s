@@ -7068,6 +7068,16 @@ bd_go:
             ld a, [hl]
             jp o_putspr
 
+; the Nebula's bomb (Obj65_ChkBomb: loc_3D3AC6 with its speeds, gravity and lowest speed, AniScr_3E2413); for
+; tails.s, through far_call
+nb_drop:    ld hl, nb_bomb
+            jp shoot
+nb_bomb:    dw $C3, 0, -10, $2200, $FFFF
+            db $18
+            dw 0, -$300, -$30, -$300
+            dw $2413
+            db $3E
+
 ; (the last thing in this bank: build.py makes the table from the routines' addresses, and its length changes)
 ngp_code:   incbin_bytes NGPCODE
 

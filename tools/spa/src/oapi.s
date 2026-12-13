@@ -798,16 +798,6 @@ o_newa:     ldh a, [hbank]                  ; (a slot after this object's first)
 ; ---- the puzzle parts (PuzzleMemory: a byte per part, $FF not found, $FE found; WRAM 7 $D000; the
 ; save keeps it, with the sound driver's task S9)
 PUZMEM     = $D000
-puz_init:   ld a, 7
-            ldh [rSVBK], a
-            ld hl, PUZMEM
-            ld a, $FF
-.f:         ld [hl+], a
-            bit 0, h
-            jr z, .f
-            ld a, 1
-            ldh [rSVBK], a
-            ret
 ; SetRNGState HL (0: $1999)
 rng_seed:   ld a, h
             or l

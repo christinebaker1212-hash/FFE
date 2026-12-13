@@ -16,8 +16,9 @@
 
 section bank 1, $5340
 bw_top:     jp bw_build                     ; $D340: the step's overlay (SVBK 7)
-            jp bw_vbl                       ; $D343: the V-Blank's part (SVBK 7)
-            jp bw_tup                       ; $D346: the tiles' upload (SVBK 7, in a V-Blank)
+            jp bw_vbl                       ; $D343: the V-Blank's part (SVBK 7; boss.s, bank BOSSB mapped)
+            jp bw_tup                       ; $D346: the tiles' upload (SVBK 7, in a V-Blank; boss.s, BOSSB)
+            jp bw_rnx                       ; $D349: the next row (view.s rw_ev)
 
 ; ---- the step: the overlay for the map at (bw_mx, bw_my) (bw_req: shown), flip bw_flip.
 ; The tiles are made first, for the slot set not on screen (they go up in the next step's V-Blank,
@@ -120,9 +121,9 @@ bw_build:
             ld a, 1                         ; (the boss's data: banks 256 and up, until the step's end)
             ldh [cur_rbh], a
             ld [MBC5_BANKH], a
-            ld a, [D_GCF]                   ; (an arena of several colours: colour 0 as under the boss)
-            and a
-            call nz, bw_col0
+            ld a, [D_GCF]                   ; (an arena of several colours: colour 0 as under the boss, row by
+            and a                           ;   row: the arena's colours, no rows yet)
+            call nz, bw_cc
             ; the list of the cells holding boss pixels at this offset (the block's pointer by sy), and
             ; their tiles into the buffer one after the other
             ld a, [bw_stb]
@@ -149,18 +150,36 @@ bw_build:
             cp $FF
             jp z, .made
             ld b, a
+            ld a, [D_GCF]                   ; (an arena of several colours: a new row's colours 0 first)
+            and a
+            jr z, .rq
+            ld a, [bw_cr]
+            cp b
+            call nz, bw_row
+.rq:
             ld a, [bw_clip]
             and a
             jr z, .in
             call bw_clq                     ; (outside the region: the next one)
             jr nc, .rec
-.in:        inc hl                          ; (column, attribute)
+.in:        ld a, [D_PCL]                   ; (column, attribute; a column from D_PCL on: the frame's
+            dec a                           ;   own strips, bw_fo on)
+            cp [hl]
+            inc hl
             inc hl
             ld a, [hl+]
             ld c, a
             ld a, [hl+]
             ld b, a                         ; BC = its 8 rows in its palette's strip
             push hl
+            jr nc, .nf
+            ld a, [bw_fo]
+            add a, c
+            ld c, a
+            ld a, [bw_fo + 1]
+            adc a, b
+            ld b, a
+.nf:
             ld h, b
             ld l, c
             ld a, [hl+]
@@ -211,7 +230,7 @@ bw_build:
             ld a, [hl]
             ld [de], a
             pop hl
-            ld a, [hl+]                     ; 3 P; bit 7: all of it the boss, no arena
+            ld a, [hl+]                     ; 3 P | P << 4; bit 7: all of it the boss, no arena
             bit 7, a
             jr nz, .full
             ld c, a
@@ -231,19 +250,39 @@ bw_build:
             ld a, [D_GR]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, [hl]
-            cp $FE                          ; ($FF none, $FE all of it the boss palettes' colour 0)
-            jr nc, .plain
-            ld l, a                         ; its tile in this boss palette: D_AE[P] + 16 n
+            ld b, [hl]
+.nv:        ld a, b
+            cp $F0                          ; ($FF none, $F0-$FE all of it the boss palette's colour 0; an arena
+            jr c, .tl                       ;   of several colours: $F0 + class, the row's class for P, else
+            inc a                           ;   the plain cell D_NUM + class)
+            jr z, .plain
+            ld a, [D_GCF]
+            and a
+            jr z, .plain
+            ld a, c
+            swap a
+            and 7
+            add a, low(BW_Z)
+            ld l, a
+            ld h, high(BW_Z)
+            ld a, b
+            and $0F
+            cp [hl]
+            jr z, .plain
+            ld b, a
+            ld a, [D_NUM]
+            add a, b
+.tl:        ld l, a                         ; its tile in this boss palette: BW_AP[P] + 16 n
             ld h, 0
             add hl, hl
             add hl, hl
             add hl, hl
             add hl, hl
             ld a, c
-            add a, low(D_AE)
+            and $0F
+            add a, low(BW_AP)
             ld c, a
-            ld b, high(D_AE)
+            ld b, high(BW_AP)
             ld a, [bc]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -543,7 +582,12 @@ bw_build:
             ld [MBC5_BANKH], a
             inc a                           ; the mirror copied
             ld [map_dirty], a
-            ret
+            ld a, [D_GCF]                   ; (the rows' colours for the new set: boss.s bo_rwb)
+            and a
+            ret z
+            ld a, BOSSB
+            call bw_map
+            jp bo_rwb
 
 ; a cell outside the drawn region's inner part? B = its row, HL: its record at the column. Carry: inside
 ; (HL kept); no carry: outside, HL at the next record
@@ -579,110 +623,228 @@ bw_clq:     ld a, [bw_ra]
 .o1:        and a
             ret
 
-; ROM bank A mapped (the interrupts map cur_rb back)
-; the boss palettes' colour 0: the main colour of the arena cell under the map's middle (D_GC: 32 colours,
-; then a byte per grid cell), when it changes (uploaded with the palettes: bo_v bit 1)
-bw_col0:    ld a, [D_W]
-            add a, a
-            add a, a
-            ld e, a
-            ld hl, bw_mx
-            ld bc, D_GX0
-            call .cl
-            ret c
-            ld hl, D_GW
-            cp [hl]
-            ret nc
-            push af
-            ld a, [D_H]
-            add a, a
-            add a, a
-            ld e, a
-            ld hl, bw_my
-            ld bc, D_GY0
-            call .cl
-            pop bc                          ; (B: the column)
-            ret c
-            ld hl, D_GH
-            cp [hl]
-            ret nc
-            ld c, a                         ; 64 + row * GW + column
-            ld a, [D_GW]
-            ld e, a
-            ld d, 0
-            ld hl, 64
-            inc c
-.ml:        dec c
-            jr z, .md
-            add hl, de
-            jr .ml
-.md:        ld e, b
-            add hl, de
-            ld a, [D_GC + 1]
-            ld e, a
-            ld a, [D_GC + 2]
-            ld d, a
-            add hl, de
-            ld a, [D_GC]
+; the arena's main colours (D_GC - 16: 8 words) -> BW_CC; D_GC's bank mapped after (BW_RC: boss.s bo_rwb)
+bw_cc:      ld a, [D_GC]
             call bw_map
-            ld a, [hl]
-            ld hl, bw_c0i
-            cp [hl]
-            ret z
-            ld [hl], a
-            add a, a
+            ld a, [D_GC + 1]
+            sub 16
+            ld l, a
+            ld a, [D_GC + 2]
+            sbc 0
+            ld h, a
+            ld de, BW_CC
+            ld b, 16
+.c:         ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .c
+            ret
+; ---- a row's colours 0 (an arena of several colours; HL: its records after the first's row byte, B the row): for
+; each boss palette with cells in it (not all boss) the sums of their wrong pixels with each class (D_AE P: the
+; error tables, 8 bytes a cell), the class with the fewest -> BW_Z, BW_RC + 6 row + P (boss.s bo_rwb) and its
+; cells' places -> BW_AP (D_GC's table). B, C, DE, HL kept
+bw_row:     push bc
+            push de
+            push hl
+            ld a, b
+            ld [bw_cr], a
+            ld hl, BW_AC
+            ld c, 48
+            xor a
+.z:         ld [hl+], a
+            dec c
+            jr nz, .z
+            ld hl, BW_Z
+            ld c, 6
+            dec a
+.y:         ld [hl+], a
+            dec c
+            jr nz, .y
+            pop hl
+            push hl
+            dec hl
+.r:         ld a, [hl+]
+            cp b
+            jr nz, .dec
+            ld a, [bw_clip]
+            and a
+            jr z, .in
+            call bw_clq
+            jr nc, .r
+.in:        inc hl
+            inc hl
+            inc hl
+            inc hl
+            ld a, [hl+]
+            bit 7, a
+            jr nz, .r
+            ld c, a
+            ld a, [bw_gok]
+            and a
+            jr z, .g2
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            push hl
+            push bc
+            ld h, a
+            ld a, [bw_gr]
             add a, e
             ld l, a
-            ld a, d
+            ld a, [bw_gr + 1]
+            adc a, h
+            ld h, a
+            ld a, [D_GR]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [hl]
+            cp $FF
+            jr z, .nx
+            cp $F0
+            jr c, .n
+            and $0F
+            ld b, a
+            ld a, [D_NUM]
+            add a, b
+.n:         ld l, a                         ; its errors: D_AE P + 8 n
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, c
+            swap a
+            and 7
+            add a, low(BW_Z)
+            ld e, a
+            ld d, high(BW_Z)
+            xor a
+            ld [de], a                      ; (the palette has cells in the row)
+            ld a, c
+            and $0F
+            add a, low(D_AE)
+            ld e, a
+            ld d, high(D_AE)
+            ld a, [de]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            inc e
+            ld a, [de]
+            add a, l
+            ld l, a
+            inc e
+            ld a, [de]
+            adc a, h
+            ld h, a
+            ld a, c
+            and $70
+            rrca
+            add a, low(BW_AC)
+            ld e, a
+            ld d, high(BW_AC)
+            ld b, 8
+.ad:        ld a, [de]
+            add a, [hl]
+            jr nc, .ok
+            ld a, $FF
+.ok:        ld [de], a
+            inc e
+            inc hl
+            dec b
+            jr nz, .ad
+.nx:        ld a, [bw_stb]                  ; (the list's bank)
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            pop bc
+            pop hl
+            jr .r
+.g2:        inc hl
+            inc hl
+            jr .r
+.dec:       ld c, 0                         ; C = P: the class with the fewest
+            ld hl, BW_AC
+.dp:        ld a, low(BW_Z)
+            add a, c
+            ld e, a
+            ld d, high(BW_Z)
+            ld a, [de]
+            inc a
+            jr z, .dn
+            push de
+            ld de, $FF00                    ; D the fewest, E its class, B the class
+            ld b, e
+.dz:        ld a, [hl+]
+            cp d
+            jr nc, .dg
+            ld d, a
+            ld e, b
+.dg:        inc b
+            bit 3, b
+            jr z, .dz
+            ld a, e
+            pop de
+            ld [de], a
+            push hl
+            ld b, a                         ; BW_RC + 6 row + P
+            ld a, [bw_cr]
+            ld l, a
+            add a, a
+            add a, l
+            add a, a
+            add a, c
+            add a, low(BW_RC)
+            ld l, a
+            ld h, high(BW_RC)
+            ld [hl], b
+            ld a, c                         ; BW_AP + 3 P <- D_GC + 3 (8 P + class)
+            add a, a
+            add a, a
+            add a, a
+            add a, b
+            ld b, a
+            add a, a
+            add a, b
+            ld l, a
+            ld a, [D_GC]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [D_GC + 1]
+            add a, l
+            ld l, a
+            ld a, [D_GC + 2]
             adc 0
             ld h, a
-            ld a, [hl+]
-            ld [bw_c0], a
-            ld a, [hl]
-            ld [bw_c0 + 1], a
-            ld hl, BW_PC                    ; (boss.s bo_pcpy does the same after a copy)
-            ld a, [D_NP]
-            ld b, a
-            ld de, 7
-.w:         ld a, [bw_c0]
-            ld [hl+], a
-            ld a, [bw_c0 + 1]
-            ld [hl], a
-            add hl, de
-            dec b
-            jr nz, .w
-            ld hl, bo_v
-            set 1, [hl]
-            ret
-; [HL] + E, in cells, - [BC] -> A (carry: outside 0-255)
-.cl:        ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            ld d, 0
-            add hl, de
-            srl h
-            rr l
-            srl h
-            rr l
-            srl h
-            rr l
-            ld a, [bc]
+            ld a, c
+            add a, a
+            add a, c
+            add a, low(BW_AP)
             ld e, a
-            inc bc
-            ld a, [bc]
-            ld d, a
-            ld a, l
-            sub e
+            ld d, high(BW_AP)
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
+            pop hl
+            jr .dq
+.dn:        ld a, l
+            add a, 8
             ld l, a
-            ld a, h
-            sbc d
-            ret c
-            and a
-            jr nz, .o
-            ld a, l
+.dq:        inc c
+            ld a, c
+            cp 6
+            jr c, .dp
+            ld a, [bw_stb]                  ; (the list's bank back)
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            pop hl
+            pop de
+            pop bc
             ret
-.o:         scf
-            ret
+; ROM bank A mapped (the interrupts map cur_rb back)
 bw_map:     ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
@@ -764,90 +926,22 @@ bw_rest:    ld a, [bw_np]
             ld [map_dirty], a
             ret
 
-; ---- the V-Blank: after the flip that shows a copy made with the boss's entries (bo_flp), the
-; boss's tiles up (one general DMA: the buffer -> the slots); then palettes asked for (bo_v bit 1:
-; bw_pal 1 normal, 2 hit, 3 the level's back)
-bw_vbl:     ldh a, [bo_flp]
-            ld c, a                         ; (C: this V-Blank flipped)
-            xor a
-            ldh [bo_flp], a
-            ld a, c
-            and a
-            jr z, .p
-            ldh a, [bo_v]
-            bit 0, a
-            jr z, .p
-            bit 2, a                        ; ending (boss.s bo_off) and the flip without the boss:
-            jr z, .dma                      ;   the overlay's end
-            ld a, [bw_np]
-            and a
-            jr nz, .dma
-            ldh a, [bo_v]
-            and $FA
-            ldh [bo_v], a
-            jr .p
-.dma:       call bw_tup
-.p:         ldh a, [bo_v]
-            bit 1, a
-            ret z
-            ld a, [bw_pal]                  ; (the level's palettes back only with the flip that
-            cp 3                            ;   takes the boss away)
-            jr nz, .pg
-            ld a, c
-            and a
-            ret z
-.pg:        ldh a, [bo_v]
-            res 1, a
-            ldh [bo_v], a
-            ld a, [bw_pal]
-            ld hl, BW_PC
-            cp 3
-            jr nz, .pw
-            ld hl, BW_LP
-.pw:        ld a, [D_K]
-            add a, a
-            add a, a
-            add a, a
-            or $80
-            ldh [rBCPS], a
-            ld a, [D_NP]
-            add a, a
-            add a, a
-            add a, a
-            ld b, a
-.pl:        ld a, [hl+]
-            ldh [rBCPD], a
-            dec b
-            jr nz, .pl
-            ret
-; the tiles made by the last step up into their slot set (one general DMA; bo_v bit 3: due)
-bw_tup:     ld hl, bo_v
-            bit 3, [hl]
-            ret z
-            res 3, [hl]
-            ld a, [bw_nt]
-            and a
-            ret z
-            ld a, 1
-            ldh [rVBK], a
-            ld a, high(BW_BUF)
-            ldh [rHDMA1], a
-            ld a, low(BW_BUF)
-            ldh [rHDMA2], a
-            ld hl, D_VRAM
-            ld a, [bw_set]
-            and a
-            jr z, .s0
-            ld hl, D_VR1
-.s0:        ld a, [hl+]
-            ldh [rHDMA4], a
+; the next row (view.s rw_ev, WRAM 7 mapped): its record, its line (none past line 143 or after the last row)
+bw_rnx:     ldh a, [rw_p]
+            add a, 10
+            ldh [rw_p], a
+            ld l, a
+            ldh a, [rw_p + 1]
+            ld h, a
             ld a, [hl]
-            ldh [rHDMA3], a
-            ld a, [bw_nt]
-            dec a
-            ldh [rHDMA5], a
-            ldh a, [rHDMA5]                 ; (the CPU waits for a general DMA)
-            xor a
-            ldh [rVBK], a
+            inc a
+            jr z, .e
+            ldh a, [rw_ln]
+            add a, 8
+            ldh [rw_ln], a
+            cp 143
+            ret c
+.e:         xor a
+            ldh [rw_ln], a
             ret
 bw_end:

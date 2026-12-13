@@ -84,22 +84,6 @@ bo_step:    ldh a, [bo_v]
             ld [map_dirty], a
             ret
 ; the boss's tiles made by the last step (bo_v bit 3) up, with room in this V-Blank (else with the flip)
-bo_tup:     ldh a, [bo_v]
-            bit 3, a
-            ret z
-            ldh a, [rLY]
-            cp 144
-            ret c
-            cp 149
-            ret nc
-            ld a, 7
-            ldh [rSVBK], a
-            di
-            call BOW_TUP
-            ei
-            ld a, 1
-            ldh [rSVBK], a
-            ret
 bo_vblk:    push bc
             push de
             push hl
@@ -111,6 +95,8 @@ bo_vblk:    push bc
             push af
             ld a, 7
             ldh [rSVBK], a
+            ld a, BOSSB                     ; (boss.s bw_vbl)
+            ld [MBC5_BANKL], a
             call BOW_VBL
             pop af
             ldh [cur_rb], a
@@ -123,6 +109,15 @@ bo_vblk:    push bc
             pop de
             pop bc
             ret
+; (boss.s, here for room) a copy from ROM bank A, the caller's bank back
+bo_bcopy:   ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            call memcpy
+            jp rbank
+; hb_box (obj2.s) for boss code: the caller's bank back
+bo_hbx:     call hb_box
+            jp rbank
+; the boss's row colours for the picture's scroll (an arena of several colours: bow.s bw_arm), in a V-Blank
 ; ---- 60 pictures a second from the game's 30 steps (the NGPC game steps every second frame: spa.asm
 ; WaitSomeFrames). A step's sprites are built twice: the OAM shadow (the step's picture) and OAMMID
 ; (WRAM 2: the picture between the step before and this one, each sprite moved back by half of what its
@@ -313,7 +308,7 @@ vbl_isr:    push af
             res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
             ldh [rLCDC], a
             ld a, HUD_TOP
-            ldh [rLYC], a
+            call set_lyc
             ldh a, [in_step]                ; the V-Blank in the middle of a step: tile uploads
             and a                           ;   (view.s flush; the staging ring is in WRAM: no ROM
             jr z, .x                        ;   bank needed; WRAM and VRAM banks kept)
@@ -361,7 +356,8 @@ vbl_isr:    push af
             pop hl
             pop de
             pop bc
-.x:         ld a, [co_st]                   ; (a coroutine running in the spare time, game.s: stopped at the
+.x:         call rw_arm                     ; (the boss's rows' colours for this picture's scroll)
+            ld a, [co_st]                   ; (a coroutine running in the spare time, game.s: stopped at the
             dec a                           ;   step's V-Blank, co_susp; in the one in the middle of the step
             jr nz, vbl_tail                 ;   it runs on)
             push bc

@@ -1737,14 +1737,17 @@ hd_resume:  ld a, [hd_rem]
 ; priority covers every sprite, so from V-Blank to HUD_TOP and from HUD_BOT on, LCDC bit 0 is off:
 ; sprites over everything there)
 stat_isr:   push af
-            ldh a, [rLYC]
+            ldh a, [rw_k]                   ; (a boss row's colours: rw_ev)
+            and a
+            jr nz, rw_ev
+stat_k:     ldh a, [rLYC]
             cp HUD_TOP
             jr nz, .nt
             ldh a, [rLCDC]
             set 0, a
             ldh [rLCDC], a
             ld a, 72
-            ldh [rLYC], a
+            call set_lyc
             xor a                           ; (the sound's banks: 0-255; cur_rbh)
             ld [MBC5_BANKH], a
             ei                              ; the frame's sound (snd.s), the line 72 interrupt
@@ -1758,10 +1761,12 @@ stat_isr:   push af
             ldh a, [rLCDC]
             res 0, a
             ldh [rLCDC], a
+            ld a, 200                       ; (none: the boss's rows only)
+            call set_lyc
             pop af
             reti
 .at:        ld a, HUD_BOT
-            ldh [rLYC], a
+            call set_lyc
             ld a, [hd_attr]
             and a
             jr z, .x
@@ -1784,6 +1789,73 @@ stat_isr:   push af
             ldh [rHDMA5], a
             ld a, 1                         ; (the hidden map whole when this ends: vbl_isr shows it)
             ldh [map_fl], a
+.x:         pop af
+            reti
+
+; the line interrupt's next line: A the fixed one (fx_lyc), or a boss row's before it (rw_ln; rw_k 1)
+set_lyc:    ldh [fx_lyc], a
+            push bc
+            ld b, a
+            ldh a, [rw_ln]
+            dec a                           ; (0: none)
+            cp b
+            ld a, b
+            ld b, 0
+            jr nc, .f
+            ldh a, [rw_ln]
+            inc b
+.f:         ldh [rLYC], a
+            ld a, b
+            ldh [rw_k], a
+            pop bc
+            ret
+; a boss row's line (an arena of several colours: boss.s bo_rwb): its palettes' colour 0 in the H-Blank before it
+; (n up to 3: BCPS, low, high), then the next line; one already passed: its interrupt now
+rw_ev:      push hl
+            push bc
+            ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            ldh a, [rw_p]
+            ld l, a
+            ldh a, [rw_p + 1]
+            ld h, a
+            ld a, [hl+]
+            ld b, a
+            ld c, low(rBCPS)
+            and a
+            jr z, .nx
+.w:         ldh a, [rSTAT]
+            and 3
+            jr nz, .w
+.l:         ld a, [hl+]
+            ldh [c], a
+            inc c
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            dec c
+            dec b
+            jr nz, .l
+.nx:        call BOW_ARM                    ; (bow.s bw_rnx: rw_p, rw_ln)
+            pop af
+            ldh [rSVBK], a
+            ldh a, [fx_lyc]
+            call set_lyc
+            ldh a, [rLY]
+            ld b, a
+            ldh a, [rLYC]
+            dec a
+            cp b
+            pop bc
+            pop hl
+            jr nc, .x
+            ldh a, [rIF]
+            res 1, a
+            ldh [rIF], a
+            jp stat_k
 .x:         pop af
             reti
 

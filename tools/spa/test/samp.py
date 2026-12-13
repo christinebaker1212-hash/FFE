@@ -4,7 +4,7 @@ label with --loc); --in NAME: only the samples taken with routine NAME (a top-le
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
     python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
-    [--prog NAME] [--stage NAME] [--bystage] [--period N]
+    [--prog NAME] [--stage NAME] [--bystage] [--period N] [--samp6]
 --stage: only the samples of that stage of the step (prof.py's names: plr, obj, scroll, spr ...); --bystage: by stage;
 --heavy N: only the steps with N samples or more (a sample: 8.75 lines; 31: 271 lines), with --stage / --bystage / --loc
 --prog: only the samples taken while an object with that program (as --byobj names it) ran; --byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
@@ -15,6 +15,8 @@ import sys
 from emu import Emu, ram
 from prof import NAMES as PN
 NAMES = PN + ['wait', 'wait']                # (after the step's last mark: the player's stage ahead, the wait)
+S6 = '--samp6' in sys.argv            # (a --samp6 build: the ring in WRAM 5 $D000-$DDFF, its pointer at $DFF0)
+SB, SBASE, SN, SPTR, SEVERY = (5, 0xD000, 0x1C0, 0xDFF0, 8) if S6 else (7, 0xD400, 0x160, 0xDFF0, 12)
 
 
 def symbols(rom):
@@ -52,6 +54,8 @@ if __name__ == '__main__':
     top, loc = symbols(rom)
     e = Emu(rom)
     e.start(R, lv)
+    if S6:
+        e.P(5, 0xDFF2, '5A')
     cnt, cl = collections.Counter(), collections.Counter()
     last = None
     lagm = '--lag' in sys.argv                      # (only the 5 frames before each lag frame found)
@@ -81,11 +85,11 @@ if __name__ == '__main__':
             l = e.r(R['lag_n'], 1)[0]
             if l != lg:
                 lg = l
-                p = int.from_bytes(e.R(7, 0xDFF0, 2), 'little')
-                ring = e.R(7, 0xD400, 0xB00)
-                k = (p - 0xD400) // 8
+                p = int.from_bytes(e.R(SB, SPTR, 2), 'little')
+                ring = e.R(SB, SBASE, SN * 8)
+                k = (p - SBASE) // 8
                 for j in range(88):
-                    q = (k - 1 - j) % 0x160
+                    q = (k - 1 - j) % SN
                     sm = ring[q * 8:q * 8 + 8]
                     pc, bank = sm[0] | sm[1] << 8, sm[6]
                     t = name(top, bank, pc)
@@ -96,10 +100,10 @@ if __name__ == '__main__':
                     cnt[t] += 1
                     if only is None or t == only:
                         cl[name(loc, bank, pc)] += 1
-        elif i % 12 == 11 and i >= frm:
-            p = int.from_bytes(e.R(7, 0xDFF0, 2), 'little')
-            ring = e.R(7, 0xD400, 0xB00)
-            k = (p - 0xD400) // 8
+        elif i % SEVERY == SEVERY - 1 and i >= frm:
+            p = int.from_bytes(e.R(SB, SPTR, 2), 'little')
+            ring = e.R(SB, SBASE, SN * 8)
+            k = (p - SBASE) // 8
             if last is None:
                 last = k
             prg = e.R(4, 0xD100, 28 * 0x80) if byobj or prog else None
@@ -124,25 +128,25 @@ if __name__ == '__main__':
                         cur.append((t, name(loc, bank, pc), busy))
                     else:
                         cur.append(('(other stages)', '(other stages)', busy))
-                    last = (last + 1) % 0x160
+                    last = (last + 1) % SN
                     continue
                 if inobj and s[4] >= 28:
-                    last = (last + 1) % 0x160
+                    last = (last + 1) % SN
                     continue
                 if stage and NAMES[min(s[5], len(NAMES) - 1)] != stage:
-                    last = (last + 1) % 0x160
+                    last = (last + 1) % SN
                     continue
                 if bystage:
                     t = 'stage ' + NAMES[min(s[5], len(NAMES) - 1)]
                 if prog and (s[4] >= 28 or name(loc, *pr(prg, s[4])) != prog):
-                    last = (last + 1) % 0x160
+                    last = (last + 1) % SN
                     continue
                 if byobj and s[4] < 28:
                     t = 'object ' + name(loc, *pr(prg, s[4]))
                 cnt[t] += 1
                 if only is None or t == only:
                     cl[name(loc, bank, pc)] += 1
-                last = (last + 1) % 0x160
+                last = (last + 1) % SN
     e.q()
     tot = sum(cnt.values())
     if heavy:

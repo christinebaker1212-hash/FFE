@@ -78,48 +78,20 @@ ozf:        ld l, a
 
 ; ---- the level's objects: the list (LvlObjList), no object loaded
 obj_level_init:
-            ld a, 1                         ; (the first step reads the lists)
-            ld [ld_all], a
-            ld a, 4
-            ldh [rSVBK], a
-            ld hl, $D000
-            ld bc, $1000
-            call memclr
-            ld a, 1
-            ldh [rSVBK], a
-            xor a
-            ld [sprq_n], a
-            ld [pal_dirty], a
-            ld hl, pal_ids                  ; (4 x: id $FFFF, no users)
-            ld b, 4
-.pz:        ld a, $FF
-            ld [hl+], a
-            ld [hl+], a
-            xor a
-            ld [hl+], a
-            dec b
-            jr nz, .pz
+            ld hl, oli_clr                  ; (boss.s: bank 0 is full; the list's NGPC address too: lol)
+            ld a, BOSSB
+            call far_call
             ld a, [lvl_bank]                ; the object index's bank (level header $4052)
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [$4052]
             ld [lv_oidx], a
-            ld a, [cur_level]               ; LVLOBJS: the 13 lists' addresses
-            add a, a
-            add a, a
-            ld l, a
-            ld h, 0
-            ld de, lvlobjs
-            add hl, de
+            ld hl, lol
             ld a, [hl+]
-            ld [lol + 0], a
             ld e, a
             ld a, [hl+]
-            ld [lol + 1], a
             ld d, a
-            ld a, [hl]
-            ld [lol + 2], a
-            ld b, a
+            ld b, [hl]
             ld h, d
             ld l, e
             call ngp_map

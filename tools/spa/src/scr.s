@@ -884,7 +884,9 @@ hc_kill:    xor a
             ld [sv_dirty], a
             reti
 ; the interrupts' routines in RAM (main.s $40, $48): the game's
-vec_init:   ld a, $C3
+vec_init:   xor a                           ; (no boss rows: view.s rw_ev)
+            ldh [rw_k], a
+            ld a, $C3
             ld [stat_vec], a
             ldh [vbl_vec], a
             ld a, low(stat_isr)

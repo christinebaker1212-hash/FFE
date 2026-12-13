@@ -116,6 +116,15 @@ def star_posts(rom, lvlobjlist, index):
 
 
 TEST_POS = None                                 # (build.py --pos: level index, X, Y)
+SC_LEVEL, SC_CAM = 8, 21                        # Sky Chase: the NGPC's camera moves a pixel a step from Game_InitObjs
+                                                # (the player made), 21 steps before Game_StartPlay, behind the card; the
+                                                # port's card is drawn into the background at a still camera, so the
+                                                # level starts 21 px on (the camera where the original's is at the play)
+
+
+def start_x(index):
+    """the level's start X (lampPostPosX $70; Sky Chase's moved by SC_CAM)"""
+    return 0x70 + (SC_CAM if index == SC_LEVEL else 0)
 
 
 class Card:
@@ -123,7 +132,7 @@ class Card:
         self.rom, self.L, self.index, self.lut = rom, L, index, lut
         lv = L.lv
         self.hgt = lv['size_y'] * 32
-        start = (0xFF, 0x70, lv['start_y'] + 13, 0)
+        start = (0xFF, start_x(index), lv['start_y'] + 13, 0)
         if TEST_POS and TEST_POS[0] == index:   # (test builds' --pos: the first level starts there)
             start = (0xFF, TEST_POS[1], TEST_POS[2], 0)
         self.places = [start] + star_posts(rom, lvlobjlist, index)

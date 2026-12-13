@@ -1963,3 +1963,4 @@ ke_spr:     call o_scr
             call og8
             ld de, KX_EMSPR
             jp o_putspr
+knux_end:

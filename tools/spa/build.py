@@ -357,6 +357,9 @@ def capsules(rom, L, index):
     return cells
 
 
+BOW_LABELS = {}                                     # (bow.s's labels at their WRAM 7 addresses: written into the .sym)
+
+
 def bow_code(flags, syms):
     """src/bow.s for WRAM 7 $D300: assembled at $5300 and at $5400 (bank 1 as a stand-in); the bytes that
     differ by one are the high bytes of its own addresses, moved by $80 to $D3xx"""
@@ -367,6 +370,7 @@ def bow_code(flags, syms):
     rb = asm(text + body.replace('section bank 1, $5340', 'section bank 1, $5440'), syms=dict(syms))
     a, b = bytes(ra.banks[1][0x1340:]), bytes(rb.banks[1][0x1440:])
     n = ra.labels['bw_end'] - 0x5340
+    BOW_LABELS.update({k: v - 0x5340 + 0xD340 for k, v in ra.labels.items() if 0x5340 <= v <= 0x5340 + n and k not in syms})
     a, b = bytearray(a[:n]), b[:n]
     for i in range(n):
         if a[i] != b[i]:
@@ -423,6 +427,24 @@ def level_banks(rom, index, bank0, hb):
 KEEP_AREAS = {7: [(6320, 6530, 640, 880, 3)]}
 
 
+def _sc_merge(L):
+    """Sky Chase: arena palettes 1 (the grey girders) and 2 (the Aerobase bridge at the end) on palette 1, swapped
+    by the camera's X between them (bgc.s bgc_scsw); the arena on palettes 0-1, the plane's six lines on 2-7"""
+    assert L.arena_k == 3 and len(L.pals) >= 3
+    xs = {p: [] for p in (1, 2)}
+    for cy in range(L.lv['size_y'] * 4):
+        for cx in range(L.lv['size_x'] * 4):
+            p = L.cell_pal[L.entry(cx, cy)]
+            if p in xs:
+                xs[p].append(cx)
+    a1, b2 = (max(xs[1]) + 1) * 8, min(xs[2]) * 8         # (girders end, bridge starts; the screen 160 wide)
+    assert a1 + 160 <= b2, (a1, b2)
+    L.swap_x = (a1 + b2 - 160) // 2                     # (the camera's X from which it is the bridge's)
+    assert not set(L.rings) & {k for k, p in L.cell_pal.items() if p == 2}
+    L.pal_merge(2, 1)
+    L.arena_k = 2
+
+
 def _level_banks(rom, index, bank0):
     L = Level(rom, index)
     L.coll_alias = {}
@@ -434,7 +456,13 @@ def _level_banks(rom, index, bank0):
         L.arena = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index]).values())
         L.arena_k = 4
         L.ARENA_W = 2
+    if index == boss.PLANE_LEVEL:                    # (Tails's plane: the sky on palettes 0-2, the plane 3-7;
+        L.arena = {L.entry(cx, cy) for cx in range(L.lv['size_x'] * 4)  # the title card's own cells free)
+                   for cy in range(L.lv['size_y'] * 4)}
+        L.arena_k = 3
     L.pack_palettes().priority()
+    if index == boss.PLANE_LEVEL:                    # (the sky's two small palettes, the girders' and the Aerobase
+        _sc_merge(L)    #   bridge's, on one swapped by the camera: the plane 2-7)
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
     cell_keys = sorted(L.cells)
@@ -477,6 +505,15 @@ def _level_banks(rom, index, bank0):
             for p, k, traj in aff:
                 v = rgb555(traj[j])
                 cy += bytes([0x80 | 8 * p + 2 * k, v & 255, v >> 8])
+    if getattr(L, 'pal_alt', None):                 # (Sky Chase's swapped palette: a cycle of two states, the
+        dp, alt, _ = L.pal_alt                       #   camera choosing the state: bgc.s bgc_scsw; the last)
+        assert ncy == 0, 'Sky Chase: bgc_scsw takes the swap for cycle 0'
+        ncy += 1
+        cy += bytes([2, 4, L.swap_x & 255, 0, L.swap_x >> 8, 1])   # (the states' steps: the camera X, unused)
+        for pal in (pals[dp], (list(alt) + [alt[0]] * 4)[:4]):
+            for k in range(4):
+                v = rgb555(pal[k])
+                cy += bytes([0x80 | 8 * dp + 2 * k, v & 255, v >> 8])
     assert len(cy) < 0x4F0
     hdr[0x900] = ncy
     hdr[0x901:0x901 + len(cy)] = cy
@@ -560,7 +597,7 @@ def _level_banks(rom, index, bank0):
     hdr[12:14] = bytes([hgt & 255, hgt >> 8])
     # the player's start (spa.asm loc_39E221: lampPostPosX = $70, lampPostPosY = the level table's
     # word at +8 (called "start X" in the notes) + 13; Y counts bottom-up)
-    sxp = 0x70
+    sxp = card.start_x(index)                       # (Sky Chase's moved: card.py SC_CAM)
     start_y = lv['start_y'] + 13
     L.start = (sxp, start_y)
     hdr[14:16] = bytes([sxp & 255, sxp >> 8])
@@ -590,24 +627,36 @@ def _level_banks(rom, index, bank0):
             return bytes([k - 1000, a & 255, a >> 8])
         d = bd['dir']
         hdr[0xF00:0x1000] = bytes(0x100)
-        hdr[0xF00:0xF0D] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], d['SR'],
-                                  d['nl'], d['bid'], d['nmax']])
+        hdr[0xF00:0xF10] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], d['SR'],
+                                  d['nl'], d['bid'], d['nmax'], d['pcl'], d['ps'] & 255, d['ps'] >> 8])
         n = d['NP'] * 8
         hdr[0xF10:0xF10 + n] = d['pals'][:n]
         hdr[0xF50:0xF50 + n] = d['pals'][n:]
         assert d['NP'] <= 6
-        for f in (0, 1):                             # (bank, address) records: the level_banks relocation
+        for f in d['flips']:                         # (bank, address) records: the level_banks relocation
             for sx in range(8):
                 o = 0xF90 + 3 * (8 * f + sx)
                 hdr[o:o + 3] = put('st%d%d' % (f, sx), 1, bd['rel%d%d' % (f, sx)])
-        hdr[0xFC6:0xFC9] = put('gr')
-        for j in range(d['NP']):
-            hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
-        if 'gc' in bd:                               # (D_GC: the arena's main colours, D_GCF: on)
-            hdr[0xFC0:0xFC3] = put('gc')
+        if 'gc' in bd:                               # an arena of several colours (boss.py): D_AE P = the error
+            ap = {}                                  #   table 'er P'; D_GC = the table of the 'ae P_z' after the
+            for j in range(d['NP']):                 #   grid and the classes' colours; D_GCF on; D_NUM
+                hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('er%d' % j)
+                for z in range(bd['nc']):
+                    ap[j, z] = put('ae%d_%d' % (j, z), 16)
+            aed = b''.join(ap[j, z if z < bd['nc'] else 0] for j in range(d['NP']) for z in range(8))
+            bd['gr'] = bd['gr'] + aed
+            hdr[0xFC6:0xFC9] = g = put('gr')
+            a = g[1] + (g[2] << 8) + bd['gc']
+            hdr[0xFC0:0xFC3] = bytes([g[0], a & 255, a >> 8])
             hdr[0xFC3] = 1
+            hdr[0xFEF] = bd['nt']
+        else:
+            hdr[0xFC6:0xFC9] = g = put('gr')
+            for j in range(d['NP']):
+                hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
         hdr[0xFDB:0xFDB + d['NP']] = d['own']         # (D_OWN: each boss palette's NGPC slot)
-        hdr[0xFE8:0xFEE] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'], d['GH']])
+        hdr[0xFE8:0xFEF] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'] & 255,
+                                  d['GH'], d['GW'] >> 8])
         banks[bank0] = hdr
     nk = 1000 + sum(1 for k in banks if k >= 1000)   # the title card's banks (card.py), after the boss's
     for j, v in card.pack(tcard, cell_id, sonic.obj_palettes(rom)).items():
@@ -1085,7 +1134,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1308,7 +1357,8 @@ def main():
     assert n <= 0x300, 'res.s rsram: %d bytes, over 768' % n      #   $DB00, RS_SLL)
     n = r.labels['rspq_end'] - r.labels['rspq']                   # (res.s RS_PQ: $DCA0 up to RS_RUN)
     assert n <= 0x60, 'res.s rspq: %d bytes, over 96' % n
-    open(os.path.splitext(out)[0] + '.sym', 'w').write(r.sym_file())
+    open(os.path.splitext(out)[0] + '.sym', 'w').write(r.sym_file() + ''.join(
+        '07:%04x %s\n' % (v, k) for k, v in sorted(BOW_LABELS.items(), key=lambda t: t[1])))
     open(os.path.splitext(out)[0] + '.ram', 'w').write(''.join(     # (the RAM labels: tests, gap checks)
         '%04x %s\n' % (a, n) for a, n in sorted((a, n) for n, a in r.labels.items() if n not in r.label_bank)))
     print('wrote %s: %d KB' % (out, len(data) // 1024))

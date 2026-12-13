@@ -16,6 +16,10 @@ bgc_tick:   ld a, [cd_on]                   ; (not while the title card's palett
             and a
             ret nz
             ld a, [cur_level]
+            add a, LVL_BASE
+            cp 8
+            jr z, bgc_scsw
+            ld a, [cur_level]
             add a, a
             ld l, a
             ld h, high(BGC_TAB)
@@ -75,6 +79,43 @@ bgc_tick:   ld a, [cd_on]                   ; (not while the title card's palett
             sla c
             dec b
             jr nz, .c
+            ret
+
+; Sky Chase: its one cycle is palette 1 swapped by the camera (build.py _sc_merge): the grey girders' colours, from
+; the camera X in the states' step bytes on the Aerobase bridge's
+bgc_scsw:   ld a, [cur_level]
+            add a, a
+            ld l, a
+            ld h, high(BGC_TAB)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            or h
+            ret z
+            inc hl                          ; (the count, then cycle 0's address)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            inc hl
+            inc hl
+            ld e, [hl]                      ; DE = the camera X
+            inc hl
+            inc hl
+            ld d, [hl]
+            ld a, [ncam_x]
+            sub e
+            ld a, [ncam_x + 1]
+            sbc d
+            ccf
+            sbc a, a
+            and 1                           ; (1: X >= it)
+            ld hl, bgc_s
+            cp [hl]
+            ret z
+            ld [hl], a
+            ld a, [bgc_pend]
+            or 1
+            ld [bgc_pend], a
             ret
 
 ; HL: a cycle, A: a state -> HL at the state (steps, palette number), A: its steps; BC, DE kept
@@ -641,8 +682,47 @@ lv_clr:
             ld a, 1
             ldh [rSVBK], a
             ret
-; (game.s level_load, after the header) the player's start and the time from the star post, the width, the counters
-lv_set:     ld a, [lp_x]                    ; (the player's start, for plr_init: the star post)
+; (game.s level_load) the level's header (copied to OAMBUF: start, size, banks; a new level: its star post is the
+; start), the player's start and the time from the star post, the width, the counters
+lv_set:     ld hl, OAMBUF
+            ld a, [hl+]
+            ld [lv_sx], a
+            ld a, [hl+]
+            ld [lv_sx + 1], a
+            ld a, [hl]
+            ld [lv_sy], a
+            ld l, 8
+            ld a, [hl+]
+            ld [mb_bank], a
+            ld a, [hl+]
+            ld [cl_bank], a
+            ld a, [hl]
+            ld [lv_coll], a
+            ld l, $0C
+            ld a, [hl+]
+            ld [lv_h], a
+            ld a, [hl+]
+            ld [lv_h + 1], a
+            ld a, [lp_new]
+            and a
+            jr z, .lp
+            xor a
+            ld [lp_new], a
+            ld [lp_time], a
+            ld [lp_time + 1], a
+            ld [lp_p2], a
+            dec a
+            ld [lp_id], a
+            ld a, [hl+]                     ; ($0E)
+            ld [lp_x], a
+            ld a, [hl]
+            ld [lp_x + 1], a
+            ld l, $50
+            ld a, [hl+]
+            ld [lp_y], a
+            ld a, [hl]
+            ld [lp_y + 1], a
+.lp:        ld a, [lp_x]                    ; (the player's start, for plr_init: the star post)
             ld [plr_start], a
             ld a, [lp_x + 1]
             ld [plr_start + 1], a
@@ -824,17 +904,20 @@ samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped
             push de
             push bc
 #if T_SAMP6
-            ld a, 6                         ; (--samp6: WRAM 6 $D600-$DBFF, the pointer at $DCFE: a boss level)
-            ldh [rSVBK], a
-            ld hl, $DCFE
+            ld a, 5                         ; (--samp6: WRAM 5 $D000-$DDFF, the pointer at $DFF0: a level
+            ldh [rSVBK], a                  ;   without map rings, as Sky Chase; only once samp.py has put
+            ld a, [$DFF2]                   ;   $5A at $DFF2: the screens' H-Blank programs are in WRAM 5)
+            cp $5A
+            jr nz, .x
+            ld hl, $DFF0
             ld a, [hl+]
             ld h, [hl]
             ld l, a
             ld a, h
-            sub $D6
-            cp $06
+            sub $D0
+            cp $0E
             jr c, .k
-            ld hl, $D600
+            ld hl, $D000
 #else
             ld a, 7
             ldh [rSVBK], a
@@ -870,16 +953,10 @@ samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped
             ld [de], a
             inc de
             ld a, e
-#if T_SAMP6
-            ld [$DCFE], a
-            ld a, d
-            ld [$DCFF], a
-#else
             ld [$DFF0], a
             ld a, d
             ld [$DFF1], a
-#endif
-            pop bc
+.x:         pop bc
             pop de
             pop af
             ldh [rSVBK], a
