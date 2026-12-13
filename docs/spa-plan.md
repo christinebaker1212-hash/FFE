@@ -365,7 +365,7 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
    the camera moving up while the player is at or below its screen height, the escape (Boss0_EndCamX, sub_39D0B9)
    also stops it scrolling back left, until the next act (plr.s cam_ow). The capsules of levels 3 and 5 (the
    other layout, Obj10_Cells1) checked too.
-3. Bosses 1-6. 4. Zone objects CC..LU. 5. Title cards, results, pause, game over / continue, intro, voice, demo.
+3. Bosses 1-6 (boss 1 done: "The bosses"). 4. Zone objects CC..LU. 5. Title cards, results, pause, game over / continue, intro, voice, demo.
 6. Special stages, Chaotic Space, ending. 7. Rooms (Trial, Duel, Puzzle), saves. 8. Player features (ring scatter,
    shield, invincibility, shoes, camera edge push), options in play. 9. Sound hookups, headroom, Lot Check, docs.
 
@@ -679,6 +679,29 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   ready a frame sooner).
 - Next: the lag left in bomb bends (1 step lost per 2400 frames on stages 3 and 6: 10 of 145 steps there run a few
   percent over; the time is spread over the objects, the animation scripts, the sprite cache and the projection).
+
+### The bosses (boss.s, bow.s, boss.py)
+- Boss 1, Secret Plant 2 (Boss1_*, written from the decomp): the Eggmobile drops into the arena, its two
+  platforms come out 64 px either side of it and go round it on a 64-px circle (the one stood on swings as a
+  pendulum, the other stays opposite: b1_plat / b1_plat2, b1_swing / b1_opp / b1_circ); the boss moves and fires
+  its shots on its table (b1_fire); a hit flashes it (bo_pflash); beaten: the platforms fall, explosions, the
+  escape (bo_escape: the camera's limits off), the capsule. Checked against the NGPC with the same input
+  (tools/spa/test/orig.py-style runs): the boss's state (+38..+49) identical step for step, the shots on the same
+  step, the pictures alike. The original could not be made to take a hit in the test runs, so the defeat was not
+  compared side by side (it was checked by eye).
+- Fixed with it: the boss maps' entries were read one word early (CopyTileMapBlk2 reads from +4: both bosses'
+  pictures were shifted); proj_ang's X speed was clobbered (og8 reads into HL: the Buzzers' shots too); the
+  capsule held two palette slots while far off screen (now only within 64 px of the screen).
+- The shot (B1 shot, AniScr_3A1FD5 switches palettes every 2 steps through the script): native (objs.s b1_sang),
+  the palettes held for its life, the frames chosen by step: the fight's lag went from ~35 frames to 0.
+- Object palettes when the 4 shared GBC palettes are full (obj2.s pal_add -> pal_near -> objs.s pal_nearc /
+  pal_near2): the nearest loaded palette is borrowed, Sonic's 4 palettes included (son_pals, from the ROM at build
+  time); black against a colour (or a colour against black) counts 4 times (outlines); the colour distance read
+  only 4 bits of green (a yellow / green mix-up: the NSI boss's hammer showed green, now red); one answer kept while
+  the loaded palettes stay the same. Limit: the SP fight needs 7 palettes on screen (face 2, HUD 2, platforms 2,
+  shots 2, two of them shared), so the platforms' spikes (white / grey) borrow Sonic's white / blue.
+- Tools: `tools/spa/test/profobj.py` now works on boss levels (its table at WRAM 7 $DE80, 48 programs).
+- Next: the CC boss (level 5), Knuckles (AR), Mecha Sonic (Aerobase, level 9), GA (level 11), LU (level 12).
 
 ### The pause (pause.s; pause.c)
 - Levels: Option (Start) pauses while the level plays (Game_StartPlay's PauseEnable_Set until the level's state

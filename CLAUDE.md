@@ -271,6 +271,11 @@ work remaining, scope and plan. Commit and push it with the work.
   The tube's uploads also in lines 151-152 (sprite frames had starved them in bomb bends), fc_drop by its run of
   cells. The soft reset (A+B+Select+Start: main.s read_pad / pause.s pz_pad -> pause.s soft_rst -> the boot).
   Next: the last lag in bomb bends (1 step per 2400 frames on stages 3 and 6), bosses 1-6, the 1:1 audit.
+  Then (2026-12-13): boss 1, Secret Plant (Eggmobile, swinging platforms, shots, hit, defeat, escape, capsule), its
+  state identical to the NGPC's step for step; both bosses' maps were read an entry early (fixed); palette borrowing
+  with Sonic's palettes, outlines weighted and green read whole (the NSI hammer red again); the shot native (lag ~35
+  -> 0 in the fight). Lag 0 / VRAM 0 on all 13 levels' bot minutes. Details: docs/spa-plan.md "The bosses".
+  Next: bosses 2-6, then the 1:1 audit.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
