@@ -4,7 +4,7 @@ label with --loc); --in NAME: only the samples taken with routine NAME (a top-le
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
     python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
-    [--prog NAME] [--stage NAME] [--bystage] [--period N] [--samp6]
+    [--prog NAME] [--stage NAME] [--bystage] [--period N] [--samp6] [--boss DX]
 --stage: only the samples of that stage of the step (prof.py's names: plr, obj, scroll, spr ...); --bystage: by stage;
 --heavy N: only the steps with N samples or more (a sample: 8.75 lines; 31: 271 lines), with --stage / --bystage / --loc
 --prog: only the samples taken while an object with that program (as --byobj names it) ran; --byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
@@ -47,13 +47,27 @@ def name(tab, bank, pc):
 
 if __name__ == '__main__':
     rom, lv = sys.argv[1], int(sys.argv[2])
-    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog', '--stage', '--heavy', '--period')]
+    a = [x for i, x in enumerate(sys.argv[3:]) if not x.startswith('--') and sys.argv[i + 2] not in ('--in', '--from', '--prog', '--stage', '--heavy', '--period', '--boss')]
     n = int(a[0]) if a else 1800
     only = sys.argv[sys.argv.index('--in') + 1] if '--in' in sys.argv else None
     R = ram(rom)
     top, loc = symbols(rom)
     e = Emu(rom)
     e.start(R, lv)
+    if '--boss' in sys.argv:                        # (--boss DX: from a star post DX pixels before the boss's entry)
+        sys.path.insert(0, 'tools/spa')
+        import boss
+        from rom import Rom
+        bx, by, _ = boss.boss_entry(Rom('roms/spa.ngc'), lv)
+        px = bx - int(sys.argv[sys.argv.index('--boss') + 1])
+        w = lambda v: '%02X%02X' % (v & 255, (v >> 8) & 255)
+        e.P(0, R['lp_id'], '07'); e.P(0, R['lp_x'], w(px)); e.P(0, R['lp_y'], w(by))
+        e.P(0, 0xC416, '1000')
+        for k in range(80):
+            e.f(10)
+            pp = e.r(0xC412, 2)
+            if abs((pp[0] | pp[1] << 8) - px) < 40:
+                break
     if S6:
         e.P(5, 0xDFF2, '5A')
     cnt, cl = collections.Counter(), collections.Counter()

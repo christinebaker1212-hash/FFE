@@ -297,6 +297,9 @@ work remaining, scope and plan. Commit and push it with the work.
   600 steps (test/osnap.py: the port's state at each step's end, from a --snap build); the plane's
   garbage (merged cells read the wrong ROM bank), the sky's stripes and plain cloud edges fixed; the other 12
   levels picture-identical with 0 lag (docs/spa-plan.md "Sky Chase").
+  Then: the CC fight's garbled boss (a palette-list scratch over the row counter), level tiles read from banks 256+
+  after the row colours' set-up, Sonic's frame skipped on late boss steps, row colours kept by the level's cell row
+  (BW_RT) fixed; still open there: stale-class boxes when the Eggmobile moves sideways, lag 29 on a fixed fight.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

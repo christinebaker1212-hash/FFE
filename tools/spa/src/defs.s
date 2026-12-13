@@ -147,12 +147,17 @@ BW_AC      = $DAA4                 ; (bow.s bw_cnt) the row's wrong pixels for e
 bw_rs      = BW_V + $3E            ; the set of row colours shown (bw_set at the flip: bow.s bw_vbl)
 bw_cr      = BW_V + $3F            ; (bow.s bw_build) the record's cell row
 BW_CC      = BW_V + $70            ; (bow.s bw_cc) the arena's main colours (8 words: D_GC - 16)
-BW_LC      = BW_V + $28            ; (boss.s bo_lpal) a line's 3 colours as set by a palette list
+BW_LC      = BW_AC                 ; (boss.s bo_lpal) a line's 3 colours as set by a palette list (scratch: bw_cnt's,
+                                   ;   not in use while the objects run; it was BW_V + $28, over bw_rr / bw_rs0)
 BW_PC      = $DC00                 ; the boss's palettes as uploaded (D_PAL / D_DEAD, lines changed by lists; 8 NP;
                                    ;   after the sound's log SLOG, $DB00-$DBFF)
 BW_RC      = $DC30                 ; (bow.s bw_cnt) the class of the arena colour each boss palette's colour 0 needs,
                                    ;   per cell row (7 x 6; $FF none counted yet), as counted last (kept from step to step);
                                    ;   bit 4: the palette has cells in the row this step (bow.s bw_build, boss.s bo_rwb)
+BW_RT      = D_PAL + 48            ; (boss.s bo_pre) each of the map's 7 cell rows' place in BW_RC (low bytes): kept by
+                                   ;   the level's cell row mod 7, so a class stays with the arena row it was counted
+                                   ;   over as the boss moves (D_PAL's last 16 bytes: NP 6 at most with several colours)
+bw_ly      = BW_V + $3A            ; (boss.s bo_pre) the map's cell row (low byte) a step ago ($FF: none)
 BW_APK     = $DC5A                 ; (bow.s bw_ap) the class each boss palette's BW_AP entry is for (6; $FF none)
 bw_rr      = BW_V + $2B            ; (bow.s bw_build) the cell row whose classes are counted this step
 bw_rcb     = BW_V + $27            ; (bow.s bw_nr) the row's place in BW_RC (low byte)

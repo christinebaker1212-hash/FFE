@@ -112,6 +112,9 @@ bo_init:    ld a, 7
 ; ---- the compositor's step (bow.s bw_build, WRAM 7 mapped): the map's cell origin and offset, the cells
 ; inside the drawn region, each boss palette's strip, the place in the arena's grid, the loop's start
 bo_pre:     call bo_rngs
+            ld a, [D_GCF]                   ; (an arena of several colours: the rows' places in BW_RC)
+            and a
+            call nz, bo_rt
             ; the step's tiles in ROM (boss.py 'tq'): sequence J = (frame or flip x 8 + sx) x 8 + sy, D_TQQ
             ; of them a bank from D_TQB, NMAX tiles each; none merged yet (BW_MB, bw_nm)
             ld hl, BW_MB
@@ -278,6 +281,59 @@ bo_pre:     call bo_rngs
             ld [bw_gr + 1], a
             ld a, 1
             ld [bw_gok], a
+            ret
+; (an arena of several colours) BW_RT: map row r's classes at BW_RC + 6 ((cy0 + r) mod 7): a row's classes stay with
+; the level's cell row they were counted over as the boss moves. One row's classes counted a step (bw_rr, bow.s
+; bw_nr): the next, or a row new under the map (moved a row or more)
+bo_rt:      ld a, [bw_rr]
+            inc a
+            cp 7
+            jr c, .r0
+            xor a
+.r0:        ld [bw_rr], a
+            ld a, [bw_cy0]
+            ld c, a
+.m7:        sub 7
+            jr nc, .m7
+            add a, 7                        ; A = cy0 mod 7 (the low byte's)
+            ld hl, BW_RT
+            ld b, 7
+.t:         ld e, a
+            add a, a
+            add a, e
+            add a, a
+            add a, low(BW_RC)
+            ld [hl+], a
+            ld a, e
+            inc a
+            cp 7
+            jr c, .t1
+            xor a
+.t1:        dec b
+            jr nz, .t
+            ld a, [bw_ly]
+            cp c
+            ret z
+            ld b, a
+            ld a, c
+            ld [bw_ly], a
+            ld a, b
+            inc a
+            ret z                           ; (the first step: none kept)
+            ld a, c                         ; down (cy0 - last, signed > 0): the bottom row new; up: the top one
+            sub b
+            bit 7, a
+            ld a, 0
+            jr nz, .up
+            ld a, [bw_sy]
+            and a
+            ld a, [D_CH]
+            jr nz, .bt
+            dec a
+.bt:        cp 7
+            jr c, .up
+            ld a, 6
+.up:        ld [bw_rr], a
             ret
 ; the map's cell origin and offset, the cells inside the drawn region
 bo_rngs:
@@ -461,9 +517,15 @@ bo_pcpy:    ld hl, D_PAL
 ; a palette's first need, also into bw_c0v and BW_PC); then for rows 1-7 the changes at their first line (n up to
 ; 3, n x BCPS, low, high; n $FF: no more rows). bow.s bw_arm writes the top ones in the V-Blank, view.s rw_ev the
 ; others in the H-Blank before each row
-bo_rwb:     ld hl, BW_RC                    ; BW_AC: the classes of the palettes with cells in each row this step
-            ld de, BW_AC                    ;   (BW_RC's bit 4, cleared for the next step), $FF the others
-            ld b, 42
+bo_rwb:     ld de, BW_AC                    ; BW_AC: the classes of the palettes with cells in each row this step
+            ld c, 0                         ;   (BW_RC's bit 4, cleared for the next step), $FF the others; the
+.er:        ld a, c                         ;   rows' places in BW_RC: BW_RT (bo_rt)
+            add a, low(BW_RT)
+            ld l, a
+            ld h, high(BW_RT)
+            ld l, [hl]
+            ld h, high(BW_RC)
+            ld b, 6
 .ef:        ld a, [hl]
             cp $FF
             jr z, .e1
@@ -478,6 +540,10 @@ bo_rwb:     ld hl, BW_RC                    ; BW_AC: the classes of the palettes
             inc hl
             dec b
             jr nz, .ef
+            inc c
+            ld a, c
+            cp 7
+            jr c, .er
             ld de, BW_RS
             ld a, [bw_set]
             and a
@@ -5361,9 +5427,9 @@ rw_arm:     ldh a, [bo_v]
             pop af
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ldh a, [cur_rbh]
-            ld [MBC5_BANKH], a
-            ret
+            xor a                           ; (the high bit left at 0: in vbl_isr the uploads after it read banks
+            ld [MBC5_BANKH], a              ;   0-255 while a step's bw_build has it at 1, cur_rbh; vbl_tail sets it
+            ret                             ;   back; the step's V-Blank, game.s, has cur_rbh 0)
 ; (main.s, here for room) the boss's tiles up in the step's V-Blank when there is room (bow.s / boss.s bw_tup)
 bo_tup:     ldh a, [bo_v]                   ; (bw_tup: only when due, bo_v bit 3; its own room checks)
             bit 3, a

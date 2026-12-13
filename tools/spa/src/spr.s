@@ -16,7 +16,7 @@ spr_upload: ld a, [spr_pend]
             ldh a, [rLY]                    ; (only in the V-Blank, with room)
             cp 144
             ret c
-            cp 151
+            cp 153                          ; (8 tiles at most: well under a line at double speed)
             ret nc
             ldh a, [rHDMA5]                 ; (an H-Blank copy still running: a general DMA
             bit 7, a                        ;   would stop it instead; next V-Blank)

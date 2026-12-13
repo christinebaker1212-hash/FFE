@@ -123,6 +123,7 @@ game_loop:  call wait_vbl
             call hd_pause
             call prof_mk
             call pres_mid                   ; the step's VRAM work, in the V-Blank (main.s: the picture between)
+            call spr_upload                 ; (Sonic's frame first: a late step's V-Blank work starts late)
             ldh a, [fd_f]                   ; (the fade after an act: its palettes only, bgc.s fd_vbl)
             and a
             jr z, .pv
@@ -136,8 +137,7 @@ game_loop:  call wait_vbl
             call nz, bgc_go
 .pd:
             call prof_mk
-            call spr_upload
-            call prof_mk
+            call prof_mk                    ; (the stage sprup: spr_upload now with oam+pal)
             call fc_upload
             call prof_mk
             call flush

@@ -151,12 +151,6 @@ bw_build:
             ld [.cy + 1], a
             ld a, $FF
             ld [.lr + 1], a
-            ld a, [bw_rr]                   ; (an arena of several colours: one row's classes counted a step,
-            inc a                           ;   bw_nr)
-            cp 7
-            jr c, .rr
-            xor a
-.rr:        ld [bw_rr], a
             ld a, [D_GCF]                   ; (an arena of several colours: colour 0 as under the boss, row by
             and a                           ;   row: the arena's colours, no rows yet)
             call nz, bw_cc
@@ -564,11 +558,13 @@ bw_nr:      ld a, b
             ld [bw_rs0], a
             ld a, h
             ld [bw_rs0 + 1], a
+            push hl                         ; (the row's place: BW_RT, by its cell row in the level)
             ld a, b
-            add a, a
-            add a, b
-            add a, a
-            add a, low(BW_RC)
+            add a, low(BW_RT)
+            ld l, a
+            ld h, high(BW_RT)
+            ld a, [hl]
+            pop hl
             ld [bw_rcb], a
             ld a, [bw_rr]
             cp b

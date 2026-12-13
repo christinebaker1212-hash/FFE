@@ -832,6 +832,21 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
     `bo_vblk` must not restore `cur_rbh` (vbl_tail does). Doing so sent queued level tiles from banks 256 and up
     whenever pre_run's player code was interrupted: plain tiles on the clouds' edges.
   - `bw_rdma` leaves the high bit at 0, because it returns into bw_tup in the switched bank.
+- Faults found later (2026-12-13, fixed):
+  - `rw_arm` left the ROM bank's high bit at the boss's (1) when it ran before the flush in the step's middle, so
+    the level's queued tiles (tq_go) came from banks 256 and up; it now leaves it at 0 (as bw_rdma).
+  - The palette lists' line scratch (BW_LC, 6 bytes at BW_V + $28) lay over bw_rr / bw_rs0: in the Cosmic Casino
+    fight the row being counted jumped between 0 and 127 (boxes, torn halves). BW_LC is now bw_cnt's scratch
+    (BW_AC), not in use while the objects run.
+  - Sonic's frame was not sent on late steps: the interrupt's boss upload took lines 144-150, and game_loop's
+    `spr_upload` came after it at line 151+ and refused. It now runs first in the step's V-Blank work, up to line
+    152 (8 tiles at most); a step whose V-Blank work starts in line 153 or later still shows the frame a step late.
+  - The row colour classes (BW_RC) were kept by the screen's cell row: when the camera moved a cell row, each row
+    took the classes of its neighbour until recounted (one row a step). They are kept by the level's cell row now
+    (BW_RT: each screen row's slot, `boss.s bo_rt` each step; bw_nr and bo_rwb through it), and the row that comes
+    into view is the next one counted.
+  - Left (CC fight): rows whose classes go stale when the Eggmobile moves sideways show black boxes for some steps
+    (also in the build before, fewer); its lag on a fixed-input fight (test: input by game step) 13 -> 29 frames.
 - Measured costs per step left (lines): the compositor ~34, the frame wait ~17, sprites (spr_q 12, sp_ovf 9.5),
   sound ~30 (in boss levels made ahead), the rings (tails.s / the ring objects ~29), tp_chase ~15. Lag frames are
   steps where a coroutine resume, objects and the compositor's build fall together.
