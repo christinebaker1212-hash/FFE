@@ -276,6 +276,10 @@ work remaining, scope and plan. Commit and push it with the work.
   with Sonic's palettes, outlines weighted and green read whole (the NSI hammer red again); the shot native (lag ~35
   -> 2 on the fight route; still to do). Lag 0 / VRAM 0 on all 13 levels' bot minutes. Details: docs/spa-plan.md "The bosses".
   Next: bosses 2-6, then the 1:1 audit.
+  Then (2026-12-13): the SP fight's lag 3 -> 1 frame: the frame's sound made ahead in the step's spare time as a coroutine,
+  its register writes logged and played at the HUD's line (snd.s snd_ahead / sl_play, game.s snd_pre); the compositor waits
+  for a map copy that would only show at the step's V-Blank (bow.s bw_skip); sc_late keeps 50 more lines in boss fights.
+  All 13 levels' bot minutes still 0 lag. Sound requests can be heard a frame later (docs/spa-plan.md "The bosses").
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

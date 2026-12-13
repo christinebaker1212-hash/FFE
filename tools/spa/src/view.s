@@ -87,7 +87,9 @@ sc_late:    ldh a, [vbl_last]
             ldh a, [rLY]
             cp 144
             jr nc, .e                       ; (its V-Blank: early in the frame)
-            add a, SC_RES
+            ld l, a
+            call sc_res
+            add a, l
             ld l, a
             ld a, c
             bit 7, a
@@ -119,12 +121,19 @@ sc_late:    ldh a, [vbl_last]
             inc a
 .fp:        add a, b
             ld b, a
-            ld a, SC_RES
+            call sc_res
 .fl:        add a, SC_LN
             ret c
             dec b
             jr nz, .fl
             add a, l
+            ret
+; the lines kept for what follows the region's in the step: the sprites, and the boss's map (main.s bo_step)
+sc_res:     ldh a, [bo_v]
+            rra
+            ld a, SC_RES
+            ret nc
+            ld a, SC_RES + SC_BO
             ret
 ; the rows still to draw (|cy - dr0|, the low byte: few) -> B (C kept)
 sc_rows:    ld a, [cy]

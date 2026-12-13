@@ -702,6 +702,21 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   the loaded palettes stay the same. Limit: the SP fight needs 7 palettes on screen (face 2, HUD 2, platforms 2,
   shots 2, two of them shared), so the platforms' spikes (white / grey) borrow Sonic's white / blue.
 - Tools: `tools/spa/test/profobj.py` now works on boss levels (its table at WRAM 7 $DE80, 48 programs).
+- The fight's lag (2026-12-13): the sound made ahead (snd.s `snd_ahead`). The frame's sound (snd_run, up to ~25 lines
+  with a note start) is made in the step's spare time, a frame or two ahead, as a coroutine (game.s `snd_pre` /
+  `co_run`, stopped by the step's V-Blank only, its rest at the step's end, or at once when a frame of it is late:
+  `snd_lt`). Its register writes go to a log (two in WRAM 7 `SLOG` $DB00 / $DB80: count, then register / value pairs;
+  register | $80 / $40 = zombie-mode volume steps down / up), and the HUD's line only plays a log (`sl_play`). The
+  driver writes through a 3-byte stub in WRAM 7 (`SND_W`: `ldh [c], a / ret`, or `jp gw_log` while logging). A frame due
+  while one is being made and none ready is counted (`sl_late`) and made at once after it. On levels without a boss a
+  frame is made ahead only with 40 lines left before the step's V-Blank (`sl_room`). With it: the compositor's build
+  waits when the map copy in flight would only show at the step's V-Blank (bow.s `bw_skip`), and the late part of a
+  step (view.s `sc_late`) keeps 50 more lines in a boss fight (`SC_BO`). Lag on the fight route 3 -> 1 frame (also
+  through Sonic's death); all 13 levels' bot minutes still 0, the routes identical to the build before.
+  Sound: the live path (nothing made ahead) is register for register the build before's; made ahead, a request (an
+  effect, a song) is heard up to a frame later (the frames already made do not have it), and a stop and a start in
+  the same frame then skip the silent frame between (the notes and envelopes the same, a frame apart).
+  The bank-0 room for it: lvl_bgm to card.s, snd_init / snd_lt to bank 9, o_idle to objs.s, prof_end to plr.s.
 - Next: the CC boss (level 5), Knuckles (AR), Mecha Sonic (Aerobase, level 9), GA (level 11), LU (level 12).
 
 ### The pause (pause.s; pause.c)

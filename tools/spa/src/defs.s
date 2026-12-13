@@ -63,6 +63,7 @@ RQ_N       = 11                    ; ring.s redo4: the queue of squares to draw 
 RA_LATE    = 16                    ; ring.s ring_anim: the second frame's line from which the rings' next frame waits
 SC_LN      = 32                    ; (view.s sc_late: the lines of the frame a region's line takes to draw,
 SC_RES     = 50                    ;   and those kept for what follows it in the step)
+SC_BO      = 50                    ; (and with the boss's map made after it: main.s bo_step)
 RH         = 27                    ;   the camera's cell - RM), a margin of RM cells round the screen
 RM         = 4                     ;   (the map shows up to two frames after it is drawn: view.s map_copy)
 SLOT_REF   = $D400

@@ -213,7 +213,9 @@ start:      di
             ld hl, clear_ram                ; (pause.s, with the soft reset)
             ld a, CARDB
             call far_call
-            call snd_init
+            ld hl, snd_init                 ; (snd.s)
+            ld a, SND_BANK
+            call far_call
             call opt_init
             xor a
             ldh [rIF], a
@@ -359,9 +361,17 @@ vbl_isr:    push af
             pop hl
             pop de
             pop bc
-.x:         ld a, [co_st]                   ; (the next step's player stage running in the spare time:
-            dec a                           ;   stopped here, game.s co_susp)
-            jp z, co_susp
+.x:         ld a, [co_st]                   ; (a coroutine running in the spare time, game.s: stopped at the
+            dec a                           ;   step's V-Blank, co_susp; in the one in the middle of the step
+            jr nz, vbl_tail                 ;   it runs on)
+            push bc
+            ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            pop bc
+            dec a
+            jp nz, co_susp
 vbl_tail:   ldh a, [cur_rbh]
             ld [MBC5_BANKH], a
             pop af

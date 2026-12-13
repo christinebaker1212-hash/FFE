@@ -3940,6 +3940,35 @@ oam_init_b: ld hl, .code
             reti
 .end:
 
+#if T_PROF
+; test builds (--prof): the step's marks kept (game.s prof_end)
+prof_endb:   ld a, 3
+            ldh [rSVBK], a
+            ld a, [prof_r]
+            inc a
+            and 15
+            ld [prof_r], a
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld de, $DC00
+            add hl, de
+            ld de, prof_t
+            ld b, 36
+.c:         ld a, [de]
+            inc de
+            ld [hl+], a
+            dec b
+            jr nz, .c
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+#endif
 #if T_PROFO
 ; test builds (--prof): the object's program before its run, its lines added up by program
 prof_o1b:   ldh a, [rLY]

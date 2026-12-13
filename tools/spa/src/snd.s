@@ -121,9 +121,22 @@ vd_all     = SND_G + 119
 g51c       = SND_G + 121           ; (gb_out: each channel's NR51 bits: 4)
 g51p       = SND_G + 125           ; (a volume or pan changed: every channel updated)
 
+sl_n       = SND_G + 109           ; (snd_ahead: frames made ahead, 0-2; the log played next, made next:
+sl_rd      = SND_G + 110           ;   SLOG's low byte, $00 / $80)
+sl_wr      = SND_G + 111
+sl_p       = SND_G + 155           ; (the log being made: the next pair's low byte)
+sl_lg      = SND_G + 156           ; (1: the hardware writes go to the log)
+sl_late    = SND_G + 157           ; (frames due while one was being made ahead and none ready: made after it)
+sl_bz      = SND_G + 158           ; (snd_frame: busy as found)
+SND_W      = $D33A                 ; (WRAM 7: a sound register write, A to $FF00 + C: ldh [c], a / ret, or jp gw_log
+                                   ;   while a frame is made ahead: sl_live / sl_logm)
+SLOG       = $DB00                 ; two logs of a frame's writes (128 bytes each: the pairs' count, then
+                                   ;   (register, value); register | $80: volume down by value zombie steps,
+                                   ;   | $40: up by value)
+
 TICKS_PF   = $041A                 ; timer ticks a Game Boy frame (8.8): the NGPC timer, 6.144 MHz / 256 / 98 = 244.9 a second
 
-section bank 0, $3E40
+section bank 0, oapi_end
 ; ---- the game's side (any bank): queue a request
 ; snd_play HL = sound ID (the game's: $20-$7E music, $80-$1FF effects, +$200 stops one, $7F stops
 ; the music, $00-$1F fade / tempo, $8080-$8086 mute / unmute / stop the effects)
@@ -214,9 +227,10 @@ snd_frame:  push bc
             ld a, 7
             ldh [rSVBK], a
             ld a, [busy]
-            and a
-            jr nz, .x
-            inc a
+            cp 1
+            jr z, .x                        ; (a frame being made under this one: not re-entered)
+            ld [sl_bz], a                   ; (2: the frames made ahead running under this one, snd_ahead)
+            ld a, 1
             ld [busy], a
             ldh a, [cur_rbh]                ; (banks 0-255 meanwhile, as the callers map them: in the
             push af                         ;   shadow too, an interrupt over the sound maps it back)
@@ -228,23 +242,22 @@ snd_frame:  push bc
             ld a, SND_BANK
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, T_SNDPROF                 ; (test builds: measured alone)
-            and a
-            jr z, .np
-            di
-.np:        ldh a, [rLY]
+#if T_SNDPROF
+            di                              ; (test builds: measured alone)
+            ldh a, [rLY]
             ld [prf_ly], a
-            call snd_run
-            ld a, T_SNDPROF                 ; (test builds: lines spent, sum / count / most)
-            and a
-            call nz, snd_prof
+#endif
+            call snd_tick
+#if T_SNDPROF
+            call snd_prof                   ; (test builds: lines spent, sum / count / most)
+#endif
             ei
             pop af
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             pop af
             ldh [cur_rbh], a
-            xor a
+            ld a, [sl_bz]
             ld [busy], a
 .x:         pop af
             ldh [rSVBK], a
@@ -253,11 +266,13 @@ snd_frame:  push bc
             pop bc
             ret
 ; the sound's byte at HL (its bank: sg_bank) -> A, HL + 1 (from the driver's bank)
-snd_rd:     ld a, [sg_bank]
+snd_rd:     ld a, [sg_bank]                 ; (cur_rb too: an interrupt maps it back)
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld a, [hl+]
             push af
             ld a, SND_BANK
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             pop af
             ret
@@ -267,6 +282,7 @@ snd_ev:     ld hl, sg_pos
             ld h, [hl]
             ld l, a
             ld a, [sg_bank]
+            ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld de, EVB
             ld a, [hl+]
@@ -284,19 +300,8 @@ snd_ev:     ld hl, sg_pos
             ld a, [hl]
             ld [de], a
             ld a, SND_BANK
-            ld [MBC5_BANKL], a
-            ret
-; the start: sound on, the driver cleared (game start)
-snd_init:   ldh a, [rSVBK]
-            push af
-            ld a, 7
-            ldh [rSVBK], a
-            ld a, SND_BANK
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            call snd_init_b
-            pop af
-            ldh [rSVBK], a
             ret
 snd_end0:
 
@@ -373,6 +378,15 @@ snd_prof:   ldh a, [rLY]
 #else
 snd_prof:   ret
 #endif
+; the start: sound on, the driver cleared (main.s, at the boot: by far_call)
+snd_init:   ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            call snd_init_b
+            pop af
+            ldh [rSVBK], a
+            ret
 snd_init_b: ld hl, SND_TK                   ; (WRAM 7 $D100-$D2FF)
             ld bc, $0200
             xor a
@@ -383,6 +397,9 @@ snd_init_b: ld hl, SND_TK                   ; (WRAM 7 $D100-$D2FF)
             jr nz, .c
             ld a, [SND_SFXT]
             ld [sfx_tempo], a
+            call sl_live                    ; (nothing made ahead)
+            xor a
+            ld [sl_late], a
             ld a, $FF
             ld [grp], a
             ld [cur_snd], a
@@ -441,7 +458,8 @@ snd_init_b: ld hl, SND_TK                   ; (WRAM 7 $D100-$D2FF)
 
 ; ---- a frame: the requests, the ticks, the envelopes, the output
 snd_run:    ld a, $77
-            ldh [$FF24], a                  ; (NR50: on again after a load)
+            ld c, $24
+            call SND_W                         ; (NR50: on again after a load)
             call q_proc
             ld a, [tfrac]
             add a, low(TICKS_PF)
@@ -2384,8 +2402,8 @@ gb_out:     xor a
             ret z
             ld a, b
             ld [g_nr51], a
-            ldh [$FF25], a
-            ret
+            ld c, $25
+            jp SND_W
 ; channel E
 g_one:      ld a, e
             add a, a
@@ -2490,15 +2508,17 @@ g_one:      ld a, e
             jr z, .w3
             ld [hl], c
             ld a, c
-            ldh [$FF1C], a
+            ld c, $1C
+            call SND_W
 .w3:        inc l
             call g_frq
             ret nc
+            ld c, $1D
             ld a, e
-            ldh [$FF1D], a
+            call SND_W
+            inc c
             ld a, d
-            ldh [$FF1E], a
-            ret
+            jp SND_W
 .noise:     ld a, [gfl]                     ; NR43 by the period, white or periodic
             ld l, a
             ld a, [gfh]
@@ -2543,12 +2563,11 @@ tone:       ld a, b
             ret z
             ld [hl], 0
             ld a, $08                       ; (volume 0, the DAC on: a silent restart)
-            ldh [c], a
+            call SND_W
             inc c
             inc c
             ld a, $80
-            ldh [c], a
-            ret
+            jp SND_W
 .on:        ld a, [hl]
             and a
             jr z, .st
@@ -2561,21 +2580,15 @@ tone:       ld a, b
             jr c, .up
             sub b                           ; down by A - B
             ld b, a
-.dl:        ld a, $F7
-            ldh [c], a
-            ld a, $F8
-            ldh [c], a
-            dec b
-            jr nz, .dl
+            ld a, $80
+            call gz
             jr .fq
 .up:        cpl
             inc a
             add a, b                        ; up by B - A
             ld b, a
-            ld a, $F8
-.ul:        ldh [c], a
-            dec b
-            jr nz, .ul
+            ld a, $40
+            call gz
 .fq:        inc l
             ld a, c
             cp $21
@@ -2586,24 +2599,23 @@ tone:       ld a, b
             ret nc
             inc c
             ld a, e
-            ldh [c], a
+            call SND_W
             inc c
             ld a, d
-            ldh [c], a
-            ret
+            jp SND_W
 .nf:        ld a, [hl]                      ; noise: NR43
             cp e
             ret z
             ld [hl], e
             ld a, e
-            ldh [$FF22], a
-            ret
+            ld c, $22
+            jp SND_W
 .st:        ld [hl], b                      ; start: volume B, add mode, a restart
             inc l
             ld a, b
             swap a
             or $08
-            ldh [c], a
+            call SND_W
             ld a, c
             cp $21
             jr z, .sn
@@ -2612,17 +2624,232 @@ tone:       ld a, b
             ld [hl], d
             inc c
             ld a, e
-            ldh [c], a
+            call SND_W
             inc c
             ld a, d
             or $80
-            ldh [c], a
-            ret
+            jp SND_W
 .sn:        ld [hl], e
             ld a, e
-            ldh [$FF22], a
+            ld c, $22
+            call SND_W
+            inc c
             ld a, $80
-            ldh [$FF23], a
+            jp SND_W
+; a sound register write into the frame's log (made ahead: snd_ahead; SND_W jumps here); A, HL kept
+gw_log:     push hl
+            push af
+            ld a, [sl_p]
+            ld l, a
+            and $7F
+            cp $7F
+            jr z, .x                        ; (full: never seen; 63 pairs)
+            pop af
+            push af
+            ld h, high(SLOG)
+            ld [hl], c
+            inc l
+            ld [hl+], a
+            ld a, l
+            ld [sl_p], a
+.x:         pop af
+            pop hl
+            ret
+; SND_W: the writes to the hardware, or to the log
+sl_live:    ld hl, SND_W
+            ld [hl], $E2                    ; (ldh [c], a)
+            inc hl
+            ld [hl], $C9                    ; (ret)
+            xor a
+            ld [sl_lg], a
+            ret
+sl_logm:    ld hl, SND_W
+            ld [hl], $C3                    ; (jp gw_log)
+            inc hl
+            ld [hl], low(gw_log)
+            inc hl
+            ld [hl], high(gw_log)
+            ld a, 1
+            ld [sl_lg], a
+            ret
+; B zombie-mode volume steps on register C ($FF00 + C): A = $80 down ($F7, $F8 a step), $40 up ($F8)
+gz:         push hl
+            ld h, a
+            ld a, [sl_lg]
+            and a
+            jr nz, .lg
+            bit 7, h
+            jr z, .up
+.dl:        ld a, $F7
+            ldh [c], a
+            ld a, $F8
+            ldh [c], a
+            dec b
+            jr nz, .dl
+            pop hl
+            ret
+.up:        ld a, $F8
+.ul:        ldh [c], a
+            dec b
+            jr nz, .ul
+            pop hl
+            ret
+.lg:        push bc
+            ld a, c
+            or h
+            ld c, a
+            ld a, b
+            call gw_log
+            pop bc
+            pop hl
+            ret
+; ---- the frame's sound (snd_frame): played from a log made ahead, or made now (a frame due while one is
+; being made ahead and none ready: counted, made after it)
+snd_tick:   ld a, [sl_n]
+            and a
+            jr nz, sl_play
+            ld a, [sl_bz]
+            and a
+            jp z, snd_run
+            ld hl, sl_late
+            inc [hl]
+            ret
+sl_play:    ld hl, sl_n
+            dec [hl]
+            ld a, [sl_rd]
+            ld l, a
+            xor $80
+            ld [sl_rd], a
+            ld h, high(SLOG)
+            ld a, [hl+]
+            and a
+            ret z
+            ld b, a
+.l:         ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            bit 7, c
+            jr nz, .dn
+            bit 6, c
+            jr nz, .up
+            ldh [c], a
+.n:         dec b
+            jr nz, .l
+            ret
+.dn:        res 7, c
+            ld d, a
+.dl:        ld a, $F7
+            ldh [c], a
+            ld a, $F8
+            ldh [c], a
+            dec d
+            jr nz, .dl
+            jr .n
+.up:        res 6, c
+            ld d, a
+            ld a, $F8
+.ul:        ldh [c], a
+            dec d
+            jr nz, .ul
+            jr .n
+; NZ: the sound made ahead is due (game.s game_loop, by far_call): a frame late, or a pause waiting for it; or no
+; boss in the level (the time after the step is the player's stage's, game.s pre_run: the sound's rest now); or
+; a step that may leave the game loop (a death, the act's end, the demo: nothing left stopped)
+snd_lt:     ldh a, [bo_v]
+            and a
+            jr nz, .b
+            inc a
+            ret
+.b:         ld a, [death]
+            ld hl, lvl_state
+            or [hl]
+            ld hl, dm_on
+            or [hl]
+            ld hl, pz_req
+            or [hl]
+            ret nz
+            ldh a, [rSVBK]
+            ld b, a
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [sl_late]
+            ld c, a
+            ld a, b
+            ldh [rSVBK], a
+            ld a, c
+            and a
+            ret
+; carry: under SL_MIN lines left before the step's V-Blank
+SL_MIN     = 40
+sl_room:    ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            ret z                           ; (its first frame)
+            dec a
+            scf
+            ret nz
+            ldh a, [rLY]
+            cp 144 - SL_MIN
+            ccf
+            ret
+; ---- the next frames' sound made in the step's spare time (game.s snd_pre: a coroutine the V-Blank may stop),
+; their register writes logged (two frames: the step's), so that snd_frame at the HUD's line only plays them
+snd_ahead:  ldh a, [rSVBK]
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+.l:         ld a, [sl_n]
+            cp 2
+            jr nc, .c
+            ldh a, [bo_v]                   ; (no boss: only with time for it before the step's V-Blank, the
+            and a                           ;   rest of the sound where the player's stage runs would weigh on
+            jr nz, .go                      ;   the step; else made at the HUD's line as it comes)
+            call sl_room
+            jr c, .c
+.go:        ld a, 2
+            ld [busy], a
+            ld a, [sl_wr]
+            inc a
+            ld [sl_p], a
+            call sl_logm
+            call snd_run
+            call sl_live
+            ld a, [sl_wr]
+            ld l, a
+            ld a, [sl_p]
+            sub l
+            dec a
+            srl a
+            ld h, high(SLOG)
+            ld [hl], a
+            di
+            ld a, l
+            xor $80
+            ld [sl_wr], a
+            ld hl, sl_n
+            inc [hl]
+            ei
+            jr .l
+.c:         di                              ; the frames due meanwhile
+            ld a, [sl_late]
+            and a
+            jr z, .x
+            dec a
+            ld [sl_late], a
+            ld a, [sl_n]
+            and a
+            jr z, .lv
+            call sl_play
+            ei
+            jr .c
+.lv:        ei
+            call snd_run
+            jr .c
+.x:         ld [busy], a
+            ei
+            pop af
+            ldh [rSVBK], a
             ret
 
 SND_SFXT:   incbin_bytes S_SFXT

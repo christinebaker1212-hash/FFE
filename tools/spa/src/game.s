@@ -184,8 +184,16 @@ game_loop:  call wait_vbl
             call prof_mk
             ld a, [co_st]                   ; the player's step: begun in the step before's spare time and
             cp 2                            ;   stopped by its V-Blank (co_susp): the rest now; made already
-            call z, co_resume               ;   (pre_run); or now
-            ld a, [pre_f]
+            jr nz, .ps                      ;   (pre_run); or now. The sound's made ahead (snd_pre): its rest
+            ld a, [pre_f]                   ;   at the step's end, unless a frame of it is due already or a
+            and a                           ;   pause waits for it
+            jr nz, .rs
+            ld hl, snd_lt
+            ld a, SND_BANK
+            call far_call
+            jr z, .ps
+.rs:        call co_resume
+.ps:        ld a, [pre_f]
             and a
             call z, plr_step
             xor a
@@ -247,7 +255,20 @@ game_loop:  call wait_vbl
             ld hl, sp_ovf                   ; (a line with more than 10 sprites: objs.s, in the spare time)
             ld a, OBJB
             call far_call
-            call pre_run
+            ld a, [co_st]                   ; (the sound's coroutine left stopped: its rest now, while the step
+            cp 2                            ;   lasts)
+            jr nz, .pr
+            call snd_now
+            jp z, game_loop
+            ld a, 1
+            call co_resa
+            ld a, [co_st]
+            and a
+            jp nz, game_loop
+.pr:        call pre_run
+            ld a, [pz_req]                  ; (a pause waiting: nothing begun that it would wait for)
+            and a
+            call z, snd_pre
             jp game_loop
 .clear:     ld a, [ss_go]                   ; (the special stage first: ss.s)
             and a
@@ -308,7 +329,8 @@ pre_run:    ldh a, [bo_v]
 .go:        call pres_snap
             ld a, 1
             ld [pre_f], a
-co_run:     push af                         ; (the caller's banks; co_ret)
+            ld hl, plr_step
+co_run:     push af                         ; (HL: the coroutine's routine; the caller's banks: co_ret)
             ldh a, [cur_rb]
             push af
             ldh a, [cur_rbh]
@@ -320,12 +342,32 @@ co_run:     push af                         ; (the caller's banks; co_ret)
             ld [co_msp], sp
             ld a, 1
             ld [co_st], a
-            call plr_step
+            call far_call.go                ; (jp hl)
             di
             xor a
             ld [co_st], a
             jr co_ret
-co_resume:  push af
+; the next frames' sound in the step's spare time in a boss fight (snd.s snd_ahead, as a coroutine as that: game_loop
+; calls it at pre_run's depth; its rest, if the V-Blank stops it, at the step's end, or where the player's runs if a
+; frame of it is due)
+snd_pre:    ld a, [co_st]
+            and a
+            ret nz
+            ld hl, snd_ahd
+            jr co_run
+snd_ahd:    ld hl, snd_ahead
+            ld a, SND_BANK
+            jp far_call
+; NZ: still in the step (before its V-Blank)
+snd_now:    ldh a, [vbl_last]
+            ld b, a
+            ldh a, [vbl_cnt]
+            sub b
+            cp 2
+            sbc a
+            ret
+co_resume:  ld a, 3                         ; (A: the state it runs in; 3: not stopped again)
+co_resa:    push af
             ldh a, [cur_rb]
             push af
             ldh a, [cur_rbh]
@@ -335,7 +377,8 @@ co_resume:  push af
             ldh a, [rVBK]
             push af                         ; (SP = co_msp again)
             di
-            ld a, 3
+            ld hl, sp + 9
+            ld a, [hl]
             ld [co_st], a
             ld a, [co_len]
             ld c, a
@@ -433,32 +476,9 @@ samp_init:  ret
 ; the last 16 steps are kept in WRAM 3 at $DC00 (64 bytes each: pairs LY, V-Blank count; WRAM 7 $DE80: per object program
 ; 64 x (address, bank, 0, lines, steps))
 #if T_PROF
-prof_end:   ld a, 3
-            ldh [rSVBK], a
-            ld a, [prof_r]
-            inc a
-            and 15
-            ld [prof_r], a
-            ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, $DC00
-            add hl, de
-            ld de, prof_t
-            ld b, 36
-.c:         ld a, [de]
-            inc de
-            ld [hl+], a
-            dec b
-            jr nz, .c
+prof_end:   ld hl, prof_endb                ; (plr.s: here for room)
             ld a, 1
-            ldh [rSVBK], a
-            ret
+            jp far_call
 #else
 #if T_SAMP
 prof_go:    ld a, 1                         ; (--samp: the step's stage with each sample, as prof.py numbers them)
@@ -484,7 +504,9 @@ restore_bgm: ld a, [bgm_lock]
             jr z, .l
             call play_inv
             jr .s
-.l:         call lvl_bgm
+.l:         ld hl, lvl_bgm                  ; (card.s)
+            ld a, CARDB
+            call far_call
 .s:         ld a, [P_SHOES]
             and a
             ret z

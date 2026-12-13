@@ -26,6 +26,11 @@ bw_build:
 #if T_PROF
             call prof_mk
 #endif
+            ldh a, [bo_v]                   ; (the last step's tiles not up yet, or the map copy in flight
+            bit 3, a                        ;   shown only at the step's V-Blank, its V-Blank taken by other
+            ret nz                          ;   work, as a fade's: this step's made the next, not waited for)
+            call bw_skip
+            ret c
             ld a, [bw_req]
             and a
             jr nz, .cmp
@@ -590,6 +595,46 @@ bw_wait:    ld a, [hd_attr]
             halt
             nop
             jr bw_wait
+; carry: the map copy in flight (view.s map_copy: tiles, then from line 72 attributes, 16 bytes a line) is
+; shown only at the step's V-Blank, not at the one in its middle (bw_wait would take most of the step)
+bw_skip:    ld a, [hd_attr]
+            ld b, a
+            ld a, [hd_rem]
+            ld c, a
+            or b
+            ld d, a
+            ldh a, [map_fl]
+            or d
+            ret z
+            ldh a, [vbl_last]
+            ld d, a
+            ldh a, [vbl_cnt]
+            sub d
+            jr nz, .y                       ; (the step's second frame)
+            ld a, c
+            and a
+            jr nz, .y
+            ldh a, [rHDMA5]                 ; the blocks left, and the attributes' 64 still to come
+            bit 7, a
+            ld c, 0
+            jr nz, .d
+            and $7F
+            inc a
+            ld c, a
+.d:         ld a, b
+            and a
+            ld a, c
+            jr z, .t
+            add a, 64
+.t:         ld c, a
+            ldh a, [rLY]
+            add a, c
+            ret c
+            cp 144
+            ccf
+            ret
+.y:         scf
+            ret
 ; the mirror's entries the boss replaced back in (the list: place, attribute, tile)
 bw_rest:    ld a, [bw_np]
             and a

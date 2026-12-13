@@ -226,6 +226,29 @@ cd_none:    ld a, 1
             ld a, 1
             ldh [rSVBK], a
             jp lvl_bgm
+; PlayLevelBGM (here: the fixed bank is full; game.s restore_bgm far-calls it): the level's sound group and music (the NGPC: NSI 1 .. GA 2 groups $10-$1B with
+; songs $32-$3D, Last Utopia $1E / $40, Chaotic Space $1D / $3F)
+lvl_bgm:    ld a, [cur_level]
+            add a, LVL_BASE
+            ld b, $1E
+            ld c, $40
+            cp 12
+            jr z, .g
+            ld b, $1D
+            ld c, $3F
+            cp 13
+            jr z, .g
+            ld c, a
+            add a, $10
+            ld b, a
+            ld a, c
+            add a, $32
+            ld c, a
+.g:         ld a, b
+            call snd_group
+            ld l, c
+            ld h, 0
+            jp snd_play
 ; byte_6714 (Game_StartPlay): the HUD shown and the player kept on the screen (plr.s plr_lock), but in Sky Chase
 ; and Last Utopia (there Tails's plane, TlsPln_FlyIn, and the Knuckles fight, Knux_LockCam, set it)
 cd_6714:    ld a, [cur_level]
@@ -1499,6 +1522,7 @@ rcopy:      ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 cram_end:
+
 
 section wram, $C2F0
 cd_on:      ds 1                            ; the title card shows (bgc.s: no palette cycles)

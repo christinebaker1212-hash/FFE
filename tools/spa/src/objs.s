@@ -6843,6 +6843,44 @@ bd_go:
 ; (the last thing in this bank: build.py makes the table from the routines' addresses, and its length changes)
 ngp_code:   incbin_bytes NGPCODE
 
+; carry: the object is off the screen (IsOnScreen) and 128 px or more from the player, either way: nothing of it
+; shows and the player cannot touch it. For objects that only wait for the player (springs, spikes ...): the rest
+; of their step is skipped then, as nothing in it would happen (here, not in the fixed bank: obj.s is_on_screen)
+o_idle:     call is_on_screen
+            ret nc
+            ldh a, [oz]
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld de, P_X
+            call .d
+            ret c
+            ld a, l
+            add a, 3
+            ld l, a
+            ld de, P_Y
+.d:         ld a, [de]                      ; carry: |[HL] - [DE]| >= 128 (16 bits)
+            ld c, a
+            inc de
+            ld a, [de]
+            ld b, a
+            ld a, [hl+]
+            sub c
+            ld c, a
+            ld a, [hl]
+            sbc b
+            ld b, a
+            ld a, c
+            add a, 128
+            ld a, b
+            adc a, 0
+            jr z, .near
+            scf
+            ret
+.near:      and a
+            ret
+
 section wram, $C300
 sh_c:       ds 2
 osc_t:      ds 1

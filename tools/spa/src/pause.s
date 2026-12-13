@@ -38,6 +38,9 @@ pz_chk:     call pz_pad
             ld hl, lvl_state
             or [hl]
             ret nz
+            ld a, [co_st]                   ; (the spare time's coroutine stopped by this V-Blank, game.s: its
+            cp 2                            ;   rest first, the pause the next step)
+            jr z, .wt
             ldh a, [map_fl]                 ; a map copy still going on: the next step
             ld hl, hd_attr
             or [hl]
