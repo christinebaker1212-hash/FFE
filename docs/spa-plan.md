@@ -949,8 +949,49 @@ checked off with what was done.
    ring scatter, shield / invincibility / shoes visuals, the title's load (8 frames for 2), the card's Sonic after a
    reload, the last lag in bomb bends, the SEGA voice, the intro, saves / CONTINUE / options kept, the rooms (Trial,
    Puzzle Build / View / Initialize, Ranking), the Game Option's SPECIAL STAGE.
-6. [ ] A playable Super Sonic (from the decomp): all seven Emeralds and 50 rings, the jump then the button in the
-   air with its hold time, its speeds, the ring drain, instant return to Sonic at 0 rings, its palette and music.
-7. [ ] Title-screen code Up x3, Down x3, Left x3, Right x3: all Emeralds.
+6. [x] A playable Super Sonic. The NGPC game has Super Sonic only in Chaotic Space (flying) and in the scene before it
+   (SonicTurnSuper / Boss6_SupRise); the rules for playing as him are Sonic 2's, on this game's own pieces
+   (plr.s `sup_*`, `p_sup`):
+   - turning Super: all six Chaos Emeralds (this game has six: `ss_emr` bits 0-5) and 50 rings or more; in a jump
+     (`sup_jf`: S2's jumping flag, set by `p_jump`, cleared when the hit box changes on landing), rising at most 4
+     (S2's -$400, the jump's release cap here) or falling, the jump button pressed again; not in the demo, a death
+     or from the signpost on;
+   - the hold: Sonic stops in the air, upright (the spring's pose, sprite $4A), invincible, for the NGPC's own
+     turning pattern: Boss6_SupBits (2 bits a step: 31 steps, about a second) choosing SupRisePals' palette pairs
+     (Sonic's $0 / $7, Super's $110 / $112 and $111 / $112), with the sound $AC and Chaotic Space's music (group
+     $1D, song $3F; not in a boss fight, whose music is locked); an object that moves him meanwhile ends it;
+   - Super: Plr_CSFrame's flicker ($110 / $111 by GlobalTimer, with $112) each step; ground top speed x 5/3,
+     acceleration x 4, deceleration x 2 ($D55 / $80 / -$240 for $800 / $20 / -$120; with speed shoes $F00 / $C0;
+     S2's $A00 / $30 / $100 for $600 / $C / $80), the air's likewise ($D55 / $100 for $800 / $40), the jump $B10
+     (S2's $800 for $680); invincible with the invincibility attack box (badniks broken on touch);
+   - a ring off every 30 steps (a second, S2's 60 frames); at 0 Sonic again at once (his palettes, the level music,
+     the invincibility off unless a monitor's time is left); also at the signpost / capsule (the act's music kept)
+     and on a death (Death_SuperOut's palettes).
+   The palettes go up in the V-Blank through the fade's hook (fd_f bit 6, bgc.s `fd_vbl`, `SUP_PALS` made at build
+   time from the ROM's ids); while Super no object borrows Sonic's palettes (objs.s `pal_near2`). Found with it: the
+   invincibility monitor never set the invincibility attack box (CheckInvinc does while it lasts), so badniks
+   touched while invincible were not broken: fixed (plr.s `inv_box`). The HUD's life icon uses Sonic's palette 0, so
+   it flickers with him (as it would on the NGPC: one palette slot).
+   **His pictures (owner, 2026-12-13: "Use this.")** come from the owner's Super Sonic sprite sheet in this game's
+   style, `roms/supersonic_sheet.png` (git-ignored like the ROM, read at build time; without it Super Sonic is
+   Sonic's pictures in Super's colours). `tools/spa/supsheet.py`:
+   - each of Sonic's frames is found on the sheet by its colours (numpy correlation; the sheet's six colours are
+     exactly Super's palettes $110 / $112); the figures it lands on become that frame's Super version, in the
+     frame's own place (hit boxes, offsets and animations unchanged): 80 frames;
+   - by hand (`BY_HAND`): the top-speed run's figure-8 "loop" legs are Super's flying dash (owner: "Any running
+     sprites that have the loop legs would be replaced by flying graphics"); the two lying / flying frames (the
+     sheet draws them facing the other way: mirrored);
+   - frames that are another frame turned a quarter or mirrored in the ROM (wall / ceiling walk and run, ...) take
+     that frame's Super version the same way (`_derive`), so the dash runs up walls and ceilings;
+   - the run's 45 / 135 degree frames (drawn anew in the ROM): the sheet's own tilted dash turned a quarter or
+     mirrored (`TURNED`). Pixel perfect is a requirement (owner): only flips and quarter turns, never resampling;
+   - 118 of 132 frames; without a sheet version (push, the kicks, 53-54, 3F-43) Sonic's picture in Super's colours.
+   Engine: frame ids $100 + (spr.s `spr_build`: while Super's palettes show, `SUP_PS`), their directory at $4400 of
+   bank 4 and their tiles in banks 256+ after the scripts' table (`spr_th` -> MBC5_BANKH around the V-Blank DMA);
+   frames up to 15 sprites (VRAM bank 1 tiles 0-31 are Sonic's). The pointer table moved to $4800 (it ran into the
+   entries for frames 128-132 before). `restore_bgm` / `play_inv` moved to bank 2 for the fixed bank's room.
+7. [x] Title-screen code Up x3, Down x3, Left x3, Right x3 (scr.s `t_code`, during the title's animation and PRESS
+   "A" BUTTON; the ring sound when done): all six Emeralds for every game started until the power is off (ss_emr
+   bit 7, given at game_start by boss.s `puz_init`).
 8. [ ] The 1:1 audit with the NGPC (orig.py / osnap.py level by level, menus, UI, sound).
 9. [ ] The later levels: bosses 4-6 (Aerobase, Gigantic Angel, Last Utopia), Chaotic Space, the endings.

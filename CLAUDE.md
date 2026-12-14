@@ -314,6 +314,10 @@ work remaining, scope and plan. Commit and push it with the work.
   drain over time, its speeds, instant return to Sonic at 0 rings, its palette and music), and a title-screen code
   (Up x3, Down x3, Left x3, Right x3) that gives all Emeralds. After that the 1:1 audit with the NGPC, then the later
   levels (bosses 4-6 ...). Work list: `docs/spa-plan.md` "Owner's list (2026-12-13)".
+  Done (2026-12-13/14): the SP pipe caps, the palettes at speed (palchk.py), the Room menu's exit, a playable Super
+  Sonic (S2's rules on this game's pieces; his pictures from the owner's sheet `roms/supersonic_sheet.png`, git-ignored,
+  read at build time by `tools/spa/supsheet.py`: pixel perfect, the loop-legs run as the flying dash), the title code.
+  The bosses' cell-colour fix is designed (item 3), next with item 5.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

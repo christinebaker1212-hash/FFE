@@ -8,13 +8,12 @@
 section bank 0, main_end
 game_start: xor a
             ld [cur_level], a
-            ld [ss_emr], a
             ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's less one: the HUD starts at 2)
             dec a
             ld [lives], a
             ld a, START_LEVEL
             ld [cur_level], a
-            ld hl, puz_init                 ; (boss.s)
+            ld hl, puz_init                 ; (boss.s; and the emeralds: none, or the title code's)
             ld a, BOSSB
             call far_call
             ldh a, [rDIV]                   ; InitializeRNG (the clock's minutes / seconds there)
@@ -480,29 +479,12 @@ prof_end:   ret
 #endif
 ; RestoreBGM: the level's music (or the invincibility theme), sped up again with speed shoes; not
 ; while locked (a boss, the act's end)
-restore_bgm: ld a, [bgm_lock]
-            and a
-            ret nz
-            ld a, [P_FL]
-            bit 6, a
-            jr z, .l
-            call play_inv
-            jr .s
-.l:         ld hl, lvl_bgm                  ; (card.s)
-            ld a, CARDB
-            call far_call
-.s:         ld a, [P_SHOES]
-            and a
-            ret z
-            ld hl, 1                        ; (tempo 150 %)
-            jp snd_play
-; PlayInvincMusic (sound group 3, song $23)
-play_inv:   xor a
-            ld [bgm_cnt], a
-            ld a, 3
-            call snd_group
-            ld hl, $23
-            jp snd_play
+restore_bgm: ld hl, rbgm_b                   ; (bgc.s: the fixed bank's room)
+            ld a, 2
+            jp far_call
+play_inv:   ld hl, pinv_b
+            ld a, 2
+            jp far_call
 ; DoExtraLife: a life, the 1-up jingle (group 2, $22), the level music back after 120 steps
 extra_life: ld hl, lives
             inc [hl]

@@ -332,7 +332,45 @@ fd_dk:      ld a, b
             ret
 
 ; the step's V-Blank (game.s, while fd_f is set): the palettes read (bit 0) or the darkened ones written (bit 1)
-fd_vbl:     ldh a, [rSVBK]
+fd_vbl:     ldh a, [fd_f]                   ; (bit 6: Super Sonic's palettes, plr.s sup_pal: OBJ 0-3 from SUP_PALS
+            bit 6, a                        ;   set SUP_PS; not while a fade is on, which writes them)
+            jr z, fd_vbl0
+            res 6, a
+            ldh [fd_f], a
+            bit 7, a
+            jr nz, fd_vbl0
+            ld a, [SUP_PS]
+            swap a
+            add a, a
+            ld l, a
+            ld h, high(SUP_PALS)
+            ld de, rOCPS
+            ld b, 0
+.sl:        di                              ; (as .wr: 32 bytes)
+            ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .sw
+            ld a, b
+            ld c, e
+            ldh [c], a
+            inc c
+            ld a, [hl+]
+            ldh [c], a
+            ei
+            inc b
+            bit 5, b
+            jr z, .sl
+            ldh a, [fd_f]                   ; (only these: the rest as game.s does without a fade)
+            and a
+            jr nz, fd_vbl0
+            call pal_vbl
+            ld a, [bgc_pend]
+            and a
+            ret z
+            jp bgc_go
+.sw:        ei
+            jr .sl
+fd_vbl0:    ldh a, [rSVBK]
             push af
             ld a, 6
             ldh [rSVBK], a
@@ -1020,6 +1058,36 @@ samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped
             pop hl
             ret
 #endif
+
+; (game.s restore_bgm / play_inv)
+rbgm_b:     ld a, [bgm_lock]
+            and a
+            ret nz
+            ld a, [P_FL]
+            bit 6, a
+            jr z, .l
+            call pinv_b
+            jr .s
+.l:         ld hl, lvl_bgm                  ; (card.s)
+            ld a, CARDB
+            call far_call
+.s:         ld a, [P_SHOES]
+            and a
+            ret z
+            ld hl, 1                        ; (tempo 150 %)
+            jp snd_play
+; PlayInvincMusic (sound group 3, song $23; Super Sonic: Chaotic Space's, group $1D, song $3F: plr.s sup_chk)
+pinv_b:     xor a
+            ld [bgm_cnt], a
+            ld hl, $23
+            ld a, [SUP_ON]
+            and a
+            ld a, 3
+            jr z, .g
+            ld a, $1D
+            ld l, $3F
+.g:         call snd_group
+            jp snd_play
 bgc_end:
 
 section wram, $C0CC                 ; (outside the level's RAM: the demo, bgc.s dm_*)

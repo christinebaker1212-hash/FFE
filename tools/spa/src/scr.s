@@ -53,6 +53,7 @@ sv_ss      = SCRW + 109            ; the title animation: its scroll stream's pl
 sv_ta      = SCRW + 111            ;   a counter
 sv_fv      = $CFCA                 ; (ta_fade: the frame it began in)
 sv_npre    = $CFC3                 ; (no ta_pre this step)
+sv_code    = $CFCC                 ; (t_code: the title code's keys so far)
 sv_fst     = $CFC4                 ; (the fade state staged at SCRF: ta_pre)
 HC_ST      = $CF80                 ; the V-Blank's start: line 0's palettes, the first write's index, the
                                    ;   first piece (67 bytes; 64-aligned; screens.py HC_ST)
@@ -1088,7 +1089,9 @@ scr_title:  ld sp, $C800
 ; (loc_3E375B). A at any time before it: the title at once with its music (LoadTitleScr)
 TA_W0      = 10                     ; (steps from the load to the ring's first line)
 TA_W1      = 32                     ; (steps with the ring at rest before the logo)
-t_anim:     ld a, 1
+t_anim:     xor a                           ; (the title code: from its start, t_code)
+            ld [sv_code], a
+            ld a, 1
             call snd_group
             ld a, low(690)
             ld [sv_tm], a
@@ -1253,7 +1256,8 @@ ta_st2:     call tm_dec
             jr nz, .a
             ld hl, $83
             call snd_play
-.a:         ld a, [sv_sp]
+.a:         call t_code                     ; (the title code: here too)
+            ld a, [sv_sp]
             bit 4, a
             ret z
             ld sp, $C800                    ; (LoadTitleScr: the title at once, its music)
@@ -1542,7 +1546,8 @@ t_press:    xor a                           ; (the music, the copyright line, So
             ld [sv_ct2], a
             add a, 4                        ; (variant 4: the copyright line alone)
             call txt_var
-.nb:        ld a, [sv_sp]
+.nb:        call t_code
+            ld a, [sv_sp]
             bit 4, a                        ; A
             jr nz, .a
             call tm_dec
@@ -1553,6 +1558,50 @@ t_press:    xor a                           ; (the music, the copyright line, So
             call scr_black
             xor a
             jp sw_title
+; the title code (owner's): Up x 3, Down x 3, Left x 3, Right x 3 while PRESS "A" BUTTON shows: all six Chaos
+; Emeralds for the games started until the power is off (ss_emr bit 7: boss.s puz_init at game_start; plr.s sup_chk:
+; Super Sonic), with the ring sound; a wrong key starts it again (Up: as its first)
+t_code:     ld a, [sv_sp]
+            and a
+            ret z
+            ld b, a
+            ld hl, sv_code
+            ld a, [hl]
+            cp 12
+            jr c, .i
+            xor a
+            ld [hl], a
+.i:         ld c, -1
+.d:         inc c
+            sub 3
+            jr nc, .d
+            ld a, c
+            add a, low(.keys)
+            ld e, a
+            ld a, high(.keys)
+            adc 0
+            ld d, a
+            ld a, [de]
+            cp b
+            jr nz, .no
+            inc [hl]
+            ld a, [hl]
+            cp 12
+            ret nz
+            ld [hl], 0
+            ld a, [ss_emr]
+            set 7, a
+            ld [ss_emr], a
+            ld hl, $9A                      ; (Ring)
+            jp snd_play
+.no:        ld a, b
+            cp $04
+            ld a, 1
+            jr z, .s
+            xor a
+.s:         ld [hl], a
+            ret
+.keys:      db $04, $08, $02, $01
 ; the countdown (sv_tm) a step on; Z at its end
 tm_dec:     ld hl, sv_tm
             ld a, [hl]

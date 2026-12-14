@@ -1835,7 +1835,8 @@ setup_ani:  ld a, [P_ANI + 1]
 .c:         call cam_follow
 ; the step's end (DoPlrMainAction's tail): CheckInvinc (+3E down; at 0 invincibility ends), the
 ; hurt timer +48 down
-plr_tail:   ld hl, bgm_cnt                  ; CheckBGMRestart
+plr_tail:   call sup_step                   ; (Super Sonic: palettes, rings, the attack box)
+            ld hl, bgm_cnt                  ; CheckBGMRestart
             ld a, [hl]
             and a
             jr z, .i
@@ -1853,6 +1854,9 @@ plr_tail:   ld hl, bgm_cnt                  ; CheckBGMRestart
             sbc 0
             ld [hl-], a
             or [hl]
+            jr nz, .ib
+            ld a, [SUP_ON]                  ; (Super Sonic stays invincible)
+            and a
             jr nz, .h
             ld hl, P_FL                     ; (ran out: invincibility off, its attack box too
             bit 6, [hl]                     ;   unless rolling)
@@ -1870,6 +1874,10 @@ plr_tail:   ld hl, bgm_cnt                  ; CheckBGMRestart
             ld [hl+], a
             ld [hl+], a
             ld [hl], a
+            jr .h
+.ib:        ld hl, P_FL                     ; (while it lasts, invincible: the invincibility attack box
+            bit 6, [hl]                     ;   when there is none, HbAtk_39C206)
+            call nz, inv_box
 .h:         ld a, [P_SHOES]                 ; SpeedUpTimeout: a step every 16 frames (GlobalTimer)
             and a
             jr z, .u
@@ -1894,6 +1902,7 @@ hb_unroll:  ld a, [P_BOX]
             ret z
 hb_set0:    xor a
             ld [P_BOX], a
+            ld [sup_jf], a
             ld hl, HB_STAND                 ; (body HbBdy_39939E, no attack box)
             ld de, 0
             call hb_store
@@ -1911,7 +1920,9 @@ hb_roll:    ld b, 1
 hb_spdash:  ld b, 2
             jr hb_small
 hb_crouch:  ld b, 3
-hb_small:   ld a, [P_BOX]
+hb_small:   xor a
+            ld [sup_jf], a
+            ld a, [P_BOX]
             cp b
             ret z
             ld a, b
@@ -2259,6 +2270,7 @@ p_walk_l:   ld hl, $30
             ld hl, $F00
             ld de, $40
 .s:         ld bc, -$120
+            call sup_acc                    ; (Super Sonic's)
             call accel
             call check_roll
             call calc_xy
@@ -3331,7 +3343,14 @@ p_jump:     ld hl, $85                      ; (Jump)
             ld [sn_f], a
             ld a, $09
             ld [sn_f + 1], a
-            ld a, [P_ANG]
+            ld a, [SUP_ON]                  ; (Super Sonic: $B10, S2's $800 for $680)
+            cp 2
+            jr nz, .j
+            ld a, $10
+            ld [sn_f], a
+            ld a, $0B
+            ld [sn_f + 1], a
+.j:         ld a, [P_ANG]
             add a, $40
             call sine_lk
             ld a, [sn_c]
@@ -3350,6 +3369,8 @@ p_jump:     ld hl, $85                      ; (Jump)
             call set_ani
             call hb_roll
             call set_air
+            ld a, 2                         ; (jumping: Super Sonic may turn from the next step)
+            ld [sup_jf], a
             ld hl, p_jump_l
             call set_state
 p_jump_l:   ld a, [jhold]                   ; Plr_Jump_Up: released: Y speed at most 4
@@ -3387,7 +3408,9 @@ p_leave:    call set_air
             xor a
             ld [P_MOVE], a
             call ani_off
-p_float:    ld hl, P_FL                     ; Plr_Rebound (bit 3, from a badnik): up at $6C0
+p_float:    call sup_chk                    ; (Super Sonic: the jump pressed again)
+            jp c, p_sup
+            ld hl, P_FL                     ; Plr_Rebound (bit 3, from a badnik): up at $6C0
             bit 3, [hl]
             jr z, .nr
             res 3, [hl]
@@ -3461,38 +3484,42 @@ air_drag:   ld a, [P_HURT]
             ld l, a
             ld a, [P_XSP + 1]
             ld h, a
-            ld a, [jhold]
+            ld bc, $40                      ; (Super Sonic: $100, $D55)
+            ld de, $800
+            ld a, [SUP_ON]
+            cp 2
+            jr nz, .n
+            ld bc, $100
+            ld de, $D55
+.n:         ld a, [jhold]
             bit 3, a
             jr z, .left
             ld a, [P_SF]
             res 7, a
             ld [P_SF], a
-            ld bc, $40
             add hl, bc
-            ld de, $800
             call sle
             jr c, .st
-            ld bc, -$40
-            add hl, bc
+            call hl_bc
             call sle
             jr nc, .st
-            ld hl, $800
+            ld h, d
+            ld l, e
             jr .st
 .left:      bit 2, a
             jr z, .drag
             ld a, [P_SF]
             set 7, a
             ld [P_SF], a
-            ld bc, -$40
-            add hl, bc
-            ld de, -$800
+            call neg_de
+            call hl_bc
             call scmp
             jr nc, .st
-            ld bc, $40
             add hl, bc
             call scmp
             jr c, .st
-            ld hl, -$800
+            ld h, d
+            ld l, e
 .st:        ld a, l
             ld [P_XSP], a
             ld a, h
@@ -4221,7 +4248,8 @@ p_tmo:      ld hl, $87
             ret
 
 ; collision; the camera stays (sub_39C9D9 returns while DeathMode is set)
-p_death:    xor a                           ; (DoDeath: no body / attack box, no shield or invincibility,
+p_death:    call sup_die                    ; (Super Sonic: Sonic's palettes again, Death_SuperOut)
+            xor a                           ; (DoDeath: no body / attack box, no shield or invincibility,
             ld hl, P_BODY                   ;  its timer 200)
             ld b, 8
 .cb:        ld [hl+], a
@@ -4838,6 +4866,242 @@ plr_lock:   ld a, [b6714]                   ; (card.s cd_6714)
             ld [P_GSP + 1], a
             ld [P_XSP], a
             ld [P_XSP + 1], a
+            ret
+
+; ---- Super Sonic: Sonic 2's rules (Sonic_CheckGoSuper, Sonic_Super, Sonic_RevertToNormal) on this game's own turning
+; Super (SonicTurnSuper / Boss6_SupRise: the palette pattern Boss6_SupBits / SupRisePals, the sound $AC; Chaotic
+; Space's music, group $1D song $3F, and Plr_CSFrame's flicker of palettes $110 / $111 with $112). All six Chaos
+; Emeralds (ss_emr) and 50 rings or more: in a jump (sup_jf), rising at most 4 (S2's -$400) or falling, the jump
+; pressed again: held in the air, invincible, while the NGPC's pattern runs (31 steps, about a second); then Super:
+; top speed x 5/3, acceleration x 4, deceleration x 2 (S2's $A00 / $30 / $100 for $600 / $C / $80), the air's
+; likewise, the jump $B10 (S2's $800 for $680); invincible (the invincibility attack box); a ring off every 30 steps
+; (a second); at 0 rings Sonic again at once (his palettes, the level music); also at the act's end and on a death.
+; carry: turning Super now (p_float goes to p_sup)
+sup_chk:    ld hl, sup_jf
+            ld a, [hl]
+            cp 1
+            jr z, .j
+            jr c, .no
+            dec [hl]                        ; (2: the jump's first step: from the next)
+.no:        and a
+            ret
+.j:         ld a, [jpress]
+            and $30
+            jr z, .no
+            ld a, [SUP_ON]
+            ld hl, dm_on                    ; (not in the demo)
+            or [hl]
+            ld hl, death
+            or [hl]
+            jr nz, .no
+            ld a, [lvl_state]
+            cp 2
+            jr nc, .no
+            ld a, [ss_emr]
+            cpl
+            and $3F
+            jr nz, .no
+            ld a, [rings + 1]
+            and a
+            jr nz, .r
+            ld a, [rings]
+            cp 50
+            jr c, .no
+.r:         ld a, [P_YSP]
+            ld l, a
+            ld a, [P_YSP + 1]
+            ld h, a
+            ld de, $400
+            call sle
+            ret nc
+            xor a                           ; turning Super: held where it is
+            ld [sup_jf], a
+            ld [SUP_T], a
+            ld hl, P_XSP
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld [P_GSP], a
+            ld [P_GSP + 1], a
+            inc a
+            ld [SUP_ON], a
+            ld hl, P_FL
+            set 6, [hl]
+            call hb_unroll                  ; (upright: the spring's pose, sprite $4A)
+            call inv_box
+            ld hl, ANI_SPRING1
+            call set_ani
+            ld a, [bgm_lock]                ; (the music: not in a boss fight)
+            and a
+            jr nz, .s
+            ld [bgm_cnt], a
+            ld a, $1D
+            call snd_group
+            ld hl, $3F
+            call snd_play
+.s:         ld hl, $AC
+            call snd_play
+            ld hl, p_sup
+            call set_state
+            scf
+            ret
+; turning Super (Boss6_SupRise): the step's palettes from the pattern (2 bits a step: SupRisePals 0-2; 3 the end)
+p_sup:      xor a
+            ld hl, P_XSP
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld a, [SUP_T]
+            cp 32
+            jr nc, .end
+            ld c, a
+            srl a
+            srl a
+            add a, low(T_SUPB)
+            ld l, a
+            ld a, high(T_SUPB)
+            adc 0
+            ld h, a
+            ld a, c
+            and 3
+            ld b, a
+            ld a, [hl]
+            jr z, .v
+.sh:        rrca
+            rrca
+            dec b
+            jr nz, .sh
+.v:         and 3
+            cp 3
+            jr z, .end
+            call sup_pal
+            ld hl, SUP_T
+            inc [hl]
+            jp setup_ani
+.end:       call sup_now
+            ld hl, ANI_JUMP
+            call set_ani
+            call hb_roll
+            ld hl, p_float
+            call set_state
+            jp p_float
+sup_now:    ld a, 2
+            ld [SUP_ON], a
+            ld a, 30
+            ld [SUP_T], a
+            ret
+; A the palette set (0 Sonic's, 1 / 2 Super's) for the next V-Blank (bgc.s fd_vbl, fd_f bit 6)
+sup_pal:    ld hl, SUP_PS
+            cp [hl]
+            ret z
+            ld [hl], a
+            ldh a, [fd_f]
+            or $40
+            ldh [fd_f], a
+            ret
+; each step (plr_tail)
+sup_step:   ld a, [SUP_ON]
+            and a
+            ret z
+            ld a, [lvl_state]               ; (the act's end: Sonic again; its music is the act's)
+            cp 2
+            jr nc, sup_norm
+            ld a, [SUP_ON]
+            dec a
+            jr nz, .s
+            ld hl, P_STATE                  ; (turning, taken out of it by an object: Super now)
+            ld a, [hl+]
+            cp low(p_sup)
+            jr nz, sup_now
+            ld a, [hl]
+            cp high(p_sup)
+            ret z
+            jr sup_now
+.s:         ld a, [g_timer]                 ; (Plr_CSFrame: $110 + GlobalTimer & 1, with $112)
+            and 1
+            inc a
+            call sup_pal
+            call inv_box
+            ld hl, SUP_T                    ; a ring off a second
+            dec [hl]
+            ret nz
+            ld [hl], 30
+            ld hl, rings
+            ld a, [hl+]
+            or [hl]
+            jr z, sup_off
+            dec hl
+            ld a, [hl]
+            sub 1
+            ld [hl+], a
+            ld a, [hl]
+            sbc 0
+            ld [hl-], a
+            or [hl]
+            ret nz
+; Sonic again (Sonic_RevertToNormal): his palettes, the invincibility's off (unless a monitor's time is left), the
+; level music
+sup_off:    call sup_norm
+            jp restore_bgm
+sup_norm:   ld a, [SUP_ON]
+            and a
+            ret z
+            call sup_die
+            ld a, [P_INV]
+            ld b, a
+            ld a, [P_INV + 1]
+            or b
+            ret nz
+            ld hl, P_FL
+            res 6, [hl]
+            ld a, [P_ATK]                   ; (the invincibility attack box off)
+            cp $06
+            ret nz
+            ld a, [P_ATK + 1]
+            cp $C2
+            ret nz
+            ld hl, P_ATK
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ret
+sup_die:    xor a
+            ld [SUP_ON], a
+            jr sup_pal
+; the ground's speeds for Super Sonic (p_walk_l: HL top, DE acceleration, BC deceleration; speed shoes: DE $40)
+sup_acc:    ld a, [SUP_ON]
+            cp 2
+            ret nz
+            ld bc, -$240
+            ld a, e
+            cp $40
+            ld hl, $D55
+            ld de, $80
+            ret nz
+            ld hl, $F00
+            ld de, $C0
+            ret
+; CheckInvinc: invincible with no attack box: the invincibility one (HbAtk_39C206)
+inv_box:    ld a, [P_ATK + 2]
+            and a
+            ret nz
+            ld a, $06
+            ld [P_ATK], a
+            ld a, $C2
+            ld [P_ATK + 1], a
+            ld a, $39
+            ld [P_ATK + 2], a
+            ret
+hl_bc:      ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc b
+            ld h, a
             ret
 
 plr_end:

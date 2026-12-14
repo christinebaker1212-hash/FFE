@@ -32,6 +32,8 @@ spr_upload: ld a, [spr_pend]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             di                              ; (no line interrupt between the DMA registers)
+            ld a, [spr_th]                  ; (Super's tiles: banks 256 +; back before ei)
+            ld [MBC5_BANKH], a
             ld a, [spr_ta + 1]
             ldh [rHDMA1], a
             ld a, [spr_ta]
@@ -45,14 +47,16 @@ spr_upload: ld a, [spr_pend]
             dec a
             ldh [rHDMA5], a
             call dma_wait
-            ei
             xor a
+            ld [MBC5_BANKH], a
+            ei
             ldh [rVBK], a
             ret
 
 ; the OAM shadow: Sonic (plr_spr) at his screen position, the rest hidden
-spr_build:  ld a, [plr_spr + 1]
-            and $3F
+spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's frames, ids $100 +
+            inc a                           ;   (0 -> 0, 1 / 2 -> 1; Sonic's frames are all below $100)
+            srl a
             ld b, a
             ld a, [plr_spr]
             ld c, a                         ; BC = the frame
@@ -69,7 +73,10 @@ spr_build:  ld a, [plr_spr + 1]
             ld a, SPR_BANK
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld h, $40 >> 2                  ; directory: $4000 + 4 id
+            ld a, b                         ; directory: $4000 + 4 id (Super's, ids $100 +: $4400, tiles in
+            ld [spr_th], a                  ;   banks 256 +)
+            add a, $40 >> 2
+            ld h, a
             ld l, c
             add hl, hl
             add hl, hl
@@ -202,11 +209,12 @@ spr_build:  ld a, [plr_spr + 1]
             ld a, SPR_BANK
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, [spr_cur]                 ; the entries: $4300 + 2 id (dy, dx, palette)
+            ld a, [spr_cur]                 ; the entries: $4800 + 2 id (dy, dx, palette)
             ld l, a
-            ld h, 0
+            ld a, [spr_cur + 1]
+            ld h, a
             add hl, hl
-            ld bc, $4300
+            ld bc, $4800
             add hl, bc
             ld a, [hl+]
             ld h, [hl]
@@ -368,3 +376,6 @@ section hram, $FFC0
 t_tile:     ds 1
 t_oy:       ds 1
 hram_dma:   ds 12                           ; (11 bytes)
+
+section wram, $C1FF
+spr_th:     ds 1                            ; the frame's tile bank's high byte (Super's: 1)

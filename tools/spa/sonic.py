@@ -30,7 +30,9 @@ ANGLED = 0x199386             # Plr_AngledAni: 6 pointers (rolling R/L, walking 
 SINE = 0x091214               # SineVals: 320 signed words (sin, cos from +64)
 ATAN = 0x0914B6               # the arc tangent table of sub_2915B7 (257 bytes)
 COLLDEF = 0x1983AA            # CollisionData: 56 lines of 10 bytes
-SPDASH = 0x1993BC             # SpindashSpeed: 9 words
+SPDASH = 0x1993BC
+SUPBITS = 0x1E7FFA           # Boss6_SupBits: turning Super's palette pattern (2 bits a step, 3 the end)
+SUPPALS = 0x1E8002           # SupRisePals: (palette for part 1, part 2) x 3: Sonic's, Super's two             # SpindashSpeed: 9 words
 NFRAMES = 0x85
 
 # the player's animation scripts the engine uses (ROM offsets of PAniScr_*)
@@ -154,34 +156,47 @@ def gb_rows(rows):
     return out
 
 
-def sprite_banks(rom):
+def sprite_banks(rom, sup=None):
     """[16 KB banks]: the directory / entries bank (see the module notes), then the tile banks
-    (the directory's tile bank number counts from the first of them); and the largest frame's
-    sprite count"""
+    (the directory's tile bank number counts from the first of them); the largest frame's sprite count;
+    and Super Sonic's tile banks (sup: {frame: pixels}, supsheet.match; frames without one keep Sonic's
+    picture). Directory $4000 + 4 id (Super's: $4400 + 4 id, its tile bank number the Super bank's index:
+    build.py makes it the bank's), the entries' pointers $4800 + 2 id ($4A00: Super's), entries from $4C00."""
     dirb = bytearray(0x4000)
-    ent_at = 0x400                          # entries from $4400
-    tiles = [bytearray()]
+    ent_at = 0xC00
     most = 0
-    for fid in range(NFRAMES):
-        sp = frame_sprites(frame_pixels(rom, fid))
-        most = max(most, len(sp))
-        if len(tiles[-1]) + 32 * len(sp) > 0x4000:
-            tiles.append(bytearray())
-        a = 0x4000 + len(tiles[-1])
-        dirb[4 * fid:4 * fid + 4] = bytes([len(tiles) - 1, a & 255, a >> 8, len(sp)])
-        e = 0x4000 + ent_at
-        dirb[0x300 + 2 * fid:0x302 + 2 * fid] = bytes([e & 255, e >> 8])
-        for dy, dx, p, rows in sp:
-            dirb[ent_at:ent_at + 3] = bytes([dy & 255, dx & 255, p])
-            ent_at += 3
-            tiles[-1] += gb_rows(rows)
-    assert ent_at <= 0x4000
-    return [dirb] + tiles, most
+    out = []
+    for kind in (0, 1):
+        tiles = [bytearray()]
+        for fid in range(NFRAMES):
+            px = frame_pixels(rom, fid)
+            if kind and sup and fid in sup:
+                px = sup[fid]
+            sp = frame_sprites(px)
+            most = max(most, len(sp))
+            if len(tiles[-1]) + 32 * len(sp) > 0x4000:
+                tiles.append(bytearray())
+            a = 0x4000 + len(tiles[-1])
+            d = 0x400 * kind + 4 * fid
+            dirb[d:d + 4] = bytes([len(tiles) - 1, a & 255, a >> 8, len(sp)])
+            e = 0x4000 + ent_at
+            d = 0x800 + 0x200 * kind + 2 * fid
+            dirb[d:d + 2] = bytes([e & 255, e >> 8])
+            for dy, dx, p, rows in sp:
+                dirb[ent_at:ent_at + 3] = bytes([dy & 255, dx & 255, p])
+                ent_at += 3
+                tiles[-1] += gb_rows(rows)
+        out.append(tiles)
+    assert ent_at <= 0x4000 and NFRAMES * 4 <= 0x400 and NFRAMES * 2 <= 0x200
+    assert most <= 16, 'a frame of %d sprites: VRAM bank 1 tiles 0-31 (ospr.s)' % most
+    return [dirb] + out[0], most, out[1]
 
 
-def obj_palettes(rom):
-    """the 4 OBJ palettes (12-bit colours, 3 each) from Sonic's two NGPC palettes"""
-    p1, p2 = rom.palette(rom.u16(PLR_PAL)), rom.palette(rom.u16(PLR_PAL + 2))
+def obj_palettes(rom, ids=None):
+    """the 4 OBJ palettes (12-bit colours, 3 each) from Sonic's two NGPC palettes (or the two ids given)"""
+    if ids is None:
+        ids = rom.u16(PLR_PAL), rom.u16(PLR_PAL + 2)
+    p1, p2 = rom.palette(ids[0]), rom.palette(ids[1])
     col = {1: p1[0], 2: p1[1], 3: p1[2], 4: p2[0], 5: p2[1], 6: p2[2]}
     return [[col[c] for c in p] for p in OBJ_PALS]
 

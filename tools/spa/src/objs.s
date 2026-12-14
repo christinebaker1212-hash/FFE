@@ -3136,7 +3136,13 @@ pal_near2:
             and a                           ;   over one of the 4 shared only)
             ld a, b
             jr nz, .n4
-            cp 8
+            cp 4                            ; (not while Super Sonic's flicker)
+            jr nz, .n8
+            ld a, [SUP_ON]
+            and a
+            ld a, b
+            jr nz, .n4
+.n8:        cp 8
             jr nz, .s
             ld a, [pn_s]
             ret

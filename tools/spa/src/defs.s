@@ -36,6 +36,10 @@ P_HURT     = PL + $48
 P_MOVE     = PL + $49              ; 0 normal, 1 standing, 2 / 3 balancing, 4 pushing, 6 skidding
 P_FRM      = PL + $4A
 P_FRT      = PL + $4B
+SUP_ON     = PL + $4D              ; Super Sonic (plr.s sup_*): 0 no, 1 turning Super, 2 Super
+SUP_T      = PL + $4E              ;   turning: its step (Boss6_SupBits' index); Super: steps to the next ring off
+SUP_PS     = PL + $4F              ;   the OBJ palettes 0-3 set shown (0 Sonic's, 1 / 2 Super's: bgc.s SUP_PALS)
+sup_jf     = $C2FF                 ;   2 the jump's first step, 1 jumping (S2's jumping flag), 0 not (hb_set0 / hb_small)
 
 T_SPDASH   = T_OBJPAL + $40        ; SpindashSpeed (9 words)
 

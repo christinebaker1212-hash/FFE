@@ -39,6 +39,7 @@ from rom import Rom, DEFAULT_ROM, ROM_BASE  # noqa: E402
 from convert import Level                   # noqa: E402
 import convert                              # noqa: E402
 import sonic                                # noqa: E402
+import supsheet                             # noqa: E402
 import ssres                                # noqa: E402
 import sound                                # noqa: E402
 import screens                              # noqa: E402
@@ -65,6 +66,7 @@ BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
 SCRIPTS_AT = 0x1000                              # (the player's scripts: up to 2 KB, TAB + $1000)
+SUP_PALS = 0x4F00                                # bank 2: Super Sonic's palettes (bgc.s fd_vbl)
 BGC_TAB = 0x5000                                 # bank 2: the levels' palette cycles (bgc.s)
 DEMO_LEVELS, DEMO_PTRS = 0x23B052, 0x23C330         # Demo_LevelList, Demo_PtrList (the owner's ROM)
 DEMO_TAB = 0x6F00                                # bank 2: the demos' levels and recorded keys (bgc.s dm_*)
@@ -1039,7 +1041,8 @@ def ram_check(src):
     sections and the buffers that are only addresses (defs.s and others)."""
     fixed = {'OAMBUF': 160, 'HUDB': 80, 'HUDQ': 80, 'CK8': 128, 'PL': 0x50, 'AN_CMD': 8, 'IDBUF': 64,
              'HBL': 192, 'HBC': 128, 'MAPT': 0x800, 'stat_vec': 12, 'hc_sv': 1, 'vbl_vec': 3, 'rs_mc': 1,
-             'sv_py': 2, 'vh_t': 2, 'sv_v0': 1, 'hc_sf': 1, 'hud_tr': 1, 'hud_tp': 1, 'fd_lv': 1, 'fd_t': 1, 'fd_f': 1}
+             'sv_py': 2, 'vh_t': 2, 'sv_v0': 1, 'hc_sf': 1, 'hud_tr': 1, 'hud_tp': 1, 'fd_lv': 1, 'fd_t': 1, 'fd_f': 1,
+             'sup_jf': 1}
     at = {n: int(re.search(r'^%s\s*=\s*\$([0-9A-Fa-f]{4})' % n, src, re.M).group(1), 16) for n in fixed}
     areas = [(at[n], at[n] + z, n) for n, z in fixed.items()] + [(0xC780, 0xC800, 'the stack')]
     areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)
@@ -1157,7 +1160,7 @@ def main():
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
         font += sonic.gb_rows(px)
     scripts, sstart = sonic.compile_scripts(rom)
-    sbanks, most = sonic.sprite_banks(rom)
+    sbanks, most, supbanks = sonic.sprite_banks(rom, supsheet.match(rom))
     cbanks, ncoll = cached('coll', rom, lambda: sonic.collection_banks(rom))
     coll_bank = nxt                                  # the sprite collection after the levels
     nxt += len(cbanks)
@@ -1181,7 +1184,7 @@ def main():
             'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
-            'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00}
+            'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00, 'T_SUPB': TAB + 0xC20, 'SUP_PALS': SUP_PALS}
     sc = rom.b[0x3A1FFB - 0x200000:0x3A1FFB - 0x200000 + 22]   # AniScr_3A1FFB (boss 1's platform: boss.s b1_pdraw)
     assert sc[0:2] == b'\x07\x2e' and sc[6:8] == b'\x07\x32' and sc[12:14] == b'\x0e\x00' and sc[16:18] == b'\x0e\x01' \
         and sc[20] == 3 and sc[21] == 0, 'boss 1 platform script: not as expected'
@@ -1316,6 +1319,7 @@ def main():
             pal += bytes([v & 255, v >> 8])
     b0[TAB + 0xC00:TAB + 0xC00 + len(pal)] = pal
     b0[TAB + 0xC40:TAB + 0xC52] = rom.b[sonic.SPDASH:sonic.SPDASH + 18]
+    b0[TAB + 0xC20:TAB + 0xC28] = rom.b[sonic.SUPBITS:sonic.SUPBITS + 8]     # Boss6_SupBits (plr.s p_sup)
     b0[TAB + 0xD00:TAB + 0xD00 + len(hdr_banks)] = bytes(hdr_banks)
     banks[1] = b1
     fb = bytearray(banks.get(2, bytearray()))
@@ -1323,6 +1327,15 @@ def main():
     fb[0x3000:0x3000 + len(font)] = font             # bank 2 $7000: font tiles $20-$7F
     assert 0x3000 + len(font) <= 0x3800
     fb[0x3800:0x4000] = pal_canon(rom)               # bank 2 $7800: the palette ids' colours (bgc.s pal_canon)
+    sp = bytearray()                                 # bank 2 SUP_PALS: Sonic's OBJ palettes 0-3 from SupRisePals'
+    for k in range(3):                               #   three pairs (Sonic's, Super's two: bgc.s fd_vbl)
+        ids = (rom.u16(sonic.SUPPALS + 4 * k), rom.u16(sonic.SUPPALS + 4 * k + 2))
+        for p in sonic.obj_palettes(rom, ids):
+            for c in [p[0]] + p:
+                v = rgb555(c)
+                sp += bytes([v & 255, v >> 8])
+    assert not any(fb[SUP_PALS - 0x4000:SUP_PALS - 0x4000 + len(sp)]), 'bank 2: code over SUP_PALS'
+    fb[SUP_PALS - 0x4000:SUP_PALS - 0x4000 + len(sp)] = sp
     assert not any(fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)]), 'bank 2: code over BGC_TAB'
     fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)] = bgc
     dm = demo_tab(rom)                               # bank 2 DEMO_TAB: the demos (bgc.s dm_*)
@@ -1344,6 +1357,13 @@ def main():
         banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for k, c in enumerate(chunks):
         banks[ngp_bank + k] = syn_chunk(rom) if c == SYN_AT >> 14 else bytearray(rom.b[c << 14:(c + 1) << 14])
+    sup0 = ani_bank + 1 + len(ani_banks)             # Super Sonic's frames' tiles (spr.s: banks 256 +)
+    assert sup0 >= 256 and sup0 + len(supbanks) <= SS_BANK0, 'Super Sonic\'s frames: banks %d-' % sup0
+    for k, d in enumerate(supbanks):
+        banks[sup0 + k] = d
+    for fid in range(sonic.NFRAMES):                 # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
+        d = banks[SPR_BANK]
+        d[0x400 + 4 * fid] = (sup0 + d[0x400 + 4 * fid] - SPR_BANK - 1) & 255
     banks[ani_bank] = bytearray(ani_dir)
     for k, d in enumerate(ani_banks):
         banks[ani_bank + 1 + k] = bytearray(d)
