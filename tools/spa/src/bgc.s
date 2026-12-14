@@ -1020,7 +1020,7 @@ snap:       ld a, $0A
             ret
 #endif
 #if T_SAMP
-; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DEFF (PC, ROM bank,
+; test builds (--samp): the timer samples where the CPU is: 8-byte entries in WRAM 7 $D400-$DAFF (the sound logs above) (PC, ROM bank,
 ; LY, the word above the interrupted stack, oi), the next entry's address at $DFF0 (vectors $58-$60 unused)
 samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped this bank)
             ldh a, [rSVBK]
@@ -1049,9 +1049,9 @@ samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            ld a, h
+            ld a, h                         ; ($D400-$DAFF: the sound's logs at $DB00, snd.s SLOG)
             sub $D4
-            cp $0B
+            cp $07
             jr c, .k
             ld hl, $D400
 #endif

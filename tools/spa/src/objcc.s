@@ -2529,5 +2529,252 @@ cc_vis:     ld a, $12
             ccf
             ret
 
+; ---- ScatterRings (Plr_TakeHit with rings): half the rings, rounded up, at most 8, as objects from the player's
+; position, flying out at LostRingAngles (+k-1) x $300 (X less $40, mirrored when he faces left), each flickering
+; on its own phase (k odd / even); the sound $88. The caller clears the rings. (A far call from plr.s: hbank OBJ2B.)
+LRANG      = $3CDF07                   ; LostRingAngles
+LRANI      = $3CDF0F                   ; AniScr_3CDF0F
+ls_scatter: ld a, [rings]
+            ld l, a
+            ld a, [rings + 1]
+            ld h, a
+            or l
+            ret z
+            inc hl
+            srl h
+            rr l
+            ld a, h
+            and a
+            ld a, 8
+            jr nz, .n
+            ld a, l
+            cp 9
+            jr c, .n
+            ld a, 8
+.n:         push af                         ; (k on the stack, from n down to 1)
+.l:         ld hl, lr_init
+            ld a, OBJ2B
+            call obj_new                    ; (DE the new one, WRAM 4)
+            jr c, .nx
+            ld hl, $12                      ; X, Y: the player's
+            add hl, de
+            ld a, [P_X]
+            ld [hl+], a
+            ld a, [P_X + 1]
+            ld [hl], a
+            ld hl, $16
+            add hl, de
+            ld a, [P_Y]
+            ld [hl+], a
+            ld a, [P_Y + 1]
+            ld [hl], a
+            pop af
+            push af
+            ld c, a
+            and 1                           ; +38: the flicker's phase, k mod 2 + 1
+            inc a
+            ld hl, $38
+            add hl, de
+            ld [hl], a
+            push de
+            ld a, c                         ; the angle: LostRingAngles[k - 1]
+            dec a
+            push af
+            srl a
+            ld hl, LRANG & $FFFF
+            ld b, LRANG >> 16
+            call o_word2
+            pop af
+            rrca                            ; (k - 1 odd: the word's high byte)
+            ld a, l
+            jr nc, .lo
+            ld a, h
+.lo:        ld de, $300
+            call o_sine                     ; HL = cos x $300, DE = sin x $300
+            ld a, l                         ; X speed: cos - $40
+            sub $40
+            ld l, a
+            ld a, h
+            sbc 0
+            ld h, a
+            ld a, [P_SF]                    ; (facing left: X turned; the sprite flags $10 | $80 below)
+            bit 7, a
+            jr z, .r
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc h
+            ld h, a
+.r:         ld b, d
+            ld a, e
+            pop de
+            push af
+            ld a, 4
+            ldh [rSVBK], a
+            pop af
+            push hl
+            ld hl, $1C                      ; +1C the Y speed
+            add hl, de
+            ld [hl+], a
+            ld [hl], b
+            pop bc
+            ld hl, $1A                      ; +1A the X speed
+            add hl, de
+            ld a, c
+            ld [hl+], a
+            ld [hl], b
+            ld hl, $14
+            add hl, de
+            ld a, [P_SF]
+            and $80
+            or $10
+            ld [hl], a
+.nx:        ld a, 1
+            ldh [rSVBK], a
+            pop af
+            dec a
+            push af
+            jr nz, .l
+            pop af
+            ld hl, $88                      ; (Ring Loss)
+            jp snd_play
+; LostRing: radii 8, the ring's script, sort key $1000, palette $1B, 45 steps untouchable, 150 to live
+lr_init:    jp obj_kill                     ; (parked: the live rings still push Sonic off his hurt path, osnap NSI 1 step 259; docs/spa-plan.md)
+            ld e, 8
+            ld a, $36
+            call os8
+            ld a, $37
+            call os8
+            ld hl, LRANI & $FFFF
+            ld b, LRANI >> 16
+            call o_script
+            ld de, $1000
+            ld a, $0E
+            call os16
+            ld hl, $1B
+            xor a
+            call o_pal
+            ld e, $2D
+            ld a, $39
+            call os8
+            ld de, $96
+            ld a, $3A
+            call os16
+            ld hl, lr_main
+            ld a, OBJ2B
+            call obj_setprg                 ; (and on into it, as the original)
+; LostRing_Main: gone at the end of its time or off the screen (the camera +- 40); touched once touchable: a ring
+; (AddRings 1, the sound $9A) and the sparkle; falling at $18 a step, bouncing off the floor at 3/4 of its speed;
+; shown every other step (+38)
+lr_main:    ld a, $3A
+            call og16
+            dec hl
+            ld d, h
+            ld e, l
+            ld a, $3A
+            call os16
+            ld a, d
+            or e
+            jr z, .gone
+            ld a, $12                       ; (GetCameraPos: the step before's camera)
+            call og16
+            ld a, [ncam_x]
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld d, a
+            call .rel
+            cp $F0
+            jr nc, .gone
+            ld a, $16
+            call og16
+            ld a, [ncam_y]
+            ld e, a
+            ld a, [ncam_y + 1]
+            ld d, a
+            call .rel
+            cp $E8
+            jr nc, .gone
+            ld a, $39
+            call ozf
+            ld a, [hl]
+            and a
+            jr z, .t
+            dec [hl]
+            jr .mv
+.t:         call o_touch
+            jr nc, .mv
+            ld hl, 1
+            call add_rings
+            ld hl, $9A                      ; (Ring)
+            call snd_play
+            ld hl, ring_sparkle             ; (RingSparkles: its palette out, the sparkle's in, and on into it)
+            ld a, OBJB
+            jp far_call
+.gone:      xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            jp obj_kill
+; HL - DE + 40 (X / Y on the screen, the original's 16 bits) -> HL; A = its low byte, H must be 0
+.rel:       ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ld de, $28
+            add hl, de
+            ld a, h
+            and a
+            ld a, l
+            ret z
+            ld a, $FF
+            ret
+.mv:        call o_land                     ; Obj_LandOnFloor: Y speed -(Y) x 3/4
+            jr nc, .g
+            ld a, $1C
+            call og16
+            xor a
+            sub l
+            ld l, a
+            ld a, 0
+            sbc h
+            ld h, a
+            sra h
+            rr l
+            ld d, h
+            ld e, l
+            sra h
+            rr l
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+.g:         ld a, $1C                       ; gravity: $18 down (Y up)
+            call og16
+            ld de, -$18
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $1C
+            call os16
+            call obj_addspd
+            ld a, $14                       ; shown every other step
+            call ozf
+            ld a, [hl]
+            and $E7
+            ld [hl], a
+            ld a, $38
+            call ozf
+            dec [hl]
+            jr nz, .a
+            ld [hl], 2
+            ld a, $14
+            call ozf
+            set 4, [hl]
+.a:         jp o_anim
+
 objcc_end:
 

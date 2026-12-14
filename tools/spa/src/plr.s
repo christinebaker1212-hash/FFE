@@ -3960,11 +3960,20 @@ plr_hit_b:  ld a, [death]
             call p_death
             and a
             ret
-.lose:      xor a
+.lose:      push bc                         ; (the caller's registers and WRAM bank kept)
+            push de
+            ldh a, [rSVBK]
+            push af
+            ld hl, ls_scatter               ; (ScatterRings: the rings flying out, Ring Loss; objcc.s)
+            ld a, OBJ2B
+            call far_call
+            pop af
+            ldh [rSVBK], a
+            pop de
+            pop bc
+            xor a
             ld [rings], a
             ld [rings + 1], a
-            ld hl, $88                      ; (ScatterRings: Ring Loss)
-            call snd_play
 .hurt:      ld hl, p_hurt
             ld a, l
             ld [P_STATE], a

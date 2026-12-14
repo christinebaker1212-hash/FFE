@@ -1,5 +1,5 @@
 """Where the time goes, from a --samp build (src/bgc.s samp_isr, from main.s samp_vec: the timer samples the program counter every
-2000 M-cycles into WRAM 7 $D400-$DEFF): the bot's FRAMES frames on level LV, the samples by routine (and by local
+2000 M-cycles into WRAM 7 $D400-$DAFF): the bot's FRAMES frames on level LV, the samples by routine (and by local
 label with --loc); --in NAME: only the samples taken with routine NAME (a top-level label) on... the samples whose
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
@@ -16,7 +16,7 @@ from emu import Emu, ram
 from prof import NAMES as PN
 NAMES = PN + ['wait', 'wait']                # (after the step's last mark: the player's stage ahead, the wait)
 S6 = '--samp6' in sys.argv            # (a --samp6 build: the ring in WRAM 5 $D000-$DDFF, its pointer at $DFF0)
-SB, SBASE, SN, SPTR, SEVERY = (5, 0xD000, 0x1C0, 0xDFF0, 8) if S6 else (7, 0xD400, 0x160, 0xDFF0, 12)
+SB, SBASE, SN, SPTR, SEVERY = (5, 0xD000, 0x1C0, 0xDFF0, 8) if S6 else (7, 0xD400, 0xE0, 0xDFF0, 8)
 
 
 def symbols(rom):

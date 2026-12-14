@@ -1030,3 +1030,8 @@ checked off with what was done.
    `sv_code` / `tc_on` sit after hc_stub's copy (SCRW + $FE / $FF; build.py checks hc_stub's size).
 8. [ ] The 1:1 audit with the NGPC (orig.py / osnap.py level by level, menus, UI, sound).
 9. [ ] The later levels: bosses 4-6 (Aerobase, Gigantic Angel, Last Utopia), Chaotic Space, the endings.
+
+- (2026-12-14, in progress) Lost rings (ScatterRings / LostRing: objcc.s ls_scatter, lr_init, lr_main; plr.s plr_hit_b .lose
+  keeps the caller's BC / DE / WRAM bank). Parked: lr_init kills each ring at once. With the rings alive, osnap NSI 1 differs
+  from step 259 (Sonic's hurt X / Y speeds change a step after the hit; land_speed's atan runs): something in lr_main
+  (o_land / obj_addspd on the ring) reaches the player. The sampler's ring moved to $D400-$DAFF (it overlapped the sound log).

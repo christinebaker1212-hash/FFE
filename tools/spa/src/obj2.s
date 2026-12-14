@@ -2634,7 +2634,7 @@ obj_deact_gone:
 .x:         jp rbank
 
 ; ---- Plr_TakeHit: nothing while invulnerable / invincible / dead; a shield is lost; with no rings
-; the player dies, else the rings are lost (ScatterRings: later) and Plr_Hurt; 150 frames
+; the player dies, else the rings are lost (ScatterRings, objcc.s ls_scatter) and Plr_Hurt; 150 frames
 ; invulnerable; carry when hurt
 plr_hit:    ld hl, plr_hit_b                ; (in the player's bank: plr.s)
             ld a, 1
