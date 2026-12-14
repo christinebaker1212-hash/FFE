@@ -479,10 +479,19 @@ fc_upload:  ld a, [upq_n]
 .u:         ldh a, [rHDMA5]                 ; (an H-Blank copy still running: next V-Blank)
             bit 7, a
             jr z, .stop
+            push hl                         ; (its copy over by line 152: cells / 4 lines, about)
+            ld de, 5
+            add hl, de
+            ld a, [hl]
+            pop hl
+            srl a
+            srl a
+            ld e, a
             ldh a, [rLY]
             cp 144
             jr c, .stop
-            cp 150
+            add a, e
+            cp 152
             jr nc, .stop
             ld a, [hl+]
             ldh [cur_rb], a

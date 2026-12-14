@@ -1160,7 +1160,7 @@ def main():
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
         font += sonic.gb_rows(px)
     scripts, sstart = sonic.compile_scripts(rom)
-    sbanks, most, supbanks = sonic.sprite_banks(rom, supsheet.match(rom))
+    sbanks, most, supbanks = sonic.sprite_banks(rom, supsheet.match(rom), supsheet.extras(rom))
     cbanks, ncoll = cached('coll', rom, lambda: sonic.collection_banks(rom))
     coll_bank = nxt                                  # the sprite collection after the levels
     nxt += len(cbanks)
@@ -1329,12 +1329,19 @@ def main():
     assert 0x3000 + len(font) <= 0x3800
     fb[0x3800:0x4000] = pal_canon(rom)               # bank 2 $7800: the palette ids' colours (bgc.s pal_canon)
     sp = bytearray()                                 # bank 2 SUP_PALS: Sonic's OBJ palettes 0-3 from SupRisePals'
-    for k in range(3):                               #   three pairs (Sonic's, Super's two: bgc.s fd_vbl)
-        ids = (rom.u16(sonic.SUPPALS + 4 * k), rom.u16(sonic.SUPPALS + 4 * k + 2))
-        for p in sonic.obj_palettes(rom, ids):
+    sets = []                                        #   three pairs (Sonic's, Super's two: bgc.s fd_vbl), then Super's
+    for k in range(3):                               #   a quarter and a half of the way to the second (its yellow
+        ids = (rom.u16(sonic.SUPPALS + 4 * k), rom.u16(sonic.SUPPALS + 4 * k + 2))    # paler: plr.s sup_glow)
+        sets.append(sonic.obj_palettes(rom, ids))
+    mix = lambda a, b, w: sum(((a >> s) & 15) + (((b >> s) & 15) - ((a >> s) & 15)) * w // 4 << s for s in (0, 4, 8))
+    for w in (1, 2):
+        sets.append([[mix(a, b, w) for a, b in zip(p1, p2)] for p1, p2 in zip(sets[1], sets[2])])
+    for ps in sets:
+        for p in ps:
             for c in [p[0]] + p:
                 v = rgb555(c)
                 sp += bytes([v & 255, v >> 8])
+    assert SUP_PALS + len(sp) <= BGC_TAB
     assert not any(fb[SUP_PALS - 0x4000:SUP_PALS - 0x4000 + len(sp)]), 'bank 2: code over SUP_PALS'
     fb[SUP_PALS - 0x4000:SUP_PALS - 0x4000 + len(sp)] = sp
     assert not any(fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)]), 'bank 2: code over BGC_TAB'
@@ -1362,7 +1369,7 @@ def main():
     assert sup0 >= 256 and sup0 + len(supbanks) <= SS_BANK0, 'Super Sonic\'s frames: banks %d-' % sup0
     for k, d in enumerate(supbanks):
         banks[sup0 + k] = d
-    for fid in range(sonic.NFRAMES):                 # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
+    for fid in range(supsheet.NEXTRA):               # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
         d = banks[SPR_BANK]
         d[0x400 + 4 * fid] = (sup0 + d[0x400 + 4 * fid] - SPR_BANK - 1) & 255
     banks[ani_bank] = bytearray(ani_dir)

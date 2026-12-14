@@ -972,19 +972,27 @@ checked off with what was done.
      (`sup_jf`: S2's jumping flag, set by `p_jump`, cleared when the hit box changes on landing), rising at most 4
      (S2's -$400, the jump's release cap here) or falling, the jump button pressed again; not in the demo, a death
      or from the signpost on;
-   - the hold: Sonic stops in the air, upright (the spring's pose, sprite $4A), invincible, for the NGPC's own
-     turning pattern: Boss6_SupBits (2 bits a step: 31 steps, about a second) choosing SupRisePals' palette pairs
-     (Sonic's $0 / $7, Super's $110 / $112 and $111 / $112), with the sound $AC and Chaotic Space's music (group
-     $1D, song $3F; not in a boss fight, whose music is locked); an object that moves him meanwhile ends it;
-   - Super: Plr_CSFrame's flicker ($110 / $111 by GlobalTimer, with $112) each step; ground top speed x 5/3,
-     acceleration x 4, deceleration x 2 ($D55 / $80 / -$240 for $800 / $20 / -$120; with speed shoes $F00 / $C0;
-     S2's $A00 / $30 / $100 for $600 / $C / $80), the air's likewise ($D55 / $100 for $800 / $40), the jump $B10
-     (S2's $800 for $680); invincible with the invincibility attack box (badniks broken on touch);
+   - the hold (owner, 2026-12-14: the first version, the NGPC's blue / yellow / white flicker on the spring's pose,
+     looked "disastrously bad"): Sonic stops in the air, invincible, for 32 steps (about a second) of the sheet's own
+     transformation (Extrachaos97, see below; frames $85-$88, `supsheet.EXTRA`): steps 0-3 hunched, 4-15 arms out (in
+     Sonic's colours), 16-17 and 19 the white silhouette, 18 and 20-31 Super with arms out (`sup_seq`); the sound $AC
+     and Chaotic Space's music (group $1D, song $3F; not in a boss fight, whose music is locked); an object that moves
+     him meanwhile ends it;
+   - Super: a steady yellow that glows paler and back every 16 steps (sets 1, 3, 4 of `SUP_PALS`: Super's $110 / $112
+     and that mixed a quarter / half toward $111; `sup_glow`), not Plr_CSFrame's $110 / $111 flicker every step
+     (a white Sonic every other picture); ground top speed x 5/3,
    - a ring off every 30 steps (a second, S2's 60 frames); at 0 Sonic again at once (his palettes, the level music,
      the invincibility off unless a monitor's time is left); also at the signpost / capsule (the act's music kept)
      and on a death (Death_SuperOut's palettes).
    The palettes go up in the V-Blank through the fade's hook (fd_f bit 6, bgc.s `fd_vbl`, `SUP_PALS` made at build
-   time from the ROM's ids); while Super no object borrows Sonic's palettes (objs.s `pal_near2`). Found with it: the
+   time from the ROM's ids), asked for by the player's stage (`sup_pal`: SUP_PS's high nibble) and taken on by the
+   step's `death_chk` (low nibble: the set shown), as the stage may run a step ahead of the picture (game.s
+   `pre_run`; before, the palette changed a step before the frame). Found with the owner's video (2026-12-14):
+   while Super no object was seen at all (monitors, badniks, shots: Sonic pushed invisible monitors): the palette
+   write (32 bytes with a STAT check each, ~3-4 lines) pushed the object frames' uploads (ospr.s `fc_upload`) past
+   their last line every step, so their queue filled and never drained. Now the write is one quick run in the
+   V-Blank's first lines, and an upload may start as long as its copy ends by line 152 (by its size). Also fixed:
+   the Super frames past the ROM's ($85 on) read the wrong ROM bank (build.py fixed the banks only up to $84). While Super no object borrows Sonic's palettes (objs.s `pal_near2`). Found with it: the
    invincibility monitor never set the invincibility attack box (CheckInvinc does while it lasts), so badniks
    touched while invincible were not broken: fixed (plr.s `inv_box`). The HUD's life icon uses Sonic's palette 0, so
    it flickers with him (as it would on the NGPC: one palette slot).

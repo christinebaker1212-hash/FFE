@@ -340,11 +340,40 @@ fd_vbl:     ldh a, [fd_f]                   ; (bit 6: Super Sonic's palettes, pl
             bit 7, a
             jr nz, fd_vbl0
             ld a, [SUP_PS]
+            and $0F
             swap a
             add a, a
             ld l, a
             ld h, high(SUP_PALS)
-            ld de, rOCPS
+            ldh a, [rLY]                    ; (in the V-Blank's first lines: one quick run, OCPS counting on;
+            cp 144                          ;   later, a byte at a time outside the lines drawn, as .wr)
+            jr c, .sv
+            cp 151
+            jr nc, .sv
+            ld a, $80
+            ldh [rOCPS], a
+            ld c, low(rOCPD)
+            ld b, 4
+.fq:        ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            dec b
+            jr nz, .fq
+            jr .sd
+.sv:        ld de, rOCPS
             ld b, 0
 .sl:        di                              ; (as .wr: 32 bytes)
             ldh a, [rSTAT]
@@ -360,7 +389,7 @@ fd_vbl:     ldh a, [fd_f]                   ; (bit 6: Super Sonic's palettes, pl
             inc b
             bit 5, b
             jr z, .sl
-            ldh a, [fd_f]                   ; (only these: the rest as game.s does without a fade)
+.sd:        ldh a, [fd_f]                   ; (only these: the rest as game.s does without a fade)
             and a
             jr nz, fd_vbl0
             call pal_vbl

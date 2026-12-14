@@ -4177,7 +4177,18 @@ cam_lim:    ld a, [lim_en]
 ; ---- Death_Normal: up at 8, falling (gravity $80, at most $F00), in front of everything, no
 ; game.s's step. CheckDeathPit: below Y 64 the player dies (DoDeath 1: Death_Normal); once dead, when the player
 ; has fallen off the screen (sub_39C218: screen Y >= $B8) a life is lost and the player waits (carry that step)
-death_chk:  ld a, [death]
+death_chk:  ld hl, SUP_PS                   ; (Super Sonic: the palette set asked for, sup_pal, shown with this
+            ld a, [hl]                      ;   step's picture, bgc.s fd_vbl: the player's stage may run a step
+            swap a                          ;   ahead of it, game.s pre_run)
+            xor [hl]
+            and $0F
+            jr z, .ps
+            xor [hl]
+            ld [hl], a
+            ldh a, [fd_f]
+            or $40
+            ldh [fd_f], a
+.ps:        ld a, [death]
             and a
             jr nz, .dead
             ld a, [P_Y + 1]
@@ -4946,7 +4957,10 @@ sup_chk:    ld hl, sup_jf
             call set_state
             scf
             ret
-; turning Super (Boss6_SupRise): the step's palettes from the pattern (2 bits a step: SupRisePals 0-2; 3 the end)
+; turning Super: the owner's sprite sheet's own sequence (Extrachaos97: curled, arms out, the white flash, Super with
+; arms out; frames $85-$88, supsheet.py EXTRA), held in the air for 32 steps (about a second) with the sound $AC:
+; steps 0-3 curled and 4-15 arms out in Sonic's colours, 16-17 and 19 white, 18 and 20-31 Super. (The NGPC's own
+; turning, Boss6_SupRise's palette pattern, flickers blue / yellow / white every step: not used in the levels.)
 p_sup:      xor a
             ld hl, P_XSP
             ld [hl+], a
@@ -4956,26 +4970,8 @@ p_sup:      xor a
             ld a, [SUP_T]
             cp 32
             jr nc, .end
-            ld c, a
-            srl a
-            srl a
-            add a, low(T_SUPB)
-            ld l, a
-            ld a, high(T_SUPB)
-            adc 0
-            ld h, a
-            ld a, c
-            and 3
-            ld b, a
-            ld a, [hl]
-            jr z, .v
-.sh:        rrca
-            rrca
-            dec b
-            jr nz, .sh
-.v:         and 3
-            cp 3
-            jr z, .end
+            call sup_seq
+            ld a, b
             call sup_pal
             ld hl, SUP_T
             inc [hl]
@@ -4987,19 +4983,37 @@ p_sup:      xor a
             ld hl, p_float
             call set_state
             jp p_float
+; the sequence's step A -> C its frame, B its palette set
+sup_seq:    ld c, $85
+            ld b, 0
+            cp 4
+            ret c
+            inc c
+            cp 16
+            ret c
+            inc b
+            inc c
+            cp 18
+            ret c
+            cp 19
+            ret z
+            inc c
+            ret
 sup_now:    ld a, 2
             ld [SUP_ON], a
             ld a, 30
             ld [SUP_T], a
             ret
-; A the palette set (0 Sonic's, 1 / 2 Super's) for the next V-Blank (bgc.s fd_vbl, fd_f bit 6)
-sup_pal:    ld hl, SUP_PS
-            cp [hl]
-            ret z
+sup_glow:   db 1, 1, 1, 3, 4, 4, 3, 1
+; A the palette set (0 Sonic's, 1 Super's, 2 Super's white, 3 / 4 Super's a quarter / half paler) for the next
+; V-Blank (bgc.s fd_vbl, fd_f bit 6)
+sup_pal:    swap a                          ; (asked for in the high nibble: shown from the step's death_chk on;
+            ld b, a                         ;   this stage may run a step ahead of the picture)
+            ld hl, SUP_PS
+            ld a, [hl]
+            and $0F
+            or b
             ld [hl], a
-            ldh a, [fd_f]
-            or $40
-            ldh [fd_f], a
             ret
 ; each step (plr_tail)
 sup_step:   ld a, [SUP_ON]
@@ -5014,14 +5028,28 @@ sup_step:   ld a, [SUP_ON]
             ld hl, P_STATE                  ; (turning, taken out of it by an object: Super now)
             ld a, [hl+]
             cp low(p_sup)
-            jr nz, sup_now
+            jr nz, .now
             ld a, [hl]
             cp high(p_sup)
-            ret z
+            jr nz, .now
+            ld a, [SUP_T]                   ; (the sequence's frame over the animation's: p_sup's step, counted
+            dec a                           ;   on already)
+            call sup_seq
+            ld a, c
+            ld [plr_spr], a
+            ret
+.now:       ld a, 1
+            call sup_pal
             jr sup_now
-.s:         ld a, [g_timer]                 ; (Plr_CSFrame: $110 + GlobalTimer & 1, with $112)
-            and 1
-            inc a
+.s:         ld a, [g_timer]                 ; (Super's yellow, glowing paler and back every 16 steps: sets 1, 3, 4;
+            rrca                            ;   not Plr_CSFrame's flicker of $110 / $111 every step, which shows
+            and 7                           ;   a white Sonic every other picture)
+            add a, low(sup_glow)
+            ld l, a
+            ld a, high(sup_glow)
+            adc 0
+            ld h, a
+            ld a, [hl]
             call sup_pal
             call inv_box
             ld hl, SUP_T                    ; a ring off a second

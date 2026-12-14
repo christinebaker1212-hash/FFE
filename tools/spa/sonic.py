@@ -156,7 +156,7 @@ def gb_rows(rows):
     return out
 
 
-def sprite_banks(rom, sup=None):
+def sprite_banks(rom, sup=None, extra=None):
     """[16 KB banks]: the directory / entries bank (see the module notes), then the tile banks
     (the directory's tile bank number counts from the first of them); the largest frame's sprite count;
     and Super Sonic's tile banks (sup: {frame: pixels}, supsheet.match; frames without one keep Sonic's
@@ -166,12 +166,16 @@ def sprite_banks(rom, sup=None):
     ent_at = 0xC00
     most = 0
     out = []
-    for kind in (0, 1):
+    nfr = max([NFRAMES] + [f + 1 for k in (extra or {}) for f in extra[k]])
+    for kind in (0, 1):                      # (both sets as long: an extra frame of one set is empty in the other)
         tiles = [bytearray()]
-        for fid in range(NFRAMES):
-            px = frame_pixels(rom, fid)
+        ex = (extra or {}).get(kind, {})
+        for fid in range(nfr):
+            px = frame_pixels(rom, fid) if fid < NFRAMES else {}
             if kind and sup and fid in sup:
                 px = sup[fid]
+            if fid in ex:                    # (supsheet.extras: frames past the ROM's, $85 on)
+                px = ex[fid]
             sp = frame_sprites(px)
             most = max(most, len(sp))
             if len(tiles[-1]) + 32 * len(sp) > 0x4000:
@@ -187,7 +191,7 @@ def sprite_banks(rom, sup=None):
                 ent_at += 3
                 tiles[-1] += gb_rows(rows)
         out.append(tiles)
-    assert ent_at <= 0x4000 and NFRAMES * 4 <= 0x400 and NFRAMES * 2 <= 0x200
+    assert ent_at <= 0x4000 and fid * 4 < 0x400 and fid * 2 < 0x200
     assert most <= 16, 'a frame of %d sprites: VRAM bank 1 tiles 0-31 (ospr.s)' % most
     return [dirb] + out[0], most, out[1]
 

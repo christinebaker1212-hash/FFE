@@ -192,3 +192,40 @@ def _derive(rom, out):
                     break
                 if u in out:
                     break
+
+
+# the turning Super sequence (plr.s p_sup): the sheet's first row after the ball: curled and arms out in Sonic's colours
+# (frames $85 / $86, drawn with Sonic's palettes: the normal set), the white flash and Super with arms out (frames $87 /
+# $88, the Super set). Each figure by a point on it (x, y on the sheet), placed on Sonic's upright frame $4A (the
+# spring's): bottoms level, centres level.
+EXTRA_BASE = 0x4A
+EXTRA = {0x85: (0, (40, 60)), 0x86: (0, (62, 60)), 0x87: (1, (85, 60)), 0x88: (1, (105, 60))}
+NEXTRA = 0x89
+SCODES = {(0xF0, 0xF0, 0xF0): 1, (0x50, 0x50, 0xF0): 2, (0x00, 0x00, 0x00): 3,
+          (0xF0, 0xC0, 0x20): 4, (0xF0, 0x00, 0x00): 5, (0x00, 0x80, 0x00): 6}
+
+
+def extras(rom, path=SHEET):
+    """{0: {frame: pixels}, 1: {...}}: the extra frames of each set (sonic.sprite_banks)"""
+    out = {0: {}, 1: {}}
+    if not os.path.exists(path):
+        return out
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert('RGB'))
+    s = np.zeros(a.shape[:2], np.int8)
+    for codes in (CODES, SCODES):
+        for rgb, c in codes.items():
+            s[(a[:, :, 0] == rgb[0]) & (a[:, :, 1] == rgb[1]) & (a[:, :, 2] == rgb[2])] = c
+    lab, _ = blobs(s)
+    px = sonic.frame_pixels(rom, EXTRA_BASE)
+    xs = [p[0] for p in px]
+    ys = [p[1] for p in px]
+    cx2, by = min(xs) + max(xs), max(ys)
+    for fid, (kind, (x, y)) in EXTRA.items():
+        b = lab[y, x]
+        assert b, 'supsheet: no figure at %d, %d' % (x, y)
+        yy, xx = np.nonzero(lab == b)
+        dx = (cx2 - xx.min() - xx.max()) // 2
+        dy = by - yy.max()
+        out[kind][fid] = {(int(x0) + dx, int(y0) + dy): int(s[y0, x0]) for y0, x0 in zip(yy, xx)}
+    return out

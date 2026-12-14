@@ -55,9 +55,10 @@ spr_upload: ld a, [spr_pend]
 
 ; the OAM shadow: Sonic (plr_spr) at his screen position, the rest hidden
 spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's frames, ids $100 +
-            inc a                           ;   (0 -> 0, 1 / 2 -> 1; Sonic's frames are all below $100)
-            srl a
-            ld b, a
+            and $0F                         ;   (0 -> 0, 1-4 -> 1; Sonic's frames are all below $100)
+            jr z, .s0
+            ld a, 1
+.s0:        ld b, a
             ld a, [plr_spr]
             ld c, a                         ; BC = the frame
             ld a, [spr_cur]
