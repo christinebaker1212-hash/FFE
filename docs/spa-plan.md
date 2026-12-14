@@ -973,7 +973,7 @@ checked off with what was done.
    touched while invincible were not broken: fixed (plr.s `inv_box`). The HUD's life icon uses Sonic's palette 0, so
    it flickers with him (as it would on the NGPC: one palette slot).
    **His pictures (owner, 2026-12-13: "Use this.")** come from the owner's Super Sonic sprite sheet in this game's
-   style, `roms/supersonic_sheet.png` (git-ignored like the ROM, read at build time; without it Super Sonic is
+   style, drawn by **Extrachaos97** (credit as the sheet asks), `roms/supersonic_sheet.png` (git-ignored like the ROM, read at build time; without it Super Sonic is
    Sonic's pictures in Super's colours). `tools/spa/supsheet.py`:
    - each of Sonic's frames is found on the sheet by its colours (numpy correlation; the sheet's six colours are
      exactly Super's palettes $110 / $112); the figures it lands on become that frame's Super version, in the

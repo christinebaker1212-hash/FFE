@@ -1,4 +1,4 @@
-"""Super Sonic's sprite frames from the owner's sprite sheet (a picture in roms/, git-ignored like the ROM: drawn in
+"""Super Sonic's sprite frames from the owner's sprite sheet (sprites by Extrachaos97) (a picture in roms/, git-ignored like the ROM: drawn in
 this game's style, in Super Sonic's NGPC colours). Each of the player's frames (sonic.frame_pixels) is found on the
 sheet by its colours (numpy correlation: the shoes, gloves, eyes and skin weigh more than the yellow, whose quills
 were redrawn), and the sheet's figures it lands on become that frame's Super version, in the frame's own place (so
