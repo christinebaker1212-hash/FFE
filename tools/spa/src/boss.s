@@ -322,18 +322,58 @@ bo_rt:      ld a, [bw_rr]
             ret z                           ; (the first step: none kept)
             ld a, c                         ; down (cy0 - last, signed > 0): the bottom row new; up: the top one
             sub b
+            ld d, a
             bit 7, a
             ld a, 0
             jr nz, .up
-            ld a, [bw_sy]
-            and a
+            ld a, [bw_sy]                   ; (the bottom row: D_CH - 1, D_CH - 2 with no sub-cell offset;
+            and a                           ;   it took D_CH / D_CH - 1, a row past the map: never counted)
             ld a, [D_CH]
-            jr nz, .bt
+            jr nz, .b0
             dec a
+.b0:        dec a
 .bt:        cp 7
             jr c, .up
             ld a, 6
 .up:        ld [bw_rr], a
+            ; every row new under the map counted when first drawn ($FF: bow.s .gc calls bw_cnt): moved several
+            ; rows in a step, the others kept the classes of the level rows 7 above (the NSI boss falling through
+            ; the mountains' dark blue kept it on the ground, where the map stands still and nothing is counted)
+            ld e, a                         ; E = the row at the moving end, D = the move (signed)
+            ld a, d
+            bit 7, a
+            ld c, 1                         ; (up: the rows from the top down)
+            jr nz, .ng
+            ld c, -1                        ; (down: from the bottom up)
+            jr .ab
+.ng:        cpl
+            inc a
+.ab:        cp 2                            ; (a row: it is bw_rr's, counted this step)
+            ret c
+            cp 7
+            jr c, .n7
+            ld a, 7
+.n7:        ld b, a
+.iv:        ld a, e
+            cp 7
+            ret nc
+            add a, low(BW_RT)
+            ld l, a
+            ld h, high(BW_RT)
+            ld l, [hl]
+            ld h, high(BW_RC)
+            ld a, $FF
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld a, e
+            add a, c
+            ld e, a
+            dec b
+            jr nz, .iv
             ret
 ; the map's cell origin and offset, the cells inside the drawn region
 bo_rngs:

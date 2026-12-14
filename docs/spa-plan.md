@@ -939,6 +939,22 @@ checked off with what was done.
    and lists it; its strip goes up as a sprite tile (slots set aside in boss levels, two sets), the boss palette
    as an object palette, the OAM entries placed as the boss's background (the `ha` part), shown with the flip.
    SP's platforms in Sonic's white / blue: the fight needs 7 sprite palettes (4 shared): to look at with it.
+   (2026-12-14) The sprite overlay does not fit: the NSI fight already uses up to 39 of the 40 sprites, 15 on a line,
+   and all 8 object palettes (scratch oamcnt.py), so its cells would flicker. Done instead, without sprites:
+   - NSI's arena is now one of several colours (boss.py `DYN_ARENA` {0, 2}): each boss palette's colour 0 follows the
+     arena row by row (as Cosmic Casino's), so the mountains' dark blue and the trunks' rows show their own colour
+     around the Eggmobile instead of grey / blue blocks. Secret Plant stays as it was (its palettes hold the arena's
+     yellow; the row colours changed nothing there).
+   - Row classes went stale: `bo_rt` took the map's bottom row as D_CH (D_CH - 1 with no sub-cell offset), a row
+     past the map, so the row that came into view was never counted, and a move of several rows in a step counted
+     only one of them. The rows new under the map are now counted when first drawn (a move of 2 or more: their
+     BW_RC slots set to $FF), the bottom row is D_CH - 1 / D_CH - 2. The NSI boss falling through the mountains
+     had kept their dark blue on the ground (blocks beside it) until it moved again.
+   - The error tables are scaled so that a row's sum (bw_cnt, 8-bit and saturating) cannot reach 255: rows of
+     several wrong cells tied at 255 for every class took class 0.
+   Left: cells where the arena under the boss has colours of its own inside a row of sky (the brown stump, the
+   trunks under the flashing Eggmobile) still show the boss palette's nearest colours; Sky Chase's lag (~238
+   frames in the bot's minute) as before.
 4. [x] The Room menu cannot be left. Two faults: B was tested after the menu's fade-out, whose steps had cleared the
    pad's presses (so B reopened Room Select), and A on EXIT (code $FF, DoRoomJump's "end the rooms") went back to
    Room Select. scr.s `pmenu` now returns carry for B; Room Select: B or EXIT -> the title; Puzzle Room: B -> Room

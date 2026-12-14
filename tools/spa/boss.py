@@ -25,7 +25,7 @@ TILE0 = 0x17C                                   # LoadBossTiles: the boss's tile
 # the area round the boss's entry (level px, Y bottom-up) whose cells stay on the arena's palettes and
 # get the boss's arena tables: the camera's view during the fight (DoBossCam_X / Y) and every place the
 # boss's map can cover, with a margin
-DYN_ARENA = {2}                                 # (bosses over an arena of several colours: the boss palettes'
+DYN_ARENA = {0, 2}                               # (bosses over an arena of several colours: the boss palettes'
                                                 # colour 0 follows the arena under the boss: bow.s bw_col0)
 AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32)}
 
@@ -295,7 +295,9 @@ def boss_data(L, li, cell_id):
                         continue
                     zc = gcols[z]
                     pc = [zc] + list(pals[P][1:])
-                    er.append(sum(pc[min((0, 1, 2, 3), key=lambda i: (dist(c, pc[i]), i))] != c for row in t for c in row))
+                    n = sum(pc[min((0, 1, 2, 3), key=lambda i: (dist(c, pc[i]), i))] != c for row in t for c in row)
+                    er.append(-(-n * (255 // CW) // 64))    # (scaled: a row's sum of CW cells never reaches 255,
+                                                            #   bw_cnt's saturating sums tied at 255 took class 0)
             out['er%d' % P] = bytes(er)
             for z in range(NC):
                 zc = gcols[z]
