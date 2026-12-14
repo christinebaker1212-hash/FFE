@@ -320,6 +320,9 @@ work remaining, scope and plan. Commit and push it with the work.
   Super Sonic redone (owner, 2026-12-14: "disastrously bad"): objects were invisible while Super (the palette write starved
   the object uploads: fixed), the transformation is the sheet's own sequence (hunched, arms out, white flash, Super), a steady
   glowing yellow instead of the white flicker, palette and frame now change on the same picture.
+  Then (owner: "The transformation sprite is cut off"): the Game Boy's 10 sprites a line; the overflow rotation cycled
+  Sonic with the objects, so beside badniks his layered figures lost sprites. Sonic now stays first (objects rotate);
+  the turning frames take only his facing. The push-box checks moved to bank 254 (bank 0 room).
   Item 3: the sprite overlay does not fit (the NSI fight uses 39 sprites, all 8 object palettes); instead NSI's colour 0
   follows the arena row by row and stale row classes (a row past the map counted) fixed: no more blue / grey blocks.
 

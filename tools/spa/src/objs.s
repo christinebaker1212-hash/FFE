@@ -1878,16 +1878,8 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
             ldh a, [rLY]
             cp 130
             jr nc, .x
-            ld de, SPL_U                    ; the units
-            ld a, [hud_on]
-            ld c, a
-            ld a, [sp_se]
-            cp c
-            jr z, .s0
-            ld a, c                         ; Sonic's
-            ld [de], a
-            inc e
-.s0:        ld a, [sp_se]
+            ld de, SPL_U                    ; the units: the objects' runs (Sonic's entries stay first, after
+            ld a, [sp_se]                   ;   the HUD's: the NGPC has no line limit, so he is never the one cut)
             ld l, a
             ld h, high(OAMBUF)
 .un:        ld a, l
@@ -1938,7 +1930,7 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
             xor a
 .m3:        ld [sp_rc], a
             push de
-            ld a, [hud_on]
+            ld a, [sp_se]
             ld l, a
             ld a, e
             cp l
@@ -1951,7 +1943,7 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
 .r2:        pop de
             ld a, 2
             ldh [rSVBK], a
-            ld a, [hud_on]
+            ld a, [sp_se]
             ld l, a
             ld a, d
             cp l

@@ -992,7 +992,14 @@ checked off with what was done.
    write (32 bytes with a STAT check each, ~3-4 lines) pushed the object frames' uploads (ospr.s `fc_upload`) past
    their last line every step, so their queue filled and never drained. Now the write is one quick run in the
    V-Blank's first lines, and an upload may start as long as its copy ends by line 152 (by its size). Also fixed:
-   the Super frames past the ROM's ($85 on) read the wrong ROM bank (build.py fixed the banks only up to $84). While Super no object borrows Sonic's palettes (objs.s `pal_near2`). Found with it: the
+   the Super frames past the ROM's ($85 on) read the wrong ROM bank (build.py fixed the banks only up to $84).
+   Owner (2026-12-14): "The transformation sprite is cut off." The figures are whole (every coded pixel of the sheet's
+   panel is taken); the cut was the Game Boy's 10 sprites a line: the sheet's figures layer two sprites over each
+   other for their colours (up to 7 a line), and the overflow rotation (objs.s `sp_ovf`) cycled Sonic's entries with
+   the objects', so beside badniks on the same lines (NSI's waterfall robots) his last sprites dropped. The NGPC has
+   no line limit: Sonic's entries now stay first after the HUD's and only the objects' runs rotate (0 pictures with
+   a Sonic sprite past 10 on a line over 4 levels' Super runs, from 24). The turning frames also take only his facing
+   (`P_SF` bit 7), not the flips the jump's rolling script left. While Super no object borrows Sonic's palettes (objs.s `pal_near2`). Found with it: the
    invincibility monitor never set the invincibility attack box (CheckInvinc does while it lasts), so badniks
    touched while invincible were not broken: fixed (plr.s `inv_box`). The HUD's life icon uses Sonic's palette 0, so
    it flickers with him (as it would on the NGPC: one palette slot).

@@ -4,7 +4,7 @@ label with --loc); --in NAME: only the samples taken with routine NAME (a top-le
 own routine is NAME.
     python3 tools/spa/build.py --samp --out build/spa_samp.gbc
     python3 tools/spa/test/samp.py build/spa_samp.gbc LV [FRAMES] [--loc] [--in NAME] [--all] [--from FRAME] [--byobj]
-    [--prog NAME] [--stage NAME] [--bystage] [--period N] [--samp6] [--boss DX]
+    [--prog NAME] [--stage NAME] [--bystage] [--period N] [--samp6] [--boss DX] [--super]
 --stage: only the samples of that stage of the step (prof.py's names: plr, obj, scroll, spr ...); --bystage: by stage;
 --heavy N: only the steps with N samples or more (a sample: 8.75 lines; 31: 271 lines), with --stage / --bystage / --loc
 --prog: only the samples taken while an object with that program (as --byobj names it) ran; --byobj: the samples in the object loop by the object's program; --from: only from that frame on"""
@@ -70,6 +70,9 @@ if __name__ == '__main__':
                 break
     if S6:
         e.P(5, 0xDFF2, '5A')
+    sup = '--super' in sys.argv                     # (--super: all Emeralds and 99 rings, the jump pressed again: Super)
+    if sup:
+        e.P(0, R['ss_emr'], '3F')
     cnt, cl = collections.Counter(), collections.Counter()
     last = None
     lagm = '--lag' in sys.argv                      # (only the 5 frames before each lag frame found)
@@ -93,6 +96,10 @@ if __name__ == '__main__':
             btk = t
             k = bsteps + e.r(R['pre_f'], 1)[0]
             e.f(1, 'r' if k % period < period - 5 else 'ra')
+        elif sup:
+            if i % 600 == 5:
+                e.P(0, R['rings'], '6300')
+            e.f(1, 'ra' if i % 90 < 8 or 20 <= i % 90 < 24 else 'r')
         else:
             e.f(1, 'r' if i % 90 < 80 else 'ra')
         if lagm:

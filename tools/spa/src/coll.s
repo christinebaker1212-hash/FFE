@@ -273,14 +273,14 @@ c_fin:      ld d, [hl]                      ; the angle
 c_none:     ldh a, [hbank]                  ; nothing in the background: the push boxes
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, [c_kind]
-            dec a
-            jp z, pb_l
-            dec a
-            jp z, pb_r
-            dec a
-            jp z, pb_d
-            jp pb_u
+            cp OBJ2B                        ; (the checks in bank OBJ2B: tails.s pb_go)
+            jp z, pb_go
+            ld hl, pb_far
+            ld a, OBJ2B
+            call far_call
+            ld h, b
+            ld l, c
+            ret
 ; the scan's kind A and start (for the push boxes)
 c_mark:     ld [c_kind], a
             ldh a, [c_x]

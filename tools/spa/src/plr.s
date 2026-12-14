@@ -194,8 +194,8 @@ wc_pb:      ldh a, [w86]
             jr x_addnz
 .one:       ldh a, [t_dir]
             and a
-            jp z, pb_r
-            jp pb_l
+            jp z, pbr
+            jp pbl
 ; sub_399438: standing (the platform's move, the collision, the platform)
 stand_full: call ride_move
             call stand_coll
@@ -265,7 +265,7 @@ ride_chk:   ld a, [P_HH]
             push de
             call hw_p
             call pbp
-            call pb_u
+            call pbu
             ld a, [pb_obj]
             ld [rd_o1], a
             ld a, [pb_obj + 1]
@@ -274,7 +274,7 @@ ride_chk:   ld a, [P_HH]
             pop de
             call hw_m
             call pbp
-            call pb_u                       ; HL = second, r1 = first
+            call pbu                       ; HL = second, r1 = first
             ldh a, [r1_l]                   ; equal?
             cp l
             jr nz, .ne
@@ -3603,12 +3603,12 @@ rotate0:    ld a, [P_ANG]
 on_ground:  call hw_p                       ; boxes' bottoms above: Y + w8C at X +/- w8A, the smaller
             call hh_p
             call pbp
-            call pb_d
+            call pbd
             call pk_save
             call hw_m
             call hh_p
             call pbp
-            call pb_d
+            call pbd
             call pk_min
             call y_addnz
             ld a, [P_YSP + 1]               ; falling: boxes' tops below, the larger
@@ -3617,34 +3617,34 @@ on_ground:  call hw_p                       ; boxes' bottoms above: Y + w8C at X
             call hw_p
             call hh_m
             call pbp
-            call pb_u
+            call pbu
             call pk_save
             call hw_m
             call hh_m
             call pbp
-            call pb_u
+            call pbu
             call pk_max
             call y_addnz
 .bw:        call hw_p                       ; boxes' left sides: X + w8A, the smaller
             call hh_p
             call pbp
-            call pb_l
+            call pbl
             call pk_save
             call hw_p
             call hh_m
             call pbp
-            call pb_l
+            call pbl
             call pk_min
             call x_addnz
             call hw_m                       ; right sides: X - w8A, the larger
             call hh_p
             call pbp
-            call pb_r
+            call pbr
             call pk_save
             call hw_m
             call hh_m
             call pbp
-            call pb_r
+            call pbr
             call pk_max
             call x_addnz
             call add_speed
@@ -5037,6 +5037,9 @@ sup_step:   ld a, [SUP_ON]
             call sup_seq
             ld a, c
             ld [plr_spr], a
+            ld a, [P_SF]                    ; (the sheet's figures upright, mirrored when he faces left: not the
+            and $80                         ;   ball's turning flips the jump's script left there)
+            ld [plr_spr + 1], a
             ret
 .now:       ld a, 1
             call sup_pal
@@ -5130,6 +5133,20 @@ hl_bc:      ld a, l
             ld a, h
             sbc b
             ld h, a
+            ret
+
+; ---- the push boxes' checks (tails.s, bank OBJ2B, for the fixed bank's room): HL the push, E the angle, carry
+pbl:        ld hl, pb_lf
+            jr pb_fx
+pbr:        ld hl, pb_rf
+            jr pb_fx
+pbd:        ld hl, pb_df
+            jr pb_fx
+pbu:        ld hl, pb_uf
+pb_fx:      ld a, OBJ2B
+            call far_call
+            ld h, b
+            ld l, c
             ret
 
 plr_end:

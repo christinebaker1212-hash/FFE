@@ -847,4 +847,311 @@ sc_ly:      ld a, [lv_h]
             sbc d
             ld h, a
             ret
+; ---- the push boxes' checks (from oapi.s for the fixed bank's room): coll.s c_none by c_kind, plr.s pbl / pbr / pbd /
+; pbu; through far_call (HL comes back in BC: pb_far, pb_*f)
+pb_go:      ld a, [c_kind]
+            dec a
+            jp z, pb_l
+            dec a
+            jp z, pb_r
+            dec a
+            jp z, pb_d
+            jp pb_u
+pb_far:     call pb_go
+            jr pb_hb
+pb_lf:      call pb_l
+            jr pb_hb
+pb_rf:      call pb_r
+            jr pb_hb
+pb_df:      call pb_d
+            jr pb_hb
+pb_uf:      call pb_u
+pb_hb:      ld b, h
+            ld c, l
+            ret
+; the checks: position (pb_x, pb_y) -> HL = the push (0: none), E = the angle; carry when one;
+; pb_u also gives the object stood on (pb_obj)
+pb_ld:      ld a, [pb_n]                    ; -> B records, HL the first
+            ld b, a
+            ld hl, pb_list
+            ret
+pb_nx:      ld de, 11
+            add hl, de
+            ret
+; [HL] (16 bits) -> DE; HL kept
+pb_w:       push hl
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            pop hl
+            ret
+; y0 <= pb_y <= y1 for the record HL (carry: outside)
+pb_yin:     push hl
+            ld de, 6                        ; y0 > y: no
+            add hl, de
+            call pb_w
+            ld a, [pb_y]
+            ld l, a
+            ld a, [pb_y + 1]
+            ld h, a
+            call cps
+            pop hl
+            ret c
+            push hl
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            call pb_w                       ; y1 < y: no
+            ld h, d
+            ld l, e
+            ld a, [pb_y]
+            ld e, a
+            ld a, [pb_y + 1]
+            ld d, a
+            call cps
+            pop hl
+            ret
+; x0 <= pb_x <= x1 (carry: outside)
+pb_xin:     push hl
+            call pb_w                       ; x0 > x: no
+            ld a, [pb_x]
+            ld l, a
+            ld a, [pb_x + 1]
+            ld h, a
+            call cps
+            pop hl
+            ret c
+            push hl
+            inc hl
+            inc hl
+            call pb_w
+            ld h, d
+            ld l, e
+            ld a, [pb_x]
+            ld e, a
+            ld a, [pb_x + 1]
+            ld d, a
+            call cps
+            pop hl
+            ret
+; DE = the edge, BC = the position: carry when edge - 16 < pos <= edge (DE, BC kept)
+pb_near:    push hl
+            push de
+            ld h, d
+            ld l, e
+            ld d, b
+            ld e, c
+            call cps                        ; edge < pos: no
+            pop de
+            jr c, pb_nn
+            ld a, e
+            sub 16
+            ld l, a
+            ld a, d
+            sbc 0
+            ld h, a
+            push de
+            ld d, b
+            ld e, c
+            call cps                        ; edge - 16 < pos
+            pop de
+            pop hl
+            ret
+pb_nn:      pop hl
+            and a
+            ret
+; DE = the edge, BC = the position: carry when edge <= pos < edge + 16 (DE, BC kept)
+pb_nearlo:  push hl
+            ld h, b
+            ld l, c
+            call cps                        ; pos < edge: no
+            jr c, pb_nn
+            push de
+            ld a, e
+            add a, 16
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            call cps                        ; pos < edge + 16
+            pop de
+            pop hl
+            ret
+; HL = DE - BC + A (A: +1 / -1 as $01 / $FF)
+pb_res:     ld l, a
+            rla
+            sbc a, a
+            ld h, a
+            add hl, de
+            ld a, l
+            sub c
+            ld l, a
+            ld a, h
+            sbc b
+            ld h, a
+            ret
+
+; sub_39BF02 (left: bit 2): HL = x0 - x - 1, E = $40
+pb_l:       call pb_ld
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 2, [hl]
+            pop hl
+            jr z, .n
+            call pb_yin
+            jr c, .n
+            call pb_w                       ; x0
+            ld a, [pb_x]
+            ld c, a
+            ld a, [pb_x + 1]
+            ld b, a
+            push bc
+            call pb_nearlo                  ; (x0 <= x < x0 + 16)
+            pop bc
+            jr nc, .n
+            ld a, $FF
+            call pb_res
+            ld e, $40
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+pb_no:      ld hl, 0
+            and a
+            ret
+; sub_39BEBF (right: bit 3): HL = x1 - x + 1, E = $C0
+pb_r:       call pb_ld
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 3, [hl]
+            pop hl
+            jr z, .n
+            call pb_yin
+            jr c, .n
+            push hl
+            inc hl
+            inc hl
+            call pb_w                       ; x1
+            pop hl
+            ld a, [pb_x]
+            ld c, a
+            ld a, [pb_x + 1]
+            ld b, a
+            push bc
+            call pb_near                    ; (x1 - 16 < x <= x1)
+            pop bc
+            jr nc, .n
+            ld a, 1
+            call pb_res
+            ld e, $C0
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+; sub_39BF45 (down onto the bottom: bit 1): HL = y0 - y - 1, E = $80
+pb_d:       call pb_ld
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 1, [hl]
+            pop hl
+            jr z, .n
+            call pb_xin
+            jr c, .n
+            push hl
+            ld de, 6
+            add hl, de
+            call pb_w                       ; y0
+            pop hl
+            ld a, [pb_y]
+            ld c, a
+            ld a, [pb_y + 1]
+            ld b, a
+            push bc
+            call pb_nearlo                  ; (y0 <= y < y0 + 16)
+            pop bc
+            jr nc, .n
+            ld a, $FF
+            call pb_res
+            ld e, $80
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+; sub_39BF88 (onto the top: bit 0): HL = y1 - y + 1, E = 0, pb_obj = the object
+pb_u:       call pb_ld
+            ld a, b                         ; (the count in pb_k: B is used for the position)
+            inc a
+            ld [pb_k], a
+.l:         ld a, [pb_k]
+            dec a
+            ld [pb_k], a
+            jr z, pb_no
+            push hl
+            ld de, 10
+            add hl, de
+            bit 0, [hl]
+            pop hl
+            jr z, .n
+            call pb_xin
+            jr c, .n
+            push hl
+            inc hl
+            inc hl
+            inc hl
+            inc hl
+            call pb_w                       ; y1
+            pop hl
+            ld a, [pb_y]
+            ld c, a
+            ld a, [pb_y + 1]
+            ld b, a
+            push bc
+            call pb_near                    ; (y1 - 16 < y <= y1)
+            pop bc
+            jr nc, .n
+            push hl
+            ld a, l
+            add a, 8
+            ld l, a
+            jr nc, .o
+            inc h
+.o:         ld a, [hl+]
+            ld [pb_obj], a
+            ld a, [hl]
+            ld [pb_obj + 1], a
+            pop hl
+            ld a, 1
+            call pb_res
+            ld e, 0
+            scf
+            ret
+.n:         call pb_nx
+            jr .l
+
+
 tails_end:
