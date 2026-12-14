@@ -29,8 +29,17 @@ ring_init:  ld a, [lvl_bank]
             ld a, h
             ld [rbw + 1], a
             xor a
-            ld [rings], a
             ld [rings + 1], a
+            ld a, [dm_on]                   ; (the title code, scr.s t_code: 50 rings at each start, not in
+            and a                           ;   the demo)
+            ld a, 0
+            jr nz, .r0
+            ld a, [ss_emr]
+            add a, a
+            sbc a                           ; (bit 7: $FF)
+            and 50
+.r0:        ld [rings], a
+            xor a
             ld [ring_fr], a
             ld [ring_t], a
             ld [rp_n], a

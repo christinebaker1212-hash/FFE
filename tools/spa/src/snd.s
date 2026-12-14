@@ -138,7 +138,8 @@ TICKS_PF   = $041A                 ; timer ticks a Game Boy frame (8.8): the NGP
 
 section bank 0, oapi_end
 ; ---- the game's side (any bank): queue a request
-; snd_play HL = sound ID (the game's: $20-$7E music, $80-$1FF effects, +$200 stops one, $7F stops
+; snd_play HL = sound ID (the game's: $20-$7E music, $80-$1FF effects, +$200 stops one, +$400 plays
+; an effect outside the current group, $7F stops
 ; the music, $00-$1F fade / tempo, $8080-$8086 mute / unmute / stop the effects)
 snd_play:   push af                         ; (its body in bank 9; the caller's banks, as mapped, back)
             push bc
@@ -2018,14 +2019,17 @@ q_cmd:      ld a, b
             ld h, a
             ld l, c                         ; HL = ID & $1FF
             ld a, b
-            and $FE
+            and $FA
             ld d, a                         ; D: not 0 = stop
+            bit 2, b                        ; (+$400: any group: the title code's ring, scr.s t_code;
+            jr nz, .ig                      ;   a Game Boy sound needs no group's instruments)
             push de
             push hl
             call in_grp
             pop hl
             pop de
             ret nc
+.ig:
             ld a, h
             and a
             jr nz, .fx

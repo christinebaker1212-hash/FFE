@@ -990,8 +990,12 @@ checked off with what was done.
    bank 4 and their tiles in banks 256+ after the scripts' table (`spr_th` -> MBC5_BANKH around the V-Blank DMA);
    frames up to 15 sprites (VRAM bank 1 tiles 0-31 are Sonic's). The pointer table moved to $4800 (it ran into the
    entries for frames 128-132 before). `restore_bgm` / `play_inv` moved to bank 2 for the fixed bank's room.
-7. [x] Title-screen code Up x3, Down x3, Left x3, Right x3 (scr.s `t_code`, during the title's animation and PRESS
-   "A" BUTTON; the ring sound when done): all six Emeralds for every game started until the power is off (ss_emr
-   bit 7, given at game_start by boss.s `puz_init`).
+7. [x] Title-screen code Up x3, Down x3, Left x3, Right x3 (scr.s `t_code`, run from `scr_step1` while `tc_on` is $A5:
+   the SEGA screen, the title's animation, PRESS "A" BUTTON and the menu): all six Emeralds for every game started
+   until the power is off (ss_emr bit 7, given at game_start by boss.s `puz_init`) and 50 rings at each start of an act
+   or life (ring.s `ring_init`; not in the demo); the ring sound when done (ID + $400: snd.s plays it outside the title's
+   sound group). Owner's report "doesn't work" (2026-12-14): its progress byte lay in the screens' staging area (SCRQ,
+   overwritten by every row upload) and the ring sound was not in the title's sound group, so nothing was heard; now
+   `sv_code` / `tc_on` sit after hc_stub's copy (SCRW + $FE / $FF; build.py checks hc_stub's size).
 8. [ ] The 1:1 audit with the NGPC (orig.py / osnap.py level by level, menus, UI, sound).
 9. [ ] The later levels: bosses 4-6 (Aerobase, Gigantic Angel, Last Utopia), Chaotic Space, the endings.

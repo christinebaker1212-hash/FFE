@@ -316,7 +316,7 @@ work remaining, scope and plan. Commit and push it with the work.
   levels (bosses 4-6 ...). Work list: `docs/spa-plan.md` "Owner's list (2026-12-13)".
   Done (2026-12-13/14): the SP pipe caps, the palettes at speed (palchk.py), the Room menu's exit, a playable Super
   Sonic (S2's rules on this game's pieces; his pictures from the owner's sheet by Extrachaos97, `roms/supersonic_sheet.png`, git-ignored,
-  read at build time by `tools/spa/supsheet.py`: pixel perfect, the loop-legs run as the flying dash), the title code.
+  read at build time by `tools/spa/supsheet.py`: pixel perfect, the loop-legs run as the flying dash), the title code (SEGA screen to the menu; all Emeralds and 50 rings at each start; the ring sound when taken).
   The bosses' cell-colour fix is designed (item 3), next with item 5.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

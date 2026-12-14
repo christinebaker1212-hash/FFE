@@ -1280,6 +1280,7 @@ def main():
     assert 0xC500 + L['ssc_end'] - L['ssc'] <= 0xC5B0 and 0xC5B0 + L['ss_rd4_end'] - L['ss_rd4'] <= 0xC600, 'SS RAM copies'
     assert 0xCC00 + L['ssram_end'] - L['ssram'] <= L['SSV'], 'the special stage\'s interrupt routines (ss.s ssram, ' \
         'copied to $CC00) reach its variables at $%04X' % L['SSV']
+    assert L['hc_stub_end'] - L['hc_stub'] <= 0x7E, 'scr.s hc_stub reaches sv_code / tc_on at SCRW + $FE'
     assert L['sr_v1'] <= 0xCC80 and 0xCD00 + L['sr_isr_end'] - L['sr_isr'] <= L['SSV'], 'ssr.s RAM'   # (SRP, SR_ISR)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))

@@ -53,7 +53,8 @@ sv_ss      = SCRW + 109            ; the title animation: its scroll stream's pl
 sv_ta      = SCRW + 111            ;   a counter
 sv_fv      = $CFCA                 ; (ta_fade: the frame it began in)
 sv_npre    = $CFC3                 ; (no ta_pre this step)
-sv_code    = $CFCC                 ; (t_code: the title code's keys so far)
+sv_code    = SCRW + $FE            ; (t_code: the title code's keys so far; after hc_stub's copy at HC_RAM,
+tc_on      = SCRW + $FF            ;   below SCRQ) $A5: the title code taken (scr_step1)
 sv_fst     = $CFC4                 ; (the fade state staged at SCRF: ta_pre)
 HC_ST      = $CF80                 ; the V-Blank's start: line 0's palettes, the first write's index, the
                                    ;   first piece (67 bytes; 64-aligned; screens.py HC_ST)
@@ -986,6 +987,17 @@ scr_step1:  call scr_frame
             cpl
             and c
             ld [sv_sp], a
+            ld a, [tc_on]                   ; (the title code on the SEGA screen, the title and its menu)
+            cp $A5
+            jr nz, .x
+            push bc
+            push de
+            push hl
+            call t_code
+            pop hl
+            pop de
+            pop bc
+.x:         ld a, [sv_sp]
             ret
 ; A steps, the tick each
 scr_steps:  push af
@@ -1039,6 +1051,10 @@ scr_show:   ld a, 15
 ; started: LoadTitleScr); faded out (FadeOutToBlack): the title animation (LoadTitleAnim)
 scr_title:  ld sp, $C800
             call vec_init
+            ld a, $A5
+            ld [tc_on], a                   ; (the title code from here: scr_step1, t_code)
+            xor a
+            ld [sv_code], a
             ld hl, dm_x                     ; (the demo's end: A / B, the title with its music; else the SEGA
             ld a, [hl]                      ;   screen)
             ld [hl], 0
@@ -1089,9 +1105,7 @@ scr_title:  ld sp, $C800
 ; (loc_3E375B). A at any time before it: the title at once with its music (LoadTitleScr)
 TA_W0      = 10                     ; (steps from the load to the ring's first line)
 TA_W1      = 32                     ; (steps with the ring at rest before the logo)
-t_anim:     xor a                           ; (the title code: from its start, t_code)
-            ld [sv_code], a
-            ld a, 1
+t_anim:     ld a, 1
             call snd_group
             ld a, low(690)
             ld [sv_tm], a
@@ -1256,8 +1270,7 @@ ta_st2:     call tm_dec
             jr nz, .a
             ld hl, $83
             call snd_play
-.a:         call t_code                     ; (the title code: here too)
-            ld a, [sv_sp]
+.a:         ld a, [sv_sp]
             bit 4, a
             ret z
             ld sp, $C800                    ; (LoadTitleScr: the title at once, its music)
@@ -1546,8 +1559,7 @@ t_press:    xor a                           ; (the music, the copyright line, So
             ld [sv_ct2], a
             add a, 4                        ; (variant 4: the copyright line alone)
             call txt_var
-.nb:        call t_code
-            ld a, [sv_sp]
+.nb:        ld a, [sv_sp]
             bit 4, a                        ; A
             jr nz, .a
             call tm_dec
@@ -1558,9 +1570,10 @@ t_press:    xor a                           ; (the music, the copyright line, So
             call scr_black
             xor a
             jp sw_title
-; the title code (owner's): Up x 3, Down x 3, Left x 3, Right x 3 while PRESS "A" BUTTON shows: all six Chaos
-; Emeralds for the games started until the power is off (ss_emr bit 7: boss.s puz_init at game_start; plr.s sup_chk:
-; Super Sonic), with the ring sound; a wrong key starts it again (Up: as its first)
+; the title code (owner's): Up x 3, Down x 3, Left x 3, Right x 3 on the SEGA screen, the title animation, PRESS "A"
+; BUTTON or the menu (each step's new keys, scr_step1 while tc_on): all six Chaos Emeralds for the games started until
+; the power is off (ss_emr bit 7: boss.s puz_init at game_start; plr.s sup_chk: Super Sonic) and 50 rings at each
+; start (ring.s ring_init), with the ring sound; a wrong key starts it again (Up: as its first)
 t_code:     ld a, [sv_sp]
             and a
             ret z
@@ -1592,7 +1605,7 @@ t_code:     ld a, [sv_sp]
             ld a, [ss_emr]
             set 7, a
             ld [ss_emr], a
-            ld hl, $9A                      ; (Ring)
+            ld hl, $49A                     ; (Ring: +$400, outside the title's sound group)
             jp snd_play
 .no:        ld a, b
             cp $04
@@ -1613,7 +1626,9 @@ tm_dec:     ld hl, sv_tm
             or [hl]
             ret
 ; the demo (StartDemoPlay, LoadDemoPlay: bgc.s dm_*; after it the SEGA screen, or the title on A / B)
-t_demo:     call scr_black
+t_demo:     xor a
+            ld [tc_on], a
+            call scr_black
             ld a, 1
             ld [dm_on], a
             jp game_start
@@ -1675,6 +1690,8 @@ sw_title:   and a
             call .mv
 .nd:        bit 4, b                        ; A
             jr z, .t
+            xor a
+            ld [tc_on], a                   ; (the title code: no more)
             ld hl, $80                      ; (Menu Select)
             call snd_play
             ld a, [sv_cur]
