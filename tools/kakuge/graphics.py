@@ -340,9 +340,21 @@ def canvases(obj):
     return out
 
 
+SRC = {}          # the GAME.DAT being edited, for edits that read other images
+
+
+def original_canvas(f, k):
+    obj = load(SRC['gd'], SRC['table'], f)
+    for kk, d, o in canvases(obj):
+        if kk == k:
+            return gfx.Canvas(d, o)
+    raise KeyError((f, k))
+
+
 def run(gd, table, previews=None):
     """Apply every edit. Returns {file: new stored bytes}."""
     result = {}
+    SRC.update(gd=gd, table=table)
     for f in files_needed():
         obj = load(gd, table, f)
         changed = set()
@@ -603,6 +615,50 @@ def f005_00(c):
     """Title logo: KAKUGE YAROU (see logo.py)."""
     import logo
     logo.redraw(c, gfx.find_ttf(logo.INTER))
+
+
+@edit(3, 12)
+def f003_12(c):
+    """Blue wallpaper tile: the title logo shrunk to 96x41, shifted (-4, -1),
+    its brightness mapped onto the tile's 16-step blue ramp; the lower half is
+    the upper half moved 48px across. The brightness-to-ramp mapping is taken
+    from the original logo and tile, then applied to the new logo."""
+    import logo
+    from PIL import Image
+    ramp = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 12, 13, 14, 15]
+    level = {v: i for i, v in enumerate(ramp)}
+
+    def lum_grid(lc):
+        im = Image.new('RGBA', (lc.w, lc.h))
+        px = im.load()
+        for y in range(lc.h):
+            for x in range(lc.w):
+                v = lc.get(x, y)
+                r, g, b = lc.pal[v]
+                px[x, y] = (r, g, b, 0 if v == 0 else 255)
+        sm = im.resize((96, 41), Image.BOX).load()
+        out = {}
+        for y in range(40):
+            for x in range(96):
+                yy, xx = y + 1, (x + 4) % 96
+                r, g, b, a = sm[xx, yy]
+                out[(x, y)] = (0.3 * r + 0.59 * g + 0.11 * b) * a / 255
+        return out
+
+    old = original_canvas(5, 0)
+    lo = lum_grid(old)
+    pairs = sorted(lo[q] for q in lo)
+    lv = sorted(level[c.get(x, y)] for (x, y) in lo)
+    import bisect
+    new = original_canvas(5, 0)
+    logo.redraw(new, gfx.find_ttf(logo.INTER))
+    ln = lum_grid(new)
+    for (x, y), l in ln.items():
+        a, b = bisect.bisect_left(pairs, l), bisect.bisect_right(pairs, l)
+        k = min(len(lv) - 1, (a + b) // 2)
+        v = ramp[lv[k]]
+        c.set(x, y, v)
+        c.set((x + 48) % 96, y + 40, v)
 
 if __name__ == '__main__':
     import disc
