@@ -6,7 +6,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "トマホーク",
-  "en": ""
+  "en": "Tomahawk"
  },
  {
   "id": 1,
@@ -15,7 +15,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "アトミックパイル",
-  "en": ""
+  "en": "Atomic Pile"
  },
  {
   "id": 2,
@@ -24,7 +24,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "バルカンカーニバル",
-  "en": ""
+  "en": "Vulcan Carnival"
  },
  {
   "id": 3,
@@ -33,7 +33,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "クローフェスティバル",
-  "en": ""
+  "en": "Claw Festival"
  },
  {
   "id": 4,
@@ -42,7 +42,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ロックオンボム",
-  "en": ""
+  "en": "Lock-On Bomb"
  },
  {
   "id": 5,
@@ -51,7 +51,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "メテオ",
-  "en": ""
+  "en": "Meteor"
  },
  {
   "id": 6,
@@ -60,7 +60,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ハイパーローリング",
-  "en": ""
+  "en": "Hyper Rolling"
  },
  {
   "id": 7,
@@ -69,7 +69,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "サンダーブラスト",
-  "en": ""
+  "en": "Thunder Blast"
  },
  {
   "id": 8,
@@ -78,7 +78,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "カウンタークロー",
-  "en": ""
+  "en": "Counter Claw"
  },
  {
   "id": 9,
@@ -87,7 +87,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ジャンピングボム",
-  "en": ""
+  "en": "Jumping Bomb"
  },
  {
   "id": 10,
@@ -96,7 +96,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ミサイルせっかん",
-  "en": ""
+  "en": "Missile Thrashing"
  },
  {
   "id": 11,
@@ -105,7 +105,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "パワーブースト",
-  "en": ""
+  "en": "Power Boost"
  },
  {
   "id": 12,
@@ -114,7 +114,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ダブルミサイル",
-  "en": ""
+  "en": "Double Missile"
  },
  {
   "id": 13,
@@ -123,7 +123,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "シングルミサイル",
-  "en": ""
+  "en": "Single Missile"
  },
  {
   "id": 14,
@@ -132,7 +132,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "メガタックルＣ",
-  "en": ""
+  "en": "Mega Tackle C"
  },
  {
   "id": 15,
@@ -141,7 +141,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "メガタックルＢ",
-  "en": ""
+  "en": "Mega Tackle B"
  },
  {
   "id": 16,
@@ -150,7 +150,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "メガタックルＡ",
-  "en": ""
+  "en": "Mega Tackle A"
  },
  {
   "id": 17,
@@ -159,7 +159,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ミサイルＣ",
-  "en": ""
+  "en": "Missile C"
  },
  {
   "id": 18,
@@ -168,7 +168,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ミサイルＢ",
-  "en": ""
+  "en": "Missile B"
  },
  {
   "id": 19,
@@ -177,7 +177,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ミサイルＡ",
-  "en": ""
+  "en": "Missile A"
  },
  {
   "id": 20,
@@ -186,7 +186,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "アイアンクロー",
-  "en": ""
+  "en": "Iron Claw"
  },
  {
   "id": 21,
@@ -195,7 +195,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "スーパーブーストアーム",
-  "en": ""
+  "en": "Super Boost Arm"
  },
  {
   "id": 22,
@@ -204,7 +204,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ドリルアタック",
-  "en": ""
+  "en": "Drill Attack"
  },
  {
   "id": 23,
@@ -213,7 +213,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ドリルアッパーＣ",
-  "en": ""
+  "en": "Drill Uppercut C"
  },
  {
   "id": 24,
@@ -222,7 +222,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ドリルアッパーＢ",
-  "en": ""
+  "en": "Drill Uppercut B"
  },
  {
   "id": 25,
@@ -231,7 +231,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ドリルアッパーＡ",
-  "en": ""
+  "en": "Drill Uppercut A"
  },
  {
   "id": 26,
@@ -240,7 +240,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ウイングカッターＣ",
-  "en": ""
+  "en": "Wing Cutter C"
  },
  {
   "id": 27,
@@ -249,7 +249,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ウイングカッターＢ",
-  "en": ""
+  "en": "Wing Cutter B"
  },
  {
   "id": 28,
@@ -258,7 +258,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "ウイングカッターＡ",
-  "en": ""
+  "en": "Wing Cutter A"
  },
  {
   "id": 29,
@@ -267,7 +267,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "グランドバスターキャノン",
-  "en": ""
+  "en": "Grand Buster Cannon"
  },
  {
   "id": 30,
@@ -276,7 +276,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "スプレッドキャノン",
-  "en": ""
+  "en": "Spread Cannon"
  },
  {
   "id": 31,
@@ -285,7 +285,7 @@
   "char": "L-BISS",
   "slot": 26,
   "ja": "バスターキャノン",
-  "en": ""
+  "en": "Buster Cannon"
  },
  {
   "id": 32,
@@ -294,7 +294,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "トゲ",
-  "en": ""
+  "en": "Spikes"
  },
  {
   "id": 33,
@@ -303,7 +303,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "両側アーム",
-  "en": ""
+  "en": "Both-Side Arms"
  },
  {
   "id": 34,
@@ -312,7 +312,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "アーム",
-  "en": ""
+  "en": "Arm"
  },
  {
   "id": 35,
@@ -321,7 +321,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "下クロー",
-  "en": ""
+  "en": "Low Claw"
  },
  {
   "id": 36,
@@ -330,7 +330,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "クロー",
-  "en": ""
+  "en": "Claw"
  },
  {
   "id": 37,
@@ -339,7 +339,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "強ブースト",
-  "en": ""
+  "en": "Strong Boost"
  },
  {
   "id": 38,
@@ -348,7 +348,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "下ブースト",
-  "en": ""
+  "en": "Down Boost"
  },
  {
   "id": 39,
@@ -357,7 +357,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "上ブースト",
-  "en": ""
+  "en": "Up Boost"
  },
  {
   "id": 40,
@@ -366,7 +366,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ガス",
-  "en": ""
+  "en": "Gas"
  },
  {
   "id": 41,
@@ -375,7 +375,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ファイヤー",
-  "en": ""
+  "en": "Fire"
  },
  {
   "id": 42,
@@ -384,7 +384,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "対空クロー",
-  "en": ""
+  "en": "Anti-Air Claw"
  },
  {
   "id": 43,
@@ -393,7 +393,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "対空噴射",
-  "en": ""
+  "en": "Anti-Air Jet"
  },
  {
   "id": 44,
@@ -402,7 +402,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ドリル",
-  "en": ""
+  "en": "Drill"
  },
  {
   "id": 45,
@@ -411,7 +411,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "踏みつぶし",
-  "en": ""
+  "en": "Trample"
  },
  {
   "id": 46,
@@ -420,7 +420,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "強クロー",
-  "en": ""
+  "en": "Strong Claw"
  },
  {
   "id": 47,
@@ -429,7 +429,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "弱クロー",
-  "en": ""
+  "en": "Weak Claw"
  },
  {
   "id": 48,
@@ -438,7 +438,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "スライド",
-  "en": ""
+  "en": "Slide"
  },
  {
   "id": 49,
@@ -447,7 +447,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "強ニードル",
-  "en": ""
+  "en": "Strong Needle"
  },
  {
   "id": 50,
@@ -456,7 +456,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "上ハンマー",
-  "en": ""
+  "en": "Up Hammer"
  },
  {
   "id": 51,
@@ -465,7 +465,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "二段アーム",
-  "en": ""
+  "en": "Two-Hit Arm"
  },
  {
   "id": 52,
@@ -474,7 +474,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "上サンダー",
-  "en": ""
+  "en": "Up Thunder"
  },
  {
   "id": 53,
@@ -483,7 +483,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "サンダー",
-  "en": ""
+  "en": "Thunder"
  },
  {
   "id": 54,
@@ -492,7 +492,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ニードル",
-  "en": ""
+  "en": "Needle"
  },
  {
   "id": 55,
@@ -501,7 +501,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ブースト",
-  "en": ""
+  "en": "Boost"
  },
  {
   "id": 56,
@@ -510,7 +510,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "グランド",
-  "en": ""
+  "en": "Grand"
  },
  {
   "id": 57,
@@ -519,7 +519,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ミドルニー",
-  "en": ""
+  "en": "Middle Knee"
  },
  {
   "id": 58,
@@ -528,7 +528,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "アームボム",
-  "en": ""
+  "en": "Arm Bomb"
  },
  {
   "id": 59,
@@ -537,7 +537,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "正面突き",
-  "en": ""
+  "en": "Front Thrust"
  },
  {
   "id": 60,
@@ -546,7 +546,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ラリアット",
-  "en": ""
+  "en": "Lariat"
  },
  {
   "id": 61,
@@ -555,7 +555,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "バルカン",
-  "en": ""
+  "en": "Vulcan"
  },
  {
   "id": 62,
@@ -564,7 +564,7 @@
   "char": "L-BISS",
   "slot": 10,
   "ja": "ショルダー",
-  "en": ""
+  "en": "Shoulder"
  },
  {
   "id": 63,
@@ -573,7 +573,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "多段燃えさかる炎",
-  "en": ""
+  "en": "Multi-Hit Blazing Flames"
  },
  {
   "id": 64,
@@ -582,7 +582,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "巨大な飛ぶ炎",
-  "en": ""
+  "en": "Giant Flying Flame"
  },
  {
   "id": 65,
@@ -591,7 +591,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "突進タックル",
-  "en": ""
+  "en": "Charging Tackle"
  },
  {
   "id": 66,
@@ -600,7 +600,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "重い打撃",
-  "en": ""
+  "en": "Heavy Blow"
  },
  {
   "id": 67,
@@ -609,7 +609,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "超空中パワーボム",
-  "en": ""
+  "en": "Super Aerial Powerbomb"
  },
  {
   "id": 68,
@@ -618,7 +618,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "超フライングパワーボム",
-  "en": ""
+  "en": "Super Flying Powerbomb"
  },
  {
   "id": 69,
@@ -627,7 +627,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "超パワーボム",
-  "en": ""
+  "en": "Super Powerbomb"
  },
  {
   "id": 70,
@@ -636,7 +636,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "超絶ジャイアントスイング",
-  "en": ""
+  "en": "Ultimate Giant Swing"
  },
  {
   "id": 71,
@@ -645,7 +645,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "宙返りプレスＣ",
-  "en": ""
+  "en": "Somersault Press C"
  },
  {
   "id": 72,
@@ -654,7 +654,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "宙返りプレスＢ",
-  "en": ""
+  "en": "Somersault Press B"
  },
  {
   "id": 73,
@@ -663,7 +663,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "宙返りプレスＡ",
-  "en": ""
+  "en": "Somersault Press A"
  },
  {
   "id": 74,
@@ -672,7 +672,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "回転ハンマーＣ",
-  "en": ""
+  "en": "Spinning Hammer C"
  },
  {
   "id": 75,
@@ -681,7 +681,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "回転ハンマーＢ",
-  "en": ""
+  "en": "Spinning Hammer B"
  },
  {
   "id": 76,
@@ -690,7 +690,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "回転ハンマーＡ",
-  "en": ""
+  "en": "Spinning Hammer A"
  },
  {
   "id": 77,
@@ -699,7 +699,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "火炎放射Ｃ",
-  "en": ""
+  "en": "Flamethrower C"
  },
  {
   "id": 78,
@@ -708,7 +708,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "火炎放射Ｂ",
-  "en": ""
+  "en": "Flamethrower B"
  },
  {
   "id": 79,
@@ -717,7 +717,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "火炎放射Ａ",
-  "en": ""
+  "en": "Flamethrower A"
  },
  {
   "id": 80,
@@ -726,7 +726,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "突進打撃Ｃ",
-  "en": ""
+  "en": "Charging Strike C"
  },
  {
   "id": 81,
@@ -735,7 +735,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "突進打撃Ｂ",
-  "en": ""
+  "en": "Charging Strike B"
  },
  {
   "id": 82,
@@ -744,7 +744,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "突進打撃Ａ",
-  "en": ""
+  "en": "Charging Strike A"
  },
  {
   "id": 83,
@@ -753,7 +753,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "パワーボムＣ",
-  "en": ""
+  "en": "Powerbomb C"
  },
  {
   "id": 84,
@@ -762,7 +762,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "パワーボムＢ",
-  "en": ""
+  "en": "Powerbomb B"
  },
  {
   "id": 85,
@@ -771,7 +771,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "パワーボムＡ",
-  "en": ""
+  "en": "Powerbomb A"
  },
  {
   "id": 86,
@@ -780,7 +780,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "対地フライングパワーボム",
-  "en": ""
+  "en": "Anti-Ground Flying Powerbomb"
  },
  {
   "id": 87,
@@ -789,7 +789,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "フライングパワーボムＢ",
-  "en": ""
+  "en": "Flying Powerbomb B"
  },
  {
   "id": 88,
@@ -798,7 +798,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "フライングパワーボムＡ",
-  "en": ""
+  "en": "Flying Powerbomb A"
  },
  {
   "id": 89,
@@ -807,7 +807,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "ハンマースイングＣ",
-  "en": ""
+  "en": "Hammer Swing C"
  },
  {
   "id": 90,
@@ -816,7 +816,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "ハンマースイングＢ",
-  "en": ""
+  "en": "Hammer Swing B"
  },
  {
   "id": 91,
@@ -825,7 +825,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "ハンマースイングＡ",
-  "en": ""
+  "en": "Hammer Swing A"
  },
  {
   "id": 92,
@@ -834,7 +834,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "真ジャイアントスイング",
-  "en": ""
+  "en": "True Giant Swing"
  },
  {
   "id": 93,
@@ -843,7 +843,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "ジャイアントスイング",
-  "en": ""
+  "en": "Giant Swing"
  },
  {
   "id": 94,
@@ -852,7 +852,7 @@
   "char": "Battery Kudo",
   "slot": 26,
   "ja": "対空ジャイアントスイング",
-  "en": ""
+  "en": "Anti-Air Giant Swing"
  },
  {
   "id": 95,
@@ -861,7 +861,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "ヒザ落とし",
-  "en": ""
+  "en": "Knee Drop"
  },
  {
   "id": 96,
@@ -870,7 +870,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "体落とし",
-  "en": ""
+  "en": "Body Drop"
  },
  {
   "id": 97,
@@ -879,7 +879,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "スタンプ２",
-  "en": ""
+  "en": "Stomp 2"
  },
  {
   "id": 98,
@@ -888,7 +888,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "スタンプ",
-  "en": ""
+  "en": "Stomp"
  },
  {
   "id": 99,
@@ -897,7 +897,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "エルボー２",
-  "en": ""
+  "en": "Elbow 2"
  },
  {
   "id": 100,
@@ -906,7 +906,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "カニバサミ",
-  "en": ""
+  "en": "Crab Scissors"
  },
  {
   "id": 101,
@@ -915,7 +915,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "払い蹴り",
-  "en": ""
+  "en": "Sweeping Kick"
  },
  {
   "id": 102,
@@ -924,7 +924,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "股開き蹴り",
-  "en": ""
+  "en": "Spread-Legs Kick"
  },
  {
   "id": 103,
@@ -933,7 +933,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "サイド蹴り",
-  "en": ""
+  "en": "Side Kick"
  },
  {
   "id": 104,
@@ -942,7 +942,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "スネ殴り",
-  "en": ""
+  "en": "Shin Punch"
  },
  {
   "id": 105,
@@ -951,7 +951,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "急所突き",
-  "en": ""
+  "en": "Vital Spot Strike"
  },
  {
   "id": 106,
@@ -960,7 +960,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "ドロップ",
-  "en": ""
+  "en": "Drop"
  },
  {
   "id": 107,
@@ -969,7 +969,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "延髄斬り",
-  "en": ""
+  "en": "Enzuigiri"
  },
  {
   "id": 108,
@@ -978,7 +978,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "尻アタック",
-  "en": ""
+  "en": "Butt Attack"
  },
  {
   "id": 109,
@@ -987,7 +987,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "回し下段",
-  "en": ""
+  "en": "Low Roundhouse"
  },
  {
   "id": 110,
@@ -996,7 +996,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "ヒザ蹴り",
-  "en": ""
+  "en": "Knee Kick"
  },
  {
   "id": 111,
@@ -1005,7 +1005,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "張り手",
-  "en": ""
+  "en": "Slap"
  },
  {
   "id": 112,
@@ -1014,7 +1014,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "Ｗチョップ",
-  "en": ""
+  "en": "Double Chop"
  },
  {
   "id": 113,
@@ -1023,7 +1023,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "スイング",
-  "en": ""
+  "en": "Swing"
  },
  {
   "id": 114,
@@ -1032,7 +1032,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "ナックル",
-  "en": ""
+  "en": "Knuckle"
  },
  {
   "id": 115,
@@ -1041,7 +1041,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "番長パンチ",
-  "en": ""
+  "en": "Gang Boss Punch"
  },
  {
   "id": 116,
@@ -1050,7 +1050,7 @@
   "char": "Battery Kudo",
   "slot": 10,
   "ja": "チョップ２",
-  "en": ""
+  "en": "Chop 2"
  },
  {
   "id": 117,
@@ -1059,7 +1059,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "突進乱れ打ち",
-  "en": ""
+  "en": "Charging Flurry"
  },
  {
   "id": 118,
@@ -1068,7 +1068,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "発ケイ",
-  "en": ""
+  "en": "Hakkei"
  },
  {
   "id": 119,
@@ -1077,7 +1077,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "カウンター崩拳",
-  "en": ""
+  "en": "Counter Crumbling Fist"
  },
  {
   "id": 120,
@@ -1086,7 +1086,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "地獄車",
-  "en": ""
+  "en": "Hell Wheel"
  },
  {
   "id": 121,
@@ -1095,7 +1095,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "高高度投げ落とし～踏みつけ",
-  "en": ""
+  "en": "High-Altitude Drop Throw to Stomp"
  },
  {
   "id": 122,
@@ -1104,7 +1104,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "前転首刈り蹴り",
-  "en": ""
+  "en": "Rolling Neck-Reaper Kick"
  },
  {
   "id": 123,
@@ -1113,7 +1113,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "ジャンピング背負い投げ",
-  "en": ""
+  "en": "Jumping Shoulder Throw"
  },
  {
   "id": 124,
@@ -1122,7 +1122,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "時間差超気合弾",
-  "en": ""
+  "en": "Delayed Super Spirit Shot"
  },
  {
   "id": 125,
@@ -1131,7 +1131,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "フェイスクラッシャー",
-  "en": ""
+  "en": "Face Crusher"
  },
  {
   "id": 126,
@@ -1140,7 +1140,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "駆け上がりニードロップ",
-  "en": ""
+  "en": "Running-Up Knee Drop"
  },
  {
   "id": 127,
@@ -1149,7 +1149,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "ラッシュパンチ",
-  "en": ""
+  "en": "Rush Punch"
  },
  {
   "id": 128,
@@ -1158,7 +1158,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "すね蹴り",
-  "en": ""
+  "en": "Shin Kick"
  },
  {
   "id": 129,
@@ -1167,7 +1167,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "マウントパンチ",
-  "en": ""
+  "en": "Mount Punch"
  },
  {
   "id": 130,
@@ -1176,7 +1176,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "膝地獄",
-  "en": ""
+  "en": "Knee Hell"
  },
  {
   "id": 131,
@@ -1185,7 +1185,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "フランケンシュタイナー",
-  "en": ""
+  "en": "Frankensteiner"
  },
  {
   "id": 132,
@@ -1194,7 +1194,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "当て身背負い投げ",
-  "en": ""
+  "en": "Counter Shoulder Throw"
  },
  {
   "id": 133,
@@ -1203,7 +1203,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "背負い投げ",
-  "en": ""
+  "en": "Shoulder Throw"
  },
  {
   "id": 134,
@@ -1212,7 +1212,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "ホップスライディング",
-  "en": ""
+  "en": "Hop Sliding"
  },
  {
   "id": 135,
@@ -1221,7 +1221,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "スライディングキック２",
-  "en": ""
+  "en": "Sliding Kick 2"
  },
  {
   "id": 136,
@@ -1230,7 +1230,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "スライディングキック",
-  "en": ""
+  "en": "Sliding Kick"
  },
  {
   "id": 137,
@@ -1239,7 +1239,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "崩拳",
-  "en": ""
+  "en": "Crumbling Fist"
  },
  {
   "id": 138,
@@ -1248,7 +1248,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "オーラ付ストレート",
-  "en": ""
+  "en": "Aura Straight"
  },
  {
   "id": 139,
@@ -1257,7 +1257,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "踏み込みストレート",
-  "en": ""
+  "en": "Stepping Straight"
  },
  {
   "id": 140,
@@ -1266,7 +1266,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "二段スライドアッパー",
-  "en": ""
+  "en": "Two-Hit Slide Uppercut"
  },
  {
   "id": 141,
@@ -1275,7 +1275,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "ジャンプアッパー",
-  "en": ""
+  "en": "Jump Uppercut"
  },
  {
   "id": 142,
@@ -1284,7 +1284,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "二段アッパー",
-  "en": ""
+  "en": "Two-Hit Uppercut"
  },
  {
   "id": 143,
@@ -1293,7 +1293,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "下～中～上三段蹴り",
-  "en": ""
+  "en": "Low-Mid-High Triple Kick"
  },
  {
   "id": 144,
@@ -1302,7 +1302,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "上昇回転蹴り",
-  "en": ""
+  "en": "Rising Spin Kick"
  },
  {
   "id": 145,
@@ -1311,7 +1311,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "ショートジャンプ回転蹴り",
-  "en": ""
+  "en": "Short-Jump Spin Kick"
  },
  {
   "id": 146,
@@ -1320,7 +1320,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "気功",
-  "en": ""
+  "en": "Qigong"
  },
  {
   "id": 147,
@@ -1329,7 +1329,7 @@
   "char": "Okuda Kei",
   "slot": 26,
   "ja": "気合弾",
-  "en": ""
+  "en": "Spirit Shot"
  },
  {
   "id": 148,
@@ -1338,7 +1338,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "急角度蹴り",
-  "en": ""
+  "en": "Steep-Angle Kick"
  },
  {
   "id": 149,
@@ -1347,7 +1347,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "キック",
-  "en": ""
+  "en": "Kick"
  },
  {
   "id": 150,
@@ -1356,7 +1356,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "浴びせ蹴り",
-  "en": ""
+  "en": "Crashing Kick"
  },
  {
   "id": 151,
@@ -1365,7 +1365,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "強キック",
-  "en": ""
+  "en": "Strong Kick"
  },
  {
   "id": 152,
@@ -1374,7 +1374,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "二段キック",
-  "en": ""
+  "en": "Two-Hit Kick"
  },
  {
   "id": 153,
@@ -1383,7 +1383,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "逆立ち蹴り",
-  "en": ""
+  "en": "Handstand Kick"
  },
  {
   "id": 154,
@@ -1392,7 +1392,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "回転両突き",
-  "en": ""
+  "en": "Spinning Double Thrust"
  },
  {
   "id": 155,
@@ -1401,7 +1401,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "上アッパー",
-  "en": ""
+  "en": "High Uppercut"
  },
  {
   "id": 156,
@@ -1410,7 +1410,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "跳び蹴り",
-  "en": ""
+  "en": "Jump Kick"
  },
  {
   "id": 157,
@@ -1419,7 +1419,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "跳ね上げ",
-  "en": ""
+  "en": "Flip Up"
  },
  {
   "id": 158,
@@ -1428,7 +1428,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "踏込み掌底",
-  "en": ""
+  "en": "Stepping Palm Strike"
  },
  {
   "id": 159,
@@ -1437,7 +1437,7 @@
   "char": "Okuda Kei",
   "slot": 10,
   "ja": "ヒジ～裏拳",
-  "en": ""
+  "en": "Elbow to Backfist"
  },
  {
   "id": 160,
@@ -1446,7 +1446,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "謎の飛行物体がっ！！！",
-  "en": ""
+  "en": "A mystery flying object!!!"
  },
  {
   "id": 161,
@@ -1455,7 +1455,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "しゃちがあぁぁぁ！！！",
-  "en": ""
+  "en": "A killer whaaaale!!!"
  },
  {
   "id": 162,
@@ -1464,7 +1464,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "へたれうち",
-  "en": ""
+  "en": "Wimpy Strikes"
  },
  {
   "id": 163,
@@ -1473,7 +1473,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "みだれうち",
-  "en": ""
+  "en": "Flurry Strikes"
  },
  {
   "id": 164,
@@ -1482,7 +1482,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "体力半分以下でねむって回復",
-  "en": ""
+  "en": "Sleep to heal under half health"
  },
  {
   "id": 165,
@@ -1491,7 +1491,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "超でか気功",
-  "en": ""
+  "en": "Super Big Qigong"
  },
  {
   "id": 166,
@@ -1500,7 +1500,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ダッシュ両手づき",
-  "en": ""
+  "en": "Dash Two-Hand Thrust"
  },
  {
   "id": 167,
@@ -1509,7 +1509,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "超でか超おも気合だま",
-  "en": ""
+  "en": "Super Big Super Heavy Spirit Ball"
  },
  {
   "id": 168,
@@ -1518,7 +1518,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "地面に地雷！？",
-  "en": ""
+  "en": "A landmine in the ground!?"
  },
  {
   "id": 169,
@@ -1527,7 +1527,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "地面からバネぱんち",
-  "en": ""
+  "en": "Spring Punch from the Ground"
  },
  {
   "id": 170,
@@ -1536,7 +1536,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "地面からお花",
-  "en": ""
+  "en": "Flowers from the Ground"
  },
  {
   "id": 171,
@@ -1545,7 +1545,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ピアノが！！！",
-  "en": ""
+  "en": "A piano!!!"
  },
  {
   "id": 172,
@@ -1554,7 +1554,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "テレビが！？",
-  "en": ""
+  "en": "A TV!?"
  },
  {
   "id": 173,
@@ -1563,7 +1563,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ボールが・・・",
-  "en": ""
+  "en": "A ball..."
  },
  {
   "id": 174,
@@ -1572,7 +1572,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ぱんちぱんちぱんちぱんち！",
-  "en": ""
+  "en": "Punchpunchpunchpunch!"
  },
  {
   "id": 175,
@@ -1581,7 +1581,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "かけあがってヒザおとし",
-  "en": ""
+  "en": "Run Up and Knee Drop"
  },
  {
   "id": 176,
@@ -1590,7 +1590,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "シアワセなげ",
-  "en": ""
+  "en": "Happiness Throw"
  },
  {
   "id": 177,
@@ -1599,7 +1599,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ふみこみ二段づき",
-  "en": ""
+  "en": "Stepping Double Thrust"
  },
  {
   "id": 178,
@@ -1608,7 +1608,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ひかるふみこみ多段づき",
-  "en": ""
+  "en": "Shining Stepping Multi-Thrust"
  },
  {
   "id": 179,
@@ -1617,7 +1617,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ふみこみストレート",
-  "en": ""
+  "en": "Stepping Straight"
  },
  {
   "id": 180,
@@ -1626,7 +1626,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ころびスライディング",
-  "en": ""
+  "en": "Tumbling Slide"
  },
  {
   "id": 181,
@@ -1635,7 +1635,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "とんで光ってボディアタック",
-  "en": ""
+  "en": "Jump-and-Shine Body Attack"
  },
  {
   "id": 182,
@@ -1644,7 +1644,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "とんでボディアタック",
-  "en": ""
+  "en": "Jumping Body Attack"
  },
  {
   "id": 183,
@@ -1653,7 +1653,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "空中かいてん",
-  "en": ""
+  "en": "Air Spin"
  },
  {
   "id": 184,
@@ -1662,7 +1662,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "その場かいてん",
-  "en": ""
+  "en": "Spin in Place"
  },
  {
   "id": 185,
@@ -1671,7 +1671,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ダッシュかいてん",
-  "en": ""
+  "en": "Dash Spin"
  },
  {
   "id": 186,
@@ -1680,7 +1680,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "へたれアッパー",
-  "en": ""
+  "en": "Wimpy Uppercut"
  },
  {
   "id": 187,
@@ -1689,7 +1689,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "あたまアッパー",
-  "en": ""
+  "en": "Head Uppercut"
  },
  {
   "id": 188,
@@ -1698,7 +1698,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "とびアッパー",
-  "en": ""
+  "en": "Jump Uppercut"
  },
  {
   "id": 189,
@@ -1707,7 +1707,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "ちび気功",
-  "en": ""
+  "en": "Tiny Qigong"
  },
  {
   "id": 190,
@@ -1716,7 +1716,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "跳ねだま",
-  "en": ""
+  "en": "Bouncing Ball"
  },
  {
   "id": 191,
@@ -1725,7 +1725,7 @@
   "char": "Shigihara Ai",
   "slot": 26,
   "ja": "気合だま",
-  "en": ""
+  "en": "Spirit Ball"
  },
  {
   "id": 192,
@@ -1734,7 +1734,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "両足キック",
-  "en": ""
+  "en": "Two-Foot Kick"
  },
  {
   "id": 193,
@@ -1743,7 +1743,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "ニー",
-  "en": ""
+  "en": "Knee"
  },
  {
   "id": 194,
@@ -1752,7 +1752,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "エルボゥ",
-  "en": ""
+  "en": "Elbowww"
  },
  {
   "id": 195,
@@ -1761,7 +1761,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "体当たり",
-  "en": ""
+  "en": "Body Bash"
  },
  {
   "id": 196,
@@ -1770,7 +1770,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "二段パンチ",
-  "en": ""
+  "en": "Two-Hit Punch"
  },
  {
   "id": 197,
@@ -1779,7 +1779,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "上方パンチ",
-  "en": ""
+  "en": "Upward Punch"
  },
  {
   "id": 198,
@@ -1788,7 +1788,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "両足足払い",
-  "en": ""
+  "en": "Two-Foot Sweep"
  },
  {
   "id": 199,
@@ -1797,7 +1797,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "手つき足払",
-  "en": ""
+  "en": "Hand-Plant Sweep"
  },
  {
   "id": 200,
@@ -1806,7 +1806,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "大キック",
-  "en": ""
+  "en": "Big Kick"
  },
  {
   "id": 201,
@@ -1815,7 +1815,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "寝転び蹴り",
-  "en": ""
+  "en": "Lying-Down Kick"
  },
  {
   "id": 202,
@@ -1824,7 +1824,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "アリキック",
-  "en": ""
+  "en": "Ali Kick"
  },
  {
   "id": 203,
@@ -1833,7 +1833,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "ワンツー",
-  "en": ""
+  "en": "One-Two"
  },
  {
   "id": 204,
@@ -1842,7 +1842,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "伏せ突き",
-  "en": ""
+  "en": "Prone Thrust"
  },
  {
   "id": 205,
@@ -1851,7 +1851,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "腕立て突き",
-  "en": ""
+  "en": "Push-Up Thrust"
  },
  {
   "id": 206,
@@ -1860,7 +1860,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "両アッパー",
-  "en": ""
+  "en": "Double Uppercut"
  },
  {
   "id": 207,
@@ -1869,7 +1869,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "拳骨フック",
-  "en": ""
+  "en": "Knuckle Hook"
  },
  {
   "id": 208,
@@ -1878,7 +1878,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "大振パンチ",
-  "en": ""
+  "en": "Wild Swing Punch"
  },
  {
   "id": 209,
@@ -1887,7 +1887,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "ヒップ",
-  "en": ""
+  "en": "Hip"
  },
  {
   "id": 210,
@@ -1896,7 +1896,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "跳び膝蹴り",
-  "en": ""
+  "en": "Jumping Knee Kick"
  },
  {
   "id": 211,
@@ -1905,7 +1905,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "後向き蹴り",
-  "en": ""
+  "en": "Backward Kick"
  },
  {
   "id": 212,
@@ -1914,7 +1914,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "踏みつけ",
-  "en": ""
+  "en": "Stomp"
  },
  {
   "id": 213,
@@ -1923,7 +1923,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "突き飛ばし",
-  "en": ""
+  "en": "Shove"
  },
  {
   "id": 214,
@@ -1932,7 +1932,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "跳つっこみ",
-  "en": ""
+  "en": "Jumping Rush"
  },
  {
   "id": 215,
@@ -1941,7 +1941,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "跳びフック",
-  "en": ""
+  "en": "Jumping Hook"
  },
  {
   "id": 216,
@@ -1950,7 +1950,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "つっこみ",
-  "en": ""
+  "en": "Rush"
  },
  {
   "id": 217,
@@ -1959,7 +1959,7 @@
   "char": "Shigihara Ai",
   "slot": 10,
   "ja": "手刀突き",
-  "en": ""
+  "en": "Knife-Hand Thrust"
  },
  {
   "id": 218,
@@ -1968,7 +1968,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超暗転",
-  "en": ""
+  "en": "Super Blackout"
  },
  {
   "id": 219,
@@ -1977,7 +1977,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超特大気功",
-  "en": ""
+  "en": "Super Extra-Large Qigong"
  },
  {
   "id": 220,
@@ -1986,7 +1986,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超膝突進",
-  "en": ""
+  "en": "Super Knee Charge"
  },
  {
   "id": 221,
@@ -1995,7 +1995,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超対空気功",
-  "en": ""
+  "en": "Super Anti-Air Qigong"
  },
  {
   "id": 222,
@@ -2004,7 +2004,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超突進蹴り",
-  "en": ""
+  "en": "Super Charging Kick"
  },
  {
   "id": 223,
@@ -2013,7 +2013,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超連続気功",
-  "en": ""
+  "en": "Super Rapid Qigong"
  },
  {
   "id": 224,
@@ -2022,7 +2022,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超連続打撃",
-  "en": ""
+  "en": "Super Rapid Strikes"
  },
  {
   "id": 225,
@@ -2031,7 +2031,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "超連続蹴り",
-  "en": ""
+  "en": "Super Rapid Kicks"
  },
  {
   "id": 226,
@@ -2040,7 +2040,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "回転後方投げ",
-  "en": ""
+  "en": "Spinning Back Throw"
  },
  {
   "id": 227,
@@ -2049,7 +2049,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "裏回り背面打撃",
-  "en": ""
+  "en": "Circle-Behind Back Strike"
  },
  {
   "id": 228,
@@ -2058,7 +2058,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "至近距離気功",
-  "en": ""
+  "en": "Point-Blank Qigong"
  },
  {
   "id": 229,
@@ -2067,7 +2067,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "突進蹴り",
-  "en": ""
+  "en": "Charging Kick"
  },
  {
   "id": 230,
@@ -2076,7 +2076,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "地上二段突進",
-  "en": ""
+  "en": "Ground Double Charge"
  },
  {
   "id": 231,
@@ -2085,7 +2085,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "空中突進蹴り",
-  "en": ""
+  "en": "Aerial Charging Kick"
  },
  {
   "id": 232,
@@ -2094,7 +2094,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "対空上回し蹴り",
-  "en": ""
+  "en": "Anti-Air High Roundhouse"
  },
  {
   "id": 233,
@@ -2103,7 +2103,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "対空膝蹴り",
-  "en": ""
+  "en": "Anti-Air Knee Kick"
  },
  {
   "id": 234,
@@ -2112,7 +2112,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "叩きつけ対空",
-  "en": ""
+  "en": "Slamming Anti-Air"
  },
  {
   "id": 235,
@@ -2121,7 +2121,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "三回転打撃・電撃",
-  "en": ""
+  "en": "Triple-Spin Strike - Lightning"
  },
  {
   "id": 236,
@@ -2130,7 +2130,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "半回転蹴り・火炎",
-  "en": ""
+  "en": "Half-Spin Kick - Flame"
  },
  {
   "id": 237,
@@ -2139,7 +2139,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "半回転蹴り・電撃",
-  "en": ""
+  "en": "Half-Spin Kick - Lightning"
  },
  {
   "id": 238,
@@ -2148,7 +2148,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "停滞気功",
-  "en": ""
+  "en": "Lingering Qigong"
  },
  {
   "id": 239,
@@ -2157,7 +2157,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "電撃気功",
-  "en": ""
+  "en": "Lightning Qigong"
  },
  {
   "id": 240,
@@ -2166,7 +2166,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "竜気功",
-  "en": ""
+  "en": "Dragon Qigong"
  },
  {
   "id": 241,
@@ -2175,7 +2175,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "上上下三段蹴り",
-  "en": ""
+  "en": "High-High-Low Triple Kick"
  },
  {
   "id": 242,
@@ -2184,7 +2184,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "上下中三段蹴り",
-  "en": ""
+  "en": "High-Low-Mid Triple Kick"
  },
  {
   "id": 243,
@@ -2193,7 +2193,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "下下中三段蹴り",
-  "en": ""
+  "en": "Low-Low-Mid Triple Kick"
  },
  {
   "id": 244,
@@ -2202,7 +2202,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "多段蹴り",
-  "en": ""
+  "en": "Multi-Hit Kick"
  },
  {
   "id": 245,
@@ -2211,7 +2211,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "空中連続蹴り",
-  "en": ""
+  "en": "Aerial Rapid Kicks"
  },
  {
   "id": 246,
@@ -2220,7 +2220,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "連続蹴り",
-  "en": ""
+  "en": "Rapid Kicks"
  },
  {
   "id": 247,
@@ -2229,7 +2229,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "大回転蹴り",
-  "en": ""
+  "en": "Great Spin Kick"
  },
  {
   "id": 248,
@@ -2238,7 +2238,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "空中大回転",
-  "en": ""
+  "en": "Aerial Great Spin"
  },
  {
   "id": 249,
@@ -2247,7 +2247,7 @@
   "char": "Shia Chen",
   "slot": 26,
   "ja": "対空大回転",
-  "en": ""
+  "en": "Anti-Air Great Spin"
  },
  {
   "id": 250,
@@ -2256,7 +2256,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "前蹴り",
-  "en": ""
+  "en": "Front Kick"
  },
  {
   "id": 251,
@@ -2265,7 +2265,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "膝落とし",
-  "en": ""
+  "en": "Knee Drop"
  },
  {
   "id": 252,
@@ -2274,7 +2274,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "蹴り",
-  "en": ""
+  "en": "Kick"
  },
  {
   "id": 253,
@@ -2283,7 +2283,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "打ち下ろし",
-  "en": ""
+  "en": "Downward Strike"
  },
  {
   "id": 254,
@@ -2292,7 +2292,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "手刀",
-  "en": ""
+  "en": "Knife Hand"
  },
  {
   "id": 255,
@@ -2301,7 +2301,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "肘落とし",
-  "en": ""
+  "en": "Elbow Drop"
  },
  {
   "id": 256,
@@ -2310,7 +2310,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "ＳＪ蹴り",
-  "en": ""
+  "en": "SJ Kick"
  },
  {
   "id": 257,
@@ -2319,7 +2319,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "水面蹴り",
-  "en": ""
+  "en": "Water-Surface Kick"
  },
  {
   "id": 258,
@@ -2328,7 +2328,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "二回転蹴り",
-  "en": ""
+  "en": "Double-Spin Kick"
  },
  {
   "id": 259,
@@ -2337,7 +2337,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "一回転蹴り",
-  "en": ""
+  "en": "Single-Spin Kick"
  },
  {
   "id": 260,
@@ -2346,7 +2346,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "倒立キック",
-  "en": ""
+  "en": "Handstand Kick"
  },
  {
   "id": 261,
@@ -2355,7 +2355,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "下段蹴上げ",
-  "en": ""
+  "en": "Low Upward Kick"
  },
  {
   "id": 262,
@@ -2364,7 +2364,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "弱キック",
-  "en": ""
+  "en": "Weak Kick"
  },
  {
   "id": 263,
@@ -2373,7 +2373,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "ＳＪ肘打ち",
-  "en": ""
+  "en": "SJ Elbow Strike"
  },
  {
   "id": 264,
@@ -2382,7 +2382,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "両掌底",
-  "en": ""
+  "en": "Double Palm Strike"
  },
  {
   "id": 265,
@@ -2391,7 +2391,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "裏拳掌底",
-  "en": ""
+  "en": "Backfist Palm Strike"
  },
  {
   "id": 266,
@@ -2400,7 +2400,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "掌底",
-  "en": ""
+  "en": "Palm Strike"
  },
  {
   "id": 267,
@@ -2409,7 +2409,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "踏込膝蹴り",
-  "en": ""
+  "en": "Stepping Knee Kick"
  },
  {
   "id": 268,
@@ -2418,7 +2418,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "回し下蹴り",
-  "en": ""
+  "en": "Low Roundhouse Kick"
  },
  {
   "id": 269,
@@ -2427,7 +2427,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "上方蹴り",
-  "en": ""
+  "en": "Upward Kick"
  },
  {
   "id": 270,
@@ -2436,7 +2436,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "踏込上掌底",
-  "en": ""
+  "en": "Stepping High Palm Strike"
  },
  {
   "id": 271,
@@ -2445,7 +2445,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "踏込掌底",
-  "en": ""
+  "en": "Stepping Palm Strike"
  },
  {
   "id": 272,
@@ -2454,7 +2454,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "踏込肘打ち",
-  "en": ""
+  "en": "Stepping Elbow Strike"
  },
  {
   "id": 273,
@@ -2463,7 +2463,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "上掌底",
-  "en": ""
+  "en": "High Palm Strike"
  },
  {
   "id": 274,
@@ -2472,7 +2472,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "肘裏拳",
-  "en": ""
+  "en": "Elbow Backfist"
  },
  {
   "id": 275,
@@ -2481,7 +2481,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "下裏拳",
-  "en": ""
+  "en": "Low Backfist"
  },
  {
   "id": 276,
@@ -2490,7 +2490,7 @@
   "char": "Shia Chen",
   "slot": 10,
   "ja": "弱裏拳",
-  "en": ""
+  "en": "Weak Backfist"
  },
  {
   "id": 277,
@@ -2499,7 +2499,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "タックル＆アッパー",
-  "en": ""
+  "en": "Tackle & Uppercut"
  },
  {
   "id": 278,
@@ -2508,7 +2508,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "当て身",
-  "en": ""
+  "en": "Counter"
  },
  {
   "id": 279,
@@ -2517,7 +2517,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "連続宙返り蹴り",
-  "en": ""
+  "en": "Rapid Somersault Kicks"
  },
  {
   "id": 280,
@@ -2526,7 +2526,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "空中乱舞",
-  "en": ""
+  "en": "Aerial Frenzy"
  },
  {
   "id": 281,
@@ -2535,7 +2535,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "キック乱舞",
-  "en": ""
+  "en": "Kick Frenzy"
  },
  {
   "id": 282,
@@ -2544,7 +2544,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "パンチ乱舞",
-  "en": ""
+  "en": "Punch Frenzy"
  },
  {
   "id": 283,
@@ -2553,7 +2553,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "連続飛び道具",
-  "en": ""
+  "en": "Rapid Projectiles"
  },
  {
   "id": 284,
@@ -2562,7 +2562,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "火柱",
-  "en": ""
+  "en": "Fire Pillar"
  },
  {
   "id": 285,
@@ -2571,7 +2571,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "上昇宙返り蹴りＣ",
-  "en": ""
+  "en": "Rising Somersault Kick C"
  },
  {
   "id": 286,
@@ -2580,7 +2580,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "上昇宙返り蹴りＢ",
-  "en": ""
+  "en": "Rising Somersault Kick B"
  },
  {
   "id": 287,
@@ -2589,7 +2589,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "上昇宙返り蹴りＡ",
-  "en": ""
+  "en": "Rising Somersault Kick A"
  },
  {
   "id": 288,
@@ -2598,7 +2598,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "回転しながら突進",
-  "en": ""
+  "en": "Charge While Spinning"
  },
  {
   "id": 289,
@@ -2607,7 +2607,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "下段飛び道具",
-  "en": ""
+  "en": "Low Projectile"
  },
  {
   "id": 290,
@@ -2616,7 +2616,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "上段飛び道具",
-  "en": ""
+  "en": "High Projectile"
  },
  {
   "id": 291,
@@ -2625,7 +2625,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "蹴り上げ叩きつけ",
-  "en": ""
+  "en": "Kick Up and Slam"
  },
  {
   "id": 292,
@@ -2634,7 +2634,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "対空蹴り上げ連続攻撃",
-  "en": ""
+  "en": "Anti-Air Kick-Up Combo"
  },
  {
   "id": 293,
@@ -2643,7 +2643,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "蹴り上げストレート",
-  "en": ""
+  "en": "Kick-Up Straight"
  },
  {
   "id": 294,
@@ -2652,7 +2652,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "空中宙返り蹴りＣ",
-  "en": ""
+  "en": "Aerial Somersault Kick C"
  },
  {
   "id": 295,
@@ -2661,7 +2661,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "空中宙返り蹴りＢ",
-  "en": ""
+  "en": "Aerial Somersault Kick B"
  },
  {
   "id": 296,
@@ -2670,7 +2670,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "空中宙返り蹴りＡ",
-  "en": ""
+  "en": "Aerial Somersault Kick A"
  },
  {
   "id": 297,
@@ -2679,7 +2679,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "角度の付いた蹴りＣ",
-  "en": ""
+  "en": "Angled Kick C"
  },
  {
   "id": 298,
@@ -2688,7 +2688,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "角度の付いた蹴りＢ",
-  "en": ""
+  "en": "Angled Kick B"
  },
  {
   "id": 299,
@@ -2697,7 +2697,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "角度の付いた蹴りＡ",
-  "en": ""
+  "en": "Angled Kick A"
  },
  {
   "id": 300,
@@ -2706,7 +2706,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "突進ストレートＣ",
-  "en": ""
+  "en": "Charging Straight C"
  },
  {
   "id": 301,
@@ -2715,7 +2715,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "突進ストレートＢ",
-  "en": ""
+  "en": "Charging Straight B"
  },
  {
   "id": 302,
@@ -2724,7 +2724,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "突進ストレートＡ",
-  "en": ""
+  "en": "Charging Straight A"
  },
  {
   "id": 303,
@@ -2733,7 +2733,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "地を這う飛び道具Ｃ",
-  "en": ""
+  "en": "Ground-Crawling Projectile C"
  },
  {
   "id": 304,
@@ -2742,7 +2742,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "地を這う飛び道具Ｂ",
-  "en": ""
+  "en": "Ground-Crawling Projectile B"
  },
  {
   "id": 305,
@@ -2751,7 +2751,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "地を這う飛び道具Ａ",
-  "en": ""
+  "en": "Ground-Crawling Projectile A"
  },
  {
   "id": 306,
@@ -2760,7 +2760,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "ダッシュアッパーＣ",
-  "en": ""
+  "en": "Dash Uppercut C"
  },
  {
   "id": 307,
@@ -2769,7 +2769,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "ダッシュアッパーＢ",
-  "en": ""
+  "en": "Dash Uppercut B"
  },
  {
   "id": 308,
@@ -2778,7 +2778,7 @@
   "char": "Kai Mitnick",
   "slot": 26,
   "ja": "ダッシュアッパーＡ",
-  "en": ""
+  "en": "Dash Uppercut A"
  },
  {
   "id": 309,
@@ -2787,7 +2787,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "下方キック",
-  "en": ""
+  "en": "Downward Kick"
  },
  {
   "id": 310,
@@ -2796,7 +2796,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "真下蹴り",
-  "en": ""
+  "en": "Straight-Down Kick"
  },
  {
   "id": 311,
@@ -2805,7 +2805,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ハンマー２",
-  "en": ""
+  "en": "Hammer 2"
  },
  {
   "id": 312,
@@ -2814,7 +2814,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "エルボー",
-  "en": ""
+  "en": "Elbow"
  },
  {
   "id": 313,
@@ -2823,7 +2823,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "滑り蹴り",
-  "en": ""
+  "en": "Slide Kick"
  },
  {
   "id": 314,
@@ -2832,7 +2832,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "上蹴り",
-  "en": ""
+  "en": "Upper Kick"
  },
  {
   "id": 315,
@@ -2841,7 +2841,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "足払い３",
-  "en": ""
+  "en": "Leg Sweep 3"
  },
  {
   "id": 316,
@@ -2850,7 +2850,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "足払い２",
-  "en": ""
+  "en": "Leg Sweep 2"
  },
  {
   "id": 317,
@@ -2859,7 +2859,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "回転蹴り",
-  "en": ""
+  "en": "Spin Kick"
  },
  {
   "id": 318,
@@ -2868,7 +2868,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "すね崩し",
-  "en": ""
+  "en": "Shin Breaker"
  },
  {
   "id": 319,
@@ -2877,7 +2877,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "足払い",
-  "en": ""
+  "en": "Leg Sweep"
  },
  {
   "id": 320,
@@ -2886,7 +2886,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "フック２",
-  "en": ""
+  "en": "Hook 2"
  },
  {
   "id": 321,
@@ -2895,7 +2895,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "タックル",
-  "en": ""
+  "en": "Tackle"
  },
  {
   "id": 322,
@@ -2904,7 +2904,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "裏拳２",
-  "en": ""
+  "en": "Backfist 2"
  },
  {
   "id": 323,
@@ -2913,7 +2913,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "アッパー３",
-  "en": ""
+  "en": "Uppercut 3"
  },
  {
   "id": 324,
@@ -2922,7 +2922,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "アッパー２",
-  "en": ""
+  "en": "Uppercut 2"
  },
  {
   "id": 325,
@@ -2931,7 +2931,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "スピンロー",
-  "en": ""
+  "en": "Spin Low"
  },
  {
   "id": 326,
@@ -2940,7 +2940,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ミドル３",
-  "en": ""
+  "en": "Middle 3"
  },
  {
   "id": 327,
@@ -2949,7 +2949,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ケンカ蹴り",
-  "en": ""
+  "en": "Brawler's Kick"
  },
  {
   "id": 328,
@@ -2958,7 +2958,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ミドル２",
-  "en": ""
+  "en": "Middle 2"
  },
  {
   "id": 329,
@@ -2967,7 +2967,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ニーキック",
-  "en": ""
+  "en": "Knee Kick"
  },
  {
   "id": 330,
@@ -2976,7 +2976,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ミドル",
-  "en": ""
+  "en": "Middle"
  },
  {
   "id": 331,
@@ -2985,7 +2985,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ハンマー",
-  "en": ""
+  "en": "Hammer"
  },
  {
   "id": 332,
@@ -2994,7 +2994,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ストレート",
-  "en": ""
+  "en": "Straight"
  },
  {
   "id": 333,
@@ -3003,7 +3003,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "下方パンチ",
-  "en": ""
+  "en": "Downward Punch"
  },
  {
   "id": 334,
@@ -3012,7 +3012,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ボディー２",
-  "en": ""
+  "en": "Body 2"
  },
  {
   "id": 335,
@@ -3021,7 +3021,7 @@
   "char": "Kai Mitnick",
   "slot": 10,
   "ja": "ボディー",
-  "en": ""
+  "en": "Body"
  },
  {
   "id": 336,
@@ -3030,7 +3030,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈竜巻アッパー",
-  "en": ""
+  "en": "Kyokuretsu Tornado Uppercut"
  },
  {
   "id": 337,
@@ -3039,7 +3039,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈裏拳",
-  "en": ""
+  "en": "Kyokuretsu Backfist"
  },
  {
   "id": 338,
@@ -3048,7 +3048,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈ストレート",
-  "en": ""
+  "en": "Kyokuretsu Straight"
  },
  {
   "id": 339,
@@ -3057,7 +3057,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈乱舞",
-  "en": ""
+  "en": "Kyokuretsu Frenzy"
  },
  {
   "id": 340,
@@ -3066,7 +3066,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈アッパー",
-  "en": ""
+  "en": "Kyokuretsu Uppercut"
  },
  {
   "id": 341,
@@ -3075,7 +3075,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈気合",
-  "en": ""
+  "en": "Kyokuretsu Spirit"
  },
  {
   "id": 342,
@@ -3084,7 +3084,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈打撃",
-  "en": ""
+  "en": "Kyokuretsu Strike"
  },
  {
   "id": 343,
@@ -3093,7 +3093,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "極烈気合弾",
-  "en": ""
+  "en": "Kyokuretsu Spirit Shot"
  },
  {
   "id": 344,
@@ -3102,7 +3102,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "ジャンピング首刈り投げ",
-  "en": ""
+  "en": "Jumping Neck-Reaper Throw"
  },
  {
   "id": 345,
@@ -3111,7 +3111,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "ファイヤースピリッツ",
-  "en": ""
+  "en": "Fire Spirits"
  },
  {
   "id": 346,
@@ -3120,7 +3120,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "首刈り投げ",
-  "en": ""
+  "en": "Neck-Reaper Throw"
  },
  {
   "id": 347,
@@ -3129,7 +3129,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "カラテキック３",
-  "en": ""
+  "en": "Karate Kick 3"
  },
  {
   "id": 348,
@@ -3138,7 +3138,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "カラテキック２",
-  "en": ""
+  "en": "Karate Kick 2"
  },
  {
   "id": 349,
@@ -3147,7 +3147,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "カラテキック１",
-  "en": ""
+  "en": "Karate Kick 1"
  },
  {
   "id": 350,
@@ -3156,7 +3156,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "叩きつけ気合弾３",
-  "en": ""
+  "en": "Slamming Spirit Shot 3"
  },
  {
   "id": 351,
@@ -3165,7 +3165,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "叩きつけ気合弾２",
-  "en": ""
+  "en": "Slamming Spirit Shot 2"
  },
  {
   "id": 352,
@@ -3174,7 +3174,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "叩きつけ気合弾１",
-  "en": ""
+  "en": "Slamming Spirit Shot 1"
  },
  {
   "id": 353,
@@ -3183,7 +3183,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "空中気合弾",
-  "en": ""
+  "en": "Aerial Spirit Shot"
  },
  {
   "id": 354,
@@ -3192,7 +3192,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "気合弾２",
-  "en": ""
+  "en": "Spirit Shot 2"
  },
  {
   "id": 355,
@@ -3201,7 +3201,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "気合弾１",
-  "en": ""
+  "en": "Spirit Shot 1"
  },
  {
   "id": 356,
@@ -3210,7 +3210,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "ストレートキック",
-  "en": ""
+  "en": "Straight Kick"
  },
  {
   "id": 357,
@@ -3219,7 +3219,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "必殺ストレート２",
-  "en": ""
+  "en": "Deathblow Straight 2"
  },
  {
   "id": 358,
@@ -3228,7 +3228,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "必殺ストレート１",
-  "en": ""
+  "en": "Deathblow Straight 1"
  },
  {
   "id": 359,
@@ -3237,7 +3237,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "叩き突けアッパー",
-  "en": ""
+  "en": "Slamming Uppercut"
  },
  {
   "id": 360,
@@ -3246,7 +3246,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "垂直ジャンピングアッパー",
-  "en": ""
+  "en": "Vertical Jumping Uppercut"
  },
  {
   "id": 361,
@@ -3255,7 +3255,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "ジャンピングアッパー",
-  "en": ""
+  "en": "Jumping Uppercut"
  },
  {
   "id": 362,
@@ -3264,7 +3264,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "空中回転蹴り３",
-  "en": ""
+  "en": "Aerial Spin Kick 3"
  },
  {
   "id": 363,
@@ -3273,7 +3273,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "空中回転蹴り２",
-  "en": ""
+  "en": "Aerial Spin Kick 2"
  },
  {
   "id": 364,
@@ -3282,7 +3282,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "空中回転蹴り１",
-  "en": ""
+  "en": "Aerial Spin Kick 1"
  },
  {
   "id": 365,
@@ -3291,7 +3291,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "回転蹴り３",
-  "en": ""
+  "en": "Spin Kick 3"
  },
  {
   "id": 366,
@@ -3300,7 +3300,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "回転蹴り２",
-  "en": ""
+  "en": "Spin Kick 2"
  },
  {
   "id": 367,
@@ -3309,7 +3309,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 26,
   "ja": "回転蹴り１",
-  "en": ""
+  "en": "Spin Kick 1"
  },
  {
   "id": 368,
@@ -3318,7 +3318,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "急降下蹴り",
-  "en": ""
+  "en": "Dive Kick"
  },
  {
   "id": 369,
@@ -3327,7 +3327,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "下方蹴り",
-  "en": ""
+  "en": "Downward Kick"
  },
  {
   "id": 370,
@@ -3336,7 +3336,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "叩きつけ",
-  "en": ""
+  "en": "Slam"
  },
  {
   "id": 371,
@@ -3345,7 +3345,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "瓦割り",
-  "en": ""
+  "en": "Tile Breaker"
  },
  {
   "id": 372,
@@ -3354,7 +3354,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "突き下ろし",
-  "en": ""
+  "en": "Downward Thrust"
  },
  {
   "id": 373,
@@ -3363,7 +3363,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "上段突き",
-  "en": ""
+  "en": "High Thrust"
  },
  {
   "id": 374,
@@ -3372,7 +3372,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "地滑り蹴り",
-  "en": ""
+  "en": "Landslide Kick"
  },
  {
   "id": 375,
@@ -3381,7 +3381,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "二段蹴り",
-  "en": ""
+  "en": "Two-Hit Kick"
  },
  {
   "id": 376,
@@ -3390,7 +3390,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "強足払い",
-  "en": ""
+  "en": "Strong Leg Sweep"
  },
  {
   "id": 377,
@@ -3399,7 +3399,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "中足払い",
-  "en": ""
+  "en": "Medium Leg Sweep"
  },
  {
   "id": 378,
@@ -3408,7 +3408,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "すね蹴り",
-  "en": ""
+  "en": "Shin Kick"
  },
  {
   "id": 379,
@@ -3417,7 +3417,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "中段蹴り",
-  "en": ""
+  "en": "Mid-Level Kick"
  },
  {
   "id": 380,
@@ -3426,7 +3426,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "滑り込み",
-  "en": ""
+  "en": "Slide-In"
  },
  {
   "id": 381,
@@ -3435,7 +3435,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "中段キック",
-  "en": ""
+  "en": "Middle Kick"
  },
  {
   "id": 382,
@@ -3444,7 +3444,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "下段キック",
-  "en": ""
+  "en": "Lower Kick"
  },
  {
   "id": 383,
@@ -3453,7 +3453,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "フック",
-  "en": ""
+  "en": "Hook"
  },
  {
   "id": 384,
@@ -3462,7 +3462,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "チョップ",
-  "en": ""
+  "en": "Chop"
  },
  {
   "id": 385,
@@ -3471,7 +3471,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "正拳",
-  "en": ""
+  "en": "Straight Fist"
  },
  {
   "id": 386,
@@ -3480,7 +3480,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "下段突き",
-  "en": ""
+  "en": "Low Thrust"
  },
  {
   "id": 387,
@@ -3489,7 +3489,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "ソバット",
-  "en": ""
+  "en": "Sobat"
  },
  {
   "id": 388,
@@ -3498,7 +3498,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "カカト蹴り",
-  "en": ""
+  "en": "Heel Kick"
  },
  {
   "id": 389,
@@ -3507,7 +3507,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "ネリチャギ",
-  "en": ""
+  "en": "Naeryo Chagi"
  },
  {
   "id": 390,
@@ -3516,7 +3516,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "下段蹴り",
-  "en": ""
+  "en": "Low-Level Kick"
  },
  {
   "id": 391,
@@ -3525,7 +3525,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "後回し蹴り",
-  "en": ""
+  "en": "Back Roundhouse"
  },
  {
   "id": 392,
@@ -3534,7 +3534,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "ハイキック",
-  "en": ""
+  "en": "High Kick"
  },
  {
   "id": 393,
@@ -3543,7 +3543,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "回し蹴り",
-  "en": ""
+  "en": "Roundhouse Kick"
  },
  {
   "id": 394,
@@ -3552,7 +3552,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "蹴り上げ",
-  "en": ""
+  "en": "Kick Up"
  },
  {
   "id": 395,
@@ -3561,7 +3561,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "膝蹴り",
-  "en": ""
+  "en": "Knee Kick"
  },
  {
   "id": 396,
@@ -3570,7 +3570,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "ローキック",
-  "en": ""
+  "en": "Low Kick"
  },
  {
   "id": 397,
@@ -3579,7 +3579,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "頭突き",
-  "en": ""
+  "en": "Headbutt"
  },
  {
   "id": 398,
@@ -3588,7 +3588,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "裏拳",
-  "en": ""
+  "en": "Backfist"
  },
  {
   "id": 399,
@@ -3597,7 +3597,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "突き",
-  "en": ""
+  "en": "Thrust"
  },
  {
   "id": 400,
@@ -3606,7 +3606,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "両突き",
-  "en": ""
+  "en": "Double Thrust"
  },
  {
   "id": 401,
@@ -3615,7 +3615,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "正拳突き",
-  "en": ""
+  "en": "Straight Fist Thrust"
  },
  {
   "id": 402,
@@ -3624,7 +3624,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "中段突き",
-  "en": ""
+  "en": "Mid Thrust"
  },
  {
   "id": 403,
@@ -3633,7 +3633,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "アッパー",
-  "en": ""
+  "en": "Uppercut"
  },
  {
   "id": 404,
@@ -3642,7 +3642,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "突き上げ",
-  "en": ""
+  "en": "Upward Thrust"
  },
  {
   "id": 405,
@@ -3651,7 +3651,7 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "ジャブ",
-  "en": ""
+  "en": "Jab"
  },
  {
   "id": 406,
@@ -3660,6 +3660,6 @@
   "char": "Yatsuzuki Tetsu",
   "slot": 10,
   "ja": "肘打ち",
-  "en": ""
+  "en": "Elbow Strike"
  }
 ]
