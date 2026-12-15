@@ -56,6 +56,23 @@ def glyph_rows(ch, which):
     return font.G[ch]
 
 
+def _ink_cols(rows):
+    cols = [k for k in range(len(rows[0])) if any(r[k] == '#' for r in rows)]
+    return (min(cols), max(cols) + 1) if cols else (0, 1)
+
+
+def badge_width(s, which):
+    """Width of s drawn by Canvas.badge (tight spacing, 2px spaces)."""
+    w = 0
+    for ch in s:
+        if ch == ' ':
+            w += 2
+        else:
+            a, b = _ink_cols(glyph_rows(ch, which))
+            w += b - a + 1
+    return w - 1
+
+
 def text_width(s, which='p'):
     if which == 's':
         return sum(len(SMALL[c][0]) + 1 for c in s) - 1
@@ -252,6 +269,94 @@ class Canvas:
                 self.set(a, b, colors[k])
         xs = [p[0] for p in ink]
         return (min(xs), top, max(xs) + 1, bot + 1)
+
+    # --- badge lettering (icons): black slab, 1px strokes, gradient ---
+    def clear_letters(self, box, letters, art=None, bg=15, reach=4):
+        """Remove lettering drawn in `letters` colours (plus the black around
+        it) from box and rebuild what was behind: a removed pixel enclosed by
+        art (art found both left and right, or above and below, within
+        `reach`) takes the art colour; any other becomes bg, and art left next
+        to bg gets a black edge again. Returns the set of cleared pixels."""
+        x0, y0, x1, y1 = box
+        if art is None:
+            art = set(range(16)) - set(letters) - {12, bg}
+        orig = {(x, y): self.get(x, y) for y in range(y0 - reach, y1 + reach)
+                for x in range(x0 - reach, x1 + reach)}
+        g = lambda x, y: orig.get((x, y), bg)
+        gone = set()
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                v = g(x, y)
+                if v in letters:
+                    gone.add((x, y))
+                elif v == 12 and not any(g(x + dx, y + dy) in art
+                                         for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                    gone.add((x, y))
+        def probe(x, y, dx, dy):
+            for k in range(1, reach + 1):
+                v = g(x + dx * k, y + dy * k)
+                if v in art:
+                    return v
+                if (x + dx * k, y + dy * k) not in gone and v != 12:
+                    return None
+            return None
+        for (x, y) in gone:
+            l, r, u, d = probe(x, y, -1, 0), probe(x, y, 1, 0), probe(x, y, 0, -1), probe(x, y, 0, 1)
+            pick = None
+            if l is not None and r is not None:
+                pick = l if l == r else (l if u in (l, None) else r)
+            elif u is not None and d is not None:
+                pick = u
+            self.set(x, y, bg if pick is None else pick)
+        for (x, y) in gone:
+            if self.get(x, y) == bg and any(self.get(x + dx, y + dy) in art
+                                            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                self.set(x, y, 12)
+        return gone
+
+    def badge(self, box, lines, grad, which=None, ink=12, slab=True, gap=1, valign='c'):
+        """Centred lines of caps in the icons' lettering style: 1px strokes
+        filled with a vertical gradient (one colour per glyph row, spread over
+        the cap height), on a solid black block with a 1px black margin.
+        Letters are tightly spaced (1px between inked columns)."""
+        x0, y0, x1, y1 = box
+        if which is None:
+            which = 'p' if all(badge_width(s, 'p') <= x1 - x0 - 2 for s in lines) else 'c'
+        for s in lines:
+            if badge_width(s, which) > x1 - x0 - 2:
+                raise ValueError('badge text %r does not fit' % s)
+        H = 9
+        total = len(lines) * (H + 2) + (len(lines) - 1) * (gap - 1)
+        y = y0 + ((y1 - y0 - total + 1) // 2 if valign == 'c' else 0)
+        mask, rows = set(), {}
+        for s in lines:
+            cx = x0 + (x1 - x0 - badge_width(s, which) + 1) // 2
+            for ch in s:
+                if ch == ' ':
+                    cx += 2
+                    continue
+                g = glyph_rows(ch, which)
+                a, b = _ink_cols(g)
+                for r in range(1, 1 + H):
+                    for k in range(a, b):
+                        if g[r][k] == '#':
+                            mask.add((cx + k - a, y + r))
+                            rows[(cx + k - a, y + r)] = r - 1
+                cx += b - a + 1
+            y += H + 1 + gap
+        if slab:
+            blk = {(a + dx, b + dy) for (a, b) in mask for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+            for b in {q[1] for q in blk}:
+                xs = sorted(a for (a, bb) in blk if bb == b)
+                for a0, a1 in zip(xs, xs[1:]):
+                    if 1 < a1 - a0 <= 3:
+                        for a in range(a0 + 1, a1):
+                            blk.add((a, b))
+            for q in blk:
+                self.set(q[0], q[1], ink)
+        for q in mask:
+            self.set(q[0], q[1], grad[rows[q] * len(grad) // H])
+        return mask
 
     # --- preview ----------------------------------------------------------
     def image(self, scale=1, bg=(255, 0, 255)):

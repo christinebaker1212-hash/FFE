@@ -448,6 +448,155 @@ def f004_23(c):
                     c.set(x, y, 6 if y0 + 2 <= y <= y0 + 13 else 4)
         c.text_in((130, y0 + 1, 189, y0 + 14), word, WHITE, outline=1)
 
+
+# --------------------------------------------------------------------------
+# File 003 image 11: move-attribute icons (32x24) and command symbols.
+# Palette: 0 dark red, 1 pink, 2 lavender, 3 purple, 4 light blue, 5 teal,
+# 6 grey, 7 light grey, 8 dark teal, 9 green, 10 yellow, 11 orange,
+# 12 black, 13/14 white, 15 transparent. Lettering: 1px strokes on a black
+# block, white on top shading into the icon's colour.
+def icon(c, n, letters, parts, clear=None, art=None, which=None):
+    """Icon n (8 per row): clear the lettering (colours `letters`) in the
+    `clear` boxes, then draw each (text, box, gradient[, font]) part."""
+    ox, oy = 32 * (n % 8), 24 * (n // 8)
+    for b in clear or [p[1] for p in parts]:
+        c.clear_letters((ox + b[0], oy + b[1], ox + b[2], oy + b[3]), letters, art)
+    for part in parts:
+        text, b, grad = part[:3]
+        if which is None:
+            which = 'p' if all(gfx.badge_width(q[0], 'p') <= q[1][2] - q[1][0] - 2
+                               for q in parts) else 'c'
+        c.badge((ox + b[0], oy + b[1], ox + b[2], oy + b[3]), [text], grad, which=which)
+
+
+W, G, B, L, Y = 14, 9, 4, 2, 10        # white, green, light blue, lavender, yellow
+WG, WB, WL = [W] * 4 + [G] * 5, [W] * 5 + [B] * 4, [W] * 5 + [L] * 4
+
+
+def tag16(c, x0, y0, word, fg=3, bg=14):
+    """Command tags ﾚﾊﾞ/ﾀﾒ (16x16): purple letters on a white tag with a
+    black edge, the tag hugging the text."""
+    c.fill(x0, y0, x0 + 16, y0 + 16, 15)
+    w = gfx.badge_width(word, 'c')
+    tx = x0 + (16 - w) // 2
+    mask = c.badge((tx - 1, y0 + 2, tx + w + 1, y0 + 14), [word], [fg], which='c', slab=False)
+    plate = {(a + dx, b + dy) for (a, b) in mask for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    xs = [a for a, _ in plate]
+    ys = [b for _, b in plate]
+    body = {(a, b) for a in range(min(xs), max(xs) + 1) for b in range(min(ys), max(ys) + 1)}
+    for (a, b) in body:
+        edge = a in (min(xs), max(xs)) or b in (min(ys), max(ys))
+        c.set(a, b, 12 if edge else (fg if (a, b) in mask else bg))
+
+
+def small_symbols(c):
+    # ﾚﾊﾞ (stick) and ﾀﾒ (charge) command tags
+    tag16(c, 208, 48, 'STK')
+    tag16(c, 224, 48, 'CHG')
+    # 特 button -> SP: an empty grey button made from button 1
+    for y in range(96, 111):
+        for x in range(16):
+            v = c.get(x, y)
+            if 4 <= x <= 11 and 98 <= y <= 108 and v in (12, 13, 14):
+                v = 6
+            c.set(48 + x, y, v)
+    c.text_in((50, 98, 62, 109), 'SP', WHITE, which='c', outline=12)
+    # 未使用 (unused) in light blue outline strokes, stacked
+    c.fill(136, 112, 154, 148, 15)
+    for k, ch in enumerate('UNUSED'):
+        rows = gfx.glyph_rows(ch, 's')
+        for r, row in enumerate(rows):
+            for i, px in enumerate(row):
+                if px == '#':
+                    c.set(141 + 2 * i, 113 + 6 * k + r, 4)
+                    c.set(142 + 2 * i, 113 + 6 * k + r, 4)
+    # あり なし 攻撃 防御: white with a dark teal outline
+    c.fill(0, 152, 128, 167, 15)
+    for k, word in enumerate(['YES', 'NONE', 'ATTACK', 'DEFENSE']):
+        c.text_in((32 * k, 153, 32 * k + 32, 166), word, 13, outline=8,
+                  which='p' if k < 2 else 'c')
+
+
+@edit(3, 11)
+def f003_11(c):
+    T = {13, 14}
+    icon(c, 0, T | {G}, [('MULTI', (0, 1, 31, 13), WG), ('HIT', (12, 11, 32, 22), WG)],
+         clear=[(0, 0, 32, 13), (0, 13, 13, 16), (12, 11, 32, 22)])
+    icon(c, 1, T | {B}, [('DOWN', (1, 4, 28, 16), WB)], clear=[(0, 4, 29, 19)])
+    icon(c, 2, T | {B}, [('LAUNCH', (1, 4, 31, 16), WB)], clear=[(0, 4, 32, 19)])
+    icon(c, 3, T | {B}, [('BLOW', (0, 1, 20, 12), WB), ('AWAY', (5, 10, 31, 21), WB)],
+         clear=[(0, 1, 20, 12), (4, 10, 31, 21)])
+    icon(c, 14, T | {L}, [('AIR', (0, 0, 30, 10), WL), ('ONLY', (8, 9, 31, 21), WL)],
+         clear=[(0, 1, 30, 10), (8, 9, 31, 21)])
+    icon(c, 4, {13, 14}, [('FIRE', (2, 5, 25, 18), [W])], clear=[(4, 2, 22, 21)])
+    icon(c, 5, {13, 14, 9, 10}, [('BOLT', (1, 2, 28, 16), [W] * 3 + [Y] * 3 + [G] * 3)],
+         clear=[(4, 2, 22, 13), (6, 13, 15, 16)])
+    for n, word in ((6, 'ALL'), (7, 'CROUCH'), (8, 'AIR'), (9, 'STAND')):
+        no_guard(c, n, word)
+    # 投げ: 投 over the orange burst, げ on the black band between the two
+    # grey ends (the band keeps its yellow and orange streaks)
+    c.replace(32 * 2 + 11, 24 + 11, 32 * 2 + 24, 24 + 22, {13, 14, 9, 11}, 12)
+    icon(c, 10, {13, 14, 9}, [('THROW', (6, 1, 30, 14), WG)], clear=[(9, 1, 27, 11)])
+    for n, word in ((11, 'BAR'), (12, 'BARS'), (13, 'BARS')):
+        yarou_bars(c, n, word)
+    small_symbols(c)
+    icon(c, 15, {13, 14, 4}, [('RECOVER', (2, 5, 32, 18), [B, B, W, W, W, W, W, B, B])],
+         clear=[(3, 5, 32, 18)])
+
+
+def no_guard(c, n, word):
+    """防不可 badges: a black block with white NO on a red plate's left end,
+    white GUARD on the plate, and the stance below in yellow."""
+    ox, oy = 32 * (n % 8), 24 * (n // 8)
+    c.fill(ox, oy, ox + 32, oy + 14, 15)
+    c.clear_letters((ox, oy + 12, ox + 32, oy + 24), {10}, art=set())
+    # red plate (black edge) behind, black block over its left end
+    c.fill(ox + 3, oy, ox + 32, oy + 14, 12)
+    c.fill(ox + 4, oy + 1, ox + 31, oy + 13, 0)
+    c.fill(ox, oy + 2, ox + 11, oy + 13, 12)
+    c.badge((ox, oy + 1, ox + 11, oy + 14), ['NO'], [W], which='c')
+    for (x, y) in c.badge((ox + 11, oy + 1, ox + 32, oy + 14), ['GUARD'], [W], which='c', slab=False):
+        pass
+    c.badge((ox, oy + 12, ox + 32, oy + 24), [word], [Y])
+
+
+def yarou_bars(c, n, word):
+    """野郎 N本 badges: YAROU in yellow on the grey plate; the big white digit
+    is kept (moved left as needed) and 本 becomes BAR(S) beside it."""
+    ox, oy = 32 * (n % 8), 24 * (n // 8)
+    orig = {(x, y): c.get(ox + x, oy + y) for y in range(24) for x in range(32)}
+    # the digit: white pixels connected to its stem
+    seed = next((x, y) for y in range(17, 22) for x in range(9, 16) if orig[(x, y)] in (13, 14))
+    digit, todo = set(), [seed]
+    while todo:
+        q = todo.pop()
+        if q in digit or orig.get(q) not in (13, 14) or q[0] > 18:
+            continue
+        digit.add(q)
+        todo += [(q[0] + dx, q[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+    dx0, dx1 = min(x for x, _ in digit), max(x for x, _ in digit)
+    bw = gfx.badge_width(word, 'c') + 2
+    shift = min(0, 32 - bw - (dx1 + 1)) if True else 0
+    # plate
+    c.fill(ox, oy, ox + 32, oy + 17, 12)
+    c.fill(ox + 1, oy + 1, ox + 31, oy + 16, 6)
+    c.badge((ox, oy + 1, ox + 32, oy + 12), ['YAROU'], [Y], slab=False)
+    # bottom band: the flame and yellow bar as they were, black behind the text
+    for y in range(16, 23):
+        for x in range(32):
+            v = orig[(x, y)]
+            if v in (13, 14):
+                # the digit is redrawn below; the flame's white tip turns
+                # yellow so it does not read as a dash beside a moved digit
+                v = 12 if x >= dx0 - 1 + shift else (10 if shift else v)
+            c.set(ox + x, oy + y, v)
+    ring = {(x + shift + a, y + b) for (x, y) in digit for a in (-1, 0, 1) for b in (-1, 0, 1)}
+    for (x, y) in ring:
+        c.set(ox + x, oy + y, 12)
+    for (x, y) in digit:
+        c.set(ox + x + shift, oy + y, orig[(x, y)])
+    c.badge((ox + dx1 + shift + 1, oy + 11, ox + 32, oy + 22), [word], [W], which='c')
+
 if __name__ == '__main__':
     import disc
     if len(sys.argv) < 3:
