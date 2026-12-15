@@ -129,7 +129,7 @@ def f004_00(c):
 def f004_04(c):
     # メモリーカード title
     c.replace(24, 13, 112, 31, {12, 1}, 4)
-    c.text(26, 15, 'Memory Card', LABEL, SH)
+    c.text(26, 16, 'Memory Card', 1, outline=12)
     # MENU: ロード / セーブ / 戻る
     for y0, word in ((72, 'Load'), (96, 'Save'), (120, 'Back')):
         c.replace(136, y0, 188, y0 + 17, {12, 1}, 5)
@@ -240,6 +240,74 @@ def f004_12(c):
 def f004_13(c):
     guide(c)
     tabstrip(c, 0)
+
+
+@edit(4, 15)
+def f004_15(c):
+    """Text entry: L1/R1 カーソル移動  L2/R2 かな／英数. The kana page is a
+    lower-case page in this translation."""
+    guide(c)
+    icon = [[c.get(128 + x, 155 + y) for x in range(13)] for y in range(15)]
+    c.fill(83, 155, 199, 170, 4)
+    c.replace(72, 170, 200, 171, {15}, 2)
+    w = c.text(84, 156, 'Move Cursor', LABEL, 15, which='c')
+    ix = 84 + w + 5
+    for y in range(15):
+        for x in range(13):
+            c.set(ix + x, 155 + y, icon[y][x])
+    c.text(ix + 15, 156, 'abc/ABC', LABEL, 15, which='c')
+
+
+@edit(4, 16)
+def f004_16(c):
+    # オプション title
+    c.replace(22, 14, 92, 31, {12, 1}, 4)
+    c.text(26, 17, 'Options', 1, outline=12)
+    items = ['Sound', 'BGM Volume', 'SE Volume', 'Vibration', 'Time Limit',
+             'Rounds to Win', 'Controller', 'Default Settings', None, 'Exit Options']
+    for k, word in enumerate(items):
+        if word is None:
+            continue
+        y = 48 + 16 * k
+        c.replace(50, y, 200, y + 16, {12, 1}, c.common(50, y, 200, y + 16))
+        c.text_in((57, y, 200, y + 16), word, LABEL, SH, align='l')
+
+
+@edit(4, 17)
+def f004_17(c):
+    """Story editor, demo entry."""
+    guide(c)
+    tabstrip(c, 0)
+    for box, word in (((25, 57, 55, 71), 'Far BG'), ((25, 73, 55, 87), 'Near BG'),
+                      ((25, 89, 55, 103), 'Color'), ((65, 89, 95, 103), 'Adjust'),
+                      ((25, 105, 55, 119), 'Fighters'), ((25, 121, 55, 135), 'Message'),
+                      ((129, 105, 159, 119), 'Type')):
+        relabel(c, box, word)
+
+
+@edit(4, 18)
+def f004_18(c):
+    """Story editor, match entry."""
+    guide(c)
+    tabstrip(c, 0)
+    for box, word in (((137, 40, 168, 55), 'Opponent'), ((25, 57, 55, 71), 'Far BG'),
+                      ((25, 73, 55, 87), 'Near BG'), ((25, 89, 55, 103), 'Color'),
+                      ((57, 89, 87, 103), 'Adjust'), ((89, 57, 159, 71), 'Far BG Motion'),
+                      ((89, 73, 159, 87), 'Infinite Scroll'), ((129, 89, 159, 103), 'Mob'),
+                      ((73, 121, 159, 135), 'Recovery after KO')):
+        relabel(c, box, word)
+
+
+@edit(4, 19)
+def f004_19(c):
+    """Colour panel (own palette: 5 white, 7 grey panel, 8 dark grey, 9 clear)."""
+    for y0, bg, sh in ((2, 7, 8), (103, 9, None)):
+        c.replace(12, y0, 76, y0 + 13, {5, 7, 8} - {bg}, bg)
+        for (x0, x1), word in (((14, 42), 'Far'), ((46, 74), 'Near')):
+            c.text_in((x0, y0, x1, y0 + 13), word, 5, sh)
+    for y0, word in ((148, 'Revert'), (164, 'Cancel'), (180, 'OK')):
+        c.replace(78, y0, 124, y0 + 14, {5}, 9)
+        c.text_in((78, y0, 124, y0 + 13), word, 5)
 
 
 # --------------------------------------------------------------------------
