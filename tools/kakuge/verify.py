@@ -99,8 +99,10 @@ def to_img(buf, w=256):
         for x in range(w):
             b = buf[y * 128 + x // 2]
             n = (b >> 4) if x & 1 else (b & 15)
-            if n in (1, 3):   # 3 = ink that also got the left neighbour's shadow
+            if n == 1:
                 px[x, y] = (255, 255, 255)
+            elif n:           # anything else is a fault (the game shows it as a blob)
+                px[x, y] = (255, 0, 255)
             elif n == 2:
                 px[x, y] = (0, 0, 0)
     return im
@@ -163,6 +165,10 @@ def main(built, bios, out):
             emu.put(STR, t + b'\0')
             emu.call(asm_render.ORIG, STR, 0x380, 0, 0x20)
             ims = [to_img(buf) for _, buf in emu.loads]
+        for _, buf in emu.loads:
+            if any((b & 15) > 2 or (b >> 4) > 2 for b in buf):
+                print('BAD pixels (colour > 2)', s.group, s.id)
+                errors += 1
         tiles.append(('%s %d' % (s.group, s.id), s.mode, ims))
     rows = sum(max(1, len(t[2])) for t in tiles)
     cols = 3

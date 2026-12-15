@@ -11,7 +11,8 @@ LoadImage (RECT x=a1, y=a2, w=64, h=16), exactly like the original.
 - 0x10-0x1F: move the pen to x = (byte & 15) * 16 (tab stops for columns)
 - any other byte < 0x20 ends the line (so '\\n' and NUL both stop it)
 Every inked pixel is drawn as colour 1 with a colour-2 shadow one pixel to its
-right, as the original did. Returns the drawn width in pixels.
+right, as the original did; ink replaces a shadow, a shadow never covers ink
+(OR-ing the two would make colour 3 where strokes touch). Returns the drawn width in pixels.
 """
 
 ORIG = 0x8004767C
@@ -118,15 +119,24 @@ bitloop:
     srl $t6, $t3, 1
     addu $t6, $t6, $t2
     andi $t7, $t3, 1
-    bne $t7, $zero, odd
     lbu $t5, 0($t6)
-    ori $t5, $t5, 0x21
+    bne $t7, $zero, odd
+    nop
+    andi $t5, $t5, 0xF0
+    bne $t5, $zero, evst
+    ori $t5, $t5, 0x01
+    ori $t5, $t5, 0x20
+evst:
     b skip
     sb $t5, 0($t6)
 odd:
+    andi $t5, $t5, 0x0F
     ori $t5, $t5, 0x10
     sb $t5, 0($t6)
     lbu $t5, 1($t6)
+    nop
+    andi $t7, $t5, 0x0F
+    bne $t7, $zero, skip
     nop
     ori $t5, $t5, 0x02
     sb $t5, 1($t6)
@@ -190,6 +200,7 @@ def assemble(src, addr):
 def build(font_n, font_c):
     code = assemble(source(font_n, font_c), ORIG)
     assert ORIG + len(code) <= ORIG_END, hex(len(code))
+    assert not load_hazards(code, ORIG), load_hazards(code, ORIG)
     return code
 
 
@@ -278,5 +289,52 @@ def story_source():
 def build_boxes():
     m = assemble(msg_source(), MSG)
     s = assemble(story_source(), STORY)
+    assert not load_hazards(m, MSG) and not load_hazards(s, STORY)
     assert MSG + len(m) <= MSG_END and STORY + len(s) <= STORY_END
     return m, s
+
+
+def _reads(i):
+    """Registers an instruction reads (enough of MIPS I for the checks below)."""
+    import capstone.mips as M
+    m = i.mnemonic
+    all_read = (m.startswith('b') or m in ('sb', 'sh', 'sw', 'swl', 'swr')
+                or m in ('jr', 'jalr', 'mult', 'multu', 'div', 'divu', 'mthi', 'mtlo', 'mtc0', 'mtc2'))
+    ops = i.operands if all_read else i.operands[1:]
+    r = set()
+    for op in ops:
+        if op.type == M.MIPS_OP_REG:
+            r.add(op.reg)
+        elif op.type == M.MIPS_OP_MEM:
+            r.add(op.mem.base)
+    for op in i.operands[:1]:
+        if op.type == M.MIPS_OP_MEM:
+            r.add(op.mem.base)
+    return r
+
+
+def load_hazards(code, addr):
+    """Instructions that read a register loaded by the instruction just before
+    them. The R3000 has a load delay slot: such a read gets the old value
+    (emulators without load delay, like unicorn, hide this). A load in a branch
+    delay slot is checked against the branch target and the fall-through."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_MIPS, capstone.CS_MODE_MIPS32 + capstone.CS_MODE_LITTLE_ENDIAN)
+    md.detail = True
+    ins = {i.address: i for i in md.disasm(code, addr)}
+    loads = ('lb', 'lbu', 'lh', 'lhu', 'lw', 'lwl', 'lwr')
+    out = []
+    for a, i in ins.items():
+        if i.mnemonic not in loads:
+            continue
+        dest = i.operands[0].reg
+        nxt = [a + 4]
+        prev = ins.get(a - 4)
+        if prev is not None and (prev.group(capstone.CS_GRP_JUMP) or prev.mnemonic in ('jal', 'jalr', 'jr', 'j', 'bal')):
+            tgt = [op.imm for op in prev.operands if op.type == capstone.mips.MIPS_OP_IMM]
+            nxt = tgt[-1:] + ([a + 4] if prev.mnemonic not in ('j', 'b', 'jr', 'jal', 'jalr') else [])
+        for n in nxt:
+            j = ins.get(n)
+            if j is not None and dest in _reads(j):
+                out.append((a, n, '%s %s -> %s %s' % (i.mnemonic, i.op_str, j.mnemonic, j.op_str)))
+    return out

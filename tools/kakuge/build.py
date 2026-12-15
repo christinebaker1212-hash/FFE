@@ -232,6 +232,25 @@ def load_strings():
     return out
 
 
+def split_rows(text, row):
+    """Two rows of `row` pixels in one line: row 2 starts with a tab to x = row.
+    Falls back to the condensed set when the normal one needs three rows."""
+    for pre in (b'', COND):
+        lines = []
+        cur = ''
+        for word in text.split(' '):
+            t = word if not cur else cur + ' ' + word
+            if cur and measure(pre + t.encode()) > row - 2:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = t
+        lines.append(cur)
+        if len(lines) <= 2 and all(measure(pre + x.encode()) <= row - 2 for x in lines):
+            return pre + TAB(row).join(x.encode() for x in lines)
+    return None
+
+
 def prepare(exe, S, problems):
     W = exe.words()
     code, data, tables, tstarts, consumer = analyse(W)
@@ -241,6 +260,17 @@ def prepare(exe, S, problems):
             byaddr[t].code.append(B + i * 4)
     for a, pcs in EXTRA_CODE_REFS.items():
         byaddr[a].code += pcs
+    # The zero padding after a string can hold other things the game uses: $gp
+    # variables (0x80069EA8-0x80069EB7) and empty strings (0x80069EF4, the blank
+    # row of the name-entry candidate view). Anything referenced inside a
+    # string's padding ends that string's room, and its bytes are left alone.
+    targets = sorted({t for _, t, _ in code} | {t for _, t in data})
+    for s in S:
+        inside = [t for t in targets if s.addr < t < s.addr + s.cap and t not in byaddr]
+        if inside:
+            if inside[0] <= s.addr + len(s.rec['ja'].encode('cp932')):
+                problems.append('reference into the text of %s %d: %#x' % (s.group, s.id, inside[0]))
+            s.cap = inside[0] - s.addr
     for i, t in data:
         if t in byaddr:
             byaddr[t].data.append(B + i * 4)
@@ -257,6 +287,10 @@ def prepare(exe, S, problems):
         jw = measure(s.rec['ja'].encode('cp932'))
         if s.group == 'story' or '\n' in s.en or ('box', None) in modes or jw > 256:
             s.mode = ('box', None)
+        elif s.group == 'profiles' and s.id % 2 == 0:
+            # character-select description: drawn as one 256-px line that the
+            # screen shows as two 128-px rows, so the second row starts at x 128
+            s.mode = ('split', 128)
         elif s.group == 'moves' and s.rec.get('slot') == 10:
             s.mode = ('cond', 78)
         else:
@@ -271,6 +305,11 @@ def prepare(exe, S, problems):
             if len(lines) > 3:
                 problems.append('box > 3 lines: %s %d %r' % (s.group, s.id, lines))
             s.bytes = '\n'.join(lines).encode('ascii')
+        elif s.mode[0] == 'split':
+            s.bytes = split_rows(s.en, s.mode[1])
+            if s.bytes is None:
+                problems.append('does not fit two rows: %s %d %r' % (s.group, s.id, s.en))
+                s.bytes = b''
         else:
             s.bytes = s.en.encode('ascii')
         if s.mode[0] == 'cond':

@@ -152,7 +152,9 @@ def main():
         add('voices', a)
     for a in scan(d, 0x80012bbc, 0x80012e90, R) + scan(d, 0x80013f2c, 0x80014540, R):
         add('memcard', a)
-    for a in scan(d, 0x80013278, 0x80013bd0, R):
+    # strings right after a jump table (so the scan's "starts after a NUL" test
+    # misses them): the creator-name prompt and the "Story Director %s" credit line
+    for a in scan(d, 0x80013278, 0x80013bd0, R) + [0x8001325C, 0x800156C8]:
         add('editor', a)
     for a in scan(d, 0x80014ac4, 0x80015600, R):
         add('story', a)

@@ -537,5 +537,19 @@
   "cap": 36,
   "ja": "画面上の絵を透明色で塗りつぶします",
   "en": "Fills the on-screen picture with the transparent color"
+ },
+ {
+  "id": 77,
+  "addr": "8001325C",
+  "cap": 28,
+  "ja": "作成者名を入力して下さい",
+  "en": "Please enter the creator's name"
+ },
+ {
+  "id": 78,
+  "addr": "800156C8",
+  "cap": 24,
+  "ja": "ストーリー監督　%s",
+  "en": "Story Director: %s"
  }
 ]
