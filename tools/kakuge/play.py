@@ -12,6 +12,7 @@ text file, one command per line:
     shot NAME         save OUTDIR/NAME.png
     save NAME / load NAME   savestate to / from OUTDIR/NAME.state
     dump ADDR LEN NAME      main RAM (hex address and length) to OUTDIR/NAME.bin
+    sram NAME               memory card 1 to OUTDIR/NAME.mcr
     # comment
 
 Buttons: up down left right cross circle square triangle start select l1 r1 l2 r2.
@@ -163,6 +164,11 @@ def main(core, game, sysdir, script, outdir):
             c.lib.retro_get_memory_data.restype = C.c_void_p
             ram = c.lib.retro_get_memory_data(2)
             open(os.path.join(outdir, w[3] + '.bin'), 'wb').write(C.string_at(ram + a, n))
+        elif op == 'sram':            # sram NAME: memory card 1 (save RAM) to OUTDIR/NAME.mcr
+            c.lib.retro_get_memory_data.restype = C.c_void_p
+            c.lib.retro_get_memory_size.restype = C.c_size_t
+            p, n = c.lib.retro_get_memory_data(0), c.lib.retro_get_memory_size(0)
+            open(os.path.join(outdir, w[1] + '.mcr'), 'wb').write(C.string_at(p, n) if p else b'')
         elif op == 'save':
             c.save_state(os.path.join(outdir, w[1] + '.state'))
         elif op == 'load':

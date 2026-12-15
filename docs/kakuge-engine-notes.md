@@ -83,8 +83,26 @@ patched routines in a CPU emulator (unicorn, with the BIOS font).
   interface. Bytes `0x20`–`0x7F` draw a proportional Latin font (`font.py`; a
   normal and a condensed set, each widths[96] + bitmaps[96×12]); bytes ≥ `0x80`
   still go to the BIOS font through `Krom2RawAdd`; `0x01`/`0x02` switch the
-  condensed set on/off; `0x10`–`0x1F` move the pen to x = 16·n (columns). Ink and
-  shadow colours are as before.
+  condensed set on/off; `0x03` switches to monospaced 8-px cells (as the old
+  font); `0x10`–`0x1F` move the pen to x = 16·n (columns). Ink and
+  shadow colours are as before (ink 1, shadow 2 one pixel to the right; ink
+  replaces a shadow, a shadow never covers ink). The 12 Latin rows go to rows
+  2–13 of the 16-row line so they sit where the kanji did.
+- **Load delay**: the R3000 has a load delay slot (the instruction after a load
+  still sees the old register). unicorn does not model it, so a hazard is
+  invisible in `verify.py` but real on the console and in Beetle PSX: an early
+  build read a pixel byte in a branch delay slot and used it at once, which
+  smeared every glyph. `asm_render.load_hazards` checks every routine we
+  assemble, and the build fails on a hazard.
+- **Fixed-cell printf lines**: the story editor prints its values with
+  `%2d%2d%4s%2d%2d` (demo) and `%3d %3d %3d %3d %3d` (match) into one line and
+  shows 16- or 32-pixel pieces of it in separate boxes, which relied on the old
+  8-px font. These formats (and the story number `%2d`) are stored with the
+  `0x03` prefix (`build.FORMATS`); they no longer fit in place and are moved.
+- **Character-select descriptions** (`profiles`, even ids) are drawn as one
+  256-px line that the screen shows as two 128-px rows. They are word-wrapped
+  into the two rows (row 2 starts with a tab to x 128), in the condensed set if
+  the normal one would need three rows.
 - **Message boxes**: `MSG` (`0x800468B0`) and the story routine (`0x80044FF4`)
   are rewritten to draw up to 3 lines split at `\n` (shared `LINES3` at MSG+8),
   so English help and dialogue wrap by pixel width instead of full-width padding.
@@ -95,6 +113,10 @@ patched routines in a CPU emulator (unicorn, with the BIOS font).
   area. Fixed slots (`%10s` move-name pairs, Cancel/OK on the name entry) are
   written as overrides with column tab codes. The memory-card save title is drawn
   by the BIOS, so it is stored full-width (`Kakuge Yarou Creator:%16s`).
+  The zero padding after a string is not always free: the `$gp` variables at
+  `0x80069EA8`–`0x80069EB7` and the empty string at `0x80069EF4` (the blank row
+  of the name-entry candidate view) sit in the padding of extracted strings, so
+  any referenced address inside a padding ends that string's room and is kept.
 - **Name entry**: the hiragana grid becomes `a`–`z`, punctuation and digits; each
   letter cell offers its capital as the variant, and the kanji-candidate ranges
   are emptied (first > last).
@@ -118,7 +140,7 @@ patched routines in a CPU emulator (unicorn, with the BIOS font).
 
 | File | Picture | English |
 |---|---|---|
-| 3 image 11 | move-attribute icon sheet | MULTI HIT, DOWN, LAUNCH, BLOW AWAY, AIR ONLY, FIRE, BOLT, NO GUARD ×4, THROW, YAROU n BAR(S), RECOVER, STK/CHG/SP, UNUSED, YES/NONE/ATTACK/DEFENSE |
+| 3 image 11 | move-attribute icon sheet | MULTI HIT, DOWN, LAUNCH, BLOW AWAY, AIR ONLY, FIRE, BOLT, NO GUARD ×4, THROW, YAROU n BAR(S), RECOVER, STK/CHG/SP, NONE (未使用: the game shows a 32-pixel strip of it), YES/NONE/ATTACK/DEFENSE |
 | 3 image 12 | title-screen wallpaper tile | rebuilt from the new logo |
 | 4 (archive) | editor and menu frames | every label, tab and title |
 | 5 image 0 | title logo | KAKUGE YAROU, same gold/silver/copper lighting |
@@ -135,3 +157,15 @@ drawn; so are lines of the staff roll already in Latin letters.
 Tools: `gfx.py` (TIM canvas, small fonts, lettering helpers), `logo.py` (the
 logo), `brush.py` (brush lettering for the title cards), `credits.py` (staff
 roll), `signs.py` (repainting and lettering in 8-bpp stage art).
+
+## Testing in an emulator
+
+`tools/kakuge/play.py` runs a libretro core headless (tested with Beetle PSX,
+software renderer, built from source with `make HAVE_HW=0`) and follows a
+script of `wait`, `press`, `shot`, `save`/`load` (savestates), `dump` (RAM) and
+`sram` (memory card) commands:
+
+    python3 tools/kakuge/play.py mednafen_psx_libretro.so GAME.cue BIOS_DIR SCRIPT OUTDIR
+
+Running the same script on the Japanese and the English image gives
+screenshot pairs to compare. Menus confirm with ○.

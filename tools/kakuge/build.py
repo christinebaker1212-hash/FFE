@@ -46,6 +46,16 @@ OLD_FONT = (0x80063298, 0x80063598)   # 8x12 caps font, only read by the old ren
 TAB = lambda x: bytes([0x10 + x // 16])   # noqa: E731  pen to x (multiple of 16)
 COND = b'\x01'
 NORM = b'\x02'
+MONO = b'\x03'     # monospaced: 8-px cells, as the original font
+
+# printf formats that are not in the script: their fields sit in fixed 8-px cells
+# of one line that the screen shows in pieces (the story editor's value boxes), so
+# they are drawn monospaced. address -> (format, cap in the original)
+FORMATS = {
+    0x800136D8: (b'%2d%2d%4s%2d%2d', 16),        # demo: far BG, near BG, fighter type, 2 numbers
+    0x80013AB0: (b'%3d %3d %3d %3d %3d', 20),    # match: BG motion, scroll, mob, CPU, BGM
+    0x80069F48: (b'%2d', 4),                     # story number
+}
 
 
 def fw(s):
@@ -87,6 +97,7 @@ OVERRIDES = {
     0x80014470: fw('Kakuge Yarou Creator:') + b'%16s',
 }
 NOT_IN_SCRIPT = {0x800139B4: 12}   # address -> cap, for overrides of non-script strings
+OVERRIDES.update({a: MONO + f for a, (f, cap) in FORMATS.items()})
 
 
 # --------------------------------------------------------------------------
@@ -119,6 +130,7 @@ def measure(bs):
     Printf fields count as: %16s 128 (8 full-width chars), %10s/%s 80, %d 18."""
     x = 0
     cond = False
+    mono = False
     i = 0
     while i < len(bs):
         c = bs[i]
@@ -129,7 +141,9 @@ def measure(bs):
                 x += {b's': 128 if n == 16 else 80, b'd': 18, b'x': 18, b'c': 8}[m.group(2)]
                 i += len(m.group(0))
                 continue
-        if c == 1:
+        if c == 3:
+            mono = True
+        elif c == 1:
             cond = True
         elif c == 2:
             cond = False
@@ -142,7 +156,7 @@ def measure(bs):
             i += 1
         else:
             ch = chr(c)
-            x += (font.cwidth(ch) + 1) if cond else font.advance(ch)
+            x += 8 if mono else (font.cwidth(ch) + 1) if cond else font.advance(ch)
         i += 1
     return x
 
@@ -229,6 +243,8 @@ def load_strings():
     for g in GROUPS:
         for r in json.load(open(os.path.join(ROOT, 'script', 'kakuge', g + '.json'), encoding='utf-8')):
             out.append(Str(g, r))
+    for k, (a, (f, cap)) in enumerate(sorted(FORMATS.items())):
+        out.append(Str('format', dict(id=k, addr='%08X' % a, cap=cap, ja=f.decode(), en=f.decode())))
     return out
 
 

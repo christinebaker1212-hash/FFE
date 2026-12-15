@@ -9,6 +9,8 @@ LoadImage (RECT x=a1, y=a2, w=64, h=16), exactly like the original.
   The 12 rows go to buffer rows 2-13, centred in the 16-row line as the kanji were
 - bytes 0x80-0xFF: Shift-JIS pair through the BIOS font (Krom2RawAdd), 16 px advance
 - 0x01 / 0x02: condensed Latin set on / off
+- 0x03: monospaced from here on: each Latin glyph centred in an 8-px cell, as
+  the original 8x12 font drew (for printf lines whose fields sit in fixed cells)
 - 0x10-0x1F: move the pen to x = (byte & 15) * 16 (tab stops for columns)
 - any other byte < 0x20 ends the line (so '\\n' and NUL both stop it)
 Every inked pixel is drawn as colour 1 with a colour-2 shadow one pixel to its
@@ -61,6 +63,7 @@ def source(font_n, font_c):
     jal {MEMSET}
     addiu $a1, $zero, 0x880
     move $s0, $zero
+    sw $zero, 0x3c($sp)
     lui $s7, {hi(font_n)}
     addiu $s7, $s7, {lo(font_n)}
 next:
@@ -84,8 +87,15 @@ next:
     addiu $s4, $s4, 96
     addiu $s3, $zero, 12
     addiu $a3, $zero, 0x100
-    b draw
+    lw $t0, 0x3c($sp)
+    move $a2, $zero
+    beq $t0, $zero, draw
     addiu $t9, $zero, 1
+    addiu $t0, $zero, 8
+    subu $a2, $t0, $s5
+    sra $a2, $a2, 1
+    b draw
+    move $s5, $t0
 kanji:
     lbu $a0, 0($s1)
     lbu $v0, 1($s1)
@@ -97,6 +107,7 @@ kanji:
     addiu $s3, $zero, 15
     addiu $s5, $zero, 16
     move $a3, $zero
+    move $a2, $zero
     addiu $t9, $zero, 2
 draw:
     move $t8, $zero
@@ -113,7 +124,7 @@ onebyte:
     sll $t2, $t8, 7
     addu $t2, $t2, $s2
     addu $t2, $t2, $a3
-    move $t3, $s0
+    addu $t3, $s0, $a2
     ori $t4, $zero, 0x8000
 bitloop:
     and $t5, $t0, $t4
@@ -159,6 +170,8 @@ ctrl:
     beq $v1, $v0, cond_on
     addiu $v0, $zero, 2
     beq $v1, $v0, cond_off
+    addiu $v0, $zero, 3
+    beq $v1, $v0, mono_on
     sltiu $v0, $v1, 0x10
     bne $v0, $zero, done
     andi $v0, $v1, 15
@@ -172,6 +185,10 @@ cond_off:
     lui $s7, {hi(font_n)}
     b next
     addiu $s7, $s7, {lo(font_n)}
+mono_on:
+    addiu $v0, $zero, 1
+    b next
+    sw $v0, 0x3c($sp)
 done:
     addiu $a0, $sp, 0x10
     jal {LOADIMAGE}
