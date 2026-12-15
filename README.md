@@ -11,6 +11,11 @@ ROM images are **not** included and must never be committed. The patches target:
 | Final Fantasy I・II (Japan) | `Final Fantasy I, II (Japan).nes` | `4b22c2c88fc71eacf270ea51ef218944bb4c536a` |
 | Final Fantasy III (Japan) | `Final Fantasy III (Japan).nes` | `c4443fc24625e3c2bb859525eb44b6b3a80e7c35` |
 
+The same rules also cover **Kakuge Yarou - Fighting Game Creator** (PlayStation,
+Japan, SLPS-02595): disc `Kakuge Yarou - Fighting Game Creator (Japan).bin`
+(+ `.cue`), SHA-1 `412a7d7058a8685d21fd76871d7ce93a1c71e539`. Notes in
+`docs/kakuge-engine-notes.md`; the extractor is `tools/kakuge/extract.py`.
+
 ## Translation rules (set by the project owner — binding)
 
 1. **Absolute authenticity.** Translate what the Japanese says, in its tone and
@@ -32,6 +37,7 @@ ROM images are **not** included and must never be committed. The patches target:
   - `emu/` — patch + script to build a headless emulator (cynes) with 512KB
     MMC1 support, used to check text in-game
   - `ff3/` — FF III character table and script extractor
+  - `kakuge/` — Kakuge Yarou disc reader and script extractor (Shift-JIS, PS1)
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

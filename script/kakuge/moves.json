@@ -1,0 +1,3665 @@
+[
+ {
+  "id": 0,
+  "addr": "80010178",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "トマホーク",
+  "en": ""
+ },
+ {
+  "id": 1,
+  "addr": "80010194",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "アトミックパイル",
+  "en": ""
+ },
+ {
+  "id": 2,
+  "addr": "800101B0",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "バルカンカーニバル",
+  "en": ""
+ },
+ {
+  "id": 3,
+  "addr": "800101CC",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "クローフェスティバル",
+  "en": ""
+ },
+ {
+  "id": 4,
+  "addr": "800101E8",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ロックオンボム",
+  "en": ""
+ },
+ {
+  "id": 5,
+  "addr": "80010204",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "メテオ",
+  "en": ""
+ },
+ {
+  "id": 6,
+  "addr": "80010220",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ハイパーローリング",
+  "en": ""
+ },
+ {
+  "id": 7,
+  "addr": "8001023C",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "サンダーブラスト",
+  "en": ""
+ },
+ {
+  "id": 8,
+  "addr": "80010258",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "カウンタークロー",
+  "en": ""
+ },
+ {
+  "id": 9,
+  "addr": "80010274",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ジャンピングボム",
+  "en": ""
+ },
+ {
+  "id": 10,
+  "addr": "80010290",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ミサイルせっかん",
+  "en": ""
+ },
+ {
+  "id": 11,
+  "addr": "800102AC",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "パワーブースト",
+  "en": ""
+ },
+ {
+  "id": 12,
+  "addr": "800102C8",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ダブルミサイル",
+  "en": ""
+ },
+ {
+  "id": 13,
+  "addr": "800102E4",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "シングルミサイル",
+  "en": ""
+ },
+ {
+  "id": 14,
+  "addr": "80010300",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "メガタックルＣ",
+  "en": ""
+ },
+ {
+  "id": 15,
+  "addr": "8001031C",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "メガタックルＢ",
+  "en": ""
+ },
+ {
+  "id": 16,
+  "addr": "80010338",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "メガタックルＡ",
+  "en": ""
+ },
+ {
+  "id": 17,
+  "addr": "80010354",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ミサイルＣ",
+  "en": ""
+ },
+ {
+  "id": 18,
+  "addr": "80010370",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ミサイルＢ",
+  "en": ""
+ },
+ {
+  "id": 19,
+  "addr": "8001038C",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ミサイルＡ",
+  "en": ""
+ },
+ {
+  "id": 20,
+  "addr": "800103A8",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "アイアンクロー",
+  "en": ""
+ },
+ {
+  "id": 21,
+  "addr": "800103C4",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "スーパーブーストアーム",
+  "en": ""
+ },
+ {
+  "id": 22,
+  "addr": "800103E0",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ドリルアタック",
+  "en": ""
+ },
+ {
+  "id": 23,
+  "addr": "800103FC",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ドリルアッパーＣ",
+  "en": ""
+ },
+ {
+  "id": 24,
+  "addr": "80010418",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ドリルアッパーＢ",
+  "en": ""
+ },
+ {
+  "id": 25,
+  "addr": "80010434",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ドリルアッパーＡ",
+  "en": ""
+ },
+ {
+  "id": 26,
+  "addr": "80010450",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ウイングカッターＣ",
+  "en": ""
+ },
+ {
+  "id": 27,
+  "addr": "8001046C",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ウイングカッターＢ",
+  "en": ""
+ },
+ {
+  "id": 28,
+  "addr": "80010488",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "ウイングカッターＡ",
+  "en": ""
+ },
+ {
+  "id": 29,
+  "addr": "800104A4",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "グランドバスターキャノン",
+  "en": ""
+ },
+ {
+  "id": 30,
+  "addr": "800104C0",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "スプレッドキャノン",
+  "en": ""
+ },
+ {
+  "id": 31,
+  "addr": "800104DC",
+  "cap": 28,
+  "char": "L-BISS",
+  "slot": 26,
+  "ja": "バスターキャノン",
+  "en": ""
+ },
+ {
+  "id": 32,
+  "addr": "800104F8",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "トゲ",
+  "en": ""
+ },
+ {
+  "id": 33,
+  "addr": "80010504",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "両側アーム",
+  "en": ""
+ },
+ {
+  "id": 34,
+  "addr": "80010510",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "アーム",
+  "en": ""
+ },
+ {
+  "id": 35,
+  "addr": "8001051C",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "下クロー",
+  "en": ""
+ },
+ {
+  "id": 36,
+  "addr": "80010528",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "クロー",
+  "en": ""
+ },
+ {
+  "id": 37,
+  "addr": "80010534",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "強ブースト",
+  "en": ""
+ },
+ {
+  "id": 38,
+  "addr": "80010540",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "下ブースト",
+  "en": ""
+ },
+ {
+  "id": 39,
+  "addr": "8001054C",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "上ブースト",
+  "en": ""
+ },
+ {
+  "id": 40,
+  "addr": "80010558",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ガス",
+  "en": ""
+ },
+ {
+  "id": 41,
+  "addr": "80010564",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ファイヤー",
+  "en": ""
+ },
+ {
+  "id": 42,
+  "addr": "80010570",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "対空クロー",
+  "en": ""
+ },
+ {
+  "id": 43,
+  "addr": "8001057C",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "対空噴射",
+  "en": ""
+ },
+ {
+  "id": 44,
+  "addr": "80010588",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ドリル",
+  "en": ""
+ },
+ {
+  "id": 45,
+  "addr": "80010594",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "踏みつぶし",
+  "en": ""
+ },
+ {
+  "id": 46,
+  "addr": "800105A0",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "強クロー",
+  "en": ""
+ },
+ {
+  "id": 47,
+  "addr": "800105AC",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "弱クロー",
+  "en": ""
+ },
+ {
+  "id": 48,
+  "addr": "800105B8",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "スライド",
+  "en": ""
+ },
+ {
+  "id": 49,
+  "addr": "800105C4",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "強ニードル",
+  "en": ""
+ },
+ {
+  "id": 50,
+  "addr": "800105D0",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "上ハンマー",
+  "en": ""
+ },
+ {
+  "id": 51,
+  "addr": "800105DC",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "二段アーム",
+  "en": ""
+ },
+ {
+  "id": 52,
+  "addr": "800105E8",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "上サンダー",
+  "en": ""
+ },
+ {
+  "id": 53,
+  "addr": "800105F4",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "サンダー",
+  "en": ""
+ },
+ {
+  "id": 54,
+  "addr": "80010600",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ニードル",
+  "en": ""
+ },
+ {
+  "id": 55,
+  "addr": "8001060C",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ブースト",
+  "en": ""
+ },
+ {
+  "id": 56,
+  "addr": "80010618",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "グランド",
+  "en": ""
+ },
+ {
+  "id": 57,
+  "addr": "80010624",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ミドルニー",
+  "en": ""
+ },
+ {
+  "id": 58,
+  "addr": "80010630",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "アームボム",
+  "en": ""
+ },
+ {
+  "id": 59,
+  "addr": "8001063C",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "正面突き",
+  "en": ""
+ },
+ {
+  "id": 60,
+  "addr": "80010648",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ラリアット",
+  "en": ""
+ },
+ {
+  "id": 61,
+  "addr": "80010654",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "バルカン",
+  "en": ""
+ },
+ {
+  "id": 62,
+  "addr": "80010660",
+  "cap": 12,
+  "char": "L-BISS",
+  "slot": 10,
+  "ja": "ショルダー",
+  "en": ""
+ },
+ {
+  "id": 63,
+  "addr": "8001066C",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "多段燃えさかる炎",
+  "en": ""
+ },
+ {
+  "id": 64,
+  "addr": "80010688",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "巨大な飛ぶ炎",
+  "en": ""
+ },
+ {
+  "id": 65,
+  "addr": "800106A4",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "突進タックル",
+  "en": ""
+ },
+ {
+  "id": 66,
+  "addr": "800106C0",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "重い打撃",
+  "en": ""
+ },
+ {
+  "id": 67,
+  "addr": "800106DC",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "超空中パワーボム",
+  "en": ""
+ },
+ {
+  "id": 68,
+  "addr": "800106F8",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "超フライングパワーボム",
+  "en": ""
+ },
+ {
+  "id": 69,
+  "addr": "80010714",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "超パワーボム",
+  "en": ""
+ },
+ {
+  "id": 70,
+  "addr": "80010730",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "超絶ジャイアントスイング",
+  "en": ""
+ },
+ {
+  "id": 71,
+  "addr": "8001074C",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "宙返りプレスＣ",
+  "en": ""
+ },
+ {
+  "id": 72,
+  "addr": "80010768",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "宙返りプレスＢ",
+  "en": ""
+ },
+ {
+  "id": 73,
+  "addr": "80010784",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "宙返りプレスＡ",
+  "en": ""
+ },
+ {
+  "id": 74,
+  "addr": "800107A0",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "回転ハンマーＣ",
+  "en": ""
+ },
+ {
+  "id": 75,
+  "addr": "800107BC",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "回転ハンマーＢ",
+  "en": ""
+ },
+ {
+  "id": 76,
+  "addr": "800107D8",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "回転ハンマーＡ",
+  "en": ""
+ },
+ {
+  "id": 77,
+  "addr": "800107F4",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "火炎放射Ｃ",
+  "en": ""
+ },
+ {
+  "id": 78,
+  "addr": "80010810",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "火炎放射Ｂ",
+  "en": ""
+ },
+ {
+  "id": 79,
+  "addr": "8001082C",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "火炎放射Ａ",
+  "en": ""
+ },
+ {
+  "id": 80,
+  "addr": "80010848",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "突進打撃Ｃ",
+  "en": ""
+ },
+ {
+  "id": 81,
+  "addr": "80010864",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "突進打撃Ｂ",
+  "en": ""
+ },
+ {
+  "id": 82,
+  "addr": "80010880",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "突進打撃Ａ",
+  "en": ""
+ },
+ {
+  "id": 83,
+  "addr": "8001089C",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "パワーボムＣ",
+  "en": ""
+ },
+ {
+  "id": 84,
+  "addr": "800108B8",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "パワーボムＢ",
+  "en": ""
+ },
+ {
+  "id": 85,
+  "addr": "800108D4",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "パワーボムＡ",
+  "en": ""
+ },
+ {
+  "id": 86,
+  "addr": "800108F0",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "対地フライングパワーボム",
+  "en": ""
+ },
+ {
+  "id": 87,
+  "addr": "8001090C",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "フライングパワーボムＢ",
+  "en": ""
+ },
+ {
+  "id": 88,
+  "addr": "80010928",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "フライングパワーボムＡ",
+  "en": ""
+ },
+ {
+  "id": 89,
+  "addr": "80010944",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "ハンマースイングＣ",
+  "en": ""
+ },
+ {
+  "id": 90,
+  "addr": "80010960",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "ハンマースイングＢ",
+  "en": ""
+ },
+ {
+  "id": 91,
+  "addr": "8001097C",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "ハンマースイングＡ",
+  "en": ""
+ },
+ {
+  "id": 92,
+  "addr": "80010998",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "真ジャイアントスイング",
+  "en": ""
+ },
+ {
+  "id": 93,
+  "addr": "800109B4",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "ジャイアントスイング",
+  "en": ""
+ },
+ {
+  "id": 94,
+  "addr": "800109D0",
+  "cap": 28,
+  "char": "Battery Kudo",
+  "slot": 26,
+  "ja": "対空ジャイアントスイング",
+  "en": ""
+ },
+ {
+  "id": 95,
+  "addr": "800109EC",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "ヒザ落とし",
+  "en": ""
+ },
+ {
+  "id": 96,
+  "addr": "800109F8",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "体落とし",
+  "en": ""
+ },
+ {
+  "id": 97,
+  "addr": "80010A04",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "スタンプ２",
+  "en": ""
+ },
+ {
+  "id": 98,
+  "addr": "80010A10",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "スタンプ",
+  "en": ""
+ },
+ {
+  "id": 99,
+  "addr": "80010A1C",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "エルボー２",
+  "en": ""
+ },
+ {
+  "id": 100,
+  "addr": "80010A28",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "カニバサミ",
+  "en": ""
+ },
+ {
+  "id": 101,
+  "addr": "80010A34",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "払い蹴り",
+  "en": ""
+ },
+ {
+  "id": 102,
+  "addr": "80010A40",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "股開き蹴り",
+  "en": ""
+ },
+ {
+  "id": 103,
+  "addr": "80010A4C",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "サイド蹴り",
+  "en": ""
+ },
+ {
+  "id": 104,
+  "addr": "80010A58",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "スネ殴り",
+  "en": ""
+ },
+ {
+  "id": 105,
+  "addr": "80010A64",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "急所突き",
+  "en": ""
+ },
+ {
+  "id": 106,
+  "addr": "80010A70",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "ドロップ",
+  "en": ""
+ },
+ {
+  "id": 107,
+  "addr": "80010A7C",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "延髄斬り",
+  "en": ""
+ },
+ {
+  "id": 108,
+  "addr": "80010A88",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "尻アタック",
+  "en": ""
+ },
+ {
+  "id": 109,
+  "addr": "80010A94",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "回し下段",
+  "en": ""
+ },
+ {
+  "id": 110,
+  "addr": "80010AA0",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "ヒザ蹴り",
+  "en": ""
+ },
+ {
+  "id": 111,
+  "addr": "80010AAC",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "張り手",
+  "en": ""
+ },
+ {
+  "id": 112,
+  "addr": "80010AB8",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "Ｗチョップ",
+  "en": ""
+ },
+ {
+  "id": 113,
+  "addr": "80010AC4",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "スイング",
+  "en": ""
+ },
+ {
+  "id": 114,
+  "addr": "80010AD0",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "ナックル",
+  "en": ""
+ },
+ {
+  "id": 115,
+  "addr": "80010ADC",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "番長パンチ",
+  "en": ""
+ },
+ {
+  "id": 116,
+  "addr": "80010AE8",
+  "cap": 12,
+  "char": "Battery Kudo",
+  "slot": 10,
+  "ja": "チョップ２",
+  "en": ""
+ },
+ {
+  "id": 117,
+  "addr": "80010AF4",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "突進乱れ打ち",
+  "en": ""
+ },
+ {
+  "id": 118,
+  "addr": "80010B10",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "発ケイ",
+  "en": ""
+ },
+ {
+  "id": 119,
+  "addr": "80010B2C",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "カウンター崩拳",
+  "en": ""
+ },
+ {
+  "id": 120,
+  "addr": "80010B48",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "地獄車",
+  "en": ""
+ },
+ {
+  "id": 121,
+  "addr": "80010B64",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "高高度投げ落とし～踏みつけ",
+  "en": ""
+ },
+ {
+  "id": 122,
+  "addr": "80010B80",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "前転首刈り蹴り",
+  "en": ""
+ },
+ {
+  "id": 123,
+  "addr": "80010B9C",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "ジャンピング背負い投げ",
+  "en": ""
+ },
+ {
+  "id": 124,
+  "addr": "80010BB8",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "時間差超気合弾",
+  "en": ""
+ },
+ {
+  "id": 125,
+  "addr": "80010BD4",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "フェイスクラッシャー",
+  "en": ""
+ },
+ {
+  "id": 126,
+  "addr": "80010BF0",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "駆け上がりニードロップ",
+  "en": ""
+ },
+ {
+  "id": 127,
+  "addr": "80010C0C",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "ラッシュパンチ",
+  "en": ""
+ },
+ {
+  "id": 128,
+  "addr": "80010C28",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "すね蹴り",
+  "en": ""
+ },
+ {
+  "id": 129,
+  "addr": "80010C44",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "マウントパンチ",
+  "en": ""
+ },
+ {
+  "id": 130,
+  "addr": "80010C60",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "膝地獄",
+  "en": ""
+ },
+ {
+  "id": 131,
+  "addr": "80010C7C",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "フランケンシュタイナー",
+  "en": ""
+ },
+ {
+  "id": 132,
+  "addr": "80010C98",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "当て身背負い投げ",
+  "en": ""
+ },
+ {
+  "id": 133,
+  "addr": "80010CB4",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "背負い投げ",
+  "en": ""
+ },
+ {
+  "id": 134,
+  "addr": "80010CD0",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "ホップスライディング",
+  "en": ""
+ },
+ {
+  "id": 135,
+  "addr": "80010CEC",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "スライディングキック２",
+  "en": ""
+ },
+ {
+  "id": 136,
+  "addr": "80010D08",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "スライディングキック",
+  "en": ""
+ },
+ {
+  "id": 137,
+  "addr": "80010D24",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "崩拳",
+  "en": ""
+ },
+ {
+  "id": 138,
+  "addr": "80010D40",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "オーラ付ストレート",
+  "en": ""
+ },
+ {
+  "id": 139,
+  "addr": "80010D5C",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "踏み込みストレート",
+  "en": ""
+ },
+ {
+  "id": 140,
+  "addr": "80010D78",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "二段スライドアッパー",
+  "en": ""
+ },
+ {
+  "id": 141,
+  "addr": "80010D94",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "ジャンプアッパー",
+  "en": ""
+ },
+ {
+  "id": 142,
+  "addr": "80010DB0",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "二段アッパー",
+  "en": ""
+ },
+ {
+  "id": 143,
+  "addr": "80010DCC",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "下～中～上三段蹴り",
+  "en": ""
+ },
+ {
+  "id": 144,
+  "addr": "80010DE8",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "上昇回転蹴り",
+  "en": ""
+ },
+ {
+  "id": 145,
+  "addr": "80010E04",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "ショートジャンプ回転蹴り",
+  "en": ""
+ },
+ {
+  "id": 146,
+  "addr": "80010E20",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "気功",
+  "en": ""
+ },
+ {
+  "id": 147,
+  "addr": "80010E3C",
+  "cap": 28,
+  "char": "Okuda Kei",
+  "slot": 26,
+  "ja": "気合弾",
+  "en": ""
+ },
+ {
+  "id": 148,
+  "addr": "80010E58",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "急角度蹴り",
+  "en": ""
+ },
+ {
+  "id": 149,
+  "addr": "80010E64",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "キック",
+  "en": ""
+ },
+ {
+  "id": 150,
+  "addr": "80010E70",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "浴びせ蹴り",
+  "en": ""
+ },
+ {
+  "id": 151,
+  "addr": "80010E7C",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "強キック",
+  "en": ""
+ },
+ {
+  "id": 152,
+  "addr": "80010E88",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "二段キック",
+  "en": ""
+ },
+ {
+  "id": 153,
+  "addr": "80010E94",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "逆立ち蹴り",
+  "en": ""
+ },
+ {
+  "id": 154,
+  "addr": "80010EA0",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "回転両突き",
+  "en": ""
+ },
+ {
+  "id": 155,
+  "addr": "80010EAC",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "上アッパー",
+  "en": ""
+ },
+ {
+  "id": 156,
+  "addr": "80010EB8",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "跳び蹴り",
+  "en": ""
+ },
+ {
+  "id": 157,
+  "addr": "80010EC4",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "跳ね上げ",
+  "en": ""
+ },
+ {
+  "id": 158,
+  "addr": "80010ED0",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "踏込み掌底",
+  "en": ""
+ },
+ {
+  "id": 159,
+  "addr": "80010EDC",
+  "cap": 12,
+  "char": "Okuda Kei",
+  "slot": 10,
+  "ja": "ヒジ～裏拳",
+  "en": ""
+ },
+ {
+  "id": 160,
+  "addr": "80010EE8",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "謎の飛行物体がっ！！！",
+  "en": ""
+ },
+ {
+  "id": 161,
+  "addr": "80010F04",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "しゃちがあぁぁぁ！！！",
+  "en": ""
+ },
+ {
+  "id": 162,
+  "addr": "80010F20",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "へたれうち",
+  "en": ""
+ },
+ {
+  "id": 163,
+  "addr": "80010F3C",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "みだれうち",
+  "en": ""
+ },
+ {
+  "id": 164,
+  "addr": "80010F58",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "体力半分以下でねむって回復",
+  "en": ""
+ },
+ {
+  "id": 165,
+  "addr": "80010F74",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "超でか気功",
+  "en": ""
+ },
+ {
+  "id": 166,
+  "addr": "80010F90",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ダッシュ両手づき",
+  "en": ""
+ },
+ {
+  "id": 167,
+  "addr": "80010FAC",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "超でか超おも気合だま",
+  "en": ""
+ },
+ {
+  "id": 168,
+  "addr": "80010FC8",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "地面に地雷！？",
+  "en": ""
+ },
+ {
+  "id": 169,
+  "addr": "80010FE4",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "地面からバネぱんち",
+  "en": ""
+ },
+ {
+  "id": 170,
+  "addr": "80011000",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "地面からお花",
+  "en": ""
+ },
+ {
+  "id": 171,
+  "addr": "8001101C",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ピアノが！！！",
+  "en": ""
+ },
+ {
+  "id": 172,
+  "addr": "80011038",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "テレビが！？",
+  "en": ""
+ },
+ {
+  "id": 173,
+  "addr": "80011054",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ボールが・・・",
+  "en": ""
+ },
+ {
+  "id": 174,
+  "addr": "80011070",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ぱんちぱんちぱんちぱんち！",
+  "en": ""
+ },
+ {
+  "id": 175,
+  "addr": "8001108C",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "かけあがってヒザおとし",
+  "en": ""
+ },
+ {
+  "id": 176,
+  "addr": "800110A8",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "シアワセなげ",
+  "en": ""
+ },
+ {
+  "id": 177,
+  "addr": "800110C4",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ふみこみ二段づき",
+  "en": ""
+ },
+ {
+  "id": 178,
+  "addr": "800110E0",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ひかるふみこみ多段づき",
+  "en": ""
+ },
+ {
+  "id": 179,
+  "addr": "800110FC",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ふみこみストレート",
+  "en": ""
+ },
+ {
+  "id": 180,
+  "addr": "80011118",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ころびスライディング",
+  "en": ""
+ },
+ {
+  "id": 181,
+  "addr": "80011134",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "とんで光ってボディアタック",
+  "en": ""
+ },
+ {
+  "id": 182,
+  "addr": "80011150",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "とんでボディアタック",
+  "en": ""
+ },
+ {
+  "id": 183,
+  "addr": "8001116C",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "空中かいてん",
+  "en": ""
+ },
+ {
+  "id": 184,
+  "addr": "80011188",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "その場かいてん",
+  "en": ""
+ },
+ {
+  "id": 185,
+  "addr": "800111A4",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ダッシュかいてん",
+  "en": ""
+ },
+ {
+  "id": 186,
+  "addr": "800111C0",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "へたれアッパー",
+  "en": ""
+ },
+ {
+  "id": 187,
+  "addr": "800111DC",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "あたまアッパー",
+  "en": ""
+ },
+ {
+  "id": 188,
+  "addr": "800111F8",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "とびアッパー",
+  "en": ""
+ },
+ {
+  "id": 189,
+  "addr": "80011214",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "ちび気功",
+  "en": ""
+ },
+ {
+  "id": 190,
+  "addr": "80011230",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "跳ねだま",
+  "en": ""
+ },
+ {
+  "id": 191,
+  "addr": "8001124C",
+  "cap": 28,
+  "char": "Shigihara Ai",
+  "slot": 26,
+  "ja": "気合だま",
+  "en": ""
+ },
+ {
+  "id": 192,
+  "addr": "80011268",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "両足キック",
+  "en": ""
+ },
+ {
+  "id": 193,
+  "addr": "80011274",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "ニー",
+  "en": ""
+ },
+ {
+  "id": 194,
+  "addr": "80011280",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "エルボゥ",
+  "en": ""
+ },
+ {
+  "id": 195,
+  "addr": "8001128C",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "体当たり",
+  "en": ""
+ },
+ {
+  "id": 196,
+  "addr": "80011298",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "二段パンチ",
+  "en": ""
+ },
+ {
+  "id": 197,
+  "addr": "800112A4",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "上方パンチ",
+  "en": ""
+ },
+ {
+  "id": 198,
+  "addr": "800112B0",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "両足足払い",
+  "en": ""
+ },
+ {
+  "id": 199,
+  "addr": "800112BC",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "手つき足払",
+  "en": ""
+ },
+ {
+  "id": 200,
+  "addr": "800112C8",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "大キック",
+  "en": ""
+ },
+ {
+  "id": 201,
+  "addr": "800112D4",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "寝転び蹴り",
+  "en": ""
+ },
+ {
+  "id": 202,
+  "addr": "800112E0",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "アリキック",
+  "en": ""
+ },
+ {
+  "id": 203,
+  "addr": "800112EC",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "ワンツー",
+  "en": ""
+ },
+ {
+  "id": 204,
+  "addr": "800112F8",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "伏せ突き",
+  "en": ""
+ },
+ {
+  "id": 205,
+  "addr": "80011304",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "腕立て突き",
+  "en": ""
+ },
+ {
+  "id": 206,
+  "addr": "80011310",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "両アッパー",
+  "en": ""
+ },
+ {
+  "id": 207,
+  "addr": "8001131C",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "拳骨フック",
+  "en": ""
+ },
+ {
+  "id": 208,
+  "addr": "80011328",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "大振パンチ",
+  "en": ""
+ },
+ {
+  "id": 209,
+  "addr": "80011334",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "ヒップ",
+  "en": ""
+ },
+ {
+  "id": 210,
+  "addr": "80011340",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "跳び膝蹴り",
+  "en": ""
+ },
+ {
+  "id": 211,
+  "addr": "8001134C",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "後向き蹴り",
+  "en": ""
+ },
+ {
+  "id": 212,
+  "addr": "80011358",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "踏みつけ",
+  "en": ""
+ },
+ {
+  "id": 213,
+  "addr": "80011364",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "突き飛ばし",
+  "en": ""
+ },
+ {
+  "id": 214,
+  "addr": "80011370",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "跳つっこみ",
+  "en": ""
+ },
+ {
+  "id": 215,
+  "addr": "8001137C",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "跳びフック",
+  "en": ""
+ },
+ {
+  "id": 216,
+  "addr": "80011388",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "つっこみ",
+  "en": ""
+ },
+ {
+  "id": 217,
+  "addr": "80011394",
+  "cap": 12,
+  "char": "Shigihara Ai",
+  "slot": 10,
+  "ja": "手刀突き",
+  "en": ""
+ },
+ {
+  "id": 218,
+  "addr": "800113A0",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超暗転",
+  "en": ""
+ },
+ {
+  "id": 219,
+  "addr": "800113BC",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超特大気功",
+  "en": ""
+ },
+ {
+  "id": 220,
+  "addr": "800113D8",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超膝突進",
+  "en": ""
+ },
+ {
+  "id": 221,
+  "addr": "800113F4",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超対空気功",
+  "en": ""
+ },
+ {
+  "id": 222,
+  "addr": "80011410",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超突進蹴り",
+  "en": ""
+ },
+ {
+  "id": 223,
+  "addr": "8001142C",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超連続気功",
+  "en": ""
+ },
+ {
+  "id": 224,
+  "addr": "80011448",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超連続打撃",
+  "en": ""
+ },
+ {
+  "id": 225,
+  "addr": "80011464",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "超連続蹴り",
+  "en": ""
+ },
+ {
+  "id": 226,
+  "addr": "80011480",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "回転後方投げ",
+  "en": ""
+ },
+ {
+  "id": 227,
+  "addr": "8001149C",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "裏回り背面打撃",
+  "en": ""
+ },
+ {
+  "id": 228,
+  "addr": "800114B8",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "至近距離気功",
+  "en": ""
+ },
+ {
+  "id": 229,
+  "addr": "800114D4",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "突進蹴り",
+  "en": ""
+ },
+ {
+  "id": 230,
+  "addr": "800114F0",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "地上二段突進",
+  "en": ""
+ },
+ {
+  "id": 231,
+  "addr": "8001150C",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "空中突進蹴り",
+  "en": ""
+ },
+ {
+  "id": 232,
+  "addr": "80011528",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "対空上回し蹴り",
+  "en": ""
+ },
+ {
+  "id": 233,
+  "addr": "80011544",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "対空膝蹴り",
+  "en": ""
+ },
+ {
+  "id": 234,
+  "addr": "80011560",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "叩きつけ対空",
+  "en": ""
+ },
+ {
+  "id": 235,
+  "addr": "8001157C",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "三回転打撃・電撃",
+  "en": ""
+ },
+ {
+  "id": 236,
+  "addr": "80011598",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "半回転蹴り・火炎",
+  "en": ""
+ },
+ {
+  "id": 237,
+  "addr": "800115B4",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "半回転蹴り・電撃",
+  "en": ""
+ },
+ {
+  "id": 238,
+  "addr": "800115D0",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "停滞気功",
+  "en": ""
+ },
+ {
+  "id": 239,
+  "addr": "800115EC",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "電撃気功",
+  "en": ""
+ },
+ {
+  "id": 240,
+  "addr": "80011608",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "竜気功",
+  "en": ""
+ },
+ {
+  "id": 241,
+  "addr": "80011624",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "上上下三段蹴り",
+  "en": ""
+ },
+ {
+  "id": 242,
+  "addr": "80011640",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "上下中三段蹴り",
+  "en": ""
+ },
+ {
+  "id": 243,
+  "addr": "8001165C",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "下下中三段蹴り",
+  "en": ""
+ },
+ {
+  "id": 244,
+  "addr": "80011678",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "多段蹴り",
+  "en": ""
+ },
+ {
+  "id": 245,
+  "addr": "80011694",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "空中連続蹴り",
+  "en": ""
+ },
+ {
+  "id": 246,
+  "addr": "800116B0",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "連続蹴り",
+  "en": ""
+ },
+ {
+  "id": 247,
+  "addr": "800116CC",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "大回転蹴り",
+  "en": ""
+ },
+ {
+  "id": 248,
+  "addr": "800116E8",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "空中大回転",
+  "en": ""
+ },
+ {
+  "id": 249,
+  "addr": "80011704",
+  "cap": 28,
+  "char": "Shia Chen",
+  "slot": 26,
+  "ja": "対空大回転",
+  "en": ""
+ },
+ {
+  "id": 250,
+  "addr": "80011720",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "前蹴り",
+  "en": ""
+ },
+ {
+  "id": 251,
+  "addr": "8001172C",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "膝落とし",
+  "en": ""
+ },
+ {
+  "id": 252,
+  "addr": "80011738",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "蹴り",
+  "en": ""
+ },
+ {
+  "id": 253,
+  "addr": "80011744",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "打ち下ろし",
+  "en": ""
+ },
+ {
+  "id": 254,
+  "addr": "80011750",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "手刀",
+  "en": ""
+ },
+ {
+  "id": 255,
+  "addr": "8001175C",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "肘落とし",
+  "en": ""
+ },
+ {
+  "id": 256,
+  "addr": "80011768",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "ＳＪ蹴り",
+  "en": ""
+ },
+ {
+  "id": 257,
+  "addr": "80011774",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "水面蹴り",
+  "en": ""
+ },
+ {
+  "id": 258,
+  "addr": "80011780",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "二回転蹴り",
+  "en": ""
+ },
+ {
+  "id": 259,
+  "addr": "8001178C",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "一回転蹴り",
+  "en": ""
+ },
+ {
+  "id": 260,
+  "addr": "80011798",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "倒立キック",
+  "en": ""
+ },
+ {
+  "id": 261,
+  "addr": "800117A4",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "下段蹴上げ",
+  "en": ""
+ },
+ {
+  "id": 262,
+  "addr": "800117B0",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "弱キック",
+  "en": ""
+ },
+ {
+  "id": 263,
+  "addr": "800117BC",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "ＳＪ肘打ち",
+  "en": ""
+ },
+ {
+  "id": 264,
+  "addr": "800117C8",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "両掌底",
+  "en": ""
+ },
+ {
+  "id": 265,
+  "addr": "800117D4",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "裏拳掌底",
+  "en": ""
+ },
+ {
+  "id": 266,
+  "addr": "800117E0",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "掌底",
+  "en": ""
+ },
+ {
+  "id": 267,
+  "addr": "800117EC",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "踏込膝蹴り",
+  "en": ""
+ },
+ {
+  "id": 268,
+  "addr": "800117F8",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "回し下蹴り",
+  "en": ""
+ },
+ {
+  "id": 269,
+  "addr": "80011804",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "上方蹴り",
+  "en": ""
+ },
+ {
+  "id": 270,
+  "addr": "80011810",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "踏込上掌底",
+  "en": ""
+ },
+ {
+  "id": 271,
+  "addr": "8001181C",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "踏込掌底",
+  "en": ""
+ },
+ {
+  "id": 272,
+  "addr": "80011828",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "踏込肘打ち",
+  "en": ""
+ },
+ {
+  "id": 273,
+  "addr": "80011834",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "上掌底",
+  "en": ""
+ },
+ {
+  "id": 274,
+  "addr": "80011840",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "肘裏拳",
+  "en": ""
+ },
+ {
+  "id": 275,
+  "addr": "8001184C",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "下裏拳",
+  "en": ""
+ },
+ {
+  "id": 276,
+  "addr": "80011858",
+  "cap": 12,
+  "char": "Shia Chen",
+  "slot": 10,
+  "ja": "弱裏拳",
+  "en": ""
+ },
+ {
+  "id": 277,
+  "addr": "80011864",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "タックル＆アッパー",
+  "en": ""
+ },
+ {
+  "id": 278,
+  "addr": "80011880",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "当て身",
+  "en": ""
+ },
+ {
+  "id": 279,
+  "addr": "8001189C",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "連続宙返り蹴り",
+  "en": ""
+ },
+ {
+  "id": 280,
+  "addr": "800118B8",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "空中乱舞",
+  "en": ""
+ },
+ {
+  "id": 281,
+  "addr": "800118D4",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "キック乱舞",
+  "en": ""
+ },
+ {
+  "id": 282,
+  "addr": "800118F0",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "パンチ乱舞",
+  "en": ""
+ },
+ {
+  "id": 283,
+  "addr": "8001190C",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "連続飛び道具",
+  "en": ""
+ },
+ {
+  "id": 284,
+  "addr": "80011928",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "火柱",
+  "en": ""
+ },
+ {
+  "id": 285,
+  "addr": "80011944",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "上昇宙返り蹴りＣ",
+  "en": ""
+ },
+ {
+  "id": 286,
+  "addr": "80011960",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "上昇宙返り蹴りＢ",
+  "en": ""
+ },
+ {
+  "id": 287,
+  "addr": "8001197C",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "上昇宙返り蹴りＡ",
+  "en": ""
+ },
+ {
+  "id": 288,
+  "addr": "80011998",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "回転しながら突進",
+  "en": ""
+ },
+ {
+  "id": 289,
+  "addr": "800119B4",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "下段飛び道具",
+  "en": ""
+ },
+ {
+  "id": 290,
+  "addr": "800119D0",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "上段飛び道具",
+  "en": ""
+ },
+ {
+  "id": 291,
+  "addr": "800119EC",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "蹴り上げ叩きつけ",
+  "en": ""
+ },
+ {
+  "id": 292,
+  "addr": "80011A08",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "対空蹴り上げ連続攻撃",
+  "en": ""
+ },
+ {
+  "id": 293,
+  "addr": "80011A24",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "蹴り上げストレート",
+  "en": ""
+ },
+ {
+  "id": 294,
+  "addr": "80011A40",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "空中宙返り蹴りＣ",
+  "en": ""
+ },
+ {
+  "id": 295,
+  "addr": "80011A5C",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "空中宙返り蹴りＢ",
+  "en": ""
+ },
+ {
+  "id": 296,
+  "addr": "80011A78",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "空中宙返り蹴りＡ",
+  "en": ""
+ },
+ {
+  "id": 297,
+  "addr": "80011A94",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "角度の付いた蹴りＣ",
+  "en": ""
+ },
+ {
+  "id": 298,
+  "addr": "80011AB0",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "角度の付いた蹴りＢ",
+  "en": ""
+ },
+ {
+  "id": 299,
+  "addr": "80011ACC",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "角度の付いた蹴りＡ",
+  "en": ""
+ },
+ {
+  "id": 300,
+  "addr": "80011AE8",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "突進ストレートＣ",
+  "en": ""
+ },
+ {
+  "id": 301,
+  "addr": "80011B04",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "突進ストレートＢ",
+  "en": ""
+ },
+ {
+  "id": 302,
+  "addr": "80011B20",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "突進ストレートＡ",
+  "en": ""
+ },
+ {
+  "id": 303,
+  "addr": "80011B3C",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "地を這う飛び道具Ｃ",
+  "en": ""
+ },
+ {
+  "id": 304,
+  "addr": "80011B58",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "地を這う飛び道具Ｂ",
+  "en": ""
+ },
+ {
+  "id": 305,
+  "addr": "80011B74",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "地を這う飛び道具Ａ",
+  "en": ""
+ },
+ {
+  "id": 306,
+  "addr": "80011B90",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "ダッシュアッパーＣ",
+  "en": ""
+ },
+ {
+  "id": 307,
+  "addr": "80011BAC",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "ダッシュアッパーＢ",
+  "en": ""
+ },
+ {
+  "id": 308,
+  "addr": "80011BC8",
+  "cap": 28,
+  "char": "Kai Mitnick",
+  "slot": 26,
+  "ja": "ダッシュアッパーＡ",
+  "en": ""
+ },
+ {
+  "id": 309,
+  "addr": "80011BE4",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "下方キック",
+  "en": ""
+ },
+ {
+  "id": 310,
+  "addr": "80011BF0",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "真下蹴り",
+  "en": ""
+ },
+ {
+  "id": 311,
+  "addr": "80011BFC",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ハンマー２",
+  "en": ""
+ },
+ {
+  "id": 312,
+  "addr": "80011C08",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "エルボー",
+  "en": ""
+ },
+ {
+  "id": 313,
+  "addr": "80011C14",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "滑り蹴り",
+  "en": ""
+ },
+ {
+  "id": 314,
+  "addr": "80011C20",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "上蹴り",
+  "en": ""
+ },
+ {
+  "id": 315,
+  "addr": "80011C2C",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "足払い３",
+  "en": ""
+ },
+ {
+  "id": 316,
+  "addr": "80011C38",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "足払い２",
+  "en": ""
+ },
+ {
+  "id": 317,
+  "addr": "80011C44",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "回転蹴り",
+  "en": ""
+ },
+ {
+  "id": 318,
+  "addr": "80011C50",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "すね崩し",
+  "en": ""
+ },
+ {
+  "id": 319,
+  "addr": "80011C5C",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "足払い",
+  "en": ""
+ },
+ {
+  "id": 320,
+  "addr": "80011C68",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "フック２",
+  "en": ""
+ },
+ {
+  "id": 321,
+  "addr": "80011C74",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "タックル",
+  "en": ""
+ },
+ {
+  "id": 322,
+  "addr": "80011C80",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "裏拳２",
+  "en": ""
+ },
+ {
+  "id": 323,
+  "addr": "80011C8C",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "アッパー３",
+  "en": ""
+ },
+ {
+  "id": 324,
+  "addr": "80011C98",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "アッパー２",
+  "en": ""
+ },
+ {
+  "id": 325,
+  "addr": "80011CA4",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "スピンロー",
+  "en": ""
+ },
+ {
+  "id": 326,
+  "addr": "80011CB0",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ミドル３",
+  "en": ""
+ },
+ {
+  "id": 327,
+  "addr": "80011CBC",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ケンカ蹴り",
+  "en": ""
+ },
+ {
+  "id": 328,
+  "addr": "80011CC8",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ミドル２",
+  "en": ""
+ },
+ {
+  "id": 329,
+  "addr": "80011CD4",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ニーキック",
+  "en": ""
+ },
+ {
+  "id": 330,
+  "addr": "80011CE0",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ミドル",
+  "en": ""
+ },
+ {
+  "id": 331,
+  "addr": "80011CEC",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ハンマー",
+  "en": ""
+ },
+ {
+  "id": 332,
+  "addr": "80011CF8",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ストレート",
+  "en": ""
+ },
+ {
+  "id": 333,
+  "addr": "80011D04",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "下方パンチ",
+  "en": ""
+ },
+ {
+  "id": 334,
+  "addr": "80011D10",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ボディー２",
+  "en": ""
+ },
+ {
+  "id": 335,
+  "addr": "80011D1C",
+  "cap": 12,
+  "char": "Kai Mitnick",
+  "slot": 10,
+  "ja": "ボディー",
+  "en": ""
+ },
+ {
+  "id": 336,
+  "addr": "80011D28",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈竜巻アッパー",
+  "en": ""
+ },
+ {
+  "id": 337,
+  "addr": "80011D44",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈裏拳",
+  "en": ""
+ },
+ {
+  "id": 338,
+  "addr": "80011D60",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈ストレート",
+  "en": ""
+ },
+ {
+  "id": 339,
+  "addr": "80011D7C",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈乱舞",
+  "en": ""
+ },
+ {
+  "id": 340,
+  "addr": "80011D98",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈アッパー",
+  "en": ""
+ },
+ {
+  "id": 341,
+  "addr": "80011DB4",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈気合",
+  "en": ""
+ },
+ {
+  "id": 342,
+  "addr": "80011DD0",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈打撃",
+  "en": ""
+ },
+ {
+  "id": 343,
+  "addr": "80011DEC",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "極烈気合弾",
+  "en": ""
+ },
+ {
+  "id": 344,
+  "addr": "80011E08",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "ジャンピング首刈り投げ",
+  "en": ""
+ },
+ {
+  "id": 345,
+  "addr": "80011E24",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "ファイヤースピリッツ",
+  "en": ""
+ },
+ {
+  "id": 346,
+  "addr": "80011E40",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "首刈り投げ",
+  "en": ""
+ },
+ {
+  "id": 347,
+  "addr": "80011E5C",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "カラテキック３",
+  "en": ""
+ },
+ {
+  "id": 348,
+  "addr": "80011E78",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "カラテキック２",
+  "en": ""
+ },
+ {
+  "id": 349,
+  "addr": "80011E94",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "カラテキック１",
+  "en": ""
+ },
+ {
+  "id": 350,
+  "addr": "80011EB0",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "叩きつけ気合弾３",
+  "en": ""
+ },
+ {
+  "id": 351,
+  "addr": "80011ECC",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "叩きつけ気合弾２",
+  "en": ""
+ },
+ {
+  "id": 352,
+  "addr": "80011EE8",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "叩きつけ気合弾１",
+  "en": ""
+ },
+ {
+  "id": 353,
+  "addr": "80011F04",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "空中気合弾",
+  "en": ""
+ },
+ {
+  "id": 354,
+  "addr": "80011F20",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "気合弾２",
+  "en": ""
+ },
+ {
+  "id": 355,
+  "addr": "80011F3C",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "気合弾１",
+  "en": ""
+ },
+ {
+  "id": 356,
+  "addr": "80011F58",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "ストレートキック",
+  "en": ""
+ },
+ {
+  "id": 357,
+  "addr": "80011F74",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "必殺ストレート２",
+  "en": ""
+ },
+ {
+  "id": 358,
+  "addr": "80011F90",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "必殺ストレート１",
+  "en": ""
+ },
+ {
+  "id": 359,
+  "addr": "80011FAC",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "叩き突けアッパー",
+  "en": ""
+ },
+ {
+  "id": 360,
+  "addr": "80011FC8",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "垂直ジャンピングアッパー",
+  "en": ""
+ },
+ {
+  "id": 361,
+  "addr": "80011FE4",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "ジャンピングアッパー",
+  "en": ""
+ },
+ {
+  "id": 362,
+  "addr": "80012000",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "空中回転蹴り３",
+  "en": ""
+ },
+ {
+  "id": 363,
+  "addr": "8001201C",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "空中回転蹴り２",
+  "en": ""
+ },
+ {
+  "id": 364,
+  "addr": "80012038",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "空中回転蹴り１",
+  "en": ""
+ },
+ {
+  "id": 365,
+  "addr": "80012054",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "回転蹴り３",
+  "en": ""
+ },
+ {
+  "id": 366,
+  "addr": "80012070",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "回転蹴り２",
+  "en": ""
+ },
+ {
+  "id": 367,
+  "addr": "8001208C",
+  "cap": 28,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 26,
+  "ja": "回転蹴り１",
+  "en": ""
+ },
+ {
+  "id": 368,
+  "addr": "800120A8",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "急降下蹴り",
+  "en": ""
+ },
+ {
+  "id": 369,
+  "addr": "800120B4",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "下方蹴り",
+  "en": ""
+ },
+ {
+  "id": 370,
+  "addr": "800120C0",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "叩きつけ",
+  "en": ""
+ },
+ {
+  "id": 371,
+  "addr": "800120CC",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "瓦割り",
+  "en": ""
+ },
+ {
+  "id": 372,
+  "addr": "800120D8",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "突き下ろし",
+  "en": ""
+ },
+ {
+  "id": 373,
+  "addr": "800120E4",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "上段突き",
+  "en": ""
+ },
+ {
+  "id": 374,
+  "addr": "800120F0",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "地滑り蹴り",
+  "en": ""
+ },
+ {
+  "id": 375,
+  "addr": "800120FC",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "二段蹴り",
+  "en": ""
+ },
+ {
+  "id": 376,
+  "addr": "80012108",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "強足払い",
+  "en": ""
+ },
+ {
+  "id": 377,
+  "addr": "80012114",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "中足払い",
+  "en": ""
+ },
+ {
+  "id": 378,
+  "addr": "80012120",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "すね蹴り",
+  "en": ""
+ },
+ {
+  "id": 379,
+  "addr": "8001212C",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "中段蹴り",
+  "en": ""
+ },
+ {
+  "id": 380,
+  "addr": "80012138",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "滑り込み",
+  "en": ""
+ },
+ {
+  "id": 381,
+  "addr": "80012144",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "中段キック",
+  "en": ""
+ },
+ {
+  "id": 382,
+  "addr": "80012150",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "下段キック",
+  "en": ""
+ },
+ {
+  "id": 383,
+  "addr": "8001215C",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "フック",
+  "en": ""
+ },
+ {
+  "id": 384,
+  "addr": "80012168",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "チョップ",
+  "en": ""
+ },
+ {
+  "id": 385,
+  "addr": "80012174",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "正拳",
+  "en": ""
+ },
+ {
+  "id": 386,
+  "addr": "80012180",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "下段突き",
+  "en": ""
+ },
+ {
+  "id": 387,
+  "addr": "8001218C",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "ソバット",
+  "en": ""
+ },
+ {
+  "id": 388,
+  "addr": "80012198",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "カカト蹴り",
+  "en": ""
+ },
+ {
+  "id": 389,
+  "addr": "800121A4",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "ネリチャギ",
+  "en": ""
+ },
+ {
+  "id": 390,
+  "addr": "800121B0",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "下段蹴り",
+  "en": ""
+ },
+ {
+  "id": 391,
+  "addr": "800121BC",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "後回し蹴り",
+  "en": ""
+ },
+ {
+  "id": 392,
+  "addr": "800121C8",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "ハイキック",
+  "en": ""
+ },
+ {
+  "id": 393,
+  "addr": "800121D4",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "回し蹴り",
+  "en": ""
+ },
+ {
+  "id": 394,
+  "addr": "800121E0",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "蹴り上げ",
+  "en": ""
+ },
+ {
+  "id": 395,
+  "addr": "800121EC",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "膝蹴り",
+  "en": ""
+ },
+ {
+  "id": 396,
+  "addr": "800121F8",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "ローキック",
+  "en": ""
+ },
+ {
+  "id": 397,
+  "addr": "80012204",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "頭突き",
+  "en": ""
+ },
+ {
+  "id": 398,
+  "addr": "80012210",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "裏拳",
+  "en": ""
+ },
+ {
+  "id": 399,
+  "addr": "8001221C",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "突き",
+  "en": ""
+ },
+ {
+  "id": 400,
+  "addr": "80012228",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "両突き",
+  "en": ""
+ },
+ {
+  "id": 401,
+  "addr": "80012234",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "正拳突き",
+  "en": ""
+ },
+ {
+  "id": 402,
+  "addr": "80012240",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "中段突き",
+  "en": ""
+ },
+ {
+  "id": 403,
+  "addr": "8001224C",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "アッパー",
+  "en": ""
+ },
+ {
+  "id": 404,
+  "addr": "80012258",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "突き上げ",
+  "en": ""
+ },
+ {
+  "id": 405,
+  "addr": "80012264",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "ジャブ",
+  "en": ""
+ },
+ {
+  "id": 406,
+  "addr": "80012270",
+  "cap": 12,
+  "char": "Yatsuzuki Tetsu",
+  "slot": 10,
+  "ja": "肘打ち",
+  "en": ""
+ }
+]
