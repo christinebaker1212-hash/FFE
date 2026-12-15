@@ -58,8 +58,25 @@ Glyph *g* = layer `g & 1` (CLUT selects bits 0–1 or 2–3), cell `g >> 1` (12�
 Glyph = code − 0x20 for single bytes; `224 + (page − 0x19) × 224 + (xx − 0x20)` for 0x19–0x1B pages
 (880 glyphs used). The kanji are ordered by on-reading (悪安暗闇以異違一…).
 
-There is no lower-case Latin in the font (only full-width A–Z); the English build will need a new font
-sheet (see the FF1–3 work for the approach: widen, then insert).
+Width table: nibble per glyph, even glyph = low nibble, odd glyph = high nibble.
+The image block's length word is wrong (half the real size); the game uses width × height.
+
+### English font
+There is no lower-case Latin in the Japanese font. `tools/ff8/font_en.py` builds the English system
+font from `assets/ff8/font_en_sheet.png` (the FF8 PlayStation font ripped by Ultimecia, see
+`CREDITS.md`) by overwriting single-byte slots in root 130 (pixels and widths):
+| Characters | Codes | Replaces |
+|---|---|---|
+| `0`–`9` | 53–5C | ０–９ (kept, the engine may print numbers with them) |
+| `A`–`Z` | CE–E7 | Ａ–Ｚ |
+| `a`–`z` | 20–39 | バ…ぞ |
+| `’` `‘` `;` `#` `$` `_` `[` `]` | 3A–41 | ゼ…ど |
+| space | 5F | full-width space |
+| `! ? … + - = * / % &` | E8–F1 | same marks |
+| `“ ” ( )` | F2–F5 | 「」（） |
+| `· . , : ~ —` | FA–FF | ・．，：～ー |
+`、` and `。` (5D/5E) get the comma and period glyphs. `font_en.encode()` turns English script text
+into bytes (straight quotes become “ ” by position, `'` is ’).
 
 ### Open item: where the per-field (0x1C) kanji bitmaps live
 Each field numbers its own extra kanji from 1C20 (up to 165 in one field, 8,384 field-slots in all).

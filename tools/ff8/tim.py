@@ -12,7 +12,8 @@ def parse(d, o=0):
         cluts = [raw[i:i + w] for i in range(0, w * h, w)]; p += ln
     ln, x, y, w, h = struct.unpack_from('<IHHHH', d, p)
     pix = d[p + 12:p + 12 + w * h * 2]
-    return dict(bpp=bpp, cluts=cluts, w=w, h=h, pix=pix, vram=(x, y), end=p + ln)
+    # the length word is not reliable (the system font's says half the real size): use w*h
+    return dict(bpp=bpp, cluts=cluts, w=w, h=h, pix=pix, vram=(x, y), pixoff=p + 12, end=p + 12 + w * h * 2)
 
 def c15(v):
     r, g, b = v & 31, v >> 5 & 31, v >> 10 & 31
