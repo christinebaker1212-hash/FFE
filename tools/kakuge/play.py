@@ -13,9 +13,12 @@ text file, one command per line:
     save NAME / load NAME   savestate to / from OUTDIR/NAME.state
     dump ADDR LEN NAME      main RAM (hex address and length) to OUTDIR/NAME.bin
     sram NAME               memory card 1 to OUTDIR/NAME.mcr
+    poke ADDR HEX           write bytes (hex string) to main RAM
+    pin ADDR HEX / unpin    write those bytes again every frame (unpin: stop all)
     # comment
 
-Buttons: up down left right cross circle square triangle start select l1 r1 l2 r2.
+Buttons: up down left right cross circle square triangle start select l1 r1 l2 r2;
+prefix 2/ for controller 2 (press 2/circle, press right+2/left).
 """
 import ctypes as C
 import os
@@ -59,6 +62,7 @@ class Core:
         self.pixfmt = 0
         self.frame = None
         self.pressed = set()
+        self.pins = {}
         self._keep = []
         self._cb()
         self.lib.retro_init()
@@ -100,8 +104,8 @@ class Core:
 
         self.cbs = (ENV(env), VIDEO(video), AUDIO(lambda l, r: None),
                     AUDIO_BATCH(lambda d, n: n), POLL(lambda: None),
-                    STATE(lambda port, dev, idx, i: 1 if port == 0 and dev == RETRO_DEVICE_JOYPAD
-                          and i in self.pressed else 0))
+                    STATE(lambda port, dev, idx, i: 1 if dev == RETRO_DEVICE_JOYPAD
+                          and (port, i) in self.pressed else 0))
         self.lib.retro_set_environment(self.cbs[0])
         self.lib.retro_set_video_refresh(self.cbs[1])
         self.lib.retro_set_audio_sample(self.cbs[2])
@@ -114,9 +118,18 @@ class Core:
         if not self.lib.retro_load_game(C.byref(gi)):
             raise RuntimeError('retro_load_game failed')
         self.lib.retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD)
+        self.lib.retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD)
+
+    def ram(self):
+        self.lib.retro_get_memory_data.restype = C.c_void_p
+        return self.lib.retro_get_memory_data(2)
 
     def run(self, n=1):
         for _ in range(n):
+            if self.pins:
+                ram = self.ram()
+                for a, b in self.pins.items():
+                    C.memmove(ram + a, b, len(b))
             self.lib.retro_run()
 
     def shot(self, path):
@@ -152,11 +165,14 @@ def main(core, game, sysdir, script, outdir):
         if op == 'wait':
             c.run(int(w[1]))
         elif op == 'press':
-            c.pressed = {BTN[b] for b in w[1].split('+')}
+            c.pressed = {(1, BTN[b[2:]]) if b.startswith('2/') else (0, BTN[b])
+                         for b in w[1].split('+')}
             c.run(int(w[2]) if len(w) > 2 else 6)
             c.pressed = set()
             c.run(6)
         elif op == 'shot':
+            if c.frame is None:         # straight after load: no frame drawn yet
+                c.run(1)
             c.shot(os.path.join(outdir, w[1] + '.png'))
             print('shot', w[1], flush=True)
         elif op == 'dump':            # dump ADDR LEN NAME: main RAM to OUTDIR/NAME.bin
@@ -164,6 +180,13 @@ def main(core, game, sysdir, script, outdir):
             c.lib.retro_get_memory_data.restype = C.c_void_p
             ram = c.lib.retro_get_memory_data(2)
             open(os.path.join(outdir, w[3] + '.bin'), 'wb').write(C.string_at(ram + a, n))
+        elif op == 'poke':            # poke ADDR HEX: write bytes to main RAM
+            a, b = int(w[1], 16) & 0x1FFFFF, bytes.fromhex(w[2])
+            C.memmove(c.ram() + a, b, len(b))
+        elif op == 'pin':
+            c.pins[int(w[1], 16) & 0x1FFFFF] = bytes.fromhex(w[2])
+        elif op == 'unpin':
+            c.pins = {}
         elif op == 'sram':            # sram NAME: memory card 1 (save RAM) to OUTDIR/NAME.mcr
             c.lib.retro_get_memory_data.restype = C.c_void_p
             c.lib.retro_get_memory_size.restype = C.c_size_t

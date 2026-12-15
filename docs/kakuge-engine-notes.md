@@ -169,3 +169,20 @@ script of `wait`, `press`, `shot`, `save`/`load` (savestates), `dump` (RAM) and
 
 Running the same script on the Japanese and the English image gives
 screenshot pairs to compare. Menus confirm with ○.
+
+`poke ADDR HEX` writes RAM once; `pin ADDR HEX` writes it before every frame
+until `unpin`. A button written `2/circle` is pressed on controller 2 (VS
+Battle needs both pads). Fighter state is in two 0x118-byte structs; the
+health word (100 = full) is at 0x8006A724 for the left fighter and 0x8006A83C
+for the right. With `pin 8006a83c 00000000` every round ends in a K.O. as soon
+as it starts, so a script of `press circle` / `wait 20` / `shot` runs a whole
+story route — every text box, VS card, speech bubble, ending and the staff
+roll — in about 400 shots (two and a half minutes). `pin 8006a724 00000000`
+loses instead, for the continue and game over screens.
+
+Played through this way in both images: all seven story routes to their
+endings and the staff roll, continue / game over, VS Battle (two pads) to the
+result, User Game with an edited match, Options (every value), Memory Card,
+and in the editor every tab, every text-entry prompt, the special actions and
+battle type, the story demo / match editor with Color Adjust, character
+create / delete, and the graphic editor with its palette, grid and menu.

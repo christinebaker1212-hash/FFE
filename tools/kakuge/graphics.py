@@ -318,12 +318,15 @@ def f004_18(c):
     """Story editor, match entry."""
     guide(c)
     tabstrip(c, 0)
-    for box, word in (((137, 40, 168, 55), 'Opponent'), ((25, 57, 55, 71), 'Far BG'),
+    for box, word in (((137, 40, 168, 55), 'Foe'), ((25, 57, 55, 71), 'Far BG'),
                       ((25, 73, 55, 87), 'Near BG'), ((25, 89, 55, 103), 'Color'),
-                      ((57, 89, 87, 103), 'Adjust'), ((89, 57, 159, 71), 'Far BG Motion'),
-                      ((89, 73, 159, 87), 'Infinite Scroll'), ((129, 89, 159, 103), 'Mob'),
+                      ((57, 89, 87, 103), 'Adjust'), ((129, 89, 159, 103), 'Mob'),
                       ((73, 121, 159, 135), 'Recovery after KO')):
         relabel(c, box, word)
+    # these two fill the whole label panel in the proportional font and run
+    # into the value beside it: condensed leaves a gap, as the Japanese has
+    for box, word in (((89, 57, 159, 71), 'Far BG Motion'), ((89, 73, 159, 87), 'Infinite Scroll')):
+        relabel(c, box, word, which='c')
 
 
 @edit(4, 19)
