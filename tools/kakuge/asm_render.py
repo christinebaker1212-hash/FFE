@@ -1,0 +1,194 @@
+"""Replacement for the text renderer at 0x8004767C (same interface).
+
+    v0 = render(a0 = string, a1 = VRAM x, a2 = VRAM y, a3 = width limit in 8-px cells)
+
+Draws one line into the 256x16 4bpp buffer at 0x800B6C58 and uploads it with
+LoadImage (RECT x=a1, y=a2, w=64, h=16), exactly like the original.
+- bytes 0x20-0x7F: proportional Latin font (tables at FONT_W / FONT_BM, see font.py)
+- bytes 0x80-0xFF: Shift-JIS pair through the BIOS font (Krom2RawAdd), 16 px advance
+- 0x01 / 0x02: condensed Latin set on / off (second half of the font tables)
+- 0x10-0x1F: move the pen to x = (byte & 15) * 16 (tab stops for columns)
+- any other byte < 0x20 ends the line (so '\\n' and NUL both stop it)
+Every inked pixel is drawn as colour 1 with a colour-2 shadow one pixel to its
+right, as the original did. Returns the drawn width in pixels.
+"""
+
+ORIG = 0x8004767C
+ORIG_END = 0x80047988   # first byte after the original routine
+
+MEMSET = 0x800463B0
+LOADIMAGE = 0x8005BB08
+KROM = 0x8005C0B0
+BUF = 0x800B6C58
+
+
+def hi(a):
+    return ((a + 0x8000) >> 16) & 0xffff
+
+
+def lo(a):
+    v = a & 0xffff
+    return v - 0x10000 if v & 0x8000 else v
+
+
+def source(font_w, font_bm):
+    return f"""
+.set noreorder
+    addiu $sp, $sp, -0x40
+    sw $s7, 0x38($sp)
+    sw $ra, 0x34($sp)
+    sw $s6, 0x30($sp)
+    sw $s5, 0x2c($sp)
+    sw $s4, 0x28($sp)
+    sw $s3, 0x24($sp)
+    sw $s2, 0x20($sp)
+    sw $s1, 0x1c($sp)
+    sw $s0, 0x18($sp)
+    move $s1, $a0
+    sh $a1, 0x10($sp)
+    sh $a2, 0x12($sp)
+    addiu $v0, $zero, 0x40
+    sh $v0, 0x14($sp)
+    addiu $v0, $zero, 0x10
+    sh $v0, 0x16($sp)
+    sll $s6, $a3, 3
+    lui $s2, {hi(BUF)}
+    addiu $s2, $s2, {lo(BUF)}
+    move $a0, $s2
+    jal {MEMSET}
+    addiu $a1, $zero, 0x880
+    move $s0, $zero
+    move $s7, $zero
+next:
+    slt $v0, $s0, $s6
+    beq $v0, $zero, done
+    nop
+    lbu $v1, 0($s1)
+    nop
+    sltiu $v0, $v1, 0x20
+    bne $v0, $zero, ctrl
+    sltiu $v0, $v1, 0x80
+    beq $v0, $zero, kanji
+    addiu $v1, $v1, -0x20
+    addiu $s1, $s1, 1
+    addu $v1, $v1, $s7
+    lui $t0, {hi(font_w)}
+    addu $t0, $t0, $v1
+    lbu $s5, {lo(font_w)}($t0)
+    sll $t1, $v1, 1
+    addu $t1, $t1, $v1
+    sll $t1, $t1, 2
+    lui $s4, {hi(font_bm)}
+    addiu $s4, $s4, {lo(font_bm)}
+    addu $s4, $s4, $t1
+    addiu $s3, $zero, 12
+    b draw
+    addiu $t9, $zero, 1
+kanji:
+    lbu $a0, 0($s1)
+    lbu $v0, 1($s1)
+    sll $a0, $a0, 8
+    jal {KROM}
+    or $a0, $a0, $v0
+    addiu $s1, $s1, 2
+    move $s4, $v0
+    addiu $s3, $zero, 15
+    addiu $s5, $zero, 16
+    addiu $t9, $zero, 2
+draw:
+    move $t8, $zero
+rowloop:
+    lbu $t0, 0($s4)
+    addiu $t1, $zero, 1
+    beq $t9, $t1, onebyte
+    sll $t0, $t0, 8
+    lbu $t1, 1($s4)
+    nop
+    or $t0, $t0, $t1
+onebyte:
+    addu $s4, $s4, $t9
+    sll $t2, $t8, 7
+    addu $t2, $t2, $s2
+    move $t3, $s0
+    ori $t4, $zero, 0x8000
+bitloop:
+    and $t5, $t0, $t4
+    beq $t5, $zero, skip
+    sltiu $t5, $t3, 255
+    beq $t5, $zero, skip
+    srl $t6, $t3, 1
+    addu $t6, $t6, $t2
+    andi $t7, $t3, 1
+    bne $t7, $zero, odd
+    lbu $t5, 0($t6)
+    ori $t5, $t5, 0x21
+    b skip
+    sb $t5, 0($t6)
+odd:
+    ori $t5, $t5, 0x10
+    sb $t5, 0($t6)
+    lbu $t5, 1($t6)
+    nop
+    ori $t5, $t5, 0x02
+    sb $t5, 1($t6)
+skip:
+    srl $t4, $t4, 1
+    bne $t4, $zero, bitloop
+    addiu $t3, $t3, 1
+    addiu $t8, $t8, 1
+    bne $t8, $s3, rowloop
+    nop
+    b next
+    addu $s0, $s0, $s5
+ctrl:
+    addiu $v0, $zero, 1
+    beq $v1, $v0, cond_on
+    addiu $v0, $zero, 2
+    beq $v1, $v0, cond_off
+    sltiu $v0, $v1, 0x10
+    bne $v0, $zero, done
+    andi $v0, $v1, 15
+    sll $s0, $v0, 4
+    b next
+    addiu $s1, $s1, 1
+cond_on:
+    addiu $s7, $zero, 96
+    b next
+    addiu $s1, $s1, 1
+cond_off:
+    move $s7, $zero
+    b next
+    addiu $s1, $s1, 1
+done:
+    addiu $a0, $sp, 0x10
+    jal {LOADIMAGE}
+    move $a1, $s2
+    lw $v1, 0x56c($gp)
+    move $v0, $s0
+    addiu $v1, $v1, 1
+    sw $v1, 0x56c($gp)
+    lw $ra, 0x34($sp)
+    lw $s6, 0x30($sp)
+    lw $s5, 0x2c($sp)
+    lw $s4, 0x28($sp)
+    lw $s3, 0x24($sp)
+    lw $s2, 0x20($sp)
+    lw $s1, 0x1c($sp)
+    lw $s0, 0x18($sp)
+    lw $s7, 0x38($sp)
+    jr $ra
+    addiu $sp, $sp, 0x40
+"""
+
+
+def assemble(src, addr):
+    import keystone
+    ks = keystone.Ks(keystone.KS_ARCH_MIPS, keystone.KS_MODE_MIPS32 + keystone.KS_MODE_LITTLE_ENDIAN)
+    enc, _ = ks.asm(src, addr)
+    return bytes(enc)
+
+
+def build(font_w, font_bm):
+    code = assemble(source(font_w, font_bm), ORIG)
+    assert ORIG + len(code) <= ORIG_END, hex(len(code))
+    return code
