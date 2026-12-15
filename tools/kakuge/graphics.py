@@ -660,6 +660,72 @@ def f003_12(c):
         c.set(x, y, v)
         c.set((x + 48) % 96, y + 40, v)
 
+
+# --------------------------------------------------------------------------
+# Story title cards (320x160) and their 96x48 thumbnails: 開幕 Opening,
+# 終劇 Finale, 警告 Warning, 完 The End. Brush lettering on each image's own
+# ramp (transparent, dark ... light).
+CARDS = {143: ('Opening', 0.95), 144: ('Finale', 0.95), 145: ('WARNING', 0.72), 146: ('The End', 0.95)}
+CARD_RAMPS = {143: [15, 3, 4, 5, 1], 144: [15, 2, 3, 0], 145: [15, 2, 3, 1], 146: [15, 3, 2, 1],
+              274: [15, 3, 4, 5, 1], 275: [15, 2, 3, 0], 276: [15, 2, 3, 1], 277: [15, 3, 2, 1]}
+_card_cache = {}
+
+
+def card_mask(n, streaks):
+    """The white cards have dry-brush streaks like their originals; the red
+    ones, and every thumbnail, are solid."""
+    import brush
+    key = (n, streaks)
+    if key not in _card_cache:
+        word, sx = CARDS[n]
+        _card_cache[key] = brush.fitted(word, gfx.find_ttf('FreeSerifBoldItalic.ttf'), 300, 124,
+                                        seed=n, sx=sx, streak=0.5 if streaks else 0.0)
+    return _card_cache[key]
+
+
+def _card_edit(n, thumb=None):
+    def fn(c):
+        import brush
+        brush.put(c, card_mask(n, thumb is None and n in (143, 144)), CARD_RAMPS[thumb or n], c.w, c.h)
+    return fn
+
+
+for _n in CARDS:
+    edit(_n, 0)(_card_edit(_n))
+    edit(_n + 131, 0)(_card_edit(_n, _n + 131))
+
+
+@edit(151, 0)
+def f151_00(c):
+    """Continue screen: もう一度チャンスをやろう / 挑戦する / あきらめる. White
+    lettering shading to cyan at the edges, 1px near-black outline. Each line
+    stays inside the original line's bounds (the game cuts them as sprites)."""
+    font = gfx.find_ttf('DejaVuSans-Bold.ttf')
+    ramp = [2, 5, 7, 8, 9, 11, 12, 12]
+    lines = [((14, 8, 241, 32), "I'll give you one more chance"),
+             ((80, 45, 168, 69), 'Try Again'), ((75, 77, 172, 101), 'Give Up')]
+
+    def largest(group):
+        for size in range(20, 9, -1):
+            try:
+                for box, text in group:
+                    probe_fit(box, text, size)
+                return size
+            except ValueError:
+                continue
+        raise ValueError('continue screen text does not fit')
+
+    def probe_fit(box, text, size):
+        from PIL import ImageFont
+        f = ImageFont.truetype(font, size * 4)
+        l, t, r, b = f.getbbox(text)
+        if round((r - l) * 0.9 / 4) > box[2] - box[0] - 2 or round((b - t) / 4) > box[3] - box[1] - 2:
+            raise ValueError
+    sizes = [largest(lines[:1])] + [largest(lines[1:])] * 2
+    for (box, text), size in zip(lines, sizes):
+        c.fill(box[0], box[1], box[2], box[3], 14)
+        c.smooth_text(box, text, font, size, ramp, outline=13, sx=0.9)
+
 if __name__ == '__main__':
     import disc
     if len(sys.argv) < 3:

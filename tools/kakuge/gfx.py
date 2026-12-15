@@ -358,6 +358,42 @@ class Canvas:
             self.set(q[0], q[1], grad[rows[q] * len(grad) // H])
         return mask
 
+    def smooth_text(self, box, s, font_path, size, ramp, outline=None, sx=1.0, align='c'):
+        """Anti-aliased TrueType text: 4x supersampled coverage mapped onto
+        ramp (darkest edge ... solid fill), with an optional 1px outline
+        around every inked pixel. Centred in box (vertically on the cap
+        height and descenders actually drawn). Returns the drawn bbox."""
+        from PIL import Image, ImageDraw, ImageFont
+        S = 4
+        f = ImageFont.truetype(font_path, size * S)
+        im = Image.new('L', (int(f.getlength(s)) + 8 * S, size * S * 2), 0)
+        ImageDraw.Draw(im).text((4 * S, size * S // 2), s, font=f, fill=255)
+        im = im.crop(im.getbbox())
+        w, h = im.size
+        w2, h2 = max(1, round(w * sx / S)), max(1, round(h / S))
+        sm = im.resize((w2 * S, h2 * S), Image.LANCZOS).resize((w2, h2), Image.BOX)
+        x0, y0, x1, y1 = box
+        if w2 > x1 - x0 - (2 if outline is not None else 0) or h2 > y1 - y0 - (2 if outline is not None else 0):
+            raise ValueError('text %r (%dx%d) does not fit %r' % (s, w2, h2, box))
+        ox = {'c': x0 + (x1 - x0 - w2) // 2, 'l': x0 + 1, 'r': x1 - 1 - w2}[align]
+        oy = y0 + (y1 - y0 - h2) // 2
+        px = sm.load()
+        ink = {}
+        for j in range(h2):
+            for i in range(w2):
+                v = px[i, j] / 255
+                if v >= 0.12:
+                    ink[(ox + i, oy + j)] = ramp[min(len(ramp) - 1, int(v * len(ramp)))]
+        if outline is not None:
+            for (x, y) in ink:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        if (x + dx, y + dy) not in ink:
+                            self.set(x + dx, y + dy, outline)
+        for (x, y), v in ink.items():
+            self.set(x, y, v)
+        return (ox, oy, ox + w2, oy + h2)
+
     # --- preview ----------------------------------------------------------
     def image(self, scale=1, bg=(255, 0, 255)):
         from PIL import Image
