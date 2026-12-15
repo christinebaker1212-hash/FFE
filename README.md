@@ -1,4 +1,4 @@
-# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom)
+# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom) and VIII (PlayStation)
 
 A from-scratch English translation of the three Famicom Final Fantasy games,
 done directly from the Japanese ROM text. It does not use any existing human
@@ -10,6 +10,15 @@ ROM images are **not** included and must never be committed. The patches target:
 |---|---|---|
 | Final Fantasy I・II (Japan) | `Final Fantasy I, II (Japan).nes` | `4b22c2c88fc71eacf270ea51ef218944bb4c536a` |
 | Final Fantasy III (Japan) | `Final Fantasy III (Japan).nes` | `c4443fc24625e3c2bb859525eb44b6b3a80e7c35` |
+
+| Game | Disc image (raw MODE2/2352 `.bin`) | SHA-1 |
+|---|---|---|
+| Final Fantasy VIII (Japan) | `Final Fantasy VIII (Japan) (Disc 1).bin` | `4b34ca6e2c62c157d60ab7bf74caf32d19790087` |
+| | `Final Fantasy VIII (Japan) (Disc 2).bin` | `1bef175c6d8ac369a7aefdfca1d1e1889907b6ea` |
+| | `Final Fantasy VIII (Japan) (Disc 3).bin` | `f91ca8ed852d8d095f3c3c0783262e1645a71773` |
+| | `Final Fantasy VIII (Japan) (Disc 4).bin` | `85d20f75c0b06942e67e92a00450d538b66f7d55` |
+
+Disc images are not included either and must never be committed.
 
 ## Translation rules (set by the project owner — binding)
 
@@ -32,6 +41,8 @@ ROM images are **not** included and must never be committed. The patches target:
   - `emu/` — patch + script to build a headless emulator (cynes) with 512KB
     MMC1 support, used to check text in-game
   - `ff3/` — FF III character table and script extractor
+  - `ff8/` — FF VIII (PlayStation): ISO/IMG reader, LZS, TIM, MIPS disassembler,
+    character table and field-text extractor
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

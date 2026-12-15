@@ -5,3 +5,8 @@ roms/
 build/
 __pycache__/
 *.pyc
+# PlayStation disc images (FF8)
+*.bin
+*.cue
+*.img
+*.IMG
