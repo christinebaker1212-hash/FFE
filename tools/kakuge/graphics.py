@@ -738,6 +738,99 @@ def f282_00(c):
         p.save()
 
 
+
+# --------------------------------------------------------------------------
+# Stage backgrounds (8 bpp painted art; see signs.py)
+def _lum(rgb):
+    return sum(rgb) / 3
+
+
+def _is_red(rgb):
+    return rgb[0] > rgb[1] + 60
+
+
+def _is_reddish(rgb):
+    return rgb[0] > rgb[1] + 25 and rgb[0] > rgb[2] + 15
+
+
+def _is_green(rgb):
+    return rgb[1] > rgb[0] + 20 and rgb[1] > rgb[2]
+
+
+# 全クラス合同 学芸会 ("all-class joint school arts show") on the stage of
+# file 043: three white discs with one red brush kanji each in front of a
+# grey strip of black lettering; trees hide parts of the first two discs.
+GAKUGEIKAI = [((146, 98, 27), 'SCHOOL'), ((239.5, 73, 27), 'ARTS'), ((332.5, 96, 27), 'SHOW')]
+STRIP_043 = [((143, 48, 211, 67), 'ALL-CLASS'), ((266, 49, 314, 69), 'JOINT')]
+
+
+def school_banner(c, discs=GAKUGEIKAI, strip=STRIP_043, scale=1.0):
+    import signs
+    p = signs.Painter(c)
+    bold = gfx.find_ttf('Inter-ExtraBold.otf')
+    black = gfx.find_ttf('Inter-Black.otf')
+    # the grey strip: dark lettering out, black lettering in
+    for (x0, y0, x1, y1), word in strip:
+        box = [(x, y) for y in range(y0, y1) for x in range(x0, x1) if p.opaque(x, y)]
+        dark = {q for q in box if _lum(p.rgb(*q)) < 150}
+        holes = {q for q in signs.dilate(dark) if x0 <= q[0] < x1 and y0 <= q[1] < y1
+                 and _lum(p.rgb(*q)) < 190} | dark
+        p.inpaint(holes, box, deg=2, seed=x0)
+        p.text(word, bold, round(13 * scale), ((x0 + x1) / 2, (y0 + y1) / 2 + 0.5),
+               (20, 16, 28), sx=0.86, max_w=x1 - x0 - 3, max_h=y1 - y0 - 3)
+    # the discs: red kanji out, red English in (in front of the strip, behind
+    # the trees). One letter height for all three, the largest at which
+    # SCHOOL fits condensed; the shorter words are condensed less.
+    def width(w, size, sx):
+        return signs.Painter.render(w, black, size, sx, rim=1, rim_w=0.7)[0].shape[1]
+    # the part of each disc the trees leave visible, across the letter band
+    vis = []
+    for (cx, cy, r), _ in discs:
+        cx, cy, r = cx * scale, cy * scale, r * scale
+        xs = [x for (x, y) in signs.disc_pixels(cx, cy, r - 2.5) if abs(y - cy) <= 7
+              and p.opaque(x, y) and not _is_green(p.rgb(x, y))]
+        vis.append(((min(xs) + max(xs) + 1) / 2, max(xs) - min(xs) + 1))
+    room = [w - 4 for _, w in vis]
+    size = 40
+    while any(width(w, size, 0.62) > m for (_, w), m in zip(discs, room)):
+        size -= 1
+    for k, ((cx, cy, r), word) in enumerate(discs):
+        cx, cy, r = cx * scale, cy * scale, r * scale
+        sx = 0.62
+        while sx < 0.9 and width(word, size, sx + 0.04) <= room[k] - 6:
+            sx += 0.04
+        area = [q for q in signs.disc_pixels(cx, cy, r - 1) if p.opaque(*q)]
+        red = {q for q in signs.disc_pixels(cx, cy, r + 2) if p.opaque(*q) and _is_reddish(p.rgb(*q))}
+        inner = set(signs.disc_pixels(cx, cy, r - 3))
+        holes = red | {q for q in signs.dilate(red, 2) if q in inner and p.opaque(*q)
+                       and not _is_green(p.rgb(*q)) and _lum(p.rgb(*q)) < 215}
+        samples = [q for q in area if q not in holes and not _is_green(p.rgb(*q))
+                   and _lum(p.rgb(*q)) >= 140]
+        p.inpaint(holes, samples, deg=2, seed=k + 7, grain=0.5)
+        ok = set(signs.disc_pixels(cx, cy, r - 2.5))
+        p.text(word, black, size, (vis[k][0], cy + 0.5), ((214, 28, 4), (168, 0, 0)),
+               rim=(118, 10, 4), rim_w=0.7, sx=sx, rough=0.18, seed=k,
+               allowed=lambda x, y: (x, y) in ok and not _is_green(p.rgb(x, y)),
+               max_w=room[k], max_h=2 * r - 8)
+
+
+@edit(43, 0)
+def f043_00(c):
+    school_banner(c)
+
+
+def follow_stage(thumb, f, edit_fn, scale, origin):
+    import signs
+    before, after = original_canvas(f, 0), original_canvas(f, 0)
+    edit_fn(after)
+    signs.follow(thumb, before, after, scale, origin)
+
+
+@edit(213, 0)          # stage-select thumbnail of 043
+def f213_00(c):
+    follow_stage(c, 43, school_banner, (0.3, 0.3), (88.25, 7.75))
+
+
 if __name__ == '__main__':
     import disc
     if len(sys.argv) < 3:
