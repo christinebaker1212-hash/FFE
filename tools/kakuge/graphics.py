@@ -64,48 +64,74 @@ SLOTS = [(17, 57), (59, 123), (127, 175), (176, 207), (208, 231), (232, 255), (2
 TAB_Y0, TAB_Y1 = 17, 30
 
 
-def _badge_cols(c, x0, x1, colors):
-    cols = [x for x in range(x0, x1)
-            if sum(c.get(x, y) in colors for y in range(TAB_Y0 + 1, TAB_Y1 - 1)) >= 6]
-    return (min(cols), max(cols) + 1) if cols else None
+def _badge_cols(c, x0, x1, colors, face=2):
+    """Columns of the badge at the right end of a tab label (circled digit or
+    野). The badge part of a tab has its own face colour (6 on inactive tabs,
+    12 on the active one) where the label part has `face` (2, or 5 on the
+    active tab); each column is
+    classed by the face colour around its glyph pixels, and the badge is the
+    run of badge-coloured columns that reaches the right end."""
+    faces = []
+    for x in range(x0, x1):
+        n_b = sum(c.get(x, y) in colors for y in range(TAB_Y0, TAB_Y1))
+        n_l = sum(c.get(x, y) == face for y in range(TAB_Y0, TAB_Y1))
+        faces.append('b' if n_b > n_l else ('l' if n_l > n_b else None))
+    for i in range(1, len(faces)):
+        if faces[i] is None:
+            faces[i] = faces[i - 1]
+    last = max((i for i, f in enumerate(faces) if f == 'b'), default=None)
+    if last is None:
+        return None
+    first = last
+    while first > 1 and faces[first - 1] == 'b':
+        first -= 1
+    return (x0 + first, x0 + last + 1)
 
 
 def tabstrip(c, active):
+    """Inactive tabs: green lettering outlined in dark green on the teal
+    face (colour 2), as drawn; the active tab: white with a shadow."""
     for slot, (x0, x1) in enumerate(SLOTS):
         tab = (active - 1 + slot) % 8
         label = TABS[tab]
         if slot == 0:
-            bg, fg, sh, inner = 2, 10, 1, (x0 + 2, x1 - 1)
+            bg, fg, sh, ol, inner = 2, 10, None, 1, (x0 + 2, x1 - 1)
         elif slot == 1:
-            bg, fg, sh, inner = 2, 14, 5, (x0 + 3, x1 - 3)
+            bg, fg, sh, ol, inner = 2, 14, 5, None, (x0 + 3, x1 - 3)
         else:
-            bg, fg, sh, inner = 1, 10, None, (x0, x1 - 5)
+            bg, fg, sh, ol, inner = 2, 10, None, 1, (x0 + 1, x1 - 5)
         badge = None
         if tab >= 4 and slot >= 1:
-            badge = _badge_cols(c, inner[0], inner[1], {12} if slot == 1 else {6})
+            badge = _badge_cols(c, inner[0], inner[1], {12} if slot == 1 else {6},
+                                5 if slot == 1 else 2)
         tx1 = badge[0] - 1 if badge else inner[1]
         if badge and tab == 7:
-            # the 野 (Yarou) badge becomes a Y
+            # the 野 (Yarou) badge becomes a Y in the same style
             bx0, bx1 = badge
-            bb = 12 if slot == 1 else 6
-            ink = 11 if slot == 1 else 10
-            c.fill(bx0 + 1, TAB_Y0 + 1, bx1 - 1, TAB_Y1 - 1, bb)
-            c.text_in((bx0, TAB_Y0, bx1, TAB_Y1), 'Y', ink, None if slot != 1 else 2)
+            if slot == 1:
+                c.fill(bx0 + 1, TAB_Y0 + 1, bx1 - 1, TAB_Y1 - 1, 12)
+                c.text_in((bx0, TAB_Y0, bx1, TAB_Y1), 'Y', 11, 2)
+            else:
+                c.replace(bx0, TAB_Y0, bx1 - 2, TAB_Y1, {1, 10}, 6)
+                c.text_in((bx0, TAB_Y0, bx1 - 2, TAB_Y1), 'Y', 10, outline=1)
         if tx1 - inner[0] < 3:
             continue
         c.fill(inner[0], TAB_Y0, tx1, TAB_Y1, bg)
+        room = tx1 - inner[0] - (2 if ol is not None else 0)
         w = gfx.text_width(label, 'p')
         which = 'p'
-        if w > tx1 - inner[0] - 1:
+        if w > room:
             which = 'c'
             w = gfx.text_width(label, 'c')
+        pad = 1 if ol is not None else 0
         if slot == 0:
-            x = inner[0] + 1 if w <= tx1 - inner[0] else tx1 - w   # left part shows
-        elif slot == 1 or (slot == 2 and not badge):
-            x = inner[0] + (tx1 - inner[0] - w) // 2
+            x = inner[0] + pad if w <= room else tx1 - pad - w       # left part shows
+        elif slot == 1 or w <= room:
+            x = inner[0] + pad + (room - w) // 2
         else:
-            x = tx1 - w - 1                                         # right part shows
-        c.text(x, TAB_Y0 + 2, label, fg, sh, which, clip=(inner[0], TAB_Y0, tx1, TAB_Y1))
+            x = tx1 - pad - w                                         # right part shows
+        c.text(x, TAB_Y0 + 2, label, fg, sh, which, outline=ol,
+               clip=(inner[0], TAB_Y0, tx1, TAB_Y1))
 
 
 @edit(4, 0)
