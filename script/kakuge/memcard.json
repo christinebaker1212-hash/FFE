@@ -4,426 +4,426 @@
   "addr": "80012BBC",
   "cap": 24,
   "ja": "　　ゲストキャラロード",
-  "en": ""
+  "en": "  Guest Character Load"
  },
  {
   "id": 1,
   "addr": "80012BD4",
   "cap": 32,
   "ja": "　読み込むメモリーカード差込口",
-  "en": ""
+  "en": " Please select the Memory Card"
  },
  {
   "id": 2,
   "addr": "80012BF4",
   "cap": 20,
   "ja": "　を選んで下さい",
-  "en": ""
+  "en": " slot to load from"
  },
  {
   "id": 3,
   "addr": "80012C08",
   "cap": 28,
   "ja": "　　メモリーカード差込口１",
-  "en": ""
+  "en": "  Memory Card Slot 1"
  },
  {
   "id": 4,
   "addr": "80012C24",
   "cap": 28,
   "ja": "　　メモリーカード差込口２",
-  "en": ""
+  "en": "  Memory Card Slot 2"
  },
  {
   "id": 5,
   "addr": "80012C40",
   "cap": 12,
   "ja": "　　戻る",
-  "en": ""
+  "en": "  Back"
  },
  {
   "id": 6,
   "addr": "80012C4C",
   "cap": 28,
   "ja": "メモリーカードチェック中",
-  "en": ""
+  "en": "Checking Memory Card"
  },
  {
   "id": 7,
   "addr": "80012C68",
   "cap": 28,
   "ja": "メモリーカード差込口１に",
-  "en": ""
+  "en": "In Memory Card Slot 1,"
  },
  {
   "id": 8,
   "addr": "80012C84",
   "cap": 28,
   "ja": "メモリーカード差込口２に",
-  "en": ""
+  "en": "In Memory Card Slot 2,"
  },
  {
   "id": 9,
   "addr": "80012CA0",
   "cap": 32,
   "ja": "メモリーカードが見つかりません",
-  "en": ""
+  "en": "no Memory Card was found"
  },
  {
   "id": 10,
   "addr": "80012CC0",
   "cap": 24,
   "ja": "メモリーカード不良です",
-  "en": ""
+  "en": "The Memory Card is faulty"
  },
  {
   "id": 11,
   "addr": "80012CD8",
   "cap": 28,
   "ja": "フォーマットされていない",
-  "en": ""
+  "en": "This is an unformatted"
  },
  {
   "id": 12,
   "addr": "80012CF4",
   "cap": 20,
   "ja": "メモリーカードです",
-  "en": ""
+  "en": "Memory Card"
  },
  {
   "id": 13,
   "addr": "80012D08",
   "cap": 32,
   "ja": "データ読み込み中です。メモリー",
-  "en": ""
+  "en": "Loading data. Do not remove"
  },
  {
   "id": 14,
   "addr": "80012D28",
   "cap": 32,
   "ja": "カードを抜き差ししないで下さい",
-  "en": ""
+  "en": "or insert the Memory Card"
  },
  {
   "id": 15,
   "addr": "80012D48",
   "cap": 24,
   "ja": "データを読み込みました",
-  "en": ""
+  "en": "Data loaded"
  },
  {
   "id": 16,
   "addr": "80012D60",
   "cap": 32,
   "ja": "メモリーカードが外されました",
-  "en": ""
+  "en": "The Memory Card was removed"
  },
  {
   "id": 17,
   "addr": "80012D80",
   "cap": 12,
   "ja": "通信エラー",
-  "en": ""
+  "en": "Communication error"
  },
  {
   "id": 18,
   "addr": "80012D8C",
   "cap": 32,
   "ja": "メモリーカードが交換されました",
-  "en": ""
+  "en": "The Memory Card was changed"
  },
  {
   "id": 19,
   "addr": "80012DAC",
   "cap": 28,
   "ja": "「格ゲー野郎」のデータが",
-  "en": ""
+  "en": "No \"Kakuge Yarou\" data"
  },
  {
   "id": 20,
   "addr": "80012DC8",
   "cap": 24,
   "ja": "見つかりませんでした",
-  "en": ""
+  "en": "was found"
  },
  {
   "id": 21,
   "addr": "80012DE0",
   "cap": 20,
   "ja": "作成者【%16s】の",
-  "en": ""
+  "en": "Creator \"%16s\":"
  },
  {
   "id": 22,
   "addr": "80012DF4",
   "cap": 28,
   "ja": "データを読み込みますか？",
-  "en": ""
+  "en": "Load this data?"
  },
  {
   "id": 23,
   "addr": "80012E10",
   "cap": 12,
   "ja": "　　　はい",
-  "en": ""
+  "en": "   Yes"
  },
  {
   "id": 24,
   "addr": "80012E1C",
   "cap": 16,
   "ja": "　　　いいえ",
-  "en": ""
+  "en": "   No"
  },
  {
   "id": 25,
   "addr": "80012E50",
   "cap": 20,
   "ja": "メモリーカードの",
-  "en": ""
+  "en": "The data on the"
  },
  {
   "id": 26,
   "addr": "80012E64",
   "cap": 24,
   "ja": "データが壊れています",
-  "en": ""
+  "en": "Memory Card is corrupted"
  },
  {
   "id": 27,
   "addr": "80012E7C",
   "cap": 16,
   "ja": "　　　戻る",
-  "en": ""
+  "en": "   Back"
  },
  {
   "id": 28,
   "addr": "80013F2C",
   "cap": 24,
   "ja": "タイトル画面に戻ります",
-  "en": ""
+  "en": "Returns to the title screen"
  },
  {
   "id": 29,
   "addr": "80013F44",
   "cap": 44,
   "ja": "メモリーカードにゲームデータを書き込みます",
-  "en": ""
+  "en": "Writes the game data to the Memory Card"
  },
  {
   "id": 30,
   "addr": "80013F70",
   "cap": 48,
   "ja": "メモリーカードからゲームデータを読み込みます",
-  "en": ""
+  "en": "Loads the game data from the Memory Card"
  },
  {
   "id": 31,
   "addr": "80013FA0",
   "cap": 56,
   "ja": "メモリーカード差込口１にメモリーカードが見つかりません",
-  "en": ""
+  "en": "No Memory Card was found in Memory Card Slot 1"
  },
  {
   "id": 32,
   "addr": "80013FD8",
   "cap": 56,
   "ja": "編集中の【%16s】が消えてしまいますが、よろしいですか？",
-  "en": ""
+  "en": "\"%16s\", which is being edited, will be lost. Is that all right?"
  },
  {
   "id": 33,
   "addr": "80014010",
   "cap": 16,
   "ja": "取りやめました",
-  "en": ""
+  "en": "Cancelled"
  },
  {
   "id": 34,
   "addr": "80014020",
   "cap": 88,
   "ja": "メモリーカードロード　　　　　　メモリーカード差込口１にメモリーカードを入れて下さい",
-  "en": ""
+  "en": "Memory Card Load\nPlease insert a Memory Card in Memory Card Slot 1"
  },
  {
   "id": 35,
   "addr": "80014078",
   "cap": 28,
   "ja": "メモリーカードチェック中",
-  "en": ""
+  "en": "Checking Memory Card"
  },
  {
   "id": 36,
   "addr": "80014094",
   "cap": 24,
   "ja": "メモリーカード不良です",
-  "en": ""
+  "en": "The Memory Card is faulty"
  },
  {
   "id": 37,
   "addr": "800140AC",
   "cap": 44,
   "ja": "フォーマットされていないメモリーカードです",
-  "en": ""
+  "en": "This is an unformatted Memory Card"
  },
  {
   "id": 38,
   "addr": "800140D8",
   "cap": 72,
   "ja": "データ読み込み中です　　　　　　メモリーカードを抜き差ししないで下さい",
-  "en": ""
+  "en": "Loading data\nDo not remove or insert the Memory Card"
  },
  {
   "id": 39,
   "addr": "80014120",
   "cap": 24,
   "ja": "データを読み込みました",
-  "en": ""
+  "en": "Data loaded"
  },
  {
   "id": 40,
   "addr": "80014138",
   "cap": 32,
   "ja": "メモリーカードが外されました",
-  "en": ""
+  "en": "The Memory Card was removed"
  },
  {
   "id": 41,
   "addr": "80014158",
   "cap": 12,
   "ja": "通信エラー",
-  "en": ""
+  "en": "Communication error"
  },
  {
   "id": 42,
   "addr": "80014164",
   "cap": 32,
   "ja": "メモリーカードが交換されました",
-  "en": ""
+  "en": "The Memory Card was changed"
  },
  {
   "id": 43,
   "addr": "80014184",
   "cap": 48,
   "ja": "「格ゲー野郎」のデータが見つかりませんでした",
-  "en": ""
+  "en": "No \"Kakuge Yarou\" data was found"
  },
  {
   "id": 44,
   "addr": "800141B4",
   "cap": 44,
   "ja": "作成者【%16s】のデータを読み込みますか？",
-  "en": ""
+  "en": "Load the data by creator \"%16s\"?"
  },
  {
   "id": 45,
   "addr": "80014204",
   "cap": 40,
   "ja": "メモリーカードのデータが壊れています",
-  "en": ""
+  "en": "The data on the Memory Card is corrupted"
  },
  {
   "id": 46,
   "addr": "8001422C",
   "cap": 88,
   "ja": "メモリーカードセーブ　　　　　　メモリーカード差込口１にメモリーカードを入れて下さい",
-  "en": ""
+  "en": "Memory Card Save\nPlease insert a Memory Card in Memory Card Slot 1"
  },
  {
   "id": 47,
   "addr": "80014284",
   "cap": 28,
   "ja": "ゲームは作られていません",
-  "en": ""
+  "en": "No game has been made"
  },
  {
   "id": 48,
   "addr": "800142A0",
   "cap": 56,
   "ja": "８ブロックのファイルを新規作成してもよろしいですか？",
-  "en": ""
+  "en": "Is it all right to create a new 8-block file?"
  },
  {
   "id": 49,
   "addr": "800142D8",
   "cap": 16,
   "ja": "取りやめます",
-  "en": ""
+  "en": "Cancelling"
  },
  {
   "id": 50,
   "addr": "800142E8",
   "cap": 44,
   "ja": "メモリーカードがフォーマットされていません",
-  "en": ""
+  "en": "The Memory Card is not formatted"
  },
  {
   "id": 51,
   "addr": "80014314",
   "cap": 52,
   "ja": "メモリーカードをフォーマットしてもよろしいですか？",
-  "en": ""
+  "en": "Is it all right to format the Memory Card?"
  },
  {
   "id": 52,
   "addr": "80014348",
   "cap": 44,
   "ja": "フォーマット済みです。作業をとりやめました",
-  "en": ""
+  "en": "Already formatted. The operation was cancelled"
  },
  {
   "id": 53,
   "addr": "80014374",
   "cap": 72,
   "ja": "フォーマット中です　　　　　　　メモリーカードを抜き差ししないで下さい",
-  "en": ""
+  "en": "Formatting\nDo not remove or insert the Memory Card"
  },
  {
   "id": 54,
   "addr": "800143BC",
   "cap": 52,
   "ja": "空きブロックが不足しています　　８ブロック必要です",
-  "en": ""
+  "en": "Not enough free blocks\n8 blocks are needed"
  },
  {
   "id": 55,
   "addr": "800143F0",
   "cap": 56,
   "ja": "作成者【%16s】のデータに上書きしてもよろしいですか？",
-  "en": ""
+  "en": "Is it all right to overwrite the data by creator \"%16s\"?"
  },
  {
   "id": 56,
   "addr": "80014428",
   "cap": 72,
   "ja": "データ書き込み中です　　　　　　メモリーカードを抜き差ししないで下さい",
-  "en": ""
+  "en": "Writing data\nDo not remove or insert the Memory Card"
  },
  {
   "id": 57,
   "addr": "80014470",
   "cap": 28,
   "ja": "格ゲー野郎　　作者【%16s】",
-  "en": ""
+  "en": "Kakuge Yarou  Creator \"%16s\""
  },
  {
   "id": 58,
   "addr": "800144AC",
   "cap": 24,
   "ja": "データを書き込みました",
-  "en": ""
+  "en": "Data written"
  },
  {
   "id": 59,
   "addr": "800144C4",
   "cap": 56,
   "ja": "メモリーカードが外されました　　セーブしなおして下さい",
-  "en": ""
+  "en": "The Memory Card was removed\nPlease save again"
  },
  {
   "id": 60,
   "addr": "800144FC",
   "cap": 56,
   "ja": "メモリーカードが交換されました　セーブしなおして下さい",
-  "en": ""
+  "en": "The Memory Card was changed\nPlease save again"
  }
 ]

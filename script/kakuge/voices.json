@@ -4,139 +4,139 @@
   "addr": "8001250C",
   "cap": 20,
   "ja": "ハイジョカンリョウ",
-  "en": ""
+  "en": "ELIMINATION COMPLETE"
  },
  {
   "id": 1,
   "addr": "80012520",
   "cap": 20,
   "ja": "ターゲットホソク",
-  "en": ""
+  "en": "TARGET ACQUIRED"
  },
  {
   "id": 2,
   "addr": "80012534",
   "cap": 16,
   "ja": "セントウカイシ",
-  "en": ""
+  "en": "COMMENCING COMBAT"
  },
  {
   "id": 3,
   "addr": "80012544",
   "cap": 16,
   "ja": "ガーッハッハッ",
-  "en": ""
+  "en": "Gwaah-hah-hah!"
  },
  {
   "id": 4,
   "addr": "80012554",
   "cap": 20,
   "ja": "おわりじゃあああ",
-  "en": ""
+  "en": "It's ooooover!"
  },
  {
   "id": 5,
   "addr": "80012568",
   "cap": 28,
   "ja": "どれ、いっちょもんでやるか",
-  "en": ""
+  "en": "Well now, guess I'll knock you around a bit."
  },
  {
   "id": 6,
   "addr": "80012584",
   "cap": 12,
   "ja": "ピース！",
-  "en": ""
+  "en": "Peace!"
  },
  {
   "id": 7,
   "addr": "80012590",
   "cap": 16,
   "ja": "いくわよぉ！！",
-  "en": ""
+  "en": "Here I come!!"
  },
  {
   "id": 8,
   "addr": "800125A0",
   "cap": 12,
   "ja": "よしっ！",
-  "en": ""
+  "en": "All right!"
  },
  {
   "id": 9,
   "addr": "800125AC",
   "cap": 16,
   "ja": "らっくしょお！",
-  "en": ""
+  "en": "Piece of cake!"
  },
  {
   "id": 10,
   "addr": "800125BC",
   "cap": 28,
   "ja": "ぐううう、どっかぁ～ん！！",
-  "en": ""
+  "en": "Grrrr, kaboooom!!"
  },
  {
   "id": 11,
   "addr": "800125D8",
   "cap": 20,
   "ja": "おいっちに、さんし",
-  "en": ""
+  "en": "Hup-two, three-four"
  },
  {
   "id": 12,
   "addr": "800125EC",
   "cap": 16,
   "ja": "ふうう・・・・",
-  "en": ""
+  "en": "Phew...."
  },
  {
   "id": 13,
   "addr": "800125FC",
   "cap": 12,
   "ja": "とどめよ！",
-  "en": ""
+  "en": "This is the end of you!"
  },
  {
   "id": 14,
   "addr": "80012608",
   "cap": 16,
   "ja": "覚悟は出来て？",
-  "en": ""
+  "en": "Are you prepared?"
  },
  {
   "id": 15,
   "addr": "80012618",
   "cap": 20,
   "ja": "相手にならないぜ！",
-  "en": ""
+  "en": "You're no match for me!"
  },
  {
   "id": 16,
   "addr": "8001262C",
   "cap": 20,
   "ja": "いけええええぇ！！",
-  "en": ""
+  "en": "Gooooo!!"
  },
  {
   "id": 17,
   "addr": "80012640",
   "cap": 12,
   "ja": "俺は強いぜ",
-  "en": ""
+  "en": "I'm strong"
  },
  {
   "id": 18,
   "addr": "8001264C",
   "cap": 16,
   "ja": "うっしゃあ！",
-  "en": ""
+  "en": "Yeaaah!"
  },
  {
   "id": 19,
   "addr": "8001265C",
   "cap": 20,
   "ja": "これでもくらえぇ！",
-  "en": ""
+  "en": "Eat thiiis!"
  }
 ]

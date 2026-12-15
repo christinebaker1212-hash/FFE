@@ -4,97 +4,97 @@
   "addr": "80010038",
   "cap": 28,
   "ja": "潜在能力未知数のロボット",
-  "en": ""
+  "en": "A robot of unknown potential"
  },
  {
   "id": 1,
   "addr": "80010054",
   "cap": 16,
   "ja": "Ｌ・ＢＩＳＳ",
-  "en": ""
+  "en": "L-BISS"
  },
  {
   "id": 2,
   "addr": "80010064",
   "cap": 24,
   "ja": "パワフルなプロレスラー",
-  "en": ""
+  "en": "A powerful pro wrestler"
  },
  {
   "id": 3,
   "addr": "8001007C",
   "cap": 20,
   "ja": "バッテリー・工藤",
-  "en": ""
+  "en": "Battery Kudo"
  },
  {
   "id": 4,
   "addr": "80010090",
   "cap": 24,
   "ja": "格闘技に精通した女の子",
-  "en": ""
+  "en": "A girl well versed in martial arts"
  },
  {
   "id": 5,
   "addr": "800100A8",
   "cap": 12,
   "ja": "奥田　圭",
-  "en": ""
+  "en": "Okuda Kei"
  },
  {
   "id": 6,
   "addr": "800100B4",
   "cap": 36,
   "ja": "スピードと意表をついた攻撃が得意",
-  "en": ""
+  "en": "Good at speed and surprise attacks"
  },
  {
   "id": 7,
   "addr": "800100D8",
   "cap": 12,
   "ja": "鴫原　愛",
-  "en": ""
+  "en": "Shigihara Ai"
  },
  {
   "id": 8,
   "addr": "800100E4",
   "cap": 36,
   "ja": "流れるような攻撃で相手を魅了する",
-  "en": ""
+  "en": "Captivates opponents with flowing attacks"
  },
  {
   "id": 9,
   "addr": "80010108",
   "cap": 16,
   "ja": "シア・チェン",
-  "en": ""
+  "en": "Shia Chen"
  },
  {
   "id": 10,
   "addr": "80010118",
   "cap": 36,
   "ja": "ワイルドなファイティングスタイル",
-  "en": ""
+  "en": "A wild fighting style"
  },
  {
   "id": 11,
   "addr": "8001013C",
   "cap": 20,
   "ja": "カイ・ミトニック",
-  "en": ""
+  "en": "Kai Mitnick"
  },
  {
   "id": 12,
   "addr": "80010150",
   "cap": 28,
   "ja": "極烈流空手の道を突き進む",
-  "en": ""
+  "en": "Charging down the path of Kyokuretsu-style karate"
  },
  {
   "id": 13,
   "addr": "8001016C",
   "cap": 12,
   "ja": "矢都築　轍",
-  "en": ""
+  "en": "Yatsuzuki Tetsu"
  }
 ]
