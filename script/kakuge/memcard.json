@@ -242,7 +242,7 @@
   "addr": "80014020",
   "cap": 88,
   "ja": "メモリーカードロード　　　　　　メモリーカード差込口１にメモリーカードを入れて下さい",
-  "en": "Memory Card Load\nPlease insert a Memory Card in Memory Card Slot 1"
+  "en": "Memory Card Load\nPlease insert a Memory Card in\nMemory Card Slot 1"
  },
  {
   "id": 35,
@@ -326,7 +326,7 @@
   "addr": "8001422C",
   "cap": 88,
   "ja": "メモリーカードセーブ　　　　　　メモリーカード差込口１にメモリーカードを入れて下さい",
-  "en": "Memory Card Save\nPlease insert a Memory Card in Memory Card Slot 1"
+  "en": "Memory Card Save\nPlease insert a Memory Card in\nMemory Card Slot 1"
  },
  {
   "id": 47,

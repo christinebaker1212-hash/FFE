@@ -4,9 +4,10 @@
 
 Draws one line into the 256x16 4bpp buffer at 0x800B6C58 and uploads it with
 LoadImage (RECT x=a1, y=a2, w=64, h=16), exactly like the original.
-- bytes 0x20-0x7F: proportional Latin font (tables at FONT_W / FONT_BM, see font.py)
+- bytes 0x20-0x7F: proportional Latin font; a font set is widths[96] followed by
+  bitmaps[96*12] (see font.blob); FONT_N is the normal set, FONT_C the condensed one
 - bytes 0x80-0xFF: Shift-JIS pair through the BIOS font (Krom2RawAdd), 16 px advance
-- 0x01 / 0x02: condensed Latin set on / off (second half of the font tables)
+- 0x01 / 0x02: condensed Latin set on / off
 - 0x10-0x1F: move the pen to x = (byte & 15) * 16 (tab stops for columns)
 - any other byte < 0x20 ends the line (so '\\n' and NUL both stop it)
 Every inked pixel is drawn as colour 1 with a colour-2 shadow one pixel to its
@@ -31,7 +32,7 @@ def lo(a):
     return v - 0x10000 if v & 0x8000 else v
 
 
-def source(font_w, font_bm):
+def source(font_n, font_c):
     return f"""
 .set noreorder
     addiu $sp, $sp, -0x40
@@ -58,7 +59,8 @@ def source(font_w, font_bm):
     jal {MEMSET}
     addiu $a1, $zero, 0x880
     move $s0, $zero
-    move $s7, $zero
+    lui $s7, {hi(font_n)}
+    addiu $s7, $s7, {lo(font_n)}
 next:
     slt $v0, $s0, $s6
     beq $v0, $zero, done
@@ -71,16 +73,13 @@ next:
     beq $v0, $zero, kanji
     addiu $v1, $v1, -0x20
     addiu $s1, $s1, 1
-    addu $v1, $v1, $s7
-    lui $t0, {hi(font_w)}
-    addu $t0, $t0, $v1
-    lbu $s5, {lo(font_w)}($t0)
+    addu $t0, $s7, $v1
+    lbu $s5, 0($t0)
     sll $t1, $v1, 1
     addu $t1, $t1, $v1
     sll $t1, $t1, 2
-    lui $s4, {hi(font_bm)}
-    addiu $s4, $s4, {lo(font_bm)}
-    addu $s4, $s4, $t1
+    addu $s4, $s7, $t1
+    addiu $s4, $s4, 96
     addiu $s3, $zero, 12
     b draw
     addiu $t9, $zero, 1
@@ -141,6 +140,7 @@ skip:
     b next
     addu $s0, $s0, $s5
 ctrl:
+    addiu $s1, $s1, 1
     addiu $v0, $zero, 1
     beq $v1, $v0, cond_on
     addiu $v0, $zero, 2
@@ -148,17 +148,16 @@ ctrl:
     sltiu $v0, $v1, 0x10
     bne $v0, $zero, done
     andi $v0, $v1, 15
+    b next
     sll $s0, $v0, 4
-    b next
-    addiu $s1, $s1, 1
 cond_on:
-    addiu $s7, $zero, 96
+    lui $s7, {hi(font_c)}
     b next
-    addiu $s1, $s1, 1
+    addiu $s7, $s7, {lo(font_c)}
 cond_off:
-    move $s7, $zero
+    lui $s7, {hi(font_n)}
     b next
-    addiu $s1, $s1, 1
+    addiu $s7, $s7, {lo(font_n)}
 done:
     addiu $a0, $sp, 0x10
     jal {LOADIMAGE}
@@ -188,7 +187,96 @@ def assemble(src, addr):
     return bytes(enc)
 
 
-def build(font_w, font_bm):
-    code = assemble(source(font_w, font_bm), ORIG)
+def build(font_n, font_c):
+    code = assemble(source(font_n, font_c), ORIG)
     assert ORIG + len(code) <= ORIG_END, hex(len(code))
     return code
+
+
+# ---------------------------------------------------------------------------
+# Three-line text boxes. The original message routine (0x800468B0) and story
+# routine (0x80044FF4) cut the text into fixed 32-byte pieces (16 full-width
+# characters). The replacements start a new line after each '\n' instead, so
+# English lines can use the full 256-pixel width.
+MSG = 0x800468B0
+MSG_END = 0x80046950
+STORY = 0x80044FF4
+STORY_END = 0x80045098
+RENDER = ORIG
+
+
+def msg_source():
+    """MSG(a0 = text): 3 lines at VRAM x 0x380, y 0xD0/0xE0/0xF0.
+    LINES3 (MSG+8)(a0 = text, a1 = VRAM x) is shared with the story routine."""
+    return f"""
+.set noreorder
+    b lines3
+    addiu $a1, $zero, 0x380
+lines3:
+    addiu $sp, $sp, -0x20
+    sw $ra, 0x1c($sp)
+    sw $s2, 0x18($sp)
+    sw $s1, 0x14($sp)
+    sw $s0, 0x10($sp)
+    move $s0, $a0
+    move $s1, $a1
+    addiu $s2, $zero, 0xd0
+line:
+    move $a0, $s0
+    move $a1, $s1
+    move $a2, $s2
+    jal {RENDER}
+    addiu $a3, $zero, 0x20
+scan:
+    lbu $t0, 0($s0)
+    addiu $t1, $zero, 0x0a
+    beq $t0, $zero, nextline
+    addiu $s0, $s0, 1
+    bne $t0, $t1, scan
+    nop
+    b nextline2
+    nop
+nextline:
+    addiu $s0, $s0, -1
+nextline2:
+    addiu $s2, $s2, 0x10
+    slti $t0, $s2, 0x100
+    bne $t0, $zero, line
+    nop
+    lw $ra, 0x1c($sp)
+    lw $s2, 0x18($sp)
+    lw $s1, 0x14($sp)
+    lw $s0, 0x10($sp)
+    jr $ra
+    addiu $sp, $sp, 0x20
+"""
+
+
+def story_source():
+    """Story box: same table lookup as the original, then LINES3 at x 0x3C0
+    (no sprintf into a 96-byte stack buffer any more)."""
+    return f"""
+.set noreorder
+    lui $v1, 0x8007
+    lw $v1, -0x5e94($v1)
+    lui $a1, 0x8007
+    lw $a1, -0x5e24($a1)
+    sll $v1, $v1, 2
+    sll $v0, $a1, 3
+    addu $v0, $v0, $a1
+    sll $v0, $v0, 3
+    addu $v1, $v1, $v0
+    lui $a2, 0x8006
+    addiu $a2, $a2, 0x2ea8
+    addu $v1, $v1, $a2
+    lw $a0, 0($v1)
+    j {MSG + 8}
+    addiu $a1, $zero, 0x3c0
+"""
+
+
+def build_boxes():
+    m = assemble(msg_source(), MSG)
+    s = assemble(story_source(), STORY)
+    assert MSG + len(m) <= MSG_END and STORY + len(s) <= STORY_END
+    return m, s

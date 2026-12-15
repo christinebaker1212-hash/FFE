@@ -283,11 +283,10 @@ def text_width_c(s):
     return sum(cwidth(c) + 1 for c in s)
 
 
-def tables_all():
-    """widths[192] + bitmaps[192*12]: codes 0x20-0x7F normal, then condensed."""
-    w1, b1 = tables()
-    widths = bytearray(w1)
-    bitmaps = bytearray(b1)
+def tables_cond():
+    """Condensed set in the same layout as tables(): widths[96] + bitmaps[96*12]."""
+    widths = bytearray()
+    bitmaps = bytearray()
     for c in range(0x20, 0x80):
         ch = chr(c)
         rows = C.get(ch) or G[ch]
@@ -299,3 +298,9 @@ def tables_all():
                     b |= 0x80 >> i
             bitmaps.append(b)
     return bytes(widths), bytes(bitmaps)
+
+
+def blob(cond=False):
+    """One font set as the renderer reads it: widths[96] then bitmaps[96*12]."""
+    w, b = tables_cond() if cond else tables()
+    return w + b
