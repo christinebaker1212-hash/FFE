@@ -161,6 +161,35 @@ class Canvas:
                 self.set(px, py, fg)
         return cx - x - 1
 
+    def vtext_in(self, box, s, fg, sh=None, which='p'):
+        """Text rotated 90 degrees counter-clockwise (read bottom to top),
+        centred in box. The shadow follows the rotated glyphs."""
+        x0, y0, x1, y1 = box
+        mask = set()
+        cx = 0
+        for ch in s:
+            rows = glyph_rows(ch, which)
+            for r, row in enumerate(rows):
+                for i, p in enumerate(row):
+                    if p == '#':
+                        mask.add((cx + i, r))
+            cx += len(rows[0]) + 1
+        w = cx - 1
+        top = 1 if which != 's' else 0
+        # rotate: text x -> screen up, text row -> screen x
+        if w > y1 - y0:
+            raise ValueError('vertical label %r does not fit' % s)
+        sx = x0 + (x1 - x0 - 9) // 2 - top
+        sy = y1 - 1 - (y1 - y0 - w) // 2
+        pts = {(sx + r, sy - tx) for (tx, r) in mask}
+        if sh is not None:
+            for (px, py) in pts:
+                for q in ((px + 1, py), (px + 1, py + 1)):
+                    if q not in pts:
+                        self.set(q[0], q[1], sh)
+        for (px, py) in pts:
+            self.set(px, py, fg)
+
     def text_in(self, box, s, fg, sh=None, which='p', outline=None, align='c', top=1, clip=None):
         """Centre (or left/right align) s in box=(x0,y0,x1,y1), vertically by
         its cap height. Falls back to the condensed font when too wide."""

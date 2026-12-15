@@ -42,8 +42,8 @@ def guide(c, x0=20, y0=None, x1=54, y1=None, bg=4):
     for its pale-cyan pixels when y0 is not given)."""
     if y0 is None:
         ys = [y for y in range(100, c.h) for x in range(x0, x1) if c.get(x, y) == 12]
-        y0 = min(ys) - 1
-        y1 = y0 + 14
+        y1 = max(ys) + 3
+        y0 = y1 - 14
     c.replace(x0, y0, x1, y1, {12, 1, 15}, bg)
     c.text_in((x0 + 1, y0, x1, y1 - 1), 'Guide', LABEL, SH)
 
@@ -54,6 +54,58 @@ def plate(c, x0, y0, x1, y1, text, fg=LABEL, redraw=True):
         c.fill(x0, y0, x1, y1, 2)
         c.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 5)
     c.text_in((x0 + 1, y0 + 1, x1 - 1, y1 - 1), text, fg, SH)
+
+
+# The tab strip is a carousel: the tab before the active one (partly hidden),
+# the active tab, then six more whose left parts are covered by their
+# neighbours. Order: ストーリー プロフィール 設定 ビジュアル 技登録1 2 3 野.
+TABS = ['Story', 'Profile', 'Settings', 'Visual', 'Moves', 'Moves', 'Moves', 'Moves']
+SLOTS = [(17, 57), (59, 123), (127, 175), (176, 207), (208, 231), (232, 255), (256, 279), (280, 303)]
+TAB_Y0, TAB_Y1 = 17, 30
+
+
+def _badge_cols(c, x0, x1, colors):
+    cols = [x for x in range(x0, x1)
+            if sum(c.get(x, y) in colors for y in range(TAB_Y0 + 1, TAB_Y1 - 1)) >= 6]
+    return (min(cols), max(cols) + 1) if cols else None
+
+
+def tabstrip(c, active):
+    for slot, (x0, x1) in enumerate(SLOTS):
+        tab = (active - 1 + slot) % 8
+        label = TABS[tab]
+        if slot == 0:
+            bg, fg, sh, inner = 2, 10, 1, (x0 + 2, x1 - 1)
+        elif slot == 1:
+            bg, fg, sh, inner = 2, 14, 5, (x0 + 3, x1 - 3)
+        else:
+            bg, fg, sh, inner = 1, 10, None, (x0, x1 - 5)
+        badge = None
+        if tab >= 4 and slot >= 1:
+            badge = _badge_cols(c, inner[0], inner[1], {12} if slot == 1 else {6})
+        tx1 = badge[0] - 1 if badge else inner[1]
+        if badge and tab == 7:
+            # the 野 (Yarou) badge becomes a Y
+            bx0, bx1 = badge
+            bb = 12 if slot == 1 else 6
+            ink = 11 if slot == 1 else 10
+            c.fill(bx0 + 1, TAB_Y0 + 1, bx1 - 1, TAB_Y1 - 1, bb)
+            c.text_in((bx0, TAB_Y0, bx1, TAB_Y1), 'Y', ink, None if slot != 1 else 2)
+        if tx1 - inner[0] < 3:
+            continue
+        c.fill(inner[0], TAB_Y0, tx1, TAB_Y1, bg)
+        w = gfx.text_width(label, 'p')
+        which = 'p'
+        if w > tx1 - inner[0] - 1:
+            which = 'c'
+            w = gfx.text_width(label, 'c')
+        if slot == 0:
+            x = inner[0] + 1 if w <= tx1 - inner[0] else tx1 - w   # left part shows
+        elif slot == 1 or (slot == 2 and not badge):
+            x = inner[0] + (tx1 - inner[0] - w) // 2
+        else:
+            x = tx1 - w - 1                                         # right part shows
+        c.text(x, TAB_Y0 + 2, label, fg, sh, which, clip=(inner[0], TAB_Y0, tx1, TAB_Y1))
 
 
 @edit(4, 0)
@@ -83,6 +135,111 @@ def f004_04(c):
         c.replace(136, y0, 188, y0 + 17, {12, 1}, 5)
         c.text_in((130, y0 + 1, 192, y0 + 15), word, LABEL, SH)
     guide(c)
+
+
+def vplate(c, x0, y0, x1, y1, word, bg=5, fg=LABEL, sh=SH):
+    """Vertical label plate: the word rotated to read bottom to top."""
+    c.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, bg)
+    c.vtext_in((x0 + 1, y0 + 1, x1 - 1, y1 - 1), word, fg, sh)
+
+
+@edit(4, 6)
+def f004_06(c):
+    guide(c)
+    tabstrip(c, 1)
+    plate(c, 128, 40, 168, 56, 'Name')
+    c.fill(58, 48, 64, 64, 4)
+    plate(c, 58, 48, 126, 64, 'Introduction')
+    vplate(c, 24, 88, 40, 136, 'Lines')
+
+
+def sp_badge(c, cx, cy):
+    """The round 特 ("special") badge: white glyph on the dark centre."""
+    c.replace(cx - 9, cy - 8, cx + 10, cy + 8, {14}, 2)
+    c.text_in((cx - 8, cy - 7, cx + 9, cy + 7), 'SP', WHITE, which='p')
+
+
+@edit(4, 7)
+def f004_07(c):
+    guide(c)
+    tabstrip(c, 2)
+    vplate(c, 22, 40, 39, 136, 'Special Actions', sh=2)
+    for k, word in enumerate(['Dodge', 'Parry', 'Forward Roll', 'Low Jump', 'Dive', 'Battle Type']):
+        y0 = 40 + 16 * k
+        c.fill(40, y0 + 1, 103, y0 + 15, 5)
+        c.text_in((41, y0 + 1, 103, y0 + 15), word, LABEL)
+    for cy in (60, 92, 124):
+        sp_badge(c, 279, cy)
+
+
+def relabel(c, box, word, fg=LABEL, sh=SH, ink=(12, 1, 15), outline=None, which='p', bg=None):
+    """Erase the label pixels inside box (colours in ink) with the box's own
+    background and centre an English word there."""
+    x0, y0, x1, y1 = box
+    if bg is None:
+        cnt = {}
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                v = c.get(x, y)
+                if v not in ink:
+                    cnt[v] = cnt.get(v, 0) + 1
+        bg = max(cnt, key=cnt.get)
+    c.replace(x0, y0, x1, y1, set(ink), bg)
+    c.text_in(box, word, fg, sh, which=which, outline=outline)
+
+
+@edit(4, 8)
+def f004_08(c):
+    guide(c)
+    tabstrip(c, 3)
+    relabel(c, (263, 40, 297, 54), 'Mask', LABEL, None, outline=15)
+    relabel(c, (265, 90, 295, 104), 'Create', LABEL, None)
+
+
+def move_desc(c):
+    """技説明・属性効果 tab above the help box of the move screens."""
+    c.replace(18, 142, 113, 156, {12, 1}, 4)
+    c.text_in((19, 142, 99, 156), 'Description / Effects', LABEL, SH)
+
+
+def stance_plates(c):
+    for y0, word in ((40, 'Standing'), (64, 'Crouching'), (88, 'Air')):
+        c.fill(33, y0 + 1, 72, y0 + 23, 5)
+        c.text_in((34, y0 + 2, 71, y0 + 22), word, WHITE, 2)
+
+
+@edit(4, 9)
+def f004_09(c):
+    tabstrip(c, 4)
+    stance_plates(c)
+    move_desc(c)
+
+
+@edit(4, 10)
+def f004_10(c):
+    tabstrip(c, 5)
+    stance_plates(c)
+    move_desc(c)
+
+
+@edit(4, 11)
+def f004_11(c):
+    tabstrip(c, 6)
+    stance_plates(c)
+    move_desc(c)
+
+
+@edit(4, 12)
+def f004_12(c):
+    tabstrip(c, 7)
+    relabel(c, (34, 114, 54, 134), 'SP', WHITE, 2, ink=(14,))
+    move_desc(c)
+
+
+@edit(4, 13)
+def f004_13(c):
+    guide(c)
+    tabstrip(c, 0)
 
 
 # --------------------------------------------------------------------------
