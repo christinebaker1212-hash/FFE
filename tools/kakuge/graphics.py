@@ -726,6 +726,18 @@ def f151_00(c):
         c.fill(box[0], box[1], box[2], box[3], 14)
         c.smooth_text(box, text, font, size, ramp, outline=13, sx=0.9)
 
+
+# --------------------------------------------------------------------------
+# File 282: the staff roll (eight 256x256 pages; see credits.py)
+@edit(282, 0)
+def f282_00(c):
+    import credits
+    pages = [c] + [gfx.Canvas(c.data, o) for o in tim.find_tims(c.data)[1:8]]
+    credits.apply(pages, gfx.find_ttf(credits.FONT))
+    for p in pages[1:]:
+        p.save()
+
+
 if __name__ == '__main__':
     import disc
     if len(sys.argv) < 3:
