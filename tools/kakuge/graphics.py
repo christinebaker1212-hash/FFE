@@ -597,6 +597,13 @@ def yarou_bars(c, n, word):
         c.set(ox + x + shift, oy + y, orig[(x, y)])
     c.badge((ox + dx1 + shift + 1, oy + 11, ox + 32, oy + 22), [word], [W], which='c')
 
+
+@edit(5, 0)
+def f005_00(c):
+    """Title logo: KAKUGE YAROU (see logo.py)."""
+    import logo
+    logo.redraw(c, gfx.find_ttf(logo.INTER))
+
 if __name__ == '__main__':
     import disc
     if len(sys.argv) < 3:
