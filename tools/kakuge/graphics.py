@@ -775,7 +775,7 @@ def school_banner(c, discs=GAKUGEIKAI, strip=STRIP_043, scale=1.0):
         dark = {q for q in box if _lum(p.rgb(*q)) < 150}
         holes = {q for q in signs.dilate(dark) if x0 <= q[0] < x1 and y0 <= q[1] < y1
                  and _lum(p.rgb(*q)) < 190} | dark
-        p.inpaint(holes, box, deg=2, seed=x0)
+        p.inpaint(holes, [q for q in box if q not in holes], deg=2, seed=x0)
         p.text(word, bold, round(13 * scale), ((x0 + x1) / 2, (y0 + y1) / 2 + 0.5),
                (20, 16, 28), sx=0.86, max_w=x1 - x0 - 3, max_h=y1 - y0 - 3)
     # the discs: red kanji out, red English in (in front of the strip, behind
@@ -829,6 +829,110 @@ def follow_stage(thumb, f, edit_fn, scale, origin):
 @edit(213, 0)          # stage-select thumbnail of 043
 def f213_00(c):
     follow_stage(c, 43, school_banner, (0.3, 0.3), (88.25, 7.75))
+
+
+
+# 大福飯店 ("Daifuku Restaurant") on the yellow sign of the back-street
+# stage (file 015). The sign is seen at an angle (rising to the right) behind
+# a scaffold of black poles; its first character 大 is mostly hidden behind
+# them and a hanging board, so the English goes on the open part.
+SIGN_015 = dict(x0=345, x1=464, top=(385, 171, -0.342), bottom=(385, 206, -0.386))
+
+
+def _sign_yellow(rgb):
+    r, g, b = rgb
+    return r >= 120 and g >= 0.62 * r and b <= 0.8 * g + 40 and r - g < 45
+
+
+def daifuku_sign(c):
+    import signs
+    p = signs.Painter(c)
+    q = SIGN_015
+
+    def inside(x, y):
+        tx, ty, ts = q['top']
+        bx, by, bs = q['bottom']
+        return (q['x0'] <= x <= q['x1'] and ty + (x - tx) * ts - 1 <= y <= by + (x - bx) * bs + 1)
+    quad = [(x, y) for y in range(130, 216) for x in range(q['x0'], q['x1'] + 1)
+            if inside(x, y) and p.opaque(x, y)]
+    ink = {pt for pt in quad if p.rgb(*pt)[0] > p.rgb(*pt)[1] + 50}
+    holes = ink | {pt for pt in signs.dilate(ink) if pt in set(quad)
+                   and p.rgb(*pt)[0] > p.rgb(*pt)[1] + 25}
+    source = [pt for pt in quad if pt not in holes and _sign_yellow(p.rgb(*pt))]
+    p.diffuse(holes, source, seed=15)
+    allowed = {pt for pt in quad if _sign_yellow(p.rgb(*pt))}
+    serif = gfx.find_ttf('FreeSerifBold.ttf')
+    # lines follow the sign's slope with upright letters, like the kanji
+    rise = 0.36
+    cx, cy = 423.5, 171.5
+    red = (200, 12, 0)
+    # (RESTAURANT is set a little right so the pole in front of the sign
+    # falls between its first two letters)
+    for word, size, dx, dy, sx in (('DAIFUKU', 17, 0, -5, 0.86), ('RESTAURANT', 9, 3, 7, 0.9)):
+        p.text(word, serif, size, (cx + dx, cy + dy - rise * dx), red, sx=sx, rise=rise,
+               allowed=lambda x, y: (x, y) in allowed)
+
+
+@edit(15, 0)
+def f015_00(c):
+    daifuku_sign(c)
+
+
+@edit(199, 0)          # stage-select thumbnail of 015
+def f199_00(c):
+    follow_stage(c, 15, daifuku_sign, (0.3, 0.3), (125.25, 5.75))
+
+
+
+# The night-town stage (file 032) is crowded with neon signs; most are a few
+# pixels of scribble. The two that read clearly are redrawn:
+#   清酒 ("sake") on the two faces of the blue corner sign at the bottom,
+#     as SA | KE, one syllable per face as the kanji were;
+#   愛のしじみ汁 ("clam soup of love") on the red sign at the right,
+#     CLAM SOUP in the grey of しじみ汁 over OF LOVE in the pink of 愛の.
+def _blue_ink(rgb):
+    r, g, b = rgb
+    return b > r + 30 and b > 90 and not (g > 120 and b > 120 and b > r + 40)
+
+
+def night_town(c):
+    import signs
+    p = signs.Painter(c)
+    # --- 清酒: repaint each face from its own light pixels, then letter it
+    faces = [  # x range, top edge (x, y, slope), rise of the lettering
+        ((110, 125), (109, 189, 0.42), -0.42, 'SA'),     # inside the borders of
+        ((135, 148), (131, 197, -0.35), 0.35, 'KE'),     # light dots
+
+    ]
+    bold = gfx.find_ttf('Inter-Black.otf')
+    for (x0, x1), (tx, ty, ts), rise, word in faces:
+        face = [(x, y) for x in range(x0, x1 + 1) for y in range(int(ty + (x - tx) * ts) + 4, c.h)]
+        light = [q for q in face if not _blue_ink(p.rgb(*q))]
+        p.inpaint(face, light, deg=1, seed=x0, grain=0.45)
+        ink = (28, 76, 144)              # the blue of the kanji
+        cx = (x0 + x1) / 2
+        top = ty + (cx - tx) * ts
+        p.text(word, bold, 13, (cx, (top + c.h) / 2 + 1), ink, sx=0.8, rise=rise,
+               allowed=lambda x, y, f=set(face): (x, y) in f, max_w=x1 - x0 + 1)
+    # --- 愛のしじみ汁: red panel inside its border of neon dots
+    x0, y0, x1, y1 = 207, 109, 263, 124
+    box = [(x, y) for y in range(y0, y1) for x in range(x0, x1)]
+    holes = {q for q in box if p.rgb(*q)[1] >= 0x48 or p.rgb(*q)[2] >= 0x48
+             or p.rgb(*q)[0] - max(p.rgb(*q)[1:]) < 0x38}
+    p.diffuse(holes, box, seed=33, grain=0.8)
+    for line, rgb, y in (('CLAM SOUP', (176, 200, 192), y0 + 2), ('OF LOVE', (232, 140, 124), y0 + 9)):
+        w = gfx.text_width(line, 's')
+        c.text(x0 + (x1 - x0 - w) // 2, y, line, p.index(rgb), which='s')
+
+
+@edit(32, 0)
+def f032_00(c):
+    night_town(c)
+
+
+@edit(165, 0)          # stage-select thumbnail of 032
+def f165_00(c):
+    follow_stage(c, 32, night_town, (96 / 320, 72 / 224), (0, 0))
 
 
 if __name__ == '__main__':

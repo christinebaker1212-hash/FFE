@@ -40,9 +40,10 @@ class Painter:
     # --- removing lettering -------------------------------------------------
     def inpaint(self, holes, samples, deg=2, seed=1, grain=1.0):
         """Repaint holes from a degree-`deg` polynomial fit of the sample
-        pixels' colours, plus residual grain drawn from the samples."""
+        pixels' colours, plus residual grain drawn from the samples. Samples
+        may lie inside the holes (to resurface a whole panel)."""
         holes = sorted(set(holes))
-        samples = sorted(set(samples) - set(holes))
+        samples = sorted(set(samples))
         if not holes:
             return
         xs = np.array([p[0] for p in samples], float)
@@ -67,15 +68,57 @@ class Painter:
         for (x, y), v in zip(holes, fit + pick):
             self.put(x, y, np.clip(v, 0, 255))
 
+    def diffuse(self, holes, source, iters=300, seed=1, grain=0.6, reach=4):
+        """Repaint holes by harmonic fill: each hole pixel becomes the mean of
+        its 4 neighbours that are holes or `source` pixels (other neighbours,
+        e.g. dark poles in front of a sign, give no colour). Grain is taken
+        from source pixels within `reach` of each hole."""
+        holes = set(holes)
+        if not holes:
+            return
+        val = {}
+        for q in holes:
+            val[q] = np.zeros(3)
+        src = {q: np.array(self.rgb(*q), float) for q in source if q not in holes}
+        nb = {}
+        for (x, y) in holes:
+            nb[(x, y)] = [n for n in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+                          if n in holes or n in src]
+        # start from the mean of the nearest source pixels
+        mean = np.mean(list(src.values()), 0) if src else np.zeros(3)
+        for q in holes:
+            val[q] = mean.copy()
+        for _ in range(iters):
+            new = {}
+            for q in holes:
+                ns = nb[q]
+                if ns:
+                    new[q] = sum(val[n] if n in holes else src[n] for n in ns) / len(ns)
+                else:
+                    new[q] = val[q]
+            val = new
+        rng = np.random.default_rng(seed)
+        for (x, y) in sorted(holes):
+            near = [src[(x + dx, y + dy)] for dx in range(-reach, reach + 1)
+                    for dy in range(-reach, reach + 1) if (x + dx, y + dy) in src]
+            g = 0
+            if len(near) > 3:
+                near = np.array(near)
+                g = (near[rng.integers(len(near))] - near.mean(0)) * grain
+            self.put(x, y, np.clip(val[(x, y)] + g, 0, 255))
+
     # --- new lettering ---------------------------------------------------------
     def text(self, s, font, size, centre, ink, rim=None, rim_w=1.0, sx=1.0,
              angle=0.0, shear=0.0, allowed=None, rough=0.0, seed=1, grad=None,
-             max_w=None, max_h=None, spacing=0):
+             max_w=None, max_h=None, spacing=0, rise=0.0):
         """Draw s centred on centre=(x, y). ink: RGB, or (top RGB, bottom RGB)
         for a vertical gradient. rim: RGB of an outline rim_w pixels wide.
-        angle: degrees anticlockwise; shear: horizontal slant (x += shear*y).
+        angle: degrees anticlockwise; shear: horizontal slant (x += shear*y);
+        rise: baseline slope with upright verticals (y -= rise*x), the look of
+        a sign seen at an angle.
         Returns the 1x bbox of the drawn pixels."""
-        cov, rimcov = self.render(s, font, size, sx, angle, shear, rim, rim_w, rough, seed, spacing)
+        cov, rimcov = self.render(s, font, size, sx, angle, shear, rim, rim_w, rough, seed,
+                                  spacing, rise)
         h, w = cov.shape
         if max_w is not None and w > max_w or max_h is not None and h > max_h:
             raise ValueError('sign text %r is %dx%d, room %sx%s' % (s, w, h, max_w, max_h))
@@ -107,7 +150,7 @@ class Painter:
 
     @staticmethod
     def render(s, font, size, sx=1.0, angle=0.0, shear=0.0, rim=None, rim_w=1.0,
-               rough=0.0, seed=1, spacing=0):
+               rough=0.0, seed=1, spacing=0, rise=0.0):
         f = ImageFont.truetype(font, size * S)
         lines = s.split('\n')
         lh = int(size * S * 1.15)
@@ -131,6 +174,13 @@ class Painter:
                                 Image.BICUBIC)
         if angle:
             big = big.rotate(angle, Image.BICUBIC, expand=True)
+        if rise:
+            W, H = big.size
+            k = abs(rise)
+            f = -W * k if rise > 0 else 0.0
+            d = rise
+            big = big.transform((W, H + int(W * k) + 1), Image.AFFINE, (1, 0, 0, d, 1, f),
+                                Image.BICUBIC)
         a = np.asarray(big, float) / 255
         if rough:
             rng = np.random.default_rng(seed)
