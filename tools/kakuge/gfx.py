@@ -1,0 +1,257 @@
+"""Indexed-image editing helpers for the Kakuge Yarou graphics (TIM based).
+
+A Canvas wraps one TIM (4 or 8 bpp) and edits its palette indices in place:
+erase Japanese labels, draw English ones with the game's own pixel fonts or a
+TrueType font, then write the pixels back into the TIM data."""
+import os
+import struct
+
+import font
+import tim
+
+FONTS_DIR = '/usr/share/fonts'
+
+
+def find_ttf(name):
+    for root, _, files in os.walk(FONTS_DIR):
+        if name in files:
+            return os.path.join(root, name)
+    raise FileNotFoundError(name)
+
+
+# 3x5 capitals for tiny icon text (advance 4)
+SMALL = {
+    'A': ['.#.', '#.#', '###', '#.#', '#.#'], 'B': ['##.', '#.#', '##.', '#.#', '##.'],
+    'C': ['.##', '#..', '#..', '#..', '.##'], 'D': ['##.', '#.#', '#.#', '#.#', '##.'],
+    'E': ['###', '#..', '##.', '#..', '###'], 'F': ['###', '#..', '##.', '#..', '#..'],
+    'G': ['.##', '#..', '#.#', '#.#', '.##'], 'H': ['#.#', '#.#', '###', '#.#', '#.#'],
+    'I': ['###', '.#.', '.#.', '.#.', '###'], 'J': ['..#', '..#', '..#', '#.#', '.#.'],
+    'K': ['#.#', '#.#', '##.', '#.#', '#.#'], 'L': ['#..', '#..', '#..', '#..', '###'],
+    'M': ['#.#', '###', '###', '#.#', '#.#'], 'N': ['##.', '#.#', '#.#', '#.#', '#.#'],
+    'O': ['.#.', '#.#', '#.#', '#.#', '.#.'], 'P': ['##.', '#.#', '##.', '#..', '#..'],
+    'Q': ['.#.', '#.#', '#.#', '##.', '.##'], 'R': ['##.', '#.#', '##.', '#.#', '#.#'],
+    'S': ['.##', '#..', '.#.', '..#', '##.'], 'T': ['###', '.#.', '.#.', '.#.', '.#.'],
+    'U': ['#.#', '#.#', '#.#', '#.#', '###'], 'V': ['#.#', '#.#', '#.#', '#.#', '.#.'],
+    'W': ['#.#', '#.#', '###', '###', '#.#'], 'X': ['#.#', '#.#', '.#.', '#.#', '#.#'],
+    'Y': ['#.#', '#.#', '.#.', '.#.', '.#.'], 'Z': ['###', '..#', '.#.', '#..', '###'],
+    '0': ['###', '#.#', '#.#', '#.#', '###'], '1': ['.#.', '##.', '.#.', '.#.', '###'],
+    '2': ['##.', '..#', '.#.', '#..', '###'], '3': ['##.', '..#', '.#.', '..#', '##.'],
+    '4': ['#.#', '#.#', '###', '..#', '..#'], '5': ['###', '#..', '##.', '..#', '##.'],
+    '6': ['.##', '#..', '###', '#.#', '###'], '7': ['###', '..#', '.#.', '.#.', '.#.'],
+    '8': ['###', '#.#', '###', '#.#', '###'], '9': ['###', '#.#', '###', '..#', '##.'],
+    ' ': ['..', '..', '..', '..', '..'], '-': ['...', '...', '###', '...', '...'],
+    '.': ['.', '.', '.', '.', '#'], '!': ['#', '#', '#', '.', '#'], '/': ['..#', '..#', '.#.', '#..', '#..'],
+    ':': ['.', '#', '.', '#', '.'], "'": ['#', '#', '.', '.', '.'], '?': ['##.', '..#', '.#.', '...', '.#.'],
+    '&': ['.#.', '#.#', '.#.', '#.#', '.##'], '(': ['.#', '#.', '#.', '#.', '.#'], ')': ['#.', '.#', '.#', '.#', '#.'],
+}
+
+
+def glyph_rows(ch, which):
+    """Rows of '#'/'.' for a character in a font: 'p' proportional (12 rows),
+    'c' condensed (12 rows), 's' 3x5 small."""
+    if which == 's':
+        return SMALL[ch]
+    if which == 'c':
+        return font.C.get(ch) or font.G[ch]
+    return font.G[ch]
+
+
+def text_width(s, which='p'):
+    if which == 's':
+        return sum(len(SMALL[c][0]) + 1 for c in s) - 1
+    if which == 'c':
+        return sum(font.cwidth(c) + 1 for c in s) - 1
+    return font.text_width(s) - 1
+
+
+class Canvas:
+    def __init__(self, data, off):
+        self.data = data            # bytearray holding the TIM
+        self.t = tim.parse(data, off)
+        self.w = tim.width_px(self.t)
+        self.h = self.t['h']
+        cols = self.t['clut'][4] if self.t['clut'] else []
+        n = 16 if self.t['bpp'] == 4 else 256
+        self.raw = cols[:n]
+        self.pal = [tim.color(c) for c in self.raw]
+
+    # --- pixels ---------------------------------------------------------
+    def get(self, x, y):
+        return tim.index_get(self.t, x, y)
+
+    def set(self, x, y, v):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            tim.index_set(self.t, x, y, v)
+
+    def save(self):
+        tim.write_back(self.data, self.t)
+
+    def nearest(self, rgb, avoid=(0,)):
+        best, bi = None, 0
+        for i, c in enumerate(self.pal):
+            if i in avoid or self.raw[i] == 0:
+                continue
+            d = sum((a - b) ** 2 for a, b in zip(c, rgb))
+            if best is None or d < best:
+                best, bi = d, i
+        return bi
+
+    def common(self, x0, y0, x1, y1, border=True):
+        """Most common index on the border of (or inside) a rectangle."""
+        cnt = {}
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                if border and y0 < y < y1 - 1 and x0 < x < x1 - 1:
+                    continue
+                v = self.get(x, y)
+                cnt[v] = cnt.get(v, 0) + 1
+        return max(cnt, key=cnt.get)
+
+    # --- edits ----------------------------------------------------------
+    def fill(self, x0, y0, x1, y1, v=None):
+        if v is None:
+            v = self.common(x0, y0, x1, y1)
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                self.set(x, y, v)
+        return v
+
+    def replace(self, x0, y0, x1, y1, colors, v):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                if self.get(x, y) in colors:
+                    self.set(x, y, v)
+
+    def copy(self, sx, sy, w, h, dx, dy, src=None):
+        src = src or self
+        buf = [[src.get(sx + x, sy + y) for x in range(w)] for y in range(h)]
+        for y in range(h):
+            for x in range(w):
+                self.set(dx + x, dy + y, buf[y][x])
+
+    def text(self, x, y, s, fg, sh=None, which='p', outline=None, clip=None, top=0):
+        """Draw s with its cell's top-left at (x, y). sh: colour of the
+        game's label shadow (right and down-right of each pixel); outline:
+        colour of a 1-px ring. Returns width."""
+        mask = set()
+        cx = x
+        for ch in s:
+            rows = glyph_rows(ch, which)
+            for r, row in enumerate(rows[top:]):
+                for i, p in enumerate(row):
+                    if p == '#':
+                        mask.add((cx + i, y + r))
+            cx += len(rows[0]) + 1
+        ok = (lambda px, py: True) if clip is None else \
+            (lambda px, py: clip[0] <= px < clip[2] and clip[1] <= py < clip[3])
+        if outline is not None:
+            for (px, py) in mask:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        q = (px + dx, py + dy)
+                        if q not in mask and ok(*q):
+                            self.set(q[0], q[1], outline)
+        if sh is not None:
+            for (px, py) in mask:
+                for q in ((px + 1, py), (px + 1, py + 1)):
+                    if q not in mask and ok(*q):
+                        self.set(q[0], q[1], sh)
+        for (px, py) in mask:
+            if ok(px, py):
+                self.set(px, py, fg)
+        return cx - x - 1
+
+    def text_in(self, box, s, fg, sh=None, which='p', outline=None, align='c', top=1, clip=None):
+        """Centre (or left/right align) s in box=(x0,y0,x1,y1), vertically by
+        its cap height. Falls back to the condensed font when too wide."""
+        x0, y0, x1, y1 = box
+        w = text_width(s, which)
+        if which == 'p' and w > x1 - x0:
+            which = 'c'
+            w = text_width(s, which)
+        if w > x1 - x0:
+            raise ValueError('label %r (%d px) does not fit in %r' % (s, w, box))
+        caph = 5 if which == 's' else 9
+        y = y0 + (y1 - y0 - caph) // 2 - (0 if which == 's' else top)
+        if align == 'l':
+            x = x0
+        elif align == 'r':
+            x = x1 - w
+        else:
+            x = x0 + (x1 - x0 - w + 1) // 2
+        return self.text(x, y, s, fg, sh, which, outline, clip)
+
+    def ttf(self, x, y, s, path, size, colors, outline=None, thick=1, stroke=0, skew=0.0,
+            anchor='la', clip=None):
+        """Draw TrueType text. colors: list of indices used top-to-bottom as a
+        vertical gradient (or one index). Returns the bounding box drawn."""
+        from PIL import Image, ImageDraw, ImageFont
+        f = ImageFont.truetype(path, size)
+        W, H = self.w * 2, self.h * 2
+        m = Image.new('L', (W, H), 0)
+        d = ImageDraw.Draw(m)
+        d.text((x, y), s, font=f, fill=255, anchor=anchor, stroke_width=stroke, stroke_fill=255)
+        if skew:
+            m = m.transform(m.size, Image.AFFINE, (1, skew, -skew * (y + size), 0, 1, 0), Image.NEAREST)
+        px = m.load()
+        ink = {(i, j) for j in range(self.h) for i in range(self.w) if px[i, j] >= 128}
+        if not ink:
+            return None
+        ys = [p[1] for p in ink]
+        top, bot = min(ys), max(ys)
+        ok = (lambda a, b: True) if clip is None else \
+            (lambda a, b: clip[0] <= a < clip[2] and clip[1] <= b < clip[3])
+        if outline is not None:
+            ring = set()
+            for (a, b) in ink:
+                for dx in range(-thick, thick + 1):
+                    for dy in range(-thick, thick + 1):
+                        q = (a + dx, b + dy)
+                        if q not in ink:
+                            ring.add(q)
+            for q in ring:
+                if ok(*q):
+                    self.set(q[0], q[1], outline)
+        if isinstance(colors, int):
+            colors = [colors]
+        for (a, b) in ink:
+            k = (b - top) * len(colors) // (bot - top + 1)
+            if ok(a, b):
+                self.set(a, b, colors[k])
+        xs = [p[0] for p in ink]
+        return (min(xs), top, max(xs) + 1, bot + 1)
+
+    # --- preview ----------------------------------------------------------
+    def image(self, scale=1, bg=(255, 0, 255)):
+        from PIL import Image
+        im = Image.new('RGB', (self.w, self.h))
+        px = im.load()
+        for y in range(self.h):
+            for x in range(self.w):
+                i = self.get(x, y)
+                px[x, y] = bg if self.raw[i] == 0 else self.pal[i]
+        if scale != 1:
+            im = im.resize((self.w * scale, self.h * scale), Image.NEAREST)
+        return im
+
+
+# --- archive (file 004 style: offset table, separately compressed blocks) ---
+def archive_split(raw):
+    n = struct.unpack_from('<I', raw, 0)[0]
+    offs = list(struct.unpack_from('<%dI' % (n // 4), raw, 0))
+    blocks = []
+    for k in range(len(offs) - 1):
+        blocks.append(raw[offs[k]:offs[k + 1]])
+    return n, blocks
+
+
+def archive_join(n, blocks):
+    offs = []
+    body = bytearray()
+    for b in blocks:
+        offs.append(n + len(body))
+        body += b
+    offs.append(n + len(body))
+    head = struct.pack('<%dI' % len(offs), *offs)
+    assert len(head) == n
+    return head + bytes(body)

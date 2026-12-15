@@ -143,3 +143,34 @@ def compress(data):
             i += 1
     flush()
     return bytes(out)
+
+
+def write_table(exe_body, table):
+    """Store (sector, size) pairs back into the EXE body (bytearray)."""
+    o = TABLE - 0x80010000
+    for i, (sec, size) in enumerate(table):
+        struct.pack_into('<2I', exe_body, o + i * 8, sec, size)
+
+
+def rebuild(gd, table, replace):
+    """Lay the files out again, in order, sector-aligned.
+
+    gd: original GAME.DAT bytes; table: original (sector, size) list;
+    replace: {index: new stored bytes}. Returns (new GAME.DAT, new table).
+    The result has exactly the original length (files must still fit)."""
+    out = bytearray()
+    new_table = []
+    for i, (sec, size) in enumerate(table):
+        data = replace.get(i)
+        if data is None:
+            # unchanged: copy its whole sectors (keeps the original padding)
+            new_table.append((len(out) // 2048, size))
+            out += gd[sec * 2048:sec * 2048 + (size + 2047) // 2048 * 2048]
+            continue
+        new_table.append((len(out) // 2048, len(data)))
+        out += data
+        out += bytes((-len(out)) % 2048)
+    if len(out) > len(gd):
+        raise ValueError('GAME.DAT would grow by %d bytes' % (len(out) - len(gd)))
+    out += bytes(len(gd) - len(out))
+    return bytes(out), new_table
