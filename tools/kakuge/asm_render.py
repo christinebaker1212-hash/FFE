@@ -5,7 +5,8 @@
 Draws one line into the 256x16 4bpp buffer at 0x800B6C58 and uploads it with
 LoadImage (RECT x=a1, y=a2, w=64, h=16), exactly like the original.
 - bytes 0x20-0x7F: proportional Latin font; a font set is widths[96] followed by
-  bitmaps[96*12] (see font.blob); FONT_N is the normal set, FONT_C the condensed one
+  bitmaps[96*12] (see font.blob); FONT_N is the normal set, FONT_C the condensed one.
+  The 12 rows go to buffer rows 2-13, centred in the 16-row line as the kanji were
 - bytes 0x80-0xFF: Shift-JIS pair through the BIOS font (Krom2RawAdd), 16 px advance
 - 0x01 / 0x02: condensed Latin set on / off
 - 0x10-0x1F: move the pen to x = (byte & 15) * 16 (tab stops for columns)
@@ -82,6 +83,7 @@ next:
     addu $s4, $s7, $t1
     addiu $s4, $s4, 96
     addiu $s3, $zero, 12
+    addiu $a3, $zero, 0x100
     b draw
     addiu $t9, $zero, 1
 kanji:
@@ -94,6 +96,7 @@ kanji:
     move $s4, $v0
     addiu $s3, $zero, 15
     addiu $s5, $zero, 16
+    move $a3, $zero
     addiu $t9, $zero, 2
 draw:
     move $t8, $zero
@@ -109,6 +112,7 @@ onebyte:
     addu $s4, $s4, $t9
     sll $t2, $t8, 7
     addu $t2, $t2, $s2
+    addu $t2, $t2, $a3
     move $t3, $s0
     ori $t4, $zero, 0x8000
 bitloop:

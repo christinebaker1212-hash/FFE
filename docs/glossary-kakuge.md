@@ -67,7 +67,7 @@ Japanese personal names keep the game's family-name-first order.
 | 防不可 全 / しゃがみ / 空中 / 立ち | NO GUARD ALL / CROUCH / AIR / STAND | move-attribute icons (防不可 = cannot be guarded) |
 | 野郎 1本 / 2本 / 3本 | YAROU 1 BAR / 2 BARS / 3 BARS | Yarou-gauge cost icons |
 | ﾚﾊﾞ / ﾀﾒ / 特 | STK / CHG / SP | command icons: lever (stick), charge, special button |
-| 未使用 / あり / なし / 攻撃 / 防御 | UNUSED / YES / NONE / ATTACK / DEFENSE | small icon labels |
+| 未使用 / あり / なし / 攻撃 / 防御 | NONE / YES / NONE / ATTACK / DEFENSE | small icon labels (未使用 is stacked in a 32-pixel strip: four letters fit) |
 | 遠景 / 近景 | Far / Near | background editor layers |
 | 背景色 | BG Color | graphic editor tab |
 | 大福飯店 | DAIFUKU RESTAURANT | sign, back-street stage; 大福 is the shop's name |

@@ -137,7 +137,9 @@ def tabstrip(c, active):
 @edit(4, 0)
 def f004_00(c):
     # キャラクター / セレクト
-    c.fill(160, 13, 232, 45, 4)
+    # (two boxes, clear of the frame's diagonal line on the right)
+    c.fill(160, 13, 232, 29, 4)
+    c.fill(160, 29, 212, 43, 4)
     c.text(163, 15, 'Character', LABEL, SH)
     c.text(163, 30, 'Select', LABEL, SH)
     plate(c, 168, 64, 200, 80, 'Name')
@@ -533,6 +535,14 @@ def tag16(c, x0, y0, word, fg=3, bg=14):
         c.set(a, b, 12 if edge else (fg if (a, b) in mask else bg))
 
 
+# 7-row capitals for the stacked "NONE" (the 9-row font is too tall to stack four)
+CAPS7 = {
+    'N': ['#...#', '##..#', '##..#', '#.#.#', '#..##', '#..##', '#...#'],
+    'O': ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+    'E': ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+}
+
+
 def small_symbols(c):
     # ﾚﾊﾞ (stick) and ﾀﾒ (charge) command tags
     tag16(c, 208, 48, 'STK')
@@ -545,15 +555,16 @@ def small_symbols(c):
                 v = 6
             c.set(48 + x, y, v)
     c.text_in((50, 98, 62, 109), 'SP', WHITE, which='c', outline=12)
-    # 未使用 (unused) in light blue outline strokes, stacked
+    # 未使用 (unused): light blue, stacked. The game shows rows 112-143 only, so
+    # four letters (NONE, as なし elsewhere) in 7-row capitals, doubled across
     c.fill(136, 112, 154, 148, 15)
-    for k, ch in enumerate('UNUSED'):
-        rows = gfx.glyph_rows(ch, 's')
+    for k, ch in enumerate('NONE'):
+        rows = CAPS7[ch]
         for r, row in enumerate(rows):
             for i, px in enumerate(row):
                 if px == '#':
-                    c.set(141 + 2 * i, 113 + 6 * k + r, 4)
-                    c.set(142 + 2 * i, 113 + 6 * k + r, 4)
+                    c.set(140 + 2 * i, 113 + 8 * k + r, 4)
+                    c.set(141 + 2 * i, 113 + 8 * k + r, 4)
     # あり なし 攻撃 防御: white with a dark teal outline
     c.fill(0, 152, 128, 167, 15)
     for k, word in enumerate(['YES', 'NONE', 'ATTACK', 'DEFENSE']):
