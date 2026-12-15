@@ -3,7 +3,9 @@
   python3 tools/bps.py make SOURCE TARGET OUT.bps
   python3 tools/bps.py apply SOURCE PATCH.bps OUT
 
-The encoder copies from the source wherever it can (SourceRead at the same offset,
+Images over 16 MB (CD images) use make_large(): unchanged bytes are read from the
+source at the same offset and changed stretches are stored. Otherwise the encoder
+copies from the source wherever it can (SourceRead at the same offset,
 SourceCopy from anywhere, TargetCopy from earlier output), so a patch made against the
 original Japanese ROM carries the new data, not the original game's.
 """
@@ -69,6 +71,42 @@ def make(src, tgt):
     out.extend((zlib.crc32(out) & 0xFFFFFFFF).to_bytes(4, 'little'))
     return bytes(out)
 
+def make_large(src, tgt, gap=16):
+    """For disc images (hundreds of MB, same length): where the target
+    equals the source at the same offset the patch reads it from the source
+    (SourceRead); every differing stretch (differences closer than `gap`
+    bytes merged) is stored literally. Needs numpy; fast, and as small as
+    make() when the changes are new data rather than moved data."""
+    import numpy as np
+    a = np.frombuffer(src, np.uint8)
+    b = np.frombuffer(tgt, np.uint8)
+    n = min(len(a), len(b))
+    step = 1 << 24
+    diff = np.concatenate([np.nonzero(a[o:o + step] != b[o:min(o + step, n)])[0] + o
+                           for o in range(0, n, step)] or [np.zeros(0, np.int64)])
+    segs = []
+    if len(diff):
+        brk = np.nonzero(np.diff(diff) > gap)[0]
+        starts = np.concatenate(([diff[0]], diff[brk + 1]))
+        ends = np.concatenate((diff[brk], [diff[-1]])) + 1
+        segs = list(zip(starts.tolist(), ends.tolist()))
+    if len(b) > n:
+        segs.append((n, len(b)))
+    out = bytearray(b'BPS1') + _num(len(src)) + _num(len(tgt)) + _num(0)
+    pos = 0
+    for s0, s1 in segs:
+        if s0 > pos:
+            out.extend(_num(((s0 - pos - 1) << 2) | 0))
+        out.extend(_num(((s1 - s0 - 1) << 2) | 1))
+        out.extend(tgt[s0:s1])
+        pos = s1
+    if pos < len(tgt):
+        out.extend(_num(((len(tgt) - pos - 1) << 2) | 0))
+    out.extend((zlib.crc32(src) & 0xFFFFFFFF).to_bytes(4, 'little'))
+    out.extend((zlib.crc32(tgt) & 0xFFFFFFFF).to_bytes(4, 'little'))
+    out.extend((zlib.crc32(out) & 0xFFFFFFFF).to_bytes(4, 'little'))
+    return bytes(out)
+
 def apply(src, p):
     assert p[:4] == b'BPS1', 'not a BPS patch'
     assert zlib.crc32(p[:-4]) & 0xFFFFFFFF == int.from_bytes(p[-4:], 'little'), 'patch damaged'
@@ -94,7 +132,7 @@ def apply(src, p):
 if __name__ == '__main__':
     if sys.argv[1] == 'make':
         src, tgt = open(sys.argv[2], 'rb').read(), open(sys.argv[3], 'rb').read()
-        p = make(src, tgt)
+        p = make(src, tgt) if len(tgt) < 1 << 24 else make_large(src, tgt)
         assert apply(src, p) == tgt
         open(sys.argv[4], 'wb').write(p); print(sys.argv[4], len(p), 'bytes')
     else:

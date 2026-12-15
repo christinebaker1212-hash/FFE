@@ -145,6 +145,119 @@ def compress(data):
     return bytes(out)
 
 
+def _cost(n):
+    return 1 if n < 0x40 else (2 if n - 0x3F <= 0xFF else 5)
+
+
+def compress_best(data, chain=24):
+    """Smaller (slower) compression in the same format: the cheapest parse
+    of the whole file by dynamic programming over literals, runs and
+    back-references, instead of compress()'s greedy choice."""
+    n = len(data)
+    INF = 1 << 60
+    run = [1] * (n + 1)
+    for i in range(n - 2, -1, -1):
+        if data[i] == data[i + 1] and run[i + 1] < 0x100000:
+            run[i] = run[i + 1] + 1
+    # longest near (1..255) and far (k*256) match at each position
+    def common(p, i, lim):
+        L = 0
+        while L + 32 <= lim and data[p + L:p + L + 32] == data[i + L:i + L + 32]:
+            L += 32
+        while L < lim and data[p + L] == data[i + L]:
+            L += 1
+        return L
+    heads = {}
+    near = [(0, 0)] * n
+    far = [(0, 0)] * n
+    for i in range(n):
+        if i + 3 > n:
+            break
+        key = data[i:i + 3]
+        lst = heads.get(key)
+        if lst is None:
+            lst = heads[key] = []
+        if run[i] < 16 or (i and data[i - 1] != data[i]):
+            lim = min(n - i, 0x2000)
+            bn = (0, 0)
+            for p in reversed(lst[-chain:]):
+                dist = i - p
+                if dist > 0xFF:
+                    break
+                L = common(p, i, lim)
+                if L > bn[0]:
+                    bn = (L, dist)
+            bf = (0, 0)
+            for k in range(1, 0x100):
+                p = i - 0x100 * k
+                if p < 0:
+                    break
+                if data[p:p + 3] == key:
+                    L = common(p, i, lim)
+                    if L > bf[0]:
+                        bf = (L, 0x100 * k)
+                if k >= 16 and bf[0] == 0:
+                    break
+            near[i], far[i] = bn, bf
+        lst.append(i)
+    dp0 = [0] * (n + 1)     # cost of data[i:] when a literal here starts a new run
+    dp1 = [0] * (n + 1)     # ... when a literal here extends the current run
+    ch = [None] * (n + 1)   # best non-literal choice: (cmd, length, dist)
+    cn = [INF] * (n + 1)
+    for i in range(n - 1, -1, -1):
+        best, choice = INF, None
+        r = run[i]
+        b = data[i]
+        lens = {r} | set(range(1 if b == 0 else 3, min(r, 12) + 1))
+        for l in lens:
+            c = (_cost(l) if b == 0 else _cost(l) + 1) + dp0[i + l]
+            if c < best:
+                best, choice = c, (0 if b == 0 else 2, l, 0)
+        for (L, dist), extra in ((near[i], 1), (far[i], 3)):
+            if L >= 3:
+                for l in {L, 63, 0x13F} | set(range(3, min(L, 24) + 1)):
+                    if 3 <= l <= L:
+                        c = _cost(l) + extra + dp0[i + l]
+                        if c < best:
+                            best, choice = c, (3, l, dist)
+        cn[i], ch[i] = best, choice
+        dp1[i] = min(1 + dp1[i + 1], best)
+        dp0[i] = min(2 + dp1[i + 1], best)
+    out = bytearray()
+    lit = bytearray()
+
+    def flush():
+        nonlocal lit
+        p = 0
+        while p < len(lit):
+            k = min(len(lit) - p, 0x13F + 0xFFFFFF)
+            out.extend(_emit(1, k, bytes(lit[p:p + k])))
+            p += k
+        lit = bytearray()
+    i, inrun = 0, False
+    while i < n:
+        litc = (1 if inrun else 2) + dp1[i + 1]
+        if ch[i] is not None and cn[i] <= litc:
+            flush()
+            cmd, l, dist = ch[i]
+            if cmd == 0:
+                out.extend(_emit(0, l))
+            elif cmd == 2:
+                out.extend(_emit(2, l, bytes([data[i]])))
+            elif dist <= 0xFF:
+                out.extend(_emit(3, l, bytes([dist])))
+            else:
+                out.extend(_emit(3, l, bytes([0, (dist - 0x100) >> 8, 0])))
+            i += l
+            inrun = False
+        else:
+            lit.append(data[i])
+            i += 1
+            inrun = True
+    flush()
+    return bytes(out)
+
+
 def write_table(exe_body, table):
     """Store (sector, size) pairs back into the EXE body (bytearray)."""
     o = TABLE - 0x80010000
@@ -153,11 +266,57 @@ def write_table(exe_body, table):
 
 
 def rebuild(gd, table, replace):
-    """Lay the files out again, in order, sector-aligned.
+    """Lay the files out again, sector-aligned.
 
     gd: original GAME.DAT bytes; table: original (sector, size) list;
     replace: {index: new stored bytes}. Returns (new GAME.DAT, new table).
-    The result has exactly the original length (files must still fit)."""
+    The result has exactly the original length (files must still fit).
+
+    First choice: every file stays in its original sectors; a replaced file
+    that needs more sectors than it had moves into space freed by files that
+    shrank (the loader at 0x8003A448 reads each file by its own table entry,
+    so files need not be in order). Unchanged sectors stay byte-identical,
+    which keeps patches small. If that does not fit, the files are packed in
+    order instead."""
+    placed = _in_place(gd, table, replace)
+    if placed is not None:
+        return placed
+    return _packed(gd, table, replace)
+
+
+def _in_place(gd, table, replace):
+    sec = lambda n: (n + 2047) // 2048  # noqa: E731
+    holes = []
+    grow = []
+    new_table = list(table)
+    for i, (s0, size) in enumerate(table):
+        if i not in replace:
+            continue
+        k0, k = sec(size), sec(len(replace[i]))
+        if k <= k0:
+            new_table[i] = (s0, len(replace[i]))
+            if k < k0:
+                holes.append([s0 + k, k0 - k])
+        else:
+            grow.append(i)
+            holes.append([s0, k0])
+    for i in sorted(grow, key=lambda i: -len(replace[i])):
+        k = sec(len(replace[i]))
+        fit = [h for h in holes if h[1] >= k]
+        if not fit:
+            return None
+        h = min(fit, key=lambda h: h[1])
+        new_table[i] = (h[0], len(replace[i]))
+        h[0] += k
+        h[1] -= k
+    out = bytearray(gd)
+    for i, data in replace.items():
+        s0 = new_table[i][0] * 2048
+        out[s0:s0 + sec(len(data)) * 2048] = data + bytes(sec(len(data)) * 2048 - len(data))
+    return bytes(out), new_table
+
+
+def _packed(gd, table, replace):
     out = bytearray()
     new_table = []
     for i, (sec, size) in enumerate(table):

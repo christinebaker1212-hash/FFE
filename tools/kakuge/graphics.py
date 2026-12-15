@@ -374,13 +374,19 @@ def run(gd, table, previews=None):
                 im.paste(before, (0, 0))
                 im.paste(after, (c.w + 8, 0))
                 im.save(os.path.join(previews, '%03d_%02d.png' % (f, k)))
-        if obj[0] == 'archive':
-            blocks = list(obj[3])
-            for k in changed:
-                blocks[k] = gamedat.compress(bytes(obj[2][k]))
-            result[f] = gfx.archive_join(obj[1], blocks)
-        else:
-            result[f] = gamedat.compress(bytes(obj[1]))
+        # greedy compression, or the slower best parse when the greedy result
+        # would need more sectors than the original file had
+        sectors = (table[f][1] + 2047) // 2048
+        for comp in (gamedat.compress, gamedat.compress_best):
+            if obj[0] == 'archive':
+                blocks = list(obj[3])
+                for k in changed:
+                    blocks[k] = comp(bytes(obj[2][k]))
+                result[f] = gfx.archive_join(obj[1], blocks)
+            else:
+                result[f] = comp(bytes(obj[1]))
+            if (len(result[f]) + 2047) // 2048 <= sectors:
+                break
     return result
 
 

@@ -61,25 +61,77 @@ Shigihara Ai, Shia Chen, Kai Mitnick, Yatsuzuki Tetsu.
   padding to the box width. The English needs a real break, so this goes with the
   wrap patch below.
 
-### Renderer
+### Renderer (original)
 
 - Text renderer at `0x8004767C`. Bytes `0x20`–`0x5F` draw from a built-in 8×12
   font at `0x80063298` (capitals only). Every other code goes through the BIOS
-  kanji font (Shift-JIS). Readable English needs lowercase glyphs and a
-  proportional-width hook in this routine.
-- Help-box wrapping at `0x800479D0` copies two bytes at a time (one full-width
-  character), so it must be patched for single-byte English.
+  kanji font (Shift-JIS).
+- `0x800479D0` is not a help-box wrapper (as first assumed): it builds the
+  candidate list of the name-entry screen. Help lines are drawn line by line by
+  the message routines below.
 - Name entry letter grids: `0x800158A8` (full-width A–Z, symbols, digits, 132 bytes)
   and `0x8001592C` (hiragana, 124 bytes); `0x800159A8` is a blank grid.
-  English entry needs a lowercase grid in place of the kana.
+
+## The English build (`tools/kakuge/build.py`)
+
+`python3 tools/kakuge/build.py ORIGINAL.bin OUTPUT.bin` checks the SHA-1 of the
+original disc and writes the English image (same size, EDC/ECC recomputed by
+`disc.py`). `verify.py` checks every reference and draws every string through the
+patched routines in a CPU emulator (unicorn, with the BIOS font).
+
+- **Renderer** (`asm_render.py`): a new routine in place of `0x8004767C`, same
+  interface. Bytes `0x20`–`0x7F` draw a proportional Latin font (`font.py`; a
+  normal and a condensed set, each widths[96] + bitmaps[96×12]); bytes ≥ `0x80`
+  still go to the BIOS font through `Krom2RawAdd`; `0x01`/`0x02` switch the
+  condensed set on/off; `0x10`–`0x1F` move the pen to x = 16·n (columns). Ink and
+  shadow colours are as before.
+- **Message boxes**: `MSG` (`0x800468B0`) and the story routine (`0x80044FF4`)
+  are rewritten to draw up to 3 lines split at `\n` (shared `LINES3` at MSG+8),
+  so English help and dialogue wrap by pixel width instead of full-width padding.
+- **Text placement**: strings that fit stay where they are; the rest are placed
+  into the freed string areas (plus the old 8×12 font, no longer read), and every
+  reference is rewritten. The `$gp` words at `0x80069EA0`–`0x8006A0DC` are reached
+  by `lui`/`addiu` pairs, so they are placed in their own pool near the original
+  area. Fixed slots (`%10s` move-name pairs, Cancel/OK on the name entry) are
+  written as overrides with column tab codes. The memory-card save title is drawn
+  by the BIOS, so it is stored full-width (`Kakuge Yarou Creator:%16s`).
+- **Name entry**: the hiragana grid becomes `a`–`z`, punctuation and digits; each
+  letter cell offers its capital as the variant, and the kanji-candidate ranges
+  are emptied (first > last).
+- **Graphics**: `graphics.py` redraws the Japanese pictures in GAME.DAT, then
+  `gamedat.rebuild` lays the files out again and the file table in the EXE is
+  rewritten (see below).
 
 ## GAME.DAT
 
 - 283 files; the file table at `0x80061D38` holds (sector, size) pairs.
 - Custom compressor, decoder at `0x80047318`: a control byte with a 2-bit command
-  plus a 6-bit count; the commands are zero run, literal, byte run and back-reference.
-  The decoded files are standard TIM images.
-- Japanese graphics to redraw: every editor and menu frame (file 5), battle icon
-  sheet (`004_11`), logo (`006_00`), title cards 開幕 / 終劇 / 警告 / 完
-  (files 144–147), continue screen (152), staff credits (283), and the signs and
-  banners in stage backgrounds 016, 033 and 044.
+  plus a 6-bit count; the commands are zero run, literal, byte run and back-reference
+  (distance 1–255, or a multiple of 256). `gamedat.compress` is greedy;
+  `gamedat.compress_best` finds the cheapest parse and is used for a file that
+  would otherwise need more sectors than the original. The decoded files are
+  standard TIM images; file 4 is an archive of separately compressed TIMs.
+- `rebuild` keeps every file in its original sectors when its sector count is
+  unchanged, so a patch only carries the files that were redrawn.
+
+### Redrawn graphics (0-based file numbers)
+
+| File | Picture | English |
+|---|---|---|
+| 3 image 11 | move-attribute icon sheet | MULTI HIT, DOWN, LAUNCH, BLOW AWAY, AIR ONLY, FIRE, BOLT, NO GUARD ×4, THROW, YAROU n BAR(S), RECOVER, STK/CHG/SP, UNUSED, YES/NONE/ATTACK/DEFENSE |
+| 3 image 12 | title-screen wallpaper tile | rebuilt from the new logo |
+| 4 (archive) | editor and menu frames | every label, tab and title |
+| 5 image 0 | title logo | KAKUGE YAROU, same gold/silver/copper lighting |
+| 15, 32, 43 | stage backgrounds | 大福飯店 → DAIFUKU RESTAURANT; 清酒 → SA·KE, 愛のしじみ汁 → CLAM SOUP OF LOVE; 全クラス合同 学芸会 → ALL-CLASS JOINT · SCHOOL ARTS SHOW |
+| 165, 199, 213 | their stage-select thumbnails | follow the redrawn stages |
+| 143–146 | story title cards 開幕 / 終劇 / 警告 / 完 | Opening / Finale / WARNING / The End |
+| 274–277 | the same cards as thumbnails | |
+| 151 | continue screen | I'll give you one more chance / Try Again / Give Up |
+| 282 | staff roll (8 pages of 256×256) | every Japanese line, in two columns as drawn |
+
+The other neon signs in stage 32 are a few pixels of scribble and are left as
+drawn; so are lines of the staff roll already in Latin letters.
+
+Tools: `gfx.py` (TIM canvas, small fonts, lettering helpers), `logo.py` (the
+logo), `brush.py` (brush lettering for the title cards), `credits.py` (staff
+roll), `signs.py` (repainting and lettering in 8-bpp stage art).

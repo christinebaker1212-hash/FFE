@@ -14,7 +14,8 @@ ROM images are **not** included and must never be committed. The patches target:
 The same rules also cover **Kakuge Yarou - Fighting Game Creator** (PlayStation,
 Japan, SLPS-02595): disc `Kakuge Yarou - Fighting Game Creator (Japan).bin`
 (+ `.cue`), SHA-1 `412a7d7058a8685d21fd76871d7ce93a1c71e539`. Notes in
-`docs/kakuge-engine-notes.md`; the extractor is `tools/kakuge/extract.py`.
+`docs/kakuge-engine-notes.md`; the extractor is `tools/kakuge/extract.py` and the
+English image is built by `tools/kakuge/build.py` (patch: `patches/kakuge_en.bps`).
 
 ## Translation rules (set by the project owner — binding)
 
@@ -37,7 +38,11 @@ Japan, SLPS-02595): disc `Kakuge Yarou - Fighting Game Creator (Japan).bin`
   - `emu/` — patch + script to build a headless emulator (cynes) with 512KB
     MMC1 support, used to check text in-game
   - `ff3/` — FF III character table and script extractor
-  - `kakuge/` — Kakuge Yarou disc reader and script extractor (Shift-JIS, PS1)
+  - `kakuge/` — Kakuge Yarou (PS1): disc reader/writer (`disc.py`), script
+    extractor, build (`build.py`: text placement, proportional renderer
+    `asm_render.py` + `font.py`, name entry), checker (`verify.py`), GAME.DAT
+    codec (`gamedat.py`) and the graphics redraws (`graphics.py`, with `gfx.py`,
+    `logo.py`, `brush.py`, `credits.py`, `signs.py`)
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

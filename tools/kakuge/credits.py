@@ -148,7 +148,9 @@ def _render(font_path, text):
     big = Image.new('L', (w * S, h * S), 0)
     big.paste(im, (0, 0))
     sm = big.resize((w, h), Image.BOX).load()
-    return {(i, j): sm[i, j] / 255 for j in range(h) for i in range(w) if sm[i, j] >= 24}, w, h
+    # the faintest edge pixels (under 16%) are left out: the roll must still
+    # compress into the 21 sectors of the original file
+    return {(i, j): sm[i, j] / 255 for j in range(h) for i in range(w) if sm[i, j] >= 40}, w, h
 
 
 def apply(page_canvases, font_path):

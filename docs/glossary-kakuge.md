@@ -50,6 +50,66 @@ Japanese personal names keep the game's family-name-first order.
 ## Formatting
 
 - A run of full-width spaces in the middle of a help line pads the text to the next
-  line of the box. It becomes `\n`; the wrap patch at `0x800479D0` will honour it.
+  line of the box. It becomes `\n`; the rewritten message routines (`MSG`, story box)
+  break lines there.
 - Leading full-width spaces (menu indents) become the same number of ASCII spaces.
 - `【%16s】` → `"%16s"` (brackets are not in the allowed character set).
+
+## Graphics
+
+| Japanese | English | Where |
+|---|---|---|
+| 格ゲー野郎 (logo) | KAKUGE YAROU | title logo |
+| 開幕 / 終劇 / 警告 / 完 | Opening / Finale / WARNING / The End | story-mode title cards |
+| もう一度チャンスをやろう / 挑戦する / あきらめる | I'll give you one more chance / Try Again / Give Up | continue screen |
+| 連続ヒット / ダウン / 浮かし / 吹っとばし / 空中専用 | MULTI HIT / DOWN / LAUNCH / BLOW AWAY / AIR ONLY | move-attribute icons |
+| 炎 / 雷 / 投げ / 回復 | FIRE / BOLT / THROW / RECOVER | move-attribute icons |
+| 防不可 全 / しゃがみ / 空中 / 立ち | NO GUARD ALL / CROUCH / AIR / STAND | move-attribute icons (防不可 = cannot be guarded) |
+| 野郎 1本 / 2本 / 3本 | YAROU 1 BAR / 2 BARS / 3 BARS | Yarou-gauge cost icons |
+| ﾚﾊﾞ / ﾀﾒ / 特 | STK / CHG / SP | command icons: lever (stick), charge, special button |
+| 未使用 / あり / なし / 攻撃 / 防御 | UNUSED / YES / NONE / ATTACK / DEFENSE | small icon labels |
+| 遠景 / 近景 | Far / Near | background editor layers |
+| 背景色 | BG Color | graphic editor tab |
+| 大福飯店 | DAIFUKU RESTAURANT | sign, back-street stage; 大福 is the shop's name |
+| 清酒 | SA·KE | corner sign, night-town stage; one syllable per face, as one kanji per face |
+| 愛のしじみ汁 | CLAM SOUP OF LOVE | neon sign, night-town stage |
+| 全クラス合同 学芸会 | ALL-CLASS JOINT · SCHOOL ARTS SHOW | banner, school-stage; 学 / 芸 / 会 → SCHOOL / ARTS / SHOW, one word per disc |
+
+STK / CHG / SP are abbreviated because the original icons are one or two
+characters wide.
+
+## Staff roll
+
+Names are family name first, as in the roll. Readings marked † are not printed
+anywhere in the game and are the most common reading of the kanji; they could not
+be confirmed.
+
+| Japanese | English |
+|---|---|
+| 米 謙 | Yone Ken † |
+| 釣崎 力 | Tsurisaki Chikara † |
+| 骨 凡太 | Hone Bonta † (looks like a pen name) |
+| 川瀬 尚男 | Kawase Hisao † |
+| 山岸 徹一 | Yamagishi Tetsuichi † |
+| 中村 基 | Nakamura Motoi † |
+| 筆坂 明規 | Fudesaka Akinori † |
+| 渡部 要 | Watanabe Kaname † (渡部 is also read Watabe) |
+| 羽田 浩二 | Hata Koji † (羽田 is also read Haneda) |
+| 東 厚治 | Azuma Koji † |
+| 小野沢 信 | Onozawa Shin † |
+| 今野 友樹 | Konno Tomoki † |
+| 河野 智美 | Kono Tomomi † (also Kawano) |
+| 宮本 英 | Miyamoto Hide † |
+| 上田 若之 | Ueda Wakayuki † |
+| マーマーズグループ | Murmurs Group † (katakana spelling of a company name) |
+| スタジオちゅーりっぷ | Studio Tulip |
+| ティーズミュージックスタジオ | T's Music Studio |
+| 東京ゲームデザイナー学院 | Tokyo Game Designer Academy |
+| デ・ジ・キャラット | Di Gi Charat |
+| インクリメントP | Increment P |
+| 制作 / 製作 | Production / Produced by |
+| 原画 / 動画 / 動画チェック | Key Animation / In-Between Animation / In-Between Check |
+| メカニックデザイン／メカ作画監督 | Mecha Design / Mecha Animation Director |
+
+Voice-cast roles: 空手家 Karateka, ライダー Rider, プロレス Pro Wrestler,
+女子高生Ａ／Ｂ Schoolgirl A / B, カンフー Kung Fu.
