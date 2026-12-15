@@ -455,11 +455,13 @@ def graphic_editor(c):
     for y0, y1, word in ((56, 86, 'NORMAL'), (105, 135, 'DAMAGE')):
         c.replace(25, y0, 34, y1, {1}, 10)
         c.vtext_in((25, y0, 34, y1), word, 1, which='s')
-    # right-hand menu (dark ink on the panel)
+    # right-hand menu (dark ink on the panel). The game draws the button icons
+    # over x < 247, so the words are centred in 247-302 (condensed if needed)
     for y0, y1, word in ((32, 45, 'Palette'), (55, 68, 'Grid'), (76, 98, 'Put Dot'),
                          (105, 118, 'Eyedropper'), (128, 140, 'Menu')):
         c.replace(242, y0, 302, y1, {1}, 4)
-        c.text_in((243, y0, 302, y1), word, 1)
+        which = 'p' if gfx.text_width(word, 'p') <= 302 - 247 else 'c'
+        c.text_in((247, y0, 302, y1), word, 1, which=which)
 
 
 @edit(4, 20)
