@@ -388,6 +388,66 @@ def apply(D, exe, problems):
     D.replace_file('GAME.DAT', data)
 
 
+
+def erase_outlined(c, box, ink, outline, bg):
+    """Remove outlined lettering: ink pixels and the outline pixels touching
+    them become bg (art drawn in the outline colour elsewhere is kept)."""
+    x0, y0, x1, y1 = box
+    inks = {(x, y) for y in range(y0, y1) for x in range(x0, x1) if c.get(x, y) == ink}
+    ring = {(x + dx, y + dy) for (x, y) in inks for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    for (x, y) in ring:
+        if (x, y) in inks or (x0 <= x < x1 and y0 <= y < y1 and c.get(x, y) == outline):
+            c.set(x, y, bg)
+
+
+def graphic_editor(c):
+    # グラフィック / エディター over the pen icon
+    erase_outlined(c, (22, 16, 92, 47), 12, 2, 5)
+    c.text(43, 18, 'Graphic', 12, outline=2)
+    c.text(49, 33, 'Editor', 12, outline=2)
+    # ノーマル / ダメージ side tabs (green, dark ink)
+    for y0, y1, word in ((56, 86, 'NORMAL'), (105, 135, 'DAMAGE')):
+        c.replace(25, y0, 34, y1, {1}, 10)
+        c.vtext_in((25, y0, 34, y1), word, 1, which='s')
+    # right-hand menu (dark ink on the panel)
+    for y0, y1, word in ((32, 45, 'Palette'), (55, 68, 'Grid'), (76, 98, 'Put Dot'),
+                         (105, 118, 'Eyedropper'), (128, 140, 'Menu')):
+        c.replace(242, y0, 302, y1, {1}, 4)
+        c.text_in((243, y0, 302, y1), word, 1)
+
+
+@edit(4, 20)
+def f004_20(c):
+    guide(c)
+    graphic_editor(c)
+
+
+@edit(4, 21)
+def f004_21(c):
+    graphic_editor(c)
+    # 背景色 (background colour) tab
+    c.fill(264, 160, 300, 171, 2)
+    c.text_in((264, 159, 300, 171), 'BG Color', 12)
+
+
+@edit(4, 23)
+def f004_23(c):
+    """Controller setup window over the (darkened) options screen."""
+    # the backdrop's オプション title shows left of the window
+    c.replace(24, 15, 48, 34, {6}, 1)
+    c.text(26, 17, 'Options', 1, outline=6, clip=(24, 15, 48, 34))
+    # コントローラ
+    erase_outlined(c, (56, 13, 142, 31), 1, 12, 4)
+    c.text(61, 16, 'Controller', 1, outline=12)
+    # 攻撃1-3, 特殊行動: white with dark outline on chevron plates
+    for k, word in enumerate(['Attack 1', 'Attack 2', 'Attack 3', 'Special Actions']):
+        y0 = 64 + 32 * k
+        for y in range(y0 - 1, y0 + 16):
+            for x in range(124, 194):
+                if c.get(x, y) in (1, 14):
+                    c.set(x, y, 6 if y0 + 2 <= y <= y0 + 13 else 4)
+        c.text_in((130, y0 + 1, 189, y0 + 14), word, WHITE, outline=1)
+
 if __name__ == '__main__':
     import disc
     if len(sys.argv) < 3:

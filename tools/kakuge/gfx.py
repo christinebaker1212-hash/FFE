@@ -179,7 +179,10 @@ class Canvas:
         # rotate: text x -> screen up, text row -> screen x
         if w > y1 - y0:
             raise ValueError('vertical label %r does not fit' % s)
-        sx = x0 + (x1 - x0 - 9) // 2 - top
+        if which == 's':
+            sx = x0 + (x1 - x0 - 5) // 2
+        else:
+            sx = x0 + (x1 - x0 - 9) // 2 - top
         sy = y1 - 1 - (y1 - y0 - w) // 2
         pts = {(sx + r, sy - tx) for (tx, r) in mask}
         if sh is not None:
