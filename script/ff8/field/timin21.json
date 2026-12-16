@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{03:30}\n「列車が止まっているから仕方ない」",
-  "en": "{03:30}\n\"Trains are stopped, so we have no choice.\""
+  "en": "{03:30}\n\"The trains are stopped.  We have no choice.\""
  },
  {
   "id": 2,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "{03:34}\n「ちょっとだけお世話になろうよ」",
-  "en": "{03:34}\n\"Let's rely on her for a little while.\""
+  "en": "{03:34}\n\"Let's impose on her for a little while.\""
  },
  {
   "id": 20,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「なんだい、うるさいね！\n　うちには小さい子がいるんだ。\n　乱暴な真似はよしとくれ！」",
-  "en": "\"What is it, you're so loud!\n There's little kids in this house.\n Don't you go roughin' things up!\""
+  "en": "\"What is it?  Pipe down!\n There's little kids in this house.\n Don't you go roughin' things up!\""
  },
  {
   "id": 26,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "「母さんには昔……{09:60}\n　兵士を腕と料理と美貌で倒したという\n　３つの伝説が残っているらしいから」",
-  "en": "\"Way back when...{09:60} Mom supposedly\n beat soldiers with her fists, cooking and looks,\n so there's 3 legends about her.\""
+  "en": "\"Way back when...{09:60} Mom supposedly\n beat soldiers with fists, cooking, and looks.\n That's the 3 legends about her.\""
  },
  {
   "id": 30,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "「気をつけて行くんだよ」",
-  "en": "\"Take care on your way.\""
+  "en": "\"Be careful out there.\""
  },
  {
   "id": 51,

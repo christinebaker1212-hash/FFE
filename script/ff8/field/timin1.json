@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「どうじゃ、うまいじゃろぉ～？」",
-  "en": "\"How's that, tasty, ain't it~?\""
+  "en": "\"How is it?  Tasty, ain't it~?\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「地下から引いとる天然水なんじゃが\n　最初の頃だけ、体によぉー効くらしいんじゃ」{01}「わしゃ、もう飲み過ぎで、な～んも効果はないが\n　うまいから、ず～っと飲んでおるんじゃよ」",
-  "en": "\"It's natural water piped up from underground,\n and they say it does ye good, at first.\"{01}\"I've drunk so much it does nothin' for me now,\n but it's tasty, so I keep on drinkin' it.\""
+  "en": "\"It's natural water piped up from underground,\n and they say it's good for ye, at first.\"{01}\"I've drunk so much it does nothin' for me now,\n but it's tasty, so I keep on drinkin' it.\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "（開かない……？）",
-  "en": "(Won't open...?)"
+  "en": "(It won't open...?)"
  },
  {
   "id": 12,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "「人って不思議よね……{09:50}\n　誰に教わったわけでもないのに\n　なんで、恋をするんだろう……」",
-  "en": "\"People are strange, aren't they...{09:50}\n Nobody ever taught us,\n so why do we fall in love...\""
+  "en": "\"People are strange, aren't they...{09:50}\n Nobody ever taught us how,\n so why do we fall in love...\""
  },
  {
   "id": 27,
   "ja": "「人って不思議よね……{09:50}\n　誰に教わったわけでもないのに\n　なんで、人を傷つけるんだろう……」",
-  "en": "\"People are strange, aren't they...{09:50}\n Nobody ever taught us,\n so why do we hurt each other...\""
+  "en": "\"People are strange, aren't they...{09:50}\n Nobody ever taught us to,\n so why do we hurt each other...\""
  },
  {
   "id": 28,

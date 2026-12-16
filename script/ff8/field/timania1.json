@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "「世の中が荒れれば荒れるほど\n　『月刊武器』なんかのバトルシリーズが\n　売れるわけですよ」",
-  "en": "\"The rougher the world gets,\n the more the Battle series like\n 'Weapons Monthly' sells, see.\""
+  "en": "\"The rougher the world gets,\n the more Battle series books like\n 'Weapons Monthly' sell, see.\""
  },
  {
   "id": 12,
   "ja": "「（ここにはレジスタンスが多いからねえ。\n　　もっといろんなバトルシリーズ出したいねえ。\n　　ま、実際に戦う人は少ないんだけどね）」",
-  "en": "\"(There's a lotta resistance around here.\n  I'd love to put out more Battle series.\n  Not that many folks actually fight, though)\""
+  "en": "\"(There's a lotta resistance around here.\n  I'd love to put out more Battle series.\n  Not that many folks actually fight, though.)\""
  },
  {
   "id": 13,
@@ -72,17 +72,17 @@
  {
   "id": 14,
   "ja": "「魔女が出ましたか……。\n　（こりゃ商売のチャンスだよねえ）」",
-  "en": "\"A Witch has appeared, huh...\n (This is a business opportunity, right)\""
+  "en": "\"A Witch has appeared, huh...\n (Now that's a business opportunity.)\""
  },
  {
   "id": 15,
   "ja": "「はぁぁ……。\n　どうしてこうバトルシリーズ本ばかり売れるかねえ。\n　困った時代になったもんだなあ」",
-  "en": "\"Haaah...\n Why is it only Battle series books that sell?\n What troubled times we live in?\""
+  "en": "\"Haaah...\n Why is it only Battle series books that sell?\n What troubled times we live in.\""
  },
  {
   "id": 16,
   "ja": "「ん？　見学の若者たちだな？\n　何が聞きたいんだ？」\n（ティンバー・マニアックス社について）\n（別の男になる夢？　……について）\n（ティンバーの状況）\n（話しかけてみただけなんだよな）",
-  "en": "\"Hm?  You're the young visitors, eh?\n What do you want to ask?\"\n(About Timber Maniacs Inc.)\n(About dreaming... you're another man?)\n(Timber's situation)\n(Just wanted to talk)"
+  "en": "\"Hm?  You're the young visitors, eh?\n What do you want to ask?\"\n(About Timber Maniacs Inc.)\n(About dreaming of being another man?)\n(Timber's situation)\n(Just wanted to talk)"
  },
  {
   "id": 17,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "{03:30}\n「俺はラグナというガルバディア兵になった\n　夢を見たんです」{01}「いや、夢というか、もっと現実的でした。\n　しかも仲間も同じ体験をしたらしくて……」",
-  "en": "{03:30}\n\"I had a dream that I was\n a Galbadian soldier named Laguna.\"{01}\"No, more than a dream, it was more real.\n And my friends seem to have had it too...\""
+  "en": "{03:30}\n\"I had a dream that I was\n a Galbadian soldier named Laguna.\"{01}\"No, it was more than a dream... more real.\n And my friends seem to have had it too...\""
  },
  {
   "id": 21,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "「あの頃は今みたいに恵まれてなかったけど…　…\n　おもちゃなんかも手作りでな…　…\n　でも、自分たちでいろいろ工夫して…　…\n　それにくらべて最近の子供や若い奴らはよ…　…」",
-  "en": "\"Back then we weren't as well off as now..  ..\n even toys, we made by hand..  ..\n but we got creative on our own..  ..\n and compared to that, kids now..  ..\""
+  "en": "\"Back then we weren't as well off as now...\n even toys, we made by hand...\n but we got creative on our own...\n and compared to that, kids these days...\""
  },
  {
   "id": 24,
   "ja": "（……昔は良かった話だ）",
-  "en": "(...The 'good old days' talk.)"
+  "en": "(...The 'good old days' speech.)"
  },
  {
   "id": 25,
@@ -132,6 +132,6 @@
  {
   "id": 26,
   "ja": "（近ごろの若者で……悪かったな）",
-  "en": "(Sorry for being a youngster these days.)"
+  "en": "(Sorry for being one of 'kids these days.')"
  }
 ]
