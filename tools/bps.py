@@ -2,6 +2,8 @@
 
   python3 tools/bps.py make SOURCE TARGET OUT.bps
   python3 tools/bps.py apply SOURCE PATCH.bps OUT
+  python3 tools/bps.py make-linear SOURCE TARGET OUT.bps     (large images, streaming)
+  python3 tools/bps.py apply-files SOURCE PATCH.bps OUT      (large images)
 
 The encoder copies from the source wherever it can (SourceRead at the same offset,
 SourceCopy from anywhere, TargetCopy from earlier output), so a patch made against the
@@ -91,8 +93,86 @@ def apply(src, p):
     assert zlib.crc32(out) & 0xFFFFFFFF == int.from_bytes(p[-8:-4], 'little'), 'result mismatch'
     return bytes(out)
 
+def make_linear(src_path, tgt_path, out_path, chunk=1 << 20):
+    """Streaming encoder for large images (CD images): SourceRead where the target byte equals
+    the source byte at the same offset, TargetRead otherwise.  Memory stays at a few MB."""
+    import os
+    ss, ts = os.path.getsize(src_path), os.path.getsize(tgt_path)
+    out = open(out_path, 'wb'); hdr = bytearray(b'BPS1') + _num(ss) + _num(ts) + _num(0)
+    pcrc = zlib.crc32(hdr); out.write(hdr)
+    def emit(b):
+        nonlocal pcrc
+        pcrc = zlib.crc32(b, pcrc); out.write(b)
+    scrc = tcrc = 0; run_kind = None; run_len = 0; lit = bytearray()
+    def flush():
+        nonlocal run_kind, run_len, lit
+        if run_kind == 0 and run_len: emit(_num(((run_len - 1) << 2) | 0))
+        elif run_kind == 1 and lit: emit(_num(((len(lit) - 1) << 2) | 1) + bytes(lit))
+        run_kind = None; run_len = 0; lit = bytearray()
+    fs, ft = open(src_path, 'rb'), open(tgt_path, 'rb'); pos = 0
+    while pos < ts:
+        a = fs.read(chunk) if pos < ss else b''
+        b = ft.read(chunk)
+        scrc = zlib.crc32(a, scrc); tcrc = zlib.crc32(b, tcrc)
+        if a[:len(b)] == b:
+            if run_kind != 0: flush(); run_kind = 0
+            run_len += len(b)
+        else:
+            i = 0
+            while i < len(b):
+                same = i < len(a) and a[i] == b[i]
+                # find the end of this stretch
+                j = i
+                if same:
+                    while j < len(b) and j < len(a) and a[j] == b[j]: j += 1
+                    if j - i >= 8 or run_kind == 0:
+                        if run_kind != 0: flush(); run_kind = 0
+                        run_len += j - i; i = j; continue
+                else:
+                    while j < len(b) and not (j < len(a) and a[j] == b[j]): j += 1
+                if run_kind != 1: flush(); run_kind = 1
+                lit += b[i:j]; i = j
+        pos += len(b)
+    rest = fs.read()
+    while rest: scrc = zlib.crc32(rest, scrc); rest = fs.read()
+    flush()
+    emit(scrc.to_bytes(4, 'little')); emit(tcrc.to_bytes(4, 'little'))
+    out.write(pcrc.to_bytes(4, 'little')); out.close()
+
+def apply_files(src_path, patch_path, out_path):
+    """apply() for large images: source is read on demand."""
+    p = open(patch_path, 'rb').read()
+    assert p[:4] == b'BPS1', 'not a BPS patch'
+    assert zlib.crc32(p[:-4]) & 0xFFFFFFFF == int.from_bytes(p[-4:], 'little'), 'patch damaged'
+    fs = open(src_path, 'rb'); out = open(out_path, 'w+b')
+    i = 4
+    ss, i = _read(p, i); ts, i = _read(p, i); ms, i = _read(p, i); i += ms
+    sr = tr = 0; op = 0; tcrc = 0
+    while i < len(p) - 12:
+        d, i = _read(p, i); cmd = d & 3; n = (d >> 2) + 1
+        if cmd == 0: fs.seek(op); b = fs.read(n)
+        elif cmd == 1: b = p[i:i + n]; i += n
+        elif cmd == 2:
+            o, i = _read(p, i); sr += -(o >> 1) if o & 1 else o >> 1
+            fs.seek(sr); b = fs.read(n); sr += n
+        else:
+            o, i = _read(p, i); tr += -(o >> 1) if o & 1 else o >> 1
+            out.flush(); bb = bytearray()
+            for _ in range(n):
+                if tr < op: out.seek(tr); bb += out.read(1)
+                else: bb.append(bb[tr - op])
+                tr += 1
+            out.seek(op); b = bytes(bb)
+        out.seek(op); out.write(b); op += len(b); tcrc = zlib.crc32(b, tcrc)
+    assert op == ts and tcrc == int.from_bytes(p[-8:-4], 'little'), 'output mismatch'
+    out.close()
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'make':
+    if sys.argv[1] == 'make-linear':
+        make_linear(sys.argv[2], sys.argv[3], sys.argv[4]); print(sys.argv[4])
+    elif sys.argv[1] == 'apply-files':
+        apply_files(sys.argv[2], sys.argv[3], sys.argv[4]); print('wrote', sys.argv[4])
+    elif sys.argv[1] == 'make':
         src, tgt = open(sys.argv[2], 'rb').read(), open(sys.argv[3], 'rb').read()
         p = make(src, tgt)
         assert apply(src, p) == tgt
