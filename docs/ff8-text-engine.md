@@ -123,3 +123,38 @@ for 0-terminated strings that read as Japanese (bigram check against the field s
   - root 132: station / place names (u16 count, u16 offsets);
   - root 1 (LZS): Shift-JIS anti-modification message; root 25: ASCII debug menu labels.
 - The world map overlay (root 27) has no text of its own.
+
+## Inserting the English text (`tools/ff8/build.py`, `inserts.py`, `insmisc.py`)
+Files that grow past the sectors they had are written after the end of the image (the PVD
+volume size and the IMG directory record are updated) and their table entry (root table, field
+table in root 2, battle table in root 26) is repointed. The exe (SLPS_018.80, identical on all
+discs, loaded at 0x8000F800) is written back in place, same size. Findings the inserters rely on:
+
+- **Kernel** (root 129) is copied by root 0 to 0x80077B20; the limit is 0x9E08 bytes (the next
+  used data is at 0x80081928, and root 25's debug checksum covers 0x9E07 bytes). Strings are read
+  as kernel + header[section] + u16 offset (0x80020F98), so text sections 31-55 can all point to
+  one deduplicated blob; data sections 0-30 keep their offsets (code hard-codes some of them,
+  e.g. section 2 at 0x80078A98), only their u16 text pointers are remapped.
+- **Menu archive** (root 22): sub-file table in the exe at 0x800543F8 (u32 offset|1, u32 size;
+  0xFFFFFFFF unused; 186 entries), loader 0x80036078(subfile, dest). Sub-file 1 loads to
+  0x801E1000 (room 0x3000, modules start at 0x801E4000); sub-file 87 to 0x801D2000 and
+  0x801E7CA0 (room 0x3800). Information: index sub-file 127, chunks 128+n loaded by root 20 to
+  0x801D2000 (ref = chunk<<16 | offset, chunk max 0x3800); sub-files 134-159 are free.
+  A piece that outgrows its slot is appended to root 22 and its table entry repointed.
+- **Monster files** are loaded whole to 0x801A0000; limit 0x801E8000.
+- **Exe free area**: the function at 0x8001F5A4 is 1024 `nop`s then `jr ra` and is only called at
+  its start; it is replaced by `jr ra; nop`, which frees 0x8001F5AC-0x800205A4 (4088 bytes of
+  always-resident RAM). Card names (table user 0x80023A30, lui 0x80023A38 / addiu 0x80023A44),
+  the disc / draw point messages (u32 offsets at 0x80055144) and the card game message table
+  (shared by root 17, 1 code ref, and root 24, 26 code refs) are moved there.
+- **Overlays**: roots 4, 7 and 10 end their text with 1 KB unreferenced zero pads. Root 4 0x8894
+  is an exact copy of menu sub-file 0 (read through 0x801F1050 when a0 = 0); its places table
+  (0x9410, u16 n = 251, offsets relative to the table; 0x9010-0x9410 is data) uses ": " where the
+  Japanese has a separator so the English fits. Root 10's refine blocks (0x5450, 0x63E3, 0x79EC,
+  0x7EEF, 0x8490) are found through ten lui/addiu pairs. Root 132 is never loaded (leftover data).
+- **G.F. name field**: 12 bytes (11 characters) in the 0x44-byte G.F. record that goes into the
+  save data, so グラシャラボラス is written G-Labolas and デビルトーマス？ (root 22's unused
+  list) Dvl Thomas?; the full names appear in all other text.
+- **Patches**: `tools/bps.py make_sectors` codes each sector against the same sector or against
+  the sector a relocated file came from (Mode 2 EDC/ECC do not cover the header, so a moved
+  sector differs only in its 4 header bytes).
