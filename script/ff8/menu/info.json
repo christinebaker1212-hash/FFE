@@ -3128,7 +3128,7 @@
  {
   "id": 521,
   "ja": "　{06:24}属性{06:27}とは物体やエネルギーの性質のことで、炎・冷気・\n雷・地・毒・風・水・聖の８種類があります。\n　たとえば、炎の属性の魔法は、炎の性質を持っていて、\n冷気の属性のモンスターは冷気の性質を持っている、\nということです。\n　この性質によってダメージが変化することがあります。\n\n　また、どの属性にも属さない、無属性という性質もあ\nります。\n　無属性は、属性による影響をいっさい受けません。",
-  "en": "  {06:24}Elements{06:27} are properties of things or energy: Fire, Cold,\nThunder, Earth, Poison, Wind, Water and Holy, 8 in all.\n  For example, Fire-element magic has the property of\nfire, and a Cold-element monster has the property of\ncold.\n  Damage can change because of these properties.\n\n  There's also a property called non-elemental, which\nbelongs to no element.\n  Non-elemental is not affected by elements at all.",
+  "en": "  {06:24}Elements{06:27} are properties of things or energy, 8 in all:\nFire, Cold, Thunder, Earth, Poison, Wind, Water, Holy.\n  For example, Fire-element magic has the property of\nfire, and a Cold-element monster has the property of\ncold.\n  Damage can change because of these properties.\n\n  There's also a property called non-elemental, which\nbelongs to no element.\n  Non-elemental is not affected by elements at all.",
   "max": 340
  },
  {
@@ -3242,13 +3242,13 @@
  {
   "id": 540,
   "ja": "戦闘不能・即死",
-  "en": "",
+  "en": "KO / Instant Death",
   "max": 288
  },
  {
   "id": 541,
   "ja": "戦闘不能は、ＨＰが０になり、戦闘ができない状態。\n即死は、ステータス変化で、いきなり戦闘不能にすることです。\nバトル終了後にも継続します。\n{06:24}変化させる{06:27}\n　　・デス（魔法）\n　　・デスストーン（アイテム）\n{06:24}解除する{06:27}\n　　・レイズ、アレイズ（魔法）\n　　・フェニックスの尾、メガフェニックス（アイテム）\n　　・そせい（コマンド）\n",
-  "en": "",
+  "en": "KO: HP has hit 0 and the character can't fight.\nInstant death is a status change that KOs all at once.\nIt persists even after the battle ends.\n{06:24}Caused by{06:27}\n    · Death (magic)\n    · Death Stone (item)\n{06:24}Removed by{06:27}\n    · Raise, Arise (magic)\n    · Phoenix Tail, Mega Phoenix (items)\n    · Revive (command)\n",
   "max": 340
  },
  {
@@ -3260,7 +3260,7 @@
  {
   "id": 543,
   "ja": "行動するたびに、ＨＰが減少する状態です。\nバトル終了後も継続します。\n\n{06:24}変化させる{06:27}\n　　・バイオ（魔法）\n{06:24}解除する{06:27}\n　　・エスナ（魔法）\n　　・毒消し、万能薬、万能薬改、エリクサー、ラストエリクサー\n　　　（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "A state where HP goes down with every action.\nIt persists after the battle ends.\n\n{06:24}Caused by{06:27}\n    · Bio (magic)\n{06:24}Removed by{06:27}\n    · Esuna (magic)\n    · Antidote, Panacea, Panacea+, Elixir, Last Elixir\n      (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3272,7 +3272,7 @@
  {
   "id": 545,
   "ja": "石になってしまい行動ができない状態で、戦闘不能ではな\nいが、パーティ全員が石化した場合は、全滅となります。\nバトル終了後も継続します。\n{06:24}変化させる{06:27}\n　　・ブレイク（魔法）\n{06:24}解除する{06:27}\n　　・エスナ（魔法）\n　　・金の針、万能薬、万能薬改、エリクサー、ラストエリクサー\n　　　（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Turned to stone and unable to act; it isn't KO, but if\nthe whole party is petrified, the party is wiped out.\nIt persists after the battle ends.\n{06:24}Caused by{06:27}\n    · Break (magic)\n{06:24}Removed by{06:27}\n    · Esuna (magic)\n    · Gold Needle, Panacea, Panacea+, Elixir, Last Elixir\n      (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3284,7 +3284,7 @@
  {
   "id": 547,
   "ja": "目が見えなくなり、攻撃が当たりにくくなる状態です。\nバトル終了後も継続します。\n\n{06:24}変化させる{06:27}\n　　・ブライン（魔法）\n{06:24}解除する{06:27}\n　　・エスナ（魔法）\n　　・目薬、万能薬、万能薬改、エリクサー、ラストエリクサー\n　　　（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Can't see, so attacks have trouble hitting.\nIt persists after the battle ends.\n\n{06:24}Caused by{06:27}\n    · Blind (magic)\n{06:24}Removed by{06:27}\n    · Esuna (magic)\n    · Eye Drops, Panacea, Panacea+, Elixir, Last Elixir\n      (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3296,7 +3296,7 @@
  {
   "id": 549,
   "ja": "口がきけなくなり、魔法、Ｇ．Ｆ．、ドローのコマンドが使えなく\nなります。\nバトル終了後も継続します。\n{06:24}変化させる{06:27}\n　　・サイレス（魔法）\n{06:24}解除する{06:27}\n　　・エスナ（魔法）\n　　・山彦草、万能薬、万能薬改、エリクサー、ラストエリクサー\n　　　（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Unable to speak; the Magic, G.F. and Draw commands\ncan't be used.\nIt persists after the battle ends.\n{06:24}Caused by{06:27}\n    · Silence (magic)\n{06:24}Removed by{06:27}\n    · Esuna (magic)\n    · Echo Grass, Panacea, Panacea+, Elixir, Last Elixir\n      (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3308,7 +3308,7 @@
  {
   "id": 551,
   "ja": "力は上がるが、コマンド入力ができなくなり、ひたすら\n戦いつづけます。\n\n{06:24}変化させる{06:27}\n　　・バーサク（魔法）\n{06:24}解除する{06:27}\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・万能薬、万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Strength goes up, but no commands can be entered, and\nthe character just keeps on fighting.\n\n{06:24}Caused by{06:27}\n    · Berserk (magic)\n{06:24}Removed by{06:27}\n    · End of battle\n    · Esuna (magic)\n    · Panacea, Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3320,7 +3320,7 @@
  {
   "id": 553,
   "ja": "攻撃力が上がりますが、回復魔法やアイテムで反対にダメ\nージを受けてしまう状態です。\n\n{06:24}変化させる{06:27}\n　　・ゾンビー（魔法）\n{06:24}解除する{06:27}\n　　・エスナ（魔法）\n　　・聖水、万能薬、万能薬改（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Attack goes up, but in this state, healing magic and\nitems deal damage instead.\n\n{06:24}Caused by{06:27}\n    · Zombie (magic)\n{06:24}Removed by{06:27}\n    · Esuna (magic)\n    · Holy Water, Panacea, Panacea+ (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3332,19 +3332,19 @@
  {
   "id": 555,
   "ja": "眠ってしまい、行動できない状態です。\n{06:24}変化させる{06:27}\n　　・スリプル（魔法）\n{06:24}解除する{06:27}\n　　・物理攻撃を受ける\n　　・時間の経過\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・万能薬、万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "A state where the character falls asleep and can't act.\n{06:24}Caused by{06:27}\n    · Sleep (magic)\n{06:24}Removed by{06:27}\n    · Taking a physical attack\n    · Time passing\n    · End of battle\n    · Esuna (magic)\n    · Panacea, Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
   "id": 556,
   "ja": "ヘイスト",
-  "en": "",
+  "en": "Haste",
   "max": 288
  },
  {
   "id": 557,
   "ja": "スピードがアップして、ＡＴＢゲージが早くたまる状態です。\nしかし、スピードがアップした分、シェル、プロテスといった\n状態も早く終ってしまいます。\n\n{06:24}変化させる{06:27}\n　　・ヘイスト（魔法）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "Speed goes up, so the ATB gauge fills faster.\nBut since speed goes up, states like Shell and Protect\nalso run out sooner.\n\n{06:24}Caused by{06:27}\n    · Haste (magic)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
@@ -3356,7 +3356,7 @@
  {
   "id": 559,
   "ja": "スピードがダウンして、ＡＴＢゲージのたまるのがおそくなる\n状態です。\n{06:24}変化させる{06:27}\n　　・スロウ（魔法）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "A state where speed goes down and the ATB gauge fills\nmore slowly.\n{06:24}Caused by{06:27}\n    · Slow (magic)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Esuna (magic)\n    · Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
@@ -3368,67 +3368,67 @@
  {
   "id": 561,
   "ja": "動きが止まって、コマンド入力ができなくなる状態です。\n\n{06:24}変化させる{06:27}\n　　・ストップ（魔法）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）",
-  "en": "",
+  "en": "Movement stops and no commands can be entered.\n\n{06:24}Caused by{06:27}\n    · Stop (magic)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Esuna (magic)\n    · Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)",
   "max": 340
  },
  {
   "id": 562,
   "ja": "リジェネ",
-  "en": "",
+  "en": "Regen",
   "max": 288
  },
  {
   "id": 563,
   "ja": "バトル中に少しずつＨＰが回復してゆく状態です。\n\n{06:24}変化させる{06:27}\n　　・リジェネ（魔法）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "HP is restored little by little during battle.\n\n{06:24}Caused by{06:27}\n    · Regen (magic)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
   "id": 564,
   "ja": "プロテス",
-  "en": "",
+  "en": "Protect",
   "max": 288
  },
  {
   "id": 565,
   "ja": "物理攻撃を受けたときに、ダメージを１／２にできる状態です。\n\n{06:24}変化させる{06:27}\n　　・プロテス（魔法）\n　　・プロテスストーン（アイテム）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "Damage from physical attacks is halved.\n\n{06:24}Caused by{06:27}\n    · Protect (magic)\n    · Protect Stone (item)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
   "id": 566,
   "ja": "シェル",
-  "en": "",
+  "en": "Shell",
   "max": 288
  },
  {
   "id": 567,
   "ja": "魔法攻撃を受けたときに、ダメージを１／２にできる状態です。\n\n{06:24}変化させる{06:27}\n　　・シェル（魔法）\n　　・シェルストーン（アイテム）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "Damage from magic attacks is halved.\n\n{06:24}Caused by{06:27}\n    · Shell (magic)\n    · Shell Stone (item)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
   "id": 568,
   "ja": "リフレク",
-  "en": "",
+  "en": "Reflect",
   "max": 288
  },
  {
   "id": 569,
   "ja": "単体を対象にした魔法を反射できる状態ですが、魔法の中に\nは反射できないものもあります。\n\n{06:24}変化させる{06:27}\n　　・リフレク（魔法）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "A state where single-target magic can be reflected, but\nsome magic can't be reflected.\n\n{06:24}Caused by{06:27}\n    · Reflect (magic)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
   "id": 570,
   "ja": "オーラ",
-  "en": "",
+  "en": "Aura",
   "max": 288
  },
  {
   "id": 571,
   "ja": "特殊技が出やすくなる状態です。\n\n{06:24}変化させる{06:27}\n　　・オーラ（魔法）\n　　・オーラストーン（アイテム）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "A state where special moves come out more easily.\n\n{06:24}Caused by{06:27}\n    · Aura (magic)\n    · Aura Stone (item)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
@@ -3440,55 +3440,55 @@
  {
   "id": 573,
   "ja": "特殊技が出なくなる状態です。\n{06:24}変化させる{06:27}\n　　なし\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・聖水、万能薬、万能薬改、エリクサー、ラストエリクサー\n　　　（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "A state where special moves don't come out.\n{06:24}Caused by{06:27}\n    None\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Esuna (magic)\n    · Holy Water, Panacea, Panacea+, Elixir, Last Elixir\n      (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
   "id": 574,
   "ja": "死の宣告",
-  "en": "",
+  "en": "Doom",
   "max": 288
  },
  {
   "id": 575,
   "ja": "カウントが０になると、戦闘不能となる状態です。\n\n{06:24}変化させる{06:27}\n　　・しのせんこく（コマンド）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "The character is KO'd when the count hits 0.\n\n{06:24}Caused by{06:27}\n    · Doom (command)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
   "id": 576,
   "ja": "無敵",
-  "en": "",
+  "en": "Invincible",
   "max": 288
  },
  {
   "id": 577,
   "ja": "ダメージを受けず、ステータス変化もしない状態です。\n\n{06:24}変化させる{06:27}\n　　・英雄の薬　試作型、英雄の薬、聖戦の薬　試作型、\n　　　聖戦の薬（アイテム）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n",
-  "en": "",
+  "en": "No damage is taken and no status changes occur.\n\n{06:24}Caused by{06:27}\n    · Hero Drug Beta, Hero Drug, Crusade Beta,\n      Crusade Drug (items)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n",
   "max": 340
  },
  {
   "id": 578,
   "ja": "石化中",
-  "en": "",
+  "en": "Petrifying",
   "max": 288
  },
  {
   "id": 579,
   "ja": "カウントが０になると、石化となる状態です。\n{06:24}変化させる{06:27}\n　　なし\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・金の針、万能薬、万能薬改、エリクサー、ラストエリクサー\n　　　（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Petrification sets in when the count hits 0.\n{06:24}Caused by{06:27}\n    None\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Esuna (magic)\n    · Gold Needle, Panacea, Panacea+, Elixir, Last Elixir\n      (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
   "id": 580,
   "ja": "レビテト",
-  "en": "",
+  "en": "Levitate",
   "max": 288
  },
  {
   "id": 581,
   "ja": "身体が浮き上がっている状態で、地属性の攻撃を受けつけなく\nなります。\n\n{06:24}変化させる{06:27}\n　　・レビテト（魔法）\n{06:24}解除する{06:27}\n　　・時間の経過\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "The body floats in the air, and the character becomes\nimmune to Earth-element attacks.\n\n{06:24}Caused by{06:27}\n    · Levitate (magic)\n{06:24}Removed by{06:27}\n    · Time passing\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
@@ -3500,67 +3500,67 @@
  {
   "id": 583,
   "ja": "コマンドが入力できず、敵味方両方を攻撃してしまう状態です。\n\n{06:24}変化させる{06:27}\n　　・コンフュ（魔法）\n{06:24}解除する{06:27}\n　　・物理攻撃を受ける\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・万能薬、万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "Can't take commands; attacks friend and foe alike.\n\n{06:24}Caused by{06:27}\n    · Confuse (magic)\n{06:24}Removed by{06:27}\n    · Taking a physical attack\n    · End of battle\n    · Esuna (magic)\n    · Panacea, Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
   "id": 584,
   "ja": "ダブル",
-  "en": "",
+  "en": "Double",
   "max": 288
  },
  {
   "id": 585,
   "ja": "２個の魔法を一度に使うことができる状態です。\n\n{06:24}変化させる{06:27}\n　　・ダブル（魔法）\n{06:24}解除する{06:27}\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "A state where 2 spells can be cast at once.\n\n{06:24}Caused by{06:27}\n    · Double (magic)\n{06:24}Removed by{06:27}\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
   "id": 586,
   "ja": "トリプル",
-  "en": "",
+  "en": "Triple",
   "max": 288
  },
  {
   "id": 587,
   "ja": "３個の魔法を一度に使うことができる状態です。\n\n{06:24}変化させる{06:27}\n　　・トリプル（魔法）\n{06:24}解除する{06:27}\n　　・バトルの終了\n　　・デスペル（魔法）\n",
-  "en": "",
+  "en": "A state where 3 spells can be cast at once.\n\n{06:24}Caused by{06:27}\n    · Triple (magic)\n{06:24}Removed by{06:27}\n    · End of battle\n    · Dispel (magic)\n",
   "max": 340
  },
  {
   "id": 588,
   "ja": "ぼうぎょ　",
-  "en": "",
+  "en": "Defend",
   "max": 288
  },
  {
   "id": 589,
   "ja": "物理ダメージを０に、魔法ダメージを１／２にできる状態です。\n\n{06:24}変化させる{06:27}\n　　・ぼうぎょ（コマンド）\n{06:24}解除する{06:27}\n　　・キャラクターが次の行動を決定する\n　　・バトルの終了\n",
-  "en": "",
+  "en": "Physical damage drops to 0; magic damage is halved.\n\n{06:24}Caused by{06:27}\n    · Defend (command)\n{06:24}Removed by{06:27}\n    · The character's next action is decided\n    · End of battle\n",
   "max": 340
  },
  {
   "id": 590,
   "ja": "体力０",
-  "en": "",
+  "en": "Vit 0",
   "max": 288
  },
  {
   "id": 591,
   "ja": "体力が０になってしまう状態です。\n\n{06:24}変化させる{06:27}\n　　・メルトン（魔法）\n{06:24}解除する{06:27}\n　　・バトルの終了\n　　・エスナ（魔法）\n　　・万能薬改、エリクサー、ラストエリクサー（アイテム）\n　　・ちりょう（コマンド）\n",
-  "en": "",
+  "en": "A state where Vitality drops to 0.\n\n{06:24}Caused by{06:27}\n    · Meltdown (magic)\n{06:24}Removed by{06:27}\n    · End of battle\n    · Esuna (magic)\n    · Panacea+, Elixir, Last Elixir (items)\n    · Treat (command)\n",
   "max": 340
  },
  {
   "id": 592,
   "ja": "ヴァリー",
-  "en": "",
+  "en": "Vari",
   "max": 288
  },
  {
   "id": 593,
   "ja": "魔女の力を発動した状態です。\nコマンド入力ができなくなり、持っている魔法を勝手に使います。\nただし、魔法の個数が減ることはなく、与えるダメージは通常の\n５倍になります。\n\n{06:24}変化させる{06:27}\n　　・ヴァリー（特殊技）\n{06:24}解除する{06:27}\n　　なし\n",
-  "en": "",
+  "en": "A state where the Witch's power has been unleashed.\nCommands can't be entered; magic is cast at will.\nHowever, the magic count doesn't go down, and damage\ndealt is 5 times the usual.\n\n{06:24}Caused by{06:27}\n    · Vari (special move)\n{06:24}Removed by{06:27}\n    None\n",
   "max": 340
  },
  {
@@ -3794,7 +3794,7 @@
  {
   "id": 632,
   "ja": "リジェネ",
-  "en": "",
+  "en": "Regen",
   "max": 288
  },
  {
@@ -3842,7 +3842,7 @@
  {
   "id": 640,
   "ja": "シェル",
-  "en": "",
+  "en": "Shell",
   "max": 288
  },
  {
@@ -3854,7 +3854,7 @@
  {
   "id": 642,
   "ja": "リフレク",
-  "en": "",
+  "en": "Reflect",
   "max": 288
  },
  {
@@ -3866,7 +3866,7 @@
  {
   "id": 644,
   "ja": "オーラ",
-  "en": "",
+  "en": "Aura",
   "max": 288
  },
  {
@@ -3878,7 +3878,7 @@
  {
   "id": 646,
   "ja": "ダブル",
-  "en": "",
+  "en": "Double",
   "max": 288
  },
  {
@@ -3890,7 +3890,7 @@
  {
   "id": 648,
   "ja": "トリプル",
-  "en": "",
+  "en": "Triple",
   "max": 288
  },
  {
@@ -3902,7 +3902,7 @@
  {
   "id": 650,
   "ja": "ヘイスト",
-  "en": "",
+  "en": "Haste",
   "max": 288
  },
  {
@@ -4046,7 +4046,7 @@
  {
   "id": 674,
   "ja": "レビテト",
-  "en": "",
+  "en": "Levitate",
   "max": 288
  },
  {
