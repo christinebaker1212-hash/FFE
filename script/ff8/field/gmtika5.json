@@ -2,151 +2,151 @@
  {
   "id": 0,
   "ja": "警備兵\n「おい！　そこの！\n　見かけない顔だな…」",
-  "en": ""
+  "en": "Guard\n\"Hey!  You there!\n Don't recognize your face...\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「まあ、この際、誰でもいいんだけどな…」{01}「人手が足りんので\n　すまんがあんたらも手伝ってくれ！」",
-  "en": ""
+  "en": "Guard\n\"Well, right now, anybody'll do...\"{01}\"We're short-handed, so\n sorry, but you lot help out too!\""
  },
  {
   "id": 2,
   "ja": "（どないしょどないしょ……）\n　（まだおとなしぃしとこっ）\n　（やばやばやから逃～げよっ）\n　（バトルしかないやろ！）",
-  "en": ""
+  "en": "(What do I do, what do I do...)\n  (Better play nice for now)\n  (Yikes yikes, let's run fer it)\n  (Ain't nothin' for it but battle!)"
  },
  {
   "id": 3,
   "ja": "（どないしょどないしょ？）\n　（素直に手伝おかな？）\n　（やばやばやから逃～げよっ）\n　（バトルいっとこかぁ！）",
-  "en": ""
+  "en": "(What do I do, what do I do?)\n  (Just help 'em out nice?)\n  (Yikes yikes, let's run fer it)\n  (Let's go battle!)"
  },
  {
   "id": 4,
   "ja": "警備兵\n「あ、おい！　待て！」",
-  "en": ""
+  "en": "Guard\n\"Ah, hey!  Wait!\""
  },
  {
   "id": 5,
   "ja": "警備兵\n「クソッ、ヤツら侵入者だ！」",
-  "en": ""
+  "en": "Guard\n\"Damn, they're intruders!\""
  },
  {
   "id": 6,
   "ja": "『各員に告ぐ！　緊急事態発生！\n　基地内に侵入者を発見！\n　各員は発見次第排除せよ！』",
-  "en": ""
+  "en": "\"Attention all personnel!  Emergency!\n Intruders found inside the base!\n All personnel eliminate on sight!\""
  },
  {
   "id": 7,
   "ja": "警備兵\n「こっちだ。\n　ついてきてくれ」",
-  "en": ""
+  "en": "Guard\n\"This way.\n Follow me\""
  },
  {
   "id": 8,
   "ja": "警備兵\n「ったく……\n　なんでこんな時に電源が落ちるんだ？\n　整備の連中は何やってるんだか……」",
-  "en": ""
+  "en": "Guard\n\"Geez...\n why's the power out at a time like this?\n What are the maintenance guys doing...\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「え～？なになになにぃ～？」",
-  "en": ""
+  "en": "Selphie\n\"Hu~h?  What what whaaat~?\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「まずいことになっちまったぜ！」",
-  "en": ""
+  "en": "Zell\n\"Now we're in trouble!\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「うわ～、ヤバヤバ……」",
-  "en": ""
+  "en": "{03:34}\n\"Whoa~, bad bad...\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「自分たちがやったこととはいえ、\n　ちょっとマズイわね……」",
-  "en": ""
+  "en": "Quistis\n\"Even if we brought it on ourselves,\n this is a bit bad...\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「ノォォォォ！\n　なんてこった～！」{01}「どうして僕だけ\n　こんな辛い目に遭うんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"Noooooo!\n What a mess~!\"{01}\"Why do I have to go\n through such hard times~?\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「とりあえずここから離れないとまずいぜ！」",
-  "en": ""
+  "en": "Zell\n\"We better get away from here for now!\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「とにかくここから動かなくちゃ、\n　すぐに見つかっちゃうよ！」",
-  "en": ""
+  "en": "{03:34}\n\"We've gotta move from here,\n or they'll find us right away!\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「とにかくこの場を離れるわよ！」",
-  "en": ""
+  "en": "Quistis\n\"Anyway, let's leave this spot!\""
  },
  {
   "id": 17,
   "ja": "アーヴァイン\n「やっちゃったものは仕方ないよね～。\n　とりあえずどっかへ移動しますか」",
-  "en": ""
+  "en": "Irvine\n\"What's done is done~.\n Let's move somewhere for now\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「さ～て、どうしようか」",
-  "en": ""
+  "en": "Quistis\n\"Now then, what shall we do\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「使い物にならなくしちゃおうぜえ」",
-  "en": ""
+  "en": "Irvine\n\"Let's make it useless\""
  },
  {
   "id": 20,
   "ja": "{03:34}\n「壊しちゃう？」",
-  "en": ""
+  "en": "{03:34}\n\"Break it?\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「ガツンガツン、ブッ壊してやろうぜ！」",
-  "en": ""
+  "en": "Zell\n\"Let's smash it to bits, bam bam!\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「だれか、これ操作できるの！？」",
-  "en": ""
+  "en": "{03:34}\n\"Can anybody operate this!?\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「破壊工作といきましょうか」",
-  "en": ""
+  "en": "Quistis\n\"Shall we go with sabotage\""
  },
  {
   "id": 24,
   "ja": "（せやね、ハデにやったれ～って感じやねぇ）{01}（せやけど……）",
-  "en": ""
+  "en": "(Yeah, feels like we oughta go all out~){01}(But still...)"
  },
  {
   "id": 25,
   "ja": "セルフィ\n「まちがって、発射しちゃったら\n　トンデモないことになるよね」{01}「だから、ここはガマンする？\n　ちょこっとだけいじってガマンする？」",
-  "en": ""
+  "en": "Selphie\n\"If we launch it by mistake,\n it'll be a total disaster, right\"{01}\"So, should we hold back here?\n Fiddle with it just a teeny bit and hold back?\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「……それがよさそうね」",
-  "en": ""
+  "en": "Quistis\n\"...That seems best\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「……ま、それが無難か」",
-  "en": ""
+  "en": "Irvine\n\"...Well, that's the safe bet\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「……やっぱりそうだよね」",
-  "en": ""
+  "en": "{03:34}\n\"...Yeah, I guess so\""
  },
  {
   "id": 29,
   "ja": "ゼル\n「チッ……しゃあねえな」",
-  "en": ""
+  "en": "Zell\n\"Tch... can't be helped\""
  }
 ]

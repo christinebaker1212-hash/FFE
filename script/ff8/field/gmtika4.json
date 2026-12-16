@@ -2,132 +2,132 @@
  {
   "id": 0,
   "ja": "兵士\n「おい、すまないが手をかしてくれ。\n　電源が落ちて人手がたりないんだ」",
-  "en": ""
+  "en": "Soldier\n\"Hey, sorry, but lend me a hand.\n The power's out and we're short-handed\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「しょうがねえなぁ……」",
-  "en": ""
+  "en": "Guard\n\"Can't be helped...\""
  },
  {
   "id": 2,
   "ja": "警備兵\n「おい、行くぞ」",
-  "en": ""
+  "en": "Guard\n\"Hey, let's go\""
  },
  {
   "id": 3,
   "ja": "セルフィ\n「あそこに何かあるのかなぁ……」",
-  "en": ""
+  "en": "Selphie\n\"I wonder if there's something over there...\""
  },
  {
   "id": 4,
   "ja": "警備兵\n「この先は立入禁止だ」",
-  "en": ""
+  "en": "Guard\n\"No entry beyond this point\""
  },
  {
   "id": 5,
   "ja": "警備兵\n「おい、勝手にさわるな！」",
-  "en": ""
+  "en": "Guard\n\"Hey, don't touch that!\""
  },
  {
   "id": 6,
   "ja": "交替した警備兵\n「この先は立入禁止だ」",
-  "en": ""
+  "en": "Relief Guard\n\"No entry beyond this point\""
  },
  {
   "id": 7,
   "ja": "交替した警備兵\n「この先は立入禁止だ。\n　何か用か？」",
-  "en": ""
+  "en": "Relief Guard\n\"No entry beyond this point.\n What do you want?\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「ミサイル座標データ設定の\n　報告に来ましたぁ～」",
-  "en": ""
+  "en": "Selphie\n\"We came to report on setting\n the missile coordinate data~\""
  },
  {
   "id": 9,
   "ja": "交替した警備兵\n「ご苦労だった。\n　通っていいぞ」",
-  "en": ""
+  "en": "Relief Guard\n\"Good work.\n You may pass\""
  },
  {
   "id": 10,
   "ja": "交替した警備兵\n「あんな小さいヤツ、\n　この基地にいたかなぁ……？」",
-  "en": ""
+  "en": "Relief Guard\n\"Was there such a little one\n on this base...?\""
  },
  {
   "id": 11,
   "ja": "警備兵\n「この先はランチャーリフトだ」",
-  "en": ""
+  "en": "Guard\n\"Beyond here is the Launcher Lift\""
  },
  {
   "id": 12,
   "ja": "負傷した兵士\n「…{09:30}…お、{09:30}おまえら、\n　ミサイルを止めることはできんぞ」{01}「管制室は非常用のシャッターが\n　すでに{09:30}…{09:30}…下りてしまって、\n　入られなくなっているからな{09:30}…{09:30}…」{01}「それよりも{09:30}…{09:30}…早く逃げろ。\n　おまえたちも{09:30}…{09:30}…巻き込まれるぞ{09:30}…{09:30}…」",
-  "en": ""
+  "en": "Injured Soldier\n\"..{09:30}..Y-{09:30}you lot,\n you can't stop the missiles\"{01}\"The control room's emergency shutters\n have already{09:30}..{09:30}..come down,\n so no one can get in{09:30}..{09:30}..\"{01}\"More importantly{09:30}..{09:30}..run, quick.\n You'll{09:30}..{09:30}..get caught in it too{09:30}..{09:30}..\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「ミサイルが発射されるのが\n　分かってるのにほっとくなんて……」{01}「……できるわけないよ！\n　そんなことできないよ！」",
-  "en": ""
+  "en": "Selphie\n\"Leaving it alone when we know\n the missiles are gonna launch...\"{01}\"...There's no way!\n I can't do that!\""
  },
  {
   "id": 14,
   "ja": "負傷した兵士\n「ほう{09:30}…{09:30}…、\n　それはなぜだ？」",
-  "en": ""
+  "en": "Injured Soldier\n\"Oh{09:30}..{09:30}..,\n and why is that?\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「それは……」\n　仲間のためだよ！\n　任務のためだよ！\n　みんなのためだよ！",
-  "en": ""
+  "en": "Selphie\n\"That's...\"\n  For my friends!\n  For the mission!\n  For everyone!"
  },
  {
   "id": 16,
   "ja": "セルフィ\n「バラムにだって、\n　たくさん友達がいるんだよ！」{01}「みんなを見殺しにするなんて、\n　ぜ～ったいにできないよ！」",
-  "en": ""
+  "en": "Selphie\n\"I've got lots of friends\n in Balamb too!\"{01}\"There's no wa~y I can\n leave them all to die!\""
  },
  {
   "id": 17,
   "ja": "セルフィ\n「それに与えられた任務が\n　どんなにむずかしくても」{01}「死ぬかもしれなくても、\n　それをやり遂げるのが、\n　ＳｅｅＤなんだよ！」",
-  "en": ""
+  "en": "Selphie\n\"And however tough\n the mission we're given is\"{01}\"even if we might die,\n seeing it through,\n that's what SeeD is!\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「あたしは、友だちを守るの！\n　あたしは、ＳｅｅＤとして任務達成するの！」",
-  "en": ""
+  "en": "Selphie\n\"I'm gonna protect my friends!\n I'm gonna complete the mission as a SeeD!\""
  },
  {
   "id": 19,
   "ja": "負傷した兵士\n「そうか{09:30}…{09:30}…{09:30}\n　あんた、立派だな」{01}「じゃあ{09:30}…{09:30}…{09:30}最後に、\n　あんたの役に立ってやるよ」{01}「そこの{09:30}…{09:30}…{09:30}コントロールパネルで、\n　ミサイルの到達座標を操作できる」{01}「オレのＩＤカードを使って、{09:30}\n　ログインすれば操作可能だ{09:30}…{09:30}…」{01}「この作戦用のパスワードは\n　{06:25}【ＥＤＥＡ】{06:27}だ{09:30}…{09:30}…」{01}「…{09:30}…{09:30}…あとは、\n　{09:30}…{09:30}…任せたぞ{09:30}…{09:40}…」",
-  "en": ""
+  "en": "Injured Soldier\n\"I see{09:30}..{09:30}..{09:30}\n you're something\"{01}\"Then{09:30}..{09:30}..{09:30}one last thing,\n I'll be of use to you\"{01}\"At that{09:30}..{09:30}..{09:30}control panel there,\n you can change the missiles' target points\"{01}\"Use my ID card,{09:30}\n log in, and you can operate it{09:30}..{09:30}..\"{01}\"The password for this operation\n is {06:25}[EDEA]{06:27}{09:30}..{09:30}..\"{01}\"..{09:30}..{09:30}..the rest,\n {09:30}..{09:30}..is up to you{09:30}..{09:40}..\""
  },
  {
   "id": 20,
   "ja": "負傷した兵士\n「………………」",
-  "en": ""
+  "en": "Injured Soldier\n\"..................\""
  },
  {
   "id": 21,
   "ja": "ＩＤカードを手にいれた！",
-  "en": ""
+  "en": "Received ID Card!"
  },
  {
   "id": 22,
   "ja": "『ＩＤカードを\n　確認しました』",
-  "en": ""
+  "en": "\"ID card\n confirmed\""
  },
  {
   "id": 23,
   "ja": "『パスワードを\n　入力してください』\n　Ａ\n　Ｂ\n　Ｃ\n　Ｄ\n　Ｅ\n　Ｆ",
-  "en": ""
+  "en": "\"Please enter\n the password\"\n  A\n  B\n  C\n  D\n  E\n  F"
  },
  {
   "id": 24,
   "ja": "『認識番号　ＸＴ－２２５Ｗ\n　接続を許可します\n　システム起動中……』",
-  "en": ""
+  "en": "\"ID No. XT-225W\n Connection authorized\n System starting up...\""
  },
  {
   "id": 25,
   "ja": "『パスワードが不正です。\n　再入力してください』",
-  "en": ""
+  "en": "\"Invalid password.\n Please re-enter\""
  },
  {
   "id": 26,
