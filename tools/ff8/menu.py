@@ -72,7 +72,7 @@ def caps(name, rows):
     line of the table is held to the widest ja line of that table; text that runs beside a
     picture (battle/card/Chocobo tutorials, Occult Fan columns) keeps its own width plus one
     character; Information titles get
-    max(ja, 160).
+    max(ja, BAR_MIN).
     The one-kana tags after the shop owners' lines (ジ junk shop, ア item shop) are marked
     `keep`: they are written back unchanged."""
     if name in ('%06X' % b for b in FILES2):
@@ -89,7 +89,7 @@ def caps(name, rows):
     elif name == 'info':
         body = max([x['max'] for x in rows if x['id'] % 2] + [0])
         for x in rows:
-            x['max'] = body if x['id'] % 2 else max(x['max'], 160)
+            x['max'] = body if x['id'] % 2 else max(x['max'], BAR_MIN)
     else:
         top = max([x['max'] for x in rows] + [0])
         for x in rows:

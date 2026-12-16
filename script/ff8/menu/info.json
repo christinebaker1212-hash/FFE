@@ -2,548 +2,548 @@
  {
   "id": 0,
   "ja": "どの項目を調べますか",
-  "en": "",
-  "max": 160
+  "en": "Which topic do you want to look up?",
+  "max": 288
  },
  {
   "id": 1,
   "ja": "{0B:21:84}基本用語\n{0B:22:23}属性\n{0B:22:27}ステータス\n{0B:20:21}メニュー\n{0B:20:41}バトルシステム\n{0B:20:6E}アビリティの種類\n{0B:20:58}Ｇ．Ｆ．　\n{0B:22:49}魔法　\n{0B:22:75}情報\n{0A:BF}{0B:23:3E}オメガのあかし\n{0A:3F}",
-  "en": "",
+  "en": "{0B:21:84}Basic Terms\n{0B:22:23}Elements\n{0B:22:27}Status\n{0B:20:21}Menu\n{0B:20:41}Battle System\n{0B:20:6E}Ability Types\n{0B:20:58}G.F.\n{0B:22:49}Magic\n{0B:22:75}Information\n{0A:BF}{0B:23:3E}Proof of Omega\n{0A:3F}",
   "max": 340
  },
  {
   "id": 2,
   "ja": "どのコマンドを調べますか　　　　　　　　１／２",
-  "en": "",
-  "max": 224
+  "en": "Which command do you want to look up?  1/2",
+  "max": 288
  },
  {
   "id": 3,
   "ja": "{0B:20:23}ジャンクション　\n{0B:20:2F}アイテム\n{0B:20:34}まほう\n{0B:20:39}ステータス　\n{0B:20:3A}Ｇ．Ｆ．\n{0B:20:3B}アビリティ\n{0B:20:3C}いれかえ\n{0B:20:3D}カード\n{0B:20:40}コンフィグ\n\n",
-  "en": "",
+  "en": "{0B:20:23}Junction\n{0B:20:2F}Item\n{0B:20:34}Magic\n{0B:20:39}Status\n{0B:20:3A}G.F.\n{0B:20:3B}Ability\n{0B:20:3C}Switch\n{0B:20:3D}Card\n{0B:20:40}Config\n\n",
   "max": 340
  },
  {
   "id": 4,
   "ja": "どのコマンドを調べますか　　　　　　　　２／２",
-  "en": "",
-  "max": 224
+  "en": "Which command do you want to look up?  2/2",
+  "max": 288
  },
  {
   "id": 5,
   "ja": "{0B:20:3E}チュートリアル\n{0B:20:3F}セーブ\n\n\n\n\n\n\n\n\n",
-  "en": "",
+  "en": "{0B:20:3E}Tutorial\n{0B:20:3F}Save\n\n\n\n\n\n\n\n\n",
   "max": 340
  },
  {
   "id": 6,
   "ja": "ジャンクション",
   "en": "Junction",
-  "max": 160
+  "max": 288
  },
  {
   "id": 7,
   "ja": "　ここでは、ジャンクションに関するコマンドを実行します。\n\n　{0B:20:24}ジャンクションメニュー\n　{0B:20:25}Ｇ．Ｆ．ジャンクション\n　{0B:20:26}魔法ジャンクション\n　{0B:20:2C}はずす\n　{0B:20:2D}さいきょう\n　{0B:20:2E}アビリティのセット\n",
-  "en": "",
+  "en": "  Here you carry out commands related to junctioning.\n\n  {0B:20:24}Junction Menu\n  {0B:20:25}G.F. Junction\n  {0B:20:26}Magic Junction\n  {0B:20:2C}Remove\n  {0B:20:2D}Optimum\n  {0B:20:2E}Setting Abilities\n",
   "max": 340
  },
  {
   "id": 8,
   "ja": "ジャンクション／ジャンクションメニュー",
-  "en": "",
-  "max": 192
+  "en": "Junction / Junction Menu",
+  "max": 288
  },
  {
   "id": 9,
   "ja": "　ジャンクションには、\n　{06:24}Ｇ．Ｆ．ジャンクション{06:27}と{06:24}魔法ジャンクション{06:27}の２種類があります。\n\n　両方とも、メニュー上で{06:25}ジャンクション{06:27}コマンドを選んでから、\nジャンクションさせたいキャラクターを選ぶと、ジャンクション\n画面に移るので、そこで行ないます。\n　また、アビリティのセットも、同じジャンクション画面で行ない\nます。\n",
-  "en": "",
+  "en": "  There are 2 kinds of junction:\n  {06:24}G.F. Junction{06:27} and {06:24}Magic Junction{06:27}.\n\n  For both, choose the {06:25}Junction{06:27} command in the menu,\nthen choose the character you want to junction. This\ntakes you to the junction screen, where you do it.\n  Setting abilities is also done on the same junction\nscreen.\n",
   "max": 340
  },
  {
   "id": 10,
   "ja": "ジャンクション／Ｇ．Ｆ．ジャンクション",
-  "en": "",
-  "max": 178
+  "en": "Junction / G.F. Junction",
+  "max": 288
  },
  {
   "id": 11,
   "ja": "　キャラクターにＧ．Ｆ．をジャンクションさせることです。\n　ジャンクション画面で、{06:25}ジャンクション{06:27}コマンドを選ぶと、{06:25}Ｇ．\nＦ．{06:27}コマンドが表示されるので、それを選択して行ないます。\n　{06:25}Ｇ．Ｆ．{06:27}コマンドを選択すると、仲間にしているＧ．Ｆ．が表示さ\nれるので、ジャンクションさせたいＧ．Ｆ．を選びます。\n　キャラクターにジャンクションできるＧ．Ｆ．の数には制限はあ\nりません。\n　このとき、自分がすでにジャンクションしているＧ．Ｆ．はグレ\nーで表示され、他のキャラクターがジャンクションさせている\nＧ．Ｆ．は反転表示されています。",
-  "en": "",
+  "en": "  This junctions a G.F. to a character.\n  On the junction screen, choose the {06:25}Junction{06:27} command,\nand the {06:25}G.F.{06:27} command appears. Select it to junction.\n  Select the {06:25}G.F.{06:27} command, and the G.F. you have are\nshown. Choose the G.F. you want to junction.\n  There's no limit to how many G.F. can be junctioned to\na character.\n  G.F. you've already junctioned are shown in gray, and\nG.F. junctioned to other characters are shown\nhighlighted.",
   "max": 340
  },
  {
   "id": 12,
   "ja": "ジャンクション／魔法ジャンクション",
-  "en": "",
-  "max": 176
+  "en": "Junction / Magic Junction",
+  "max": 288
  },
  {
   "id": 13,
   "ja": "　キャラクターに魔法をジャンクションさせることで、大きく\n分けると、次の５種類があります。\n\n　{0B:20:27}能力値ジャンクション\n　{0B:20:28}属性攻撃ジャンクション\n　{0B:20:29}属性防御ジャンクション\n　{0B:20:2A}ステータス攻撃ジャンクション\n　{0B:20:2B}ステータス防御ジャンクション\n",
-  "en": "",
+  "en": "  This junctions magic to a character. Broadly, there\nare these 5 kinds:\n\n  {0B:20:27}Stat Junction\n  {0B:20:28}Elemental Attack Junction\n  {0B:20:29}Elemental Defense Junction\n  {0B:20:2A}Status Attack Junction\n  {0B:20:2B}Status Defense Junction\n",
   "max": 340
  },
  {
   "id": 14,
   "ja": "能力値ジャンクション",
-  "en": "",
-  "max": 160
+  "en": "Stat Junction",
+  "max": 288
  },
  {
   "id": 15,
   "ja": "　ＨＰや力などに魔法をジャンクションして、キャラクターの\n能力値を上昇させることです。\n　魔法の種類や個数によって効果は異なりますが、どの\n魔法でもジャンクションできます。\n　",
-  "en": "",
+  "en": "  This junctions magic to HP, Strength, and so on,\nraising the character's stats.\n  The effect depends on the kind and amount of magic,\nbut any magic can be junctioned.\n  ",
   "max": 340
  },
  {
   "id": 16,
   "ja": "属性攻撃ジャンクション",
-  "en": "",
-  "max": 160
+  "en": "Elemental Attack Junction",
+  "max": 288
  },
  {
   "id": 17,
   "ja": "　魔法を属攻（属性攻撃）にジャンクションすることです。\n　ただし、ジャンクションできるのは、属性のある攻撃魔法だ\nけです。\n　ジャンクションすると、キャラクターの{06:25}たたかう{06:27}に属性がつく\nようになります。\n　属性の度合いは％で表され、１００％で完全となります。\n　そのため、炎の属性で２倍のダメージを与えられる敵を攻撃\nするとき、炎属性が１００％ならば２倍のダメージになります\nが、５０％ならば、１．５倍にしかなりません。\n",
-  "en": "",
+  "en": "  This junctions magic to El-Atk (Elemental Attack).\n  Only attack magic that has an element can be\njunctioned.\n  Once junctioned, the character's {06:25}Attack{06:27} gains it.\n  The degree of the element is shown in %, and is\ncomplete at 100%.\n  So against an enemy that takes double damage from\nFire, a 100% Fire element deals double damage, but\n50% deals only 1.5 times.\n",
   "max": 340
  },
  {
   "id": 18,
   "ja": "属性防御ジャンクション",
-  "en": "",
-  "max": 160
+  "en": "Elemental Defense Junction",
+  "max": 288
  },
  {
   "id": 19,
   "ja": "　魔法を属防（属性防御）にジャンクションすることです。\n　ただし、ジャンクションできるのは、属性に対する防御効果\nのある魔法だけです。\n　この、属性に対する防御効果は、使用したときの魔法の効\n果に属性があるかどうかとは関係ありません。\n　ジャンクションすると、キャラクターに属性がつくようになり\nます。\n　属性の度合いは％で表され、１００％で完全防御になり、\nそれを超えると今度は、その属性の攻撃を吸収するようにな\nり、最大で１００％吸収になります。",
-  "en": "",
+  "en": "  This junctions magic to El-Def (Elemental Defense).\n  Only magic with a defensive effect against an element\ncan be junctioned.\n  That defensive effect has nothing to do with whether\nthe magic's effect, when cast, has an element.\n  Once junctioned, the character takes on that element.\n  The degree is shown in %, and at 100% the defense is\ncomplete. Beyond that, the character starts to absorb\nattacks of that element, up to a maximum of 100%\nabsorption.",
   "max": 340
  },
  {
   "id": 20,
   "ja": "ステータス攻撃ジャンクション",
-  "en": "",
-  "max": 160
+  "en": "Status Attack Junction",
+  "max": 288
  },
  {
   "id": 21,
   "ja": "　魔法をＳ攻（ステータス攻撃）にジャンクションすることです。\n　ただし、ジャンクションできるのは、ステータス変化の効果の\nある攻撃魔法だけです。\n　ジャンクションすると、キャラクターの{06:25}たたかう{06:27}にステータスが\nつくようになります。\n　ステータス変化の度合いは％で表され、１００％で最大とな\nります。\n　しかし、ステータス変化するかどうかは、敵のステータス防御\n力にもよるので、必ずしも１００％変化するわけではありません。",
-  "en": "",
+  "en": "  This junctions magic to ST-Atk (Status Attack).\n  Only attack magic with a status-changing effect can\nbe junctioned.\n  Once junctioned, the character's {06:25}Attack{06:27} gains it.\n  The degree of status change is shown in %, with 100%\nthe max.\n  But whether the status change takes hold also\ndepends on the enemy's status defense, so it won't\nalways work 100%.",
   "max": 340
  },
  {
   "id": 22,
   "ja": "ステータス防御ジャンクション",
-  "en": "",
-  "max": 160
+  "en": "Status Defense Junction",
+  "max": 288
  },
  {
   "id": 23,
   "ja": "　魔法をＳ防（ステータス防御）にジャンクションすることです。\n　ただし、ジャンクションできるのは、ステータスに対する防御\n効果のある魔法だけです。\n　この、ステータスに対する防御効果は、使用したときの魔法\nの効果にステータス変化があるかどうかとは関係ありません。\n　ジャンクションすると、キャラクターにステータス防御がつく\nようになります。\n　防御の度合いは％で表され、１００％で最大となります。\n　しかし、攻撃によっては１００％の防御さえも無効にするもの\nがあるので、完全防御というわけではありません。",
-  "en": "",
+  "en": "  This junctions magic to ST-Def (Status Defense).\n  Only magic with a defensive effect against status can\nbe junctioned.\n  That defensive effect has nothing to do with whether\nthe magic's effect, when cast, changes status.\n  Once junctioned, the character gains status defense.\n  The degree of defense is shown in %, with 100% the\nmax.\n  But some attacks can override even 100% defense, so\nit's not a perfect defense.",
   "max": 340
  },
  {
   "id": 24,
   "ja": "ジャンクション／はずす",
-  "en": "",
-  "max": 160
+  "en": "Junction / Remove",
+  "max": 288
  },
  {
   "id": 25,
   "ja": "　ジャンクションしている魔法やＧ．Ｆ．を一度に全部はずす\nコマンドです。\n　はずしかたの違いにより、２種類のコマンドがあります。\n\n　{06:25}まほう{06:27}\n　　ジャンクションしているＧ．Ｆ．はそのままで、魔法だけを\n　全部はずします。\n\n　{06:25}すべて{06:27}\n　　ジャンクションしているＧ．Ｆ．も魔法も全部はずします。\n",
-  "en": "",
+  "en": "  This command removes all junctioned magic or G.F. at\nonce.\n  There are 2 commands, differing in what they remove.\n\n  {06:25}Magic{06:27}\n    Removes all magic, leaving junctioned G.F.\n  as they are.\n\n  {06:25}All{06:27}\n    Removes all junctioned G.F. and magic alike.\n",
   "max": 340
  },
  {
   "id": 26,
   "ja": "ジャンクション／さいきょう",
-  "en": "",
-  "max": 160
+  "en": "Junction / Optimum",
+  "max": 288
  },
  {
   "id": 27,
   "ja": "　魔法を自動的にジャンクションするコマンドです。\n　アップさせる能力値の優先順位が違う、３種類のコマンド\nがあります。\n\n{06:25}たたかう{06:27}\n　たたかうで攻撃するのに有利なように力アップを優先します。\n{06:25}まほう{06:27}\n　まほうで攻撃するのに有利なように魔力アップを優先します。\n{06:25}ぼうぎょ{06:27}\n　防御するのに有利なようにＨＰアップを優先します。\n",
-  "en": "",
+  "en": "  This command junctions magic automatically.\n  There are 3 commands, each giving priority to raising\ndifferent stats.\n\n{06:25}Attack{06:27}\n  Favors Strength, for attacking with Attack.\n{06:25}Magic{06:27}\n  Favors Magic, for attacking with magic.\n{06:25}Defend{06:27}\n  Favors HP, for defending.\n",
   "max": 340
  },
  {
   "id": 28,
   "ja": "ジャンクション／アビリティのセット",
-  "en": "",
-  "max": 173
+  "en": "Junction / Setting Abilities",
+  "max": 288
  },
  {
   "id": 29,
   "ja": "　キャラクターにアビリティをセットするコマンドです。\n　ジャンクションしているＧ．Ｆ．のアビリティをセットできます。\n\n　コマンドの所には、コマンドアビリティが３個までセットでき\nます。\n　アビリティの所には、キャラアビリティかパーティアビリティが、\n２個までセットできます。\n　ただし、アビリティの所には、Ｇ．Ｆ．のアビリティによって、最\n大で４個までセットできるようになります。\n",
-  "en": "",
+  "en": "  This command sets abilities on a character.\n  You can set the abilities of the junctioned G.F.\n\n  Up to 3 command abilities can be set in the command\nslots.\n  Up to 2 character or party abilities can be set in the\nability slots.\n  However, depending on the G.F.'s abilities, the ability\nslots can hold as many as 4.\n",
   "max": 340
  },
  {
   "id": 30,
   "ja": "アイテム",
   "en": "Item",
-  "max": 160
+  "max": 288
  },
  {
   "id": 31,
   "ja": "　ここではアイテムに関するコマンドを実行します。\n\n　{0B:20:30}つかう\n　{0B:20:32}ならびかえ\n　{0B:20:31}せいとん\n　{0B:20:33}バトルはいち\n",
-  "en": "",
+  "en": "  Here you carry out commands related to items.\n\n  {0B:20:30}Use\n  {0B:20:32}Arrange\n  {0B:20:31}Sort\n  {0B:20:33}Battle\n",
   "max": 340
  },
  {
   "id": 32,
   "ja": "アイテム／つかう",
-  "en": "",
-  "max": 160
+  "en": "Item / Use",
+  "max": 288
  },
  {
   "id": 33,
   "ja": "　持っているアイテムをメニュー上で使うコマンドです。\n\n　アイテムを選ぶと自動的に対象となるキャラクターやＧ．Ｆ．\nにカーソルが動くので、対象を選んで使います。\n\n　メニュー上でグレーで表示されているアイテムは、メニュー\nでは使えないアイテムを表しています。\n",
-  "en": "",
+  "en": "  This command uses items you have, in the menu.\n\n  Choose an item and the cursor moves automatically to\na valid character or G.F.; pick the target to use it.\n\n  Items shown in gray in the menu are items that can't\nbe used in the menu.\n",
   "max": 340
  },
  {
   "id": 34,
   "ja": "アイテム／せいとん",
-  "en": "",
-  "max": 160
+  "en": "Item / Sort",
+  "max": 288
  },
  {
   "id": 35,
   "ja": "　アイテムを自動的にせいとんするコマンドです。\n\n　持っているアイテムは種類別に自動的にせいとんされます。\n\n　このとき、まだ持っていないアイテムがあったとしても、\nその場所は自動的につめてせいとんされます。\n",
-  "en": "",
+  "en": "  This command sorts items automatically.\n\n  The items you have are sorted by type automatically.\n\n  Any slots for items you don't have yet are closed up\nautomatically in the sort.\n",
   "max": 340
  },
  {
   "id": 36,
   "ja": "アイテム／ならびかえ",
-  "en": "",
-  "max": 160
+  "en": "Item / Arrange",
+  "max": 288
  },
  {
   "id": 37,
   "ja": "　アイテムを自分の好きなようにならびかえるコマンドです。\n\n　アイテムを選んだら、移動させたい場所にカーソルを移動\nして、その場所を選択します。\n\n　移動先に、アイテムが存在していたら、アイテムの位置が\n交換され、移動先が空白だったら、そこに移動します。\n",
-  "en": "",
+  "en": "  This command arranges items however you like.\n\n  Choose an item, move the cursor to where you want it\nto go, and select that spot.\n\n  If there's an item at the destination, the two swap\nplaces; if it's empty, the item moves there.\n",
   "max": 340
  },
  {
   "id": 38,
   "ja": "アイテム／バトルはいち",
-  "en": "",
-  "max": 160
+  "en": "Item / Battle",
+  "max": 288
  },
  {
   "id": 39,
   "ja": "　バトル中のアイテムウインドウでのアイテム配置を決める\nコマンドです。\n\n　バトル中のアイテムの配置というだけで、アイテムの{06:25}なら\nびかえ{06:27}と同じです。\n　アイテムとアイテムを交換すると、場所が交換され、アイ\nテムと空白を交換すると、アイテムが空白に移動して、アイ\nテムがあった場所が空白になります。\n",
-  "en": "",
+  "en": "  This command decides how items are laid out in the\nitem window during battle.\n\n  It's the same as {06:25}Arrange{06:27}, except that it sets the item\nlayout for battle.\n  Swap an item with an item and they change places;\nswap an item with an empty slot and the item moves\nthere, leaving its old place empty.\n",
   "max": 340
  },
  {
   "id": 40,
   "ja": "まほう",
   "en": "Magic",
-  "max": 160
+  "max": 288
  },
  {
   "id": 41,
   "ja": "　ここでは、魔法に関するコマンドを実行します。\n\n　{0B:20:35}つかう　\n　{0B:20:36}こうかん　\n　{0B:20:37}すべてもらう　\n　{0B:20:38}バトルはいち　\n",
-  "en": "",
+  "en": "  Here you carry out commands related to magic.\n\n  {0B:20:35}Use\n  {0B:20:36}Trade\n  {0B:20:37}Take All\n  {0B:20:38}Battle\n",
   "max": 340
  },
  {
   "id": 42,
   "ja": "まほう／つかう",
-  "en": "",
-  "max": 160
+  "en": "Magic / Use",
+  "max": 288
  },
  {
   "id": 43,
   "ja": "　キャラクターが持っている魔法を、メニュー上で使うコマ\nンドです。\n　キャラクターを選択してから、魔法を選んで、対象を選択\nすれば、実行されます。\n　ただし、メニュー上で効果のない魔法やダメージを受けて\nしまう魔法を使おうとしても実行されません。\n　また、戦闘不能、石化、沈黙状態のキャラクターは、魔法\nを使うことはできません。\n　このとき、魔法を選んで{05:27}を押すと、魔法を捨てることが\nできます。\n",
-  "en": "",
+  "en": "  This command uses a character's magic in the menu.\n  Choose a character, then the magic, then the target,\nand it's carried out.\n  However, magic that has no effect in the menu, or that\nwould deal damage, won't be carried out even if you try\nto use it.\n  Characters who are KO'd, petrified, or silenced can't\nuse magic.\n  Here, choosing a spell and pressing {05:27} lets you discard\nit.\n",
   "max": 340
  },
  {
   "id": 44,
   "ja": "まほう／こうかん",
-  "en": "",
-  "max": 160
+  "en": "Magic / Trade",
+  "max": 288
  },
  {
   "id": 45,
   "ja": "　キャラクターの持っている魔法を交換するコマンドです。\n　キャラクターを選択してから魔法を選んで、対象を選択\nすれば、実行されます。\n　このとき、対象が同じ魔法を持っていれば、自動的に{06:25}ぜんぶ\nわたす・ぜんぶもらう・わける{06:27}のコマンドが表示されるので、\nどうするかを選択します。\n　同じ魔法を持っていない場合は、魔法を選択した場合は、\n魔法が交換され、空白を選択した場合は、{06:25}ぜんぶわたす・\nわける{06:27}が表示されるので、どうするかを選択します。\n　また、魔法を選んで{05:27}を押すと、魔法を捨てられます。\n",
-  "en": "",
+  "en": "  This command trades magic between characters.\n  Choose a character, then the magic, then the target,\nand it's carried out.\n  If the target has the same magic, the commands {06:25}Give\nall, Take all, Split{06:27} appear automatically; choose what to\ndo.\n  If the target doesn't have the same magic: choosing a\nspell trades the spells; choosing an empty slot brings up\n{06:25}Give all, Split{06:27}; choose what to do.\n  Choosing a spell and pressing {05:27} lets you discard it.\n",
   "max": 340
  },
  {
   "id": 46,
   "ja": "まほう／すべてもらう",
-  "en": "",
-  "max": 160
+  "en": "Magic / Take All",
+  "max": 288
  },
  {
   "id": 47,
   "ja": "　他のキャラクターが、持っている魔法を全てもらうコマンド\nです。\n　魔法を受け取るキャラクターを選択してから、魔法をわたす\nキャラクターを選べば、実行されます。\n　ただし、１種類の魔法が、１００個を超えてしまったり、もら\nう側のキャラクターが３２種類の魔法を持っている場合は、\nそれ以上、わたされません。",
-  "en": "",
+  "en": "  This command takes all the magic another character\nhas.\n  Choose the character who receives the magic, then\nthe character who gives it, and it's carried out.\n  But if one kind of magic would exceed 100, or the\nreceiver already has 32 kinds of magic, no more is\nhanded over.",
   "max": 340
  },
  {
   "id": 48,
   "ja": "まほう／バトルはいち",
-  "en": "",
-  "max": 160
+  "en": "Magic / Battle",
+  "max": 288
  },
  {
   "id": 49,
   "ja": "　バトル中の魔法ウインドウでの魔法配置を決めるコマンド\nです。\n\n　魔法と魔法を交換すると、場所が交換されます。\n　魔法と空白を交換すると、魔法が空白に移動して、魔法が\nあった場所が空白になります。\n　このとき、魔法を選んで{05:27}を押すと、魔法を捨てることが\nできます。\n",
-  "en": "",
+  "en": "  This command decides how magic is laid out in the\nmagic window during battle.\n\n  Swap a spell with a spell and they change places.\n  Swap a spell with an empty slot and the spell moves\nthere, leaving its old place empty.\n  Here, choosing a spell and pressing {05:27} lets you discard\nit.\n",
   "max": 340
  },
  {
   "id": 50,
   "ja": "ステータス",
   "en": "Status",
-  "max": 160
+  "max": 288
  },
  {
   "id": 51,
   "ja": "　キャラクターの情報を見るコマンドです。\n　選択すると、４枚のステータス画面が順番に表示されます。\n\n　１：ＨＰやレベル、経験値、アビリティなどの画面。\n　２：属性攻撃、属性防御、ステータス攻撃、ステータス防御\n　　の画面。\n　３：Ｇ．Ｆ．との相性の画面。\n　４：特殊技の画面。\n　　　この画面のみキャラクターによって内容が違います。\n　　　なかには攻撃の自動機能を選べるキャラクターもいます。\n",
-  "en": "",
+  "en": "  This command shows a character's information.\n  Select it, and 4 status screens are shown in turn.\n\n  1: HP, level, EXP, abilities, and so on.\n  2: Elemental attack, elemental defense, status\n    attack, and status defense.\n  3: Compatibility with G.F.\n  4: Special moves.\n      Only this screen differs by character.\n      Some characters can pick auto functions here.\n",
   "max": 340
  },
  {
   "id": 52,
   "ja": "Ｇ．Ｆ．",
   "en": "G.F.",
-  "max": 160
+  "max": 288
  },
  {
   "id": 53,
   "ja": "　Ｇ．Ｆ．の情報を見るコマンドです。\n　Ｇ．Ｆ．を選択すると、Ｇ．Ｆ．のステータス画面が表示され、\nＨＰやレベルなどの情報を見ることができます。\n\n　ステータス画面では、{06:25}おぼえる{06:27}を選択することにより、修\n得しているアビリティの確認や、修得するアビリティの選択\nを行なえます。\n",
-  "en": "",
+  "en": "  This command shows G.F. information.\n  Choose a G.F. and its status screen appears, showing\nHP, level, and other information.\n\n  On the status screen, choosing {06:25}Learn{06:27} lets you check\nthe abilities it has learned and choose which ability to\nlearn.\n",
   "max": 340
  },
  {
   "id": 54,
   "ja": "アビリティ",
   "en": "Ability",
-  "max": 160
+  "max": 288
  },
  {
   "id": 55,
   "ja": "　Ｇ．Ｆ．が覚えた{06:24}メニューアビリティ{06:27}を使えるコマンドです。\n　コマンドを選択するとアビリティが表示されるので、使い\nたいアビリティを選択します。\n",
-  "en": "",
+  "en": "  This command uses {06:24}menu abilities{06:27} G.F. have learned.\n  Choose it to show the abilities, then choose the one\nyou want to use.\n",
   "max": 340
  },
  {
   "id": 56,
   "ja": "いれかえ",
   "en": "Switch",
-  "max": 160
+  "max": 288
  },
  {
   "id": 57,
   "ja": "　パーティのメンバーを交換するコマンドです。\n\n　交代できるメンバーがいるときのみ、このコマンドは実行\nできます。\n　コマンドを選択すると、現在パーティにいるキャラクターと、\n交代できるキャラクターが表示されるので、カーソルで移動さ\nせていれかえます。",
-  "en": "",
+  "en": "  This command swaps party members.\n\n  It can only be used when there are members who can\nswitch in.\n  Choose the command, and the characters in your\nparty and those who can switch in are shown. Move them\nwith the cursor to swap them.",
   "max": 340
  },
  {
   "id": 58,
   "ja": "カード",
   "en": "Card",
-  "max": 160
+  "max": 288
  },
  {
   "id": 59,
   "ja": "　これまでに手に入れたカードを確認するコマンドです。\n",
-  "en": "",
+  "en": "  This command shows the cards you've obtained so far.\n",
   "max": 340
  },
  {
   "id": 60,
   "ja": "チュートリアル",
   "en": "Tutorial",
-  "max": 160
+  "max": 288
  },
  {
   "id": 61,
   "ja": "　ゲームに関する情報を知るコマンドを実行します。\n　以下の８種類の項目があります。\n{06:24}基本操作{06:27}　　コントローラの基本的な操作法を説明します。\n{06:24}バトル操作{06:27}　バトル中の基本的な操作法を説明します。\n{06:24}ジャンクションのしかた{06:27}　ジャンクションの説明をします。\n{06:24}Ｇ．Ｆ．の育てかた{06:27}　Ｇ．Ｆ．の育てかたの説明をします。\n{06:24}カード説明{06:27}　カードゲームの説明をします。\n{06:24}ＴＥＳＴ{06:27}　ＳｅｅＤランクの上がる、ＳｅｅＤ筆記試験をします。\n{06:24}復習{06:27}　すでに合格したＳｅｅＤの筆記試験の復習をします。\n{06:24}ヘルプ{06:27}　いま見ているものです。\n",
-  "en": "",
+  "en": "  Commands for learning about the game.\n  There are 8 topics:\n{06:24}Basic Controls{06:27}  Explains basic controller operation.\n{06:24}Battle Controls{06:27}  Explains basic controls in battle.\n{06:24}How to Junction{06:27}  Explains junctioning.\n{06:24}Raising G.F.{06:27}  Explains how to raise G.F.\n{06:24}About Cards{06:27}  Explains the card game.\n{06:24}TEST{06:27}  Take the SeeD written test, raising SeeD rank.\n{06:24}Review{06:27}  Review SeeD written tests already passed.\n{06:24}Help{06:27}  What you're looking at now.\n",
   "max": 340
  },
  {
   "id": 62,
   "ja": "セーブ",
   "en": "Save",
-  "max": 160
+  "max": 288
  },
  {
   "id": 63,
   "ja": "　ゲームの内容を保存するところで、セーブポイントか\nワールドマップで行なえます。\n\n　セーブするには１つ以上の空きブロックがあるメモリ\nーカードが必要です。\n\n　ポケットステーションもここで使用します。\n",
-  "en": "",
+  "en": "  This saves your game progress; it can be done at a\nsave point or on the world map.\n\n  To save, you need a memory card with at least 1 free\nblock.\n\n  The PocketStation is also used here.\n",
   "max": 340
  },
  {
   "id": 64,
   "ja": "コンフィグ",
   "en": "Config",
-  "max": 160
+  "max": 288
  },
  {
   "id": 65,
   "ja": "　ゲームに関するさまざまな設定を行なうコマンドです。",
-  "en": "",
+  "en": "  This command sets various game options.",
   "max": 340
  },
  {
   "id": 66,
   "ja": "どの項目を調べますか",
-  "en": "",
-  "max": 160
+  "en": "Which topic do you want to look up?",
+  "max": 288
  },
  {
   "id": 67,
   "ja": "{0B:20:42}ＡＴＢバトル\n{0B:20:43}基本操作\n{0B:20:44}たたかう\n{0B:20:45}アイテム　　\n{0B:20:46}まほう　　　　\n{0B:20:47}ドロー　　　　\n{0B:20:48}Ｇ．Ｆ．　　　\n{0B:20:49}特殊技\n{0B:20:4A}特殊技の種類\n",
-  "en": "",
+  "en": "{0B:20:42}ATB Battle\n{0B:20:43}Basic Controls\n{0B:20:44}Attack\n{0B:20:45}Item\n{0B:20:46}Magic\n{0B:20:47}Draw\n{0B:20:48}G.F.\n{0B:20:49}Special Moves\n{0B:20:4A}Kinds of Special Moves\n",
   "max": 340
  },
  {
   "id": 68,
   "ja": "バトルシステム／ＡＴＢバトル",
-  "en": "",
-  "max": 160
+  "en": "Battle System / ATB Battle",
+  "max": 288
  },
  {
   "id": 69,
   "ja": "　ＡＴＢとは、{06:24}ＡＣＴＩＶＥ　ＴＩＭＥ　ＢＡＴＴＬＥ{06:27}のことで、\nバトル中に、時間が流れ続けるシステムのことです。\n　つまり、キャラクターが行動しなくても、敵は行動してきます。\n　そのため、スピーディかつ的確に行動を決定していかなくて\nはなりません。\n\n　なお、このＡＴＢはコンフィグでウェイトにすることもできます。\n　ウェイトの場合、コマンドを入力しているあいだは、時間が\n止まるので、ゆっくり行動を決定することができます。\n",
-  "en": "",
+  "en": "  ATB stands for {06:24}ACTIVE TIME BATTLE{06:27}, a system in\nwhich time keeps flowing during battle.\n  In other words, enemies act even if you don't.\n  So you have to decide on actions quickly and\nprecisely.\n\n  You can also set ATB to Wait in Config.\n  With Wait, time stops while you're entering commands,\nso you can decide on actions at leisure.\n",
   "max": 340
  },
  {
   "id": 70,
   "ja": "バトルシステム／基本操作",
-  "en": "",
-  "max": 160
+  "en": "Battle System / Basic Controls",
+  "max": 288
  },
  {
   "id": 71,
   "ja": "　ＡＴＢゲージが満タンになると、キャラクターのコマンド\nウインドウが開くので、コマンドを選択して実行します。\n\n　このとき、コマンドとして表示されるのは、{06:25}たたかう{06:27}と、\nジャンクションでセットしたコマンドアビリティです。\n\n　{06:25}まほう{06:27}や{06:25}Ｇ．Ｆ．{06:27}、{06:25}アイテム{06:27}といったコマンドもメニューの\nジャンクションでキャラクターにセットしておかなければ使え\nません。",
-  "en": "",
+  "en": "  When the ATB gauge is full, the character's command\nwindow opens; choose a command to carry it out.\n\n  The commands shown here are {06:25}Attack{06:27} and the\ncommand abilities set via junction.\n\n  Commands like {06:25}Magic{06:27}, {06:25}G.F.{06:27}, and {06:25}Item{06:27} can't be used\neither unless you set them on the character with\nJunction in the menu.",
   "max": 340
  },
  {
   "id": 72,
   "ja": "バトルシステム／たたかう",
-  "en": "",
-  "max": 160
+  "en": "Battle System / Attack",
+  "max": 288
  },
  {
   "id": 73,
   "ja": "　キャラクターが武器で敵を攻撃するコマンドです。\n　属性攻撃や、ステータス攻撃の効果はここで表れます。\n",
-  "en": "",
+  "en": "  This command attacks enemies with the weapon.\n  Elemental and status attack effects show here.\n",
   "max": 340
  },
  {
   "id": 74,
   "ja": "バトルシステム／アイテム",
-  "en": "",
-  "max": 160
+  "en": "Battle System / Item",
+  "max": 288
  },
  {
   "id": 75,
   "ja": "　持っているアイテムを使用するコマンドです。\n　ウインドウの中から、使用したいアイテムを選択して、対象\nを選んでください。\n　このとき、ウインドウには、バトルで使用できるアイテムしか\n表示されません。",
-  "en": "",
+  "en": "  This command uses items you have.\n  From the window, choose the item you want to use,\nthen the target.\n  Only items that can be used in battle are shown in the\nwindow.",
   "max": 340
  },
  {
   "id": 76,
   "ja": "バトルシステム／まほう",
-  "en": "",
-  "max": 160
+  "en": "Battle System / Magic",
+  "max": 288
  },
  {
   "id": 77,
   "ja": "　キャラクターが持っている魔法を使うコマンドです。\n　コマンドを選択すると、魔法が表示されるので、使う魔法\nと、対象を選んでください。\n　魔法は、使えば個数が減ります。\n　もしも、ジャンクションしている魔法を使うと、使った分だけ\nジャンクションの効果は減ります。\n",
-  "en": "",
+  "en": "  This command uses magic the character has.\n  Choose the command and magic is shown; choose the\nmagic to use and the target.\n  Using magic reduces how many you have.\n  If you use junctioned magic, the junction's effect\ndrops by the amount used.\n",
   "max": 340
  },
  {
   "id": 78,
   "ja": "バトルシステム／ドロー",
-  "en": "",
-  "max": 160
+  "en": "Battle System / Draw",
+  "max": 288
  },
  {
   "id": 79,
   "ja": "　敵から魔法を取り出すコマンドです。\n　手持ちの魔法にする{06:25}ストック{06:27}と、その場で使ってしまう{06:25}はなつ{06:27}\nの２つの行動が選べます。",
-  "en": "",
+  "en": "  This command takes magic from enemies.\n  You can choose between 2 actions: {06:25}Stock{06:27}, to keep the\nmagic, and {06:25}Unleash{06:27}, to use it on the spot.",
   "max": 340
  },
  {
   "id": 80,
   "ja": "バトルシステム／Ｇ．Ｆ．",
-  "en": "",
-  "max": 160
+  "en": "Battle System / G.F.",
+  "max": 288
  },
  {
   "id": 81,
   "ja": "　Ｇ．Ｆ．を召喚するコマンドです。\n　選択すると、キャラクターは召喚状態になり、Ｇ．Ｆ．が召喚さ\nれるまで何もできなくなります。\n　この間、キャラクターに対するダメージは、全てＧ．Ｆ．がかわり\nに受けてくれますが、召喚中にＧ．Ｆ．のＨＰが０になると、Ｇ．Ｆ．\nは戦闘不能になり、召喚状態は解除されます。\n　また、ステータス変化はＧ．Ｆ．ではなく、キャラクターが受ける\nので、キャラクターが石化など行動不能になってしまった場合\nも、Ｇ．Ｆ．の召喚は解除されます。\n　召喚時間がおわると、Ｇ．Ｆ．が召喚されます。",
-  "en": "",
+  "en": "  This command summons a G.F.\n  Choose it, and the character enters the summoning\nstate, unable to do anything until the G.F. is summoned.\n  Meanwhile, the G.F. takes all damage in the\ncharacter's place, but if the G.F.'s HP hits 0 during the\nsummon, it's KO'd and the summon is canceled.\n  Status changes hit the character, not the G.F., so if\nthe character can't act, from Petrify and so on, the\nsummon is canceled too.\n  When the summon time runs out, the G.F. is summoned.",
   "max": 340
  },
  {
   "id": 82,
   "ja": "バトルシステム／特殊技",
-  "en": "",
-  "max": 160
+  "en": "Battle System / Special Moves",
+  "max": 288
  },
  {
   "id": 83,
   "ja": "　ピンチになると使えるコマンドで、キャラクターにより\n内容が違います。\n",
-  "en": "",
+  "en": "  A command usable in a pinch; what it does differs by\ncharacter.\n",
   "max": 340
  },
  {
   "id": 84,
   "ja": "どの特殊技を調べますか　　　　　　　　１／２",
-  "en": "",
-  "max": 220
+  "en": "Which special move do you want to look up?  1/2",
+  "max": 288
  },
  {
   "id": 85,
   "ja": "{0B:20:4C}{03:30}の特殊技\n{0A:6D}{0B:20:4D}ゼルの特殊技{0A:3F}\n{0A:70}{0B:20:4E}セルフィの特殊技{0A:3F}\n{0A:6E}{0B:20:4F}キスティスの特殊技{0A:3F}\n{0A:72}{0B:20:52}アーヴァインの特殊技{0A:3F}\n{0A:71}{0B:20:50}{03:34}の特殊技{0A:3F}\n{0A:77}{0B:20:51}{03:34}の特殊技２{0A:3F}\n{0A:6F}{0B:20:53}サイファーの特殊技{0A:3F}\n{0A:73}{0B:20:54}イデアの特殊技{0A:3F}\n",
-  "en": "",
+  "en": "{0B:20:4C}{03:30}'s Special Move\n{0A:6D}{0B:20:4D}Zell's Special Move{0A:3F}\n{0A:70}{0B:20:4E}Selphie's Special Move{0A:3F}\n{0A:6E}{0B:20:4F}Quistis's Special Move{0A:3F}\n{0A:72}{0B:20:52}Irvine's Special Move{0A:3F}\n{0A:71}{0B:20:50}{03:34}'s Special Move{0A:3F}\n{0A:77}{0B:20:51}{03:34}'s Special Move 2{0A:3F}\n{0A:6F}{0B:20:53}Seifer's Special Move{0A:3F}\n{0A:73}{0B:20:54}Edea's Special Move{0A:3F}\n",
   "max": 340
  },
  {
   "id": 86,
   "ja": "どの特殊技を調べますか　　　　　　　　２／２",
-  "en": "",
-  "max": 220
+  "en": "Which special move do you want to look up?  2/2",
+  "max": 288
  },
  {
   "id": 87,
   "ja": "{0A:74}{0B:20:55}ラグナの特殊技{0A:3F}\n{0A:75}{0B:20:56}キロスの特殊技{0A:3F}\n{0A:76}{0B:20:57}ウォードの特殊技{0A:3F}\n",
-  "en": "",
+  "en": "{0A:74}{0B:20:55}Laguna's Special Move{0A:3F}\n{0A:75}{0B:20:56}Kiros's Special Move{0A:3F}\n{0A:76}{0B:20:57}Ward's Special Move{0A:3F}\n",
   "max": 340
  },
  {
   "id": 88,
   "ja": "バトルシステム／{03:30}の特殊技",
-  "en": "",
-  "max": 214
+  "en": "Battle System / {03:30}'s Special Move",
+  "max": 288
  },
  {
   "id": 89,
   "ja": "{06:24}名前{06:27}\n　・連続剣　　　　　　　　連続して敵単体を切る。\n{06:24}説明{06:27}\n　・連続剣は、ガンブレードで連続して攻撃する技で、{06:25}たたかう{06:27}\n　　と同じく、タイミング良く{05:23}を押すことにより、与えるダメー\n　　ジを、大きくすることができます。\n　・連続剣の最後には、ときどきフィニッシュブローというキメ\n　　技を発動します。\n　・発動するフィニッシュブローの種類は、持っているガンブレー\n　　ドによって変化します。\n",
-  "en": "",
+  "en": "{06:24}Name{06:27}\n  · Flurry                     Slashes one enemy repeatedly.\n{06:24}Description{06:27}\n  · Flurry attacks repeatedly with the gunblade; as with\n    {06:25}Attack{06:27}, pressing {05:23} with good timing increases\n    the damage dealt.\n  · At the end of a Flurry, a finishing move, the Finisher,\n    is sometimes triggered.\n  · The kind of Finisher depends on the gunblade\n    he has.\n",
   "max": 340
  },
  {
   "id": 90,
   "ja": "バトルシステム／ゼルの特殊技",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 91,
@@ -555,7 +555,7 @@
   "id": 92,
   "ja": "バトルシステム／セルフィの特殊技",
   "en": "",
-  "max": 176
+  "max": 288
  },
  {
   "id": 93,
@@ -567,7 +567,7 @@
   "id": 94,
   "ja": "バトルシステム／キスティスの特殊技",
   "en": "",
-  "max": 186
+  "max": 288
  },
  {
   "id": 95,
@@ -579,7 +579,7 @@
   "id": 96,
   "ja": "バトルシステム／{03:34}の特殊技",
   "en": "",
-  "max": 201
+  "max": 288
  },
  {
   "id": 97,
@@ -591,7 +591,7 @@
   "id": 98,
   "ja": "バトルシステム／{03:34}の特殊技２",
   "en": "",
-  "max": 210
+  "max": 288
  },
  {
   "id": 99,
@@ -603,7 +603,7 @@
   "id": 100,
   "ja": "バトルシステム／アーヴァインの特殊技",
   "en": "",
-  "max": 197
+  "max": 288
  },
  {
   "id": 101,
@@ -615,7 +615,7 @@
   "id": 102,
   "ja": "バトルシステム／サイファーの特殊技",
   "en": "",
-  "max": 186
+  "max": 288
  },
  {
   "id": 103,
@@ -627,7 +627,7 @@
   "id": 104,
   "ja": "バトルシステム／イデアの特殊技",
   "en": "",
-  "max": 168
+  "max": 288
  },
  {
   "id": 105,
@@ -639,7 +639,7 @@
   "id": 106,
   "ja": "バトルシステム／ラグナの特殊技",
   "en": "",
-  "max": 170
+  "max": 288
  },
  {
   "id": 107,
@@ -651,7 +651,7 @@
   "id": 108,
   "ja": "バトルシステム／キロスの特殊技",
   "en": "",
-  "max": 168
+  "max": 288
  },
  {
   "id": 109,
@@ -663,7 +663,7 @@
   "id": 110,
   "ja": "バトルシステム／ウォードの特殊技",
   "en": "",
-  "max": 176
+  "max": 288
  },
  {
   "id": 111,
@@ -675,7 +675,7 @@
   "id": 112,
   "ja": "Ｇ．Ｆ．",
   "en": "G.F.",
-  "max": 160
+  "max": 288
  },
  {
   "id": 113,
@@ -687,7 +687,7 @@
   "id": 114,
   "ja": "Ｇ．Ｆ．のレベルアップ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 115,
@@ -699,7 +699,7 @@
   "id": 116,
   "ja": "Ｇ．Ｆ．のアビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 117,
@@ -711,7 +711,7 @@
   "id": 118,
   "ja": "Ｇ．Ｆ．との相性",
   "en": "G.F. Compat.",
-  "max": 160
+  "max": 288
  },
  {
   "id": 119,
@@ -723,7 +723,7 @@
   "id": 120,
   "ja": "どのＧ．Ｆ．を調べますか　　　　　　　　　　１／２",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 121,
@@ -735,7 +735,7 @@
   "id": 122,
   "ja": "どのＧ．Ｆ．を調べますか　　　　　　　　　　２／２",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 123,
@@ -747,7 +747,7 @@
   "id": 124,
   "ja": "{0C:60}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 125,
@@ -759,7 +759,7 @@
   "id": 126,
   "ja": "{0C:61}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 127,
@@ -771,7 +771,7 @@
   "id": 128,
   "ja": "{0C:62}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 129,
@@ -783,7 +783,7 @@
   "id": 130,
   "ja": "{0C:63}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 131,
@@ -795,7 +795,7 @@
   "id": 132,
   "ja": "{0C:64}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 133,
@@ -807,7 +807,7 @@
   "id": 134,
   "ja": "{0C:65}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 135,
@@ -819,7 +819,7 @@
   "id": 136,
   "ja": "{0C:66}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 137,
@@ -831,7 +831,7 @@
   "id": 138,
   "ja": "{0C:67}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 139,
@@ -843,7 +843,7 @@
   "id": 140,
   "ja": "{0C:68}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 141,
@@ -855,7 +855,7 @@
   "id": 142,
   "ja": "{0C:6A}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 143,
@@ -867,7 +867,7 @@
   "id": 144,
   "ja": "{0C:69}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 145,
@@ -879,7 +879,7 @@
   "id": 146,
   "ja": "{0C:6B}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 147,
@@ -891,7 +891,7 @@
   "id": 148,
   "ja": "{0C:6C}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 149,
@@ -903,7 +903,7 @@
   "id": 150,
   "ja": "{0C:6D}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 151,
@@ -915,7 +915,7 @@
   "id": 152,
   "ja": "{0C:6E}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 153,
@@ -927,7 +927,7 @@
   "id": 154,
   "ja": "{0C:6F}",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 155,
@@ -939,7 +939,7 @@
   "id": 156,
   "ja": "どのアビリティを調べますか",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 157,
@@ -951,7 +951,7 @@
   "id": 158,
   "ja": "どのＪアビリティを調べますか　　　　　　１／２",
   "en": "",
-  "max": 224
+  "max": 288
  },
  {
   "id": 159,
@@ -963,7 +963,7 @@
   "id": 160,
   "ja": "どのＪアビリティを調べますか　　　　　　２／２",
   "en": "",
-  "max": 224
+  "max": 288
  },
  {
   "id": 161,
@@ -975,7 +975,7 @@
   "id": 162,
   "ja": "ＨＰＪ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 163,
@@ -987,7 +987,7 @@
   "id": 164,
   "ja": "力Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 165,
@@ -999,7 +999,7 @@
   "id": 166,
   "ja": "体力Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 167,
@@ -1011,7 +1011,7 @@
   "id": 168,
   "ja": "魔力Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 169,
@@ -1023,7 +1023,7 @@
   "id": 170,
   "ja": "精神Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 171,
@@ -1035,7 +1035,7 @@
   "id": 172,
   "ja": "早さＪ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 173,
@@ -1047,7 +1047,7 @@
   "id": 174,
   "ja": "回避Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 175,
@@ -1059,7 +1059,7 @@
   "id": 176,
   "ja": "命中Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 177,
@@ -1071,7 +1071,7 @@
   "id": 178,
   "ja": "運Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 179,
@@ -1083,7 +1083,7 @@
   "id": 180,
   "ja": "属性攻撃Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 181,
@@ -1095,7 +1095,7 @@
   "id": 182,
   "ja": "属性防御Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 183,
@@ -1107,7 +1107,7 @@
   "id": 184,
   "ja": "属性防御Ｊ×２",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 185,
@@ -1119,7 +1119,7 @@
   "id": 186,
   "ja": "属性防御Ｊ×４",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 187,
@@ -1131,7 +1131,7 @@
   "id": 188,
   "ja": "ＳＴ攻撃Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 189,
@@ -1143,7 +1143,7 @@
   "id": 190,
   "ja": "ＳＴ防御Ｊ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 191,
@@ -1155,7 +1155,7 @@
   "id": 192,
   "ja": "ＳＴ防御Ｊ×２",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 193,
@@ -1167,7 +1167,7 @@
   "id": 194,
   "ja": "ＳＴ防御Ｊ×４",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 195,
@@ -1179,7 +1179,7 @@
   "id": 196,
   "ja": "アビリティ×３",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 197,
@@ -1191,7 +1191,7 @@
   "id": 198,
   "ja": "アビリティ×４",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 199,
@@ -1203,7 +1203,7 @@
   "id": 200,
   "ja": "どのコマンドアビリティを調べますか　　１／２",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 201,
@@ -1215,7 +1215,7 @@
   "id": 202,
   "ja": "どのコマンドアビリティを調べますか　　２／２",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 203,
@@ -1227,7 +1227,7 @@
   "id": 204,
   "ja": "まほう",
   "en": "Magic",
-  "max": 160
+  "max": 288
  },
  {
   "id": 205,
@@ -1239,7 +1239,7 @@
   "id": 206,
   "ja": "ドロー",
   "en": "Draw",
-  "max": 160
+  "max": 288
  },
  {
   "id": 207,
@@ -1251,7 +1251,7 @@
   "id": 208,
   "ja": "Ｇ．Ｆ．",
   "en": "G.F.",
-  "max": 160
+  "max": 288
  },
  {
   "id": 209,
@@ -1263,7 +1263,7 @@
   "id": 210,
   "ja": "アイテム",
   "en": "Item",
-  "max": 160
+  "max": 288
  },
  {
   "id": 211,
@@ -1275,7 +1275,7 @@
   "id": 212,
   "ja": "カード",
   "en": "Card",
-  "max": 160
+  "max": 288
  },
  {
   "id": 213,
@@ -1287,7 +1287,7 @@
   "id": 214,
   "ja": "しのせんこく",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 215,
@@ -1299,7 +1299,7 @@
   "id": 216,
   "ja": "とつげき",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 217,
@@ -1311,7 +1311,7 @@
   "id": 218,
   "ja": "ちりょう",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 219,
@@ -1323,7 +1323,7 @@
   "id": 220,
   "ja": "ぼうぎょ",
   "en": "Defend",
-  "max": 160
+  "max": 288
  },
  {
   "id": 221,
@@ -1335,7 +1335,7 @@
   "id": 222,
   "ja": "あんこく",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 223,
@@ -1347,7 +1347,7 @@
   "id": 224,
   "ja": "かいふく",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 225,
@@ -1359,7 +1359,7 @@
   "id": 226,
   "ja": "すいとる",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 227,
@@ -1371,7 +1371,7 @@
   "id": 228,
   "ja": "そせい",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 229,
@@ -1383,7 +1383,7 @@
   "id": 230,
   "ja": "レベルダウン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 231,
@@ -1395,7 +1395,7 @@
   "id": 232,
   "ja": "レベルアップ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 233,
@@ -1407,7 +1407,7 @@
   "id": 234,
   "ja": "じばく",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 235,
@@ -1419,7 +1419,7 @@
   "id": 236,
   "ja": "たべる",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 237,
@@ -1431,7 +1431,7 @@
   "id": 238,
   "ja": "コモーグリ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 239,
@@ -1443,7 +1443,7 @@
   "id": 240,
   "ja": "どのキャラアビリティを調べますか　　　１／３",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 241,
@@ -1455,7 +1455,7 @@
   "id": 242,
   "ja": "どのキャラアビリティを調べますか　　　２／３",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 243,
@@ -1467,7 +1467,7 @@
   "id": 244,
   "ja": "どのキャラアビリティを調べますか　　　３／３",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 245,
@@ -1479,7 +1479,7 @@
   "id": 246,
   "ja": "ＨＰ＋２０・４０・８０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 247,
@@ -1491,7 +1491,7 @@
   "id": 248,
   "ja": "力＋２０・４０・６０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 249,
@@ -1503,7 +1503,7 @@
   "id": 250,
   "ja": "体力＋２０・４０・６０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 251,
@@ -1515,7 +1515,7 @@
   "id": 252,
   "ja": "魔力＋２０・４０・６０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 253,
@@ -1527,7 +1527,7 @@
   "id": 254,
   "ja": "精神＋２０・４０・６０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 255,
@@ -1539,7 +1539,7 @@
   "id": 256,
   "ja": "早さ＋２０・４０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 257,
@@ -1551,7 +1551,7 @@
   "id": 258,
   "ja": "回避＋３０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 259,
@@ -1563,7 +1563,7 @@
   "id": 260,
   "ja": "運＋５０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 261,
@@ -1575,7 +1575,7 @@
   "id": 262,
   "ja": "ぶんどる",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 263,
@@ -1587,7 +1587,7 @@
   "id": 264,
   "ja": "くすりのちしき",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 265,
@@ -1599,7 +1599,7 @@
   "id": 266,
   "ja": "カウンター",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 267,
@@ -1611,7 +1611,7 @@
   "id": 268,
   "ja": "ダメージがえし",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 269,
@@ -1623,7 +1623,7 @@
   "id": 270,
   "ja": "かばう",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 271,
@@ -1635,7 +1635,7 @@
   "id": 272,
   "ja": "ダブル消費１",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 273,
@@ -1647,7 +1647,7 @@
   "id": 274,
   "ja": "トリプル消費１",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 275,
@@ -1659,7 +1659,7 @@
   "id": 276,
   "ja": "ＨＰボーナス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 277,
@@ -1671,7 +1671,7 @@
   "id": 278,
   "ja": "力ボーナス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 279,
@@ -1683,7 +1683,7 @@
   "id": 280,
   "ja": "体力ボーナス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 281,
@@ -1695,7 +1695,7 @@
   "id": 282,
   "ja": "魔力ボーナス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 283,
@@ -1707,7 +1707,7 @@
   "id": 284,
   "ja": "精神ボーナス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 285,
@@ -1719,7 +1719,7 @@
   "id": 286,
   "ja": "オートリフレク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 287,
@@ -1731,7 +1731,7 @@
   "id": 288,
   "ja": "オートシェル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 289,
@@ -1743,7 +1743,7 @@
   "id": 290,
   "ja": "オートプロテス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 291,
@@ -1755,7 +1755,7 @@
   "id": 292,
   "ja": "オートヘイスト",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 293,
@@ -1767,7 +1767,7 @@
   "id": 294,
   "ja": "さきがけ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 295,
@@ -1779,7 +1779,7 @@
   "id": 296,
   "ja": "歩くとＨＰ回復",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 297,
@@ -1791,7 +1791,7 @@
   "id": 298,
   "ja": "オートポーション",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 299,
@@ -1803,7 +1803,7 @@
   "id": 300,
   "ja": "リボン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 301,
@@ -1815,7 +1815,7 @@
   "id": 302,
   "ja": "どのパーティアビリティを調べますか",
   "en": "",
-  "max": 179
+  "max": 288
  },
  {
   "id": 303,
@@ -1827,7 +1827,7 @@
   "id": 304,
   "ja": "けいかい",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 305,
@@ -1839,7 +1839,7 @@
   "id": 306,
   "ja": "エンカウント半減",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 307,
@@ -1851,7 +1851,7 @@
   "id": 308,
   "ja": "エンカウントなし",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 309,
@@ -1863,7 +1863,7 @@
   "id": 310,
   "ja": "レアアイテム",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 311,
@@ -1875,7 +1875,7 @@
   "id": 312,
   "ja": "隠しポイント発見",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 313,
@@ -1887,7 +1887,7 @@
   "id": 314,
   "ja": "どのＧ．Ｆ．アビリティを調べますか",
   "en": "",
-  "max": 166
+  "max": 288
  },
  {
   "id": 315,
@@ -1899,7 +1899,7 @@
   "id": 316,
   "ja": "召喚魔法＋１０・２０・３０・４０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 317,
@@ -1911,7 +1911,7 @@
   "id": 318,
   "ja": "ＧＦＨＰ＋１０・２０・３０・４０％",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 319,
@@ -1923,7 +1923,7 @@
   "id": 320,
   "ja": "おうえん",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 321,
@@ -1935,7 +1935,7 @@
   "id": 322,
   "ja": "どのメニューアビリティを調べますか　　１／３",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 323,
@@ -1947,7 +1947,7 @@
   "id": 324,
   "ja": "どのメニューアビリティを調べますか　　２／３",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 325,
@@ -1959,7 +1959,7 @@
   "id": 326,
   "ja": "どのメニューアビリティを調べますか　　３／３",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 327,
@@ -1971,7 +1971,7 @@
   "id": 328,
   "ja": "値切る",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 329,
@@ -1983,7 +1983,7 @@
   "id": 330,
   "ja": "高値で売る",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 331,
@@ -1995,7 +1995,7 @@
   "id": 332,
   "ja": "顔なじみ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 333,
@@ -2007,7 +2007,7 @@
   "id": 334,
   "ja": "ショップ呼び出し",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 335,
@@ -2019,7 +2019,7 @@
   "id": 336,
   "ja": "ジャンク屋呼び出し",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 337,
@@ -2031,7 +2031,7 @@
   "id": 338,
   "ja": "雷魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 339,
@@ -2043,7 +2043,7 @@
   "id": 340,
   "ja": "雷魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 341,
@@ -2055,7 +2055,7 @@
   "id": 342,
   "ja": "冷気魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 343,
@@ -2067,7 +2067,7 @@
   "id": 344,
   "ja": "冷気魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 345,
@@ -2079,7 +2079,7 @@
   "id": 346,
   "ja": "炎魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 347,
@@ -2091,7 +2091,7 @@
   "id": 348,
   "ja": "炎魔法精製　　　　　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 229
+  "max": 288
  },
  {
   "id": 349,
@@ -2103,7 +2103,7 @@
   "id": 350,
   "ja": "炎魔法精製　　　　　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 229
+  "max": 288
  },
  {
   "id": 351,
@@ -2115,7 +2115,7 @@
   "id": 352,
   "ja": "生命魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 353,
@@ -2127,7 +2127,7 @@
   "id": 354,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　１／３",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 355,
@@ -2139,7 +2139,7 @@
   "id": 356,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　２／３",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 357,
@@ -2151,7 +2151,7 @@
   "id": 358,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　３／３",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 359,
@@ -2163,7 +2163,7 @@
   "id": 360,
   "ja": "時空魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 361,
@@ -2175,7 +2175,7 @@
   "id": 362,
   "ja": "時空魔法精製　　　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 363,
@@ -2187,7 +2187,7 @@
   "id": 364,
   "ja": "時空魔法精製　　　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 365,
@@ -2199,7 +2199,7 @@
   "id": 366,
   "ja": "ＳＴ魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 367,
@@ -2211,7 +2211,7 @@
   "id": 368,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　１／３",
   "en": "",
-  "max": 227
+  "max": 288
  },
  {
   "id": 369,
@@ -2223,7 +2223,7 @@
   "id": 370,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　２／３",
   "en": "",
-  "max": 227
+  "max": 288
  },
  {
   "id": 371,
@@ -2235,7 +2235,7 @@
   "id": 372,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　３／３",
   "en": "",
-  "max": 227
+  "max": 288
  },
  {
   "id": 373,
@@ -2247,7 +2247,7 @@
   "id": 374,
   "ja": "サポート魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 375,
@@ -2259,7 +2259,7 @@
   "id": 376,
   "ja": "サポート魔法精製　　　　　　　　　　　　　１／３",
   "en": "",
-  "max": 228
+  "max": 288
  },
  {
   "id": 377,
@@ -2271,7 +2271,7 @@
   "id": 378,
   "ja": "サポート魔法精製　　　　　　　　　　　　　２／３",
   "en": "",
-  "max": 228
+  "max": 288
  },
  {
   "id": 379,
@@ -2283,7 +2283,7 @@
   "id": 380,
   "ja": "サポート魔法精製　　　　　　　　　　　　　３／３",
   "en": "",
-  "max": 228
+  "max": 288
  },
  {
   "id": 381,
@@ -2295,7 +2295,7 @@
   "id": 382,
   "ja": "禁断魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 383,
@@ -2307,7 +2307,7 @@
   "id": 384,
   "ja": "禁断魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 385,
@@ -2319,7 +2319,7 @@
   "id": 386,
   "ja": "回復薬精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 387,
@@ -2331,7 +2331,7 @@
   "id": 388,
   "ja": "回復薬精製　　　　　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 228
+  "max": 288
  },
  {
   "id": 389,
@@ -2343,7 +2343,7 @@
   "id": 390,
   "ja": "回復薬精製　　　　　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 228
+  "max": 288
  },
  {
   "id": 391,
@@ -2355,7 +2355,7 @@
   "id": 392,
   "ja": "ＳＴ薬精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 393,
@@ -2367,7 +2367,7 @@
   "id": 394,
   "ja": "ＳＴ薬精製　　　　　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 395,
@@ -2379,7 +2379,7 @@
   "id": 396,
   "ja": "ＳＴ薬精製　　　　　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 397,
@@ -2391,7 +2391,7 @@
   "id": 398,
   "ja": "弾薬精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 399,
@@ -2403,7 +2403,7 @@
   "id": 400,
   "ja": "弾薬精製　　　　　　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 401,
@@ -2415,7 +2415,7 @@
   "id": 402,
   "ja": "弾薬精製　　　　　　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 403,
@@ -2427,7 +2427,7 @@
   "id": 404,
   "ja": "道具精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 405,
@@ -2439,7 +2439,7 @@
   "id": 406,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　１／４",
   "en": "",
-  "max": 224
+  "max": 288
  },
  {
   "id": 407,
@@ -2451,7 +2451,7 @@
   "id": 408,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　２／４",
   "en": "",
-  "max": 224
+  "max": 288
  },
  {
   "id": 409,
@@ -2463,7 +2463,7 @@
   "id": 410,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　３／４",
   "en": "",
-  "max": 224
+  "max": 288
  },
  {
   "id": 411,
@@ -2475,7 +2475,7 @@
   "id": 412,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　４／４",
   "en": "",
-  "max": 224
+  "max": 288
  },
  {
   "id": 413,
@@ -2487,7 +2487,7 @@
   "id": 414,
   "ja": "禁断薬精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 415,
@@ -2499,7 +2499,7 @@
   "id": 416,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　１／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 417,
@@ -2511,7 +2511,7 @@
   "id": 418,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　２／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 419,
@@ -2523,7 +2523,7 @@
   "id": 420,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　３／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 421,
@@ -2535,7 +2535,7 @@
   "id": 422,
   "ja": "ＧＦ回復薬精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 423,
@@ -2547,7 +2547,7 @@
   "id": 424,
   "ja": "ＧＦ回復薬精製　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 215
+  "max": 288
  },
  {
   "id": 425,
@@ -2559,7 +2559,7 @@
   "id": 426,
   "ja": "ＧＦ回復薬精製　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 215
+  "max": 288
  },
  {
   "id": 427,
@@ -2571,7 +2571,7 @@
   "id": 428,
   "ja": "ＧＦ能力薬精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 429,
@@ -2583,7 +2583,7 @@
   "id": 430,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　１／５",
   "en": "",
-  "max": 216
+  "max": 288
  },
  {
   "id": 431,
@@ -2595,7 +2595,7 @@
   "id": 432,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　２／５",
   "en": "",
-  "max": 216
+  "max": 288
  },
  {
   "id": 433,
@@ -2607,7 +2607,7 @@
   "id": 434,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　３／５",
   "en": "",
-  "max": 216
+  "max": 288
  },
  {
   "id": 435,
@@ -2619,7 +2619,7 @@
   "id": 436,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　４／５",
   "en": "",
-  "max": 216
+  "max": 288
  },
  {
   "id": 437,
@@ -2631,7 +2631,7 @@
   "id": 438,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　５／５",
   "en": "",
-  "max": 216
+  "max": 288
  },
  {
   "id": 439,
@@ -2643,7 +2643,7 @@
   "id": 440,
   "ja": "中クラス魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 441,
@@ -2655,7 +2655,7 @@
   "id": 442,
   "ja": "中クラス魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 443,
@@ -2667,7 +2667,7 @@
   "id": 444,
   "ja": "上クラス魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 445,
@@ -2679,7 +2679,7 @@
   "id": 446,
   "ja": "上クラス魔法精製",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 447,
@@ -2691,7 +2691,7 @@
   "id": 448,
   "ja": "薬レベルアップ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 449,
@@ -2703,7 +2703,7 @@
   "id": 450,
   "ja": "薬レベルアップ　　　　　　　　　　　　　　　１／２",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 451,
@@ -2715,7 +2715,7 @@
   "id": 452,
   "ja": "薬レベルアップ　　　　　　　　　　　　　　　２／２",
   "en": "",
-  "max": 225
+  "max": 288
  },
  {
   "id": 453,
@@ -2727,7 +2727,7 @@
   "id": 454,
   "ja": "カード変化",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 455,
@@ -2739,7 +2739,7 @@
   "id": 456,
   "ja": "どの項目を調べますか　　　　　　　　　　１／２",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 457,
@@ -2751,7 +2751,7 @@
   "id": 458,
   "ja": "どの項目を調べますか　　　　　　　　　　２／２",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 459,
@@ -2763,7 +2763,7 @@
   "id": 460,
   "ja": "基本用語／ジャンクション",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 461,
@@ -2775,7 +2775,7 @@
   "id": 462,
   "ja": "基本用語／Ｇ．Ｆ．",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 463,
@@ -2787,7 +2787,7 @@
   "id": 464,
   "ja": "基本用語／経験値",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 465,
@@ -2799,7 +2799,7 @@
   "id": 466,
   "ja": "基本用語／ＡＰ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 467,
@@ -2811,7 +2811,7 @@
   "id": 468,
   "ja": "基本用語／物理攻撃と魔法攻撃",
   "en": "",
-  "max": 176
+  "max": 288
  },
  {
   "id": 469,
@@ -2823,7 +2823,7 @@
   "id": 470,
   "ja": "基本用語／魔法",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 471,
@@ -2835,7 +2835,7 @@
   "id": 472,
   "ja": "基本用語／ドロー",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 473,
@@ -2847,7 +2847,7 @@
   "id": 474,
   "ja": "基本用語／ストック",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 475,
@@ -2859,7 +2859,7 @@
   "id": 476,
   "ja": "基本用語／はなつ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 477,
@@ -2871,7 +2871,7 @@
   "id": 478,
   "ja": "基本用語／特殊技",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 479,
@@ -2883,7 +2883,7 @@
   "id": 480,
   "ja": "基本用語／能力値",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 481,
@@ -2895,7 +2895,7 @@
   "id": 482,
   "ja": "どの能力値を調べますか",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 483,
@@ -2907,7 +2907,7 @@
   "id": 484,
   "ja": "ＨＰ",
   "en": "HP",
-  "max": 160
+  "max": 288
  },
  {
   "id": 485,
@@ -2919,7 +2919,7 @@
   "id": 486,
   "ja": "力",
   "en": "Str",
-  "max": 160
+  "max": 288
  },
  {
   "id": 487,
@@ -2931,7 +2931,7 @@
   "id": 488,
   "ja": "体力",
   "en": "Vit",
-  "max": 160
+  "max": 288
  },
  {
   "id": 489,
@@ -2943,7 +2943,7 @@
   "id": 490,
   "ja": "魔力",
   "en": "Mag",
-  "max": 160
+  "max": 288
  },
  {
   "id": 491,
@@ -2955,7 +2955,7 @@
   "id": 492,
   "ja": "精神",
   "en": "Spr",
-  "max": 160
+  "max": 288
  },
  {
   "id": 493,
@@ -2967,7 +2967,7 @@
   "id": 494,
   "ja": "早さ",
   "en": "Spd",
-  "max": 160
+  "max": 288
  },
  {
   "id": 495,
@@ -2979,7 +2979,7 @@
   "id": 496,
   "ja": "運",
   "en": "Luck",
-  "max": 160
+  "max": 288
  },
  {
   "id": 497,
@@ -2991,7 +2991,7 @@
   "id": 498,
   "ja": "回避",
   "en": "Eva",
-  "max": 160
+  "max": 288
  },
  {
   "id": 499,
@@ -3003,7 +3003,7 @@
   "id": 500,
   "ja": "命中",
   "en": "Hit",
-  "max": 160
+  "max": 288
  },
  {
   "id": 501,
@@ -3015,7 +3015,7 @@
   "id": 502,
   "ja": "基本用語／アビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 503,
@@ -3027,7 +3027,7 @@
   "id": 504,
   "ja": "どのアビリティを調べますか",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 505,
@@ -3039,7 +3039,7 @@
   "id": 506,
   "ja": "ジャンクションアビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 507,
@@ -3051,7 +3051,7 @@
   "id": 508,
   "ja": "コマンドアビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 509,
@@ -3063,7 +3063,7 @@
   "id": 510,
   "ja": "キャラアビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 511,
@@ -3075,7 +3075,7 @@
   "id": 512,
   "ja": "パーティアビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 513,
@@ -3087,7 +3087,7 @@
   "id": 514,
   "ja": "Ｇ．Ｆ．アビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 515,
@@ -3099,7 +3099,7 @@
   "id": 516,
   "ja": "メニューアビリティ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 517,
@@ -3110,8 +3110,8 @@
  {
   "id": 518,
   "ja": "どの項目を調べますか",
-  "en": "",
-  "max": 160
+  "en": "Which topic do you want to look up?",
+  "max": 288
  },
  {
   "id": 519,
@@ -3123,7 +3123,7 @@
   "id": 520,
   "ja": "属性／属性について",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 521,
@@ -3135,7 +3135,7 @@
   "id": 522,
   "ja": "属性／属性攻撃",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 523,
@@ -3147,7 +3147,7 @@
   "id": 524,
   "ja": "属性／属性防御",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 525,
@@ -3158,8 +3158,8 @@
  {
   "id": 526,
   "ja": "どの項目を調べますか",
-  "en": "",
-  "max": 160
+  "en": "Which topic do you want to look up?",
+  "max": 288
  },
  {
   "id": 527,
@@ -3171,7 +3171,7 @@
   "id": 528,
   "ja": "ステータス／ステータスについて",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 529,
@@ -3183,7 +3183,7 @@
   "id": 530,
   "ja": "ステータス／ステータス攻撃",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 531,
@@ -3195,7 +3195,7 @@
   "id": 532,
   "ja": "ステータス／ステータス防御",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 533,
@@ -3207,7 +3207,7 @@
   "id": 534,
   "ja": "どのステータスを調べますか　　　　　　１／３",
   "en": "",
-  "max": 217
+  "max": 288
  },
  {
   "id": 535,
@@ -3219,7 +3219,7 @@
   "id": 536,
   "ja": "どのステータスを調べますか　　　　　　２／３",
   "en": "",
-  "max": 217
+  "max": 288
  },
  {
   "id": 537,
@@ -3231,7 +3231,7 @@
   "id": 538,
   "ja": "どのステータスを調べますか　　　　　　３／３",
   "en": "",
-  "max": 217
+  "max": 288
  },
  {
   "id": 539,
@@ -3243,7 +3243,7 @@
   "id": 540,
   "ja": "戦闘不能・即死",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 541,
@@ -3255,7 +3255,7 @@
   "id": 542,
   "ja": "毒",
   "en": "Poison",
-  "max": 160
+  "max": 288
  },
  {
   "id": 543,
@@ -3267,7 +3267,7 @@
   "id": 544,
   "ja": "石化",
   "en": "Petrify",
-  "max": 160
+  "max": 288
  },
  {
   "id": 545,
@@ -3279,7 +3279,7 @@
   "id": 546,
   "ja": "暗闇",
   "en": "Darkness",
-  "max": 160
+  "max": 288
  },
  {
   "id": 547,
@@ -3291,7 +3291,7 @@
   "id": 548,
   "ja": "沈黙",
   "en": "Silence",
-  "max": 160
+  "max": 288
  },
  {
   "id": 549,
@@ -3303,7 +3303,7 @@
   "id": 550,
   "ja": "バーサク",
   "en": "Berserk",
-  "max": 160
+  "max": 288
  },
  {
   "id": 551,
@@ -3315,7 +3315,7 @@
   "id": 552,
   "ja": "ゾンビ",
   "en": "Zombie",
-  "max": 160
+  "max": 288
  },
  {
   "id": 553,
@@ -3327,7 +3327,7 @@
   "id": 554,
   "ja": "睡眠",
   "en": "Sleep",
-  "max": 160
+  "max": 288
  },
  {
   "id": 555,
@@ -3339,7 +3339,7 @@
   "id": 556,
   "ja": "ヘイスト",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 557,
@@ -3351,7 +3351,7 @@
   "id": 558,
   "ja": "スロウ",
   "en": "Slow",
-  "max": 160
+  "max": 288
  },
  {
   "id": 559,
@@ -3363,7 +3363,7 @@
   "id": 560,
   "ja": "ストップ",
   "en": "Stop",
-  "max": 160
+  "max": 288
  },
  {
   "id": 561,
@@ -3375,7 +3375,7 @@
   "id": 562,
   "ja": "リジェネ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 563,
@@ -3387,7 +3387,7 @@
   "id": 564,
   "ja": "プロテス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 565,
@@ -3399,7 +3399,7 @@
   "id": 566,
   "ja": "シェル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 567,
@@ -3411,7 +3411,7 @@
   "id": 568,
   "ja": "リフレク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 569,
@@ -3423,7 +3423,7 @@
   "id": 570,
   "ja": "オーラ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 571,
@@ -3435,7 +3435,7 @@
   "id": 572,
   "ja": "カーズ",
   "en": "Curse",
-  "max": 160
+  "max": 288
  },
  {
   "id": 573,
@@ -3447,7 +3447,7 @@
   "id": 574,
   "ja": "死の宣告",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 575,
@@ -3459,7 +3459,7 @@
   "id": 576,
   "ja": "無敵",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 577,
@@ -3471,7 +3471,7 @@
   "id": 578,
   "ja": "石化中",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 579,
@@ -3483,7 +3483,7 @@
   "id": 580,
   "ja": "レビテト",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 581,
@@ -3495,7 +3495,7 @@
   "id": 582,
   "ja": "混乱",
   "en": "Confusion",
-  "max": 160
+  "max": 288
  },
  {
   "id": 583,
@@ -3507,7 +3507,7 @@
   "id": 584,
   "ja": "ダブル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 585,
@@ -3519,7 +3519,7 @@
   "id": 586,
   "ja": "トリプル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 587,
@@ -3531,7 +3531,7 @@
   "id": 588,
   "ja": "ぼうぎょ　",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 589,
@@ -3543,7 +3543,7 @@
   "id": 590,
   "ja": "体力０",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 591,
@@ -3555,7 +3555,7 @@
   "id": 592,
   "ja": "ヴァリー",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 593,
@@ -3567,7 +3567,7 @@
   "id": 594,
   "ja": "どの魔法を調べますか　　　　　　　　　　１／４",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 595,
@@ -3579,7 +3579,7 @@
   "id": 596,
   "ja": "どの魔法を調べますか　　　　　　　　　　２／４",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 597,
@@ -3591,7 +3591,7 @@
   "id": 598,
   "ja": "どの魔法を調べますか　　　　　　　　　　３／４",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 599,
@@ -3603,7 +3603,7 @@
   "id": 600,
   "ja": "どの魔法を調べますか　　　　　　　　　　４／４",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 601,
@@ -3615,7 +3615,7 @@
   "id": 602,
   "ja": "ファイア・ファイラ・ファイガ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 603,
@@ -3627,7 +3627,7 @@
   "id": 604,
   "ja": "ブリザド・ブリザラ・ブリザガ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 605,
@@ -3639,7 +3639,7 @@
   "id": 606,
   "ja": "サンダー・サンダラ・サンダガ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 607,
@@ -3651,7 +3651,7 @@
   "id": 608,
   "ja": "ウォータ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 609,
@@ -3663,7 +3663,7 @@
   "id": 610,
   "ja": "エアロ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 611,
@@ -3675,7 +3675,7 @@
   "id": 612,
   "ja": "バイオ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 613,
@@ -3687,7 +3687,7 @@
   "id": 614,
   "ja": "グラビデ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 615,
@@ -3699,7 +3699,7 @@
   "id": 616,
   "ja": "ホーリー",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 617,
@@ -3711,7 +3711,7 @@
   "id": 618,
   "ja": "フレア",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 619,
@@ -3723,7 +3723,7 @@
   "id": 620,
   "ja": "メテオ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 621,
@@ -3735,7 +3735,7 @@
   "id": 622,
   "ja": "クエイク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 623,
@@ -3747,7 +3747,7 @@
   "id": 624,
   "ja": "トルネド",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 625,
@@ -3759,7 +3759,7 @@
   "id": 626,
   "ja": "アルテマ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 627,
@@ -3771,7 +3771,7 @@
   "id": 628,
   "ja": "ケアル・ケアルラ・ケアルガ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 629,
@@ -3783,7 +3783,7 @@
   "id": 630,
   "ja": "レイズ・アレイズ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 631,
@@ -3795,7 +3795,7 @@
   "id": 632,
   "ja": "リジェネ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 633,
@@ -3807,7 +3807,7 @@
   "id": 634,
   "ja": "エスナ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 635,
@@ -3819,7 +3819,7 @@
   "id": 636,
   "ja": "デスペル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 637,
@@ -3831,7 +3831,7 @@
   "id": 638,
   "ja": "プロテス　",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 639,
@@ -3843,7 +3843,7 @@
   "id": 640,
   "ja": "シェル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 641,
@@ -3855,7 +3855,7 @@
   "id": 642,
   "ja": "リフレク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 643,
@@ -3867,7 +3867,7 @@
   "id": 644,
   "ja": "オーラ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 645,
@@ -3879,7 +3879,7 @@
   "id": 646,
   "ja": "ダブル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 647,
@@ -3891,7 +3891,7 @@
   "id": 648,
   "ja": "トリプル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 649,
@@ -3903,7 +3903,7 @@
   "id": 650,
   "ja": "ヘイスト",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 651,
@@ -3915,7 +3915,7 @@
   "id": 652,
   "ja": "スロウ",
   "en": "Slow",
-  "max": 160
+  "max": 288
  },
  {
   "id": 653,
@@ -3927,7 +3927,7 @@
   "id": 654,
   "ja": "ストップ",
   "en": "Stop",
-  "max": 160
+  "max": 288
  },
  {
   "id": 655,
@@ -3939,7 +3939,7 @@
   "id": 656,
   "ja": "ブライン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 657,
@@ -3951,7 +3951,7 @@
   "id": 658,
   "ja": "コンフュ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 659,
@@ -3963,7 +3963,7 @@
   "id": 660,
   "ja": "スリプル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 661,
@@ -3975,7 +3975,7 @@
   "id": 662,
   "ja": "サイレス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 663,
@@ -3987,7 +3987,7 @@
   "id": 664,
   "ja": "ブレイク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 665,
@@ -3999,7 +3999,7 @@
   "id": 666,
   "ja": "デス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 667,
@@ -4011,7 +4011,7 @@
   "id": 668,
   "ja": "ドレイン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 669,
@@ -4023,7 +4023,7 @@
   "id": 670,
   "ja": "ペイン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 671,
@@ -4035,7 +4035,7 @@
   "id": 672,
   "ja": "バーサク",
   "en": "Berserk",
-  "max": 160
+  "max": 288
  },
  {
   "id": 673,
@@ -4047,7 +4047,7 @@
   "id": 674,
   "ja": "レビテト",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 675,
@@ -4059,7 +4059,7 @@
   "id": 676,
   "ja": "ゾンビー",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 677,
@@ -4071,7 +4071,7 @@
   "id": 678,
   "ja": "メルトン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 679,
@@ -4083,7 +4083,7 @@
   "id": 680,
   "ja": "ライブラ",
   "en": "Libra",
-  "max": 160
+  "max": 288
  },
  {
   "id": 681,
@@ -4095,7 +4095,7 @@
   "id": 682,
   "ja": "情報",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 683,
@@ -4107,7 +4107,7 @@
   "id": 684,
   "ja": "どの地名を調べますか　　　　　　　　　　１／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 685,
@@ -4119,7 +4119,7 @@
   "id": 686,
   "ja": "どの地名を調べますか　　　　　　　　　　２／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 687,
@@ -4131,7 +4131,7 @@
   "id": 688,
   "ja": "どの地名を調べますか　　　　　　　　　　３／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 689,
@@ -4143,7 +4143,7 @@
   "id": 690,
   "ja": "バラム",
   "en": "Balamb",
-  "max": 160
+  "max": 288
  },
  {
   "id": 691,
@@ -4155,7 +4155,7 @@
   "id": 692,
   "ja": "炎の洞窟",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 693,
@@ -4167,7 +4167,7 @@
   "id": 694,
   "ja": "ドール",
   "en": "Dollet",
-  "max": 160
+  "max": 288
  },
  {
   "id": 695,
@@ -4179,7 +4179,7 @@
   "id": 696,
   "ja": "ティンバー",
   "en": "Timber",
-  "max": 160
+  "max": 288
  },
  {
   "id": 697,
@@ -4191,7 +4191,7 @@
   "id": 698,
   "ja": "ティンバーのＴＶ局",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 699,
@@ -4203,7 +4203,7 @@
   "id": 700,
   "ja": "ガルバディア",
   "en": "Galbadia",
-  "max": 160
+  "max": 288
  },
  {
   "id": 701,
@@ -4215,7 +4215,7 @@
   "id": 702,
   "ja": "名もなき王の墓",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 703,
@@ -4227,7 +4227,7 @@
   "id": 704,
   "ja": "ウィンヒル",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 705,
@@ -4239,7 +4239,7 @@
   "id": 706,
   "ja": "Ｄ地区収容所",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 707,
@@ -4251,7 +4251,7 @@
   "id": 708,
   "ja": "ミサイル基地",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 709,
@@ -4263,7 +4263,7 @@
   "id": 710,
   "ja": "ホライズン・ブリッジ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 711,
@@ -4275,7 +4275,7 @@
   "id": 712,
   "ja": "フィッシャーマンズ・ホライズン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 713,
@@ -4287,7 +4287,7 @@
   "id": 714,
   "ja": "トラビア",
   "en": "Trabia",
-  "max": 160
+  "max": 288
  },
  {
   "id": 715,
@@ -4299,7 +4299,7 @@
   "id": 716,
   "ja": "エスタ（１）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 717,
@@ -4311,7 +4311,7 @@
   "id": 718,
   "ja": "エスタ（２）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 719,
@@ -4323,7 +4323,7 @@
   "id": 720,
   "ja": "エスタ（３）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 721,
@@ -4335,7 +4335,7 @@
   "id": 722,
   "ja": "海岸駅",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 723,
@@ -4347,7 +4347,7 @@
   "id": 724,
   "ja": "大塩湖",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 725,
@@ -4359,7 +4359,7 @@
   "id": 726,
   "ja": "月",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 727,
@@ -4371,7 +4371,7 @@
   "id": 728,
   "ja": "海洋探査人工島",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 729,
@@ -4383,7 +4383,7 @@
   "id": 730,
   "ja": "大海のよどみ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 731,
@@ -4395,7 +4395,7 @@
   "id": 732,
   "ja": "どの用語を調べますか　　　　　　　　　　１／３",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 733,
@@ -4407,7 +4407,7 @@
   "id": 734,
   "ja": "どの用語を調べますか　　　　　　　　　　２／３",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 735,
@@ -4419,7 +4419,7 @@
   "id": 736,
   "ja": "どの用語を調べますか　　　　　　　　　　３／３",
   "en": "",
-  "max": 223
+  "max": 288
  },
  {
   "id": 737,
@@ -4431,7 +4431,7 @@
   "id": 738,
   "ja": "ドローポイント",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 739,
@@ -4443,7 +4443,7 @@
   "id": 740,
   "ja": "時間圧縮",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 741,
@@ -4455,7 +4455,7 @@
   "id": 742,
   "ja": "ガーデン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 743,
@@ -4467,7 +4467,7 @@
   "id": 744,
   "ja": "ＳｅｅＤ（１）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 745,
@@ -4479,7 +4479,7 @@
   "id": 746,
   "ja": "ＳｅｅＤ（２）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 747,
@@ -4491,7 +4491,7 @@
   "id": 748,
   "ja": "ＳｅｅＤ（３）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 749,
@@ -4503,7 +4503,7 @@
   "id": 750,
   "ja": "ＳｅｅＤランク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 751,
@@ -4515,7 +4515,7 @@
   "id": 752,
   "ja": "ＳｅｅＤ筆記試験",
   "en": "SeeD Written Test",
-  "max": 160
+  "max": 288
  },
  {
   "id": 753,
@@ -4527,7 +4527,7 @@
   "id": 754,
   "ja": "ガーデンの真実",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 755,
@@ -4539,7 +4539,7 @@
   "id": 756,
   "ja": "電波しょうがい（１）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 757,
@@ -4551,7 +4551,7 @@
   "id": 758,
   "ja": "電波しょうがい（２）",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 759,
@@ -4563,7 +4563,7 @@
   "id": 760,
   "ja": "月のなみだ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 761,
@@ -4575,7 +4575,7 @@
   "id": 762,
   "ja": "モンスター",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 763,
@@ -4587,7 +4587,7 @@
   "id": 764,
   "ja": "セントラぶんめい",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 765,
@@ -4599,7 +4599,7 @@
   "id": 766,
   "ja": "オダイン・グッズ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 767,
@@ -4611,7 +4611,7 @@
   "id": 768,
   "ja": "魔女",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 769,
@@ -4623,7 +4623,7 @@
   "id": 770,
   "ja": "魔女の力と器",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 771,
@@ -4635,7 +4635,7 @@
   "id": 772,
   "ja": "魔女の力のけいしょう",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 773,
@@ -4647,7 +4647,7 @@
   "id": 774,
   "ja": "大石柱",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 775,
@@ -4659,7 +4659,7 @@
   "id": 776,
   "ja": "ルナティック・パンドラ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 777,
@@ -4671,7 +4671,7 @@
   "id": 778,
   "ja": "ティアーズ・ポイント",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 779,
@@ -4683,7 +4683,7 @@
   "id": 780,
   "ja": "アデル・セメタリー",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 781,
@@ -4695,7 +4695,7 @@
   "id": 782,
   "ja": "飛空艇ラグナロク",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 783,
@@ -4707,7 +4707,7 @@
   "id": 784,
   "ja": "ＭＤ層",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 785,
@@ -4719,7 +4719,7 @@
   "id": 786,
   "ja": "セントラ・シェルター",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 787,
@@ -4731,7 +4731,7 @@
   "id": 788,
   "ja": "ティンバー・マニアックス",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 789,
@@ -4743,7 +4743,7 @@
   "id": 790,
   "ja": "アイズ・オン・ミー",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 791,
@@ -4755,7 +4755,7 @@
   "id": 792,
   "ja": "どの人物を調べますか",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 793,
@@ -4767,7 +4767,7 @@
   "id": 794,
   "ja": "オダイン博士",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 795,
@@ -4779,7 +4779,7 @@
   "id": 796,
   "ja": "大いなるハイン",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 797,
@@ -4791,7 +4791,7 @@
   "id": 798,
   "ja": "白いＳｅｅＤ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 799,
@@ -4803,7 +4803,7 @@
   "id": 800,
   "ja": "ムンバ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 801,
@@ -4815,7 +4815,7 @@
   "id": 802,
   "ja": "シュミ族",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 803,
@@ -4827,7 +4827,7 @@
   "id": 804,
   "ja": "チョコボ",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 805,
@@ -4839,7 +4839,7 @@
   "id": 806,
   "ja": "ドープ駅長",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 807,
@@ -4851,7 +4851,7 @@
   "id": 808,
   "ja": "戦闘レポート",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 809,
@@ -4863,7 +4863,7 @@
   "id": 810,
   "ja": "キャラレポート　　　　　　　　　　　　　　　１／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 811,
@@ -4875,7 +4875,7 @@
   "id": 812,
   "ja": "キャラレポート　　　　　　　　　　　　　　　２／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 813,
@@ -4887,7 +4887,7 @@
   "id": 814,
   "ja": "キャラレポート　　　　　　　　　　　　　　　３／３",
   "en": "",
-  "max": 222
+  "max": 288
  },
  {
   "id": 815,
@@ -4899,7 +4899,7 @@
   "id": 816,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　１／６",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 817,
@@ -4911,7 +4911,7 @@
   "id": 818,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　２／６",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 819,
@@ -4923,7 +4923,7 @@
   "id": 820,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　３／６",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 821,
@@ -4935,7 +4935,7 @@
   "id": 822,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　４／６",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 823,
@@ -4947,7 +4947,7 @@
   "id": 824,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　５／６",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 825,
@@ -4959,7 +4959,7 @@
   "id": 826,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　６／６",
   "en": "",
-  "max": 226
+  "max": 288
  },
  {
   "id": 827,
@@ -4971,7 +4971,7 @@
   "id": 828,
   "ja": "オメガのあかし",
   "en": "",
-  "max": 160
+  "max": 288
  },
  {
   "id": 829,
