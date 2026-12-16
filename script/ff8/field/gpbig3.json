@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{03:34}\n（{03:30}生きてた！\n　やっぱり、やっぱり\n　{03:30}は大丈夫だったよ）",
-  "en": "{03:34}\n({03:30}'s alive!\n I knew it, I knew it,\n {03:30} was okay)"
+  "en": "{03:34}\n({03:30}'s alive!\n I knew it, I knew it,\n {03:30} was okay.)"
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "キスティス\n「{03:34}無事だったの？」",
-  "en": "Quistis\n\"{03:34}, you were safe?\""
+  "en": "Quistis\n\"{03:34}, you're all right?\""
  },
  {
   "id": 8,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:34}\n「それで、この男」{01}「命令通りに、わたしだけ連れ出したのよ」{01}「{03:30}たちが捕まってるの\n　知ってて」",
-  "en": "{03:34}\n\"And so, this guy.\"{01}\"followed orders and got only me out.\"{01}\"Knowing {03:30} and the others\n were captured.\""
+  "en": "{03:34}\n\"And so, this guy...\"{01}\"...followed orders and got only me out.\"{01}\"Knowing {03:30} and the others\n were captured.\""
  },
  {
   "id": 15,
@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "{03:34}\n「ねぇ、ひどいと思うでしょ」",
-  "en": "{03:34}\n\"Hey, don't you think that's awful.\""
+  "en": "{03:34}\n\"Hey, don't you think that's awful?\""
  },
  {
   "id": 17,
   "ja": "アーヴァイン\n「ああ！！」{01}「もう、わるかったって」{01}「だから\n　こうして助けに来たじゃないか」",
-  "en": "Irvine\n\"Aah!!\"{01}\"Okay, I said I'm sorry.\"{01}\"That's why\n I came to save you like this, didn't I.\""
+  "en": "Irvine\n\"Aah!!\"{01}\"Okay, I said I'm sorry.\"{01}\"That's why\n I came to save you like this, didn't I?\""
  },
  {
   "id": 18,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "アーヴァイン\n「と、とにかく、逃げ出すなら今のうちだ」",
-  "en": "Irvine\n\"A-anyway, if we're gonna escape, it's now.\""
+  "en": "Irvine\n\"A-anyway, now's our chance to escape.\""
  },
  {
   "id": 21,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "アーヴァイン\n「{03:30}！」{01}「君は２人選んで、上に先行してくれ\n　ここは僕が中心で引き止める」",
-  "en": "Irvine\n\"{03:30}!\"{01}\"Pick 2 people and go on ahead upstairs\n I'll lead the holdout here.\""
+  "en": "Irvine\n\"{03:30}!\"{01}\"Pick 2 people and go on ahead upstairs.\n I'll hold them off here.\""
  },
  {
   "id": 28,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "ゼル\n「おい、どうすんだよ」",
-  "en": "Zell\n\"Hey, what're we gonna do.\""
+  "en": "Zell\n\"Hey, what're we gonna do?\""
  },
  {
   "id": 37,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "セルフィ\n「ねぇ、もう１回」{01}「アームを使ってあがったらどうかなぁ？\n　もう、{03:30}たち、上についてると思うし」",
-  "en": "Selphie\n\"Hey, how about.\"{01}\"we use the arm one more time to go up?\n I bet {03:30} and them are up top by now.\""
+  "en": "Selphie\n\"Hey, how about...\"{01}\"...we use the arm one more time to go up?\n I bet {03:30} and them are up top by now.\""
  },
  {
   "id": 41,
@@ -227,6 +227,6 @@
  {
   "id": 45,
   "ja": "アーヴァイン\n「よし、それじゃあ\n　アームの止まってる階までゴー」",
-  "en": "Irvine\n\"All right, then\n go to the floor where the arm's stopped.\""
+  "en": "Irvine\n\"All right, then\n let's go to the floor where the arm stopped.\""
  }
 ]

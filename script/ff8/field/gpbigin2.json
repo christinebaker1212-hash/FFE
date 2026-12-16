@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "ゼル\n「そのあと、ウォードだけ」",
-  "en": "Zell\n\"After that, just Ward.\""
+  "en": "Zell\n\"After that, just Ward...\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「どこかの刑務所みたいなとこで\n　働くことになったんだ」",
-  "en": "Zell\n\"ended up workin' at some place\n like a prison somewhere.\""
+  "en": "Zell\n\"...ended up workin' at some place\n like a prison somewhere.\""
  },
  {
   "id": 11,
@@ -107,22 +107,22 @@
  {
   "id": 21,
   "ja": "キスティス\n「{03:30}はどうしたのかしら……。\n　彼もここに運ばれたのかしら……」",
-  "en": "Quistis\n\"What happened to {03:30}, I wonder...\n Was he brought here too...\""
+  "en": "Quistis\n\"What happened to {03:30}, I wonder...\n Was he brought here too...?\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「刑務所といえば脱獄……。\n　どうせなら派手にいきたいよね～」",
-  "en": "Selphie\n\"Speaking of prisons, it's prison breaks...\n If we're gonna do it, let's go big~\""
+  "en": "Selphie\n\"Where there's a prison, there's a breakout...\n If we're gonna do it, let's go big~\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「わたし、よくわからないけど\n　ゼルは『あっちの世界』では\n　ウォードなんでしょ？」",
-  "en": "{03:34}\n\"I don't really get it, but\n in 'the other world', Zell,\n you're Ward, right?\""
+  "en": "{03:34}\n\"I don't really get it, but\n in 'the other world,' Zell,\n you're Ward, right?\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「さっきはな」",
-  "en": "Zell\n\"Just now I was.\""
+  "en": "Zell\n\"I was just now.\""
  },
  {
   "id": 25,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "キスティス\n「魔女をおそって現行犯逮捕されたから\n　刑務所入りは当然と言えば当然ね」",
-  "en": "Quistis\n\"Caught red-handed attacking the Witch,\n so prison's only natural.\""
+  "en": "Quistis\n\"We were caught attacking the Witch,\n so prison's only natural, really.\""
  },
  {
   "id": 35,
