@@ -108,3 +108,32 @@ Fount Stone (水), Life Stone (命), Azure Stone (青), Mistral Stone (風), Ecl
 ## Items and quotes
 - 「『X』を手にいれた！」 → Received 'X'! ; bare 『X』を手にいれた！ → Received "X"!
 - Stretched vowels (ー) are spelled out ("Whaaat"); "~" only where the Japanese has ～.
+
+## Menu / Information terms
+| Japanese | English | Note |
+|---|---|---|
+| 特殊技 | special move | 必殺技 (Tonberry) = Deathblow |
+| 連続剣 / フィニッシュブロー | Flurry / Finisher | Squall |
+| 始末剣 | Dispatch | Seifer's command (kept distinct from Finisher) |
+| デュエル / スロット / 青魔法 / コンバイン / ヴァリー / ショット / 魔導 | Duel / Slot / Blue Magic / Combine / Vari / Shot / Sorcery | |
+| 精製 / Ｘ魔法精製 | refine / X Refine | recipe lines: "A xN refines into B xM" |
+| 使用条件 / 効果 / 解説 / 対象 | Requirement / Effect / Notes / Target | Information pages |
+| 変化させる / 解除する | Caused by / Removed by | status pages |
+| 戦闘不能 | KO | 即死 = Instant Death |
+| 方向キー / 光通信 | D-pad / Infrared Link | |
+| コチョコボ / おでかけチョコボＲＰＧ | baby chocobo / Chocobo Outing RPG | |
+| 連鎖 | Chain | card trade rules One/Direct/Diff/Full |
+| 魔 (element) | Demon | |
+| 疑似魔法 | pseudo-magic | |
+| 電波障害 | radio interference | |
+| 月の涙 / 大石柱 / ティアーズ・ポイント | Lunar Tears / Great Stone Pillar / Tears' Point | |
+| アデル・セメタリー / ＭＤ層 / セントラ・シェルター | Adel Cemetery / MD Level / Centra Shelter | |
+| 神聖ドール帝国 / ドール公国 | Holy Dollet Empire / Dukedom of Dollet | |
+| 名もなき王の墓 / 炎の洞窟 | Tomb of the Nameless King / Fire Cavern | |
+| 大海のよどみ / 海洋探査人工島 | Still Deep Sea / Ocean Research Island | |
+| 海岸駅 / 大塩湖 | Seaside Station / Great Salt Lake | |
+| オダイン・グッズ / 竜機 | Odine Goods / dragon machine | |
+| Ｈ・Ｄケーブル | H.D. cable | |
+| ジュリア・ハーティリー / フューリー・カーウェイ | Julia Heartilly / Fury Caraway | |
+| オメガのあかし | Proof of Omega | |
+| {03:40} / {03:60} | Angelo (dog) / Boko (chocobo) | default names |
