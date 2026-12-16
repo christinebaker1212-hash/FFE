@@ -9,133 +9,133 @@
  {
   "id": 38412,
   "ja": "バラム・アルクラド平野",
-  "en": "Balamb - Alcauld Plains",
+  "en": "Balamb: Alcauld Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38426,
   "ja": "バラム・グアルグ山脈",
-  "en": "Balamb - Gaulg Mountains",
+  "en": "Balamb: Gaulg Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38439,
   "ja": "バラム・リナール海岸",
-  "en": "Balamb - Rinaul Coast",
+  "en": "Balamb: Rinaul Coast",
   "src": 4,
   "max": 200
  },
  {
   "id": 38452,
   "ja": "バラム・ラハ岬",
-  "en": "Balamb - Cape Raha",
+  "en": "Balamb: Cape Raha",
   "src": 4,
   "max": 200
  },
  {
   "id": 38461,
   "ja": "ティンバー・ロスフォールの森",
-  "en": "Timber - Roshfall Forest",
+  "en": "Timber: Roshfall Forest",
   "src": 4,
   "max": 200
  },
  {
   "id": 38477,
   "ja": "ティンバー・マンデービーチ",
-  "en": "Timber - Mandy Beach",
+  "en": "Timber: Mandy Beach",
   "src": 4,
   "max": 200
  },
  {
   "id": 38491,
   "ja": "ティンバー・オーベール湖",
-  "en": "Timber - Lake Obel",
+  "en": "Timber: Lake Obel",
   "src": 4,
   "max": 200
  },
  {
   "id": 38505,
   "ja": "ティンバー・ランカー平原",
-  "en": "Timber - Lanker Plains",
+  "en": "Timber: Lanker Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38520,
   "ja": "ティンバー・ナンタケット島",
-  "en": "Timber - Nantucket Island",
+  "en": "Timber: Nantucket Island",
   "src": 4,
   "max": 200
  },
  {
   "id": 38535,
   "ja": "ティンバー・ヤルニ渓谷",
-  "en": "Timber - Yaulny Canyon",
+  "en": "Timber: Yaulny Canyon",
   "src": 4,
   "max": 200
  },
  {
   "id": 38549,
   "ja": "ドール・ヘスペリデス平原",
-  "en": "Dollet - Hesperides Plains",
+  "en": "Dollet: Hesperides Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38564,
   "ja": "ドール・ホーリーグローリー岬",
-  "en": "Dollet - Cape Holy Glory",
+  "en": "Dollet: Cape Holy Glory",
   "src": 4,
   "max": 200
  },
  {
   "id": 38580,
   "ja": "ドール・ロングホーン島",
-  "en": "Dollet - Longhorn Island",
+  "en": "Dollet: Longhorn Island",
   "src": 4,
   "max": 200
  },
  {
   "id": 38593,
   "ja": "ドール・マルゴー半島",
-  "en": "Dollet - Malgo Peninsula",
+  "en": "Dollet: Malgo Peninsula",
   "src": 4,
   "max": 200
  },
  {
   "id": 38606,
   "ja": "ガルバディア・モンテローザ高原",
-  "en": "Galbadia - Monterosa Plateau",
+  "en": "Galbadia: Monterosa Plateau",
   "src": 4,
   "max": 200
  },
  {
   "id": 38624,
   "ja": "ガルバディア・ロラパルーザ渓谷",
-  "en": "Galbadia - Lolapalooza Canyon",
+  "en": "Galbadia: Lolapalooza Canyon",
   "src": 4,
   "max": 200
  },
  {
   "id": 38642,
   "ja": "ティンバー・シェナンドー丘陵",
-  "en": "Timber - Shenandoah Hills",
+  "en": "Timber: Shenandoah Hills",
   "src": 4,
   "max": 200
  },
  {
   "id": 38659,
   "ja": "ガルバディア・ゴートラント半島",
-  "en": "Galbadia - Gotland Peninsula",
+  "en": "Galbadia: Gotland Peninsula",
   "src": 4,
   "max": 200
  },
  {
   "id": 38677,
   "ja": "ガルバディア・地獄に一番近い島",
-  "en": "Galbadia - Island Closest to Hell",
+  "en": "Galbadia: Island Closest to Hell",
   "src": 4,
   "max": 200
  },
@@ -149,56 +149,56 @@
  {
   "id": 38712,
   "ja": "ガルバディア・ウィルバーン丘陵",
-  "en": "Galbadia - Wilburn Hills",
+  "en": "Galbadia: Wilburn Hills",
   "src": 4,
   "max": 200
  },
  {
   "id": 38730,
   "ja": "ガルバディア・レム諸島",
-  "en": "Galbadia - Rem Islands",
+  "en": "Galbadia: Rem Islands",
   "src": 4,
   "max": 200
  },
  {
   "id": 38744,
   "ja": "ガルバディア・ディンゴー砂漠",
-  "en": "Galbadia - Dingo Desert",
+  "en": "Galbadia: Dingo Desert",
   "src": 4,
   "max": 200
  },
  {
   "id": 38761,
   "ja": "ウィンヒル・ウィンヒル丘陵",
-  "en": "Winhill - Winhill Hills",
+  "en": "Winhill: Winhill Hills",
   "src": 4,
   "max": 200
  },
  {
   "id": 38777,
   "ja": "ウィンヒル・ハンフリー諸島",
-  "en": "Winhill - Humphrey Islands",
+  "en": "Winhill: Humphrey Islands",
   "src": 4,
   "max": 200
  },
  {
   "id": 38793,
   "ja": "トラビア・ヴィンター島",
-  "en": "Trabia - Vinter Island",
+  "en": "Trabia: Vinter Island",
   "src": 4,
   "max": 200
  },
  {
   "id": 38806,
   "ja": "トラビア・ソルバールド雪原",
-  "en": "Trabia - Sorbald Snowfield",
+  "en": "Trabia: Sorbald Snowfield",
   "src": 4,
   "max": 200
  },
  {
   "id": 38822,
   "ja": "トラビア・エルドビーク半島　　",
-  "en": "Trabia - Eldbeek Peninsula",
+  "en": "Trabia: Eldbeek Peninsula",
   "src": 4,
   "max": 200
  },
@@ -212,28 +212,28 @@
  {
   "id": 38856,
   "ja": "トラビア・ホークウィンド平原",
-  "en": "Trabia - Hawkwind Plains",
+  "en": "Trabia: Hawkwind Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38873,
   "ja": "トラビア・アルバトロス諸島",
-  "en": "Trabia - Albatross Islands",
+  "en": "Trabia: Albatross Islands",
   "src": 4,
   "max": 200
  },
  {
   "id": 38889,
   "ja": "トラビア・ビッケ雪原",
-  "en": "Trabia - Bikke Snowfield",
+  "en": "Trabia: Bikke Snowfield",
   "src": 4,
   "max": 200
  },
  {
   "id": 38902,
   "ja": "トラビア・トール半島",
-  "en": "Trabia - Thor Peninsula",
+  "en": "Trabia: Thor Peninsula",
   "src": 4,
   "max": 200
  },
@@ -247,56 +247,56 @@
  {
   "id": 38931,
   "ja": "トラビア・ヒアデス半島",
-  "en": "Trabia - Hyades Peninsula",
+  "en": "Trabia: Hyades Peninsula",
   "src": 4,
   "max": 200
  },
  {
   "id": 38945,
   "ja": "トラビア・トラビアクレーター",
-  "en": "Trabia - Trabia Crater",
+  "en": "Trabia: Trabia Crater",
   "src": 4,
   "max": 200
  },
  {
   "id": 38960,
   "ja": "トラビア・ヴェーン山脈",
-  "en": "Trabia - Veen Mountains",
+  "en": "Trabia: Veen Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38974,
   "ja": "エスタ・モルドレット平原",
-  "en": "Esta - Mordred Plains",
+  "en": "Esta: Mordred Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 38989,
   "ja": "エスタ・ノルテス山脈",
-  "en": "Esta - Nortes Mountains",
+  "en": "Esta: Nortes Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39002,
   "ja": "エスタ・フニクリフニクラ諸島",
-  "en": "Esta - Funiculi Funicula Islands",
+  "en": "Esta: Funiculi Funicula Islands",
   "src": 4,
   "max": 200
  },
  {
   "id": 39019,
   "ja": "エスタ・グランディディエリの森",
-  "en": "Esta - Grandidieri Forest",
+  "en": "Esta: Grandidieri Forest",
   "src": 4,
   "max": 200
  },
  {
   "id": 39036,
   "ja": "エスタ・ミルフィーユ諸島",
-  "en": "Esta - Millefeuille Islands",
+  "en": "Esta: Millefeuille Islands",
   "src": 4,
   "max": 200
  },
@@ -317,308 +317,308 @@
  {
   "id": 39068,
   "ja": "エスタ・大塩湖",
-  "en": "Esta - Great Salt Lake",
+  "en": "Esta: Great Salt Lake",
   "src": 4,
   "max": 200
  },
  {
   "id": 39079,
   "ja": "エスタ・ウェストコースト",
-  "en": "Esta - West Coast",
+  "en": "Esta: West Coast",
   "src": 4,
   "max": 200
  },
  {
   "id": 39092,
   "ja": "エスタ・スール山脈",
-  "en": "Esta - Sur Mountains",
+  "en": "Esta: Sur Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39104,
   "ja": "エスタ・アバンダン平原",
-  "en": "Esta - Abandan Plains",
+  "en": "Esta: Abandan Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39118,
   "ja": "エスタ・スカラマンガ島",
-  "en": "Esta - Scaramanga Island",
+  "en": "Esta: Scaramanga Island",
   "src": 4,
   "max": 200
  },
  {
   "id": 39131,
   "ja": "エスタ・カシュクバール砂漠",
-  "en": "Esta - Kashkabald Desert",
+  "en": "Esta: Kashkabald Desert",
   "src": 4,
   "max": 200
  },
  {
   "id": 39147,
   "ja": "エスタ・天国に一番近い島",
-  "en": "Esta - Island Closest to Heaven",
+  "en": "Esta: Island Closest to Heaven",
   "src": 4,
   "max": 200
  },
  {
   "id": 39166,
   "ja": "エスタ・タル山脈",
-  "en": "Esta - Tal Mountains",
+  "en": "Esta: Tal Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39177,
   "ja": "エスタ・シャルマール半島",
-  "en": "Esta - Shalmal Peninsula",
+  "en": "Esta: Shalmal Peninsula",
   "src": 4,
   "max": 200
  },
  {
   "id": 39192,
   "ja": "セントラ・ロレスターン平原",
-  "en": "Centra - Lolestern Plains",
+  "en": "Centra: Lolestern Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39208,
   "ja": "セントラ・アルマージ山脈",
-  "en": "Centra - Almaj Mountains",
+  "en": "Centra: Almaj Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39223,
   "ja": "セントラ・レナーン平原",
-  "en": "Centra - Lenan Plains",
+  "en": "Centra: Lenan Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39237,
   "ja": "セントラ・グッドホープ岬",
-  "en": "Centra - Cape of Good Hope",
+  "en": "Centra: Cape of Good Hope",
   "src": 4,
   "max": 200
  },
  {
   "id": 39251,
   "ja": "セントラ・ヨーン山脈",
-  "en": "Centra - Yorn Mountains",
+  "en": "Centra: Yorn Mountains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39264,
   "ja": "エスタ・サボテンダーアイランド",
-  "en": "Esta - Sabotender Island",
+  "en": "Esta: Sabotender Island",
   "src": 4,
   "max": 200
  },
  {
   "id": 39280,
   "ja": "セントラ・セレンゲッティ平原",
-  "en": "Centra - Serengetti Plains",
+  "en": "Centra: Serengetti Plains",
   "src": 4,
   "max": 200
  },
  {
   "id": 39297,
   "ja": "セントラ・ネクタール半島",
-  "en": "Centra - Nectar Peninsula",
+  "en": "Centra: Nectar Peninsula",
   "src": 4,
   "max": 200
  },
  {
   "id": 39312,
   "ja": "セントラ・セントラクレーター",
-  "en": "Centra - Centra Crater",
+  "en": "Centra: Centra Crater",
   "src": 4,
   "max": 200
  },
  {
   "id": 39327,
   "ja": "セントラ・ポッカラヒレリア島",
-  "en": "Centra - Poccarahirelia Island",
+  "en": "Centra: Poccarahirelia Island",
   "src": 4,
   "max": 200
  },
  {
   "id": 39343,
   "ja": "Ｂガーデン・図書館",
-  "en": "B-Garden - Library",
+  "en": "B-Garden: Library",
   "src": 4,
   "max": 200
  },
  {
   "id": 39356,
   "ja": "バラムガーデン・正門",
-  "en": "Balamb Garden - Front Gate",
+  "en": "Balamb Garden: Front Gate",
   "src": 4,
   "max": 200
  },
  {
   "id": 39369,
   "ja": "Ｂガーデン・教室",
-  "en": "B-Garden - Classroom",
+  "en": "B-Garden: Classroom",
   "src": 4,
   "max": 200
  },
  {
   "id": 39380,
   "ja": "Ｂガーデン・学生食堂",
-  "en": "B-Garden - Cafeteria",
+  "en": "B-Garden: Cafeteria",
   "src": 4,
   "max": 200
  },
  {
   "id": 39395,
   "ja": "Ｂガーデン・ＭＤ層",
-  "en": "B-Garden - MD Level",
+  "en": "B-Garden: MD Level",
   "src": 4,
   "max": 200
  },
  {
   "id": 39406,
   "ja": "Ｂガーデン・２階ろうか",
-  "en": "B-Garden - 2F Hallway",
+  "en": "B-Garden: 2F Hallway",
   "src": 4,
   "max": 200
  },
  {
   "id": 39419,
   "ja": "Ｂガーデン・ホール",
-  "en": "B-Garden - Hall",
+  "en": "B-Garden: Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 39429,
   "ja": "Ｂガーデン・保健室",
-  "en": "B-Garden - Infirmary",
+  "en": "B-Garden: Infirmary",
   "src": 4,
   "max": 200
  },
  {
   "id": 39442,
   "ja": "Ｂガーデン・学生寮大部屋",
-  "en": "B-Garden - Dorm Shared Room",
+  "en": "B-Garden: Dorm Shared Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 39461,
   "ja": "Ｂガーデン・学生寮個室",
-  "en": "B-Garden - Dorm Private Room",
+  "en": "B-Garden: Dorm Private Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 39478,
   "ja": "Ｂガーデン・学園長室",
-  "en": "B-Garden - Headmaster's Office",
+  "en": "B-Garden: Headmaster's Office",
   "src": 4,
   "max": 200
  },
  {
   "id": 39493,
   "ja": "Ｂガーデン・駐車場",
-  "en": "B-Garden - Parking Lot",
+  "en": "B-Garden: Parking Lot",
   "src": 4,
   "max": 200
  },
  {
   "id": 39506,
   "ja": "Ｂガーデン・パーティー会場",
-  "en": "B-Garden - Party Hall",
+  "en": "B-Garden: Party Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 39522,
   "ja": "Ｂガーデン・校庭",
-  "en": "B-Garden - Schoolyard",
+  "en": "B-Garden: Schoolyard",
   "src": 4,
   "max": 200
  },
  {
   "id": 39533,
   "ja": "Ｂガーデン・訓練施設",
-  "en": "B-Garden - Training Facility",
+  "en": "B-Garden: Training Facility",
   "src": 4,
   "max": 200
  },
  {
   "id": 39548,
   "ja": "Ｂガーデン・秘密の場所",
-  "en": "B-Garden - Secret Area",
+  "en": "B-Garden: Secret Area",
   "src": 4,
   "max": 200
  },
  {
   "id": 39563,
   "ja": "Ｂガーデン・ろうか",
-  "en": "B-Garden - Hallway",
+  "en": "B-Garden: Hallway",
   "src": 4,
   "max": 200
  },
  {
   "id": 39573,
   "ja": "Ｂガーデン・マスタールーム",
-  "en": "B-Garden - Master Room",
+  "en": "B-Garden: Master Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 39587,
   "ja": "Ｂガーデン・デッキ",
-  "en": "B-Garden - Deck",
+  "en": "B-Garden: Deck",
   "src": 4,
   "max": 200
  },
  {
   "id": 39597,
   "ja": "バラム・ディン邸",
-  "en": "Balamb - Dincht House",
+  "en": "Balamb: Dincht House",
   "src": 4,
   "max": 200
  },
  {
   "id": 39607,
   "ja": "バラム・ホテル",
-  "en": "Balamb - Hotel",
+  "en": "Balamb: Hotel",
   "src": 4,
   "max": 200
  },
  {
   "id": 39615,
   "ja": "バラム・市街",
-  "en": "Balamb - Town",
+  "en": "Balamb: Town",
   "src": 4,
   "max": 200
  },
  {
   "id": 39624,
   "ja": "バラム・駅構内",
-  "en": "Balamb - Station",
+  "en": "Balamb: Station",
   "src": 4,
   "max": 200
  },
  {
   "id": 39634,
   "ja": "バラム・港",
-  "en": "Balamb - Harbor",
+  "en": "Balamb: Harbor",
   "src": 4,
   "max": 200
  },
  {
   "id": 39641,
   "ja": "バラム・民家",
-  "en": "Balamb - House",
+  "en": "Balamb: House",
   "src": 4,
   "max": 200
  },
@@ -653,119 +653,119 @@
  {
   "id": 39679,
   "ja": "ドール・市街",
-  "en": "Dollet - Town",
+  "en": "Dollet: Town",
   "src": 4,
   "max": 200
  },
  {
   "id": 39688,
   "ja": "ドール・ルプタンビーチ",
-  "en": "Dollet - Lupton Beach",
+  "en": "Dollet: Lupton Beach",
   "src": 4,
   "max": 200
  },
  {
   "id": 39700,
   "ja": "ドール・港",
-  "en": "Dollet - Harbor",
+  "en": "Dollet: Harbor",
   "src": 4,
   "max": 200
  },
  {
   "id": 39707,
   "ja": "ドール・パブ",
-  "en": "Dollet - Pub",
+  "en": "Dollet: Pub",
   "src": 4,
   "max": 200
  },
  {
   "id": 39714,
   "ja": "ドール・ホテル",
-  "en": "Dollet - Hotel",
+  "en": "Dollet: Hotel",
   "src": 4,
   "max": 200
  },
  {
   "id": 39722,
   "ja": "ドール・民家",
-  "en": "Dollet - House",
+  "en": "Dollet: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 39731,
   "ja": "ドール・電波塔",
-  "en": "Dollet - Radio Tower",
+  "en": "Dollet: Radio Tower",
   "src": 4,
   "max": 200
  },
  {
   "id": 39742,
   "ja": "ドール・山間部",
-  "en": "Dollet - Mountain Area",
+  "en": "Dollet: Mountain Area",
   "src": 4,
   "max": 200
  },
  {
   "id": 39753,
   "ja": "ティンバー・市街",
-  "en": "Timber - Town",
+  "en": "Timber: Town",
   "src": 4,
   "max": 200
  },
  {
   "id": 39764,
   "ja": "ティンバー・ＴＶ局",
-  "en": "Timber - TV Station",
+  "en": "Timber: TV Station",
   "src": 4,
   "max": 200
  },
  {
   "id": 39775,
   "ja": "ティンバー・森のフクロウアジト",
-  "en": "Timber - Forest Owls' Base",
+  "en": "Timber: Forest Owls' Base",
   "src": 4,
   "max": 200
  },
  {
   "id": 39792,
   "ja": "ティンバー・パブ",
-  "en": "Timber - Pub",
+  "en": "Timber: Pub",
   "src": 4,
   "max": 200
  },
  {
   "id": 39801,
   "ja": "ティンバー・ホテル",
-  "en": "Timber - Hotel",
+  "en": "Timber: Hotel",
   "src": 4,
   "max": 200
  },
  {
   "id": 39811,
   "ja": "ティンバー・列車",
-  "en": "Timber - Train",
+  "en": "Timber: Train",
   "src": 4,
   "max": 200
  },
  {
   "id": 39822,
   "ja": "ティンバー・民家",
-  "en": "Timber - House",
+  "en": "Timber: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 39833,
   "ja": "ティンバー・ＴＶ画面",
-  "en": "Timber - TV Screen",
+  "en": "Timber: TV Screen",
   "src": 4,
   "max": 200
  },
  {
   "id": 39846,
   "ja": "ティンバー・編集部",
-  "en": "Timber - Editorial Office",
+  "en": "Timber: Editorial Office",
   "src": 4,
   "max": 200
  },
@@ -779,168 +779,168 @@
  {
   "id": 39868,
   "ja": "ガルバディアガーデン・正門",
-  "en": "Galbadia Garden - Front Gate",
+  "en": "Galbadia Garden: Front Gate",
   "src": 4,
   "max": 200
  },
  {
   "id": 39884,
   "ja": "Ｇガーデン・駅",
-  "en": "G-Garden - Station",
+  "en": "G-Garden: Station",
   "src": 4,
   "max": 200
  },
  {
   "id": 39892,
   "ja": "Ｇガーデン・ホール",
-  "en": "G-Garden - Hall",
+  "en": "G-Garden: Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 39902,
   "ja": "Ｇガーデン・ろうか",
-  "en": "G-Garden - Hallway",
+  "en": "G-Garden: Hallway",
   "src": 4,
   "max": 200
  },
  {
   "id": 39912,
   "ja": "Ｇガーデン・応接室",
-  "en": "G-Garden - Reception Room",
+  "en": "G-Garden: Reception Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 39925,
   "ja": "Ｇガーデン・教室",
-  "en": "G-Garden - Classroom",
+  "en": "G-Garden: Classroom",
   "src": 4,
   "max": 200
  },
  {
   "id": 39936,
   "ja": "Ｇガーデン・部室",
-  "en": "G-Garden - Club Room",
+  "en": "G-Garden: Club Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 39947,
   "ja": "Ｇガーデン・学生寮",
-  "en": "G-Garden - Dormitory",
+  "en": "G-Garden: Dormitory",
   "src": 4,
   "max": 200
  },
  {
   "id": 39960,
   "ja": "Ｇガーデン・エレベーターホール",
-  "en": "G-Garden - Elevator Hall",
+  "en": "G-Garden: Elevator Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 39976,
   "ja": "Ｇガーデン・マスタールーム",
-  "en": "G-Garden - Master Room",
+  "en": "G-Garden: Master Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 39990,
   "ja": "Ｇガーデン・大講堂",
-  "en": "G-Garden - Auditorium",
+  "en": "G-Garden: Auditorium",
   "src": 4,
   "max": 200
  },
  {
   "id": 40003,
   "ja": "Ｇガーデン・グラウンド",
-  "en": "G-Garden - Field",
+  "en": "G-Garden: Field",
   "src": 4,
   "max": 200
  },
  {
   "id": 40015,
   "ja": "Ｇガーデン・スタンド",
-  "en": "G-Garden - Stands",
+  "en": "G-Garden: Stands",
   "src": 4,
   "max": 200
  },
  {
   "id": 40026,
   "ja": "Ｇガーデン・裏口",
-  "en": "G-Garden - Back Entrance",
+  "en": "G-Garden: Back Entrance",
   "src": 4,
   "max": 200
  },
  {
   "id": 40037,
   "ja": "Ｇガーデン・体育館",
-  "en": "G-Garden - Gym",
+  "en": "G-Garden: Gym",
   "src": 4,
   "max": 200
  },
  {
   "id": 40050,
   "ja": "デリングシティ・大統領官邸",
-  "en": "Deling City - Presidential Palace",
+  "en": "Deling City: Presidential Palace",
   "src": 4,
   "max": 200
  },
  {
   "id": 40069,
   "ja": "デリングシティ・カーウェイ邸",
-  "en": "Deling City - Caraway Mansion",
+  "en": "Deling City: Caraway Mansion",
   "src": 4,
   "max": 200
  },
  {
   "id": 40085,
   "ja": "デリングシティ・駅構内",
-  "en": "Deling City - Station",
+  "en": "Deling City: Station",
   "src": 4,
   "max": 200
  },
  {
   "id": 40099,
   "ja": "デリングシティ・市街",
-  "en": "Deling City - Town",
+  "en": "Deling City: Town",
   "src": 4,
   "max": 200
  },
  {
   "id": 40112,
   "ja": "デリングシティ・ホテル",
-  "en": "Deling City - Hotel",
+  "en": "Deling City: Hotel",
   "src": 4,
   "max": 200
  },
  {
   "id": 40124,
   "ja": "デリングシティ・クラブ",
-  "en": "Deling City - Club",
+  "en": "Deling City: Club",
   "src": 4,
   "max": 200
  },
  {
   "id": 40136,
   "ja": "デリングシティ・凱旋門",
-  "en": "Deling City - Arch",
+  "en": "Deling City: Arch",
   "src": 4,
   "max": 200
  },
  {
   "id": 40151,
   "ja": "デリングシティ・パレード",
-  "en": "Deling City - Parade",
+  "en": "Deling City: Parade",
   "src": 4,
   "max": 200
  },
  {
   "id": 40164,
   "ja": "デリングシティ・地下水路",
-  "en": "Deling City - Sewers",
+  "en": "Deling City: Sewers",
   "src": 4,
   "max": 200
  },
@@ -968,49 +968,49 @@
  {
   "id": 40218,
   "ja": "ウィンヒル・村",
-  "en": "Winhill - Village",
+  "en": "Winhill: Village",
   "src": 4,
   "max": 200
  },
  {
   "id": 40227,
   "ja": "ウィンヒル・パブ",
-  "en": "Winhill - Pub",
+  "en": "Winhill: Pub",
   "src": 4,
   "max": 200
  },
  {
   "id": 40236,
   "ja": "ウィンヒル・空き家",
-  "en": "Winhill - Vacant House",
+  "en": "Winhill: Vacant House",
   "src": 4,
   "max": 200
  },
  {
   "id": 40248,
   "ja": "ウィンヒル・やしき",
-  "en": "Winhill - Mansion",
+  "en": "Winhill: Mansion",
   "src": 4,
   "max": 200
  },
  {
   "id": 40258,
   "ja": "ウィンヒル・民家",
-  "en": "Winhill - House",
+  "en": "Winhill: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 40269,
   "ja": "ウィンヒル・ホテル",
-  "en": "Winhill - Hotel",
+  "en": "Winhill: Hotel",
   "src": 4,
   "max": 200
  },
  {
   "id": 40279,
   "ja": "ウィンヒル・車内",
-  "en": "Winhill - In the Car",
+  "en": "Winhill: In the Car",
   "src": 4,
   "max": 200
  },
@@ -1031,56 +1031,56 @@
  {
   "id": 40317,
   "ja": "Ｆ．Ｈ．・居住区",
-  "en": "F.H. - Residential Area",
+  "en": "F.H.: Residential Area",
   "src": 4,
   "max": 200
  },
  {
   "id": 40329,
   "ja": "Ｆ．Ｈ．・ミラーパネル",
-  "en": "F.H. - Mirror Panels",
+  "en": "F.H.: Mirror Panels",
   "src": 4,
   "max": 200
  },
  {
   "id": 40341,
   "ja": "Ｆ．Ｈ．・駅長邸",
-  "en": "F.H. - Stationmaster's House",
+  "en": "F.H.: Stationmaster's House",
   "src": 4,
   "max": 200
  },
  {
   "id": 40352,
   "ja": "Ｆ．Ｈ．・工場",
-  "en": "F.H. - Factory",
+  "en": "F.H.: Factory",
   "src": 4,
   "max": 200
  },
  {
   "id": 40362,
   "ja": "Ｆ．Ｈ．・学園祭会場",
-  "en": "F.H. - Festival Grounds",
+  "en": "F.H.: Festival Grounds",
   "src": 4,
   "max": 200
  },
  {
   "id": 40378,
   "ja": "Ｆ．Ｈ．・ホテル",
-  "en": "F.H. - Hotel",
+  "en": "F.H.: Hotel",
   "src": 4,
   "max": 200
  },
  {
   "id": 40387,
   "ja": "Ｆ．Ｈ．・民家",
-  "en": "F.H. - House",
+  "en": "F.H.: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 40397,
   "ja": "Ｆ．Ｈ．・駅構内",
-  "en": "F.H. - Station",
+  "en": "F.H.: Station",
   "src": 4,
   "max": 200
  },
@@ -1115,70 +1115,70 @@
  {
   "id": 40442,
   "ja": "エスタ・市街",
-  "en": "Esta - Town",
+  "en": "Esta: Town",
   "src": 4,
   "max": 200
  },
  {
   "id": 40451,
   "ja": "エスタ・オダイン博士の研究所",
-  "en": "Esta - Dr. Odine's Lab",
+  "en": "Esta: Dr. Odine's Lab",
   "src": 4,
   "max": 200
  },
  {
   "id": 40470,
   "ja": "エスタ・エアステーション",
-  "en": "Esta - Air Station",
+  "en": "Esta: Air Station",
   "src": 4,
   "max": 200
  },
  {
   "id": 40483,
   "ja": "エスタ・大石柱接近",
-  "en": "Esta - Great Pillar Approach",
+  "en": "Esta: Great Pillar Approach",
   "src": 4,
   "max": 200
  },
  {
   "id": 40498,
   "ja": "エスタ・大統領官邸",
-  "en": "Esta - Presidential Palace",
+  "en": "Esta: Presidential Palace",
   "src": 4,
   "max": 200
  },
  {
   "id": 40513,
   "ja": "大統領官邸・ホール",
-  "en": "Presidential Palace - Hall",
+  "en": "Presidential Palace: Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 40528,
   "ja": "大統領官邸・ろうか",
-  "en": "Presidential Palace - Hallway",
+  "en": "Presidential Palace: Hallway",
   "src": 4,
   "max": 200
  },
  {
   "id": 40543,
   "ja": "大統領官邸・大統領の部屋",
-  "en": "Pres. Palace - President's Room",
+  "en": "Pres. Palace: President's Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 40566,
   "ja": "オダイン博士の研究所・ロビー",
-  "en": "Dr. Odine's Lab - Lobby",
+  "en": "Dr. Odine's Lab: Lobby",
   "src": 4,
   "max": 200
  },
  {
   "id": 40585,
   "ja": "オダイン博士の研究所・研究室",
-  "en": "Dr. Odine's Lab - Research Room",
+  "en": "Dr. Odine's Lab: Research Room",
   "src": 4,
   "max": 200
  },
@@ -1199,14 +1199,14 @@
  {
   "id": 40623,
   "ja": "ルナゲート・コンコース",
-  "en": "Lunar Gate - Concourse",
+  "en": "Lunar Gate: Concourse",
   "src": 4,
   "max": 200
  },
  {
   "id": 40635,
   "ja": "ルナゲート・フリージングルーム",
-  "en": "Lunar Gate - Freezing Room",
+  "en": "Lunar Gate: Freezing Room",
   "src": 4,
   "max": 200
  },
@@ -1220,21 +1220,21 @@
  {
   "id": 40669,
   "ja": "エスタ国立魔女記念館・入口",
-  "en": "Witch Memorial - Entrance",
+  "en": "Witch Memorial: Entrance",
   "src": 4,
   "max": 200
  },
  {
   "id": 40692,
   "ja": "エスタ国立魔女記念館・ポッド",
-  "en": "Witch Memorial - Pod",
+  "en": "Witch Memorial: Pod",
   "src": 4,
   "max": 200
  },
  {
   "id": 40714,
   "ja": "エスタ国立魔女記念館・制御室",
-  "en": "Witch Memorial - Control Room",
+  "en": "Witch Memorial: Control Room",
   "src": 4,
   "max": 200
  },
@@ -1276,7 +1276,7 @@
  {
   "id": 40804,
   "ja": "セントラ・発掘現場",
-  "en": "Centra - Excavation Site",
+  "en": "Centra: Excavation Site",
   "src": 4,
   "max": 200
  },
@@ -1290,35 +1290,35 @@
  {
   "id": 40825,
   "ja": "イデアの家・こども部屋",
-  "en": "Edea's House - Children's Room",
+  "en": "Edea's House: Children's Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 40840,
   "ja": "イデアの家・イデアの部屋",
-  "en": "Edea's House - Edea's Room",
+  "en": "Edea's House: Edea's Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 40856,
   "ja": "イデアの家・裏庭",
-  "en": "Edea's House - Backyard",
+  "en": "Edea's House: Backyard",
   "src": 4,
   "max": 200
  },
  {
   "id": 40868,
   "ja": "イデアの家・海岸",
-  "en": "Edea's House - Seashore",
+  "en": "Edea's House: Seashore",
   "src": 4,
   "max": 200
  },
  {
   "id": 40880,
   "ja": "イデアの家・花畑",
-  "en": "Edea's House - Flower Field",
+  "en": "Edea's House: Flower Field",
   "src": 4,
   "max": 200
  },
@@ -1332,42 +1332,42 @@
  {
   "id": 40901,
   "ja": "トラビアガーデン・正門",
-  "en": "Trabia Garden - Front Gate",
+  "en": "Trabia Garden: Front Gate",
   "src": 4,
   "max": 200
  },
  {
   "id": 40915,
   "ja": "Ｔガーデン・墓地",
-  "en": "T-Garden - Cemetery",
+  "en": "T-Garden: Cemetery",
   "src": 4,
   "max": 200
  },
  {
   "id": 40926,
   "ja": "Ｔガーデン・ガレージ",
-  "en": "T-Garden - Garage",
+  "en": "T-Garden: Garage",
   "src": 4,
   "max": 200
  },
  {
   "id": 40937,
   "ja": "Ｔガーデン・学園祭ステージ",
-  "en": "T-Garden - Festival Stage",
+  "en": "T-Garden: Festival Stage",
   "src": 4,
   "max": 200
  },
  {
   "id": 40954,
   "ja": "Ｔガーデン・教室",
-  "en": "T-Garden - Classroom",
+  "en": "T-Garden: Classroom",
   "src": 4,
   "max": 200
  },
  {
   "id": 40965,
   "ja": "Ｔガーデン・グラウンド",
-  "en": "T-Garden - Field",
+  "en": "T-Garden: Field",
   "src": 4,
   "max": 200
  },
@@ -1381,49 +1381,49 @@
  {
   "id": 40984,
   "ja": "シュミ族の村・砂漠化村",
-  "en": "Shumi Village - Buried Village",
+  "en": "Shumi Village: Buried Village",
   "src": 4,
   "max": 200
  },
  {
   "id": 41002,
   "ja": "シュミ族の村・エレベーター",
-  "en": "Shumi Village - Elevator",
+  "en": "Shumi Village: Elevator",
   "src": 4,
   "max": 200
  },
  {
   "id": 41018,
   "ja": "シュミ族の村・村",
-  "en": "Shumi Village - Village",
+  "en": "Shumi Village: Village",
   "src": 4,
   "max": 200
  },
  {
   "id": 41030,
   "ja": "シュミ族の村・民家",
-  "en": "Shumi Village - House",
+  "en": "Shumi Village: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 41044,
   "ja": "シュミ族の村・民家",
-  "en": "Shumi Village - House",
+  "en": "Shumi Village: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 41058,
   "ja": "シュミ族の村・民家",
-  "en": "Shumi Village - House",
+  "en": "Shumi Village: House",
   "src": 4,
   "max": 200
  },
  {
   "id": 41072,
   "ja": "シュミ族の村・ホテル",
-  "en": "Shumi Village - Hotel",
+  "en": "Shumi Village: Hotel",
   "src": 4,
   "max": 200
  },
@@ -1451,56 +1451,56 @@
  {
   "id": 41120,
   "ja": "白いＳｅｅＤの船・キャビン",
-  "en": "White SeeD Ship - Cabin",
+  "en": "White SeeD Ship: Cabin",
   "src": 4,
   "max": 200
  },
  {
   "id": 41138,
   "ja": "飛空艇ラグナロク・コクピット",
-  "en": "Ragnarok - Cockpit",
+  "en": "Ragnarok: Cockpit",
   "src": 4,
   "max": 200
  },
  {
   "id": 41156,
   "ja": "飛空艇ラグナロク・客席",
-  "en": "Ragnarok - Passenger Seats",
+  "en": "Ragnarok: Passenger Seats",
   "src": 4,
   "max": 200
  },
  {
   "id": 41173,
   "ja": "飛空艇ラグナロク・通路",
-  "en": "Ragnarok - Passage",
+  "en": "Ragnarok: Passage",
   "src": 4,
   "max": 200
  },
  {
   "id": 41190,
   "ja": "飛空艇ラグナロク・ハンガー",
-  "en": "Ragnarok - Hangar",
+  "en": "Ragnarok: Hangar",
   "src": 4,
   "max": 200
  },
  {
   "id": 41207,
   "ja": "飛空艇ラグナロク・乗降口",
-  "en": "Ragnarok - Hatch",
+  "en": "Ragnarok: Hatch",
   "src": 4,
   "max": 200
  },
  {
   "id": 41226,
   "ja": "飛空艇ラグナロク・エアールーム",
-  "en": "Ragnarok - Air Room",
+  "en": "Ragnarok: Air Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 41245,
   "ja": "飛空艇ラグナロク・宇宙用ハッチ",
-  "en": "Ragnarok - Space Hatch",
+  "en": "Ragnarok: Space Hatch",
   "src": 4,
   "max": 200
  },
@@ -1514,14 +1514,14 @@
  {
   "id": 41282,
   "ja": "海洋探査人工島・研究所",
-  "en": "Research Island - Laboratory",
+  "en": "Research Island: Laboratory",
   "src": 4,
   "max": 200
  },
  {
   "id": 41303,
   "ja": "海洋探査人工島・作業区",
-  "en": "Research Island - Work Area",
+  "en": "Research Island: Work Area",
   "src": 4,
   "max": 200
  },
@@ -1535,49 +1535,49 @@
  {
   "id": 41334,
   "ja": "ルナサイドベース・制御室",
-  "en": "Lunarside Base - Control Room",
+  "en": "Lunarside Base: Control Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 41350,
   "ja": "ルナサイドベース・医務室",
-  "en": "Lunarside Base - Medical Room",
+  "en": "Lunarside Base: Medical Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 41366,
   "ja": "ルナサイドベース・ポッド",
-  "en": "Lunarside Base - Pod",
+  "en": "Lunarside Base: Pod",
   "src": 4,
   "max": 200
  },
  {
   "id": 41379,
   "ja": "ルナサイドベース・ドック",
-  "en": "Lunarside Base - Dock",
+  "en": "Lunarside Base: Dock",
   "src": 4,
   "max": 200
  },
  {
   "id": 41392,
   "ja": "ルナサイドベース・通路",
-  "en": "Lunarside Base - Passage",
+  "en": "Lunarside Base: Passage",
   "src": 4,
   "max": 200
  },
  {
   "id": 41406,
   "ja": "ルナサイドベース・ロッカー",
-  "en": "Lunarside Base - Locker Room",
+  "en": "Lunarside Base: Locker Room",
   "src": 4,
   "max": 200
  },
  {
   "id": 41420,
   "ja": "ルナサイドベース・居住区",
-  "en": "Lunarside Base - Quarters",
+  "en": "Lunarside Base: Quarters",
   "src": 4,
   "max": 200
  },
@@ -1605,126 +1605,126 @@
  {
   "id": 41458,
   "ja": "アルティミシア城・ホール",
-  "en": "Ultimecia Castle - Hall",
+  "en": "Ultimecia Castle: Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 41472,
   "ja": "アルティミシア城・大広間",
-  "en": "Ultimecia Castle - Great Hall",
+  "en": "Ultimecia Castle: Great Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 41489,
   "ja": "アルティミシア城・テラス",
-  "en": "Ultimecia Castle - Terrace",
+  "en": "Ultimecia Castle: Terrace",
   "src": 4,
   "max": 200
  },
  {
   "id": 41503,
   "ja": "アルティミシア城・ワインセラー",
-  "en": "Ultimecia Castle - Wine Cellar",
+  "en": "Ultimecia Castle: Wine Cellar",
   "src": 4,
   "max": 200
  },
  {
   "id": 41520,
   "ja": "アルティミシア城・通路",
-  "en": "Ultimecia Castle - Passage",
+  "en": "Ultimecia Castle: Passage",
   "src": 4,
   "max": 200
  },
  {
   "id": 41535,
   "ja": "アルティミシア城・昇降機ホール",
-  "en": "Ultimecia Castle - Lift Hall",
+  "en": "Ultimecia Castle: Lift Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 41555,
   "ja": "アルティミシア城・階段ホール",
-  "en": "Ultimecia Castle - Stair Hall",
+  "en": "Ultimecia Castle: Stair Hall",
   "src": 4,
   "max": 200
  },
  {
   "id": 41573,
   "ja": "アルティミシア城・宝物庫",
-  "en": "Ultimecia Castle - Treasury",
+  "en": "Ultimecia Castle: Treasury",
   "src": 4,
   "max": 200
  },
  {
   "id": 41590,
   "ja": "アルティミシア城・倉庫",
-  "en": "Ultimecia Castle - Storeroom",
+  "en": "Ultimecia Castle: Storeroom",
   "src": 4,
   "max": 200
  },
  {
   "id": 41605,
   "ja": "アルティミシア城・画廊",
-  "en": "Ultimecia Castle - Gallery",
+  "en": "Ultimecia Castle: Gallery",
   "src": 4,
   "max": 200
  },
  {
   "id": 41620,
   "ja": "アルティミシア城・水門",
-  "en": "Ultimecia Castle - Floodgate",
+  "en": "Ultimecia Castle: Floodgate",
   "src": 4,
   "max": 200
  },
  {
   "id": 41635,
   "ja": "アルティミシア城・武器庫",
-  "en": "Ultimecia Castle - Armory",
+  "en": "Ultimecia Castle: Armory",
   "src": 4,
   "max": 200
  },
  {
   "id": 41652,
   "ja": "アルティミシア城・牢獄",
-  "en": "Ultimecia Castle - Prison",
+  "en": "Ultimecia Castle: Prison",
   "src": 4,
   "max": 200
  },
  {
   "id": 41667,
   "ja": "アルティミシア城・水路",
-  "en": "Ultimecia Castle - Waterway",
+  "en": "Ultimecia Castle: Waterway",
   "src": 4,
   "max": 200
  },
  {
   "id": 41682,
   "ja": "アルティミシア城・中庭",
-  "en": "Ultimecia Castle - Courtyard",
+  "en": "Ultimecia Castle: Courtyard",
   "src": 4,
   "max": 200
  },
  {
   "id": 41697,
   "ja": "アルティミシア城・礼拝堂",
-  "en": "Ultimecia Castle - Chapel",
+  "en": "Ultimecia Castle: Chapel",
   "src": 4,
   "max": 200
  },
  {
   "id": 41714,
   "ja": "アルティミシア城・時計塔",
-  "en": "Ultimecia Castle - Clock Tower",
+  "en": "Ultimecia Castle: Clock Tower",
   "src": 4,
   "max": 200
  },
  {
   "id": 41731,
   "ja": "アルティミシア城・主の間",
-  "en": "Ultimecia Castle - Lord's Room",
+  "en": "Ultimecia Castle: Lord's Room",
   "src": 4,
   "max": 200
  },

@@ -1,0 +1,272 @@
+"""Inserters for the text in script/ff8/misc (see misc.py and docs/ff8-text-engine.md).
+
+Space.  English is longer than Japanese, so the stores are laid out again:
+  * exe: the function at 0x8001F5A4 is 1024 nops and `jr ra` (a stub every caller enters at
+    its start); it becomes `jr ra; nop` and the 4088 bytes after it hold the card name table
+    (moved from 0x8005DA40; its one user, 0x80023A30, is pointed at the copy), the card game
+    message table shared by roots 17 and 24 (both carried identical copies at 0x801E7DDC and
+    0x801842EC; their code is pointed at the shared one), and the draw point / disc messages
+    (the table at 0x80055144 holds u32 offsets, so its strings may lie anywhere).
+  * root 4: the copy of menu sub-file 0 at 0x8894 and the location table (moved from 0x9410
+    to just after that copy; its two users are repointed) share the space up to 0x9010 and
+    0x9410-0xA730 (the 1 KB zero pads that end each block are not referenced).
+  * root 10: the five refine help blocks (read by counting strings from the block start) are
+    laid out again over 0x5450-0x97B8, which held them and their 1 KB pads; the ten lui/addiu
+    pairs that hold the block starts are updated.
+  * root 17: the card names (table at 0x1944: u16 tag, u16 offset from 0x1944) use the old
+    name area and the old message table area 0x1AFC-0x1F10.
+  * root 7: Rinoa's names and help (offsets from 0x3F48) fill 0x3F48 to the end of the file.
+  * root 132 (no code loads it) is rebuilt at any size.
+  * fixed fields (G.F. templates, debug labels, the Shift-JIS message) are written in place."""
+import json, os, struct, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import enc, lzs, menu, mipsref
+
+SCRIPT = os.path.join(HERE, '..', '..', 'script', 'ff8', 'misc')
+EXE_BASE = 0x8000F800                  # RAM address of exe file offset 0
+STUB = 0x8001F5A4
+FREE_LO, FREE_HI = STUB + 8, 0x800205A4
+
+def rows(name):
+    return json.load(open(os.path.join(SCRIPT, name + '.json'), encoding='utf-8'))
+
+def cstr(x, a):
+    return bytes(x[a:x.index(b'\0', a)])
+
+def tr(row, orig):
+    if row is None or row.get('keep') or not row.get('en'): return orig
+    return enc.encode(row['en'])
+
+def pack(strs):
+    blob = bytearray(); where = {}
+    for s in sorted(set(strs), key=lambda s: (-len(s), s)):
+        i = blob.find(s + b'\0')
+        if i < 0: i = len(blob); blob += s + b'\0'
+        where[s] = i
+    return bytes(blob), where
+
+class Regions:
+    """First-fit string placement into free byte ranges of a buffer (with suffix sharing)."""
+    def __init__(self, ranges):
+        self.ranges = [[a, a, b] for a, b in ranges]    # start, fill, end
+        self.data = {}
+    def put(self, buf, strs):
+        where = {}
+        for s in sorted(set(strs), key=lambda s: (-len(s), s)):
+            hit = None
+            for r in self.ranges:
+                i = bytes(buf[r[0]:r[1]]).find(s + b'\0')
+                if i >= 0: hit = r[0] + i; break
+            if hit is None:
+                for r in self.ranges:
+                    if r[1] + len(s) + 1 <= r[2]:
+                        hit = r[1]; buf[r[1]:r[1] + len(s) + 1] = s + b'\0'; r[1] += len(s) + 1; break
+            if hit is None: raise ValueError('no room for %r' % s)
+            where[s] = hit
+        return where
+
+class ExeArea:
+    def __init__(self, exe):
+        self.exe = exe; self.pos = FREE_LO
+        o = STUB - EXE_BASE
+        assert all(b == 0 for b in exe[o:FREE_HI - EXE_BASE]), 'stub is not empty'
+        assert struct.unpack_from('<I', exe, FREE_HI - EXE_BASE)[0] == 0x03E00008
+        struct.pack_into('<II', exe, o, 0x03E00008, 0)
+    def alloc(self, data, align=2):
+        self.pos += -self.pos % align
+        a = self.pos
+        if a + len(data) > FREE_HI: raise ValueError('exe free area full')
+        self.exe[a - EXE_BASE:a - EXE_BASE + len(data)] = data
+        self.pos += len(data)
+        return a
+
+def table16(entries, strs_by_entry):
+    """u16 n, n u16 offsets relative to the table start, then the strings (0 = no entry)."""
+    n = len(entries)
+    blob, where = pack([s for s in strs_by_entry if s is not None])
+    head = 2 + 2 * n
+    out = struct.pack('<H', n) + b''.join(struct.pack('<H', 0 if s is None else head + where[s]) for s in strs_by_entry)
+    return out + blob
+
+# ---------------------------------------------------------------- exe
+
+def cards_exe(exe, area):
+    t = 0x4E240; n = struct.unpack_from('<H', exe, t)[0]
+    offs = struct.unpack_from('<%dH' % n, exe, t + 2)
+    rs = {r['id']: r for r in rows('cards')}
+    strs = [tr(rs.get(k), cstr(exe, t + o)) for k, o in enumerate(offs)]
+    new = area.alloc(table16(offs, strs))
+    # 0x80023A38: lui v0,0x8006 (delay slot)   0x80023A44: addiu v0,v0,-9662 (table + 2)
+    a, b = 0x80023A38 - EXE_BASE, 0x80023A44 - EXE_BASE
+    assert struct.unpack_from('<I', exe, a)[0] == 0x3C028006 and struct.unpack_from('<I', exe, b)[0] == 0x2442DA42
+    x = new + 2; h = ((x + 0x8000) >> 16) & 0xFFFF
+    struct.pack_into('<I', exe, a, 0x3C020000 | h)
+    struct.pack_into('<I', exe, b, 0x24420000 | ((x - (h << 16)) & 0xFFFF))
+    return new
+
+def sysmsg_exe(exe, area):
+    t = 0x45944; base = t + EXE_BASE
+    rs = {r['id']: r for r in rows('exe_sys')}
+    for k in range(9):
+        o = struct.unpack_from('<I', exe, t + 4 * k)[0]
+        s = tr(rs.get(t + o), cstr(exe, t + o))
+        a = area.alloc(s + b'\0', 1)
+        struct.pack_into('<I', exe, t + 4 * k, (a - base) & 0xFFFFFFFF)
+
+def card_messages(r17, area):
+    """The card game message table (root 17 0x1DDC = root 24 0xEA2EC) built once in the exe."""
+    t = 0x1DDC; n = struct.unpack_from('<H', r17, t)[0]
+    offs = struct.unpack_from('<%dH' % n, r17, t + 2)
+    rs = {r['id']: r for r in rows('cardgame')}
+    strs = [None if not o else tr(rs.get(t + o), cstr(r17, t + o)) for o in offs]
+    return area.alloc(table16(offs, strs))
+
+# ---------------------------------------------------------------- overlays
+
+def root17(r17, msg_table):
+    x = bytearray(r17)
+    base = 0x801E6000
+    n = mipsref.relocate(x, 0x801E7DDC, 0x801E7E50, msg_table - 0x801E7DDC)
+    assert n == 2, n
+    T = 0x1944; rs = {r['id']: r for r in rows('cardgame')}
+    ents = [struct.unpack_from('<HH', r17, T + 4 * k) for k in range(110)]
+    lo, hi = 0x1AFC, 0x1F10
+    x[lo:hi] = bytes(hi - lo)
+    reg = Regions([(lo, hi)])
+    strs = []
+    for tag, o in ents:
+        a = T + o
+        strs.append(b'' if r17[a] == 0 else tr(rs.get(a), cstr(r17, a)))
+    where = reg.put(x, strs)
+    for k, ((tag, o), s) in enumerate(zip(ents, strs)):
+        struct.pack_into('<HH', x, T + 4 * k, tag, where[s] - T)
+    return bytes(x)
+
+def root24(r24z, msg_table):
+    x = bytearray(lzs.decompress(r24z))
+    n = mipsref.relocate(x, 0x801842EC, 0x80184360, msg_table - 0x801842EC)
+    assert n == 26, n
+    return lzs.compress_best(bytes(x))
+
+def root4(r4, menu0_rows):
+    x = bytearray(r4)
+    f0 = 0x8894                       # copy of menu sub-file 0 (read through 0x801F1050)
+    import inserts
+    file0 = inserts.build_file2(r4, f0, menu0_rows)
+    if f0 + len(file0) > 0x9010: raise ValueError('root 4 menu copy too long')
+    # location table
+    P = 0x9410; n = struct.unpack_from('<H', r4, P)[0]
+    offs = struct.unpack_from('<%dH' % n, r4, P + 2)
+    rs = {r['id']: r for r in rows('places')}
+    strs = [tr(rs.get(P + o), cstr(r4, P + o)) for o in offs]
+    x[f0:0x9010] = bytes(0x9010 - f0); x[P:0xA730] = bytes(0xA730 - P)
+    x[f0:f0 + len(file0)] = file0
+    T = f0 + len(file0); T += T & 1
+    head = 2 + 2 * n
+    reg = Regions([(T + head, 0x9010), (P, 0xA730)])
+    where = reg.put(x, strs)
+    struct.pack_into('<H', x, T, n)
+    for k, s in enumerate(strs): struct.pack_into('<H', x, T + 2 + 2 * k, where[s] - T)
+    m = mipsref.relocate(x, 0x801F9410, 0x801F9411, (0x801F0000 + T) - 0x801F9410)
+    assert m == 3, m
+    return bytes(x)
+
+def root7(r7):
+    x = bytearray(r7); R = 0x3F00; S = 0x3F48
+    rs = {r['id']: r for r in rows('rinoa')}
+    recs = [list(struct.unpack_from('<HH', r7, R + 8 * k)) for k in range(9)]
+    strs = []
+    for a, b in recs:
+        strs += [tr(rs.get(S + a), cstr(r7, S + a)), tr(rs.get(S + b), cstr(r7, S + b))]
+    x[S:] = bytes(len(x) - S)
+    where = Regions([(S, len(x))]).put(x, strs)
+    for k in range(9):
+        struct.pack_into('<HH', x, R + 8 * k, where[strs[2 * k]] - S, where[strs[2 * k + 1]] - S)
+    return bytes(x)
+
+REFINE_BLOCKS = [0x5450, 0x63E3, 0x79EC, 0x7EEF, 0x8490]
+REFINE_END = 0x97B8
+REFINE_PAD = 4
+
+def root10(r10):
+    x = bytearray(r10); base = 0x801E6000
+    rs = {r['id']: r for r in rows('refine')}
+    blocks = []
+    for s in REFINE_BLOCKS:
+        e = r10.find(b'\0' * 16, s)
+        out = bytearray(); a = s
+        for part in bytes(r10[s:e]).split(b'\0'):
+            out += tr(rs.get(a), part) + b'\0'; a += len(part) + 1
+        blocks.append(bytes(out))
+    x[REFINE_BLOCKS[0]:REFINE_END] = bytes(REFINE_END - REFINE_BLOCKS[0])
+    pos = REFINE_BLOCKS[0]; moved = {}
+    for s, blk in zip(REFINE_BLOCKS, blocks):
+        if pos + len(blk) + REFINE_PAD > REFINE_END: raise ValueError('refine text does not fit')
+        x[pos:pos + len(blk)] = blk
+        moved[base + s] = base + pos
+        pos += len(blk) + REFINE_PAD
+    m = mipsref.remap(x, lambda a: moved.get(a))
+    assert m == 10, m
+    return bytes(x)
+
+def root132(r):
+    n = struct.unpack_from('<H', r, 0)[0]
+    offs = struct.unpack_from('<%dH' % n, r, 2)
+    rs = {x['off']: x for x in rows('stations')}
+    strs = [tr(rs.get(o), cstr(r, o)) for o in offs]
+    blob, where = pack(strs)
+    head = 2 + 2 * n; head += head & 1
+    out = bytearray(struct.pack('<H', n) + b''.join(struct.pack('<H', head + where[s]) for s in strs))
+    out += bytes(head - len(out)) + blob
+    out += bytes(-len(out) % 4)
+    return bytes(out)
+
+def gf_names(x, src):
+    x = bytearray(x)
+    for r in rows('gf_template'):
+        if r['src'] != src or not r.get('en'): continue
+        b = enc.encode(r['en'])
+        if len(b) > 11: raise ValueError('G.F. name too long: %r' % r['en'])
+        x[r['off']:r['off'] + 12] = b + bytes(12 - len(b))
+    return bytes(x)
+
+def debug_root25(x):
+    x = bytearray(x)
+    for r in rows('debug'):
+        if r['src'] != 25 or not r.get('en'): continue
+        o = r['id'] - 1000; b = r['en'].encode('ascii')
+        if len(b) > r['bytes']: raise ValueError('debug label too long: %r' % r['en'])
+        x[o:o + r['bytes'] + 1] = b + bytes(r['bytes'] + 1 - len(b))
+    return bytes(x)
+
+def debug_root1(z):
+    x = bytearray(lzs.decompress(z))
+    for r in rows('debug'):
+        if r['src'] != 1 or not r.get('en'): continue
+        o = r['id']; b = r['en'].encode('cp932')
+        if len(b) > r['bytes']: raise ValueError('debug message too long')
+        x[o:o + r['bytes']] = b + bytes(r['bytes'] - len(b))
+    return lzs.compress_best(bytes(x))
+
+def apply(b):
+    D = b.D
+    exe = bytearray(b.exe)
+    area = ExeArea(exe)
+    cards_exe(exe, area)
+    r17 = D.root_file(17)
+    msg = card_messages(r17, area)
+    sysmsg_exe(exe, area)
+    b.exe = bytes(exe)
+    b.notes.append('exe free area: %d of %d bytes used' % (area.pos - FREE_LO, FREE_HI - FREE_LO))
+    b.new[('r', 17)] = root17(r17, msg)
+    b.new[('r', 24)] = root24(D.root_file(24), msg)
+    import inserts
+    b.new[('r', 4)] = root4(D.root_file(4), inserts.menu_rows('000000'))
+    b.new[('r', 7)] = root7(D.root_file(7))
+    b.new[('r', 10)] = root10(D.root_file(10))
+    b.new[('r', 132)] = root132(D.root_file(132))
+    b.new[('r', 23)] = gf_names(D.root_file(23), 23)
+    b.new[('r', 22)] = gf_names(b.new.get(('r', 22), D.root_file(22)), 22)
+    b.new[('r', 25)] = debug_root25(D.root_file(25))
+    b.new[('r', 1)] = debug_root1(D.root_file(1))
