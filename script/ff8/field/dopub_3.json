@@ -2,102 +2,102 @@
  {
   "id": 0,
   "ja": "「勝利者として、この部屋に入ったのは\n　君で２人目だ……\n　１人目は……{09:50}まぁ、昔話はやめておこう」{01}「『カードで負けた相手には\n　　なんでも惜しみなく分け与えること』\n　これが、崖っぷちで戦う男の教訓だったんだが……」{01}「さぁ、男に二言は無い。\n　気がねせず、貫ってくれ。\n　私が使っていた古いカードで悪いがな」",
-  "en": ""
+  "en": "\"You're the second to enter this room\n as a victor...\n The first...{09:50} well, let's not dwell on the past\"{01}\"'To anyone who beats you at cards,\n   share anything without stinting'\n That was the creed of a man on the brink...\"{01}\"Now, a man doesn't go back on his word.\n Don't be shy, take them.\n Sorry they're just old cards I used\""
  },
  {
   "id": 1,
   "ja": "『ハウリザードのカード』を５枚手にいれた！",
-  "en": ""
+  "en": "Received 5 \"Howlizard Cards\"!"
  },
  {
   "id": 2,
   "ja": "『レッドマウスのカード』を４枚手にいれた！",
-  "en": ""
+  "en": "Received 4 \"Red Mouse Cards\"!"
  },
  {
   "id": 3,
   "ja": "『ブエルのカード』を３枚手にいれた！",
-  "en": ""
+  "en": "Received 3 \"Buel Cards\"!"
  },
  {
   "id": 4,
   "ja": "『ヘッジヴァイパーのカード』を２枚手にいれた！",
-  "en": ""
+  "en": "Received 2 \"Hedge Viper Cards\"!"
  },
  {
   "id": 5,
   "ja": "『サボテンダーのカード』を１枚手にいれた！",
-  "en": ""
+  "en": "Received 1 \"Sabotender Card\"!"
  },
  {
   "id": 6,
   "ja": "「あ……{09:50}そうそう、じいさんには、くれぐれも\n　その……２人目ってことは{09:50}な？」{01}「……{09:50}わかるだろう？\n　人生の先輩を悲しませない為だから、内緒で頼むよ」",
-  "en": ""
+  "en": "\"Ah...{09:50} right, the old man, whatever you do,\n that bit about... being second,{09:50} yeah?\"{01}\"...{09:50}You understand?\n Don't sadden your elders, so keep it secret\""
  },
  {
   "id": 7,
   "ja": "「レアカード……\n　君はいくつか手に入れたかね？」{01}「私も昔は、かなりな数を持っていたが\n　５年前にちょっと無くしてしまってね」",
-  "en": ""
+  "en": "\"Rare cards...\n Have you gotten any?\"{01}\"I had quite a few myself, once,\n but I lost them 5 years ago\""
  },
  {
   "id": 8,
   "ja": "「……きっと、いろんなところにレアカードは\n　ちらばっているのだろうな……\n　いや、そうあってほしい」{01}「だれか１人が全部持っているのは\n　納得がいかないとは……\n　人のサガとは不思議なものだな」",
-  "en": ""
+  "en": "\"...Rare cards must be scattered\n all over the place...\n No, I want them to be\"{01}\"To find it unacceptable that one person\n should own them all...\n Human nature is a strange thing\""
  },
  {
   "id": 9,
   "ja": "「確か、レアカードは、人と対戦してもらったな。\n　モンスターをバトルで倒しても\n　レア物は手に入れられなかったはずだ」{01}「カードをやっている者なら１枚ぐらいは\n　レアカードを持っているものだと思うがね」",
-  "en": ""
+  "en": "\"As I recall, I got rare cards by playing people.\n Defeating monsters in battle\n never got me any rare ones\"{01}\"Anyone who plays cards ought to have\n at least one rare card, I'd think\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「……古雑誌にメモがはさまってる」\n読んでみる\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"...There's a note tucked in an old magazine\"\nRead it\nDon't"
  },
  {
   "id": 11,
   "ja": "ヘッジヴァイパーをアルコールで漬けると\n極上の酒ができるという噂を聞いた。\n飲み仲間と酔った勢いで\n狩りに行ったら、死にそうになった。{01}なんとか手に入れたブツを使って、試してみた。\n……{09:50}思ったより旨かった。\n見た目が悪いのと、作るとき\nかなり体力が必要なのがたまにキズだ。",
-  "en": ""
+  "en": "I heard a rumor that soaking a Hedge Viper\nin alcohol makes a superb liquor.\nI went hunting with my drinking buddies\non a drunken whim, and nearly died.{01}I tried it with the goods I somehow got.\n...{09:50}It tasted better than I expected.\nIts only flaws are that it looks awful\nand making it takes a lot of stamina."
  },
  {
   "id": 12,
   "ja": "今日は、生涯で一番勝った日だ。\n確か相手は……ラグ……なんたら？{01}やっぱり、負けた相手の名前は忘れないが\nボロ勝ちした相手の名前なんかは\nすぐ忘れてしまうものだな……",
-  "en": ""
+  "en": "Today was the day I won the most in my life.\nThe opponent was... Lag... something?{01}You never forget the name of one you lost to,\nbut the name of someone you crushed,\nyou forget right away..."
  },
  {
   "id": 13,
   "ja": "今度やとったマスターは\n気はいいんだが……{01}彼の作る特製ピラフを食べたら\n１週間ほど腹痛に悩まされた。\n今度こそ、断る勇気を持とう……",
-  "en": ""
+  "en": "The bartender I hired this time\nis a good guy, but...{01}after I ate his special pilaf,\nI had stomach pains for about a week.\nNext time, I'll have the courage to say no..."
  },
  {
   "id": 14,
   "ja": "月刊ブー……\nいつ聞いても変な名前だと思っていたら……{01}オカルトファン……というしゃれた名前に\n変わった雑誌があったなぁ……{01}中の記事は変わったものが多くて\nいつも楽しんで読んでいた。{01}確か１冊まだどこかに持ってたな……\nどこにやったっけな……",
-  "en": ""
+  "en": "Monthly Boo...\nI always thought it was a weird name...{01}There was a magazine that changed it\nto a stylish name... Occult Fan...{01}A lot of the articles were strange,\nand I always enjoyed reading them.{01}I should still have one copy somewhere...\nWhere did I put it..."
  },
  {
   "id": 15,
   "ja": "{03:30}\n「かなり汚い本が上にある……」\n読んでみる\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"There's a really dirty book on top...\"\nRead it\nDon't"
  },
  {
   "id": 16,
   "ja": "風が暖かくなったころ\n奴と出会った\n私は人生で初めて{09:50}負けを知った。{01}夏も、もう終わりだ……\nまた負けた……\nなぜ、あんなに強いんだ……\nいつか勝ってやる。{01}山の葉っぱも色づいてきた。\nだが、まだ勝てない。\nいつまで負け続ければいいんだ。{01}初めて雪がつもった夜。\n負けのまま、私はぷ……\nぷ……プロポーズをした。{01}まさか、奴を妻にするとは……\n出会った時は思いもしなかった。{01}このままでは、尻にしかれる。\nなんとかせねば……",
-  "en": ""
+  "en": "When the wind turned warm,\nI met her.\nFor the first time in my life, I{09:50} knew defeat.{01}Summer's ending already...\nLost again...\nWhy is she so strong...\nSomeday I'll win.{01}The mountain leaves have turned.\nBut I still can't win.\nHow long must I keep losing?{01}The night the first snow settled.\nStill losing, I pr...\npr... proposed.{01}Never did I think, when we met,\nthat I'd make her my wife.{01}At this rate, I'll be henpecked.\nI must do something..."
  },
  {
   "id": 17,
   "ja": "{03:30}\n「少し汚い本が下にある……」\n読んでみる\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"There's a slightly dirty book underneath...\"\nRead it\nDon't"
  },
  {
   "id": 18,
   "ja": "２年目の秋……{09:50}娘が生まれた。\n……{09:50}……{09:50}……{09:50}かわいい。\n私に似なくてよかった……{01}３年目の春、暖かくなった頃\n娘が、つかまり立ちをし始めた。\nそこら中を歩き回って、少々危なっかしい。\nだが、元気なのはいいことだ……{01}３年目の夏の終わり……いつものように\nふらっと出かけて戻ってきたら\n私は途方にくれた。{01}海に落ちた娘を助けようとして\n奴は……{09:50}溺れ死んだという……\n娘は、死を理解できていないようだ……\n私だって、ちっとも解らない。",
-  "en": ""
+  "en": "Our 2nd autumn...{09:50} a daughter was born.\n...{09:50}...{09:50}...{09:50}She's adorable.\nGood thing she doesn't look like me...{01}Our 3rd spring, when it got warm,\nour daughter began pulling herself up.\nShe walks around everywhere, a bit wobbly.\nBut it's good that she's lively...{01}End of our 3rd summer... as always,\nI went out on a whim, and when I came back\nI was at a loss.{01}Trying to save our girl, who fell in the sea,\nshe...{09:50} drowned, they said...\nOur daughter doesn't seem to grasp death...\nNeither do I, not one bit."
  },
  {
   "id": 19,
   "ja": "（最後は……\n　５年前の日付で終わっている……）",
-  "en": ""
+  "en": "(The last entry...\n ends with a date 5 years ago...)"
  },
  {
   "id": 20,
@@ -107,92 +107,92 @@
  {
   "id": 21,
   "ja": "『フェニックスの尾』を手にいれた！",
-  "en": ""
+  "en": "Received \"Phoenix Down\"!"
  },
  {
   "id": 22,
   "ja": "『金の針』を手にいれた！",
-  "en": ""
+  "en": "Received \"Gold Needle\"!"
  },
  {
   "id": 23,
   "ja": "『毒消し』を手にいれた！",
-  "en": ""
+  "en": "Received \"Antidote\"!"
  },
  {
   "id": 24,
   "ja": "『ハウリザードのカード』を手にいれた！",
-  "en": ""
+  "en": "Received \"Howlizard Card\"!"
  },
  {
   "id": 25,
   "ja": "『オカルトファン　ＩＩ』を手にいれた！",
-  "en": ""
+  "en": "Received \"Occult Fan II\"!"
  },
  {
   "id": 26,
   "ja": "（『アフローラ・パブ　１ドリンクサービス券』？\n　使用期限が５年前に終わっている……）",
-  "en": ""
+  "en": "('Aphrora Pub 1 Free Drink Ticket'?\n It expired 5 years ago...)"
  },
  {
   "id": 27,
   "ja": "（『ＯＫショップ　１レンタルサービス券』？\n　使用期限が５年前に終わっている……）",
-  "en": ""
+  "en": "('OK Shop 1 Free Rental Ticket'?\n It expired 5 years ago...)"
  },
  {
   "id": 28,
   "ja": "（『ははのひ　１にちかたたたきけん』？\n　日付は１年ぐらい前のものだ……）",
-  "en": ""
+  "en": "('Muthers Day 1 day sholder rubbbing ticket'?\n The date is about a year old...)"
  },
  {
   "id": 29,
   "ja": "（特に何もないな……）",
-  "en": ""
+  "en": "(Nothing in particular...)"
  },
  {
   "id": 30,
   "ja": "「カードで勝負……やるんだな？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"A card match... is it?\"\nYes\nNo"
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことバラムのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことトラビアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことセントラのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことドールのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことエスタのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and have a game, then\""
  },
  {
   "id": 39,
@@ -282,6 +282,6 @@
  {
   "id": 56,
   "ja": "だみー",
-  "en": ""
+  "en": "dummy"
  }
 ]

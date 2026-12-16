@@ -2,32 +2,32 @@
  {
   "id": 0,
   "ja": "サイファー\n「行くぞ」",
-  "en": ""
+  "en": "Seifer\n\"Let's go\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「さあ、Ｂ班受け持ち地域は\n　{06:25}【中央広場】{06:27}よ！」",
-  "en": ""
+  "en": "Quistis\n\"Now, B Squad's assigned area\n is the {06:25}[Central Square]{06:27}!\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「かならず、戦闘前に{06:22}Ｇ．Ｆ．の装備{06:27}を\n　確認してから行くように！」",
-  "en": ""
+  "en": "Quistis\n\"Be sure to check your {06:22}G.F. equipment{06:27}\n before going into battle!\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「何をしているの！\n　早く持ち場に戻りなさい！」",
-  "en": ""
+  "en": "Quistis\n\"What are you doing!\n Get back to your post, now!\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「さぁ、早く！」",
-  "en": ""
+  "en": "Quistis\n\"Come on, hurry!\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「誰が壊したんだ？」",
-  "en": ""
+  "en": "Zell\n\"Who broke it?\""
  },
  {
   "id": 6,
@@ -37,6 +37,6 @@
  {
   "id": 7,
   "ja": "セルフィ\n「……？」",
-  "en": ""
+  "en": "Selphie\n\"...?\""
  }
 ]

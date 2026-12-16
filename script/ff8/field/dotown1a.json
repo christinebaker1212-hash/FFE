@@ -7,32 +7,32 @@
  {
   "id": 1,
   "ja": "{03:30}\n「犬がいないな……」{01}「どこに行ったんだ……？」",
-  "en": ""
+  "en": "{03:30}\n\"The dog's not here...\"{01}\"Where did it go...?\""
  },
  {
   "id": 2,
   "ja": "「やれやれ……\n　もうそろそろ反省しとるころかの？」",
-  "en": ""
+  "en": "\"Well, well...\n he ought to be feeling sorry by now, eh?\""
  },
  {
   "id": 3,
   "ja": "「こらー！！\n　今度イタズラしたら\n　脇腹こちょこちょじゃと\n　言うたじゃろーがっ！」",
-  "en": ""
+  "en": "\"Hey!!\n Didn't I tell you, pull another prank\n and it's tickles\n on your sides!\""
  },
  {
   "id": 4,
   "ja": "「だって……だって……\n　じいちゃん、いっつも１人で絵かいてて\n　つまんないんだもん！」{01}「ボクとは遊んでくれないのに\n　女の子とは遊んでるし！\n　なんでだよ！！」",
-  "en": ""
+  "en": "\"But... but...\n Gramps, you're always painting by yourself,\n it's boring!\"{01}\"You won't play with me,\n but you play with girls!\n Why!!\""
  },
  {
   "id": 5,
   "ja": "「そ、それは……\n　おまえがイタズラばっかり\n　するからじゃ！」{01}「口答えばっかりしとるやつには\n　ほれ、お仕置きの\n　脇腹こちょこちょじゃ！」",
-  "en": ""
+  "en": "\"W-well, that's...\n because you're always\n pulling pranks!\"{01}\"For anyone who talks back,\n here, it's the punishment,\n tickles on the sides!\""
  },
  {
   "id": 6,
   "ja": "「うわぁぁぁ！\n　……はは……わはははははは\n　ははははははははははははは！」",
-  "en": ""
+  "en": "\"Waaah!\n ...haha... wahahahahaha\n hahahahahahahahahahaha!\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "『金の針』を手にいれた！",
-  "en": ""
+  "en": "Received \"Gold Needle\"!"
  },
  {
   "id": 10,

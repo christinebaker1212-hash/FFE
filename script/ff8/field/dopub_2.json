@@ -2,72 +2,72 @@
  {
   "id": 0,
   "ja": "「やるか……？」\n何を？\nやる",
-  "en": ""
+  "en": "\"Wanna go...?\"\nGo what?\nLet's go"
  },
  {
   "id": 1,
   "ja": "「はっはっは……\n　何をって言われても、困っちまうな」",
-  "en": ""
+  "en": "\"Hahaha...\n If you ask me 'go what,' I'm stumped\""
  },
  {
   "id": 2,
   "ja": "「本当に……やるのか」\nやっぱり、やめておく\nやる",
-  "en": ""
+  "en": "\"You really... wanna go?\"\nOn second thought, no\nLet's go"
  },
  {
   "id": 3,
   "ja": "「はっはっは……\n　おじけづいたか？」",
-  "en": ""
+  "en": "\"Hahaha...\n Lost your nerve?\""
  },
  {
   "id": 4,
   "ja": "「はっはっは……\n　まだまだ……だな」",
-  "en": ""
+  "en": "\"Hahaha...\n Not yet... not by a long shot\""
  },
  {
   "id": 5,
   "ja": "「はっはっは……\n　もう少し……ってところだな」",
-  "en": ""
+  "en": "\"Hahaha...\n A little more... I'd say\""
  },
  {
   "id": 6,
   "ja": "「はっはっは……\n　なかなかいい腕をしているようだな」{01}「私のプライベートルームへ案内しよう。\n　ついて来たまえ」",
-  "en": ""
+  "en": "\"Hahaha...\n Seems you've got quite a good hand\"{01}\"I'll show you to my private room.\n Follow me\""
  },
  {
   "id": 7,
   "ja": "「その先は、私のプライベートルームだ。\n　勝手に入ってもらっちゃ困るな」",
-  "en": ""
+  "en": "\"Past there is my private room.\n I can't have you going in on your own\""
  },
  {
   "id": 8,
   "ja": "「知らんのか？」\nああ、知らない\nもちろん、知ってる",
-  "en": ""
+  "en": "\"You don't know?\"\nYeah, I don't\nOf course I know"
  },
  {
   "id": 9,
   "ja": "「じゃぁ、教えてやろうかの。\n　そこのおやじ……\n　このパブのオーナーなんじゃよ」{01}「奴が『やるか？』と聞く時は\n　カードと相場が決まっとる。\n　返事をする時は、よく考えてからしろよ」",
-  "en": ""
+  "en": "\"Then I'll tell you.\n That fella there...\n he's the owner of this pub\"{01}\"When he asks 'Wanna go?',\n it's always cards, no question.\n Think hard before you answer\""
  },
  {
   "id": 10,
   "ja": "「オーナーのことは、古くから知っとるが……\n　奴がカードで人に負けたのは\n　見たことがないな」",
-  "en": ""
+  "en": "\"I've known the owner a long time...\n but I've never seen him\n lose to anybody at cards\""
  },
  {
   "id": 11,
   "ja": "「あんた強いのぉ～！\n　ワシは、奴に勝負で負けてからカードはやめとる。\n　じゃから、ワシには勝負をしかけんでくれよ」",
-  "en": ""
+  "en": "\"You're strong~!\n I quit cards after he beat me.\n So don't challenge me, OK\""
  },
  {
   "id": 12,
   "ja": "「カード集めをやめて、かなりになるが……\n　ここにくれば、いろんなカードがそろっとる。\n　それで満足だよ……ワシは、じゃがな」",
-  "en": ""
+  "en": "\"It's been a while since I quit collecting...\n but here, all kinds of cards are on hand.\n That's enough for me... for me, anyway\""
  },
  {
   "id": 13,
   "ja": "「仕方ないのぉ……\n　わしゃ、カードは引退したんじゃが……\n　ちっと、手加減してほしいのぉ」",
-  "en": ""
+  "en": "\"Can't be helped...\n I'm retired from cards, mind you...\n go a little easy on me\""
  },
  {
   "id": 14,
@@ -82,52 +82,52 @@
  {
   "id": 16,
   "ja": "「カードで勝負……やるんだな？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"A card match... is it?\"\nYes\nNo"
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことバラムのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことトラビアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことセントラのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことドールのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことエスタのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and have a game, then\""
  },
  {
   "id": 25,
   "ja": "「そんなに、カード勝負したいんかのぉ？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"You want a card match that badly, eh?\"\nYes\nNo"
  },
  {
   "id": 26,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "クイーン\n「何か用でしょうか？」\n（ここのエリアのルールの話）\n（世界のトレードルールの流行の話）\n（ルールの伝わりかたの話）\n（アーティストの父の話し）",
-  "en": ""
+  "en": "Queen\n\"Is there something you need?\"\n(About this area's rules)\n(About trade rule trends in the world)\n(About how rules spread)\n(About my artist father)"
  },
  {
   "id": 62,
@@ -317,67 +317,67 @@
  {
   "id": 63,
   "ja": "クイーン\n「わたしの父はこの街で画家をしています。\n　カードのいくつかは父の作品です。\n　今でもたまに気がむくと新作を描いてます」",
-  "en": ""
+  "en": "Queen\n\"My father is a painter in this town.\n Several of the cards are his work.\n He still paints new ones when the mood strikes\""
  },
  {
   "id": 64,
   "ja": "クイーン\n「わたしが『コモーグリカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": ""
+  "en": "Queen\n\"If only I could get the\n 'Baby Moogle Card', my father could use\n it to draw a new card\""
  },
  {
   "id": 65,
   "ja": "クイーン\n「わたしが『セクレトカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": ""
+  "en": "Queen\n\"If only I could get the\n 'Secreto Card', my father could use\n it to draw a new card\""
  },
  {
   "id": 66,
   "ja": "クイーン\n「わたしが『コチョコボカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": ""
+  "en": "Queen\n\"If only I could get the\n 'Baby Chocobo Card', my father could use\n it to draw a new card\""
  },
  {
   "id": 67,
   "ja": "クイーン\n「わたしが『アレクサンダーカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": ""
+  "en": "Queen\n\"If only I could get the\n 'Alexander Card', my father could use\n it to draw a new card\""
  },
  {
   "id": 68,
   "ja": "クイーン\n「わたしが『グラシャラボラスカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": ""
+  "en": "Queen\n\"If only I could get the\n 'Glasya-Labolas Card', my father could use\n it to draw a new card\""
  },
  {
   "id": 69,
   "ja": "クイーン\n「いいカードが手に入りました。\n　これで父もすばらしいカードを\n　描けることができるでしょう」",
-  "en": ""
+  "en": "Queen\n\"I got a good card.\n With this, my father should be able\n to draw a splendid card\""
  },
  {
   "id": 70,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『コモーグリカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『キロス』はデリングシティの\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Baby Moogle Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Kiros', should be circulating\n somewhere in Deling City\""
  },
  {
   "id": 71,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『セクレトカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『アーヴァイン』はＦ．Ｈ．の\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Secreto Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Irvine', should be circulating\n somewhere in F.H.\""
  },
  {
   "id": 72,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『コチョコボカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『デブチョコボ』はバラムガーデンの\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Baby Chocobo Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Fat Chocobo', should be circulating\n somewhere in Balamb Garden\""
  },
  {
   "id": 73,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『アレクサンダーカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『グラシャラボラスカード』はティンバーの\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Alexander Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Glasya-Labolas Card', should be circulating\n somewhere in Timber\""
  },
  {
   "id": 74,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『グラシャラボラスカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『フェニックス』はエスタの\n　偉い人の側近にわたしました」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Glasya-Labolas Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Phoenix', I gave to an aide\n of a bigwig in Esta\""
  },
  {
   "id": 75,
   "ja": "クイーン\n「ここドールで採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in Dollet are as follows"
  },
  {
   "id": 76,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "クイーン\n「このルールをドールエリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Dollet area?\"\nYes\nNo"
  },
  {
   "id": 86,
@@ -562,11 +562,11 @@
  {
   "id": 112,
   "ja": "クイーン\n「ここドールエリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Dollet area\""
  },
  {
   "id": 113,
   "ja": "だみー",
-  "en": ""
+  "en": "dummy"
  }
 ]
