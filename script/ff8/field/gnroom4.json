@@ -2,81 +2,81 @@
  {
   "id": 0,
   "ja": "セクレト\n「て、てめぇら、また来やがったのか！」{01}「さっきは手加減してやったけどなぁ～、\n　今度はそうはいかねえぞオラァ！」{01}「今度はなぁ、オレ様のアニキもいるんだぞ！\n　逃げ出すなら今のウチだっつってんだよ！」",
-  "en": ""
+  "en": "Sacred\n\"Y-you punks came back, huh!\"{01}\"I went easy on ya before~,\n but this time it ain't gonna be like that, ORA!\"{01}\"This time, see, my big bro's here too!\n Wanna run? It's now or never, I'm sayin'!\""
  },
  {
   "id": 1,
   "ja": "ゼル\n（コイツ、サイコーに頭悪そうだぜ……）",
-  "en": ""
+  "en": "Zell\n(This guy looks dumb as hell...)"
  },
  {
   "id": 2,
   "ja": "セクレト\n「アニキー！」",
-  "en": ""
+  "en": "Sacred\n\"Big Brooo!\""
  },
  {
   "id": 3,
   "ja": "ミノタウロス\n「どうした、弟よ」",
-  "en": ""
+  "en": "Minotaur\n\"What is it, little brother\""
  },
  {
   "id": 4,
   "ja": "セクレト\n「あ、アニキ、コイツら墓荒らしだ！\n　しかもオレにたてつきやがったんだぜ！」",
-  "en": ""
+  "en": "Sacred\n\"B-Big Bro, these guys are grave robbers!\n And they stood up to me, too!\""
  },
  {
   "id": 5,
   "ja": "ミノタウロス\n「ほう、そうか……おまえがやられるとはな。\n　人間どもよ、なかなかやるようだな」",
-  "en": ""
+  "en": "Minotaur\n\"Oh, is that so... to think you were beaten.\n Humans, you seem to be quite capable\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「このちっこいのがアニキだと？」",
-  "en": ""
+  "en": "Zell\n\"This little guy's the big bro?\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「へ～っ、\n　アニキなのにちっちゃいんだ」",
-  "en": ""
+  "en": "{03:34}\n\"Huh~,\n he's the big brother, but he's tiny\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「へ～っ、\n　かわいいお兄ちゃんだね～」",
-  "en": ""
+  "en": "Selphie\n\"Ooh~,\n what a cute big brother~\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「……えらく小さいわね」",
-  "en": ""
+  "en": "Quistis\n\"...Awfully small, isn't he\""
  },
  {
   "id": 10,
   "ja": "アーヴァイン\n「へ？　このちっちゃいのが？\n　こりゃ～おどろきだぜ！」",
-  "en": ""
+  "en": "Irvine\n\"Huh?  This little guy?\n Well, now that's a surprise!\""
  },
  {
   "id": 11,
   "ja": "セクレト\n「ア、アニキ！\n　コイツらバカにしてるぜ！」",
-  "en": ""
+  "en": "Sacred\n\"B-Big Bro!\n These guys are makin' fun of us!\""
  },
  {
   "id": 12,
   "ja": "ミノタウロス\n「……おろかな人間どもよ」{01}「……見た目で判断してはいけないことを\n　教えてやろうではないか……」",
-  "en": ""
+  "en": "Minotaur\n\"...Foolish humans\"{01}\"...Shall I teach you not to judge\n by appearances...\""
  },
  {
   "id": 13,
   "ja": "『……あの兄弟を倒すとは、\n　なかなかいい腕をしておるな』{01}『おかげでようやく私も\n　この狭い石棺から解放される……』{01}『……しかし、永い間、\n　棺の中で考えていたことがあるのだ』{01}『長い俗世に疲れ果て、\n　これから冥界に旅立とうとする者を』{01}『このような石棺の中に閉じこめることが\n　果たして本当に必要なのだろうかと……』",
-  "en": ""
+  "en": "\"...To defeat those brothers,\n you are quite skilled\"{01}\"Thanks to you, I am at last\n freed from this cramped stone coffin...\"{01}\"...However, there is something I have pondered\n for a long time within the coffin\"{01}\"Whether it is truly necessary to shut away\n one weary of the long mortal world,\"{01}\"one about to depart for the underworld,\n inside a stone coffin such as this...\""
  },
  {
   "id": 14,
   "ja": "『ミノタウロスカード』を手にいれた！",
-  "en": ""
+  "en": "Received \"Minotaur Card\"!"
  },
  {
   "id": 15,
   "ja": "　ダンジョンの外へ脱出します\n　{06:22}【ＳｅｅＤランクが１つ下がります！】{06:27}\n　はい\n　いいえ",
-  "en": ""
+  "en": "  Escape from the dungeon\n  {06:22}[SeeD Rank drops by 1!]{06:27}\n  Yes\n  No"
  }
 ]

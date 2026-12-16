@@ -2,36 +2,36 @@
  {
   "id": 0,
   "ja": "（この石板はいったい何だ？\n　……何か書いてあるけど読めないな）",
-  "en": ""
+  "en": "(What is this stone tablet?\n ...Something's written, but I can't read it)"
  },
  {
   "id": 1,
   "ja": "（……？\n　下の方に何か書いてある）",
-  "en": ""
+  "en": "(...?\n Something's written near the bottom)"
  },
  {
   "id": 2,
   "ja": "（この石板、何なんやろ？\n　何か書いてあるけど読まれへんなぁ……）",
-  "en": ""
+  "en": "(What's this stone tablet, I wonder?\n Somethin's written on it, but I can't read it...)"
  },
  {
   "id": 3,
   "ja": "（あ、下の方に何か書いてあるわ）",
-  "en": ""
+  "en": "(Oh, somethin's written near the bottom)"
  },
  {
   "id": 4,
   "ja": "『この遺跡に入って何日が過ぎただろうか？\n　いまだに彼らに指示された物を発見できない』{01}『もはや精神的にも肉体的にも限界だ……。\n　私にはＳｅｅＤの資格がないというのか？』{01}『ここに足を踏み入れるであろう者たちに、\n　ここから出口までの順路を記しておく』{01}『後退、直進、右折、左折、右折、直進……』",
-  "en": ""
+  "en": "\"How many days since I entered these ruins?\n I still haven't found what they told me to find\"{01}\"I'm at my limit, mentally and physically....\n Does this mean I'm not fit to be SeeD?\"{01}\"For those who may set foot here,\n I record the route from here to the exit\"{01}\"Back, straight, right, left, right, straight...\""
  },
  {
   "id": 5,
   "ja": "『この遺跡は一体どうなっているんだ？\n　また同じところに戻ってきたらしい……』{01}『とりあえず安全確保のために、\n　ここから出口までの順路を記しておく』{01}『ひとつ戻って、前、左２回、前２回、\n　右２回、前２回……』",
-  "en": ""
+  "en": "\"What is going on with these ruins?\n I seem to be back at the same place again...\"{01}\"For safety's sake, for now,\n I record the route from here to the exit\"{01}\"Back one, forward, left twice, forward twice,\n right twice, forward twice...\""
  },
  {
   "id": 6,
   "ja": "　ダンジョンの外へ脱出します\n　{06:22}【ＳｅｅＤランクが１つ下がります！】{06:27}\n　はい\n　いいえ",
-  "en": ""
+  "en": "  Escape from the dungeon\n  {06:22}[SeeD Rank drops by 1!]{06:27}\n  Yes\n  No"
  }
 ]

@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "謎の像\n「おまえらぁ～！\n　こんなところで何してんだぁ？！」",
-  "en": ""
+  "en": "Mysterious Statue\n\"You punks~!\n What're you doin' in a place like this?!\""
  },
  {
   "id": 1,
   "ja": "セクレト\n「ちくしょう！\n　お、おぼえてろよ！」",
-  "en": ""
+  "en": "Sacred\n\"Dammit!\n Y-you'll pay for this!\""
  },
  {
   "id": 2,
@@ -17,6 +17,6 @@
  {
   "id": 3,
   "ja": "　ダンジョンの外へ脱出します\n　{06:22}【ＳｅｅＤランクが１つ下がります！】{06:27}\n　はい\n　いいえ",
-  "en": ""
+  "en": "  Escape from the dungeon\n  {06:22}[SeeD Rank drops by 1!]{06:27}\n  Yes\n  No"
  }
 ]
