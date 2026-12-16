@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "ゼル\n「{03:30}！\n　なんとか言ってやらないのかよ！」",
-  "en": "Zell\n\"{03:30}!\n Ain't you gonna say somethin' back!\""
+  "en": "Zell\n\"{03:30}!\n Ain't you gonna say somethin' back?!\""
  },
  {
   "id": 5,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "フロー\n「大丈夫よ、魔女だって\n　きっと理解しあえるわ」",
-  "en": "Flo\n\"It's all right, even with a Witch\n I'm sure we can understand each other.\""
+  "en": "Flo\n\"It's all right. Even with a Witch,\n I'm sure we can come to an understanding.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "（……知るか、そんなこと。\n　俺は自慢じゃないが何も知らない）",
-  "en": "(...How should I know.\n Not to brag, but I know nothing.)"
+  "en": "(...How should I know?\n Not to brag, but I know nothing.)"
  },
  {
   "id": 16,

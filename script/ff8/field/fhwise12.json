@@ -107,12 +107,12 @@
  {
   "id": 21,
   "ja": "ゼル\n「で、どうすんだ？　楽器をポンっと渡されても\n　な～にもできないぜ」",
-  "en": "Zell\n\"So, what now? Just handed an instrument,\n I can't do nothin'.\""
+  "en": "Zell\n\"So, now what? Ya toss me an instrument,\n I can't do nothin'.\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「ん～～実はそこでみんなに相談なのよ\n　あたし、転校してきてこのイベントを\n　ひきついだでしょ」{01}「前の人がすすめてきた楽曲の譜面が\n　あるんだけど、ガーデン激突時の混乱で\n　バラバラになっちゃったの」{01}「４つのパートでなりたってる楽曲なんだけど\n　今ここに８つのパートの譜面があるの」",
-  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"There's music for the last person's song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
+  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"The last person left sheet music for a song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
  },
  {
   "id": 23,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "アーヴァイン\n「僕、これでいい？」\nＯＫ！ばっちり！\nちょっと変更",
-  "en": "Irvine\n\"Am I okay with this?\"\nOK! Perfect!\nChange it a bit"
+  "en": "Irvine\n\"This okay for me?\"\nOK! Perfect!\nChange it a bit"
  },
  {
   "id": 33,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "セルフィ\n「夜は{03:34}の番だからね」",
-  "en": "Selphie\n\"Tonight is {03:34}'s turn, okay?\""
+  "en": "Selphie\n\"Tonight it's {03:34}'s turn, okay?\""
  },
  {
   "id": 40,

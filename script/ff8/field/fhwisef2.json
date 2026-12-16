@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "ドープ駅長\n「メドはたっているのかね？」",
-  "en": "Stationmaster Dope\n\"Do you have any prospect of that?\""
+  "en": "Stationmaster Dope\n\"Do you have any idea when that will be?\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「……いいえ」",
-  "en": "{03:30}\n\"...No\""
+  "en": "{03:30}\n\"...No.\""
  },
  {
   "id": 35,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "ゼル\n「どうしてそんなに\n　追い出したがるんだよ！」",
-  "en": "Zell\n\"Why're you so eager\n to kick us out!\""
+  "en": "Zell\n\"Why're you so eager\n to kick us out?!\""
  },
  {
   "id": 41,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "フロー駅長\n「私たちは信じているの。\n　話し合いで解決できないことはないってね」{01}「お互いに理解し合えれば\n　戦いなんて必要ないでしょう？」",
-  "en": "Stationmaster Flo\n\"We believe\n nothing can't be solved by talking.\"{01}\"If we understand each other,\n there's no need to fight, is there?\""
+  "en": "Stationmaster Flo\n\"We believe\n there's nothing talking can't solve.\"{01}\"If we understand each other,\n there's no need to fight, is there?\""
  },
  {
   "id": 46,

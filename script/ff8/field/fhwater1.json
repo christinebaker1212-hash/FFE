@@ -407,7 +407,7 @@
  {
   "id": 81,
   "ja": "店のじいさん\n「おやっさんはＦ．Ｈ．史上最高の道楽者で……」",
-  "en": "Shop Old Man\n\"The old man's F.H.'s top playboy ever...\""
+  "en": "Shop Old Man\n\"The old man's F.H.'s biggest idler ever...\""
  },
  {
   "id": 82,
@@ -457,7 +457,7 @@
  {
   "id": 91,
   "ja": "店のじいさん\n「エスタにそれが求められんのなら\n　『創ればいい』……\n　それなら俺達の得意とするとこだ」",
-  "en": "Shop Old Man\n\"If Esta won't want it,\n then 'just create it'...\n That's what we're best at.\""
+  "en": "Shop Old Man\n\"If Esta won't have it,\n then 'just create it'...\n That's what we're best at.\""
  },
  {
   "id": 92,
@@ -472,12 +472,12 @@
  {
   "id": 94,
   "ja": "店のじいさん\n「ねえ、おやっさん　　」",
-  "en": "Shop Old Man\n\"Right, old man  \""
+  "en": "Shop Old Man\n\"Right, old man?\""
  },
  {
   "id": 95,
   "ja": "釣りじいさん\n「お主は人は良いんだが……\n　相変わらず無駄に多弁じゃの」",
-  "en": "Old Fisherman\n\"Ye're a good fella, but...\n talkative for no reason, as always.\""
+  "en": "Old Fisherman\n\"Ye're a good fella, but...\n ye talk too much, as always.\""
  },
  {
   "id": 96,
@@ -507,7 +507,7 @@
  {
   "id": 101,
   "ja": "釣りじいさん\n「いや……だ～れも突っ込まなかったなぁ～と」",
-  "en": "Old Fisherman\n\"Nah... just, no~body ever asked~\""
+  "en": "Old Fisherman\n\"Nah... just, no~body ever called me on it~\""
  },
  {
   "id": 102,
@@ -522,7 +522,7 @@
  {
   "id": 104,
   "ja": "釣りじいさん\n　「はあ」",
-  "en": "Old Fisherman\n \"Heh.\""
+  "en": "Old Fisherman\n \"Yup.\""
  },
  {
   "id": 105,
@@ -532,22 +532,22 @@
  {
   "id": 106,
   "ja": "店のじいさん\n「……いやいや\n　多くの職人達……同じ百汽長の駅長だって\n　その言葉にのったんですよ」",
-  "en": "Shop Old Man\n\"...C'mon, c'mon,\n many craftsmen... even fellow Chief Dope\n went along with those words.\""
+  "en": "Shop Old Man\n\"...Now, now,\n lots of craftsmen... even Dope, a fellow Chief,\n went along with those words.\""
  },
  {
   "id": 107,
   "ja": "釣りじいさん\n「いや、それはわかってるんだけどね」",
-  "en": "Old Fisherman\n\"Yeah, I know that, but.\""
+  "en": "Old Fisherman\n\"Yeah, I know that, but still.\""
  },
  {
   "id": 108,
   "ja": "{03:30}\n「まあ……いいじゃないか\n　結果が出たんだ。それで十分だろ」",
-  "en": "{03:30}\n\"Well... isn't that fine?\n It got results. That's enough, isn't it?\""
+  "en": "{03:30}\n\"Well... what does it matter?\n It got results. That's enough, isn't it?\""
  },
  {
   "id": 109,
   "ja": "店のじいさん\n「……いいのかなあ」",
-  "en": "Shop Old Man\n\"...Is it fine, though?\""
+  "en": "Shop Old Man\n\"...Doesn't it, though?\""
  },
  {
   "id": 110,
@@ -562,7 +562,7 @@
  {
   "id": 112,
   "ja": "釣りじいさん\n「若いのにようわかっとる！\n　さすが我が弟子」",
-  "en": "Old Fisherman\n\"So young and ye understand! As expected\n of my apprentice.\""
+  "en": "Old Fisherman\n\"So young, and ye already get it!\n That's my apprentice.\""
  },
  {
   "id": 113,
@@ -582,7 +582,7 @@
  {
   "id": 116,
   "ja": "釣りじいさん\n「この馬鹿に遠慮しとるんぢゃろ」",
-  "en": "Old Fisherman\n\"Ye're holdin' back for this fool, ain't ye.\""
+  "en": "Old Fisherman\n\"Holdin' back for this fool's sake, ain't ye?\""
  },
  {
   "id": 117,
@@ -607,12 +607,12 @@
  {
   "id": 121,
   "ja": "釣りじいさん\n「あーひとつだけ伝達事項」",
-  "en": "Old Fisherman\n\"Ah, just one notice.\""
+  "en": "Old Fisherman\n\"Ah, one last thing.\""
  },
  {
   "id": 122,
   "ja": "釣りじいさん\n「駅長には内緒な」",
-  "en": "Old Fisherman\n\"Keep it secret from the Stationmaster.\""
+  "en": "Old Fisherman\n\"Don't tell the Stationmaster.\""
  },
  {
   "id": 123,
@@ -717,42 +717,42 @@
  {
   "id": 143,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことバラムのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Balamb rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Balamb rules\n with ours and play.\""
  },
  {
   "id": 144,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことガルバディアのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Galbadia rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Galbadia rules\n with ours and play.\""
  },
  {
   "id": 145,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことトラビアのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Trabia rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Trabia rules\n with ours and play.\""
  },
  {
   "id": 146,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことセントラのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Centra rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Centra rules\n with ours and play.\""
  },
  {
   "id": 147,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことドールのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Dollet rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Dollet rules\n with ours and play.\""
  },
  {
   "id": 148,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the F.H. rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the F.H. rules\n with ours and play.\""
  },
  {
   "id": 149,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　ここと宇宙のルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Space rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Space rules\n with ours and play.\""
  },
  {
   "id": 150,
   "ja": "「このエリアにはないルールを\n　知っているみたいじゃな。\n　こことエスタのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": "\"Seems you know rules\n not found in this area.\n We'll mix in the Esta rules\n with ours and play, ye.\""
+  "en": "\"Seems ye know rules\n not found in this area.\n We'll mix in the Esta rules\n with ours and play.\""
  },
  {
   "id": 151,

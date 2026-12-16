@@ -107,12 +107,12 @@
  {
   "id": 21,
   "ja": "ゼル\n「で、どうすんだ？」{01}「楽器をポンっと渡されても\n　な～にもできないぜ」",
-  "en": "Zell\n\"So, what do we do?\"{01}\"Just bein' handed an instrument,\n I can't do nothin'.\""
+  "en": "Zell\n\"So, what do we do?\"{01}\"Even if ya just toss me an instrument,\n I can't do nothin'.\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「ん～～実はそこでみんなに相談なのよ\n　あたし、転校してきてこのイベントを\n　ひきついだでしょ」{01}「前の人がすすめてきた楽曲の譜面が\n　あるんだけど、ガーデン激突時の混乱で\n　バラバラになっちゃったの」{01}「４つのパートでなりたってる楽曲なんだけど\n　今ここに８つのパートの譜面があるの」",
-  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"There's music for the last person's song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
+  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"The last person left sheet music for a song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
  },
  {
   "id": 23,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "セルフィ\n「今からみんなに楽器持ってもらって\n　ひとりひとり弾いてもらうから」{01}「それを聞いてアーヴァインに正解を\n　選んでもらうの」",
-  "en": "Selphie\n\"Now I'm gonna hand everyone an instrument\n and have you play one at a time.\"{01}\"Then Irvine listens to 'em and picks\n the right one.\""
+  "en": "Selphie\n\"Now I'm gonna hand everyone an instrument\n and have you play one at a time.\"{01}\"Then Irvine listens to 'em and picks\n the right ones.\""
  },
  {
   "id": 26,
