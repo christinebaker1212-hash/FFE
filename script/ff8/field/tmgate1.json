@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:30}\n「風が流れている……\n　『風石』ってわけか……」",
-  "en": "{03:30}\n\"Wind is flowing...\n So it's a 'Wind Stone'...\""
+  "en": "{03:30}\n\"Wind is flowing...\n So it's a 'Mistral Stone'...\""
  },
  {
   "id": 13,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "「青石ねえ……うん？\n　こないだ手に入れたって言ってたような……」",
-  "en": "\"Blue Stone, eh... hm?\n Someone said they got one the other day...\""
+  "en": "\"Azure Stone, eh... hm?\n Someone said they got one the other day...\""
  },
  {
   "id": 21,
   "ja": "「風石ねえ……この辺にあんじゃないの？\n　一番風通し良いし……」",
-  "en": "\"Wind Stone, eh... isn't there one around here?\n It's the breeziest spot...\""
+  "en": "\"Mistral Stone, eh... isn't there one here?\n It's the breeziest spot...\""
  },
  {
   "id": 22,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "「影石ねえ……最近この辺では見ないなあ\n　影が重なってるとこによくあるんだが……」",
-  "en": "\"Shadow Stone, eh... haven't seen one lately.\n You often find them where shadows overlap...\""
+  "en": "\"Eclipse Stone, eh... haven't seen one lately.\n You often find them where shadows overlap...\""
  },
  {
   "id": 24,
   "ja": "「水石ねえ……あるとすりゃ\n　やっぱ水の近くだなあ」",
-  "en": "\"Water Stone, eh... if there is one,\n it'd be near water, surely\""
+  "en": "\"Fount Stone, eh... if there is one,\n it'd be near water, surely\""
  },
  {
   "id": 25,
