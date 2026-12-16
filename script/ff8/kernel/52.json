@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "{03:40}",
-  "en": "",
+  "en": "{03:40}",
   "max": 91
  },
  {
@@ -12,7 +12,7 @@
   "off": 3,
   "kind": "desc",
   "ja": "と共に戦います",
-  "en": "",
+  "en": "Fights together with",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 13,
   "kind": "name",
   "ja": "ヴァリー",
-  "en": "",
+  "en": "Vari",
   "max": 91
  },
  {
@@ -28,7 +28,7 @@
   "off": 18,
   "kind": "desc",
   "ja": "「ヴァリー」状態になります",
-  "en": "",
+  "en": "Enters \"Vari\" status",
   "max": 288
  }
 ]

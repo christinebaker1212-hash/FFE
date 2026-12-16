@@ -24,7 +24,10 @@ for d, e, desc in [(0, 8, 1), (1, 60, 1), (2, 132, 1), (3, 20, 0), (4, 12, 0), (
 POINTERS.append((30, 2, 0, 'msg', 55))
 
 # attack names shown in the battle banner, a window sized to its text (not a menu column)
-BANNER, BANNER_W = {33, 34, 40, 53}, 200
+BANNER, BANNER_W = {33, 34, 40, 48, 53}, 200
+
+# strings the engine indexes by character position (number glyphs): inserted unchanged
+KEEP = {(55, 76)}
 
 def sections(k):
     n = struct.unpack_from('<I', k, 0)[0]
@@ -60,6 +63,7 @@ def extract(bin_path):
         rows = []
         for i, (o, s) in enumerate(strings(secs[t])):
             rows.append({'id': i, 'off': o, 'kind': kd.get((t, o), 'unref'), 'ja': text.decode(s), 'en': ''})
+            if (t, o) in KEEP: rows[-1]['keep'] = True; rows[-1]['en'] = rows[-1]['ja']
         # a list column is as wide as its widest Japanese entry; help/message lines get the screen
         for kind in set(r['kind'] for r in rows):
             ws = [max(tr.line_w(l, jw, 13) for l in r['ja'].split('\n')) for r in rows if r['kind'] == kind]
@@ -70,7 +74,8 @@ def extract(bin_path):
         path = os.path.join(OUT, '%02d.json' % t)
         if os.path.exists(path):
             old = {r['off']: r['en'] for r in json.load(open(path, encoding='utf-8'))}
-            for r in rows: r['en'] = old.get(r['off'], '')
+            for r in rows:
+                if not r.get('keep'): r['en'] = old.get(r['off'], '')
         with open(path, 'w', encoding='utf-8') as fh:
             json.dump(rows, fh, ensure_ascii=False, indent=1); fh.write('\n')
     print('kernel text extracted')

@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "msg",
   "ja": "まぁまぁ　だなぁ！？",
-  "en": "",
+  "en": "So-so  isn't it!?",
   "max": 288
  },
  {
@@ -12,7 +12,7 @@
   "off": 11,
   "kind": "msg",
   "ja": "うまい！！",
-  "en": "",
+  "en": "Delicious!!",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 17,
   "kind": "msg",
   "ja": "げんきひゃくばい！",
-  "en": "",
+  "en": "Energy x100!",
   "max": 288
  },
  {
@@ -28,7 +28,7 @@
   "off": 27,
   "kind": "msg",
   "ja": "くさってる……",
-  "en": "",
+  "en": "It's rotten...",
   "max": 288
  },
  {
@@ -36,7 +36,7 @@
   "off": 35,
   "kind": "msg",
   "ja": "変なあじ",
-  "en": "",
+  "en": "Weird taste",
   "max": 288
  },
  {
@@ -44,7 +44,7 @@
   "off": 41,
   "kind": "msg",
   "ja": "なにもみえない",
-  "en": "",
+  "en": "Can't see a thing",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 49,
   "kind": "msg",
   "ja": "まずい！！",
-  "en": "",
+  "en": "Yuck!!",
   "max": 288
  },
  {
@@ -60,7 +60,7 @@
   "off": 55,
   "kind": "msg",
   "ja": "ゲロゲロ！！",
-  "en": "",
+  "en": "Bleeegh!!",
   "max": 288
  },
  {
@@ -68,7 +68,7 @@
   "off": 62,
   "kind": "msg",
   "ja": "やめ…　とけば…　よかった",
-  "en": "",
+  "en": "Shoulda..  not..  eaten it",
   "max": 288
  },
  {
@@ -76,7 +76,7 @@
   "off": 76,
   "kind": "msg",
   "ja": "だめだこりゃ！",
-  "en": "",
+  "en": "This is hopeless!",
   "max": 288
  },
  {
@@ -84,7 +84,7 @@
   "off": 84,
   "kind": "msg",
   "ja": "ちからがついた",
-  "en": "",
+  "en": "Strength gained",
   "max": 288
  },
  {
@@ -92,7 +92,7 @@
   "off": 92,
   "kind": "msg",
   "ja": "からだがじょうぶに",
-  "en": "",
+  "en": "Body toughened",
   "max": 288
  },
  {
@@ -100,7 +100,7 @@
   "off": 102,
   "kind": "msg",
   "ja": "あたまスッキリ！",
-  "en": "",
+  "en": "Head cleared!",
   "max": 288
  },
  {
@@ -108,7 +108,7 @@
   "off": 111,
   "kind": "msg",
   "ja": "きあいじゅうぶん！",
-  "en": "",
+  "en": "Full of fighting spirit!",
   "max": 288
  },
  {
@@ -116,7 +116,7 @@
   "off": 121,
   "kind": "msg",
   "ja": "からだがかるい！",
-  "en": "",
+  "en": "Body feels light!",
   "max": 288
  },
  {
@@ -124,7 +124,7 @@
   "off": 130,
   "kind": "msg",
   "ja": "パワーぜんかい！",
-  "en": "",
+  "en": "Full power!",
   "max": 288
  }
 ]

@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "ラッシュパンチ",
-  "en": "",
+  "en": "Rush Punch",
   "max": 111
  },
  {
@@ -20,7 +20,7 @@
   "off": 20,
   "kind": "name",
   "ja": "ヘッドショック",
-  "en": "",
+  "en": "Head Shock",
   "max": 111
  },
  {
@@ -36,7 +36,7 @@
   "off": 40,
   "kind": "name",
   "ja": "かかと落し",
-  "en": "",
+  "en": "Heel Drop",
   "max": 111
  },
  {
@@ -52,7 +52,7 @@
   "off": 59,
   "kind": "name",
   "ja": "マッハキック",
-  "en": "",
+  "en": "Mach Kick",
   "max": 111
  },
  {
@@ -68,7 +68,7 @@
   "off": 78,
   "kind": "name",
   "ja": "ドルフィンブロウ",
-  "en": "",
+  "en": "Dolphin Blow",
   "max": 111
  },
  {
@@ -84,7 +84,7 @@
   "off": 99,
   "kind": "name",
   "ja": "メテオストライク",
-  "en": "",
+  "en": "Meteor Strike",
   "max": 111
  },
  {
@@ -100,7 +100,7 @@
   "off": 120,
   "kind": "name",
   "ja": "バ－ニングレイヴ",
-  "en": "",
+  "en": "Burning Rave",
   "max": 111
  },
  {
@@ -116,7 +116,7 @@
   "off": 141,
   "kind": "name",
   "ja": "メテオバレット",
-  "en": "",
+  "en": "Meteor Bullet",
   "max": 111
  },
  {
@@ -132,7 +132,7 @@
   "off": 161,
   "kind": "name",
   "ja": "ディファレントビート",
-  "en": "",
+  "en": "Different Beat",
   "max": 111
  },
  {
@@ -148,7 +148,7 @@
   "off": 184,
   "kind": "name",
   "ja": "俺式ファイナルヘヴン",
-  "en": "",
+  "en": "My Final Heaven",
   "max": 111
  },
  {

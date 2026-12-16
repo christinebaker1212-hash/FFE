@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 ROOT = os.path.join(HERE, '..', '..')
 FIELD = os.path.join(ROOT, 'script', 'ff8', 'field')
-TOK = re.compile(r'\{[0-9A-F]{2}(?::[0-9A-F]{2})?\}')
+TOK = re.compile(r'\{[0-9A-F]{2}(?::[0-9A-F]{2}){0,2}\}')
 ALLOWED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()/%&+…\n")
 # Symbols allowed only where the Japanese line has them too (signs, diagrams, per-field glyphs).
 SYMBOLS = set('[]=*~#_◎★☆■◆▽□▼♂♪→↑※Ⅲ￣')
@@ -149,7 +149,7 @@ def put(path):
 def check(names):
     for f in names or all_fields():
         for r in load(f):
-            if r['en']:
+            if r['en'] and not r.get('keep'):
                 for e in check_one(r['ja'], r['en'], r.get('max')): print('%s %d: %s' % (f, r['id'], e))
 
 def stats(group=None):

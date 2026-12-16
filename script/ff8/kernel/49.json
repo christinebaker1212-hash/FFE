@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "メーザーアイ",
-  "en": "",
+  "en": "Maser Eye",
   "max": 122
  },
  {
@@ -36,7 +36,7 @@
   "off": 38,
   "kind": "name",
   "ja": "電撃",
-  "en": "",
+  "en": "Electrocute",
   "max": 122
  },
  {
@@ -44,7 +44,7 @@
   "off": 43,
   "kind": "desc",
   "ja": "敵全体に雷属性のダメージ",
-  "en": "",
+  "en": "Thunder damage to all enemies",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 62,
   "kind": "name",
   "ja": "レベル？デス",
-  "en": "",
+  "en": "Level ? Death",
   "max": 122
  },
  {
@@ -60,7 +60,7 @@
   "off": 69,
   "kind": "desc",
   "ja": "一定レベルの敵にデスの効果",
-  "en": "",
+  "en": "Death effect on enemies of a set level",
   "max": 288
  },
  {
@@ -76,7 +76,7 @@
   "off": 96,
   "kind": "desc",
   "ja": "敵単体をけす",
-  "en": "",
+  "en": "Erases one enemy",
   "max": 288
  },
  {
@@ -92,7 +92,7 @@
   "off": 113,
   "kind": "desc",
   "ja": "敵全体に水属性のダメージ",
-  "en": "",
+  "en": "Water damage to all enemies",
   "max": 288
  },
  {
@@ -124,7 +124,7 @@
   "off": 160,
   "kind": "desc",
   "ja": "敵単体にステータス異常",
-  "en": "",
+  "en": "Status ailments on one enemy",
   "max": 288
  },
  {
@@ -148,7 +148,7 @@
   "off": 197,
   "kind": "name",
   "ja": "ファイヤーブレス",
-  "en": "",
+  "en": "Fire Breath",
   "max": 122
  },
  {
@@ -156,7 +156,7 @@
   "off": 206,
   "kind": "desc",
   "ja": "敵全体に炎属性のダメージ",
-  "en": "",
+  "en": "Fire damage to all enemies",
   "max": 288
  },
  {
@@ -164,7 +164,7 @@
   "off": 225,
   "kind": "name",
   "ja": "くさい息",
-  "en": "",
+  "en": "Stinky Breath",
   "max": 122
  },
  {
@@ -172,7 +172,7 @@
   "off": 231,
   "kind": "desc",
   "ja": "敵全体にステータス異常",
-  "en": "",
+  "en": "Status ailments on all enemies",
   "max": 288
  },
  {
@@ -188,7 +188,7 @@
   "off": 257,
   "kind": "desc",
   "ja": "味方全体のＨＰ回復",
-  "en": "",
+  "en": "Restores all allies' HP",
   "max": 288
  },
  {
@@ -220,7 +220,7 @@
   "off": 303,
   "kind": "desc",
   "ja": "味方全体に防御効果",
-  "en": "",
+  "en": "Defense effect on all allies",
   "max": 288
  },
  {
@@ -244,7 +244,7 @@
   "off": 339,
   "kind": "name",
   "ja": "ショックウェーブパルサー",
-  "en": "",
+  "en": "Shockwave Pulsar",
   "max": 122
  },
  {

@@ -12,7 +12,7 @@
   "off": 7,
   "kind": "name",
   "ja": "転生の炎",
-  "en": "",
+  "en": "Flames of Rebirth",
   "max": 200
  },
  {
@@ -20,7 +20,7 @@
   "off": 15,
   "kind": "name",
   "ja": "チョコファイア",
-  "en": "",
+  "en": "Choco Fire",
   "max": 200
  },
  {
@@ -28,7 +28,7 @@
   "off": 23,
   "kind": "name",
   "ja": "チョコフレア",
-  "en": "",
+  "en": "Choco Flare",
   "max": 200
  },
  {
@@ -36,7 +36,7 @@
   "off": 30,
   "kind": "name",
   "ja": "チョコメテオ",
-  "en": "",
+  "en": "Choco Meteor",
   "max": 200
  },
  {
@@ -44,7 +44,7 @@
   "off": 37,
   "kind": "name",
   "ja": "チョコボックル",
-  "en": "",
+  "en": "Chocobokkle",
   "max": 200
  },
  {
@@ -52,7 +52,7 @@
   "off": 45,
   "kind": "name",
   "ja": "モーグリダンス",
-  "en": "",
+  "en": "Moogle Dance",
   "max": 200
  },
  {
@@ -60,7 +60,7 @@
   "off": 53,
   "kind": "name",
   "ja": "エクスカリバー",
-  "en": "",
+  "en": "Excalibur",
   "max": 200
  },
  {
@@ -68,7 +68,7 @@
   "off": 61,
   "kind": "name",
   "ja": "エクスカリパー",
-  "en": "",
+  "en": "Excalidud",
   "max": 200
  },
  {
@@ -76,7 +76,7 @@
   "off": 69,
   "kind": "name",
   "ja": "まさむね",
-  "en": "",
+  "en": "Masamune",
   "max": 200
  },
  {
@@ -92,7 +92,7 @@
   "off": 81,
   "kind": "name",
   "ja": "{03:40}ラッシュ",
-  "en": "",
+  "en": "{03:40} Rush",
   "max": 200
  },
  {
@@ -100,7 +100,7 @@
   "off": 88,
   "kind": "name",
   "ja": "{03:40}リカバー",
-  "en": "",
+  "en": "{03:40} Recover",
   "max": 200
  },
  {
@@ -108,7 +108,7 @@
   "off": 95,
   "kind": "name",
   "ja": "{03:40}リバース",
-  "en": "",
+  "en": "{03:40} Reverse",
   "max": 200
  },
  {
@@ -116,7 +116,7 @@
   "off": 102,
   "kind": "name",
   "ja": "{03:40}サーチ",
-  "en": "",
+  "en": "{03:40} Search",
   "max": 200
  },
  {
@@ -124,7 +124,7 @@
   "off": 108,
   "kind": "name",
   "ja": "ムンバムンバムンバ",
-  "en": "",
+  "en": "Moomba Moomba Moomba",
   "max": 200
  }
 ]

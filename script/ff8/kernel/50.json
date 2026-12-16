@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "ノーマルショット",
-  "en": "",
+  "en": "Normal Shot",
   "max": 101
  },
  {
@@ -20,7 +20,7 @@
   "off": 21,
   "kind": "name",
   "ja": "グレープショット",
-  "en": "",
+  "en": "Grape Shot",
   "max": 101
  },
  {
@@ -36,7 +36,7 @@
   "off": 42,
   "kind": "name",
   "ja": "ダークショット",
-  "en": "",
+  "en": "Dark Shot",
   "max": 101
  },
  {
@@ -44,7 +44,7 @@
   "off": 50,
   "kind": "desc",
   "ja": "敵単体にダメージとステータス異常",
-  "en": "",
+  "en": "Damage and status ailments on one enemy",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 72,
   "kind": "name",
   "ja": "フレイムショット",
-  "en": "",
+  "en": "Flame Shot",
   "max": 101
  },
  {
@@ -60,7 +60,7 @@
   "off": 81,
   "kind": "desc",
   "ja": "敵全体に炎のダメージ",
-  "en": "",
+  "en": "Fire damage to all enemies",
   "max": 288
  },
  {
@@ -68,7 +68,7 @@
   "off": 96,
   "kind": "name",
   "ja": "キャニスターショット",
-  "en": "",
+  "en": "Canister Shot",
   "max": 101
  },
  {
@@ -84,7 +84,7 @@
   "off": 119,
   "kind": "name",
   "ja": "クイックショット",
-  "en": "",
+  "en": "Quick Shot",
   "max": 101
  },
  {
@@ -100,7 +100,7 @@
   "off": 140,
   "kind": "name",
   "ja": "アーマーショット",
-  "en": "",
+  "en": "Armor Shot",
   "max": 101
  },
  {
@@ -108,7 +108,7 @@
   "off": 149,
   "kind": "desc",
   "ja": "敵単体に防御無視のダメージ",
-  "en": "",
+  "en": "Damage to one enemy, ignoring defense",
   "max": 288
  },
  {
@@ -116,7 +116,7 @@
   "off": 170,
   "kind": "name",
   "ja": "ハイパーショット",
-  "en": "",
+  "en": "Hyper Shot",
   "max": 101
  },
  {

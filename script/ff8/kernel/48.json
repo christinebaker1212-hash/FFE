@@ -4,8 +4,8 @@
   "off": 0,
   "kind": "name",
   "ja": "雑魚散らし",
-  "en": "",
-  "max": 83
+  "en": "Rabble Rout",
+  "max": 200
  },
  {
   "id": 1,
@@ -20,8 +20,8 @@
   "off": 21,
   "kind": "name",
   "ja": "冷徹なる一撃",
-  "en": "",
-  "max": 83
+  "en": "Cold-Blooded Blow",
+  "max": 200
  },
  {
   "id": 3,
@@ -36,8 +36,8 @@
   "off": 44,
   "kind": "name",
   "ja": "デスペラード",
-  "en": "",
-  "max": 83
+  "en": "Desperado",
+  "max": 200
  },
  {
   "id": 5,
@@ -52,8 +52,8 @@
   "off": 63,
   "kind": "name",
   "ja": "ブラッドペイン",
-  "en": "",
-  "max": 83
+  "en": "Blood Pain",
+  "max": 200
  },
  {
   "id": 7,
@@ -68,8 +68,8 @@
   "off": 83,
   "kind": "name",
   "ja": "マッシヴアンカー",
-  "en": "",
-  "max": 83
+  "en": "Massive Anchor",
+  "max": 200
  },
  {
   "id": 9,

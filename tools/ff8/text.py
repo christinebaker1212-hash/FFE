@@ -1,11 +1,12 @@
 """Decode FF8 (Japan) message bytes to text with FFE tokens.
-0x00 end, 0x01 {01} new page, 0x02 newline, 0x03-0x06/0x09/0x0E xx -> {XX:YY},
+0x00 end, 0x01 {01} new page, 0x02 newline, 0x03-0x06/0x09/0x0A/0x0E xx -> {XX:YY}, 0x0B xx yy -> {0B:XX:YY},
 0x19-0x1B xx kanji pages, 0x1C xx per-field kanji (from a map, else 〓)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from table import TABLE
 
-PARAM = {0x03, 0x04, 0x05, 0x06, 0x09, 0x0E}
+PARAM = {0x03, 0x04, 0x05, 0x06, 0x09, 0x0A, 0x0E}   # 0x0A: battle/menu variable
+PARAM2 = {0x0B}                                     # menu: 2-byte parameter (link / position)
 
 def decode(s, xmap=None):
     out = []; i = 0
@@ -13,6 +14,7 @@ def decode(s, xmap=None):
         b = s[i]
         if b == 0x02: out.append('\n'); i += 1
         elif b in PARAM and i + 1 < len(s): out.append('{%02X:%02X}' % (b, s[i + 1])); i += 2
+        elif b in PARAM2 and i + 2 < len(s): out.append('{%02X:%02X:%02X}' % (b, s[i + 1], s[i + 2])); i += 3
         elif 0x19 <= b <= 0x1B and i + 1 < len(s):
             out.append(TABLE.get((b, s[i + 1]), '{%02X:%02X}' % (b, s[i + 1]))); i += 2
         elif b == 0x1C and i + 1 < len(s):
