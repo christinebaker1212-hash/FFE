@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "「村に用がある時は正面のエレベーターで\n　地下に降りて行ってくれな」",
-  "en": "\"If you've business in the village, take\n the elevator ahead down underground.\""
+  "en": "\"If you've business in the village, take\n the elevator in front of you down below.\""
  },
  {
   "id": 43,
   "ja": "「ここにあるドローポイントはかなり貴重だ\n　そのために『有料』なんだが、使いたい時は言ってくれ」",
-  "en": "\"The draw point here is very precious.\n That's why it's 'paid'; tell me if you want it.\""
+  "en": "\"The draw point here is very precious.\n So there's a 'fee'. Tell me if you want it.\""
  },
  {
   "id": 44,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "「ほんとか？１回使うごとに『５０００ギル』貫うぞ\n　望みのものが手に入らなくとも『５０００ギル』だ」\n価値があるなら……やってみよう\n冗談じゃないな……やめておこう",
-  "en": "\"Really? It's '5000 Gil' per use.\n Even if you get nothing you want, '5000 Gil'\"\nIf it's worth it... I'll try\nYou're kidding... I'll pass"
+  "en": "\"Really? It's '5000 Gil' per use.\n Get what you want or not, it's '5000 Gil.'\"\nIf it's worth it... I'll try\nYou're kidding... I'll pass"
  },
  {
   "id": 46,

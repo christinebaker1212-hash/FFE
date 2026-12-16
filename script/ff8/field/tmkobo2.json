@@ -437,22 +437,22 @@
  {
   "id": 87,
   "ja": "像を造る者\n「あと、影・命・風・水　の、４つです」",
-  "en": "Statue Maker\n\"Left: Eclipse, Life, Mistral, Fount  that's 4.\""
+  "en": "Statue Maker\n\"4 left: Eclipse, Life, Mistral, Fount.\""
  },
  {
   "id": 88,
   "ja": "像を造る者\n「あと、命・影・水　の、３つです」",
-  "en": "Statue Maker\n\"Left: Life, Eclipse, Fount  that's 3.\""
+  "en": "Statue Maker\n\"3 left: Life, Eclipse, Fount.\""
  },
  {
   "id": 89,
   "ja": "像を造る者\n「あと、影・水　の、２つです」",
-  "en": "Statue Maker\n\"Left: Eclipse, Fount  that's 2.\""
+  "en": "Statue Maker\n\"2 left: Eclipse, Fount.\""
  },
  {
   "id": 90,
   "ja": "像を造る者\n「あと、水　の、１つです」",
-  "en": "Statue Maker\n\"Left: Fount  that's 1.\""
+  "en": "Statue Maker\n\"1 left: Fount.\""
  },
  {
   "id": 91,
@@ -522,17 +522,17 @@
  {
   "id": 104,
   "ja": "像を造る者\n「まさしく『風石』\n　２個くりあー、あとみっつです」",
-  "en": "Statue Maker\n\"The 'Mistral Stone' indeed\n 2 cleeear, 3 left.\""
+  "en": "Statue Maker\n\"The 'Mistral Stone' indeed.\n 2 cleeear, 3 left.\""
  },
  {
   "id": 105,
   "ja": "像を造る者\n「まさしく『影石』\n　４個くりあー、あとひとつです」",
-  "en": "Statue Maker\n\"The 'Eclipse Stone' indeed\n 4 cleeear, 1 left.\""
+  "en": "Statue Maker\n\"The 'Eclipse Stone' indeed.\n 4 cleeear, 1 left.\""
  },
  {
   "id": 106,
   "ja": "像を造る者\n「まさしく『命石』\n　３個くりあー、あとふたつです」",
-  "en": "Statue Maker\n\"The 'Life Stone' indeed\n 3 cleeear, 2 left.\""
+  "en": "Statue Maker\n\"The 'Life Stone' indeed.\n 3 cleeear, 2 left.\""
  },
  {
   "id": 107,
@@ -592,7 +592,7 @@
  {
   "id": 118,
   "ja": "像を造る者\n「これらの石がなくとも像は完成するって事……」",
-  "en": "Statue Maker\n\"The statue's done without these stones...\""
+  "en": "Statue Maker\n\"It'd be done even without these stones...\""
  },
  {
   "id": 119,
@@ -627,7 +627,7 @@
  {
   "id": 125,
   "ja": "{03:30}\n「最後の『水石』が池に無かったのは、\n　そうでもしないと民家には行かないから……だろ？」",
-  "en": "{03:30}\n\"The last 'Fount Stone' wasn't at the pond,\n or we'd never visit the houses... right?\""
+  "en": "{03:30}\n\"The last 'Fount Stone' wasn't at the pond,\n since otherwise we'd skip the houses... right?\""
  },
  {
   "id": 126,
@@ -642,12 +642,12 @@
  {
   "id": 128,
   "ja": "{03:30}\n「５つの石『青・風・命・影・水』……\n　上１文字を取っての　あ{06:21}お・{06:27}か{06:21}ぜ・{06:27}い{06:21}のち・{06:27}か{06:21}げ・{06:27}み{06:21}ず{06:27}\n　で、{06:22}あかいかみ{06:27}に　なぞっただけ……だな」",
-  "en": "{03:30}\n\"Five: 'Fount, Life, Azure, Mistral, Eclipse'...\n First letters:  F{06:21}ount {06:27}L{06:21}ife {06:27}A{06:21}zure {06:27}M{06:21}istral {06:27}E{06:21}clipse{06:27}\n and they just trace out  {06:22}FLAME{06:27}... right.\""
+  "en": "{03:30}\n\"Five: 'Fount, Life, Azure, Mistral, Eclipse'...\n First letters: F{06:21}ount {06:27}L{06:21}ife {06:27}A{06:21}zure {06:27}M{06:21}istral {06:27}E{06:21}clipse{06:27}\n and they just spell out {06:22}FLAME{06:27}... right?\""
  },
  {
   "id": 129,
   "ja": "{03:30}\n「力説していたが……\n　シュミ族の{06:22}『象徴』{06:27}だろ？\n　ムンバの{06:22}『赤い髪』{06:27}は……」",
-  "en": "{03:30}\n\"You were stressing it...\n the Shumi's {06:22}'symbol'{06:27}, right?\n Moomba's {06:22}'flame-red hair'{06:27}...\""
+  "en": "{03:30}\n\"You went on about it...\n the Shumi's {06:22}'symbol'{06:27}, right?\n Moomba's {06:22}'flame-red hair'{06:27}...\""
  },
  {
   "id": 130,
@@ -657,12 +657,12 @@
  {
   "id": 131,
   "ja": "像を造る者\n「……でもお手伝いは本当ですよお。\n　シュミ族を……この村を慕ってくださる{06:22}『心』{06:27}が\n　我々を奮起させ、この像を完成させるのですから」",
-  "en": "Statue Maker\n\"...But the help was real, you know.\n The {06:22}'hearts'{06:27} that love the Shumi... this village\n spur us on, and get this statue finished.\""
+  "en": "Statue Maker\n\"...But the help was real, you know.\n The {06:22}'hearts'{06:27} that love the Shumi... this village\n spur us on, and let us finish this statue.\""
  },
  {
   "id": 132,
   "ja": "像を造る者\n「ま、{06:22}『動きを見ていて参考になった』{06:27}も、ありますけど」",
-  "en": "Statue Maker\n\"Also, {06:22}'your movements were good reference'{06:27}.\""
+  "en": "Statue Maker\n\"Also, {06:22}'watching you move was instructive'{06:27}.\""
  },
  {
   "id": 133,
