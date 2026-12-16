@@ -108,6 +108,8 @@ def apply(b):
     for n, fn in TUTORIAL.items():
         a, s = menu_sub(b.D, n)
         put_menu_sub(b, n, fn(r22[a:a + s]).save())
+    import battlegfx
+    battlegfx.apply(b)
 
 # ---------------------------------------------------------------- 8bpp pictures (RGB editing)
 
