@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nガンブレードは{03:30}しか使えない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 227
+  "ja": "第１問\n\nガンブレードは{03:30}しか使えない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nOnly {03:30} can use the gunblade.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 227
+  "ja": "第２問\n\n味方に向かってでも攻撃魔法を放てる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nYou can cast attack magic even at your\nallies.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 227
+  "ja": "第３問\n\nアイテムから魔法を作り出すアビリティがある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThere are abilities that create magic\nfrom items.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 227
+  "ja": "第４問\n\n体力が大きいほど物理ダメージを減少させられる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nThe higher your Vitality, the more\nphysical damage you can reduce.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\n特殊技の青魔法は、その技を受ければ覚える\nことができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 227
+  "ja": "第５問\n\n特殊技の青魔法は、その技を受ければ覚える\nことができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nThe special move Blue Magic lets you\nlearn a move by being hit by it.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\n毒を解除する魔法はデスペルである\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 227
+  "ja": "第６問\n\n毒を解除する魔法はデスペルである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nThe magic that cures Poison is Dispel.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 227
+  "ja": "第７問\n\nステータスが変化した状態で戦闘不能になり、\nその後戦闘不能の解除をするとステータス変化\nも解除されている\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nIf you're KO'd while under a status\nchange and are then revived from KO, the\nstatus change is cured too.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 227
+  "ja": "第８問\n\nバラムガーデンの訓練施設にはアルケオダイ\nノスというモンスターがいる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nThere's a monster called Archeodinos in\nBalamb Garden's training center.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n{03:30}のガンブレードは{05:20}をタイミング\n良く押すと、ダメージが増える\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 227
+  "ja": "第９問\n\n{03:30}のガンブレードは{05:20}をタイミング\n良く押すと、ダメージが増える\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\n{03:30}'s gunblade deals more damage if\nyou press {05:20} with good timing.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nストックしておける魔法の数は１魔法あたり\n２５５個までである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 227
+  "ja": "第１０問\n\nストックしておける魔法の数は１魔法あたり\n２５５個までである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nYou can stock up to 255 of each magic.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

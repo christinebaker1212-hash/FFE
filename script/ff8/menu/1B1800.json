@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第１問\n\nＧ．Ｆ．は歩いているとＨＰを回復する\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nG.F. recover HP as you walk.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第２問\n\nドローコマンドをセットしていないとドローポイ\nントで魔法をドローできない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nWithout the Draw command set, you can't\ndraw magic at draw points.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nフィニッシュブローが発動すれば、敵は必ず死ぬ\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第３問\n\nフィニッシュブローが発動すれば、敵は必ず死ぬ\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nWhen a Finisher is triggered, the enemy\nalways dies.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第４問\n\n{0C:63}は「ちりょう」のアビリティを修得\nすることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\n{0C:63} can learn the ability \"Treat.\"\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第５問\n\n１人で複数のＧ．Ｆ．をジャンクションできる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nOne person can junction several G.F.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nアダマンタインは、レベル１０のアダマンタイマイ\nが落とすアイテムである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第６問\n\nアダマンタインは、レベル１０のアダマンタイマイ\nが落とすアイテムである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nAdamantine is an item dropped by level 10\nAdamantoises.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第７問\n\nバトル中に表示されるアイテムや魔法の配置\nは、自分で好きなように変更できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nYou can freely change how items and\nmagic are arranged in battle.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\n{0C:61}は、仲間になったときから「しの\nせんこく」を修得することができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第８問\n\n{0C:61}は、仲間になったときから「しの\nせんこく」を修得することができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\n{0C:61} can learn \"Doom\" from the moment it\njoins you.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\nドレインは対象のＨＰを吸収する魔法だが、\n味方からは吸収できない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第９問\n\nドレインは対象のＨＰを吸収する魔法だが、\n味方からは吸収できない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nDrain is magic that absorbs the target's\nHP, but it can't absorb from allies.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第１０問\n\nアンデッドモンスターに回復魔法をかけると、\nダメージを与えることになる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nCasting healing magic on undead\nmonsters damages them.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]

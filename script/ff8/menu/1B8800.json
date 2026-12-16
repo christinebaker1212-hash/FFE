@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第１問\n\nインビンシブルという敵からはレーザーキャノン\nをぶんどれる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nYou can plunder a Laser Cannon from the\nenemy called Invincible.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nＧ．Ｆ．{0C:67}の技は「大海嘯」だが、こ\nれは「だいかいじょう」とよむ\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第２問\n\nＧ．Ｆ．{0C:67}の技は「大海嘯」だが、こ\nれは「だいかいじょう」とよむ\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nG.F. {0C:67}'s move is the \"Great Tidal Bore,\"\nread as \"Dai-kaijou.\"\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第３問\n\nＧ．Ｆ．にアビリティを忘れさせるのは、忘れ草と\nいうアイテムである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe item that makes a G.F. forget\nabilities is called Forget Herb.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第４問\n\n通常は見えないが、あるアビリティをセットして\nおくと見えるようになるセーブポイントやドロー\nポイントがある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nSome save points and draw points are\nnormally invisible, but appear if you set a\ncertain ability.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第５問\n\n１人のキャラクターに、たくさんのＧ．Ｆ．をジャンク\nションさせるより、１体のＧ．Ｆ．しかジャンクション\nさせないほうがＧ．Ｆ．の経験値は多い\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nA G.F. gets more EXP when it's the only\none junctioned to a character than when\nmany are.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nＳｅｅＤの給料はバラムガーデンで手わたされる\nので、時々はバラムガーデンにもどった方がよい\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第６問\n\nＳｅｅＤの給料はバラムガーデンで手わたされる\nので、時々はバラムガーデンにもどった方がよい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nSeeD salaries are handed out at Balamb\nGarden, so you should go back there now\nand then.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nウォータの上位魔法ウォータラ、ウォータガが存\n在する\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第７問\n\nウォータの上位魔法ウォータラ、ウォータガが存\n在する\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nWater has the higher-level spells Watera\nand Waterga.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第８問\n\nカウンターは全体攻撃には反応しない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nCounter doesn't respond to attacks on\nthe whole party.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n必ず「ぶんどる」が成功するアビリティをＧ．Ｆ．に\n修得させる「とうぞくの小手」というアイテムが\nある\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第９問\n\n必ず「ぶんどる」が成功するアビリティをＧ．Ｆ．に\n修得させる「とうぞくの小手」というアイテムが\nある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nThere's an item called \"Thief's Glove\"\nthat teaches a G.F. an ability that\nalways makes \"Plunder\" succeed.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nカーズ状態にする魔法をドローできる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第１０問\n\nカーズ状態にする魔法をドローできる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nYou can draw magic that causes Curse\nstatus.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

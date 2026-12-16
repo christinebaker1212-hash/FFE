@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nガルバディア兵は魔法を使わない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 237
+  "ja": "第１問\n\nガルバディア兵は魔法を使わない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nGalbadian soldiers don't use magic.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 237
+  "ja": "第２問\n\n武器はジャンク屋に改造してもらうことで強力\nになる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nWeapons become stronger when a junk\nshop remodels them.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\n{05:49}はキャラアビリティを表す\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 237
+  "ja": "第３問\n\n{05:49}はキャラアビリティを表す\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\n{05:49} stands for character abilities.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nヘイスト状態の時にスロウがかかると相殺され\nて、通常状態になる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 237
+  "ja": "第４問\n\nヘイスト状態の時にスロウがかかると相殺され\nて、通常状態になる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nIf Slow is cast while you're in Haste, they\ncancel out and you return to normal.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 237
+  "ja": "第５問\n\nワールドマップでは森の中の方が平地よりも\nエンカウントしやすい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nOn the world map, you encounter enemies\nmore easily in forests than on plains.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 237
+  "ja": "第６問\n\n属性防御率が１００％を超えると、その属性の\nダメージを吸収できるようになる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nWhen an elemental defense rate exceeds\n100%, you can absorb damage of that\nelement.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nガーデンはバラムにしか存在しない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 237
+  "ja": "第７問\n\nガーデンはバラムにしか存在しない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nGarden exists only in Balamb.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\n炎の洞窟にボムはいない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 237
+  "ja": "第８問\n\n炎の洞窟にボムはいない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nThere are no Bombs in the Fire Cavern.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 237
+  "ja": "第９問\n\nＧ．Ｆ．によって、覚えられるアビリティが異なる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nThe abilities that can be learned differ\nfrom G.F. to G.F.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nジャンク屋とは、武器を売っている店のことだ\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 237
+  "ja": "第１０問\n\nジャンク屋とは、武器を売っている店のことだ\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nA junk shop is a store that sells weapons.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

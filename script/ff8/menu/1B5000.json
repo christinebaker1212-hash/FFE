@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第１問\n\nどんなにレベルが上がろうともＧ．Ｆ．なしでジャン\nクションすることはできない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nNo matter how high your level, you can't\njunction without a G.F.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nリフレクはどんな魔法でもはね返せる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第２問\n\nリフレクはどんな魔法でもはね返せる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nReflect can bounce back any magic.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nステータスは３０種類ある\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第３問\n\nステータスは３０種類ある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThere are 30 kinds of status.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nゾンビ状態を解除する魔法は存在しない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第４問\n\nゾンビ状態を解除する魔法は存在しない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nThere is no magic that cures Zombie\nstatus.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第５問\n\nバトルにおいて、行動の対象を指定をするとき、\n{05:22}を押すことでウインドウから選べるように\nなる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nIn battle, when choosing the target of an\naction, press {05:22} to choose from a window.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nたった一つだけ自分自身で覚えられるアビリティ\nがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第６問\n\nたった一つだけ自分自身で覚えられるアビリティ\nがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nThere is exactly one ability you can learn\non your own.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nウェンディゴは通常浮かんでいるが、魔法ダメー\nジを受けると地上におり、波動弾をクチから放つ\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第７問\n\nウェンディゴは通常浮かんでいるが、魔法ダメー\nジを受けると地上におり、波動弾をクチから放つ\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nWendigos normally float, but when hit by\nmagic damage they land and fire a wave\nblast from their mouth.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\n睡眠状態では、じょじょにＨＰが回復する\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第８問\n\n睡眠状態では、じょじょにＨＰが回復する\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nIn Sleep status, HP gradually recovers.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n{0C:66}は、味方全体にシェルとプロテス\nをかけるＧ．Ｆ．である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第９問\n\n{0C:66}は、味方全体にシェルとプロテス\nをかけるＧ．Ｆ．である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\n{0C:66} is a G.F. that casts Shell and Protect on\nall allies.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nコンフュとバーサク、同時にかかった場合はコン\nフュが優先である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第１０問\n\nコンフュとバーサク、同時にかかった場合はコン\nフュが優先である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nWhen Confuse and Berserk hit at the\nsame time, Confuse takes priority.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

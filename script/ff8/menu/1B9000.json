@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第１問\n\nアンデッドからドレインするとダメージを受ける\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nDraining from the undead damages you.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第２問\n\nキャラアビリティ「さきがけ」をセットしていると、\nバックアタックされたときもＡＴＢゲージ満タン\nでバトルが始まる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nWith the character ability \"Vanguard\"\nset, battles begin with full ATB gauges\neven when you're back-attacked.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nコマンドアビリティ「あんこく」は、対象を物理\n攻撃すると同時に暗闇状態にするコマンドで\nある\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第３問\n\nコマンドアビリティ「あんこく」は、対象を物理\n攻撃すると同時に暗闇状態にするコマンドで\nある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe command ability \"Darkness\"\nphysically attacks the target and blinds\nit at the same time.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第４問\n\nホーリーはゆいいつの聖属性魔法である\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nHoly is the only Holy-element magic.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nジャンクションしていないＧ．Ｆ．でも経験値やＡＰ\nが増えていく\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第５問\n\nジャンクションしていないＧ．Ｆ．でも経験値やＡＰ\nが増えていく\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nEven G.F. that aren't junctioned gain\nEXP and AP.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第６問\n\nシェル状態だと、回復魔法を受けた場合の回\n復分も半分になる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nIn Shell status, healing from recovery\nmagic is also halved.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\n睡眠状態でも回避率が高ければ、まれに攻撃\nをかわすことがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第７問\n\n睡眠状態でも回避率が高ければ、まれに攻撃\nをかわすことがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nEven when asleep, high Evade can rarely\ndodge attacks.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第８問\n\nＧ．Ｆ．が覚えたアビリティを忘れさせることが\nできる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nYou can make a G.F. forget abilities it\nhas learned.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n死の宣告を受けたのに、そのバトルを逃げ出し\nてしまうとフィールドでもカウントダウンされ続\nける\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第９問\n\n死の宣告を受けたのに、そのバトルを逃げ出し\nてしまうとフィールドでもカウントダウンされ続\nける\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nIf you're hit by Doom and run from that\nbattle, the countdown continues on the\nfield.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\n攻撃魔法は魔力ではなく力が強い方が威力が\n高い\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第１０問\n\n攻撃魔法は魔力ではなく力が強い方が威力が\n高い\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nAttack magic is stronger with high\nStrength rather than high Magic.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

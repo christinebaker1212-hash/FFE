@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第１問\n\n回避は物理攻撃をどの程度さけられるかを表\nした値で、これが大きいほど物理攻撃に当たり\nにくくなる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nEvade is the value for how well you avoid\nphysical attacks; the higher it is, the\nharder you are to hit.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第２問\n\nファイアで炎を吸収する敵を攻撃すると相手\nのＨＰが増加する\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nAttacking an enemy that absorbs fire\nwith Fire increases its HP.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第３問\n\n{03:30}が使えるフィニッシュブローの\n種類は、持っているガンブレードの種類と関係\nがある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe kinds of Finishers {03:30} can use are\ntied to the kind of gunblade he has.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第４問\n\n炎魔法精製を使えば、魔石のかけら１個でファ\nイアを５個精製できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nWith Fire Refine, 1 M-Stone Piece refines\ninto 5 Fire.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第５問\n\nカードには世界に１枚しかないレアカードがある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nSome cards are rare cards, only 1 of\nwhich exists in the world.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第６問\n\nブエルはファイアを使うことがある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nBuels sometimes use Fire.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\n精神とはコンフュを使うときにのみ関係のある\n値で、この値が大きいほどコンフュの成功率が\n上がる\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 235
+  "ja": "第７問\n\n精神とはコンフュを使うときにのみ関係のある\n値で、この値が大きいほどコンフュの成功率が\n上がる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nSpirit is a value that only matters when\nusing Confuse; the higher it is, the better\nConfuse's success rate.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第８問\n\nハウリザードは、よくネジを落とす\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nHowlizards often drop Screws.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 235
+  "ja": "第９問\n\n敵は味方のレベルによってレベルを上げてくる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nEnemies raise their level according to\nyour party's level.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nワールドマップを移動するとき、走らないで歩\nいていれば敵には会わないですむ\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 235
+  "ja": "第１０問\n\nワールドマップを移動するとき、走らないで歩\nいていれば敵には会わないですむ\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nWhen traveling the world map, you won't\nmeet enemies if you walk instead of\nrunning.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

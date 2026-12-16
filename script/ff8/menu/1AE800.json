@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\n{05:48}はパーティアビリティを表す\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 226
+  "ja": "第１問\n\n{05:48}はパーティアビリティを表す\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\n{05:48} stands for party abilities.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n味方からもドローできる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 226
+  "ja": "第２問\n\n味方からもドローできる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nYou can draw from allies too.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nセーブは、いつでもどこでもできる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 226
+  "ja": "第３問\n\nセーブは、いつでもどこでもできる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nYou can save anytime, anywhere.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 226
+  "ja": "第４問\n\nＧ．Ｆ．が、あるアビリティを覚えると、それまで\n表示されていなかったアビリティが現れること\nがある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nWhen a G.F. learns certain abilities,\nabilities that weren't shown before may\nappear.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 226
+  "ja": "第５問\n\nキャラアビリティはセットしておかないと意味が\nない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nCharacter abilities are meaningless\nunless they're set.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\n早さはその者の行動スピードを表した値で、\nこれが高いほど特殊技が発動しやすくなる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 226
+  "ja": "第６問\n\n早さはその者の行動スピードを表した値で、\nこれが高いほど特殊技が発動しやすくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nSpeed is the value for how fast one acts,\nand the higher it is, the easier special\nmoves are to trigger.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nアビリティとはキャラクターが経験値をためる\nことで覚えるものである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 226
+  "ja": "第７問\n\nアビリティとはキャラクターが経験値をためる\nことで覚えるものである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nAbilities are things characters learn by\ngaining EXP.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 226
+  "ja": "第８問\n\nゾンビ状態のときは、聖の属性に対して弱く\nなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nWhen in Zombie status, you become weak\nto the Holy element.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 226
+  "ja": "第９問\n\n物理攻撃とは剣や銃などの物体を対象に\n当てることで、ダメージを与える攻撃のこ\nとである\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nA physical attack is an attack that deals\ndamage by striking the target with a\nsword, gun, or other object.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 226
+  "ja": "第１０問\n\nウェンディゴから鉄パイプをぶんどることが\nできる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nYou can plunder Steel Pipes from a\nWendigo.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]

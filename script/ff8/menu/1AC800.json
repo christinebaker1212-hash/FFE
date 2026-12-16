@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 240
+  "ja": "第１問\n\nドローは敵から魔法を取り出すコマンドである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nDraw is a command that takes magic from\nenemies.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nＧ．Ｆ．とはＧＡＲＤＥＮ　ＦＩＧＨＴＥＲのことである\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 240
+  "ja": "第２問\n\nＧ．Ｆ．とはＧＡＲＤＥＮ　ＦＩＧＨＴＥＲのことである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nG.F. stands for GARDEN FIGHTER.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 240
+  "ja": "第３問\n\n属性は全部で８種類ある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThere are 8 elements in all.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 240
+  "ja": "第４問\n\n力の値が大きいほど、物理攻撃を行ったときに\n大きなダメージを与えることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nThe higher your Strength, the more\ndamage you can deal with physical\nattacks.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 240
+  "ja": "第５問\n\nＨＰＪとはジャンクションアビリティの１つである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nHP-J is one of the junction abilities.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nアビリティはＧ．Ｆ．がランダムで覚えていくので、\n次に何を覚えるのかはわからない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 240
+  "ja": "第６問\n\nアビリティはＧ．Ｆ．がランダムで覚えていくので、\n次に何を覚えるのかはわからない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nG.F. learn abilities at random, so you\ncan't tell what they'll learn next.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\n魔法はＭＰを消費して使用する\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 240
+  "ja": "第７問\n\n魔法はＭＰを消費して使用する\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nMagic is used by consuming MP.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 240
+  "ja": "第８問\n\nＧ．Ｆ．には好きな名前をつけても構わない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nYou may give a G.F. any name you like.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\nキャラクターは防具を装備することができる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 240
+  "ja": "第９問\n\nキャラクターは防具を装備することができる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nCharacters can equip armor.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nＧ．Ｆ．はＡＰでレベルアップする\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 240
+  "ja": "第１０問\n\nＧ．Ｆ．はＡＰでレベルアップする\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nG.F. level up with AP.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nヘイスト状態ではドローの成功率が下がる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第１問\n\nヘイスト状態ではドローの成功率が下がる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nIn Haste status, your draw success rate\ngoes down.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第２問\n\nＳｅｅＤの給料はバトルで倒した敵の数と関係\nある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nSeeD salaries are tied to the number of\nenemies defeated in battle.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\n複数のＧ．Ｆ．を同時に召喚できる「ダブルＧ．Ｆ．」\nというアビリティがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第３問\n\n複数のＧ．Ｆ．を同時に召喚できる「ダブルＧ．Ｆ．」\nというアビリティがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThere's an ability called \"Double G.F.\"\nthat summons several G.F. at once.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nアイテムを自動でならびかえるにはメニューで\n「ならびかえ」を選べばよい\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第４問\n\nアイテムを自動でならびかえるにはメニューで\n「ならびかえ」を選べばよい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nTo sort items automatically, choose\n\"Arrange\" in the menu.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nどんなモンスターでも必ず弱点がある\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第５問\n\nどんなモンスターでも必ず弱点がある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nEvery monster has a weakness.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nバイオとは対象の身体の分子結合力を弱め、\n身体をもろくしてしまう魔法である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第６問\n\nバイオとは対象の身体の分子結合力を弱め、\n身体をもろくしてしまう魔法である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nBio is magic that weakens the molecular\nbonds of the target's body and makes it\nbrittle.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第７問\n\nバックアタックされたときは、逃げにくくなる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nWhen back-attacked, it's harder to run.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nフレアは炎属性魔法である\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第８問\n\nフレアは炎属性魔法である\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nFlare is Fire-element magic.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第９問\n\nキャラクターが倒したモンスターの数を知ること\nができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nYou can find out how many monsters a\ncharacter has defeated.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nバトルに参加していない味方にも、わずかでは\nあるが経験値が振り込まれる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第１０問\n\nバトルに参加していない味方にも、わずかでは\nあるが経験値が振り込まれる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nAllies who don't take part in battle also\nget a little EXP.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

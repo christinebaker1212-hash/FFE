@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第１問\n\nドローで仲間にできるＧ．Ｆ．がいる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nThere are G.F. you can obtain by\ndrawing.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第２問\n\n{03:30}の連続剣は、ピンチになれば\nなるほど多くの回数で攻撃できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nThe more of a pinch {03:30} is in, the more\nhits his Flurry can make.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第３問\n\n命中の数値が高ければ高いほど物理攻撃は\n当たりやすくなるが、相手の回避が高ければ\n当たらないこともある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe higher your Hit, the easier physical\nattacks connect, but against high Evade\nthey may still miss.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第４問\n\nアイテムの中には、キャラクターとＧ．Ｆ．の相性を\n変化させるものがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nSome items change the compatibility\nbetween characters and G.F.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nシェル状態だと魔法ダメージを通常の１／４に\nおさえられる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第５問\n\nシェル状態だと魔法ダメージを通常の１／４に\nおさえられる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nIn Shell status, magic damage is cut to\n1/4 of normal.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第６問\n\nベルヘルメルヘルというモンスターがいる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nThere is a monster called Belhelmel.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第７問\n\nＧ．Ｆ．をジャンクションし、コマンドアビリティを\nセットしない限り、バトルでできるのは「たたかう」\nのみである\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nUnless you junction a G.F. and set\ncommand abilities, all you can do in battle\nis \"Attack.\"\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\n敵を倒したとき、物理攻撃で倒すと魔法攻撃\nよりも多くの経験値がもらえる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第８問\n\n敵を倒したとき、物理攻撃で倒すと魔法攻撃\nよりも多くの経験値がもらえる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nDefeating an enemy with a physical\nattack gives more EXP than with a magic\nattack.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第９問\n\nかばうは、自分のとなりに立っているキャラクター\nしかかばわない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nCover only covers the characters\nstanding next to you.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nおうえんの間は、ずっと{05:27}を押しつづけるのがよい\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第１０問\n\nおうえんの間は、ずっと{05:27}を押しつづけるのがよい\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nDuring Cheer, it's best to keep holding {05:27}\ndown.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

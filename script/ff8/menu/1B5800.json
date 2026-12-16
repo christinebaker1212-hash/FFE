@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 242
+  "ja": "第１問\n\n即死攻撃を防げるかどうかは体力ではなく、ス\nテータス防御Ｊの即死％にかかっている\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nWhether you can block instant-death\nattacks depends not on Vitality but on\nthe Death % of ST-Def-J.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nゾンビ状態のキャラクターが、ゾンビ状態の敵\nからドレインしたとき、ダメージを受ける\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第２問\n\nゾンビ状態のキャラクターが、ゾンビ状態の敵\nからドレインしたとき、ダメージを受ける\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nWhen a Zombie character drains a Zombie\nenemy, the character takes damage.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nコカトリスにつつかれると、たまに毒になること\nがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第３問\n\nコカトリスにつつかれると、たまに毒になること\nがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nBeing pecked by a Cockatrice sometimes\npoisons you.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 242
+  "ja": "第４問\n\n無敵状態はバトルが終われば通常状態に\nもどる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nInvincible status returns to normal when\nthe battle ends.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nキマイラブレインは竜・カエル・ヤギ・鳥・シシの\n５つの頭を持つモンスターである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第５問\n\nキマイラブレインは竜・カエル・ヤギ・鳥・シシの\n５つの頭を持つモンスターである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nChimera Brain is a monster with 5 heads:\ndragon, frog, goat, bird, and lion.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\n体力０状態のときにプロテスをかけても効果が\nない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第６問\n\n体力０状態のときにプロテスをかけても効果が\nない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nCasting Protect while in Vit 0 status has\nno effect.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nレビテトはかければかけるほど高く浮かび上がっ\nていく\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第７問\n\nレビテトはかければかけるほど高く浮かび上がっ\nていく\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nThe more you cast Levitate, the higher\nyou float.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nＸ－ＡＴＭ０９２は倒すことができないので、逃\nげるしかない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第８問\n\nＸ－ＡＴＭ０９２は倒すことができないので、逃\nげるしかない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nX-ATM092 can't be defeated, so all you\ncan do is run.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\nブレイクとは対象の精神を０にする魔法である\nため、最初から精神が０の敵には通用しない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第９問\n\nブレイクとは対象の精神を０にする魔法である\nため、最初から精神が０の敵には通用しない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nBreak is magic that drops the target's\nSpirit to 0, so it won't work on enemies\nwhose Spirit is 0 to begin with.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 242
+  "ja": "第１０問\n\nジャンク屋では、月刊武器で覚えた武器に関し\nては、アイテムが足りなくてもグレーで表示\nしてくれる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nAt junk shops, weapons you learned of in\nWeapons Monthly are shown in gray even\nif you lack the items.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]

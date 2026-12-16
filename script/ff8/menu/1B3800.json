@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 243
+  "ja": "第１問\n\nＧ．Ｆ．は召喚すればするほど相性が上がって\nいく\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nThe more you summon a G.F., the higher\nits compatibility goes.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 243
+  "ja": "第２問\n\n１人で全種類の魔法を持つことはできない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nNo one person can hold every kind of\nmagic.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nフォカロルの砂嵐は風属性の攻撃である\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 243
+  "ja": "第３問\n\nフォカロルの砂嵐は風属性の攻撃である\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nFocalor's sandstorm is a Wind-element\nattack.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nリフレクではね返された魔法をふたたびリフレク\nではね返せる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 243
+  "ja": "第４問\n\nリフレクではね返された魔法をふたたびリフレク\nではね返せる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nMagic bounced back by Reflect can be\nbounced back again by Reflect.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\n混乱していても自分自身は攻撃しない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 243
+  "ja": "第５問\n\n混乱していても自分自身は攻撃しない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nEven when confused, you won't attack\nyourself.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nアビリティで南極の風をブリザドに精製すること\nができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 243
+  "ja": "第６問\n\nアビリティで南極の風をブリザドに精製すること\nができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nAn ability can refine Antarctic Wind into\nBlizzard.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nＧ．Ｆ．{0C:69}は早さボーナスのアビリ\nティを修得することができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 243
+  "ja": "第７問\n\nＧ．Ｆ．{0C:69}は早さボーナスのアビリ\nティを修得することができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nG.F. {0C:69} can learn the Spd Bonus ability.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 243
+  "ja": "第８問\n\nメニューでも沈黙状態のキャラクターは魔法を\n使うことができない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nSilenced characters can't use magic even\nin the menu.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n山彦草は石化状態を治す\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 243
+  "ja": "第９問\n\n山彦草は石化状態を治す\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nEcho Grass cures Petrify.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 243
+  "ja": "第１０問\n\nＧ．Ｆ．の召喚中に沈黙状態になると、Ｇ．Ｆ．の\n召喚は中止となってしまう\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nIf you're silenced while summoning a G.F.,\nthe summon is called off.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]

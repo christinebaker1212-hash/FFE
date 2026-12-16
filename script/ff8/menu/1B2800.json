@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第１問\n\nバトルから逃げた場合でも相手にダメージさえ\n与えていれば、経験値がもらえる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nEven if you run from battle, you get EXP\nas long as you've damaged the enemy.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nキマイラブレインからは、青い牙をぶんどること\nができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第２問\n\nキマイラブレインからは、青い牙をぶんどること\nができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nYou can plunder Blue Fangs from a\nChimera Brain.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nＧ．Ｆ．アビリティはキャラクターがセットしなけれ\nば意味がない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第３問\n\nＧ．Ｆ．アビリティはキャラクターがセットしなけれ\nば意味がない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nG.F. abilities are meaningless unless a\ncharacter sets them.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nどのドローポイントでも、１度ドローしたらもう\nドローできない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第４問\n\nどのドローポイントでも、１度ドローしたらもう\nドローできない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nAt any draw point, once you've drawn,\nyou can't draw again.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第５問\n\nＧ．Ｆ．{0C:60}はカード変化のアビリティ\nを、アイテムを使わずに覚えることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nG.F. {0C:60} can learn the Card Change ability\nwithout using an item.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nドローにあまり失敗すると、しばらくの間ドロー\nそのものができなくなる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第６問\n\nドローにあまり失敗すると、しばらくの間ドロー\nそのものができなくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nIf you fail to draw too often, you can't\ndraw at all for a while.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nＧ．Ｆ．が戦闘不能になると、その時ジャンクション\nしていた者との相性が悪くなる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第７問\n\nＧ．Ｆ．が戦闘不能になると、その時ジャンクション\nしていた者との相性が悪くなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nWhen a G.F. is KO'd, its compatibility with\nwhoever had it junctioned drops.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nどんな敵からでも時間さえかければ逃げること\nができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第８問\n\nどんな敵からでも時間さえかければ逃げること\nができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nYou can run from any enemy if you just\ntake enough time.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n{03:30}のガンブレードは、弾を装着して\nいないと、トリガーキーを押しても反応しない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第９問\n\n{03:30}のガンブレードは、弾を装着して\nいないと、トリガーキーを押しても反応しない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\n{03:30}'s gunblade doesn't respond to the\ntrigger button unless it's loaded with\nammo.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\n炎属性の敵を攻撃すると、必ず炎ダメージを\n受けてしまう\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第１０問\n\n炎属性の敵を攻撃すると、必ず炎ダメージを\n受けてしまう\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nAttacking a Fire-element enemy always\nmeans taking Fire damage.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

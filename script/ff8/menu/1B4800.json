@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 242
+  "ja": "第１問\n\n特殊技を出しやすくするにはオーラ状態になれ\nばよい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nTo make special moves come out more\neasily, get into Aura status.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nＧ．Ｆ．のＨＰを回復するＧポーションはバトル中に\nも使用できる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第２問\n\nＧ．Ｆ．のＨＰを回復するＧポーションはバトル中に\nも使用できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nG-Potions, which restore a G.F.'s HP, can\nbe used in battle too.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nくすりのちしきのアビリティをつければ、１回の\n行動で２個の薬を使うことができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第３問\n\nくすりのちしきのアビリティをつければ、１回の\n行動で２個の薬を使うことができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nWith the ability Medicine Lore set, you\ncan use 2 medicines in one action.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\n{03:30}の連続剣は、トリガータイミング\nが合うと、フィニッシュブローが出やすくなる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第４問\n\n{03:30}の連続剣は、トリガータイミング\nが合うと、フィニッシュブローが出やすくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nWhen {03:30}'s Flurry trigger timing is\nright, Finishers come out more easily.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 242
+  "ja": "第５問\n\nアビリティ「けいかい」をセットすると、バックア\nタックを受けなくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nSetting the ability \"Alert\" prevents back\nattacks.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nバーサク状態の時には特殊技を自動で使う\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第６問\n\nバーサク状態の時には特殊技を自動で使う\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nIn Berserk status, you use special moves\nautomatically.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nメニューないでは、ゾンビ状態のキャラクターに\nポーションを使うことができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第７問\n\nメニューないでは、ゾンビ状態のキャラクターに\nポーションを使うことができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nIn the menu, you can use Potions on\ncharacters in Zombie status.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 242
+  "ja": "第８問\n\nＧ．Ｆ．{0C:6A}の攻撃は聖属性の攻撃\nである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nG.F. {0C:6A}'s attack is a Holy-element attack.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\nアルケノダイオスは、恐竜の牙を落とすことが\nある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第９問\n\nアルケノダイオスは、恐竜の牙を落とすことが\nある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nArchenodaios sometimes drop Dino Fangs.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\n暗闇状態になるとどこに敵がいるのかわから\nなくなり、味方を攻撃してしまうことがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 242
+  "ja": "第１０問\n\n暗闇状態になるとどこに敵がいるのかわから\nなくなり、味方を攻撃してしまうことがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nIn Darkness status, you can't tell where\nenemies are and may attack allies.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

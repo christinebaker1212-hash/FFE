@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第１問\n\n自動車に乗っている間は敵に会うことはない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nYou won't meet enemies while riding in a\ncar.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第２問\n\n火竜の牙１個でフレアを２０個精製できる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\n1 Firedrake Fang refines into 20 Flare.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nゲイラの体長おおよそ１２メートルとされている\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第３問\n\nゲイラの体長おおよそ１２メートルとされている\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nGeyra is said to be about 12 meters long.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第４問\n\nなんの属性も持たない「無属性」のモンスター\nもいる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nThere are also \"non-elemental\" monsters\nthat have no element at all.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nＳｅｅＤレベルが上がるとドローの成功率や魔法\nの威力もアップする\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第５問\n\nＳｅｅＤレベルが上がるとドローの成功率や魔法\nの威力もアップする\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nAs your SeeD level rises, your draw\nsuccess rate and magic power go up too.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第６問\n\nＨＰが減少していても、敵に与えるダメージは\n通常と変わらない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nEven when your HP is low, the damage you\ndeal to enemies is the same as usual.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第７問\n\nＧ．Ｆ．との相性が良いと召喚待ち時間がみじか\nくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nGood compatibility with a G.F. shortens\nthe summon wait.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 238
+  "ja": "第８問\n\nケダチクはクモの糸を落とすことがある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nKedachiku sometimes drop Spider Silk.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n力＋６０％をセットするよりも、力＋２０％と\n力＋４０％をセットした方が効果が大きい\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第９問\n\n力＋６０％をセットするよりも、力＋２０％と\n力＋４０％をセットした方が効果が大きい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nSetting Str+20% and Str+40% is more\neffective than setting Str+60%.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nＧ．Ｆ．{0C:63}の攻撃は、ダメージ＋混乱\nである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 238
+  "ja": "第１０問\n\nＧ．Ｆ．{0C:63}の攻撃は、ダメージ＋混乱\nである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nG.F. {0C:63}'s attack deals damage + Confusion.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

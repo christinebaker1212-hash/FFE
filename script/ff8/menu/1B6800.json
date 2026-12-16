@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第１問\n\nボムは自爆することがある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nBombs sometimes self-destruct.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第２問\n\nモルボルは北エスタにいるモンスターである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nMorbols are monsters found in northern\nEsta.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第３問\n\n格闘技を紹介する格闘王という雑誌がある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThere is a magazine called Fight King\nthat introduces fighting moves.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第４問\n\n電波塔のエルヴィオレからＧ．Ｆ．がドローできる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nYou can draw a G.F. from Elviore at the\nradio tower.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nＧ．Ｆ．召喚中にストップ状態になっても、Ｇ．Ｆ．に\nストップがかかっているわけではないのでＧ．Ｆ．\nは現れる\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第５問\n\nＧ．Ｆ．召喚中にストップ状態になっても、Ｇ．Ｆ．に\nストップがかかっているわけではないのでＧ．Ｆ．\nは現れる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nEven if Stop hits while summoning a G.F.,\nthe G.F. still appears, since it isn't the\nG.F. that's stopped.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nぼうぎょ状態の時は物理攻撃は完全にノーダ\nメージとなるが、魔法攻撃によるダメージは\n減少しない\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第６問\n\nぼうぎょ状態の時は物理攻撃は完全にノーダ\nメージとなるが、魔法攻撃によるダメージは\n減少しない\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nWhile defending, physical attacks do no\ndamage at all, but damage from magic\nattacks isn't reduced.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第７問\n\nレイズをジャンクションすると、全ての属性に対\nする防御力が上がる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nJunctioning Raise raises your defense\nagainst all elements.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第８問\n\nバラムガーデンには図書室がある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nBalamb Garden has a library.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第９問\n\nメガフェニックスとは、味方全体にフェニックス\nの尾の効果をあたえるアイテムである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nA Mega Phoenix is an item that gives all\nallies the effect of a Phoenix Tail.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nボムのカード１枚からボムの魂１個を精製できる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第１０問\n\nボムのカード１枚からボムの魂１個を精製できる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\n1 Bomb card refines into 1 Bomb Soul.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

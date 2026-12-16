@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\n敵からドローしたＧ．Ｆ．をストックしないで「は\nなつ」こともできる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第１問\n\n敵からドローしたＧ．Ｆ．をストックしないで「は\nなつ」こともできる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nA G.F. drawn from an enemy can be\n\"Unleashed\" instead of stocked.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第２問\n\n{05:4B}はメニューアビリティを表す\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\n{05:4B} stands for menu abilities.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nセルフィの特殊技スロットで出てくる魔法は、\nセルフィの持っている魔法である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第３問\n\nセルフィの特殊技スロットで出てくる魔法は、\nセルフィの持っている魔法である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe magic that comes out of Selphie's\nspecial move Slot is magic Selphie has.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\n相性が低すぎたり、あまり使ってあげないＧ．Ｆ．\nは、仲間からぬけることがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第４問\n\n相性が低すぎたり、あまり使ってあげないＧ．Ｆ．\nは、仲間からぬけることがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nA G.F. with very low compatibility, or one\nyou rarely use, may leave your party.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nパーティアビリティはキャラクターにセットしな\nくても使うことができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第５問\n\nパーティアビリティはキャラクターにセットしな\nくても使うことができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nParty abilities can be used without\nsetting them on a character.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\n戦闘不能状態のＧ．Ｆ．をあまりに長い間放って\nおくと、消えてしまい復活しなくなる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第６問\n\n戦闘不能状態のＧ．Ｆ．をあまりに長い間放って\nおくと、消えてしまい復活しなくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nIf you leave a KO'd G.F. alone too long, it\ndisappears and can't be revived.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nとがった爪１個で徹甲弾を５個精製できる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第７問\n\nとがった爪１個で徹甲弾を５個精製できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\n1 Sharp Claw refines into 5 AP Ammo.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nステータスを変化させられた場合、異常にした\n相手を倒せば異常は解除される\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第８問\n\nステータスを変化させられた場合、異常にした\n相手を倒せば異常は解除される\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nIf your status is changed, defeating the\none who caused it cures the ailment.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第９問\n\n敵はレベルが上がると攻撃パターンを変えてくる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nEnemies change their attack patterns as\ntheir level rises.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第１０問\n\n毒状態になると行動するたびに毒のダメージ\nを受ける\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nWhen poisoned, you take poison damage\neach time you act.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]

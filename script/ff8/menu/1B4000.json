@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第１問\n\n特殊技はＨＰが減っているときのほうが出やす\nくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nSpecial moves come out more easily when\nyour HP is low.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n属性防御Ｊと属性防御Ｊ×２を両方修得して\nいるＧ．Ｆ．をジャンクションすると、属性防御に\nは３種類の魔法をジャンクションできる\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第２問\n\n属性防御Ｊと属性防御Ｊ×２を両方修得して\nいるＧ．Ｆ．をジャンクションすると、属性防御に\nは３種類の魔法をジャンクションできる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nJunction a G.F. that has learned both\nElemDef-J and ElemDef-Jx2, and you can\njunction 3 kinds of magic to elemental\ndefense.\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nメニューのジャンクション画面には、魔法はその\nままでＧ．Ｆ．だけをはずすコマンドがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第３問\n\nメニューのジャンクション画面には、魔法はその\nままでＧ．Ｆ．だけをはずすコマンドがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe menu's junction screen has a\ncommand that removes only the G.F. and\nleaves the magic as is.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第４問\n\nステータス攻撃Ｊにセットしたステータスが\n１００％になっても、ステータス変化をおこさ\nない敵もいる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nEven if a status set to ST-Atk-J\nreaches 100%, some enemies won't suffer\nthe status change.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nドローとはモンスターがストックしている魔法を\nとることなので、ストック全部をとられたモンス\nターは魔法を使えなくなる\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第５問\n\nドローとはモンスターがストックしている魔法を\nとることなので、ストック全部をとられたモンス\nターは魔法を使えなくなる\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nDraw takes magic a monster has stocked,\nso a monster whose stock is all taken\ncan't use magic.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第６問\n\nレベルの低いバイトバグは、魔石のかけらを落とす\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nLow-level Bite Bugs drop M-Stone Pieces.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nＧメガポーションは、Ｇ．Ｆ．の戦闘不能を治すア\nイテムである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第７問\n\nＧメガポーションは、Ｇ．Ｆ．の戦闘不能を治すア\nイテムである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nA G-Mega-Potion is an item that revives\na KO'd G.F.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nバトル参加メンバーが全員戦闘不能、ゾンビ、\n石化状態になると敗北である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第８問\n\nバトル参加メンバーが全員戦闘不能、ゾンビ、\n石化状態になると敗北である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nIf all battle members are KO'd, Zombie, or\nPetrified, you lose.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 236
+  "ja": "第９問\n\nハイポーションの回復りょうは１０００である\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nA Hi-Potion restores 1000 HP.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nフィールドを歩くだけでギルがたまる「歩くと\nギル獲得」というアビリティがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 236
+  "ja": "第１０問\n\nフィールドを歩くだけでギルがたまる「歩くと\nギル獲得」というアビリティがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nThere's an ability called \"Walk for Gil\"\nthat earns gil just by walking the field.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

@@ -1,68 +1,79 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　ＳｅｅＤ筆記試験を始めます。\n　レベル{0A:22}の試験を受けますか？\n\n　　　　{0B:20}うける　　　　　　　{0B:21}やめとく\n",
+  "en": "  The SeeD written test will now begin.\n  Will you take the level {0A:22} test?\n\n        {0B:20}Take it           {0B:21}Not now\n",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　ＳｅｅＤ筆記試験を始めます。\n　あなたの現在の試験レベルは{0A:20}です。\n\n　レベル{0A:22}の試験を受けますか？\n\n　　　　{0B:20}うける　　　　　　　{0B:21}やめとく\n",
+  "en": "  The SeeD written test will now begin.\n  Your current test level is {0A:20}.\n\n  Will you take the level {0A:22} test?\n\n        {0B:20}Take it           {0B:21}Not now\n",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　あなたの成績は１００点です。\n筆記試験レベル{0A:20}に{06:23}合格{06:27}しました。\nあなたのＳｅｅＤランクは{0A:26}にあがります。\n\n{0B:20}終了",
+  "en": "  Your score is 100 points.\nYou {06:23}passed{06:27} written test level {0A:20}.\nYour SeeD rank rises to {0A:26}.\n\n{0B:20}Done",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　あなたの成績は１００点です。\n筆記試験レベル{0A:20}に合格しました。\nただし、あなたのＳｅｅＤランクは、もう{0A:26}なので変化しません。\n\n{0B:20}終了",
+  "en": "  Your score is 100 points.\nYou passed written test level {0A:20}.\nBut your SeeD rank is already {0A:26}: no change.\n\n{0B:20}Done",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　あなたの成績は{0A:20}点です。\n　残念ながら不合格です。\n　次にチャレンジするときは、合格できるように\n　がんばって下さい。\n\n{0B:20}終了",
+  "en": "  Your score is {0A:20} points.\n  Unfortunately, you failed.\n  Next time you take the challenge,\n  do your best to pass.\n\n{0B:20}Done",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　あなたの現在の筆記試験のレベルは３０です。\nこれ以上、ＳｅｅＤ筆記試験を受けることは\nできません。\n\n{0B:20}もどる",
+  "en": "  Your current written test level is 30.\nYou can't take any more\nSeeD written tests.\n\n{0B:20}Back",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　あなたの現在のＳｅｅＤランクは{0A:26}です。\nこれ以上、ＳｅｅＤランクは上がりませんが、それでも試験を\n受けますか？\n\n　　　{0B:20}それでもうける　　　　{0B:21}やめとく",
+  "en": "  Your current SeeD rank is {0A:26}.\nYour SeeD rank won't rise any further. Will you\ntake the test anyway?\n\n      {0B:20}Take it anyway   {0B:21}Not now",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "ほんとに？\n\n　　　{0B:20}うそ　　　　{0B:21}ほんと\n",
+  "en": "Really?\n\n      {0B:20}Kidding   {0B:21}Really\n",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "復習は完全！レベル{0A:20}の内容はしっかり覚えています！！\n\n{0B:20}おしまい",
+  "en": "Review complete! You've got level {0A:20} down cold!!\n\n{0B:20}Finish",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "成績は{0A:20}です、以前はできたのに…\n\n{0B:20}おしまい",
+  "en": "Score: {0A:20}. You used to get these right...\n\n{0B:20}Finish",
+  "max": 290,
+  "answer": 0
  },
  {
   "id": 10,
-  "ja": "",
-  "en": "",
-  "max": 0
+  "ja": "　{03:30}の現在のレベルは{0A:20}なので、\n　{0A:22}以上の、ＳｅｅＤ筆記試験を受けることはできません。\n　もっと、レベルアップしてからチャレンジして下さい。\n\n{0B:20}おしまい",
+  "en": "  {03:30}'s current level is {0A:20}, so\n  you can't take level {0A:22}+ SeeD written tests.\n  Level up more, then take the challenge.\n\n{0B:20}Finish",
+  "max": 290,
+  "answer": 0
  }
 ]

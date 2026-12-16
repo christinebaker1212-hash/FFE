@@ -6,15 +6,17 @@ sys.path.insert(0, os.path.dirname(__file__))
 from table import TABLE
 
 PARAM = {0x03, 0x04, 0x05, 0x06, 0x09, 0x0A, 0x0C, 0x0E}   # 0x0A: battle/menu variable, 0x0C: G.F. name
-PARAM2 = {0x0B}                                     # menu: 2-byte parameter (link / position)
+PARAM2 = {0x0B}                                     # menu: 2-byte parameter (Information link)
+# SeeD written tests: 0x0B takes one byte (answer / choice marker)
+SEED_PARAM, SEED_PARAM2 = PARAM | {0x0B}, set()
 
-def decode(s, xmap=None):
+def decode(s, xmap=None, param=PARAM, param2=PARAM2):
     out = []; i = 0
     while i < len(s):
         b = s[i]
         if b == 0x02: out.append('\n'); i += 1
-        elif b in PARAM and i + 1 < len(s): out.append('{%02X:%02X}' % (b, s[i + 1])); i += 2
-        elif b in PARAM2 and i + 2 < len(s): out.append('{%02X:%02X:%02X}' % (b, s[i + 1], s[i + 2])); i += 3
+        elif b in param and i + 1 < len(s): out.append('{%02X:%02X}' % (b, s[i + 1])); i += 2
+        elif b in param2 and i + 2 < len(s): out.append('{%02X:%02X:%02X}' % (b, s[i + 1], s[i + 2])); i += 3
         elif 0x19 <= b <= 0x1B and i + 1 < len(s):
             out.append(TABLE.get((b, s[i + 1]), '{%02X:%02X}' % (b, s[i + 1]))); i += 2
         elif b == 0x1C and i + 1 < len(s):

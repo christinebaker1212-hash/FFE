@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nエサンスーシは地属性の攻撃を吸収する\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 234
+  "ja": "第１問\n\nエサンスーシは地属性の攻撃を吸収する\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nEsansoucis absorb Earth-elemental\nattacks.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 234
+  "ja": "第２問\n\n生命魔法精製を使えば、いやしの水１個で、\nケアルラを２０個精製できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nWith Life Refine, 1 Healing Water refines\ninto 20 Cura.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nバトルに勝利したとき、たとえ戦闘不能になっ\nていても経験値はもらえる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 234
+  "ja": "第３問\n\nバトルに勝利したとき、たとえ戦闘不能になっ\nていても経験値はもらえる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nWhen you win a battle, you get EXP even\nif you're KO'd.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nＧ．Ｆ．を味方にするには戦って勝つか、敵から\nドローするしかない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 234
+  "ja": "第４問\n\nＧ．Ｆ．を味方にするには戦って勝つか、敵から\nドローするしかない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nThe only ways to get a G.F. on your side\nare to beat it in battle or draw it from an\nenemy.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 234
+  "ja": "第５問\n\n１度に敵からドロー（ストック）できる魔法の\n数は、最大で９個である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nThe most magic you can draw (stock)\nfrom an enemy at once is 9.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nグランデアーロからとがった爪はぶんどれない\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 234
+  "ja": "第６問\n\nグランデアーロからとがった爪はぶんどれない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nYou can't plunder Sharp Claws from a\nGrandearo.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 234
+  "ja": "第７問\n\nバトル中にコマンドウインドウを一時的に消し\nたいときには{05:38}を押していればよい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nTo hide the command window for a while in\nbattle, just hold down {05:38}.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\n沈黙状態になったときに使えなくなるのは魔\n法とＧ．Ｆ．のコマンドだけである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 234
+  "ja": "第８問\n\n沈黙状態になったときに使えなくなるのは魔\n法とＧ．Ｆ．のコマンドだけである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nWhen silenced, the only commands you\nlose are Magic and G.F.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 234
+  "ja": "第９問\n\nライブラは味方にかけることができる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nLibra can be cast on allies.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nステータス防御Ｊに毒属性魔法をセット\n（１００％）してあれば、毒属性物理攻撃を\n受けてもダメージを受けない\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 234
+  "ja": "第１０問\n\nステータス防御Ｊに毒属性魔法をセット\n（１００％）してあれば、毒属性物理攻撃を\n受けてもダメージを受けない\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nWith Poison-element magic set to\nST-Def-J (100%), you take no damage\nfrom Poison-element physical attacks.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

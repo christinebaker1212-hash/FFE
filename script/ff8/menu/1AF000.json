@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第１問\n\nゼルの武器はグラブである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nZell's weapon is the glove.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n沈黙状態になってもＧ．Ｆ．を召喚できる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第２問\n\n沈黙状態になってもＧ．Ｆ．を召喚できる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nYou can summon G.F. even when silenced.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第３問\n\n{0C:62}は炎魔法精製のアビリティを\n覚えることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\n{0C:62} can learn the Fire Refine ability.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第４問\n\n１人のキャラクターにジャンクションしているＧ．Ｆ．\nが同じジャンクションアビリティを持っていても、\n効果は変わらない\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nEven if the G.F. junctioned to one\ncharacter have the same junction ability,\nthe effect doesn't change.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nステータス変化はバトルが終わればすべて解除\nされる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第５問\n\nステータス変化はバトルが終わればすべて解除\nされる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nAll status changes are cured when the\nbattle ends.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nＧ．Ｆ．をジャンクションしていなくても使える\nバトルコマンドは「たたかう」と「ドロー」である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第６問\n\nＧ．Ｆ．をジャンクションしていなくても使える\nバトルコマンドは「たたかう」と「ドロー」である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nWithout a junctioned G.F., the battle\ncommands you can use are \"Attack\" and\n\"Draw.\"\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第７問\n\n{03:30}のガンブレードはオートにすると\n{05:23}を押す必要がない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nIf {03:30}'s gunblade is set to auto, you\ndon't need to press {05:23}.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第８問\n\n魔力は魔法を使うときに、その魔法の効果の\n大きさを決める要素の一つである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nMagic is one of the factors that decide\nhow big a spell's effect is when you use it.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n魔法を「さいきょう」でジャンクションするときは、\n攻撃力重視と防御力重視の２つのパターンし\nかない\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第９問\n\n魔法を「さいきょう」でジャンクションするときは、\n攻撃力重視と防御力重視の２つのパターンし\nかない\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nWhen junctioning magic with \"Optimum,\"\nthere are only 2 patterns: attack focus\nand defense focus.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第１０問\n\nグラッドは睡眠のステータス攻撃をしてくる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nGrats use Sleep status attacks.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]

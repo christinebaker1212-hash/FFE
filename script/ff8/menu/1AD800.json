@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nポーションを使えばＧ．Ｆ．のＨＰを回復させられる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第１問\n\nポーションを使えばＧ．Ｆ．のＨＰを回復させられる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nA Potion can restore a G.F.'s HP.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n魔法を入手するにはバトル中にドローするしか\nない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第２問\n\n魔法を入手するにはバトル中にドローするしか\nない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nThe only way to obtain magic is to draw it\nin battle.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第３問\n\nセルフィの武器はヌンチャクである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nSelphie's weapon is the nunchaku.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\n武器の改造は代金をはらうだけでやってもらえる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第４問\n\n武器の改造は代金をはらうだけでやってもらえる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nYou can get a weapon remodeled just by\npaying the fee.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第５問\n\n敵に最後の一撃を与えた者は、その分だけ多く\nの経験値をもらえる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nWhoever deals the final blow to an enemy\ngets that much more EXP.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第６問\n\nＧ．Ｆ．にもレベルがあり、レベルの高い方が強力な\n攻撃ができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nG.F. have levels too, and higher-level G.F.\ncan make stronger attacks.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第７問\n\n{05:46}はコマンドアビリティを表す\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\n{05:46} stands for command abilities.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nキャラ、パーティアビリティは、あわせて１人で\n最大５つまでセットできるようになる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第８問\n\nキャラ、パーティアビリティは、あわせて１人で\n最大５つまでセットできるようになる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nCharacter and party abilities can be set,\ntogether, up to a maximum of 5 per\nperson.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第９問\n\nコマンドアビリティはキャラクターにセットしないと\n使えない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nCommand abilities can't be used unless\nthey're set on a character.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nＡＰとはＡＣＴＩＯＮ　ＰＯＩＮＴのことである\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第１０問\n\nＡＰとはＡＣＴＩＯＮ　ＰＯＩＮＴのことである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nAP stands for ACTION POINT.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

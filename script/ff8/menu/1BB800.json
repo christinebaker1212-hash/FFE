@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nスラストエイビスはピンチになると地震をおこす\nので、レビテトを持っていた方がよい\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第１問\n\nスラストエイビスはピンチになると地震をおこす\nので、レビテトを持っていた方がよい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nThrustaevis causes earthquakes when in\na pinch, so you should have Levitate.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "",
-  "en": "",
-  "max": 251
+  "ja": "第２問\n\n戦闘不能でないメンバーに、レイズ・アレイズを\nかけても特に意味はない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nCasting Raise or Arise on members who\naren't KO'd does nothing in particular.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nＨＰ５００のＧ．Ｆ．を召喚中に８００ダメージを受\nけた時、差分の３００ダメージは召喚していた者が\n受ける\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第３問\n\nＨＰ５００のＧ．Ｆ．を召喚中に８００ダメージを受\nけた時、差分の３００ダメージは召喚していた者が\n受ける\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nIf a summoned G.F. with 500 HP takes\n800 damage, the summoner takes the\nremaining 300.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nクアールはクアールのヒゲというアイテムを落とす\nことがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第４問\n\nクアールはクアールのヒゲというアイテムを落とす\nことがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nCoeurls sometimes drop an item called\nCoeurl Whisker.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nカーズ状態の時にオーラをかけると相殺されて\n通常状態にもどる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第５問\n\nカーズ状態の時にオーラをかけると相殺されて\n通常状態にもどる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nCasting Aura while in Curse status\ncancels them out and returns you to\nnormal.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nグラ・バイアというモンスターがガルバディア大陸\nにいる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第６問\n\nグラ・バイアというモンスターがガルバディア大陸\nにいる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nThere's a monster called Gra Baia on the\nGalbadia continent.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 251
+  "ja": "第７問\n\nバトルが終わっても沈黙状態はしぜんに回復す\nることはない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nSilence doesn't wear off naturally even\nafter the battle ends.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "{01}第８問\n\nリフレクの魔法はね返し先は、必ずその魔法を\n発動した者である\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第８問\n\nリフレクの魔法はね返し先は、必ずその魔法を\n発動した者である\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nReflected magic always bounces back at\nwhoever cast it.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n石化状態で他のステータス変化になることがある\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第９問\n\n石化状態で他のステータス変化になることがある\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nPetrified characters can come down with\nother status changes.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nＧ．Ｆ．がアビリティを覚えるにはアビリティポイント\n（ＡＰ）をためるしかない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 251
+  "ja": "第１０問\n\nＧ．Ｆ．がアビリティを覚えるにはアビリティポイント\n（ＡＰ）をためるしかない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nThe only way for a G.F. to learn abilities\nis by accumulating Ability Points (AP).\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

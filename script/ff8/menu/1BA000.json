@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 232
+  "ja": "第１問\n\n早さがあがるとＡＴＢゲージのたまるのが早くなる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nHigher Speed fills the ATB gauge faster.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n死の宣告はエスナで治すことができる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 232
+  "ja": "第２問\n\n死の宣告はエスナで治すことができる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nDoom can be cured with Esuna.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\n魔法攻撃とは聖属性以外の魔法で攻撃する\nことである\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 232
+  "ja": "第３問\n\n魔法攻撃とは聖属性以外の魔法で攻撃する\nことである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nA magic attack means attacking with\nmagic other than the Holy element.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 232
+  "ja": "第４問\n\n死の宣告を治す魔法はない\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nThere's no magic that cures Doom.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 232
+  "ja": "第５問\n\nペインは対象を「毒」「沈黙」「暗闇」状態にする\n魔法だが、３つ同時にステータス変化を引きおこ\nせないこともある\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nPain is magic that inflicts \"Poison,\"\n\"Silence,\" and \"Darkness,\" but it may\nnot cause all 3 status changes at once.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 232
+  "ja": "第６問\n\nホテルにとまるとＨＰ、ステータス変化などが\nすべて回復する\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nStaying at a hotel restores HP, status\nchanges, and everything.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\n{03:30}の連続剣の発動中に{05:26}を押す\nと連続剣を止めることができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 232
+  "ja": "第７問\n\n{03:30}の連続剣の発動中に{05:26}を押す\nと連続剣を止めることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nPressing {05:26} while {03:30}'s Flurry is active\nstops the Flurry.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 232
+  "ja": "第８問\n\nダブルもしくはトリプルでは同じ魔法を複数回\nはなてる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nWith Double or Triple, you can cast the\nsame magic several times.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n石化しても、しばらくたてば元にもどる\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 232
+  "ja": "第９問\n\n石化しても、しばらくたてば元にもどる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nPetrify wears off after a while.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\n石化中に金の針を使っても、カウントダウンは\n止まらない\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 232
+  "ja": "第１０問\n\n石化中に金の針を使っても、カウントダウンは\n止まらない\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nUsing a Gold Needle during petrification\ndoesn't stop the countdown.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

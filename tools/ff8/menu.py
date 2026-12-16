@@ -6,7 +6,8 @@ Text stores found by structure (offsets are inside root 22):
     (main menu, junction, config, shop ... labels and help lines)
   * 1-level string tables (u16 n, n u16 offsets): 0x1A7000 (Weapons Monthly / weapon remodel),
     0x1A9800 (battle tutorial), 0x1AA000 (card game tutorial), 0x1AB000 (Moogle story),
-    0x1AC000-0x1BB800 (SeeD written tests, 2 KB each), 0x1CF800 / 0x1D0800 (junction / G.F. tutorials)
+    0x1AC000-0x1BB800 (SeeD written tests, 2 KB each: every entry starts with an answer byte,
+    stored as `answer`, and 0x0B takes one parameter there), 0x1CF800 / 0x1D0800 (junction / G.F. tutorials)
   * Information (dictionary) records: u32 count + u32 refs at 0x1BC000, ref = chunk << 16 | offset;
     chunk bases 0x1BC800 0x1C0000 0x1C3800 0x1C7000 0x1CA000 0x1CC800.  Record = 4 x u16
     (links + a size word) then a title and a body, each 0-terminated.  {0B:hi:lo} in a body is a
@@ -22,6 +23,7 @@ OUT = os.path.join(ROOT, 'script', 'ff8', 'menu')
 MENU_ROOT = 22
 FILES2 = [0x000000, 0x000800]
 TABLES1 = [0x1A7000, 0x1A9800, 0x1AA000, 0x1AB000] + list(range(0x1AC000, 0x1BC000, 0x800)) + [0x1CF800, 0x1D0800]
+SEED_TESTS = set(range(0x1AC000, 0x1BC000, 0x800))
 INFO_INDEX = 0x1BC000
 INFO_CHUNKS = [0x1BC800, 0x1C0000, 0x1C3800, 0x1C7000, 0x1CA000, 0x1CC800]
 
@@ -107,19 +109,33 @@ def extract(bin_path):
     jw, ew = tr.widths()
     groups = {}
     for b in FILES2: groups['%06X' % b] = [(i, cstr(r, a)) for i, a in file2(r, b)]
-    for b in TABLES1: groups['%06X' % b] = [(i, cstr(r, a)) for i, a in table1(r, b)]
+    prefix = {}
+    for b in TABLES1:
+        if b in SEED_TESTS:
+            # each entry starts with one byte (the correct answer: 0 = Yes, 1 = No; 0 elsewhere)
+            groups['%06X' % b] = [(i, cstr(r, a + 1)) for i, a in table1(r, b)]
+            prefix['%06X' % b] = {i: r[a] for i, a in table1(r, b)}
+        else: groups['%06X' % b] = [(i, cstr(r, a)) for i, a in table1(r, b)]
     info = []
     for i, a, hdr, t, b in info_records(r):
         info += [(2 * i, t), (2 * i + 1, b)]
     groups['info'] = info
     os.makedirs(OUT, exist_ok=True)
+    # the question window is the same for every test: hold all questions to the widest ja line
+    seed_names = {'%06X' % b for b in SEED_TESTS}
+    seed_top = max(tr.line_w(l, jw, 13) for n in seed_names - {'1AC000'} for i, s in groups[n]
+                   for l in text.decode(s, param=text.SEED_PARAM, param2=text.SEED_PARAM2).split('\n'))
     for name, items in groups.items():
         rows = []
         for i, s in items:
-            ja = text.decode(s)
+            seed = name in prefix
+            ja = text.decode(s, param=text.SEED_PARAM, param2=text.SEED_PARAM2) if seed else text.decode(s)
             mx = max([tr.line_w(l, jw, 13) for l in ja.split('\n')] + [0])
             rows.append({'id': i, 'ja': ja, 'en': '', 'max': mx})
+            if seed: rows[-1]['answer'] = prefix[name][i]
         rows = caps(name, rows)
+        if name in seed_names and name != '1AC000':
+            for x in rows: x['max'] = seed_top
         path = os.path.join(OUT, name + '.json')
         if os.path.exists(path):
             old = {x['id']: x['en'] for x in json.load(open(path, encoding='utf-8'))}

@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "{01}第１問\n\nシェル状態の者にプロテスをかけるとシェルは\n解除されプロテスのみが有効になる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第１問\n\nシェル状態の者にプロテスをかけるとシェルは\n解除されプロテスのみが有効になる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nCasting Protect on someone in Shell\nstatus removes Shell, leaving only\nProtect in effect.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n運の値が低いとギルやアイテムを落とすことが\nある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第２問\n\n運の値が低いとギルやアイテムを落とすことが\nある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nWith low Luck, you sometimes drop gil and\nitems.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\n炎属性の攻撃を防御するには、冷気属性魔法\nを属性防御Ｊすればよい\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第３問\n\n炎属性の攻撃を防御するには、冷気属性魔法\nを属性防御Ｊすればよい\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nTo defend against Fire attacks, junction\nCold-element magic with ElemDef-J.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第４問\n\nリフレクをＳＴ防御にジャンクションすると、９\nかしょの防御値が上がる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nJunctioning Reflect to ST-Def raises the\ndefense values of 9 slots.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nゾンビーとペインは魔属性魔法である\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第５問\n\nゾンビーとペインは魔属性魔法である\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nZombie and Pain are Demon-element\nmagic.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\nＨＰを３０００回復させるハイポーション改という\nアイテムがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第６問\n\nＨＰを３０００回復させるハイポーション改という\nアイテムがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nThere's an item called Hi-Potion+ that\nrestores 3000 HP.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "{01}第７問\n\nＳｅｅＤレベルが上がると、ショップでの買い物が\n安くできるようになる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第７問\n\nＳｅｅＤレベルが上がると、ショップでの買い物が\n安くできるようになる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nAs your SeeD level rises, shop prices get\ncheaper.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第８問\n\nＧ．Ｆ．の攻撃と同じ属性の魔法を使うと、その\nＧ．Ｆ．に対する相性が上がる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nUsing magic of the same element as a\nG.F.'s attack raises your compatibility\nwith that G.F.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 239
+  "ja": "第９問\n\n新しい情報を入手するとヘルプに説明が追加\nされることがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nGetting new information sometimes adds\nexplanations to Help.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nドローは命中率が高いほど成功しやすい\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 239
+  "ja": "第１０問\n\nドローは命中率が高いほど成功しやすい\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nThe higher your hit rate, the more likely\nDraw is to succeed.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

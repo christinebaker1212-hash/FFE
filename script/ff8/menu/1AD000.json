@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第１問\n\n魔法を体力にジャンクションすれば体力が増える\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nJunctioning magic to Vitality raises\nVitality.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\n{03:30}の武器はガントレットである\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第２問\n\n{03:30}の武器はガントレットである\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\n{03:30}'s weapon is a gauntlet.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第３問\n\nドローした魔法は、ストックすることができる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nMagic you draw can be stocked.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 3,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第４問\n\n毒状態では自分が行動をおこす度にダメージを\n受けるので、行動しないでジッとしていればノー\nダメージである\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nWhen poisoned, you take damage each\ntime you act, so if you stay still and\ndon't act, you take no damage.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 4,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第５問\n\n混乱していても、物理攻撃を受けると元にもどる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nEven when confused, you return to normal\nif hit by a physical attack.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 5,
-  "ja": "{01}第６問\n\n{03:30}の特殊技は連続格闘である\n\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第６問\n\n{03:30}の特殊技は連続格闘である\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\n{03:30}'s special move is Combo Fighting.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第７問\n\n魔法をジャンクションするには、ジャンクション\nするかしょに応じたジャンクションアビリティが\n必要である\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nTo junction magic, you need the junction\nability that matches the place you're\njunctioning to.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 245
+  "ja": "第８問\n\n{05:45}はジャンクションアビリティを表す\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\n{05:45} stands for junction abilities.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "{01}第９問\n\n属性は炎・冷気・雷・地・毒・風・魔・聖の８種類\nがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第９問\n\n属性は炎・冷気・雷・地・毒・風・魔・聖の８種類\nがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nThere are 8 elements: Fire, Cold,\nThunder, Earth, Poison, Wind, Demon, and\nHoly.\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 9,
-  "ja": "{01}第１０問\n\nモンスターからドローできる魔法の個数には上限\nがある\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 245
+  "ja": "第１０問\n\nモンスターからドローできる魔法の個数には上限\nがある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nThere's a limit to how much magic you can\ndraw from a monster.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  }
 ]

@@ -1,62 +1,72 @@
 [
  {
   "id": 0,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第１問\n\n万能薬から万能薬改という薬を作ることができる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 1\n\nA medicine called Panacea+ can be made\nfrom Panaceas.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 1,
-  "ja": "{01}第２問\n\nバトルから逃げるには{05:23}{05:21}を同時に押し続け\nればよい（逃げられないケースもある）\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第２問\n\nバトルから逃げるには{05:23}{05:21}を同時に押し続け\nればよい（逃げられないケースもある）\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 2\n\nTo run from battle, hold down {05:23} and {05:21}\ntogether (some battles can't be\nescaped).\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 2,
-  "ja": "{01}第３問\n\nコマンドアビリティ「かいふく」は、戦闘不能から\nキャラクターを回復させることができる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第３問\n\nコマンドアビリティ「かいふく」は、戦闘不能から\nキャラクターを回復させることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 3\n\nThe command ability \"Recover\" can\nrevive a character from KO.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 3,
-  "ja": "{01}第４問\n\nエスナではステータス変化を、デスペルでは属性\n変化を解除できる\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第４問\n\nエスナではステータス変化を、デスペルでは属性\n変化を解除できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 4\n\nEsuna cures status changes; Dispel\ncures elemental changes.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 4,
-  "ja": "{01}第５問\n\nリジェネ状態のときは、自分がストップ状態で\nあっても一定かんかくでＨＰが回復する\n\n\n　　{0B:20:E6}ＥＳ　　　　　{0B:21:DB}Ｏ",
-  "en": "",
-  "max": 241
+  "ja": "第５問\n\nリジェネ状態のときは、自分がストップ状態で\nあっても一定かんかくでＨＰが回復する\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 5\n\nIn Regen status, HP recovers at regular\nintervals even if you're in Stop status.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 1
  },
  {
   "id": 5,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第６問\n\nカーズ状態になると特殊技が一切発動しなく\nなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 6\n\nIn Curse status, special moves can't be\ntriggered at all.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 6,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第７問\n\nバーサク状態になると、攻撃力は上がるが、「た\nたかう」のみを勝手に行うようになってしまう\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 7\n\nIn Berserk status, attack power rises,\nbut you'll only \"Attack,\" on your own.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 7,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第８問\n\nモルボルの触手から万能薬を作るアビリティが\nある\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 8\n\nThere's an ability that makes Panaceas\nfrom Morbol Tentacles.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 8,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第９問\n\nレビテトの効果は時間で切れてしまう\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 9\n\nLevitate's effect wears off over time.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  },
  {
   "id": 9,
-  "ja": "",
-  "en": "",
-  "max": 241
+  "ja": "第１０問\n\nプロテス状態だと物理ダメージを通常の１／２\nにおさえられる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
+  "en": "Question 10\n\nIn Protect status, physical damage is cut\nto 1/2 of normal.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "max": 254,
+  "answer": 0
  }
 ]
