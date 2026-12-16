@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "{03:30}\n「どうするって……それはそれでいいだろ？」",
-  "en": "{03:30}\n\"What do we do... isn't that fine as it is?\""
+  "en": "{03:30}\n\"What do we do? Isn't it fine as it is?\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:30}\n「ここでやめるのか？\n　Ｇ．Ｆ．をはずしてほしいか？」",
-  "en": "{03:30}\n\"You'll quit here?\n You want your G.F. removed?\""
+  "en": "{03:30}\n\"You want to quit here?\n You want your G.F. removed?\""
  },
  {
   "id": 10,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゼル\n「ホントにそれでいいのかよ！」",
-  "en": "Zell\n\"Are you really okay with that!\""
+  "en": "Zell\n\"Are you really okay with that!?\""
  },
  {
   "id": 14,
@@ -122,12 +122,12 @@
  {
   "id": 24,
   "ja": "ゼル\n「似ている。\n　まませんせい……似ている」",
-  "en": "Zell\n\"She looks like her.\n Mama Teacher... looks like her.\""
+  "en": "Zell\n\"They're alike.\n Mama Teacher... looks just like her.\""
  },
  {
   "id": 25,
   "ja": "アーヴァイン\n「似ている？　ちがうよ」",
-  "en": "Irvine\n\"Looks like her? No.\""
+  "en": "Irvine\n\"Looks like her? No, that's not it.\""
  },
  {
   "id": 26,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:30}\n「……そうだったのか」",
-  "en": "{03:30}\n\"...So that's how it was.\""
+  "en": "{03:30}\n\"...So that's it.\""
  },
  {
   "id": 30,
