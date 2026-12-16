@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "カドワキ先生\n「馬鹿いってるんじゃないよ\n　怪我人に学園長派もマスター派も\n　ないだろ」",
-  "en": "Dr. Kadowaki\n\"Don't talk nonsense.\n The injured aren't Headmaster's\n faction or Master's faction.\""
+  "en": "Dr. Kadowaki\n\"Don't talk nonsense.\n When you're hurt, there's no Headmaster's\n faction or Master's faction.\""
  },
  {
   "id": 10,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ニーダ\n「よぉ、{03:30}」",
-  "en": "Nida\n\"Hey, {03:30}\""
+  "en": "Nida\n\"Hey, {03:30}.\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "ニーダ\n「なっ！　ひでぇなぁ\n　俺だよ、俺」{01}「一緒に、ＳｅｅＤ試験に\n　合格したじゃねぇか」",
-  "en": "Nida\n\"What! That's harsh,\n it's me, me.\"{01}\"We passed the SeeD exam\n together, didn't we.\""
+  "en": "Nida\n\"What! That's harsh.\n It's me, me!\"{01}\"We passed the SeeD exam\n together, didn't we?\""
  },
  {
   "id": 15,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ニーダ\n「ここは、俺に任せとけよ。\n　きっちり敵を引き付けて\n　きっちり守ってやるさ」",
-  "en": "Nida\n\"Leave this to me.\n I'll draw the enemy in good\n and hold the line good.\""
+  "en": "Nida\n\"Leave this to me.\n I'll draw the enemy in, no problem,\n and hold the line, no problem.\""
  },
  {
   "id": 19,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "「今日も、カドワキ先生に\n　お話聞いてもらっちゃった」",
-  "en": "\"Dr. Kadowaki listened\n to me talk again today.\""
+  "en": "\"I got Dr. Kadowaki to listen\n to my problems again today.\""
  },
  {
   "id": 27,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「私たちも、体が資本だからねぇ。\n　いつでも健康に気を使うのはいい事よ」",
-  "en": "\"For us, our bodies are our capital.\n Minding your health is always good.\""
+  "en": "\"Our bodies are our capital, after all.\n Minding your health is always good.\""
  },
  {
   "id": 31,

@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「よぉ、{03:30}」",
-  "en": "Zell\n\"Hey, {03:30}\""
+  "en": "Zell\n\"Hey, {03:30}.\""
  },
  {
   "id": 4,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "セルフィ\n「あっ、ゼルぅ、ねぇ、ねぇ\n　ゼルも学園祭実行委員に……」",
-  "en": "Selphie\n\"Oh, Zell, hey, hey,\n Zell, wanna be on the Festival Committee...\""
+  "en": "Selphie\n\"Oh, Zell, hey, hey,\n wanna be on the Festival Committee too...\""
  },
  {
   "id": 10,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "セルフィ\n「ね？」",
-  "en": "Selphie\n\"Right?\""
+  "en": "Selphie\n\"Okay?\""
  },
  {
   "id": 15,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "「私のことが……」",
-  "en": "\"You are...\""
+  "en": "\"You're...\""
  },
  {
   "id": 27,
   "ja": "「好きにな～る、好きにな～る」",
-  "en": "\"falling for me~, falling for me~\""
+  "en": "\"...falling for me~, falling for me~\""
  },
  {
   "id": 28,
