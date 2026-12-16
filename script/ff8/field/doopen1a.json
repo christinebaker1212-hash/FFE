@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「いてて……\n　足つっちゃったよ……」",
-  "en": "\"Ow ow...\n my leg cramped up...\""
+  "en": "\"Ow ow...\n I got a cramp in my leg...\""
  },
  {
   "id": 4,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「おっかしいなぁ～？\n　いつもの場所でって言ったのに……\n　マイハニーは、どうしたんだろ……」",
-  "en": "\"That's weird~?\n I said at the usual place...\n What happened to my honey...\""
+  "en": "\"That's weird~.\n I told her the usual place...\n What happened to my honey...\""
  },
  {
   "id": 11,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「{0E:20}兵に言われるがままに\n　見張りに立っとる{0E:23}兵も……\n　情けないのぉ」",
-  "en": "\"{0E:23} soldiers standing guard\n just like the {0E:20} soldiers tell 'em...\n How pathetic.\""
+  "en": "\"{0E:23} soldiers standing guard\n just because the {0E:20} soldiers say so...\n How pathetic.\""
  },
  {
   "id": 14,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「もし、{0E:20}が、また攻めてきたら\n　どうするんですかねぇ、おじいさん」",
-  "en": "\"If {0E:20} attacks again,\n what will happen, I wonder, dear?\""
+  "en": "\"If {0E:20} attacks again,\n what will we do, I wonder, dear?\""
  },
  {
   "id": 19,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "「あそこでボケ～っとしとる{0E:23}兵に比べりゃ\n　マシじゃろう……なぁ、ばあさん」",
-  "en": "\"Still better than those {0E:23} soldiers\n standing there in a daze... eh, dear.\""
+  "en": "\"Still better than those {0E:23} soldiers\n standing there in a daze... eh, dear?\""
  },
  {
   "id": 22,
@@ -137,42 +137,42 @@
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことバラムのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことトラビアのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことセントラのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことドールのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことエスタのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game, shall we.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 35,

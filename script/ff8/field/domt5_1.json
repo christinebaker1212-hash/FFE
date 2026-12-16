@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "「きさま……ここが関係者以外\n　立入禁止とわかっていて……！？」\nあぁ……やる気で来た\n知らなかったんだ……",
-  "en": "\"You... knowing this place is off-limits\n to unauthorized personnel...!?\"\nYeah... I came looking for a fight\nI didn't know..."
+  "en": "\"You... you know this area is off-limits\n to unauthorized personnel, yet...!?\"\nYeah... I came looking for a fight\nI didn't know..."
  },
  {
   "id": 1,
   "ja": "「なら、いいんだ。\n　子供は家に帰りな」{01}「しっかし……{0E:23}兵の野郎\n　ちゃんと警備してんのか？」",
-  "en": "\"Then it's fine.\n Kids should go home.\"{01}\"Man... are those {0E:23} soldiers\n even guarding the place properly?\""
+  "en": "\"Then that's all right.\n Kids should go home.\"{01}\"Man... are those {0E:23} soldiers\n even guarding the place properly?\""
  },
  {
   "id": 2,
   "ja": "「おぉ、上等だ！」",
-  "en": "\"Oh, that's just fine!\""
+  "en": "\"Oh, bring it on!\""
  },
  {
   "id": 3,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「うう……う……{09:60}\n　なんで、うちの部隊には\n　こんなポンコツばっかり……」",
-  "en": "\"Ugh... ugh...{09:60}\n why does our unit only get\n junk like this...\""
+  "en": "\"Ugh... ugh...{09:60}\n Why does our unit only get\n junk like this...\""
  },
  {
   "id": 8,

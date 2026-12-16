@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "サイファー\n「ま、俺たちには関係ねえか」",
-  "en": "Seifer\n\"Well, nothing to do with us.\""
+  "en": "Seifer\n\"Well, it's got nothing to do with us.\""
  },
  {
   "id": 7,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "{03:30}\n「……悪いな。\n　そういう話なら、パスだ」",
-  "en": "{03:30}\n\"...Sorry.\n If that's the kind of talk, I'll pass.\""
+  "en": "{03:30}\n\"...Sorry.\n If that's what this is about, I'll pass.\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「なんだよ！\n　オレにも聞かせろよ！」",
-  "en": "Zell\n\"What!\n Let me hear it too!\""
+  "en": "Zell\n\"What the!?\n Let me hear it too!\""
  },
  {
   "id": 16,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "「あれ？　君って、たしか……\n　案内してくれた人だよね～！」",
-  "en": "\"Huh? You, weren't you...\n the one who showed me around~!\""
+  "en": "\"Huh? Hey, you're...\n the one who showed me around~!\""
  },
  {
   "id": 24,
   "ja": "「ありがと～。\n　おかげで少し迷わなくなったよ～」",
-  "en": "\"Thanks~.\n Thanks to you, I got a little less lost~\""
+  "en": "\"Thanks~.\n Thanks to you, I get a little less lost now~\""
  },
  {
   "id": 25,
@@ -167,22 +167,22 @@
  {
   "id": 33,
   "ja": "ゼル\n「まさか……{03:30}\n　この崖を……」",
-  "en": "Zell\n\"Don't tell me... {03:30},\n you're gonna jump down...\""
+  "en": "Zell\n\"Don't tell me... {03:30}...\n this cliff...\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「飛び降りる気じゃ……」\nそのつもりだ\nそんなつもりはない",
-  "en": "Zell\n\"this cliff...\"\nThat's the plan\nI have no such plan"
+  "en": "Zell\n\"you're gonna jump off it...\"\nThat's the plan\nI have no such plan"
  },
  {
   "id": 35,
   "ja": "ゼル\n「本気かよ……！！」",
-  "en": "Zell\n\"Are you serious...!!\""
+  "en": "Zell\n\"Are you serious...!?\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「そう……だよな」",
-  "en": "Zell\n\"Yeah... right.\""
+  "en": "Zell\n\"Yeah... of course not.\""
  },
  {
   "id": 37,

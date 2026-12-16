@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "ゼル\n「いいのかよ、これで！」",
-  "en": "Zell\n\"Is this OK, like this!\""
+  "en": "Zell\n\"Is this really OK!?\""
  },
  {
   "id": 4,
   "ja": "サイファー\n「まだ、おあずけか……」",
-  "en": "Seifer\n\"Still told to wait, huh...\""
+  "en": "Seifer\n\"Still being told to 'stay'...\""
  },
  {
   "id": 5,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "{03:30}\n「あんたとの訓練の成果を\n　試すチャンスだからな」{01}「あんたのおかげで\n　どんな卑怯な相手にも\n　負ける気がしない」",
-  "en": "{03:30}\n\"It's a chance to test what I got\n out of training with you.\"{01}\"Thanks to you,\n I don't feel like I'd lose\n to any dirty opponent.\""
+  "en": "{03:30}\n\"It's a chance to test what I got\n out of training with you.\"{01}\"Thanks to you,\n I don't think I could lose\n to even the dirtiest opponent.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ゼル\n「……なんだよ」{01}「仲がいいんじゃねえか。\n　同類だぜ、あんたたち」",
-  "en": "Zell\n\"...What the?\"{01}\"You guys get along fine.\n You're two of a kind.\""
+  "en": "Zell\n\"...Jeez.\"{01}\"You two get along just fine.\n You're two of a kind.\""
  },
  {
   "id": 19,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "ゼル\n「なんだと！」",
-  "en": "Zell\n\"What'd you say!\""
+  "en": "Zell\n\"What'd you say!?\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "{03:30}\n「それより、サイファー。\n　行くなら、急ごう」",
-  "en": "{03:30}\n\"More importantly, Seifer.\n If we're going, let's hurry.\""
+  "en": "{03:30}\n\"Anyway, Seifer.\n If we're going, let's hurry.\""
  },
  {
   "id": 25,
