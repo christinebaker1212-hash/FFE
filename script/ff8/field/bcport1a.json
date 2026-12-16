@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「こうなると\n　音楽性の違いだからな、\n　音楽性の」",
-  "en": "\"At this point, it's\n musical differences,\n musical.\""
+  "en": "\"At this point, it's\n musical differences, man.\n Musical.\""
  },
  {
   "id": 11,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「でも、俺じゃなくて\n　もっとカッコいいヤツを\n　紹介しろって言うんだよ」",
-  "en": "\"But he says instead of me,\n introduce him to someone\n cooler.\""
+  "en": "\"But he says, not me,\n he wants me to introduce him\n to someone cooler.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「はぁ……。\n　それはそれで、\n　まぁ、いいや」",
-  "en": "\"Sigh...\n That's that,\n whatever.\""
+  "en": "\"Sigh...\n Well, that's\n that, I guess.\""
  },
  {
   "id": 16,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "「散歩係は\n　妹と、一日交代よ」",
-  "en": "\"My little sister and I\n take turns walking it, day by day.\""
+  "en": "\"My little sister and I\n take turns walking it, every other day.\""
  },
  {
   "id": 24,
   "ja": "「でも、このごろ\n　うちの妹ったら\n　散歩をサボってばっかり」",
-  "en": "\"But lately,\n my sister\n keeps skipping her walks.\""
+  "en": "\"But lately,\n my sister\n keeps skipping out on walks.\""
  },
  {
   "id": 25,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "「明日の散歩は、妹に\n　やらせなくっちゃ」",
-  "en": "\"Tomorrow's walk, I'm making\n my sister do it.\""
+  "en": "\"Tomorrow, I'm making\n my sister do the walk.\""
  },
  {
   "id": 28,
@@ -157,22 +157,22 @@
  {
   "id": 31,
   "ja": "「まぁ、あの暴れん坊が\n　あの大変な難関に？」",
-  "en": "\"My, that rascal,\n at that brutal hurdle?\""
+  "en": "\"My, that rascal,\n taking on such a brutal test?\""
  },
  {
   "id": 32,
   "ja": "「大丈夫なのかしら……？\n　ディンさんは、知ってらっしゃるのかしら？」",
-  "en": "\"Will he be all right...?\n I wonder if Mrs. Din knows?\""
+  "en": "\"Will he be all right...?\n And does Mrs. Din know about it?\""
  },
  {
   "id": 33,
   "ja": "「うちの息子が言うには\n　ゼルの合格率は５０％そこそこ\n　だそうですわよ」",
-  "en": "\"According to my son,\n Zell's chance of passing is\n barely 50%\""
+  "en": "\"According to my son,\n Zell's odds of passing are\n barely 50%.\""
  },
  {
   "id": 34,
   "ja": "「テストは、あれでしょう？\n　力だけじゃないんでしょう？」",
-  "en": "\"The test is, you know?\n It's not just about strength, is it?\""
+  "en": "\"That test, you know...\n It's not just about strength, is it?\""
  },
  {
   "id": 35,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "「ディン奥さんは放任主義だから\n　きっと何も言わないだろうけど」",
-  "en": "\"Mrs. Din lets him do as he pleases,\n so she surely won't say anything, but.\""
+  "en": "\"Mrs. Din lets him do as he pleases,\n so I'm sure she won't say a thing, but...\""
  },
  {
   "id": 39,
@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "「まぁ、あの暴れん坊が\n　あの大変な難関に！？」",
-  "en": "\"My, that rascal,\n through that brutal hurdle!?\""
+  "en": "\"My, that rascal,\n passed such a brutal test!?\""
  },
  {
   "id": 43,
   "ja": "「大丈夫なのかしら……？\n　ディンさんは、知ってらっしゃるのかしら？」",
-  "en": "\"Will he be all right...?\n I wonder if Mrs. Din knows?\""
+  "en": "\"Will he be all right...?\n And does Mrs. Din know about it?\""
  },
  {
   "id": 44,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "「テストは、あれでしょう？\n　力だけじゃなかったんでしょう？」",
-  "en": "\"The test was, you know?\n It wasn't just about strength, was it?\""
+  "en": "\"That test, you know...\n It wasn't just about strength, was it?\""
  },
  {
   "id": 46,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "「ディン奥さんは放任主義だから\n　きっと何も言わないだろうけど」",
-  "en": "\"Mrs. Din lets him do as he pleases,\n so she surely won't say anything, but.\""
+  "en": "\"Mrs. Din lets him do as he pleases,\n so I'm sure she won't say a thing, but...\""
  },
  {
   "id": 50,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "「オイラを追いつめるたぁ\n　なかなかやるな！」",
-  "en": "\"Cornerin' me,\n not bad!\""
+  "en": "\"Cornerin' me like this...\n not bad!\""
  },
  {
   "id": 53,
@@ -312,12 +312,12 @@
  {
   "id": 62,
   "ja": "「オイラには\n　オイラの帰りを待っている\n　何匹もの子どもたちが……」",
-  "en": "\"I've got\n lots of little ones\n waitin' for me to come back...\""
+  "en": "\"I've got\n a whole litter of little ones\n waitin' for me to come back...\""
  },
  {
   "id": 63,
   "ja": "{03:30}\n「何匹……？」",
-  "en": "{03:30}\n\"Little ones...?\""
+  "en": "{03:30}\n\"A litter...?\""
  },
  {
   "id": 64,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "「今日はお父さんが帰ってくるからって\n　フンパツしたのに……」",
-  "en": "\"I splurged because his father\n is coming home today...\""
+  "en": "\"And I splurged, too, since his father\n is coming home today...\""
  },
  {
   "id": 76,
@@ -397,7 +397,7 @@
  {
   "id": 79,
   "ja": "ガーデン生徒\n「仕方ないから、自分で自分に\n　長期休暇を与えることにしちゃったよ」",
-  "en": "Garden Student\n\"No choice, so I went and gave\n myself a long vacation.\""
+  "en": "Garden Student\n\"Nothing else to do, so I went and gave\n myself a long vacation.\""
  },
  {
   "id": 80,
@@ -407,7 +407,7 @@
  {
   "id": 81,
   "ja": "「カードくらいなら、つきあってあげるよ」\nはい\nいいえ",
-  "en": "\"Cards, sure, I'll keep you company.\"\nYes\nNo"
+  "en": "\"Cards? Sure, I'll keep you company.\"\nYes\nNo"
  },
  {
   "id": 82,

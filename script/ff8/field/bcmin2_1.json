@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ディンお母さん\n「あら、めずらしい！\n　お友だちも一緒ね？」",
-  "en": "Mother Din\n\"Oh, how rare!\n You brought friends?\""
+  "en": "Mother Din\n\"Oh, that's unusual!\n You brought friends?\""
  },
  {
   "id": 2,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ディンお母さん\n「あら、ゼル。\n　どうしたの？　今日はお休み？」",
-  "en": "Mother Din\n\"Oh, Zell.\n What is it? A day off today?\""
+  "en": "Mother Din\n\"Oh, Zell.\n What's up? Do you have the day off?\""
  },
  {
   "id": 8,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "「うちの暴れん坊は\n　元気でやってる？」",
-  "en": "\"Is my little rascal\n behaving himself?\""
+  "en": "\"Is my little rascal\n doing all right?\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「よ、おばさん！\n　こんちは！」",
-  "en": "Zell\n\"Hey, lady!\n How's it goin'!\""
+  "en": "Zell\n\"Hey, old lady!\n How's it goin'!\""
  },
  {
   "id": 14,
@@ -87,32 +87,32 @@
  {
   "id": 17,
   "ja": "「ここ、バラムでは\n　うちの子が……」{01}「あなたを目標にして\n　暴れ回っているわよ」",
-  "en": "\"Here in Balamb,\n my boy...\"{01}\"is rampaging around\n with you as his goal.\""
+  "en": "\"Here in Balamb,\n my boy...\"{01}\"is running wild,\n trying to be just like you.\""
  },
  {
   "id": 18,
   "ja": "「もうそろそろ、私のこと……」{01}「『おばさん』なんて呼ぶのが\n　どんなに失礼だってこと\n　気づかないかしらね？」",
-  "en": "\"Haven't you realized by now...\"{01}\"how rude it is\n to call me\n 'lady'?\""
+  "en": "\"Isn't it about time you realized...\"{01}\"just how rude it is\n to call me\n 'old lady'?\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「おばさーん\n　それって、オレのせいなのか？」",
-  "en": "Zell\n\"Laaady,\n so that's my fault?\""
+  "en": "Zell\n\"Old laaady,\n is that my fault?\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「あ、そうか、ごめん。{09:30}\n　おばさん」",
-  "en": "Zell\n\"Oh, right, sorry.{09:30}\n Lady.\""
+  "en": "Zell\n\"Oh, right, sorry.{09:30}\n Old lady.\""
  },
  {
   "id": 21,
   "ja": "「あなたのせいじゃない……\n　って、言い切れないところが\n　辛いわ～、……ふふ」",
-  "en": "\"The painful part is\n I can't quite say it's not\n your fault~... hehe.\""
+  "en": "\"'It's not your fault'...\n I can't quite say that for sure,\n and that hurts~... hehe.\""
  },
  {
   "id": 22,
   "ja": "「ゼ～ル～……\n　もしかして、わざと言ってるの？」",
-  "en": "\"Ze~ll~...\n Are you saying it on purpose?\""
+  "en": "\"Ze~ll~...\n Are you doing that on purpose?\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「ほんっっっっとに、もう！\n　暴れん坊で、手を焼いているのよ」",
-  "en": "\"Honestly, reeeeally!\n He's such a rascal, I'm at my wits' end.\""
+  "en": "\"Hooonestly, I swear!\n He's such a rascal, I'm at my wits' end.\""
  },
  {
   "id": 25,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "「それにしても\n　いつもご迷惑をおかけして\n　本当に申し訳ありません」",
-  "en": "\"Even so,\n I'm always troubling you,\n I'm truly sorry.\""
+  "en": "\"Still,\n I'm always imposing on you.\n I'm truly sorry.\""
  },
  {
   "id": 28,
@@ -152,12 +152,12 @@
  {
   "id": 30,
   "ja": "「傘立ての中に\n　カエルがいるぞ？」",
-  "en": "\"There's a frog\n in the umbrella stand?\""
+  "en": "\"Is that a frog\n in the umbrella stand?\""
  },
  {
   "id": 31,
   "ja": "ゼル\n「ウゲ！　マジかよ！\n　うちの母さん、カエルはダメなのに！」",
-  "en": "Zell\n\"Ugh! Seriously!\n My ma can't stand frogs!\""
+  "en": "Zell\n\"Ugh! Seriously!?\n My ma can't stand frogs!\""
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "ゼル\n「ウゲ！　マジかよ！\n　これ、俺の子供の時の傑作なのに！」",
-  "en": "Zell\n\"Ugh! Seriously!\n That's my masterpiece from when I was a kid!\""
+  "en": "Zell\n\"Ugh! Seriously!?\n That's my masterpiece from when I was a kid!\""
  },
  {
   "id": 35,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "ディンお母さん\n「バラムのために\n　皆さん、ありがとう」",
-  "en": "Mother Din\n\"Thank you, everyone,\n for Balamb's sake.\""
+  "en": "Mother Din\n\"Thank you all,\n for everything you did for Balamb.\""
  },
  {
   "id": 43,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "ディンお母さん\n「なぁに？　帰ってきていきなり……{09:58}\n　……誰も来ていませんよ」",
-  "en": "Mother Din\n\"What? Just got home and right away...{09:58}\n ...No one's come.\""
+  "en": "Mother Din\n\"What? You just got home, and already...{09:58}\n ...No, no one's come by.\""
  },
  {
   "id": 45,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "「なぁに？　カードの腕が上達したの？」\nはい\nいいえ",
-  "en": "\"What? Have your card skills improved?\"\nYes\nNo"
+  "en": "\"What? Has your card game gotten better?\"\nYes\nNo"
  },
  {
   "id": 48,

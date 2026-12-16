@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「ただ、聞きに行っただけなんですよ！？\n　これからバラムをどうするつもりかって」",
-  "en": "\"All he did was go and ask, y'know!?\n What they planned to do with Balamb?\""
+  "en": "\"All he did was go and ask, y'know!?\n Just what they planned to do with Balamb!\""
  },
  {
   "id": 3,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "新弟子\n「{06:22}指揮官{06:27}……ですか？\n　いや、知りませんよ」",
-  "en": "New Apprentice\n\"The {06:22}Commander{06:27}...?\n No, I don't know.\""
+  "en": "New Apprentice\n\"The {06:22}Commander{06:27}...?\n No, no idea.\""
  },
  {
   "id": 7,
@@ -42,17 +42,17 @@
  {
   "id": 8,
   "ja": "新弟子\n「車の後ろって？\n　……ああ、はい、入れますけど？」",
-  "en": "New Apprentice\n\"Behind the car?\n ...Ah, yes, you can get in there, but?\""
+  "en": "New Apprentice\n\"Behind the car?\n ...Uh, yeah, you can get back there. Why?\""
  },
  {
   "id": 9,
   "ja": "「ぐるっとまわって入ればいいんですよ。\n　だけど、何かあるんですか？\n　そんなとこに」",
-  "en": "\"Just go around and get in.\n But is there something\n back there?\""
+  "en": "\"Just go around and in.\n But is there something\n back there?\""
  },
  {
   "id": 10,
   "ja": "ガルバディア兵\n「この街が火の海にならないのは\n　我々{0E:20}の、広ーいふところの\n　おかげだというのを忘れるな」",
-  "en": "Galbadian Soldier\n\"Don't forget, this town isn't a sea of flames\n only thanks to the great generosity\n of us, {0E:20}\""
+  "en": "Galbadian Soldier\n\"Don't forget, the only reason this town\n isn't a sea of flames is the generosity\n of us men of {0E:20}.\""
  },
  {
   "id": 11,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「今、話していたんだが\n　エルオーネっていう女性……」",
-  "en": "\"We were just talking,\n about this woman called Ellone...\""
+  "en": "\"We were just talking\n about this woman called Ellone...\""
  },
  {
   "id": 19,
@@ -107,17 +107,17 @@
  {
   "id": 21,
   "ja": "「いけにえ……か……？{09:50}\n　フゥ、嫌なことを考えちまったよ」",
-  "en": "\"A sacrifice...?{09:50}\n Phew, I thought of something nasty.\""
+  "en": "\"A sacrifice...?{09:50}\n Ugh, what an awful thought.\""
  },
  {
   "id": 22,
   "ja": "「思うんだけど、エルオーネなんて女性は\n　存在しないのよ、きっと」",
-  "en": "\"If you ask me, this woman Ellone\n doesn't exist, I'm sure of it.\""
+  "en": "\"If you ask me, there's no such woman\n as Ellone at all, I'm sure of it.\""
  },
  {
   "id": 23,
   "ja": "「魔女が他国を攻めるための\n　ウソっぱちなのよ」",
-  "en": "\"It's a load of lies so the Witch\n can attack other countries.\""
+  "en": "\"It's just a lie, so the Witch\n has an excuse to attack other countries.\""
  },
  {
   "id": 24,
@@ -132,17 +132,17 @@
  {
   "id": 26,
   "ja": "「……なら\n　彼女がこの街にいないとわかったら\n　危険ってことにならない？」",
-  "en": "\"...Then\n once they find out she's not here,\n won't that mean danger?\""
+  "en": "\"...Then\n once they find out she's not here,\n won't we be in danger?\""
  },
  {
   "id": 27,
   "ja": "「どうしましょう！\n　私、早く{0E:24}に帰らないと！」",
-  "en": "\"What'll I do!\n I have to get back to {0E:24} quick!\""
+  "en": "\"What'll I do!?\n I have to hurry back to {0E:24}!\""
  },
  {
   "id": 28,
   "ja": "「だーかーら！\n　{06:22}指揮官{06:27}なんて知らないってば」",
-  "en": "\"Like I! Keep! Saying!\n I don't know any {06:22}Commander{06:27}\""
+  "en": "\"Like I! Keep! Saying!\n I don't know any {06:22}Commander{06:27}!\""
  },
  {
   "id": 29,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "「……なぁに？　昼寝？{09:50}\n　そうね、その線はあるわね」",
-  "en": "\"...What? A nap?{09:50}\n Right, that's a possibility.\""
+  "en": "\"...What? A nap?{09:50}\n Hmm, that could be it.\""
  },
  {
   "id": 32,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "「……いや、{06:22}指揮官{06:27}どのが魚を持って\n　歩いていったのでな」",
-  "en": "\"...No, it's just the {06:22}Commander{06:27}\n walked off carrying a fish.\""
+  "en": "\"...No, it's just that the {06:22}Commander{06:27}\n walked off carrying a fish.\""
  },
  {
   "id": 37,
@@ -197,12 +197,12 @@
  {
   "id": 39,
   "ja": "「軍人たるもの、１秒の遅れも許されるべきではない！\n　戦場では、１秒の遅れが『生き・死に』をわけるのだ！」",
-  "en": "\"A soldier is allowed not one second's delay!\n In battle, one second divides 'life and death'!\""
+  "en": "\"A soldier must never be even one second late!\n In battle, one second decides 'life or death'!\""
  },
  {
   "id": 40,
   "ja": "「探索犬を追いかけるときも同じである！\n　よそ見はせずに、全力で追いかけるべきなのだ！」",
-  "en": "\"The same goes for chasing a search dog!\n Never look away, chase with all your might!\""
+  "en": "\"The same goes for chasing a search dog!\n Eyes forward, and chase with all your might!\""
  },
  {
   "id": 41,
@@ -222,17 +222,17 @@
  {
   "id": 44,
   "ja": "「話はひとつ。　エルオーネ情報ってやつね。\n　ガルバディア兵なんかに言っても\n　絶対、得にはならないよ」",
-  "en": "\"Just one thing. That Ellone info.\n Telling the Galbadian soldiers\n won't get you anything, no way.\""
+  "en": "\"It's about one thing: Ellone info.\n Telling the Galbadian soldiers\n won't get you a thing, trust me.\""
  },
  {
   "id": 45,
   "ja": "「何か情報あったら、まわしてよ。\n　あいつら、賞金払う気なんかないんだから。\n　こっちに言ってくれたら、必ず払うよ」",
-  "en": "\"If you've got info, pass it to me.\n Those guys won't ever pay any reward.\n Tell me, and I'll pay for sure.\""
+  "en": "\"If you've got info, pass it to me.\n Those guys never mean to pay any reward.\n Tell me, and I'll pay for sure.\""
  },
  {
   "id": 46,
   "ja": "ゼル\n「そんなことより、{06:22}指揮官{06:27}の場所を知らねぇか？\n　{06:23}司令官{06:27}に会うために探してるんだ」",
-  "en": "Zell\n\"Forget that, where's the {06:22}Commander{06:27}?\n We need him to get to the {06:23}Commandant{06:27}\""
+  "en": "Zell\n\"Forget that. Know where the {06:22}Commander{06:27} is?\n We need him to get to the {06:23}Commandant{06:27}.\""
  },
  {
   "id": 47,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "「あんちゃんたち、肝っ玉が小さいネェ。\n　地獄のサタも金次第って言うじゃないか」",
-  "en": "\"You kids sure are timid.\n Money buys even hell's judgment, they say.\""
+  "en": "\"You kids sure are timid.\n Money talks, even in hell, they say.\""
  },
  {
   "id": 50,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "「なんで変えたかっていうとね\n　{06:23}司令官{06:27}さんが、{06:22}指揮官{06:27}を探すために車を出そうとして\n　それにひかれそうになったわけだぁね」",
-  "en": "\"Why'd he change, you ask?\n The {06:23}Commandant{06:27} drove to find the {06:22}Commander{06:27}\n and nearly ran him over, see.\""
+  "en": "\"Why'd he move, you ask?\n The {06:23}Commandant{06:27} drove to find the {06:22}Commander{06:27}\n and nearly ran him over, see.\""
  },
  {
   "id": 53,
@@ -277,12 +277,12 @@
  {
   "id": 55,
   "ja": "「まいどどーも。\n　街の入り口はガッチリ固められているだろ？\n　だが、穴がないとは言い切れない」",
-  "en": "\"Much obliged.\n The town entrance is locked down tight, right?\n But you can't say there's no gap.\""
+  "en": "\"Much obliged.\n The town entrance is locked down tight, right?\n But who's to say there's no hole in it?\""
  },
  {
   "id": 56,
   "ja": "「いやいや、{06:22}指揮官{06:27}が街の外に行ったと\n　言っているわけじゃないよ。\n　子供くらいなら通れる穴があるんじゃないかなってね」",
-  "en": "\"No, no, I'm not saying the {06:22}Commander{06:27}\n went outside town.\n Just that a kid might fit through some gap.\""
+  "en": "\"No, no, I'm not saying the {06:22}Commander{06:27}\n went outside town.\n Just that a kid might squeeze through a hole.\""
  },
  {
   "id": 57,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "「もう一度言うよ。{09:58}\n　街の入り口はガッチリ固められて\n　いるだろう？　だが、穴がないとは言い切れない」",
-  "en": "\"I'll say it once more.{09:58}\n The town entrance is locked down\n tight, right? Still, there may be a gap.\""
+  "en": "\"I'll say it once more.{09:58}\n The town entrance is locked down\n tight, right? But is there really no hole?\""
  },
  {
   "id": 59,
@@ -312,12 +312,12 @@
  {
   "id": 62,
   "ja": "「犬は、人間よりも鼻が敏感なんだ。\n　走り出したら、追いかけてみるといい。\n　あの犬は、{06:22}指揮官{06:27}を探し慣れていると思うよ」",
-  "en": "\"A dog's nose is sharper than a person's.\n When it starts running, try chasing it.\n I bet it's used to finding the {06:22}Commander{06:27}\""
+  "en": "\"A dog's nose is sharper than a person's.\n When it starts running, try chasing it.\n I bet it's used to finding the {06:22}Commander{06:27}.\""
  },
  {
   "id": 63,
   "ja": "「まいどどーも。\n　君って金持ちだねぇ……{09:58}\n　ま、それはさておき」",
-  "en": "\"Much obliged.\n You sure are rich...{09:58}\n Well, that aside.\""
+  "en": "\"Much obliged.\n You sure are rich...{09:58}\n Well, never mind that.\""
  },
  {
   "id": 64,
@@ -332,7 +332,7 @@
  {
   "id": 66,
   "ja": "「もう一度言うよ。\n　ちゃんと聞いていてくれよ？」",
-  "en": "\"I'll say it once more.\n Listen up properly, OK?\""
+  "en": "\"I'll say it once more.\n Listen good this time, OK?\""
  },
  {
   "id": 67,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "「{06:22}指揮官{06:27}はね、実はずっと、駅にいるんだよ。\n　俺もよくあそこで昼寝するからね。\n　そんで、起きたら、{0E:24}だったりするけど」",
-  "en": "\"The {06:22}Commander{06:27}'s at the station, always was.\n I nap there a lot myself, see.\n And sometimes I wake up in {0E:24}\""
+  "en": "\"The {06:22}Commander{06:27}'s at the station, always was.\n I nap there a lot myself, see.\n And sometimes I wake up in {0E:24}.\""
  },
  {
   "id": 69,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "{06:25}『セイム』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Same\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Same\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 86,
@@ -467,7 +467,7 @@
  {
   "id": 93,
   "ja": "ガルバディアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Same\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Same\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 94,

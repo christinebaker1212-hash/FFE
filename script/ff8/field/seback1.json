@@ -252,82 +252,82 @@
  {
   "id": 50,
   "ja": "{06:25}『オープン』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Open\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Open\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 51,
   "ja": "{06:25}『セイム』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Same\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Same\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 52,
   "ja": "{06:25}『プラス』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Plus\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Plus\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 53,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 54,
   "ja": "{06:25}『サドンデス』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 55,
   "ja": "{06:25}『リトライ』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Retry\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Retry\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 56,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 57,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがガルバディアに伝わった",
-  "en": "{06:25}\"Elemental\"{06:27} rule came to Galbadia."
+  "en": "The {06:25}\"Elemental\"{06:27} rule spread to Galbadia."
  },
  {
   "id": 58,
   "ja": "ガルバディアから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Open\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Open\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 59,
   "ja": "ガルバディアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Same\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Same\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 60,
   "ja": "ガルバディアから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Plus\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Plus\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 61,
   "ja": "ガルバディアから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 62,
   "ja": "ガルバディアから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 63,
   "ja": "ガルバディアから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Retry\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Retry\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 64,
   "ja": "ガルバディアから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 65,
   "ja": "ガルバディアから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Elemental\"{06:27} rule died out in Galbadia."
+  "en": "The {06:25}\"Elemental\"{06:27} rule died out in Galbadia."
  },
  {
   "id": 66,

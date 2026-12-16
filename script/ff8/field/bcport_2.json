@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "キスティス\n「しばらく自由行動よ」{01}「お土産を買っていくも良し。\n　反省会をするも良し。\n　まあ、早く帰って休むのが一番ね」",
-  "en": "Quistis\n\"You're free for a while.\"{01}\"Buy some souvenirs if you like.\n Hold a review session if you like.\n Well, going back early to rest is best.\""
+  "en": "Quistis\n\"You're free for a while.\"{01}\"Buy souvenirs, if you like.\n Go over what went wrong, if you like.\n But heading back early to rest is best.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「お疲れさまでした……っと」",
-  "en": "Quistis\n\"Good work out there... and done.\""
+  "en": "Quistis\n\"Good work out there... and that's that.\""
  },
  {
   "id": 5,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "「きれいな海ですね。\n　私の故郷とは違う\n　本当の海が、ここにはありますね」",
-  "en": "\"What a beautiful sea.\n Unlike my hometown,\n here there's a real sea.\""
+  "en": "\"What a beautiful sea.\n Unlike back home,\n you have a real sea here.\""
  },
  {
   "id": 14,
   "ja": "「私の故郷はいつのまにか\n　すっかり油で汚れてしまいまして」",
-  "en": "\"My hometown, before I knew it,\n got completely fouled with oil.\""
+  "en": "\"Before anyone knew it, my hometown\n had been completely fouled with oil.\""
  },
  {
   "id": 15,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「これをどう料理しようか\n　いま、私は悩んでいます」",
-  "en": "\"How to cook it,\n that's what I'm struggling with now.\""
+  "en": "\"How should I cook it?\n That's what I'm agonizing over.\""
  },
  {
   "id": 23,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「たくさんフルーツがのってて\n　クリームもぐるぐるで\n　ピカピカ光ってるのー」",
-  "en": "\"It's got lots of fruit on top,\n and the cream's all swirly,\n and it's all shiny and sparkly.\""
+  "en": "\"It's got lots of fruit on top,\n and the cream's all swirly,\n and it's all shiny and sparkly!\""
  },
  {
   "id": 26,
@@ -152,12 +152,12 @@
  {
   "id": 30,
   "ja": "「お嫁さんみたいな可愛い女の子の\n　喜ぶ顔を見るのもいいですねぇ」",
-  "en": "\"Seeing the happy face of a cute girl\n just like a bride is nice too, isn't it?\""
+  "en": "\"It would be nice to see the happy face\n of a cute girl like that, bride material.\""
  },
  {
   "id": 31,
   "ja": "「そうだ！\n　バッダムフィッシュで\n　ケーキを作ってみようかな？」",
-  "en": "\"I know!\n Maybe I'll try making\n a cake with Baddam Fish?\""
+  "en": "\"I know!\n Why don't I try making\n a cake out of Baddam Fish?\""
  },
  {
   "id": 32,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "{06:25}『リトライ』{06:27}ルールがＦ．Ｈ．に伝わった",
-  "en": "{06:25}\"Retry\"{06:27} rule came to F.H."
+  "en": "The {06:25}\"Retry\"{06:27} rule spread to F.H."
  },
  {
   "id": 50,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "Ｆ．Ｈ．から{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Retry\"{06:27} rule died out in F.H."
+  "en": "The {06:25}\"Retry\"{06:27} rule died out in F.H."
  },
  {
   "id": 58,

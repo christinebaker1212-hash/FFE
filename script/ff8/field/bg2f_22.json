@@ -632,62 +632,62 @@
  {
   "id": 126,
   "ja": "{06:25}『オープン』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Open\"{06:27} rule came to this Garden."
+  "en": "The {06:25}\"Open\"{06:27} rule spread to this Garden."
  },
  {
   "id": 127,
   "ja": "{06:25}『セイム』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Same\"{06:27} rule came to this Garden."
+  "en": "The {06:25}\"Same\"{06:27} rule spread to this Garden."
  },
  {
   "id": 128,
   "ja": "{06:25}『プラス』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Plus\"{06:27} rule came to this Garden."
+  "en": "The {06:25}\"Plus\"{06:27} rule spread to this Garden."
  },
  {
   "id": 129,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule came to this Garden."
+  "en": "{06:25}\"Random Hand\"{06:27} rule spread to this Garden."
  },
  {
   "id": 130,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this Garden."
+  "en": "{06:25}\"Sudden Death\"{06:27} rule spread to this Garden."
  },
  {
   "id": 131,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Retry\"{06:27} rule came to this Garden."
+  "en": "The {06:25}\"Retry\"{06:27} rule spread to this Garden."
  },
  {
   "id": 132,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule came to this Garden."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule spread to this Garden."
  },
  {
   "id": 133,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのガーデンに伝わった",
-  "en": "{06:25}\"Elemental\"{06:27} rule came to this Garden."
+  "en": "The {06:25}\"Elemental\"{06:27} rule spread to this Garden."
  },
  {
   "id": 134,
   "ja": "このガーデンから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Open\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Open\"{06:27} rule died out in this Garden."
  },
  {
   "id": 135,
   "ja": "このガーデンから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Same\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Same\"{06:27} rule died out in this Garden."
  },
  {
   "id": 136,
   "ja": "このガーデンから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Plus\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Plus\"{06:27} rule died out in this Garden."
  },
  {
   "id": 137,
   "ja": "このガーデンから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule died out in this Garden."
  },
  {
   "id": 138,
@@ -697,17 +697,17 @@
  {
   "id": 139,
   "ja": "このガーデンから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Retry\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Retry\"{06:27} rule died out in this Garden."
  },
  {
   "id": 140,
   "ja": "このガーデンから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule died out in this Garden."
  },
  {
   "id": 141,
   "ja": "このガーデンから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Elemental\"{06:27} rule died out in this Garden."
+  "en": "The {06:25}\"Elemental\"{06:27} rule died out in this Garden."
  },
  {
   "id": 142,
