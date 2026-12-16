@@ -1,0 +1,4201 @@
+[
+ {
+  "id": 0,
+  "file": 167,
+  "kind": "name",
+  "ja": "ダミー",
+  "en": "Dummy",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 100,
+  "file": 168,
+  "kind": "name",
+  "ja": "ＧＩＭ５２Ａ",
+  "en": "GIM52A",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 200,
+  "file": 169,
+  "kind": "name",
+  "ja": "プリヌラ",
+  "en": "Prinula",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 300,
+  "file": 170,
+  "kind": "name",
+  "ja": "スラストエイビス",
+  "en": "Thrustaevis",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 301,
+  "file": 170,
+  "kind": "text",
+  "ja": "{03:32}「あ、言い忘れていたけど、」",
+  "en": "{03:32}: \"Oh, I forgot to mention,\""
+ },
+ {
+  "id": 302,
+  "file": 170,
+  "kind": "text",
+  "ja": "「ボクの特殊技『ショット』は、弾を選んでから、」",
+  "en": "\"for my special move 'Shot,' pick your ammo,\""
+ },
+ {
+  "id": 303,
+  "file": 170,
+  "kind": "text",
+  "ja": "「{05:23}で引き金を引いて、ＢＡＮＧ！　ＢＡＮＧ！」",
+  "en": "\"then pull the trigger with {05:23}, BANG! BANG!\""
+ },
+ {
+  "id": 304,
+  "file": 170,
+  "kind": "text",
+  "ja": "「だよ～」",
+  "en": "\"That's it~\""
+ },
+ {
+  "id": 400,
+  "file": 171,
+  "kind": "name",
+  "ja": "ハウリザード",
+  "en": "Howlizard",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 500,
+  "file": 172,
+  "kind": "name",
+  "ja": "ベルヘルメルヘル",
+  "en": "Belhelmelhel",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 501,
+  "file": 172,
+  "kind": "text",
+  "ja": "笑っている",
+  "en": "Laughing"
+ },
+ {
+  "id": 502,
+  "file": 172,
+  "kind": "text",
+  "ja": "怒っている",
+  "en": "Angry"
+ },
+ {
+  "id": 503,
+  "file": 172,
+  "kind": "text",
+  "ja": "ベルヘルメルヘルは笑った！",
+  "en": "Belhelmelhel laughed!"
+ },
+ {
+  "id": 504,
+  "file": 172,
+  "kind": "text",
+  "ja": "ベルヘルメルヘルは怒った！",
+  "en": "Belhelmelhel got angry!"
+ },
+ {
+  "id": 505,
+  "file": 172,
+  "kind": "text",
+  "ja": "ベルヘルメルヘル、怒りの反撃！",
+  "en": "Belhelmelhel's angry counter!"
+ },
+ {
+  "id": 506,
+  "file": 172,
+  "kind": "text",
+  "ja": "ベルヘルメルヘル、笑いの反撃！",
+  "en": "Belhelmelhel's laughing counter!"
+ },
+ {
+  "id": 600,
+  "file": 173,
+  "kind": "name",
+  "ja": "グヘイスアイ",
+  "en": "Gheis Eye",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 700,
+  "file": 174,
+  "kind": "name",
+  "ja": "ＳＡＭ０８Ｇ",
+  "en": "SAM08G",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 800,
+  "file": 175,
+  "kind": "name",
+  "ja": "ＧＩＭ４７Ｎ",
+  "en": "GIM47N",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 900,
+  "file": 176,
+  "kind": "name",
+  "ja": "メズマライズ",
+  "en": "Mesmerize",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 901,
+  "file": 176,
+  "kind": "text",
+  "ja": "ツノが折れ、ふきとんだ！",
+  "en": "Its horn broke and flew off!"
+ },
+ {
+  "id": 902,
+  "file": 176,
+  "kind": "text",
+  "ja": "ツノが折れ、ふきとんだ！",
+  "en": "Its horn broke and flew off!"
+ },
+ {
+  "id": 1000,
+  "file": 177,
+  "kind": "name",
+  "ja": "ブエル",
+  "en": "Buel",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1100,
+  "file": 178,
+  "kind": "name",
+  "ja": "スフィンクス",
+  "en": "Sphinx",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1200,
+  "file": 179,
+  "kind": "name",
+  "ja": "アンドロ",
+  "en": "Andro",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1300,
+  "file": 180,
+  "kind": "name",
+  "ja": "ゴージュシール",
+  "en": "Gorge Seal",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1400,
+  "file": 181,
+  "kind": "name",
+  "ja": "ヘッジヴァイパー",
+  "en": "Hedge Viper",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1401,
+  "file": 181,
+  "kind": "text",
+  "ja": "サイファー「おい、おまえら！　よく聞けよ」",
+  "en": "Seifer: \"Hey, you lot! Listen up\""
+ },
+ {
+  "id": 1402,
+  "file": 181,
+  "kind": "text",
+  "ja": "「経験値は、敵をブッ倒した人間が一番多くもらえる」",
+  "en": "\"Whoever lands the kill gets the most EXP\""
+ },
+ {
+  "id": 1403,
+  "file": 181,
+  "kind": "text",
+  "ja": "「だから、最後の一撃は俺に回せ。いいな？」",
+  "en": "\"So leave the last hit to me. Got it?\""
+ },
+ {
+  "id": 1404,
+  "file": 181,
+  "kind": "text",
+  "ja": "サイファー「おい、おまえら！　よく聞けよ」",
+  "en": "Seifer: \"Hey, you lot! Listen up\""
+ },
+ {
+  "id": 1500,
+  "file": 182,
+  "kind": "name",
+  "ja": "グラット",
+  "en": "Grat",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1600,
+  "file": 183,
+  "kind": "name",
+  "ja": "コカトリス",
+  "en": "Cockatrice",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1700,
+  "file": 184,
+  "kind": "name",
+  "ja": "ケダチク",
+  "en": "Kedachiku",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1800,
+  "file": 185,
+  "kind": "name",
+  "ja": "レッドマウス",
+  "en": "Red Mouse",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1801,
+  "file": 185,
+  "kind": "text",
+  "ja": "{03:33}「{03:30}、おぼえているわね？」",
+  "en": "{03:33}: \"{03:30}, you remember, right?\""
+ },
+ {
+  "id": 1802,
+  "file": 185,
+  "kind": "text",
+  "ja": "「ガンブレードの引き金を引くには、{05:23}を押すのよ」",
+  "en": "\"To pull the gunblade's trigger, press {05:23}\""
+ },
+ {
+  "id": 1803,
+  "file": 185,
+  "kind": "text",
+  "ja": "「斬る時に押せば、与えるダメージを増やせるわ」",
+  "en": "\"Press it as you slash to deal more damage\""
+ },
+ {
+  "id": 1804,
+  "file": 185,
+  "kind": "text",
+  "ja": "{03:33}「{03:30}、おぼえているわね？」",
+  "en": "{03:33}: \"{03:30}, you remember, right?\""
+ },
+ {
+  "id": 1900,
+  "file": 186,
+  "kind": "name",
+  "ja": "ブリッツ",
+  "en": "Blitz",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 1901,
+  "file": 186,
+  "kind": "text",
+  "ja": "ブリッツは、帯電した！",
+  "en": "Blitz became charged!"
+ },
+ {
+  "id": 1902,
+  "file": 186,
+  "kind": "text",
+  "ja": "帯電している",
+  "en": "Charged"
+ },
+ {
+  "id": 2000,
+  "file": 187,
+  "kind": "name",
+  "ja": "フォカロル",
+  "en": "Focalor",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2100,
+  "file": 188,
+  "kind": "name",
+  "ja": "フォカロル",
+  "en": "Focalor",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2200,
+  "file": 189,
+  "kind": "name",
+  "ja": "ゲスパー",
+  "en": "Gesper",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2300,
+  "file": 190,
+  "kind": "name",
+  "ja": "クリープス",
+  "en": "Creeps",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2400,
+  "file": 191,
+  "kind": "name",
+  "ja": "メルトドラゴン",
+  "en": "Melt Dragon",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2500,
+  "file": 192,
+  "kind": "name",
+  "ja": "ブラットソウル",
+  "en": "Brat Soul",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2600,
+  "file": 193,
+  "kind": "name",
+  "ja": "インビンシブル",
+  "en": "Invincible",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2700,
+  "file": 194,
+  "kind": "name",
+  "ja": "エサンスーシ",
+  "en": "Esansouci",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2701,
+  "file": 194,
+  "kind": "text",
+  "ja": "エサンスーシは転んだ！",
+  "en": "Esansouci fell over!"
+ },
+ {
+  "id": 2702,
+  "file": 194,
+  "kind": "text",
+  "ja": "エサンスーシはおき上がった！",
+  "en": "Esansouci got back up!"
+ },
+ {
+  "id": 2800,
+  "file": 195,
+  "kind": "name",
+  "ja": "バイトバグ",
+  "en": "Bite Bug",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2801,
+  "file": 195,
+  "kind": "text",
+  "ja": "{03:33}「{03:30}、おぼえているわね？」",
+  "en": "{03:33}: \"{03:30}, you remember, right?\""
+ },
+ {
+  "id": 2802,
+  "file": 195,
+  "kind": "text",
+  "ja": "「ガンブレードの引き金を引くには、{05:23}を押すのよ」",
+  "en": "\"To pull the gunblade's trigger, press {05:23}\""
+ },
+ {
+  "id": 2803,
+  "file": 195,
+  "kind": "text",
+  "ja": "「斬る時に押せば、与えるダメージを増やせるわ」",
+  "en": "\"Press it as you slash to deal more damage\""
+ },
+ {
+  "id": 2804,
+  "file": 195,
+  "kind": "text",
+  "ja": "「特殊技『連続剣』の時も{05:23}を押す事を忘れないで！」",
+  "en": "\"Use {05:23} for the special move 'Flurry' too!\""
+ },
+ {
+  "id": 2900,
+  "file": 196,
+  "kind": "name",
+  "ja": "ダブルハガー",
+  "en": "Double Hugger",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 2901,
+  "file": 196,
+  "kind": "text",
+  "ja": "通常防御形態",
+  "en": "Normal Defense Form"
+ },
+ {
+  "id": 2902,
+  "file": 196,
+  "kind": "text",
+  "ja": "完全防御形態",
+  "en": "Full Defense Form"
+ },
+ {
+  "id": 2903,
+  "file": 196,
+  "kind": "text",
+  "ja": "魔法防御形態",
+  "en": "Magic Defense Form"
+ },
+ {
+  "id": 2904,
+  "file": 196,
+  "kind": "text",
+  "ja": "物理防御形態",
+  "en": "Physical Defense Form"
+ },
+ {
+  "id": 3000,
+  "file": 197,
+  "kind": "name",
+  "ja": "トライエッジ",
+  "en": "Tri-Edge",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3001,
+  "file": 197,
+  "kind": "text",
+  "ja": "「反撃モード　スタート」",
+  "en": "\"COUNTER MODE  START\""
+ },
+ {
+  "id": 3002,
+  "file": 197,
+  "kind": "text",
+  "ja": "「弱点以外ノ　属性攻撃デ　反撃ヲ　開始スル」",
+  "en": "\"COUNTERATTACK  ON NON-WEAK  ELEMENTS\""
+ },
+ {
+  "id": 3100,
+  "file": 198,
+  "kind": "name",
+  "ja": "グラナトゥム",
+  "en": "Granatum",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3200,
+  "file": 199,
+  "kind": "name",
+  "ja": "ウェンディゴ",
+  "en": "Wendigo",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3300,
+  "file": 200,
+  "kind": "name",
+  "ja": "ゲイラ",
+  "en": "Geyra",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3400,
+  "file": 201,
+  "kind": "name",
+  "ja": "ナムタル・ウトク",
+  "en": "Namtar Utoku",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3401,
+  "file": 201,
+  "kind": "text",
+  "ja": "{03:31}「わわわ、なんだよこれ！」",
+  "en": "{03:31}: \"Wh-wh-whoa, what IS this!\""
+ },
+ {
+  "id": 3402,
+  "file": 201,
+  "kind": "text",
+  "ja": "{03:30}「化け物か……」",
+  "en": "{03:30}: \"A monster...\""
+ },
+ {
+  "id": 3403,
+  "file": 201,
+  "kind": "text",
+  "ja": "{03:35}「キモチわる～い！」",
+  "en": "{03:35}: \"Eww, that's gro~ss!\""
+ },
+ {
+  "id": 3404,
+  "file": 201,
+  "kind": "text",
+  "ja": "{03:31}「わわわ、なんだよこれ！」",
+  "en": "{03:31}: \"Wh-wh-whoa, what IS this!\""
+ },
+ {
+  "id": 3500,
+  "file": 202,
+  "kind": "name",
+  "ja": "ワイルドフック",
+  "en": "Wild Hook",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3600,
+  "file": 203,
+  "kind": "name",
+  "ja": "トライフェイス",
+  "en": "Tri-Face",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3700,
+  "file": 204,
+  "kind": "name",
+  "ja": "グランデアーロ",
+  "en": "Grandearo",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3800,
+  "file": 205,
+  "kind": "name",
+  "ja": "コキュートス",
+  "en": "Cocytus",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 3801,
+  "file": 205,
+  "kind": "text",
+  "ja": "「サア、オレニ　魔法ヤ　物理攻撃ヲ　シカケテコイ」",
+  "en": "\"NOW, HIT ME  WITH MAGIC  OR PHYSICALS\""
+ },
+ {
+  "id": 3802,
+  "file": 205,
+  "kind": "text",
+  "ja": "「イタイ目ニ　アワセテ　ヤルゼ！」",
+  "en": "\"I'LL MAKE YOU  REGRET IT!\""
+ },
+ {
+  "id": 3900,
+  "file": 206,
+  "kind": "name",
+  "ja": "ゴーマニ",
+  "en": "Gomani",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4000,
+  "file": 207,
+  "kind": "name",
+  "ja": "ドロマニ",
+  "en": "Doromani",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4100,
+  "file": 208,
+  "kind": "name",
+  "ja": "ドラゴンイゾルデ",
+  "en": "Dragon Isolde",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4200,
+  "file": 209,
+  "kind": "name",
+  "ja": "ライフフォビドン",
+  "en": "Life Forbidden",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4300,
+  "file": 210,
+  "kind": "name",
+  "ja": "ボム",
+  "en": "Bomb",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4301,
+  "file": 210,
+  "kind": "text",
+  "ja": "{03:33}「ボム……、炎属性のモンスターね」",
+  "en": "{03:33}: \"Bomb... a Fire-element monster\""
+ },
+ {
+  "id": 4302,
+  "file": 210,
+  "kind": "text",
+  "ja": "「炎属性のモンスターには、冷気属性の攻撃が有効よ」",
+  "en": "\"Cold-element attacks work on Fire monsters\""
+ },
+ {
+  "id": 4303,
+  "file": 210,
+  "kind": "text",
+  "ja": "「モンスターの弱点は、こまめにライブラでチェックして」",
+  "en": "\"Check monsters' weak points often with Libra\""
+ },
+ {
+  "id": 4304,
+  "file": 210,
+  "kind": "text",
+  "ja": "{03:33}「ボム……、炎属性のモンスターね」",
+  "en": "{03:33}: \"Bomb... a Fire-element monster\""
+ },
+ {
+  "id": 4400,
+  "file": 211,
+  "kind": "name",
+  "ja": "アビスウォーム",
+  "en": "Abyss Worm",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4500,
+  "file": 212,
+  "kind": "name",
+  "ja": "オチュー",
+  "en": "Ochu",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4600,
+  "file": 213,
+  "kind": "name",
+  "ja": "アダマンタイマイ",
+  "en": "Adamantoise",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4700,
+  "file": 214,
+  "kind": "name",
+  "ja": "キマイラブレイン",
+  "en": "Chimera Brain",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4800,
+  "file": 215,
+  "kind": "name",
+  "ja": "モルボル",
+  "en": "Morbol",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 4900,
+  "file": 216,
+  "kind": "name",
+  "ja": "鉄巨人",
+  "en": "Iron Giant",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5000,
+  "file": 217,
+  "kind": "name",
+  "ja": "ベヒーモス",
+  "en": "Behemoth",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5100,
+  "file": 218,
+  "kind": "name",
+  "ja": "アルケオダイノス",
+  "en": "Archeodinos",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5101,
+  "file": 218,
+  "kind": "text",
+  "ja": "{03:33}「アルケオダイノス！！」",
+  "en": "{03:33}: \"Archeodinos!!\""
+ },
+ {
+  "id": 5102,
+  "file": 218,
+  "kind": "text",
+  "ja": "「{03:30}、気をつけて！　手強いモンスターよ！」",
+  "en": "\"{03:30}, be careful! It's a tough monster!\""
+ },
+ {
+  "id": 5103,
+  "file": 218,
+  "kind": "text",
+  "ja": "「勝てそうもない相手からは、逃げる事も大切よ！」",
+  "en": "\"Know when to run from foes you can't beat!\""
+ },
+ {
+  "id": 5104,
+  "file": 218,
+  "kind": "text",
+  "ja": "{03:33}「アルケオダイノス！！」",
+  "en": "{03:33}: \"Archeodinos!!\""
+ },
+ {
+  "id": 5200,
+  "file": 219,
+  "kind": "name",
+  "ja": "ルブルムドラゴン",
+  "en": "Rubrum Dragon",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5300,
+  "file": 220,
+  "kind": "name",
+  "ja": "グレンデル",
+  "en": "Grendel",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5400,
+  "file": 221,
+  "kind": "name",
+  "ja": "バイセージ",
+  "en": "Bysage",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5500,
+  "file": 222,
+  "kind": "name",
+  "ja": "サボテンダー",
+  "en": "Sabotender",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5501,
+  "file": 222,
+  "kind": "text",
+  "ja": "逃げ出した……",
+  "en": "It ran away..."
+ },
+ {
+  "id": 5502,
+  "file": 222,
+  "kind": "text",
+  "ja": "逃げ出した……",
+  "en": "It ran away..."
+ },
+ {
+  "id": 5600,
+  "file": 223,
+  "kind": "name",
+  "ja": "トンベリ",
+  "en": "Tonberry",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5601,
+  "file": 223,
+  "kind": "text",
+  "ja": "トンベリは、転んだ……",
+  "en": "The Tonberry fell over..."
+ },
+ {
+  "id": 5602,
+  "file": 223,
+  "kind": "text",
+  "ja": "トンベリは、転んだ……",
+  "en": "The Tonberry fell over..."
+ },
+ {
+  "id": 5700,
+  "file": 224,
+  "kind": "name",
+  "ja": "クアール",
+  "en": "Coeurl",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5800,
+  "file": 225,
+  "kind": "name",
+  "ja": "フンゴオンゴ",
+  "en": "Fungo-Ongo",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 5900,
+  "file": 226,
+  "kind": "name",
+  "ja": "ガルキマセラ",
+  "en": "Galchimacera",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6000,
+  "file": 227,
+  "kind": "name",
+  "ja": "コヨコヨ",
+  "en": "Koyo Koyo",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6001,
+  "file": 227,
+  "kind": "text",
+  "ja": "「エリクサー、ちょうだい！」",
+  "en": "\"Elixir, gimme!\""
+ },
+ {
+  "id": 6002,
+  "file": 227,
+  "kind": "text",
+  "ja": "「エリクサー、もっとちょうだい！」",
+  "en": "\"Elixir, gimme more!\""
+ },
+ {
+  "id": 6003,
+  "file": 227,
+  "kind": "text",
+  "ja": "「ありがとう！」",
+  "en": "\"Thank you!\""
+ },
+ {
+  "id": 6004,
+  "file": 227,
+  "kind": "text",
+  "ja": "「ああああぁぁぁぁぁ……」",
+  "en": "\"Aaaaaahhhhhh...\""
+ },
+ {
+  "id": 6100,
+  "file": 228,
+  "kind": "name",
+  "ja": "イフリート",
+  "en": "Ifrit",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6101,
+  "file": 228,
+  "kind": "text",
+  "ja": "{03:30}「炎属性の魔法が効かない！？」",
+  "en": "{03:30}: \"Fire-element magic doesn't work!?\""
+ },
+ {
+  "id": 6102,
+  "file": 228,
+  "kind": "text",
+  "ja": "{03:33}「やはり炎属性の魔法は効かないわね」",
+  "en": "{03:33}: \"Just as I thought, Fire magic won't work\""
+ },
+ {
+  "id": 6103,
+  "file": 228,
+  "kind": "text",
+  "ja": "「ふむ、人間にしては、なかなかやるな」",
+  "en": "\"Hmph, not bad at all, for humans\""
+ },
+ {
+  "id": 6104,
+  "file": 228,
+  "kind": "text",
+  "ja": "「こやつ、{0C:61}をしたがえておるのか！？」",
+  "en": "\"This one... commands {0C:61}!?\""
+ },
+ {
+  "id": 6105,
+  "file": 228,
+  "kind": "text",
+  "ja": "「このワレが、人間ごときに負けるとはな」",
+  "en": "\"That I should lose to mere humans...\""
+ },
+ {
+  "id": 6106,
+  "file": 228,
+  "kind": "text",
+  "ja": "「ぬぅ、{0C:61}が相手では分が悪かったか」",
+  "en": "\"Nngh, against {0C:61}, the odds were against me\""
+ },
+ {
+  "id": 6107,
+  "file": 228,
+  "kind": "text",
+  "ja": "「よかろう。ワレの力をおまえたちにかしてやろう」",
+  "en": "\"Very well. I shall lend you my power\""
+ },
+ {
+  "id": 6108,
+  "file": 228,
+  "kind": "text",
+  "ja": "「こしゃくな人間どもめ！」",
+  "en": "\"Insolent humans!\""
+ },
+ {
+  "id": 6200,
+  "file": 229,
+  "kind": "name",
+  "ja": "ミノタウロス",
+  "en": "Minotaur",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6201,
+  "file": 229,
+  "kind": "text",
+  "ja": "ミノタウロス「弟よ、あとは頼む……」",
+  "en": "Minotaur: \"Brother, the rest is up to you...\""
+ },
+ {
+  "id": 6202,
+  "file": 229,
+  "kind": "text",
+  "ja": "ミノタウロス「我々兄弟が、負けるとはな」",
+  "en": "Minotaur: \"To think we brothers would lose\""
+ },
+ {
+  "id": 6203,
+  "file": 229,
+  "kind": "text",
+  "ja": "ミノタウロス「強きものたちよ、」",
+  "en": "Minotaur: \"O strong ones,\""
+ },
+ {
+  "id": 6204,
+  "file": 229,
+  "kind": "text",
+  "ja": "ミノタウロス「我々を、仲間にしてもらえないか？」",
+  "en": "Minotaur: \"Will you take us as companions?\""
+ },
+ {
+  "id": 6300,
+  "file": 230,
+  "kind": "name",
+  "ja": "セクレト",
+  "en": "Sacred",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6301,
+  "file": 230,
+  "kind": "text",
+  "ja": "セクレト「こいつら、強いぜ！」",
+  "en": "Sacred: \"These guys are strong!\""
+ },
+ {
+  "id": 6302,
+  "file": 230,
+  "kind": "text",
+  "ja": "セクレト「アニキ、やられちまったよ……」",
+  "en": "Sacred: \"Big bro, they got me...\""
+ },
+ {
+  "id": 6303,
+  "file": 230,
+  "kind": "text",
+  "ja": "セクレト「おれたち兄弟が、負けちまうとは……」",
+  "en": "Sacred: \"To think us brothers'd lose...\""
+ },
+ {
+  "id": 6304,
+  "file": 230,
+  "kind": "text",
+  "ja": "セクレト「しゃあねぇな。あんたらについて行くよ」",
+  "en": "Sacred: \"Can't be helped. We'll follow ya\""
+ },
+ {
+  "id": 6400,
+  "file": 231,
+  "kind": "name",
+  "ja": "コマンドリーダー",
+  "en": "Command Leader",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6401,
+  "file": 231,
+  "kind": "text",
+  "ja": "「これ以上キサマらの好きにはさせんぞ！」",
+  "en": "\"I won't let you do as you please any longer!\""
+ },
+ {
+  "id": 6402,
+  "file": 231,
+  "kind": "text",
+  "ja": "「クッ、よくもオレの部下を！！」",
+  "en": "\"Ngh, how dare you do that to my men!!\""
+ },
+ {
+  "id": 6403,
+  "file": 231,
+  "kind": "text",
+  "ja": "「こいつら、ガーデンのヤツラなのか？」",
+  "en": "\"Are these guys from the Garden?\""
+ },
+ {
+  "id": 6404,
+  "file": 231,
+  "kind": "text",
+  "ja": "「弱ったヤツをねらうんだ！」",
+  "en": "\"Go for the weak ones!\""
+ },
+ {
+  "id": 6405,
+  "file": 231,
+  "kind": "text",
+  "ja": "「魔法で、たたきのめせ！」",
+  "en": "\"Crush them with magic!\""
+ },
+ {
+  "id": 6406,
+  "file": 231,
+  "kind": "text",
+  "ja": "「これ以上キサマらの好きにはさせんぞ！」",
+  "en": "\"I won't let you do as you please any longer!\""
+ },
+ {
+  "id": 6500,
+  "file": 232,
+  "kind": "name",
+  "ja": "ケルベロス",
+  "en": "Cerberus",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6501,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:30}「ＧガーデンもＧ．Ｆ．を使うのか？」",
+  "en": "{03:30}: \"G Garden uses G.F. too?\""
+ },
+ {
+  "id": 6502,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:33}「ＧガーデンはＧ．Ｆ．使わないはずよ」",
+  "en": "{03:33}: \"G Garden shouldn't use G.F.\""
+ },
+ {
+  "id": 6503,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:31}「Ｇ．Ｆ．使えるのかよ、ここのヤツら」",
+  "en": "{03:31}: \"These guys can use G.F.?\""
+ },
+ {
+  "id": 6504,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:35}「これ、ジーエフ～？」",
+  "en": "{03:35}: \"Is this a Gee-Eff~?\""
+ },
+ {
+  "id": 6505,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:32}「こんなのいなかったのにな～」",
+  "en": "{03:32}: \"This thing wasn't here before~\""
+ },
+ {
+  "id": 6506,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:34}「これ、もしかしてＧ．Ｆ．？」",
+  "en": "{03:34}: \"Is this... a G.F.?\""
+ },
+ {
+  "id": 6507,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:30}「まあいいか……オレたちがもらうさ」",
+  "en": "{03:30}: \"Whatever... We'll take it\""
+ },
+ {
+  "id": 6508,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:33}「わたしたちでもらってしまいましょ！」",
+  "en": "{03:33}: \"Let's just take it for ourselves!\""
+ },
+ {
+  "id": 6509,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:31}「オレたちでいただいちまおうぜ！」",
+  "en": "{03:31}: \"Let's grab it for ourselves!\""
+ },
+ {
+  "id": 6510,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:35}「あたしたちでいっただき～！」",
+  "en": "{03:35}: \"It's ours for the takin'~!\""
+ },
+ {
+  "id": 6511,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:32}「このぶんじゃ誰も使ってないな～」",
+  "en": "{03:32}: \"Looks like nobody's using it~\""
+ },
+ {
+  "id": 6512,
+  "file": 232,
+  "kind": "text",
+  "ja": "{03:34}「Ｇ．Ｆ．さん、わたしたちに力を！」",
+  "en": "{03:34}: \"Mr. G.F., lend us your power!\""
+ },
+ {
+  "id": 6513,
+  "file": 232,
+  "kind": "text",
+  "ja": "ケルベロス「……自信タップリダナ」",
+  "en": "Cerberus: \"...YOU ARE CONFIDENT\""
+ },
+ {
+  "id": 6514,
+  "file": 232,
+  "kind": "text",
+  "ja": "ケルベロス「ハタシテ……ドウカナ？」",
+  "en": "Cerberus: \"BUT... ARE YOU ABLE?\""
+ },
+ {
+  "id": 6515,
+  "file": 232,
+  "kind": "text",
+  "ja": "ケルベロス「サア……モット『力』ヲ・ミセロ！」",
+  "en": "Cerberus: \"NOW... SHOW ME MORE 'POWER'!\""
+ },
+ {
+  "id": 6516,
+  "file": 232,
+  "kind": "text",
+  "ja": "ケルベロス「ソノ『力』……ミセテモラッタ」",
+  "en": "Cerberus: \"THAT 'POWER'... I HAVE SEEN IT\""
+ },
+ {
+  "id": 6600,
+  "file": 233,
+  "kind": "name",
+  "ja": "ディアボロス",
+  "en": "Diablos",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6601,
+  "file": 233,
+  "kind": "text",
+  "ja": "「ワレの眠りをさまたげる者は、誰だ？」",
+  "en": "\"Who is it that disturbs my sleep?\""
+ },
+ {
+  "id": 6602,
+  "file": 233,
+  "kind": "text",
+  "ja": "「ながき眠りで、我が力もおとろえたか……」",
+  "en": "\"Has my power waned in my long slumber...\""
+ },
+ {
+  "id": 6700,
+  "file": 234,
+  "kind": "name",
+  "ja": "バハムート",
+  "en": "Bahamut",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6701,
+  "file": 234,
+  "kind": "text",
+  "ja": "「我が名は……バハムート」",
+  "en": "\"My name is... Bahamut\""
+ },
+ {
+  "id": 6702,
+  "file": 234,
+  "kind": "text",
+  "ja": "{03:30}「偉大なるＧ．Ｆ．……バハムート」",
+  "en": "{03:30}: \"The mighty G.F.... Bahamut\""
+ },
+ {
+  "id": 6703,
+  "file": 234,
+  "kind": "text",
+  "ja": "{03:31}「偉大なるＧ．Ｆ．……バハムート」",
+  "en": "{03:31}: \"The mighty G.F.... Bahamut\""
+ },
+ {
+  "id": 6704,
+  "file": 234,
+  "kind": "text",
+  "ja": "{03:33}「偉大なるＧ．Ｆ．……バハムート」",
+  "en": "{03:33}: \"The mighty G.F.... Bahamut\""
+ },
+ {
+  "id": 6705,
+  "file": 234,
+  "kind": "text",
+  "ja": "{03:35}「偉大なるＧ．Ｆ．……バハムート」",
+  "en": "{03:35}: \"The mighty G.F.... Bahamut\""
+ },
+ {
+  "id": 6706,
+  "file": 234,
+  "kind": "text",
+  "ja": "{03:32}「偉大なるＧ．Ｆ．……バハムート」",
+  "en": "{03:32}: \"The mighty G.F.... Bahamut\""
+ },
+ {
+  "id": 6707,
+  "file": 234,
+  "kind": "text",
+  "ja": "{03:34}「偉大なるＧ．Ｆ．……バハムート」",
+  "en": "{03:34}: \"The mighty G.F.... Bahamut\""
+ },
+ {
+  "id": 6708,
+  "file": 234,
+  "kind": "text",
+  "ja": "バハムート「……Ｇ．Ｆ．とは我らのことか」",
+  "en": "Bahamut: \"...So 'G.F.' means us\""
+ },
+ {
+  "id": 6709,
+  "file": 234,
+  "kind": "text",
+  "ja": "バハムート「我らを力として使うとは……」",
+  "en": "Bahamut: \"To use us as power...\""
+ },
+ {
+  "id": 6710,
+  "file": 234,
+  "kind": "text",
+  "ja": "バハムート「……恐るるべきは人間どもよ」",
+  "en": "Bahamut: \"...Humans are what is to be feared\""
+ },
+ {
+  "id": 6711,
+  "file": 234,
+  "kind": "text",
+  "ja": "バハムート「戦いに……こたえは見えたか？」",
+  "en": "Bahamut: \"In battle... found your answer?\""
+ },
+ {
+  "id": 6712,
+  "file": 234,
+  "kind": "text",
+  "ja": "「我が名は……バハムート」",
+  "en": "\"My name is... Bahamut\""
+ },
+ {
+  "id": 6800,
+  "file": 235,
+  "kind": "name",
+  "ja": "セルト・ヒサーリ",
+  "en": "Selt Hisari",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6801,
+  "file": 235,
+  "kind": "text",
+  "ja": "ノーグ「ブジュルルル……」",
+  "en": "Norg: \"Bjurrrrl...\""
+ },
+ {
+  "id": 6802,
+  "file": 235,
+  "kind": "text",
+  "ja": "ノーグ「あお、きいろ、あか」",
+  "en": "Norg: \"Blue, yella', red\""
+ },
+ {
+  "id": 6803,
+  "file": 235,
+  "kind": "text",
+  "ja": "ノーグ「あかい・いろになれば・魔法が・たくさん！」",
+  "en": "Norg: \"Turn. Red. Lotsa. Magic!\""
+ },
+ {
+  "id": 6804,
+  "file": 235,
+  "kind": "text",
+  "ja": "ノーグ「殴られて・いろが・変わらない・かぎり、」",
+  "en": "Norg: \"Long as. Hits. Don't. Change colo',\""
+ },
+ {
+  "id": 6805,
+  "file": 235,
+  "kind": "text",
+  "ja": "ノーグ「魔法で・ＳｅｅＤを・たたきのめす！」",
+  "en": "Norg: \"Magic. Smash. SeeD!\""
+ },
+ {
+  "id": 6806,
+  "file": 235,
+  "kind": "text",
+  "ja": "ノーグ「ブジュルルル……」",
+  "en": "Norg: \"Bjurrrrl...\""
+ },
+ {
+  "id": 6900,
+  "file": 236,
+  "kind": "name",
+  "ja": "事務員",
+  "en": "Clerk",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 6901,
+  "file": 236,
+  "kind": "text",
+  "ja": "「モンスターよ、こいつらを襲え！」",
+  "en": "\"Monsters, attack them!\""
+ },
+ {
+  "id": 6902,
+  "file": 236,
+  "kind": "text",
+  "ja": "「ノーグさまこそが、ガーデンの支配者なのだ！」",
+  "en": "\"Lord Norg alone rules the Garden!\""
+ },
+ {
+  "id": 6903,
+  "file": 236,
+  "kind": "text",
+  "ja": "「行け、モンスターたちよ！」",
+  "en": "\"Go, monsters!\""
+ },
+ {
+  "id": 6904,
+  "file": 236,
+  "kind": "text",
+  "ja": "「足止めさせてもらうぞ」",
+  "en": "\"I'll be holding you here\""
+ },
+ {
+  "id": 6905,
+  "file": 236,
+  "kind": "text",
+  "ja": "「このガーデンは、ノーグさまのものだ！」",
+  "en": "\"This Garden belongs to Lord Norg!\""
+ },
+ {
+  "id": 6906,
+  "file": 236,
+  "kind": "text",
+  "ja": "「ここにもＳｅｅＤがいたか！」",
+  "en": "\"SeeD here too!\""
+ },
+ {
+  "id": 6907,
+  "file": 236,
+  "kind": "text",
+  "ja": "「キサマら、学園長に味方しているな！？」",
+  "en": "\"You side with the Headmaster, don't you!?\""
+ },
+ {
+  "id": 6908,
+  "file": 236,
+  "kind": "text",
+  "ja": "「ノーグさまにさからう者は、ゆるさん！」",
+  "en": "\"I won't forgive anyone who defies Lord Norg!\""
+ },
+ {
+  "id": 6909,
+  "file": 236,
+  "kind": "text",
+  "ja": "「このモンスターに、やられてしまうがいい！」",
+  "en": "\"Go on, let this monster finish you!\""
+ },
+ {
+  "id": 6910,
+  "file": 236,
+  "kind": "text",
+  "ja": "「モンスターよ、こいつらを襲え！」",
+  "en": "\"Monsters, attack them!\""
+ },
+ {
+  "id": 7000,
+  "file": 237,
+  "kind": "name",
+  "ja": "オーディン",
+  "en": "Odin",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7001,
+  "file": 237,
+  "kind": "text",
+  "ja": "オーディン「見事なり、か弱き人間たちよ！」",
+  "en": "Odin: \"Well done, frail humans!\""
+ },
+ {
+  "id": 7002,
+  "file": 237,
+  "kind": "text",
+  "ja": "オーディン「我が剣を、おぬしたちにささげよう」",
+  "en": "Odin: \"I offer my sword unto thee\""
+ },
+ {
+  "id": 7003,
+  "file": 237,
+  "kind": "text",
+  "ja": "オーディン「おぬしたちが、我が助けをもとめる時、」",
+  "en": "Odin: \"When thou seekest my aid,\""
+ },
+ {
+  "id": 7004,
+  "file": 237,
+  "kind": "text",
+  "ja": "オーディン「我はいでて、おぬしたちを助けるであろう」",
+  "en": "Odin: \"I shall appear, and aid thee\""
+ },
+ {
+  "id": 7005,
+  "file": 237,
+  "kind": "text",
+  "ja": "オーディン「おぬしらの命運はつきたり・・・」",
+  "en": "Odin: \"Thy fate is sealed...\""
+ },
+ {
+  "id": 7006,
+  "file": 237,
+  "kind": "text",
+  "ja": "オーディン「我が刃のつゆとなつがよい！！」",
+  "en": "Odin: \"Become dew upon my blade!!\""
+ },
+ {
+  "id": 7100,
+  "file": 238,
+  "kind": "name",
+  "ja": "ガルバディア兵",
+  "en": "Galbadian Soldier",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7101,
+  "file": 238,
+  "kind": "text",
+  "ja": "「こいつらがドールの援軍だというのか？」",
+  "en": "\"These are Dollet's reinforcements?\""
+ },
+ {
+  "id": 7102,
+  "file": 238,
+  "kind": "text",
+  "ja": "「まだガキってかんじだぜ」",
+  "en": "\"They look like kids\""
+ },
+ {
+  "id": 7103,
+  "file": 238,
+  "kind": "text",
+  "ja": "「でも、ガーデンからきた精鋭なんだろ？」",
+  "en": "\"But they're elites from the Garden, right?\""
+ },
+ {
+  "id": 7104,
+  "file": 238,
+  "kind": "text",
+  "ja": "「ＳｅｅＤとかいう特殊部隊か？」",
+  "en": "\"That special force called SeeD?\""
+ },
+ {
+  "id": 7105,
+  "file": 238,
+  "kind": "text",
+  "ja": "「あちちちちちちちちちちちち」",
+  "en": "\"Ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow\""
+ },
+ {
+  "id": 7106,
+  "file": 238,
+  "kind": "text",
+  "ja": "「こいつらがドールの援軍だというのか？」",
+  "en": "\"These are Dollet's reinforcements?\""
+ },
+ {
+  "id": 7200,
+  "file": 239,
+  "kind": "name",
+  "ja": "エリート兵",
+  "en": "Elite Soldier",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7201,
+  "file": 239,
+  "kind": "text",
+  "ja": "「逃がしはせんぞ！」",
+  "en": "\"You won't get away!\""
+ },
+ {
+  "id": 7202,
+  "file": 239,
+  "kind": "text",
+  "ja": "隊長「くそ～、あの程度でオーバーヒートするとは！」",
+  "en": "Captain: \"Damn~, overheating over that!\""
+ },
+ {
+  "id": 7203,
+  "file": 239,
+  "kind": "text",
+  "ja": "部下２「隊長ぉ～、どうするんですかぁ～」",
+  "en": "Soldier 2: \"Captaaain~, what do we doooo~\""
+ },
+ {
+  "id": 7204,
+  "file": 239,
+  "kind": "text",
+  "ja": "部下１「あのままじゃ、動きませんよ」",
+  "en": "Soldier 1: \"It won't move like this, sir\""
+ },
+ {
+  "id": 7205,
+  "file": 239,
+  "kind": "text",
+  "ja": "隊長「ええい、こいつらを倒してから修理するんだ！」",
+  "en": "Captain: \"Argh, beat these guys, then fix it!\""
+ },
+ {
+  "id": 7206,
+  "file": 239,
+  "kind": "text",
+  "ja": "「あちちちちちちちちちちちち」",
+  "en": "\"Ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow\""
+ },
+ {
+  "id": 7300,
+  "file": 240,
+  "kind": "name",
+  "ja": "ウェッジ",
+  "en": "Wedge",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7301,
+  "file": 240,
+  "kind": "text",
+  "ja": "ビッグス「くそっ。こいつら、てごわいぞ」",
+  "en": "Biggs: \"Damn. These guys are tough\""
+ },
+ {
+  "id": 7302,
+  "file": 240,
+  "kind": "text",
+  "ja": "ウェッジ「わわわわわ～っ！」",
+  "en": "Wedge: \"Waaaaaah~!\""
+ },
+ {
+  "id": 7303,
+  "file": 240,
+  "kind": "text",
+  "ja": "ウェッジ「少佐どの」",
+  "en": "Wedge: \"Major, sir\""
+ },
+ {
+  "id": 7304,
+  "file": 240,
+  "kind": "text",
+  "ja": "ウェッジ「アンテナの調整は完了されたですか？」",
+  "en": "Wedge: \"Antenna adjustment done, sir?\""
+ },
+ {
+  "id": 7305,
+  "file": 240,
+  "kind": "text",
+  "ja": "ウェッジ「おおっ！　こんなところに敵が！」",
+  "en": "Wedge: \"Whoa! Enemies, here of all places!\""
+ },
+ {
+  "id": 7306,
+  "file": 240,
+  "kind": "text",
+  "ja": "ビッグス「こら、ウェッジ！　どこへ行っていた！」",
+  "en": "Biggs: \"Hey, Wedge! Where've you been!\""
+ },
+ {
+  "id": 7307,
+  "file": 240,
+  "kind": "text",
+  "ja": "ビッグス「おまえは、今月の給料ナシ！」",
+  "en": "Biggs: \"No pay for you this month!\""
+ },
+ {
+  "id": 7308,
+  "file": 240,
+  "kind": "text",
+  "ja": "ウェッジ「ひええ。こなければよかった」",
+  "en": "Wedge: \"Eeek. Shoulda never come\""
+ },
+ {
+  "id": 7400,
+  "file": 241,
+  "kind": "name",
+  "ja": "ビッグス",
+  "en": "Biggs",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7401,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「かくごしろ、このガキどもめ！」",
+  "en": "Biggs: \"Prepare yourselves, you brats!\""
+ },
+ {
+  "id": 7402,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「くそっ。こいつら、てごわいぞ」",
+  "en": "Biggs: \"Damn. These guys are tough\""
+ },
+ {
+  "id": 7403,
+  "file": 241,
+  "kind": "text",
+  "ja": "ウェッジ「少佐どの」",
+  "en": "Wedge: \"Major, sir\""
+ },
+ {
+  "id": 7404,
+  "file": 241,
+  "kind": "text",
+  "ja": "ウェッジ「アンテナの調整は完了されたですか？」",
+  "en": "Wedge: \"Antenna adjustment done, sir?\""
+ },
+ {
+  "id": 7405,
+  "file": 241,
+  "kind": "text",
+  "ja": "ウェッジ「おおっ！　こんなところに敵が！」",
+  "en": "Wedge: \"Whoa! Enemies, here of all places!\""
+ },
+ {
+  "id": 7406,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「こら、ウェッジ！　どこへ行っていた！」",
+  "en": "Biggs: \"Hey, Wedge! Where've you been!\""
+ },
+ {
+  "id": 7407,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「おまえは、今月の給料ナシ！」",
+  "en": "Biggs: \"No pay for you this month!\""
+ },
+ {
+  "id": 7408,
+  "file": 241,
+  "kind": "text",
+  "ja": "ウェッジ「ひええ。こなければよかった」",
+  "en": "Wedge: \"Eeek. Shoulda never come\""
+ },
+ {
+  "id": 7409,
+  "file": 241,
+  "kind": "text",
+  "ja": "ウェッジ「少佐どの～、このままじゃやばいっす」",
+  "en": "Wedge: \"Major, sir~, we're in big trouble here\""
+ },
+ {
+  "id": 7410,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「あまえたことを言うな！」",
+  "en": "Biggs: \"Quit whining!\""
+ },
+ {
+  "id": 7411,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「な、なんだぁ！？」",
+  "en": "Biggs: \"Wh-what the!?\""
+ },
+ {
+  "id": 7412,
+  "file": 241,
+  "kind": "text",
+  "ja": "ビッグス「かくごしろ、このガキどもめ！」",
+  "en": "Biggs: \"Prepare yourselves, you brats!\""
+ },
+ {
+  "id": 7500,
+  "file": 242,
+  "kind": "name",
+  "ja": "デリング偽大統領",
+  "en": "Fake Pres. Deling",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7501,
+  "file": 242,
+  "kind": "text",
+  "ja": "偽大統領「ワナニ……カカッタ……ナ」",
+  "en": "Fake Pres.: \"FELL... FOR... THE TRAP\""
+ },
+ {
+  "id": 7502,
+  "file": 242,
+  "kind": "text",
+  "ja": "偽大統領「レジ……ス……タンス……タオ……ス……」",
+  "en": "Fake Pres.: \"RE...SIS...TANCE... DE...FEAT...\""
+ },
+ {
+  "id": 7503,
+  "file": 242,
+  "kind": "text",
+  "ja": "偽大統領「オモ……シロイ……オモシロイ……ゾ！」",
+  "en": "Fake Pres.: \"FUN... FUN... THIS IS FUN!\""
+ },
+ {
+  "id": 7504,
+  "file": 242,
+  "kind": "text",
+  "ja": "偽大統領「グヘ、グヘヘヘヘヘ……」",
+  "en": "Fake Pres.: \"Guheh, guhehehehehe...\""
+ },
+ {
+  "id": 7600,
+  "file": 243,
+  "kind": "name",
+  "ja": "警備員",
+  "en": "Guard",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7601,
+  "file": 243,
+  "kind": "text",
+  "ja": "「おいキサマ！　そこで何をしている！？」",
+  "en": "\"Hey, you! What are you doing there!?\""
+ },
+ {
+  "id": 7602,
+  "file": 243,
+  "kind": "text",
+  "ja": "「誰だ、そこにいるのは？」",
+  "en": "\"Who's there?\""
+ },
+ {
+  "id": 7603,
+  "file": 243,
+  "kind": "text",
+  "ja": "「ＳｅｅＤのヤツらが逃げたぞ！」",
+  "en": "\"The SeeD have escaped!\""
+ },
+ {
+  "id": 7604,
+  "file": 243,
+  "kind": "text",
+  "ja": "「おい、ＳｅｅＤたちを見つけたぜ！」",
+  "en": "\"Hey, I found the SeeD!\""
+ },
+ {
+  "id": 7605,
+  "file": 243,
+  "kind": "text",
+  "ja": "「ＳｅｅＤどもめ、逃がさんぞ」",
+  "en": "\"Damn SeeD, you won't get away\""
+ },
+ {
+  "id": 7606,
+  "file": 243,
+  "kind": "text",
+  "ja": "「おいキサマ！　そこで何をしている！？」",
+  "en": "\"Hey, you! What are you doing there!?\""
+ },
+ {
+  "id": 7700,
+  "file": 244,
+  "kind": "name",
+  "ja": "ノーグ",
+  "en": "Norg",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7701,
+  "file": 244,
+  "kind": "text",
+  "ja": "ノーグ「ぐぞう・シドの手先・ＳｅｅＤめ」",
+  "en": "Norg: \"Blasted. Cid's lackeys. SeeD\""
+ },
+ {
+  "id": 7702,
+  "file": 244,
+  "kind": "text",
+  "ja": "ノーグ「ここは・わじの・ガーデン」",
+  "en": "Norg: \"This. Is. My Garden\""
+ },
+ {
+  "id": 7703,
+  "file": 244,
+  "kind": "text",
+  "ja": "ノーグ「おまえらの・好きには・させない！」",
+  "en": "Norg: \"You. Won't. Have your way!\""
+ },
+ {
+  "id": 7704,
+  "file": 244,
+  "kind": "text",
+  "ja": "ノーグ「フシュルルル……わじ・もうダメ！」",
+  "en": "Norg: \"Fshh-frrl... I. Can't go on!\""
+ },
+ {
+  "id": 7705,
+  "file": 244,
+  "kind": "text",
+  "ja": "ノーグ「魔女は・コワイが・こいつらも・コワイ！」",
+  "en": "Norg: \"Witch. Scary. These guys. Scary too!\""
+ },
+ {
+  "id": 7706,
+  "file": 244,
+  "kind": "text",
+  "ja": "ノーグ「なぜ・わじが・こんな目に……」",
+  "en": "Norg: \"Why. Me. Of all people...\""
+ },
+ {
+  "id": 7800,
+  "file": 245,
+  "kind": "name",
+  "ja": "エスタ兵",
+  "en": "Esta Soldier",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 7900,
+  "file": 246,
+  "kind": "name",
+  "ja": "エスタ兵",
+  "en": "Esta Soldier",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8000,
+  "file": 247,
+  "kind": "name",
+  "ja": "ソルト・ヒサーリ",
+  "en": "Solt Hisari",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8100,
+  "file": 248,
+  "kind": "name",
+  "ja": "サグト・ヒサーリ",
+  "en": "Sagt Hisari",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8200,
+  "file": 249,
+  "kind": "name",
+  "ja": "ガンブレード",
+  "en": "Gunblade",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8300,
+  "file": 250,
+  "kind": "name",
+  "ja": "トンベリキング",
+  "en": "Tonberry King",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8301,
+  "file": 250,
+  "kind": "text",
+  "ja": "ちょっと、びびったみたいだ",
+  "en": "It seems a little scared"
+ },
+ {
+  "id": 8302,
+  "file": 250,
+  "kind": "text",
+  "ja": "「ご、ごめんなさい」",
+  "en": "\"I-I'm sorry\""
+ },
+ {
+  "id": 8303,
+  "file": 250,
+  "kind": "text",
+  "ja": "トンベリが、仲間になった！！",
+  "en": "The Tonberry joined you!!"
+ },
+ {
+  "id": 8304,
+  "file": 250,
+  "kind": "text",
+  "ja": "ちょっと、びびったみたいだ",
+  "en": "It seems a little scared"
+ },
+ {
+  "id": 8400,
+  "file": 251,
+  "kind": "name",
+  "ja": "ジャボテンダー",
+  "en": "Jabotender",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8401,
+  "file": 251,
+  "kind": "text",
+  "ja": "ジャボテンダーは、あせっている",
+  "en": "Jabotender is panicking"
+ },
+ {
+  "id": 8402,
+  "file": 251,
+  "kind": "text",
+  "ja": "ジャボテンダーは、あせっている",
+  "en": "Jabotender is panicking"
+ },
+ {
+  "id": 8500,
+  "file": 252,
+  "kind": "name",
+  "ja": "サイファー",
+  "en": "Seifer",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8501,
+  "file": 252,
+  "kind": "text",
+  "ja": "サイファー「勝負だ、{03:30}！」",
+  "en": "Seifer: \"Let's settle this, {03:30}!\""
+ },
+ {
+  "id": 8502,
+  "file": 252,
+  "kind": "text",
+  "ja": "サイファー「この俺が負けただと！？」",
+  "en": "Seifer: \"Me... lost!?\""
+ },
+ {
+  "id": 8503,
+  "file": 252,
+  "kind": "text",
+  "ja": "サイファー「俺が死んだと思っていたようだな」",
+  "en": "Seifer: \"Looks like you thought I was dead\""
+ },
+ {
+  "id": 8504,
+  "file": 252,
+  "kind": "text",
+  "ja": "サイファー「俺は死なねえよ、夢をかなえるまではな！」",
+  "en": "Seifer: \"I won't die, not till my dream's real!\""
+ },
+ {
+  "id": 8505,
+  "file": 252,
+  "kind": "text",
+  "ja": "サイファー「{03:30}、ケリをつけるぜ！」",
+  "en": "Seifer: \"{03:30}, let's finish this!\""
+ },
+ {
+  "id": 8506,
+  "file": 252,
+  "kind": "text",
+  "ja": "サイファー「クッ、やるな……」",
+  "en": "Seifer: \"Tch, not bad...\""
+ },
+ {
+  "id": 8600,
+  "file": 253,
+  "kind": "name",
+  "ja": "サイファー",
+  "en": "Seifer",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8601,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「さぁて、モンスターどもを退治するか！」",
+  "en": "Seifer: \"Time to exterminate some monsters!\""
+ },
+ {
+  "id": 8602,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「さあ、かかってこい、ザコども」",
+  "en": "Seifer: \"C'mon, bring it, small fry\""
+ },
+ {
+  "id": 8603,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「決定的な実力の差を、教えてやるぜ！」",
+  "en": "Seifer: \"I'll show you the gap between us!\""
+ },
+ {
+  "id": 8604,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「クソッ、まだだ！」",
+  "en": "Seifer: \"Damn it, not yet!\""
+ },
+ {
+  "id": 8605,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「俺は、まだ終わるわけにはいかない」",
+  "en": "Seifer: \"I can't let it end here yet\""
+ },
+ {
+  "id": 8606,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「なぜだ！　なぜ、おまえに勝てない！？」",
+  "en": "Seifer: \"Why! Why can't I beat you!?\""
+ },
+ {
+  "id": 8607,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「{03:30}、とどめをさしてやるぜ」",
+  "en": "Seifer: \"{03:30}, I'll finish you off\""
+ },
+ {
+  "id": 8608,
+  "file": 253,
+  "kind": "text",
+  "ja": "サイファー「『魔女の騎士』の力、とくと味わいな！」",
+  "en": "Seifer: \"Taste the Witch's Knight's power!\""
+ },
+ {
+  "id": 8700,
+  "file": 254,
+  "kind": "name",
+  "ja": "サイファー",
+  "en": "Seifer",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8701,
+  "file": 254,
+  "kind": "text",
+  "ja": "サイファー「俺は魔女イデアの騎士だ」",
+  "en": "Seifer: \"I am Witch Edea's knight\""
+ },
+ {
+  "id": 8702,
+  "file": 254,
+  "kind": "text",
+  "ja": "「俺がいる限り、イデアには指一本触れさせない」",
+  "en": "\"While I live, no one lays a finger on Edea\""
+ },
+ {
+  "id": 8703,
+  "file": 254,
+  "kind": "text",
+  "ja": "サイファー「俺は、もう負けるわけにはいかねえんだ」",
+  "en": "Seifer: \"I can't afford to lose anymore\""
+ },
+ {
+  "id": 8704,
+  "file": 254,
+  "kind": "text",
+  "ja": "サイファー「ぐはっ！！」",
+  "en": "Seifer: \"Gahh!!\""
+ },
+ {
+  "id": 8705,
+  "file": 254,
+  "kind": "text",
+  "ja": "サイファー「『魔女の騎士』の俺が負ける……？」",
+  "en": "Seifer: \"Me, the 'Witch's Knight,' losing...?\""
+ },
+ {
+  "id": 8706,
+  "file": 254,
+  "kind": "text",
+  "ja": "サイファー「俺は魔女イデアの騎士だ」",
+  "en": "Seifer: \"I am Witch Edea's knight\""
+ },
+ {
+  "id": 8800,
+  "file": 255,
+  "kind": "name",
+  "ja": "イデア",
+  "en": "Edea",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 8801,
+  "file": 255,
+  "kind": "text",
+  "ja": "{03:34}「いっしょなら戦えるから！」",
+  "en": "{03:34}: \"Together, we can fight!\""
+ },
+ {
+  "id": 8802,
+  "file": 255,
+  "kind": "text",
+  "ja": "{03:34}「だから来たの！　わたしも戦うから」",
+  "en": "{03:34}: \"That's why I came! I'll fight too\""
+ },
+ {
+  "id": 8803,
+  "file": 255,
+  "kind": "text",
+  "ja": "{03:32}「あのままじゃカッコ悪すぎだよな」",
+  "en": "{03:32}: \"Leaving it like that'd be way too uncool\""
+ },
+ {
+  "id": 8804,
+  "file": 255,
+  "kind": "text",
+  "ja": "魔女イデア「……ＳｅｅＤ。呪われし、種」",
+  "en": "Witch Edea: \"...SeeD. Cursed seed\""
+ },
+ {
+  "id": 8805,
+  "file": 255,
+  "kind": "text",
+  "ja": "魔女イデア「……ＳｅｅＤ、この程度か」",
+  "en": "Witch Edea: \"...SeeD, is this all?\""
+ },
+ {
+  "id": 8806,
+  "file": 255,
+  "kind": "text",
+  "ja": "魔女イデア「つまらぬ……」",
+  "en": "Witch Edea: \"How dull...\""
+ },
+ {
+  "id": 8807,
+  "file": 255,
+  "kind": "text",
+  "ja": "魔女イデア「ここまでだな、ＳｅｅＤよ」",
+  "en": "Witch Edea: \"This is the end, SeeD\""
+ },
+ {
+  "id": 8808,
+  "file": 255,
+  "kind": "text",
+  "ja": "魔女イデア「こしゃくなＳｅｅＤめ！」",
+  "en": "Witch Edea: \"Insolent SeeD!\""
+ },
+ {
+  "id": 8900,
+  "file": 256,
+  "kind": "name",
+  "ja": "プロパゲーター",
+  "en": "Propagator",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9000,
+  "file": 257,
+  "kind": "name",
+  "ja": "アルテマウェポン",
+  "en": "Ultima Weapon",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9100,
+  "file": 258,
+  "kind": "name",
+  "ja": "エルヴィオレ",
+  "en": "Elviore",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9101,
+  "file": 258,
+  "kind": "text",
+  "ja": "{03:31}「なんだぁ？　こいつは」",
+  "en": "{03:31}: \"Huh? What's this thing\""
+ },
+ {
+  "id": 9102,
+  "file": 258,
+  "kind": "text",
+  "ja": "{03:30}「こいつは！？」",
+  "en": "{03:30}: \"What is this!?\""
+ },
+ {
+  "id": 9103,
+  "file": 258,
+  "kind": "text",
+  "ja": "{03:35}「なによ、これぇ？」",
+  "en": "{03:35}: \"What is thiiis?\""
+ },
+ {
+  "id": 9104,
+  "file": 258,
+  "kind": "text",
+  "ja": "{03:31}「なんだぁ？　こいつは」",
+  "en": "{03:31}: \"Huh? What's this thing\""
+ },
+ {
+  "id": 9200,
+  "file": 259,
+  "kind": "name",
+  "ja": "Ｘ－ＡＴＭ０９２",
+  "en": "X-ATM092",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9201,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:31}「げっ、自分で自分を修理しやがったのか！？」",
+  "en": "{03:31}: \"Ugh, it repaired itself!?\""
+ },
+ {
+  "id": 9202,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:30}「自己修理機能があるのか？」",
+  "en": "{03:30}: \"It has a self-repair function?\""
+ },
+ {
+  "id": 9203,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:35}「えー、何よ、これぇ？」",
+  "en": "{03:35}: \"Ehh, what is thiiis?\""
+ },
+ {
+  "id": 9204,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:31}「おい、今のうちに逃げようぜ」",
+  "en": "{03:31}: \"Hey, let's run while we can\""
+ },
+ {
+  "id": 9205,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:35}「早く集合地点に急ぎましょ！」",
+  "en": "{03:35}: \"Let's hurry to the meeting point!\""
+ },
+ {
+  "id": 9206,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:30}「よし、撤収だ」",
+  "en": "{03:30}: \"Right, we're pulling out\""
+ },
+ {
+  "id": 9207,
+  "file": 259,
+  "kind": "text",
+  "ja": "{05:20}、{05:21}を同時に押し続けると逃げられます",
+  "en": "Hold {05:20} and {05:21} together to escape"
+ },
+ {
+  "id": 9208,
+  "file": 259,
+  "kind": "text",
+  "ja": "修理中．．．２０％完了",
+  "en": "Repairing...20% complete"
+ },
+ {
+  "id": 9209,
+  "file": 259,
+  "kind": "text",
+  "ja": "修理中．．．４０％完了",
+  "en": "Repairing...40% complete"
+ },
+ {
+  "id": 9210,
+  "file": 259,
+  "kind": "text",
+  "ja": "修理中．．．６０％完了",
+  "en": "Repairing...60% complete"
+ },
+ {
+  "id": 9211,
+  "file": 259,
+  "kind": "text",
+  "ja": "修理中．．．８０％完了",
+  "en": "Repairing...80% complete"
+ },
+ {
+  "id": 9212,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:31}「げげげっ、またかよぉ！！」",
+  "en": "{03:31}: \"Ugh-ugh-ugh, not again!!\""
+ },
+ {
+  "id": 9213,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:30}「キリがないな……」",
+  "en": "{03:30}: \"There's no end to it...\""
+ },
+ {
+  "id": 9214,
+  "file": 259,
+  "kind": "text",
+  "ja": "{03:35}「いやーん、もう！」",
+  "en": "{03:35}: \"Ugh, come ON!\""
+ },
+ {
+  "id": 9300,
+  "file": 260,
+  "kind": "name",
+  "ja": "シュメルケ",
+  "en": "Schmelke",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9301,
+  "file": 260,
+  "kind": "text",
+  "ja": "{03:32}「{03:34}を助けなきゃ！」",
+  "en": "{03:32}: \"We've gotta save {03:34}!\""
+ },
+ {
+  "id": 9302,
+  "file": 260,
+  "kind": "text",
+  "ja": "{03:32}「あ、言い忘れていたけど、」",
+  "en": "{03:32}: \"Oh, I forgot to mention,\""
+ },
+ {
+  "id": 9303,
+  "file": 260,
+  "kind": "text",
+  "ja": "「ボクの特殊技『ショット』は、弾を選んでから、」",
+  "en": "\"for my special move 'Shot,' pick your ammo,\""
+ },
+ {
+  "id": 9304,
+  "file": 260,
+  "kind": "text",
+  "ja": "「{05:23}で引き金を引いて、ＢＡＮＧ！　ＢＡＮＧ！」",
+  "en": "\"then pull the trigger with {05:23}, BANG! BANG!\""
+ },
+ {
+  "id": 9305,
+  "file": 260,
+  "kind": "text",
+  "ja": "「だよ～」",
+  "en": "\"That's it~\""
+ },
+ {
+  "id": 9306,
+  "file": 260,
+  "kind": "text",
+  "ja": "{03:32}「{03:34}を助けなきゃ！」",
+  "en": "{03:32}: \"We've gotta save {03:34}!\""
+ },
+ {
+  "id": 9400,
+  "file": 261,
+  "kind": "name",
+  "ja": "ガルガンチュア",
+  "en": "Gargantua",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9500,
+  "file": 262,
+  "kind": "name",
+  "ja": "グラナルド",
+  "en": "Granaldo",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9600,
+  "file": 263,
+  "kind": "name",
+  "ja": "ラルド",
+  "en": "Raldo",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9700,
+  "file": 264,
+  "kind": "name",
+  "ja": "プロパゲーター",
+  "en": "Propagator",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9800,
+  "file": 265,
+  "kind": "name",
+  "ja": "プロパゲーター",
+  "en": "Propagator",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 9900,
+  "file": 266,
+  "kind": "name",
+  "ja": "オイルシッパー",
+  "en": "Oil Shipper",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10000,
+  "file": 267,
+  "kind": "name",
+  "ja": "イデア",
+  "en": "Edea",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10001,
+  "file": 267,
+  "kind": "text",
+  "ja": "イデア「負けたか……　使えぬ男よ」",
+  "en": "Edea: \"Defeated... Useless man\""
+ },
+ {
+  "id": 10002,
+  "file": 267,
+  "kind": "text",
+  "ja": "イデア「あそびは終わりだ。消えるがよい、ＳｅｅＤ！」",
+  "en": "Edea: \"Playtime is over. Vanish, SeeD!\""
+ },
+ {
+  "id": 10003,
+  "file": 267,
+  "kind": "text",
+  "ja": "イデア「あ、ああ……」",
+  "en": "Edea: \"Ah, ahh...\""
+ },
+ {
+  "id": 10004,
+  "file": 267,
+  "kind": "text",
+  "ja": "イデア「負けたか……　使えぬ男よ」",
+  "en": "Edea: \"Defeated... Useless man\""
+ },
+ {
+  "id": 10100,
+  "file": 268,
+  "kind": "name",
+  "ja": "ＢＧＨ２５１Ｆ２",
+  "en": "BGH251F2",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10101,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「よーし！　ビームキャノン発射スタンバイ！」",
+  "en": "Captain: \"Right! Beam cannon, stand by!\""
+ },
+ {
+  "id": 10102,
+  "file": 268,
+  "kind": "text",
+  "ja": "部下１「アイ・アイ・サー！」",
+  "en": "Soldier 1: \"Aye aye, sir!\""
+ },
+ {
+  "id": 10103,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「もう一発、ブチかますぞ！」",
+  "en": "Captain: \"We're blasting 'em one more time!\""
+ },
+ {
+  "id": 10104,
+  "file": 268,
+  "kind": "text",
+  "ja": "部下２「ターゲット、セットしまぁーすぅ！」",
+  "en": "Soldier 2: \"Setting the targeeet!\""
+ },
+ {
+  "id": 10105,
+  "file": 268,
+  "kind": "text",
+  "ja": "部下２「わわわ、隊長～！」",
+  "en": "Soldier 2: \"Waaah, Captain~!\""
+ },
+ {
+  "id": 10106,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「シリンダーの一本くらいで、あわてるな！」",
+  "en": "Captain: \"Don't panic over one lousy cylinder!\""
+ },
+ {
+  "id": 10107,
+  "file": 268,
+  "kind": "text",
+  "ja": "部下１「隊長！　コントロールできなくなりました！」",
+  "en": "Soldier 1: \"Captain! We've lost control!\""
+ },
+ {
+  "id": 10108,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「なぬ～！！」",
+  "en": "Captain: \"Whaaat~!!\""
+ },
+ {
+  "id": 10109,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「こうなったら、リミッターをはずして攻撃だ！」",
+  "en": "Captain: \"Remove the limiter and attack!\""
+ },
+ {
+  "id": 10110,
+  "file": 268,
+  "kind": "text",
+  "ja": "部下２「た、隊長～、逃げましょうよぉ～」",
+  "en": "Soldier 2: \"C-Captain~, let's run awaaay~\""
+ },
+ {
+  "id": 10111,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「コイツを敵にブン取られちゃまずいんだよ！」",
+  "en": "Captain: \"Can't let the enemy grab this!\""
+ },
+ {
+  "id": 10112,
+  "file": 268,
+  "kind": "text",
+  "ja": "隊長「よーし！　ビームキャノン発射スタンバイ！」",
+  "en": "Captain: \"Right! Beam cannon, stand by!\""
+ },
+ {
+  "id": 10200,
+  "file": 269,
+  "kind": "name",
+  "ja": "ＢＧＨ２５１Ｆ２",
+  "en": "BGH251F2",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10201,
+  "file": 269,
+  "kind": "text",
+  "ja": "{03:34}「来たわ！」",
+  "en": "{03:34}: \"Here it comes!\""
+ },
+ {
+  "id": 10202,
+  "file": 269,
+  "kind": "text",
+  "ja": "{03:31}「デカイのが来やがったぜ！」",
+  "en": "{03:31}: \"A big one's comin'!\""
+ },
+ {
+  "id": 10203,
+  "file": 269,
+  "kind": "text",
+  "ja": "{03:32}「来たよ～、新兵器とやらがさ～」",
+  "en": "{03:32}: \"Here it comes~, that new weapon thing~\""
+ },
+ {
+  "id": 10204,
+  "file": 269,
+  "kind": "text",
+  "ja": "{03:33}「ガルバディアの対人兵器ね」",
+  "en": "{03:33}: \"Galbadia's anti-personnel weapon\""
+ },
+ {
+  "id": 10205,
+  "file": 269,
+  "kind": "text",
+  "ja": "{03:30}「行くぞ！　一気にたたきつぶす！」",
+  "en": "{03:30}: \"Let's go! We crush it in one go!\""
+ },
+ {
+  "id": 10206,
+  "file": 269,
+  "kind": "text",
+  "ja": "{03:34}「来たわ！」",
+  "en": "{03:34}: \"Here it comes!\""
+ },
+ {
+  "id": 10300,
+  "file": 270,
+  "kind": "name",
+  "ja": "アバドン",
+  "en": "Abaddon",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10301,
+  "file": 270,
+  "kind": "text",
+  "ja": "{03:30}「骨のモンスター……アンデッドだな」",
+  "en": "{03:30}: \"A bone monster... undead\""
+ },
+ {
+  "id": 10302,
+  "file": 270,
+  "kind": "text",
+  "ja": "「アンデッドなら、回復系の魔法やアイテムが有効だ」",
+  "en": "\"If it's undead, healing magic and items work\""
+ },
+ {
+  "id": 10400,
+  "file": 271,
+  "kind": "name",
+  "ja": "アバドン",
+  "en": "Abaddon",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10500,
+  "file": 272,
+  "kind": "name",
+  "ja": "機動兵器８型ＢＩＳ",
+  "en": "Mobile Weapon 8 BIS",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10501,
+  "file": 272,
+  "kind": "text",
+  "ja": "機動兵器反撃モードＯＮ",
+  "en": "Mobile weapon counter mode ON"
+ },
+ {
+  "id": 10502,
+  "file": 272,
+  "kind": "text",
+  "ja": "支援兵器反撃モードＯＦＦ",
+  "en": "Support weapon counter mode OFF"
+ },
+ {
+  "id": 10503,
+  "file": 272,
+  "kind": "text",
+  "ja": "機動兵器反撃モードＯＦＦ",
+  "en": "Mobile weapon counter mode OFF"
+ },
+ {
+  "id": 10504,
+  "file": 272,
+  "kind": "text",
+  "ja": "支援兵器反撃モードＯＮ",
+  "en": "Support weapon counter mode ON"
+ },
+ {
+  "id": 10600,
+  "file": 273,
+  "kind": "name",
+  "ja": "支援兵器Ｌ型",
+  "en": "Support Weapon L",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10700,
+  "file": 274,
+  "kind": "name",
+  "ja": "支援兵器Ｒ型",
+  "en": "Support Weapon R",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10800,
+  "file": 275,
+  "kind": "name",
+  "ja": "パラ・トルーパー",
+  "en": "Paratrooper",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10801,
+  "file": 275,
+  "kind": "text",
+  "ja": "「作戦どおり、ガーデンの人間は全て処理しろ！」",
+  "en": "\"As planned, dispose of all in the Garden!\""
+ },
+ {
+  "id": 10802,
+  "file": 275,
+  "kind": "text",
+  "ja": "{03:33}「そんな事はさせないわよ！」",
+  "en": "{03:33}: \"We won't let you do that!\""
+ },
+ {
+  "id": 10803,
+  "file": 275,
+  "kind": "text",
+  "ja": "{03:30}「おまえたちの思い通りにはさせない！」",
+  "en": "{03:30}: \"We won't let you have your way!\""
+ },
+ {
+  "id": 10804,
+  "file": 275,
+  "kind": "text",
+  "ja": "{03:32}「処理？　ひどい言い方するね～」",
+  "en": "{03:32}: \"Dispose? That's a nasty way to put it~\""
+ },
+ {
+  "id": 10805,
+  "file": 275,
+  "kind": "text",
+  "ja": "{03:35}「そんなこと、させないよっ！」",
+  "en": "{03:35}: \"We won't let you do that!\""
+ },
+ {
+  "id": 10806,
+  "file": 275,
+  "kind": "text",
+  "ja": "「ＳｅｅＤのガキどもか……」",
+  "en": "\"SeeD brats, huh...\""
+ },
+ {
+  "id": 10900,
+  "file": 276,
+  "kind": "name",
+  "ja": "ドルメン",
+  "en": "Dolmen",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 10901,
+  "file": 276,
+  "kind": "text",
+  "ja": "ドルメンを石化させていた魔力が消えた！",
+  "en": "The magic that petrified the Dolmen is gone!"
+ },
+ {
+  "id": 10902,
+  "file": 276,
+  "kind": "text",
+  "ja": "ドルメンを石化させていた魔力が消えた！",
+  "en": "The magic that petrified the Dolmen is gone!"
+ },
+ {
+  "id": 11000,
+  "file": 277,
+  "kind": "name",
+  "ja": "アリニュメン",
+  "en": "Alignment",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11100,
+  "file": 278,
+  "kind": "name",
+  "ja": "プロパゲーター",
+  "en": "Propagator",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11200,
+  "file": 279,
+  "kind": "name",
+  "ja": "アデル",
+  "en": "Adel",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11201,
+  "file": 279,
+  "kind": "text",
+  "ja": "{03:30}「ああ、アデルだけをねらうんだ！」",
+  "en": "{03:30}: \"Yeah, aim only at Adel!\""
+ },
+ {
+  "id": 11202,
+  "file": 279,
+  "kind": "text",
+  "ja": "{03:31}「{03:34}を助けるぜ！」",
+  "en": "{03:31}: \"We're savin' {03:34}!\""
+ },
+ {
+  "id": 11203,
+  "file": 279,
+  "kind": "text",
+  "ja": "{03:35}「{03:34}を助けなきゃ～」",
+  "en": "{03:35}: \"We gotta save {03:34}~\""
+ },
+ {
+  "id": 11204,
+  "file": 279,
+  "kind": "text",
+  "ja": "{03:33}「{03:34}を助けるわよ！」",
+  "en": "{03:33}: \"We're saving {03:34}!\""
+ },
+ {
+  "id": 11205,
+  "file": 279,
+  "kind": "text",
+  "ja": "{03:34}「ああっ……！」",
+  "en": "{03:34}: \"Ahh...!\""
+ },
+ {
+  "id": 11206,
+  "file": 279,
+  "kind": "text",
+  "ja": "アデルに魔力が集中する！",
+  "en": "Magic power gathers in Adel!"
+ },
+ {
+  "id": 11300,
+  "file": 280,
+  "kind": "name",
+  "ja": "{03:34}",
+  "en": "{03:34}",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11301,
+  "file": 280,
+  "kind": "text",
+  "ja": "{03:34}「ああっ……！」",
+  "en": "{03:34}: \"Ahh...!\""
+ },
+ {
+  "id": 11302,
+  "file": 280,
+  "kind": "text",
+  "ja": "{03:34}が……",
+  "en": "{03:34} is..."
+ },
+ {
+  "id": 11303,
+  "file": 280,
+  "kind": "text",
+  "ja": "{03:34}「ああっ……！」",
+  "en": "{03:34}: \"Ahh...!\""
+ },
+ {
+  "id": 11304,
+  "file": 280,
+  "kind": "text",
+  "ja": "{03:34}「ああっ……！」",
+  "en": "{03:34}: \"Ahh...!\""
+ },
+ {
+  "id": 11305,
+  "file": 280,
+  "kind": "text",
+  "ja": "{03:34}「ああっ……！」",
+  "en": "{03:34}: \"Ahh...!\""
+ },
+ {
+  "id": 11306,
+  "file": 280,
+  "kind": "text",
+  "ja": "{03:34}「ああっ……！」",
+  "en": "{03:34}: \"Ahh...!\""
+ },
+ {
+  "id": 11400,
+  "file": 281,
+  "kind": "name",
+  "ja": "オメガウェポン",
+  "en": "Omega Weapon",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11500,
+  "file": 282,
+  "kind": "name",
+  "ja": "『魔女』",
+  "en": "\"Witch\"",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11501,
+  "file": 282,
+  "kind": "text",
+  "ja": "さらに、時間が圧縮される……",
+  "en": "Time compresses even further..."
+ },
+ {
+  "id": 11502,
+  "file": 282,
+  "kind": "text",
+  "ja": "さらに、時間が圧縮される……",
+  "en": "Time compresses even further..."
+ },
+ {
+  "id": 11600,
+  "file": 283,
+  "kind": "name",
+  "ja": "『魔女』",
+  "en": "\"Witch\"",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11700,
+  "file": 284,
+  "kind": "name",
+  "ja": "『魔女』",
+  "en": "\"Witch\"",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11701,
+  "file": 284,
+  "kind": "text",
+  "ja": "５",
+  "en": "5"
+ },
+ {
+  "id": 11702,
+  "file": 284,
+  "kind": "text",
+  "ja": "４",
+  "en": "4"
+ },
+ {
+  "id": 11703,
+  "file": 284,
+  "kind": "text",
+  "ja": "３",
+  "en": "3"
+ },
+ {
+  "id": 11704,
+  "file": 284,
+  "kind": "text",
+  "ja": "２",
+  "en": "2"
+ },
+ {
+  "id": 11705,
+  "file": 284,
+  "kind": "text",
+  "ja": "１",
+  "en": "1"
+ },
+ {
+  "id": 11706,
+  "file": 284,
+  "kind": "text",
+  "ja": "５",
+  "en": "5"
+ },
+ {
+  "id": 11800,
+  "file": 285,
+  "kind": "name",
+  "ja": "ＵＦＯ？",
+  "en": "UFO?",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11900,
+  "file": 286,
+  "kind": "name",
+  "ja": "風神",
+  "en": "Fujin",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 11901,
+  "file": 286,
+  "kind": "text",
+  "ja": "風神「エルオーネ、何処？」",
+  "en": "Fujin: \"ELLONE, WHERE?\""
+ },
+ {
+  "id": 11902,
+  "file": 286,
+  "kind": "text",
+  "ja": "風神「我、撤退。頼、雷神」",
+  "en": "Fujin: \"I, WITHDRAW. RAIJIN, YOURS\""
+ },
+ {
+  "id": 11903,
+  "file": 286,
+  "kind": "text",
+  "ja": "風神「我、敗北……」",
+  "en": "Fujin: \"I, DEFEATED...\""
+ },
+ {
+  "id": 11904,
+  "file": 286,
+  "kind": "text",
+  "ja": "風神「エルオーネ、何処？」",
+  "en": "Fujin: \"ELLONE, WHERE?\""
+ },
+ {
+  "id": 12000,
+  "file": 287,
+  "kind": "name",
+  "ja": "雷神",
+  "en": "Raijin",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12001,
+  "file": 287,
+  "kind": "text",
+  "ja": "{03:31}「ゆるさねぇぞ、雷神！」",
+  "en": "{03:31}: \"You're gonna pay, Raijin!\""
+ },
+ {
+  "id": 12002,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「そろそろホンキを出すもんよ」",
+  "en": "Raijin: \"Time to get serious, ya know\""
+ },
+ {
+  "id": 12003,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「あたたっ。さすがだもんよ」",
+  "en": "Raijin: \"Ow, ow. Not bad, ya know\""
+ },
+ {
+  "id": 12004,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「ぐうっ、やられちまったもんよ」",
+  "en": "Raijin: \"Urgh, they got me, ya know\""
+ },
+ {
+  "id": 12005,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「おなごを殴るコブシは持たないもんよ」",
+  "en": "Raijin: \"Got no fists for hittin' girls, ya know\""
+ },
+ {
+  "id": 12006,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「世話がやけるもんよ」",
+  "en": "Raijin: \"You're a handful, ya know\""
+ },
+ {
+  "id": 12007,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「風神、すまないもんよ。やられちまったもんよ」",
+  "en": "Raijin: \"Sorry, Fujin. They got me, ya know\""
+ },
+ {
+  "id": 12008,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「風神、しっかりするもんよ」",
+  "en": "Raijin: \"Hang in there, Fujin, ya know\""
+ },
+ {
+  "id": 12009,
+  "file": 287,
+  "kind": "text",
+  "ja": "雷神「風神、俺も負けちまったもんよ」",
+  "en": "Raijin: \"Fujin, I lost too, ya know\""
+ },
+ {
+  "id": 12010,
+  "file": 287,
+  "kind": "text",
+  "ja": "{03:31}「ゆるさねぇぞ、雷神！」",
+  "en": "{03:31}: \"You're gonna pay, Raijin!\""
+ },
+ {
+  "id": 12100,
+  "file": 288,
+  "kind": "name",
+  "ja": "アルティミシア",
+  "en": "Ultimecia",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12101,
+  "file": 288,
+  "kind": "text",
+  "ja": "「おまえの思う、最も強い者を召喚してやろう」",
+  "en": "\"I'll summon the strongest one you imagine\""
+ },
+ {
+  "id": 12102,
+  "file": 288,
+  "kind": "text",
+  "ja": "「おまえが強く思えば思うほど、」",
+  "en": "\"The more strongly you imagine it,\""
+ },
+ {
+  "id": 12103,
+  "file": 288,
+  "kind": "text",
+  "ja": "「それは、おまえを苦しめるだろう」",
+  "en": "\"the more it shall torment you\""
+ },
+ {
+  "id": 12104,
+  "file": 288,
+  "kind": "text",
+  "ja": "「ふふっ」",
+  "en": "\"Heh heh\""
+ },
+ {
+  "id": 12105,
+  "file": 288,
+  "kind": "text",
+  "ja": "時間の流れの中に吸い込まれていった……",
+  "en": "It was sucked into the flow of time..."
+ },
+ {
+  "id": 12106,
+  "file": 288,
+  "kind": "text",
+  "ja": "「おまえの思う、最も強い者を召喚してやろう」",
+  "en": "\"I'll summon the strongest one you imagine\""
+ },
+ {
+  "id": 12200,
+  "file": 289,
+  "kind": "name",
+  "ja": "{03:50}",
+  "en": "{03:50}",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12201,
+  "file": 289,
+  "kind": "text",
+  "ja": "時間の流れの中に吸い込まれていった……",
+  "en": "It was sucked into the flow of time..."
+ },
+ {
+  "id": 12202,
+  "file": 289,
+  "kind": "text",
+  "ja": "魔法の力が、時間のはざまに吸い込まれた！",
+  "en": "Magic power was sucked into the rift in time!"
+ },
+ {
+  "id": 12203,
+  "file": 289,
+  "kind": "text",
+  "ja": "Ｇ．Ｆ．による守りが、打ち消された！",
+  "en": "The protection of the G.F. was nullified!"
+ },
+ {
+  "id": 12204,
+  "file": 289,
+  "kind": "text",
+  "ja": "アルティミシア「ふふっ　記憶がなくなる？」",
+  "en": "Ultimecia: \"Heh heh. Losing your memories?\""
+ },
+ {
+  "id": 12205,
+  "file": 289,
+  "kind": "text",
+  "ja": "「本当のＧ．Ｆ．の恐ろしさはそんなものではない」",
+  "en": "\"The true terror of G.F. is no such thing\""
+ },
+ {
+  "id": 12206,
+  "file": 289,
+  "kind": "text",
+  "ja": "「Ｇ．Ｆ．の真の恐ろしさ、きさまらに教えてやろう」",
+  "en": "\"I shall teach you the true terror of G.F.\""
+ },
+ {
+  "id": 12207,
+  "file": 289,
+  "kind": "text",
+  "ja": "「その力、見せてやれ！　{03:50}！」",
+  "en": "\"Show them that power! {03:50}!\""
+ },
+ {
+  "id": 12208,
+  "file": 289,
+  "kind": "text",
+  "ja": "時間の流れの中に吸い込まれていった……",
+  "en": "It was sucked into the flow of time..."
+ },
+ {
+  "id": 12300,
+  "file": 290,
+  "kind": "name",
+  "ja": "　",
+  "en": "",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12301,
+  "file": 290,
+  "kind": "text",
+  "ja": "アルティミシア「前置きは終わりだ！」",
+  "en": "Ultimecia: \"The preamble is over!\""
+ },
+ {
+  "id": 12302,
+  "file": 290,
+  "kind": "text",
+  "ja": "「今度は私が{03:50}にジャンクションしよう！」",
+  "en": "\"This time, I shall junction to {03:50}!\""
+ },
+ {
+  "id": 12400,
+  "file": 291,
+  "kind": "name",
+  "ja": "アルティミシア",
+  "en": "Ultimecia",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12401,
+  "file": 291,
+  "kind": "text",
+  "ja": "時間の流れの中に吸い込まれていった……",
+  "en": "It was sucked into the flow of time..."
+ },
+ {
+  "id": 12402,
+  "file": 291,
+  "kind": "text",
+  "ja": "魔法の力が、時間のはざまに吸い込まれた！",
+  "en": "Magic power was sucked into the rift in time!"
+ },
+ {
+  "id": 12403,
+  "file": 291,
+  "kind": "text",
+  "ja": "Ｇ．Ｆ．による守りが、打ち消された！",
+  "en": "The protection of the G.F. was nullified!"
+ },
+ {
+  "id": 12404,
+  "file": 291,
+  "kind": "text",
+  "ja": "アルティミシア「前置きは終わりだ！」",
+  "en": "Ultimecia: \"The preamble is over!\""
+ },
+ {
+  "id": 12405,
+  "file": 291,
+  "kind": "text",
+  "ja": "「今度は私が{03:50}にジャンクションしよう！」",
+  "en": "\"This time, I shall junction to {03:50}!\""
+ },
+ {
+  "id": 12406,
+  "file": 291,
+  "kind": "text",
+  "ja": "「うごごご……」",
+  "en": "\"Ugoggogh...\""
+ },
+ {
+  "id": 12500,
+  "file": 292,
+  "kind": "name",
+  "ja": "ヘリックス",
+  "en": "Helix",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12600,
+  "file": 293,
+  "kind": "name",
+  "ja": "アルティミシア",
+  "en": "Ultimecia",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12601,
+  "file": 293,
+  "kind": "text",
+  "ja": "時間の流れの中に吸い込まれていった……",
+  "en": "It was sucked into the flow of time..."
+ },
+ {
+  "id": 12602,
+  "file": 293,
+  "kind": "text",
+  "ja": "「わたしはアルティミシア」",
+  "en": "\"I am Ultimecia\""
+ },
+ {
+  "id": 12603,
+  "file": 293,
+  "kind": "text",
+  "ja": "Ｇ．Ｆ．による守りが、打ち消された！",
+  "en": "The protection of the G.F. was nullified!"
+ },
+ {
+  "id": 12604,
+  "file": 293,
+  "kind": "text",
+  "ja": "「すべての時間を圧縮し」",
+  "en": "\"I shall compress all time\""
+ },
+ {
+  "id": 12605,
+  "file": 293,
+  "kind": "text",
+  "ja": "「すべての存在を否定しましょう」",
+  "en": "\"and deny all existence\""
+ },
+ {
+  "id": 12606,
+  "file": 293,
+  "kind": "text",
+  "ja": "アルティミシア「思い出したことがあるかい」",
+  "en": "Ultimecia: \"Have you ever remembered\""
+ },
+ {
+  "id": 12607,
+  "file": 293,
+  "kind": "text",
+  "ja": "「子供の頃を」",
+  "en": "\"your childhood\""
+ },
+ {
+  "id": 12608,
+  "file": 293,
+  "kind": "text",
+  "ja": "「その感触」",
+  "en": "\"how it felt\""
+ },
+ {
+  "id": 12609,
+  "file": 293,
+  "kind": "text",
+  "ja": "「そのときの言葉」",
+  "en": "\"the words of that time\""
+ },
+ {
+  "id": 12610,
+  "file": 293,
+  "kind": "text",
+  "ja": "「そのときの気持ち」",
+  "en": "\"the feelings of that time\""
+ },
+ {
+  "id": 12611,
+  "file": 293,
+  "kind": "text",
+  "ja": "「大人になっていくにつれ」",
+  "en": "\"As you grow up\""
+ },
+ {
+  "id": 12612,
+  "file": 293,
+  "kind": "text",
+  "ja": "「何かを残して　何かを捨てていくのだろう」",
+  "en": "\"you keep some things  and cast others away\""
+ },
+ {
+  "id": 12613,
+  "file": 293,
+  "kind": "text",
+  "ja": "「時間は待ってはくれない」",
+  "en": "\"Time will not wait\""
+ },
+ {
+  "id": 12614,
+  "file": 293,
+  "kind": "text",
+  "ja": "「にぎりしめても」",
+  "en": "\"Even if you hold it tight\""
+ },
+ {
+  "id": 12615,
+  "file": 293,
+  "kind": "text",
+  "ja": "「ひらいたと同時に離れていく」",
+  "en": "\"the moment you open your hand  it's gone\""
+ },
+ {
+  "id": 12616,
+  "file": 293,
+  "kind": "text",
+  "ja": "「そして…」",
+  "en": "\"And then...\""
+ },
+ {
+  "id": 12800,
+  "file": 295,
+  "kind": "name",
+  "ja": "サイファー",
+  "en": "Seifer",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12801,
+  "file": 295,
+  "kind": "text",
+  "ja": "「４本目をくれたのは、あんた……」",
+  "en": "\"The one who gave me a fourth was you...\""
+ },
+ {
+  "id": 12802,
+  "file": 295,
+  "kind": "text",
+  "ja": "「ん？　オマエなのか……　バ……？」",
+  "en": "\"Hm? Is it you... Ba...?\""
+ },
+ {
+  "id": 12803,
+  "file": 295,
+  "kind": "text",
+  "ja": "「もしそうなら、オレの剣をかわせるはず！」",
+  "en": "\"If it is, you can dodge my sword!\""
+ },
+ {
+  "id": 12804,
+  "file": 295,
+  "kind": "text",
+  "ja": "「行くぜ！！」",
+  "en": "\"Here I come!!\""
+ },
+ {
+  "id": 12805,
+  "file": 295,
+  "kind": "text",
+  "ja": "「うが」",
+  "en": "\"Ugah\""
+ },
+ {
+  "id": 12806,
+  "file": 295,
+  "kind": "text",
+  "ja": "「ぎにゃぁぁぁぁ！！」",
+  "en": "\"Gnyaaaaahh!!\""
+ },
+ {
+  "id": 12807,
+  "file": 295,
+  "kind": "text",
+  "ja": "「どこにあるやら、次元のはざま」",
+  "en": "\"Where can it be, the rift between dimensions\""
+ },
+ {
+  "id": 12808,
+  "file": 295,
+  "kind": "text",
+  "ja": "{03:30}「オーディンが！？」",
+  "en": "{03:30}: \"Odin!?\""
+ },
+ {
+  "id": 12809,
+  "file": 295,
+  "kind": "text",
+  "ja": "サイファー「ふっ、この程度で俺を倒そうとはな」",
+  "en": "Seifer: \"Hmph, think this'll beat me?\""
+ },
+ {
+  "id": 12810,
+  "file": 295,
+  "kind": "text",
+  "ja": "サイファー「さぁ{03:30}、かかってきな！」",
+  "en": "Seifer: \"Now, {03:30}, come at me!\""
+ },
+ {
+  "id": 12811,
+  "file": 295,
+  "kind": "text",
+  "ja": "サイファー「顔のキズを、もう一つ増やしてやるぜ」",
+  "en": "Seifer: \"I'll give your face one more scar\""
+ },
+ {
+  "id": 12812,
+  "file": 295,
+  "kind": "text",
+  "ja": "サイファー「俺は、ここまでの男なのか……」",
+  "en": "Seifer: \"Is this as far as I go...\""
+ },
+ {
+  "id": 12900,
+  "file": 296,
+  "kind": "name",
+  "ja": "スラッパー",
+  "en": "Slapper",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 12901,
+  "file": 296,
+  "kind": "text",
+  "ja": "「ガルバディア魂を見せてやる！」",
+  "en": "\"We'll show you Galbadian spirit!\""
+ },
+ {
+  "id": 12902,
+  "file": 296,
+  "kind": "text",
+  "ja": "「フォーメーションＧ、行くぞ！！」",
+  "en": "\"Formation G, let's go!!\""
+ },
+ {
+  "id": 12903,
+  "file": 296,
+  "kind": "text",
+  "ja": "「フォーメーションＭ、やってやるぜ！」",
+  "en": "\"Formation M, let's do this!\""
+ },
+ {
+  "id": 12904,
+  "file": 296,
+  "kind": "text",
+  "ja": "「ラジャー！」",
+  "en": "\"Roger!\""
+ },
+ {
+  "id": 13000,
+  "file": 297,
+  "kind": "name",
+  "ja": "ウルフラマイター",
+  "en": "Wolframiter",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13001,
+  "file": 297,
+  "kind": "text",
+  "ja": "「グハハ！　物理攻撃ナド、キカヌワ！」",
+  "en": "\"GWAHAHA! PHYSICAL ATTACKS  USELESS!\""
+ },
+ {
+  "id": 13002,
+  "file": 297,
+  "kind": "text",
+  "ja": "「ソンナ　魔法ハ　オレニハ　キカヌ！」",
+  "en": "\"THAT MAGIC  WON'T WORK  ON ME!\""
+ },
+ {
+  "id": 13003,
+  "file": 297,
+  "kind": "text",
+  "ja": "「ソノ　Ｇ．Ｆ．　デハ　召喚スルダケ　ムダ！」",
+  "en": "\"THAT G.F.  IS USELESS  TO SUMMON!\""
+ },
+ {
+  "id": 13004,
+  "file": 297,
+  "kind": "text",
+  "ja": "「グワッ！　グラビデ　ハ　苦手ダ！！」",
+  "en": "\"GWAH! GRAVIDE  IS MY  WEAK SPOT!!\""
+ },
+ {
+  "id": 13005,
+  "file": 297,
+  "kind": "text",
+  "ja": "「{0C:65}！　コレデハ　負ケテシマウ！」",
+  "en": "\"{0C:65}! THIS WAY  I'LL LOSE!\""
+ },
+ {
+  "id": 13006,
+  "file": 297,
+  "kind": "text",
+  "ja": "「グハハ！　物理攻撃ナド、キカヌワ！」",
+  "en": "\"GWAHAHA! PHYSICAL ATTACKS  USELESS!\""
+ },
+ {
+  "id": 13100,
+  "file": 298,
+  "kind": "name",
+  "ja": "エルノーイル",
+  "en": "Elnoyle",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13200,
+  "file": 299,
+  "kind": "name",
+  "ja": "ティアマト",
+  "en": "Tiamat",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13201,
+  "file": 299,
+  "kind": "text",
+  "ja": "ダ　　　　　",
+  "en": "D"
+ },
+ {
+  "id": 13202,
+  "file": 299,
+  "kind": "text",
+  "ja": "ダー　　　　",
+  "en": "Da"
+ },
+ {
+  "id": 13203,
+  "file": 299,
+  "kind": "text",
+  "ja": "ダーク　　　",
+  "en": "Dar"
+ },
+ {
+  "id": 13204,
+  "file": 299,
+  "kind": "text",
+  "ja": "ダークフ　　",
+  "en": "Dark"
+ },
+ {
+  "id": 13205,
+  "file": 299,
+  "kind": "text",
+  "ja": "ダークフレ　",
+  "en": "Dark F"
+ },
+ {
+  "id": 13206,
+  "file": 299,
+  "kind": "text",
+  "ja": "ダ　　　　　",
+  "en": "D"
+ },
+ {
+  "id": 13300,
+  "file": 300,
+  "kind": "name",
+  "ja": "カトブレパス",
+  "en": "Catoblepas",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13301,
+  "file": 300,
+  "kind": "text",
+  "ja": "「ワレは、カトブレパス」",
+  "en": "\"I am Catoblepas\""
+ },
+ {
+  "id": 13302,
+  "file": 300,
+  "kind": "text",
+  "ja": "「雷を自在にあやつるこの私に、」",
+  "en": "\"Against me, who wields thunder at will,\""
+ },
+ {
+  "id": 13303,
+  "file": 300,
+  "kind": "text",
+  "ja": "「か弱き人間の身で、いどもうというのか……？」",
+  "en": "\"do you dare challenge me, as frail humans...?\""
+ },
+ {
+  "id": 13304,
+  "file": 300,
+  "kind": "text",
+  "ja": "「ワレは、カトブレパス」",
+  "en": "\"I am Catoblepas\""
+ },
+ {
+  "id": 13400,
+  "file": 301,
+  "kind": "name",
+  "ja": "ウェッジ",
+  "en": "Wedge",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13401,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジ「いたたっ！」",
+  "en": "Wedge: \"Ow, ow!\""
+ },
+ {
+  "id": 13402,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジ「こいつらに関わるとロクな事がないな」",
+  "en": "Wedge: \"Nothing good comes of these guys\""
+ },
+ {
+  "id": 13403,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジ「これ以上、降格されるのはイヤっす！」",
+  "en": "Wedge: \"No more demotions, please, sir!\""
+ },
+ {
+  "id": 13404,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジ「うう、イジメだぁ」",
+  "en": "Wedge: \"Ugh, this is bullying\""
+ },
+ {
+  "id": 13405,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジ「だからイヤだって言ったのに」",
+  "en": "Wedge: \"That's why I said I didn't wanna\""
+ },
+ {
+  "id": 13406,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジがキレた！",
+  "en": "Wedge snapped!"
+ },
+ {
+  "id": 13407,
+  "file": 301,
+  "kind": "text",
+  "ja": "キレています。",
+  "en": "He's snapped."
+ },
+ {
+  "id": 13408,
+  "file": 301,
+  "kind": "text",
+  "ja": "ウェッジ「いたたっ！」",
+  "en": "Wedge: \"Ow, ow!\""
+ },
+ {
+  "id": 13500,
+  "file": 302,
+  "kind": "name",
+  "ja": "ビッグス",
+  "en": "Biggs",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13501,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「きさまらのせいで降格されたんだ！」",
+  "en": "Biggs: \"I got demoted because of you!\""
+ },
+ {
+  "id": 13502,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「少佐から二等兵にされたんだぞ、おい」",
+  "en": "Biggs: \"From major to private, you hear me!\""
+ },
+ {
+  "id": 13503,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「いまこそ、そのウラミはらしてくれる」",
+  "en": "Biggs: \"Now I'll get my revenge\""
+ },
+ {
+  "id": 13504,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「まだまだ、これからよ！」",
+  "en": "Biggs: \"I'm just getting started!\""
+ },
+ {
+  "id": 13505,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「このバカ！　何をする！」",
+  "en": "Biggs: \"You idiot! What are you doing!\""
+ },
+ {
+  "id": 13506,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「これで、三等兵か……」",
+  "en": "Biggs: \"So now I'm a private third class...\""
+ },
+ {
+  "id": 13507,
+  "file": 302,
+  "kind": "text",
+  "ja": "ウェッジ「はっ、ボクは何をしていたんだ！？」",
+  "en": "Wedge: \"Huh, what was I doing!?\""
+ },
+ {
+  "id": 13508,
+  "file": 302,
+  "kind": "text",
+  "ja": "ビッグス「きさまらのせいで降格されたんだ！」",
+  "en": "Biggs: \"I got demoted because of you!\""
+ },
+ {
+  "id": 13600,
+  "file": 303,
+  "kind": "name",
+  "ja": "風神",
+  "en": "Fujin",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13601,
+  "file": 303,
+  "kind": "text",
+  "ja": "風神「我、決意」",
+  "en": "Fujin: \"I, RESOLVED\""
+ },
+ {
+  "id": 13602,
+  "file": 303,
+  "kind": "text",
+  "ja": "風神「倒、全敵。助、サイファー」",
+  "en": "Fujin: \"DEFEAT, ALL FOES. AID, SEIFER\""
+ },
+ {
+  "id": 13603,
+  "file": 303,
+  "kind": "text",
+  "ja": "風神「無情……」",
+  "en": "Fujin: \"MERCILESS...\""
+ },
+ {
+  "id": 13604,
+  "file": 303,
+  "kind": "text",
+  "ja": "風神「我、決意」",
+  "en": "Fujin: \"I, RESOLVED\""
+ },
+ {
+  "id": 13700,
+  "file": 304,
+  "kind": "name",
+  "ja": "雷神",
+  "en": "Raijin",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13701,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「ほ～ら、俺が言ったとおりになったもんよ」",
+  "en": "Raijin: \"See~, it went just like I said, ya know\""
+ },
+ {
+  "id": 13702,
+  "file": 304,
+  "kind": "text",
+  "ja": "風神「……」",
+  "en": "Fujin: \"...\""
+ },
+ {
+  "id": 13703,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「ま、また負けちまったもんよ……」",
+  "en": "Raijin: \"W-we lost again, ya know...\""
+ },
+ {
+  "id": 13704,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「やるな、{03:30}！」",
+  "en": "Raijin: \"Not bad, {03:30}!\""
+ },
+ {
+  "id": 13705,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「サイファーがライバルと認めるだけはあるもんよ」",
+  "en": "Raijin: \"Worthy of Seifer's rival, ya know\""
+ },
+ {
+  "id": 13706,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「さ、さすが！」",
+  "en": "Raijin: \"N-nice one!\""
+ },
+ {
+  "id": 13707,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「サイファーが恐れるだけの事はあるもんよ」",
+  "en": "Raijin: \"No wonder Seifer fears you, ya know\""
+ },
+ {
+  "id": 13708,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「俺のホンキの力、思い知れだもんよ」",
+  "en": "Raijin: \"Feel my real power, ya know\""
+ },
+ {
+  "id": 13709,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「カクゴするもんよ！」",
+  "en": "Raijin: \"Brace yourself, ya know!\""
+ },
+ {
+  "id": 13710,
+  "file": 304,
+  "kind": "text",
+  "ja": "雷神「おなごと言えども、ヨウシャしないもんよ」",
+  "en": "Raijin: \"Girl or not, I won't go easy, ya know\""
+ },
+ {
+  "id": 13800,
+  "file": 305,
+  "kind": "name",
+  "ja": "ＵＦＯ？",
+  "en": "UFO?",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 13900,
+  "file": 306,
+  "kind": "name",
+  "ja": "ＵＦＯ？",
+  "en": "UFO?",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 14000,
+  "file": 307,
+  "kind": "name",
+  "ja": "ＵＦＯ？",
+  "en": "UFO?",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 14100,
+  "file": 308,
+  "kind": "name",
+  "ja": "ＵＦＯ？",
+  "en": "UFO?",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 14200,
+  "file": 309,
+  "kind": "name",
+  "ja": "ナムタル・ウトク",
+  "en": "Namtar Utoku",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 14201,
+  "file": 309,
+  "kind": "text",
+  "ja": "{03:31}「わわわ、何がおこった！？」",
+  "en": "{03:31}: \"Wh-wh-whoa, what happened!?\""
+ },
+ {
+  "id": 14202,
+  "file": 309,
+  "kind": "text",
+  "ja": "{03:30}「化け物め……」",
+  "en": "{03:30}: \"Monster...\""
+ },
+ {
+  "id": 14203,
+  "file": 309,
+  "kind": "text",
+  "ja": "{03:35}「キモチわる～い！」",
+  "en": "{03:35}: \"Eww, that's gro~ss!\""
+ },
+ {
+  "id": 14204,
+  "file": 309,
+  "kind": "text",
+  "ja": "{03:31}「わわわ、何がおこった！？」",
+  "en": "{03:31}: \"Wh-wh-whoa, what happened!?\""
+ },
+ {
+  "id": 14300,
+  "file": 310,
+  "kind": "name",
+  "ja": "コマンド兵",
+  "en": "Command Soldier",
+  "bytes": 23,
+  "max": 128
+ },
+ {
+  "id": 14301,
+  "file": 310,
+  "kind": "text",
+  "ja": "「隊長！　こいつら、手強いです！」",
+  "en": "\"Captain! These guys are tough!\""
+ },
+ {
+  "id": 14302,
+  "file": 310,
+  "kind": "text",
+  "ja": "「た、隊長……」",
+  "en": "\"C-Captain...\""
+ },
+ {
+  "id": 14303,
+  "file": 310,
+  "kind": "text",
+  "ja": "「ぐはぁっ！」",
+  "en": "\"Gwahh!\""
+ },
+ {
+  "id": 14304,
+  "file": 310,
+  "kind": "text",
+  "ja": "「きさまら、よくも作戦のジャマを！」",
+  "en": "\"How dare you interfere with our operation!\""
+ },
+ {
+  "id": 14305,
+  "file": 310,
+  "kind": "text",
+  "ja": "「生きて帰れると思うなよ……」",
+  "en": "\"Don't think you'll get out of here alive...\""
+ },
+ {
+  "id": 14306,
+  "file": 310,
+  "kind": "text",
+  "ja": "「隊長！　こいつら、手強いです！」",
+  "en": "\"Captain! These guys are tough!\""
+ }
+]

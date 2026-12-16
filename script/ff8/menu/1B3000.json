@@ -37,7 +37,7 @@
  {
   "id": 5,
   "ja": "第６問\n\nベルヘルメルヘルというモンスターがいる\n\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
-  "en": "Question 6\n\nThere is a monster called Belhelmel.\n\n\n\n    {0B:20}YES          {0B:21}NO",
+  "en": "Question 6\n\nThere is a monster called Belhelmelhel.\n\n\n\n    {0B:20}YES          {0B:21}NO",
   "max": 254,
   "answer": 0
  },
