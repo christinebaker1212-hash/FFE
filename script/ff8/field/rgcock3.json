@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "『こちらスペースポート。\n　こちら{0E:21}スペースポート』",
-  "en": ""
+  "en": "\"This is Spaceport.\n This is {0E:21} Spaceport\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "『飛船ラグナロク応答せよ。\n　飛船ラグナロク応答せよ』",
-  "en": ""
+  "en": "\"Flyship Ragnarok, respond.\n Flyship Ragnarok, respond\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "『こちら{0E:21}宇宙ポート。\n　飛船ラグナロク応答せよ』",
-  "en": ""
+  "en": "\"This is {0E:21} Space Port.\n Flyship Ragnarok, respond\""
  },
  {
   "id": 11,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "『ラグナロク……１５年ぶりだ』",
-  "en": ""
+  "en": "\"The Ragnarok... after 15 years\""
  },
  {
   "id": 17,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "『目の前にタッチパネルが見えるだろ？』",
-  "en": ""
+  "en": "\"You see a touch panel in front of you?\""
  },
  {
   "id": 26,
@@ -202,17 +202,17 @@
  {
   "id": 40,
   "ja": "『それから……』",
-  "en": ""
+  "en": "\"And also...\""
  },
  {
   "id": 41,
   "ja": "『効果があるのかは知らないが\n　言っておきたい言葉がある』",
-  "en": ""
+  "en": "\"I don't know if it'll do any good, but\n there's something I want to say\""
  },
  {
   "id": 42,
   "ja": "『{0E:21}・エアステーション\n　スタッフ一同、貴船の幸運を祈る』",
-  "en": ""
+  "en": "\"All of us at {0E:21} Air Station\n wish your ship good luck\""
  },
  {
   "id": 43,
@@ -272,17 +272,17 @@
  {
   "id": 54,
   "ja": "{03:34}\n「子供のころは？」",
-  "en": ""
+  "en": "{03:34}\n\"What about when you were little?\""
  },
  {
   "id": 55,
   "ja": "{03:34}\n「両親に触れたり・触れられたり\n　だっこされたり……安心しなかった？」",
-  "en": ""
+  "en": "{03:34}\n\"Touching your parents, being touched,\n being held... didn't it make you feel safe?\""
  },
  {
   "id": 56,
   "ja": "{03:30}\n「両親……知らないんだ。\n　どんなに記憶をたどっても出てこない」",
-  "en": ""
+  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I search, nothing comes\""
  },
  {
   "id": 57,
@@ -307,22 +307,22 @@
  {
   "id": 61,
   "ja": "{03:30}\n「そうだな」",
-  "en": ""
+  "en": "{03:30}\n\"I guess\""
  },
  {
   "id": 62,
   "ja": "{03:30}\n「でも、いなくなった。\n　引き離された」",
-  "en": ""
+  "en": "{03:30}\n\"But she disappeared.\n We were pulled apart\""
  },
  {
   "id": 63,
   "ja": "{03:30}\n「それからかもしれない」",
-  "en": ""
+  "en": "{03:30}\n\"Maybe that's when it started\""
  },
  {
   "id": 64,
   "ja": "{03:30}\n「安らぎ……ぬくもり……\n　そういうのが恐いんだ」",
-  "en": ""
+  "en": "{03:30}\n\"Comfort... warmth...\n that kind of thing scares me\""
  },
  {
   "id": 65,
@@ -332,12 +332,12 @@
  {
   "id": 66,
   "ja": "{03:34}\n「失うのが恐いから\n　それなら最初からいらない？」",
-  "en": ""
+  "en": "{03:34}\n\"You're scared to lose it,\n so you'd rather not have it at all?\""
  },
  {
   "id": 67,
   "ja": "{03:34}\n「だから仲間なんて\n　いらないって言ってたんだね」",
-  "en": ""
+  "en": "{03:34}\n\"So that's why you said\n you didn't need friends\""
  },
  {
   "id": 68,
@@ -347,12 +347,12 @@
  {
   "id": 69,
   "ja": "{03:34}\n「{03:30}はそうやって……」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, that's how you...\""
  },
  {
   "id": 70,
   "ja": "{03:34}\n「そうやって、楽しいことやうれしいこと\n　たくさん逃してきたんだね」",
-  "en": ""
+  "en": "{03:34}\n\"That's how you let so many fun,\n happy things pass you by\""
  },
  {
   "id": 71,
@@ -372,22 +372,22 @@
  {
   "id": 74,
   "ja": "{03:34}\n「わたしは……こうしてるの、好きなの」",
-  "en": ""
+  "en": "{03:34}\n\"I... like being like this\""
  },
  {
   "id": 75,
   "ja": "{03:34}\n「お母さんに抱かれたり、\n　くっついているのが好きだった」",
-  "en": ""
+  "en": "{03:34}\n\"I loved being held by my mom\n and snuggling up to her\""
  },
  {
   "id": 76,
   "ja": "{03:34}\n「優しい頃のお父さんにも\n　いっつもくっついてた」",
-  "en": ""
+  "en": "{03:34}\n\"I always snuggled up to my dad, too,\n back when he was gentle\""
  },
  {
   "id": 77,
   "ja": "{03:34}\n「お母さんや優しい頃のお父さんに\n　くっついているのが好きだった」",
-  "en": ""
+  "en": "{03:34}\n\"I loved snuggling up to my mom\n and to my dad, back when he was gentle\""
  },
  {
   "id": 78,
@@ -397,12 +397,12 @@
  {
   "id": 79,
   "ja": "{03:34}\n「もちろん」",
-  "en": ""
+  "en": "{03:34}\n\"Of course\""
  },
  {
   "id": 80,
   "ja": "{03:34}\n「{03:30}は、いま、わたしに\n　一番安心をくれる{09:40}ひと」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, right now, you're the one\n who makes me feel the safest{09:40}\""
  },
  {
   "id": 81,
@@ -412,7 +412,7 @@
  {
   "id": 82,
   "ja": "{03:34}\n「ま、がっかりも、腹立ったりも\n　ジリジリさせられるのも多いんだけどねぇ」",
-  "en": ""
+  "en": "{03:34}\n\"Well, you also let me down, make me mad,\n and drive me up the wall a lot, thouuugh\""
  },
  {
   "id": 83,
@@ -427,12 +427,12 @@
  {
   "id": 85,
   "ja": "{03:34}\n「お母さん、死んじゃって\n　お父さんとも上手くいかなくて……」{01}「それからは、こんなに\n　触れたいと思った人、いないよ」",
-  "en": ""
+  "en": "{03:34}\n\"After my mom died,\n and things went bad with my dad...\"{01}\"Since then, there's been no one\n I've wanted to touch this much\""
  },
  {
   "id": 86,
   "ja": "{03:34}\n「ホントだよ。\n　ホントなんだからね」",
-  "en": ""
+  "en": "{03:34}\n\"It's true.\n It really is, okay?\""
  },
  {
   "id": 87,
@@ -452,7 +452,7 @@
  {
   "id": 90,
   "ja": "{03:30}\n「妬く？　誰にだよ」",
-  "en": ""
+  "en": "{03:30}\n\"Jealous?  Of who?\""
  },
  {
   "id": 91,
@@ -552,7 +552,7 @@
  {
   "id": 110,
   "ja": "（いつ何がおこるか\n　わからないぞ）",
-  "en": ""
+  "en": "(There's no telling when\n something might happen)"
  },
  {
   "id": 111,
@@ -562,17 +562,17 @@
  {
   "id": 112,
   "ja": "{03:30}\n「そう信じるしかないだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"All we can do is believe that, right?\""
  },
  {
   "id": 113,
   "ja": "{03:30}\n「俺たちには何もできない」",
-  "en": ""
+  "en": "{03:30}\n\"There's nothing we can do\""
  },
  {
   "id": 114,
   "ja": "{03:34}\n「帰ったら……{09:40}\n　一緒にいられなくなるね」",
-  "en": ""
+  "en": "{03:34}\n\"Once we're back...{09:40}\n we won't be able to be together\""
  },
  {
   "id": 115,
@@ -582,12 +582,12 @@
  {
   "id": 116,
   "ja": "{03:30}\n「未来のことはわからない。\n　保証なんて誰にもできない」",
-  "en": ""
+  "en": "{03:30}\n\"Nobody knows the future.\n No one can make guarantees\""
  },
  {
   "id": 117,
   "ja": "{03:30}\n「そう言ってたのは{09:40}\n　{03:34}だろ？」",
-  "en": ""
+  "en": "{03:30}\n\"The one who said that{09:40}\n was {03:34}, right?\""
  },
  {
   "id": 118,
@@ -597,12 +597,12 @@
  {
   "id": 119,
   "ja": "{03:30}\n「帰ってからのことは\n　……帰ってから考えるさ」",
-  "en": ""
+  "en": "{03:30}\n\"What happens after we get back\n ...we'll think about after we get back\""
  },
  {
   "id": 120,
   "ja": "{03:34}\n「みんな許して…、{09:40}くれないよ…」",
-  "en": ""
+  "en": "{03:34}\n\"No one's gonna.., {09:40}forgive me..\""
  },
  {
   "id": 121,
@@ -612,7 +612,7 @@
  {
   "id": 122,
   "ja": "『こちらエアステーション。\n　ラグナロク応答せよ』",
-  "en": ""
+  "en": "\"This is Air Station.\n Ragnarok, respond\""
  },
  {
   "id": 123,
@@ -627,22 +627,22 @@
  {
   "id": 125,
   "ja": "『我々は脱出ポッド回収作業をしている』",
-  "en": ""
+  "en": "\"We're recovering the escape pods\""
  },
  {
   "id": 126,
   "ja": "『事件のことは\n　だいたい把握している』",
-  "en": ""
+  "en": "\"We've got a rough picture\n of the incident\""
  },
  {
   "id": 127,
   "ja": "『ステーションの人間が\n　ラグナロクには乗っていないそうだな』",
-  "en": ""
+  "en": "\"We hear no one from the station\n is aboard the Ragnarok\""
  },
  {
   "id": 128,
   "ja": "『そちらの人数を教えてくれ』",
-  "en": ""
+  "en": "\"Tell us your headcount\""
  },
  {
   "id": 129,
@@ -652,7 +652,7 @@
  {
   "id": 130,
   "ja": "『……\n　あんた、名前は？』",
-  "en": ""
+  "en": "\"...\n What's your name?\""
  },
  {
   "id": 131,
@@ -672,7 +672,7 @@
  {
   "id": 134,
   "ja": "『{03:34}？\n　魔女だな！？\n　魔女が乗ってるんだな！？』",
-  "en": ""
+  "en": "\"{03:34}?\n The Witch, isn't it!?\n The Witch is aboard, isn't she!?\""
  },
  {
   "id": 135,
@@ -682,7 +682,7 @@
  {
   "id": 136,
   "ja": "{03:34}\n「わたし……魔女になっちゃった。\n　{09:30}{03:30}と一緒にいられない」",
-  "en": ""
+  "en": "{03:34}\n\"I... ended up becoming a Witch.\n {09:30}I can't be with {03:30}\""
  },
  {
   "id": 137,
@@ -712,7 +712,7 @@
  {
   "id": 142,
   "ja": "{03:34}\n「わたし……{09:40}こわい」",
-  "en": ""
+  "en": "{03:34}\n\"I'm...{09:40} scared\""
  },
  {
   "id": 143,
