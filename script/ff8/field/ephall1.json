@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "官邸を出ますか？\nはい\nいいえ",
-  "en": ""
+  "en": "Leave the Palace?\nYes\nNo"
  },
  {
   "id": 2,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "クイーン\n「ここエスタで採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in Esta are as follows"
  },
  {
   "id": 32,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "クイーン\n「このルールをエスタエリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Esta area?\"\nYes\nNo"
  },
  {
   "id": 42,
@@ -347,6 +347,6 @@
  {
   "id": 69,
   "ja": "クイーン\n「ここエスタエリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Esta area\""
  }
 ]

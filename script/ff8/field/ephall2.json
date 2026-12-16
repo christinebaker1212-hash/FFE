@@ -7,46 +7,46 @@
  {
   "id": 1,
   "ja": "大統領秘書\n「まったく、大統領ったらいつのまに\n　こんなにたくさん……」",
-  "en": ""
+  "en": "Presidential Secretary\n\"Honestly, when did the President\n get so many of these...\""
  },
  {
   "id": 2,
   "ja": "「あ、これ？\n　各地から本を取り寄せていらっしゃるの」{01}「どうしようかしら……」",
-  "en": ""
+  "en": "\"Oh, these?\n He has books sent in from all over\"{01}\"What should I do...\""
  },
  {
   "id": 3,
   "ja": "大統領秘書\n「しょうがないわね、もう……」",
-  "en": ""
+  "en": "Presidential Secretary\n\"Oh, it can't be helped...\""
  },
  {
   "id": 4,
   "ja": "『オカルトファン　ＩＶ』を手にいれた！",
-  "en": ""
+  "en": "Received \"Occult Fan IV\"!"
  },
  {
   "id": 5,
   "ja": "大統領秘書\n「困ったわ……」",
-  "en": ""
+  "en": "Presidential Secretary\n\"What a problem...\""
  },
  {
   "id": 6,
   "ja": "大統領秘書\n「街……元どおりになるといいのですが」",
-  "en": ""
+  "en": "Presidential Secretary\n\"I hope the city... goes back to how it was\""
  },
  {
   "id": 7,
   "ja": "大統領秘書\n「許可は出してあります、どうぞ」",
-  "en": ""
+  "en": "Presidential Secretary\n\"Permission has been given, go ahead\""
  },
  {
   "id": 8,
   "ja": "市街じょうほう\nプレートリフター　　ＯＫ\n回復エリア　　　　　ＯＫ\nレンタカー　　　　　ＯＫ\nショッピングモール　ＯＫ",
-  "en": ""
+  "en": "City Info\nPlate Lifter                  OK\nRecovery Area              OK\nRental Car                    OK\nShopping Mall                OK"
  },
  {
   "id": 9,
   "ja": "　　市街じょうほう\nプレートリフター　　ＮＧ\n回復エリア　　　　　ＯＫ\nレンタカー　　　　　ＯＫ\nショッピングモール　ＯＫ",
-  "en": ""
+  "en": "   City Info\nPlate Lifter                  NG\nRecovery Area              OK\nRental Car                    OK\nShopping Mall                OK"
  }
 ]
