@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「他人事のように言うのも何だが……\n　この村は不自由の中に自由を\n　見いだそうとしてるんだろうな」",
-  "en": "\"Odd to talk like it's not my concern, but...\n but this village is trying to find\n freedom within constraint, I suppose.\""
+  "en": "\"Odd to talk like it's not my concern, but...\n this village is trying to find\n freedom within constraint, I suppose.\""
  },
  {
   "id": 2,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「長老の付き人が像建造に関わるか……\n　さすがにそろそろ完成かな」",
-  "en": "\"Elder's attendant is helping on the statue...\n it must be nearly done at last.\""
+  "en": "\"The Elder's attendant is on the statue too...\n it must be nearly done at last.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:30}\n「風が流れている……\n　『風石』ってわけか……」",
-  "en": "{03:30}\n\"Wind is flowing...\n So it's a 'Mistral Stone'...\""
+  "en": "{03:30}\n\"There's wind flowing...\n So it's a 'Mistral Stone'...\""
  },
  {
   "id": 13,
