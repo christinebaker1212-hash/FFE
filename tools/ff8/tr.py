@@ -1,4 +1,5 @@
-"""Translation helper for script/ff8/field/*.json.
+"""Translation helper for script/ff8/field/*.json and the other text groups
+(script/ff8/<group>/*.json, named '<group>/<file>' on the command line and in batches).
 
   tr.py todo FIELD [MAX]   print untranslated messages of FIELD (one per unique ja), filling
                            any whose identical ja is already translated elsewhere
@@ -27,15 +28,36 @@ NAMES = {'{03:30}': 'Squall', '{03:34}': 'Rinoa', '{03:38}': 'Laguna', '{03:40}'
          '{03:60}': 'Angelo', '{03:35}': 'Selphie'}
 MAXW, SLACK = 288, 16
 
+GROUPS = ['kernel', 'menu', 'battle', 'world', 'exe']
+
+def path_of(name):
+    if '/' in name: return os.path.join(ROOT, 'script', 'ff8', name + '.json')
+    return os.path.join(FIELD, name + '.json')
+
+def group_of(name):
+    return name.split('/')[0] if '/' in name else 'field'
+
 def load(name):
-    return json.load(open(os.path.join(FIELD, name + '.json'), encoding='utf-8'))
+    return json.load(open(path_of(name), encoding='utf-8'))
 
 def save(name, rows):
-    with open(os.path.join(FIELD, name + '.json'), 'w', encoding='utf-8') as fh:
+    with open(path_of(name), 'w', encoding='utf-8') as fh:
         json.dump(rows, fh, ensure_ascii=False, indent=1); fh.write('\n')
 
-def all_fields():
-    return sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(FIELD, '*.json')))
+def all_fields(group=None):
+    out = []
+    if group in (None, 'field'):
+        out += sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(FIELD, '*.json')))
+    for g in GROUPS:
+        if group in (None, g):
+            out += sorted(g + '/' + os.path.basename(p)[:-5]
+                          for p in glob.glob(os.path.join(ROOT, 'script', 'ff8', g, '*.json')))
+    return out
+
+def row(name, rows, i):
+    for r in rows:
+        if r['id'] == i: return r
+    raise KeyError('%s %d' % (name, i))
 
 _jw = _ew = None
 def widths():
@@ -61,7 +83,7 @@ def line_w(s, table, default):
 def pages(s):
     return s.split('{01}')
 
-def check_one(ja, en):
+def check_one(ja, en, mx=None):
     errs = []
     if sorted(TOK.findall(ja)) != sorted(TOK.findall(en)):
         errs.append('tokens %s != %s' % (TOK.findall(ja), TOK.findall(en)))
@@ -72,21 +94,21 @@ def check_one(ja, en):
     if bad: errs.append('chars %s' % ''.join(sorted(bad)))
     jw, ew = widths()
     for pj, pe in zip(pages(ja), pages(en)):
-        lim = max([line_w(l, jw, 13) for l in pj.split('\n')] + [MAXW])
+        lim = mx if mx is not None else max([line_w(l, jw, 13) for l in pj.split('\n')] + [MAXW])
         for l in pe.split('\n'):
             w = line_w(l, ew, 8)
             if w > lim: errs.append('wide %d>%d: %s' % (w, lim, l))
     return errs
 
-def index_ja():
+def index_ja(group=None):
     idx = {}
-    for n in all_fields():
+    for n in all_fields(group):
         for r in load(n):
             if r['en']: idx.setdefault(r['ja'], r['en'])
     return idx
 
 def todo(name, mx=10 ** 9):
-    idx = index_ja()
+    idx = index_ja(group_of(name))
     rows = load(name); changed = False; seen = set(); k = 0
     for r in rows:
         if r['en'] or not r['ja'].strip(): continue
@@ -110,16 +132,17 @@ def put(path):
         return cache[f]
     for f, i, lines in ent:
         while lines and lines[-1] == '': lines.pop()
-        r = rows_of(f)[i]
+        r = row(f, rows_of(f), i)
         # keep the same number of trailing newlines as the Japanese
         en = '\n'.join(lines) + '\n' * (len(r['ja']) - len(r['ja'].rstrip('\n')))
-        for e in check_one(r['ja'], en): print('%s %d: %s' % (f, i, e))
-        tr[r['ja']] = en
+        for e in check_one(r['ja'], en, r.get('max')): print('%s %d: %s' % (f, i, e))
+        tr.setdefault(group_of(f), {})[r['ja']] = en
     n = 0
-    for f in all_fields():
+    for f in [x for g in tr for x in all_fields(g)]:
+        t = tr[group_of(f)]
         rows = rows_of(f); ch = False
         for r in rows:
-            if r['ja'] in tr and r['en'] != tr[r['ja']]: r['en'] = tr[r['ja']]; ch = True; n += 1
+            if r['ja'] in t and r['en'] != t[r['ja']]: r['en'] = t[r['ja']]; ch = True; n += 1
         if ch: save(f, rows)
     print('stored %d entries, %d messages updated' % (len(ent), n))
 
@@ -127,10 +150,10 @@ def check(names):
     for f in names or all_fields():
         for r in load(f):
             if r['en']:
-                for e in check_one(r['ja'], r['en']): print('%s %d: %s' % (f, r['id'], e))
+                for e in check_one(r['ja'], r['en'], r.get('max')): print('%s %d: %s' % (f, r['id'], e))
 
-def stats():
-    t = d = 0; fd = 0; fl = all_fields()
+def stats(group=None):
+    t = d = 0; fd = 0; fl = all_fields(group)
     for f in fl:
         rows = load(f); t += len(rows); k = sum(1 for r in rows if r['en'] or not r['ja'].strip()); d += k
         fd += k == len(rows)
@@ -141,4 +164,4 @@ if __name__ == '__main__':
     if a[0] == 'todo': todo(a[1], int(a[2]) if len(a) > 2 else 10 ** 9)
     elif a[0] == 'put': put(a[1])
     elif a[0] == 'check': check(a[1:])
-    elif a[0] == 'stats': stats()
+    elif a[0] == 'stats': stats(a[1] if len(a) > 1 else None)
