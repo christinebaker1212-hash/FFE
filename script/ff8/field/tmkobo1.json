@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「あ、スルドイ」",
-  "en": "\"Ah, sharp.\""
+  "en": "\"Ooh, you're sharp.\""
  },
  {
   "id": 14,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "ラグナ\n「あ、そう？」",
-  "en": "Laguna\n\"Oh, yeah?\""
+  "en": "Laguna\n\"Oh, really?\""
  },
  {
   "id": 27,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "長老のおつき\n「会いたいですね。道も共にしたい。\n　今のシュミ族を見て欲しいし、\n　今のラグナ殿を見てみたい……」",
-  "en": "Elder's Attendant\n\"I'd like to see him. And walk the same road.\n I'd want him to see the Shumi tribe now,\n and I'd like to see Sir Laguna now...\""
+  "en": "Elder's Attendant\n\"I'd like to see him. And walk the same road.\n I'd want him to see the Shumi of today,\n and I wish to see Sir Laguna as he is today...\""
  },
  {
   "id": 38,
@@ -217,12 +217,12 @@
  {
   "id": 43,
   "ja": "長老のおつき\n「待ってくださいよ。ちょーろー」",
-  "en": "Elder's Attendant\n\"Wait for me. Eeelderrr.\""
+  "en": "Elder's Attendant\n\"Wait up, Eeelderrr.\""
  },
  {
   "id": 44,
   "ja": "おつきの声\n「{06:22}会いたいですね。道も共にしたい。\n　今のシュミ族を見て欲しいし、\n　今のラグナ殿を見てみたい……{06:27}」",
-  "en": "Attendant's Voice\n\"{06:22}I'd like to see him. And walk the same road.\n I'd want him to see the Shumi tribe now,\n and I'd like to see Sir Laguna now...{06:27}\""
+  "en": "Attendant's Voice\n\"{06:22}I'd like to see him. And walk the same road.\n I'd want him to see the Shumi of today,\n and I wish to see Sir Laguna as he is today...{06:27}\""
  },
  {
   "id": 45,
@@ -237,12 +237,12 @@
  {
   "id": 47,
   "ja": "長老\n「……すみません、彼と二人に」",
-  "en": "Elder\n\"...Pardon me, leave me alone with him.\""
+  "en": "Elder\n\"...Pardon me. Leave the two of us alone.\""
  },
  {
   "id": 48,
   "ja": "長老のおつき\n「……覚えてますか１７年前……」",
-  "en": "Elder's Attendant\n\"...Remember 17 years ago...\""
+  "en": "Elder's Attendant\n\"...Do you remember, 17 years ago...\""
  },
  {
   "id": 49,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "長老のおつき\n「すばらしい人だった。言う事も、やる事も凄いけど\n　何よりも目線が僕の高さだったんです」",
-  "en": "Elder's Attendant\n\"He was great. Amazing words and deeds, but\n above all, his eyes met mine at my height.\""
+  "en": "Elder's Attendant\n\"He was great. Amazing words and deeds, but\n above all, he looked at me at my own level.\""
  },
  {
   "id": 54,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "長老のおつき\n「早く変身してお役に立ちたいと思って\n　もう十数年ですか……でも結局……その」",
-  "en": "Elder's Attendant\n\"I wanted to transform soon and be of use,\n it's been 10-plus years... but in the end... um.\""
+  "en": "Elder's Attendant\n\"I've wanted to transform and be of use\n for 10-plus years now... but in the end... um.\""
  },
  {
   "id": 56,
@@ -287,12 +287,12 @@
  {
   "id": 57,
   "ja": "長老のおつき\n「私が長老にねえ……迷惑しかかけてないようですけど」",
-  "en": "Elder's Attendant\n\"Me as Elder, huh... All I do is cause trouble.\""
+  "en": "Elder's Attendant\n\"Me as Elder, huh... I've only caused trouble.\""
  },
  {
   "id": 58,
   "ja": "長老\n「我々にも『変化』は必要なのだろう……\n　不自由の中での話だが」",
-  "en": "Elder\n\"Even we must need 'change'...\n albeit within our confinement.\""
+  "en": "Elder\n\"Even we need 'change', I suppose...\n albeit within our confinement.\""
  },
  {
   "id": 59,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "長老\n「とうとう完成……か」",
-  "en": "Elder\n\"Finally complete... is it?\""
+  "en": "Elder\n\"At last, it is complete... hm.\""
  },
  {
   "id": 69,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "釣りじいさん\n「やーっと完成なのに案の定{06:2A}ぱー{06:27}といかんの\n　そう思ったで、Ｆ．Ｈ．より曲を用意しといた」",
-  "en": "Old Fisherman\n\"Finally done, and sure enough no {06:2A}big bang{06:27}, eh\n Figured so, so I readied a tune from F.H.\""
+  "en": "Old Fisherman\n\"Finally done, and sure enough no {06:2A}big bang{06:27}, eh.\n Figured so, I readied a tune from F.H.\""
  },
  {
   "id": 74,
@@ -382,7 +382,7 @@
  {
   "id": 76,
   "ja": "釣りじいさん\n「なななんじゃ、Ｆ．Ｈ．で演奏したんだから\n　Ｆ．Ｈ．にも使用権ありぢゃろが」",
-  "en": "Old Fisherman\n\"Wh-wh-what, it was played in F.H.,\n so F.H. has usage rights too, don't it.\""
+  "en": "Old Fisherman\n\"Wh-wh-what, it was played in F.H.,\n so F.H. has usage rights too, don't it?\""
  },
  {
   "id": 77,
@@ -467,7 +467,7 @@
  {
   "id": 93,
   "ja": "「は～　いそがし　いそがし」",
-  "en": "\"Hoo~  Busy  busy.\""
+  "en": "\"Hoo~  Busy, busy.\""
  },
  {
   "id": 94,
@@ -477,7 +477,7 @@
  {
   "id": 95,
   "ja": "{03:30}\n「その…変……いや\n　変わった歩き方だな」",
-  "en": "{03:30}\n\"That's a.. weird... I mean,\n unusual way of walking.\""
+  "en": "{03:30}\n\"That's a... weird... I mean,\n unusual way of walking.\""
  },
  {
   "id": 96,
@@ -487,12 +487,12 @@
  {
   "id": 97,
   "ja": "「シュミ族にとって\n　作業する手のひらは命ですから\n　『守る』意味と……」",
-  "en": "\"For the Shumi tribe,\n our working palms are our life,\n so there's the meaning of 'protecting' them...\""
+  "en": "\"For the Shumi tribe,\n our working palms are our life,\n so it means 'protecting' them...\""
  },
  {
   "id": 98,
   "ja": "「まだまだ人に見せられるような\n　手でないという『未熟』の意味の\n　２つが込められてるんです」",
-  "en": "\"...and that they're not yet hands\n fit to show others, the meaning of 'unskilled'.\n Those 2 meanings are packed into it.\""
+  "en": "\"...and 'unskilled', since they're not yet\n hands fit to be shown to others.\n Those 2 meanings are packed into it.\""
  },
  {
   "id": 99,

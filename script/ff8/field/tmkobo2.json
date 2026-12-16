@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "おつきの声\n「{06:22}会いたいですね。道も共にしたい。\n　今のシュミ族を見て欲しいし、\n　今のラグナ殿を見てもみたい……{06:27}」",
-  "en": "Attendant's Voice\n\"{06:22}I'd like to see him. And walk the same road.\n I'd want him to see the Shumi tribe now,\n and I'd like to see Sir Laguna now, too...{06:27}\""
+  "en": "Attendant's Voice\n\"{06:22}I'd like to see him. And walk the same road.\n I'd want him to see the Shumi of today,\n and I'd see Sir Laguna as he is now, too...{06:27}\""
  },
  {
   "id": 1,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "ツクリテ\n「見に来られたようだな」",
-  "en": "Crafter\n\"Seems he has come to see.\""
+  "en": "Crafter\n\"Seems he has come to see it.\""
  },
  {
   "id": 7,
   "ja": "像を造る者\n「すばらしいですね。この曲」",
-  "en": "Statue Maker\n\"It's wonderful. This music.\""
+  "en": "Statue Maker\n\"It's wonderful, this music.\""
  },
  {
   "id": 8,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "長老のおつき\n「やっぱあいつかな……\n　ツクリテ……でも、すかしてる奴だからなあ」",
-  "en": "Elder's Attendant\n\"Gotta be that guy...\n Crafter... but he's such a stuck-up guy.\""
+  "en": "Elder's Attendant\n\"Gotta be that guy...\n Crafter... but he's so stuck-up.\""
  },
  {
   "id": 28,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "長老のおつき\n「……どうしたんだあ」",
-  "en": "Elder's Attendant\n\"...What's the matter.\""
+  "en": "Elder's Attendant\n\"...What's the matter?\""
  },
  {
   "id": 34,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "像を造る者\n「この像の方をご存知なのですか？」",
-  "en": "Statue Maker\n\"Do you know the man of this statue?\""
+  "en": "Statue Maker\n\"Do you know the man in this statue?\""
  },
  {
   "id": 44,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "像を造る者\n「これは、ラグナ・レウァールという人の像です」",
-  "en": "Statue Maker\n\"This is a statue of a man, Laguna Loire.\""
+  "en": "Statue Maker\n\"This is a statue of one Laguna Loire.\""
  },
  {
   "id": 46,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "像を造る者\n「どうやら雪山で足を滑らせてガケから落ちたようでした。\n　傷が治るまで私達が世話をしました」",
-  "en": "Statue Maker\n\"He slipped on the snowy mountain, it seems,\n and fell off a cliff. We tended him to health.\""
+  "en": "Statue Maker\n\"He slipped on the snowy mountain, it seems,\n and fell off a cliff. We nursed him to health.\""
  },
  {
   "id": 48,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "像を造る者\n「飼う？……と言うか\n　我々の象徴にして、数ある最終形態の一つです」",
-  "en": "Statue Maker\n\"Pets?... Rather, they're\n our symbol, and one of our many final forms.\""
+  "en": "Statue Maker\n\"Keeping?... More like, they're\n our symbol, and one of our many final forms.\""
  },
  {
   "id": 54,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "キスティス\n「何にでもなれるのに、あんな獣になるの？」",
-  "en": "Quistis\n\"You can be anything, yet pick that beast?\""
+  "en": "Quistis\n\"You can be anything, and pick that beast?\""
  },
  {
   "id": 63,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "像を造る者\n「確かに{06:22}『長老』{06:27}になれるほうが\n　素晴らしいですけども」",
-  "en": "Statue Maker\n\"Sure, those who can become {06:22}'Elder'{06:27}\n are wonderful, but.\""
+  "en": "Statue Maker\n\"Sure, those who can become {06:22}'Elder'{06:27}\n are more wonderful, but...\""
  },
  {
   "id": 66,
@@ -352,12 +352,12 @@
  {
   "id": 70,
   "ja": "{03:30}\n「（余計なことは言うな）」",
-  "en": "{03:30}\n\"(Don't say anything unnecessary)\""
+  "en": "{03:30}\n\"(Don't say anything uncalled-for.)\""
  },
  {
   "id": 71,
   "ja": "（うかつに余計なことを……）",
-  "en": "(Careless, uncalled-for words...)"
+  "en": "(Carelessly saying too much...)"
  },
  {
   "id": 72,
@@ -397,7 +397,7 @@
  {
   "id": 79,
   "ja": "像を造る者\n「仕上げに入るための研究用の石が足りません。\n　この村の中より集めてきて欲しいのです。\n　やって頂けますか？」\nいや、そんな暇はないんだ\nいいだろう……",
-  "en": "Statue Maker\n\"For the finish, I lack stones to study.\n I'd like you to gather them in this village.\n Could you do that?\"\nNo, I don't have time for that\nAll right..."
+  "en": "Statue Maker\n\"I'm short on stones to study for the finish.\n I'd like you to gather them in this village.\n Could you do that?\"\nNo, I don't have time for that\nAll right..."
  },
  {
   "id": 80,
@@ -427,12 +427,12 @@
  {
   "id": 85,
   "ja": "像を造る者\n「どうしても駄目でしたら、村の入口に専門家がいるので\n　そちらに相談してみると良いかもしれません」",
-  "en": "Statue Maker\n\"If all else fails, an expert's at the gate,\n so it might be good to consult him.\""
+  "en": "Statue Maker\n\"If all else fails, there's an expert at the gate,\n so you might try consulting him.\""
  },
  {
   "id": 86,
   "ja": "像を造る者\n「青・影・命・風・水　の、５つです」",
-  "en": "Statue Maker\n\"Azure, Eclipse, Life, Mistral, Fount  that's 5.\""
+  "en": "Statue Maker\n\"Azure, Eclipse, Life, Mistral, Fount: those 5.\""
  },
  {
   "id": 87,
