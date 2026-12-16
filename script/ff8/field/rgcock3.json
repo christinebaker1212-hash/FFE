@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "（……地上に戻れるのか？）",
-  "en": "(...We can get back to the ground?)"
+  "en": "(...Can we really get back down?)"
  },
  {
   "id": 16,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "『大丈夫！\n　なんでも教えてやるさ』",
-  "en": "\"No problem!\n I'll teach you anything.\""
+  "en": "\"No problem!\n I'll walk you through everything.\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "{03:30}\n「操縦席だ」",
-  "en": "{03:30}\n\"Pilot's seat.\""
+  "en": "{03:30}\n\"I'm in the pilot's seat.\""
  },
  {
   "id": 25,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:30}\n「入れた」",
-  "en": "{03:30}\n\"Entered\""
+  "en": "{03:30}\n\"Entered.\""
  },
  {
   "id": 31,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{03:30}\n「ありがとう」",
-  "en": "{03:30}\n\"Thanks\""
+  "en": "{03:30}\n\"Thanks.\""
  },
  {
   "id": 44,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "{03:34}\n「絶対だよ」",
-  "en": "{03:34}\n\"Definitely\""
+  "en": "{03:34}\n\"Definitely.\""
  },
  {
   "id": 74,

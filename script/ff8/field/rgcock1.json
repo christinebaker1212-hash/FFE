@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "（……地上に戻れるのか？）",
-  "en": "(...We can get back to the ground?)"
+  "en": "(...Can we really get back down?)"
  },
  {
   "id": 17,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "『大丈夫！\n　なんでも教えてやるさ』",
-  "en": "\"No problem!\n I'll teach you anything.\""
+  "en": "\"No problem!\n I'll walk you through everything.\""
  },
  {
   "id": 22,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "{03:30}\n「操縦席だ」",
-  "en": "{03:30}\n\"Pilot's seat.\""
+  "en": "{03:30}\n\"I'm in the pilot's seat.\""
  },
  {
   "id": 26,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{03:30}\n「入れた」",
-  "en": "{03:30}\n\"Entered\""
+  "en": "{03:30}\n\"Entered.\""
  },
  {
   "id": 32,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{03:30}\n「ありがとう」",
-  "en": "{03:30}\n\"Thanks\""
+  "en": "{03:30}\n\"Thanks.\""
  },
  {
   "id": 44,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "{03:30}\n「両親……知らないんだ。\n　どんなに記憶をたどっても出てこない」{01}「イデアの孤児院で大勢の\n　子供たちと一緒にいた」",
-  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I search, nothing comes.\"{01}\"I was at Edea's orphanage\n along with a whole lot of kids.\""
+  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I search, they're not there.\"{01}\"I was at Edea's orphanage\n along with a whole lot of kids.\""
  },
  {
   "id": 56,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "{03:30}\n「そういう、なんて言うんだ？\n　平和で満ち足りた感覚？」{01}「それがなくなった時のことを想像すると\n　恐いから……」",
-  "en": "{03:30}\n\"That... what do you call it?\n That peaceful, content feeling?\"{01}\"When I imagine the time it's gone,\n it scares me...\""
+  "en": "{03:30}\n\"That... what do you call it?\n That peaceful, content feeling?\"{01}\"When I imagine losing it,\n it scares me...\""
  },
  {
   "id": 63,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "{03:34}\n「絶対だよ」",
-  "en": "{03:34}\n\"Definitely\""
+  "en": "{03:34}\n\"Definitely.\""
  },
  {
   "id": 69,

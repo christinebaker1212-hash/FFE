@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:30}\n「かもな」",
-  "en": "{03:30}\n\"Maybe\""
+  "en": "{03:30}\n\"Maybe.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ゼル\n「で、でもよ、{0E:22}・ガーデンには\n　ＳｅｅＤも大勢いるもんな！」{01}「{0E:20}軍に\n　負けたりしないよな？」",
-  "en": "Zell\n\"B-but, {0E:22} Garden's\n got lots of SeeDs, right!\"{01}\"They won't lose\n to the {0E:20} Army, right?\""
+  "en": "Zell\n\"B-but, {0E:22} Garden's\n got lots of SeeDs, right?\"{01}\"They won't lose\n to the {0E:20} Army, right?\""
  },
  {
   "id": 12,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "{03:34}\n「大丈夫だ、とか、がんばれとか\n　そういう言葉があればゼルだって……」",
-  "en": "{03:34}\n\"If you'd say something like it's okay,\n or hang in there, even Zell would...\""
+  "en": "{03:34}\n\"If you'd say something like 'It's okay'\n or 'Hang in there,' even Zell would...\""
  },
  {
   "id": 20,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "{03:30}\n「ここで考えても\n　きっと、何もわからないさ」",
-  "en": "{03:30}\n\"Thinking about it here,\n we won't figure anything out.\""
+  "en": "{03:30}\n\"We won't figure anything out\n by thinking about it here.\""
  },
  {
   "id": 37,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "{03:34}\n「あのね、{03:30}」{01}「さっき、言い過ぎた。\n　ごめんね」",
-  "en": "{03:34}\n\"Um, {03:30}\"{01}\"I went too far earlier.\n I'm sorry.\""
+  "en": "{03:34}\n\"Um, {03:30}...\"{01}\"I went too far earlier.\n I'm sorry.\""
  },
  {
   "id": 40,
