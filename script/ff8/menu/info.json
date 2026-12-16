@@ -2048,7 +2048,7 @@
  {
   "id": 341,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n{06:24}効果{06:27}\n　・魔石のかけら１個でサンダーを５個精製\n　・魔石１個でサンダラを５個精製\n　・魔導石１個でサンダガを５個精製\n　・サンゴのかけら１個でサンダラを２０個精製\n　・ダイナモ石１個でサンダガを２０個精製\n　・風切り羽１個でエアロを２０個精製\n　・風車１個でトルネドを２０個精製\n",
-  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · 1 M-Stone Piece refines into 5 Thunder\n  · 1 Magic Stone refines into 5 Thundara\n  · 1 Wizard Stone refines into 5 Thundaga\n  · 1 Coral Fragment refines into 20 Thundara\n  · 1 Dynamo Stone refines into 20 Thundaga\n  · 1 Flight Feather refines into 20 Aero\n  · 1 Windmill refines into 20 Tornado\n",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Thunder x5\n  · Magic Stone x1 refines into Thundara x5\n  · Wizard Stone x1 refines into Thundaga x5\n  · Coral Fragment x1 refines into Thundara x20\n  · Dynamo Stone x1 refines into Thundaga x20\n  · Flight Feather x1 refines into Aero x20\n  · Windmill x1 refines into Tornado x20\n",
   "max": 340
  },
  {
@@ -2072,7 +2072,7 @@
  {
   "id": 345,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n{06:24}効果{06:27}\n　・魔石のかけら１個でブリザドを５個精製\n　・魔石１個でブリザラを５個精製\n　・魔導石１個でブリザガを５個精製\n　・南極の風１個でブリザラを２０個精製\n　・北極の風１個でブリザガを２０個精製\n　・サカナのヒレ１個でウォータを２０個精製\n　・水の結晶１個でウォータを５０個精製\n",
-  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · 1 M-Stone Piece refines into 5 Blizzard\n  · 1 Magic Stone refines into 5 Blizzara\n  · 1 Wizard Stone refines into 5 Blizzaga\n  · 1 Antarctic Wind refines into 20 Blizzara\n  · 1 Arctic Wind refines into 20 Blizzaga\n  · 1 Fish Fin refines into 20 Water\n  · 1 Water Crystal refines into 50 Water\n",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Blizzard x5\n  · Magic Stone x1 refines into Blizzara x5\n  · Wizard Stone x1 refines into Blizzaga x5\n  · Antarctic Wind x1 refines into Blizzara x20\n  · Arctic Wind x1 refines into Blizzaga x20\n  · Fish Fin x1 refines into Water x20\n  · Water Crystal x1 refines into Water x50\n",
   "max": 340
  },
  {
@@ -2096,7 +2096,7 @@
  {
   "id": 349,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔石のかけら１個でファイアを５個精製\n　・魔石１個でファイラを５個精製\n　・魔導石１個でファイガを５個精製\n　・ボムのかけら１個でファイラを２０個精製\n　・赤い牙１個でファイガを２０個精製\n　・ボムの魂１個でファイガを１００個精製\n",
-  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · 1 M-Stone Piece refines into 5 Fire\n  · 1 Magic Stone refines into 5 Fira\n  · 1 Wizard Stone refines into 5 Firaga\n  · 1 Bomb Fragment refines into 20 Fira\n  · 1 Red Fang refines into 20 Firaga\n  · 1 Bomb Soul refines into 100 Firaga\n",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Fire x5\n  · Magic Stone x1 refines into Fira x5\n  · Wizard Stone x1 refines into Firaga x5\n  · Bomb Fragment x1 refines into Fira x20\n  · Red Fang x1 refines into Firaga x20\n  · Bomb Soul x1 refines into Firaga x100\n",
   "max": 340
  },
  {
@@ -2108,7 +2108,7 @@
  {
   "id": 351,
   "ja": "{06:24}効果{06:27}\n　・フェニックスの羽１個でファイガを１００個精製\n　・フェニックスの魂１個でファイガを１００個精製\n　・フレアストーン１個でフレアを１個精製\n　・火竜の牙１個でフレアを２０個精製\n",
-  "en": "{06:24}Effect{06:27}\n  · 1 Phoenix Plume refines into 100 Firaga\n  · 1 Phoenix Soul refines into 100 Firaga\n  · 1 Flare Stone refines into 1 Flare\n  · 1 Firedrake Fang refines into 20 Flare\n",
+  "en": "{06:24}Effect{06:27}\n  · Phoenix Plume x1 refines into Firaga x100\n  · Phoenix Soul x1 refines into Firaga x100\n  · Flare Stone x1 refines into Flare x1\n  · Firedrake Fang x1 refines into Flare x20\n",
   "max": 340
  },
  {
@@ -2126,37 +2126,37 @@
  {
   "id": 354,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　１／３",
-  "en": "",
+  "en": "Life Refine                                    1/3",
   "max": 288
  },
  {
   "id": 355,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔石のかけら１個でケアルを５個精製\n　・魔石１個でケアルラを５個精製\n　・魔導石１個でケアルガを５個精製\n　・いやしの水１個でケアルラを２０個精製\n　・風のささやき１個でケアルガを５０個精製\n　・ヒーリングメイル１個でケアルガを２０個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Cure x5\n  · Magic Stone x1 refines into Cura x5\n  · Wizard Stone x1 refines into Curaga x5\n  · Healing Water x1 refines into Cura x20\n  · Wind Whisper x1 refines into Curaga x50\n  · Healing Mail x1 refines into Curaga x20\n",
   "max": 340
  },
  {
   "id": 356,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　２／３",
-  "en": "",
+  "en": "Life Refine                                   2/3",
   "max": 288
  },
  {
   "id": 357,
   "ja": "{06:24}効果{06:27}\n　・いやしの指輪１個でケアルガを１００個精製\n　・テント１個でケアルガを１０個精製\n　・コテージ１個でケアルガを２０個精製\n　・メズマライズの刃１個でリジェネを２０個精製\n　・命の指輪１個でレイズを２０個精製\n　・復活の指輪１個でアレイズを２０個精製\n　・フェニックスの魂１個でアレイズを１００個精製\n　・月の石１個でホーリーを２０個精製\n　・ホーリーストーン１個でホーリーを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Healing Ring x1 refines into Curaga x100\n  · Tent x1 refines into Curaga x10\n  · Cottage x1 refines into Curaga x20\n  · Mesmerize Blade x1 refines into Regen x20\n  · Life Ring x1 refines into Raise x20\n  · Revival Ring x1 refines into Arise x20\n  · Phoenix Soul x1 refines into Arise x100\n  · Moon Stone x1 refines into Holy x20\n  · Holy Stone x1 refines into Holy x1\n",
   "max": 340
  },
  {
   "id": 358,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　３／３",
-  "en": "",
+  "en": "Life Refine                                   3/3",
   "max": 288
  },
  {
   "id": 359,
   "ja": "{06:24}効果{06:27}\n　・聖水１個でゾンビーを２個精製\n　・ゾンビパウダー１個でゾンビーを２０個精製\n　・ノコギリの刃１個でデスを１０個精製\n　・死者の魂１個でデスを２０個精製\n　・ほうちょう１個でデスを３０個精製\n　・デスストーン１個でデスを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Holy Water x1 refines into Zombie x2\n  · Zombie Powder x1 refines into Zombie x20\n  · Saw Blade x1 refines into Death x10\n  · Dead Soul x1 refines into Death x20\n  · Kitchen Knife x1 refines into Death x30\n  · Death Stone x1 refines into Death x1\n",
   "max": 340
  },
  {
@@ -2168,31 +2168,31 @@
  {
   "id": 361,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・時間系や空間に関わる魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines time- and space-related magic from items.\n",
   "max": 340
  },
  {
   "id": 362,
   "ja": "時空魔法精製　　　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Time Refine                                  1/2",
   "max": 288
  },
  {
   "id": 363,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔石のかけら１個でスロウを５個精製\n　・魔石１個でヘイストを５個精製\n　・魔導石１個でストップを５個精製\n　・ダッシュシューズ１個でヘイストを２０個精製\n　・クモの糸１個でスロウを２０個精製\n　・エイジスの守り１個でヘイストを１００個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Slow x5\n  · Magic Stone x1 refines into Haste x5\n  · Wizard Stone x1 refines into Stop x5\n  · Dash Shoes x1 refines into Haste x20\n  · Spider Silk x1 refines into Slow x20\n  · Aegis Amulet x1 refines into Haste x100\n",
   "max": 340
  },
  {
   "id": 364,
   "ja": "時空魔法精製　　　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Time Refine                                  2/2",
   "max": 288
  },
  {
   "id": 365,
   "ja": "{06:24}効果{06:27}\n　・加速装置１個でヘイストを１００個精製\n　・恐竜の骨１個でクエイクを２０個精製\n　・鉄球１個でグラビデを１５個精製\n　・ブラックホール１個でグラビデを３０個精製\n　・竜のウロコ１個でダブルを２０個精製\n　・ロケットエンジン１個でトリプルを５０個精製\n　・ソウルオブサマサ１個でトリプルを６０個精製\n　・スリースターズ１個でトリプルを１００個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Accelerator x1 refines into Haste x100\n  · Dino Bone x1 refines into Quake x20\n  · Iron Ball x1 refines into Gravide x15\n  · Black Hole x1 refines into Gravide x30\n  · Dragon Scale x1 refines into Double x20\n  · Rocket Engine x1 refines into Triple x50\n  · Soul of Samasa x1 refines into Triple x60\n  · Three Stars x1 refines into Triple x100\n",
   "max": 340
  },
  {
@@ -2204,43 +2204,43 @@
  {
   "id": 367,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ステータス異常にさせる魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines status-ailment magic from items.\n",
   "max": 340
  },
  {
   "id": 368,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　１／３",
-  "en": "",
+  "en": "ST Refine                                     1/3",
   "max": 288
  },
  {
   "id": 369,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔石のかけら１個でサイレスを５個精製\n　・魔石１個でバーサクを５個精製\n　・魔導石１個でバイオを５個精製\n　・目薬１個でブラインを１個精製\n　・オチューの触手１個でブラインを３０個精製\n　・味方殺しの剣１個でコンフュを２０個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Silence x5\n  · Magic Stone x1 refines into Berserk x5\n  · Wizard Stone x1 refines into Bio x5\n  · Eye Drops x1 refines into Blind x1\n  · Ochu Tentacle x1 refines into Blind x30\n  · Ally-Killer Sword x1 refines into Confuse x20\n",
   "max": 340
  },
  {
   "id": 370,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　２／３",
-  "en": "",
+  "en": "ST Refine                                    2/3",
   "max": 288
  },
  {
   "id": 371,
   "ja": "{06:24}効果{06:27}\n　・眠り粉１個でスリプルを２０個精製\n　・コカトリスの羽１個でブレイクを２０個精製\n　・金の針１個でブレイクを３個精製\n　・鉄パイプ１個でバーサクを２０個精製\n　・沈黙の粉１個でサイレスを２０個精製\n　・山彦草１個でサイレスを２個精製\n　・毒の牙１個でバイオを２０個精製\n　・毒消し１個でバイオを１個精製\n　・モルボルの触手１個でバイオを４０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Sleep Powder x1 refines into Sleep x20\n  · Cockatrice Quill x1 refines into Break x20\n  · Gold Needle x1 refines into Break x3\n  · Steel Pipe x1 refines into Berserk x20\n  · Silence Powder x1 refines into Silence x20\n  · Echo Grass x1 refines into Silence x2\n  · Venom Fang x1 refines into Bio x20\n  · Antidote x1 refines into Bio x1\n  · Morbol Tentacle x1 refines into Bio x40\n",
   "max": 340
  },
  {
   "id": 372,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　３／３",
-  "en": "",
+  "en": "ST Refine                                    3/3",
   "max": 288
  },
  {
   "id": 373,
   "ja": "{06:24}効果{06:27}\n　・呪いの爪１個でペインを１０個精製\n　・謎の液体１個でメルトンを１０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Cursed Claw x1 refines into Pain x10\n  · Mystery Fluid x1 refines into Meltdown x10\n",
   "max": 340
  },
  {
@@ -2252,43 +2252,43 @@
  {
   "id": 375,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・キャラクターをサポートする魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines magic that supports characters from items.\n",
   "max": 340
  },
  {
   "id": 376,
   "ja": "サポート魔法精製　　　　　　　　　　　　　１／３",
-  "en": "",
+  "en": "Support Refine                              1/3",
   "max": 288
  },
  {
   "id": 377,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔石のかけら１個でエスナを５個精製\n　・魔石１個でデスペルを５個精製\n　・魔導石１個でデスペルを２０個精製\n　・竜の牙１個でエスナを２０個精製\n　・万能薬１個でエスナを５個精製\n　・救急セット１個でエスナを１００個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · M-Stone Piece x1 refines into Esuna x5\n  · Magic Stone x1 refines into Dispel x5\n  · Wizard Stone x1 refines into Dispel x20\n  · Dragon Fang x1 refines into Esuna x20\n  · Panacea x1 refines into Esuna x5\n  · First-Aid Kit x1 refines into Esuna x100\n",
   "max": 340
  },
  {
   "id": 378,
   "ja": "サポート魔法精製　　　　　　　　　　　　　２／３",
-  "en": "",
+  "en": "Support Refine                             2/3",
   "max": 288
  },
  {
   "id": 379,
   "ja": "{06:24}効果{06:27}\n　・ノコギリの刃１個でデスペルを２０個精製\n　・プロテスストーン１個でプロテスを１個精製\n　・カメのこうら１個でプロテスを３０個精製\n　・巨人の指輪１個でプロテスを６０個精製\n　・鉄のカーテン１個でプロテスを１００個精製\n　・シェルストーン１個でシェルを１個精製\n　・ルーンの腕輪１個でシェルを４０個精製\n　・バリアシステム１個でシェルを４０個精製\n　・月のカーテン１個でシェルを１００個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Saw Blade x1 refines into Dispel x20\n  · Protect Stone x1 refines into Protect x1\n  · Turtle Shell x1 refines into Protect x30\n  · Giant's Ring x1 refines into Protect x60\n  · Iron Curtain x1 refines into Protect x100\n  · Shell Stone x1 refines into Shell x1\n  · Rune Armlet x1 refines into Shell x40\n  · Barrier System x1 refines into Shell x40\n  · Moon Curtain x1 refines into Shell x100\n",
   "max": 340
  },
  {
   "id": 380,
   "ja": "サポート魔法精製　　　　　　　　　　　　　３／３",
-  "en": "",
+  "en": "Support Refine                             3/3",
   "max": 288
  },
  {
   "id": 381,
   "ja": "{06:24}効果{06:27}\n　・竜の皮１個でリフレクを２０個精製\n　・光のカーテン１個でリフレクを１００個精製\n　・吸血の牙１個でドレインを２０個精製\n　・オーラストーン１個でオーラを１個精製\n　・闘気のかけら１個でオーラを５個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Dragon Skin x1 refines into Reflect x20\n  · Light Curtain x1 refines into Reflect x100\n  · Vampire Fang x1 refines into Drain x20\n  · Aura Stone x1 refines into Aura x1\n  · Spirit Shard x1 refines into Aura x5\n",
   "max": 340
  },
  {
@@ -2300,7 +2300,7 @@
  {
   "id": 383,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・強力な魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines powerful magic from items.\n",
   "max": 340
  },
  {
@@ -2312,7 +2312,7 @@
  {
   "id": 385,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・メテオストーン１個でメテオを１個精製\n　・星々のかけら１個でメテオを５個精製\n　・アルテマストーン１個でアルテマを１個精製\n　・波動弾５個でアルテマを１個精製\n　・エネルギー結晶体１個でアルテマを３個精製\n　・ダークマター１個でアルテマを１００個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Meteor Stone x1 refines into Meteor x1\n  · Star Fragment x1 refines into Meteor x5\n  · Ultima Stone x1 refines into Ultima x1\n  · Pulse Ammo x5 refines into Ultima x1\n  · Energy Crystal x1 refines into Ultima x3\n  · Dark Matter x1 refines into Ultima x100\n",
   "max": 340
  },
  {
@@ -2324,31 +2324,31 @@
  {
   "id": 387,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ＨＰ回復系の薬をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines HP-restoring medicine from items.\n",
   "max": 340
  },
  {
   "id": 388,
   "ja": "回復薬精製　　　　　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Med Refine                                    1/2",
   "max": 288
  },
  {
   "id": 389,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ヒーリングメイル１個でハイポーションを６個精製\n　・いやしの水１個でハイポーションを２個精製\n　・テント４個でメガポーションを１個精製\n　・コテージ２個でメガポーションを１個精製\n　・いやしの指輪１個でメガポーションを２０個精製\n　・メズマライズの刃１個でメガポーションを２個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Healing Mail x1 refines into Hi-Potion x6\n  · Healing Water x1 refines into Hi-Potion x2\n  · Tent x4 refines into Mega-Potion x1\n  · Cottage x2 refines into Mega-Potion x1\n  · Healing Ring x1 refines into Mega-Potion x20\n  · Mesmerize Blade x1 refines into Mega-Potion x2\n",
   "max": 340
  },
  {
   "id": 390,
   "ja": "回復薬精製　　　　　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Med Refine                                   2/2",
   "max": 288
  },
  {
   "id": 391,
   "ja": "{06:24}効果{06:27}\n　・命の指輪１個でフェニックスの尾を２個精製\n　・復活の指輪１個でフェニックスの尾を８個精製\n　・フェニックスの魂１個でフェニックスの尾を１００個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Life Ring x1 refines into Phoenix Tail x2\n  · Revival Ring x1 refines into Phoenix Tail x8\n  · Phoenix Soul x1 refines into Phoenix Tail x100\n",
   "max": 340
  },
  {
@@ -2360,31 +2360,31 @@
  {
   "id": 393,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ステータス回復系の薬をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines status-curing medicine from items.\n",
   "max": 340
  },
  {
   "id": 394,
   "ja": "ＳＴ薬精製　　　　　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "ST Med Refine                             1/2",
   "max": 288
  },
  {
   "id": 395,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・毒の粉１個で毒消しを３個精製\n　・毒の牙１個で毒消しを１０個精製\n　・コカトリスの羽１個で金の針を３個精製\n　・オチューの触手１個で目薬を３個精製\n　・沈黙の粉１個で山彦草を３個精製\n　・ゾンビパウダー１個で聖水を３個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Poison Powder x1 refines into Antidote x3\n  · Venom Fang x1 refines into Antidote x10\n  · Cockatrice Quill x1 refines into Gold Needle x3\n  · Ochu Tentacle x1 refines into Eye Drops x3\n  · Silence Powder x1 refines into Echo Grass x3\n  · Zombie Powder x1 refines into Holy Water x3\n",
   "max": 340
  },
  {
   "id": 396,
   "ja": "ＳＴ薬精製　　　　　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "ST Med Refine                             2/2",
   "max": 288
  },
  {
   "id": 397,
   "ja": "{06:24}効果{06:27}\n　・味方殺しの剣５個で万能薬を１個精製\n　・眠り粉５個で万能薬を１個精製\n　・竜の牙１個で万能薬を１個精製\n　・呪いの爪１個で万能薬を１個精製\n　・モルボルの触手１個で万能薬を２個精製\n　・救急セット１個で万能薬を２０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Ally-Killer Sword x5 refines into Panacea x1\n  · Sleep Powder x5 refines into Panacea x1\n  · Dragon Fang x1 refines into Panacea x1\n  · Cursed Claw x1 refines into Panacea x1\n  · Morbol Tentacle x1 refines into Panacea x2\n  · First-Aid Kit x1 refines into Panacea x20\n",
   "max": 340
  },
  {
@@ -2396,31 +2396,31 @@
  {
   "id": 399,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・弾系のアイテムを別なアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines ammo items from other items.\n",
   "max": 340
  },
  {
   "id": 400,
   "ja": "弾薬精製　　　　　　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Ammo Refine                                1/2",
   "max": 288
  },
  {
   "id": 401,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n{06:24}効果{06:27}\n　・ネジ１個で通常弾を８個精製\n　・通常弾１個で速射弾を１個精製\n　・散弾１個で速射弾を２個精製\n　・ボムのかけら１個で火炎弾を２０個精製\n　・赤い牙１個で火炎弾を４０個精製\n　・燃料１個で火炎弾を１０個精製\n　・毒の粉１個で暗黒弾を１０個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · Screw x1 refines into Normal Ammo x8\n  · Normal Ammo x1 refines into Fast Ammo x1\n  · Shotgun Ammo x1 refines into Fast Ammo x2\n  · Bomb Fragment x1 refines into Fire Ammo x20\n  · Red Fang x1 refines into Fire Ammo x40\n  · Fuel x1 refines into Fire Ammo x10\n  · Poison Powder x1 refines into Dark Ammo x10\n",
   "max": 340
  },
  {
   "id": 402,
   "ja": "弾薬精製　　　　　　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Ammo Refine                                2/2",
   "max": 288
  },
  {
   "id": 403,
   "ja": "{06:24}効果{06:27}\n　・毒の牙１個で暗黒弾を２０個精製\n　・ミサイル１個で破壊弾を２０個精製\n　・牙式連発銃１個で破壊弾を４０個精製\n　・サボテンのトゲ１個で破壊弾を４０個精製\n　・とがった爪１個で徹甲弾を１０個精製\n　・ほうちょう１個で徹甲弾を２０個精製\n　・レーザーキャノン１個で波動弾を５個精製\n　・エネルギー結晶体１個で波動弾を１０個精製\n　・高出力発生装置１個で波動弾を２０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Venom Fang x1 refines into Dark Ammo x20\n  · Missile x1 refines into Demolition Ammo x20\n  · Fang Repeater x1 refines into Demolition Ammo x40\n  · Cactus Thorn x1 refines into Demolition Ammo x40\n  · Sharp Claw x1 refines into AP Ammo x10\n  · Kitchen Knife x1 refines into AP Ammo x20\n  · Laser Cannon x1 refines into Pulse Ammo x5\n  · Energy Crystal x1 refines into Pulse Ammo x10\n  · Power Generator x1 refines into Pulse Ammo x20\n",
   "max": 340
  },
  {
@@ -2432,55 +2432,55 @@
  {
   "id": 405,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・テントやコテージなどを別なアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines Tents, Cottages and such from other items.\n",
   "max": 340
  },
  {
   "id": 406,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Tool Refine                                  1/4",
   "max": 288
  },
  {
   "id": 407,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・いやしの水１個でテントを２個精製\n　・復活の指輪１個でテントを５個精製\n　・風のささやき１個でコテージを１個精製\n　・いやしの指輪１個でコテージを３０個精製\n　・ダイヤアーマー１個でコテージを５０個精製\n　・ルーンの腕輪１個でシェルストーンを１０個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Healing Water x1 refines into Tent x2\n  · Revival Ring x1 refines into Tent x5\n  · Wind Whisper x1 refines into Cottage x1\n  · Healing Ring x1 refines into Cottage x30\n  · Diamond Armor x1 refines into Cottage x50\n  · Rune Armlet x1 refines into Shell Stone x10\n",
   "max": 340
  },
  {
   "id": 408,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Tool Refine                                  2/4",
   "max": 288
  },
  {
   "id": 409,
   "ja": "{06:24}効果{06:27}\n　・フォースの腕輪１個でシェルストーンを３０個精製\n　・カメのこうら１個でプロテスストーンを１０個精製\n　・オリハルコン１個でプロテスストーンを３０個精製\n　・鉄パイプ１個でオーラストーンを１個精製\n　・闘気のかけら１個でオーラストーンを２個精製\n　・ちからだすき１個でオーラストーンを２個精製\n　・サークレット１個でオーラストーンを２個精製\n　・パワーリスト１個でオーラストーンを１０個精製\n　・ヒュプノクラウン１個でオーラストーンを１０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Force Armlet x1 refines into Shell Stone x30\n  · Turtle Shell x1 refines into Protect Stone x10\n  · Orihalcon x1 refines into Protect Stone x30\n  · Steel Pipe x1 refines into Aura Stone x1\n  · Spirit Shard x1 refines into Aura Stone x2\n  · Power Sash x1 refines into Aura Stone x2\n  · Circlet x1 refines into Aura Stone x2\n  · Power Wrist x1 refines into Aura Stone x10\n  · Hypno Crown x1 refines into Aura Stone x10\n",
   "max": 340
  },
  {
   "id": 410,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Tool Refine                                  3/4",
   "max": 288
  },
  {
   "id": 411,
   "ja": "{06:24}効果{06:27}\n　・死者の魂１個でデスストーンを２個精製\n　・火竜の牙１個でフレアストーンを２個精製\n　・月の石１個でホーリーストーンを２個精製\n　・星々のかけら１個でメテオストーンを２個精製\n　・エネルギー結晶体１個でアルテマストーンを２個精製\n　・メガフェニックス３個でフェニックスの羽を１個精製\n　・魔法の書１個で魔導石を１０個精製\n　・Ｇ．Ｆ．の書１個で魔導石を１０個精製\n　・ドローの書１個で魔導石を１０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Dead Soul x1 refines into Death Stone x2\n  · Firedrake Fang x1 refines into Flare Stone x2\n  · Moon Stone x1 refines into Holy Stone x2\n  · Star Fragment x1 refines into Meteor Stone x2\n  · Energy Crystal x1 refines into Ultima Stone x2\n  · Mega Phoenix x3 refines into Phoenix Plume x1\n  · Book of Magic x1 refines into Wizard Stone x10\n  · Book of G.F. x1 refines into Wizard Stone x10\n  · Book of Draw x1 refines into Wizard Stone x10\n",
   "max": 340
  },
  {
   "id": 412,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Tool Refine                                  4/4",
   "max": 288
  },
  {
   "id": 413,
   "ja": "{06:24}効果{06:27}\n　・ロゼッタ石１個で賢者の石を１個精製\n　・アイテムの書１個で魔導石を１０個精製\n　・勝負師の魂１個で魔導石を１０個精製\n　・食欲魔神のナベ１個で賢者の石を１個精製\n　・モグのお守り１個で賢者の石を１個精製\n　・ダークマター１個で賢者の石を１個精製\n　・賢者の石１個でラブラブＧを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Rosetta Stone x1 refines into Sage's Stone x1\n  · Book of Item x1 refines into Wizard Stone x10\n  · Gambler's Soul x1 refines into Wizard Stone x10\n  · Glutton's Pot x1 refines into Sage's Stone x1\n  · Mog's Charm x1 refines into Sage's Stone x1\n  · Dark Matter x1 refines into Sage's Stone x1\n  · Sage's Stone x1 refines into LuvLuv G x1\n",
   "max": 340
  },
  {
@@ -2492,43 +2492,43 @@
  {
   "id": 415,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・強力な薬をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines powerful medicine from items.\n",
   "max": 340
  },
  {
   "id": 416,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　１／３",
-  "en": "",
+  "en": "Forbid Med RF                             1/3",
   "max": 288
  },
  {
   "id": 417,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・メガポーション２０個でエリクサーを１個精製\n　・エレメントアタック１個でエリクサーを４個精製\n　・エレメントガード１個でエリクサーを４個精製\n　・ステータスアタック１個でエリクサーを４個精製\n　・ステータスガード１個でエリクサーを４個精製\n　・医術の心得１個でラストエリクサーを１個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Mega-Potion x20 refines into Elixir x1\n  · Element Attack x1 refines into Elixir x4\n  · Element Guard x1 refines into Elixir x4\n  · Status Attack x1 refines into Elixir x4\n  · Status Guard x1 refines into Elixir x4\n  · Healer's Code x1 refines into Last Elixir x1\n",
   "max": 340
  },
  {
   "id": 418,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　２／３",
-  "en": "",
+  "en": "Forbid Med RF                            2/3",
   "max": 288
  },
  {
   "id": 419,
   "ja": "{06:24}効果{06:27}\n　・救急セット１個でラストエリクサーを２個精製\n　・ガイアの指輪１個でＨＰアップを１個精製\n　・ハイパーリスト１０個でパワーアップを１個精製\n　・モンクの心得１個でパワーアップを１個精製\n　・アダマンタイン５個でガードアップを１個精製\n　・ナイトの心得１個でガードアップを１個精製\n　・ロイヤルクラウン１０個でマジックアップを１個精製\n　・魔神の腕輪１０個でマインドアップを１個精製\n　・エイジスの守り２個でスピードアップを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · First-Aid Kit x1 refines into Last Elixir x2\n  · Gaea's Ring x1 refines into HP Up x1\n  · Hyper Wrist x10 refines into Power Up x1\n  · Monk's Code x1 refines into Power Up x1\n  · Adamantine x5 refines into Guard Up x1\n  · Knight's Code x1 refines into Guard Up x1\n  · Royal Crown x10 refines into Magic Up x1\n  · Demon Armlet x10 refines into Mind Up x1\n  · Aegis Amulet x2 refines into Speed Up x1\n",
   "max": 340
  },
  {
   "id": 420,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　３／３",
-  "en": "",
+  "en": "Forbid Med RF                            3/3",
   "max": 288
  },
  {
   "id": 421,
   "ja": "{06:24}効果{06:27}\n　・ジェットエンジン５０個でスピードアップを１個精製\n　・ロケットエンジン５個でスピードアップを１個精製\n　・１００本針１個でスピードアップを１個精製\n　・運の書１個でラックアップを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Jet Engine x50 refines into Speed Up x1\n  · Rocket Engine x5 refines into Speed Up x1\n  · 100 Needles x1 refines into Speed Up x1\n  · Book of Luck x1 refines into Luck Up x1\n",
   "max": 340
  },
  {
@@ -2540,31 +2540,31 @@
  {
   "id": 423,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・Ｇ．Ｆ．の回復アイテムを別なアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines G.F. recovery items from other items.\n",
   "max": 340
  },
  {
   "id": 424,
   "ja": "ＧＦ回復薬精製　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "GF Med Refine                            1/2",
   "max": 288
  },
  {
   "id": 425,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・いやしの水１個でＧハイポーションを２個精製\n　・メズマライズの刃１個でＧハイポーションを２個精製\n　・風のささやき１個でＧハイポーションを４個精製\n　・いやしの指輪１個でＧメガポーションを２０個精製\n　・ペットハウス１個でＧリターナーを２個精製\n　・命の指輪１個でＧリターナーを２個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Healing Water x1 refines into G-Hi-Potion x2\n  · Mesmerize Blade x1 refines into G-Hi-Potion x2\n  · Wind Whisper x1 refines into G-Hi-Potion x4\n  · Healing Ring x1 refines into G-Mega-Potion x20\n  · Pet House x1 refines into G-Returner x2\n  · Life Ring x1 refines into G-Returner x2\n",
   "max": 340
  },
  {
   "id": 426,
   "ja": "ＧＦ回復薬精製　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "GF Med Refine                           2/2",
   "max": 288
  },
  {
   "id": 427,
   "ja": "{06:24}効果{06:27}\n　・復活の指輪１個でＧリターナーを６個精製\n　・フェニックスの魂１個でＧリターナーを４０個精製\n　・ヒーリングメイル１個でペットハウスを１個精製\n　・シルバーメイル１個でペットハウスを２個精製\n　・ゴールドアーマー１個でペットハウスを４個精製\n　・ダイヤアーマー１個でペットハウスを１６個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Revival Ring x1 refines into G-Returner x6\n  · Phoenix Soul x1 refines into G-Returner x40\n  · Healing Mail x1 refines into Pet House x1\n  · Silver Mail x1 refines into Pet House x2\n  · Gold Armor x1 refines into Pet House x4\n  · Diamond Armor x1 refines into Pet House x16\n",
   "max": 340
  },
  {
@@ -2576,67 +2576,67 @@
  {
   "id": 429,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・Ｇ．Ｆ．にアビリティを修得させるアイテムを別な\n　　アイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines items that let G.F. learn abilities\n    from other items.\n",
   "max": 340
  },
  {
   "id": 430,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　１／５",
-  "en": "",
+  "en": "GF Abl Refine                             1/5",
   "max": 288
  },
  {
   "id": 431,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ＨＰアップ２個でＨＰの書を１個精製\n　・パワーアップ２個で力の書を１個精製\n　・ガードアップ２個で体力の書を１個精製\n　・マジックアップ２個で魔力の書を１個精製\n　・マインドアップ２個で精神の書を１個精製\n　・スピードアップ２個で早さの書を１個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · HP Up x2 refines into Book of HP x1\n  · Power Up x2 refines into Book of Str x1\n  · Guard Up x2 refines into Book of Vit x1\n  · Magic Up x2 refines into Book of Mag x1\n  · Mind Up x2 refines into Book of Spr x1\n  · Speed Up x2 refines into Book of Spd x1\n",
   "max": 340
  },
  {
   "id": 432,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　２／５",
-  "en": "",
+  "en": "GF Abl Refine                            2/5",
   "max": 288
  },
  {
   "id": 433,
   "ja": "{06:24}効果{06:27}\n　・ラックアップ２個で運の書を１個精製\n　・ダークマター１個で運の書を１個精製\n　・バリアシステム５０個でエイジスの守りを１個精製\n　・ロイヤルクラウン２０個でステータスアタックを１個精製\n　・ジェットエンジン１０個でロケットエンジンを１個精製\n　・ダッシュシューズ１００個で加速装置を１個精製\n　・竜の皮１００個で光のカーテンを１個精製\n　・サボテンのトゲ１００個で１００本針を１個精製\n　・巨人の指輪１０個でガイアの指輪を１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Luck Up x2 refines into Book of Luck x1\n  · Dark Matter x1 refines into Book of Luck x1\n  · Barrier System x50 refines into Aegis Amulet x1\n  · Royal Crown x20 refines into Status Attack x1\n  · Jet Engine x10 refines into Rocket Engine x1\n  · Dash Shoes x100 refines into Accelerator x1\n  · Dragon Skin x100 refines into Light Curtain x1\n  · Cactus Thorn x100 refines into 100 Needles x1\n  · Giant's Ring x10 refines into Gaea's Ring x1\n",
   "max": 340
  },
  {
   "id": 434,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　３／５",
-  "en": "",
+  "en": "GF Abl Refine                            3/5",
   "max": 288
  },
  {
   "id": 435,
   "ja": "{06:24}効果{06:27}\n　・モルボルの触手１００個で月のカーテンを１個精製\n　・エリクサー１０個で医術の心得を１個精製\n　・竜の牙１００個で救急セットを１個精製\n　・聖戦の薬５個でナイトの心得を１個精製\n　・ＨＰの書１０個で巨人の指輪を１個精製\n　・力の書１０個でパワーリストを１個精製\n　・体力の書１０個でオリハルコンを１個精製\n　・魔力の書１０個でフォースの腕輪を１個精製\n　・精神の書１０個でヒュプノクラウンを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Morbol Tentacle x100 refines into Moon Curtain x1\n  · Elixir x10 refines into Healer's Code x1\n  · Dragon Fang x100 refines into First-Aid Kit x1\n  · Crusade Drug x5 refines into Knight's Code x1\n  · Book of HP x10 refines into Giant's Ring x1\n  · Book of Str x10 refines into Power Wrist x1\n  · Book of Vit x10 refines into Orihalcon x1\n  · Book of Mag x10 refines into Force Armlet x1\n  · Book of Spr x10 refines into Hypno Crown x1\n",
   "max": 340
  },
  {
   "id": 436,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　４／５",
-  "en": "",
+  "en": "GF Abl Refine                            4/5",
   "max": 288
  },
  {
   "id": 437,
   "ja": "{06:24}効果{06:27}\n　・早さの書１０個でジェットエンジンを１個精製\n　・シルバーメイル５個でゴールドアーマーを１個精製\n　・ゴールドアーマー５個でダイヤアーマーを１個精製\n　・オリハルコン１０個でアダマンタインを１個精製\n　・フォースの腕輪１０個で魔神の腕輪を１個精製\n　・光のカーテン２個でモンクの心得を１個精製\n　・リボン１個でステータスガードを１個精製\n　・フェニックスの羽２０個でフェニックスの魂を１個精製\n　・ソウルオブサマサ２０個でエレメントアタックを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Book of Spd x10 refines into Jet Engine x1\n  · Silver Mail x5 refines into Gold Armor x1\n  · Gold Armor x5 refines into Diamond Armor x1\n  · Orihalcon x10 refines into Adamantine x1\n  · Force Armlet x10 refines into Demon Armlet x1\n  · Light Curtain x2 refines into Monk's Code x1\n  · Ribbon x1 refines into Status Guard x1\n  · Phoenix Plume x20 refines into Phoenix Soul x1\n  · Soul of Samasa x20 refines into Element Attack x1\n",
   "max": 340
  },
  {
   "id": 438,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　５／５",
-  "en": "",
+  "en": "GF Abl Refine                            5/5",
   "max": 288
  },
  {
   "id": 439,
   "ja": "{06:24}効果{06:27}\n　・ダイヤアーマー５個でエレメントガードを１個精製\n　・パワーリスト１０個でハイパーリストを１個精製\n　・アダマンタイン２０個で鉄のカーテンを１個精製\n　・魔神の腕輪２０個で月のカーテンを１個精製\n　・ヒュプノクラウン１０個でロイヤルクラウンを１個精製\n　・ボムのかけら１００個でボムの魂を１個精製\n　・エネルギー結晶体５０個でソウルオブサマサを１個精製\n　・風のささやき１００個でいやしの指輪を１個精製\n　・賢者の石１個でロゼッタ石を１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Diamond Armor x5 refines into Element Guard x1\n  · Power Wrist x10 refines into Hyper Wrist x1\n  · Adamantine x20 refines into Iron Curtain x1\n  · Demon Armlet x20 refines into Moon Curtain x1\n  · Hypno Crown x10 refines into Royal Crown x1\n  · Bomb Fragment x100 refines into Bomb Soul x1\n  · Energy Crystal x50 refines into Soul of Samasa x1\n  · Wind Whisper x100 refines into Healing Ring x1\n  · Sage's Stone x1 refines into Rosetta Stone x1\n",
   "max": 340
  },
  {
@@ -2648,7 +2648,7 @@
  {
   "id": 441,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔法をより効果の大きい魔法にクラスアップできる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Upgrades magic into a stronger class of magic.\n",
   "max": 340
  },
  {
@@ -2660,7 +2660,7 @@
  {
   "id": 443,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ファイア５個でファイラを１個精製\n　・サンダー５個でサンダラを１個精製\n　・ブリザド５個でブリザラを１個精製\n　・ケアル５個でケアルラを１個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Fire x5 refines into Fira x1\n  · Thunder x5 refines into Thundara x1\n  · Blizzard x5 refines into Blizzara x1\n  · Cure x5 refines into Cura x1\n",
   "max": 340
  },
  {
@@ -2672,7 +2672,7 @@
  {
   "id": 445,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔法をより効果の大きい魔法にクラスアップできる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Upgrades magic into a stronger class of magic.\n",
   "max": 340
  },
  {
@@ -2684,7 +2684,7 @@
  {
   "id": 447,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ファイラ５個でファイガを１個精製\n　・サンダラ５個でサンダガを１個精製\n　・ブリザラ５個でブリザガを１個精製\n　・ケアルラ５個でケアルガを１個精製\n　・エアロ１０個でトルネドを１個精製\n　・ダブル１０個でトリプルを１個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Fira x5 refines into Firaga x1\n  · Thundara x5 refines into Thundaga x1\n  · Blizzara x5 refines into Blizzaga x1\n  · Cura x5 refines into Curaga x1\n  · Aero x10 refines into Tornado x1\n  · Double x10 refines into Triple x1\n",
   "max": 340
  },
  {
@@ -2696,31 +2696,31 @@
  {
   "id": 449,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・薬をより効果の大きい薬にレベルアップできる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Levels up medicine into more effective medicine.\n",
   "max": 340
  },
  {
   "id": 450,
   "ja": "薬レベルアップ　　　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Med Level Up                                1/2",
   "max": 288
  },
  {
   "id": 451,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ポーション３個でポーション改を１個精製\n　・ポーション改３個でハイポーションを１個精製\n　・ハイポーション３個でハイポーション改を１個精製\n　・ハイポーション改３個でエクスポーションを１個精製\n　・エクスポーション３個でメガポーションを１個精製\n　・フェニックスの尾５０個でメガフェニックスを１個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Potion x3 refines into Potion+ x1\n  · Potion+ x3 refines into Hi-Potion x1\n  · Hi-Potion x3 refines into Hi-Potion+ x1\n  · Hi-Potion+ x3 refines into X-Potion x1\n  · X-Potion x3 refines into Mega-Potion x1\n  · Phoenix Tail x50 refines into Mega Phoenix x1\n",
   "max": 340
  },
  {
   "id": 452,
   "ja": "薬レベルアップ　　　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Med Level Up                               2/2",
   "max": 288
  },
  {
   "id": 453,
   "ja": "{06:24}効果{06:27}\n　・万能薬１０個で万能薬改を１個精製\n　・万能薬改１０個でエリクサーを１個精製\n　・英雄の薬　試作型１０個で英雄の薬を１個精製\n　・英雄の薬１０個で聖戦の薬　試作型を１個精製\n　・聖戦の薬　試作型１０個で聖戦の薬を１個精製\n　・エリクサー１０個でラストエリクサーを１個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · Panacea x10 refines into Panacea+ x1\n  · Panacea+ x10 refines into Elixir x1\n  · Hero Drug Beta x10 refines into Hero Drug x1\n  · Hero Drug x10 refines into Crusade Beta x1\n  · Crusade Beta x10 refines into Crusade Drug x1\n  · Elixir x10 refines into Last Elixir x1\n",
   "max": 340
  },
  {
@@ -2732,91 +2732,91 @@
  {
   "id": 455,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・アイテムをカードから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines items from cards.\n",
   "max": 340
  },
  {
   "id": 456,
   "ja": "どの項目を調べますか　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Which topic do you want to look up?  1/2",
   "max": 288
  },
  {
   "id": 457,
   "ja": "{0B:21:86}ジャンクション\n{0B:21:87}Ｇ．Ｆ．　　\n{0B:21:90}能力値\n{0B:21:91}能力値の種類\n{0B:21:88}経験値\n{0B:21:89}ＡＰ\n{0B:21:8A}物理攻撃と魔法攻撃\n{0B:21:8B}魔法\n",
-  "en": "",
+  "en": "{0B:21:86}Junction\n{0B:21:87}G.F.\n{0B:21:90}Stats\n{0B:21:91}Types of Stats\n{0B:21:88}EXP\n{0B:21:89}AP\n{0B:21:8A}Physical and Magic Attacks\n{0B:21:8B}Magic\n",
   "max": 340
  },
  {
   "id": 458,
   "ja": "どの項目を調べますか　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Which topic do you want to look up?  2/2",
   "max": 288
  },
  {
   "id": 459,
   "ja": "{0B:21:8C}ドロー\n{0B:21:8D}ストック\n{0B:21:8E}はなつ\n{0B:21:8F}特殊技　　　　\n{0B:21:9B}アビリティ　\n{0B:21:9C}アビリティの種類　\n",
-  "en": "",
+  "en": "{0B:21:8C}Draw\n{0B:21:8D}Stock\n{0B:21:8E}Unleash\n{0B:21:8F}Special Moves\n{0B:21:9B}Abilities\n{0B:21:9C}Types of Abilities\n",
   "max": 340
  },
  {
   "id": 460,
   "ja": "基本用語／ジャンクション",
-  "en": "",
+  "en": "Basic Terms / Junction",
   "max": 288
  },
  {
   "id": 461,
   "ja": "　{06:24}ジャンクション{06:27}とは、Ｇ．Ｆ．や魔法をキャラクターに装備する\nことで、「Ｇ．Ｆ．をキャラクターにジャンクションする」という\nように使われます。\n　また、キャラクターがＧ．Ｆ．や魔法を装備していることや、Ｇ．\nＦ．や魔法がキャラクターに装備されていることも表します。\n　このときは「キャラクターがジャンクションしている魔法」とか\n「キャラクターにジャンクションしているＧ．Ｆ．」というように使わ\nれます。\n　キャラクターはジャンクションすることによって、Ｇ．Ｆ．や魔法\nの力を使うことができるようになるのです。\n",
-  "en": "",
+  "en": "  To {06:24}junction{06:27} means to equip G.F. or magic on a\ncharacter, and is used as in \"junction a G.F. to a\ncharacter.\"\n  It also means a character having G.F. or magic\nequipped, or G.F. or magic equipped on a character.\n  In that case it's used as in \"the magic a character\nhas junctioned\" or \"the G.F. junctioned to a\ncharacter.\"\n  By junctioning, characters become able to use the\npower of G.F. and magic.\n",
   "max": 340
  },
  {
   "id": 462,
   "ja": "基本用語／Ｇ．Ｆ．",
-  "en": "",
+  "en": "Basic Terms / G.F.",
   "max": 288
  },
  {
   "id": 463,
   "ja": "　{06:24}Ｇ．Ｆ．{06:27}とは{06:24}ガーディアン・フォース{06:27}（ＧＵＡＲＤＩＡＮ　ＦＯＲＣＥ）\nのことです。\n\n　Ｇ．Ｆ．はキャラクターの味方として、魔法をジャンクション\nする能力や、いろいろなアビリティをもたらし、キャラクター\nが召喚することにより、バトルにも参加してくれます。\n\n　Ｇ．Ｆ．も一種の生命体なので、キャラクターと同じように、\n経験値によりレベルアップしますし、ＡＰによりアビリティを\n修得したりもします。\n",
-  "en": "",
+  "en": "  {06:24}G.F.{06:27} stands for {06:24}Guardian Force{06:27}\n(GUARDIAN FORCE).\n\n  As the characters' allies, G.F. bring the power to\njunction magic and all sorts of abilities, and when a\ncharacter summons them, they join the battle too.\n\n  G.F. are a kind of life form too, so just like\ncharacters, they level up with EXP, and they learn\nabilities with AP.\n",
   "max": 340
  },
  {
   "id": 464,
   "ja": "基本用語／経験値",
-  "en": "",
+  "en": "Basic Terms / EXP",
   "max": 288
  },
  {
   "id": 465,
   "ja": "　{06:24}経験値{06:27}とは、キャラクターやＧ．Ｆ．がバトルで入手するもので、\n一定の値までたまるとキャラクターやＧ．Ｆ．はレベルアップします。\n　経験値は、敵を倒したときは、もちろんのこと、敵にダメージ\nを与えるだけでも、入手できます。\n　入手する経験値は、キャラクターと敵のレベルの差によって\n変化します。\n　敵のレベルが高ければ、経験値は多くなり、反対に低いと少\nなくなります。\n　また、敵に最後の一撃を行なった、キャラクターやＧ．Ｆ．には\nボーナス経験値が入ります。\n",
-  "en": "",
+  "en": "  {06:24}EXP{06:27} is what characters and G.F. gain in battle; once it\nbuilds up to a set amount, characters and G.F. level up.\n  EXP is gained by defeating enemies, of course, but\neven just by damaging them.\n  The EXP gained changes with the difference in level\nbetween the character and the enemy.\n  The higher the enemy's level, the more EXP; the lower,\nthe less.\n  Also, the character or G.F. that lands the final blow on\nan enemy gets bonus EXP.\n",
   "max": 340
  },
  {
   "id": 466,
   "ja": "基本用語／ＡＰ",
-  "en": "",
+  "en": "Basic Terms / AP",
   "max": 288
  },
  {
   "id": 467,
   "ja": "　{06:24}アビリティポイント{06:27}（ＡＢＩＬＩＴＹ　ＰＯＩＮＴ）のことです。\n\n　敵を倒すことにより、Ｇ．Ｆ．のみが入手できるものです。\n　入手したＡＰは、Ｇ．Ｆ．が現在修得中のアビリティに\nたまります。\n　修得中のアビリティは、修得するのに必要なＡＰがたまると\n修得することができます。\n",
-  "en": "",
+  "en": "  This means {06:24}Ability Points{06:27} (ABILITY POINT).\n\n  Only G.F. can gain them, by defeating enemies.\n  AP gained builds up in the ability the G.F. is currently\nlearning.\n  An ability being learned can be learned once the AP it\nneeds has built up.\n",
   "max": 340
  },
  {
   "id": 468,
   "ja": "基本用語／物理攻撃と魔法攻撃",
-  "en": "",
+  "en": "Basic Terms / Physical and Magic Attacks",
   "max": 288
  },
  {
   "id": 469,
   "ja": "　攻撃は、大きく分けて、物理攻撃と魔法攻撃の２種類に\n分かれます。\n　物理攻撃は、剣や銃などの物体が当たることにより、ダメ\nージを与える攻撃です。\n　魔法攻撃は、魔法などのエネルギーが当たって、ダメージを\n与える攻撃です。\n\n　この種類の違いは、バトル中の、いろいろな効果に影響を\n与えます。",
-  "en": "",
+  "en": "  Attacks broadly fall into 2 kinds: physical attacks\nand magic attacks.\n  Physical attacks deal damage by something solid, like\na sword or gun, hitting the target.\n  Magic attacks deal damage by energy, such as magic,\nhitting the target.\n\n  This difference in kind affects all sorts of effects in\nbattle.",
   "max": 340
  },
  {
