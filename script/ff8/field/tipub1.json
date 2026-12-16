@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「奥さんといると、思わず笑うほど\n　すごい形相で、口げんかするけどね」{01}「まぁ、マスターと奥さんの２人は\n　けんかするほど仲がいいってことさ」",
-  "en": "\"When he's with his wife, though, they bicker\n with faces so fierce you can't help but laugh.\"{01}\"Well, the owner and his wife, the more\n they fight, the better they get along.\""
+  "en": "\"When he's with his wife, though, they bicker\n with faces so fierce you can't help but laugh.\"{01}\"Well, with the owner and his wife,\n the more they fight, the closer they are.\""
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「マスターは『森のカモ』で\n　奥さんは『森のキツネ』……」{01}「２人の裏の力関係を暗示しているようで……\n　名前ってのは不思議なもんだね」",
-  "en": "\"The owner's in the 'Forest Pigeons'\n and his wife's in the 'Forest Foxes'...\"{01}\"Like a hint at who's really in charge...\n names are funny things.\""
+  "en": "\"The owner's in the 'Forest Pigeons'\n and his wife's in the 'Forest Foxes'...\"{01}\"It's like a hint at who's really in charge...\n names are funny things.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "旅人\n「{0E:20}兵には、因縁つけられるし……」{01}「俺の大事なカードを持ってかれるし……\n　ロクなことがねぇ……」",
-  "en": "Traveler\n\"{0E:20} soldiers pick fights with me...\"{01}\"they take my precious cards...\n nothin' but rotten luck...\""
+  "en": "Traveler\n\"{0E:20} soldiers pick fights with me...\"{01}\"and they took my precious card...\n nothin' but rotten luck...\""
  },
  {
   "id": 7,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "旅人\n「お～い、そこのマスターさんよ」{01}「自分で立てねぇからよ……\n　ちょっくら、引っ張ってよ」",
-  "en": "Traveler\n\"Hey~, you there, Mister Owner.\"{01}\"I can't stand on my own...\n gimme a pull, would ya.\""
+  "en": "Traveler\n\"Hey~, you there, Mister Owner.\"{01}\"I can't stand on my own...\n gimme a pull, would ya?\""
  },
  {
   "id": 25,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "旅人\n「ん？」{01}「……あっ、これは！\n　なんでおまえが持ってるんだ？！」",
-  "en": "Traveler\n\"Hm?\"{01}\"...Ah, this is!\n How'd you get this!?\""
+  "en": "Traveler\n\"Hm?\"{01}\"...Hey, this is...!\n How'd you get this!?\""
  },
  {
   "id": 29,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "「もっと詳しく教えろ？\n　う～んそうだな……」{01}「赤色のラベルは『カラッカ』と『ミメット』\n　緑色のラベルは『タンタル』と『レイゲン』」{01}「黄色のラベルは『クリーエ』と『シルキス』\n　……どうだ、わかったか？」",
-  "en": "\"Tell you more?\n Hmm, let's see...\"{01}\"Red labels are 'Karakka' and 'Mimet'\n Green labels are 'Tantal' and 'Reigen.'\"{01}\"Yellow labels are 'Klie' and 'Silkis'\n ...How's that, got it?\""
+  "en": "\"Tell you more?\n Hmm, let's see...\"{01}\"Red labels are 'Karakka' and 'Mimet.'\n Green labels are 'Tantal' and 'Reigen.'\"{01}\"Yellow labels are 'Klie' and 'Silkis.'\n ...How's that, got it?\""
  },
  {
   "id": 38,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "「『苦い』のはウマくて、『甘い』のはマズいと\n　あのおじさん、思いこんでるみたいだよ……」{01}「うちの酒はどれもおいしいのにねぇ。\n　もっと深く味わってほしいもんだよ……」",
-  "en": "\"That fella seems convinced 'bitter' is tasty\n and 'sweet' is nasty...\"{01}\"When all our drinks are delicious.\n Wish he'd savor them a little deeper...\""
+  "en": "\"That fella seems convinced 'bitter' is tasty\n and 'sweet' is nasty...\"{01}\"And all our drinks are delicious, too.\n Wish he'd savor them a little deeper...\""
  },
  {
   "id": 41,
@@ -217,12 +217,12 @@
  {
   "id": 43,
   "ja": "マスター\n「裏通りに行きたいのか……」{01}「今は、ちょっと無理かもしれないな……\n　彼がなかなか頑固でね……」{01}「無理にどかそうとすると\n　暴れて、困ってるんだよ……」",
-  "en": "Owner\n\"You want to go to the back street...\"{01}\"Might be a little hard right now...\n he's pretty stubborn...\"{01}\"When we try to move him by force,\n he gets rowdy, it's a real headache...\""
+  "en": "Owner\n\"You want to go to the back street...\"{01}\"Might be a little hard right now...\n he's pretty stubborn...\"{01}\"When we try to move him by force,\n he gets rowdy.  It's a real headache...\""
  },
  {
   "id": 44,
   "ja": "マスター\n「裏通りに行きたいなら\n　そこのドアから出ればいいよ」{01}「ちょっと……\n　対応に困ってたから\n　助かったよ、ありがとう」",
-  "en": "Owner\n\"If you want to go to the back street,\n go out that door there.\"{01}\"I was kind of...\n at a loss what to do with him,\n so you helped me out, thanks.\""
+  "en": "Owner\n\"If you want to go to the back street,\n go out that door there.\"{01}\"I was kind of...\n at a loss what to do with him,\n so thanks, you really helped me out.\""
  },
  {
   "id": 45,
@@ -237,12 +237,12 @@
  {
   "id": 47,
   "ja": "{03:34}\n「じゃぁ、お言葉に甘えて……」",
-  "en": "{03:34}\n\"Then, we'll take you up on it...\""
+  "en": "{03:34}\n\"Then we'll take you up on that...\""
  },
  {
   "id": 48,
   "ja": "キスティス\n「{03:30}たちも早く来なさい」",
-  "en": "Quistis\n\"{03:30}, you all hurry too.\""
+  "en": "Quistis\n\"{03:30}, hurry up, all of you.\""
  },
  {
   "id": 49,

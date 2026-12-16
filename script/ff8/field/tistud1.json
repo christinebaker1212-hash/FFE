@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "サイファー\n「見りゃわかるだろうが！\n　さあ、こいつをどうする計画なんだ？」",
-  "en": "Seifer\n\"Can't you see!\n So, what's the plan for this guy?\""
+  "en": "Seifer\n\"Isn't it obvious!?\n So, what's the plan for this guy?\""
  },
  {
   "id": 3,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ゼル\n「おまえは{03:34}の」",
-  "en": "Zell\n\"You're {03:34}'s.\""
+  "en": "Zell\n\"You're {03:34}'s...\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "キスティス\n「彼は懲罰室を脱走したの。\n　何人にも怪我を負わせてね」",
-  "en": "Quistis\n\"He escaped from the disciplinary room.\n Injuring several people along the way.\""
+  "en": "Quistis\n\"He escaped from the disciplinary room,\n injuring several people along the way.\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:30}\n（ゼル、{09:50}頼むから）",
-  "en": "{03:30}\n(Zell,{09:50} please)"
+  "en": "{03:30}\n(Zell,{09:50} please...)"
  },
  {
   "id": 11,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "サイファー\n「後始末は任せたぞ！\n　先生と班長さんよ！」",
-  "en": "Seifer\n\"I'm leaving the cleanup to you!\n Instructor, Mr. Squad Leader!\""
+  "en": "Seifer\n\"I'm leaving the cleanup to you!\n Instructor!  Mr. Squad Leader!\""
  },
  {
   "id": 21,
