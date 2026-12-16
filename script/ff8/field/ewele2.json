@@ -2,61 +2,61 @@
  {
   "id": 0,
   "ja": "ゼル\n「こりゃ一体どうなってるんだ？」",
-  "en": ""
+  "en": "Zell\n\"What the heck is goin' on here?\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「何なのかしら、ここって？」",
-  "en": ""
+  "en": "Quistis\n\"What is this place?\""
  },
  {
   "id": 2,
   "ja": "セルフィ\n「これってどこにいくんだろうね～」",
-  "en": ""
+  "en": "Selphie\n\"Where's this thing going~\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「こりゃ～どこへ行ってるんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"Where's this goin'~?\""
  },
  {
   "id": 4,
   "ja": "イデア\n「どこへ向かっているのでしょうか……」",
-  "en": ""
+  "en": "Edea\n\"Where are we headed...\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「全然ワケわからねえぜ！」",
-  "en": ""
+  "en": "Zell\n\"I don't get any of this!\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「さっぱり分からないわ……」",
-  "en": ""
+  "en": "Quistis\n\"I have no idea...\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「ぜんぜんワケわかんないよね～」",
-  "en": ""
+  "en": "Selphie\n\"It makes no sense at all~\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「な～んかさ～、\n　ワケわかんないって感じだよな～」",
-  "en": ""
+  "en": "Irvine\n\"It's kinda~ like,\n it makes no sense, y'know~\""
  },
  {
   "id": 9,
   "ja": "イデア\n「私にもさっぱり分かりません……」",
-  "en": ""
+  "en": "Edea\n\"I have no idea either...\""
  },
  {
   "id": 10,
   "ja": "（俺だって自分が何をしているのか、\n　全然分からないんだ……）{01}（このままエスタに行けるなんて保証は\n　どこにもないんだよな……）{01}（でも……）",
-  "en": ""
+  "en": "(I don't have any idea\n what I'm doing either...){01}(There's no guarantee at all\n this'll get us to Esta...){01}(But...)"
  },
  {
   "id": 11,
   "ja": "{03:30}\n「……引き返すわけにはいかないんだ」",
-  "en": ""
+  "en": "{03:30}\n\"...We can't turn back\""
  }
 ]

@@ -2,151 +2,151 @@
  {
   "id": 0,
   "ja": "ゼル\n「な、何だこりゃ！？\n　一体どうなってるんだ！？」",
-  "en": ""
+  "en": "Zell\n\"Wh-what the heck is this!?\n What's goin' on!?\""
  },
  {
   "id": 1,
   "ja": "セルフィ\n「うわ～！\n　びっくり～！」",
-  "en": ""
+  "en": "Selphie\n\"Whoa~!\n What a surprise~!\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「これって何なのよ！？\n　もうわけがわからないわ！」",
-  "en": ""
+  "en": "Quistis\n\"What is this!?\n I can't make sense of anything anymore!\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「うっひょ～！\n　こりゃすげ～や！」",
-  "en": ""
+  "en": "Irvine\n\"Whoo-ee~!\n Now this is somethin'~!\""
  },
  {
   "id": 4,
   "ja": "イデア\n「……何が起こるのでしょう？」",
-  "en": ""
+  "en": "Edea\n\"...What is going to happen?\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「エスタってのは\n　スゲエ都市じゃねえか！」",
-  "en": ""
+  "en": "Zell\n\"Esta's\n one amazin' city, ain't it!\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「すっごい街だね～！\n　こんなの見たことないよ～！」",
-  "en": ""
+  "en": "Selphie\n\"What an amazing city~!\n I've never seen anything like it~!\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「未知の都市エスタが、\n　こんなに科学の発達した国だなんて……」",
-  "en": ""
+  "en": "Quistis\n\"To think the unknown city of Esta\n is such a scientifically advanced nation...\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「こりゃ～すごいんじゃないの～？！」",
-  "en": ""
+  "en": "Irvine\n\"Ain't this somethin'~?!\""
  },
  {
   "id": 9,
   "ja": "イデア\n「エスタがこんなにすごい国だとは\n　私も知りませんでした……」",
-  "en": ""
+  "en": "Edea\n\"Even I didn't know Esta\n was such an amazing nation...\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「……これだけ発達した都市なら、\n　俺たちが侵入したことくらいバレてるはずだ」{01}「俺たちを敵として攻撃してくるかもな。\n　周囲には気をつけろ」",
-  "en": ""
+  "en": "{03:30}\n\"...A city this advanced must know\n we've snuck in\"{01}\"They might attack us as enemies.\n Watch your surroundings\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「…{09:30}…{09:30}…{09:30}…{09:30}…うっ」{01}「こんな時…{09:30}に来るとは{09:30}…{09:30}…\n　これは{09:30}…{09:30}…{09:30}まずいな{09:30}…{09:30}…」",
-  "en": ""
+  "en": "{03:30}\n\"..{09:30}..{09:30}..{09:30}..{09:30}..ugh\"{01}\"At a time..{09:30}like this{09:30}..{09:30}..\n This is{09:30}..{09:30}..{09:30}bad{09:30}..{09:30}..\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「お、{03:30}も戻ってきたみたいだぜ」",
-  "en": ""
+  "en": "Zell\n\"Oh, looks like {03:30}'s back too\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「{03:30}も戻ってきたみたいだね～」",
-  "en": ""
+  "en": "Selphie\n\"Looks like {03:30}'s back too~\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「{03:30}もやっと戻ったようね」",
-  "en": ""
+  "en": "Quistis\n\"Looks like {03:30}'s finally back too\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「{03:30}も気がついたみたいだな」",
-  "en": ""
+  "en": "Irvine\n\"Looks like {03:30}'s come to, too\""
  },
  {
   "id": 16,
   "ja": "イデア\n「{03:30}も気がついたようですね」",
-  "en": ""
+  "en": "Edea\n\"It seems {03:30} has come to as well\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「！　何かこっちに来るぜ！」",
-  "en": ""
+  "en": "Zell\n\"! Somethin's comin' this way!\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「何かこっちに来るよ～！」",
-  "en": ""
+  "en": "Selphie\n\"Something's coming this way~!\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「何か近づいてくるわ！」",
-  "en": ""
+  "en": "Quistis\n\"Something's approaching!\""
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「何かこっちに来るみたいだぜ～」",
-  "en": ""
+  "en": "Irvine\n\"Looks like somethin's comin' this way~\""
  },
  {
   "id": 21,
   "ja": "イデア\n「……？　何かがこっちに来ますよ」",
-  "en": ""
+  "en": "Edea\n\"...? Something is coming this way\""
  },
  {
   "id": 22,
   "ja": "男\n「魔女イデア？」",
-  "en": ""
+  "en": "Man\n\"The Witch Edea?\""
  },
  {
   "id": 23,
   "ja": "イデア\n「はい。\n　オダイン博士に会わせてください」",
-  "en": ""
+  "en": "Edea\n\"Yes.\n Please let me see Dr. Odine\""
  },
  {
   "id": 24,
   "ja": "男\n「……まず我々に話を聞かせてもらいたい」",
-  "en": ""
+  "en": "Man\n\"...First we would like to hear your story\""
  },
  {
   "id": 25,
   "ja": "イデア\n「わかりました」",
-  "en": ""
+  "en": "Edea\n\"Very well\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「俺はエルオーネに会いたい。\n　エルオーネはどこだ？」",
-  "en": ""
+  "en": "{03:30}\n\"I want to see Ellone.\n Where's Ellone?\""
  },
  {
   "id": 27,
   "ja": "男\n「……エルオーネ？」",
-  "en": ""
+  "en": "Man\n\"...Ellone?\""
  },
  {
   "id": 28,
   "ja": "イデア\n「{03:30}、落ちついて。\n　私にまかせなさい」",
-  "en": ""
+  "en": "Edea\n\"{03:30}, calm down.\n Leave this to me\""
  },
  {
   "id": 29,
   "ja": "男\n「乗りなさい」",
-  "en": ""
+  "en": "Man\n\"Get in\""
  }
 ]

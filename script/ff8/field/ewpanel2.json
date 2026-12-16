@@ -2,141 +2,141 @@
  {
   "id": 0,
   "ja": "（……何だこの透明なパネルは？）",
-  "en": ""
+  "en": "(...What's this transparent panel?)"
  },
  {
   "id": 1,
   "ja": "（このコンソールと\n　関係ありそうだが……）\n　（……操作してみるか）\n　（……そんな時間はない）",
-  "en": ""
+  "en": "(Seems connected\n to this console...)\n  (...Try operating it)\n  (...No time for that)"
  },
  {
   "id": 2,
   "ja": "（さて、どうしようか……）\n　（……操作してみるか）\n　（……そんな時間はない）",
-  "en": ""
+  "en": "(Now, what to do...)\n  (...Try operating it)\n  (...No time for that)"
  },
  {
   "id": 3,
   "ja": "{06:24}『ＯＣＳ表示テストメニュー』\n　『カラーチェック』\n　『カモフラージュテスト』\n　『ランダム』\n　『テスト終了』{06:24}",
-  "en": ""
+  "en": "{06:24}\"OCS Display Test Menu\"\n  \"Color Check\"\n  \"Camouflage Test\"\n  \"Random\"\n  \"End Test\"{06:24}"
  },
  {
   "id": 4,
   "ja": "（いや、今はこんなことをしている場合じゃない）{01}（{03:34}を助けなくちゃいけないんだろ……）",
-  "en": ""
+  "en": "(No, this is no time for this){01}(I have to save {03:34}...)"
  },
  {
   "id": 5,
   "ja": "ゼル\n「なんだこりゃ？」",
-  "en": ""
+  "en": "Zell\n\"What's this?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「……何なのかしら？」",
-  "en": ""
+  "en": "Quistis\n\"...What is it?\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「何なんだろうね～？」",
-  "en": ""
+  "en": "Selphie\n\"What is it~?\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「なんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"What~?\""
  },
  {
   "id": 9,
   "ja": "イデア\n「……何なんでしょう？」",
-  "en": ""
+  "en": "Edea\n\"...What is it?\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「……カモフラージュ？」",
-  "en": ""
+  "en": "{03:30}\n\"...Camouflage?\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「青空？」",
-  "en": ""
+  "en": "Zell\n\"Blue sky?\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「……青空？」",
-  "en": ""
+  "en": "Quistis\n\"...Blue sky?\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「きれいな空だね～」",
-  "en": ""
+  "en": "Selphie\n\"What a pretty sky~\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「青空か～」",
-  "en": ""
+  "en": "Irvine\n\"Blue sky, huh~\""
  },
  {
   "id": 15,
   "ja": "イデア\n「青空……」",
-  "en": ""
+  "en": "Edea\n\"Blue sky...\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「……なるほど、そういうことか」{01}「オレたちが何もないと思っていたところには、\n　このパネルがしきつめてあったってわけか！」",
-  "en": ""
+  "en": "Zell\n\"...I see, so that's it\"{01}\"Where we thought there was nothin',\n these panels were all laid out!\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「……なるほどね」{01}「何もない空間に穴があいたんじゃなくて、\n　あそこにはこのパネルがならんでたってわけね！」",
-  "en": ""
+  "en": "Quistis\n\"...I see\"{01}\"A hole didn't open in empty space,\n these panels were lined up there!\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「はは～ん、なるほどぉ」{01}「さっき何もないと思ってたトコは、\n　これがいっぱいならんでたのか～！」",
-  "en": ""
+  "en": "Selphie\n\"Ah-ha, I seee\"{01}\"Where we thought there was nothing,\n there were lots of these lined up~!\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「な～るほどね～」{01}「コイツをいっぱいならべて、\n　何もないように見せてたわけか～！」",
-  "en": ""
+  "en": "Irvine\n\"I se~e~\"{01}\"They lined up lots of these\n to make it look like nothin's there~!\""
  },
  {
   "id": 20,
   "ja": "イデア\n「なるほど……」{01}「このパネルをたくさんならべて、\n　何もないように見せていたのですね……」",
-  "en": ""
+  "en": "Edea\n\"I see...\"{01}\"They lined up many of these panels\n to make it look like nothing was there...\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「でもよ、何でわざわざ\n　そんなことしなくちゃいけないんだ？」",
-  "en": ""
+  "en": "Zell\n\"But why'd they have to go\n to all that trouble?\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「でも……。　そんなことをする理由って何なのかしら？」",
-  "en": ""
+  "en": "Quistis\n\"But... What reason is there to do that?\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「何でそんなことしてるんだろうね～？」",
-  "en": ""
+  "en": "Selphie\n\"Why are they doing that~?\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「でもさ～、何でそんなことするんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"But y'know~, why do that~?\""
  },
  {
   "id": 25,
   "ja": "イデア\n「それにしても、\n　何故そこまでしなければいけないのでしょう……」",
-  "en": ""
+  "en": "Edea\n\"Even so,\n why must they go so far...\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「俺にだってわからない」",
-  "en": ""
+  "en": "{03:30}\n\"I don't know either\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「そのうちわかるさ」",
-  "en": ""
+  "en": "{03:30}\n\"We'll find out eventually\""
  }
 ]
