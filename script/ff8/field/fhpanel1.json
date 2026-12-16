@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "{03:34}\n「なんでもいいの！」",
-  "en": "{03:34}\n\"Anything is fine!\""
+  "en": "{03:34}\n\"It can be anything!\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「そう、なんでもいいの」{01}「なんでもいいから、もっとわたしたちに\n　話してってこと」",
-  "en": "{03:34}\n\"Yes, anything is fine.\"{01}\"Anything at all, we want you to\n talk to us more, is what I mean.\""
+  "en": "{03:34}\n\"Yes, anything at all.\"{01}\"I mean, we want you to talk to us\n more, about anything at all.\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「わたしたちで役に立てることがあったら\n　頼ってね、相談してねってこと」{01}「そうしてくれたら、わたしたちだって\n　いままで以上にがんばるのにって\n　キスティスたちと話したの」",
-  "en": "{03:34}\n\"If there's anything we can help with,\n rely on us, talk to us, is what I mean.\"{01}\"I was talking with Quistis and the others,\n saying if you did that, we'd try even\n harder than before.\""
+  "en": "{03:34}\n\"I mean, if there's anything we can do,\n lean on us, and talk to us about it.\"{01}\"Quistis and the others and I were saying\n that if you did, we'd work even\n harder than before.\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "（自分を信じてくれてる仲間がいて\n　信頼できる大人がいて……）{01}（それはとっても居心地のいい世界だけど\n　それに慣れると大変なんだ）",
-  "en": "(Having friends who believe in you,\n having grown-ups you can trust...){01}(It's a really comfortable world,\n but once you get used to it, it's hard)"
+  "en": "(Having friends who believe in you,\n having grown-ups you can trust...){01}(It's a really comfortable world,\n but get used to it, and you're in trouble.)"
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "（知ってるか？\n　それはとってもさびしくて……\n　それはとってもつらくて……）",
-  "en": "(Do you know?\n It's really lonely...\n It's really painful...)"
+  "en": "(Did you know?\n It's so lonely...\n It's so painful...)"
  },
  {
   "id": 12,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "{03:34}\n「良くない！\n　{03:30}の答え、まだ聞いてない」",
-  "en": "{03:34}\n\"I won't!\n I haven't heard your answer yet, {03:30}\""
+  "en": "{03:34}\n\"It is not!\n I still haven't heard your answer, {03:30}.\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "{03:30}\n「そうするしかなくなったら\n　あんたたちに相談する。頼る」{01}「これでいいだろ？」",
-  "en": "{03:30}\n\"If it comes to where I have no choice,\n I'll talk to you guys. I'll rely on you.\"{01}\"That good enough?\""
+  "en": "{03:30}\n\"If it gets to where I have no choice,\n I'll talk to you guys. I'll rely on you.\"{01}\"That good enough?\""
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "{03:34}\n「悪いってなんか思ってないくせに！\n　もう話は終わりってことでしょ、それ」",
-  "en": "{03:34}\n\"You don't even think you did anything wrong!\n That just means 'we're done,' doesn't it.\""
+  "en": "{03:34}\n\"You don't even think you did anything wrong!\n That just means 'we're done,' doesn't it?\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:34}\n「どうしてなのかな！」",
-  "en": "{03:34}\n\"Why is that!\""
+  "en": "{03:34}\n\"Why is it?!\""
  },
  {
   "id": 30,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "{03:30}\n「俺は誰かに……あんたたちに\n　自分のことをわかってもらおうなんて\n　思ってない」",
-  "en": "{03:30}\n\"I never thought about having someone...\n having you guys\n understand me.\""
+  "en": "{03:30}\n\"I'm not looking for anyone...\n for you guys\n to understand me.\""
  },
  {
   "id": 35,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "{03:34}\n「イライラするなぁ。\n　こんなのがいいのかなぁ」",
-  "en": "{03:34}\n\"This is so irritating.\n Do people like this?\""
+  "en": "{03:34}\n\"This is so irritating.\n Is this supposed to be good?\""
  },
  {
   "id": 39,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{03:34}\n「{03:30}が話したいこと、\n　聞きたいよ」",
-  "en": "{03:34}\n\"I want to hear\n what you want to talk about, {03:30}\""
+  "en": "{03:34}\n\"I want to hear\n what you want to talk about, {03:30}.\""
  },
  {
   "id": 44,
@@ -257,7 +257,7 @@
  {
   "id": 51,
   "ja": "（ちがうか？）",
-  "en": "(Isn't that it?)"
+  "en": "(Or is it?)"
  },
  {
   "id": 52,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "{03:34}\n「おまけに、そのカッコいい彼は\n　考えてくれてるの」{01}「わたしが言ったことについて\n　きっと、一生懸命考えてくれてる」",
-  "en": "{03:34}\n\"Plus, that cool guy\n is thinking it over.\"{01}\"About what I said,\n I'm sure he's thinking really hard.\""
+  "en": "{03:34}\n\"And that cool guy\n is thinking it over for me.\"{01}\"About what I said.\n I'm sure he's thinking really hard.\""
  },
  {
   "id": 54,
@@ -322,7 +322,7 @@
  {
   "id": 64,
   "ja": "{03:34}\n「みんなが、今したいことは\n　{03:30}の力になりたいってこと」",
-  "en": "{03:34}\n\"What everyone wants to do now\n is help you, {03:30}\""
+  "en": "{03:34}\n\"What everyone wants to do now\n is to help you, {03:30}.\""
  },
  {
   "id": 65,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "{03:34}\n「{03:30}はそのことだけ覚えといて」{01}「１人じゃどうしようもなくなった時に\n　思い出して」",
-  "en": "{03:34}\n\"{03:30}, just remember that.\"{01}\"When you can't do anything alone,\n remember it.\""
+  "en": "{03:34}\n\"{03:30}, just remember that.\"{01}\"When you can't handle it alone,\n remember it.\""
  },
  {
   "id": 68,
@@ -352,7 +352,7 @@
  {
   "id": 70,
   "ja": "{03:34}\n「{03:30}がしたいことって何？\n　今とか将来とか」",
-  "en": "{03:34}\n\"What do you want to do, {03:30}?\n Now, or in the future.\""
+  "en": "{03:34}\n\"What do you want to do, {03:30}?\n Now, or later on?\""
  },
  {
   "id": 71,

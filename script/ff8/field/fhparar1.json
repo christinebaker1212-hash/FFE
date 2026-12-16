@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "ドドンナ\n「{0E:20}・ガーデンを追われ」",
-  "en": "Dodonna\n\"Driven out of {0E:20} Garden.\""
+  "en": "Dodonna\n\"I was driven out of {0E:20} Garden.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ドドンナ\n「あちこちさまよったあげく」",
-  "en": "Dodonna\n\"After wandering here and there.\""
+  "en": "Dodonna\n\"After wandering here and there...\""
  },
  {
   "id": 7,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play?\""
  },
  {
   "id": 18,
