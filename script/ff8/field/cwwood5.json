@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ちょこ坊\n「やり方はかんたん！！\n　ポケットステーションをスロット（１．２）に差し込んでえ」",
-  "en": "Choco-kid\n\"It's easy!!\n Insert a PocketStation in slot (1.2)\""
+  "en": "Choco-kid\n\"It's easy!!\n Insert a PocketStation in slot (1.2), and...\""
  },
  {
   "id": 10,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "ちょこ坊\n「そんなお約束しないよう、あげます\n　これとこれね、２種類使うからね～」",
-  "en": "Choco-kid\n\"I won't do that old routine, I'll give 'em to you.\n This one and this one, you use 2 kinds~\""
+  "en": "Choco-kid\n\"Nah, I won't pull that old gag. They're free.\n This one and this one, you use both kinds~\""
  },
  {
   "id": 20,
   "ja": "ちょこ坊\n「……ただし使い方と使用許可には\n　{06:2A}『講義料』{06:27}１０００ギルがかかるんだけど」\n……払う\n払わない……",
-  "en": "Choco-kid\n\"...Except, the how-to and the permission\n come with a 1000 Gil {06:2A}'lecture fee'{06:27}\"\n...Pay\nDon't pay..."
+  "en": "Choco-kid\n\"...Only thing is, the how-to and permission\n cost a 1000 Gil {06:2A}'lecture fee'{06:27}...\"\n...Pay\nDon't pay..."
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "ちょこ坊\n「説明させていただきますう。この２つの笛は\n　{06:22}位置{06:27}を測るための笛『{06:22}ちょこソナー{06:27}』と\n　{06:22}行動{06:27}を起こさせる笛『{06:22}ちょこザイナ{06:27}』ね　」",
-  "en": "Choco-kid\n\"Allow me to explain. These 2 whistles are\n '{06:22}ChocoSonar{06:27}', for measuring {06:22}position{06:27}, and\n '{06:22}ChocoZaina{06:27}', for making things {06:22}happen{06:27}  \""
+  "en": "Choco-kid\n\"Allow me to explain. These 2 whistles are\n '{06:22}ChocoSonar{06:27}', for measuring {06:22}position{06:27}, and\n '{06:22}ChocoZaina{06:27}', for making things {06:22}happen{06:27}.\""
  },
  {
   "id": 23,
@@ -157,17 +157,17 @@
  {
   "id": 31,
   "ja": "ちょこ坊\n「ちなみに{06:22}いない{06:27}場所での『ソナー』の音は」",
-  "en": "Choco-kid\n\"And the 'Sonar' sound where there's {06:22}none{06:27} is.\""
+  "en": "Choco-kid\n\"Here's the 'Sonar' sound where there's {06:22}none{06:27}:\""
  },
  {
   "id": 32,
   "ja": "ちょこ坊\n「{06:22}いる{06:27}場所での『ソナー』の音は」",
-  "en": "Choco-kid\n\"The 'Sonar' sound where there {06:22}is one{06:27} is.\""
+  "en": "Choco-kid\n\"Here's the 'Sonar' sound where there {06:22}is one{06:27}:\""
  },
  {
   "id": 33,
   "ja": "ちょこ坊\n「だよ。参考にしてね」",
-  "en": "Choco-kid\n\"That's it. Use it for reference.\""
+  "en": "Choco-kid\n\"Like that. Keep it in mind.\""
  },
  {
   "id": 34,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "ちょこ坊\n「通称『囲いの森』：外側そろえて中へ　ごー」",
-  "en": "Choco-kid\n\"AKA 'Fenced Forest': edges first, then in  go.\""
+  "en": "Choco-kid\n\"AKA 'Fenced Forest': edges first, then go in.\""
  },
  {
   "id": 54,
