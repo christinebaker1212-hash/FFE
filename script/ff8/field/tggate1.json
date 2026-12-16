@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "「……あれれ……？\n　よう見たら、もしかしてアンタら\n　トラビアの生徒ちゃうんちゃうん？」",
-  "en": "\"...Huh...?\n Lookin' closer, ain't y'all\n not Trabia students, maybe?\""
+  "en": "\"...Huh...?\n Lookin' closer, y'all ain't\n Trabia students, are ya?\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "「ホンマに、ありがとう！\n　でも、悪いんやけど\n　お金、返させてな！」",
-  "en": "\"Thanks, really!\n But sorry,\n lemme give the money back!\""
+  "en": "\"Thanks, really!\n But I'm sorry,\n I gotta give the money back!\""
  },
  {
   "id": 30,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "「ケチくさ！\n　エエもん、あんたなんか知らんわ！」",
-  "en": "\"Cheapskate!\n Fine, see if I care about you!\""
+  "en": "\"Cheapskate!\n Fine, I don't care about you anyway!\""
  },
  {
   "id": 33,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "「募金活動も、ターゲットは生徒だけ。\n　やれるだけやってみるんや」",
-  "en": "\"Fundraisin's only aimed at students.\n We're gonna do all we can.\""
+  "en": "\"We only ask students for donations.\n We're gonna do what we can.\""
  },
  {
   "id": 35,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "「せやけど、時々思うよな。\n　特に、この薄ぅなった髪の毛を見ると……」{01}「ワシは不幸や……{09:30}ってな」",
-  "en": "\"But still, now and then ya think it.\n Especially seein' this thinnin' hair...\"{01}\"'I'm unlucky...{09:30}' like that.\""
+  "en": "\"But still, now and then ya think it.\n Especially seein' this thinnin' hair...\"{01}\"'Woe is me...{09:30}' ya know.\""
  },
  {
   "id": 40,
