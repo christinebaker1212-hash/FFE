@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "交替した警備兵\n「あんな小さいヤツ、\n　この基地にいたかなぁ……？」",
-  "en": "Relief Guard\n\"Was there such a little one\n on this base...?\""
+  "en": "Relief Guard\n\"Did we have someone that little\n on this base...?\""
  },
  {
   "id": 11,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "セルフィ\n「それに与えられた任務が\n　どんなにむずかしくても」{01}「死ぬかもしれなくても、\n　それをやり遂げるのが、\n　ＳｅｅＤなんだよ！」",
-  "en": "Selphie\n\"And however tough\n the mission we're given is.\"{01}\"even if we might die,\n seeing it through,\n that's what SeeD is!\""
+  "en": "Selphie\n\"And no matter how tough\n the mission we're given...\"{01}\"Even if we might die,\n seeing it through,\n that's what SeeD is!\""
  },
  {
   "id": 18,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "負傷した兵士\n「そうか{09:30}…{09:30}…{09:30}\n　あんた、立派だな」{01}「じゃあ{09:30}…{09:30}…{09:30}最後に、\n　あんたの役に立ってやるよ」{01}「そこの{09:30}…{09:30}…{09:30}コントロールパネルで、\n　ミサイルの到達座標を操作できる」{01}「オレのＩＤカードを使って、{09:30}\n　ログインすれば操作可能だ{09:30}…{09:30}…」{01}「この作戦用のパスワードは\n　{06:25}【ＥＤＥＡ】{06:27}だ{09:30}…{09:30}…」{01}「…{09:30}…{09:30}…あとは、\n　{09:30}…{09:30}…任せたぞ{09:30}…{09:40}…」",
-  "en": "Injured Soldier\n\"I see{09:30}..{09:30}..{09:30}\n you're something.\"{01}\"Then{09:30}..{09:30}..{09:30}one last thing,\n I'll be of use to you.\"{01}\"At that{09:30}..{09:30}..{09:30}control panel there,\n you can change the missiles' target points.\"{01}\"Use my ID card,{09:30}\n log in, and you can operate it{09:30}..{09:30}..\"{01}\"The password for this operation\n is {06:25}[EDEA]{06:27}{09:30}..{09:30}..\"{01}\"..{09:30}..{09:30}..the rest,\n {09:30}..{09:30}..is up to you{09:30}..{09:40}..\""
+  "en": "Injured Soldier\n\"I see{09:30}..{09:30}..{09:30}\n you're a fine one.\"{01}\"Then{09:30}..{09:30}..{09:30}one last time,\n let me be of use to you.\"{01}\"At that{09:30}..{09:30}..{09:30}control panel there,\n you can change the missiles' target points.\"{01}\"Use my ID card,{09:30}\n log in, and you can operate it{09:30}..{09:30}..\"{01}\"The password for this operation\n is {06:25}[EDEA]{06:27}{09:30}..{09:30}..\"{01}\"..{09:30}..{09:30}..the rest,\n {09:30}..{09:30}..is up to you{09:30}..{09:40}..\""
  },
  {
   "id": 20,

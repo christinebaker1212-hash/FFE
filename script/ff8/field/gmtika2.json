@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "（うわぁ～、いきなり誰かおるやん！\n　どないしょ　どないしょ……）\n　（いつもどおりでエエやん）\n　（しずかに歩いた方がエエかな…）\n　（バレへんようにコソコソ行こかな…）",
-  "en": "(Whoa~, somebody's right there!\n What do I do, what do I do...)\n  (Just act normal, it's fine)\n  (Maybe I better walk quiet...)\n  (Maybe sneak by so they don't notice...)"
+  "en": "(Whoa~, somebody's right there!\n What do I do, what do I do...)\n  (Just act normal, it's fine.)\n  (Maybe I better walk quiet...)\n  (Maybe sneak by so they don't notice...)"
  },
  {
   "id": 5,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "（……あっちゃ～。\n　いらんとこで出て来たなぁ……）\n　（あ～も～めんどくさい！　バトルや～！）\n　（……とりあえず言い訳してみよかな）",
-  "en": "(...Oh, shoot~.\n He showed up at a bad time...)\n  (Ugh~ what a pain!  Battle time~!)\n  (...Guess I'll try makin' an excuse)"
+  "en": "(...Oh, shoot~.\n He showed up at a bad time...)\n  (Ugh~ what a pain!  Battle time~!)\n  (...Guess I'll try makin' an excuse.)"
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "（……なんて言い訳しよかなぁ？）\n　（いま来たとこや）\n　（呼びに行こうとしたとこや）",
-  "en": "(...What excuse should I make?)\n  (We just got here)\n  (We were just about to go get you)"
+  "en": "(...What excuse should I make?)\n  (We just got here.)\n  (We were just about to go get you.)"
  },
  {
   "id": 25,
@@ -137,12 +137,12 @@
  {
   "id": 27,
   "ja": "（……ナンギやなぁもぅ）\n　（気のせいや）\n　（故障が手に負えません）\n　（うっとしいなあ！　バトルで始末したる！）",
-  "en": "(...What a hassle, jeez.)\n  (You're imagining things)\n  (The breakdown's too much for us)\n  (Ugh, so annoying!  I'll battle it out!)"
+  "en": "(...What a hassle, jeez.)\n  (You're imagining things.)\n  (The breakdown's too much for us.)\n  (Ugh, so annoying!  I'll battle it out!)"
  },
  {
   "id": 28,
   "ja": "セルフィ\n「それはぁ、気のせいです～」{01}「さあ、ここは私たちにまかせて～、\n　もどってもどって！」",
-  "en": "Selphie\n\"That's just, your imagination~\"{01}\"Now, leave this to us~,\n go on back, go on back!\""
+  "en": "Selphie\n\"That's just your imagination~\"{01}\"Now, leave this to us~,\n go on back, go on back!\""
  },
  {
   "id": 29,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "整備兵\n「……まぁ、しょうがねえ。\n　おい、しっかりたのむぞ！」",
-  "en": "Maintenance Soldier\n\"...Well, no helping it.\n Hey, you do it right!\""
+  "en": "Maintenance Soldier\n\"...Well, can't be helped.\n Hey, you do it right!\""
  },
  {
   "id": 31,

@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "セルフィ\n「なになになに～？\n　今のガクンっての、何だよう～！」",
-  "en": "Selphie\n\"What what what~?\n What was that big jolt just now~!\""
+  "en": "Selphie\n\"What what what~?\n What was that big jolt just now~?!\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「なんであかないんだよ～！\n　あけてよ～！」",
-  "en": "Selphie\n\"Why won't it open~!\n Open up~!\""
+  "en": "Selphie\n\"Why won't it open~?!\n Open up~!\""
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "ゼル\n「セルフィ！\n　早く脱出しないと巻き込まれちまうぜ！」",
-  "en": "Zell\n\"Selphie!\n If we don't get out quick we'll get caught in it!\""
+  "en": "Zell\n\"Selphie!\n If we don't get out fast, we'll get caught in it!\""
  },
  {
   "id": 18,
@@ -117,6 +117,6 @@
  {
   "id": 23,
   "ja": "「それ、操作しないとミサイルが飛んじゃうよね？\n　このままじゃ{06:22}全部終っちゃう！！{06:27}\n　戻って、もうちょっとガンバロ～！」",
-  "en": "\"If we don't work it, the missiles'll fly, right?\n Like this, {06:22}everything'll be over!!{06:27}\n Let's go back and try a little harder~!\""
+  "en": "\"If we don't work it, the missiles'll fly, right?\n At this rate, {06:22}everything'll be over!!{06:27}\n Let's go back and try a little harder~!\""
  }
 ]

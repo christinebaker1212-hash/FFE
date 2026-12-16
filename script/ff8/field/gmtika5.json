@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "（どないしょどないしょ……）\n　（まだおとなしぃしとこっ）\n　（やばやばやから逃～げよっ）\n　（バトルしかないやろ！）",
-  "en": "(What do I do, what do I do...)\n  (Better play nice for now)\n  (Yikes yikes, let's run fer it)\n  (Ain't nothin' for it but battle!)"
+  "en": "(What do I do, what do I do...)\n  (Better play nice for now.)\n  (Yikes yikes, let's run fer it.)\n  (Ain't nothin' for it but battle!)"
  },
  {
   "id": 3,
   "ja": "（どないしょどないしょ？）\n　（素直に手伝おかな？）\n　（やばやばやから逃～げよっ）\n　（バトルいっとこかぁ！）",
-  "en": "(What do I do, what do I do?)\n  (Just help 'em out nice?)\n  (Yikes yikes, let's run fer it)\n  (Let's go battle!)"
+  "en": "(What do I do, what do I do?)\n  (Just help 'em out nice?)\n  (Yikes yikes, let's run fer it.)\n  (Let's go battle!)"
  },
  {
   "id": 4,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "キスティス\n「とにかくこの場を離れるわよ！」",
-  "en": "Quistis\n\"Anyway, let's leave this spot!\""
+  "en": "Quistis\n\"Anyway, let's get away from here!\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "キスティス\n「さ～て、どうしようか」",
-  "en": "Quistis\n\"Now then, what shall we do.\""
+  "en": "Quistis\n\"Now then, what shall we do?\""
  },
  {
   "id": 19,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "キスティス\n「破壊工作といきましょうか」",
-  "en": "Quistis\n\"Shall we go with sabotage.\""
+  "en": "Quistis\n\"Shall we try a little sabotage?\""
  },
  {
   "id": 24,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "セルフィ\n「まちがって、発射しちゃったら\n　トンデモないことになるよね」{01}「だから、ここはガマンする？\n　ちょこっとだけいじってガマンする？」",
-  "en": "Selphie\n\"If we launch it by mistake,\n it'll be a total disaster, right?\"{01}\"So, should we hold back here?\n Fiddle with it just a teeny bit and hold back?\""
+  "en": "Selphie\n\"If we launch it by mistake,\n it'll be a total disaster, right?\"{01}\"So, should we hold back here?\n Just fiddle with it a teeny bit and stop there?\""
  },
  {
   "id": 26,
