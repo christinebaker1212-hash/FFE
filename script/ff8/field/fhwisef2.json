@@ -17,47 +17,47 @@
  {
   "id": 3,
   "ja": "「カードで勝負する？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play cards?\"\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game.\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game.\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game.\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game.\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game.\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game.\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game.\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game.\""
  },
  {
   "id": 12,
@@ -67,82 +67,82 @@
  {
   "id": 13,
   "ja": "{06:25}『オープン』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule came to this area."
  },
  {
   "id": 14,
   "ja": "{06:25}『セイム』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule came to this area."
  },
  {
   "id": 15,
   "ja": "{06:25}『プラス』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule came to this area."
  },
  {
   "id": 16,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule came to this area."
  },
  {
   "id": 17,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this area."
  },
  {
   "id": 18,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule came to this area."
  },
  {
   "id": 19,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule came to this area."
  },
  {
   "id": 20,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule came to this area."
  },
  {
   "id": 21,
   "ja": "このエリアから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule died out in this area."
  },
  {
   "id": 22,
   "ja": "このエリアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule died out in this area."
  },
  {
   "id": 23,
   "ja": "このエリアから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule died out in this area."
  },
  {
   "id": 24,
   "ja": "このエリアから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this area."
  },
  {
   "id": 25,
   "ja": "このエリアから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this area."
  },
  {
   "id": 26,
   "ja": "このエリアから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule died out in this area."
  },
  {
   "id": 27,
   "ja": "このエリアから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this area."
  },
  {
   "id": 28,
   "ja": "このエリアから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule died out in this area."
  },
  {
   "id": 29,

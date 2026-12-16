@@ -2,397 +2,397 @@
  {
   "id": 0,
   "ja": "{03:34}\n「ねぇ！\n　すごいね！」",
-  "en": ""
+  "en": "{03:34}\n\"Hey!\n This is amazing!\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「私、ちょっと見てきていい？」",
-  "en": ""
+  "en": "{03:34}\n\"Mind if I go take a look?\""
  },
  {
   "id": 2,
   "ja": "「ありがとう！」",
-  "en": ""
+  "en": "\"Thanks!\""
  },
  {
   "id": 3,
   "ja": "「聞いた～？\n　また、図書委員会の予算が削られちゃった～」",
-  "en": ""
+  "en": "\"Did you hear~?\n They cut the Library budget again~\""
  },
  {
   "id": 4,
   "ja": "「なんで、そういうことするの～？\n　私たちに対する挑戦ね」",
-  "en": ""
+  "en": "\"Why would they do that~?\n It's a challenge to us, is what it is\""
  },
  {
   "id": 5,
   "ja": "「いろんな委員会の中で\n　図書委員会がいっちばん\n　勉強に役立つじゃない」",
-  "en": ""
+  "en": "\"Out of all the committees,\n the Library Committee is the\n most useful for studying, isn't it\""
  },
  {
   "id": 6,
   "ja": "「ほんと、ほんと！\n　どーして、風紀委員並みの\n　予算しかもらえないの～？」",
-  "en": ""
+  "en": "\"Totally, totally!\n How come we only get as much\n budget as the Disciplinary Committee~?\""
  },
  {
   "id": 7,
   "ja": "「まいっちゃうわよ～。\n　……ま、実際\n　本を買うためのお金は別予算なんだけど」",
-  "en": ""
+  "en": "\"It's such a pain~.\n ...Well, actually, the money\n for buying books is a separate budget\""
  },
  {
   "id": 8,
   "ja": "「でもでも、そのほかの……{09:50}\n　……おやつ代とか\n　滅茶苦茶かかるもんね～」",
-  "en": ""
+  "en": "\"But, but, all the other stuff...{09:50}\n ...like snack money,\n that adds up like crazy~\""
  },
  {
   "id": 9,
   "ja": "「だって、退屈なんだよ。\n　ずっと、ここにいるだけなんだもん」",
-  "en": ""
+  "en": "\"Well, it's boring.\n All we do is sit here all day\""
  },
  {
   "id": 10,
   "ja": "「お菓子食べながらトークするのが\n　図書委員のお仕事なんだもん」",
-  "en": ""
+  "en": "\"Talking while eating snacks\n is the Library Committee's job\""
  },
  {
   "id": 11,
   "ja": "「席、残っているかなぁ？」",
-  "en": ""
+  "en": "\"Wonder if there are any seats left?\""
  },
  {
   "id": 12,
   "ja": "「閲覧室って、いつでも\n　結構、人がいるんだよね」",
-  "en": ""
+  "en": "\"The reading room always\n has a fair number of people\""
  },
  {
   "id": 13,
   "ja": "「しかも、本を読みに来た人\n　ばかりじゃないんだよね」",
-  "en": ""
+  "en": "\"And they're not all here\n to read books, either\""
  },
  {
   "id": 14,
   "ja": "「図書委員が誰もいない……」",
-  "en": ""
+  "en": "\"Nobody from the Library Committee's here...\""
  },
  {
   "id": 15,
   "ja": "「メモかなにか残して\n　勝手に持っていっちゃダメかなぁ？」",
-  "en": ""
+  "en": "\"Would it be bad to leave a note\n or something and just take it?\""
  },
  {
   "id": 16,
   "ja": "「テスト前になると\n　テストに必要な本は\n　奪い合いになるからね」",
-  "en": ""
+  "en": "\"Right before tests,\n everyone fights over the\n books you need for the test\""
  },
  {
   "id": 17,
   "ja": "「今から、いくつか\n　目をつけとこうと思ってるんだ」",
-  "en": ""
+  "en": "\"So I'm planning to\n pick out a few now\""
  },
  {
   "id": 18,
   "ja": "「質問、質問！\n　昔、悪い魔女が統治していたっていう国が\n　エスタだったよな？」",
-  "en": ""
+  "en": "\"Question, question!\n The land once ruled by an evil Witch,\n that was Esta, right?\""
  },
  {
   "id": 19,
   "ja": "「この魔女はどうなったんだっけ？\n　誰がこの魔女をどうにかしたんだっけ？\n　それって、授業では、やってなかったっけ？」",
-  "en": ""
+  "en": "\"What happened to that Witch again?\n Who was it that took care of her?\n Didn't we cover that in class?\""
  },
  {
   "id": 20,
   "ja": "「その授業の日は休んじゃったから\n　なにがなんだかわかんないよ」",
-  "en": ""
+  "en": "\"I was absent the day of that class,\n so I don't know what's what\""
  },
  {
   "id": 21,
   "ja": "三つ編みの図書委員\n「欲しい本がありましたら\n　図書委員までどうぞ。\n　どうぞ、ご遠慮なく」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"If there's a book you'd like,\n please ask the Library Committee.\n Please, don't hesitate\""
  },
  {
   "id": 22,
   "ja": "ゼル\n「『さよならププルン』っての\n　ずーーーーっと待ってるんだけど\n　まだ戻ってこねぇのかな？」",
-  "en": ""
+  "en": "Zell\n\"'Goodbye Pupurun'...\n I've been waiting foreeeeever for it.\n It's still not back yet?\""
  },
  {
   "id": 23,
   "ja": "三つ編みの図書委員\n「あっ、ゼルさん……」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"Oh, Zell...\""
  },
  {
   "id": 24,
   "ja": "「す、すぐ、催促します……\n　もう少しだけ、お待ちください……」",
-  "en": ""
+  "en": "\"I-I'll send a reminder right away...\n Please wait just a little longer...\""
  },
  {
   "id": 25,
   "ja": "キザなＳｅｅＤ\n「新刊入ってないんだ。\n　楽しみにしていたのに」",
-  "en": ""
+  "en": "Suave SeeD\n\"No new releases in, huh.\n And I was looking forward to them.\""
  },
  {
   "id": 26,
   "ja": "図書委員\n「ご、ごめんなさい、\n　予算会議でゴタゴタしていて……」",
-  "en": ""
+  "en": "Library Committee Member\n\"I-I'm sorry,\n the budget meeting's been a mess...\""
  },
  {
   "id": 27,
   "ja": "キザなＳｅｅＤ\n「いや、急ぎじゃないからいいんだ。\n　読むひまも、そんなにないからね」",
-  "en": ""
+  "en": "Suave SeeD\n\"No, it's no rush, it's fine.\n I don't have much time to read anyway.\""
  },
  {
   "id": 28,
   "ja": "図書委員\n「そ、そうですよね。\n　ＳｅｅＤの方って\n　とっても忙しいですものね」",
-  "en": ""
+  "en": "Library Committee Member\n\"R-right, of course.\n You SeeDs\n are so very busy, after all.\""
  },
  {
   "id": 29,
   "ja": "「ま、また、来て下さい！\n　お待ちしてます」",
-  "en": ""
+  "en": "\"P-please, come again!\n We'll be waiting.\""
  },
  {
   "id": 30,
   "ja": "キザなＳｅｅＤ\n「ああ、ありがとう」",
-  "en": ""
+  "en": "Suave SeeD\n\"Ah, thank you.\""
  },
  {
   "id": 31,
   "ja": "キザなＳｅｅＤ\n「君はＳｅｅＤかい？\n　お互い頑張ろうな」",
-  "en": ""
+  "en": "Suave SeeD\n\"Are you a SeeD?\n Let's both do our best.\""
  },
  {
   "id": 32,
   "ja": "図書委員\n「きゃ～、ドキドキしちゃった！\n　話しちゃった～！」",
-  "en": ""
+  "en": "Library Committee Member\n\"Kyaa~, my heart's pounding!\n I talked to him~!\""
  },
  {
   "id": 33,
   "ja": "「あのＳｅｅＤの人\n　今、私たちの間で話題なの～。\n　図書館によく来るんだよ～」",
-  "en": ""
+  "en": "\"That SeeD guy's\n the big topic with us right now~.\n He comes to the library a lot~\""
  },
  {
   "id": 34,
   "ja": "三つ編みの図書委員\n「図書館内では{09:50}\n　１．大きな声で話すこと{09:50}\n　２．食べたり飲んだりすること{09:50}\n　３．走り回ること{09:50}\n　……が禁止されています」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"In the library,{09:50}\n 1. Talking loudly{09:50}\n 2. Eating or drinking{09:50}\n 3. Running around{09:50}\n ...are prohibited.\""
  },
  {
   "id": 35,
   "ja": "「それと……{09:50}\n　４．返却期間は守りましょう{09:50}\n　５．席取りはやめましょう」",
-  "en": ""
+  "en": "\"And also...{09:50}\n 4. Keep to the return period{09:50}\n 5. No saving seats\""
  },
  {
   "id": 36,
   "ja": "「今度の授業、図書館のマナーの説明なんです。\n　小さな子供たちに、教えてあげるんです」",
-  "en": ""
+  "en": "\"My next class is on library manners.\n I'm going to teach the little kids.\""
  },
  {
   "id": 37,
   "ja": "「私の説明で、きちんとわかってくれるか\n　とても心配です……」",
-  "en": ""
+  "en": "\"I'm so worried whether they'll\n understand my explanation properly...\""
  },
  {
   "id": 38,
   "ja": "図書委員\n「すっごいよね～。\n　ガーデンが動くって」",
-  "en": ""
+  "en": "Library Committee Member\n\"Isn't it amaaazing~.\n Garden moving, I mean\""
  },
  {
   "id": 39,
   "ja": "「お金かけないで、いろんな国を\n　旅行できちゃうんだよ～」",
-  "en": ""
+  "en": "\"We get to travel all over\n without spending a thing~\""
  },
  {
   "id": 40,
   "ja": "図書委員\n「旅先で、素敵なロマンスとか\n　待ってないかなぁ～」",
-  "en": ""
+  "en": "Library Committee Member\n\"Maybe some wonderful romance\n is waiting for me on the road~\""
  },
  {
   "id": 41,
   "ja": "図書委員\n「はぁ～、退屈ぅ」",
-  "en": ""
+  "en": "Library Committee Member\n\"Haaah~, so borinnng\""
  },
  {
   "id": 42,
   "ja": "「他の街を見るのは面白いんだけど\n　気を付けないと、いつの間にか\n　おいてけぼりって時があるんだもん」",
-  "en": ""
+  "en": "\"Seeing other towns is fun, but\n if you're not careful, before you know it,\n sometimes you get left behind\""
  },
  {
   "id": 43,
   "ja": "「{0E:20}の動きとか、魔女とか\n　いろいろ大変な動きがあるし～」",
-  "en": ""
+  "en": "\"With {0E:20} on the move, and the Witch,\n there's all kinds of scary stuff going on~\""
  },
  {
   "id": 44,
   "ja": "図書委員\n「そういえば、図書委員って\n　いつまでやっていればいいんだろ？」",
-  "en": ""
+  "en": "Library Committee Member\n\"Come to think of it, how long do\n I have to be on the Library Committee?\""
  },
  {
   "id": 45,
   "ja": "図書委員\n「あ、ゼル～{09:58}\n　あの子…{09:40}…{09:40}ほら、三つ編みの子{09:50}\n　どっかで見なかった～？」",
-  "en": ""
+  "en": "Library Committee Member\n\"Oh, Zell~{09:58}\n That girl...{09:40}...{09:40}you know, the braided one{09:50}\n you haven't seen her anywhere~?\""
  },
  {
   "id": 46,
   "ja": "「ゼルにあげたいものがあるからって\n　君のこと探してたよ～。\n　一生懸命だったから、君も探してあげなよ～」",
-  "en": ""
+  "en": "\"She's been looking for you,\n says she has something to give you~.\n She was so earnest, you go find her too~\""
  },
  {
   "id": 47,
   "ja": "図書委員\n「図書委員のさ～、三つ編みしてる子って知ってる？\n　その子、どっかで見なかった～？」",
-  "en": ""
+  "en": "Library Committee Member\n\"Know the braided Library Committee girl?\n Have you seen her anywhere~?\""
  },
  {
   "id": 48,
   "ja": "「ゼルにあげたいものがあるからって\n　ゼルのこと探してるの～。\n　あの子、どこ行っちゃったのかな？」",
-  "en": ""
+  "en": "\"She's looking for Zell,\n says she has something to give him~.\n Where'd she run off to, I wonder?\""
  },
  {
   "id": 49,
   "ja": "図書委員\n「さぁて、これからが忙しくなるわよ！\n　私たちが２人をもっと接近させなくっちゃ」",
-  "en": ""
+  "en": "Library Committee Member\n\"Okaaay, now's when it gets busy!\n We've gotta bring those two closer\""
  },
  {
   "id": 50,
   "ja": "「やることないのに図書館通い……」",
-  "en": ""
+  "en": "\"Coming to the library with nothing to do...\""
  },
  {
   "id": 51,
   "ja": "「べ、べつに、図書委員めあてで\n　通ってるわけじゃないからな！」",
-  "en": ""
+  "en": "\"I-it's not like I come here\n for the Library Committee girls or anything!\""
  },
  {
   "id": 52,
   "ja": "キザなＳｅｅＤ\n「あれ、今日も君だね。\n　図書委員は３人いるんじゃないのかい？」",
-  "en": ""
+  "en": "Suave SeeD\n\"Oh, it's you again today.\n Aren't there three on the Library Committee?\""
  },
  {
   "id": 53,
   "ja": "図書委員\n「３人とも仲が良いから\n　いろいろ融通がきくんですよ～」",
-  "en": ""
+  "en": "Library Committee Member\n\"All three of us are close,\n so we cover for each other a lot~\""
  },
  {
   "id": 54,
   "ja": "キザなＳｅｅＤ\n「三つ編みの子は\n　今日はお休みなの？」",
-  "en": ""
+  "en": "Suave SeeD\n\"Is the braided girl\n off today?\""
  },
  {
   "id": 55,
   "ja": "図書委員\n「そ、そうですね……\n　……」",
-  "en": ""
+  "en": "Library Committee Member\n\"Y-yes, that's right...\n ...\""
  },
  {
   "id": 56,
   "ja": "「……なにか彼女に\n　ご用なんですか？」",
-  "en": ""
+  "en": "\"...Do you need her\n for something?\""
  },
  {
   "id": 57,
   "ja": "キザなＳｅｅＤ\n「いいや……\n　ありがとう、また今度」",
-  "en": ""
+  "en": "Suave SeeD\n\"No...\n thanks, see you next time\""
  },
  {
   "id": 58,
   "ja": "キザなＳｅｅＤ\n「君はＳｅｅＤかい？\n　お互い頑張ろうな」",
-  "en": ""
+  "en": "Suave SeeD\n\"Are you a SeeD?\n Let's both do our best.\""
  },
  {
   "id": 59,
   "ja": "図書委員\n「……どう思う？\n　もしかしてあの人\n　あの子に気があるって感じ？」",
-  "en": ""
+  "en": "Library Committee Member\n\"...What do you think?\n Could it be that he's\n got a thing for her?\""
  },
  {
   "id": 60,
   "ja": "「そんなのダメ～！\n　あの子は他に好きな人いるし\n　あの子のためにも妨害してあげなきゃ！」",
-  "en": ""
+  "en": "\"That's no good~!\n She likes somebody else,\n we've gotta get in the way, for her sake!\""
  },
  {
   "id": 61,
   "ja": "『オカルトファン　Ｉ』を手にいれた！",
-  "en": ""
+  "en": "Received \"Occult Fan I\"!"
  },
  {
   "id": 62,
   "ja": "{03:34}\n「{03:30}！　みんなも！{09:58}\n　本、見に来たの？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}! Everyone, too!{09:58}\n Did you come to look at books?\""
  },
  {
   "id": 63,
   "ja": "「ここの本、すごい面白いよ。\n　なぜか恋愛小説も充実してるんだよ」",
-  "en": ""
+  "en": "\"The books here are really interesting.\n Oddly, there's lots of romance novels\""
  },
  {
   "id": 64,
   "ja": "{03:34}\n「今、図書館では、意見を募集しているんだって。\n　あたしも、『図書館へのご要望』に\n　答えちゃおうかな」",
-  "en": ""
+  "en": "{03:34}\n\"The library's taking suggestions right now.\n Maybe I'll fill out the\n 'Library Requests' form too\""
  },
  {
   "id": 65,
   "ja": "「……どんな本を入れてもらおうかな～。\n　……うーん……」",
-  "en": ""
+  "en": "\"...What kind of book should I ask for~.\n ...Hmmm...\""
  },
  {
   "id": 66,
   "ja": "{03:34}\n「ね、ね、ゼル。\n　いつの間に『図書館へのご要望』に答えたの？」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, hey, Zell.\n When'd you fill out 'Library Requests'?\""
  },
  {
   "id": 67,
   "ja": "「『ププルン』シリーズって何のこと？\n　どういう本なの？？？」",
-  "en": ""
+  "en": "\"What's this 'Pupurun' series?\n What kind of books are they???\""
  },
  {
   "id": 68,
   "ja": "「この図書館のどこかに\n　不思議な本があるんだって」",
-  "en": ""
+  "en": "\"They say somewhere in this library\n there's a mysterious book\""
  },
  {
   "id": 69,
   "ja": "「一体、どんな本なんだろ？\n　気になるよなぁ？」",
-  "en": ""
+  "en": "\"What kind of book could it be?\n Makes you curious, huh?\""
  },
  {
   "id": 70,
   "ja": "「私、カード、自信ないんですけど……」\nはい\nいいえ",
-  "en": ""
+  "en": "\"I'm not very confident at cards, but...\"\nYes\nNo"
  },
  {
   "id": 71,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game.\""
  },
  {
   "id": 72,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game.\""
  },
  {
   "id": 73,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game.\""
  },
  {
   "id": 74,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game.\""
  },
  {
   "id": 75,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game.\""
  },
  {
   "id": 76,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game.\""
  },
  {
   "id": 77,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game.\""
  },
  {
   "id": 78,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game.\""
  },
  {
   "id": 79,
@@ -402,107 +402,107 @@
  {
   "id": 80,
   "ja": "{06:25}『オープン』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule came to this area."
  },
  {
   "id": 81,
   "ja": "{06:25}『セイム』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule came to this area."
  },
  {
   "id": 82,
   "ja": "{06:25}『プラス』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule came to this area."
  },
  {
   "id": 83,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule came to this area."
  },
  {
   "id": 84,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this area."
  },
  {
   "id": 85,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule came to this area."
  },
  {
   "id": 86,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule came to this area."
  },
  {
   "id": 87,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule came to this area."
  },
  {
   "id": 88,
   "ja": "このエリアから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule died out in this area."
  },
  {
   "id": 89,
   "ja": "このエリアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule died out in this area."
  },
  {
   "id": 90,
   "ja": "このエリアから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule died out in this area."
  },
  {
   "id": 91,
   "ja": "このエリアから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this area."
  },
  {
   "id": 92,
   "ja": "このエリアから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this area."
  },
  {
   "id": 93,
   "ja": "このエリアから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule died out in this area."
  },
  {
   "id": 94,
   "ja": "このエリアから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this area."
  },
  {
   "id": 95,
   "ja": "このエリアから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule died out in this area."
  },
  {
   "id": 96,
   "ja": "「バラム」",
-  "en": ""
+  "en": "\"Balamb\""
  },
  {
   "id": 97,
   "ja": "「ガルバディア」",
-  "en": ""
+  "en": "\"Galbadia\""
  },
  {
   "id": 98,
   "ja": "「トラビア」",
-  "en": ""
+  "en": "\"Trabia\""
  },
  {
   "id": 99,
   "ja": "「セントラ」",
-  "en": ""
+  "en": "\"Centra\""
  },
  {
   "id": 100,
   "ja": "「ドール」",
-  "en": ""
+  "en": "\"Dollet\""
  },
  {
   "id": 101,
@@ -517,7 +517,7 @@
  {
   "id": 103,
   "ja": "「エスタ」",
-  "en": ""
+  "en": "\"Esta\""
  },
  {
   "id": 104,
@@ -527,7 +527,7 @@
  {
   "id": 105,
   "ja": "「カードで僕に勝とうなんて１０年早いね」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Ten years too soon to beat me at cards.\"\nYes\nNo"
  },
  {
   "id": 106,
@@ -537,41 +537,41 @@
  {
   "id": 107,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Balamb rules with ours\n and play!\""
  },
  {
   "id": 108,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Galbadia rules with ours\n and play!\""
  },
  {
   "id": 109,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Trabia rules with ours\n and play!\""
  },
  {
   "id": 110,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Centra rules with ours\n and play!\""
  },
  {
   "id": 111,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Dollet rules with ours\n and play!\""
  },
  {
   "id": 112,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the F.H. rules with ours\n and play!\""
  },
  {
   "id": 113,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Space rules with ours\n and play!\""
  },
  {
   "id": 114,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことエスタのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n we don't have in this area.\n Let's mix in the Esta rules with ours\n and play!\""
  }
 ]

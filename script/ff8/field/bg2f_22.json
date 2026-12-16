@@ -7,57 +7,57 @@
  {
   "id": 1,
   "ja": "「す、すげぇよ！\n　奥行って見てみろよ！」",
-  "en": ""
+  "en": "\"Th-this is incredible!\n Go in back and take a look!\""
  },
  {
   "id": 2,
   "ja": "「あんな物が\n　ここに落ちてこようと\n　してたのに、何やってんだ俺たち……」",
-  "en": ""
+  "en": "\"Something like that\n was about to come\n crashing down here, and what were we doing...\""
  },
  {
   "id": 3,
   "ja": "「……\n　チョット待って……」{01}「いろんな事が起こりすぎて\n　何がどうなってるのやら……」",
-  "en": ""
+  "en": "\"...\n Wait a sec...\"{01}\"So much has happened,\n I can't tell what's what anymore...\""
  },
  {
   "id": 4,
   "ja": "「マスター派がＳｅｅＤ狩りを\n　始めて……」",
-  "en": ""
+  "en": "\"The Master's faction started\n hunting SeeDs...\""
  },
  {
   "id": 5,
   "ja": "「一部のＳｅｅＤがシド学園長を\n　助けるために各施設にこもって……」",
-  "en": ""
+  "en": "\"Some SeeDs holed up in the facilities\n to save Headmaster Cid...\""
  },
  {
   "id": 6,
   "ja": "「突然\n　ガーデン全体が大きくゆれて」",
-  "en": ""
+  "en": "\"Then all of a sudden\n the whole Garden shook like crazy\""
  },
  {
   "id": 7,
   "ja": "「ミサイルが降ってきて……」",
-  "en": ""
+  "en": "\"And missiles came raining down...\""
  },
  {
   "id": 8,
   "ja": "「なぜか、ガーデンが\n　飛んでるのよね……」",
-  "en": ""
+  "en": "\"And for some reason,\n Garden is flying...\""
  },
  {
   "id": 9,
   "ja": "「いたたた、こ、腰が……\n　いや、今度はホントに……」",
-  "en": ""
+  "en": "\"Ow ow ow, m-my back...\n No, this time I mean it...\""
  },
  {
   "id": 10,
   "ja": "「ねぇ、ねぇ、外見た？\n　スゴイよぉ～\n　この奥のブリッジから見えるよぉ」",
-  "en": ""
+  "en": "\"Hey, hey, did you look outside?\n It's amaaazing~\n You can see it from the bridge in back~\""
  },
  {
   "id": 11,
   "ja": "「に、兄ちゃん\n　飛んでるよ！　飛んでるよ！」",
-  "en": ""
+  "en": "\"B-big brother,\n we're flying! We're flying!\""
  },
  {
   "id": 12,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "「帰りにいつものやつ\n　学食で買ってきてね。\n　ちょうど切れちゃってるの」",
-  "en": ""
+  "en": "\"On your way back, get the usual\n from the cafeteria for me.\n We just ran out.\""
  },
  {
   "id": 15,
@@ -147,197 +147,197 @@
  {
   "id": 29,
   "ja": "「本当に仲いいわね。\n　チョットやけちゃうわ」",
-  "en": ""
+  "en": "\"You two really get along.\n Makes me a little jealous.\""
  },
  {
   "id": 30,
   "ja": "「大海原を漂うガーデンかぁ。\n　まさか、こんな事になるとはね……」",
-  "en": ""
+  "en": "\"A Garden drifting on the open sea.\n Who'd have thought it'd come to this...\""
  },
  {
   "id": 31,
   "ja": "「あっ、{03:30}先輩」{01}「ところで、先輩\n　ここのガーデンのマスターって\n　会った事あります？」{01}「わたし、会った事ないんですよね。\n　どんな人なんでしょう…\n　あんな、騒ぎをおこすなんて……」",
-  "en": ""
+  "en": "\"Oh, {03:30}, sir.\"{01}\"By the way, sir,\n have you ever met\n this Garden's Master?\"{01}\"I've never met him.\n What kind of person could he be...\n To stir up a commotion like that...\""
  },
  {
   "id": 32,
   "ja": "「おう、ＳｅｅＤ狩りに\n　やられなかったか？」{01}「しっかし\n　マスターも変なこと言い出すよな」{01}「なんなんだよ、ＳｅｅＤ狩りって？\n　大体……\n　マスターってどんな奴だっけ……？」",
-  "en": ""
+  "en": "\"Hey, the SeeD hunt\n didn't get you?\"{01}\"Still, the Master sure\n came out with some weird stuff.\"{01}\"What's a \"SeeD hunt\" supposed to be?\n Come to think of it...\n What was the Master even like...?\""
  },
  {
   "id": 33,
   "ja": "「ね、ねぇ、{0E:20}が\n　攻めてきたの？」",
-  "en": ""
+  "en": "\"H-hey, is {0E:20}\n attacking us?\""
  },
  {
   "id": 34,
   "ja": "「せ、先輩\n　{0E:20}なんですか？」",
-  "en": ""
+  "en": "\"S-sir,\n is it {0E:20}?\""
  },
  {
   "id": 35,
   "ja": "「さっき、シュウが言ってた。\n　船はこの先から見えるらしいぜ」{01}「……。\n　{0E:20}か？」",
-  "en": ""
+  "en": "\"Xu said so a minute ago.\n Supposedly you can see the ship up ahead.\"{01}\"...\n {0E:20}?\""
  },
  {
   "id": 36,
   "ja": "「人を探してるの？\n　エルオーネ？　知らないわ」",
-  "en": ""
+  "en": "\"You're looking for someone?\n Ellone? Never heard of her.\""
  },
  {
   "id": 37,
   "ja": "「なんだ、{0E:20}の船じゃ\n　なかったのか」",
-  "en": ""
+  "en": "\"Huh, so it wasn't\n a {0E:20} ship after all.\""
  },
  {
   "id": 38,
   "ja": "「先輩？\n　人探しですか？\n　すいません、お役に立てなくて……」",
-  "en": ""
+  "en": "\"Sir?\n You're looking for someone?\n Sorry I can't be of any help...\""
  },
  {
   "id": 39,
   "ja": "「{0E:20}が来たみたいね。\n　大丈夫だった？」",
-  "en": ""
+  "en": "\"Looks like {0E:20} came.\n Are you all right?\""
  },
  {
   "id": 40,
   "ja": "「よぉ、{0E:20}と魔女……\n　いったい何を考えてるんだ？」",
-  "en": ""
+  "en": "\"Hey, {0E:20} and the Witch...\n what are they thinking, anyway?\""
  },
  {
   "id": 41,
   "ja": "「先輩、さっき、{0E:20}が\n　来てたって聞きましたが\n　大丈夫でした？」",
-  "en": ""
+  "en": "\"Sir, I heard {0E:20}\n was here a little while ago.\n Are you all right?\""
  },
  {
   "id": 42,
   "ja": "「そして、また、ガーデンは\n　世界の大海原に旅立つのであったっと」",
-  "en": ""
+  "en": "\"And so, once again, Garden\n set forth upon the world's great sea. There.\""
  },
  {
   "id": 43,
   "ja": "「よぉ、委員長\n　目的地は決まってるのかい？」",
-  "en": ""
+  "en": "\"Hey, Chairman,\n got a destination picked out?\""
  },
  {
   "id": 44,
   "ja": "「先輩\n　次はどこに行くんですか？」",
-  "en": ""
+  "en": "\"Sir,\n where are we going next?\""
  },
  {
   "id": 45,
   "ja": "「一時はどうなる事かと思ったけど\n　なんとか、勝ったわね」",
-  "en": ""
+  "en": "\"For a while I didn't know what'd happen,\n but somehow we won.\""
  },
  {
   "id": 46,
   "ja": "「どうした、委員長！\n　俺たちは勝ったんだぜ！！\n　喜ぼうぜ！」",
-  "en": ""
+  "en": "\"What's wrong, Chairman!\n We won!!\n Let's celebrate!\""
  },
  {
   "id": 47,
   "ja": "「せ、先輩！\n　勝ったんですよね、私たち」",
-  "en": ""
+  "en": "\"S-sir!\n We won, didn't we?\""
  },
  {
   "id": 48,
   "ja": "「……は、どれでしょう？」",
-  "en": ""
+  "en": "\"...is which one?\""
  },
  {
   "id": 49,
   "ja": "「１番！」",
-  "en": ""
+  "en": "\"Number 1!\""
  },
  {
   "id": 50,
   "ja": "「２番！」",
-  "en": ""
+  "en": "\"Number 2!\""
  },
  {
   "id": 51,
   "ja": "「３番！」",
-  "en": ""
+  "en": "\"Number 3!\""
  },
  {
   "id": 52,
   "ja": "「ブー！　はずれ～」",
-  "en": ""
+  "en": "\"Bzzzt! Wrooong~\""
  },
  {
   "id": 53,
   "ja": "「ピンポーン！　正解」",
-  "en": ""
+  "en": "\"Ding-dong! Correct\""
  },
  {
   "id": 54,
   "ja": "「何やってるかって？\n　テスト勉強よ、テスト勉強」{01}「ガーデンがこんな状態でも\n　私たち一般生徒には\n　授業もあるし、テストもあるってわけ」",
-  "en": ""
+  "en": "\"What am I doing?\n Studying for a test, a test.\"{01}\"Even with Garden in this state,\n for us regular students\n there's still class, and still tests.\""
  },
  {
   "id": 55,
   "ja": "「……\n　どうも……」",
-  "en": ""
+  "en": "\"...\n Hey...\""
  },
  {
   "id": 56,
   "ja": "「なんだい\n　優秀なＳｅｅＤ様」",
-  "en": ""
+  "en": "\"What is it,\n oh great and mighty SeeD.\""
  },
  {
   "id": 57,
   "ja": "「話す事ないわよ」",
-  "en": ""
+  "en": "\"I've got nothing to say to you.\""
  },
  {
   "id": 58,
   "ja": "「よぉ！　見せたかったぜ\n　俺の勇姿。並み居るモンスターを\n　こう、バッタバッタと……」",
-  "en": ""
+  "en": "\"Hey! Wish you'd seen me\n in all my glory. Monsters in rows,\n and I mowed 'em down, wham, wham...\""
  },
  {
   "id": 59,
   "ja": "「……は、行かなかったけどな\n　俺も図書館にこもって\n　頑張ってたんだぜ」",
-  "en": ""
+  "en": "\"...is what I'd say, if I'd gone.\n I holed up in the library too,\n and I gave it my all, y'know.\""
  },
  {
   "id": 60,
   "ja": "「よぉ！　あれからどうしたんだ？\n　けど、{03:30}はスゲェな。\n　図書館にいたガーデン教師達も\n　すぐ、逃げてったしな」",
-  "en": ""
+  "en": "\"Hey! What happened after that?\n Man, {03:30}, you're something.\n The Garden Faculty in the library\n ran off right away, too.\""
  },
  {
   "id": 61,
   "ja": "「よぉ\n　外の様子はどうだった？」",
-  "en": ""
+  "en": "\"Hey,\n how did it look outside?\""
  },
  {
   "id": 62,
   "ja": "「空飛ぶガーデンか……\n　冷静になると、とんでもねぇな……」",
-  "en": ""
+  "en": "\"A flying Garden...\n Once you calm down, it's pretty insane...\""
  },
  {
   "id": 63,
   "ja": "「よぉ！　俺はやったぜ！\n　{0E:20}相手に一歩も引かずに！\n　俺たちの勝ちだーー！！」",
-  "en": ""
+  "en": "\"Hey! I did it!\n Didn't give {0E:20} an inch!\n We wiiin!!\""
  },
  {
   "id": 64,
   "ja": "「よぉ！　がんばってるか？\n　俺は、俺でがんばってるぜ」",
-  "en": ""
+  "en": "\"Hey! Working hard?\n I'm working hard my own way.\""
  },
  {
   "id": 65,
   "ja": "「あっ、{03:30}\n　いいところであった」",
-  "en": ""
+  "en": "\"Oh, {03:30},\n good timing.\""
  },
  {
   "id": 66,
   "ja": "「あのさぁ、{03:30}って\n　魔法使えるんだよな？\n　チョコっとでいいから見せてくれよ」",
-  "en": ""
+  "en": "\"Hey, so, {03:30}, you\n can use magic, right?\n Just a teeny bit, show me?\""
  },
  {
   "id": 67,
   "ja": "「あっ、俺たちは勝ったぜ。\n　{0E:20}なんて目じゃなかったよな」",
-  "en": ""
+  "en": "\"Oh, we won, by the way.\n {0E:20} was nothing to us, right?\""
  },
  {
   "id": 68,
@@ -352,7 +352,7 @@
  {
   "id": 70,
   "ja": "ヤマザキ先生\n「誰だ！\n　廊下で魔法を使ってる奴は！！！」",
-  "en": ""
+  "en": "Instructor Yamazaki\n\"Who's there!\n Who's using magic in the hallway!!!\""
  },
  {
   "id": 71,
@@ -362,7 +362,7 @@
  {
   "id": 72,
   "ja": "ヤマザキ先生\n「ガーデン内での\n　無断魔法、減点だ、減点！！」",
-  "en": ""
+  "en": "Instructor Yamazaki\n\"Unauthorized magic\n inside Garden. Demerit, demerit!!\""
  },
  {
   "id": 73,
@@ -372,17 +372,17 @@
  {
   "id": 74,
   "ja": "ＳｅｅＤランクがあがった！",
-  "en": ""
+  "en": "SeeD rank went up!"
  },
  {
   "id": 75,
   "ja": "ＳｅｅＤランクが下がった……",
-  "en": ""
+  "en": "SeeD rank went down..."
  },
  {
   "id": 76,
   "ja": "「カードで勝負する？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play cards?\"\nYes\nNo"
  },
  {
   "id": 77,
@@ -397,12 +397,12 @@
  {
   "id": 79,
   "ja": "「先輩、カード勝負ですか？\n　いいですよ\n　私、お兄ちゃんより強いんですから」\nはい\nいいえ",
-  "en": ""
+  "en": "\"A card game, sir?\n Sure.\n I'm stronger than my big brother, you know.\"\nYes\nNo"
  },
  {
   "id": 80,
   "ja": "「おっ！！　勝負か？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh!! A game?\"\nYes\nNo"
  },
  {
   "id": 81,
@@ -412,42 +412,42 @@
  {
   "id": 82,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ{0E:22}のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the {0E:22} rules\n and play, okay?\""
  },
  {
   "id": 83,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ{0E:20}のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the {0E:20} rules\n and play, okay?\""
  },
  {
   "id": 84,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ{0E:25}のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the {0E:25} rules\n and play, okay?\""
  },
  {
   "id": 85,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ{0E:26}のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the {0E:26} rules\n and play, okay?\""
  },
  {
   "id": 86,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ{0E:23}のルールとまぜて\n　勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the {0E:23} rules\n and play, okay?\""
  },
  {
   "id": 87,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあＦ．Ｈ．のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the F.H. rules\n and play, okay?\""
  },
  {
   "id": 88,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ宇宙のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the Space rules\n and play, okay?\""
  },
  {
   "id": 89,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ{0E:21}のルールと\n　まぜて勝負しましょ？」",
-  "en": ""
+  "en": "\"Hey, hey, I hear you know rules\n we don't have here.\n Then let's mix in the {0E:21} rules\n and play, okay?\""
  },
  {
   "id": 90,
@@ -492,42 +492,42 @@
  {
   "id": 98,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし{0E:22}のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the {0E:22} rules.\""
  },
  {
   "id": 99,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし{0E:20}のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the {0E:20} rules.\""
  },
  {
   "id": 100,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし{0E:25}のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the {0E:25} rules.\""
  },
  {
   "id": 101,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし{0E:26}のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the {0E:26} rules.\""
  },
  {
   "id": 102,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし{0E:23}のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the {0E:23} rules.\""
  },
  {
   "id": 103,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よしＦ．Ｈ．のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the F.H. rules.\""
  },
  {
   "id": 104,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし宇宙のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the Space rules.\""
  },
  {
   "id": 105,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし{0E:21}のルールとまぜて勝負だ」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here.\n Alright, a game mixing in the {0E:21} rules.\""
  },
  {
   "id": 106,
@@ -572,42 +572,42 @@
  {
   "id": 114,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、{0E:22}のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the {0E:22} rules\n and play.\""
  },
  {
   "id": 115,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、{0E:20}のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the {0E:20} rules\n and play.\""
  },
  {
   "id": 116,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、{0E:25}のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the {0E:25} rules\n and play.\""
  },
  {
   "id": 117,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、{0E:26}のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the {0E:26} rules\n and play.\""
  },
  {
   "id": 118,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、{0E:23}のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the {0E:23} rules\n and play.\""
  },
  {
   "id": 119,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、Ｆ．Ｈ．のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the F.H. rules\n and play.\""
  },
  {
   "id": 120,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、宇宙のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the Space rules\n and play.\""
  },
  {
   "id": 121,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん。\n　よし、{0E:21}のルールと\n　まぜて勝負しようぜ」",
-  "en": ""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\n Alright, let's mix in the {0E:21} rules\n and play.\""
  },
  {
   "id": 122,

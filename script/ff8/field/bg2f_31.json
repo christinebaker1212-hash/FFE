@@ -2,32 +2,32 @@
  {
   "id": 0,
   "ja": "{04:20}",
-  "en": ""
+  "en": "{04:20}"
  },
  {
   "id": 1,
   "ja": "{03:30}",
-  "en": ""
+  "en": "{03:30}"
  },
  {
   "id": 2,
   "ja": "ガルバディア兵",
-  "en": ""
+  "en": "Galbadian Soldier"
  },
  {
   "id": 3,
   "ja": "{05:25}パンチ\n{05:26}キック\n{05:27}ガード",
-  "en": ""
+  "en": "{05:25}Punch\n{05:26}Kick\n{05:27}Guard"
  },
  {
   "id": 4,
   "ja": "{05:24}必殺拳",
-  "en": ""
+  "en": "{05:24}Killer Fist"
  },
  {
   "id": 5,
   "ja": "スコール{04:20}\nガ兵{04:21}",
-  "en": ""
+  "en": "Squall{04:20}\nG-Soldier{04:21}"
  },
  {
   "id": 6,
@@ -37,36 +37,36 @@
  {
   "id": 7,
   "ja": "「うん」",
-  "en": ""
+  "en": "\"Okay.\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「この先に年少クラス担当の女子が\n　待ってるから」",
-  "en": ""
+  "en": "{03:30}\n\"Up ahead, the girl in charge of\n the junior class is waiting for you.\""
  },
  {
   "id": 9,
   "ja": "（どうする？）\n（とにかく逃げる）\n（相手を罵倒する）\n（あたりを見回す）",
-  "en": ""
+  "en": "(What now?)\n(Just run)\n(Insult the enemy)\n(Look around)"
  },
  {
   "id": 10,
   "ja": "{03:30}\n「おまえらなんか相手じゃない！」",
-  "en": ""
+  "en": "{03:30}\n\"You're no match for me!\""
  },
  {
   "id": 11,
   "ja": "（廊下の向こうの女子に助けを求める）\n（ドアの横の非常用スイッチを押す）\n（やっぱり逃げてみる）\n（やっぱり罵倒してみる）",
-  "en": ""
+  "en": "(Call to the girl down the hall for help)\n(Push the emergency switch by the door)\n(Try running after all)\n(Try insulting him after all)"
  },
  {
   "id": 12,
   "ja": "{03:30}\n「おーい！　さっきの女子！！」",
-  "en": ""
+  "en": "{03:30}\n\"Heeey! Girl from before!!\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「卑怯だぞ。\n　素手で勝負しろ」",
-  "en": ""
+  "en": "{03:30}\n\"That's dirty.\n Fight me bare-handed.\""
  }
 ]

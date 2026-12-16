@@ -2,186 +2,186 @@
  {
   "id": 0,
   "ja": "学園内の生徒の反応は現在制作中です\n図書館に向かって下さい",
-  "en": ""
+  "en": "Student reactions still in production\nPlease head to the library"
  },
  {
   "id": 1,
   "ja": "シュウ\n「あなたたち、どっち！？」",
-  "en": ""
+  "en": "Xu\n\"Which side are you on!?\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「どっちでもない」{01}「シド学園長に報告がある。\n　学園長はどこだ」",
-  "en": ""
+  "en": "{03:30}\n\"Neither.\"{01}\"I have a report for Headmaster Cid.\n Where's the Headmaster?\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「シュウ、本当なの！」{01}「なんだか知らないけど\n　こんな争い、してる場合じゃないの」",
-  "en": ""
+  "en": "Quistis\n\"Xu, it's true!\"{01}\"I don't know what's going on, but\n this is no time to be fighting like this.\""
  },
  {
   "id": 4,
   "ja": "シュウ\n「キスティスが言うなら\n　信じたいけど……」",
-  "en": ""
+  "en": "Xu\n\"If you say so, Quistis,\n I'd like to believe it, but...\""
  },
  {
   "id": 5,
   "ja": "シュウ\n「私から伝えるわ。\n　ここで言って」",
-  "en": ""
+  "en": "Xu\n\"I'll pass it on.\n Tell me here.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「ここを狙って{0E:20}のミサイルが\n　飛んでくるかもしれない」",
-  "en": ""
+  "en": "{03:30}\n\"{0E:20} may send missiles\n flying in, aimed right here.\""
  },
  {
   "id": 7,
   "ja": "シュウ\n「ここに！？」",
-  "en": ""
+  "en": "Xu\n\"Here!?\""
  },
  {
   "id": 8,
   "ja": "シュウ\n「わかったわ。\n　学園長に伝えましょう」",
-  "en": ""
+  "en": "Xu\n\"All right.\n I'll tell the Headmaster.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「学園長は何処だ？」",
-  "en": ""
+  "en": "{03:30}\n\"Where's the Headmaster?\""
  },
  {
   "id": 10,
   "ja": "シュウ\n「学園長室よ。\n　逃げたとみせて、何処にも行っていない。\n　王道よね」",
-  "en": ""
+  "en": "Xu\n\"In the Headmaster's office.\n He made it look like he fled, but he never left.\n The classic move.\""
  },
  {
   "id": 11,
   "ja": "シュウ\n「先に行くわ。\n　すぐ来て」",
-  "en": ""
+  "en": "Xu\n\"I'll go ahead.\n Come right away.\""
  },
  {
   "id": 12,
   "ja": "「ここの非常扉さぁ\n　開けるなとか書かれると\n　開けたくなるのが心情ってもんだよね」",
-  "en": ""
+  "en": "\"This emergency door here...\n when it says don't open it, you know,\n that's exactly when you wanna open it.\""
  },
  {
   "id": 13,
   "ja": "「こらっ！」",
-  "en": ""
+  "en": "\"Hey!\""
  },
  {
   "id": 14,
   "ja": "「おまえ、ここが非常用の\n　扉だって知ってるだろ？」",
-  "en": ""
+  "en": "\"You know this is\n an emergency door, right?\""
  },
  {
   "id": 15,
   "ja": "「非常用ってのは、非常時に\n　しか使えないの」{01}「わかった？」",
-  "en": ""
+  "en": "\"Emergency means it can only\n be used in an emergency.\"{01}\"Got it?\""
  },
  {
   "id": 16,
   "ja": "「わ、わかってるよ」",
-  "en": ""
+  "en": "\"I-I know that.\""
  },
  {
   "id": 17,
   "ja": "『非常用防災扉』\n非常時以外開閉禁",
-  "en": ""
+  "en": "\"Emergency Disaster Door\"\nDo not open except in emergency"
  },
  {
   "id": 18,
   "ja": "「{03:30}！」",
-  "en": ""
+  "en": "\"{03:30}!\""
  },
  {
   "id": 19,
   "ja": "「学園長が呼んでるわ！\n　大至急戻って！！」",
-  "en": ""
+  "en": "\"The Headmaster's calling for you!\n Get back here on the double!!\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「{03:30}\n　エルオーネって、あの子だよな」",
-  "en": ""
+  "en": "Zell\n\"{03:30},\n Ellone... that's that girl, right?\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「あの、ラグナが気にかけてた\n　女の子だよな？」",
-  "en": ""
+  "en": "Zell\n\"The little girl Laguna\n was so worried about, right?\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「{03:30}\n　エルオーネって、あのエルオーネ？」",
-  "en": ""
+  "en": "Quistis\n\"{03:30},\n Ellone... that Ellone?\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「ラグナが気にかけていた\n　あの子よね？」",
-  "en": ""
+  "en": "Quistis\n\"The girl Laguna\n was worried about, right?\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「なぁ、{03:30}\n　エルオーネって言ったら…」",
-  "en": ""
+  "en": "Irvine\n\"Hey, {03:30},\n speaking of Ellone...\""
  },
  {
   "id": 25,
   "ja": "アーヴァイン\n「あの、ラグナが気にかけてた\n　子だよなぁ」",
-  "en": ""
+  "en": "Irvine\n\"That's the kid Laguna\n was worried about, huh.\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「あぁ、多分そうだろう」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah, probably.\""
  },
  {
   "id": 27,
   "ja": "ゼル\n「どこに、いるのか知ってるのか？」",
-  "en": ""
+  "en": "Zell\n\"You know where she is?\""
  },
  {
   "id": 28,
   "ja": "キスティス\n「どこにいるか知ってる？」",
-  "en": ""
+  "en": "Quistis\n\"Do you know where she is?\""
  },
  {
   "id": 29,
   "ja": "アーヴァイン\n「どこにいるか知ってるのかい？」",
-  "en": ""
+  "en": "Irvine\n\"You know where she might be?\""
  },
  {
   "id": 30,
   "ja": "ゼル\n「じゃあ、手分けして探そうぜ」",
-  "en": ""
+  "en": "Zell\n\"Then let's split up and look!\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「じゃあ、手分けして探しましょう」",
-  "en": ""
+  "en": "Quistis\n\"Then let's split up and search.\""
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「そんじゃまぁ、手分けして探しますか」",
-  "en": ""
+  "en": "Irvine\n\"Well then, guess we split up and search.\""
  },
  {
   "id": 33,
   "ja": "{03:34}\n「ねぇ、{03:30}\n　エルオーネってどんな人？」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, {03:30},\n what's Ellone like?\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「『あっちの世界』の登場人物だ」",
-  "en": ""
+  "en": "{03:30}\n\"A character from the 'other world.'\""
  },
  {
   "id": 35,
   "ja": "（……悪いな、みんな）",
-  "en": ""
+  "en": "(...Sorry, everyone.)"
  },
  {
   "id": 36,
   "ja": "（このままじゃ、俺、何もできないんだ）",
-  "en": ""
+  "en": "(At this rate, I can't do anything.)"
  }
 ]

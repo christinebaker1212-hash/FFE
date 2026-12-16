@@ -2,36 +2,36 @@
  {
   "id": 0,
   "ja": "{03:30}",
-  "en": ""
+  "en": "{03:30}"
  },
  {
   "id": 1,
   "ja": "ガルバディア兵",
-  "en": ""
+  "en": "Galbadian Soldier"
  },
  {
   "id": 2,
   "ja": "{05:25}パンチ\n{05:26}キック\n{05:27}ガード",
-  "en": ""
+  "en": "{05:25}Punch\n{05:26}Kick\n{05:27}Guard"
  },
  {
   "id": 3,
   "ja": "左に向かって走れ！",
-  "en": ""
+  "en": "Run to the left!"
  },
  {
   "id": 4,
   "ja": "{05:24}必殺拳{06:27}",
-  "en": ""
+  "en": "{05:24}Killer Fist{06:27}"
  },
  {
   "id": 5,
   "ja": "{03:34}\n「さ、走って。\n　向こうがガーデン入口のはずよ！」",
-  "en": ""
+  "en": "{03:34}\n\"Come on, run.\n The Garden entrance should be that way!\""
  },
  {
   "id": 6,
   "ja": "スコール{04:20}\nガ兵{04:21}",
-  "en": ""
+  "en": "Squall{04:20}\nG-Soldier{04:21}"
  }
 ]
