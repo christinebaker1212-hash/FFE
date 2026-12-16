@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "「全カプセル、装填しました。\n　カプセル内に異常ありません」",
-  "en": ""
+  "en": "\"All capsules loaded.\n No abnormalities inside the capsules\""
  },
  {
   "id": 1,
   "ja": "「射出機に異常ありません。\n　各機関、正常です」",
-  "en": ""
+  "en": "\"No abnormalities in the launcher.\n All systems normal\""
  },
  {
   "id": 2,
   "ja": "「射出誤差修正、プラス２、\n　軌道修正、マイナス１。\n　修正完了です」",
-  "en": ""
+  "en": "\"Launch error correction, plus 2,\n trajectory correction, minus 1.\n Corrections complete\""
  },
  {
   "id": 3,
   "ja": "「射出せよ！」",
-  "en": ""
+  "en": "\"Launch!\""
  },
  {
   "id": 4,

@@ -2,62 +2,62 @@
  {
   "id": 0,
   "ja": "ルナゲート職員\n「空港の出入口は一方通行です。\n　出口は緑のランプがついている方です」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"The port entrance and exit are one-way.\n The exit is the one with the green lamp lit\""
  },
  {
   "id": 1,
   "ja": "ルナゲート職員\n「この先へは\n　ご用のある方以外は入れません」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"Beyond this point, only those\n with business may enter\""
  },
  {
   "id": 2,
   "ja": "元ルナサイドベース女子クルー\n「宇宙では大変だったわね。\n　私もなんとか脱出してここに\n　ひろってもらったの」",
-  "en": ""
+  "en": "Former Lunarside Base Crewwoman\n\"It was rough in space, huh.\n I managed to escape somehow too,\n and got picked up here\""
  },
  {
   "id": 3,
   "ja": "元ルナサイドベース女子クルー\n「カードゲーム？　いいわよ」\n　する\n　しない",
-  "en": ""
+  "en": "Former Lunarside Base Crewwoman\n\"A card game? Sure\"\n  Play\n  Don't play"
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことバラムのルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules\n with ours and play a game!\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことガルバディアのルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules\n with ours and play a game!\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことトラビアのルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules\n with ours and play a game!\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことセントラのルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules\n with ours and play a game!\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことドールのルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules\n with ours and play a game!\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules\n with ours and play a game!\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　ここと宇宙のルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules\n with ours and play a game!\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことエスタのルールをまぜて\n　ゲームやりましょ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules\n with ours and play a game!\""
  },
  {
   "id": 12,
@@ -147,17 +147,17 @@
  {
   "id": 29,
   "ja": "元ルナサイドベース女子クルー\n「なかなかやるじゃない！\n　今度は負けないからね！」",
-  "en": ""
+  "en": "Former Lunarside Base Crewwoman\n\"Not bad at all!\n I won't lose next time!\""
  },
  {
   "id": 30,
   "ja": "元ルナサイドベース女子クルー\n「もっと修行して来なきゃダメね」",
-  "en": ""
+  "en": "Former Lunarside Base Crewwoman\n\"You'll need more training\""
  },
  {
   "id": 31,
   "ja": "元ルナサイドベース女子クルー\n「次は決着つけるわよ！」",
-  "en": ""
+  "en": "Former Lunarside Base Crewwoman\n\"Next time we settle this!\""
  },
  {
   "id": 32,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "クイーン\n「ここ宇宙エリアで採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in the Space area are as follows"
  },
  {
   "id": 45,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "クイーン\n「このルールを宇宙エリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Space area?\"\nYes\nNo"
  },
  {
   "id": 55,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "【セーブポイント】\n　メニューを開いて（セーブ）を選ぶと\n　ゲームの状態を保存できます。",
-  "en": ""
+  "en": "[Save Point]\n Open the menu and select (Save)\n to save the state of the game."
  },
  {
   "id": 74,
@@ -412,6 +412,6 @@
  {
   "id": 82,
   "ja": "クイーン\n「ここ宇宙エリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Space area\""
  }
 ]

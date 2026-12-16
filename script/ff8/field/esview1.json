@@ -2,137 +2,137 @@
  {
   "id": 0,
   "ja": "警備兵\n「スペースポート『ルナゲート』へようこそ」",
-  "en": ""
+  "en": "Guard\n\"Welcome to the space port 'Luna Gate'\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「話は聞いております。\n　中で職員が待ってますよ」",
-  "en": ""
+  "en": "Guard\n\"We've been told about you.\n The staff are waiting inside\""
  },
  {
   "id": 2,
   "ja": "警備兵\n「な、何なんだアレは？」",
-  "en": ""
+  "en": "Guard\n\"Wh-what is that thing?\""
  },
  {
   "id": 3,
   "ja": "「{06:25}【首都】{06:27}はどうなってるんだ？」",
-  "en": ""
+  "en": "\"What's happening to the {06:25}[Capital]{06:27}?\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「あ、あのバカでかいのは\n　一体何なんだ？！」",
-  "en": ""
+  "en": "Zell\n\"Wh-what the heck\n is that huge thing?!\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「あっちって、{06:25}【首都】{06:27}じゃなかったっけ～？」",
-  "en": ""
+  "en": "Selphie\n\"Isn't that way the {06:25}[Capital]{06:27}~?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「あの方向って{06:25}【首都】{06:27}じゃなかったかしら？」",
-  "en": ""
+  "en": "Quistis\n\"Wasn't that direction the {06:25}[Capital]{06:27}?\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「あそこってさ～、{06:25}【首都】{06:27}じゃないのか？」",
-  "en": ""
+  "en": "Irvine\n\"Isn't that over there~ the {06:25}[Capital]{06:27}?\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「え～っ？！　じゃ、{06:25}【オダイン博士】{06:27}も\n　巻き込まれちゃうよ～！」",
-  "en": ""
+  "en": "Selphie\n\"Wha~?! Then {06:25}[Dr. Odine]{06:27}'ll\n get caught up in it too~!\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「{06:25}【オダイン博士】{06:27}が危ないわ！」",
-  "en": ""
+  "en": "Quistis\n\"{06:25}[Dr. Odine]{06:27} is in danger!\""
  },
  {
   "id": 10,
   "ja": "アーヴァイン\n「っつーことは、{06:25}【オダイン博士】{06:27}も\n　危ないんじゃないのか？」",
-  "en": ""
+  "en": "Irvine\n\"Which means {06:25}[Dr. Odine]{06:27}'s\n in danger too, right?\""
  },
  {
   "id": 11,
   "ja": "イデア\n「ゼル、とりあえず\n　{06:25}【首都】{06:27}へ向かいましょう」{01}「{06:25}【オダイン博士】{06:27}に会えば、\n　何かわかるかもしれません」",
-  "en": ""
+  "en": "Edea\n\"Zell, for now let's\n head to the {06:25}[Capital]{06:27}\"{01}\"If we see {06:25}[Dr. Odine]{06:27},\n we may learn something\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「じゃあ、もう１人ついてきてくれ！\n　残りの一人はここで待機しててくれ！」",
-  "en": ""
+  "en": "Zell\n\"Then 1 more come with me!\n The other one wait here on standby!\""
  },
  {
   "id": 13,
   "ja": "警備兵\n「え？　カードゲームしないかって？\n　ダメダメ！　今は職務中なんだから！」",
-  "en": ""
+  "en": "Guard\n\"Huh? Wanna play a card game?\n No, no! I'm on duty right now!\""
  },
  {
   "id": 14,
   "ja": "警備兵\n「うーん……どうしてもしたいのか？」\n　はい\n　いいえ",
-  "en": ""
+  "en": "Guard\n\"Hmm... you really wanna play?\"\n  Yes\n  No"
  },
  {
   "id": 15,
   "ja": "警備兵\n「……しょ、しょうがないな～」",
-  "en": ""
+  "en": "Guard\n\"...W-well, can't be he~lped\""
  },
  {
   "id": 16,
   "ja": "警備兵\n「おい、オ、オレ、\n　ちょっとトイレ行って来るわ」",
-  "en": ""
+  "en": "Guard\n\"Hey, I-I'm gonna\n go to the restroom real quick\""
  },
  {
   "id": 17,
   "ja": "警備兵\n「ん？　ああ。\n　早く行って来いよ」",
-  "en": ""
+  "en": "Guard\n\"Hm? Ah.\n Hurry up and go\""
  },
  {
   "id": 18,
   "ja": "警備兵\n「……え？　や、やらないのか？」{01}「……ま、まあ、オレも警備中だしな……\n　で、でも、そろそろ休憩の時間かな……」",
-  "en": ""
+  "en": "Guard\n\"...Huh? Y-you're not gonna play?\"{01}\"...W-well, I'm on guard duty anyway...\n B-but, it's about time for my break...\""
  },
  {
   "id": 19,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことバラムのルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 20,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことガルバディアのルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 21,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことトラビアのルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 22,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことセントラのルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 23,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことドールのルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 24,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 25,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「ここと宇宙のルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 26,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことエスタのルールをまぜて\n　ゲームをしよう」",
-  "en": ""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 27,
@@ -222,21 +222,21 @@
  {
   "id": 44,
   "ja": "警備兵\n「ちぇっ……サボりそこねたぜ。\n　まあ、５枚以上集めたら\n　またさそってくれよな」",
-  "en": ""
+  "en": "Guard\n\"Tch... missed my chance to slack off.\n Well, once you've got 5 or more cards,\n invite me again\""
  },
  {
   "id": 45,
   "ja": "警備兵\n「なかなかやるじゃないか。\n　次は負けないからな！」",
-  "en": ""
+  "en": "Guard\n\"Not bad at all.\n I won't lose next time!\""
  },
  {
   "id": 46,
   "ja": "警備兵\n「どうだ！　オレってなかなか強いだろ？\n　いつでも相手してやるからまた来いよ！」",
-  "en": ""
+  "en": "Guard\n\"How's that! Pretty strong, huh?\n I'll take you on anytime, so come back!\""
  },
  {
   "id": 47,
   "ja": "警備兵\n「なかなかイイ勝負だったな。\n　決着はまた今度だな」",
-  "en": ""
+  "en": "Guard\n\"That was a pretty good match.\n We'll settle it another time\""
  }
 ]

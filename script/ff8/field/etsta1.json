@@ -2,232 +2,232 @@
  {
   "id": 0,
   "ja": "キスティス\n「遅かったわね、{03:30}」",
-  "en": ""
+  "en": "Quistis\n\"You're late, {03:30}\""
  },
  {
   "id": 1,
   "ja": "ゼル\n「姫様はまだ眠ってるのか？」",
-  "en": ""
+  "en": "Zell\n\"Princess still asleep?\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「王子様がキスすれば\n　目が覚めるかもね」",
-  "en": ""
+  "en": "Quistis\n\"Maybe she'll wake up\n if the prince kisses her\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「そんなことを言うために\n　ここに来たのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Did you come here\n just to say that?\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「{0E:21}に行くんでしょ？\n　私たちも行くわ」",
-  "en": ""
+  "en": "Quistis\n\"You're going to {0E:21}, aren't you?\n We're going too\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「オレたちイデアの護衛なんだ」",
-  "en": ""
+  "en": "Zell\n\"We're Edea's bodyguards\""
  },
  {
   "id": 6,
   "ja": "魔女イデア\n「さあ、行きましょう{03:30}」",
-  "en": ""
+  "en": "Witch Edea\n\"Come, let's go, {03:30}\""
  },
  {
   "id": 7,
   "ja": "魔女イデア\n「準備が出来たら出発しましょう」",
-  "en": ""
+  "en": "Witch Edea\n\"Let's set out when you're ready\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「{0E:21}で何をするんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What are we doing in {0E:21}?\""
  },
  {
   "id": 9,
   "ja": "魔女イデア\n「オダイン博士に会いに行きます」",
-  "en": ""
+  "en": "Witch Edea\n\"We're going to see Dr. Odine\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「オダイン博士。\n　名前くらい覚えてんだろ？」",
-  "en": ""
+  "en": "Zell\n\"Dr. Odine.\n You remember the name at least, right?\""
  },
  {
   "id": 11,
   "ja": "（……オダイン？）\n（ああ、覚えてる）\n（記憶にない……教えてもらうか）\n（どうでもいい）",
-  "en": ""
+  "en": "(...Odine?)\n(Yeah, I remember)\n(Don't recall... I'll ask)\n(Whatever)"
  },
  {
   "id": 12,
   "ja": "{03:30}\n「覚えてるけど……会ってどうする？」",
-  "en": ""
+  "en": "{03:30}\n\"I remember, but... what'll seeing him do?\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「教えてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Tell me\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「オダインブランドは有名だろ？\n　その、オダイン博士だぜ」",
-  "en": ""
+  "en": "Zell\n\"The Odine brand's famous, right?\n It's that Dr. Odine\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「魔女に関しては、あの博士が一番ってな……」",
-  "en": ""
+  "en": "Zell\n\"For Witches, that doctor's the top guy...\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「……わかった。\n　それで、その博士と会ってどうする？」",
-  "en": ""
+  "en": "{03:30}\n\"...Got it.\n So, what'll seeing this doctor do?\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「……会ってどうする？」",
-  "en": ""
+  "en": "{03:30}\n\"...What'll seeing him do?\""
  },
  {
   "id": 18,
   "ja": "魔女イデア\n「魔女アルティミシアは生きています。\n　彼女はいつでも私の身体を\n　支配することができます」{01}「そうなったら私は……\n　私はまた恐怖をふりまく\n　存在になってしまいます」",
-  "en": ""
+  "en": "Witch Edea\n\"The Witch Ultimecia is alive.\n She can take control of my body\n at any time\"{01}\"If that happens, I...\n I will once again become\n a being that spreads terror\""
  },
  {
   "id": 19,
   "ja": "魔女イデア\n「私だって自分はかわいい。\n　自分の身は守りたい」{01}「かなうならば魔女の力を\n　捨ててしまいたい」",
-  "en": ""
+  "en": "Witch Edea\n\"I care about myself too.\n I want to protect myself\"{01}\"If I could, I would\n throw away the Witch's power\""
  },
  {
   "id": 20,
   "ja": "魔女イデア\n「オダイン博士ならその方法を\n　知っているかもしれない」{01}「私を救ってくれるかも\n　しれません」",
-  "en": ""
+  "en": "Witch Edea\n\"Dr. Odine may know\n a way to do that\"{01}\"He may be able\n to save me\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「……わかった。\n　みんなで{0E:21}へ行こう」",
-  "en": ""
+  "en": "{03:30}\n\"...All right.\n Let's all go to {0E:21}\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「{03:30}、元気～？」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, how're you doing~?\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「{03:34}、まだ眠ってる～？」",
-  "en": ""
+  "en": "Selphie\n\"{03:34}, still asleep~?\""
  },
  {
   "id": 24,
   "ja": "セルフィ\n「ひそひそ……\n　（{03:34}の寝顔かわいいよね）」",
-  "en": ""
+  "en": "Selphie\n\"Psst...\n ({03:34}'s sleeping face is cute, huh)\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「そんなことより、どうなんだ？\n　{0E:21}に入れそうなのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Never mind that, how is it?\n Can we get into {0E:21}?\""
  },
  {
   "id": 26,
   "ja": "セルフィ\n「お～、照れてるぅ？」",
-  "en": ""
+  "en": "Selphie\n\"Oh~, are you embarrassed?\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「セルフィ、{03:30}怒らせるなよ～」",
-  "en": ""
+  "en": "Irvine\n\"Selphie, don't make {03:30} mad~\""
  },
  {
   "id": 28,
   "ja": "アーヴァイン\n「{0E:21}ってこの大陸にあるんだよな～？\n　かなりデカイ国なんだよな～？」{01}「なんかさ～、ぜんぜん\n　見つからないんだよねえ」",
-  "en": ""
+  "en": "Irvine\n\"{0E:21}'s on this continent, right~?\n It's a pretty big country, right~?\"{01}\"But y'know~, we can't\n find it at all\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「北にも南にも何もなかったから\n　次は{06:25}【東の方角】{06:27}だ～！」",
-  "en": ""
+  "en": "Selphie\n\"There was nothing north or south,\n so next is {06:25}[the east]{06:27}~!\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「お～い！！」",
-  "en": ""
+  "en": "Selphie\n\"Heyyy!!\""
  },
  {
   "id": 31,
   "ja": "ゼル\n「おっ、帰ってきたぜ」",
-  "en": ""
+  "en": "Zell\n\"Oh, they're back\""
  },
  {
   "id": 32,
   "ja": "キスティス\n「ふたりが様子を見に行ってくれたのよ」",
-  "en": ""
+  "en": "Quistis\n\"Those two went to check things out for us\""
  },
  {
   "id": 33,
   "ja": "キスティス\n「私たちも{0E:21}へいくつもりよ」",
-  "en": ""
+  "en": "Quistis\n\"We're planning to go to {0E:21} too\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「オレたちイデアの護衛なんだ」",
-  "en": ""
+  "en": "Zell\n\"We're Edea's bodyguards\""
  },
  {
   "id": 35,
   "ja": "（今は、{0E:21}へ急ごう……）",
-  "en": ""
+  "en": "(For now, let's hurry to {0E:21}...)"
  },
  {
   "id": 36,
   "ja": "老人\n「ここも、昔はちゃんとした\n　駅じゃったんじゃがな……」",
-  "en": ""
+  "en": "Old Man\n\"This used to be a proper\n station, too, long ago...\""
  },
  {
   "id": 37,
   "ja": "「カード勝負か？やるのかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"A card match? Shall we play?\"\nYes\nNo"
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことバラムのルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Balamb rules\n with ours for a game\""
  },
  {
   "id": 39,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことガルバディアのルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Galbadia rules\n with ours for a game\""
  },
  {
   "id": 40,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことトラビアのルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Trabia rules\n with ours for a game\""
  },
  {
   "id": 41,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことセントラのルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Centra rules\n with ours for a game\""
  },
  {
   "id": 42,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことドールのルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Dollet rules\n with ours for a game\""
  },
  {
   "id": 43,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the F.H. rules\n with ours for a game\""
  },
  {
   "id": 44,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　ここと宇宙のルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Space rules\n with ours for a game\""
  },
  {
   "id": 45,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことエスタのルールをまぜて\n　ゲームをやらんかね」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the Esta rules\n with ours for a game\""
  },
  {
   "id": 46,

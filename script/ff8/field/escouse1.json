@@ -2,97 +2,97 @@
  {
   "id": 0,
   "ja": "ルナゲート職員\n「お待ちしておりました。\n　どうぞこちらへ」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"We've been expecting you.\n This way, please\""
  },
  {
   "id": 1,
   "ja": "ルナゲート職員\n「空港の出入口は一方通行です。\n　出口は緑のランプがついている方です」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"The port entrance and exit are one-way.\n The exit is the one with the green lamp lit\""
  },
  {
   "id": 2,
   "ja": "「わわわっ！」",
-  "en": ""
+  "en": "\"Whoa-whoa-whoa!\""
  },
  {
   "id": 3,
   "ja": "（……大丈夫だ。\n　{03:34}は俺にまかせろ）",
-  "en": ""
+  "en": "(...It's okay.\n Leave {03:34} to me)"
  },
  {
   "id": 4,
   "ja": "{03:30}\n「……案内してくれ」",
-  "en": ""
+  "en": "{03:30}\n\"...Show us the way\""
  },
  {
   "id": 5,
   "ja": "ルナゲート職員\n「この先へは\n　ご用のある方以外は入れません」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"Beyond this point, only those\n with business may enter\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「{03:30}たち、うまくいくといいな」",
-  "en": ""
+  "en": "Zell\n\"Hope it goes well for {03:30} and them\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「だいじょうぶだよ～！」",
-  "en": ""
+  "en": "Selphie\n\"It'll be fi~ne!\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「大丈夫なんじゃな～い？」",
-  "en": ""
+  "en": "Irvine\n\"It'll be okay, won't i~t?\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「きっと大丈夫よ」",
-  "en": ""
+  "en": "Quistis\n\"I'm sure it'll be fine\""
  },
  {
   "id": 10,
   "ja": "イデア\n「そうですね……」{01}「……では、\n　そろそろ行きましょうか」",
-  "en": ""
+  "en": "Edea\n\"Yes, indeed...\"{01}\"...Well then,\n shall we be going?\""
  },
  {
   "id": 11,
   "ja": "セルフィ\n「あ～、どこいくんだよ～」",
-  "en": ""
+  "en": "Selphie\n\"Ah~, where're you going~\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「おいおい、ちょっと待てよ～」",
-  "en": ""
+  "en": "Irvine\n\"Hey hey, hold on a sec~\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「ちょっと待ちなさいよ！」",
-  "en": ""
+  "en": "Quistis\n\"Wait just a moment!\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「あ。　お、おい！」",
-  "en": ""
+  "en": "Zell\n\"Ah. H-hey!\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「うわわわっ！」",
-  "en": ""
+  "en": "Zell\n\"Whoa-whoa-whoa!\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「外へ行きましょう！」",
-  "en": ""
+  "en": "Zell\n\"Let's go outside!\""
  },
  {
   "id": 17,
   "ja": "ルナゲート職員\n「なななななんだ！？」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"Wh-wh-wh-wh-what is it!?\""
  },
  {
   "id": 18,
   "ja": "ルナゲート職員\n「な、なにがおこってるの？！」",
-  "en": ""
+  "en": "Luna Gate Staff\n\"Wh-what's happening?!\""
  },
  {
   "id": 19,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "クイーン\n「ここ　宇宙エリアで採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here  in the Space area are as follows"
  },
  {
   "id": 49,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "クイーン\n「このルールを宇宙エリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Space area?\"\nYes\nNo"
  },
  {
   "id": 59,
@@ -427,6 +427,6 @@
  {
   "id": 85,
   "ja": "クイーン\n「ここ宇宙エリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Space area\""
  }
 ]
