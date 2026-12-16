@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "「ショップ予定」",
-  "en": "\"Shop planned\""
+  "en": "\"Shop planned.\""
  },
  {
   "id": 2,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "ラグナ\n「世間話でもと思ってさあ」",
-  "en": "Laguna\n\"Figured we'd do some small talk\""
+  "en": "Laguna\n\"Figured we'd do some small talk.\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ラグナ\n「ああ、元気だよ」",
-  "en": "Laguna\n\"Yeah, she's well\""
+  "en": "Laguna\n\"Yeah, she's well.\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ラグナ\n「あ、邪魔してごめん」",
-  "en": "Laguna\n\"Ah, sorry to bother ya\""
+  "en": "Laguna\n\"Ah, sorry to bother ya.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ラグナ\n「隊長と副隊長に報告に戻る」",
-  "en": "Laguna\n\"Back to report to Captain and Vice Captain\""
+  "en": "Laguna\n\"Back to report to Captain and Vice Captain.\""
  },
  {
   "id": 12,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "ラグナ\n「レインだレイン。\n　オレの命の恩人だ、おぼえとけ」",
-  "en": "Laguna\n\"Raine, it's Raine.\n She saved my life, you remember that\""
+  "en": "Laguna\n\"Raine, it's Raine.\n She saved my life, you remember that.\""
  },
  {
   "id": 14,
   "ja": "キロス\n「人の良さそうな女だな。\n　悪いやつにだまされるタイプだ」",
-  "en": "Kiros\n\"She looks like a good-natured woman.\n The type who gets fooled by bad people\""
+  "en": "Kiros\n\"She looks like a good-natured woman.\n The type who gets fooled by bad people.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "ラグナ\n「よし、パトロールを強化する」{01}「キロス助手、本部へ戻って\n　報告の後、計画を練ろう」",
-  "en": "Laguna\n\"All right, we're stepping up patrols\"{01}\"Assistant Kiros, back to HQ,\n and after reporting, we'll draw up a plan\""
+  "en": "Laguna\n\"All right, we're stepping up patrols.\"{01}\"Assistant Kiros, back to HQ,\n and after reporting, we'll draw up a plan.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ラグナ\n「最初のパトロールの帰り道は\n　こっちと決めてるんだよな、オレは」",
-  "en": "Laguna\n\"I've decided my way home from\n the first patrol is this way, see\""
+  "en": "Laguna\n\"I've decided my way home from\n the first patrol is this way, see.\""
  },
  {
   "id": 19,
@@ -102,6 +102,6 @@
  {
   "id": 20,
   "ja": "ラグナ\n「……かもしれない」",
-  "en": "Laguna\n\"...Could be\""
+  "en": "Laguna\n\"...Could be.\""
  }
 ]

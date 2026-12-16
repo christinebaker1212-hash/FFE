@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "セルフィ\n「どうする？　ここでじっとしてる？\n　拷問だよねえ、きっと」",
-  "en": "Selphie\n\"What do we do?  Just sit tight here?\n It's torture, right, for sure\""
+  "en": "Selphie\n\"What do we do?  Just sit tight here?\n It's torture, right, for sure.\""
  },
  {
   "id": 3,
   "ja": "セルフィ\n「どんな拷問かなあ。\n　イタイのはやだよねえ」",
-  "en": "Selphie\n\"What kind of torture, I wonder.\n I don't want anything painful\""
+  "en": "Selphie\n\"What kind of torture, I wonder.\n I don't want anything painful.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「このままじゃどうしようもないわ。\n　ゼル、脱出、考えるわよ」",
-  "en": "Quistis\n\"We can't do anything like this.\n Zell, we're thinking up an escape\""
+  "en": "Quistis\n\"We can't do anything like this.\n Zell, we're thinking up an escape.\""
  },
  {
   "id": 5,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "キスティス\n「ここでは魔法に期待できないから\n　まず、武器よね」{01}「なんとかして\n　取り返さないと……」",
-  "en": "Quistis\n\"We can't count on magic here,\n so first, weapons\"{01}\"We have to get them\n back somehow...\""
+  "en": "Quistis\n\"We can't count on magic here,\n so first, weapons.\"{01}\"We have to get them\n back somehow...\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "（オレなら武器ナシでも\n　けっこうイケるかもしれねえ）",
-  "en": "(Me, I could prob'ly manage\n pretty good without weapons)"
+  "en": "(Me, I could prob'ly manage\n pretty good without weapons.)"
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゼル\n「オレが行く。\n　武器を取りもどしてくるぜ」",
-  "en": "Zell\n\"I'll go.\n I'll get the weapons back\""
+  "en": "Zell\n\"I'll go.\n I'll get the weapons back.\""
  },
  {
   "id": 14,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "ゼル\n「２人ともちょっと倒れてろ」",
-  "en": "Zell\n\"You two, collapse for a sec\""
+  "en": "Zell\n\"You two, collapse for a sec.\""
  },
  {
   "id": 18,
@@ -132,6 +132,6 @@
  {
   "id": 26,
   "ja": "ゼル\n「ま、いっか\n　邪魔すんじゃねぇぞ」",
-  "en": "Zell\n\"Eh, whatever.\n Don't get in the way\""
+  "en": "Zell\n\"Eh, whatever.\n Don't get in the way.\""
  }
 ]

@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "ラグナ\n「どうせ、大した破壊力はねぇはずさ。\n　作動装置がここにあるってことは\n　ここにいりゃ、被害がないってこった」",
-  "en": "Laguna\n\"It can't have much blasting power anyway.\n The trigger being here means\n we're safe staying here\""
+  "en": "Laguna\n\"It can't have much blasting power anyway.\n The trigger being here means\n we're safe staying here.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ラグナ\n「さぁってと」",
-  "en": "Laguna\n\"All righty, then\""
+  "en": "Laguna\n\"All righty, then.\""
  },
  {
   "id": 7,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "キロス\n「思いのほか……小さい音だったな」",
-  "en": "Kiros\n\"That was... quieter than expected\""
+  "en": "Kiros\n\"That was... quieter than expected.\""
  },
  {
   "id": 11,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "ラグナ\n「それは、もう押したスイッチだ……確か」",
-  "en": "Laguna\n\"That's the switch I already pressed... I think\""
+  "en": "Laguna\n\"I already pressed that switch... I think.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "ラグナ\n「ここなら、そんなに爆風もこねぇな。\n　ふつ～～～に待機だ」",
-  "en": "Laguna\n\"The blast won't reach here much.\n We just wait, nice and noooormal\""
+  "en": "Laguna\n\"The blast won't reach here much.\n We just wait, nice and noooormal.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "キロス\n「思いのほか……大きい音だったな」",
-  "en": "Kiros\n\"That was... louder than expected\""
+  "en": "Kiros\n\"That was... louder than expected.\""
  },
  {
   "id": 19,
@@ -117,6 +117,6 @@
  {
   "id": 23,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "{06:24}『ＯＣＳ表示テストメニュー』\n　『カラーチェック』\n　『カモフラージュテスト』\n　『ランダム』\n　『テスト終了』{06:24}",
-  "en": "{06:24}\"OCS Display Test Menu\"\n  \"Color Check\"\n  \"Camouflage Test\"\n  \"Random\"\n  \"End Test\"{06:24}"
+  "en": "{06:24}\"OCS Display Test Menu.\"\n  \"Color Check.\"\n  \"Camouflage Test.\"\n  \"Random\"\n  \"End Test.\"{06:24}"
  },
  {
   "id": 4,
   "ja": "（いや、今はこんなことをしている場合じゃない）{01}（{03:34}を助けなくちゃいけないんだろ……）",
-  "en": "(No, this is no time for this){01}(I have to save {03:34}...)"
+  "en": "(No, this is no time for this.){01}(I have to save {03:34}...)"
  },
  {
   "id": 5,
@@ -82,17 +82,17 @@
  {
   "id": 16,
   "ja": "ゼル\n「……なるほど、そういうことか」{01}「オレたちが何もないと思っていたところには、\n　このパネルがしきつめてあったってわけか！」",
-  "en": "Zell\n\"...I see, so that's it\"{01}\"Where we thought there was nothin',\n these panels were all laid out!\""
+  "en": "Zell\n\"...I see, so that's it.\"{01}\"Where we thought there was nothin',\n these panels were all laid out!\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「……なるほどね」{01}「何もない空間に穴があいたんじゃなくて、\n　あそこにはこのパネルがならんでたってわけね！」",
-  "en": "Quistis\n\"...I see\"{01}\"A hole didn't open in empty space,\n these panels were lined up there!\""
+  "en": "Quistis\n\"...I see.\"{01}\"A hole didn't open in empty space,\n these panels were lined up there!\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「はは～ん、なるほどぉ」{01}「さっき何もないと思ってたトコは、\n　これがいっぱいならんでたのか～！」",
-  "en": "Selphie\n\"Ah-ha, I seee\"{01}\"Where we thought there was nothing,\n there were lots of these lined up~!\""
+  "en": "Selphie\n\"Ah-ha, I seee.\"{01}\"Where we thought there was nothing,\n there were lots of these lined up~!\""
  },
  {
   "id": 19,
@@ -132,11 +132,11 @@
  {
   "id": 26,
   "ja": "{03:30}\n「俺にだってわからない」",
-  "en": "{03:30}\n\"I don't know either\""
+  "en": "{03:30}\n\"I don't know either.\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「そのうちわかるさ」",
-  "en": "{03:30}\n\"We'll find out eventually\""
+  "en": "{03:30}\n\"We'll find out eventually.\""
  }
 ]

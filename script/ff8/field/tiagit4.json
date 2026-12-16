@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{03:30}\n「俺が班長の{03:30}だ。\n　あと２人来ている」",
-  "en": "{03:30}\n\"I'm the squad leader, {03:30}.\n Two others came too\""
+  "en": "{03:30}\n\"I'm the squad leader, {03:30}.\n Two others came too.\""
  },
  {
   "id": 2,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "{03:30}\n「大げさだな」",
-  "en": "{03:30}\n\"You're overdoing it\""
+  "en": "{03:30}\n\"You're overdoing it.\""
  },
  {
   "id": 4,
   "ja": "「だって、うれしいんだもん」{01}「ず～っとガーデンに依頼してたけど\n　全然来てくれなかったんだから」",
-  "en": "\"But I'm just so happy\"{01}\"We kept asking Garden for so lo~ng,\n and nobody ever came\""
+  "en": "\"But I'm just so happy.\"{01}\"We kept asking Garden for so lo~ng,\n and nobody ever came.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "{03:30}\n「……そうか」{01}「パーティーで捜してたのは\n　学園長だったのか？」",
-  "en": "{03:30}\n\"...I see\"{01}\"So the one you were looking for\n at the party was the Headmaster?\""
+  "en": "{03:30}\n\"...I see.\"{01}\"So the one you were looking for\n at the party was the Headmaster?\""
  },
  {
   "id": 7,
@@ -47,17 +47,17 @@
  {
   "id": 9,
   "ja": "「わたし、アイツと知り合いなのね。\n　で、シドさんを紹介してもらったの」",
-  "en": "\"He and I know each other, see.\n And he introduced me to Cid\""
+  "en": "\"He and I know each other, see.\n And he introduced me to Cid.\""
  },
  {
   "id": 10,
   "ja": "「シドさん、いい人だよね」",
-  "en": "\"Cid's a nice guy, isn't he\""
+  "en": "\"Cid's a nice guy, isn't he.\""
  },
  {
   "id": 11,
   "ja": "「ウチらみたいな貧乏グループのとこに\n　ＳｅｅＤは来てくれないって思ってたんだ」{01}「でも、シドさんに事情話したら\n　す～ぐＯＫだったよ」",
-  "en": "\"I figured SeeD would never come\n to a poor group like ours\"{01}\"But when I told Cid our situation,\n he said OK ri~ght away\""
+  "en": "\"I figured SeeD would never come\n to a poor group like ours.\"{01}\"But when I told Cid our situation,\n he said OK ri~ght away.\""
  },
  {
   "id": 12,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:30}\n「俺はみんなのところへ戻るぞ」",
-  "en": "{03:30}\n\"I'm going back to the others\""
+  "en": "{03:30}\n\"I'm going back to the others.\""
  },
  {
   "id": 15,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "「サイファー」",
-  "en": "\"Seifer\""
+  "en": "\"Seifer.\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「ああ。\n　ヤツはＳｅｅＤじゃない」",
-  "en": "{03:30}\n\"Right.\n He's not a SeeD\""
+  "en": "{03:30}\n\"Right.\n He's not a SeeD.\""
  },
  {
   "id": 20,
   "ja": "「……そっかあ」",
-  "en": "\"...I see\""
+  "en": "\"...I see.\""
  },
  {
   "id": 21,
@@ -117,22 +117,22 @@
  {
   "id": 23,
   "ja": "{03:34}\n「ね、ＳｅｅＤはダンスも\n　じょうずなんだね」",
-  "en": "{03:34}\n\"Hey, so SeeDs are good\n at dancing too, huh\""
+  "en": "{03:34}\n\"Hey, so SeeDs are good\n at dancing too, huh?\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「ダンスパーティーにまぎれこんで\n　ターゲットに近づく……」{01}「そんな任務もあるかもしれない。\n　任務に役立つ技術なら\n　なんでも身につけるのがＳｅｅＤだ」",
-  "en": "{03:30}\n\"Slipping into a dance party\n to get close to a target...\"{01}\"There may be missions like that.\n SeeD learns any skill\n that could be useful on a mission\""
+  "en": "{03:30}\n\"Slipping into a dance party\n to get close to a target...\"{01}\"There may be missions like that.\n SeeD learns any skill\n that could be useful on a mission.\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「な～んだ。\n　お仕事用ですかぁ」",
-  "en": "{03:34}\n\"Oh, is tha~t all.\n So it's just for work\""
+  "en": "{03:34}\n\"Oh, is tha~t all.\n So it's just for work.\""
  },
  {
   "id": 26,
   "ja": "{03:34}\n「かなりいい感じだったのにな」",
-  "en": "{03:34}\n\"And it was going so well, too\""
+  "en": "{03:34}\n\"And it was going so well, too.\""
  },
  {
   "id": 27,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "{03:34}\n「あ、紹介しとくね」",
-  "en": "{03:34}\n\"Oh, let me introduce you\""
+  "en": "{03:34}\n\"Oh, let me introduce you.\""
  },
  {
   "id": 29,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{03:34}\n「じゃ、先行くね」",
-  "en": "{03:34}\n\"Okay, I'll go on ahead\""
+  "en": "{03:34}\n\"Okay, I'll go on ahead.\""
  },
  {
   "id": 32,
@@ -167,6 +167,6 @@
  {
   "id": 33,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

@@ -12,22 +12,22 @@
  {
   "id": 2,
   "ja": "「なにかご用？\n　私の静かなアトリエに\n　ずかずか入って来ないで」",
-  "en": "\"Can I help you?\n Don't come barging into\n my quiet atelier\""
+  "en": "\"Can I help you?\n Don't come barging into\n my quiet atelier.\""
  },
  {
   "id": 3,
   "ja": "「なによ？\n　幽霊でも見たような顔をして」",
-  "en": "\"What is it?\n You look like you've seen a ghost\""
+  "en": "\"What is it?\n You look like you've seen a ghost.\""
  },
  {
   "id": 4,
   "ja": "「まぁ、ここには確かに幽霊が\n　住んでいるんだけれど」",
-  "en": "\"Well, a ghost certainly\n does live here\""
+  "en": "\"Well, a ghost certainly\n does live here.\""
  },
  {
   "id": 5,
   "ja": "「ふふふ、私が芸術を生むには\n　静かな幽霊が必要なの」",
-  "en": "\"Fufufu, for me to create art\n I need a quiet ghost\""
+  "en": "\"Fufufu, for me to create art\n I need a quiet ghost.\""
  },
  {
   "id": 6,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "「下の花を見た？{09:58}\n　ここに残った想い出のため\n　私が毎日、活けている花よ」",
-  "en": "\"Did you see the flowers downstairs?{09:58}\n They're flowers I arrange every day\n for the memories that remain here\""
+  "en": "\"Did you see the flowers downstairs?{09:58}\n They're flowers I arrange every day\n for the memories that remain here.\""
  },
  {
   "id": 10,
   "ja": "「かつてここにあった香りが薄れないように\n　かつてここにあった香りを消し去るために」",
-  "en": "\"So the scent once here won't fade,\n so the scent once here will be erased\""
+  "en": "\"So the scent once here won't fade,\n so the scent once here will be erased.\""
  },
  {
   "id": 11,
@@ -67,62 +67,62 @@
  {
   "id": 13,
   "ja": "「マダムの邪魔は困るよ、君たち」",
-  "en": "\"Don't bother the Madam, you lot\""
+  "en": "\"Don't bother the Madam, you lot.\""
  },
  {
   "id": 14,
   "ja": "「おや！？\n　そんな顔、しないでおくれよ」",
-  "en": "\"Oh!?\n Don't make that face, now\""
+  "en": "\"Oh!?\n Don't make that face, now.\""
  },
  {
   "id": 15,
   "ja": "「バラが赤とは限らないように\n　ネコがしゃべることもあるさ」",
-  "en": "\"Just as roses aren't always red,\n sometimes cats talk too\""
+  "en": "\"Just as roses aren't always red,\n sometimes cats talk too.\""
  },
  {
   "id": 16,
   "ja": "「カードにもセンスが必要よ」\nはい\nいいえ",
-  "en": "\"Cards require sense too\"\nYes\nNo"
+  "en": "\"Cards require sense too.\"\nYes\nNo"
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルール\n　バラムルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n Balamb rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n Balamb rules...\n ...now, shall we play together.\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルール\n　ガルバディアルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n Galbadia rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n Galbadia rules...\n ...now, shall we play together.\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルール\n　トラビアルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n Trabia rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n Trabia rules...\n ...now, shall we play together.\""
  },
  {
   "id": 20,
   "ja": "「このエリアのルール\n　セントラルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"This area's rules,\n Centra rules...\n ...now, shall we play together\""
+  "en": "\"This area's rules,\n Centra rules...\n ...now, shall we play together.\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルール\n　ドールルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n Dollet rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n Dollet rules...\n ...now, shall we play together.\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルール\n　Ｆ．Ｈ．ルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n F.H. rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n F.H. rules...\n ...now, shall we play together.\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルール\n　宇宙ルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n Space rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n Space rules...\n ...now, shall we play together.\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルール\n　エスタルール……\n　……さぁ、一緒にやりましょうか」",
-  "en": "\"A rule not found in this area,\n Esta rules...\n ...now, shall we play together\""
+  "en": "\"A rule not found in this area,\n Esta rules...\n ...now, shall we play together.\""
  },
  {
   "id": 25,
@@ -212,27 +212,27 @@
  {
   "id": 42,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 43,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 44,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 45,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 46,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 47,
@@ -242,16 +242,16 @@
  {
   "id": 48,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 49,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 50,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

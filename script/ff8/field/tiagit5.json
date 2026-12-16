@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{03:34}\n「まず、模型の説明からするね」",
-  "en": "{03:34}\n\"First, let me explain the model\""
+  "en": "{03:34}\n\"First, let me explain the model.\""
  },
  {
   "id": 1,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:34}\n「最後のが『{06:24}護衛車両２{06:27}』\n　ここに飛び移ったら作戦開始よ」",
-  "en": "{03:34}\n\"The last one's '{06:24}Escort Car 2{06:27}'.\n Once we jump onto it, the operation begins\""
+  "en": "{03:34}\n\"The last one's '{06:24}Escort Car 2{06:27}'.\n Once we jump onto it, the operation begins.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:34}\n「この作戦の最終目的は……」{01}「『{06:25}ダミー列車{06:27}』と\n　『{06:23}大統領車両{06:27}』をすり替えて」{01}「『{06:22}アジト列車{06:27}』で抜き去り\n　列車ごとデリング大統領を拉致すること！」{01}「特別列車がティンバーに着くまでの\n　２つの切り替えポイントで、作戦を展開していくの」{01}「じゃぁ、作戦の流れを１～７に分けて\n　大まかに説明していこっか」",
-  "en": "{03:34}\n\"The ultimate goal of this operation is...\"{01}\"to swap the '{06:25}Dummy Train{06:27}'\n for the '{06:23}President's Car{06:27}'\"{01}\"pull it out with the '{06:22}Base Train{06:27}', and\n abduct President Deling, train and all!\"{01}\"We'll carry out the operation at the 2 switch\n points before the train reaches Timber\"{01}\"Okay, let's split the flow into steps 1-7\n and go over it roughly\""
+  "en": "{03:34}\n\"The ultimate goal of this operation is...\"{01}\"to swap the '{06:25}Dummy Train{06:27}'\n for the '{06:23}President's Car{06:27}'\"{01}\"pull it out with the '{06:22}Base Train{06:27}', and\n abduct President Deling, train and all!\"{01}\"We'll carry out the operation at the 2 switch\n points before the train reaches Timber.\"{01}\"Okay, let's split the flow into steps 1-7\n and go over it roughly.\""
  },
  {
   "id": 13,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "{03:34}\n「ハイテク好きの将校が配属されたのね、きっと。{09:50}\n　センサーの回避の仕方は、後で、詳しく説明するね」",
-  "en": "{03:34}\n\"Must be an officer who's into high-tech.{09:50}\n I'll explain dodging the sensors in detail later\""
+  "en": "{03:34}\n\"Must be an officer who's into high-tech.{09:50}\n I'll explain dodging the sensors in detail later.\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「ハイテク好きの将校が配属されたのね、きっと。{09:50}\n　詳しいセンサーの回避の仕方は、また後で聞いてね」",
-  "en": "{03:34}\n\"Must be an officer who's into high-tech.{09:50}\n Ask me later how to dodge the sensors\""
+  "en": "{03:34}\n\"Must be an officer who's into high-tech.{09:50}\n Ask me later how to dodge the sensors.\""
  },
  {
   "id": 19,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "{03:34}\n「『{06:23}大統領{06:27}』車両の上は、普通に移動可能よ」",
-  "en": "{03:34}\n\"The '{06:23}President{06:27}' car, you can just walk on\""
+  "en": "{03:34}\n\"The '{06:23}President{06:27}' car, you can just walk on.\""
  },
  {
   "id": 21,
   "ja": "ゾーン\n「デリング大統領が、護衛やセンサー嫌いで\n　その手のものは、身の回りに置かないらしいぜ」",
-  "en": "Zone\n\"President Deling hates guards and sensors,\n so he won't keep that stuff around him\""
+  "en": "Zone\n\"President Deling hates guards and sensors,\n so he won't keep that stuff around him.\""
  },
  {
   "id": 22,
@@ -127,17 +127,17 @@
  {
   "id": 25,
   "ja": "{03:34}\n「……そうよ。\n　だから、のんびりしてる暇はないの」",
-  "en": "{03:34}\n\"...That's right.\n So there's no time to dawdle\""
+  "en": "{03:34}\n\"...That's right.\n So there's no time to dawdle.\""
  },
  {
   "id": 26,
   "ja": "{03:34}\n「切り放し作業の細かな説明は、後でするわね」",
-  "en": "{03:34}\n\"I'll explain the decoupling in detail later\""
+  "en": "{03:34}\n\"I'll explain the decoupling in detail later.\""
  },
  {
   "id": 27,
   "ja": "{03:34}\n「切り放し作業の細かな説明は、また後で聞いてね」",
-  "en": "{03:34}\n\"Ask me later for details on the decoupling\""
+  "en": "{03:34}\n\"Ask me later for details on the decoupling.\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:34}\n「１回目の切り放しに成功すると……」{01}「『{06:25}ダミー{06:27}』と『{06:22}アジト{06:27}』が\n　切り放された車両の間に、割り込んでくるのよ」{01}「この後は、少しの間、全ての車両が\n　１列に並んで走ることになるわね」",
-  "en": "{03:34}\n\"If the first decoupling succeeds...\"{01}\"the '{06:25}Dummy{06:27}' and '{06:22}Base{06:27}' cut in\n between the decoupled cars\"{01}\"After that, for a little while, all the cars\n will be running lined up in one row\""
+  "en": "{03:34}\n\"If the first decoupling succeeds...\"{01}\"the '{06:25}Dummy{06:27}' and '{06:22}Base{06:27}' cut in\n between the decoupled cars.\"{01}\"After that, for a little while, all the cars\n will be running lined up in one row.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{03:34}\n「２回目の切り放しね。\n　ここの手順は、１回目とほぼ同じだと思っておいて」",
-  "en": "{03:34}\n\"Then the second decoupling.\n Think of it as about the same as the first\""
+  "en": "{03:34}\n\"Then the second decoupling.\n Think of it as about the same as the first.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{03:34}\n「全ての切り放しに成功すれば\n　『{06:22}アジト{06:27}』と『{06:23}大統領{06:27}』のみ脱出」{01}「この後は、アジト列車に戻って\n　体勢を整えてから\n　大統領と対面するつもりよ」",
-  "en": "{03:34}\n\"If all the decouplings succeed,\n only '{06:22}Base{06:27}' and '{06:23}President{06:27}' escape\"{01}\"After that, we'll go back to the Base Train,\n regroup, and then\n meet face-to-face with the President\""
+  "en": "{03:34}\n\"If all the decouplings succeed,\n only '{06:22}Base{06:27}' and '{06:23}President{06:27}' escape.\"{01}\"After that, we'll go back to the Base Train,\n regroup, and then\n meet face-to-face with the President.\""
  },
  {
   "id": 34,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "{03:34}\n「以上の１～７の手順を\n　{06:22}約５分{06:27}で実行してもらうことになるわ」{01}「すべての作業が時間内に終わらなければ\n　アジト列車もろとも、切り替えポイントで\n　衝突して終わり……それだけは忘れないで」",
-  "en": "{03:34}\n\"You'll be carrying out steps 1-7\n in {06:22}about 5 minutes{06:27}\"{01}\"If it's not all done in time, the Base Train\n and all will crash at the switch point,\n and that's the end... don't forget that\""
+  "en": "{03:34}\n\"You'll be carrying out steps 1-7\n in {06:22}about 5 minutes{06:27}\"{01}\"If it's not all done in time, the Base Train\n and all will crash at the switch point,\n and that's the end... don't forget that.\""
  },
  {
   "id": 36,
@@ -202,12 +202,12 @@
  {
   "id": 40,
   "ja": "{03:34}\n「じゃあ……『{06:24}護衛２{06:27}』のセンサーの説明は\n　……{09:30}ワッツにお願いするわね」",
-  "en": "{03:34}\n\"Okay then... for the '{06:24}Escort 2{06:27}' sensors,\n ...{09:30}Watts, please explain\""
+  "en": "{03:34}\n\"Okay then... for the '{06:24}Escort 2{06:27}' sensors,\n ...{09:30}Watts, please explain.\""
  },
  {
   "id": 41,
   "ja": "ワッツ\n「護衛が見回りに使うセンサーは、ふたつッス！{09:50}\n　『音声』{09:50}・『温度』{09:50}……それぞれ特徴が違うッス」",
-  "en": "Watts\n\"The guards patrol with two sensors, sir!{09:50}\n 'Sound'{09:50} and 'Heat'{09:50}... each one's different, sir\""
+  "en": "Watts\n\"The guards patrol with two sensors, sir!{09:50}\n 'Sound'{09:50} and 'Heat'{09:50}... each one's different, sir.\""
  },
  {
   "id": 42,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "ワッツ\n「{06:25}青い{06:27}制服の護衛が持ってるッス」",
-  "en": "Watts\n\"Guards in {06:25}blue{06:27} uniforms carry those, sir\""
+  "en": "Watts\n\"Guards in {06:25}blue{06:27} uniforms carry those, sir.\""
  },
  {
   "id": 44,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "ワッツ\n「{06:23}赤い{06:27}制服の護衛が持ってるッス」",
-  "en": "Watts\n\"Guards in {06:23}red{06:27} uniforms carry those, sir\""
+  "en": "Watts\n\"Guards in {06:23}red{06:27} uniforms carry those, sir.\""
  },
  {
   "id": 46,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "ワッツ\n「センサーの有効範囲は、窓枠ひとつ分程度らしいッス。\n　だから、自分の真下の窓枠を注意するだけでＯＫッスよ」",
-  "en": "Watts\n\"Sensor range is about one window frame, sir.\n So just watch the window right under you, sir\""
+  "en": "Watts\n\"Sensor range is about one window frame, sir.\n So just watch the window right under you, sir.\""
  },
  {
   "id": 48,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "ワッツ\n「ブラインドが自分の真下で開いた時は\n　護衛のセンサーが反応しない行動をとればいいッスよ」",
-  "en": "Watts\n\"When the blinds open right below you,\n do what the guard's sensor won't catch, sir\""
+  "en": "Watts\n\"When the blinds open right below you,\n do what the guard's sensor won't catch, sir.\""
  },
  {
   "id": 50,
@@ -257,12 +257,12 @@
  {
   "id": 51,
   "ja": "{03:34}\n「センサー回避方法については、以上で終わりね」",
-  "en": "{03:34}\n\"That covers how to avoid the sensors\""
+  "en": "{03:34}\n\"That covers how to avoid the sensors.\""
  },
  {
   "id": 52,
   "ja": "{03:34}\n「じゃあ、次は『{06:24}護衛１{06:27}』『{06:24}護衛２{06:27}』の\n　連結部での切り放し作業について説明するね」",
-  "en": "{03:34}\n\"Next, I'll explain the decoupling at the\n '{06:24}Escort 1{06:27}' and '{06:24}Escort 2{06:27}' couplers\""
+  "en": "{03:34}\n\"Next, I'll explain the decoupling at the\n '{06:24}Escort 1{06:27}' and '{06:24}Escort 2{06:27}' couplers.\""
  },
  {
   "id": 53,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "ゾーン\n「管理システムの隙間を利用すれば可能だ」{01}「連結部の回路だけ、一時的に解除する。\n　そうすれば、自然に離れるってわけさ」{01}「ただ、解除するためには、何個かパスコードを\n　入力しなきゃいけないんだけど……」",
-  "en": "Zone\n\"Use a gap in the control system, and it can\"{01}\"We briefly disable just the coupler circuit.\n Then it'll come apart on its own\"{01}\"Only, to disable it, you gotta\n enter a few passcodes...\""
+  "en": "Zone\n\"Use a gap in the control system, and it can.\"{01}\"We briefly disable just the coupler circuit.\n Then it'll come apart on its own.\"{01}\"Only, to disable it, you gotta\n enter a few passcodes...\""
  },
  {
   "id": 56,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "{03:34}\n「現地では、わたしがパスコードの指示を出します」{01}「ワイヤーで列車側面へ下りて、入力するのは……{09:50}\n　リーダーの{03:30}に、やってもらおっか」{01}「じゃぁ、{03:30}……\n　これからする説明は、よ～く聞いてね」",
-  "en": "{03:34}\n\"On site, I'll give the passcode instructions\"{01}\"Going down the side on a wire to enter them...{09:50}\n let's have our leader, {03:30}, do that\"{01}\"So, {03:30}...\n listen re~al carefully to what I explain next\""
+  "en": "{03:34}\n\"On site, I'll give the passcode instructions.\"{01}\"Going down the side on a wire to enter them...{09:50}\n let's have our leader, {03:30}, do that.\"{01}\"So, {03:30}...\n listen re~al carefully to what I explain next.\""
  },
  {
   "id": 58,
@@ -297,37 +297,37 @@
  {
   "id": 59,
   "ja": "{03:34}\n「パスコードは、１～４の数字をよっつ使った\n　２３４１といった数字で設定されてるんだけど」{01}「実際に入力をするキーボードには、数字ではなく\n　{05:35}　{05:36}　{05:34}　{05:37}　のよっつのボタンがあるの。\n　だから、入力する場合は……」{01}「例えば{06:22}　３１２４　{06:27}……と、指示が出た場合は\n　{05:37}{09:50}　{05:34}{09:50}　{05:35}{09:50}　{05:36}{09:50}　の順番で\n　正確に入力すれば、ひとつのパスコードを解除できるよん」",
-  "en": "{03:34}\n\"The passcodes are set using four digits\n from 1-4, like 2341\"{01}\"But the keyboard you actually enter them on\n has four buttons,  {05:35}  {05:36}  {05:34}  {05:37}  , not numbers.\n So when you enter them...\"{01}\"say I tell you{06:22}  3124  {06:27}... then you press\n {05:37}{09:50}  {05:34}{09:50}  {05:35}{09:50}  {05:36}{09:50}  in that order,\n exactly, and that clears one passcode\""
+  "en": "{03:34}\n\"The passcodes are set using four digits\n from 1-4, like 2341.\"{01}\"But the keyboard you actually enter them on\n has four buttons,  {05:35}  {05:36}  {05:34}  {05:37}  , not numbers.\n So when you enter them...\"{01}\"say I tell you{06:22}  3124  {06:27}... then you press\n {05:37}{09:50}  {05:34}{09:50}  {05:35}{09:50}  {05:36}{09:50}  in that order,\n exactly, and that clears one passcode.\""
  },
  {
   "id": 60,
   "ja": "{03:34}\n「入力する時はタイミングと素早さも必要よ。\n　ひとつのパスコード受付終了までは、{06:22}約５秒{06:27}」{01}「それまでによっつの数字を入力しないと\n　すぐにパスコードが変更になって、今までの入力が\n　無駄になるから、気をつけてね」",
-  "en": "{03:34}\n\"You need timing and speed when entering.\n Each one's accepted {06:22}about 5 seconds{06:27}\"{01}\"If you don't enter the four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful\""
+  "en": "{03:34}\n\"You need timing and speed when entering.\n Each one's accepted {06:22}about 5 seconds{06:27}\"{01}\"If you don't enter the four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\""
  },
  {
   "id": 61,
   "ja": "{03:34}\n「解除に必要な数だけ、パスコードを\n　正確に入力できれば、無事、解除完了」{01}「少しすると、切り放しが始まるから\n　あとは、他のメンバーが切り替えポイントを\n　作動させるのを待つだけよ」{01}「この切り放しの作業は、合計２回あるから\n　その時間を考えて、早め、早めに\n　作業をこなすようにしようね」",
-  "en": "{03:34}\n\"Enter as many passcodes as needed\n correctly, and it's disabled\"{01}\"After a bit, the decoupling starts,\n then you just wait for the other members\n to work the switch point\"{01}\"There are 2 decouplings in all,\n so keep the time in mind and\n get each job done quick, quick\""
+  "en": "{03:34}\n\"Enter as many passcodes as needed\n correctly, and it's disabled.\"{01}\"After a bit, the decoupling starts,\n then you just wait for the other members\n to work the switch point.\"{01}\"There are 2 decouplings in all,\n so keep the time in mind and\n get each job done quick, quick.\""
  },
  {
   "id": 62,
   "ja": "{03:34}\n「じゃぁ、パスコードの入力、練習してみよっか？」{01}「{06:22}３回{06:27}入力に成功したら終わりだから、頑張ってね。\n　途中でやめたい時は、少しの間{05:32}を押してね」",
-  "en": "{03:34}\n\"So, want to practice entering passcodes?\"{01}\"Succeed {06:22}3 times{06:27} and it's over. Good luck.\n If you want to quit midway, hold {05:32} a moment\""
+  "en": "{03:34}\n\"So, want to practice entering passcodes?\"{01}\"Succeed {06:22}3 times{06:27} and it's over. Good luck.\n If you want to quit midway, hold {05:32} a moment.\""
  },
  {
   "id": 63,
   "ja": "{03:34}\n「うまくできそう？」{01}「本番では、切り替えポイントまでの\n　制限時間があること、忘れないでね」",
-  "en": "{03:34}\n\"Think you can do it?\"{01}\"In the real thing, don't forget\n there's a time limit to the switch point\""
+  "en": "{03:34}\n\"Think you can do it?\"{01}\"In the real thing, don't forget\n there's a time limit to the switch point.\""
  },
  {
   "id": 64,
   "ja": "{03:34}\n「以上で、作戦説明は終わり」",
-  "en": "{03:34}\n\"That's the end of the operation briefing\""
+  "en": "{03:34}\n\"That's the end of the operation briefing.\""
  },
  {
   "id": 65,
   "ja": "{03:34}\n「以上で、切り放しの説明は終わり」",
-  "en": "{03:34}\n\"That's the end of the decoupling briefing\""
+  "en": "{03:34}\n\"That's the end of the decoupling briefing.\""
  },
  {
   "id": 66,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "ワッツ\n「他の模型は街のみやげ屋さんで買ったッス！\n　でも、大統領列車だけは、{03:34}が作ったッス」",
-  "en": "Watts\n\"Other models I got at a souvenir shop, sir!\n But {03:34} made the President's train, sir\""
+  "en": "Watts\n\"Other models I got at a souvenir shop, sir!\n But {03:34} made the President's train, sir.\""
  },
  {
   "id": 68,
@@ -352,12 +352,12 @@
  {
   "id": 70,
   "ja": "{03:34}\n「失礼ね！\n　それはわざとよ、わ・ざ・と！」{01}「デリング大統領に対する\n　憎しみが……そう……{09:50}させたのよ」",
-  "en": "{03:34}\n\"How rude!\n That's on purpose, on pur-pose!\"{01}\"My hatred of President Deling...\n yes... made me{09:50} do it\""
+  "en": "{03:34}\n\"How rude!\n That's on purpose, on pur-pose!\"{01}\"My hatred of President Deling...\n yes... made me{09:50} do it.\""
  },
  {
   "id": 71,
   "ja": "ゼル\n「へぇ～憎しみ……ねぇ」",
-  "en": "Zell\n\"Hmm~ hatred... huh\""
+  "en": "Zell\n\"Hmm~ hatred... huh.\""
  },
  {
   "id": 72,
@@ -412,7 +412,7 @@
  {
   "id": 82,
   "ja": "{03:34}\n「はいはい。\n　説明は……終わりよ」",
-  "en": "{03:34}\n\"Okay, okay.\n Briefing's... over\""
+  "en": "{03:34}\n\"Okay, okay.\n Briefing's... over.\""
  },
  {
   "id": 83,
@@ -462,6 +462,6 @@
  {
   "id": 92,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

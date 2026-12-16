@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「オレたちは先生のチームだ。\n　よろしくお願いしますよ」",
-  "en": "Zell\n\"We're your team, Instructor.\n We're countin' on ya\""
+  "en": "Zell\n\"We're your team, Instructor.\n We're countin' on ya.\""
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "キスティス\n「そろそろ行きましょう」",
-  "en": "Quistis\n\"Let's get going\""
+  "en": "Quistis\n\"Let's get going.\""
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ゼル\n「別に何も言ってなかったぜ」",
-  "en": "Zell\n\"He didn't say nothin' in particular\""
+  "en": "Zell\n\"He didn't say nothin' in particular.\""
  },
  {
   "id": 9,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "キスティス\n「ごめんね、{03:34}。\n　私たち、もう行かなくちゃ」",
-  "en": "Quistis\n\"Sorry, {03:34}.\n We have to go now\""
+  "en": "Quistis\n\"Sorry, {03:34}.\n We have to go now.\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「でも、ちょっと待って」",
-  "en": "{03:34}\n\"But wait a sec\""
+  "en": "{03:34}\n\"But wait a sec.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:34}\n「これ、オダイン・バングルっていうの。\n　あの男の部屋で見つけたのよ」",
-  "en": "{03:34}\n\"This is called an Odine Bangle.\n I found it in that man's room\""
+  "en": "{03:34}\n\"This is called an Odine Bangle.\n I found it in that man's room.\""
  },
  {
   "id": 14,
@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "{03:34}\n「魔女の力を抑制するらしいの」{01}「でも、効果、わからないから\n　今回の作戦では使わないことに\n　したらしいの」",
-  "en": "{03:34}\n\"Seems it suppresses the Witch's power\"{01}\"But since they don't know if it works,\n they decided not to use it\n in this operation\""
+  "en": "{03:34}\n\"Seems it suppresses the Witch's power.\"{01}\"But since they don't know if it works,\n they decided not to use it\n in this operation.\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「オダインブランドなら\n　きっと効果アリだぜ」{01}「魔法系グッズじゃ一番だからな」",
-  "en": "Zell\n\"If it's Odine brand,\n it's gotta work\"{01}\"They're number one for magic goods\""
+  "en": "Zell\n\"If it's Odine brand,\n it's gotta work.\"{01}\"They're number one for magic goods.\""
  },
  {
   "id": 18,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "キスティス\n「時間がないって言ったでしょ」{01}「{03:30}たち、もう待機してるわ。\n　私たちにも任務があるの」",
-  "en": "Quistis\n\"I told you there's no time\"{01}\"{03:30} and the others are already in position.\n We have a mission too\""
+  "en": "Quistis\n\"I told you there's no time.\"{01}\"{03:30} and the others are already in position.\n We have a mission too.\""
  },
  {
   "id": 25,
@@ -132,37 +132,37 @@
  {
   "id": 26,
   "ja": "キスティス\n「家出娘の反抗とは違うの。\n　これは遊びじゃないの」",
-  "en": "Quistis\n\"This isn't a runaway daughter's rebellion.\n This isn't a game\""
+  "en": "Quistis\n\"This isn't a runaway daughter's rebellion.\n This isn't a game.\""
  },
  {
   "id": 27,
   "ja": "{03:34}\n「遊びじゃないの、だって」",
-  "en": "{03:34}\n\"'This isn't a game,' she says\""
+  "en": "{03:34}\n\"'This isn't a game,' she says.\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「わかってるもん」",
-  "en": "{03:34}\n\"I know that\""
+  "en": "{03:34}\n\"I know that.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「わたしだって……\n　考えてるんだから」",
-  "en": "{03:34}\n\"I'm thinking\n about things too, y'know\""
+  "en": "{03:34}\n\"I'm thinking\n about things too, y'know.\""
  },
  {
   "id": 30,
   "ja": "カーウェイ大佐\n「さて、チーム編成に移ろうか」",
-  "en": "Colonel Caraway\n\"Now then, let's move on to team formation\""
+  "en": "Colonel Caraway\n\"Now then, let's move on to team formation.\""
  },
  {
   "id": 31,
   "ja": "カーウェイ大佐\n「{06:25}【狙撃チーム】{06:27}は狙撃手とリーダーで\n　構成してくれ」",
-  "en": "Colonel Caraway\n\"Make up the {06:25}[Sniper Team]{06:27}\n of the sniper and the leader\""
+  "en": "Colonel Caraway\n\"Make up the {06:25}[Sniper Team]{06:27}\n of the sniper and the leader.\""
  },
  {
   "id": 32,
   "ja": "カーウェイ大佐\n「リーダーは総攻撃の指揮を\n　とってもらう」",
-  "en": "Colonel Caraway\n\"The leader will command\n the all-out attack\""
+  "en": "Colonel Caraway\n\"The leader will command\n the all-out attack.\""
  },
  {
   "id": 33,
@@ -177,22 +177,22 @@
  {
   "id": 35,
   "ja": "カーウェイ大佐\n「あるいは狙撃に失敗した場合」",
-  "en": "Colonel Caraway\n\"Or if the sniping fails\""
+  "en": "Colonel Caraway\n\"Or if the sniping fails.\""
  },
  {
   "id": 36,
   "ja": "カーウェイ大佐\n「リーダーの指揮下で\n　魔女に総攻撃をかけてもらう」",
-  "en": "Colonel Caraway\n\"Under the leader's command,\n you will launch an all-out attack on the Witch\""
+  "en": "Colonel Caraway\n\"Under the leader's command,\n you will launch an all-out attack on the Witch.\""
  },
  {
   "id": 37,
   "ja": "カーウェイ大佐\n「我々はすべてを秘密裏に進めたい。\n　そのための複雑な暗殺計画だ」{01}「しかし、最終目的は魔女の排除。\n　あらゆる犠牲を払ってでも\n　目的を果たさねばならない」",
-  "en": "Colonel Caraway\n\"We want to do everything in secret.\n Hence this complex assassination plan\"{01}\"But the final goal is eliminating the Witch.\n We must achieve that goal\n whatever the sacrifice\""
+  "en": "Colonel Caraway\n\"We want to do everything in secret.\n Hence this complex assassination plan.\"{01}\"But the final goal is eliminating the Witch.\n We must achieve that goal\n whatever the sacrifice.\""
  },
  {
   "id": 38,
   "ja": "カーウェイ大佐\n「たとえ私の存在や\n　君たちの所属が明るみに出てもな」",
-  "en": "Colonel Caraway\n\"Even if my involvement\n or your affiliation comes to light\""
+  "en": "Colonel Caraway\n\"Even if my involvement\n or your affiliation comes to light.\""
  },
  {
   "id": 39,
@@ -207,12 +207,12 @@
  {
   "id": 41,
   "ja": "カーウェイ大佐\n「あとは君が決めたまえ」",
-  "en": "Colonel Caraway\n\"The rest is up to you\""
+  "en": "Colonel Caraway\n\"The rest is up to you.\""
  },
  {
   "id": 42,
   "ja": "（……{06:25}【狙撃チーム】{06:27}は決まりだな）",
-  "en": "(...The {06:25}[Sniper Team]{06:27} is decided, then)"
+  "en": "(...The {06:25}[Sniper Team]{06:27} is decided, then.)"
  },
  {
   "id": 43,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "キスティス\n「了解」",
-  "en": "Quistis\n\"Understood\""
+  "en": "Quistis\n\"Understood.\""
  },
  {
   "id": 46,
@@ -247,17 +247,17 @@
  {
   "id": 49,
   "ja": "（悪いな、ゼル）",
-  "en": "(Sorry, Zell)"
+  "en": "(Sorry, Zell.)"
  },
  {
   "id": 50,
   "ja": "{03:30}\n「トゥリープ先生。\n　……キスティス・トゥリープ、頼む」",
-  "en": "{03:30}\n\"Instructor Trepe.\n ...Quistis Trepe, I'm counting on you\""
+  "en": "{03:30}\n\"Instructor Trepe.\n ...Quistis Trepe, I'm counting on you.\""
  },
  {
   "id": 51,
   "ja": "キスティス\n「ＯＫ！　まかせといて」",
-  "en": "Quistis\n\"OK!  Leave it to me\""
+  "en": "Quistis\n\"OK!  Leave it to me.\""
  },
  {
   "id": 52,

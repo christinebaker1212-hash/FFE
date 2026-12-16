@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "（アーヴァインが言ってたのは\n　ここだな）",
-  "en": "(This must be the place\n Irvine was talking about)"
+  "en": "(This must be the place\n Irvine was talking about.)"
  },
  {
   "id": 4,
   "ja": "{03:34}\n「あ……えっちい本が落ちてる」",
-  "en": "{03:34}\n\"Ah... there's a dirty book lying here\""
+  "en": "{03:34}\n\"Ah... there's a dirty book lying here.\""
  },
  {
   "id": 5,
   "ja": "（アーヴァイン……なに考えてるんだ）",
-  "en": "(Irvine... what's he thinking)"
+  "en": "(Irvine... what's he thinking.)"
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{03:34}\n「{03:30}、ガーデンの指揮を\n　とることになったよね」{01}「きっと、とっても大変なんだよね」",
-  "en": "{03:34}\n\"{03:30}, you're going to be\n in command of Garden, right?\"{01}\"It's going to be really hard, isn't it\""
+  "en": "{03:34}\n\"{03:30}, you're going to be\n in command of Garden, right?\"{01}\"It's going to be really hard, isn't it?\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:34}\n「辛いこととかグチ言っちゃいたいときとか\n　いろんなことが起こると思うの」{01}「でも、{03:30}は全部一人で抱えて\n　ムスッ～って黙りこんじゃって\n　悩むにちがいないって話してたの」",
-  "en": "{03:34}\n\"Times when it's tough, when you want to gripe,\n I think all kinds of things will happen\"{01}\"But we were saying that {03:30} will carry\n it all alone, clam up all sulky,\n and brood about it for sure\""
+  "en": "{03:34}\n\"Times when it's tough, when you want to gripe,\n I think all kinds of things will happen.\"{01}\"But we were saying that {03:30} will carry\n it all alone, clam up all sulky,\n and brood about it for sure.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:34}\n「みんな{03:30}のマネが上手なんだよ。\n　わたしもできるんだから」",
-  "en": "{03:34}\n\"Everyone does a great {03:30} impression.\n Even I can do it\""
+  "en": "{03:34}\n\"Everyone does a great {03:30} impression.\n Even I can do it.\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:30}\n「俺は帰るぞ」",
-  "en": "{03:30}\n\"I'm going back\""
+  "en": "{03:30}\n\"I'm going back.\""
  },
  {
   "id": 15,
@@ -82,6 +82,6 @@
  {
   "id": 16,
   "ja": "{03:34}\n「みんなで話してたのは……ええと」{01}「{03:30}が考えてること、一人じゃ答えを\n　出せそうにないこと……」",
-  "en": "{03:34}\n\"What we were talking about was... umm\"{01}\"The things {03:30} thinks about, the things\n he can't seem to find answers to alone...\""
+  "en": "{03:34}\n\"What we were talking about was... umm.\"{01}\"The things {03:30} thinks about, the things\n he can't seem to find answers to alone...\""
  }
 ]

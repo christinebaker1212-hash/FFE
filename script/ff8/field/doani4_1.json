@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ウェッジ\n「電波塔上層部に\n　化け物のようなカゲが見えると\n　報告があったのでありますが」",
-  "en": "Wedge\n\"There's been a report of\n a monster-like shadow seen\n on the upper Radio Tower, sir\""
+  "en": "Wedge\n\"There's been a report of\n a monster-like shadow seen\n on the upper Radio Tower, sir.\""
  },
  {
   "id": 2,
@@ -22,22 +22,22 @@
  {
   "id": 4,
   "ja": "ウェッジ\n「……修理にお時間かかりそうなので\n　少し見回りに行ってきます」",
-  "en": "Wedge\n\"...The repairs look like they'll take a while,\n so I'll go patrol a bit\""
+  "en": "Wedge\n\"...The repairs look like they'll take a while,\n so I'll go patrol a bit.\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「ドール公国には電波塔があって\n　電波の送信と受信ができるらしい」{01}「長い間放置されていたけど\n　昨日ガルバディア軍が再起動したんだ」",
-  "en": "{03:30}\n\"The Dukedom of Dollet has a radio tower\n that sends and receives radio signals, I hear\"{01}\"It was left abandoned a long time,\n but Galbadia's army restarted it yesterday\""
+  "en": "{03:30}\n\"The Dukedom of Dollet has a radio tower\n that sends and receives radio signals, I hear.\"{01}\"It was left abandoned a long time,\n but Galbadia's army restarted it yesterday.\""
  },
  {
   "id": 6,
   "ja": "ゾーン\n「はは～ん……なるほど」",
-  "en": "Zone\n\"Aha~h... I see\""
+  "en": "Zone\n\"Aha~h... I see.\""
  },
  {
   "id": 7,
   "ja": "ゾーン\n「電波放送に対応できる放送局は\n　今じゃティンバーにしかないからな」{01}「他の放送局じゃ、Ｈ・Ｄケーブルを使った\n　オンライン放送しかできないんだ」",
-  "en": "Zone\n\"Timber's the only station left\n that can handle radio broadcasts\"{01}\"Other stations can only do online\n broadcasts over H.D. cable\""
+  "en": "Zone\n\"Timber's the only station left\n that can handle radio broadcasts.\"{01}\"Other stations can only do online\n broadcasts over H.D. cable.\""
  },
  {
   "id": 8,
@@ -47,11 +47,11 @@
  {
   "id": 9,
   "ja": "ゾーン\n「奴らは電波を使って放送する気なんだ」{01}「ケーブルでつながっていない地域にも\n　番組を送ることができるってわけだな」",
-  "en": "Zone\n\"They mean to broadcast by radio\"{01}\"That means they can send programs\n even to regions not hooked up by cable\""
+  "en": "Zone\n\"They mean to broadcast by radio.\"{01}\"That means they can send programs\n even to regions not hooked up by cable.\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「そんなことわかるわよ～」{01}「わたしが言いたいのは、大統領が\n　何を放送しようとしてるのかってこと！」",
-  "en": "{03:34}\n\"I know tha~t\"{01}\"What I'm saying is, what is\n the President trying to broadcast!\""
+  "en": "{03:34}\n\"I know tha~t.\"{01}\"What I'm saying is, what is\n the President trying to broadcast!\""
  }
 ]

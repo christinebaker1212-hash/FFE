@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{03:30}\n「{03:34}、すぐだからな。\n　すぐに出してやるからな」",
-  "en": "{03:30}\n\"{03:34}, it won't be long.\n I'll get you out real soon\""
+  "en": "{03:30}\n\"{03:34}, it won't be long.\n I'll get you out real soon.\""
  },
  {
   "id": 1,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:30}\n「魔女でも……いいさ」",
-  "en": "{03:30}\n\"Even if you're a Witch... that's okay\""
+  "en": "{03:30}\n\"Even if you're a Witch... that's okay.\""
  },
  {
   "id": 4,
@@ -47,6 +47,6 @@
  {
   "id": 9,
   "ja": "{03:30}\n「行こう」",
-  "en": "{03:30}\n\"Let's go\""
+  "en": "{03:30}\n\"Let's go.\""
  }
 ]

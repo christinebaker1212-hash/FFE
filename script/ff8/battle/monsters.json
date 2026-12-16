@@ -223,14 +223,14 @@
   "file": 181,
   "kind": "text",
   "ja": "サイファー「おい、おまえら！　よく聞けよ」",
-  "en": "Seifer: \"Hey, you lot! Listen up\""
+  "en": "Seifer: \"Hey, you lot! Listen up.\""
  },
  {
   "id": 1402,
   "file": 181,
   "kind": "text",
   "ja": "「経験値は、敵をブッ倒した人間が一番多くもらえる」",
-  "en": "\"Whoever lands the kill gets the most EXP\""
+  "en": "\"Whoever lands the kill gets the most EXP.\""
  },
  {
   "id": 1403,
@@ -244,7 +244,7 @@
   "file": 181,
   "kind": "text",
   "ja": "サイファー「おい、おまえら！　よく聞けよ」",
-  "en": "Seifer: \"Hey, you lot! Listen up\""
+  "en": "Seifer: \"Hey, you lot! Listen up.\""
  },
  {
   "id": 1500,
@@ -301,7 +301,7 @@
   "file": 185,
   "kind": "text",
   "ja": "「斬る時に押せば、与えるダメージを増やせるわ」",
-  "en": "\"Press it as you slash to deal more damage\""
+  "en": "\"Press it as you slash to deal more damage.\""
  },
  {
   "id": 1804,
@@ -447,7 +447,7 @@
   "file": 195,
   "kind": "text",
   "ja": "「斬る時に押せば、与えるダメージを増やせるわ」",
-  "en": "\"Press it as you slash to deal more damage\""
+  "en": "\"Press it as you slash to deal more damage.\""
  },
  {
   "id": 2804,
@@ -687,14 +687,14 @@
   "file": 210,
   "kind": "text",
   "ja": "「炎属性のモンスターには、冷気属性の攻撃が有効よ」",
-  "en": "\"Cold-element attacks work on Fire monsters\""
+  "en": "\"Cold-element attacks work on Fire monsters.\""
  },
  {
   "id": 4303,
   "file": 210,
   "kind": "text",
   "ja": "「モンスターの弱点は、こまめにライブラでチェックして」",
-  "en": "\"Check monsters' weak points often with Libra\""
+  "en": "\"Check monster weak points often with Libra.\""
  },
  {
   "id": 4304,
@@ -968,7 +968,7 @@
   "file": 228,
   "kind": "text",
   "ja": "「ふむ、人間にしては、なかなかやるな」",
-  "en": "\"Hmph, not bad at all, for humans\""
+  "en": "\"Hmph, not bad at all, for humans.\""
  },
  {
   "id": 6104,
@@ -989,14 +989,14 @@
   "file": 228,
   "kind": "text",
   "ja": "「ぬぅ、{0C:61}が相手では分が悪かったか」",
-  "en": "\"Nngh, against {0C:61}, the odds were against me\""
+  "en": "\"Nngh, against {0C:61}, the odds were against me.\""
  },
  {
   "id": 6107,
   "file": 228,
   "kind": "text",
   "ja": "「よかろう。ワレの力をおまえたちにかしてやろう」",
-  "en": "\"Very well. I shall lend you my power\""
+  "en": "\"Very well. I shall lend you my power.\""
  },
  {
   "id": 6108,
@@ -1026,7 +1026,7 @@
   "file": 229,
   "kind": "text",
   "ja": "ミノタウロス「我々兄弟が、負けるとはな」",
-  "en": "Minotaur: \"To think we brothers would lose\""
+  "en": "Minotaur: \"To think we brothers would lose.\""
  },
  {
   "id": 6203,
@@ -1077,7 +1077,7 @@
   "file": 230,
   "kind": "text",
   "ja": "セクレト「しゃあねぇな。あんたらについて行くよ」",
-  "en": "Sacred: \"Can't be helped. We'll follow ya\""
+  "en": "Sacred: \"Can't be helped. We'll follow ya.\""
  },
  {
   "id": 6400,
@@ -1228,7 +1228,7 @@
   "file": 232,
   "kind": "text",
   "ja": "ケルベロス「……自信タップリダナ」",
-  "en": "Cerberus: \"...YOU ARE CONFIDENT\""
+  "en": "Cerberus: \"...YOU ARE CONFIDENT.\""
  },
  {
   "id": 6514,
@@ -1249,7 +1249,7 @@
   "file": 232,
   "kind": "text",
   "ja": "ケルベロス「ソノ『力』……ミセテモラッタ」",
-  "en": "Cerberus: \"THAT 'POWER'... I HAVE SEEN IT\""
+  "en": "Cerberus: \"THAT 'POWER'... I HAVE SEEN IT.\""
  },
  {
   "id": 6600,
@@ -1288,7 +1288,7 @@
   "file": 234,
   "kind": "text",
   "ja": "「我が名は……バハムート」",
-  "en": "\"My name is... Bahamut\""
+  "en": "\"My name is... Bahamut.\""
  },
  {
   "id": 6702,
@@ -1337,7 +1337,7 @@
   "file": 234,
   "kind": "text",
   "ja": "バハムート「……Ｇ．Ｆ．とは我らのことか」",
-  "en": "Bahamut: \"...So 'G.F.' means us\""
+  "en": "Bahamut: \"...So 'G.F.' means us.\""
  },
  {
   "id": 6709,
@@ -1351,7 +1351,7 @@
   "file": 234,
   "kind": "text",
   "ja": "バハムート「……恐るるべきは人間どもよ」",
-  "en": "Bahamut: \"...Humans are what is to be feared\""
+  "en": "Bahamut: \"...Humans are what is to be feared.\""
  },
  {
   "id": 6711,
@@ -1365,7 +1365,7 @@
   "file": 234,
   "kind": "text",
   "ja": "「我が名は……バハムート」",
-  "en": "\"My name is... Bahamut\""
+  "en": "\"My name is... Bahamut.\""
  },
  {
   "id": 6800,
@@ -1388,7 +1388,7 @@
   "file": 235,
   "kind": "text",
   "ja": "ノーグ「あお、きいろ、あか」",
-  "en": "Norg: \"Blue, yella', red\""
+  "en": "Norg: \"Blue, yella', red.\""
  },
  {
   "id": 6803,
@@ -1453,7 +1453,7 @@
   "file": 236,
   "kind": "text",
   "ja": "「足止めさせてもらうぞ」",
-  "en": "\"I'll be holding you here\""
+  "en": "\"I'll be holding you here.\""
  },
  {
   "id": 6905,
@@ -1518,7 +1518,7 @@
   "file": 237,
   "kind": "text",
   "ja": "オーディン「我が剣を、おぬしたちにささげよう」",
-  "en": "Odin: \"I offer my sword unto thee\""
+  "en": "Odin: \"I offer my sword unto thee.\""
  },
  {
   "id": 7003,
@@ -1532,7 +1532,7 @@
   "file": 237,
   "kind": "text",
   "ja": "オーディン「我はいでて、おぬしたちを助けるであろう」",
-  "en": "Odin: \"I shall appear, and aid thee\""
+  "en": "Odin: \"I shall appear, and aid thee.\""
  },
  {
   "id": 7005,
@@ -1569,7 +1569,7 @@
   "file": 238,
   "kind": "text",
   "ja": "「まだガキってかんじだぜ」",
-  "en": "\"They look like kids\""
+  "en": "\"They look like kids.\""
  },
  {
   "id": 7103,
@@ -1590,7 +1590,7 @@
   "file": 238,
   "kind": "text",
   "ja": "「あちちちちちちちちちちちち」",
-  "en": "\"Ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow\""
+  "en": "\"Ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow.\""
  },
  {
   "id": 7106,
@@ -1634,7 +1634,7 @@
   "file": 239,
   "kind": "text",
   "ja": "部下１「あのままじゃ、動きませんよ」",
-  "en": "Soldier 1: \"It won't move like this, sir\""
+  "en": "Soldier 1: \"It won't move like this, sir.\""
  },
  {
   "id": 7205,
@@ -1648,7 +1648,7 @@
   "file": 239,
   "kind": "text",
   "ja": "「あちちちちちちちちちちちち」",
-  "en": "\"Ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow\""
+  "en": "\"Ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow-ow.\""
  },
  {
   "id": 7300,
@@ -1664,7 +1664,7 @@
   "file": 240,
   "kind": "text",
   "ja": "ビッグス「くそっ。こいつら、てごわいぞ」",
-  "en": "Biggs: \"Damn. These guys are tough\""
+  "en": "Biggs: \"Damn. These guys are tough.\""
  },
  {
   "id": 7302,
@@ -1678,7 +1678,7 @@
   "file": 240,
   "kind": "text",
   "ja": "ウェッジ「少佐どの」",
-  "en": "Wedge: \"Major, sir\""
+  "en": "Wedge: \"Major, sir.\""
  },
  {
   "id": 7304,
@@ -1713,7 +1713,7 @@
   "file": 240,
   "kind": "text",
   "ja": "ウェッジ「ひええ。こなければよかった」",
-  "en": "Wedge: \"Eeek. Shoulda never come\""
+  "en": "Wedge: \"Eeek. Shoulda never come.\""
  },
  {
   "id": 7400,
@@ -1736,14 +1736,14 @@
   "file": 241,
   "kind": "text",
   "ja": "ビッグス「くそっ。こいつら、てごわいぞ」",
-  "en": "Biggs: \"Damn. These guys are tough\""
+  "en": "Biggs: \"Damn. These guys are tough.\""
  },
  {
   "id": 7403,
   "file": 241,
   "kind": "text",
   "ja": "ウェッジ「少佐どの」",
-  "en": "Wedge: \"Major, sir\""
+  "en": "Wedge: \"Major, sir.\""
  },
  {
   "id": 7404,
@@ -1778,14 +1778,14 @@
   "file": 241,
   "kind": "text",
   "ja": "ウェッジ「ひええ。こなければよかった」",
-  "en": "Wedge: \"Eeek. Shoulda never come\""
+  "en": "Wedge: \"Eeek. Shoulda never come.\""
  },
  {
   "id": 7409,
   "file": 241,
   "kind": "text",
   "ja": "ウェッジ「少佐どの～、このままじゃやばいっす」",
-  "en": "Wedge: \"Major, sir~, we're in big trouble here\""
+  "en": "Wedge: \"Major, sir~, we're in big trouble here.\""
  },
  {
   "id": 7410,
@@ -1822,7 +1822,7 @@
   "file": 242,
   "kind": "text",
   "ja": "偽大統領「ワナニ……カカッタ……ナ」",
-  "en": "Fake President: \"FELL... FOR... THE TRAP\""
+  "en": "Fake President: \"FELL... FOR... THE TRAP.\""
  },
  {
   "id": 7502,
@@ -1887,7 +1887,7 @@
   "file": 243,
   "kind": "text",
   "ja": "「ＳｅｅＤどもめ、逃がさんぞ」",
-  "en": "\"Damn SeeD, you won't get away\""
+  "en": "\"Damn SeeD, you won't get away.\""
  },
  {
   "id": 7606,
@@ -1910,14 +1910,14 @@
   "file": 244,
   "kind": "text",
   "ja": "ノーグ「ぐぞう・シドの手先・ＳｅｅＤめ」",
-  "en": "Norg: \"Blasted. Cid's lackeys. SeeD\""
+  "en": "Norg: \"Blasted. Cid's lackeys. SeeD.\""
  },
  {
   "id": 7702,
   "file": 244,
   "kind": "text",
   "ja": "ノーグ「ここは・わじの・ガーデン」",
-  "en": "Norg: \"This. Is. My Garden\""
+  "en": "Norg: \"This. Is. My Garden.\""
  },
  {
   "id": 7703,
@@ -2013,7 +2013,7 @@
   "file": 250,
   "kind": "text",
   "ja": "「ご、ごめんなさい」",
-  "en": "\"I-I'm sorry\""
+  "en": "\"I-I'm sorry.\""
  },
  {
   "id": 8303,
@@ -2080,7 +2080,7 @@
   "file": 252,
   "kind": "text",
   "ja": "サイファー「俺が死んだと思っていたようだな」",
-  "en": "Seifer: \"Looks like you thought I was dead\""
+  "en": "Seifer: \"Looks like you thought I was dead.\""
  },
  {
   "id": 8504,
@@ -2124,7 +2124,7 @@
   "file": 253,
   "kind": "text",
   "ja": "サイファー「さあ、かかってこい、ザコども」",
-  "en": "Seifer: \"C'mon, bring it, small fry\""
+  "en": "Seifer: \"C'mon, bring it, small fry.\""
  },
  {
   "id": 8603,
@@ -2145,7 +2145,7 @@
   "file": 253,
   "kind": "text",
   "ja": "サイファー「俺は、まだ終わるわけにはいかない」",
-  "en": "Seifer: \"I can't let it end here yet\""
+  "en": "Seifer: \"I can't let it end here yet.\""
  },
  {
   "id": 8606,
@@ -2159,7 +2159,7 @@
   "file": 253,
   "kind": "text",
   "ja": "サイファー「{03:30}、とどめをさしてやるぜ」",
-  "en": "Seifer: \"{03:30}, I'll finish you off\""
+  "en": "Seifer: \"{03:30}, I'll finish you off.\""
  },
  {
   "id": 8608,
@@ -2182,21 +2182,21 @@
   "file": 254,
   "kind": "text",
   "ja": "サイファー「俺は魔女イデアの騎士だ」",
-  "en": "Seifer: \"I am Witch Edea's knight\""
+  "en": "Seifer: \"I am Witch Edea's knight.\""
  },
  {
   "id": 8702,
   "file": 254,
   "kind": "text",
   "ja": "「俺がいる限り、イデアには指一本触れさせない」",
-  "en": "\"While I live, no one lays a finger on Edea\""
+  "en": "\"While I live, no one lays a finger on Edea.\""
  },
  {
   "id": 8703,
   "file": 254,
   "kind": "text",
   "ja": "サイファー「俺は、もう負けるわけにはいかねえんだ」",
-  "en": "Seifer: \"I can't afford to lose anymore\""
+  "en": "Seifer: \"I can't afford to lose anymore.\""
  },
  {
   "id": 8704,
@@ -2217,7 +2217,7 @@
   "file": 254,
   "kind": "text",
   "ja": "サイファー「俺は魔女イデアの騎士だ」",
-  "en": "Seifer: \"I am Witch Edea's knight\""
+  "en": "Seifer: \"I am Witch Edea's knight.\""
  },
  {
   "id": 8800,
@@ -2254,7 +2254,7 @@
   "file": 255,
   "kind": "text",
   "ja": "魔女イデア「……ＳｅｅＤ。呪われし、種」",
-  "en": "Witch Edea: \"...SeeD. Cursed seed\""
+  "en": "Witch Edea: \"...SeeD. Cursed seed.\""
  },
  {
   "id": 8805,
@@ -2275,7 +2275,7 @@
   "file": 255,
   "kind": "text",
   "ja": "魔女イデア「ここまでだな、ＳｅｅＤよ」",
-  "en": "Witch Edea: \"This is the end, SeeD\""
+  "en": "Witch Edea: \"This is the end, SeeD.\""
  },
  {
   "id": 8808,
@@ -2565,7 +2565,7 @@
   "file": 267,
   "kind": "text",
   "ja": "イデア「負けたか……　使えぬ男よ」",
-  "en": "Edea: \"Defeated... Useless man\""
+  "en": "Edea: \"Defeated... Useless man.\""
  },
  {
   "id": 10002,
@@ -2586,7 +2586,7 @@
   "file": 267,
   "kind": "text",
   "ja": "イデア「負けたか……　使えぬ男よ」",
-  "en": "Edea: \"Defeated... Useless man\""
+  "en": "Edea: \"Defeated... Useless man.\""
  },
  {
   "id": 10100,
@@ -2753,7 +2753,7 @@
   "file": 270,
   "kind": "text",
   "ja": "「アンデッドなら、回復系の魔法やアイテムが有効だ」",
-  "en": "\"If it's undead, healing magic and items work\""
+  "en": "\"If it's undead, healing magic and items work.\""
  },
  {
   "id": 10400,
@@ -3135,7 +3135,7 @@
   "file": 286,
   "kind": "text",
   "ja": "風神「我、撤退。頼、雷神」",
-  "en": "Fujin: \"I, WITHDRAW. RAIJIN, YOURS\""
+  "en": "Fujin: \"I, WITHDRAW. RAIJIN, YOURS.\""
  },
  {
   "id": 11903,
@@ -3172,56 +3172,56 @@
   "file": 287,
   "kind": "text",
   "ja": "雷神「そろそろホンキを出すもんよ」",
-  "en": "Raijin: \"Time to get serious, ya know\""
+  "en": "Raijin: \"Time to get serious, ya know.\""
  },
  {
   "id": 12003,
   "file": 287,
   "kind": "text",
   "ja": "雷神「あたたっ。さすがだもんよ」",
-  "en": "Raijin: \"Ow, ow. Not bad, ya know\""
+  "en": "Raijin: \"Ow, ow. Not bad, ya know.\""
  },
  {
   "id": 12004,
   "file": 287,
   "kind": "text",
   "ja": "雷神「ぐうっ、やられちまったもんよ」",
-  "en": "Raijin: \"Urgh, they got me, ya know\""
+  "en": "Raijin: \"Urgh, they got me, ya know.\""
  },
  {
   "id": 12005,
   "file": 287,
   "kind": "text",
   "ja": "雷神「おなごを殴るコブシは持たないもんよ」",
-  "en": "Raijin: \"Got no fists for hittin' girls, ya know\""
+  "en": "Raijin: \"Got no fists for hittin' girls, ya know.\""
  },
  {
   "id": 12006,
   "file": 287,
   "kind": "text",
   "ja": "雷神「世話がやけるもんよ」",
-  "en": "Raijin: \"You're a handful, ya know\""
+  "en": "Raijin: \"You're a handful, ya know.\""
  },
  {
   "id": 12007,
   "file": 287,
   "kind": "text",
   "ja": "雷神「風神、すまないもんよ。やられちまったもんよ」",
-  "en": "Raijin: \"Sorry, Fujin. They got me, ya know\""
+  "en": "Raijin: \"Sorry, Fujin. They got me, ya know.\""
  },
  {
   "id": 12008,
   "file": 287,
   "kind": "text",
   "ja": "雷神「風神、しっかりするもんよ」",
-  "en": "Raijin: \"Hang in there, Fujin, ya know\""
+  "en": "Raijin: \"Hang in there, Fujin, ya know.\""
  },
  {
   "id": 12009,
   "file": 287,
   "kind": "text",
   "ja": "雷神「風神、俺も負けちまったもんよ」",
-  "en": "Raijin: \"Fujin, I lost too, ya know\""
+  "en": "Raijin: \"Fujin, I lost too, ya know.\""
  },
  {
   "id": 12010,
@@ -3244,7 +3244,7 @@
   "file": 288,
   "kind": "text",
   "ja": "「おまえの思う、最も強い者を召喚してやろう」",
-  "en": "\"I'll summon the strongest one you imagine\""
+  "en": "\"I'll summon the strongest one you imagine.\""
  },
  {
   "id": 12102,
@@ -3258,14 +3258,14 @@
   "file": 288,
   "kind": "text",
   "ja": "「それは、おまえを苦しめるだろう」",
-  "en": "\"the more it shall torment you\""
+  "en": "\"the more it shall torment you.\""
  },
  {
   "id": 12104,
   "file": 288,
   "kind": "text",
   "ja": "「ふふっ」",
-  "en": "\"Heh heh\""
+  "en": "\"Heh heh.\""
  },
  {
   "id": 12105,
@@ -3279,7 +3279,7 @@
   "file": 288,
   "kind": "text",
   "ja": "「おまえの思う、最も強い者を召喚してやろう」",
-  "en": "\"I'll summon the strongest one you imagine\""
+  "en": "\"I'll summon the strongest one you imagine.\""
  },
  {
   "id": 12200,
@@ -3323,7 +3323,7 @@
   "file": 289,
   "kind": "text",
   "ja": "「本当のＧ．Ｆ．の恐ろしさはそんなものではない」",
-  "en": "\"The true terror of G.F. is no such thing\""
+  "en": "\"The true terror of G.F. is no such thing.\""
  },
  {
   "id": 12206,
@@ -3450,7 +3450,7 @@
   "file": 293,
   "kind": "text",
   "ja": "「わたしはアルティミシア」",
-  "en": "\"I am Ultimecia\""
+  "en": "\"I am Ultimecia.\""
  },
  {
   "id": 12603,
@@ -3464,84 +3464,84 @@
   "file": 293,
   "kind": "text",
   "ja": "「すべての時間を圧縮し」",
-  "en": "\"I shall compress all time\""
+  "en": "\"I shall compress all time.\""
  },
  {
   "id": 12605,
   "file": 293,
   "kind": "text",
   "ja": "「すべての存在を否定しましょう」",
-  "en": "\"and deny all existence\""
+  "en": "\"and deny all existence.\""
  },
  {
   "id": 12606,
   "file": 293,
   "kind": "text",
   "ja": "アルティミシア「思い出したことがあるかい」",
-  "en": "Ultimecia: \"Have you ever remembered\""
+  "en": "Ultimecia: \"Have you ever remembered.\""
  },
  {
   "id": 12607,
   "file": 293,
   "kind": "text",
   "ja": "「子供の頃を」",
-  "en": "\"your childhood\""
+  "en": "\"your childhood.\""
  },
  {
   "id": 12608,
   "file": 293,
   "kind": "text",
   "ja": "「その感触」",
-  "en": "\"how it felt\""
+  "en": "\"how it felt.\""
  },
  {
   "id": 12609,
   "file": 293,
   "kind": "text",
   "ja": "「そのときの言葉」",
-  "en": "\"the words of that time\""
+  "en": "\"the words of that time.\""
  },
  {
   "id": 12610,
   "file": 293,
   "kind": "text",
   "ja": "「そのときの気持ち」",
-  "en": "\"the feelings of that time\""
+  "en": "\"the feelings of that time.\""
  },
  {
   "id": 12611,
   "file": 293,
   "kind": "text",
   "ja": "「大人になっていくにつれ」",
-  "en": "\"As you grow up\""
+  "en": "\"As you grow up.\""
  },
  {
   "id": 12612,
   "file": 293,
   "kind": "text",
   "ja": "「何かを残して　何かを捨てていくのだろう」",
-  "en": "\"you keep some things  and cast others away\""
+  "en": "\"you keep some things  and cast others away.\""
  },
  {
   "id": 12613,
   "file": 293,
   "kind": "text",
   "ja": "「時間は待ってはくれない」",
-  "en": "\"Time will not wait\""
+  "en": "\"Time will not wait.\""
  },
  {
   "id": 12614,
   "file": 293,
   "kind": "text",
   "ja": "「にぎりしめても」",
-  "en": "\"Even if you hold it tight\""
+  "en": "\"Even if you hold it tight.\""
  },
  {
   "id": 12615,
   "file": 293,
   "kind": "text",
   "ja": "「ひらいたと同時に離れていく」",
-  "en": "\"the moment you open your hand  it's gone\""
+  "en": "\"the moment you open your hand  it's gone.\""
  },
  {
   "id": 12616,
@@ -3592,7 +3592,7 @@
   "file": 295,
   "kind": "text",
   "ja": "「うが」",
-  "en": "\"Ugah\""
+  "en": "\"Ugah.\""
  },
  {
   "id": 12806,
@@ -3606,7 +3606,7 @@
   "file": 295,
   "kind": "text",
   "ja": "「どこにあるやら、次元のはざま」",
-  "en": "\"Where can it be, the rift between dimensions\""
+  "en": "\"Where can it be, the rift between dimensions.\""
  },
  {
   "id": 12808,
@@ -3634,7 +3634,7 @@
   "file": 295,
   "kind": "text",
   "ja": "サイファー「顔のキズを、もう一つ増やしてやるぜ」",
-  "en": "Seifer: \"I'll give your face one more scar\""
+  "en": "Seifer: \"I'll give your face one more scar.\""
  },
  {
   "id": 12812,
@@ -3805,7 +3805,7 @@
   "file": 300,
   "kind": "text",
   "ja": "「ワレは、カトブレパス」",
-  "en": "\"I am Catoblepas\""
+  "en": "\"I am Catoblepas.\""
  },
  {
   "id": 13302,
@@ -3826,7 +3826,7 @@
   "file": 300,
   "kind": "text",
   "ja": "「ワレは、カトブレパス」",
-  "en": "\"I am Catoblepas\""
+  "en": "\"I am Catoblepas.\""
  },
  {
   "id": 13400,
@@ -3849,7 +3849,7 @@
   "file": 301,
   "kind": "text",
   "ja": "ウェッジ「こいつらに関わるとロクな事がないな」",
-  "en": "Wedge: \"Nothing good comes of these guys\""
+  "en": "Wedge: \"Nothing good comes of these guys.\""
  },
  {
   "id": 13403,
@@ -3863,14 +3863,14 @@
   "file": 301,
   "kind": "text",
   "ja": "ウェッジ「うう、イジメだぁ」",
-  "en": "Wedge: \"Ugh, this is bullying\""
+  "en": "Wedge: \"Ugh, this is bullying.\""
  },
  {
   "id": 13405,
   "file": 301,
   "kind": "text",
   "ja": "ウェッジ「だからイヤだって言ったのに」",
-  "en": "Wedge: \"That's why I said I didn't wanna\""
+  "en": "Wedge: \"That's why I said I didn't wanna.\""
  },
  {
   "id": 13406,
@@ -3921,7 +3921,7 @@
   "file": 302,
   "kind": "text",
   "ja": "ビッグス「いまこそ、そのウラミはらしてくれる」",
-  "en": "Biggs: \"Now I'll get my revenge\""
+  "en": "Biggs: \"Now I'll get my revenge.\""
  },
  {
   "id": 13504,
@@ -3972,14 +3972,14 @@
   "file": 303,
   "kind": "text",
   "ja": "風神「我、決意」",
-  "en": "Fujin: \"I, RESOLVED\""
+  "en": "Fujin: \"I, RESOLVED.\""
  },
  {
   "id": 13602,
   "file": 303,
   "kind": "text",
   "ja": "風神「倒、全敵。助、サイファー」",
-  "en": "Fujin: \"DEFEAT, ALL FOES. AID, SEIFER\""
+  "en": "Fujin: \"DEFEAT, ALL FOES. AID, SEIFER.\""
  },
  {
   "id": 13603,
@@ -3993,7 +3993,7 @@
   "file": 303,
   "kind": "text",
   "ja": "風神「我、決意」",
-  "en": "Fujin: \"I, RESOLVED\""
+  "en": "Fujin: \"I, RESOLVED.\""
  },
  {
   "id": 13700,
@@ -4009,7 +4009,7 @@
   "file": 304,
   "kind": "text",
   "ja": "雷神「ほ～ら、俺が言ったとおりになったもんよ」",
-  "en": "Raijin: \"See~, it went just like I said, ya know\""
+  "en": "Raijin: \"See~, it went just like I said, ya know.\""
  },
  {
   "id": 13702,
@@ -4037,7 +4037,7 @@
   "file": 304,
   "kind": "text",
   "ja": "雷神「サイファーがライバルと認めるだけはあるもんよ」",
-  "en": "Raijin: \"Worthy of Seifer's rival, ya know\""
+  "en": "Raijin: \"Worthy of Seifer's rival, ya know.\""
  },
  {
   "id": 13706,
@@ -4051,14 +4051,14 @@
   "file": 304,
   "kind": "text",
   "ja": "雷神「サイファーが恐れるだけの事はあるもんよ」",
-  "en": "Raijin: \"No wonder Seifer fears you, ya know\""
+  "en": "Raijin: \"No wonder Seifer fears you, ya know.\""
  },
  {
   "id": 13708,
   "file": 304,
   "kind": "text",
   "ja": "雷神「俺のホンキの力、思い知れだもんよ」",
-  "en": "Raijin: \"Feel my real power, ya know\""
+  "en": "Raijin: \"Feel my real power, ya know.\""
  },
  {
   "id": 13709,
@@ -4072,7 +4072,7 @@
   "file": 304,
   "kind": "text",
   "ja": "雷神「おなごと言えども、ヨウシャしないもんよ」",
-  "en": "Raijin: \"Girl or not, I won't go easy, ya know\""
+  "en": "Raijin: \"Girl or not, I won't go easy, ya know.\""
  },
  {
   "id": 13800,

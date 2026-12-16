@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "セルフィ\n「えへへ～、わかってるう～」",
-  "en": "Selphie\n\"Ehehe~, I knooow\""
+  "en": "Selphie\n\"Ehehe~, I knooow.\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「さすが大陸横断鉄道だよな」",
-  "en": "Zell\n\"That's the Transcontinental Railroad for ya\""
+  "en": "Zell\n\"That's the Transcontinental Railroad for ya.\""
  },
  {
   "id": 7,
@@ -42,17 +42,17 @@
  {
   "id": 8,
   "ja": "ゼル\n「興味ないのね」",
-  "en": "Zell\n\"Not interested, huh\""
+  "en": "Zell\n\"Not interested, huh?\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「この大陸横断列車のルートは、\n　世界中にはりめぐらされているんだ」",
-  "en": "Zell\n\"This transcontinental train's routes\n are spread out all over the world\""
+  "en": "Zell\n\"This transcontinental train's routes\n are spread out all over the world.\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「ティンバーへ行くのだって、\n　海底トンネルで海を越えちまう」",
-  "en": "Zell\n\"Even going to Timber, it goes\n under the sea through an undersea tunnel\""
+  "en": "Zell\n\"Even going to Timber, it goes\n under the sea through an undersea tunnel.\""
  },
  {
   "id": 11,
@@ -77,17 +77,17 @@
  {
   "id": 15,
   "ja": "ゼル\n「すげえのにな」",
-  "en": "Zell\n\"Even though it's awesome\""
+  "en": "Zell\n\"Even though it's awesome.\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「さあ、中に入れるぞ」",
-  "en": "{03:30}\n\"OK, we can go inside\""
+  "en": "{03:30}\n\"OK, we can go inside.\""
  },
  {
   "id": 17,
   "ja": "チェッカー\n「カクニン完了。ロック解除」",
-  "en": "Checker\n\"Verification complete. Lock released\""
+  "en": "Checker\n\"Verification complete. Lock released.\""
  },
  {
   "id": 18,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "ゼル\n「そういや、{03:30}。\n　チケット使わないと中入れないぜ」",
-  "en": "Zell\n\"Oh yeah, {03:30}.\n You can't get in without using the ticket\""
+  "en": "Zell\n\"Oh yeah, {03:30}.\n You can't get in without using the ticket.\""
  },
  {
   "id": 20,
   "ja": "セルフィ\n「あけてっ」",
-  "en": "Selphie\n\"Open up\""
+  "en": "Selphie\n\"Open up.\""
  },
  {
   "id": 21,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "車内アナウンス\n「ティンバー発、学園東行き列車\n　まもなく発車いたします」",
-  "en": "Train Announcement\n\"The train from Timber bound for Garden East\n will be departing shortly\""
+  "en": "Train Announcement\n\"The train from Timber bound for Garden East\n will be departing shortly.\""
  },
  {
   "id": 26,
@@ -137,17 +137,17 @@
  {
   "id": 27,
   "ja": "{03:30}\n「……なんとかなったな」",
-  "en": "{03:30}\n\"...It worked out\""
+  "en": "{03:30}\n\"...It worked out.\""
  },
  {
   "id": 28,
   "ja": "キスティス\n「ゾーンさんのおかげだわ。\n　ちゃんとお礼しなくちゃ」",
-  "en": "Quistis\n\"It's thanks to Mr. Zone.\n We have to thank him properly\""
+  "en": "Quistis\n\"It's thanks to Mr. Zone.\n We have to thank him properly.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「ゾーンはね、えっちい写真が大好きよ」",
-  "en": "{03:34}\n\"Zone, you know, loves naughty pictures\""
+  "en": "{03:34}\n\"Zone, you know, loves naughty pictures.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "キスティス\n「おぼえとく」",
-  "en": "Quistis\n\"I'll remember that\""
+  "en": "Quistis\n\"I'll remember that.\""
  },
  {
   "id": 32,
@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "キスティス\n「休むひまもないわね」",
-  "en": "Quistis\n\"No time to rest, huh\""
+  "en": "Quistis\n\"No time to rest, huh?\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「……まいったぜ」",
-  "en": "Zell\n\"...Man, I'm beat\""
+  "en": "Zell\n\"...Man, I'm beat.\""
  },
  {
   "id": 35,
@@ -187,17 +187,17 @@
  {
   "id": 37,
   "ja": "（先に行くと\nセルフィに何か言われそうだな）",
-  "en": "(If I go ahead,\nSelphie'll probably say something)"
+  "en": "(If I go ahead,\nSelphie'll probably say something.)"
  },
  {
   "id": 38,
   "ja": "「ＷＭへごおおおおおお」",
-  "en": "\"To WM gooooooo\""
+  "en": "\"To WM gooooooo.\""
  },
  {
   "id": 39,
   "ja": "{03:34}\n「デリングシティ行くのって\n　この列車乗るしかないもんね」",
-  "en": "{03:34}\n\"To go to Deling City,\n this train's the only way, huh\""
+  "en": "{03:34}\n\"To go to Deling City,\n this train's the only way, huh?\""
  },
  {
   "id": 40,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "ゼル\n「どうすんだ？あれ」",
-  "en": "Zell\n\"What're we gonna do? About that\""
+  "en": "Zell\n\"What're we gonna do? About that.\""
  },
  {
   "id": 43,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "ゼル\n「アーヴァインの野郎に客室を使わせたくねえ。\n　かぎ開けなくていいからな」",
-  "en": "Zell\n\"I don't want that Irvine jerk usin' the cabin.\n You don't gotta unlock it\""
+  "en": "Zell\n\"I don't want that Irvine jerk usin' the cabin.\n You don't gotta unlock it.\""
  },
  {
   "id": 45,
@@ -252,11 +252,11 @@
  {
   "id": 50,
   "ja": "（……逆らわない方がいいな）",
-  "en": "(...Better not argue)"
+  "en": "(...Better not argue.)"
  },
  {
   "id": 51,
   "ja": "車内アナウンス\n「デリング・シティ行き列車\n　まもなく発車いたします」",
-  "en": "Train Announcement\n\"The train bound for Deling City\n will be departing shortly\""
+  "en": "Train Announcement\n\"The train bound for Deling City\n will be departing shortly.\""
  }
 ]

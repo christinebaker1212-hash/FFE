@@ -177,12 +177,12 @@
  {
   "id": 35,
   "ja": "スクロールテストですぅ～\n「みぎキーおしっぱで　みぎにスクロール\n　はなせば、もとにもどるよん\n　やめたい時は　しかくボタンをおしっぱだ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "It's a scroll test~\n\"Hold the right key  to scroll right\n let go, and it goes back, kay\n when you wanna stop  hold the square button\n confirm this message with circle to start, k\""
+  "en": "It's a scroll test~\n\"Hold the right key  to scroll right\n let go, and it goes back, kay\n when you wanna stop  hold the square button\n confirm this message with circle to start, k.\""
  },
  {
   "id": 36,
   "ja": "「みぎキーおしっぱで　みぎにスクロール\n　はなせば、もとにもどる\n　やめたい時は　しかくボタンをおしっぱ」",
-  "en": "\"Hold the right key  to scroll right\n let go, and it goes back\n when you wanna stop  hold the square button\""
+  "en": "\"Hold the right key  to scroll right\n let go, and it goes back\n when you wanna stop  hold the square button.\""
  },
  {
   "id": 37,
@@ -202,17 +202,17 @@
  {
   "id": 40,
   "ja": "「じゃあ……　{06:23}３１２４{06:27}\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "\"Okay...  {06:23}3124{06:27}\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
+  "en": "\"Okay...  {06:23}3124{06:27}\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k.\""
  },
  {
   "id": 41,
   "ja": "「じゃあ……　５６７７\n　え……？　１～４じゃないよね～？\n　話しがちがうって？」{01}「だいじょうぶ、たしたらそのすうじになるように\n　ボタンを２つ同時におしてみそ\n　６なら　２　と　４　だよん」{01}「じゃあ……　５６７７\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "\"Okay...  5677\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n so they add up to that number\n for 6, it's  2  and  4, kay\"{01}\"Okay...  5677\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
+  "en": "\"Okay...  5677\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n so they add up to that number\n for 6, it's  2  and  4, kay.\"{01}\"Okay...  5677\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k.\""
  },
  {
   "id": 42,
   "ja": "「じゃあ……　８９８９\n　え……？　１～４じゃないよね～？\n　話しがちがうって？」{01}「だいじょうぶ、たしたらそのすうじになるように\n　ボタンを３つ同時におしてみそ\n　８なら　１　と　３　と　４　だよん」{01}「わかりにくいばあいは\n　ぼたんぜんぶのすうじをたすと　１０だから\n　８のときは　２のまるいがいの３つをおせばいいよん」{01}「じゃあ……　８９８９\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "\"Okay...  8989\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n press 3 buttons at once\n for 8, it's  1  and  3  and  4, kay\"{01}\"If that's confusing,\n all the buttons add up to  10, so\n for 8, just press the 3 that aren't 2, kay\"{01}\"Okay...  8989\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
+  "en": "\"Okay...  8989\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n press 3 buttons at once\n for 8, it's  1  and  3  and  4, kay.\"{01}\"If that's confusing,\n all the buttons add up to  10, so\n for 8, just press the 3 that aren't 2, kay.\"{01}\"Okay...  8989\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k.\""
  },
  {
   "id": 43,
@@ -257,7 +257,7 @@
  {
   "id": 51,
   "ja": "キャラいろがえテストですぅ～\n「このメッセージを\n　まるボタンけっていでスタートら」",
-  "en": "It's a character color change test~\n\"Confirm this message\n with circle to start, k\""
+  "en": "It's a character color change test~\n\"Confirm this message\n with circle to start, k.\""
  },
  {
   "id": 52,
@@ -297,12 +297,12 @@
  {
   "id": 59,
   "ja": "キスティス\n「まさか本気だとは\n　{06:21}思わなかった」",
-  "en": "Quistis\n\"I never thought\n {06:21}you were serious\""
+  "en": "Quistis\n\"I never thought\n {06:21}you were serious.\""
  },
  {
   "id": 60,
   "ja": "ゼル\n「さわらないで……ください」",
-  "en": "Zell\n\"Don't touch me... please\""
+  "en": "Zell\n\"Don't touch me... please.\""
  },
  {
   "id": 61,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "にせスコール２くん\n「つーかーまーえーたー！\n　むしゃむしゃむしゃむしゃ……\n　うー……げぷ」",
-  "en": "Fake Squall 2-kun\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp\""
+  "en": "Fake Squall 2-kun\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp.\""
  },
  {
   "id": 63,

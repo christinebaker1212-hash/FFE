@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:30}\n「……これだけ発達した都市なら、\n　俺たちが侵入したことくらいバレてるはずだ」{01}「俺たちを敵として攻撃してくるかもな。\n　周囲には気をつけろ」",
-  "en": "{03:30}\n\"...A city this advanced must know\n we've snuck in\"{01}\"They might attack us as enemies.\n Watch your surroundings\""
+  "en": "{03:30}\n\"...A city this advanced must know\n we've snuck in.\"{01}\"They might attack us as enemies.\n Watch your surroundings.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ゼル\n「お、{03:30}も戻ってきたみたいだぜ」",
-  "en": "Zell\n\"Oh, looks like {03:30}'s back too\""
+  "en": "Zell\n\"Oh, looks like {03:30}'s back too.\""
  },
  {
   "id": 13,
@@ -72,17 +72,17 @@
  {
   "id": 14,
   "ja": "キスティス\n「{03:30}もやっと戻ったようね」",
-  "en": "Quistis\n\"Looks like {03:30}'s finally back too\""
+  "en": "Quistis\n\"Looks like {03:30}'s finally back too.\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「{03:30}も気がついたみたいだな」",
-  "en": "Irvine\n\"Looks like {03:30}'s come to, too\""
+  "en": "Irvine\n\"Looks like {03:30}'s come to, too.\""
  },
  {
   "id": 16,
   "ja": "イデア\n「{03:30}も気がついたようですね」",
-  "en": "Edea\n\"It seems {03:30} has come to as well\""
+  "en": "Edea\n\"It seems {03:30} has come to as well.\""
  },
  {
   "id": 17,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "イデア\n「……？　何かがこっちに来ますよ」",
-  "en": "Edea\n\"...? Something is coming this way\""
+  "en": "Edea\n\"...? Something is coming this way.\""
  },
  {
   "id": 22,
@@ -117,17 +117,17 @@
  {
   "id": 23,
   "ja": "イデア\n「はい。\n　オダイン博士に会わせてください」",
-  "en": "Edea\n\"Yes.\n Please let me see Dr. Odine\""
+  "en": "Edea\n\"Yes.\n Please let me see Dr. Odine.\""
  },
  {
   "id": 24,
   "ja": "男\n「……まず我々に話を聞かせてもらいたい」",
-  "en": "Man\n\"...First we would like to hear your story\""
+  "en": "Man\n\"...First we would like to hear your story.\""
  },
  {
   "id": 25,
   "ja": "イデア\n「わかりました」",
-  "en": "Edea\n\"Very well\""
+  "en": "Edea\n\"Very well.\""
  },
  {
   "id": 26,
@@ -142,11 +142,11 @@
  {
   "id": 28,
   "ja": "イデア\n「{03:30}、落ちついて。\n　私にまかせなさい」",
-  "en": "Edea\n\"{03:30}, calm down.\n Leave this to me\""
+  "en": "Edea\n\"{03:30}, calm down.\n Leave this to me.\""
  },
  {
   "id": 29,
   "ja": "男\n「乗りなさい」",
-  "en": "Man\n\"Get in\""
+  "en": "Man\n\"Get in.\""
  }
 ]

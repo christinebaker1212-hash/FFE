@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "長老のおつき\n「……行きますか」",
-  "en": "Elder's Attendant\n\"...Shall we go\""
+  "en": "Elder's Attendant\n\"...Shall we go?\""
  },
  {
   "id": 4,
@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "長老のおつき\n「と、言うか……来られたみたいすね」",
-  "en": "Elder's Attendant\n\"Or rather... looks like he's here, yup\""
+  "en": "Elder's Attendant\n\"Or rather... looks like he's here, yup.\""
  },
  {
   "id": 6,
   "ja": "ツクリテ\n「見に来られたようだな」",
-  "en": "Crafter\n\"Seems he has come to see\""
+  "en": "Crafter\n\"Seems he has come to see.\""
  },
  {
   "id": 7,
   "ja": "像を造る者\n「すばらしいですね。この曲」",
-  "en": "Statue Maker\n\"It's wonderful. This music\""
+  "en": "Statue Maker\n\"It's wonderful. This music.\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ツクリテ\n「ふむ……外界には別な魅力もあるのだな」",
-  "en": "Crafter\n\"Hmm... the outside world has its own charms\""
+  "en": "Crafter\n\"Hmm... the outside world has its own charms.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ツクリテ\n「ふむ、共同作業というのは意外とおもしろいな」",
-  "en": "Crafter\n\"Hmm, working together is surprisingly fun\""
+  "en": "Crafter\n\"Hmm, working together is surprisingly fun.\""
  },
  {
   "id": 12,
@@ -67,17 +67,17 @@
  {
   "id": 13,
   "ja": "像を造る者\n「とうとう……完成です」",
-  "en": "Statue Maker\n\"At last... it's complete\""
+  "en": "Statue Maker\n\"At last... it's complete.\""
  },
  {
   "id": 14,
   "ja": "長老のおつき\n「完成す。長老を呼びに行かないと」",
-  "en": "Elder's Attendant\n\"It's done, yup. Gotta go call the Elder\""
+  "en": "Elder's Attendant\n\"It's done, yup. Gotta go call the Elder.\""
  },
  {
   "id": 15,
   "ja": "ツクリテ\n「良い仕事をした」",
-  "en": "Crafter\n\"That was good work\""
+  "en": "Crafter\n\"That was good work.\""
  },
  {
   "id": 16,
@@ -87,32 +87,32 @@
  {
   "id": 17,
   "ja": "長老のおつき\n「なんとかなりそうす」",
-  "en": "Elder's Attendant\n\"Looks like it'll work out, yup\""
+  "en": "Elder's Attendant\n\"Looks like it'll work out, yup.\""
  },
  {
   "id": 18,
   "ja": "ツクリテ\n「良く出来てるな……仕上げがしやすい」",
-  "en": "Crafter\n\"Well made... easy to finish off\""
+  "en": "Crafter\n\"Well made... easy to finish off.\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「こういう雰囲気好きだぜ」",
-  "en": "Zell\n\"I like this kinda vibe\""
+  "en": "Zell\n\"I like this kinda vibe.\""
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「僕もひと段落ついたら\n　こういうとこで何か造りたいよ」",
-  "en": "Irvine\n\"Once things settle down for me,\n I wanna make somethin' in a place like this\""
+  "en": "Irvine\n\"Once things settle down for me,\n I wanna make somethin' in a place like this.\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「何かここで、はじめてみたくなるね」",
-  "en": "{03:34}\n\"Makes me want to start something here\""
+  "en": "{03:34}\n\"Makes me want to start something here.\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「こういう見慣れない感じもいいかな」",
-  "en": "Quistis\n\"This unfamiliar feel is kind of nice\""
+  "en": "Quistis\n\"This unfamiliar feel is kind of nice.\""
  },
  {
   "id": 23,
@@ -122,12 +122,12 @@
  {
   "id": 24,
   "ja": "長老のおつき\n「像なんか造るより、他にやる事あんだろー」",
-  "en": "Elder's Attendant\n\"Gotta be better things to do than statuuues\""
+  "en": "Elder's Attendant\n\"Gotta be better things to do than statuuues.\""
  },
  {
   "id": 25,
   "ja": "長老のおつき\n「も一人くらい優秀なのがいないとだめそうす」",
-  "en": "Elder's Attendant\n\"Need one more good one or it won't work, yup\""
+  "en": "Elder's Attendant\n\"Need one more good one or it won't work, yup.\""
  },
  {
   "id": 26,
@@ -137,37 +137,37 @@
  {
   "id": 27,
   "ja": "長老のおつき\n「やっぱあいつかな……\n　ツクリテ……でも、すかしてる奴だからなあ」",
-  "en": "Elder's Attendant\n\"Gotta be that guy...\n Crafter... but he's such a stuck-up guy\""
+  "en": "Elder's Attendant\n\"Gotta be that guy...\n Crafter... but he's such a stuck-up guy.\""
  },
  {
   "id": 28,
   "ja": "長老のおつき\n「へ～へ～やりますよやるですよ」",
-  "en": "Elder's Attendant\n\"Yeah~ yeah~ I'll do it, I'll do it\""
+  "en": "Elder's Attendant\n\"Yeah~ yeah~ I'll do it, I'll do it.\""
  },
  {
   "id": 29,
   "ja": "長老のおつき\n「わかったよ、がんばるよ」",
-  "en": "Elder's Attendant\n\"Fine, I'll do my best\""
+  "en": "Elder's Attendant\n\"Fine, I'll do my best.\""
  },
  {
   "id": 30,
   "ja": "長老のおつき\n「断れないように仕向けるもんなあ」",
-  "en": "Elder's Attendant\n\"He sets it up so ya can't say no\""
+  "en": "Elder's Attendant\n\"He sets it up so ya can't say no.\""
  },
  {
   "id": 31,
   "ja": "長老のおつき\n「長老も……ずるいなあ」",
-  "en": "Elder's Attendant\n\"The Elder... is so sneaky\""
+  "en": "Elder's Attendant\n\"The Elder... is so sneaky.\""
  },
  {
   "id": 32,
   "ja": "長老のおつき\n「そればっかりは出来ないよ\n　やる気ねえんだもん、しゃあない」",
-  "en": "Elder's Attendant\n\"That's the one thing I can't do\n I ain't got the motivation, can't be helped\""
+  "en": "Elder's Attendant\n\"That's the one thing I can't do.\n I ain't got the motivation, can't be helped.\""
  },
  {
   "id": 33,
   "ja": "長老のおつき\n「……どうしたんだあ」",
-  "en": "Elder's Attendant\n\"...What's the matter\""
+  "en": "Elder's Attendant\n\"...What's the matter.\""
  },
  {
   "id": 34,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "像を造る者\n「長老になりうる方の実力とは凄いです。\n　一緒にやっていて勉強になります」",
-  "en": "Statue Maker\n\"The skill of one who could be Elder is amazing.\n Working together, I'm learning a lot\""
+  "en": "Statue Maker\n\"The skill of one who could be Elder is amazing.\n Working together, I'm learning a lot.\""
  },
  {
   "id": 39,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "{03:30}\n「……ラグナに似ているようだが」",
-  "en": "{03:30}\n\"...It looks like Laguna\""
+  "en": "{03:30}\n\"...It looks like Laguna.\""
  },
  {
   "id": 42,
@@ -222,22 +222,22 @@
  {
   "id": 44,
   "ja": "{03:30}\n「まあ……そうだな」",
-  "en": "{03:30}\n\"Well... sort of\""
+  "en": "{03:30}\n\"Well... sort of.\""
  },
  {
   "id": 45,
   "ja": "像を造る者\n「これは、ラグナ・レウァールという人の像です」",
-  "en": "Statue Maker\n\"This is a statue of a man, Laguna Loire\""
+  "en": "Statue Maker\n\"This is a statue of a man, Laguna Loire.\""
  },
  {
   "id": 46,
   "ja": "像を造る者\n「その昔、この人が村の近くで血まみれで倒れていたのを\n　ムンバが見つけてここに運び込んできたのです」",
-  "en": "Statue Maker\n\"Long ago, he lay near the village, all bloody,\n and Moomba found him and carried him in\""
+  "en": "Statue Maker\n\"Long ago, he lay near the village, all bloody,\n and Moomba found him and carried him in.\""
  },
  {
   "id": 47,
   "ja": "像を造る者\n「どうやら雪山で足を滑らせてガケから落ちたようでした。\n　傷が治るまで私達が世話をしました」",
-  "en": "Statue Maker\n\"He slipped on the snowy mountain, it seems,\n and fell off a cliff. We tended him till he healed\""
+  "en": "Statue Maker\n\"He slipped on the snowy mountain, it seems,\n and fell off a cliff. We tended him to health.\""
  },
  {
   "id": 48,
@@ -247,17 +247,17 @@
  {
   "id": 49,
   "ja": "像を造る者\n「久しくこの像にふれる方がいなかったので\n　話を聞きに行っていただけるとありがたいのですが」\nああ、いいだろう\nそんな時間はない",
-  "en": "Statue Maker\n\"No one's cared about this statue in ages,\n so I'd be grateful if you'd go hear the story\"\nSure, why not\nNo time for that"
+  "en": "Statue Maker\n\"No one's cared about this statue in ages,\n so I'd be grateful if you'd go hear the story.\"\nSure, why not\nNo time for that"
  },
  {
   "id": 50,
   "ja": "像を造る者\n「おー貴方は外の人間なのに心がお広い」",
-  "en": "Statue Maker\n\"Oh, an outsider, yet with such a big heart\""
+  "en": "Statue Maker\n\"Oh, an outsider, yet with such a big heart.\""
  },
  {
   "id": 51,
   "ja": "像を造る者\n「門番の『ムンバ』には言っておきます。\n　よろしくお願いします」",
-  "en": "Statue Maker\n\"I'll tell 'Moomba' the gatekeeper.\n Thank you very much\""
+  "en": "Statue Maker\n\"I'll tell 'Moomba' the gatekeeper.\n Thank you very much.\""
  },
  {
   "id": 52,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "像を造る者\n「飼う？……と言うか\n　我々の象徴にして、数ある最終形態の一つです」",
-  "en": "Statue Maker\n\"Pets?... Rather, they're\n our symbol, and one of our many final forms\""
+  "en": "Statue Maker\n\"Pets?... Rather, they're\n our symbol, and one of our many final forms.\""
  },
  {
   "id": 54,
@@ -277,17 +277,17 @@
  {
   "id": 55,
   "ja": "像を造る者\n「知らないんですか？我々シュミ族は、\n　ある時期になると変身するのですが、ただひとり長老に\n　なれる者以外は、心に反映して姿が変わるのです」",
-  "en": "Statue Maker\n\"You didn't know? We of the Shumi tribe\n transform at a set age, and save for the one\n who can be Elder, our forms mirror our hearts\""
+  "en": "Statue Maker\n\"You didn't know? We of the Shumi tribe\n transform at a set age, and save for the one\n who can be Elder, our forms mirror the heart.\""
  },
  {
   "id": 56,
   "ja": "像を造る者\n「誇り高き種族の長になれなかった場合\n　大抵は、各々の『創作熱』が『紅い髪』に反映されて\n　ムンバに変わる事が多いですね」",
-  "en": "Statue Maker\n\"If one can't lead our proud race,\n one's 'creative fire' shows in 'flame-red hair',\n and most change into Moomba\""
+  "en": "Statue Maker\n\"If one can't lead our proud race,\n one's 'creative fire' shows in 'flame-red hair',\n and most change into Moomba.\""
  },
  {
   "id": 57,
   "ja": "像を造る者\n「やだなあ、常識ですよお」",
-  "en": "Statue Maker\n\"Oh come on, that's common knowledge\""
+  "en": "Statue Maker\n\"Oh come on, that's common knowledge.\""
  },
  {
   "id": 58,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "像を造る者\n「確かに{06:22}『長老』{06:27}になれるほうが\n　素晴らしいですけども」",
-  "en": "Statue Maker\n\"Sure, those who can become {06:22}'Elder'{06:27}\n are wonderful, but\""
+  "en": "Statue Maker\n\"Sure, those who can become {06:22}'Elder'{06:27}\n are wonderful, but.\""
  },
  {
   "id": 66,
@@ -362,17 +362,17 @@
  {
   "id": 72,
   "ja": "像を造る者\n「やっぱし……\n　外界のお人は、思いを無下にするのが得意」",
-  "en": "Statue Maker\n\"Just as I thought...\n Outside folk are good at trampling on feelings\""
+  "en": "Statue Maker\n\"Just as I thought...\n Outside folk are good at trampling feelings.\""
  },
  {
   "id": 73,
   "ja": "像を造る者\n「教わったとーりだ」",
-  "en": "Statue Maker\n\"Just like I was taaaught\""
+  "en": "Statue Maker\n\"Just like I was taaaught.\""
  },
  {
   "id": 74,
   "ja": "像を造る者\n「長老の件\n　よろしくお願いいたします」",
-  "en": "Statue Maker\n\"About the Elder,\n I'm counting on you\""
+  "en": "Statue Maker\n\"About the Elder,\n I'm counting on you.\""
  },
  {
   "id": 75,
@@ -382,12 +382,12 @@
  {
   "id": 76,
   "ja": "像を造る者\n「大変名誉な事ですよ\n　なかなかもらえないものですから」",
-  "en": "Statue Maker\n\"It's a great honor, you know\n It's not something one gets easily\""
+  "en": "Statue Maker\n\"It's a great honor, you know.\n It's not something one gets easily.\""
  },
  {
   "id": 77,
   "ja": "像を造る者\n「わかりました！\n　お手伝いをお願いいたします」",
-  "en": "Statue Maker\n\"Understood!\n Please lend me a hand\""
+  "en": "Statue Maker\n\"Understood!\n Please lend me a hand.\""
  },
  {
   "id": 78,
@@ -412,47 +412,47 @@
  {
   "id": 82,
   "ja": "像を造る者\n「それでは、\n　『影石』『風石』『命石』『水石』『青石』の\n　五石を少量取ってきてください」",
-  "en": "Statue Maker\n\"Well then,\n 'Eclipse', 'Mistral', 'Life', 'Fount', 'Azure':\n please bring a little of these five Stones\""
+  "en": "Statue Maker\n\"Well then,\n 'Eclipse', 'Mistral', 'Life', 'Fount', 'Azure':\n please bring a little of these five Stones.\""
  },
  {
   "id": 83,
   "ja": "{03:30}\n「石の事なんか、わからないぞ」",
-  "en": "{03:30}\n\"I don't know anything about stones\""
+  "en": "{03:30}\n\"I don't know anything about stones.\""
  },
  {
   "id": 84,
   "ja": "像を造る者\n「石の名前が象徴しています。\n　何とかなりますよ。\n　気になるとこを調べて見て下さい」",
-  "en": "Statue Maker\n\"The stones' names are symbolic.\n You'll manage.\n Try checking places that catch your eye\""
+  "en": "Statue Maker\n\"The stones' names are symbolic.\n You'll manage.\n Try checking places that catch your eye.\""
  },
  {
   "id": 85,
   "ja": "像を造る者\n「どうしても駄目でしたら、村の入口に専門家がいるので\n　そちらに相談してみると良いかもしれません」",
-  "en": "Statue Maker\n\"If all else fails, an expert's at the gate,\n so it might be good to consult him\""
+  "en": "Statue Maker\n\"If all else fails, an expert's at the gate,\n so it might be good to consult him.\""
  },
  {
   "id": 86,
   "ja": "像を造る者\n「青・影・命・風・水　の、５つです」",
-  "en": "Statue Maker\n\"Azure, Eclipse, Life, Mistral, Fount  that's 5\""
+  "en": "Statue Maker\n\"Azure, Eclipse, Life, Mistral, Fount  that's 5.\""
  },
  {
   "id": 87,
   "ja": "像を造る者\n「あと、影・命・風・水　の、４つです」",
-  "en": "Statue Maker\n\"Left: Eclipse, Life, Mistral, Fount  that's 4\""
+  "en": "Statue Maker\n\"Left: Eclipse, Life, Mistral, Fount  that's 4.\""
  },
  {
   "id": 88,
   "ja": "像を造る者\n「あと、命・影・水　の、３つです」",
-  "en": "Statue Maker\n\"Left: Life, Eclipse, Fount  that's 3\""
+  "en": "Statue Maker\n\"Left: Life, Eclipse, Fount  that's 3.\""
  },
  {
   "id": 89,
   "ja": "像を造る者\n「あと、影・水　の、２つです」",
-  "en": "Statue Maker\n\"Left: Eclipse, Fount  that's 2\""
+  "en": "Statue Maker\n\"Left: Eclipse, Fount  that's 2.\""
  },
  {
   "id": 90,
   "ja": "像を造る者\n「あと、水　の、１つです」",
-  "en": "Statue Maker\n\"Left: Fount  that's 1\""
+  "en": "Statue Maker\n\"Left: Fount  that's 1.\""
  },
  {
   "id": 91,
@@ -517,22 +517,22 @@
  {
   "id": 103,
   "ja": "像を造る者\n「そうでした！！\n　持ってきてたんだっけ。\n　１個くりあー、あとよっつです」",
-  "en": "Statue Maker\n\"That's right!!\n I'd brought it with me.\n 1 cleeear, 4 left\""
+  "en": "Statue Maker\n\"That's right!!\n I'd brought it with me.\n 1 cleeear, 4 left.\""
  },
  {
   "id": 104,
   "ja": "像を造る者\n「まさしく『風石』\n　２個くりあー、あとみっつです」",
-  "en": "Statue Maker\n\"The 'Mistral Stone' indeed\n 2 cleeear, 3 left\""
+  "en": "Statue Maker\n\"The 'Mistral Stone' indeed\n 2 cleeear, 3 left.\""
  },
  {
   "id": 105,
   "ja": "像を造る者\n「まさしく『影石』\n　４個くりあー、あとひとつです」",
-  "en": "Statue Maker\n\"The 'Eclipse Stone' indeed\n 4 cleeear, 1 left\""
+  "en": "Statue Maker\n\"The 'Eclipse Stone' indeed\n 4 cleeear, 1 left.\""
  },
  {
   "id": 106,
   "ja": "像を造る者\n「まさしく『命石』\n　３個くりあー、あとふたつです」",
-  "en": "Statue Maker\n\"The 'Life Stone' indeed\n 3 cleeear, 2 left\""
+  "en": "Statue Maker\n\"The 'Life Stone' indeed\n 3 cleeear, 2 left.\""
  },
  {
   "id": 107,
@@ -542,7 +542,7 @@
  {
   "id": 108,
   "ja": "像を造る者\n「あ～違いますね～\n　この石は我々が置いたものです」",
-  "en": "Statue Maker\n\"Ah~ that's not it~\n This stone is one we put here\""
+  "en": "Statue Maker\n\"Ah~ that's not it~\n This stone is one we put here.\""
  },
  {
   "id": 109,
@@ -552,12 +552,12 @@
  {
   "id": 110,
   "ja": "像を造る者\n「さあ、長老の所へ」",
-  "en": "Statue Maker\n\"Now, off to the Elder\""
+  "en": "Statue Maker\n\"Now, off to the Elder.\""
  },
  {
   "id": 111,
   "ja": "{03:30}\n「……いらないんだろ？その石」",
-  "en": "{03:30}\n\"...You don't need 'em, right? Those stones\""
+  "en": "{03:30}\n\"...You don't need 'em, right? Those stones.\""
  },
  {
   "id": 112,
@@ -632,17 +632,17 @@
  {
   "id": 126,
   "ja": "{03:30}\n「宿屋は必然的に行くから、置く必要はないわけか」",
-  "en": "{03:30}\n\"We'd hit the inn anyway, so no need for one\""
+  "en": "{03:30}\n\"We'd hit the inn anyway, so no need for one.\""
  },
  {
   "id": 127,
   "ja": "像を造る者\n「そうですね」",
-  "en": "Statue Maker\n\"That's right\""
+  "en": "Statue Maker\n\"That's right.\""
  },
  {
   "id": 128,
   "ja": "{03:30}\n「５つの石『青・風・命・影・水』……\n　上１文字を取っての　あ{06:21}お・{06:27}か{06:21}ぜ・{06:27}い{06:21}のち・{06:27}か{06:21}げ・{06:27}み{06:21}ず{06:27}\n　で、{06:22}あかいかみ{06:27}に　なぞっただけ……だな」",
-  "en": "{03:30}\n\"Five: 'Fount, Life, Azure, Mistral, Eclipse'...\n First letters:  F{06:21}ount {06:27}L{06:21}ife {06:27}A{06:21}zure {06:27}M{06:21}istral {06:27}E{06:21}clipse{06:27}\n and they just trace out  {06:22}FLAME{06:27}... right\""
+  "en": "{03:30}\n\"Five: 'Fount, Life, Azure, Mistral, Eclipse'...\n First letters:  F{06:21}ount {06:27}L{06:21}ife {06:27}A{06:21}zure {06:27}M{06:21}istral {06:27}E{06:21}clipse{06:27}\n and they just trace out  {06:22}FLAME{06:27}... right.\""
  },
  {
   "id": 129,
@@ -652,12 +652,12 @@
  {
   "id": 130,
   "ja": "像を造る者\n「そこまで見ぬいた方は初めてだなあ。\n　話もよく聞いてるし……さすがです」",
-  "en": "Statue Maker\n\"You're the first to see through it that far.\n And you listened well, too... impressive\""
+  "en": "Statue Maker\n\"You're the first to see through it that far.\n And you listened well, too... impressive.\""
  },
  {
   "id": 131,
   "ja": "像を造る者\n「……でもお手伝いは本当ですよお。\n　シュミ族を……この村を慕ってくださる{06:22}『心』{06:27}が\n　我々を奮起させ、この像を完成させるのですから」",
-  "en": "Statue Maker\n\"...But the help was real, you know.\n The {06:22}'hearts'{06:27} that love the Shumi... this village\n spur us on, and get this statue finished\""
+  "en": "Statue Maker\n\"...But the help was real, you know.\n The {06:22}'hearts'{06:27} that love the Shumi... this village\n spur us on, and get this statue finished.\""
  },
  {
   "id": 132,
@@ -667,22 +667,22 @@
  {
   "id": 133,
   "ja": "{03:30}\n「役に立てれば、それで十分だ」",
-  "en": "{03:30}\n\"If it helped, that's enough\""
+  "en": "{03:30}\n\"If it helped, that's enough.\""
  },
  {
   "id": 134,
   "ja": "ゼル\n「おう、いろいろ見れて楽しかったしな」",
-  "en": "Zell\n\"Yeah, it was fun seein' all kinds of stuff\""
+  "en": "Zell\n\"Yeah, it was fun seein' all kinds of stuff.\""
  },
  {
   "id": 135,
   "ja": "アーヴァイン\n「いいじゃない～\n　僕、こういう趣向は好きだよ」",
-  "en": "Irvine\n\"Ain't it nice~\n I like this kinda setup\""
+  "en": "Irvine\n\"Ain't it nice~\n I like this kinda setup.\""
  },
  {
   "id": 136,
   "ja": "{03:34}\n「うん、そうそう。楽しかった」",
-  "en": "{03:34}\n\"Yeah, exactly. It was fun\""
+  "en": "{03:34}\n\"Yeah, exactly. It was fun.\""
  },
  {
   "id": 137,
@@ -692,12 +692,12 @@
  {
   "id": 138,
   "ja": "セルフィ\n「う～やっぱりよくわかんないけど～\n　いいとこだよ、ここは」",
-  "en": "Selphie\n\"Ugh~ I still don't really get it~\n but it's a nice place, this\""
+  "en": "Selphie\n\"Ugh~ I still don't really get it~\n but it's a nice place, this.\""
  },
  {
   "id": 139,
   "ja": "像を造る者\n「そう言ってもらえて恐縮です。\n　……でも誰にでもしてる訳ではないですよ。\n　わかっていただきたい人に『だけ』です」",
-  "en": "Statue Maker\n\"I'm humbled to hear you say that.\n ...But we don't do this for just anyone.\n 'Only' for people we want to understand us\""
+  "en": "Statue Maker\n\"I'm humbled to hear you say that.\n ...But we don't do this for just anyone.\n 'Only' for people we want to understand us.\""
  },
  {
   "id": 140,
@@ -707,7 +707,7 @@
  {
   "id": 141,
   "ja": "像を造る者\n「予定より早く完成しそうだなあ。\n　なにしろ次期長老第一候補の実力者が\n　手伝ってくださるんですから」",
-  "en": "Statue Maker\n\"Looks like it'll be done ahead of schedule.\n After all, the top candidate for next Elder,\n a real talent, is helping out\""
+  "en": "Statue Maker\n\"Looks like it'll be done ahead of schedule.\n After all, the top candidate for next Elder,\n a real talent, is helping out.\""
  },
  {
   "id": 142,

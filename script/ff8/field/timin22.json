@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「けんがくりょ～\n　１０ギルいただきましゅ」",
-  "en": "\"Viewing fee~\n 10 Gil, pweathe\""
+  "en": "\"Viewing fee~\n 10 Gil, pweathe.\""
  },
  {
   "id": 3,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「けんがくりょ～……{09:60}\n　もう、いりまちぇん」",
-  "en": "\"Viewing fee~...{09:60}\n don't need it no mowe\""
+  "en": "\"Viewing fee~...{09:60}\n don't need it no mowe.\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "「わるいヤツらがちたとき\n　おそとにずっとかくれてたの」",
-  "en": "\"When da bad guys came,\n I hid outside da whole time\""
+  "en": "\"When da bad guys came,\n I hid outside da whole time.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「ネコ育つとボクらのごはん\n　へっていくのら……」{01}「でも……ネコはちらずに\n　ガツガツたべちゃうのら……{09:50}かなちぃ」",
-  "en": "\"When da cat gwows, our food\n gets wess and wess...\"{01}\"But... da cat doesn't know\n and just gobbles it up...{09:50} so sad\""
+  "en": "\"When da cat gwows, our food\n gets wess and wess...\"{01}\"But... da cat doesn't know\n and just gobbles it up...{09:50} so sad.\""
  },
  {
   "id": 12,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "{03:34}\n「あいつ……大丈夫かな」",
-  "en": "{03:34}\n\"I wonder... if he's okay\""
+  "en": "{03:34}\n\"I wonder... if he's okay.\""
  },
  {
   "id": 16,
@@ -97,32 +97,32 @@
  {
   "id": 19,
   "ja": "キスティス\n「まさか本気だとは\n　思わなかった」",
-  "en": "Quistis\n\"I never thought\n he meant it\""
+  "en": "Quistis\n\"I never thought\n he meant it.\""
  },
  {
   "id": 20,
   "ja": "（あいつはいつでも本気だろ？\n　それくらいわかれよな）",
-  "en": "(He always means it, doesn't he?\n You should know that much)"
+  "en": "(He always means it, doesn't he?\n You should know that much.)"
  },
  {
   "id": 21,
   "ja": "キスティス\n「サイファー、どうなるのかしら」",
-  "en": "Quistis\n\"I wonder what'll happen to Seifer\""
+  "en": "Quistis\n\"I wonder what'll happen to Seifer.\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「もう殺されている可能性もあるな」",
-  "en": "{03:30}\n\"There's a chance he's already been killed\""
+  "en": "{03:30}\n\"There's a chance he's already been killed.\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「そんなにあっさり言わないでよ。\n　なんか、あいつ……かわいそ」",
-  "en": "{03:34}\n\"Don't say it so casually.\n I feel kinda... sorry for him\""
+  "en": "{03:34}\n\"Don't say it so casually.\n I feel kinda... sorry for him.\""
  },
  {
   "id": 24,
   "ja": "（かわいそう？{09:60}\n　サイファー、怒り出すな）",
-  "en": "(Sorry for him?{09:60}\n Seifer would be furious)"
+  "en": "(Sorry for him?{09:60}\n Seifer would be furious.)"
  },
  {
   "id": 25,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "{03:30}\n「{0E:20}大統領と魔女は手を組んだ。\n　その大統領をサイファーは襲った」{01}「魔女にとってもサイファーは敵だ。\n　だからサイファーがあの後\n　始末されたとしても不思議じゃない」",
-  "en": "{03:30}\n\"The {0E:20} President and the Witch joined hands.\n And Seifer attacked that President\"{01}\"To the Witch, Seifer is an enemy too.\n So it wouldn't be strange if Seifer\n was disposed of after that\""
+  "en": "{03:30}\n\"The {0E:20} President and the Witch joined hands.\n And Seifer attacked that President.\"{01}\"To the Witch, Seifer is an enemy too.\n So it wouldn't be strange if Seifer\n was disposed of after that.\""
  },
  {
   "id": 29,
@@ -152,12 +152,12 @@
  {
   "id": 30,
   "ja": "{03:34}\n「生きてて欲しいって思うよ」",
-  "en": "{03:34}\n\"I want him to be alive\""
+  "en": "{03:34}\n\"I want him to be alive.\""
  },
  {
   "id": 31,
   "ja": "（思えばいいさ）",
-  "en": "(Want all you like)"
+  "en": "(Want all you like.)"
  },
  {
   "id": 32,
@@ -167,17 +167,17 @@
  {
   "id": 33,
   "ja": "{03:30}\n「期待しなければどんなことでも\n　受け入れられる……傷が浅くてすむ」",
-  "en": "{03:30}\n\"If you don't expect anything, you can\n accept whatever happens... it hurts less\""
+  "en": "{03:30}\n\"If you don't expect anything, you can\n accept whatever happens... it hurts less.\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「まあ、あんたが何を望んでも\n　俺には関係ないけどな」",
-  "en": "{03:30}\n\"Well, whatever you want,\n it's got nothing to do with me\""
+  "en": "{03:30}\n\"Well, whatever you want,\n it's got nothing to do with me.\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「……やさしくない」",
-  "en": "{03:34}\n\"...You're not nice\""
+  "en": "{03:34}\n\"...You're not nice.\""
  },
  {
   "id": 36,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "「{0E:20}兵たちの引き上げだよ。\n　常駐部隊以外は撤収したそうだ」",
-  "en": "\"The {0E:20} soldiers are pulling out.\n Word is all but the garrison have left\""
+  "en": "\"The {0E:20} soldiers are pulling out.\n Word is all but the garrison have left.\""
  },
  {
   "id": 40,
@@ -212,6 +212,6 @@
  {
   "id": 42,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

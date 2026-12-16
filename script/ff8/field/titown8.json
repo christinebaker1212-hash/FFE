@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "「まず、そこから出てる『ドール』行き\n　あと、パブの前から出ている『砂漠方面』行き」{01}「それと、ペット屋の近くの『バラム』行きと\n　ティンマニ前の『デリングシティ』行き」{01}「この４つが、ティンバー発の列車なのよ。\n　乗り継ぐ時は大移動しなきゃいけないから、大変よ」",
-  "en": "\"First, the one leaving from there for 'Dollet',\n then the one by the pub for the 'desert'\"{01}\"Then the one for 'Balamb' near the pet shop\n and the one for 'Deling City' by TimMania\"{01}\"These 4 are the trains out of Timber.\n Transferring means a big trek, so it's tough\""
+  "en": "\"First, the one leaving from there for 'Dollet',\n then the one by the pub for the 'desert'\"{01}\"Then the one for 'Balamb' near the pet shop\n and the one for 'Deling City' by TimMania.\"{01}\"These 4 are the trains out of Timber.\n Transferring means a big trek, so it's tough.\""
  },
  {
   "id": 3,
   "ja": "「背後に立って\n　大声たてたりしないでよ」{01}「前に一度、びっくりさせられて\n　ほんと、列車に引かれかけたんだから」{01}「でも、その時に、かっこいいお兄さんが\n　さっと手を掴んで助けてくれたの……」{01}「名前は……確か……\n　……レウォールさんって言ったっけ」",
-  "en": "\"Don't stand behind me\n and shout, okay\"{01}\"Once someone startled me, and\n I really almost got hit by a train\"{01}\"But then, a cool young man\n grabbed my hand and saved me...\"{01}\"His name was... I think...\n ...Mr. Rewall, he said\""
+  "en": "\"Don't stand behind me\n and shout, okay?\"{01}\"Once someone startled me, and\n I really almost got hit by a train.\"{01}\"But then, a cool young man\n grabbed my hand and saved me...\"{01}\"His name was... I think...\n ...Mr. Rewall, he said.\""
  },
  {
   "id": 4,
   "ja": "「はぁ……{09:50}実は、その人が理想の人なんだけど\n　でも、ガルバディアの制服着てたから……」{01}「私にとっては、お父さんを殺した敵国の人なのよね……\n　あぁ、まるで、ロミオとジュリエット……{09:30}つらいわ」",
-  "en": "\"Sigh...{09:50} actually, he's my ideal man,\n but he was wearing a Galbadian uniform...\"{01}\"He's from the enemy land that killed my dad...\n oh, like Romeo and Juliet...{09:30} it hurts\""
+  "en": "\"Sigh...{09:50} actually, he's my ideal man,\n but he was wearing a Galbadian uniform...\"{01}\"He's from the enemy land that killed my dad...\n oh, like Romeo and Juliet...{09:30} it hurts.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「この列車は{06:25}【学園東】{06:27}経由\n　{0E:23}方面行き」{01}「最終列車です\n　お乗りの方はお急ぎ下さい」",
-  "en": "\"This train is bound for {0E:23}\n via {06:25}[Garden East]{06:27}\"{01}\"This is the last train.\n Passengers, please hurry\""
+  "en": "\"This train is bound for {0E:23}\n via {06:25}[Garden East]{06:27}\"{01}\"This is the last train.\n Passengers, please hurry.\""
  },
  {
   "id": 8,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "キスティス\n「ええ、そうよ。\n　物覚えのいい班長で助かるわ」",
-  "en": "Quistis\n\"Yes, that's right.\n A leader with a good memory, how helpful\""
+  "en": "Quistis\n\"Yes, that's right.\n A leader with a good memory, how helpful.\""
  },
  {
   "id": 11,
   "ja": "「このホームには{06:25}【学園東】{06:27}経由\n　{06:25}【{0E:23}方面】{06:27}行き列車がまいります」{01}「お乗りの方は列車到着時まで\n　その場でお待ち下さい」",
-  "en": "\"The train bound for {06:25}[{0E:23}]{06:27} via\n {06:25}[Garden East]{06:27} arrives at this platform\"{01}\"Passengers, please wait\n here until it arrives\""
+  "en": "\"The train bound for {06:25}[{0E:23}]{06:27} via\n {06:25}[Garden East]{06:27} arrives at this platform.\"{01}\"Passengers, please wait\n here until it arrives.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「お金の足りない方は、ご乗車できません」",
-  "en": "\"Passengers short on money can't board\""
+  "en": "\"Passengers short on money can't board.\""
  },
  {
   "id": 14,
@@ -82,42 +82,42 @@
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことバラムのルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Balamb's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Balamb's\n and play a ga~me.\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことガルバディアのルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Galbadia's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Galbadia's\n and play a ga~me.\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことトラビアのルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Trabia's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Trabia's\n and play a ga~me.\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことセントラのルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Centra's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Centra's\n and play a ga~me.\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことドールのルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Dollet's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Dollet's\n and play a ga~me.\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and F.H.'s\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and F.H.'s\n and play a ga~me.\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　ここと宇宙のルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Space's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Space's\n and play a ga~me.\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことエスタのルールをまぜて\n　ゲームやろ～よ」",
-  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Esta's\n and play a ga~me\""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Esta's\n and play a ga~me.\""
  },
  {
   "id": 24,
@@ -207,6 +207,6 @@
  {
   "id": 41,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

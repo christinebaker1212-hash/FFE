@@ -17,32 +17,32 @@
  {
   "id": 3,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": "(This is no time to be riding it)"
+  "en": "(This is no time to be riding it.)"
  },
  {
   "id": 4,
   "ja": "「大統領のセレモニーを見ようと\n　{0E:20}国内の各都市から\n　人が続々と押し寄せているよ」",
-  "en": "\"People are pouring in from cities\n all over {0E:20} to see\n the President's ceremony\""
+  "en": "\"People are pouring in from cities\n all over {0E:20} to see\n the President's ceremony.\""
  },
  {
   "id": 5,
   "ja": "「ホテルも宿泊客でいっぱいだよ」",
-  "en": "\"The hotels are full of guests too\""
+  "en": "\"The hotels are full of guests too.\""
  },
  {
   "id": 6,
   "ja": "「いやぁ～\n　フィッシャーマンズ・ホライズン\n　から来たんだけど、やっぱり\n　都会はすごいねぇ」",
-  "en": "\"Whew~\n I came from Fisherman's Horizon,\n but the big city sure is\n something else\""
+  "en": "\"Whew~\n I came from Fisherman's Horizon,\n but the big city sure is\n something else.\""
  },
  {
   "id": 7,
   "ja": "「わたしの知ってるカードゲームは\n　フィッシャーマンズルールだけど」",
-  "en": "\"The card game I know\n is Fisherman's rules\""
+  "en": "\"The card game I know\n is Fisherman's rules.\""
  },
  {
   "id": 8,
   "ja": "「魔女と{0E:20}が手をむすぶって\n　なんだか恐いんだか心強いんだか」",
-  "en": "\"The Witch and {0E:20} joining hands,\n is it scary or reassuring, I dunno\""
+  "en": "\"The Witch and {0E:20} joining hands,\n is it scary or reassuring, I dunno.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「新しい時代がやってくるのよね。\n　私たち女が世の中にどんどん\n　進出していく時代が」",
-  "en": "\"A new age is coming.\n An age where we women advance\n further and further into the world\""
+  "en": "\"A new age is coming.\n An age where we women advance\n further and further into the world.\""
  },
  {
   "id": 12,
@@ -72,42 +72,42 @@
  {
   "id": 14,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Balamb rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Balamb rules\n and play a game.\""
  },
  {
   "id": 15,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Galbadia rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Galbadia rules\n and play a game.\""
  },
  {
   "id": 16,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Trabia rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Trabia rules\n and play a game.\""
  },
  {
   "id": 17,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Centra rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Centra rules\n and play a game.\""
  },
  {
   "id": 18,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Dollet rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Dollet rules\n and play a game.\""
  },
  {
   "id": 19,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and F.H. rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and F.H. rules\n and play a game.\""
  },
  {
   "id": 20,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．と宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Space rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Space rules\n and play a game.\""
  },
  {
   "id": 21,
   "ja": "「私の故郷にはないルールを\n　知っているみたいだね。\n　Ｆ．Ｈ．とエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Esta rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in my hometown.\n Let's mix the F.H. and Esta rules\n and play a game.\""
  },
  {
   "id": 22,
@@ -197,17 +197,17 @@
  {
   "id": 39,
   "ja": "「バスが到着するまで\n　お待ちください」",
-  "en": "\"Please wait until\n the bus arrives\""
+  "en": "\"Please wait until\n the bus arrives.\""
  },
  {
   "id": 40,
   "ja": "「{06:25}【ショッピングモール】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n the {06:25}[Shopping Mall]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n the {06:25}[Shopping Mall]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 41,
   "ja": "「{06:25}【デリングシティ駅前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n {06:25}[Deling City Station]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n {06:25}[Deling City Station]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 42,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "「ひでえな、こりゃ」",
-  "en": "\"Man, this is awful\""
+  "en": "\"Man, this is awful.\""
  },
  {
   "id": 46,
@@ -257,12 +257,12 @@
  {
   "id": 51,
   "ja": "「イデアさまはこの国の未来を\n　約束してくれた。\n　わたしみたいな虫けら女の未来も」",
-  "en": "\"Lady Edea has promised\n this country's future.\n Even the future of a worthless woman like me\""
+  "en": "\"Lady Edea has promised\n this country's future.\n Even the future of a worthless woman like me.\""
  },
  {
   "id": 52,
   "ja": "「こんな醜い私にも\n　イデアさまの御加護があるのです」",
-  "en": "\"Even one as ugly as I\n has Lady Edea's divine protection\""
+  "en": "\"Even one as ugly as I\n has Lady Edea's divine protection.\""
  },
  {
   "id": 53,
@@ -272,37 +272,37 @@
  {
   "id": 54,
   "ja": "「デリング大統領？\n　ああ、外面はいいが\n　やな奴だったね」",
-  "en": "\"President Deling?\n Ah, he put on a good face,\n but he was a nasty one\""
+  "en": "\"President Deling?\n Ah, he put on a good face,\n but he was a nasty one.\""
  },
  {
   "id": 55,
   "ja": "「あのパレードを見た瞬間に何がが\n　からだをはしったね。\n　もうこの人についていくしかないって」",
-  "en": "\"The moment I saw that parade, somethign\n shot through my body.\n Nothing to do but follow this person\""
+  "en": "\"The moment I saw that parade, somethign\n shot through my body.\n Nothing to do but follow this person.\""
  },
  {
   "id": 56,
   "ja": "「これからは女の時代よ。\n　だらしない男に変わって、\n　女が世界をうごかすんだわ」",
-  "en": "\"From now on it's the age of women.\n In place of sloppy men,\n women will run the world\""
+  "en": "\"From now on it's the age of women.\n In place of sloppy men,\n women will run the world.\""
  },
  {
   "id": 57,
   "ja": "「魔女イデアの言葉は本当さ。\n　現実は優しくない」{01}「食われないためには、毒を持つしかない。\n　魔女という美しく恐ろしい猛毒をね」",
-  "en": "\"Witch Edea's words are true.\n Reality isn't kind\"{01}\"Not to be eaten, you must become poison.\n That beautiful, terrible poison, the Witch\""
+  "en": "\"Witch Edea's words are true.\n Reality isn't kind.\"{01}\"Not to be eaten, you must become poison.\n That beautiful, terrible poison, the Witch.\""
  },
  {
   "id": 58,
   "ja": "「悪い夢を見ていたみたい。\n　だれかが何とかしてくれるだろうって」",
-  "en": "\"It's like I was having a bad dream.\n That someone would take care of things\""
+  "en": "\"It's like I was having a bad dream.\n That someone would take care of things.\""
  },
  {
   "id": 59,
   "ja": "「そんな心のすきまをつかれたのね\n　だから魔女なのよ」",
-  "en": "\"She exploited that gap in our hearts.\n That's why she's a Witch\""
+  "en": "\"She exploited that gap in our hearts.\n That's why she's a Witch.\""
  },
  {
   "id": 60,
   "ja": "「ぼくたちは何か悪夢を見ていたのか…\n　何か行く先の不安がこみあげてくるよ」",
-  "en": "\"Were we having some kind of nightmare...\n Some anxiety about what lies ahead wells up\""
+  "en": "\"Were we having some kind of nightmare...\n Some anxiety about what lies ahead wells up.\""
  },
  {
   "id": 61,
@@ -322,11 +322,11 @@
  {
   "id": 64,
   "ja": "「はたしてこのままでいいのか？\n　わたしゃわからなくなってきたよ」",
-  "en": "\"Is it really okay like this?\n I'm not so sure anymore\""
+  "en": "\"Is it really okay like this?\n I'm not so sure anymore.\""
  },
  {
   "id": 65,
   "ja": "「デリングだろうが、魔女だろうが、\n　結局はなんにも変わらないのさ」",
-  "en": "\"Deling or Witch,\n in the end nothing changes\""
+  "en": "\"Deling or Witch,\n in the end nothing changes.\""
  }
 ]

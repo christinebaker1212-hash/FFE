@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": "\"Dummy\""
+  "en": "\"Dummy.\""
  },
  {
   "id": 1,
   "ja": "オダイン博士\n「おまえたちでおじゃるか。\n　わくわくするでおじゃるな」",
-  "en": "Dr. Odine\n\"So it is thee, forsooth.\n How thrilling, forsooth\""
+  "en": "Dr. Odine\n\"So it is thee, forsooth.\n How thrilling, forsooth.\""
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "オダイン博士\n「ひさしぶりなのでおじゃるよ。\n　ルナティック・パンドラ」",
-  "en": "Dr. Odine\n\"It has been a long time, forsooth.\n Lunatic Pandora\""
+  "en": "Dr. Odine\n\"It has been a long time, forsooth.\n Lunatic Pandora.\""
  },
  {
   "id": 4,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "オダイン博士\n「ほほっ！　オダインの話をききたいでおじゃるか？\n　それはうれしいでおじゃる話すでおじゃる」",
-  "en": "Dr. Odine\n\"Oho! Wouldst hear Odine's tale, forsooth?\n How delightful, I shall tell it, forsooth\""
+  "en": "Dr. Odine\n\"Oho! Wouldst hear Odine's tale, forsooth?\n How delightful, I shall tell it, forsooth.\""
  },
  {
   "id": 7,
   "ja": "オダイン博士\n「発掘されて、しばらくは、パンドラの研究を\n　していたのでおじゃる」",
-  "en": "Dr. Odine\n\"After it was excavated, for a time\n we did research on Pandora, forsooth\""
+  "en": "Dr. Odine\n\"After it was excavated, for a time\n we did research on Pandora, forsooth.\""
  },
  {
   "id": 8,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "ゼル\n「そんなんじゃなっくってよ」",
-  "en": "Zell\n\"That ain't what I mean\""
+  "en": "Zell\n\"That ain't what I mean.\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「いったい、なんなんだよ、どうなるんだよ」",
-  "en": "Zell\n\"What the heck is it, what's gonna happen\""
+  "en": "Zell\n\"What the heck is it, what's gonna happen.\""
  },
  {
   "id": 13,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "ゼル\n「ただ、簡単でいいからな」",
-  "en": "Zell\n\"Just keep it simple\""
+  "en": "Zell\n\"Just keep it simple.\""
  },
  {
   "id": 17,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "オダイン博士\n「残念でおじゃる」",
-  "en": "Dr. Odine\n\"How regrettable, forsooth\""
+  "en": "Dr. Odine\n\"How regrettable, forsooth.\""
  },
  {
   "id": 19,
   "ja": "オダイン博士\n「ふむ、大変といえば大変な事でおじゃるな」{01}「中に乗り込んで、止めてみるでおじゃるか？\n　ならば、これをみるでおじゃる」",
-  "en": "Dr. Odine\n\"Hmm, a serious matter it is, if serious it be\"{01}\"Wouldst thou board it and try to stop it?\n Then look at this, forsooth\""
+  "en": "Dr. Odine\n\"Hmm, a serious matter it is, if serious it be.\"{01}\"Wouldst thou board it and try to stop it?\n Then look at this, forsooth.\""
  },
  {
   "id": 20,
   "ja": "オダイン博士\n「と、いうわけでおじゃる。\n　これを渡しておくでおじゃる。\n　外に出たら、{05:27}でみるでおじゃる」",
-  "en": "Dr. Odine\n\"And that is how it is, forsooth.\n I shall give thee this, forsooth.\n Once outside, look at it with {05:27}, forsooth\""
+  "en": "Dr. Odine\n\"And that is how it is, forsooth.\n I shall give thee this, forsooth.\n Once outside, look at it with {05:27}, forsooth.\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "オダイン博士\n「問題なのは、ガルバディアではないでおじゃる」",
-  "en": "Dr. Odine\n\"The problem is not Galbadia, forsooth\""
+  "en": "Dr. Odine\n\"The problem is not Galbadia, forsooth.\""
  },
  {
   "id": 25,
@@ -132,32 +132,32 @@
  {
   "id": 26,
   "ja": "「もう一度教えてくれ」\nアタックポイント１\nアタックポイント２\nアタックポイント３\nルナティック・パンドラのこと\nなんでもない",
-  "en": "\"Tell me again\"\nAttack Point 1\nAttack Point 2\nAttack Point 3\nAbout Lunatic Pandora\nNothing"
+  "en": "\"Tell me again.\"\nAttack Point 1\nAttack Point 2\nAttack Point 3\nAbout Lunatic Pandora\nNothing"
  },
  {
   "id": 27,
   "ja": "オダイン博士\n「街の真ん中でおじゃる。\n　時間は残り１５分～１２分のあいだでおじゃる」",
-  "en": "Dr. Odine\n\"The middle of the city, forsooth.\n Only between 15 and 12 minutes left, forsooth\""
+  "en": "Dr. Odine\n\"The middle of the city, forsooth.\n Between 15 and 12 minutes remain, forsooth.\""
  },
  {
   "id": 28,
   "ja": "オダイン博士\n「ＲＩＧＨＴＳＩＤＥの立体交差の近くとだけ\n　わかっておるが……{01}　自分で探すでおじゃる、うろうろすれば\n　多分、遭遇できるでおじゃる。\n　時間は残り１０分～５分のあいだでおじゃる」",
-  "en": "Dr. Odine\n\"It is only known to be near the RIGHTSIDE\n overpass...{01} Find it thyself; if thou wanderest,\n thou wilt likely encounter it, forsooth.\n Only between 10 and 5 minutes left, forsooth\""
+  "en": "Dr. Odine\n\"It is only known to be near the RIGHTSIDE\n overpass...{01} Find it thyself; if thou wanderest,\n thou wilt likely encounter it, forsooth.\n Only between 10 and 5 minutes left, forsooth.\""
  },
  {
   "id": 29,
   "ja": "オダイン博士\n「ショッピングモールを官邸方面に、\n　向ったあたりでおじゃる。\n　時間はさいごの３分のあいだでおじゃる」",
-  "en": "Dr. Odine\n\"The shopping mall, around the part\n heading toward the Palace, forsooth.\n Only during the final 3 minutes, forsooth\""
+  "en": "Dr. Odine\n\"The shopping mall, around the part\n heading toward the Palace, forsooth.\n Only during the final 3 minutes, forsooth.\""
  },
  {
   "id": 30,
   "ja": "オダイン博士\n「聞く気になったでおじゃるか？\n　何年かに一度、月からモンスターが\n　降ってくるのは、知っているでおじゃろう？」{01}「知らないでおじゃるか？\n　パンドラはそれに作用するのでおじゃる」",
-  "en": "Dr. Odine\n\"Art thou ready to listen, forsooth?\n Thou knowest that once every few years,\n monsters fall from the moon, forsooth?\"{01}\"Thou knowest not, forsooth?\n Pandora acts upon that, forsooth\""
+  "en": "Dr. Odine\n\"Art thou ready to listen, forsooth?\n Thou knowest that once every few years,\n monsters fall from the moon, forsooth?\"{01}\"Thou knowest not, forsooth?\n Pandora acts upon that, forsooth.\""
  },
  {
   "id": 31,
   "ja": "オダイン博士\n「ガルバディアよりも\n　実は、そっちの方が問題でおじゃるな」{01}「ティアーズポイントにルナティック・パンドラ……\n　作用は最大限になるでおじゃろ」",
-  "en": "Dr. Odine\n\"In truth, that is more of a problem\n than Galbadia, forsooth\"{01}\"Lunatic Pandora at Tears' Point...\n the effect would be at its greatest, forsooth\""
+  "en": "Dr. Odine\n\"In truth, that is more of a problem\n than Galbadia, forsooth.\"{01}\"Lunatic Pandora at Tears' Point...\n the effect would be at its greatest, forsooth.\""
  },
  {
   "id": 32,
@@ -167,32 +167,32 @@
  {
   "id": 33,
   "ja": "オダインの助手\n「博士は必要な時に必要な事を\n　話してくださらない」",
-  "en": "Odine's Assistant\n\"The Doctor won't tell us what we need\n to know when we need to know it\""
+  "en": "Odine's Assistant\n\"The Doctor won't tell us what we need\n to know when we need to know it.\""
  },
  {
   "id": 34,
   "ja": "オダイン博士の助手\n「思ったより、大変な事らしいのです」",
-  "en": "Dr. Odine's Assistant\n\"It seems to be more serious than we thought\""
+  "en": "Dr. Odine's Assistant\n\"It seems to be more serious than we thought.\""
  },
  {
   "id": 35,
   "ja": "オダイン博士の助手\n「どうも、博士は周りが大変な時に\n　一番うれしそうですよ……\n　困ったものです」",
-  "en": "Dr. Odine's Assistant\n\"Somehow the Doctor seems happiest\n when everything around him is in chaos...\n It's a real problem\""
+  "en": "Dr. Odine's Assistant\n\"Somehow the Doctor seems happiest\n when everything around him is in chaos...\n It's a real problem.\""
  },
  {
   "id": 36,
   "ja": "オダイン博士の助手\n「いま、博士は大統領官邸に行っています」",
-  "en": "Dr. Odine's Assistant\n\"The Doctor's gone to the Presidential Palace\""
+  "en": "Dr. Odine's Assistant\n\"The Doctor went to the Presidential Palace.\""
  },
  {
   "id": 37,
   "ja": "オダイン博士\n「モンスター？{09:50}ここにはおらんよ」{01}「なかなかうれしい状況になってきたでおじゃる。\n　研究のテーマがふえたでおじゃる」",
-  "en": "Dr. Odine\n\"Monsters?{09:50} Not here, there aren't\"{01}\"Quite a delightful situation this is becoming.\n My research topics have increased, forsooth\""
+  "en": "Dr. Odine\n\"Monsters?{09:50} Not here, there aren't.\"{01}\"Quite a delightful situation this is becoming.\n My research topics have increased, forsooth.\""
  },
  {
   "id": 38,
   "ja": "オダイン博士\n「ふむ、おもしろいでおじゃる」",
-  "en": "Dr. Odine\n\"Hmm, how interesting, forsooth\""
+  "en": "Dr. Odine\n\"Hmm, how interesting, forsooth.\""
  },
  {
   "id": 39,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "オダイン博士\n「あれが、攻撃してくる事はないでおじゃる。\n　それに、この街が目的では無いはずでおじゃる」",
-  "en": "Dr. Odine\n\"That thing will not attack, forsooth.\n Nor can this city be its target, forsooth\""
+  "en": "Dr. Odine\n\"That thing will not attack, forsooth.\n Nor can this city be its target, forsooth.\""
  },
  {
   "id": 43,
@@ -237,42 +237,42 @@
  {
   "id": 47,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、バラムのルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Balamb rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Balamb rules\n with ours and play, forsooth.\""
  },
  {
   "id": 48,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、ガルバディアのルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Galbadia rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Galbadia rules\n with ours and play, forsooth.\""
  },
  {
   "id": 49,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、トラビアのルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Trabia rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Trabia rules\n with ours and play, forsooth.\""
  },
  {
   "id": 50,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、セントラのルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Centra rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Centra rules\n with ours and play, forsooth.\""
  },
  {
   "id": 51,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、ドールのルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Dollet rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Dollet rules\n with ours and play, forsooth.\""
  },
  {
   "id": 52,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、Ｆ．Ｈ．ルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the F.H. rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the F.H. rules\n with ours and play, forsooth.\""
  },
  {
   "id": 53,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、宇宙ルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Space rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Space rules\n with ours and play, forsooth.\""
  },
  {
   "id": 54,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと、エスタルールをまぜて\n　ゲームするでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Esta rules\n with ours and play, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n We shall mix in the Esta rules\n with ours and play, forsooth.\""
  },
  {
   "id": 55,

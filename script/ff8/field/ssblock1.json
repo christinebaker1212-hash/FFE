@@ -147,27 +147,27 @@
  {
   "id": 29,
   "ja": "解凍作業員\n「はい、急速解凍。\n　ちょっとカユイけどガマンガマン」",
-  "en": "Thawing Technician\n\"Okay, rapid thaw.\n It itches a bit, but hang in there\""
+  "en": "Thawing Technician\n\"Okay, rapid thaw.\n It itches a bit, but hang in there.\""
  },
  {
   "id": 30,
   "ja": "解凍作業員\n「はい、終わり～」",
-  "en": "Thawing Technician\n\"Okay, all do~ne\""
+  "en": "Thawing Technician\n\"Okay, all do~ne.\""
  },
  {
   "id": 31,
   "ja": "「回転リングユニット部分にロック」",
-  "en": "\"Locking to rotating ring unit\""
+  "en": "\"Locking to rotating ring unit.\""
  },
  {
   "id": 32,
   "ja": "「ロック完了。人工重力発生」",
-  "en": "\"Lock complete.  Artificial gravity on\""
+  "en": "\"Lock complete.  Artificial gravity on.\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n「{0E:21}大使からの紹介状です」",
-  "en": "{03:30}\n\"A letter of introduction from the {0E:21} envoy\""
+  "en": "{03:30}\n\"A letter of introduction from the {0E:21} envoy.\""
  },
  {
   "id": 34,
@@ -182,11 +182,11 @@
  {
   "id": 36,
   "ja": "ピエット\n「事情はわかった。\n　まず彼女を医務室へ。\n　話はそれからにしよう」",
-  "en": "Piet\n\"I understand the situation.\n First, take her to the infirmary.\n We'll talk after that\""
+  "en": "Piet\n\"I understand the situation.\n First, take her to the infirmary.\n We'll talk after that.\""
  },
  {
   "id": 37,
   "ja": "ピエット\n「ついてきたまえ」",
-  "en": "Piet\n\"Follow me\""
+  "en": "Piet\n\"Follow me.\""
  }
 ]

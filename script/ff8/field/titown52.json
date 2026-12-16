@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "「あんたたちの働きっぷり、見させてもらったよ。\n　なかなか、やるもんだね」{01}「もう少し若い時は……\n　あたしもすぐに熱くなったもんだけどね」{01}「ハタチをすぎたら、ちょっと落ちついたよ。\n　ねぇ、ボーブ？」",
-  "en": "\"I saw how you all handled yourselves.\n Not bad at all\"{01}\"When I was a bit younger...\n I used to get fired up in a flash too\"{01}\"Once I passed 20, I calmed down a little.\n Right, Bobe?\""
+  "en": "\"I saw how you all handled yourselves.\n Not bad at all.\"{01}\"When I was a bit younger...\n I used to get fired up in a flash too.\"{01}\"Once I passed 20, I calmed down a little.\n Right, Bobe?\""
  },
  {
   "id": 3,
   "ja": "「あぁ、パミドール。\n　ま～るくなった君は、素敵だよ」{01}「もちろん、よくボクを殴り倒してた君も\n　ボクには十分、魅力的だったさ」",
-  "en": "\"Ah, Pamidor.\n You're lovely now that you've mellowed out\"{01}\"Of course, you knocking me flat all the time\n was plenty charming to me too\""
+  "en": "\"Ah, Pamidor.\n You're lovely now that you've mellowed out.\"{01}\"Of course, you knocking me flat all the time\n was plenty charming to me too.\""
  },
  {
   "id": 4,
   "ja": "「デートしてるのかって？\n　そう見えるかい……？」{01}「これでも、街の平和を守るため\n　日々努力してるんだよ」",
-  "en": "\"Are we on a date, you ask?\n Does it look that way...?\"{01}\"Believe it or not, we work every day\n to protect the peace of this town\""
+  "en": "\"Are we on a date, you ask?\n Does it look that way...?\"{01}\"Believe it or not, we work every day\n to protect the peace of this town.\""
  },
  {
   "id": 5,
@@ -42,32 +42,32 @@
  {
   "id": 8,
   "ja": "「極秘情報その１……\n　『とことん飲みたい時は{06:25}【アフローラ・パブ】{06:27}で』」{01}「『アフローラ』はオーロラという意味らしいわ。\n　オーロラの幻が見えるほど、飲みまくれということよ」",
-  "en": "\"Top secret info, part 1...\n 'To drink all out, the {06:25}[Aphrora Pub]{06:27}'\"{01}\"'Aphrora' seems to mean aurora.\n Drink till you see the aurora's phantom lights\""
+  "en": "\"Top secret info, part 1...\n 'To drink all out, the {06:25}[Aphrora Pub]{06:27}'\"{01}\"'Aphrora' seems to mean aurora.\n Drink till you see phantom aurora lights.\""
  },
  {
   "id": 9,
   "ja": "「……あら、あなたたち未成年？\n　じゃぁ{06:25}【パブ】{06:27}の情報は無意味だったわね」{01}（なんだかワタシ……{06:25}【パブ】{06:27}のまわし者みたいだわ……\n　ツケをチャラにしてもらったからじゃないのよ、断じて！）",
-  "en": "\"...Oh, you're minors?\n Then the {06:25}[pub]{06:27} info was pointless\"{01}(I sound kinda like... a shill for the {06:25}[pub]{06:27}...\n Not 'cause they wiped my tab, I swear!)"
+  "en": "\"...Oh, you're minors?\n Then the {06:25}[pub]{06:27} info was pointless.\"{01}(I sound kinda like... a shill for the {06:25}[pub]{06:27}...\n Not 'cause they wiped my tab, I swear!)"
  },
  {
   "id": 10,
   "ja": "「極秘情報その２……\n　『{06:25}【放送局】{06:27}の外はレーザーがビカビカ』」{01}「あの光に当たるとどうなるのかと\n　いつもワタシは心配で、夜も眠れないわ」",
-  "en": "\"Top secret info, part 2...\n 'Lasers flash outside the {06:25}[TV Station]{06:27}'\"{01}\"I always worry what'd happen\n if that light hit me, I can't sleep at night\""
+  "en": "\"Top secret info, part 2...\n 'Lasers flash outside the {06:25}[TV Station]{06:27}'\"{01}\"I always worry what'd happen\n if that light hit me, I can't sleep at night.\""
  },
  {
   "id": 11,
   "ja": "「{06:25}【放送局】{06:27}がどこにあるか……？\n　……それは……ひ・み・つ」{01}（ワタシが知らないなんていったら……\n　お師匠のワッツ様の名前に傷がつくわ……）",
-  "en": "\"Where's the {06:25}[TV Station]{06:27}...?\n ...That's... a se-cret\"{01}(If I said I didn't know...\n it'd tarnish the name of my master, Watts...)"
+  "en": "\"Where's the {06:25}[TV Station]{06:27}...?\n ...That's... a se-cret.\"{01}(If I said I didn't know...\n it'd tarnish the name of my master, Watts...)"
  },
  {
   "id": 12,
   "ja": "「極秘情報その３……\n　『{0E:24}の名の由来は森』」{01}「もともと、深い森に囲まれた街だったのよ。\n　それは、とても静かな……美しい森だった」",
-  "en": "\"Top secret info, part 3...\n '{0E:24}'s name comes from the forest'\"{01}\"It was a town surrounded by deep forest.\n A very quiet... beautiful forest\""
+  "en": "\"Top secret info, part 3...\n '{0E:24}'s name comes from the forest'\"{01}\"It was a town surrounded by deep forest.\n A very quiet... beautiful forest.\""
  },
  {
   "id": 13,
   "ja": "「美しい森は、{0E:20}の侵略の時に……\n　その多くを失った……{09:50}『自由』という名とともに」{01}「ごめんなさい……少し{09:50}……いいえ、かなり\n　あなたたちにとっては、つまらない情報かもね」",
-  "en": "\"The beautiful forest, during the {0E:20} invasion...\n lost much...{09:50} along with the name 'freedom'\"{01}\"I'm sorry... maybe this was a little{09:50}... no, very\n boring info for you all\""
+  "en": "\"The beautiful forest, during the {0E:20} invasion...\n lost much...{09:50} along with the name 'freedom'\"{01}\"I'm sorry... maybe this was a little{09:50}... no, very\n boring info for you all.\""
  },
  {
   "id": 14,
@@ -87,37 +87,37 @@
  {
   "id": 17,
   "ja": "ゾーン\n「{06:25}【学園東】{06:27}行き列車に乗るんだろ？\n　でも、パスは手に入らないぞ」",
-  "en": "Zone\n\"You're taking the {06:25}[Garden East]{06:27} train, right?\n But you can't get passes\""
+  "en": "Zone\n\"You're taking the {06:25}[Garden East]{06:27} train, right?\n But you can't get passes.\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「しっぱ～い」",
-  "en": "Selphie\n\"Fai~led\""
+  "en": "Selphie\n\"Fai~led.\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「無理矢理にでも乗り込むさ」",
-  "en": "{03:30}\n\"We'll board by force if we have to\""
+  "en": "{03:30}\n\"We'll board by force if we have to.\""
  },
  {
   "id": 20,
   "ja": "ゾーン\n「そんなことしなくていい。\n　騒ぎは起こすな」",
-  "en": "Zone\n\"No need for that.\n Don't start a ruckus\""
+  "en": "Zone\n\"No need for that.\n Don't start a ruckus.\""
  },
  {
   "id": 21,
   "ja": "ゾーン\n「へへん！\n　ゲットしといたぞ、みんなのパス」",
-  "en": "Zone\n\"Heh heh!\n I got everybody's passes\""
+  "en": "Zone\n\"Heh heh!\n I got everybody's passes.\""
  },
  {
   "id": 22,
   "ja": "ゾーン\n「ほら、これだ」",
-  "en": "Zone\n\"Here, these\""
+  "en": "Zone\n\"Here, these.\""
  },
  {
   "id": 23,
   "ja": "ゾーン\n「ＳｅｅＤは３枚だな。\n　班長さんに渡すよ」",
-  "en": "Zone\n\"3 for SeeD, right.\n I'll give 'em to the squad leader\""
+  "en": "Zone\n\"3 for SeeD, right.\n I'll give 'em to the squad leader.\""
  },
  {
   "id": 24,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "ゾーン\n「最後の１枚はあんたのぶん」",
-  "en": "Zone\n\"The last one's yours\""
+  "en": "Zone\n\"The last one's yours.\""
  },
  {
   "id": 26,
@@ -147,32 +147,32 @@
  {
   "id": 29,
   "ja": "ゾーン\n「イテテテテ、早く行けよ！\n　列車が出発するぞ」",
-  "en": "Zone\n\"Ow ow ow ow, hurry up and go!\n The train's leaving\""
+  "en": "Zone\n\"Ow ow ow ow, hurry up and go!\n The train's leaving.\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「ありがとう」",
-  "en": "Quistis\n\"Thank you\""
+  "en": "Quistis\n\"Thank you.\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「……ゾーン。{09:60}\n　また会うんだからね」{01}「ちゃんと、生きてないとダメだからね。\n　一緒に{0E:24}独立させるんだから」",
-  "en": "{03:34}\n\"...Zone.{09:60}\n We'll meet again, okay\"{01}\"You've got to stay alive, okay.\n We're freeing {0E:24} together\""
+  "en": "{03:34}\n\"...Zone.{09:60}\n We'll meet again, okay?\"{01}\"You've got to stay alive, okay.\n We're freeing {0E:24} together.\""
  },
  {
   "id": 32,
   "ja": "ゾーン\n「わかってるって。\n　便所にでも隠れてるさ」{01}「早く行けよ」",
-  "en": "Zone\n\"I know, I know.\n I'll hide in the bathroom or somethin'\"{01}\"Hurry up and go\""
+  "en": "Zone\n\"I know, I know.\n I'll hide in the bathroom or somethin'\"{01}\"Hurry up and go.\""
  },
  {
   "id": 33,
   "ja": "ゾーン\n「イテテテ……{03:34}をよろしくな。\n　っつうか、彼女に何かあったら\n　許さないからな」",
-  "en": "Zone\n\"Ow ow ow... take care of {03:34}.\n Or rather, if anything happens to her,\n I won't forgive you\""
+  "en": "Zone\n\"Ow ow ow... take care of {03:34}.\n Or rather, if anything happens to her,\n I won't forgive you.\""
  },
  {
   "id": 34,
   "ja": "「カード勝負……やりたいね」\nはい\nいいえ",
-  "en": "\"A card match... I'd like that\"\nYes\nNo"
+  "en": "\"A card match... I'd like that.\"\nYes\nNo"
  },
  {
   "id": 35,
@@ -302,6 +302,6 @@
  {
   "id": 60,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

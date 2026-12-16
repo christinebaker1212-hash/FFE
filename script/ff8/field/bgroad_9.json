@@ -7,27 +7,27 @@
  {
   "id": 1,
   "ja": "ゼル\n「お！\n　いたいた」",
-  "en": "Zell\n\"Oh!\n There you are\""
+  "en": "Zell\n\"Oh!\n There you are.\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「まったく、どこ行ってたんだよ\n　探しちまったぜ」",
-  "en": "Zell\n\"Jeez, where'd you go?\n I was looking all over\""
+  "en": "Zell\n\"Jeez, where'd you go?\n I was looking all over.\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「オレたち、はれてＳｅｅＤになったじゃねぇか\n　んでもって、部屋がナント個室に\n　うつったってわけよ」",
-  "en": "Zell\n\"We're officially SeeD now, right.\n And so, our rooms got moved to,\n get this, private rooms\""
+  "en": "Zell\n\"We're officially SeeD now, right.\n And so, our rooms got moved to,\n get this, private rooms.\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「お前の部屋は、いままでいたところの\n　ちょうど反対の場所だとさ」",
-  "en": "Zell\n\"Your room's right on the opposite\n side from where you were before\""
+  "en": "Zell\n\"Your room's right on the opposite\n side from where you were before.\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「それを伝えてくれって言われて\n　ずっと、捜してたわけ」",
-  "en": "Zell\n\"I was told to pass that on,\n so I've been looking all this time\""
+  "en": "Zell\n\"I was told to pass that on,\n so I've been looking all this time.\""
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{03:34}\n「無視するかなあ」",
-  "en": "{03:34}\n\"Will he ignore me, I wonder\""
+  "en": "{03:34}\n\"Will he ignore me, I wonder.\""
  },
  {
   "id": 9,
@@ -52,22 +52,22 @@
  {
   "id": 10,
   "ja": "（どうだか）",
-  "en": "(Who knows)"
+  "en": "(Who knows?)"
  },
  {
   "id": 11,
   "ja": "{03:34}\n「あ、ゆううつそうな顔」",
-  "en": "{03:34}\n\"Oh, what a gloomy face\""
+  "en": "{03:34}\n\"Oh, what a gloomy face.\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「悪かったな、って言わないで」{01}「それ言われると\n　会話、続かないんだもん」",
-  "en": "{03:34}\n\"Don't say 'Well, excuse me'\"{01}\"When you say that,\n the conversation just dies\""
+  "en": "{03:34}\n\"Don't say 'Well, excuse me'\"{01}\"When you say that,\n the conversation just dies.\""
  },
  {
   "id": 13,
   "ja": "（……悪かったな）",
-  "en": "(...Well, excuse me)"
+  "en": "(...Well, excuse me.)"
  },
  {
   "id": 14,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "（……そんな気分）\n（……じゃない）\n（じゃない……けど）",
-  "en": "(...In the mood for that)\n(...I'm not)\n(I'm not... but)"
+  "en": "(...In the mood for that.)\n(...I'm not)\n(I'm not... but)"
  },
  {
   "id": 16,
   "ja": "{03:30}\n「そんな気分じゃないんだ」",
-  "en": "{03:30}\n\"I'm not in the mood\""
+  "en": "{03:30}\n\"I'm not in the mood.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "{03:30}\n「あんたには関係ない」",
-  "en": "{03:30}\n\"None of your business\""
+  "en": "{03:30}\n\"None of your business.\""
  },
  {
   "id": 19,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "{03:34}\n「お出かけ気分になれないの\n　わかるよ」{01}「{03:30}、とっても重い命令を\n　受けたんだもんね」",
-  "en": "{03:34}\n\"I get that you're not in\n the mood for going out\"{01}\"{03:30}, you got\n a really heavy order, after all\""
+  "en": "{03:34}\n\"I get that you're not in\n the mood for going out.\"{01}\"{03:30}, you got\n a really heavy order, after all.\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「でもね、わたし、みんなの代表として\n　{03:30}とお話ししたいの」",
-  "en": "{03:34}\n\"But you know, I want to talk to\n {03:30} as everyone's representative\""
+  "en": "{03:34}\n\"But you know, I want to talk to\n {03:30} as everyone's representative.\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "{03:34}\n「キスティス、セルフィ、ゼル\n　アーヴァインに、わたし」",
-  "en": "{03:34}\n\"Quistis, Selphie, Zell,\n Irvine, and me\""
+  "en": "{03:34}\n\"Quistis, Selphie, Zell,\n Irvine, and me.\""
  },
  {
   "id": 24,
@@ -142,12 +142,12 @@
  {
   "id": 28,
   "ja": "{03:30}\n「……悪いな、俺は行かない」",
-  "en": "{03:30}\n\"...Sorry, I'm not going\""
+  "en": "{03:30}\n\"...Sorry, I'm not going.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「じゃ、私、ずっ～と\n　{03:30}につきまとっちゃお」",
-  "en": "{03:34}\n\"Then I'll follow {03:30}\n arou~nd forever\""
+  "en": "{03:34}\n\"Then I'll follow {03:30}\n arou~nd forever.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{03:34}\n「{03:30}、ぜ～んぜん\n　気にしなくていいからね」",
-  "en": "{03:34}\n\"{03:30}, don't mi~nd\n me at all, okay\""
+  "en": "{03:34}\n\"{03:30}, don't mi~nd\n me at all, okay?\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{03:30}\n「……許してくれ」",
-  "en": "{03:30}\n\"...Spare me\""
+  "en": "{03:30}\n\"...Spare me.\""
  },
  {
   "id": 34,
@@ -177,6 +177,6 @@
  {
   "id": 35,
   "ja": "{03:30}\n「……行くか」",
-  "en": "{03:30}\n\"...Let's go\""
+  "en": "{03:30}\n\"...Let's go.\""
  }
 ]

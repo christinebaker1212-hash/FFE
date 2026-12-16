@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": "\"Dummy\""
+  "en": "\"Dummy.\""
  },
  {
   "id": 1,
@@ -22,22 +22,22 @@
  {
   "id": 4,
   "ja": "大統領補佐官\n「ああ、君たちかね、今、わたしは\n　交代で休憩をとっているのだよ」",
-  "en": "Presidential Aide\n\"Ah, it's you. I'm presently\n taking my turn on break\""
+  "en": "Presidential Aide\n\"Ah, it's you. I'm presently\n taking my turn on break.\""
  },
  {
   "id": 5,
   "ja": "「大統領がお留守だと、大変ですわね」",
-  "en": "\"It's so hard with the President away\""
+  "en": "\"It's so hard with the President away.\""
  },
  {
   "id": 6,
   "ja": "大統領補佐官\n「ああ、君たちかね、困ったものだな」{01}「どうやら、こちらの方からやって来るらしい」",
-  "en": "Presidential Aide\n\"Ah, it's you. This is quite a problem\"{01}\"It seems to be heading this way\""
+  "en": "Presidential Aide\n\"Ah, it's you. This is quite a problem.\"{01}\"It seems to be heading this way.\""
  },
  {
   "id": 7,
   "ja": "大統領秘書\n「大統領がお留守の、こんなときに」",
-  "en": "Presidential Secretary\n\"At a time like this, with the President away\""
+  "en": "Presidential Secretary\n\"At a time like this, with the President away.\""
  },
  {
   "id": 8,

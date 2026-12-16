@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:34}\n「{03:30}……あんなこと言われて\n　わたしまで、なんか悔しいよ」",
-  "en": "{03:34}\n\"{03:30}... being told that,\n even I feel kind of frustrated\""
+  "en": "{03:34}\n\"{03:30}... being told that,\n even I feel kind of frustrated.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "キスティス\n「……悔しいわね」",
-  "en": "Quistis\n\"...How frustrating\""
+  "en": "Quistis\n\"...How frustrating.\""
  },
  {
   "id": 7,
@@ -57,17 +57,17 @@
  {
   "id": 11,
   "ja": "ドープ駅長\n「大丈夫、話せばわかる。\n　私はデリング大統領とは知り合いなのだ」",
-  "en": "Stationmaster Dope\n\"It's all right, they'll understand if we talk.\n I'm acquainted with President Deling\""
+  "en": "Stationmaster Dope\n\"It's all right, they'll understand if we talk.\n I'm acquainted with President Deling.\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「デリング大統領、死にました」{01}「{0E:20}は魔女が支配する国に\n　なっています」",
-  "en": "{03:30}\n\"President Deling is dead\"{01}\"{0E:20} has become a country\n ruled by the Witch\""
+  "en": "{03:30}\n\"President Deling is dead.\"{01}\"{0E:20} has become a country\n ruled by the Witch.\""
  },
  {
   "id": 13,
   "ja": "フロー\n「大丈夫よ、魔女だって\n　きっと理解しあえるわ」",
-  "en": "Flo\n\"It's all right, even with a Witch\n I'm sure we can understand each other\""
+  "en": "Flo\n\"It's all right, even with a Witch\n I'm sure we can understand each other.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "（……知るか、そんなこと。\n　俺は自慢じゃないが何も知らない）",
-  "en": "(...How should I know.\n Not to brag, but I know nothing)"
+  "en": "(...How should I know.\n Not to brag, but I know nothing.)"
  },
  {
   "id": 16,
@@ -92,6 +92,6 @@
  {
   "id": 18,
   "ja": "「{06:25}【駅】{06:27}のほうにきたんだよ。\n　すっごい武装をしてた」",
-  "en": "\"They came toward the {06:25}[Station]{06:27}.\n They were super heavily armed\""
+  "en": "\"They came toward the {06:25}[Station]{06:27}.\n They were super heavily armed.\""
  }
 ]

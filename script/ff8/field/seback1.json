@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゾーン\n「俺たちは、みんながティンバーを出てすぐ\n　ガルバディア兵に追われているところを\n　この船に拾ってもらったんだ」",
-  "en": "Zone\n\"Right after you all left Timber,\n we got chased by Galbadian soldiers,\n and this ship picked us up\""
+  "en": "Zone\n\"Right after you all left Timber,\n we got chased by Galbadian soldiers,\n and this ship picked us up.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "（……変わってないな）",
-  "en": "(...They haven't changed)"
+  "en": "(...They haven't changed.)"
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{03:30}\n「……{09:50}魔女だったイデアと、俺たちは戦った」{01}「その戦いの後から、ずっと意識がない……{09:50}\n　今もガーデンで眠っている」{01}「どうしてそうなったのか……わからない」{01}「俺たちはクライアントを……{03:34}を……{09:30}\n　守れなかった……{09:50}すまない……」",
-  "en": "{03:30}\n\"...{09:50}We fought Edea, who was a Witch\"{01}\"Since that fight, she hasn't woken...{09:50}\n She's still asleep at Garden now\"{01}\"Why it happened... I don't know\"{01}\"Our client... {03:34}...{09:30}\n we couldn't protect her...{09:50} I'm sorry...\""
+  "en": "{03:30}\n\"...{09:50}We fought Edea, who was a Witch.\"{01}\"Since that fight, she hasn't woken...{09:50}\n She's still asleep at Garden now.\"{01}\"Why it happened... I don't know.\"{01}\"Our client... {03:34}...{09:30}\n we couldn't protect her...{09:50} I'm sorry...\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「俺たちが、この船にエルオーネをさがしに来たのは\n　ある人物より先に保護するのが目的だ……でも」{01}「エルオーネに{03:34}を会わせることができれば……\n　うまくいけば……もしかしたら、{03:34}を……」",
-  "en": "{03:30}\n\"We came to this ship to look for Ellone,\n to protect her before a certain person... but\"{01}\"If we could have {03:34} meet Ellone...\n if it goes well... maybe, {03:34} could...\""
+  "en": "{03:30}\n\"We came to this ship to look for Ellone,\n to protect her before a certain person... but.\"{01}\"If we could have {03:34} meet Ellone...\n if it goes well... maybe, {03:34} could...\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゾーン\n「……わかった。\n　{03:30}……もう一度言っとくけど」{01}「今度こそ、{03:34}になにかあったら\n　その時は、許さないからな」",
-  "en": "Zone\n\"...Fine.\n {03:30}... I'll say it one more time\"{01}\"This time, if anything happens to {03:34},\n I won't forgive you, got it\""
+  "en": "Zone\n\"...Fine.\n {03:30}... I'll say it one more time.\"{01}\"This time, if anything happens to {03:34},\n I won't forgive you, got it.\""
  },
  {
   "id": 14,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "ワッツ\n「イデアって人がいなくなってから\n　この船には、大人が乗ってないみたいッス」{01}「オレたちと同じぐらいの年の子か\n　うんと小さい子が、ほとんどッス」",
-  "en": "Watts\n\"Since that Edea lady left,\n seems there's no adults on this ship, sir\"{01}\"It's mostly kids about our age,\n or real little ones, sir\""
+  "en": "Watts\n\"Since that Edea lady left,\n seems there's no adults on this ship, sir.\"{01}\"It's mostly kids about our age,\n or real little ones, sir.\""
  },
  {
   "id": 18,
   "ja": "ワッツ\n「みんな、両親がいない子ばっかりッス」{01}「オレもゾーンも、そうだったから\n　気持ちはよくわかるッス」{01}「でも、たまに寂しそうにしてる子を見ると\n　ちょっと、やるせないッス」",
-  "en": "Watts\n\"They're all kids with no parents, sir\"{01}\"Zone and me were the same,\n so I really get how they feel, sir\"{01}\"But when I see a kid looking lonely sometimes,\n it gets to me a little, sir\""
+  "en": "Watts\n\"They're all kids with no parents, sir.\"{01}\"Zone and me were the same,\n so I really get how they feel, sir.\"{01}\"But when I see a kid looking lonely sometimes,\n it gets to me a little, sir.\""
  },
  {
   "id": 19,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "ワッツ\n「あのキレイな人ッスね」",
-  "en": "Watts\n\"Oh, that pretty lady, sir\""
+  "en": "Watts\n\"Oh, that pretty lady, sir.\""
  },
  {
   "id": 21,
   "ja": "ワッツ\n「なんか、迎えが来て\n　船からおりったッス」",
-  "en": "Watts\n\"Somebody came to get her,\n and she gotted off the ship, sir\""
+  "en": "Watts\n\"Somebody came to get her,\n and she gotted off the ship, sir.\""
  },
  {
   "id": 22,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "ワッツ\n「なんだかにこにこして行ったッス」",
-  "en": "Watts\n\"She went off all smiles, sir\""
+  "en": "Watts\n\"She went off all smiles, sir.\""
  },
  {
   "id": 26,
@@ -137,27 +137,27 @@
  {
   "id": 27,
   "ja": "（わからない）",
-  "en": "(I don't get it)"
+  "en": "(I don't get it.)"
  },
  {
   "id": 28,
   "ja": "ワッツ\n「すごい、みんなに慕われてたッス」{01}「オレたちが、溺れそうになってるところを\n　見つけてくれたり……」{01}「初めて声かけてくれたりしたのも\n　エルオーネだったッス」",
-  "en": "Watts\n\"Everybody here adored her, sir\"{01}\"She was the one who found us\n when we were about to drown...\"{01}\"And the first one to ever talk to us\n was Ellone too, sir\""
+  "en": "Watts\n\"Everybody here adored her, sir.\"{01}\"She was the one who found us\n when we were about to drown...\"{01}\"And the first one to ever talk to us\n was Ellone too, sir.\""
  },
  {
   "id": 29,
   "ja": "ワッツ\n「ほんと、命の恩人ッス」{01}「船のみんなも、きっと……\n　一番、大切に思ってるッスよ」",
-  "en": "Watts\n\"Really, she saved our lives, sir\"{01}\"Everyone on the ship, I bet...\n holds her dearest of all, sir\""
+  "en": "Watts\n\"Really, she saved our lives, sir.\"{01}\"Everyone on the ship, I bet...\n holds her dearest of all, sir.\""
  },
  {
   "id": 30,
   "ja": "ワッツ\n「この船のリーダーなら\n　いつも、そこのキャビンにいるはずッス」",
-  "en": "Watts\n\"This ship's leader should\n always be in that cabin there, sir\""
+  "en": "Watts\n\"This ship's leader should\n always be in that cabin there, sir.\""
  },
  {
   "id": 31,
   "ja": "ワッツ\n「エルオーネのことになると\n　いつもより厳しいッスけど……」{01}「もともと、困っている人を\n　ほっておけない人だから\n　そんな悪い人じゃないッスよ」",
-  "en": "Watts\n\"When it comes to Ellone,\n he's stricter than usual, but...\"{01}\"He's the kind who can't just\n leave people in trouble alone,\n so he's not a bad guy, sir\""
+  "en": "Watts\n\"When it comes to Ellone,\n he's stricter than usual, but...\"{01}\"He's the kind who can't just\n leave people in trouble alone,\n so he's not a bad guy, sir.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "ワッツ\n「最近、あのガルバディアが……\n　巨大な石柱を海から拾ったって噂があるッス」{01}「何に使うのかは知らないッスけど\n　……きっと……{09:30}きっと\n　悪いことに使うに違いないッス！」",
-  "en": "Watts\n\"Lately there's a rumor that Galbadia...\n fished a giant stone pillar out of the sea, sir\"{01}\"I don't know what it's for, but\n ...surely...{09:30}surely\n it's gotta be for something evil, sir!\""
+  "en": "Watts\n\"Lately there's a rumor that Galbadia...\n fished a giant stone pillar out of the sea, sir.\"{01}\"I don't know what it's for, but\n ...surely...{09:30}surely\n it's gotta be for something evil, sir!\""
  },
  {
   "id": 34,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "「ぽ……っかぽか～{09:30}\n　ひなたぼっこだ～い好きなの」{01}「お日様にあたるだけで、元気になるって\n　ワッツお兄ちゃんが教えてくれたんだ～」",
-  "en": "\"Warm... and toasty~{09:30}\n I loooove sunbathing\"{01}\"Big brother Watts told me just being in\n the sun makes you strong and healthy~\""
+  "en": "\"Warm... and toasty~{09:30}\n I loooove sunbathing.\"{01}\"Big brother Watts told me just being in\n the sun makes you strong and healthy~\""
  },
  {
   "id": 38,
@@ -207,42 +207,42 @@
  {
   "id": 41,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとバラムのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Balamb rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Balamb rules, sir.\""
  },
  {
   "id": 42,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとガルバディアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Galbadia rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Galbadia rules, sir.\""
  },
  {
   "id": 43,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとトラビアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Trabia rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Trabia rules, sir.\""
  },
  {
   "id": 44,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとセントラのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Centra rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Centra rules, sir.\""
  },
  {
   "id": 45,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとドールのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Dollet rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Dollet rules, sir.\""
  },
  {
   "id": 46,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとＦ．Ｈ．のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and F.H. rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and F.H. rules, sir.\""
  },
  {
   "id": 47,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアと宇宙のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Space rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Space rules, sir.\""
  },
  {
   "id": 48,
   "ja": "「ＳｅｅＤさんは、オレの故郷にないルールを\n　知っているみたいッスね。\n　ガルバディアとエスタのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Esta rules, sir\""
+  "en": "\"Looks like Mr. SeeD knows rules\n not found in my hometown, sir.\n Let's try a game mixing\n Galbadia and Esta rules, sir.\""
  },
  {
   "id": 49,
@@ -332,6 +332,6 @@
  {
   "id": 66,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

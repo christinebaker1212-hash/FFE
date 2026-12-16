@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "『{0E:25}・ガーデンに引き続き\n　{0E:22}・ガーデンの攻撃を定時に行う。\n　各員、配置につけ』",
-  "en": "\"Following {0E:25} Garden,\n {0E:22} Garden will be attacked at the set time.\n All personnel, take your posts\""
+  "en": "\"Following {0E:25} Garden,\n {0E:22} Garden will be attacked at the set time.\n All personnel, take your posts.\""
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "アーヴァイン\n「定時ったってよう、\n　わからないもんなあ」",
-  "en": "Irvine\n\"Set time, they say,\n but we don't know it, huh\""
+  "en": "Irvine\n\"Set time, they say,\n but we don't know it, huh?\""
  },
  {
   "id": 4,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "キスティス\n「セルフィ、燃えてるわね」",
-  "en": "Quistis\n\"Selphie's fired up\""
+  "en": "Quistis\n\"Selphie's fired up.\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「お～、セルフィ、気に入ったぜ。\n　そ、ハデに行こうぜ」",
-  "en": "Irvine\n\"Ooh, Selphie, I like it.\n Yeah, let's go out with a bang\""
+  "en": "Irvine\n\"Ooh, Selphie, I like it.\n Yeah, let's go out with a bang.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ゼル\n「セルフィ、なんか過激だぜ」",
-  "en": "Zell\n\"Selphie's gettin' kinda extreme\""
+  "en": "Zell\n\"Selphie's gettin' kinda extreme.\""
  },
  {
   "id": 12,

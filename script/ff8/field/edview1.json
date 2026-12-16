@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「ぺこぺこ」",
-  "en": "\"Grumble grumble\""
+  "en": "\"Grumble grumble.\""
  },
  {
   "id": 2,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "「大丈夫だ……{09:30}彼も\n　『反アデル派』の仲間だ」{01}「研究所まわりの重要な情報は\n　オダイン博士の助手の彼から手に入る」",
-  "en": "\"It's okay...{09:30}he's\n one of us 'Anti-Adel' folks too\"{01}\"We get important info about the lab\n from him, Dr. Odine's assistant\""
+  "en": "\"It's okay...{09:30}he's\n one of us 'Anti-Adel' folks too.\"{01}\"We get important info about the lab\n from him, Dr. Odine's assistant.\""
  },
  {
   "id": 6,
   "ja": "博士の助手\n「新しい仲間ですか……？\n　歓迎しますよ、よろしく！」{01}「下で派手にやっていたようですが……{09:30}\n　まぁ……{09:30}この研究所を離れるには\n　ちょうど時期がよかったかもしれませんね」",
-  "en": "Doctor's Assistant\n\"A new comrade...?\n Welcome, pleased to meet you!\"{01}\"Seems you made quite a scene down there...{09:30}\n well...{09:30}it may have been just the right\n time to leave this lab\""
+  "en": "Doctor's Assistant\n\"A new comrade...?\n Welcome, pleased to meet you!\"{01}\"Seems you made quite a scene down there...{09:30}\n well...{09:30}it may have been just the right\n time to leave this lab.\""
  },
  {
   "id": 7,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "博士の助手\n「オダイン博士のほうですよ。\n　博士……また{09:30}やってくれました」",
-  "en": "Doctor's Assistant\n\"It's Dr. Odine.\n The Doctor...{09:30}has done it again\""
+  "en": "Doctor's Assistant\n\"It's Dr. Odine.\n The Doctor...{09:30}has done it again.\""
  },
  {
   "id": 9,
   "ja": "博士の助手\n「大～きいルナティック・パンドラより\n　ちっちゃな……ちっちゃなオモチャを見つけたらしいです」{01}「博士の興味は……どうやら、その……{09:30}\n　エルオーネという子供に移ったと思われます」",
-  "en": "Doctor's Assistant\n\"Seems he's found a tiny... tiny toy\n instead of the bi~g Lunatic Pandora\"{01}\"The Doctor's interest... it seems...{09:30}\n has moved to this child named Ellone\""
+  "en": "Doctor's Assistant\n\"Seems he's found a tiny... tiny toy\n instead of the bi~g Lunatic Pandora.\"{01}\"The Doctor's interest... it seems...{09:30}\n has moved to this child named Ellone.\""
  },
  {
   "id": 10,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "「ちょっと待ってくれよ！\n　助けるだけ助けておいて、それはないだろ？」",
-  "en": "\"Hold on a sec!\n You save us and then just leave? No way\""
+  "en": "\"Hold on a sec!\n You save us and then just leave? No way.\""
  },
  {
   "id": 19,
   "ja": "「そのエルオーネって娘さんを捜しているんですね？\n　だったら、いずれ仲間が必要になる時が来ますよ」{01}「エスタの国……いや、アデル相手に\n　あなたたち３人だけじゃ……つらいと思います」{01}「どうですか、ワタシたちにも協力させてくれませんか？\n　腕は無理ですが、知識と情報なら、いくらでも……」",
-  "en": "\"You're lookin' for this girl Ellone, right?\n Then the time'll come when you need allies\"{01}\"Against Esta... no, against Adel,\n just the 3 of you... it'll be tough\"{01}\"What do you say, will you let us help too?\n Not muscle, but knowledge and info, plenty...\""
+  "en": "\"You're lookin' for this girl Ellone, right?\n Then the time'll come when you need allies.\"{01}\"Against Esta... no, against Adel,\n just the 3 of you... it'll be tough.\"{01}\"What do you say, will you let us help too?\n Not muscle, but knowledge and info, plenty...\""
  },
  {
   "id": 20,
   "ja": "キロス\n「悪くない……相談だと思うが……{09:30}\n　私たちはエスタに対してあまりにも無知だ」{01}「この前のように……街中でつかまるのは\n　私は{09:30}二度とごめんだ……\n　きっとウォードだって、そう思っているさ」",
-  "en": "Kiros\n\"Not a bad... offer, I think...{09:30}\n We're far too ignorant about Esta\"{01}\"Getting caught in town like last time...\n I{09:30} never want that again...\n I'm sure Ward feels the same\""
+  "en": "Kiros\n\"Not a bad... offer, I think...{09:30}\n We're far too ignorant about Esta.\"{01}\"Getting caught in town like last time...\n I{09:30} never want that again...\n I'm sure Ward feels the same.\""
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "キロス\n「『ア・デ・ル』……だ」{01}「『いいかげん、１文字しか合わないのは\n　はずかしいからやめろ……』」{01}「と、ウォードが言いたそうにしている視線を\n　痛いほど感じないか、ラグナ君？」",
-  "en": "Kiros\n\"'A-D-E-L'...it is\"{01}\"'Getting only 1 letter right is getting\n embarrassing, so cut it out...'\"{01}\"Don't you feel Ward's gaze painfully,\n as if he wants to say that, Laguna?\""
+  "en": "Kiros\n\"'A-D-E-L'...it is.\"{01}\"'Getting only 1 letter right is getting\n embarrassing, so cut it out...'\"{01}\"Don't you feel Ward's gaze painfully,\n as if he wants to say that, Laguna?\""
  },
  {
   "id": 23,
@@ -142,22 +142,22 @@
  {
   "id": 28,
   "ja": "ラグナ\n「ん……？\n　あぁ、そんなところだ」",
-  "en": "Laguna\n\"Hm...?\n Ah, somethin' like that\""
+  "en": "Laguna\n\"Hm...?\n Ah, somethin' like that.\""
  },
  {
   "id": 29,
   "ja": "キロス\n「ラグナ君……」{01}「見栄を張るのは大人げないぞ……{09:30}\n　父と娘のような関係……と普通は言うな」",
-  "en": "Kiros\n\"Laguna...\"{01}\"Putting on airs is childish...{09:30}\n 'like father and daughter' is the usual term\""
+  "en": "Kiros\n\"Laguna...\"{01}\"Putting on airs is childish...{09:30}\n 'like father and daughter' is the usual term.\""
  },
  {
   "id": 30,
   "ja": "ラグナ\n「エルは、ちっちゃくても、立派な『れでぃ～』だ」{01}「『父と娘のような関係』などという\n　やぼったい名称で呼ぶと、彼女は怒るだろ？」{01}「だから『大事な彼女』というのは\n　見栄と言うより、恐怖におののいてって感じだ」",
-  "en": "Laguna\n\"Elle may be tiny, but she's a fine 'lay~dy'\"{01}\"If I used a clunky name like 'like\n father and daughter', she'd get mad, right?\"{01}\"So 'important girlfriend' ain't so much\n airs as me tremblin' in fear, sorta\""
+  "en": "Laguna\n\"Elle may be tiny, but she's a fine 'lay~dy'\"{01}\"If I used a clunky name like 'like\n father and daughter', she'd get mad, right?\"{01}\"So 'important girlfriend' ain't so much\n airs as me tremblin' in fear, sorta.\""
  },
  {
   "id": 31,
   "ja": "キロス\n「とても……{09:30}嘘クサいが……確かに\n　彼女を怒らせるのは、得策ではないのは事実だ」",
-  "en": "Kiros\n\"That's very...{09:30}fishy, but it's true that\n making her mad is not a wise move\""
+  "en": "Kiros\n\"That's very...{09:30}fishy, but it's true that\n making her mad is not a wise move.\""
  },
  {
   "id": 32,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "オダイン博士\n「エルオーネは、そこにいるでおじゃる」",
-  "en": "Dr. Odine\n\"Ellone is there, forsooth\""
+  "en": "Dr. Odine\n\"Ellone is there, forsooth.\""
  },
  {
   "id": 42,
@@ -217,12 +217,12 @@
  {
   "id": 43,
   "ja": "博士の助手\n「そこに行くには……ここを…………こう{09:30}\n　……そして……そこを……{09:30}こうです」",
-  "en": "Doctor's Assistant\n\"To get there... here...... like this,{09:30}\n ...and then... there...{09:30}like this\""
+  "en": "Doctor's Assistant\n\"To get there... here...... like this,{09:30}\n ...and then... there...{09:30}like this.\""
  },
  {
   "id": 44,
   "ja": "ラグナ\n「なるほど……{09:30}さっぱり、わからんな」",
-  "en": "Laguna\n\"I see...{09:30}I don't get it at all\""
+  "en": "Laguna\n\"I see...{09:30}I don't get it at all.\""
  },
  {
   "id": 45,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "博士の助手\n「すぐ合流しますが、その時まで\n　幸運を祈っています」{01}「皆さん、お気をつけて！」",
-  "en": "Doctor's Assistant\n\"We'll join you soon, but till then,\n we're wishing you luck\"{01}\"Everyone, take care!\""
+  "en": "Doctor's Assistant\n\"We'll join you soon, but till then,\n we're wishing you luck.\"{01}\"Everyone, take care!\""
  },
  {
   "id": 47,
@@ -242,6 +242,6 @@
  {
   "id": 48,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "アナウンサー\n「……スト、テスト……\n　テスト、テスト……テス」",
-  "en": "Announcer\n\"...st, test...\n Test, test... tes\""
+  "en": "Announcer\n\"...st, test...\n Test, test... tes.\""
  },
  {
   "id": 1,
@@ -22,21 +22,21 @@
  {
   "id": 4,
   "ja": "アナウンサー\n「申し訳ありません。\n　興奮のあまり我を忘れてしまいました」",
-  "en": "Announcer\n\"My apologies.\n I got carried away with excitement\""
+  "en": "Announcer\n\"My apologies.\n I got carried away with excitement.\""
  },
  {
   "id": 5,
   "ja": "アナウンサー\n「本日は{0E:20}の輝ける星\n　ビンザー・デリング終身大統領による\n　世界の皆様への報告を放送します」",
-  "en": "Announcer\n\"Today we broadcast a report to the world\n by {0E:20}'s shining star,\n President-for-Life Vinzer Deling\""
+  "en": "Announcer\n\"Today we broadcast a report to the world\n by {0E:20}'s shining star,\n President-for-Life Vinzer Deling.\""
  },
  {
   "id": 6,
   "ja": "アナウンサー\n「では、デリング終身大統領、{09:60}どうぞ」",
-  "en": "Announcer\n\"Now then, President-for-Life Deling,{09:60} please\""
+  "en": "Announcer\n\"Now then, President-for-Life Deling,{09:60} please.\""
  },
  {
   "id": 7,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

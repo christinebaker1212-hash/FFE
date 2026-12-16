@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "（……顔を……たたくな）",
-  "en": "(...Don't... slap my face)"
+  "en": "(...Don't... slap my face.)"
  },
  {
   "id": 2,
   "ja": "（……足に……さわるな）",
-  "en": "(...Don't... touch my legs)"
+  "en": "(...Don't... touch my legs.)"
  },
  {
   "id": 3,
   "ja": "（……眠らせろ）",
-  "en": "(...Let me sleep)"
+  "en": "(...Let me sleep.)"
  },
  {
   "id": 4,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "「ぺこぺこ」",
-  "en": "\"Grumble grumble\""
+  "en": "\"Grumble grumble.\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「なんだ？　わからない」",
-  "en": "{03:30}\n\"What?  I don't understand\""
+  "en": "{03:30}\n\"What?  I don't understand.\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "「ラグナ」",
-  "en": "\"Laguna\""
+  "en": "\"Laguna.\""
  },
  {
   "id": 15,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "（……俺は……しっかりしてる）",
-  "en": "(...I am... together)"
+  "en": "(...I am... together.)"
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "{03:30}\n「ひどい目にあった」",
-  "en": "{03:30}\n\"That was rough\""
+  "en": "{03:30}\n\"That was rough.\""
  },
  {
   "id": 23,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "キスティス\n「無事でなにより\n　さ、行きましょ」",
-  "en": "Quistis\n\"I'm glad you're safe.\n Now, let's go\""
+  "en": "Quistis\n\"I'm glad you're safe.\n Now, let's go.\""
  },
  {
   "id": 30,

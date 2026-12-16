@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "セルフィ\n「おっそいね～～～」",
-  "en": "Selphie\n\"He's so slo~~~w\""
+  "en": "Selphie\n\"He's so slo~~~w.\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「ずいぶん待たせるわね」",
-  "en": "Quistis\n\"He's keeping us waiting quite a while\""
+  "en": "Quistis\n\"He's keeping us waiting quite a while.\""
  },
  {
   "id": 6,
@@ -37,37 +37,37 @@
  {
   "id": 7,
   "ja": "{03:34}\n「もう……人を待たせても\n　なんとも思わないんだから」",
-  "en": "{03:34}\n\"Jeez... he doesn't think anything\n of keeping people waiting\""
+  "en": "{03:34}\n\"Jeez... he doesn't think anything\n of keeping people waiting.\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「ちょっともんく言ってくる」",
-  "en": "{03:34}\n\"I'm gonna go complain a little\""
+  "en": "{03:34}\n\"I'm gonna go complain a little.\""
  },
  {
   "id": 9,
   "ja": "（……めんどうなことに\n　ならないだろうな）",
-  "en": "(...This isn't going to\n turn into a hassle, is it)"
+  "en": "(...This isn't going to\n turn into a hassle, is it.)"
  },
  {
   "id": 10,
   "ja": "{03:30}\n「俺が行く」",
-  "en": "{03:30}\n\"I'll go\""
+  "en": "{03:30}\n\"I'll go.\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「あ、だいじょぶなの。\n　ここ、わたしんちだから」",
-  "en": "{03:34}\n\"Oh, it's okay.\n This is my house\""
+  "en": "{03:34}\n\"Oh, it's okay.\n This is my house.\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「みんなは待ってて」",
-  "en": "{03:34}\n\"You guys wait\""
+  "en": "{03:34}\n\"You guys wait.\""
  },
  {
   "id": 13,
   "ja": "{03:34}\n「あ、ちなみに\n　ここ、わたしんちだから」{01}「しんぱいしないで」",
-  "en": "{03:34}\n\"Oh, by the way,\n this is my house\"{01}\"Don't worry\""
+  "en": "{03:34}\n\"Oh, by the way,\n this is my house.\"{01}\"Don't worry.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "{03:34}\n「ね、わたしをおいてきぼりに\n　しないでね」",
-  "en": "{03:34}\n\"Hey, don't go off\n and leave me behind\""
+  "en": "{03:34}\n\"Hey, don't go off\n and leave me behind.\""
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "{03:30}\n「あんたとの契約は\n　まだ切れていない」{01}「今のは命令なんだな？」",
-  "en": "{03:30}\n\"Our contract with you\n hasn't ended yet\"{01}\"That was an order, right?\""
+  "en": "{03:30}\n\"Our contract with you\n hasn't ended yet.\"{01}\"That was an order, right?\""
  },
  {
   "id": 18,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "{03:34}\n「ん～、わかんない」",
-  "en": "{03:34}\n\"Hmm~, I dunno\""
+  "en": "{03:34}\n\"Hmm~, I dunno.\""
  },
  {
   "id": 22,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "カーウェイ大佐\n「アレは君たちのようにきたえられていない。\n　足手まといにならないとも限らん」{01}「彼女が作戦に参加しないことは\n　ここにいる全員のためでもある」",
-  "en": "Colonel Caraway\n\"That girl isn't trained like you are.\n There's no telling she won't be a burden\"{01}\"Her staying out of the operation\n is for the good of everyone here\""
+  "en": "Colonel Caraway\n\"That girl isn't trained like you are.\n There's no telling she won't be a burden.\"{01}\"Her staying out of the operation\n is for the good of everyone here.\""
  },
  {
   "id": 25,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "カーウェイ大佐\n「そう呼んでもらえなくなって\n　ずいぶんになる」",
-  "en": "Colonel Caraway\n\"It's been a long time\n since she's called me that\""
+  "en": "Colonel Caraway\n\"It's been a long time\n since she's called me that.\""
  },
  {
   "id": 27,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "カーウェイ大佐\n「そう……非常にまずい」",
-  "en": "Colonel Caraway\n\"Yes... very bad\""
+  "en": "Colonel Caraway\n\"Yes... very bad.\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「俺たちはＳｅｅＤです。\n　ＳｅｅＤのやり方で行動します」",
-  "en": "{03:30}\n\"We are SeeD.\n We act the SeeD way\""
+  "en": "{03:30}\n\"We are SeeD.\n We act the SeeD way.\""
  },
  {
   "id": 31,
@@ -172,11 +172,11 @@
  {
   "id": 34,
   "ja": "カーウェイ大佐\n「一時停戦だ」",
-  "en": "Colonel Caraway\n\"A temporary truce\""
+  "en": "Colonel Caraway\n\"A temporary truce.\""
  },
  {
   "id": 35,
   "ja": "カーウェイ大佐\n「計画の説明をしよう」",
-  "en": "Colonel Caraway\n\"Let me explain the plan\""
+  "en": "Colonel Caraway\n\"Let me explain the plan.\""
  }
 ]

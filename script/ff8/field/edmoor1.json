@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "警備兵\n「そこの細いのとデカい奴は……\n　ルナティックパンドラの中で働いてもらう」{01}「残ったおまえは、ここで手伝いだ！\n　他の奴も、早く仕事に戻れ！！」",
-  "en": "Guard\n\"The skinny one and the big one there...\n you'll work inside Lunatic Pandora\"{01}\"You, the one left, you'll help out here!\n The rest of you, get back to work, now!!\""
+  "en": "Guard\n\"The skinny one and the big one there...\n you'll work inside Lunatic Pandora.\"{01}\"You, the one left, you'll help out here!\n The rest of you, get back to work, now!!\""
  },
  {
   "id": 1,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "警備兵\n「ちょっと、来てくれ。\n　俺１人だと、デカい奴が手におえない」",
-  "en": "Guard\n\"Come here a sec.\n I can't handle the big one on my own\""
+  "en": "Guard\n\"Come here a sec.\n I can't handle the big one on my own.\""
  },
  {
   "id": 17,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "「ぺこぺこ」",
-  "en": "\"Grumble grumble\""
+  "en": "\"Grumble grumble.\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「だけどよ……そいつの体を心配する奴なんかは\n　あんたが初めてだよ」{01}「だいたい、こいつらムンバは\n　理由もなく、飯は半分、睡眠も半分……」{01}「そのくせ、俺たち人間より\n　キツい仕事させられてるのが普通だからな」",
-  "en": "\"But y'know... you're the first one\n ever to worry about his health\"{01}\"Generally these Moombas get half the grub\n and half the sleep, for no reason...\"{01}\"And still they're usually made\n to do harder work than us humans\""
+  "en": "\"But y'know... you're the first one\n ever to worry about his health.\"{01}\"Generally these Moombas get half the grub\n and half the sleep, for no reason...\"{01}\"And still they're usually made\n to do harder work than us humans.\""
  },
  {
   "id": 23,
@@ -142,12 +142,12 @@
  {
   "id": 28,
   "ja": "「オダイン博士……{09:30}\n　ここに俺たちがいる事、忘れてるよな……{09:30}絶対」{01}「だいたい、科学者ってもんは\n　自分の研究の事以外は見えてねえからな」",
-  "en": "\"Dr. Odine...{09:30}\n he forgot we're down here...{09:30}for sure\"{01}\"Generally, scientists can't see\n anything but their own research\""
+  "en": "\"Dr. Odine...{09:30}\n he forgot we're down here...{09:30}for sure.\"{01}\"Generally, scientists can't see\n anything but their own research.\""
  },
  {
   "id": 29,
   "ja": "ラグナ\n「ん……どした？\n　道具が足りねぇんだな？」{01}「オレが取ってきてやるよ。\n　ちょっと待ってろ」",
-  "en": "Laguna\n\"Hm... what's up?\n Not enough tools?\"{01}\"I'll go get 'em for ya.\n Wait a sec\""
+  "en": "Laguna\n\"Hm... what's up?\n Not enough tools?\"{01}\"I'll go get 'em for ya.\n Wait a sec.\""
  },
  {
   "id": 30,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "警備兵\n「そう……{09:30}エレベーターに一番近い、おまえだ」{01}「上の研究所にいる警備兵を呼んでこい！\n　緊急事態だと報告するんだ！！」",
-  "en": "Guard\n\"Yes...{09:30}you, the one nearest the elevator\"{01}\"Go get the guards in the lab upstairs!\n Report that it's an emergency!!\""
+  "en": "Guard\n\"Yes...{09:30}you, the one nearest the elevator.\"{01}\"Go get the guards in the lab upstairs!\n Report that it's an emergency!!\""
  },
  {
   "id": 33,
   "ja": "ラグナ\n「了解、了～解……と」",
-  "en": "Laguna\n\"Roger, ro~ger... and so\""
+  "en": "Laguna\n\"Roger, ro~ger... and so.\""
  },
  {
   "id": 34,
@@ -182,12 +182,12 @@
  {
   "id": 36,
   "ja": "ラグナ\n「じゃぁ、ちょっと行ってくるぜ」",
-  "en": "Laguna\n\"Well, I'll be right back\""
+  "en": "Laguna\n\"Well, I'll be right back.\""
  },
  {
   "id": 37,
   "ja": "ラグナ\n「あっ……{09:30}忘れるとこだったぜ！\n　ほ～ら、ちゃんと受け取れよ」",
-  "en": "Laguna\n\"Ah...{09:30}almost forgot!\n He~re, catch it proper now\""
+  "en": "Laguna\n\"Ah...{09:30}almost forgot!\n He~re, catch it proper now.\""
  },
  {
   "id": 38,
@@ -197,12 +197,12 @@
  {
   "id": 39,
   "ja": "ラグナ\n「ふぅ……あぶなかったな」{01}「ほんっと……よかった……{09:50}\n　ほ～んっ{09:50}……とに……よかった～～！！」",
-  "en": "Laguna\n\"Phew... that was close\"{01}\"Re~ally... thank goodness...{09:50}\n re~al{09:50}...ly... thank goodne~~ss!!\""
+  "en": "Laguna\n\"Phew... that was close.\"{01}\"Re~ally... thank goodness...{09:50}\n re~al{09:50}...ly... thank goodne~~ss!!\""
  },
  {
   "id": 40,
   "ja": "ラグナ\n「う……すまん」{01}「ほんっと……すまん……{09:50}\n　こんな情けない奴で{09:50}……\n　ほんと……すまねぇ～～！！」",
-  "en": "Laguna\n\"Ugh... sorry\"{01}\"Re~ally... sorry...{09:50}\n for bein' such a pathetic guy{09:50}...\n really... I'm so sorry~~!!\""
+  "en": "Laguna\n\"Ugh... sorry.\"{01}\"Re~ally... sorry...{09:50}\n for bein' such a pathetic guy{09:50}...\n really... I'm so sorry~~!!\""
  },
  {
   "id": 41,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "「はっはっはっ！\n　心配すんな、お化けじゃないって」{01}「いくら扱いは悪くても\n　危険度の高い仕事する時ぐらい\n　ワイヤーをつなぐから、大丈夫さ」",
-  "en": "\"Ha ha ha!\n Don't worry, I'm no ghost\"{01}\"However badly they treat us,\n they hook up a wire at least for\n high-risk work, so it's okay\""
+  "en": "\"Ha ha ha!\n Don't worry, I'm no ghost.\"{01}\"However badly they treat us,\n they hook up a wire at least for\n high-risk work, so it's okay.\""
  },
  {
   "id": 45,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "「あんたほんと……{09:30}良い奴だ。\n　今時めずらしいよ……ほんと」{01}「あんたなら、俺たちの計画……\n　引っ張っていってくれそうだ」",
-  "en": "\"You really are...{09:30}a good guy.\n That's rare these days... really\"{01}\"A guy like you... could lead\n our plan for us\""
+  "en": "\"You really are...{09:30}a good guy.\n That's rare these days... really.\"{01}\"A guy like you... could lead\n our plan for us.\""
  },
  {
   "id": 47,
@@ -242,17 +242,17 @@
  {
   "id": 48,
   "ja": "「そうだ。\n　今、エスタを支配しているアデル……{09:30}\n　奴のやり方に反感を持っているやつは多い」{01}「まだ、今は皆バラバラだ……{09:30}\n　だが、いつか力を合わせて\n　アデルを倒そうという計画があるんだ」",
-  "en": "\"That's right.\n Adel, who rules Esta now...{09:30}\n lots of people resent her ways\"{01}\"For now, everyone's scattered...{09:30}\n but someday we'll join forces...\n there's a plan to bring Adel down\""
+  "en": "\"That's right.\n Adel, who rules Esta now...{09:30}\n lots of people resent her ways.\"{01}\"For now, everyone's scattered...{09:30}\n but someday we'll join forces...\n there's a plan to bring Adel down.\""
  },
  {
   "id": 49,
   "ja": "「一国の主を倒すんだ。\n　しかも普通の人間じゃない。\n　魔女といわれる超人を相手に……だ」{01}「生半可な計画じゃ……\n　返り討ちにあうのは目に見えている。\n　だから、今がこらえどころなんだが……」",
-  "en": "\"We'd be bringing down a nation's ruler.\n And no ordinary human at that.\n We're up against a superhuman, a Witch\"{01}\"A half-baked plan...\n would obviously just get us cut down.\n So right now we've gotta hold out, but...\""
+  "en": "\"We'd be bringing down a nation's ruler.\n And no ordinary human at that.\n We're up against a superhuman, a Witch.\"{01}\"A half-baked plan...\n would obviously just get us cut down.\n So right now we've gotta hold out, but...\""
  },
  {
   "id": 50,
   "ja": "「俺たち『反アデル派』は\n　専門分野の技術屋が大半だ。\n　だからアデルを倒すための研究も容易なんだが……」{01}「でも、実際に、行動を起こそうとなると\n　先頭に立つ者がいない……{09:30}そういう状態なんだよ」",
-  "en": "\"Most of us 'Anti-Adel' folks\n are technicians in specialized fields.\n So research to beat Adel is easy, but...\"{01}\"But to actually take action, there's\n no one to lead...{09:30}that's how things are\""
+  "en": "\"Most of us 'Anti-Adel' folks\n are technicians in specialized fields.\n So research to beat Adel is easy, but...\"{01}\"But to actually take action, there's\n no one to lead...{09:30}that's how things are.\""
  },
  {
   "id": 51,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "キロス\n「……ちょうど最悪な状況……{09:30}\n　とも言うな……普通は」",
-  "en": "Kiros\n\"...Just the worst situation...{09:30}\n is what normal people would say\""
+  "en": "Kiros\n\"...Just the worst situation...{09:30}\n is what normal people would say.\""
  },
  {
   "id": 61,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "ラグナ\n「見える……{09:30}見えるぜ！！」{01}「あぁ……いとしのエル……\n　こんなところに居たのか……おじちゃん、{09:30}うれちぃ」",
-  "en": "Laguna\n\"I see...{09:30}I see it!!\"{01}\"Ah... my dear Elle...\n so here you were... Uncle's{09:30} so happy-wappy\""
+  "en": "Laguna\n\"I see...{09:30}I see it!!\"{01}\"Ah... my dear Elle...\n so here you were... Uncle's{09:30} so happy-wappy.\""
  },
  {
   "id": 66,
@@ -372,12 +372,12 @@
  {
   "id": 74,
   "ja": "オダイン博士\n「なんでおじゃる！\n　エルオーネなんか……{09:30}知らないでおじゃる」",
-  "en": "Dr. Odine\n\"What is this, forsooth!\n Ellone...{09:30}I know her not, forsooth\""
+  "en": "Dr. Odine\n\"What is this, forsooth!\n Ellone...{09:30}I know her not, forsooth.\""
  },
  {
   "id": 75,
   "ja": "オダイン博士\n「……{09:30}うそでおじゃる！\n　エルオーネ……{09:30}知ってるでおじゃる」",
-  "en": "Dr. Odine\n\"...{09:30}A lie, forsooth!\n Ellone...{09:30}I do know her, forsooth\""
+  "en": "Dr. Odine\n\"...{09:30}A lie, forsooth!\n Ellone...{09:30}I do know her, forsooth.\""
  },
  {
   "id": 76,
@@ -387,6 +387,6 @@
  {
   "id": 77,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

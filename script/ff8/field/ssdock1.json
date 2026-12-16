@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "左の補佐官\n「モンスターの群が{0E:21}の\n　ティアーズ・ポイントへ落ちてます」",
-  "en": "Left Aide\n\"The monster swarm is falling\n on {0E:21}'s Tears' Point\""
+  "en": "Left Aide\n\"The monster swarm is falling\n on {0E:21}'s Tears' Point.\""
  },
  {
   "id": 6,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "（……魔女アルティミシア）",
-  "en": "(...Witch Ultimecia)"
+  "en": "(...Witch Ultimecia.)"
  },
  {
   "id": 13,

@@ -7,11 +7,11 @@
  {
   "id": 1,
   "ja": "『ロック解除します』",
-  "en": "\"Unlocking\""
+  "en": "\"Unlocking.\""
  },
  {
   "id": 2,
   "ja": "『緊急安全装置作動中です。\n　フロア全域の危険が除去されるまで\n　コクピットへの入室を禁止します』",
-  "en": "\"Emergency safety system active.\n Entry to the cockpit is prohibited\n until all hazards on this floor are cleared\""
+  "en": "\"Emergency safety system active.\n Entry to the cockpit is prohibited\n until all hazards on this floor are cleared.\""
  }
 ]

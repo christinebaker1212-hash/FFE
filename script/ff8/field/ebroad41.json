@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "ウォード\n「ガキみたいに、なんでもさわるから\n　こんなことになるんだぜ」",
-  "en": "Ward\n\"This happens 'cause you touch everything\n like a little kid\""
+  "en": "Ward\n\"This happens 'cause you touch everything\n like a little kid.\""
  },
  {
   "id": 5,
   "ja": "キロス\n「ちょっとは……{09:30}落ちつけよ」",
-  "en": "Kiros\n\"Calm down...{09:30} a little\""
+  "en": "Kiros\n\"Calm down...{09:30} a little.\""
  },
  {
   "id": 6,
   "ja": "ラグナ\n「いいじゃねぇ～かよぉ～！」{01}「オレのおかげで、うるさい敵さんが\n　岩と一緒にサヨナラしたんじゃねぇか」{01}「これで一石二鳥ってなもんよ。\n　やっぱ、すごいね、て～ん～さぁ～い～」",
-  "en": "Laguna\n\"Aw, c'mo~n, so wha~t!\"{01}\"Thanks to me, those pesky enemies\n said bye-bye along with the rock, didn't they\"{01}\"Two birds with one stone, that's what this is.\n Man, I'm awesome, a ge~e~ni~us~\""
+  "en": "Laguna\n\"Aw, c'mo~n, so wha~t!\"{01}\"Thanks to me, those pesky enemies\n said bye-bye along with the rock, didn't they.\"{01}\"Two birds with one stone, that's what this is.\n Man, I'm awesome, a ge~e~ni~us~\""
  },
  {
   "id": 7,
@@ -47,6 +47,6 @@
  {
   "id": 9,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

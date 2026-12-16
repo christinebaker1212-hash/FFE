@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "駅員\n「ただいま車両のメンテナンス中です。\n　またあとできてください」",
-  "en": "Station Attendant\n\"The train is currently under maintenance.\n Please come back later\""
+  "en": "Station Attendant\n\"The train is currently under maintenance.\n Please come back later.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "駅員\n「本来なら{0E:20}ガーデン西駅\n　行きですが、現在は運休となっています」",
-  "en": "Station Attendant\n\"Normally it goes to {0E:20} Garden West\n Station, but service is currently suspended\""
+  "en": "Station Attendant\n\"Normally it goes to {0E:20} Garden West\n Station, but service is currently suspended.\""
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "駅員\n「お金がたりないよ」",
-  "en": "Station Attendant\n\"You don't have enough money\""
+  "en": "Station Attendant\n\"You don't have enough money.\""
  },
  {
   "id": 35,
@@ -202,12 +202,12 @@
  {
   "id": 40,
   "ja": "「こんな政情不安定な世の中だから\n　列車もすぐにとまるわい」",
-  "en": "\"With the world this politically unstable,\n the trains stop at the drop of a hat\""
+  "en": "\"With the world this politically unstable,\n the trains stop at the drop of a hat.\""
  },
  {
   "id": 41,
   "ja": "「デリング大統領？\n　ああ、外面はいいが、\n　やな奴だったね」",
-  "en": "\"President Deling?\n Ah, he put on a good face,\n but he was a nasty one\""
+  "en": "\"President Deling?\n Ah, he put on a good face,\n but he was a nasty one.\""
  },
  {
   "id": 42,
@@ -227,6 +227,6 @@
  {
   "id": 45,
   "ja": "「もう魔女はおいらたちの国の味方では\n　ないんだ。\n　今は新たなる若き指導者を歓迎している」",
-  "en": "\"The Witch isn't on our country's side\n anymore.\n Now we're welcoming a new young leader\""
+  "en": "\"The Witch isn't on our country's side\n anymore.\n Now we're welcoming a new young leader.\""
  }
 ]

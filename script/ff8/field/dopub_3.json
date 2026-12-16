@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「勝利者として、この部屋に入ったのは\n　君で２人目だ……\n　１人目は……{09:50}まぁ、昔話はやめておこう」{01}「『カードで負けた相手には\n　　なんでも惜しみなく分け与えること』\n　これが、崖っぷちで戦う男の教訓だったんだが……」{01}「さぁ、男に二言は無い。\n　気がねせず、貫ってくれ。\n　私が使っていた古いカードで悪いがな」",
-  "en": "\"You're the second to enter this room\n as a victor...\n The first...{09:50} well, let's not dwell on the past\"{01}\"'To anyone who beats you at cards,\n   share anything without stinting'\n That was the creed of a man on the brink...\"{01}\"Now, a man doesn't go back on his word.\n Don't be shy, take them.\n Sorry they're just old cards I used\""
+  "en": "\"You're the second to enter this room\n as a victor...\n The first...{09:50} well, let's not dwell on the past.\"{01}\"'To anyone who beats you at cards,\n   share anything without stinting'\n That was the creed of a man on the brink...\"{01}\"Now, a man doesn't go back on his word.\n Don't be shy, take them.\n Sorry they're just old cards I used.\""
  },
  {
   "id": 1,
@@ -32,27 +32,27 @@
  {
   "id": 6,
   "ja": "「あ……{09:50}そうそう、じいさんには、くれぐれも\n　その……２人目ってことは{09:50}な？」{01}「……{09:50}わかるだろう？\n　人生の先輩を悲しませない為だから、内緒で頼むよ」",
-  "en": "\"Ah...{09:50} right, the old man, whatever you do,\n that bit about... being second,{09:50} yeah?\"{01}\"...{09:50}You understand?\n Don't sadden your elders, so keep it secret\""
+  "en": "\"Ah...{09:50} right, the old man, whatever you do,\n that bit about... being second,{09:50} yeah?\"{01}\"...{09:50}You understand?\n Don't sadden your elders, so keep it secret.\""
  },
  {
   "id": 7,
   "ja": "「レアカード……\n　君はいくつか手に入れたかね？」{01}「私も昔は、かなりな数を持っていたが\n　５年前にちょっと無くしてしまってね」",
-  "en": "\"Rare cards...\n Have you gotten any?\"{01}\"I had quite a few myself, once,\n but I lost them 5 years ago\""
+  "en": "\"Rare cards...\n Have you gotten any?\"{01}\"I had quite a few myself, once,\n but I lost them 5 years ago?\""
  },
  {
   "id": 8,
   "ja": "「……きっと、いろんなところにレアカードは\n　ちらばっているのだろうな……\n　いや、そうあってほしい」{01}「だれか１人が全部持っているのは\n　納得がいかないとは……\n　人のサガとは不思議なものだな」",
-  "en": "\"...Rare cards must be scattered\n all over the place...\n No, I want them to be\"{01}\"To find it unacceptable that one person\n should own them all...\n Human nature is a strange thing\""
+  "en": "\"...Rare cards must be scattered\n all over the place...\n No, I want them to be.\"{01}\"To find it unacceptable that one person\n should own them all...\n Human nature is a strange thing.\""
  },
  {
   "id": 9,
   "ja": "「確か、レアカードは、人と対戦してもらったな。\n　モンスターをバトルで倒しても\n　レア物は手に入れられなかったはずだ」{01}「カードをやっている者なら１枚ぐらいは\n　レアカードを持っているものだと思うがね」",
-  "en": "\"As I recall, I got rare cards by playing people.\n Defeating monsters in battle\n never got me any rare ones\"{01}\"Anyone who plays cards ought to have\n at least one rare card, I'd think\""
+  "en": "\"As I recall, I got rare cards by playing people.\n Defeating monsters in battle\n never got me any rare ones.\"{01}\"Anyone who plays cards ought to have\n at least one rare card, I'd think.\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「……古雑誌にメモがはさまってる」\n読んでみる\nやめておく",
-  "en": "{03:30}\n\"...There's a note tucked in an old magazine\"\nRead it\nDon't"
+  "en": "{03:30}\n\"...There's a note tucked in an old magazine.\"\nRead it\nDon't"
  },
  {
   "id": 11,
@@ -157,42 +157,42 @@
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことバラムのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことトラビアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then.\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことセントラのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then.\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことドールのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then.\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then.\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then.\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことエスタのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and have a game, then.\""
  },
  {
   "id": 39,

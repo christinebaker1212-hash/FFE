@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "{03:34}\n「また、助けてもらったね。\n　いっぱい、いっぱい感謝してるよ」",
-  "en": "{03:34}\n\"You saved me again.\n I'm so, so grateful\""
+  "en": "{03:34}\n\"You saved me again.\n I'm so, so grateful.\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「いいんだ、べつに。\n　そうしたかっただけだ」",
-  "en": "{03:30}\n\"It's fine, really.\n It's just what I wanted to do\""
+  "en": "{03:30}\n\"It's fine, really.\n It's just what I wanted to do.\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "{03:34}\n「さっきは宇宙服、ジャマだったからね」",
-  "en": "{03:34}\n\"The spacesuit was in the way earlier\""
+  "en": "{03:34}\n\"The spacesuit was in the way earlier.\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:34}\n「ハグハグ」",
-  "en": "{03:34}\n\"Huggy hug\""
+  "en": "{03:34}\n\"Huggy hug.\""
  },
  {
   "id": 10,
@@ -57,22 +57,22 @@
  {
   "id": 11,
   "ja": "{03:34}\n「ギュ～って」",
-  "en": "{03:34}\n\"A big squee~ze\""
+  "en": "{03:34}\n\"A big squee~ze.\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「触れていたいよ。\n　生きてるって、実感したいよ」",
-  "en": "{03:34}\n\"I want to touch you.\n I want to feel that we're alive\""
+  "en": "{03:34}\n\"I want to touch you.\n I want to feel that we're alive.\""
  },
  {
   "id": 13,
   "ja": "（……生きてる、か）",
-  "en": "(...Alive, huh)"
+  "en": "(...Alive, huh?)"
  },
  {
   "id": 14,
   "ja": "（今、生きてるだけじゃ足りない）",
-  "en": "(Just being alive right now isn't enough)"
+  "en": "(Just being alive right now isn't enough.)"
  },
  {
   "id": 15,
@@ -92,6 +92,6 @@
  {
   "id": 18,
   "ja": "{03:30}\n「そういうことだ」",
-  "en": "{03:30}\n\"That's the idea\""
+  "en": "{03:30}\n\"That's the idea.\""
  }
 ]

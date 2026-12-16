@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "（ほっておく）\nもう、マスター派のふりはやめだ",
-  "en": "(Leave it)\nNo more pretending to be Master's faction"
+  "en": "(Leave it.)\nNo more pretending to be Master's faction"
  },
  {
   "id": 4,
   "ja": "（取りあえず、他に行こう）",
-  "en": "(For now, let's go elsewhere)"
+  "en": "(For now, let's go elsewhere.)"
  },
  {
   "id": 5,
   "ja": "{03:30}\n「もう、マスター派のふりはやめだ」",
-  "en": "{03:30}\n\"No more pretending to be Master's faction\""
+  "en": "{03:30}\n\"No more pretending to be Master's faction.\""
  },
  {
   "id": 6,
@@ -52,17 +52,17 @@
  {
   "id": 10,
   "ja": "「さっ、食事をしたら\n　勉強、勉強」",
-  "en": "\"Okay, after eating,\n study, study\""
+  "en": "\"Okay, after eating,\n study, study.\""
  },
  {
   "id": 11,
   "ja": "「若い時しか、出来ない事もあるけど\n　若い時にした勉強って\n　本当に役にたつもんだよ」",
-  "en": "\"Some things you can only do while young,\n but what you study while you're young\n really does come in handy\""
+  "en": "\"Some things you can only do while young,\n but what you study while you're young\n really does come in handy.\""
  },
  {
   "id": 12,
   "ja": "「僕は人より体力が無い分\n　勉強して、補ってくつもりさ」",
-  "en": "\"I've got less stamina than most,\n so I plan to make up for it by studying\""
+  "en": "\"I've got less stamina than most,\n so I plan to make up for it by studying.\""
  },
  {
   "id": 13,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「この学校は\n　刺激になる人が多いから\n　こっちもやる気が出てくるわね」",
-  "en": "\"This school has lots of people\n who inspire you,\n so it gets me motivated too\""
+  "en": "\"This school has lots of people\n who inspire you,\n so it gets me motivated too.\""
  },
  {
   "id": 16,
@@ -92,6 +92,6 @@
  {
   "id": 18,
   "ja": "「ＳｅｅＤは食わねど高揚枝……\n　とは、イカンな」",
-  "en": "\"A SeeD may go hungry, but keeps his pride...\n nah, that won't do\""
+  "en": "\"A SeeD may go hungry, but keeps his pride...\n nah, that won't do.\""
  }
 ]

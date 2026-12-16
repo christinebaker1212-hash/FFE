@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "「顔が恐くて……\n　性格も悪いマスター？」{01}「……奥さんにでも聞いたのかい？\n　マスターは普段は、おだやかな人なんだよ」",
-  "en": "\"An owner with a scary face...\n and a nasty personality?\"{01}\"...Did you hear that from his wife?\n The owner's usually a gentle soul\""
+  "en": "\"An owner with a scary face...\n and a nasty personality?\"{01}\"...Did you hear that from his wife?\n The owner's usually a gentle soul.\""
  },
  {
   "id": 1,
   "ja": "「奥さんといると、思わず笑うほど\n　すごい形相で、口げんかするけどね」{01}「まぁ、マスターと奥さんの２人は\n　けんかするほど仲がいいってことさ」",
-  "en": "\"When he's with his wife, though, they bicker\n with faces so fierce you can't help but laugh\"{01}\"Well, the owner and his wife, the more\n they fight, the better they get along\""
+  "en": "\"When he's with his wife, though, they bicker\n with faces so fierce you can't help but laugh.\"{01}\"Well, the owner and his wife, the more\n they fight, the better they get along.\""
  },
  {
   "id": 2,
   "ja": "「うちのパブは『アフローラ』って言うんだよ。\n　オーロラという意味らしいね」{01}「オーロラの幻が見えるほど\n　飲みまくれということだけど……」{01}「あんたたちも、大人になったら\n　バーンと飲みに来てちょうだいな」",
-  "en": "\"Our pub's called the 'Aphrora'.\n Seems it means aurora\"{01}\"As in, drink till you see\n the aurora's phantom lights, but...\"{01}\"When you all grow up,\n come on by and drink big, dears\""
+  "en": "\"Our pub's called the 'Aphrora'.\n Seems it means aurora.\"{01}\"As in, drink till you see\n the aurora's phantom lights, but...\"{01}\"When you all grow up,\n come on by and drink big, dears.\""
  },
  {
   "id": 3,
   "ja": "「マスターは『森のカモ』で\n　奥さんは『森のキツネ』……」{01}「２人の裏の力関係を暗示しているようで……\n　名前ってのは不思議なもんだね」",
-  "en": "\"The owner's in the 'Forest Pigeons'\n and his wife's in the 'Forest Foxes'...\"{01}\"Like a hint at who's really in charge...\n names are funny things\""
+  "en": "\"The owner's in the 'Forest Pigeons'\n and his wife's in the 'Forest Foxes'...\"{01}\"Like a hint at who's really in charge...\n names are funny things.\""
  },
  {
   "id": 4,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「いつもそうさ……あいつらは」{01}「他人の物は自分の物。\n　力さえありゃ、何でも手に入ると思ってやがる」{01}「この街でさえ、力で手に入れたんだ。\n　そりゃ～、金でもカードでも何でも手に入れるさ」",
-  "en": "\"They're always like that... those guys\"{01}\"What's yours is theirs.\n They think with power, they can get anything\"{01}\"Even this town, they took by force.\n Course they'd take money, cards, anything\""
+  "en": "\"They're always like that... those guys.\"{01}\"What's yours is theirs.\n They think with power, they can get anything.\"{01}\"Even this town, they took by force.\n Course they'd take money, cards, anything.\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "旅人\n「……ケッ」",
-  "en": "Traveler\n\"...Hmph\""
+  "en": "Traveler\n\"...Hmph.\""
  },
  {
   "id": 12,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "旅人\n「やっぱ……\n　これマズいわ……この酒」",
-  "en": "Traveler\n\"Man...\n this is nasty... this booze\""
+  "en": "Traveler\n\"Man...\n this is nasty... this booze.\""
  },
  {
   "id": 14,
   "ja": "旅人\n「やっぱ……\n　これウマいわ……この酒」",
-  "en": "Traveler\n\"Man...\n this is tasty... this booze\""
+  "en": "Traveler\n\"Man...\n this is tasty... this booze.\""
  },
  {
   "id": 15,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "マスター\n「すまないけど……\n　お金が足りないみたいだよ」",
-  "en": "Owner\n\"Sorry, but...\n looks like you're short on money\""
+  "en": "Owner\n\"Sorry, but...\n looks like you're short on money.\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "旅人\n「お～い、そこのマスターさんよ」{01}「自分で立てねぇからよ……\n　ちょっくら、引っ張ってよ」",
-  "en": "Traveler\n\"Hey~, you there, Mister Owner\"{01}\"I can't stand on my own...\n gimme a pull, would ya\""
+  "en": "Traveler\n\"Hey~, you there, Mister Owner.\"{01}\"I can't stand on my own...\n gimme a pull, would ya.\""
  },
  {
   "id": 25,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "旅人\n「おいおい、若造……こんな俺でもよ～。\n　好みってもんがあんだよ、好みってもんがな」{01}「ウマかろうが、マズかろうが\n　今飲んでんのと同じのが\n　飲みたいんだよなぁ……っと」",
-  "en": "Traveler\n\"Hey hey, young punk... even a guy like me~.\n I got my tastes, y'know, my tastes\"{01}\"Tasty or nasty,\n I wanna drink the same thing\n I'm drinkin' now... see\""
+  "en": "Traveler\n\"Hey hey, young punk... even a guy like me~.\n I got my tastes, y'know, my tastes.\"{01}\"Tasty or nasty,\n I wanna drink the same thing\n I'm drinkin' now... see.\""
  },
  {
   "id": 27,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "{03:30}\n「……{09:50}表で拾ったんだ」",
-  "en": "{03:30}\n\"...{09:50}I found it outside\""
+  "en": "{03:30}\n\"...{09:50}I found it outside.\""
  },
  {
   "id": 30,
   "ja": "旅人\n「本当に？　……まぁ、いいか」{01}「わざわざ、ありがとよ。\n　気分がいいから、そのカードは、あんたにやる！」{01}「しかも……このカードもつけてやろう！\n　さぁて……邪魔者は退散退散と」",
-  "en": "Traveler\n\"Really?  ...Well, whatever\"{01}\"Thanks for goin' to the trouble.\n I'm in a good mood, so that card's yours!\"{01}\"And... I'll throw in this card too!\n Now then... time for the nuisance to scram\""
+  "en": "Traveler\n\"Really?  ...Well, whatever.\"{01}\"Thanks for goin' to the trouble.\n I'm in a good mood, so that card's yours!\"{01}\"And... I'll throw in this card too!\n Now then... time for the nuisance to scram.\""
  },
  {
   "id": 31,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "旅人\n「そうか……まぁ、いいよ」{01}「一度は無くなった物だ。\n　正直に言ってくれて、ありがとよ」{01}「まぁ、気持ち程度だが……これやるよ。\n　それじゃぁ、邪魔者は退散と……」",
-  "en": "Traveler\n\"I see... well, that's okay\"{01}\"It was lost once already.\n Thanks for bein' honest\"{01}\"Well, it ain't much... but take this.\n Now then, time for the nuisance to scram...\""
+  "en": "Traveler\n\"I see... well, that's okay.\"{01}\"It was lost once already.\n Thanks for bein' honest.\"{01}\"Well, it ain't much... but take this.\n Now then, time for the nuisance to scram...\""
  },
  {
   "id": 34,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "「なに？　さらにもっと詳しく？\n　う～ん……」{01}「甘い味は『タンタル』と\n　『クリーエ』と『ミメット』で……」{01}「苦い味は『カラッカ』と\n　『レイゲン』と『シルキス』だ」{01}「……これでどうだ？\n　これ以上は、オレにもわからんぜ」",
-  "en": "\"What?  Even more?\n Hmm...\"{01}\"The sweet ones are 'Tantal',\n 'Klie' and 'Mimet'...\"{01}\"The bitter ones are 'Karakka',\n 'Reigen' and 'Silkis'\"{01}\"...How's that?\n Past that, even I don't know\""
+  "en": "\"What?  Even more?\n Hmm...\"{01}\"The sweet ones are 'Tantal',\n 'Klie' and 'Mimet'...\"{01}\"The bitter ones are 'Karakka',\n 'Reigen' and 'Silkis'\"{01}\"...How's that?\n Past that, even I don't know.\""
  },
  {
   "id": 39,
   "ja": "「もう、酒の説明はいいだろ？\n　まぁ……いずれ、大人になりゃ\n　イヤでも覚えるさ」",
-  "en": "\"That's enough booze talk, right?\n Well... once you're grown up,\n you'll learn it whether you like it or not\""
+  "en": "\"That's enough booze talk, right?\n Well... once you're grown up,\n you'll learn it whether you like it or not.\""
  },
  {
   "id": 40,
@@ -222,17 +222,17 @@
  {
   "id": 44,
   "ja": "マスター\n「裏通りに行きたいなら\n　そこのドアから出ればいいよ」{01}「ちょっと……\n　対応に困ってたから\n　助かったよ、ありがとう」",
-  "en": "Owner\n\"If you want to go to the back street,\n go out that door there\"{01}\"I was kind of...\n at a loss what to do with him,\n so you helped me out, thanks\""
+  "en": "Owner\n\"If you want to go to the back street,\n go out that door there.\"{01}\"I was kind of...\n at a loss what to do with him,\n so you helped me out, thanks.\""
  },
  {
   "id": 45,
   "ja": "「{03:34}ちゃん、聞いたよ！\n　あんたたちのアジト\n　大変だって話じゃないか」",
-  "en": "\"{03:34} dear, I heard!\n They're sayin' your hideout\n is in real trouble\""
+  "en": "\"{03:34} dear, I heard!\n They're sayin' your hideout\n is in real trouble.\""
  },
  {
   "id": 46,
   "ja": "「ほとぼりさめるまで\n　ウチにおいでよ」",
-  "en": "\"Come to our place\n till things cool down\""
+  "en": "\"Come to our place\n till things cool down.\""
  },
  {
   "id": 47,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "キスティス\n「{03:30}たちも早く来なさい」",
-  "en": "Quistis\n\"{03:30}, you all hurry too\""
+  "en": "Quistis\n\"{03:30}, you all hurry too.\""
  },
  {
   "id": 49,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  },
  {
   "id": 76,

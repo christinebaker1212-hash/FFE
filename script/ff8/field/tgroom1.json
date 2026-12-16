@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「計算機も壊れてるから\n　気合い入れんと、計算、間違えるからね」",
-  "en": "\"The calculator's busted too, so if I don't\n buckle down, I'll mess up the math\""
+  "en": "\"The calculator's busted too, so if I don't\n buckle down, I'll mess up the math.\""
  },
  {
   "id": 3,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "「財宝のありかでも書いてへんかな？\n　トラビアガーデンのガーゴイル像から\n　南へ何歩とか」",
-  "en": "\"Wonder if it says where treasure's hid?\n Like, from Trabia Garden's gargoyle statue,\n so many steps south\""
+  "en": "\"Wonder if it says where treasure's hid?\n Like, from Trabia Garden's gargoyle statue,\n so many steps south.\""
  },
  {
   "id": 7,
   "ja": "「……あれ？\n　これ、誰かの日記やぁ」",
-  "en": "\"...Huh?\n This is somebody's diary\""
+  "en": "\"...Huh?\n This is somebody's diary.\""
  },
  {
   "id": 8,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "「セルフィが見つける抜け道\n　いっつも、ビックリするような\n　ところに出るんや」",
-  "en": "\"Selphie's shortcuts always\n come out someplace\n you'd never expect\""
+  "en": "\"Selphie's shortcuts always\n come out someplace\n you'd never expect.\""
  },
  {
   "id": 18,
@@ -227,27 +227,27 @@
  {
   "id": 45,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 46,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 47,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 48,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 49,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 50,
@@ -257,16 +257,16 @@
  {
   "id": 51,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 52,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 53,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

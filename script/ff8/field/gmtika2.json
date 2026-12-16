@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "警備兵\n「おい、ここは立入禁止だ。\n　それに点検はまだだぞ」",
-  "en": "Guard\n\"Hey, this area's off limits.\n And the inspection isn't due yet\""
+  "en": "Guard\n\"Hey, this area's off limits.\n And the inspection isn't due yet.\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「今は厳戒態勢だ。\n　あまりウロウロするなよ」",
-  "en": "Guard\n\"We're on high alert right now.\n Don't wander around too much\""
+  "en": "Guard\n\"We're on high alert right now.\n Don't wander around too much.\""
  },
  {
   "id": 2,
   "ja": "セルフィ\n「整備班の人たちに\n　かわりに点検するように\n　たのまれて来ましたぁ」",
-  "en": "Selphie\n\"The maintenance crew asked us\n to do the inspection\n in their place\""
+  "en": "Selphie\n\"The maintenance crew asked us\n to do the inspection\n in their place.\""
  },
  {
   "id": 3,
   "ja": "警備兵\n「お、そうか。\n　じゃあ、警備も交替だな……」{01}「交替を呼んでくるから、\n　点検はたのんだぞ」",
-  "en": "Guard\n\"Oh, I see.\n Then I guess the guard shift changes too...\"{01}\"I'll go call my relief,\n so take care of the inspection\""
+  "en": "Guard\n\"Oh, I see.\n Then I guess the guard shift changes too...\"{01}\"I'll go call my relief,\n so take care of the inspection.\""
  },
  {
   "id": 4,
@@ -62,22 +62,22 @@
  {
   "id": 12,
   "ja": "セルフィ\n「すみませんでしたぁ～。\n　気をつけま～す」",
-  "en": "Selphie\n\"Sorry~.\n We'll be carefu~l\""
+  "en": "Selphie\n\"Sorry~.\n We'll be carefu~l.\""
  },
  {
   "id": 13,
   "ja": "警備兵\n「通路を１列に並んで歩くとは……」{01}「……きっとおまえたちのご両親の\n　しつけがしっかりしていたのだろう」",
-  "en": "Guard\n\"Walking the passage in single file...\"{01}\"...Your parents must have\n raised you properly\""
+  "en": "Guard\n\"Walking the passage in single file...\"{01}\"...Your parents must have\n raised you properly.\""
  },
  {
   "id": 14,
   "ja": "警備兵\n「立派なご両親に、\n　感謝の気持ちを忘れてはいけないぞ」",
-  "en": "Guard\n\"Never forget to be grateful\n to your fine parents\""
+  "en": "Guard\n\"Never forget to be grateful\n to your fine parents.\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「はぁ～い」",
-  "en": "Selphie\n\"Oka~y\""
+  "en": "Selphie\n\"Oka~y.\""
  },
  {
   "id": 16,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "警備兵\n「作戦中は私語を慎むように」",
-  "en": "Guard\n\"Refrain from chatting during the operation\""
+  "en": "Guard\n\"Refrain from chatting during the operation.\""
  },
  {
   "id": 21,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "（……ナンギやなぁもぅ）\n　（気のせいや）\n　（故障が手に負えません）\n　（うっとしいなあ！　バトルで始末したる！）",
-  "en": "(...What a hassle, jeez)\n  (You're imagining things)\n  (The breakdown's too much for us)\n  (Ugh, so annoying!  I'll battle it out!)"
+  "en": "(...What a hassle, jeez.)\n  (You're imagining things)\n  (The breakdown's too much for us)\n  (Ugh, so annoying!  I'll battle it out!)"
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "整備兵\n「おい、他にやることもあるんだし、\n　ここはこいつらに任せよう」",
-  "en": "Maintenance Soldier\n\"Hey, we got other things to do,\n let's leave this to them\""
+  "en": "Maintenance Soldier\n\"Hey, we got other things to do,\n let's leave this to them.\""
  },
  {
   "id": 30,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "ゼル\n（コイツ……\n　見た目のワリにやるじゃねえか）",
-  "en": "Zell\n(This girl...\n she's tougher than she looks)"
+  "en": "Zell\n(This girl...\n she's tougher than she looks.)"
  },
  {
   "id": 47,

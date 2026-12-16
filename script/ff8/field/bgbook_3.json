@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「席取ったのはいいんだけど\n　連れがなかなか戻ってこない」",
-  "en": "\"Grabbing a seat was fine and all, but\n my buddy's taking forever to get back\""
+  "en": "\"Grabbing a seat was fine and all, but\n my buddy's taking forever to get back.\""
  },
  {
   "id": 1,
   "ja": "「早くしないと\n　図書委員に怒られちゃうよ」",
-  "en": "\"If they don't hurry, the Library\n Committee's gonna yell at us\""
+  "en": "\"If they don't hurry, the Library\n Committee's gonna yell at us.\""
  },
  {
   "id": 2,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "男子生徒\n「おまえさー{09:30}\n　もうちょっと、良い本勧めろよ」",
-  "en": "Student Boy\n\"You know,{09:30}\n you could recommend better books\""
+  "en": "Student Boy\n\"You know,{09:30}\n you could recommend better books.\""
  },
  {
   "id": 42,
@@ -247,22 +247,22 @@
  {
   "id": 49,
   "ja": "「テストがあるんだよ、\n　しかも追試だよ」",
-  "en": "\"I've got a test,\n and it's a makeup test at that\""
+  "en": "\"I've got a test,\n and it's a makeup test at that.\""
  },
  {
   "id": 50,
   "ja": "「ツイてねぇよ、\n　しかも、俺ひとりだ」",
-  "en": "\"Rotten luck,\n and it's just me, too\""
+  "en": "\"Rotten luck,\n and it's just me, too.\""
  },
  {
   "id": 51,
   "ja": "「これじゃあ\n　誰かとの協力技も\n　出せないじゃねぇか」",
-  "en": "\"This way, I can't even\n pull off a team technique\n with anybody\""
+  "en": "\"This way, I can't even\n pull off a team technique\n with anybody.\""
  },
  {
   "id": 52,
   "ja": "「真面目に勉強するしかないよ、\n　とほほ」",
-  "en": "\"Nothing to do but study for real,\n boo hoo\""
+  "en": "\"Nothing to do but study for real,\n boo hoo.\""
  },
  {
   "id": 53,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "「まったく、あいつらは\n　集まればピーチクパーチク\n　１人でもピーチクパーチク」",
-  "en": "\"Honestly, those girls,\n together it's chitter-chatter,\n alone it's chitter-chatter\""
+  "en": "\"Honestly, those girls,\n together it's chitter-chatter,\n alone it's chitter-chatter.\""
  },
  {
   "id": 55,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "「うるさい事務員たちもいなくなったから\n　僕たちの好きな本を\n　たくさん入れてくれるんだってさ」",
-  "en": "\"The nagging clerks are gone, too,\n so they say they'll get in lots\n of the books we like\""
+  "en": "\"The nagging clerks are gone, too,\n so they say they'll get in lots\n of the books we like.\""
  },
  {
   "id": 58,
@@ -297,22 +297,22 @@
  {
   "id": 59,
   "ja": "「みんなの希望をまとめて\n　買う本を決めるんだって」",
-  "en": "\"They'll gather everyone's wishes\n and decide which books to buy\""
+  "en": "\"They'll gather everyone's wishes\n and decide which books to buy.\""
  },
  {
   "id": 60,
   "ja": "「私は絶対、推理小説！\n　これっきゃないよね」",
-  "en": "\"For me, mystery novels, for sure!\n Nothing else will do\""
+  "en": "\"For me, mystery novels, for sure!\n Nothing else will do.\""
  },
  {
   "id": 61,
   "ja": "「僕は、やっぱ\n　ドキュメンタリーかなぁ」",
-  "en": "\"For me, I guess\n documentaries, after all\""
+  "en": "\"For me, I guess\n documentaries, after all.\""
  },
  {
   "id": 62,
   "ja": "「雑誌なんかも\n　置いてあってもいいよな」",
-  "en": "\"It'd be nice if they\n had magazines and stuff too\""
+  "en": "\"It'd be nice if they\n had magazines and stuff too.\""
  },
  {
   "id": 63,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "「こんな体験めったにできないよね。\n　学校が動き出しちゃうなんてさ」",
-  "en": "\"You hardly ever get to experience this.\n The school starting to move, I mean\""
+  "en": "\"You hardly ever get to experience this.\n The school starting to move, I mean.\""
  },
  {
   "id": 66,
@@ -467,27 +467,27 @@
  {
   "id": 93,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 94,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 95,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 96,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 97,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 98,
@@ -497,16 +497,16 @@
  {
   "id": 99,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 100,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 101,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

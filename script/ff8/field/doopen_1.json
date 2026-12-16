@@ -7,37 +7,37 @@
  {
   "id": 1,
   "ja": "サイファー\n「じゃ、近くに敵がいないか\n　見てきてもらおうか」",
-  "en": "Seifer\n\"Then why don't you go see\n if there are enemies nearby\""
+  "en": "Seifer\n\"Then why don't you go see\n if there are enemies nearby.\""
  },
  {
   "id": 2,
   "ja": "サイファー\n「ぼやぼやしてないで近くに敵が\n　いないか見て来るんだ」",
-  "en": "Seifer\n\"Quit dawdling and go see if there\n are enemies nearby\""
+  "en": "Seifer\n\"Quit dawdling and go see if there\n are enemies nearby.\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「この先はオレたちの担当じゃないぜ」{01}「担当地域から離れるのは\n　命令違反じゃないのか？」",
-  "en": "Zell\n\"Past here isn't our assignment\"{01}\"Isn't leaving our assigned area\n disobeying orders?\""
+  "en": "Zell\n\"Past here isn't our assignment.\"{01}\"Isn't leaving our assigned area\n disobeying orders?\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「敵の気配がなくなった」",
-  "en": "{03:30}\n\"No more sign of the enemy\""
+  "en": "{03:30}\n\"No more sign of the enemy.\""
  },
  {
   "id": 5,
   "ja": "サイファー\n「さて、敵さんの到着まで待機だ」",
-  "en": "Seifer\n\"Now, we stand by till our enemy friends arrive\""
+  "en": "Seifer\n\"Now, we wait till our enemy friends arrive.\""
  },
  {
   "id": 6,
   "ja": "サイファー\n「待機……退屈な言葉だ」",
-  "en": "Seifer\n\"Stand by... what a boring word\""
+  "en": "Seifer\n\"Stand by... what a boring word.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「始まったみたいだな」",
-  "en": "{03:30}\n\"Looks like it's started\""
+  "en": "{03:30}\n\"Looks like it's started.\""
  },
  {
   "id": 8,

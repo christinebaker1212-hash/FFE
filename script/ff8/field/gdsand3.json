@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "{03:30}\n「なんだよ」",
-  "en": "{03:30}\n\"What is it\""
+  "en": "{03:30}\n\"What is it?\""
  },
  {
   "id": 3,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "{03:30}\n「俺たちにできることは\n　可能な限り早くガーデンに戻って\n　危険を知らせることだけだ」",
-  "en": "{03:30}\n\"All we can do\n is get back to Garden as fast as possible\n and warn them of the danger\""
+  "en": "{03:30}\n\"All we can do\n is get back to Garden as fast as possible\n and warn them of the danger.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「さあ、車に戻れ」",
-  "en": "{03:30}\n\"Now, back to the car\""
+  "en": "{03:30}\n\"Now, back to the car.\""
  },
  {
   "id": 7,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "{03:34}\n「{03:30}がメンバーを決める。\n　{03:30}は班長だからバラムへ戻る」{01}「この考えに反対の人は\n　手をあげましょう！」",
-  "en": "{03:34}\n\"{03:30} picks the members.\n {03:30}'s squad leader, so he goes to Balamb\"{01}\"Anyone against this idea,\n raise your hand!\""
+  "en": "{03:34}\n\"{03:30} picks the members.\n {03:30}'s squad leader, so he goes to Balamb.\"{01}\"Anyone against this idea,\n raise your hand!\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「わたしも、どっちチームでも\n　文句言わないからね」",
-  "en": "{03:34}\n\"I won't complain either,\n whichever team I'm on\""
+  "en": "{03:34}\n\"I won't complain either,\n whichever team I'm on.\""
  },
  {
   "id": 17,
@@ -92,22 +92,22 @@
  {
   "id": 18,
   "ja": "キスティス\n「{03:30}、班長なんだから\n　メンバーを決めて」",
-  "en": "Quistis\n\"{03:30}, you're the squad leader,\n so pick the members\""
+  "en": "Quistis\n\"{03:30}, you're the squad leader,\n so pick the members.\""
  },
  {
   "id": 19,
   "ja": "（班長なんだから？\n　俺がたのんでなったわけじゃないぞ）",
-  "en": "(I'm the squad leader, so?\n It's not like I asked to be)"
+  "en": "(I'm the squad leader, so?\n It's not like I asked to be.)"
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「あのさ……ターゲットは\n　最初がトラビアで次がバラムって聞いたよ」",
-  "en": "Irvine\n\"Y'know... I heard the target was\n Trabia first, then Balamb\""
+  "en": "Irvine\n\"Y'know... I heard the target was\n Trabia first, then Balamb.\""
  },
  {
   "id": 21,
   "ja": "セルフィ\n「ごめんな、トラビアのみんな。\n　あたし、なんもできへんかった……」{01}「せやけど、みんな無事におってや。\n　また会えるやんね」",
-  "en": "Selphie\n\"I'm sorry, everybody at Trabia.\n I couldn't do a darn thing...\"{01}\"But y'all stay safe, ya hear?\n We'll see each other again, won't we\""
+  "en": "Selphie\n\"I'm sorry, everybody at Trabia.\n I couldn't do a darn thing...\"{01}\"But y'all stay safe, ya hear?\n We'll see each other again, won't we.\""
  },
  {
   "id": 22,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "セルフィ\n「このガルバディア軍の車で行けば\n　なんとか基地には入れると思うんだ」{01}「でも、その後はぜんぜんわかんないから\n　基地の中で考えるよ」",
-  "en": "Selphie\n\"If we go in this Galbadian Army car,\n I think we can get into the base somehow\"{01}\"But after that I have no clue at all,\n so we'll figure it out inside the base\""
+  "en": "Selphie\n\"If we go in this Galbadian Army car,\n I think we can get into the base somehow.\"{01}\"But after that I have no clue at all,\n so we'll figure it out inside the base.\""
  },
  {
   "id": 34,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "セルフィ\n「ごめんね……ううん、ありがとう」",
-  "en": "Selphie\n\"Sorry... no, I mean, thank you\""
+  "en": "Selphie\n\"Sorry... no, I mean, thank you.\""
  },
  {
   "id": 36,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "{03:30}\n「バラム・ガーデンで会おう」",
-  "en": "{03:30}\n\"See you at Balamb Garden\""
+  "en": "{03:30}\n\"See you at Balamb Garden.\""
  },
  {
   "id": 38,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "キスティス\n「セルフィだけの問題じゃないわね」",
-  "en": "Quistis\n\"This isn't just Selphie's problem\""
+  "en": "Quistis\n\"This isn't just Selphie's problem.\""
  },
  {
   "id": 40,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "キスティス\n「{03:30}、あなた、決めなさい。\n　班長には決定権があるのよ」",
-  "en": "Quistis\n\"{03:30}, you decide.\n The squad leader has the authority\""
+  "en": "Quistis\n\"{03:30}, you decide.\n The squad leader has the authority.\""
  },
  {
   "id": 44,
@@ -227,6 +227,6 @@
  {
   "id": 45,
   "ja": "{03:34}\n「セルフィと良く話してきた？\n　みんなの気持ち、決まってるわよ」",
-  "en": "{03:34}\n\"Did you have a good talk with Selphie?\n Everyone's minds are made up\""
+  "en": "{03:34}\n\"Did you have a good talk with Selphie?\n Everyone's minds are made up.\""
  }
 ]

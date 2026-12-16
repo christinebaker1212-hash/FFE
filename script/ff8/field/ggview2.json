@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "（まあ、いいか）\n（……気に入らないな）",
-  "en": "(Well, whatever)\n(...I don't like it)"
+  "en": "(Well, whatever.)\n(...I don't like it)"
  },
  {
   "id": 5,
   "ja": "（まあ、いいか）",
-  "en": "(Well, whatever)"
+  "en": "(Well, whatever.)"
  },
  {
   "id": 6,
   "ja": "{03:30}\n「勝手に苦労してくれ」",
-  "en": "{03:30}\n\"Suffer on your own\""
+  "en": "{03:30}\n\"Suffer on your own.\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:34}\n「よーっく、わかりました」",
-  "en": "{03:34}\n\"I understand perfectly well\""
+  "en": "{03:34}\n\"I understand perfectly well.\""
  },
  {
   "id": 10,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "アーヴァイン\n「アーヴァインって呼んでよ」{01}「素敵な女子たちと一緒に歩けるなんて\n　僕は幸せだなあ」",
-  "en": "Irvine\n\"Call me Irvine\"{01}\"Getting to walk with such lovely ladies,\n I'm a happy man\""
+  "en": "Irvine\n\"Call me Irvine.\"{01}\"Getting to walk with such lovely ladies,\n I'm a happy man.\""
  },
  {
   "id": 13,
@@ -72,17 +72,17 @@
  {
   "id": 14,
   "ja": "（俺はそんなにひどいこと言ったか？\n　まったく……女子はわからないな）",
-  "en": "(Did I say something that bad?\n Geez... I don't get girls)"
+  "en": "(Did I say something that bad?\n Geez... I don't get girls.)"
  },
  {
   "id": 15,
   "ja": "キスティス\n「私、むかついた」",
-  "en": "Quistis\n\"I'm ticked off\""
+  "en": "Quistis\n\"I'm ticked off.\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「アーヴァイン・キニアス……\n　気にいらねえ」",
-  "en": "Zell\n\"Irvine Kinneas...\n I don't like him\""
+  "en": "Zell\n\"Irvine Kinneas...\n I don't like him.\""
  },
  {
   "id": 17,
@@ -107,27 +107,27 @@
  {
   "id": 21,
   "ja": "{03:30}\n「俺が決める」",
-  "en": "{03:30}\n\"I'll decide\""
+  "en": "{03:30}\n\"I'll decide.\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「これでいいだろう」",
-  "en": "{03:30}\n\"This should do\""
+  "en": "{03:30}\n\"This should do.\""
  },
  {
   "id": 23,
   "ja": "アーヴァイン\n「いじわる」",
-  "en": "Irvine\n\"Meanie\""
+  "en": "Irvine\n\"Meanie.\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「いじわる班長だな」",
-  "en": "Irvine\n\"You're a mean squad leader\""
+  "en": "Irvine\n\"You're a mean squad leader.\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「戦力バランスを考慮した結果だ」",
-  "en": "{03:30}\n\"I considered the balance of our strength\""
+  "en": "{03:30}\n\"I considered the balance of our strength.\""
  },
  {
   "id": 26,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "ゼル\n「ＳｅｅＤの礼節ってもんを教えてやるぜ」",
-  "en": "Zell\n\"I'll teach ya what SeeD etiquette is\""
+  "en": "Zell\n\"I'll teach ya what SeeD etiquette is.\""
  },
  {
   "id": 28,
@@ -152,6 +152,6 @@
  {
   "id": 30,
   "ja": "アーヴァイン\n「なぁ～んだ。\n　よくわかってらっしゃる、班長さん」",
-  "en": "Irvine\n\"Wha~t, well.\n You really get it, Mr. Squad Leader\""
+  "en": "Irvine\n\"Wha~t, well.\n You really get it, Mr. Squad Leader.\""
  }
 ]

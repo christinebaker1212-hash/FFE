@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "（エルお姉ちゃんのことは\n　あたち、なんにもしらないよ）",
-  "en": "(I don't know nuffin'\n about Sis Elle)"
+  "en": "(I don't know nuffin'\n about Sis Elle.)"
  },
  {
   "id": 1,
   "ja": "（なにがあっても……リーダーがきょかするまで\n　エルお姉ちゃんのことは、ひみつなんだって）",
-  "en": "(No matter what... until the leader says okay,\n Sis Elle is a secret, they said)"
+  "en": "(No matter what... until the leader says okay,\n Sis Elle is a secret, they said.)"
  },
  {
   "id": 2,
@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "白いＳｅｅＤ\n「今……あなたたちに話せることは……」{01}「何もないわ……{09:30}\n　ごめんなさいね」",
-  "en": "White SeeD\n\"Right now... what we can tell you is...\"{01}\"Nothing...{09:30}\n I'm sorry\""
+  "en": "White SeeD\n\"Right now... what we can tell you is...\"{01}\"Nothing...{09:30}\n I'm sorry.\""
  },
  {
   "id": 5,
   "ja": "白いＳｅｅＤ\n「イデアが出ていってからは\n　リーダーにすべてをまかせているの」",
-  "en": "White SeeD\n\"Since Edea left,\n we've left everything to the leader\""
+  "en": "White SeeD\n\"Since Edea left,\n we've left everything to the leader.\""
  },
  {
   "id": 6,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "白いＳｅｅＤ\n「今日は、賢者バスカリューンの子孫を名乗る者が\n　残した書物『偉大なるバスカリューンの記』について\n　お勉強しましょう」",
-  "en": "White SeeD\n\"Today we'll study 'The Record of the Great\n Baskarune,' a book left by one claiming\n descent from the sage Baskarune\""
+  "en": "White SeeD\n\"Today we'll study 'The Record of the Great\n Baskarune,' a book left by one claiming\n descent from the sage Baskarune.\""
  },
  {
   "id": 12,
@@ -87,6 +87,6 @@
  {
   "id": 17,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

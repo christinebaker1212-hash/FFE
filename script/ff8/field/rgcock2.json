@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "「【仮】初めてＷＭへ」",
-  "en": "\"[Temp] First time to the WM\""
+  "en": "\"[Temp] First time to the WM.\""
  },
  {
   "id": 2,
   "ja": "「【仮】直前に止めた場所」",
-  "en": "\"[Temp] Place last stopped at\""
+  "en": "\"[Temp] Place last stopped at.\""
  },
  {
   "id": 3,
   "ja": "「【仮】ＦＨでの乗り換え後」",
-  "en": "\"[Temp] After transfer at FH\""
+  "en": "\"[Temp] After transfer at FH.\""
  },
  {
   "id": 4,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "セルフィ\n「テキトーにやったら飛んだんだよ～！」{01}「でも、なんか、簡単だから\n　なんとかなるかなあ」",
-  "en": "Selphie\n\"I just kinda winged it, and it flew~!\"{01}\"But, y'know, it's real easy,\n so I reckon it'll work out\""
+  "en": "Selphie\n\"I just kinda winged it, and it flew~!\"{01}\"But, y'know, it's real easy,\n so I reckon it'll work out.\""
  },
  {
   "id": 8,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:34}\n「……なんか、恥ずかしい」",
-  "en": "{03:34}\n\"...I'm kinda embarrassed\""
+  "en": "{03:34}\n\"...I'm kinda embarrassed.\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:34}\n「だって、ものすごい決心して\n　エスタに行ったんだよ」",
-  "en": "{03:34}\n\"I mean, I made this huge decision\n and went to Esta\""
+  "en": "{03:34}\n\"I mean, I made this huge decision\n and went to Esta.\""
  },
  {
   "id": 15,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "{03:34}\n「みんな……ありがとう」",
-  "en": "{03:34}\n\"Everyone... thank you\""
+  "en": "{03:34}\n\"Everyone... thank you.\""
  },
  {
   "id": 19,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "キスティス\n「いろいろ先のことを思うと\n　考えがどんどん悪い方へ行ってしまうのよね」",
-  "en": "Quistis\n\"Thinking about all that lies ahead,\n his thoughts keep going to bad places\""
+  "en": "Quistis\n\"Thinking about all that lies ahead,\n his thoughts keep going to bad places.\""
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "ゼル\n「……よくわからねえけど」",
-  "en": "Zell\n\"...I don't really get it, but\""
+  "en": "Zell\n\"...I don't really get it, but.\""
  },
  {
   "id": 28,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "ゼル\n「あれはガルバディア軍が動かしてるんだ」{01}「ってことは相変わらずサイファーが\n　ゴチャゴチャ動いてるんだろ？」",
-  "en": "Zell\n\"That thing's run by the Galbadian army\"{01}\"Which means Seifer's still\n out there stirrin' things up, right?\""
+  "en": "Zell\n\"That thing's run by the Galbadian army.\"{01}\"Which means Seifer's still\n out there stirrin' things up, right?\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「サイファーは……\n　アルティミシアの言いなりだ」",
-  "en": "{03:30}\n\"Seifer...\n does whatever Ultimecia says\""
+  "en": "{03:30}\n\"Seifer...\n does whatever Ultimecia says.\""
  },
  {
   "id": 31,
@@ -187,32 +187,32 @@
  {
   "id": 37,
   "ja": "{03:34}\n「みんながトラビア行ったとき話してた\n　孤児院行ってみたいな」",
-  "en": "{03:34}\n\"I'd like to see the orphanage you all\n talked about when you went to Trabia\""
+  "en": "{03:34}\n\"I'd like to see the orphanage you all\n talked about when you went to Trabia.\""
  },
  {
   "id": 38,
   "ja": "キスティス\n「ボロボロよ」",
-  "en": "Quistis\n\"It's in ruins\""
+  "en": "Quistis\n\"It's in ruins.\""
  },
  {
   "id": 39,
   "ja": "セルフィ\n「見てもつまらないかもよ」",
-  "en": "Selphie\n\"Might be kinda boring to look at\""
+  "en": "Selphie\n\"Might be kinda boring to look at.\""
  },
  {
   "id": 40,
   "ja": "{03:34}\n「街とか……あんまり人が多いところ\n　行きたくないんだ」{01}「わたし、魔女だから……\n　わたしの中にアルティミシアが来たら……」",
-  "en": "{03:34}\n\"I don't really want to go to towns,\n or anywhere with lots of people\"{01}\"I'm a Witch, so...\n if Ultimecia came inside me...\""
+  "en": "{03:34}\n\"I don't really want to go to towns,\n or anywhere with lots of people.\"{01}\"I'm a Witch, so...\n if Ultimecia came inside me...\""
  },
  {
   "id": 41,
   "ja": "{03:30}\n「行ってくれ。\n　{06:25}【イデアの家】{06:27}へたのむ」",
-  "en": "{03:30}\n\"Go.\n To {06:25}[Edea's House]{06:27}, please\""
+  "en": "{03:30}\n\"Go.\n To {06:25}[Edea's House]{06:27}, please.\""
  },
  {
   "id": 42,
   "ja": "セルフィ\n「う、うん」",
-  "en": "Selphie\n\"O-okay\""
+  "en": "Selphie\n\"O-okay.\""
  },
  {
   "id": 43,
@@ -222,12 +222,12 @@
  {
   "id": 44,
   "ja": "キスティス\n「あなた、最近計画立てないで\n　行動するようになったわね」",
-  "en": "Quistis\n\"Lately you've started acting\n without making plans, haven't you\""
+  "en": "Quistis\n\"Lately you've started acting\n without making plans, haven't you.\""
  },
  {
   "id": 45,
   "ja": "ゼル\n「そういえばあの指輪どうしたんだ？\n　モンスター彫ってあるやつよ」",
-  "en": "Zell\n\"Hey, what happened to that ring?\n The one with the monster carved on it\""
+  "en": "Zell\n\"Hey, what happened to that ring?\n The one with the monster carved on it.\""
  },
  {
   "id": 46,
@@ -257,7 +257,7 @@
  {
   "id": 51,
   "ja": "キスティス\n「ママ先生、元気かな。\n　これからどうするのかしら」",
-  "en": "Quistis\n\"I wonder how Mama Teacher is.\n What will she do now\""
+  "en": "Quistis\n\"I wonder how Mama Teacher is.\n What will she do now?\""
  },
  {
   "id": 52,
@@ -272,12 +272,12 @@
  {
   "id": 54,
   "ja": "{03:34}\n「わたしね、楽しかったりうれしかったり\n　落ち込んだり腹が立ったり不安になったり\n　なんだかと～っても心が忙しいんだ」",
-  "en": "{03:34}\n\"Y'know, I'm happy, excited,\n down, mad, anxious... my heart's\n just su~per busy all the time\""
+  "en": "{03:34}\n\"Y'know, I'm happy, excited,\n down, mad, anxious... my heart's\n just su~per busy all the time.\""
  },
  {
   "id": 55,
   "ja": "{03:34}\n「いつか落ち着けるのかなあ」",
-  "en": "{03:34}\n\"I wonder if I'll ever settle down\""
+  "en": "{03:34}\n\"I wonder if I'll ever settle down.\""
  },
  {
   "id": 56,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "キスティス\n「魔女イデアは力を継承して{03:34}が魔女になった。\n　魔女アデルは宇宙から地上に帰ってきた」{01}「これが現在の魔女状況って感じかな？\n　そして未来ではアルティミシアが待機中で\n　この時代の魔女を狙ってる、と」",
-  "en": "Quistis\n\"Witch Edea's power passed on; {03:34}'s a Witch.\n Witch Adel came back down from space\"{01}\"That's about the Witch situation right now?\n And in the future, Ultimecia's standing by,\n targeting a Witch of this era\""
+  "en": "Quistis\n\"Witch Edea's power passed on; {03:34}'s a Witch.\n Witch Adel came back down from space.\"{01}\"That's about the Witch situation right now?\n And in the future, Ultimecia's standing by,\n targeting a Witch of this era.\""
  },
  {
   "id": 58,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "ゼル\n「……なんか、オレびびってるな。\n　やっぱ、これじゃチキンだぜ」",
-  "en": "Zell\n\"...Man, I'm scared.\n Like this, I really am a chicken\""
+  "en": "Zell\n\"...Man, I'm scared.\n Like this, I really am a chicken.\""
  },
  {
   "id": 61,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "{03:34}\n「……やっぱり、怖いよ」",
-  "en": "{03:34}\n\"...I'm still scared\""
+  "en": "{03:34}\n\"...I'm still scared.\""
  },
  {
   "id": 66,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "ゼル\n「ええと、まず、エルオーネを助ける。\n　魔女アデルを復活前に倒す」{01}「アルティミシアの行き先を{03:34}だけにする。\n　{03:34}にアルティミシアが入ってくる。\n　エルオーネが２人を過去へ送る」{01}「アルティミシアが時間圧縮魔法を使うのを待つ。\n　オレたちは圧縮された時間の中を未来へ行く。\n　そしてアルティミシアと対決！　もちろん勝利！」",
-  "en": "Zell\n\"Uh, first, we save Ellone.\n Beat Witch Adel before she revives\"{01}\"Make {03:34} Ultimecia's only target.\n Ultimecia comes inside {03:34}.\n Ellone sends the 2 of 'em to the past\"{01}\"Wait for Ultimecia to cast Time Compression.\n We go to the future through compressed time.\n Then face Ultimecia!  And win, of course!\""
+  "en": "Zell\n\"Uh, first, we save Ellone.\n Beat Witch Adel before she revives.\"{01}\"Make {03:34} Ultimecia's only target.\n Ultimecia comes inside {03:34}.\n Ellone sends the 2 of 'em to the past.\"{01}\"Wait for Ultimecia to cast Time Compression.\n We go to the future through compressed time.\n Then face Ultimecia!  And win, of course!\""
  },
  {
   "id": 69,
@@ -352,7 +352,7 @@
  {
   "id": 70,
   "ja": "{03:34}\n「……大丈夫、私は大丈夫。\n　……{03:30}がいるから大丈夫」",
-  "en": "{03:34}\n\"...I'm okay, I'm okay.\n ...I'm okay, 'cause {03:30}'s here\""
+  "en": "{03:34}\n\"...I'm okay, I'm okay.\n ...I'm okay, 'cause {03:30}'s here.\""
  },
  {
   "id": 71,
@@ -372,12 +372,12 @@
  {
   "id": 74,
   "ja": "{03:34}\n「ねえ、サイファーいるのかな？」{01}「あいつ、自分の意志であそこにいるのかな？\n　それなら……仕方ないんだよね」",
-  "en": "{03:34}\n\"Hey, I wonder if Seifer's there?\"{01}\"Is he there of his own free will?\n If so... I guess it can't be helped\""
+  "en": "{03:34}\n\"Hey, I wonder if Seifer's there?\"{01}\"Is he there of his own free will?\n If so... I guess it can't be helped.\""
  },
  {
   "id": 75,
   "ja": "（俺たちの前に立ちふさがる気なら\n　……仕方がないな）",
-  "en": "(If he means to stand in our way\n ...it can't be helped)"
+  "en": "(If he means to stand in our way\n ...it can't be helped.)"
  },
  {
   "id": 76,
@@ -387,12 +387,12 @@
  {
   "id": 77,
   "ja": "ゼル\n「……けっこうキツイぜ」",
-  "en": "Zell\n\"...This is pretty rough\""
+  "en": "Zell\n\"...This is pretty rough.\""
  },
  {
   "id": 78,
   "ja": "キスティス\n「……作戦通り進んでるのかしら。　とっても不安なんだけど」",
-  "en": "Quistis\n\"...Is it going as planned?  I'm really uneasy\""
+  "en": "Quistis\n\"...Is it going as planned?  I'm really uneasy.\""
  },
  {
   "id": 79,
@@ -402,7 +402,7 @@
  {
   "id": 80,
   "ja": "{03:34}\n「で、ちゃんとやりとげたら、{03:30}は\n　わたしを思いっきりほめてよね～」",
-  "en": "{03:34}\n\"And when I pull it off, {03:30},\n you better praise me like cra~zy\""
+  "en": "{03:34}\n\"And when I pull it off, {03:30},\n you better praise me like cra~zy.\""
  },
  {
   "id": 81,
@@ -417,7 +417,7 @@
  {
   "id": 83,
   "ja": "セルフィ\n「きっついね～」",
-  "en": "Selphie\n\"This is tou~gh\""
+  "en": "Selphie\n\"This is tou~gh.\""
  },
  {
   "id": 84,

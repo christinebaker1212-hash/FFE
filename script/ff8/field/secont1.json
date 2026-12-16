@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "白いＳｅｅＤ\n「前は１人で、海を見張ってたけど\n　今は、ゾーンと交代だから、ちょっと楽だぜ」",
-  "en": "White SeeD\n\"I used to watch the sea alone, but now\n I take turns with Zone, so it's a bit easier\""
+  "en": "White SeeD\n\"I used to watch the sea alone, but now\n I take turns with Zone, so it's a bit easier.\""
  },
  {
   "id": 2,
   "ja": "ゾーン\n「海をずっと見てるのは\n　結構、退屈しないから、不思議だよな」",
-  "en": "Zone\n\"Funny thing is, staring at the sea\n all day doesn't get that boring\""
+  "en": "Zone\n\"Funny thing is, staring at the sea\n all day doesn't get that boring.\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "ゾーン\n「すといっくな生活が続くと……\n　『となりのカノジョ』って本を思い出すんだ……」{01}「あんないい本……\n　なんで売ったんだろうって……\n　はぁ～」{01}「やっぱり、気に入った物は……\n　いくらお金に困っても\n　簡単に売っちゃだめだよな」",
-  "en": "Zone\n\"When this stoyick life drags on...\n I think of that book, 'Girl Next Door'...\"{01}\"Such a good book...\n why did I ever sell it...\n sigh~\"{01}\"Really, things you love...\n no matter how strapped for cash you are,\n you shouldn't just sell 'em\""
+  "en": "Zone\n\"When this stoyick life drags on...\n I think of that book, 'Girl Next Door'...\"{01}\"Such a good book...\n why did I ever sell it...\n sigh~\"{01}\"Really, things you love...\n no matter how strapped for cash you are,\n you shouldn't just sell 'em.\""
  },
  {
   "id": 5,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "白いＳｅｅＤ\n「じゃぁ、ここに住んでも大丈夫だね。\n　ほとんど毎日魚がメインディ～ッシュだからなぁ」{01}「おかげで、骨だけは、みんな丈夫だけど\n　『肉が食いてぇ～』って、気分の時も……」",
-  "en": "White SeeD\n\"Then you'd be fine living here.\n Fish is the main di~sh almost every day\"{01}\"Thanks to that, our bones are all strong,\n but when you're in an 'I want meat~' mood...\""
+  "en": "White SeeD\n\"Then you'd be fine living here.\n Fish is the main di~sh almost every day.\"{01}\"Thanks to that, our bones are all strong,\n but when you're in an 'I want meat~' mood...\""
  },
  {
   "id": 17,
@@ -107,12 +107,12 @@
  {
   "id": 21,
   "ja": "白いＳｅｅＤ\n「僕も嫌いじゃないけど\n　本当に求めてやまないのは……」{01}「『に……{09:50}』……っとあぶねぇ～～！\n　その手にはのらないぜ」",
-  "en": "White SeeD\n\"I don't mind it, but what\n I really, truly crave is...\"{01}\"'M...{09:50}'... whoa, close one~~!\n I'm not falling for that\""
+  "en": "White SeeD\n\"I don't mind it, but what\n I really, truly crave is...\"{01}\"'M...{09:50}'... whoa, close one~~!\n I'm not falling for that.\""
  },
  {
   "id": 22,
   "ja": "白いＳｅｅＤ\n「じゃぁ、ここには住まないほうが無難だね。\n　ゾーンも最初、魚食えなくて苦労してたんだよ」{01}「フライにすれば食べられるようになったけど\n　なんで、生や煮たのがダメで、フライだといいのか\n　そこらへんの線引きが、僕にはよくわかんないや……」",
-  "en": "White SeeD\n\"Then you'd better not live here.\n Zone had a hard time eating fish at first\"{01}\"He got so he could eat it fried,\n but why raw or boiled's no good but fried is,\n I don't really get where he draws that line...\""
+  "en": "White SeeD\n\"Then you'd better not live here.\n Zone had a hard time eating fish at first.\"{01}\"He got so he could eat it fried,\n but why raw or boiled's no good but fried is,\n I don't really get where he draws that line...\""
  },
  {
   "id": 23,
@@ -132,6 +132,6 @@
  {
   "id": 26,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

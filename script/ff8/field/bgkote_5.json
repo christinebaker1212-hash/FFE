@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "ゼル\n「そうだけどよ、あんたの放送聞いて\n　飛び起きたぜ」",
-  "en": "Zell\n\"Yeah, but I heard your announcement\n and jumped right up\""
+  "en": "Zell\n\"Yeah, but I heard your announcement\n and jumped right up.\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「あのな、{03:30}\n　ちょっと来てくれ」",
-  "en": "Zell\n\"Hey, {03:30},\n c'mere a sec\""
+  "en": "Zell\n\"Hey, {03:30},\n c'mere a sec.\""
  },
  {
   "id": 9,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ゼル\n「その指輪、オレにくれ。\n　いや、貸してくれるだけでいい」{01}「無くしたりしないからよ！\n　な、貸してくれ！」",
-  "en": "Zell\n\"Give me that ring.\n No, just lending it's fine\"{01}\"I won't lose it!\n C'mon, lend it to me!\""
+  "en": "Zell\n\"Give me that ring.\n No, just lending it's fine.\"{01}\"I won't lose it!\n C'mon, lend it to me!\""
  },
  {
   "id": 13,
@@ -72,22 +72,22 @@
  {
   "id": 14,
   "ja": "ゼル\n「理由は言えねえ」",
-  "en": "Zell\n\"Can't tell you why\""
+  "en": "Zell\n\"Can't tell you why.\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「でも、貸してくれ」",
-  "en": "Zell\n\"But lend it to me\""
+  "en": "Zell\n\"But lend it to me.\""
  },
  {
   "id": 16,
   "ja": "（なんだよ……\n　この指輪、気に入ってるんだからな。\n　まあ、貸すくらいならいいか）",
-  "en": "(What...\n I like this ring, you know.\n Well, I guess lending it is okay)"
+  "en": "(What...\n I like this ring, you know.\n Well, I guess lending it is okay.)"
  },
  {
   "id": 17,
   "ja": "{03:30}\n「無くすなよ」",
-  "en": "{03:30}\n\"Don't lose it\""
+  "en": "{03:30}\n\"Don't lose it.\""
  },
  {
   "id": 18,
@@ -112,17 +112,17 @@
  {
   "id": 22,
   "ja": "ゼル\n「ケチくさいこと言うなよ」",
-  "en": "Zell\n\"Don't be so stingy\""
+  "en": "Zell\n\"Don't be so stingy.\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「わかったよ！」{01}「{03:30}はケチな奴。\n　忘れてたぜ」",
-  "en": "Zell\n\"Fine!\"{01}\"{03:30}'s a cheapskate.\n Forgot about that\""
+  "en": "Zell\n\"Fine!\"{01}\"{03:30}'s a cheapskate.\n Forgot about that.\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「さ、{03:30}。\n　ここはオレにまかせて\n　あんた、行けよ」",
-  "en": "Zell\n\"Go on, {03:30}.\n Leave this to me,\n you go\""
+  "en": "Zell\n\"Go on, {03:30}.\n Leave this to me,\n you go.\""
  },
  {
   "id": 25,
@@ -147,17 +147,17 @@
  {
   "id": 29,
   "ja": "{03:34}\n「……わたし、戦うから。\n　守られるだけじゃイヤだから戦う」{01}「わたしにも誰かが守れるなら、戦う。\n　みんなと一緒にいたいから、戦う」",
-  "en": "{03:34}\n\"...I'm going to fight.\n I don't want to just be protected, so I'll fight\"{01}\"If I can protect someone too, I'll fight.\n I want to be with everyone, so I'll fight\""
+  "en": "{03:34}\n\"...I'm going to fight.\n I don't want to just be protected, so I'll fight.\"{01}\"If I can protect someone too, I'll fight.\n I want to be with everyone, so I'll fight.\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「戦わなくちゃ、あなたに認めて\n　もらえないなら……戦う」",
-  "en": "{03:34}\n\"If I have to fight for you\n to accept me... then I'll fight\""
+  "en": "{03:34}\n\"If I have to fight for you\n to accept me... then I'll fight.\""
  },
  {
   "id": 31,
   "ja": "{03:30}\n「……気をつけろよ」",
-  "en": "{03:30}\n\"...Be careful\""
+  "en": "{03:30}\n\"...Be careful.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{03:30}\n「ゼル！\n　ここはまかせたぞ」",
-  "en": "{03:30}\n\"Zell!\n I'm leaving this to you\""
+  "en": "{03:30}\n\"Zell!\n I'm leaving this to you.\""
  },
  {
   "id": 34,
@@ -177,22 +177,22 @@
  {
   "id": 35,
   "ja": "キスティス\n「ここが外部からの侵入の\n　可能性がある場所ね」{01}「それだけに重要な守備拠点よ」",
-  "en": "Quistis\n\"This is where an invasion from\n outside could happen\"{01}\"Which makes it a vital defense point\""
+  "en": "Quistis\n\"This is where an invasion from\n outside could happen.\"{01}\"Which makes it a vital defense point.\""
  },
  {
   "id": 36,
   "ja": "セルフィ\n「な～る、ここが外部からの侵入の\n　可能性がある場所」{01}「だから重要な守備拠点なのね」",
-  "en": "Selphie\n\"I see~, this is where an invasion\n from outside could happen\"{01}\"So it's a vital defense point\""
+  "en": "Selphie\n\"I see~, this is where an invasion\n from outside could happen.\"{01}\"So it's a vital defense point.\""
  },
  {
   "id": 37,
   "ja": "アーヴァイン\n「ここが外部からの侵入の\n　可能性がある場所か」{01}「それだけに重要な守備拠点なんだ」",
-  "en": "Irvine\n\"So this is where an invasion\n from outside could happen\"{01}\"Which makes it a vital defense point\""
+  "en": "Irvine\n\"So this is where an invasion\n from outside could happen.\"{01}\"Which makes it a vital defense point.\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「もっともっと走れ！\n　敵はこの先からやってくる」",
-  "en": "Zell\n\"Run, run harder!\n The enemy's coming from up ahead\""
+  "en": "Zell\n\"Run, run harder!\n The enemy's coming from up ahead.\""
  },
  {
   "id": 39,
@@ -202,12 +202,12 @@
  {
   "id": 40,
   "ja": "ゼル\n「{03:34}、これ」",
-  "en": "Zell\n\"{03:34}, here\""
+  "en": "Zell\n\"{03:34}, here.\""
  },
  {
   "id": 41,
   "ja": "ゼル\n「{03:30}から借りたんだ」{01}「これ見ながら同じの作ってやるよ。\n　だからそれまで持っててくれ」",
-  "en": "Zell\n\"I borrowed it from {03:30}\"{01}\"I'll look at it and make you one just like it.\n So hold on to it till then\""
+  "en": "Zell\n\"I borrowed it from {03:30}\"{01}\"I'll look at it and make you one just like it.\n So hold on to it till then.\""
  },
  {
   "id": 42,
@@ -217,17 +217,17 @@
  {
   "id": 43,
   "ja": "ゼル\n「あん？\n　ただ貸せって言っただけだぜ」",
-  "en": "Zell\n\"Huh?\n I just told him to lend it to me\""
+  "en": "Zell\n\"Huh?\n I just told him to lend it to me.\""
  },
  {
   "id": 44,
   "ja": "{03:34}\n「……かっこいいけど\n　サイズ大きすぎ」",
-  "en": "{03:34}\n\"...It's cool, but\n way too big\""
+  "en": "{03:34}\n\"...It's cool, but\n way too big.\""
  },
  {
   "id": 45,
   "ja": "キスティス\n「みんな戦ってるんだから後にしましょ。\n　さあ、行くわよ」",
-  "en": "Quistis\n\"Everyone's fighting, let's do that later.\n Come on, let's go\""
+  "en": "Quistis\n\"Everyone's fighting, let's do that later.\n Come on, let's go.\""
  },
  {
   "id": 46,

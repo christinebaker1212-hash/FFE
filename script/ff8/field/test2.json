@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「何もないでおじゃる\n　バカでおじゃる」",
-  "en": "\"There's nothing here, ojaru\n You're dumb, ojaru\""
+  "en": "\"There's nothing here, ojaru\n You're dumb, ojaru.\""
  },
  {
   "id": 4,
@@ -322,12 +322,12 @@
  {
   "id": 64,
   "ja": "スクロールテストですぅ～\n「みぎキーおしっぱで　みぎにスクロール\n　はなせば、もとにもどるよん\n　やめたい時は　しかくボタンをおしっぱだ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "It's a scroll test~\n\"Hold the right key  to scroll right\n let go, and it goes back, kay\n when you wanna stop  hold the square button\n confirm this message with circle to start, k\""
+  "en": "It's a scroll test~\n\"Hold the right key  to scroll right\n let go, and it goes back, kay\n when you wanna stop  hold the square button\n confirm this message with circle to start, k.\""
  },
  {
   "id": 65,
   "ja": "「みぎキーおしっぱで　みぎにスクロール\n　はなせば、もとにもどる\n　やめたい時は　しかくボタンをおしっぱ」",
-  "en": "\"Hold the right key  to scroll right\n let go, and it goes back\n when you wanna stop  hold the square button\""
+  "en": "\"Hold the right key  to scroll right\n let go, and it goes back\n when you wanna stop  hold the square button.\""
  },
  {
   "id": 66,
@@ -347,17 +347,17 @@
  {
   "id": 69,
   "ja": "「じゃあ……　{06:23}３１２４{06:27}\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "\"Okay...  {06:23}3124{06:27}\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
+  "en": "\"Okay...  {06:23}3124{06:27}\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k.\""
  },
  {
   "id": 70,
   "ja": "「じゃあ……　５６７７\n　え……？　１～４じゃないよね～？\n　話しがちがうって？」{01}「だいじょうぶ、たしたらそのすうじになるように\n　ボタンを２つ同時におしてみそ\n　６なら　２　と　４　だよん」{01}「じゃあ……　５６７７\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "\"Okay...  5677\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n so they add up to that number\n for 6, it's  2  and  4, kay\"{01}\"Okay...  5677\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
+  "en": "\"Okay...  5677\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n so they add up to that number\n for 6, it's  2  and  4, kay.\"{01}\"Okay...  5677\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k.\""
  },
  {
   "id": 71,
   "ja": "「じゃあ……　８９８９\n　え……？　１～４じゃないよね～？\n　話しがちがうって？」{01}「だいじょうぶ、たしたらそのすうじになるように\n　ボタンを３つ同時におしてみそ\n　８なら　１　と　３　と　４　だよん」{01}「わかりにくいばあいは\n　ぼたんぜんぶのすうじをたすと　１０だから\n　８のときは　２のまるいがいの３つをおせばいいよん」{01}「じゃあ……　８９８９\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": "\"Okay...  8989\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n press 3 buttons at once\n for 8, it's  1  and  3  and  4, kay\"{01}\"If that's confusing,\n all the buttons add up to  10, so\n for 8, just press the 3 that aren't 2, kay\"{01}\"Okay...  8989\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
+  "en": "\"Okay...  8989\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n press 3 buttons at once\n for 8, it's  1  and  3  and  4, kay.\"{01}\"If that's confusing,\n all the buttons add up to  10, so\n for 8, just press the 3 that aren't 2, kay.\"{01}\"Okay...  8989\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k.\""
  },
  {
   "id": 72,
@@ -402,7 +402,7 @@
  {
   "id": 80,
   "ja": "キャラいろがえテストですぅ～\n「このメッセージを\n　まるボタンけっていでスタートら」",
-  "en": "It's a character color change test~\n\"Confirm this message\n with circle to start, k\""
+  "en": "It's a character color change test~\n\"Confirm this message\n with circle to start, k.\""
  },
  {
   "id": 81,
@@ -442,7 +442,7 @@
  {
   "id": 88,
   "ja": "キスティス\n「まさか本気だとは\n　{06:21}思わなかった」",
-  "en": "Quistis\n\"I never thought\n {06:21}you were serious\""
+  "en": "Quistis\n\"I never thought\n {06:21}you were serious.\""
  },
  {
   "id": 89,
@@ -452,7 +452,7 @@
  {
   "id": 90,
   "ja": "ゼル\n「さわらないで……ください」",
-  "en": "Zell\n\"Don't touch me... please\""
+  "en": "Zell\n\"Don't touch me... please.\""
  },
  {
   "id": 91,
@@ -462,7 +462,7 @@
  {
   "id": 92,
   "ja": "にせスコール２くん\n「つーかーまーえーたー！\n　むしゃむしゃむしゃむしゃ……\n　うー……げぷ」",
-  "en": "Fake Squall 2-kun\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp\""
+  "en": "Fake Squall 2-kun\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp.\""
  },
  {
   "id": 93,
@@ -487,42 +487,42 @@
  {
   "id": 97,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことバラムのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Balamb's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Balamb's\n and try a game, sir.\""
  },
  {
   "id": 98,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Galbadia's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Galbadia's\n and try a game, sir.\""
  },
  {
   "id": 99,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことトラビアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Trabia's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Trabia's\n and try a game, sir.\""
  },
  {
   "id": 100,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことセントラのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Centra's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Centra's\n and try a game, sir.\""
  },
  {
   "id": 101,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことドールのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Dollet's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Dollet's\n and try a game, sir.\""
  },
  {
   "id": 102,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with F.H.'s\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with F.H.'s\n and try a game, sir.\""
  },
  {
   "id": 103,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Space's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Space's\n and try a game, sir.\""
  },
  {
   "id": 104,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね」{01}「こことエスタのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir\"{01}\"Let's mix the rules here with Esta's\n and try a game, sir\""
+  "en": "\"Mr. SeeD, looks like you know rules\n not from this area, sir.\"{01}\"Let's mix the rules here with Esta's\n and try a game, sir.\""
  },
  {
   "id": 105,

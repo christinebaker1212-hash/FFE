@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "警備兵\n「話は聞いております。\n　中で職員が待ってますよ」",
-  "en": "Guard\n\"We've been told about you.\n The staff are waiting inside\""
+  "en": "Guard\n\"We've been told about you.\n The staff are waiting inside.\""
  },
  {
   "id": 2,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "イデア\n「ゼル、とりあえず\n　{06:25}【首都】{06:27}へ向かいましょう」{01}「{06:25}【オダイン博士】{06:27}に会えば、\n　何かわかるかもしれません」",
-  "en": "Edea\n\"Zell, for now let's\n head to the {06:25}[Capital]{06:27}\"{01}\"If we see {06:25}[Dr. Odine]{06:27},\n we may learn something\""
+  "en": "Edea\n\"Zell, for now let's\n head to the {06:25}[Capital]{06:27}\"{01}\"If we see {06:25}[Dr. Odine]{06:27},\n we may learn something.\""
  },
  {
   "id": 12,
@@ -77,17 +77,17 @@
  {
   "id": 15,
   "ja": "警備兵\n「……しょ、しょうがないな～」",
-  "en": "Guard\n\"...W-well, can't be he~lped\""
+  "en": "Guard\n\"...W-well, can't be he~lped.\""
  },
  {
   "id": 16,
   "ja": "警備兵\n「おい、オ、オレ、\n　ちょっとトイレ行って来るわ」",
-  "en": "Guard\n\"Hey, I-I'm gonna\n go to the restroom real quick\""
+  "en": "Guard\n\"Hey, I-I'm gonna\n go to the restroom real quick.\""
  },
  {
   "id": 17,
   "ja": "警備兵\n「ん？　ああ。\n　早く行って来いよ」",
-  "en": "Guard\n\"Hm? Ah.\n Hurry up and go\""
+  "en": "Guard\n\"Hm? Ah.\n Hurry up and go.\""
  },
  {
   "id": 18,
@@ -97,42 +97,42 @@
  {
   "id": 19,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことバラムのルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Balamb rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Balamb rules\n with ours and play a game.\""
  },
  {
   "id": 20,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことガルバディアのルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Galbadia rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Galbadia rules\n with ours and play a game.\""
  },
  {
   "id": 21,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことトラビアのルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Trabia rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Trabia rules\n with ours and play a game.\""
  },
  {
   "id": 22,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことセントラのルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Centra rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Centra rules\n with ours and play a game.\""
  },
  {
   "id": 23,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことドールのルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Dollet rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Dollet rules\n with ours and play a game.\""
  },
  {
   "id": 24,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the F.H. rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the F.H. rules\n with ours and play a game.\""
  },
  {
   "id": 25,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「ここと宇宙のルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Space rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Space rules\n with ours and play a game.\""
  },
  {
   "id": 26,
   "ja": "警備兵\n「このエリアにはないルールを\n　知ってるようだね」{01}「こことエスタのルールをまぜて\n　ゲームをしよう」",
-  "en": "Guard\n\"Looks like you know rules\n not found in this area\"{01}\"Let's mix in the Esta rules\n with ours and play a game\""
+  "en": "Guard\n\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix in the Esta rules\n with ours and play a game.\""
  },
  {
   "id": 27,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "警備兵\n「ちぇっ……サボりそこねたぜ。\n　まあ、５枚以上集めたら\n　またさそってくれよな」",
-  "en": "Guard\n\"Tch... missed my chance to slack off.\n Well, once you've got 5 or more cards,\n invite me again\""
+  "en": "Guard\n\"Tch... missed my chance to slack off.\n Well, once you've got 5 or more cards,\n invite me again.\""
  },
  {
   "id": 45,
@@ -237,6 +237,6 @@
  {
   "id": 47,
   "ja": "警備兵\n「なかなかイイ勝負だったな。\n　決着はまた今度だな」",
-  "en": "Guard\n\"That was a pretty good match.\n We'll settle it another time\""
+  "en": "Guard\n\"That was a pretty good match.\n We'll settle it another time.\""
  }
 ]

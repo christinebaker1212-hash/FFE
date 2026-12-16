@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "{03:30}\n「真夜中過ぎだ」",
-  "en": "{03:30}\n\"Past midnight\""
+  "en": "{03:30}\n\"Past midnight.\""
  },
  {
   "id": 3,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "キスティス\n「これで、あなたと同じＳｅｅＤよ。\n　一緒に仕事することもあるかもね」",
-  "en": "Quistis\n\"Now I'm SeeD, same as you.\n Maybe we'll even work together\""
+  "en": "Quistis\n\"Now I'm SeeD, same as you.\n Maybe we'll even work together.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「……そうか」",
-  "en": "{03:30}\n\"...I see\""
+  "en": "{03:30}\n\"...I see.\""
  },
  {
   "id": 7,
@@ -42,17 +42,17 @@
  {
   "id": 8,
   "ja": "{03:30}\n「そう決まったんだろ？\n　だったら、従うしかない」",
-  "en": "{03:30}\n\"It's been decided, right?\n Then all you can do is obey\""
+  "en": "{03:30}\n\"It's been decided, right?\n Then all you can do is obey.\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「……私、教官失格なんだって。\n　指導力不足だって言われた」",
-  "en": "Quistis\n\"...They say I'm unfit to be an instructor.\n They told me I lack leadership\""
+  "en": "Quistis\n\"...They say I'm unfit to be an instructor.\n They told me I lack leadership.\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「１５歳の時ＳｅｅＤになって\n　１７歳で教官の資格をとったの」{01}「それからまだ１年しか\n　たってないのに……」",
-  "en": "Quistis\n\"I became SeeD at 15,\n and got my instructor license at 17\"{01}\"And it's been only a year\n since then...\""
+  "en": "Quistis\n\"I became SeeD at 15,\n and got my instructor license at 17.\"{01}\"And it's been only a year\n since then...\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "キスティス\n「いろいろがんばってきたんだけどね」",
-  "en": "Quistis\n\"I worked hard at so many things, you know\""
+  "en": "Quistis\n\"I worked hard at so many things, you know.\""
  },
  {
   "id": 13,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "{03:30}\n「そういう話は嫌いなんだ」",
-  "en": "{03:30}\n\"I hate that kind of talk\""
+  "en": "{03:30}\n\"I hate that kind of talk.\""
  },
  {
   "id": 17,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "キスティス\n「何か言ってもらおうなんて\n　思ってないわ」{01}「話を聞いてくれるだけで\n　いいのよ」",
-  "en": "Quistis\n\"I wasn't expecting you\n to say anything\"{01}\"Just listening to me\n is enough\""
+  "en": "Quistis\n\"I wasn't expecting you\n to say anything.\"{01}\"Just listening to me\n is enough.\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「だったら壁にでも話してろよ」",
-  "en": "{03:30}\n\"Then go talk to a wall\""
+  "en": "{03:30}\n\"Then go talk to a wall.\""
  },
  {
   "id": 20,
@@ -112,11 +112,11 @@
  {
   "id": 22,
   "ja": "{03:30}\n「俺は他人の荷物は持ちたくない」",
-  "en": "{03:30}\n\"I don't want to carry other people's baggage\""
+  "en": "{03:30}\n\"I don't want to carry others' baggage.\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「……指導力不足……教官失格。\n　なるほど、納得かな」",
-  "en": "Quistis\n\"...Lacking leadership... unfit as an instructor.\n I see, that makes sense, I suppose\""
+  "en": "Quistis\n\"...Lacking leadership... unfit as an instructor.\n I see, that makes sense, I suppose.\""
  }
 ]

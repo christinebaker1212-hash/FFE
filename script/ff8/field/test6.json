@@ -17,47 +17,47 @@
  {
   "id": 3,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Balamb's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Balamb's\n and play a game.\""
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Galbadia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Galbadia's\n and play a game.\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Trabia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Trabia's\n and play a game.\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Centra's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Centra's\n and play a game.\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Dollet's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Dollet's\n and play a game.\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with F.H.'s\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with F.H.'s\n and play a game.\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Space's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Space's\n and play a game.\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Esta's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Esta's\n and play a game.\""
  },
  {
   "id": 11,
   "ja": "「カードが５枚以上ないと\n　ゲームはできないよ」",
-  "en": "\"You can't play\n without at least 5 cards\""
+  "en": "\"You can't play\n without at least 5 cards.\""
  },
  {
   "id": 12,
@@ -142,42 +142,42 @@
  {
   "id": 28,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 29,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 30,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 31,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 32,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 33,
   "ja": "「ＦＨ」",
-  "en": "\"FH\""
+  "en": "\"FH.\""
  },
  {
   "id": 34,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 35,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 36,
@@ -212,447 +212,447 @@
  {
   "id": 42,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  },
  {
   "id": 43,
   "ja": "「記憶している場所」",
-  "en": "\"Remembered place\""
+  "en": "\"Remembered place.\""
  },
  {
   "id": 44,
   "ja": "「前回カードをした場所」",
-  "en": "\"Place of last card game\""
+  "en": "\"Place of last card game.\""
  },
  {
   "id": 45,
   "ja": "「記憶しているルール」",
-  "en": "\"Remembered rules\""
+  "en": "\"Remembered rules.\""
  },
  {
   "id": 46,
   "ja": "「バラムの場所のルール」",
-  "en": "\"Rules of the Balamb place\""
+  "en": "\"Rules of the Balamb place.\""
  },
  {
   "id": 47,
   "ja": "「ガルバディアの場所のルール」",
-  "en": "\"Rules of the Galbadia place\""
+  "en": "\"Rules of the Galbadia place.\""
  },
  {
   "id": 48,
   "ja": "「トラビアの場所のルール」",
-  "en": "\"Rules of the Trabia place\""
+  "en": "\"Rules of the Trabia place.\""
  },
  {
   "id": 49,
   "ja": "「セントラの場所のルール」",
-  "en": "\"Rules of the Centra place\""
+  "en": "\"Rules of the Centra place.\""
  },
  {
   "id": 50,
   "ja": "「ドールの場所のルール」",
-  "en": "\"Rules of the Dollet place\""
+  "en": "\"Rules of the Dollet place.\""
  },
  {
   "id": 51,
   "ja": "「ＦＨの場所のルール」",
-  "en": "\"Rules of the FH place\""
+  "en": "\"Rules of the FH place.\""
  },
  {
   "id": 52,
   "ja": "「宇宙の場所のルール」",
-  "en": "\"Rules of the Space place\""
+  "en": "\"Rules of the Space place.\""
  },
  {
   "id": 53,
   "ja": "「エスタの場所のルール」",
-  "en": "\"Rules of the Esta place\""
+  "en": "\"Rules of the Esta place.\""
  },
  {
   "id": 54,
   "ja": "「００００００」",
-  "en": "\"000000\""
+  "en": "\"000000.\""
  },
  {
   "id": 55,
   "ja": "「０００００１」",
-  "en": "\"000001\""
+  "en": "\"000001.\""
  },
  {
   "id": 56,
   "ja": "「００００１０」",
-  "en": "\"000010\""
+  "en": "\"000010.\""
  },
  {
   "id": 57,
   "ja": "「００００１１」",
-  "en": "\"000011\""
+  "en": "\"000011.\""
  },
  {
   "id": 58,
   "ja": "「０００１００」",
-  "en": "\"000100\""
+  "en": "\"000100.\""
  },
  {
   "id": 59,
   "ja": "「０００１０１」",
-  "en": "\"000101\""
+  "en": "\"000101.\""
  },
  {
   "id": 60,
   "ja": "「０００１１０」",
-  "en": "\"000110\""
+  "en": "\"000110.\""
  },
  {
   "id": 61,
   "ja": "「０００１１１」",
-  "en": "\"000111\""
+  "en": "\"000111.\""
  },
  {
   "id": 62,
   "ja": "「００１０００」",
-  "en": "\"001000\""
+  "en": "\"001000.\""
  },
  {
   "id": 63,
   "ja": "「００１００１」",
-  "en": "\"001001\""
+  "en": "\"001001.\""
  },
  {
   "id": 64,
   "ja": "「００１０１０」",
-  "en": "\"001010\""
+  "en": "\"001010.\""
  },
  {
   "id": 65,
   "ja": "「００１０１１」",
-  "en": "\"001011\""
+  "en": "\"001011.\""
  },
  {
   "id": 66,
   "ja": "「００１１００」",
-  "en": "\"001100\""
+  "en": "\"001100.\""
  },
  {
   "id": 67,
   "ja": "「００１１０１」",
-  "en": "\"001101\""
+  "en": "\"001101.\""
  },
  {
   "id": 68,
   "ja": "「００１１１０」",
-  "en": "\"001110\""
+  "en": "\"001110.\""
  },
  {
   "id": 69,
   "ja": "「００１１１１」",
-  "en": "\"001111\""
+  "en": "\"001111.\""
  },
  {
   "id": 70,
   "ja": "「０１００００」",
-  "en": "\"010000\""
+  "en": "\"010000.\""
  },
  {
   "id": 71,
   "ja": "「０１０００１」",
-  "en": "\"010001\""
+  "en": "\"010001.\""
  },
  {
   "id": 72,
   "ja": "「０１００１０」",
-  "en": "\"010010\""
+  "en": "\"010010.\""
  },
  {
   "id": 73,
   "ja": "「０１００１１」",
-  "en": "\"010011\""
+  "en": "\"010011.\""
  },
  {
   "id": 74,
   "ja": "「０１０１００」",
-  "en": "\"010100\""
+  "en": "\"010100.\""
  },
  {
   "id": 75,
   "ja": "「０１０１０１」",
-  "en": "\"010101\""
+  "en": "\"010101.\""
  },
  {
   "id": 76,
   "ja": "「０１０１１０」",
-  "en": "\"010110\""
+  "en": "\"010110.\""
  },
  {
   "id": 77,
   "ja": "「０１０１１１」",
-  "en": "\"010111\""
+  "en": "\"010111.\""
  },
  {
   "id": 78,
   "ja": "「０１１０００」",
-  "en": "\"011000\""
+  "en": "\"011000.\""
  },
  {
   "id": 79,
   "ja": "「０１１００１」",
-  "en": "\"011001\""
+  "en": "\"011001.\""
  },
  {
   "id": 80,
   "ja": "「０１１０１０」",
-  "en": "\"011010\""
+  "en": "\"011010.\""
  },
  {
   "id": 81,
   "ja": "「０１１０１１」",
-  "en": "\"011011\""
+  "en": "\"011011.\""
  },
  {
   "id": 82,
   "ja": "「０１１１００」",
-  "en": "\"011100\""
+  "en": "\"011100.\""
  },
  {
   "id": 83,
   "ja": "「０１１１０１」",
-  "en": "\"011101\""
+  "en": "\"011101.\""
  },
  {
   "id": 84,
   "ja": "「０１１１１０」",
-  "en": "\"011110\""
+  "en": "\"011110.\""
  },
  {
   "id": 85,
   "ja": "「０１１１１１」",
-  "en": "\"011111\""
+  "en": "\"011111.\""
  },
  {
   "id": 86,
   "ja": "「１０００００」",
-  "en": "\"100000\""
+  "en": "\"100000.\""
  },
  {
   "id": 87,
   "ja": "「１００００１」",
-  "en": "\"100001\""
+  "en": "\"100001.\""
  },
  {
   "id": 88,
   "ja": "「１０００１０」",
-  "en": "\"100010\""
+  "en": "\"100010.\""
  },
  {
   "id": 89,
   "ja": "「１０００１１」",
-  "en": "\"100011\""
+  "en": "\"100011.\""
  },
  {
   "id": 90,
   "ja": "「１００１００」",
-  "en": "\"100100\""
+  "en": "\"100100.\""
  },
  {
   "id": 91,
   "ja": "「１００１０１」",
-  "en": "\"100101\""
+  "en": "\"100101.\""
  },
  {
   "id": 92,
   "ja": "「１００１１０」",
-  "en": "\"100110\""
+  "en": "\"100110.\""
  },
  {
   "id": 93,
   "ja": "「１００１１１」",
-  "en": "\"100111\""
+  "en": "\"100111.\""
  },
  {
   "id": 94,
   "ja": "「１０１０００」",
-  "en": "\"101000\""
+  "en": "\"101000.\""
  },
  {
   "id": 95,
   "ja": "「１０１００１」",
-  "en": "\"101001\""
+  "en": "\"101001.\""
  },
  {
   "id": 96,
   "ja": "「１０１０１０」",
-  "en": "\"101010\""
+  "en": "\"101010.\""
  },
  {
   "id": 97,
   "ja": "「１０１０１１」",
-  "en": "\"101011\""
+  "en": "\"101011.\""
  },
  {
   "id": 98,
   "ja": "「１０１１００」",
-  "en": "\"101100\""
+  "en": "\"101100.\""
  },
  {
   "id": 99,
   "ja": "「１０１１０１」",
-  "en": "\"101101\""
+  "en": "\"101101.\""
  },
  {
   "id": 100,
   "ja": "「１０１１１０」",
-  "en": "\"101110\""
+  "en": "\"101110.\""
  },
  {
   "id": 101,
   "ja": "「１０１１１１」",
-  "en": "\"101111\""
+  "en": "\"101111.\""
  },
  {
   "id": 102,
   "ja": "「１１００００」",
-  "en": "\"110000\""
+  "en": "\"110000.\""
  },
  {
   "id": 103,
   "ja": "「１１０００１」",
-  "en": "\"110001\""
+  "en": "\"110001.\""
  },
  {
   "id": 104,
   "ja": "「１１００１０」",
-  "en": "\"110010\""
+  "en": "\"110010.\""
  },
  {
   "id": 105,
   "ja": "「１１００１１」",
-  "en": "\"110011\""
+  "en": "\"110011.\""
  },
  {
   "id": 106,
   "ja": "「１１０１００」",
-  "en": "\"110100\""
+  "en": "\"110100.\""
  },
  {
   "id": 107,
   "ja": "「１１０１０１」",
-  "en": "\"110101\""
+  "en": "\"110101.\""
  },
  {
   "id": 108,
   "ja": "「１１０１１０」",
-  "en": "\"110110\""
+  "en": "\"110110.\""
  },
  {
   "id": 109,
   "ja": "「１１０１１１」",
-  "en": "\"110111\""
+  "en": "\"110111.\""
  },
  {
   "id": 110,
   "ja": "「１１１０００」",
-  "en": "\"111000\""
+  "en": "\"111000.\""
  },
  {
   "id": 111,
   "ja": "「１１１００１」",
-  "en": "\"111001\""
+  "en": "\"111001.\""
  },
  {
   "id": 112,
   "ja": "「１１１０１０」",
-  "en": "\"111010\""
+  "en": "\"111010.\""
  },
  {
   "id": 113,
   "ja": "「１１１０１１」",
-  "en": "\"111011\""
+  "en": "\"111011.\""
  },
  {
   "id": 114,
   "ja": "「１１１１００」",
-  "en": "\"111100\""
+  "en": "\"111100.\""
  },
  {
   "id": 115,
   "ja": "「１１１１０１」",
-  "en": "\"111101\""
+  "en": "\"111101.\""
  },
  {
   "id": 116,
   "ja": "「１１１１１０」",
-  "en": "\"111110\""
+  "en": "\"111110.\""
  },
  {
   "id": 117,
   "ja": "「１１１１１１」",
-  "en": "\"111111\""
+  "en": "\"111111.\""
  },
  {
   "id": 118,
   "ja": "「０」",
-  "en": "\"0\""
+  "en": "\"0.\""
  },
  {
   "id": 119,
   "ja": "「１」",
-  "en": "\"1\""
+  "en": "\"1.\""
  },
  {
   "id": 120,
   "ja": "「２」",
-  "en": "\"2\""
+  "en": "\"2.\""
  },
  {
   "id": 121,
   "ja": "「３」",
-  "en": "\"3\""
+  "en": "\"3.\""
  },
  {
   "id": 122,
   "ja": "「４」",
-  "en": "\"4\""
+  "en": "\"4.\""
  },
  {
   "id": 123,
   "ja": "「５」",
-  "en": "\"5\""
+  "en": "\"5.\""
  },
  {
   "id": 124,
   "ja": "「６」",
-  "en": "\"6\""
+  "en": "\"6.\""
  },
  {
   "id": 125,
   "ja": "「７」",
-  "en": "\"7\""
+  "en": "\"7.\""
  },
  {
   "id": 126,
   "ja": "「８」",
-  "en": "\"8\""
+  "en": "\"8.\""
  },
  {
   "id": 127,
   "ja": "「９」",
-  "en": "\"9\""
+  "en": "\"9.\""
  },
  {
   "id": 128,
   "ja": "「１０」",
-  "en": "\"10\""
+  "en": "\"10.\""
  },
  {
   "id": 129,
   "ja": "「１１」",
-  "en": "\"11\""
+  "en": "\"11.\""
  },
  {
   "id": 130,
   "ja": "「カードを１０枚ゲット\n　ルールセット」",
-  "en": "\"Get 10 cards\n Rule set\""
+  "en": "\"Get 10 cards\n Rule set.\""
  },
  {
   "id": 131,
@@ -737,87 +737,87 @@
  {
   "id": 147,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Balamb's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Balamb's\n and play a game.\""
  },
  {
   "id": 148,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Galbadia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Galbadia's\n and play a game.\""
  },
  {
   "id": 149,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Trabia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Trabia's\n and play a game.\""
  },
  {
   "id": 150,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Centra's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Centra's\n and play a game.\""
  },
  {
   "id": 151,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Dollet's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Dollet's\n and play a game.\""
  },
  {
   "id": 152,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with F.H.'s\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with F.H.'s\n and play a game.\""
  },
  {
   "id": 153,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Space's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Space's\n and play a game.\""
  },
  {
   "id": 154,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Esta's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Esta's\n and play a game.\""
  },
  {
   "id": 155,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Balamb's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Balamb's\n and play a game.\""
  },
  {
   "id": 156,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Galbadia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Galbadia's\n and play a game.\""
  },
  {
   "id": 157,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Trabia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Trabia's\n and play a game.\""
  },
  {
   "id": 158,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Centra's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Centra's\n and play a game.\""
  },
  {
   "id": 159,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Dollet's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Dollet's\n and play a game.\""
  },
  {
   "id": 160,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with F.H.'s\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with F.H.'s\n and play a game.\""
  },
  {
   "id": 161,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Space's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Space's\n and play a game.\""
  },
  {
   "id": 162,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Esta's\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\"{01}\"Let's mix the rules here with Esta's\n and play a game.\""
  },
  {
   "id": 163,
   "ja": "クイーン\n「わたしはカードクイーン。\n　カードゲームのルールの乱れを\n　監視するために世界を旅してます」",
-  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules\""
+  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules.\""
  },
  {
   "id": 164,
@@ -832,67 +832,67 @@
  {
   "id": 166,
   "ja": "クイーン\n「カードゲーム自体のルールは\n　各エリアによって違います」{01}「あなたがエリアからエリアへ\n　わたり歩くことによってルールが\n　伝達されていきます」{01}「トレードのルールはカードゲームが\n　一番盛んなエリアを中心に\n　どんどんまわりに伝わっていきます」{01}「カードが盛んなエリアもあなたの\n　行動によって移りかわっていきます」{01}「また、わたしがいるエリアは\n　わたしの影響でトレードルールが\n　変化することもあります」",
-  "en": "Queen\n\"The rules of the card game itself\n differ from area to area\"{01}\"As you travel from area to area,\n the rules are\n passed along\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular\"{01}\"Which area cards are popular in\n also shifts with your actions\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence\""
+  "en": "Queen\n\"The rules of the card game itself\n differ from area to area.\"{01}\"As you travel from area to area,\n the rules are\n passed along.\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular.\"{01}\"Which area cards are popular in\n also shifts with your actions.\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence.\""
  },
  {
   "id": 167,
   "ja": "クイーン\n「わたしの父はこの街で画家をしています。\n　カードのいくつかは夫の作品です。\n　今でもたまに気がむくと新作を描いてます」",
-  "en": "Queen\n\"My father works as a painter in this town.\n Some of the cards are my husband's work.\n Even now he draws new ones when he likes\""
+  "en": "Queen\n\"My father works as a painter in this town.\n Some of the cards are my husband's work.\n Even now he draws new ones when he likes.\""
  },
  {
   "id": 168,
   "ja": "クイーン\n「わたしが『コモーグリカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": "Queen\n\"If only I could get the\n 'Moglet Card', my father could use\n it to draw a new card\""
+  "en": "Queen\n\"If only I could get the\n 'Moglet Card', my father could use\n it to draw a new card.\""
  },
  {
   "id": 169,
   "ja": "クイーン\n「わたしが『セクレトボカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": "Queen\n\"If only I could get the\n 'Sacredbo Card', my father could use\n it to draw a new card\""
+  "en": "Queen\n\"If only I could get the\n 'Sacredbo Card', my father could use\n it to draw a new card.\""
  },
  {
   "id": 170,
   "ja": "クイーン\n「わたしが『コチョコボカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": "Queen\n\"If only I could get the\n 'Baby Chocobo Card', my father could use\n it to draw a new card\""
+  "en": "Queen\n\"If only I could get the\n 'Baby Chocobo Card', my father could use\n it to draw a new card.\""
  },
  {
   "id": 171,
   "ja": "クイーン\n「わたしが『アレクサンダーカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": "Queen\n\"If only I could get the\n 'Alexander Card', my father could use\n it to draw a new card\""
+  "en": "Queen\n\"If only I could get the\n 'Alexander Card', my father could use\n it to draw a new card.\""
  },
  {
   "id": 172,
   "ja": "クイーン\n「わたしが『グラシャラボラスカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": "Queen\n\"If only I could get the\n 'Glasya-Labolas Card', my father could use\n it to draw a new card\""
+  "en": "Queen\n\"If only I could get the\n 'Glasya-Labolas Card', my father could use\n it to draw a new card.\""
  },
  {
   "id": 173,
   "ja": "クイーン\n「いいカードが手に入りました。\n　これで父もすばらしいカードを\n　描けることができるでしょう」",
-  "en": "Queen\n\"I got a good card.\n With this, my father should be able\n to draw a splendid card\""
+  "en": "Queen\n\"I got a good card.\n With this, my father should be able\n to draw a splendid card.\""
  },
  {
   "id": 174,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『コモーグリカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『キロス』はこの世界の\n　どこかに流通しているはずです」",
-  "en": "Queen\n\"I gave the 'Moglet Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Kiros', should be circulating\n somewhere in this world\""
+  "en": "Queen\n\"I gave the 'Moglet Card' I got\n on my last journey to my son.\"{01}\"The new card my father made from it,\n 'Kiros', should be circulating\n somewhere in this world.\""
  },
  {
   "id": 175,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『セクレトボカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『アーヴァイン』はこの世界の\n　どこかに流通しているはずです」",
-  "en": "Queen\n\"I gave the 'Sacredbo Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Irvine', should be circulating\n somewhere in this world\""
+  "en": "Queen\n\"I gave the 'Sacredbo Card' I got\n on my last journey to my son.\"{01}\"The new card my father made from it,\n 'Irvine', should be circulating\n somewhere in this world.\""
  },
  {
   "id": 176,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『コチョコボカード』は息子にわたしました」{01}「あれを元に父が作った新作カード　『デブチョコボ』はこの世界の\n　どこかに流通しているはずです」",
-  "en": "Queen\n\"I gave the 'Baby Chocobo Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,  'Fat Chocobo',\n should be circulating somewhere in this world\""
+  "en": "Queen\n\"I gave the 'Baby Chocobo Card' I got\n on my last journey to my son.\"{01}\"The new card my father made from it,  'Fat Chocobo',\n should be circulating somewhere in this world.\""
  },
  {
   "id": 177,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『アレクサンダーカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『グラシャラボラスカード』はこの世界の\n　どこかに流通しているはずです」",
-  "en": "Queen\n\"I gave the 'Alexander Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Glasya-Labolas Card', should be circulating\n somewhere in this world\""
+  "en": "Queen\n\"I gave the 'Alexander Card' I got\n on my last journey to my son.\"{01}\"The new card my father made from it,\n 'Glasya-Labolas Card', should be circulating\n somewhere in this world.\""
  },
  {
   "id": 178,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『グラシャラボラスカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『フェニックス』はこの世界の\n　どこかに流通しているはずです」",
-  "en": "Queen\n\"I gave the 'Glasya-Labolas Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Phoenix', should be circulating\n somewhere in this world\""
+  "en": "Queen\n\"I gave the 'Glasya-Labolas Card' I got\n on my last journey to my son.\"{01}\"The new card my father made from it,\n 'Phoenix', should be circulating\n somewhere in this world.\""
  },
  {
   "id": 179,
@@ -902,47 +902,47 @@
  {
   "id": 180,
   "ja": "『オープン』",
-  "en": "\"Open\""
+  "en": "\"Open.\""
  },
  {
   "id": 181,
   "ja": "『セイム』",
-  "en": "\"Same\""
+  "en": "\"Same.\""
  },
  {
   "id": 182,
   "ja": "『プラス』",
-  "en": "\"Plus\""
+  "en": "\"Plus.\""
  },
  {
   "id": 183,
   "ja": "『ランダムハンド』",
-  "en": "\"Random Hand\""
+  "en": "\"Random Hand.\""
  },
  {
   "id": 184,
   "ja": "『サドンデス』",
-  "en": "\"Sudden Death\""
+  "en": "\"Sudden Death.\""
  },
  {
   "id": 185,
   "ja": "『リトライ』",
-  "en": "\"Retry\""
+  "en": "\"Retry.\""
  },
  {
   "id": 186,
   "ja": "『ウォールセイム』",
-  "en": "\"Wall Same\""
+  "en": "\"Wall Same.\""
  },
  {
   "id": 187,
   "ja": "『エレメンタル』",
-  "en": "\"Elemental\""
+  "en": "\"Elemental.\""
  },
  {
   "id": 188,
   "ja": "クイーン\n「わたしに１００００ギル払えば\n　新しいルールをこのエリアに\n　伝えることができますよ」",
-  "en": "Queen\n\"If you pay me 10000 Gil,\n I can spread a new rule\n to this area\""
+  "en": "Queen\n\"If you pay me 10000 Gil,\n I can spread a new rule\n to this area.\""
  },
  {
   "id": 189,
@@ -952,131 +952,131 @@
  {
   "id": 190,
   "ja": "クイーン\n「お金がたりませんよ」",
-  "en": "Queen\n\"You don't have enough money\""
+  "en": "Queen\n\"You don't have enough money.\""
  },
  {
   "id": 191,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　バラムエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Balamb area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Balamb area.\""
  },
  {
   "id": 192,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　ガルバディアエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Galbadia area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Galbadia area.\""
  },
  {
   "id": 193,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　トラビアエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Trabia area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Trabia area.\""
  },
  {
   "id": 194,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　ドールエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Dollet area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Dollet area.\""
  },
  {
   "id": 195,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　セントラエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Centra area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Centra area.\""
  },
  {
   "id": 196,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　Ｆ．Ｈ．エリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the F.H. area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the F.H. area.\""
  },
  {
   "id": 197,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　宇宙エリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Space area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Space area.\""
  },
  {
   "id": 198,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　エスタエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Esta area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Esta area.\""
  },
  {
   "id": 199,
   "ja": "クイーン\n「少しですがトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n a little\""
+  "en": "Queen\n\"Trading is going on\n a little.\""
  },
  {
   "id": 200,
   "ja": "クイーン\n「盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n actively\""
+  "en": "Queen\n\"Trading is going on\n actively.\""
  },
  {
   "id": 201,
   "ja": "クイーン\n「かなり盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n very actively\""
+  "en": "Queen\n\"Trading is going on\n very actively.\""
  },
  {
   "id": 202,
   "ja": "クイーン\n「そのエリアからトレードルール：ワンが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread.\""
  },
  {
   "id": 203,
   "ja": "クイーン\n「そのエリアからトレードルール：ディフが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread.\""
  },
  {
   "id": 204,
   "ja": "クイーン\n「そのエリアからトレードルール：ダイレクトが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread.\""
  },
  {
   "id": 205,
   "ja": "クイーン\n「そのエリアからトレードルール：フルが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread.\""
  },
  {
   "id": 206,
   "ja": "クイーン\n「今、世界のみんなは\n　あまり冒険のあるトレードを\n　このんでいません」{01}「全体的にゆるやかではありますが\n　トレードルール：ワンに\n　流れがむかいつつあります」",
-  "en": "Queen\n\"Right now, people around the world\n aren't fond of trades\n with much risk\"{01}\"Overall, though gradually,\n the flow is turning toward\n Trade Rule: One\""
+  "en": "Queen\n\"Right now, people around the world\n aren't fond of trades\n with much risk.\"{01}\"Overall, though gradually,\n the flow is turning toward\n Trade Rule: One.\""
  },
  {
   "id": 207,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　わたしは別の地に旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land.\""
  },
  {
   "id": 208,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　バラムのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Balamb\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Balamb.\""
  },
  {
   "id": 209,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　ガルバディアのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Galbadia\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Galbadia.\""
  },
  {
   "id": 210,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　トラビアのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Trabia\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Trabia.\""
  },
  {
   "id": 211,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　ドールのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Dollet\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Dollet.\""
  },
  {
   "id": 212,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　セントラのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Centra\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Centra.\""
  },
  {
   "id": 213,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　フィッシャーマンズ・ホライズンの\n　ほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward\n Fisherman's Horizon\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward\n Fisherman's Horizon.\""
  },
  {
   "id": 214,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　どこか遠くへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey somewhere far away\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey somewhere far away.\""
  },
  {
   "id": 215,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　エスタのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Esta\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Esta.\""
  }
 ]

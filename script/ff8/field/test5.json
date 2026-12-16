@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "「Ａ　Ｔ\n　　　０　くるまイベント中\n　　　１　ティンバーへ出発のホームへ（なかまつき）\n　　　２　イベント後のゼルの部屋へ！（アーヴァインつき）\n　　　３　ゼル部屋\n　ローバッテリー」",
-  "en": "\"A  T\n      0  During car event\n      1  To platform for Timber (with party)\n      2  To Zell's room after event! (with Irvine)\n      3  Zell's room\n Low battery\""
+  "en": "\"A  T\n      0  During car event\n      1  To platform for Timber (with party)\n      2  To Zell's room after event! (with Irvine)\n      3  Zell's room\n Low battery.\""
  },
  {
   "id": 3,
   "ja": "「リノア？\n　ＹＥＳ\n　ＮＯ」",
-  "en": "\"Rinoa?\n YES\n NO\""
+  "en": "\"Rinoa?\n YES\n NO.\""
  },
  {
   "id": 4,
   "ja": "「　キスティス\n　　アーヴァイン\n　　ゼル\n　　なし」",
-  "en": "\"  Quistis\n    Irvine\n    Zell\n    none\""
+  "en": "\"  Quistis\n    Irvine\n    Zell\n    none.\""
  },
  {
   "id": 5,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "「　　１　ゼル\n　　　２　アーヴァイン\n　　　３　キスティス\n　　　４　リノア\n　　　５　セルフィ\n　　　６　サイファー\n　　　７　イデア\n　　　８　ラグナ\n　オワリ」",
-  "en": "\"    1  Zell\n      2  Irvine\n      3  Quistis\n      4  Rinoa\n      5  Selphie\n      6  Seifer\n      7  Edea\n      8  Laguna\n The End\""
+  "en": "\"    1  Zell\n      2  Irvine\n      3  Quistis\n      4  Rinoa\n      5  Selphie\n      6  Seifer\n      7  Edea\n      8  Laguna\n The End.\""
  },
  {
   "id": 10,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「　　１　前の見た\n　　　２　見てない」",
-  "en": "\"    1  Saw the last one\n      2  Didn't see\""
+  "en": "\"    1  Saw the last one\n      2  Didn't see.\""
  },
  {
   "id": 15,
   "ja": "「ロード７\n　ホール３\n　ブック２」",
-  "en": "\"Road 7\n Hall 3\n Book 2\""
+  "en": "\"Road 7\n Hall 3\n Book 2.\""
  },
  {
   "id": 16,
@@ -97,17 +97,17 @@
  {
   "id": 19,
   "ja": "「１へ\n　直接２へ」",
-  "en": "\"To 1\n Straight to 2\""
+  "en": "\"To 1\n Straight to 2.\""
  },
  {
   "id": 20,
   "ja": "「肉\n　魚\n　パン」",
-  "en": "\"Meat\n Fish\n Bread\""
+  "en": "\"Meat\n Fish\n Bread.\""
  },
  {
   "id": 21,
   "ja": "「赤\n　青\n　ピンク」",
-  "en": "\"Red\n Blue\n Pink\""
+  "en": "\"Red\n Blue\n Pink.\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "「ｖｅｓ、アバハウス・ドゥビネット！\n　　　１　門を潜った\n　　　２　ホテルの兵士と話した\n　　　３　釣りをしていたという話を聞く\n　　　４　ゼル家が煙い・・・\n　　　５　駅で食中毒発生\n　　　６　犬で雷神を発見直前\n　　　７　雷神発見！（１）\n　　　８　風神とバトル\n　　　１０　ホテルの兵士の言葉が変化\n　　　１１　雷神発見２！\n　　　１２　風神とバトル２\n　　　１３　本当のタイムリミット」",
-  "en": "\"ves, Abahouse Devinette!\n      1  Passed through the gate\n      2  Talked to the hotel soldier\n      3  Hear the story about fishing\n      4  Zell's house is smoky...\n      5  Food poisoning at the station\n      6  Right before finding Raijin with the dog\n      7  Found Raijin! (1)\n      8  Battle Fujin\n      10  Hotel soldier's words change\n      11  Found Raijin 2!\n      12  Battle Fujin 2\n      13  The real time limit\""
+  "en": "\"ves, Abahouse Devinette!\n      1  Passed through the gate\n      2  Talked to the hotel soldier\n      3  Hear the story about fishing\n      4  Zell's house is smoky...\n      5  Food poisoning at the station\n      6  Right before finding Raijin with the dog\n      7  Found Raijin! (1)\n      8  Battle Fujin\n      10  Hotel soldier's words change\n      11  Found Raijin 2!\n      12  Battle Fujin 2\n      13  The real time limit.\""
  },
  {
   "id": 24,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「　　１裏技\n　　　２犬\n　　　３タイムアップ」",
-  "en": "\"    1Cheat\n      2Dog\n      3Time up\""
+  "en": "\"    1Cheat\n      2Dog\n      3Time up.\""
  },
  {
   "id": 26,
@@ -277,17 +277,17 @@
  {
   "id": 55,
   "ja": "「　　１　１を見た\n　　　２　見てない」",
-  "en": "\"    1  Saw 1\n      2  Didn't see\""
+  "en": "\"    1  Saw 1\n      2  Didn't see.\""
  },
  {
   "id": 56,
   "ja": "「　　１　キザシード\n　　　２　ポニー女\n　　　３　ランダム」",
-  "en": "\"    1  Smarmy SeeD\n      2  Pony girl\n      3  Random\""
+  "en": "\"    1  Smarmy SeeD\n      2  Pony girl\n      3  Random.\""
  },
  {
   "id": 57,
   "ja": "「　　１　ラブ０\n　　　２　ラブ１\n　　　３　ラブ２」",
-  "en": "\"    1  Love 0\n      2  Love 1\n      3  Love 2\""
+  "en": "\"    1  Love 0\n      2  Love 1\n      3  Love 2.\""
  },
  {
   "id": 58,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "「ＡＧＯＳＴ・ＳＨＯＰ」\nバラム\n音楽\nバラム占領後でお金チャリン\n基本\n主婦話２回目\n主婦話３回目\n・・・",
-  "en": "\"AGOST - SHOP\"\nBalamb\nMusic\nMoney clink after Balamb occupation\nBasic\nHousewife talk 2nd time\nHousewife talk 3rd time\n..."
+  "en": "\"AGOST - SHOP.\"\nBalamb\nMusic\nMoney clink after Balamb occupation\nBasic\nHousewife talk 2nd time\nHousewife talk 3rd time\n..."
  },
  {
   "id": 76,

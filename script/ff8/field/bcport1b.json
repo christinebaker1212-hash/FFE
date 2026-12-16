@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "「親方のカタキを取ってくださいよ！\n　親方、きき腕を折られたんですよ\n　ガルバディアのヤツらに」",
-  "en": "\"Avenge the Boss for me!\n The Boss got his good arm broken\n by those Galbadian guys\""
+  "en": "\"Avenge the Boss for me!\n The Boss got his good arm broken\n by those Galbadian guys.\""
  },
  {
   "id": 2,
   "ja": "「ただ、聞きに行っただけなんですよ！？\n　これからバラムをどうするつもりかって」",
-  "en": "\"All he did was go and ask, y'know!?\n What they planned to do with Balamb\""
+  "en": "\"All he did was go and ask, y'know!?\n What they planned to do with Balamb?\""
  },
  {
   "id": 3,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "新弟子\n「{06:22}指揮官{06:27}……ですか？\n　いや、知りませんよ」",
-  "en": "New Apprentice\n\"The {06:22}Commander{06:27}...?\n No, I don't know\""
+  "en": "New Apprentice\n\"The {06:22}Commander{06:27}...?\n No, I don't know.\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「もしも、イデア様がお怒りになったなら\n　こんな街など、あっという間に消滅するだろうからな」",
-  "en": "\"If Lady Edea ever got angry,\n a town like this would vanish in an instant\""
+  "en": "\"If Lady Edea ever got angry,\n a town like this would vanish in an instant.\""
  },
  {
   "id": 12,
@@ -67,27 +67,27 @@
  {
   "id": 13,
   "ja": "「ガルバディアが探している女性は\n　エルオーネという名前なんだよ」",
-  "en": "\"The woman Galbadia is looking for\n goes by the name Ellone\""
+  "en": "\"The woman Galbadia is looking for\n goes by the name Ellone.\""
  },
  {
   "id": 14,
   "ja": "「覚えておいたほうがいい」",
-  "en": "\"You'd best remember it\""
+  "en": "\"You'd best remember it.\""
  },
  {
   "id": 15,
   "ja": "「少し盗み聞きしてしまったんだけどね、\n　なんでも、エルオーネは船に乗っているかも\n　しれないそうだ」",
-  "en": "\"I overheard a little, you see,\n and apparently Ellone may be\n aboard a ship\""
+  "en": "\"I overheard a little, you see,\n and apparently Ellone may be\n aboard a ship.\""
  },
  {
   "id": 16,
   "ja": "「ここは港町だから\n　ここで降りた可能性が高いらしい」",
-  "en": "\"This is a port town, so it seems\n she's quite likely to have landed here\""
+  "en": "\"This is a port town, so it seems\n she's quite likely to have landed here.\""
  },
  {
   "id": 17,
   "ja": "「確かに小さな港だから\n　小さな船でつけば目立たないなぁ」",
-  "en": "\"It's a small port, sure,\n so a small boat docking wouldn't stand out\""
+  "en": "\"It's a small port, sure,\n so a small boat docking wouldn't stand out.\""
  },
  {
   "id": 18,
@@ -102,22 +102,22 @@
  {
   "id": 20,
   "ja": "「てっとり早く\n　兵士たちに出ていってもらうには\n　エルオーネの身代わりを準備するしかないか」",
-  "en": "\"The quickest way to get\n the soldiers to leave would be\n to prepare a stand-in for Ellone\""
+  "en": "\"The quickest way to get\n the soldiers to leave would be\n to prepare a stand-in for Ellone.\""
  },
  {
   "id": 21,
   "ja": "「いけにえ……か……？{09:50}\n　フゥ、嫌なことを考えちまったよ」",
-  "en": "\"A sacrifice...?{09:50}\n Phew, I thought of something nasty\""
+  "en": "\"A sacrifice...?{09:50}\n Phew, I thought of something nasty.\""
  },
  {
   "id": 22,
   "ja": "「思うんだけど、エルオーネなんて女性は\n　存在しないのよ、きっと」",
-  "en": "\"If you ask me, this woman Ellone\n doesn't exist, I'm sure of it\""
+  "en": "\"If you ask me, this woman Ellone\n doesn't exist, I'm sure of it.\""
  },
  {
   "id": 23,
   "ja": "「魔女が他国を攻めるための\n　ウソっぱちなのよ」",
-  "en": "\"It's a load of lies so the Witch\n can attack other countries\""
+  "en": "\"It's a load of lies so the Witch\n can attack other countries.\""
  },
  {
   "id": 24,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「……ああ、そうなのね！\n　エルオーネがいるかもしれないから\n　この街は無事なんだわ」",
-  "en": "\"...Oh, I see!\n This town is safe because\n Ellone might be here\""
+  "en": "\"...Oh, I see!\n This town is safe because\n Ellone might be here.\""
  },
  {
   "id": 26,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "「こんな小さい街で、見つからないっていうのは\n　誰かがかくまってるのよ」",
-  "en": "\"If he can't be found in a town this small,\n someone must be hiding him\""
+  "en": "\"If he can't be found in a town this small,\n someone must be hiding him.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "「……なぁに？　昼寝？{09:50}\n　そうね、その線はあるわね」",
-  "en": "\"...What? A nap?{09:50}\n Right, that's a possibility\""
+  "en": "\"...What? A nap?{09:50}\n Right, that's a possibility.\""
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "「よくわからないけれど\n　そんな偉そうな人、見てないわ」",
-  "en": "\"I'm not sure, but\n I haven't seen anyone that important\""
+  "en": "\"I'm not sure, but\n I haven't seen anyone that important.\""
  },
  {
   "id": 35,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "「……いや、{06:22}指揮官{06:27}どのが魚を持って\n　歩いていったのでな」",
-  "en": "\"...No, it's just the {06:22}Commander{06:27}\n walked off carrying a fish\""
+  "en": "\"...No, it's just the {06:22}Commander{06:27}\n walked off carrying a fish.\""
  },
  {
   "id": 37,
@@ -222,12 +222,12 @@
  {
   "id": 44,
   "ja": "「話はひとつ。　エルオーネ情報ってやつね。\n　ガルバディア兵なんかに言っても\n　絶対、得にはならないよ」",
-  "en": "\"Just one thing. That Ellone info.\n Telling the Galbadian soldiers\n won't get you anything, no way\""
+  "en": "\"Just one thing. That Ellone info.\n Telling the Galbadian soldiers\n won't get you anything, no way.\""
  },
  {
   "id": 45,
   "ja": "「何か情報あったら、まわしてよ。\n　あいつら、賞金払う気なんかないんだから。\n　こっちに言ってくれたら、必ず払うよ」",
-  "en": "\"If you've got info, pass it to me.\n Those guys won't ever pay any reward.\n Tell me, and I'll pay for sure\""
+  "en": "\"If you've got info, pass it to me.\n Those guys won't ever pay any reward.\n Tell me, and I'll pay for sure.\""
  },
  {
   "id": 46,
@@ -237,17 +237,17 @@
  {
   "id": 47,
   "ja": "情報屋\n「{06:22}指揮官{06:27}ねぇ……{09:50}\n　そういう話なら、こっちが金をもらうよ。\n　こちとらも、これでおまんま食ってるんでね」",
-  "en": "Info Dealer\n\"The {06:22}Commander{06:27}, huh...{09:50}\n For that kind of talk, I get paid.\n It's how I put food on the table\""
+  "en": "Info Dealer\n\"The {06:22}Commander{06:27}, huh...{09:50}\n For that kind of talk, I get paid.\n It's how I put food on the table.\""
  },
  {
   "id": 48,
   "ja": "情報屋\n「手持ちの情報は三つあるよ」\n松コース　３００００ギル\n竹コース　１５０００ギル\n梅コース　　５０００ギル\n……やめた",
-  "en": "Info Dealer\n\"I've got three pieces of info on hand\"\nPine Course    30000 Gil\nBamboo Course  15000 Gil\nPlum Course      5000 Gil\n...Never mind"
+  "en": "Info Dealer\n\"I've got three pieces of info on hand.\"\nPine Course    30000 Gil\nBamboo Course  15000 Gil\nPlum Course      5000 Gil\n...Never mind"
  },
  {
   "id": 49,
   "ja": "「あんちゃんたち、肝っ玉が小さいネェ。\n　地獄のサタも金次第って言うじゃないか」",
-  "en": "\"You kids sure are timid.\n Even hell's judgment can be bought, they say\""
+  "en": "\"You kids sure are timid.\n Money buys even hell's judgment, they say.\""
  },
  {
   "id": 50,
@@ -257,47 +257,47 @@
  {
   "id": 51,
   "ja": "「まいどどーも。{09:58}\n　……どうやらねぇ、ちょっと前までは{06:22}指揮官{06:27}は\n　ここを昼寝の場所にしていたらしいんだよねぇ」",
-  "en": "\"Much obliged.{09:58}\n ...Seems that until a while ago, the {06:22}Commander{06:27}\n was using this spot for his naps\""
+  "en": "\"Much obliged.{09:58}\n ...Seems that until a while ago, the {06:22}Commander{06:27}\n was using this spot for his naps.\""
  },
  {
   "id": 52,
   "ja": "「なんで変えたかっていうとね\n　{06:23}司令官{06:27}さんが、{06:22}指揮官{06:27}を探すために車を出そうとして\n　それにひかれそうになったわけだぁね」",
-  "en": "\"Why'd he change, you ask?\n The {06:23}Commandant{06:27} drove to find the {06:22}Commander{06:27}\n and nearly ran him over, see\""
+  "en": "\"Why'd he change, you ask?\n The {06:23}Commandant{06:27} drove to find the {06:22}Commander{06:27}\n and nearly ran him over, see.\""
  },
  {
   "id": 53,
   "ja": "「だから、車の近くじゃあ寝ないんじゃないかねぇ？\n　さすがに、寝ててひかれちゃあ、たまらんからね」",
-  "en": "\"So he probably won't sleep near cars now, eh?\n Run over in your sleep? That'd be too much\""
+  "en": "\"So he probably won't sleep near cars now, eh?\n Run over in your sleep? That'd be too much.\""
  },
  {
   "id": 54,
   "ja": "「もう一度言うよ。{09:58}\n　……どうやらねぇ、ちょっと前までは{06:22}指揮官{06:27}は\n　ここを昼寝の場所にしていたらしいんだよねぇ」",
-  "en": "\"I'll say it once more.{09:58}\n ...Seems that until a while ago, the {06:22}Commander{06:27}\n was using this spot for his naps\""
+  "en": "\"I'll say it once more.{09:58}\n ...Seems that until a while ago, the {06:22}Commander{06:27}\n was using this spot for his naps.\""
  },
  {
   "id": 55,
   "ja": "「まいどどーも。\n　街の入り口はガッチリ固められているだろ？\n　だが、穴がないとは言い切れない」",
-  "en": "\"Much obliged.\n The town entrance is locked down tight, right?\n But you can't say there's no gap\""
+  "en": "\"Much obliged.\n The town entrance is locked down tight, right?\n But you can't say there's no gap.\""
  },
  {
   "id": 56,
   "ja": "「いやいや、{06:22}指揮官{06:27}が街の外に行ったと\n　言っているわけじゃないよ。\n　子供くらいなら通れる穴があるんじゃないかなってね」",
-  "en": "\"No, no, I'm not saying the {06:22}Commander{06:27}\n went outside town.\n Just that a kid might fit through some gap\""
+  "en": "\"No, no, I'm not saying the {06:22}Commander{06:27}\n went outside town.\n Just that a kid might fit through some gap.\""
  },
  {
   "id": 57,
   "ja": "「外に行きたがっている子供がいたら\n　見張りの兵士の注意を引きつけてやるくらいの\n　気の利かせ方が必要だねぇ、うん」",
-  "en": "\"If there's a kid who wants to get outside,\n you'd need the good sense to draw\n the guard's attention for him, yep\""
+  "en": "\"If there's a kid who wants to get outside,\n you'd need the good sense to draw\n the guard's attention for him, yep.\""
  },
  {
   "id": 58,
   "ja": "「もう一度言うよ。{09:58}\n　街の入り口はガッチリ固められて\n　いるだろう？　だが、穴がないとは言い切れない」",
-  "en": "\"I'll say it once more.{09:58}\n The town entrance is locked down\n tight, right? Still, there may be a gap\""
+  "en": "\"I'll say it once more.{09:58}\n The town entrance is locked down\n tight, right? Still, there may be a gap.\""
  },
  {
   "id": 59,
   "ja": "「少年くんは、無事に外と連絡がとれたみたいだね」",
-  "en": "\"Looks like the lad got word out safely\""
+  "en": "\"Looks like the lad got word out safely.\""
  },
  {
   "id": 60,
@@ -317,12 +317,12 @@
  {
   "id": 63,
   "ja": "「まいどどーも。\n　君って金持ちだねぇ……{09:58}\n　ま、それはさておき」",
-  "en": "\"Much obliged.\n You sure are rich...{09:58}\n Well, that aside\""
+  "en": "\"Much obliged.\n You sure are rich...{09:58}\n Well, that aside.\""
  },
  {
   "id": 64,
   "ja": "「{06:22}指揮官{06:27}はね、この奥の港にいるよ。\n　釣り道具持って、歩いてたの、見かけたからね」",
-  "en": "\"The {06:22}Commander{06:27}'s at the harbor back there.\n I saw him walking with fishing gear\""
+  "en": "\"The {06:22}Commander{06:27}'s at the harbor back there.\n I saw him walking with fishing gear.\""
  },
  {
   "id": 65,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "「まいどどーも。\n　じゃあ、とっておきの情報を教えちゃうよ」",
-  "en": "\"Much obliged.\n Then I'll let you in on some prime info\""
+  "en": "\"Much obliged.\n Then I'll let you in on some prime info.\""
  },
  {
   "id": 68,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "「兵士のせいで入れないなら\n　何度も話しかけてみなよ……\n　観察力ってものを、やしないな」",
-  "en": "\"If the soldiers won't let you in,\n try talking to them again and again...\n Build up your powers of observation\""
+  "en": "\"If the soldiers won't let you in,\n try talking to them again and again...\n Build up your powers of observation.\""
  },
  {
   "id": 70,
@@ -362,12 +362,12 @@
  {
   "id": 72,
   "ja": "「それじゃあ、さっきいなくなったんだね。\n　そんなときは、相手の気持ちになって\n　次にどうするか、推理してみようよ」",
-  "en": "\"Then he must've just left.\n At times like that, put yourself in his shoes\n and figure out what he'd do next\""
+  "en": "\"Then he must've just left.\n At times like that, put yourself in his shoes\n and figure out what he'd do next.\""
  },
  {
   "id": 73,
   "ja": "「魚を釣ったら食べたくなる。\n　魚を焼くには、台所である。\n　もちろんホテルには帰れない」",
-  "en": "\"Catch a fish, you wanna eat it.\n To grill a fish, you need a kitchen.\n And of course he can't go back to the hotel\""
+  "en": "\"Catch a fish, you wanna eat it.\n To grill a fish, you need a kitchen.\n And of course he can't go back to the hotel.\""
  },
  {
   "id": 74,
@@ -502,27 +502,27 @@
  {
   "id": 100,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 101,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 102,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 103,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 104,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 105,
@@ -532,16 +532,16 @@
  {
   "id": 106,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 107,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 108,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

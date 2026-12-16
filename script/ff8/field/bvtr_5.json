@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "車内アナウンス\n「た、ただいまの振動による\n　列車の被害はございません」",
-  "en": "Train Announcement\n\"Th-the train has suffered no damage\n from the tremor just now\""
+  "en": "Train Announcement\n\"Th-the train has suffered no damage\n from the tremor just now.\""
  },
  {
   "id": 2,
   "ja": "車内アナウンス\n「く、繰り返し申し上げます」",
-  "en": "Train Announcement\n\"I-I repeat\""
+  "en": "Train Announcement\n\"I-I repeat.\""
  },
  {
   "id": 3,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "ゼル\n「体あっためとくのさ」",
-  "en": "Zell\n\"I'm warmin' up\""
+  "en": "Zell\n\"I'm warmin' up.\""
  },
  {
   "id": 6,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ゼル\n「ないの」",
-  "en": "Zell\n\"Nothin', huh\""
+  "en": "Zell\n\"Nothin', huh?\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "ゼル\n「よおおおおおし」",
-  "en": "Zell\n\"Aaall riiight\""
+  "en": "Zell\n\"Aaall riiight.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "チェッカー\n「３名タイシュツカクニン\n　モウシワケアリマセン\n　再入場ハデキマセン」",
-  "en": "Checker\n\"3 PERSONS EXIT CONFIRMED\n WE APOLOGIZE\n Re-ENTRY Is NOT PERMITTED\""
+  "en": "Checker\n\"3 PERSONS EXIT CONFIRMED\n WE APOLOGIZE\n Re-ENTRY Is NOT PERMITTED.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "車内アナウンス\n「長らくの御乗車\n　おつかれ様でした。\n　まもなくティンバーに到着いたします」",
-  "en": "Train Announcement\n\"Thank you for riding\n with us for so long.\n We will shortly arrive at Timber\""
+  "en": "Train Announcement\n\"Thank you for riding\n with us for so long.\n We will shortly arrive at Timber.\""
  },
  {
   "id": 19,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "キスティス\n「アーヴァイン・キニアス！\n　あなた今回の作戦の主役なのよ。\n　もっとしっかりしてちょうだい」",
-  "en": "Quistis\n\"Irvine Kinneas!\n You're the star of this operation.\n Pull yourself together\""
+  "en": "Quistis\n\"Irvine Kinneas!\n You're the star of this operation.\n Pull yourself together.\""
  },
  {
   "id": 21,
   "ja": "アーヴァイン\n「……誰もわかってくれない」",
-  "en": "Irvine\n\"...Nobody understands me\""
+  "en": "Irvine\n\"...Nobody understands me.\""
  },
  {
   "id": 22,
@@ -117,22 +117,22 @@
  {
   "id": 23,
   "ja": "アーヴァイン\n「ひとりぼっちの世界で精神をとぎすまして\n　一発の弾丸に自分の存在をかけるんだ」",
-  "en": "Irvine\n\"Honing my mind in a world all alone,\n I stake my existence on a single bullet\""
+  "en": "Irvine\n\"Honing my mind in a world all alone,\n I stake my existence on a single bullet.\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「その瞬間のプレッシャー。\n　その瞬間の緊張感」",
-  "en": "Irvine\n\"The pressure of that moment.\n The tension of that moment\""
+  "en": "Irvine\n\"The pressure of that moment.\n The tension of that moment.\""
  },
  {
   "id": 25,
   "ja": "アーヴァイン\n「僕はこれから……\n　それに耐えなくちゃならない」",
-  "en": "Irvine\n\"From here on...\n I have to endure that\""
+  "en": "Irvine\n\"From here on...\n I have to endure that.\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「……こわいんだ」",
-  "en": "Irvine\n\"...I'm scared\""
+  "en": "Irvine\n\"...I'm scared.\""
  },
  {
   "id": 27,
@@ -147,37 +147,37 @@
  {
   "id": 29,
   "ja": "アーヴァイン\n「なんて言ったりしてみた」",
-  "en": "Irvine\n\"Is what I tried saying\""
+  "en": "Irvine\n\"Is what I tried saying.\""
  },
  {
   "id": 30,
   "ja": "アーヴァイン\n「……セルフィはかわいいな」",
-  "en": "Irvine\n\"...Selphie's cute, huh\""
+  "en": "Irvine\n\"...Selphie's cute, huh?\""
  },
  {
   "id": 31,
   "ja": "（……何を考えてるのか　わからない）",
-  "en": "(...No idea what he's  thinking)"
+  "en": "(...No idea what he's  thinking.)"
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「……{03:34}もいいんだよなあ」",
-  "en": "Irvine\n\"...{03:34}'s nice too, y'know\""
+  "en": "Irvine\n\"...{03:34}'s nice too, y'know.\""
  },
  {
   "id": 33,
   "ja": "（……いちいちからんでくる）",
-  "en": "(...She picks at everything)"
+  "en": "(...She picks at everything.)"
  },
  {
   "id": 34,
   "ja": "アーヴァイン\n「……キスティスも美人だよな」",
-  "en": "Irvine\n\"...Quistis is a beauty too, huh\""
+  "en": "Irvine\n\"...Quistis is a beauty too, huh?\""
  },
  {
   "id": 35,
   "ja": "（……言うことが説教くさい）",
-  "en": "(...She talks like she's lecturing)"
+  "en": "(...She talks like she's lecturing.)"
  },
  {
   "id": 36,
@@ -187,22 +187,22 @@
  {
   "id": 37,
   "ja": "（……考えたこともない）",
-  "en": "(...Never even thought about it)"
+  "en": "(...Never even thought about it.)"
  },
  {
   "id": 38,
   "ja": "アーヴァイン\n「あんた、女子は苦手って感じだな」",
-  "en": "Irvine\n\"You seem like you're not good with girls\""
+  "en": "Irvine\n\"You seem like you're not good with girls.\""
  },
  {
   "id": 39,
   "ja": "（……女子は苦手？\n　……そうかもな）",
-  "en": "(...Not good with girls?\n ...Maybe so)"
+  "en": "(...Not good with girls?\n ...Maybe so.)"
  },
  {
   "id": 40,
   "ja": "（たしかに優秀な兵士に男も女もない）",
-  "en": "(True, top soldiers are neither man nor woman)"
+  "en": "(True, top troops are neither man nor woman.)"
  },
  {
   "id": 41,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "（そのうち言い出すんだ）",
-  "en": "(Eventually they start saying it)"
+  "en": "(Eventually they start saying it.)"
  },
  {
   "id": 43,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "（そういうのは\n　カンベンしてくれって感じだ）",
-  "en": "(That kind of thing,\n I'd rather be spared)"
+  "en": "(That kind of thing,\n I'd rather be spared.)"
  },
  {
   "id": 45,
@@ -247,27 +247,27 @@
  {
   "id": 49,
   "ja": "（……めんどうだ）",
-  "en": "(...It's a pain)"
+  "en": "(...It's a pain.)"
  },
  {
   "id": 50,
   "ja": "（……めんどうなんだ\n　そういうことは）",
-  "en": "(...It's a pain,\n that kind of thing)"
+  "en": "(...It's a pain,\n that kind of thing.)"
  },
  {
   "id": 51,
   "ja": "キスティス\n「……暗殺って\n　ＳｅｅＤの中では一番嫌われている任務なのよ」",
-  "en": "Quistis\n\"...Assassination, you know,\n is the most hated mission among SeeD\""
+  "en": "Quistis\n\"...Assassination, you know,\n is the most hated mission among SeeD.\""
  },
  {
   "id": 52,
   "ja": "キスティス\n「裏の仕事って感じじゃない？\n　はなやかさがないのよね」",
-  "en": "Quistis\n\"It feels like dirty work, doesn't it?\n There's nothing glamorous about it\""
+  "en": "Quistis\n\"It feels like dirty work, doesn't it?\n There's nothing glamorous about it.\""
  },
  {
   "id": 53,
   "ja": "キスティス\n「裏の、表のだとか\n言ってる場合じゃないけどね」",
-  "en": "Quistis\n\"Though this is no time to be\ntalking about dirty work or clean\""
+  "en": "Quistis\n\"Though this is no time to be\ntalking about dirty work or clean.\""
  },
  {
   "id": 54,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "ゼル\n「そんなことにならないように\n　お願いするしかないけどよ」",
-  "en": "Zell\n\"All we can do is pray\n that doesn't happen, though\""
+  "en": "Zell\n\"All we can do is pray\n that doesn't happen, though.\""
  },
  {
   "id": 57,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "ゼル\n「誰かの仕業……ねえ」",
-  "en": "Zell\n\"Somebody's doing... huh\""
+  "en": "Zell\n\"Somebody's doing... huh.\""
  },
  {
   "id": 61,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "{03:34}\n「あのね、魔女のことなんだけど」",
-  "en": "{03:34}\n\"Um, it's about the Witch\""
+  "en": "{03:34}\n\"Um, it's about the Witch.\""
  },
  {
   "id": 66,
@@ -342,12 +342,12 @@
  {
   "id": 68,
   "ja": "（……説明するのがめんどうだ）",
-  "en": "(...Explaining is a pain)"
+  "en": "(...Explaining is a pain.)"
  },
  {
   "id": 69,
   "ja": "{03:34}\n「あ、いいのいいの。\n　知らないならいいの」",
-  "en": "{03:34}\n\"Oh, it's OK, it's OK.\n If you don't know, it's fine\""
+  "en": "{03:34}\n\"Oh, it's OK, it's OK.\n If you don't know, it's fine.\""
  },
  {
   "id": 70,
@@ -362,7 +362,7 @@
  {
   "id": 72,
   "ja": "（……どうするかな）\n……めんどうだな\n……説明してやるか",
-  "en": "(...What to do)\n...What a pain\n...Guess I'll explain"
+  "en": "(...What to do?)\n...What a pain\n...Guess I'll explain"
  },
  {
   "id": 73,
@@ -372,12 +372,12 @@
  {
   "id": 74,
   "ja": "{03:30}\n「対象をエーテル・スキャンして\n　有効エネルギー素を検出、{06:22}ドロー{06:27}する技術」",
-  "en": "{03:30}\n\"A technique to ether-scan a target,\n detect effective energy elements, {06:22}Draw{06:27} them\""
+  "en": "{03:30}\n\"A technique to ether-scan a target,\n detect effective energy elements, {06:22}Draw{06:27} them.\""
  },
  {
   "id": 75,
   "ja": "{03:30}\n「これに加えて自己精神内にフローさせた\n　有効エネルギー素をイメージコンバートして\n　放出あるいは{06:22}ストック{06:27}する技術」",
-  "en": "{03:30}\n\"Plus a technique to image-convert the\n effective energy elements flowed into the mind,\n and release or {06:22}Stock{06:27} them\""
+  "en": "{03:30}\n\"Plus a technique to image-convert the\n effective energy elements flowed into the mind,\n and release or {06:22}Stock{06:27} them.\""
  },
  {
   "id": 76,
@@ -387,27 +387,27 @@
  {
   "id": 77,
   "ja": "{03:30}\n「しかし、これには条件がある」",
-  "en": "{03:30}\n\"But there's a condition\""
+  "en": "{03:30}\n\"But there's a condition.\""
  },
  {
   "id": 78,
   "ja": "{03:30}\n「{06:22}ガーディアン・フォース。{06:27}\n　通称{06:22}Ｇ．Ｆ．{06:27}と呼ばれる自律エネルギー体を\n　意識下に常駐させることが必要だ」",
-  "en": "{03:30}\n\"{06:22}Guardian Force.{06:27}\n You have to keep an autonomous energy body,\n called a {06:22}G.F.{06:27}, resident in your subconscious\""
+  "en": "{03:30}\n\"{06:22}Guardian Force.{06:27}\n You have to keep an autonomous energy body,\n called a {06:22}G.F.{06:27}, resident in your subconscious.\""
  },
  {
   "id": 79,
   "ja": "{03:30}\n「{06:22}Ｇ．Ｆ．{06:27}と{06:22}通常魔法{06:27}の関係は複雑だ」",
-  "en": "{03:30}\n\"The {06:22}G.F.{06:27}-{06:22}ordinary magic{06:27} relation is complex\""
+  "en": "{03:30}\n\"The {06:22}G.F.{06:27}-{06:22}ordinary magic{06:27} relation is complex.\""
  },
  {
   "id": 80,
   "ja": "{03:30}\n「ガーデンに行くことがあれば\n　端末から知ることができる。\n　全部公開されている情報だからな」",
-  "en": "{03:30}\n\"If you ever go to Garden,\n you can learn about it from a terminal.\n It's all public information\""
+  "en": "{03:30}\n\"If you ever go to Garden,\n you can learn about it from a terminal.\n It's all public information.\""
  },
  {
   "id": 81,
   "ja": "{03:30}\n「{06:22}Ｇ．Ｆ．{06:27}というのは\n　いわゆる意志を持ったエネルギー体であり\n　これを自分の中に常駐させることはきわめて危険だ」",
-  "en": "{03:30}\n\"A {06:22}G.F.{06:27} is, so to speak,\n an energy body with its own will,\n and housing one inside you is very dangerous\""
+  "en": "{03:30}\n\"A {06:22}G.F.{06:27} is, so to speak,\n an energy body with its own will,\n and housing one inside you is very dangerous.\""
  },
  {
   "id": 82,
@@ -432,7 +432,7 @@
  {
   "id": 86,
   "ja": "{03:30}\n「簡単に言うとそういうことだ」",
-  "en": "{03:30}\n\"Simply put, that's right\""
+  "en": "{03:30}\n\"Simply put, that's right.\""
  },
  {
   "id": 87,
@@ -442,7 +442,7 @@
  {
   "id": 88,
   "ja": "{03:30}\n「魔力は魔女によって違うと考えられている」",
-  "en": "{03:30}\n\"Magic power is thought to vary by Witch\""
+  "en": "{03:30}\n\"Magic power is thought to vary by Witch.\""
  },
  {
   "id": 89,

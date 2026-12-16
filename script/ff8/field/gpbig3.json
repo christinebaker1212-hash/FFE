@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:34}\n「まったく、アーヴァインが\n　もうチョット、早くなっとくすれば\n　ここまで、面倒になってないんだよ」",
-  "en": "{03:34}\n\"Honestly, if Irvine had\n come around a little faster,\n it wouldn't have gotten this messy\""
+  "en": "{03:34}\n\"Honestly, if Irvine had\n come around a little faster,\n it wouldn't have gotten this messy.\""
  },
  {
   "id": 4,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "アーヴァイン\n「ん、んんっ」",
-  "en": "Irvine\n\"Ahem, ahem\""
+  "en": "Irvine\n\"Ahem, ahem.\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「そりゃそうさ」{01}「僕が連れ出したんだからね」",
-  "en": "Irvine\n\"Well, of course\"{01}\"I'm the one who got her out\""
+  "en": "Irvine\n\"Well, of course.\"{01}\"I'm the one who got her out.\""
  },
  {
   "id": 10,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:34}\n「わたしの父が、{0E:20}軍を通じてしたことなの」{01}「私だけここから連れ出すようにって\n　命令したらしいの」",
-  "en": "{03:34}\n\"My father did it through the {0E:20} Army\"{01}\"Seems he ordered them to get\n only me out of here\""
+  "en": "{03:34}\n\"My father did it through the {0E:20} Army.\"{01}\"Seems he ordered them to get\n only me out of here.\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:34}\n「それで、この男」{01}「命令通りに、わたしだけ連れ出したのよ」{01}「{03:30}たちが捕まってるの\n　知ってて」",
-  "en": "{03:34}\n\"And so, this guy\"{01}\"followed orders and got only me out\"{01}\"Knowing {03:30} and the others\n were captured\""
+  "en": "{03:34}\n\"And so, this guy.\"{01}\"followed orders and got only me out.\"{01}\"Knowing {03:30} and the others\n were captured.\""
  },
  {
   "id": 15,
@@ -82,17 +82,17 @@
  {
   "id": 16,
   "ja": "{03:34}\n「ねぇ、ひどいと思うでしょ」",
-  "en": "{03:34}\n\"Hey, don't you think that's awful\""
+  "en": "{03:34}\n\"Hey, don't you think that's awful.\""
  },
  {
   "id": 17,
   "ja": "アーヴァイン\n「ああ！！」{01}「もう、わるかったって」{01}「だから\n　こうして助けに来たじゃないか」",
-  "en": "Irvine\n\"Aah!!\"{01}\"Okay, I said I'm sorry\"{01}\"That's why\n I came to save you like this, didn't I\""
+  "en": "Irvine\n\"Aah!!\"{01}\"Okay, I said I'm sorry.\"{01}\"That's why\n I came to save you like this, didn't I.\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「わたしが散々、ひっかいた後にね」",
-  "en": "{03:34}\n\"After I scratched you up plenty\""
+  "en": "{03:34}\n\"After I scratched you up plenty.\""
  },
  {
   "id": 19,
@@ -102,17 +102,17 @@
  {
   "id": 20,
   "ja": "アーヴァイン\n「と、とにかく、逃げ出すなら今のうちだ」",
-  "en": "Irvine\n\"A-anyway, if we're gonna escape, it's now\""
+  "en": "Irvine\n\"A-anyway, if we're gonna escape, it's now.\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「ダメだ、地下の扉は砂で埋まってた」",
-  "en": "{03:30}\n\"No good, the basement door's buried in sand\""
+  "en": "{03:30}\n\"No good, the basement door's buried in sand.\""
  },
  {
   "id": 22,
   "ja": "アーヴァイン\n「そりゃ、そうさ」{01}「この刑務所は今は潜ってるからね」",
-  "en": "Irvine\n\"Well, of course\"{01}\"This prison's submerged right now\""
+  "en": "Irvine\n\"Well, of course.\"{01}\"This prison's submerged right now.\""
  },
  {
   "id": 23,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "アーヴァイン\n「{03:30}！」{01}「君は２人選んで、上に先行してくれ\n　ここは僕が中心で引き止める」",
-  "en": "Irvine\n\"{03:30}!\"{01}\"Pick 2 people and go on ahead upstairs\n I'll lead the holdout here\""
+  "en": "Irvine\n\"{03:30}!\"{01}\"Pick 2 people and go on ahead upstairs\n I'll lead the holdout here.\""
  },
  {
   "id": 28,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:30}\n「……\n　わかった」",
-  "en": "{03:30}\n\"...\n Got it\""
+  "en": "{03:30}\n\"...\n Got it.\""
  },
  {
   "id": 31,
@@ -162,17 +162,17 @@
  {
   "id": 32,
   "ja": "アーヴァイン\n「よし、じゃあここはまかせてくれ」",
-  "en": "Irvine\n\"All right, then leave this to me\""
+  "en": "Irvine\n\"All right, then leave this to me.\""
  },
  {
   "id": 33,
   "ja": "アーヴァイン\n「ここからが、僕の出番だ」",
-  "en": "Irvine\n\"Here's where I come in\""
+  "en": "Irvine\n\"Here's where I come in.\""
  },
  {
   "id": 34,
   "ja": "アーヴァイン\n「あちゃ～、きりがないね」",
-  "en": "Irvine\n\"Yikes~, there's no end to 'em\""
+  "en": "Irvine\n\"Yikes~, there's no end to 'em.\""
  },
  {
   "id": 35,
@@ -182,12 +182,12 @@
  {
   "id": 36,
   "ja": "ゼル\n「おい、どうすんだよ」",
-  "en": "Zell\n\"Hey, what're we gonna do\""
+  "en": "Zell\n\"Hey, what're we gonna do.\""
  },
  {
   "id": 37,
   "ja": "アーヴァイン\n「うーん」",
-  "en": "Irvine\n\"Hmmm\""
+  "en": "Irvine\n\"Hmmm.\""
  },
  {
   "id": 38,
@@ -202,31 +202,31 @@
  {
   "id": 40,
   "ja": "セルフィ\n「ねぇ、もう１回」{01}「アームを使ってあがったらどうかなぁ？\n　もう、{03:30}たち、上についてると思うし」",
-  "en": "Selphie\n\"Hey, how about\"{01}\"we use the arm one more time to go up?\n I bet {03:30} and them are up top by now\""
+  "en": "Selphie\n\"Hey, how about.\"{01}\"we use the arm one more time to go up?\n I bet {03:30} and them are up top by now.\""
  },
  {
   "id": 41,
   "ja": "アーヴァイン\n「おっ、それいい考え」",
-  "en": "Irvine\n\"Ooh, good idea\""
+  "en": "Irvine\n\"Ooh, good idea.\""
  },
  {
   "id": 42,
   "ja": "キスティス\n「でも、上の制御室でも\n　動かしてもらわないと」",
-  "en": "Quistis\n\"But someone has to operate it\n from the control room upstairs too\""
+  "en": "Quistis\n\"But someone has to operate it\n from the control room upstairs too.\""
  },
  {
   "id": 43,
   "ja": "ゼル\n「でも、上の制御室でも\n　動かしてもらわないとダメだぜ」",
-  "en": "Zell\n\"But somebody's gotta operate it\n from the control room upstairs too\""
+  "en": "Zell\n\"But somebody's gotta operate it\n from the control room upstairs too.\""
  },
  {
   "id": 44,
   "ja": "アーヴァイン\n「それは、僕に任せてよ」",
-  "en": "Irvine\n\"Leave that to me\""
+  "en": "Irvine\n\"Leave that to me.\""
  },
  {
   "id": 45,
   "ja": "アーヴァイン\n「よし、それじゃあ\n　アームの止まってる階までゴー」",
-  "en": "Irvine\n\"All right, then\n go to the floor where the arm's stopped\""
+  "en": "Irvine\n\"All right, then\n go to the floor where the arm's stopped.\""
  }
 ]

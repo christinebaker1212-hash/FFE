@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「ふ～ん。\n　じゃぁ、あのおじさんたちと\n　同じで猫……{09:30}嫌い……？」{01}「あのおじさんたち……\n　猫に石投げていったんだよ～！\n　お兄ちゃんは、そんなことしないでね」",
-  "en": "\"Hmm~.\n Then like those men,\n you... {09:30}hate cats...?\"{01}\"Those men...\n threw rocks at the cat and left~!\n Don't you ever do that, mister\""
+  "en": "\"Hmm~.\n Then like those men,\n you... {09:30}hate cats...?\"{01}\"Those men...\n threw rocks at the cat and left~!\n Don't you ever do that, mister?\""
  },
  {
   "id": 5,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "「名前はもう決めてあるの……{09:30}\n　リーズー　ジェイズー　なの」",
-  "en": "\"I already picked his name...{09:30}\n it's Reezoo  Jayzoo\""
+  "en": "\"I already picked his name...{09:30}\n it's Reezoo  Jayzoo.\""
  },
  {
   "id": 7,
   "ja": "「ママがてぃんばーがドクリツしたら\n　飼ってもいいよって言ってたの」",
-  "en": "\"Mama said once Timbuh gets indypendence,\n I can keep him\""
+  "en": "\"Mama said once Timbuh gets indypendence,\n I can keep him.\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「私、猫アレルギーなのよ……\n　でも、ほら、娘が猫好きで。\n　ほんと、困っちゃうわ」",
-  "en": "\"I'm allergic to cats...\n But, you see, my daughter loves cats.\n It's really a bother\""
+  "en": "\"I'm allergic to cats...\n But, you see, my daughter loves cats.\n It's really a bother.\""
  },
  {
   "id": 12,
@@ -107,42 +107,42 @@
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Balamb rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Balamb rules with ours\n and play a game.\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Galbadia rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Galbadia rules with ours\n and play a game.\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Trabia rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Trabia rules with ours\n and play a game.\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Centra rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Centra rules with ours\n and play a game.\""
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Dollet rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Dollet rules with ours\n and play a game.\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the F.H. rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the F.H. rules with ours\n and play a game.\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Space rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Space rules with ours\n and play a game.\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知ってるのね。\n　こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Esta rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh.\n Let's mix in the Esta rules with ours\n and play a game.\""
  },
  {
   "id": 29,
@@ -232,6 +232,6 @@
  {
   "id": 46,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

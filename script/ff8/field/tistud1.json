@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{03:30}\n「なにしてるんだ、あんた」",
-  "en": "{03:30}\n\"What are you doing\""
+  "en": "{03:30}\n\"What are you doing?\""
  },
  {
   "id": 2,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ゼル\n「おまえは{03:34}の」",
-  "en": "Zell\n\"You're {03:34}'s\""
+  "en": "Zell\n\"You're {03:34}'s.\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "キスティス\n「彼は懲罰室を脱走したの。\n　何人にも怪我を負わせてね」",
-  "en": "Quistis\n\"He escaped from the disciplinary room.\n Injuring several people along the way\""
+  "en": "Quistis\n\"He escaped from the disciplinary room.\n Injuring several people along the way.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「黙ってろ」",
-  "en": "{03:30}\n\"Keep quiet\""
+  "en": "{03:30}\n\"Keep quiet.\""
  },
  {
   "id": 12,
@@ -77,22 +77,22 @@
  {
   "id": 15,
   "ja": "デリング大統領\n「なるほど……。\n　君たちはガーデンの連中か」",
-  "en": "President Deling\n\"I see...\n So you are Garden people\""
+  "en": "President Deling\n\"I see...\n So you are Garden people.\""
  },
  {
   "id": 16,
   "ja": "デリング大統領\n「私の身に何かあったら\n　{0E:20}軍は総力を挙げて\n　ガーデンを潰しにかかるぞ」",
-  "en": "President Deling\n\"If anything happens to me,\n the {0E:20} army will throw all it has\n into crushing Garden\""
+  "en": "President Deling\n\"If anything happens to me,\n the {0E:20} army will throw all it has\n into crushing Garden.\""
  },
  {
   "id": 17,
   "ja": "デリング大統領\n「さあ、離してもらおうか」",
-  "en": "President Deling\n\"Now, kindly let me go\""
+  "en": "President Deling\n\"Now, kindly let me go.\""
  },
  {
   "id": 18,
   "ja": "サイファー\n「面倒なことになっちまったぜ」",
-  "en": "Seifer\n\"This got messy\""
+  "en": "Seifer\n\"This got messy.\""
  },
  {
   "id": 19,
@@ -107,6 +107,6 @@
  {
   "id": 21,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

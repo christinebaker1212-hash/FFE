@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "キロス\n「おい、ラグナくん」",
-  "en": "Kiros\n\"Hey, Laguna-kun\""
+  "en": "Kiros\n\"Hey, Laguna-kun.\""
  },
  {
   "id": 2,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "キロス\n「そこの編集長と話をしてきた」{01}「世界のようすを紹介する記事なら\n　いつでも欲しいそうだ」",
-  "en": "Kiros\n\"I've been talking with the editor-in-chief\"{01}\"He says he'll take articles describing\n what's going on in the world anytime\""
+  "en": "Kiros\n\"I've been talking with the editor-in-chief.\"{01}\"He says he'll take articles describing\n what's going on in the world anytime.\""
  },
  {
   "id": 7,
@@ -42,11 +42,11 @@
  {
   "id": 8,
   "ja": "キロス\n「一度あいさつに行かないとな」",
-  "en": "Kiros\n\"You'll need to go say hello sometime\""
+  "en": "Kiros\n\"You'll need to go say hello sometime.\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「お、おう」",
-  "en": "Laguna\n\"O-okay\""
+  "en": "Laguna\n\"O-okay.\""
  }
 ]

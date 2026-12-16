@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "キスティス\n「それはだめ」",
-  "en": "Quistis\n\"That's not allowed\""
+  "en": "Quistis\n\"That's not allowed.\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ゼル\n「お！　おまえと一緒か」",
-  "en": "Zell\n\"Oh! I'm with you, huh\""
+  "en": "Zell\n\"Oh! I'm with you, huh?\""
  },
  {
   "id": 8,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゼル\n「サイファーのヤツぁ\n　嫌がらせしてるだけだぜ」{01}「おまえが相手しなけりゃ\n　いいんだ」",
-  "en": "Zell\n\"That Seifer, he's\n just messing with you\"{01}\"If you didn't play along,\n it'd be fine\""
+  "en": "Zell\n\"That Seifer, he's\n just messing with you.\"{01}\"If you didn't play along,\n it'd be fine.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "キスティス\n「関係ない」",
-  "en": "Quistis\n\"None of your business\""
+  "en": "Quistis\n\"None of your business.\""
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "キスティス\n「そのサイファーなんだけど\n　あなたたちの班長よ」",
-  "en": "Quistis\n\"About that Seifer,\n he's your squad leader\""
+  "en": "Quistis\n\"About that Seifer,\n he's your squad leader.\""
  },
  {
   "id": 18,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "キスティス\n「変更はできないわよ」",
-  "en": "Quistis\n\"No changes allowed\""
+  "en": "Quistis\n\"No changes allowed.\""
  },
  {
   "id": 20,
@@ -107,32 +107,32 @@
  {
   "id": 21,
   "ja": "キスティス\n「あなたが班長よ。\n　がんばりなさいね」",
-  "en": "Quistis\n\"You're squad leader.\n Do your best\""
+  "en": "Quistis\n\"You're squad leader.\n Do your best.\""
  },
  {
   "id": 22,
   "ja": "サイファー\n「……先生」{01}「俺は、がんばれって言われるのが\n　嫌いなんだよ」",
-  "en": "Seifer\n\"...Instructor\"{01}\"I hate being told\n to do my best\""
+  "en": "Seifer\n\"...Instructor.\"{01}\"I hate being told\n to do my best.\""
  },
  {
   "id": 23,
   "ja": "サイファー\n「その言葉はデキの悪い\n　生徒に言ってやれ」",
-  "en": "Seifer\n\"Save those words\n for your lousy students\""
+  "en": "Seifer\n\"Save those words\n for your lousy students.\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「なるほど」",
-  "en": "Quistis\n\"I see\""
+  "en": "Quistis\n\"I see.\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「サイファー、がんばってね」",
-  "en": "Quistis\n\"Seifer, do your best\""
+  "en": "Quistis\n\"Seifer, do your best.\""
  },
  {
   "id": 26,
   "ja": "サイファー\n「キスティス先生をリストに加えろ」",
-  "en": "Seifer\n\"Add Instructor Quistis to the list\""
+  "en": "Seifer\n\"Add Instructor Quistis to the list.\""
  },
  {
   "id": 27,
@@ -142,17 +142,17 @@
  {
   "id": 28,
   "ja": "キスティス\n「あなたたちはＢ班です。\n　担当の指導教官は私」",
-  "en": "Quistis\n\"You're Squad B.\n Your supervising instructor is me\""
+  "en": "Quistis\n\"You're Squad B.\n Your supervising instructor is me.\""
  },
  {
   "id": 29,
   "ja": "キスティス\n「チームワークを大切にして\n　試験を乗り切りましょう」",
-  "en": "Quistis\n\"Value teamwork,\n and let's get through this exam\""
+  "en": "Quistis\n\"Value teamwork,\n and let's get through this exam.\""
  },
  {
   "id": 30,
   "ja": "サイファー\n「チームワークってのはな、\n　俺に迷惑をかけないってことだ」{01}「これはＢ班のルールだから\n　忘れるんじゃねえ。　いいな！」",
-  "en": "Seifer\n\"Teamwork means\n not getting in my way\"{01}\"That's Squad B's rule,\n so don't forget it. Got that!\""
+  "en": "Seifer\n\"Teamwork means\n not getting in my way.\"{01}\"That's Squad B's rule,\n so don't forget it. Got that!\""
  },
  {
   "id": 31,
@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "シド学園長\n「この試験にはＡ班からＤ班まで\n　総勢１２名が参加しますが……」{01}「君たちがこれから行く場所は\n　本物の戦場であり、行われているのは\n　当然、本物の戦闘なのであります」",
-  "en": "Headmaster Cid\n\"This exam has 12 participants in all,\n from Squad A to Squad D...\"{01}\"The place you go now is a real\n battlefield, and what takes place there\n is, naturally, real combat\""
+  "en": "Headmaster Cid\n\"This exam has 12 participants in all,\n from Squad A to Squad D...\"{01}\"The place you go now is a real\n battlefield, and what takes place there\n is, naturally, real combat.\""
  },
  {
   "id": 34,
   "ja": "シド学園長\n「生と死、勝利と敗北、名誉と屈辱\n　すべてが隣り合わせの世界」{01}「君たちのほとんどが、まだ\n　知らない世界というわけですね」",
-  "en": "Headmaster Cid\n\"Life and death, victory and defeat, glory\n and shame, a world where all lie side by side\"{01}\"A world most of you\n have yet to know, you see\""
+  "en": "Headmaster Cid\n\"Life and death, victory and defeat, glory\n and shame, a world where all lie side by side.\"{01}\"A world most of you\n have yet to know, you see.\""
  },
  {
   "id": 35,
@@ -182,47 +182,47 @@
  {
   "id": 36,
   "ja": "シド学園長\n「正ＳｅｅＤは９名参加します」{01}「君たちが全滅しても、彼らが確実に\n　任務を果たしてくれるでしょう」",
-  "en": "Headmaster Cid\n\"Nine full SeeDs will take part\"{01}\"Even if you are wiped out, they\n will surely carry out the mission\""
+  "en": "Headmaster Cid\n\"Nine full SeeDs will take part.\"{01}\"Even if you are wiped out, they\n will surely carry out the mission.\""
  },
  {
   "id": 37,
   "ja": "シド学園長\n「まあ、その点だけは\n　心配しなくていいです」",
-  "en": "Headmaster Cid\n\"Well, on that point at least,\n you needn't worry\""
+  "en": "Headmaster Cid\n\"Well, on that point at least,\n you needn't worry.\""
  },
  {
   "id": 38,
   "ja": "シド学園長\n「我ら{0E:22}・ガーデンが誇る\n　精鋭傭兵部隊ＳｅｅＤ」{01}「彼らを見習い、指示に従って\n　試験を乗り切ってください」",
-  "en": "Headmaster Cid\n\"The pride of our {0E:22} Garden,\n the elite mercenary force SeeD\"{01}\"Follow their example, obey their orders,\n and get through the exam\""
+  "en": "Headmaster Cid\n\"The pride of our {0E:22} Garden,\n the elite mercenary force SeeD.\"{01}\"Follow their example, obey their orders,\n and get through the exam.\""
  },
  {
   "id": 39,
   "ja": "シド学園長\n「我こそはＳｅｅＤにふさわしいと\n　存分にアピールするのです」",
-  "en": "Headmaster Cid\n\"Show us to your heart's content\n that you are worthy of SeeD\""
+  "en": "Headmaster Cid\n\"Show us to your heart's content\n that you are worthy of SeeD.\""
  },
  {
   "id": 40,
   "ja": "シド学園長\n「さあ、行きなさい」",
-  "en": "Headmaster Cid\n\"Now, go\""
+  "en": "Headmaster Cid\n\"Now, go.\""
  },
  {
   "id": 41,
   "ja": "シド学園長\n「ＳｅｅＤには、まだ、ガンブレード使いは\n　いないのです」{01}「だから君とサイファーには\n　ぜひＳｅｅＤになって\n　もらいたいのですよ」",
-  "en": "Headmaster Cid\n\"SeeD has no gunblade\n users as yet\"{01}\"So I'd very much like\n you and Seifer\n to become SeeD\""
+  "en": "Headmaster Cid\n\"SeeD has no gunblade\n users as yet.\"{01}\"So I'd very much like\n you and Seifer\n to become SeeD.\""
  },
  {
   "id": 42,
   "ja": "シド学園長\n「さあ、早く行きなさい」",
-  "en": "Headmaster Cid\n\"Now, hurry along\""
+  "en": "Headmaster Cid\n\"Now, hurry along.\""
  },
  {
   "id": 43,
   "ja": "キスティス\n「さ、行くわよ」",
-  "en": "Quistis\n\"Okay, let's go\""
+  "en": "Quistis\n\"Okay, let's go.\""
  },
  {
   "id": 44,
   "ja": "（とりまきの風神と雷神も一緒か……\n　風紀委員勢ぞろいってわけだな）",
-  "en": "(His cronies Fujin and Raijin too...\n The whole Disciplinary Committee, huh)"
+  "en": "(His cronies Fujin and Raijin too...\n The whole Disciplinary Committee, huh?)"
  },
  {
   "id": 45,
@@ -232,12 +232,12 @@
  {
   "id": 46,
   "ja": "シュウ\n「任務成功\n　めでたしめでたしってとこね」{01}「候補生たちも無事に\n　帰ってきたんでしょ？」",
-  "en": "Xu\n\"Mission success,\n all's well that ends well, I'd say\"{01}\"The candidates made it\n back safe too, right?\""
+  "en": "Xu\n\"Mission success,\n all's well that ends well, I'd say.\"{01}\"The candidates made it\n back safe too, right?\""
  },
  {
   "id": 47,
   "ja": "シュウ\n「まあ、{0E:20}軍の目的が\n　廃棄された電波塔だったとは\n　気づかなかったけど」",
-  "en": "Xu\n\"Well, I didn't realize\n the {0E:20} army's target was\n the abandoned radio tower\""
+  "en": "Xu\n\"Well, I didn't realize\n the {0E:20} army's target was\n the abandoned radio tower.\""
  },
  {
   "id": 48,
@@ -247,12 +247,12 @@
  {
   "id": 49,
   "ja": "シド学園長\n「電波塔を整備して\n　発信可能にしておくという条件で\n　{0E:20}軍は撤退したそうです」",
-  "en": "Headmaster Cid\n\"Apparently the {0E:20} army withdrew\n on condition that the radio tower be\n maintained so it can transmit\""
+  "en": "Headmaster Cid\n\"Apparently the {0E:20} army withdrew\n on condition that the radio tower be\n maintained so it can transmit.\""
  },
  {
   "id": 50,
   "ja": "シュウ\n「う～ん、まぁ、何はともあれ\n　{0E:20}は撤退しちゃったってわけか」{01}「もう少し暴れてくれれば\n　ＳｅｅＤの出番も増えて\n　お金を稼げたのにねえ」",
-  "en": "Xu\n\"Hmm, well, anyway,\n so {0E:20} pulled out\"{01}\"If they'd run wild a bit longer,\n SeeD would've seen more action\n and earned more money\""
+  "en": "Xu\n\"Hmm, well, anyway,\n so {0E:20} pulled out.\"{01}\"If they'd run wild a bit longer,\n SeeD would've seen more action\n and earned more money.\""
  },
  {
   "id": 51,
@@ -262,17 +262,17 @@
  {
   "id": 52,
   "ja": "キスティス\n「でしょ？　私の自慢の生徒なの」",
-  "en": "Quistis\n\"Right? He's my pride and joy\""
+  "en": "Quistis\n\"Right? He's my pride and joy.\""
  },
  {
   "id": 53,
   "ja": "キスティス\n「無愛想なのがタマにキズ、だけどね」",
-  "en": "Quistis\n\"Though being so unfriendly is his one flaw\""
+  "en": "Quistis\n\"Though being so unfriendly is his one flaw.\""
  },
  {
   "id": 54,
   "ja": "キスティス\n「試験結果の発表はもうすぐよ。\n　このへんにいるといいわ」",
-  "en": "Quistis\n\"The exam results will be out soon.\n You should stay around here\""
+  "en": "Quistis\n\"The exam results will be out soon.\n You should stay around here.\""
  },
  {
   "id": 55,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "シド学園長\n「そりゃあ、たのもしい。\n　でも、自分を見失ってはいけませんよ」",
-  "en": "Headmaster Cid\n\"My, how reassuring.\n But you mustn't lose sight of yourself\""
+  "en": "Headmaster Cid\n\"My, how reassuring.\n But you mustn't lose sight of yourself.\""
  },
  {
   "id": 59,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "シド学園長\n「まあ、最初はそんなものでしょうねえ」",
-  "en": "Headmaster Cid\n\"Well, that's how it is at first\""
+  "en": "Headmaster Cid\n\"Well, that's how it is at first.\""
  },
  {
   "id": 61,
@@ -322,6 +322,6 @@
  {
   "id": 64,
   "ja": "シド学園長\n「まあ、みんなケガもなく\n　なによりですねえ」",
-  "en": "Headmaster Cid\n\"Well, it's a blessing that\n nobody got hurt\""
+  "en": "Headmaster Cid\n\"Well, it's a blessing that\n nobody got hurt.\""
  }
 ]

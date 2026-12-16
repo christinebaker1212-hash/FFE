@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "アーヴァイン\n「よっと」",
-  "en": "Irvine\n\"Hup\""
+  "en": "Irvine\n\"Hup.\""
  },
  {
   "id": 1,
   "ja": "（ちっ、ふたが閉まってやがる\n　まぁ、これより上には、牢はなさそうだけどな）",
-  "en": "(Tch, the lid's shut.\n Well, prob'ly ain't no cells above here anyway)"
+  "en": "(Tch, the lid's shut.\n Well, prob'ly ain't no cells above here anyway.)"
  },
  {
   "id": 2,
   "ja": "（ふたが閉まってる……\n　まぁ、脱出するのに上に行ってもしかたないな）",
-  "en": "(The lid's shut...\n Well, no point going up to escape anyway)"
+  "en": "(The lid's shut...\n Well, no point going up to escape anyway.)"
  },
  {
   "id": 3,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ゼル\n「ほか行ってみようぜ」",
-  "en": "Zell\n\"Let's try somewhere else\""
+  "en": "Zell\n\"Let's try somewhere else.\""
  },
  {
   "id": 11,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "（ん？　何か落ちているぞ）",
-  "en": "(Hm?  Something's on the floor)"
+  "en": "(Hm?  Something's on the floor.)"
  },
  {
   "id": 17,
@@ -112,22 +112,22 @@
  {
   "id": 22,
   "ja": "{03:30}\n「……\n　来てない」",
-  "en": "{03:30}\n\"...\n I didn't\""
+  "en": "{03:30}\n\"...\n I didn't.\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「じゃあ、{03:30}も\n　ここの脱出方法は知らないわけね」",
-  "en": "Quistis\n\"So {03:30} doesn't know\n how to get out of here either\""
+  "en": "Quistis\n\"So {03:30} doesn't know\n how to get out of here either.\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「う～ん、どっちにしろ、オレたち\n　上へ上へって、来たじゃねぇか」{01}「やっぱ、下に戻らねぇとダメだよな」",
-  "en": "Zell\n\"Hmm, either way, we came\n up and up, didn't we\"{01}\"We gotta go back down after all\""
+  "en": "Zell\n\"Hmm, either way, we came\n up and up, didn't we.\"{01}\"We gotta go back down after all.\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「１階づつ、戻るのはキツイわね」{01}「脱走者警報のおかげで\n　警備員だけじゃなくて\n　モンスターもうようよだし」",
-  "en": "Quistis\n\"Going back one floor at a time is rough\"{01}\"Thanks to the escape alarm,\n not just guards\n but monsters are swarming too\""
+  "en": "Quistis\n\"Going back one floor at a time is rough.\"{01}\"Thanks to the escape alarm,\n not just guards\n but monsters are swarming too.\""
  },
  {
   "id": 26,
@@ -142,17 +142,17 @@
  {
   "id": 28,
   "ja": "{03:30}\n「下のフロアにある独房を取り外して運ぶ\n　クレーンみたいな物らしい」",
-  "en": "{03:30}\n\"Seems it's some kind of crane that removes\n cells from the lower floors and carries them\""
+  "en": "{03:30}\n\"Seems it's some kind of crane that removes\n cells from the lower floors and carries them.\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「へぇ、じゃあ、この穴ってば\n　下までつながってんだぁ」",
-  "en": "Selphie\n\"Huh, so this hole\n goes all the way down\""
+  "en": "Selphie\n\"Huh, so this hole\n goes all the way down.\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「じゃあ、じゃあ、この穴を\n　ぴゅ～～っと、飛び降りれば\n　すぐに、下までつくんじゃないかなぁ」",
-  "en": "Selphie\n\"So, so, if we jump down\n this hole, whoo~sh,\n we'd get to the bottom right away, maybe\""
+  "en": "Selphie\n\"So, so, if we jump down\n this hole, whoo~sh,\n we'd get to the bottom right away, maybe.\""
  },
  {
   "id": 31,
@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "ゼル\n「このアーム、上のパネルと\n　中の制御室で自由に動かせるはずだぜ」",
-  "en": "Zell\n\"This arm can be moved freely from\n the panel up top and the control room inside\""
+  "en": "Zell\n\"This arm can be moved freely from\n the panel up top and the control room inside.\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「ウォードがやらされてたのを\n　思い出したぜ」{01}「でも、ふたつ同時に動かす\n　必要があったはずだから」",
-  "en": "Zell\n\"I remember Ward bein'\n made to do it\"{01}\"But I think they had to be\n worked at the same time\""
+  "en": "Zell\n\"I remember Ward bein'\n made to do it.\"{01}\"But I think they had to be\n worked at the same time.\""
  },
  {
   "id": 35,
@@ -187,17 +187,17 @@
  {
   "id": 37,
   "ja": "ゼル\n「わ、わかったよ」",
-  "en": "Zell\n\"O-okay, fine\""
+  "en": "Zell\n\"O-okay, fine.\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「オレは上の制御パネルで\n　指示をだすから、乗り込んでてくれ」",
-  "en": "Zell\n\"I'll give instructions from the control panel\n up top, so climb aboard\""
+  "en": "Zell\n\"I'll give instructions from the control panel\n up top, so climb aboard.\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「チョット下に降ろすんで\n　乗り込んでくれ」",
-  "en": "Zell\n\"I'll lower it a bit,\n so get on\""
+  "en": "Zell\n\"I'll lower it a bit,\n so get on.\""
  },
  {
   "id": 40,
@@ -207,6 +207,6 @@
  {
   "id": 41,
   "ja": "（そうか、やつら\n　ここのロックは全部はずせるんだ）",
-  "en": "(I see, they can\n undo all the locks here)"
+  "en": "(I see, they can\n undo all the locks here.)"
  }
 ]

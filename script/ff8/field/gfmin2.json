@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "「ラグナさん、元気になってから\n　もうずいぶんたちますわね」",
-  "en": "\"Mr. Laguna, it's been quite a while\n since you got well, hasn't it\""
+  "en": "\"Mr. Laguna, it's been quite a while\n since you got well, hasn't it.\""
  },
  {
   "id": 2,
@@ -17,11 +17,11 @@
  {
   "id": 3,
   "ja": "「あなたのようなお若い方には\n　ここは退屈でしょうに」{01}「そろそろデリング・シティへ\n　お帰りになった方がよろしいんじゃなくて？」",
-  "en": "\"For a young man like you,\n this place must be boring\"{01}\"Wouldn't it be better for you\n to go home to Deling City soon?\""
+  "en": "\"For a young man like you,\n this place must be boring.\"{01}\"Wouldn't it be better for you\n to go home to Deling City soon?\""
  },
  {
   "id": 4,
   "ja": "「まあまあ……。\n　なんだか怪しい話が\n　聞こえましたけど……」{01}「人を呼ぶとか呼ばないとか\n　まさか、あなたたち、魔女の国エスタの\n　回し者ではないでしょうね」",
-  "en": "\"My, my....\n I heard something\n rather suspicious just now...\"{01}\"Calling people in or not...\n surely you aren't agents of Esta,\n the land of the Witch, are you\""
+  "en": "\"My, my....\n I heard something\n rather suspicious just now...\"{01}\"Calling people in or not...\n surely you aren't agents of Esta,\n the land of the Witch, are you.\""
  }
 ]

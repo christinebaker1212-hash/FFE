@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "雷神\n「……何か飲んでもいいのか？\n　俺は水がいいもんよ」",
-  "en": "Raijin\n\"...I get to have something to drink?\n I'd like water, ya know\""
+  "en": "Raijin\n\"...I get to have something to drink?\n I'd like water, ya know.\""
  },
  {
   "id": 3,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "店のおばさん\n「いらっしゃい。\n　パンはもう並んでる人の分しかないよ」",
-  "en": "Cafeteria Lady\n\"Welcome.\n Bread's only left for the folks in line\""
+  "en": "Cafeteria Lady\n\"Welcome.\n Bread's only left for the folks in line.\""
  },
  {
   "id": 19,
   "ja": "店のおばさん\n「パンは今日はもう終わりだよ」",
-  "en": "Cafeteria Lady\n\"Bread's done for today\""
+  "en": "Cafeteria Lady\n\"Bread's done for today.\""
  },
  {
   "id": 20,
   "ja": "店のおばさん\n「まだ準備中だよ」",
-  "en": "Cafeteria Lady\n\"Still setting up\""
+  "en": "Cafeteria Lady\n\"Still setting up.\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "サイファー\n「……速度オーバーだな」{01}「今のヤツを校則違反の現行犯で\n　逮捕しに行くぞ」",
-  "en": "Seifer\n\"...Speeding, huh.\"{01}\"Let's go arrest that guy, caught\n in the act of breaking school rules\""
+  "en": "Seifer\n\"...Speeding, huh.\"{01}\"Let's go arrest that guy, caught\n in the act of breaking school rules.\""
  },
  {
   "id": 25,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "「へへっ、\n　今日は買えそうだぜ」",
-  "en": "\"Heh, looks like\n I'll get some today\""
+  "en": "\"Heh, looks like\n I'll get some today.\""
  },
  {
   "id": 29,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「ここの生クリームマーガリンあんドーナツ、\n　油っぽくて濃い味でおいしいのよねー」{01}「なんでいつもあまってるのかしら？\n　あんなにおいしいのに……」",
-  "en": "\"The cream-margarine bean donuts here,\n they're so oily and rich and yummy\"{01}\"Why are there always some left, I wonder?\n They're so good...\""
+  "en": "\"The cream-margarine bean donuts here,\n they're so oily and rich and yummy.\"{01}\"Why are there always some left, I wonder?\n They're so good...\""
  },
  {
   "id": 31,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "「じゃ、私の後ろにならんでてね」",
-  "en": "\"Okay, then line up behind me\""
+  "en": "\"Okay, then line up behind me.\""
  },
  {
   "id": 36,
@@ -197,22 +197,22 @@
  {
   "id": 39,
   "ja": "店のおばさん\n「アタシもながいこと\n　ここで働いてるけどさ」{01}「やっぱり若いってのはいいねえ。\n　エネルギーがあふれ出てるって\n　感じでさぁ……それでねぇ……」",
-  "en": "Cafeteria Lady\n\"Me, I've been working here\n a long while too, y'know\"{01}\"But being young sure is nice.\n Seems like energy's just\n pouring out of you... and so...\""
+  "en": "Cafeteria Lady\n\"Me, I've been working here\n a long while too, y'know.\"{01}\"But being young sure is nice.\n Seems like energy's just\n pouring out of you... and so...\""
  },
  {
   "id": 40,
   "ja": "（まいったな……\n　話が長引きそうだぞ、これは）\n　（言い訳して去ろう）\n　（気づかれないように去ろう）\n　（まあ、聞いてやるか……）",
-  "en": "(Great...\n This is gonna drag on, I can tell)\n  (Make an excuse and leave)\n  (Slip away without her noticing)\n  (Well, guess I'll hear her out...)"
+  "en": "(Great...\n This is gonna drag on, I can tell.)\n  (Make an excuse and leave)\n  (Slip away without her noticing)\n  (Well, guess I'll hear her out...)"
  },
  {
   "id": 41,
   "ja": "店のおばさん\n「いや、アタシもね、\n　アンタたちを見てると\n　若返るって言うかさ」{01}「アタシもさ、まだまだ\n　すてたもんじゃないとかって\n　思っちゃったりするのよ、これが！」{01}「やーねぇアタシったら、\n　何言ってんだろうねぇ！\n　アハハハハハハハハ！」{01}「でさぁ、ウチの息子が\n　アンタと同い年くらいなんだけどさ、\n　これがもう全然ダメなヤツでねぇ……」",
-  "en": "Cafeteria Lady\n\"Why, me, y'know,\n watching you kids,\n it kinda makes me young again\"{01}\"Me, I even end up thinking\n I'm not ready for the scrap heap yet,\n how about that!\"{01}\"Oh, listen to me,\n what am I even saying!\n Ahahahahahahahaha!\"{01}\"So anyway, my son,\n he's about your age, y'know,\n and he's just a total good-for-nothing...\""
+  "en": "Cafeteria Lady\n\"Why, me, y'know,\n watching you kids,\n it kinda makes me young again.\"{01}\"Me, I even end up thinking\n I'm not ready for the scrap heap yet,\n how about that!\"{01}\"Oh, listen to me,\n what am I even saying!\n Ahahahahahahahaha!\"{01}\"So anyway, my son,\n he's about your age, y'know,\n and he's just a total good-for-nothing...\""
  },
  {
   "id": 42,
   "ja": "店のおばさん\n「いや、アタシもね、\n　アンタたちを見てると\n　若返るって言うかさ」",
-  "en": "Cafeteria Lady\n\"Why, me, y'know,\n watching you kids,\n it kinda makes me young again\""
+  "en": "Cafeteria Lady\n\"Why, me, y'know,\n watching you kids,\n it kinda makes me young again.\""
  },
  {
   "id": 43,
@@ -237,12 +237,12 @@
  {
   "id": 47,
   "ja": "店のおばさん\n「ちょっと、アンタどこ行くのよ？！\n　人の話は最後まで聞きなさいよ！」{01}「えーっと……。\n　どこまで話したっけね？\n　ああ、そうそう、息子の話だね」",
-  "en": "Cafeteria Lady\n\"Hey, where d'you think you're going?!\n You listen to folks till they're done!\"{01}\"Now then....\n Where was I?\n Oh, right, right, my son\""
+  "en": "Cafeteria Lady\n\"Hey, where d'you think you're going?!\n You listen to folks till they're done!\"{01}\"Now then....\n Where was I?\n Oh, right, right, my son.\""
  },
  {
   "id": 48,
   "ja": "「でね、そのバカ息子なんだけどさ、\n　アンタたちみたいに\n　優秀じゃないからさ……」{01}「将来どうすんのかって\n　心配してたのよ。\n　そしたらね、１年ほど前にさ……」{01}「『自分に何ができるかを\n　見つけるために旅に出るよ！』\n　って、言い出しちゃったのよ！」{01}「最初はアタシも\n　ビックリしたけどさ」{01}「あのバカ息子が\n　珍しくマジメな顔してるからさ」{01}「アタシも覚悟きめて、\n　行ってこいっつったのよ」{01}「まあ、今考えれば、\n　親に迷惑かけてばっかりの\n　バカ息子だったけど……」{01}「ああ、立派になったなあ、\n　なんて思ったもんさ」{01}「でも、いなくなると\n　やっぱり寂しいもんだよねぇ……」{01}「……ああ、ゴメンねぇ。\n　長話しちゃってさ」{01}「アンタたちを見てるとさ、\n　ついつい思い出しちゃうのよ。\n　今頃、どこにいるんだろうねぇ……」",
-  "en": "\"So, that dumb son of mine,\n he's not sharp like\n you kids, see...\"{01}\"I was worried what he'd\n do with his future.\n And then, about a year ago...\"{01}\"'I'm going on a journey to\n find out what I can do!'\n he ups and says!\"{01}\"At first, even I\n was shocked, y'know\"{01}\"but that dumb son of mine had\n a rare serious look on him\"{01}\"so I made up my mind\n and told him, go on, then\"{01}\"Well, thinking back now,\n he was a dumb son who never did\n nothing but trouble his folks...\"{01}\"Ah, he's grown up fine,\n is what I thought\"{01}\"But once he's gone,\n it sure does get lonely...\"{01}\"...Oh, sorry, dear.\n Going on and on like that\"{01}\"Watching you kids,\n I just can't help remembering.\n Where could he be right now, I wonder...\""
+  "en": "\"So, that dumb son of mine,\n he's not sharp like\n you kids, see...\"{01}\"I was worried what he'd\n do with his future.\n And then, about a year ago...\"{01}\"'I'm going on a journey to\n find out what I can do!'\n he ups and says!\"{01}\"At first, even I\n was shocked, y'know.\"{01}\"but that dumb son of mine had\n a rare serious look on him.\"{01}\"so I made up my mind\n and told him, go on, then.\"{01}\"Well, thinking back now,\n he was a dumb son who never did\n nothing but trouble his folks...\"{01}\"Ah, he's grown up fine,\n is what I thought.\"{01}\"But once he's gone,\n it sure does get lonely...\"{01}\"...Oh, sorry, dear.\n Going on and on like that.\"{01}\"Watching you kids,\n I just can't help remembering.\n Where could he be right now, I wonder...\""
  },
  {
   "id": 49,
@@ -252,17 +252,17 @@
  {
   "id": 50,
   "ja": "店のおばさん\n「あ、そうかい。\n　じゃ、また来ておくれよ」",
-  "en": "Cafeteria Lady\n\"Oh, is that so.\n Well, come again, now\""
+  "en": "Cafeteria Lady\n\"Oh, is that so.\n Well, come again, now.\""
  },
  {
   "id": 51,
   "ja": "店のおばさん\n「ここは返却口だよ。\n　売り場はとなりだよ」",
-  "en": "Cafeteria Lady\n\"This is the tray return.\n The counter's next door\""
+  "en": "Cafeteria Lady\n\"This is the tray return.\n The counter's next door.\""
  },
  {
   "id": 52,
   "ja": "店のおばさん\n「最近の若いコは、\n　ダイエットダイエットって\n　気にしすぎなんだよ」{01}「そんなことしてたら、\n　アタシみたいにリッパなハラに\n　ならないよ！　アハハハハ！」",
-  "en": "Cafeteria Lady\n\"Young kids these days,\n diet this, diet that,\n they fuss way too much\"{01}\"Keep that up,\n and you'll never get a fine belly\n like mine! Ahahahaha!\""
+  "en": "Cafeteria Lady\n\"Young kids these days,\n diet this, diet that,\n they fuss way too much.\"{01}\"Keep that up,\n and you'll never get a fine belly\n like mine! Ahahahaha!\""
  },
  {
   "id": 53,
@@ -302,42 +302,42 @@
  {
   "id": 60,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 61,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 62,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 63,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 64,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 65,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 66,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 67,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game, shall we\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 68,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "店のおばさん\n「アンタ、なかなかやるじゃないの！\n　腕みがいとくから、またおいでよ」",
-  "en": "Cafeteria Lady\n\"You're pretty good!\n I'll polish my skills, so come again\""
+  "en": "Cafeteria Lady\n\"You're pretty good!\n I'll polish my skills, so come again.\""
  },
  {
   "id": 86,
@@ -572,12 +572,12 @@
  {
   "id": 114,
   "ja": "おばさんの息子\n「なかなか強いなぁ……。\n　オレもまだまだだな」",
-  "en": "Lady's Son\n\"You're pretty strong...\n I've still got a ways to go\""
+  "en": "Lady's Son\n\"You're pretty strong...\n I've still got a ways to go.\""
  },
  {
   "id": 115,
   "ja": "おばさんの息子\n「オレに勝てないようじゃ、\n　ウチのオフクロには勝てないぜ」",
-  "en": "Lady's Son\n\"If you can't beat me,\n you'll never beat my ma\""
+  "en": "Lady's Son\n\"If you can't beat me,\n you'll never beat my ma.\""
  },
  {
   "id": 116,
@@ -587,7 +587,7 @@
  {
   "id": 117,
   "ja": "おばさんの息子\n「結局、オレ、ここを手伝うことにしたんだ。\n　親孝行が一番大事なんだよ、やっぱり」",
-  "en": "Lady's Son\n\"In the end, I decided to help out here.\n Being a good son comes first, after all\""
+  "en": "Lady's Son\n\"In the end, I decided to help out here.\n Being a good son comes first, after all.\""
  },
  {
   "id": 118,
@@ -627,7 +627,7 @@
  {
   "id": 125,
   "ja": "店のおばさん\n「はい、今日はこれで売り切れ！\n　ゴメンよ」",
-  "en": "Cafeteria Lady\n\"Okay, that's it, sold out for today!\n Sorry\""
+  "en": "Cafeteria Lady\n\"Okay, that's it, sold out for today!\n Sorry.\""
  },
  {
   "id": 126,
@@ -667,12 +667,12 @@
  {
   "id": 133,
   "ja": "{03:34}\n「じゃ、次いこっか」",
-  "en": "{03:34}\n\"Okay, on to the next one\""
+  "en": "{03:34}\n\"Okay, on to the next one.\""
  },
  {
   "id": 134,
   "ja": "店のおばさん\n「悪いね、今日は売り切れちゃったよ」",
-  "en": "Cafeteria Lady\n\"Sorry, sold out for today\""
+  "en": "Cafeteria Lady\n\"Sorry, sold out for today.\""
  },
  {
   "id": 135,
@@ -687,12 +687,12 @@
  {
   "id": 137,
   "ja": "{03:34}\n「……ずっと見てたよ」",
-  "en": "{03:34}\n\"...We were watching the whole time\""
+  "en": "{03:34}\n\"...We were watching the whole time.\""
  },
  {
   "id": 138,
   "ja": "ゼル\n「げ、{03:34}もいるじゃねえか。\n　カッコ悪いトコ見られちまったな」",
-  "en": "Zell\n\"Ack, {03:34}'s here too.\n You caught me looking all uncool\""
+  "en": "Zell\n\"Ack, {03:34}'s here too.\n You caught me looking all uncool.\""
  },
  {
   "id": 139,
@@ -702,7 +702,7 @@
  {
   "id": 140,
   "ja": "ゼル\n「ま、まあ、一食くらいいいんだよ。\n　さ、最近、体重も増えてたしな」",
-  "en": "Zell\n\"W-well, skipping one meal's no big deal.\n I-I've been putting on weight lately anyway\""
+  "en": "Zell\n\"W-well, skipping one meal's no big deal.\n I-I've been putting on weight lately anyway.\""
  },
  {
   "id": 141,
@@ -712,7 +712,7 @@
  {
   "id": 142,
   "ja": "ゼル\n「よう{03:30}。\n　相変わらず今日も行列だぜ」",
-  "en": "Zell\n\"Hey, {03:30}.\n Line again today, same as always\""
+  "en": "Zell\n\"Hey, {03:30}.\n Line again today, same as always.\""
  },
  {
   "id": 143,
@@ -727,7 +727,7 @@
  {
   "id": 145,
   "ja": "ゼル\n「じゃ、オレの後ろにならんでろよ」",
-  "en": "Zell\n\"Then line up behind me\""
+  "en": "Zell\n\"Then line up behind me.\""
  },
  {
   "id": 146,
@@ -737,6 +737,6 @@
  {
   "id": 147,
   "ja": "ゼル\n「そ、そうか。\n　ま、べつにいいんだけどよ」",
-  "en": "Zell\n\"O-oh.\n Well, doesn't matter to me\""
+  "en": "Zell\n\"O-oh.\n Well, doesn't matter to me.\""
  }
 ]

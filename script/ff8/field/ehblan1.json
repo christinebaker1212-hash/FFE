@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "セルフィ\n「そのＧ．Ｆ．をしばらくジャンクションしてたの。\n　だから経験者ってこと」",
-  "en": "Selphie\n\"I had that G.F. junctioned for a while.\n So I've got experience\""
+  "en": "Selphie\n\"I had that G.F. junctioned for a while.\n So I've got experience.\""
  },
  {
   "id": 5,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "{03:30}\n「戦い続ける限りＧ．Ｆ．が\n　与えてくれる力は必要だ」{01}「その代わりに何かを差し出せというなら\n　俺はかまわない」",
-  "en": "{03:30}\n\"As long as we keep fighting, we need\n the power the G.F. give us\"{01}\"If they want something in return,\n I don't mind\""
+  "en": "{03:30}\n\"As long as we keep fighting, we need\n the power the G.F. give us.\"{01}\"If they want something in return,\n I don't mind.\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「みんな日記をつけよう！\n　きっかけがあれば思い出せるよ」{01}「それに、消えてく思い出に負けないくらい\n　たっくさんの思い出のタネ、つくろ～！」",
-  "en": "Selphie\n\"Let's all keep diaries!\n If there's a trigger, we can remember\"{01}\"And let's make tons of seeds of memories,\n enough to beat the ones disappearing~!\""
+  "en": "Selphie\n\"Let's all keep diaries!\n If there's a trigger, we can remember.\"{01}\"And let's make tons of seeds of memories,\n enough to beat the ones disappearing~!\""
  },
  {
   "id": 13,
@@ -72,17 +72,17 @@
  {
   "id": 14,
   "ja": "ゼル\n「いや……それでいいのか」",
-  "en": "Zell\n\"No... maybe that's okay\""
+  "en": "Zell\n\"No... maybe that's okay.\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「そうだぜ……子供のころサイファーに\n　いじめられたことなんか忘れてもいい」",
-  "en": "Zell\n\"Yeah... I can forget gettin' bullied\n by Seifer when I was a kid\""
+  "en": "Zell\n\"Yeah... I can forget gettin' bullied\n by Seifer when I was a kid.\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「それよりも、今、バラムにいる両親を\n　守るための力がオレには大切だ」{01}「オレを引き取って育ててくれたんだ。\n　母さんたちを守る力、手放せないぜ」",
-  "en": "Zell\n\"What matters more to me now is the power\n to protect my parents in Balamb\"{01}\"They took me in and raised me.\n I can't let go of the power to protect Ma\""
+  "en": "Zell\n\"What matters more to me now is the power\n to protect my parents in Balamb.\"{01}\"They took me in and raised me.\n I can't let go of the power to protect Ma.\""
  },
  {
   "id": 17,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "キスティス\n「やさしい顔……黒くて長い髪……\n　ああ、私、あこがれてたな」",
-  "en": "Quistis\n\"A gentle face... long black hair...\n Ah, I really looked up to her\""
+  "en": "Quistis\n\"A gentle face... long black hair...\n Ah, I really looked up to her.\""
  },
  {
   "id": 22,
@@ -117,27 +117,27 @@
  {
   "id": 23,
   "ja": "セルフィ\n「……なんか、恐くなってきた」",
-  "en": "Selphie\n\"...I'm kinda getting scared\""
+  "en": "Selphie\n\"...I'm kinda getting scared.\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「似ている。\n　まませんせい……似ている」",
-  "en": "Zell\n\"She looks like her.\n Mama Teacher... looks like her\""
+  "en": "Zell\n\"She looks like her.\n Mama Teacher... looks like her.\""
  },
  {
   "id": 25,
   "ja": "アーヴァイン\n「似ている？　ちがうよ」",
-  "en": "Irvine\n\"Looks like her? No\""
+  "en": "Irvine\n\"Looks like her? No.\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「まませんせいの名前は\n　イデア・クレイマー」",
-  "en": "Irvine\n\"Mama Teacher's name is\n Edea Kramer\""
+  "en": "Irvine\n\"Mama Teacher's name is\n Edea Kramer.\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「まませんせいは魔女イデアなんだ」",
-  "en": "Irvine\n\"Mama Teacher is the Witch Edea\""
+  "en": "Irvine\n\"Mama Teacher is the Witch Edea.\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:30}\n「……そうだったのか」",
-  "en": "{03:30}\n\"...So that's how it was\""
+  "en": "{03:30}\n\"...So that's how it was.\""
  },
  {
   "id": 30,
@@ -167,22 +167,22 @@
  {
   "id": 33,
   "ja": "アーヴァイン\n「それはきっと僕たちがここで話しても\n　わからないと思うんだ」",
-  "en": "Irvine\n\"I don't think we'll figure that out\n by talking here\""
+  "en": "Irvine\n\"I don't think we'll figure that out\n by talking here.\""
  },
  {
   "id": 34,
   "ja": "（……そうだろうな）",
-  "en": "(...I guess not)"
+  "en": "(...I guess not.)"
  },
  {
   "id": 35,
   "ja": "アーヴァイン\n「……聞いてよ」",
-  "en": "Irvine\n\"...Listen\""
+  "en": "Irvine\n\"...Listen.\""
  },
  {
   "id": 36,
   "ja": "アーヴァイン\n「ＳｅｅＤとかガーデンって\n　まませんせいが考えたんだろ？」{01}「僕はＳｅｅＤじゃないけど\n　気持ちだけは君たちといっしょだ」",
-  "en": "Irvine\n\"SeeD and Garden were\n Mama Teacher's idea, right?\"{01}\"I'm not SeeD, but at heart\n I'm right there with you\""
+  "en": "Irvine\n\"SeeD and Garden were\n Mama Teacher's idea, right?\"{01}\"I'm not SeeD, but at heart\n I'm right there with you.\""
  },
  {
   "id": 37,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "（なんか変だ）",
-  "en": "(Something's off)"
+  "en": "(Something's off.)"
  },
  {
   "id": 39,
   "ja": "（そうだ……あれはサイファーに拷問された時だ。\n　ＳｅｅＤとは何かと聞かれた）",
-  "en": "(Right... that was when Seifer tortured me.\n He asked what SeeD is)"
+  "en": "(Right... that was when Seifer tortured me.\n He asked what SeeD is.)"
  },
  {
   "id": 40,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "（でも、魔女イデアはまませんせい。\n　まちがいない）",
-  "en": "(But the Witch Edea is Mama Teacher.\n No doubt about it)"
+  "en": "(But the Witch Edea is Mama Teacher.\n No doubt about it.)"
  },
  {
   "id": 42,

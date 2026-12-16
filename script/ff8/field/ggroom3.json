@@ -22,42 +22,42 @@
  {
   "id": 4,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Balamb rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Balamb rules\n and play a game.\""
  },
  {
   "id": 5,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Galbadia rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Galbadia rules\n and play a game.\""
  },
  {
   "id": 6,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Trabia rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Trabia rules\n and play a game.\""
  },
  {
   "id": 7,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Centra rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Centra rules\n and play a game.\""
  },
  {
   "id": 8,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Dollet rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Dollet rules\n and play a game.\""
  },
  {
   "id": 9,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and F.H. rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and F.H. rules\n and play a game.\""
  },
  {
   "id": 10,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Space rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Space rules\n and play a game.\""
  },
  {
   "id": 11,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Esta rules\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Esta rules\n and play a game.\""
  },
  {
   "id": 12,
@@ -147,11 +147,11 @@
  {
   "id": 29,
   "ja": "「モンスター軍団で結成された\n　ホッケーチームって知ってるか？」{01}「うちのチーム、今度対戦するそうだけど\n　大丈夫かな」{01}「死人が出るほどの強烈な攻撃を\n　してくるチームらしいよ」",
-  "en": "\"Know about the hockey team\n made up of a monster army?\"{01}\"Our team's supposed to play them soon,\n I wonder if we'll be okay\"{01}\"They say that team's attacks are so brutal\n people actually die\""
+  "en": "\"Know about the hockey team\n made up of a monster army?\"{01}\"Our team's supposed to play them soon,\n I wonder if we'll be okay.\"{01}\"They say that team's attacks are so brutal\n people actually die.\""
  },
  {
   "id": 30,
   "ja": "「僕、{0E:25}ガーデンからの転校生。\n　カードゲームの{0E:25}ルールなら\n　知っているよ」",
-  "en": "\"I'm a transfer student from {0E:25} Garden.\n If it's the {0E:25} rules for the card game,\n I know them\""
+  "en": "\"I'm a transfer student from {0E:25} Garden.\n If it's the {0E:25} rules for the card game,\n I know them.\""
  }
 ]

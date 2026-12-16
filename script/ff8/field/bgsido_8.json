@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "アーヴァイン\n「や～ばい。\n　街が見えて来たよ」",
-  "en": "Irvine\n\"Uh-ohhh.\n I can see the town\""
+  "en": "Irvine\n\"Uh-ohhh.\n I can see the town.\""
  },
  {
   "id": 8,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "アーヴァイン\n「だんだん\n　近づいてきてるよ」",
-  "en": "Irvine\n\"It's getting\n closer and closer\""
+  "en": "Irvine\n\"It's getting\n closer and closer.\""
  },
  {
   "id": 14,
   "ja": "（なんで俺が……\n　わかるわけないだろ）",
-  "en": "(Why me...\n How would I know)"
+  "en": "(Why me...\n How would I know?)"
  },
  {
   "id": 15,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "シド学園長\n「やりました！\n　ガーデンが曲がっています」",
-  "en": "Headmaster Cid\n\"We did it!\n Garden is turning\""
+  "en": "Headmaster Cid\n\"We did it!\n Garden is turning.\""
  },
  {
   "id": 20,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "アーヴァイン\n「おっ、かわした」",
-  "en": "Irvine\n\"Oh, dodged it\""
+  "en": "Irvine\n\"Oh, dodged it.\""
  },
  {
   "id": 24,
@@ -147,27 +147,27 @@
  {
   "id": 29,
   "ja": "シド学園長\n「ふう……。\n　みなさん、ごくろうさまでした」{01}「これで私たちは助かったと\n　解釈してもいいでしょう」",
-  "en": "Headmaster Cid\n\"Phew....\n Good work, everyone\"{01}\"I believe we may take it\n that we've been saved\""
+  "en": "Headmaster Cid\n\"Phew....\n Good work, everyone.\"{01}\"I believe we may take it\n that we've been saved.\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「……ガーデンはどこに向かうんだろう」",
-  "en": "{03:30}\n\"...Where is Garden headed\""
+  "en": "{03:30}\n\"...Where is Garden headed?\""
  },
  {
   "id": 31,
   "ja": "シド学園長\n「操縦の仕方を理解できないうちは\n　波まかせ風まかせ……ですか」",
-  "en": "Headmaster Cid\n\"Until we understand how to steer,\n we're at the mercy of wind and wave... are we\""
+  "en": "Headmaster Cid\n\"Until we understand how to steer,\n we're at the mercy of wind and wave, are we?\""
  },
  {
   "id": 32,
   "ja": "シド学園長\n「さて、なんだか時間だけは\n　たっぷりありそうです」{01}「今後のこと、ゆっくり\n　考えましょうか」",
-  "en": "Headmaster Cid\n\"Well, it seems that time, at least,\n we have plenty of\"{01}\"Shall we think over what's next\n at our leisure\""
+  "en": "Headmaster Cid\n\"Well, it seems that time, at least,\n we have plenty of.\"{01}\"Shall we think over what's next\n at our leisure.\""
  },
  {
   "id": 33,
   "ja": "シド学園長\n「あははは。\n　私の部屋、なくなっちゃいましたね」",
-  "en": "Headmaster Cid\n\"Ahahaha.\n My office is gone, isn't it\""
+  "en": "Headmaster Cid\n\"Ahahaha.\n My office is gone, isn't it?\""
  },
  {
   "id": 34,
@@ -177,47 +177,47 @@
  {
   "id": 35,
   "ja": "シド学園長\n「みなさん、落ちついて行動してください」{01}「それから、これは大切なことです。\n　ガーデンから出てはいけません」{01}「許可が出るまでガーデンから出ては\n　いけません」",
-  "en": "Headmaster Cid\n\"Everyone, please act calmly\"{01}\"Also, this is important.\n You must not leave Garden\"{01}\"Do not leave Garden\n until permission is given\""
+  "en": "Headmaster Cid\n\"Everyone, please act calmly.\"{01}\"Also, this is important.\n You must not leave Garden.\"{01}\"Do not leave Garden\n until permission is given.\""
  },
  {
   "id": 36,
   "ja": "シド学園長\n「ああ、{03:30}、来てくれましたね」",
-  "en": "Headmaster Cid\n\"Ah, {03:30}, you've come\""
+  "en": "Headmaster Cid\n\"Ah, {03:30}, you've come.\""
  },
  {
   "id": 37,
   "ja": "シド学園長\n「{03:30}、命令です」",
-  "en": "Headmaster Cid\n\"{03:30}, these are orders\""
+  "en": "Headmaster Cid\n\"{03:30}, these are orders.\""
  },
  {
   "id": 38,
   "ja": "シド学園長\n「キスティス、ゼルを率いて\n　フィッシャーマンズ・ホライズンに上陸」{01}「エライ人にあってこの騒ぎを謝罪して\n　我々に敵意がないことを知らせてきなさい」{01}「同時に、街の様子の\n　観察も忘れずに」",
-  "en": "Headmaster Cid\n\"Take Quistis and Zell\n and go ashore at Fisherman's Horizon\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility\"{01}\"At the same time, don't forget\n to observe the state of the town\""
+  "en": "Headmaster Cid\n\"Take Quistis and Zell\n and go ashore at Fisherman's Horizon.\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility.\"{01}\"At the same time, don't forget\n to observe the state of the town.\""
  },
  {
   "id": 39,
   "ja": "シド学園長\n「ゼル、{03:34}を率いて\n　フィッシャーマンズ・ホライズンに上陸」{01}「エライ人にあってこの騒ぎを謝罪して\n　我々に敵意がないことを知らせてきなさい」{01}「同時に、街の様子の\n　観察も忘れずに」",
-  "en": "Headmaster Cid\n\"Take Zell and {03:34}\n and go ashore at Fisherman's Horizon\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility\"{01}\"At the same time, don't forget\n to observe the state of the town\""
+  "en": "Headmaster Cid\n\"Take Zell and {03:34}\n and go ashore at Fisherman's Horizon.\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility.\"{01}\"At the same time, don't forget\n to observe the state of the town.\""
  },
  {
   "id": 40,
   "ja": "シド学園長\n「ゼル、アーヴァインを率いて\n　フィッシャーマンズ・ホライズンに上陸」{01}「エライ人にあってこの騒ぎを謝罪して\n　我々に敵意がないことを知らせてきなさい」{01}「同時に、街の様子の\n　観察も忘れずに」",
-  "en": "Headmaster Cid\n\"Take Zell and Irvine\n and go ashore at Fisherman's Horizon\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility\"{01}\"At the same time, don't forget\n to observe the state of the town\""
+  "en": "Headmaster Cid\n\"Take Zell and Irvine\n and go ashore at Fisherman's Horizon.\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility.\"{01}\"At the same time, don't forget\n to observe the state of the town.\""
  },
  {
   "id": 41,
   "ja": "シド学園長\n「キスティス、{03:34}を率いて\n　フィッシャーマンズ・ホライズンに上陸」{01}「エライ人にあってこの騒ぎを謝罪して\n　我々に敵意がないことを知らせてきなさい」{01}「同時に、街の様子の\n　観察も忘れずに」",
-  "en": "Headmaster Cid\n\"Take Quistis and {03:34}\n and go ashore at Fisherman's Horizon\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility\"{01}\"At the same time, don't forget\n to observe the state of the town\""
+  "en": "Headmaster Cid\n\"Take Quistis and {03:34}\n and go ashore at Fisherman's Horizon.\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility.\"{01}\"At the same time, don't forget\n to observe the state of the town.\""
  },
  {
   "id": 42,
   "ja": "シド学園長\n「キスティス、アーヴァインを率いて\n　フィッシャーマンズ・ホライズンに上陸」{01}「エライ人にあってこの騒ぎを謝罪して\n　我々に敵意がないことを知らせてきなさい」{01}「同時に、街の様子の\n　観察も忘れずに」",
-  "en": "Headmaster Cid\n\"Take Quistis and Irvine\n and go ashore at Fisherman's Horizon\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility\"{01}\"At the same time, don't forget\n to observe the state of the town\""
+  "en": "Headmaster Cid\n\"Take Quistis and Irvine\n and go ashore at Fisherman's Horizon.\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility.\"{01}\"At the same time, don't forget\n to observe the state of the town.\""
  },
  {
   "id": 43,
   "ja": "シド学園長\n「アーヴァイン、{03:34}を率いて\n　フィッシャーマンズ・ホライズンに上陸」{01}「エライ人にあってこの騒ぎを謝罪して\n　我々に敵意がないことを知らせてきなさい」{01}「同時に、街の様子の\n　観察も忘れずに」",
-  "en": "Headmaster Cid\n\"Take Irvine and {03:34}\n and go ashore at Fisherman's Horizon\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility\"{01}\"At the same time, don't forget\n to observe the state of the town\""
+  "en": "Headmaster Cid\n\"Take Irvine and {03:34}\n and go ashore at Fisherman's Horizon.\"{01}\"Meet the higher-ups, apologize for this fuss,\n and let them know we mean no hostility.\"{01}\"At the same time, don't forget\n to observe the state of the town.\""
  },
  {
   "id": 44,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "シド学園長\n「ＳｅｅＤは単なるバトル要員では\n　ありません」{01}「きみにはできるだけ外の世界を\n　見てほしいのです」",
-  "en": "Headmaster Cid\n\"SeeD are not mere\n combat personnel\"{01}\"I want you to see as much\n of the outside world as you can\""
+  "en": "Headmaster Cid\n\"SeeD are not mere\n combat personnel.\"{01}\"I want you to see as much\n of the outside world as you can.\""
  },
  {
   "id": 49,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "シド学園長\n「{03:30}……\n　ガーデンをよろしくお願いしますよ」",
-  "en": "Headmaster Cid\n\"{03:30}...\n Please take good care of Garden\""
+  "en": "Headmaster Cid\n\"{03:30}...\n Please take good care of Garden.\""
  },
  {
   "id": 51,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "シド学園長\n「あはは、深い意味はありません」{01}「きみがフィッシャーマンズ・ホライズンの\n　人たちを怒らせたら大変ですからね」",
-  "en": "Headmaster Cid\n\"Ahaha, I mean nothing deep by it\"{01}\"It'd be terrible if you angered\n the people of Fisherman's Horizon\""
+  "en": "Headmaster Cid\n\"Ahaha, I mean nothing deep by it.\"{01}\"It'd be terrible if you angered\n the people of Fisherman's Horizon.\""
  },
  {
   "id": 53,
@@ -292,47 +292,47 @@
  {
   "id": 58,
   "ja": "シド学園長\n「あまり時間がありません\n　サクサクいきますよ」",
-  "en": "Headmaster Cid\n\"We haven't much time.\n Let's keep it brisk\""
+  "en": "Headmaster Cid\n\"We haven't much time.\n Let's keep it brisk.\""
  },
  {
   "id": 59,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:22}のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:22} rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the {0E:22} rules too.\""
  },
  {
   "id": 60,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:20}のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:20} rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the {0E:20} rules too.\""
  },
  {
   "id": 61,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:25}のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:25} rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the {0E:25} rules too.\""
  },
  {
   "id": 62,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:26}のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:26} rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the {0E:26} rules too.\""
  },
  {
   "id": 63,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:23}のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:23} rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the {0E:23} rules too.\""
  },
  {
   "id": 64,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　Ｆ．Ｈ．のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the F.H. rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the F.H. rules too.\""
  },
  {
   "id": 65,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　宇宙のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the Space rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the Space rules too.\""
  },
  {
   "id": 66,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:21}のルールもまぜましょう」",
-  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:21} rules too\""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here.\"{01}\"Very well.\n Let's mix in the {0E:21} rules too.\""
  },
  {
   "id": 67,
@@ -452,7 +452,7 @@
  {
   "id": 90,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 91,
@@ -462,6 +462,6 @@
  {
   "id": 92,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

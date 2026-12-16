@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「あら～お金足りないみたね」",
-  "en": "\"Oh my~ looks like you're short on money\""
+  "en": "\"Oh my~ looks like you're short on money.\""
  },
  {
   "id": 2,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「先客が上で待ってるよ」",
-  "en": "\"Someone's waiting for you upstairs\""
+  "en": "\"Someone's waiting for you upstairs.\""
  },
  {
   "id": 6,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "「そうかい」",
-  "en": "\"I see\""
+  "en": "\"I see.\""
  },
  {
   "id": 8,
   "ja": "つい先ほど衝突いたしましたガーデンによる被害は……\n少ない模様です。では街の人の声をどうぞ……\n「どーんてな振動が凄くておどろいたあーいやほんと」",
-  "en": "Damage from the recent Garden collision...\nappears to be slight. Now, the townspeople...\n\"The 'kaboom' shakin' was huge, scared me\""
+  "en": "Damage from the recent Garden collision...\nappears to be slight. Now, the townspeople...\n\"The 'kaboom' shakin' was huge, scared me.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "駅方面に多数の兵隊が押しかけ大パニックです。\nでは街の人の声をどうぞ……\n「ういーくるなら来いってんだあ・へーたいどもお」",
-  "en": "Many soldiers swarm the station; mass panic.\nNow, the townspeople...\n\"Hic, c'mon, bring it on, ya sholdiers\""
+  "en": "Many soldiers swarm the station; mass panic.\nNow, the townspeople...\n\"Hic, c'mon, bring it on, ya sholdiers.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "アーヴァイン\n「銃……そりゃあぶない」",
-  "en": "Irvine\n\"A gun... that's dangerous\""
+  "en": "Irvine\n\"A gun... that's dangerous.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "アーヴァイン\n「そりゃ、あやしい」",
-  "en": "Irvine\n\"That's suspicious\""
+  "en": "Irvine\n\"That's suspicious.\""
  },
  {
   "id": 16,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "巨大な石柱が発見されたとの事です\nでは現地の特派員の声をどうぞ……\n「石柱ぢゃ。ああ石柱ぢゃ。石柱ぢゃ」",
-  "en": "A giant stone pillar has been discovered\nNow, our correspondent on the scene...\n\"A stone pillar. Aye, stone pillar. Stone pillar\""
+  "en": "A giant stone pillar has been discovered\nNow, our correspondent on the scene...\n\"A stone pillar. Aye, stone pillar. Stone pillar.\""
  },
  {
   "id": 19,
@@ -102,6 +102,6 @@
  {
   "id": 20,
   "ja": "つりじいさん\n「ほう、そうかえ」",
-  "en": "Old Fisherman\n\"Oh, is that so\""
+  "en": "Old Fisherman\n\"Oh, is that so.\""
  }
 ]

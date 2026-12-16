@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "ラグナ\n「あのな、もちっとここにいても\n　いいよな」",
-  "en": "Laguna\n\"Y'know, it'd be okay\n to stay here a little longer, right\""
+  "en": "Laguna\n\"Y'know, it'd be okay\n to stay here a little longer, right?\""
  },
  {
   "id": 2,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "ラグナ\n「ここはダメだ。\n　有名にしちゃダメなんだ」{01}「あんまり目立って\n　人が集まると良くないだろ？」",
-  "en": "Laguna\n\"Not this place.\n We can't make it famous\"{01}\"If it stands out too much\n and people flock here, that's no good, right?\""
+  "en": "Laguna\n\"Not this place.\n We can't make it famous.\"{01}\"If it stands out too much\n and people flock here, that's no good, right?\""
  },
  {
   "id": 4,
   "ja": "キロス\n「……悪いヤツが来てレインを取られる、か？\n　ラグナ……あんた、変わったな」",
-  "en": "Kiros\n\"...Bad people come and take Raine away, huh?\n Laguna... you've changed\""
+  "en": "Kiros\n\"...Bad people come and take Raine away, huh?\n Laguna... you've changed.\""
  },
  {
   "id": 5,

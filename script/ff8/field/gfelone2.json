@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「ラグナおじちゃん、お客さんだよ」",
-  "en": "\"Uncle Laguna, you got a visitor\""
+  "en": "\"Uncle Laguna, you got a visitor.\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「変な服のおじさん。\n　いま、レインとはなしてるの」",
-  "en": "\"A mister in funny clothes.\n He's talkin' with Raine right now\""
+  "en": "\"A mister in funny clothes.\n He's talkin' with Raine right now.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "「そうだよ、だからエルが\n　ラグナおじちゃんをよびにきたの」",
-  "en": "\"Yeah, that's why Elle\n came to get you, Uncle Laguna\""
+  "en": "\"Yeah, that's why Elle\n came to get you, Uncle Laguna.\""
  },
  {
   "id": 7,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "エル\n「だいじょうぶだもん」{01}「ラグナおじちゃんよぶもん。\n　すぐきてくれるんだよね？」",
-  "en": "Elle\n\"I'm okay\"{01}\"I'll call Uncle Laguna.\n You'll come right away, right?\""
+  "en": "Elle\n\"I'm okay.\"{01}\"I'll call Uncle Laguna.\n You'll come right away, right?\""
  },
  {
   "id": 15,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ラグナ\n「だよな～。\n　起きたばっかりだもんな」",
-  "en": "Laguna\n\"Yeah~.\n I only just woke up, after all\""
+  "en": "Laguna\n\"Yeah~.\n I only just woke up, after all.\""
  },
  {
   "id": 19,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "ラグナ\n「ときどき恐くなるんだよな」",
-  "en": "Laguna\n\"Sometimes I get scared, y'know\""
+  "en": "Laguna\n\"Sometimes I get scared, y'know.\""
  },
  {
   "id": 23,
@@ -137,6 +137,6 @@
  {
   "id": 27,
   "ja": "キロス\n「変わったな、ラグナくん」",
-  "en": "Kiros\n\"You've changed, Laguna-kun\""
+  "en": "Kiros\n\"You've changed, Laguna-kun.\""
  }
 ]

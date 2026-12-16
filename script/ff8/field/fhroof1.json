@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "アーヴァイン\n「シド学園長のＯＫ出たから\n　ガーデン修理の人たち、入ってもらったぞ」",
-  "en": "Irvine\n\"Headmaster Cid gave the OK,\n so the Garden repair folks are comin' in\""
+  "en": "Irvine\n\"Headmaster Cid gave the OK,\n so the Garden repair folks are comin' in.\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「そうか」",
-  "en": "{03:30}\n\"I see\""
+  "en": "{03:30}\n\"I see.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "アーヴァイン\n「その……なんだ」",
-  "en": "Irvine\n\"Um... well\""
+  "en": "Irvine\n\"Um... well.\""
  },
  {
   "id": 7,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "{03:30}\n「ガーデン修復に支障が無いのなら\n　好きにしてくれ……\n　あまり無理を言うなよ」",
-  "en": "{03:30}\n\"As long as it doesn't get in the way\n of Garden repairs, do what you want...\n Don't ask too much of them\""
+  "en": "{03:30}\n\"As long as it doesn't get in the way\n of Garden repairs, do what you want...\n Don't ask too much of them.\""
  },
  {
   "id": 11,
   "ja": "アーヴァイン\n「そりゃ～もー\n　まかせとけって」",
-  "en": "Irvine\n\"O~h, for sure,\n leave it to me\""
+  "en": "Irvine\n\"O~h, for sure,\n leave it to me.\""
  },
  {
   "id": 12,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "アーヴァイン\n「あんた、そういうの苦手そうだからさー」",
-  "en": "Irvine\n\"You seem bad at that kinda thing, so\""
+  "en": "Irvine\n\"You seem bad at that kinda thing, so.\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「僕が力を貸しましょーってわけ」",
-  "en": "Irvine\n\"I'm here to lend ya a hand\""
+  "en": "Irvine\n\"I'm here to lend ya a hand.\""
  },
  {
   "id": 17,
@@ -102,22 +102,22 @@
  {
   "id": 20,
   "ja": "見た事ある男\n「了解だ、まかしといてくれ」",
-  "en": "Familiar Guy\n\"Got it, leave it to me\""
+  "en": "Familiar Guy\n\"Got it, leave it to me.\""
  },
  {
   "id": 21,
   "ja": "見た事ある男\n「ちょっと待ってくれねえかな\n　このオンボロが、いうこときかねえんだ」",
-  "en": "Familiar Guy\n\"Could ya wait a sec?\n This old junker won't listen to me\""
+  "en": "Familiar Guy\n\"Could ya wait a sec?\n This old junker won't listen to me.\""
  },
  {
   "id": 22,
   "ja": "見た事ある男\n「おーーーい」",
-  "en": "Familiar Guy\n\"Heyyyy\""
+  "en": "Familiar Guy\n\"Heyyyy.\""
  },
  {
   "id": 23,
   "ja": "見た事ある男\n「なおったぞーーー」",
-  "en": "Familiar Guy\n\"It's fixed nowww\""
+  "en": "Familiar Guy\n\"It's fixed nowww.\""
  },
  {
   "id": 24,
@@ -137,21 +137,21 @@
  {
   "id": 27,
   "ja": "見た事ある男\n「……違うのか？Ｆ．Ｈ．に来る奴はたいてい\n　そこと関係するから……てっきり、な」",
-  "en": "Familiar Guy\n\"...No? Most folks who come to F.H. have some\n connection there... so I figured, y'know\""
+  "en": "Familiar Guy\n\"...No? Most folks who come to F.H. have some\n connection there... so I figured, y'know.\""
  },
  {
   "id": 28,
   "ja": "見た事ある男\n「交通が意外と不便で、Ｆ．Ｈ．から歩いていくのが\n　ベストなんだそうだ。なんともまがぬけてやがる」",
-  "en": "Familiar Guy\n\"Gettin' there's oddly hard; walkin' from F.H.\n is the best way, they say. How ridiculous\""
+  "en": "Familiar Guy\n\"Gettin' there's oddly hard; walkin' from F.H.\n is the best way, they say. How ridiculous.\""
  },
  {
   "id": 29,
   "ja": "見た事ある男\n「そういや、ここに立ち寄ったのは\n　事故だったんだよな、すまない」",
-  "en": "Familiar Guy\n\"Come to think of it, you stopped here\n by accident, right? Sorry\""
+  "en": "Familiar Guy\n\"Come to think of it, you stopped here\n by accident, right? Sorry.\""
  },
  {
   "id": 30,
   "ja": "見た事ある男\n「よし、のってくれ」",
-  "en": "Familiar Guy\n\"Okay, hop on\""
+  "en": "Familiar Guy\n\"Okay, hop on.\""
  }
 ]

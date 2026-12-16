@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{03:34}\n「キスティスもここで授業を\n　してたのかな」",
-  "en": "{03:34}\n\"I wonder if Quistis taught\n classes here too\""
+  "en": "{03:34}\n\"I wonder if Quistis taught\n classes here too.\""
  },
  {
   "id": 1,
@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "キスティス\n「私たちの事情は\n　理解してもらったわ」",
-  "en": "Quistis\n\"They understand\n our situation\""
+  "en": "Quistis\n\"They understand\n our situation.\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「それから{0E:22}・ガーデンも無事」",
-  "en": "Quistis\n\"And {0E:22} Garden is safe too\""
+  "en": "Quistis\n\"And {0E:22} Garden is safe too.\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「{0E:24}での大統領襲撃事件は犯人の\n　単独行動だと判明したそうよ」{01}「{0E:22}・ガーデンの責任は問わないという\n　{0E:20}政府の通達があったって」",
-  "en": "Quistis\n\"They found the attack on the President in {0E:24}\n was the culprit acting alone\"{01}\"Apparently the {0E:20} government notified them\n that {0E:22} Garden won't be held responsible\""
+  "en": "Quistis\n\"They found the attack on the President in {0E:24}\n was the culprit acting alone.\"{01}\"Apparently the {0E:20} government notified them\n that {0E:22} Garden won't be held responsible.\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "キスティス\n「裁判は終わって\n　……刑も執行されたそうよ」",
-  "en": "Quistis\n\"The trial's over,\n ...and the sentence has been carried out\""
+  "en": "Quistis\n\"The trial's over,\n ...and the sentence has been carried out.\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:34}\n「……そうだよね。\n　大統領を襲ったんだもんね」",
-  "en": "{03:34}\n\"...I guess so.\n He attacked the President, after all\""
+  "en": "{03:34}\n\"...I guess so.\n He attacked the President, after all.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "キスティス\n「たしかにサイファーを巻き込んだのは\n　あなたたちよね」",
-  "en": "Quistis\n\"It's true you're the ones\n who got Seifer involved\""
+  "en": "Quistis\n\"It's true you're the ones\n who got Seifer involved.\""
  },
  {
   "id": 13,
@@ -72,17 +72,17 @@
  {
   "id": 14,
   "ja": "キスティス\n「サイファーだって考えてたと思うわ」",
-  "en": "Quistis\n\"I think Seifer had thought about it too\""
+  "en": "Quistis\n\"I think Seifer had thought about it too.\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「だから自分の身代わりになったとか\n　そういう考え方はしない方がいい」",
-  "en": "Quistis\n\"So it's better not to think of it\n as him taking the fall for you\""
+  "en": "Quistis\n\"So it's better not to think of it\n as him taking the fall for you.\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「ごめん。\n　全然なぐさめになってないね」",
-  "en": "Quistis\n\"Sorry.\n That's no comfort at all, is it\""
+  "en": "Quistis\n\"Sorry.\n That's no comfort at all, is it.\""
  },
  {
   "id": 17,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "キスティス\n「{03:34}、どういう知り合いだったの？\n　ずいぶん親しかったみたいだけど」",
-  "en": "Quistis\n\"{03:34}, how did you know him?\n You seemed pretty close\""
+  "en": "Quistis\n\"{03:34}, how did you know him?\n You seemed pretty close.\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「わたしは……あいつのこと、大好きだった」",
-  "en": "{03:34}\n\"I... really liked him a lot\""
+  "en": "{03:34}\n\"I... really liked him a lot.\""
  },
  {
   "id": 20,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "{03:34}\n「あいつの話を聞いてると\n　なんでもできるような気持ちになった」",
-  "en": "{03:34}\n\"Listening to him talk,\n I felt like I could do anything\""
+  "en": "{03:34}\n\"Listening to him talk,\n I felt like I could do anything.\""
  },
  {
   "id": 22,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "{03:34}\n「どうだったのかな」",
-  "en": "{03:34}\n\"I wonder\""
+  "en": "{03:34}\n\"I wonder.\""
  },
  {
   "id": 24,
   "ja": "{03:34}\n「わたしは……\n　恋、してたと思う」",
-  "en": "{03:34}\n\"I think...\n I was in love\""
+  "en": "{03:34}\n\"I think...\n I was in love.\""
  },
  {
   "id": 25,
@@ -137,37 +137,37 @@
  {
   "id": 27,
   "ja": "{03:34}\n「そうだったらこんな話できないよ」",
-  "en": "{03:34}\n\"If I did, I couldn't talk about it like this\""
+  "en": "{03:34}\n\"If I did, I couldn't talk about it like this.\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「あれは１年前の夏の日々」",
-  "en": "{03:34}\n\"Those were summer days a year ago\""
+  "en": "{03:34}\n\"Those were summer days a year ago.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「１６歳の夏。\n　いい思い出よ」",
-  "en": "{03:34}\n\"The summer I was 16.\n It's a good memory\""
+  "en": "{03:34}\n\"The summer I was 16.\n It's a good memory.\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「彼のことで\n　良い記憶なんてぜんぜんないの」",
-  "en": "Quistis\n\"I don't have a single\n good memory about him\""
+  "en": "Quistis\n\"I don't have a single\n good memory about him.\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「問題児ほど可愛いって言うけど\n　彼はその範囲を越えてたわ」",
-  "en": "Quistis\n\"They say the problem kids are the cutest,\n but he went beyond that\""
+  "en": "Quistis\n\"They say the problem kids are the cutest,\n but he went beyond that.\""
  },
  {
   "id": 32,
   "ja": "キスティス\n「ま、悪人ではなかったけど」",
-  "en": "Quistis\n\"Well, he wasn't a bad person\""
+  "en": "Quistis\n\"Well, he wasn't a bad person.\""
  },
  {
   "id": 33,
   "ja": "セルフィ\n「ゼルなんか、サイファーのこと\n　大嫌いだったよね」",
-  "en": "Selphie\n\"Zell, you totally\n hated Seifer, right\""
+  "en": "Selphie\n\"Zell, you totally\n hated Seifer, right?\""
  },
  {
   "id": 34,
@@ -177,12 +177,12 @@
  {
   "id": 35,
   "ja": "ゼル\n「同じガーデンの仲間だったからな」",
-  "en": "Zell\n\"He was a buddy from the same Garden\""
+  "en": "Zell\n\"He was a buddy from the same Garden.\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「悔しいし、できるなら\n　カタキ討ってやりたいぜ」",
-  "en": "Zell\n\"It's frustratin', and if I could,\n I'd avenge him\""
+  "en": "Zell\n\"It's frustratin', and if I could,\n I'd avenge him.\""
  },
  {
   "id": 37,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "セルフィ\n「なんか、ブルー」",
-  "en": "Selphie\n\"I'm kinda blue\""
+  "en": "Selphie\n\"I'm kinda blue.\""
  },
  {
   "id": 40,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "（サイファー……\n　あんた、すっかり思い出の人だ）{01}（俺も……俺も死んだら\n　こんな風に言われるのか？）{01}（{03:30}はこうだった、ああだった。\n　過去形で……好き勝手なこと言われるのか？）",
-  "en": "(Seifer...\n you're just a memory now){01}(If I... if I die too,\n is this how they'll talk about me?){01}({03:30} was like this, was like that.\n In the past tense... saying what they please?)"
+  "en": "(Seifer...\n you're just a memory now.){01}(If I... if I die too,\n is this how they'll talk about me?){01}({03:30} was like this, was like that.\n In the past tense... saying what they please?)"
  },
  {
   "id": 43,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "（……いやだな）",
-  "en": "(...I don't like it)"
+  "en": "(...I don't like it.)"
  },
  {
   "id": 45,
@@ -257,6 +257,6 @@
  {
   "id": 51,
   "ja": "キスティス\n「しばらくしたらアナウンスがあるわ\n　そうしたら校門前に集合よ。\n　それまでは自由行動」",
-  "en": "Quistis\n\"There'll be an announcement soon.\n Then we assemble in front of the gate.\n Until then, free time\""
+  "en": "Quistis\n\"There'll be an announcement soon.\n Then we assemble in front of the gate.\n Until then, free time.\""
  }
 ]

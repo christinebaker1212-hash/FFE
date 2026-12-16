@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "警備兵\n「こっちだ。\n　ついてきてくれ」",
-  "en": "Guard\n\"This way.\n Follow me\""
+  "en": "Guard\n\"This way.\n Follow me.\""
  },
  {
   "id": 8,
@@ -87,17 +87,17 @@
  {
   "id": 17,
   "ja": "アーヴァイン\n「やっちゃったものは仕方ないよね～。\n　とりあえずどっかへ移動しますか」",
-  "en": "Irvine\n\"What's done is done~.\n Let's move somewhere for now\""
+  "en": "Irvine\n\"What's done is done~.\n Let's move somewhere for now.\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「さ～て、どうしようか」",
-  "en": "Quistis\n\"Now then, what shall we do\""
+  "en": "Quistis\n\"Now then, what shall we do.\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「使い物にならなくしちゃおうぜえ」",
-  "en": "Irvine\n\"Let's make it useless\""
+  "en": "Irvine\n\"Let's make it useless.\""
  },
  {
   "id": 20,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "キスティス\n「破壊工作といきましょうか」",
-  "en": "Quistis\n\"Shall we go with sabotage\""
+  "en": "Quistis\n\"Shall we go with sabotage.\""
  },
  {
   "id": 24,
@@ -127,26 +127,26 @@
  {
   "id": 25,
   "ja": "セルフィ\n「まちがって、発射しちゃったら\n　トンデモないことになるよね」{01}「だから、ここはガマンする？\n　ちょこっとだけいじってガマンする？」",
-  "en": "Selphie\n\"If we launch it by mistake,\n it'll be a total disaster, right\"{01}\"So, should we hold back here?\n Fiddle with it just a teeny bit and hold back?\""
+  "en": "Selphie\n\"If we launch it by mistake,\n it'll be a total disaster, right?\"{01}\"So, should we hold back here?\n Fiddle with it just a teeny bit and hold back?\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「……それがよさそうね」",
-  "en": "Quistis\n\"...That seems best\""
+  "en": "Quistis\n\"...That seems best.\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「……ま、それが無難か」",
-  "en": "Irvine\n\"...Well, that's the safe bet\""
+  "en": "Irvine\n\"...Well, that's the safe bet.\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「……やっぱりそうだよね」",
-  "en": "{03:34}\n\"...Yeah, I guess so\""
+  "en": "{03:34}\n\"...Yeah, I guess so.\""
  },
  {
   "id": 29,
   "ja": "ゼル\n「チッ……しゃあねえな」",
-  "en": "Zell\n\"Tch... can't be helped\""
+  "en": "Zell\n\"Tch... can't be helped.\""
  }
 ]

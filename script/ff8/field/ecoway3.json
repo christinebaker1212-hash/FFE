@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "「買い物をしてきたところなの」",
-  "en": "\"I've just been out shopping\""
+  "en": "\"I've just been out shopping.\""
  },
  {
   "id": 3,
   "ja": "「壁をこえて来た人がいるって\n　あなたのことね……新鮮だわ」",
-  "en": "\"Someone came over the wall, they say...\n That's you, isn't it... How refreshing\""
+  "en": "\"Someone came over the wall, they say...\n That's you, isn't it... How refreshing.\""
  },
  {
   "id": 4,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "「すごいけど、あんまり変な性格の\n　ターミネータを作らないでね」",
-  "en": "\"It's amazing, but please don't build\n Terminators with such weird personalities\""
+  "en": "\"It's amazing, but please don't build\n Terminators with such weird personalities.\""
  },
  {
   "id": 6,
   "ja": "「変ね、どうしたのかしら」",
-  "en": "\"Strange, I wonder what's wrong\""
+  "en": "\"Strange, I wonder what's wrong.\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「……でもな、ターミネータの\n　会話とか、感情とか、」{01}「もっと研究したいんだけど……\n　とりあえず、会話はほぼ完了だけど」",
-  "en": "\"...But y'know, I want to study\n Terminator conversation, emotions,\"{01}\"all that some more...\n For now, conversation's about done, though\""
+  "en": "\"...But y'know, I want to study\n Terminator conversation, emotions,\"{01}\"all that some more...\n For now, conversation's about done, though.\""
  },
  {
   "id": 9,
@@ -57,17 +57,17 @@
  {
   "id": 11,
   "ja": "「{0E:21}は魔女の支配から抜け出した後\n　静かにすごしてきた国なんだ」",
-  "en": "\"{0E:21} is a nation that's lived quietly\n since breaking free of the Witch's rule\""
+  "en": "\"{0E:21} is a nation that's lived quietly\n since breaking free of the Witch's rule.\""
  },
  {
   "id": 12,
   "ja": "「君みたいな外の国の人を見ると\n　世界がつながってる事を思い出すよ」",
-  "en": "\"Seeing someone from abroad like you\n reminds me the world is connected\""
+  "en": "\"Seeing someone from abroad like you\n reminds me the world is connected.\""
  },
  {
   "id": 13,
   "ja": "「なんか、さわがしいね、\n　景色は静かなのに」",
-  "en": "\"Things are kinda noisy,\n even though the view is quiet\""
+  "en": "\"Things are kinda noisy,\n even though the view is quiet.\""
  },
  {
   "id": 14,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "「ああ、共通点はあるものなのだね\n　君もカードをするのかい？」\nはい\nいいえ",
-  "en": "\"Ah, so we have something in common\n Do you play cards too?\"\nYes\nNo"
+  "en": "\"Ah, so we have something in common.\n Do you play cards too?\"\nYes\nNo"
  },
  {
   "id": 21,

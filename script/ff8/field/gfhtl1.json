@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「……私、それダメなんですよう」",
-  "en": "\"...I'm no good with that, y'know\""
+  "en": "\"...I'm no good with that, y'know.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「……ふふふ」",
-  "en": "\"...Heh heh heh\""
+  "en": "\"...Heh heh heh.\""
  },
  {
   "id": 8,
@@ -87,111 +87,111 @@
  {
   "id": 17,
   "ja": "「うふふ……カード５枚以上ないと\n　ゲームできないよ」",
-  "en": "\"Ufufu... you can't play\n without at least 5 cards\""
+  "en": "\"Ufufu... you can't play\n without at least 5 cards.\""
  },
  {
   "id": 18,
   "ja": "「手札オープンのルールがこの街に伝わった」",
-  "en": "\"The Open Hand rule came to this town\""
+  "en": "\"The Open Hand rule came to this town.\""
  },
  {
   "id": 19,
   "ja": "「ドローのルールがこの街に伝わった」",
-  "en": "\"The Draw rule came to this town\""
+  "en": "\"The Draw rule came to this town.\""
  },
  {
   "id": 20,
   "ja": "「ジャストのルールがこの街に伝わった」",
-  "en": "\"The Just rule came to this town\""
+  "en": "\"The Just rule came to this town.\""
  },
  {
   "id": 21,
   "ja": "「ランダム手札のルールがこの街に伝わった」",
-  "en": "\"The Random Hand rule came to this town\""
+  "en": "\"The Random Hand rule came to this town.\""
  },
  {
   "id": 22,
   "ja": "「くりかえすのルールがこの街に伝わった」",
-  "en": "\"The Repeat rule came to this town\""
+  "en": "\"The Repeat rule came to this town.\""
  },
  {
   "id": 23,
   "ja": "「リトライのルールがこの街に伝わった」",
-  "en": "\"The Retry rule came to this town\""
+  "en": "\"The Retry rule came to this town.\""
  },
  {
   "id": 24,
   "ja": "「この街から手札オープンの\n　ルールがすたれていった」",
-  "en": "\"The Open Hand rule\n died out in this town\""
+  "en": "\"The Open Hand rule\n died out in this town.\""
  },
  {
   "id": 25,
   "ja": "「この街からドローの\n　ルールがすたれていった」",
-  "en": "\"The Draw rule\n died out in this town\""
+  "en": "\"The Draw rule\n died out in this town.\""
  },
  {
   "id": 26,
   "ja": "「この街からジャストの\n　ルールがすたれていった」",
-  "en": "\"The Just rule\n died out in this town\""
+  "en": "\"The Just rule\n died out in this town.\""
  },
  {
   "id": 27,
   "ja": "「この街からランダム手札の\n　ルールがすたれていった」",
-  "en": "\"The Random Hand rule\n died out in this town\""
+  "en": "\"The Random Hand rule\n died out in this town.\""
  },
  {
   "id": 28,
   "ja": "「この街からくりかえすの\n　ルールがすたれていった」",
-  "en": "\"The Repeat rule\n died out in this town\""
+  "en": "\"The Repeat rule\n died out in this town.\""
  },
  {
   "id": 29,
   "ja": "「この街からリトライの\n　ルールがすたれていった」",
-  "en": "\"The Retry rule\n died out in this town\""
+  "en": "\"The Retry rule\n died out in this town.\""
  },
  {
   "id": 30,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 31,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 32,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 33,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 34,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 35,
   "ja": "「ＦＨ」",
-  "en": "\"FH\""
+  "en": "\"FH.\""
  },
  {
   "id": 36,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 37,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 38,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

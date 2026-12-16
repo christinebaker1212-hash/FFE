@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": "\"Dummy\""
+  "en": "\"Dummy.\""
  },
  {
   "id": 1,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "クイーン\n「わたしはカードクイーン。\n　カードゲームのルールの乱れを\n　監視するために世界を旅してます」",
-  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules\""
+  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules.\""
  },
  {
   "id": 29,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "クイーン\n「カードゲーム自体のルールは\n　各エリアによって違います」{01}「あなたがエリアからエリアへ\n　わたり歩くことによってルールが\n　伝達されていきます」{01}「トレードのルールはカードゲームが\n　一番盛んなエリアを中心に\n　どんどんまわりに伝わっていきます」{01}「カードが盛んなエリアもあなたの\n　行動によって移りかわっていきます」{01}「また、わたしがいるエリアは\n　わたしの影響でトレードルールが\n　変化することもあります」",
-  "en": "Queen\n\"The rules of the card game itself\n differ from area to area\"{01}\"As you travel from area to area,\n the rules are\n passed along\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular\"{01}\"Which area cards are popular in\n also shifts with your actions\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence\""
+  "en": "Queen\n\"The rules of the card game itself\n differ from area to area.\"{01}\"As you travel from area to area,\n the rules are\n passed along.\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular.\"{01}\"Which area cards are popular in\n also shifts with your actions.\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence.\""
  },
  {
   "id": 31,
@@ -162,47 +162,47 @@
  {
   "id": 32,
   "ja": "『オープン』",
-  "en": "\"Open\""
+  "en": "\"Open.\""
  },
  {
   "id": 33,
   "ja": "『セイム』",
-  "en": "\"Same\""
+  "en": "\"Same.\""
  },
  {
   "id": 34,
   "ja": "『プラス』",
-  "en": "\"Plus\""
+  "en": "\"Plus.\""
  },
  {
   "id": 35,
   "ja": "『ランダムハンド』",
-  "en": "\"Random Hand\""
+  "en": "\"Random Hand.\""
  },
  {
   "id": 36,
   "ja": "『サドンデス』",
-  "en": "\"Sudden Death\""
+  "en": "\"Sudden Death.\""
  },
  {
   "id": 37,
   "ja": "『リトライ』",
-  "en": "\"Retry\""
+  "en": "\"Retry.\""
  },
  {
   "id": 38,
   "ja": "『ウォールセイム』",
-  "en": "\"Wall Same\""
+  "en": "\"Wall Same.\""
  },
  {
   "id": 39,
   "ja": "『エレメンタル』",
-  "en": "\"Elemental\""
+  "en": "\"Elemental.\""
  },
  {
   "id": 40,
   "ja": "クイーン\n「わたしに３００００ギル払えば\n　新しいルールをこのエリアに\n　伝えることができますよ」",
-  "en": "Queen\n\"If you pay me 30000 Gil,\n I can pass a new rule\n on to this area\""
+  "en": "Queen\n\"If you pay me 30000 Gil,\n I can pass a new rule\n on to this area.\""
  },
  {
   "id": 41,
@@ -212,141 +212,141 @@
  {
   "id": 42,
   "ja": "クイーン\n「お金がたりませんよ」",
-  "en": "Queen\n\"You don't have enough money\""
+  "en": "Queen\n\"You don't have enough money.\""
  },
  {
   "id": 43,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　バラムエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Balamb area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Balamb area.\""
  },
  {
   "id": 44,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　ガルバディアエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Galbadia area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Galbadia area.\""
  },
  {
   "id": 45,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　トラビアエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Trabia area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Trabia area.\""
  },
  {
   "id": 46,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　ドールエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Dollet area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Dollet area.\""
  },
  {
   "id": 47,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　セントラエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Centra area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Centra area.\""
  },
  {
   "id": 48,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　Ｆ．Ｈ．エリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the F.H. area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the F.H. area.\""
  },
  {
   "id": 49,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　宇宙エリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Space area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Space area.\""
  },
  {
   "id": 50,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　エスタエリアです」",
-  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Esta area\""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Esta area.\""
  },
  {
   "id": 51,
   "ja": "クイーン\n「少しですがトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n a little\""
+  "en": "Queen\n\"Trading is going on\n a little.\""
  },
  {
   "id": 52,
   "ja": "クイーン\n「盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n actively\""
+  "en": "Queen\n\"Trading is going on\n actively.\""
  },
  {
   "id": 53,
   "ja": "クイーン\n「かなり盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n very actively\""
+  "en": "Queen\n\"Trading is going on\n very actively.\""
  },
  {
   "id": 54,
   "ja": "クイーン\n「そのエリアからトレードルール：ワンが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread.\""
  },
  {
   "id": 55,
   "ja": "クイーン\n「そのエリアからトレードルール：ディフが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread.\""
  },
  {
   "id": 56,
   "ja": "クイーン\n「そのエリアからトレードルール：ダイレクトが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread.\""
  },
  {
   "id": 57,
   "ja": "クイーン\n「そのエリアからトレードルール：フルが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread\""
+  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread.\""
  },
  {
   "id": 58,
   "ja": "クイーン\n「今、世界のみんなは\n　あまり冒険のあるトレードを\n　このんでいません」{01}「全体的にゆるやかではありますが\n　トレードルール：ワンに\n　流れがむかいつつあります」",
-  "en": "Queen\n\"Right now, people around the world\n aren't fond of trades\n with much risk\"{01}\"Overall, though gradually,\n the flow is turning toward\n Trade Rule: One\""
+  "en": "Queen\n\"Right now, people around the world\n aren't fond of trades\n with much risk.\"{01}\"Overall, though gradually,\n the flow is turning toward\n Trade Rule: One.\""
  },
  {
   "id": 59,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　わたしは別の地に旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land.\""
  },
  {
   "id": 60,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　わたしは別の地に旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land.\""
  },
  {
   "id": 61,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　バラムのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Balamb\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Balamb.\""
  },
  {
   "id": 62,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　ガルバディアのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Galbadia\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Galbadia.\""
  },
  {
   "id": 63,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　トラビアのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Trabia\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Trabia.\""
  },
  {
   "id": 64,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　ドールのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Dollet\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Dollet.\""
  },
  {
   "id": 65,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　セントラのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Centra\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Centra.\""
  },
  {
   "id": 66,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　フィッシャーマンズ・ホライズンの\n　ほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward\n Fisherman's Horizon\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward\n Fisherman's Horizon.\""
  },
  {
   "id": 67,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　どこか遠くへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey somewhere far away\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey somewhere far away.\""
  },
  {
   "id": 68,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　エスタのほうへ旅にでます」",
-  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Esta\""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Esta.\""
  },
  {
   "id": 69,
   "ja": "クイーン\n「ここエスタエリアに追加ルールは\n　ひとつもありません」",
-  "en": "Queen\n\"There are no additional rules\n here in the Esta area\""
+  "en": "Queen\n\"There are no additional rules\n here in the Esta area.\""
  }
 ]

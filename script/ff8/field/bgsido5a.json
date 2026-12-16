@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "{03:30}\n「ああ、悪かった」",
-  "en": "{03:30}\n\"Ah, my bad\""
+  "en": "{03:30}\n\"Ah, my bad.\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「たのむよ～、もう」",
-  "en": "Irvine\n\"Come onnn, jeez\""
+  "en": "Irvine\n\"Come onnn, jeez.\""
  },
  {
   "id": 6,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "{03:30}\n「俺たちが手分けして\n　他の生徒の指揮を執るつもりだ。\n　ゼルが来たら分担を決める」",
-  "en": "{03:30}\n\"We'll split up and\n take command of the other students.\n Once Zell's here, we'll divide the roles\""
+  "en": "{03:30}\n\"We'll split up and\n take command of the other students.\n Once Zell's here, we'll divide the roles.\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「あ、ゼルねえ、きっと眠ってるんだよ」{01}「もう、ぜんぜん眠ってないって\n　言ってたもん」",
-  "en": "Selphie\n\"Oh, Zell, I bet he's sleeping\"{01}\"He said he hadn't\n slept at all\""
+  "en": "Selphie\n\"Oh, Zell, I bet he's sleeping.\"{01}\"He said he hadn't\n slept at all.\""
  },
  {
   "id": 10,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "キスティス\n「ひみつ」",
-  "en": "Quistis\n\"It's a secret\""
+  "en": "Quistis\n\"It's a secret.\""
  },
  {
   "id": 13,
   "ja": "（……何やってんだよ。\n　待ってられないな）",
-  "en": "(...What's he doing.\n I can't wait around)"
+  "en": "(...What's he doing.\n I can't wait around.)"
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "{03:30}\n「キスティスはゼルを見つけて合流。\n　正門グループの指揮をとってくれ」",
-  "en": "{03:30}\n\"Quistis, find Zell and join up.\n Take command of the front gate group\""
+  "en": "{03:30}\n\"Quistis, find Zell and join up.\n Take command of the front gate group.\""
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "{03:30}\n「セルフィはゼルを見つけて合流。\n　正門グループの指揮をとってくれ」",
-  "en": "{03:30}\n\"Selphie, find Zell and join up.\n Take command of the front gate group\""
+  "en": "{03:30}\n\"Selphie, find Zell and join up.\n Take command of the front gate group.\""
  },
  {
   "id": 18,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "{03:30}\n「アーヴァインはゼルを見つけて合流。\n　正門グループの指揮をとってくれ」",
-  "en": "{03:30}\n\"Irvine, find Zell and join up.\n Take command of the front gate group\""
+  "en": "{03:30}\n\"Irvine, find Zell and join up.\n Take command of the front gate group.\""
  },
  {
   "id": 20,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "{03:30}\n「第１波、第２波は\n　なんとかくいとめたと思う」{01}「その代わり、生徒たちはボロボロだ。\n　もう１波きたらもう……」",
-  "en": "{03:30}\n\"I think we somehow held off\n the first and second waves\"{01}\"But the students are in tatters.\n If one more wave comes...\""
+  "en": "{03:30}\n\"I think we somehow held off\n the first and second waves.\"{01}\"But the students are in tatters.\n If one more wave comes...\""
  },
  {
   "id": 25,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "キスティス\n「あっちのガーデンに乗ってるのは\n　ほとんどがプロの兵士みたいね」{01}「こっちは訓練中の生徒ばかり。\n　{03:30}の言うとおり\n　あと１回でも攻撃を受けたら……」",
-  "en": "Quistis\n\"Most of those aboard the other Garden\n seem to be professional soldiers\"{01}\"Over here it's all students in training.\n Like {03:30} said,\n if we take even one more attack...\""
+  "en": "Quistis\n\"Most of those aboard the other Garden\n seem to be professional soldiers.\"{01}\"Over here it's all students in training.\n Like {03:30} said,\n if we take even one more attack...\""
  },
  {
   "id": 31,
@@ -182,22 +182,22 @@
  {
   "id": 36,
   "ja": "（逃げたりなんかしない）",
-  "en": "(I'm not running away)"
+  "en": "(I'm not running away.)"
  },
  {
   "id": 37,
   "ja": "{03:30}\n「そんなことはしない。\n　こっちから攻め込めばチャンスはある」{01}「問題は、どうやって\n　向こうのガーデンに乗り込むかだ」",
-  "en": "{03:30}\n\"I won't do that.\n If we go on the attack, we have a chance\"{01}\"The problem is how\n to get aboard their Garden\""
+  "en": "{03:30}\n\"I won't do that.\n If we go on the attack, we have a chance.\"{01}\"The problem is how\n to get aboard their Garden.\""
  },
  {
   "id": 38,
   "ja": "アーヴァイン\n「このガーデンをぶつけてみるか？\n　そうすれば乗り移れるだろ？」{01}「あっちのガーデンの操縦士がやってるんだ。\n　ニーダにできないわけないさ」",
-  "en": "Irvine\n\"Why not ram 'em with this Garden?\n Then we can jump over, right?\"{01}\"Their Garden's pilot is doing it.\n No way Nida can't\""
+  "en": "Irvine\n\"Why not ram 'em with this Garden?\n Then we can jump over, right?\"{01}\"Their Garden's pilot is doing it.\n No way Nida can't.\""
  },
  {
   "id": 39,
   "ja": "{03:30}\n「決まりだな」",
-  "en": "{03:30}\n\"That settles it\""
+  "en": "{03:30}\n\"That settles it.\""
  },
  {
   "id": 40,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "ゼル\n「ダメだ、{03:30}。\n　校庭に行く道がないんだ」{01}「やつらがバリケードをはって\n　とおさないんだ」",
-  "en": "Zell\n\"No good, {03:30}.\n There's no way to the schoolyard\"{01}\"They've set up barricades\n and won't let anyone through\""
+  "en": "Zell\n\"No good, {03:30}.\n There's no way to the schoolyard.\"{01}\"They've set up barricades\n and won't let anyone through.\""
  },
  {
   "id": 42,
@@ -222,12 +222,12 @@
  {
   "id": 44,
   "ja": "アーヴァイン\n「ちょっと待てよ。\n　あんた、今、あきらめたろ」",
-  "en": "Irvine\n\"Hold on.\n You just gave up, didn't you\""
+  "en": "Irvine\n\"Hold on.\n You just gave up, didn't you?\""
  },
  {
   "id": 45,
   "ja": "アーヴァイン\n「頼みがある。\n　……あんた、{03:34}を助けろ」{01}「どうにもならないのかもしれない。\n　それでも、もう、どうしようもないって\n　思うまで努力してみてくれ」",
-  "en": "Irvine\n\"I've got a favor to ask.\n ...You, save {03:34}\"{01}\"Maybe nothing can be done.\n Even so, keep trying until you\n think there's really no other way\""
+  "en": "Irvine\n\"I've got a favor to ask.\n ...You, save {03:34}\"{01}\"Maybe nothing can be done.\n Even so, keep trying until you\n think there's really no other way.\""
  },
  {
   "id": 46,
@@ -237,12 +237,12 @@
  {
   "id": 47,
   "ja": "アーヴァイン\n「あんたの事情も気持ちも\n　どうでもいいんだ」{01}「ただ、{03:34}のために\n　そうしてやってくれ」",
-  "en": "Irvine\n\"I don't care about your situation\n or your feelings\"{01}\"Just do it\n for {03:34}'s sake\""
+  "en": "Irvine\n\"I don't care about your situation\n or your feelings.\"{01}\"Just do it\n for {03:34}'s sake.\""
  },
  {
   "id": 48,
   "ja": "キスティス\n「私たち、{03:34}のこと好きなのよ」",
-  "en": "Quistis\n\"We like {03:34}, you know\""
+  "en": "Quistis\n\"We like {03:34}, you know.\""
  },
  {
   "id": 49,
@@ -252,22 +252,22 @@
  {
   "id": 50,
   "ja": "ゼル\n「{03:34}の喜ぶ顔、見たいぜ」{01}「それには、おまえじゃなくちゃ\n　ダメなんだ」",
-  "en": "Zell\n\"I wanna see {03:34}'s happy face\"{01}\"And for that, it's gotta\n be you\""
+  "en": "Zell\n\"I wanna see {03:34}'s happy face.\"{01}\"And for that, it's gotta\n be you.\""
  },
  {
   "id": 51,
   "ja": "アーヴァイン\n「僕は{0E:20}ガーデンの中は\n　詳しいから、みんなを案内する」",
-  "en": "Irvine\n\"I know my way around inside\n {0E:20} Garden, so I'll guide everyone\""
+  "en": "Irvine\n\"I know my way around inside\n {0E:20} Garden, so I'll guide everyone.\""
  },
  {
   "id": 52,
   "ja": "キスティス\n「私たちで道を切り開いておく。\n　{03:30}が来たら、最後の攻撃よ」",
-  "en": "Quistis\n\"We'll clear a path ahead.\n When {03:30} arrives, it's the final attack\""
+  "en": "Quistis\n\"We'll clear a path ahead.\n When {03:30} arrives, it's the final attack.\""
  },
  {
   "id": 53,
   "ja": "カドワキ先生\n「{03:30}、あんたここに\n　もう一仕事残ってるよ」",
-  "en": "Dr. Kadowaki\n\"{03:30}, you've still got\n one more job to do here\""
+  "en": "Dr. Kadowaki\n\"{03:30}, you've still got\n one more job to do here.\""
  },
  {
   "id": 54,
@@ -277,11 +277,11 @@
  {
   "id": 55,
   "ja": "カドワキ先生\n「生徒たちに勇気をあげなさい。\n　あんたはみんなの指揮官なんだからね」",
-  "en": "Dr. Kadowaki\n\"Give the students courage.\n You're everyone's commander, after all\""
+  "en": "Dr. Kadowaki\n\"Give the students courage.\n You're everyone's commander, after all.\""
  },
  {
   "id": 56,
   "ja": "ニーダ\n「あんた、結構みんなに\n　慕われてるんだぞ」",
-  "en": "Nida\n\"You know, everyone\n looks up to you quite a bit\""
+  "en": "Nida\n\"You know, everyone\n looks up to you quite a bit.\""
  }
 ]

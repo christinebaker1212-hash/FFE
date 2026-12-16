@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "警備兵\n「ここは見張っといてやるから……\n　早く、街へ帰ったほうがいいぞ」",
-  "en": "Guard\n\"I'll keep watch here...\n you'd better hurry back to town\""
+  "en": "Guard\n\"I'll keep watch here...\n you'd better hurry back to town.\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「関係者以外立ち入り禁止だ\n　通り抜けようったって無駄だぜ」{01}「最近太っちまってな……\n　人が通る幅なんかなくなったよ。\n　悪いが、あきらめてくれよ」",
-  "en": "Guard\n\"Authorized personnel only.\n No use trying to get past\"{01}\"I've put on weight lately...\n there's no room left for anyone to pass.\n Sorry, but give it up\""
+  "en": "Guard\n\"Authorized personnel only.\n No use trying to get past.\"{01}\"I've put on weight lately...\n there's no room left for anyone to pass.\n Sorry, but give it up.\""
  },
  {
   "id": 2,
   "ja": "「カード勝負か？\n　いいぞ……かかってこい」\nはい\nいいえ",
-  "en": "\"A card match?\n All right... bring it on\"\nYes\nNo"
+  "en": "\"A card match?\n All right... bring it on.\"\nYes\nNo"
  },
  {
   "id": 3,
@@ -142,6 +142,6 @@
  {
   "id": 28,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

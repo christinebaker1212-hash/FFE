@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「蒸気圧残量『１０』にて作業再開が可能です」",
-  "en": "\"Work resumes with '10' steam pressure left\""
+  "en": "\"Work resumes with '10' steam pressure left.\""
  },
  {
   "id": 2,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "「準備完了。作業再開します」",
-  "en": "\"Ready. Resuming work\""
+  "en": "\"Ready. Resuming work.\""
  },
  {
   "id": 4,
   "ja": "「作業用エネルギー数『１０』が確認できません。\n　第１層にて使用蒸気圧のリセットをかけて下さい」",
-  "en": "\"Work energy count '10' cannot be confirmed.\n Reset used steam pressure on Layer 1\""
+  "en": "\"Work energy count '10' cannot be confirmed.\n Reset used steam pressure on Layer 1.\""
  },
  {
   "id": 5,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "キスティス\n「これだけの設備なんだから……\n　なにかあるわね」",
-  "en": "Quistis\n\"With equipment like this...\n there must be something\""
+  "en": "Quistis\n\"With equipment like this...\n there must be something.\""
  },
  {
   "id": 10,
   "ja": "アーヴァイン\n「お～、さらに下から引き上げるのかあ」",
-  "en": "Irvine\n\"Ohh~, it hauls things up from even deeper\""
+  "en": "Irvine\n\"Ohh~, it hauls things up from even deeper.\""
  },
  {
   "id": 11,

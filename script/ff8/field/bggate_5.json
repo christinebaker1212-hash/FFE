@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ガーデン教師\n「……あと１分」",
-  "en": "Garden Faculty\n\"...One minute left\""
+  "en": "Garden Faculty\n\"...One minute left.\""
  },
  {
   "id": 2,
@@ -27,47 +27,47 @@
  {
   "id": 5,
   "ja": "ゼル\n「でも、これ便利なんすよ。\n　きっとＳｅｅＤの任務にも役にたちますって」",
-  "en": "Zell\n\"But these are real handy.\n I bet they'd help on SeeD missions, too\""
+  "en": "Zell\n\"But these are real handy.\n I bet they'd help on SeeD missions, too.\""
  },
  {
   "id": 6,
   "ja": "ガーデン教師\n「役に立つかどうかは我々が決める」",
-  "en": "Garden Faculty\n\"Whether it helps is for us to decide\""
+  "en": "Garden Faculty\n\"Whether it helps is for us to decide.\""
  },
  {
   "id": 7,
   "ja": "ガーデン教師\n「没収だ」",
-  "en": "Garden Faculty\n\"Confiscated\""
+  "en": "Garden Faculty\n\"Confiscated.\""
  },
  {
   "id": 8,
   "ja": "ガーデン教師\n「君たちはＳｅｅＤだが……」{01}「同時にガーデンの生徒で\n　あることには違いない」{01}「いや、ＳｅｅＤだからこそ\n　一般生徒の手本となるように\n　ガーデンの規則に従わねばならない」{01}「わかったな」",
-  "en": "Garden Faculty\n\"You may be SeeD, but...\"{01}\"that does not change the fact that\n you are also students of Garden\"{01}\"No, precisely because you are SeeD,\n you must follow Garden's rules\n as an example to ordinary students\"{01}\"Understood\""
+  "en": "Garden Faculty\n\"You may be SeeD, but...\"{01}\"that does not change the fact that\n you are also students of Garden.\"{01}\"No, precisely because you are SeeD,\n you must follow Garden's rules\n as an example to ordinary students.\"{01}\"Understood\""
  },
  {
   "id": 9,
   "ja": "シド学園長\n「さて、初任務ですねえ」",
-  "en": "Headmaster Cid\n\"Well now, your first mission\""
+  "en": "Headmaster Cid\n\"Well now, your first mission.\""
  },
  {
   "id": 10,
   "ja": "シド学園長\n「君たちにはこれから{0E:24}へ\n　行ってもらいます」{01}「そこで、ある組織のサポートをすることが\n　君たちの任務です」",
-  "en": "Headmaster Cid\n\"I'm going to have you go\n to {0E:24}\"{01}\"There, your mission is to\n support a certain organization\""
+  "en": "Headmaster Cid\n\"I'm going to have you go\n to {0E:24}\"{01}\"There, your mission is to\n support a certain organization.\""
  },
  {
   "id": 11,
   "ja": "シド学園長\n「{0E:24}の駅で組織のメンバーが\n　君たちに接触する手はずになっています」",
-  "en": "Headmaster Cid\n\"A member of the organization is set\n to contact you at the {0E:24} station\""
+  "en": "Headmaster Cid\n\"A member of the organization is set\n to contact you at the {0E:24} station.\""
  },
  {
   "id": 12,
   "ja": "ガーデン教師\n「その者は君たちに話しかけてくる。\n　『{0E:24}の森も変わりましたね』と」{01}「その時、君たちはこう答えること。\n　『まだフクロウはいますよ』」{01}「これが合い言葉になっている」",
-  "en": "Garden Faculty\n\"That person will say to you:\n 'The forests of {0E:24} have changed.'\"{01}\"Then you are to answer thus:\n 'But the owls are still there.'\"{01}\"That is the password\""
+  "en": "Garden Faculty\n\"That person will say to you:\n 'The forests of {0E:24} have changed.'\"{01}\"Then you are to answer thus:\n 'But the owls are still there.'\"{01}\"That is the password.\""
  },
  {
   "id": 13,
   "ja": "シド学園長\n「あとは組織の指示に従いなさい」",
-  "en": "Headmaster Cid\n\"After that, follow the organization's orders\""
+  "en": "Headmaster Cid\n\"After that, follow the organization's orders.\""
  },
  {
   "id": 14,
@@ -77,17 +77,17 @@
  {
   "id": 15,
   "ja": "ガーデン教師\n「そうだ。この任務は\n　きわめて低料金で引き受けている」{01}「本来なら相手にしないような依頼だが……」",
-  "en": "Garden Faculty\n\"That's right. This mission was\n accepted for an extremely low fee\"{01}\"Normally we'd never take such a request...\""
+  "en": "Garden Faculty\n\"That's right. This mission was\n accepted for an extremely low fee.\"{01}\"Normally we'd never take such a request...\""
  },
  {
   "id": 16,
   "ja": "シド学園長\n「まあ、そういう話はいいでしょう」",
-  "en": "Headmaster Cid\n\"Now, now, never mind that\""
+  "en": "Headmaster Cid\n\"Now, now, never mind that.\""
  },
  {
   "id": 17,
   "ja": "シド学園長\n「さて、{03:30}。\n　君が班長です。\n　状況に応じて的確な判断を下すように」{01}「ゼル、セルフィ、君たちは\n　{03:30}をサポートし、組織の計画を\n　成功に導くようにがんばりなさい」",
-  "en": "Headmaster Cid\n\"Now, {03:30}.\n You are the squad leader.\n Judge soundly as the situation demands\"{01}\"Zell, Selphie, you support\n {03:30}, and do your best to lead\n the organization's plan to success\""
+  "en": "Headmaster Cid\n\"Now, {03:30}.\n You are the squad leader.\n Judge soundly as the situation demands.\"{01}\"Zell, Selphie, you support\n {03:30}, and do your best to lead\n the organization's plan to success.\""
  },
  {
   "id": 18,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "シド学園長\n「これを、忘れてました」{01}「呪われたアイテムですが\n　力のある者が使えば\n　大きな助けになるはずです」",
-  "en": "Headmaster Cid\n\"I forgot this.\"{01}\"It is a cursed item, but\n in the hands of one with power\n it should be a great help\""
+  "en": "Headmaster Cid\n\"I forgot this.\"{01}\"It is a cursed item, but\n in the hands of one with power\n it should be a great help.\""
  },
  {
   "id": 20,
   "ja": "シド学園長\n「ああ、そうだ{03:30}\n　これを、忘れてました」{01}「呪われたアイテムですが\n　力のある者が使えば\n　大きな助けになるはずです」",
-  "en": "Headmaster Cid\n\"Oh, that's right, {03:30},\n I forgot this.\"{01}\"It is a cursed item, but\n in the hands of one with power\n it should be a great help\""
+  "en": "Headmaster Cid\n\"Oh, that's right, {03:30},\n I forgot this.\"{01}\"It is a cursed item, but\n in the hands of one with power\n it should be a great help.\""
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "シド学園長\n「それは先方の都合によります」",
-  "en": "Headmaster Cid\n\"That depends on the client's circumstances\""
+  "en": "Headmaster Cid\n\"That depends on the client's circumstances.\""
  },
  {
   "id": 23,
@@ -122,17 +122,17 @@
  {
   "id": 24,
   "ja": "シド学園長\n「あはは……。\n　なんだか不安になりますねえ」",
-  "en": "Headmaster Cid\n\"Ahaha....\n Somehow that makes me uneasy\""
+  "en": "Headmaster Cid\n\"Ahaha....\n Somehow that makes me uneasy.\""
  },
  {
   "id": 25,
   "ja": "シド学園長\n「初任務です、がんばりなさい」",
-  "en": "Headmaster Cid\n\"It's your first mission, do your best\""
+  "en": "Headmaster Cid\n\"It's your first mission, do your best.\""
  },
  {
   "id": 26,
   "ja": "ガーデン教師\n「合い言葉は\n　『まだフクロウはいますよ』だ\n　くれぐれも忘れないようにな」",
-  "en": "Garden Faculty\n\"The password is\n 'But the owls are still there.'\n Be sure you don't forget it\""
+  "en": "Garden Faculty\n\"The password is\n 'But the owls are still there.'\n Be sure you don't forget it.\""
  },
  {
   "id": 27,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "（……なにがおこってるんだ）",
-  "en": "(...What's going on)"
+  "en": "(...What's going on.)"
  },
  {
   "id": 29,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "（……よくわからないけど誓っとくか）\n（……わけわかんないな）",
-  "en": "(...No idea, but I'll swear for now)\n(...This makes no sense)"
+  "en": "(...No idea, but I'll swear for now.)\n(...This makes no sense)"
  },
  {
   "id": 35,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "ガーデン教師\n「よし、急いでシド学園長を\n　探し出せ」{01}「一部の生徒が妨害しているが\n　バトルで倒してかまわん」",
-  "en": "Garden Faculty\n\"Good, hurry and find\n Headmaster Cid\"{01}\"Some students are interfering,\n but you may take them down in battle\""
+  "en": "Garden Faculty\n\"Good, hurry and find\n Headmaster Cid.\"{01}\"Some students are interfering,\n but you may take them down in battle.\""
  },
  {
   "id": 37,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "「今週は、実家に帰るかな\n　たまには、両親に顔みせてやらないとね」",
-  "en": "\"Maybe I'll go home this week.\n Gotta show my folks my face sometimes\""
+  "en": "\"Maybe I'll go home this week.\n Gotta show my folks my face sometimes.\""
  },
  {
   "id": 44,
@@ -227,27 +227,27 @@
  {
   "id": 45,
   "ja": "「私は、なんでもいいよ」",
-  "en": "\"Anything's fine with me\""
+  "en": "\"Anything's fine with me.\""
  },
  {
   "id": 46,
   "ja": "「わたし\n　アクション映画がみたいぃ」",
-  "en": "\"Me,\n I wanna see an action movie\""
+  "en": "\"Me,\n I wanna see an action movie.\""
  },
  {
   "id": 47,
   "ja": "「だめ、だめ\n　こないだ見たでしょ」",
-  "en": "\"No, no,\n we just saw one\""
+  "en": "\"No, no,\n we just saw one.\""
  },
  {
   "id": 48,
   "ja": "「今日は\n　コメディが見たい気分」",
-  "en": "\"Today\n I'm in the mood for a comedy\""
+  "en": "\"Today\n I'm in the mood for a comedy.\""
  },
  {
   "id": 49,
   "ja": "「あっ、そういえば\n　昔の魔女と騎士の映画」",
-  "en": "\"Oh, speaking of which,\n that old Witch and Knight movie\""
+  "en": "\"Oh, speaking of which,\n that old Witch and Knight movie.\""
  },
  {
   "id": 50,
@@ -257,22 +257,22 @@
  {
   "id": 51,
   "ja": "「私、あれチャント\n　見た事ないんだ」",
-  "en": "\"I've never actually\n seen it all the way through\""
+  "en": "\"I've never actually\n seen it all the way through.\""
  },
  {
   "id": 52,
   "ja": "「あ、あれね」",
-  "en": "\"Oh, that one\""
+  "en": "\"Oh, that one.\""
  },
  {
   "id": 53,
   "ja": "「あっ、見たい見たいぃ」",
-  "en": "\"Oh, I wanna see it, I wanna see it\""
+  "en": "\"Oh, I wanna see it, I wanna see it.\""
  },
  {
   "id": 54,
   "ja": "「じゃ、けって～い」",
-  "en": "\"Okay, it's deci~ded\""
+  "en": "\"Okay, it's deci~ded.\""
  },
  {
   "id": 55,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "「さんせ～いぃ」",
-  "en": "\"Agree~ed\""
+  "en": "\"Agree~ed.\""
  },
  {
   "id": 57,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "「う～ん」",
-  "en": "\"Hmmm\""
+  "en": "\"Hmmm.\""
  },
  {
   "id": 59,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "「さんせ～いぃ」",
-  "en": "\"Agree~ed\""
+  "en": "\"Agree~ed.\""
  },
  {
   "id": 61,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "「ま、ま、ダイエットは\n　明日からっ、てね」",
-  "en": "\"Now, now, the diet\n starts tomorrow, right\""
+  "en": "\"Now, now, the diet\n starts tomorrow, right?\""
  },
  {
   "id": 63,
@@ -322,12 +322,12 @@
  {
   "id": 64,
   "ja": "「きゃははっ」",
-  "en": "\"Kyahaha\""
+  "en": "\"Kyahaha.\""
  },
  {
   "id": 65,
   "ja": "「笑い事じゃ、ないっちゅうの」",
-  "en": "\"It's no laughing matter, I tell ya\""
+  "en": "\"It's no laughing matter, I tell ya.\""
  },
  {
   "id": 66,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "「ち、違うわよ\n　そんなんじゃないって」",
-  "en": "\"N-no it's not,\n it's nothing like that\""
+  "en": "\"N-no it's not,\n it's nothing like that.\""
  },
  {
   "id": 70,
@@ -372,12 +372,12 @@
  {
   "id": 74,
   "ja": "「な～んだ、アンタが恋ってのも\n　おかしいと思ったんだけどね」",
-  "en": "\"Oh, is that all~. I did think\n you being in love sounded weird\""
+  "en": "\"Oh, is that all~. I did think\n you being in love sounded weird.\""
  },
  {
   "id": 75,
   "ja": "「あっ、ひど～い\n　わたしだってね……。あっ」",
-  "en": "\"Ah, how mea~n.\n Even I've got.... Oh\""
+  "en": "\"Ah, how mea~n.\n Even I've got.... Oh.\""
  },
  {
   "id": 76,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "「な、なんでもな～い」",
-  "en": "\"N-nothi~ng\""
+  "en": "\"N-nothi~ng.\""
  },
  {
   "id": 78,
@@ -397,42 +397,42 @@
  {
   "id": 79,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:22}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:22} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:22} wind blow, too.\""
  },
  {
   "id": 80,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:20}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:20} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:20} wind blow, too.\""
  },
  {
   "id": 81,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:25}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:25} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:25} wind blow, too.\""
  },
  {
   "id": 82,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:26}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:26} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:26} wind blow, too.\""
  },
  {
   "id": 83,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:23}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:23} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:23} wind blow, too.\""
  },
  {
   "id": 84,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、Ｆ．Ｈ．の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the F.H. wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the F.H. wind blow, too.\""
  },
  {
   "id": 85,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、宇宙の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the Space wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the Space wind blow, too.\""
  },
  {
   "id": 86,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:21}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:21} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:21} wind blow, too.\""
  },
  {
   "id": 87,
@@ -552,7 +552,7 @@
  {
   "id": 110,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 111,
@@ -562,6 +562,6 @@
  {
   "id": 112,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

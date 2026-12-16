@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "士官\n「よし、若干のトラブルはあったが、\n　このまま作戦を続行する」{01}「当初の予定からは遅れたが、\n　今から発射の最終ステップに入れ」",
-  "en": "Officer\n\"Good. There was some trouble,\n but we'll continue the operation as is\"{01}\"We're behind the original schedule,\n but begin the final launch step now\""
+  "en": "Officer\n\"Good. There was some trouble,\n but we'll continue the operation as is.\"{01}\"We're behind the original schedule,\n but begin the final launch step now.\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "『こちら管制室。　各員に告ぐ。\n　現時刻をもってミサイル発射の\n　最終ステップに入る』{01}『各員は直ちに所定の配置につき、\n　ミサイル発射の最終体制に入れ。\n　　　　　　　　　　　　　以上！』",
-  "en": "\"This is Control.  Attention all personnel.\n As of this moment, we enter\n the final missile launch step\"{01}\"All personnel take your posts at once\n and enter final launch readiness.\n                          Over!\""
+  "en": "\"This is Control.  Attention all personnel.\n As of this moment, we enter\n the final missile launch step.\"{01}\"All personnel take your posts at once\n and enter final launch readiness.\n                          Over!\""
  },
  {
   "id": 5,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "士官\n「そうか……」{01}「…………………」{01}「……おまえたち、\n　そこを動くな」",
-  "en": "Officer\n\"I see...\"{01}\"...................\"{01}\"...You lot,\n don't move from there\""
+  "en": "Officer\n\"I see...\"{01}\"...................\"{01}\"...You lot,\n don't move from there.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "（ゲ……ばれたか）",
-  "en": "(Yikes... busted)"
+  "en": "(Yikes... busted.)"
  },
  {
   "id": 12,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "（ちょっとハデにやりすぎたかな？\n　でも、反省してもしゃあないもんねっ）",
-  "en": "(Did I go a little overboard?\n Well, ain't no use cryin' over it now)"
+  "en": "(Did I go a little overboard?\n Well, ain't no use cryin' over it now.)"
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ゼル\n「ここでミサイル発射を\n　止められるはずだぜ」",
-  "en": "Zell\n\"We oughta be able to\n stop the missile launch here\""
+  "en": "Zell\n\"We oughta be able to\n stop the missile launch here.\""
  },
  {
   "id": 25,
@@ -132,32 +132,32 @@
  {
   "id": 26,
   "ja": "キスティス\n「コントロールパネルのどれかが\n　ミサイルの発射管制装置のはずよ」",
-  "en": "Quistis\n\"One of these control panels should be\n the missile launch control device\""
+  "en": "Quistis\n\"One of these control panels should be\n the missile launch control device.\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「いかにも管制室って感じだな。\n　何かそれっぽい機械がいっぱいだ」",
-  "en": "Irvine\n\"Sure looks like a control room.\n Lots of machines that look the part\""
+  "en": "Irvine\n\"Sure looks like a control room.\n Lots of machines that look the part.\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「じゃ、手分けして探そうぜ」",
-  "en": "Zell\n\"Let's split up and search\""
+  "en": "Zell\n\"Let's split up and search.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「じゃ、手分けして調べよっか」",
-  "en": "{03:34}\n\"Let's split up and check, then\""
+  "en": "{03:34}\n\"Let's split up and check, then.\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「じゃあ、手分けして調べましょう」",
-  "en": "Quistis\n\"Let's split up and investigate, then\""
+  "en": "Quistis\n\"Let's split up and investigate, then.\""
  },
  {
   "id": 31,
   "ja": "アーヴァイン\n「じゃ、手分けして探すとするか」",
-  "en": "Irvine\n\"Guess we'll split up and search\""
+  "en": "Irvine\n\"Guess we'll split up and search.\""
  },
  {
   "id": 32,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "ゼル\n「残りはひとつしかないぜ」",
-  "en": "Zell\n\"There's only one left\""
+  "en": "Zell\n\"There's only one left.\""
  },
  {
   "id": 38,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "ゼル\n「でも、基地の自爆装置は\n　ここにはないみたいだぜ」",
-  "en": "Zell\n\"But the base's self-destruct device\n don't seem to be here\""
+  "en": "Zell\n\"But the base's self-destruct device\n don't seem to be here.\""
  },
  {
   "id": 42,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "{03:34}\n「でも、自爆装置は\n　ここにはないみたいだよ」",
-  "en": "{03:34}\n\"But the self-destruct device\n doesn't seem to be here\""
+  "en": "{03:34}\n\"But the self-destruct device\n doesn't seem to be here.\""
  },
  {
   "id": 47,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "キスティス\n「………………」{01}「………………」{01}「発射を中止したわ。\n　これでひと安心ね」",
-  "en": "Quistis\n\"................\"{01}\"................\"{01}\"I've stopped the launch.\n That's a relief\""
+  "en": "Quistis\n\"................\"{01}\"................\"{01}\"I've stopped the launch.\n That's a relief.\""
  },
  {
   "id": 51,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "アーヴァイン\n「…って、ウッソ～！\n　こりゃハズレって感じだな」",
-  "en": "Irvine\n\"...Not~!\n This one's a dud, looks like\""
+  "en": "Irvine\n\"...Not~!\n This one's a dud, looks like.\""
  },
  {
   "id": 54,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "アーヴァイン\n「じゃ、残りはひとつ、だな」",
-  "en": "Irvine\n\"Then there's one left\""
+  "en": "Irvine\n\"Then there's one left.\""
  },
  {
   "id": 56,
@@ -287,22 +287,22 @@
  {
   "id": 57,
   "ja": "アーヴァイン\n「………………」{01}「………………」{01}「おわったぜ！\n　いっちょあがりっつー感じぃ」",
-  "en": "Irvine\n\"................\"{01}\"................\"{01}\"Done!\n One job finished, y'know\""
+  "en": "Irvine\n\"................\"{01}\"................\"{01}\"Done!\n One job finished, y'know.\""
  },
  {
   "id": 58,
   "ja": "アーヴァイン\n「う～ん、残念だねぇ……\n　自爆装置はここじゃないらしいぜ」",
-  "en": "Irvine\n\"Hmmm, too bad...\n Looks like the self-destruct ain't here\""
+  "en": "Irvine\n\"Hmmm, too bad...\n Looks like the self-destruct ain't here.\""
  },
  {
   "id": 59,
   "ja": "ゼル\n「おい、どこへ行くんだよ！\n　まだここを調べきってないぜ」",
-  "en": "Zell\n\"Hey, where're you goin'!\n We ain't done checkin' here yet\""
+  "en": "Zell\n\"Hey, where're you goin'!\n We ain't done checkin' here yet.\""
  },
  {
   "id": 60,
   "ja": "{03:34}\n「ちょっと、どこへ行くの！\n　まだここを調べきってないよ」",
-  "en": "{03:34}\n\"Hey, where are you going!\n We're not done checking here yet\""
+  "en": "{03:34}\n\"Hey, where are you going!\n We're not done checking here yet.\""
  },
  {
   "id": 61,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "アーヴァイン\n「おいおいおいおい、どこ行くんだ？\n　何も調べてないだろーが」",
-  "en": "Irvine\n\"Hey hey hey hey, where you goin'?\n You haven't checked a thing\""
+  "en": "Irvine\n\"Hey hey hey hey, where you goin'?\n You haven't checked a thing.\""
  },
  {
   "id": 63,

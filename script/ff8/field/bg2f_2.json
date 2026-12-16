@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "雷神\n「風神言ってるぞぉ」{01}「サイファーがＳｅｅＤになれなかったら\n　おまえのせいだって」{01}「風神恐いぞぉ」",
-  "en": "Raijin\n\"Fujin's sayin', ya know\"{01}\"if Seifer doesn't make SeeD,\n it's your fault\"{01}\"Fujin's scary, ya know\""
+  "en": "Raijin\n\"Fujin's sayin', ya know.\"{01}\"if Seifer doesn't make SeeD,\n it's your fault.\"{01}\"Fujin's scary, ya know.\""
  },
  {
   "id": 2,
@@ -867,7 +867,7 @@
  {
   "id": 173,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 174,
@@ -877,6 +877,6 @@
  {
   "id": 175,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

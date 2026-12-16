@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "（……反応しない）",
-  "en": "(...No response)"
+  "en": "(...No response.)"
  },
  {
   "id": 2,
   "ja": "（……やっぱりダメか）",
-  "en": "(...No good after all)"
+  "en": "(...No good after all.)"
  },
  {
   "id": 3,
   "ja": "{03:30}\n「長い間、放置されてたんだ。\n　何があっても驚かないこと」",
-  "en": "{03:30}\n\"It's been left alone a long time.\n Don't be surprised by anything\""
+  "en": "{03:30}\n\"It's been left alone a long time.\n Don't be surprised by anything.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "キスティス\n「閉じこめられたまま……\n　なんてことないわよね」",
-  "en": "Quistis\n\"Stuck in here for good...\n that won't happen, will it\""
+  "en": "Quistis\n\"Stuck in here for good...\n that won't happen, will it.\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "キスティス\n「外への出口が\n　どこかにあるはずよ」",
-  "en": "Quistis\n\"There must be an exit\n somewhere\""
+  "en": "Quistis\n\"There must be an exit\n somewhere.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゼル\n「{03:30}、行こうぜ」",
-  "en": "Zell\n\"{03:30}, let's go\""
+  "en": "Zell\n\"{03:30}, let's go.\""
  },
  {
   "id": 14,

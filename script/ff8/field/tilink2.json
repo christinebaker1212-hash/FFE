@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "{03:34}\n「ここが{06:25}【ふたつ目の連結部】{06:27}よ。\n　２回目の切り放しね」",
-  "en": "{03:34}\n\"This is the {06:25}[second coupler]{06:27}.\n The second decoupling\""
+  "en": "{03:34}\n\"This is the {06:25}[second coupler]{06:27}.\n The second decoupling.\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「ここも……\n　見回りに来る護衛は２人みたい」{01}「ゼルとセルフィは、アジト列車の\n　切り放しを手伝いに行ってもらったから……」",
-  "en": "{03:34}\n\"Here too...\n looks like 2 guards come on patrol\"{01}\"I sent Zell and Selphie to help\n decouple the Base Train, so...\""
+  "en": "{03:34}\n\"Here too...\n looks like 2 guards come on patrol.\"{01}\"I sent Zell and Selphie to help\n decouple the Base Train, so...\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「今回は、{03:30}は１人で確認しないといけないね」{01}「{05:33}を押している間は、右を確認できて\n　離せば元に戻るから」",
-  "en": "{03:34}\n\"This time, {03:30} has to keep watch alone\"{01}\"While you hold {05:33}, you can check right,\n and let go to go back\""
+  "en": "{03:34}\n\"This time, {03:30} has to keep watch alone.\"{01}\"While you hold {05:33}, you can check right,\n and let go to go back.\""
  },
  {
   "id": 3,
@@ -42,17 +42,17 @@
  {
   "id": 8,
   "ja": "{03:34}\n「パスコードは、１～４の数字をよっつ使った\n　２３４１といった数字で設定されているんだけど……」{01}「実際に入力をするキーボードには、数字ではなく\n　{05:35}　{05:36}　{05:34}　{05:37}　のよっつのボタンがあるの。\n　だから、{03:30}が入力する場合は……」{01}「例えば{06:22}　３１２４　{06:27}……と、指示が出た場合は\n　{05:37}{09:50}　{05:34}{09:50}　{05:35}{09:50}　{05:36}{09:50}　の順番で\n　正確に入力すれば、ひとつのパスコードを解除できるよん」",
-  "en": "{03:34}\n\"The passcodes are set using four digits\n from 1-4, like 2341...\"{01}\"But the keyboard you actually enter them on\n has four buttons,  {05:35}  {05:36}  {05:34}  {05:37}  , not numbers.\n So when {03:30} enters them...\"{01}\"say I tell you{06:22}  3124  {06:27}... then you press\n {05:37}{09:50}  {05:34}{09:50}  {05:35}{09:50}  {05:36}{09:50}  in that order,\n exactly, and that clears one passcode\""
+  "en": "{03:34}\n\"The passcodes are set using four digits\n from 1-4, like 2341...\"{01}\"But the keyboard you actually enter them on\n has four buttons,  {05:35}  {05:36}  {05:34}  {05:37}  , not numbers.\n So when {03:30} enters them...\"{01}\"say I tell you{06:22}  3124  {06:27}... then you press\n {05:37}{09:50}  {05:34}{09:50}  {05:35}{09:50}  {05:36}{09:50}  in that order,\n exactly, and that clears one passcode.\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「もちろん、入力する時はタイミングと素早さも必要よ。\n　ひとつのパスコード受付終了までは、約５秒」{01}「それまでによっつの数字を入力できなければ\n　即座にパスコードが変更になって、今までの入力が\n　無駄になっちゃうから気を付けてね」{01}「その場合は、すぐあきらめてね。\n　次のパスコードの指示を、わたしが出すまで待つか\n　いったん上に戻るかは、{03:30}の好きなようにして」",
-  "en": "{03:34}\n\"Of course, you need timing and speed too.\n Each one's accepted for about 5 seconds\"{01}\"If you can't enter four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful\"{01}\"If that happens, give up right away.\n Wait for me to call the next passcode,\n or go back up, whatever {03:30} likes\""
+  "en": "{03:34}\n\"Of course, you need timing and speed too.\n Each one's accepted for about 5 seconds.\"{01}\"If you can't enter four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\"{01}\"If that happens, give up right away.\n Wait for me to call the next passcode,\n or go back up, whatever {03:30} likes.\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「合計{06:22}５つ{06:27}のパスコードの入力に成功したら\n　連結部の切り放しが始まるはずよ」",
-  "en": "{03:34}\n\"Enter {06:22}5{06:27} passcodes in all,\n and the decoupling should start\""
+  "en": "{03:34}\n\"Enter {06:22}5{06:27} passcodes in all,\n and the decoupling should start.\""
  },
  {
   "id": 11,
@@ -137,17 +137,17 @@
  {
   "id": 27,
   "ja": "{03:34}\n「パスコード入力中に、急いで戻りたい？」{01}「そんな時は、わざと入力をミスするのも\n　ひとつの方法だよ」{01}「護衛に見つかって、最初から……\n　ってなるより、全然いいからね」",
-  "en": "{03:34}\n\"Want to get back up quick during entry?\"{01}\"In that case, flubbing the input on purpose\n is one way to do it\"{01}\"It's way better than getting spotted\n by the guards and starting over\""
+  "en": "{03:34}\n\"Want to get back up quick during entry?\"{01}\"In that case, flubbing the input on purpose\n is one way to do it.\"{01}\"It's way better than getting spotted\n by the guards and starting over.\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「ワイヤーは、一度動き出したら\n　自動で動いちゃうよね？」{01}「だから見回りの護衛が来そうな時は\n　早めに戻っておいたほうがいいよ」",
-  "en": "{03:34}\n\"Once the wire starts moving,\n it moves on its own, right?\"{01}\"So when a patrolling guard looks like\n he's coming, better go back up early\""
+  "en": "{03:34}\n\"Once the wire starts moving,\n it moves on its own, right?\"{01}\"So when a patrolling guard looks like\n he's coming, better go back up early.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「護衛に見つからないようにするコツは……」{01}「まず、２人の護衛が見回りを終わった直後に\n　ワイヤーで下りるようにするの」{01}「そこで、ひとつかふたつ、入力に成功したら\n　すぐ上に戻るっていうパターンが一番安全かな」{01}「でも、時間は限りあるから\n　あんまり慎重になりすぎるのもダメだよ」",
-  "en": "{03:34}\n\"The trick to not getting spotted...\"{01}\"First, go down on the wire right after\n the 2 guards finish their rounds\"{01}\"Then, after one or two successful entries,\n come right back up, that pattern's safest\"{01}\"But time is limited,\n so don't get too cautious, either\""
+  "en": "{03:34}\n\"The trick to not getting spotted...\"{01}\"First, go down on the wire right after\n the 2 guards finish their rounds.\"{01}\"Then, after one or two successful entries,\n come right back up, that pattern's safest.\"{01}\"But time is limited,\n so don't get too cautious, either.\""
  },
  {
   "id": 30,
@@ -157,12 +157,12 @@
  {
   "id": 31,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  },
  {
   "id": 32,
   "ja": "「むーびー開始\n　イベント開始\n　そのまま」",
-  "en": "\"Moovie start\n Event start\n As is\""
+  "en": "\"Moovie start\n Event start\n As is.\""
  },
  {
   "id": 33,

@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "ゾーン\n「あんたたちがＳｅｅＤか」",
-  "en": "Zone\n\"So you guys are the SeeDs\""
+  "en": "Zone\n\"So you guys are the SeeDs.\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「俺は班長の{03:30}。{09:58}\n　右がゼル、{09:68}左がセルフィだ」",
-  "en": "{03:30}\n\"I'm squad leader, {03:30}.{09:58}\n Zell on the right,{09:68} Selphie on the left\""
+  "en": "{03:30}\n\"I'm squad leader, {03:30}.{09:58}\n Zell on the right,{09:68} Selphie on the left.\""
  },
  {
   "id": 2,
   "ja": "ゾーン\n「よろしくな。\n　俺が森のフクロウのリーダーってわけだ」",
-  "en": "Zone\n\"Nice to meetcha.\n I'm the leader of the Forest Owls, see\""
+  "en": "Zone\n\"Nice to meetcha.\n I'm the leader of the Forest Owls, see.\""
  },
  {
   "id": 3,
@@ -22,37 +22,37 @@
  {
   "id": 4,
   "ja": "ゾーン\n「まあ、焦るなって。\n　俺たちもメンバー紹介だ」",
-  "en": "Zone\n\"Now, don't rush it.\n We'll introduce our members too\""
+  "en": "Zone\n\"Now, don't rush it.\n We'll introduce our members too.\""
  },
  {
   "id": 5,
   "ja": "ゾーン\n「ええと、ワッツにはもう会ったんだよな」",
-  "en": "Zone\n\"Lessee, you already met Watts, right\""
+  "en": "Zone\n\"Lessee, you already met Watts, right?\""
  },
  {
   "id": 6,
   "ja": "ゾーン\n「それじゃ、あとはウチの姫さまか」",
-  "en": "Zone\n\"So that leaves our princess\""
+  "en": "Zone\n\"So that leaves our princess.\""
  },
  {
   "id": 7,
   "ja": "ワッツ\n「お姫さまはお昼寝タイムっス」",
-  "en": "Watts\n\"The princess is takin' her nap, sir\""
+  "en": "Watts\n\"The princess is takin' her nap, sir.\""
  },
  {
   "id": 8,
   "ja": "ゾーン\n「しょうがねえなあ」",
-  "en": "Zone\n\"Geez, she's hopeless\""
+  "en": "Zone\n\"Geez, she's hopeless.\""
  },
  {
   "id": 9,
   "ja": "ゾーン\n「悪いんだけど、{03:30}さあ\n　ウチの姫さま、呼びに行ってくれ」",
-  "en": "Zone\n\"Sorry, but {03:30}, could ya\n go call our princess for me\""
+  "en": "Zone\n\"Sorry, but {03:30}, could ya\n go call our princess for me.\""
  },
  {
   "id": 10,
   "ja": "ゾーン\n「そこの階段を上がって\n　{06:25}【一番奥】{06:27}にある部屋だ」{01}「途中の部屋には他のメンバーもいる。\n　もし、わからない場合は\n　彼らに聞いてみるといい」",
-  "en": "Zone\n\"Go up those stairs, it's the room\n at the {06:25}[very back]{06:27}\"{01}\"There's other members in the rooms on\n the way. If you can't find it,\n try askin' them\""
+  "en": "Zone\n\"Go up those stairs, it's the room\n at the {06:25}[very back]{06:27}\"{01}\"There's other members in the rooms on\n the way. If you can't find it,\n try askin' them.\""
  },
  {
   "id": 11,
@@ -67,22 +67,22 @@
  {
   "id": 13,
   "ja": "（俺たちは使いっパシリじゃない。\n　ＳｅｅＤ……特殊部隊だ）",
-  "en": "(We're not errand boys.\n SeeD... are special forces)"
+  "en": "(We're not errand boys.\n SeeD... are special forces.)"
  },
  {
   "id": 14,
   "ja": "{03:30}\n「こんな指示は\n　これで最後にしてくれ」",
-  "en": "{03:30}\n\"Make that the last\n order like that\""
+  "en": "{03:30}\n\"Make that the last\n order like that.\""
  },
  {
   "id": 15,
   "ja": "ゾーン\n「イテテテテテ」",
-  "en": "Zone\n\"Ow ow ow ow ow\""
+  "en": "Zone\n\"Ow ow ow ow ow.\""
  },
  {
   "id": 16,
   "ja": "セルフィ\n「{03:30}、なかなかいい感じぃ！\n　ＳｅｅＤはナメられたら終わりだもんね」",
-  "en": "Selphie\n\"{03:30}, lookin' pretty good!\n Once SeeD gets looked down on, it's over\""
+  "en": "Selphie\n\"{03:30}, lookin' pretty good!\n Once SeeD gets looked down on, it's over.\""
  },
  {
   "id": 17,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "{03:34}\n「こっちよ」",
-  "en": "{03:34}\n\"This way\""
+  "en": "{03:34}\n\"This way.\""
  },
  {
   "id": 24,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "ゾーン\n「いよいよ……待ちに待った\n　ビンザーとのご対面だな」",
-  "en": "Zone\n\"At last... our long-awaited\n face-to-face with Vinzer\""
+  "en": "Zone\n\"At last... our long-awaited\n face-to-face with Vinzer.\""
  },
  {
   "id": 27,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "{03:30}\n「俺たちは拉致に成功した。\n　その後、大統領をどうするつもりなんだ？」{01}「ただ拘束するだけか？\n　それとも、始末するつもりなのか？\n　……指示をしてくれ」",
-  "en": "{03:30}\n\"We pulled off the abduction.\n What do you intend to do with him after?\"{01}\"Just hold him?\n Or do you mean to dispose of him?\n ...Give us our orders\""
+  "en": "{03:30}\n\"We pulled off the abduction.\n What do you intend to do with him after?\"{01}\"Just hold him?\n Or do you mean to dispose of him?\n ...Give us our orders.\""
  },
  {
   "id": 35,
@@ -197,22 +197,22 @@
  {
   "id": 39,
   "ja": "{03:34}\n「え？」{09:50}{01}「……えっと、その…………{09:50}\n　まぁ、まずは話し合いからよね」",
-  "en": "{03:34}\n\"Huh?\"{09:50}{01}\"...Um, well..........{09:50}\n First things first, we talk, right\""
+  "en": "{03:34}\n\"Huh?\"{09:50}{01}\"...Um, well..........{09:50}\n First things first, we talk, right?\""
  },
  {
   "id": 40,
   "ja": "ゾーン\n「そ……そうだよな」",
-  "en": "Zone\n\"R... right\""
+  "en": "Zone\n\"R... right.\""
  },
  {
   "id": 41,
   "ja": "ワッツ\n「そ、そうッスよね」",
-  "en": "Watts\n\"R-right, sir\""
+  "en": "Watts\n\"R-right, sir.\""
  },
  {
   "id": 42,
   "ja": "（何も考えてなかったのか？{09:60}\n　これじゃぁ、ガキの使いだ）",
-  "en": "(She didn't think it through at all?{09:60}\n This is amateur hour)"
+  "en": "(She didn't think it through at all?{09:60}\n This is amateur hour.)"
  },
  {
   "id": 43,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "{03:34}\n「そこの３人！\n　準備が出来たら言ってね」{01}「準備が整い次第、大統領と\n　『話し合い』を始めます！」",
-  "en": "{03:34}\n\"You three!\n Tell me when you're ready\"{01}\"As soon as we're all set,\n we start 'talks' with the President!\""
+  "en": "{03:34}\n\"You three!\n Tell me when you're ready.\"{01}\"As soon as we're all set,\n we start 'talks' with the President!\""
  },
  {
   "id": 46,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "ワッツ\n「そんな心配しなくても、大丈夫ッスよ！\n　街で誰かに聞けば、１人ぐらい知ってるッスよ」",
-  "en": "Watts\n\"No need to worry, it'll be fine, sir!\n Ask around town, somebody'll know, sir\""
+  "en": "Watts\n\"No need to worry, it'll be fine, sir!\n Ask around town, somebody'll know, sir.\""
  },
  {
   "id": 62,
@@ -317,42 +317,42 @@
  {
   "id": 63,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことバラムのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Balamb's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Balamb's\n and play a game, sir.\""
  },
  {
   "id": 64,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことガルバディアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Galbadia's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Galbadia's\n and play a game, sir.\""
  },
  {
   "id": 65,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことトラビアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Trabia's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Trabia's\n and play a game, sir.\""
  },
  {
   "id": 66,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことセントラのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Centra's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Centra's\n and play a game, sir.\""
  },
  {
   "id": 67,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことドールのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Dollet's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Dollet's\n and play a game, sir.\""
  },
  {
   "id": 68,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and F.H.'s\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and F.H.'s\n and play a game, sir.\""
  },
  {
   "id": 69,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　ここと宇宙のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Space's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Space's\n and play a game, sir.\""
  },
  {
   "id": 70,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことエスタのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Esta's\n and play a game, sir\""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Esta's\n and play a game, sir.\""
  },
  {
   "id": 71,
@@ -442,6 +442,6 @@
  {
   "id": 88,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

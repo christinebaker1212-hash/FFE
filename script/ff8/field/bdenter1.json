@@ -27,22 +27,22 @@
  {
   "id": 5,
   "ja": "{03:30}\n「よろしくお願いします」",
-  "en": "{03:30}\n\"I'm in your hands\""
+  "en": "{03:30}\n\"I'm in your hands.\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「私がサポートします」",
-  "en": "Quistis\n\"I'll be your support\""
+  "en": "Quistis\n\"I'll be your support.\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「教員ＮＯ．１４。\n　キスティス・トゥリープです」",
-  "en": "Quistis\n\"Instructor No. 14.\n Quistis Trepe\""
+  "en": "Quistis\n\"Instructor No. 14.\n Quistis Trepe.\""
  },
  {
   "id": 8,
   "ja": "「制限時間を選びなさい。\n　自分の能力にあった選択をしろ。\n　なまけもせず、無理もせず……だ」",
-  "en": "\"Choose your time limit.\n Make a choice that fits your abilities.\n Don't slack off, don't overreach... that's it\""
+  "en": "\"Choose your time limit.\n Make a choice that fits your abilities.\n Don't slack off, don't overreach... that's it.\""
  },
  {
   "id": 9,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "「よろしい。\n　では、いきなさい」",
-  "en": "\"Very well.\n Now, go\""
+  "en": "\"Very well.\n Now, go.\""
  },
  {
   "id": 11,
   "ja": "「課題・ローレベルＧ．Ｆ．取得。　サポートはＳｅｅＤ資格を持つ者。　制限時間はあと{04:20}分だ」",
-  "en": "\"Task: low-level G.F.  Support: one with SeeD status.  Time left: {04:20} min\""
+  "en": "\"Task: low-level G.F.  Support: one with SeeD status.  Time left: {04:20} min.\""
  },
  {
   "id": 12,
@@ -67,6 +67,6 @@
  {
   "id": 13,
   "ja": "「よくできました。\n　ガーデンに戻ったら単位をあげます」",
-  "en": "\"Well done.\n You'll get credit when you're back at Garden\""
+  "en": "\"Well done.\n You'll get credit when you're back at Garden.\""
  }
 ]

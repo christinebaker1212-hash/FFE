@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{03:30}\n「もう、マスター派のふりはやめだ」",
-  "en": "{03:30}\n\"No more pretending to be Master's faction\""
+  "en": "{03:30}\n\"No more pretending to be Master's faction.\""
  },
  {
   "id": 6,
@@ -37,17 +37,17 @@
  {
   "id": 7,
   "ja": "「いつの時代になっても\n　紙の本はいいよね」",
-  "en": "\"No matter the era,\n paper books are nice\""
+  "en": "\"No matter the era,\n paper books are nice.\""
  },
  {
   "id": 8,
   "ja": "「ターミナルで文章を読むのも\n　いいんだけど、やっぱり\n　紙の本がいいな、僕は」",
-  "en": "\"Reading text on a terminal\n is fine too, but for me,\n paper books are best\""
+  "en": "\"Reading text on a terminal\n is fine too, but for me,\n paper books are best.\""
  },
  {
   "id": 9,
   "ja": "「たぶん、どんなに科学が進歩しても\n　紙の本は無くなりはしないと思うよ」",
-  "en": "\"However far science advances, I don't\n think paper books will ever disappear\""
+  "en": "\"However far science advances, I don't\n think paper books will ever disappear.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「お～す{09:30}\n　じゃあな」",
-  "en": "\"Yo~{09:30}\n See ya\""
+  "en": "\"Yo~{09:30}\n See ya.\""
  },
  {
   "id": 12,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「おはよ～う\n　ございま～す」",
-  "en": "\"Good mor~ning\n to yo~u\""
+  "en": "\"Good mor~ning\n to yo~u.\""
  },
  {
   "id": 15,
   "ja": "「ＳｅｅＤになっても\n　勉強は必要よね」",
-  "en": "\"Even as SeeD,\n you still need to study\""
+  "en": "\"Even as SeeD,\n you still need to study.\""
  },
  {
   "id": 16,
@@ -107,42 +107,42 @@
  {
   "id": 21,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、{0E:22}のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the {0E:22} rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the {0E:22} rules\n and play.\""
  },
  {
   "id": 22,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、{0E:20}のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the {0E:20} rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the {0E:20} rules\n and play.\""
  },
  {
   "id": 23,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、{0E:25}のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the {0E:25} rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the {0E:25} rules\n and play.\""
  },
  {
   "id": 24,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、{0E:26}のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the {0E:26} rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the {0E:26} rules\n and play.\""
  },
  {
   "id": 25,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、{0E:23}のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the {0E:23} rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the {0E:23} rules\n and play.\""
  },
  {
   "id": 26,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、Ｆ．Ｈ．のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the F.H. rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the F.H. rules\n and play.\""
  },
  {
   "id": 27,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、宇宙のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the Space rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the Space rules\n and play.\""
  },
  {
   "id": 28,
   "ja": "「おっ、ここにはないルールを\n　知っているみたいじゃん」{01}「よし、{0E:21}のルールと\n　まぜて勝負しようぜ」",
-  "en": "\"Oh, looks like you know rules\n we don't have here\"{01}\"All right, let's mix in the {0E:21} rules\n and play\""
+  "en": "\"Oh, looks like you know rules\n we don't have here.\"{01}\"All right, let's mix in the {0E:21} rules\n and play.\""
  },
  {
   "id": 29,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 60,
@@ -307,6 +307,6 @@
  {
   "id": 61,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト前になると\n　テストに必要な本は\n　奪い合いになるからね」",
-  "en": "\"Right before tests,\n everyone fights over the\n books you need for the test\""
+  "en": "\"Right before tests,\n everyone fights over the\n books you need for the test.\""
  },
  {
   "id": 1,
   "ja": "「今から、いくつか\n　目をつけとこうと思ってるんだ」",
-  "en": "\"So I'm planning to\n pick out a few now\""
+  "en": "\"So I'm planning to\n pick out a few now.\""
  },
  {
   "id": 2,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "「あたしたち、ゼル調査委員会です」",
-  "en": "\"We're the Zell Investigation Committee\""
+  "en": "\"We're the Zell Investigation Committee.\""
  },
  {
   "id": 4,
   "ja": "「調査委員でーす」",
-  "en": "\"Committee members, hiii\""
+  "en": "\"Committee members, hiii.\""
  },
  {
   "id": 5,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ゼル\n「ええっ！？{09:50}\n　えっ{09:50}……とー」",
-  "en": "Zell\n\"Whaaa!?{09:50}\n Uh{09:50}...lemme see\""
+  "en": "Zell\n\"Whaaa!?{09:50}\n Uh{09:50}...lemme see.\""
  },
  {
   "id": 9,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「ふーん？\n　ピンクぅ？\n　ま、いいけどー」",
-  "en": "\"Hmmm?\n Piiink?\n Well, whatever\""
+  "en": "\"Hmmm?\n Piiink?\n Well, whatever.\""
  },
  {
   "id": 13,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "「うんうん\n　肉しか食わないって顔してる」",
-  "en": "\"Uh-huh,\n you've got a meat-only kind of face\""
+  "en": "\"Uh-huh,\n you've got a meat-only kind of face.\""
  },
  {
   "id": 16,
   "ja": "「ゼルの家があるバラムの港って\n　魚がおいしいっていうもんね」",
-  "en": "\"They say the fish is really good\n at Balamb's port, where Zell's house is\""
+  "en": "\"They say the fish is really good\n at Balamb's port, where Zell's house is.\""
  },
  {
   "id": 17,
@@ -127,22 +127,22 @@
  {
   "id": 25,
   "ja": "キザなＳｅｅＤ\n「君がこの前紹介してくれた本\n　とっても面白かったよ」",
-  "en": "Suave SeeD\n\"That book you recommended the other day\n was really interesting\""
+  "en": "Suave SeeD\n\"That book you recommended the other day\n was really interesting.\""
  },
  {
   "id": 26,
   "ja": "「また紹介してくれないかな？\n　すぐ読み切っちゃうと思うけど」",
-  "en": "\"Could you recommend another?\n I'll probably finish it right away, though\""
+  "en": "\"Could you recommend another?\n I'll probably finish it right away, though.\""
  },
  {
   "id": 27,
   "ja": "三つ編みの図書委員\n「良かった、気に入ってくださったんですね。\n　私、その人にぴったりな本を探すのが\n　好きなんです」",
-  "en": "Braided Library Committee Member\n\"I'm glad, you liked it.\n I love finding the book\n that's just right for a person\""
+  "en": "Braided Library Committee Member\n\"I'm glad, you liked it.\n I love finding the book\n that's just right for a person.\""
  },
  {
   "id": 28,
   "ja": "「少しの間だけでもいい……\n　少しでも心に残るような本を\n　皆さんに読んでいただきたいのです」",
-  "en": "\"Even if just for a little while...\n I want everyone to read books\n that stay in their hearts, even a little\""
+  "en": "\"Even if just for a little while...\n I want everyone to read books\n that stay in their hearts, even a little.\""
  },
  {
   "id": 29,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "キザなＳｅｅＤ\n「あ、{09:30}ああ……{09:50}あれか……{09:50}\n　そうだね、そうさせてもらうよ」",
-  "en": "Suave SeeD\n\"Oh,{09:30} ah...{09:50}that...{09:50}\n Right, I'll do that\""
+  "en": "Suave SeeD\n\"Oh,{09:30} ah...{09:50}that...{09:50}\n Right, I'll do that.\""
  },
  {
   "id": 38,
@@ -337,27 +337,27 @@
  {
   "id": 67,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 68,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 69,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 70,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 71,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 72,
@@ -367,17 +367,17 @@
  {
   "id": 73,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 74,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 75,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  },
  {
   "id": 76,

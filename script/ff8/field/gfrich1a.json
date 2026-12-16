@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「主人たら、ツボがなくなったことで\n　取り乱しているんです」",
-  "en": "\"My husband's beside himself\n over the missing vase\""
+  "en": "\"My husband's beside himself\n over the missing vase.\""
  },
  {
   "id": 3,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "「変な音がすると思ったら\n　バラバラになってしまっていたの」",
-  "en": "\"I heard a strange noise,\n and it had fallen all to pieces\""
+  "en": "\"I heard a strange noise,\n and it had fallen all to pieces.\""
  },
  {
   "id": 8,
   "ja": "「なんて、寝相の悪い甲冑なのかしらね」",
-  "en": "\"What a restless sleeper that armor is\""
+  "en": "\"What a restless sleeper that armor is.\""
  },
  {
   "id": 9,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「仕方ない…{09:30}…{09:30}、集めてくっつけよう…{09:30}…{09:50}\n　他にもカケラがあったら渡してくれ」",
-  "en": "\"No helping it..{09:30}..{09:30}, I'll glue 'em together..{09:30}..{09:50}\n If you find any other pieces, give them to me\""
+  "en": "\"No helping it..{09:30}..{09:30}, I'll glue 'em together..{09:30}..{09:50}\n If you find any other pieces, give them to me.\""
  },
  {
   "id": 13,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「何個かは集めたようだが……\n　全部集まるのは、まだみたいだなぁ」",
-  "en": "\"Looks like you've gathered a few...\n but not all of them yet, it seems\""
+  "en": "\"Looks like you've gathered a few...\n but not all of them yet, it seems.\""
  },
  {
   "id": 15,
   "ja": "「うーん。　あとひとつだけ\n　ツボの破片が必要だな」",
-  "en": "\"Hmmm.  Just one more\n vase shard needed\""
+  "en": "\"Hmmm.  Just one more\n vase shard needed.\""
  },
  {
   "id": 16,
@@ -87,22 +87,22 @@
  {
   "id": 17,
   "ja": "「いやぁ、親切な若者たちだ。\n　これはお礼だよ。\n　君たちの旅に役立ててくれたまえ」",
-  "en": "\"Well, what kind young people.\n This is a reward.\n Put it to use on your journey\""
+  "en": "\"Well, what kind young people.\n This is a reward.\n Put it to use on your journey.\""
  },
  {
   "id": 18,
   "ja": "「見てくれたまえ、あの立派なツボを！\n　金に糸目はつけずに修復したのだ」",
-  "en": "\"Just look at that splendid vase!\n I spared no expense restoring it\""
+  "en": "\"Just look at that splendid vase!\n I spared no expense restoring it.\""
  },
  {
   "id": 19,
   "ja": "「お化けじゃなかったんだねぇ。\n　甲冑にもツボにも、子チョコボたちの\n　羽がついてたよ」",
-  "en": "\"It wasn't a ghost after all.\n There were baby chocobo feathers\n on both the armor and the vase\""
+  "en": "\"It wasn't a ghost after all.\n There were baby chocobo feathers\n on both the armor and the vase.\""
  },
  {
   "id": 20,
   "ja": "「お化け対策に取り寄せた\n　『ホーリーストーン』{09:50}\n　有効に使ってくれたまえ」",
-  "en": "\"I ordered this in against ghosts,\n a 'Holy Stone'{09:50}\n put it to good use\""
+  "en": "\"I ordered this in against ghosts,\n a 'Holy Stone'{09:50}\n put it to good use.\""
  },
  {
   "id": 21,
@@ -112,12 +112,12 @@
  {
   "id": 22,
   "ja": "{03:30}\n「やめろよ、キスティス」",
-  "en": "{03:30}\n\"Knock it off, Quistis\""
+  "en": "{03:30}\n\"Knock it off, Quistis.\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「ふざけるな、アーヴァイン」",
-  "en": "{03:30}\n\"Quit fooling around, Irvine\""
+  "en": "{03:30}\n\"Quit fooling around, Irvine.\""
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "ゼル\n「おいおい。\n　寒い冗談、やめてくれよ」",
-  "en": "Zell\n\"C'mon, c'mon.\n Cut out the lame jokes\""
+  "en": "Zell\n\"C'mon, c'mon.\n Cut out the lame jokes.\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "キスティス\n「アーヴァイ～ン！\n　そんな子供だましに驚かされないわよ」",
-  "en": "Quistis\n\"Irvi~ne!\n A kid's trick like that won't scare me\""
+  "en": "Quistis\n\"Irvi~ne!\n A kid's trick like that won't scare me.\""
  },
  {
   "id": 30,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "「カードに今、凝ってましてね」\nはい\nいいえ",
-  "en": "\"I'm really into cards right now\"\nYes\nNo"
+  "en": "\"I'm really into cards right now.\"\nYes\nNo"
  },
  {
   "id": 36,
@@ -307,27 +307,27 @@
  {
   "id": 61,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 62,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 63,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 64,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 65,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 66,
@@ -337,16 +337,16 @@
  {
   "id": 67,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 68,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 69,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

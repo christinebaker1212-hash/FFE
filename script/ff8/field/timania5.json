@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "{03:30}\n「見学希望です」",
-  "en": "{03:30}\n\"We'd like to look around\""
+  "en": "{03:30}\n\"We'd like to look around.\""
  },
  {
   "id": 3,
@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "{03:30}\n「べつに……なんとなく」",
-  "en": "{03:30}\n\"No reason... just because\""
+  "en": "{03:30}\n\"No reason... just because.\""
  },
  {
   "id": 5,
   "ja": "「わ～お！　それって人生の真理かもね～。\n　なんかいいじゃない、キミ～。\n　どうぞ、なんとな～く、うろついてちょ～だい」",
-  "en": "\"Wo~w!  That might be the truth of life~.\n I kinda like that, you~.\n Go on, wander around, just be~cause\""
+  "en": "\"Wo~w!  That might be the truth of life~.\n I kinda like that, you~.\n Go on, wander around, just be~cause.\""
  },
  {
   "id": 6,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "（バトルシリーズの古本か。\n　読んだのばっかりだな）",
-  "en": "(Used books from the Battle series.\n Read them all already)"
+  "en": "(Used books from the Battle series.\n Read them all already.)"
  },
  {
   "id": 12,

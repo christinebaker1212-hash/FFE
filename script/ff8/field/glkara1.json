@@ -22,22 +22,22 @@
  {
   "id": 4,
   "ja": "アーヴァイン\n「だ、ダメだ、すまない、撃てない。\n　僕、本番に弱いんだ」",
-  "en": "Irvine\n\"I-I can't, I'm sorry, I can't shoot.\n I choke when it counts\""
+  "en": "Irvine\n\"I-I can't, I'm sorry, I can't shoot.\n I choke when it counts.\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「ふざけたり、カッコつけたりして\n　なんとかしようとしたけどダメだった」",
-  "en": "Irvine\n\"I tried to get by fooling around\n and acting cool, but it was no good\""
+  "en": "Irvine\n\"I tried to get by fooling around\n and acting cool, but it was no good.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「いいから撃て」",
-  "en": "{03:30}\n\"Never mind, just shoot\""
+  "en": "{03:30}\n\"Never mind, just shoot.\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「僕の銃弾が魔女を倒すんだ。\n　歴史に残る大事件だ」{01}「この{0E:20}の、世界の未来を\n　変えてしまうような事件だ」",
-  "en": "Irvine\n\"My bullet takes down the Witch.\n A huge event that'll go down in history\"{01}\"An event that'll change the future\n of this {0E:20}, of the world\""
+  "en": "Irvine\n\"My bullet takes down the Witch.\n A huge event that'll go down in history.\"{01}\"An event that'll change the future\n of this {0E:20}, of the world.\""
  },
  {
   "id": 8,
@@ -57,22 +57,22 @@
  {
   "id": 11,
   "ja": "{03:30}\n「アーヴァイン・キニアス、おちつけ」",
-  "en": "{03:30}\n\"Irvine Kinneas, calm down\""
+  "en": "{03:30}\n\"Irvine Kinneas, calm down.\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「みんながおまえを待っている」",
-  "en": "{03:30}\n\"Everyone's waiting on you\""
+  "en": "{03:30}\n\"Everyone's waiting on you.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「はずしてもいいから撃て。\n　先のことは俺たちにまかせればいい」",
-  "en": "{03:30}\n\"It's okay if you miss, just shoot.\n Leave what comes after to us\""
+  "en": "{03:30}\n\"It's okay if you miss, just shoot.\n Leave what comes after to us.\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「ただの合図だと思えばいい。\n　俺たちに行動をおこさせるサインだ」",
-  "en": "{03:30}\n\"Think of it as just a signal.\n A sign that tells us to move\""
+  "en": "{03:30}\n\"Think of it as just a signal.\n A sign that tells us to move.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "（そうだ、アーヴァイン・キニアス）",
-  "en": "(That's right, Irvine Kinneas)"
+  "en": "(That's right, Irvine Kinneas.)"
  },
  {
   "id": 17,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "アーヴァイン\n「……ただのサイン」",
-  "en": "Irvine\n\"...Just a sign\""
+  "en": "Irvine\n\"...Just a sign.\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「……すまない」",
-  "en": "Irvine\n\"...I'm sorry\""
+  "en": "Irvine\n\"...I'm sorry.\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「気にするな、狙いは正確だった。\n　あとは俺にまかせればいい」{01}「俺は今から魔女に突っ込む。\n　アーヴァインと{03:34}も\n　念のため装備をしておけ」",
-  "en": "{03:30}\n\"Don't worry about it, your aim was true.\n Leave the rest to me\"{01}\"I'm charging the Witch now.\n Irvine, {03:34}, gear up too,\n just in case\""
+  "en": "{03:30}\n\"Don't worry about it, your aim was true.\n Leave the rest to me.\"{01}\"I'm charging the Witch now.\n Irvine, {03:34}, gear up too,\n just in case.\""
  },
  {
   "id": 21,

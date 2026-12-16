@@ -7,32 +7,32 @@
  {
   "id": 1,
   "ja": "ゼル\n「お！\n　いたいた」",
-  "en": "Zell\n\"Oh!\n There you are\""
+  "en": "Zell\n\"Oh!\n There you are.\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「まったく、どこ行ってたんだよ。\n　捜しちまったぜ」",
-  "en": "Zell\n\"Jeez, where'd you go?\n I was looking all over\""
+  "en": "Zell\n\"Jeez, where'd you go?\n I was looking all over.\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「オレたちはれてＳｅｅＤになったじゃねぇか。\n　んでもって、部屋がナント個室に\n　うつったってわけよ」",
-  "en": "Zell\n\"We're officially SeeD now, right.\n And so, our rooms got moved to,\n get this, private rooms\""
+  "en": "Zell\n\"We're officially SeeD now, right.\n And so, our rooms got moved to,\n get this, private rooms.\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「おまえの部屋は、いままでいたところの\n　ちょうど反対の場所だとさ」",
-  "en": "Zell\n\"Your room's right on the opposite\n side from where you were before\""
+  "en": "Zell\n\"Your room's right on the opposite\n side from where you were before.\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「それを伝えてくれって言われて\n　ずっと、捜してたわけ」",
-  "en": "Zell\n\"I was told to pass that on,\n so I've been looking all this time\""
+  "en": "Zell\n\"I was told to pass that on,\n so I've been looking all this time.\""
  },
  {
   "id": 6,
   "ja": "ガーデン教師\n「ここは、完全に制圧した。\n　他に回れ」",
-  "en": "Garden Faculty\n\"This place is fully secured.\n Move on elsewhere\""
+  "en": "Garden Faculty\n\"This place is fully secured.\n Move on elsewhere.\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:30}\n「もう、マスター派のふりはやめだ」",
-  "en": "{03:30}\n\"No more pretending to be Master's faction\""
+  "en": "{03:30}\n\"No more pretending to be Master's faction.\""
  },
  {
   "id": 10,
@@ -57,52 +57,52 @@
  {
   "id": 11,
   "ja": "「夕方のＳｅｅＤ試験さぁ\n　何人が合格するんだろうね」",
-  "en": "\"This evening's SeeD exam,\n wonder how many'll pass\""
+  "en": "\"This evening's SeeD exam,\n wonder how many'll pass.\""
  },
  {
   "id": 12,
   "ja": "「でも、あの筆記試験\n　難しかったなぁ」",
-  "en": "\"But that written test\n sure was hard\""
+  "en": "\"But that written test\n sure was hard.\""
  },
  {
   "id": 13,
   "ja": "「あぁ、そういえば\n　あなた、筆記まではいったのよね」",
-  "en": "\"Oh, come to think of it,\n you made it as far as the written, right\""
+  "en": "\"Oh, come to think of it,\n you made it as far as the written, right?\""
  },
  {
   "id": 14,
   "ja": "「私なんか、まだ単位\n　取り終えてないから」",
-  "en": "\"Me, I haven't even\n finished my credits yet\""
+  "en": "\"Me, I haven't even\n finished my credits yet.\""
  },
  {
   "id": 15,
   "ja": "「わたしも、まだまだ\n　たくさん残ってるよぉ」",
-  "en": "\"Me neither, I've still\n got lots left\""
+  "en": "\"Me neither, I've still\n got lots left.\""
  },
  {
   "id": 16,
   "ja": "「次は一緒に、受けたいよね」",
-  "en": "\"Next time I wanna take it together\""
+  "en": "\"Next time I wanna take it together.\""
  },
  {
   "id": 17,
   "ja": "「うん、じゃあ、次は\n　３人そろっての合格をめざしましょ」",
-  "en": "\"Yeah, then next time let's aim for\n all three of us passing together\""
+  "en": "\"Yeah, then next time let's aim for\n all three of us passing together.\""
  },
  {
   "id": 18,
   "ja": "「そういえば、もうすぐ\n　学園祭あるんだよね」",
-  "en": "\"Come to think of it, the\n Garden Festival's coming soon\""
+  "en": "\"Come to think of it, the\n Garden Festival's coming soon.\""
  },
  {
   "id": 19,
   "ja": "「そうそう\n　校庭で準備してるんだよね」",
-  "en": "\"Right, right,\n they're setting up in the schoolyard\""
+  "en": "\"Right, right,\n they're setting up in the schoolyard.\""
  },
  {
   "id": 20,
   "ja": "「去年より、大掛かりかもね」",
-  "en": "\"Might be bigger than last year\""
+  "en": "\"Might be bigger than last year.\""
  },
  {
   "id": 21,
@@ -112,12 +112,12 @@
  {
   "id": 22,
   "ja": "「なんか\n　こないだ転校してきた子らしいよ」",
-  "en": "\"Apparently it's some girl\n who just transferred in\""
+  "en": "\"Apparently it's some girl\n who just transferred in.\""
  },
  {
   "id": 23,
   "ja": "「へぇ、すごいね」",
-  "en": "\"Whoa, impressive\""
+  "en": "\"Whoa, impressive.\""
  },
  {
   "id": 24,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "「あっ、いや、深い意味が\n　あるわけじゃないんだけどね。\n　なんとなく、ただ聞いてみただけ」",
-  "en": "\"Oh, no, it doesn't mean\n anything deep.\n I just kinda felt like asking\""
+  "en": "\"Oh, no, it doesn't mean\n anything deep.\n I just kinda felt like asking.\""
  },
  {
   "id": 27,
@@ -147,17 +147,17 @@
  {
   "id": 29,
   "ja": "「ひ、ひど～い」",
-  "en": "\"Th-that's mea~n\""
+  "en": "\"Th-that's mea~n.\""
  },
  {
   "id": 30,
   "ja": "「う、うそよ、うそ。\n　冗談だって」",
-  "en": "\"J-just kidding, kidding.\n It's a joke\""
+  "en": "\"J-just kidding, kidding.\n It's a joke.\""
  },
  {
   "id": 31,
   "ja": "「そうね、大人になっても\n　ずっと、３人一緒にいれたらいいよね」",
-  "en": "\"Yeah, even when we're grown up, it'd\n be nice if the three of us stayed together\""
+  "en": "\"Yeah, even when we're grown up, it'd\n be nice if the three of us stayed together.\""
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "「私、悪くないもん」",
-  "en": "\"It's not my fault\""
+  "en": "\"It's not my fault.\""
  },
  {
   "id": 35,
@@ -182,17 +182,17 @@
  {
   "id": 36,
   "ja": "「プーッ、しらないよ～だ」",
-  "en": "\"Hmph, I don't kno~w\""
+  "en": "\"Hmph, I don't kno~w.\""
  },
  {
   "id": 37,
   "ja": "「おいおい、よせって」",
-  "en": "\"Hey, hey, cut it out\""
+  "en": "\"Hey, hey, cut it out.\""
  },
  {
   "id": 38,
   "ja": "「原因はなんなんだよ」",
-  "en": "\"What's this about, anyway\""
+  "en": "\"What's this about, anyway.\""
  },
  {
   "id": 39,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "「ケンカしてたじゃん」",
-  "en": "\"You were fighting\""
+  "en": "\"You were fighting.\""
  },
  {
   "id": 42,
@@ -217,12 +217,12 @@
  {
   "id": 43,
   "ja": "「ね～～」",
-  "en": "\"Ri~~ght\""
+  "en": "\"Ri~~ght.\""
  },
  {
   "id": 44,
   "ja": "「ふはぁ～～、やれやれ\n　ま、最初から心配してないけどね」",
-  "en": "\"Phew~~, good grief.\n Well, I wasn't worried from the start\""
+  "en": "\"Phew~~, good grief.\n Well, I wasn't worried from the start.\""
  },
  {
   "id": 45,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 78,
@@ -397,6 +397,6 @@
  {
   "id": 79,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

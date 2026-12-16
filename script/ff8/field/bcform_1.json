@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "駅員\n「実は、君も退屈なんでしょ？\n　でも、授業は抜け出しちゃダメだよ」",
-  "en": "Station Attendant\n\"Actually, you're bored too, right?\n But no skipping class, now\""
+  "en": "Station Attendant\n\"Actually, you're bored too, right?\n But no skipping class, now.\""
  },
  {
   "id": 5,
   "ja": "駅員\n「信号がかわり次第、発車です\n　乗るなら急いで下さい」",
-  "en": "Station Attendant\n\"We depart as soon as the signal changes.\n If you're boarding, please hurry\""
+  "en": "Station Attendant\n\"We depart as soon as the signal changes.\n If you're boarding, please hurry.\""
  },
  {
   "id": 6,
@@ -37,22 +37,22 @@
  {
   "id": 7,
   "ja": "「どうぞ、乗車してお待ち下さい」",
-  "en": "\"Please board and wait\""
+  "en": "\"Please board and wait.\""
  },
  {
   "id": 8,
   "ja": "「足元にお気をつけて。\n　道中のご無事をお祈りしています」",
-  "en": "\"Watch your step.\n I wish you a safe journey\""
+  "en": "\"Watch your step.\n I wish you a safe journey.\""
  },
  {
   "id": 9,
   "ja": "駅員\n「また退屈になりましたが\n　前よりはずっと退屈が好きになりました」",
-  "en": "Station Attendant\n\"It's gotten boring again,\n but I like boredom way more than before\""
+  "en": "Station Attendant\n\"It's gotten boring again,\n but I like boredom way more than before.\""
  },
  {
   "id": 10,
   "ja": "「もうあんな事件は、こりごりです」",
-  "en": "\"I've had enough of that kind of event\""
+  "en": "\"I've had enough of that kind of event.\""
  },
  {
   "id": 11,
@@ -77,17 +77,17 @@
  {
   "id": 15,
   "ja": "「ここにはバラムガーデンという\n　大きな学校があるそうだねぇ」",
-  "en": "\"I hear there's a big school\n here called Balamb Garden\""
+  "en": "\"I hear there's a big school\n here called Balamb Garden.\""
  },
  {
   "id": 16,
   "ja": "「その学校に入った子どもたちは\n　徹底した英才教育を受けるんだとか」",
-  "en": "\"They say children who enter that school\n get a thorough elite education\""
+  "en": "\"They say children who enter that school\n get a thorough elite education.\""
  },
  {
   "id": 17,
   "ja": "「わたしは元教師でね。\n　バラムガーデンの見学が一番\n　楽しみなんだよ」",
-  "en": "\"I'm a former teacher, you see.\n Touring Balamb Garden is what\n I'm looking forward to most\""
+  "en": "\"I'm a former teacher, you see.\n Touring Balamb Garden is what\n I'm looking forward to most.\""
  },
  {
   "id": 18,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "「わたしは、若い頃、{0E:20}に住んでいたんだ。\n　あの頃は、街には兵士たちがあふれていて\n　今とは違う活気があったなぁ」",
-  "en": "\"When I was young, I lived in {0E:20}.\n Back then the city overflowed with soldiers,\n and it had a different energy from today\""
+  "en": "\"When I was young, I lived in {0E:20}.\n Back then the city overflowed with soldiers,\n and it had a different energy from today.\""
  },
  {
   "id": 20,
   "ja": "「おっとっと、長話はヤメ。\n　そういう話は、また今度な」",
-  "en": "\"Whoops, enough of my rambling.\n Stories like that can wait till next time\""
+  "en": "\"Whoops, enough of my rambling.\n Stories like that can wait till next time.\""
  },
  {
   "id": 21,
@@ -112,57 +112,57 @@
  {
   "id": 22,
   "ja": "「私たち、落ち着いた観光地と聞いて\n　{0E:22}を選んだのだけれど……{09:50}\n　あらまぁ、イメージ通りの雰囲気だわ」",
-  "en": "\"We heard {0E:22} was a quiet\n tourist spot, so we chose it...{09:50}\n My, the mood is just as I pictured\""
+  "en": "\"We heard {0E:22} was a quiet\n tourist spot, so we chose it...{09:50}\n My, the mood is just as I pictured.\""
  },
  {
   "id": 23,
   "ja": "「ここの前は、{0E:24}に滞在していたの。\n　{0E:20}に占領されているわりには\n　明るい雰囲気だったわよ」",
-  "en": "\"Before this, we stayed in {0E:24}.\n For a place occupied by {0E:20},\n the mood there was bright\""
+  "en": "\"Before this, we stayed in {0E:24}.\n For a place occupied by {0E:20},\n the mood there was bright.\""
  },
  {
   "id": 24,
   "ja": "「カードやろう」\nはい\nいいえ",
-  "en": "\"Let's play cards\"\nYes\nNo"
+  "en": "\"Let's play cards.\"\nYes\nNo"
  },
  {
   "id": 25,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game.\""
  },
  {
   "id": 26,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game.\""
  },
  {
   "id": 27,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game.\""
  },
  {
   "id": 28,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game.\""
  },
  {
   "id": 29,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game.\""
  },
  {
   "id": 30,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game.\""
  },
  {
   "id": 31,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game.\""
  },
  {
   "id": 32,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game\""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game.\""
  },
  {
   "id": 33,
@@ -252,27 +252,27 @@
  {
   "id": 50,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 51,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 52,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 53,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 54,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 55,
@@ -282,16 +282,16 @@
  {
   "id": 56,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 57,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 58,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "『自爆装置作動。\n　１０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": "\"Self-destruct device activated.\n The base will explode in 10 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
+  "en": "\"Self-destruct device activated.\n The base will explode in 10 minutes.\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 1,
   "ja": "『自爆装置作動。\n　２０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": "\"Self-destruct device activated.\n The base will explode in 20 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
+  "en": "\"Self-destruct device activated.\n The base will explode in 20 minutes.\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 2,
   "ja": "『自爆装置作動。\n　３０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": "\"Self-destruct device activated.\n The base will explode in 30 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
+  "en": "\"Self-destruct device activated.\n The base will explode in 30 minutes.\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 3,
   "ja": "『自爆装置作動。\n　４０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": "\"Self-destruct device activated.\n The base will explode in 40 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
+  "en": "\"Self-destruct device activated.\n The base will explode in 40 minutes.\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 4,

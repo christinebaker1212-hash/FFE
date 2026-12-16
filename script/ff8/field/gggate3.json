@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「カードが５枚以上ないと\n　ゲームはできないよ」",
-  "en": "\"You can't play\n without at least 5 cards\""
+  "en": "\"You can't play\n without at least 5 cards.\""
  },
  {
   "id": 13,
@@ -152,61 +152,61 @@
  {
   "id": 30,
   "ja": "セルフィ\n「かなり雰囲気ちがうなあ」",
-  "en": "Selphie\n\"Feels way different here\""
+  "en": "Selphie\n\"Feels way different here.\""
  },
  {
   "id": 31,
   "ja": "ゼル\n「静かだな」",
-  "en": "Zell\n\"It's quiet\""
+  "en": "Zell\n\"It's quiet.\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「……いいところだ」",
-  "en": "{03:30}\n\"...Nice place\""
+  "en": "{03:30}\n\"...Nice place.\""
  },
  {
   "id": 33,
   "ja": "キスティス\n「ねえ、ここは私に任せてくれる？\n　何度か来てるから学園長も知ってるし」",
-  "en": "Quistis\n\"Say, will you leave this to me?\n I've been here before, I know the headmaster\""
+  "en": "Quistis\n\"Say, will you leave this to me?\n I've come before, so I know the headmaster.\""
  },
  {
   "id": 34,
   "ja": "キスティス\n「事情を説明してくるね」",
-  "en": "Quistis\n\"I'll go explain the situation\""
+  "en": "Quistis\n\"I'll go explain the situation.\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「{03:30}のとこのガーデンとも\n　また違うのね」",
-  "en": "{03:34}\n\"It's different again\n from {03:30}'s Garden\""
+  "en": "{03:34}\n\"It's different again\n from {03:30}'s Garden.\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「なんかシケたツラした奴ら\n　ばっかりだぜ」",
-  "en": "Zell\n\"Nothin' but guys\n with gloomy mugs\""
+  "en": "Zell\n\"Nothin' but guys\n with gloomy mugs.\""
  },
  {
   "id": 37,
   "ja": "セルフィ\n「{0E:25}や{0E:22}のガーデンとも\n　また雰囲気が違うね」",
-  "en": "Selphie\n\"The feel's different again from\n the {0E:25} and {0E:22} Gardens\""
+  "en": "Selphie\n\"The feel's different again from\n the {0E:25} and {0E:22} Gardens.\""
  },
  {
   "id": 38,
   "ja": "「この国の大使に魔女が任命されたのは\n　知ってるわね」{01}「その就任セレモニーが近いうちに\n　あるらしいわ」",
-  "en": "\"You know the Witch was appointed\n ambassador of this country, right\"{01}\"They say her inauguration ceremony\n is coming up soon\""
+  "en": "\"You know the Witch was appointed\n ambassador of this country, right?\"{01}\"They say her inauguration ceremony\n is coming up soon.\""
  },
  {
   "id": 39,
   "ja": "「歴史の中に現れては消えていった存在…\n　魔女……その力は密かに受け継がれてきて\n　いたのね」",
-  "en": "\"Appearing in history, then vanishing...\n The Witch... so her power was passed down\n in secret\""
+  "en": "\"Appearing in history, then vanishing...\n The Witch... so her power was passed down\n in secret.\""
  },
  {
   "id": 40,
   "ja": "「{0E:24}ＴＶ局の事件で\n　ガーデンの生徒が絡んでたって噂よ」",
-  "en": "\"Rumor is Garden students were involved\n in the {0E:24} TV station incident\""
+  "en": "\"Rumor is Garden students were involved\n in the {0E:24} TV station incident.\""
  },
  {
   "id": 41,
   "ja": "キスティス\n「さあ、集合よ。\n　行きましょう」",
-  "en": "Quistis\n\"Come on, time to assemble.\n Let's go\""
+  "en": "Quistis\n\"Come on, time to assemble.\n Let's go.\""
  }
 ]

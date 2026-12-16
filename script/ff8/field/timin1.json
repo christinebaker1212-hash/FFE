@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "「おぉそうか、そうか。\n　そこの蛇口から好きなだけ、飲むがええ」{01}「なぁに、水じゃからな。\n　遠慮せんでええんじゃよ」",
-  "en": "\"Oh, is that so, is that so.\n Drink all ye like from that tap there\"{01}\"Why, it's only water.\n No need to be shy\""
+  "en": "\"Oh, is that so, is that so.\n Drink all ye like from that tap there.\"{01}\"Why, it's only water.\n No need to be shy.\""
  },
  {
   "id": 3,
   "ja": "「飲み物が好きなんじゃろ？\n　そこの蛇口から好きなだけ、飲むがええ」{01}「なぁに、水じゃからな。\n　遠慮せんでええんじゃよ」",
-  "en": "\"Ye like drinks, don't ye?\n Drink all ye like from that tap there\"{01}\"Why, it's only water.\n No need to be shy\""
+  "en": "\"Ye like drinks, don't ye?\n Drink all ye like from that tap there.\"{01}\"Why, it's only water.\n No need to be shy.\""
  },
  {
   "id": 4,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "「地下から引いとる天然水なんじゃが\n　最初の頃だけ、体によぉー効くらしいんじゃ」{01}「わしゃ、もう飲み過ぎで、な～んも効果はないが\n　うまいから、ず～っと飲んでおるんじゃよ」",
-  "en": "\"It's natural water piped up from underground,\n and they say it does ye good, at first\"{01}\"I've drunk so much it does nothin' for me now,\n but it's tasty, so I keep on drinkin' it\""
+  "en": "\"It's natural water piped up from underground,\n and they say it does ye good, at first.\"{01}\"I've drunk so much it does nothin' for me now,\n but it's tasty, so I keep on drinkin' it.\""
  },
  {
   "id": 8,
   "ja": "「昔は『フクロウの涙』なんぞと名前つけて\n　旅の者なんぞに売りつけたこともあったのぉ～」{01}「……別にお金を催促しとるわけじゃないから\n　若いの、心配せんでええよ」",
-  "en": "\"Back in the day, we called it 'Owl's Tears'\n and sold it to travelers and such~\"{01}\"...Now, I ain't askin' for money,\n so don't ye fret, young'un\""
+  "en": "\"Back in the day, we called it 'Owl's Tears'\n and sold it to travelers and such~\"{01}\"...Now, I ain't askin' for money,\n so don't ye fret, young'un.\""
  },
  {
   "id": 9,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "「そこの扉、立て付けが悪いのよ～。\n　ちょっとガン！……ってすれば\n　簡単に開くわよ」",
-  "en": "\"That door doesn't fit right~.\n Just give it a little bang!...\n and it opens easy\""
+  "en": "\"That door doesn't fit right~.\n Just give it a little bang!...\n and it opens easy.\""
  },
  {
   "id": 15,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「自分だけのひろ～い部屋がほし～よ～。{09:30}\n　いつか一人暮らしをするのが、私の夢なの」",
-  "en": "\"I want a bi~g room all my o~wn.{09:30}\n Living alone someday, that's my dream\""
+  "en": "\"I want a bi~g room all my o~wn.{09:30}\n Living alone someday, that's my dream.\""
  },
  {
   "id": 25,
@@ -282,6 +282,6 @@
  {
   "id": 56,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

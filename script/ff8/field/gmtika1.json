@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "『カード確認、ロック解除』",
-  "en": "\"Card confirmed, lock released\""
+  "en": "\"Card confirmed, lock released.\""
  },
  {
   "id": 1,
   "ja": "『そのカードでは\n　ロック解除できません』",
-  "en": "\"That card cannot\n release the lock\""
+  "en": "\"That card cannot\n release the lock.\""
  },
  {
   "id": 2,
@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "キスティス\n「セルフィ、落ちつきなさい」",
-  "en": "Quistis\n\"Selphie, calm down\""
+  "en": "Quistis\n\"Selphie, calm down.\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「どうどうどう」",
-  "en": "Irvine\n\"Whoa, whoa, whoa\""
+  "en": "Irvine\n\"Whoa, whoa, whoa.\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「セルフィ、落ちついて」",
-  "en": "{03:34}\n\"Selphie, calm down\""
+  "en": "{03:34}\n\"Selphie, calm down.\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ゼル\n「ジャーン！」{01}「車ん中でゲットしたぜ。\n　使ってみろよ」",
-  "en": "Zell\n\"Ta-daa!\"{01}\"Got it in the car.\n Try usin' it\""
+  "en": "Zell\n\"Ta-daa!\"{01}\"Got it in the car.\n Try usin' it.\""
  },
  {
   "id": 12,

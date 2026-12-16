@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「こうやって一休みしている間にも\n　どっかしらでは戦争している」{01}「あんたたちを見ると思い出すよ。\n　あんたたちには、いい迷惑だろうけどな」",
-  "en": "\"Even while I'm taking a break like this,\n there's a war going on somewhere\"{01}\"Seeing you kids reminds me.\n Though I'm sure it's a nuisance for you\""
+  "en": "\"Even while I'm taking a break like this,\n there's a war going on somewhere.\"{01}\"Seeing you kids reminds me.\n Though I'm sure it's a nuisance for you.\""
  },
  {
   "id": 1,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「ディンさんに、顔を見せていけよ。\n　何も言うことが無くても\n　それだけで嬉しいことがあるもんだ」",
-  "en": "\"Go show your face to Mrs. Din.\n Even if you've got nothing to say,\n that alone can make someone happy\""
+  "en": "\"Go show your face to Mrs. Din.\n Even if you've got nothing to say,\n that alone can make someone happy.\""
  },
  {
   "id": 4,
@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "「こんな静かな日だ。\n　あいつがいたら台無しか。\n　はっはっは」",
-  "en": "\"On a quiet day like this,\n he'd ruin it if he were here.\n Hahaha\""
+  "en": "\"On a quiet day like this,\n he'd ruin it if he were here.\n Hahaha.\""
  },
  {
   "id": 6,
   "ja": "「巻き込まれてみて初めてわかる。\n　……身に染みてわかったよ」{01}「争いと平和\n　どちらも本当に\n　すぐ近くにあるのだとね」",
-  "en": "\"You don't get it till you're caught up in it.\n ...I learned it the hard way\"{01}\"Strife and peace,\n both of them really\n are close at hand\""
+  "en": "\"You don't get it till you're caught up in it.\n ...I learned it the hard way.\"{01}\"Strife and peace,\n both of them really\n are close at hand.\""
  },
  {
   "id": 7,
   "ja": "「おお、ゼル！\n　よく帰ってきたな」",
-  "en": "\"Oh, Zell!\n Good to have you back\""
+  "en": "\"Oh, Zell!\n Good to have you back.\""
  },
  {
   "id": 8,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "「ディンさんに顔をみせていけよ\n　何があろうと、おまえが帰るべきところは\n　あの家なんだからな」",
-  "en": "\"Go show your face to Mrs. Din.\n No matter what happens, the place you\n belong is that house\""
+  "en": "\"Go show your face to Mrs. Din.\n No matter what happens, the place you\n belong is that house.\""
  },
  {
   "id": 10,
   "ja": "「今、目の前をあの子が\n　台風のように通り過ぎていったぞ」",
-  "en": "\"Just now that kid went whizzing\n past me like a typhoon\""
+  "en": "\"Just now that kid went whizzing\n past me like a typhoon.\""
  },
  {
   "id": 11,
@@ -72,42 +72,42 @@
  {
   "id": 14,
   "ja": "「子供は、元気に越したことはない」",
-  "en": "\"Nothing beats a lively child\""
+  "en": "\"Nothing beats a lively child.\""
  },
  {
   "id": 15,
   "ja": "「ただ、元気過ぎて\n　ゼルのようになっても、困るけどなぁ」",
-  "en": "\"Though if he's too lively and\n turns out like Zell, that'd be trouble\""
+  "en": "\"Though if he's too lively and\n turns out like Zell, that'd be trouble.\""
  },
  {
   "id": 16,
   "ja": "チビ暴れん坊のママ\n「はぁ……」{01}「ディンさんの苦労が\n　少しだけわかるように\n　なってきましたわ」",
-  "en": "Little Rascal's Mom\n\"Sigh...\"{01}\"I'm starting to understand\n a little of what\n Mrs. Din went through\""
+  "en": "Little Rascal's Mom\n\"Sigh...\"{01}\"I'm starting to understand\n a little of what\n Mrs. Din went through.\""
  },
  {
   "id": 17,
   "ja": "「おお！\n　ディンさんくらいになれば\n　怖いものなしだろう」",
-  "en": "\"Oh!\n Someone like Mrs. Din\n must fear nothing at all\""
+  "en": "\"Oh!\n Someone like Mrs. Din\n must fear nothing at all.\""
  },
  {
   "id": 18,
   "ja": "チビ暴れん坊のママ\n「ああ、ゼル」",
-  "en": "Little Rascal's Mom\n\"Ah, Zell\""
+  "en": "Little Rascal's Mom\n\"Ah, Zell.\""
  },
  {
   "id": 19,
   "ja": "「あなたのお母さんには\n　本当に頭が下がるわ」",
-  "en": "\"I really take my hat off\n to your mother\""
+  "en": "\"I really take my hat off\n to your mother.\""
  },
  {
   "id": 20,
   "ja": "「顔ぐらい見せて行けよ、ゼル」",
-  "en": "\"At least go show your face, Zell\""
+  "en": "\"At least go show your face, Zell.\""
  },
  {
   "id": 21,
   "ja": "「いま、目の前をあの子が\n　台風のように通り過ぎていったぞ」",
-  "en": "\"Just now that kid went whizzing\n past me like a typhoon\""
+  "en": "\"Just now that kid went whizzing\n past me like a typhoon.\""
  },
  {
   "id": 22,
@@ -117,22 +117,22 @@
  {
   "id": 23,
   "ja": "「だがね、前と同じように\n　あの子が走り回っているのを見ると\n　安心するね」",
-  "en": "\"But you know, seeing that kid\n running around just like before\n puts me at ease\""
+  "en": "\"But you know, seeing that kid\n running around just like before\n puts me at ease.\""
  },
  {
   "id": 24,
   "ja": "チビ暴れん坊のママ\n「ええ、本当に。\n　本当に良かったと思います」",
-  "en": "Little Rascal's Mom\n\"Yes, truly.\n I really think it's wonderful\""
+  "en": "Little Rascal's Mom\n\"Yes, truly.\n I really think it's wonderful.\""
  },
  {
   "id": 25,
   "ja": "「あの子も、ゼルのような大物に\n　なってもらいたいね」",
-  "en": "\"I hope that kid turns out\n a big shot like Zell\""
+  "en": "\"I hope that kid turns out\n a big shot like Zell.\""
  },
  {
   "id": 26,
   "ja": "チビ暴れん坊のママ\n「だからと言って\n　あの子を甘やかすわけにはいかないわ」{01}「ディンさんのように\n　締める時には締めていかないとね」",
-  "en": "Little Rascal's Mom\n\"Even so,\n I can't go spoiling him\"{01}\"Like Mrs. Din, I've got to\n be strict when it's time to be strict\""
+  "en": "Little Rascal's Mom\n\"Even so,\n I can't go spoiling him.\"{01}\"Like Mrs. Din, I've got to\n be strict when it's time to be strict.\""
  },
  {
   "id": 27,
@@ -142,17 +142,17 @@
  {
   "id": 28,
   "ja": "チビ暴れん坊のママ\n「ああ、ゼル」",
-  "en": "Little Rascal's Mom\n\"Ah, Zell\""
+  "en": "Little Rascal's Mom\n\"Ah, Zell.\""
  },
  {
   "id": 29,
   "ja": "「あなたのお母さんには\n　本当に頭が下がるわ」",
-  "en": "\"I really take my hat off\n to your mother\""
+  "en": "\"I really take my hat off\n to your mother.\""
  },
  {
   "id": 30,
   "ja": "「顔ぐらい見せて行けよ、ゼル」",
-  "en": "\"At least go show your face, Zell\""
+  "en": "\"At least go show your face, Zell.\""
  },
  {
   "id": 31,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "チビ暴れん坊のママ「今日も、ディンさんに\n　お世話になっちゃったわ」{01}「ワンパク盛りのあの子を\n　預かってくれるのは\n　あの人くらいなの」",
-  "en": "Little Rascal's Mom\"Again today, Mrs. Din\n looked after him for me\"{01}\"She's about the only one who'll\n watch that little hellion\n for me\""
+  "en": "Little Rascal's Mom\"Again today, Mrs. Din\n looked after him for me\"{01}\"She's about the only one who'll\n watch that little hellion\n for me.\""
  },
  {
   "id": 33,
   "ja": "チビ暴れん坊のママ\n「あら、ガーデンの生徒さん？\n　お勉強、ご苦労さま」",
-  "en": "Little Rascal's Mom\n\"Oh, a Garden student?\n Keep up the good work studying\""
+  "en": "Little Rascal's Mom\n\"Oh, a Garden student?\n Keep up the good work studying.\""
  },
  {
   "id": 34,

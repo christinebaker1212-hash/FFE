@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "{03:30}\n「そうだ」",
-  "en": "{03:30}\n\"That's right\""
+  "en": "{03:30}\n\"That's right.\""
  },
  {
   "id": 2,
   "ja": "ルナゲート職員\n「じゃあ、こっちに来てくれ」",
-  "en": "Luna Gate Staff\n\"Then come this way\""
+  "en": "Luna Gate Staff\n\"Then come this way.\""
  },
  {
   "id": 3,
   "ja": "ルナゲート職員\n「距離的にはかなりあるけど\n　時間的にはほんの少しだ。\n　眠っている間につくからな」",
-  "en": "Luna Gate Staff\n\"It's quite far in distance,\n but just a moment in time.\n You'll arrive while you sleep\""
+  "en": "Luna Gate Staff\n\"It's quite far in distance,\n but just a moment in time.\n You'll arrive while you sleep.\""
  },
  {
   "id": 4,
@@ -27,22 +27,22 @@
  {
   "id": 5,
   "ja": "ルナゲート職員\n「そこへ行くまでのプロセスを\n　簡単に説明しておこうか」",
-  "en": "Luna Gate Staff\n\"Let me briefly explain the process\n of getting there\""
+  "en": "Luna Gate Staff\n\"Let me briefly explain the process\n of getting there.\""
  },
  {
   "id": 6,
   "ja": "「まず、君たちには最初に、\n　このパイプの中のカプセルに入ってもらい、\n　コールドスリープ処理をほどこす」",
-  "en": "\"First, we'll have you enter\n the capsules inside these pipes,\n and apply cold sleep treatment\""
+  "en": "\"First, we'll have you enter\n the capsules inside these pipes,\n and apply cold sleep treatment.\""
  },
  {
   "id": 7,
   "ja": "ルナゲート職員\n「処理が終われば、君たちの入ったカプセルは\n　射出機の中に自動的に装填される。\n　あとは発射するだけだ」",
-  "en": "Luna Gate Staff\n\"Once treatment's done, your capsules\n are loaded into the launcher automatically.\n Then it's just a matter of launching\""
+  "en": "Luna Gate Staff\n\"Once treatment's done, your capsules\n are loaded into the launcher automatically.\n Then it's just a matter of launching.\""
  },
  {
   "id": 8,
   "ja": "ルナゲート職員\n「目が覚めたら到着しているはずだ。\n　あとは向こうのスタッフに任せるといい。\n　……説明はこれだけだ」",
-  "en": "Luna Gate Staff\n\"When you wake, you should have arrived.\n Leave the rest to the staff over there.\n ...That's all there is to explain\""
+  "en": "Luna Gate Staff\n\"When you wake, you should have arrived.\n Leave the rest to the staff over there.\n ...That's all there is to explain.\""
  },
  {
   "id": 9,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "{03:30}\n「……心の準備が必要みたいだ」",
-  "en": "{03:30}\n\"...Seems I need to prepare myself\""
+  "en": "{03:30}\n\"...Seems I need to prepare myself.\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「……よろしくたのむ」",
-  "en": "{03:30}\n\"...Please take care of us\""
+  "en": "{03:30}\n\"...Please take care of us.\""
  },
  {
   "id": 12,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "{03:30}\n「……もう少し」",
-  "en": "{03:30}\n\"...A little longer\""
+  "en": "{03:30}\n\"...A little longer.\""
  },
  {
   "id": 14,
   "ja": "ルナゲート職員\n「じゃあ、\n　あんたと一緒に行く人を決めてくれ」{01}「例の女の子は\n　コールドスリープ処理をして装填済みだ。\n　行けるのはあんたとあと１人までだぞ」",
-  "en": "Luna Gate Staff\n\"Then decide who's\n going with you\"{01}\"The girl in question's been given\n cold sleep treatment and loaded.\n Only you and 1 more can go\""
+  "en": "Luna Gate Staff\n\"Then decide who's\n going with you.\"{01}\"The girl in question's been given\n cold sleep treatment and loaded.\n Only you and 1 more can go.\""
  },
  {
   "id": 15,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "キスティス\n「私もゼルが残ることには異論ないわ」",
-  "en": "Quistis\n\"I have no objection to Zell staying either\""
+  "en": "Quistis\n\"I have no objection to Zell staying either.\""
  },
  {
   "id": 23,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "{03:30}\n「わかった。\n　ゼルに任せよう」",
-  "en": "{03:30}\n\"All right.\n We'll leave it to Zell\""
+  "en": "{03:30}\n\"All right.\n We'll leave it to Zell.\""
  },
  {
   "id": 27,
@@ -152,12 +152,12 @@
  {
   "id": 30,
   "ja": "（……ママ先生は魔女なんだ。\n　それを忘れるなよ）",
-  "en": "(...Mama Teacher is a Witch.\n Don't forget that)"
+  "en": "(...Mama Teacher is a Witch.\n Don't forget that.)"
  },
  {
   "id": 31,
   "ja": "{03:30}\n「じゃあ、あと１人を決めるぞ」",
-  "en": "{03:30}\n\"Okay, let's decide on 1 more\""
+  "en": "{03:30}\n\"Okay, let's decide on 1 more.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "ルナゲート職員\n「じゃあ、行く人はこの中に入ってくれ」",
-  "en": "Luna Gate Staff\n\"Then whoever's going, get in here\""
+  "en": "Luna Gate Staff\n\"Then whoever's going, get in here.\""
  },
  {
   "id": 34,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "イデア\n「{03:30}、彼らを信じましょう」",
-  "en": "Edea\n\"{03:30}, let's trust them\""
+  "en": "Edea\n\"{03:30}, let's trust them.\""
  },
  {
   "id": 39,
@@ -217,11 +217,11 @@
  {
   "id": 43,
   "ja": "キスティス\n「{03:30}、きっとうまくいくわよ」",
-  "en": "Quistis\n\"{03:30}, I'm sure it'll go well\""
+  "en": "Quistis\n\"{03:30}, I'm sure it'll go well.\""
  },
  {
   "id": 44,
   "ja": "ルナゲート職員\n「さあ、中に入ってくれ」",
-  "en": "Luna Gate Staff\n\"Now, get inside\""
+  "en": "Luna Gate Staff\n\"Now, get inside.\""
  }
 ]

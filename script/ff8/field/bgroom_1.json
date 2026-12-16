@@ -2,32 +2,32 @@
  {
   "id": 0,
   "ja": "キスティス\n「おはよう、みんな」",
-  "en": "Quistis\n\"Good morning, everyone\""
+  "en": "Quistis\n\"Good morning, everyone.\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「まず、今日の予定からね」",
-  "en": "Quistis\n\"First, today's schedule\""
+  "en": "Quistis\n\"First, today's schedule.\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「昨日からウワサに\n　なってるみたいだけど……」{01}「ＳｅｅＤ選考の実地試験が\n　夕方からスタートします」",
-  "en": "Quistis\n\"It seems rumors have been going\n around since yesterday...\"{01}\"The field exam for SeeD selection\n starts this evening\""
+  "en": "Quistis\n\"It seems rumors have been going\n around since yesterday...\"{01}\"The field exam for SeeD selection\n starts this evening.\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「試験に参加しない人、先週の筆記試験で\n　失敗しちゃった人はここで自習」",
-  "en": "Quistis\n\"If you're not taking it, or failed last\n week's written test, self-study here\""
+  "en": "Quistis\n\"If you're not taking it, or failed last\n week's written test, self-study here.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「試験に参加する人は夕方まで自由時間」{01}「いつもの訓練以上に\n　念入りに準備しておくこと」",
-  "en": "Quistis\n\"Exam takers have free time until evening\"{01}\"Prepare even more carefully\n than in your usual training\""
+  "en": "Quistis\n\"Exam takers have free time until evening.\"{01}\"Prepare even more carefully\n than in your usual training.\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「１６時、ホールに集合。\n　各班のメンバーを発表します」",
-  "en": "Quistis\n\"At 16:00, assemble in the hall.\n I'll announce each squad's members\""
+  "en": "Quistis\n\"At 16:00, assemble in the hall.\n I'll announce each squad's members.\""
  },
  {
   "id": 6,
@@ -42,27 +42,27 @@
  {
   "id": 8,
   "ja": "キスティス\n「練習の時は\n　相手にケガをさせないように」{01}「以後、気をつけなさい」",
-  "en": "Quistis\n\"During practice,\n don't injure your opponent\"{01}\"Be careful from now on\""
+  "en": "Quistis\n\"During practice,\n don't injure your opponent.\"{01}\"Be careful from now on.\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「それじゃ、試験参加者とは\n　あとで会いましょう」",
-  "en": "Quistis\n\"Well then, exam participants,\n I'll see you later\""
+  "en": "Quistis\n\"Well then, exam participants,\n I'll see you later.\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「それから{03:30}。\n　話があるからここに来てちょうだい」",
-  "en": "Quistis\n\"And {03:30}.\n I need to talk to you, come here\""
+  "en": "Quistis\n\"And {03:30}.\n I need to talk to you, come here.\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「あなた、まだ、{06:25}【炎の洞窟】{06:27}に\n　行ってないわね」",
-  "en": "Quistis\n\"You still haven't been\n to the {06:25}[Fire Cavern]{06:27}, have you\""
+  "en": "Quistis\n\"You still haven't been\n to the {06:25}[Fire Cavern]{06:27}, have you.\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「あの課題をクリアしないと\n　今日のＳｅｅＤ試験には参加できないわよ」",
-  "en": "Quistis\n\"If you don't clear that assignment,\n you can't take today's SeeD exam\""
+  "en": "Quistis\n\"If you don't clear that assignment,\n you can't take today's SeeD exam.\""
  },
  {
   "id": 13,
@@ -82,17 +82,17 @@
  {
   "id": 16,
   "ja": "キスティス\n「それじゃあ、これから\n　いっしょに行くわよ」",
-  "en": "Quistis\n\"Well then,\n we'll go together now\""
+  "en": "Quistis\n\"Well then,\n we'll go together now.\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「自信がなかったら\n　{06:25}【学習用パネル】{06:27}で\n　復習してからでもＯＫよ」",
-  "en": "Quistis\n\"If you're not confident,\n it's OK to review on the\n {06:25}[Study Panel]{06:27} first\""
+  "en": "Quistis\n\"If you're not confident,\n it's OK to review on the\n {06:25}[Study Panel]{06:27} first.\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「私は{06:25}【正門】{06:27}で待ってるから\n　準備が出来たら来なさい」",
-  "en": "Quistis\n\"I'll wait at the {06:25}[Front Gate]{06:27},\n so come when you're ready\""
+  "en": "Quistis\n\"I'll wait at the {06:25}[Front Gate]{06:27},\n so come when you're ready.\""
  },
  {
   "id": 19,
@@ -102,22 +102,22 @@
  {
   "id": 20,
   "ja": "キスティス\n「{03:30}、どこに行くつもり？\n　話があるって言ったと思うけど」",
-  "en": "Quistis\n\"{03:30}, where do you think you're going?\n I believe I said I need to talk to you\""
+  "en": "Quistis\n\"{03:30}, where do you think you're going?\n I believe I said I need to talk to you.\""
  },
  {
   "id": 21,
   "ja": "「トゥリープ先生に\n　失礼のないようにね」",
-  "en": "\"Don't be rude\n to Instructor Trepe\""
+  "en": "\"Don't be rude\n to Instructor Trepe.\""
  },
  {
   "id": 22,
   "ja": "「先生と話すときくらい\n　ニコニコしろよ」",
-  "en": "\"At least smile when\n you talk to the instructor\""
+  "en": "\"At least smile when\n you talk to the instructor.\""
  },
  {
   "id": 23,
   "ja": "「トゥリープ様にお呼ばれなんて\n　光栄なことなんですからね」",
-  "en": "\"Being summoned by Lady Trepe\n is an honor, you know\""
+  "en": "\"Being summoned by Lady Trepe\n is an honor, you know.\""
  },
  {
   "id": 24,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "「トゥリープ様におケガがあったら\n　『トゥリープＦ・Ｃ』が許さないわよ」",
-  "en": "\"If Lady Trepe gets hurt,\n the 'Trepe F.C.' won't forgive you\""
+  "en": "\"If Lady Trepe gets hurt,\n the 'Trepe F.C.' won't forgive you.\""
  },
  {
   "id": 27,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "トゥリープＦＣ会員０２番\n「あなたちゃんとトゥリープ様守ってる？\n　私にはちゃんと分かってるんだからね！」{01}「あなたここまで{04:20}回戦闘不能になってるけど、\n　トゥリープ様は{04:21}回戦闘不能になってるわ」",
-  "en": "Trepe FC Member No. 02\n\"Are you protecting Lady Trepe properly?\n I know exactly how things stand!\"{01}\"So far you've been KO'd {04:20} times,\n but Lady Trepe's been KO'd {04:21} times\""
+  "en": "Trepe FC Member No. 02\n\"Are you protecting Lady Trepe properly?\n I know exactly how things stand!\"{01}\"So far you've been KO'd {04:20} times,\n but Lady Trepe's been KO'd {04:21} times.\""
  },
  {
   "id": 30,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "「あ、ついでにアンタのも教えてあげるね。\n　アンタは{04:23}体の敵を倒してるけど{09:30}…{09:30}…{09:30}…{09:30}\n　そんなこと私にはどうでもいいわ、別に」",
-  "en": "\"Oh, I'll tell you yours while I'm at it.\n You've defeated {04:23} enemies, but{09:30}...{09:30}...{09:30}...{09:30}\n I couldn't care less, really\""
+  "en": "\"Oh, I'll tell you yours while I'm at it.\n You've defeated {04:23} enemies, but{09:30}...{09:30}...{09:30}...{09:30}\n I couldn't care less, really.\""
  },
  {
   "id": 33,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "トゥリープＦＣ会員０２番\n「カード？　やってもいいよ」\n　する\n　しない",
-  "en": "Trepe FC Member No. 02\n\"Cards? Sure, I'll play\"\n  Play\n  Don't"
+  "en": "Trepe FC Member No. 02\n\"Cards? Sure, I'll play.\"\n  Play\n  Don't"
  },
  {
   "id": 63,
@@ -532,6 +532,6 @@
  {
   "id": 106,
   "ja": "トゥリープＦＣ会員０２番\n「あなた、ここのガーデンの人じゃないね」",
-  "en": "Trepe FC Member No. 02\n\"You're not from this Garden\""
+  "en": "Trepe FC Member No. 02\n\"You're not from this Garden.\""
  }
 ]

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「まかせとけっちゅーねん。\n　すぐに直したるでー」",
-  "en": "\"Leave it to us, I'm tellin' ya.\n We'll fix it up in no time\""
+  "en": "\"Leave it to us, I'm tellin' ya.\n We'll fix it up in no time.\""
  },
  {
   "id": 1,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "「俺らは、\n　トラビアガーデンの修理班や」",
-  "en": "\"We're\n Trabia Garden's repair crew\""
+  "en": "\"We're\n Trabia Garden's repair crew.\""
  },
  {
   "id": 4,
   "ja": "「各自、自分の得意分野を利用して\n　トラビア復興のための班を作ったんや」",
-  "en": "\"Everybody used what they're best at\n and made crews to rebuild Trabia\""
+  "en": "\"Everybody used what they're best at\n and made crews to rebuild Trabia.\""
  },
  {
   "id": 5,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "『……{09:50}\n　…{09:30}…{09:30}！！注意！！…{09:30}…{09:30}\n　個人データ……{09:58}バンク』",
-  "en": "\"...{09:50}\n ..{09:30}..{09:30}!!WARNING!!..{09:30}..{09:30}\n Personal Data...{09:58}Bank\""
+  "en": "\"...{09:50}\n ..{09:30}..{09:30}!!WARNING!!..{09:30}..{09:30}\n Personal Data...{09:58}Bank.\""
  },
  {
   "id": 11,
@@ -192,27 +192,27 @@
  {
   "id": 38,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 39,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 40,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 41,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 42,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 43,
@@ -222,16 +222,16 @@
  {
   "id": 44,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 45,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 46,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

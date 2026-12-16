@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "（……ラグナの国か）",
-  "en": "(...Laguna's country, huh)"
+  "en": "(...Laguna's country, huh?)"
  },
  {
   "id": 4,
   "ja": "{03:34}\n「カーウェイ大佐の家へ行くんでしょ？\n　０８番のバスに乗ればすぐよ」",
-  "en": "{03:34}\n\"You're going to Colonel Caraway's, right?\n Take the No. 08 bus and it's no time at all\""
+  "en": "{03:34}\n\"You're going to Colonel Caraway's, right?\n Take the No. 08 bus and it's no time at all.\""
  },
  {
   "id": 5,
@@ -32,17 +32,17 @@
  {
   "id": 6,
   "ja": "アーヴァイン\n「その通り。\n　くわしいねえ」",
-  "en": "Irvine\n\"That's right.\n You know your stuff\""
+  "en": "Irvine\n\"That's right.\n You know your stuff.\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「さすがにでっけえ街だな」",
-  "en": "Zell\n\"Now that's a big city\""
+  "en": "Zell\n\"Now that's a big city.\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「よく知ってるみたいだな」",
-  "en": "Zell\n\"Seems like you know it pretty well\""
+  "en": "Zell\n\"Seems like you know it pretty well.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "（……それもいいかもな。\n　ラグナが任務からもどってるかもしれない）",
-  "en": "(...Might not be bad.\n Laguna might be back from his mission)"
+  "en": "(...Might not be bad.\n Laguna might be back from his mission.)"
  },
  {
   "id": 12,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "{03:30}\n「大佐に早めに会っておこう」",
-  "en": "{03:30}\n\"Let's see the Colonel early\""
+  "en": "{03:30}\n\"Let's see the Colonel early.\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「はぁ……結構歩きそうね」",
-  "en": "Quistis\n\"Sigh... looks like a lot of walking\""
+  "en": "Quistis\n\"Sigh... looks like a lot of walking.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "{03:34}\n「私、{0E:20}人だもん」",
-  "en": "{03:34}\n\"I'm {0E:20}ian, that's why\""
+  "en": "{03:34}\n\"I'm {0E:20}ian, that's why.\""
  },
  {
   "id": 17,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "キスティス\n「いろいろ事情があるみたいね」",
-  "en": "Quistis\n\"Seems there's a story there\""
+  "en": "Quistis\n\"Seems there's a story there.\""
  },
  {
   "id": 19,
   "ja": "（……ここで話しはじめるなよな）",
-  "en": "(...Don't start talking about it here)"
+  "en": "(...Don't start talking about it here.)"
  },
  {
   "id": 20,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "キスティス\n「{03:30}、速やかに移動しましょう」",
-  "en": "Quistis\n\"{03:30}, let's move quickly\""
+  "en": "Quistis\n\"{03:30}, let's move quickly.\""
  },
  {
   "id": 25,
@@ -132,6 +132,6 @@
  {
   "id": 26,
   "ja": "{03:30}\n「俺たちは{0E:20}・ガーデンから\n　警備の応援に来たことになっている。\n　それを忘れるな」",
-  "en": "{03:30}\n\"Our cover is that we came from {0E:20} Garden\n as backup security.\n Don't forget that\""
+  "en": "{03:30}\n\"Our cover is that we came from {0E:20} Garden\n as backup security.\n Don't forget that.\""
  }
 ]

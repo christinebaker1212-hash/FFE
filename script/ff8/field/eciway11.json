@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "じいさん\n「ここは官邸がよく見える\n　街の中心じゃよ」",
-  "en": "Old Man\n\"This is the center of the city,\n where you can see the Palace well\""
+  "en": "Old Man\n\"This is the center of the city,\n where you can see the Palace well.\""
  },
  {
   "id": 2,
@@ -17,27 +17,27 @@
  {
   "id": 3,
   "ja": "「そうだな……」\n「歩いて来た」\n「ガーデンで来た」\n「飛空艇で来た」\n「関係無いだろ」",
-  "en": "\"Let's see...\"\n\"Walked here\"\n\"Came by Garden\"\n\"Came by airship\"\n\"None of your business\""
+  "en": "\"Let's see...\"\n\"Walked here.\"\n\"Came by Garden.\"\n\"Came by airship.\"\n\"None of your business.\""
  },
  {
   "id": 4,
   "ja": "ばあさん\n「歩いて？　もしかして\n　あの橋を？　線路を？」{01}「じゃぁ、Ｆ　Ｈ　にも、行った事があるのね」",
-  "en": "Old Woman\n\"Walked?  Could it be,\n over that bridge?  The tracks?\"{01}\"Then you've been to F H , too\""
+  "en": "Old Woman\n\"Walked?  Could it be,\n over that bridge?  The tracks?\"{01}\"Then you've been to F H , too.\""
  },
  {
   "id": 5,
   "ja": "ばあさん\n「飛空艇？{0E:21}製以外の飛空艇は\n　初めてだわ、みせてくださいな…{09:50}…{09:50}」{01}「うそなのね、だめよ…うそついちゃ」",
-  "en": "Old Woman\n\"An airship?  I've never seen one not made\n in {0E:21}, do show me...{09:50}...{09:50}\"{01}\"You're lying, aren't you... you mustn't lie\""
+  "en": "Old Woman\n\"An airship?  I've never seen one not made\n in {0E:21}, do show me...{09:50}...{09:50}\"{01}\"You're lying, aren't you... you mustn't lie.\""
  },
  {
   "id": 6,
   "ja": "ばあさん\n「ガーデン？\n　まぁ、{0E:21}の人が作ったと聞いてるわ。\n　みせてくださいな…{09:50}…{09:50}」{01}「うそなのね、だめよ…うそついちゃ」",
-  "en": "Old Woman\n\"Garden?\n Well, I've heard {0E:21} people made it.\n Do show me...{09:50}...{09:50}\"{01}\"You're lying, aren't you... you mustn't lie\""
+  "en": "Old Woman\n\"Garden?\n Well, I've heard {0E:21} people made it.\n Do show me...{09:50}...{09:50}\"{01}\"You're lying, aren't you... you mustn't lie.\""
  },
  {
   "id": 7,
   "ja": "じいさん\n「そうか……１７年以上前、そこへ\n　わしの友人が何人か行ってしまったんじゃ」{01}「元気だといいがな……」",
-  "en": "Old Man\n\"I see... over 17 years ago, a few of\n my friends went off there\"{01}\"I hope they're well...\""
+  "en": "Old Man\n\"I see... over 17 years ago, a few of\n my friends went off there.\"{01}\"I hope they're well...\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "じいさん\n「１７年前に消えたと思っていたものが\n　やってくるらしい……嫌な予感がする」",
-  "en": "Old Man\n\"Something we thought vanished 17 years ago\n is coming, it seems... I've a bad feeling\""
+  "en": "Old Man\n\"Something we thought vanished 17 years ago\n is coming, it seems... I've a bad feeling.\""
  },
  {
   "id": 10,

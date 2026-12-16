@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "キロス\n「さあ……{09:50}な」",
-  "en": "Kiros\n\"Who...{09:50}knows\""
+  "en": "Kiros\n\"Who...{09:50}knows.\""
  },
  {
   "id": 2,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "ラグナ\n「エスタ兵発見だぜ。\n　相変わらずシャレた軍服だねえ」",
-  "en": "Laguna\n\"Esta soldiers spotted.\n Snazzy uniforms as always, huh\""
+  "en": "Laguna\n\"Esta soldiers spotted.\n Snazzy uniforms as always, huh?\""
  },
  {
   "id": 6,
@@ -82,11 +82,11 @@
  {
   "id": 16,
   "ja": "ラグナ\n「お……？」{01}「ハシゴだ、ハシゴ。\n　下につながってるみたいだぜ」",
-  "en": "Laguna\n\"Oh...?\"{01}\"A ladder, a ladder.\n Looks like it leads down\""
+  "en": "Laguna\n\"Oh...?\"{01}\"A ladder, a ladder.\n Looks like it leads down.\""
  },
  {
   "id": 17,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

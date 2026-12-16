@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": "(This is no time to be riding it)"
+  "en": "(This is no time to be riding it.)"
  },
  {
   "id": 4,
   "ja": "「{06:25}【ショッピングモール】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n the {06:25}[Shopping Mall]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n the {06:25}[Shopping Mall]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 5,

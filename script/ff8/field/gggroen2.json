@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「この先は行っちゃいかん」",
-  "en": "\"You can't go past here\""
+  "en": "\"You can't go past here.\""
  },
  {
   "id": 5,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "アーヴァイン\n「この奥に魔女がいるはずだ」",
-  "en": "Irvine\n\"The Witch should be further in\""
+  "en": "Irvine\n\"The Witch should be further in.\""
  },
  {
   "id": 10,
@@ -57,17 +57,17 @@
  {
   "id": 11,
   "ja": "{03:30}\n「この先にいるのは『敵』だ。\n　『敵』の名前なんか忘れてしまえ」{01}「『敵』と自分の関係とか……\n　『敵』の事情とか考えるのはやめろ」",
-  "en": "{03:30}\n\"What's ahead is the 'enemy'.\n Forget the 'enemy's' name\"{01}\"How you're tied to the 'enemy'...\n the 'enemy's' situation, stop thinking about it\""
+  "en": "{03:30}\n\"What's ahead is the 'enemy'.\n Forget the 'enemy's' name.\"{01}\"How you're tied to the 'enemy'...\n the 'enemy's' situation, stop thinking of it.\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「そういうこと考えながら戦えるほど\n　……少なくとも俺は強くない」",
-  "en": "{03:30}\n\"I'm not strong enough to fight while\n thinking about that... at least I'm not\""
+  "en": "{03:30}\n\"I'm not strong enough to fight while\n thinking about that... at least I'm not.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「『敵』は戦うことを選んだから\n　俺たちの『敵』になった」{01}「俺たちも戦うことを選んだ。\n　選択肢は多くなかった。\n　いや……多くなかったと思いたい」",
-  "en": "{03:30}\n\"The 'enemy' chose to fight,\n so they became our 'enemy'\"{01}\"We chose to fight too.\n We didn't have many options.\n No... I want to believe we didn't\""
+  "en": "{03:30}\n\"The 'enemy' chose to fight,\n so they became our 'enemy'\"{01}\"We chose to fight too.\n We didn't have many options.\n No... I want to believe we didn't.\""
  },
  {
   "id": 14,
@@ -82,16 +82,16 @@
  {
   "id": 16,
   "ja": "{03:34}\n「聞きたい」{01}「{03:30}が考えてること\n　知りたいもの」",
-  "en": "{03:34}\n\"I want to hear it\"{01}\"I want to know\n what {03:30}'s thinking\""
+  "en": "{03:34}\n\"I want to hear it.\"{01}\"I want to know\n what {03:30}'s thinking.\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「終わってからにしよう。\n　聞きたかったら……生き残れ」",
-  "en": "{03:30}\n\"Let's save it for after.\n If you want to hear it... survive\""
+  "en": "{03:30}\n\"Let's save it for after.\n If you want to hear it... survive.\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「行こう」",
-  "en": "{03:30}\n\"Let's go\""
+  "en": "{03:30}\n\"Let's go.\""
  }
 ]

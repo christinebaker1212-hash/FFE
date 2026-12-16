@@ -17,27 +17,27 @@
  {
   "id": 3,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": "(This is no time to be riding it)"
+  "en": "(This is no time to be riding it.)"
  },
  {
   "id": 4,
   "ja": "「バスが到着するまで\n　お待ちください」",
-  "en": "\"Please wait until\n the bus arrives\""
+  "en": "\"Please wait until\n the bus arrives.\""
  },
  {
   "id": 5,
   "ja": "「{06:25}【カーウェイ邸前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n {06:25}[Caraway Mansion]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n {06:25}[Caraway Mansion]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 6,
   "ja": "「{06:25}【デリングシティ駅前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n {06:25}[Deling City Station]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n {06:25}[Deling City Station]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 7,
   "ja": "「{06:25}【ショッピングモール】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n the {06:25}[Shopping Mall]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n the {06:25}[Shopping Mall]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 8,
@@ -62,37 +62,37 @@
  {
   "id": 12,
   "ja": "カーウェイ大佐\n「セレモニーの最中に、君たちは２チームに\n　別れ、それぞれ指定位置に移動する」",
-  "en": "Colonel Caraway\n\"During the ceremony, you'll split into 2 teams\n and each move to a designated position\""
+  "en": "Colonel Caraway\n\"During the ceremony, you'll split into 2 teams\n and each move to a designated position.\""
  },
  {
   "id": 13,
   "ja": "カーウェイ大佐\n「{06:22}【凱旋門チーム】{06:27}は素早く凱旋門に\n　潜入して待機だ。場所は後で説明する」",
-  "en": "Colonel Caraway\n\"The {06:22}[Arch Team]{06:27} quickly infiltrates\n the arch and waits. I'll explain where later\""
+  "en": "Colonel Caraway\n\"The {06:22}[Arch Team]{06:27} quickly infiltrates\n the arch and waits. I'll explain where later.\""
  },
  {
   "id": 14,
   "ja": "カーウェイ大佐\n「{06:25}【狙撃チーム】{06:27}は大統領官邸の\n　正門前でセレモニー終了まで待機」",
-  "en": "Colonel Caraway\n\"The {06:25}[Sniper Team]{06:27} waits at the main\n gate of the Residence till the ceremony ends\""
+  "en": "Colonel Caraway\n\"The {06:25}[Sniper Team]{06:27} waits at the main\n gate of the Residence till the ceremony ends.\""
  },
  {
   "id": 15,
   "ja": "カーウェイ大佐\n「つまり今まさに私が立っているこの位置だ。\n　{06:25}【狙撃チーム】{06:27}はここで待機だ」",
-  "en": "Colonel Caraway\n\"That is, right where I'm standing now.\n The {06:25}[Sniper Team]{06:27} stands by here\""
+  "en": "Colonel Caraway\n\"That is, right where I'm standing now.\n The {06:25}[Sniper Team]{06:27} stands by here.\""
  },
  {
   "id": 16,
   "ja": "（{06:25}【狙撃チーム】{06:27}と{06:22}【凱旋門チーム】{06:27}。\n　５人を２チームに分けるんだな）",
-  "en": "(The {06:25}[Sniper Team]{06:27} and the {06:22}[Arch Team]{06:27}.\n So the 5 of us split into 2 teams)"
+  "en": "(The {06:25}[Sniper Team]{06:27} and the {06:22}[Arch Team]{06:27}.\n So the 5 of us split into 2 teams.)"
  },
  {
   "id": 17,
   "ja": "カーウェイ大佐\n「魔女はパレードカーにのって\n　この門からスタートする」",
-  "en": "Colonel Caraway\n\"The Witch rides the parade car\n and starts from this gate\""
+  "en": "Colonel Caraway\n\"The Witch rides the parade car\n and starts from this gate.\""
  },
  {
   "id": 18,
   "ja": "カーウェイ大佐\n「パレードカーは門を出たあと\n　左のほうへ向けて動いていく」",
-  "en": "Colonel Caraway\n\"After leaving the gate, the parade car\n heads off toward the left\""
+  "en": "Colonel Caraway\n\"After leaving the gate, the parade car\n heads off toward the left.\""
  },
  {
   "id": 19,
@@ -102,17 +102,17 @@
  {
   "id": 20,
   "ja": "「こっちの方へ移動する」",
-  "en": "\"It moves this way\""
+  "en": "\"It moves this way.\""
  },
  {
   "id": 21,
   "ja": "カーウェイ大佐\n「パレードはデリングシティ外周を回る\n　環状道路をぐるりと一周して再び\n　この広場に戻ってくる」",
-  "en": "Colonel Caraway\n\"The parade goes all the way around the road\n ringing the outskirts of Deling City\n and comes back to this plaza\""
+  "en": "Colonel Caraway\n\"The parade goes all the way around the road\n ringing the outskirts of Deling City\n and comes back to this plaza.\""
  },
  {
   "id": 22,
   "ja": "カーウェイ大佐\n「つまりこっちから再びパレードの\n　隊列が現れる」",
-  "en": "Colonel Caraway\n\"In other words, the parade procession\n reappears from this direction\""
+  "en": "Colonel Caraway\n\"In other words, the parade procession\n reappears from this direction.\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「こっちへいくわけだ」",
-  "en": "\"and goes this way\""
+  "en": "\"and goes this way.\""
  },
  {
   "id": 25,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "{0E:20}兵\n「ここも現在は首都としての機能は\n　停止している状態だ」{01}「本拠地を移したイデア様はこれから\n　よりアクティブに行動なさるつもりだ。\n　それには移動手段が必要だが……」",
-  "en": "{0E:20} Soldier\n\"This place no longer functions\n as the capital, either\"{01}\"Lady Edea, having moved her base, intends\n to act more actively from now on.\n For that, she needs transportation...\""
+  "en": "{0E:20} Soldier\n\"This place no longer functions\n as the capital, either.\"{01}\"Lady Edea, having moved her base, intends\n to act more actively from now on.\n For that, she needs transportation...\""
  },
  {
   "id": 27,
   "ja": "{0E:20}兵\n「我が軍は騎士サイファーの指示のもと\n　ある遺跡調査に乗り出している。\n　その先は秘密だ」",
-  "en": "{0E:20} Soldier\n\"Under the Knight Seifer's direction,\n our army is surveying certain ruins.\n Beyond that is classified\""
+  "en": "{0E:20} Soldier\n\"Under the Knight Seifer's direction,\n our army is surveying certain ruins.\n Beyond that is classified.\""
  },
  {
   "id": 28,

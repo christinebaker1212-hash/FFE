@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "サイファー\n「おいおいおい、頼むぜ風紀委員」",
-  "en": "Seifer\n\"Hey hey hey, c'mon, Disciplinary Committee\""
+  "en": "Seifer\n\"Hey hey hey, c'mon, Disciplinary Committee.\""
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "サイファー\n「わけわからねえのはこっちだぜ。\n　仲間だと思ってたのによ」",
-  "en": "Seifer\n\"I'm the one who doesn't get it.\n And I thought we were friends\""
+  "en": "Seifer\n\"I'm the one who doesn't get it.\n And I thought we were friends.\""
  },
  {
   "id": 4,
@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "風神\n「仲間だよ。\n　いつまでも仲間だよ」",
-  "en": "Fujin\n\"We are friends.\n We'll always be friends\""
+  "en": "Fujin\n\"We are friends.\n We'll always be friends.\""
  },
  {
   "id": 6,
   "ja": "風神\n「仲間だから、あんたの力になりたいよ」{01}「それであんたの夢がかなうなら\n　なんだってしてやりたいよ」",
-  "en": "Fujin\n\"Because we're friends, I want to help you\"{01}\"If it would make your dream come true,\n I'd do anything for you\""
+  "en": "Fujin\n\"Because we're friends, I want to help you.\"{01}\"If it would make your dream come true,\n I'd do anything for you.\""
  },
  {
   "id": 7,
   "ja": "風神\n「でもね！\n　サイファー、あんた、操られてるだけだ」{01}「もう、自分の夢もなんも無くして\n　へんなものの言いなりになってるだけだ」",
-  "en": "Fujin\n\"But!\n Seifer, you're just being manipulated\"{01}\"You've lost your dream and everything,\n you're just doing what some weird thing says\""
+  "en": "Fujin\n\"But!\n Seifer, you're just being manipulated.\"{01}\"You've lost your dream and everything,\n you're just doing what some weird thing says.\""
  },
  {
   "id": 8,

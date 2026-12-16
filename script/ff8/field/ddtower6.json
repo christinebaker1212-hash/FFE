@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "「遺跡発掘場{06:25}【大海のよどみ】{06:27}への扉を開けるには\n　予備蒸気圧{06:23}『４』{06:27}が必要です」",
-  "en": "\"To open the door to dig site {06:25}[Still Deep Sea]{06:27},\n reserve steam pressure {06:23}'4'{06:27} is required\""
+  "en": "\"To open the door to dig site {06:25}[Still Deep Sea]{06:27},\n reserve steam pressure {06:23}'4'{06:27} is required.\""
  },
  {
   "id": 2,
   "ja": "「申し訳ありません。　蒸気圧不足です。\n　第１階層にて予備蒸気圧リセットを行なって下さい」",
-  "en": "\"We apologize.  Insufficient steam pressure.\n Please reset reserve pressure on Level 1\""
+  "en": "\"We apologize.  Insufficient steam pressure.\n Please reset reserve pressure on Level 1.\""
  },
  {
   "id": 3,
@@ -107,17 +107,17 @@
  {
   "id": 21,
   "ja": "ゼル\n「ちょっと待てよ。このタイプの機械ならオレに任せてくれ。\n　ここまで来て壊れて扉開かねーなんて最悪だろ？」\n　（おまえにまかせるのもな……）\n　（そうだな……ゼルは機械には強かったっけ）",
-  "en": "Zell\n\"Hold on. This type of machine, leave it to me.\n Busted door after all this? That'd suck\"\n  (Leaving it to you, though...)\n  (Right... Zell's good with machines, isn't he)"
+  "en": "Zell\n\"Hold on. This type of machine, leave it to me.\n Busted door after all this? That'd suck.\"\n  (Leaving it to you, though...)\n  (Right... Zell's good with machines, isn't he)"
  },
  {
   "id": 22,
   "ja": "{03:30}\n「そうだな……たのむ」",
-  "en": "{03:30}\n\"Right... go ahead\""
+  "en": "{03:30}\n\"Right... go ahead.\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「……いいから、このまま行こう」",
-  "en": "{03:30}\n\"...Never mind, let's just go on\""
+  "en": "{03:30}\n\"...Never mind, let's just go on.\""
  },
  {
   "id": 24,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "ゼル\n「わかってるって……ちょっと休憩だって」",
-  "en": "Zell\n\"I know, I know... I'm just takin' a break\""
+  "en": "Zell\n\"I know, I know... I'm just takin' a break.\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「おい……へんなところから蒸気出てるぞ」",
-  "en": "{03:30}\n\"Hey... steam's coming out of a weird spot\""
+  "en": "{03:30}\n\"Hey... steam's coming out of a weird spot.\""
  },
  {
   "id": 31,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "ゼル\n「ああこれだ！これに決まってる……よな」",
-  "en": "Zell\n\"Ah, this is it! Gotta be this one... right\""
+  "en": "Zell\n\"Ah, this is it! Gotta be this one... right.\""
  },
  {
   "id": 33,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "ゼル\n「……この手だけは使いたくなかった……が」",
-  "en": "Zell\n\"...The one trick I didn't wanna use... but\""
+  "en": "Zell\n\"...The one trick I didn't wanna use... but.\""
  },
  {
   "id": 35,
@@ -202,11 +202,11 @@
  {
   "id": 40,
   "ja": "「発掘作業再開……担当者以外に退避警告」",
-  "en": "\"Digging resumes... non-staff, evacuate\""
+  "en": "\"Digging resumes... non-staff, evacuate.\""
  },
  {
   "id": 41,
   "ja": "「退避警告発令中」",
-  "en": "\"Evacuation warning in effect\""
+  "en": "\"Evacuation warning in effect.\""
  }
 ]

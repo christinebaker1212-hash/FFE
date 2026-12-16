@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "町の男\n「はぁはぁ…、ここまで頑張ったのだから\n　あきらめるわけにはいかないよー」",
-  "en": "Townsman\n\"Huff huff..., I've come this far,\n I can't give up now\""
+  "en": "Townsman\n\"Huff huff..., I've come this far,\n I can't give up now.\""
  },
  {
   "id": 2,
@@ -27,42 +27,42 @@
  {
   "id": 5,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Balamb rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Balamb rules\n with ours and play a game.\""
  },
  {
   "id": 6,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Galbadia rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Galbadia rules\n with ours and play a game.\""
  },
  {
   "id": 7,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Trabia rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Trabia rules\n with ours and play a game.\""
  },
  {
   "id": 8,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Centra rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Centra rules\n with ours and play a game.\""
  },
  {
   "id": 9,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Dollet rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Dollet rules\n with ours and play a game.\""
  },
  {
   "id": 10,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the F.H. rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the F.H. rules\n with ours and play a game.\""
  },
  {
   "id": 11,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Space rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Space rules\n with ours and play a game.\""
  },
  {
   "id": 12,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているみたいだね」\n「こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region\"\n\"Let's mix in the Esta rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, looks like you know rules\n not found in this region.\"\n\"Let's mix in the Esta rules\n with ours and play a game.\""
  },
  {
   "id": 13,
@@ -152,22 +152,22 @@
  {
   "id": 30,
   "ja": "町の子供\n「やったー！！！{09:60}\n　最近連勝してるからカードが持ちきれないよ」",
-  "en": "Town Kid\n\"Yaaay!!!{09:60}\n I'm on a streak, I can't hold all my cards\""
+  "en": "Town Kid\n\"Yaaay!!!{09:60}\n I'm on a streak, I can't hold all my cards.\""
  },
  {
   "id": 31,
   "ja": "町の子供\n「僕はよくここにいるから、また勝負しようね」",
-  "en": "Town Kid\n\"I'm here a lot, so let's play again\""
+  "en": "Town Kid\n\"I'm here a lot, so let's play again.\""
  },
  {
   "id": 32,
   "ja": "町の子供\n「ひきわけだね」",
-  "en": "Town Kid\n\"It's a draw\""
+  "en": "Town Kid\n\"It's a draw.\""
  },
  {
   "id": 33,
   "ja": "町の子供\n「あれれ？　{09:60}次は負けないぞ」",
-  "en": "Town Kid\n\"Huh?{09:60} I won't lose next time\""
+  "en": "Town Kid\n\"Huh?{09:60} I won't lose next time.\""
  },
  {
   "id": 34,
@@ -177,12 +177,12 @@
  {
   "id": 35,
   "ja": "町の子供\n「僕はよくここにいるから、次は勝負しようね」",
-  "en": "Town Kid\n\"I'm here a lot, so let's play next time\""
+  "en": "Town Kid\n\"I'm here a lot, so let's play next time.\""
  },
  {
   "id": 36,
   "ja": "町の女の子\n「こんにちは。\n　いい天気ですね」",
-  "en": "Town Girl\n\"Hello.\n Nice weather, isn't it\""
+  "en": "Town Girl\n\"Hello.\n Nice weather, isn't it?\""
  },
  {
   "id": 37,

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「遅いなぁ～？\n　いつものお店は、つぶれたから」{01}「パブの前で待ち合わせにしようって\n　あれだけ言ったのに……」",
-  "en": "\"He's late~?\n Our usual place went out of business\"{01}\"so I told him over and over\n to meet in front of the pub...\""
+  "en": "\"He's late~?\n Our usual place went out of business.\"{01}\"so I told him over and over\n to meet in front of the pub...\""
  },
  {
   "id": 1,
@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "「待たせたね……\n　マイハニ～」",
-  "en": "\"Sorry to keep you waiting...\n my hone~y\""
+  "en": "\"Sorry to keep you waiting...\n my hone~y.\""
  },
  {
   "id": 4,
   "ja": "「ぜんぜん待ってないわよ……\n　マイダ～リン」",
-  "en": "\"I didn't wait at all...\n my da~rling\""
+  "en": "\"I didn't wait at all...\n my da~rling.\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「……ん？\n　白い骨がある」",
-  "en": "{03:30}\n\"...Hm?\n There's a white bone\""
+  "en": "{03:30}\n\"...Hm?\n There's a white bone.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「その下にも……何かありそうだ」\n気になる\n気にならない",
-  "en": "{03:30}\n\"Looks like there's something under it, too\"\nCurious\nNot curious"
+  "en": "{03:30}\n\"Looks like there's something under it, too.\"\nCurious\nNot curious"
  },
  {
   "id": 7,

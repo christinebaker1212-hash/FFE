@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「下層稼動によりオーバーフロー状態です。\n　予備蒸気圧の補充はできません」",
-  "en": "\"Overflow state due to lower-level operation.\n Reserve steam pressure can't be replenished\""
+  "en": "\"Overflow state due to lower-level operation.\n Reserve steam pressure can't be refilled.\""
  },
  {
   "id": 1,

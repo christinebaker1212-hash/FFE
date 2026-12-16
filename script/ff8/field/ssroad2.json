@@ -17,27 +17,27 @@
  {
   "id": 3,
   "ja": "クルー\n「危険なものはなくしたり\n　遠ざけたりしただけじゃ駄目なの」{01}「自分の管理下において制御することが\n　わたしたちの安心につながる。\n　それが{0E:21}の考え方よ」",
-  "en": "Crew\n\"It's not enough to just get rid of\n dangerous things or keep them away\"{01}\"Keeping them under our own control\n is what gives us peace of mind.\n That's how {0E:21} thinks\""
+  "en": "Crew\n\"It's not enough to just get rid of\n dangerous things or keep them away.\"{01}\"Keeping them under our own control\n is what gives us peace of mind.\n That's how {0E:21} thinks.\""
  },
  {
   "id": 4,
   "ja": "研究員\n「そもそもこのルナサイドベースは\n　魔女アデルを監視するために建設\n　されたの」{01}「アデルはパッキングされ月と地球の\n　力がつりあうこの場所に\n　封印されているわ」",
-  "en": "Researcher\n\"This Lunarside Base was originally\n built to keep watch on\n Witch Adel\"{01}\"Adel is packed and sealed here,\n where the forces of the moon\n and the planet balance out\""
+  "en": "Researcher\n\"This Lunarside Base was originally\n built to keep watch on\n Witch Adel.\"{01}\"Adel is packed and sealed here,\n where the forces of the moon\n and the planet balance out.\""
  },
  {
   "id": 5,
   "ja": "クルー\n「{0E:21}のパッキング技術は完璧さ」{01}「パッキングされたアデルは自分の力を\n　封じ込められているのと同時に\n　外からのジャンクションをも受け付けない」",
-  "en": "Crew\n\"{0E:21}'s packing technology is perfect\"{01}\"Packed up, Adel has her own power\n sealed away, and at the same time\n can't accept Junction from outside either\""
+  "en": "Crew\n\"{0E:21}'s packing technology is perfect.\"{01}\"Packed up, Adel has her own power\n sealed away, and at the same time\n can't accept Junction from outside either.\""
  },
  {
   "id": 6,
   "ja": "クルー\n「われわれは６ヶ月交代で\n　このルナサイドベースに滞在している」{01}「一時もあのセメタリーから\n　目を離してはならない」{01}「あのアデルが復活したらまた{0E:21}は\n　１７年前の恐怖の国に逆戻りだからな」",
-  "en": "Crew\n\"We serve on this Lunarside Base\n in 6-month rotations\"{01}\"We must never take our eyes\n off that Cemetery for a moment\"{01}\"If Adel revived, {0E:21} would go right back\n to the land of terror it was 17 years ago\""
+  "en": "Crew\n\"We serve on this Lunarside Base\n in 6-month rotations.\"{01}\"We must never take our eyes\n off that Cemetery for a moment.\"{01}\"If Adel revived, {0E:21} would go right back\n to the land of terror it was 17 years ago.\""
  },
  {
   "id": 7,
   "ja": "エルオーネ\n「制御室にはまだいってないでしょ？」{01}「来てきて。\n　おっきな月が見られるから」",
-  "en": "Ellone\n\"Haven't seen the control room yet, right?\"{01}\"Come on, come on.\n You can see a great big moon\""
+  "en": "Ellone\n\"Haven't seen the control room yet, right?\"{01}\"Come on, come on.\n You can see a great big moon.\""
  },
  {
   "id": 8,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "{03:30}\n「俺が行く」",
-  "en": "{03:30}\n\"I'll go\""
+  "en": "{03:30}\n\"I'll go.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「危険だからエルオーネは\n　制御室で待機しててくれ」",
-  "en": "{03:30}\n\"It's dangerous, so Ellone,\n wait in the control room\""
+  "en": "{03:30}\n\"It's dangerous, so Ellone,\n wait in the control room.\""
  },
  {
   "id": 14,
@@ -77,22 +77,22 @@
  {
   "id": 15,
   "ja": "{03:30}\n「アーヴァイン\n　エルオーネの護衛は頼んだぞ」",
-  "en": "{03:30}\n\"Irvine,\n I'm counting on you to guard Ellone\""
+  "en": "{03:30}\n\"Irvine,\n I'm counting on you to guard Ellone.\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「セルフィ\n　エルオーネの事は頼んだぞ」",
-  "en": "{03:30}\n\"Selphie,\n I'm counting on you to look after Ellone\""
+  "en": "{03:30}\n\"Selphie,\n I'm counting on you to look after Ellone.\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「キスティス\n　エルオーネの事は頼んだぞ」",
-  "en": "{03:30}\n\"Quistis,\n I'm counting on you to look after Ellone\""
+  "en": "{03:30}\n\"Quistis,\n I'm counting on you to look after Ellone.\""
  },
  {
   "id": 18,
   "ja": "アーヴァイン\n「あいよ」",
-  "en": "Irvine\n\"You got it\""
+  "en": "Irvine\n\"You got it.\""
  },
  {
   "id": 19,
@@ -102,6 +102,6 @@
  {
   "id": 20,
   "ja": "キスティス\n「了解」",
-  "en": "Quistis\n\"Understood\""
+  "en": "Quistis\n\"Understood.\""
  }
 ]

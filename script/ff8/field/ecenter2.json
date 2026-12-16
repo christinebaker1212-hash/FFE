@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「降下イタシマス、ヨロシイデスカ」\nＯＫ\nＮＧ",
-  "en": "\"WILL DESCEND. IS THIS OK\"\nOK\nNG"
+  "en": "\"WILL DESCEND. IS THIS OK?\"\nOK\nNG"
  },
  {
   "id": 1,
   "ja": "「いらっしゃいませ\n　レンタカーご利用は３５００ギルとなります」\n支払う\nやめておく",
-  "en": "\"Welcome\n Car rental is 3500 Gil\"\nPay\nNever mind"
+  "en": "\"Welcome\n Car rental is 3500 Gil.\"\nPay\nNever mind"
  },
  {
   "id": 2,
@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "「ギルが足りません」",
-  "en": "\"Not enough Gil\""
+  "en": "\"Not enough Gil.\""
  },
  {
   "id": 4,
   "ja": "「ご利用ありがとうございます」",
-  "en": "\"Thank you for your patronage\""
+  "en": "\"Thank you for your patronage.\""
  },
  {
   "id": 5,
   "ja": "「中央へおすすみください」",
-  "en": "\"Please proceed to the center\""
+  "en": "\"Please proceed to the center.\""
  },
  {
   "id": 6,
   "ja": "「車へお乗りください」",
-  "en": "\"Please get in the car\""
+  "en": "\"Please get in the car.\""
  },
  {
   "id": 7,

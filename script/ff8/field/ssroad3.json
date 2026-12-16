@@ -17,27 +17,27 @@
  {
   "id": 3,
   "ja": "クルー\n「１７年前は{0E:21}は邪悪なアデルに\n　支配された悪の国だった」{01}「その後アデルは封印されここに飛ばされた。\n　月と我々の星の重力バランスがとれた\n　この場所が封印するには好都合な場所だったの」",
-  "en": "Crew\n\"17 years ago, {0E:21} was an evil nation\n ruled by the wicked Adel\"{01}\"After that, Adel was sealed and sent here.\n This spot, where the gravity of the moon\n and our planet balance, was ideal for a seal\""
+  "en": "Crew\n\"17 years ago, {0E:21} was an evil nation\n ruled by the wicked Adel.\"{01}\"After that, Adel was sealed and sent here.\n This spot, where the gravity of the moon\n and our planet balance, was ideal for a seal.\""
  },
  {
   "id": 4,
   "ja": "クルー\n「万一、アデルの封印が解けたら\n　大変なことになるもの。\n　大統領もきがきじゃないのよ」",
-  "en": "Crew\n\"If Adel's seal ever came undone,\n it would be a disaster.\n The President's a nervous wreck about it\""
+  "en": "Crew\n\"If Adel's seal ever came undone,\n it would be a disaster.\n The President's a nervous wreck about it.\""
  },
  {
   "id": 5,
   "ja": "研究員\n「この国の大統領もめずらしいわよね。\n　ああやってみずから宇宙服着て\n　走りまわってるんだもの」",
-  "en": "Researcher\n\"This country's President is unusual, isn't he.\n Running around like that\n in a spacesuit himself\""
+  "en": "Researcher\n\"This country's President is unusual, isn't he.\n Running around like that\n in a spacesuit himself.\""
  },
  {
   "id": 6,
   "ja": "クルー\n「エルオーネとは子供の頃からの\n　知り合いだそうだな。\n　ゆっくり話すといい」",
-  "en": "Crew\n\"I hear you've known Ellone\n since you were kids.\n Take your time and talk\""
+  "en": "Crew\n\"I hear you've known Ellone\n since you were kids.\n Take your time and talk.\""
  },
  {
   "id": 7,
   "ja": "（……ゆっくりなんかしてられない）",
-  "en": "(...I don't have time to take)"
+  "en": "(...I don't have time to take.)"
  },
  {
   "id": 8,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "クルー\n「そこのロッカールームに\n　入っていったわよ」",
-  "en": "Crew\n\"She went into\n the locker room there\""
+  "en": "Crew\n\"She went into\n the locker room there.\""
  },
  {
   "id": 15,
   "ja": "研究員\n「ルナティック・パンドラが\n　ティアーズ・ポイントにおさまった時」{01}「月のモンスターは未知の力で星に\n　引かれる……。\n　まさか本当におこるとは……」",
-  "en": "Researcher\n\"When Lunatic Pandora\n settles at Tears' Point\"{01}\"the moon's monsters are drawn to the planet\n by an unknown force...\n I never thought it would really happen...\""
+  "en": "Researcher\n\"When Lunatic Pandora\n settles at Tears' Point.\"{01}\"the moon's monsters are drawn to the planet\n by an unknown force...\n I never thought it would really happen...\""
  },
  {
   "id": 16,

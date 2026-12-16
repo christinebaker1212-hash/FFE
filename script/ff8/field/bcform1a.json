@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "駅員\n「ええ、わかりました。\n　全員分の食料をホテルへですね」",
-  "en": "Station Attendant\n\"Yes, understood.\n Food for everyone, to the hotel\""
+  "en": "Station Attendant\n\"Yes, understood.\n Food for everyone, to the hotel.\""
  },
  {
   "id": 1,
   "ja": "駅員\n「兵士たちの食料さ。\n　街の食料は止めておいて\n　自分たちの食料を運ばせるんだ」",
-  "en": "Station Attendant\n\"Food for the soldiers.\n They've cut off the town's food\n and make us haul their own\""
+  "en": "Station Attendant\n\"Food for the soldiers.\n They've cut off the town's food\n and make us haul their own.\""
  },
  {
   "id": 2,
   "ja": "「自分は腹をすかせて\n　人の食料を運ぶんだぞ？\n　やってられるかってんだ」",
-  "en": "\"We go hungry\n hauling other people's food?\n Who could stand it\""
+  "en": "\"We go hungry\n hauling other people's food?\n Who could stand it?\""
  },
  {
   "id": 3,
   "ja": "ガルバディア兵\n「ああ、そうだ。\n　ちょろまかしたりするなよ」",
-  "en": "Galbadian Soldier\n\"Yes, that's right.\n And don't pinch any\""
+  "en": "Galbadian Soldier\n\"Yes, that's right.\n And don't pinch any.\""
  },
  {
   "id": 4,
@@ -57,22 +57,22 @@
  {
   "id": 11,
   "ja": "「さっさと全員集めて\n　ギュッと、しぼりあげちまえばいいんだ」",
-  "en": "\"We should just round everyone up\n and squeeze 'em hard\""
+  "en": "\"We should just round everyone up\n and squeeze 'em hard.\""
  },
  {
   "id": 12,
   "ja": "「なんだ？\n　文句のありそうな顔だな」",
-  "en": "\"What?\n Looks like you've got a complaint\""
+  "en": "\"What?\n Looks like you've got a complaint.\""
  },
  {
   "id": 13,
   "ja": "ガルバディア兵\n「国から出るたびに思うんだが、\n　他国の食事は口に合わないんだよね」",
-  "en": "Galbadian Soldier\n\"Every time I leave the country I think it,\n other countries' food doesn't suit me\""
+  "en": "Galbadian Soldier\n\"Every time I leave the country I think it,\n other countries' food doesn't suit me.\""
  },
  {
   "id": 14,
   "ja": "「だけど、お腹がへったなぁ～。\n　今は何食べても平気って感じ。\n　列車の中で、なにかパクつこうかな」",
-  "en": "\"But man, I'm hungry~.\n Right now I could eat anything.\n Maybe I'll grab a bite on the train\""
+  "en": "\"But man, I'm hungry~.\n Right now I could eat anything.\n Maybe I'll grab a bite on the train.\""
  },
  {
   "id": 15,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "駅員\n「私じゃありませんよ！\n　偉そうなガルバディア人がやってきて\n　差し入れを食べさせたんですよ」",
-  "en": "Station Attendant\n\"It wasn't me!\n Some high-and-mighty Galbadian came by\n and fed them the refreshments\""
+  "en": "Station Attendant\n\"It wasn't me!\n Some high-and-mighty Galbadian came by\n and fed them the refreshments.\""
  },
  {
   "id": 20,
@@ -122,17 +122,17 @@
  {
   "id": 24,
   "ja": "「すいません……\n　私は作業中だったので\n　よく見てないんですよ」",
-  "en": "\"Sorry...\n I was working, so\n I didn't get a good look\""
+  "en": "\"Sorry...\n I was working, so\n I didn't get a good look.\""
  },
  {
   "id": 25,
   "ja": "駅員\n「とりあえず、センター街あたりへ\n　行ったんじゃないでしょうか」",
-  "en": "Station Attendant\n\"Anyway, I'd guess he went\n somewhere around the Center Street\""
+  "en": "Station Attendant\n\"Anyway, I'd guess he went\n somewhere around the Center Street.\""
  },
  {
   "id": 26,
   "ja": "「ここから行けるのは\n　センター街くらいですし」",
-  "en": "\"About the only place you can go\n from here is the Center Street\""
+  "en": "\"About the only place you can go\n from here is the Center Street.\""
  },
  {
   "id": 27,
@@ -152,12 +152,12 @@
  {
   "id": 30,
   "ja": "「あの人ですよ！\n　魚を持ってきたのは」",
-  "en": "\"That's him!\n The one who brought the fish\""
+  "en": "\"That's him!\n The one who brought the fish.\""
  },
  {
   "id": 31,
   "ja": "駅員\n「……あの人\n　元気そうでしたねえ」",
-  "en": "Station Attendant\n\"...He sure\n looked lively, didn't he\""
+  "en": "Station Attendant\n\"...He sure\n looked lively, didn't he.\""
  },
  {
   "id": 32,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "雷神\n「……っと、{09:40}そんなことより\n　おまえたちが来ていることを\n　風神に教えなくちゃならないもんよ」",
-  "en": "Raijin\n\"...Whoops,{09:40} never mind that,\n I gotta tell Fujin\n you guys are here, ya know\""
+  "en": "Raijin\n\"...Whoops,{09:40} never mind that,\n I gotta tell Fujin\n you guys are here, ya know.\""
  },
  {
   "id": 48,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "駅員\n「わからなくなったときは\n　もう一度、出発点に立つ。\n　……これが、捜査の基本なのです」",
-  "en": "Station Attendant\n\"When you're lost,\n stand at the starting point once more.\n ...That's the basis of investigation\""
+  "en": "Station Attendant\n\"When you're lost,\n stand at the starting point once more.\n ...That's the basis of investigation.\""
  },
  {
   "id": 53,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "「大変だったんですよ！\n　あの人が持ってきた差し入れを食べたら\n　この兵士たち、バタバタと倒れちゃって」",
-  "en": "\"It was terrible!\n When they ate the refreshments he brought,\n these soldiers dropped one after another\""
+  "en": "\"It was terrible!\n When they ate the refreshments he brought,\n these soldiers dropped one after another.\""
  },
  {
   "id": 56,

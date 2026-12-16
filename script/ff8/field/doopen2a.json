@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{03:30}\n「……来ないな」",
-  "en": "{03:30}\n\"...They're not coming\""
+  "en": "{03:30}\n\"...They're not coming.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "ゼル\n「……こりゃ、さすがに退屈だぜ」",
-  "en": "Zell\n\"...This is seriously boring\""
+  "en": "Zell\n\"...This is seriously boring.\""
  },
  {
   "id": 3,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "{03:30}\n「おい……敵だ」",
-  "en": "{03:30}\n\"Hey... enemies\""
+  "en": "{03:30}\n\"Hey... enemies.\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "サイファー\n「あそこへ行くぞ」",
-  "en": "Seifer\n\"We're going there\""
+  "en": "Seifer\n\"We're going there.\""
  },
  {
   "id": 10,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "{03:30}\n「班長の判断には従うさ」",
-  "en": "{03:30}\n\"I follow the squad leader's judgment\""
+  "en": "{03:30}\n\"I follow the squad leader's judgment.\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「何が班長の判断だ」",
-  "en": "Seifer\n\"Squad leader's judgment, my ass\""
+  "en": "Seifer\n\"Squad leader's judgment, my ass.\""
  },
  {
   "id": 15,
@@ -82,32 +82,32 @@
  {
   "id": 16,
   "ja": "{03:30}\n「あんたとの訓練の成果を\n　試すチャンスだからな」{01}「あんたのおかげで\n　どんな卑怯な相手にも\n　負ける気がしない」",
-  "en": "{03:30}\n\"It's a chance to test what I got\n out of training with you\"{01}\"Thanks to you,\n I don't feel like I'd lose\n to any dirty opponent\""
+  "en": "{03:30}\n\"It's a chance to test what I got\n out of training with you.\"{01}\"Thanks to you,\n I don't feel like I'd lose\n to any dirty opponent.\""
  },
  {
   "id": 17,
   "ja": "サイファー\n「その時は俺に感謝するんだな」",
-  "en": "Seifer\n\"When that happens, you can thank me\""
+  "en": "Seifer\n\"When that happens, you can thank me.\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「……なんだよ」{01}「仲がいいんじゃねえか。\n　同類だぜ、あんたたち」",
-  "en": "Zell\n\"...What the\"{01}\"You guys get along fine.\n You're two of a kind\""
+  "en": "Zell\n\"...What the?\"{01}\"You guys get along fine.\n You're two of a kind.\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「あのなあ\n　これ、ただの戦闘じゃないんだぞ」",
-  "en": "Zell\n\"Look,\n this ain't just a battle\""
+  "en": "Zell\n\"Look,\n this ain't just a battle.\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「大事な試験なんだ。\n　勝手な行動はマイナスでかいぜ」",
-  "en": "Zell\n\"It's an important exam.\n Acting on your own is a big minus\""
+  "en": "Zell\n\"It's an important exam.\n Acting on your own is a big minus.\""
  },
  {
   "id": 21,
   "ja": "サイファー\n「おまえ、ここに残れ。\n　やる気のない奴はいらない」",
-  "en": "Seifer\n\"You stay here.\n I don't need anybody without the guts\""
+  "en": "Seifer\n\"You stay here.\n I don't need anybody without the guts.\""
  },
  {
   "id": 22,
@@ -117,17 +117,17 @@
  {
   "id": 23,
   "ja": "{03:30}\n「本気にするなよ、ゼル」",
-  "en": "{03:30}\n\"Don't take him seriously, Zell\""
+  "en": "{03:30}\n\"Don't take him seriously, Zell.\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「それより、サイファー。\n　行くなら、急ごう」",
-  "en": "{03:30}\n\"More importantly, Seifer.\n If we're going, let's hurry\""
+  "en": "{03:30}\n\"More importantly, Seifer.\n If we're going, let's hurry.\""
  },
  {
   "id": 25,
   "ja": "サイファー\n「敵目標は山頂の施設と判明。\n　我われＢ班は山頂を確保すべく移動する」{01}「直ちに出発だ！」",
-  "en": "Seifer\n\"Enemy target identified: the summit facility.\n B Squad will move to secure the summit\"{01}\"We leave at once!\""
+  "en": "Seifer\n\"Enemy target identified: the summit facility.\n B Squad will move to secure the summit.\"{01}\"We leave at once!\""
  },
  {
   "id": 26,
@@ -137,6 +137,6 @@
  {
   "id": 27,
   "ja": "ゼル\n「チッ……了解」",
-  "en": "Zell\n\"Tch... Roger\""
+  "en": "Zell\n\"Tch... Roger.\""
  }
 ]

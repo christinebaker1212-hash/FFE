@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "{03:30}\n「……ん？\n　白い骨がある」",
-  "en": "{03:30}\n\"...Hm?\n There's a white bone\""
+  "en": "{03:30}\n\"...Hm?\n There's a white bone.\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「その下にも……何かありそうだ」\n気になる\n気にならない",
-  "en": "{03:30}\n\"Looks like there's something under it, too\"\nCurious\nNot curious"
+  "en": "{03:30}\n\"Looks like there's something under it, too.\"\nCurious\nNot curious"
  },
  {
   "id": 9,

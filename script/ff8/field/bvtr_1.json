@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ゼル\n「おい、ここがＳｅｅＤ様の\n　専用キャビンだぜ」",
-  "en": "Zell\n\"Hey, this is the private cabin\n for the honorable SeeD\""
+  "en": "Zell\n\"Hey, this is the private cabin\n for the honorable SeeD.\""
  },
  {
   "id": 1,
@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "セルフィ\n「あたし、もうちょっとここにいるから」",
-  "en": "Selphie\n\"I'm gonna stay here a little longer\""
+  "en": "Selphie\n\"I'm gonna stay here a little longer.\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「あ、先に部屋はいってて」",
-  "en": "Selphie\n\"Oh, go on into the room ahead of me\""
+  "en": "Selphie\n\"Oh, go on into the room ahead of me.\""
  },
  {
   "id": 6,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「わかった、わかった」",
-  "en": "{03:30}\n\"All right, all right\""
+  "en": "{03:30}\n\"All right, all right.\""
  },
  {
   "id": 12,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "{03:30}\n「重大な任務だ。\n　今のうちにプレッシャーを\n　飼いならしておいてくれ」",
-  "en": "{03:30}\n\"It's an important mission.\n Get that pressure tamed\n while you've got the chance\""
+  "en": "{03:30}\n\"It's an important mission.\n Get that pressure tamed\n while you've got the chance.\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「……ふう」",
-  "en": "Selphie\n\"...Phew\""
+  "en": "Selphie\n\"...Phew.\""
  },
  {
   "id": 19,
@@ -117,6 +117,6 @@
  {
   "id": 23,
   "ja": "{03:30}\n「もうしばらくだ」",
-  "en": "{03:30}\n\"A while longer\""
+  "en": "{03:30}\n\"A while longer.\""
  }
 ]

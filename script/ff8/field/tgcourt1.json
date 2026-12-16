@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「　１　リプレイ\n　　２　コート２\n　　３　コート３\n　　４　コート４」",
-  "en": "\"  1  Replay\n    2  Court 2\n    3  Court 3\n    4  Court 4\""
+  "en": "\"  1  Replay\n    2  Court 2\n    3  Court 3\n    4  Court 4.\""
  },
  {
   "id": 1,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:30}\n「セルフィが来たら帰る。\n　それまで待機だ」",
-  "en": "{03:30}\n\"When Selphie's back, we leave.\n Until then, stand by\""
+  "en": "{03:30}\n\"When Selphie's back, we leave.\n Until then, stand by.\""
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "セルフィ\n「みんな、ワガママきいてくれて\n　ありがとう」",
-  "en": "Selphie\n\"Thanks, everybody, for puttin' up\n with my selfish ways\""
+  "en": "Selphie\n\"Thanks, everybody, for puttin' up\n with my selfish ways.\""
  },
  {
   "id": 6,
@@ -37,17 +37,17 @@
  {
   "id": 7,
   "ja": "セルフィ\n「ありがと」",
-  "en": "Selphie\n\"Thanks\""
+  "en": "Selphie\n\"Thanks.\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「魔女とバトルするときは\n　絶対連れてってね」",
-  "en": "Selphie\n\"When y'all battle the Witch,\n you gotta take me along\""
+  "en": "Selphie\n\"When y'all battle the Witch,\n you gotta take me along.\""
  },
  {
   "id": 9,
   "ja": "「カタキ討ちなんだから。\n　もう、絶対なんだから」",
-  "en": "\"This is payback, y'know.\n No ifs about it, none\""
+  "en": "\"This is payback, y'know.\n No ifs about it, none.\""
  },
  {
   "id": 10,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "（他にも方法があるんだったら\n　それでなんとかすればいいんだ）",
-  "en": "(If there's some other way,\n then let them sort it out that way)"
+  "en": "(If there's some other way,\n then let them sort it out that way.)"
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "（そういうヤツは、人がすることにケチつけて\n　なんだかんだ言うくせに、結局自分では\n　何もしないんだよな）",
-  "en": "(People like that nitpick what others do,\n say this and that, but in the end\n never do a thing themselves)"
+  "en": "(People like that nitpick what others do,\n say this and that, but in the end\n never do a thing themselves.)"
  },
  {
   "id": 19,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「考えてること声に出してくれないと\n　わからないよ」",
-  "en": "\"If you don't say what you're thinking\n out loud, I won't know\""
+  "en": "\"If you don't say what you're thinking\n out loud, I won't know.\""
  },
  {
   "id": 23,
@@ -142,22 +142,22 @@
  {
   "id": 28,
   "ja": "{03:34}\n「……恐くなった、{09:50}かな」",
-  "en": "{03:34}\n\"...I got scared,{09:50} I guess\""
+  "en": "{03:34}\n\"...I got scared,{09:50} I guess.\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「わたし、みんなと一緒にいて\n　ときどき感じることがあるんだ」",
-  "en": "{03:34}\n\"Being with all of you,\n there's something I feel sometimes\""
+  "en": "{03:34}\n\"Being with all of you,\n there's something I feel sometimes.\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「あ、今、わたしたちの呼吸のテンポが\n　合ってる{09:30}…{09:30}…{09:50}そう感じること、あるの」",
-  "en": "{03:34}\n\"Like, oh, right now, our breathing\n is in tempo{09:30}..{09:30}..{09:50}I feel that sometimes\""
+  "en": "{03:34}\n\"Like, oh, right now, our breathing\n is in tempo{09:30}..{09:30}..{09:50}I feel that sometimes.\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「でもね、戦いが始まると違うんだ。\n　みんなのテンポがどんどん早くなっていく」",
-  "en": "{03:34}\n\"But once a fight starts, it's different.\n Everyone's tempo keeps getting faster\""
+  "en": "{03:34}\n\"But once a fight starts, it's different.\n Everyone's tempo keeps getting faster.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{03:34}\n「みんな、どこまで行くんだろう。{09:50}\n　もう、みんなの呼吸、{09:50}聞こえない」",
-  "en": "{03:34}\n\"How far will everyone go?{09:50}\n I can't hear your breathing,{09:50} anymore\""
+  "en": "{03:34}\n\"How far will everyone go?{09:50}\n I can't hear your breathing,{09:50} anymore.\""
  },
  {
   "id": 34,
@@ -197,12 +197,12 @@
  {
   "id": 39,
   "ja": "「誰かがいなくなるかもしれない」",
-  "en": "\"That someone might not be there anymore\""
+  "en": "\"That someone might not be there anymore.\""
  },
  {
   "id": 40,
   "ja": "「好きな相手が自分の前から\n　消えてしまうかもしれない」",
-  "en": "\"That the one you love might\n vanish from right in front of you\""
+  "en": "\"That the one you love might\n vanish from right in front of you.\""
  },
  {
   "id": 41,
@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "アーヴァイン\n「……だから僕は戦うんだ」",
-  "en": "Irvine\n\"...That's why I fight\""
+  "en": "Irvine\n\"...That's why I fight.\""
  },
  {
   "id": 43,
   "ja": "アーヴァイン\n「僕が子供のころ……\n　ありゃ４歳くらいだったかなあ」",
-  "en": "Irvine\n\"Back when I was a kid...\n musta been about 4 or so\""
+  "en": "Irvine\n\"Back when I was a kid...\n musta been about 4 or so.\""
  },
  {
   "id": 44,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "「{03:30}を過去へといざなうエルオーネ。\n　そして、それを探す魔女」",
-  "en": "\"Ellone, who draws {03:30} into the past.\n And the Witch, who seeks her\""
+  "en": "\"Ellone, who draws {03:30} into the past.\n And the Witch, who seeks her.\""
  },
  {
   "id": 59,
@@ -302,11 +302,11 @@
  {
   "id": 60,
   "ja": "{03:34}\n「わたし、{03:30}たちに会ってから\n　いろいろ考えさせられちゃった」",
-  "en": "{03:34}\n\"Since I met {03:30} and the others,\n I've been made to think about a lot\""
+  "en": "{03:34}\n\"Since I met {03:30} and the others,\n I've been made to think about a lot.\""
  },
  {
   "id": 61,
   "ja": "「今も考え続けていることがあるの。\n　そしてずっと答えが出ないの」",
-  "en": "\"There's something I'm still thinking about.\n And I can never find the answer\""
+  "en": "\"There's something I'm still thinking about.\n And I can never find the answer.\""
  }
 ]

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「{06:25}【ティンバー・マニアックス】{06:27}？\n　それなら、ここだよ」",
-  "en": "\"{06:25}[Timber Maniacs]{06:27}?\n That's right here\""
+  "en": "\"{06:25}[Timber Maniacs]{06:27}?\n That's right here.\""
  },
  {
   "id": 1,
@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "「まぁ、俺みたいに、歌って踊れるハイパーな\n　ジャーナリストを目指す奴には、重要で\n　インポータントなプレイスの場所なんだけどな」",
-  "en": "\"Well, for a guy like me aiming to be a hyper\n journalist who sings and dances, it's a key,\n crucial place of a location, y'know\""
+  "en": "\"Well, for a guy like me aiming to be a hyper\n journalist who sings and dances, it's a key,\n crucial place of a location, y'know.\""
  },
  {
   "id": 5,
   "ja": "「ワッツがまた……\n　置いてけぼりくらってたわね」{01}「すごい顔して走っていくから\n　おもしろいのよね～」",
-  "en": "\"Watts got...\n left behind again\"{01}\"He runs off with such a face,\n it's hilarious~\""
+  "en": "\"Watts got...\n left behind again.\"{01}\"He runs off with such a face,\n it's hilarious~\""
  },
  {
   "id": 6,
   "ja": "「あなた……まさか……{09:50}\n　アタシのこと、ストーカーだと思ってる？」{01}「違うわよ、アタシは正式なファンよ！\n　一応、ファンクラブの会長やってるんだから」",
-  "en": "\"You... don't tell me...{09:50}\n you think I'm a stalker?\"{01}\"No way, I'm an official fan!\n I'm president of the fan club, after all\""
+  "en": "\"You... don't tell me...{09:50}\n you think I'm a stalker?\"{01}\"No way, I'm an official fan!\n I'm president of the fan club, after all.\""
  },
  {
   "id": 7,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "「そう……だよな？\n　やっぱ、あきらめちゃダメだよな」",
-  "en": "\"Right... huh?\n I really can't give up, huh\""
+  "en": "\"Right... huh?\n I really can't give up, huh?\""
  },
  {
   "id": 10,
   "ja": "「そう……だよな？\n　やっぱ、あきらめが肝心だよな」",
-  "en": "\"Right... huh?\n Knowing when to quit is key, huh\""
+  "en": "\"Right... huh?\n Knowing when to quit is key, huh?\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「聞いてくれ！\n　俺は、念願のジャーナリストになったぞ！」{01}「もちろん、歌って踊れるハイパ～な\n　ジャーナリストだぜ！」{01}「なぜか、君のおかげのような気がして仕方ない。\n　気のせいかもしれないけど、ありがとう」",
-  "en": "\"Listen!\n I became the journalist I always dreamed of!\"{01}\"Of course, a hype~r journalist\n who sings and dances!\"{01}\"Somehow I just feel it's thanks to you.\n Maybe it's my imagination, but thanks\""
+  "en": "\"Listen!\n I became the journalist I always dreamed of!\"{01}\"Of course, a hype~r journalist\n who sings and dances!\"{01}\"Somehow I just feel it's thanks to you.\n Maybe it's my imagination, but thanks.\""
  },
  {
   "id": 13,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "「ははは……結局、ジャーナリストにもなれず\n　ぷらぷらしてたら……彼女とけんかばっかりさ」{01}「あの時『あきらめるな』って言われてたら……\n　もうちょっと頑張れたのかなぁ……」{01}「……まぁ、言葉の威力は絶大だってことが\n　わかっただけでも、成長したんだよな、きっと」",
-  "en": "\"Hahaha... I never did become a journalist,\n just loafed around... and fought with my girl\"{01}\"If you'd told me 'don't give up' back then...\n maybe I could've tried a little harder...\"{01}\"...Well, learning that words carry huge power,\n that alone means I've grown, I'm sure\""
+  "en": "\"Hahaha... I never did become a journalist,\n just loafed around... and fought with my girl.\"{01}\"If you'd told me 'don't give up' back then...\n maybe I could've tried a little harder...\"{01}\"...Well, learning that words carry huge power,\n that alone means I've grown, I'm sure.\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「ここがそうよ」",
-  "en": "{03:34}\n\"This is it\""
+  "en": "{03:34}\n\"This is it.\""
  },
  {
   "id": 17,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "ワッツ\n「情報あるッス。\n　{0E:24}の駅が一時閉鎖されるッス」",
-  "en": "Watts\n\"I've got intel, sir.\n {0E:24} station's getting shut down for a while, sir\""
+  "en": "Watts\n\"I've got intel, sir.\n {0E:24} station's getting shut down for a while, sir.\""
  },
  {
   "id": 23,
@@ -122,12 +122,12 @@
  {
   "id": 24,
   "ja": "ワッツ\n「そうでもないッス！」{01}「まだ完全閉鎖じゃないッス。\n　もうすぐ{06:25}【学園東】{06:27}行きの列車が出て\n　閉鎖はそれからッス」",
-  "en": "Watts\n\"Not quite, sir!\"{01}\"It's not fully shut down yet, sir.\n A train for {06:25}[Garden East]{06:27} leaves soon,\n and it closes after that, sir\""
+  "en": "Watts\n\"Not quite, sir!\"{01}\"It's not fully shut down yet, sir.\n A train for {06:25}[Garden East]{06:27} leaves soon,\n and it closes after that, sir.\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「その列車に乗るぞ」",
-  "en": "{03:30}\n\"We're getting on that train\""
+  "en": "{03:30}\n\"We're getting on that train.\""
  },
  {
   "id": 26,
@@ -152,12 +152,12 @@
  {
   "id": 30,
   "ja": "ワッツ\n「{03:30}さん、{03:34}をよろしく頼むッスよ」\nわかった（命令じゃあ仕方ない）\nわかった（あんたも気をつけてな）",
-  "en": "Watts\n\"{03:30}, sir, please take care of {03:34}, sir\"\nGot it (Orders are orders)\nGot it (You be careful, too)"
+  "en": "Watts\n\"{03:30}, sir, please take care of {03:34}, sir.\"\nGot it (Orders are orders)\nGot it (You be careful, too)"
  },
  {
   "id": 31,
   "ja": "{03:30}\n「ああ、心配するな。\n　クライアントの命令だからな」",
-  "en": "{03:30}\n\"Yeah, don't worry.\n It's the client's orders\""
+  "en": "{03:30}\n\"Yeah, don't worry.\n It's the client's orders.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{03:30}\n「ああ、心配するな。\n　クライアントの命令だからな」",
-  "en": "{03:30}\n\"Yeah, don't worry.\n It's the client's orders\""
+  "en": "{03:30}\n\"Yeah, don't worry.\n It's the client's orders.\""
  },
  {
   "id": 34,
@@ -192,42 +192,42 @@
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Balamb's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Balamb's\n and play a game.\""
  },
  {
   "id": 39,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Galbadia's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Galbadia's\n and play a game.\""
  },
  {
   "id": 40,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Trabia's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Trabia's\n and play a game.\""
  },
  {
   "id": 41,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Centra's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Centra's\n and play a game.\""
  },
  {
   "id": 42,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことドールのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Dollet's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Dollet's\n and play a game.\""
  },
  {
   "id": 43,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and F.H.'s\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and F.H.'s\n and play a game.\""
  },
  {
   "id": 44,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Space's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Space's\n and play a game.\""
  },
  {
   "id": 45,
   "ja": "「このエリアにはないルールを\n　知ってるみたいね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Esta's\n and play a game\""
+  "en": "\"Looks like you know rules\n that aren't from this area.\n Let's mix the rules here and Esta's\n and play a game.\""
  },
  {
   "id": 46,
@@ -317,6 +317,6 @@
  {
   "id": 63,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

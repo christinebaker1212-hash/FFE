@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ゼル\n「な、{03:30}。\n　ガンブレード、見せてくれよ」",
-  "en": "Zell\n\"Hey, {03:30}.\n Show me your gunblade\""
+  "en": "Zell\n\"Hey, {03:30}.\n Show me your gunblade.\""
  },
  {
   "id": 1,
@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "ゼル\n「わかったよ」",
-  "en": "Zell\n\"Fine\""
+  "en": "Zell\n\"Fine.\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「はいはい」",
-  "en": "Zell\n\"Yeah, yeah\""
+  "en": "Zell\n\"Yeah, yeah?\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「おまえはケチな奴。\n　そういうことでいいんだな」",
-  "en": "Zell\n\"You're a stingy guy.\n That's how it is, huh\""
+  "en": "Zell\n\"You're a stingy guy.\n That's how it is, huh?\""
  },
  {
   "id": 6,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "キスティス\n「……べつに」",
-  "en": "Quistis\n\"...Not really\""
+  "en": "Quistis\n\"...Not really.\""
  },
  {
   "id": 10,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "サイファー\n「ウザイんだよ」",
-  "en": "Seifer\n\"You're annoying\""
+  "en": "Seifer\n\"You're annoying.\""
  },
  {
   "id": 12,
   "ja": "サイファー\n「……チキン野郎」",
-  "en": "Seifer\n\"...Chicken boy\""
+  "en": "Seifer\n\"...Chicken boy.\""
  },
  {
   "id": 13,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "キスティス\n「誰かいたの？\n　気づかなかったけど」",
-  "en": "Quistis\n\"Was someone there?\n I didn't notice\""
+  "en": "Quistis\n\"Was someone there?\n I didn't notice.\""
  },
  {
   "id": 19,
@@ -107,6 +107,6 @@
  {
   "id": 21,
   "ja": "サイファー\n「……最高だ」{01}「俺のチームはチキン野郎と\n　色気づいた兄ちゃんか」",
-  "en": "Seifer\n\"...Just great\"{01}\"My team's a chicken boy\n and a kid who's started noticing girls\""
+  "en": "Seifer\n\"...Just great.\"{01}\"My team's a chicken boy\n and a kid who's started noticing girls.\""
  }
 ]

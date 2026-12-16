@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{0E:23}公国の兵士\n「{0E:20}の軍関係者以外は\n　この先立入禁止であります」",
-  "en": "{0E:23} Soldier\n\"Beyond this point, entry is prohibited\n except to {0E:20} military personnel, sir\""
+  "en": "{0E:23} Soldier\n\"Beyond this point, entry is prohibited\n except to {0E:20} military personnel, sir.\""
  },
  {
   "id": 1,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{0E:23}公国の兵士\n「なんだ……犬か……\n　ビックリさせるなよ」",
-  "en": "{0E:23} Soldier\n\"Oh... just a dog...\n Don't scare me like that\""
+  "en": "{0E:23} Soldier\n\"Oh... just a dog...\n Don't scare me like that.\""
  },
  {
   "id": 9,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「{0E:20}兵に言われるがままに\n　見張りに立っとる{0E:23}兵も……\n　情けないのぉ」",
-  "en": "\"{0E:23} soldiers standing guard\n just like the {0E:20} soldiers tell 'em...\n How pathetic\""
+  "en": "\"{0E:23} soldiers standing guard\n just like the {0E:20} soldiers tell 'em...\n How pathetic.\""
  },
  {
   "id": 14,
@@ -97,27 +97,27 @@
  {
   "id": 19,
   "ja": "「どうせ{0E:23}兵は役に立たんから\n　前みたいにＳｅｅＤに頼むんじゃないかのぉ」",
-  "en": "\"{0E:23}'s soldiers are useless anyway,\n so I expect they'll ask SeeD, like before\""
+  "en": "\"{0E:23}'s soldiers are useless anyway,\n so I expect they'll ask SeeD, like before.\""
  },
  {
   "id": 20,
   "ja": "「ＳｅｅＤさんとやらは\n　高いお金がかかるだけだって\n　聞きましたよ、おじいさん」",
-  "en": "\"These SeeD people, I hear,\n just cost a lot of money,\n dear\""
+  "en": "\"These SeeD people, I hear,\n just cost a lot of money,\n dear.\""
  },
  {
   "id": 21,
   "ja": "「あそこでボケ～っとしとる{0E:23}兵に比べりゃ\n　マシじゃろう……なぁ、ばあさん」",
-  "en": "\"Still better than those {0E:23} soldiers\n standing there in a daze... eh, dear\""
+  "en": "\"Still better than those {0E:23} soldiers\n standing there in a daze... eh, dear.\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「……ん？\n　白い骨がある」",
-  "en": "{03:30}\n\"...Hm?\n There's a white bone\""
+  "en": "{03:30}\n\"...Hm?\n There's a white bone.\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「その下にも……何かありそうだ」\n気になる\n気にならない",
-  "en": "{03:30}\n\"Looks like there's something under it, too\"\nCurious\nNot curious"
+  "en": "{03:30}\n\"Looks like there's something under it, too.\"\nCurious\nNot curious"
  },
  {
   "id": 24,
@@ -137,42 +137,42 @@
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことバラムのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことトラビアのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことセントラのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことドールのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことエスタのルールをまぜて\n　ゲームをやろうかの」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game, shall we\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game, shall we.\""
  },
  {
   "id": 35,

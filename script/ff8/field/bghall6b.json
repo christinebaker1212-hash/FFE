@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "雷神\n「オレたちゃなんも知らねえもんよ」",
-  "en": "Raijin\n\"We don't know nothin', ya know\""
+  "en": "Raijin\n\"We don't know nothin', ya know.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「俺たち\n　シド学園長に報告することがあるんだ」",
-  "en": "{03:30}\n\"We have something\n to report to Headmaster Cid\""
+  "en": "{03:30}\n\"We have something\n to report to Headmaster Cid.\""
  },
  {
   "id": 10,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:30}\n「俺たちはシド学園長を探す」",
-  "en": "{03:30}\n\"We'll look for Headmaster Cid\""
+  "en": "{03:30}\n\"We'll look for Headmaster Cid.\""
  },
  {
   "id": 15,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "シュウ\n「{06:25}【２階廊下奥のデッキ】{06:27}へ行くとわかるわ。\n　船が近づいてくるの」{01}「も、もしかしたら\n　{0E:20}の船かもしれない。\n　ま、魔女が報復に来たのかもしれない」{01}「と、とにかく、学園長に\n　報告しなくちゃ」",
-  "en": "Xu\n\"Go to the {06:25}[Deck, end of 2F Hallway]{06:27} and look.\n A ship is approaching.\"{01}\"M-maybe it's\n a {0E:20} ship.\n M-maybe the Witch came for revenge.\"{01}\"A-anyway, I have to\n report to the Headmaster\""
+  "en": "Xu\n\"Go to the {06:25}[Deck, end of 2F Hallway]{06:27} and look.\n A ship is approaching.\"{01}\"M-maybe it's\n a {0E:20} ship.\n M-maybe the Witch came for revenge.\"{01}\"A-anyway, I have to\n report to the Headmaster.\""
  },
  {
   "id": 38,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "シド学園長\n「{03:30}君！　ＳｅｅＤの{03:30}君！\n　すぐに学園長室まで来なさい」{01}「繰り返します。\n　{03:30}君、学園長室まで来てください！」",
-  "en": "Headmaster Cid\n\"{03:30}! SeeD {03:30}!\n Come to the Headmaster's office at once\"{01}\"I repeat.\n {03:30}, please come to my office!\""
+  "en": "Headmaster Cid\n\"{03:30}! SeeD {03:30}!\n Come to the Headmaster's office at once.\"{01}\"I repeat.\n {03:30}, please come to my office!\""
  },
  {
   "id": 44,

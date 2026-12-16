@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「右に同じ」",
-  "en": "\"Same as Right\""
+  "en": "\"Same as Right.\""
  },
  {
   "id": 1,
   "ja": "「左に同じ」",
-  "en": "\"Same as Left\""
+  "en": "\"Same as Left.\""
  },
  {
   "id": 2,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "{03:30}\n「なるほど……『影石』か」",
-  "en": "{03:30}\n\"I see... an 'Eclipse Stone', huh\""
+  "en": "{03:30}\n\"I see... an 'Eclipse Stone', huh?\""
  },
  {
   "id": 5,
@@ -32,52 +32,52 @@
  {
   "id": 6,
   "ja": "「カードゲームか？右の力を見せてやろう」\nはい\nいいえ",
-  "en": "\"A card game? I'll show you Right's power\"\nYes\nNo"
+  "en": "\"A card game? I'll show you Right's power.\"\nYes\nNo"
  },
  {
   "id": 7,
   "ja": "「カードゲームか？左の力を見せてやろう」\nはい\nいいえ",
-  "en": "\"A card game? I'll show you Left's power\"\nYes\nNo"
+  "en": "\"A card game? I'll show you Left's power.\"\nYes\nNo"
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことバラムのルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game.\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことガルバディアのルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game.\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことトラビアのルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game.\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことセントラのルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game.\""
  },
  {
   "id": 12,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことドールのルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game.\""
  },
  {
   "id": 13,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game.\""
  },
  {
   "id": 14,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　ここと宇宙のルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game.\""
  },
  {
   "id": 15,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことエスタのルールをまぜて\n　ゲームをやるか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and have a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and have a game.\""
  },
  {
   "id": 16,
@@ -207,17 +207,17 @@
  {
   "id": 41,
   "ja": "「ようこそシュミ族の村へ」",
-  "en": "\"Welcome to the village of the Shumi tribe\""
+  "en": "\"Welcome to the village of the Shumi tribe.\""
  },
  {
   "id": 42,
   "ja": "「村に用がある時は正面のエレベーターで\n　地下に降りて行ってくれな」",
-  "en": "\"If you've business in the village, take\n the elevator ahead down underground\""
+  "en": "\"If you've business in the village, take\n the elevator ahead down underground.\""
  },
  {
   "id": 43,
   "ja": "「ここにあるドローポイントはかなり貴重だ\n　そのために『有料』なんだが、使いたい時は言ってくれ」",
-  "en": "\"The draw point here is very precious.\n That's why it's 'paid'; tell me if you want it\""
+  "en": "\"The draw point here is very precious.\n That's why it's 'paid'; tell me if you want it.\""
  },
  {
   "id": 44,
@@ -227,21 +227,21 @@
  {
   "id": 45,
   "ja": "「ほんとか？１回使うごとに『５０００ギル』貫うぞ\n　望みのものが手に入らなくとも『５０００ギル』だ」\n価値があるなら……やってみよう\n冗談じゃないな……やめておこう",
-  "en": "\"Really? It's '5000 Gil' per use\n Even if you get nothing you want, '5000 Gil'\"\nIf it's worth it... I'll try\nYou're kidding... I'll pass"
+  "en": "\"Really? It's '5000 Gil' per use.\n Even if you get nothing you want, '5000 Gil'\"\nIf it's worth it... I'll try\nYou're kidding... I'll pass"
  },
  {
   "id": 46,
   "ja": "「お金が足りんようだ。また来てくれ」",
-  "en": "\"Seems you're short on money. Come again\""
+  "en": "\"Seems you're short on money. Come again.\""
  },
  {
   "id": 47,
   "ja": "「ここの奥だ……やってみてくれ」",
-  "en": "\"It's in the back... go ahead\""
+  "en": "\"It's in the back... go ahead.\""
  },
  {
   "id": 48,
   "ja": "「……無理もない」",
-  "en": "\"...Can't blame you\""
+  "en": "\"...Can't blame you.\""
  }
 ]

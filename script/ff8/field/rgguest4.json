@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「あの……飛んでるんですけど」",
-  "en": "Quistis\n\"Um... we're flying\""
+  "en": "Quistis\n\"Um... we're flying.\""
  },
  {
   "id": 2,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ラグナ\n「ここからは最終目標アルティミシアまで\n　もう一気に行っちまうぞ」{01}「作戦のおさらい、いってみよう！」",
-  "en": "Laguna\n\"From here, we're goin' straight on\n to our final target, Ultimecia, in one go\"{01}\"Let's review the plan!\""
+  "en": "Laguna\n\"From here, we're goin' straight on\n to our final target, Ultimecia, in one go.\"{01}\"Let's review the plan!\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ラグナ\n「次に{06:25}【魔女アデルを倒す】{06:27}！\n　寝込みを襲うけど、卑怯だなんて\n　思うこたあないぞ」",
-  "en": "Laguna\n\"Next, {06:25}[defeat Witch Adel]{06:27}!\n We're hittin' her in her sleep, but don't\n go thinkin' that's dirty\""
+  "en": "Laguna\n\"Next, {06:25}[defeat Witch Adel]{06:27}!\n We're hittin' her in her sleep, but don't\n go thinkin' that's dirty.\""
  },
  {
   "id": 10,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "ラグナ\n「アルティミシアの時代は遠い未来。\n　本当ならここにいる誰も存在できない世界」{01}「そんな世界に自分を存在させる方法は\n　ひとつしかな～い！」",
-  "en": "Laguna\n\"Ultimecia's era is the distant future.\n A world where none of us here should exist\"{01}\"There's only one way to make yourself\n exist in a world like tha~t!\""
+  "en": "Laguna\n\"Ultimecia's era is the distant future.\n A world where none of us here should exist.\"{01}\"There's only one way to make yourself\n exist in a world like tha~t!\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ラグナ\n「なあ、おまえたち？」{01}「仲間と一緒にいるところを\n　一番思い浮かべやすい場所はどこだ？」{01}「そこに全員が一緒にいるようすを\n　思い浮かべるんだ」{01}「時間圧縮が始まったら\n　そういう場所、考えて、そこを目指せよ！」",
-  "en": "Laguna\n\"Right, you guys?\"{01}\"Where's the place you can most easily\n picture yourselves with your friends?\"{01}\"Picture everybody being there\n together\"{01}\"When Time Compression starts,\n think of that place, and head for it!\""
+  "en": "Laguna\n\"Right, you guys?\"{01}\"Where's the place you can most easily\n picture yourselves with your friends?\"{01}\"Picture everybody being there\n together.\"{01}\"When Time Compression starts,\n think of that place, and head for it!\""
  },
  {
   "id": 25,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "{03:30}\n「愛とか友情とか古臭いけど\n　みんなその気になったみたいだ」",
-  "en": "{03:30}\n\"Love and friendship are corny, but\n looks like everyone's fired up\""
+  "en": "{03:30}\n\"Love and friendship are corny, but\n looks like everyone's fired up.\""
  },
  {
   "id": 29,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:30}\n「やってみるさ」",
-  "en": "{03:30}\n\"We'll give it a shot\""
+  "en": "{03:30}\n\"We'll give it a shot.\""
  },
  {
   "id": 31,
@@ -162,17 +162,17 @@
  {
   "id": 32,
   "ja": "ラグナ\n「おう、ありがとよ、ウォード」",
-  "en": "Laguna\n\"Hey, thanks, Ward\""
+  "en": "Laguna\n\"Hey, thanks, Ward.\""
  },
  {
   "id": 33,
   "ja": "キロス\n「ウォードの言うとおりだ、ラグナくん。\n　今までに見た中で一番立派な君だった」{01}「演説も練習通りできた。\n　言葉も間違えなかった。\n　ラグナくん、よくやった」",
-  "en": "Kiros\n\"Ward's right, Laguna-kun.\n That was the finest I've ever seen you\"{01}\"You gave the speech as rehearsed.\n You didn't flub any words.\n Well done, Laguna-kun\""
+  "en": "Kiros\n\"Ward's right, Laguna-kun.\n That was the finest I've ever seen you.\"{01}\"You gave the speech as rehearsed.\n You didn't flub any words.\n Well done, Laguna-kun.\""
  },
  {
   "id": 34,
   "ja": "キロス\n「……母親に似ているな、君は」",
-  "en": "Kiros\n\"...You take after your mother\""
+  "en": "Kiros\n\"...You take after your mother.\""
  },
  {
   "id": 35,
@@ -187,57 +187,57 @@
  {
   "id": 37,
   "ja": "ラグナ\n「ぜんぶ終ったらゆっくり話そうな」{01}「おまえにはいろいろ話さなくちゃ\n　ならないからな……」",
-  "en": "Laguna\n\"Once it's all over, let's sit down and talk\"{01}\"There's a lot I gotta\n tell you...\""
+  "en": "Laguna\n\"Once it's all over, let's sit down and talk.\"{01}\"There's a lot I gotta\n tell you...\""
  },
  {
   "id": 38,
   "ja": "ラグナ\n「まあ、おまえが聞きたくないっていえば\n　仕方ないんだけどよ」",
-  "en": "Laguna\n\"Well, if you say you don't wanna hear it,\n there's nothin' I can do about that\""
+  "en": "Laguna\n\"Well, if you say you don't wanna hear it,\n there's nothin' I can do about that.\""
  },
  {
   "id": 39,
   "ja": "「しゃ～ね～な～」\nはい\nいいえ",
-  "en": "\"Can't be he~lped\"\nYes\nNo"
+  "en": "\"Can't be he~lped.\"\nYes\nNo"
  },
  {
   "id": 40,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことバラムのルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Balamb rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Balamb rules\n with ours and play a game.\""
  },
  {
   "id": 41,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことガルバディアのルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Galbadia rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Galbadia rules\n with ours and play a game.\""
  },
  {
   "id": 42,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことトラビアのルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Trabia rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Trabia rules\n with ours and play a game.\""
  },
  {
   "id": 43,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことセントラのルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Centra rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Centra rules\n with ours and play a game.\""
  },
  {
   "id": 44,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことドールのルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Dollet rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Dollet rules\n with ours and play a game.\""
  },
  {
   "id": 45,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the F.H. rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the F.H. rules\n with ours and play a game.\""
  },
  {
   "id": 46,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「ここと宇宙のルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Space rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Space rules\n with ours and play a game.\""
  },
  {
   "id": 47,
   "ja": "「このあたりにはないルールを\n　知っているみたいだな」{01}「こことエスタのルールをまぜて\n　ゲームしようぜ」",
-  "en": "\"Looks like you know rules\n not found around here\"{01}\"Let's mix in the Esta rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found around here.\"{01}\"Let's mix in the Esta rules\n with ours and play a game.\""
  },
  {
   "id": 48,

@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "スペード\n「この場所も、その内、時間圧縮の波に\n　飲み込まれてしまうのでしょうね」",
-  "en": "Spade\n\"I suppose this place, too, will eventually\n be swallowed by Time Compression's waves\""
+  "en": "Spade\n\"I suppose this place, too, will eventually\n be swallowed by Time Compression's waves.\""
  },
  {
   "id": 3,
@@ -27,132 +27,132 @@
  {
   "id": 5,
   "ja": "スペード\n「はい、お待たせしました」",
-  "en": "Spade\n\"There, thank you for waiting\""
+  "en": "Spade\n\"There, thank you for waiting.\""
  },
  {
   "id": 6,
   "ja": "スペード\n「残念ですがカードが足りないようです\n　５枚以上集めて下さい」",
-  "en": "Spade\n\"Regrettably, you seem to lack enough cards.\n Please collect 5 or more\""
+  "en": "Spade\n\"Regrettably, you seem to lack enough cards.\n Please collect 5 or more.\""
  },
  {
   "id": 7,
   "ja": "スペード\n「そろそろ\n　{0E:22}のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added {0E:22} rules as well\""
+  "en": "Spade\n\"It is about time\n we added {0E:22} rules as well.\""
  },
  {
   "id": 8,
   "ja": "スペード\n「そろそろ\n　{0E:20}のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added {0E:20} rules as well\""
+  "en": "Spade\n\"It is about time\n we added {0E:20} rules as well.\""
  },
  {
   "id": 9,
   "ja": "スペード\n「そろそろ\n　{0E:25}のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added {0E:25} rules as well\""
+  "en": "Spade\n\"It is about time\n we added {0E:25} rules as well.\""
  },
  {
   "id": 10,
   "ja": "スペード\n「そろそろ\n　{0E:26}のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added {0E:26} rules as well\""
+  "en": "Spade\n\"It is about time\n we added {0E:26} rules as well.\""
  },
  {
   "id": 11,
   "ja": "スペード\n「そろそろ\n　{0E:23}のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added {0E:23} rules as well\""
+  "en": "Spade\n\"It is about time\n we added {0E:23} rules as well.\""
  },
  {
   "id": 12,
   "ja": "スペード\n「そろそろ\n　Ｆ．Ｈ．のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added F.H. rules as well\""
+  "en": "Spade\n\"It is about time\n we added F.H. rules as well.\""
  },
  {
   "id": 13,
   "ja": "スペード\n「そろそろ\n　宇宙のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added Space rules as well\""
+  "en": "Spade\n\"It is about time\n we added Space rules as well.\""
  },
  {
   "id": 14,
   "ja": "スペード\n「そろそろ\n　{0E:21}のルールもいれましょう」",
-  "en": "Spade\n\"It is about time\n we added {0E:21} rules as well\""
+  "en": "Spade\n\"It is about time\n we added {0E:21} rules as well.\""
  },
  {
   "id": 15,
   "ja": "スペード\n「次回から\n　{06:25}『オープン』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Open'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Open'{06:27} rule as well.\""
  },
  {
   "id": 16,
   "ja": "スペード\n「次回から\n　{06:25}『セイム』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Same'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Same'{06:27} rule as well.\""
  },
  {
   "id": 17,
   "ja": "スペード\n「次回から\n　{06:25}『プラス』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Plus'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Plus'{06:27} rule as well.\""
  },
  {
   "id": 18,
   "ja": "スペード\n「次回から\n　{06:25}『ランダムハンド』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Random Hand'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Random Hand'{06:27} rule as well.\""
  },
  {
   "id": 19,
   "ja": "スペード\n「次回から\n　{06:25}『サドンデス』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Sudden Death'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Sudden Death'{06:27} rule as well.\""
  },
  {
   "id": 20,
   "ja": "スペード\n「次回から\n　{06:25}『リトライ』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Retry'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Retry'{06:27} rule as well.\""
  },
  {
   "id": 21,
   "ja": "スペード\n「次回から\n　{06:25}『ウォールセイム』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Wall Same'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Wall Same'{06:27} rule as well.\""
  },
  {
   "id": 22,
   "ja": "スペード\n「次回から\n　{06:25}『エレメンタル』{06:27}ルールも使いましょう」",
-  "en": "Spade\n\"From next time, let us\n use the {06:25}'Elemental'{06:27} rule as well\""
+  "en": "Spade\n\"From next time, let us\n use the {06:25}'Elemental'{06:27} rule as well.\""
  },
  {
   "id": 23,
   "ja": "スペード\n「少しの間\n　{06:25}『オープン』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Open'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Open'{06:27} rule.\""
  },
  {
   "id": 24,
   "ja": "スペード\n「少しの間\n　{06:25}『セイム』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Same'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Same'{06:27} rule.\""
  },
  {
   "id": 25,
   "ja": "スペード\n「少しの間\n　{06:25}『プラス』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Plus'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Plus'{06:27} rule.\""
  },
  {
   "id": 26,
   "ja": "スペード\n「少しの間\n　{06:25}『ランダムハンド』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Random Hand'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Random Hand'{06:27} rule.\""
  },
  {
   "id": 27,
   "ja": "スペード\n「少しの間\n　{06:25}『サドンデス』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Sudden Death'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Sudden Death'{06:27} rule.\""
  },
  {
   "id": 28,
   "ja": "スペード\n「少しの間\n　{06:25}『リトライ』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Retry'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Retry'{06:27} rule.\""
  },
  {
   "id": 29,
   "ja": "スペード\n「少しの間\n　{06:25}『ウォールセイム』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Wall Same'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Wall Same'{06:27} rule.\""
  },
  {
   "id": 30,
   "ja": "スペード\n「少しの間\n　{06:25}『エレメンタル』{06:27}ルールはやめましょう」",
-  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Elemental'{06:27} rule\""
+  "en": "Spade\n\"For a little while,\n let us drop the {06:25}'Elemental'{06:27} rule.\""
  },
  {
   "id": 31,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 38,
@@ -197,6 +197,6 @@
  {
   "id": 39,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

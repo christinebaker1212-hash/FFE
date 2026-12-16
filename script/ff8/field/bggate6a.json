@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「わかってる！！\n　でも、危険なのは{03:34}だけじゃない」",
-  "en": "{03:30}\n\"I know!!\n But {03:34}'s not the only one in danger\""
+  "en": "{03:30}\n\"I know!!\n But {03:34}'s not the only one in danger.\""
  },
  {
   "id": 12,
@@ -67,17 +67,17 @@
  {
   "id": 13,
   "ja": "{03:30}\n「セルフィは\n　シュウ先輩とここで」",
-  "en": "{03:30}\n\"Selphie,\n stay here with Xu\""
+  "en": "{03:30}\n\"Selphie,\n stay here with Xu.\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「アーヴァインは\n　シュウ先輩とここで」",
-  "en": "{03:30}\n\"Irvine,\n stay here with Xu\""
+  "en": "{03:30}\n\"Irvine,\n stay here with Xu.\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「キスティスは\n　シュウ先輩とここで」",
-  "en": "{03:30}\n\"Quistis,\n stay here with Xu\""
+  "en": "{03:30}\n\"Quistis,\n stay here with Xu.\""
  },
  {
   "id": 16,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "セルフィ\n「は～い」",
-  "en": "Selphie\n\"Okaaay\""
+  "en": "Selphie\n\"Okaaay.\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「了解」",
-  "en": "Quistis\n\"Understood\""
+  "en": "Quistis\n\"Understood.\""
  },
  {
   "id": 19,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "（セルフィ、キスティス）\n（キスティス、アーヴァイン）\n（アーヴァイン、セルフィ）",
-  "en": "(Selphie, Quistis)\n(Quistis, Irvine)\n(Irvine, Selphie)"
+  "en": "(Selphie, Quistis.)\n(Quistis, Irvine)\n(Irvine, Selphie)"
  },
  {
   "id": 27,

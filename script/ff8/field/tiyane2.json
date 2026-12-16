@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ガルバディア一般兵\n「『{06:25}音声{06:27}』センサーを」",
-  "en": "Galbadian Soldier\n\"The '{06:25}Sound{06:27}' sensor\""
+  "en": "Galbadian Soldier\n\"The '{06:25}Sound{06:27}' sensor.\""
  },
  {
   "id": 2,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "ガルバディア一般兵\n（でも、少佐オリジナルだし）",
-  "en": "Galbadian Soldier\n(But it's the Major's own design)"
+  "en": "Galbadian Soldier\n(But it's the Major's own design.)"
  },
  {
   "id": 6,
   "ja": "ガルバディア一般兵\n（壊れてるなんて言ったら）",
-  "en": "Galbadian Soldier\n(If I said it was broken)"
+  "en": "Galbadian Soldier\n(If I said it was broken.)"
  },
  {
   "id": 7,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ガルバディア将校\n「『{06:23}温度{06:27}』センサーを」",
-  "en": "Galbadian Officer\n\"The '{06:23}Heat{06:27}' sensor\""
+  "en": "Galbadian Officer\n\"The '{06:23}Heat{06:27}' sensor.\""
  },
  {
   "id": 11,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "ガルバディア将校\n（いや、ワシが作った物が）",
-  "en": "Galbadian Officer\n(No, something I built)"
+  "en": "Galbadian Officer\n(No, something I built.)"
  },
  {
   "id": 15,
@@ -92,6 +92,6 @@
  {
   "id": 18,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことバラムのルールまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the Balamb rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the Balamb rules with ours!\""
  },
  {
   "id": 5,
@@ -32,32 +32,32 @@
  {
   "id": 6,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことトラビアのルールをまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the Trabia rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the Trabia rules with ours!\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことセントラのルールをまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the Centra rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the Centra rules with ours!\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことドールのルールをまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the Dollet rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the Dollet rules with ours!\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことＦ．Ｈ．のルールをまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the F.H. rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the F.H. rules with ours!\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　ここと宇宙のルールをまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the Space rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the Space rules with ours!\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことエスタのルールをまぜてやろう！」",
-  "en": "\"You know rules not found in this area\n Let's mix in the Esta rules with ours!\""
+  "en": "\"You know rules not found in this area.\n Let's mix in the Esta rules with ours!\""
  },
  {
   "id": 12,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "「来客用{06:25}【応接室】{06:27}はこの階段を\n　あがってすぐの部屋よ」",
-  "en": "\"The guest {06:25}[Reception Room]{06:27} is the room\n right at the top of these stairs\""
+  "en": "\"The guest {06:25}[Reception Room]{06:27} is the room\n right at the top of these stairs.\""
  },
  {
   "id": 30,
   "ja": "「{06:25}【応接室】{06:27}はこの\n　階段をのぼればいいよ」",
-  "en": "\"For the {06:25}[Reception Room]{06:27}, just\n go up these stairs\""
+  "en": "\"For the {06:25}[Reception Room]{06:27}, just\n go up these stairs.\""
  },
  {
   "id": 31,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "生徒Ａ\n「あまり話し掛けないで。\n　カウント忘れちゃうから」",
-  "en": "Student A\n\"Don't talk to me too much.\n I'll lose count\""
+  "en": "Student A\n\"Don't talk to me too much.\n I'll lose count.\""
  },
  {
   "id": 35,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "生徒Ｂ\n「ちょろいちょろい」",
-  "en": "Student B\n\"Piece of cake, piece of cake\""
+  "en": "Student B\n\"Piece of cake, piece of cake.\""
  },
  {
   "id": 39,
   "ja": "生徒Ｃ\n「知ってる？こんなつらい腕立てでも\n　一つだけいいことがあるんだよね」",
-  "en": "Student C\n\"Know what? Even push-ups this rough\n have just one good thing about 'em\""
+  "en": "Student C\n\"Know what? Even push-ups this rough\n have just one good thing about 'em.\""
  },
  {
   "id": 40,
@@ -212,6 +212,6 @@
  {
   "id": 42,
   "ja": "ゼル\n「はっ！いかんいかん」",
-  "en": "Zell\n\"Whoa! No, no, no\""
+  "en": "Zell\n\"Whoa! No, no, no.\""
  }
 ]

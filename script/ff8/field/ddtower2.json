@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「予備蒸気圧{06:23}『４』{06:27}使用し\n　第２層への扉のロックを解除します」",
-  "en": "\"Using reserve steam pressure {06:23}'4'{06:27}\n to release the lock on the door to Layer 2\""
+  "en": "\"Using reserve steam pressure {06:23}'4'{06:27}\n to release the lock on the door to Layer 2.\""
  },
  {
   "id": 1,
@@ -42,6 +42,6 @@
  {
   "id": 8,
   "ja": "「第３階層への扉を開けます」",
-  "en": "\"Opening the door to Level 3\""
+  "en": "\"Opening the door to Level 3.\""
  }
 ]

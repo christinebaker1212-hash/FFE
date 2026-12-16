@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:30}\n「俺たちはガーデンから派遣されてきた。\n　ＳｅｅＤ候補生だ」",
-  "en": "{03:30}\n\"We were dispatched from Garden.\n We're SeeD candidates\""
+  "en": "{03:30}\n\"We were dispatched from Garden.\n We're SeeD candidates.\""
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{0E:23}公国の兵士\n「ガルバディア軍の兵士たちが\n　{06:25}【電波塔】{06:27}に入り込んでいる」{01}「それから……そもそもあそこは\n　モンスターの巣窟なんだ」",
-  "en": "{0E:23} Soldier\n\"Galbadian army soldiers have\n gotten into the {06:25}[Radio Tower]{06:27}\"{01}\"And... that place has always been\n a monster den to begin with\""
+  "en": "{0E:23} Soldier\n\"Galbadian army soldiers have\n gotten into the {06:25}[Radio Tower]{06:27}\"{01}\"And... that place has always been\n a monster den to begin with.\""
  },
  {
   "id": 6,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "ゼル\n「こりゃ面倒だぜ」",
-  "en": "Zell\n\"This is gonna be a pain\""
+  "en": "Zell\n\"This is gonna be a pain.\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「お楽しみが増えただけだ。\n　さあ、行くぞ」",
-  "en": "Seifer\n\"It just means more fun.\n Let's go\""
+  "en": "Seifer\n\"It just means more fun.\n Let's go.\""
  },
  {
   "id": 11,
@@ -62,6 +62,6 @@
  {
   "id": 12,
   "ja": "{0E:23}公国の兵士\n「……いてててて」",
-  "en": "{0E:23} Soldier\n\"...Ow ow ow ow\""
+  "en": "{0E:23} Soldier\n\"...Ow ow ow ow.\""
  }
 ]

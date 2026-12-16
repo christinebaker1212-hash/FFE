@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "セルフィ\n「{03:30}……ガーデンのみんな……。\n　ごめんね……あたしたち、うまくやれなかった」{01}「ミサイルのターゲット、変えられなかった……。\n　みんな……終っちゃう……」",
-  "en": "Selphie\n\"{03:30}... everyone at Garden....\n I'm sorry... we couldn't pull it off\"{01}\"We couldn't change the missiles' target....\n Everyone... it's all over...\""
+  "en": "Selphie\n\"{03:30}... everyone at Garden....\n I'm sorry... we couldn't pull it off.\"{01}\"We couldn't change the missiles' target....\n Everyone... it's all over...\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "（あとは{03:30}たち\n　なんとかしてくれるやんね）",
-  "en": "(The rest, {03:30} and them'll\n take care of somehow, right)"
+  "en": "(The rest, {03:30} and them'll\n take care of somehow, right?)"
  },
  {
   "id": 8,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "（あ～あ）",
-  "en": "(Ah, well)"
+  "en": "(Ah, well.)"
  },
  {
   "id": 11,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "キスティス\n「意外とあっさり来ちゃったかな」{01}「人生の終わりって\n　もっとドラマチックだと思ってたけど」",
-  "en": "Quistis\n\"It came more easily than I expected\"{01}\"I thought the end of a life\n would be more dramatic\""
+  "en": "Quistis\n\"It came more easily than I expected.\"{01}\"I thought the end of a life\n would be more dramatic.\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「……短い人生だったなあ」{01}「ここに来たときから予想はしてたけどよ……\n　でもよ……」",
-  "en": "Irvine\n\"...What a short life\"{01}\"I kinda saw it coming since we got here...\n but still...\""
+  "en": "Irvine\n\"...What a short life.\"{01}\"I kinda saw it coming since we got here...\n but still...\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ゼル\n「ずっとこの日のことは考えてたんだ」{01}「戦いの中で暮らすんだから\n　覚悟はできてたさ……」",
-  "en": "Zell\n\"I always thought about this day\"{01}\"Livin' in the middle of battle,\n I was ready for it...\""
+  "en": "Zell\n\"I always thought about this day.\"{01}\"Livin' in the middle of battle,\n I was ready for it...\""
  },
  {
   "id": 16,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "アーヴァイン\n「僕、{03:30}に信用されてなかったからな。\n　だから、こっちの班に入れられたんだろうな」",
-  "en": "Irvine\n\"{03:30} didn't trust me.\n That's why he put me in this group, I bet\""
+  "en": "Irvine\n\"{03:30} didn't trust me.\n That's why he put me in this group, I bet.\""
  },
  {
   "id": 20,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "ゼル\n「{03:30}、オレのこときらってたのかもな。\n　だからこっちのチームに入れたんだぜ」",
-  "en": "Zell\n\"{03:30} prob'ly didn't like me.\n That's why he put me on this team\""
+  "en": "Zell\n\"{03:30} prob'ly didn't like me.\n That's why he put me on this team.\""
  },
  {
   "id": 22,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "（ぜったい、ぜったい、そうやわ）",
-  "en": "(Definitely, definitely, that's it)"
+  "en": "(Definitely, definitely, that's it.)"
  },
  {
   "id": 24,
   "ja": "（あたしらやったらやれる。\n　そない考えてこのチームにしたんよ）",
-  "en": "(He figured we could do it.\n That's why he made this team)"
+  "en": "(He figured we could do it.\n That's why he made this team.)"
  },
  {
   "id": 25,

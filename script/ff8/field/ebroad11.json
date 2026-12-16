@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "ウォード\n「また、どうせつまらんことだろ？」",
-  "en": "Ward\n\"Somethin' dumb again, I bet\""
+  "en": "Ward\n\"Somethin' dumb again, I bet.\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「おまえら……\n　今のうちに反省しとけよ」{01}「天才をバカにするやつは\n　天才に泣くっていうからな」",
-  "en": "Laguna\n\"You guys...\n better repent while you can\"{01}\"Those who mock a genius\n weep over a genius, they say\""
+  "en": "Laguna\n\"You guys...\n better repent while you can.\"{01}\"Those who mock a genius\n weep over a genius, they say.\""
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ラグナ\n「だ～～～～～～！　{09:30}うるさい！」{01}「と・に・か・く！\n　このハッチのレバーは壊れかかってる」{01}「で、ちょっとだけレバーをいじって\n　さらにゆるめとけば……」",
-  "en": "Laguna\n\"Ga~~~~~~h!  {09:30}Shaddup!\"{01}\"A-ny-way!\n This hatch lever's about to break\"{01}\"So, if I mess with the lever a bit\n and loosen it up some more...\""
+  "en": "Laguna\n\"Ga~~~~~~h!  {09:30}Shaddup!\"{01}\"A-ny-way!\n This hatch lever's about to break.\"{01}\"So, if I mess with the lever a bit\n and loosen it up some more...\""
  },
  {
   "id": 9,
@@ -52,17 +52,17 @@
  {
   "id": 10,
   "ja": "ラグナ\n「そう！」{01}「そうなんだよ！\n　奴らは何も知らずに、この上に乗る！」{01}「するってぇ～と、ガッシャ～ン！\n　……と下に落ちていくってわけだ」",
-  "en": "Laguna\n\"Yes!\"{01}\"That's it!\n They step on it, not knowing a thing!\"{01}\"And then, crash~!\n ...down they fall, see\""
+  "en": "Laguna\n\"Yes!\"{01}\"That's it!\n They step on it, not knowing a thing!\"{01}\"And then, crash~!\n ...down they fall, see.\""
  },
  {
   "id": 11,
   "ja": "ラグナ\n「やっぱ……オレって天才だね」",
-  "en": "Laguna\n\"Man... I'm a genius\""
+  "en": "Laguna\n\"Man... I'm a genius.\""
  },
  {
   "id": 12,
   "ja": "ウォード\n「けっ」{01}「エスタ兵が、こんなちゃっちぃワナに\n　ひっかかるかよ」",
-  "en": "Ward\n\"Pfft\"{01}\"Like Esta soldiers would fall\n for a cheap trap like this\""
+  "en": "Ward\n\"Pfft.\"{01}\"Like Esta soldiers would fall\n for a cheap trap like this.\""
  },
  {
   "id": 13,
@@ -77,22 +77,22 @@
  {
   "id": 15,
   "ja": "ラグナ\n「ただ……レバーをいじると\n　向こうには行けなくなるのは覚えとけ！」{01}「仕掛けたワナに……\n　自分でかかるわけにはいかねぇからな」",
-  "en": "Laguna\n\"Just... remember, if I mess with the lever,\n we can't go over there anymore!\"{01}\"We can't go...\n fallin' into our own trap\""
+  "en": "Laguna\n\"Just... remember, if I mess with the lever,\n we can't go over there anymore!\"{01}\"We can't go...\n fallin' into our own trap.\""
  },
  {
   "id": 16,
   "ja": "ラグナ\n「じゃぁ、レバーをいじってみっかな」\nいじってみる\n何もしない",
-  "en": "Laguna\n\"OK, let's mess with the lever\"\nMess with it\nDo nothing"
+  "en": "Laguna\n\"OK, let's mess with the lever.\"\nMess with it\nDo nothing"
  },
  {
   "id": 17,
   "ja": "ラグナ\n「おまえら\n　危ないからさがっとけ」",
-  "en": "Laguna\n\"You guys,\n stand back, it's dangerous\""
+  "en": "Laguna\n\"You guys,\n stand back, it's dangerous.\""
  },
  {
   "id": 18,
   "ja": "ラグナ\n「これで、よしと」",
-  "en": "Laguna\n\"There, that does it\""
+  "en": "Laguna\n\"There, that does it.\""
  },
  {
   "id": 19,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "キロス\n「すでに、道は行き止まりだ」{01}「それなのに、今来た道を\n　わざわざふさぐワナを作るつもりか？」{01}「このレバーを上げても……{09:30}\n　普通は、意味がないな」",
-  "en": "Kiros\n\"The path is already a dead end\"{01}\"And yet you mean to set a trap\n that blocks the way we just came?\"{01}\"Raising this lever...{09:30}\n normally, would be pointless\""
+  "en": "Kiros\n\"The path is already a dead end.\"{01}\"And yet you mean to set a trap\n that blocks the way we just came?\"{01}\"Raising this lever...{09:30}\n normally, would be pointless.\""
  },
  {
   "id": 24,
   "ja": "ラグナ\n「おぉ……{09:30}なるほど」{01}「まぁ……{09:30}丁度良かった……{09:30}かな？\n　なんつーか、{09:30}その……」{01}「ここのレバーも弱ってるから\n　ほっときゃいいか……{09:30}って思ってたところだ」",
-  "en": "Laguna\n\"Ohh...{09:30} I see\"{01}\"Well...{09:30} that's good timing...{09:30} I guess?\n How do I put it,{09:30} um...\"{01}\"This lever's worn out too,\n so I was just thinkin'...{09:30} I'd leave it be\""
+  "en": "Laguna\n\"Ohh...{09:30} I see.\"{01}\"Well...{09:30} that's good timing...{09:30} I guess?\n How do I put it,{09:30} um...\"{01}\"This lever's worn out too,\n so I was just thinkin'...{09:30} I'd leave it be.\""
  },
  {
   "id": 25,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "ラグナ\n「おぉ！」{01}「もちろん、オレは……\n　いつでも絶好調だぜ」",
-  "en": "Laguna\n\"Oh, yeah!\"{01}\"Of course, I'm...\n always in top form\""
+  "en": "Laguna\n\"Oh, yeah!\"{01}\"Of course, I'm...\n always in top form.\""
  },
  {
   "id": 27,
@@ -147,6 +147,6 @@
  {
   "id": 29,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "レイン\n「わかったわね、エルオーネ」{01}「おとなしくお部屋の中で\n　遊んでちょうだい」",
-  "en": "Raine\n\"Understand, Ellone?\"{01}\"Play quietly\n inside your room\""
+  "en": "Raine\n\"Understand, Ellone?\"{01}\"Play quietly\n inside your room.\""
  },
  {
   "id": 2,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "レイン\n「ラグナ、お客さん」",
-  "en": "Raine\n\"Laguna, you have a visitor\""
+  "en": "Raine\n\"Laguna, you have a visitor.\""
  },
  {
   "id": 8,
   "ja": "キロス\n「ラグナくん、ひさしぶり」",
-  "en": "Kiros\n\"Laguna-kun, long time no see\""
+  "en": "Kiros\n\"Laguna-kun, long time no see.\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ラグナ\n「おじちゃんの友だちだよ。\n　変な服だけど悪い人じゃないぞ」",
-  "en": "Laguna\n\"This is your Uncle's friend.\n His clothes are funny, but he's not a bad guy\""
+  "en": "Laguna\n\"This is your Uncle's friend.\n His clothes are odd, but he's not a bad guy.\""
  },
  {
   "id": 11,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "キロス\n「元気そうだな」",
-  "en": "Kiros\n\"You look well\""
+  "en": "Kiros\n\"You look well.\""
  },
  {
   "id": 13,
   "ja": "ラグナ\n「おまえもな」",
-  "en": "Laguna\n\"You too\""
+  "en": "Laguna\n\"You too.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "レイン\n「さ～て、お仕事、いってらっしゃい。\n　食事の用意しておくからね」",
-  "en": "Raine\n\"All right, off to work with you.\n I'll have dinner ready\""
+  "en": "Raine\n\"All right, off to work with you.\n I'll have dinner ready.\""
  },
  {
   "id": 16,

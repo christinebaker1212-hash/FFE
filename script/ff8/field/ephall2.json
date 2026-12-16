@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": "\"Dummy\""
+  "en": "\"Dummy.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「あ、これ？\n　各地から本を取り寄せていらっしゃるの」{01}「どうしようかしら……」",
-  "en": "\"Oh, these?\n He has books sent in from all over\"{01}\"What should I do...\""
+  "en": "\"Oh, these?\n He has books sent in from all over.\"{01}\"What should I do...\""
  },
  {
   "id": 3,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "大統領秘書\n「街……元どおりになるといいのですが」",
-  "en": "Presidential Secretary\n\"I hope the city... goes back to how it was\""
+  "en": "Presidential Secretary\n\"I hope the city... goes back to how it was.\""
  },
  {
   "id": 7,
   "ja": "大統領秘書\n「許可は出してあります、どうぞ」",
-  "en": "Presidential Secretary\n\"Permission has been given, go ahead\""
+  "en": "Presidential Secretary\n\"Permission has been given, go ahead.\""
  },
  {
   "id": 8,

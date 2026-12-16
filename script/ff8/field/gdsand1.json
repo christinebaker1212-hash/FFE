@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "{03:34}\n「刑務所に戻って、\n　アーヴァイン・キニアス」",
-  "en": "{03:34}\n\"Go back to the prison,\n Irvine Kinneas\""
+  "en": "{03:34}\n\"Go back to the prison,\n Irvine Kinneas.\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「あんたの親父さんの命令なんだよ。\n　このままデリングシティへ戻るよ」",
-  "en": "Irvine\n\"It's your dad's orders, y'know.\n We're heading straight back to Deling City\""
+  "en": "Irvine\n\"It's your dad's orders, y'know.\n We're heading straight back to Deling City.\""
  },
  {
   "id": 5,
@@ -37,17 +37,17 @@
  {
   "id": 7,
   "ja": "アーヴァイン\n「大丈夫だよ」{01}「みんなその気になれば\n　自力で脱出するって」",
-  "en": "Irvine\n\"They'll be fine\"{01}\"If they put their minds to it,\n they'll break out on their own\""
+  "en": "Irvine\n\"They'll be fine.\"{01}\"If they put their minds to it,\n they'll break out on their own.\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「そんなのわからないわ」",
-  "en": "{03:34}\n\"You don't know that\""
+  "en": "{03:34}\n\"You don't know that.\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「{03:30}なんて\n　『命令されてないから』とか言って\n　ずっとあそこにいるかもしれない」",
-  "en": "{03:34}\n\"{03:30} might say\n 'I wasn't ordered to' or something\n and just stay in there forever\""
+  "en": "{03:34}\n\"{03:30} might say\n 'I wasn't ordered to' or something\n and just stay in there forever.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:34}\n「力ずくでもいくからね」",
-  "en": "{03:34}\n\"I'll do it by force if I have to\""
+  "en": "{03:34}\n\"I'll do it by force if I have to.\""
  },
  {
   "id": 12,

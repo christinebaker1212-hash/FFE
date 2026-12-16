@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「今週は、実家に帰るかな。\n　たまには、両親に顔みせてやらないとね」",
-  "en": "\"Think I'll go home this week.\n Gotta show my folks my face now and then\""
+  "en": "\"Think I'll go home this week.\n Gotta show my folks my face now and then.\""
  },
  {
   "id": 4,
@@ -27,42 +27,42 @@
  {
   "id": 5,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:22}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:22} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:22} wind blow, too.\""
  },
  {
   "id": 6,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:20}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:20} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:20} wind blow, too.\""
  },
  {
   "id": 7,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:25}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:25} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:25} wind blow, too.\""
  },
  {
   "id": 8,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:26}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:26} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:26} wind blow, too.\""
  },
  {
   "id": 9,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:23}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:23} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:23} wind blow, too.\""
  },
  {
   "id": 10,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、Ｆ．Ｈ．の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the F.H. wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the F.H. wind blow, too.\""
  },
  {
   "id": 11,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、宇宙の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the Space wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the Space wind blow, too.\""
  },
  {
   "id": 12,
   "ja": "「なるほど、ここにはない風を\n　知っているんだね。\n　では、{0E:21}の風も吹かせましょう」",
-  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:21} wind blow, too\""
+  "en": "\"I see, you know a wind\n that does not blow here.\n Then let us have the {0E:21} wind blow, too.\""
  },
  {
   "id": 13,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 37,
@@ -192,6 +192,6 @@
  {
   "id": 38,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

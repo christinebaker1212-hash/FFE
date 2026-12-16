@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "{03:30}\n「このノイズがほとんどの周波数帯で\n　流されているんだ」{01}「これをなんとかしないと\n　電波放送なんてできないはずだ」",
-  "en": "{03:30}\n\"This noise is being broadcast\n on almost every frequency band\"{01}\"Unless that's dealt with,\n radio broadcasts shouldn't be possible\""
+  "en": "{03:30}\n\"This noise is being broadcast\n on almost every frequency band.\"{01}\"Unless that's dealt with,\n radio broadcasts shouldn't be possible.\""
  },
  {
   "id": 5,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "ゼル\n「だろ？　だろ？\n　オレも気になってたんだ」",
-  "en": "Zell\n\"Right?  Right?\n I was wonderin' about that too\""
+  "en": "Zell\n\"Right?  Right?\n I was wonderin' about that too.\""
  },
  {
   "id": 7,
   "ja": "ワッツ\n「大統領がスタジオ入りしたッス」{01}「警備兵がものすごく増えてるから\n　もう突入は無理ッス！」",
-  "en": "Watts\n\"The President's entered the studio, sir\"{01}\"Guards have shot way up,\n so storming in is impossible now, sir!\""
+  "en": "Watts\n\"The President's entered the studio, sir.\"{01}\"Guards have shot way up,\n so storming in is impossible now, sir!\""
  },
  {
   "id": 8,
@@ -62,32 +62,32 @@
  {
   "id": 12,
   "ja": "{03:30}\n「俺たちのことは気にするな」",
-  "en": "{03:30}\n\"Don't worry about us\""
+  "en": "{03:30}\n\"Don't worry about us.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「俺たちはあんたの決定に従って\n　あんたの敵と戦う」",
-  "en": "{03:30}\n\"We follow your decisions\n and fight your enemies\""
+  "en": "{03:30}\n\"We follow your decisions\n and fight your enemies.\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「それが俺たちの仕事なんだ」",
-  "en": "{03:30}\n\"That's our job\""
+  "en": "{03:30}\n\"That's our job.\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「行けと言われれば行くぜ」{01}「たとえそれが勝ち目のない\n　戦場でもな」",
-  "en": "Zell\n\"If you say go, we go\"{01}\"Even if it's a battlefield\n we can't win\""
+  "en": "Zell\n\"If you say go, we go.\"{01}\"Even if it's a battlefield\n we can't win.\""
  },
  {
   "id": 16,
   "ja": "セルフィ\n「あたしもＳｅｅＤだもんね。\n　ちゃんと覚悟はできてるんだよ」",
-  "en": "Selphie\n\"I'm a SeeD too, y'know.\n I'm all ready for it\""
+  "en": "Selphie\n\"I'm a SeeD too, y'know.\n I'm all ready for it.\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「カッコわるぅ～」",
-  "en": "{03:34}\n\"How la~me\""
+  "en": "{03:34}\n\"How la~me.\""
  },
  {
   "id": 18,
@@ -97,22 +97,22 @@
  {
   "id": 19,
   "ja": "{03:34}\n「命令に従うだけなんて\n　と～っても楽な人生よね」",
-  "en": "{03:34}\n\"Just following orders,\n what a su~per easy life\""
+  "en": "{03:34}\n\"Just following orders,\n what a su~per easy life.\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「なんとでも言えよ」{01}「あんたは俺たちを使って\n　最高の結果を出してくれればいい」",
-  "en": "{03:30}\n\"Say what you want\"{01}\"You just need to use us\n to get the best results\""
+  "en": "{03:30}\n\"Say what you want.\"{01}\"You just need to use us\n to get the best results.\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「あんたたちにできるとは\n　思えないけどな」",
-  "en": "{03:30}\n\"Not that I think\n you people can do it\""
+  "en": "{03:30}\n\"Not that I think\n you people can do it.\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「な、なによ。\n　なにかあるなら言いなさいよ」\nああ、言ってやる\nやめておく",
-  "en": "{03:34}\n\"Wh-what's that supposed to mean.\n If you've got something to say, say it\"\nFine, I'll say it\nForget it"
+  "en": "{03:34}\n\"Wh-what's that supposed to mean.\n If you've got something to say, say it.\"\nFine, I'll say it\nForget it"
  },
  {
   "id": 23,
@@ -127,22 +127,22 @@
  {
   "id": 25,
   "ja": "{03:30}\n「そんな組織に使われる\n　こっちの身にもなってくれよ」",
-  "en": "{03:30}\n\"Think about how it feels\n being used by an outfit like that\""
+  "en": "{03:30}\n\"Think about how it feels\n being used by an outfit like that.\""
  },
  {
   "id": 26,
   "ja": "{03:34}\n「途中でやめないでよ。\n　気になるでしょ？」",
-  "en": "{03:34}\n\"Don't stop halfway.\n Now I'm curious\""
+  "en": "{03:34}\n\"Don't stop halfway.\n Now I'm curious.\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「……べつにいいんだ、もう」",
-  "en": "{03:30}\n\"...Forget it, it doesn't matter\""
+  "en": "{03:30}\n\"...Forget it, it doesn't matter.\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「……言ってよ」{01}「これは命令よ。\n　そう、クライアントの命令！」",
-  "en": "{03:34}\n\"...Say it\"{01}\"That's an order.\n Yes, an order from your client!\""
+  "en": "{03:34}\n\"...Say it.\"{01}\"That's an order.\n Yes, an order from your client!\""
  },
  {
   "id": 29,
@@ -157,27 +157,27 @@
  {
   "id": 31,
   "ja": "{03:30}\n「……悪かったな。\n　ちょっと言い過ぎた」",
-  "en": "{03:30}\n\"...Sorry.\n That was a little too much\""
+  "en": "{03:30}\n\"...Sorry.\n That was a little too much.\""
  },
  {
   "id": 32,
   "ja": "{03:34}\n「な～んか」",
-  "en": "{03:34}\n\"You kno~w\""
+  "en": "{03:34}\n\"You kno~w.\""
  },
  {
   "id": 33,
   "ja": "{03:34}\n「なんか、わたし、勘違いしてた」{01}「ＳｅｅＤが来てくれたら\n　なにもかも上手く行くと思ってた」",
-  "en": "{03:34}\n\"I guess I had it all wrong\"{01}\"I thought once SeeD came,\n everything would go great\""
+  "en": "{03:34}\n\"I guess I had it all wrong.\"{01}\"I thought once SeeD came,\n everything would go great.\""
  },
  {
   "id": 34,
   "ja": "{03:34}\n「でも、そんなに簡単じゃないよね」{01}「みんなは雇われただけだもんね。\n　仲間ってわけにはいかないよね」",
-  "en": "{03:34}\n\"But it's not that simple, is it\"{01}\"You were all just hired, after all.\n It's not like we're comrades\""
+  "en": "{03:34}\n\"But it's not that simple, is it.\"{01}\"You were all just hired, after all.\n It's not like we're comrades.\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「えっと、作戦は中止します。\n　一時解散にしましょう」",
-  "en": "{03:34}\n\"Um, the operation is called off.\n Let's break up for now\""
+  "en": "{03:34}\n\"Um, the operation is called off.\n Let's break up for now.\""
  },
  {
   "id": 36,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "{03:34}\n「でも、本気なんだよ」",
-  "en": "{03:34}\n\"But we're serious\""
+  "en": "{03:34}\n\"But we're serious.\""
  },
  {
   "id": 39,
   "ja": "{03:34}\n「痛いくらい……本気なんだよ」",
-  "en": "{03:34}\n\"So serious... it hurts\""
+  "en": "{03:34}\n\"So serious... it hurts.\""
  },
  {
   "id": 40,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "{03:34}\n「アジトを見つけられて\n　ぐちゃぐちゃにされちゃったの」",
-  "en": "{03:34}\n\"They found our hideout\n and wrecked it\""
+  "en": "{03:34}\n\"They found our hideout\n and wrecked it.\""
  },
  {
   "id": 49,
@@ -252,11 +252,11 @@
  {
   "id": 50,
   "ja": "{03:34}\n「大丈夫。\n　みんな逃げるのは得意だから」",
-  "en": "{03:34}\n\"They're fine.\n Everyone's good at running away\""
+  "en": "{03:34}\n\"They're fine.\n Everyone's good at running away.\""
  },
  {
   "id": 51,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

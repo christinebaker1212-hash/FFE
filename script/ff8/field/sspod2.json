@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "ピエット\n「あの宇宙服生命維持装置は\n　２０分が限度」{01}「予備タンクを使っても\n　プラス５分がいいところだろう」{01}「残念だが運命と思うしか\n　ないだろう」",
-  "en": "Piet\n\"That spacesuit's life support\n lasts 20 minutes at most\"{01}\"Even with the spare tank,\n plus 5 minutes is the best you'll get\"{01}\"I'm sorry, but you'll have to\n think of it as fate\""
+  "en": "Piet\n\"That spacesuit's life support\n lasts 20 minutes at most.\"{01}\"Even with the spare tank,\n plus 5 minutes is the best you'll get.\"{01}\"I'm sorry, but you'll have to\n think of it as fate.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「エルオーネ！\n　お願いだ」{01}「オレは自分でこんなに考えて\n　何かをしたいと思ったこと\n　初めてなんだ」",
-  "en": "{03:30}\n\"Ellone!\n Please\"{01}\"This is the first time I've ever\n thought this hard on my own\n and wanted to do something\""
+  "en": "{03:30}\n\"Ellone!\n Please.\"{01}\"This is the first time I've ever\n thought this hard on my own\n and wanted to do something.\""
  },
  {
   "id": 8,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "エルオーネ\n「わかった」",
-  "en": "Ellone\n\"All right\""
+  "en": "Ellone\n\"All right.\""
  },
  {
   "id": 11,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "{03:30}\n「ちがうんだ、エルオーネ。\n　こんなに過去に戻りたいんじゃない」",
-  "en": "{03:30}\n\"Not that, Ellone.\n I don't want to go back this far\""
+  "en": "{03:30}\n\"Not that, Ellone.\n I don't want to go back this far.\""
  },
  {
   "id": 14,
   "ja": "エルオーネ\n「ごめん……{03:30}。\n　もう一度……やってみる」",
-  "en": "Ellone\n\"Sorry... {03:30}.\n I'll try... once more\""
+  "en": "Ellone\n\"Sorry... {03:30}.\n I'll try... once more.\""
  },
  {
   "id": 15,
@@ -97,17 +97,17 @@
  {
   "id": 19,
   "ja": "エルオーネ\n「あ……今、同じだった。\n　{03:30}、子供の頃と同じ目したね」{01}「子犬みたいな……\n　すがるような……目……」",
-  "en": "Ellone\n\"Ah... just now, that was the same.\n {03:30}, same eyes as when you were a kid\"{01}\"Like a puppy's...\n clinging... eyes...\""
+  "en": "Ellone\n\"Ah... just now, that was the same.\n {03:30}, same eyes as when you were a kid.\"{01}\"Like a puppy's...\n clinging... eyes...\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「……忘れた」",
-  "en": "{03:30}\n\"...I forgot\""
+  "en": "{03:30}\n\"...I forgot.\""
  },
  {
   "id": 21,
   "ja": "エルオーネ\n「……それでいいわ」{01}「大切なのは今だから。\n　私も……やっとわかった」",
-  "en": "Ellone\n\"...That's fine\"{01}\"Because what matters is now.\n I... finally understand that too\""
+  "en": "Ellone\n\"...That's fine.\"{01}\"Because what matters is now.\n I... finally understand that too.\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "エルオーネ\n「{03:34}を安心させてあげなさい。\n　きっと心は通じるから」",
-  "en": "Ellone\n\"Put {03:34}'s mind at ease.\n Your hearts will reach each other, I'm sure\""
+  "en": "Ellone\n\"Put {03:34}'s mind at ease.\n Your hearts will reach each other, I'm sure.\""
  },
  {
   "id": 24,
@@ -132,17 +132,17 @@
  {
   "id": 26,
   "ja": "エルオーネ\n「私の力なんて必要なかったね」",
-  "en": "Ellone\n\"You didn't need my power after all\""
+  "en": "Ellone\n\"You didn't need my power after all.\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「ありがとう、おねえちゃん」",
-  "en": "{03:30}\n\"Thank you, Sis\""
+  "en": "{03:30}\n\"Thank you, Sis.\""
  },
  {
   "id": 28,
   "ja": "アーヴァイン\n「こ、これから外へ？\n　そんなむちゃな」",
-  "en": "Irvine\n\"Y-you're goin' outside now?\n That's crazy\""
+  "en": "Irvine\n\"Y-you're goin' outside now?\n That's crazy.\""
  },
  {
   "id": 29,
@@ -157,6 +157,6 @@
  {
   "id": 31,
   "ja": "ピエット\n「ばかな！\n　どうやって戻るつもりだ？」{01}「結局バック噴射の燃料も尽き\n　生命維持装置も切れて\n　二人とも死ぬのがおちだぞ」",
-  "en": "Piet\n\"Madness!\n How do you plan to get back?\"{01}\"In the end your thruster fuel runs out,\n your life support gives out,\n and you'll both just die\""
+  "en": "Piet\n\"Madness!\n How do you plan to get back?\"{01}\"In the end your thruster fuel runs out,\n your life support gives out,\n and you'll both just die?\""
  }
 ]

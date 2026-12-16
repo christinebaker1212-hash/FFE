@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{0E:20}兵\n「了解」",
-  "en": "{0E:20} Soldier\n\"Roger\""
+  "en": "{0E:20} Soldier\n\"Roger.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "サイファー\n「ま、俺たちには関係ねえか」",
-  "en": "Seifer\n\"Well, nothing to do with us\""
+  "en": "Seifer\n\"Well, nothing to do with us.\""
  },
  {
   "id": 7,
@@ -42,22 +42,22 @@
  {
   "id": 8,
   "ja": "{03:30}\n「……わからない」",
-  "en": "{03:30}\n\"...I don't know\""
+  "en": "{03:30}\n\"...I don't know.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「でも……考えると怖くなりそうだ」",
-  "en": "{03:30}\n\"But... if I think about it, I might get scared\""
+  "en": "{03:30}\n\"But... if I think about it, I might get scared.\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「俺は戦闘が大好きだ。\n　怖いことなんて何もない」",
-  "en": "Seifer\n\"I love combat.\n There's nothing to be scared of\""
+  "en": "Seifer\n\"I love combat.\n There's nothing to be scared of.\""
  },
  {
   "id": 11,
   "ja": "「戦闘が終わっても生きてるってことは\n　確実に、夢の実現に\n　近づいてるってことだ」",
-  "en": "\"If you're still alive when the fighting ends,\n it means you're surely getting\n closer to making your dream come true\""
+  "en": "\"If you're still alive when the fighting ends,\n it means you're surely getting\n closer to making your dream come true.\""
  },
  {
   "id": 12,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:30}\n「……悪いな。\n　そういう話なら、パスだ」",
-  "en": "{03:30}\n\"...Sorry.\n If that's the kind of talk, I'll pass\""
+  "en": "{03:30}\n\"...Sorry.\n If that's the kind of talk, I'll pass.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "サイファー\n「その他大勢は引っ込んでろ」",
-  "en": "Seifer\n\"The rabble can stay out of it\""
+  "en": "Seifer\n\"The rabble can stay out of it.\""
  },
  {
   "id": 17,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "「あたし……伝令。\n　Ａ班のセルフィ」",
-  "en": "\"I'm... the messenger.\n Selphie, from A Squad\""
+  "en": "\"I'm... the messenger.\n Selphie, from A Squad.\""
  },
  {
   "id": 27,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "ゼル\n「そう……だよな」",
-  "en": "Zell\n\"Yeah... right\""
+  "en": "Zell\n\"Yeah... right.\""
  },
  {
   "id": 37,

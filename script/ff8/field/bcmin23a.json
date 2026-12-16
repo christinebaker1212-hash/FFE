@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "ゼル\n「そりゃあ、頭の使いようさ。\n　エルオーネの情報を持ってるって言ったら\n　何の確認もなしにパスさ」",
-  "en": "Zell\n\"Well, it's all about usin' your head.\n Said I had info on Ellone,\n and they let me through, no questions\""
+  "en": "Zell\n\"Well, it's all about usin' your head.\n Said I had info on Ellone,\n and they let me through, no questions.\""
  },
  {
   "id": 3,
   "ja": "ディンお母さん\n「良かったわ。\n　また、私は、あなたが考えなしに\n　兵士をぶん殴ってしまったのかと思ったわ」",
-  "en": "Mother Din\n\"Thank goodness.\n I thought you'd gone and punched\n a soldier without thinking again\""
+  "en": "Mother Din\n\"Thank goodness.\n I thought you'd gone and punched\n a soldier without thinking again.\""
  },
  {
   "id": 4,
   "ja": "「もし騒ぎが起きたら\n　魔女がこの街を一瞬で焼き尽くすって\n　あの兵士たちは、言っているから」",
-  "en": "\"Those soldiers are saying that\n if there's any trouble, the Witch\n will burn this town to ashes in an instant\""
+  "en": "\"Those soldiers are saying that\n if there's any trouble, the Witch\n will burn this town to ashes in an instant.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "{03:30}\n「風神だな。\n　あいつらが来ているのか」",
-  "en": "{03:30}\n\"That's Fujin.\n So they're here\""
+  "en": "{03:30}\n\"That's Fujin.\n So they're here.\""
  },
  {
   "id": 8,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ディンお母さん\n「気を引き締めていきなさい、ゼル。\n　暴れればどうにかなるような\n　喧嘩じゃないんだからね」",
-  "en": "Mother Din\n\"Stay on your toes, Zell.\n This isn't the kind of fight\n you can win just by cutting loose\""
+  "en": "Mother Din\n\"Stay on your toes, Zell.\n This isn't the kind of fight\n you can win just by cutting loose.\""
  },
  {
   "id": 13,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "「じゃ、オイラ\n　さっそく、情報収集に行ってくるぜ」",
-  "en": "\"Well, I'm\n off to gather info right now\""
+  "en": "\"Well, I'm\n off to gather info right now.\""
  },
  {
   "id": 18,
@@ -97,22 +97,22 @@
  {
   "id": 19,
   "ja": "チビ暴れん坊のママ\n「ゼル、あの子を見かけたら\n　引きずってでも、ここへ連れてきてね」",
-  "en": "Little Rascal's Mom\n\"Zell, if you see him,\n drag him back here if you have to\""
+  "en": "Little Rascal's Mom\n\"Zell, if you see him,\n drag him back here if you have to.\""
  },
  {
   "id": 20,
   "ja": "チビ暴れん坊のママ\n「こんな大変な時なのに\n　お邪魔させてもらってて、ごめんなさい」",
-  "en": "Little Rascal's Mom\n\"I'm sorry for imposing on you\n at such a difficult time\""
+  "en": "Little Rascal's Mom\n\"I'm sorry for imposing on you\n at such a difficult time.\""
  },
  {
   "id": 21,
   "ja": "「ゼル、街のみんなは\n　あなたに期待していると思うけれど\n　あんまり無理をしちゃだめよ」",
-  "en": "\"Zell, I think everyone in town\n is counting on you,\n but don't push yourself too hard\""
+  "en": "\"Zell, I think everyone in town\n is counting on you,\n but don't push yourself too hard.\""
  },
  {
   "id": 22,
   "ja": "「でも、無理をしない程度に\n　ガツンと一発、食らわせてあげなさい」",
-  "en": "\"But without pushing too hard,\n give them one good wallop\""
+  "en": "\"But without pushing too hard,\n give them one good wallop.\""
  },
  {
   "id": 23,
@@ -142,42 +142,42 @@
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことバラムのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Balamb rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Balamb rules\n with ours and play a game.\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことガルバディアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Galbadia rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Galbadia rules\n with ours and play a game.\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことトラビアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Trabia rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Trabia rules\n with ours and play a game.\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことセントラのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Centra rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Centra rules\n with ours and play a game.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことドールのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Dollet rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Dollet rules\n with ours and play a game.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the F.H. rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the F.H. rules\n with ours and play a game.\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、ここと宇宙のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Space rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Space rules\n with ours and play a game.\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことエスタのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Esta rules\n with ours and play a game\""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Esta rules\n with ours and play a game.\""
  },
  {
   "id": 36,
@@ -267,27 +267,27 @@
  {
   "id": 53,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 54,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 55,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 56,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 57,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 58,
@@ -297,16 +297,16 @@
  {
   "id": 59,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 60,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 61,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

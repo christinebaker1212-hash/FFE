@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "　　　　　　　　　　準備中\n　\n　『このコーナーは　じゅんびちゅうです』\n　\n　",
-  "en": "              In Preparation\n  \n  \"This section is not ready yet\"\n  \n  "
+  "en": "              In Preparation\n  \n  \"This section is not ready yet.\"\n  \n  "
  },
  {
   "id": 1,
   "ja": "■あなたは生徒\n　　　　{06:22}「{03:30}」{06:27}\n　　　　　　　　　　であると認識します。\n■「{03:30}」が\n　　　取得登録済みのＧ．Ｆ．は　　　　　　　　\n\n　　　　　……{09:50}検索中{09:50}……{01}\n■「{03:30}」が\n　　　　　　　取得登録済みのＧ．Ｆ．は　　　　\n\n　　　『Ｇ．Ｆ．ケツァクウァトル』\n　　　『Ｇ．Ｆ．シヴァ』\n　　　　　　　　　　　　　　以上です。",
-  "en": "■You are recognized as\n        {06:22}\"{03:30}\"{06:27},\n                    a registered student.\n■The G.F. that \"{03:30}\"\n      has acquired and registered are:        \n\n          ...{09:50}Searching{09:50}...{01}\n■The G.F. that \"{03:30}\"\n              has acquired and registered are:\n\n      \"G.F. Quetzacoatl\"\n      \"G.F. Shiva\"\n                            That is all."
+  "en": "■You are recognized as\n        {06:22}\"{03:30}\"{06:27},\n                    a registered student.\n■The G.F. that \"{03:30}\"\n      has acquired and registered are:        \n\n          ...{09:50}Searching{09:50}...{01}\n■The G.F. that \"{03:30}\"\n              has acquired and registered are:\n\n      \"G.F. Quetzacoatl.\"\n      \"G.F. Shiva.\"\n                            That is all."
  },
  {
   "id": 2,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "・バラムガーデン学園長\n　　　　　　　　　　『シド・クレイマー』\n・バラムガーデン経営責任者\n　　　　（マスター）『ノーグ』\n◎バラムガーデンは\n　シド学園長のガーデン理念の提唱により\n　最初に作られたガーデンである。",
-  "en": "- Balamb Garden Headmaster\n                    \"Cid Kramer\"\n- Balamb Garden Managing Director\n        (Master) \"Norg\"\n◎Balamb Garden was the first Garden,\n  built at the urging of Headmaster Cid,\n  who proposed the Garden ideals."
+  "en": "- Balamb Garden Headmaster\n                    \"Cid Kramer.\"\n- Balamb Garden Managing Director\n        (Master) \"Norg\"\n◎Balamb Garden was the first Garden,\n  built at the urging of Headmaster Cid,\n  who proposed the Garden ideals."
  },
  {
   "id": 28,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "＊以下の本の返却期限が過ぎています。\n　速やかに返却してください。\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n　「昆虫図鑑（カラー版）」\n　　　　　　　　　　　雷神くん\n　「さよならププルン」\n　　　　　　　　　　　雷神くん",
-  "en": "*The following books are overdue.\n  Please return them promptly.\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n  \"Insect Encyclopedia (Color Edition)\"\n                                                  Raijin\n  \"Goodbye, Pupurun\"\n                                                  Raijin"
+  "en": "*The following books are overdue.\n  Please return them promptly.\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n  \"Insect Encyclopedia (Color Edition)\"\n                                                  Raijin\n  \"Goodbye, Pupurun.\"\n                                                  Raijin"
  },
  {
   "id": 39,
   "ja": "＊リクエストがあった以下の本が入荷\n　しました。\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n　「食べられる草花」\n　「図説タービンエンジン改訂版」\n　「また会えたねププルン」\n　「魔女の騎士（シナリオ版）」",
-  "en": "*The following requested books have\n  arrived.\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n  \"Edible Plants and Flowers\"\n  \"Illustrated Turbine Engines, Revised\"\n  \"Nice to See You Again, Pupurun\"\n  \"The Witch's Knight (Script Edition)\""
+  "en": "*The following requested books have\n  arrived.\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n  \"Edible Plants and Flowers.\"\n  \"Illustrated Turbine Engines, Revised.\"\n  \"Nice to See You Again, Pupurun.\"\n  \"The Witch's Knight (Script Edition)\""
  },
  {
   "id": 40,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "＊くーーーーーー！！　　　　　　　　\n　　　　　　　　「Ｚ・Ｄ」\n＊そういえば、おまえ今日\n　ＳｅｅＤ試験だろ？\n　がんばれよ！　「Ｍ・Ｓ」\n＊Ｚ・Ｄさん、がんばってね！\n　　　　　　　　「図書館より」",
-  "en": "*Grrrrrrrrr!!                                \n                \"Z.D.\"\n*Come to think of it, isn't your\n  SeeD exam today?\n  Good luck!  \"M.S.\"\n*Good luck, Z.D.!\n                \"From the Library\""
+  "en": "*Grrrrrrrrr!!                                \n                \"Z.D.\"\n*Come to think of it, isn't your\n  SeeD exam today?\n  Good luck!  \"M.S.\"\n*Good luck, Z.D.!\n                \"From the Library.\""
  },
  {
   "id": 45,

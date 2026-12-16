@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "「脇腹こちょこちょは……\n　ボクは……だめなんだ……\n　だから、もうイタズラはやめたよ」{01}「でも……ちゃんと言いたいこと\n　言ったら、すっきりした！\n　少し大人になった気分さ」",
-  "en": "\"Tickles on the sides...\n I... can't take...\n So I quit pulling pranks\"{01}\"But... saying what I wanted\n to say felt good!\n I feel a little more grown up\""
+  "en": "\"Tickles on the sides...\n I... can't take...\n So I quit pulling pranks.\"{01}\"But... saying what I wanted\n to say felt good!\n I feel a little more grown up.\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「白い骨のラクガキか……。\n　この風景……俺は知ってるな」",
-  "en": "{03:30}\n\"Graffiti of white bones, huh...\n This scenery... I know it\""
+  "en": "{03:30}\n\"Graffiti of white bones, huh...\n This scenery... I know it.\""
  },
  {
   "id": 11,
@@ -72,42 +72,42 @@
  {
   "id": 14,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Balamb rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Balamb rules with ours\n and play a game.\""
  },
  {
   "id": 15,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Galbadia rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Galbadia rules with ours\n and play a game.\""
  },
  {
   "id": 16,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Trabia rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Trabia rules with ours\n and play a game.\""
  },
  {
   "id": 17,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Centra rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Centra rules with ours\n and play a game.\""
  },
  {
   "id": 18,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Dollet rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Dollet rules with ours\n and play a game.\""
  },
  {
   "id": 19,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the F.H. rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the F.H. rules with ours\n and play a game.\""
  },
  {
   "id": 20,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Space rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Space rules with ours\n and play a game.\""
  },
  {
   "id": 21,
   "ja": "「このエリアにないルール\n　知ってるんだね～。\n　じゃぁ、こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Esta rules with ours\n and play a game\""
+  "en": "\"You know rules not found\n in this area, huh~.\n OK, let's mix in the Esta rules with ours\n and play a game.\""
  },
  {
   "id": 22,
@@ -197,6 +197,6 @@
  {
   "id": 39,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

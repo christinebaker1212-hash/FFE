@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "サイファー\n「ＳｅｅＤとはなんだ？\n　イデアが知りたがっている」",
-  "en": "Seifer\n\"What is SeeD?\n Edea wants to know\""
+  "en": "Seifer\n\"What is SeeD?\n Edea wants to know.\""
  },
  {
   "id": 4,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "サイファー\n「俺はＳｅｅＤじゃない」",
-  "en": "Seifer\n\"I'm not SeeD\""
+  "en": "Seifer\n\"I'm not SeeD.\""
  },
  {
   "id": 9,
@@ -57,22 +57,22 @@
  {
   "id": 11,
   "ja": "サイファー\n「おまえは『ホネのあるやつリスト』に\n　入ってるぜ」",
-  "en": "Seifer\n\"You're on my\n 'Guys with Backbone' list\""
+  "en": "Seifer\n\"You're on my\n 'Guys with Backbone' list.\""
  },
  {
   "id": 12,
   "ja": "サイファー\n「簡単にしゃべるとは\n　思っちゃいないさ」",
-  "en": "Seifer\n\"I don't expect you\n to talk easily\""
+  "en": "Seifer\n\"I don't expect you\n to talk easily.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「……光栄だな」",
-  "en": "{03:30}\n\"...I'm honored\""
+  "en": "{03:30}\n\"...I'm honored.\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「だから、これだ」",
-  "en": "Seifer\n\"Hence, this\""
+  "en": "Seifer\n\"Hence, this.\""
  },
  {
   "id": 15,
@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "サイファー\n「まあ、おまえが言わなけりゃ\n　他のやつらにはかせるさ」",
-  "en": "Seifer\n\"Well, if you won't talk,\n I'll make the others spill it\""
+  "en": "Seifer\n\"Well, if you won't talk,\n I'll make the others spill it.\""
  },
  {
   "id": 17,
   "ja": "サイファー\n「先生、伝令の女、チキン野郎……\n　チキン野郎なんか３秒もたねえぞ」",
-  "en": "Seifer\n\"The Instructor, messenger girl, chicken boy...\n Chicken boy won't last 3 seconds\""
+  "en": "Seifer\n\"The Instructor, messenger girl, chicken boy...\n Chicken boy won't last 3 seconds.\""
  },
  {
   "id": 18,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "サイファー\n「おお、いるぜ」",
-  "en": "Seifer\n\"Oh, they're here\""
+  "en": "Seifer\n\"Oh, they're here.\""
  },
  {
   "id": 21,
   "ja": "サイファー\n「でも、俺はおまえが大好きだからよ\n　こうして一番に来てもらったわけだ」",
-  "en": "Seifer\n\"But I like you so much,\n I had you come first like this\""
+  "en": "Seifer\n\"But I like you so much,\n I had you come first like this.\""
  },
  {
   "id": 22,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "サイファー\n「俺は魔女の騎士になったんだぞ。\n　ガキのころからの夢だったぜ」",
-  "en": "Seifer\n\"I became the Witch's Knight, y'know.\n It's been my dream since I was a kid\""
+  "en": "Seifer\n\"I became the Witch's Knight, y'know.\n It's been my dream since I was a kid.\""
  },
  {
   "id": 24,
   "ja": "（……魔女の、騎士）",
-  "en": "(...The Witch's... Knight)"
+  "en": "(...The Witch's... Knight.)"
  },
  {
   "id": 25,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "{03:30}\n「……拷問、係だ」",
-  "en": "{03:30}\n\"...torture... guy\""
+  "en": "{03:30}\n\"...torture... guy.\""
  },
  {
   "id": 28,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "サイファー\n「魔女の騎士と悪の傭兵が戦う宿命の物語」",
-  "en": "Seifer\n\"Fated tale: Witch's Knight vs. evil merc\""
+  "en": "Seifer\n\"Fated tale: Witch's Knight vs. evil merc.\""
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "サイファー\n「さあ、{03:30}。\n　もう一度質問だ」",
-  "en": "Seifer\n\"Now, {03:30}.\n One more question\""
+  "en": "Seifer\n\"Now, {03:30}.\n One more question.\""
  },
  {
   "id": 35,
@@ -187,22 +187,22 @@
  {
   "id": 37,
   "ja": "「サイファー様、ガーデンへの\n　ミサイル発射準備ができたとの報告です」",
-  "en": "\"Sir Seifer, report that the missiles\n for the Gardens are ready to launch\""
+  "en": "\"Sir Seifer, report that the missiles\n for the Gardens are ready to launch.\""
  },
  {
   "id": 38,
   "ja": "サイファー\n「わかった」",
-  "en": "Seifer\n\"Got it\""
+  "en": "Seifer\n\"Got it.\""
  },
  {
   "id": 39,
   "ja": "サイファー\n「反魔女軍のＳｅｅＤを育てている罪で\n　{0E:22}・ガーデンは破壊される」",
-  "en": "Seifer\n\"For the crime of raising anti-Witch SeeDs,\n {0E:22} Garden will be destroyed\""
+  "en": "Seifer\n\"For the crime of raising anti-Witch SeeDs,\n {0E:22} Garden will be destroyed.\""
  },
  {
   "id": 40,
   "ja": "（……バカな）",
-  "en": "(...No way)"
+  "en": "(...No way.)"
  },
  {
   "id": 41,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "サイファー\n「まあ、イデアが決めたことだから\n　仕方ないってやつだ」",
-  "en": "Seifer\n\"Well, Edea decided it,\n so it can't be helped, as they say\""
+  "en": "Seifer\n\"Well, Edea decided it,\n so it can't be helped, as they say.\""
  },
  {
   "id": 43,
@@ -222,22 +222,22 @@
  {
   "id": 44,
   "ja": "サイファー\n「ガーデン破壊後はＳｅｅＤ狩りが始まる」",
-  "en": "Seifer\n\"After Garden's gone, the SeeD hunt begins\""
+  "en": "Seifer\n\"After Garden's gone, the SeeD hunt begins.\""
  },
  {
   "id": 45,
   "ja": "サイファー\n「俺はイデアの猟犬となって\n　おまえらを追い回してやるぜ」",
-  "en": "Seifer\n\"I'll be Edea's hound\n and chase you all down\""
+  "en": "Seifer\n\"I'll be Edea's hound\n and chase you all down.\""
  },
  {
   "id": 46,
   "ja": "サイファー\n「楽しみだろ、{03:30}。\n　それまで死ぬんじゃねえぞ」",
-  "en": "Seifer\n\"Something to look forward to, huh, {03:30}.\n Don't you die before then\""
+  "en": "Seifer\n\"Something to look forward to, huh, {03:30}.\n Don't you die before then?\""
  },
  {
   "id": 47,
   "ja": "サイファー\n「尋問を続けろ」",
-  "en": "Seifer\n\"Continue the interrogation\""
+  "en": "Seifer\n\"Continue the interrogation.\""
  },
  {
   "id": 48,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "{03:30}\n「……質問の、意味、が、わから、ない」",
-  "en": "{03:30}\n\"...I don't, get, the, meaning, of the question\""
+  "en": "{03:30}\n\"...I don't, get, the, meaning, of the question.\""
  },
  {
   "id": 50,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "{03:30}\n「臭い……息を……はきかけ、る、な」",
-  "en": "{03:30}\n\"You stink... don't... breathe, on, me\""
+  "en": "{03:30}\n\"You stink... don't... breathe, on, me.\""
  },
  {
   "id": 62,
@@ -322,12 +322,12 @@
  {
   "id": 64,
   "ja": "（……おやすみ）",
-  "en": "(...Good night)"
+  "en": "(...Good night.)"
  },
  {
   "id": 65,
   "ja": "所長\n「ちっ、完全に気を失いやがった」",
-  "en": "Warden\n\"Tch, he's completely out cold\""
+  "en": "Warden\n\"Tch, he's completely out cold.\""
  },
  {
   "id": 66,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "{03:30}\n「世界を……花で、いっぱい\n　……に、す、ること」",
-  "en": "{03:30}\n\"and fill... the world, with flowers\n ...that's, the, plan\""
+  "en": "{03:30}\n\"and fill... the world, with flowers\n ...that's, the, plan.\""
  },
  {
   "id": 70,
@@ -357,7 +357,7 @@
  {
   "id": 71,
   "ja": "{03:30}\n「ほ、んとう、だ」{01}「花を……見ると……\n　多く、の、人間は、戦意を、無くす……」",
-  "en": "{03:30}\n\"It's, true\"{01}\"When they... see flowers...\n most, people, lose, the will, to fight...\""
+  "en": "{03:30}\n\"It's, true.\"{01}\"When they... see flowers...\n most, people, lose, the will, to fight...\""
  },
  {
   "id": 72,
@@ -387,32 +387,32 @@
  {
   "id": 77,
   "ja": "所長\n「見張っていろ」",
-  "en": "Warden\n\"Keep watch\""
+  "en": "Warden\n\"Keep watch.\""
  },
  {
   "id": 78,
   "ja": "（ほうって……おいてくれ）",
-  "en": "(Just... leave me alone)"
+  "en": "(Just... leave me alone.)"
  },
  {
   "id": 79,
   "ja": "（俺は……眠りたい）",
-  "en": "(I... want to sleep)"
+  "en": "(I... want to sleep.)"
  },
  {
   "id": 80,
   "ja": "（……顔を……たたくな）",
-  "en": "(...Don't... slap my face)"
+  "en": "(...Don't... slap my face.)"
  },
  {
   "id": 81,
   "ja": "（……足に……さわるな）",
-  "en": "(...Don't... touch my legs)"
+  "en": "(...Don't... touch my legs.)"
  },
  {
   "id": 82,
   "ja": "（……眠らせろ）",
-  "en": "(...Let me sleep)"
+  "en": "(...Let me sleep.)"
  },
  {
   "id": 83,
@@ -452,12 +452,12 @@
  {
   "id": 90,
   "ja": "「ぺこぺこ」",
-  "en": "\"Grumble grumble\""
+  "en": "\"Grumble grumble.\""
  },
  {
   "id": 91,
   "ja": "{03:30}\n「なんだ？　わからない」",
-  "en": "{03:30}\n\"What?  I don't understand\""
+  "en": "{03:30}\n\"What?  I don't understand.\""
  },
  {
   "id": 92,
@@ -467,7 +467,7 @@
  {
   "id": 93,
   "ja": "「ラグナ」",
-  "en": "\"Laguna\""
+  "en": "\"Laguna.\""
  },
  {
   "id": 94,
@@ -497,7 +497,7 @@
  {
   "id": 99,
   "ja": "（……俺は……しっかりしてる）",
-  "en": "(...I am... together)"
+  "en": "(...I am... together.)"
  },
  {
   "id": 100,
@@ -507,7 +507,7 @@
  {
   "id": 101,
   "ja": "{03:30}\n「ひどい目にあった」",
-  "en": "{03:30}\n\"That was rough\""
+  "en": "{03:30}\n\"That was rough.\""
  },
  {
   "id": 102,
@@ -542,6 +542,6 @@
  {
   "id": 108,
   "ja": "キスティス\n「無事でなにより\n　さ、行きましょ」",
-  "en": "Quistis\n\"I'm glad you're safe.\n Now, let's go\""
+  "en": "Quistis\n\"I'm glad you're safe.\n Now, let's go.\""
  }
 ]

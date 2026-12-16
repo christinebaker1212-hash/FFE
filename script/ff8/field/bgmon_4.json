@@ -17,37 +17,37 @@
  {
   "id": 3,
   "ja": "「よぉ、また会ったな」",
-  "en": "\"Hey, we meet again\""
+  "en": "\"Hey, we meet again.\""
  },
  {
   "id": 4,
   "ja": "「よぉ、アンタが{03:30}かい？\n　噂は聞いてるよ」",
-  "en": "\"Hey, so you're {03:30}?\n I've heard the rumors\""
+  "en": "\"Hey, so you're {03:30}?\n I've heard the rumors.\""
  },
  {
   "id": 5,
   "ja": "「ところで、何か\n　欲しいアイテムはあるかい？\n　もちろん、お金はもらうけどね」",
-  "en": "\"By the way, is there\n any item you want?\n For a price, of course\""
+  "en": "\"By the way, is there\n any item you want?\n For a price, of course.\""
  },
  {
   "id": 6,
   "ja": "「なんか、欲しいもんあるかい？\n　もちろん、お金はもらうけどね」",
-  "en": "\"Anything you want?\n For a price, of course\""
+  "en": "\"Anything you want?\n For a price, of course.\""
  },
  {
   "id": 7,
   "ja": "ジョーカー\n「なんか、欲しいもんあるかい？\n　もちろん、お金はもらうけどね」",
-  "en": "Joker\n\"Anything you want?\n For a price, of course\""
+  "en": "Joker\n\"Anything you want?\n For a price, of course.\""
  },
  {
   "id": 8,
   "ja": "「カードかい？\n　……………………」{01}「悪いけど、アンタじゃ\n　力不足かな？\n　もうチョット、強くなったら\n　相手してあげるよ」",
-  "en": "\"Cards?\n ...............\"{01}\"Sorry, but I think you're\n not up to it yet?\n Get a little stronger,\n and I'll play you\""
+  "en": "\"Cards?\n ...............\"{01}\"Sorry, but I think you're\n not up to it yet?\n Get a little stronger,\n and I'll play you.\""
  },
  {
   "id": 9,
   "ja": "「へぇ、だいぶ勝ってきた\n　みたいじゃんか」{01}「いいよ、勝負しようか？」{01}「ん？　ＣＣ団？\n　あぁ、そうだよ」{01}「俺は\n　カードマジシャン『ジョーカー』」{01}「って言っても、ＣＣ団でも\n　つまはじきされてる半端者だけどね～」",
-  "en": "\"Hey, looks like you've won\n quite a few already\"{01}\"Sure, let's play, shall we?\"{01}\"Hm? The CC Group?\n Yeah, that's right\"{01}\"I'm\n Card Magician 'Joker'\"{01}\"Not that I'm anything but a misfit\n even the CC Group shuns, though~\""
+  "en": "\"Hey, looks like you've won\n quite a few already.\"{01}\"Sure, let's play, shall we?\"{01}\"Hm? The CC Group?\n Yeah, that's right.\"{01}\"I'm\n Card Magician 'Joker'\"{01}\"Not that I'm anything but a misfit\n even the CC Group shuns, though~\""
  },
  {
   "id": 10,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 43,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  },
  {
   "id": 45,
@@ -232,11 +232,11 @@
  {
   "id": 46,
   "ja": "ジョーカー\n「強いよなぁ、アンタ。\n　ま、約束だ\n　チョット、その『バトル計』貸してくれよ」",
-  "en": "Joker\n\"You're strong, you know.\n Well, a promise is a promise.\n Lend me that 'Battle Meter' a sec\""
+  "en": "Joker\n\"You're strong, you know.\n Well, a promise is a promise.\n Lend me that 'Battle Meter' a sec.\""
  },
  {
   "id": 47,
   "ja": "ジョーカー\n「………………\n　よしっと」{01}「ハイヨ、これで\n　Ｇ．Ｆ．の情報が見れるはずだぜぇ」",
-  "en": "Joker\n\".........\n There we go\"{01}\"Here ya go, now you should\n be able to see G.F. info\""
+  "en": "Joker\n\".........\n There we go.\"{01}\"Here ya go, now you should\n be able to see G.F. info.\""
  }
 ]

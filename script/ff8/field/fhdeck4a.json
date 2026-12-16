@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「我々には\n　戦意はありません」",
-  "en": "\"We have\n no hostile intent\""
+  "en": "\"We have\n no hostile intent.\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "シド学園長\n「ここです」",
-  "en": "Headmaster Cid\n\"Here\""
+  "en": "Headmaster Cid\n\"Here.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "シド学園長\n「……そうですね。\n　残念ですが、たしかにそうですね」",
-  "en": "Headmaster Cid\n\"...I suppose so.\n Sadly, that's certainly true\""
+  "en": "Headmaster Cid\n\"...I suppose so.\n Sadly, that's certainly true.\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "シド学園長\n「{03:30}。\n　君はエルオーネを知ってるはずです」{01}「ガーデンのどこかにいるはずだから\n　ここに連れて来てもらえますか？」",
-  "en": "Headmaster Cid\n\"{03:30}.\n You should know Ellone\"{01}\"She should be somewhere in Garden,\n so could you bring her here?\""
+  "en": "Headmaster Cid\n\"{03:30}.\n You should know Ellone.\"{01}\"She should be somewhere in Garden,\n so could you bring her here?\""
  },
  {
   "id": 9,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "シド学園長\n「エルオーネをここに\n　連れてきて下さい」",
-  "en": "Headmaster Cid\n\"Please bring Ellone\n here\""
+  "en": "Headmaster Cid\n\"Please bring Ellone\n here.\""
  },
  {
   "id": 13,
   "ja": "シュウ\n「私も、あとで捜しに行くわ」",
-  "en": "Xu\n\"I'll go look for her later too\""
+  "en": "Xu\n\"I'll go look for her later too.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「よろしく\n　お願いします」",
-  "en": "\"We're counting\n on you\""
+  "en": "\"We're counting\n on you.\""
  },
  {
   "id": 16,
@@ -87,11 +87,11 @@
  {
   "id": 17,
   "ja": "（自分のことは自分でなんとかすればいい）",
-  "en": "(You should just handle your own problems)"
+  "en": "(You should just handle your own problems.)"
  },
  {
   "id": 18,
   "ja": "（俺は今まで誰にも頼らずに生きてきた。\n　辛いことも苦しいことも飲み込んで\n　そうやって生きてきた）",
-  "en": "(I've lived until now without relying on anyone.\n Swallowing the hard and the painful things,\n that's how I've lived)"
+  "en": "(I've lived until now without relying on anyone.\n Swallowing the hard and the painful things,\n that's how I've lived.)"
  }
 ]

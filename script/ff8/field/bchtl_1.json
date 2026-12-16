@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "受付の女性\n「ようこそ\n　青きバラムホテルへ」",
-  "en": "Receptionist\n\"Welcome\n to the Blue Balamb Hotel\""
+  "en": "Receptionist\n\"Welcome\n to the Blue Balamb Hotel.\""
  },
  {
   "id": 1,
@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "ベルボーイ\n「何かございましたら\n　ご遠慮なく申しつけ下さい」",
-  "en": "Bellboy\n\"If there's anything you need,\n please don't hesitate to ask\""
+  "en": "Bellboy\n\"If there's anything you need,\n please don't hesitate to ask.\""
  },
  {
   "id": 4,
   "ja": "「よぉ、兄ちゃん。\n　ここは、いい町だなぁ」",
-  "en": "\"Hey there, young fella.\n This is a nice town\""
+  "en": "\"Hey there, young fella.\n This is a nice town.\""
  },
  {
   "id": 5,
   "ja": "「こんな町で隠居して\n　左うちわで暮らしたいもんだよ」",
-  "en": "\"I'd love to retire in a town like this\n and live a life of ease\""
+  "en": "\"I'd love to retire in a town like this\n and live a life of ease.\""
  },
  {
   "id": 6,
   "ja": "「うちのうるさい女房も\n　ここに住めば、少しは\n　毒が抜けるんじゃないかな」",
-  "en": "\"If my nagging wife lived here,\n maybe she'd lose a little\n of her venom\""
+  "en": "\"If my nagging wife lived here,\n maybe she'd lose a little\n of her venom.\""
  },
  {
   "id": 7,
@@ -42,32 +42,32 @@
  {
   "id": 8,
   "ja": "「優雅な話が聞けたわ。\n　こんな田舎町と違って\n　何でも流行り物がそろうんですって」",
-  "en": "\"I got to hear such elegant stories.\n Unlike this country town, they say\n there you can find all the latest things\""
+  "en": "\"I got to hear such elegant stories.\n Unlike this country town, they say\n there you can find all the latest things.\""
  },
  {
   "id": 9,
   "ja": "受付の女性\n「……と、ごめんなさい\n　話に夢中になってしまって」",
-  "en": "Receptionist\n\"...Oh, I'm sorry,\n I got so caught up in the conversation\""
+  "en": "Receptionist\n\"...Oh, I'm sorry,\n I got so caught up in the conversation.\""
  },
  {
   "id": 10,
   "ja": "「今度、何か買ってきてあげるよ。\n　君のこと、気に入ったからね」",
-  "en": "\"Next time, I'll bring you something.\n I've taken a liking to you\""
+  "en": "\"Next time, I'll bring you something.\n I've taken a liking to you.\""
  },
  {
   "id": 11,
   "ja": "「ふふふ。\n　期待しないで、お待ちしております」",
-  "en": "\"Hehehe.\n I'll wait, without expectations\""
+  "en": "\"Hehehe.\n I'll wait, without expectations.\""
  },
  {
   "id": 12,
   "ja": "「今度は、どうぞ、奥様もご一緒に\n　いらして下さいね」",
-  "en": "\"Next time, please do bring\n your wife along, too\""
+  "en": "\"Next time, please do bring\n your wife along, too.\""
  },
  {
   "id": 13,
   "ja": "「きっと、この町のこと\n　お客様以上に、お気に召すと思いますわ」",
-  "en": "\"I'm sure she'll love this town\n even more than you do, sir\""
+  "en": "\"I'm sure she'll love this town\n even more than you do, sir.\""
  },
  {
   "id": 14,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "「そして、俺は投資が生き甲斐さ。\n　君に投資してみたいね」",
-  "en": "\"And investing is mine.\n I'd like to invest in you\""
+  "en": "\"And investing is mine.\n I'd like to invest in you.\""
  },
  {
   "id": 16,
   "ja": "「ああ、カードね。\n　だいたいは、ここの宿主に\n　巻き上げられちゃったんだよ」",
-  "en": "\"Ah, cards.\n The innkeeper here took\n most of mine off me\""
+  "en": "\"Ah, cards.\n The innkeeper here took\n most of mine off me.\""
  },
  {
   "id": 17,
@@ -202,6 +202,6 @@
  {
   "id": 40,
   "ja": "（なんだ？　よく聞こえないぞ？）",
-  "en": "(What? I can't hear them well)"
+  "en": "(What? I can't hear them well.)"
  }
 ]

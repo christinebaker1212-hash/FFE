@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「うちの旦那が生きていればねぇ……\n　こんなヤツら、やっつけてやるのにねぇ」",
-  "en": "\"If only my husband were still alive...\n he'd give these types a thrashing, he would\""
+  "en": "\"If only my husband were still alive...\n he'd give these types a thrashing, he would.\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「どんなことでもいいんだよ。\n　ずいぶん、気前がいいよな」",
-  "en": "\"Anything at all, they say.\n Mighty generous of 'em\""
+  "en": "\"Anything at all, they say.\n Mighty generous of 'em.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "「じゃあ、探してみようかなぁ\n　エルオーネ」",
-  "en": "\"Then maybe I'll go look for her...\n Ellone\""
+  "en": "\"Then maybe I'll go look for her...\n Ellone.\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "「本当かは知らないけれど\n　情報屋ってのも、バラムに来てるんだってさ」",
-  "en": "\"Dunno if it's true, but they say\n an Info Dealer's come to Balamb too\""
+  "en": "\"Dunno if it's true, but they say\n an Info Dealer's come to Balamb too.\""
  },
  {
   "id": 10,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「ガツンと乗り込んで\n　ぶったおして来るくらいの無茶は\n　若いうちにしておきなさいよ」",
-  "en": "\"Storming right in and knocking 'em flat,\n that kind of recklessness\n you oughta do while you're young\""
+  "en": "\"Storming right in and knocking 'em flat,\n that kind of recklessness\n you oughta do while you're young.\""
  },
  {
   "id": 13,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "『さすがに今度、確認しないで通したら\n　給料減らされるよな』",
-  "en": "\"If I let 'em through without checking again,\n they'll cut my pay for sure this time\""
+  "en": "\"If I let 'em through without checking again,\n they'll cut my pay for sure this time.\""
  },
  {
   "id": 20,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "『おうおう！\n　絶対、怪しい』",
-  "en": "\"Yeah, yeah!\n Totally suspicious\""
+  "en": "\"Yeah, yeah!\n Totally suspicious.\""
  },
  {
   "id": 25,
@@ -157,12 +157,12 @@
  {
   "id": 31,
   "ja": "ガルバディア兵\n「{06:22}指揮官{06:27}どのが、パトロールと言いながら\n　昼寝しに行った……なんて聞いたら\n　青スジ立てて怒るだろうな」",
-  "en": "Galbadian Soldier\n\"If she heard the {06:22}Commander{06:27} said 'patrol'\n and went off to take a nap...\n she'd get mad enough to pop a vein\""
+  "en": "Galbadian Soldier\n\"If she heard the {06:22}Commander{06:27} said 'patrol'\n and went off to take a nap...\n she'd get mad enough to pop a vein.\""
  },
  {
   "id": 32,
   "ja": "ガルバディア兵\n「{06:23}司令官{06:27}さまの、あの無言の圧力……\n　ヘビに　にらまれたカエルの心地だぜ」",
-  "en": "Galbadian Soldier\n\"The Lady {06:23}Commandant{06:27}'s silent pressure...\n I feel like a frog  stared down by a snake\""
+  "en": "Galbadian Soldier\n\"The Lady {06:23}Commandant{06:27}'s silent pressure...\n I feel like a frog  stared down by a snake.\""
  },
  {
   "id": 33,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "ガルバディア兵\n「じゃあ、{06:22}指揮官{06:27}どのを\n　連れてきてよ」",
-  "en": "Galbadian Soldier\n\"Well then, bring the {06:22}Commander{06:27}\n here\""
+  "en": "Galbadian Soldier\n\"Well then, bring the {06:22}Commander{06:27}\n here.\""
  },
  {
   "id": 39,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "雷神\n「ふ、風神\n　ヒステリーは良くないんだもんよ」{01}「ちゃんとパトロールしてたもんよ。\n　サボってた探索犬を\n　たたき起こしてきたもんよ」",
-  "en": "Raijin\n\"F-Fujin,\n hysterics ain't good, ya know\"{01}\"I was patrollin' proper, ya know.\n I went and woke up\n the search dog that was slackin', ya know\""
+  "en": "Raijin\n\"F-Fujin,\n hysterics ain't good, ya know.\"{01}\"I was patrollin' proper, ya know.\n I went and woke up\n the search dog that was slackin', ya know.\""
  },
  {
   "id": 44,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "雷神\n「……う、\n　ちょっと痛そうだもんよ」",
-  "en": "Raijin\n\"...Ugh,\n that looks like it'd hurt a bit, ya know\""
+  "en": "Raijin\n\"...Ugh,\n that looks like it'd hurt a bit, ya know.\""
  },
  {
   "id": 58,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "ガルバディア兵\n「{06:23}司令官{06:27}さま、あんまり{06:22}指揮官{06:27}どのが\n　戻ってこないから、怒っちゃってね」{01}「ホテルのドアを閉めて\n　{06:22}指揮官{06:27}どのを、閉め出すってさ」",
-  "en": "Galbadian Soldier\n\"The Lady {06:23}Commandant{06:27} got mad, see,\n 'cause the {06:22}Commander{06:27} won't come back\"{01}\"She says she'll shut the hotel door\n and lock the {06:22}Commander{06:27} out\""
+  "en": "Galbadian Soldier\n\"The Lady {06:23}Commandant{06:27} got mad, see,\n 'cause the {06:22}Commander{06:27} won't come back.\"{01}\"She says she'll shut the hotel door\n and lock the {06:22}Commander{06:27} out.\""
  },
  {
   "id": 63,
@@ -327,12 +327,12 @@
  {
   "id": 65,
   "ja": "ガルバディア兵\n「今日は、やめておいた方が\n　いいと思うよ」",
-  "en": "Galbadian Soldier\n\"I think you'd better\n give it up for today\""
+  "en": "Galbadian Soldier\n\"I think you'd better\n give it up for today.\""
  },
  {
   "id": 66,
   "ja": "ガルバディア兵\n「それにしても、{06:22}指揮官{06:27}どの\n　今日のサボリ時間は新記録だったなぁ」",
-  "en": "Galbadian Soldier\n\"Still, the {06:22}Commander{06:27}'s\n slacking time today was a new record\""
+  "en": "Galbadian Soldier\n\"Still, the {06:22}Commander{06:27}'s\n slacking time today was a new record.\""
  },
  {
   "id": 67,
@@ -362,6 +362,6 @@
  {
   "id": 72,
   "ja": "ガルバディア兵\n「はい、{06:22}指揮官{06:27}どの！\n　{06:23}司令官{06:27}さまは、ぷんぷんです」",
-  "en": "Galbadian Soldier\n\"Yes, {06:22}Commander{06:27}!\n The Lady {06:23}Commandant{06:27} is fuming\""
+  "en": "Galbadian Soldier\n\"Yes, {06:22}Commander{06:27}!\n The Lady {06:23}Commandant{06:27} is fuming.\""
  }
 ]

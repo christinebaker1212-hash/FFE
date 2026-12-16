@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "デリング大統領\n「君……{09:50}\n　今ので２７回目だ」",
-  "en": "President Deling\n\"You...{09:50}\n that makes 27 times\""
+  "en": "President Deling\n\"You...{09:50}\n that makes 27 times.\""
  },
  {
   "id": 2,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "デリング大統領\n「……{09:50}\n　これでは、あのお方も気苦労が絶えんな」{01}「まぁ、今の私には……\n　直接関係の無いことかもしれんがな」",
-  "en": "President Deling\n\"...{09:50}\n At this rate, that person's worries never end\"{01}\"Well, for me at present...\n it may not be my direct concern\""
+  "en": "President Deling\n\"...{09:50}\n At this rate, that person's worries never end.\"{01}\"Well, for me at present...\n it may not be my direct concern.\""
  },
  {
   "id": 5,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "{03:34}\n「……デリング大統領！」{01}「無駄な抵抗を……しなければ\n　危害は……加えないわ」",
-  "en": "{03:34}\n\"...President Deling!\"{01}\"If you don't... put up a useless fight,\n we won't... harm you\""
+  "en": "{03:34}\n\"...President Deling!\"{01}\"If you don't... put up a useless fight,\n we won't... harm you.\""
  },
  {
   "id": 20,
   "ja": "デリング大統領\n「抵抗をしたら……\n　どうなるというのかね……{09:60}お嫁{09:50}さん」",
-  "en": "President Deling\n\"And if I do fight...\n what happens then...{09:60} little{09:50} bride\""
+  "en": "President Deling\n\"And if I do fight...\n what happens then...{09:60} little{09:50} bride.\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "デリング大統領\n「残念だったな……」{01}「私は大統領ではない。\n　世間で言うところの影武者という奴だ」",
-  "en": "President Deling\n\"Too bad...\"{01}\"I am not the President.\n What the world calls a body double\""
+  "en": "President Deling\n\"Too bad...\"{01}\"I am not the President.\n What the world calls a body double?\""
  },
  {
   "id": 24,
@@ -147,6 +147,6 @@
  {
   "id": 29,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

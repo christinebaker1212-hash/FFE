@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "ツクリテ\n「いずれ来る変化の時のために……今日も励むか」",
-  "en": "Crafter\n\"For the change to come... I'll toil again today\""
+  "en": "Crafter\n\"For the change ahead... I'll toil again today.\""
  },
  {
   "id": 1,
   "ja": "ツクリテ\n「何度来ても、無理なもんは無理だ」",
-  "en": "Crafter\n\"Come all you like, impossible is impossible\""
+  "en": "Crafter\n\"Come all you like, impossible is impossible.\""
  },
  {
   "id": 2,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "ツクリテ\n「？……ははあ、\n　メッセージをのせて手直ししたか」",
-  "en": "Crafter\n\"?... Ahh, I see,\n he reworked it to carry a message\""
+  "en": "Crafter\n\"?... Ahh, I see,\n he reworked it to carry a message.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ツクリテ\n「おお、なつかしき声だ」",
-  "en": "Crafter\n\"Oh, a voice I've missed\""
+  "en": "Crafter\n\"Oh, a voice I've missed.\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「……まかせるか」",
-  "en": "{03:30}\n\"...Guess I'll leave it to him\""
+  "en": "{03:30}\n\"...Guess I'll leave it to him.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ツクリテ\n「ラグナ像建造を再開したようだな……\n　嫌な予感がするな……依頼がなければいいが」",
-  "en": "Crafter\n\"Seems the Laguna statue work has resumed...\n I've a bad feeling... I hope I'm not asked\""
+  "en": "Crafter\n\"Seems the Laguna statue work has resumed...\n I've a bad feeling... I hope I'm not asked.\""
  },
  {
   "id": 14,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "ツクリテ\n「ここに住むものの多くは\n　外に良い印象を持っていないが\n　私は外の素晴らしさを少し知っている」",
-  "en": "Crafter\n\"Many who live here\n don't think well of the outside,\n but I know a bit of how wonderful it is\""
+  "en": "Crafter\n\"Many who live here\n don't think well of the outside,\n but I know a bit of how wonderful it is.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ツクリテ\n「『ツクリテ』には我々シュミ族と同じ魂がある。\n　そういう人種がいるだけでも外には価値がある」",
-  "en": "Crafter\n\"The 'Crafters' share the soul of us Shumi.\n Such people alone make the outside worth it\""
+  "en": "Crafter\n\"The 'Crafters' share the soul of us Shumi.\n Such people alone make the outside worth it.\""
  },
  {
   "id": 19,
@@ -102,27 +102,27 @@
  {
   "id": 20,
   "ja": "ツクリテ\n「こういうのとか」",
-  "en": "Crafter\n\"Things like this\""
+  "en": "Crafter\n\"Things like this.\""
  },
  {
   "id": 21,
   "ja": "ツクリテ\n「こういうの」",
-  "en": "Crafter\n\"Like this\""
+  "en": "Crafter\n\"Like this.\""
  },
  {
   "id": 22,
   "ja": "ツクリテ\n「さーびす」",
-  "en": "Crafter\n\"Bonuuus\""
+  "en": "Crafter\n\"Bonuuus.\""
  },
  {
   "id": 23,
   "ja": "ツクリテ\n「おまえも『ツクリテ』の一人だ\n　と言ってくれた。\n　大変光栄な事だ」",
-  "en": "Crafter\n\"You're a 'Crafter' too,\n they told me.\n It's a great honor\""
+  "en": "Crafter\n\"You're a 'Crafter' too,\n they told me.\n It's a great honor.\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「水って……まさか」",
-  "en": "{03:30}\n\"Water... don't tell me\""
+  "en": "{03:30}\n\"Water... don't tell me.\""
  },
  {
   "id": 25,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "ツクリテ\n「？……かまわないが\n　ただの洗いもの用の石だぞ」",
-  "en": "Crafter\n\"?... I don't mind,\n but it's just a stone for washing things\""
+  "en": "Crafter\n\"?... I don't mind,\n but it's just a stone for washing things.\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「いいんだ」",
-  "en": "{03:30}\n\"It's fine\""
+  "en": "{03:30}\n\"It's fine.\""
  },
  {
   "id": 28,
@@ -157,42 +157,42 @@
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことバラムのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことガルバディアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことトラビアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then.\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことセントラのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then.\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことドールのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then.\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then.\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　ここと宇宙のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then.\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game\""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game.\""
  },
  {
   "id": 39,

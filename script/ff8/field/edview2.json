@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「いやな空の色だねぇ……\n　やっぱり、空は青空がいいねぇ……」{01}「こんな色だと、年甲斐もなく……\n　ちょっぴり、こうふ……{09:30}ゴホゴホゴホッ」{01}「いやだよ！\n　おばあちゃんからかっちゃ……おほほほ」",
-  "en": "\"What a nasty color the sky is...\n A clear blue sky is best, after all...\"{01}\"A color like this makes me, at my age...\n a teensy bit exci...{09:30}cough cough cough\"{01}\"Oh, stop it!\n Teasing an old granny... oh ho ho ho\""
+  "en": "\"What a nasty color the sky is...\n A clear blue sky is best, after all...\"{01}\"A color like this makes me, at my age...\n a teensy bit exci...{09:30}cough cough cough.\"{01}\"Oh, stop it!\n Teasing an old granny... oh ho ho ho.\""
  },
  {
   "id": 1,
@@ -17,6 +17,6 @@
  {
   "id": 3,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

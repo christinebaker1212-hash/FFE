@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「あっ、久しぶり～\n　わたしカード少し強くなったよ」",
-  "en": "\"Oh, long time no see~\n My cards got a little stronger\""
+  "en": "\"Oh, long time no see~\n My cards got a little stronger.\""
  },
  {
   "id": 1,
@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "「あっ、{03:34}って言ったっけ、彼女……\n　早くよくなるといいね」",
-  "en": "\"Oh, {03:34}, was it, that girl...\n I hope she gets better soon\""
+  "en": "\"Oh, {03:34}, was it, that girl...\n I hope she gets better soon.\""
  },
  {
   "id": 4,
   "ja": "「あっ、委員長\n　最近、あんまりガーデンにいないね\n　いそがしそう。がんばってね」",
-  "en": "\"Oh, Chairman,\n you're hardly in Garden lately.\n Looks busy. Hang in there\""
+  "en": "\"Oh, Chairman,\n you're hardly in Garden lately.\n Looks busy. Hang in there.\""
  },
  {
   "id": 5,
   "ja": "「あっ、たまには私と\n　カードで遊びましょう」",
-  "en": "\"Oh, play cards with me\n once in a while\""
+  "en": "\"Oh, play cards with me\n once in a while.\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「はよ～、えっ？　学園長？\n　さっき、ここらへんで見たよ」",
-  "en": "\"Mornin'~, huh? The Headmaster?\n I saw him around here just now\""
+  "en": "\"Mornin'~, huh? The Headmaster?\n I saw him around here just now.\""
  },
  {
   "id": 8,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「はよはよ～、いいんちょうだ\n　委員長はいいんちょう～\n　キャハハ」",
-  "en": "\"Mornin' mornin'~, it's the Chairman\n The Chairman's a chair-mannn~\n Kyahaha\""
+  "en": "\"Mornin' mornin'~, it's the Chairman.\n The Chairman's a chair-mannn~\n Kyahaha.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「はよはよ～、私は元気\n　ううん、元気になるの。\n　いつまでも後ろ向きではだめぇ\n　私は前を向いて元気に元気ぃ～」",
-  "en": "\"Mornin' mornin'~, I'm fine\n No, I'm gonna be fine.\n Can't keep looking back forever\n I'll look forward, fine and fine~\""
+  "en": "\"Mornin' mornin'~, I'm fine\n No, I'm gonna be fine.\n Can't keep looking back forever.\n I'll look forward, fine and fine~\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "「おはようございます先輩！\n　今日も、いい天気ですね」",
-  "en": "\"Good morning, sir!\n Nice weather again today, isn't it\""
+  "en": "\"Good morning, sir!\n Nice weather again today, isn't it?\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「おはようございます先輩\n　学園長を捜しているのですか？\n　さきほど保健室でおみかけしました」",
-  "en": "\"Good morning, sir.\n Are you looking for the Headmaster?\n I saw him in the infirmary just now\""
+  "en": "\"Good morning, sir.\n Are you looking for the Headmaster?\n I saw him in the infirmary just now.\""
  },
  {
   "id": 17,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "「おはようございます委員長。\n　やっぱり、{03:30}先輩はすごいです\n　なにがって……\n　も、もう全部です」",
-  "en": "\"Good morning, Chairman.\n You really are amazing, {03:30}, sir.\n At what...?\n W-well, everything\""
+  "en": "\"Good morning, Chairman.\n You really are amazing, {03:30}, sir.\n At what...?\n W-well, everything.\""
  },
  {
   "id": 20,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "「おはようございます先輩。\n　僕はこのガーデンを離れませんよ。\n　もう１つの家みたいなものですから」",
-  "en": "\"Good morning, sir.\n I won't leave this Garden.\n It's like a second home to me\""
+  "en": "\"Good morning, sir.\n I won't leave this Garden.\n It's like a second home to me.\""
  },
  {
   "id": 22,
@@ -117,17 +117,17 @@
  {
   "id": 23,
   "ja": "「校庭」",
-  "en": "\"Schoolyard\""
+  "en": "\"Schoolyard.\""
  },
  {
   "id": 24,
   "ja": "「保健室」",
-  "en": "\"Infirmary\""
+  "en": "\"Infirmary.\""
  },
  {
   "id": 25,
   "ja": "ガーデン教師\n「夜間の訓練施設以外の出入りは\n　禁じている」{01}「もどりたまえ」",
-  "en": "Garden Faculty\n\"At night, entry anywhere but the\n Training Center is prohibited\"{01}\"Go back\""
+  "en": "Garden Faculty\n\"At night, entry anywhere but the\n Training Center is prohibited.\"{01}\"Go back.\""
  },
  {
   "id": 26,
@@ -237,42 +237,42 @@
  {
   "id": 47,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:22}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
  },
  {
   "id": 48,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:20}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then let's mix in the {0E:20} rules\n and play, OK?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:20} rules\n and play, OK?\""
  },
  {
   "id": 49,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:25}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
  },
  {
   "id": 50,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:26}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
  },
  {
   "id": 51,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:23}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
  },
  {
   "id": 52,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、Ｆ．Ｈ．のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
  },
  {
   "id": 53,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、宇宙のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
  },
  {
   "id": 54,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:21}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
  },
  {
   "id": 55,
@@ -392,7 +392,7 @@
  {
   "id": 78,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 79,
@@ -402,6 +402,6 @@
  {
   "id": 80,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

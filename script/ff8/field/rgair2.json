@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "キスティス\n「ここが、私の担当らしいから\n　ここでだけ、勝負してあげるわ」",
-  "en": "Quistis\n\"Seems this spot is my post,\n so here's the only place I'll play you\""
+  "en": "Quistis\n\"Seems this spot is my post,\n so here's the only place I'll play you.\""
  },
  {
   "id": 2,
@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "キスティス\n「はい、お待たせ」",
-  "en": "Quistis\n\"There, sorry to keep you waiting\""
+  "en": "Quistis\n\"There, sorry to keep you waiting.\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「はい、はい。\n　私と勝負するんだったら\n　カードは５枚以上用意するように」",
-  "en": "Quistis\n\"Yes, yes.\n If you want to play against me,\n have at least 5 cards ready\""
+  "en": "Quistis\n\"Yes, yes.\n If you want to play against me,\n have at least 5 cards ready.\""
  },
  {
   "id": 6,
@@ -72,82 +72,82 @@
  {
   "id": 14,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『オープン』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Open'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Open'{06:27} rule.\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『セイム』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Same'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Same'{06:27} rule.\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『プラス』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Plus'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Plus'{06:27} rule.\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『ランダムハンド』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Random Hand'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Random Hand'{06:27} rule.\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『サドンデス』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Sudden Death'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Sudden Death'{06:27} rule.\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『リトライ』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Retry'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Retry'{06:27} rule.\""
  },
  {
   "id": 20,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『ウォールセイム』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Wall Same'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Wall Same'{06:27} rule.\""
  },
  {
   "id": 21,
   "ja": "キスティス\n「久しぶりに\n　{06:25}『エレメンタル』{06:27}ルールを入れようかしら」",
-  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Elemental'{06:27} rule\""
+  "en": "Quistis\n\"It's been a while, so maybe\n I'll put in the {06:25}'Elemental'{06:27} rule.\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「たまには、{06:25}『オープン』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Open'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Open'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「たまには、{06:25}『セイム』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Same'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Same'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「たまには、{06:25}『プラス』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Plus'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Plus'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「たまには、{06:25}『ランダムハンド』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Random Hand'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Random Hand'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「たまには、{06:25}『サドンデス』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Sudden Death'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Sudden Death'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 27,
   "ja": "キスティス\n「たまには{06:25}『リトライ』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Retry'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Retry'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 28,
   "ja": "キスティス\n「たまには{06:25}『ウォールセイム』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Wall Same'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Wall Same'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 29,
   "ja": "キスティス\n「たまには{06:25}『エレメンタル』{06:27}ルールを\n　やめるのも一考ね」",
-  "en": "Quistis\n\"Dropping the {06:25}'Elemental'{06:27} rule\n once in a while is worth a thought\""
+  "en": "Quistis\n\"Dropping the {06:25}'Elemental'{06:27} rule\n once in a while is worth a thought.\""
  },
  {
   "id": 30,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 37,
@@ -192,6 +192,6 @@
  {
   "id": 38,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "{03:34}\n「わたし、この{0E:20}の、軍の、\n　大佐の、カーウェイの娘です」",
-  "en": "{03:34}\n\"I'm this {0E:20}'s, army's,\n colonel's, Caraway's daughter\""
+  "en": "{03:34}\n\"I'm this {0E:20}'s, army's,\n colonel's, Caraway's daughter.\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「これから、父がお世話になると思って\n　本日は、ご挨拶に、来ました、あ、参りました」",
-  "en": "{03:34}\n\"Since my father will be in your care from now,\n today I came, to, greet you, er, I have come\""
+  "en": "{03:34}\n\"Since my father will be in your care from now,\n today I came, to, greet you, er, I have come.\""
  },
  {
   "id": 6,
@@ -52,17 +52,17 @@
  {
   "id": 10,
   "ja": "{03:34}\n「こわかったの、わたし、こわかったの」",
-  "en": "{03:34}\n\"I was scared, I, I was so scared\""
+  "en": "{03:34}\n\"I was scared, I, I was so scared.\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「もう終わった」",
-  "en": "{03:30}\n\"It's over now\""
+  "en": "{03:30}\n\"It's over now.\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「こわかったんだよ……」{01}「ほんとに、こわかったんだよ」",
-  "en": "{03:34}\n\"I was scared...\"{01}\"I was really, really scared\""
+  "en": "{03:34}\n\"I was scared...\"{01}\"I was really, really scared.\""
  },
  {
   "id": 13,
@@ -72,26 +72,26 @@
  {
   "id": 14,
   "ja": "{03:34}\n「だめだったの、ひとりじゃだめだったの」{01}「わたし、ひとりじゃ戦えなかったの」",
-  "en": "{03:34}\n\"I couldn't, I couldn't do it alone\"{01}\"I couldn't fight by myself\""
+  "en": "{03:34}\n\"I couldn't, I couldn't do it alone.\"{01}\"I couldn't fight by myself.\""
  },
  {
   "id": 15,
   "ja": "（……そのへんがシロウトなんだよな）",
-  "en": "(...That's what makes her an amateur)"
+  "en": "(...That's what makes her an amateur.)"
  },
  {
   "id": 16,
   "ja": "{03:30}\n「もう行く」",
-  "en": "{03:30}\n\"I'm going now\""
+  "en": "{03:30}\n\"I'm going now.\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「あんたの命令はおぼえている」",
-  "en": "{03:30}\n\"I remember your orders\""
+  "en": "{03:30}\n\"I remember your orders.\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「俺のそばから離れるな」",
-  "en": "{03:30}\n\"Don't leave my side\""
+  "en": "{03:30}\n\"Don't leave my side.\""
  }
 ]

@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「見事なり、か弱き人間たちよ！\n　我が剣を、おぬしたちにささげよう」{01}「おぬしたちが、我が助けをもとめる時、\n　我は出でて、おぬしたちを助けるであろう」",
-  "en": "\"Splendid, frail humans!\n I offer you my sword\"{01}\"When you seek my aid,\n I shall come forth and aid you\""
+  "en": "\"Splendid, frail humans!\n I offer you my sword.\"{01}\"When you seek my aid,\n I shall come forth and aid you.\""
  },
  {
   "id": 4,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "（もう一度トライする）\n（簡単にして再トライ・ＨＰ＋２００）\n（ここでやめる・ゲームオーバー）",
-  "en": "(Try once more)\n(Retry on easy - HP+200)\n(Quit here - Game Over)"
+  "en": "(Try once more.)\n(Retry on easy - HP+200)\n(Quit here - Game Over)"
  },
  {
   "id": 9,

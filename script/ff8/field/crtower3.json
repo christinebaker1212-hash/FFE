@@ -17,32 +17,32 @@
  {
   "id": 3,
   "ja": "「像に左目が埋め込まれている」\nとる\nそのままにする",
-  "en": "\"A left eye is set in the statue\"\nTake it\nLeave it"
+  "en": "\"A left eye is set in the statue.\"\nTake it\nLeave it"
  },
  {
   "id": 4,
   "ja": "「左目は持っていない」",
-  "en": "\"You don't have the left eye\""
+  "en": "\"You don't have the left eye.\""
  },
  {
   "id": 5,
   "ja": "「像の左目があいている」\n左目をうめこむ\nそのままにする",
-  "en": "\"The statue's left eye is empty\"\nSet the left eye\nLeave it"
+  "en": "\"The statue's left eye is empty.\"\nSet the left eye\nLeave it"
  },
  {
   "id": 6,
   "ja": "「像に右目が埋め込まれている」\nとる\nそのままにする",
-  "en": "\"A right eye is set in the statue\"\nTake it\nLeave it"
+  "en": "\"A right eye is set in the statue.\"\nTake it\nLeave it"
  },
  {
   "id": 7,
   "ja": "「右目は持っていない」",
-  "en": "\"You don't have the right eye\""
+  "en": "\"You don't have the right eye.\""
  },
  {
   "id": 8,
   "ja": "「像の右目があいている」\n右目をうめこむ\nそのままにする",
-  "en": "\"The statue's right eye is empty\"\nSet the right eye\nLeave it"
+  "en": "\"The statue's right eye is empty.\"\nSet the right eye\nLeave it"
  },
  {
   "id": 9,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "「我が力欲しくば、汝ら戦士の力を示すがいい」",
-  "en": "\"Desirest my power? Show thy might, warriors\""
+  "en": "\"Desirest my power? Show thy might, warriors.\""
  },
  {
   "id": 14,
   "ja": "「我が元へ来たりて、みごと組み伏してみせよ」",
-  "en": "\"Come to me, and bring me down if thou canst\""
+  "en": "\"Come to me, and bring me down if thou canst.\""
  },
  {
   "id": 15,

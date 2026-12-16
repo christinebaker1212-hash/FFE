@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "セルフィ\n「まだ」",
-  "en": "Selphie\n\"Not yet\""
+  "en": "Selphie\n\"Not yet.\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「どもども、みなさん」",
-  "en": "Irvine\n\"Hey hey, everyone\""
+  "en": "Irvine\n\"Hey hey, everyone.\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「え～本日あつまってもらったのは\n　わがセルフィバンドに協力して\n　もらうためであります」",
-  "en": "Irvine\n\"Ahem~ the reason we've gathered you today\n is to have you help out\n our Selphie Band\""
+  "en": "Irvine\n\"Ahem~ the reason we've gathered you today\n is to have you help out\n our Selphie Band.\""
  },
  {
   "id": 6,
   "ja": "アーヴァイン\n「こちらがプロデューサーのセルフィ」",
-  "en": "Irvine\n\"This is our producer, Selphie\""
+  "en": "Irvine\n\"This is our producer, Selphie.\""
  },
  {
   "id": 7,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "セルフィ\n「今回のコンサートには{03:30}の指揮官\n　就任祝いも兼ねてまして」{01}「友だちとして、今回の演奏を\n　彼にプレゼントしたいと思っています」",
-  "en": "Selphie\n\"This concert also doubles as a celebration\n of {03:30} becoming Commander\"{01}\"As his friends, we'd like to give\n him this performance as a present\""
+  "en": "Selphie\n\"This concert also doubles as a celebration\n of {03:30} becoming Commander.\"{01}\"As his friends, we'd like to give\n him this performance as a present.\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「たのしそうね」",
-  "en": "Quistis\n\"Sounds like fun\""
+  "en": "Quistis\n\"Sounds like fun.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "アーヴァイン\n「いるでしょ、ここに」",
-  "en": "Irvine\n\"They're right here\""
+  "en": "Irvine\n\"They're right here.\""
  },
  {
   "id": 12,
@@ -77,22 +77,22 @@
  {
   "id": 15,
   "ja": "{03:34}\n「やってみないとわからないよ」",
-  "en": "{03:34}\n\"You won't know unless you try\""
+  "en": "{03:34}\n\"You won't know unless you try.\""
  },
  {
   "id": 16,
   "ja": "セルフィ\n「ま、とにかく楽器と譜面用意したから\n　４人でメンバー組んで」",
-  "en": "Selphie\n\"Anyway, I got instruments and sheet music,\n so form a group of 4\""
+  "en": "Selphie\n\"Anyway, I got instruments and sheet music,\n so form a group of 4.\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「おっもしろそ～」",
-  "en": "{03:34}\n\"Sounds like fu~n\""
+  "en": "{03:34}\n\"Sounds like fu~n.\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「あ、ごめん。\n　{03:34}メンバーじゃないの」",
-  "en": "Selphie\n\"Ah, sorry.\n {03:34}, you're not a member\""
+  "en": "Selphie\n\"Ah, sorry.\n {03:34}, you're not a member.\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "セルフィ\n「ううん。{03:34}にはもっと大事な\n　役やってもらうから」",
-  "en": "Selphie\n\"Nope. {03:34}, you've got a much\n more important role\""
+  "en": "Selphie\n\"Nope. {03:34}, you've got a much\n more important role.\""
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "セルフィ\n「ん～～実はそこでみんなに相談なのよ\n　あたし、転校してきてこのイベントを\n　ひきついだでしょ」{01}「前の人がすすめてきた楽曲の譜面が\n　あるんだけど、ガーデン激突時の混乱で\n　バラバラになっちゃったの」{01}「４つのパートでなりたってる楽曲なんだけど\n　今ここに８つのパートの譜面があるの」",
-  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"There's music for the last person's song,\n but in the chaos of\n the Garden crash it got all scattered\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts\""
+  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"There's music for the last person's song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
  },
  {
   "id": 23,
@@ -122,17 +122,17 @@
  {
   "id": 24,
   "ja": "アーヴァイン\n「つまり、８つのパートのうち４つのパートを\n　選んで演奏すれば、正しい曲を弾けるわ」{01}「でも間違ったパートを選択しちゃうと\n　へんな曲になってしまう」",
-  "en": "Irvine\n\"So, if we choose 4 of the 8 parts\n and play 'em, we get the right song\"{01}\"But if we pick the wrong parts,\n it turns into a weird song\""
+  "en": "Irvine\n\"So, if we choose 4 of the 8 parts\n and play 'em, we get the right song.\"{01}\"But if we pick the wrong parts,\n it turns into a weird song.\""
  },
  {
   "id": 25,
   "ja": "セルフィ\n「今からみんなに楽器持ってもらって\n　ひとりひとり弾いてもらうから」{01}「それを聞いてアーヴァインに正解を\n　選んでもらうの」",
-  "en": "Selphie\n\"Now I'm gonna hand everyone an instrument\n and have you play one at a time\"{01}\"Then Irvine listens to 'em and picks\n the right one\""
+  "en": "Selphie\n\"Now I'm gonna hand everyone an instrument\n and have you play one at a time.\"{01}\"Then Irvine listens to 'em and picks\n the right one.\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「さっそくやろうぜ」",
-  "en": "Irvine\n\"Let's get started\""
+  "en": "Irvine\n\"Let's get started.\""
  },
  {
   "id": 27,

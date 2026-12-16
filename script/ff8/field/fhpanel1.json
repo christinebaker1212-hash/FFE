@@ -27,22 +27,22 @@
  {
   "id": 5,
   "ja": "{03:34}\n「そう、なんでもいいの」{01}「なんでもいいから、もっとわたしたちに\n　話してってこと」",
-  "en": "{03:34}\n\"Yes, anything is fine\"{01}\"Anything at all, we want you to\n talk to us more, is what I mean\""
+  "en": "{03:34}\n\"Yes, anything is fine.\"{01}\"Anything at all, we want you to\n talk to us more, is what I mean.\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「わたしたちで役に立てることがあったら\n　頼ってね、相談してねってこと」{01}「そうしてくれたら、わたしたちだって\n　いままで以上にがんばるのにって\n　キスティスたちと話したの」",
-  "en": "{03:34}\n\"If there's anything we can help with,\n rely on us, talk to us, is what I mean\"{01}\"I was talking with Quistis and the others,\n saying if you did that, we'd try even\n harder than before\""
+  "en": "{03:34}\n\"If there's anything we can help with,\n rely on us, talk to us, is what I mean.\"{01}\"I was talking with Quistis and the others,\n saying if you did that, we'd try even\n harder than before.\""
  },
  {
   "id": 7,
   "ja": "（他人に頼ると……\n　いつかつらい思いをするんだ）",
-  "en": "(If you rely on others...\n someday you'll get hurt)"
+  "en": "(If you rely on others...\n someday you'll get hurt.)"
  },
  {
   "id": 8,
   "ja": "（いつまでも一緒にいられる\n　わけじゃないんだ）",
-  "en": "(It's not like we can be\n together forever)"
+  "en": "(It's not like we can be\n together forever.)"
  },
  {
   "id": 9,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "（だったら最初から１人がいい。\n　仲間なんて……いなくていい）",
-  "en": "(So then, better to be alone from the start.\n Friends... I don't need them)"
+  "en": "(So then, better to be alone from the start.\n Friends... I don't need them.)"
  },
  {
   "id": 14,
   "ja": "{03:34}\n「みんなには悪いけど\n　なんか、やらしいねえ」",
-  "en": "{03:34}\n\"Sorry to everyone,\n but it's kinda icky\""
+  "en": "{03:34}\n\"Sorry to everyone,\n but it's kinda icky.\""
  },
  {
   "id": 15,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "{03:34}\n「ちがうよ、{03:30}。\n　やらしいって言ったのはこの曲のことだよ」{01}「私の大好きな曲なのに\n　演奏がなんかやらしい感じがして\n　ずっと気になってたの、だから……」",
-  "en": "{03:34}\n\"No, {03:30}.\n When I said icky, I meant this song\"{01}\"It's my favorite song,\n but the performance feels kinda icky,\n it's been bugging me, so...\""
+  "en": "{03:34}\n\"No, {03:30}.\n When I said icky, I meant this song.\"{01}\"It's my favorite song,\n but the performance feels kinda icky,\n it's been bugging me, so...\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「……もういいよ」",
-  "en": "{03:30}\n\"...Forget it\""
+  "en": "{03:30}\n\"...Forget it.\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "{03:30}\n「そうするしかなくなったら\n　あんたたちに相談する。頼る」{01}「これでいいだろ？」",
-  "en": "{03:30}\n\"If it comes to where I have no choice,\n I'll talk to you guys. I'll rely on you\"{01}\"That good enough?\""
+  "en": "{03:30}\n\"If it comes to where I have no choice,\n I'll talk to you guys. I'll rely on you.\"{01}\"That good enough?\""
  },
  {
   "id": 24,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "{03:30}\n「悪かったな」",
-  "en": "{03:30}\n\"Sorry about that\""
+  "en": "{03:30}\n\"Sorry about that.\""
  },
  {
   "id": 27,
   "ja": "{03:34}\n「悪いってなんか思ってないくせに！\n　もう話は終わりってことでしょ、それ」",
-  "en": "{03:34}\n\"You don't even think you did anything wrong!\n That just means 'we're done,' doesn't it\""
+  "en": "{03:34}\n\"You don't even think you did anything wrong!\n That just means 'we're done,' doesn't it.\""
  },
  {
   "id": 28,
@@ -157,12 +157,12 @@
  {
   "id": 31,
   "ja": "{03:34}\n「なんか、全然わからない」",
-  "en": "{03:34}\n\"I just don't get it at all\""
+  "en": "{03:34}\n\"I just don't get it at all.\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「俺はべつにあんたに\n　わかってもらいたいわけじゃない」",
-  "en": "{03:30}\n\"I don't particularly need\n you to understand me\""
+  "en": "{03:30}\n\"I don't particularly need\n you to understand me.\""
  },
  {
   "id": 33,
@@ -172,17 +172,17 @@
  {
   "id": 34,
   "ja": "{03:30}\n「俺は誰かに……あんたたちに\n　自分のことをわかってもらおうなんて\n　思ってない」",
-  "en": "{03:30}\n\"I never thought about having someone...\n having you guys\n understand me\""
+  "en": "{03:30}\n\"I never thought about having someone...\n having you guys\n understand me.\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「ちがうよ、{03:30}。\n　わからないって言ったのはこの演奏のことだよ」",
-  "en": "{03:34}\n\"No, {03:30}.\n When I said I don't get it, I meant the playing\""
+  "en": "{03:34}\n\"No, {03:30}.\n When I said I don't get it, I meant the music.\""
  },
  {
   "id": 36,
   "ja": "{03:34}\n「私の大好きな曲なのに演奏が変なんだもん。\n　みんなには悪いけど、さっきから気になってたの」",
-  "en": "{03:34}\n\"It's my favorite song, but they play it weird.\n Sorry to them, but it's been bugging me\""
+  "en": "{03:34}\n\"It's my favorite song, but they play it weird.\n Sorry to them, but it's been bugging me.\""
  },
  {
   "id": 37,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "{03:34}\n「ちがうよ、{03:30}。\n　いらいらするって言ったのはこの曲のことだよ」",
-  "en": "{03:34}\n\"No, {03:30}.\n When I said irritating, I meant this song\""
+  "en": "{03:34}\n\"No, {03:30}.\n When I said irritating, I meant this song.\""
  },
  {
   "id": 40,
@@ -207,12 +207,12 @@
  {
   "id": 41,
   "ja": "{03:34}\n「もっとお話ししたいよ」",
-  "en": "{03:34}\n\"I want to talk more\""
+  "en": "{03:34}\n\"I want to talk more.\""
  },
  {
   "id": 42,
   "ja": "{03:30}\n「俺は自分が話したいときに\n　話したい相手と話したいことを話す」",
-  "en": "{03:30}\n\"I talk when I want to talk,\n with who I want, about what I want\""
+  "en": "{03:30}\n\"I talk when I want to talk,\n with who I want, about what I want.\""
  },
  {
   "id": 43,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "（そういう意味じゃない）",
-  "en": "(That's not what I meant)"
+  "en": "(That's not what I meant.)"
  },
  {
   "id": 49,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "{03:34}\n「気づかなかった」",
-  "en": "{03:34}\n\"I didn't notice\""
+  "en": "{03:34}\n\"I didn't notice.\""
  },
  {
   "id": 51,
@@ -262,17 +262,17 @@
  {
   "id": 52,
   "ja": "{03:34}\n「こんなステキな夜、楽しい音楽……\n　となりにはカッコいい男の子」",
-  "en": "{03:34}\n\"Such a lovely night, fun music...\n and a cool guy next to me\""
+  "en": "{03:34}\n\"Such a lovely night, fun music...\n and a cool guy next to me.\""
  },
  {
   "id": 53,
   "ja": "{03:34}\n「おまけに、そのカッコいい彼は\n　考えてくれてるの」{01}「わたしが言ったことについて\n　きっと、一生懸命考えてくれてる」",
-  "en": "{03:34}\n\"Plus, that cool guy\n is thinking it over\"{01}\"About what I said,\n I'm sure he's thinking really hard\""
+  "en": "{03:34}\n\"Plus, that cool guy\n is thinking it over.\"{01}\"About what I said,\n I'm sure he's thinking really hard.\""
  },
  {
   "id": 54,
   "ja": "{03:34}\n「彼、なにも言わないけど\n　わたしにはわかるんだ」",
-  "en": "{03:34}\n\"He doesn't say anything,\n but I can tell\""
+  "en": "{03:34}\n\"He doesn't say anything,\n but I can tell.\""
  },
  {
   "id": 55,
@@ -297,27 +297,27 @@
  {
   "id": 59,
   "ja": "{03:34}\n「みんなで一緒にいられるのって\n　今だけかもしれないでしょ？」{01}「だから、せっかく一緒なんだから\n　たっくさんお話ししたほうが\n　いいと思うんだ」",
-  "en": "{03:34}\n\"Us all being together like this\n might only be for now, right?\"{01}\"So since we're together,\n I think we should talk\n lots and lots\""
+  "en": "{03:34}\n\"Us all being together like this\n might only be for now, right?\"{01}\"So since we're together,\n I think we should talk\n lots and lots.\""
  },
  {
   "id": 60,
   "ja": "{03:30}\n「……今だけか」{01}「明日いなくなるかもしれない\n　仲間なんていらない」",
-  "en": "{03:30}\n\"...Only for now, huh\"{01}\"I don't need friends who\n might be gone tomorrow\""
+  "en": "{03:30}\n\"...Only for now, huh?\"{01}\"I don't need friends who\n might be gone tomorrow.\""
  },
  {
   "id": 61,
   "ja": "{03:34}\n「なんでも悪く考えちゃうんだね」",
-  "en": "{03:34}\n\"You always think the worst, don't you\""
+  "en": "{03:34}\n\"You always think the worst, don't you?\""
  },
  {
   "id": 62,
   "ja": "{03:34}\n「未来の保証なんて\n　誰にも出来ないよ」",
-  "en": "{03:34}\n\"No one can\n guarantee the future\""
+  "en": "{03:34}\n\"No one can\n guarantee the future.\""
  },
  {
   "id": 63,
   "ja": "{03:34}\n「だから、い・ま、なの」",
-  "en": "{03:34}\n\"That's why it's N-O-W\""
+  "en": "{03:34}\n\"That's why it's N-O-W.\""
  },
  {
   "id": 64,
@@ -337,32 +337,32 @@
  {
   "id": 67,
   "ja": "{03:34}\n「{03:30}はそのことだけ覚えといて」{01}「１人じゃどうしようもなくなった時に\n　思い出して」",
-  "en": "{03:34}\n\"{03:30}, just remember that\"{01}\"When you can't do anything alone,\n remember it\""
+  "en": "{03:34}\n\"{03:30}, just remember that.\"{01}\"When you can't do anything alone,\n remember it.\""
  },
  {
   "id": 68,
   "ja": "{03:34}\n「みんな、待ってるから」",
-  "en": "{03:34}\n\"Everyone'll be waiting\""
+  "en": "{03:34}\n\"Everyone'll be waiting.\""
  },
  {
   "id": 69,
   "ja": "{03:34}\n「保証はないけど、明日とか明後日とか\n　そんなにすぐにいなくなったりしないよ」",
-  "en": "{03:34}\n\"No guarantees, but tomorrow, the day after,\n nobody's going to disappear that soon\""
+  "en": "{03:34}\n\"No guarantees, but tomorrow, the day after,\n nobody's going to disappear that soon.\""
  },
  {
   "id": 70,
   "ja": "{03:34}\n「{03:30}がしたいことって何？\n　今とか将来とか」",
-  "en": "{03:34}\n\"What do you want to do, {03:30}?\n Now, or in the future\""
+  "en": "{03:34}\n\"What do you want to do, {03:30}?\n Now, or in the future.\""
  },
  {
   "id": 71,
   "ja": "（……わからないんだよな）",
-  "en": "(...I don't know)"
+  "en": "(...I don't know.)"
  },
  {
   "id": 72,
   "ja": "{03:30}\n「悪いな、そういう話ならパスだ」",
-  "en": "{03:30}\n\"Sorry, if that's the topic, I'll pass\""
+  "en": "{03:30}\n\"Sorry, if that's the topic, I'll pass.\""
  },
  {
   "id": 73,
@@ -372,7 +372,7 @@
  {
   "id": 74,
   "ja": "{03:34}\n「遠い将来の話は……わたしもパス。\n　よくわからないの」",
-  "en": "{03:34}\n\"The far future... I'll pass too.\n I don't really know\""
+  "en": "{03:34}\n\"The far future... I'll pass too.\n I don't really know.\""
  },
  {
   "id": 75,
@@ -382,6 +382,6 @@
  {
   "id": 76,
   "ja": "{03:34}\n「……こうしてたいな」",
-  "en": "{03:34}\n\"...I want to stay like this\""
+  "en": "{03:34}\n\"...I want to stay like this.\""
  }
 ]

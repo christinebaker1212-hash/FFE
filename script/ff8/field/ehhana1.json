@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「あらためて見るとなかなかいい感じね」",
-  "en": "Quistis\n\"Looking at it again, it's quite nice\""
+  "en": "Quistis\n\"Looking at it again, it's quite nice.\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「ああ、花畑だろ？\n　すっかり忘れてたな」",
-  "en": "{03:30}\n\"Ah, the flower field?\n I'd completely forgotten\""
+  "en": "{03:30}\n\"Ah, the flower field?\n I'd completely forgotten.\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「{03:30}が自分のまわりに\n　はりめぐらせている壁をものともせず\n　ぐいぐい中にはいろうとする{03:34}」",
-  "en": "Quistis\n\"{03:34}, pushing her way in, paying\n no heed to the walls {03:30} put up\n all around himself\""
+  "en": "Quistis\n\"{03:34}, pushing her way in, paying\n no heed to the walls {03:30} put up\n all around himself.\""
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "キスティス\n「意外とあっさり降伏したわね」",
-  "en": "Quistis\n\"He surrendered surprisingly easily\""
+  "en": "Quistis\n\"He surrendered surprisingly easily.\""
  },
  {
   "id": 6,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "キスティス\n「……{03:30}変わったわ」{01}「頭の中は{03:34}でいっぱいって感じ。\n　試験前じゃなくて良かったわね」",
-  "en": "Quistis\n\"...{03:30}, you've changed\"{01}\"Your head seems full of {03:34}.\n Good thing it's not right before an exam\""
+  "en": "Quistis\n\"...{03:30}, you've changed.\"{01}\"Your head seems full of {03:34}.\n Good thing it's not right before an exam.\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「じゃ、ごゆっくり」",
-  "en": "Quistis\n\"Well, take your time\""
+  "en": "Quistis\n\"Well, take your time.\""
  },
  {
   "id": 9,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "セルフィ\n「だから{03:34}の押せ押せ作戦は\n　うまく行かないってのが、あたしの予想」",
-  "en": "Selphie\n\"So my prediction was that {03:34}'s\n push-push strategy wouldn't work\""
+  "en": "Selphie\n\"So my prediction was that {03:34}'s\n push-push strategy wouldn't work.\""
  },
  {
   "id": 14,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "セルフィ\n「あ、あたし？　あたしは、おおぜいで\n　ワイワイしてるのがいいなあ」",
-  "en": "Selphie\n\"Wh-me? Me, I like it better\n whooping it up with lots of people\""
+  "en": "Selphie\n\"Wh-me? Me, I like it better\n whooping it up with lots of people.\""
  },
  {
   "id": 17,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "ゼル\n「わりいわりい」",
-  "en": "Zell\n\"Sorry, sorry\""
+  "en": "Zell\n\"Sorry, sorry.\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「なんだよ」",
-  "en": "{03:30}\n\"What is it\""
+  "en": "{03:30}\n\"What is it?\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「いやいや、気がきかなくてすまねえ」",
-  "en": "Zell\n\"Nah, nah, sorry for not takin' the hint\""
+  "en": "Zell\n\"Nah, nah, sorry for not takin' the hint.\""
  },
  {
   "id": 21,
@@ -112,17 +112,17 @@
  {
   "id": 22,
   "ja": "{03:34}\n「ゼルはどうなの？\n　あの図書館の女の子」",
-  "en": "{03:34}\n\"What about you, Zell?\n That girl from the library\""
+  "en": "{03:34}\n\"What about you, Zell?\n That girl from the library.\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「え！？　なんだそれ」",
-  "en": "Zell\n\"Huh!? What's that supposed to mean\""
+  "en": "Zell\n\"Huh!? What's that supposed to mean.\""
  },
  {
   "id": 24,
   "ja": "{03:34}\n「ガーデンの女子はほとんど知ってるし\n　わたしだって、すぐに気づいたもの」",
-  "en": "{03:34}\n\"Most of the Garden girls know,\n and even I noticed right away\""
+  "en": "{03:34}\n\"Most of the Garden girls know,\n and even I noticed right away.\""
  },
  {
   "id": 25,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "{03:30}\n「なんだよ」",
-  "en": "{03:30}\n\"What is it\""
+  "en": "{03:30}\n\"What is it?\""
  },
  {
   "id": 28,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:34}\n「ごめんね、アーヴァイン」",
-  "en": "{03:34}\n\"Sorry, Irvine\""
+  "en": "{03:34}\n\"Sorry, Irvine.\""
  },
  {
   "id": 31,
@@ -182,17 +182,17 @@
  {
   "id": 36,
   "ja": "{03:34}\n「【仮】約束します」",
-  "en": "{03:34}\n\"[Temp] I promise\""
+  "en": "{03:34}\n\"[Temp] I promise.\""
  },
  {
   "id": 37,
   "ja": "{03:34}\n「どうなっちゃうのかな、わたし」",
-  "en": "{03:34}\n\"What's going to happen to me\""
+  "en": "{03:34}\n\"What's going to happen to me.\""
  },
  {
   "id": 38,
   "ja": "{03:30}\n「……気にするな」{01}「昔から良い魔女はたくさんいた。\n　イデアもそうだった」",
-  "en": "{03:30}\n\"...Don't worry about it\"{01}\"There've been many good Witches.\n Edea was one too\""
+  "en": "{03:30}\n\"...Don't worry about it.\"{01}\"There've been many good Witches.\n Edea was one too.\""
  },
  {
   "id": 39,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "{03:34}\n「でも、イデアは……」{01}「わたしだってアルティミシアが\n　中に入ってきたらどうなるかわからない」",
-  "en": "{03:34}\n\"But, Edea...\"{01}\"I don't know what I'd do either\n if Ultimecia came inside me\""
+  "en": "{03:34}\n\"But, Edea...\"{01}\"I don't know what I'd do either\n if Ultimecia came inside me.\""
  },
  {
   "id": 41,
@@ -212,17 +212,17 @@
  {
   "id": 42,
   "ja": "{03:34}\n「今度は……どうなるんだろう」",
-  "en": "{03:34}\n\"What'll happen... next time\""
+  "en": "{03:34}\n\"What'll happen... next time.\""
  },
  {
   "id": 43,
   "ja": "{03:34}\n「今度は……何をしちゃうんだろう」",
-  "en": "{03:34}\n\"What'll I... do next time\""
+  "en": "{03:34}\n\"What'll I... do next time.\""
  },
  {
   "id": 44,
   "ja": "{03:34}\n「世界中を敵にまわして\n　……戦うのかな……いやだな……こわいな」",
-  "en": "{03:34}\n\"Make the whole world my enemy\n ...and fight? I don't want that... I'm scared\""
+  "en": "{03:34}\n\"Make the whole world my enemy\n ...and fight? I don't want that... I'm scared.\""
  },
  {
   "id": 45,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "（世界中を敵にまわしてもだいじょうぶ）",
-  "en": "(It's okay, even if the world's your enemy)"
+  "en": "(It's okay, even if the world's your enemy.)"
  },
  {
   "id": 47,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "（俺は……そう、魔女の騎士）",
-  "en": "(I'm... right, the Witch's Knight)"
+  "en": "(I'm... right, the Witch's Knight.)"
  },
  {
   "id": 49,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "{03:34}\n「でも、{03:30}ならいいかな。\n　{03:30}以外ならやだな」",
-  "en": "{03:34}\n\"But if it's {03:30}, maybe it's okay.\n Anyone but {03:30}, I'd hate it\""
+  "en": "{03:34}\n\"But if it's {03:30}, maybe it's okay.\n Anyone but {03:30}, I'd hate it.\""
  },
  {
   "id": 54,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "{03:34}\n「アルティミシアは未来の世界にいて\n　わたしに入ってくるんだよ」{01}「わたしの身体が\n　アルティミシアに使われるんだよ」",
-  "en": "{03:34}\n\"Ultimecia's in the future world,\n and she comes inside me\"{01}\"My body\n gets used by Ultimecia\""
+  "en": "{03:34}\n\"Ultimecia's in the future world,\n and she comes inside me.\"{01}\"My body\n gets used by Ultimecia.\""
  },
  {
   "id": 60,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "{03:30}\n「……考える。\n　方法は……きっと見つかるはずだ」",
-  "en": "{03:30}\n\"...I'll think of something.\n I'm sure... I'll find a way\""
+  "en": "{03:30}\n\"...I'll think of something.\n I'm sure... I'll find a way.\""
  },
  {
   "id": 62,
@@ -317,22 +317,22 @@
  {
   "id": 63,
   "ja": "{03:30}\n「ああ、見つけてやる。\n　俺を信じろ」",
-  "en": "{03:30}\n\"Yeah, I'll find it.\n Trust me\""
+  "en": "{03:30}\n\"Yeah, I'll find it.\n Trust me.\""
  },
  {
   "id": 64,
   "ja": "{03:34}\n「……うん、信じる」",
-  "en": "{03:34}\n\"...Okay, I trust you\""
+  "en": "{03:34}\n\"...Okay, I trust you.\""
  },
  {
   "id": 65,
   "ja": "{03:34}\n「{03:30}が方法を見つけるまで\n　わたし、やっぱり……」{01}「やっぱり、エスタのあの施設にいようかな。\n　その方が、{03:30}も安心だよね」",
-  "en": "{03:34}\n\"Until {03:30} finds a way,\n maybe I should...\"{01}\"maybe I should stay in that facility in Esta.\n You'd feel safer too, {03:30}, right\""
+  "en": "{03:34}\n\"Until {03:30} finds a way,\n maybe I should...\"{01}\"maybe I should stay in that facility in Esta.\n You'd feel safer too, {03:30}, right?\""
  },
  {
   "id": 66,
   "ja": "{03:30}\n「……それは無駄だ」",
-  "en": "{03:30}\n\"...That's pointless\""
+  "en": "{03:30}\n\"...That's pointless.\""
  },
  {
   "id": 67,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "{03:30}\n「{03:34}は……俺のそばからはなれるな」",
-  "en": "{03:30}\n\"{03:34}... don't leave my side\""
+  "en": "{03:30}\n\"{03:34}... don't leave my side.\""
  },
  {
   "id": 69,
@@ -357,17 +357,17 @@
  {
   "id": 71,
   "ja": "{03:30}\n「なんだよ」",
-  "en": "{03:30}\n\"What is it\""
+  "en": "{03:30}\n\"What is it?\""
  },
  {
   "id": 72,
   "ja": "{03:34}\n「その言葉がはじまりだったの」",
-  "en": "{03:34}\n\"Those words were how it started\""
+  "en": "{03:34}\n\"Those words were how it started.\""
  },
  {
   "id": 73,
   "ja": "{03:30}\n「なんだよ、それ」",
-  "en": "{03:30}\n\"What're you talking about\""
+  "en": "{03:30}\n\"What're you talking about.\""
  },
  {
   "id": 74,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "{03:30}\n「いや、きっとこれはＧ．Ｆ．のせいだ。\n　それで忘れてしまったんだ」",
-  "en": "{03:30}\n\"No, this must be the G.F.'s fault.\n That's why I forgot\""
+  "en": "{03:30}\n\"No, this must be the G.F.'s fault.\n That's why I forgot.\""
  },
  {
   "id": 78,
@@ -397,7 +397,7 @@
  {
   "id": 79,
   "ja": "{03:30}\n「……元気でたみたいだな」",
-  "en": "{03:30}\n\"...Looks like you've cheered up\""
+  "en": "{03:30}\n\"...Looks like you've cheered up.\""
  },
  {
   "id": 80,
@@ -412,22 +412,22 @@
  {
   "id": 82,
   "ja": "{03:34}\n「夢、見たんだ。\n　こわい夢だったんだ」",
-  "en": "{03:34}\n\"I had a dream.\n It was a scary dream\""
+  "en": "{03:34}\n\"I had a dream.\n It was a scary dream.\""
  },
  {
   "id": 83,
   "ja": "{03:34}\n「{03:30}と約束するの。\n　いっしょに流れ星を見る約束なの」",
-  "en": "{03:34}\n\"I make a promise with {03:30}.\n A promise to watch shooting stars together\""
+  "en": "{03:34}\n\"I make a promise with {03:30}.\n A promise to watch shooting stars together.\""
  },
  {
   "id": 84,
   "ja": "{03:34}\n「おしゃれして、もらった指輪もつけたの」{01}「でも、さあ、お出かけって時になっても\n　待ち合わせ場所、思い出せないの」",
-  "en": "{03:34}\n\"I dress up, and wear the ring you gave me\"{01}\"But when it's time to go out,\n I can't remember where we're meeting\""
+  "en": "{03:34}\n\"I dress up, and wear the ring you gave me.\"{01}\"But when it's time to go out,\n I can't remember where we're meeting.\""
  },
  {
   "id": 85,
   "ja": "{03:34}\n「約束の場所、思い出せないけど\n　{03:30}に会いたくて走るの」",
-  "en": "{03:34}\n\"I can't remember the promised place,\n but I want to see {03:30}, so I run\""
+  "en": "{03:34}\n\"I can't remember the promised place,\n but I want to see {03:30}, so I run.\""
  },
  {
   "id": 86,
@@ -442,22 +442,22 @@
  {
   "id": 88,
   "ja": "{03:34}\n「{03:30}、どこ！　って叫んだら目がさめた」",
-  "en": "{03:34}\n\"I yelled '{03:30}, where are you!' and woke up\""
+  "en": "{03:34}\n\"I yelled '{03:30}, where are you!' and woke up.\""
  },
  {
   "id": 89,
   "ja": "{03:34}\n「わたし、泣いてた」",
-  "en": "{03:34}\n\"I was crying\""
+  "en": "{03:34}\n\"I was crying.\""
  },
  {
   "id": 90,
   "ja": "{03:34}\n「ゴメン、こんな話しても\n　なんて言ったらいいかわからないよね」",
-  "en": "{03:34}\n\"Sorry, telling you something like this,\n you don't know what to say, huh\""
+  "en": "{03:34}\n\"Sorry, telling you something like this,\n you don't know what to say, huh?\""
  },
  {
   "id": 91,
   "ja": "{03:34}\n「でも、話してると、こわいこと\n　考えなくてすむの」",
-  "en": "{03:34}\n\"But when I'm talking, I don't have\n to think about scary things\""
+  "en": "{03:34}\n\"But when I'm talking, I don't have\n to think about scary things.\""
  },
  {
   "id": 92,
@@ -472,22 +472,22 @@
  {
   "id": 94,
   "ja": "{03:30}\n「ちゃんと約束しなかったからだ」",
-  "en": "{03:30}\n\"Is because we didn't make a real promise\""
+  "en": "{03:30}\n\"Is because we didn't make a real promise.\""
  },
  {
   "id": 95,
   "ja": "{03:34}\n「そっか」",
-  "en": "{03:34}\n\"I see\""
+  "en": "{03:34}\n\"I see.\""
  },
  {
   "id": 96,
   "ja": "{03:30}\n「ここにしよう」",
-  "en": "{03:30}\n\"Let's make it here\""
+  "en": "{03:30}\n\"Let's make it here.\""
  },
  {
   "id": 97,
   "ja": "{03:30}\n「俺……ここにいるから」",
-  "en": "{03:30}\n\"I'll... be here\""
+  "en": "{03:30}\n\"I'll... be here.\""
  },
  {
   "id": 98,
@@ -507,12 +507,12 @@
  {
   "id": 101,
   "ja": "{03:30}\n「俺、ここで{03:34}を待ってるから\n　……来てくれ」",
-  "en": "{03:30}\n\"I'll be here waiting for you, {03:34}\n ...so come\""
+  "en": "{03:30}\n\"I'll be here waiting for you, {03:34}\n ...so come.\""
  },
  {
   "id": 102,
   "ja": "{03:34}\n「わかった。\n　わたしもここに来る」",
-  "en": "{03:34}\n\"Got it.\n I'll come here too\""
+  "en": "{03:34}\n\"Got it.\n I'll come here too.\""
  },
  {
   "id": 103,
@@ -522,7 +522,7 @@
  {
   "id": 104,
   "ja": "{03:34}\n「絶対、だからね」",
-  "en": "{03:34}\n\"For sure, okay\""
+  "en": "{03:34}\n\"For sure, okay?\""
  },
  {
   "id": 105,
@@ -532,22 +532,22 @@
  {
   "id": 106,
   "ja": "ゼル\n「す、すまない！\n　でも、緊急事態なんだ」",
-  "en": "Zell\n\"S-sorry!\n But it's an emergency\""
+  "en": "Zell\n\"S-sorry!\n But it's an emergency.\""
  },
  {
   "id": 107,
   "ja": "ゼル\n「飛空艇に無線が入った。\n　エスタの大統領官邸からだ」{01}「魔女アルティミシアを倒す作戦がある。\n　実行部隊としてＳｅｅＤを雇いたいって」",
-  "en": "Zell\n\"A radio call came into the airship.\n From the Presidential Palace in Esta\"{01}\"They've got a plan to beat Witch Ultimecia.\n They wanna hire SeeD as the strike force\""
+  "en": "Zell\n\"A radio call came into the airship.\n From the Presidential Palace in Esta.\"{01}\"They've got a plan to beat Witch Ultimecia.\n They wanna hire SeeD as the strike force.\""
  },
  {
   "id": 108,
   "ja": "{03:30}\n「……{03:34}を取り戻すための\n　ワナかもしれない」",
-  "en": "{03:30}\n\"...It could be a trap\n to get {03:34} back\""
+  "en": "{03:30}\n\"...It could be a trap\n to get {03:34} back.\""
  },
  {
   "id": 109,
   "ja": "ゼル\n「それが……\n　無線で話した男の名前がキロスってんだ」{01}「キロスって、もしかしたら\n　あのキロスじゃねえのか？」",
-  "en": "Zell\n\"The thing is...\n the guy on the radio said his name's Kiros\"{01}\"Kiros... could it be\n that Kiros?\""
+  "en": "Zell\n\"The thing is...\n the guy on the radio said his name's Kiros.\"{01}\"Kiros... could it be\n that Kiros?\""
  },
  {
   "id": 110,
@@ -557,7 +557,7 @@
  {
   "id": 111,
   "ja": "{03:30}\n「……行ってみるか」",
-  "en": "{03:30}\n\"...Let's go see\""
+  "en": "{03:30}\n\"...Let's go see.\""
  },
  {
   "id": 112,
@@ -567,12 +567,12 @@
  {
   "id": 113,
   "ja": "（気にしてるから、魔女の話は\n　しない方がいいよな）",
-  "en": "(She's worried about it, so I'd better\n not bring up the Witch stuff)"
+  "en": "(She's worried about it, so I'd better\n not bring up the Witch stuff.)"
  },
  {
   "id": 114,
   "ja": "（魔女でもいいのにな）",
-  "en": "(I don't mind if she's a Witch)"
+  "en": "(I don't mind if she's a Witch.)"
  },
  {
   "id": 115,

@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "ゾーン\n「ま、適当な場所に立ってくれ」",
-  "en": "Zone\n\"Well, stand wherever ya like\""
+  "en": "Zone\n\"Well, stand wherever ya like.\""
  },
  {
   "id": 1,
   "ja": "ゾーン\n「はっきり言って今回の\n　俺たちの計画はかなり本格派だ」{01}「俺たち『森のフクロウ』の名は\n　{0E:24}の独立闘争の最終ページに\n　記されることになる！」",
-  "en": "Zone\n\"Lemme be clear, this time\n our plan's the real deal\"{01}\"Our name, the 'Forest Owls', is gonna\n be written on the final page of\n {0E:24}'s fight for independence!\""
+  "en": "Zone\n\"Lemme be clear, this time\n our plan's the real deal.\"{01}\"Our name, the 'Forest Owls', is gonna\n be written on the final page of\n {0E:24}'s fight for independence!\""
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゾーン\n「ガルバディアの極秘情報を\n　手に入れたのが始まりだった」",
-  "en": "Zone\n\"It all started when we got hold\n of top-secret Galbadian intel\""
+  "en": "Zone\n\"It all started when we got hold\n of top-secret Galbadian intel.\""
  },
  {
   "id": 4,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:34}\n「そのデリング大統領はガルバディア首都から\n　特別列車に乗って{0E:24}に来るの」",
-  "en": "{03:34}\n\"President Deling is coming from the capital\n of Galbadia to {0E:24} on a special train\""
+  "en": "{03:34}\n\"President Deling is coming from the capital\n of Galbadia to {0E:24} on a special train.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "セルフィ\n「ロケットランチャーで粉々に\n　爆破するのね」",
-  "en": "Selphie\n\"We blow it to smithereens\n with a rocket launcher, right\""
+  "en": "Selphie\n\"We blow it to smithereens\n with a rocket launcher, right?\""
  },
  {
   "id": 12,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:34}\n「じゃ、始めよっか」",
-  "en": "{03:34}\n\"Okay, let's begin\""
+  "en": "{03:34}\n\"Okay, let's begin.\""
  },
  {
   "id": 15,
@@ -102,17 +102,17 @@
  {
   "id": 20,
   "ja": "{03:34}\n「動き出したみたい……\n　先に様子を見てくるね」",
-  "en": "{03:34}\n\"Looks like it's started moving...\n I'll go check things out first\""
+  "en": "{03:34}\n\"Looks like it's started moving...\n I'll go check things out first.\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「あ、準備ができたら\n　ワッツに言って」{01}「じゃ、早めによろしくね」",
-  "en": "{03:34}\n\"Oh, when you're ready,\n tell Watts\"{01}\"So, make it quick, 'kay\""
+  "en": "{03:34}\n\"Oh, when you're ready,\n tell Watts.\"{01}\"So, make it quick, 'kay.\""
  },
  {
   "id": 22,
   "ja": "ゾーン\n「チェッ、大統領が\n　ニセ者だったなんてなあ」",
-  "en": "Zone\n\"Tch, who'd've thought\n the President was a fake\""
+  "en": "Zone\n\"Tch, who'd've thought\n the President was a fake.\""
  },
  {
   "id": 23,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:34}\n「わざわざ電波を使う意味よ」{01}「ケーブルにつながってない地域にも\n　伝えたいことがあるんでしょ？」{01}「それはなに？」",
-  "en": "{03:34}\n\"Why go to the trouble of using the airwaves\"{01}\"There's something he wants to reach\n places with no cable hookup, right?\"{01}\"What is it?\""
+  "en": "{03:34}\n\"Why go to the trouble of using the airwaves?\"{01}\"There's something he wants to reach\n places with no cable hookup, right?\"{01}\"What is it?\""
  },
  {
   "id": 31,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "ゾーン\n「たしか、電波が使えなくなってから１７年。\n　……１７年ぶりの電波放送かあ」",
-  "en": "Zone\n\"Lessee, 17 years since the airwaves died.\n ...First radio broadcast in 17 years, huh\""
+  "en": "Zone\n\"Lessee, 17 years since the airwaves died.\n ...First radio broadcast in 17 years, huh?\""
  },
  {
   "id": 33,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "ゾーン\n「それ、不可能じゃないかもよ」",
-  "en": "Zone\n\"That might not be impossible, y'know\""
+  "en": "Zone\n\"That might not be impossible, y'know.\""
  },
  {
   "id": 36,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "{03:34}\n「ん？　いいよん」",
-  "en": "{03:34}\n\"Hm?  Sure thing\""
+  "en": "{03:34}\n\"Hm?  Sure thing.\""
  },
  {
   "id": 45,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "ゼル\n「……わけわかんねえ」",
-  "en": "Zell\n\"...Makes no sense\""
+  "en": "Zell\n\"...Makes no sense.\""
  },
  {
   "id": 49,
@@ -252,17 +252,17 @@
  {
   "id": 50,
   "ja": "{03:34}\n「あ、それ、わからないよね」",
-  "en": "{03:34}\n\"Oh, that, it's hard to follow, huh\""
+  "en": "{03:34}\n\"Oh, that, it's hard to follow, huh?\""
  },
  {
   "id": 51,
   "ja": "{03:34}\n「全然わからないんですけどって言ったら\n　もう１枚紙をくれたの」",
-  "en": "{03:34}\n\"When I said I didn't get it at all,\n they gave me one more sheet\""
+  "en": "{03:34}\n\"When I said I didn't get it at all,\n they gave me one more sheet.\""
  },
  {
   "id": 52,
   "ja": "{03:34}\n「シドさん、親切よね」",
-  "en": "{03:34}\n\"Cid's so nice\""
+  "en": "{03:34}\n\"Cid's so nice.\""
  },
  {
   "id": 53,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "ゼル\n「いつでも呼んでくれよな」",
-  "en": "Zell\n\"Call me anytime\""
+  "en": "Zell\n\"Call me anytime.\""
  },
  {
   "id": 61,
@@ -342,6 +342,6 @@
  {
   "id": 68,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

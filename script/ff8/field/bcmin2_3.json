@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「迷惑なんかかけてないぜー？\n　兄貴の母上も、容赦ないもんな」",
-  "en": "\"I ain't causin' no trouble, y'know?\n Your honored mother don't go easy, neither\""
+  "en": "\"I ain't causin' no trouble, y'know?\n Your honored mother don't go easy, neither.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "「さすがのオイラも\n　ノックアウトだぜー」",
-  "en": "\"Even I'd get\n knocked out\""
+  "en": "\"Even I'd get\n knocked out.\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "チビ暴れん坊\n「オイラ、今日はあんまり\n　悪いことしてないぞ」",
-  "en": "Little Rascal\n\"I didn't do much\n bad stuff today\""
+  "en": "Little Rascal\n\"I didn't do much\n bad stuff today.\""
  },
  {
   "id": 10,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "「カエルを拾ってきたくらいだもん」",
-  "en": "\"Just brought home a frog, is all\""
+  "en": "\"Just brought home a frog, is all.\""
  },
  {
   "id": 12,
   "ja": "「サインしたぐらいかなぁ？\n　サインがあると、高くなるって\n　言ってたからさ」",
-  "en": "\"Maybe signed somethin'?\n They said with a signature\n it's worth more\""
+  "en": "\"Maybe signed somethin'?\n They said with a signature\n it's worth more.\""
  },
  {
   "id": 13,
@@ -222,27 +222,27 @@
  {
   "id": 44,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 45,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 46,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 47,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 48,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 49,
@@ -252,16 +252,16 @@
  {
   "id": 50,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 51,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 52,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

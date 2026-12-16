@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "（……いいかげん退屈だな）",
-  "en": "(...This is getting really boring)"
+  "en": "(...This is getting really boring.)"
  },
  {
   "id": 5,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "「よく、四天王を倒したわね」",
-  "en": "\"Well done, beating the Big Four\""
+  "en": "\"Well done, beating the Big Four.\""
  },
  {
   "id": 9,
   "ja": "「久しぶりに、本気をだせそうね」",
-  "en": "\"Seems I can finally get serious again\""
+  "en": "\"Seems I can finally get serious again.\""
  },
  {
   "id": 10,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "キスティス\n「その正体は私、キスティス・トゥリープ。\n　久しぶりに制服で登場よ」",
-  "en": "Quistis\n\"Who is in fact me, Quistis Trepe.\n Appearing in uniform, for a change\""
+  "en": "Quistis\n\"Who is in fact me, Quistis Trepe.\n Appearing in uniform, for a change.\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「やっぱり、{03:30}、アナタすごいわ\n　こんな、短い間にここまで\n　強くなるなんてね」",
-  "en": "Quistis\n\"I knew it, {03:30}, you're amazing.\n To get this strong\n in such a short time\""
+  "en": "Quistis\n\"I knew it, {03:30}, you're amazing.\n To get this strong\n in such a short time.\""
  },
  {
   "id": 13,
@@ -72,17 +72,17 @@
  {
   "id": 14,
   "ja": "キスティス\n「信じられない……負けたわ……」{01}「でも、１度勝ったくらいじゃ\n　まだまだよ」{01}「これからは、ライバルとして\n　何度でも、戦いましょう」",
-  "en": "Quistis\n\"Unbelievable... I lost...\"{01}\"But winning once\n doesn't count for much yet\"{01}\"From now on, as rivals,\n let's play again and again\""
+  "en": "Quistis\n\"Unbelievable... I lost...\"{01}\"But winning once\n doesn't count for much yet.\"{01}\"From now on, as rivals,\n let's play again and again.\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「へぇ、結構やるじゃない\n　思った通りだわ」{01}「これからも、面白い勝負が\n　できそうね」",
-  "en": "Quistis\n\"Hmm, not bad at all.\n Just as I thought\"{01}\"Looks like we'll have\n some interesting games ahead\""
+  "en": "Quistis\n\"Hmm, not bad at all.\n Just as I thought.\"{01}\"Looks like we'll have\n some interesting games ahead.\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「ふふん、まだまだね\n　もうチョット、手応えあると\n　思ったんだけど」",
-  "en": "Quistis\n\"Hmph, not there yet.\n I thought you'd put up\n a bit more of a fight\""
+  "en": "Quistis\n\"Hmph, not there yet.\n I thought you'd put up\n a bit more of a fight.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "キスティス\n「私は、いつでも勝負を受けるわよ\n　でも、ガーデンのコクピットでだけね」",
-  "en": "Quistis\n\"I'll accept a match anytime.\n But only in Garden's cockpit\""
+  "en": "Quistis\n\"I'll accept a match anytime.\n But only in Garden's cockpit.\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "キスティス\n「って、ここまで盛り上げといて\n　カードが足りないってのは\n　どういうこと？　ま、しょうがないか」",
-  "en": "Quistis\n\"Wait, after all this buildup,\n what do you mean you don't have\n enough cards? Oh well, can't be helped\""
+  "en": "Quistis\n\"Wait, after all this buildup,\n what do you mean you don't have\n enough cards? Oh well, can't be helped.\""
  },
  {
   "id": 21,
@@ -227,32 +227,32 @@
  {
   "id": 45,
   "ja": "「このガーデンから手札オープンの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Open Hand\n rule died out\""
+  "en": "\"In this Garden, the Open Hand\n rule died out.\""
  },
  {
   "id": 46,
   "ja": "「このガーデンからセイムの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Same\n rule died out\""
+  "en": "\"In this Garden, the Same\n rule died out.\""
  },
  {
   "id": 47,
   "ja": "「このガーデンからプラスの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Plus\n rule died out\""
+  "en": "\"In this Garden, the Plus\n rule died out.\""
  },
  {
   "id": 48,
   "ja": "「このガーデンからランダム手札の\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Random Hand\n rule died out\""
+  "en": "\"In this Garden, the Random Hand\n rule died out.\""
  },
  {
   "id": 49,
   "ja": "「このガーデンからくりかえすの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Repeat\n rule died out\""
+  "en": "\"In this Garden, the Repeat\n rule died out.\""
  },
  {
   "id": 50,
   "ja": "「このガーデンからリトライの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Retry\n rule died out\""
+  "en": "\"In this Garden, the Retry\n rule died out.\""
  },
  {
   "id": 51,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 58,
@@ -297,6 +297,6 @@
  {
   "id": 59,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

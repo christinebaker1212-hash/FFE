@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": "\"Test\""
+  "en": "\"Test.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "（……きらいだ）",
-  "en": "(...I hate it)"
+  "en": "(...I hate it.)"
  },
  {
   "id": 3,
@@ -22,21 +22,21 @@
  {
   "id": 4,
   "ja": "（大失敗だ）",
-  "en": "(Big mistake)"
+  "en": "(Big mistake.)"
  },
  {
   "id": 5,
   "ja": "（大人がするこの手の話は……むかつく）",
-  "en": "(When adults talk like this... it ticks me off)"
+  "en": "(When adults talk like this... it ticks me off.)"
  },
  {
   "id": 6,
   "ja": "（近ごろの若者で……悪かったな）",
-  "en": "(Sorry for being a youngster these days)"
+  "en": "(Sorry for being a youngster these days.)"
  },
  {
   "id": 7,
   "ja": "「というわけで若者たちよ。\n　これだけは言っておく。\n　時間をムダにしてはいけないのだよ、うん」",
-  "en": "\"And so, young people.\n Let me tell you just this one thing.\n You mustn't waste time, no sir\""
+  "en": "\"And so, young people.\n Let me tell you just this one thing.\n You mustn't waste time, no sir.\""
  }
 ]

@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "キスティス\n「今度ばかりは\n　ダメかと思ったわ」{01}「さすがのあなたも今回は\n　身の危険を感じたでしょ？」",
-  "en": "Quistis\n\"This time I really\n thought it was over\"{01}\"Even you must've felt\n you were in danger this time, right?\""
+  "en": "Quistis\n\"This time I really\n thought it was over.\"{01}\"Even you must've felt\n you were in danger this time, right?\""
  },
  {
   "id": 8,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "{03:30}\n「確かに危険だったけど、今は\n　無事を喜んでる場合じゃない」{01}「ここにミサイルが\n　飛んできているかもしれないんだ。\n　それを忘れるな」",
-  "en": "{03:30}\n\"It was dangerous, sure, but now's\n no time to celebrate being safe\"{01}\"Missiles might be\n flying here.\n Don't forget that\""
+  "en": "{03:30}\n\"It was dangerous, sure, but now's\n no time to celebrate being safe.\"{01}\"Missiles might be\n flying here.\n Don't forget that.\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「危なかった{09:60}…{09:60}…{09:60}ような気がする。\n　{09:40}でも、そんなことはどうでもいい」{01}「今はミサイルからこのガーデンを\n　守らなければならないんだ。\n　喜ぶのはその後にしてくれ」",
-  "en": "{03:30}\n\"It was close{09:60}...{09:60}...{09:60}I think.\n {09:40}But that doesn't matter\"{01}\"Right now we have to protect\n this Garden from the missiles.\n Celebrate after that\""
+  "en": "{03:30}\n\"It was close{09:60}...{09:60}...{09:60}I think.\n {09:40}But that doesn't matter.\"{01}\"Right now we have to protect\n this Garden from the missiles.\n Celebrate after that.\""
  },
  {
   "id": 12,
@@ -67,6 +67,6 @@
  {
   "id": 13,
   "ja": "{03:30}\n「そんなことより、先を急ごう」{01}「いつミサイルが来るか\n　わからないんだ」",
-  "en": "{03:30}\n\"Never mind that, let's hurry on\"{01}\"There's no telling when\n the missiles will come\""
+  "en": "{03:30}\n\"Never mind that, let's hurry on.\"{01}\"There's no telling when\n the missiles will come.\""
  }
 ]

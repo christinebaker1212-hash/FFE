@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "（……ここはどこだ）",
-  "en": "(...Where am I)"
+  "en": "(...Where am I?)"
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「おお」",
-  "en": "Zell\n\"Yeah\""
+  "en": "Zell\n\"Yeah.\""
  },
  {
   "id": 4,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "ゼル\n「元気だったぜ。\n　友だち思いのいいやつだよな」",
-  "en": "Zell\n\"He was doin' fine.\n He's a good guy who cares about his friends\""
+  "en": "Zell\n\"He was doin' fine.\n He's a good guy who cares about his friends.\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「わからねえ、会えなかった」",
-  "en": "Zell\n\"Dunno, didn't get to see him\""
+  "en": "Zell\n\"Dunno, didn't get to see him.\""
  },
  {
   "id": 7,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "ゼル\n「そのあと、ウォードだけ」",
-  "en": "Zell\n\"After that, just Ward\""
+  "en": "Zell\n\"After that, just Ward.\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「どこかの刑務所みたいなとこで\n　働くことになったんだ」",
-  "en": "Zell\n\"ended up workin' at some place\n like a prison somewhere\""
+  "en": "Zell\n\"ended up workin' at some place\n like a prison somewhere.\""
  },
  {
   "id": 11,
@@ -62,17 +62,17 @@
  {
   "id": 12,
   "ja": "ゼル\n「ウォードはすっげえ喜んでたぜ」",
-  "en": "Zell\n\"Ward was super happy\""
+  "en": "Zell\n\"Ward was super happy.\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「ウォードはタイクツでしょうがなくてよ」",
-  "en": "Zell\n\"Ward was bored outta his mind\""
+  "en": "Zell\n\"Ward was bored outta his mind.\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「またラグナたちといっしょに戦う夢みて\n　暮らしてるぜ」",
-  "en": "Zell\n\"He lives dreamin' of fightin' alongside\n Laguna and them again\""
+  "en": "Zell\n\"He lives dreamin' of fightin' alongside\n Laguna and them again.\""
  },
  {
   "id": 15,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "{03:34}\n「ね、ウォードって人、刑務所みたいなとこで\n　働いてるって言ったよね」",
-  "en": "{03:34}\n\"Hey, you said that Ward guy works\n at some place like a prison, right\""
+  "en": "{03:34}\n\"Hey, you said that Ward guy works\n at some place like a prison, right?\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「おう、そうだぜ」",
-  "en": "Zell\n\"Yeah, that's right\""
+  "en": "Zell\n\"Yeah, that's right.\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "ゼル\n「うん、兵士だぜ」",
-  "en": "Zell\n\"Yeah, he's a soldier\""
+  "en": "Zell\n\"Yeah, he's a soldier.\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ゼル\n「さっきはな」",
-  "en": "Zell\n\"Just now I was\""
+  "en": "Zell\n\"Just now I was.\""
  },
  {
   "id": 25,
@@ -157,12 +157,12 @@
  {
   "id": 31,
   "ja": "{03:34}\n「{0E:20}には反政府的な人を\n　入れるための刑務所があるの」",
-  "en": "{03:34}\n\"{0E:20} has a prison for\n putting away anti-government people\""
+  "en": "{03:34}\n\"{0E:20} has a prison for\n putting away anti-government people.\""
  },
  {
   "id": 32,
   "ja": "{03:34}\n「ウォードって人が働いてるのは\n　ここだと思うの」",
-  "en": "{03:34}\n\"I think this is where\n that Ward guy works\""
+  "en": "{03:34}\n\"I think this is where\n that Ward guy works.\""
  },
  {
   "id": 33,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "キスティス\n「魔女をおそって現行犯逮捕されたから\n　刑務所入りは当然と言えば当然ね」",
-  "en": "Quistis\n\"Caught red-handed attacking the Witch,\n so prison's only natural\""
+  "en": "Quistis\n\"Caught red-handed attacking the Witch,\n so prison's only natural.\""
  },
  {
   "id": 35,
@@ -182,17 +182,17 @@
  {
   "id": 36,
   "ja": "キスティス\n「その大統領、もういないわ」",
-  "en": "Quistis\n\"That President's gone now\""
+  "en": "Quistis\n\"That President's gone now.\""
  },
  {
   "id": 37,
   "ja": "{03:34}\n「{0E:20}は魔女が支配する国に\n　なったんだ……」{01}「どうなるのかな、わたしたち」",
-  "en": "{03:34}\n\"{0E:20} has become a country\n ruled by a Witch...\"{01}\"What'll happen to us, I wonder\""
+  "en": "{03:34}\n\"{0E:20} has become a country\n ruled by a Witch...\"{01}\"What'll happen to us, I wonder.\""
  },
  {
   "id": 38,
   "ja": "セルフィ\n「あんまり～、いいことなさそ」",
-  "en": "Selphie\n\"Nothin' too~ good, looks like\""
+  "en": "Selphie\n\"Nothin' too~ good, looks like.\""
  },
  {
   "id": 39,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "（いや、あんなヤツはどうでもいい）",
-  "en": "(Nah, who cares about that guy)"
+  "en": "(Nah, who cares about that guy.)"
  },
  {
   "id": 42,

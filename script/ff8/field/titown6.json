@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「いいカモがいたぜ。\n　へっ……田舎モンのくせに\n　あいつなかなかいい物持ってたな」",
-  "en": "\"Found us a real sucker.\n Heh... for a country bumpkin,\n he had some pretty nice stuff\""
+  "en": "\"Found us a real sucker.\n Heh... for a country bumpkin,\n he had some pretty nice stuff.\""
  },
  {
   "id": 1,
   "ja": "「おい……いい加減にしとけよ。\n　ただでさえ、{0E:24}の奴らは\n　俺たち{0E:20}兵に反抗的なんだからな」",
-  "en": "\"Hey... knock it off already.\n The {0E:24} folks are already\n defiant enough toward us {0E:20} soldiers\""
+  "en": "\"Hey... knock it off already.\n The {0E:24} folks are already\n defiant enough toward us {0E:20} soldiers.\""
  },
  {
   "id": 2,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "「このホームには{06:25}【砂漠】{06:27}方面行き列車がまいります」{01}「お乗りの方は列車到着時までその場でお待ち下さい」",
-  "en": "\"The {06:25}[desert]{06:27} train arrives at this platform\"{01}\"Passengers, please wait here until it arrives\""
+  "en": "\"The {06:25}[desert]{06:27} train arrives at this platform.\"{01}\"Passengers, please wait here until it arrives.\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「お金の足りない方は、ご乗車できません」",
-  "en": "\"Passengers short on money can't board\""
+  "en": "\"Passengers short on money can't board.\""
  },
  {
   "id": 9,
@@ -52,6 +52,6 @@
  {
   "id": 10,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

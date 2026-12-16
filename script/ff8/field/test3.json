@@ -7,62 +7,62 @@
  {
   "id": 1,
   "ja": "ゼル\n「効果音テストじゃ」\n　常駐波形効果音\n　読込波形効果音\n　スタートマップへ\n　やめる",
-  "en": "Zell\n\"It's the SFX test, it is\"\n Resident waveform SFX\n Loaded waveform SFX\n To start map\n Quit"
+  "en": "Zell\n\"It's the SFX test, it is.\"\n Resident waveform SFX\n Loaded waveform SFX\n To start map\n Quit"
  },
  {
   "id": 2,
   "ja": "「読み込み波形効果音」\n　拡張効果音１\n　拡張効果音２\n　拡張効果音３\n　拡張効果音４\n　拡張効果音５\n　拡張効果音６\n　拡張効果音７\n　拡張効果音８\n　拡張効果音９\n　拡張効果音１０\n　戻る",
-  "en": "\"Loaded waveform SFX\"\n Extended SFX 1\n Extended SFX 2\n Extended SFX 3\n Extended SFX 4\n Extended SFX 5\n Extended SFX 6\n Extended SFX 7\n Extended SFX 8\n Extended SFX 9\n Extended SFX 10\n Back"
+  "en": "\"Loaded waveform SFX.\"\n Extended SFX 1\n Extended SFX 2\n Extended SFX 3\n Extended SFX 4\n Extended SFX 5\n Extended SFX 6\n Extended SFX 7\n Extended SFX 8\n Extended SFX 9\n Extended SFX 10\n Back"
  },
  {
   "id": 3,
   "ja": "「拡張効果音１」\n　ＷＡＶＥ０８００\n　ＷＡＶＥ０８０１\n　ＷＡＶＥ０８０２\n　ＷＡＶＥ０８０３\n　ＷＡＶＥ０８０４\n　ＷＡＶＥ０８０５\n　やめる",
-  "en": "\"Extended SFX 1\"\n WAVE0800\n WAVE0801\n WAVE0802\n WAVE0803\n WAVE0804\n WAVE0805\n Quit"
+  "en": "\"Extended SFX 1.\"\n WAVE0800\n WAVE0801\n WAVE0802\n WAVE0803\n WAVE0804\n WAVE0805\n Quit"
  },
  {
   "id": 4,
   "ja": "「拡張効果音２」\n　ＷＡＶＥ０８０６\n　ＷＡＶＥ０８０７\n　ＷＡＶＥ０８０８\n　ＷＡＶＥ０８０９\n　ＷＡＶＥ０８１０\n　ＷＡＶＥ０８１１\n　やめる",
-  "en": "\"Extended SFX 2\"\n WAVE0806\n WAVE0807\n WAVE0808\n WAVE0809\n WAVE0810\n WAVE0811\n Quit"
+  "en": "\"Extended SFX 2.\"\n WAVE0806\n WAVE0807\n WAVE0808\n WAVE0809\n WAVE0810\n WAVE0811\n Quit"
  },
  {
   "id": 5,
   "ja": "「拡張効果音３」\n　ＷＡＶＥ０８１２\n　ＷＡＶＥ０８１３（未）\n　ＷＡＶＥ０８１４\n　ＷＡＶＥ０８１５\n　ＷＡＶＥ０８１６\n　ＷＡＶＥ０８１７\n　やめる",
-  "en": "\"Extended SFX 3\"\n WAVE0812\n WAVE0813 (not yet)\n WAVE0814\n WAVE0815\n WAVE0816\n WAVE0817\n Quit"
+  "en": "\"Extended SFX 3.\"\n WAVE0812\n WAVE0813 (not yet)\n WAVE0814\n WAVE0815\n WAVE0816\n WAVE0817\n Quit"
  },
  {
   "id": 6,
   "ja": "「拡張効果音４」\n　ＷＡＶＥ０８１８\n　ＷＡＶＥ０８１９\n　ＷＡＶＥ０８２０\n　ＷＡＶＥ０８２１\n　ＷＡＶＥ０８２２\n　ＷＡＶＥ０８２３（未）\n　やめる",
-  "en": "\"Extended SFX 4\"\n WAVE0818\n WAVE0819\n WAVE0820\n WAVE0821\n WAVE0822\n WAVE0823 (not yet)\n Quit"
+  "en": "\"Extended SFX 4.\"\n WAVE0818\n WAVE0819\n WAVE0820\n WAVE0821\n WAVE0822\n WAVE0823 (not yet)\n Quit"
  },
  {
   "id": 7,
   "ja": "「拡張効果音５」\n　ＷＡＶＥ０８２４\n　ＷＡＶＥ０８２５\n　ＷＡＶＥ０８２６\n　ＷＡＶＥ０８２７\n　ＷＡＶＥ０８２８\n　ＷＡＶＥ０８２９\n　やめる",
-  "en": "\"Extended SFX 5\"\n WAVE0824\n WAVE0825\n WAVE0826\n WAVE0827\n WAVE0828\n WAVE0829\n Quit"
+  "en": "\"Extended SFX 5.\"\n WAVE0824\n WAVE0825\n WAVE0826\n WAVE0827\n WAVE0828\n WAVE0829\n Quit"
  },
  {
   "id": 8,
   "ja": "「拡張効果音６」\n　ＷＡＶＥ０８３０\n　ＷＡＶＥ０８３１\n　ＷＡＶＥ０８３２\n　ＷＡＶＥ０８３３\n　ＷＡＶＥ０８３４\n　ＷＡＶＥ０８３５\n　やめる",
-  "en": "\"Extended SFX 6\"\n WAVE0830\n WAVE0831\n WAVE0832\n WAVE0833\n WAVE0834\n WAVE0835\n Quit"
+  "en": "\"Extended SFX 6.\"\n WAVE0830\n WAVE0831\n WAVE0832\n WAVE0833\n WAVE0834\n WAVE0835\n Quit"
  },
  {
   "id": 9,
   "ja": "「拡張効果音７」\n　ＷＡＶＥ０８３６\n　ＷＡＶＥ０８３７\n　ＷＡＶＥ０８３８（未）\n　ＷＡＶＥ０８３９（未）\n　ＷＡＶＥ０８４０（未）\n　ＷＡＶＥ０８４１\n　やめる",
-  "en": "\"Extended SFX 7\"\n WAVE0836\n WAVE0837\n WAVE0838 (not yet)\n WAVE0839 (not yet)\n WAVE0840 (not yet)\n WAVE0841\n Quit"
+  "en": "\"Extended SFX 7.\"\n WAVE0836\n WAVE0837\n WAVE0838 (not yet)\n WAVE0839 (not yet)\n WAVE0840 (not yet)\n WAVE0841\n Quit"
  },
  {
   "id": 10,
   "ja": "「拡張効果音８」\n　ＷＡＶＥ０８４２\n　ＷＡＶＥ０８４３\n　ＷＡＶＥ０８４４\n　ＷＡＶＥ０８４５\n　ＷＡＶＥ０８４６\n　ＷＡＶＥ０８４７\n　やめる",
-  "en": "\"Extended SFX 8\"\n WAVE0842\n WAVE0843\n WAVE0844\n WAVE0845\n WAVE0846\n WAVE0847\n Quit"
+  "en": "\"Extended SFX 8.\"\n WAVE0842\n WAVE0843\n WAVE0844\n WAVE0845\n WAVE0846\n WAVE0847\n Quit"
  },
  {
   "id": 11,
   "ja": "「拡張効果音９」\n　ＷＡＶＥ０８４８\n　ＷＡＶＥ０８４９\n　ＷＡＶＥ０８５０\n　ＷＡＶＥ０８５１\n　ＷＡＶＥ０８５２\n　ＷＡＶＥ０８５３\n　やめる",
-  "en": "\"Extended SFX 9\"\n WAVE0848\n WAVE0849\n WAVE0850\n WAVE0851\n WAVE0852\n WAVE0853\n Quit"
+  "en": "\"Extended SFX 9.\"\n WAVE0848\n WAVE0849\n WAVE0850\n WAVE0851\n WAVE0852\n WAVE0853\n Quit"
  },
  {
   "id": 12,
   "ja": "「拡張効果音１０」\n　ＷＡＶＥ０８６０\n　ＷＡＶＥ０８６１\n　ＷＡＶＥ０８６３\n　ＷＡＶＥ０８６５\n　ＷＡＶＥ０８６７\n　ＷＡＶＥ（未）\n　やめる",
-  "en": "\"Extended SFX 10\"\n WAVE0860\n WAVE0861\n WAVE0863\n WAVE0865\n WAVE0867\n WAVE (not yet)\n Quit"
+  "en": "\"Extended SFX 10.\"\n WAVE0860\n WAVE0861\n WAVE0863\n WAVE0865\n WAVE0867\n WAVE (not yet)\n Quit"
  },
  {
   "id": 13,
@@ -77,92 +77,92 @@
  {
   "id": 15,
   "ja": "「常駐波形効果音１」\n　踏み出す（０００５）\n　飛び降り（０００６）\n　こける（０００７）\n　ダン！（００１０）\n　砂足音左（００１７）\n　砂足音右（００１８）\n　斬る（００１９）\n　移動（００２２）\n　ピッ（００２５）\n　ドサッ！（００２６）\n　戻る",
-  "en": "\"Resident waveform SFX 1\"\n Step out (0005)\n Jump down (0006)\n Trip (0007)\n Bam! (0010)\n Sand step left (0017)\n Sand step right (0018)\n Slash (0019)\n Move (0022)\n Beep (0025)\n Thud! (0026)\n Back"
+  "en": "\"Resident waveform SFX 1.\"\n Step out (0005)\n Jump down (0006)\n Trip (0007)\n Bam! (0010)\n Sand step left (0017)\n Sand step right (0018)\n Slash (0019)\n Move (0022)\n Beep (0025)\n Thud! (0026)\n Back"
  },
  {
   "id": 16,
   "ja": "「常駐波形効果音２」\n　ジャリッ（００２７）\n　雷…かな？何やろ？（００２８）\n　揺れる（００２９）\n　茂み（００３１）\n　ズサッ（００３２）\n　ドアの音（００４０）\n　館内放送（００４１）\n　キーボード叩く（００４２）\n　ボクシング風切り（００４３）\n　テレビノイズ（００４４）\n　戻る",
-  "en": "\"Resident waveform SFX 2\"\n Crunch (0027)\n Thunder... maybe? What is it? (0028)\n Shake (0029)\n Bushes (0031)\n Skid (0032)\n Door sound (0040)\n PA announcement (0041)\n Typing on keyboard (0042)\n Boxing whoosh (0043)\n TV noise (0044)\n Back"
+  "en": "\"Resident waveform SFX 2.\"\n Crunch (0027)\n Thunder... maybe? What is it? (0028)\n Shake (0029)\n Bushes (0031)\n Skid (0032)\n Door sound (0040)\n PA announcement (0041)\n Typing on keyboard (0042)\n Boxing whoosh (0043)\n TV noise (0044)\n Back"
  },
  {
   "id": 17,
   "ja": "「常駐波形効果音３」\n　重い木のドアの軋み（００４５）\n　侵入者警報（００４６）\n　ワイヤー（００４７）\n　画面乱れる（００４８）\n　始業の鐘（００４９）\n　エレベーター動く（００５０）\n　フットワーク（００５１）\n　ウィンドウ閉じる（００５２）\n　自動水道（００５３）\n　心臓の音（００５６）\n　戻る",
-  "en": "\"Resident waveform SFX 3\"\n Heavy wooden door creak (0045)\n Intruder alarm (0046)\n Wire (0047)\n Screen distortion (0048)\n School start bell (0049)\n Elevator moves (0050)\n Footwork (0051)\n Window closes (0052)\n Automatic faucet (0053)\n Heartbeat (0056)\n Back"
+  "en": "\"Resident waveform SFX 3.\"\n Heavy wooden door creak (0045)\n Intruder alarm (0046)\n Wire (0047)\n Screen distortion (0048)\n School start bell (0049)\n Elevator moves (0050)\n Footwork (0051)\n Window closes (0052)\n Automatic faucet (0053)\n Heartbeat (0056)\n Back"
  },
  {
   "id": 18,
   "ja": "「常駐波形効果音４」\n　列車の外２（００５７）\n　列車の上でジャンプ（００６０）\n　キーボード入力ＯＫ（００６１）\n　モンスターＡ／Ｂ（００６３）\n　踏切上げ下ろし（００６５）\n　列車警笛（００６６）\n　着替えの音（００６７）\n　カードリーダ扉開閉（００６８）\n　ブレーキ（００７０）\n　ウィンドウ開く（００７１）\n　戻る",
-  "en": "\"Resident waveform SFX 4\"\n Train outside 2 (0057)\n Jump on top of train (0060)\n Keyboard input OK (0061)\n Monster A/B (0063)\n Railroad crossing up/down (0065)\n Train whistle (0066)\n Changing clothes sound (0067)\n Card reader door open/close (0068)\n Brakes (0070)\n Window opens (0071)\n Back"
+  "en": "\"Resident waveform SFX 4.\"\n Train outside 2 (0057)\n Jump on top of train (0060)\n Keyboard input OK (0061)\n Monster A/B (0063)\n Railroad crossing up/down (0065)\n Train whistle (0066)\n Changing clothes sound (0067)\n Card reader door open/close (0068)\n Brakes (0070)\n Window opens (0071)\n Back"
  },
  {
   "id": 19,
   "ja": "「常駐波形効果音５」\n　コンピューター１（００７２）\n　ウィンドウ切替（００７３）\n　エレベーター・プシュー（００７４）\n　書類がさごそ（００７５）\n　怒って座る（００７６）\n　コンピューター・ピッ（００７７）\n　ドアノック・１回（００８６）\n　コンピューター２（００８７）\n　サンドバッグ殴る（００８８）\n　エレベーター到着（００８９）\n　戻る",
-  "en": "\"Resident waveform SFX 5\"\n Computer 1 (0072)\n Window switch (0073)\n Elevator - pshhh (0074)\n Papers rustling (0075)\n Sit down angrily (0076)\n Computer - beep (0077)\n Door knock - once (0086)\n Computer 2 (0087)\n Hit punching bag (0088)\n Elevator arrives (0089)\n Back"
+  "en": "\"Resident waveform SFX 5.\"\n Computer 1 (0072)\n Window switch (0073)\n Elevator - pshhh (0074)\n Papers rustling (0075)\n Sit down angrily (0076)\n Computer - beep (0077)\n Door knock - once (0086)\n Computer 2 (0087)\n Hit punching bag (0088)\n Elevator arrives (0089)\n Back"
  },
  {
   "id": 20,
   "ja": "「常駐波形効果音６」\n　エレベーター開く（００９０）\n　教室のドア（００９１）\n　内線（００９２）\n　なべ（００９３）\n　木のドアが開く（００９４）\n　船内（００９５）\n　ネコ（００９６）\n　ネコの鈴（００９７）\n　ネコののど（００９８）\n　船のドア（００９９）\n　やめる",
-  "en": "\"Resident waveform SFX 6\"\n Elevator opens (0090)\n Classroom door (0091)\n Intercom (0092)\n Pot (0093)\n Wooden door opens (0094)\n Inside ship (0095)\n Cat (0096)\n Cat's bell (0097)\n Cat's throat (0098)\n Ship door (0099)\n Quit"
+  "en": "\"Resident waveform SFX 6.\"\n Elevator opens (0090)\n Classroom door (0091)\n Intercom (0092)\n Pot (0093)\n Wooden door opens (0094)\n Inside ship (0095)\n Cat (0096)\n Cat's bell (0097)\n Cat's throat (0098)\n Ship door (0099)\n Quit"
  },
  {
   "id": 21,
   "ja": "「常駐波形効果音７」\n　風神の蹴り（０１０１）\n　街の民家・扉（０１０２）\n　拍手（大勢）（０１０３）\n　セルフィとぶつかる（０１０５）\n　着替え（０１０６）\n　訓練場の扉（０１０７）\n　車の修理（０１０８）\n　学習用パネルオン（０１０９）\n　学習用パネルオフ（０１１０）\n　車内放送（０１１１）\n　戻る",
-  "en": "\"Resident waveform SFX 7\"\n Fujin's kick (0101)\n Town house - door (0102)\n Applause (crowd) (0103)\n Bump into Selphie (0105)\n Change clothes (0106)\n Training center door (0107)\n Car repair (0108)\n Study panel on (0109)\n Study panel off (0110)\n Train announcement (0111)\n Back"
+  "en": "\"Resident waveform SFX 7.\"\n Fujin's kick (0101)\n Town house - door (0102)\n Applause (crowd) (0103)\n Bump into Selphie (0105)\n Change clothes (0106)\n Training center door (0107)\n Car repair (0108)\n Study panel on (0109)\n Study panel off (0110)\n Train announcement (0111)\n Back"
  },
  {
   "id": 22,
   "ja": "「常駐波形効果音８」\n　ソファに座る（０１１２）\n　クラクション（０１１３）\n　気をつけ！（０１１４）\n　トレーの上のグラスが揺れるＡ・Ｂ（０１１５）\n　ゼルＴボード（０１１７）\n　列車内ドア解除（０１１８）\n　手を踏む（０１１９）\n　魔女パーティクル（０１２０）\n　駅の風見鶏（０１２１）\n　草むらで人が倒れる（０１２２）\n　戻る",
-  "en": "\"Resident waveform SFX 8\"\n Sit on sofa (0112)\n Car horn (0113)\n Attention! (0114)\n Glasses on tray shake A-B (0115)\n Zell T-board (0117)\n Train door unlock (0118)\n Step on hand (0119)\n Witch particles (0120)\n Station weathervane (0121)\n Person collapses in grass (0122)\n Back"
+  "en": "\"Resident waveform SFX 8.\"\n Sit on sofa (0112)\n Car horn (0113)\n Attention! (0114)\n Glasses on tray shake A-B (0115)\n Zell T-board (0117)\n Train door unlock (0118)\n Step on hand (0119)\n Witch particles (0120)\n Station weathervane (0121)\n Person collapses in grass (0122)\n Back"
  },
  {
   "id": 23,
   "ja": "「常駐波形効果音９」\n　ゼル、列車内で床殴る（０１２３）\n　部屋でキスティス・リノア衝突（０１２４）\n　調整中（０１２５）\n　ハウリング（０１２６）\n　水車回転（０１２７）\n　ハシゴのぼる（０１２８）\n　調整中（０１２９）\n　調整中（０１３０）\n　小川ＢＧ（０１３１）\n　地下への入り口（０１３２）\n　戻る",
-  "en": "\"Resident waveform SFX 9\"\n Zell punches floor in train (0123)\n Quistis-Rinoa collide in room (0124)\n Being adjusted (0125)\n Howling (0126)\n Waterwheel turns (0127)\n Climb ladder (0128)\n Being adjusted (0129)\n Being adjusted (0130)\n Brook BG (0131)\n Entrance to underground (0132)\n Back"
+  "en": "\"Resident waveform SFX 9.\"\n Zell punches floor in train (0123)\n Quistis-Rinoa collide in room (0124)\n Being adjusted (0125)\n Howling (0126)\n Waterwheel turns (0127)\n Climb ladder (0128)\n Being adjusted (0129)\n Being adjusted (0130)\n Brook BG (0131)\n Entrance to underground (0132)\n Back"
  },
  {
   "id": 24,
   "ja": "「常駐波形効果音１０」\n　かぎ（０１３３）\n　調整中（０１３４）\n　リノア宅の木の扉閉まる（０１３５）\n　列車の模型（０１３６）\n　おなか痛い（０１３７）\n　着席汎用（０１３８）\n　紙をスコールに渡す（０１３９）\n　調整中（０１４０）\n　列車のドア（０１４１）\n　凱旋門で門を閉めるスイッチ（０１４２）\n　戻る",
-  "en": "\"Resident waveform SFX 10\"\n Key (0133)\n Being adjusted (0134)\n Rinoa's house wooden door closes (0135)\n Model train (0136)\n Stomachache (0137)\n Sit down generic (0138)\n Hand paper to Squall (0139)\n Being adjusted (0140)\n Train door (0141)\n Arch gate-closing switch (0142)\n Back"
+  "en": "\"Resident waveform SFX 10.\"\n Key (0133)\n Being adjusted (0134)\n Rinoa's house wooden door closes (0135)\n Model train (0136)\n Stomachache (0137)\n Sit down generic (0138)\n Hand paper to Squall (0139)\n Being adjusted (0140)\n Train door (0141)\n Arch gate-closing switch (0142)\n Back"
  },
  {
   "id": 25,
   "ja": "「常駐波形効果音１１」\n　かえる（０１５０）\n　お金募金（０１５１）\n　列車の急停車（アジト４・０１６２）\n　駅のタラップ（０１９１）\n　サイファー、スコール殴る（０１９２）\n　木のドア閉まる（０１９３）\n　木のドア開く（０１９４）\n　ｇｍｔｉｋａ１ドア（０１９５）\n　モニター１（０１９６）\n　モニター２（０１９７）\n　戻る",
-  "en": "\"Resident waveform SFX 11\"\n Frog (0150)\n Money donation (0151)\n Train sudden stop (hideout 4 - 0162)\n Station gangway (0191)\n Seifer hits Squall (0192)\n Wooden door closes (0193)\n Wooden door opens (0194)\n gmtika1 door (0195)\n Monitor 1 (0196)\n Monitor 2 (0197)\n Back"
+  "en": "\"Resident waveform SFX 11.\"\n Frog (0150)\n Money donation (0151)\n Train sudden stop (hideout 4 - 0162)\n Station gangway (0191)\n Seifer hits Squall (0192)\n Wooden door closes (0193)\n Wooden door opens (0194)\n gmtika1 door (0195)\n Monitor 1 (0196)\n Monitor 2 (0197)\n Back"
  },
  {
   "id": 26,
   "ja": "「常駐波形効果音１２」\n　点滅（０１９８）\n　オートロック開始前半（０１９９）\n　オートロック開始後半（０２００）\n　ゼル刑務所で魔法（０２０１）\n　ゼル警備員殴る（０２０４）\n　土砂が流れてくる（０２０５）\n　ラグナの殴り合い（０２０７）\n　スコール、ＧＢでゼルの頭殴る（０２０８）\n　砂漠駅の列車発車（０２０９）\n　基地外観、小屋の扉（０２１１）\n　戻る",
-  "en": "\"Resident waveform SFX 12\"\n Blink (0198)\n Auto-lock start first half (0199)\n Auto-lock start second half (0200)\n Zell magic in prison (0201)\n Zell hits guard (0204)\n Mudslide comes down (0205)\n Laguna fistfight (0207)\n Squall hits Zell's head at GB (0208)\n Desert station train departs (0209)\n Base exterior, shed door (0211)\n Back"
+  "en": "\"Resident waveform SFX 12.\"\n Blink (0198)\n Auto-lock start first half (0199)\n Auto-lock start second half (0200)\n Zell magic in prison (0201)\n Zell hits guard (0204)\n Mudslide comes down (0205)\n Laguna fistfight (0207)\n Squall hits Zell's head at GB (0208)\n Desert station train departs (0209)\n Base exterior, shed door (0211)\n Back"
  },
  {
   "id": 27,
   "ja": "「常駐波形効果音１３」\n　カードキー認識（０２１２）\n　基地外観、ゲート開く（０２１３）\n　見えないところでの殴り合い（０２１４）\n　シェルボス登場（０２１５）\n　エレベーター停止（０２１７）\n　エレベーター床開く（０２１９）\n　管制室で変身！（０２２０）\n　地下で扉あける（０２２２）\n　「今のガクンっての……」（０２２４）\n　管制室パネル使用音（０２２６）\n　戻る",
-  "en": "\"Resident waveform SFX 13\"\n Card key recognized (0212)\n Base exterior, gate opens (0213)\n Fistfight out of sight (0214)\n Shell boss appears (0215)\n Elevator stops (0217)\n Elevator floor opens (0219)\n Transform in control room! (0220)\n Open door underground (0222)\n \"That clunk just now...\" (0224)\n Control room panel use (0226)\n Back"
+  "en": "\"Resident waveform SFX 13.\"\n Card key recognized (0212)\n Base exterior, gate opens (0213)\n Fistfight out of sight (0214)\n Shell boss appears (0215)\n Elevator stops (0217)\n Elevator floor opens (0219)\n Transform in control room! (0220)\n Open door underground (0222)\n \"That clunk just now...\" (0224)\n Control room panel use (0226)\n Back"
  },
  {
   "id": 28,
   "ja": "「常駐波形効果音１４」\n　変電室、電源落ちる（０２２７）\n　イフリート登場（０２２８）\n　ｔｉｓｔｕｄ２イデア魔法２（０２３５）\n　コンピューターの音１（０２３９）\n　コンピューターの音２（０２４０）\n　コンピューターの音３（０２４１）\n　ダイナマイトスイッチ（０２４６）\n　魔法をガーデン内で唱える（０２５５）\n　ブラインドオープン（０２５６）\n　ベルトコンベア（０２５７）\n　戻る",
-  "en": "\"Resident waveform SFX 14\"\n Substation, power drops (0227)\n Ifrit appears (0228)\n tistud2 Edea magic 2 (0235)\n Computer sound 1 (0239)\n Computer sound 2 (0240)\n Computer sound 3 (0241)\n Dynamite switch (0246)\n Cast magic inside Garden (0255)\n Blinds open (0256)\n Conveyor belt (0257)\n Back"
+  "en": "\"Resident waveform SFX 14.\"\n Substation, power drops (0227)\n Ifrit appears (0228)\n tistud2 Edea magic 2 (0235)\n Computer sound 1 (0239)\n Computer sound 2 (0240)\n Computer sound 3 (0241)\n Dynamite switch (0246)\n Cast magic inside Garden (0255)\n Blinds open (0256)\n Conveyor belt (0257)\n Back"
  },
  {
   "id": 29,
   "ja": "「常駐波形効果音１５」\n　ネジ緩める（０２５９）\n　敵の落下（０２６２）\n　列車内の犬（０２６３）\n　演説中のイデアの魔法（０２６７）\n　大統領投げ飛ばされる（０２６９）\n　廊下のスパーク（０２７３）\n　ｂｇｍｄ２８鉄の門（０２７４）\n　園長スコールにものを投げる（０２７８）\n　やけになってコンピューターいじる（０２７９）\n　オイルシッパー登場（０２８０）\n　戻る",
-  "en": "\"Resident waveform SFX 15\"\n Loosen screw (0259)\n Enemy falls (0262)\n Dog in train (0263)\n Edea's magic during speech (0267)\n President thrown (0269)\n Hallway spark (0273)\n bgmd28 iron gate (0274)\n Headmaster throws things at Squall (0278)\n Messing with computer in desperation (0279)\n Oilshipper appears (0280)\n Back"
+  "en": "\"Resident waveform SFX 15.\"\n Loosen screw (0259)\n Enemy falls (0262)\n Dog in train (0263)\n Edea's magic during speech (0267)\n President thrown (0269)\n Hallway spark (0273)\n bgmd28 iron gate (0274)\n Headmaster throws things at Squall (0278)\n Messing with computer in desperation (0279)\n Oilshipper appears (0280)\n Back"
  },
  {
   "id": 30,
   "ja": "「常駐波形効果音１５」\n　ＭＤ層モーター動く（０２８５）\n　ハシゴ倒れかける（０２８７）\n　ノーグ閉まる（０２９５）\n　ノーグ開く（０２９８）\n　ｔｇｒｏｏｍ２修理（０３００）\n　みんなの頭痛（０３０３）\n　水しぶき（０３０７）\n　カメラ倒れる・ムービー（０３１５）\n　ノイズ・ムービー（０３１８）\n　講堂のコンピュータモニタ音（０３２６）\n　戻る",
-  "en": "\"Resident waveform SFX 15\"\n MD level motor runs (0285)\n Ladder starts to fall (0287)\n Norg closes (0295)\n Norg opens (0298)\n tgroom2 repair (0300)\n Everyone's headache (0303)\n Splash (0307)\n Camera falls - movie (0315)\n Noise - movie (0318)\n Auditorium computer monitor sound (0326)\n Back"
+  "en": "\"Resident waveform SFX 15.\"\n MD level motor runs (0285)\n Ladder starts to fall (0287)\n Norg closes (0295)\n Norg opens (0298)\n tgroom2 repair (0300)\n Everyone's headache (0303)\n Splash (0307)\n Camera falls - movie (0315)\n Noise - movie (0318)\n Auditorium computer monitor sound (0326)\n Back"
  },
  {
   "id": 31,
   "ja": "「常駐波形効果音１６」\n　魔女がリノアに魔法かける３（０３２８）\n　おぼん落とす（０３４５）\n　武器を取り返す（０３４６）\n　水車動かすスイッチ（０３５６）\n　水が流れる（０３５８）\n　水を流すスイッチ（０３５９）\n　演説中のイデアの魔法（０３６４）\n　鍵を差し込む（０３７１）\n　揺れて開く（０３７２）\n　タイムカウント一発（０３７４）\n　戻る",
-  "en": "\"Resident waveform SFX 16\"\n Witch casts magic on Rinoa 3 (0328)\n Drop tray (0345)\n Get weapons back (0346)\n Waterwheel switch (0356)\n Water flows (0358)\n Water-release switch (0359)\n Edea's magic during speech (0364)\n Insert key (0371)\n Shakes open (0372)\n Time count one shot (0374)\n Back"
+  "en": "\"Resident waveform SFX 16.\"\n Witch casts magic on Rinoa 3 (0328)\n Drop tray (0345)\n Get weapons back (0346)\n Waterwheel switch (0356)\n Water flows (0358)\n Water-release switch (0359)\n Edea's magic during speech (0364)\n Insert key (0371)\n Shakes open (0372)\n Time count one shot (0374)\n Back"
  },
  {
   "id": 32,
   "ja": "「常駐波形効果音１７」\n　バラムガーデン舵取り（０３７９）\n　刑務所無線　ゼル（０３８０）\n　海に金を落とす（０３８１）\n　映写機ループ（０３８２）\n　ｇｍｍｏｎｉ１（０３８３）\n　ｇｍｍｏｎｉ１エラー（０３８４）\n　下水道でハシゴ倒れる（０３８５）\n　モータースパーク（０３９２）\n　エレベーター何も鳴らないボタン（０３９３）\n　バイクＧＯランプ（０３９４）\n　戻る",
-  "en": "\"Resident waveform SFX 17\"\n Balamb Garden steering (0379)\n Prison radio  Zell (0380)\n Drop money in the sea (0381)\n Projector loop (0382)\n gmmoni1(0383)\n gmmoni1 error (0384)\n Ladder falls in sewer (0385)\n Motor spark (0392)\n Elevator button that makes no sound (0393)\n Bike GO lamp (0394)\n Back"
+  "en": "\"Resident waveform SFX 17.\"\n Balamb Garden steering (0379)\n Prison radio  Zell (0380)\n Drop money in the sea (0381)\n Projector loop (0382)\n gmmoni1(0383)\n gmmoni1 error (0384)\n Ladder falls in sewer (0385)\n Motor spark (0392)\n Elevator button that makes no sound (0393)\n Bike GO lamp (0394)\n Back"
  },
  {
   "id": 33,
@@ -172,152 +172,152 @@
  {
   "id": 34,
   "ja": "「常駐波形効果音１９」\n　「ど」（０４２４）\n　「れ」（０４２５）\n　「み」（０４２６）\n　「ふぁ」（０４２７）\n　「そ」（０４２８）\n　「ら」（０４２９）\n　「し」（０４３０）\n　「ど」（０４３１）\n　－（＋＿＋）\n　－（＾ｏ＾）\n　戻る",
-  "en": "\"Resident waveform SFX 19\"\n \"Do\" (0424)\n \"Re\" (0425)\n \"Mi\" (0426)\n \"Fa\" (0427)\n \"So\" (0428)\n \"La\" (0429)\n \"Ti\" (0430)\n \"Do\" (0431)\n -(+_+)\n -('o')\n Back"
+  "en": "\"Resident waveform SFX 19.\"\n \"Do\" (0424)\n \"Re\" (0425)\n \"Mi\" (0426)\n \"Fa\" (0427)\n \"So\" (0428)\n \"La\" (0429)\n \"Ti\" (0430)\n \"Do\" (0431)\n -(+_+)\n -('o')\n Back"
  },
  {
   "id": 35,
   "ja": "「ＷＡＶＥ０８００」\n　犬１（０００２）\n　犬２（０００１）\n　戻る",
-  "en": "\"WAVE0800\"\n Dog 1 (0002)\n Dog 2 (0001)\n Back"
+  "en": "\"WAVE0800.\"\n Dog 1 (0002)\n Dog 2 (0001)\n Back"
  },
  {
   "id": 36,
   "ja": "「ＷＡＶＥ０８０１」\n　犬３（００１５）\n　剣を振る（００１４）\n　戻る",
-  "en": "\"WAVE0801\"\n Dog 3 (0015)\n Swing sword (0014)\n Back"
+  "en": "\"WAVE0801.\"\n Dog 3 (0015)\n Swing sword (0014)\n Back"
  },
  {
   "id": 37,
   "ja": "「ＷＡＶＥ０８０２」\n　カニ左足（００１１）\n　カニ右足（００１２）\n　鉄・左足（００２０）\n　鉄・右足（００２１）\n　エレベーター停止（００２３）\n　放電（００２４）\n　落下（００３３）\n　はじく（００３４）\n　這いずり右（００３７）\n　這いずり左（００３８）\n　戻る",
-  "en": "\"WAVE0802\"\n Crab left foot (0011)\n Crab right foot (0012)\n Iron - left foot (0020)\n Iron - right foot (0021)\n Elevator stops (0023)\n Discharge (0024)\n Fall (0033)\n Deflect (0034)\n Crawl right (0037)\n Crawl left (0038)\n Back"
+  "en": "\"WAVE0802.\"\n Crab left foot (0011)\n Crab right foot (0012)\n Iron - left foot (0020)\n Iron - right foot (0021)\n Elevator stops (0023)\n Discharge (0024)\n Fall (0033)\n Deflect (0034)\n Crawl right (0037)\n Crawl left (0038)\n Back"
  },
  {
   "id": 38,
   "ja": "「ＷＡＶＥ０８０３」\n　カニ右足（０００３）\n　カニ左足（０００４）\n　ジャンプ（０００８）\n　着地（０００９）\n　カニ左足１６（００１３）\n　カニ右足１６（００３６）\n　金属音（００３５）\n　戻る",
-  "en": "\"WAVE0803\"\n Crab right foot (0003)\n Crab left foot (0004)\n Jump (0008)\n Land (0009)\n Crab left foot 16 (0013)\n Crab right foot 16 (0036)\n Metal sound (0035)\n Back"
+  "en": "\"WAVE0803.\"\n Crab right foot (0003)\n Crab left foot (0004)\n Jump (0008)\n Land (0009)\n Crab left foot 16 (0013)\n Crab right foot 16 (0036)\n Metal sound (0035)\n Back"
  },
  {
   "id": 39,
   "ja": "「ＷＡＶＥ０８０４」\n　犬４（００１６）\n　鐘の音（００３９）\n　戻る",
-  "en": "\"WAVE0804\"\n Dog 4 (0016)\n Bell sound (0039)\n Back"
+  "en": "\"WAVE0804.\"\n Dog 4 (0016)\n Bell sound (0039)\n Back"
  },
  {
   "id": 40,
   "ja": "「ＷＡＶＥ０８０５」\n　列車の音・外１（００５４）\n　列車の中（００５５）\n　列車止まる（ティンバー３・０１４５）\n　列車止まる（ティンバー４・０１５８）\n　列車発車（ティンバー３、４・０１６０）\n　列車急停止（ティンバー４・０１６１）\n　列車急停止がこん（ティンバー４・０１６２）\n　列車止まる（ティンバー６・０１７４）\n　戻る",
-  "en": "\"WAVE0805\"\n Train sound - outside 1 (0054)\n Inside train (0055)\n Train stops (Timber 3 - 0145)\n Train stops (Timber 4 - 0158)\n Train departs (Timber 3, 4 - 0160)\n Train emergency stop (Timber 4 - 0161)\n Train emergency stop clunk (Timber 4 - 0162)\n Train stops (Timber 6 - 0174)\n Back"
+  "en": "\"WAVE0805.\"\n Train sound - outside 1 (0054)\n Inside train (0055)\n Train stops (Timber 3 - 0145)\n Train stops (Timber 4 - 0158)\n Train departs (Timber 3, 4 - 0160)\n Train emergency stop (Timber 4 - 0161)\n Train emergency stop clunk (Timber 4 - 0162)\n Train stops (Timber 6 - 0174)\n Back"
  },
  {
   "id": 41,
   "ja": "「ＷＡＶＥ０８０６」\n　車の音・外（００５８）\n　車の音・中（００８０）\n　車のドア開く（００８３）\n　車のドア閉まる（００８４）\n　車のブレーキ（００８５）\n　ｇｗｐｏｏｌ２（０１５６）\n　ｇｗｓｔａｕｐ１（０１５７）\n　ｇｄｓａｎｄ３（０１６６）\n　ｇｄｓｔａ１（０１６７）\n　ガルバディアガーデンカー発車（０２６５）\n　戻る",
-  "en": "\"WAVE0806\"\n Car sound - outside (0058)\n Car sound - inside (0080)\n Car door opens (0083)\n Car door closes (0084)\n Car brakes (0085)\n gwpool2(0156)\n gwstaup1(0157)\n gdsand3(0166)\n gdsta1(0167)\n Galbadia Garden car departs (0265)\n Back"
+  "en": "\"WAVE0806.\"\n Car sound - outside (0058)\n Car sound - inside (0080)\n Car door opens (0083)\n Car door closes (0084)\n Car brakes (0085)\n gwpool2(0156)\n gwstaup1(0157)\n gdsand3(0166)\n gdsta1(0167)\n Galbadia Garden car departs (0265)\n Back"
  },
  {
   "id": 42,
   "ja": "「ＷＡＶＥ０８０７」\n　船の音・外（００５９）\n　戻る",
-  "en": "\"WAVE0807\"\n Ship sound - outside (0059)\n Back"
+  "en": "\"WAVE0807.\"\n Ship sound - outside (0059)\n Back"
  },
  {
   "id": 43,
   "ja": "「ＷＡＶＥ０８０８」\n　イフリート登場の声（００６９）\n　戻る",
-  "en": "\"WAVE0808\"\n Ifrit's voice on appearing (0069)\n Back"
+  "en": "\"WAVE0808.\"\n Ifrit's voice on appearing (0069)\n Back"
  },
  {
   "id": 44,
   "ja": "「ＷＡＶＥ０８０９」\n　学校の噴水（００７８）\n　戻る",
-  "en": "\"WAVE0809\"\n School fountain (0078)\n Back"
+  "en": "\"WAVE0809.\"\n School fountain (0078)\n Back"
  },
  {
   "id": 45,
   "ja": "「ＷＡＶＥ０８１０」\n　溶岩（００７９）\n　戻る",
-  "en": "\"WAVE0810\"\n Lava (0079)\n Back"
+  "en": "\"WAVE0810.\"\n Lava (0079)\n Back"
  },
  {
   "id": 46,
   "ja": "「ＷＡＶＥ０８１１」\n　指を鳴らす（００８２）\n　拍手（１回のみ）（００８１）\n　戻る",
-  "en": "\"WAVE0811\"\n Snap fingers (0082)\n Applause (once only) (0081)\n Back"
+  "en": "\"WAVE0811.\"\n Snap fingers (0082)\n Applause (once only) (0081)\n Back"
  },
  {
   "id": 47,
   "ja": "「ＷＡＶＥ０８１２」\n　猫（００９６）\n　猫のすず（００９７）\n　猫ゴロゴロ（００９８）\n　どんがらがっしゃーん（０１４８）\n　戻る",
-  "en": "\"WAVE0812\"\n Cat (0096)\n Cat bell (0097)\n Cat purring (0098)\n Crash-bang-clatter (0148)\n Back"
+  "en": "\"WAVE0812.\"\n Cat (0096)\n Cat bell (0097)\n Cat purring (0098)\n Crash-bang-clatter (0148)\n Back"
  },
  {
   "id": 48,
   "ja": "「ＷＡＶＥ０８１４」\n　ノーグ怒る（０１５３）\n　ノーグ普通（０１５４）\n　戻る",
-  "en": "\"WAVE0814\"\n Norg angry (0153)\n Norg normal (0154)\n Back"
+  "en": "\"WAVE0814.\"\n Norg angry (0153)\n Norg normal (0154)\n Back"
  },
  {
   "id": 49,
   "ja": "「ＷＡＶＥ０８１５」\n　イデア登場（０１５５）\n　イデアの魔法（０２４２）\n　戻る",
-  "en": "\"WAVE0815\"\n Edea appears (0155)\n Edea's magic (0242)\n Back"
+  "en": "\"WAVE0815.\"\n Edea appears (0155)\n Edea's magic (0242)\n Back"
  },
  {
   "id": 50,
   "ja": "「ＷＡＶＥ０８１６」\n　ガンリロード（０１４３）\n　ガン持ち上げる（０２７２）\n　戻る",
-  "en": "\"WAVE0816\"\n Gun reload (0143)\n Raise gun (0272)\n Back"
+  "en": "\"WAVE0816.\"\n Gun reload (0143)\n Raise gun (0272)\n Back"
  },
  {
   "id": 51,
   "ja": "「ＷＡＶＥ０８１７」\n　刑務所揺れる（０１４４）\n　戻る",
-  "en": "\"WAVE0817\"\n Prison shakes (0144)\n Back"
+  "en": "\"WAVE0817.\"\n Prison shakes (0144)\n Back"
  },
  {
   "id": 52,
   "ja": "「ＷＡＶＥ０８１８」\n　縛られスコールのスパーク（０１６３）\n　縛られスコールの鎖（０１６４）\n　縛られスコールの鎖外れる（０１６５）\n　指パッチン（０３４３）\n　サイファー構える（０３４４）\n　戻る",
-  "en": "\"WAVE0818\"\n Bound Squall spark (0163)\n Bound Squall chains (0164)\n Bound Squall chains come off (0165)\n Finger snap (0343)\n Seifer takes stance (0344)\n Back"
+  "en": "\"WAVE0818.\"\n Bound Squall spark (0163)\n Bound Squall chains (0164)\n Bound Squall chains come off (0165)\n Finger snap (0343)\n Seifer takes stance (0344)\n Back"
  },
  {
   "id": 53,
   "ja": "「ＷＡＶＥ０８１９」\n　雨ＢＧ（０１６９）\n　戻る",
-  "en": "\"WAVE0819\"\n Rain BG (0169)\n Back"
+  "en": "\"WAVE0819.\"\n Rain BG (0169)\n Back"
  },
  {
   "id": 54,
   "ja": "「ＷＡＶＥ０８２０」\n　ランチャー押す（０１７０）\n　ランチャー定位置（０１７７）\n　バルブ開く（０２９０）\n　戻る",
-  "en": "\"WAVE0820\"\n Push launcher (0170)\n Launcher in position (0177)\n Valve opens (0290)\n Back"
+  "en": "\"WAVE0820.\"\n Push launcher (0170)\n Launcher in position (0177)\n Valve opens (0290)\n Back"
  },
  {
   "id": 55,
   "ja": "「ＷＡＶＥ０８２１」\n　モーター音（０１７１）\n　戻る",
-  "en": "\"WAVE0821\"\n Motor sound (0171)\n Back"
+  "en": "\"WAVE0821.\"\n Motor sound (0171)\n Back"
  },
  {
   "id": 56,
   "ja": "「ＷＡＶＥ０８２２」\n　回転隠し扉（０１７２）\n　グラス持つ（０２６９）\n　戻る",
-  "en": "\"WAVE0822\"\n Rotating hidden door (0172)\n Pick up glass (0269)\n Back"
+  "en": "\"WAVE0822.\"\n Rotating hidden door (0172)\n Pick up glass (0269)\n Back"
  },
  {
   "id": 57,
   "ja": "「ＷＡＶＥ０８２４」\n　ガーデンＢＧ（０１７６）\n　戻る",
-  "en": "\"WAVE0824\"\n Garden BG (0176)\n Back"
+  "en": "\"WAVE0824.\"\n Garden BG (0176)\n Back"
  },
  {
   "id": 58,
   "ja": "「ＷＡＶＥ０８２５」\n　ハシゴ倒れる（０１７９）\n　ハシゴ倒れてガラス割れる（０２８８）\n　戻る",
-  "en": "\"WAVE0825\"\n Ladder falls (0179)\n Ladder falls and glass breaks (0288)\n Back"
+  "en": "\"WAVE0825.\"\n Ladder falls (0179)\n Ladder falls and glass breaks (0288)\n Back"
  },
  {
   "id": 59,
   "ja": "「ＷＡＶＥ０８２６」\n　シェルボス落下（０１８０）\n　シェルボス着地まで（０１８１）\n　シェルボス登場地鳴り（０２４７）\n　シェルボス登場モーター音（０２４８）\n　シェルボス登場着地（０２４９）\n　戻る",
-  "en": "\"WAVE0826\"\n Shell boss falls (0180)\n Shell boss until landing (0181)\n Shell boss appears rumble (0247)\n Shell boss appears motor sound (0248)\n Shell boss appears landing (0249)\n Back"
+  "en": "\"WAVE0826.\"\n Shell boss falls (0180)\n Shell boss until landing (0181)\n Shell boss appears rumble (0247)\n Shell boss appears motor sound (0248)\n Shell boss appears landing (0249)\n Back"
  },
  {
   "id": 60,
   "ja": "「ＷＡＶＥ０８２７」\n　魔女、リノアに魔法かける（０１８２）\n　リノア倒れる（０３１４）\n　戻る",
-  "en": "\"WAVE0827\"\n Witch casts magic on Rinoa (0182)\n Rinoa collapses (0314)\n Back"
+  "en": "\"WAVE0827.\"\n Witch casts magic on Rinoa (0182)\n Rinoa collapses (0314)\n Back"
  },
  {
   "id": 61,
   "ja": "「ＷＡＶＥ０８２８」\n　地下の爆発大（０２３１）\n　地下の爆発小（０２３２）\n　岩がはまる（０２４４）\n　アーヴァイン、ゼルの家で爆発（０３０２）\n　戻る",
-  "en": "\"WAVE0828\"\n Underground explosion big (0231)\n Underground explosion small (0232)\n Rock slots in (0244)\n Irvine, explosion at Zell's house (0302)\n Back"
+  "en": "\"WAVE0828.\"\n Underground explosion big (0231)\n Underground explosion small (0232)\n Rock slots in (0244)\n Irvine, explosion at Zell's house (0302)\n Back"
  },
  {
   "id": 62,
   "ja": "「ＷＡＶＥ０８２９」\n　演説中サイファー登場（０２３３）\n　戻る",
-  "en": "\"WAVE0829\"\n Seifer appears during speech (0233)\n Back"
+  "en": "\"WAVE0829.\"\n Seifer appears during speech (0233)\n Back"
  },
  {
   "id": 63,
   "ja": "「ＷＡＶＥ０８３０」\n　草が燃えている（０２３４）\n　戻る",
-  "en": "\"WAVE0830\"\n Grass is burning (0234)\n Back"
+  "en": "\"WAVE0830.\"\n Grass is burning (0234)\n Back"
  },
  {
   "id": 64,
@@ -327,87 +327,87 @@
  {
   "id": 65,
   "ja": "「ＷＡＶＥ０８３２」\n　犬・クーン（０２５２）\n　犬・ワン！（０２５３）\n　戻る",
-  "en": "\"WAVE0832\"\n Dog - whimper (0252)\n Dog - woof! (0253)\n Back"
+  "en": "\"WAVE0832.\"\n Dog - whimper (0252)\n Dog - woof! (0253)\n Back"
  },
  {
   "id": 66,
   "ja": "「ＷＡＶＥ０８３３」\n　セルフィー武器紹介（０２９４）\n　ゼル決めポーズ（０３３４）\n　キスティス決めポーズ（０３３７）\n　セルフィ決めポーズ（０３４０）\n　武器アピール（０３４７）\n　戻る",
-  "en": "\"WAVE0833\"\n Selphie weapon intro (0294)\n Zell victory pose (0334)\n Quistis victory pose (0337)\n Selphie victory pose (0340)\n Weapon showoff (0347)\n Back"
+  "en": "\"WAVE0833.\"\n Selphie weapon intro (0294)\n Zell victory pose (0334)\n Quistis victory pose (0337)\n Selphie victory pose (0340)\n Weapon showoff (0347)\n Back"
  },
  {
   "id": 67,
   "ja": "「ＷＡＶＥ０８３４」\n　ジュラバの声（０２５４）\n　ジュラバの羽ループ（０３８６）\n　ジュラバの移動音・声（０３８８）\n　戻る",
-  "en": "\"WAVE0834\"\n Jurabah's voice (0254)\n Jurabah's wings loop (0386)\n Jurabah's move sound - voice (0388)\n Back"
+  "en": "\"WAVE0834.\"\n Jurabah's voice (0254)\n Jurabah's wings loop (0386)\n Jurabah's move sound - voice (0388)\n Back"
  },
  {
   "id": 68,
   "ja": "「ＷＡＶＥ０８３５」\n　会話中のアーヴァインの「バン！」（０２７５）\n　戻る",
-  "en": "\"WAVE0835\"\n Irvine's \"Bang!\" mid-conversation (0275)\n Back"
+  "en": "\"WAVE0835.\"\n Irvine's \"Bang!\" mid-conversation (0275)\n Back"
  },
  {
   "id": 69,
   "ja": "「ＷＡＶＥ０８３６」\n　ＭＤ層揺れはじめ（０２８２）\n　戻る",
-  "en": "\"WAVE0836\"\n MD level starts shaking (0282)\n Back"
+  "en": "\"WAVE0836.\"\n MD level starts shaking (0282)\n Back"
  },
  {
   "id": 70,
   "ja": "「ＷＡＶＥ０８３７」\n　エレベーター落下（０２９１）\n　エレベーター落ちてきて止まる（０４０１）\n　戻る",
-  "en": "\"WAVE0837\"\n Elevator falls (0291)\n Elevator falls and stops (0401)\n Back"
+  "en": "\"WAVE0837.\"\n Elevator falls (0291)\n Elevator falls and stops (0401)\n Back"
  },
  {
   "id": 71,
   "ja": "「ＷＡＶＥ０８４１」\n　ガーデン被弾・大揺れ一発（０３２１）\n　ガーデン被弾・ループ（０３２３）\n　アームの動くインパクト（０３５４）\n　アームの止まるインパクト（０３５５）\n　戻る",
-  "en": "\"WAVE0841\"\n Garden hit - one big shake (0321)\n Garden hit - loop (0323)\n Arm movement impact (0354)\n Arm stopping impact (0355)\n Back"
+  "en": "\"WAVE0841.\"\n Garden hit - one big shake (0321)\n Garden hit - loop (0323)\n Arm movement impact (0354)\n Arm stopping impact (0355)\n Back"
  },
  {
   "id": 72,
   "ja": "「ＷＡＶＥ０８４２」\n　イデア消滅・ループ（０３０４）\n　イデア床に消える（０３０９）\n　戻る",
-  "en": "\"WAVE0842\"\n Edea vanishes - loop (0304)\n Edea vanishes into floor (0309)\n Back"
+  "en": "\"WAVE0842.\"\n Edea vanishes - loop (0304)\n Edea vanishes into floor (0309)\n Back"
  },
  {
   "id": 73,
   "ja": "「ＷＡＶＥ０８４３」\n　イデア窓を割って登場（０３１１）\n　戻る",
-  "en": "\"WAVE0843\"\n Edea appears breaking window (0311)\n Back"
+  "en": "\"WAVE0843.\"\n Edea appears breaking window (0311)\n Back"
  },
  {
   "id": 74,
   "ja": "「ＷＡＶＥ０８４４」\n　１回目鎧落ちる（０３２４）\n　２回目鎧落ちる（０３２５）\n　戻る",
-  "en": "\"WAVE0844\"\n 1st armor falls (0324)\n 2nd armor falls (0325)\n Back"
+  "en": "\"WAVE0844.\"\n 1st armor falls (0324)\n 2nd armor falls (0325)\n Back"
  },
  {
   "id": 75,
   "ja": "「ＷＡＶＥ０８４５」\n　バハムートの声１（０３３１）\n　バハムートの声２（０３３２）\n　バハムートの声３（０３３３）\n　戻る",
-  "en": "\"WAVE0845\"\n Bahamut's voice 1 (0331)\n Bahamut's voice 2 (0332)\n Bahamut's voice 3 (0333)\n Back"
+  "en": "\"WAVE0845.\"\n Bahamut's voice 1 (0331)\n Bahamut's voice 2 (0332)\n Bahamut's voice 3 (0333)\n Back"
  },
  {
   "id": 76,
   "ja": "「ＷＡＶＥ０８４６」\n　戻る",
-  "en": "\"WAVE0846\"\n Back"
+  "en": "\"WAVE0846.\"\n Back"
  },
  {
   "id": 77,
   "ja": "「ＷＡＶＥ０８４７」\n　アーヴァインの銃単発（０３４９）\n　銃撃戦　単発（０３５０）\n　アーヴ、突き落とされる（０３５３）\n　戻る",
-  "en": "\"WAVE0847\"\n Irvine's gun single shot (0349)\n Gunfight  single shot (0350)\n Irv gets pushed off (0353)\n Back"
+  "en": "\"WAVE0847.\"\n Irvine's gun single shot (0349)\n Gunfight  single shot (0350)\n Irv gets pushed off (0353)\n Back"
  },
  {
   "id": 78,
   "ja": "「ＷＡＶＥ０８４８」\n　常駐譜面・水滴（０９６）\n　常駐譜面・風の音（０９７）\n　戻る",
-  "en": "\"WAVE0848\"\n Resident score - water drops (096)\n Resident score - wind sound (097)\n Back"
+  "en": "\"WAVE0848.\"\n Resident score - water drops (096)\n Resident score - wind sound (097)\n Back"
  },
  {
   "id": 79,
   "ja": "「ＷＡＶＥ０８４９」\n　石がせり上がる（０３５７）\n　セクレト兄弟の声（０３６１）\n　棺の蓋開く（０３６２）\n　ミノタウロス呼ばれる（０３６９）\n　戻る",
-  "en": "\"WAVE0849\"\n Stone rises up (0357)\n Sacred brothers' voices (0361)\n Coffin lid opens (0362)\n Minotaur is called (0369)\n Back"
+  "en": "\"WAVE0849.\"\n Stone rises up (0357)\n Sacred brothers' voices (0361)\n Coffin lid opens (0362)\n Minotaur is called (0369)\n Back"
  },
  {
   "id": 80,
   "ja": "「ＷＡＶＥ０８５０」\n　鎖外れる（０３６０）\n　戻る",
-  "en": "\"WAVE0850\"\n Chains come off (0360)\n Back"
+  "en": "\"WAVE0850.\"\n Chains come off (0360)\n Back"
  },
  {
   "id": 81,
   "ja": "「ＷＡＶＥ０８５１」\n　ハイヒールＬ（０３６７）\n　ハイヒールＲ（０３６８）\n　戻る",
-  "en": "\"WAVE0851\"\n High heel L (0367)\n High heel R (0368)\n Back"
+  "en": "\"WAVE0851.\"\n High heel L (0367)\n High heel R (0368)\n Back"
  },
  {
   "id": 82,
@@ -417,32 +417,32 @@
  {
   "id": 83,
   "ja": "「ＷＡＶＥ０８５３」\n　空中戦パンチ（０３７６）\n　空中戦キック（０３７７）\n　戻る",
-  "en": "\"WAVE0853\"\n Aerial battle punch (0376)\n Aerial battle kick (0377)\n Back"
+  "en": "\"WAVE0853.\"\n Aerial battle punch (0376)\n Aerial battle kick (0377)\n Back"
  },
  {
   "id": 84,
   "ja": "「ＷＡＶＥ０８６０」\n　風、カモメＢＧ（リノアムービー後・０３９０）\n　ガーデンＢＧ（リノアムービー後・０３９０）\n　戻る",
-  "en": "\"WAVE0860\"\n Wind, seagulls BG (after Rinoa movie - 0390)\n Garden BG (after Rinoa movie - 0390)\n Back"
+  "en": "\"WAVE0860.\"\n Wind, seagulls BG (after Rinoa movie - 0390)\n Garden BG (after Rinoa movie - 0390)\n Back"
  },
  {
   "id": 85,
   "ja": "「ＷＡＶＥ０８６１」\n　バイクふかしループ（０３９５）\n　戻る",
-  "en": "\"WAVE0861\"\n Bike revving loop (0395)\n Back"
+  "en": "\"WAVE0861.\"\n Bike revving loop (0395)\n Back"
  },
  {
   "id": 86,
   "ja": "「ＷＡＶＥ０８６３」\n　ガルバディアの乗り物て何やねん（０３９８）\n　ガルバディアの乗り物スコールに当たる（０４００）\n　戻る",
-  "en": "\"WAVE0863\"\n What the heck is the Galbadian vehicle (0398)\n Galbadian vehicle hits Squall (0400)\n Back"
+  "en": "\"WAVE0863.\"\n What the heck is the Galbadian vehicle (0398)\n Galbadian vehicle hits Squall (0400)\n Back"
  },
  {
   "id": 87,
   "ja": "「ＷＡＶＥ０８６５」\n　どんがら１（０４０６）\n　どんがら２（０４０７）\n　どんがら３（０４０８）\n　どんがら４（０４０９）\n　戻る",
-  "en": "\"WAVE0865\"\n Clatter 1 (0406)\n Clatter 2 (0407)\n Clatter 3 (0408)\n Clatter 4 (0409)\n Back"
+  "en": "\"WAVE0865.\"\n Clatter 1 (0406)\n Clatter 2 (0407)\n Clatter 3 (0408)\n Clatter 4 (0409)\n Back"
  },
  {
   "id": 88,
   "ja": "「ＷＡＶＥ０８６７」\n　エスタのモーター動くガタン（０４２１）\n　戻る",
-  "en": "\"WAVE0867\"\n Esta motor starts clunk (0421)\n Back"
+  "en": "\"WAVE0867.\"\n Esta motor starts clunk (0421)\n Back"
  },
  {
   "id": 89,
@@ -452,27 +452,27 @@
  {
   "id": 90,
   "ja": "「タイタンダンジョンですわ」\n　外観\n　ダンジョン１\n　ダンジョン２\n　ダンジョン３\n　ダンジョン４\n　ダンジョン５\n　部屋１\n　部屋２\n　部屋３\n　部屋４\n　やっぱりやめとく",
-  "en": "\"It's the Titan dungeon, see\"\n Exterior\n Dungeon 1\n Dungeon 2\n Dungeon 3\n Dungeon 4\n Dungeon 5\n Room 1\n Room 2\n Room 3\n Room 4\n Nah, never mind"
+  "en": "\"It's the Titan dungeon, see.\"\n Exterior\n Dungeon 1\n Dungeon 2\n Dungeon 3\n Dungeon 4\n Dungeon 5\n Room 1\n Room 2\n Room 3\n Room 4\n Nah, never mind"
  },
  {
   "id": 91,
   "ja": "リノア\n「朝鮮民主主義人民共和国ではなくてエスタ」\n　大塩湖\n　大外壁\n　宇宙港\n　封印施設\n　金正日同志万歳！",
-  "en": "Rinoa\n\"Not the DPR of Korea, but Esta\"\n Great Salt Lake\n Great Outer Wall\n Spaceport\n Seal facility\n Long live Comrade Kim Jong-il!"
+  "en": "Rinoa\n\"Not the DPR of Korea, but Esta.\"\n Great Salt Lake\n Great Outer Wall\n Spaceport\n Seal facility\n Long live Comrade Kim Jong-il!"
  },
  {
   "id": 92,
   "ja": "「大縁故…大塩湖」\n　全景（ラグナ）\n　全景（スコール）\n　道１\n　道２\n　道３\n　行き止まり\n　壁１\n　壁２\n　壁３\n　壁４\n　これとちゃう",
-  "en": "\"Great Assault... Great Salt Lake\"\n Panorama (Laguna)\n Panorama (Squall)\n Path 1\n Path 2\n Path 3\n Dead end\n Wall 1\n Wall 2\n Wall 3\n Wall 4\n Not this one"
+  "en": "\"Great Assault... Great Salt Lake.\"\n Panorama (Laguna)\n Panorama (Squall)\n Path 1\n Path 2\n Path 3\n Dead end\n Wall 1\n Wall 2\n Wall 3\n Wall 4\n Not this one"
  },
  {
   "id": 93,
   "ja": "「大概辟易…大外壁」\n　ブリッジ１\n　ブリッジ２\n　扉\n　エレベーター１\n　エレベーター２\n　エレベーター３\n　パネル１\n　パネル２\n　間違えたっちゅーの",
-  "en": "\"Great Outer Wail... Great Outer Wall\"\n Bridge 1\n Bridge 2\n Door\n Elevator 1\n Elevator 2\n Elevator 3\n Panel 1\n Panel 2\n Wrong one, I said"
+  "en": "\"Great Outer Wail... Great Outer Wall.\"\n Bridge 1\n Bridge 2\n Door\n Elevator 1\n Elevator 2\n Elevator 3\n Panel 1\n Panel 2\n Wrong one, I said"
  },
  {
   "id": 94,
   "ja": "「宇宙港」\n　外観１\n　外観２\n　コンコース１\n　コンコース２\n　管制室\n　冷凍室\n　射出施設\n　こことちゃうって",
-  "en": "\"Spaceport\"\n Exterior 1\n Exterior 2\n Concourse 1\n Concourse 2\n Control room\n Freezer room\n Launch facility\n It ain't here, I said"
+  "en": "\"Spaceport.\"\n Exterior 1\n Exterior 2\n Concourse 1\n Concourse 2\n Control room\n Freezer room\n Launch facility\n It ain't here, I said"
  },
  {
   "id": 95,
@@ -482,37 +482,37 @@
  {
   "id": 96,
   "ja": "セルフィ\n「{0E:20}でっせ」\n　ダンジョン\n　ミサイル基地\n　やめじゃ",
-  "en": "Selphie\n\"It's {0E:20}, see\"\n Dungeon\n Missile base\n Quit, I say"
+  "en": "Selphie\n\"It's {0E:20}, see.\"\n Dungeon\n Missile base\n Quit, I say"
  },
  {
   "id": 97,
   "ja": "「ミサイル基地」\n　砂漠\n　地上\n　地下通路\n　各部屋\n　やめとく",
-  "en": "\"Missile base\"\n Desert\n Above ground\n Underground passage\n Each room\n I'll pass"
+  "en": "\"Missile base.\"\n Desert\n Above ground\n Underground passage\n Each room\n I'll pass"
  },
  {
   "id": 98,
   "ja": "「各部屋」\n　変電室\n　発射フロア\n　格納庫\n　管制室１\n　管制室２\n　モニター\n　やめとく",
-  "en": "\"Each room\"\n Substation\n Launch floor\n Hangar\n Control room 1\n Control room 2\n Monitor\n I'll pass"
+  "en": "\"Each room.\"\n Substation\n Launch floor\n Hangar\n Control room 1\n Control room 2\n Monitor\n I'll pass"
  },
  {
   "id": 99,
   "ja": "「地下通路やで」\n　地下１\n　地下２\n　地下３\n　地下４\n　地下５\n　やめとく",
-  "en": "\"It's the underground passage, see\"\n Underground 1\n Underground 2\n Underground 3\n Underground 4\n Underground 5\n I'll pass"
+  "en": "\"It's the underground passage, see.\"\n Underground 1\n Underground 2\n Underground 3\n Underground 4\n Underground 5\n I'll pass"
  },
  {
   "id": 100,
   "ja": "「…{0E:20}砂漠です」\n　駅１\n　列車１\n　砂漠３\n　やめとく",
-  "en": "\"...It's the {0E:20} desert\"\n Station 1\n Train 1\n Desert 3\n I'll pass"
+  "en": "\"...It's the {0E:20} desert.\"\n Station 1\n Train 1\n Desert 3\n I'll pass"
  },
  {
   "id": 101,
   "ja": "「駐車場や」\n　ランチャー無し\n　ランチャーあり１\n　ランチャーあり２\n　外観\n　やめじゃ",
-  "en": "\"It's the parking lot\"\n No launcher\n With launcher 1\n With launcher 2\n Exterior\n Quit, I say"
+  "en": "\"It's the parking lot.\"\n No launcher\n With launcher 1\n With launcher 2\n Exterior\n Quit, I say"
  },
  {
   "id": 102,
   "ja": "{0E:23}兵\n「コンフィグレーションやで」\n　フラグセット\n　フラグクリア\n　パーティ追加\n　パーティ削除\n　セルフィ先頭！\n　服装変更\n　パーティ更新\n　やめとく",
-  "en": "{0E:23} Soldier\n\"It's the configuration, see\"\n Flag set\n Flag clear\n Add to party\n Remove from party\n Selphie in front!\n Change outfits\n Update party\n I'll pass"
+  "en": "{0E:23} Soldier\n\"It's the configuration, see.\"\n Flag set\n Flag clear\n Add to party\n Remove from party\n Selphie in front!\n Change outfits\n Update party\n I'll pass"
  },
  {
   "id": 103,
@@ -577,42 +577,42 @@
  {
   "id": 115,
   "ja": "「ＭＤ層に行くで」\n　エレヴェーター\n　ＭＤ層１\n　ＭＤ層２\n　ＭＤ層３－１\n　ＭＤ層３－２\n　やめとく",
-  "en": "\"Goin' to the MD level\"\n Elevaytor\n MD level 1\n MD level 2\n MD level 3-1\n MD level 3-2\n I'll pass"
+  "en": "\"Goin' to the MD level.\"\n Elevaytor\n MD level 1\n MD level 2\n MD level 3-1\n MD level 3-2\n I'll pass"
  },
  {
   "id": 116,
   "ja": "「エレヴェーターや」\n　エレヴェーター１\n　エレヴェーター２\n　エレヴェーター３\n　エレヴェーター４\n　やめとく",
-  "en": "\"It's the elevaytor\"\n Elevaytor 1\n Elevaytor 2\n Elevaytor 3\n Elevaytor 4\n I'll pass"
+  "en": "\"It's the elevaytor.\"\n Elevaytor 1\n Elevaytor 2\n Elevaytor 3\n Elevaytor 4\n I'll pass"
  },
  {
   "id": 117,
   "ja": "「ＭＤ層１ですわ」\n　ＭＤ１－１\n　ＭＤ１－２\n　ＭＤ１－３\n　ＭＤ１－４\n　やめとく",
-  "en": "\"It's MD level 1, see\"\n MD1-1\n MD1-2\n MD1-3\n MD1-4\n I'll pass"
+  "en": "\"It's MD level 1, see.\"\n MD1-1\n MD1-2\n MD1-3\n MD1-4\n I'll pass"
  },
  {
   "id": 118,
   "ja": "「ＭＤ層２ですわ」\n　ＭＤ２－１\n　ＭＤ２－３\n　ＭＤ２－４\n　ＭＤ２－５\n　ＭＤ２－６\n　ＭＤ２－７\n　ＭＤ２－８\n　やめとく",
-  "en": "\"It's MD level 2, see\"\n MD2-1\n MD2-3\n MD2-4\n MD2-5\n MD2-6\n MD2-7\n MD2-8\n I'll pass"
+  "en": "\"It's MD level 2, see.\"\n MD2-1\n MD2-3\n MD2-4\n MD2-5\n MD2-6\n MD2-7\n MD2-8\n I'll pass"
  },
  {
   "id": 119,
   "ja": "アーヴァイン\n「単発イベントやで」\n　ガーデンカー車内\n　上陸艇１\n　上陸艇２\n　ＦＨ２１\n　ＦＨ２２（バトル前）\n　ＦＨ２２（再会）\n　ＦＨ２３（バトル前１）\n　ＦＨ２３（バトル前２）\n　ＦＨ２３（リノア）\n　ＦＨ２４\n　けっこうです",
-  "en": "Irvine\n\"One-off events, see\"\n Inside Garden car\n Landing craft 1\n Landing craft 2\n FH21\n FH22 (before battle)\n FH22 (reunion)\n FH23 (before battle 1)\n FH23 (before battle 2)\n FH23 (Rinoa)\n FH24\n No thanks"
+  "en": "Irvine\n\"One-off events, see.\"\n Inside Garden car\n Landing craft 1\n Landing craft 2\n FH21\n FH22 (before battle)\n FH22 (reunion)\n FH23 (before battle 1)\n FH23 (before battle 2)\n FH23 (Rinoa)\n FH24\n No thanks"
  },
  {
   "id": 120,
   "ja": "キスティス\n「{0E:22}ガーデンへ行くで」\n　食堂\n　教室１（２カメラ）\n　ＭＤ層\n　やめときますわ",
-  "en": "Quistis\n\"Goin' to {0E:22} Garden\"\n Cafeteria\n Classroom 1 (2 cameras)\n MD level\n I'll pass, see"
+  "en": "Quistis\n\"Goin' to {0E:22} Garden.\"\n Cafeteria\n Classroom 1 (2 cameras)\n MD level\n I'll pass, see"
  },
  {
   "id": 121,
   "ja": "「食堂や」\n　食堂１（最初）\n　食堂１（リノア）\n　食堂１（ＦＨ）\n　食堂２\n　食堂３\n　やめときますわ",
-  "en": "\"It's the cafeteria\"\n Cafeteria 1 (first)\n Cafeteria 1 (Rinoa)\n Cafeteria 1 (FH)\n Cafeteria 2\n Cafeteria 3\n I'll pass, see"
+  "en": "\"It's the cafeteria.\"\n Cafeteria 1 (first)\n Cafeteria 1 (Rinoa)\n Cafeteria 1 (FH)\n Cafeteria 2\n Cafeteria 3\n I'll pass, see"
  },
  {
   "id": 122,
   "ja": "「教室やで」\n　教室１（２カメラ）\n　教室３\n　教室４\n　教室５\n　やめときますわ",
-  "en": "\"It's the classroom\"\n Classroom 1 (2 cameras)\n Classroom 3\n Classroom 4\n Classroom 5\n I'll pass, see"
+  "en": "\"It's the classroom.\"\n Classroom 1 (2 cameras)\n Classroom 3\n Classroom 4\n Classroom 5\n I'll pass, see"
  },
  {
   "id": 123,
@@ -627,11 +627,11 @@
  {
   "id": 125,
   "ja": "「イヤよイヤよも好きのウチじゃ」\n２０\n２１\n２２\n２３\n２４\n２５\n２６\n２７\n２８\n２９\nさらに激しく！\n果てた……",
-  "en": "\"No, no means yes, yes\"\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\nEven harder!\nSpent......"
+  "en": "\"No, no means yes, yes.\"\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\nEven harder!\nSpent......"
  },
  {
   "id": 126,
   "ja": "「……セクハラで訴えられるな」\n３０\n３１\n３２\n３３\n３４\n３５\n３６\n３７\n打ち止め",
-  "en": "\"...I'm gonna get sued for harassment\"\n30\n31\n32\n33\n34\n35\n36\n37\nThat's all, folks"
+  "en": "\"...I'm gonna get sued for harassment.\"\n30\n31\n32\n33\n34\n35\n36\n37\nThat's all, folks"
  }
 ]

@@ -12,62 +12,62 @@
  {
   "id": 2,
   "ja": "{03:30}\n「……報告は以上です」",
-  "en": "{03:30}\n\"...That concludes my report\""
+  "en": "{03:30}\n\"...That concludes my report.\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「そういえば……」{01}「現れた{0E:20}兵の\n　目的はエルオーネを\n　捜すことのようでした」",
-  "en": "{03:30}\n\"Come to think of it...\"{01}\"The {0E:20} soldiers that appeared\n seemed to be searching\n for Ellone\""
+  "en": "{03:30}\n\"Come to think of it...\"{01}\"The {0E:20} soldiers that appeared\n seemed to be searching\n for Ellone.\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「魔女イデアの命令のようです」",
-  "en": "{03:30}\n\"It seems to be Witch Edea's order\""
+  "en": "{03:30}\n\"It seems to be Witch Edea's order.\""
  },
  {
   "id": 5,
   "ja": "（エルオーネには……\n　人に過去の世界を体験させる力がある）{01}（魔女イデアもその力を狙っているのか？\n　他に理由があるのか……）",
-  "en": "(Ellone... has the power to let people\n experience the world of the past){01}(Is Witch Edea after that power too?\n Or is there some other reason...)"
+  "en": "(Ellone... has the power to let people\n experience the world of the past?){01}(Is Witch Edea after that power too?\n Or is there some other reason...)"
  },
  {
   "id": 6,
   "ja": "シド学園長\n「魔女の手先となった{0E:20}軍が\n　Ｆ．Ｈ．に現れて、エルオーネの行方を\n　捜している……ということですね」",
-  "en": "Headmaster Cid\n\"So the {0E:20} Army, now the Witch's pawn,\n appeared in F.H. and is searching for\n Ellone's whereabouts... is that it\""
+  "en": "Headmaster Cid\n\"So the {0E:20} Army, now the Witch's pawn,\n appeared in F.H. and is searching for\n Ellone's whereabouts... is that it?\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「エルオーネ捜索の\n　結果がどうでも」{01}「街を破壊するという命令も\n　受けていたようです」",
-  "en": "{03:30}\n\"Whatever the outcome\n of the search for Ellone,\"{01}\"they seem to have also been\n ordered to destroy the town\""
+  "en": "{03:30}\n\"Whatever the outcome\n of the search for Ellone,\"{01}\"they seem to have also been\n ordered to destroy the town.\""
  },
  {
   "id": 8,
   "ja": "シド学園長\n「街を焼き払うのはエルオーネの\n　居場所をなくすためでしょう」",
-  "en": "Headmaster Cid\n\"Burning the town down is surely meant\n to leave Ellone nowhere to stay\""
+  "en": "Headmaster Cid\n\"Burning the town down is surely meant\n to leave Ellone nowhere to stay.\""
  },
  {
   "id": 9,
   "ja": "（……なるほど）",
-  "en": "(...I see)"
+  "en": "(...I see.)"
  },
  {
   "id": 10,
   "ja": "シド学園長\n「エルオーネを見つけだすまで\n　魔女は世界中で同じことを\n　繰り返すでしょうね」",
-  "en": "Headmaster Cid\n\"Until she finds Ellone,\n the Witch will likely repeat\n the same thing all over the world\""
+  "en": "Headmaster Cid\n\"Until she finds Ellone,\n the Witch will likely repeat\n the same thing all over the world.\""
  },
  {
   "id": 11,
   "ja": "シド学園長\n「もう迷ってはいられません」",
-  "en": "Headmaster Cid\n\"We can hesitate no longer\""
+  "en": "Headmaster Cid\n\"We can hesitate no longer.\""
  },
  {
   "id": 12,
   "ja": "（……魔女を倒せ、か）",
-  "en": "(...Defeat the Witch, huh)"
+  "en": "(...Defeat the Witch, huh?)"
  },
  {
   "id": 13,
   "ja": "シド学園長\n『こちらは学園長のシドです。\n　みなさんにお知らせがあります』",
-  "en": "Headmaster Cid\n\"This is Headmaster Cid.\n I have an announcement for everyone\""
+  "en": "Headmaster Cid\n\"This is Headmaster Cid.\n I have an announcement for everyone.\""
  },
  {
   "id": 14,
@@ -77,22 +77,22 @@
  {
   "id": 15,
   "ja": "（……マジかよ）",
-  "en": "(...You're kidding)"
+  "en": "(...You're kidding.)"
  },
  {
   "id": 16,
   "ja": "シド学園長\n「みなさん、よろしくお願いします」",
-  "en": "Headmaster Cid\n\"I ask for everyone's support\""
+  "en": "Headmaster Cid\n\"I ask for everyone's support.\""
  },
  {
   "id": 17,
   "ja": "（……こんなやり方、ありかよ）",
-  "en": "(...Is this any way to do it)"
+  "en": "(...Is this any way to do it?)"
  },
  {
   "id": 18,
   "ja": "シド学園長\n「この決定に意見のある職員、生徒は\n　私に直接お願いします」",
-  "en": "Headmaster Cid\n\"Staff or students with opinions on this\n decision, please come to me directly\""
+  "en": "Headmaster Cid\n\"Staff or students with opinions on this\n decision, please come to me directly.\""
  },
  {
   "id": 19,
@@ -102,12 +102,12 @@
  {
   "id": 20,
   "ja": "シド学園長\n「{03:30}\n　よろしくお願いしますよ」",
-  "en": "Headmaster Cid\n\"{03:30},\n I'm counting on you\""
+  "en": "Headmaster Cid\n\"{03:30},\n I'm counting on you.\""
  },
  {
   "id": 21,
   "ja": "シド学園長\n「これは君の運命です」{01}「魔女討伐の先陣に立つことは\n　きみのさだめなのです」",
-  "en": "Headmaster Cid\n\"This is your destiny\"{01}\"Leading the charge to defeat the Witch\n is your fate\""
+  "en": "Headmaster Cid\n\"This is your destiny.\"{01}\"Leading the charge to defeat the Witch\n is your fate.\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "（……魔女と戦うのはいいんだ。\n　俺がＳｅｅＤでいるかぎり\n　それは避けられない）",
-  "en": "(...Fighting the Witch is fine.\n As long as I'm SeeD,\n it can't be avoided)"
+  "en": "(...Fighting the Witch is fine.\n As long as I'm SeeD,\n it can't be avoided.)"
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "（……考えたくもない\n　……パスだ）",
-  "en": "(...I don't even want to think about it\n ...Pass)"
+  "en": "(...I don't even want to think about it\n ...Pass.)"
  },
  {
   "id": 28,
@@ -152,27 +152,27 @@
  {
   "id": 30,
   "ja": "シュウ\n「なんか、肩書きあった方がいいでしょ？\n　私とキスティスで決めたわ」",
-  "en": "Xu\n\"It's better to have some title, right?\n Quistis and I decided on it\""
+  "en": "Xu\n\"It's better to have some title, right?\n Quistis and I decided on it.\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「勝手に進めて悪いと思ったんだけど\n　私とシュウで、今後の役割も決めたの」",
-  "en": "Quistis\n\"Sorry for going ahead on our own, but\n Xu and I decided our future roles too\""
+  "en": "Quistis\n\"Sorry for going ahead on our own, but\n Xu and I decided our future roles too.\""
  },
  {
   "id": 32,
   "ja": "シュウ\n「私、ガーデン内のいろいろな物資の\n　補充とかそういう手配を担当するから」",
-  "en": "Xu\n\"I'll handle restocking all sorts of supplies\n in Garden, that kind of arranging\""
+  "en": "Xu\n\"I'll handle restocking all sorts of supplies\n in Garden, that kind of arranging.\""
  },
  {
   "id": 33,
   "ja": "キスティス\n「私はカドワキ先生と手分けして\n　生徒たちの面倒みるわね」",
-  "en": "Quistis\n\"I'll share looking after the\n students with Dr. Kadowaki\""
+  "en": "Quistis\n\"I'll share looking after the\n students with Dr. Kadowaki.\""
  },
  {
   "id": 34,
   "ja": "キスティス\n「あなたは移動や戦闘の方針決定に\n　専念してちょうだい」",
-  "en": "Quistis\n\"You concentrate on deciding\n movement and battle policy\""
+  "en": "Quistis\n\"You concentrate on deciding\n movement and battle policy.\""
  },
  {
   "id": 35,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "シュウ\n「じゃあ、さっそくだけど\n　報告があるの」",
-  "en": "Xu\n\"Well then, right off the bat,\n I have a report\""
+  "en": "Xu\n\"Well then, right off the bat,\n I have a report.\""
  },
  {
   "id": 38,
@@ -202,22 +202,22 @@
  {
   "id": 40,
   "ja": "ニーダ\n「なっ！　ひでぇなぁ\n　俺だよ、俺」{01}「一緒に、ＳｅｅＤ試験に\n　合格したじゃねぇか」",
-  "en": "Nida\n\"What! That's harsh,\n it's me, me\"{01}\"We passed the SeeD exam\n together, didn't we\""
+  "en": "Nida\n\"What! That's harsh,\n it's me, me.\"{01}\"We passed the SeeD exam\n together, didn't we.\""
  },
  {
   "id": 41,
   "ja": "{03:30}\n「忘れてた」",
-  "en": "{03:30}\n\"I forgot\""
+  "en": "{03:30}\n\"I forgot.\""
  },
  {
   "id": 42,
   "ja": "ニーダ\n「ガクッ」",
-  "en": "Nida\n\"Oof\""
+  "en": "Nida\n\"Oof.\""
  },
  {
   "id": 43,
   "ja": "ニーダ\n「ま、まぁ、おまえらしいけどな」",
-  "en": "Nida\n\"W-well, that's just like you\""
+  "en": "Nida\n\"W-well, that's just like you.\""
  },
  {
   "id": 44,
@@ -232,32 +232,32 @@
  {
   "id": 46,
   "ja": "ニーダ\n「ガーデン、動くぞ」",
-  "en": "Nida\n\"Garden can move\""
+  "en": "Nida\n\"Garden can move.\""
  },
  {
   "id": 47,
   "ja": "ニーダ\n「あっ、そうそう」{01}「ガーデンの操縦は俺が担当する事に\n　なったから、よろしく」",
-  "en": "Nida\n\"Oh, right\"{01}\"I'm the one piloting Garden\n now, so nice working with you\""
+  "en": "Nida\n\"Oh, right?\"{01}\"I'm the one piloting Garden\n now, so nice working with you.\""
  },
  {
   "id": 48,
   "ja": "ニーダ\n「Ｆ．Ｈ．の人から教えて\n　もらったから操縦のことは\n　まかせてくれ」",
-  "en": "Nida\n\"The F.H. people taught me,\n so leave the piloting\n to me\""
+  "en": "Nida\n\"The F.H. people taught me,\n so leave the piloting\n to me.\""
  },
  {
   "id": 49,
   "ja": "ニーダ\n「出発するときは\n　俺に話しかけてくれよな」",
-  "en": "Nida\n\"When it's time to depart,\n just talk to me\""
+  "en": "Nida\n\"When it's time to depart,\n just talk to me.\""
  },
  {
   "id": 50,
   "ja": "キスティス\n「どこへ行く？　……っていっても\n　情報は少ないのよね」",
-  "en": "Quistis\n\"Where to? ...Though\n we don't have much info\""
+  "en": "Quistis\n\"Where to? ...Though\n we don't have much info.\""
  },
  {
   "id": 51,
   "ja": "シュウ\n「ねぇ、チョット\n　{06:25}【{0E:22}】{06:27}に戻ってみない？」{01}「街をかすめて出てきたっきり\n　どうなったのかわからないし」{01}「もしかしたら、Ｆ．Ｈ．の次は\n　{0E:22}かも…\n　同じような港町だしね」",
-  "en": "Xu\n\"Hey, why don't we go back\n to {06:25}[{0E:22}]{06:27} for a bit?\"{01}\"We grazed the town on the way out,\n and we don't know what happened since\"{01}\"Maybe after F.H., next is\n {0E:22}...\n It's a similar port town, after all\""
+  "en": "Xu\n\"Hey, why don't we go back\n to {06:25}[{0E:22}]{06:27} for a bit?\"{01}\"We grazed the town on the way out,\n and we don't know what happened since.\"{01}\"Maybe after F.H., next is\n {0E:22}...\n It's a similar port town, after all.\""
  },
  {
   "id": 52,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "キスティス\n「{0E:20}は本拠地だから\n　もう捜してるわね」{01}「Ｆ．Ｈ．にも兵士を\n　送り込んできたから……」",
-  "en": "Quistis\n\"{0E:20} is her home base,\n so she's already searched there\"{01}\"And she sent soldiers\n into F.H. too...\""
+  "en": "Quistis\n\"{0E:20} is her home base,\n so she's already searched there.\"{01}\"And she sent soldiers\n into F.H. too...\""
  },
  {
   "id": 55,
@@ -282,17 +282,17 @@
  {
   "id": 56,
   "ja": "キスティス\n「魔女の目的って何かしら？」{01}「世界征服とかだとわかりやすいけど\n　ちょっと違うみたいよね」",
-  "en": "Quistis\n\"What is the Witch's goal, I wonder?\"{01}\"World domination would be easy to grasp,\n but it seems a bit different\""
+  "en": "Quistis\n\"What is the Witch's goal, I wonder?\"{01}\"World domination would be easy to grasp,\n but it seems a bit different.\""
  },
  {
   "id": 57,
   "ja": "キスティス\n「そういえば、セルフィは元気になったかしら……。\n　あの子、見かけとちがって考えこむタイプよねえ」",
-  "en": "Quistis\n\"Come to think of it, is Selphie feeling better....\n She broods a lot, despite how she looks\""
+  "en": "Quistis\n\"Come to think of it, is Selphie feeling better....\n She broods a lot, despite how she looks.\""
  },
  {
   "id": 58,
   "ja": "シュウ\n「エルオーネを乗せた船は\n　どこに行ったのかなあ」",
-  "en": "Xu\n\"Where did the ship\n with Ellone aboard go\""
+  "en": "Xu\n\"Where did the ship\n with Ellone aboard go.\""
  },
  {
   "id": 59,
@@ -307,12 +307,12 @@
  {
   "id": 61,
   "ja": "{03:30}\n「もう少し待ってくれ」",
-  "en": "{03:30}\n\"Wait a little longer\""
+  "en": "{03:30}\n\"Wait a little longer.\""
  },
  {
   "id": 62,
   "ja": "{03:30}\n「出発する\n　目的地は追って指示する」{01}「館内の人間に注意するように\n　伝えるのを忘れるな」",
-  "en": "{03:30}\n\"We're departing.\n I'll give the destination later\"{01}\"Don't forget to tell everyone\n in the building to be careful\""
+  "en": "{03:30}\n\"We're departing.\n I'll give the destination later.\"{01}\"Don't forget to tell everyone\n in the building to be careful.\""
  },
  {
   "id": 63,
@@ -322,12 +322,12 @@
  {
   "id": 64,
   "ja": "ニーダ\n「こちらはブリッジです」",
-  "en": "Nida\n\"This is the bridge\""
+  "en": "Nida\n\"This is the bridge.\""
  },
  {
   "id": 65,
   "ja": "『まもなくガーデンは移動再開します。\n　総員衝撃にそなえてください』",
-  "en": "\"Garden will shortly resume moving.\n All personnel, brace for impact\""
+  "en": "\"Garden will shortly resume moving.\n All personnel, brace for impact.\""
  },
  {
   "id": 66,
@@ -362,7 +362,7 @@
  {
   "id": 72,
   "ja": "{03:30}\n「考え中だ」",
-  "en": "{03:30}\n\"Thinking about it\""
+  "en": "{03:30}\n\"Thinking about it.\""
  },
  {
   "id": 73,
@@ -382,27 +382,27 @@
  {
   "id": 76,
   "ja": "{03:30}\n「選択肢にいれておく」",
-  "en": "{03:30}\n\"I'll keep it as an option\""
+  "en": "{03:30}\n\"I'll keep it as an option.\""
  },
  {
   "id": 77,
   "ja": "セルフィ\n「ありがとう」",
-  "en": "Selphie\n\"Thank you\""
+  "en": "Selphie\n\"Thank you.\""
  },
  {
   "id": 78,
   "ja": "{03:30}\n「以上、だいたいの状況説明だ」",
-  "en": "{03:30}\n\"That's the general situation\""
+  "en": "{03:30}\n\"That's the general situation.\""
  },
  {
   "id": 79,
   "ja": "{03:30}\n「俺たちの当面の目的はアルティミシアより先に\n　エルオーネを見つけだして保護することだ」",
-  "en": "{03:30}\n\"Our immediate goal is to find Ellone\n before Ultimecia does, and protect her\""
+  "en": "{03:30}\n\"Our immediate goal is to find Ellone\n before Ultimecia does, and protect her.\""
  },
  {
   "id": 80,
   "ja": "{03:30}\n「エルオーネは白いＳｅｅＤの船に\n　乗っていると思われる」",
-  "en": "{03:30}\n\"Ellone is believed to be aboard\n the white SeeD ship\""
+  "en": "{03:30}\n\"Ellone is believed to be aboard\n the white SeeD ship.\""
  },
  {
   "id": 81,
@@ -412,17 +412,17 @@
  {
   "id": 82,
   "ja": "{03:30}\n「しばらくは情報収集が基本になると思う。\n　ただし、戦闘の準備は忘れないでくれ」",
-  "en": "{03:30}\n\"For a while, gathering info will be our basis.\n But don't forget to prepare for battle\""
+  "en": "{03:30}\n\"For a while, gathering info will be our basis.\n But don't forget to prepare for battle.\""
  },
  {
   "id": 83,
   "ja": "{03:30}\n「ああ、それから魔女イデアは\n　自分の家に帰っている」",
-  "en": "{03:30}\n\"Ah, and Witch Edea\n has gone back to her house\""
+  "en": "{03:30}\n\"Ah, and Witch Edea\n has gone back to her house.\""
  },
  {
   "id": 84,
   "ja": "{03:30}\n「おそらく、イデアはもう敵ではない。\n　そっとしておこう」",
-  "en": "{03:30}\n\"Edea is probably not our enemy anymore.\n Let's leave her be\""
+  "en": "{03:30}\n\"Edea is probably not our enemy anymore.\n Let's leave her be.\""
  },
  {
   "id": 85,
@@ -432,7 +432,7 @@
  {
   "id": 86,
   "ja": "{03:30}\n「……仕方ないさ」",
-  "en": "{03:30}\n\"...Can't be helped\""
+  "en": "{03:30}\n\"...Can't be helped.\""
  },
  {
   "id": 87,
@@ -447,17 +447,17 @@
  {
   "id": 89,
   "ja": "ニーダ\n「うひゃ……」{01}「沈黙の国{0E:21}……。\n　世界の問題児だった国だぞ」{01}「それに、あのあたりの地形って\n　ガーデンじゃ進めないかもよ」",
-  "en": "Nida\n\"Yikes...\"{01}\"{0E:21}, the Silent Nation....\n That country was the world's problem child\"{01}\"Besides, the terrain around there\n might be impassable for Garden\""
+  "en": "Nida\n\"Yikes...\"{01}\"{0E:21}, the Silent Nation....\n That country was the world's problem child.\"{01}\"Besides, the terrain around there\n might be impassable for Garden.\""
  },
  {
   "id": 90,
   "ja": "{03:30}\n「とにかく{0E:21}へ行く」",
-  "en": "{03:30}\n\"We're going to {0E:21}, regardless\""
+  "en": "{03:30}\n\"We're going to {0E:21}, regardless.\""
  },
  {
   "id": 91,
   "ja": "シュウ\n「{0E:22}かぁ。あれからそんなにたってないのに\n　すごく懐かしく感じるわね」",
-  "en": "Xu\n\"{0E:22}, huh. It hasn't been long,\n but it feels so nostalgic\""
+  "en": "Xu\n\"{0E:22}, huh. It hasn't been long,\n but it feels so nostalgic.\""
  },
  {
   "id": 92,
@@ -472,7 +472,7 @@
  {
   "id": 94,
   "ja": "キスティス\n「セルフィ……\n　無理に明るく振る舞ってる」",
-  "en": "Quistis\n\"Selphie...\n is forcing herself to act cheerful\""
+  "en": "Quistis\n\"Selphie...\n is forcing herself to act cheerful.\""
  },
  {
   "id": 95,
@@ -487,22 +487,22 @@
  {
   "id": 97,
   "ja": "シュウ\n「灯台の近くの孤児院をさがすわけ？\n　孤児院は知らないけど灯台なら……」{01}「ええと、世界地図の一番{06:25}【南】{06:27}に\n　{06:25}【セントラ大陸】{06:27}ってあるじゃない？\n　あの大陸のはじっこに灯台があったと思うな」",
-  "en": "Xu\n\"Looking for an orphanage near a lighthouse?\n No idea about orphanages, but a lighthouse...\"{01}\"Umm, at the very {06:25}[south]{06:27} of the world map\n there's the {06:25}[Centra Continent]{06:27}, right?\n I think there was a lighthouse at its tip\""
+  "en": "Xu\n\"Looking for an orphanage near a lighthouse?\n No idea about orphanages, but a lighthouse...\"{01}\"Umm, at the very {06:25}[south]{06:27} of the world map\n there's the {06:25}[Centra Continent]{06:27}, right?\n I think there was a lighthouse at its tip.\""
  },
  {
   "id": 98,
   "ja": "キスティス\n「{03:34}は、保健室よね……\n　私も後で見に行くわ」",
-  "en": "Quistis\n\"{03:34}'s in the infirmary, right...\n I'll go check on her later too\""
+  "en": "Quistis\n\"{03:34}'s in the infirmary, right...\n I'll go check on her later too.\""
  },
  {
   "id": 99,
   "ja": "キスティス\n「ママ先生、あの家に\n　戻ってるわよ」",
-  "en": "Quistis\n\"Mama Teacher's gone back\n to that house\""
+  "en": "Quistis\n\"Mama Teacher's gone back\n to that house.\""
  },
  {
   "id": 100,
   "ja": "キスティス\n「まさか、イデア……\n　ママ先生だったなんてね」",
-  "en": "Quistis\n\"Who'd have thought Edea...\n was Mama Teacher\""
+  "en": "Quistis\n\"Who'd have thought Edea...\n was Mama Teacher?\""
  },
  {
   "id": 101,
@@ -512,22 +512,22 @@
  {
   "id": 102,
   "ja": "シュウ\n「まさか、{0E:21}に\n　行く事になるなんてね」{01}「あそこの兵士って\n　なんか気味悪いのよね」",
-  "en": "Xu\n\"Who'd have thought we'd end up\n going to {0E:21}\"{01}\"The soldiers there\n kinda give me the creeps\""
+  "en": "Xu\n\"Who'd have thought we'd end up\n going to {0E:21}\"{01}\"The soldiers there\n kinda give me the creeps.\""
  },
  {
   "id": 103,
   "ja": "キスティス\n「{0E:21}の大陸は\n　大陸全土が大きな山に囲まれてるわ」{01}「静かにそびえたつ山が\n　大陸を隠してるの」{01}「人々の出入りもほとんど無いわ。\n　そんなところも沈黙の国と\n　呼ばれるゆえんになっているわ」",
-  "en": "Quistis\n\"The {0E:21} continent is entirely\n surrounded by great mountains\"{01}\"The silently towering mountains\n hide the continent\"{01}\"Hardly anyone comes or goes.\n That's part of the reason it's\n called the Silent Nation\""
+  "en": "Quistis\n\"The {0E:21} continent is entirely\n surrounded by great mountains.\"{01}\"The silently towering mountains\n hide the continent.\"{01}\"Hardly anyone comes or goes.\n That's part of the reason it's\n called the Silent Nation.\""
  },
  {
   "id": 104,
   "ja": "キスティス\n「多分、ガーデンの飛行高度じゃ\n　山を越えて大陸内に入れないと思うわ」{01}「確か、{0E:21}大陸に入る道は１本\n　Ｆ．Ｈ．から伸びている長い線路」{01}「Ｆ．Ｈ．は昔、{0E:21}と\n　唯一交流があった都市なの。\n　その名残りってわけね」",
-  "en": "Quistis\n\"I doubt Garden's flight altitude can get\n over the mountains onto the continent\"{01}\"If I recall, there's one way onto the {0E:21}\n continent: a long railway from F.H.\"{01}\"F.H. was once the only city\n with ties to {0E:21}.\n It's a remnant of that\""
+  "en": "Quistis\n\"I doubt Garden's flight altitude can get\n over the mountains onto the continent.\"{01}\"If I recall, there's one way onto the {0E:21}\n continent: a long railway from F.H.\"{01}\"F.H. was once the only city\n with ties to {0E:21}.\n It's a remnant of that.\""
  },
  {
   "id": 105,
   "ja": "シュウ\n「おっはよー！\n　なんか、すごい久しぶり\n　って感じね」",
-  "en": "Xu\n\"Mornin'!\n Feels like it's been\n forever\""
+  "en": "Xu\n\"Mornin'!\n Feels like it's been\n forever.\""
  },
  {
   "id": 106,
@@ -542,22 +542,22 @@
  {
   "id": 108,
   "ja": "ニーダ\n「むむぅ」{01}「まさかシュウさんが\n　ＣＣ団四天王の１人だったとは……」",
-  "en": "Nida\n\"Hmmm\"{01}\"Who'd have thought Xu was\n one of the CC Group's Big Four...\""
+  "en": "Nida\n\"Hmmm.\"{01}\"Who'd have thought Xu was\n one of the CC Group's Big Four...\""
  },
  {
   "id": 109,
   "ja": "シュウ\n「ニーダ、内緒だぞ」",
-  "en": "Xu\n\"Nida, keep it secret\""
+  "en": "Xu\n\"Nida, keep it secret.\""
  },
  {
   "id": 110,
   "ja": "キスティス\n「私は実は知ってたんだけどねぇ」",
-  "en": "Quistis\n\"Actually, I knew all along\""
+  "en": "Quistis\n\"Actually, I knew all along.\""
  },
  {
   "id": 111,
   "ja": "ニーダ\n「ふふ、こう見えても\n　カードは得意なんだぜ」",
-  "en": "Nida\n\"Heh, I may not look it,\n but I'm good at cards\""
+  "en": "Nida\n\"Heh, I may not look it,\n but I'm good at cards.\""
  },
  {
   "id": 112,
@@ -567,7 +567,7 @@
  {
   "id": 113,
   "ja": "ニーダ\n「ガーデン納涼演芸大会で\n　優勝した、僕の腕前見せてやろう」",
-  "en": "Nida\n\"I'll show you the skill that won\n the Garden Summer Variety Show\""
+  "en": "Nida\n\"I'll show you the skill that won\n the Garden Summer Variety Show.\""
  },
  {
   "id": 114,
@@ -577,7 +577,7 @@
  {
   "id": 115,
   "ja": "シュウ\n「あら、{03:30}。\n　ちょっと驚きよね」{01}「あのスペードが\n　負けるなんて…」{01}「クスッ、でも嬉しいかな。\n　最近、私と勝負してくれる人が\n　いなかったのよ」{01}「いいえ、勝負できる人がね」{01}「改めて自己紹介するわ。\n　私はシュウ」{01}「もう１つの名は\n　ＣＣ団カードクイーン『ハート』」{01}「さぁ、準備が出来たら\n　来なさい」",
-  "en": "Xu\n\"Well, {03:30}.\n Quite a surprise\"{01}\"For that Spade\n to lose...\"{01}\"Heh, but I'm kind of glad.\n Lately there's been no one\n to play against me\"{01}\"No, I mean no one who could\"{01}\"Let me introduce myself properly.\n I'm Xu\"{01}\"My other name is\n CC Group Card Queen 'Heart'\"{01}\"Now, come\n when you're ready\""
+  "en": "Xu\n\"Well, {03:30}.\n Quite a surprise.\"{01}\"For that Spade\n to lose...\"{01}\"Heh, but I'm kind of glad.\n Lately there's been no one\n to play against me.\"{01}\"No, I mean no one who could.\"{01}\"Let me introduce myself properly.\n I'm Xu.\"{01}\"My other name is\n CC Group Card Queen 'Heart'\"{01}\"Now, come\n when you're ready.\""
  },
  {
   "id": 116,
@@ -587,7 +587,7 @@
  {
   "id": 117,
   "ja": "「ま、しょうがないか。\n　私が負けたのはアナタで\n　２人目だわ」{01}「もちろん、もう１人は\n　カードマスターの称号を持つ\n　ＣＣ団首領『キング』」{01}「ＣＣ団四天王をすべて破った\n　アナタの前に必ず\n　姿を現すはずよ」{01}「まぁ\n　意外と気まぐれな人だから\n　自分で探すのもいいかもね」{01}「あっ、後ね\n　これからは\n　気軽にカード勝負しましょうね」",
-  "en": "\"Well, can't be helped.\n You're the second person\n I've lost to\"{01}\"Of course, the other is the\n holder of the Card Master title,\n CC Group leader 'King'\"{01}\"Since you've beaten all of the\n CC Group's Big Four, King will\n surely appear before you\"{01}\"Well,\n King's surprisingly whimsical,\n so you might look on your own\"{01}\"Oh, and also,\n from now on,\n let's play cards casually\""
+  "en": "\"Well, can't be helped.\n You're the second person\n I've lost to.\"{01}\"Of course, the other is the\n holder of the Card Master title,\n CC Group leader 'King'\"{01}\"Since you've beaten all of the\n CC Group's Big Four, King will\n surely appear before you.\"{01}\"Well,\n King's surprisingly whimsical,\n so you might look on your own.\"{01}\"Oh, and also,\n from now on,\n let's play cards casually.\""
  },
  {
   "id": 118,
@@ -612,82 +612,82 @@
  {
   "id": 122,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:22}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:22} rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:22} rules.\""
  },
  {
   "id": 123,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:20}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:20} rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:20} rules.\""
  },
  {
   "id": 124,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:25}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:25} rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:25} rules.\""
  },
  {
   "id": 125,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:26}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:26} rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:26} rules.\""
  },
  {
   "id": 126,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:23}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:23} rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:23} rules.\""
  },
  {
   "id": 127,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、Ｆ．Ｈ．のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the F.H. rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the F.H. rules.\""
  },
  {
   "id": 128,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、宇宙のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the Space rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the Space rules.\""
  },
  {
   "id": 129,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:21}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:21} rules\""
+  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:21} rules.\""
  },
  {
   "id": 130,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　{0E:22}ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:22} rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:22} rules.\""
  },
  {
   "id": 131,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　{0E:20}ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:20} rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:20} rules.\""
  },
  {
   "id": 132,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　{0E:25}ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:25} rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:25} rules.\""
  },
  {
   "id": 133,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　{0E:26}ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:26} rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:26} rules.\""
  },
  {
   "id": 134,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　{0E:23}ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:23} rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:23} rules.\""
  },
  {
   "id": 135,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　Ｆ．Ｈ．ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the F.H. rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the F.H. rules.\""
  },
  {
   "id": 136,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　宇宙ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the Space rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the Space rules.\""
  },
  {
   "id": 137,
   "ja": "シュウ\n「あら、ここにはないルールを\n　知っているんだ？」{01}「ふ～ん、わかったわ\n　{0E:21}ルールとまぜていきましょ」",
-  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:21} rules\""
+  "en": "Xu\n\"Oh, you know rules\n we don't have here?\"{01}\"Hmm, all right.\n Let's mix in the {0E:21} rules.\""
  },
  {
   "id": 138,
@@ -842,7 +842,7 @@
  {
   "id": 168,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 169,
@@ -852,16 +852,16 @@
  {
   "id": 170,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  },
  {
   "id": 171,
   "ja": "シド学園長\n「……そうですか。\n　さっき、セルフィの報告も受けました。\n　彼女たちも大変だったようですね」{01}「セルフィは報告を日記に書いて\n　公開すると言ってましたから\n　まだなら、君も見ておくといいでしょう」",
-  "en": "Headmaster Cid\n\"...I see.\n I received Selphie's report earlier, too.\n It seems they had a rough time as well\"{01}\"Selphie said she'd write her report in\n her diary and make it public, so if you\n haven't yet, you should take a look\""
+  "en": "Headmaster Cid\n\"...I see.\n I received Selphie's report earlier, too.\n It seems they had a rough time as well.\"{01}\"Selphie said she'd write her report in\n her diary and make it public, so if you\n haven't yet, you should take a look.\""
  },
  {
   "id": 172,
   "ja": "キスティス\n「え～と、それから。\n　セルフィをちょっと休ませてあげて」{01}「理由をあれこれ言ってたけど……\n　本当はミサイル基地とかの疲れがドッと\n　出ちゃったんだと思うのね」",
-  "en": "Quistis\n\"Umm, and also.\n Let Selphie rest a little\"{01}\"She gave all sorts of reasons...\n but really, I think the exhaustion from the\n missile base and all hit her all at once\""
+  "en": "Quistis\n\"Umm, and also.\n Let Selphie rest a little.\"{01}\"She gave all sorts of reasons...\n but really, I think the exhaustion from the\n missile base and all hit her all at once.\""
  }
 ]

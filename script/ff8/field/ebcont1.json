@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "{03:30}\n「エルオーネを取り戻しに来た」",
-  "en": "{03:30}\n\"We've come to take back Ellone\""
+  "en": "{03:30}\n\"We've come to take back Ellone.\""
  },
  {
   "id": 2,
   "ja": "サイファー\n「お客さんみたいだぜ。\n　相手してやってくれ」",
-  "en": "Seifer\n\"Looks like we've got guests.\n Show 'em a good time\""
+  "en": "Seifer\n\"Looks like we've got guests.\n Show 'em a good time.\""
  },
  {
   "id": 3,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "風神\n「向行」",
-  "en": "Fujin\n\"ADVANCE\""
+  "en": "Fujin\n\"ADVANCE.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「部屋から出ていろ。\n　ラグナが迎えに来てくれるはずだ」",
-  "en": "{03:30}\n\"Get out of the room.\n Laguna should be coming to get you\""
+  "en": "{03:30}\n\"Get out of the room.\n Laguna should be coming to get you.\""
  },
  {
   "id": 8,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "サイファー\n「騎士は廃業した」",
-  "en": "Seifer\n\"I'm out of the knight business\""
+  "en": "Seifer\n\"I'm out of the knight business.\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「今の俺は若き革命家ってとこだな」",
-  "en": "Seifer\n\"Right now, I'm a young revolutionary, I'd say\""
+  "en": "Seifer\n\"Right now I'm a young revolutionary, I'd say.\""
  },
  {
   "id": 11,
@@ -127,17 +127,17 @@
  {
   "id": 25,
   "ja": "ゼル\n「す、すまねぇ\n　{03:34}のやつ、どうしても\n　{03:30}のそばにいるんだってきかなくて」",
-  "en": "Zell\n\"S-sorry,\n {03:34} wouldn't listen, she kept sayin'\n she had to be by {03:30}'s side\""
+  "en": "Zell\n\"S-sorry,\n {03:34} wouldn't listen, she kept sayin'\n she had to be by {03:30}'s side.\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「ご、ごめんなさい\n　{03:34}、どうしても{03:30}のそばに\n　行きたいってきかなくて」",
-  "en": "Quistis\n\"I-I'm sorry,\n {03:34} wouldn't listen, she insisted\n on going to {03:30}'s side\""
+  "en": "Quistis\n\"I-I'm sorry,\n {03:34} wouldn't listen, she insisted\n on going to {03:30}'s side.\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「ごめん、{03:34}ってば\n　どうしても、{03:30}のそばにいたいって\n　ここまで来ちゃったんだよぉ」",
-  "en": "Selphie\n\"Sorry, {03:34} just\n really wanted to be by {03:30}'s side,\n so she came all the way here\""
+  "en": "Selphie\n\"Sorry, {03:34} just\n really wanted to be by {03:30}'s side,\n so she came all the way here.\""
  },
  {
   "id": 28,

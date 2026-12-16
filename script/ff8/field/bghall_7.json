@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "{03:30}\n「ここが、１Ｆロビーの\n　行き先板だ」",
-  "en": "{03:30}\n\"This is the 1F Lobby\n Directory\""
+  "en": "{03:30}\n\"This is the 1F Lobby\n Directory.\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「ここ{0E:22}ガーデンは広い。\n　行き先を確認して\n　ここで決めるといい」",
-  "en": "{03:30}\n\"{0E:22} Garden is big.\n Check where you're headed\n and choose it here\""
+  "en": "{03:30}\n\"{0E:22} Garden is big.\n Check where you're headed\n and choose it here.\""
  },
  {
   "id": 3,
@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "{03:30}\n「次は、各施設の簡単な説明を\n　しておこう」",
-  "en": "{03:30}\n\"Next, a quick rundown\n of each facility\""
+  "en": "{03:30}\n\"Next, a quick rundown\n of each facility.\""
  },
  {
   "id": 6,
   "ja": "「は～い、先生」",
-  "en": "\"Ye~s, teacher\""
+  "en": "\"Ye~s, teacher.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「このガーデンの北には\n　学生寮がある」{01}「ほとんどの生徒は\n　寮で生活をしている」{01}「外から通ってるやつは\n　ごくわずかだ」",
-  "en": "{03:30}\n\"North of this Garden\n is the dormitory\"{01}\"Most students\n live in the dorm\"{01}\"Only a handful\n commute from outside\""
+  "en": "{03:30}\n\"North of this Garden\n is the dormitory.\"{01}\"Most students\n live in the dorm.\"{01}\"Only a handful\n commute from outside.\""
  },
  {
   "id": 8,
@@ -47,32 +47,32 @@
  {
   "id": 9,
   "ja": "{03:30}\n「疲れを取ったり\n　着替えたりできる」",
-  "en": "{03:30}\n\"You can rest up\n or change clothes\""
+  "en": "{03:30}\n\"You can rest up\n or change clothes.\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「北ブロックの西にあるのが\n　学生食堂だ」",
-  "en": "{03:30}\n\"West of the north block\n is the cafeteria\""
+  "en": "{03:30}\n\"West of the north block\n is the cafeteria.\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「ここの売店のパンは競争が激しい。\n　確実に手に入れるには並ぶしかないな」",
-  "en": "{03:30}\n\"Competition for the bread here is fierce.\n The only sure way to get some is to line up\""
+  "en": "{03:30}\n\"Competition for the bread here is fierce.\n The only sure way to get some is to line up.\""
  },
  {
   "id": 12,
   "ja": "「は～い」",
-  "en": "\"Ye~s\""
+  "en": "\"Ye~s.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「北ブロック東は\n　駐車場だ」",
-  "en": "{03:30}\n\"East of the north block\n is the parking lot\""
+  "en": "{03:30}\n\"East of the north block\n is the parking lot.\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「なにか、ミッションがある時は\n　ここから、ガーデンの車に\n　乗って行くことが多い」",
-  "en": "{03:30}\n\"When there's a mission,\n we usually head out from here\n in a Garden car\""
+  "en": "{03:30}\n\"When there's a mission,\n we usually head out from here\n in a Garden car.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "（そういえば、正門前で\n　キスティス・トゥリープ先生と\n　待ち合わせだったな）",
-  "en": "(Come to think of it, I was supposed to\n meet Instructor Quistis Trepe\n in front of the front gate)"
+  "en": "(Come to think of it, I was supposed to\n meet Instructor Quistis Trepe\n in front of the front gate.)"
  },
  {
   "id": 17,
@@ -97,17 +97,17 @@
  {
   "id": 19,
   "ja": "{03:30}\n「次は西ブロック。\n　ここには、校庭がある」{01}「今は、確か何かのイベントを……」",
-  "en": "{03:30}\n\"Next, the west block.\n The schoolyard's here\"{01}\"Right now, I think some event...\""
+  "en": "{03:30}\n\"Next, the west block.\n The schoolyard's here.\"{01}\"Right now, I think some event...\""
  },
  {
   "id": 20,
   "ja": "「はい、はい、は～～い\n　知ってる、知ってる～」{01}「学園祭だよ\n　わたし実行委員になるつもり～」{01}「よかったら\n　一緒にやろうよ」",
-  "en": "\"Yes, yes, ye~~s,\n I know, I know~\"{01}\"It's the Garden Festival.\n I'm gonna be on the committee~\"{01}\"If you want,\n let's do it together\""
+  "en": "\"Yes, yes, ye~~s,\n I know, I know~\"{01}\"It's the Garden Festival.\n I'm gonna be on the committee~\"{01}\"If you want,\n let's do it together.\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「話を続けるぞ」{01}「西ブロック南は\n　保健室になっている」{01}「怪我をした場合、お世話になるが\n　怪我をしてなくても\n　足を運ぶ生徒も結構いるみたいだ」",
-  "en": "{03:30}\n\"I'll go on\"{01}\"South of the west block\n is the infirmary\"{01}\"You'll need it if you get hurt, but\n plenty of students seem to drop by\n even when they're not hurt\""
+  "en": "{03:30}\n\"I'll go on.\"{01}\"South of the west block\n is the infirmary.\"{01}\"You'll need it if you get hurt, but\n plenty of students seem to drop by\n even when they're not hurt.\""
  },
  {
   "id": 22,
@@ -122,17 +122,17 @@
  {
   "id": 24,
   "ja": "{03:30}\n「後は東ブロックだな」{01}「ここは訓練施設になっている。\n　唯一、夜間でも使用できる施設だ」{01}「訓練といっても、中には本物の\n　モンスターが放してあるから」{01}「甘く見てると、命を落とす事になる。\n　気をつけるんだな」",
-  "en": "{03:30}\n\"That leaves the east block\"{01}\"That's the Training Center.\n The only facility open at night\"{01}\"It's called training, but real\n monsters are loose in there\"{01}\"Take it lightly, and you'll lose your life.\n Be careful\""
+  "en": "{03:30}\n\"That leaves the east block.\"{01}\"That's the Training Center.\n The only facility open at night.\"{01}\"It's called training, but real\n monsters are loose in there.\"{01}\"Take it lightly, and you'll lose your life.\n Be careful.\""
  },
  {
   "id": 25,
   "ja": "「うっ…、気をつける」",
-  "en": "\"Ugh..., I'll be careful\""
+  "en": "\"Ugh..., I'll be careful.\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「東ブロック南には図書館がある」{01}「様々な資料があるが\n　資料というなら、教室の端末で\n　調べる方が効率的だ」",
-  "en": "{03:30}\n\"South of the east block is the library\"{01}\"There's all kinds of material, but\n for research, the classroom terminals\n are more efficient\""
+  "en": "{03:30}\n\"South of the east block is the library.\"{01}\"There's all kinds of material, but\n for research, the classroom terminals\n are more efficient.\""
  },
  {
   "id": 27,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:30}\n「ちなみに３Ｆは学園長室だが\n　許可無く出入りすることは出来ない」",
-  "en": "{03:30}\n\"By the way, 3F is the Headmaster's office,\n but you can't go in without permission\""
+  "en": "{03:30}\n\"By the way, 3F is the Headmaster's office,\n but you can't go in without permission.\""
  },
  {
   "id": 30,
@@ -162,6 +162,6 @@
  {
   "id": 32,
   "ja": "{03:30}\n「もう、質問はないな\n　大体わかっただろ」",
-  "en": "{03:30}\n\"No more questions, then.\n You get the gist\""
+  "en": "{03:30}\n\"No more questions, then.\n You get the gist.\""
  }
 ]

@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "Ｃ班の生徒\n「な、聞いた？」{01}「{0E:20}の目標は\n　電波塔だったってオチ」",
-  "en": "C Squad Student\n\"Hey, you hear?\"{01}\"Turns out {0E:20}'s target\n was the radio tower\""
+  "en": "C Squad Student\n\"Hey, you hear?\"{01}\"Turns out {0E:20}'s target\n was the radio tower.\""
  },
  {
   "id": 2,
@@ -37,17 +37,17 @@
  {
   "id": 7,
   "ja": "Ｄ班の生徒\n「う～ん、{03:30}くん、マイナス５点。\n　残念ながらそれは間違い」{01}「正解は……」",
-  "en": "D Squad Student\n\"Hmm, {03:30}, minus 5 points.\n Sorry, but that's wrong\"{01}\"The correct answer is...\""
+  "en": "D Squad Student\n\"Hmm, {03:30}, minus 5 points.\n Sorry, but that's wrong.\"{01}\"The correct answer is...\""
  },
  {
   "id": 8,
   "ja": "Ｄ班の生徒\n「世界規模の電波障害。\n　それは１７年前、突然始まった」{01}「それで世界中の通信は、オンラインや\n　伝令、伝書チョコボとかなんだよね」",
-  "en": "D Squad Student\n\"Worldwide radio interference.\n It started suddenly 17 years ago\"{01}\"So communication everywhere's by wire,\n messengers, carrier chocobos, and so on\""
+  "en": "D Squad Student\n\"Worldwide radio interference.\n It started suddenly 17 years ago.\"{01}\"So communication everywhere's by wire,\n messengers, carrier chocobos, and so on.\""
  },
  {
   "id": 9,
   "ja": "Ｄ班の生徒\n「だから電波塔が復活しても\n　あんまり意味がないと思うんだ」",
-  "en": "D Squad Student\n\"So even if the radio tower's revived,\n I don't think it means much\""
+  "en": "D Squad Student\n\"So even if the radio tower's revived,\n I don't think it means much.\""
  },
  {
   "id": 10,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "Ｃ班の生徒\n「試験、受からなくてもいいなあ、俺。\n　ＳｅｅＤでやってく自信ないもん」",
-  "en": "C Squad Student\n\"I'm fine with not passing, me.\n Don't think I could make it as SeeD\""
+  "en": "C Squad Student\n\"I'm fine with not passing, me.\n Don't think I could make it as SeeD.\""
  },
  {
   "id": 13,
   "ja": "Ｄ班の生徒\n「僕は実地試験ぜんぜんダメだった。\n　内緒だけど、もらしちゃったし」",
-  "en": "D Squad Student\n\"I totally bombed the field exam.\n Don't tell anyone, but I wet myself\""
+  "en": "D Squad Student\n\"I totally bombed the field exam.\n Don't tell anyone, but I wet myself.\""
  },
  {
   "id": 14,
@@ -102,22 +102,22 @@
  {
   "id": 20,
   "ja": "「さすが！　兄ちゃんにも\n　見習わせたいですよ」",
-  "en": "\"As expected! I wish big bro\n would learn from you\""
+  "en": "\"As expected! I wish big bro\n would learn from you.\""
  },
  {
   "id": 21,
   "ja": "「ははっ、けど\n　{03:30}さんなら\n　心配ないですね」",
-  "en": "\"Haha, but\n with you, {03:30},\n there's nothing to worry about\""
+  "en": "\"Haha, but\n with you, {03:30},\n there's nothing to worry about.\""
  },
  {
   "id": 22,
   "ja": "「体調が完全なら\n　俺もいいとこイケたんだけどな」",
-  "en": "\"If I'd been in perfect shape,\n I'd have done pretty good too\""
+  "en": "\"If I'd been in perfect shape,\n I'd have done pretty good too.\""
  },
  {
   "id": 23,
   "ja": "「本日のＳｅｅＤ選抜実地試験に\n　参加した生徒は速やかに\n　{06:25}【２階廊下教室前】{06:27}に集合せよ」{01}\n　　　「繰り返す」\n{01}「本日のＳｅｅＤ選抜実地試験に\n　参加した生徒は速やかに\n　{06:25}【２階廊下教室前】{06:27}に集合せよ」",
-  "en": "\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}\"{01}\n         \"I repeat\"\n{01}\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}\""
+  "en": "\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}\"{01}\n         \"I repeat.\"\n{01}\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}\""
  },
  {
   "id": 24,
@@ -127,37 +127,37 @@
  {
   "id": 25,
   "ja": "「走って、走って\n　誰にも負けない体力をつけてやるぞぉ」",
-  "en": "\"Running, running,\n I'll build stamina no one can beat\""
+  "en": "\"Running, running,\n I'll build stamina no one can beat.\""
  },
  {
   "id": 26,
   "ja": "「俺も前回の試験で\n　ＳｅｅＤになったばかりさ。\n　ま、がんばれよ」",
-  "en": "\"I just made SeeD\n on the last exam myself.\n Well, good luck\""
+  "en": "\"I just made SeeD\n on the last exam myself.\n Well, good luck.\""
  },
  {
   "id": 27,
   "ja": "「でも、その前に\n　Ｇ．Ｆ．とってこなきゃ\n　はなしにならんぜ」",
-  "en": "\"But before that,\n you gotta go get a G.F.,\n or it's all moot\""
+  "en": "\"But before that,\n you gotta go get a G.F.,\n or it's all moot.\""
  },
  {
   "id": 28,
   "ja": "「おい、聞いたぞ。\n　また、サイファーとやりあったってな」{01}「今度はお互い怪我までしたって……\n　あ～あ、男前がだいなしだな」",
-  "en": "\"Hey, I heard.\n You went at it with Seifer again\"{01}\"This time you both even got hurt...\n Aw, man, there goes your good looks\""
+  "en": "\"Hey, I heard.\n You went at it with Seifer again.\"{01}\"This time you both even got hurt...\n Aw, man, there goes your good looks.\""
  },
  {
   "id": 29,
   "ja": "「よ！　問題児\n　あんまし、人様に迷惑かけるなよ」",
-  "en": "\"Yo! Problem child,\n don't go causing folks too much trouble\""
+  "en": "\"Yo! Problem child,\n don't go causing folks too much trouble.\""
  },
  {
   "id": 30,
   "ja": "「あっ、{03:30}君\n　トゥリープ先生が\n　正門で待ってたわよ」",
-  "en": "\"Oh, {03:30},\n Instructor Trepe was\n waiting at the front gate\""
+  "en": "\"Oh, {03:30},\n Instructor Trepe was\n waiting at the front gate.\""
  },
  {
   "id": 31,
   "ja": "「えっ？\n　正門ってどこだって？」{01}「やだ、もう、冗談ばっか\n　正門って、ここから南に\n　１つしかないじゃない」",
-  "en": "\"Huh?\n Where's the front gate?\"{01}\"Oh, stop, always joking.\n The front gate, there's only one,\n south of here\""
+  "en": "\"Huh?\n Where's the front gate?\"{01}\"Oh, stop, always joking.\n The front gate, there's only one,\n south of here.\""
  },
  {
   "id": 32,
@@ -172,12 +172,12 @@
  {
   "id": 34,
   "ja": "「ＳｅｅＤ試験中は\n　こういう、会話とかまで\n　チェックされてるらしいわよ」",
-  "en": "\"During the SeeD exam,\n apparently even conversations\n like this get checked\""
+  "en": "\"During the SeeD exam,\n apparently even conversations\n like this get checked.\""
  },
  {
   "id": 35,
   "ja": "「さてと\n　今日はこれで授業おわりでしょ」",
-  "en": "\"Well then,\n classes are done for today, right\""
+  "en": "\"Well then,\n classes are done for today, right?\""
  },
  {
   "id": 36,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "「うん、いいよ」",
-  "en": "\"Sure, okay\""
+  "en": "\"Sure, okay?\""
  },
  {
   "id": 39,
@@ -212,22 +212,22 @@
  {
   "id": 42,
   "ja": "「なんか、スゴイよね。\n　もう、バリバリ仕事しちゃうんだ」",
-  "en": "\"It's kinda amazing.\n You're already working full swing\""
+  "en": "\"It's kinda amazing.\n You're already working full swing.\""
  },
  {
   "id": 43,
   "ja": "「なぁ、知ってるか？\n　この学園には、カードクラブ団\n　通称ＣＣ団ってのがあるんだよ」{01}「カードの好きな連中があつまり\n　日夜ツワモノを捜してるって話さ」{01}「ＣＣ団にカード勝負を挑まれる\n　ってのは、カードマニアには\n　名誉な事だぜ」",
-  "en": "\"Hey, you know?\n This school's got the Card Club Group,\n known as the CC Group\"{01}\"Card lovers who get together and\n hunt for tough players day and night\"{01}\"Getting challenged to a card game\n by the CC Group is an honor\n for card maniacs\""
+  "en": "\"Hey, you know?\n This school's got the Card Club Group,\n known as the CC Group.\"{01}\"Card lovers who get together and\n hunt for tough players day and night.\"{01}\"Getting challenged to a card game\n by the CC Group is an honor\n for card maniacs.\""
  },
  {
   "id": 44,
   "ja": "「俺の所にも\n　誘いにこねぇかなぁ」",
-  "en": "\"Wish they'd come\n invite me too\""
+  "en": "\"Wish they'd come\n invite me too.\""
  },
  {
   "id": 45,
   "ja": "「この人、カード好きなのに\n　勝負してくれないのよ」",
-  "en": "\"This guy loves cards,\n but he won't play me\""
+  "en": "\"This guy loves cards,\n but he won't play me.\""
  },
  {
   "id": 46,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "「じゃあ、また会うかもねぇ。\n　わたし、前にいたガーデンで\n　研修終わってるから」{01}「今日のＳｅｅＤ試験\n　受ける事になってるの\n　お互い、がんばろうねぇ」",
-  "en": "\"Then maybe we'll meet again.\n I finished my training\n at the Garden I was at before\"{01}\"so I'm set to take\n today's SeeD exam.\n Let's both do our beeest\""
+  "en": "\"Then maybe we'll meet again.\n I finished my training\n at the Garden I was at before.\"{01}\"so I'm set to take\n today's SeeD exam.\n Let's both do our beeest.\""
  },
  {
   "id": 50,
@@ -267,22 +267,22 @@
  {
   "id": 53,
   "ja": "「おっ、カードか？\n　ＳｅｅＤ仲間でも結構流行ってるんだよ」",
-  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too\""
+  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too.\""
  },
  {
   "id": 54,
   "ja": "「よし、やろうぜ」\nはい\nいいえ",
-  "en": "\"All right, let's play\"\nYes\nNo"
+  "en": "\"All right, let's play.\"\nYes\nNo"
  },
  {
   "id": 55,
   "ja": "「あっ、カードね？\n　ＳｅｅＤ仲間でも結構流行ってるんだ」",
-  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too\""
+  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too.\""
  },
  {
   "id": 56,
   "ja": "「よし、やりましょう」\nはい\nいいえ",
-  "en": "\"All right, let's play\"\nYes\nNo"
+  "en": "\"All right, let's play.\"\nYes\nNo"
  },
  {
   "id": 57,
@@ -342,42 +342,42 @@
  {
   "id": 68,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:22}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
  },
  {
   "id": 69,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:20}のルール\n　とまぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:20} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:20} rules\n mixed in, okay?\""
  },
  {
   "id": 70,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:25}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
  },
  {
   "id": 71,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:26}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
  },
  {
   "id": 72,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:23}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
  },
  {
   "id": 73,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、Ｆ．Ｈ．のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
  },
  {
   "id": 74,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、宇宙のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
  },
  {
   "id": 75,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:21}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
  },
  {
   "id": 76,
@@ -542,7 +542,7 @@
  {
   "id": 108,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 109,
@@ -552,6 +552,6 @@
  {
   "id": 110,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

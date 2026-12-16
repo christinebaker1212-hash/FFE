@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "イデア\n「……そう考えて私はこの国に来ました」",
-  "en": "Edea\n\"...With that in mind, I came to this country\""
+  "en": "Edea\n\"...With that in mind, I came to this country.\""
  },
  {
   "id": 1,
@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "オダイン博士\n「簡単なことでおじゃる」",
-  "en": "Dr. Odine\n\"A simple matter, forsooth\""
+  "en": "Dr. Odine\n\"A simple matter, forsooth.\""
  },
  {
   "id": 3,
   "ja": "オダイン博士\n「隔離してしまえばいいのでおじゃる。\n　オダインに不可能はないのでおじゃる」",
-  "en": "Dr. Odine\n\"Thou needst only be isolated, forsooth.\n For Odine, nothing is impossible, forsooth\""
+  "en": "Dr. Odine\n\"Thou needst only be isolated, forsooth.\n For Odine, nothing is impossible, forsooth.\""
  },
  {
   "id": 4,
   "ja": "イデア\n「よろしくお願いします」",
-  "en": "Edea\n\"I'm in your hands\""
+  "en": "Edea\n\"I'm in your hands.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "{03:30}\n「どこにいるんだ？\n　俺と{03:34}はエルオーネに\n　会わなくちゃならないんだ」",
-  "en": "{03:30}\n\"Where is she?\n {03:34} and I have to\n see Ellone\""
+  "en": "{03:30}\n\"Where is she?\n {03:34} and I have to\n see Ellone.\""
  },
  {
   "id": 7,
@@ -42,37 +42,37 @@
  {
   "id": 8,
   "ja": "オダイン博士\n「オダインを人質にするでおじゃるか。\n　バカでおじゃる」",
-  "en": "Dr. Odine\n\"Thou wouldst take Odine hostage, forsooth?\n How foolish, forsooth\""
+  "en": "Dr. Odine\n\"Thou wouldst take Odine hostage, forsooth?\n How foolish, forsooth.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「バカでもなんでもいいから\n　エルオーネに会わせろ」",
-  "en": "{03:30}\n\"Call me a fool, whatever,\n just let me see Ellone\""
+  "en": "{03:30}\n\"Call me a fool, whatever,\n just let me see Ellone.\""
  },
  {
   "id": 10,
   "ja": "オダイン博士\n「言うとおりにするでおじゃる。\n　オダインが許可するでおじゃる」",
-  "en": "Dr. Odine\n\"Do as he says, forsooth.\n Odine grants permission, forsooth\""
+  "en": "Dr. Odine\n\"Do as he says, forsooth.\n Odine grants permission, forsooth.\""
  },
  {
   "id": 11,
   "ja": "大統領補佐官\n「…………いいでしょう」",
-  "en": "Presidential Aide\n\"...............Very well\""
+  "en": "Presidential Aide\n\"...............Very well.\""
  },
  {
   "id": 12,
   "ja": "オダイン博士\n「ただし条件付きでおじゃる。\n　この娘をオダインに観察させるでおじゃる」",
-  "en": "Dr. Odine\n\"But with a condition, forsooth.\n Odine shall observe this girl, forsooth\""
+  "en": "Dr. Odine\n\"But with a condition, forsooth.\n Odine shall observe this girl, forsooth.\""
  },
  {
   "id": 13,
   "ja": "大統領補佐官\n「……どうだね？\n　エルオーネに会うためには\n　少々準備が必要なのだ」",
-  "en": "Presidential Aide\n\"...What do you say?\n To see Ellone, some preparation\n is needed\""
+  "en": "Presidential Aide\n\"...What do you say?\n To see Ellone, some preparation\n is needed.\""
  },
  {
   "id": 14,
   "ja": "大統領補佐官\n「それまでの間、娘をあずけるというのが\n　我々の条件だ」",
-  "en": "Presidential Aide\n\"Our condition is that you leave\n the girl with us until then\""
+  "en": "Presidential Aide\n\"Our condition is that you leave\n the girl with us until then.\""
  },
  {
   "id": 15,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "大統領補佐官\n「しばらく、我々の国でも見てまわりたまえ」{01}「その頃には、準備も終わっているはずだ。\n　この街から東に位置する{06:25}【ルナゲート】{06:27}まで\n　向ってくれたまえ」{01}「魔女の支配から抜け出して１７年。\n　人と科学の調和を目指した\n　{0E:21}……気に入ってもらえるといいが」",
-  "en": "Presidential Aide\n\"Meanwhile, take a look around our country\"{01}\"By then, the preparations should be done.\n Please head to {06:25}[Luna Gate]{06:27},\n located east of this city\"{01}\"17 years since we broke free of Witch rule.\n {0E:21}, aiming for harmony between people\n and science... I hope you'll like it\""
+  "en": "Presidential Aide\n\"Meanwhile, take a look around our country.\"{01}\"By then, the preparations should be done.\n Please head to {06:25}[Luna Gate]{06:27},\n located east of this city.\"{01}\"17 years since we broke free of Witch rule.\n {0E:21}, aiming for harmony between people\n and science... I hope you'll like it.\""
  },
  {
   "id": 18,
@@ -112,22 +112,22 @@
  {
   "id": 22,
   "ja": "大統領補佐官\n「どうやら……君たち次第のようなのだな」",
-  "en": "Presidential Aide\n\"It seems... it's up to you\""
+  "en": "Presidential Aide\n\"It seems... it's up to you.\""
  },
  {
   "id": 23,
   "ja": "大統領秘書\n「街……元どおりになるといいのですが」",
-  "en": "Presidential Secretary\n\"I hope the city... goes back to how it was\""
+  "en": "Presidential Secretary\n\"I hope the city... goes back to how it was.\""
  },
  {
   "id": 24,
   "ja": "大統領補佐官\n「大統領がお待ちだ」",
-  "en": "Presidential Aide\n\"The President awaits\""
+  "en": "Presidential Aide\n\"The President awaits.\""
  },
  {
   "id": 25,
   "ja": "大統領秘書\n「許可は出してあります、どうぞ」",
-  "en": "Presidential Secretary\n\"Permission has been given, go ahead\""
+  "en": "Presidential Secretary\n\"Permission has been given, go ahead.\""
  },
  {
   "id": 26,
@@ -147,42 +147,42 @@
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことバラムルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Balamb rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Balamb rules\n with ours, forsooth.\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことガルバディアルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Galbadia rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Galbadia rules\n with ours, forsooth.\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことトラビアルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Trabia rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Trabia rules\n with ours, forsooth.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことセントラルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Centra rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Centra rules\n with ours, forsooth.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことドールルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Dollet rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Dollet rules\n with ours, forsooth.\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことＦ．Ｈ．ルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the F.H. rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the F.H. rules\n with ours, forsooth.\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　ここと宇宙ルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Space rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Space rules\n with ours, forsooth.\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているでおじゃるか。\n　こことエスタルールをまぜて\n　するでおじゃる」",
-  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Esta rules\n with ours, forsooth\""
+  "en": "\"Thou knowest rules\n not found in this area, forsooth.\n Let us mix in the Esta rules\n with ours, forsooth.\""
  },
  {
   "id": 37,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "「このエリアにはないルールを\n　知っているとか\n　ここと、Ｆ．Ｈ．ルールをまぜて、\n　やらないかね？」",
-  "en": "\"I hear you know rules\n not found in this area\n Why not mix in the F.H. rules\n with ours and play?\""
+  "en": "\"I hear you know rules\n not found in this area.\n Why not mix in the F.H. rules\n with ours and play?\""
  },
  {
   "id": 60,

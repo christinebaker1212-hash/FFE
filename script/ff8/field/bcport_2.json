@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ガーデン・スタッフ\n「問題のＢ班だな。\n　……教官が若すぎるのも問題だ」",
-  "en": "Garden Staff\n\"The problem B Squad, huh.\n ...An instructor that young is a problem too\""
+  "en": "Garden Staff\n\"The problem B Squad, huh.\n ...An instructor that young is a problem too.\""
  },
  {
   "id": 1,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "キスティス\n「しばらく自由行動よ」{01}「お土産を買っていくも良し。\n　反省会をするも良し。\n　まあ、早く帰って休むのが一番ね」",
-  "en": "Quistis\n\"You're free for a while\"{01}\"Buy some souvenirs if you like.\n Hold a review session if you like.\n Well, going back early to rest is best\""
+  "en": "Quistis\n\"You're free for a while.\"{01}\"Buy some souvenirs if you like.\n Hold a review session if you like.\n Well, going back early to rest is best.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「お疲れさまでした……っと」",
-  "en": "Quistis\n\"Good work out there... and done\""
+  "en": "Quistis\n\"Good work out there... and done.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "サイファー\n「みんなで俺の足を引っ張りやがる。\n　まったく、班長ってのは大変だぜ」",
-  "en": "Seifer\n\"Everybody kept dragging me down.\n Man, being squad leader is rough\""
+  "en": "Seifer\n\"Everybody kept dragging me down.\n Man, being squad leader is rough.\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "キスティス\n「日が暮れるまでにガーデンに戻ること。\n　それまでは自由行動よ」",
-  "en": "Quistis\n\"Be back at Garden by sundown.\n Until then, you're free\""
+  "en": "Quistis\n\"Be back at Garden by sundown.\n Until then, you're free.\""
  },
  {
   "id": 12,
@@ -67,52 +67,52 @@
  {
   "id": 13,
   "ja": "「きれいな海ですね。\n　私の故郷とは違う\n　本当の海が、ここにはありますね」",
-  "en": "\"What a beautiful sea.\n Unlike my hometown,\n here there's a real sea\""
+  "en": "\"What a beautiful sea.\n Unlike my hometown,\n here there's a real sea.\""
  },
  {
   "id": 14,
   "ja": "「私の故郷はいつのまにか\n　すっかり油で汚れてしまいまして」",
-  "en": "\"My hometown, before I knew it,\n got completely fouled with oil\""
+  "en": "\"My hometown, before I knew it,\n got completely fouled with oil.\""
  },
  {
   "id": 15,
   "ja": "「毎日、近くで見ていると\n　変化がわからなくなるのでしょうか」",
-  "en": "\"I suppose seeing it up close every day,\n you stop noticing the change\""
+  "en": "\"I suppose seeing it up close every day,\n you stop noticing the change.\""
  },
  {
   "id": 16,
   "ja": "「この海のような\n　まだ、色あせてない海を見て\n　初めて気づきました」",
-  "en": "\"It wasn't until I saw a sea\n that hasn't faded yet, like this one,\n that I realized\""
+  "en": "\"It wasn't until I saw a sea\n that hasn't faded yet, like this one,\n that I realized.\""
  },
  {
   "id": 17,
   "ja": "「きれいな海ですね」",
-  "en": "\"What a beautiful sea\""
+  "en": "\"What a beautiful sea.\""
  },
  {
   "id": 18,
   "ja": "「こんなふうに、気づかれずに色あせていくものが\n　世界には、たくさんあるのでしょうね」",
-  "en": "\"I suppose there are many things in the world\n fading away like that, unnoticed\""
+  "en": "\"I suppose there are many things in the world\n fading away like that, unnoticed.\""
  },
  {
   "id": 19,
   "ja": "「バラムで面白い魚が取れると聞いて\n　研究にきました」",
-  "en": "\"I heard interesting fish are caught in Balamb,\n so I came to study them\""
+  "en": "\"I heard interesting fish are caught in Balamb,\n so I came to study them.\""
  },
  {
   "id": 20,
   "ja": "「実は私は料理人なんですが\n　今、アイディアに詰まっているのです」",
-  "en": "\"Truth is, I'm a cook,\n but right now I'm stuck for ideas\""
+  "en": "\"Truth is, I'm a cook,\n but right now I'm stuck for ideas.\""
  },
  {
   "id": 21,
   "ja": "「世界の珍味バラムフィッシュに比べて\n　ピリピリしびれるバッダムフィッシュは\n　たくさん取れるそうですね」",
-  "en": "\"Compared to the rare delicacy Balamb Fish,\n they say the tongue-tingling Baddam Fish\n is caught in large numbers\""
+  "en": "\"Compared to the rare delicacy Balamb Fish,\n they say the tongue-tingling Baddam Fish\n is caught in large numbers.\""
  },
  {
   "id": 22,
   "ja": "「これをどう料理しようか\n　いま、私は悩んでいます」",
-  "en": "\"How to cook it,\n that's what I'm struggling with now\""
+  "en": "\"How to cook it,\n that's what I'm struggling with now.\""
  },
  {
   "id": 23,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「たくさんフルーツがのってて\n　クリームもぐるぐるで\n　ピカピカ光ってるのー」",
-  "en": "\"It's got lots of fruit on top,\n and the cream's all swirly,\n and it's all shiny and sparkly\""
+  "en": "\"It's got lots of fruit on top,\n and the cream's all swirly,\n and it's all shiny and sparkly.\""
  },
  {
   "id": 26,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "セルフィ\n「……{09:50}そうだ、こんど\n　ケーキ、つくってー」",
-  "en": "Selphie\n\"...{09:50}Oh yeah, next time\n make a caaake\""
+  "en": "Selphie\n\"...{09:50}Oh yeah, next time\n make a caaake.\""
  },
  {
   "id": 28,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「お嫁さんみたいな可愛い女の子の\n　喜ぶ顔を見るのもいいですねぇ」",
-  "en": "\"Seeing the happy face of a cute girl\n just like a bride is nice too, isn't it\""
+  "en": "\"Seeing the happy face of a cute girl\n just like a bride is nice too, isn't it?\""
  },
  {
   "id": 31,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "「私の故郷にはないルールを\n　知っているみたいですね。\n　私の故郷とバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"It seems you know rules\n not found in my hometown.\n Let's mix my hometown's rules and Balamb's\n and play a game\""
+  "en": "\"It seems you know rules\n not found in my hometown.\n Let's mix my hometown's rules and Balamb's\n and play a game.\""
  },
  {
   "id": 36,
@@ -302,27 +302,27 @@
  {
   "id": 60,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 61,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 62,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 63,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 64,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 65,
@@ -332,16 +332,16 @@
  {
   "id": 66,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 67,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 68,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

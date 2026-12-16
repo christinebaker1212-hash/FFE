@@ -2,11 +2,11 @@
  {
   "id": 0,
   "ja": "「森のフクロウさんへ\n\n　　皆さんとＳｅｅＤの派遣契約の期間は\n　{0E:24}の独立までです。\n　ＳｅｅＤを有効に使って、ぜひ、目的を\n　果たしてください。\n\n　なお、本件は例外的な契約でありますから\n　ＳｅｅＤに欠員が生じても補充はできません。\n　他言も無用に願います。\n\n　　署名：{0E:22}・ガーデン学園長シド・クレイマー」",
-  "en": "\"To Mr. Forest Owl\n\n    The term of your SeeD dispatch contract\n {0E:24} is until independence.\n Please make good use of SeeD\n and achieve your goal.\n\n Note that, as this is an exceptional contract,\n no replacements if SeeD suffers losses.\n We also ask that you tell no one.\n\n    Signed: Cid Kramer, Headmaster of {0E:22} Garden\""
+  "en": "\"To Mr. Forest Owl\n\n    The term of your SeeD dispatch contract\n {0E:24} is until independence.\n Please make good use of SeeD\n and achieve your goal.\n\n Note that, as this is an exceptional contract,\n no replacements if SeeD suffers losses.\n We also ask that you tell no one.\n\n    Signed: Cid Kramer, Headmaster of {0E:22} Garden.\""
  },
  {
   "id": 1,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

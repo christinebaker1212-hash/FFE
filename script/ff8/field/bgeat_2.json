@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「俺、この間ダメだったんだよなぁ……。\n　緊張しちゃってさぁ」",
-  "en": "\"I flunked it last time....\n Got all nervous, y'know\""
+  "en": "\"I flunked it last time....\n Got all nervous, y'know.\""
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「そりゃ、おまえのアタマが悪いだけだろ」",
-  "en": "\"Well, that's just 'cause you're dumb\""
+  "en": "\"Well, that's just 'cause you're dumb.\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「俺も今日は自習だ……\n　俺たちゃダメ人間なんだよ、やっぱり」",
-  "en": "\"I'm on self-study today too...\n We're just losers after all\""
+  "en": "\"I'm on self-study today too...\n We're just losers after all.\""
  },
  {
   "id": 8,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ＦＣ会員０１番の友人\n「おまえねぇ……」{01}「そんなことばっかり考えてるから、\n　いつまでたってもＳｅｅＤになれないんだよ」",
-  "en": "FC Member No. 01's Friend\n\"Man, you....\"{01}\"All you think about is that stuff,\n that's why you'll never make SeeD\""
+  "en": "FC Member No. 01's Friend\n\"Man, you....\"{01}\"All you think about is that stuff,\n that's why you'll never make SeeD.\""
  },
  {
   "id": 16,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "ＦＣ会員０１番の友人\n「見てやってくれよ、このフヌケを……」{01}「これでも前はしっかりしたヤツだったんだぜ。\n　それがオンナ一人でコレだよ……なさけないぜ」",
-  "en": "FC Member No. 01's Friend\n\"Look at this spineless wreck, will ya...\"{01}\"Believe it or not, he used to be solid.\n One woman, and he's this... pathetic\""
+  "en": "FC Member No. 01's Friend\n\"Look at this spineless wreck, will ya...\"{01}\"Believe it or not, he used to be solid.\n One woman, and he's this... pathetic.\""
  },
  {
   "id": 19,
   "ja": "トゥリープＦＣ会員０１番\n「カードで勝負？\n　いっちょやるかぁ」\n　はい\n　いいえ",
-  "en": "Trepe FC Member No. 01\n\"A card game?\n Sure, let's go a round\"\n  Yes\n  No"
+  "en": "Trepe FC Member No. 01\n\"A card game?\n Sure, let's go a round.\"\n  Yes\n  No"
  },
  {
   "id": 20,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "トゥリープＦＣ会員０１番\n「強いねぇ……。\n　また相手してくれよな」",
-  "en": "Trepe FC Member No. 01\n\"You're strong...\n Play me again sometime\""
+  "en": "Trepe FC Member No. 01\n\"You're strong...\n Play me again sometime.\""
  },
  {
   "id": 46,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "ＦＣ会員０１番の友人\n「カードゲームかい？\n　おう、相手してもいいぜ」\n　する\n　しない",
-  "en": "FC Member No. 01's Friend\n\"A card game?\n Sure, I'll play ya\"\n  Play\n  Don't"
+  "en": "FC Member No. 01's Friend\n\"A card game?\n Sure, I'll play ya.\"\n  Play\n  Don't"
  },
  {
   "id": 49,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "「おう、聞いたか？\n　この間の実地試験のこと」",
-  "en": "\"Hey, you hear?\n About the field exam the other day\""
+  "en": "\"Hey, you hear?\n About the field exam the other day.\""
  },
  {
   "id": 78,
@@ -402,7 +402,7 @@
  {
   "id": 80,
   "ja": "「何でも今回は、\n　命令無視して暴れまくったらしいぜ」",
-  "en": "\"Word is this time he\n ignored orders and went on a rampage\""
+  "en": "\"Word is this time he\n ignored orders and went on a rampage.\""
  },
  {
   "id": 81,
@@ -422,7 +422,7 @@
  {
   "id": 84,
   "ja": "「まあまあまあまあ……\n　そう怒るなよ」",
-  "en": "\"Now now now now...\n don't get so mad\""
+  "en": "\"Now now now now...\n don't get so mad.\""
  },
  {
   "id": 85,
@@ -457,12 +457,12 @@
  {
   "id": 91,
   "ja": "「まあ、いいじゃねえかよ。\n　終わったことだしさ」",
-  "en": "\"Aw, who cares.\n It's over and done\""
+  "en": "\"Aw, who cares.\n It's over and done.\""
  },
  {
   "id": 92,
   "ja": "「あ～あ……\n　これから俺たち、どこ行くんだろうなぁ」",
-  "en": "\"Aaah...\n Where are we headed from here, I wonder\""
+  "en": "\"Aaah...\n Where are we headed from here, I wonder.\""
  },
  {
   "id": 93,
@@ -477,17 +477,17 @@
  {
   "id": 95,
   "ja": "「ガーデンが動いたと思ったら、\n　今度は駅にぶつかって大破かよ」",
-  "en": "\"Just when Garden starts moving,\n now it rams a station and gets wrecked\""
+  "en": "\"Just when Garden starts moving,\n now it rams a station and gets wrecked.\""
  },
  {
   "id": 96,
   "ja": "「もうどうにでもしてくれって感じだな」",
-  "en": "\"Feels like, just do whatever you want with us\""
+  "en": "\"Feels like, just do whatever you want with us.\""
  },
  {
   "id": 97,
   "ja": "「まったくだぜ。\n　まわりの状況の変化についていけないよ」",
-  "en": "\"No kidding.\n Can't keep up with how everything's changing\""
+  "en": "\"No kidding.\n Can't keep up with how everything's changing.\""
  },
  {
   "id": 98,
@@ -507,32 +507,32 @@
  {
   "id": 101,
   "ja": "「……ココにいてゴメンナサイ」",
-  "en": "\"...Sorry for being here\""
+  "en": "\"...Sorry for being here.\""
  },
  {
   "id": 102,
   "ja": "「……息しててゴメンナサイ」",
-  "en": "\"...Sorry for breathing\""
+  "en": "\"...Sorry for breathing.\""
  },
  {
   "id": 103,
   "ja": "「……生きててゴメンナサイ」",
-  "en": "\"...Sorry for living\""
+  "en": "\"...Sorry for living.\""
  },
  {
   "id": 104,
   "ja": "「なんだかんだ言っても、\n　オレたちもしぶといよな」",
-  "en": "\"Say what you want,\n we're pretty tough to kill\""
+  "en": "\"Say what you want,\n we're pretty tough to kill.\""
  },
  {
   "id": 105,
   "ja": "「そうだよなぁ……\n　このあいだのガーデン同士の戦闘の時は、\n　オレもダメかなって思ったよ」",
-  "en": "\"Yeah...\n in that battle between Gardens the other day,\n I thought I was done for, too\""
+  "en": "\"Yeah...\n in that battle between Gardens the other day,\n I thought I was done for, too.\""
  },
  {
   "id": 106,
   "ja": "「考えてみりゃ、すごいことだぜ。\n　ガーデン内でゴチャゴチャしたときも、\n　ガーデン同士の戦いの時も、\n　ありゃ訓練じゃなくて実戦だからな」",
-  "en": "\"Think about it, it's amazing.\n The mess inside Garden,\n the battle between Gardens,\n that wasn't training, that was real combat\""
+  "en": "\"Think about it, it's amazing.\n The mess inside Garden,\n the battle between Gardens,\n that wasn't training, that was real combat.\""
  },
  {
   "id": 107,
@@ -567,12 +567,12 @@
  {
   "id": 113,
   "ja": "「ＳｅｅＤ服かぁ……\n　何だか信じられないな」",
-  "en": "\"A SeeD uniform, huh...\n Somehow I can't believe it\""
+  "en": "\"A SeeD uniform, huh...\n Somehow I can't believe it.\""
  },
  {
   "id": 114,
   "ja": "「ああ、これがあのあこがれの服だぜ」",
-  "en": "\"Yeah, it's the uniform we dreamed of\""
+  "en": "\"Yeah, it's the uniform we dreamed of.\""
  },
  {
   "id": 115,
@@ -582,7 +582,7 @@
  {
   "id": 116,
   "ja": "「{03:30}、\n　いつもオレたちの話聞いてくれて、\n　ありがとな」",
-  "en": "\"{03:30},\n thanks for always\n listening to us\""
+  "en": "\"{03:30},\n thanks for always\n listening to us.\""
  },
  {
   "id": 117,
@@ -592,21 +592,21 @@
  {
   "id": 118,
   "ja": "「やっとその第一歩を踏み出せたよ。\n　まだまだこれからが長いんだろうけどな」",
-  "en": "\"We finally took that first step.\n Still a long road ahead, I bet\""
+  "en": "\"We finally took that first step.\n Still a long road ahead, I bet.\""
  },
  {
   "id": 119,
   "ja": "「{03:30}、ありがとよ」",
-  "en": "\"{03:30}, thanks\""
+  "en": "\"{03:30}, thanks.\""
  },
  {
   "id": 120,
   "ja": "「ありがとう」",
-  "en": "\"Thank you\""
+  "en": "\"Thank you.\""
  },
  {
   "id": 121,
   "ja": "「ありがとよ」",
-  "en": "\"Thanks\""
+  "en": "\"Thanks.\""
  }
 ]

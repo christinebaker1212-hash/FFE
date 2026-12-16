@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "（向こうも気づいてるはずだ。\n　気づいてないなら……こっちから行く）",
-  "en": "(They must have noticed us too.\n If they haven't... we'll go to them)"
+  "en": "(They must have noticed us too.\n If they haven't... we'll go to them.)"
  },
  {
   "id": 6,
   "ja": "{03:30}\n「戦闘は避けられない」",
-  "en": "{03:30}\n\"A battle's unavoidable\""
+  "en": "{03:30}\n\"A battle's unavoidable.\""
  },
  {
   "id": 7,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "{03:30}\n「……そうしたい」",
-  "en": "{03:30}\n\"...I'd like it to be\""
+  "en": "{03:30}\n\"...I'd like it to be.\""
  },
  {
   "id": 9,
   "ja": "（まず……どうする。\n　みんなに指示をするのが指揮官の役目）{01}（かといってあまり多くの指示をしては\n　かえってみんなを混乱させる……）",
-  "en": "(First... what do I do.\n Giving orders is the commander's job){01}(But then, giving too many orders\n will just confuse everyone...)"
+  "en": "(First... what do I do.\n Giving orders is the commander's job.){01}(But then, giving too many orders\n will just confuse everyone...)"
  },
  {
   "id": 10,
@@ -62,42 +62,42 @@
  {
   "id": 12,
   "ja": "ニーダ\n「{03:30}。\n　何か決まったら放送してくれ」",
-  "en": "Nida\n\"{03:30}.\n Once you've decided, make an announcement\""
+  "en": "Nida\n\"{03:30}.\n Once you've decided, make an announcement.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「こちらは{03:30}だ」{01}「これは緊急放送だ。\n　よく聞いてくれ」",
-  "en": "{03:30}\n\"This is {03:30}\"{01}\"This is an emergency broadcast.\n Listen carefully\""
+  "en": "{03:30}\n\"This is {03:30}\"{01}\"This is an emergency broadcast.\n Listen carefully.\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「これから{0E:20}ガーデンとの\n　戦闘に入ることになりそうだ」",
-  "en": "{03:30}\n\"It looks like we're about to enter\n battle with {0E:20} Garden\""
+  "en": "{03:30}\n\"It looks like we're about to enter\n battle with {0E:20} Garden.\""
  },
  {
   "id": 15,
   "ja": "「俺からは特に指示は無い。\n　みんな各自の判断で戦ってくれ。\n　健闘を祈る」",
-  "en": "\"I have no particular orders.\n Everyone fight on your own judgment.\n May you fare well\""
+  "en": "\"I have no particular orders.\n Everyone fight on your own judgment.\n May you fare well.\""
  },
  {
   "id": 16,
   "ja": "「敵側にはサイファーもいる。\n　今回の戦いで俺自身のしがらみ\n　にも決着をつけるつもりだ」",
-  "en": "\"Seifer is on the enemy side too.\n In this battle I intend to settle\n my own entanglements as well\""
+  "en": "\"Seifer is on the enemy side too.\n In this battle I intend to settle\n my own entanglements as well.\""
  },
  {
   "id": 17,
   "ja": "「ガーデンの進路はこのまままっすぐ\n　進行。何かのための回避に備えて\n　Ｍａｘスピードの５０％におさえて\n　おいてくれ」",
-  "en": "\"Garden's course: continue straight\n ahead. To be ready to evade anything,\n hold it at 50% of Max speed\n for now\""
+  "en": "\"Garden's course: continue straight\n ahead. To be ready to evade anything,\n hold it at 50% of Max speed\n for now.\""
  },
  {
   "id": 18,
   "ja": "「剣接近戦検定２段以上は駐輪場で」{01}「ＭＧ検定３級以上は２Ｆ外壁デッキで\n　それぞれ待機。ウォームアップを\n　怠らないように」",
-  "en": "\"Sword CQC Certified 2-dan and up: bike lot\"{01}\"MG Certified grade 3 and up: 2F outer deck.\n Everyone stand by. Don't neglect\n your warm-ups\""
+  "en": "\"Sword CQC Certified 2-dan and up: bike lot.\"{01}\"MG Certified grade 3 and up: 2F outer deck.\n Everyone stand by. Don't neglect\n your warm-ups.\""
  },
  {
   "id": 19,
   "ja": "「やつらはたぶんここに乗り込んでくる。\n　だから校庭と正門を固めて\n　敵襲にそなえる」",
-  "en": "\"They'll probably board us here.\n So we'll secure the schoolyard and front gate\n and be ready for the assault\""
+  "en": "\"They'll probably board us here.\n So we'll secure the schoolyard and front gate\n and be ready for the assault.\""
  },
  {
   "id": 20,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "「食料班は食堂のパンを緊急ボックスに\n　回収後、シークレットシューターに\n　格納せよ。絶対に敵に奪われるな」",
-  "en": "\"Food squad, collect the cafeteria bread in\n the emergency box, then stow it in the\n Secret Shooter. Never let the enemy take it\""
+  "en": "\"Food squad, collect the cafeteria bread in\n the emergency box, then stow it in the\n Secret Shooter. Never let the enemy take it.\""
  },
  {
   "id": 22,
@@ -122,12 +122,12 @@
  {
   "id": 24,
   "ja": "「こちらは保健室のカドワキです。\n　追加します」",
-  "en": "\"This is Kadowaki in the infirmary.\n An addition\""
+  "en": "\"This is Kadowaki in the infirmary.\n An addition.\""
  },
  {
   "id": 25,
   "ja": "「出席番号末尾が８の生徒は\n　年少クラスの世話をお願いね」",
-  "en": "\"Students whose roll number ends in 8,\n please look after the junior classes\""
+  "en": "\"Students whose roll number ends in 8,\n please look after the junior classes.\""
  },
  {
   "id": 26,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "ニーダ\n「ちょっと余計なこと言い過ぎかもな」{01}「戦場ではみんな興奮気味になる。\n　必要なことだけ的確に指示しなければ」",
-  "en": "Nida\n\"Might've said a bit too much extra stuff\"{01}\"On the battlefield, everyone gets worked up.\n Only give what's needed, and give it precisely\""
+  "en": "Nida\n\"Might've said a bit too much extra stuff.\"{01}\"On the battlefield, everyone gets worked up.\n Only give what's needed, and give it precisely.\""
  },
  {
   "id": 28,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "（ああ、そうだったな）",
-  "en": "(Ah, that's right)"
+  "en": "(Ah, that's right.)"
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "（降りる）\n（やめる）",
-  "en": "(Go down)\n(Don't)"
+  "en": "(Go down.)\n(Don't)"
  },
  {
   "id": 35,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "{03:30}\n「このまま進め」",
-  "en": "{03:30}\n\"Keep going\""
+  "en": "{03:30}\n\"Keep going.\""
  },
  {
   "id": 38,
@@ -227,17 +227,17 @@
  {
   "id": 45,
   "ja": "{03:30}\n「俺は攻撃部隊の指揮をとる。\n　ここはまかせるぞ」",
-  "en": "{03:30}\n\"I'll command the assault unit.\n I'm leaving this to you\""
+  "en": "{03:30}\n\"I'll command the assault unit.\n I'm leaving this to you.\""
  },
  {
   "id": 46,
   "ja": "カドワキ先生\n「生徒たちに勇気をあげなさい。\n　あんたはみんなの指揮官なんだからね」",
-  "en": "Dr. Kadowaki\n\"Give the students courage.\n You're everyone's commander, after all\""
+  "en": "Dr. Kadowaki\n\"Give the students courage.\n You're everyone's commander, after all.\""
  },
  {
   "id": 47,
   "ja": "「あんた、結構みんなに\n　慕われてるんだぞ」",
-  "en": "\"You know, everyone\n looks up to you quite a bit\""
+  "en": "\"You know, everyone\n looks up to you quite a bit.\""
  },
  {
   "id": 48,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "カドワキ先生\n「うん、それでいい。\n　りっぱだったよ」",
-  "en": "Dr. Kadowaki\n\"Yes, that'll do.\n You were splendid\""
+  "en": "Dr. Kadowaki\n\"Yes, that'll do.\n You were splendid.\""
  },
  {
   "id": 51,

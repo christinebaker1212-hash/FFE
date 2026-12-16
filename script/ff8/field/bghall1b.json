@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「まだまだ走って、走って\n　もっと、もっと体力をつけてやるぞぉ」",
-  "en": "\"Keep running, running,\n I'll build up more and more stamina\""
+  "en": "\"Keep running, running,\n I'll build up more and more stamina.\""
  },
  {
   "id": 9,
@@ -57,17 +57,17 @@
  {
   "id": 11,
   "ja": "「そうだよな\n　早く、現われねぇかなぁ」",
-  "en": "\"Right,\n wish they'd show up soon\""
+  "en": "\"Right,\n wish they'd show up soon.\""
  },
  {
   "id": 12,
   "ja": "「この学園には、カードクラブ団\n　通称ＣＣ団ってのがあるんだよ」{01}「カードの好きな連中があつまり\n　日夜ツワモノを探してるって話さ」{01}「ＣＣ団にカード勝負を挑まれる\n　ってのは、カードマニアには\n　名誉な事だぜ」",
-  "en": "\"This school's got the Card Club Group,\n known as the CC Group\"{01}\"Card lovers who get together and\n hunt for tough players day and night\"{01}\"Getting challenged to a card game\n by the CC Group is an honor\n for card maniacs\""
+  "en": "\"This school's got the Card Club Group,\n known as the CC Group.\"{01}\"Card lovers who get together and\n hunt for tough players day and night.\"{01}\"Getting challenged to a card game\n by the CC Group is an honor\n for card maniacs.\""
  },
  {
   "id": 13,
   "ja": "「よぉ！　結構、カード\n　勝ち抜いてるみたいじゃんか」{01}「そろそろか…」",
-  "en": "\"Hey! Looks like you've won\n quite a few card games\"{01}\"Almost time...\""
+  "en": "\"Hey! Looks like you've won\n quite a few card games.\"{01}\"Almost time...\""
  },
  {
   "id": 14,
@@ -82,17 +82,17 @@
  {
   "id": 16,
   "ja": "ジャック\n「最初に見た時に思ったよ。\n　君はカードが強いってね」",
-  "en": "Jack\n\"I thought so the first time I saw you.\n That you're strong at cards\""
+  "en": "Jack\n\"I thought so the first time I saw you.\n That you're strong at cards.\""
  },
  {
   "id": 17,
   "ja": "ジャック\n「負けたよ、強いな。\n　でも、僕に勝ったからといって\n　ＣＣ団に勝ったと思わない事だ」{01}「ＣＣ団の中には僕が１度も\n　勝てないメンバーが後６人いる」{01}「カードマスターの称号を持つ\n　我らが長、ＣＣ団首領の『キング』」{01}「そして、四天王と呼ばれる\n　カードナイト『クラブ』\n　カードプリンス『スペード』」{01}「カードプリンセス『ダイヤ』\n　そしてカードクイーン『ハート』」{01}「それと、何度も戦っている、僕にも\n　本当の実力がわからない\n　カードマジシャン『ジョーカー』」{01}「僕を倒す事が出来たのだから\n　彼らも、その姿を現す事だろう」{01}「せいぜい、がんばれよ\n　それに、あるいは君なら……」",
-  "en": "Jack\n\"I lose, you're strong.\n But don't think that beating me\n means you've beaten the CC Group\"{01}\"In the CC Group there are six more\n members I've never once beaten\"{01}\"Holder of the title Card Master,\n our chief, the CC Group's leader, 'King'\"{01}\"And the ones known as the Big Four:\n Card Knight 'Club',\n Card Prince 'Spade'\"{01}\"Card Princess 'Diamond',\n and Card Queen 'Heart'\"{01}\"And one I've fought many times, yet\n even I don't know his true strength,\n Card Magician 'Joker'\"{01}\"Since you managed to beat me,\n they'll likely show themselves too\"{01}\"Good luck.\n And besides, perhaps you...\""
+  "en": "Jack\n\"I lose, you're strong.\n But don't think that beating me\n means you've beaten the CC Group.\"{01}\"In the CC Group there are six more\n members I've never once beaten.\"{01}\"Holder of the title Card Master,\n our chief, the CC Group's leader, 'King'\"{01}\"And the ones known as the Big Four:\n Card Knight 'Club',\n Card Prince 'Spade'\"{01}\"Card Princess 'Diamond',\n and Card Queen 'Heart'\"{01}\"And one I've fought many times, yet\n even I don't know his true strength,\n Card Magician 'Joker'\"{01}\"Since you managed to beat me,\n they'll likely show themselves too.\"{01}\"Good luck.\n And besides, perhaps you...\""
  },
  {
   "id": 18,
   "ja": "ジャック\n「調子はどうだい？\n　なんなら、またお相手するぜ」",
-  "en": "Jack\n\"How's it going?\n If you like, I'll play you again\""
+  "en": "Jack\n\"How's it going?\n If you like, I'll play you again.\""
  },
  {
   "id": 19,
@@ -107,17 +107,17 @@
  {
   "id": 21,
   "ja": "「すごいね」",
-  "en": "\"Amazing\""
+  "en": "\"Amazing.\""
  },
  {
   "id": 22,
   "ja": "「ジャックだけでなくて」",
-  "en": "\"Not just Jack\""
+  "en": "\"Not just Jack.\""
  },
  {
   "id": 23,
   "ja": "「クラブまで倒しちゃうなんて」",
-  "en": "\"you even beat Club\""
+  "en": "\"you even beat Club.\""
  },
  {
   "id": 24,
@@ -127,12 +127,12 @@
  {
   "id": 25,
   "ja": "「そう、私たちが」",
-  "en": "\"That's right, we're\""
+  "en": "\"That's right, we're.\""
  },
  {
   "id": 26,
   "ja": "『カードプリンセス　ダイヤ』",
-  "en": "\"Card Princess Diamond\""
+  "en": "\"Card Princess Diamond.\""
  },
  {
   "id": 27,
@@ -142,12 +142,12 @@
  {
   "id": 28,
   "ja": "「その実力を認めて」",
-  "en": "\"Recognizing your skill\""
+  "en": "\"Recognizing your skill.\""
  },
  {
   "id": 29,
   "ja": "「勝負を受けましょう」",
-  "en": "\"we accept your challenge\""
+  "en": "\"we accept your challenge.\""
  },
  {
   "id": 30,
@@ -157,22 +157,22 @@
  {
   "id": 31,
   "ja": "『さぁ、勝負よ』\nはい\nいいえ",
-  "en": "\"Now, let's play\"\nYes\nNo"
+  "en": "\"Now, let's play.\"\nYes\nNo"
  },
  {
   "id": 32,
   "ja": "「強いわ」",
-  "en": "\"You're strong\""
+  "en": "\"You're strong.\""
  },
  {
   "id": 33,
   "ja": "「強いね」",
-  "en": "\"So strong\""
+  "en": "\"So strong.\""
  },
  {
   "id": 34,
   "ja": "「四天王以外で負けたのは久しぶり」",
-  "en": "\"First loss to anyone but the Big Four in ages\""
+  "en": "\"First loss outside the Big Four in ages.\""
  },
  {
   "id": 35,
@@ -187,17 +187,17 @@
  {
   "id": 37,
   "ja": "「２人残ってるわ」",
-  "en": "\"two still remain\""
+  "en": "\"two still remain.\""
  },
  {
   "id": 38,
   "ja": "「いつでも　勝負」",
-  "en": "\"Anytime, a match\""
+  "en": "\"Anytime, a match.\""
  },
  {
   "id": 39,
   "ja": "「受けるわよ」",
-  "en": "\"we'll accept\""
+  "en": "\"we'll accept.\""
  },
  {
   "id": 40,
@@ -207,22 +207,22 @@
  {
   "id": 41,
   "ja": "「５枚以上ないと」",
-  "en": "\"without five or more\""
+  "en": "\"without five or more.\""
  },
  {
   "id": 42,
   "ja": "「勝負できないわ」",
-  "en": "\"you can't play\""
+  "en": "\"you can't play.\""
  },
  {
   "id": 43,
   "ja": "「でも\n　一時はどうなるかと思ったわ」",
-  "en": "\"But for a while there,\n I wondered what would happen\""
+  "en": "\"But for a while there,\n I wondered what would happen.\""
  },
  {
   "id": 44,
   "ja": "「ホント\n　あんな事は二度とごめんだわ」",
-  "en": "\"Seriously,\n never again, thank you\""
+  "en": "\"Seriously,\n never again, thank you.\""
  },
  {
   "id": 45,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "「そういえば\n　私もあった事ないわね」",
-  "en": "\"Come to think of it,\n I've never met him either\""
+  "en": "\"Come to think of it,\n I've never met him either.\""
  },
  {
   "id": 48,
@@ -272,22 +272,22 @@
  {
   "id": 54,
   "ja": "「でたわ」",
-  "en": "\"It's come out\""
+  "en": "\"It's come out.\""
  },
  {
   "id": 55,
   "ja": "「でたね」",
-  "en": "\"It's come out\""
+  "en": "\"It's come out.\""
  },
  {
   "id": 56,
   "ja": "「東よ」",
-  "en": "\"East\""
+  "en": "\"East.\""
  },
  {
   "id": 57,
   "ja": "「西よ」",
-  "en": "\"West\""
+  "en": "\"West.\""
  },
  {
   "id": 58,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "「なんでも、白い服のＳｅｅＤが\n　乗ってたらしいわ」",
-  "en": "\"Apparently SeeDs in white\n uniforms were on board\""
+  "en": "\"Apparently SeeDs in white\n uniforms were on board.\""
  },
  {
   "id": 60,
@@ -307,32 +307,32 @@
  {
   "id": 61,
   "ja": "「ぶつかった、みたい」",
-  "en": "\"Looks like we hit something\""
+  "en": "\"Looks like we hit something.\""
  },
  {
   "id": 62,
   "ja": "「ぶつかったみたいだね」",
-  "en": "\"Looks like we hit something, huh\""
+  "en": "\"Looks like we hit something, huh?\""
  },
  {
   "id": 63,
   "ja": "「ガーデン直るのかなぁ」",
-  "en": "\"Will Garden get fixed, I wonder\""
+  "en": "\"Will Garden get fixed, I wonder.\""
  },
  {
   "id": 64,
   "ja": "「う～ん、直るも何も\n　最初は動いてなかったからね」",
-  "en": "\"Hmm, fixed or not,\n it didn't move to begin with\""
+  "en": "\"Hmm, fixed or not,\n it didn't move to begin with.\""
  },
  {
   "id": 65,
   "ja": "「ガーデンがまた動き出したね」",
-  "en": "\"Garden's moving again\""
+  "en": "\"Garden's moving again.\""
  },
  {
   "id": 66,
   "ja": "「動き出したね」",
-  "en": "\"It's moving, huh\""
+  "en": "\"It's moving, huh?\""
  },
  {
   "id": 67,
@@ -347,12 +347,12 @@
  {
   "id": 69,
   "ja": "「そうね、勝ちも負けも\n　なかったような気もするけど\n　勝ちって事よね」",
-  "en": "\"Yeah, it kinda feels like there was\n no winning or losing,\n but it's a win, right\""
+  "en": "\"Yeah, it kinda feels like there was\n no winning or losing,\n but it's a win, right?\""
  },
  {
   "id": 70,
   "ja": "「おつかれさま」",
-  "en": "\"Good work\""
+  "en": "\"Good work.\""
  },
  {
   "id": 71,
@@ -367,17 +367,17 @@
  {
   "id": 73,
   "ja": "「おっ、カードか？\n　ＳｅｅＤ仲間でも結構流行ってるんだよ」",
-  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too\""
+  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too.\""
  },
  {
   "id": 74,
   "ja": "「よし、やろうぜ」\nはい\nいいえ",
-  "en": "\"All right, let's play\"\nYes\nNo"
+  "en": "\"All right, let's play.\"\nYes\nNo"
  },
  {
   "id": 75,
   "ja": "「ふぅ～、取りあえず\n　混乱は去ったってわけだ」{01}「ＳｅｅＤも減っちまったが\n　残るべき者は残ってるから問題ないだろ」{01}「ところで、{03:30}は\n　マスターに会った事あるか？\n　俺は一度もねぇんだよ」",
-  "en": "\"Phew~, so the chaos\n is over, for now\"{01}\"We lost some SeeDs, but the ones\n who should stay stayed, so no problem\"{01}\"By the way, {03:30},\n have you ever met the Master?\n I never have\""
+  "en": "\"Phew~, so the chaos\n is over, for now.\"{01}\"We lost some SeeDs, but the ones\n who should stay stayed, so no problem.\"{01}\"By the way, {03:30},\n have you ever met the Master?\n I never have.\""
  },
  {
   "id": 76,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "「よぉ、あんた\n　{0E:20}から来たんだろ？\n　今度、向こう独特の技とかあったら\n　教えてくれよ」",
-  "en": "\"Hey, you came\n from {0E:20}, right?\n Any techniques special to there,\n teach me sometime\""
+  "en": "\"Hey, you came\n from {0E:20}, right?\n Any techniques special to there,\n teach me sometime.\""
  },
  {
   "id": 78,
@@ -397,17 +397,17 @@
  {
   "id": 79,
   "ja": "「たまには、体が鈍らないように\n　モンスターエリアとか行かないとな」",
-  "en": "\"Gotta hit the monster area sometimes\n so I don't get rusty\""
+  "en": "\"Gotta hit the monster area sometimes\n so I don't get rusty.\""
  },
  {
   "id": 80,
   "ja": "「あっ、カードね？\n　ＳｅｅＤ仲間でも結構流行ってるんだ」",
-  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too\""
+  "en": "\"Oh, cards?\n They're pretty popular among SeeDs too.\""
  },
  {
   "id": 81,
   "ja": "「よし、やりましょう」\nはい\nいいえ",
-  "en": "\"All right, let's play\"\nYes\nNo"
+  "en": "\"All right, let's play.\"\nYes\nNo"
  },
  {
   "id": 82,
@@ -417,7 +417,7 @@
  {
   "id": 83,
   "ja": "「{0E:20}もミサイルを\n　打ち込むなんて、とんでもないわね」",
-  "en": "\"{0E:20} firing missiles at us,\n that's just outrageous\""
+  "en": "\"{0E:20} firing missiles at us,\n that's just outrageous.\""
  },
  {
   "id": 84,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "「まったく、派手にぶつかったもんね。\n　幸いホトンド怪我人もいない\n　みたいだけどね」",
-  "en": "\"Boy, we sure crashed in style.\n Luckily, seems hardly anyone\n got hurt, though\""
+  "en": "\"Boy, we sure crashed in style.\n Luckily, seems hardly anyone\n got hurt, though.\""
  },
  {
   "id": 86,
@@ -437,12 +437,12 @@
  {
   "id": 87,
   "ja": "「なに、シケタ顔してんのよ\n　{0E:20}との決着も\n　ついたんだし、素直に喜ばなきゃ」",
-  "en": "\"What's with the gloomy face?\n We settled things with {0E:20},\n so you oughta just be happy\""
+  "en": "\"What's with the gloomy face?\n We settled things with {0E:20},\n so you oughta just be happy.\""
  },
  {
   "id": 88,
   "ja": "「さぁ～て、体でも\n　鍛えようかしら」",
-  "en": "\"Okaaay, maybe I'll\n get in a workout\""
+  "en": "\"Okaaay, maybe I'll\n get in a workout.\""
  },
  {
   "id": 89,
@@ -487,42 +487,42 @@
  {
   "id": 97,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　{0E:22}のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:22} rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:22} rules.\""
  },
  {
   "id": 98,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　{0E:20}のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:20} rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:20} rules.\""
  },
  {
   "id": 99,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　{0E:25}のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:25} rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:25} rules.\""
  },
  {
   "id": 100,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　{0E:26}のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:26} rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:26} rules.\""
  },
  {
   "id": 101,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　{0E:23}のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:23} rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:23} rules.\""
  },
  {
   "id": 102,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　Ｆ．Ｈ．のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the F.H. rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the F.H. rules.\""
  },
  {
   "id": 103,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　宇宙のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the Space rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the Space rules.\""
  },
  {
   "id": 104,
   "ja": "「ほほう、ここにはないルールを\n　知っているのか？\n　{0E:21}のルールとまぜて勝負だ」",
-  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:21} rules\""
+  "en": "\"Oho, you know rules\n we don't have here?\n A match, mixing in the {0E:21} rules.\""
  },
  {
   "id": 105,
@@ -567,42 +567,42 @@
  {
   "id": 113,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、{0E:22}のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the {0E:22} rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the {0E:22} rules.\""
  },
  {
   "id": 114,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、{0E:20}のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the {0E:20} rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the {0E:20} rules.\""
  },
  {
   "id": 115,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、{0E:25}のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the {0E:25} rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the {0E:25} rules.\""
  },
  {
   "id": 116,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、{0E:26}のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the {0E:26} rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the {0E:26} rules.\""
  },
  {
   "id": 117,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、{0E:23}のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the {0E:23} rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the {0E:23} rules.\""
  },
  {
   "id": 118,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、Ｆ．Ｈ．のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the F.H. rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the F.H. rules.\""
  },
  {
   "id": 119,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、宇宙のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the Space rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the Space rules.\""
  },
  {
   "id": 120,
   "ja": "「ここにはないルールを\n　知っているんだ」{01}「よ～し、{0E:21}のルールと\n　まぜて勝負」",
-  "en": "\"So you know rules\n we don't have here\"{01}\"Okaaay, a match mixing in\n the {0E:21} rules\""
+  "en": "\"So you know rules\n we don't have here.\"{01}\"Okaaay, a match mixing in\n the {0E:21} rules.\""
  },
  {
   "id": 121,
@@ -717,7 +717,7 @@
  {
   "id": 143,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 144,
@@ -727,6 +727,6 @@
  {
   "id": 145,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

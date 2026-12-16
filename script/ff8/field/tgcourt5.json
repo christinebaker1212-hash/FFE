@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "アーヴァイン\n「でもさ、こうしてまた一緒になれた。\n　新しい仲間……友だちも増えた」",
-  "en": "Irvine\n\"But hey, here we are together again.\n New comrades... more friends, too\""
+  "en": "Irvine\n\"But hey, here we are together again.\n New comrades... more friends, too.\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「僕たちはもう小さな子供じゃない。\n　みんなとっても強くなった」",
-  "en": "Irvine\n\"We're not little kids anymore.\n We've all gotten real strong\""
+  "en": "Irvine\n\"We're not little kids anymore.\n We've all gotten real strong.\""
  },
  {
   "id": 8,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "アーヴァイン\n「だから僕は戦う」",
-  "en": "Irvine\n\"That's why I fight\""
+  "en": "Irvine\n\"That's why I fight.\""
  },
  {
   "id": 10,
   "ja": "「少しでも長く一緒にいるために。\n　それが僕にできる精一杯だから」",
-  "en": "\"So we can be together a bit longer.\n That's the best I can do\""
+  "en": "\"So we can be together a bit longer.\n That's the best I can do.\""
  },
  {
   "id": 11,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "キスティス\n「それ、状況によっては\n　ガーデンの卒業生どうしが\n　戦わなくてはならないのと同じよ」",
-  "en": "Quistis\n\"That's the same as how, sometimes,\n Garden graduates may have\n to fight one another\""
+  "en": "Quistis\n\"That's the same as how, sometimes,\n Garden graduates may have\n to fight one another.\""
  },
  {
   "id": 14,
@@ -77,27 +77,27 @@
  {
   "id": 15,
   "ja": "{03:30}\n「俺たちの方法って、こうなんだ」",
-  "en": "{03:30}\n\"This is our way\""
+  "en": "{03:30}\n\"This is our way.\""
  },
  {
   "id": 16,
   "ja": "「戦うことでしか\n　自分も仲間も守れないんだ」",
-  "en": "\"Only by fighting can we\n protect ourselves and our friends\""
+  "en": "\"Only by fighting can we\n protect ourselves and our friends.\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「それでもよければ\n　俺たちと一緒にいてくれ」",
-  "en": "{03:30}\n\"If that's still okay with you,\n stay with us\""
+  "en": "{03:30}\n\"If that's still okay with you,\n stay with us.\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「みんなも望んでいるはずだ」",
-  "en": "{03:30}\n\"It's what everyone wants, too\""
+  "en": "{03:30}\n\"It's what everyone wants, too.\""
  },
  {
   "id": 19,
   "ja": "「みんなのあこがれやけど\n　私、ホンマはＳｅｅＤになんて\n　なりたくないんよ」",
-  "en": "\"Everybody looks up to it, but\n honest, I ain't never wanted\n to be no SeeD\""
+  "en": "\"Everybody looks up to it, but\n honest, I ain't never wanted\n to be no SeeD.\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「トラビアガーデンからＳｅｅＤになるには、\n　トラビアで筆記試験に受かった後に、\n　バラムガーデンに転校せなアカンねん」",
-  "en": "\"To be a SeeD from Trabia Garden,\n ya gotta pass the written test in Trabia,\n then transfer to Balamb Garden\""
+  "en": "\"To be a SeeD from Trabia Garden,\n ya gotta pass the written test in Trabia,\n then transfer to Balamb Garden.\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「せやけど、もうどうでもエエわ。\n　僕はトラビアガーデンのためにがんばるんや」",
-  "en": "\"But it don't matter none now.\n I'm gonna do my best for Trabia Garden\""
+  "en": "\"But it don't matter none now.\n I'm gonna do my best for Trabia Garden.\""
  },
  {
   "id": 25,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "「あのね、この前のミサイルで\n　僕の前歯、折れちゃったんだお。\n　だからなんか変な顔なんだお」",
-  "en": "\"Y'know, that mithile the other day\n broke my front teeth.\n Tho my face lookth kinda funny\""
+  "en": "\"Y'know, that mithile the other day\n broke my front teeth.\n Tho my face lookth kinda funny.\""
  },
  {
   "id": 29,
@@ -277,27 +277,27 @@
  {
   "id": 55,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 56,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 57,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 58,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 59,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 60,
@@ -307,17 +307,17 @@
  {
   "id": 61,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 62,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 63,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  },
  {
   "id": 64,

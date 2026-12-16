@@ -7,22 +7,22 @@
  {
   "id": 1,
   "ja": "{03:34}\n「やっぱりほっとけないよね」",
-  "en": "{03:34}\n\"We can't just leave him, can we\""
+  "en": "{03:34}\n\"We can't just leave him, can we.\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「むかつくジイさんだけど\n　見殺しにはできねえよな」",
-  "en": "Zell\n\"He's an annoyin' old geezer,\n but we can't let him die\""
+  "en": "Zell\n\"He's an annoyin' old geezer,\n but we can't let him die.\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「助けてやろ～ってのか？\n　迷惑がられるぜ、きっと」",
-  "en": "Irvine\n\"You wanna help him~?\n He'll think we're a nuisance, I bet\""
+  "en": "Irvine\n\"You wanna help him~?\n He'll think we're a nuisance, I bet.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「助けるの迷惑かもね」",
-  "en": "Quistis\n\"He might see our help as a nuisance\""
+  "en": "Quistis\n\"He might see our help as a nuisance.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ドープ駅長\n「……だから、何度も言っただろう？」{01}「この街にはエルオーネなんて\n　娘はいないんだ」",
-  "en": "Stationmaster Dope\n\"...Like I've told you over and over\"{01}\"There's no girl named Ellone\n in this town\""
+  "en": "Stationmaster Dope\n\"...Like I've told you over and over.\"{01}\"There's no girl named Ellone\n in this town.\""
  },
  {
   "id": 8,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "アーヴァイン\n「やっぱり、だよな」",
-  "en": "Irvine\n\"Figured as much\""
+  "en": "Irvine\n\"Figured as much.\""
  },
  {
   "id": 13,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "（……なに考えてるんだ、俺）",
-  "en": "(...What am I thinking)"
+  "en": "(...What am I thinking?)"
  },
  {
   "id": 24,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "ドープ駅長\n「命を……助けられたな」",
-  "en": "Stationmaster Dope\n\"You saved... my life\""
+  "en": "Stationmaster Dope\n\"You saved... my life.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "ドープ駅長\n「そうは言わない。\n　しかし、礼も言わない」",
-  "en": "Stationmaster Dope\n\"I won't say that.\n But I won't thank you either\""
+  "en": "Stationmaster Dope\n\"I won't say that.\n But I won't thank you either.\""
  },
  {
   "id": 32,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "{03:30}\n「俺たちのこともわかってください」{01}「ただのバトル好きの\n　人間じゃありません」",
-  "en": "{03:30}\n\"Please understand us too\"{01}\"We're not just people\n who love battle\""
+  "en": "{03:30}\n\"Please understand us too.\"{01}\"We're not just people\n who love battle.\""
  },
  {
   "id": 35,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "{03:30}\n「いえ、それだけです。\n　失礼します」",
-  "en": "{03:30}\n\"No, that's all.\n Excuse me\""
+  "en": "{03:30}\n\"No, that's all.\n Excuse me.\""
  },
  {
   "id": 38,
@@ -197,42 +197,42 @@
  {
   "id": 39,
   "ja": "{03:30}\n「あなたが言うように\n　{09:30}話し合って、{09:30}おたがいわかりあって{09:30}…{09:30}…」{01}「そして戦いの必要がなくなれば\n　とてもいいことだと思います」",
-  "en": "{03:30}\n\"Like you say,\n {09:30}talking it out,{09:30} understanding each other{09:30}.{09:30}.\"{01}\"and then if there's no need to fight,\n I think that'd be very good\""
+  "en": "{03:30}\n\"Like you say,\n {09:30}talking it out,{09:30} understanding each other{09:30}.{09:30}.\"{01}\"and then if there's no need to fight,\n I think that'd be very good.\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「でも、自分たちのこと説明するのは\n　とても時間がかかります」",
-  "en": "{03:30}\n\"But explaining ourselves\n takes a very long time\""
+  "en": "{03:30}\n\"But explaining ourselves\n takes a very long time.\""
  },
  {
   "id": 41,
   "ja": "{03:30}\n「相手に聞く気がなければ\n　なおさらです」{01}「戦いで一気に決着つけようとする相手と\n　理解しあう……」{01}「これはとても時間がかかるんだと思います」",
-  "en": "{03:30}\n\"Even more so if the other side\n has no wish to listen\"{01}\"Understanding someone who tries to\n settle it all at once with battle...\"{01}\"I think that takes a very long time\""
+  "en": "{03:30}\n\"Even more so if the other side\n has no wish to listen.\"{01}\"Understanding someone who tries to\n settle it all at once with battle...\"{01}\"I think that takes a very long time.\""
  },
  {
   "id": 42,
   "ja": "{03:30}\n「だから駅長」{01}「駅長たちがじっくり考えられるように。\n　駅長たちに邪魔が入らないように……」",
-  "en": "{03:30}\n\"So, Stationmaster\"{01}\"So that you can think things through.\n So that nothing gets in your way...\""
+  "en": "{03:30}\n\"So, Stationmaster.\"{01}\"So that you can think things through.\n So that nothing gets in your way...\""
  },
  {
   "id": 43,
   "ja": "{03:30}\n「俺たちみたいな人間が\n　必要なんだと思います」",
-  "en": "{03:30}\n\"I think people like us\n are necessary\""
+  "en": "{03:30}\n\"I think people like us\n are necessary.\""
  },
  {
   "id": 44,
   "ja": "{03:30}\n「俺たちみたいなのが\n　{09:30}どこかで戦っています」{01}「ときどき、思い出してください」",
-  "en": "{03:30}\n\"People like us\n {09:30}are fighting somewhere\"{01}\"Remember us now and then\""
+  "en": "{03:30}\n\"People like us\n {09:30}are fighting somewhere.\"{01}\"Remember us now and then.\""
  },
  {
   "id": 45,
   "ja": "（この人と俺たちじゃ\n　考え方がちがいすぎるんだろうな）",
-  "en": "(This man and us...\n we think too differently, I guess)"
+  "en": "(This man and us...\n we think too differently, I guess.)"
  },
  {
   "id": 46,
   "ja": "（話しても仕方ないさ）",
-  "en": "(No point talking)"
+  "en": "(No point talking.)"
  },
  {
   "id": 47,
@@ -242,12 +242,12 @@
  {
   "id": 48,
   "ja": "{03:30}\n「なるべく早く\n　ここから出られるようにします」",
-  "en": "{03:30}\n\"We'll get out of here\n as soon as we can\""
+  "en": "{03:30}\n\"We'll get out of here\n as soon as we can.\""
  },
  {
   "id": 49,
   "ja": "ドープ駅長\n「……そうかね」",
-  "en": "Stationmaster Dope\n\"...I see\""
+  "en": "Stationmaster Dope\n\"...I see.\""
  },
  {
   "id": 50,
@@ -257,7 +257,7 @@
  {
   "id": 51,
   "ja": "中年の男\n「そうだよなぁ……猫は最高だ……」{01}「オレの家にはなぁ、\n　猫が２５６匹くらいいるんだよ」{01}「でも、どうしてか分からないけど、\n　オレ、それ以上は数えられないんだ……」",
-  "en": "Middle-aged Man\n\"Right, right... Cats are the best...\"{01}\"At my house, y'know,\n I've got about 256 cats\"{01}\"But I dunno why,\n I can't count any higher than that...\""
+  "en": "Middle-aged Man\n\"Right, right... Cats are the best...\"{01}\"At my house, y'know,\n I've got about 256 cats.\"{01}\"But I dunno why,\n I can't count any higher than that...\""
  },
  {
   "id": 52,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "中年の男\n「そうか……キライか」{01}「アンタとは\n　話があいそうだったんだが……」",
-  "en": "Middle-aged Man\n\"I see... you hate 'em\"{01}\"I thought you and I\n would get along...\""
+  "en": "Middle-aged Man\n\"I see... you hate 'em.\"{01}\"I thought you and I\n would get along...\""
  },
  {
   "id": 55,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "老人\n「釣れるといいんじゃがのー。\n　小さいお客さんも待っとるしのう」",
-  "en": "Old Man\n\"Hope I catch somethin'.\n I've got a little customer waitin', too\""
+  "en": "Old Man\n\"Hope I catch somethin'.\n I've got a little customer waitin', too.\""
  },
  {
   "id": 57,
@@ -292,12 +292,12 @@
  {
   "id": 58,
   "ja": "若い男\n「オレ、自分で何が出来るかを\n　見つけるために旅に出たんだ」{01}「で、バラムの街を出てから、\n　１年以上いろんな所をまわって、\n　ようやくこの街にたどり着いたんだ」",
-  "en": "Young Man\n\"I went on a journey to find out\n what I can do\"{01}\"After leaving Balamb,\n I went all kinds of places for over a year,\n and finally made it to this town\""
+  "en": "Young Man\n\"I went on a journey to find out\n what I can do.\"{01}\"After leaving Balamb,\n I went all kinds of places for over a year,\n and finally made it to this town.\""
  },
  {
   "id": 59,
   "ja": "若い男\n「人にだまされたこともあったし、\n　モンスターに襲われたりもしたけど……」{01}「結局、自分に何ができるかなんて、\n　そんなことは全然分からなかったよ。\n　……親に心配かけちまっただけさ」",
-  "en": "Young Man\n\"I got cheated by people,\n got attacked by monsters, but...\"{01}\"In the end, what I can do,\n I didn't figure that out at all.\n ...All I did was worry my parents\""
+  "en": "Young Man\n\"I got cheated by people,\n got attacked by monsters, but...\"{01}\"In the end, what I can do,\n I didn't figure that out at all.\n ...All I did was worry my parents.\""
  },
  {
   "id": 60,
@@ -322,7 +322,7 @@
  {
   "id": 64,
   "ja": "（……こいつはきっと\n　食堂のおばさんの息子に違いない）",
-  "en": "(...This guy has to be\n the cafeteria lady's son)"
+  "en": "(...This guy has to be\n the cafeteria lady's son.)"
  },
  {
   "id": 65,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "{03:30}\n「俺はバラムガーデンの者だ。\n　ここに激突したのはバラムガーデンなんだ」",
-  "en": "{03:30}\n\"I'm from Balamb Garden.\n It was Balamb Garden that crashed here\""
+  "en": "{03:30}\n\"I'm from Balamb Garden.\n It was Balamb Garden that crashed here.\""
  },
  {
   "id": 68,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "町の子供\n「いい天気だね」",
-  "en": "Town Kid\n\"Nice weather, huh\""
+  "en": "Town Kid\n\"Nice weather, huh?\""
  },
  {
   "id": 74,
@@ -377,62 +377,62 @@
  {
   "id": 75,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules\n with ours and play a game.\""
  },
  {
   "id": 76,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules\n with ours and play a game.\""
  },
  {
   "id": 77,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules\n with ours and play a game.\""
  },
  {
   "id": 78,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Centra rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Centra rules\n with ours and play a game.\""
  },
  {
   "id": 79,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules\n with ours and play a game.\""
  },
  {
   "id": 80,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules\n with ours and play a game.\""
  },
  {
   "id": 81,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Space rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Space rules\n with ours and play a game.\""
  },
  {
   "id": 82,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Esta rules\n with ours and play a game\""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Esta rules\n with ours and play a game.\""
  },
  {
   "id": 83,
   "ja": "町の子供\n「やったー！！！{09:60}\n　最近連勝してるからカードが持ちきれないよ」",
-  "en": "Town Kid\n\"Yaaay!!!{09:60}\n I'm on a streak, I can't hold all my cards\""
+  "en": "Town Kid\n\"Yaaay!!!{09:60}\n I'm on a streak, I can't hold all my cards.\""
  },
  {
   "id": 84,
   "ja": "町の子供\n「僕はよくここにいるから、また勝負しようね」",
-  "en": "Town Kid\n\"I'm here a lot, so let's play again\""
+  "en": "Town Kid\n\"I'm here a lot, so let's play again.\""
  },
  {
   "id": 85,
   "ja": "町の子供\n「ひきわけだね」",
-  "en": "Town Kid\n\"It's a draw\""
+  "en": "Town Kid\n\"It's a draw.\""
  },
  {
   "id": 86,
   "ja": "町の子供\n「あれれ？{09:60}次は負けないぞ」",
-  "en": "Town Kid\n\"Huh-uh?{09:60} I won't lose next time\""
+  "en": "Town Kid\n\"Huh-uh?{09:60} I won't lose next time.\""
  },
  {
   "id": 87,
@@ -442,7 +442,7 @@
  {
   "id": 88,
   "ja": "町の子供\n「僕はよくここにいるから、次は勝負しようね」",
-  "en": "Town Kid\n\"I'm here a lot, so let's play next time\""
+  "en": "Town Kid\n\"I'm here a lot, so let's play next time.\""
  },
  {
   "id": 89,

@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{03:34}\n「今のって結構\n　危なかったよね」",
-  "en": "{03:34}\n\"That was pretty\n dangerous just now, huh\""
+  "en": "{03:34}\n\"That was pretty\n dangerous just now, huh?\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "アーヴァイン\n「ずいぶん\n　アームがゆっくりだと思ったら」{01}「潜行警報が出てたんだ」",
-  "en": "Irvine\n\"I thought the arm was\n awfully slow\"{01}\"There was a submerge alert\""
+  "en": "Irvine\n\"I thought the arm was\n awfully slow.\"{01}\"There was a submerge alert.\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "アーヴァイン\n「あぁ\n　大抵地上に顔を出したこの状態だね」{01}「こうすると、出入り口が\n　ここだけになるからねぇ」",
-  "en": "Irvine\n\"Yeah,\n it's mostly poking up above ground like this\"{01}\"This way, this is the only\n way in or out, y'see\""
+  "en": "Irvine\n\"Yeah,\n it's mostly poking up above ground like this.\"{01}\"This way, this is the only\n way in or out, y'see.\""
  },
  {
   "id": 12,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:30}\n「とにかく、ここを離れよう」",
-  "en": "{03:30}\n\"Anyway, let's get away from here\""
+  "en": "{03:30}\n\"Anyway, let's get away from here.\""
  },
  {
   "id": 15,
@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "キスティス\n「じゃあ、私もこっちに乗るわ」",
-  "en": "Quistis\n\"Then I'll ride in this one too\""
+  "en": "Quistis\n\"Then I'll ride in this one too.\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「う～ん、じゃあわたしも」",
-  "en": "{03:34}\n\"Hmm, then me too\""
+  "en": "{03:34}\n\"Hmm, then me too.\""
  },
  {
   "id": 18,
@@ -97,6 +97,6 @@
  {
   "id": 19,
   "ja": "ゼル\n「さ、行こうぜアーヴァイン」",
-  "en": "Zell\n\"C'mon, let's go, Irvine\""
+  "en": "Zell\n\"C'mon, let's go, Irvine.\""
  }
 ]

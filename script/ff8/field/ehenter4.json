@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "（……ママ先生）",
-  "en": "(...Mama Teacher)"
+  "en": "(...Mama Teacher.)"
  },
  {
   "id": 9,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "{03:30}\n「心配しなくてもだいじょうぶ。\n　結局、あの子はどこへも行けないんだ」",
-  "en": "{03:30}\n\"You don't need to worry.\n In the end, that kid can't go anywhere\""
+  "en": "{03:30}\n\"You don't need to worry.\n In the end, that kid can't go anywhere.\""
  },
  {
   "id": 11,
   "ja": "イデア\n「私もね、そう思うわ。\n　かわいそうだけど仕方がないもの」",
-  "en": "Edea\n\"I think so too.\n It's sad, but it can't be helped\""
+  "en": "Edea\n\"I think so too.\n It's sad, but it can't be helped.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "魔女アルティミシア\n「まだ……消えるわけには……いかぬ」",
-  "en": "Witch Ultimecia\n\"Not... yet... can I vanish\""
+  "en": "Witch Ultimecia\n\"Not... yet... can I vanish?\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "{03:30}\n「そうです、ママ先生」",
-  "en": "{03:30}\n\"Yes, Mama Teacher\""
+  "en": "{03:30}\n\"Yes, Mama Teacher.\""
  },
  {
   "id": 16,
@@ -87,27 +87,27 @@
  {
   "id": 17,
   "ja": "{03:30}\n「ママ先生、さがってください」",
-  "en": "{03:30}\n\"Mama Teacher, stand back\""
+  "en": "{03:30}\n\"Mama Teacher, stand back.\""
  },
  {
   "id": 18,
   "ja": "イデア\n「だいじょうぶ。\n　もう戦う必要はありません」",
-  "en": "Edea\n\"It's all right.\n There's no need to fight anymore\""
+  "en": "Edea\n\"It's all right.\n There's no need to fight anymore.\""
  },
  {
   "id": 19,
   "ja": "イデア\n「その魔女は力を継承する相手を\n　さがしているだけ」",
-  "en": "Edea\n\"That Witch is only looking for\n someone to pass her power to\""
+  "en": "Edea\n\"That Witch is only looking for\n someone to pass her power to.\""
  },
  {
   "id": 20,
   "ja": "イデア\n「魔女は魔女の力を持ったまま死ねません。\n　私も……魔女だからわかります」",
-  "en": "Edea\n\"A Witch can't die holding a Witch's power.\n I... am a Witch too, so I know\""
+  "en": "Edea\n\"A Witch can't die holding a Witch's power.\n I... am a Witch too, so I know.\""
  },
  {
   "id": 21,
   "ja": "イデア\n「私がその魔女の力を引き受けましょう。\n　こどもたちを魔女にしたくありません」",
-  "en": "Edea\n\"I'll take on that Witch's power.\n I don't want the children to become Witches\""
+  "en": "Edea\n\"I'll take on that Witch's power.\n I don't want the children to become Witches.\""
  },
  {
   "id": 22,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "{03:30}\n「ＳｅｅＤ。\n　{0E:22}ガーデンのＳｅｅＤ」",
-  "en": "{03:30}\n\"SeeD.\n SeeD from {0E:22} Garden\""
+  "en": "{03:30}\n\"SeeD.\n SeeD from {0E:22} Garden.\""
  },
  {
   "id": 27,
@@ -142,12 +142,12 @@
  {
   "id": 28,
   "ja": "{03:30}\n「ガーデンもＳｅｅＤもママ先生が考えた」",
-  "en": "{03:30}\n\"Mama Teacher thought up Garden and SeeD\""
+  "en": "{03:30}\n\"Mama Teacher thought up Garden and SeeD.\""
  },
  {
   "id": 29,
   "ja": "{03:30}\n「ガーデンはＳｅｅＤを育てる。\n　ＳｅｅＤは魔女を倒す」",
-  "en": "{03:30}\n\"Garden trains SeeD.\n SeeD defeat Witches\""
+  "en": "{03:30}\n\"Garden trains SeeD.\n SeeD defeat Witches.\""
  },
  {
   "id": 30,
@@ -162,17 +162,17 @@
  {
   "id": 32,
   "ja": "{03:30}\n「……ママ先生」",
-  "en": "{03:30}\n\"...Mama Teacher\""
+  "en": "{03:30}\n\"...Mama Teacher.\""
  },
  {
   "id": 33,
   "ja": "イデア\n「さあ、帰ってちょうだい。\n　ここはあなたの場所じゃない」",
-  "en": "Edea\n\"Now, please go back.\n This isn't your place\""
+  "en": "Edea\n\"Now, please go back.\n This isn't your place.\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「……おねえちゃん、いないよ」",
-  "en": "{03:30}\n\"...Sis isn't here\""
+  "en": "{03:30}\n\"...Sis isn't here.\""
  },
  {
   "id": 35,
@@ -187,12 +187,12 @@
  {
   "id": 37,
   "ja": "イデア\n「あなたには関係ないの。\n　あなたは何も知らなくていいの」",
-  "en": "Edea\n\"It has nothing to do with you.\n You don't need to know anything\""
+  "en": "Edea\n\"It has nothing to do with you.\n You don't need to know anything.\""
  },
  {
   "id": 38,
   "ja": "イデア\n「ここにいてもいい{03:30}は\n　あなただけよ」",
-  "en": "Edea\n\"The only {03:30} who may be here\n is you\""
+  "en": "Edea\n\"The only {03:30} who may be here\n is you.\""
  },
  {
   "id": 39,
@@ -207,11 +207,11 @@
  {
   "id": 41,
   "ja": "（……だいじょうぶだよ、ママ先生）",
-  "en": "(...I'll be all right, Mama Teacher)"
+  "en": "(...I'll be all right, Mama Teacher.)"
  },
  {
   "id": 42,
   "ja": "（俺はひとりじゃないから）",
-  "en": "(Because I'm not alone)"
+  "en": "(Because I'm not alone.)"
  }
 ]

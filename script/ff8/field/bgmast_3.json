@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "{03:30}\n「気にするな。\n　わけのわからないことが増えただけだ」",
-  "en": "{03:30}\n\"Don't worry about it.\n It's just one more thing that makes no sense\""
+  "en": "{03:30}\n\"Don't worry about it.\n It's just one more thing that makes no sense.\""
  },
  {
   "id": 5,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "{03:30}\n「俺、なにも知らないんだ。\n　なにも……知らないんだ」",
-  "en": "{03:30}\n\"I don't know anything.\n I don't... know anything\""
+  "en": "{03:30}\n\"I don't know anything.\n I don't... know anything.\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「だから……だまされる。\n　だから……利用される」",
-  "en": "{03:30}\n\"That's why... we get deceived.\n That's why... we get used\""
+  "en": "{03:30}\n\"That's why... we get deceived.\n That's why... we get used.\""
  },
  {
   "id": 12,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "ゼル\n「そうだな。\n　そうかもしれないな」",
-  "en": "Zell\n\"Yeah.\n Maybe you're right\""
+  "en": "Zell\n\"Yeah.\n Maybe you're right.\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「シド学園長にいろいろ聞こうぜ。\n　それしか思いつかねえ」",
-  "en": "Zell\n\"Let's ask Headmaster Cid about all this.\n That's all I can think of\""
+  "en": "Zell\n\"Let's ask Headmaster Cid about all this.\n That's all I can think of.\""
  },
  {
   "id": 15,
@@ -97,17 +97,17 @@
  {
   "id": 19,
   "ja": "{03:30}\n「学園長に会いに行く」",
-  "en": "{03:30}\n\"I'm going to see the Headmaster\""
+  "en": "{03:30}\n\"I'm going to see the Headmaster.\""
  },
  {
   "id": 20,
   "ja": "旅する者\n「はじめまして。\n　わたくしは、シュミ族の村から来た\n　『旅する者』です」",
-  "en": "Traveler\n\"Pleased to meet you.\n I am a 'Traveler'\n from the village of the Shumi tribe\""
+  "en": "Traveler\n\"Pleased to meet you.\n I am a 'Traveler'\n from the village of the Shumi tribe.\""
  },
  {
   "id": 21,
   "ja": "「わたくしたちの村から出た『旅する者』の\n　ひとりが、ここで欲におぼれたのを知り、\n　わたしたちは、やってきました」",
-  "en": "\"We came upon learning that one of\n the 'Travelers' who left our village\n had drowned in greed here\""
+  "en": "\"We came upon learning that one of\n the 'Travelers' who left our village\n had drowned in greed here.\""
  },
  {
   "id": 22,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "旅する者\n「わたくしたちは\n　やはり村から出るべきではないのでしょうか。\n　……わたくしはまた、ここでしばらく考えましょう」",
-  "en": "Traveler\n\"Perhaps we truly\n should not leave our village after all.\n ...I shall stay here and ponder a while\""
+  "en": "Traveler\n\"Perhaps we truly\n should not leave our village after all.\n ...I shall stay here and ponder a while.\""
  },
  {
   "id": 25,
@@ -132,42 +132,42 @@
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　バラムルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Balamb rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Balamb rules mixed in.\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　ガルバディアルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Galbadia rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Galbadia rules mixed in.\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　トラビアルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Trabia rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Trabia rules mixed in.\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　セントラルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Centra rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Centra rules mixed in.\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　ドールルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Dollet rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Dollet rules mixed in.\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　Ｆ．Ｈ．ルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the F.H. rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the F.H. rules mixed in.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　宇宙ルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Space rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Space rules mixed in.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね。\n　では、あなたとの勝負、\n　エスタルールをまぜて楽しみましょう」",
-  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Esta rules mixed in\""
+  "en": "\"It seems you know rules\n not found in this area.\n Then let us enjoy our match\n with the Esta rules mixed in.\""
  },
  {
   "id": 34,
@@ -257,27 +257,27 @@
  {
   "id": 51,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 52,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 53,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 54,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 55,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 56,
@@ -287,16 +287,16 @@
  {
   "id": 57,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 58,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 59,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

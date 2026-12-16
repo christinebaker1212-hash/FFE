@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "ドープ駅長\n「すわりなさい」",
-  "en": "Stationmaster Dope\n\"Sit down\""
+  "en": "Stationmaster Dope\n\"Sit down.\""
  },
  {
   "id": 30,
@@ -157,12 +157,12 @@
  {
   "id": 31,
   "ja": "（いきなりだな）",
-  "en": "(That's abrupt)"
+  "en": "(That's abrupt.)"
  },
  {
   "id": 32,
   "ja": "{03:30}\n「……ガーデンが動き出せばすぐにでも\n　出ていきます」",
-  "en": "{03:30}\n\"...As soon as Garden starts moving,\n we'll leave\""
+  "en": "{03:30}\n\"...As soon as Garden starts moving,\n we'll leave.\""
  },
  {
   "id": 33,
@@ -177,22 +177,22 @@
  {
   "id": 35,
   "ja": "{03:30}\n「ガーデンがどういう仕組みで\n　動いているのかもわかってません」",
-  "en": "{03:30}\n\"We don't even know how\n Garden works\""
+  "en": "{03:30}\n\"We don't even know how\n Garden works.\""
  },
  {
   "id": 36,
   "ja": "ドープ駅長\n「この街から技術者を出そう。\n　彼らなら修理や整備が出来るはずだ」{01}「これでどうかね？」",
-  "en": "Stationmaster Dope\n\"I'll send engineers from this town.\n They should manage repairs and maintenance\"{01}\"How's that?\""
+  "en": "Stationmaster Dope\n\"I'll send engineers from this town.\n They should handle repairs and upkeep.\"{01}\"How's that?\""
  },
  {
   "id": 37,
   "ja": "（ガーデンに部外者を入れる？\n　俺１人では決められないな）",
-  "en": "(Let outsiders into Garden?\n I can't decide that alone)"
+  "en": "(Let outsiders into Garden?\n I can't decide that alone.)"
  },
  {
   "id": 38,
   "ja": "ドープ駅長\n「君たちに決定権がないのなら\n　相談してきたまえ」",
-  "en": "Stationmaster Dope\n\"If you don't have the authority,\n go consult with someone\""
+  "en": "Stationmaster Dope\n\"If you don't have the authority,\n go consult with someone.\""
  },
  {
   "id": 39,
@@ -212,37 +212,37 @@
  {
   "id": 42,
   "ja": "キスティス\n「私たち、かなり嫌われている\n　みたいですね」",
-  "en": "Quistis\n\"It seems we're quite\n disliked here\""
+  "en": "Quistis\n\"It seems we're quite\n disliked here.\""
  },
  {
   "id": 43,
   "ja": "（なにか事情があるんだろ？\n　どうでもいいじゃないか）",
-  "en": "(They must have their reasons, right?\n Who cares)"
+  "en": "(They must have their reasons, right?\n Who cares?)"
  },
  {
   "id": 44,
   "ja": "ドープ駅長\n「君たちは武装集団だ。\n　暴力による解決が基本だろう？」{01}「我々の主義には合わないのだ」",
-  "en": "Stationmaster Dope\n\"You are an armed group.\n Your basic solution is violence, isn't it?\"{01}\"That doesn't fit our principles\""
+  "en": "Stationmaster Dope\n\"You are an armed group.\n Your basic solution is violence, isn't it?\"{01}\"That doesn't fit our principles.\""
  },
  {
   "id": 45,
   "ja": "フロー駅長\n「私たちは信じているの。\n　話し合いで解決できないことはないってね」{01}「お互いに理解し合えれば\n　戦いなんて必要ないでしょう？」",
-  "en": "Stationmaster Flo\n\"We believe\n nothing can't be solved by talking\"{01}\"If we understand each other,\n there's no need to fight, is there?\""
+  "en": "Stationmaster Flo\n\"We believe\n nothing can't be solved by talking.\"{01}\"If we understand each other,\n there's no need to fight, is there?\""
  },
  {
   "id": 46,
   "ja": "（……まったく正しい。\n　眠くなるくらい正しい）",
-  "en": "(...Perfectly right.\n So right it puts me to sleep)"
+  "en": "(...Perfectly right.\n So right it puts me to sleep.)"
  },
  {
   "id": 47,
   "ja": "ドープ駅長\n「暴力は暴力を呼ぶ」{01}「だから君たちには\n　ここにいて欲しくないのだ」",
-  "en": "Stationmaster Dope\n\"Violence breeds violence\"{01}\"That's why we don't\n want you here\""
+  "en": "Stationmaster Dope\n\"Violence breeds violence.\"{01}\"That's why we don't\n want you here.\""
  },
  {
   "id": 48,
   "ja": "{03:30}\n「ガーデンに戻るぞ」",
-  "en": "{03:30}\n\"We're going back to Garden\""
+  "en": "{03:30}\n\"We're going back to Garden.\""
  },
  {
   "id": 49,

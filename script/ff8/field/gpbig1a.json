@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "ゼル\n「{03:30}ってやつが\n　どっかにいるはずなんだ」{01}「おまえ、知らねえか？」",
-  "en": "Zell\n\"There's a guy called {03:30}\n who's gotta be around here somewhere\"{01}\"You know him?\""
+  "en": "Zell\n\"There's a guy called {03:30}\n who's gotta be around here somewhere.\"{01}\"You know him?\""
  },
  {
   "id": 3,
   "ja": "「ゆるる。ゆるる」",
-  "en": "\"Yururu. Yururu\""
+  "en": "\"Yururu. Yururu.\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「知らねえみたいだな」",
-  "en": "Zell\n\"Guess you don't know\""
+  "en": "Zell\n\"Guess you don't know.\""
  },
  {
   "id": 5,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ゼル\n「{03:30}が\n　どっかにいるはずだよな」",
-  "en": "Zell\n\"{03:30}'s gotta be\n around here somewhere, right\""
+  "en": "Zell\n\"{03:30}'s gotta be\n around here somewhere, right?\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "『脱走警報です\n　各フロアにはモンスターが放たれます』{01}『脱走者が速やかに投降しない場合\n　生死を問いません』{01}『魔法アンチフィールドが\n　解除されます』",
-  "en": "\"Escape alert.\n Monsters will be released on every floor\"{01}\"If the escapees do not surrender promptly,\n they will be taken dead or alive\"{01}\"The anti-magic field\n will be lifted\""
+  "en": "\"Escape alert.\n Monsters will be released on every floor.\"{01}\"If the escapees do not surrender promptly,\n they will be taken dead or alive.\"{01}\"The anti-magic field\n will be lifted.\""
  },
  {
   "id": 14,
@@ -112,12 +112,12 @@
  {
   "id": 22,
   "ja": "{03:30}\n「は、離せ」",
-  "en": "{03:30}\n\"L-let go\""
+  "en": "{03:30}\n\"L-let go.\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「離せって言ってるだろ」",
-  "en": "{03:30}\n\"I said let go\""
+  "en": "{03:30}\n\"I said let go.\""
  },
  {
   "id": 24,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "キスティス\n「無事だったみたいね」",
-  "en": "Quistis\n\"Looks like you're safe\""
+  "en": "Quistis\n\"Looks like you're safe.\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「もう、{03:30}、１人で\n　タッタと行っちゃうんだから」{01}「そんなに、ゼルが大事？」",
-  "en": "Selphie\n\"Jeez, {03:30}, you just\n went running off by yourself\"{01}\"Is Zell that important to you?\""
+  "en": "Selphie\n\"Jeez, {03:30}, you just\n went running off by yourself.\"{01}\"Is Zell that important to you?\""
  },
  {
   "id": 28,
@@ -182,12 +182,12 @@
  {
   "id": 36,
   "ja": "{03:34}\n「下はアーヴァインたちに任せておきましょ\n　出口は上よ。　最上階」",
-  "en": "{03:34}\n\"Let's leave below to Irvine and the others\n The exit's up.  The top floor\""
+  "en": "{03:34}\n\"Let's leave below to Irvine and the others.\n The exit's up.  The top floor.\""
  },
  {
   "id": 37,
   "ja": "（上に戻っちゃ意味がないと）",
-  "en": "(No point going back up)"
+  "en": "(No point going back up.)"
  },
  {
   "id": 38,

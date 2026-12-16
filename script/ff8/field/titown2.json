@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:34}\n「うん。\n　いいお天気だね」",
-  "en": "{03:34}\n\"Yeah.\n It's nice weather\""
+  "en": "{03:34}\n\"Yeah.\n It's nice weather.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「あっ……{03:34}……ちゃん？\n　えっと……その……こ……ここ」{01}「これ……ど、どうぞ！\n　……そ、それじゃ……」",
-  "en": "\"Ah... {03:34}... dear?\n Um... uh... h-h-here\"{01}\"Th-this... p-please take it!\n ...W-well then...\""
+  "en": "\"Ah... {03:34}... dear?\n Um... uh... h-h-here.\"{01}\"Th-this... p-please take it!\n ...W-well then...\""
  },
  {
   "id": 12,
@@ -207,6 +207,6 @@
  {
   "id": 41,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

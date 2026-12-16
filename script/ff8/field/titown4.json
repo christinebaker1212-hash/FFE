@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "「いや～。ティンバーの森も\n　変わったッスよね」\nまだモーグリはいますよ\nまだチョコボはいますよ\nまだフクロウはいますよ",
-  "en": "\"Boy~. Timber's forest sure\n has changed, sir\"\nThere's still moogles there\nThere's still chocobos there\nThere's still owls there"
+  "en": "\"Boy~. Timber's forest sure\n has changed, sir.\"\nThere's still moogles there\nThere's still chocobos there\nThere's still owls there"
  },
  {
   "id": 1,
   "ja": "「ようこそ\n　ティンバーへ……ッス。\n　ついてきて来てくださいッス」",
-  "en": "\"Welcome\n to Timber... sir.\n Please follow me follow, sir\""
+  "en": "\"Welcome\n to Timber... sir.\n Please follow me follow, sir.\""
  },
  {
   "id": 2,
   "ja": "「またまた～、地元の人間\n　だましちゃだめッスよ」{01}「森に住んでるのは\n　フク……」",
-  "en": "\"Oh, come o~n, no foolin'\n the locals, sir\"{01}\"What lives in the forest\n is ow...\""
+  "en": "\"Oh, come o~n, no foolin'\n the locals, sir.\"{01}\"What lives in the forest\n is ow...\""
  },
  {
   "id": 3,
   "ja": "「なんでもないッスよ。\n　いや、ほんとッス」",
-  "en": "\"It's nothin', sir.\n No, really, sir\""
+  "en": "\"It's nothin', sir.\n No, really, sir.\""
  },
  {
   "id": 4,
@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "「ルーク……\n　ボクのルーク」{01}「はぁ……{09:60}\n　いっしょに遊べてうれしいよぉ」",
-  "en": "\"Luke...\n my Luke\"{01}\"Haaah...{09:60}\n I'm so happy we can play together\""
+  "en": "\"Luke...\n my Luke.\"{01}\"Haaah...{09:60}\n I'm so happy we can play together.\""
  },
  {
   "id": 7,
   "ja": "「はぁ……{09:50}\n　ほんっ{09:50}と、いつ見てもかわいいなぁ」{01}「ルークは、ここのペット屋さんで\n　買ってもらったんだ～」",
-  "en": "\"Haaah...{09:50}\n he's re{09:50}ally so cute every time I look\"{01}\"They bought me Luke\n at the pet shop here~\""
+  "en": "\"Haaah...{09:50}\n he's re{09:50}ally so cute every time I look.\"{01}\"They bought me Luke\n at the pet shop here~\""
  },
  {
   "id": 8,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「まぁ、暇な時にでも……\n　そこの窓から見ていきんさい。\n　中にちょこっと、並べてあるけぇ」",
-  "en": "\"Well, when ya got time...\n have a look in that window there.\n I got a little somethin' set out\""
+  "en": "\"Well, when ya got time...\n have a look in that window there.\n I got a little somethin' set out.\""
  },
  {
   "id": 11,
@@ -92,17 +92,17 @@
  {
   "id": 18,
   "ja": "「むかしは、ホテルの主人が\n　模型作るのが上手でのぉ……\n　いっぱい作ってくれたんじゃが」{01}「戦争でおらんようになってから\n　みやげ用の模型は、だ～れも作らんから\n　無くなるのも仕方ないのぉ……」",
-  "en": "\"Long ago, the hotel owner was\n real good at makin' models...\n he made a whole bunch, but\"{01}\"since he's been gone with the war,\n no~body makes souvenir models,\n so it can't be helped they're gone...\""
+  "en": "\"Long ago, the hotel owner was\n real good at makin' models...\n he made a whole bunch, but.\"{01}\"since he's been gone with the war,\n no~body makes souvenir models,\n so it can't be helped they're gone...\""
  },
  {
   "id": 19,
   "ja": "「『とても口には出せない本』はねぇ……\n　未成年には売れんのよ……」{01}「まぁ、ゾーンくんは、お得意さまじゃけぇ\n　こっそり売ってあげるんじゃがの」{01}「いつも『となりのカノジョ』って本を\n　熱心にさがしておったようじゃが……」{01}「うちには無いから、見つけたら……\n　ゾーンくんに教えてあげんさい」",
-  "en": "\"The 'Unmentionable Book', well...\n I can't sell it to minors...\"{01}\"Well, Zone's a regular,\n so I sell it to him on the sly\"{01}\"Seems he's always huntin' real hard\n for a book called 'Girl Next Door'...\"{01}\"I don't have it, so if ya find it...\n you go tell Zone\""
+  "en": "\"The 'Unmentionable Book', well...\n I can't sell it to minors...\"{01}\"Well, Zone's a regular,\n so I sell it to him on the sly.\"{01}\"Seems he's always huntin' real hard\n for a book called 'Girl Next Door'...\"{01}\"I don't have it, so if ya find it...\n you go tell Zone.\""
  },
  {
   "id": 20,
   "ja": "「ルーク……\n　ボクのルーク」{01}「はぁ……{09:60}\n　どこ行っちゃったんだろ」",
-  "en": "\"Luke...\n my Luke\"{01}\"Haaah...{09:60}\n where did he go\""
+  "en": "\"Luke...\n my Luke.\"{01}\"Haaah...{09:60}\n where did he go?\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "「お金の足りない方は、ご乗車できません」",
-  "en": "\"Passengers short on money can't board\""
+  "en": "\"Passengers short on money can't board.\""
  },
  {
   "id": 24,
@@ -257,6 +257,6 @@
  {
   "id": 51,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

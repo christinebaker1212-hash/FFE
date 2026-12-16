@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「本当はここで、リフター降り場マップに飛びますが、\n　とばして、研究室に直に行きます」",
-  "en": "\"Normally you jump to the lifter landing map,\n but we skip it and go straight to the lab\""
+  "en": "\"Normally you jump to the lifter landing map,\n but we skip it and go straight to the lab.\""
  },
  {
   "id": 1,
   "ja": "「これで行くみたいだな」\nのる\nのらない",
-  "en": "\"Looks like we go with this\"\nGet on\nDon't get on"
+  "en": "\"Looks like we go with this.\"\nGet on\nDon't get on"
  },
  {
   "id": 2,

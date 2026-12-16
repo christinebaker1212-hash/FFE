@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "キスティス\n「ん、何か忘れ物？」{01}「いいわ、ここで待ってるから\n　取ってらっしゃい」",
-  "en": "Quistis\n\"Hm, forget something?\"{01}\"Fine, I'll wait here,\n so go get it\""
+  "en": "Quistis\n\"Hm, forget something?\"{01}\"Fine, I'll wait here,\n so go get it.\""
  },
  {
   "id": 3,
@@ -32,22 +32,22 @@
  {
   "id": 6,
   "ja": "ゼル\n「やっと、ついたな」",
-  "en": "Zell\n\"Finally made it back\""
+  "en": "Zell\n\"Finally made it back.\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「ホント、ほんと」",
-  "en": "Selphie\n\"Totally, totally\""
+  "en": "Selphie\n\"Totally, totally.\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「さてと\n　あとは試験結果を待つのみ」",
-  "en": "Zell\n\"Well then,\n all that's left is waiting for the results\""
+  "en": "Zell\n\"Well then,\n all that's left is waiting for the results.\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「んじゃ\n　{03:30}、またあとでな」",
-  "en": "Zell\n\"Okay,\n {03:30}, see ya later\""
+  "en": "Zell\n\"Okay,\n {03:30}, see ya later.\""
  },
  {
   "id": 10,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "キスティス\n「ふう……良かった」",
-  "en": "Quistis\n\"Phew... thank goodness\""
+  "en": "Quistis\n\"Phew... thank goodness.\""
  },
  {
   "id": 14,
@@ -77,16 +77,16 @@
  {
   "id": 15,
   "ja": "（セルフィたち、うまくやってくれたんだな）",
-  "en": "(Selphie and the others pulled it off)"
+  "en": "(Selphie and the others pulled it off.)"
  },
  {
   "id": 16,
   "ja": "（いや……ミサイルはこれからかも）",
-  "en": "(No... the missiles may still be coming)"
+  "en": "(No... the missiles may still be coming.)"
  },
  {
   "id": 17,
   "ja": "{03:30}\n「早くシド学園長に知らせよう」",
-  "en": "{03:30}\n\"Let's tell Headmaster Cid, quick\""
+  "en": "{03:30}\n\"Let's tell Headmaster Cid, quick.\""
  }
 ]

@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "アーヴァイン\n「地下下水道みたいだな。\n　ミッションには関係ない場所だぜ」",
-  "en": "Irvine\n\"Looks like an underground sewer.\n It's got nothing to do with the mission\""
+  "en": "Irvine\n\"Looks like an underground sewer.\n It's got nothing to do with the mission.\""
  },
  {
   "id": 8,
@@ -47,6 +47,6 @@
  {
   "id": 9,
   "ja": "{03:34}\n「ここは関係ないわね」\n（それでもおりてみる？）\n（さきを急ぎましょ）",
-  "en": "{03:34}\n\"This has nothing to do with it\"\n(Go down anyway?)\n(Let's hurry on)"
+  "en": "{03:34}\n\"This has nothing to do with it.\"\n(Go down anyway?)\n(Let's hurry on)"
  }
 ]

@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ラグナ\n「気にしない、気にしない」",
-  "en": "Laguna\n\"Never mind, never mind\""
+  "en": "Laguna\n\"Never mind, never mind.\""
  },
  {
   "id": 2,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "キロス\n「ハッ！　飲めないくせに」{01}「目当ては酒じゃないんだろ？\n　そろそろ自分に素直になれよ」",
-  "en": "Kiros\n\"Hah!  You can't even hold your liquor\"{01}\"It's not the booze you're after, is it?\n Time to be honest with yourself\""
+  "en": "Kiros\n\"Hah!  You can't even hold your liquor.\"{01}\"It's not the booze you're after, is it?\n Time to be honest with yourself.\""
  },
  {
   "id": 4,
   "ja": "ウォード\n「ラグナはジュース飲んでろ」{01}「んでよ、あこがれのピアノねえちゃんに\n　見とれてればいいんだよ」",
-  "en": "Ward\n\"Laguna, you drink juice\"{01}\"And then, you can just sit there\n gazin' at your dream piano gal\""
+  "en": "Ward\n\"Laguna, you drink juice.\"{01}\"And then, you can just sit there\n gazin' at your dream piano gal.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "キロス\n「目当ては酒だけじゃないだろ？\n　いいかげんに攻撃に移れよ」",
-  "en": "Kiros\n\"It's not just the booze you're after, is it?\n Time to go on the offensive already\""
+  "en": "Kiros\n\"It's not just the booze you're after, is it?\n Time to go on the offensive already.\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ラグナ\n「キロスくん、ウォードくん。\n　君たちは何か勘違いしているようだ」{01}「僕は君たちと一緒に楽しく\n　お酒を飲みたいだけなのだよ」",
-  "en": "Laguna\n\"Kiros-kun, Ward-kun.\n You seem to be under some misunderstanding\"{01}\"I merely wish to enjoy\n a drink together with you\""
+  "en": "Laguna\n\"Kiros-kun, Ward-kun.\n You seem to be under some misunderstanding.\"{01}\"I merely wish to enjoy\n a drink together with you.\""
  },
  {
   "id": 10,
@@ -57,6 +57,6 @@
  {
   "id": 11,
   "ja": "兵隊\n「任務ご苦労さまです」",
-  "en": "Soldier\n\"Thank you for your service\""
+  "en": "Soldier\n\"Thank you for your service.\""
  }
 ]

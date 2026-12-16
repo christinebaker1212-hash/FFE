@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "{03:30}\n「落ち着け、ゼル」",
-  "en": "{03:30}\n\"Calm down, Zell\""
+  "en": "{03:30}\n\"Calm down, Zell.\""
  },
  {
   "id": 5,
@@ -127,17 +127,17 @@
  {
   "id": 25,
   "ja": "{03:30}\n「……それはかまわない」",
-  "en": "{03:30}\n\"...That's fine\""
+  "en": "{03:30}\n\"...That's fine.\""
  },
  {
   "id": 26,
   "ja": "「でも、もう、手を引けよ。{09:40}\n　これはガーデン内のケンカとは違う」",
-  "en": "\"But back off already.{09:40}\n This isn't some squabble inside Garden\""
+  "en": "\"But back off already.{09:40}\n This isn't some squabble inside Garden.\""
  },
  {
   "id": 27,
   "ja": "風神\n「……否」",
-  "en": "Fujin\n\"...NEGATIVE\""
+  "en": "Fujin\n\"...NEGATIVE.\""
  },
  {
   "id": 28,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「ガルバディア兵たちゃ、魔女が恐いから\n　サイファーに従ってるだけだかんな」",
-  "en": "\"The Galbadian soldiers only follow Seifer\n 'cause they're scared of the Witch\""
+  "en": "\"The Galbadian soldiers only follow Seifer\n 'cause they're scared of the Witch.\""
  },
  {
   "id": 31,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "{03:30}\n「気持ちは……わかった」",
-  "en": "{03:30}\n\"I get... how you feel\""
+  "en": "{03:30}\n\"I get... how you feel.\""
  },
  {
   "id": 38,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "{03:30}\n「……手加減しないからな」",
-  "en": "{03:30}\n\"...I won't hold back\""
+  "en": "{03:30}\n\"...I won't hold back.\""
  },
  {
   "id": 40,
@@ -252,22 +252,22 @@
  {
   "id": 50,
   "ja": "キスティス\n「……残念だわ」",
-  "en": "Quistis\n\"...What a shame\""
+  "en": "Quistis\n\"...What a shame.\""
  },
  {
   "id": 51,
   "ja": "{03:34}\n「……私、悲しいな」",
-  "en": "{03:34}\n\"...I'm sad\""
+  "en": "{03:34}\n\"...I'm sad.\""
  },
  {
   "id": 52,
   "ja": "{03:30}\n「誰が敵で誰が味方になるかなんて\n　流れの中でどうにでもなってしまう」",
-  "en": "{03:30}\n\"Who becomes an enemy and who an ally\n can go any way with the flow of things\""
+  "en": "{03:30}\n\"Who becomes an enemy and who an ally\n can go any way with the flow of things?\""
  },
  {
   "id": 53,
   "ja": "「俺たちはそう言われて育ってきたんだ。\n　だから……特別なことじゃない」",
-  "en": "\"That's what we were told growing up.\n So... it's nothing special\""
+  "en": "\"That's what we were told growing up.\n So... it's nothing special.\""
  },
  {
   "id": 54,
@@ -277,6 +277,6 @@
  {
   "id": 55,
   "ja": "{03:30}\n「行くぞ」",
-  "en": "{03:30}\n\"Let's go\""
+  "en": "{03:30}\n\"Let's go.\""
  }
 ]

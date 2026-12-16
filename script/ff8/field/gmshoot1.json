@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "整備兵\n「アレだ、アレ」{01}「あの２人の真ん中に１人、\n　両端に２人ついてくれ」",
-  "en": "Maintenance Soldier\n\"That one, that one\"{01}\"One in the middle of those two,\n and 2 at the ends\""
+  "en": "Maintenance Soldier\n\"That one, that one.\"{01}\"One in the middle of those two,\n and 2 at the ends.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "整備兵\n「ご苦労だったな」{01}「あとは外のコントロールパネルで、\n　座標データの確認をして終わりだ」{01}「パネルは使える状態になってるから。\n　じゃあ、たのんだぞ」",
-  "en": "Maintenance Soldier\n\"Good work\"{01}\"All that's left is checkin' the coordinate data\n at the control panel outside\"{01}\"The panel's ready to use.\n Well, I'm countin' on ya\""
+  "en": "Maintenance Soldier\n\"Good work.\"{01}\"All that's left is checkin' the coordinate data\n at the control panel outside.\"{01}\"The panel's ready to use.\n Well, I'm countin' on ya.\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「おまえたち、たのんだぞ」",
-  "en": "\"Countin' on you guys\""
+  "en": "\"Countin' on you guys.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "整備兵\n「今は点検中だ。\n　あとにしてくれ」",
-  "en": "Maintenance Soldier\n\"I'm in the middle of an inspection.\n Come back later\""
+  "en": "Maintenance Soldier\n\"I'm in the middle of an inspection.\n Come back later.\""
  },
  {
   "id": 8,
@@ -97,6 +97,6 @@
  {
   "id": 19,
   "ja": "整備兵\n「うーん……あいつらに、\n　今すぐは無理だと伝えてくれないか？\n　すまないが、たのんだぞ」",
-  "en": "Maintenance Soldier\n\"Hmm... could you tell 'em\n I can't make it right now?\n Sorry, but I'm countin' on ya\""
+  "en": "Maintenance Soldier\n\"Hmm... could you tell 'em\n I can't make it right now?\n Sorry, but I'm countin' on ya.\""
  }
 ]

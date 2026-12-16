@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": "\"Dummy\""
+  "en": "\"Dummy.\""
  },
  {
   "id": 1,
@@ -42,42 +42,42 @@
  {
   "id": 8,
   "ja": "{03:30}\n「科学の国……」\n「沈黙を守っている……」\n「オダイン博士」\n「魔女……」\n「それどころじゃないんだ」",
-  "en": "{03:30}\n\"Nation of science...\"\n\"Keeps its silence...\"\n\"Dr. Odine\"\n\"The Witch...\"\n\"No time for that\""
+  "en": "{03:30}\n\"Nation of science...\"\n\"Keeps its silence...\"\n\"Dr. Odine.\"\n\"The Witch...\"\n\"No time for that.\""
  },
  {
   "id": 9,
   "ja": "ちょっと年配の兵士\n「確かにな、私たちの武器や、乗り物……」{01}「他の国では真似出来ないものだよ、\n　良い技術者と良い研究員が揃ってるよ」",
-  "en": "Older Soldier\n\"True enough, our weapons and vehicles...\"{01}\"Other countries can't imitate them,\n we've got good engineers and researchers\""
+  "en": "Older Soldier\n\"True enough, our weapons and vehicles...\"{01}\"Other countries can't imitate them,\n we've got good engineers and researchers.\""
  },
  {
   "id": 10,
   "ja": "ちょっと年配の兵士\n「沈黙をまもるか……\n　そんなつもりはなかったと思うんだが……」{01}「自然にそうなったようだな、\n　大統領が特別何もしなかったからな」{01}「みんなも、静かに暮らしたかったし\n　静かに研究がしたかった」",
-  "en": "Older Soldier\n\"Keeps its silence...\n I don't think we intended that...\"{01}\"It seems to have just turned out that way,\n since the President didn't do anything special\"{01}\"Everyone wanted to live quietly, too,\n and to do their research quietly\""
+  "en": "Older Soldier\n\"Keeps its silence...\n I don't think we intended that...\"{01}\"It seems to have just turned out that way,\n since the President did nothing special.\"{01}\"Everyone wanted to live quietly, too,\n and to do their research quietly.\""
  },
  {
   "id": 11,
   "ja": "ちょっと年配の兵士\n「ああ、あの人ねぇ…………」{01}「あれこれと研究対象がかわる博士だよ、\n　それなりに実績を残すからすごいがねぇ」",
-  "en": "Older Soldier\n\"Ah, that man......\"{01}\"A doctor forever changing research topics,\n but he does get results, so he's something\""
+  "en": "Older Soldier\n\"Ah, that man......\"{01}\"A doctor forever changing research topics,\n but he does get results, so he's something.\""
  },
  {
   "id": 12,
   "ja": "ちょっと年配の兵士\n「う～ん、１７年前まではな………」{01}「魔女アデルの支配の下、\n　非道な事もした国だよ……今は、平和だが」{01}「ただね、平和をまもるには\n　いろいろと努力も必要なものなんだよ」",
-  "en": "Older Soldier\n\"Hmm, until 17 years ago.........\"{01}\"Under the Witch Adel's rule, it was a nation\n that did cruel things... peaceful now, though\"{01}\"Still, keeping the peace\n takes all sorts of effort, you see\""
+  "en": "Older Soldier\n\"Hmm, until 17 years ago.........\"{01}\"Under the Witch Adel's rule, it was a nation\n that did cruel things... peaceful now, though.\"{01}\"Still, keeping the peace\n takes all sorts of effort, you see.\""
  },
  {
   "id": 13,
   "ja": "ちょっと年配の兵士\n「そうだな、用事があって来たんだな？\n　きをつけてな」",
-  "en": "Older Soldier\n\"I see, you came here on business?\n Take care\""
+  "en": "Older Soldier\n\"I see, you came here on business?\n Take care.\""
  },
  {
   "id": 14,
   "ja": "ちょっと年配の兵士\n「そうだろうなぁ、ま、\n　ゆっくり見ていってくれ」",
-  "en": "Older Soldier\n\"I suppose so, well,\n take your time and look around\""
+  "en": "Older Soldier\n\"I suppose so, well,\n take your time and look around.\""
  },
  {
   "id": 15,
   "ja": "「この街は{0E:21}の首都だから\n　本当にひろいんだよ、気をつけた方がいい」{01}「行き止まりがなくて、\n　どこにでもつながってるから迷いやすいんだ」",
-  "en": "\"This city's the capital of {0E:21},\n so it's really huge, you'd better be careful\"{01}\"There are no dead ends, and everything's\n connected, so it's easy to get lost\""
+  "en": "\"This city's the capital of {0E:21},\n so it's really huge, you'd better be careful.\"{01}\"There are no dead ends, and everything's\n connected, so it's easy to get lost.\""
  },
  {
   "id": 16,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "「妙だな」",
-  "en": "\"Strange\""
+  "en": "\"Strange.\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "「あとは、何事も無ければいいのだが」",
-  "en": "\"I just hope nothing else happens\""
+  "en": "\"I just hope nothing else happens.\""
  },
  {
   "id": 24,
@@ -127,42 +127,42 @@
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Balamb rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Balamb rules\n with ours and play a game?\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Galbadia rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Galbadia rules\n with ours and play a game?\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Trabia rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Trabia rules\n with ours and play a game?\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Centra rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Centra rules\n with ours and play a game?\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Dollet rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Dollet rules\n with ours and play a game?\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play a game.\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Space rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Space rules\n with ours and play a game?\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと、エスタのルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Esta rules\n with ours and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Esta rules\n with ours and play a game?\""
  },
  {
   "id": 33,

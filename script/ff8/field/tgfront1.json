@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "アーヴァイン\n「見なかったか？　セルフィ」",
-  "en": "Irvine\n\"Haven't seen her?  Selphie\""
+  "en": "Irvine\n\"Haven't seen her?  Selphie.\""
  },
  {
   "id": 3,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "{03:30}\n「セルフィなら……\n　先に行かせた」",
-  "en": "{03:30}\n\"Selphie...\n I let her go on ahead\""
+  "en": "{03:30}\n\"Selphie...\n I let her go on ahead.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「ああ……\n　先に走っていった」",
-  "en": "{03:30}\n\"Yeah...\n she ran on ahead\""
+  "en": "{03:30}\n\"Yeah...\n she ran on ahead.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「様子、見に行こうぜ」",
-  "en": "\"Let's go check on her\""
+  "en": "\"Let's go check on her.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「見に行きましょうよ」",
-  "en": "\"Let's go see\""
+  "en": "\"Let's go see.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「早く追いかけようぜ」",
-  "en": "\"Let's hurry after her\""
+  "en": "\"Let's hurry after her.\""
  },
  {
   "id": 16,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「……そうしよう」",
-  "en": "\"...Let's do that\""
+  "en": "\"...Let's do that.\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "「もう一度やる」",
-  "en": "\"Do it again\""
+  "en": "\"Do it again.\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "{0E:25}の女子生徒\n「また、あいつ\n　寝坊したみたいやでー」",
-  "en": "{0E:25} Female Student\n\"Looks like that guy\n overslept again\""
+  "en": "{0E:25} Female Student\n\"Looks like that guy\n overslept again.\""
  },
  {
   "id": 24,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "{0E:25}の男子生徒\n「あいつ、ミサイルの日でも\n　寝続けてたらしいからなぁ」",
-  "en": "{0E:25} Male Student\n\"Heard he even kept on sleepin'\n the day of the missiles\""
+  "en": "{0E:25} Male Student\n\"Heard he even kept on sleepin'\n the day of the missiles.\""
  },
  {
   "id": 26,
@@ -147,67 +147,67 @@
  {
   "id": 29,
   "ja": "「この前、エライ嬉しそうやから\n　何でか聞いたんやけど\n　夢の中でランクアップしたって、喜んでるんやもん」",
-  "en": "\"The other day he looked real happy,\n so I asked him why,\n and he's glad 'cause he ranked up in a dream\""
+  "en": "\"The other day he looked real happy,\n so I asked him why,\n and he's glad 'cause he ranked up in a dream.\""
  },
  {
   "id": 30,
   "ja": "「ハッキリゆうて\n　ホンマにあきれたわ」",
-  "en": "\"Tell ya straight,\n I was plumb flabbergasted\""
+  "en": "\"Tell ya straight,\n I was plumb flabbergasted.\""
  },
  {
   "id": 31,
   "ja": "{0E:25}の男子生徒\n「ガレージにおるヤツ\n　オレと彼女の友だちやねん」",
-  "en": "{0E:25} Male Student\n\"That guy in the garage,\n he's a friend of me and my girl\""
+  "en": "{0E:25} Male Student\n\"That guy in the garage,\n he's a friend of me and my girl.\""
  },
  {
   "id": 32,
   "ja": "「あいつ、夢の中とかやったら\n　トップランクのＳｅｅＤに\n　なってるみたいやで」",
-  "en": "\"Seems in his dreams and such,\n he's gone and become\n a top-rank SeeD\""
+  "en": "\"Seems in his dreams and such,\n he's gone and become\n a top-rank SeeD.\""
  },
  {
   "id": 33,
   "ja": "{0E:25}の男子生徒\n「夢とはいえ、その気持ちを味わえるんは\n　うらやましいこっちゃ」",
-  "en": "{0E:25} Male Student\n\"Even in a dream, gettin' to feel that,\n I'm kinda jealous\""
+  "en": "{0E:25} Male Student\n\"Even in a dream, gettin' to feel that,\n I'm kinda jealous.\""
  },
  {
   "id": 34,
   "ja": "「こういうとこを\n　舗装し直すんやったら\n　やっぱり作業車が必要やな」",
-  "en": "\"To go repavin' a place like this,\n we'd need a work vehicle,\n that's for sure\""
+  "en": "\"To go repavin' a place like this,\n we'd need a work vehicle,\n that's for sure.\""
  },
  {
   "id": 35,
   "ja": "「せや……\n　確か、誰かのオヤジが\n　そないな仕事しとったな」",
-  "en": "\"Right...\n Pretty sure somebody's old man\n did that kinda work\""
+  "en": "\"Right...\n Pretty sure somebody's old man\n did that kinda work.\""
  },
  {
   "id": 36,
   "ja": "「そないしてみんなの力を借りて\n　{0E:25}ガーデンを復興させるんや」",
-  "en": "\"That's how, with everyone's help,\n we'll rebuild {0E:25} Garden\""
+  "en": "\"That's how, with everyone's help,\n we'll rebuild {0E:25} Garden.\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「{0E:22}が占領された時\n　正直言って、オレもショックだったんだ」",
-  "en": "Zell\n\"When {0E:22} got occupied,\n honestly, I was shocked too\""
+  "en": "Zell\n\"When {0E:22} got occupied,\n honestly, I was shocked too.\""
  },
  {
   "id": 38,
   "ja": "「セルフィの気持ち\n　オレ、少しだけわかると思うぜ」",
-  "en": "\"I think I get how Selphie feels,\n at least a little\""
+  "en": "\"I think I get how Selphie feels,\n at least a little.\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「きっと、このガーデンも\n　にぎやかだったんだろうな」",
-  "en": "Zell\n\"I bet this Garden\n used to be real lively, too\""
+  "en": "Zell\n\"I bet this Garden\n used to be real lively, too.\""
  },
  {
   "id": 40,
   "ja": "キスティス\n「まかり間違えれば、{0E:22}ガーデンも\n　こんなふうになっていたかもしれないわね」",
-  "en": "Quistis\n\"One wrong move, and {0E:22} Garden\n might have ended up like this too\""
+  "en": "Quistis\n\"One wrong move, and {0E:22} Garden\n might have ended up like this too.\""
  },
  {
   "id": 41,
   "ja": "「とめることができて\n　本当に良かったわ」",
-  "en": "\"I'm so glad\n we were able to stop it\""
+  "en": "\"I'm so glad\n we were able to stop it.\""
  },
  {
   "id": 42,
@@ -217,12 +217,12 @@
  {
   "id": 43,
   "ja": "{03:34}\n「セルフィは、ここで育ったのね」",
-  "en": "{03:34}\n\"So Selphie grew up here\""
+  "en": "{03:34}\n\"So Selphie grew up here.\""
  },
  {
   "id": 44,
   "ja": "「……セルフィ\n　きっと、もっと早く来たかったよね」",
-  "en": "\"...Selphie must've wanted\n to come sooner, huh\""
+  "en": "\"...Selphie must've wanted\n to come sooner, huh?\""
  },
  {
   "id": 45,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "アーヴァイン\n「セルフィ、絶対\n　ショック受けてるよ」",
-  "en": "Irvine\n\"Selphie's gotta\n be in shock\""
+  "en": "Irvine\n\"Selphie's gotta\n be in shock.\""
  },
  {
   "id": 47,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "アーヴァイン\n「僕がなにか言うべきだよな。\n　なにか……気のきいたこと」",
-  "en": "Irvine\n\"I oughta say somethin' to her.\n Somethin'... thoughtful\""
+  "en": "Irvine\n\"I oughta say somethin' to her.\n Somethin'... thoughtful.\""
  },
  {
   "id": 49,
@@ -257,12 +257,12 @@
  {
   "id": 51,
   "ja": "「ミサイルの日、オレと、この彼女\n　隣どうしの席で授業を受けてたんや」",
-  "en": "\"Day of the missiles, me and my girl here\n were in class, sittin' side by side\""
+  "en": "\"Day of the missiles, me and my girl here\n were in class, sittin' side by side.\""
  },
  {
   "id": 52,
   "ja": "「それが縁で、オレらは\n　つき合うことになったんや」",
-  "en": "\"That's how come\n we started goin' out\""
+  "en": "\"That's how come\n we started goin' out.\""
  },
  {
   "id": 53,
@@ -407,27 +407,27 @@
  {
   "id": 81,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 82,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 83,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 84,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 85,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 86,
@@ -437,16 +437,16 @@
  {
   "id": 87,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 88,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 89,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

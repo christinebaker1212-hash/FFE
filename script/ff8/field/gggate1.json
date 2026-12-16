@@ -152,17 +152,17 @@
  {
   "id": 30,
   "ja": "「デリング大統領は魔女を利用して\n　世界を支配しようとしている」{01}「でも本当はどっちが利用されて\n　いるんだろうか？」{01}「ふんっ！\n　ま、君らには関係ない事だがね」",
-  "en": "\"President Deling is trying to use the Witch\n to rule the world\"{01}\"But which one is really\n being used, I wonder?\"{01}\"Hmph!\n Well, it's none of your concern\""
+  "en": "\"President Deling is trying to use the Witch\n to rule the world.\"{01}\"But which one is really\n being used, I wonder?\"{01}\"Hmph!\n Well, it's none of your concern.\""
  },
  {
   "id": 31,
   "ja": "「魔女か……今まで歴史の教科書の\n　中だけの存在だった」{01}「試験に出るな……これは」",
-  "en": "\"The Witch... until now, something that existed\n only in history textbooks\"{01}\"This'll be on the exam... for sure\""
+  "en": "\"The Witch... until now, something that existed\n only in history textbooks.\"{01}\"This'll be on the exam... for sure.\""
  },
  {
   "id": 32,
   "ja": "「あんまりさわがないでくれよ。\n　ここ{0E:20}・ガーデンは\n　君らのとこのガーデンとは\n　わけが違うんだ」",
-  "en": "\"Don't make too much noise, please.\n {0E:20} Garden here\n is a different story\n from your Garden\""
+  "en": "\"Don't make too much noise, please.\n {0E:20} Garden here\n is a different story\n from your Garden.\""
  },
  {
   "id": 33,
@@ -172,22 +172,22 @@
  {
   "id": 34,
   "ja": "「偏差値低そうだね。君たち」",
-  "en": "\"Looks like you've got low test scores, you\""
+  "en": "\"Looks like you've got low test scores, you.\""
  },
  {
   "id": 35,
   "ja": "「ここの学園長、今までは{0E:20}政府の\n　いう事にしたがってきた」{01}「でも今回ばっかりはどうかな。\n　魔女が支配者となれば話は別だと思うけど」",
-  "en": "\"Up to now, the headmaster here has followed\n what the {0E:20} government says\"{01}\"But this time, I wonder.\n A Witch as ruler changes things, I think\""
+  "en": "\"Up to now, the headmaster here has followed\n what the {0E:20} government says.\"{01}\"But this time, I wonder.\n A Witch as ruler changes things, I think.\""
  },
  {
   "id": 36,
   "ja": "「魔女がこのガーデンを手に入れたがって\n　いるって噂がある」{01}「ま、あんた達には関係の無いことだけどね\n　ふんっ！」",
-  "en": "\"There's a rumor the Witch wants\n to get her hands on this Garden\"{01}\"Well, it's none of your business,\n hmph!\""
+  "en": "\"There's a rumor the Witch wants\n to get her hands on this Garden.\"{01}\"Well, it's none of your business,\n hmph!\""
  },
  {
   "id": 37,
   "ja": "「魔女は{0E:20}の首都に滞在して\n　いるそうよ」",
-  "en": "\"They say the Witch is staying\n in {0E:20}'s capital\""
+  "en": "\"They say the Witch is staying\n in {0E:20}'s capital.\""
  },
  {
   "id": 38,
@@ -197,11 +197,11 @@
  {
   "id": 39,
   "ja": "{03:34}\n「ふーん。\n　ガーデンってこういう雰囲気なのね」",
-  "en": "{03:34}\n\"Hmmm.\n So this is what a Garden feels like\""
+  "en": "{03:34}\n\"Hmmm.\n So this is what a Garden feels like.\""
  },
  {
   "id": 40,
   "ja": "セルフィ\n「ひとやすみ、ひとやすみ」",
-  "en": "Selphie\n\"Take a break, take a break\""
+  "en": "Selphie\n\"Take a break, take a break.\""
  }
 ]

@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "ホテルマンの妻\n「話は聞いたけど、やっぱり心配だわ。\n　お願い、あの子を見守ってやってね」",
-  "en": "Hotel Owner's Wife\n\"I heard the news, but I'm still worried.\n Please, watch over her for us\""
+  "en": "Hotel Owner's Wife\n\"I heard the news, but I'm still worried.\n Please, watch over her for us.\""
  },
  {
   "id": 5,
   "ja": "ホテルマン\n「何日か前からずっと足止めだ。\n　家には娘が待っているんだが、\n　これじゃあ、どうしようもないんだ」",
-  "en": "Hotel Owner\n\"We've been stuck here for days.\n My daughter's waiting at home,\n but there's nothing we can do like this\""
+  "en": "Hotel Owner\n\"We've been stuck here for days.\n My daughter's waiting at home,\n but there's nothing we can do like this.\""
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ホテルマン\n「チビ暴れん坊から、娘が無事だと聞いて\n　一安心だよ」",
-  "en": "Hotel Owner\n\"I heard from Little Rascal that my daughter's\n safe, so that's a relief\""
+  "en": "Hotel Owner\n\"I heard from Little Rascal that my daughter's\n safe, so that's a relief.\""
  },
  {
   "id": 9,
@@ -112,12 +112,12 @@
  {
   "id": 22,
   "ja": "{03:30}\n「さっき出入り禁止だと言ったな」",
-  "en": "{03:30}\n\"You said entry and exit are forbidden\""
+  "en": "{03:30}\n\"You said entry and exit are forbidden.\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「それは\n　情報の出入りも禁止というわけか」",
-  "en": "{03:30}\n\"Does that mean\n information can't get in or out, either\""
+  "en": "{03:30}\n\"Does that mean\n information can't get in or out, either?\""
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "{03:30}\n「まだ確かじゃない。\n　この街で確かめたいことがある。\n　だから、街に入れてくれ」",
-  "en": "{03:30}\n\"It's not certain yet.\n There's something I want to confirm in town.\n So let us in\""
+  "en": "{03:30}\n\"It's not certain yet.\n There's something I want to confirm in town.\n So let us in.\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "ガルバディア兵\n「少しでも何かわかったなら\n　ホテルに滞在中の{06:23}司令官{06:27}さまに会え！」{01}「たんまり　礼を、はずんでくれるはずだ」",
-  "en": "Galbadian Soldier\n\"If you learn even a little, see the Lady\n {06:23}Commandant{06:27} staying at the hotel!\"{01}\"She's sure to reward you handsomely\""
+  "en": "Galbadian Soldier\n\"If you learn even a little, see the Lady\n {06:23}Commandant{06:27} staying at the hotel!\"{01}\"She's sure to reward you handsomely.\""
  },
  {
   "id": 30,

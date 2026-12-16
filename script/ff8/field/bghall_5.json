@@ -12,27 +12,27 @@
  {
   "id": 2,
   "ja": "ガーデン教師\n「夜間の訓練施設以外の出入りは\n　禁じている」{01}「もどりたまえ」",
-  "en": "Garden Faculty\n\"At night, entry anywhere but the\n Training Center is prohibited\"{01}\"Go back\""
+  "en": "Garden Faculty\n\"At night, entry anywhere but the\n Training Center is prohibited.\"{01}\"Go back.\""
  },
  {
   "id": 3,
   "ja": "「駐車場」",
-  "en": "\"Parking Lot\""
+  "en": "\"Parking Lot.\""
  },
  {
   "id": 4,
   "ja": "「学生寮」",
-  "en": "\"Dormitory\""
+  "en": "\"Dormitory.\""
  },
  {
   "id": 5,
   "ja": "「学生食堂」",
-  "en": "\"Cafeteria\""
+  "en": "\"Cafeteria.\""
  },
  {
   "id": 6,
   "ja": "「走って、走って\n　誰にも負けない体力をつけてやるぞぉ」",
-  "en": "\"Running, running,\n I'll build stamina no one can beat\""
+  "en": "\"Running, running,\n I'll build stamina no one can beat.\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{03:30}\n「さあな」",
-  "en": "{03:30}\n\"Who knows\""
+  "en": "{03:30}\n\"Who knows?\""
  },
  {
   "id": 9,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:34}\n「{03:30}…\n　あのね、案内してくれてるのは\n　うれしいんだけど」{01}「もうチョット楽しそうに……\n　う～ん\n　せめて普通に案内してくれない？」",
-  "en": "{03:34}\n\"{03:30}...\n Look, I'm glad you're\n showing me around and all, but\"{01}\"try to look a little more like you enjoy it...\n Hmmm,\n or at least show me around normally?\""
+  "en": "{03:34}\n\"{03:30}...\n Look, I'm glad you're\n showing me around and all, but.\"{01}\"try to look a little more like you enjoy it...\n Hmmm,\n or at least show me around normally?\""
  },
  {
   "id": 14,
@@ -117,22 +117,22 @@
  {
   "id": 23,
   "ja": "「ふぅ～、大変だったね」",
-  "en": "\"Phew~, that was rough, huh\""
+  "en": "\"Phew~, that was rough, huh?\""
  },
  {
   "id": 24,
   "ja": "「ほんとホント」",
-  "en": "\"Totally, totally\""
+  "en": "\"Totally, totally.\""
  },
  {
   "id": 25,
   "ja": "「あんたなんて\n　ぴ～ぴ～、泣き出しちゃって」",
-  "en": "\"And you, you went and\n started bawling\""
+  "en": "\"And you, you went and\n started bawling.\""
  },
  {
   "id": 26,
   "ja": "「な、泣いてないもん」",
-  "en": "\"I-I wasn't crying\""
+  "en": "\"I-I wasn't crying.\""
  },
  {
   "id": 27,
@@ -142,17 +142,17 @@
  {
   "id": 28,
   "ja": "「い、言ってないもん……\n　グスッ、ぐすっ」",
-  "en": "\"I-I didn't say that...\n Sniff, sniffle\""
+  "en": "\"I-I didn't say that...\n Sniff, sniffle.\""
  },
  {
   "id": 29,
   "ja": "「わ、わ、じょ、冗談だって\n　泣くなよ、も～\n　こ、今度アイスおごってやるから」",
-  "en": "\"Wh-whoa, I-I'm kidding,\n don't cry, jeez~\n I-I'll buy you ice cream next time\""
+  "en": "\"Wh-whoa, I-I'm kidding,\n don't cry, jeez~\n I-I'll buy you ice cream next time.\""
  },
  {
   "id": 30,
   "ja": "「う、うん、テヘ」",
-  "en": "\"O-okay, tehe\""
+  "en": "\"O-okay, tehe.\""
  },
  {
   "id": 31,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "「見てな～い」",
-  "en": "\"Haven't seen hi~m\""
+  "en": "\"Haven't seen hi~m.\""
  },
  {
   "id": 33,
   "ja": "「ちょっとぉ、超ビックリしたよ」",
-  "en": "\"Hey, that totally startled me\""
+  "en": "\"Hey, that totally startled me.\""
  },
  {
   "id": 34,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "「な、泣くなー」",
-  "en": "\"D-don't cry\""
+  "en": "\"D-don't cry.\""
  },
  {
   "id": 36,
@@ -187,17 +187,17 @@
  {
   "id": 37,
   "ja": "「あぁ、大丈夫だよ。\n　アイツがあれぐらいで\n　まいってたまるかっての」",
-  "en": "\"Yeah, he's okay.\n No way that guy's gonna\n go down from something like that\""
+  "en": "\"Yeah, he's okay.\n No way that guy's gonna\n go down from something like that.\""
  },
  {
   "id": 38,
   "ja": "「う、うん、そうだよね」",
-  "en": "\"O-okay, you're right\""
+  "en": "\"O-okay, you're right.\""
  },
  {
   "id": 39,
   "ja": "「そ、後で、お見舞い行こうな」",
-  "en": "\"S-so, let's go visit him later\""
+  "en": "\"S-so, let's go visit him later.\""
  },
  {
   "id": 40,
@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "「……なのよ」",
-  "en": "\"...is what she said\""
+  "en": "\"...is what she said.\""
  },
  {
   "id": 43,
   "ja": "「……だってぇ」",
-  "en": "\"...or so she says\""
+  "en": "\"...or so she says.\""
  },
  {
   "id": 44,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "「あははは」",
-  "en": "\"Ahahaha\""
+  "en": "\"Ahahaha.\""
  },
  {
   "id": 48,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "「………\n　ジャック倒した奴\n　久しぶりだ」{01}「俺が、ＣＣ団四天王\n　カードナイト『クラブ』\n　勝負するか？」{01}「勝負するなら{05:27}で\n　話しかけろ」",
-  "en": "\".....\n Someone beat Jack,\n first in long time\"{01}\"Me, CC Group Big Four,\n Card Knight 'Club'.\n You play?\"{01}\"If play, talk to me\n with {05:27}\""
+  "en": "\".....\n Someone beat Jack,\n first in long time.\"{01}\"Me, CC Group Big Four,\n Card Knight 'Club'.\n You play?\"{01}\"If play, talk to me\n with {05:27}\""
  },
  {
   "id": 50,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "クラブ\n「お前、強い\n　でも、俺より強い奴\n　ＣＣ団まだまだいる」",
-  "en": "Club\n\"You, strong.\n But, ones stronger than me,\n CC Group, still many\""
+  "en": "Club\n\"You, strong.\n But, ones stronger than me,\n CC Group, still many.\""
  },
  {
   "id": 53,
@@ -522,7 +522,7 @@
  {
   "id": 104,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 105,
@@ -532,6 +532,6 @@
  {
   "id": 106,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  }
 ]

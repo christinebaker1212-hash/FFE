@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "（……俺が考えても仕方がないな）{01}（『ＳｅｅＤはナゼと問うなかれ』だ）",
-  "en": "(...No point in me thinking about it){01}('SeeD does not ask why')"
+  "en": "(...No point in me thinking about it.){01}('SeeD does not ask why')"
  },
  {
   "id": 6,
@@ -57,22 +57,22 @@
  {
   "id": 11,
   "ja": "{03:30}\n「俺たちの使い方はおぼえただろ？\n　あんたは、ただ命令すればいい」",
-  "en": "{03:30}\n\"You've learned how to use us, right?\n All you have to do is give the order\""
+  "en": "{03:30}\n\"You've learned how to use us, right?\n All you have to do is give the order.\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「じゃ、お願い」",
-  "en": "{03:34}\n\"Then, please\""
+  "en": "{03:34}\n\"Then, please.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「総攻撃の時はまず俺が突入する。\n　出来るだけ時間を稼ぐつもりだ」",
-  "en": "{03:30}\n\"In an all-out attack, I go in first.\n I intend to buy as much time as I can\""
+  "en": "{03:30}\n\"In an all-out attack, I go in first.\n I intend to buy as much time as I can.\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「総攻撃は必要ないってばさ～。\n　僕が決めてやるから安心してろよ」",
-  "en": "Irvine\n\"There's no need for an all-out attack~.\n I'll nail it, so relax\""
+  "en": "Irvine\n\"There's no need for an all-out attack~.\n I'll nail it, so relax.\""
  },
  {
   "id": 15,
@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "（魔女の名はイデア）",
-  "en": "(The Witch's name is Edea)"
+  "en": "(The Witch's name is Edea.)"
  },
  {
   "id": 17,
   "ja": "カーウェイ大佐\n「その協定を記念して\n　セレモニーが開かれる」",
-  "en": "Colonel Caraway\n\"A ceremony is being held\n to commemorate that agreement\""
+  "en": "Colonel Caraway\n\"A ceremony is being held\n to commemorate that agreement.\""
  },
  {
   "id": 18,

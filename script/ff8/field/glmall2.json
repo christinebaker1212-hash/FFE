@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": "(This is no time to be riding it)"
+  "en": "(This is no time to be riding it.)"
  },
  {
   "id": 4,
   "ja": "「バスが到着するまで\n　お待ちください」",
-  "en": "\"Please wait until\n the bus arrives\""
+  "en": "\"Please wait until\n the bus arrives.\""
  },
  {
   "id": 5,
   "ja": "「{06:25}【{0E:20}ホテル前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n the {06:25}[{0E:20} Hotel]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n the {06:25}[{0E:20} Hotel]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 6,
   "ja": "「{06:25}【大統領官邸前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": "\"Please wait until the bus for\n {06:25}[Presidential Residence]{06:27} arrives.\n When the bus comes, talk to me\""
+  "en": "\"Please wait until the bus for\n {06:25}[Presidential Residence]{06:27} arrives.\n When the bus comes, talk to me.\""
  },
  {
   "id": 7,
@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "「あしたのガーデンの実習授業の\n　ためにショップにきたの」",
-  "en": "\"I came to the shop for\n tomorrow's Garden field training class\""
+  "en": "\"I came to the shop for\n tomorrow's Garden field training class.\""
  },
  {
   "id": 11,
   "ja": "「セレモニー始まるまでに\n　買いだめしておかなきゃ」",
-  "en": "\"Gotta stock up before\n the ceremony starts\""
+  "en": "\"Gotta stock up before\n the ceremony starts.\""
  },
  {
   "id": 12,
@@ -67,27 +67,27 @@
  {
   "id": 13,
   "ja": "「{06:25}【カーウェイ官邸】{06:27}？\n　まったく違う方向よ」{01}「反対側のバス停で待ってれば\n　いいかも」",
-  "en": "\"{06:25}[Caraway Residence]{06:27}?\n That's the totally opposite direction\"{01}\"Maybe wait at the bus stop\n on the other side\""
+  "en": "\"{06:25}[Caraway Residence]{06:27}?\n That's the totally opposite direction.\"{01}\"Maybe wait at the bus stop\n on the other side.\""
  },
  {
   "id": 14,
   "ja": "「いい月ねぇ\n　特別な行事には持ってこいの日ね」",
-  "en": "\"What a lovely moon.\n Just right for a special occasion\""
+  "en": "\"What a lovely moon.\n Just right for a special occasion.\""
  },
  {
   "id": 15,
   "ja": "「わくわく」",
-  "en": "\"So exciting\""
+  "en": "\"So exciting.\""
  },
  {
   "id": 16,
   "ja": "「こっちのショップにもよっておくれ」",
-  "en": "\"Stop by this shop too, won't you\""
+  "en": "\"Stop by this shop too, won't you?\""
  },
  {
   "id": 17,
   "ja": "「はやく始まらないかしらね」",
-  "en": "\"I wish it'd start already\""
+  "en": "\"I wish it'd start already.\""
  },
  {
   "id": 18,
@@ -222,27 +222,27 @@
  {
   "id": 44,
   "ja": "「カリスマは支配、恐怖こそ力。\n　魔女イデア……なんと恐ろしく\n　そして魅力的なお方なのかしら」",
-  "en": "\"Charisma is control, fear is power.\n Witch Edea... what a terrifying\n and yet charming person she is\""
+  "en": "\"Charisma is control, fear is power.\n Witch Edea... what a terrifying\n and yet charming person she is.\""
  },
  {
   "id": 45,
   "ja": "「おぉ、イデアさま……\n　あの方の言葉には\n　真実の響きがある」",
-  "en": "\"Ohh, Lady Edea...\n her words ring\n with truth\""
+  "en": "\"Ohh, Lady Edea...\n her words ring\n with truth.\""
  },
  {
   "id": 46,
   "ja": "「魔女の力は人から人へと\n　受け継がれていくって昔ガーデンで\n　習ったわ」{01}「ん？こう見えても私もガーデンの\n　卒業生なの。\n　あんまり優等生じゃなかったけどね」",
-  "en": "\"I learned at Garden long ago that\n a Witch's power gets passed on\n from person to person\"{01}\"Hm? I may not look it, but I'm a\n Garden graduate too.\n Not exactly an honor student, though\""
+  "en": "\"I learned at Garden long ago that\n a Witch's power gets passed on\n from person to person.\"{01}\"Hm? I may not look it, but I'm a\n Garden graduate too.\n Not exactly an honor student, though.\""
  },
  {
   "id": 47,
   "ja": "「いくら口ではいいこと言っていても\n　奴は市民を食い物にすることしか\n　考えてなかったよ」{01}「殺されたのは気の毒だが\n　自業自得ってやつさ」",
-  "en": "\"However nice the things he said,\n all he ever thought about was\n preying on the citizens\"{01}\"It's a shame he was killed,\n but he had it coming\""
+  "en": "\"However nice the things he said,\n all he ever thought about was\n preying on the citizens.\"{01}\"It's a shame he was killed,\n but he had it coming.\""
  },
  {
   "id": 48,
   "ja": "「美しい恐怖……\n　なんて甘美なのかしら」",
-  "en": "\"Beautiful fear...\n how sweet it is\""
+  "en": "\"Beautiful fear...\n how sweet it is.\""
  },
  {
   "id": 49,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "「軍はなんだか大規模な作戦を準備して\n　いるっていうし、なんだか世界を敵に\n　回している気分」",
-  "en": "\"They say the army's readying a huge op,\n feels like we've made enemies\n of the whole world\""
+  "en": "\"They say the army's readying a huge op,\n feels like we've made enemies\n of the whole world.\""
  },
  {
   "id": 51,
@@ -262,12 +262,12 @@
  {
   "id": 52,
   "ja": "「人はいつも不安でいっぱいだからな。\n　誰かを悪者にして安心しているだけなのさ」",
-  "en": "\"People are always full of anxiety.\n They just feel safe making someone a villain\""
+  "en": "\"People are always full of anxiety.\n They just feel safe making someone a villain.\""
  },
  {
   "id": 53,
   "ja": "「あたらしく指導者になったサイファーが\n　何か大きな事をたくらんでる」{01}「イデアとは違う、もっと大きな悪と\n　組んでこの星になにかをしようと……」",
-  "en": "\"Seifer, the new leader,\n is scheming something big\"{01}\"Teaming up with an evil bigger than Edea's\n to do something to this planet...\""
+  "en": "\"Seifer, the new leader,\n is scheming something big.\"{01}\"Teaming up with an evil bigger than Edea's\n to do something to this planet...\""
  },
  {
   "id": 54,

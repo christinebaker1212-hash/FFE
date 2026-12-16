@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「ウチの姫さまなら\n　もうひとつ奥の部屋だ」",
-  "en": "\"If it's our princess you want,\n she's in the next room back\""
+  "en": "\"If it's our princess you want,\n she's in the next room back.\""
  },
  {
   "id": 1,
   "ja": "「……ええっ！？\n　姫さまを起こしに行くって？{09:60}\n　……度胸あるな、あんた」",
-  "en": "\"...Whaaat!?\n You're gonna go wake the princess?{09:60}\n ...You've got guts, pal\""
+  "en": "\"...Whaaat!?\n You're gonna go wake the princess?{09:60}\n ...You've got guts, pal.\""
  },
  {
   "id": 2,
@@ -17,27 +17,27 @@
  {
   "id": 3,
   "ja": "「目的地に到着したから\n　急停車しただけだ」{01}「俺が整備したこの列車に\n　不備があるわけないだろ」",
-  "en": "\"We reached our destination,\n so we just made a sudden stop\"{01}\"There ain't nothin' wrong\n with this train, I maintain it\""
+  "en": "\"We reached our destination,\n so we just made a sudden stop.\"{01}\"There ain't nothin' wrong\n with this train, I maintain it.\""
  },
  {
   "id": 4,
   "ja": "「作戦会議をやるんだろ？\n　早く行ったほうがいいぜ」{01}「それにしても……無傷とは{09:60}\n　……運がいいな、あんた」",
-  "en": "\"You're havin' a strategy meeting, right?\n Better get goin'\"{01}\"Still... not a scratch on ya{09:60}\n ...you're a lucky one, pal\""
+  "en": "\"You're havin' a strategy meeting, right?\n Better get goin'\"{01}\"Still... not a scratch on ya{09:60}\n ...you're a lucky one, pal.\""
  },
  {
   "id": 5,
   "ja": "「ぐー……\n　……ぐがー」",
-  "en": "\"Zzz...\n ...zzgahh\""
+  "en": "\"Zzz...\n ...zzgahh.\""
  },
  {
   "id": 6,
   "ja": "「大統領のダミー人形は\n　この俺が作ったんだぜ」{01}「近づくと音声を発する！\n　これなら、護衛をだますのは簡単だろ？」",
-  "en": "\"The dummy President doll,\n I'm the one who built it\"{01}\"It talks when you get close!\n That'll fool the guards easy, right?\""
+  "en": "\"The dummy President doll,\n I'm the one who built it.\"{01}\"It talks when you get close!\n That'll fool the guards easy, right?\""
  },
  {
   "id": 7,
   "ja": "「正式には、大統領のダミー人形に\n　新聞を持たせて座らせる予定だ」{01}「そうすれば、前から見ても大丈夫。\n　大統領を覗き込む……{09:50}\n　そんな無礼な護衛はいないからな」",
-  "en": "\"Properly, the plan is to sit the dummy\n President doll with a newspaper\"{01}\"That way, it's fine even from the front.\n There's no guard rude enough...{09:50}\n to peek in at the President\""
+  "en": "\"Properly, the plan is to sit the dummy\n President doll with a newspaper.\"{01}\"That way, it's fine even from the front.\n There's no guard rude enough...{09:50}\n to peek in at the President.\""
  },
  {
   "id": 8,
@@ -47,17 +47,17 @@
  {
   "id": 9,
   "ja": "「その人形、良く出来てるだろ？\n　ダミーの大統領車両に乗せても\n　そいつなら、誰も気付かないはずさ」",
-  "en": "\"That doll's well made, ain't it?\n Put it in the dummy President car,\n and nobody'd ever notice\""
+  "en": "\"That doll's well made, ain't it?\n Put it in the dummy President car,\n and nobody'd ever notice.\""
  },
  {
   "id": 10,
   "ja": "「会議室のホワイトボードに\n　切り抜き張ってあったの見たかい？」{01}「『月刊暗黒政治経済』……って\n　デリング大統領の特集してた雑誌なんだ」{01}「あれ、書いてた人さ……最終号完成の時に\n　俺の目の前で、連行されたんだ」{01}「本当のこと書いて、収容所行きなんて\n　絶対、間違ってるよ……そうだろ？」",
-  "en": "\"Did you see the clippings stuck\n on the whiteboard in the meeting room?\"{01}\"'Dark PolEcon Monthly'... a magazine\n that ran a special on President Deling\"{01}\"The guy who wrote it... once the final issue\n was done, got hauled off in front of me\"{01}\"Writin' the truth gets you sent to prison?\n That's just plain wrong... ain't it?\""
+  "en": "\"Did you see the clippings stuck\n on the whiteboard in the meeting room?\"{01}\"'Dark PolEcon Monthly'... a magazine\n that ran a special on President Deling.\"{01}\"The guy who wrote it... once the final issue\n was done, got hauled off in front of me.\"{01}\"Writin' the truth gets you sent to prison?\n That's just plain wrong... ain't it?\""
  },
  {
   "id": 11,
   "ja": "「収容所行きになるのは、普通は\n　働き盛りの男だけだと思うだろ？」{01}「でも、デリングの場合は、女、子供、老人……\n　誰かれ問わず、反抗する者なら即座に収容なんだ」{01}「一時期盛んだったレジスタンスの行動も\n　今じゃ、水面下のものがほとんどなのは、そのせいさ」",
-  "en": "\"You'd think the ones sent to prison\n would usually be men in their prime, right?\"{01}\"But with Deling, women, kids, old folks...\n anyone who resists is jailed on the spot\"{01}\"That's why the resistance, once so active,\n is now mostly workin' under the surface\""
+  "en": "\"You'd think the ones sent to prison\n would usually be men in their prime, right?\"{01}\"But with Deling, women, kids, old folks...\n anyone who resists is jailed on the spot.\"{01}\"That's why the resistance, once so active,\n is now mostly workin' under the surface.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「この『森のフクロウ』を作ったのは\n　ワッツとゾーンの親父さん、２人なんだ」",
-  "en": "\"The ones who started the 'Forest Owls'\n were Watts's and Zone's dads, the two of 'em\""
+  "en": "\"The ones who started the 'Forest Owls'\n were Watts' and Zone's dads, the two of 'em.\""
  },
  {
   "id": 14,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "「１８年前……ティンバー制圧の前日に\n　最後の激しいレジスタンス狩りがあった」{01}「親父さんら２人は、街のみんなを守るために\n　自ら進んで……盾になって死んでいった」{01}「見せしめと言って……ガルバディア兵たちは\n　２人に向かって、銃を乱射したんだ……」",
-  "en": "\"18 years ago... the day before Timber fell,\n there was one last brutal resistance hunt\"{01}\"Their two dads, to protect everyone in town,\n stepped up on their own... as shields, and died\"{01}\"Callin' it an example... the Galbadian soldiers\n sprayed the two of 'em with gunfire...\""
+  "en": "\"18 years ago... the day before Timber fell,\n there was one last brutal resistance hunt.\"{01}\"Their two dads, to protect everyone in town,\n volunteered... as shields, and died.\"{01}\"Callin' it an example... the Galbadian soldiers\n sprayed the two of 'em with gunfire...\""
  },
  {
   "id": 16,
   "ja": "「親父さんが虫けらみたいに死んでいくのを\n　他の奴らは、みんな目を背けてた……」{01}「けど、ワッツとゾーンは見てた……{09:50}\n　ずっと、見てたんだ……」{01}「そんな２人をボロぞうきんを見るみたいな目で\n　見下してやがったのが……デリングだ」{01}「大統領になったばかりで\n　自分の力を見せつけるためだけに……」{01}「兵士の銃を取り上げ、親父さんらの屍に\n　必要もないトドメをさした……」{01}「その日に、２人は『森のフクロウ』の\n　後を継ぐことに決めたって言ってた」{01}「オレも、その決意を聞いて\n　一緒にやって行こうって思ったんだ」",
-  "en": "\"While their dads died like bugs,\n everyone else looked away...\"{01}\"But Watts and Zone watched...{09:50}\n they watched the whole time...\"{01}\"And lookin' down on the two of 'em\n like they were filthy rags... was Deling\"{01}\"He'd just become President,\n and only to show off his power...\"{01}\"he grabbed a soldier's gun and finished off\n their dads' corpses, for no reason at all...\"{01}\"That day, the two of 'em said they decided\n to carry on the 'Forest Owls'\"{01}\"When I heard their resolve,\n I figured I'd go along with 'em\""
+  "en": "\"While their dads died like bugs,\n everyone else looked away...\"{01}\"But Watts and Zone watched...{09:50}\n they watched the whole time...\"{01}\"And lookin' down on the two of 'em\n like they were filthy rags... was Deling.\"{01}\"He'd just become President,\n and only to show off his power...\"{01}\"he grabbed a soldier's gun and finished off\n their dads' corpses, for no reason at all...\"{01}\"That day, the two of 'em said they decided\n to carry on the 'Forest Owls'\"{01}\"When I heard their resolve,\n I figured I'd go along with 'em.\""
  },
  {
   "id": 17,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "「普段は、ゾーンもワッツもオレたちも\n　ちゃらちゃらしてるけど……」{01}「心の底には、そういう思いがあるわけよ。\n　だから、まぁ、長い目で見てやってよ」{01}「なんだかんだ言っても『やるときゃやる』\n　それが『森のフクロウ』のモットーだからな」{01}「……とはいえ、いつまでたっても\n　２人の親父さんの足下にもおよばねぇけどな……」",
-  "en": "\"Usually Zone and Watts and the rest of us\n are all goofin' around, but...\"{01}\"deep in our hearts, that's how we feel.\n So, well, give us some time, will ya\"{01}\"Say what you will, 'When it counts, we deliver'\n that's the 'Forest Owls' motto\"{01}\"...Though no matter how long it takes, we'll\n never measure up to those two dads...\""
+  "en": "\"Usually Zone and Watts and the rest of us\n are all goofin' around, but...\"{01}\"deep in our hearts, that's how we feel.\n So, well, give us some time, will ya.\"{01}\"Say what you will, 'When it counts, we deliver'\n that's the 'Forest Owls' motto.\"{01}\"...Though no matter how long it takes, we'll\n never measure up to those two dads...\""
  },
  {
   "id": 19,
   "ja": "「そっか……まぁ、あんたたちにしてみれば\n　タダの仕事相手……だよな」{01}「でも、なんで『森のフクロウ』\n　……って言うのかは、オレも知らないな」",
-  "en": "\"I see... well, to you guys\n we're just a client... right\"{01}\"But why they call it 'Forest Owls'...\n even I don't know that\""
+  "en": "\"I see... well, to you guys\n we're just a client... right.\"{01}\"But why they call it 'Forest Owls'...\n even I don't know that.\""
  },
  {
   "id": 20,
@@ -112,6 +112,6 @@
  {
   "id": 22,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

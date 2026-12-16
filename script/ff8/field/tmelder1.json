@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "長老のおつき\n「長老に話しかけん方がいいす。\n　あの目は『語る死すもーど』すよ」",
-  "en": "Elder's Attendant\n\"Better not talk to the Elder, yup.\n Those eyes are in 'cath-arsis mode', yup\""
+  "en": "Elder's Attendant\n\"Better not talk to the Elder, yup.\n Those eyes are in 'cath-arsis mode', yup.\""
  },
  {
   "id": 1,
   "ja": "長老のおつき\n「それにしても、見た目もーちっと\n　かっこよくなんないもんすかねえ。\n　背が伸びるのが、せめてもの救いすかねえ」",
-  "en": "Elder's Attendant\n\"Still, can't he look a li'l\n cooler or somethin'.\n Gettin' taller's the one saving grace, yup\""
+  "en": "Elder's Attendant\n\"Still, can't he look a li'l\n cooler or somethin'.\n Gettin' taller's the one saving grace, yup.\""
  },
  {
   "id": 2,
@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "長老\n「世界の流れの中にいるあなた方と、外れている我ら」",
-  "en": "Elder\n\"You, within the world's flow; we, outside it\""
+  "en": "Elder\n\"You, within the world's flow; we, outside it.\""
  },
  {
   "id": 4,
   "ja": "長老\n「空間に限定されないあなた方と、限定している我ら」",
-  "en": "Elder\n\"You, unbound by space; we, bound by it\""
+  "en": "Elder\n\"You, unbound by space; we, bound by it.\""
  },
  {
   "id": 5,
   "ja": "長老\n「外から降りかかりし宿命に対じするあなた方と\n　内からわき出でたる宿命に対じする我ら」",
-  "en": "Elder\n\"You who face a fate that befalls from without,\n and we who face a fate that wells from within\""
+  "en": "Elder\n\"You who face a fate that befalls from without,\n and we who face a fate that wells from within.\""
  },
  {
   "id": 6,
   "ja": "長老\n「対極にいる我らがこうして出会い分かり合えたのも\n　互いに『心』を持つという唯一にして絶対の\n　共通点があったからと……信じて止みません」",
-  "en": "Elder\n\"We, opposites, could meet and understand\n each other because we share one absolute\n common bond: a 'heart'... so I firmly believe\""
+  "en": "Elder\n\"We, opposites, could meet and understand\n each other because we share one absolute\n common bond: a 'heart'... so I firmly believe.\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "長老\n「小賢しくも物でつろうと考えておりました……\n　これはもう必要ないですな。かわりにお受け取り下さい」",
-  "en": "Elder\n\"I had cheekily thought to lure him with goods...\n No need for it now. Please take it instead\""
+  "en": "Elder\n\"I had cheekily thought to lure him with goods...\n No need for it now. Please take it instead.\""
  },
  {
   "id": 12,
@@ -67,17 +67,17 @@
  {
   "id": 13,
   "ja": "長老\n「彼がその様子では、完成にはもう一人\n　必要かもしれないですね」",
-  "en": "Elder\n\"If he's like that, finishing it\n may need one more person\""
+  "en": "Elder\n\"If he's like that, finishing it\n may need one more person.\""
  },
  {
   "id": 14,
   "ja": "長老\n「私だって彼を自由にさせてあげたい。\n　私も、そうでしたから……\n　しかし、私にも義務があるのです」",
-  "en": "Elder\n\"I too would like to set him free.\n For I was the same...\n But I too have duties\""
+  "en": "Elder\n\"I too would like to set him free.\n For I was the same...\n But I too have duties.\""
  },
  {
   "id": 15,
   "ja": "長老\n「私がどうにかできるものなら、何とかしますが……\n　こと作業の話になると『長老』も何もありませんから」",
-  "en": "Elder\n\"If I could fix it myself, I would...\n but in the work, 'Elder' means nothing\""
+  "en": "Elder\n\"If I could fix it myself, I would...\n but in the work, 'Elder' means nothing.\""
  },
  {
   "id": 16,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "長老\n「大きな流れを自らの欲で逆らう者は誰もいません\n　それは愚かにも見えるでしょうが……曲げられません」",
-  "en": "Elder\n\"None of us defies the great flow out of greed.\n It may seem foolish... but we won't bend\""
+  "en": "Elder\n\"None of us defies the great flow out of greed.\n It may seem foolish... but we won't bend.\""
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "長老\n「そうですか……始めましたか\n　近いうちに完成するはずです」",
-  "en": "Elder\n\"I see... so it has begun.\n It should be finished soon\""
+  "en": "Elder\n\"I see... so it has begun.\n It should be finished soon.\""
  },
  {
   "id": 23,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "長老\n「早くこの辺境の村を出て共に闘いたいのですよ\n　敬愛の気持ちが強過ぎて焦っているのです」",
-  "en": "Elder\n\"He wants to leave this village and fight too.\n His admiration is so strong he's impatient\""
+  "en": "Elder\n\"He wants to leave this village and fight too.\n His admiration is so strong he's impatient.\""
  },
  {
   "id": 27,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "長老\n「『長老』か『その他』になるかは決まっていません。\n　ただ私が言うのも変ですが、才覚ある者が成っています」",
-  "en": "Elder\n\"Who becomes 'Elder' or 'Other' isn't fixed.\n Odd for me to say, but the gifted become them\""
+  "en": "Elder\n\"Who becomes 'Elder' or 'Other' isn't fixed.\n Odd for me to say, but the able become them.\""
  },
  {
   "id": 29,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "長老\n「もしそうなったら……皮肉な話です」",
-  "en": "Elder\n\"If so... how ironic\""
+  "en": "Elder\n\"If so... how ironic.\""
  },
  {
   "id": 31,
@@ -162,37 +162,37 @@
  {
   "id": 32,
   "ja": "長老\n「工房に行かれましたか……\n　その御様子だと真面目にやってないようですね」",
-  "en": "Elder\n\"You went to the workshop...\n From your look, he isn't taking it seriously\""
+  "en": "Elder\n\"You went to the workshop...\n From your look, he isn't taking it seriously.\""
  },
  {
   "id": 33,
   "ja": "長老\n「……外にいるムンバに声をかけてみてください\n　彼の力を借りましょう」",
-  "en": "Elder\n\"...Try calling the Moomba outside.\n Let's borrow his strength\""
+  "en": "Elder\n\"...Try calling the Moomba outside.\n Let's borrow his strength.\""
  },
  {
   "id": 34,
   "ja": "長老\n「私の付き人がラグナ像建造の\n　手伝いに取り掛かりました」",
-  "en": "Elder\n\"My attendant has set to work\n helping build the Laguna statue\""
+  "en": "Elder\n\"My attendant has set to work\n helping build the Laguna statue.\""
  },
  {
   "id": 35,
   "ja": "長老\n「彼はあれでもなかなかのもので……\n　お時間あれば、是非見てやってください」",
-  "en": "Elder\n\"He's quite capable, for all that...\n If you have time, do go see him\""
+  "en": "Elder\n\"He's quite capable, for all that...\n If you have time, do go see him.\""
  },
  {
   "id": 36,
   "ja": "長老のおつき\n「うへ～～像なんか作りたくないす」",
-  "en": "Elder's Attendant\n\"Ughhh~~ I don't wanna make no statue, yup\""
+  "en": "Elder's Attendant\n\"Ughhh~~ I don't wanna make no statue, yup.\""
  },
  {
   "id": 37,
   "ja": "長老\n「ここに来られたという事は\n　ラグナ殿を知っておられる方ですな」",
-  "en": "Elder\n\"That you came here means\n you are one who knows Sir Laguna\""
+  "en": "Elder\n\"That you came here means\n you are one who knows Sir Laguna.\""
  },
  {
   "id": 38,
   "ja": "長老\n「良く来られました……\n　ラグナ殿について少しお話しましょう」",
-  "en": "Elder\n\"Welcome...\n Let me tell you a little about Sir Laguna\""
+  "en": "Elder\n\"Welcome...\n Let me tell you a little about Sir Laguna.\""
  },
  {
   "id": 39,
@@ -202,12 +202,12 @@
  {
   "id": 40,
   "ja": "長老\n「エスタ兵に誘拐されたエルオーネという女の子を\n　取り返しに行く途中だと言っていました」",
-  "en": "Elder\n\"He said he was on his way to take back a girl\n named Ellone, kidnapped by Esta soldiers\""
+  "en": "Elder\n\"He said he was on his way to take back a girl\n named Ellone, kidnapped by Esta soldiers.\""
  },
  {
   "id": 41,
   "ja": "長老\n「ラグナ殿は身体が治るまでの短い間ここにいました。\n　やはり退屈だったようで……\n　彼はムンバに言葉を教えようとしていました」",
-  "en": "Elder\n\"Sir Laguna stayed only briefly, till he healed.\n He seemed bored, as you'd expect...\n He was trying to teach the Moomba words\""
+  "en": "Elder\n\"Sir Laguna stayed only briefly, till he healed.\n He seemed bored, as you'd expect...\n He was trying to teach the Moomba words.\""
  },
  {
   "id": 42,
@@ -222,12 +222,12 @@
  {
   "id": 44,
   "ja": "長老\n「思うに、ムンバたちに言葉は必要ないものなのです。\n　なぜなら、生きるために本当に大切なことは\n　言葉などなくても伝えられますから」",
-  "en": "Elder\n\"I believe the Moomba have no need for words.\n For what truly matters for living\n can be conveyed without words\""
+  "en": "Elder\n\"I believe the Moomba have no need for words.\n For what truly matters for living\n can be conveyed without words.\""
  },
  {
   "id": 45,
   "ja": "長老\n「これは……\n　もしかしたら我々にも言えることかもしれません」",
-  "en": "Elder\n\"This...\n may be true for us as well\""
+  "en": "Elder\n\"This...\n may be true for us as well.\""
  },
  {
   "id": 46,
@@ -237,12 +237,12 @@
  {
   "id": 47,
   "ja": "長老\n「でも、私には……いや我々は、彼が旅立たずに\n　いられなかった理由が痛いほどよくわかりました」",
-  "en": "Elder\n\"But I... no, we understood painfully well\n why he could not help but set out\""
+  "en": "Elder\n\"But I... no, we understood painfully well\n why he could not help but set out.\""
  },
  {
   "id": 48,
   "ja": "長老\n「エルオーネと彼の大切なおともだちのことを考えている\n　彼の目が、我々に何かを語りかけていたからです」",
-  "en": "Elder\n\"For his eyes, as he thought of Ellone\n and his dear friends, were speaking to us\""
+  "en": "Elder\n\"For his eyes, as he thought of Ellone\n and his dear friends, were speaking to us.\""
  },
  {
   "id": 49,
@@ -262,37 +262,37 @@
  {
   "id": 52,
   "ja": "長老\n「ラグナ殿は強いエネルギーを発しているように見えました。\n　人を引き付ける『何か』です」",
-  "en": "Elder\n\"Sir Laguna seemed to give off a strong energy.\n A 'something' that draws people in\""
+  "en": "Elder\n\"Sir Laguna seemed to give off a strong energy.\n A 'something' that draws people in.\""
  },
  {
   "id": 53,
   "ja": "長老\n「それが『何』なのか、全くわかりません。\n　だからこそ、ラグナ像をつくってみようと思ったのです」",
-  "en": "Elder\n\"What that 'something' is, I have no idea.\n That is exactly why we tried making a statue\""
+  "en": "Elder\n\"What that 'something' is, I have no idea.\n That is exactly why we tried making a statue.\""
  },
  {
   "id": 54,
   "ja": "長老\n「そのうち、ラグナ殿が我々を引きつける理由が\n　見えてくるような気がするから……ですか」",
-  "en": "Elder\n\"Because we feel that in time, the reason he\n draws us in will come into view... you see\""
+  "en": "Elder\n\"Because we feel that in time, the reason he\n draws us in will come into view... you see.\""
  },
  {
   "id": 55,
   "ja": "（あのラグナが……\n　俺からは話をしない方が良さそうだな）",
-  "en": "(That Laguna...\n Better if I don't bring it up)"
+  "en": "(That Laguna...\n Better if I don't bring it up.)"
  },
  {
   "id": 56,
   "ja": "長老のおつき\n「ようこそ、おめおめ来られました」",
-  "en": "Elder's Attendant\n\"Welcome, how shamelessly you came\""
+  "en": "Elder's Attendant\n\"Welcome, how shamelessly you came.\""
  },
  {
   "id": 57,
   "ja": "長老のおつき\n「私は長老の付き人す。どうかよろしく」",
-  "en": "Elder's Attendant\n\"I'm the Elder's attendant, yup. Pleased\""
+  "en": "Elder's Attendant\n\"I'm the Elder's attendant, yup. Pleased.\""
  },
  {
   "id": 58,
   "ja": "長老のおつき\n「『ただ飯食うな』って事だな」",
-  "en": "Elder's Attendant\n\"Meanin' 'no freeloadin'', huh\""
+  "en": "Elder's Attendant\n\"Meanin' 'no freeloadin'', huh?\""
  },
  {
   "id": 59,
@@ -302,42 +302,42 @@
  {
   "id": 60,
   "ja": "長老\n「身をわきまえなさい」",
-  "en": "Elder\n\"Know your place\""
+  "en": "Elder\n\"Know your place.\""
  },
  {
   "id": 61,
   "ja": "長老\n「何とも狭い所できゅうくつな話を……\n　もうしわけありません」",
-  "en": "Elder\n\"Such a cramped place and stuffy talk...\n my apologies\""
+  "en": "Elder\n\"Such a cramped place and stuffy talk...\n my apologies.\""
  },
  {
   "id": 62,
   "ja": "長老\n「すぐにとは申しませんが、\n　やって頂けるなら早いうちにお願いします」",
-  "en": "Elder\n\"I won't say right away,\n but if you'll do it, the sooner the better\""
+  "en": "Elder\n\"I won't say right away,\n but if you'll do it, the sooner the better.\""
  },
  {
   "id": 63,
   "ja": "長老\n「お手伝い、はじめて頂けましたか……\n　よろしくお願いいたします」",
-  "en": "Elder\n\"You've begun helping...\n We are much obliged\""
+  "en": "Elder\n\"You've begun helping...\n We are much obliged.\""
  },
  {
   "id": 64,
   "ja": "長老のおつき\n「長老より贈り物贈呈す」",
-  "en": "Elder's Attendant\n\"Presentin' a gift from the Elder, yup\""
+  "en": "Elder's Attendant\n\"Presentin' a gift from the Elder, yup.\""
  },
  {
   "id": 65,
   "ja": "長老\n「我々、シュミ族のために尽力をつくして頂き\n　その感謝の意を込めてお贈りします」",
-  "en": "Elder\n\"For all your efforts for us, the Shumi tribe,\n we present this with our gratitude\""
+  "en": "Elder\n\"For all your efforts for us, the Shumi tribe,\n we present this with our gratitude.\""
  },
  {
   "id": 66,
   "ja": "長老\n「いつでも　お立ち寄り下さい」",
-  "en": "Elder\n\"Drop by  anytime\""
+  "en": "Elder\n\"Drop by  anytime.\""
  },
  {
   "id": 67,
   "ja": "長老のおつき\n「とっととお帰りください」",
-  "en": "Elder's Attendant\n\"Kindly get lost already\""
+  "en": "Elder's Attendant\n\"Kindly get lost already.\""
  },
  {
   "id": 68,
@@ -362,7 +362,7 @@
  {
   "id": 72,
   "ja": "{03:34}\n「何もないみたい……ね」",
-  "en": "{03:34}\n\"Looks like... there's nothing\""
+  "en": "{03:34}\n\"Looks like... there's nothing.\""
  },
  {
   "id": 73,
@@ -382,7 +382,7 @@
  {
   "id": 76,
   "ja": "長老のおつき\n「長老……よく見えないす」",
-  "en": "Elder's Attendant\n\"Elder... they can't see so good, yup\""
+  "en": "Elder's Attendant\n\"Elder... they can't see so good, yup.\""
  },
  {
   "id": 77,
@@ -402,17 +402,17 @@
  {
   "id": 80,
   "ja": "長老のおつき\n「？もちろん？\n　手のひらの謁見を許された事す」",
-  "en": "Elder's Attendant\n\"?Of course?\n Bein' granted an audience with the palm, yup\""
+  "en": "Elder's Attendant\n\"?Of course?\n Bein' granted an audience with the palm, yup.\""
  },
  {
   "id": 81,
   "ja": "長老のおつき\n「この偉大なる手にて石を掘り当て\n　この偉大なる手にて物を創り出し\n　この偉大なる手にて長老になったのす」",
-  "en": "Elder's Attendant\n\"With this great hand he dug up stone,\n with this great hand he created things,\n with this great hand he became Elder, yup\""
+  "en": "Elder's Attendant\n\"With this great hand he dug up stone,\n with this great hand he created things,\n with this great hand he became Elder, yup.\""
  },
  {
   "id": 82,
   "ja": "長老のおつき\n「以上、シュミ族よりの贈り物でした。\n　また近くに来た時は　お立ち寄り下さい」",
-  "en": "Elder's Attendant\n\"That concludes the gift from the Shumi tribe.\n When you're nearby again,  drop by\""
+  "en": "Elder's Attendant\n\"That concludes the gift from the Shumi tribe.\n When you're nearby again,  drop by.\""
  },
  {
   "id": 83,
@@ -427,12 +427,12 @@
  {
   "id": 85,
   "ja": "「はいどうぞ」",
-  "en": "\"Here you go\""
+  "en": "\"Here you go.\""
  },
  {
   "id": 86,
   "ja": "長老\n「お待ちくだされ」",
-  "en": "Elder\n\"Wait a moment\""
+  "en": "Elder\n\"Wait a moment.\""
  },
  {
   "id": 87,
@@ -442,12 +442,12 @@
  {
   "id": 88,
   "ja": "長老\n「我々シュミ族は何もしない者には\n　何も与えない風習になっております」",
-  "en": "Elder\n\"We Shumi have a custom of giving\n nothing to those who do nothing\""
+  "en": "Elder\n\"We Shumi have a custom of giving\n nothing to those who do nothing.\""
  },
  {
   "id": 89,
   "ja": "長老\n「『工房』にいる者の手伝いをして頂いたら\n　お贈りする事にしましょう」",
-  "en": "Elder\n\"Help the one in the 'workshop',\n and then we shall give it to you\""
+  "en": "Elder\n\"Help the one in the 'workshop',\n and then we shall give it to you.\""
  },
  {
   "id": 90,
@@ -457,32 +457,32 @@
  {
   "id": 91,
   "ja": "長老\n「ラグナ像の置いてある作業場です。\n　我々はあの像をそろそろ完成させたいのです」",
-  "en": "Elder\n\"The workplace with the Laguna statue.\n We'd like to finish that statue soon\""
+  "en": "Elder\n\"The workplace with the Laguna statue.\n We'd like to finish that statue soon.\""
  },
  {
   "id": 92,
   "ja": "長老\n「あなた方はすでに同志。\n　この村を好きに使ってください」",
-  "en": "Elder\n\"You are already our comrades.\n Use this village as you please\""
+  "en": "Elder\n\"You are already our comrades.\n Use this village as you please.\""
  },
  {
   "id": 93,
   "ja": "長老のおつき\n「ありゃあ\n　ばれてるじゃないですか」",
-  "en": "Elder's Attendant\n\"Uh-oh,\n they saw right through it\""
+  "en": "Elder's Attendant\n\"Uh-oh,\n they saw right through it.\""
  },
  {
   "id": 94,
   "ja": "長老\n「それはそうであろう」",
-  "en": "Elder\n\"Well, naturally\""
+  "en": "Elder\n\"Well, naturally.\""
  },
  {
   "id": 95,
   "ja": "長老\n「驚嘆すべき鋭き眼差しと\n　我らのおよばぬ宿命を持つ御方たちなのだ。\n　それくらい不思議ではない」",
-  "en": "Elder\n\"These are people of astonishingly keen eyes\n and a destiny beyond our reach.\n That much is no surprise\""
+  "en": "Elder\n\"These are people of astonishingly keen eyes\n and a destiny beyond our reach.\n That much is no surprise.\""
  },
  {
   "id": 96,
   "ja": "長老のおつき\n「なあんだ。\n　だったら{06:22}『ほれ』{06:27}ってわたしゃーいいのに\n　めんどくさい」",
-  "en": "Elder's Attendant\n\"Aw, shucks.\n Then I coulda just gone {06:22}'here'{06:27},\n what a hassle\""
+  "en": "Elder's Attendant\n\"Aw, shucks.\n Then I coulda just gone {06:22}'here'{06:27},\n what a hassle.\""
  },
  {
   "id": 97,
@@ -492,12 +492,12 @@
  {
   "id": 98,
   "ja": "長老のおつき\n「ふーん。\n　なんか負け惜しみくさいっすね」",
-  "en": "Elder's Attendant\n\"Huh.\n Smells kinda like sour grapes, yup\""
+  "en": "Elder's Attendant\n\"Huh.\n Smells kinda like sour grapes, yup.\""
  },
  {
   "id": 99,
   "ja": "長老\n「……長老命令だ」",
-  "en": "Elder\n\"...Elder's orders\""
+  "en": "Elder\n\"...Elder's orders.\""
  },
  {
   "id": 100,
@@ -507,17 +507,17 @@
  {
   "id": 101,
   "ja": "長老\n「ラグナ像　完成まで{06:2A}不眠不休{06:27}のお手伝い」",
-  "en": "Elder\n\"Statue: help {06:2A}without sleep or rest{06:27} till done\""
+  "en": "Elder\n\"Statue: help {06:2A}without sleep or rest{06:27} till done.\""
  },
  {
   "id": 102,
   "ja": "長老のおつき\n「えええええ」",
-  "en": "Elder's Attendant\n\"Whaaaaat\""
+  "en": "Elder's Attendant\n\"Whaaaaat.\""
  },
  {
   "id": 103,
   "ja": "長老のおつき\n「いや、聞いてくださいよ、ちょうろー」",
-  "en": "Elder's Attendant\n\"No, hear me out, Elderrr\""
+  "en": "Elder's Attendant\n\"No, hear me out, Elderrr.\""
  },
  {
   "id": 104,
@@ -527,12 +527,12 @@
  {
   "id": 105,
   "ja": "長老のおつき\n「でしょね」",
-  "en": "Elder's Attendant\n\"Figured\""
+  "en": "Elder's Attendant\n\"Figured.\""
  },
  {
   "id": 106,
   "ja": "長老のおつき\n「うえええええええ」",
-  "en": "Elder's Attendant\n\"Waaaaaaaah\""
+  "en": "Elder's Attendant\n\"Waaaaaaaah.\""
  },
  {
   "id": 107,
@@ -542,87 +542,87 @@
  {
   "id": 108,
   "ja": "「カードゲームか……めがないんだよね」\nはい\nいいえ",
-  "en": "\"Card games... I'm crazy for 'em\"\nYes\nNo"
+  "en": "\"Card games... I'm crazy for 'em.\"\nYes\nNo"
  },
  {
   "id": 109,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことバラムのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Balamb's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Balamb's\n and play a game.\""
  },
  {
   "id": 110,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Galbadia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Galbadia's\n and play a game.\""
  },
  {
   "id": 111,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことトラビアのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Trabia's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Trabia's\n and play a game.\""
  },
  {
   "id": 112,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことセントラのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Centra's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Centra's\n and play a game.\""
  },
  {
   "id": 113,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことドールのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Dollet's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Dollet's\n and play a game.\""
  },
  {
   "id": 114,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and F.H.'s\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and F.H.'s\n and play a game.\""
  },
  {
   "id": 115,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Space's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Space's\n and play a game.\""
  },
  {
   "id": 116,
   "ja": "「このエリアにはないルールを\n　知っているみたいすね。\n　こことエスタのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Esta's\n and play a game\""
+  "en": "\"Looks like you know rules\n not from this area, yup.\n Wanna mix the rules here and Esta's\n and play a game.\""
  },
  {
   "id": 117,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことバラムのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Balamb's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Balamb's\n and play a game?\""
  },
  {
   "id": 118,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことガルバディアのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Galbadia's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Galbadia's\n and play a game?\""
  },
  {
   "id": 119,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことトラビアのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Trabia's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Trabia's\n and play a game?\""
  },
  {
   "id": 120,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことセントラのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Centra's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Centra's\n and play a game?\""
  },
  {
   "id": 121,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことドールのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Dollet's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Dollet's\n and play a game?\""
  },
  {
   "id": 122,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and F.H.'s\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and F.H.'s\n and play a game?\""
  },
  {
   "id": 123,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　ここと宇宙のルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Space's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Shall we mix the rules here and Space's\n and play a game?\""
  },
  {
   "id": 124,
   "ja": "「このエリアにはないルールを\n　知っているみたいですな。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"It seems you know rules\n not from this area.\n Let us mix the rules here and Esta's\n and play a game\""
+  "en": "\"It seems you know rules\n not from this area.\n Let us mix the rules here and Esta's\n and play a game.\""
  },
  {
   "id": 125,

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「ふん」",
-  "en": "\"Hmph\""
+  "en": "\"Hmph.\""
  },
  {
   "id": 1,
@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "「なにか用かい？\n　若い旅人さんよ」",
-  "en": "\"Need something?\n Young traveler\""
+  "en": "\"Need something?\n Young traveler.\""
  },
  {
   "id": 3,
   "ja": "「俺たちは、この村に雇われた傭兵だ。\n　甘く見てると痛い目にあうぜ」",
-  "en": "\"We're mercenaries hired by this village.\n Take us lightly and you'll get hurt\""
+  "en": "\"We're mercenaries hired by this village.\n Take us lightly and you'll get hurt.\""
  },
  {
   "id": 4,
   "ja": "「なんてったって、俺たちは\n　あのガーデンの卒業生なんだからな」",
-  "en": "\"After all, we're graduates\n of the Garden\""
+  "en": "\"After all, we're graduates\n of the Garden.\""
  },
  {
   "id": 5,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "「じゃ、俺たちの後輩ってわけか。\n　せいぜい頑張りたまえ。　はっはっは」",
-  "en": "\"Then you're our juniors, eh.\n Do your best.  Ha ha ha\""
+  "en": "\"Then you're our juniors, eh.\n Do your best.  Ha ha ha.\""
  },
  {
   "id": 8,
   "ja": "「あ、あのさ……\n　あいつはああ言ってるけど\n　俺たち、実は卒業生ではないんだ」",
-  "en": "\"Uh, y'know...\n whatever he says,\n we're not actually graduates\""
+  "en": "\"Uh, y'know...\n whatever he says,\n we're not actually graduates.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「傭兵暮らしもいいもんだぜ。\n　飯つき風呂つき、払いも良いと来てる」",
-  "en": "\"The mercenary life ain't bad.\n Meals included, bath included, and good pay\""
+  "en": "\"The mercenary life ain't bad.\n Meals included, bath included, and good pay.\""
  },
  {
   "id": 12,
@@ -197,27 +197,27 @@
  {
   "id": 39,
   "ja": "「バラム」",
-  "en": "\"Balamb\""
+  "en": "\"Balamb.\""
  },
  {
   "id": 40,
   "ja": "「ガルバディア」",
-  "en": "\"Galbadia\""
+  "en": "\"Galbadia.\""
  },
  {
   "id": 41,
   "ja": "「トラビア」",
-  "en": "\"Trabia\""
+  "en": "\"Trabia.\""
  },
  {
   "id": 42,
   "ja": "「セントラ」",
-  "en": "\"Centra\""
+  "en": "\"Centra.\""
  },
  {
   "id": 43,
   "ja": "「ドール」",
-  "en": "\"Dollet\""
+  "en": "\"Dollet.\""
  },
  {
   "id": 44,
@@ -227,17 +227,17 @@
  {
   "id": 45,
   "ja": "「宇宙」",
-  "en": "\"Space\""
+  "en": "\"Space.\""
  },
  {
   "id": 46,
   "ja": "「エスタ」",
-  "en": "\"Esta\""
+  "en": "\"Esta.\""
  },
  {
   "id": 47,
   "ja": "「オプションルール無し」",
-  "en": "\"No optional rules\""
+  "en": "\"No optional rules.\""
  },
  {
   "id": 48,
@@ -252,41 +252,41 @@
  {
   "id": 50,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことバラムのルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Balamb rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Balamb rules with ours\n and play a game.\""
  },
  {
   "id": 51,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことガルバディアのルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Galbadia rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Galbadia rules with ours\n and play a game.\""
  },
  {
   "id": 52,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことトラビアのルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Trabia rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Trabia rules with ours\n and play a game.\""
  },
  {
   "id": 53,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことセントラのルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Centra rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Centra rules with ours\n and play a game.\""
  },
  {
   "id": 54,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことドールのルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Dollet rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Dollet rules with ours\n and play a game.\""
  },
  {
   "id": 55,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the F.H. rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the F.H. rules with ours\n and play a game.\""
  },
  {
   "id": 56,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　ここと宇宙のルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Space rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Space rules with ours\n and play a game.\""
  },
  {
   "id": 57,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことエスタのルールをまぜて\n　ゲームをやろう」",
-  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Esta rules with ours\n and play a game\""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Esta rules with ours\n and play a game.\""
  }
 ]

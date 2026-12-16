@@ -7,22 +7,22 @@
  {
   "id": 1,
   "ja": "キロス\n「間違いない」",
-  "en": "Kiros\n\"No doubt about it\""
+  "en": "Kiros\n\"No doubt about it.\""
  },
  {
   "id": 2,
   "ja": "ウォード\n「こないだみたいに全然違う場所\n　偵察すんのはかなわねえぜ」",
-  "en": "Ward\n\"Scoutin' some totally wrong spot\n like last time ain't my idea of fun\""
+  "en": "Ward\n\"Scoutin' some totally wrong spot\n like last time ain't my idea of fun.\""
  },
  {
   "id": 3,
   "ja": "ラグナ\n「わりぃ、間違った。\n　現場はここじゃねえ」",
-  "en": "Laguna\n\"Sorry, my mistake.\n This isn't the site\""
+  "en": "Laguna\n\"Sorry, my mistake.\n This isn't the site.\""
  },
  {
   "id": 4,
   "ja": "キロス\n「ここで正解だ。\n　行くぞ、隊長さん」",
-  "en": "Kiros\n\"This is the right place.\n Let's go, Mr. Captain\""
+  "en": "Kiros\n\"This is the right place.\n Let's go, Mr. Captain.\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ラグナ\n「地図、間違っちまった」",
-  "en": "Laguna\n\"I got the map wrong\""
+  "en": "Laguna\n\"I got the map wrong.\""
  },
  {
   "id": 7,
@@ -42,17 +42,17 @@
  {
   "id": 8,
   "ja": "ラグナ\n「気のせい、気のせい……と」",
-  "en": "Laguna\n\"My imagination, my imagination... there\""
+  "en": "Laguna\n\"My imagination, my imagination... there.\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「ちゃんと装備を確認したか？」{01}「じゃぁ、一応、仕事だしな。\n　ちぃーっとばかし、様子を見に行ってみっか」",
-  "en": "Laguna\n\"You check your gear properly?\"{01}\"Well, it's work, after all.\n Let's go take a teeny little look around\""
+  "en": "Laguna\n\"You check your gear properly?\"{01}\"Well, it's work, after all.\n Let's go take a teeny little look around.\""
  },
  {
   "id": 10,
   "ja": "ラグナ\n「やっぱ、イヤ～な予感がする！\n　こいつは……ぜ～ったい、何かある！」{01}「何にも無いところに、香りは立たねぇって\n　昔の人はいいこと言ったもんだ」",
-  "en": "Laguna\n\"Yep, I've got a ba~d feeling!\n There's... de~finitely something here!\"{01}\"'No fragrance rises where there's nothing,'\n the old folks sure said it right\""
+  "en": "Laguna\n\"Yep, I've got a ba~d feeling!\n There's... de~finitely something here!\"{01}\"'No fragrance rises where there's nothing,'\n the old folks sure said it right.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ウォード\n「最後の１文字だけ合ってるな」",
-  "en": "Ward\n\"Only the last letter's right\""
+  "en": "Ward\n\"Only the last letter's right.\""
  },
  {
   "id": 13,
@@ -72,6 +72,6 @@
  {
   "id": 14,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

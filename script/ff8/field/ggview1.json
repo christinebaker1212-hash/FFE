@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「あなたたちどこの生徒？\n　{0E:20}ガーデン生には\n　見えないけど」",
-  "en": "\"Where are you students from?\n You don't look like\n {0E:20} Garden students\""
+  "en": "\"Where are you students from?\n You don't look like\n {0E:20} Garden students.\""
  },
  {
   "id": 4,
@@ -197,52 +197,52 @@
  {
   "id": 39,
   "ja": "セルフィ\n「おそいね。命令」",
-  "en": "Selphie\n\"It's late, huh. The orders\""
+  "en": "Selphie\n\"It's late, huh. The orders.\""
  },
  {
   "id": 40,
   "ja": "キスティス\n「ここで待っていれば\n　マスターが命令を持ってきて\n　くれるはずよ」",
-  "en": "Quistis\n\"If we wait here,\n the Master should bring\n the orders to us\""
+  "en": "Quistis\n\"If we wait here,\n the Master should bring\n the orders to us.\""
  },
  {
   "id": 41,
   "ja": "ゼル\n「イライラさせるぜ」",
-  "en": "Zell\n\"This is buggin' me\""
+  "en": "Zell\n\"This is buggin' me.\""
  },
  {
   "id": 42,
   "ja": "{03:34}\n「あ！来たみたいね」",
-  "en": "{03:34}\n\"Oh!  Looks like they're here\""
+  "en": "{03:34}\n\"Oh!  Looks like they're here.\""
  },
  {
   "id": 43,
   "ja": "{03:34}\n「私もＳｅｅＤだってことにしてね。\n　いろいろ説明面倒だからさ」",
-  "en": "{03:34}\n\"Say I'm SeeD too, okay?\n Explaining everything's such a pain\""
+  "en": "{03:34}\n\"Say I'm SeeD too, okay?\n Explaining everything's such a pain.\""
  },
  {
   "id": 44,
   "ja": "ドドンナ\n「ごくろう」",
-  "en": "Dodonna\n\"Good work\""
+  "en": "Dodonna\n\"Good work.\""
  },
  {
   "id": 45,
   "ja": "ドドンナ\n「君たちに{0E:22}・ガーデンの\n　シド学園長から命令書が届いている」{01}「我々は規定に従い、命令書を\n　確認した」",
-  "en": "Dodonna\n\"Orders have arrived for you from\n Headmaster Cid of {0E:22} Garden\"{01}\"In accordance with regulations,\n we have reviewed the orders\""
+  "en": "Dodonna\n\"Orders have arrived for you from\n Headmaster Cid of {0E:22} Garden.\"{01}\"In accordance with regulations,\n we have reviewed the orders.\""
  },
  {
   "id": 46,
   "ja": "ドドンナ\n「検討の結果、我々は全面的に\n　シド学園長に協力するという結論に至った」{01}「実は我々も以前から同じ目的のために\n　作戦の準備を進めていたのだ」",
-  "en": "Dodonna\n\"After deliberation, we have concluded\n to cooperate fully with Headmaster Cid\"{01}\"In truth, we too had long been preparing\n an operation toward the same goal\""
+  "en": "Dodonna\n\"After deliberation, we have concluded\n to cooperate fully with Headmaster Cid.\"{01}\"In truth, we too had long been preparing\n an operation toward the same goal.\""
  },
  {
   "id": 47,
   "ja": "ドドンナ\n「この任務の重要さを理解してもらうために\n　現在の情勢を説明しておく」",
-  "en": "Dodonna\n\"So you grasp the importance of this mission,\n I will explain the current situation\""
+  "en": "Dodonna\n\"So you grasp the importance of this mission,\n I will explain the current situation.\""
  },
  {
   "id": 48,
   "ja": "ドドンナ\n「楽にしたまえ」",
-  "en": "Dodonna\n\"At ease\""
+  "en": "Dodonna\n\"At ease.\""
  },
  {
   "id": 49,
@@ -252,37 +252,37 @@
  {
   "id": 50,
   "ja": "ドドンナ\n「しかし、平和使節とは名ばかり。\n　行われるのは会談ではなく脅迫だ」",
-  "en": "Dodonna\n\"But peace ambassador in name only.\n What will take place is not talks, but threats\""
+  "en": "Dodonna\n\"But peace ambassador in name only.\n What will take place is not talks, but threats.\""
  },
  {
   "id": 51,
   "ja": "ドドンナ\n「魔女は人々に恐怖を与える存在だ。\n　よって、公平な話し合いなど不可能だ」{01}「{0E:20}は魔女がふりまく恐怖を使って\n　自分たちに有利な条件を他の国に\n　認めさせるつもりなのだ」",
-  "en": "Dodonna\n\"The Witch is a being who strikes fear in all.\n Thus, fair negotiation is impossible\"{01}\"{0E:20} intends to use the fear the Witch spreads\n to make other nations accept terms\n favorable to themselves\""
+  "en": "Dodonna\n\"The Witch is a being who strikes fear in all.\n Thus, fair negotiation is impossible.\"{01}\"{0E:20} intends to use the fear the Witch spreads\n to make other nations accept terms\n favorable to themselves.\""
  },
  {
   "id": 52,
   "ja": "ドドンナ\n「最終的には{0E:20}による\n　世界支配が目的なのは明白である」{01}「もちろん、我々や君たちのガーデンも\n　例外ではないだろう」",
-  "en": "Dodonna\n\"It is clear their ultimate goal\n is world domination by {0E:20}\"{01}\"Of course, we and your Garden\n will be no exception\""
+  "en": "Dodonna\n\"It is clear their ultimate goal\n is world domination by {0E:20}\"{01}\"Of course, we and your Garden\n will be no exception.\""
  },
  {
   "id": 53,
   "ja": "ドドンナ\n「事実、すでに魔女はこのガーデンを\n　本拠地にすると通達してきている」",
-  "en": "Dodonna\n\"In fact, the Witch has already notified us\n that she will make this Garden her base\""
+  "en": "Dodonna\n\"In fact, the Witch has already notified us\n that she will make this Garden her base.\""
  },
  {
   "id": 54,
   "ja": "ドドンナ\n「……我々に残された選択肢は\n　それほど多くはない」",
-  "en": "Dodonna\n\"...We are not left with\n very many options\""
+  "en": "Dodonna\n\"...We are not left with\n very many options.\""
  },
  {
   "id": 55,
   "ja": "ドドンナ\n「我々は君たちに\n　世界とガーデンの平和、そして未来を託す」",
-  "en": "Dodonna\n\"We entrust to you the peace\n and the future of the world and the Gardens\""
+  "en": "Dodonna\n\"We entrust to you the peace\n and the future of the world and the Gardens.\""
  },
  {
   "id": 56,
   "ja": "ドドンナ\n「具体的な任務内容は\n　命令書で確認したまえ」",
-  "en": "Dodonna\n\"Confirm the specifics of the mission\n in the written orders\""
+  "en": "Dodonna\n\"Confirm the specifics of the mission\n in the written orders.\""
  },
  {
   "id": 57,
@@ -292,12 +292,12 @@
  {
   "id": 58,
   "ja": "{03:30}\n「命令書によると方法は『狙撃』とあります」{01}「しかし、我々の中には確実に狙撃できる\n　技術を持つ者がいません」",
-  "en": "{03:30}\n\"The orders say the method is 'sniping'\"{01}\"However, none of us has the skill\n to snipe with certainty\""
+  "en": "{03:30}\n\"The orders say the method is 'sniping'\"{01}\"However, none of us has the skill\n to snipe with certainty.\""
  },
  {
   "id": 59,
   "ja": "ドドンナ\n「その点は心配しなくてもいい」{01}「{0E:20}・ガーデンから\n　優秀な狙撃手を出そう」",
-  "en": "Dodonna\n\"You needn't worry on that point\"{01}\"{0E:20} Garden will provide\n an excellent sharpshooter\""
+  "en": "Dodonna\n\"You needn't worry on that point.\"{01}\"{0E:20} Garden will provide\n an excellent sharpshooter.\""
  },
  {
   "id": 60,
@@ -307,17 +307,17 @@
  {
   "id": 61,
   "ja": "ドドンナ\n「アーヴァイン・キニアスだ。\n　狙撃は彼が完璧にやり遂げるだろう」",
-  "en": "Dodonna\n\"This is Irvine Kinneas.\n He will carry out the sniping perfectly\""
+  "en": "Dodonna\n\"This is Irvine Kinneas.\n He will carry out the sniping perfectly.\""
  },
  {
   "id": 62,
   "ja": "ドドンナ\n「では、準備ができしだい出発したまえ」",
-  "en": "Dodonna\n\"Now then, depart as soon as you are ready\""
+  "en": "Dodonna\n\"Now then, depart as soon as you are ready.\""
  },
  {
   "id": 63,
   "ja": "ドドンナ\n「失敗は許されないぞ」",
-  "en": "Dodonna\n\"Failure will not be tolerated\""
+  "en": "Dodonna\n\"Failure will not be tolerated.\""
  },
  {
   "id": 64,
@@ -352,12 +352,12 @@
  {
   "id": 70,
   "ja": "「よろしく」",
-  "en": "\"Pleased to meet ya\""
+  "en": "\"Pleased to meet ya.\""
  },
  {
   "id": 71,
   "ja": "（ゼル……いちいち反応するなよな）",
-  "en": "(Zell... quit reacting to every little thing)"
+  "en": "(Zell... quit reacting to every little thing.)"
  },
  {
   "id": 72,
@@ -367,22 +367,22 @@
  {
   "id": 73,
   "ja": "{03:30}\n「それはあんたの態度次第だ」",
-  "en": "{03:30}\n\"That depends on your attitude\""
+  "en": "{03:30}\n\"That depends on your attitude.\""
  },
  {
   "id": 74,
   "ja": "アーヴァイン\n「あ、僕の言うことって、人の反感を\n　買うことが多いんだよね」{01}「まあ、あんまり気にしないでよ。\n　それが僕と上手につきあうコツさ」",
-  "en": "Irvine\n\"Ah, the stuff I say tends to\n rub people the wrong way, y'know\"{01}\"Well, don't let it get to you.\n That's the trick to getting along with me\""
+  "en": "Irvine\n\"Ah, the stuff I say tends to\n rub people the wrong way, y'know.\"{01}\"Well, don't let it get to you.\n That's the trick to getting along with me.\""
  },
  {
   "id": 75,
   "ja": "（こいつとゼルとは一緒にしない方がいいな）",
-  "en": "(Better not put him and Zell together)"
+  "en": "(Better not put him and Zell together.)"
  },
  {
   "id": 76,
   "ja": "{03:30}\n「覚えておこう」",
-  "en": "{03:30}\n\"I'll remember that\""
+  "en": "{03:30}\n\"I'll remember that.\""
  },
  {
   "id": 77,
@@ -392,7 +392,7 @@
  {
   "id": 78,
   "ja": "{03:30}\n「いや、これは仕事ではない」{01}「{0E:22}と{0E:20}。\n　両ガーデンからの命令だ」",
-  "en": "{03:30}\n\"No, this isn't a job\"{01}\"{0E:22} and {0E:20}.\n It's an order from both Gardens\""
+  "en": "{03:30}\n\"No, this isn't a job.\"{01}\"{0E:22} and {0E:20}.\n It's an order from both Gardens.\""
  },
  {
   "id": 79,
@@ -402,42 +402,42 @@
  {
   "id": 80,
   "ja": "{03:30}\n「魔女を暗殺する」",
-  "en": "{03:30}\n\"going to assassinate the Witch\""
+  "en": "{03:30}\n\"going to assassinate the Witch.\""
  },
  {
   "id": 81,
   "ja": "{03:30}\n「手段は遠距離からの狙撃だ。\n　このキニアスが狙撃手をつとめる」{01}「俺たちはキニアスを\n　全面的にサポートする」",
-  "en": "{03:30}\n\"The method is long-range sniping.\n Kinneas here will serve as sniper\"{01}\"We'll give Kinneas\n our full support\""
+  "en": "{03:30}\n\"The method is long-range sniping.\n Kinneas here will serve as sniper.\"{01}\"We'll give Kinneas\n our full support.\""
  },
  {
   "id": 82,
   "ja": "{03:30}\n「狙撃作戦が失敗した場合は\n　直接バトルで正面攻撃だ」",
-  "en": "{03:30}\n\"If the sniping operation fails,\n it's a direct frontal attack in battle\""
+  "en": "{03:30}\n\"If the sniping operation fails,\n it's a direct frontal attack in battle.\""
  },
  {
   "id": 83,
   "ja": "アーヴァイン\n「僕は失敗しない。\n　ドント・ウォーリーだよ」",
-  "en": "Irvine\n\"I don't fail.\n Don't worry\""
+  "en": "Irvine\n\"I don't fail.\n Don't worry.\""
  },
  {
   "id": 84,
   "ja": "{03:30}\n「確実に魔女を倒すべし。\n　これが新しい命令だ」",
-  "en": "{03:30}\n\"Defeat the Witch, without fail.\n Those are our new orders\""
+  "en": "{03:30}\n\"Defeat the Witch, without fail.\n Those are our new orders.\""
  },
  {
   "id": 85,
   "ja": "{03:30}\n「これから{0E:20}首都の\n　デリング・シティへ向かう」",
-  "en": "{03:30}\n\"Now we head for {0E:20}'s capital,\n Deling City\""
+  "en": "{03:30}\n\"Now we head for {0E:20}'s capital,\n Deling City.\""
  },
  {
   "id": 86,
   "ja": "{03:30}\n「そこでカーウェイ大佐と会って\n　具体的な作戦の打ち合わせをする」",
-  "en": "{03:30}\n\"There we meet with Colonel Caraway\n to go over the specifics of the operation\""
+  "en": "{03:30}\n\"There we meet with Colonel Caraway\n to go over the specifics of the operation.\""
  },
  {
   "id": 87,
   "ja": "{03:30}\n「さあ、出発だ」",
-  "en": "{03:30}\n\"All right, move out\""
+  "en": "{03:30}\n\"All right, move out.\""
  },
  {
   "id": 88,
@@ -447,7 +447,7 @@
  {
   "id": 89,
   "ja": "アーヴァイン\n「デリング・シティまでの\n　パーティを決めるってことで」",
-  "en": "Irvine\n\"Let's decide the party\n to Deling City, then\""
+  "en": "Irvine\n\"Let's decide the party\n to Deling City, then.\""
  },
  {
   "id": 90,
@@ -457,17 +457,17 @@
  {
   "id": 91,
   "ja": "（まあ、いいか）\n（……気に入らないな）",
-  "en": "(Well, whatever)\n(...I don't like it)"
+  "en": "(Well, whatever.)\n(...I don't like it)"
  },
  {
   "id": 92,
   "ja": "（まあ、いいか）",
-  "en": "(Well, whatever)"
+  "en": "(Well, whatever.)"
  },
  {
   "id": 93,
   "ja": "{03:30}\n「勝手に苦労してくれ」",
-  "en": "{03:30}\n\"Suffer on your own\""
+  "en": "{03:30}\n\"Suffer on your own.\""
  },
  {
   "id": 94,
@@ -482,7 +482,7 @@
  {
   "id": 96,
   "ja": "{03:34}\n「よーっく、わかりました」",
-  "en": "{03:34}\n\"I understand perfectly well\""
+  "en": "{03:34}\n\"I understand perfectly well.\""
  },
  {
   "id": 97,
@@ -497,7 +497,7 @@
  {
   "id": 99,
   "ja": "アーヴァイン\n「アーヴァインって呼んでよ」{01}「素敵な女子たちと一緒に歩けるなんて\n　僕は幸せだなあ」",
-  "en": "Irvine\n\"Call me Irvine\"{01}\"Getting to walk with such lovely ladies,\n I'm a happy man\""
+  "en": "Irvine\n\"Call me Irvine.\"{01}\"Getting to walk with such lovely ladies,\n I'm a happy man.\""
  },
  {
   "id": 100,
@@ -507,17 +507,17 @@
  {
   "id": 101,
   "ja": "（俺はそんなにひどいこと言ったか？\n　まったく……女子はわからないな）",
-  "en": "(Did I say something that bad?\n Geez... I don't get girls)"
+  "en": "(Did I say something that bad?\n Geez... I don't get girls.)"
  },
  {
   "id": 102,
   "ja": "キスティス\n「私、むかついた」",
-  "en": "Quistis\n\"I'm ticked off\""
+  "en": "Quistis\n\"I'm ticked off.\""
  },
  {
   "id": 103,
   "ja": "ゼル\n「アーヴァイン・キニアス……\n　気にいらねえ」",
-  "en": "Zell\n\"Irvine Kinneas...\n I don't like him\""
+  "en": "Zell\n\"Irvine Kinneas...\n I don't like him.\""
  },
  {
   "id": 104,
@@ -542,27 +542,27 @@
  {
   "id": 108,
   "ja": "{03:30}\n「俺が決める」",
-  "en": "{03:30}\n\"I'll decide\""
+  "en": "{03:30}\n\"I'll decide.\""
  },
  {
   "id": 109,
   "ja": "{03:30}\n「これでいいだろう」",
-  "en": "{03:30}\n\"This should do\""
+  "en": "{03:30}\n\"This should do.\""
  },
  {
   "id": 110,
   "ja": "アーヴァイン\n「いじわる」",
-  "en": "Irvine\n\"Meanie\""
+  "en": "Irvine\n\"Meanie.\""
  },
  {
   "id": 111,
   "ja": "アーヴァイン\n「いじわる班長だな」",
-  "en": "Irvine\n\"You're a mean squad leader\""
+  "en": "Irvine\n\"You're a mean squad leader.\""
  },
  {
   "id": 112,
   "ja": "{03:30}\n「戦力バランスを考慮した結果だ」",
-  "en": "{03:30}\n\"I considered the balance of our strength\""
+  "en": "{03:30}\n\"I considered the balance of our strength.\""
  },
  {
   "id": 113,
@@ -572,7 +572,7 @@
  {
   "id": 114,
   "ja": "ゼル\n「ＳｅｅＤの礼節ってもんを教えてやるぜ」",
-  "en": "Zell\n\"I'll teach ya what SeeD etiquette is\""
+  "en": "Zell\n\"I'll teach ya what SeeD etiquette is.\""
  },
  {
   "id": 115,
@@ -587,6 +587,6 @@
  {
   "id": 117,
   "ja": "アーヴァイン\n「なぁ～んだ。\n　よくわかってらっしゃる、班長さん」",
-  "en": "Irvine\n\"Wha~t, well.\n You really get it, Mr. Squad Leader\""
+  "en": "Irvine\n\"Wha~t, well.\n You really get it, Mr. Squad Leader.\""
  }
 ]

@@ -7,72 +7,72 @@
  {
   "id": 1,
   "ja": "（……無事で良かった。\n　良かった……本当に）",
-  "en": "(...Glad you're safe.\n Glad... really)"
+  "en": "(...Glad you're safe.\n Glad... really.)"
  },
  {
   "id": 2,
   "ja": "{03:30}\n「おかえり、セルフィ」",
-  "en": "{03:30}\n\"Welcome back, Selphie\""
+  "en": "{03:30}\n\"Welcome back, Selphie.\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「ゼル、{03:34}。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Zell, {03:34}.\n Good... to see you again\""
+  "en": "{03:30}\n\"Zell, {03:34}.\n Good... to see you again.\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「ゼル、キスティス。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Zell, Quistis.\n Good... to see you again\""
+  "en": "{03:30}\n\"Zell, Quistis.\n Good... to see you again.\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「ゼル、アーヴァイン。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Zell, Irvine.\n Good... to see you again\""
+  "en": "{03:30}\n\"Zell, Irvine.\n Good... to see you again.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「{03:34}、ゼル。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"{03:34}, Zell.\n Good... to see you again\""
+  "en": "{03:30}\n\"{03:34}, Zell.\n Good... to see you again.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「{03:34}、キスティス。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"{03:34}, Quistis.\n Good... to see you again\""
+  "en": "{03:30}\n\"{03:34}, Quistis.\n Good... to see you again.\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「{03:34}、アーヴァイン。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"{03:34}, Irvine.\n Good... to see you again\""
+  "en": "{03:30}\n\"{03:34}, Irvine.\n Good... to see you again.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「キスティス、ゼル。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Quistis, Zell.\n Good... to see you again\""
+  "en": "{03:30}\n\"Quistis, Zell.\n Good... to see you again.\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「キスティス、{03:34}。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Quistis, {03:34}.\n Good... to see you again\""
+  "en": "{03:30}\n\"Quistis, {03:34}.\n Good... to see you again.\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「キスティス、アーヴァイン。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Quistis, Irvine.\n Good... to see you again\""
+  "en": "{03:30}\n\"Quistis, Irvine.\n Good... to see you again.\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「アーヴァイン、ゼル。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Irvine, Zell.\n Good... to see you again\""
+  "en": "{03:30}\n\"Irvine, Zell.\n Good... to see you again.\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「アーヴァイン、{03:34}。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Irvine, {03:34}.\n Good... to see you again\""
+  "en": "{03:30}\n\"Irvine, {03:34}.\n Good... to see you again.\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「アーヴァイン、キスティス。\n　また会えて……良かった」",
-  "en": "{03:30}\n\"Irvine, Quistis.\n Good... to see you again\""
+  "en": "{03:30}\n\"Irvine, Quistis.\n Good... to see you again.\""
  },
  {
   "id": 15,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "{03:30}\n「ガーデンは無事だ」",
-  "en": "{03:30}\n\"Garden's safe\""
+  "en": "{03:30}\n\"Garden's safe.\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ゼル\n「{03:30}、報告はあとにしようぜ」",
-  "en": "Zell\n\"{03:30}, let's save the report for later\""
+  "en": "Zell\n\"{03:30}, let's save the report for later.\""
  },
  {
   "id": 25,
@@ -137,66 +137,66 @@
  {
   "id": 27,
   "ja": "（……それもそうだな）",
-  "en": "(...I guess that's true)"
+  "en": "(...I guess that's true.)"
  },
  {
   "id": 28,
   "ja": "{03:30}\n「ゼル、{03:34}。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Zell, {03:34}.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Zell, {03:34}.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 29,
   "ja": "{03:30}\n「ゼル、キスティス。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Zell, Quistis.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Zell, Quistis.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「ゼル、アーヴァイン。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Zell, Irvine.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Zell, Irvine.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 31,
   "ja": "{03:30}\n「{03:34}、ゼル。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"{03:34}, Zell.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"{03:34}, Zell.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「{03:34}、キスティス。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"{03:34}, Quistis.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"{03:34}, Quistis.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n「{03:34}、アーヴァイン。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"{03:34}, Irvine.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"{03:34}, Irvine.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「キスティス、ゼル。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Quistis, Zell.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Quistis, Zell.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「キスティス、{03:34}。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Quistis, {03:34}.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Quistis, {03:34}.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 36,
   "ja": "{03:30}\n「キスティス、アーヴァイン。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Quistis, Irvine.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Quistis, Irvine.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 37,
   "ja": "{03:30}\n「アーヴァイン、ゼル。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Irvine, Zell.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Irvine, Zell.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 38,
   "ja": "{03:30}\n「アーヴァイン、{03:34}。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Irvine, {03:34}.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Irvine, {03:34}.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  },
  {
   "id": 39,
   "ja": "{03:30}\n「アーヴァイン、キスティス。\n　セルフィたちをガーデンへ案内してくれ」{01}「俺はもう少し街の様子を\n　見ていく」",
-  "en": "{03:30}\n\"Irvine, Quistis.\n Show Selphie and the others to Garden\"{01}\"I'm going to look around\n town a little more\""
+  "en": "{03:30}\n\"Irvine, Quistis.\n Show Selphie and the others to Garden.\"{01}\"I'm going to look around\n town a little more.\""
  }
 ]

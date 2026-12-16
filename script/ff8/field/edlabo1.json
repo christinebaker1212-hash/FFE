@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "博士の助手\n「月の観察を目的に宇宙に作られたという\n　ルナサイド・ベースですが……」{01}「その予算は、このルナ研の数千倍{09:30}\n　いや、数万倍を費やしたと聞きます……\n　こちらにも少し分けて貫えないものですかね」",
-  "en": "Doctor's Assistant\n\"About Lunarside Base, built in space\n for the purpose of observing the moon...\"{01}\"I hear its budget is thousands of times{09:30}\n no, tens of thousands of times Luna Lab's...\n Couldn't they spar a little for us, too\""
+  "en": "Doctor's Assistant\n\"About Lunarside Base, built in space\n for the purpose of observing the moon...\"{01}\"I hear its budget is thousands of times{09:30}\n no, tens of thousands of times Luna Lab's...\n Couldn't they spar a little for us, too?\""
  },
  {
   "id": 8,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ラグナ\n「なるほど……{09:50}あっ」",
-  "en": "Laguna\n\"I see...{09:50}ah\""
+  "en": "Laguna\n\"I see...{09:50}ah.\""
  },
  {
   "id": 14,
@@ -97,6 +97,6 @@
  {
   "id": 19,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]

@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「他人事のように言うのも何だが……\n　この村は不自由の中に自由を\n　見いだそうとしてるんだろうな」",
-  "en": "\"Odd to talk like it's not my concern, but...\n but this village is trying to find\n freedom within constraint, I suppose\""
+  "en": "\"Odd to talk like it's not my concern, but...\n but this village is trying to find\n freedom within constraint, I suppose.\""
  },
  {
   "id": 2,
@@ -37,22 +37,22 @@
  {
   "id": 7,
   "ja": "「世界じゃ大変な事になってるらしいが……\n　この村でも大変な事になってるらしいな」",
-  "en": "\"Seems the world's in a bad way out there...\n and seems this village is in a bad way too\""
+  "en": "\"Seems the world's in a bad way out there...\n and seems this village is in a bad way too.\""
  },
  {
   "id": 8,
   "ja": "「変化すると言っても、すぐになるわけじゃないよ\n　我々の時の流れは、君たちに比べ少しゆるやかなのだ」",
-  "en": "\"Change, yes, but not overnight.\n Our time flows a bit slower than yours\""
+  "en": "\"Change, yes, but not overnight.\n Our time flows a bit slower than yours.\""
  },
  {
   "id": 9,
   "ja": "「だからこそ外界に合わせようとすると無理があるし\n　世の流れから離れて、独自に暮らしているのさ」",
-  "en": "\"That's why matching the outside is a strain,\n and why we live apart from the world's flow\""
+  "en": "\"That's why matching the outside is a strain,\n and why we live apart from the world's flow.\""
  },
  {
   "id": 10,
   "ja": "「長老の付き人が像建造に関わるか……\n　さすがにそろそろ完成かな」",
-  "en": "\"Elder's attendant is helping on the statue...\n it must be nearly done at last\""
+  "en": "\"Elder's attendant is helping on the statue...\n it must be nearly done at last.\""
  },
  {
   "id": 11,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "「ようこそシュミ族の村へ」",
-  "en": "\"Welcome to the village of the Shumi tribe\""
+  "en": "\"Welcome to the village of the Shumi tribe.\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「ここは商談の席……\n　外の商人と採掘した『石』のやり取りをしている」",
-  "en": "\"This is the trading table...\n We trade mined 'stones' with outside traders\""
+  "en": "\"This is the trading table...\n We trade mined 'stones' with outside traders.\""
  },
  {
   "id": 17,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "「ま……\n　遊び心がない訳ではないんだが」",
-  "en": "\"Well...\n not that we lack a playful spirit\""
+  "en": "\"Well...\n not that we lack a playful spirit.\""
  },
  {
   "id": 20,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「水石ねえ……あるとすりゃ\n　やっぱ水の近くだなあ」",
-  "en": "\"Fount Stone, eh... if there is one,\n it'd be near water, surely\""
+  "en": "\"Fount Stone, eh... if there is one,\n it'd be near water, surely.\""
  },
  {
   "id": 25,
@@ -137,42 +137,42 @@
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことバラムのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Balamb's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Balamb's\n and play a game?\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Galbadia's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Galbadia's\n and play a game?\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことトラビアのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Trabia's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Trabia's\n and play a game?\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことセントラのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Centra's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Centra's\n and play a game?\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことドールのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Dollet's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Dollet's\n and play a game?\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and F.H.'s\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and F.H.'s\n and play a game?\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Space's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Space's\n and play a game?\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようだね。\n　こことエスタのルールをまぜて\n　ゲームをやりますか」",
-  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Esta's\n and play a game\""
+  "en": "\"Seems you know rules\n not from this area.\n Shall we mix the rules here and Esta's\n and play a game?\""
  },
  {
   "id": 35,

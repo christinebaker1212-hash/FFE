@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "オダイン\n「そこは、拘束室でおじゃる\n　はいるでおじゃるか？」{01}「いまは、空き部屋でおじゃるよ」",
-  "en": "Odine\n\"That is the confinement room, forsooth.\n Wouldst thou enter it?\"{01}\"It is an empty room at present, forsooth\""
+  "en": "Odine\n\"That is the confinement room, forsooth.\n Wouldst thou enter it?\"{01}\"It is an empty room at present, forsooth.\""
  },
  {
   "id": 1,
   "ja": "ゼル\n「えんりょしとくぜ」",
-  "en": "Zell\n\"I'll pass\""
+  "en": "Zell\n\"I'll pass.\""
  },
  {
   "id": 2,
@@ -22,6 +22,6 @@
  {
   "id": 4,
   "ja": "{03:30}\n「オダイン博士はいないみたいだな」",
-  "en": "{03:30}\n\"Looks like Dr. Odine's not here\""
+  "en": "{03:30}\n\"Looks like Dr. Odine's not here.\""
  }
 ]

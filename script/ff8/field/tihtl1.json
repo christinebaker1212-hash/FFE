@@ -7,27 +7,27 @@
  {
   "id": 1,
   "ja": "「さっきも言ったとおり\n　今は泊められないのよ。\n　ごめんなさいね」{01}「{03:34}ちゃんも、油売ってないで\n　早くガルバディアの奴ら\n　ガツーンといわせてやってよ」",
-  "en": "\"Like I said before,\n I can't put you up right now.\n I'm sorry\"{01}\"And {03:34} dear, quit dawdlin'\n and hurry up and give\n those Galbadians a good wallop\""
+  "en": "\"Like I said before,\n I can't put you up right now.\n I'm sorry.\"{01}\"And {03:34} dear, quit dawdlin'\n and hurry up and give\n those Galbadians a good wallop.\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「そっか、仕方ないね。\n　ありがと、お姉さん」",
-  "en": "{03:34}\n\"I see, can't be helped.\n Thanks, sis\""
+  "en": "{03:34}\n\"I see, can't be helped.\n Thanks, sis.\""
  },
  {
   "id": 3,
   "ja": "「やだ、{03:34}ちゃん\n　子持ちのおばさん捕まえて」{01}「お姉さんなんて……嬉しいねぇ。\n　頑張っておいで、応援してるから！」",
-  "en": "\"Oh, {03:34} dear, callin'\n a mother of kids like me\"{01}\"'sis'... how sweet.\n Go give 'em your best, I'm rootin' for you!\""
+  "en": "\"Oh, {03:34} dear, callin'\n a mother of kids like me.\"{01}\"'sis'... how sweet.\n Go give 'em your best, I'm rootin' for you!\""
  },
  {
   "id": 4,
   "ja": "「まだ兵士がいるから、泊まるのは\n　やめといたほうがいいね……」{01}「それより、身を隠せるところに\n　早く行きなさい」{01}「おばさんや、{03:34}ちゃんが\n　待ってるんじゃないのかい？」",
-  "en": "\"There's still soldiers around, so\n best not stay here...\"{01}\"More importantly, hurry along\n somewhere you can hide\"{01}\"Isn't the lady\n waitin' for you, {03:34} dear?\""
+  "en": "\"There's still soldiers around, so\n best not stay here...\"{01}\"More importantly, hurry along\n somewhere you can hide.\"{01}\"Isn't the lady\n waitin' for you, {03:34} dear?\""
  },
  {
   "id": 5,
   "ja": "「脱出することにしたんだって？\n　さびしくなるね……」{01}「こんなところで油売ってないで\n　今のうちに早く街を出なさい」{01}「くれぐれも体に気を付けて\n　あんまり無茶するんじゃないよ」",
-  "en": "\"I hear you decided to get out?\n It'll be lonely...\"{01}\"Don't dawdle around here,\n hurry and leave town while you can\"{01}\"Take good care of yourself,\n and don't do anything too reckless\""
+  "en": "\"I hear you decided to get out?\n It'll be lonely...\"{01}\"Don't dawdle around here,\n hurry and leave town while you can.\"{01}\"Take good care of yourself,\n and don't do anything too reckless.\""
  },
  {
   "id": 6,
@@ -42,22 +42,22 @@
  {
   "id": 8,
   "ja": "「また、いつでも泊まりに来てね」",
-  "en": "\"Come stay again anytime\""
+  "en": "\"Come stay again anytime.\""
  },
  {
   "id": 9,
   "ja": "「あら、お金足りないみたいよ」",
-  "en": "\"Oh, looks like you're short on money\""
+  "en": "\"Oh, looks like you're short on money.\""
  },
  {
   "id": 10,
   "ja": "「イラシャイマセ\n　オヘヤノヨヤクハ\n　カウンターデオネガイネ」",
-  "en": "\"WELCUM\n ROOM RESERVASHUNS\n AT THE COUNTER PLEEZ\""
+  "en": "\"WELCUM\n ROOM RESERVASHUNS\n AT THE COUNTER PLEEZ.\""
  },
  {
   "id": 11,
   "ja": "「ゴリヨーアリガト\n　マタキテネ」",
-  "en": "\"THANK U FOR USING\n COME AGAIN\""
+  "en": "\"THANK U FOR USING\n COME AGAIN.\""
  },
  {
   "id": 12,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「父さんが作ったんだけど……\n　ほめてもらえると……なんか{09:60}\n　嬉しいわね……変な感じ」",
-  "en": "\"My dad made it, but...\n hearing it praised... it kinda{09:60}\n makes me happy... weird feeling\""
+  "en": "\"My dad made it, but...\n hearing it praised... it kinda{09:60}\n makes me happy... weird feeling.\""
  },
  {
   "id": 19,
@@ -127,12 +127,12 @@
  {
   "id": 25,
   "ja": "「この模型……急カーブに弱いのよね～。\n　もっと、こうキュッキュって曲がんないかな」",
-  "en": "\"This model... it's bad at sharp curves~.\n Wish it'd turn more, like, zip-zip\""
+  "en": "\"This model... it's bad at sharp curves~.\n Wish it'd turn more, like, zip-zip.\""
  },
  {
   "id": 26,
   "ja": "「あとは……風車は問題ないとして\n　他の要チェックなところは……う～ん奥が深いわ」",
-  "en": "\"Then... the windmill's fine, so\n what else needs checking... hmm, it's deep\""
+  "en": "\"Then... the windmill's fine, so\n what else needs checking... hmm, it's deep.\""
  },
  {
   "id": 27,
@@ -157,42 +157,42 @@
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことバラムのルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Balamb's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Balamb's\n and play a game.\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことガルバディアのルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Galbadia's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Galbadia's\n and play a game.\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことトラビアのルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Trabia's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Trabia's\n and play a game.\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことセントラのルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Centra's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Centra's\n and play a game.\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことドールのルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Dollet's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Dollet's\n and play a game.\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことＦ．Ｈ．のルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and F.H.'s\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and F.H.'s\n and play a game.\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、ここと宇宙のルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Space's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Space's\n and play a game.\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことエスタのルールをまぜて\n　ゲームをやるわね」",
-  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Esta's\n and play a game\""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Esta's\n and play a game.\""
  },
  {
   "id": 39,
@@ -282,6 +282,6 @@
  {
   "id": 56,
   "ja": "「だみー」",
-  "en": "\"dummy\""
+  "en": "\"dummy.\""
  }
 ]
