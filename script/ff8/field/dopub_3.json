@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「勝利者として、この部屋に入ったのは\n　君で２人目だ……\n　１人目は……{09:50}まぁ、昔話はやめておこう」{01}「『カードで負けた相手には\n　　なんでも惜しみなく分け与えること』\n　これが、崖っぷちで戦う男の教訓だったんだが……」{01}「さぁ、男に二言は無い。\n　気がねせず、貫ってくれ。\n　私が使っていた古いカードで悪いがな」",
-  "en": "\"You're the second to enter this room\n as a victor...\n The first...{09:50} well, let's not dwell on the past.\"{01}\"'To anyone who beats you at cards,\n   share anything without stinting'\n That was the creed of a man on the brink...\"{01}\"Now, a man doesn't go back on his word.\n Don't be shy, take them.\n Sorry they're just old cards I used.\""
+  "en": "\"You're the second to enter this room\n as a victor...\n The first...{09:50} well, let's not dwell on the past.\"{01}\"'Give freely of all you have\n   to anyone who beats you at cards.'\n A creed for men on the brink, but...\"{01}\"Now, a man doesn't go back on his word.\n Don't be shy, take them.\n Sorry they're just my old cards, though.\""
  },
  {
   "id": 1,
@@ -32,17 +32,17 @@
  {
   "id": 6,
   "ja": "「あ……{09:50}そうそう、じいさんには、くれぐれも\n　その……２人目ってことは{09:50}な？」{01}「……{09:50}わかるだろう？\n　人生の先輩を悲しませない為だから、内緒で頼むよ」",
-  "en": "\"Ah...{09:50} right, the old man, whatever you do,\n that bit about... being second,{09:50} yeah?\"{01}\"...{09:50}You understand?\n Don't sadden your elders, so keep it secret.\""
+  "en": "\"Ah...{09:50} right, not a word to the old man\n about... you being the second,{09:50} OK?\"{01}\"...{09:50}You understand?\n I'd hate to upset my elder, so keep it quiet.\""
  },
  {
   "id": 7,
   "ja": "「レアカード……\n　君はいくつか手に入れたかね？」{01}「私も昔は、かなりな数を持っていたが\n　５年前にちょっと無くしてしまってね」",
-  "en": "\"Rare cards...\n Have you gotten any?\"{01}\"I had quite a few myself, once,\n but I lost them 5 years ago?\""
+  "en": "\"Rare cards...\n Have you gotten any?\"{01}\"I had quite a few myself, once,\n but I went and lost them five years ago.\""
  },
  {
   "id": 8,
   "ja": "「……きっと、いろんなところにレアカードは\n　ちらばっているのだろうな……\n　いや、そうあってほしい」{01}「だれか１人が全部持っているのは\n　納得がいかないとは……\n　人のサガとは不思議なものだな」",
-  "en": "\"...Rare cards must be scattered\n all over the place...\n No, I want them to be.\"{01}\"To find it unacceptable that one person\n should own them all...\n Human nature is a strange thing.\""
+  "en": "\"...Rare cards must be scattered\n all over the place...\n No... I hope they are.\"{01}\"To find it unacceptable that one person\n should own them all...\n Human nature is a strange thing.\""
  },
  {
   "id": 9,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "２年目の秋……{09:50}娘が生まれた。\n……{09:50}……{09:50}……{09:50}かわいい。\n私に似なくてよかった……{01}３年目の春、暖かくなった頃\n娘が、つかまり立ちをし始めた。\nそこら中を歩き回って、少々危なっかしい。\nだが、元気なのはいいことだ……{01}３年目の夏の終わり……いつものように\nふらっと出かけて戻ってきたら\n私は途方にくれた。{01}海に落ちた娘を助けようとして\n奴は……{09:50}溺れ死んだという……\n娘は、死を理解できていないようだ……\n私だって、ちっとも解らない。",
-  "en": "Our 2nd autumn...{09:50} a daughter was born.\n...{09:50}...{09:50}...{09:50}She's adorable.\nGood thing she doesn't look like me...{01}Our 3rd spring, when it got warm,\nour daughter began pulling herself up.\nShe walks around everywhere, a bit wobbly.\nBut it's good that she's lively...{01}End of our 3rd summer... as always,\nI went out on a whim, and when I came back\nI was at a loss.{01}Trying to save our girl, who fell in the sea,\nshe...{09:50} drowned, they said...\nOur daughter doesn't seem to grasp death...\nNeither do I, not one bit."
+  "en": "Our 2nd autumn...{09:50} a daughter was born.\n...{09:50}...{09:50}...{09:50}She's adorable.\nGood thing she doesn't look like me...{01}Our 3rd spring, when it got warm,\nour daughter began pulling herself up.\nShe toddles everywhere, a bit precariously.\nBut it's good that she's lively...{01}End of our 3rd summer... as always,\nI went out on a whim, and when I came back\nI was at a loss.{01}Trying to save our girl, who fell in the sea,\nshe...{09:50} drowned, they said...\nOur daughter doesn't seem to grasp death...\nNeither do I, not one bit."
  },
  {
   "id": 19,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「カードで勝負……やるんだな？」\nはい\nいいえ",
-  "en": "\"A card match... is it?\"\nYes\nNo"
+  "en": "\"So... a card match, then?\"\nYes\nNo"
  },
  {
   "id": 31,

@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「はっはっは……\n　もう少し……ってところだな」",
-  "en": "\"Hahaha...\n A little more... I'd say.\""
+  "en": "\"Hahaha...\n Just a little short... I'd say.\""
  },
  {
   "id": 6,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「あんた強いのぉ～！\n　ワシは、奴に勝負で負けてからカードはやめとる。\n　じゃから、ワシには勝負をしかけんでくれよ」",
-  "en": "\"You're strong~!\n I quit cards after he beat me.\n So don't challenge me, OK?\""
+  "en": "\"You're good~!\n I quit cards after he beat me.\n So don't challenge me, OK?\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「仕方ないのぉ……\n　わしゃ、カードは引退したんじゃが……\n　ちっと、手加減してほしいのぉ」",
-  "en": "\"Can't be helped...\n I'm retired from cards, mind you...\n go a little easy on me.\""
+  "en": "\"Can't be helped...\n I'm retired from cards, mind you...\n Go easy on me, will ya.\""
  },
  {
   "id": 14,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「カードで勝負……やるんだな？」\nはい\nいいえ",
-  "en": "\"A card match... is it?\"\nYes\nNo"
+  "en": "\"So... a card match, then?\"\nYes\nNo"
  },
  {
   "id": 17,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "クイーン\n「いいカードが手に入りました。\n　これで父もすばらしいカードを\n　描けることができるでしょう」",
-  "en": "Queen\n\"I got a good card.\n With this, my father should be able\n to draw a splendid card.\""
+  "en": "Queen\n\"I've gotten a fine card.\n With this, my father should be able\n to draw a splendid card.\""
  },
  {
   "id": 70,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "クイーン\n「ここドールで採用されている\n　ルールは以下のものです",
-  "en": "Queen\n\"The rules adopted\n here in Dollet are as follows"
+  "en": "Queen\n\"The rules adopted\n here in Dollet are as follows:"
  },
  {
   "id": 76,

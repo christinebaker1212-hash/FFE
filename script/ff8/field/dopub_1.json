@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "「ねぇ、ちょっと、そこのキミ。\n　私のこと見て、どう思う？」\n魅力的だ……\n女とは思えない",
-  "en": "\"Hey, you there, you.\n What do you think when you look at me?\"\nCharming...\nCan't think of you as a woman"
+  "en": "\"Hey there, you.\n What do you think when you look at me?\"\nCharming...\nYou don't seem like a woman"
  },
  {
   "id": 3,
   "ja": "「でしょ～～？\n　はぁ～……でもやっぱり……」{01}「若くていい男ってところは\n　目をつぶろうかしら……？」",
-  "en": "\"Right~~?\n Sigh~... but still...\"{01}\"Maybe I'll close my eyes to\n the young and handsome part...?\""
+  "en": "\"Right~~?\n Sigh~... but still...\"{01}\"Maybe I should turn a blind eye\n to the young and handsome part...?\""
  },
  {
   "id": 4,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "「なんだ……\n　子供は、あんまりウロウロしないでくれよ」",
-  "en": "\"What...\n Kids shouldn't wander around in here much.\""
+  "en": "\"What's this...\n Kids, don't go wandering around in here.\""
  },
  {
   "id": 9,
   "ja": "「私は雇われマスターだからね……\n　もめ事起こされると困るんだよ」{01}「何か言いたいことがあるなら\n　２階にいるオーナーに言ってくれ」",
-  "en": "\"I'm just a hired bartender, see...\n It's a problem if you cause trouble.\"{01}\"If you've got something to say,\n tell the owner upstairs.\""
+  "en": "\"I'm just a hired bartender, see...\n I can't have you causing trouble.\"{01}\"If you've got something to say,\n tell the owner upstairs.\""
  },
  {
   "id": 10,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "「何言ってん……遊びの後……？\n　おう……それでいいんだ、それで……」",
-  "en": "\"What're you talk... after play...?\n Yeah... that's right, that's it...\""
+  "en": "\"What're you talk... after play...?\n Yeah... that's more like it...\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「やっぱさ……\n　街は平和なほうがいいよな……」",
-  "en": "\"Y'know...\n a peaceful town is better, huh...\""
+  "en": "\"Y'know...\n it's better when the town's peaceful, huh...\""
  },
  {
   "id": 17,
