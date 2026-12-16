@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "（{0E:22}、{0E:20}両ガーデンと\n　{0E:20}軍の大佐が手を組むのか？\n　……なぜだ？）",
-  "en": ""
+  "en": "({0E:22} and {0E:20} Gardens both\n teaming up with a {0E:20} Army colonel?\n ...Why?)"
  },
  {
   "id": 5,
   "ja": "（……俺が考えても仕方がないな）{01}（『ＳｅｅＤはナゼと問うなかれ』だ）",
-  "en": ""
+  "en": "(...No point in me thinking about it){01}('SeeD does not ask why')"
  },
  {
   "id": 6,
@@ -37,61 +37,61 @@
  {
   "id": 7,
   "ja": "{03:34}\n「わたしが持ってる契約書って\n　まだイキ？」",
-  "en": ""
+  "en": "{03:34}\n\"Is the contract I've got\n still valid?\""
  },
  {
   "id": 8,
   "ja": "（……今度はなんだ？）",
-  "en": ""
+  "en": "(...What now?)"
  },
  {
   "id": 9,
   "ja": "{03:34}\n「この家にわたしをおいていかないで。\n　事情説明、する？」",
-  "en": ""
+  "en": "{03:34}\n\"Don't leave me behind in this house.\n Want me to explain why?\""
  },
  {
   "id": 10,
   "ja": "（……うだうだ始まるのか？）",
-  "en": ""
+  "en": "(...Is she going to start dithering?)"
  },
  {
   "id": 11,
   "ja": "{03:30}\n「俺たちの使い方はおぼえただろ？\n　あんたは、ただ命令すればいい」",
-  "en": ""
+  "en": "{03:30}\n\"You've learned how to use us, right?\n All you have to do is give the order\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「じゃ、お願い」",
-  "en": ""
+  "en": "{03:34}\n\"Then, please\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「総攻撃の時はまず俺が突入する。\n　出来るだけ時間を稼ぐつもりだ」",
-  "en": ""
+  "en": "{03:30}\n\"In an all-out attack, I go in first.\n I intend to buy as much time as I can\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「総攻撃は必要ないってばさ～。\n　僕が決めてやるから安心してろよ」",
-  "en": ""
+  "en": "Irvine\n\"There's no need for an all-out attack~.\n I'll nail it, so relax\""
  },
  {
   "id": 15,
   "ja": "カーウェイ大佐\n「我が{0E:20}政府と魔女イデアが\n　協定を結んだのは知っているな？」",
-  "en": ""
+  "en": "Colonel Caraway\n\"You know our {0E:20} government and Witch Edea\n have concluded an agreement?\""
  },
  {
   "id": 16,
   "ja": "（魔女の名はイデア）",
-  "en": ""
+  "en": "(The Witch's name is Edea)"
  },
  {
   "id": 17,
   "ja": "カーウェイ大佐\n「その協定を記念して\n　セレモニーが開かれる」",
-  "en": ""
+  "en": "Colonel Caraway\n\"A ceremony is being held\n to commemorate that agreement\""
  },
  {
   "id": 18,
   "ja": "（イデア……）",
-  "en": ""
+  "en": "(Edea...)"
  }
 ]

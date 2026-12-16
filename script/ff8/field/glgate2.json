@@ -17,101 +17,101 @@
  {
   "id": 3,
   "ja": "カーウェイ大佐\n「{06:22}【凱旋門チーム】{06:27}はこの通用口から\n　中に入って定刻２０時まで待機」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The {06:22}[Arch Team]{06:27} enters through this\n service door and stands by until 20:00 sharp\""
  },
  {
   "id": 4,
   "ja": "カーウェイ大佐\n「２０時ちょうどに\n　魔女のパレードは門の真下にくる」{01}「その瞬間に制御盤を操作、\n　鉄格子を降ろして魔女を凱旋門に\n　閉じ込めるのだ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"At exactly 20:00,\n the Witch's parade will be under the gate\"{01}\"At that moment, operate the control panel,\n lower the iron bars, and trap the Witch\n inside the arch\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「私たちが魔女をここで足止めしておく。\n　そしたら後はあなたたちの出番よ」",
-  "en": ""
+  "en": "Quistis\n\"We hold the Witch here.\n Then it's your turn\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「２０時きっかりだ。\n　まかせとけって」",
-  "en": ""
+  "en": "Zell\n\"20:00 on the dot.\n Leave it to us\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「こんな簡単なミッション\n　３人もいらないのにね」",
-  "en": ""
+  "en": "Selphie\n\"A mission this easy\n doesn't need 3 people\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「言い過ぎたって？」",
-  "en": ""
+  "en": "Zell\n\"Went too far?\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「私、あやまってくる。\n　{03:34}に……」",
-  "en": ""
+  "en": "Quistis\n\"I'm going to go apologize.\n To {03:34}...\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「……{03:34}？」",
-  "en": ""
+  "en": "Zell\n\"...{03:34}?\""
  },
  {
   "id": 11,
   "ja": "セルフィ\n「でもどうするの？\n　持ち場はなれちゃっていいの？」",
-  "en": ""
+  "en": "Selphie\n\"But what'll you do?\n Is it okay to leave your post?\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「まだ２０時までは余裕があるわ。\n　あなたたちはここで待ってて」",
-  "en": ""
+  "en": "Quistis\n\"There's still plenty of time till 20:00.\n You two wait here\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「そういわれたって……」",
-  "en": ""
+  "en": "Zell\n\"Even if you say that...\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「待てよ！」",
-  "en": ""
+  "en": "Zell\n\"Wait!\""
  },
  {
   "id": 15,
   "ja": "カーウェイ大佐\n「この瞬間、{06:22}【凱旋門チーム】{06:27}は\n　制御盤を操作、鉄格子を降ろす」",
-  "en": ""
+  "en": "Colonel Caraway\n\"At this moment, the {06:22}[Arch Team]{06:27}\n operates the control panel, lowers the bars\""
  },
  {
   "id": 16,
   "ja": "カーウェイ大佐\n「魔女を凱旋門に閉じ込めるのだ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"They trap the Witch in the arch\""
  },
  {
   "id": 17,
   "ja": "カーウェイ大佐\n「これが計画の全容だ。\n　あとは作戦開始の時間を待つだけだ」{01}「それまで街を見てまわるのもいいだろう。\n　もちろん、ここにいてもかまわん」",
-  "en": ""
+  "en": "Colonel Caraway\n\"That is the whole plan.\n All that's left is to wait for the start time\"{01}\"Until then, you may look around the city.\n Of course, you're welcome to stay here\""
  },
  {
   "id": 18,
   "ja": "カーウェイ大佐\n「ただし」{01}「外に出ても問題は起こさないでくれよ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"However\"{01}\"Don't cause any trouble when you're out\""
  },
  {
   "id": 19,
   "ja": "（俺たちを何だと思ってるんだ？\n　……あんたの娘とは違うんだ）",
-  "en": ""
+  "en": "(What do you take us for?\n ...We're not like your daughter)"
  },
  {
   "id": 20,
   "ja": "{03:30}\n「俺たちはＳｅｅＤです」",
-  "en": ""
+  "en": "{03:30}\n\"We are SeeD\""
  },
  {
   "id": 21,
   "ja": "カーウェイ大佐\n「……なるほど、そうだったな」",
-  "en": ""
+  "en": "Colonel Caraway\n\"...I see, so you are\""
  },
  {
   "id": 22,
   "ja": "カーウェイ大佐\n「しばらくは自由行動だ。\n　街を見てまわるのもよいだろう」{01}「準備が出来次第{06:25}【私の官邸】{06:27}に\n　きてくれたまえ」{01}「そこで最終打ち合わせをしてから\n　計画開始だ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"You're free for a while.\n You may look around the city\"{01}\"Once you're ready,\n come to {06:25}[my residence]{06:27}\"{01}\"We'll have the final briefing there,\n then begin the plan\""
  }
 ]
