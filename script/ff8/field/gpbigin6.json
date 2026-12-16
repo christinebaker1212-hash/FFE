@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "{03:30}\n「箱がある……」",
-  "en": ""
+  "en": "{03:30}\n\"There's a box...\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「箱がある……」",
-  "en": ""
+  "en": "Zell\n\"There's a box...\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「箱がある……」",
-  "en": ""
+  "en": "Irvine\n\"There's a box...\""
  },
  {
   "id": 5,
@@ -32,42 +32,42 @@
  {
   "id": 6,
   "ja": "『ペットハウス』を手にいれた！",
-  "en": ""
+  "en": "Received \"Pet House\"!"
  },
  {
   "id": 7,
   "ja": "『ポーション改』を手にいれた！",
-  "en": ""
+  "en": "Received \"Potion+\"!"
  },
  {
   "id": 8,
   "ja": "『格闘王　００１』を手にいれた！",
-  "en": ""
+  "en": "Received \"Combat King 001\"!"
  },
  {
   "id": 9,
   "ja": "『ペットの名札』を手にいれた！",
-  "en": ""
+  "en": "Received \"Pet Nametag\"!"
  },
  {
   "id": 10,
   "ja": "『パワーアップ』を手にいれた！",
-  "en": ""
+  "en": "Received \"Power Up\"!"
  },
  {
   "id": 11,
   "ja": "「へぇ\n　あんたが{03:30}かい？\n　アンタらの噂は聞いてるよ」",
-  "en": ""
+  "en": "\"Heh,\n so you're {03:30}?\n I've heard the rumors about you guys\""
  },
  {
   "id": 12,
   "ja": "「ん？　なんで、知ってるのかって？」{01}「ふふん、何を隠そう俺も\n　{0E:22}・ガーデンの生徒なのさ」{01}「あっと、でも、情報はやれないぜ。\n　今回は、俺は{0E:20}に\n　雇われてるんでね」{01}「本来なら、こうして会っちゃ\n　いけないんだけど、噂の君らに\n　会いたくてね」",
-  "en": ""
+  "en": "\"Hm?  How do I know, you ask?\"{01}\"Heh heh, truth is, I'm a\n {0E:22} Garden student too\"{01}\"Whoops, but I can't give you any info.\n This time, I'm hired\n by {0E:20}\"{01}\"Normally, I shouldn't be\n meeting you like this, but I wanted\n to meet the guys everybody's talking about\""
  },
  {
   "id": 13,
   "ja": "「よぉ、アンタらの噂は聞いてるよ\n　ん？　なんで、知ってるのかって？」{01}「ふふん、何を隠そう俺も\n　{0E:22}・ガーデンの生徒なのさ」{01}「あっと、でも、情報はやれないぜ。\n　今回は、俺は{0E:20}に\n　雇われてるんでね」{01}「本来なら、こうして会っちゃ\n　いけないんだけど、噂の君らに\n　会いたくてね」",
-  "en": ""
+  "en": "\"Yo, I've heard the rumors about you guys\n Hm?  How do I know, you ask?\"{01}\"Heh heh, truth is, I'm a\n {0E:22} Garden student too\"{01}\"Whoops, but I can't give you any info.\n This time, I'm hired\n by {0E:20}\"{01}\"Normally, I shouldn't be\n meeting you like this, but I wanted\n to meet the guys everybody's talking about\""
  },
  {
   "id": 14,
@@ -82,17 +82,17 @@
  {
   "id": 16,
   "ja": "「なんだ、お前ら。\n　まぁ、なんでもいいか\n　タイクツなんだよ\n　カードでもやらねぇか？」{01}「俺に、勝ったら、何か\n　やるからよぉ、へへっへ」{01}「でも、物をやるんだから\n　その分、見返りはもらわないとな」{01}「１プレー２００ギルで、どうだ？」",
-  "en": ""
+  "en": "\"What, you guys.\n Eh, whatever.\n I'm bored.\n Wanna play cards?\"{01}\"If you beat me, I'll give ya\n somethin', heh heh heh\"{01}\"But since I'm givin' stuff,\n I gotta get somethin' back for it\"{01}\"200 Gil a game, how 'bout it?\""
  },
  {
   "id": 17,
   "ja": "「なんだ、金持ってねぇのか…」",
-  "en": ""
+  "en": "\"What, you ain't got money...\""
  },
  {
   "id": 18,
   "ja": "「ほら、約束のものだ」",
-  "en": ""
+  "en": "\"Here, like I promised\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "『目薬』を手にいれた！",
-  "en": ""
+  "en": "Received \"Eye Drops\"!"
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "『ハイポーション改』を手にいれた！",
-  "en": ""
+  "en": "Received \"Hi-Potion+\"!"
  },
  {
   "id": 23,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "『ＨＰアップ』を手にいれた！",
-  "en": ""
+  "en": "Received \"HP Up\"!"
  },
  {
   "id": 27,
   "ja": "「あいよ、やるよ」",
-  "en": ""
+  "en": "\"There ya go, it's yours\""
  },
  {
   "id": 28,
@@ -162,27 +162,27 @@
  {
   "id": 32,
   "ja": "『ラックアップ』を手にいれた！",
-  "en": ""
+  "en": "Received \"Luck Up\"!"
  },
  {
   "id": 33,
   "ja": "「脱走？　元気だね。\n　俺は死にたくねぇから\n　ここにいるよ」{01}「ところで、カードでも\n　しねぇか？　ヒマでしょうがねぇ。\n　勝ったら、何かやるよ」{01}「でも、ただでやるのも\n　スジ違いだろ？\n　ま、１プレー５００ギルに\n　しといてやるよ」",
-  "en": ""
+  "en": "\"Escaping?  You're lively.\n I don't wanna die,\n so I'm stayin' here\"{01}\"By the way, wanna play\n cards?  I'm bored outta my skull.\n If you win, I'll give ya somethin'\"{01}\"But givin' it away free\n ain't right, is it?\n Well, I'll make it\n 500 Gil a game\""
  },
  {
   "id": 34,
   "ja": "「金がないんじゃ\n　他に行きな」",
-  "en": ""
+  "en": "\"If you ain't got money,\n go somewhere else\""
  },
  {
   "id": 35,
   "ja": "「１プレー２００ギルだ」\nはい\nいいえ",
-  "en": ""
+  "en": "\"200 Gil a game\"\nYes\nNo"
  },
  {
   "id": 36,
   "ja": "「１プレー５００ギルだ」\nはい\nいいえ",
-  "en": ""
+  "en": "\"500 Gil a game\"\nYes\nNo"
  },
  {
   "id": 37,
@@ -197,82 +197,82 @@
  {
   "id": 39,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その{0E:22}ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those {0E:22} rules\n mixed in or whatever, right?\""
  },
  {
   "id": 40,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その{0E:20}ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those {0E:20} rules\n mixed in or whatever, right?\""
  },
  {
   "id": 41,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その{0E:25}ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those {0E:25} rules\n mixed in or whatever, right?\""
  },
  {
   "id": 42,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その{0E:26}ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those {0E:26} rules\n mixed in or whatever, right?\""
  },
  {
   "id": 43,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その{0E:23}ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those {0E:23} rules\n mixed in or whatever, right?\""
  },
  {
   "id": 44,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、そのＦ．Ｈ．ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those F.H. rules\n mixed in or whatever, right?\""
  },
  {
   "id": 45,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その宇宙ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those Space rules\n mixed in or whatever, right?\""
  },
  {
   "id": 46,
   "ja": "「へぇ、最近やってねぇから\n　知らなかったなぁ、ルールが違うのか\n　じゃあ、その{0E:21}ルールもまぜて\n　とか言うので勝負だな？」",
-  "en": ""
+  "en": "\"Huh, haven't played lately, so I\n didn't know, the rules are different?\n Then we play with those {0E:21} rules\n mixed in or whatever, right?\""
  },
  {
   "id": 47,
   "ja": "「あん？　{0E:22}ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in {0E:22} rules...\n Eh, whatever\""
  },
  {
   "id": 48,
   "ja": "「あん？　{0E:20}ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in {0E:20} rules...\n Eh, whatever\""
  },
  {
   "id": 49,
   "ja": "「あん？　{0E:25}ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in {0E:25} rules...\n Eh, whatever\""
  },
  {
   "id": 50,
   "ja": "「あん？　{0E:26}ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in {0E:26} rules...\n Eh, whatever\""
  },
  {
   "id": 51,
   "ja": "「あん？　{0E:23}ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in {0E:23} rules...\n Eh, whatever\""
  },
  {
   "id": 52,
   "ja": "「あん？　Ｆ．Ｈ．ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in F.H. rules...\n Eh, whatever\""
  },
  {
   "id": 53,
   "ja": "「あん？　宇宙ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in Space rules...\n Eh, whatever\""
  },
  {
   "id": 54,
   "ja": "「あん？　{0E:21}ルールもまぜて……\n　まぁ、なんでもいいや」",
-  "en": ""
+  "en": "\"Huh?  Mix in {0E:21} rules...\n Eh, whatever\""
  },
  {
   "id": 55,
@@ -402,32 +402,32 @@
  {
   "id": 80,
   "ja": "「ほう……\n　『バトル計』を持ってるのか？\n　って事は\n　アンタ、傭兵か何かか？」{01}「ま、そんな事はどうでもいいか。\n　そうだ、俺にカードで勝ったら\n　それに面白い機能ふやしてやるよ\n　ただし、１プレー３００ギルだ」",
-  "en": ""
+  "en": "\"Oh...\n you got a 'Battle Meter'?\n Which means\n you're a merc or somethin'?\"{01}\"Eh, that don't matter.\n I know, if you beat me at cards,\n I'll add a fun feature to it.\n But it's 300 Gil a game\""
  },
  {
   "id": 81,
   "ja": "「はいはい、約束だ\n　チョットその『バトル計』貸してみな」{01}「これをこうして…」",
-  "en": ""
+  "en": "\"All right, a promise is a promise.\n Lemme borrow that 'Battle Meter' a sec\"{01}\"Do this like so...\""
  },
  {
   "id": 82,
   "ja": "「ほらよ、完成だ。\n　これで、さらに細かい記録も\n　見れるようになるぜ」",
-  "en": ""
+  "en": "\"There ya go, done.\n Now you can see\n even more detailed records\""
  },
  {
   "id": 83,
   "ja": "「ふふん、いいぜ\n　勝負をしたけりゃ３００ギルだしな」",
-  "en": ""
+  "en": "\"Heh heh, fine by me.\n If you want a match, cough up 300 Gil\""
  },
  {
   "id": 84,
   "ja": "「おいおい、金が足りねぇよ」",
-  "en": ""
+  "en": "\"Hey, hey, you're short on money\""
  },
  {
   "id": 85,
   "ja": "「１プレー３００ギルだ」\nはい\nいいえ",
-  "en": ""
+  "en": "\"300 Gil a game\"\nYes\nNo"
  },
  {
   "id": 86,
@@ -437,41 +437,41 @@
  {
   "id": 87,
   "ja": "「ほう、{0E:22}ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in {0E:22} rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 88,
   "ja": "「ほう、{0E:20}ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in {0E:20} rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 89,
   "ja": "「ほう、{0E:25}ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in {0E:25} rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 90,
   "ja": "「ほう、{0E:26}ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in {0E:26} rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 91,
   "ja": "「ほう、{0E:23}ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in {0E:23} rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 92,
   "ja": "「ほう、Ｆ．Ｈ．ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in F.H. rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 93,
   "ja": "「ほう、宇宙ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in Space rules, you say?\n Eh, that's fine\""
  },
  {
   "id": 94,
   "ja": "「ほう、{0E:21}ルールもまぜてだって？\n　まぁ、それでいいや」",
-  "en": ""
+  "en": "\"Oh, mix in {0E:21} rules, you say?\n Eh, that's fine\""
  }
 ]
