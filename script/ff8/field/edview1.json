@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ラグナ\n「お！\n　わざわざ、待っててくれたのか！？」",
-  "en": ""
+  "en": "Laguna\n\"Oh!\n You went and waited for me!?\""
  },
  {
   "id": 1,
@@ -12,57 +12,57 @@
  {
   "id": 2,
   "ja": "ラグナ\n「気を付けて行けよ！\n　また、つかまったりすんなよ！」",
-  "en": ""
+  "en": "Laguna\n\"Take care out there!\n Don't go gettin' caught again!\""
  },
  {
   "id": 3,
   "ja": "（しまった！）{01}（外に出られたら一緒に飯食って\n　昼寝しようって、約束したのに……！）{01}（まぁ……奴にとっては\n　外で自由に動けるほうが、ごちそう……{09:30}か）",
-  "en": ""
+  "en": "(Dang!){01}(I promised we'd eat grub together and\n take a nap once we got out...!){01}(Well... for him, I guess bein' free\n to move around outside is a feast...{09:30}huh)"
  },
  {
   "id": 4,
   "ja": "ラグナ\n「！」",
-  "en": ""
+  "en": "Laguna\n\"!\""
  },
  {
   "id": 5,
   "ja": "「大丈夫だ……{09:30}彼も\n　『反アデル派』の仲間だ」{01}「研究所まわりの重要な情報は\n　オダイン博士の助手の彼から手に入る」",
-  "en": ""
+  "en": "\"It's okay...{09:30}he's\n one of us 'Anti-Adel' folks too\"{01}\"We get important info about the lab\n from him, Dr. Odine's assistant\""
  },
  {
   "id": 6,
   "ja": "博士の助手\n「新しい仲間ですか……？\n　歓迎しますよ、よろしく！」{01}「下で派手にやっていたようですが……{09:30}\n　まぁ……{09:30}この研究所を離れるには\n　ちょうど時期がよかったかもしれませんね」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"A new comrade...?\n Welcome, pleased to meet you!\"{01}\"Seems you made quite a scene down there...{09:30}\n well...{09:30}it may have been just the right\n time to leave this lab\""
  },
  {
   "id": 7,
   "ja": "「博士がどうかしたのか？\n　それとも、アデルが\n　ここの研究に見切りをつけたのか？」",
-  "en": ""
+  "en": "\"Something up with the Doctor?\n Or has Adel given up\n on the research here?\""
  },
  {
   "id": 8,
   "ja": "博士の助手\n「オダイン博士のほうですよ。\n　博士……また{09:30}やってくれました」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"It's Dr. Odine.\n The Doctor...{09:30}has done it again\""
  },
  {
   "id": 9,
   "ja": "博士の助手\n「大～きいルナティック・パンドラより\n　ちっちゃな……ちっちゃなオモチャを見つけたらしいです」{01}「博士の興味は……どうやら、その……{09:30}\n　エルオーネという子供に移ったと思われます」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"Seems he's found a tiny... tiny toy\n instead of the bi~g Lunatic Pandora\"{01}\"The Doctor's interest... it seems...{09:30}\n has moved to this child named Ellone\""
  },
  {
   "id": 10,
   "ja": "ラグナ\n「エルオーネ！？」",
-  "en": ""
+  "en": "Laguna\n\"Ellone!?\""
  },
  {
   "id": 11,
   "ja": "「知ってるのか？」",
-  "en": ""
+  "en": "\"You know her?\""
  },
  {
   "id": 12,
   "ja": "キロス\n「知ってるも何も……{09:30}彼女をさがしていて……\n　ここに来たようなものだな……」",
-  "en": ""
+  "en": "Kiros\n\"Know her...{09:30}looking for her\n is more or less why we came here...\""
  },
  {
   "id": 13,
@@ -72,167 +72,167 @@
  {
   "id": 14,
   "ja": "ラグナ\n「どこにいる！？」",
-  "en": ""
+  "en": "Laguna\n\"Where is she!?\""
  },
  {
   "id": 15,
   "ja": "ラグナ\n「エルオーネは、今どこにいるんだ！？」",
-  "en": ""
+  "en": "Laguna\n\"Where's Ellone right now!?\""
  },
  {
   "id": 16,
   "ja": "博士の助手\n「まぁ、落ちついてください……\n　私は、居場所までは聞いてませんが{09:30}\n　オダイン博士なら、きっと……」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"Now, please calm down...\n I haven't heard where she is,{09:30}\n but Dr. Odine surely...\""
  },
  {
   "id": 17,
   "ja": "ラグナ\n「オダインだな！？{09:30}\n　よし、戻るぞ！！」{01}「あんたたちには迷惑をかけたな。\n　今のうちに逃げたほうがいいぜ、じゃぁな！」",
-  "en": ""
+  "en": "Laguna\n\"Odine, huh!?{09:30}\n Okay, we're goin' back!!\"{01}\"Sorry we caused you guys trouble.\n Better get away while you can, see ya!\""
  },
  {
   "id": 18,
   "ja": "「ちょっと待ってくれよ！\n　助けるだけ助けておいて、それはないだろ？」",
-  "en": ""
+  "en": "\"Hold on a sec!\n You save us and then just leave? No way\""
  },
  {
   "id": 19,
   "ja": "「そのエルオーネって娘さんを捜しているんですね？\n　だったら、いずれ仲間が必要になる時が来ますよ」{01}「エスタの国……いや、アデル相手に\n　あなたたち３人だけじゃ……つらいと思います」{01}「どうですか、ワタシたちにも協力させてくれませんか？\n　腕は無理ですが、知識と情報なら、いくらでも……」",
-  "en": ""
+  "en": "\"You're lookin' for this girl Ellone, right?\n Then the time'll come when you need allies\"{01}\"Against Esta... no, against Adel,\n just the 3 of you... it'll be tough\"{01}\"What do you say, will you let us help too?\n Not muscle, but knowledge and info, plenty...\""
  },
  {
   "id": 20,
   "ja": "キロス\n「悪くない……相談だと思うが……{09:30}\n　私たちはエスタに対してあまりにも無知だ」{01}「この前のように……街中でつかまるのは\n　私は{09:30}二度とごめんだ……\n　きっとウォードだって、そう思っているさ」",
-  "en": ""
+  "en": "Kiros\n\"Not a bad... offer, I think...{09:30}\n We're far too ignorant about Esta\"{01}\"Getting caught in town like last time...\n I{09:30} never want that again...\n I'm sure Ward feels the same\""
  },
  {
   "id": 21,
   "ja": "ラグナ\n「ん？　……{09:30}あ……{09:30}う……{09:30}よし、わかった！」{01}「あんたたちにも手伝ってもらう。{09:30}\n　けど、その代わりと言っちゃなんだが……」{01}「オレもあんたたちの『反アゼレ派』とやらを\n　手伝わせてもらう！」",
-  "en": ""
+  "en": "Laguna\n\"Hm? ...{09:30}Ah...{09:30}uh...{09:30}okay, got it!\"{01}\"You guys'll help us out.{09:30}\n But in exchange, so to speak...\"{01}\"I'll help out with this 'Anti-Abby'\n thing of yours!\""
  },
  {
   "id": 22,
   "ja": "キロス\n「『ア・デ・ル』……だ」{01}「『いいかげん、１文字しか合わないのは\n　はずかしいからやめろ……』」{01}「と、ウォードが言いたそうにしている視線を\n　痛いほど感じないか、ラグナ君？」",
-  "en": ""
+  "en": "Kiros\n\"'A-D-E-L'...it is\"{01}\"'Getting only 1 letter right is getting\n embarrassing, so cut it out...'\"{01}\"Don't you feel Ward's gaze painfully,\n as if he wants to say that, Laguna?\""
  },
  {
   "id": 23,
   "ja": "ラグナ\n「あぁ、あぁ、感じてるよ！\n　いつだって感じてるさ！」{01}「でもよ、名前なんかどうだっていいんだ！\n　中にこもってるハートが大事なんだよ、ハートがよ！\n　それさえしっかりしてりゃ、なんだって大丈夫なんだよ！」",
-  "en": ""
+  "en": "Laguna\n\"Yeah, yeah, I feel it!\n I always feel it!\"{01}\"But y'know, names don't matter!\n What counts is the heart inside, the heart!\n As long as that's solid, anything's okay!\""
  },
  {
   "id": 24,
   "ja": "「……あぁ……そのとおりだ！\n　なんだか、むちゃくちゃだけど、あんた{09:30}いい！」{01}「やっぱり……あんたに\n　引っ張っていってもらいたい……勝手な希望だが……」",
-  "en": ""
+  "en": "\"...Yeah... that's right!\n Kinda crazy, but you're{09:30} great!\"{01}\"I knew it... I want you to lead us...\n It's a selfish wish, but...\""
  },
  {
   "id": 25,
   "ja": "ラグナ\n「よし、任せろ！　エルオーネが見つかったら\n　そいつを引き受けてやるぜ！」{01}「じゃぁ、ちょっくら、オダインに聞いてくるから\n　待っててくれ！」",
-  "en": ""
+  "en": "Laguna\n\"Okay, leave it to me! Once we find Ellone,\n I'll take that job on!\"{01}\"Well, I'm gonna go ask Odine real quick,\n so wait for me!\""
  },
  {
   "id": 26,
   "ja": "（また、やっちまった！{09:30}\n　軽く返事するのは、オレの悪いクセだ……）{01}（でも……今までだって、なんとかなったし\n　……まぁ、なんとかなるか？）",
-  "en": ""
+  "en": "(Did it again!{09:30}\n Answerin' so lightly's my bad habit...){01}(But... things always worked out before\n ...well, I guess it'll work out?)"
  },
  {
   "id": 27,
   "ja": "「エルオーネって子は……{09:30}\n　よっぽど大事な彼女なのか……？」",
-  "en": ""
+  "en": "\"This girl Ellone...{09:30}\n she must be a really important girlfriend...?\""
  },
  {
   "id": 28,
   "ja": "ラグナ\n「ん……？\n　あぁ、そんなところだ」",
-  "en": ""
+  "en": "Laguna\n\"Hm...?\n Ah, somethin' like that\""
  },
  {
   "id": 29,
   "ja": "キロス\n「ラグナ君……」{01}「見栄を張るのは大人げないぞ……{09:30}\n　父と娘のような関係……と普通は言うな」",
-  "en": ""
+  "en": "Kiros\n\"Laguna...\"{01}\"Putting on airs is childish...{09:30}\n 'like father and daughter' is the usual term\""
  },
  {
   "id": 30,
   "ja": "ラグナ\n「エルは、ちっちゃくても、立派な『れでぃ～』だ」{01}「『父と娘のような関係』などという\n　やぼったい名称で呼ぶと、彼女は怒るだろ？」{01}「だから『大事な彼女』というのは\n　見栄と言うより、恐怖におののいてって感じだ」",
-  "en": ""
+  "en": "Laguna\n\"Elle may be tiny, but she's a fine 'lay~dy'\"{01}\"If I used a clunky name like 'like\n father and daughter', she'd get mad, right?\"{01}\"So 'important girlfriend' ain't so much\n airs as me tremblin' in fear, sorta\""
  },
  {
   "id": 31,
   "ja": "キロス\n「とても……{09:30}嘘クサいが……確かに\n　彼女を怒らせるのは、得策ではないのは事実だ」",
-  "en": ""
+  "en": "Kiros\n\"That's very...{09:30}fishy, but it's true that\n making her mad is not a wise move\""
  },
  {
   "id": 32,
   "ja": "ラグナ\n「だろ～～？」{01}「……覚えてるか？\n　あの『Ｊの悲劇』……」",
-  "en": ""
+  "en": "Laguna\n\"Ri~~ght?\"{01}\"...Remember?\n That 'Tragedy of J'...\""
  },
  {
   "id": 33,
   "ja": "キロス\n「ああ……」{01}「軽く怒らせた時、靴にジャム仕込まれて\n　おまえ……本当に半泣きになっていたな……」",
-  "en": ""
+  "en": "Kiros\n\"Ah...\"{01}\"When you made her a little mad, she put jam\n in your shoes... you were half in tears...\""
  },
  {
   "id": 34,
   "ja": "ラグナ\n「今……思い出しても{09:30}\n　鳥肌が立つぜ……」",
-  "en": ""
+  "en": "Laguna\n\"Even now...{09:30}just thinkin' about it\n gives me goosebumps...\""
  },
  {
   "id": 35,
   "ja": "「な、なんか……{09:30}\n　スゴそうな彼女……だな……」",
-  "en": ""
+  "en": "\"S-sounds like...{09:30}\n quite a girl... she is...\""
  },
  {
   "id": 36,
   "ja": "「早く助けないと……{09:30}\n　エラい目に……あいそうだな……」",
-  "en": ""
+  "en": "\"If you don't save her soon...{09:30}\n looks like... you'll be in big trouble...\""
  },
  {
   "id": 37,
   "ja": "博士の助手\n「オダイン博士なら、きっと\n　居場所を知っていると思いますが……」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"I think Dr. Odine surely\n knows where she is, but...\""
  },
  {
   "id": 38,
   "ja": "「{06:25}【研究所】{06:27}にいないのなら……{09:30}\n　{06:25}【下】{06:27}に行ってるんじゃないですかね……？」",
-  "en": ""
+  "en": "\"If he isn't in the {06:25}[Lab]{06:27}...{09:30}\n maybe he's gone {06:25}[Down Below]{06:27}...?\""
  },
  {
   "id": 39,
   "ja": "ラグナ\n「おい！\n　待てよ……どこか教えろって！」",
-  "en": ""
+  "en": "Laguna\n\"Hey!\n Wait... tell me where!\""
  },
  {
   "id": 40,
   "ja": "オダイン博士\n「……{09:30}『オダ研』でおじゃる！」",
-  "en": ""
+  "en": "Dr. Odine\n\"...{09:30}The 'Oda Lab', forsooth!\""
  },
  {
   "id": 41,
   "ja": "オダイン博士\n「エルオーネは、そこにいるでおじゃる」",
-  "en": ""
+  "en": "Dr. Odine\n\"Ellone is there, forsooth\""
  },
  {
   "id": 42,
   "ja": "博士の助手\n（ひそひそ……{06:25}【オダイン博士の研究所】{06:27}のことですよ）",
-  "en": ""
+  "en": "Doctor's Assistant\n(Psst... he means {06:25}[Dr. Odine's Lab]{06:27})"
  },
  {
   "id": 43,
   "ja": "博士の助手\n「そこに行くには……ここを…………こう{09:30}\n　……そして……そこを……{09:30}こうです」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"To get there... here...... like this,{09:30}\n ...and then... there...{09:30}like this\""
  },
  {
   "id": 44,
   "ja": "ラグナ\n「なるほど……{09:30}さっぱり、わからんな」",
-  "en": ""
+  "en": "Laguna\n\"I see...{09:30}I don't get it at all\""
  },
  {
   "id": 45,
   "ja": "ラグナ\n「キロス……{09:30}あとは任せた！」",
-  "en": ""
+  "en": "Laguna\n\"Kiros...{09:30}I'm leavin' the rest to you!\""
  },
  {
   "id": 46,
   "ja": "博士の助手\n「すぐ合流しますが、その時まで\n　幸運を祈っています」{01}「皆さん、お気をつけて！」",
-  "en": ""
+  "en": "Doctor's Assistant\n\"We'll join you soon, but till then,\n we're wishing you luck\"{01}\"Everyone, take care!\""
  },
  {
   "id": 47,
