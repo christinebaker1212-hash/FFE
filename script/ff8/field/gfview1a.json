@@ -2,112 +2,112 @@
  {
   "id": 0,
   "ja": "「ふん」",
-  "en": ""
+  "en": "\"Hmph\""
  },
  {
   "id": 1,
   "ja": "「勝負か客か？」\n（……客だ）\n（わかってるだろ？　勝負だ）\n（……なんでもない）",
-  "en": ""
+  "en": "\"A match or a customer?\"\n(...Customer)\n(You know already, right?  A match)\n(...Nothing)"
  },
  {
   "id": 2,
   "ja": "「なにか用かい？\n　若い旅人さんよ」",
-  "en": ""
+  "en": "\"Need something?\n Young traveler\""
  },
  {
   "id": 3,
   "ja": "「俺たちは、この村に雇われた傭兵だ。\n　甘く見てると痛い目にあうぜ」",
-  "en": ""
+  "en": "\"We're mercenaries hired by this village.\n Take us lightly and you'll get hurt\""
  },
  {
   "id": 4,
   "ja": "「なんてったって、俺たちは\n　あのガーデンの卒業生なんだからな」",
-  "en": ""
+  "en": "\"After all, we're graduates\n of the Garden\""
  },
  {
   "id": 5,
   "ja": "「……え？\n　おまえたちも、ガーデンの生徒なの？」",
-  "en": ""
+  "en": "\"...Huh?\n You guys are Garden students too?\""
  },
  {
   "id": 6,
   "ja": "「しかもＳｅｅＤなの！？」",
-  "en": ""
+  "en": "\"And you're SeeD!?\""
  },
  {
   "id": 7,
   "ja": "「じゃ、俺たちの後輩ってわけか。\n　せいぜい頑張りたまえ。　はっはっは」",
-  "en": ""
+  "en": "\"Then you're our juniors, eh.\n Do your best.  Ha ha ha\""
  },
  {
   "id": 8,
   "ja": "「あ、あのさ……\n　あいつはああ言ってるけど\n　俺たち、実は卒業生ではないんだ」",
-  "en": ""
+  "en": "\"Uh, y'know...\n whatever he says,\n we're not actually graduates\""
  },
  {
   "id": 9,
   "ja": "「その……途中であきらめたっていうか\n　やめちゃったっていうか……」",
-  "en": ""
+  "en": "\"Er... we kinda gave up partway,\n or kinda quit, or...\""
  },
  {
   "id": 10,
   "ja": "「でも、こういう小さな村を守るって\n　選択肢もありだろ？」",
-  "en": ""
+  "en": "\"But protecting a small village like this\n is an option too, right?\""
  },
  {
   "id": 11,
   "ja": "「傭兵暮らしもいいもんだぜ。\n　飯つき風呂つき、払いも良いと来てる」",
-  "en": ""
+  "en": "\"The mercenary life ain't bad.\n Meals included, bath included, and good pay\""
  },
  {
   "id": 12,
   "ja": "「聞くところによると、この村を\n　影から援助してる人物がいるそうだ。\n　この村に何か思い入れでもあるのかな？」",
-  "en": ""
+  "en": "\"From what I hear, there's someone\n backing this village from the shadows.\n Maybe they're attached to it somehow?\""
  },
  {
   "id": 13,
   "ja": "「いいんだな？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"You sure?\"\nYes\nNo"
  },
  {
   "id": 14,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことバラムのルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Balamb rules with ours\n and play a game!\""
  },
  {
   "id": 15,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことガルバディアのルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Galbadia rules with ours\n and play a game!\""
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことトラビアのルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Trabia rules with ours\n and play a game!\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことセントラのルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Centra rules with ours\n and play a game!\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことドールのルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Dollet rules with ours\n and play a game!\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the F.H. rules with ours\n and play a game!\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　ここと宇宙のルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Space rules with ours\n and play a game!\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことエスタのルールをまぜて\n　ゲームをやってみるぞ！」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n We'll try mixing the Esta rules with ours\n and play a game!\""
  },
  {
   "id": 22,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "「本物のＳｅｅＤって、カードも強い？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Are real SeeDs good at cards too?\"\nYes\nNo"
  },
  {
   "id": 49,
@@ -252,41 +252,41 @@
  {
   "id": 50,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことバラムのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 51,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことガルバディアのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 52,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことトラビアのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 53,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことセントラのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 54,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことドールのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 55,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 56,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　ここと宇宙のルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 57,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな！\n　こことエスタのルールをまぜて\n　ゲームをやろう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area!\n Let's mix in the Esta rules with ours\n and play a game\""
  }
 ]
