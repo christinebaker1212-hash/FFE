@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "ニーダ\n「よぉ、{03:30}」",
-  "en": ""
+  "en": "Nida\n\"Hey, {03:30}\""
  },
  {
   "id": 39,
@@ -202,22 +202,22 @@
  {
   "id": 40,
   "ja": "ニーダ\n「なっ！　ひでぇなぁ\n　俺だよ、俺」{01}「一緒に、ＳｅｅＤ試験に\n　合格したじゃねぇか」",
-  "en": ""
+  "en": "Nida\n\"What! That's harsh,\n it's me, me\"{01}\"We passed the SeeD exam\n together, didn't we\""
  },
  {
   "id": 41,
   "ja": "{03:30}\n「忘れてた」",
-  "en": ""
+  "en": "{03:30}\n\"I forgot\""
  },
  {
   "id": 42,
   "ja": "ニーダ\n「ガクッ」",
-  "en": ""
+  "en": "Nida\n\"Oof\""
  },
  {
   "id": 43,
   "ja": "ニーダ\n「ま、まぁ、おまえらしいけどな」",
-  "en": ""
+  "en": "Nida\n\"W-well, that's just like you\""
  },
  {
   "id": 44,

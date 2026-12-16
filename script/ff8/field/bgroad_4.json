@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "ガーデン教師\n「シド学園長め\n　意外といい駒をもってる……」",
-  "en": ""
+  "en": "Garden Faculty\n\"That Headmaster Cid has\n better pieces than I thought...\""
  },
  {
   "id": 2,
   "ja": "ガーデン教師\n「ラチがあかん\n　モンスターを呼ぶぞ」",
-  "en": ""
+  "en": "Garden Faculty\n\"This is getting nowhere.\n I'm calling the monsters\""
  },
  {
   "id": 3,
   "ja": "助けに入る\nマスター派なので見てる",
-  "en": ""
+  "en": "Step in to help\nI'm Master's faction, so just watch"
  },
  {
   "id": 4,
@@ -27,42 +27,42 @@
  {
   "id": 5,
   "ja": "{03:30}\n「助けに入るぞ！」",
-  "en": ""
+  "en": "{03:30}\n\"I'm stepping in!\""
  },
  {
   "id": 6,
   "ja": "カドワキ先生\n「まったく……」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Honestly...\""
  },
  {
   "id": 7,
   "ja": "カドワキ先生\n「ほら、立てるかい」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Here, can you stand?\""
  },
  {
   "id": 8,
   "ja": "「俺は、マスター派だぞ……」",
-  "en": ""
+  "en": "\"I'm Master's faction, you know...\""
  },
  {
   "id": 9,
   "ja": "カドワキ先生\n「馬鹿いってるんじゃないよ\n　怪我人に学園長派もマスター派も\n　ないだろ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Don't talk nonsense.\n The injured aren't Headmaster's\n faction or Master's faction\""
  },
  {
   "id": 10,
   "ja": "カドワキ先生\n「ほら、{03:30}\n　アンタもボサッとしてないで\n　手伝いなさい」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Here, {03:30},\n don't just stand there gawking,\n help out\""
  },
  {
   "id": 11,
   "ja": "カドワキ先生\n「ここにはシド学園長はいないよ。\n　他に行きな」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Headmaster Cid isn't here.\n Go on somewhere else\""
  },
  {
   "id": 12,
   "ja": "ニーダ\n「よぉ、{03:30}」",
-  "en": ""
+  "en": "Nida\n\"Hey, {03:30}\""
  },
  {
   "id": 13,
@@ -72,42 +72,42 @@
  {
   "id": 14,
   "ja": "ニーダ\n「なっ！　ひでぇなぁ\n　俺だよ、俺」{01}「一緒に、ＳｅｅＤ試験に\n　合格したじゃねぇか」",
-  "en": ""
+  "en": "Nida\n\"What! That's harsh,\n it's me, me\"{01}\"We passed the SeeD exam\n together, didn't we\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「忘れてた」",
-  "en": ""
+  "en": "{03:30}\n\"I forgot\""
  },
  {
   "id": 16,
   "ja": "ニーダ\n「ガクッ」",
-  "en": ""
+  "en": "Nida\n\"Oof\""
  },
  {
   "id": 17,
   "ja": "ニーダ\n「ま、まぁ、おまえらしいけどな」",
-  "en": ""
+  "en": "Nida\n\"W-well, that's just like you\""
  },
  {
   "id": 18,
   "ja": "ニーダ\n「ここは、俺に任せとけよ。\n　きっちり敵を引き付けて\n　きっちり守ってやるさ」",
-  "en": ""
+  "en": "Nida\n\"Leave this to me.\n I'll draw the enemy in good\n and hold the line good\""
  },
  {
   "id": 19,
   "ja": "ニーダ\n「悪いな{03:30}\n　今は入れられない」",
-  "en": ""
+  "en": "Nida\n\"Sorry, {03:30},\n can't let you in right now\""
  },
  {
   "id": 20,
   "ja": "「ここには\n　学園長はいないぜ」",
-  "en": ""
+  "en": "\"The Headmaster\n isn't here\""
  },
  {
   "id": 21,
   "ja": "「悪いな\n　今は立ち入り禁止だ」",
-  "en": ""
+  "en": "\"Sorry,\n it's off-limits right now\""
  },
  {
   "id": 22,
@@ -117,47 +117,47 @@
  {
   "id": 23,
   "ja": "「おはようございます先輩！\n　ＳｅｅＤ試験頑張って下さい」",
-  "en": ""
+  "en": "\"Good morning, sir!\n Good luck on the SeeD exam\""
  },
  {
   "id": 24,
   "ja": "「おはようございます先輩！\n　ＳｅｅＤおめでとうございます」",
-  "en": ""
+  "en": "\"Good morning, sir!\n Congratulations on making SeeD\""
  },
  {
   "id": 25,
   "ja": "「あれ？　先輩もカドワキ先生に\n　相談事ですか？」",
-  "en": ""
+  "en": "\"Huh? Are you here to see\n Dr. Kadowaki for advice too, sir?\""
  },
  {
   "id": 26,
   "ja": "「今日も、カドワキ先生に\n　お話聞いてもらっちゃった」",
-  "en": ""
+  "en": "\"Dr. Kadowaki listened\n to me talk again today\""
  },
  {
   "id": 27,
   "ja": "「はぁ……\n　いけない、いけない\n　ため息つくと、幸せが逃げるっていうしね」",
-  "en": ""
+  "en": "\"Sigh...\n No, no, they say sighing\n makes your happiness run away\""
  },
  {
   "id": 28,
   "ja": "「やっぱり、カドワキ先生に\n　相談のってもらおうかな…」",
-  "en": ""
+  "en": "\"Maybe I should ask\n Dr. Kadowaki for advice after all...\""
  },
  {
   "id": 29,
   "ja": "「風邪は万病のもとってね。\n　早いうちになおすのが１番」",
-  "en": ""
+  "en": "\"A cold's the root of all ills, they say.\n Best to cure it early\""
  },
  {
   "id": 30,
   "ja": "「私たちも、体が資本だからねぇ。\n　いつでも健康に気を使うのはいい事よ」",
-  "en": ""
+  "en": "\"For us, our bodies are our capital.\n Minding your health is always good\""
  },
  {
   "id": 31,
   "ja": "「わたし、こうやって\n　ガーデン内を散歩するのって\n　結構すきなのよね」",
-  "en": ""
+  "en": "\"I really kinda like\n taking walks around\n Garden like this\""
  },
  {
   "id": 32,
@@ -172,12 +172,12 @@
  {
   "id": 34,
   "ja": "ニーダ\n「こんな時でも\n　カードを忘れないとはな……」",
-  "en": ""
+  "en": "Nida\n\"Even at a time like this\n you don't forget your cards...\""
  },
  {
   "id": 35,
   "ja": "ニーダ\n「よし勝負だ！」\nはい\nいいえ",
-  "en": ""
+  "en": "Nida\n\"All right, a match!\"\nYes\nNo"
  },
  {
   "id": 36,

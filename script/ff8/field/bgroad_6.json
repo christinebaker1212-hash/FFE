@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "キスティス\n「ねえ、{03:30}。\n　なにか悩んでることはないの？」",
-  "en": ""
+  "en": "Quistis\n\"Say, {03:30}.\n Is anything troubling you?\""
  },
  {
   "id": 2,
@@ -17,51 +17,51 @@
  {
   "id": 3,
   "ja": "キスティス\n「……べつに」",
-  "en": ""
+  "en": "Quistis\n\"...Not really\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「あははっ！」",
-  "en": ""
+  "en": "Quistis\n\"Ahaha!\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「なにがそんなに\n　おかしい？」",
-  "en": ""
+  "en": "{03:30}\n\"What's so\n funny?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「おかしい？\n　ちがうちがう！　うれしいの」",
-  "en": ""
+  "en": "Quistis\n\"Funny?\n No, no! I'm happy\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「生徒を少しだけ理解できた。\n　だから、うれしいってだけ」",
-  "en": ""
+  "en": "Quistis\n\"I understood my student a little.\n That's all, it makes me happy\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「俺はそんなに\n　単純じゃない」",
-  "en": ""
+  "en": "{03:30}\n\"I'm not that\n simple\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「じゃあ、話しなさいよ」",
-  "en": ""
+  "en": "Quistis\n\"Then talk to me\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「あなたのこと、もっと\n　聞かせてちょうだい」",
-  "en": ""
+  "en": "Quistis\n\"Tell me more\n about yourself\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「先生には関係……」",
-  "en": ""
+  "en": "{03:30}\n\"That's none of your...\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「関係ないだろ！」",
-  "en": ""
+  "en": "Quistis\n\"None of your business!\""
  }
 ]
