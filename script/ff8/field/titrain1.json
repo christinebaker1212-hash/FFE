@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "デリング大統領\n「……{09:50}\n　これでは、あのお方も気苦労が絶えんな」{01}「まぁ、今の私には……\n　直接関係の無いことかもしれんがな」",
-  "en": "President Deling\n\"...{09:50}\n At this rate, that person's worries never end.\"{01}\"Well, for me at present...\n it may not be my direct concern.\""
+  "en": "President Deling\n\"...{09:50}\n That person's worries will never end.\"{01}\"Well, for me at present...\n perhaps it's no direct concern of mine.\""
  },
  {
   "id": 5,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ガルバディア将校\n（内装が安っぽくなっていたような気が{09:50}\n　気のせいか……）",
-  "en": "Galbadian Officer\n(I feel like the interior got cheaper-looking{09:50}\n or is it just me...)"
+  "en": "Galbadian Officer\n(I feel like the interior got cheaper-looking...{09:50}\n or is it just me...)"
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "デリング大統領\n「抵抗をしたら……\n　どうなるというのかね……{09:60}お嫁{09:50}さん」",
-  "en": "President Deling\n\"And if I do fight...\n what happens then...{09:60} little{09:50} bride.\""
+  "en": "President Deling\n\"And if I do fight...\n what happens then...{09:60} little{09:50} bride?\""
  },
  {
   "id": 21,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "デリング大統領\n「残念だったな……」{01}「私は大統領ではない。\n　世間で言うところの影武者という奴だ」",
-  "en": "President Deling\n\"Too bad...\"{01}\"I am not the President.\n What the world calls a body double?\""
+  "en": "President Deling\n\"Too bad...\"{01}\"I am not the President.\n What the world would call a body double.\""
  },
  {
   "id": 24,
   "ja": "デリング偽大統領\n「{0E:24}にはレジスタンスが多いと\n　もっぱらの噂だったが……」{01}「軽く偽の情報を流しただけで\n　あっさり引っかかるとは……{09:60}程度の低い\n　レジスタンスしかいないようだな……」",
-  "en": "Fake President Deling\n\"Rumor had it there were\n plenty of resistance in {0E:24}...\"{01}\"Yet you fell for some lightly leaked\n false intel so easily...{09:60} seems the\n resistance here is a low-grade lot...\""
+  "en": "Fake President Deling\n\"Rumor had it there were\n plenty of resistance in {0E:24}...\"{01}\"Yet you fell so easily for a little\n leaked false intel...{09:60} seems the\n resistance here is a low-grade lot...\""
  },
  {
   "id": 25,

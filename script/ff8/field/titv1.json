@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ワッツ\n「大統領がスタジオ入りしたッス」{01}「警備兵がものすごく増えてるから\n　もう突入は無理ッス！」",
-  "en": "Watts\n\"The President's entered the studio, sir.\"{01}\"Guards have shot way up,\n so storming in is impossible now, sir!\""
+  "en": "Watts\n\"The President's entered the studio, sir.\"{01}\"The guards have multiplied like crazy,\n so storming in is impossible now, sir!\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:34}\n「まともに突入しても\n　やられちゃうよね？」",
-  "en": "{03:34}\n\"If we just storm in,\n we'll get beaten, right?\""
+  "en": "{03:34}\n\"If we just storm in,\n we'll get wiped out, right?\""
  },
  {
   "id": 12,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "{03:34}\n「決定に従う？\n　それが仕事？」",
-  "en": "{03:34}\n\"Follow decisions?\n That's your job?\""
+  "en": "{03:34}\n\"Follow my decisions?\n That's your job?\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「命令に従うだけなんて\n　と～っても楽な人生よね」",
-  "en": "{03:34}\n\"Just following orders,\n what a su~per easy life.\""
+  "en": "{03:34}\n\"Just following orders...\n what a su~per easy life.\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "{03:34}\n「な、なによ。\n　なにかあるなら言いなさいよ」\nああ、言ってやる\nやめておく",
-  "en": "{03:34}\n\"Wh-what's that supposed to mean.\n If you've got something to say, say it.\"\nFine, I'll say it\nForget it"
+  "en": "{03:34}\n\"Wh-what's that supposed to mean?\n If you've got something to say, say it.\"\nFine, I'll say it\nForget it"
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "{03:30}\n「３人で床に座って作戦会議？\n　その作戦もすぐに変更だって？」{01}「しかも、俺たちの意見がないと\n　決められないんだろ？」",
-  "en": "{03:30}\n\"A strategy meeting, 3 people on the floor?\n And that plan changes right away?\"{01}\"And you can't even decide\n without our input, right?\""
+  "en": "{03:30}\n\"3 of you on the floor for a strategy meeting?\n And that plan changes right away?\"{01}\"And you can't even decide\n without our input, right?\""
  },
  {
   "id": 25,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "{03:34}\n「でも、そんなに簡単じゃないよね」{01}「みんなは雇われただけだもんね。\n　仲間ってわけにはいかないよね」",
-  "en": "{03:34}\n\"But it's not that simple, is it.\"{01}\"You were all just hired, after all.\n It's not like we're comrades.\""
+  "en": "{03:34}\n\"But it's not that simple, is it?\"{01}\"You were all just hired, after all.\n It's not like we're comrades.\""
  },
  {
   "id": 35,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "{03:34}\n「やっぱり子供の遊びみたいに\n　見えちゃう？」",
-  "en": "{03:34}\n\"I guess it does look\n like kids playing?\""
+  "en": "{03:34}\n\"So it does look\n like kids playing?\""
  },
  {
   "id": 38,

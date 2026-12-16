@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "長老のおつき\n「それにしても、見た目もーちっと\n　かっこよくなんないもんすかねえ。\n　背が伸びるのが、せめてもの救いすかねえ」",
-  "en": "Elder's Attendant\n\"Still, can't he look a li'l\n cooler or somethin'.\n Gettin' taller's the one saving grace, yup.\""
+  "en": "Elder's Attendant\n\"Still, can't he look a li'l\n cooler or somethin'?\n Gettin' taller's the one saving grace, yup.\""
  },
  {
   "id": 2,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "長老\n「彼がその様子では、完成にはもう一人\n　必要かもしれないですね」",
-  "en": "Elder\n\"If he's like that, finishing it\n may need one more person.\""
+  "en": "Elder\n\"If he's like that, we may need\n one more person to finish it.\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "長老\n「私がどうにかできるものなら、何とかしますが……\n　こと作業の話になると『長老』も何もありませんから」",
-  "en": "Elder\n\"If I could fix it myself, I would...\n but in the work, 'Elder' means nothing.\""
+  "en": "Elder\n\"If I could fix it myself, I would...\n but in the work, 'Elder' counts for nothing.\""
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "{03:30}\n「大きなお世話かも知れないが……\n　嫌な事を押しつけても仕方がないと思うが……」",
-  "en": "{03:30}\n\"It may be none of my business, but...\n forcing what one hates on them is pointless...\""
+  "en": "{03:30}\n\"It may be none of my business, but...\n there's no point forcing it on him...\""
  },
  {
   "id": 18,
