@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "キスティス\n「……魔法とＧ．Ｆ．の副作用。\n　これがそうなんだわ」{01}「魔法やＧ．Ｆ．は力を与えてくれる。\n　でも、それは大切なものと引き替えなの。\n　脳に直接作用するものだから……」",
-  "en": "Quistis\n\"...A side effect of magic and G.F.\n So this is it.\"{01}\"Magic and G.F. give us power.\n But it's in exchange for something important.\n Since they act directly on the brain...\""
+  "en": "Quistis\n\"...The side effect of magic and G.F.\n That's what this is.\"{01}\"Magic and G.F. give us power.\n But it's in exchange for something important.\n Since they act directly on the brain...\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:30}\n「そうだったな。\n　まあ、理由がわかればいいんだ」",
-  "en": "{03:30}\n\"That's right.\n Well, as long as we know why.\""
+  "en": "{03:30}\n\"So that's how it was.\n Well, as long as we know the reason.\""
  },
  {
   "id": 11,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "キスティス\n「相手しなけりゃいいって言ったら\n　{03:30}はベソかきながら……」{01}「１人でもがんばらなくちゃ\n　おねえちゃんに会えなくなるって」",
-  "en": "Quistis\n\"When I said he should just ignore him,\n {03:30}, sniveling...\"{01}\"said if he didn't try hard on his own,\n he'd never see Sis again.\""
+  "en": "Quistis\n\"When I told him to just ignore Seifer,\n {03:30} started sniveling...\"{01}\"and said if he didn't tough it out alone,\n he'd never get to see Sis again.\""
  },
  {
   "id": 40,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "キスティス\n「（{03:34}登場ですっぱりあきらめてたから\n　　ぜんぜんいいんだけどね）」",
-  "en": "Quistis\n\"(I gave up on it cleanly when {03:34} showed up,\n  so it's totally fine)\""
+  "en": "Quistis\n\"(I gave up on it cleanly when {03:34} showed up,\n  so it's totally fine.)\""
  },
  {
   "id": 50,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "{03:30}\n「……どうして忘れるんだ？」{01}「子供のころからいっしょにいて\n　それでどうして忘れられる……」",
-  "en": "{03:30}\n\"...Why do we forget?\"{01}\"We were together since childhood,\n so how could we forget...\""
+  "en": "{03:30}\n\"...Why do we forget?\"{01}\"We've been together since we were kids,\n so how could we forget...\""
  },
  {
   "id": 55,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "ゼル\n「Ｇ．Ｆ．に頼ってると、いろんなこと\n　思い出せなくなるってことか？」",
-  "en": "Zell\n\"So relyin' on G.F. makes us\n unable to remember lotsa stuff?\""
+  "en": "Zell\n\"So if we rely on G.F., we end up\n forgettin' all kinds of stuff?\""
  },
  {
   "id": 60,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "アーヴァイン\n「じゃあ、みんな忘れてるのに\n　僕だけいろいろおぼえてたのは～？」",
-  "en": "Irvine\n\"Then how come everyone forgot,\n but only I remembered lots~?\""
+  "en": "Irvine\n\"Then how come everyone forgot,\n but I remembered all sorts of stuff~?\""
  },
  {
   "id": 62,

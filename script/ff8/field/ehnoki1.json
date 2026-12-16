@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "『……おねえちゃん』",
-  "en": "'...Sis'"
+  "en": "'...Sis.'"
  },
  {
   "id": 3,
@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "『ぼく……ひとりぼっちだよ』",
-  "en": "'I'm... all alone'"
+  "en": "'I'm... all alone.'"
  },
  {
   "id": 5,
   "ja": "『でも……がんばってるんだよ』",
-  "en": "'But... I'm trying hard'"
+  "en": "'But... I'm trying hard.'"
  },
  {
   "id": 6,
   "ja": "『おねえちゃんいなくても\n　　だいじょうぶだよ』{01}『なんでもひとりで\n　　できるようになるよ』",
-  "en": "'Even without Sis\n   I'm okay'{01}'I'll learn to do\n   everything by myself'"
+  "en": "'Even without Sis,\n   I'm okay.'{01}'I'll learn to do\n   everything by myself.'"
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "『……エルおねえちゃん』",
-  "en": "'...Sis Elle'"
+  "en": "'...Sis Elle.'"
  },
  {
   "id": 9,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「接続っていうのは、私がそう呼んでるだけ。\n　私の不思議な能力を使うこと」{01}「わかった……私、眠ってるんだ。\n　だから力をコントロールできないんだ」",
-  "en": "\"Connection is just what I call it.\n Using my mysterious ability.\"{01}\"I get it... I'm asleep.\n That's why I can't control my power.\""
+  "en": "\"Connection is just what I call it.\n It's when I use my mysterious ability.\"{01}\"I get it... I'm asleep.\n That's why I can't control my power.\""
  },
  {
   "id": 17,
@@ -142,12 +142,12 @@
  {
   "id": 28,
   "ja": "ラグナ\n「いや、妖精さんが……」",
-  "en": "Laguna\n\"Nah, a fairy...\""
+  "en": "Laguna\n\"Nah, it's the fairy...\""
  },
  {
   "id": 29,
   "ja": "{06:21}（俺、過去でもなんでもいいから\n　{03:34}の声が聞きたい。\n　動いている{03:34}が見たい）{06:27}",
-  "en": "{06:21}(Even in the past, whatever,\n I want to hear {03:34}'s voice.\n I want to see {03:34} moving.){06:27}"
+  "en": "{06:21}(The past or wherever, I don't care.\n I want to hear {03:34}'s voice.\n I want to see {03:34} moving.){06:27}"
  },
  {
   "id": 30,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "「また、あなたと話せるように\n　試してみるね」",
-  "en": "\"I'll try so that I can\n talk with you again.\""
+  "en": "\"I'll try to make it so I can\n talk with you again.\""
  },
  {
   "id": 35,
