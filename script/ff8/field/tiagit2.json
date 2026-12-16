@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ゾーン\n「俺たちの作戦はその列車を……」",
-  "en": "Zone\n\"Our operation is, that train...\""
+  "en": "Zone\n\"Our operation is to take that train and...\""
  },
  {
   "id": 11,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ワッツ\n「情報収集なら\n　まかせてくれッス！」",
-  "en": "Watts\n\"Info gathering,\n leave it to me, sir!\""
+  "en": "Watts\n\"If it's info gatherin',\n leave it to me, sir!\""
  },
  {
   "id": 19,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "{03:34}\n「あ、準備ができたら\n　ワッツに言って」{01}「じゃ、早めによろしくね」",
-  "en": "{03:34}\n\"Oh, when you're ready,\n tell Watts.\"{01}\"So, make it quick, 'kay.\""
+  "en": "{03:34}\n\"Oh, when you're ready,\n tell Watts.\"{01}\"So, make it quick, 'kay?\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "{03:34}\n「あんなのにだまされるなんて\n　悔しいわね～」",
-  "en": "{03:34}\n\"Getting fooled by that thing,\n it's so frustrating~\""
+  "en": "{03:34}\n\"It's so frustrating, getting\n fooled by that thing~\""
  },
  {
   "id": 24,

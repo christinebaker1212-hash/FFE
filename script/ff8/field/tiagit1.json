@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ゾーン\n「悪いんだけど、{03:30}さあ\n　ウチの姫さま、呼びに行ってくれ」",
-  "en": "Zone\n\"Sorry, but {03:30}, could ya\n go call our princess for me.\""
+  "en": "Zone\n\"Sorry, but {03:30}, could ya\n go call our princess for me?\""
  },
  {
   "id": 10,
@@ -67,12 +67,12 @@
  {
   "id": 13,
   "ja": "（俺たちは使いっパシリじゃない。\n　ＳｅｅＤ……特殊部隊だ）",
-  "en": "(We're not errand boys.\n SeeD... are special forces.)"
+  "en": "(We're not errand boys.\n We're SeeD... special forces.)"
  },
  {
   "id": 14,
   "ja": "{03:30}\n「こんな指示は\n　これで最後にしてくれ」",
-  "en": "{03:30}\n\"Make that the last\n order like that.\""
+  "en": "{03:30}\n\"Let that be the last\n order like that.\""
  },
  {
   "id": 15,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "{03:30}\n「セルフィだ」",
-  "en": "{03:30}\n\"Selphie\""
+  "en": "{03:30}\n\"Selphie.\""
  },
  {
   "id": 22,
@@ -172,7 +172,7 @@
  {
   "id": 34,
   "ja": "{03:30}\n「俺たちは拉致に成功した。\n　その後、大統領をどうするつもりなんだ？」{01}「ただ拘束するだけか？\n　それとも、始末するつもりなのか？\n　……指示をしてくれ」",
-  "en": "{03:30}\n\"We pulled off the abduction.\n What do you intend to do with him after?\"{01}\"Just hold him?\n Or do you mean to dispose of him?\n ...Give us our orders.\""
+  "en": "{03:30}\n\"We pulled off the abduction.\n What do you intend to do with him afterward?\"{01}\"Just hold him?\n Or do you mean to dispose of him?\n ...Give us our orders.\""
  },
  {
   "id": 35,
@@ -187,12 +187,12 @@
  {
   "id": 37,
   "ja": "ゼル\n「ばっかだなぁ～！\n　それじゃー、スマ～～トに拉致作戦を\n　展開した意味がないじゃねぇっかよ～」",
-  "en": "Zell\n\"Ya dummy~!\n Then there'd be no point in runnin'\n a sma~~rt abduction op, would there~\""
+  "en": "Zell\n\"Ya dummy~!\n Then there'd be no point in runnin'\n a sma~~rt abduction op, would there~?\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「なんかあんだよ、すっげぇ計画がよ。\n　なぁ、そうなんだろ？\n　もったいつけずに早く教えろよ！」",
-  "en": "Zell\n\"There's somethin', some awesome plan.\n Right, ain't that so?\n Quit stallin' and tell us already!\""
+  "en": "Zell\n\"There's somethin', some awesome plan.\n Right?  Ain't there?\n Quit stallin' and tell us already!\""
  },
  {
   "id": 39,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "ワッツ\n「情報収集なら\n　まかせてくれッス！」",
-  "en": "Watts\n\"Info gathering,\n leave it to me, sir!\""
+  "en": "Watts\n\"If it's info gatherin',\n leave it to me, sir!\""
  },
  {
   "id": 45,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "セルフィ\n「どしたの？{09:50}\n　元気ないね～？」",
-  "en": "Selphie\n\"What's wrong?{09:50}\n You're kinda down~?\""
+  "en": "Selphie\n\"What's wrong?{09:50}\n You seem kinda down~?\""
  },
  {
   "id": 49,
@@ -252,12 +252,12 @@
  {
   "id": 50,
   "ja": "（……恐くなったんだろ？）{01}（何も考えずに行動するからだ……）",
-  "en": "(...You got scared, right?){01}(Acting without thinking, that's why...)"
+  "en": "(...You got scared, right?){01}(That's what you get for not thinking...)"
  },
  {
   "id": 51,
   "ja": "{03:34}\n「あぁ！！{09:50}……{03:30}……今！\n　ビビってる？……{09:30}とか思ったでしょ？」{01}「……違うよ！\n　大統領と初めて話す時に……何て言おうかな～って……\n　ちょっと、考えてただけだよ、{09:50}本当！」",
-  "en": "{03:34}\n\"Ah!!{09:50}...{03:30}... just now!\n You thought 'She's chicken?'...{09:30} didn't you?\"{01}\"...You're wrong!\n Like, what do I say~ when I first talk\n to the President... I was just thinking, {09:50}really!\""
+  "en": "{03:34}\n\"Ah!!{09:50}...{03:30}... just now!\n You thought 'She's chicken?'...{09:30} didn't you?\"{01}\"...That's not it!\n Like, what do I say~ to the President first...\n I was just thinking about that, {09:50}really!\""
  },
  {
   "id": 52,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "（そんな震えた声で、何を話すつもりだ？）",
-  "en": "(With that shaky voice, what will you say?)"
+  "en": "(What can you say in that shaky voice?)"
  },
  {
   "id": 56,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "ワッツ\n「{06:25}【放送局】{06:27}ッスね！\n　確か、ローカル線で行けば、すぐなんスけど……」{01}「今は、ローカル線も大陸横断鉄道も\n　街中の列車が全部、運休中らしいッスから……」",
-  "en": "Watts\n\"The {06:25}[TV Station]{06:27}, sir!\n On the local line it's real close, but...\"{01}\"Right now, the local line and Transcontinental,\n every train in town is out of service, sir...\""
+  "en": "Watts\n\"The {06:25}[TV Station]{06:27}, sir!\n On the local line it's real close, but...\"{01}\"But right now, every train in town, local\n and Transcontinental, is out of service, sir...\""
  },
  {
   "id": 61,
