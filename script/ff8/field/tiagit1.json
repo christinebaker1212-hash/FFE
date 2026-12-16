@@ -2,312 +2,312 @@
  {
   "id": 0,
   "ja": "ゾーン\n「あんたたちがＳｅｅＤか」",
-  "en": ""
+  "en": "Zone\n\"So you guys are the SeeDs\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「俺は班長の{03:30}。{09:58}\n　右がゼル、{09:68}左がセルフィだ」",
-  "en": ""
+  "en": "{03:30}\n\"I'm squad leader, {03:30}.{09:58}\n Zell on the right,{09:68} Selphie on the left\""
  },
  {
   "id": 2,
   "ja": "ゾーン\n「よろしくな。\n　俺が森のフクロウのリーダーってわけだ」",
-  "en": ""
+  "en": "Zone\n\"Nice to meetcha.\n I'm the leader of the Forest Owls, see\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「俺たちは何をすればいい？」",
-  "en": ""
+  "en": "{03:30}\n\"What do you want us to do?\""
  },
  {
   "id": 4,
   "ja": "ゾーン\n「まあ、焦るなって。\n　俺たちもメンバー紹介だ」",
-  "en": ""
+  "en": "Zone\n\"Now, don't rush it.\n We'll introduce our members too\""
  },
  {
   "id": 5,
   "ja": "ゾーン\n「ええと、ワッツにはもう会ったんだよな」",
-  "en": ""
+  "en": "Zone\n\"Lessee, you already met Watts, right\""
  },
  {
   "id": 6,
   "ja": "ゾーン\n「それじゃ、あとはウチの姫さまか」",
-  "en": ""
+  "en": "Zone\n\"So that leaves our princess\""
  },
  {
   "id": 7,
   "ja": "ワッツ\n「お姫さまはお昼寝タイムっス」",
-  "en": ""
+  "en": "Watts\n\"The princess is takin' her nap, sir\""
  },
  {
   "id": 8,
   "ja": "ゾーン\n「しょうがねえなあ」",
-  "en": ""
+  "en": "Zone\n\"Geez, she's hopeless\""
  },
  {
   "id": 9,
   "ja": "ゾーン\n「悪いんだけど、{03:30}さあ\n　ウチの姫さま、呼びに行ってくれ」",
-  "en": ""
+  "en": "Zone\n\"Sorry, but {03:30}, could ya\n go call our princess for me\""
  },
  {
   "id": 10,
   "ja": "ゾーン\n「そこの階段を上がって\n　{06:25}【一番奥】{06:27}にある部屋だ」{01}「途中の部屋には他のメンバーもいる。\n　もし、わからない場合は\n　彼らに聞いてみるといい」",
-  "en": ""
+  "en": "Zone\n\"Go up those stairs, it's the room\n at the {06:25}[very back]{06:27}\"{01}\"There's other members in the rooms on\n the way. If you can't find it,\n try askin' them\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「……俺たちは雑用のために\n　雇われたのか？{09:60}　ん？」",
-  "en": ""
+  "en": "{03:30}\n\"...Were we hired\n to run errands?{09:60}  Hm?\""
  },
  {
   "id": 12,
   "ja": "ゾーン\n「お、怒ったんですか！？」",
-  "en": ""
+  "en": "Zone\n\"A-are you angry!?\""
  },
  {
   "id": 13,
   "ja": "（俺たちは使いっパシリじゃない。\n　ＳｅｅＤ……特殊部隊だ）",
-  "en": ""
+  "en": "(We're not errand boys.\n SeeD... are special forces)"
  },
  {
   "id": 14,
   "ja": "{03:30}\n「こんな指示は\n　これで最後にしてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Make that the last\n order like that\""
  },
  {
   "id": 15,
   "ja": "ゾーン\n「イテテテテテ」",
-  "en": ""
+  "en": "Zone\n\"Ow ow ow ow ow\""
  },
  {
   "id": 16,
   "ja": "セルフィ\n「{03:30}、なかなかいい感じぃ！\n　ＳｅｅＤはナメられたら終わりだもんね」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, lookin' pretty good!\n Once SeeD gets looked down on, it's over\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「頼りない連中だよな～。\n　大丈夫なのかよ」",
-  "en": ""
+  "en": "Zell\n\"What a flaky bunch~.\n Are they gonna be okay?\""
  },
  {
   "id": 18,
   "ja": "ゾーン\n「イテテテテ……は、腹がイタくて……」",
-  "en": ""
+  "en": "Zone\n\"Ow ow ow ow... m-my stomach hurts...\""
  },
  {
   "id": 19,
   "ja": "ワッツ\n「作戦説明の準備っス！」",
-  "en": ""
+  "en": "Watts\n\"Getting the briefing ready, sir!\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「ゼルと……」",
-  "en": ""
+  "en": "{03:30}\n\"Zell and...\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「セルフィだ」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「よろしく！」",
-  "en": ""
+  "en": "{03:34}\n\"Nice to meet you!\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「こっちよ」",
-  "en": ""
+  "en": "{03:34}\n\"This way\""
  },
  {
   "id": 24,
   "ja": "ワッツ\n「ダミーの大統領人形は、見てきたッスか？」{01}「まだなら、ぜひ見てきてくださいッス！！\n　すごく良くできてるッス！」{01}「じゃぁ、拉致作戦……大変ッスけど\n　頑張ってくださいッス！」",
-  "en": ""
+  "en": "Watts\n\"Have you seen the dummy President doll, sir?\"{01}\"If not, go see it, by all means, sir!!\n It's real well made, sir!\"{01}\"Well then, the abduction... it's tough,\n but please do your best, sir!\""
  },
  {
   "id": 25,
   "ja": "ワッツ\n「準備ＯＫッスか？！」\nいや、まだだ\nＯＫだ",
-  "en": ""
+  "en": "Watts\n\"Are you ready, sir?!\"\nNo, not yet\nI'm ready"
  },
  {
   "id": 26,
   "ja": "ゾーン\n「いよいよ……待ちに待った\n　ビンザーとのご対面だな」",
-  "en": ""
+  "en": "Zone\n\"At last... our long-awaited\n face-to-face with Vinzer\""
  },
  {
   "id": 27,
   "ja": "ワッツ\n「すごいッス！{09:50}\n　お手柄ッス！{09:50}\n　ヤルって感じッス！」",
-  "en": ""
+  "en": "Watts\n\"Amazing, sir!{09:50}\n Great work, sir!{09:50}\n Way to go, sir!\""
  },
  {
   "id": 28,
   "ja": "ワッツ\n「パーフェクトだったッスか！？{09:50}\n　すごいッス！{09:50}\n　ヤルって感じッス！」",
-  "en": ""
+  "en": "Watts\n\"Was it perfect, sir!?{09:50}\n Amazing, sir!{09:50}\n Way to go, sir!\""
  },
  {
   "id": 29,
   "ja": "ワッツ\n「すごい……ってこともなかったッスね！{09:50}\n　でも……でも……お手柄ッス！{09:50}\n　ヤルって感じッス！」",
-  "en": ""
+  "en": "Watts\n\"Wasn't... all that amazing, was it, sir!{09:50}\n But... but... great work, sir!{09:50}\n Way to go, sir!\""
  },
  {
   "id": 30,
   "ja": "「ＳｅｅＤのランクが１上がった！」",
-  "en": ""
+  "en": "\"SeeD rank went up by 1!\""
  },
  {
   "id": 31,
   "ja": "「ＳｅｅＤのランクが１下がった！」",
-  "en": ""
+  "en": "\"SeeD rank went down by 1!\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「どうする気なんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What do you plan to do?\""
  },
  {
   "id": 33,
   "ja": "{03:34}\n「ん？」",
-  "en": ""
+  "en": "{03:34}\n\"Hm?\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「俺たちは拉致に成功した。\n　その後、大統領をどうするつもりなんだ？」{01}「ただ拘束するだけか？\n　それとも、始末するつもりなのか？\n　……指示をしてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"We pulled off the abduction.\n What do you intend to do with him after?\"{01}\"Just hold him?\n Or do you mean to dispose of him?\n ...Give us our orders\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「し、始末？」",
-  "en": ""
+  "en": "{03:34}\n\"D-dispose?\""
  },
  {
   "id": 36,
   "ja": "セルフィ\n「ねぇ、ねぇ、ねぇ～！{09:50}\n　大統領の車両だけ、どか～んと脱線させる～？{09:50}\n　それとも……{09:50}やっぱりロケットランチャー？」",
-  "en": ""
+  "en": "Selphie\n\"Hey, hey, heeey~!{09:50}\n Derail just the President's car, ka-boom~?{09:50}\n Or...{09:50} a rocket launcher after all?\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「ばっかだなぁ～！\n　それじゃー、スマ～～トに拉致作戦を\n　展開した意味がないじゃねぇっかよ～」",
-  "en": ""
+  "en": "Zell\n\"Ya dummy~!\n Then there'd be no point in runnin'\n a sma~~rt abduction op, would there~\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「なんかあんだよ、すっげぇ計画がよ。\n　なぁ、そうなんだろ？\n　もったいつけずに早く教えろよ！」",
-  "en": ""
+  "en": "Zell\n\"There's somethin', some awesome plan.\n Right, ain't that so?\n Quit stallin' and tell us already!\""
  },
  {
   "id": 39,
   "ja": "{03:34}\n「え？」{09:50}{01}「……えっと、その…………{09:50}\n　まぁ、まずは話し合いからよね」",
-  "en": ""
+  "en": "{03:34}\n\"Huh?\"{09:50}{01}\"...Um, well..........{09:50}\n First things first, we talk, right\""
  },
  {
   "id": 40,
   "ja": "ゾーン\n「そ……そうだよな」",
-  "en": ""
+  "en": "Zone\n\"R... right\""
  },
  {
   "id": 41,
   "ja": "ワッツ\n「そ、そうッスよね」",
-  "en": ""
+  "en": "Watts\n\"R-right, sir\""
  },
  {
   "id": 42,
   "ja": "（何も考えてなかったのか？{09:60}\n　これじゃぁ、ガキの使いだ）",
-  "en": ""
+  "en": "(She didn't think it through at all?{09:60}\n This is amateur hour)"
  },
  {
   "id": 43,
   "ja": "{03:34}\n「じゃぁ……」",
-  "en": ""
+  "en": "{03:34}\n\"Well then...\""
  },
  {
   "id": 44,
   "ja": "ワッツ\n「情報収集なら\n　まかせてくれッス！」",
-  "en": ""
+  "en": "Watts\n\"Info gathering,\n leave it to me, sir!\""
  },
  {
   "id": 45,
   "ja": "{03:34}\n「そこの３人！\n　準備が出来たら言ってね」{01}「準備が整い次第、大統領と\n　『話し合い』を始めます！」",
-  "en": ""
+  "en": "{03:34}\n\"You three!\n Tell me when you're ready\"{01}\"As soon as we're all set,\n we start 'talks' with the President!\""
  },
  {
   "id": 46,
   "ja": "{03:34}\n「……準備ＯＫ？」\nいや、まだだ\nＯＫだ",
-  "en": ""
+  "en": "{03:34}\n\"...Ready?\"\nNo, not yet\nI'm ready"
  },
  {
   "id": 47,
   "ja": "{03:34}\n「ＯＫね、そっか……{09:50}\n　じゃぁ……行こっか……」",
-  "en": ""
+  "en": "{03:34}\n\"Ready, huh, I see...{09:50}\n Well then... let's go...\""
  },
  {
   "id": 48,
   "ja": "セルフィ\n「どしたの？{09:50}\n　元気ないね～？」",
-  "en": ""
+  "en": "Selphie\n\"What's wrong?{09:50}\n You're kinda down~?\""
  },
  {
   "id": 49,
   "ja": "{03:34}\n「ううん……{09:50}\n　そんなことない……」",
-  "en": ""
+  "en": "{03:34}\n\"Nuh-uh...{09:50}\n not at all...\""
  },
  {
   "id": 50,
   "ja": "（……恐くなったんだろ？）{01}（何も考えずに行動するからだ……）",
-  "en": ""
+  "en": "(...You got scared, right?){01}(Acting without thinking, that's why...)"
  },
  {
   "id": 51,
   "ja": "{03:34}\n「あぁ！！{09:50}……{03:30}……今！\n　ビビってる？……{09:30}とか思ったでしょ？」{01}「……違うよ！\n　大統領と初めて話す時に……何て言おうかな～って……\n　ちょっと、考えてただけだよ、{09:50}本当！」",
-  "en": ""
+  "en": "{03:34}\n\"Ah!!{09:50}...{03:30}... just now!\n You thought 'She's chicken?'...{09:30} didn't you?\"{01}\"...You're wrong!\n Like, what do I say~ when I first talk\n to the President... I was just thinking, {09:50}really!\""
  },
  {
   "id": 52,
   "ja": "{03:30}\n「だったら、早く行けばいいだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"Then why not just get going?\""
  },
  {
   "id": 53,
   "ja": "{03:34}\n「わかってるわよ……！！{09:50}\n　そんな……{09:50}そんなこと……」",
-  "en": ""
+  "en": "{03:34}\n\"I know that...!!{09:50}\n It's not...{09:50} not like that...\""
  },
  {
   "id": 54,
   "ja": "（何もわかってない……）",
-  "en": ""
+  "en": "(You don't get it at all...)"
  },
  {
   "id": 55,
   "ja": "（そんな震えた声で、何を話すつもりだ？）",
-  "en": ""
+  "en": "(With that shaky voice, what will you say?)"
  },
  {
   "id": 56,
   "ja": "セルフィ\n「無理……{09:50}してる？」",
-  "en": ""
+  "en": "Selphie\n\"Are you...{09:50} pushin' yourself?\""
  },
  {
   "id": 57,
   "ja": "ゼル\n「大統領と対決……って{09:30}\n　なんかビッグな響きで……{09:50}腕がなるぜぇ～！」",
-  "en": ""
+  "en": "Zell\n\"Showdown with the President...{09:30}\n sounds kinda big...{09:50} I'm itchin' to go~!\""
  },
  {
   "id": 58,
   "ja": "（わかってない……）",
-  "en": ""
+  "en": "(They don't get it...)"
  },
  {
   "id": 59,
   "ja": "ワッツ\n「頑張ってくださいッス！\n　ここでしっかり見守ってるッス！」",
-  "en": ""
+  "en": "Watts\n\"Do your best, sir!\n I'll be watchin' over you right here, sir!\""
  },
  {
   "id": 60,
   "ja": "ワッツ\n「{06:25}【放送局】{06:27}ッスね！\n　確か、ローカル線で行けば、すぐなんスけど……」{01}「今は、ローカル線も大陸横断鉄道も\n　街中の列車が全部、運休中らしいッスから……」",
-  "en": ""
+  "en": "Watts\n\"The {06:25}[TV Station]{06:27}, sir!\n On the local line it's real close, but...\"{01}\"Right now, the local line and Transcontinental,\n every train in town is out of service, sir...\""
  },
  {
   "id": 61,
   "ja": "ワッツ\n「そんな心配しなくても、大丈夫ッスよ！\n　街で誰かに聞けば、１人ぐらい知ってるッスよ」",
-  "en": ""
+  "en": "Watts\n\"No need to worry, it'll be fine, sir!\n Ask around town, somebody'll know, sir\""
  },
  {
   "id": 62,
@@ -317,42 +317,42 @@
  {
   "id": 63,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことバラムのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Balamb's\n and play a game, sir\""
  },
  {
   "id": 64,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことガルバディアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Galbadia's\n and play a game, sir\""
  },
  {
   "id": 65,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことトラビアのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Trabia's\n and play a game, sir\""
  },
  {
   "id": 66,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことセントラのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Centra's\n and play a game, sir\""
  },
  {
   "id": 67,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことドールのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Dollet's\n and play a game, sir\""
  },
  {
   "id": 68,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and F.H.'s\n and play a game, sir\""
  },
  {
   "id": 69,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　ここと宇宙のルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Space's\n and play a game, sir\""
  },
  {
   "id": 70,
   "ja": "「ＳｅｅＤさんは、このエリアにないルールを\n　知っているみたいッスね。\n　こことエスタのルールをまぜて\n　ゲームをやってみるッス」",
-  "en": ""
+  "en": "\"Looks like you know rules not from\n this area, SeeD, sir.\n Let's mix the rules here and Esta's\n and play a game, sir\""
  },
  {
   "id": 71,
