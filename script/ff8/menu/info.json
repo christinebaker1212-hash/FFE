@@ -1436,7 +1436,7 @@
  {
   "id": 239,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}コモーグリ{06:27}コマンドが使えるようになる。\n　・{06:25}コモーグリ{06:27}コマンドは、Ｇ．Ｆ．のＨＰを回復する効果がある。\n　・{06:25}コモーグリ{06:27}コマンドを実行するには、現在のキャラクターの\n　　へいきんレベル　×　１００　のギルが必要となる。\n　・{06:25}コモーグリ{06:27}コマンドを実行するには、コモーグリがポケット\n　　ステーションの世界に行っていてはいけない。",
-  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Moglet{06:27} command can be used in battle.\n  · The {06:25}Moglet{06:27} command restores the HP of G.F.\n  · Using the {06:25}Moglet{06:27} command costs the characters'\n    current average level × 100 in Gil.\n  · To use the {06:25}Moglet{06:27} command, the Moglet must not be\n    off in the PocketStation world.",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Moglet{06:27} command can be used in battle.\n  · The {06:25}Moglet{06:27} command restores the HP of G.F.\n  · Using the {06:25}Moglet{06:27} command costs the characters'\n    current average level x 100 in Gil.\n  · To use the {06:25}Moglet{06:27} command, the Moglet must not be\n    off in the PocketStation world.",
   "max": 340
  },
  {
@@ -1742,385 +1742,385 @@
  {
   "id": 290,
   "ja": "オートプロテス",
-  "en": "",
+  "en": "Auto-Protect",
   "max": 288
  },
  {
   "id": 291,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にプロテス状態となる。\n　　このプロテスは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Protect state.\n    This Protect won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
   "id": 292,
   "ja": "オートヘイスト",
-  "en": "",
+  "en": "Auto-Haste",
   "max": 288
  },
  {
   "id": 293,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にヘイスト状態となる。\n　　このヘイストは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Haste state.\n    This Haste won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
   "id": 294,
   "ja": "さきがけ",
-  "en": "",
+  "en": "Vanguard",
   "max": 288
  },
  {
   "id": 295,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトル開始時に必ずＡＴＢゲージが満タンになっている。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · The ATB gauge is always full at the start of battle.",
   "max": 340
  },
  {
   "id": 296,
   "ja": "歩くとＨＰ回復",
-  "en": "",
+  "en": "Walk Heal",
   "max": 288
  },
  {
   "id": 297,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・フィールドやワールドを歩くとＨＰが回復していく。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · HP is restored while walking on the field or world map.\n",
   "max": 340
  },
  {
   "id": 298,
   "ja": "オートポーション",
-  "en": "",
+  "en": "Auto-Potion",
   "max": 288
  },
  {
   "id": 299,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に、ダメージを受けるとポーション、ハイポー\n　　ション、ポーション改、ハイポーション改、エクスポー\n　　ション、エリクサー、といった回復アイテムを自動的に\n　　使用する。\n　・ポーション、ハイポーションは、パーティの持っているも\n　　のを使用する。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, when taking damage, automatically uses\n    recovery items such as Potion, Hi-Potion, Potion+,\n    Hi-Potion+, X-Potion and Elixir.\n    \n  · Potions and Hi-Potions are taken from what the\n    party has.",
   "max": 340
  },
  {
   "id": 300,
   "ja": "リボン",
-  "en": "",
+  "en": "Ribbon",
   "max": 288
  },
  {
   "id": 301,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・全てのステータス異常を防ぐ。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Prevents all status ailments.\n",
   "max": 340
  },
  {
   "id": 302,
   "ja": "どのパーティアビリティを調べますか",
-  "en": "",
+  "en": "Which party ability do you want to look up?",
   "max": 288
  },
  {
   "id": 303,
   "ja": "{0B:21:38}けいかい\n{0B:21:39}エンカウント半減\n{0B:21:3A}エンカウントなし\n{0B:21:3B}レアアイテム\n{0B:21:3C}隠しポイント発見\n",
-  "en": "",
+  "en": "{0B:21:38}Alert\n{0B:21:39}Encounter Half\n{0B:21:3A}No Encounters\n{0B:21:3B}Rare Item\n{0B:21:3C}Find Hidden\n",
   "max": 340
  },
  {
   "id": 304,
   "ja": "けいかい",
-  "en": "",
+  "en": "Alert",
   "max": 288
  },
  {
   "id": 305,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・敵の「バックアタック」と「せんせいこうげき」を防ぐ。\n　・味方の「バックアタック」と「せんせいこうげき」の確率を\n　　あげる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Prevents enemy \"Back Attacks\" and \"First Strikes\".\n  · Raises the odds of the party's own \"Back Attacks\"\n    and \"First Strikes\".\n",
   "max": 340
  },
  {
   "id": 306,
   "ja": "エンカウント半減",
-  "en": "",
+  "en": "Encounter Half",
   "max": 288
  },
  {
   "id": 307,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・エンカウント率を１／２にする。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Halves the encounter rate.",
   "max": 340
  },
  {
   "id": 308,
   "ja": "エンカウントなし",
-  "en": "",
+  "en": "No Encounters",
   "max": 288
  },
  {
   "id": 309,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・エンカウント率を０にして、敵と出会わなくする。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Encounter rate goes to 0; you meet no enemies.",
   "max": 340
  },
  {
   "id": 310,
   "ja": "レアアイテム",
-  "en": "",
+  "en": "Rare Item",
   "max": 288
  },
  {
   "id": 311,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・敵を倒したあとに、レアなアイテムが手に入れやすくなる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Rare items drop more easily from defeated enemies.\n",
   "max": 340
  },
  {
   "id": 312,
   "ja": "隠しポイント発見",
-  "en": "",
+  "en": "Find Hidden",
   "max": 288
  },
  {
   "id": 313,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・見えないセーブポイントやドローポイントが見えるよう\n　　になる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Makes invisible save points and draw points\n    visible.",
   "max": 340
  },
  {
   "id": 314,
   "ja": "どのＧ．Ｆ．アビリティを調べますか",
-  "en": "",
+  "en": "Which G.F. ability do you want to look up?",
   "max": 288
  },
  {
   "id": 315,
   "ja": "{0B:21:3E}召喚魔法＋１０・２０・３０・４０％\n{0B:21:3F}ＧＦＨＰ＋１０・２０・３０・４０％\n{0B:21:40}おうえん\n",
-  "en": "",
+  "en": "{0B:21:3E}Summon+10/20/30/40%\n{0B:21:3F}GFHP+10/20/30/40%\n{0B:21:40}Cheer\n",
   "max": 340
  },
  {
   "id": 316,
   "ja": "召喚魔法＋１０・２０・３０・４０％",
-  "en": "",
+  "en": "Summon+10/20/30/40%",
   "max": 288
  },
  {
   "id": 317,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・Ｇ．Ｆ．が攻撃するときのダメージを１０・２０・３０・４０％\n　　分だけ増やす効果がある。\n　・別なアビリティを修得すれば、その効果は重複する。\n　　＋１０％と＋２０％を両方修得すれば、ダメージは＋３０\n　　％になる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the damage of G.F. attacks\n    by 10, 20, 30 or 40%.\n  · Learn different ones, and their effects stack.\n    Learn both +10% and +20%, and damage goes up by\n    +30%.\n",
   "max": 340
  },
  {
   "id": 318,
   "ja": "ＧＦＨＰ＋１０・２０・３０・４０％",
-  "en": "",
+  "en": "GFHP+10/20/30/40%",
   "max": 288
  },
  {
   "id": 319,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・Ｇ．Ｆ．のＨＰを１０・２０・３０・４０％分だけ増やす効果\n　　がある。\n　・別なアビリティを修得すれば、その効果は重複する。\n　　＋１０％と＋２０％を両方修得すれば、ＨＰは＋３０％\n　　になる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the G.F.'s HP by 10, 20,\n    30 or 40%.\n  · Learn different ones, and their effects stack.\n    Learn both +10% and +20%, and HP goes up by\n    +30%.\n",
   "max": 340
  },
  {
   "id": 320,
   "ja": "おうえん",
-  "en": "",
+  "en": "Cheer",
   "max": 288
  },
  {
   "id": 321,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n{06:24}効果{06:27}\n　・Ｇ．Ｆ．の攻撃中にダメージを増やすことができるようになる。\n　・Ｇ．Ｆ．が召喚されてから、{05:38}を押すと、アイコンと数字が\n　　表示される。\n　　数字はＧ．Ｆ．のダメージを％で表していて、最初は７５％だ\n　　が、{05:27}を連打すると最大２５０％までダメージが大きくなる。\n　　ただし×が表示されているときに、{05:27}を押すとダメージは\n　　７５％にもどってしまう。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · Boosts damage while the G.F. is attacking.\n  · Once the G.F. has been summoned, press {05:38}, and an\n    icon and a number are shown.\n    The number is the G.F.'s damage in %; it starts at\n    75%, but mash {05:27} to raise it as high as 250%.\n    But press {05:27} while an X is shown, and the damage drops\n    back to 75%.\n",
   "max": 340
  },
  {
   "id": 322,
   "ja": "どのメニューアビリティを調べますか　　１／３",
-  "en": "",
+  "en": "Which menu ability to look up?      1/3",
   "max": 288
  },
  {
   "id": 323,
   "ja": "{0B:21:44}値切る\n{0B:21:45}高値で売る\n{0B:21:46}顔なじみ\n{0B:21:47}ショップ呼び出し\n{0B:21:48}ジャンク屋呼び出し\n{0A:99}{0B:21:49}雷魔法精製\n{0A:3F}{0A:9A}{0B:21:4A}雷魔法精製　\n{0A:3F}{0A:9B}{0B:21:4B}冷気魔法精製\n{0A:3F}{0A:9C}{0B:21:4C}冷気魔法精製　\n{0A:3F}{0A:9D}{0B:21:4D}炎魔法精製\n{0A:3F}{0A:9E}{0B:21:4E}炎魔法精製　\n{0A:3F}{0A:9F}{0B:21:50}生命魔法精製\n{0A:3F}{0A:A0}{0B:21:51}生命魔法精製　\n{0A:3F}{0A:A1}{0B:21:54}時空魔法精製\n{0A:3F}{0A:A2}{0B:21:55}時空魔法精製　\n{0A:3F}",
-  "en": "",
+  "en": "{0B:21:44}Haggle\n{0B:21:45}Sell High\n{0B:21:46}Regular\n{0B:21:47}Call Shop\n{0B:21:48}Call Junk Shop\n{0A:99}{0B:21:49}Thunder Refine\n{0A:3F}{0A:9A}{0B:21:4A}Thunder Refine\n{0A:3F}{0A:9B}{0B:21:4B}Cold Refine\n{0A:3F}{0A:9C}{0B:21:4C}Cold Refine\n{0A:3F}{0A:9D}{0B:21:4D}Fire Refine\n{0A:3F}{0A:9E}{0B:21:4E}Fire Refine\n{0A:3F}{0A:9F}{0B:21:50}Life Refine\n{0A:3F}{0A:A0}{0B:21:51}Life Refine\n{0A:3F}{0A:A1}{0B:21:54}Time Refine\n{0A:3F}{0A:A2}{0B:21:55}Time Refine\n{0A:3F}",
   "max": 340
  },
  {
   "id": 324,
   "ja": "どのメニューアビリティを調べますか　　２／３",
-  "en": "",
+  "en": "Which menu ability to look up?      2/3",
   "max": 288
  },
  {
   "id": 325,
   "ja": "{0A:A3}{0B:21:57}ＳＴ魔法精製\n{0A:3F}{0A:A4}{0B:21:58}ＳＴ魔法精製　\n{0A:3F}{0A:A5}{0B:21:5B}サポート魔法精製\n{0A:3F}{0A:A6}{0B:21:5C}サポート魔法精製　\n{0A:3F}{0A:A7}{0B:21:5F}禁断魔法精製\n{0A:3F}{0A:A8}{0B:21:60}禁断魔法精製　\n{0A:3F}{0A:A9}{0B:21:61}回復薬精製\n{0A:3F}{0A:AA}{0B:21:62}回復薬精製　\n{0A:3F}{0A:AB}{0B:21:64}ＳＴ薬精製\n{0A:3F}{0A:AC}{0B:21:65}ＳＴ薬精製　\n{0A:3F}{0A:AD}{0B:21:67}弾薬精製\n{0A:3F}{0A:AE}{0B:21:68}弾薬精製　\n{0A:3F}{0A:AF}{0B:21:6A}道具精製\n{0A:3F}{0A:B0}{0B:21:6B}道具精製　\n{0A:3F}{0A:B1}{0B:21:6F}禁断薬精製\n{0A:3F}{0A:B2}{0B:21:70}禁断薬精製　\n{0A:3F}{0A:B3}{0B:21:73}ＧＦ回復薬精製\n{0A:3F}{0A:B4}{0B:21:74}ＧＦ回復薬精製　\n{0A:3F}{0A:B5}{0B:21:76}ＧＦ能力薬精製\n{0A:3F}{0A:B6}{0B:21:77}ＧＦ能力薬精製　\n{0A:3F}",
-  "en": "",
+  "en": "{0A:A3}{0B:21:57}ST Refine\n{0A:3F}{0A:A4}{0B:21:58}ST Refine\n{0A:3F}{0A:A5}{0B:21:5B}Support Refine\n{0A:3F}{0A:A6}{0B:21:5C}Support Refine\n{0A:3F}{0A:A7}{0B:21:5F}Forbid Refine\n{0A:3F}{0A:A8}{0B:21:60}Forbid Refine\n{0A:3F}{0A:A9}{0B:21:61}Med Refine\n{0A:3F}{0A:AA}{0B:21:62}Med Refine\n{0A:3F}{0A:AB}{0B:21:64}ST Med Refine\n{0A:3F}{0A:AC}{0B:21:65}ST Med Refine\n{0A:3F}{0A:AD}{0B:21:67}Ammo Refine\n{0A:3F}{0A:AE}{0B:21:68}Ammo Refine\n{0A:3F}{0A:AF}{0B:21:6A}Tool Refine\n{0A:3F}{0A:B0}{0B:21:6B}Tool Refine\n{0A:3F}{0A:B1}{0B:21:6F}Forbid Med RF\n{0A:3F}{0A:B2}{0B:21:70}Forbid Med RF\n{0A:3F}{0A:B3}{0B:21:73}GF Med Refine\n{0A:3F}{0A:B4}{0B:21:74}GF Med Refine\n{0A:3F}{0A:B5}{0B:21:76}GF Abl Refine\n{0A:3F}{0A:B6}{0B:21:77}GF Abl Refine\n{0A:3F}",
   "max": 340
  },
  {
   "id": 326,
   "ja": "どのメニューアビリティを調べますか　　３／３",
-  "en": "",
+  "en": "Which menu ability to look up?      3/3",
   "max": 288
  },
  {
   "id": 327,
   "ja": "{0A:B7}{0B:21:7C}中クラス魔法精製\n{0A:3F}{0A:B8}{0B:21:7D}中クラス魔法精製　\n{0A:3F}{0A:BC}{0B:21:7E}上クラス魔法精製\n{0A:3F}{0A:BD}{0B:21:7F}上クラス魔法精製　\n{0A:3F}{0A:B9}{0B:21:80}薬レベルアップ\n{0A:3F}{0A:BA}{0B:21:81}薬レベルアップ　\n{0A:3F}{0B:21:83}カード変化\n",
-  "en": "",
+  "en": "{0A:B7}{0B:21:7C}Mid-Mag Refine\n{0A:3F}{0A:B8}{0B:21:7D}Mid-Mag Refine\n{0A:3F}{0A:BC}{0B:21:7E}High-Mag Refine\n{0A:3F}{0A:BD}{0B:21:7F}High-Mag Refine\n{0A:3F}{0A:B9}{0B:21:80}Med Level Up\n{0A:3F}{0A:BA}{0B:21:81}Med Level Up\n{0A:3F}{0B:21:83}Card Change\n",
   "max": 340
  },
  {
   "id": 328,
   "ja": "値切る",
-  "en": "",
+  "en": "Haggle",
   "max": 288
  },
  {
   "id": 329,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ショップで物を買うときに、通常よりも安く買える。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Buy things at shops for less than usual.\n",
   "max": 340
  },
  {
   "id": 330,
   "ja": "高値で売る",
-  "en": "",
+  "en": "Sell High",
   "max": 288
  },
  {
   "id": 331,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ショップで物を売るときに、通常よりも高く売れる。\n　アイテムを売るとき、通常よりも高く売れる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Sell things at shops for more than usual.\n  When selling items, they sell for more than usual.\n",
   "max": 340
  },
  {
   "id": 332,
   "ja": "顔なじみ",
-  "en": "",
+  "en": "Regular",
   "max": 288
  },
  {
   "id": 333,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ショップで物を買うときに、いつもより多くの種類の物が\n　　売られるときがある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · At shops, sometimes more kinds of things than\n    usual are on sale.\n",
   "max": 340
  },
  {
   "id": 334,
   "ja": "ショップ呼び出し",
-  "en": "",
+  "en": "Call Shop",
   "max": 288
  },
  {
   "id": 335,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・今までに行ったことのあるショップを、メニュー上から\n　　呼び出すことができる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Lets you call up shops you've been to before\n    from the menu.",
   "max": 340
  },
  {
   "id": 336,
   "ja": "ジャンク屋呼び出し",
-  "en": "",
+  "en": "Call Junk Shop",
   "max": 288
  },
  {
   "id": 337,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ジャンク屋をメニュー上から呼び出すことができる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Lets you call up the junk shop from the menu.\n",
   "max": 340
  },
  {
   "id": 338,
   "ja": "雷魔法精製",
-  "en": "",
+  "en": "Thunder Refine",
   "max": 288
  },
  {
   "id": 339,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・雷・風系の魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines Thunder- and Wind-type magic from items.\n",
   "max": 340
  },
  {
   "id": 340,
   "ja": "雷魔法精製",
-  "en": "",
+  "en": "Thunder Refine",
   "max": 288
  },
  {
   "id": 341,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n{06:24}効果{06:27}\n　・魔石のかけら１個でサンダーを５個精製\n　・魔石１個でサンダラを５個精製\n　・魔導石１個でサンダガを５個精製\n　・サンゴのかけら１個でサンダラを２０個精製\n　・ダイナモ石１個でサンダガを２０個精製\n　・風切り羽１個でエアロを２０個精製\n　・風車１個でトルネドを２０個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · 1 M-Stone Piece refines into 5 Thunder\n  · 1 Magic Stone refines into 5 Thundara\n  · 1 Wizard Stone refines into 5 Thundaga\n  · 1 Coral Fragment refines into 20 Thundara\n  · 1 Dynamo Stone refines into 20 Thundaga\n  · 1 Flight Feather refines into 20 Aero\n  · 1 Windmill refines into 20 Tornado\n",
   "max": 340
  },
  {
   "id": 342,
   "ja": "冷気魔法精製",
-  "en": "",
+  "en": "Cold Refine",
   "max": 288
  },
  {
   "id": 343,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・冷気・水系の魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines Cold- and Water-type magic from items.\n",
   "max": 340
  },
  {
   "id": 344,
   "ja": "冷気魔法精製",
-  "en": "",
+  "en": "Cold Refine",
   "max": 288
  },
  {
   "id": 345,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n{06:24}効果{06:27}\n　・魔石のかけら１個でブリザドを５個精製\n　・魔石１個でブリザラを５個精製\n　・魔導石１個でブリザガを５個精製\n　・南極の風１個でブリザラを２０個精製\n　・北極の風１個でブリザガを２０個精製\n　・サカナのヒレ１個でウォータを２０個精製\n　・水の結晶１個でウォータを５０個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n{06:24}Effect{06:27}\n  · 1 M-Stone Piece refines into 5 Blizzard\n  · 1 Magic Stone refines into 5 Blizzara\n  · 1 Wizard Stone refines into 5 Blizzaga\n  · 1 Antarctic Wind refines into 20 Blizzara\n  · 1 Arctic Wind refines into 20 Blizzaga\n  · 1 Fish Fin refines into 20 Water\n  · 1 Water Crystal refines into 50 Water\n",
   "max": 340
  },
  {
   "id": 346,
   "ja": "炎魔法精製",
-  "en": "",
+  "en": "Fire Refine",
   "max": 288
  },
  {
   "id": 347,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・炎系・フレア系の魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines Fire- and Flare-type magic from items.\n",
   "max": 340
  },
  {
   "id": 348,
   "ja": "炎魔法精製　　　　　　　　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Fire Refine                                    1/2",
   "max": 288
  },
  {
   "id": 349,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・魔石のかけら１個でファイアを５個精製\n　・魔石１個でファイラを５個精製\n　・魔導石１個でファイガを５個精製\n　・ボムのかけら１個でファイラを２０個精製\n　・赤い牙１個でファイガを２０個精製\n　・ボムの魂１個でファイガを１００個精製\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · 1 M-Stone Piece refines into 5 Fire\n  · 1 Magic Stone refines into 5 Fira\n  · 1 Wizard Stone refines into 5 Firaga\n  · 1 Bomb Fragment refines into 20 Fira\n  · 1 Red Fang refines into 20 Firaga\n  · 1 Bomb Soul refines into 100 Firaga\n",
   "max": 340
  },
  {
   "id": 350,
   "ja": "炎魔法精製　　　　　　　　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Fire Refine                                   2/2",
   "max": 288
  },
  {
   "id": 351,
   "ja": "{06:24}効果{06:27}\n　・フェニックスの羽１個でファイガを１００個精製\n　・フェニックスの魂１個でファイガを１００個精製\n　・フレアストーン１個でフレアを１個精製\n　・火竜の牙１個でフレアを２０個精製\n",
-  "en": "",
+  "en": "{06:24}Effect{06:27}\n  · 1 Phoenix Plume refines into 100 Firaga\n  · 1 Phoenix Soul refines into 100 Firaga\n  · 1 Flare Stone refines into 1 Flare\n  · 1 Firedrake Fang refines into 20 Flare\n",
   "max": 340
  },
  {
   "id": 352,
   "ja": "生命魔法精製",
-  "en": "",
+  "en": "Life Refine",
   "max": 288
  },
  {
   "id": 353,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・回復系や生死に関わる魔法をアイテムから精製できる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Refines healing and life-or-death magic from items.\n",
   "max": 340
  },
  {
