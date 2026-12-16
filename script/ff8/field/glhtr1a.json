@@ -2,222 +2,222 @@
  {
   "id": 0,
   "ja": "「ジュリアとラグナのイベントがあります\n　全部仮ですモーション、位置など\n」",
-  "en": ""
+  "en": "\"Julia and Laguna's event takes place here\n All temporary: motions, positions, etc.\n\""
  },
  {
   "id": 1,
   "ja": "ジュリア\n「来てくれてありがとう」",
-  "en": ""
+  "en": "Julia\n\"Thank you for coming\""
  },
  {
   "id": 2,
   "ja": "ラグナ\n「あ、いや、こっちこそ\n　呼んでもらってどうもどうも」",
-  "en": ""
+  "en": "Laguna\n\"Ah, nah, thank YOU\n for invitin' me, thanks, thanks\""
  },
  {
   "id": 3,
   "ja": "ジュリア\n「座って」",
-  "en": ""
+  "en": "Julia\n\"Sit down\""
  },
  {
   "id": 4,
   "ja": "ジュリア\n「もう帰っちゃうの？\n　全然お話ししてないわ」",
-  "en": ""
+  "en": "Julia\n\"You're leaving already?\n We haven't talked at all\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「いや、そういうわけじゃないんだ」{01}「オレ、あんたのファンだから\n　やっぱりなんちゅうか緊張しちゃって」",
-  "en": ""
+  "en": "Laguna\n\"Nah, it's not like that\"{01}\"I'm a fan of yours, so\n I'm kinda, whaddya call it, nervous\""
  },
  {
   "id": 6,
   "ja": "ジュリア\n「何度もピアノ聴きに\n　来てくれてたもんね」",
-  "en": ""
+  "en": "Julia\n\"You came to hear my piano\n so many times\""
  },
  {
   "id": 7,
   "ja": "ラグナ\n「あんた、オレのこと見てたのか？」",
-  "en": ""
+  "en": "Laguna\n\"You were watchin' me?\""
  },
  {
   "id": 8,
   "ja": "ジュリア\n「いつもニコニコしながら\n　私のこと見てたでしょ」",
-  "en": ""
+  "en": "Julia\n\"You always watched me\n with a big smile, didn't you\""
  },
  {
   "id": 9,
   "ja": "ジュリア\n「あの目、好きよ。\n　今はおびえた目をしてるけど」",
-  "en": ""
+  "en": "Julia\n\"I like those eyes.\n Though right now they look scared\""
  },
  {
   "id": 10,
   "ja": "ジュリア\n「とって食べたりしないから安心して。\n　その目を見ながらお話ししたいの」",
-  "en": ""
+  "en": "Julia\n\"Relax, I won't eat you up.\n I want to talk while looking into those eyes\""
  },
  {
   "id": 11,
   "ja": "ジュリア\n「ねえ、何か飲みましょう。\n　お酒でいいかな？」",
-  "en": ""
+  "en": "Julia\n\"Hey, let's have a drink.\n Is liquor okay?\""
  },
  {
   "id": 12,
   "ja": "ラグナ\n「夢みたいだぜ」",
-  "en": ""
+  "en": "Laguna\n\"It's like a dream\""
  },
  {
   "id": 13,
   "ja": "ラグナ\n「んでよ、戦場は好きじゃないけど\n　あっちこっち行っていろんなもの\n　見てまわれるだろ？」",
-  "en": ""
+  "en": "Laguna\n\"So anyway, I don't like the battlefield,\n but you get to go all over the place\n and see all kinds of stuff, right?\""
  },
  {
   "id": 14,
   "ja": "ラグナ\n「それにキロスとウォードが\n　いつも一緒だから楽しいんだ」{01}「アイツら、いい奴だから。\n　今度一緒に飲む？　飲む？」",
-  "en": ""
+  "en": "Laguna\n\"And Kiros and Ward are always\n with me, so it's fun\"{01}\"They're good guys.\n Wanna drink with us sometime?  Do ya?\""
  },
  {
   "id": 15,
   "ja": "ラグナ\n「そいで、なんだったっけ？」",
-  "en": ""
+  "en": "Laguna\n\"So, what was I sayin'?\""
  },
  {
   "id": 16,
   "ja": "ラグナ\n「オレ、兵隊やめたらジャーナリストに\n　なりたいんだよ」{01}「その時に、あちこちで見たり\n　聞いたりしたことみんなに知らせるんだ」",
-  "en": ""
+  "en": "Laguna\n\"When I quit the army, I wanna\n be a journalist\"{01}\"Then I'll tell everybody about the stuff\n I saw and heard all over the place\""
  },
  {
   "id": 17,
   "ja": "ラグナ\n「あ、オレ、この間、雑誌の読者のページに\n　文章が載ったんだ。\n　うれしかったんだ……」",
-  "en": ""
+  "en": "Laguna\n\"Oh, the other day, somethin' I wrote\n got printed on a magazine's readers' page.\n I was so happy...\""
  },
  {
   "id": 18,
   "ja": "ラグナ\n「うれしかったよう……」",
-  "en": ""
+  "en": "Laguna\n\"I was so happyyy...\""
  },
  {
   "id": 19,
   "ja": "ジュリア\n「良かったわねえ」",
-  "en": ""
+  "en": "Julia\n\"That's wonderful\""
  },
  {
   "id": 20,
   "ja": "ラグナ\n「おう、それでな……」",
-  "en": ""
+  "en": "Laguna\n\"Yeah, and so...\""
  },
  {
   "id": 21,
   "ja": "ジュリア\n「ごめ～ん。\n　お酒弱かったんだ」",
-  "en": ""
+  "en": "Julia\n\"So~rry.\n I'm a lightweight\""
  },
  {
   "id": 22,
   "ja": "ジュリア\n「ねえ、寝顔、子供みたいだよ」",
-  "en": ""
+  "en": "Julia\n\"Hey, your sleeping face looks like a child's\""
  },
  {
   "id": 23,
   "ja": "ラグナ\n「やば……眠っちまった」",
-  "en": ""
+  "en": "Laguna\n\"Crap... I fell asleep\""
  },
  {
   "id": 24,
   "ja": "ラグナ\n「やば……なんか俺ばっかりしゃべってる」",
-  "en": ""
+  "en": "Laguna\n\"Crap... I'm doin' all the talkin'\""
  },
  {
   "id": 25,
   "ja": "ジュリア\n「ん？」",
-  "en": ""
+  "en": "Julia\n\"Hm?\""
  },
  {
   "id": 26,
   "ja": "ラグナ\n「なんか、１人でしゃべって\n　眠っちまったから……」",
-  "en": ""
+  "en": "Laguna\n\"Like, I talked all by myself\n and fell asleep, so...\""
  },
  {
   "id": 27,
   "ja": "ラグナ\n「な、あんたも話せよ。\n　たとえば……夢とか、あるんだろ？」",
-  "en": ""
+  "en": "Laguna\n\"Hey, you talk too.\n Like... you got dreams, right?\""
  },
  {
   "id": 28,
   "ja": "ジュリア\n「私は……歌いたいの。\n　ピアノだけじゃなくて歌いたい」",
-  "en": ""
+  "en": "Julia\n\"I... want to sing.\n Not just piano, I want to sing\""
  },
  {
   "id": 29,
   "ja": "ラグナ\n「あ、聴きたいなあ、それ」",
-  "en": ""
+  "en": "Laguna\n\"Oh, I'd love to hear that\""
  },
  {
   "id": 30,
   "ja": "ジュリア\n「ダメなの。\n　歌詞、つくれなくて」",
-  "en": ""
+  "en": "Julia\n\"I can't.\n I can't write the lyrics\""
  },
  {
   "id": 31,
   "ja": "ラグナ\n「そうか……大変なんだろうなあ」",
-  "en": ""
+  "en": "Laguna\n\"I see... must be tough\""
  },
  {
   "id": 32,
   "ja": "ジュリア\n「でも、もう大丈夫。\n　あなたのおかげで詞が出来そう」",
-  "en": ""
+  "en": "Julia\n\"But it's okay now.\n Thanks to you, I think I can write them\""
  },
  {
   "id": 33,
   "ja": "ラグナ\n「オレのおかげ？」",
-  "en": ""
+  "en": "Laguna\n\"Thanks to me?\""
  },
  {
   "id": 34,
   "ja": "ジュリア\n「そう……」",
-  "en": ""
+  "en": "Julia\n\"Yes...\""
  },
  {
   "id": 35,
   "ja": "ジュリア\n「あなたが見せてくれた、たくさんの顔」",
-  "en": ""
+  "en": "Julia\n\"All the faces you showed me\""
  },
  {
   "id": 36,
   "ja": "ジュリア\n「傷ついたり、悩んだり……\n　辛いことを包んでくれるような\n　そういう微笑み……顔……目」",
-  "en": ""
+  "en": "Julia\n\"Hurt, troubled...\n a smile that seems to wrap up\n all the painful things... a face... eyes\""
  },
  {
   "id": 37,
   "ja": "ジュリア\n「あなたが私にヒントをくれたの。\n　きっといい歌ができると思うわ」",
-  "en": ""
+  "en": "Julia\n\"You gave me the inspiration.\n I think it'll be a good song\""
  },
  {
   "id": 38,
   "ja": "ラグナ\n「すげえ……\n　夢みたいだ……」",
-  "en": ""
+  "en": "Laguna\n\"Wow...\n it's like a dream...\""
  },
  {
   "id": 39,
   "ja": "ジュリア\n「夢じゃない、でしょ？」",
-  "en": ""
+  "en": "Julia\n\"It's not a dream, is it?\""
  },
  {
   "id": 40,
   "ja": "キロス\n「ラグナ！　新しい命令だ！\n　大統領官邸前集合、急げ！」",
-  "en": ""
+  "en": "Kiros\n\"Laguna!  New orders!\n Assemble at the Presidential Residence, now!\""
  },
  {
   "id": 41,
   "ja": "ジュリア\n「また会える？」",
-  "en": ""
+  "en": "Julia\n\"Will I see you again?\""
  },
  {
   "id": 42,
   "ja": "ラグナ\n「もちろん。\n　歌、聴きに来なくちゃ」",
-  "en": ""
+  "en": "Laguna\n\"Of course.\n I gotta come hear your song\""
  },
  {
   "id": 43,
   "ja": "{06:21}（うそだろ、もう、なじんでるぜ……）{06:27}",
-  "en": ""
+  "en": "{06:21}(No way, I'm already used to this...){06:27}"
  },
  {
   "id": 44,

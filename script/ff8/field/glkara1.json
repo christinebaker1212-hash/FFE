@@ -17,111 +17,111 @@
  {
   "id": 3,
   "ja": "{03:30}\n「アーヴァイン・キニアス！！」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine Kinneas!!\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「だ、ダメだ、すまない、撃てない。\n　僕、本番に弱いんだ」",
-  "en": ""
+  "en": "Irvine\n\"I-I can't, I'm sorry, I can't shoot.\n I choke when it counts\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「ふざけたり、カッコつけたりして\n　なんとかしようとしたけどダメだった」",
-  "en": ""
+  "en": "Irvine\n\"I tried to get by fooling around\n and acting cool, but it was no good\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「いいから撃て」",
-  "en": ""
+  "en": "{03:30}\n\"Never mind, just shoot\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「僕の銃弾が魔女を倒すんだ。\n　歴史に残る大事件だ」{01}「この{0E:20}の、世界の未来を\n　変えてしまうような事件だ」",
-  "en": ""
+  "en": "Irvine\n\"My bullet takes down the Witch.\n A huge event that'll go down in history\"{01}\"An event that'll change the future\n of this {0E:20}, of the world\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「そう考えたら僕は……」",
-  "en": ""
+  "en": "Irvine\n\"When I think about that, I...\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「もうしゃべるな！　撃て！」",
-  "en": ""
+  "en": "{03:30}\n\"Stop talking!  Shoot!\""
  },
  {
   "id": 10,
   "ja": "アーヴァイン\n「撃てないんだッ！」",
-  "en": ""
+  "en": "Irvine\n\"I can't shoot!\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「アーヴァイン・キニアス、おちつけ」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine Kinneas, calm down\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「みんながおまえを待っている」",
-  "en": ""
+  "en": "{03:30}\n\"Everyone's waiting on you\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「はずしてもいいから撃て。\n　先のことは俺たちにまかせればいい」",
-  "en": ""
+  "en": "{03:30}\n\"It's okay if you miss, just shoot.\n Leave what comes after to us\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「ただの合図だと思えばいい。\n　俺たちに行動をおこさせるサインだ」",
-  "en": ""
+  "en": "{03:30}\n\"Think of it as just a signal.\n A sign that tells us to move\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「ただの合図……」",
-  "en": ""
+  "en": "Irvine\n\"Just a signal...\""
  },
  {
   "id": 16,
   "ja": "（そうだ、アーヴァイン・キニアス）",
-  "en": ""
+  "en": "(That's right, Irvine Kinneas)"
  },
  {
   "id": 17,
   "ja": "{03:30}\n「たのむ」",
-  "en": ""
+  "en": "{03:30}\n\"Please\""
  },
  {
   "id": 18,
   "ja": "アーヴァイン\n「……ただのサイン」",
-  "en": ""
+  "en": "Irvine\n\"...Just a sign\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「……すまない」",
-  "en": ""
+  "en": "Irvine\n\"...I'm sorry\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「気にするな、狙いは正確だった。\n　あとは俺にまかせればいい」{01}「俺は今から魔女に突っ込む。\n　アーヴァインと{03:34}も\n　念のため装備をしておけ」",
-  "en": ""
+  "en": "{03:30}\n\"Don't worry about it, your aim was true.\n Leave the rest to me\"{01}\"I'm charging the Witch now.\n Irvine, {03:34}, gear up too,\n just in case\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「{03:34}を頼んだぞ」",
-  "en": ""
+  "en": "{03:30}\n\"Take care of {03:34}\""
  },
  {
   "id": 22,
   "ja": "{06:25}【狙撃チーム】{06:27}と魔女の間には\n　　障害物は何もなくなる。",
-  "en": ""
+  "en": "Between the {06:25}[Sniper Team]{06:27} and the Witch\n   there will be no obstacles at all."
  },
  {
   "id": 23,
   "ja": "そのチャンスを狙って{09:60}……{09:60}…{09:40}…{09:40}…",
-  "en": ""
+  "en": "Aiming for that chance{09:60}...{09:60}..{09:40}..{09:40}.."
  },
  {
   "id": 24,
   "ja": "ＢＡＮＧ！",
-  "en": ""
+  "en": "BANG!"
  }
 ]
