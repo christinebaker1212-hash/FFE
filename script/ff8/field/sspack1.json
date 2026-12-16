@@ -2,56 +2,56 @@
  {
   "id": 0,
   "ja": "職員\n「何をする気だ！」",
-  "en": ""
+  "en": "Staff Member\n\"What are you doing!\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「……その時どうすればいいかなんて\n　後にならないとわからない……」",
-  "en": ""
+  "en": "{03:30}\n\"...What you should do in the moment,\n you don't know till afterward...\""
  },
  {
   "id": 2,
   "ja": "職員\n「何を言ってるんだ？」",
-  "en": ""
+  "en": "Staff Member\n\"What are you talking about?\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「……あの時どうすれば良かったのか\n　わかったんだ」{01}「……まだ間に合う。\n　……だから来た。\n　後悔したくない」",
-  "en": ""
+  "en": "{03:30}\n\"...I figured out\n what I should've done back then\"{01}\"...There's still time.\n ...That's why I came.\n I don't want regrets\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「{03:34}を返してもらう」",
-  "en": ""
+  "en": "{03:30}\n\"I'm taking {03:34} back\""
  },
  {
   "id": 5,
   "ja": "職員\n「今さら何を言うか！？」",
-  "en": ""
+  "en": "Staff Member\n\"What are you saying, after all this!?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「{03:30}、今のうちに！」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, now's your chance!\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「{03:30}！　行けよ～！」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}!  Go on~!\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「{03:30}！　行っちゃえ～！」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}!  Go for it~!\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「{03:30}！　早く行けッ！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}!  Hurry up and go!\""
  },
  {
   "id": 10,
   "ja": "イデア\n「行きなさい、{03:30}」",
-  "en": ""
+  "en": "Edea\n\"Go, {03:30}\""
  }
 ]

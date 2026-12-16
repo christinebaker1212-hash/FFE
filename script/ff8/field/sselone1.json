@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「え？　こんな時にカードするの？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Huh?  Cards, at a time like this?\"\nYes\nNo"
  },
  {
   "id": 4,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "エルオーネ\n「久しぶりね、{03:30}」",
-  "en": ""
+  "en": "Ellone\n\"It's been a while, {03:30}\""
  },
  {
   "id": 30,
@@ -157,96 +157,96 @@
  {
   "id": 31,
   "ja": "エルオーネ\n「ごめんね、いろいろ。\n　あなたたちを巻き込んで」",
-  "en": ""
+  "en": "Ellone\n\"I'm sorry, for everything.\n For dragging you all into this\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「いいんだ」{01}「あんたが何をしたかったのか\n　わかったから」",
-  "en": ""
+  "en": "{03:30}\n\"It's fine\"{01}\"I understand now\n what you were trying to do\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n「オレたちは役に立ったのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Were we any help?\""
  },
  {
   "id": 34,
   "ja": "エルオーネ\n「もちろん。\n　あなたたちは私の目になってくれた」{01}「あなたたちのおかげで\n　私がどんなに愛されていたかわかった」",
-  "en": ""
+  "en": "Ellone\n\"Of course.\n You all became my eyes\"{01}\"Thanks to you, I found out\n how much I was loved\""
  },
  {
   "id": 35,
   "ja": "エルオーネ\n「過去は変えられなかったけど\n　それを確認できただけでじゅうぶん」",
-  "en": ""
+  "en": "Ellone\n\"I couldn't change the past,\n but just confirming that was enough\""
  },
  {
   "id": 36,
   "ja": "エルオーネ\n「本当にありがとう」",
-  "en": ""
+  "en": "Ellone\n\"Thank you, truly\""
  },
  {
   "id": 37,
   "ja": "エルオーネ、ここにいる理由。\nアデル・セメタリーのこと。\nもろもろ説明入る予定",
-  "en": ""
+  "en": "Why Ellone is here.\nAbout the Adel Cemetery.\nVarious explanations to go here"
  },
  {
   "id": 38,
   "ja": "{03:30}\n「もういい。\n　そのかわり頼みがある」",
-  "en": ""
+  "en": "{03:30}\n\"That's enough.\n In return, I have a favor to ask\""
  },
  {
   "id": 39,
   "ja": "過去にジャンクションしての話し\n{03:34}とエルオーネをあわせなければ",
-  "en": ""
+  "en": "Talk about junctioning to the past\nMust bring {03:34} and Ellone together"
  },
  {
   "id": 40,
   "ja": "{03:30}\n「過去は変えられないって言ったな？」",
-  "en": ""
+  "en": "{03:30}\n\"You said the past can't be changed?\""
  },
  {
   "id": 41,
   "ja": "エルオーネ\n「知らなかった過去を知ることはできる」{01}「過去を知ることで\n　それまでとはちがった今が見えてくる」",
-  "en": ""
+  "en": "Ellone\n\"You can learn a past you didn't know\"{01}\"By knowing the past,\n you come to see a different present\""
  },
  {
   "id": 42,
   "ja": "エルオーネ\n「変わるのは自分。\n　過去の出来事ではないの」",
-  "en": ""
+  "en": "Ellone\n\"What changes is you.\n Not the events of the past\""
  },
  {
   "id": 43,
   "ja": "{03:30}\n「そうなのか？　本当に過去は変えられない？\n　俺は自分で確かめたい」",
-  "en": ""
+  "en": "{03:30}\n\"Is that so?  The past truly can't change?\n I want to see for myself\""
  },
  {
   "id": 44,
   "ja": "{03:30}\n「オレを{03:34}の中に送ってくれ。\n　過去の{03:34}の中に」",
-  "en": ""
+  "en": "{03:30}\n\"Send me into {03:34}.\n Into {03:34} in the past\""
  },
  {
   "id": 45,
   "ja": "{03:30}\n「{03:34}の身に起こったことを知りたいんだ。\n　そして{03:34}に危険を知らせて……」",
-  "en": ""
+  "en": "{03:30}\n\"I want to know what happened to {03:34}.\n And warn {03:34} of the danger...\""
  },
  {
   "id": 46,
   "ja": "エルオーネ\n「……助けたいのね。\n　{03:34}をなくしたくないのね」",
-  "en": ""
+  "en": "Ellone\n\"...You want to save her.\n You don't want to lose {03:34}\""
  },
  {
   "id": 47,
   "ja": "エルオーネ\n「でも、できない。\n　私、{03:34}を知らないもの」{01}「知ってる人に知ってる人を\n　送り込むことしかできないって\n　言ったでしょ？」",
-  "en": ""
+  "en": "Ellone\n\"But I can't.\n I don't know {03:34}\"{01}\"I told you, didn't I?\n I can only send people I know\n into people I know\""
  },
  {
   "id": 48,
   "ja": "{03:30}\n「{03:34}を連れてきた。\n　そのためにオレはここにきた」",
-  "en": ""
+  "en": "{03:30}\n\"I brought {03:34}.\n That's why I came here\""
  },
  {
   "id": 49,
   "ja": "{03:30}\n「医務室へ来てくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Come to the infirmary\""
  }
 ]

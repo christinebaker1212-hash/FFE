@@ -17,62 +17,62 @@
  {
   "id": 3,
   "ja": "セルフィ\n「{03:34}……\n　あのまま死んじゃうの？」",
-  "en": ""
+  "en": "Selphie\n\"{03:34}...\n is she just gonna die like that?\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「あのままだと{03:34}は……\n　ちっくしょう。\n　くやしいよぉ」",
-  "en": ""
+  "en": "Irvine\n\"Like that, {03:34}'s gonna...\n Dammit.\n This is so frustratin'\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「このまま何もできないなんて\n　{03:34}がかわいそう」",
-  "en": ""
+  "en": "Quistis\n\"Not being able to do anything like this...\n poor {03:34}\""
  },
  {
   "id": 6,
   "ja": "ピエット\n「あの宇宙服生命維持装置は\n　２０分が限度」{01}「予備タンクを使っても\n　プラス５分がいいところだろう」{01}「残念だが運命と思うしか\n　ないだろう」",
-  "en": ""
+  "en": "Piet\n\"That spacesuit's life support\n lasts 20 minutes at most\"{01}\"Even with the spare tank,\n plus 5 minutes is the best you'll get\"{01}\"I'm sorry, but you'll have to\n think of it as fate\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「エルオーネ！\n　お願いだ」{01}「オレは自分でこんなに考えて\n　何かをしたいと思ったこと\n　初めてなんだ」",
-  "en": ""
+  "en": "{03:30}\n\"Ellone!\n Please\"{01}\"This is the first time I've ever\n thought this hard on my own\n and wanted to do something\""
  },
  {
   "id": 8,
   "ja": "エルオーネ\n「……」",
-  "en": ""
+  "en": "Ellone\n\"...\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「オレを……オレを{03:34}に！」",
-  "en": ""
+  "en": "{03:30}\n\"Send me... send me to {03:34}!\""
  },
  {
   "id": 10,
   "ja": "エルオーネ\n「わかった」",
-  "en": ""
+  "en": "Ellone\n\"All right\""
  },
  {
   "id": 11,
   "ja": "エルオーネ\n「でもうまくいかないかもしれない……\n　それでもいい？」",
-  "en": ""
+  "en": "Ellone\n\"But it might not work...\n Is that okay?\""
  },
  {
   "id": 12,
   "ja": "ピエット\n「さ、はやく位置について！」",
-  "en": ""
+  "en": "Piet\n\"Now, quick, take your positions!\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「ちがうんだ、エルオーネ。\n　こんなに過去に戻りたいんじゃない」",
-  "en": ""
+  "en": "{03:30}\n\"Not that, Ellone.\n I don't want to go back this far\""
  },
  {
   "id": 14,
   "ja": "エルオーネ\n「ごめん……{03:30}。\n　もう一度……やってみる」",
-  "en": ""
+  "en": "Ellone\n\"Sorry... {03:30}.\n I'll try... once more\""
  },
  {
   "id": 15,
@@ -82,81 +82,81 @@
  {
   "id": 16,
   "ja": "{03:30}\n「エルオーネ？！」",
-  "en": ""
+  "en": "{03:30}\n\"Ellone?!\""
  },
  {
   "id": 17,
   "ja": "エルオーネ\n「{03:34}に何が起こったのか……わかった？\n　過去は……変えられた？」",
-  "en": ""
+  "en": "Ellone\n\"Did you find out... what happened to {03:34}?\n Did the past... change?\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「だめだった……\n　どうしたらいい？」",
-  "en": ""
+  "en": "{03:30}\n\"It didn't work...\n What should I do?\""
  },
  {
   "id": 19,
   "ja": "エルオーネ\n「あ……今、同じだった。\n　{03:30}、子供の頃と同じ目したね」{01}「子犬みたいな……\n　すがるような……目……」",
-  "en": ""
+  "en": "Ellone\n\"Ah... just now, that was the same.\n {03:30}, you had the same eyes you had as a kid\"{01}\"Like a puppy's...\n clinging... eyes...\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「……忘れた」",
-  "en": ""
+  "en": "{03:30}\n\"...I forgot\""
  },
  {
   "id": 21,
   "ja": "エルオーネ\n「……それでいいわ」{01}「大切なのは今だから。\n　私も……やっとわかった」",
-  "en": ""
+  "en": "Ellone\n\"...That's fine\"{01}\"Because what matters is now.\n I... finally understand that too\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「オレにできるのは、今、あそこにいる\n　{03:34}を助けることだけなんだな？」",
-  "en": ""
+  "en": "{03:30}\n\"All I can do is save the {03:34}\n who's out there right now, isn't it?\""
  },
  {
   "id": 23,
   "ja": "エルオーネ\n「{03:34}を安心させてあげなさい。\n　きっと心は通じるから」",
-  "en": ""
+  "en": "Ellone\n\"Put {03:34}'s mind at ease.\n Your hearts will reach each other, I'm sure\""
  },
  {
   "id": 24,
   "ja": "エルオーネ\n「行くわよ、{03:30}」{01}「限りなく今に近い過去へ……\n　未来に一番近い……今へ……」",
-  "en": ""
+  "en": "Ellone\n\"Here we go, {03:30}\"{01}\"To the past nearest to now...\n To the now... nearest to the future...\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「{03:34}のところへ行く」",
-  "en": ""
+  "en": "{03:30}\n\"I'm going to {03:34}\""
  },
  {
   "id": 26,
   "ja": "エルオーネ\n「私の力なんて必要なかったね」",
-  "en": ""
+  "en": "Ellone\n\"You didn't need my power after all\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「ありがとう、おねえちゃん」",
-  "en": ""
+  "en": "{03:30}\n\"Thank you, Sis\""
  },
  {
   "id": 28,
   "ja": "アーヴァイン\n「こ、これから外へ？\n　そんなむちゃな」",
-  "en": ""
+  "en": "Irvine\n\"Y-you're goin' outside now?\n That's crazy\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「マ、マジ？\n　出て行くの？」",
-  "en": ""
+  "en": "Selphie\n\"S-seriously?\n You're goin' out there?\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「危険よ！\n　今から外にでるのは！」",
-  "en": ""
+  "en": "Quistis\n\"It's dangerous!\n Going outside now!\""
  },
  {
   "id": 31,
   "ja": "ピエット\n「ばかな！\n　どうやって戻るつもりだ？」{01}「結局バック噴射の燃料も尽き\n　生命維持装置も切れて\n　二人とも死ぬのがおちだぞ」",
-  "en": ""
+  "en": "Piet\n\"Madness!\n How do you plan to get back?\"{01}\"In the end your thruster fuel runs out,\n your life support gives out,\n and you'll both just die\""
  }
 ]
