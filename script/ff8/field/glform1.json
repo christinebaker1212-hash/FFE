@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "駅員\n「{0E:20}ガーデン西駅行きです。\n　３０００ギルです。のりますか？」\nはい\nいいえ",
-  "en": "Station Attendant\n\"This train goes to {0E:20} Garden West Station.\n It's 3000 Gil. Will you ride?\"\nYes\nNo"
+  "en": "Station Attendant\n\"This train goes to {0E:20} Garden West Station.\n It's 3000 Gil. Would you like to ride?\"\nYes\nNo"
  },
  {
   "id": 31,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "駅員\n「{0E:24}行きです。\n　３０００ギルです。のりますか？」\nはい\nいいえ",
-  "en": "Station Attendant\n\"This train goes to {0E:24}.\n It's 3000 Gil. Will you ride?\"\nYes\nNo"
+  "en": "Station Attendant\n\"This train goes to {0E:24}.\n It's 3000 Gil. Would you like to ride?\"\nYes\nNo"
  },
  {
   "id": 33,
   "ja": "駅員\n「砂漠行きです。\n　３０００ギルです。のりますか？」\nはい\nいいえ",
-  "en": "Station Attendant\n\"This train goes to the desert.\n It's 3000 Gil. Will you ride?\"\nYes\nNo"
+  "en": "Station Attendant\n\"This train goes to the desert.\n It's 3000 Gil. Would you like to ride?\"\nYes\nNo"
  },
  {
   "id": 34,
@@ -177,27 +177,27 @@
  {
   "id": 35,
   "ja": "１番線に到着は、次回発車の砂漠行き列車",
-  "en": "Arriving, Track 1: next train out, to the desert"
+  "en": "Now at Track 1: next train to the desert."
  },
  {
   "id": 36,
   "ja": "１番線に到着は、次回発車の{0E:24}行き列車",
-  "en": "Arriving, Track 1: next train out, to {0E:24}"
+  "en": "Now at Track 1: next train to {0E:24}."
  },
  {
   "id": 37,
   "ja": "２番線に到着は、次回発車のガーデン西行き列車",
-  "en": "Arriving, Track 2: next train, to Garden West"
+  "en": "Now at Track 2: next train to Garden West."
  },
  {
   "id": 38,
   "ja": "危険ですので白線の内側までお下がりください",
-  "en": "Please stand back behind the white line"
+  "en": "Please stand back behind the white line."
  },
  {
   "id": 39,
   "ja": "なお、現在{0E:24}行きの便は運休になっています",
-  "en": "Also, service to {0E:24} is currently suspended"
+  "en": "Also, service to {0E:24} is currently suspended."
  },
  {
   "id": 40,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "「魔女のパレードはすごかったねぇ。\n　魔女って、おいらたちが子供の頃から\n　聞かされてたあの魔女だろ？」",
-  "en": "\"The Witch's parade sure was something.\n That Witch, she's the Witch they told us\n about since we were kids, right?\""
+  "en": "\"The Witch's parade sure was something.\n That's the same Witch they've told us\n about ever since we were kids, right?\""
  },
  {
   "id": 45,

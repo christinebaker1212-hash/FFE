@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "キスティス\n「ずいぶん待たせるわね」",
-  "en": "Quistis\n\"He's keeping us waiting quite a while.\""
+  "en": "Quistis\n\"He's sure keeping us waiting.\""
  },
  {
   "id": 6,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "（……めんどうなことに\n　ならないだろうな）",
-  "en": "(...This isn't going to\n turn into a hassle, is it.)"
+  "en": "(...This isn't going to\n turn into a hassle, is it?)"
  },
  {
   "id": 10,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:34}\n「みんなは待ってて」",
-  "en": "{03:34}\n\"You guys wait.\""
+  "en": "{03:34}\n\"You guys wait here.\""
  },
  {
   "id": 13,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "{03:34}\n「ま、いっか。\n　お願いね！」",
-  "en": "{03:34}\n\"Oh, whatever.\n Please, okay!\""
+  "en": "{03:34}\n\"Oh, whatever.\n I'm counting on you!\""
  },
  {
   "id": 20,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "カーウェイ大佐\n「アレは君たちのようにきたえられていない。\n　足手まといにならないとも限らん」{01}「彼女が作戦に参加しないことは\n　ここにいる全員のためでもある」",
-  "en": "Colonel Caraway\n\"That girl isn't trained like you are.\n There's no telling she won't be a burden.\"{01}\"Her staying out of the operation\n is for the good of everyone here.\""
+  "en": "Colonel Caraway\n\"That girl isn't trained like you are.\n She could very well slow you down.\"{01}\"Her staying out of the operation\n is for the good of everyone here.\""
  },
  {
   "id": 25,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:30}\n「俺たちはＳｅｅＤです。\n　ＳｅｅＤのやり方で行動します」",
-  "en": "{03:30}\n\"We are SeeD.\n We act the SeeD way.\""
+  "en": "{03:30}\n\"We are SeeD.\n We'll act the SeeD way.\""
  },
  {
   "id": 31,

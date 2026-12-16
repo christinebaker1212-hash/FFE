@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "（魔女のことを聞く）\n（{0E:21}のことを聞く）\n（カードのことを聞く）",
-  "en": "(Ask about the Witch.)\n(Ask about {0E:21})\n(Ask about cards)"
+  "en": "(Ask about the Witch.)\n(Ask about {0E:21}.)\n(Ask about cards.)"
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "カーウェイ大佐\n「今度の軍指揮官？\n　まあ、お手並拝見だね……フン」{01}「新しい魔女が現れたらしいが\n　いまだ姿を見た者はいないそうだ」{01}「魔女みずからが歴史の表にとって出るとは。\n　まったく何をたくらんでいるのかね？\n　いまいましいことだよ」",
-  "en": "Colonel Caraway\n\"The new military commander?\n Well, let's see what he can do... hmph.\"{01}\"It seems a new Witch has appeared,\n but no one has seen her yet.\"{01}\"The Witch herself stepping into history.\n Just what is she scheming?\n It's infuriating.\""
+  "en": "Colonel Caraway\n\"The new military commander?\n Well, let's see what he can do... hmph.\"{01}\"It seems a new Witch has appeared,\n but no one has seen her yet.\"{01}\"The Witch herself, taking history's stage.\n Just what is she scheming?\n It's infuriating.\""
  },
  {
   "id": 7,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ゼル\n「うおおお\n　硬質ガラスだぜ……」",
-  "en": "Zell\n\"Whoaaa\n it's hardened glass...\""
+  "en": "Zell\n\"Whoaaa!\n It's hardened glass...\""
  },
  {
   "id": 16,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "ゼル\n「こんなところにカギ……」{01}「ねえよな」",
-  "en": "Zell\n\"A key in a place like this...\"{01}\"Nope\""
+  "en": "Zell\n\"A key in a place like this...\"{01}\"Nope.\""
  },
  {
   "id": 22,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "セルフィ\n「ないかなぁ～\n　なんかそんな予感するなぁ」",
-  "en": "Selphie\n\"Maybe there isn't~\n Kinda got a feeling that way.\""
+  "en": "Selphie\n\"Isn't there one~?\n I kinda have a hunch there is.\""
  },
  {
   "id": 30,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "セルフィ\n「先生もいろんなとこ調べてみなよ。\n　こうなったら手当たり次第だから」",
-  "en": "Selphie\n\"Instructor, try checking around too.\n At this point it's whatever we can find.\""
+  "en": "Selphie\n\"Instructor, try checking around too.\n At this point, we've gotta try everything.\""
  },
  {
   "id": 33,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "{03:34}\n「わたしだって\n　やれるよね……」",
-  "en": "{03:34}\n\"I can do it\n too, right...\""
+  "en": "{03:34}\n\"I can pull this off\n too, can't I...?\""
  },
  {
   "id": 39,
@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "セルフィ\n「あの大佐の仕掛け？！」",
-  "en": "Selphie\n\"That Colonel's trick!?\""
+  "en": "Selphie\n\"Is this the Colonel's doing?!\""
  },
  {
   "id": 43,
   "ja": "ゼル\n「もしかして親子げんかの\n　とばっちりかよ！」",
-  "en": "Zell\n\"Are we gettin' caught in\n a father-daughter fight or what!\""
+  "en": "Zell\n\"Are we gettin' caught in\n a father-daughter fight or what?!\""
  },
  {
   "id": 44,
