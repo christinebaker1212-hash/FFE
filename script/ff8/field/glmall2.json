@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{06:25}【{0E:20}ホテル前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to the {06:25}[{0E:20} Hotel]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to the {06:25}[{0E:20} Hotel]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 9,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「{06:25}【カーウェイ官邸】{06:27}？\n　まったく違う方向よ」{01}「反対側のバス停で待ってれば\n　いいかも」",
-  "en": "\"{06:25}[Caraway Residence]{06:27}?\n That's the totally opposite direction.\"{01}\"Maybe wait at the bus stop\n on the other side.\""
+  "en": "\"{06:25}[Caraway Residence]{06:27}?\n That's the complete opposite direction.\"{01}\"Maybe wait at the bus stop\n on the other side.\""
  },
  {
   "id": 14,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "「軍はなんだか大規模な作戦を準備して\n　いるっていうし、なんだか世界を敵に\n　回している気分」",
-  "en": "\"They say the army's readying a huge op,\n feels like we've made enemies\n of the whole world.\""
+  "en": "\"They say the army's readying a huge op.\n Feels like we've made enemies\n of the whole world.\""
  },
  {
   "id": 51,
@@ -267,11 +267,11 @@
  {
   "id": 53,
   "ja": "「あたらしく指導者になったサイファーが\n　何か大きな事をたくらんでる」{01}「イデアとは違う、もっと大きな悪と\n　組んでこの星になにかをしようと……」",
-  "en": "\"Seifer, the new leader,\n is scheming something big.\"{01}\"Teaming up with an evil bigger than Edea's\n to do something to this planet...\""
+  "en": "\"Seifer, the new leader,\n is scheming something big.\"{01}\"He's teamed up with an evil bigger than Edea\n to do something to this planet...\""
  },
  {
   "id": 54,
   "ja": "「月がさわいでいる……\n　なにかさむけがするわ\n　世の中これでいいのかしら？」",
-  "en": "\"The moon is restless...\n I've got a chill.\n Is the world okay like this?\""
+  "en": "\"The moon is restless...\n I've got a chill.\n Is the world really all right like this?\""
  }
 ]

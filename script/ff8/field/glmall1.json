@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "「わたしの知ってるカードゲームは\n　フィッシャーマンズルールだけど」",
-  "en": "\"The card game I know\n is Fisherman's rules.\""
+  "en": "\"The card game rules I know\n are Fisherman's rules.\""
  },
  {
   "id": 8,
   "ja": "「魔女と{0E:20}が手をむすぶって\n　なんだか恐いんだか心強いんだか」",
-  "en": "\"The Witch and {0E:20} joining hands,\n is it scary or reassuring, I dunno.\""
+  "en": "\"The Witch and {0E:20} joining hands,\n I can't tell if it's scary or reassuring.\""
  },
  {
   "id": 9,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "{06:25}【ショッピングモール】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to the {06:25}[Shopping Mall]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to the {06:25}[Shopping Mall]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 45,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "「おいこら！何やってんだ！」",
-  "en": "\"Hey you!  What're you doing!\""
+  "en": "\"Hey you!  What're you doing?!\""
  },
  {
   "id": 47,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "「あのパレードを見た瞬間に何がが\n　からだをはしったね。\n　もうこの人についていくしかないって」",
-  "en": "\"The moment I saw that parade, somethign\n shot through my body.\n Nothing to do but follow this person.\""
+  "en": "\"The moment I saw that parade, somethign\n shot through my body.\n I knew I had to follow her, no matter what.\""
  },
  {
   "id": 56,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "「魔女イデアの言葉は本当さ。\n　現実は優しくない」{01}「食われないためには、毒を持つしかない。\n　魔女という美しく恐ろしい猛毒をね」",
-  "en": "\"Witch Edea's words are true.\n Reality isn't kind.\"{01}\"Not to be eaten, you must become poison.\n That beautiful, terrible poison, the Witch.\""
+  "en": "\"Witch Edea's words are true.\n Reality isn't kind.\"{01}\"To avoid being eaten, you must carry poison.\n That beautiful, terrible poison, the Witch.\""
  },
  {
   "id": 58,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "「ぼくたちは何か悪夢を見ていたのか…\n　何か行く先の不安がこみあげてくるよ」",
-  "en": "\"Were we having some kind of nightmare...\n Some anxiety about what lies ahead wells up.\""
+  "en": "\"Were we having some kind of nightmare...?\n Dread about what's ahead is welling up in me.\""
  },
  {
   "id": 61,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "「軍は何やら遺跡の調査に躍起になっている。\n　あのサイファーって若造が何か軍を\n　指揮しているらしいが……狙いは？」",
-  "en": "\"The army's hell-bent on probing some ruins.\n Seems that young punk Seifer is commanding\n the army somehow... what's the goal?\""
+  "en": "\"The army's hell-bent on probing some ruins.\n Seems that young punk Seifer is commanding\n the army... but what's he after?\""
  },
  {
   "id": 63,
@@ -327,6 +327,6 @@
  {
   "id": 65,
   "ja": "「デリングだろうが、魔女だろうが、\n　結局はなんにも変わらないのさ」",
-  "en": "\"Deling or Witch,\n in the end nothing changes.\""
+  "en": "\"Deling or the Witch,\n in the end nothing changes.\""
  }
 ]

@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "{06:25}【カーウェイ邸前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to {06:25}[Caraway Mansion]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to {06:25}[Caraway Mansion]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 10,
   "ja": "{06:25}【ショッピングモール】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to the {06:25}[Shopping Mall]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to the {06:25}[Shopping Mall]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 11,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "カーウェイ大佐\n「魔女はパレードカーにのって\n　この門からスタートする」",
-  "en": "Colonel Caraway\n\"The Witch rides the parade car\n and starts from this gate.\""
+  "en": "Colonel Caraway\n\"The Witch will ride the parade car,\n starting from this gate.\""
  },
  {
   "id": 18,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "{0E:20}兵\n「ここも現在は首都としての機能は\n　停止している状態だ」{01}「本拠地を移したイデア様はこれから\n　よりアクティブに行動なさるつもりだ。\n　それには移動手段が必要だが……」",
-  "en": "{0E:20} Soldier\n\"This place no longer functions\n as the capital, either.\"{01}\"Lady Edea, having moved her base, intends\n to act more actively from now on.\n For that, she needs transportation...\""
+  "en": "{0E:20} Soldier\n\"This place no longer functions\n as the capital, either.\"{01}\"Lady Edea, having moved her base, plans\n to be far more active from now on.\n For that, she needs transportation...\""
  },
  {
   "id": 27,

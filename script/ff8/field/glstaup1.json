@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{06:25}【カーウェイ邸前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to {06:25}[Caraway Mansion]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to {06:25}[Caraway Mansion]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 9,
