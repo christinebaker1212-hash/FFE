@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "てすと\n電気びりびり～",
-  "en": ""
+  "en": "test\nZappy zappy electricity~"
  },
  {
   "id": 1,
   "ja": "（……顔を……たたくな）",
-  "en": ""
+  "en": "(...Don't... slap my face)"
  },
  {
   "id": 2,
   "ja": "（……足に……さわるな）",
-  "en": ""
+  "en": "(...Don't... touch my legs)"
  },
  {
   "id": 3,
   "ja": "（……眠らせろ）",
-  "en": ""
+  "en": "(...Let me sleep)"
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "（うるさい……）",
-  "en": ""
+  "en": "(Shut up...)"
  },
  {
   "id": 6,
@@ -37,22 +37,22 @@
  {
   "id": 7,
   "ja": "（……らぐな？）",
-  "en": ""
+  "en": "(...laguna?)"
  },
  {
   "id": 8,
   "ja": "「ラグナ！！」",
-  "en": ""
+  "en": "\"Laguna!!\""
  },
  {
   "id": 9,
   "ja": "（……ラグナ！？）",
-  "en": ""
+  "en": "(...Laguna!?)"
  },
  {
   "id": 10,
   "ja": "{03:30}\n「ラグナを知ってるのか！？」",
-  "en": ""
+  "en": "{03:30}\n\"You know Laguna!?\""
  },
  {
   "id": 11,
@@ -62,22 +62,22 @@
  {
   "id": 12,
   "ja": "{03:30}\n「なんだ？　わからない」",
-  "en": ""
+  "en": "{03:30}\n\"What?  I don't understand\""
  },
  {
   "id": 13,
   "ja": "「ラグナ！　ラグナ！」",
-  "en": ""
+  "en": "\"Laguna!  Laguna!\""
  },
  {
   "id": 14,
   "ja": "「ラグナ」",
-  "en": ""
+  "en": "\"Laguna\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「ラグナ？」",
-  "en": ""
+  "en": "{03:30}\n\"Laguna?\""
  },
  {
   "id": 16,
@@ -92,42 +92,42 @@
  {
   "id": 18,
   "ja": "セルフィ\n「起っきろ～！」",
-  "en": ""
+  "en": "Selphie\n\"Wakey wa~key!\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「しっかりしなさい、{03:30}」",
-  "en": ""
+  "en": "Quistis\n\"Pull yourself together, {03:30}\""
  },
  {
   "id": 20,
   "ja": "（……俺は……しっかりしてる）",
-  "en": ""
+  "en": "(...I am... together)"
  },
  {
   "id": 21,
   "ja": "ゼル\n「だいじょうぶか？」",
-  "en": ""
+  "en": "Zell\n\"You okay?\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「ひどい目にあった」",
-  "en": ""
+  "en": "{03:30}\n\"That was rough\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「とにかく脱出しようぜ！」",
-  "en": ""
+  "en": "Zell\n\"Anyway, let's bust outta here!\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「ほら！」",
-  "en": ""
+  "en": "Zell\n\"Here!\""
  },
  {
   "id": 25,
   "ja": "（ラグナ……知ってるのか？）",
-  "en": ""
+  "en": "(Laguna... they know him?)"
  },
  {
   "id": 26,
@@ -142,12 +142,12 @@
  {
   "id": 28,
   "ja": "セルフィ\n「{03:30}\n　だいじょうぶ～？」",
-  "en": ""
+  "en": "Selphie\n\"{03:30},\n you oka~y?\""
  },
  {
   "id": 29,
   "ja": "キスティス\n「無事でなにより\n　さ、行きましょ」",
-  "en": ""
+  "en": "Quistis\n\"I'm glad you're safe.\n Now, let's go\""
  },
  {
   "id": 30,
