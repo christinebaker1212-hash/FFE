@@ -2,197 +2,197 @@
  {
   "id": 0,
   "ja": "「若いの……\n　飲み物は好きかの？」\n嫌い……\nわりと好き",
-  "en": ""
+  "en": "\"Young'un...\n do ye like drinks?\"\nI hate them...\nI kinda like them"
  },
  {
   "id": 1,
   "ja": "「そうか……残念じゃのぉ……」",
-  "en": ""
+  "en": "\"I see... what a shame...\""
  },
  {
   "id": 2,
   "ja": "「おぉそうか、そうか。\n　そこの蛇口から好きなだけ、飲むがええ」{01}「なぁに、水じゃからな。\n　遠慮せんでええんじゃよ」",
-  "en": ""
+  "en": "\"Oh, is that so, is that so.\n Drink all ye like from that tap there\"{01}\"Why, it's only water.\n No need to be shy\""
  },
  {
   "id": 3,
   "ja": "「飲み物が好きなんじゃろ？\n　そこの蛇口から好きなだけ、飲むがええ」{01}「なぁに、水じゃからな。\n　遠慮せんでええんじゃよ」",
-  "en": ""
+  "en": "\"Ye like drinks, don't ye?\n Drink all ye like from that tap there\"{01}\"Why, it's only water.\n No need to be shy\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「少し体が軽くなった気がする……」",
-  "en": ""
+  "en": "{03:30}\n\"I feel a little lighter...\""
  },
  {
   "id": 5,
   "ja": "「どうじゃ、うまいじゃろぉ～？」",
-  "en": ""
+  "en": "\"How's that, tasty, ain't it~?\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「特にかわったことはないようだ……」",
-  "en": ""
+  "en": "{03:30}\n\"Nothing special seems to have happened...\""
  },
  {
   "id": 7,
   "ja": "「地下から引いとる天然水なんじゃが\n　最初の頃だけ、体によぉー効くらしいんじゃ」{01}「わしゃ、もう飲み過ぎで、な～んも効果はないが\n　うまいから、ず～っと飲んでおるんじゃよ」",
-  "en": ""
+  "en": "\"It's natural water piped up from underground,\n and they say it does ye good, at first\"{01}\"I've drunk so much it does nothin' for me now,\n but it's tasty, so I keep on drinkin' it\""
  },
  {
   "id": 8,
   "ja": "「昔は『フクロウの涙』なんぞと名前つけて\n　旅の者なんぞに売りつけたこともあったのぉ～」{01}「……別にお金を催促しとるわけじゃないから\n　若いの、心配せんでええよ」",
-  "en": ""
+  "en": "\"Back in the day, we called it 'Owl's Tears'\n and sold it to travelers and such~\"{01}\"...Now, I ain't askin' for money,\n so don't ye fret, young'un\""
  },
  {
   "id": 9,
   "ja": "「やっぱり、うまい水はうまいのぉ～」",
-  "en": ""
+  "en": "\"Good water sure is good~\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「……」\n扉を調べてみる\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"...\"\nCheck the door\nLeave it"
  },
  {
   "id": 11,
   "ja": "（開かない……？）",
-  "en": ""
+  "en": "(Won't open...?)"
  },
  {
   "id": 12,
   "ja": "「おい、若いの……\n　……何をしとるんじゃ？」",
-  "en": ""
+  "en": "\"Hey, young'un...\n ...what are ye doin'?\""
  },
  {
   "id": 13,
   "ja": "「人の家の棚を開けるのが\n　若いもんの間で流行っておるのか？」",
-  "en": ""
+  "en": "\"Is openin' other folks' cupboards\n all the rage with young people?\""
  },
  {
   "id": 14,
   "ja": "「そこの扉、立て付けが悪いのよ～。\n　ちょっとガン！……ってすれば\n　簡単に開くわよ」",
-  "en": ""
+  "en": "\"That door doesn't fit right~.\n Just give it a little bang!...\n and it opens easy\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「……」\nちょっとガン！……としてみる\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"...\"\nGive it a little bang!...\nLeave it"
  },
  {
   "id": 16,
   "ja": "（何もない……？）",
-  "en": ""
+  "en": "(Nothing here...?)"
  },
  {
   "id": 17,
   "ja": "「若いの……\n　かわっとるのぉ～」{01}「空の戸を開けるのが\n　そんなに楽しい年頃なんかのぉ～」",
-  "en": ""
+  "en": "\"Young'un...\n you're a strange one~\"{01}\"Is openin' empty cupboards that much\n fun at your age~?\""
  },
  {
   "id": 18,
   "ja": "（ひそひそ……おじいちゃん……\n　前に何か隠してたの\n　見たんだけど……）",
-  "en": ""
+  "en": "(Psst... Grandpa...\n I saw him hiding something\n in there before...)"
  },
  {
   "id": 19,
   "ja": "{03:30}\n「……」\nよく調べてみる\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"...\"\nCheck closely\nLeave it"
  },
  {
   "id": 20,
   "ja": "『５００ギル』を手にいれた！",
-  "en": ""
+  "en": "Received \"500 Gil\"!"
  },
  {
   "id": 21,
   "ja": "（あぁ……！！\n　それは……わしの……{09:50}\n　へそくり……じゃ～）",
-  "en": ""
+  "en": "(Aaah...!!\n That's... my...{09:50}\n secret stash...)"
  },
  {
   "id": 22,
   "ja": "「老人いじめて……\n　ひどい奴じゃのぉ……」",
-  "en": ""
+  "en": "\"Pickin' on an old man...\n what a cruel fella...\""
  },
  {
   "id": 23,
   "ja": "「この家、一家５人で住むには\n　狭いのよねぇ～」{01}「母さんはパブで、おばあちゃんは売店で\n　毎日働いているから、気にならないみたいだし……」{01}「引っ越ししようっていっても、おじいちゃんが\n　いやだってゴネてるのよね～」",
-  "en": ""
+  "en": "\"This house is cramped\n for a family of 5~\"{01}\"Mom works at the pub, Grandma at the stand,\n every day, so they don't seem to mind...\"{01}\"Even when we say let's move,\n Grandpa throws a fit and says no~\""
  },
  {
   "id": 24,
   "ja": "「自分だけのひろ～い部屋がほし～よ～。{09:30}\n　いつか一人暮らしをするのが、私の夢なの」",
-  "en": ""
+  "en": "\"I want a bi~g room all my o~wn.{09:30}\n Living alone someday, that's my dream\""
  },
  {
   "id": 25,
   "ja": "「駅の待合い室と間違えて\n　勝手に入ってくる人多いのよ。{09:30}\n　こまっちゃうわ～」",
-  "en": ""
+  "en": "\"Lots of people mistake this for the station\n waiting room and just walk in.{09:30}\n It's such a bother~\""
  },
  {
   "id": 26,
   "ja": "「人って不思議よね……{09:50}\n　誰に教わったわけでもないのに\n　なんで、恋をするんだろう……」",
-  "en": ""
+  "en": "\"People are strange, aren't they...{09:50}\n Nobody ever taught us,\n so why do we fall in love...\""
  },
  {
   "id": 27,
   "ja": "「人って不思議よね……{09:50}\n　誰に教わったわけでもないのに\n　なんで、人を傷つけるんだろう……」",
-  "en": ""
+  "en": "\"People are strange, aren't they...{09:50}\n Nobody ever taught us,\n so why do we hurt each other...\""
  },
  {
   "id": 28,
   "ja": "「つらい時は、やさしい曲を聞くと\n　泣きそうになっちゃうよね……」",
-  "en": ""
+  "en": "\"When times are hard, hearing a gentle song\n makes you want to cry, doesn't it...\""
  },
  {
   "id": 29,
   "ja": "「お姉ちゃん……かわいそうに……\n　ふられたの、今年で１５人目なの……」",
-  "en": ""
+  "en": "\"Poor sis... she's been dumped\n 15 times this year...\""
  },
  {
   "id": 30,
   "ja": "「カードで勝負する気分じゃないの……」\n……それでもやる\nやめておく",
-  "en": ""
+  "en": "\"I'm not in the mood for cards...\"\n...Play anyway\nLeave it"
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Balamb's\n and play a game...\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Galbadia's\n and play a game...\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Trabia's\n and play a game...\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Centra's\n and play a game...\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Dollet's\n and play a game...\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and F.H.'s\n and play a game...\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Space's\n and play a game...\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているのね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう……」",
-  "en": ""
+  "en": "\"You know rules\n that aren't from this area.\n Let's mix the rules here and Esta's\n and play a game...\""
  },
  {
   "id": 39,
