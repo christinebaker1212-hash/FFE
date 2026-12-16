@@ -2,77 +2,77 @@
  {
   "id": 0,
   "ja": "（あ……）",
-  "en": ""
+  "en": "(Ah...)"
  },
  {
   "id": 1,
   "ja": "{03:34}\n「やっぱりほっとけないよね」",
-  "en": ""
+  "en": "{03:34}\n\"We can't just leave him, can we\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「むかつくジイさんだけど\n　見殺しにはできねえよな」",
-  "en": ""
+  "en": "Zell\n\"He's an annoyin' old geezer,\n but we can't let him die\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「助けてやろ～ってのか？\n　迷惑がられるぜ、きっと」",
-  "en": ""
+  "en": "Irvine\n\"You wanna help him~?\n He'll think we're a nuisance, I bet\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「助けるの迷惑かもね」",
-  "en": ""
+  "en": "Quistis\n\"He might see our help as a nuisance\""
  },
  {
   "id": 5,
   "ja": "（ガルバディア兵の目的がガーデンなら\n　じいさんには関係ないはずだ……）",
-  "en": ""
+  "en": "(If the Galbadian soldiers are after Garden,\n it shouldn't concern the old man...)"
  },
  {
   "id": 6,
   "ja": "（どんな話をしてるんだ？）",
-  "en": ""
+  "en": "(What are they talking about?)"
  },
  {
   "id": 7,
   "ja": "ドープ駅長\n「……だから、何度も言っただろう？」{01}「この街にはエルオーネなんて\n　娘はいないんだ」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"...Like I've told you over and over\"{01}\"There's no girl named Ellone\n in this town\""
  },
  {
   "id": 8,
   "ja": "（エルオーネ！？）",
-  "en": ""
+  "en": "(Ellone!?)"
  },
  {
   "id": 9,
   "ja": "（そろそろ、か？）\n　（行く！）\n　（……ようすみる）",
-  "en": ""
+  "en": "(Is it about time?)\n  (Go!)\n  (...Wait and see)"
  },
  {
   "id": 10,
   "ja": "{03:34}\n「{03:30}、やっぱりそうよね！」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, I knew it!\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「{03:30}！　そうこなくっちゃ！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}! That's more like it!\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「やっぱり、だよな」",
-  "en": ""
+  "en": "Irvine\n\"Figured as much\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「ずっと見てるのかと思った！」",
-  "en": ""
+  "en": "Quistis\n\"I thought you'd just keep watching!\""
  },
  {
   "id": 14,
   "ja": "（イデアはエルオーネを探している？\n　もっと情報が聞けるかもしれない……）",
-  "en": ""
+  "en": "(Edea's looking for Ellone?\n Maybe I can hear more...)"
  },
  {
   "id": 15,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "アーヴァイン\n「{03:30}！」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}!\""
  },
  {
   "id": 18,
@@ -97,167 +97,167 @@
  {
   "id": 19,
   "ja": "{03:34}\n「もう限界ッ！」",
-  "en": ""
+  "en": "{03:34}\n\"I can't take it anymore!\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「まだ見てる気かよ！」",
-  "en": ""
+  "en": "Zell\n\"You're still gonna watch!?\""
  },
  {
   "id": 21,
   "ja": "アーヴァイン\n「マズイんじゃないの～？」",
-  "en": ""
+  "en": "Irvine\n\"Isn't this bad~?\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「行きましょう！」",
-  "en": ""
+  "en": "Quistis\n\"Let's go!\""
  },
  {
   "id": 23,
   "ja": "（……なに考えてるんだ、俺）",
-  "en": ""
+  "en": "(...What am I thinking)"
  },
  {
   "id": 24,
   "ja": "{03:34}\n「どこ行くの！？」",
-  "en": ""
+  "en": "{03:34}\n\"Where are you going!?\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「{03:30}、そっちか！？」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, that way!?\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「そっちじゃないんじゃな～い？」",
-  "en": ""
+  "en": "Irvine\n\"Isn't it not that way~?\""
  },
  {
   "id": 27,
   "ja": "キスティス\n「どこへ行くつもり？」",
-  "en": ""
+  "en": "Quistis\n\"Where do you think you're going?\""
  },
  {
   "id": 28,
   "ja": "ドープ駅長\n「…………」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"...............\""
  },
  {
   "id": 29,
   "ja": "ドープ駅長\n「命を……助けられたな」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"You saved... my life\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「迷惑でしたか？」",
-  "en": ""
+  "en": "{03:30}\n\"Were we a nuisance?\""
  },
  {
   "id": 31,
   "ja": "ドープ駅長\n「そうは言わない。\n　しかし、礼も言わない」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"I won't say that.\n But I won't thank you either\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「礼なんていりません。\n　ただ……」",
-  "en": ""
+  "en": "{03:30}\n\"We don't need thanks.\n It's just...\""
  },
  {
   "id": 33,
   "ja": "（ただ……なんだ？\n　俺はなにを言いたいんだ……）\n　（俺たちのこと、わかってほしい）\n　（かったるい……やめよう）",
-  "en": ""
+  "en": "(Just... what?\n What am I trying to say...)\n  (I want him to understand us)\n  (What a drag... forget it)"
  },
  {
   "id": 34,
   "ja": "{03:30}\n「俺たちのこともわかってください」{01}「ただのバトル好きの\n　人間じゃありません」",
-  "en": ""
+  "en": "{03:30}\n\"Please understand us too\"{01}\"We're not just people\n who love battle\""
  },
  {
   "id": 35,
   "ja": "ドープ駅長　\n「ほう？」",
-  "en": ""
+  "en": "Stationmaster Dobe \n\"Oh?\""
  },
  {
   "id": 36,
   "ja": "（こういう話、苦手なんだ……\n　なんて言えばいいんだ……）\n　（やっぱりやめよう）\n　（なんとか話してみよう）",
-  "en": ""
+  "en": "(I'm bad at talks like this...\n What should I say...)\n  (Forget it after all)\n  (Try to say it somehow)"
  },
  {
   "id": 37,
   "ja": "{03:30}\n「いえ、それだけです。\n　失礼します」",
-  "en": ""
+  "en": "{03:30}\n\"No, that's all.\n Excuse me\""
  },
  {
   "id": 38,
   "ja": "{03:30}\n「上手く言えませんけど……」",
-  "en": ""
+  "en": "{03:30}\n\"I can't put it well, but...\""
  },
  {
   "id": 39,
   "ja": "{03:30}\n「あなたが言うように\n　{09:30}話し合って、{09:30}おたがいわかりあって{09:30}…{09:30}…」{01}「そして戦いの必要がなくなれば\n　とてもいいことだと思います」",
-  "en": ""
+  "en": "{03:30}\n\"Like you say,\n {09:30}talking it out,{09:30} understanding each other{09:30}.{09:30}.\"{01}\"and then if there's no need to fight,\n I think that'd be very good\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「でも、自分たちのこと説明するのは\n　とても時間がかかります」",
-  "en": ""
+  "en": "{03:30}\n\"But explaining ourselves\n takes a very long time\""
  },
  {
   "id": 41,
   "ja": "{03:30}\n「相手に聞く気がなければ\n　なおさらです」{01}「戦いで一気に決着つけようとする相手と\n　理解しあう……」{01}「これはとても時間がかかるんだと思います」",
-  "en": ""
+  "en": "{03:30}\n\"Even more so if the other side\n has no wish to listen\"{01}\"Understanding someone who tries to\n settle it all at once with battle...\"{01}\"I think that takes a very long time\""
  },
  {
   "id": 42,
   "ja": "{03:30}\n「だから駅長」{01}「駅長たちがじっくり考えられるように。\n　駅長たちに邪魔が入らないように……」",
-  "en": ""
+  "en": "{03:30}\n\"So, Stationmaster\"{01}\"So that you can think things through.\n So that nothing gets in your way...\""
  },
  {
   "id": 43,
   "ja": "{03:30}\n「俺たちみたいな人間が\n　必要なんだと思います」",
-  "en": ""
+  "en": "{03:30}\n\"I think people like us\n are necessary\""
  },
  {
   "id": 44,
   "ja": "{03:30}\n「俺たちみたいなのが\n　{09:30}どこかで戦っています」{01}「ときどき、思い出してください」",
-  "en": ""
+  "en": "{03:30}\n\"People like us\n {09:30}are fighting somewhere\"{01}\"Remember us now and then\""
  },
  {
   "id": 45,
   "ja": "（この人と俺たちじゃ\n　考え方がちがいすぎるんだろうな）",
-  "en": ""
+  "en": "(This man and us...\n we think too differently, I guess)"
  },
  {
   "id": 46,
   "ja": "（話しても仕方ないさ）",
-  "en": ""
+  "en": "(No point talking)"
  },
  {
   "id": 47,
   "ja": "ドープ駅長\n「もう、いいのかね？」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"Is that all?\""
  },
  {
   "id": 48,
   "ja": "{03:30}\n「なるべく早く\n　ここから出られるようにします」",
-  "en": ""
+  "en": "{03:30}\n\"We'll get out of here\n as soon as we can\""
  },
  {
   "id": 49,
   "ja": "ドープ駅長\n「……そうかね」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"...I see\""
  },
  {
   "id": 50,
   "ja": "中年の男\n「猫はいい……\n　アンタもそう思うだろ？」\n　ああ\n　猫はキライだ",
-  "en": ""
+  "en": "Middle-aged Man\n\"Cats are great...\n Don't you think so too?\"\n  Yeah\n  I hate cats"
  },
  {
   "id": 51,
   "ja": "中年の男\n「そうだよなぁ……猫は最高だ……」{01}「オレの家にはなぁ、\n　猫が２５６匹くらいいるんだよ」{01}「でも、どうしてか分からないけど、\n　オレ、それ以上は数えられないんだ……」",
-  "en": ""
+  "en": "Middle-aged Man\n\"Right, right... Cats are the best...\"{01}\"At my house, y'know,\n I've got about 256 cats\"{01}\"But I dunno why,\n I can't count any higher than that...\""
  },
  {
   "id": 52,
@@ -267,167 +267,167 @@
  {
   "id": 53,
   "ja": "アーヴァイン\n\n「………………」",
-  "en": ""
+  "en": "Irvine\n\n\"..................\""
  },
  {
   "id": 54,
   "ja": "中年の男\n「そうか……キライか」{01}「アンタとは\n　話があいそうだったんだが……」",
-  "en": ""
+  "en": "Middle-aged Man\n\"I see... you hate 'em\"{01}\"I thought you and I\n would get along...\""
  },
  {
   "id": 55,
   "ja": "老人\n「ここの建物がなくなったから、\n　釣りに来てみたんじゃよ」",
-  "en": ""
+  "en": "Old Man\n\"The building here's gone,\n so I came to try fishin'\""
  },
  {
   "id": 56,
   "ja": "老人\n「釣れるといいんじゃがのー。\n　小さいお客さんも待っとるしのう」",
-  "en": ""
+  "en": "Old Man\n\"Hope I catch somethin'.\n I've got a little customer waitin', too\""
  },
  {
   "id": 57,
   "ja": "老人\n「釣りはじっくりやらんとな……」",
-  "en": ""
+  "en": "Old Man\n\"Fishin' needs patience...\""
  },
  {
   "id": 58,
   "ja": "若い男\n「オレ、自分で何が出来るかを\n　見つけるために旅に出たんだ」{01}「で、バラムの街を出てから、\n　１年以上いろんな所をまわって、\n　ようやくこの街にたどり着いたんだ」",
-  "en": ""
+  "en": "Young Man\n\"I went on a journey to find out\n what I can do\"{01}\"After leaving Balamb,\n I went all kinds of places for over a year,\n and finally made it to this town\""
  },
  {
   "id": 59,
   "ja": "若い男\n「人にだまされたこともあったし、\n　モンスターに襲われたりもしたけど……」{01}「結局、自分に何ができるかなんて、\n　そんなことは全然分からなかったよ。\n　……親に心配かけちまっただけさ」",
-  "en": ""
+  "en": "Young Man\n\"I got cheated by people,\n got attacked by monsters, but...\"{01}\"In the end, what I can do,\n I didn't figure that out at all.\n ...All I did was worry my parents\""
  },
  {
   "id": 60,
   "ja": "（こいつ、ひょっとして……）\n　（……カドワキ先生の息子か？）\n　（……食堂のおばさんの息子か？）\n　（……シュウ先輩の息子か？）",
-  "en": ""
+  "en": "(Could this guy be...)\n  (...Dr. Kadowaki's son?)\n  (...The cafeteria lady's son?)\n  (...Xu's son?)"
  },
  {
   "id": 61,
   "ja": "（……ひょっとして\n　カドワキ先生の息子か？）",
-  "en": ""
+  "en": "(...Could he be\n Dr. Kadowaki's son?)"
  },
  {
   "id": 62,
   "ja": "（……ひょっとして\n　シュウ先輩の息子か？）",
-  "en": ""
+  "en": "(...Could he be\n Xu's son?)"
  },
  {
   "id": 63,
   "ja": "（……そんなはずないだろ。\n　何考えてるんだ、俺は？）",
-  "en": ""
+  "en": "(...That can't be.\n What am I thinking?)"
  },
  {
   "id": 64,
   "ja": "（……こいつはきっと\n　食堂のおばさんの息子に違いない）",
-  "en": ""
+  "en": "(...This guy has to be\n the cafeteria lady's son)"
  },
  {
   "id": 65,
   "ja": "{03:30}\n「あんたの母親はバラムガーデンの\n　食堂で働いてるんじゃないのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Doesn't your mother work in the\n Balamb Garden cafeteria?\""
  },
  {
   "id": 66,
   "ja": "若い男\n「！？　ど、どうしてそれを？！」",
-  "en": ""
+  "en": "Young Man\n\"!? H-how did you know that?!\""
  },
  {
   "id": 67,
   "ja": "{03:30}\n「俺はバラムガーデンの者だ。\n　ここに激突したのはバラムガーデンなんだ」",
-  "en": ""
+  "en": "{03:30}\n\"I'm from Balamb Garden.\n It was Balamb Garden that crashed here\""
  },
  {
   "id": 68,
   "ja": "{03:30}\n「母親が気にしていたぞ。\n　会いに行ってやったらどうだ？」",
-  "en": ""
+  "en": "{03:30}\n\"Your mother's worried.\n Why don't you go see her?\""
  },
  {
   "id": 69,
   "ja": "若い男\n「状況はよく分からないけど……\n　とりあえず行ってみるよ！\n　ありがとう！」",
-  "en": ""
+  "en": "Young Man\n\"I don't really get what's going on...\n but I'll go for now!\n Thanks!\""
  },
  {
   "id": 70,
   "ja": "アーヴァイン\n「ここにぶつかったのってさ～、\n　バラムガーデンだって知ってた～？」",
-  "en": ""
+  "en": "Irvine\n\"Did you know~ the thing that crashed here\n was Balamb Garden~?\""
  },
  {
   "id": 71,
   "ja": "若い男\n「え？！　そうなのか！？\n　あそこで俺のオフクロが働いてるんだ！」",
-  "en": ""
+  "en": "Young Man\n\"Huh?! Really!?\n My mom works there!\""
  },
  {
   "id": 72,
   "ja": "若い男\n「みんなどうしてるんだろう……」",
-  "en": ""
+  "en": "Young Man\n\"I wonder how everyone's doing...\""
  },
  {
   "id": 73,
   "ja": "町の子供\n「いい天気だね」",
-  "en": ""
+  "en": "Town Kid\n\"Nice weather, huh\""
  },
  {
   "id": 74,
   "ja": "「僕とカードで勝負しない？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play cards with me?\"\nYes\nNo"
  },
  {
   "id": 75,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 76,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 77,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 78,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 79,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 80,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 81,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 82,
   "ja": "町の子供\n「お兄ちゃん、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Town Kid\n\"Mister, I hear you know rules\n not found in this region.\n Let's mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 83,
   "ja": "町の子供\n「やったー！！！{09:60}\n　最近連勝してるからカードが持ちきれないよ」",
-  "en": ""
+  "en": "Town Kid\n\"Yaaay!!!{09:60}\n I'm on a streak, I can't hold all my cards\""
  },
  {
   "id": 84,
   "ja": "町の子供\n「僕はよくここにいるから、また勝負しようね」",
-  "en": ""
+  "en": "Town Kid\n\"I'm here a lot, so let's play again\""
  },
  {
   "id": 85,
   "ja": "町の子供\n「ひきわけだね」",
-  "en": ""
+  "en": "Town Kid\n\"It's a draw\""
  },
  {
   "id": 86,
@@ -437,12 +437,12 @@
  {
   "id": 87,
   "ja": "町の子供\n「え！{09:60}カードが足りない？」",
-  "en": ""
+  "en": "Town Kid\n\"Huh!{09:60} Not enough cards?\""
  },
  {
   "id": 88,
   "ja": "町の子供\n「僕はよくここにいるから、次は勝負しようね」",
-  "en": ""
+  "en": "Town Kid\n\"I'm here a lot, so let's play next time\""
  },
  {
   "id": 89,

@@ -2,47 +2,47 @@
  {
   "id": 0,
   "ja": "ガルバディア兵\n「街に火をつけるぞ」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"We'll set fire to the town\""
  },
  {
   "id": 1,
   "ja": "ドープ駅長\n「ほ、本当だ！\n　エルオーネなんて知らん！」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"I-it's true!\n I don't know any Ellone!\""
  },
  {
   "id": 2,
   "ja": "ガルバディア兵\n「娘がいてもいなくても街には火をつける。\n　イデア様の命令だからな」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Girl or no girl, we're burnin' the town.\n Those are Lady Edea's orders\""
  },
  {
   "id": 3,
   "ja": "ドープ駅長\n「お、お願いだ、やめてくれ！」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"P-please, stop!\""
  },
  {
   "id": 4,
   "ja": "ガルバディア兵\n「あんたから行くか？」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Want to go first?\""
  },
  {
   "id": 5,
   "ja": "ガルバディア兵\n「なんだおまえらは？」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Who are you?\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「ＳｅｅＤだ」",
-  "en": ""
+  "en": "{03:30}\n\"SeeD\""
  },
  {
   "id": 7,
   "ja": "ガルバディア兵\n「おーい！　ＳｅｅＤがいやがるぞ！\n　アイアン・クラッドを呼べ！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Hey! There's SeeD here!\n Call the Iron Clad!\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「この街のやり方に合わないけど\n　俺たち、この方法しか知りません」",
-  "en": ""
+  "en": "{03:30}\n\"It doesn't suit this town's ways,\n but this is the only way we know\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "アーヴァイン\n「{03:30}！」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}!\""
  },
  {
   "id": 12,
@@ -67,32 +67,32 @@
  {
   "id": 13,
   "ja": "ドープ駅長\n「…………」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"...............\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「なにか来る？」",
-  "en": ""
+  "en": "{03:34}\n\"Something's coming?\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「なんか来るぜ！」",
-  "en": ""
+  "en": "Zell\n\"Somethin's comin'!\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「なんだかマズイんじゃないの～？」",
-  "en": ""
+  "en": "Irvine\n\"Isn't this kinda bad~?\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「大型兵器、来そうね」",
-  "en": ""
+  "en": "Quistis\n\"Looks like a large weapon is coming\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「よっ、ひさしぶり」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, long time no see\""
  },
  {
   "id": 19,
@@ -102,37 +102,37 @@
  {
   "id": 20,
   "ja": "{03:34}\n「会いたかったぞ」",
-  "en": ""
+  "en": "{03:34}\n\"I missed you\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「ミサイル基地で\n　わたし、もう、死んじゃうって思った」",
-  "en": ""
+  "en": "{03:34}\n\"At the missile base,\n I thought, I'm going to die\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「そう思ったら、一番会いたかった」",
-  "en": ""
+  "en": "{03:34}\n\"Thinking that, it was you I most wanted to see\""
  },
  {
   "id": 23,
   "ja": "（会いたかったって……）\n　（俺にか？）\n　（俺も会いたかった……）\n　（俺も会いたかった……ような気がする）",
-  "en": ""
+  "en": "(Missed... me?)\n  (Me?)\n  (I missed you too...)\n  (I missed you too... I think)"
  },
  {
   "id": 24,
   "ja": "{03:30}\n「俺にか？」",
-  "en": ""
+  "en": "{03:30}\n\"Me?\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「さあ、どうかなあ？」",
-  "en": ""
+  "en": "{03:34}\n\"Hmm, who knows?\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「俺も{09:30}…{09:30}…{09:30}会いたかった」",
-  "en": ""
+  "en": "{03:30}\n\"I{09:30}.{09:30}.{09:30}missed you too\""
  },
  {
   "id": 27,
@@ -142,147 +142,147 @@
  {
   "id": 28,
   "ja": "{03:34}\n「今の、うれしい！\n　ウソでもうれしい！」",
-  "en": ""
+  "en": "{03:34}\n\"That makes me happy!\n Even if it's a lie, I'm happy!\""
  },
  {
   "id": 29,
   "ja": "{03:30}\n「俺も会いたかった{09:40}…{09:30}…{09:30}\n　ような気がする」",
-  "en": ""
+  "en": "{03:30}\n\"I missed you too{09:40}.{09:30}.{09:30}\n I think\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「ような気がしましたあ？」",
-  "en": ""
+  "en": "{03:34}\n\"You thiiink?\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「ま、良しとしますか」",
-  "en": ""
+  "en": "{03:34}\n\"Well, I'll take it\""
  },
  {
   "id": 32,
   "ja": "{03:34}\n「さっき、セルフィたちに\n　おかえり、会えて良かったって\n　言ったよね」",
-  "en": ""
+  "en": "{03:34}\n\"A while ago, you said to Selphie and them,\n welcome back, good to see you,\n right?\""
  },
  {
   "id": 33,
   "ja": "（あん？）",
-  "en": ""
+  "en": "(Huh?)"
  },
  {
   "id": 34,
   "ja": "{03:34}\n「{03:30}の言葉っぽくなかったけど\n　でも、とっても{09:30}…{09:30}…{09:30}優しかった」",
-  "en": ""
+  "en": "{03:34}\n\"It didn't sound like {03:30} at all,\n but it was really{09:30}.{09:30}.{09:30}kind\""
  },
  {
   "id": 35,
   "ja": "（それは……）\n　（責任感じてたからな）\n　（本当にそう思ったんだ）\n　（言ってみただけだ）",
-  "en": ""
+  "en": "(That was...)\n  (I felt responsible)\n  (I really felt that way)\n  (I just said it)"
  },
  {
   "id": 36,
   "ja": "{03:30}\n「行かせたのは俺だったからな。\n　あんまりいい気持ちじゃなかった」",
-  "en": ""
+  "en": "{03:30}\n\"I'm the one who sent them.\n It didn't feel too good\""
  },
  {
   "id": 37,
   "ja": "{03:34}\n「それだけ～？」",
-  "en": ""
+  "en": "{03:34}\n\"That's a~ll?\""
  },
  {
   "id": 38,
   "ja": "（……他になにがあるんだ？）",
-  "en": ""
+  "en": "(...What else is there?)"
  },
  {
   "id": 39,
   "ja": "{03:34}\n「でも、良かったよね、ほんとに」{01}「みんな元気そうだったし\n　{03:30}も心配ごと減ったし」",
-  "en": ""
+  "en": "{03:34}\n\"But it was good, really\"{01}\"Everyone looked well,\n and {03:30} has less to worry about\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「そう思ったから言っただけだ。\n　{09:30}…{09:30}…{09:30}悪かったな」",
-  "en": ""
+  "en": "{03:30}\n\"I just said it because I thought it.\n {09:30}.{09:30}.{09:30}Sorry\""
  },
  {
   "id": 41,
   "ja": "{03:34}\n「別に悪くなんかないよっ！」{01}「仲間のこと心配だったんでしょ？\n　みんな大切な友だちだもんね」",
-  "en": ""
+  "en": "{03:34}\n\"There's nothing wrong with it!\"{01}\"You were worried about your friends, right?\n They're all your precious friends\""
  },
  {
   "id": 42,
   "ja": "（……そういうことになるか）",
-  "en": ""
+  "en": "(...I guess that's how it is)"
  },
  {
   "id": 43,
   "ja": "{03:34}\n「あのね、{03:30}。\n　もし……」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, {03:30}.\n What if...\""
  },
  {
   "id": 44,
   "ja": "（もし私でもそう思ったかどうか、か？）",
-  "en": ""
+  "en": "(Whether I'd feel the same if it were her?)"
  },
  {
   "id": 45,
   "ja": "{03:30}\n「それは、そうなってみないと\n　わからない」",
-  "en": ""
+  "en": "{03:30}\n\"I won't know that\n until it happens\""
  },
  {
   "id": 46,
   "ja": "{03:34}\n「あ、{09:40}わたし、言おうとしたこと\n　わかっちゃったの？」",
-  "en": ""
+  "en": "{03:34}\n\"Oh,{09:40} you knew\n what I was going to say?\""
  },
  {
   "id": 47,
   "ja": "（……わかりやすすぎ）",
-  "en": ""
+  "en": "(...Way too obvious)"
  },
  {
   "id": 48,
   "ja": "{03:34}\n「なんか、うれしいぞ～」",
-  "en": ""
+  "en": "{03:34}\n\"That kinda makes me happy~\""
  },
  {
   "id": 49,
   "ja": "（また大げさな……）",
-  "en": ""
+  "en": "(Exaggerating again...)"
  },
  {
   "id": 50,
   "ja": "{03:30}\n「言ってみただけだ」",
-  "en": ""
+  "en": "{03:30}\n\"I just said it\""
  },
  {
   "id": 51,
   "ja": "{03:34}\n「ほんとに～？　それだけ～？」",
-  "en": ""
+  "en": "{03:34}\n\"Really~? That's all~?\""
  },
  {
   "id": 52,
   "ja": "{03:30}\n「なにを期待してるんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What are you expecting?\""
  },
  {
   "id": 53,
   "ja": "{03:34}\n「なんだろう？\n　もっと、やさしい気持ちかな」",
-  "en": ""
+  "en": "{03:34}\n\"I wonder?\n Maybe kinder feelings\""
  },
  {
   "id": 54,
   "ja": "（……ほっといてくれ）",
-  "en": ""
+  "en": "(...Leave me alone)"
  },
  {
   "id": 55,
   "ja": "{03:34}\n「あ、でも～」",
-  "en": ""
+  "en": "{03:34}\n\"Ah, but~\""
  },
  {
   "id": 56,
   "ja": "{03:34}\n「{03:30}、素直じゃないから\n　本当の気持ちなんて言わないよね」",
-  "en": ""
+  "en": "{03:34}\n\"You're not honest, {03:30},\n so you'd never say how you really feel\""
  },
  {
   "id": 57,
@@ -292,11 +292,11 @@
  {
   "id": 58,
   "ja": "{03:34}\n「今、悪かったな、って思ったでしょ？」",
-  "en": ""
+  "en": "{03:34}\n\"You thought 'sorry' just now, didn't you?\""
  },
  {
   "id": 59,
   "ja": "{03:34}\n「あとでね、{03:30}！」",
-  "en": ""
+  "en": "{03:34}\n\"Later, {03:30}!\""
  }
 ]
