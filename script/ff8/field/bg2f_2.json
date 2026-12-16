@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "雷神\n「風神言ってるぞぉ」{01}「サイファーがＳｅｅＤになれなかったら\n　おまえのせいだって」{01}「風神恐いぞぉ」",
-  "en": "Raijin\n\"Fujin's sayin', ya know.\"{01}\"if Seifer doesn't make SeeD,\n it's your fault.\"{01}\"Fujin's scary, ya know.\""
+  "en": "Raijin\n\"Fujin says, ya know...\"{01}\"if Seifer doesn't make SeeD,\n it'll be your fault.\"{01}\"Fujin's scary, ya know.\""
  },
  {
   "id": 2,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "「ねぇ～\n　これで何度目だっけ？」",
-  "en": "\"Hey,\n what try is this again?\""
+  "en": "\"Hey~,\n how many tries is this now?\""
  },
  {
   "id": 13,
   "ja": "「さ、\n　３度目だよ……」",
-  "en": "\"Th-\n the third...\""
+  "en": "\"Th-\n third time...\""
  },
  {
   "id": 14,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "「これが駄目でも次がある\n　明日は明日の風が吹く……\n　ってチョット、違うわね」",
-  "en": "\"If this fails, there's always next time.\n Tomorrow brings tomorrow's wind...\n hm, that's not quite it, is it.\""
+  "en": "\"If this fails, there's always next time.\n Tomorrow's another day...\n hm, that's not quite right, is it?\""
  },
  {
   "id": 28,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "「な、なに言ってるんだよ」",
-  "en": "\"Wh-what are you talking about.\""
+  "en": "\"Wh-what are you talking about?\""
  },
  {
   "id": 34,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "「あぁ、風邪ひいちまって\n　寝込んでるよ」",
-  "en": "\"Yeah, she caught a cold,\n she's laid up in bed.\""
+  "en": "\"Yeah, she caught a cold\n and she's laid up in bed.\""
  },
  {
   "id": 36,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "「あんまし、はしゃいで\n　ぶり返しても、しらないぞ」",
-  "en": "\"Don't get too worked up,\n or you'll have a relapse, I'm warning you.\""
+  "en": "\"Don't get too wound up, or you'll\n have a relapse, and I won't care.\""
  },
  {
   "id": 43,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "「明日のＳｅｅＤを目指して\n　勉強、勉強」",
-  "en": "\"Aiming for tomorrow's SeeD:\n study, study.\""
+  "en": "\"Gotta become a SeeD someday:\n study, study!\""
  },
  {
   "id": 54,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "「なにがって、ガンブレードだよ\n　ガンブレード」",
-  "en": "\"Came up? The gunblade,\n the gunblade.\""
+  "en": "\"What came up? The gunblade,\n the gunblade!\""
  },
  {
   "id": 56,
@@ -302,12 +302,12 @@
  {
   "id": 60,
   "ja": "ヤマザキ先生\n「誰だ！\n　廊下で抜刀してる奴は！！！」",
-  "en": "Instructor Yamazaki\n\"Who's that!\n Who's drawing a blade in the hall!!!\""
+  "en": "Instructor Yamazaki\n\"Who's there!?\n Who's drawing a blade in the hall!!!\""
  },
  {
   "id": 61,
   "ja": "ヤマザキ先生\n「{03:30}！！\n　お前か！？」",
-  "en": "Instructor Yamazaki\n\"{03:30}!!\n Was it you?!\""
+  "en": "Instructor Yamazaki\n\"{03:30}!!\n Was it you!?\""
  },
  {
   "id": 62,
@@ -317,7 +317,7 @@
  {
   "id": 63,
   "ja": "ヤマザキ先生\n「校則も守れんような奴は\n　社会のルールも守れん。\n　猛省しろ」",
-  "en": "Instructor Yamazaki\n\"One who can't keep school rules\n can't keep society's rules either.\n Reflect on it, hard.\""
+  "en": "Instructor Yamazaki\n\"Someone who can't follow school rules\n can't follow society's rules either.\n Reflect on that, and hard.\""
  },
  {
   "id": 64,
@@ -372,7 +372,7 @@
  {
   "id": 74,
   "ja": "「そうそう\n　すごいですよねぇ」",
-  "en": "\"Yes, yes,\n amazing, isn't it.\""
+  "en": "\"Yes, yes,\n amazing, isn't it?\""
  },
  {
   "id": 75,

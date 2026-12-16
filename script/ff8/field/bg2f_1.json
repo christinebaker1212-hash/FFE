@@ -12,22 +12,22 @@
  {
   "id": 2,
   "ja": "「どうも。\n　そういえば、アナタ\n　ＳｅｅＤ試験、今日でしたよね？」{01}「試験当日まで課題のＧ．Ｆ．を\n　手に入れないなんて……」{01}「余裕ってやつですか？」",
-  "en": "\"Hello.\n Come to think of it, your\n SeeD exam is today, isn't it?\"{01}\"Not getting the assigned G.F.\n until the very day of the exam...\"{01}\"Is that what they call composure?\""
+  "en": "\"Hello.\n Come to think of it, your\n SeeD exam is today, isn't it?\"{01}\"Not getting the assigned G.F.\n until the very day of the exam...\"{01}\"You must be pretty sure of yourself.\""
  },
  {
   "id": 3,
   "ja": "「どうも。\n　これからＳｅｅＤ試験ですよね？」{01}「こんなところをプラプラしていて\n　余裕ってやつですか？」",
-  "en": "\"Hello.\n You've got your SeeD exam now, right?\"{01}\"Wandering around a place like this...\n is that what they call composure?\""
+  "en": "\"Hello.\n You've got your SeeD exam now, right?\"{01}\"Wandering around a place like this...\n you must be pretty sure of yourself.\""
  },
  {
   "id": 4,
   "ja": "「あれ？\n　初仕事もらったって聞きましたけど」{01}「こんなところ、うろついてるなんて……\n　余裕ってやつですか？」",
-  "en": "\"Huh?\n I heard you got your first job.\"{01}\"Loitering around a place like this...\n is that what they call composure?\""
+  "en": "\"Huh?\n I heard you got your first job.\"{01}\"Loitering around a place like this...\n you must be pretty sure of yourself.\""
  },
  {
   "id": 5,
   "ja": "「どうも。\n　さっきまで隠れてたら\n　こんな事になってました」{01}「やはりアナタは\n　こんなでも余裕ってやつですか？」",
-  "en": "\"Hello.\n I was hiding until a moment ago,\n and then all this happened.\"{01}\"So even like this, you still\n have that composure of yours?\""
+  "en": "\"Hello.\n I was hiding until a moment ago,\n and then all this happened.\"{01}\"So even now, you're\n as cool as ever?\""
  },
  {
   "id": 6,
@@ -52,17 +52,17 @@
  {
   "id": 10,
   "ja": "「さ、さすが……\n　（自信家ですね……）」",
-  "en": "\"A-as expected...\n (So self-confident...)\""
+  "en": "\"W-well, of course...\n (So full of himself...)\""
  },
  {
   "id": 11,
   "ja": "「さ、さすが……\n　（大物ですね……）」",
-  "en": "\"A-as expected...\n (What a big shot...)\""
+  "en": "\"W-well, of course...\n (What a big shot...)\""
  },
  {
   "id": 12,
   "ja": "「どうも、あっ、そうだ\n　よかったら、どうですこれ」{01}「弟がくれたカードなんですが\n　どうにも、僕は興味がなくて……\n　もし、よろしかったら、どうぞ」",
-  "en": "\"Hello. Oh, that's right,\n how about this, if you like.\"{01}\"They're cards my little brother gave me,\n but I just have no interest in them...\n Please take them, if you'd like.\""
+  "en": "\"Hello. Oh, that's right.\n Would you like these?\"{01}\"They're cards my little brother gave me,\n but I just have no interest in them...\n Please take them, if you'd like.\""
  },
  {
   "id": 13,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「それと、人とカードで\n　遊びたい場合は{05:27}で\n　話し掛けると『カードで遊ぼう』って\n　意味になるそうです」",
-  "en": "\"Also, if you want to play\n cards with someone, they say\n talking to them with {05:27} means\n \"Let's play cards.\"\""
+  "en": "\"Also, if you want to play\n cards with someone, they say\n talking to them with {05:27} means\n 'Let's play cards.'\""
  },
  {
   "id": 15,
   "ja": "「あっ、ちなみに\n　私はカードができませんので\n　あしからず」",
-  "en": "\"Oh, by the way,\n I can't play cards myself,\n so sorry about that.\""
+  "en": "\"Oh, by the way,\n I can't play cards myself,\n so please don't ask.\""
  },
  {
   "id": 16,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "会員Ｎｏ．１０９\n「もう、いったい何が起こってるんだよ！\n　ガーデンが移動できるなんて\n　聞いてねぇっちゅうの」",
-  "en": "Member No. 109\n\"What the heck is going on here!\n Nobody told me the Garden\n could move, dammit.\""
+  "en": "Member No. 109\n\"What the heck is going on here!?\n Nobody told me the Garden\n could move, dammit.\""
  },
  {
   "id": 19,
   "ja": "会員Ｎｏ．１０９\n「あっ、先生。\n　じゃないんですよね、もう……」{01}「あっ、俺、かげながら\n　応援してますからがんばって下さい」",
-  "en": "Member No. 109\n\"Oh, Instructor.\n That's not right anymore, is it...\"{01}\"Oh, I'm cheering you on from the\n sidelines, so hang in there.\""
+  "en": "Member No. 109\n\"Oh, Instructor.\n I guess you aren't anymore, huh...\"{01}\"Oh, I'm cheering you on from the\n sidelines, so hang in there.\""
  },
  {
   "id": 20,
@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "スペード\n「ふぅ、なるほど強いですね……\n　私の負けです」{01}「世界中を旅してカードを\n　集めているだけはありますね」{01}「あなたは、あの人に似ている。\n　そしてまた、彼女のような才能も……」{01}「おっと、しゃべりすぎましたか」{01}「さて、四天王も残すところ\n　後１人となってしまいました。\n　でも『ハート』は強いですよ」{01}「カード歴わずか３ヶ月で\n　ＣＣ団トップまで成り上がった\n　天才です」{01}「でも私は\n　アナタに同じものを感じますよ……」{01}「さて少し、話が長くなって\n　しまったようです」{01}「敗者は去るとしましょう\n　それでは…」",
-  "en": "Spade\n\"Whew, I see, you are strong...\n I lose.\"{01}\"You truly live up to someone who\n travels the world collecting cards.\"{01}\"You resemble that person.\n And you have talent like hers, too...\"{01}\"Oops, have I said too much?\"{01}\"Well, only one of the Big Four\n now remains.\n But 'Heart' is strong.\"{01}\"A genius who rose to the top\n of the CC Group with only\n three months of card experience.\"{01}\"But I sense the same thing\n in you...\"{01}\"Well, I seem to have gone on\n a little long.\"{01}\"The loser shall take his leave.\n Farewell...\""
+  "en": "Spade\n\"Whew, I see, you are strong...\n I lose.\"{01}\"Just what I'd expect of someone who\n travels the world collecting cards.\"{01}\"You resemble that person.\n And you have talent like hers, too...\"{01}\"Oops, have I said too much?\"{01}\"Well, only one of the Big Four\n now remains.\n But 'Heart' is strong.\"{01}\"A genius who rose to the top\n of the CC Group with only\n three months of card experience.\"{01}\"But I sense the same thing\n in you...\"{01}\"Well, I seem to have gone on\n a little long.\"{01}\"The loser shall take his leave.\n Farewell...\""
  },
  {
   "id": 34,
   "ja": "「あっと、僕と戦いたい時は\n　いつでも、ここに来て下さい\n　よろしければ、お相手いたしましょう」{01}「では」",
-  "en": "\"Ah, whenever you want to play me,\n come here anytime.\n If you like, I'll be your opponent.\"{01}\"Good day.\""
+  "en": "\"Ah, if you ever want to play me,\n come here anytime.\n I'll gladly take you on.\"{01}\"Good day.\""
  },
  {
   "id": 35,
@@ -187,42 +187,42 @@
  {
   "id": 37,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:22}のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:22} rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the {0E:22} rules and play.\""
  },
  {
   "id": 38,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:20}のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:20} rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the {0E:20} rules and play.\""
  },
  {
   "id": 39,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:25}のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:25} rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the {0E:25} rules and play.\""
  },
  {
   "id": 40,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:26}のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:26} rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the {0E:26} rules and play.\""
  },
  {
   "id": 41,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:23}のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:23} rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the {0E:23} rules and play.\""
  },
  {
   "id": 42,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、Ｆ．Ｈ．のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the F.H. rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the F.H. rules and play.\""
  },
  {
   "id": 43,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、宇宙のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the Space rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the Space rules and play.\""
  },
  {
   "id": 44,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:21}のルールとまぜて\n　勝負しましょう」",
-  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:21} rules.\""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in\n the {0E:21} rules and play.\""
  },
  {
   "id": 45,
@@ -237,42 +237,42 @@
  {
   "id": 47,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:22}のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:22} rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that {0E:22} rule and play.\""
  },
  {
   "id": 48,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:20}のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:20} rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that {0E:20} rule and play.\""
  },
  {
   "id": 49,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:25}のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:25} rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that {0E:25} rule and play.\""
  },
  {
   "id": 50,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:26}のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:26} rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that {0E:26} rule and play.\""
  },
  {
   "id": 51,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:23}のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:23} rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that {0E:23} rule and play.\""
  },
  {
   "id": 52,
   "ja": "「なになに、新しいルールか？\n　よしよし、そのＦ．Ｈ．のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that F.H. rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that F.H. rule and play.\""
  },
  {
   "id": 53,
   "ja": "「なになに、新しいルールか？\n　よしよし、その宇宙のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that Space rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that Space rule and play.\""
  },
  {
   "id": 54,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:21}のルールとまぜて\n　勝負しようぜ」",
-  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:21} rule.\""
+  "en": "\"What's this, a new rule?\n All right, let's mix in\n that {0E:21} rule and play.\""
  },
  {
   "id": 55,

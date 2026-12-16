@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "キスティス\n「{03:30}いよいよね。　準備ＯＫ？\n　Ｇ．Ｆ．をジャンクションするの、忘れてない？」\n（ＯＫだ）\n（Ｇ．Ｆ．……自信がないんだよな）",
-  "en": "Quistis\n\"{03:30}, this is it.  Ready, OK?\n You didn't forget to junction a G.F., did you?\"\n(I'm OK)\n(G.F.... I'm not too confident)"
+  "en": "Quistis\n\"{03:30}, this is it. Ready? OK?\n You didn't forget to junction a G.F., did you?\"\n(I'm OK)\n(G.F.... I'm not too confident)"
  },
  {
   "id": 4,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "キスティス\n「なにやってるの？\n　今すぐ教室に戻って学習パネルを見てきなさい」",
-  "en": "Quistis\n\"What are you doing?\n Back to class now, and see the Study Panel.\""
+  "en": "Quistis\n\"What are you doing?\n Go back to class and check the Study Panel.\""
  },
  {
   "id": 8,

@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "{03:30}\n「最後のつもりだからいいんだ。\n　そっちこそ気をつけろ」",
-  "en": "{03:30}\n\"I mean it to be the last, so it's fine.\n You watch yourself, too.\""
+  "en": "{03:30}\n\"I intend this to be the last, so it's fine.\n You watch yourself, too.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「何してる？\n　カテゴリーは？」",
-  "en": "{03:30}\n\"What are you doing?\n Your category?\""
+  "en": "{03:30}\n\"What do you do?\n Your category?\""
  },
  {
   "id": 8,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ＦＬ１見習い男子\n「同じくファイア隊レベル１\n　見習いです」",
-  "en": "FL1 Apprentice Boy\n\"Fire Squad too, Level 1,\n apprentice.\""
+  "en": "FL1 Apprentice Boy\n\"Also Fire Squad, Level 1,\n apprentice.\""
  },
  {
   "id": 14,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "『キツくて、いやになるような戦いだ。\n　……でも、後悔はしたくない。\n　みんなにも悔いを残して欲しくはない！』",
-  "en": "\"It's a hard fight, one you'll come to hate.\n ...But I don't want regrets.\n I don't want any of you to have regrets!\""
+  "en": "\"It's a hard fight, one you'd rather not face.\n ...But I don't want regrets.\n I don't want any of you to have regrets!\""
  },
  {
   "id": 23,
