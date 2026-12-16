@@ -2,71 +2,71 @@
  {
   "id": 0,
   "ja": "バラム行きの列車はセルフィ「れっしゃ３」から\nがくえんひがし行きはサイファ「ひ」から\nデリングシティ行きはサイファ「し」から\nＦＨ関係はゼル「ＦＨ行き」から始まります\n少数種族の村は左下変Ｘサイファ「ドーム入口」から\nかいてーだんじょんはドール兵から\nちょこぼっち関係はリノアから",
-  "en": ""
+  "en": "Train to Balamb starts from Selphie \"train 3\"\nTo Gakuen-Higashi from Seifa \"hi\"\nTo Deling City from Seifa \"shi\"\nFH stuff starts from Zell \"To FH\"\nTribe vil. bottom-left odd X Seifa \"Dome ent.\"\nUndersea dungeon from Dollet soldier\nChocobo-ish stuff from Rinoa"
  },
  {
   "id": 1,
   "ja": "ぬぬぬま（Ｆ・Ｈ）\n「なないろすーぷれっくす」\nくれーん\nくれーん２\nみおろし\nやねうえ\nつりばあああ\nおおあなへ\n戦闘後の帰り道（学園祭前）\nおまけ\nくれーん６ついか\nはづれ",
-  "en": ""
+  "en": "nununuma (F-H)\n\"Seven-colored suplex\"\ncrane\ncrane 2\nlooking down\nrooftop\nfishing pooool\nto the big hole\nWay back after battle (before festival)\nBonus\ncrane 6 added\nmisss"
  },
  {
   "id": 2,
   "ja": "ひししし（その他の列車）\n「おおちゃくしました」\nひ（がくえんひがし行き）\nし（でりんぐしちー行き１）\nぬ（でりんぐしちー行き２）\nま（でりんぐしちー行き３）\nひ（はづれ）",
-  "en": ""
+  "en": "hishishishi (other trains)\n\"I got lazy\"\nhi (to Gakuen-Higashi)\nshi (to Deling City 1)\nnu (to Deling City 2)\nma (to Deling City 3)\nhi (misss)"
  },
  {
   "id": 3,
   "ja": "ひししし（ばらむちんば列車）\n「れっしゃあああああ」\nれっしゃ３（始まり）\n２\n１\nジャンクション（はづれ）\n４\n５\nぬけ",
-  "en": ""
+  "en": "hishishishi (Balamb-Timber train)\n\"Traaaaaain\"\ntrain 3 (start)\n2\n1\nJunction (misss)\n4\n5\nOut"
  },
  {
   "id": 4,
   "ja": "「ＦＨまち」\n下Ｘ連続殺人事件\nホテルロビー殺人Ｘ内\nホテル部屋密室殺人事件\n水上ＸＸＸ殺人事件\nみんか殺人Ｘ行\nあとで",
-  "en": ""
+  "en": "\"FH town\"\nLower X serial murder case\nHotel lobby murder X inside\nHotel room locked-room murder case\nOn-the-water XXX murder case\nPrivate house murder X line\nLater"
  },
  {
   "id": 5,
   "ja": "「だんじょん」\n『ぐんかんとー』\n『コア』\n『コアはかいご』\nタワー１\nタワー２\nタワー３\nタワー４\nタワー５\nタワー６\nつぎ\nぬけ",
-  "en": ""
+  "en": "\"Dungeon\"\n\"Battleship Isle\"\n\"Core\"\n\"After core destroyed\"\nTower 1\nTower 2\nTower 3\nTower 4\nTower 5\nTower 6\nNext\nOut"
  },
  {
   "id": 6,
   "ja": "「だんじょん２」\nＸ備Ｘ気圧施設\nいせき１\nいせき２\nいせき３\nいせき４\nいせき５\nいせき発掘所\nぬけ",
-  "en": ""
+  "en": "\"Dungeon 2\"\nX-equipped X-pressure facility\nruins 1\nruins 2\nruins 3\nruins 4\nruins 5\nruins dig site\nOut"
  },
  {
   "id": 7,
   "ja": "「しょうすうしゅぞく１」\nドーム入口\nどーむ入口２\nさばくか\nえれべーたー\n村入口\nほてる\nつぎ\nやめ",
-  "en": ""
+  "en": "\"Minority Tribe 1\"\nDome entrance\ndome entrance 2\ndeserty\nelevator\nVillage entrance\nhotel\nNext\nQuit"
  },
  {
   "id": 8,
   "ja": "「しょうすうしゅぞくＸ」\nむら内部１\nむら内部２\n長Ｘの家\nみんか\nこーぼー１\nこーぼー２\nほてるへや\nやめ",
-  "en": ""
+  "en": "\"Minority Tribe X\"\nvillage inside 1\nvillage inside 2\nChief X's house\nhouse\nworkshop 1\nworkshop 2\nhotel room\nQuit"
  },
  {
   "id": 9,
   "ja": "「とーし」\nＦＨ行き\nＦＨ帰り\nＦＨその後（おためし）\nあーばいん一人Ｘ（ためし）\nでってた後いち\nやめ",
-  "en": ""
+  "en": "\"City\"\nTo FH\nBack from FH\nFH after that (trial)\nirvine alone X (trial)\nfirst after it came out\nQuit"
  },
  {
   "id": 10,
   "ja": "「ふらぐだな：試作Ｘ」\nめんばー\n全部くりあー\nちょこぼ市\nちょこぼ兄\nちょこぼさん\nちょこぼよん\nちょこぼ号\nちょこぼろっく\nちょこぼしちー\nぬけ",
-  "en": ""
+  "en": "\"Flags, huh: prototype X\"\nmembers\nclear all\nchocobo city\nchocobo bro\nchocobo three\nchocobo four\nchocobo no.\nchocobo rock\nchocobo city\nOut"
  },
  {
   "id": 11,
   "ja": "「えすたーく」\nＸ市入口\nがいしゅーどーろ１\nがいしゅーどーろ２\nがいしゅーどーろ３\nないしゅーどーろ１\nないしゅーどーろ２\nつぎ\nやめ",
-  "en": ""
+  "en": "\"Estark\"\nX city entrance\nouter loop road 1\nouter loop road 2\nouter loop road 3\ninner loop road 1\ninner loop road 2\nNext\nQuit"
  },
  {
   "id": 12,
   "ja": "「えすたる」\nかんせんーどーろ１１\nかんせんーどーろ１２\nかんせんーどーろ２\nかんせんーどーろ３\nかんせんーどーろ４\nしょっぴんぐもーる\nつぎ\nやめ",
-  "en": ""
+  "en": "\"Estal\"\nmain-line road 11\nmain-line road 12\nmain-line road 2\nmain-line road 3\nmain-line road 4\nshopping mall\nNext\nQuit"
  },
  {
   "id": 13,
   "ja": "「えすたる」\nまほうけんきゅうしせつ\n同上　がいかん\nひくーてー発着場前\nひくてー発着場\nひろば\nひろば２\nひろば３\nかんてー入口\nやめ",
-  "en": ""
+  "en": "\"Estal\"\nmagic research facility\nditto  exterior\nin front of airship dock\nairship dock\nplaza\nplaza 2\nplaza 3\nofficial residence entrance\nQuit"
  }
 ]

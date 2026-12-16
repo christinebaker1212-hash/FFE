@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「見事なり、か弱き人間たちよ！\n　我が剣を、おぬしたちにささげよう」{01}「おぬしたちが、我が助けをもとめる時、\n　我は出でて、おぬしたちを助けるであろう」",
-  "en": ""
+  "en": "\"Splendid, frail humans!\n I offer you my sword\"{01}\"When you seek my aid,\n I shall come forth and aid you\""
  },
  {
   "id": 4,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "遺跡入口まで戻って再トライする\nやめる・ゲームオーバー",
-  "en": ""
+  "en": "Go back to the ruins entrance and retry\nQuit - Game Over"
  },
  {
   "id": 6,
   "ja": "（ん？……ついてる？）",
-  "en": ""
+  "en": "(Hm?......  Lucky?)"
  },
  {
   "id": 7,
@@ -42,21 +42,21 @@
  {
   "id": 8,
   "ja": "（もう一度トライする）\n（簡単にして再トライ・ＨＰ＋２００）\n（ここでやめる・ゲームオーバー）",
-  "en": ""
+  "en": "(Try once more)\n(Retry on easy - HP+200)\n(Quit here - Game Over)"
  },
  {
   "id": 9,
   "ja": "ヒント：\n敵の攻撃を数回ガードして受け止めると\n必殺技が繰り出せることがある",
-  "en": ""
+  "en": "Hint:\nIf you guard against several enemy attacks,\nyou may be able to unleash a special move"
  },
  {
   "id": 10,
   "ja": "ヒント：\nキックは相手に与えるダメージが少ない。\nしかしインパクトまでの時間が短いので\n相手の連続攻撃を寸断するのに有効だ",
-  "en": ""
+  "en": "Hint:\nKicks do little damage to the opponent.\nBut the time to impact is short,\nso they're good for cutting off combos"
  },
  {
   "id": 11,
   "ja": "ヒント：\n時間切れになるとＨＰの多いほうが\n勝利者となる",
-  "en": ""
+  "en": "Hint:\nWhen time runs out, whoever has more HP\nis the winner"
  }
 ]

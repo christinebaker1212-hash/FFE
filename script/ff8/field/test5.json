@@ -2,386 +2,386 @@
  {
   "id": 0,
   "ja": "「キスでメンバー交代、アーヴでフラグだ。\n　兵士でバラム。　カモメは風神・雷神。\n　サイファーでトラビア。　リノアは荒野！\n　で、フラグリセットする？」\n　　　　はい\n　　　　いいえ",
-  "en": ""
+  "en": "\"Quis for member swap, Irv for flags.\n Soldier for Balamb.  Gulls are Fujin-Raijin.\n Seifer for Trabia.  Rinoa is the wasteland!\n So, reset the flags?\"\n        Yes\n        No"
  },
  {
   "id": 1,
   "ja": "「ツモリチサト\n　　　１　バトルカット！\n　　　２　レインの１階の幽霊\n　　　３　Ｍ部屋・エレベーター\n　　　４　犬おっかけ\n　　　５　風神・雷神後\n　　　６　パーティクルチェックなセンター街\n　　　７　チビ暴れん坊と恋人\n　　　８　トラビアガーデン最短クリア後\n　　　９　マスター部屋チェック用\n　　　１０雷神倒した直後\n　・・・」",
-  "en": ""
+  "en": "\"Tsumori Chisato\n      1  Battle cut!\n      2  Raine's 1st-floor ghost\n      3  M room - elevator\n      4  Dog chase\n      5  After Fujin-Raijin\n      6  Particle-check center street\n      7  Little rowdy and sweetheart\n      8  After fastest Trabia Garden clear\n      9  For Master room check\n      10 Right after beating Raijin\n ...\""
  },
  {
   "id": 2,
   "ja": "「Ａ　Ｔ\n　　　０　くるまイベント中\n　　　１　ティンバーへ出発のホームへ（なかまつき）\n　　　２　イベント後のゼルの部屋へ！（アーヴァインつき）\n　　　３　ゼル部屋\n　ローバッテリー」",
-  "en": ""
+  "en": "\"A  T\n      0  During car event\n      1  To platform for Timber (with party)\n      2  To Zell's room after event! (with Irvine)\n      3  Zell's room\n Low battery\""
  },
  {
   "id": 3,
   "ja": "「リノア？\n　ＹＥＳ\n　ＮＯ」",
-  "en": ""
+  "en": "\"Rinoa?\n YES\n NO\""
  },
  {
   "id": 4,
   "ja": "「　キスティス\n　　アーヴァイン\n　　ゼル\n　　なし」",
-  "en": ""
+  "en": "\"  Quistis\n    Irvine\n    Zell\n    none\""
  },
  {
   "id": 5,
   "ja": "「　　１　１－２\n　　　２　１－３\n　　　３　１－４\n　　　０　１－１\n　・・・」",
-  "en": ""
+  "en": "\"    1  1-2\n      2  1-3\n      3  1-4\n      0  1-1\n ...\""
  },
  {
   "id": 6,
   "ja": "「　　１　最初んとこ\n　　　２　ゲートんとこ\n　　　３　バスケットコート\n　・・・」",
-  "en": ""
+  "en": "\"    1  The first spot\n      2  The gate spot\n      3  Basketball court\n ...\""
  },
  {
   "id": 7,
   "ja": "「Ｊ。Ｐ。Ｇ\n　　　１　パーティ追加\n　　　２　メンバー追加\n　　　３　俺を一人にしてくれ……\n　　　４　全員制服\n　　　５　全員私服\n　　　６　メンバー全員削除\n　　　７　お金をあげる\n　　　８　ラグナ一人\n　　　９　カード全部\n　　　１０　召還獣\n……」",
-  "en": ""
+  "en": "\"J.P.G\n      1  Add party\n      2  Add member\n      3  Leave me alone......\n      4  All in uniform\n      5  All in casual\n      6  Remove all members\n      7  Give money\n      8  Laguna alone\n      9  All cards\n      10  Summons\n......\""
  },
  {
   "id": 8,
   "ja": "「Ｂｅａｕｔｖ：Ｂｅａｓｔ\n　　　１　ゼル\n　　　２　アーヴァイン\n　　　３　キスティス\n　　　４　リノア\n　・・・」",
-  "en": ""
+  "en": "\"Beautv:Beast\n      1  Zell\n      2  Irvine\n      3  Quistis\n      4  Rinoa\n ...\""
  },
  {
   "id": 9,
   "ja": "「　　１　ゼル\n　　　２　アーヴァイン\n　　　３　キスティス\n　　　４　リノア\n　　　５　セルフィ\n　　　６　サイファー\n　　　７　イデア\n　　　８　ラグナ\n　オワリ」",
-  "en": ""
+  "en": "\"    1  Zell\n      2  Irvine\n      3  Quistis\n      4  Rinoa\n      5  Selphie\n      6  Seifer\n      7  Edea\n      8  Laguna\n The End\""
  },
  {
   "id": 10,
   "ja": "「　　１　　遠景\n　　　２　　正面\n　　　３　　校門\n　　　４　　墓地\n　　　５　　仮設住居ガレージ\n　　　６　　学祭ステージ\n　　　７　　天井抜け教室\n　　　８　　教室端末アップ\n　　　９　　バスケットコート\n……」",
-  "en": ""
+  "en": "\"    1    Distant view\n      2    Front\n      3    School gate\n      4    Graveyard\n      5    Temp housing garage\n      6    Festival stage\n      7    Roofless classroom\n      8    Classroom terminal up\n      9    Basketball court\n......\""
  },
  {
   "id": 11,
   "ja": "「　　１　初めてここに来た\n　　　２　想い出、見た\n　……」",
-  "en": ""
+  "en": "\"    1  Came here for the first time\n      2  Saw the memories\n ......\""
  },
  {
   "id": 12,
   "ja": "「　　１　いべんとコート１\n　　　２　第２幕。\n　　　３　第３幕。\n　　　４　第４幕。\n　　　５　第５幕。\n　　　６　いべんとコート（なかまつき）\n　……」",
-  "en": ""
+  "en": "\"    1  event court 1\n      2  Act 2.\n      3  Act 3.\n      4  Act 4.\n      5  Act 5.\n      6  event court (with party)\n ......\""
  },
  {
   "id": 13,
   "ja": "「　　１　カウンター\n　　　２　歩いている\n　　　３　ＳｅｅＤ\n　　　４　一人で\n　　　５　ゼル調査\n　　　６　占い{06:27}\n　　　７　本借ります{06:27}\n　　　８　リノアがいます\n　　　９　エルオーネ１{06:27}\n　　　１０エルオーネ２{06:27}\n　・・・」",
-  "en": ""
+  "en": "\"    1  Counter\n      2  Walking\n      3  SeeD\n      4  Alone\n      5  Zell investigation\n      6  Fortune-telling{06:27}\n      7  Borrowing a book{06:27}\n      8  Rinoa is here\n      9  Ellone 1{06:27}\n      10 Ellone 2{06:27}\n ...\""
  },
  {
   "id": 14,
   "ja": "「　　１　前の見た\n　　　２　見てない」",
-  "en": ""
+  "en": "\"    1  Saw the last one\n      2  Didn't see\""
  },
  {
   "id": 15,
   "ja": "「ロード７\n　ホール３\n　ブック２」",
-  "en": ""
+  "en": "\"Road 7\n Hall 3\n Book 2\""
  },
  {
   "id": 16,
   "ja": "「　　１　図書館\n　　　２　バラムゲート\n　　　３　バラムホーム\n　　　４　バラムホテル前\n　……」",
-  "en": ""
+  "en": "\"    1  Library\n      2  Balamb gate\n      3  Balamb home\n      4  In front of Balamb hotel\n ......\""
  },
  {
   "id": 17,
   "ja": "「　　１　ホールド解除！\n　　　２　主人公ホールド！\n・・・」",
-  "en": ""
+  "en": "\"    1  Release hold!\n      2  Hold hero!\n...\""
  },
  {
   "id": 18,
   "ja": "「　　１　ガーデン起動後\n　　　２　風神・雷神後\n　　　３　トラビア後\n・・・」",
-  "en": ""
+  "en": "\"    1  After Garden activation\n      2  After Fujin-Raijin\n      3  After Trabia\n...\""
  },
  {
   "id": 19,
   "ja": "「１へ\n　直接２へ」",
-  "en": ""
+  "en": "\"To 1\n Straight to 2\""
  },
  {
   "id": 20,
   "ja": "「肉\n　魚\n　パン」",
-  "en": ""
+  "en": "\"Meat\n Fish\n Bread\""
  },
  {
   "id": 21,
   "ja": "「赤\n　青\n　ピンク」",
-  "en": ""
+  "en": "\"Red\n Blue\n Pink\""
  },
  {
   "id": 22,
   "ja": "「ごろにゃ？\n　　　１　いりぐちさんだにゃ？\n　　　２　のじめんさんなのだに？\n　　　３　みねかわさんなのにー？\n　　　４　みねかわさん２なのにー？\n　・・・」",
-  "en": ""
+  "en": "\"Purr-meow?\n      1  It's Iriguchi-san, meow?\n      2  It's Nojimen-san, nya?\n      3  It's Minekawa-san, mew?\n      4  It's Minekawa-san 2, mew?\n ...\""
  },
  {
   "id": 23,
   "ja": "「ｖｅｓ、アバハウス・ドゥビネット！\n　　　１　門を潜った\n　　　２　ホテルの兵士と話した\n　　　３　釣りをしていたという話を聞く\n　　　４　ゼル家が煙い・・・\n　　　５　駅で食中毒発生\n　　　６　犬で雷神を発見直前\n　　　７　雷神発見！（１）\n　　　８　風神とバトル\n　　　１０　ホテルの兵士の言葉が変化\n　　　１１　雷神発見２！\n　　　１２　風神とバトル２\n　　　１３　本当のタイムリミット」",
-  "en": ""
+  "en": "\"ves, Abahouse Devinette!\n      1  Passed through the gate\n      2  Talked to the hotel soldier\n      3  Hear the story about fishing\n      4  Zell's house is smoky...\n      5  Food poisoning at the station\n      6  Right before finding Raijin with the dog\n      7  Found Raijin! (1)\n      8  Battle Fujin\n      10  Hotel soldier's words change\n      11  Found Raijin 2!\n      12  Battle Fujin 2\n      13  The real time limit\""
  },
  {
   "id": 24,
   "ja": "「ｖｅｓ、ヴィア・バス・ストップ！\n　　　１　少年が飛び出していく\n　　　２　静かちゃんをなぐさめる\n　　　３　少年のゲームイベント\n　　　４　坂で少年、エルオーネの聞き込み\n　・・・」",
-  "en": ""
+  "en": "\"ves, Via Bus Stop!\n      1  Boy runs out\n      2  Comfort Shizuka-chan\n      3  Boy's game event\n      4  Boy on the slope, asking about Ellone\n ...\""
  },
  {
   "id": 25,
   "ja": "「　　１裏技\n　　　２犬\n　　　３タイムアップ」",
-  "en": ""
+  "en": "\"    1Cheat\n      2Dog\n      3Time up\""
  },
  {
   "id": 26,
   "ja": "「　　１　　ゲート\n　　　２　　センター街\n　　　３　　民家１\n　　　４　　民家２\n　　　５　　駅\n　　　６　　ホーム\n　　　７　　ポートへの道\n　　　８　　ポート１\n　　　９　　ポート２\n　　　１０　ホテルロビー\n　　　１１　ホテル部屋\n　……」",
-  "en": ""
+  "en": "\"    1    Gate\n      2    Center street\n      3    House 1\n      4    House 2\n      5    Station\n      6    Platform\n      7    Road to port\n      8    Port 1\n      9    Port 2\n      10  Hotel lobby\n      11  Hotel room\n ......\""
  },
  {
   "id": 27,
   "ja": "トニー・レッドウッド\n「Ｂｅａｕｔｖ：Ｂｅａｓｔ\n　　　１　　ゲート\n　　　２　　センター街\n　　　３　　民家１\n　　　４　　民家２＿１\n　　　５　　ゼル部屋\n　　　６　　民家２＿３\n　　　７　　駅\n　　　次のページへ\n　……」",
-  "en": ""
+  "en": "Tony Redwood\n\"Beautv:Beast\n      1    Gate\n      2    Center street\n      3    House 1\n      4    House 2_1\n      5    Zell's room\n      6    House 2_3\n      7    Station\n      To next page\n ......\""
  },
  {
   "id": 28,
   "ja": "「　　１　ホーム\n　　　２　ポートへの道\n　　　３　ポート１\n　　　４　ポート２\n　　　５　ホテルロビー\n　　　６　ホテル部屋\n　　　７　図書室\n　　　８　マスター部屋\n　……」",
-  "en": ""
+  "en": "\"    1  Platform\n      2  Road to port\n      3  Port 1\n      4  Port 2\n      5  Hotel lobby\n      6  Hotel room\n      7  Library\n      8  Master room\n ......\""
  },
  {
   "id": 29,
   "ja": "「　　１　はじまりはじまりー\n　　　２　下車イベント中のポート１へ（なかまつき）\n　　　３　２の直後、一人でおさんぽ。\n　　　４　ドールへ行く時のポート２へ（なかまつき）\n　　　５　ドール直後のポート２へ（なかまつき）\n　　　６　ドール直後のポート１へ（なかまつき）\n……」",
-  "en": ""
+  "en": "\"    1  Let the show begiiin\n      2  To port 1 mid-disembark (with party)\n      3  Right after 2, a walk alone.\n      4  To port 2 going to Dollet (with party)\n      5  To port 2 right after Dollet (with party)\n      6  To port 1 right after Dollet (with party)\n......\""
  },
  {
   "id": 30,
   "ja": "「　　１　\n　　　２　第２段階（指揮官・全フラグ）\n　・・・」",
-  "en": ""
+  "en": "\"    1 \n      2  Stage 2 (commander - all flags)\n ...\""
  },
  {
   "id": 31,
   "ja": "「　　１　\n　　　２　少年が現れた\n　・・・」",
-  "en": ""
+  "en": "\"    1 \n      2  The boy appeared\n ...\""
  },
  {
   "id": 32,
   "ja": "「　　１　初めてではないです\n　　　２　初めて来ました\n　　　３　ポートで釣り終わり\n　・・・」",
-  "en": ""
+  "en": "\"    1  Not my first time\n      2  First time here\n      3  Done fishing at port\n ...\""
  },
  {
   "id": 33,
   "ja": "「　　１　第１幕\n　　　２　第２幕\n　……」",
-  "en": ""
+  "en": "\"    1  Act 1\n      2  Act 2\n ......\""
  },
  {
   "id": 34,
   "ja": "「　　１　初めてここに来た\n　　　２　想い出終了後\n　　　３　\n　……」",
-  "en": ""
+  "en": "\"    1  Came here for the first time\n      2  After memories end\n      3 \n ......\""
  },
  {
   "id": 35,
   "ja": "「　　１　初めてここに来た\n　　　２　ガレージへ行ってみた\n　　　３　\n　……」",
-  "en": ""
+  "en": "\"    1  Came here for the first time\n      2  Tried going to the garage\n      3 \n ......\""
  },
  {
   "id": 36,
   "ja": "「　　１　初めてここに来た\n　　　２　ガレージへ行ってみた\n　　　３　\n　……」",
-  "en": ""
+  "en": "\"    1  Came here for the first time\n      2  Tried going to the garage\n      3 \n ......\""
  },
  {
   "id": 37,
   "ja": "「　　１　何もない\n　　　２　初めてここに来た（セルフィいた）\n　　　３　初めてここに来た（セルフィいなかった）\n　　　４　ガレージへ行った\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  First time here (Selphie was here)\n      3  First time here (Selphie wasn't)\n      4  Went to the garage\n ......\""
  },
  {
   "id": 38,
   "ja": "「　　１　街に入る前\n　　　２　少年イベント\n　・・・」",
-  "en": ""
+  "en": "\"    1  Before entering town\n      2  Boy event\n ...\""
  },
  {
   "id": 39,
   "ja": "「　　１　最初\n　　　２　少年飛び出して、兵士と話した\n・・・」",
-  "en": ""
+  "en": "\"    1  First\n      2  Boy ran out, talked to soldier\n...\""
  },
  {
   "id": 40,
   "ja": "「　　１　何もない\n　　　２　整備士がいる\n　　　３　整備士と新弟子がいる\n　　　４　バンドマンが第２段階へ\n　　　５　特車２が道をふさぐ\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Mechanic is here\n      3  Mechanic and new apprentice are here\n      4  Bandman to stage 2\n      5  Special Vehicle 2 blocks the road\n ......\""
  },
  {
   "id": 41,
   "ja": "「　　１　何もない\n　　　２　お子さまがいる１\n　　　３　奥様方が隣にいて、お子さまがいる\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Kiddo is here 1\n      3  Wives next door, kiddo is here\n ......\""
  },
  {
   "id": 42,
   "ja": "「　　１　カエルげこげこ\n　　　２　サインさーらさら\n　　　３　あくまで枕で真っ暗\n　　　４　全部聞いた\n　……」",
-  "en": ""
+  "en": "\"    1  Frog ribbit ribbit\n      2  Signature scribble scribble\n      3  Pitch dark under the pillow\n      4  Heard everything\n ......\""
  },
  {
   "id": 43,
   "ja": "「　　１　静かちゃんがいる\n　　　２　出来杉くんが遊びに来ている\n　　　３　２人とも遊びに出てる\n　……」",
-  "en": ""
+  "en": "\"    1  Shizuka-chan is here\n      2  Dekisugi-kun came over to play\n      3  Both went out to play\n ......\""
  },
  {
   "id": 44,
   "ja": "「　　１　ランダム配置\n　　　２　お子さまが隠れている\n　　　３　１ａのマップへ\n　……」",
-  "en": ""
+  "en": "\"    1  Random placement\n      2  Kiddo is hiding\n      3  To map 1a\n ......\""
  },
  {
   "id": 45,
   "ja": "「　　１　何もない\n　　　２　乗船・下船イベント\n　　　３　シェフがいる\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Board/disembark event\n      3  Chef is here\n ......\""
  },
  {
   "id": 46,
   "ja": "「　　１　乗船\n　　　２　下船\n　……」",
-  "en": ""
+  "en": "\"    1  Board\n      2  Disembark\n ......\""
  },
  {
   "id": 47,
   "ja": "「　　１　シェフ１\n　　　２　シェフ２\n　……」",
-  "en": ""
+  "en": "\"    1  Chef 1\n      2  Chef 2\n ......\""
  },
  {
   "id": 48,
   "ja": "「　　１　何もない\n　　　２　ガルバディアからの客がいる\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Guest from Galbadia is here\n ......\""
  },
  {
   "id": 49,
   "ja": "「　　１　何もない\n　　　２　おじさんが降りてくる\n　　　３　女性記者がいる\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Old man comes down\n      3  Female reporter is here\n ......\""
  },
  {
   "id": 50,
   "ja": "「　　１　旅行老人夫婦がいる\n　　　２　ティンバーへ出発！\n　　　３　女性が駅員に質問（ティンバー後）\n　……」",
-  "en": ""
+  "en": "\"    1  Old traveling couple is here\n      2  Depart for Timber!\n      3  Woman asks attendant (after Timber)\n ......\""
  },
  {
   "id": 51,
   "ja": "「　　１　貸し出しロビー\n　　　２　でかい本棚\n　　　３　閲覧所\n　……」",
-  "en": ""
+  "en": "\"    1  Lending lobby\n      2  Big bookshelf\n      3  Reading area\n ......\""
  },
  {
   "id": 52,
   "ja": "「　　１　通常\n　　　２　放送聞いている２\n　　　３　ラブイベント３\n　　　４　放送聞いている１\n　・・・」",
-  "en": ""
+  "en": "\"    1  Normal\n      2  Listening to broadcast 2\n      3  Love event 3\n      4  Listening to broadcast 1\n ...\""
  },
  {
   "id": 53,
   "ja": "「　　１　図書委員\n　　　２　ガーデン起動以降\n　　　３　ラブを見る\n　……」",
-  "en": ""
+  "en": "\"    1  Library committee\n      2  After Garden activation\n      3  Watch the love\n ......\""
  },
  {
   "id": 54,
   "ja": "「　　１　エルオーネがいる１\n　　　２　エルオーネがいる２\n　　　３　リノアが放送聞いている\n　・・・」",
-  "en": ""
+  "en": "\"    1  Ellone is here 1\n      2  Ellone is here 2\n      3  Rinoa listening to broadcast\n ...\""
  },
  {
   "id": 55,
   "ja": "「　　１　１を見た\n　　　２　見てない」",
-  "en": ""
+  "en": "\"    1  Saw 1\n      2  Didn't see\""
  },
  {
   "id": 56,
   "ja": "「　　１　キザシード\n　　　２　ポニー女\n　　　３　ランダム」",
-  "en": ""
+  "en": "\"    1  Smarmy SeeD\n      2  Pony girl\n      3  Random\""
  },
  {
   "id": 57,
   "ja": "「　　１　ラブ０\n　　　２　ラブ１\n　　　３　ラブ２」",
-  "en": ""
+  "en": "\"    1  Love 0\n      2  Love 1\n      3  Love 2\""
  },
  {
   "id": 58,
   "ja": "「　　１　最初\n　　　２　腹下し\n　　　３　犬が飛び乗る\n　・・・」",
-  "en": ""
+  "en": "\"    1  First\n      2  Upset stomach\n      3  Dog jumps on\n ...\""
  },
  {
   "id": 59,
   "ja": "「　　１　いつも通り\n　　　２　エルオーネがいる１\n　　　３　エルオーネがいる２\n　……」",
-  "en": ""
+  "en": "\"    1  Same as always\n      2  Ellone is here 1\n      3  Ellone is here 2\n ......\""
  },
  {
   "id": 60,
   "ja": "「　　１　静ちゃんはいない\n　　　２　静ちゃんがいる\n　……」",
-  "en": ""
+  "en": "\"    1  Shizu-chan isn't here\n      2  Shizu-chan is here\n ......\""
  },
  {
   "id": 61,
   "ja": "「　　１　チビ暴れん坊はいない\n　　　２　チビ暴れん坊がいる\n　……」",
-  "en": ""
+  "en": "\"    1  Little rowdy isn't here\n      2  Little rowdy is here\n ......\""
  },
  {
   "id": 62,
   "ja": "「　　１　何もない\n　　　２　チビ暴れん坊、飛び出す\n　　　３　少年マザーが民家に来ている\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Little rowdy runs out\n      3  Boy's mother is visiting the house\n ......\""
  },
  {
   "id": 63,
   "ja": "「　　１　何もない\n　　　２　泊まります\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Staying the night\n ......\""
  },
  {
   "id": 64,
   "ja": "「　　１　何もない\n　　　２　少年マザー現れる\n　　　３　マザーイベント終了後、再び少年マザーいる\n　　　４　イタズライベント\n　　　５　最初\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Boy's mother appears\n      3  After mom event, boy's mother is back\n      4  Prank event\n      5  First\n ......\""
  },
  {
   "id": 65,
   "ja": "「　　１　マスター１\n　　　２　マスター２\n　　　３　マスター３\n　　　４　マスター４\n　　　５　マスター５\n　　　６　マスター６\n　……」",
-  "en": ""
+  "en": "\"    1  Master 1\n      2  Master 2\n      3  Master 3\n      4  Master 4\n      5  Master 5\n      6  Master 6\n ......\""
  },
  {
   "id": 66,
   "ja": "「　　１　マスターとのバトル後\n　　　２　マスターとのバトル前\n　　　３　カドワキ先生と話した\n　　　４　ガーデン対ガーデン後\n　……」",
-  "en": ""
+  "en": "\"    1  After battle with Master\n      2  Before battle with Master\n      3  Talked with Dr. Kadowaki\n      4  After Garden vs Garden\n ......\""
  },
  {
   "id": 67,
   "ja": "「　　１　何もない\n　　　２　マスターとのバトル前\n　……」",
-  "en": ""
+  "en": "\"    1  Nothing\n      2  Before battle with Master\n ......\""
  },
  {
   "id": 68,
   "ja": "「　　１　マスターとのバトル後\n　　　２　何もない\n　……」",
-  "en": ""
+  "en": "\"    1  After battle with Master\n      2  Nothing\n ......\""
  },
  {
   "id": 69,
   "ja": "「ＴＯＣＣＡ\n　　　１　ゲームスタート\n　　　２　車内イベント\n　　　３　ドールから帰ってきた\n　　　４　ＳｅｅＤになった\n　　　５　ティンバーへ出発\n　　　６　ガルバディアへ向かうことに\n　　　７　学祭終了後\n　　　８　ガーデン暴走\n　　　９　エルオーネ探せ\n　　　１０イフリート終わり\n　　　１１マスター倒した\n　……」",
-  "en": ""
+  "en": "\"TOCCA\n      1  Game start\n      2  In-car event\n      3  Back from Dollet\n      4  Became SeeD\n      5  Depart for Timber\n      6  Decided to head to Galbadia\n      7  After festival\n      8  Garden goes haywire\n      9  Find Ellone\n      10 Ifrit over\n      11 Beat Master\n ......\""
  },
  {
   "id": 70,
   "ja": "「ヘルムート・ラング\n　　　１２風神・雷神終わった\n　　　１３セルフィ、トラビア行きたい\n　　　１４想い出が終わった\n　　　１５荒野終わった\n　　　１６ミサイル基地後\n・・・」",
-  "en": ""
+  "en": "\"Helmut Lang\n      12 Fujin-Raijin over\n      13 Selphie wants to go to Trabia\n      14 Memories over\n      15 Wasteland over\n      16 After missile base\n...\""
  },
  {
   "id": 71,
   "ja": "「　　１１マスター倒した　　　１２想い出が終わった　・・・」",
-  "en": ""
+  "en": "\"    11 Beat Master      12 Memories over  ...\""
  },
  {
   "id": 72,
   "ja": "「ＮＩＣＥＣＬＡＰ\n　　　１　下車イベント終わった\n　　　２　バラム入り口を車止めされた\n　　　３　下船イベント終わった\n　　　４　サイファー乗せて車が帰った\n　　　１０　バンドのステップ２\n　　　※　所詮、血塗られた道か\n　……」",
-  "en": ""
+  "en": "\"NICECLAP\n      1  Disembark event over\n      2  Car blocked at Balamb entrance\n      3  Disembark-ship event over\n      4  Car went back with Seifer aboard\n      10  Band step 2\n      ※  A bloodstained road after all, huh\n ......\""
  },
  {
   "id": 73,
   "ja": "「ＯＺＯＣ\n　　　１　下車イベント終わった\n　　　２　バラム入り口を車止めされた\n　　　３　下船イベント終わった\n　　　４　サイファー乗せて車が帰った\n　　　１０　バンドのステップ２\n　　　※　杉野！杉野はいづこ！？\n　……」",
-  "en": ""
+  "en": "\"OZOC\n      1  Disembark event over\n      2  Car blocked at Balamb entrance\n      3  Disembark-ship event over\n      4  Car went back with Seifer aboard\n      10  Band step 2\n      ※  Sugino!  Where is Sugino!?\n ......\""
  },
  {
   "id": 74,
   "ja": "みかみれいこ\n「…………\n　　　１　荒野１へ\n　　　２　{06:23}指揮官・司令官{06:27}\n　　　３　図書館７ラブラブテスト\n　　　４　ウィンヒルへ\n　　　５　ウィンヒル（広場）へ\n　　　６　ラブラブ廊下\n　……」",
-  "en": ""
+  "en": "Reiko Mikami\n\"..........\n      1  To wasteland 1\n      2  {06:23}Commander - Commandant{06:27}\n      3  Library 7 lovey-dovey test\n      4  To Winhill\n      5  To Winhill (plaza)\n      6  Lovey-dovey hallway\n ......\""
  },
  {
   "id": 75,
   "ja": "「ＡＧＯＳＴ・ＳＨＯＰ」\nバラム\n音楽\nバラム占領後でお金チャリン\n基本\n主婦話２回目\n主婦話３回目\n・・・",
-  "en": ""
+  "en": "\"AGOST - SHOP\"\nBalamb\nMusic\nMoney clink after Balamb occupation\nBasic\nHousewife talk 2nd time\nHousewife talk 3rd time\n..."
  },
  {
   "id": 76,
   "ja": "チョコボ\nバトル２\nトラビアフィールド\nヴォイスデチョコボ\n・・・",
-  "en": ""
+  "en": "Chocobo\nBattle 2\nTrabia field\nVoice de Chocobo\n..."
  }
 ]

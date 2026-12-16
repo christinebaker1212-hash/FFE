@@ -17,36 +17,36 @@
  {
   "id": 3,
   "ja": "↑　↑第１接触ポイント",
-  "en": ""
+  "en": "↑  ↑1st contact point"
  },
  {
   "id": 4,
   "ja": "↑　↑第２接触ポイント",
-  "en": ""
+  "en": "↑  ↑2nd contact point"
  },
  {
   "id": 5,
   "ja": "第３接触ポイント↑　↑",
-  "en": ""
+  "en": "3rd contact point↑  ↑"
  },
  {
   "id": 6,
   "ja": "{06:2B}↑　↑第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}↑  ↑1st contact point{06:27}"
  },
  {
   "id": 7,
   "ja": "{06:2B}↑　↑第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}↑  ↑2nd contact point{06:27}"
  },
  {
   "id": 8,
   "ja": "{06:2B}第３接触ポイント↑　↑{06:27}",
-  "en": ""
+  "en": "{06:2B}3rd contact point↑  ↑{06:27}"
  },
  {
   "id": 9,
   "ja": "「どの封印を解除しますか？」\n\n\n\n\n\n\n\n",
-  "en": ""
+  "en": "\"Which seal will you release?\"\n\n\n\n\n\n\n\n"
  }
 ]

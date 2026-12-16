@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "北漸Ｖ北漸",
-  "en": ""
+  "en": "Hokuzen V Hokuzen"
  },
  {
   "id": 1,
@@ -17,42 +17,42 @@
  {
   "id": 3,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Balamb's\n and play a game\""
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Galbadia's\n and play a game\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Trabia's\n and play a game\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Centra's\n and play a game\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Dollet's\n and play a game\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with F.H.'s\n and play a game\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Space's\n and play a game\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Esta's\n and play a game\""
  },
  {
   "id": 11,
@@ -182,32 +182,32 @@
  {
   "id": 36,
   "ja": "手札オープンあり\n％０００００１",
-  "en": ""
+  "en": "Open Hand on\n%000001"
  },
  {
   "id": 37,
   "ja": "ドローあり\n％００００１０",
-  "en": ""
+  "en": "Draw on\n%000010"
  },
  {
   "id": 38,
   "ja": "ジャストあり\n％０００１００",
-  "en": ""
+  "en": "Just on\n%000100"
  },
  {
   "id": 39,
   "ja": "ランダム手札あり\n％００１０００",
-  "en": ""
+  "en": "Random Hand on\n%001000"
  },
  {
   "id": 40,
   "ja": "くりかえすあり\n％０１００００",
-  "en": ""
+  "en": "Repeat on\n%010000"
  },
  {
   "id": 41,
   "ja": "リトライあり\n％１０００００",
-  "en": ""
+  "en": "Retry on\n%100000"
  },
  {
   "id": 42,
@@ -217,517 +217,517 @@
  {
   "id": 43,
   "ja": "「記憶している場所」",
-  "en": ""
+  "en": "\"Remembered place\""
  },
  {
   "id": 44,
   "ja": "「前回カードをした場所」",
-  "en": ""
+  "en": "\"Place of last card game\""
  },
  {
   "id": 45,
   "ja": "「記憶しているルール」",
-  "en": ""
+  "en": "\"Remembered rules\""
  },
  {
   "id": 46,
   "ja": "「バラムの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Balamb place\""
  },
  {
   "id": 47,
   "ja": "「ガルバディアの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Galbadia place\""
  },
  {
   "id": 48,
   "ja": "「トラビアの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Trabia place\""
  },
  {
   "id": 49,
   "ja": "「セントラの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Centra place\""
  },
  {
   "id": 50,
   "ja": "「ドールの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Dollet place\""
  },
  {
   "id": 51,
   "ja": "「ＦＨの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the FH place\""
  },
  {
   "id": 52,
   "ja": "「宇宙の場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Space place\""
  },
  {
   "id": 53,
   "ja": "「エスタの場所のルール」",
-  "en": ""
+  "en": "\"Rules of the Esta place\""
  },
  {
   "id": 54,
   "ja": "「００００００」",
-  "en": ""
+  "en": "\"000000\""
  },
  {
   "id": 55,
   "ja": "「０００００１」",
-  "en": ""
+  "en": "\"000001\""
  },
  {
   "id": 56,
   "ja": "「００００１０」",
-  "en": ""
+  "en": "\"000010\""
  },
  {
   "id": 57,
   "ja": "「００００１１」",
-  "en": ""
+  "en": "\"000011\""
  },
  {
   "id": 58,
   "ja": "「０００１００」",
-  "en": ""
+  "en": "\"000100\""
  },
  {
   "id": 59,
   "ja": "「０００１０１」",
-  "en": ""
+  "en": "\"000101\""
  },
  {
   "id": 60,
   "ja": "「０００１１０」",
-  "en": ""
+  "en": "\"000110\""
  },
  {
   "id": 61,
   "ja": "「０００１１１」",
-  "en": ""
+  "en": "\"000111\""
  },
  {
   "id": 62,
   "ja": "「００１０００」",
-  "en": ""
+  "en": "\"001000\""
  },
  {
   "id": 63,
   "ja": "「００１００１」",
-  "en": ""
+  "en": "\"001001\""
  },
  {
   "id": 64,
   "ja": "「００１０１０」",
-  "en": ""
+  "en": "\"001010\""
  },
  {
   "id": 65,
   "ja": "「００１０１１」",
-  "en": ""
+  "en": "\"001011\""
  },
  {
   "id": 66,
   "ja": "「００１１００」",
-  "en": ""
+  "en": "\"001100\""
  },
  {
   "id": 67,
   "ja": "「００１１０１」",
-  "en": ""
+  "en": "\"001101\""
  },
  {
   "id": 68,
   "ja": "「００１１１０」",
-  "en": ""
+  "en": "\"001110\""
  },
  {
   "id": 69,
   "ja": "「００１１１１」",
-  "en": ""
+  "en": "\"001111\""
  },
  {
   "id": 70,
   "ja": "「０１００００」",
-  "en": ""
+  "en": "\"010000\""
  },
  {
   "id": 71,
   "ja": "「０１０００１」",
-  "en": ""
+  "en": "\"010001\""
  },
  {
   "id": 72,
   "ja": "「０１００１０」",
-  "en": ""
+  "en": "\"010010\""
  },
  {
   "id": 73,
   "ja": "「０１００１１」",
-  "en": ""
+  "en": "\"010011\""
  },
  {
   "id": 74,
   "ja": "「０１０１００」",
-  "en": ""
+  "en": "\"010100\""
  },
  {
   "id": 75,
   "ja": "「０１０１０１」",
-  "en": ""
+  "en": "\"010101\""
  },
  {
   "id": 76,
   "ja": "「０１０１１０」",
-  "en": ""
+  "en": "\"010110\""
  },
  {
   "id": 77,
   "ja": "「０１０１１１」",
-  "en": ""
+  "en": "\"010111\""
  },
  {
   "id": 78,
   "ja": "「０１１０００」",
-  "en": ""
+  "en": "\"011000\""
  },
  {
   "id": 79,
   "ja": "「０１１００１」",
-  "en": ""
+  "en": "\"011001\""
  },
  {
   "id": 80,
   "ja": "「０１１０１０」",
-  "en": ""
+  "en": "\"011010\""
  },
  {
   "id": 81,
   "ja": "「０１１０１１」",
-  "en": ""
+  "en": "\"011011\""
  },
  {
   "id": 82,
   "ja": "「０１１１００」",
-  "en": ""
+  "en": "\"011100\""
  },
  {
   "id": 83,
   "ja": "「０１１１０１」",
-  "en": ""
+  "en": "\"011101\""
  },
  {
   "id": 84,
   "ja": "「０１１１１０」",
-  "en": ""
+  "en": "\"011110\""
  },
  {
   "id": 85,
   "ja": "「０１１１１１」",
-  "en": ""
+  "en": "\"011111\""
  },
  {
   "id": 86,
   "ja": "「１０００００」",
-  "en": ""
+  "en": "\"100000\""
  },
  {
   "id": 87,
   "ja": "「１００００１」",
-  "en": ""
+  "en": "\"100001\""
  },
  {
   "id": 88,
   "ja": "「１０００１０」",
-  "en": ""
+  "en": "\"100010\""
  },
  {
   "id": 89,
   "ja": "「１０００１１」",
-  "en": ""
+  "en": "\"100011\""
  },
  {
   "id": 90,
   "ja": "「１００１００」",
-  "en": ""
+  "en": "\"100100\""
  },
  {
   "id": 91,
   "ja": "「１００１０１」",
-  "en": ""
+  "en": "\"100101\""
  },
  {
   "id": 92,
   "ja": "「１００１１０」",
-  "en": ""
+  "en": "\"100110\""
  },
  {
   "id": 93,
   "ja": "「１００１１１」",
-  "en": ""
+  "en": "\"100111\""
  },
  {
   "id": 94,
   "ja": "「１０１０００」",
-  "en": ""
+  "en": "\"101000\""
  },
  {
   "id": 95,
   "ja": "「１０１００１」",
-  "en": ""
+  "en": "\"101001\""
  },
  {
   "id": 96,
   "ja": "「１０１０１０」",
-  "en": ""
+  "en": "\"101010\""
  },
  {
   "id": 97,
   "ja": "「１０１０１１」",
-  "en": ""
+  "en": "\"101011\""
  },
  {
   "id": 98,
   "ja": "「１０１１００」",
-  "en": ""
+  "en": "\"101100\""
  },
  {
   "id": 99,
   "ja": "「１０１１０１」",
-  "en": ""
+  "en": "\"101101\""
  },
  {
   "id": 100,
   "ja": "「１０１１１０」",
-  "en": ""
+  "en": "\"101110\""
  },
  {
   "id": 101,
   "ja": "「１０１１１１」",
-  "en": ""
+  "en": "\"101111\""
  },
  {
   "id": 102,
   "ja": "「１１００００」",
-  "en": ""
+  "en": "\"110000\""
  },
  {
   "id": 103,
   "ja": "「１１０００１」",
-  "en": ""
+  "en": "\"110001\""
  },
  {
   "id": 104,
   "ja": "「１１００１０」",
-  "en": ""
+  "en": "\"110010\""
  },
  {
   "id": 105,
   "ja": "「１１００１１」",
-  "en": ""
+  "en": "\"110011\""
  },
  {
   "id": 106,
   "ja": "「１１０１００」",
-  "en": ""
+  "en": "\"110100\""
  },
  {
   "id": 107,
   "ja": "「１１０１０１」",
-  "en": ""
+  "en": "\"110101\""
  },
  {
   "id": 108,
   "ja": "「１１０１１０」",
-  "en": ""
+  "en": "\"110110\""
  },
  {
   "id": 109,
   "ja": "「１１０１１１」",
-  "en": ""
+  "en": "\"110111\""
  },
  {
   "id": 110,
   "ja": "「１１１０００」",
-  "en": ""
+  "en": "\"111000\""
  },
  {
   "id": 111,
   "ja": "「１１１００１」",
-  "en": ""
+  "en": "\"111001\""
  },
  {
   "id": 112,
   "ja": "「１１１０１０」",
-  "en": ""
+  "en": "\"111010\""
  },
  {
   "id": 113,
   "ja": "「１１１０１１」",
-  "en": ""
+  "en": "\"111011\""
  },
  {
   "id": 114,
   "ja": "「１１１１００」",
-  "en": ""
+  "en": "\"111100\""
  },
  {
   "id": 115,
   "ja": "「１１１１０１」",
-  "en": ""
+  "en": "\"111101\""
  },
  {
   "id": 116,
   "ja": "「１１１１１０」",
-  "en": ""
+  "en": "\"111110\""
  },
  {
   "id": 117,
   "ja": "「１１１１１１」",
-  "en": ""
+  "en": "\"111111\""
  },
  {
   "id": 118,
   "ja": "「０」",
-  "en": ""
+  "en": "\"0\""
  },
  {
   "id": 119,
   "ja": "「１」",
-  "en": ""
+  "en": "\"1\""
  },
  {
   "id": 120,
   "ja": "「２」",
-  "en": ""
+  "en": "\"2\""
  },
  {
   "id": 121,
   "ja": "「３」",
-  "en": ""
+  "en": "\"3\""
  },
  {
   "id": 122,
   "ja": "「４」",
-  "en": ""
+  "en": "\"4\""
  },
  {
   "id": 123,
   "ja": "「５」",
-  "en": ""
+  "en": "\"5\""
  },
  {
   "id": 124,
   "ja": "「６」",
-  "en": ""
+  "en": "\"6\""
  },
  {
   "id": 125,
   "ja": "「７」",
-  "en": ""
+  "en": "\"7\""
  },
  {
   "id": 126,
   "ja": "「８」",
-  "en": ""
+  "en": "\"8\""
  },
  {
   "id": 127,
   "ja": "「９」",
-  "en": ""
+  "en": "\"9\""
  },
  {
   "id": 128,
   "ja": "「１０」",
-  "en": ""
+  "en": "\"10\""
  },
  {
   "id": 129,
   "ja": "「１１」",
-  "en": ""
+  "en": "\"11\""
  },
  {
   "id": 130,
   "ja": "「カードを１０枚ゲット\n　ルールセット」",
-  "en": ""
+  "en": "\"Get 10 cards\n Rule set\""
  },
  {
   "id": 131,
   "ja": "「数字－{04:40}」",
-  "en": ""
+  "en": "\"Number-{04:40}\""
  },
  {
   "id": 132,
   "ja": "プレーヤーラストルール{04:40}\n大陸ルール{04:41}\nゲットナンバー{04:22}\nゲットビット{04:43}\nロストナンバー{04:24}\nロストビット{04:45}",
-  "en": ""
+  "en": "Player last rules{04:40}\nContinent rules{04:41}\nGet number{04:22}\nGet bit{04:43}\nLost number{04:24}\nLost bit{04:45}"
  },
  {
   "id": 133,
   "ja": "{06:21}{05:27}でパーティ設定無し{06:27}\nシステム関係\nガーデン・炎の洞窟・飛空艇・ＥＤ\n森・過去森・砂漠\nＧガーデン\nデリングシティ１\nデリングシティ２\nＦＨ関係\nＧｖｓＧ\nガーデン\n宇宙ステーション\n封印・ティアーズ・セントラ\nエターナ城・未来荒野",
-  "en": ""
+  "en": "{06:21}{05:27}means no party setup{06:27}\nSystem stuff\nGarden - Fire Cavern - airship - ED\nForest - past forest - desert\nG Garden\nDeling City 1\nDeling City 2\nFH stuff\nGvsG\nGarden\nSpace station\nSeal - Tears' - Centra\nEterna Castle - future wasteland"
  },
  {
   "id": 134,
   "ja": "{06:21}ラスト・ガーデン・炎の洞窟・ブラックマップ{06:27}\n脱出ポッド（圧縮後）\nラスト黒\nラスト白\nイデアの家（{05:27}部屋）\n外観（{05:27}ミッション後）\n内部５\nエスタテスト\nラグナロク\nコックピット４\nコックピット５\n歴代魔女部屋",
-  "en": ""
+  "en": "{06:21}Last - Garden - Fire Cavern - black map{06:27}\nEscape pod (after compression)\nLast black\nLast white\nEdea's House ({05:27}room)\nExterior ({05:27}after mission)\nInside 5\nEsta test\nRagnarok\nCockpit 4\nCockpit 5\nRoom of past Witches"
  },
  {
   "id": 135,
   "ja": "{06:21}システム関係{06:27}フラグクリア\nフルパーティ入れ替え\nセーブ１（{05:26}２{05:27}３）{06:27}\nクイーンバラム（{05:27}場所のみオン）\nクイーンドール（{05:27}場所のみオン）\nクイーンガルバディア（{05:27}場所のみオン）\nクイーントラビア（{05:27}場所のみオン）\nクイーンセントラ（{05:27}場所のみオン）\nクイーンＦＨ（{05:27}場所のみオン）\nクイーン宇宙（{05:27}場所のみオン）\nクイーンエスタ（{05:27}場所のみオン）\nカード設定",
-  "en": ""
+  "en": "{06:21}System stuff{06:27}flag clear\nFull party swap\nSave 1 ({05:26}2{05:27}3){06:27}\nQueen Balamb ({05:27}place only on)\nQueen Dollet ({05:27}place only on)\nQueen Galbadia ({05:27}place only on)\nQueen Trabia ({05:27}place only on)\nQueen Centra ({05:27}place only on)\nQueen FH ({05:27}place only on)\nQueen Space ({05:27}place only on)\nQueen Esta ({05:27}place only on)\nCard settings"
  },
  {
   "id": 136,
   "ja": "{06:21}ティンバー森関係{06:27}\n砂漠１\n砂漠２\n砂漠３\n現在ティンバー森（{05:27}Ｊ前）\n【{06:23}過去Ｊ{06:27}】ティンバー森\n過去ティンバー森（スコールで）",
-  "en": ""
+  "en": "{06:21}Timber forest stuff{06:27}\nDesert 1\nDesert 2\nDesert 3\nPresent Timber forest ({05:27}before J)\n[{06:23}Past J{06:27}] Timber forest\nPast Timber forest (as Squall)"
  },
  {
   "id": 137,
   "ja": "{06:21}Ｇガーデン関連{06:27}\n部屋（サイファーの死の知らせ）\nホール１\nホール２（風神雷神）\nヴュー２（アーヴァイン仲間に）\nヴュー２（最初に到着）\nゲート１\nゲート３\nえき（{05:27}ＦＨ以降）\nＧＤｖｓＧＤ後\n魔女部屋",
-  "en": ""
+  "en": "{06:21}G Garden related{06:27}\nRoom (news of Seifer's death)\nHall 1\nHall 2 (Fujin Raijin)\nView 2 (Irvine joins)\nView 2 (first arrival)\nGate 1\nGate 3\nstation ({05:27}after FH)\nAfter GDvsGD\nWitch room"
  },
  {
   "id": 138,
   "ja": "{06:21}デリングシティ１{06:27}\nえきまえアップ１（{05:27}駅２）\n【過去Ｊ】デリングシティ\nフューリー家内部最初\nフューリー家内部チーム分け\nフューリー家内部キスティスあやまる\nフューリー家内部とじこめ\nフューリー計画説明\n魔女・リノア、バングル\n魔女２・シュメルケバトル\nステージ",
-  "en": ""
+  "en": "{06:21}Deling City 1{06:27}\nstation front up 1 ({05:27}station 2)\n[Past J] Deling City\nCaraway mansion inside first\nCaraway mansion inside team split\nCaraway mansion inside Quistis apologizes\nCaraway mansion inside locked in\nCaraway plan explanation\nWitch - Rinoa, bangle\nWitch 2 - Schmelke battle\nStage"
  },
  {
   "id": 139,
   "ja": "{06:21}デリングシティ２{06:27}\n地下水路３（{05:27}スコール）\n官邸前横アングル\n大統領官邸下（アーヴァイン）\n凱旋門閉まるイベント\n時計の中イベント\n狙撃イベント\n強行突破作戦\nデリングシティ暗殺後\nデリングシティＧ後\n官邸下シュメルケ",
-  "en": ""
+  "en": "{06:21}Deling City 2{06:27}\nUnderground waterway 3 ({05:27}Squall)\nResidence front side angle\nBelow presidential residence (Irvine)\nArch closing event\nInside clock event\nSniping event\nForced breakthrough op\nDeling City after assassination\nDeling City after G\nSchmelke below residence"
  },
  {
   "id": 140,
   "ja": "{06:21}ＦＨ関係{06:27}\nコンサートリハ\n賢者住居前昼（{05:27}準備中）\nパラボラロング（{05:27}夜）\nパラボラはしっこ　ジグ　\nパラボラはしっこ　ムード　\nパラボラはしっこ　サックス　\nパラボラはしっこ　ノイズ　\n住居前飛空艇\nコンサート１\nコンサート２\nＦＨ後の校庭\nＦＨの時のパーティ編成ス、リ、キ（{05:27}ス、ア、ゼ）",
-  "en": ""
+  "en": "{06:21}FH stuff{06:27}\nConcert rehearsal\nFront of sage's home, daytime ({05:27}preparing)\nParabola long ({05:27}night)\nParabola edge  jig \nParabola edge  mood \nParabola edge  sax \nParabola edge  noise \nAirship in front of home\nConcert 1\nConcert 2\nSchoolyard after FH\nParty at FH time Sq, Ri, Qu ({05:27}Sq, Ir, Ze)"
  },
  {
   "id": 141,
   "ja": "{06:21}ガーデンＶＳガーデン{06:27}\n２Ｆ１１格闘前\nコックピット（{05:27}演説）\nコックピット下（{05:27}あと）\nエレベーター\n２Ｆの１１（{05:27}ブースト）\n教室窓外\nホール２（{05:27}合流前）\n校庭（{05:27}バイク）\n校庭４\n校庭５（{05:27}指輪）\nバイクゲート（{05:27}バイクゲート２）\nバイク前コックピット",
-  "en": ""
+  "en": "{06:21}Garden VS Garden{06:27}\n2F 11 before fistfight\nCockpit ({05:27}speech)\nBelow cockpit ({05:27}after)\nElevator\n2F 11 ({05:27}boost)\nOutside classroom window\nHall 2 ({05:27}before joining up)\nSchoolyard ({05:27}bike)\nSchoolyard 4\nSchoolyard 5 ({05:27}ring)\nBike gate ({05:27}bike gate 2)\nCockpit before bike"
  },
  {
   "id": 142,
   "ja": "{06:21}ガーデン{06:27}\nガーデン校庭１（{05:27}漂流中）\nガーデン校庭２\nガーデン校庭３（{05:27}漂流中）\nかっせんテスト\nクラッシュ１\n講堂２\n講堂１\n講堂４",
-  "en": ""
+  "en": "{06:21}Garden{06:27}\nGarden schoolyard 1 ({05:27}adrift)\nGarden schoolyard 2\nGarden schoolyard 3 ({05:27}adrift)\nBattle test\nCrash 1\nAuditorium 2\nAuditorium 1\nAuditorium 4"
  },
  {
   "id": 143,
   "ja": "{06:21}宇宙{06:27}\n管制室（アデル飛ばされムービー）\n宇宙ドッグ\nブロック（キスティス）\nブロック（セルフィ）\nブロック（アーヴァイン）\n医務室安置後\nリノア起きる\n宇宙服（アデル）\n宇宙２（{05:27}宇宙３）\n脱出ポッド\n宇宙飛び出す（{05:27}リノア宇宙死）",
-  "en": ""
+  "en": "{06:21}Space{06:27}\nControl room (Adel launched movie)\nSpace dog\nBlock (Quistis)\nBlock (Selphie)\nBlock (Irvine)\nAfter laid in infirmary\nRinoa wakes\nSpacesuit (Adel)\nSpace 2 ({05:27}space 3)\nEscape pod\nFly out into space ({05:27}Rinoa space death)"
  },
  {
   "id": 144,
   "ja": "{06:21}封印・涙・セントラ{06:27}\n封印施設外観（エスタ時間切れ）\nティアーズポイント普通\nティアーズポイント石柱\nティアーズポイント涙後\nセントラダンジョン（ルーフ）\nセントラダンジョンタワー１\nラグナ写真用",
-  "en": ""
+  "en": "{06:21}Seal - Tears - Centra{06:27}\nSeal facility exterior (Esta time up)\nTears' Point normal\nTears' Point stone pillar\nTears' Point after Tears\nCentra dungeon (roof)\nCentra dungeon tower 1\nFor Laguna photo"
  },
  {
   "id": 145,
   "ja": "{06:21}アルティミシア城・未来荒野{06:27}\nアルティミシア城\nアルティミシアの部屋\n城時計３\n宝部屋\nエレベーター\n水門（全ての鍵持ち）\n中庭\n橋\n牢獄\n鐘の部屋\n未来荒野\n次元ホール入口",
-  "en": ""
+  "en": "{06:21}Ultimecia Castle - future wasteland{06:27}\nUltimecia Castle\nUltimecia's room\nCastle clock 3\nTreasure room\nElevator\nFloodgate (have all keys)\nCourtyard\nBridge\nPrison\nBell room\nFuture wasteland\nDimension hole entrance"
  },
  {
   "id": 146,
@@ -737,82 +737,82 @@
  {
   "id": 147,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Balamb's\n and play a game\""
  },
  {
   "id": 148,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Galbadia's\n and play a game\""
  },
  {
   "id": 149,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Trabia's\n and play a game\""
  },
  {
   "id": 150,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Centra's\n and play a game\""
  },
  {
   "id": 151,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Dollet's\n and play a game\""
  },
  {
   "id": 152,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with F.H.'s\n and play a game\""
  },
  {
   "id": 153,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Space's\n and play a game\""
  },
  {
   "id": 154,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Esta's\n and play a game\""
  },
  {
   "id": 155,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Balamb's\n and play a game\""
  },
  {
   "id": 156,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Galbadia's\n and play a game\""
  },
  {
   "id": 157,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Trabia's\n and play a game\""
  },
  {
   "id": 158,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Centra's\n and play a game\""
  },
  {
   "id": 159,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Dollet's\n and play a game\""
  },
  {
   "id": 160,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with F.H.'s\n and play a game\""
  },
  {
   "id": 161,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Space's\n and play a game\""
  },
  {
   "id": 162,
   "ja": "「このエリアにはないルールを\n　知っているみたいですね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area\"{01}\"Let's mix the rules here with Esta's\n and play a game\""
  },
  {
   "id": 163,
@@ -827,7 +827,7 @@
  {
   "id": 165,
   "ja": "クイーン\n「何か用でしょうか？」\n（ここのエリアのルールの話）\n（世界のトレードルールの流行の話）\n（ルールの伝わりかたの話）\n（アーティストの夫の話し）",
-  "en": ""
+  "en": "Queen\n\"Can I help you?\"\n(About this area's rules)\n(About trade rule trends worldwide)\n(About how rules spread)\n(About my artist husband)"
  },
  {
   "id": 166,
@@ -837,7 +837,7 @@
  {
   "id": 167,
   "ja": "クイーン\n「わたしの父はこの街で画家をしています。\n　カードのいくつかは夫の作品です。\n　今でもたまに気がむくと新作を描いてます」",
-  "en": ""
+  "en": "Queen\n\"My father works as a painter in this town.\n Some of the cards are my husband's work.\n Even now he draws new ones when he likes\""
  },
  {
   "id": 168,
@@ -847,7 +847,7 @@
  {
   "id": 169,
   "ja": "クイーン\n「わたしが『セクレトボカード』を\n　手にいれさえすれば、それを元に父が\n　新しいカードを描きおこせるのですが」",
-  "en": ""
+  "en": "Queen\n\"If only I could get the\n 'Sacredbo Card', my father could use\n it to draw a new card\""
  },
  {
   "id": 170,
@@ -872,27 +872,27 @@
  {
   "id": 174,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『コモーグリカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『キロス』はこの世界の\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Baby Moogle Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Kiros', should be circulating\n somewhere in this world\""
  },
  {
   "id": 175,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『セクレトボカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『アーヴァイン』はこの世界の\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Sacredbo Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Irvine', should be circulating\n somewhere in this world\""
  },
  {
   "id": 176,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『コチョコボカード』は息子にわたしました」{01}「あれを元に父が作った新作カード　『デブチョコボ』はこの世界の\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Baby Chocobo Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,  'Fat Chocobo',\n should be circulating somewhere in this world\""
  },
  {
   "id": 177,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『アレクサンダーカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『グラシャラボラスカード』はこの世界の\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Alexander Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Glasya-Labolas Card', should be circulating\n somewhere in this world\""
  },
  {
   "id": 178,
   "ja": "クイーン\n「この前の旅で手に入れた\n　『グラシャラボラスカード』は息子にわたしました」{01}「あれを元に父が作った新作カード\n　『フェニックス』はこの世界の\n　どこかに流通しているはずです」",
-  "en": ""
+  "en": "Queen\n\"I gave the 'Glasya-Labolas Card' I got\n on my last journey to my son\"{01}\"The new card my father made from it,\n 'Phoenix', should be circulating\n somewhere in this world\""
  },
  {
   "id": 179,
@@ -942,7 +942,7 @@
  {
   "id": 188,
   "ja": "クイーン\n「わたしに１００００ギル払えば\n　新しいルールをこのエリアに\n　伝えることができますよ」",
-  "en": ""
+  "en": "Queen\n\"If you pay me 10000 Gil,\n I can spread a new rule\n to this area\""
  },
  {
   "id": 189,

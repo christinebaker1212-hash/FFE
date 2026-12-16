@@ -2,331 +2,331 @@
  {
   "id": 0,
   "ja": "エスタへ行くには、\n真ん中のエスタ兵のＰＨＳで\nメンバーをえらんで、\n右下のエスタ人の官邸連行１",
-  "en": ""
+  "en": "To go to Esta,\nuse the PHS of the Esta soldier in the middle,\nchoose members,\nthen bottom-right Esta guy Escort to Res. 1"
  },
  {
   "id": 1,
   "ja": "セーブポイント",
-  "en": ""
+  "en": "Save point"
  },
  {
   "id": 2,
   "ja": "{06:21}選択Ｘえすたいっぱい{06:27}\n官邸連行１\n官邸前広場１\n首都入口１\n首都入口２\nゼル首都入口２\n大石柱遭遇１\n大石柱遭遇２\n大石柱遭遇３\n飛空艇発着場前\nショッピングモール\n大統領官邸面会室\n月の涙以降官邸内部\n大統領の話を聞いた後\n",
-  "en": ""
+  "en": "{06:21}Choose X lots of Esta{06:27}\nEscort to Residence 1\nResidence plaza 1\nCapital entrance 1\nCapital entrance 2\nZell capital entrance 2\nGreat Stone Pillar encounter 1\nGreat Stone Pillar encounter 2\nGreat Stone Pillar encounter 3\nIn front of airship dock\nShopping mall\nPresidential residence meeting room\nResidence inside after Lunar Tears\nAfter hearing the President's talk\n"
  },
  {
   "id": 3,
   "ja": "{06:21}選択Ｘ音楽{06:27}\nジュリア\nピアノソロ\nワルツ\n不安\nソロコーラス\n潮騒\nひ・み・つ\n風の音\nそよ風\n",
-  "en": ""
+  "en": "{06:21}Choose X music{06:27}\nJulia\nPiano Solo\nWaltz\nUnease\nSolo Chorus\nSurf\nSe-cr-et\nSound of wind\nBreeze\n"
  },
  {
   "id": 4,
   "ja": "{06:21}選択Ｘ環境設定{06:27}\nＰＨＳ\nＭＤ層\nラグナジュリアの部屋へ\nラグナパーティ\nジャンクションスコール→ラグナ\nスコール　人\nＦＨドープに会った\nエスタに到着\nスコールおんぶ\nクリア\nジャンクションラグナ→スコール\n",
-  "en": ""
+  "en": "{06:21}Choose X settings{06:27}\nPHS\nMD level\nLaguna to Julia's room\nLaguna party\nJunction Squall→Laguna\nSquall  person\nMet FH Dope\nArrived in Esta\nSquall piggyback\nClear\nJunction Laguna→Squall\n"
  },
  {
   "id": 5,
   "ja": "まって、おいていかないで！！",
-  "en": ""
+  "en": "Wait, don't leave me behind!!"
  },
  {
   "id": 6,
   "ja": "なに？",
-  "en": ""
+  "en": "What?"
  },
  {
   "id": 7,
   "ja": "{06:21}選択Ｘどこにいきたいの{06:27}\nフィッシャーマン駅\nフィッシャーマンホライズン線路\n線路イベント用\nエスタの駅\n月の涙後エスタ駅\n大石柱研究施設Ｘ係留所\nエスタ魔法研究所外観",
-  "en": ""
+  "en": "{06:21}Choose X where do you wanna go{06:27}\nFisherman station\nFisherman's Horizon tracks\nFor track event\nEsta station\nEsta station after Lunar Tears\nGreat Stone Pillar research facility X mooring\nEsta magic research lab exterior"
  },
  {
   "id": 8,
   "ja": "{06:21}選択Ｘどこにいきたいの{06:27}\nガルバディアホテルロビー\nガルバディアホテル部屋\nバラムガーデンＭＤ層４－１\nバラムガーデンＭＤ層４－２\nバラムガーデンＭＤ層４－３\nバラムガーデン園長室\n園長室・コックピット\n\n\n",
-  "en": ""
+  "en": "{06:21}Choose X where do you wanna go{06:27}\nGalbadia hotel lobby\nGalbadia hotel room\nBalamb Garden MD level 4-1\nBalamb Garden MD level 4-2\nBalamb Garden MD level 4-3\nBalamb Garden headmaster's office\nHeadmaster's office - cockpit\n\n\n"
  },
  {
   "id": 9,
   "ja": "{06:21}研究施設いっぱい？１０－２１{06:27}\n魔法研究所ロビーＸ（ゼル編）\n魔法研究所ロビーＸ（月のなみだ後）\n魔法研究所　拘束室１\n魔法研究所　拘束室２\n魔法研究所　説明　\n魔法研究所　研究室\nラグナ　魔法研究所\nラグナ　魔法研究所研究室\n魔法研究所　無線を聞く前\n魔法研究所　無線を聞いたあと\n魔法研究所　話を聞いたあと\n\n\n\n」",
-  "en": ""
+  "en": "{06:21}Lots of research facilities? 10-21{06:27}\nMagic lab lobby X (Zell part)\nMagic lab lobby X (after Lunar Tears)\nMagic lab  restraint room 1\nMagic lab  restraint room 2\nMagic lab  explanation \nMagic lab  research room\nLaguna  magic lab\nLaguna  magic lab research room\nMagic lab  before hearing radio\nMagic lab  after hearing radio\nMagic lab  after hearing the talk\n\n\n\n\""
  },
  {
   "id": 10,
   "ja": "みんなでホテルロビー\nジュリアとラグナ　ホテルロビー（のめない）\nジュリアとラグナ　ホテルロビー（のめる）\n\n」",
-  "en": ""
+  "en": "Everyone in hotel lobby\nJulia and Laguna  hotel lobby (can't drink)\nJulia and Laguna  hotel lobby (can drink)\n\n\""
  },
  {
   "id": 11,
   "ja": "{06:21}ドール・ミッション中{06:27}\n街（行き）\n街（広場２後）\nアンテナへの道（行き）\nアンテナ中（行き）\n{06:22}アンテナ中（帰り）\nアンテナへの道（帰り）\n街（帰り）",
-  "en": ""
+  "en": "{06:21}Dollet - during mission{06:27}\nTown (going)\nTown (after plaza 2)\nRoad to antenna (going)\nInside antenna (going)\n{06:22}Inside antenna (returning)\nRoad to antenna (returning)\nTown (returning)"
  },
  {
   "id": 12,
   "ja": "{06:21}街・行き{06:27}\nミッション・ＯＰ\n海岸２（ムービー無）\n街入り口１\n街１\n街２\n街３\n広場１\n広場２",
-  "en": ""
+  "en": "{06:21}Town - going{06:27}\nMission - OP\nCoast 2 (no movie)\nTown entrance 1\nTown 1\nTown 2\nTown 3\nPlaza 1\nPlaza 2"
  },
  {
   "id": 13,
   "ja": "{06:21}街・広場２後{06:27}\n広場１\n街３\n街２\n街１\n街入り口１\n海岸２",
-  "en": ""
+  "en": "{06:21}Town - after plaza 2{06:27}\nPlaza 1\nTown 3\nTown 2\nTown 1\nTown entrance 1\nCoast 2"
  },
  {
   "id": 14,
   "ja": "{06:21}道・行き{06:27}\n道１の１\n　２の１\n　５の１\n　３の１\n　４の１\n　３の３\n外観１の１",
-  "en": ""
+  "en": "{06:21}Road - going{06:27}\nRoad 1-1\n 2-1\n 5-1\n 3-1\n 4-1\n 3-3\nExterior 1-1"
  },
  {
   "id": 15,
   "ja": "{06:21}アンテナ中・行き{06:27}\n中１の１\n　{06:21}２の１（未使用）{06:27}\n　４の１\n　３の１（ムービー前）\n　４の２（ムービー後）",
-  "en": ""
+  "en": "{06:21}Inside antenna - going{06:27}\nInside 1-1\n {06:21}2-1 (unused){06:27}\n 4-1\n 3-1 (before movie)\n 4-2 (after movie)"
  },
  {
   "id": 16,
   "ja": "{06:21}アンテナ中・帰り{06:27}\n{06:22}中３の２（伝令後）\n　４の２（撤収後）\n　３の２（撤収後）\n　{06:21}２の２（未使用）{06:22}\n　１の２",
-  "en": ""
+  "en": "{06:21}Inside antenna - returning{06:27}\n{06:22}Inside 3-2 (after messenger)\n 4-2 (after withdrawal)\n 3-2 (after withdrawal)\n {06:21}2-2 (unused){06:22}\n 1-2"
  },
  {
   "id": 17,
   "ja": "{06:21}道・帰り{06:27}\n{06:22}外観１の２\n道３の４\n　４の１\n　３の２\n　５の１\n　６の１\n　２の１\n　１の１",
-  "en": ""
+  "en": "{06:21}Road - returning{06:27}\n{06:22}Exterior 1-2\nRoad 3-4\n 4-1\n 3-2\n 5-1\n 6-1\n 2-1\n 1-1"
  },
  {
   "id": 18,
   "ja": "{06:21}街・帰り{06:27}\n{06:22}広場２\n街３\n街２\n街１\n{06:23}おまけ　道５の１",
-  "en": ""
+  "en": "{06:21}Town - returning{06:27}\n{06:22}Plaza 2\nTown 3\nTown 2\nTown 1\n{06:23}Bonus  road 5-1"
  },
  {
   "id": 19,
   "ja": "{06:21}ドール・外{06:27}\n街入口海岸側\n市街地１\n市街地２\n市街地３\n広場１\n街入口ＷＭ側\n港\n海岸１",
-  "en": ""
+  "en": "{06:21}Dollet - outside{06:27}\nTown entrance coast side\nCity area 1\nCity area 2\nCity area 3\nPlaza 1\nTown entrance WM side\nHarbor\nCoast 1"
  },
  {
   "id": 20,
   "ja": "{06:21}サイファー{06:27}\nセルフィはずす\n{06:23}数字表示テスト{06:27}\nむーびー　上陸\nむーびー　アンテナ\nむーびー　車壊れ\nむーびー　撤収\nばとるしようぜ！\n足音全員カット",
-  "en": ""
+  "en": "{06:21}Seifer{06:27}\nRemove Selphie\n{06:23}Number display test{06:27}\nmoovie  landing\nmoovie  antenna\nmoovie  car breaks\nmoovie  withdrawal\nLet's battle!\nCut all footsteps"
  },
  {
   "id": 21,
   "ja": "{06:21}ティンバー{06:27}\n街（１～５）\n街（６～８と裏通り）\nアジト\n家の中\nＴＶ局\n拉致作戦\n",
-  "en": ""
+  "en": "{06:21}Timber{06:27}\nTown (1-5)\nTown (6-8 and back alley)\nHideout\nInside houses\nTV station\nKidnap operation\n"
  },
  {
   "id": 22,
   "ja": "{06:21}街１～５{06:27}\n入り口\n街１\n街２\n街３\n{06:22}街４（スタート）{06:27}\n街５の１\n街５の２",
-  "en": ""
+  "en": "{06:21}Town 1-5{06:27}\nEntrance\nTown 1\nTown 2\nTown 3\n{06:22}Town 4 (start){06:27}\nTown 5-1\nTown 5-2"
  },
  {
   "id": 23,
   "ja": "{06:21}街６～８裏通り{06:27}\n街６\n街７\n街８\n裏通り１\n裏通り２\n\n",
-  "en": ""
+  "en": "{06:21}Town 6-8 back alley{06:27}\nTown 6\nTown 7\nTown 8\nBack alley 1\nBack alley 2\n\n"
  },
  {
   "id": 24,
   "ja": "{06:21}アジト{06:27}\n１　入り口\n２　会議室\n３　控え室\n４　リノアの部屋\n５　作戦説明図\n\n",
-  "en": ""
+  "en": "{06:21}Hideout{06:27}\n1  Entrance\n2  Meeting room\n3  Waiting room\n4  Rinoa's room\n5  Operation diagram\n\n"
  },
  {
   "id": 25,
   "ja": "{06:21}家の中{06:27}\nホテルロビー\nホテル部屋\n民家１\n民家２の１\n民家２の２\nパブ\n",
-  "en": ""
+  "en": "{06:21}Inside houses{06:27}\nHotel lobby\nHotel room\nHouse 1\nHouse 2-1\nHouse 2-2\nPub\n"
  },
  {
   "id": 26,
   "ja": "{06:21}ＴＶ局{06:27}\nまだ　街頭ＴＶ\nＴＶ画面１\nＴＶ画面２\nＴＶ局外観\nスタジオ１\nスタジオ２１\nスタジオ２２",
-  "en": ""
+  "en": "{06:21}TV station{06:27}\nnot yet  street TV\nTV screen 1\nTV screen 2\nTV station exterior\nStudio 1\nStudio 21\nStudio 22"
  },
  {
   "id": 27,
   "ja": "{06:21}らち作戦{06:27}\nまだ　屋根１\nまだ　屋根２\nまだ　連結１\nまだ　連結２\n大統領列車内部\n\n",
-  "en": ""
+  "en": "{06:21}kidnap operation{06:27}\nnot yet  roof 1\nnot yet  roof 2\nnot yet  coupling 1\nnot yet  coupling 2\nInside President's train\n\n"
  },
  {
   "id": 28,
   "ja": "{06:21}いぬーじっけんく～ん\n{06:22}がめんいろがえ　のテスト～\n{06:27}キャラいろがえ　のテスト～\n{06:23}あんごう　のテスト～\n{06:27}すくろーる　のテスト～\nしぇいく　のテスト～",
-  "en": ""
+  "en": "{06:21}Dooog-experiment-kuuun\n{06:22}screen color change  test~\n{06:27}character color change  test~\n{06:23}cipher  test~\n{06:27}scroll  test~\nshake  test~"
  },
  {
   "id": 29,
   "ja": "{06:21}いぬーじっけんく～ん{06:27}\nしょきゅう～\nちゅうきゅう～\nじょうきゅう～",
-  "en": ""
+  "en": "{06:21}Dooog-experiment-kuuun{06:27}\nbeginner~\nintermediate~\nadvanced~"
  },
  {
   "id": 30,
   "ja": "{06:21}ビッグスくん{06:27}\n全てリセット\nバトルしない\nシナリオフラグ\n個人フラグ\nブラックＢＧへ\n音楽かける\n音楽やめ！",
-  "en": ""
+  "en": "{06:21}Biggs-kun{06:27}\nReset all\nNo battles\nScenario flags\nPersonal flags\nTo black BG\nPlay music\nStop music!"
  },
  {
   "id": 31,
   "ja": "{06:21}シナリオフラグ１{06:27}\nシナリオフラグくりあ\n広場２終わった\nサイファー先に３の１\n撤収開始\nドールミッション終わり\n\n{06:22}フラグ２へ進む～",
-  "en": ""
+  "en": "{06:21}Scenario flags 1{06:27}\nClear scenario flags\nPlaza 2 done\nSeifer ahead to 3-1\nWithdrawal start\nDollet mission over\n\n{06:22}On to flags 2~"
  },
  {
   "id": 32,
   "ja": "{06:21}シナリオフラグ２{06:27}\nティンバー到着\n放送局突入作戦開始\n放送局イデア登場\nＧガーデン到着\n\n\n",
-  "en": ""
+  "en": "{06:21}Scenario flags 2{06:27}\nArrive in Timber\nTV station raid op start\nEdea appears at TV station\nArrive at G Garden\n\n\n"
  },
  {
   "id": 33,
   "ja": "{06:21}個人フラグ１{06:27}\n広場１　強行突破\n絵１見た\n宝１ゲット・広場１\n絵２見た\n宝２ゲット・街２\n絵３見た\n宝３ゲット・街１\n{06:22}フラグ２へ進む～",
-  "en": ""
+  "en": "{06:21}Personal flags 1{06:27}\nPlaza 1  forced breakthrough\nSaw painting 1\nGot treasure 1 - plaza 1\nSaw painting 2\nGot treasure 2 - town 2\nSaw painting 3\nGot treasure 3 - town 1\n{06:22}On to flags 2~"
  },
  {
   "id": 34,
   "ja": "{06:21}個人フラグ２{06:27}\n合い言葉失敗\n初めてのアジト終\nリノアと再会終\n拉致説明終\nニセボス戦前\nボス戦いこうぜ\n拉致作戦ミス\n北の国から中\nシドからの手紙\n放送局いこうぜ\n",
-  "en": ""
+  "en": "{06:21}Personal flags 2{06:27}\nPassword failed\nFirst hideout done\nReunion with Rinoa done\nKidnap explanation done\nBefore fake boss battle\nLet's go fight the boss\nKidnap op failed\nDuring From the North Country\nLetter from Cid\nLet's go to the TV station\n"
  },
  {
   "id": 35,
   "ja": "スクロールテストですぅ～\n「みぎキーおしっぱで　みぎにスクロール\n　はなせば、もとにもどるよん\n　やめたい時は　しかくボタンをおしっぱだ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": ""
+  "en": "It's a scroll test~\n\"Hold the right key  to scroll right\n let go, and it goes back, kay\n when you wanna stop  hold the square button\n confirm this message with circle to start, k\""
  },
  {
   "id": 36,
   "ja": "「みぎキーおしっぱで　みぎにスクロール\n　はなせば、もとにもどる\n　やめたい時は　しかくボタンをおしっぱ」",
-  "en": ""
+  "en": "\"Hold the right key  to scroll right\n let go, and it goes back\n when you wanna stop  hold the square button\""
  },
  {
   "id": 37,
   "ja": "{06:2F}てすとテストてすとテストですぅ～{06:27}\n「テストしゅうりょうですぅ～」",
-  "en": ""
+  "en": "{06:2F}testTESTtestTEST it is~{06:27}\n\"Test's over~\""
  },
  {
   "id": 38,
   "ja": "あんごうテストですぅ～\n「　　　　{05:24}　１\n　{05:27}　３　　{05:25}　　２\n　　　　　{05:26}　４\n　たいおうのしかた、おぼえたかな……？」",
-  "en": ""
+  "en": "It's a cipher test~\n\"        {05:24}  1\n  {05:27}  3    {05:25}    2\n          {05:26}  4\n got how they match up...?\""
  },
  {
   "id": 39,
   "ja": "「　　　{05:34}　１\n　{05:37}　３　　{05:35}　２\n　　　　{05:36}　４　　　　」",
-  "en": ""
+  "en": "\"      {05:34}  1\n  {05:37}  3    {05:35}  2\n        {05:36}  4        \""
  },
  {
   "id": 40,
   "ja": "「じゃあ……　{06:23}３１２４{06:27}\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": ""
+  "en": "\"Okay...  {06:23}3124{06:27}\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
  },
  {
   "id": 41,
   "ja": "「じゃあ……　５６７７\n　え……？　１～４じゃないよね～？\n　話しがちがうって？」{01}「だいじょうぶ、たしたらそのすうじになるように\n　ボタンを２つ同時におしてみそ\n　６なら　２　と　４　だよん」{01}「じゃあ……　５６７７\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": ""
+  "en": "\"Okay...  5677\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n so they add up to that number\n for 6, it's  2  and  4, kay\"{01}\"Okay...  5677\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
  },
  {
   "id": 42,
   "ja": "「じゃあ……　８９８９\n　え……？　１～４じゃないよね～？\n　話しがちがうって？」{01}「だいじょうぶ、たしたらそのすうじになるように\n　ボタンを３つ同時におしてみそ\n　８なら　１　と　３　と　４　だよん」{01}「わかりにくいばあいは\n　ぼたんぜんぶのすうじをたすと　１０だから\n　８のときは　２のまるいがいの３つをおせばいいよん」{01}「じゃあ……　８９８９\n　つづくメッセージにしたがって、にゅうりょくしてみそ\n　このメッセージをまるボタンけっていでスタートら」",
-  "en": ""
+  "en": "\"Okay...  8989\n Huh...?  That's not 1-4, is it~?\n Not what we agreed?\"{01}\"It's fine, press 2 buttons at once\n press 3 buttons at once\n for 8, it's  1  and  3  and  4, kay\"{01}\"If that's confusing,\n all the buttons add up to  10, so\n for 8, just press the 3 that aren't 2, kay\"{01}\"Okay...  8989\n follow the next messages and input it, 'kay\n confirm this message with circle to start, k\""
  },
  {
   "id": 43,
   "ja": "「１ケタめにゅりょく！」",
-  "en": ""
+  "en": "\"Input digit 1!\""
  },
  {
   "id": 44,
   "ja": "「２ケタめにゅりょく！」",
-  "en": ""
+  "en": "\"Input digit 2!\""
  },
  {
   "id": 45,
   "ja": "「３ケタめにゅりょく！」",
-  "en": ""
+  "en": "\"Input digit 3!\""
  },
  {
   "id": 46,
   "ja": "「４ケタめにゅりょく！」",
-  "en": ""
+  "en": "\"Input digit 4!\""
  },
  {
   "id": 47,
   "ja": "「しっぱい～！\n　またのおこしをおまちしております～」",
-  "en": ""
+  "en": "\"Fai~led!\n We await your next visit~\""
  },
  {
   "id": 48,
   "ja": "「せいこう～！\n　おめでとうございます～～」",
-  "en": ""
+  "en": "\"Succe~ss!\n Congratulations~~\""
  },
  {
   "id": 49,
   "ja": "「しぇいくサービス実施中ですぅ～\n　しぇいくシェイクぅ～」",
-  "en": ""
+  "en": "\"Shake service now in progress~\n shake shakey~\""
  },
  {
   "id": 50,
   "ja": "がめんいろがえテスト\n「やめり～\n　あか\n　みどり\n　あお\n　{06:2F}しろ{06:27}\n　うすぐらい\n　くろ\n　{06:2F}どきどき{06:27}」",
-  "en": ""
+  "en": "Screen color change test\n\"Quitsies~\n red\n green\n blue\n {06:2F}white{06:27}\n dim\n black\n {06:2F}thump-thump{06:27}\""
  },
  {
   "id": 51,
   "ja": "キャラいろがえテストですぅ～\n「このメッセージを\n　まるボタンけっていでスタートら」",
-  "en": ""
+  "en": "It's a character color change test~\n\"Confirm this message\n with circle to start, k\""
  },
  {
   "id": 52,
   "ja": "　{06:21}？　→　！　→　！！　",
-  "en": ""
+  "en": " {06:21}?  →  !  →  !! "
  },
  {
   "id": 53,
   "ja": "　{06:29}？　{06:21}→　！　→　！！　",
-  "en": ""
+  "en": " {06:29}?  {06:21}→  !  →  !! "
  },
  {
   "id": 54,
   "ja": "　{06:27}？　{06:2F}→　{06:21}！　→　！！　",
-  "en": ""
+  "en": " {06:27}?  {06:2F}→  {06:21}!  →  !! "
  },
  {
   "id": 55,
   "ja": "　{06:22}？　{06:22}→　{06:2A}！　{06:21}→　！！　",
-  "en": ""
+  "en": " {06:22}?  {06:22}→  {06:2A}!  {06:21}→  !! "
  },
  {
   "id": 56,
   "ja": "　{06:22}？　{06:22}→　{06:22}！　{06:2A}→　{06:21}！！　",
-  "en": ""
+  "en": " {06:22}?  {06:22}→  {06:22}!  {06:2A}→  {06:21}!! "
  },
  {
   "id": 57,
   "ja": "　{06:23}？　{06:23}→　{06:23}！　{06:23}→　{06:2B}！！　",
-  "en": ""
+  "en": " {06:23}?  {06:23}→  {06:23}!  {06:23}→  {06:2B}!! "
  },
  {
   "id": 58,
   "ja": "　こりは、ダミーメッセージなのだナノダ名野打\n　{06:29}１Ａあ阿{06:27}２Ｂい意{06:22}３Ｃう宇{06:23}４Ｄえ絵{06:2B}５Ｅお尾",
-  "en": ""
+  "en": " Thish is a dummy message, it is, IT IS, Eh-Tiz\n {06:29}1Aaa{06:27}2Bbb{06:22}3Ccc{06:23}4Ddd{06:2B}5Eee"
  },
  {
   "id": 59,
   "ja": "キスティス\n「まさか本気だとは\n　{06:21}思わなかった」",
-  "en": ""
+  "en": "Quistis\n\"I never thought\n {06:21}you were serious\""
  },
  {
   "id": 60,
   "ja": "ゼル\n「さわらないで……ください」",
-  "en": ""
+  "en": "Zell\n\"Don't touch me... please\""
  },
  {
   "id": 61,
   "ja": "にせスコール２くん\n「ふはははは……！\n　にげろーにげろー！\n　おいつかれてもしらないぞー！」",
-  "en": ""
+  "en": "Fake Squall 2-kun\n\"Fwahahaha...!\n Run, run!\n Don't blame me if you get caught!\""
  },
  {
   "id": 62,
   "ja": "にせスコール２くん\n「つーかーまーえーたー！\n　むしゃむしゃむしゃむしゃ……\n　うー……げぷ」",
-  "en": ""
+  "en": "Fake Squall 2-kun\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp\""
  },
  {
   "id": 63,
   "ja": "にせスコールくん\n「でたー！」",
-  "en": ""
+  "en": "Fake Squall-kun\n\"It's out!\""
  },
  {
   "id": 64,
   "ja": "プッシュ",
-  "en": ""
+  "en": "Push"
  },
  {
   "id": 65,
   "ja": "トーク",
-  "en": ""
+  "en": "Talk"
  }
 ]
