@@ -17,212 +17,212 @@
  {
   "id": 3,
   "ja": "ゼル\n「オレたちは先生のチームだ。\n　よろしくお願いしますよ」",
-  "en": ""
+  "en": "Zell\n\"We're your team, Instructor.\n We're countin' on ya\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「がんばろー！」",
-  "en": ""
+  "en": "Selphie\n\"Let's do our best!\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「そろそろ行きましょう」",
-  "en": ""
+  "en": "Quistis\n\"Let's get going\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「よっ！」",
-  "en": ""
+  "en": "{03:34}\n\"Yo!\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「やっと脱出成功！\n　あの男、なんか言ってた？」",
-  "en": ""
+  "en": "{03:34}\n\"Finally escaped!\n Did that man say anything?\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「別に何も言ってなかったぜ」",
-  "en": ""
+  "en": "Zell\n\"He didn't say nothin' in particular\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「{03:30}は？」",
-  "en": ""
+  "en": "{03:34}\n\"Where's {03:30}?\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「ごめんね、{03:34}。\n　私たち、もう行かなくちゃ」",
-  "en": ""
+  "en": "Quistis\n\"Sorry, {03:34}.\n We have to go now\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「でも、ちょっと待って」",
-  "en": ""
+  "en": "{03:34}\n\"But wait a sec\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「これ見て！！」",
-  "en": ""
+  "en": "{03:34}\n\"Look at this!!\""
  },
  {
   "id": 13,
   "ja": "{03:34}\n「これ、オダイン・バングルっていうの。\n　あの男の部屋で見つけたのよ」",
-  "en": ""
+  "en": "{03:34}\n\"This is called an Odine Bangle.\n I found it in that man's room\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「オダイン！？」",
-  "en": ""
+  "en": "Zell\n\"Odine!?\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「なにすんの、それ」",
-  "en": ""
+  "en": "Selphie\n\"What's it do?\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「魔女の力を抑制するらしいの」{01}「でも、効果、わからないから\n　今回の作戦では使わないことに\n　したらしいの」",
-  "en": ""
+  "en": "{03:34}\n\"Seems it suppresses the Witch's power\"{01}\"But since they don't know if it works,\n they decided not to use it\n in this operation\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「オダインブランドなら\n　きっと効果アリだぜ」{01}「魔法系グッズじゃ一番だからな」",
-  "en": ""
+  "en": "Zell\n\"If it's Odine brand,\n it's gotta work\"{01}\"They're number one for magic goods\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「だよね、だよね！」",
-  "en": ""
+  "en": "{03:34}\n\"Right, right!\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「それで、あなた、どうしたいの？\n　魔女にそれをつけさせるの？」",
-  "en": ""
+  "en": "Quistis\n\"So, what do you want to do?\n Put that on the Witch?\""
  },
  {
   "id": 20,
   "ja": "「誰が？」",
-  "en": ""
+  "en": "\"Who?\""
  },
  {
   "id": 21,
   "ja": "「いつ？」",
-  "en": ""
+  "en": "\"When?\""
  },
  {
   "id": 22,
   "ja": "「どうやって？」",
-  "en": ""
+  "en": "\"How?\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「それをみんなで考えるのよ！」",
-  "en": ""
+  "en": "{03:34}\n\"That's what we all figure out together!\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「時間がないって言ったでしょ」{01}「{03:30}たち、もう待機してるわ。\n　私たちにも任務があるの」",
-  "en": ""
+  "en": "Quistis\n\"I told you there's no time\"{01}\"{03:30} and the others are already in position.\n We have a mission too\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「わかるでしょ？」",
-  "en": ""
+  "en": "Quistis\n\"You understand, don't you?\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「家出娘の反抗とは違うの。\n　これは遊びじゃないの」",
-  "en": ""
+  "en": "Quistis\n\"This isn't a runaway daughter's rebellion.\n This isn't a game\""
  },
  {
   "id": 27,
   "ja": "{03:34}\n「遊びじゃないの、だって」",
-  "en": ""
+  "en": "{03:34}\n\"'This isn't a game,' she says\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「わかってるもん」",
-  "en": ""
+  "en": "{03:34}\n\"I know that\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「わたしだって……\n　考えてるんだから」",
-  "en": ""
+  "en": "{03:34}\n\"I'm thinking\n about things too, y'know\""
  },
  {
   "id": 30,
   "ja": "カーウェイ大佐\n「さて、チーム編成に移ろうか」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Now then, let's move on to team formation\""
  },
  {
   "id": 31,
   "ja": "カーウェイ大佐\n「{06:25}【狙撃チーム】{06:27}は狙撃手とリーダーで\n　構成してくれ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Make up the {06:25}[Sniper Team]{06:27}\n of the sniper and the leader\""
  },
  {
   "id": 32,
   "ja": "カーウェイ大佐\n「リーダーは総攻撃の指揮を\n　とってもらう」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The leader will command\n the all-out attack\""
  },
  {
   "id": 33,
   "ja": "（……総攻撃？）",
-  "en": ""
+  "en": "(...All-out attack?)"
  },
  {
   "id": 34,
   "ja": "カーウェイ大佐\n「なんらかのアクシデントで\n　計画が進められない場合……」",
-  "en": ""
+  "en": "Colonel Caraway\n\"If some accident keeps\n the plan from proceeding...\""
  },
  {
   "id": 35,
   "ja": "カーウェイ大佐\n「あるいは狙撃に失敗した場合」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Or if the sniping fails\""
  },
  {
   "id": 36,
   "ja": "カーウェイ大佐\n「リーダーの指揮下で\n　魔女に総攻撃をかけてもらう」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Under the leader's command,\n you will launch an all-out attack on the Witch\""
  },
  {
   "id": 37,
   "ja": "カーウェイ大佐\n「我々はすべてを秘密裏に進めたい。\n　そのための複雑な暗殺計画だ」{01}「しかし、最終目的は魔女の排除。\n　あらゆる犠牲を払ってでも\n　目的を果たさねばならない」",
-  "en": ""
+  "en": "Colonel Caraway\n\"We want to do everything in secret.\n Hence this complex assassination plan\"{01}\"But the final goal is eliminating the Witch.\n We must achieve that goal\n whatever the sacrifice\""
  },
  {
   "id": 38,
   "ja": "カーウェイ大佐\n「たとえ私の存在や\n　君たちの所属が明るみに出てもな」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Even if my involvement\n or your affiliation comes to light\""
  },
  {
   "id": 39,
   "ja": "カーウェイ大佐\n「リーダーは？」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The leader?\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「俺です」",
-  "en": ""
+  "en": "{03:30}\n\"Me\""
  },
  {
   "id": 41,
   "ja": "カーウェイ大佐\n「あとは君が決めたまえ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The rest is up to you\""
  },
  {
   "id": 42,
   "ja": "（……{06:25}【狙撃チーム】{06:27}は決まりだな）",
-  "en": ""
+  "en": "(...The {06:25}[Sniper Team]{06:27} is decided, then)"
  },
  {
   "id": 43,
   "ja": "{03:30}\n「俺とアーヴァイン・キニアスが\n　{06:25}【狙撃チーム】{06:27}として行動する」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine Kinneas and I\n will act as the {06:25}[Sniper Team]{06:27}\""
  },
  {
   "id": 44,
   "ja": "{03:30}\n「{06:22}【凱旋門チーム】{06:27}は……」",
-  "en": ""
+  "en": "{03:30}\n\"The {06:22}[Arch Team]{06:27} is...\""
  },
  {
   "id": 45,
@@ -237,31 +237,31 @@
  {
   "id": 47,
   "ja": "ゼル\n「了解っ！！」",
-  "en": ""
+  "en": "Zell\n\"Roger!!\""
  },
  {
   "id": 48,
   "ja": "セルフィ\n「{06:22}【凱旋門チーム】{06:27}のリーダーは？」",
-  "en": ""
+  "en": "Selphie\n\"Who's the {06:22}[Arch Team]{06:27} leader?\""
  },
  {
   "id": 49,
   "ja": "（悪いな、ゼル）",
-  "en": ""
+  "en": "(Sorry, Zell)"
  },
  {
   "id": 50,
   "ja": "{03:30}\n「トゥリープ先生。\n　……キスティス・トゥリープ、頼む」",
-  "en": ""
+  "en": "{03:30}\n\"Instructor Trepe.\n ...Quistis Trepe, I'm counting on you\""
  },
  {
   "id": 51,
   "ja": "キスティス\n「ＯＫ！　まかせといて」",
-  "en": ""
+  "en": "Quistis\n\"OK!  Leave it to me\""
  },
  {
   "id": 52,
   "ja": "カーウェイ大佐\n「さ！計画実行だ！」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Now!  Execute the plan!\""
  }
 ]
