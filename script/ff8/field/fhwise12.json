@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "Ｘ",
-  "en": ""
+  "en": "X"
  },
  {
   "id": 1,
@@ -17,196 +17,196 @@
  {
   "id": 3,
   "ja": "セルフィ\n「まだ」",
-  "en": ""
+  "en": "Selphie\n\"Not yet\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「どもども、みなさん」",
-  "en": ""
+  "en": "Irvine\n\"Hey hey, everyone\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「え～本日あつまってもらったのは\n　セルフィバンドに協力して\n　もらうためであります」",
-  "en": ""
+  "en": "Irvine\n\"Ahem~ the reason we've gathered you today\n is to have you help out\n the Selphie Band\""
  },
  {
   "id": 6,
   "ja": "アーヴァイン\n「こちらがプロデューサーのセルフィ」",
-  "en": ""
+  "en": "Irvine\n\"This is our producer, Selphie\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「えっへんよろしく！」",
-  "en": ""
+  "en": "Selphie\n\"Ahem, nice to meet you!\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「今回のコンサートには{03:30}の指揮官\n　就任祝いも兼ねてまして」{01}「友だちとして、今回の演奏を\n　彼にプレゼントしたと思っています」",
-  "en": ""
+  "en": "Selphie\n\"This concert also doubles as a celebration\n of {03:30} becoming Commander\"{01}\"As his friends, we think we gave\n him this performance as a present\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「たのしそうね」",
-  "en": ""
+  "en": "Quistis\n\"Sounds like fun\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「……で、演奏者は誰だ？」",
-  "en": ""
+  "en": "Zell\n\"...So, who're the performers?\""
  },
  {
   "id": 11,
   "ja": "アーヴァイン\n「いるでしょ、ここに」",
-  "en": ""
+  "en": "Irvine\n\"They're right here\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「どこどこ？」",
-  "en": ""
+  "en": "Zell\n\"Where, where?\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「もしかして……\n　わたしたち？」",
-  "en": ""
+  "en": "Quistis\n\"Could it be...\n us?\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「……できるかしら？」",
-  "en": ""
+  "en": "Quistis\n\"...Can we do it?\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「やってみないとわからないよ」",
-  "en": ""
+  "en": "{03:34}\n\"You won't know unless you try\""
  },
  {
   "id": 16,
   "ja": "セルフィ\n「ま、とにかく楽器と譜面用意したから\n　４人でメンバー組んで」",
-  "en": ""
+  "en": "Selphie\n\"Anyway, I got instruments and sheet music,\n so form a group of 4\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「おっもしろそ～」",
-  "en": ""
+  "en": "{03:34}\n\"Sounds like fu~n\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「あ、ごめん。\n　{03:34}メンバーじゃないの」",
-  "en": ""
+  "en": "Selphie\n\"Ah, sorry.\n {03:34}, you're not a member\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「えー、仲間はずれ？」",
-  "en": ""
+  "en": "{03:34}\n\"Aww, I'm left out?\""
  },
  {
   "id": 20,
   "ja": "セルフィ\n「ううん。{03:34}にはもっと大事な\n　役やってもらうから」",
-  "en": ""
+  "en": "Selphie\n\"Nope. {03:34}, you've got a much\n more important role\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「で、どうすんだ？　楽器をポンっと渡されても\n　な～にもできないぜ」",
-  "en": ""
+  "en": "Zell\n\"So, what now? Just handed an instrument,\n I can't do nothin'\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「ん～～実はそこでみんなに相談なのよ\n　あたし、転校してきてこのイベントを\n　ひきついだでしょ」{01}「前の人がすすめてきた楽曲の譜面が\n　あるんだけど、ガーデン激突時の混乱で\n　バラバラになっちゃったの」{01}「４つのパートでなりたってる楽曲なんだけど\n　今ここに８つのパートの譜面があるの」",
-  "en": ""
+  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"There's music for the last person's song,\n but in the chaos of\n the Garden crash it got all scattered\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「それ、どういうこと？」",
-  "en": ""
+  "en": "Zell\n\"What's that mean?\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「つまり、８つのパートのうち４つのパートを\n　選んで演奏すれば、正しい曲を弾けるわけ」{01}「でも間違ったパートを選択しちゃうと\n　へんな曲になってしまうんだ」",
-  "en": ""
+  "en": "Irvine\n\"So, if we choose 4 of the 8 parts\n and play 'em, we get the right song\"{01}\"But if we pick the wrong parts,\n it turns into a weird song\""
  },
  {
   "id": 25,
   "ja": "セルフィ\n「今からみんなに楽器もってもらって\n　ひとりひとり弾いてもらうから」{01}「それを聞いてアーヴァインに正解を\n　選んでもらうの」",
-  "en": ""
+  "en": "Selphie\n\"Now I'll have everyone take an instrument\n and play one at a time\"{01}\"Irvine'll listen to that\n and pick the right ones\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「さっそくやろうぜ」",
-  "en": ""
+  "en": "Irvine\n\"Let's get started\""
  },
  {
   "id": 27,
   "ja": "「ゼルの楽器は？」\n（ギター）\n（サックス）\n（エレキギター）\n（ピアノ）\n（フィドル）\n（フルート）\n（エレキベース）\n（タップ）",
-  "en": ""
+  "en": "\"Zell's instrument?\"\n(Guitar)\n(Sax)\n(Electric Guitar)\n(Piano)\n(Fiddle)\n(Flute)\n(Electric Bass)\n(Tap)"
  },
  {
   "id": 28,
   "ja": "「アーヴァインの楽器は？」\n（ギター）\n（サックス）\n（エレキギター）\n（ピアノ）\n（フィドル）\n（フルート）\n（エレキベース）\n（タップ）",
-  "en": ""
+  "en": "\"Irvine's instrument?\"\n(Guitar)\n(Sax)\n(Electric Guitar)\n(Piano)\n(Fiddle)\n(Flute)\n(Electric Bass)\n(Tap)"
  },
  {
   "id": 29,
   "ja": "「セルフィの楽器は？」\n（ギター）\n（サックス）\n（エレキギター）\n（ピアノ）\n（フィドル）\n（フルート）\n（エレキベース）\n（タップ）",
-  "en": ""
+  "en": "\"Selphie's instrument?\"\n(Guitar)\n(Sax)\n(Electric Guitar)\n(Piano)\n(Fiddle)\n(Flute)\n(Electric Bass)\n(Tap)"
  },
  {
   "id": 30,
   "ja": "「キスティスの楽器は？」\n（ギター）\n（サックス）\n（エレキギター）\n（ピアノ）\n（フィドル）\n（フルート）\n（エレキベース）\n（タップ）",
-  "en": ""
+  "en": "\"Quistis's instrument?\"\n(Guitar)\n(Sax)\n(Electric Guitar)\n(Piano)\n(Fiddle)\n(Flute)\n(Electric Bass)\n(Tap)"
  },
  {
   "id": 31,
   "ja": "ゼル\n「これでいいかい？」\nＯＫ！ばっちり！\nちょっと変更",
-  "en": ""
+  "en": "Zell\n\"This okay?\"\nOK! Perfect!\nChange it a bit"
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「僕、これでいい？」\nＯＫ！ばっちり！\nちょっと変更",
-  "en": ""
+  "en": "Irvine\n\"Am I okay with this?\"\nOK! Perfect!\nChange it a bit"
  },
  {
   "id": 33,
   "ja": "セルフィ\n「これでいい？」\nＯＫ！ばっちり！\nちょっと変更",
-  "en": ""
+  "en": "Selphie\n\"Is this okay?\"\nOK! Perfect!\nChange it a bit"
  },
  {
   "id": 34,
   "ja": "キスティス\n「どう？」\nＯＫ！ばっちり！\nちょっと変更",
-  "en": ""
+  "en": "Quistis\n\"How's this?\"\nOK! Perfect!\nChange it a bit"
  },
  {
   "id": 35,
   "ja": "アーヴァイン\n「じゃあ次だ」",
-  "en": ""
+  "en": "Irvine\n\"Okay, next\""
  },
  {
   "id": 36,
   "ja": "アーヴァイン\n「同じ楽器は駄目さ」",
-  "en": ""
+  "en": "Irvine\n\"No doubling instruments\""
  },
  {
   "id": 37,
   "ja": "アーヴァイン\n「同じ楽器はさすがにだめだよね～」",
-  "en": ""
+  "en": "Irvine\n\"Same instrument twice is a no-go, huh~\""
  },
  {
   "id": 38,
   "ja": "アーヴァイン\n「お～し\n　あとは夜まで特訓して\n　本番を迎えるのみ！」",
-  "en": ""
+  "en": "Irvine\n\"All ri~ght,\n now we just practice till night\n and then it's showtime!\""
  },
  {
   "id": 39,
   "ja": "セルフィ\n「夜は{03:34}の番だからね」",
-  "en": ""
+  "en": "Selphie\n\"Tonight is {03:34}'s turn, okay\""
  },
  {
   "id": 40,
   "ja": "{03:34}\n「なんかドキドキするけど\n　まかせて」",
-  "en": ""
+  "en": "{03:34}\n\"I'm kinda nervous,\n but leave it to me\""
  },
  {
   "id": 41,
   "ja": "セルフィ\n「たっのしみ～～」",
-  "en": ""
+  "en": "Selphie\n\"Can't wai~~t\""
  }
 ]

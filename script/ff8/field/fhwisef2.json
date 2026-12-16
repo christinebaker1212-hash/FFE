@@ -147,111 +147,111 @@
  {
   "id": 29,
   "ja": "ドープ駅長\n「すわりなさい」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"Sit down\""
  },
  {
   "id": 30,
   "ja": "ドープ駅長\n「さっそくだが……\n　いつ出ていくのかね？」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"To get right to it...\n when will you be leaving?\""
  },
  {
   "id": 31,
   "ja": "（いきなりだな）",
-  "en": ""
+  "en": "(That's abrupt)"
  },
  {
   "id": 32,
   "ja": "{03:30}\n「……ガーデンが動き出せばすぐにでも\n　出ていきます」",
-  "en": ""
+  "en": "{03:30}\n\"...As soon as Garden starts moving,\n we'll leave\""
  },
  {
   "id": 33,
   "ja": "ドープ駅長\n「メドはたっているのかね？」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"Do you have any prospect of that?\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「……いいえ」",
-  "en": ""
+  "en": "{03:30}\n\"...No\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「ガーデンがどういう仕組みで\n　動いているのかもわかってません」",
-  "en": ""
+  "en": "{03:30}\n\"We don't even know how\n Garden works\""
  },
  {
   "id": 36,
   "ja": "ドープ駅長\n「この街から技術者を出そう。\n　彼らなら修理や整備が出来るはずだ」{01}「これでどうかね？」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"I'll send engineers from this town.\n They should manage repairs and maintenance\"{01}\"How's that?\""
  },
  {
   "id": 37,
   "ja": "（ガーデンに部外者を入れる？\n　俺１人では決められないな）",
-  "en": ""
+  "en": "(Let outsiders into Garden?\n I can't decide that alone)"
  },
  {
   "id": 38,
   "ja": "ドープ駅長\n「君たちに決定権がないのなら\n　相談してきたまえ」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"If you don't have the authority,\n go consult with someone\""
  },
  {
   "id": 39,
   "ja": "{03:34}\n「あの……どうしてそんなに\n　追い出したがるんですか？」",
-  "en": ""
+  "en": "{03:34}\n\"Um... why are you so eager\n to kick us out?\""
  },
  {
   "id": 40,
   "ja": "ゼル\n「どうしてそんなに\n　追い出したがるんだよ！」",
-  "en": ""
+  "en": "Zell\n\"Why're you so eager\n to kick us out!\""
  },
  {
   "id": 41,
   "ja": "アーヴァイン\n「気に入らないな～。\n　そんなに迷惑か？」",
-  "en": ""
+  "en": "Irvine\n\"I don't like this~\n Are we that much of a bother?\""
  },
  {
   "id": 42,
   "ja": "キスティス\n「私たち、かなり嫌われている\n　みたいですね」",
-  "en": ""
+  "en": "Quistis\n\"It seems we're quite\n disliked here\""
  },
  {
   "id": 43,
   "ja": "（なにか事情があるんだろ？\n　どうでもいいじゃないか）",
-  "en": ""
+  "en": "(They must have their reasons, right?\n Who cares)"
  },
  {
   "id": 44,
   "ja": "ドープ駅長\n「君たちは武装集団だ。\n　暴力による解決が基本だろう？」{01}「我々の主義には合わないのだ」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"You are an armed group.\n Your basic solution is violence, isn't it?\"{01}\"That doesn't fit our principles\""
  },
  {
   "id": 45,
   "ja": "フロー駅長\n「私たちは信じているの。\n　話し合いで解決できないことはないってね」{01}「お互いに理解し合えれば\n　戦いなんて必要ないでしょう？」",
-  "en": ""
+  "en": "Stationmaster Flo\n\"We believe\n nothing can't be solved by talking\"{01}\"If we understand each other,\n there's no need to fight, is there?\""
  },
  {
   "id": 46,
   "ja": "（……まったく正しい。\n　眠くなるくらい正しい）",
-  "en": ""
+  "en": "(...Perfectly right.\n So right it puts me to sleep)"
  },
  {
   "id": 47,
   "ja": "ドープ駅長\n「暴力は暴力を呼ぶ」{01}「だから君たちには\n　ここにいて欲しくないのだ」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"Violence breeds violence\"{01}\"That's why we don't\n want you here\""
  },
  {
   "id": 48,
   "ja": "{03:30}\n「ガーデンに戻るぞ」",
-  "en": ""
+  "en": "{03:30}\n\"We're going back to Garden\""
  },
  {
   "id": 49,
   "ja": "ドープ駅長\n「……」",
-  "en": ""
+  "en": "Stationmaster Dobe\n\"...\""
  },
  {
   "id": 50,
   "ja": "フロー駅長\n「……」",
-  "en": ""
+  "en": "Stationmaster Flo\n\"...\""
  }
 ]

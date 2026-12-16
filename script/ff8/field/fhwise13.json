@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "曲{04:20}",
-  "en": ""
+  "en": "Song{04:20}"
  },
  {
   "id": 1,
   "ja": "{05:27}でアングル変更",
-  "en": ""
+  "en": "{05:27} to change angle"
  },
  {
   "id": 2,
@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "セルフィ\n「{03:30}！」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}!\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「ガーデンの若き指導者{03:30}の\n　前途を祝してセルフィが贈ります！」",
-  "en": ""
+  "en": "Selphie\n\"Selphie presents this to wish Garden's young\n leader {03:30} well on the road ahead!\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「{03:34}もがんばれ～！」",
-  "en": ""
+  "en": "Selphie\n\"Go for it, {03:34}~!\""
  },
  {
   "id": 6,
@@ -37,6 +37,6 @@
  {
   "id": 7,
   "ja": "セルフィ\n「では！『セルフィバンド』の\n　素敵な演奏で～す！」",
-  "en": ""
+  "en": "Selphie\n\"And now! The 'Selphie Band'\n and their lovely performa~nce!\""
  }
 ]
