@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "{03:30}\n「{03:34}！！\n　なぜ、来たんだ！」",
-  "en": "{03:30}\n\"{03:34}!!\n Why did you come!\""
+  "en": "{03:30}\n\"{03:34}!!\n Why did you come!?\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「だって……\n　いつも、{03:30}のそばに……」",
-  "en": "{03:34}\n\"Because...\n I'm always by {03:30}'s side...\""
+  "en": "{03:34}\n\"Because...\n I'll always be by {03:30}'s side...\""
  },
  {
   "id": 6,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:34}\n「もう気がすんだでしょ！」",
-  "en": "{03:34}\n\"Haven't you had enough already!\""
+  "en": "{03:34}\n\"Haven't you had enough already!?\""
  },
  {
   "id": 14,

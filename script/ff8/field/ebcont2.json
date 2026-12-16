@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "風神\n「でもね！\n　サイファー、あんた、操られてるだけだ」{01}「もう、自分の夢もなんも無くして\n　へんなものの言いなりになってるだけだ」",
-  "en": "Fujin\n\"But!\n Seifer, you're just being manipulated.\"{01}\"You've lost your dream and everything,\n you're just doing what some weird thing says.\""
+  "en": "Fujin\n\"But!\n Seifer, you're just being manipulated.\"{01}\"You've lost your dream, everything...\n You're just doing what some weird thing says.\""
  },
  {
   "id": 8,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "風神\n「くやしいよ……。\n　{03:30}に頼るしかないなんて……」",
-  "en": "Fujin\n\"It's so frustrating...\n That we can only rely on {03:30}...\""
+  "en": "Fujin\n\"It's so frustrating...\n Having to rely on {03:30}...\""
  },
  {
   "id": 10,
   "ja": "風神\n「サイファー！\n　まだ続けるの？」",
-  "en": "Fujin\n\"Seifer!\n Are you still going on with this?\""
+  "en": "Fujin\n\"Seifer!\n Are you still going to keep this up?\""
  },
  {
   "id": 11,
