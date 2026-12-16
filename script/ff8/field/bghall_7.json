@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「はい、質問！！」{01}「どう使うの～？」",
-  "en": "\"Yes, question!!\"{01}\"How do you use it~?\""
+  "en": "\"Ooh, question!!\"{01}\"How do you use it~?\""
  },
  {
   "id": 4,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "{03:30}\n「次は西ブロック。\n　ここには、校庭がある」{01}「今は、確か何かのイベントを……」",
-  "en": "{03:30}\n\"Next, the west block.\n The schoolyard's here.\"{01}\"Right now, I think some event...\""
+  "en": "{03:30}\n\"Next, the west block.\n The schoolyard's here.\"{01}\"Right now, I think there's some event...\""
  },
  {
   "id": 20,
   "ja": "「はい、はい、は～～い\n　知ってる、知ってる～」{01}「学園祭だよ\n　わたし実行委員になるつもり～」{01}「よかったら\n　一緒にやろうよ」",
-  "en": "\"Yes, yes, ye~~s,\n I know, I know~\"{01}\"It's the Garden Festival.\n I'm gonna be on the committee~\"{01}\"If you want,\n let's do it together.\""
+  "en": "\"Yes, yes, ye~~s,\n I know, I know~\"{01}\"It's the Garden Festival.\n I'm gonna be on the committee~\"{01}\"If you'd like,\n why don't we do it together?\""
  },
  {
   "id": 21,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「うっ…、気をつける」",
-  "en": "\"Ugh..., I'll be careful.\""
+  "en": "\"Eek... I'll be careful.\""
  },
  {
   "id": 26,
@@ -162,6 +162,6 @@
  {
   "id": 32,
   "ja": "{03:30}\n「もう、質問はないな\n　大体わかっただろ」",
-  "en": "{03:30}\n\"No more questions, then.\n You get the gist.\""
+  "en": "{03:30}\n\"No more questions, right?\n You've got the general idea.\""
  }
 ]

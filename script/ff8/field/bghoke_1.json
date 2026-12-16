@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "カドワキ先生\n「さぁね、シュウなら\n　知ってるんじゃないのかい？」{01}「と、言っても、そのシュウも\n　何処にいるかわからないけどね」",
-  "en": "Dr. Kadowaki\n\"Who knows. Wouldn't Xu\n know, maybe?\"{01}\"Mind you, nobody knows\n where Xu is either.\""
+  "en": "Dr. Kadowaki\n\"Who knows. Maybe Xu\n would know?\"{01}\"Mind you, nobody knows\n where Xu is either.\""
  },
  {
   "id": 10,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "シド学園長\n「ええ。\n　もう、じゅうぶん泣かせてもらいました」",
-  "en": "Headmaster Cid\n\"Yes.\n You've let me cry quite enough.\""
+  "en": "Headmaster Cid\n\"Yes.\n I've had a good long cry, thank you.\""
  },
  {
   "id": 23,
@@ -157,42 +157,42 @@
  {
   "id": 31,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:22}のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:22} rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the {0E:22} rules\n and play.\""
  },
  {
   "id": 32,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:20}のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:20} rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the {0E:20} rules\n and play.\""
  },
  {
   "id": 33,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:25}のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:25} rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the {0E:25} rules\n and play.\""
  },
  {
   "id": 34,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:26}のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:26} rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the {0E:26} rules\n and play.\""
  },
  {
   "id": 35,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:23}のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:23} rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the {0E:23} rules\n and play.\""
  },
  {
   "id": 36,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「Ｆ．Ｈ．のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the F.H. rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the F.H. rules\n and play.\""
  },
  {
   "id": 37,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「宇宙のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the Space rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the Space rules\n and play.\""
  },
  {
   "id": 38,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:21}のルールとまぜて\n　やりましょうか」",
-  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:21} rules.\""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Then let's mix in the {0E:21} rules\n and play.\""
  },
  {
   "id": 39,
@@ -322,7 +322,7 @@
  {
   "id": 64,
   "ja": "カドワキ先生\n「おや、{03:30}」{01}「めずらしいね、おまえさんが\n　女子と歩いてるなんて。\n　彼女かい？」",
-  "en": "Dr. Kadowaki\n\"Oh my, {03:30}.\"{01}\"That's rare, you out walking\n with a girl.\n Is she your girlfriend?\""
+  "en": "Dr. Kadowaki\n\"Oh my, {03:30}.\"{01}\"Now that's rare, you walking\n around with a girl.\n Is she your girlfriend?\""
  },
  {
   "id": 65,
@@ -392,7 +392,7 @@
  {
   "id": 78,
   "ja": "{03:34}\n「こういう時は、嘘でも\n　『そうだ』くらい言えないかなぁ」",
-  "en": "{03:34}\n\"At times like this, can't you\n at least say \"she is,\" even as a lie?\""
+  "en": "{03:34}\n\"At times like this, can't you\n at least say 'she is,' even as a lie?\""
  },
  {
   "id": 79,

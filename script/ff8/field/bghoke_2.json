@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "カドワキ先生\n「そりゃ、仕方ないでしょうねえ」",
-  "en": "Dr. Kadowaki\n\"Well, that can't be helped, can it.\""
+  "en": "Dr. Kadowaki\n\"Well, that's only to be expected.\""
  },
  {
   "id": 7,
   "ja": "カドワキ先生\n「ん、目つきもしっかりしてきたね」{01}「もう、大丈夫そうだ。\n　自分の名前、言ってみな？」",
-  "en": "Dr. Kadowaki\n\"Mm, your eyes are steadier now, too.\"{01}\"Looks like you'll be fine now.\n Try telling me your name?\""
+  "en": "Dr. Kadowaki\n\"Mm, your eyes are steadier now, too.\"{01}\"Looks like you'll be fine now.\n Can you tell me your name?\""
  },
  {
   "id": 8,
@@ -47,12 +47,12 @@
  {
   "id": 9,
   "ja": "カドワキ先生\n「キスティス先生だね。\n　連絡するから、ちょっと待ってなさい」",
-  "en": "Dr. Kadowaki\n\"Instructor Quistis, isn't it.\n I'll call her, so wait a little.\""
+  "en": "Dr. Kadowaki\n\"It's Instructor Quistis, right?\n I'll call her, so wait a moment.\""
  },
  {
   "id": 10,
   "ja": "カドワキ先生\n「キスティス？\n　あんたの生徒、引き取りに来てよ」{01}「…………はいはい」{01}「うん、ケガは大丈夫だね。\n　まあ、跡が残るだろうけど」{01}「…………そうそう。\n　じゃ、早く来ておくれ」",
-  "en": "Dr. Kadowaki\n\"Quistis?\n Come pick up your student.\"{01}\"......Yes, yes.\"{01}\"Mm, the wound is fine.\n Well, it'll probably leave a scar.\"{01}\"......Right, right.\n Well, hurry over, would you.\""
+  "en": "Dr. Kadowaki\n\"Quistis?\n Come pick up your student.\"{01}\"......Yes, yes.\"{01}\"Mm, the wound is fine.\n Well, it'll probably leave a scar.\"{01}\"......Right, right.\n Well, hurry on over.\""
  },
  {
   "id": 11,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "カドワキ先生\n「カッコつけたい年頃なんだねえ。\n　まあ、ほどほどにしておきな」",
-  "en": "Dr. Kadowaki\n\"You're at the age to act cool, huh.\n Well, don't overdo it.\""
+  "en": "Dr. Kadowaki\n\"You're at the age for looking cool, huh.\n Well, don't overdo it.\""
  },
  {
   "id": 16,
   "ja": "カドワキ先生\n「キスティス先生が来るまで寝てなよ」",
-  "en": "Dr. Kadowaki\n\"Sleep till Instructor Quistis comes.\""
+  "en": "Dr. Kadowaki\n\"Get some rest till Instructor Quistis comes.\""
  },
  {
   "id": 17,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "{03:30}\n「俺には何もできないのか！」",
-  "en": "{03:30}\n\"Is there nothing I can do!\""
+  "en": "{03:30}\n\"Is there nothing I can do!?\""
  },
  {
   "id": 26,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "（エルオーネ、答えてくれないのか……）\n　（白いＳｅｅＤの船に乗ってるんだったな……）{01}（白いＳｅｅＤ……、イデアのＳｅｅＤ……\n　イデアのＳｅｅＤ？）",
-  "en": "(Ellone, won't you answer me...)\n (Right, she's on the White SeeD ship...){01}(White SeeD..., Edea's SeeD...\n Edea's SeeD?)"
+  "en": "(Ellone, won't you answer me...)\n (Right, she's on the White SeeD ship...){01}(White SeeD... Edea's SeeD...\n Edea's SeeD?)"
  },
  {
   "id": 38,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "シド学園長\n「……ＳｅｅＤはＳｅｅＤ。\n　{0E:22}・ガーデンが誇る傭兵」",
-  "en": "Headmaster Cid\n\"...SeeD is SeeD.\n The mercenaries of {0E:22} Garden's pride.\""
+  "en": "Headmaster Cid\n\"...SeeD is SeeD.\n The mercenaries that are {0E:22} Garden's pride.\""
  },
  {
   "id": 48,
