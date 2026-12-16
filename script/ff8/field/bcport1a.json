@@ -2,492 +2,492 @@
  {
   "id": 0,
   "ja": "ガーデン生徒\n「よぉ、{03:30}\n　おまえも買い出し班か？」",
-  "en": ""
+  "en": "Garden Student\n\"Yo, {03:30}.\n You on the shopping crew too?\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「こんなところで……\n　いいのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Hanging out here...\n is that OK?\""
  },
  {
   "id": 2,
   "ja": "ガーデン生徒\n「たまにはサボらないとなぁ。\n　心の洗濯ってやつさ」",
-  "en": ""
+  "en": "Garden Student\n\"Gotta slack off once in a while.\n Laundry for the soul, y'know\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「まったく、若者のくせに\n　くたびれたセリフねぇ」",
-  "en": ""
+  "en": "Quistis\n\"Honestly, what a worn-out\n thing for a young man to say\""
  },
  {
   "id": 4,
   "ja": "「今回だけは大目に見てあげるわ」",
-  "en": ""
+  "en": "\"I'll let it slide, just this once\""
  },
  {
   "id": 5,
   "ja": "ガーデン生徒\n「先生も、俺と一緒に\n　海でも見ねぇ？」",
-  "en": ""
+  "en": "Garden Student\n\"Instructor, wanna look at\n the ocean with me?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「そうねぇ……\n　考えておくことにするわ」",
-  "en": ""
+  "en": "Quistis\n\"Let's see...\n I'll think about it\""
  },
  {
   "id": 7,
   "ja": "ガーデン生徒\n「次の授業の先生って\n　誰だっけ？」",
-  "en": ""
+  "en": "Garden Student\n\"Who's the teacher\n for next class again?\""
  },
  {
   "id": 8,
   "ja": "「くっそー！\n　もー、頭来たぜ！」",
-  "en": ""
+  "en": "\"Dammit!\n That's it, I'm ticked!\""
  },
  {
   "id": 9,
   "ja": "「あいつとは、けっこう長いけど\n　わかりあえない事ってのが\n　やっぱり、あんだよな」",
-  "en": ""
+  "en": "\"Me and him go back a ways,\n but there are things we just\n can't see eye to eye on, man\""
  },
  {
   "id": 10,
   "ja": "「こうなると\n　音楽性の違いだからな、\n　音楽性の」",
-  "en": ""
+  "en": "\"At this point, it's\n musical differences,\n musical\""
  },
  {
   "id": 11,
   "ja": "「どうしよっかなぁ……\n　仲間探しって、大変だなぁ……」",
-  "en": ""
+  "en": "\"What should I do...\n Finding bandmates is tough...\""
  },
  {
   "id": 12,
   "ja": "「俺だって、ヤツの力になりたいよ。\n　学園祭のバンドなんて\n　面白そうじゃないか」",
-  "en": ""
+  "en": "\"I want to help him out too.\n A band at the Garden Festival\n sounds fun, right?\""
  },
  {
   "id": 13,
   "ja": "「でも、俺じゃなくて\n　もっとカッコいいヤツを\n　紹介しろって言うんだよ」",
-  "en": ""
+  "en": "\"But he says instead of me,\n introduce him to someone\n cooler\""
  },
  {
   "id": 14,
   "ja": "「俺の、魂をゆるがすプレイじゃ\n　満足できないのかよー！」",
-  "en": ""
+  "en": "\"My soul-shaking playing\n isn't good enough for him!?\""
  },
  {
   "id": 15,
   "ja": "「はぁ……。\n　それはそれで、\n　まぁ、いいや」",
-  "en": ""
+  "en": "\"Sigh...\n That's that,\n whatever\""
  },
  {
   "id": 16,
   "ja": "「それより\n　気になることがあるんだ」",
-  "en": ""
+  "en": "\"More importantly,\n something's bugging me\""
  },
  {
   "id": 17,
   "ja": "「あいつって\n　なんか楽器\n　出来たんだっけ？」",
-  "en": ""
+  "en": "\"Can he\n even play\n an instrument?\""
  },
  {
   "id": 18,
   "ja": "「……あいつが歌う？\n　そりゃないだろ？」",
-  "en": ""
+  "en": "\"...He'd sing?\n No way, right?\""
  },
  {
   "id": 19,
   "ja": "「ふつう、犬は鼻がきくって言うけど\n　うちの子は全然ダメ」",
-  "en": ""
+  "en": "\"They say dogs have a good nose,\n but ours is hopeless\""
  },
  {
   "id": 20,
   "ja": "「だから、軍用犬を失格になっちゃって\n　うちの家が引き取ることになったの」",
-  "en": ""
+  "en": "\"So it flunked out as a military dog,\n and our family ended up taking it in\""
  },
  {
   "id": 21,
   "ja": "「ふぅ～。{09:50}\n　もともと軍用犬だから、足も速いし\n　散歩は大変～」",
-  "en": ""
+  "en": "\"Phew~.{09:50}\n It was a military dog, so it's fast,\n and walking it is hard work~\""
  },
  {
   "id": 22,
   "ja": "「……よしよし」",
-  "en": ""
+  "en": "\"...Good boy\""
  },
  {
   "id": 23,
   "ja": "「散歩係は\n　妹と、一日交代よ」",
-  "en": ""
+  "en": "\"My little sister and I\n take turns walking it, day by day\""
  },
  {
   "id": 24,
   "ja": "「でも、このごろ\n　うちの妹ったら\n　散歩をサボってばっかり」",
-  "en": ""
+  "en": "\"But lately,\n my sister\n keeps skipping her walks\""
  },
  {
   "id": 25,
   "ja": "「今日も、いつの間にか遊びに行っちゃって\n　どこにもいないんだから」",
-  "en": ""
+  "en": "\"Today she ran off to play before I knew it,\n and she's nowhere to be found\""
  },
  {
   "id": 26,
   "ja": "「今に、うちの妹\n　この子に忘れられて\n　しまうんじゃないかしら？」",
-  "en": ""
+  "en": "\"Before long, this dog\n is going to forget\n all about my sister\""
  },
  {
   "id": 27,
   "ja": "「明日の散歩は、妹に\n　やらせなくっちゃ」",
-  "en": ""
+  "en": "\"Tomorrow's walk, I'm making\n my sister do it\""
  },
  {
   "id": 28,
   "ja": "「今日も、私が\n　散歩係になっちゃった」",
-  "en": ""
+  "en": "\"I ended up on walking\n duty again today\""
  },
  {
   "id": 29,
   "ja": "「聞きました？　奥さん」",
-  "en": ""
+  "en": "\"Have you heard, dear?\""
  },
  {
   "id": 30,
   "ja": "「ディン奥さんの息子さん、\n　今度、ＳｅｅＤに挑戦するんですって」",
-  "en": ""
+  "en": "\"Mrs. Din's son is going\n to try for SeeD this time\""
  },
  {
   "id": 31,
   "ja": "「まぁ、あの暴れん坊が\n　あの大変な難関に？」",
-  "en": ""
+  "en": "\"My, that rascal,\n at that brutal hurdle?\""
  },
  {
   "id": 32,
   "ja": "「大丈夫なのかしら……？\n　ディンさんは、知ってらっしゃるのかしら？」",
-  "en": ""
+  "en": "\"Will he be all right...?\n I wonder if Mrs. Din knows?\""
  },
  {
   "id": 33,
   "ja": "「うちの息子が言うには\n　ゼルの合格率は５０％そこそこ\n　だそうですわよ」",
-  "en": ""
+  "en": "\"According to my son,\n Zell's chance of passing is\n barely 50%\""
  },
  {
   "id": 34,
   "ja": "「テストは、あれでしょう？\n　力だけじゃないんでしょう？」",
-  "en": ""
+  "en": "\"The test is, you know?\n It's not just about strength, is it?\""
  },
  {
   "id": 35,
   "ja": "「そうそう！\n　チームワークが求められる\n　そうですもの」",
-  "en": ""
+  "en": "\"Right, right!\n They say teamwork\n is required\""
  },
  {
   "id": 36,
   "ja": "「それに\n　冷静な分析力と\n　完璧な集中力と\n　正しい判断力！」",
-  "en": ""
+  "en": "\"And\n cool analysis,\n perfect concentration,\n and sound judgment!\""
  },
  {
   "id": 37,
   "ja": "「はぁ～、\n　大丈夫かしらねぇ」",
-  "en": ""
+  "en": "\"Haaah~,\n I wonder if he'll be all right\""
  },
  {
   "id": 38,
   "ja": "「ディン奥さんは放任主義だから\n　きっと何も言わないだろうけど」",
-  "en": ""
+  "en": "\"Mrs. Din lets him do as he pleases,\n so she surely won't say anything, but\""
  },
  {
   "id": 39,
   "ja": "「かわりに、私たちが心配しちゃうわ。\n　ディン奥さんの心配の種を\n　取り除いてあげたいじゃない？」",
-  "en": ""
+  "en": "\"So we worry in her place.\n Wouldn't we like to rid Mrs. Din\n of her source of worry?\""
  },
  {
   "id": 40,
   "ja": "「聞きました？　奥さん」",
-  "en": ""
+  "en": "\"Have you heard, dear?\""
  },
  {
   "id": 41,
   "ja": "「ディン奥さんの息子さん、\n　なんとＳｅｅＤに合格したんですって」",
-  "en": ""
+  "en": "\"Mrs. Din's son, believe it or not,\n passed the SeeD exam\""
  },
  {
   "id": 42,
   "ja": "「まぁ、あの暴れん坊が\n　あの大変な難関に！？」",
-  "en": ""
+  "en": "\"My, that rascal,\n through that brutal hurdle!?\""
  },
  {
   "id": 43,
   "ja": "「大丈夫なのかしら……？\n　ディンさんは、知ってらっしゃるのかしら？」",
-  "en": ""
+  "en": "\"Will he be all right...?\n I wonder if Mrs. Din knows?\""
  },
  {
   "id": 44,
   "ja": "「うちの息子が言うには\n　ゼルが合格するほうに賭けると\n　５倍には、なったそうですわよ」",
-  "en": ""
+  "en": "\"According to my son, anyone who bet\n on Zell passing got\n five times their money back\""
  },
  {
   "id": 45,
   "ja": "「テストは、あれでしょう？\n　力だけじゃなかったんでしょう？」",
-  "en": ""
+  "en": "\"The test was, you know?\n It wasn't just about strength, was it?\""
  },
  {
   "id": 46,
   "ja": "「そうそう！\n　チームのメンバーが良かった\n　そうですわ」",
-  "en": ""
+  "en": "\"Right, right!\n They say he had\n good team members\""
  },
  {
   "id": 47,
   "ja": "「でも、これからが大変ですわね。\n　冷静な分析力と\n　完璧な集中力と\n　正しい判断力……」",
-  "en": ""
+  "en": "\"But the hard part starts now.\n Cool analysis,\n perfect concentration,\n and sound judgment...\""
  },
  {
   "id": 48,
   "ja": "「はぁ～\n　大丈夫かしらねぇ」",
-  "en": ""
+  "en": "\"Haaah~,\n I wonder if he'll be all right\""
  },
  {
   "id": 49,
   "ja": "「ディン奥さんは放任主義だから\n　きっと何も言わないだろうけど」",
-  "en": ""
+  "en": "\"Mrs. Din lets him do as he pleases,\n so she surely won't say anything, but\""
  },
  {
   "id": 50,
   "ja": "「かわりに、私たちが心配しちゃうわ。\n　誰かに迷惑、かけなければいいけれど」",
-  "en": ""
+  "en": "\"So we worry in her place.\n I just hope he doesn't cause anyone trouble\""
  },
  {
   "id": 51,
   "ja": "チビ暴れん坊\n「げげっ！」",
-  "en": ""
+  "en": "Little Rascal\n\"Yikes!\""
  },
  {
   "id": 52,
   "ja": "「オイラを追いつめるたぁ\n　なかなかやるな！」",
-  "en": ""
+  "en": "\"Cornerin' me,\n not bad!\""
  },
  {
   "id": 53,
   "ja": "「だが、オイラは\n　ここで捕まるわけには\n　いかないのだー」",
-  "en": ""
+  "en": "\"But I\n can't get caught\n here!\""
  },
  {
   "id": 54,
   "ja": "「……って、　ゼル兄貴！」",
-  "en": ""
+  "en": "\"...Wait, big bro Zell!\""
  },
  {
   "id": 55,
   "ja": "ゼル\n「まーた、なんかやらかしたなぁ？\n　誰に追われてるんだ？」",
-  "en": ""
+  "en": "Zell\n\"Pulled somethin' again, huh?\n Who's chasin' you?\""
  },
  {
   "id": 56,
   "ja": "チビ暴れん坊\n「オイラ、助けてあげてるんだよ。\n　このままじゃ、あいつら死んじゃうもの」",
-  "en": ""
+  "en": "Little Rascal\n\"I'm savin' them.\n At this rate, they're gonna die\""
  },
  {
   "id": 57,
   "ja": "{12}\n「死んじゃう……？」",
-  "en": ""
+  "en": "{12}\n\"Die...?\""
  },
  {
   "id": 58,
   "ja": "ゼル\n「あいつら……？」",
-  "en": ""
+  "en": "Zell\n\"Them...?\""
  },
  {
   "id": 59,
   "ja": "チビ暴れん坊\n「オイラには使命があるのだぜ！\n　あいつらを助けて\n　海に返してやるのだ！」",
-  "en": ""
+  "en": "Little Rascal\n\"I got a mission!\n I'm gonna save 'em\n and put 'em back in the sea!\""
  },
  {
   "id": 60,
   "ja": "ゼル\n「あ、おい！\n　……」",
-  "en": ""
+  "en": "Zell\n\"Ah, hey!\n ...\""
  },
  {
   "id": 61,
   "ja": "「なんなんだ？」",
-  "en": ""
+  "en": "\"What's with him?\""
  },
  {
   "id": 62,
   "ja": "「オイラには\n　オイラの帰りを待っている\n　何匹もの子どもたちが……」",
-  "en": ""
+  "en": "\"I've got\n lots of little ones\n waitin' for me to come back...\""
  },
  {
   "id": 63,
   "ja": "{03:30}\n「何匹……？」",
-  "en": ""
+  "en": "{03:30}\n\"Little ones...?\""
  },
  {
   "id": 64,
   "ja": "チビ暴れん坊\n「！」",
-  "en": ""
+  "en": "Little Rascal\n\"!\""
  },
  {
   "id": 65,
   "ja": "「おっと！　つい、ヒミツを\n　言っちゃうとこだったぜー」",
-  "en": ""
+  "en": "\"Whoops! I almost\n let the secret slip\""
  },
  {
   "id": 66,
   "ja": "「なかなかやるな、兄ちゃん。\n　だが、オイラの方が\n　一枚うわてだったってワケだ」",
-  "en": ""
+  "en": "\"Not bad, mister.\n But I was\n one step ahead of you\""
  },
  {
   "id": 67,
   "ja": "チビ暴れん坊のママ\n「そして、私の方が\n　もう一枚うわてなわけね」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"And I'm\n one step ahead of you\""
  },
  {
   "id": 68,
   "ja": "チビ暴れん坊\n「ゲゲゲ！」",
-  "en": ""
+  "en": "Little Rascal\n\"Yiiikes!\""
  },
  {
   "id": 69,
   "ja": "チビ暴れん坊のママ\n「さぁ、白状しなさい！\n　いったい、どこに隠したの！？」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"Now, confess!\n Where on earth did you hide them!?\""
  },
  {
   "id": 70,
   "ja": "チビ暴れん坊\n「～～～～～」",
-  "en": ""
+  "en": "Little Rascal\n\"~~~~~\""
  },
  {
   "id": 71,
   "ja": "チビ暴れん坊のママ\n「あっ！」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"Ah!\""
  },
  {
   "id": 72,
   "ja": "「待ちなさい！」",
-  "en": ""
+  "en": "\"Get back here!\""
  },
  {
   "id": 73,
   "ja": "チビ暴れん坊のママ\n「夕ごはんは、抜きになるのよ！\n　それでもいいの！？」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"You'll go without dinner!\n Is that what you want!?\""
  },
  {
   "id": 74,
   "ja": "チビ暴れん坊のママ\n「あの子、夕飯用のカニを　持ち出しちゃったのよ！」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"That kid ran off with the crabs for dinner!\""
  },
  {
   "id": 75,
   "ja": "「今日はお父さんが帰ってくるからって\n　フンパツしたのに……」",
-  "en": ""
+  "en": "\"I splurged because his father\n is coming home today...\""
  },
  {
   "id": 76,
   "ja": "ガーデン生徒\n「よぉ、{03:30}\n　元気でやってたか？」",
-  "en": ""
+  "en": "Garden Student\n\"Yo, {03:30}.\n Doin' all right?\""
  },
  {
   "id": 77,
   "ja": "{03:30}\n「こんなところで\n　なにしてんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What are you\n doing here?\""
  },
  {
   "id": 78,
   "ja": "ガーデン生徒\n「ここでサボってたら、いつのまにか\n　ガーデンがなくなっちゃってさ……」",
-  "en": ""
+  "en": "Garden Student\n\"I was slacking off here, and before I knew it,\n Garden was gone...\""
  },
  {
   "id": 79,
   "ja": "ガーデン生徒\n「仕方ないから、自分で自分に\n　長期休暇を与えることにしちゃったよ」",
-  "en": ""
+  "en": "Garden Student\n\"No choice, so I went and gave\n myself a long vacation\""
  },
  {
   "id": 80,
   "ja": "「え？　カードしたいの？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Huh? You wanna play cards?\"\nYes\nNo"
  },
  {
   "id": 81,
   "ja": "「カードくらいなら、つきあってあげるよ」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Cards, sure, I'll keep you company\"\nYes\nNo"
  },
  {
   "id": 82,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことバラムのルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 83,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことバラムのルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Balamb rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 84,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことガルバディアのルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 85,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことトラビアのルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 86,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことセントラのルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 87,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことドールのルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 88,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 89,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　ここと宇宙のルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 90,
   "ja": "「おまえって、このエリアにはないルールを\n　知っているんだってな\n　こことエスタのルールをまぜて\n　ゲームをやろうぜ」",
-  "en": ""
+  "en": "\"Heard you know rules\n we don't have in this area.\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 91,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことバラムのルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Balamb rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 92,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことトラビアのルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Trabia rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 93,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことセントラのルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Centra rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 94,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことドールのルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Dollet rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 95,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the F.H. rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 96,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　ここと宇宙のルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Space rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 97,
   "ja": "「このエリアにはないルールを\n　知っているって本当なの？\n　こことエスタのルールをまぜて\n　ゲームをやろうね？　ね？」",
-  "en": ""
+  "en": "\"Is it true you know rules\n not found in this area?\n Let's mix in the Esta rules with ours\n and play, OK? OK?\""
  },
  {
   "id": 98,
