@@ -2,51 +2,51 @@
  {
   "id": 0,
   "ja": "『自爆装置作動。\n　１０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": ""
+  "en": "\"Self-destruct device activated.\n The base will explode in 10 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 1,
   "ja": "『自爆装置作動。\n　２０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": ""
+  "en": "\"Self-destruct device activated.\n The base will explode in 20 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 2,
   "ja": "『自爆装置作動。\n　３０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": ""
+  "en": "\"Self-destruct device activated.\n The base will explode in 30 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 3,
   "ja": "『自爆装置作動。\n　４０分後に基地を爆破する』{01}『全員すみやかに基地外へ脱出せよ。\n　繰り返す……』",
-  "en": ""
+  "en": "\"Self-destruct device activated.\n The base will explode in 40 minutes\"{01}\"All personnel evacuate the base immediately.\n Repeat...\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「あ、基地の自爆装置、\n　これだよ～！」",
-  "en": ""
+  "en": "Selphie\n\"Oh, the base's self-destruct device,\n here it is~!\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「え～っと～…\n　こうやって……」",
-  "en": ""
+  "en": "Selphie\n\"Umm~...\n like this...\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「あれ？\n　時間決めないとダメなの～？」\n　１０分\n　２０分\n　３０分\n　４０分",
-  "en": ""
+  "en": "Selphie\n\"Huh?\n I gotta set the time~?\"\n  10 minutes\n  20 minutes\n  30 minutes\n  40 minutes"
  },
  {
   "id": 7,
   "ja": "セルフィ\n「よ～しっ！\n　早くここから逃げよう！」",
-  "en": ""
+  "en": "Selphie\n\"All ri~ght!\n Let's get outta here, quick!\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「『この扉は基地爆破の\n　　２０分前まで開きません』\n　だって～？」",
-  "en": ""
+  "en": "Selphie\n\"'This door will not open until\n   20 minutes before the base explodes'\n it says~?\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「急いでもどろう！」",
-  "en": ""
+  "en": "Selphie\n\"Let's hurry back!\""
  }
 ]
