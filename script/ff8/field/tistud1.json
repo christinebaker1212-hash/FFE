@@ -2,107 +2,107 @@
  {
   "id": 0,
   "ja": "キスティス\n「彼の身柄を拘束します！」",
-  "en": ""
+  "en": "Quistis\n\"Take him into custody!\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「なにしてるんだ、あんた」",
-  "en": ""
+  "en": "{03:30}\n\"What are you doing\""
  },
  {
   "id": 2,
   "ja": "サイファー\n「見りゃわかるだろうが！\n　さあ、こいつをどうする計画なんだ？」",
-  "en": ""
+  "en": "Seifer\n\"Can't you see!\n So, what's the plan for this guy?\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「……計画？」",
-  "en": ""
+  "en": "{03:30}\n\"...Plan?\""
  },
  {
   "id": 4,
   "ja": "（そうか……{09:60}{03:34}と知り合いだったな。\n　だから来たのか？）",
-  "en": ""
+  "en": "(Right...{09:60} he knew {03:34}.\n Is that why he came?)"
  },
  {
   "id": 5,
   "ja": "ゼル\n「わかったぜ！！」",
-  "en": ""
+  "en": "Zell\n\"I get it!!\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「おまえは{03:34}の」",
-  "en": ""
+  "en": "Zell\n\"You're {03:34}'s\""
  },
  {
   "id": 7,
   "ja": "サイファー\n「チキン野郎！\n　喋るんじゃねえ！」",
-  "en": ""
+  "en": "Seifer\n\"Chicken boy!\n Shut your mouth!\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「彼は懲罰室を脱走したの。\n　何人にも怪我を負わせてね」",
-  "en": ""
+  "en": "Quistis\n\"He escaped from the disciplinary room.\n Injuring several people along the way\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「この{09:60}大バカ野郎！」",
-  "en": ""
+  "en": "Zell\n\"You{09:60} big idiot!\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n（ゼル、{09:50}頼むから）",
-  "en": ""
+  "en": "{03:30}\n(Zell,{09:50} please)"
  },
  {
   "id": 11,
   "ja": "{03:30}\n「黙ってろ」",
-  "en": ""
+  "en": "{03:30}\n\"Keep quiet\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「先生、わかったぜ！」",
-  "en": ""
+  "en": "Zell\n\"Instructor, I get it!\""
  },
  {
   "id": 13,
   "ja": "「このバカ野郎をガーデンに\n　連れ戻すんだな！」",
-  "en": ""
+  "en": "\"We're takin' this idiot\n back to Garden, right!\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「やめろ！　言うな！」",
-  "en": ""
+  "en": "{03:30}\n\"Stop!  Don't say it!\""
  },
  {
   "id": 15,
   "ja": "デリング大統領\n「なるほど……。\n　君たちはガーデンの連中か」",
-  "en": ""
+  "en": "President Deling\n\"I see...\n So you are Garden people\""
  },
  {
   "id": 16,
   "ja": "デリング大統領\n「私の身に何かあったら\n　{0E:20}軍は総力を挙げて\n　ガーデンを潰しにかかるぞ」",
-  "en": ""
+  "en": "President Deling\n\"If anything happens to me,\n the {0E:20} army will throw all it has\n into crushing Garden\""
  },
  {
   "id": 17,
   "ja": "デリング大統領\n「さあ、離してもらおうか」",
-  "en": ""
+  "en": "President Deling\n\"Now, kindly let me go\""
  },
  {
   "id": 18,
   "ja": "サイファー\n「面倒なことになっちまったぜ」",
-  "en": ""
+  "en": "Seifer\n\"This got messy\""
  },
  {
   "id": 19,
   "ja": "サイファー\n「ん？　誰のせいだあ？」",
-  "en": ""
+  "en": "Seifer\n\"Hm?  Whose fault is that?\""
  },
  {
   "id": 20,
   "ja": "サイファー\n「後始末は任せたぞ！\n　先生と班長さんよ！」",
-  "en": ""
+  "en": "Seifer\n\"I'm leaving the cleanup to you!\n Instructor, Mr. Squad Leader!\""
  },
  {
   "id": 21,
