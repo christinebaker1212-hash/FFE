@@ -2,52 +2,52 @@
  {
   "id": 0,
   "ja": "白いＳｅｅＤ\n「リーダーに、もう一度……\n　話しを聞いてみたらどうだ？」",
-  "en": ""
+  "en": "White SeeD\n\"Why not go talk with\n the leader... one more time?\""
  },
  {
   "id": 1,
   "ja": "白いＳｅｅＤ\n「前は１人で、海を見張ってたけど\n　今は、ゾーンと交代だから、ちょっと楽だぜ」",
-  "en": ""
+  "en": "White SeeD\n\"I used to watch the sea alone, but now\n I take turns with Zone, so it's a bit easier\""
  },
  {
   "id": 2,
   "ja": "ゾーン\n「海をずっと見てるのは\n　結構、退屈しないから、不思議だよな」",
-  "en": ""
+  "en": "Zone\n\"Funny thing is, staring at the sea\n all day doesn't get that boring\""
  },
  {
   "id": 3,
   "ja": "ゾーン\n「船の操縦の仕方も\n　少しは覚えたんだぜ！」{01}「列車の運転は、ずっとレールの上だけど\n　海は、全部が道みたいなもんだから\n　やっぱり、難しいな……」",
-  "en": ""
+  "en": "Zone\n\"I even learned\n a little about steering the ship!\"{01}\"Driving a train, you're always on the rails,\n but at sea everything's kinda like a road,\n so it's pretty hard...\""
  },
  {
   "id": 4,
   "ja": "ゾーン\n「すといっくな生活が続くと……\n　『となりのカノジョ』って本を思い出すんだ……」{01}「あんないい本……\n　なんで売ったんだろうって……\n　はぁ～」{01}「やっぱり、気に入った物は……\n　いくらお金に困っても\n　簡単に売っちゃだめだよな」",
-  "en": ""
+  "en": "Zone\n\"When this stoyick life drags on...\n I think of that book, 'Girl Next Door'...\"{01}\"Such a good book...\n why did I ever sell it...\n sigh~\"{01}\"Really, things you love...\n no matter how strapped for cash you are,\n you shouldn't just sell 'em\""
  },
  {
   "id": 5,
   "ja": "ゾーン\n「例の本……\n　ほんとありがとな！」",
-  "en": ""
+  "en": "Zone\n\"About that book...\n thanks a ton, really!\""
  },
  {
   "id": 6,
   "ja": "ゾーン\n「……あ！！」{01}（『となりのカノジョ』！！\n　なんで、あんたが持ってるんだ！？）",
-  "en": ""
+  "en": "Zone\n\"...Ah!!\"{01}('Girl Next Door'!!\n Why do you have that!?)"
  },
  {
   "id": 7,
   "ja": "ゾーン\n「なぁ……その……それだけどさ……\n　ゆずって……くれないか……？」\nタダであげる\n２５５００ギルで売ってあげる\nあげない",
-  "en": ""
+  "en": "Zone\n\"Hey... um... that thing...\n could you... let me have it...?\"\nGive it for free\nSell it for 25500 Gil\nDon't give it"
  },
  {
   "id": 8,
   "ja": "ゾーン\n「うぉ……ほしかったんだ、これ！\n　さんきゅ～！」",
-  "en": ""
+  "en": "Zone\n\"Whoa... I wanted this so bad!\n Thankyu~!\""
  },
  {
   "id": 9,
   "ja": "ゾーン\n「かわりに、これやるよ！」",
-  "en": ""
+  "en": "Zone\n\"Here, have this in return!\""
  },
  {
   "id": 10,
@@ -57,72 +57,72 @@
  {
   "id": 11,
   "ja": "『シヴァのカード』を手にいれた！",
-  "en": ""
+  "en": "Received \"Shiva Card\"!"
  },
  {
   "id": 12,
   "ja": "ゾーン\n「う……２５５００ギル……\n　……さんきゅ～……」",
-  "en": ""
+  "en": "Zone\n\"Ugh... 25500 Gil...\n ...thankyu~...\""
  },
  {
   "id": 13,
   "ja": "ゾーン\n「ちぇっ……けち……」",
-  "en": ""
+  "en": "Zone\n\"Tch... cheapskate...\""
  },
  {
   "id": 14,
   "ja": "白いＳｅｅＤ\n「きみたちが来る時も、ここから見てるから\n　手でも振ってみてよ……」{01}「多分、見えないけど……\n　手を振るのが船の出迎え\n　……って感じするだろ～？」",
-  "en": ""
+  "en": "White SeeD\n\"I'll be watching from here when you come,\n so try waving or something...\"{01}\"I probably won't see it, but...\n waving feels like how you\n welcome a ship... don't you think~?\""
  },
  {
   "id": 15,
   "ja": "白いＳｅｅＤ\n「きみさ……魚は好きかい？」\n好き\nそうでもない……",
-  "en": ""
+  "en": "White SeeD\n\"Hey you... do you like fish?\"\nI like it\nNot really..."
  },
  {
   "id": 16,
   "ja": "白いＳｅｅＤ\n「じゃぁ、ここに住んでも大丈夫だね。\n　ほとんど毎日魚がメインディ～ッシュだからなぁ」{01}「おかげで、骨だけは、みんな丈夫だけど\n　『肉が食いてぇ～』って、気分の時も……」",
-  "en": ""
+  "en": "White SeeD\n\"Then you'd be fine living here.\n Fish is the main di~sh almost every day\"{01}\"Thanks to that, our bones are all strong,\n but when you're in an 'I want meat~' mood...\""
  },
  {
   "id": 17,
   "ja": "ゾーン\n「今、言ったな……？\n　罰金１０ギル、ヨロシク！」",
-  "en": ""
+  "en": "Zone\n\"You just said it, didn't you...?\n That's a 10 Gil fine, thanks!\""
  },
  {
   "id": 18,
   "ja": "白いＳｅｅＤ\n「はぁ……\n　また言っちゃったよ……」{01}「あんまり僕が『肉』って言うから\n　罰金制度を導入したんだけど……」{01}「こればっかりは、なかなか……\n　しかも１０ギルじゃ……\n　あんまり危機感が……」",
-  "en": ""
+  "en": "White SeeD\n\"Sigh...\n I said it again...\"{01}\"I said 'meat' so much\n they started a fine system, but...\"{01}\"This one's just so hard...\n and at only 10 Gil...\n there's not much sense of danger...\""
  },
  {
   "id": 19,
   "ja": "ゾーン\n「じゃぁ……今日から\n　罰金１００ギル、ヨロシク！」",
-  "en": ""
+  "en": "Zone\n\"Then... starting today\n it's a 100 Gil fine, thanks!\""
  },
  {
   "id": 20,
   "ja": "白いＳｅｅＤ\n「ひえぇぇ……！！」",
-  "en": ""
+  "en": "White SeeD\n\"Eeeek...!!\""
  },
  {
   "id": 21,
   "ja": "白いＳｅｅＤ\n「僕も嫌いじゃないけど\n　本当に求めてやまないのは……」{01}「『に……{09:50}』……っとあぶねぇ～～！\n　その手にはのらないぜ」",
-  "en": ""
+  "en": "White SeeD\n\"I don't mind it, but what\n I really, truly crave is...\"{01}\"'M...{09:50}'... whoa, close one~~!\n I'm not falling for that\""
  },
  {
   "id": 22,
   "ja": "白いＳｅｅＤ\n「じゃぁ、ここには住まないほうが無難だね。\n　ゾーンも最初、魚食えなくて苦労してたんだよ」{01}「フライにすれば食べられるようになったけど\n　なんで、生や煮たのがダメで、フライだといいのか\n　そこらへんの線引きが、僕にはよくわかんないや……」",
-  "en": ""
+  "en": "White SeeD\n\"Then you'd better not live here.\n Zone had a hard time eating fish at first\"{01}\"He got so he could eat it fried,\n but why raw or boiled's no good but fried is,\n I don't really get where he draws that line...\""
  },
  {
   "id": 23,
   "ja": "ゾーン\n「{03:34}！！\n　元気だったか？」",
-  "en": ""
+  "en": "Zone\n\"{03:34}!!\n How've you been?\""
  },
  {
   "id": 24,
   "ja": "ゾーン\n「イテ……イテテテテ\n　急に腹が……」",
-  "en": ""
+  "en": "Zone\n\"Ow... ow-ow-ow-ow\n my stomach all of a sudden...\""
  },
  {
   "id": 25,
