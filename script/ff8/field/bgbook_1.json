@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「なんで、そういうことするの～？\n　私たちに対する挑戦ね」",
-  "en": "\"Why would they do that~?\n It's a challenge to us, is what it is.\""
+  "en": "\"Why would they do that~?\n It's a declaration of war on us.\""
  },
  {
   "id": 5,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "三つ編みの図書委員\n「欲しい本がありましたら\n　図書委員までどうぞ。\n　どうぞ、ご遠慮なく」",
-  "en": "Braided Library Committee Member\n\"If there's a book you'd like,\n please ask the Library Committee.\n Please, don't hesitate.\""
+  "en": "Braided Library Committee Member\n\"If there's a book you'd like,\n please ask the Library Committee.\n Don't be shy.\""
  },
  {
   "id": 22,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "図書委員\n「すっごいよね～。\n　ガーデンが動くって」",
-  "en": "Library Committee Member\n\"Isn't it amaaazing~.\n Garden moving, I mean.\""
+  "en": "Library Committee Member\n\"Isn't it amaaazing~?\n Garden moving and all.\""
  },
  {
   "id": 39,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "「他の街を見るのは面白いんだけど\n　気を付けないと、いつの間にか\n　おいてけぼりって時があるんだもん」",
-  "en": "\"Seeing other towns is fun, but\n if you're not careful, before you know it,\n sometimes you get left behind.\""
+  "en": "\"Seeing other towns is fun, but\n if you're not careful, you can end up\n left behind before you know it.\""
  },
  {
   "id": 43,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "「ゼルにあげたいものがあるからって\n　君のこと探してたよ～。\n　一生懸命だったから、君も探してあげなよ～」",
-  "en": "\"She's been looking for you,\n says she has something to give you~.\n She was so earnest, you go find her too~\""
+  "en": "\"She's been looking for you,\n says she has something to give you~.\n She was trying so hard, go find her~\""
  },
  {
   "id": 47,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "「そんなのダメ～！\n　あの子は他に好きな人いるし\n　あの子のためにも妨害してあげなきゃ！」",
-  "en": "\"That's no good~!\n She likes somebody else,\n we've gotta get in the way, for her sake!\""
+  "en": "\"That's no good~!\n She likes somebody else,\n so we've gotta stop it, for her sake!\""
  },
  {
   "id": 61,
@@ -317,7 +317,7 @@
  {
   "id": 63,
   "ja": "「ここの本、すごい面白いよ。\n　なぜか恋愛小説も充実してるんだよ」",
-  "en": "\"The books here are really interesting.\n Oddly, there's lots of romance novels.\""
+  "en": "\"The books here are really interesting.\n And there are tons of romance novels.\""
  },
  {
   "id": 64,
@@ -327,7 +327,7 @@
  {
   "id": 65,
   "ja": "「……どんな本を入れてもらおうかな～。\n　……うーん……」",
-  "en": "\"...What kind of book should I ask for~.\n ...Hmmm...\""
+  "en": "\"...What kind of book should I ask for~?\n ...Hmmm...\""
  },
  {
   "id": 66,
@@ -527,7 +527,7 @@
  {
   "id": 105,
   "ja": "「カードで僕に勝とうなんて１０年早いね」\nはい\nいいえ",
-  "en": "\"Ten years too soon to beat me at cards.\"\nYes\nNo"
+  "en": "\"You're ten years too early to beat me.\"\nYes\nNo"
  },
  {
   "id": 106,

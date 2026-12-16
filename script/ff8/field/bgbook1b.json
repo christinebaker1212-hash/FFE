@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「調査委員でーす」",
-  "en": "\"Committee members, hiii.\""
+  "en": "\"Members, hiii!\""
  },
  {
   "id": 5,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「オッケー！\n　爽やか～な青！」",
-  "en": "\"Okay!\n Refreshing~ blue!\""
+  "en": "\"Okay!\n Fresh~ and breezy blue!\""
  },
  {
   "id": 12,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "「やっぱり～！\n　それしかないよねぇ！」",
-  "en": "\"I knew it~!\n Nothing else will do, right!\""
+  "en": "\"I knew it~!\n It couldn't be anything else!\""
  },
  {
   "id": 18,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "図書委員\n「あーもー！\n　ついてないなぁ、もう！」",
-  "en": "Library Committee Member\n\"Ugh, jeez!\n Such rotten luck, jeez!\""
+  "en": "Library Committee Member\n\"Ugh, come on!\n Just our luck!\""
  },
  {
   "id": 23,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "三つ編みの図書委員\n「良かった、気に入ってくださったんですね。\n　私、その人にぴったりな本を探すのが\n　好きなんです」",
-  "en": "Braided Library Committee Member\n\"I'm glad, you liked it.\n I love finding the book\n that's just right for a person.\""
+  "en": "Braided Library Committee Member\n\"I'm so glad you liked it.\n I love finding the book\n that's just right for a person.\""
  },
  {
   "id": 28,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "三つ編みの図書委員\n「あの人が、私が選んだ本を\n　気に入ってくださるかどうか……」",
-  "en": "Braided Library Committee Member\n\"Whether he'll like the book\n that I picked out for him...\""
+  "en": "Braided Library Committee Member\n\"I wonder if he'll like the book\n I picked out for him...\""
  },
  {
   "id": 34,
@@ -382,7 +382,7 @@
  {
   "id": 76,
   "ja": "「カードで僕に勝とうなんて１０年早いね」\nはい\nいいえ",
-  "en": "\"Ten years too soon to beat me at cards.\"\nYes\nNo"
+  "en": "\"You're ten years too early to beat me.\"\nYes\nNo"
  },
  {
   "id": 77,
