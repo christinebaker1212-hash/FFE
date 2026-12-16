@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「ボぉ～～……」{01}「……さっき、図書館に歩いて行った娘\n　かわいかったなぁ……」{01}「って、いつから\n　そこに立ってるんだよ！」",
-  "en": "\"Duhhh~~...\"{01}\"...That girl who walked to the library just now,\n she sure was cute...\"{01}\"Hey, how long have you\n been standing there!\""
+  "en": "\"Duhhh~~...\"{01}\"...That girl who walked to the library just now,\n she sure was cute...\"{01}\"Hey, how long have you\n been standing there!?\""
  },
  {
   "id": 3,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "ゼル\n「よ、よぉ、{03:30}\n　なんか、昔の事思い出したら…\n　こう、テレるな」",
-  "en": "Zell\n\"H-hey, {03:30}\n Remembering stuff from back then...\n it's kinda embarrassing.\""
+  "en": "Zell\n\"H-hey, {03:30}.\n Remembering stuff from back then...\n it's kinda embarrassing.\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "ゼル\n「よぉ、エルオーネっちゅうか\n　白ＳｅｅＤの船は、まだみつかんねぇのか？」",
-  "en": "Zell\n\"Hey, Ellone, or rather the White\n SeeD ship, still haven't found it?\""
+  "en": "Zell\n\"Hey, have you found Ellone...\n I mean, the White SeeD ship yet?\""
  },
  {
   "id": 24,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "「ま、いいさ\n　カードなんて、すぐ集まるさ」",
-  "en": "\"Eh, it's fine.\n Cards, I'll collect 'em again in no time.\""
+  "en": "\"Eh, it's fine.\n I'll get more cards in no time.\""
  },
  {
   "id": 46,
@@ -257,42 +257,42 @@
  {
   "id": 51,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:22}のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:22} rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the {0E:22} rules\n and play.\""
  },
  {
   "id": 52,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:20}のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:20} rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the {0E:20} rules\n and play.\""
  },
  {
   "id": 53,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:25}のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:25} rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the {0E:25} rules\n and play.\""
  },
  {
   "id": 54,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:26}のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:26} rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the {0E:26} rules\n and play.\""
  },
  {
   "id": 55,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:23}のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:23} rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the {0E:23} rules\n and play.\""
  },
  {
   "id": 56,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、Ｆ．Ｈ．のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the F.H. rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the F.H. rules\n and play.\""
  },
  {
   "id": 57,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、宇宙のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the Space rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then let's mix in the Space rules\n and play.\""
  },
  {
   "id": 58,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？\n」{01}「では、{0E:21}のルールと\n　まぜて勝負です」",
-  "en": "\"Oho, it seems you know\n rules we don't have here?\n\"{01}\"Then, a match with the {0E:21} rules\n mixed in.\""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\n\"{01}\"Then let's mix in the {0E:21} rules\n and play.\""
  },
  {
   "id": 59,

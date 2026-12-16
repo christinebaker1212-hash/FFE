@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "Ｄ班の生徒\n「先週の試験に出ただろ？」{01}「電波を使った通信一般が\n　できない理由を述べよって問題」",
-  "en": "D Squad Student\n\"It was on last week's test, right?\"{01}\"The one, 'State why general radio\n communication is not possible.'\""
+  "en": "D Squad Student\n\"It was on last week's test, right?\"{01}\"The question, 'Explain why general radio\n communication is impossible.'\""
  },
  {
   "id": 5,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "Ｄ班の生徒\n「ピンポ～ン！\n　その通り！」",
-  "en": "D Squad Student\n\"Ding-dong!\n Exactly right!\""
+  "en": "D Squad Student\n\"Ding ding!\n Exactly right!\""
  },
  {
   "id": 12,
   "ja": "Ｃ班の生徒\n「試験、受からなくてもいいなあ、俺。\n　ＳｅｅＤでやってく自信ないもん」",
-  "en": "C Squad Student\n\"I'm fine with not passing, me.\n Don't think I could make it as SeeD.\""
+  "en": "C Squad Student\n\"Me, I don't mind if I don't pass.\n Don't think I could make it as SeeD.\""
  },
  {
   "id": 13,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "「さすが！　兄ちゃんにも\n　見習わせたいですよ」",
-  "en": "\"As expected! I wish big bro\n would learn from you.\""
+  "en": "\"Figures! I wish big bro\n would follow your example.\""
  },
  {
   "id": 21,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "「でも、その前に\n　Ｇ．Ｆ．とってこなきゃ\n　はなしにならんぜ」",
-  "en": "\"But before that,\n you gotta go get a G.F.,\n or it's all moot.\""
+  "en": "\"But before that,\n you gotta go get a G.F.,\n or there's no point.\""
  },
  {
   "id": 28,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "「えっ？\n　正門ってどこだって？」{01}「やだ、もう、冗談ばっか\n　正門って、ここから南に\n　１つしかないじゃない」",
-  "en": "\"Huh?\n Where's the front gate?\"{01}\"Oh, stop, always joking.\n The front gate, there's only one,\n south of here.\""
+  "en": "\"Huh?\n Where's the front gate?\"{01}\"Oh, stop, always joking.\n There's only one front gate,\n south of here.\""
  },
  {
   "id": 32,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "「うん、いいよ」",
-  "en": "\"Sure, okay?\""
+  "en": "\"Sure, okay.\""
  },
  {
   "id": 39,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "「じゃあ、また会うかもねぇ。\n　わたし、前にいたガーデンで\n　研修終わってるから」{01}「今日のＳｅｅＤ試験\n　受ける事になってるの\n　お互い、がんばろうねぇ」",
-  "en": "\"Then maybe we'll meet again.\n I finished my training\n at the Garden I was at before.\"{01}\"so I'm set to take\n today's SeeD exam.\n Let's both do our beeest.\""
+  "en": "\"Then maybe we'll meet again.\n I finished my training\n at the Garden I was at before.\"{01}\"So I'm set to take\n today's SeeD exam.\n Let's both do our beeest.\""
  },
  {
   "id": 50,
@@ -302,82 +302,82 @@
  {
   "id": 60,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:22}のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:22} rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the {0E:22} rules and play!\""
  },
  {
   "id": 61,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:20}のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:20} rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the {0E:20} rules and play!\""
  },
  {
   "id": 62,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:25}のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:25} rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the {0E:25} rules and play!\""
  },
  {
   "id": 63,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:26}のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:26} rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the {0E:26} rules and play!\""
  },
  {
   "id": 64,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:23}のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:23} rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the {0E:23} rules and play!\""
  },
  {
   "id": 65,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、Ｆ．Ｈ．のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the F.H. rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the F.H. rules and play!\""
  },
  {
   "id": 66,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、宇宙のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the Space rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the Space rules and play!\""
  },
  {
   "id": 67,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:21}のルールと\n　まぜて勝負だ？」",
-  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:21} rules\n mixed in?\""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, let's mix in\n the {0E:21} rules and play!\""
  },
  {
   "id": 68,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:22}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:22} rules\n and play, okay?\""
  },
  {
   "id": 69,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:20}のルール\n　とまぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:20} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:20} rules\n and play, okay?\""
  },
  {
   "id": 70,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:25}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:25} rules\n and play, okay?\""
  },
  {
   "id": 71,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:26}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:26} rules\n and play, okay?\""
  },
  {
   "id": 72,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:23}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:23} rules\n and play, okay?\""
  },
  {
   "id": 73,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、Ｆ．Ｈ．のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the F.H. rules\n and play, okay?\""
  },
  {
   "id": 74,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、宇宙のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the Space rules\n and play, okay?\""
  },
  {
   "id": 75,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ」{01}「じゃあ、{0E:21}のルールと\n　まぜて勝負ね？」",
-  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
+  "en": "\"Oh, you know rules\n we don't have here.\"{01}\"Then let's mix in the {0E:21} rules\n and play, okay?\""
  },
  {
   "id": 76,
