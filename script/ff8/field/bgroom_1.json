@@ -52,12 +52,12 @@
  {
   "id": 10,
   "ja": "キスティス\n「それから{03:30}。\n　話があるからここに来てちょうだい」",
-  "en": "Quistis\n\"And {03:30}.\n I need to talk to you, come here.\""
+  "en": "Quistis\n\"And {03:30}.\n I need to talk to you, so come here.\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「あなた、まだ、{06:25}【炎の洞窟】{06:27}に\n　行ってないわね」",
-  "en": "Quistis\n\"You still haven't been\n to the {06:25}[Fire Cavern]{06:27}, have you.\""
+  "en": "Quistis\n\"You still haven't been\n to the {06:25}[Fire Cavern]{06:27}, have you?\""
  },
  {
   "id": 12,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "キスティス\n「それじゃあ、これから\n　いっしょに行くわよ」",
-  "en": "Quistis\n\"Well then,\n we'll go together now.\""
+  "en": "Quistis\n\"Well then,\n let's go there together now.\""
  },
  {
   "id": 17,
@@ -447,7 +447,7 @@
  {
   "id": 89,
   "ja": "トゥリープＦＣ会員０２番\n「ひょっとして、ヨワヨワ？」",
-  "en": "Trepe FC Member No. 02\n\"Could it be, you're a weakling?\""
+  "en": "Trepe FC Member No. 02\n\"Could it be you're a weakling?\""
  },
  {
   "id": 90,
@@ -462,7 +462,7 @@
  {
   "id": 92,
   "ja": "アーヴァイン\n「ず～っと考えてたんだけどさぁ～」{01}「{03:30}もアイソ良くしたらどうかなぁ？\n　結構モテると思うんだけどなぁ～」",
-  "en": "Irvine\n\"I've been thinkin' a lo~ng time~\"{01}\"{03:30}, why not be a little friendlier?\n I bet you'd be pretty popular~\""
+  "en": "Irvine\n\"I've been thinkin' for a lo~ng time~\"{01}\"{03:30}, why not be a little friendlier?\n I bet you'd be pretty popular~\""
  },
  {
   "id": 93,
@@ -492,7 +492,7 @@
  {
   "id": 98,
   "ja": "セルフィ\n「これって、ガーデン内のことが分かって\n　べんりだよね～」",
-  "en": "Selphie\n\"You find out what's going on in\n Garden, it's super handy~\""
+  "en": "Selphie\n\"It's super handy for finding out\n what's going on in Garden~\""
  },
  {
   "id": 99,
@@ -517,7 +517,7 @@
  {
   "id": 103,
   "ja": "『　【学生食堂より】\n　パンを買うときはマナーを守って並ぶこと。\n　また、パンを巡るトラブルのないように。』",
-  "en": "\"  [From the Cafeteria]\n When buying bread, line up with good manners.\n And let there be no trouble over the bread.\""
+  "en": "\"  [From the Cafeteria]\n When buying bread, line up politely.\n Also, avoid any trouble over the bread.\""
  },
  {
   "id": 104,

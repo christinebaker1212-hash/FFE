@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「オレたち、はれてＳｅｅＤになったじゃねぇか\n　んでもって、部屋がナント個室に\n　うつったってわけよ」",
-  "en": "Zell\n\"We're officially SeeD now, right.\n And so, our rooms got moved to,\n get this, private rooms.\""
+  "en": "Zell\n\"We're officially SeeD now, right?\n So, get this, our rooms got moved\n to private rooms.\""
  },
  {
   "id": 4,
@@ -32,17 +32,17 @@
  {
   "id": 6,
   "ja": "キスティス\n「（あ、きたきた）」",
-  "en": "Quistis\n\"(Oh, here he comes)\""
+  "en": "Quistis\n\"(Oh, here he comes.)\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「（たのんだぜ、{03:34}）」",
-  "en": "Zell\n\"(We're countin' on you, {03:34})\""
+  "en": "Zell\n\"(We're countin' on you, {03:34}.)\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「無視するかなあ」",
-  "en": "{03:34}\n\"Will he ignore me, I wonder.\""
+  "en": "{03:34}\n\"I wonder if he'll ignore me.\""
  },
  {
   "id": 9,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "{03:34}\n「ね、コンサート、一緒に行こう？」",
-  "en": "{03:34}\n\"Hey, come to the concert with me?\""
+  "en": "{03:34}\n\"Hey, wanna go to the concert with me?\""
  },
  {
   "id": 15,
   "ja": "（……そんな気分）\n（……じゃない）\n（じゃない……けど）",
-  "en": "(...In the mood for that.)\n(...I'm not)\n(I'm not... but)"
+  "en": "(...Am I in the mood?)\n(...No)\n(No... but)"
  },
  {
   "id": 16,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "{03:34}\n「リアクションがキスティスの\n　言った通りでおもしろすぎ！」",
-  "en": "{03:34}\n\"Your reaction's just like Quistis\n said, it's too funny!\""
+  "en": "{03:34}\n\"Your reaction's exactly what Quistis\n said it'd be. That's too funny!\""
  },
  {
   "id": 20,
@@ -177,6 +177,6 @@
  {
   "id": 35,
   "ja": "{03:30}\n「……行くか」",
-  "en": "{03:30}\n\"...Let's go.\""
+  "en": "{03:30}\n\"...Let's go, then.\""
  }
 ]
