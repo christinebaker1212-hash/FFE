@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "シド学園長\n「きみは今回の件で懲罰を\n　受けることになるでしょう」{01}「集団の秩序の維持のためには\n　仕方のないことです」",
-  "en": "Headmaster Cid\n\"You will likely face\n disciplinary action over this.\"{01}\"It can't be helped, to maintain\n order within the group.\""
+  "en": "Headmaster Cid\n\"You will likely face\n disciplinary action over this.\"{01}\"It's unavoidable, if we're to maintain\n order within the group.\""
  },
  {
   "id": 13,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "ガーデン教師\n「シド学園長……\n　そろそろ学園長室へ」",
-  "en": "Garden Faculty\n\"Headmaster Cid...\n it's time, to your office.\""
+  "en": "Garden Faculty\n\"Headmaster Cid...\n it's time to return to your office.\""
  },
  {
   "id": 17,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "ガーデン教師\n「あの、問題児か……\n　今日はＳｅｅＤ最終試験だったな」",
-  "en": "Garden Faculty\n\"That problem child...\n Today was the SeeD final exam, wasn't it.\""
+  "en": "Garden Faculty\n\"That problem child...\n Today's the SeeD final exam, isn't it?\""
  },
  {
   "id": 29,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "ガーデン教師\n「トゥリープ教官を\n　待たしているのだろうが」{01}「こんなところでアブラを\n　売っているな！」",
-  "en": "Garden Faculty\n\"You've got Instructor Trepe\n waiting for you, haven't you.\"{01}\"Stop loafing around\n in a place like this!\""
+  "en": "Garden Faculty\n\"You've got Instructor Trepe\n waiting for you, don't you?\"{01}\"Stop loafing around\n in a place like this!\""
  },
  {
   "id": 31,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "カドワキガーデン教師「シド学園長、どこ行ったんだい？\n　あの人、働きすぎなんだよ」{01}「どこかで会ったらね\n　保健室に来るように言っとくれ」",
-  "en": "Faculty Kadowaki\"Where'd the Headmaster go?\n That man works too hard\"{01}\"If you run into him,\n tell him to come to the infirmary.\""
+  "en": "Faculty Kadowaki\"Where'd the Headmaster go?\n That man works too hard.\"{01}\"If you run into him,\n tell him to come to the infirmary.\""
  },
  {
   "id": 39,
   "ja": "カドワキガーデン教師「シド学園長に会ったらね\n　保健室に来るように言っとくれ」",
-  "en": "Faculty Kadowaki\"If you see Headmaster Cid,\n tell him to come to the infirmary\""
+  "en": "Faculty Kadowaki\"If you see Headmaster Cid,\n tell him to come to the infirmary.\""
  },
  {
   "id": 40,
