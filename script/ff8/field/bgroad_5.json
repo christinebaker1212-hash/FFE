@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "「私たちとカードするの？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play cards with us?\"\nYes\nNo"
  },
  {
   "id": 46,
@@ -237,42 +237,42 @@
  {
   "id": 47,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:22}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
  },
  {
   "id": 48,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:20}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:20} rules\n mixed in, okay?\""
  },
  {
   "id": 49,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:25}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
  },
  {
   "id": 50,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:26}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
  },
  {
   "id": 51,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:23}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
  },
  {
   "id": 52,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、Ｆ．Ｈ．のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
  },
  {
   "id": 53,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、宇宙のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
  },
  {
   "id": 54,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:21}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
  },
  {
   "id": 55,

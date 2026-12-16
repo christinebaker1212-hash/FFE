@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "「駐車場」",
-  "en": ""
+  "en": "\"Parking Lot\""
  },
  {
   "id": 4,
   "ja": "「学生寮」",
-  "en": ""
+  "en": "\"Dormitory\""
  },
  {
   "id": 5,
   "ja": "「学生食堂」",
-  "en": ""
+  "en": "\"Cafeteria\""
  },
  {
   "id": 6,
@@ -37,42 +37,42 @@
  {
   "id": 7,
   "ja": "{03:34}\n「そういえば、ここのガーデンと\n　{0E:20}ガーデンって\n　どっちが大きいの？」",
-  "en": ""
+  "en": "{03:34}\n\"Come to think of it, which is bigger,\n this Garden or\n {0E:20} Garden?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「さあな」",
-  "en": ""
+  "en": "{03:30}\n\"Who knows\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「ねぇ、こっちは何があるの？」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, what's over here?\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「食堂だ」",
-  "en": ""
+  "en": "{03:30}\n\"The cafeteria.\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「じゃあ、あっちは？」",
-  "en": ""
+  "en": "{03:34}\n\"Then what about over there?\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「駐車場」",
-  "en": ""
+  "en": "{03:30}\n\"Parking lot.\""
  },
  {
   "id": 13,
   "ja": "{03:34}\n「{03:30}…\n　あのね、案内してくれてるのは\n　うれしいんだけど」{01}「もうチョット楽しそうに……\n　う～ん\n　せめて普通に案内してくれない？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}...\n Look, I'm glad you're\n showing me around and all, but\"{01}\"try to look a little more like you enjoy it...\n Hmmm,\n or at least show me around normally?\""
  },
  {
   "id": 14,
   "ja": "（どうしろって言うんだ？）",
-  "en": ""
+  "en": "(What do you want me to do?)"
  },
  {
   "id": 15,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "ガーデン教師\n「マスター様がお呼びだ。\n　至急{06:25}【マスタールーム】{06:27}まで来なさい」",
-  "en": ""
+  "en": "Garden Faculty\n\"The Master summons you.\n Come to the {06:25}[Master Room]{06:27} at once.\""
  },
  {
   "id": 18,
@@ -97,107 +97,107 @@
  {
   "id": 19,
   "ja": "ガーデン教師\n「{06:25}【中央エレベーターで下】{06:27}に降りろ。\n　許可はだしてある」",
-  "en": ""
+  "en": "Garden Faculty\n\"Take {06:25}[the central elevator down]{06:27}.\n Permission has been granted.\""
  },
  {
   "id": 20,
   "ja": "シド学園長\n「みなさん、こんにちは。\n　学園長のシドです」{01}「ひさしぶりの館内放送復活。\n　まことに喜ばしいことです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Hello, everyone.\n This is Cid, your Headmaster.\"{01}\"Our in-house PA is back at long last.\n A truly joyous occasion.\""
  },
  {
   "id": 21,
   "ja": "シド学園長\n「あ！？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Ah!?\""
  },
  {
   "id": 22,
   "ja": "シド学園長\n「ああっ！！」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Ahh!!\""
  },
  {
   "id": 23,
   "ja": "「ふぅ～、大変だったね」",
-  "en": ""
+  "en": "\"Phew~, that was rough, huh\""
  },
  {
   "id": 24,
   "ja": "「ほんとホント」",
-  "en": ""
+  "en": "\"Totally, totally\""
  },
  {
   "id": 25,
   "ja": "「あんたなんて\n　ぴ～ぴ～、泣き出しちゃって」",
-  "en": ""
+  "en": "\"And you, you went and\n started bawling\""
  },
  {
   "id": 26,
   "ja": "「な、泣いてないもん」",
-  "en": ""
+  "en": "\"I-I wasn't crying\""
  },
  {
   "id": 27,
   "ja": "「嘘ばっか\n　『え～ん、もういや～』とか言って」",
-  "en": ""
+  "en": "\"Liar,\n going 'Waaah, I can't take it anymore~'\""
  },
  {
   "id": 28,
   "ja": "「い、言ってないもん……\n　グスッ、ぐすっ」",
-  "en": ""
+  "en": "\"I-I didn't say that...\n Sniff, sniffle\""
  },
  {
   "id": 29,
   "ja": "「わ、わ、じょ、冗談だって\n　泣くなよ、も～\n　こ、今度アイスおごってやるから」",
-  "en": ""
+  "en": "\"Wh-whoa, I-I'm kidding,\n don't cry, jeez~\n I-I'll buy you ice cream next time\""
  },
  {
   "id": 30,
   "ja": "「う、うん、テヘ」",
-  "en": ""
+  "en": "\"O-okay, tehe\""
  },
  {
   "id": 31,
   "ja": "「シド学園長？\n　見た？」",
-  "en": ""
+  "en": "\"Headmaster Cid?\n You see him?\""
  },
  {
   "id": 32,
   "ja": "「見てな～い」",
-  "en": ""
+  "en": "\"Haven't seen hi~m\""
  },
  {
   "id": 33,
   "ja": "「ちょっとぉ、超ビックリしたよ」",
-  "en": ""
+  "en": "\"Hey, that totally startled me\""
  },
  {
   "id": 34,
   "ja": "「び、びっくりしたの……\n　う、うぅ……」",
-  "en": ""
+  "en": "\"I-it startled me...\n Wh-whimper...\""
  },
  {
   "id": 35,
   "ja": "「な、泣くなー」",
-  "en": ""
+  "en": "\"D-don't cry\""
  },
  {
   "id": 36,
   "ja": "「ね、ねぇ、大丈夫だよね？」",
-  "en": ""
+  "en": "\"H-hey, he's okay, right?\""
  },
  {
   "id": 37,
   "ja": "「あぁ、大丈夫だよ。\n　アイツがあれぐらいで\n　まいってたまるかっての」",
-  "en": ""
+  "en": "\"Yeah, he's okay.\n No way that guy's gonna\n go down from something like that\""
  },
  {
   "id": 38,
   "ja": "「う、うん、そうだよね」",
-  "en": ""
+  "en": "\"O-okay, you're right\""
  },
  {
   "id": 39,
   "ja": "「そ、後で、お見舞い行こうな」",
-  "en": ""
+  "en": "\"S-so, let's go visit him later\""
  },
  {
   "id": 40,
@@ -207,62 +207,62 @@
  {
   "id": 41,
   "ja": "「でしょ～？」",
-  "en": ""
+  "en": "\"Right~?\""
  },
  {
   "id": 42,
   "ja": "「……なのよ」",
-  "en": ""
+  "en": "\"...is what she said\""
  },
  {
   "id": 43,
   "ja": "「……だってぇ」",
-  "en": ""
+  "en": "\"...or so she says\""
  },
  {
   "id": 44,
   "ja": "「そうよねぇ～」",
-  "en": ""
+  "en": "\"Totally~\""
  },
  {
   "id": 45,
   "ja": "「へんなのぉ～」",
-  "en": ""
+  "en": "\"So weird~\""
  },
  {
   "id": 46,
   "ja": "「ほんとぉ～？」",
-  "en": ""
+  "en": "\"Rea~lly?\""
  },
  {
   "id": 47,
   "ja": "「あははは」",
-  "en": ""
+  "en": "\"Ahahaha\""
  },
  {
   "id": 48,
   "ja": "「………\n　………………」",
-  "en": ""
+  "en": "\".....\n .........\""
  },
  {
   "id": 49,
   "ja": "「………\n　ジャック倒した奴\n　久しぶりだ」{01}「俺が、ＣＣ団四天王\n　カードナイト『クラブ』\n　勝負するか？」{01}「勝負するなら{05:27}で\n　話しかけろ」",
-  "en": ""
+  "en": "\".....\n Someone beat Jack,\n first in long time\"{01}\"Me, CC Group Big Four,\n Card Knight 'Club'.\n You play?\"{01}\"If play, talk to me\n with {05:27}\""
  },
  {
   "id": 50,
   "ja": "クラブ\n「……\n　………………」",
-  "en": ""
+  "en": "Club\n\"...\n .........\""
  },
  {
   "id": 51,
   "ja": "クラブ\n「勝負……？」\nはい\nいいえ",
-  "en": ""
+  "en": "Club\n\"Play...?\"\nYes\nNo"
  },
  {
   "id": 52,
   "ja": "クラブ\n「お前、強い\n　でも、俺より強い奴\n　ＣＣ団まだまだいる」",
-  "en": ""
+  "en": "Club\n\"You, strong.\n But, ones stronger than me,\n CC Group, still many\""
  },
  {
   "id": 53,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "「私たちとカードするの？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play cards with us?\"\nYes\nNo"
  },
  {
   "id": 57,
@@ -292,42 +292,42 @@
  {
   "id": 58,
   "ja": "「ここにはないルール\n　お前、知っている……\n　{0E:22}のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with {0E:22} rules...\""
  },
  {
   "id": 59,
   "ja": "「ここにはないルール\n　お前、知っている……\n　{0E:20}のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with {0E:20} rules...\""
  },
  {
   "id": 60,
   "ja": "「ここにはないルール\n　お前、知っている……\n　{0E:25}のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with {0E:25} rules...\""
  },
  {
   "id": 61,
   "ja": "「ここにはないルール\n　お前、知っている……\n　{0E:26}のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with {0E:26} rules...\""
  },
  {
   "id": 62,
   "ja": "「ここにはないルール\n　お前、知っている……\n　{0E:23}のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with {0E:23} rules...\""
  },
  {
   "id": 63,
   "ja": "「ここにはないルール\n　お前、知っている……\n　Ｆ．Ｈ．のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with F.H. rules...\""
  },
  {
   "id": 64,
   "ja": "「ここにはないルール\n　お前、知っている……\n　宇宙のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with Space rules...\""
  },
  {
   "id": 65,
   "ja": "「ここにはないルール\n　お前、知っている……\n　{0E:21}のルールとまぜて勝負……」",
-  "en": ""
+  "en": "\"Rules not from here,\n you, know...\n Play, mixed with {0E:21} rules...\""
  },
  {
   "id": 66,
@@ -372,42 +372,42 @@
  {
   "id": 74,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:22}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:22} rules\n mixed in, okay?\""
  },
  {
   "id": 75,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:20}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:20} rules\n mixed in, okay?\""
  },
  {
   "id": 76,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:25}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:25} rules\n mixed in, okay?\""
  },
  {
   "id": 77,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:26}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:26} rules\n mixed in, okay?\""
  },
  {
   "id": 78,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:23}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:23} rules\n mixed in, okay?\""
  },
  {
   "id": 79,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、Ｆ．Ｈ．のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the F.H. rules\n mixed in, okay?\""
  },
  {
   "id": 80,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、宇宙のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the Space rules\n mixed in, okay?\""
  },
  {
   "id": 81,
   "ja": "「あれれ、ここにはないルールを\n　知っているんだ？」{01}「じゃあ、{0E:21}のルールと\n　まぜて勝負ね？」",
-  "en": ""
+  "en": "\"Huh, you know rules\n we don't have here?\"{01}\"Then a match with the {0E:21} rules\n mixed in, okay?\""
  },
  {
   "id": 82,

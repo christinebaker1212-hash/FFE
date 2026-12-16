@@ -17,31 +17,31 @@
  {
   "id": 3,
   "ja": "{03:30}\n「………」\n２階\n３階",
-  "en": ""
+  "en": "{03:30}\n\".....\"\n2nd Floor\n3rd Floor"
  },
  {
   "id": 4,
   "ja": "{03:30}\n「………」\n地下\n２階\n３階",
-  "en": ""
+  "en": "{03:30}\n\".....\"\nBasement\n2nd Floor\n3rd Floor"
  },
  {
   "id": 5,
   "ja": "ガーデン教師\n「お前たちは\n　このフロアを調べろ」{01}「シドはこのフロアのどこかに\n　いるはずだ！」",
-  "en": ""
+  "en": "Garden Faculty\n\"You lot,\n search this floor\"{01}\"Cid should be somewhere\n on this floor!\""
  },
  {
   "id": 6,
   "ja": "ガーデン教師\n「貴様、学園長派か！？」",
-  "en": ""
+  "en": "Garden Faculty\n\"You! Headmaster's faction!?\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「開かない…、故障か？」",
-  "en": ""
+  "en": "{03:30}\n\"Won't open..., is it broken?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「上か？」",
-  "en": ""
+  "en": "{03:30}\n\"Up?\""
  }
 ]

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "テスト",
-  "en": ""
+  "en": "Test"
  },
  {
   "id": 1,
@@ -17,131 +17,131 @@
  {
   "id": 3,
   "ja": "男子生徒\n「{0E:22}の街においてきたおやじや\n　おふくろが心配だよ」{01}「でもいつかはこんな時が\n　来るとわかっていたからね」{01}「もう戻ることのない旅に\n　でなければならない時が来ることを」",
-  "en": ""
+  "en": "Student Boy\n\"I'm worried about my dad and mom\n back in the town of {0E:22}\"{01}\"But I always knew a time\n like this would come\"{01}\"The time when I'd have to set\n out on a journey of no return\""
  },
  {
   "id": 4,
   "ja": "女子生徒\n「ずぅっとつづく海」",
-  "en": ""
+  "en": "Student Girl\n\"The sea, going on forever\""
  },
  {
   "id": 5,
   "ja": "男子生徒\n「卒業式もしばらく延期だな」",
-  "en": ""
+  "en": "Student Boy\n\"Graduation's put off for a while, huh\""
  },
  {
   "id": 6,
   "ja": "（でも、いいの。\n　しばらくこうしていたいから）",
-  "en": ""
+  "en": "(But it's okay.\n I want to stay like this for a while)"
  },
  {
   "id": 7,
   "ja": "女子生徒\n「このまま遠くに行きたいね」",
-  "en": ""
+  "en": "Student Girl\n\"I wish we could go far away like this\""
  },
  {
   "id": 8,
   "ja": "男子生徒\n「この水平線の先に俺達の\n　夢がまってるのかな」",
-  "en": ""
+  "en": "Student Boy\n\"Are our dreams waiting\n beyond this horizon?\""
  },
  {
   "id": 9,
   "ja": "（わたしの夢は……\n　何もかわらない今のまま）",
-  "en": ""
+  "en": "(My dream is...\n for nothing to change, to stay as now)"
  },
  {
   "id": 10,
   "ja": "男子生徒\n「今までがむしゃらに勉強してきたけど\n　この海を見てたらそんな事どうでも\n　よくなってきちゃったよ」",
-  "en": ""
+  "en": "Student Boy\n\"I've studied like mad all this time, but\n looking at this sea, none of that\n seems to matter anymore\""
  },
  {
   "id": 11,
   "ja": "女子生徒\n「わたしガーデンの友達のことは\n　一生わすれないわ」",
-  "en": ""
+  "en": "Student Girl\n\"I'll never forget my friends\n from Garden, as long as I live\""
  },
  {
   "id": 12,
   "ja": "女子生徒\n「卒業してはなればなれに\n　なっても、連絡とりあおーね」",
-  "en": ""
+  "en": "Student Girl\n\"Even after we graduate and split up,\n let's keep in touch, okay\""
  },
  {
   "id": 13,
   "ja": "女子生徒\n「カレシができたらまっ先に\n　教えてよ」",
-  "en": ""
+  "en": "Student Girl\n\"If you get a boyfriend,\n tell me first\""
  },
  {
   "id": 14,
   "ja": "女子生徒\n「みんなこそ。\n　ぜぇっ～たいだよ」",
-  "en": ""
+  "en": "Student Girl\n\"You guys too.\n Abso~lutely\""
  },
  {
   "id": 15,
   "ja": "女子生徒\n「抜け駆けなし！\n　ヤクソク！！」",
-  "en": ""
+  "en": "Student Girl\n\"No sneaking ahead!\n Promise!!\""
  },
  {
   "id": 16,
   "ja": "（どうしよう……\n　カレシいるなんて言い出せない）",
-  "en": ""
+  "en": "(What do I do...\n I can't tell them I have a boyfriend)"
  },
  {
   "id": 17,
   "ja": "（あの子より先にはできるでしょ）",
-  "en": ""
+  "en": "(I'll get one before she does, at least)"
  },
  {
   "id": 18,
   "ja": "（みんななんていい友達なの。\n　約束、絶対まもるからね）",
-  "en": ""
+  "en": "(They're such good friends.\n I'll keep my promise, for sure)"
  },
  {
   "id": 19,
   "ja": "「学園祭をすすめてたメンバーも\n　各地の紛争に駆り出されて今は\n　ひとりもいないよ」{01}「唯一あの転校生がはりきっているけど\n　どうなるもんだか……」",
-  "en": ""
+  "en": "\"Everyone running the Garden Festival\n got sent off to conflicts all over,\n so there's not a single one left\"{01}\"Only that transfer student's fired up,\n but who knows how it'll go...\""
  },
  {
   "id": 20,
   "ja": "「あたしがやってること、気になる？」\n気になる\n気にならない",
-  "en": ""
+  "en": "\"Curious about what I'm doing?\"\nCurious\nNot curious"
  },
  {
   "id": 21,
   "ja": "「それならキミも学園祭実行委員になろっ！」",
-  "en": ""
+  "en": "\"Then you join the Festival Committee too!\""
  },
  {
   "id": 22,
   "ja": "「じゃ～あ、あんまり見ないでね。\n　こっそり作ってビッ～クリさせたいんだから」",
-  "en": ""
+  "en": "\"The~n, don't look too much, okay.\n I wanna make it in secret, then surpri~se you\""
  },
  {
   "id": 23,
   "ja": "「ね、学園祭実行委員になろうよ！」\nやだ\nなってもいい",
-  "en": ""
+  "en": "\"Hey, join the Garden Festival Committee!\"\nNo way\nI guess I could"
  },
  {
   "id": 24,
   "ja": "「も～、みんなそうなんだなあ。\n　楽しい学園祭、いらないのかなあ」",
-  "en": ""
+  "en": "\"Jeez~, everyone's like that.\n Don't they want a fun Garden Festival?\""
  },
  {
   "id": 25,
   "ja": "「やたっ！\n　じゃ、働いて！」",
-  "en": ""
+  "en": "\"Yay!\n Okay, get to work!\""
  },
  {
   "id": 26,
   "ja": "「じゃま～、しないでね」",
-  "en": ""
+  "en": "\"Don't get in the wa~y, okay\""
  },
  {
   "id": 27,
   "ja": "「さ、働く働く～！\n　男子の人手は貴重！」",
-  "en": ""
+  "en": "\"C'mon, work, work~!\n Guys are precious manpower!\""
  },
  {
   "id": 28,
   "ja": "「キミ、もしかして、あれ？\n　指示されないと動けないタイプ？」",
-  "en": ""
+  "en": "\"Are you, maybe, one of those?\n The type who can't move unless told?\""
  }
 ]

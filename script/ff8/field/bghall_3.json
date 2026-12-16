@@ -7,92 +7,92 @@
  {
   "id": 1,
   "ja": "サイファー\n「{03:30}！」",
-  "en": ""
+  "en": "Seifer\n\"{03:30}!\""
  },
  {
   "id": 2,
   "ja": "サイファー\n「聞いたか？\n　{0E:23}の電波塔のこと」",
-  "en": ""
+  "en": "Seifer\n\"You hear?\n About {0E:23}'s radio tower\""
  },
  {
   "id": 3,
   "ja": "サイファー\n「撤収命令さえなければ\n　俺たちは今ごろ{0E:23}のやつらから\n　感謝されてたのにな」",
-  "en": ""
+  "en": "Seifer\n\"If it weren't for that withdrawal order,\n right about now we'd be getting\n thanked by the {0E:23} folks\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「あなた、なにも考えてなかったでしょ？\n　暴れたかっただけのくせに」",
-  "en": ""
+  "en": "Quistis\n\"You weren't thinking at all, were you?\n You just wanted to run wild\""
  },
  {
   "id": 5,
   "ja": "サイファー\n「……先生」",
-  "en": ""
+  "en": "Seifer\n\"...Instructor\""
  },
  {
   "id": 6,
   "ja": "サイファー\n「そういう決めつけが\n　生徒のやる気をなくすんだ」",
-  "en": ""
+  "en": "Seifer\n\"Jumping to conclusions like that\n is what kills a student's motivation\""
  },
  {
   "id": 7,
   "ja": "サイファー\n「半人前の教官には\n　わからないかもしれないけどな」",
-  "en": ""
+  "en": "Seifer\n\"Though maybe a half-baked instructor\n wouldn't understand\""
  },
  {
   "id": 8,
   "ja": "シュウ\n「サイファー、いい気に\n　なるんじゃないよ」{01}「Ｂ班が持ち場を離れた責任は\n　あんたがとるんだからね」",
-  "en": ""
+  "en": "Xu\n\"Seifer, don't get\n carried away\"{01}\"You're taking the blame\n for Squad B leaving its post\""
  },
  {
   "id": 9,
   "ja": "サイファー\n「戦況を見極め、最善の作戦をとるのが\n　指揮官ってもんだろ？」",
-  "en": ""
+  "en": "Seifer\n\"Read the battle, choose the best strategy,\n that's what a commander does, right?\""
  },
  {
   "id": 10,
   "ja": "シュウ\n「万年ＳｅｅＤ候補生のサイファーくん。\n　指揮官だなんて笑っちゃうわ」",
-  "en": ""
+  "en": "Xu\n\"Eternal SeeD candidate Seifer.\n You, a commander? Don't make me laugh\""
  },
  {
   "id": 11,
   "ja": "シド学園長\n「サイファー」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Seifer\""
  },
  {
   "id": 12,
   "ja": "シド学園長\n「きみは今回の件で懲罰を\n　受けることになるでしょう」{01}「集団の秩序の維持のためには\n　仕方のないことです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"You will likely face\n disciplinary action over this\"{01}\"It can't be helped, to maintain\n order within the group\""
  },
  {
   "id": 13,
   "ja": "シド学園長\n「でも、私には君の行動が\n　わからないでもないのです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"But it's not that I can't\n understand your actions\""
  },
  {
   "id": 14,
   "ja": "シド学園長\n「君たちに単なる傭兵には\n　なって欲しくありません」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I don't want you all to become\n mere mercenaries\""
  },
  {
   "id": 15,
   "ja": "シド学園長\n「命令に従うだけの兵士には\n　なって欲しくないのですねえ」{01}「私は……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I don't want you to become soldiers\n who just follow orders, you see\"{01}\"I...\""
  },
  {
   "id": 16,
   "ja": "ガーデン教師\n「シド学園長……\n　そろそろ学園長室へ」",
-  "en": ""
+  "en": "Garden Faculty\n\"Headmaster Cid...\n it's time, to your office\""
  },
  {
   "id": 17,
   "ja": "シド学園長\n「まあ、なんというか、いろいろですねえ」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Well, how to put it, it's complicated\""
  },
  {
   "id": 18,
   "ja": "ガーデン教師\n「ＳｅｅＤは、契約および与えられた\n　命令以外の行動をしてはいけない」{01}「ＳｅｅＤはボランティアでは\n　ないからな」{01}「今回の件は{0E:23}公国にとっては\n　すばらしい教訓となるだろう」{01}「ＳｅｅＤを雇うのに金を\n　惜しんではいけないという教訓だ」",
-  "en": ""
+  "en": "Garden Faculty\n\"SeeD must not act outside its\n contract and the orders it is given\"{01}\"SeeD are not volunteers,\n after all\"{01}\"This affair should be a fine lesson\n for the Dukedom of {0E:23}\"{01}\"The lesson being, never skimp\n on money when hiring SeeD\""
  },
  {
   "id": 19,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "ガーデン教師\n「放送が聞こえなかったのか？\n　{06:25}【２階廊下教室前】{06:27}に集合だ」",
-  "en": ""
+  "en": "Garden Faculty\n\"Couldn't you hear the announcement?\n Assemble {06:25}[Outside the 2F Classroom]{06:27}\""
  },
  {
   "id": 22,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「今時のＳｅｅＤは\n　体力より頭脳だね」",
-  "en": ""
+  "en": "\"SeeD these days are\n more brains than brawn\""
  },
  {
   "id": 26,
@@ -137,37 +137,37 @@
  {
   "id": 27,
   "ja": "ガーデン教師\n「生徒Ｎｏ．４１２６９\n　{03:30}？」",
-  "en": ""
+  "en": "Garden Faculty\n\"Student No. 41269,\n {03:30}?\""
  },
  {
   "id": 28,
   "ja": "ガーデン教師\n「あの、問題児か……\n　今日はＳｅｅＤ最終試験だったな」",
-  "en": ""
+  "en": "Garden Faculty\n\"That problem child...\n Today was the SeeD final exam, wasn't it\""
  },
  {
   "id": 29,
   "ja": "ガーデン教師\n「みなの足を\n　ひっぱるんじゃないぞ」",
-  "en": ""
+  "en": "Garden Faculty\n\"Don't you go\n holding everyone back\""
  },
  {
   "id": 30,
   "ja": "ガーデン教師\n「トゥリープ教官を\n　待たしているのだろうが」{01}「こんなところでアブラを\n　売っているな！」",
-  "en": ""
+  "en": "Garden Faculty\n\"You've got Instructor Trepe\n waiting for you, haven't you\"{01}\"Stop loafing around\n in a place like this!\""
  },
  {
   "id": 31,
   "ja": "ガーデン教師\n「生徒Ｎｏ．４１２６９……\n　お前のような　問題児を\n　ＳｅｅＤにするとは……」",
-  "en": ""
+  "en": "Garden Faculty\n\"Student No. 41269...\n To make a problem child\n like you SeeD...\""
  },
  {
   "id": 32,
   "ja": "ガーデン教師\n「学園長も\n　何を考えているのやら」",
-  "en": ""
+  "en": "Garden Faculty\n\"What is the Headmaster\n thinking, I wonder\""
  },
  {
   "id": 33,
   "ja": "ガーデン教師\n「しかし、なってしまったものは\n　仕方がない」{01}「くれぐれも{0E:22}ガーデンの恥を\n　さらさぬように勤めろ」",
-  "en": ""
+  "en": "Garden Faculty\n\"But what's done\n is done\"{01}\"Take great care not to bring\n shame upon {0E:22} Garden\""
  },
  {
   "id": 34,
@@ -177,12 +177,12 @@
  {
   "id": 35,
   "ja": "「私も小さい時からＳｅｅＤを\n　目指してきたからね、こういう子の\n　力になってあげたいって思うよ」",
-  "en": ""
+  "en": "\"I've been aiming for SeeD since\n I was little too, so I want to\n help out kids like this\""
  },
  {
   "id": 36,
   "ja": "シュウ\n「あっ、{03:30}\n　もう初仕事もらったって？」{01}「すごいね、期待されてるジャン」",
-  "en": ""
+  "en": "Xu\n\"Oh, {03:30},\n you got your first job already?\"{01}\"Impressive, they're expecting big things\""
  },
  {
   "id": 37,
@@ -192,22 +192,22 @@
  {
   "id": 38,
   "ja": "カドワキガーデン教師「シド学園長、どこ行ったんだい？\n　あの人、働きすぎなんだよ」{01}「どこかで会ったらね\n　保健室に来るように言っとくれ」",
-  "en": ""
+  "en": "Faculty Kadowaki\"Where'd the Headmaster go?\n That man works too hard\"{01}\"If you run into him,\n tell him to come to the infirmary\""
  },
  {
   "id": 39,
   "ja": "カドワキガーデン教師「シド学園長に会ったらね\n　保健室に来るように言っとくれ」",
-  "en": ""
+  "en": "Faculty Kadowaki\"If you see Headmaster Cid,\n tell him to come to the infirmary\""
  },
  {
   "id": 40,
   "ja": "シュウ\n「えっ？　カード勝負？\n　昔はよくやってたんだけどねぇ」{01}「最近は、全然やってないのよ\n　また、始めたら相手してあげるわ」",
-  "en": ""
+  "en": "Xu\n\"Huh? A card game?\n I used to play a lot back in the day\"{01}\"Lately I haven't played at all.\n If I take it up again, I'll play you\""
  },
  {
   "id": 41,
   "ja": "「最近、集めだしたばかりですが\n　いいでしょう。勝負です」\nはい\nいいえ",
-  "en": ""
+  "en": "\"I only just started collecting,\n but all right. A match\"\nYes\nNo"
  },
  {
   "id": 42,
