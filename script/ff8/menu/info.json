@@ -2822,85 +2822,85 @@
  {
   "id": 470,
   "ja": "基本用語／魔法",
-  "en": "",
+  "en": "Basic Terms / Magic",
   "max": 288
  },
  {
   "id": 471,
   "ja": "　キャラクターは、各自が魔法を持ち歩いています。\n　持っている魔法を使うと、そのぶん数は減ります。\n　また、ジャンクションして能力値をアップすることもできます。\n\n　魔法を手に入れるには、\n　・バトルで敵からドローする\n　・フィールドやワールドマップでドローポイントからドローする\n　・アイテムから魔法を精製する\n　の３つの方法があります。\n",
-  "en": "",
+  "en": "  Each character carries their own magic.\n  Using magic you have lowers its count by that much.\n  You can also junction it to raise stats.\n\n  To get magic, you can:\n  · Draw it from enemies in battle\n  · Draw it from draw points on the field or world map\n  · Refine magic from items\n  Those are the 3 ways.\n",
   "max": 340
  },
  {
   "id": 472,
   "ja": "基本用語／ドロー",
-  "en": "",
+  "en": "Basic Terms / Draw",
   "max": 288
  },
  {
   "id": 473,
   "ja": "　バトル中のコマンドのひとつです。\n　敵から魔法を取り出すコマンドで、取り出した魔法は、\nキャラクターのものとしてしまう{06:25}ストック{06:27}と、すぐに使ってしまう\n{06:25}はなつ{06:27}を選ぶことができます。\n　ドローには成功率があり、ドローするキャラクターのレベルが\n低かったり、ドローする魔法のレベルが高かったりすると、ドロ\nーは成功しにくくなります。\n",
-  "en": "",
+  "en": "  One of the commands in battle.\n  It draws magic out of an enemy; you can choose to\n{06:25}Stock{06:27} the magic drawn, making it the character's own,\nor {06:25}Unleash{06:27} it to use it right away.\n  Draw has a success rate; if the drawing character's\nlevel is low, or the level of the magic being drawn is high,\nthe Draw is less likely to succeed.\n",
   "max": 340
  },
  {
   "id": 474,
   "ja": "基本用語／ストック",
-  "en": "",
+  "en": "Basic Terms / Stock",
   "max": 288
  },
  {
   "id": 475,
   "ja": "　ドローのコマンドのひとつです。\n　敵から取り出した魔法をキャラクターの持ちものとする\nコマンドで、一度に最大で９個まで、取り出すことができ\nます。\n",
-  "en": "",
+  "en": "  One of the Draw commands.\n  It makes the magic drawn from an enemy part of the\ncharacter's belongings; you can draw out up to 9 at a\ntime.\n",
   "max": 340
  },
  {
   "id": 476,
   "ja": "基本用語／はなつ",
-  "en": "",
+  "en": "Basic Terms / Unleash",
   "max": 288
  },
  {
   "id": 477,
   "ja": "　ドローのコマンドのひとつです。\n　ドローで敵から取り出した魔法を、そのまま使ってしまう\nコマンドで、１回の行動で、魔法を使うところまで行なえま\nすが、魔法の効果はランダムとなり、一度に１個しか取り出\nせません。\n",
-  "en": "",
+  "en": "  One of the Draw commands.\n  It uses the magic drawn from an enemy just as it is; a\nsingle action takes you all the way to casting the\nmagic, but the magic's effect is random, and only 1 can\nbe drawn out at a time.\n",
   "max": 340
  },
  {
   "id": 478,
   "ja": "基本用語／特殊技",
-  "en": "",
+  "en": "Basic Terms / Special Moves",
   "max": 288
  },
  {
   "id": 479,
   "ja": "　キャラクターが、バトルでピンチになると使えるように\nなる技のことです。\n　使える技の種類は、キャラクターごとに違いますが、\nどの技も強力で、大きな効果を持っています。\n",
-  "en": "",
+  "en": "  Moves a character becomes able to use when in a\npinch in battle.\n  The kinds of moves differ for each character, but\nevery one is powerful and has a big effect.\n",
   "max": 340
  },
  {
   "id": 480,
   "ja": "基本用語／能力値",
-  "en": "",
+  "en": "Basic Terms / Stats",
   "max": 288
  },
  {
   "id": 481,
   "ja": "\n　{06:24}能力値{06:27}とは、キャラクターが戦ったり、魔法を使ったり、\nダメージを防いだりする能力を数字で表したものです。\n　ＨＰ、力、体力、魔力、精神、早さ、回避、命中、運の\n９種類があり、それぞれ別々の意味を持っています。\n",
-  "en": "",
+  "en": "\n  {06:24}Stats{06:27} are numbers showing a character's ability to\nfight, use magic, ward off damage and so on.\n  There are 9: HP, Strength, Vitality, Magic, Spirit,\nSpeed, Evasion, Hit and Luck, each with its own meaning.\n",
   "max": 340
  },
  {
   "id": 482,
   "ja": "どの能力値を調べますか",
-  "en": "",
+  "en": "Which stat do you want to look up?",
   "max": 288
  },
  {
   "id": 483,
   "ja": "{0B:21:92}ＨＰ\n{0B:21:93}力\n{0B:21:94}体力\n{0B:21:95}魔力\n{0B:21:96}精神\n{0B:21:97}早さ\n{0B:21:99}回避\n{0B:21:9A}命中\n{0B:21:98}運\n",
-  "en": "",
+  "en": "{0B:21:92}HP\n{0B:21:93}Strength\n{0B:21:94}Vitality\n{0B:21:95}Magic\n{0B:21:96}Spirit\n{0B:21:97}Speed\n{0B:21:99}Evasion\n{0B:21:9A}Hit\n{0B:21:98}Luck\n",
   "max": 340
  },
  {
@@ -2912,67 +2912,67 @@
  {
   "id": 485,
   "ja": "\n　{06:24}ヒット・ポイント{06:27}のことです。\n　キャラクターの生命力を数値で表したもので、０になると\nキャラクターは戦闘不能になってしまいます。\n",
-  "en": "",
+  "en": "\n  This means {06:24}Hit Points{06:27}.\n  A number showing the character's life force; when it\nhits 0, the character is KO'd.\n",
   "max": 340
  },
  {
   "id": 486,
   "ja": "力",
-  "en": "Str",
+  "en": "Strength",
   "max": 288
  },
  {
   "id": 487,
   "ja": "\n　{06:25}たたかう{06:27}などの物理的な攻撃が、どのくらいの\nダメージを与えるのかを表した数値です。\n　値が大きいほど、相手に大きなダメージを与える\nことができます。\n",
-  "en": "",
+  "en": "\n  A number showing how much damage physical attacks\nsuch as {06:25}Attack{06:27} deal.\n  The higher it is, the more damage you can deal to the\nopponent.\n",
   "max": 340
  },
  {
   "id": 488,
   "ja": "体力",
-  "en": "Vit",
+  "en": "Vitality",
   "max": 288
  },
  {
   "id": 489,
   "ja": "\n　物理的な攻撃を受けたときに、どのくらいダメージ\nを受けるかを表した数値です。\n　値が大きいほど、受けるダメージは小さくなります。\n",
-  "en": "",
+  "en": "\n  A number showing how much damage you take when hit\nby a physical attack.\n  The higher it is, the less damage you take.\n",
   "max": 340
  },
  {
   "id": 490,
   "ja": "魔力",
-  "en": "Mag",
+  "en": "Magic",
   "max": 288
  },
  {
   "id": 491,
   "ja": "\n　魔法で攻撃するとき、どれくらいのダメージを与えら\nれるかを表した数値です。\n　値が大きいほど、相手に大きなダメージを与えること\nができます。\n　また、ステータス異常をおこすような魔法では、この値が\n大きいほど、ステータス異常をおこしやすくなり、回復魔法\nでは、この値が大きいほど回復するＨＰが多くなります。\n",
-  "en": "",
+  "en": "\n  A number showing how much damage you can deal when\nattacking with magic.\n  The higher it is, the more damage you can deal to\nthe opponent.\n  Also, with magic that causes status ailments, the\nhigher it is, the more easily they take hold; with\nhealing magic, the higher it is, the more HP is restored.\n",
   "max": 340
  },
  {
   "id": 492,
   "ja": "精神",
-  "en": "Spr",
+  "en": "Spirit",
   "max": 288
  },
  {
   "id": 493,
   "ja": "\n　魔法で攻撃されたとき、どのくらいのダメージを受けるか\nを表した数値です。\n　値が大きいほど、受けるダメージは小さくなります。\n",
-  "en": "",
+  "en": "\n  A number showing how much damage you take when\nattacked with magic.\n  The higher it is, the less damage you take.\n",
   "max": 340
  },
  {
   "id": 494,
   "ja": "早さ",
-  "en": "Spd",
+  "en": "Speed",
   "max": 288
  },
  {
   "id": 495,
   "ja": "\n　キャラクターの行動スピードを表した数値です。\n　値が大きいほど、ＡＴＢゲージの上がるスピードが早く\nなります。\n",
-  "en": "",
+  "en": "\n  A number showing how quickly the character acts.\n  The higher it is, the faster the ATB gauge\nfills up.\n",
   "max": 340
  },
  {
@@ -2984,19 +2984,19 @@
  {
   "id": 497,
   "ja": "\n　いろいろな行動に関係する数値です。\n　値が大きければ、大きいほど、バトルで有利になります。\n",
-  "en": "",
+  "en": "\n  A number tied to all sorts of actions.\n  The higher it is, the more it helps you in battle.\n",
   "max": 340
  },
  {
   "id": 498,
   "ja": "回避",
-  "en": "Eva",
+  "en": "Evasion",
   "max": 288
  },
  {
   "id": 499,
   "ja": "\n　物理攻撃を受けたときに、どれくらい避けられるかを\n表した数値です。\n　大きければ、大きいほど、物理攻撃は当たりにくくな\nります。\n",
-  "en": "",
+  "en": "\n  A number showing how well you can dodge physical\nattacks.\n  The higher it is, the harder it is for physical attacks\nto hit.\n",
   "max": 340
  },
  {
@@ -3008,19 +3008,19 @@
  {
   "id": 501,
   "ja": "\n　{06:24}命中率{06:27}のことで、{06:25}たたかう{06:27}で攻撃したときに、どれくらい\n攻撃が当たるかを表した数値です。\n　大きければ、大きいほど当たりやすいのですが、実際に\n攻撃が当たるか当たらないかは、対象の回避の数値も関\n係するので、命中だけで、決まることはありません。\n",
-  "en": "",
+  "en": "\n  This means {06:24}hit rate{06:27}: a number showing how likely an\nattack with {06:25}Attack{06:27} is to land.\n  The higher it is, the more likely to hit, but whether an\nattack actually lands also depends on the target's\nEvasion, so Hit alone never decides it.\n",
   "max": 340
  },
  {
   "id": 502,
   "ja": "基本用語／アビリティ",
-  "en": "",
+  "en": "Basic Terms / Abilities",
   "max": 288
  },
  {
   "id": 503,
   "ja": "　Ｇ．Ｆ．の能力のひとつで、ＡＰを入手することにより\nＧ．Ｆ．が修得してゆきます。\n　アビリティはキャラクターに特殊な能力を与えますが、\nアビリティを使えるようになるには、Ｇ．Ｆ．をジャンクション\nしなければなりません。\n\n　アビリティには、数多くの種類があり、いろいろな効果を\n持っていますが、大きく分けると６種類に分けられます。\n",
-  "en": "",
+  "en": "  One of the powers of G.F.; G.F. learn them one by one\nby gaining AP.\n  Abilities give characters special powers, but\nto be able to use abilities, you have to junction\nthe G.F.\n\n  There are many kinds of abilities with all sorts of\neffects, but broadly they fall into 6 kinds.\n",
   "max": 340
  },
  {
@@ -3032,79 +3032,79 @@
  {
   "id": 505,
   "ja": "{0B:21:9D}ジャンクションアビリティ\n{0B:21:9E}コマンドアビリティ\n{0B:21:9F}キャラアビリティ\n{0B:22:20}パーティアビリティ\n{0B:22:21}Ｇ．Ｆ．アビリティ\n{0B:22:22}メニューアビリティ\n",
-  "en": "",
+  "en": "{0B:21:9D}Junction Abilities\n{0B:21:9E}Command Abilities\n{0B:21:9F}Character Abilities\n{0B:22:20}Party Abilities\n{0B:22:21}G.F. Abilities\n{0B:22:22}Menu Abilities\n",
   "max": 340
  },
  {
   "id": 506,
   "ja": "ジャンクションアビリティ",
-  "en": "",
+  "en": "Junction Abilities",
   "max": 288
  },
  {
   "id": 507,
   "ja": "　・キャラクターの能力値・属性・ステータスに魔法がジャンク\n　　ションできるようにするアビリティです。\n　・アビリティを修得しているＧ．Ｆ．をキャラクターにジャンク\n　　ションさせるだけで、有効になります。\n　・メニュー上では{05:45}のアイコンで表されます。\n",
-  "en": "",
+  "en": "  · Abilities that let magic be junctioned to a\n    character's stats, elements and status.\n  · They take effect just by junctioning a G.F. that has\n    learned the ability to a character.\n  · In the menu, they're marked with the {05:45} icon.\n",
   "max": 340
  },
  {
   "id": 508,
   "ja": "コマンドアビリティ",
-  "en": "",
+  "en": "Command Abilities",
   "max": 288
  },
  {
   "id": 509,
   "ja": "　・バトル中に使えるコマンドとなるアビリティです。\n　・アビリティを修得しているＧ．Ｆ．をキャラクターにジャンク\n　　ションさせてから、キャラクターのコマンドにアビリティを\n　　セットすると、コマンドとして使えるようになります。\n　・メニュー上では{05:46}のアイコンで表されます。",
-  "en": "",
+  "en": "  · Abilities that become commands usable in battle.\n  · Junction a G.F. that has learned the ability to a\n    character, then set the ability as a command, and it\n    can be used as one.\n  · In the menu, they're marked with the {05:46} icon.",
   "max": 340
  },
  {
   "id": 510,
   "ja": "キャラアビリティ",
-  "en": "",
+  "en": "Character Abilities",
   "max": 288
  },
  {
   "id": 511,
   "ja": "　・キャラクターに特殊な能力を与えるアビリティです。\n　・アビリティを修得しているＧ．Ｆ．をキャラクターにジャンク\n　　ションさせてから、キャラアビリティをセットすると、有効\n　　になります。\n　・メニュー上では{05:48}のアイコンで表されます。",
-  "en": "",
+  "en": "  · Abilities that give a character special powers.\n  · Junction a G.F. that has learned the ability to a\n    character, then set the character ability, and it\n    takes effect.\n  · In the menu, they're marked with the {05:48} icon.",
   "max": 340
  },
  {
   "id": 512,
   "ja": "パーティアビリティ",
-  "en": "",
+  "en": "Party Abilities",
   "max": 288
  },
  {
   "id": 513,
   "ja": "　・パーティに特殊な能力を与えるアビリティです。\n　・アビリティを修得しているＧ．Ｆ．をキャラクターにジャンク\n　　ションさせてから、パーティアビリティをセットすると、有効\n　　になります。\n　・メニュー上では{05:49}のアイコンで表されます。\n",
-  "en": "",
+  "en": "  · Abilities that give the party special powers.\n  · Junction a G.F. that has learned the ability to a\n    character, then set the party ability, and it takes\n    effect.\n  · In the menu, they're marked with the {05:49} icon.\n",
   "max": 340
  },
  {
   "id": 514,
   "ja": "Ｇ．Ｆ．アビリティ",
-  "en": "",
+  "en": "G.F. Abilities",
   "max": 288
  },
  {
   "id": 515,
   "ja": "　・Ｇ．Ｆ．自体の能力を上げるアビリティです。\n　・Ｇ．Ｆ．がアビリティを修得すれば有効になります。\n　・メニュー上では{05:4A}のアイコンで表されます。\n",
-  "en": "",
+  "en": "  · Abilities that raise the G.F.'s own powers.\n  · They take effect once the G.F. learns the ability.\n  · In the menu, they're marked with the {05:4A} icon.\n",
   "max": 340
  },
  {
   "id": 516,
   "ja": "メニューアビリティ",
-  "en": "",
+  "en": "Menu Abilities",
   "max": 288
  },
  {
   "id": 517,
   "ja": "　・メニュー上で特殊な効果のあるアビリティです。\n　・Ｇ．Ｆ．がアビリティを修得すれば有効になります。\n　・メニュー上では{05:4B}のアイコンで表されます。\n",
-  "en": "",
+  "en": "  · Abilities with special effects in the menu.\n  · They take effect once the G.F. learns the ability.\n  · In the menu, they're marked with the {05:4B} icon.\n",
   "max": 340
  },
  {
@@ -3116,43 +3116,43 @@
  {
   "id": 519,
   "ja": "{0B:22:24}属性について\n{0B:22:25}属性攻撃\n{0B:22:26}属性防御\n",
-  "en": "",
+  "en": "{0B:22:24}About Elements\n{0B:22:25}Elemental Attack\n{0B:22:26}Elemental Defense\n",
   "max": 340
  },
  {
   "id": 520,
   "ja": "属性／属性について",
-  "en": "",
+  "en": "Elements / About Elements",
   "max": 288
  },
  {
   "id": 521,
   "ja": "　{06:24}属性{06:27}とは物体やエネルギーの性質のことで、炎・冷気・\n雷・地・毒・風・水・聖の８種類があります。\n　たとえば、炎の属性の魔法は、炎の性質を持っていて、\n冷気の属性のモンスターは冷気の性質を持っている、\nということです。\n　この性質によってダメージが変化することがあります。\n\n　また、どの属性にも属さない、無属性という性質もあ\nります。\n　無属性は、属性による影響をいっさい受けません。",
-  "en": "",
+  "en": "  {06:24}Elements{06:27} are properties of things or energy: Fire, Cold,\nThunder, Earth, Poison, Wind, Water and Holy, 8 in all.\n  For example, Fire-element magic has the property of\nfire, and a Cold-element monster has the property of\ncold.\n  Damage can change because of these properties.\n\n  There's also a property called non-elemental, which\nbelongs to no element.\n  Non-elemental is not affected by elements at all.",
   "max": 340
  },
  {
   "id": 522,
   "ja": "属性／属性攻撃",
-  "en": "",
+  "en": "Elements / Elemental Attack",
   "max": 288
  },
  {
   "id": 523,
   "ja": "　属性のついている攻撃、もしくは攻撃に属性をつける\nことです。\n　攻撃に属性がついたことより、攻撃を受ける側の属性\nによっては、ダメージ数値が変化します。\n　魔法は、ファイアは炎属性というように、最初から属性\nがついているものが多いです。\n",
-  "en": "",
+  "en": "  An attack with an element, or giving an element to an\nattack.\n  With an element on the attack, the damage dealt can\nchange depending on the element of whoever is hit.\n  Much magic has an element from the start; Fire, for\nexample, is Fire-element.\n",
   "max": 340
  },
  {
   "id": 524,
   "ja": "属性／属性防御",
-  "en": "",
+  "en": "Elements / Elemental Defense",
   "max": 288
  },
  {
   "id": 525,
   "ja": "　防御に属性がついている、もしくは防御に属性をつける\nことです。\n　属性攻撃を受けたときに、防御側に属性がついていると、\nダメージが変化します。\n　たとえば、炎の属性の攻撃を受けた場合、炎の属性無効\nだと、その攻撃はダメージを受けず、吸収だと、ダメージ分の\nＨＰを回復することができます。\n　反対に炎の属性に弱い場合は、炎属性の攻撃により、通\n常よりも多い、ダメージを与えることができます。\n",
-  "en": "",
+  "en": "  Defense with an element, or giving an element to\ndefense.\n  When hit by an elemental attack, damage changes if\nthe defender has an element.\n  For example, when hit by a Fire-element attack, a\ndefender immune to Fire takes no damage, and one that\nabsorbs it regains HP equal to the damage.\n  On the other hand, if the target is weak to Fire, a\nFire-element attack deals more damage than usual.\n",
   "max": 340
  },
  {
@@ -3164,79 +3164,79 @@
  {
   "id": 527,
   "ja": "{0B:22:28}ステータスについて\n{0B:22:29}ステータス攻撃\n{0B:22:2A}ステータス防御\n{0B:22:2B}ステータスの種類\n",
-  "en": "",
+  "en": "{0B:22:28}About Status\n{0B:22:29}Status Attack\n{0B:22:2A}Status Defense\n{0B:22:2B}Types of Status\n",
   "max": 340
  },
  {
   "id": 528,
   "ja": "ステータス／ステータスについて",
-  "en": "",
+  "en": "Status / About Status",
   "max": 288
  },
  {
   "id": 529,
   "ja": "　{06:24}ステータス{06:27}とは、毒や、石化といった状態を表したもので、\n「ステータスが変化する」という場合、状態が変化したこと\nになります。\n　ステータスには、毒や石化といった、不利になるものだけで\nなく、プロテスやダブルといった有利になるものもあります。\n　また、ステータスの変化は、キャラクター・敵の両方におこ\nります。",
-  "en": "",
+  "en": "  {06:24}Status{06:27} describes a condition, like poison or\npetrification; when \"status changes,\" the condition has\nchanged.\n  Besides harmful ones like poison or petrification,\nstatus includes helpful ones like Protect or Double.\n  And status changes happen to both characters and\nenemies.",
   "max": 340
  },
  {
   "id": 530,
   "ja": "ステータス／ステータス攻撃",
-  "en": "",
+  "en": "Status / Status Attack",
   "max": 288
  },
  {
   "id": 531,
   "ja": "　{06:24}ステータス攻撃{06:27}とは、ステータス変化のついている攻撃、\nもしくは攻撃にステータス変化をつけることをいいます。\n　攻撃にステータス変化がついたことより、攻撃を受ける\n側のステータスを変化させることができます。\n　魔法は、スリプルは睡眠のステータス変化というように、\n最初からステータス変化がついているものが多いです。\n",
-  "en": "",
+  "en": "  {06:24}Status attack{06:27} means an attack with a status change,\nor giving a status change to an attack.\n  With a status change on the attack, it can change the\nstatus of whoever is hit.\n  Much magic has a status change from the start;\nSleep, for example, changes status to sleep.\n",
   "max": 340
  },
  {
   "id": 532,
   "ja": "ステータス／ステータス防御",
-  "en": "",
+  "en": "Status / Status Defense",
   "max": 288
  },
  {
   "id": 533,
   "ja": "　{06:24}ステータス防御{06:27}とは、防御にステータス防御がついている、\nもしくは防御にステータス防御をつけることをいいます。\n　ステータス変化の攻撃を受けたときに、防御側にステー\nタス防御がついていると、ステータス変化を防ぎます。\n　たとえば、石化のステータス変化攻撃を受けた場合、石\n化のステータス防御だと、そのステータス変化はおこらなく\nなります。\n",
-  "en": "",
+  "en": "  {06:24}Status defense{06:27} means defense with status defense on\nit, or giving status defense to defense.\n  When hit by a status-changing attack, status defense\non the defender prevents the status change.\n  For example, when hit by a petrifying attack, petrify\nstatus defense keeps that status change from\nhappening.\n",
   "max": 340
  },
  {
   "id": 534,
   "ja": "どのステータスを調べますか　　　　　　１／３",
-  "en": "",
+  "en": "Which status do you want to look up?  1/3",
   "max": 288
  },
  {
   "id": 535,
   "ja": "{0B:22:2E}戦闘不能・即死\n{0B:22:2F}毒\n{0B:22:30}石化\n{0B:22:31}暗闇\n{0B:22:32}沈黙\n{0B:22:34}ゾンビ\n{0B:22:35}睡眠\n{0B:22:33}バーサク\n{0B:22:36}ヘイスト\n{0B:22:37}スロウ\n",
-  "en": "",
+  "en": "{0B:22:2E}KO / Instant Death\n{0B:22:2F}Poison\n{0B:22:30}Petrify\n{0B:22:31}Darkness\n{0B:22:32}Silence\n{0B:22:34}Zombie\n{0B:22:35}Sleep\n{0B:22:33}Berserk\n{0B:22:36}Haste\n{0B:22:37}Slow\n",
   "max": 340
  },
  {
   "id": 536,
   "ja": "どのステータスを調べますか　　　　　　２／３",
-  "en": "",
+  "en": "Which status do you want to look up?  2/3",
   "max": 288
  },
  {
   "id": 537,
   "ja": "{0B:22:38}ストップ\n{0B:22:39}リジェネ\n{0B:22:3A}プロテス\n{0B:22:3B}シェル\n{0B:22:3C}リフレク\n{0B:22:3D}オーラ\n{0B:22:3E}カーズ\n{0B:22:3F}死の宣告\n{0B:22:40}無敵\n{0B:22:41}石化中\n",
-  "en": "",
+  "en": "{0B:22:38}Stop\n{0B:22:39}Regen\n{0B:22:3A}Protect\n{0B:22:3B}Shell\n{0B:22:3C}Reflect\n{0B:22:3D}Aura\n{0B:22:3E}Curse\n{0B:22:3F}Doom\n{0B:22:40}Invincible\n{0B:22:41}Petrifying\n",
   "max": 340
  },
  {
   "id": 538,
   "ja": "どのステータスを調べますか　　　　　　３／３",
-  "en": "",
+  "en": "Which status do you want to look up?  3/3",
   "max": 288
  },
  {
   "id": 539,
   "ja": "{0B:22:42}レビテト\n{0B:22:43}混乱\n{0B:22:44}ダブル\n{0B:22:45}トリプル\n{0B:22:46}ぼうぎょ　\n{0B:22:47}体力０\n{0A:77}{0B:22:48}ヴァリー{0A:3F}\n",
-  "en": "",
+  "en": "{0B:22:42}Levitate\n{0B:22:43}Confusion\n{0B:22:44}Double\n{0B:22:45}Triple\n{0B:22:46}Defend\n{0B:22:47}Vit 0\n{0A:77}{0B:22:48}Vari{0A:3F}\n",
   "max": 340
  },
  {
