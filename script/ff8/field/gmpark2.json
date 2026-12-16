@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "分隊長\n「おまえらを生かしておくわけには\n　いかんのだ！」{01}「このままではイデア様に\n　申し訳がたたん！」{01}「イデア様は\n　きびしいお方だからな！」",
-  "en": "Squad Leader\n\"We can't let you\n live!\"{01}\"Otherwise, I'll have no excuse\n to give Lady Edea!\"{01}\"Lady Edea is\n a strict lady!\""
+  "en": "Squad Leader\n\"We can't let you\n live!\"{01}\"Otherwise, I'll have no excuse\n to give Lady Edea!\"{01}\"Lady Edea is\n a strict one!\""
  },
  {
   "id": 1,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "（あとは{03:30}たち\n　なんとかしてくれるやんね）",
-  "en": "(The rest, {03:30} and them'll\n take care of somehow, right?)"
+  "en": "({03:30} and them'll\n take care of the rest somehow, right?)"
  },
  {
   "id": 8,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "ゼル\n「でも、実際に、これがそうかと思うと……」",
-  "en": "Zell\n\"But actually thinkin' this is it...\""
+  "en": "Zell\n\"But now that it's really happenin'...\""
  },
  {
   "id": 17,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "（……みんな何ゆうてんねん）{01}（……{03:30}がみんなを選んだんは\n　信じてくれたからやねんで）",
-  "en": "(...What're y'all sayin'){01}(...{03:30} picked y'all\n 'cause he believed in you)"
+  "en": "(...What're y'all sayin'?){01}(...{03:30} picked y'all\n 'cause he believed in you.)"
  },
  {
   "id": 23,
@@ -127,6 +127,6 @@
  {
   "id": 25,
   "ja": "（そうやんね、{03:30}）",
-  "en": "(Ain't that right, {03:30})"
+  "en": "(Ain't that right, {03:30}?)"
  }
 ]

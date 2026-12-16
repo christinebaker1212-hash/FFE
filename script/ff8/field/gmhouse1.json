@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "整備兵\n「まいったなこりゃ……\n　おい、どうするよ」",
-  "en": "Maintenance Soldier\n\"Well, this is a fine mess...\n Hey, what do we do.\""
+  "en": "Maintenance Soldier\n\"Well, this is a fine mess...\n Hey, what do we do?\""
  },
  {
   "id": 8,
   "ja": "整備兵\n「どうするよったっておまえ\n　しょうがねえだろ……」",
-  "en": "Maintenance Soldier\n\"What do we do, you say,\n ain't nothin' we can do...\""
+  "en": "Maintenance Soldier\n\"Whaddya mean, what do we do?\n ain't nothin' we can do...\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "整備兵\n「おい、そりゃヤバイだろ！」{01}「もし何かあったときに、\n　基地司令にバレたらどうすんだよ！」",
-  "en": "Maintenance Soldier\n\"Hey, that's bad news!\"{01}\"If somethin' happens and\n the base commander finds out, then what!\""
+  "en": "Maintenance Soldier\n\"Hey, that's bad news!\"{01}\"If somethin' happens and\n the base commander finds out, then what?!\""
  },
  {
   "id": 12,
@@ -92,6 +92,6 @@
  {
   "id": 18,
   "ja": "セルフィ\n「バレちゃったもんは\n　しょうがないよね」{01}「だから、\n　ハデにいこう！」",
-  "en": "Selphie\n\"We got caught,\n so no help for it.\"{01}\"So,\n let's go out with a bang!\""
+  "en": "Selphie\n\"We got caught,\n so it can't be helped.\"{01}\"So,\n let's go out with a bang!\""
  }
 ]

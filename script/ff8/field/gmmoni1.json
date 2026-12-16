@@ -52,27 +52,27 @@
  {
   "id": 10,
   "ja": "『{0E:20}陸軍\n　ミサイルランチャー\n　ＣＧＲ４０８３Ｂ』",
-  "en": "\"{0E:20} Army\n Missile Launcher\n CGR4083B.\""
+  "en": "\"{0E:20} Army\n Missile Launcher\n CGR4083B\""
  },
  {
   "id": 11,
   "ja": "『{0E:20}陸軍\n　巡航ミサイル\n　ＢＡＧ０００３Ａ』",
-  "en": "\"{0E:20} Army\n Cruise Missile\n BAG0003A.\""
+  "en": "\"{0E:20} Army\n Cruise Missile\n BAG0003A\""
  },
  {
   "id": 12,
   "ja": "『{0E:20}軍\n　上級兵』",
-  "en": "\"{0E:20} Army\n Elite Soldier.\""
+  "en": "\"{0E:20} Army\n Elite Soldier\""
  },
  {
   "id": 13,
   "ja": "『{0E:20}軍\n　一般兵』",
-  "en": "\"{0E:20} Army\n Private.\""
+  "en": "\"{0E:20} Army\n Private\""
  },
  {
   "id": 14,
   "ja": "セルフィ\n「あれ？　エラーが出ちゃった。\n　目標の変更は無理みたいだよ」",
-  "en": "Selphie\n\"Huh?  I got an error.\n Looks like changing the target's impossible.\""
+  "en": "Selphie\n\"Huh?  I got an error.\n Looks like we can't change the target.\""
  },
  {
   "id": 15,
@@ -97,17 +97,17 @@
  {
   "id": 19,
   "ja": "ゼル\n「終了してどうするんだよ！\n　何もしてねーじゃねーか！」",
-  "en": "Zell\n\"What're you quittin' for!\n You didn't do nothin'!\""
+  "en": "Zell\n\"What're you quittin' for?!\n You didn't do nothin'!\""
  },
  {
   "id": 20,
   "ja": "{03:34}\n「これって座標入力式のタイプかな？」{01}「だとしたら、着弾誤差を目一杯大きくしたら、\n　目標から外れるかもしれないよ」",
-  "en": "{03:34}\n\"Is this a coordinate-input type?\"{01}\"Then if we make the impact margin really big,\n it might miss the target?\""
+  "en": "{03:34}\n\"Is this a coordinate-input type?\"{01}\"If so, maxing out the impact margin\n might make it miss the target.\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「あはははははははは！　何これ？\n　なんの意味があるんだろうね」",
-  "en": "{03:34}\n\"Ahahahahahahaha!  What's this?\n What's the point of it, I wonder.\""
+  "en": "{03:34}\n\"Ahahahahahahaha!  What's this?\n What's it even for?\""
  },
  {
   "id": 22,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "{03:34}\n「え～っ！？　ダメだよ！\n　終了してもなんの意味もないよ！」",
-  "en": "{03:34}\n\"Whaa!?  No good!\n There's no point quitting!\""
+  "en": "{03:34}\n\"Whaaat!?  No way!\n There's no point quitting!\""
  },
  {
   "id": 25,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "キスティス\n「いま終了しても、なんの意味もないわ。\n　やり残してることがあるでしょ」",
-  "en": "Quistis\n\"Quitting now would be pointless.\n You've left something undone, haven't you.\""
+  "en": "Quistis\n\"Quitting now would be pointless.\n You've left something undone, haven't you?\""
  },
  {
   "id": 30,

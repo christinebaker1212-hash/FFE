@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "アーヴァイン\n「…って、ウッソ～！\n　こりゃハズレって感じだな」",
-  "en": "Irvine\n\"...Not~!\n This one's a dud, looks like.\""
+  "en": "Irvine\n\"...Just kidding~!\n This one's a dud, looks like.\""
  },
  {
   "id": 54,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "アーヴァイン\n「………………」{01}「………………」{01}「おわったぜ！\n　いっちょあがりっつー感じぃ」",
-  "en": "Irvine\n\"................\"{01}\"................\"{01}\"Done!\n One job finished, y'know.\""
+  "en": "Irvine\n\"................\"{01}\"................\"{01}\"Done!\n One down, y'know.\""
  },
  {
   "id": 58,
@@ -297,12 +297,12 @@
  {
   "id": 59,
   "ja": "ゼル\n「おい、どこへ行くんだよ！\n　まだここを調べきってないぜ」",
-  "en": "Zell\n\"Hey, where're you goin'!\n We ain't done checkin' here yet.\""
+  "en": "Zell\n\"Hey, where're you goin'?!\n We ain't done checkin' here yet.\""
  },
  {
   "id": 60,
   "ja": "{03:34}\n「ちょっと、どこへ行くの！\n　まだここを調べきってないよ」",
-  "en": "{03:34}\n\"Hey, where are you going!\n We're not done checking here yet.\""
+  "en": "{03:34}\n\"Hey, where are you going?!\n We're not done checking here yet.\""
  },
  {
   "id": 61,
