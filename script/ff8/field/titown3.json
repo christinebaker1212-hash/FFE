@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "ワッツ\n「街には警備の兵士がいっぱいッス！\n　気を付けてくださいッス！」{01}「ホテルも今は泊めてもらえないらしいッスよ。\n　調子悪くなったら『フクロウの涙』ッスよ！\n　むちゃむちゃ効くッス！」{01}「確か、街のはずれに住んでる爺さんの家に……{09:60}\n　……まぁいいッスよね、ＳｅｅＤさんたち\n　強いッスから、大丈夫ッスよね」",
-  "en": "Watts\n\"Town's full of guard soldiers, sir!\n Please be careful, sir!\"{01}\"Hotel won't take anyone now either, sir.\n If you feel bad, it's 'Owl's Tears', sir!\n Works like crazy, sir!\"{01}\"I think at the old man's place at town's edge...{09:60}\n ...well, never mind, sir, you SeeDs\n are strong, so you'll be fine, sir.\""
+  "en": "Watts\n\"Town's full of guard soldiers, sir!\n Please be careful, sir!\"{01}\"Hotel won't take anyone now either, sir.\n If you feel poorly, get some 'Owl's Tears,' sir!\n Works like crazy, sir!\"{01}\"I think the old man at the edge of town has...{09:60}\n ...well, never mind, sir, you SeeDs\n are strong, so you'll be fine, sir.\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ゾーンのそっくりさん\n「オイラ、まんずはゾーン兄貴の\n　格好だけでも真似すれば」{01}「ちったぁ\n　兄貴に近づけるかなぁと\n　思ったけんども」{01}「田舎さ出てきたかいが\n　あったべさ……\n　よがっだ、よがっだ」",
-  "en": "Zone Look-alike\n\"I figured if I jus' copied\n Big Bro Zone's getup first.\"{01}\"I'd get a mite\n closer to Big Bro,\n I reckoned.\"{01}\"Comin' out from the sticks\n was worth it, it was...\n Good thing, good thing.\""
+  "en": "Zone Look-alike\n\"I figured if I jus' copied\n Big Bro Zone's getup first,\"{01}\"I'd get a mite\n closer to Big Bro,\n I reckoned.\"{01}\"Comin' out from the sticks\n was worth it, it was...\n Good thing, good thing.\""
  },
  {
   "id": 25,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "只今{06:25}【{0E:2D}】{06:27}行きの列車は運休中です。",
-  "en": "The train for {06:25}[{0E:2D}]{06:27} is not running now."
+  "en": "The train for {06:25}[{0E:2D}]{06:27} is currently out of service."
  },
  {
   "id": 30,

@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「ワッツがまた……\n　置いてけぼりくらってたわね」{01}「すごい顔して走っていくから\n　おもしろいのよね～」",
-  "en": "\"Watts got...\n left behind again.\"{01}\"He runs off with such a face,\n it's hilarious~\""
+  "en": "\"Watts got...\n left behind again.\"{01}\"He makes such a face when he runs,\n it's hilarious~\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「俺ってさぁ……歌って踊れるハイパ～な\n　ジャーナリスト目指してるんだけど……」{01}「なかなか認められなくて\n　最近煮詰まってるんだよなぁ……」",
-  "en": "\"So, like... I'm aiming to be a hype~r\n journalist who sings and dances, but...\"{01}\"nobody recognizes me,\n I've been really stuck lately...\""
+  "en": "\"So, like... I'm aiming to be a hype~r\n journalist who sings and dances, but...\"{01}\"but nobody recognizes me,\n so I've been really stuck lately...\""
  },
  {
   "id": 8,
@@ -47,17 +47,17 @@
  {
   "id": 9,
   "ja": "「そう……だよな？\n　やっぱ、あきらめちゃダメだよな」",
-  "en": "\"Right... huh?\n I really can't give up, huh?\""
+  "en": "\"Right... huh?\n I can't give up after all, can I?\""
  },
  {
   "id": 10,
   "ja": "「そう……だよな？\n　やっぱ、あきらめが肝心だよな」",
-  "en": "\"Right... huh?\n Knowing when to quit is key, huh?\""
+  "en": "\"Right... huh?\n Knowing when to quit is the key, isn't it?\""
  },
  {
   "id": 11,
   "ja": "「アジト列車……壊されたって聞いて\n　……すんごい{09:50}ショック！」{01}「あのワッツの華麗な走りが\n　もう２度と見れないなんて……残念だわ～」",
-  "en": "\"I heard... the Base Train got wrecked\n ...it's such a{09:50} shock!\"{01}\"Never seeing Watts's graceful running\n ever again... what a shame~\""
+  "en": "\"I heard... the Base Train got wrecked\n ...it's such a{09:50} shock!\"{01}\"To never see Watts's graceful running\n again... what a shame~\""
  },
  {
   "id": 12,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「ははは……結局、ジャーナリストにもなれず\n　ぷらぷらしてたら……彼女とけんかばっかりさ」{01}「あの時『あきらめるな』って言われてたら……\n　もうちょっと頑張れたのかなぁ……」{01}「……まぁ、言葉の威力は絶大だってことが\n　わかっただけでも、成長したんだよな、きっと」",
-  "en": "\"Hahaha... I never did become a journalist,\n just loafed around... and fought with my girl.\"{01}\"If you'd told me 'don't give up' back then...\n maybe I could've tried a little harder...\"{01}\"...Well, learning that words carry huge power,\n that alone means I've grown, I'm sure.\""
+  "en": "\"Hahaha... I never did become a journalist,\n just loafed around... and fought with my girl.\"{01}\"If you'd told me 'don't give up' back then...\n maybe I could've tried a little harder...\"{01}\"...Well, just learning how powerful words are\n means I've grown, I'm sure.\""
  },
  {
   "id": 16,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "セルフィ\n「絶体絶命ピ～ンチ！！」",
-  "en": "Selphie\n\"Pi~nch of no escape!!\""
+  "en": "Selphie\n\"Total pi~nch, no way out!!\""
  },
  {
   "id": 24,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{03:30}\n「ああ、心配するな。\n　クライアントの命令だからな」",
-  "en": "{03:30}\n\"Yeah, don't worry.\n It's the client's orders.\""
+  "en": "{03:30}\n\"Yeah, don't worry.\n Client's orders.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{03:30}\n「ああ、心配するな。\n　クライアントの命令だからな」",
-  "en": "{03:30}\n\"Yeah, don't worry.\n It's the client's orders.\""
+  "en": "{03:30}\n\"Yeah, don't worry.\n Client's orders.\""
  },
  {
   "id": 34,

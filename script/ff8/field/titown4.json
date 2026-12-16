@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「ちゃんとエサもらってるかな……{09:50}\n　病気になったりしてないよね……」{01}「……はやく、いっしょに\n　遊びたいよ……ルーク！」",
-  "en": "\"Is he getting fed okay...{09:50}\n he's not getting sick, right...\"{01}\"...I wanna hurry and\n play together... Luke!\""
+  "en": "\"Is he getting fed okay...{09:50}\n he's not getting sick, right...\"{01}\"...I wanna play with you\n again soon... Luke!\""
  },
  {
   "id": 6,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「むかしは、ホテルの主人が\n　模型作るのが上手でのぉ……\n　いっぱい作ってくれたんじゃが」{01}「戦争でおらんようになってから\n　みやげ用の模型は、だ～れも作らんから\n　無くなるのも仕方ないのぉ……」",
-  "en": "\"Long ago, the hotel owner was\n real good at makin' models...\n he made a whole bunch, but.\"{01}\"since he's been gone with the war,\n no~body makes souvenir models,\n so it can't be helped they're gone...\""
+  "en": "\"Long ago, the hotel owner was\n real good at makin' models...\n he made a whole bunch, but...\"{01}\"since he was lost in the war,\n no~body makes souvenir models,\n so it can't be helped they're gone...\""
  },
  {
   "id": 19,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "只今{06:25}【{0E:22}】{06:27}行き列車は運休中です。",
-  "en": "The train for {06:25}[{0E:22}]{06:27} is not running now."
+  "en": "The train for {06:25}[{0E:22}]{06:27} is currently out of service."
  },
  {
   "id": 25,

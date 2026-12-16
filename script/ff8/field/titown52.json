@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「あぁ、パミドール。\n　ま～るくなった君は、素敵だよ」{01}「もちろん、よくボクを殴り倒してた君も\n　ボクには十分、魅力的だったさ」",
-  "en": "\"Ah, Pamidor.\n You're lovely now that you've mellowed out.\"{01}\"Of course, you knocking me flat all the time\n was plenty charming to me too.\""
+  "en": "\"Ah, Pamidor.\n You're lovely now that you've mellowed out.\"{01}\"Of course, the you who used to knock me flat\n was plenty charming to me too.\""
  },
  {
   "id": 4,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「極秘情報その１……\n　『とことん飲みたい時は{06:25}【アフローラ・パブ】{06:27}で』」{01}「『アフローラ』はオーロラという意味らしいわ。\n　オーロラの幻が見えるほど、飲みまくれということよ」",
-  "en": "\"Top secret info, part 1...\n 'To drink all out, the {06:25}[Aphrora Pub]{06:27}'\"{01}\"'Aphrora' seems to mean aurora.\n Drink till you see phantom aurora lights.\""
+  "en": "\"Top secret info, part 1...\n 'For serious drinking, the {06:25}[Aphrora Pub]{06:27}.'\"{01}\"'Aphrora' seems to mean aurora.\n Drink till you see phantom aurora lights.\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「極秘情報その２……\n　『{06:25}【放送局】{06:27}の外はレーザーがビカビカ』」{01}「あの光に当たるとどうなるのかと\n　いつもワタシは心配で、夜も眠れないわ」",
-  "en": "\"Top secret info, part 2...\n 'Lasers flash outside the {06:25}[TV Station]{06:27}'\"{01}\"I always worry what'd happen\n if that light hit me, I can't sleep at night.\""
+  "en": "\"Top secret info, part 2...\n 'Lasers flash outside the {06:25}[TV Station]{06:27}.'\"{01}\"I always worry what'd happen if that\n light hit me.  I can't sleep at night.\""
  },
  {
   "id": 11,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「美しい森は、{0E:20}の侵略の時に……\n　その多くを失った……{09:50}『自由』という名とともに」{01}「ごめんなさい……少し{09:50}……いいえ、かなり\n　あなたたちにとっては、つまらない情報かもね」",
-  "en": "\"The beautiful forest, during the {0E:20} invasion...\n lost much...{09:50} along with the name 'freedom.'\"{01}\"I'm sorry... maybe this was a little{09:50}... no, very\n boring info for you all.\""
+  "en": "\"The beautiful forest... in the {0E:20} invasion...\n lost so much...{09:50} along with the name 'freedom.'\"{01}\"I'm sorry... this may be a little{09:50}... no, very\n boring info for you all.\""
  },
  {
   "id": 14,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "ゾーン\n「{06:25}【学園東】{06:27}行き列車に乗るんだろ？\n　でも、パスは手に入らないぞ」",
-  "en": "Zone\n\"You're taking the {06:25}[Garden East]{06:27} train, right?\n But you can't get passes.\""
+  "en": "Zone\n\"You're taking the {06:25}[Garden East]{06:27} train, right?\n But you won't be able to get passes.\""
  },
  {
   "id": 18,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "ゾーン\n「ＳｅｅＤは３枚だな。\n　班長さんに渡すよ」",
-  "en": "Zone\n\"3 for SeeD, right.\n I'll give 'em to the squad leader.\""
+  "en": "Zone\n\"3 for SeeD, right?\n I'll give 'em to the squad leader.\""
  },
  {
   "id": 24,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{03:34}\n「……ゾーン。{09:60}\n　また会うんだからね」{01}「ちゃんと、生きてないとダメだからね。\n　一緒に{0E:24}独立させるんだから」",
-  "en": "{03:34}\n\"...Zone.{09:60}\n We'll meet again, okay?\"{01}\"You've got to stay alive, okay.\n We're freeing {0E:24} together.\""
+  "en": "{03:34}\n\"...Zone.{09:60}\n We'll meet again, okay?\"{01}\"You've got to stay alive, okay?\n We're gonna free {0E:24} together.\""
  },
  {
   "id": 32,
@@ -177,42 +177,42 @@
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことバラムのルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Balamb's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Balamb's\n and play a game... sound good?\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことガルバディアのルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Galbadia's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Galbadia's\n and play a game... sound good?\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことトラビアのルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Trabia's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Trabia's\n and play a game... sound good?\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことセントラのルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Centra's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Centra's\n and play a game... sound good?\""
  },
  {
   "id": 39,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことドールのルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Dollet's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Dollet's\n and play a game... sound good?\""
  },
  {
   "id": 40,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and F.H.'s\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and F.H.'s\n and play a game... sound good?\""
  },
  {
   "id": 41,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　ここと宇宙のルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Space's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Space's\n and play a game... sound good?\""
  },
  {
   "id": 42,
   "ja": "「このエリアにはないルールを\n　知ってるとは、あんたヤルね。\n　こことエスタのルールをまぜて\n　ゲームをやる……それでいいかい？」",
-  "en": "\"Knowing rules not from this area,\n you're pretty good.\n Let's mix the rules here and Esta's\n and play a game... sound good?\""
+  "en": "\"You know rules not from this area?\n You're pretty good.\n Let's mix the rules here and Esta's\n and play a game... sound good?\""
  },
  {
   "id": 43,
