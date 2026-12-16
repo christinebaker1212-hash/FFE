@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "アーヴァイン\n「あのままだと{03:34}は……\n　ちっくしょう。\n　くやしいよぉ」",
-  "en": "Irvine\n\"Like that, {03:34}'s gonna...\n Dammit.\n This is so frustratin'.\""
+  "en": "Irvine\n\"If she stays like that, {03:34}'s gonna...\n Dammit.\n This is so frustratin'.\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「このまま何もできないなんて\n　{03:34}がかわいそう」",
-  "en": "Quistis\n\"Not being able to do anything like this...\n poor {03:34}.\""
+  "en": "Quistis\n\"Not being able to do a thing for her...\n Poor {03:34}.\""
  },
  {
   "id": 6,
   "ja": "ピエット\n「あの宇宙服生命維持装置は\n　２０分が限度」{01}「予備タンクを使っても\n　プラス５分がいいところだろう」{01}「残念だが運命と思うしか\n　ないだろう」",
-  "en": "Piet\n\"That spacesuit's life support\n lasts 20 minutes at most.\"{01}\"Even with the spare tank,\n plus 5 minutes is the best you'll get.\"{01}\"I'm sorry, but you'll have to\n think of it as fate.\""
+  "en": "Piet\n\"That spacesuit's life support\n lasts 20 minutes at most.\"{01}\"Even with the spare tank,\n 5 more minutes is the best you'll get.\"{01}\"I'm sorry, but you'll have to\n accept it as fate.\""
  },
  {
   "id": 7,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:30}\n「ちがうんだ、エルオーネ。\n　こんなに過去に戻りたいんじゃない」",
-  "en": "{03:30}\n\"Not that, Ellone.\n I don't want to go back this far.\""
+  "en": "{03:30}\n\"That's not it, Ellone.\n I don't want to go back this far.\""
  },
  {
   "id": 14,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "エルオーネ\n「あ……今、同じだった。\n　{03:30}、子供の頃と同じ目したね」{01}「子犬みたいな……\n　すがるような……目……」",
-  "en": "Ellone\n\"Ah... just now, that was the same.\n {03:30}, same eyes as when you were a kid.\"{01}\"Like a puppy's...\n clinging... eyes...\""
+  "en": "Ellone\n\"Ah... just now, you looked the same.\n {03:30}, you had the same eyes as a kid.\"{01}\"Like a puppy's...\n clinging... eyes...\""
  },
  {
   "id": 20,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "エルオーネ\n「行くわよ、{03:30}」{01}「限りなく今に近い過去へ……\n　未来に一番近い……今へ……」",
-  "en": "Ellone\n\"Here we go, {03:30}\"{01}\"To the past nearest to now...\n To the now... nearest to the future...\""
+  "en": "Ellone\n\"Here we go, {03:30}.\"{01}\"To the past nearest to now...\n To the now... nearest to the future...\""
  },
  {
   "id": 25,
@@ -157,6 +157,6 @@
  {
   "id": 31,
   "ja": "ピエット\n「ばかな！\n　どうやって戻るつもりだ？」{01}「結局バック噴射の燃料も尽き\n　生命維持装置も切れて\n　二人とも死ぬのがおちだぞ」",
-  "en": "Piet\n\"Madness!\n How do you plan to get back?\"{01}\"In the end your thruster fuel runs out,\n your life support gives out,\n and you'll both just die?\""
+  "en": "Piet\n\"Madness!\n How do you plan to get back?\"{01}\"Your thruster fuel will run out,\n your life support will give out,\n and you'll both just end up dead!\""
  }
 ]

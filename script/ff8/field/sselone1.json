@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "エルオーネ\n「久しぶりね、{03:30}」",
-  "en": "Ellone\n\"It's been a while, {03:30}\""
+  "en": "Ellone\n\"It's been a while, {03:30}.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "エルオーネ\n「ごめんね、いろいろ。\n　あなたたちを巻き込んで」",
-  "en": "Ellone\n\"I'm sorry, for everything.\n For dragging you all into this.\""
+  "en": "Ellone\n\"I'm sorry about everything.\n For dragging you all into this.\""
  },
  {
   "id": 32,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "エルオーネ\n「過去は変えられなかったけど\n　それを確認できただけでじゅうぶん」",
-  "en": "Ellone\n\"I couldn't change the past,\n but just confirming that was enough.\""
+  "en": "Ellone\n\"I couldn't change the past,\n but just knowing that is enough.\""
  },
  {
   "id": 36,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "{03:30}\n「過去は変えられないって言ったな？」",
-  "en": "{03:30}\n\"You said the past can't be changed?\""
+  "en": "{03:30}\n\"You said the past can't be changed, right?\""
  },
  {
   "id": 41,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{03:30}\n「そうなのか？　本当に過去は変えられない？\n　俺は自分で確かめたい」",
-  "en": "{03:30}\n\"Is that so?  The past truly can't change?\n I want to see for myself.\""
+  "en": "{03:30}\n\"Is it true?  The past can't be changed?\n I want to see for myself.\""
  },
  {
   "id": 44,

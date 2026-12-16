@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "研究員\n「この国の大統領もめずらしいわよね。\n　ああやってみずから宇宙服着て\n　走りまわってるんだもの」",
-  "en": "Researcher\n\"This country's President is unusual, isn't he.\n Running around like that\n in a spacesuit himself.\""
+  "en": "Researcher\n\"This country's President sure is unusual.\n He runs around like that\n in a spacesuit himself.\""
  },
  {
   "id": 6,
   "ja": "クルー\n「エルオーネとは子供の頃からの\n　知り合いだそうだな。\n　ゆっくり話すといい」",
-  "en": "Crew\n\"I hear you've known Ellone\n since you were kids.\n Take your time and talk.\""
+  "en": "Crew\n\"I hear you've known Ellone\n since you were kids.\n Take your time catching up.\""
  },
  {
   "id": 7,
   "ja": "（……ゆっくりなんかしてられない）",
-  "en": "(...I don't have time to take.)"
+  "en": "(...I don't have time to take it easy.)"
  },
  {
   "id": 8,
@@ -77,17 +77,17 @@
  {
   "id": 15,
   "ja": "研究員\n「ルナティック・パンドラが\n　ティアーズ・ポイントにおさまった時」{01}「月のモンスターは未知の力で星に\n　引かれる……。\n　まさか本当におこるとは……」",
-  "en": "Researcher\n\"When Lunatic Pandora\n settles at Tears' Point.\"{01}\"the moon's monsters are drawn to the planet\n by an unknown force...\n I never thought it would really happen...\""
+  "en": "Researcher\n\"When Lunatic Pandora\n settles at Tears' Point...\"{01}\"...moon monsters are drawn to the planet\n by an unknown force...\n I never thought it would really happen...\""
  },
  {
   "id": 16,
   "ja": "補佐官\n「このままじゃここもあぶないです。\n　ルナサイドベースを放棄しましょう！」",
-  "en": "Aide\n\"At this rate it's dangerous here too.\n Let's abandon Lunarside Base!\""
+  "en": "Aide\n\"At this rate, it's dangerous here too.\n Let's abandon Lunarside Base!\""
  },
  {
   "id": 17,
   "ja": "補佐官\n「脱出します！\n　帰還用ポッドへ急いで！」",
-  "en": "Aide\n\"We're escaping!\n Hurry to the return pods!\""
+  "en": "Aide\n\"We're evacuating!\n Hurry to the return pods!\""
  },
  {
   "id": 18,

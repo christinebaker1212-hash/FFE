@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "クルー\n「{0E:21}のパッキング技術は完璧さ」{01}「パッキングされたアデルは自分の力を\n　封じ込められているのと同時に\n　外からのジャンクションをも受け付けない」",
-  "en": "Crew\n\"{0E:21}'s packing technology is perfect.\"{01}\"Packed up, Adel has her own power\n sealed away, and at the same time\n can't accept Junction from outside either.\""
+  "en": "Crew\n\"{0E:21}'s packing technology is perfect.\"{01}\"Packed like that, Adel's power is\n sealed away, and at the same time\n she can't be Junctioned from outside.\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "エルオーネ\n「制御室にはまだいってないでしょ？」{01}「来てきて。\n　おっきな月が見られるから」",
-  "en": "Ellone\n\"Haven't seen the control room yet, right?\"{01}\"Come on, come on.\n You can see a great big moon.\""
+  "en": "Ellone\n\"You haven't been to the control room, right?\"{01}\"Come on, come on.\n You can see a great big moon.\""
  },
  {
   "id": 8,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:30}\n「危険だからエルオーネは\n　制御室で待機しててくれ」",
-  "en": "{03:30}\n\"It's dangerous, so Ellone,\n wait in the control room.\""
+  "en": "{03:30}\n\"It's dangerous, Ellone, so\n wait in the control room.\""
  },
  {
   "id": 14,
