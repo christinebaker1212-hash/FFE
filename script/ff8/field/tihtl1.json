@@ -2,112 +2,112 @@
  {
   "id": 0,
   "ja": "「あら、{03:34}ちゃん！\n　ごめんなさいね。\n　今は泊められないわ……」{01}「大きな声じゃいえないけど……\n　今、ガルバディアから来た、やな奴\n　い～っぱい泊まってるから……」",
-  "en": ""
+  "en": "\"Oh, {03:34} dear!\n I'm sorry.\n I can't put you up right now...\"{01}\"I can't say it too loud, but...\n right now there's a whole lotta nasty\n folks from Galbadia stayin' here...\""
  },
  {
   "id": 1,
   "ja": "「さっきも言ったとおり\n　今は泊められないのよ。\n　ごめんなさいね」{01}「{03:34}ちゃんも、油売ってないで\n　早くガルバディアの奴ら\n　ガツーンといわせてやってよ」",
-  "en": ""
+  "en": "\"Like I said before,\n I can't put you up right now.\n I'm sorry\"{01}\"And {03:34} dear, quit dawdlin'\n and hurry up and give\n those Galbadians a good wallop\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「そっか、仕方ないね。\n　ありがと、お姉さん」",
-  "en": ""
+  "en": "{03:34}\n\"I see, can't be helped.\n Thanks, sis\""
  },
  {
   "id": 3,
   "ja": "「やだ、{03:34}ちゃん\n　子持ちのおばさん捕まえて」{01}「お姉さんなんて……嬉しいねぇ。\n　頑張っておいで、応援してるから！」",
-  "en": ""
+  "en": "\"Oh, {03:34} dear, callin'\n a mother of kids like me\"{01}\"'sis'... how sweet.\n Go give 'em your best, I'm rootin' for you!\""
  },
  {
   "id": 4,
   "ja": "「まだ兵士がいるから、泊まるのは\n　やめといたほうがいいね……」{01}「それより、身を隠せるところに\n　早く行きなさい」{01}「おばさんや、{03:34}ちゃんが\n　待ってるんじゃないのかい？」",
-  "en": ""
+  "en": "\"There's still soldiers around, so\n best not stay here...\"{01}\"More importantly, hurry along\n somewhere you can hide\"{01}\"Isn't the lady\n waitin' for you, {03:34} dear?\""
  },
  {
   "id": 5,
   "ja": "「脱出することにしたんだって？\n　さびしくなるね……」{01}「こんなところで油売ってないで\n　今のうちに早く街を出なさい」{01}「くれぐれも体に気を付けて\n　あんまり無茶するんじゃないよ」",
-  "en": ""
+  "en": "\"I hear you decided to get out?\n It'll be lonely...\"{01}\"Don't dawdle around here,\n hurry and leave town while you can\"{01}\"Take good care of yourself,\n and don't do anything too reckless\""
  },
  {
   "id": 6,
   "ja": "「いらっしゃい。\n　泊まってく？」\n１００ギル\n今度にしとくよ",
-  "en": ""
+  "en": "\"Welcome.\n Stayin' the night?\"\n100 Gil\nMaybe next time"
  },
  {
   "id": 7,
   "ja": "「ありがとう。\n　じゃ、ボクちゃん、はりきって\n　お部屋へご案内よろしく～」",
-  "en": ""
+  "en": "\"Thank you.\n All right, sonny, be a dear\n and show them to their room~\""
  },
  {
   "id": 8,
   "ja": "「また、いつでも泊まりに来てね」",
-  "en": ""
+  "en": "\"Come stay again anytime\""
  },
  {
   "id": 9,
   "ja": "「あら、お金足りないみたいよ」",
-  "en": ""
+  "en": "\"Oh, looks like you're short on money\""
  },
  {
   "id": 10,
   "ja": "「イラシャイマセ\n　オヘヤノヨヤクハ\n　カウンターデオネガイネ」",
-  "en": ""
+  "en": "\"WELCUM\n ROOM RESERVASHUNS\n AT THE COUNTER PLEEZ\""
  },
  {
   "id": 11,
   "ja": "「ゴリヨーアリガト\n　マタキテネ」",
-  "en": ""
+  "en": "\"THANK U FOR USING\n COME AGAIN\""
  },
  {
   "id": 12,
   "ja": "「お金払わないのに入ったら\n　シャダンちゃんに怒らりるんだよ～」",
-  "en": ""
+  "en": "\"If you go in without payin',\n Shadan-chan'll get mad at you~\""
  },
  {
   "id": 13,
   "ja": "「シャダンちゃんはね～\n　ボクのお父さんが作ったから\n　かしこいんだよぉ～」",
-  "en": ""
+  "en": "\"Shadan-chan is~\n smart, 'cause my dad\n built him~\""
  },
  {
   "id": 14,
   "ja": "「シャダンちゃん壊れたら\n　直せる人いないから\n　あんまりコキ使わないでね～」",
-  "en": ""
+  "en": "\"If Shadan-chan breaks,\n nobody can fix him,\n so don't work him too hard~\""
  },
  {
   "id": 15,
   "ja": "「じゃま！」",
-  "en": ""
+  "en": "\"Outta my way!\""
  },
  {
   "id": 16,
   "ja": "「この模型……くやしいけど\n　なかなかの出来だと思うのよね……」",
-  "en": ""
+  "en": "\"This model... I hate to say it,\n but it's pretty well made...\""
  },
  {
   "id": 17,
   "ja": "「そう思わない？」\n良くできてるな\n{03:34}のよりマシだな",
-  "en": ""
+  "en": "\"Don't you think?\"\nIt's well made\nBetter than {03:34}'s"
  },
  {
   "id": 18,
   "ja": "「父さんが作ったんだけど……\n　ほめてもらえると……なんか{09:60}\n　嬉しいわね……変な感じ」",
-  "en": ""
+  "en": "\"My dad made it, but...\n hearing it praised... it kinda{09:60}\n makes me happy... weird feeling\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「ひどぉ～い！\n　あれでも頑張って作ったのに！」",
-  "en": ""
+  "en": "{03:34}\n\"Thaat's mea~n!\n I worked hard on that, you know!\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「冗談だよ……」",
-  "en": ""
+  "en": "{03:30}\n\"Just kidding...\""
  },
  {
   "id": 21,
   "ja": "「……冗談のほうが\n　本音がよく出るって聞くけど……」",
-  "en": ""
+  "en": "\"...They say jokes are when\n people's real feelings come out...\""
  },
  {
   "id": 22,
@@ -117,32 +117,32 @@
  {
   "id": 23,
   "ja": "{03:34}\n「……{03:30}？」",
-  "en": ""
+  "en": "{03:34}\n\"...{03:30}?\""
  },
  {
   "id": 24,
   "ja": "「まぁ……その……ただの噂だから。\n　気悪くしちゃったんなら、ごめ～ん」",
-  "en": ""
+  "en": "\"Well... um... it's just something people say.\n If I upset you, sorry~\""
  },
  {
   "id": 25,
   "ja": "「この模型……急カーブに弱いのよね～。\n　もっと、こうキュッキュって曲がんないかな」",
-  "en": ""
+  "en": "\"This model... it's bad at sharp curves~.\n Wish it'd turn more, like, zip-zip\""
  },
  {
   "id": 26,
   "ja": "「あとは……風車は問題ないとして\n　他の要チェックなところは……う～ん奥が深いわ」",
-  "en": ""
+  "en": "\"Then... the windmill's fine, so\n what else needs checking... hmm, it's deep\""
  },
  {
   "id": 27,
   "ja": "「いつか、この模型を越える\n　究極のジオラマを作るのが私の夢！」",
-  "en": ""
+  "en": "\"Someday, building the ultimate diorama\n that beats this model is my dream!\""
  },
  {
   "id": 28,
   "ja": "「……顔に似合わず、シブイ趣味……\n　そこが魅力的……って言ってくれる\n　カ・レ・シ・大募集中！　よろしく！」",
-  "en": ""
+  "en": "\"...A boyfriend who'll say, 'Odd hobby for\n a face like yours... that's what's cute'...\n W-A-N-T-E-D!  Apply now!\""
  },
  {
   "id": 29,
@@ -152,47 +152,47 @@
  {
   "id": 30,
   "ja": "「カード……？\n　勝負すればいいのね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Cards...?\n You want a match?\"\nYes\nNo"
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことバラムのルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Balamb's\n and play a game\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことガルバディアのルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Galbadia's\n and play a game\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことトラビアのルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Trabia's\n and play a game\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことセントラのルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Centra's\n and play a game\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことドールのルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Dollet's\n and play a game\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことＦ．Ｈ．のルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and F.H.'s\n and play a game\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、ここと宇宙のルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Space's\n and play a game\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知ってるのね？\n　じゃあ、こことエスタのルールをまぜて\n　ゲームをやるわね」",
-  "en": ""
+  "en": "\"You know rules that\n aren't from this area?\n Then let's mix the rules here and Esta's\n and play a game\""
  },
  {
   "id": 39,

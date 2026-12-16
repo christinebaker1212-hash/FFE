@@ -2,52 +2,52 @@
  {
   "id": 0,
   "ja": "{03:34}\n「ここが{06:25}【最初の連結部】{06:27}よ。\n　１回目の切り放しをするところね」",
-  "en": ""
+  "en": "{03:34}\n\"This is the {06:25}[first coupler]{06:27}.\n Where we do the first decoupling\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「ワッツの情報によれば……\n　見回りに来る護衛は２人みたい」{01}「ゼルとセルフィは\n　護衛の動きを見てて」",
-  "en": ""
+  "en": "{03:34}\n\"According to Watts's intel...\n looks like 2 guards come on patrol\"{01}\"Zell and Selphie,\n watch the guards' movements\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「こちらに来るようなら\n　早めに知らせてね」",
-  "en": ""
+  "en": "{03:34}\n\"If they look like they're coming,\n let us know early\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「わかったぜ。\n　オレは左の{06:25}青い{06:27}奴を見る！」",
-  "en": ""
+  "en": "Zell\n\"Got it.\n I'll watch the {06:25}blue{06:27} guy on the left!\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「じゃぁ……\n　右の{06:23}赤い{06:27}の見ま～す！」",
-  "en": ""
+  "en": "Selphie\n\"Then...\n I'll watch the {06:23}red{06:27} one on the right~!\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「特に{06:23}赤い{06:27}服の護衛は\n　距離が近いから……」{01}「{03:30}も自分の目で注意したほうがいいよ。\n　{05:32}を押している間は、左を確認できて\n　離せば元に戻るから」",
-  "en": ""
+  "en": "{03:34}\n\"The guard in {06:23}red{06:27} especially\n is close by, so...\"{01}\"{03:30}, you should keep an eye out too.\n While you hold {05:32}, you can check left,\n and let go to go back\""
  },
  {
   "id": 6,
   "ja": "{05:32}で左を確認",
-  "en": ""
+  "en": "{05:32} to check left"
  },
  {
   "id": 7,
   "ja": "{03:34}\n「それじゃぁ……\n　パスコードの入力に入ろっか！」",
-  "en": ""
+  "en": "{03:34}\n\"Okay then...\n let's get to entering the passcodes!\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「パスコードの入力方法は、覚えてる？」\nもちろん、覚えている\nすっかり、忘れた",
-  "en": ""
+  "en": "{03:34}\n\"Do you remember how to enter passcodes?\"\nOf course I remember\nI forgot completely"
  },
  {
   "id": 9,
   "ja": "{03:34}\n「{03:30}！　ちゃんと覚えてなきゃダメだよ？\n　今度は、しっかり聞いててね？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}!  You've gotta remember, okay?\n This time, listen carefully, okay?\""
  },
  {
   "id": 10,
@@ -57,47 +57,47 @@
  {
   "id": 11,
   "ja": "{03:34}\n「パスコードは、１～４の数字をよっつ使った\n　２３４１といった数字で設定されているんだけど……」{01}「実際に入力をするキーボードには、数字ではなく\n　{05:35}　{05:36}　{05:34}　{05:37}　のよっつのボタンがあるの。\n　だから、{03:30}が入力する場合は……」{01}「例えば{06:22}　３１２４　{06:27}……と、指示が出た場合は\n　{05:37}{09:50}　{05:34}{09:50}　{05:35}{09:50}　{05:36}{09:50}　の順番で\n　正確に入力すれば、ひとつのパスコードを解除できるよん」",
-  "en": ""
+  "en": "{03:34}\n\"The passcodes are set using four digits\n from 1-4, like 2341...\"{01}\"But the keyboard you actually enter them on\n has four buttons,  {05:35}  {05:36}  {05:34}  {05:37}  , not numbers.\n So when {03:30} enters them...\"{01}\"say I tell you{06:22}  3124  {06:27}... then you press\n {05:37}{09:50}  {05:34}{09:50}  {05:35}{09:50}  {05:36}{09:50}  in that order,\n exactly, and that clears one passcode\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「もちろん、入力する時はタイミングと素早さも必要よ。\n　ひとつのパスコード受付終了までは、約５秒」{01}「それまでによっつの数字を入力できなければ\n　即座にパスコードが変更になって、今までの入力が\n　無駄になっちゃうから気を付けてね」{01}「その場合は、すぐあきらめてね。\n　次のパスコードの指示を、わたしが出すまで待つか\n　いったん上に戻るかは、{03:30}の好きなようにして」",
-  "en": ""
+  "en": "{03:34}\n\"Of course, you need timing and speed too.\n Each one's accepted for about 5 seconds\"{01}\"If you can't enter four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful\"{01}\"If that happens, give up right away.\n Wait for me to call the next passcode,\n or go back up, whatever {03:30} likes\""
  },
  {
   "id": 13,
   "ja": "{03:34}\n「合計{06:22}３つ{06:27}のパスコードの入力に成功したら\n　連結部の切り放しが始まるはずよ」",
-  "en": ""
+  "en": "{03:34}\n\"Enter {06:22}3{06:27} passcodes in all,\n and the decoupling should start\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「じゃぁ、{03:30}。\n　ワイヤーの準備をして」",
-  "en": ""
+  "en": "{03:34}\n\"Okay, {03:30}.\n Get the wire ready\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「今の位置から、パスコードの入力位置へ下りる時は……\n　{06:22}【方向キー下】{06:27}を入れるの」{01}「逆に、今の位置に戻ってきたい時は……\n　{06:22}【方向キー上】{06:27}を押してね\n　ただし、パスコード入力中は戻れないから、注意して」",
-  "en": ""
+  "en": "{03:34}\n\"To go down from here to where you enter\n the passcode... press {06:22}[Down]{06:27}\"{01}\"And when you want to come back up here...\n press {06:22}[Up]{06:27}.\n But you can't go back mid-entry, so careful\""
  },
  {
   "id": 16,
   "ja": "{06:22}【方向キー下】{06:27}で入力位置",
-  "en": ""
+  "en": "{06:22}[Down]{06:27} to entry position"
  },
  {
   "id": 17,
   "ja": "{06:22}【方向キー上】{06:27}で上に戻る",
-  "en": ""
+  "en": "{06:22}[Up]{06:27} to go back up"
  },
  {
   "id": 18,
   "ja": "{03:34}\n「じゃぁ、始めよっか、{03:30}」",
-  "en": ""
+  "en": "{03:34}\n\"Okay, let's begin, {03:30}\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「切り替えポイントまで、あと{06:22}　{04:30}分{06:27}！\n　頑張ってね、{03:30}！！」",
-  "en": ""
+  "en": "{03:34}\n\"{06:22}{04:30} minutes{06:27} to the switch point!\n Do your best, {03:30}!!\""
  },
  {
   "id": 20,
@@ -142,42 +142,42 @@
  {
   "id": 28,
   "ja": "ゼル\n「{06:25}青{06:27}が行ったぜ！」",
-  "en": ""
+  "en": "Zell\n\"{06:25}Blue{06:27}'s gone!\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「{06:23}赤{06:27}が行ったよ！」",
-  "en": ""
+  "en": "Selphie\n\"{06:23}Red{06:27}'s gone!\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「こっちよ、{03:30}！！」",
-  "en": ""
+  "en": "{03:34}\n\"Over here, {03:30}!!\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「どうしたの？　{03:30}！！」\nなんでもない、気のせいだ\n失敗したから、終わりだ",
-  "en": ""
+  "en": "{03:34}\n\"What's wrong?  {03:30}!!\"\nNothing, my imagination\nI failed, it's over"
  },
  {
   "id": 32,
   "ja": "{03:34}\n「{03:30}？　……{03:30}！」\n説明は、もういらない\n最初から説明してくれ",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}?  ...{03:30}!\"\nNo more explanations\nExplain from the start"
  },
  {
   "id": 33,
   "ja": "{03:34}\n「パスコード入力中に、急いで戻りたい？」{01}「そんな時は、わざと入力をミスするのも\n　ひとつの方法だよ」{01}「護衛に見つかって、最初から……\n　ってなるより、全然いいからね」",
-  "en": ""
+  "en": "{03:34}\n\"Want to get back up quick during entry?\"{01}\"In that case, flubbing the input on purpose\n is one way to do it\"{01}\"It's way better than getting spotted\n by the guards and starting over\""
  },
  {
   "id": 34,
   "ja": "{03:34}\n「ワイヤーは、一度動き出したら\n　自動で動いちゃうよね？」{01}「だから見回りの護衛が来そうな時は\n　早めに戻っておいたほうがいいよ」",
-  "en": ""
+  "en": "{03:34}\n\"Once the wire starts moving,\n it moves on its own, right?\"{01}\"So when a patrolling guard looks like\n he's coming, better go back up early\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「護衛に見つからないようにするコツは……」{01}「まず、２人の護衛が見回りを終わった直後に\n　ワイヤーで下りるようにするの」{01}「そこで、ひとつかふたつ、入力に成功したら\n　すぐ上に戻るっていうパターンが一番安全かな」{01}「でも、時間は限りあるから\n　あんまり慎重になりすぎるのもダメだよ」",
-  "en": ""
+  "en": "{03:34}\n\"The trick to not getting spotted...\"{01}\"First, go down on the wire right after\n the 2 guards finish their rounds\"{01}\"Then, after one or two successful entries,\n come right back up, that pattern's safest\"{01}\"But time is limited,\n so don't get too cautious, either\""
  },
  {
   "id": 36,
@@ -187,26 +187,26 @@
  {
   "id": 37,
   "ja": "「むーびー開始\n　イベント開始\n　そのまま」",
-  "en": ""
+  "en": "\"Moovie start\n Event start\n As is\""
  },
  {
   "id": 38,
   "ja": "本当は～暗号入力の\nミニイベント終わってから\n成功した時のみムービーへ",
-  "en": ""
+  "en": "Actually~ after the code entry\nmini-event is over,\nonly on success to movie"
  },
  {
   "id": 39,
   "ja": "暗号入力をすべて成功した後\n　テスト・すぐ最初へ\n　テスト・ムービー後最初へ\n　本筋・侵入ムービーへ",
-  "en": ""
+  "en": "After all code entry succeeds\n Test: straight to start\n Test: to start after movie\n Main: to infiltration movie"
  },
  {
   "id": 40,
   "ja": "見つかった時の\nゲームオーバー関係処理",
-  "en": ""
+  "en": "Game-over handling\nfor when spotted"
  },
  {
   "id": 41,
   "ja": "時間制限が終わった時の\nゲームオーバー関係処理",
-  "en": ""
+  "en": "Game-over handling\nfor when time runs out"
  }
 ]
