@@ -12,22 +12,22 @@
  {
   "id": 2,
   "ja": "{03:30}\n「じいさん、こんなとこで何を？」",
-  "en": ""
+  "en": "{03:30}\n\"Old man, what are you doing here?\""
  },
  {
   "id": 3,
   "ja": "釣りじいさん\n「おおーしさしぶりじゃ。\n　長老に聞いてもしやとは思ったが……元気か？」",
-  "en": ""
+  "en": "Old Fisherman\n\"Ohh, long time no see.\n The Elder said so, I wondered... how ye been?\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「なぜここに？」",
-  "en": ""
+  "en": "{03:30}\n\"Why are you here?\""
  },
  {
   "id": 5,
   "ja": "釣りじいさん\n「わし？しらんの？ここの名誉村民」",
-  "en": ""
+  "en": "Old Fisherman\n\"Me? Didn't ye know? I'm an honorary villager\""
  },
  {
   "id": 6,
@@ -37,117 +37,117 @@
  {
   "id": 7,
   "ja": "釣りじいさん\n「昔ちーとだけ技術提供したんよ。\n　エレベータん所に立体映像なかった？\n　あれとかね細かいとこで世話したんだわ」",
-  "en": ""
+  "en": "Old Fisherman\n\"Way back I lent 'em a wee bit of tech.\n Weren't there holograms by the elevator?\n I helped with fiddly bits like that\""
  },
  {
   "id": 8,
   "ja": "釣りじいさん\n「何か『海』飽きての～\n　んで『池』に来たというわけ」",
-  "en": ""
+  "en": "Old Fisherman\n\"Got kinda bored of the 'sea'~\n So I came to the 'pond', see\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「……相変わらずだ」",
-  "en": ""
+  "en": "{03:30}\n\"...Same as ever\""
  },
  {
   "id": 10,
   "ja": "釣りじいさん\n「そういう事」",
-  "en": ""
+  "en": "Old Fisherman\n\"That's how it is\""
  },
  {
   "id": 11,
   "ja": "釣りじいさん\n「お前さん達は何でここに？」",
-  "en": ""
+  "en": "Old Fisherman\n\"What brings you lot here?\""
  },
  {
   "id": 12,
   "ja": "（そういや……大丈夫か？）",
-  "en": ""
+  "en": "(Come to think of it... is he okay?)"
  },
  {
   "id": 13,
   "ja": "（まかせて……大丈夫か？）",
-  "en": ""
+  "en": "(Leaving it to him... is that okay?)"
  },
  {
   "id": 14,
   "ja": "ツクリテ\n「やる事にしたよ……\n　基本を見失っていたようだ」",
-  "en": ""
+  "en": "Crafter\n\"I've decided to do it...\n Seems I'd lost sight of the basics\""
  },
  {
   "id": 15,
   "ja": "ツクリテ\n「なりたがってるいる前例が無いので\n　成れるかどうかわからないが\n　私は『人』に成ることにした」",
-  "en": ""
+  "en": "Crafter\n\"No one before has ever wanted to,\n so I don't know if I can,\n but I've decided to become 'human'\""
  },
  {
   "id": 16,
   "ja": "ツクリテ\n「Ｆ．Ｈ．で共にやろうと誘ってくれた\n　もう時間の束縛はない」",
-  "en": ""
+  "en": "Crafter\n\"He invited me to work together in F.H.\n Time no longer binds me\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「がんばってくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Good luck\""
  },
  {
   "id": 18,
   "ja": "釣りじいさん\n「歓迎するぞい」",
-  "en": ""
+  "en": "Old Fisherman\n\"Ye're most welcome\""
  },
  {
   "id": 19,
   "ja": "ツクリテ\n「ありがとう」",
-  "en": ""
+  "en": "Crafter\n\"Thank you\""
  },
  {
   "id": 20,
   "ja": "釣りじいさん\n「像が完成しそうな時に寄ってみるか……」",
-  "en": ""
+  "en": "Old Fisherman\n\"I'll drop by when the statue's near done...\""
  },
  {
   "id": 21,
   "ja": "「ほほ！わしとカード勝負じゃな」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Hoho! A card match with me, eh\"\nYes\nNo"
  },
  {
   "id": 22,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とバラムのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Balamb rules\n and play a game, eh\""
  },
  {
   "id": 23,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とガルバディアのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Galbadia rules\n and play a game, eh\""
  },
  {
   "id": 24,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とトラビアのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Trabia rules\n and play a game, eh\""
  },
  {
   "id": 25,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とセントラのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Centra rules\n and play a game, eh\""
  },
  {
   "id": 26,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とドールのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Dollet rules\n and play a game, eh\""
  },
  {
   "id": 27,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とＦ．Ｈ．のルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and F.H. rules\n and play a game, eh\""
  },
  {
   "id": 28,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．と宇宙のルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Space rules\n and play a game, eh\""
  },
  {
   "id": 29,
   "ja": "「わしの故郷にはないルールを\n　知っているみたいじゃな。\n　Ｆ．Ｈ．とエスタのルールをまぜて\n　ゲームをやるのぢゃ」",
-  "en": ""
+  "en": "\"Seems ye know rules\n not found in my hometown.\n Let's mix the F.H. and Esta rules\n and play a game, eh\""
  },
  {
   "id": 30,
@@ -197,27 +197,27 @@
  {
   "id": 39,
   "ja": "Ｆ．Ｈ．から{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule died out in F.H."
  },
  {
   "id": 40,
   "ja": "Ｆ．Ｈ．から{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule died out in F.H."
  },
  {
   "id": 41,
   "ja": "Ｆ．Ｈ．から{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule died out in F.H."
  },
  {
   "id": 42,
   "ja": "Ｆ．Ｈ．から{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule died out in F.H."
  },
  {
   "id": 43,
   "ja": "Ｆ．Ｈ．から{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in F.H."
  },
  {
   "id": 44,
@@ -227,11 +227,11 @@
  {
   "id": 45,
   "ja": "Ｆ．Ｈ．から{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule died out in F.H."
  },
  {
   "id": 46,
   "ja": "Ｆ．Ｈ．から{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule died out in F.H."
  }
 ]

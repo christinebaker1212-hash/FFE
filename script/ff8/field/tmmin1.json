@@ -2,137 +2,137 @@
  {
   "id": 0,
   "ja": "ツクリテ\n「いずれ来る変化の時のために……今日も励むか」",
-  "en": ""
+  "en": "Crafter\n\"For the change to come... I'll toil again today\""
  },
  {
   "id": 1,
   "ja": "ツクリテ\n「何度来ても、無理なもんは無理だ」",
-  "en": ""
+  "en": "Crafter\n\"Come all you like, impossible is impossible\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「……これ、あんたが造ったのか？」",
-  "en": ""
+  "en": "{03:30}\n\"...Did you make this?\""
  },
  {
   "id": 3,
   "ja": "ツクリテ\n「……確かに、我が友に贈った物だが……\n　どうしてあなた方が？」",
-  "en": ""
+  "en": "Crafter\n\"...Indeed, it's something I gave a friend...\n How did you come by it?\""
  },
  {
   "id": 4,
   "ja": "ツクリテ\n「？……ははあ、\n　メッセージをのせて手直ししたか」",
-  "en": ""
+  "en": "Crafter\n\"?... Ahh, I see,\n he reworked it to carry a message\""
  },
  {
   "id": 5,
   "ja": "Ｆ．Ｈ．からの声\n「{06:22}よお兄弟！ひさしぶりだ。\n　通信できねえからメッセージいれるな{06:27}」",
-  "en": ""
+  "en": "Voice from F.H.\n\"{06:22}Yo, brother! Long time.\n Can't reach ya, so I'm leavin' a message{06:27}\""
  },
  {
   "id": 6,
   "ja": "ツクリテ\n「おお、なつかしき声だ」",
-  "en": ""
+  "en": "Crafter\n\"Oh, a voice I've missed\""
  },
  {
   "id": 7,
   "ja": "Ｆ．Ｈ．からの声\n「{06:22}なんかもめてるらしいじゃないか……\n　さっさと終わらせちまえよ、そんなつまらん事{06:27}」",
-  "en": ""
+  "en": "Voice from F.H.\n\"{06:22}Heard there's some fuss goin' on...\n Just wrap it up already, that dumb stuff{06:27}\""
  },
  {
   "id": 8,
   "ja": "Ｆ．Ｈ．からの声\n「{06:22}いやわかるんだけどな……{06:27}」",
-  "en": ""
+  "en": "Voice from F.H.\n\"{06:22}No, I get it, but...{06:27}\""
  },
  {
   "id": 9,
   "ja": "Ｆ．Ｈ．からの声\n「{06:22}でもな『創り手』って奴はよ……{06:27}」",
-  "en": ""
+  "en": "Voice from F.H.\n\"{06:22}But y'know, folks who are 'crafters'...{06:27}\""
  },
  {
   "id": 10,
   "ja": "Ｆ．Ｈ．からの声\n「{06:22}……と思うんだよ{06:27}」",
-  "en": ""
+  "en": "Voice from F.H.\n\"{06:22}...is what I think{06:27}\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「……まかせるか」",
-  "en": ""
+  "en": "{03:30}\n\"...Guess I'll leave it to him\""
  },
  {
   "id": 12,
   "ja": "ツクリテ\n「手伝い？それは無理だな……\n　『ムンバ』に成る前にやっておきたい事は\n　山ほどあるんでね……」",
-  "en": ""
+  "en": "Crafter\n\"Help? That's impossible...\n I've mountains of things I want to do\n before I become a 'Moomba'...\""
  },
  {
   "id": 13,
   "ja": "ツクリテ\n「ラグナ像建造を再開したようだな……\n　嫌な予感がするな……依頼がなければいいが」",
-  "en": ""
+  "en": "Crafter\n\"Seems the Laguna statue work has resumed...\n I've a bad feeling... I hope I'm not asked\""
  },
  {
   "id": 14,
   "ja": "ツクリテ\n「また『ツクリテ』を訪ねたいものだ……」",
-  "en": ""
+  "en": "Crafter\n\"I'd like to visit the 'Crafters' again...\""
  },
  {
   "id": 15,
   "ja": "ツクリテ\n「外から来た方か？」",
-  "en": ""
+  "en": "Crafter\n\"Are you from outside?\""
  },
  {
   "id": 16,
   "ja": "ツクリテ\n「ここに住むものの多くは\n　外に良い印象を持っていないが\n　私は外の素晴らしさを少し知っている」",
-  "en": ""
+  "en": "Crafter\n\"Many who live here\n don't think well of the outside,\n but I know a bit of how wonderful it is\""
  },
  {
   "id": 17,
   "ja": "ツクリテ\n「絶望的に汚く、荒れた場所に\n　たまたま立ち寄った時\n　『ツクリテ』という素晴らしい人種に会った」",
-  "en": ""
+  "en": "Crafter\n\"When I happened to stop by\n a hopelessly filthy, desolate place,\n I met a wonderful breed called 'Crafters'\""
  },
  {
   "id": 18,
   "ja": "ツクリテ\n「『ツクリテ』には我々シュミ族と同じ魂がある。\n　そういう人種がいるだけでも外には価値がある」",
-  "en": ""
+  "en": "Crafter\n\"The 'Crafters' share the soul of us Shumi.\n Such people alone make the outside worth it\""
  },
  {
   "id": 19,
   "ja": "ツクリテ\n「それ故に　あれ以来、私の作品は\n　『ツクリテ』に影響を受けている」",
-  "en": ""
+  "en": "Crafter\n\"And so  ever since, my works\n have been influenced by the 'Crafters'\""
  },
  {
   "id": 20,
   "ja": "ツクリテ\n「こういうのとか」",
-  "en": ""
+  "en": "Crafter\n\"Things like this\""
  },
  {
   "id": 21,
   "ja": "ツクリテ\n「こういうの」",
-  "en": ""
+  "en": "Crafter\n\"Like this\""
  },
  {
   "id": 22,
   "ja": "ツクリテ\n「さーびす」",
-  "en": ""
+  "en": "Crafter\n\"Bonuuus\""
  },
  {
   "id": 23,
   "ja": "ツクリテ\n「おまえも『ツクリテ』の一人だ\n　と言ってくれた。\n　大変光栄な事だ」",
-  "en": ""
+  "en": "Crafter\n\"You're a 'Crafter' too,\n they told me.\n It's a great honor\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「水って……まさか」",
-  "en": ""
+  "en": "{03:30}\n\"Water... don't tell me\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「……この石もらっていいか？」",
-  "en": ""
+  "en": "{03:30}\n\"...Can I have this stone?\""
  },
  {
   "id": 26,
   "ja": "ツクリテ\n「？……かまわないが\n　ただの洗いもの用の石だぞ」",
-  "en": ""
+  "en": "Crafter\n\"?... I don't mind,\n but it's just a stone for washing things\""
  },
  {
   "id": 27,
@@ -152,47 +152,47 @@
  {
   "id": 30,
   "ja": "「カードゲームか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"A card game?\"\nYes\nNo"
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことバラムのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and have a game, then\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことガルバディアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and have a game, then\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことトラビアのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and have a game, then\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことセントラのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and have a game, then\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことドールのルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and have a game, then\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and have a game, then\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　ここと宇宙のルールをまぜて\n　ゲームをやることにしよう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and have a game, then\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"Seems you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 39,
