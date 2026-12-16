@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": ""
+  "en": "(This is no time to be riding it)"
  },
  {
   "id": 4,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "「バスが到着するまで\n　お待ちください」",
-  "en": ""
+  "en": "\"Please wait until\n the bus arrives\""
  },
  {
   "id": 40,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "「{06:25}【デリングシティ駅前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": ""
+  "en": "\"Please wait until the bus for\n {06:25}[Deling City Station]{06:27} arrives.\n When the bus comes, talk to me\""
  },
  {
   "id": 42,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{06:25}【デリングシティ駅前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": ""
+  "en": "This goes to {06:25}[Deling City Station]{06:27}.\nWill you ride?\nYes\nNo"
  },
  {
   "id": 44,

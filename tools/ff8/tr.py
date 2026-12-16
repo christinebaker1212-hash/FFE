@@ -110,8 +110,9 @@ def put(path):
         return cache[f]
     for f, i, lines in ent:
         while lines and lines[-1] == '': lines.pop()
-        en = '\n'.join(lines)
         r = rows_of(f)[i]
+        # keep the same number of trailing newlines as the Japanese
+        en = '\n'.join(lines) + '\n' * (len(r['ja']) - len(r['ja'].rstrip('\n')))
         for e in check_one(r['ja'], en): print('%s %d: %s' % (f, i, e))
         tr[r['ja']] = en
     n = 0

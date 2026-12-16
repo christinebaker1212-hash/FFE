@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": ""
+  "en": "(This is no time to be riding it)"
  },
  {
   "id": 2,
   "ja": "「バスが到着するまで\n　お待ちください」",
-  "en": ""
+  "en": "\"Please wait until\n the bus arrives\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「{06:25}【大統領官邸前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": ""
+  "en": "\"Please wait until the bus for\n {06:25}[Presidential Residence]{06:27} arrives.\n When the bus comes, talk to me\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "{06:25}【大統領官邸前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": ""
+  "en": "This goes to {06:25}[Presidential Residence]{06:27}.\nWill you ride?\nYes\nNo"
  },
  {
   "id": 8,

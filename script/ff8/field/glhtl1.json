@@ -7,72 +7,72 @@
  {
   "id": 1,
   "ja": "「ギルが足りないようですが……」",
-  "en": ""
+  "en": "\"It seems you're short on Gil...\""
  },
  {
   "id": 2,
   "ja": "「いらっしゃいませ\n　ご予約されてなければ\n　前金をお預かりいたしますが」\n１００ギル払う\nやめておこう",
-  "en": ""
+  "en": "\"Welcome.\n If you don't have a reservation,\n we'll take a deposit\"\nPay 100 Gil\nNever mind"
  },
  {
   "id": 3,
   "ja": "　フロント\n「いらっしゃいませ、ご宿泊ですか？」\nジュリアの部屋は？\nなんでもない",
-  "en": ""
+  "en": "  Front Desk\n\"Welcome, will you be staying with us?\"\nJulia's room?\nNothing"
  },
  {
   "id": 4,
   "ja": "　フロント\n「失礼いたしました」\n",
-  "en": ""
+  "en": "  Front Desk\n\"Pardon me\"\n"
  },
  {
   "id": 5,
   "ja": "　フロント\n「ジュリア様がお待ちです」\n",
-  "en": ""
+  "en": "  Front Desk\n\"Miss Julia is expecting you\"\n"
  },
  {
   "id": 6,
   "ja": "{03:38}\n「ジュ、ジュジュジュ……」\n",
-  "en": ""
+  "en": "{03:38}\n\"J-, J-J-J...\"\n"
  },
  {
   "id": 7,
   "ja": "　フロント\n「？……ああ、{03:38}様ですね、\n　お伺いしております」{01}「ジュリア様のお部屋まで\n　ご案内いたします」\n",
-  "en": ""
+  "en": "  Front Desk\n\"?...Ah, you must be Mr. {03:38},\n we've been informed\"{01}\"I'll show you\n to Miss Julia's room\"\n"
  },
  {
   "id": 8,
   "ja": "{03:38}\n「ああ……あ？\n　いや、えと、そうでなくて……」",
-  "en": ""
+  "en": "{03:38}\n\"Ah... huh?\n No, um, that's not what I...\""
  },
  {
   "id": 9,
   "ja": "「？」",
-  "en": ""
+  "en": "\"?\""
  },
  {
   "id": 10,
   "ja": "{06:21}（ほんとに、いく気かよ）{06:27}",
-  "en": ""
+  "en": "{06:21}(He's really going through with it?){06:27}"
  },
  {
   "id": 11,
   "ja": "「確かにお預かりいたします\n　ごゆっくりおやすみくださいませ」",
-  "en": ""
+  "en": "\"We have duly received it.\n Please enjoy your rest\""
  },
  {
   "id": 12,
   "ja": "「ありがとうございました\n　行ってらっしゃいませ」",
-  "en": ""
+  "en": "\"Thank you very much.\n Have a good day\""
  },
  {
   "id": 13,
   "ja": "「いらっしゃいませ\n　ご用はカウンターでお伺いしております」",
-  "en": ""
+  "en": "\"Welcome.\n Please inquire at the counter\""
  },
  {
   "id": 14,
   "ja": "「当ホテルご利用のお客様\n　専用となっております」",
-  "en": ""
+  "en": "\"This is reserved for\n hotel guests only\""
  },
  {
   "id": 15,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "クイーン\n「ここガルバディアで採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in Galbadia are as follows"
  },
  {
   "id": 45,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "クイーン\n「このルールをガルバディアエリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Galbadia area?\"\nYes\nNo"
  },
  {
   "id": 55,
@@ -407,6 +407,6 @@
  {
   "id": 81,
   "ja": "クイーン\n「ここガルバディアエリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Galbadia area\""
  }
 ]

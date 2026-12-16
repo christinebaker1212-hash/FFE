@@ -17,47 +17,47 @@
  {
   "id": 3,
   "ja": "「おお！わしに勝負をいどむきかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh!  Ye mean to challenge me?\"\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことバラムのルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Balamb rules with ours\n and play a game, eh\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことガルバディアのルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Galbadia rules with ours\n and play a game, eh\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことトラビアのルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Trabia rules with ours\n and play a game, eh\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことセントラのルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Centra rules with ours\n and play a game, eh\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことドールのルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Dollet rules with ours\n and play a game, eh\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the F.H. rules with ours\n and play a game, eh\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　ここと宇宙のルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Space rules with ours\n and play a game, eh\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知っとるみたいだな。\n　こことエスタのルールをまぜて\n　ゲームをやってみようかのう」",
-  "en": ""
+  "en": "\"Looks like ye know rules\n not found in this area.\n Let's try mixin' the Esta rules with ours\n and play a game, eh\""
  },
  {
   "id": 12,
@@ -147,66 +147,66 @@
  {
   "id": 29,
   "ja": "（今は乗っている場合じゃないな）",
-  "en": ""
+  "en": "(This is no time to be riding it)"
  },
  {
   "id": 30,
   "ja": "「バスが到着するまで\n　お待ちください」",
-  "en": ""
+  "en": "\"Please wait until\n the bus arrives\""
  },
  {
   "id": 31,
   "ja": "「{06:25}【大統領官邸前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": ""
+  "en": "\"Please wait until the bus for\n {06:25}[Presidential Residence]{06:27} arrives.\n When the bus comes, talk to me\""
  },
  {
   "id": 32,
   "ja": "「{06:25}【デリングシティ駅前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": ""
+  "en": "\"Please wait until the bus for\n {06:25}[Deling City Station]{06:27} arrives.\n When the bus comes, talk to me\""
  },
  {
   "id": 33,
   "ja": "{06:25}【凱旋門下】{06:27}・おりる時は{05:26}",
-  "en": ""
+  "en": "{06:25}[Below the Arch]{06:27} - To get off: {05:26}"
  },
  {
   "id": 34,
   "ja": "{06:25}【大統領官邸前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": ""
+  "en": "This goes to {06:25}[Presidential Residence]{06:27}.\nWill you ride?\nYes\nNo"
  },
  {
   "id": 35,
   "ja": "{06:25}【デリングシティ駅前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": ""
+  "en": "This goes to {06:25}[Deling City Station]{06:27}.\nWill you ride?\nYes\nNo"
  },
  {
   "id": 36,
   "ja": "「あのばあさんにはいいカード\n　とられっぱなしだからなぁ」",
-  "en": ""
+  "en": "\"That old lady keeps\n takin' my good cards\""
  },
  {
   "id": 37,
   "ja": "「Ｇ．Ｆ．カードやキャラクターカードは\n　この世に一枚しかないからのぉ」",
-  "en": ""
+  "en": "\"G.F. cards and Character cards,\n there's only one of each in the world, y'see\""
  },
  {
   "id": 38,
   "ja": "「また今度一戦交えましょうよ」",
-  "en": ""
+  "en": "\"Let's have another round sometime\""
  },
  {
   "id": 39,
   "ja": "「おお、そうだね。\n　今度お茶のみにいったときでも\n　やりましょうや」",
-  "en": ""
+  "en": "\"Oh, yes, let's.\n We'll play next time\n I come over for tea\""
  },
  {
   "id": 40,
   "ja": "{0E:20}兵\n「鬼に金棒、{0E:20}に魔女ってね。\n　ま、恐いもんなしってか？がはははは！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"A club for an ogre, a Witch for {0E:20}.\n Nothin' to fear now, eh?  Gahahahaha!\""
  },
  {
   "id": 41,
   "ja": "{0E:20}兵\n「女なんて信用できないね」{01}「魔女がいようがいまいが\n　俺たちは騎士サイファーの\n　指揮下にある。それだけさ」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Can't trust women\"{01}\"Witch or no Witch,\n we're under the command\n of the Knight Seifer. That's all\""
  }
 ]
