@@ -2,336 +2,336 @@
  {
   "id": 0,
   "ja": "ちょこ坊\n「さん、はい」",
-  "en": ""
+  "en": "Choco-kid\n\"And a-one, two\""
  },
  {
   "id": 1,
   "ja": "ちょこ坊\n「初げっとおめれと～」",
-  "en": ""
+  "en": "Choco-kid\n\"Congwatulations on your first get~\""
  },
  {
   "id": 2,
   "ja": "ちょこ坊\n「日ごろのごあいこに感謝して\n　ちょこ坊『だいなみっく』きゃんぺーーーん」",
-  "en": ""
+  "en": "Choco-kid\n\"To thank you for your loyal patwonage,\n it's the Choco-kid 'Dynamic' Campaaaaign\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「そうか……行ってもいいかな？」",
-  "en": ""
+  "en": "{03:30}\n\"I see... Can I go now?\""
  },
  {
   "id": 4,
   "ja": "ちょこ坊\n「ちょちょちょっと、まってよぅ」",
-  "en": ""
+  "en": "Choco-kid\n\"Wa-wa-wait a sec\""
  },
  {
   "id": 5,
   "ja": "ちょこ坊\n「初げっとしたお祝いに\n　『こちょこぼ』ぷれぜんと　なのよ」",
-  "en": ""
+  "en": "Choco-kid\n\"To celebrate your first get,\n we're pwesenting you a 'baby chocobo'\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「いや、小さいのには……」",
-  "en": ""
+  "en": "{03:30}\n\"No, I'm not into little ones...\""
  },
  {
   "id": 7,
   "ja": "ちょこ坊\n「名前をつけてあげてちょーらい」",
-  "en": ""
+  "en": "Choco-kid\n\"Give it a name, pwease\""
  },
  {
   "id": 8,
   "ja": "ちょこ坊\n「はい、てーま曲が聞こえてきたところで\n　『おでかけチョコボＲＰＧ』の説明です」",
-  "en": ""
+  "en": "Choco-kid\n\"Now, with the theme song playing,\n here's how 'Off-We-Go Chocobo RPG' works\""
  },
  {
   "id": 9,
   "ja": "ちょこ坊\n「やり方はかんたん！！\n　ポケットステーションをスロット（１．２）に差し込んでえ」",
-  "en": ""
+  "en": "Choco-kid\n\"It's easy!!\n Insert a PocketStation in slot (1.2)\""
  },
  {
   "id": 10,
   "ja": "ちょこ坊\n「メニューの『セーブ』から\n　『おでかけチョコボＲＰＧ』を選んでね」",
-  "en": ""
+  "en": "Choco-kid\n\"From 'Save' on the menu,\n pick 'Off-We-Go Chocobo RPG'\""
  },
  {
   "id": 11,
   "ja": "ちょこ坊\n「すると、『おでかけチョコボＲＰＧ』が始まって\n　コチョコボ『{03:60}』が冒険に出かけるよ」",
-  "en": ""
+  "en": "Choco-kid\n\"Then 'Off-We-Go Chocobo RPG' starts, and\n baby chocobo '{03:60}' goes adventuring\""
  },
  {
   "id": 12,
   "ja": "ちょこ坊\n「じゃ、いろいろ行ってみてね！\n　行ってらっしゃいまし」",
-  "en": ""
+  "en": "Choco-kid\n\"So, go try out all kinds of stuff!\n Off you go, now\""
  },
  {
   "id": 13,
   "ja": "ちょこ坊\n「どもども、またげっとに来たのね。\n　どうぞごひいきに」",
-  "en": ""
+  "en": "Choco-kid\n\"Hey hey, you came to get more.\n Please keep patwonizing us\""
  },
  {
   "id": 14,
   "ja": "ちょこ坊\n「説明は……」\nいらない\nいる",
-  "en": ""
+  "en": "Choco-kid\n\"The explanation...\"\nDon't need it\nNeed it"
  },
  {
   "id": 15,
   "ja": "ちょこ坊\n「だよね！\n　んぢゃ、がんばってー」",
-  "en": ""
+  "en": "Choco-kid\n\"Wight!\n Well then, good luck\""
  },
  {
   "id": 16,
   "ja": "「ちょこぶぇ～のせっていだ」\n探知用ちょこぶえ『ちょこソナー』\n捕獲用ちょこぶえ『ちょこザイナ』\nへるぷみー\n死んでもふかない",
-  "en": ""
+  "en": "\"Choco-whistle settings\"\nDetection choco-whistle 'ChocoSonar'\nCapture choco-whistle 'ChocoZaina'\nHelp Me\nWon't blow even if dead"
  },
  {
   "id": 17,
   "ja": "ちょこ坊\n「あ！ちょこぼ捕らえたいの？」\nはい\nいいえ",
-  "en": ""
+  "en": "Choco-kid\n\"Ah! You wanna catch chocobos?\"\nYes\nNo"
  },
  {
   "id": 18,
   "ja": "ちょこ坊\n「捕らえるには笛が必要なんだ。\n　{06:22}『ちょこぶえ』{06:27}ってんだけど、いる？」\n金をとるのか？\nいらない",
-  "en": ""
+  "en": "Choco-kid\n\"To catch one, you need a whistle.\n It's called a {06:22}'choco-whistle'{06:27}, want one?\"\nAre you charging money?\nDon't need it"
  },
  {
   "id": 19,
   "ja": "ちょこ坊\n「そんなお約束しないよう、あげます\n　これとこれね、２種類使うからね～」",
-  "en": ""
+  "en": "Choco-kid\n\"I won't do that old routine, I'll give 'em to you.\n This one and this one, you use 2 kinds~\""
  },
  {
   "id": 20,
   "ja": "ちょこ坊\n「……ただし使い方と使用許可には\n　{06:2A}『講義料』{06:27}１０００ギルがかかるんだけど」\n……払う\n払わない……",
-  "en": ""
+  "en": "Choco-kid\n\"...Except, the how-to and the permission\n come with a 1000 Gil {06:2A}'lecture fee'{06:27}\"\n...Pay\nDon't pay..."
  },
  {
   "id": 21,
   "ja": "ちょこ坊\n「まいど～」",
-  "en": ""
+  "en": "Choco-kid\n\"Thank you kindly~\""
  },
  {
   "id": 22,
   "ja": "ちょこ坊\n「説明させていただきますう。この２つの笛は\n　{06:22}位置{06:27}を測るための笛『{06:22}ちょこソナー{06:27}』と\n　{06:22}行動{06:27}を起こさせる笛『{06:22}ちょこザイナ{06:27}』ね　」",
-  "en": ""
+  "en": "Choco-kid\n\"Allow me to explain. These 2 whistles are\n '{06:22}ChocoSonar{06:27}', for measuring {06:22}position{06:27}, and\n '{06:22}ChocoZaina{06:27}', for making things {06:22}happen{06:27}  \""
  },
  {
   "id": 23,
   "ja": "ちょこ坊\n「この森のどこかで、『{06:22}ちょこザイナ{06:27}』を鳴らすと\n　『こちょこぼ』が音につられて、上から{06:2F}落ちてくるんだ{06:27}。\n　{06:2F}場所{06:27}は『{06:22}ちょこソナー{06:27}』の音でわかるよ（{05:27}で笛選んで）\n　{05:26}　　押し続けて、鳴らしっぱなしで歩くといいよ」",
-  "en": ""
+  "en": "Choco-kid\n\"Blow '{06:22}ChocoZaina{06:27}' somewhere in this forest,\n and 'baby chocobos' {06:2F}drop down{06:27} at the sound.\n '{06:22}ChocoSonar{06:27}' finds the {06:2F}spot{06:27} (pick whistles: {05:27})\n {05:26}    Hold it and walk with it blowing\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「小さいのは興味ないんだ。\n　乗っていきたいからな」",
-  "en": ""
+  "en": "{03:30}\n\"I'm not interested in little ones.\n I want one I can ride\""
  },
  {
   "id": 25,
   "ja": "ちょこ坊\n「まあ聞いてちょうだいよ\n　『こちょこぼ』が、『{06:2A}１匹{06:27}』だけ残されると\n　『親ちょこぼ』が心配になって出てくるんだ」",
-  "en": ""
+  "en": "Choco-kid\n\"Well, hear me out.\n When just '{06:2A}1{06:27}' 'baby chocobo' is left alone,\n the 'parent chocobo' worries and comes out\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「その時に\n　つかまえるわけだ……」",
-  "en": ""
+  "en": "{03:30}\n\"And that's when\n I catch it...\""
  },
  {
   "id": 27,
   "ja": "ちょこ坊\n「そのとーり！」",
-  "en": ""
+  "en": "Choco-kid\n\"Exaaactly!\""
  },
  {
   "id": 28,
   "ja": "ちょこ坊\n「おとなしいもんだけどね」",
-  "en": ""
+  "en": "Choco-kid\n\"They're pretty tame, though\""
  },
  {
   "id": 29,
   "ja": "ちょこ坊\n「おさらいするね。\n　まず{05:27}で『{06:22}ソナー{06:27}』選んで、{05:26}　　で鳴らす。\n　{06:2F}違う音{06:27}が鳴る所が、こちょこぼのいる位置だよ。\n　んで{05:27}で『{06:22}ザイナ{06:27}』を選んで{05:26}　　で{06:2F}落とす{06:27}」",
-  "en": ""
+  "en": "Choco-kid\n\"Let's review.\n Pick '{06:22}Sonar{06:27}' with {05:27}, blow it with {05:26}    .\n A {06:2F}different sound{06:27} marks where one is.\n Then pick '{06:22}Zaina{06:27}' with {05:27}, {06:2F}drop it{06:27} with {05:26}    \""
  },
  {
   "id": 30,
   "ja": "ちょこ坊\n「１匹になった『こちょこぼ』に話しかけると\n　お待ちかね！親の登場ってわけ」",
-  "en": ""
+  "en": "Choco-kid\n\"Talk to a 'baby chocobo' left all alone, and\n here it comes! The parent shows up\""
  },
  {
   "id": 31,
   "ja": "ちょこ坊\n「ちなみに{06:22}いない{06:27}場所での『ソナー』の音は」",
-  "en": ""
+  "en": "Choco-kid\n\"And the 'Sonar' sound where there's {06:22}none{06:27} is\""
  },
  {
   "id": 32,
   "ja": "ちょこ坊\n「{06:22}いる{06:27}場所での『ソナー』の音は」",
-  "en": ""
+  "en": "Choco-kid\n\"The 'Sonar' sound where there {06:22}is one{06:27} is\""
  },
  {
   "id": 33,
   "ja": "ちょこ坊\n「だよ。参考にしてね」",
-  "en": ""
+  "en": "Choco-kid\n\"That's it. Use it for reference\""
  },
  {
   "id": 34,
   "ja": "ちょこ坊\n「およ？めんどくさい顔してるね\n　そういう時の為に、おいらがいるのです！\n　{05:27}押して『{06:22}へるぷみー{06:27}』を選んでくれれば\n　『{06:2A}激安価格{06:27}』で、そっこー捕まえてあげるよ」",
-  "en": ""
+  "en": "Choco-kid\n\"Oh? You've got a bothered look.\n That's what I'm here for!\n Press {05:27} and pick '{06:22}Help Me{06:27}', and I'll catch one\n for you quick, at a {06:2A}'rock-bottom price'{06:27}\""
  },
  {
   "id": 35,
   "ja": "ちょこ坊\n「注意点は、こちょこぼの{06:22}いない{06:27}ポイントで\n　『ザイナ』を鳴らすと、笛を{06:22}取られてしまう事{06:27}！\n　次からは笛は『{06:2A}有料{06:27}』だからね～気をつけて」",
-  "en": ""
+  "en": "Choco-kid\n\"Watch out: blow the 'Zaina' at a point with\n {06:22}no{06:27} baby chocobo and {06:22}your whistle gets taken{06:27}!\n Then whistles {06:2A}'cost money'{06:27}~ so be careful\""
  },
  {
   "id": 36,
   "ja": "ちょこ坊\n「じゃ、頑張ってね～」",
-  "en": ""
+  "en": "Choco-kid\n\"OK, good luck~\""
  },
  {
   "id": 37,
   "ja": "ちょこ坊\n「はーい呼んだあ？あきらめる？\n　ねえそうしなよ、うんそうしよう１２００ギル」\n払う\n払わない",
-  "en": ""
+  "en": "Choco-kid\n\"Yes, you called? Giving up?\n Hey, do that, yeah let's do that, 1200 Gil\"\nPay\nDon't pay"
  },
  {
   "id": 38,
   "ja": "ちょこ坊\n「まいど～、ふんぢゃま\n　いっちょ『すーぱーてく』を見せたげるかあ」",
-  "en": ""
+  "en": "Choco-kid\n\"Thank you~, well then, guess I'll\n show you my 'super technique'\""
  },
  {
   "id": 39,
   "ja": "ちょこ坊\n「きてよ～きてよ～ちょこぼさん」",
-  "en": ""
+  "en": "Choco-kid\n\"Come on~ come on~ Mr. Chocobo\""
  },
  {
   "id": 40,
   "ja": "ちょこ坊\n「どうか～どうか～おねがいようっ」",
-  "en": ""
+  "en": "Choco-kid\n\"Pretty~ pretty~ pleeease\""
  },
  {
   "id": 41,
   "ja": "ちょこ坊\n「へへへん{06:2F}！{06:27}どんなもんだい！」",
-  "en": ""
+  "en": "Choco-kid\n\"Heh heh{06:2F}!{06:27} How about that!\""
  },
  {
   "id": 42,
   "ja": "ちょこ坊\n「まあなんだね……こんなもんかね\n　また言ってくれたまえ、ちみぃ」",
-  "en": ""
+  "en": "Choco-kid\n\"Well, what can I say... that's about it.\n Ask again sometime, my dear chap\""
  },
  {
   "id": 43,
   "ja": "（しまった笛を奪われた……）",
-  "en": ""
+  "en": "(Damn, my whistle got taken...)"
  },
  {
   "id": 44,
   "ja": "（？……笛が戻ってきた）",
-  "en": ""
+  "en": "(?... The whistle came back)"
  },
  {
   "id": 45,
   "ja": "ちょこ坊\n「え？あれほど言ったのに、笛奪われたの？」",
-  "en": ""
+  "en": "Choco-kid\n\"Huh? After all my warnings, it got taken?\""
  },
  {
   "id": 46,
   "ja": "ちょこ坊\n「ふふ・・あぃや……しょうがないよ、しかたない\n　笛買うしかないね。うんそれしかない７００ギル」\n払う\n払わない",
-  "en": ""
+  "en": "Choco-kid\n\"Heh.. ah well... can't be helped, no choice.\n Gotta buy a whistle. Yep, only way, 700 Gil\"\nPay\nDon't pay"
  },
  {
   "id": 47,
   "ja": "ちょこ坊\n「聞きたい事ある？さーびすに含まれてるよー」\n『ちょこソナー』の事\n『ちょこザイナ』の事\n『チョコボの森』の事\n『君』の事",
-  "en": ""
+  "en": "Choco-kid\n\"Any questions? Part of the service, see!\"\nAbout the 'ChocoSonar'\nAbout the 'ChocoZaina'\nAbout the 'Chocobo Forest'\nAbout 'you'"
  },
  {
   "id": 48,
   "ja": "ちょこ坊\n「センサーみたいなもんで、わずかな\n　ちょこぼの匂いにでも反応するんだ。すごいしょ」",
-  "en": ""
+  "en": "Choco-kid\n\"It's like a sensor, it reacts to even\n the faintest chocobo smell. Amazing, huh\""
  },
  {
   "id": 49,
   "ja": "ちょこ坊\n「ちょこぼ心をくすぐる音色を奏でるので\n　何かしらの反応をおこすよ。えらいしょ」",
-  "en": ""
+  "en": "Choco-kid\n\"It plays a tune that tickles chocobo hearts,\n so it gets some kind of reaction. Neat, huh\""
  },
  {
   "id": 50,
   "ja": "ちょこ坊\n「世界に７つあるといわれる『ちょこぼの森』\n　そのうちの１つは聖域らしいけど、良く分かってないのね。\n　残りの６つはちょこぼの棲み家だよ。すばらしでしょ」",
-  "en": ""
+  "en": "Choco-kid\n\"They say the world has 7 'chocobo forests'.\n One's a sanctuary, they say, but it's unclear.\n The other 6 are chocobo homes. Splendid, huh\""
  },
  {
   "id": 51,
   "ja": "ちょこ坊\n「おいらは、ちょこぼ捕獲のエキスパート！\n　とにかくちょこぼに関しては任せてくれでしょ」",
-  "en": ""
+  "en": "Choco-kid\n\"I'm a chocobo-catching expert!\n For chocobo stuff, just leave it to me, right\""
  },
  {
   "id": 52,
   "ja": "ちょこ坊\n「さあ、お客さん商売です」\n『一言ヒント』　　　　　　　１００ギル\n『ギサールの野菜』　　　　　６００ギル\n『しつもんいろいろ』　無料いや１０ギル\n関係ないな　　　　　　　　　　　　　　",
-  "en": ""
+  "en": "Choco-kid\n\"Now, customer, time for business\"\n'One-Word Hint'                          100 Gil\n'Gysahl Vegetables'                  600 Gil\n'All Sorts of Questions'  Free, no, 10 Gil\nNot my business"
  },
  {
   "id": 53,
   "ja": "ちょこ坊\n「通称『基本の森』：笛２回はふかなくちゃ」",
-  "en": ""
+  "en": "Choco-kid\n\"AKA 'Basic Forest': whistle twice, at least\""
  },
  {
   "id": 54,
   "ja": "ちょこ坊\n「まいど～あり～」",
-  "en": ""
+  "en": "Choco-kid\n\"Thank you kindly~\""
  },
  {
   "id": 55,
   "ja": "ちょこ坊\n「おがね～たんない～」",
-  "en": ""
+  "en": "Choco-kid\n\"Not enough mo~ney~\""
  },
  {
   "id": 56,
   "ja": "チョコボに乗って森の外へ出るか……\nもう少し、この森に居るか……",
-  "en": ""
+  "en": "Ride the chocobo out of the forest...\nStay in this forest a bit longer..."
  },
  {
   "id": 57,
   "ja": "「ちょこぼにのりまひた」",
-  "en": ""
+  "en": "\"Wode the chocobo\""
  },
  {
   "id": 58,
   "ja": "「地面をついばむモーション」",
-  "en": ""
+  "en": "\"Motion: pecking at the ground\""
  },
  {
   "id": 59,
   "ja": "『フレアストーン』を手にいれた！",
-  "en": ""
+  "en": "Received \"Flare Stone\"!"
  },
  {
   "id": 60,
   "ja": "ちょこ坊\n「ここは{06:25}【チョコボの森：{06:27}初級編{06:25}】{06:27}……\n　大勢でぞろぞろ来たらチョコボが逃げちゃうよ」",
-  "en": ""
+  "en": "Choco-kid\n\"This is {06:25}[Chocobo Forest: {06:27}Beginner{06:25}]{06:27}...\n Come in a crowd and the chocobos'll run off\""
  },
  {
   "id": 61,
   "ja": "ちょこ坊\n「ここは{06:25}【チョコボの森：{06:27}初級編{06:25}】{06:27}だよ」",
-  "en": ""
+  "en": "Choco-kid\n\"This is {06:25}[Chocobo Forest: {06:27}Beginner{06:25}]{06:27}\""
  },
  {
   "id": 62,
   "ja": "ちょこ坊\n「およ！ちょこぼが森に隠したものをくれたの？\n　それは『ちょこぼの親愛の証』だよお」",
-  "en": ""
+  "en": "Choco-kid\n\"Oh! A chocobo gave you its forest stash?\n That's a 'chocobo's token of affection'\""
  },
  {
   "id": 63,
   "ja": "ちょこ坊\n「この森のちょこぼは『仲間』とみとめたんだあ\n　これでもうここでは探す必要はないね」",
-  "en": ""
+  "en": "Choco-kid\n\"This forest's chocobos call you a 'friend' now.\n So you don't need to search here anymore\""
  },
  {
   "id": 64,
   "ja": "ちょこ坊\n「む～お客さんがへるう」",
-  "en": ""
+  "en": "Choco-kid\n\"Hmm~ there go my customers\""
  },
  {
   "id": 65,
   "ja": "ちょこ坊\n「げっと　おめでとー」",
-  "en": ""
+  "en": "Choco-kid\n\"Congwats on the get\""
  },
  {
   "id": 66,
   "ja": "ちょこ坊\n「む？あれはまだ見つけて……\n　いやいやいやいやこっちのこと～」",
-  "en": ""
+  "en": "Choco-kid\n\"Hm? That one hasn't been found yet...\n no no no no, just talkin' to myself~\""
  }
 ]

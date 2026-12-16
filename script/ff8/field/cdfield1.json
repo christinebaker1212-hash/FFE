@@ -2,76 +2,76 @@
  {
   "id": 0,
   "ja": "ウォード\n「キロス、ここでいいのか？」",
-  "en": ""
+  "en": "Ward\n\"Kiros, is this the place?\""
  },
  {
   "id": 1,
   "ja": "キロス\n「間違いない」",
-  "en": ""
+  "en": "Kiros\n\"No doubt about it\""
  },
  {
   "id": 2,
   "ja": "ウォード\n「こないだみたいに全然違う場所\n　偵察すんのはかなわねえぜ」",
-  "en": ""
+  "en": "Ward\n\"Scoutin' some totally wrong spot\n like last time ain't my idea of fun\""
  },
  {
   "id": 3,
   "ja": "ラグナ\n「わりぃ、間違った。\n　現場はここじゃねえ」",
-  "en": ""
+  "en": "Laguna\n\"Sorry, my mistake.\n This isn't the site\""
  },
  {
   "id": 4,
   "ja": "キロス\n「ここで正解だ。\n　行くぞ、隊長さん」",
-  "en": ""
+  "en": "Kiros\n\"This is the right place.\n Let's go, Mr. Captain\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「？」",
-  "en": ""
+  "en": "Laguna\n\"?\""
  },
  {
   "id": 6,
   "ja": "ラグナ\n「地図、間違っちまった」",
-  "en": ""
+  "en": "Laguna\n\"I got the map wrong\""
  },
  {
   "id": 7,
   "ja": "ラグナ\n「ぬあ～にっか、イヤ～な予感がするな……」\n気のせいか\nやっぱ、イヤ～な予感",
-  "en": ""
+  "en": "Laguna\n\"I've got a ba~d feelin' about somethin'...\"\nJust my imagination\nYep, a ba~d feeling"
  },
  {
   "id": 8,
   "ja": "ラグナ\n「気のせい、気のせい……と」",
-  "en": ""
+  "en": "Laguna\n\"My imagination, my imagination... there\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「ちゃんと装備を確認したか？」{01}「じゃぁ、一応、仕事だしな。\n　ちぃーっとばかし、様子を見に行ってみっか」",
-  "en": ""
+  "en": "Laguna\n\"You check your gear properly?\"{01}\"Well, it's work, after all.\n Let's go take a teeny little look around\""
  },
  {
   "id": 10,
   "ja": "ラグナ\n「やっぱ、イヤ～な予感がする！\n　こいつは……ぜ～ったい、何かある！」{01}「何にも無いところに、香りは立たねぇって\n　昔の人はいいこと言ったもんだ」",
-  "en": ""
+  "en": "Laguna\n\"Yep, I've got a ba~d feeling!\n There's... de~finitely something here!\"{01}\"'No fragrance rises where there's nothing,'\n the old folks sure said it right\""
  },
  {
   "id": 11,
   "ja": "キロス\n「けむり……だろ？」",
-  "en": ""
+  "en": "Kiros\n\"Smoke... you mean?\""
  },
  {
   "id": 12,
   "ja": "ウォード\n「最後の１文字だけ合ってるな」",
-  "en": ""
+  "en": "Ward\n\"Only the last letter's right\""
  },
  {
   "id": 13,
   "ja": "ラグナ\n「うるせえな！」{01}「ガタガタ言ってねぇで\n　ちゃんと装備確認だ！」{01}「じゃぁ、行くぞ！」",
-  "en": ""
+  "en": "Laguna\n\"Shaddup!\"{01}\"Quit your yappin'\n and check your gear properly!\"{01}\"OK, let's go!\""
  },
  {
   "id": 14,
   "ja": "「だみー」",
-  "en": ""
+  "en": "\"dummy\""
  }
 ]

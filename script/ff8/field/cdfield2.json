@@ -2,91 +2,91 @@
  {
   "id": 0,
   "ja": "ラグナ\n「でもよ……{09:50}\n　な～んか変なところだよな……」{01}「このでっかい岩のカタマリは、いったいなんだ？\n　ただの自然の岩じゃねえのか？{09:50}\n　岩彫って墓石でも作ってんのか？」",
-  "en": ""
+  "en": "Laguna\n\"But man...{09:50}\n this is some kinda weird place...\"{01}\"What the heck are these big lumps of rock?\n Ain't they just natural rocks?{09:50}\n Somebody carvin' rocks into gravestones?\""
  },
  {
   "id": 1,
   "ja": "キロス\n「さあ……{09:50}な」",
-  "en": ""
+  "en": "Kiros\n\"Who...{09:50}knows\""
  },
  {
   "id": 2,
   "ja": "ウォード\n「変といえば……」{01}「さっきから、なんで……{09:50}\n　そんな奇妙な走り方をしてるんだ？」",
-  "en": ""
+  "en": "Ward\n\"Speakin' of weird...\"{01}\"Why have you been...{09:50}\n runnin' that funny way this whole time?\""
  },
  {
   "id": 3,
   "ja": "ラグナ\n「変とはなんだ……変とは。\n　警戒しながら進むのが基……」",
-  "en": ""
+  "en": "Laguna\n\"Whaddya mean, weird... weird?\n Advancing with caution is the ba...\""
  },
  {
   "id": 4,
   "ja": "ラグナ\n「……お？」",
-  "en": ""
+  "en": "Laguna\n\"...Oh?\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「エスタ兵発見だぜ。\n　相変わらずシャレた軍服だねえ」",
-  "en": ""
+  "en": "Laguna\n\"Esthar soldiers spotted.\n Snazzy uniforms as always, huh\""
  },
  {
   "id": 6,
   "ja": "キロス\n「……？」",
-  "en": ""
+  "en": "Kiros\n\"...?\""
  },
  {
   "id": 7,
   "ja": "ウォード\n「ラグナ……！！」",
-  "en": ""
+  "en": "Ward\n\"Laguna...!!\""
  },
  {
   "id": 8,
   "ja": "ラグナ\n「びびるなって！」",
-  "en": ""
+  "en": "Laguna\n\"Don't get scared!\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「おわっ！？」",
-  "en": ""
+  "en": "Laguna\n\"Whoa!?\""
  },
  {
   "id": 10,
   "ja": "キロス\n「偵察だったよな{09:50}\n　確か今回の任務は……」",
-  "en": ""
+  "en": "Kiros\n\"It was recon,{09:50}\n if I remember, this mission...\""
  },
  {
   "id": 11,
   "ja": "ウォード\n「なんでこんなことになるんだあ？」",
-  "en": ""
+  "en": "Ward\n\"How'd it come to this?\""
  },
  {
   "id": 12,
   "ja": "ラグナ\n「オレだって……{09:50}\n　聞いてねぇよ～！！」",
-  "en": ""
+  "en": "Laguna\n\"Nobody...{09:50}\n told me either~!!\""
  },
  {
   "id": 13,
   "ja": "ウォード\n「まだまだ来そうだぜ……？」",
-  "en": ""
+  "en": "Ward\n\"Looks like there's lots more comin'...?\""
  },
  {
   "id": 14,
   "ja": "キロス\n「キリがないぞ！」",
-  "en": ""
+  "en": "Kiros\n\"There's no end to them!\""
  },
  {
   "id": 15,
   "ja": "ラグナ\n「ここは逃げたもん勝ちだ！」",
-  "en": ""
+  "en": "Laguna\n\"Here, whoever runs wins!\""
  },
  {
   "id": 16,
   "ja": "ラグナ\n「お……？」{01}「ハシゴだ、ハシゴ。\n　下につながってるみたいだぜ」",
-  "en": ""
+  "en": "Laguna\n\"Oh...?\"{01}\"A ladder, a ladder.\n Looks like it leads down\""
  },
  {
   "id": 17,
   "ja": "「だみー」",
-  "en": ""
+  "en": "\"dummy\""
  }
 ]
