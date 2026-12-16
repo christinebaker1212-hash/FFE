@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "デバック用アイテム解除",
-  "en": ""
+  "en": "Debug item release"
  },
  {
   "id": 1,
@@ -17,26 +17,26 @@
  {
   "id": 3,
   "ja": "『パーティ切り替えポイント』\n別パーティに操作を切り替える\nパーティのメンバーを入れ替える\nキャンセル",
-  "en": ""
+  "en": "\"Party Switch Point\"\nSwitch control to the other party\nSwap party members\nCancel"
  },
  {
   "id": 4,
   "ja": "他の３人も同じ場所にいなければ\nメンバーの入れ替えはできません",
-  "en": ""
+  "en": "Members can't be swapped unless the\nother 3 are in the same place too"
  },
  {
   "id": 5,
   "ja": "魔女アルティミシアのしもべの力により\n{03:30}たちの能力の一部が封印された",
-  "en": ""
+  "en": "By the power of the Witch Ultimecia's servants,\nsome abilities of {03:30}'s party were sealed"
  },
  {
   "id": 6,
   "ja": "封印された能力は……\n『アイテム』『まほう』『Ｇ．Ｆ．』\n『ドロー』『コマンドアビリティ』\n『特殊技』『戦闘不能の回復』『セーブ』",
-  "en": ""
+  "en": "The sealed abilities are...\n\"Item\" \"Magic\" \"G.F.\"\n\"Draw\" \"Command Abilities\"\n\"Special Arts\" \"KO Recovery\" \"Save\""
  },
  {
   "id": 7,
   "ja": "封印の力はこの城の中にいる限りは\n影響しつづける",
-  "en": ""
+  "en": "The sealing power remains in effect\nas long as you are inside this castle"
  }
 ]

@@ -17,21 +17,21 @@
  {
   "id": 3,
   "ja": "『水門の鍵』をつかった！",
-  "en": ""
+  "en": "Used the \"Floodgate Key\"!"
  },
  {
   "id": 4,
   "ja": "『武器庫の鍵』を手にいれた！",
-  "en": ""
+  "en": "Received \"Armory Key\"!"
  },
  {
   "id": 5,
   "ja": "『武器庫の鍵』をつかった！",
-  "en": ""
+  "en": "Used the \"Armory Key\"!"
  },
  {
   "id": 6,
   "ja": "『武器庫の鍵』でロックされている",
-  "en": ""
+  "en": "Locked with the \"Armory Key\""
  }
 ]

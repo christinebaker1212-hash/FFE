@@ -17,36 +17,36 @@
  {
   "id": 3,
   "ja": "『パーティ切り替えポイント』\n別パーティに操作を切り替える\nパーティのメンバーを入れ替える\nキャンセル",
-  "en": ""
+  "en": "\"Party Switch Point\"\nSwitch control to the other party\nSwap party members\nCancel"
  },
  {
   "id": 4,
   "ja": "他の３人も同じ場所にいなければ\nメンバーの入れ替えはできません",
-  "en": ""
+  "en": "Members can't be swapped unless the\nother 3 are in the same place too"
  },
  {
   "id": 5,
   "ja": "レバーを押さえました",
-  "en": ""
+  "en": "Held down the lever"
  },
  {
   "id": 6,
   "ja": "レバーをはなしました",
-  "en": ""
+  "en": "Released the lever"
  },
  {
   "id": 7,
   "ja": "床の扉が壊れている。\nあけますか？\nはい\nいいえ",
-  "en": ""
+  "en": "The door in the floor is broken.\nOpen it?\nYes\nNo"
  },
  {
   "id": 8,
   "ja": "床に扉がある。\nあけますか？\nはい\nいいえ",
-  "en": ""
+  "en": "There's a door in the floor.\nOpen it?\nYes\nNo"
  },
  {
   "id": 9,
   "ja": "錆ついて動かない",
-  "en": ""
+  "en": "It's rusted and won't move"
  }
 ]

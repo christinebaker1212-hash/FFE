@@ -17,11 +17,11 @@
  {
   "id": 3,
   "ja": "『パーティ切り替えポイント』\n別パーティに操作を切り替える\nパーティのメンバーを入れ替える\nキャンセル",
-  "en": ""
+  "en": "\"Party Switch Point\"\nSwitch control to the other party\nSwap party members\nCancel"
  },
  {
   "id": 4,
   "ja": "他の３人も同じ場所にいなければ\nメンバーの入れ替えはできません",
-  "en": ""
+  "en": "Members can't be swapped unless the\nother 3 are in the same place too"
  }
 ]

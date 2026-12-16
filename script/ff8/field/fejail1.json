@@ -17,31 +17,31 @@
  {
   "id": 3,
   "ja": "『牢獄の鍵』を手にいれた！",
-  "en": ""
+  "en": "Received \"Prison Key\"!"
  },
  {
   "id": 4,
   "ja": "『牢獄の鍵』をつかった！",
-  "en": ""
+  "en": "Used the \"Prison Key\"!"
  },
  {
   "id": 5,
   "ja": "『牢獄の鍵』でロックされている",
-  "en": ""
+  "en": "Locked with the \"Prison Key\""
  },
  {
   "id": 6,
   "ja": "向こう側から閉じられている",
-  "en": ""
+  "en": "It's closed from the other side"
  },
  {
   "id": 7,
   "ja": "『牢獄の鍵』をつかって扉オートロックシステム解除",
-  "en": ""
+  "en": "Released door auto-lock with the \"Prison Key\""
  },
  {
   "id": 8,
   "ja": "封じられし力を得んとする者どもに裁きを……",
-  "en": ""
+  "en": "Judgment on those who seek the sealed power..."
  }
 ]
