@@ -2,57 +2,57 @@
  {
   "id": 0,
   "ja": "警備兵\n「ここは見張っといてやるから……\n　早く、街へ帰ったほうがいいぞ」",
-  "en": ""
+  "en": "Guard\n\"I'll keep watch here...\n you'd better hurry back to town\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「関係者以外立ち入り禁止だ\n　通り抜けようったって無駄だぜ」{01}「最近太っちまってな……\n　人が通る幅なんかなくなったよ。\n　悪いが、あきらめてくれよ」",
-  "en": ""
+  "en": "Guard\n\"Authorized personnel only.\n No use trying to get past\"{01}\"I've put on weight lately...\n there's no room left for anyone to pass.\n Sorry, but give it up\""
  },
  {
   "id": 2,
   "ja": "「カード勝負か？\n　いいぞ……かかってこい」\nはい\nいいえ",
-  "en": ""
+  "en": "\"A card match?\n All right... bring it on\"\nYes\nNo"
  },
  {
   "id": 3,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことバラムのルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Balamb's\n and play a game, all right?\""
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことガルバディアのルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Galbadia's\n and play a game, all right?\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことトラビアのルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Trabia's\n and play a game, all right?\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことセントラのルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Centra's\n and play a game, all right?\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことドールのルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Dollet's\n and play a game, all right?\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and F.H.'s\n and play a game, all right?\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　ここと宇宙のルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Space's\n and play a game, all right?\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことエスタのルールをまぜて\n　ゲームをやるってことで、いいな？」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n We mix the rules here and Esta's\n and play a game, all right?\""
  },
  {
   "id": 11,
