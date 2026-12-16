@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "セルフィ\n「あ、先に部屋はいってて」",
-  "en": "Selphie\n\"Oh, go on into the room ahead of me.\""
+  "en": "Selphie\n\"Oh, go on into the room first.\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「気持ちいいよね～」",
-  "en": "Selphie\n\"Feels nice, doesn't it~\""
+  "en": "Selphie\n\"Feels nice, doesn't it~?\""
  },
  {
   "id": 7,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "セルフィ\n「な、なにさ～！」",
-  "en": "Selphie\n\"Wh-what's that~!\""
+  "en": "Selphie\n\"Wh-what's that supposed to mean~!\""
  },
  {
   "id": 16,
@@ -112,11 +112,11 @@
  {
   "id": 22,
   "ja": "{03:30}\n「もうすぐだな」",
-  "en": "{03:30}\n\"Soon\""
+  "en": "{03:30}\n\"Almost there.\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「もうしばらくだ」",
-  "en": "{03:30}\n\"A while longer.\""
+  "en": "{03:30}\n\"It'll be a while longer.\""
  }
 ]

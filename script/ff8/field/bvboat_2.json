@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "シュウ\n「本件のクライアントは{0E:23}公国議会」",
-  "en": "Xu\n\"The client here is the {0E:23} Dukedom Council.\""
+  "en": "Xu\n\"Our client is the {0E:23} Dukedom Council.\""
  },
  {
   "id": 2,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "シュウ\n「我々はルプタン・ビーチから上陸」",
-  "en": "Xu\n\"We land at Luptan Beach.\""
+  "en": "Xu\n\"We'll land at Luptan Beach.\""
  },
  {
   "id": 9,
   "ja": "「市街地に残るガ軍を排除しつつ\n　速やかに市街地を解放する」",
-  "en": "\"We eliminate G-Army troops left in the city\n and swiftly liberate the city area.\""
+  "en": "\"We'll eliminate the remaining G-Army troops\n and swiftly liberate the city.\""
  },
  {
   "id": 10,

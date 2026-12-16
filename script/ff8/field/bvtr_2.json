@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ゼル\n「そりゃないぜ、{03:30}」",
-  "en": "Zell\n\"That's harsh, {03:30}\""
+  "en": "Zell\n\"That's harsh, {03:30}.\""
  },
  {
   "id": 7,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "ゼル\n「デカイの小さいの合わせて\n　たくさんのレジスタンス組織が\n　あるって話だぜ」",
-  "en": "Zell\n\"Word is, big ones and small ones together,\n there's a whole lot of\n resistance groups.\""
+  "en": "Zell\n\"Word is, there's a whole bunch\n of resistance groups,\n big and small.\""
  },
  {
   "id": 22,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "ゼル\n「さてっと……\n　元気だして行こうぜ！」",
-  "en": "Zell\n\"Well then...\n Let's go, and keep our spirits up!\""
+  "en": "Zell\n\"Well then...\n Let's get pumped and go!\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「催眠ガスとか吸わされたんじゃねえだろな？\n　ＳｅｅＤが動くと困る奴ら多いぜ」",
-  "en": "Zell\n\"We didn't get dosed with sleeping gas, did we?\n Lotsa folks have it rough when SeeD moves.\""
+  "en": "Zell\n\"We didn't get dosed with sleeping gas, did we?\n Lotsa folks hate it when SeeD makes a move.\""
  },
  {
   "id": 40,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "セルフィ\n「何かなくなってるぅ？　何かされた～？」",
-  "en": "Selphie\n\"Is anything missing~? Did they do stuff~?\""
+  "en": "Selphie\n\"Anything missing~? Did they do stuff to us~?\""
  },
  {
   "id": 43,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "（……確かに）",
-  "en": "(...True)"
+  "en": "(...True.)"
  },
  {
   "id": 57,
