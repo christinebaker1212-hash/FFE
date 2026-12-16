@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "ドープ駅長\n「すわりなさい」",
-  "en": "Stationmaster Dobe\n\"Sit down\""
+  "en": "Stationmaster Dope\n\"Sit down\""
  },
  {
   "id": 30,
   "ja": "ドープ駅長\n「さっそくだが……\n　いつ出ていくのかね？」",
-  "en": "Stationmaster Dobe\n\"To get right to it...\n when will you be leaving?\""
+  "en": "Stationmaster Dope\n\"To get right to it...\n when will you be leaving?\""
  },
  {
   "id": 31,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "ドープ駅長\n「メドはたっているのかね？」",
-  "en": "Stationmaster Dobe\n\"Do you have any prospect of that?\""
+  "en": "Stationmaster Dope\n\"Do you have any prospect of that?\""
  },
  {
   "id": 34,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "ドープ駅長\n「この街から技術者を出そう。\n　彼らなら修理や整備が出来るはずだ」{01}「これでどうかね？」",
-  "en": "Stationmaster Dobe\n\"I'll send engineers from this town.\n They should manage repairs and maintenance\"{01}\"How's that?\""
+  "en": "Stationmaster Dope\n\"I'll send engineers from this town.\n They should manage repairs and maintenance\"{01}\"How's that?\""
  },
  {
   "id": 37,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "ドープ駅長\n「君たちに決定権がないのなら\n　相談してきたまえ」",
-  "en": "Stationmaster Dobe\n\"If you don't have the authority,\n go consult with someone\""
+  "en": "Stationmaster Dope\n\"If you don't have the authority,\n go consult with someone\""
  },
  {
   "id": 39,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "ドープ駅長\n「君たちは武装集団だ。\n　暴力による解決が基本だろう？」{01}「我々の主義には合わないのだ」",
-  "en": "Stationmaster Dobe\n\"You are an armed group.\n Your basic solution is violence, isn't it?\"{01}\"That doesn't fit our principles\""
+  "en": "Stationmaster Dope\n\"You are an armed group.\n Your basic solution is violence, isn't it?\"{01}\"That doesn't fit our principles\""
  },
  {
   "id": 45,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "ドープ駅長\n「暴力は暴力を呼ぶ」{01}「だから君たちには\n　ここにいて欲しくないのだ」",
-  "en": "Stationmaster Dobe\n\"Violence breeds violence\"{01}\"That's why we don't\n want you here\""
+  "en": "Stationmaster Dope\n\"Violence breeds violence\"{01}\"That's why we don't\n want you here\""
  },
  {
   "id": 48,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "ドープ駅長\n「……」",
-  "en": "Stationmaster Dobe\n\"...\""
+  "en": "Stationmaster Dope\n\"...\""
  },
  {
   "id": 50,

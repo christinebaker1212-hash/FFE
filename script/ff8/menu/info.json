@@ -4850,133 +4850,133 @@
  {
   "id": 808,
   "ja": "戦闘レポート",
-  "en": "",
+  "en": "Battle Report",
   "max": 288
  },
  {
   "id": 809,
   "ja": "　あなたがたのパーティに関する情報は、以下の通りです。\n\n　　　{06:24}戦闘回数{06:27}　　　　　　　　{0A:C1}\n\n　　　{06:24}勝った回数{06:27}　　　　　　{1B:F0}{0A:C2}\n\n　　　{06:24}逃げた回数{06:27}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{0A:C3}\n",
-  "en": "",
+  "en": "  Here is the information on your party.\n\n      {06:24}Battles{06:27}                 {0A:C1}\n\n      {06:24}Wins{06:27}                    {1B:F0}{0A:C2}\n\n      {06:24}Escapes{06:27}  {1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{0A:C3}\n",
   "max": 340
  },
  {
   "id": 810,
   "ja": "キャラレポート　　　　　　　　　　　　　　　１／３",
-  "en": "",
+  "en": "Character Report                       1/3",
   "max": 288
  },
  {
   "id": 811,
   "ja": "{06:24}{03:30}{06:27}\n　倒した敵の数　　　　{0A:D0}\n　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:D8}\n{0A:6D}{06:24}ゼル{06:27}\n{0A:3F}{0A:6D}　倒した敵の数　　　　{0A:D1}\n{0A:3F}{0A:6D}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:D9}\n{0A:3F}{0A:6E}{06:24}キスティス{06:27}\n{0A:3F}{0A:6E}　倒した敵の数　　　　{0A:D3}\n{0A:3F}{0A:6E}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:DB}\n{0A:3F}",
-  "en": "",
+  "en": "{06:24}{03:30}{06:27}\n  Foes defeated    {0A:D0}\n  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:D8}\n{0A:6D}{06:24}Zell{06:27}\n{0A:3F}{0A:6D}  Foes defeated    {0A:D1}\n{0A:3F}{0A:6D}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:D9}\n{0A:3F}{0A:6E}{06:24}Quistis{06:27}\n{0A:3F}{0A:6E}  Foes defeated    {0A:D3}\n{0A:3F}{0A:6E}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:DB}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 812,
   "ja": "キャラレポート　　　　　　　　　　　　　　　２／３",
-  "en": "",
+  "en": "Character Report                       2/3",
   "max": 288
  },
  {
   "id": 813,
   "ja": "{0A:6F}{06:24}サイファー{06:27}\n{0A:3F}{0A:6F}　倒した敵の数　　　　{0A:D6}\n{0A:3F}{0A:6F}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:DE}\n{0A:3F}{0A:70}{06:24}セルフィ{06:27}\n{0A:3F}{0A:70}　倒した敵の数　　　　{0A:D5}\n{0A:3F}{0A:70}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:DD}\n{0A:3F}{0A:71}{06:24}{03:34}{06:27}\n{0A:3F}{0A:71}　倒した敵の数　　　　{0A:D4}\n{0A:3F}{0A:71}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:DC}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:6F}{06:24}Seifer{06:27}\n{0A:3F}{0A:6F}  Foes defeated    {0A:D6}\n{0A:3F}{0A:6F}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:DE}\n{0A:3F}{0A:70}{06:24}Selphie{06:27}\n{0A:3F}{0A:70}  Foes defeated    {0A:D5}\n{0A:3F}{0A:70}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:DD}\n{0A:3F}{0A:71}{06:24}{03:34}{06:27}\n{0A:3F}{0A:71}  Foes defeated    {0A:D4}\n{0A:3F}{0A:71}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:DC}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 814,
   "ja": "キャラレポート　　　　　　　　　　　　　　　３／３",
-  "en": "",
+  "en": "Character Report                       3/3",
   "max": 288
  },
  {
   "id": 815,
   "ja": "{0A:72}{06:24}アーヴァイン{06:27}\n{0A:3F}{0A:72}　倒した敵の数　　　　{0A:D2}\n{0A:3F}{0A:72}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:DA}\n{0A:3F}{0A:73}{06:24}イデア{06:27}\n{0A:3F}{0A:73}　倒した敵の数　　　　{0A:D7}\n{0A:3F}{0A:73}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:DF}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:72}{06:24}Irvine{06:27}\n{0A:3F}{0A:72}  Foes defeated    {0A:D2}\n{0A:3F}{0A:72}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:DA}\n{0A:3F}{0A:73}{06:24}Edea{06:27}\n{0A:3F}{0A:73}  Foes defeated    {0A:D7}\n{0A:3F}{0A:73}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:DF}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 816,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　１／６",
-  "en": "",
+  "en": "G.F. Report                                  1/6",
   "max": 288
  },
  {
   "id": 817,
   "ja": "{0A:89}{06:24}{0C:60}{06:27}\n{0A:3F}{0A:89}　倒した敵の数　　　　{0A:E0}\n{0A:3F}{0A:89}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F0}\n{0A:3F}{0A:8A}{06:24}{0C:61}{06:27}\n{0A:3F}{0A:8A}　倒した敵の数　　　　{0A:E1}\n{0A:3F}{0A:8A}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F1}\n{0A:3F}{0A:8B}{06:24}{0C:62}{06:27}\n{0A:3F}{0A:8B}　倒した敵の数　　　　{0A:E2}\n{0A:3F}{0A:8B}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F2}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:89}{06:24}{0C:60}{06:27}\n{0A:3F}{0A:89}  Foes defeated    {0A:E0}\n{0A:3F}{0A:89}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F0}\n{0A:3F}{0A:8A}{06:24}{0C:61}{06:27}\n{0A:3F}{0A:8A}  Foes defeated    {0A:E1}\n{0A:3F}{0A:8A}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F1}\n{0A:3F}{0A:8B}{06:24}{0C:62}{06:27}\n{0A:3F}{0A:8B}  Foes defeated    {0A:E2}\n{0A:3F}{0A:8B}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F2}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 818,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　２／６",
-  "en": "",
+  "en": "G.F. Report                                  2/6",
   "max": 288
  },
  {
   "id": 819,
   "ja": "{0A:8C}{06:24}{0C:63}{06:27}\n{0A:3F}{0A:8C}　倒した敵の数　　　　{0A:E3}\n{0A:3F}{0A:8C}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F3}\n{0A:3F}{0A:8D}{06:24}{0C:64}{06:27}\n{0A:3F}{0A:8D}　倒した敵の数　　　　{0A:E4}\n{0A:3F}{0A:8D}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F4}\n{0A:3F}{0A:8E}{06:24}{0C:65}{06:27}\n{0A:3F}{0A:8E}　倒した敵の数　　　　{0A:E5}\n{0A:3F}{0A:8E}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F5}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:8C}{06:24}{0C:63}{06:27}\n{0A:3F}{0A:8C}  Foes defeated    {0A:E3}\n{0A:3F}{0A:8C}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F3}\n{0A:3F}{0A:8D}{06:24}{0C:64}{06:27}\n{0A:3F}{0A:8D}  Foes defeated    {0A:E4}\n{0A:3F}{0A:8D}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F4}\n{0A:3F}{0A:8E}{06:24}{0C:65}{06:27}\n{0A:3F}{0A:8E}  Foes defeated    {0A:E5}\n{0A:3F}{0A:8E}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F5}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 820,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　３／６",
-  "en": "",
+  "en": "G.F. Report                                  3/6",
   "max": 288
  },
  {
   "id": 821,
   "ja": "{0A:8F}{06:24}{0C:66}{06:27}\n{0A:3F}{0A:8F}　倒した敵の数　　　　{0A:E6}\n{0A:3F}{0A:8F}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F6}\n{0A:3F}{0A:90}{06:24}{0C:67}{06:27}\n{0A:3F}{0A:90}　倒した敵の数　　　　{0A:E7}\n{0A:3F}{0A:90}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F7}\n{0A:3F}{0A:91}{06:24}{0C:68}{06:27}\n{0A:3F}{0A:91}　倒した敵の数　　　　{0A:E8}\n{0A:3F}{0A:91}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F8}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:8F}{06:24}{0C:66}{06:27}\n{0A:3F}{0A:8F}  Foes defeated    {0A:E6}\n{0A:3F}{0A:8F}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F6}\n{0A:3F}{0A:90}{06:24}{0C:67}{06:27}\n{0A:3F}{0A:90}  Foes defeated    {0A:E7}\n{0A:3F}{0A:90}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F7}\n{0A:3F}{0A:91}{06:24}{0C:68}{06:27}\n{0A:3F}{0A:91}  Foes defeated    {0A:E8}\n{0A:3F}{0A:91}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F8}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 822,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　４／６",
-  "en": "",
+  "en": "G.F. Report                                  4/6",
   "max": 288
  },
  {
   "id": 823,
   "ja": "{0A:92}{06:24}{0C:69}{06:27}\n{0A:3F}{0A:92}　倒した敵の数　　　　{0A:E9}\n{0A:3F}{0A:92}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:F9}\n{0A:3F}{0A:93}{06:24}{0C:6A}{06:27}\n{0A:3F}{0A:93}　倒した敵の数　　　　{0A:EA}\n{0A:3F}{0A:93}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:FA}\n{0A:3F}{0A:94}{06:24}{0C:6B}{06:27}\n{0A:3F}{0A:94}　倒した敵の数　　　　{0A:EB}\n{0A:3F}{0A:94}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:FB}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:92}{06:24}{0C:69}{06:27}\n{0A:3F}{0A:92}  Foes defeated    {0A:E9}\n{0A:3F}{0A:92}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:F9}\n{0A:3F}{0A:93}{06:24}{0C:6A}{06:27}\n{0A:3F}{0A:93}  Foes defeated    {0A:EA}\n{0A:3F}{0A:93}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:FA}\n{0A:3F}{0A:94}{06:24}{0C:6B}{06:27}\n{0A:3F}{0A:94}  Foes defeated    {0A:EB}\n{0A:3F}{0A:94}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:FB}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 824,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　５／６",
-  "en": "",
+  "en": "G.F. Report                                  5/6",
   "max": 288
  },
  {
   "id": 825,
   "ja": "{0A:95}{06:24}{0C:6C}{06:27}\n{0A:3F}{0A:95}　倒した敵の数　　　　{0A:EC}\n{0A:3F}{0A:95}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:FD}\n{0A:3F}{0A:96}{06:24}{0C:6D}{06:27}\n{0A:3F}{0A:96}　倒した敵の数　　　　{0A:ED}\n{0A:3F}{0A:96}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:FD}\n{0A:3F}{0A:97}{06:24}{0C:6E}{06:27}\n{0A:3F}{0A:97}　倒した敵の数　　　　{0A:EE}\n{0A:3F}{0A:97}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:FE}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:95}{06:24}{0C:6C}{06:27}\n{0A:3F}{0A:95}  Foes defeated    {0A:EC}\n{0A:3F}{0A:95}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:FD}\n{0A:3F}{0A:96}{06:24}{0C:6D}{06:27}\n{0A:3F}{0A:96}  Foes defeated    {0A:ED}\n{0A:3F}{0A:96}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:FD}\n{0A:3F}{0A:97}{06:24}{0C:6E}{06:27}\n{0A:3F}{0A:97}  Foes defeated    {0A:EE}\n{0A:3F}{0A:97}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:FE}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 826,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　６／６",
-  "en": "",
+  "en": "G.F. Report                                  6/6",
   "max": 288
  },
  {
   "id": 827,
   "ja": "{0A:98}{06:24}{0C:6F}{06:27}\n{0A:3F}{0A:98}　倒した敵の数　　　　{0A:EF}\n{0A:3F}{0A:98}　戦闘不能回数{1B:F0}{1B:F0}{1B:F0}{0A:FF}\n{0A:3F}",
-  "en": "",
+  "en": "{0A:98}{06:24}{0C:6F}{06:27}\n{0A:3F}{0A:98}  Foes defeated    {0A:EF}\n{0A:3F}{0A:98}  Times KO'd  {1B:F0}{1B:F0}{1B:F0}{0A:FF}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 828,
   "ja": "オメガのあかし",
-  "en": "",
+  "en": "Proof of Omega",
   "max": 288
  },
  {
   "id": 829,
   "ja": "{06:2B}おめでとう！！{06:27}　　　　　　　　　　　　　　　　　　　　　　　{06:2B}おめでとう！！{06:27}\n{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}　　　　　　　　　　あなたは\n\n　　　　　　　　　　アルティミシア城に生息していた\n\n{1B:F0}{1B:F0}{1B:F0}世界最強のモンスター『オメガウェポン』を倒しました\n\n　　　このページは、あなたの今回の偉業をたたえるページです\n\n{06:2B}おめでとう！！{06:27}　　　　ほんとうにおめでとう！！　　　　{06:2B}おめでとう！！{06:27}\n",
-  "en": "",
+  "en": "{06:2B}Congrats!!{06:27}                                               {06:2B}Congrats!!{06:27}\n{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}{1B:F0}            You have defeated\n\n           the one that dwelt in Ultimecia Castle,\n\n{1B:F0}{1B:F0}{1B:F0}the world's strongest monster, \"Omega Weapon.\"\n\n This page is here to honor this great feat of yours.\n\n{06:2B}Congrats!!{06:27}     Truly, congratulations!!     {06:2B}Congrats!!{06:27}\n",
   "max": 340
  }
 ]

@@ -34,6 +34,7 @@ inserted name reads naturally ("{0E:22} Garden").
 | ママ先生 | Mama Teacher | what the orphans called Edea |
 | シド学園長 | Headmaster Cid | 学園長 = Headmaster |
 | マスター・ノーグ | Master Norg | Shumi |
+| ドープ駅長 | Stationmaster Dope | F.H. leader |
 | カドワキ先生 | Dr. Kadowaki | school doctor; Cid calls her "Mrs. Kadowaki" (カドワキさん) |
 | シュウ | Xu | |
 | 会員Ｎｏ．１０９ | Member No. 109 | Trepe fan club |
