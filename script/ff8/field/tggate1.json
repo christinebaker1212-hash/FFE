@@ -2,27 +2,27 @@
  {
   "id": 0,
   "ja": "セルフィの友だち\n「あ、{09:40}セルフィがお世話んなってます」\n（世話なんかしてない）\n（適当に合わせるか）",
-  "en": ""
+  "en": "Selphie's Friend\n\"Oh,{09:40} thanks for lookin' after Selphie\"\n(I'm not looking after her)\n(Just play along)"
  },
  {
   "id": 1,
   "ja": "{03:30}\n「世話なんかしてない」",
-  "en": ""
+  "en": "{03:30}\n\"I'm not looking after her\""
  },
  {
   "id": 2,
   "ja": "セルフィ\n「気にせんといてな、こういう人やから」",
-  "en": ""
+  "en": "Selphie\n\"Don't mind him, he's just like that\""
  },
  {
   "id": 3,
   "ja": "セルフィの友だち\n「もしかして、このクールさは\n　あんたへの想いの裏返し？」",
-  "en": ""
+  "en": "Selphie's Friend\n\"Could it be, all this coolness is just\n him hidin' how he feels about you?\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「そうそう！」",
-  "en": ""
+  "en": "Selphie\n\"Yup yup!\""
  },
  {
   "id": 5,
@@ -32,22 +32,22 @@
  {
   "id": 6,
   "ja": "{03:30}\n「……セルフィは良くやってくれてる」",
-  "en": ""
+  "en": "{03:30}\n\"...Selphie's been doing a good job\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「うひゃ～」",
-  "en": ""
+  "en": "Selphie\n\"Whoa-ho~\""
  },
  {
   "id": 8,
   "ja": "セルフィの友だち\n「どないしたん？」",
-  "en": ""
+  "en": "Selphie's Friend\n\"What's wrong?\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「全然{03:30}っぽくない～」",
-  "en": ""
+  "en": "Selphie\n\"That's sooo not like {03:30}~\""
  },
  {
   "id": 10,
@@ -57,182 +57,182 @@
  {
   "id": 11,
   "ja": "セルフィ\n「奥に運動場があると思うの。\n　そこで待ってて」",
-  "en": ""
+  "en": "Selphie\n\"There's a sports field out back, I think.\n Wait for me there\""
  },
  {
   "id": 12,
   "ja": "「あたし、知り合いに\n　あいさつしてくるから」",
-  "en": ""
+  "en": "\"I'm gonna go say hi\n to some folks I know\""
  },
  {
   "id": 13,
   "ja": "「良かった、セルフィに会えて」{01}「セルフィと話したら\n　ちょっと元気が出たよ！」",
-  "en": ""
+  "en": "\"I'm glad I got to see Selphie\"{01}\"Talkin' with Selphie\n perked me up a little!\""
  },
  {
   "id": 14,
   "ja": "セルフィの友だち\n「セルフィ？\n　セルフィやったらお墓のところや」",
-  "en": ""
+  "en": "Selphie's Friend\n\"Selphie?\n Selphie's over by the graves\""
  },
  {
   "id": 15,
   "ja": "「彼女を悲しませたくは\n　なかったんやけど……」",
-  "en": ""
+  "en": "\"I didn't want\n to make her sad...\""
  },
  {
   "id": 16,
   "ja": "「寒なってきたな……。\n　こんな日は、パラパラっと\n　妖精の贈り物が降るかもしれへんわ」",
-  "en": ""
+  "en": "\"It's gettin' cold, ain't it...\n On days like this, a sprinkle of\n fairy gifts might come fallin'\""
  },
  {
   "id": 17,
   "ja": "「あ、セルフィやったら\n　バスケットコートへ行くってゆうてたよ」",
-  "en": ""
+  "en": "\"Oh, Selphie said she was\n headin' to the basketball court\""
  },
  {
   "id": 18,
   "ja": "{0E:25}の先生\n「君は……\n　何番の何君やったかな？」",
-  "en": ""
+  "en": "{0E:25} Teacher\n\"You...\n what number and name were you again?\""
  },
  {
   "id": 19,
   "ja": "「君が母校、{0E:25}ガーデンのために\n　何か善行したか？」",
-  "en": ""
+  "en": "\"Have you done any good deeds\n for your alma mater, {0E:25} Garden?\""
  },
  {
   "id": 20,
   "ja": "「善行とは何かって？\n　エエ事をするこっちゃ」",
-  "en": ""
+  "en": "\"What's a good deed, you ask?\n Doin' somethin' nice, that's what\""
  },
  {
   "id": 21,
   "ja": "「例えば、{0E:25}再建のために\n　寄付なんかしたりしたか？\n　先生、こっそり評価Ａ、あげたるで」",
-  "en": ""
+  "en": "\"Like, say, did you donate\n to the {0E:25} rebuildin'?\n I'll slip ya an A grade on the quiet\""
  },
  {
   "id": 22,
   "ja": "{0E:25}の先生\n「で、君は\n　何番の何君なワケ？」",
-  "en": ""
+  "en": "{0E:25} Teacher\n\"So, what number\n and name are you?\""
  },
  {
   "id": 23,
   "ja": "「恵まれない{0E:25}ガーデンに\n　寄付をお願いしまーす」",
-  "en": ""
+  "en": "\"Please donate to\n poor, needy {0E:25} Gardeeen\""
  },
  {
   "id": 24,
   "ja": "「一夜で廃墟と化した{0E:25}ガーデン……\n　あの、自由でハチャメチャな校風を\n　今一度よみがえらせたいと思いませんか？」",
-  "en": ""
+  "en": "\"{0E:25} Garden, in ruins overnight...\n Don't ya wanna bring back that free,\n wild-and-crazy school spirit once more?\""
  },
  {
   "id": 25,
   "ja": "「ほんの気持ちでええねん！」\nま、頑張れよ\nそんなに世間は甘くない",
-  "en": ""
+  "en": "\"Just whatever ya can spare!\"\nWell, keep at it\nThe world's not that soft"
  },
  {
   "id": 26,
   "ja": "「おおきに！」",
-  "en": ""
+  "en": "\"Much obliged!\""
  },
  {
   "id": 27,
   "ja": "「……あれれ……？\n　よう見たら、もしかしてアンタら\n　トラビアの生徒ちゃうんちゃうん？」",
-  "en": ""
+  "en": "\"...Huh...?\n Lookin' closer, ain't y'all\n not Trabia students, maybe?\""
  },
  {
   "id": 28,
   "ja": "「ヨソの人から\n　お金もらうわけにはいかんわ」",
-  "en": ""
+  "en": "\"We can't go takin'\n money from outsiders\""
  },
  {
   "id": 29,
   "ja": "「ホンマに、ありがとう！\n　でも、悪いんやけど\n　お金、返させてな！」",
-  "en": ""
+  "en": "\"Thanks, really!\n But sorry,\n lemme give the money back!\""
  },
  {
   "id": 30,
   "ja": "「{0E:25}ガーデンはね\n　『自分のことは自分でする』ゆうのがモットーやねん」",
-  "en": ""
+  "en": "\"{0E:25} Garden's motto, see, is\n 'Take care of your own self'\""
  },
  {
   "id": 31,
   "ja": "「ホンマ、気持ちは、めっちゃ嬉しい！\n　せやけど、ウチら、まだ平気！\n　それが{0E:25}魂っちゅーやつやねん！」",
-  "en": ""
+  "en": "\"Honest, I'm real happy for the thought!\n But we're still doin' fine!\n That's what ya call {0E:25} spirit!\""
  },
  {
   "id": 32,
   "ja": "「ケチくさ！\n　エエもん、あんたなんか知らんわ！」",
-  "en": ""
+  "en": "\"Cheapskate!\n Fine, see if I care about you!\""
  },
  {
   "id": 33,
   "ja": "「なーんや。\n　ほな、どうでもええわ。{09:58}　んじゃ」",
-  "en": ""
+  "en": "\"Aw, shucks.\n Well, whatever then.{09:58}  See ya\""
  },
  {
   "id": 34,
   "ja": "「募金活動も、ターゲットは生徒だけ。\n　やれるだけやってみるんや」",
-  "en": ""
+  "en": "\"Fundraisin's only aimed at students.\n We're gonna do all we can\""
  },
  {
   "id": 35,
   "ja": "トラビアの女子生徒\n「せんせぇー\n　そういえば、先生からの募金、まだやで」",
-  "en": ""
+  "en": "Trabia Female Student\n\"Teeeacher,\n come to think of it, you still ain't donated\""
  },
  {
   "id": 36,
   "ja": "「せんせぇー\n　聞こえへんフリしてもアカンでー」",
-  "en": ""
+  "en": "\"Teeeacher,\n pretendin' you can't hear won't work\""
  },
  {
   "id": 37,
   "ja": "トラビアの先生\n「いつもゆうてることやけど\n　もういっぺん言うぞ。\n　自分の不幸を人に押しつけるな」",
-  "en": ""
+  "en": "Trabia Teacher\n\"I always say this,\n but I'll say it once more.\n Don't push your misfortune on others\""
  },
  {
   "id": 38,
   "ja": "「いつも自分よりも不幸な人がいると思うんや。\n　そして実際、君よりももっと不幸な人なんか\n　世界にはぎょうさんいてるんや」",
-  "en": ""
+  "en": "\"There's always someone worse off than you.\n And truly, there's heaps of folks in\n the world way worse off than you\""
  },
  {
   "id": 39,
   "ja": "「せやけど、時々思うよな。\n　特に、この薄ぅなった髪の毛を見ると……」{01}「ワシは不幸や……{09:30}ってな」",
-  "en": ""
+  "en": "\"But still, now and then ya think it.\n Especially seein' this thinnin' hair...\"{01}\"'I'm unlucky...{09:30}' like that\""
  },
  {
   "id": 40,
   "ja": "「パラパラ、ちょっとだけ降る雪のことを\n　妖精の贈り物ってゆうねん」",
-  "en": ""
+  "en": "\"A little sprinkle of fallin' snow,\n we call that a gift from the fairies\""
  },
  {
   "id": 41,
   "ja": "「そんな日って\n　特別なことが起こる大切な日やねん」",
-  "en": ""
+  "en": "\"Days like that are precious days\n when somethin' special happens\""
  },
  {
   "id": 42,
   "ja": "「私はセルフィに再会できたもん。\n　……アンタには何かあった？」",
-  "en": ""
+  "en": "\"I got to see Selphie again, after all.\n ...Did anything happen for you?\""
  },
  {
   "id": 43,
   "ja": "「セルフィ、おいしいケーキ屋さんに\n　また一緒に行こね～！」",
-  "en": ""
+  "en": "\"Selphie, let's go to that yummy\n cake shop together again~!\""
  },
  {
   "id": 44,
   "ja": "セルフィ\n「うん、行く行く～！\n　ぜ～ったい行く～！」",
-  "en": ""
+  "en": "Selphie\n\"Yeah, let's go, let's go~!\n We tooootally gotta go~!\""
  },
  {
   "id": 45,
   "ja": "『月刊武器　８月号』を手にいれた！",
-  "en": ""
+  "en": "Received \"Weapons Monthly  August Issue\"!"
  },
  {
   "id": 46,
   "ja": "「こんな日は、カードでもやってアツうなろか」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Day like this, how 'bout cards to warm up?\"\nYes\nNo"
  },
  {
   "id": 47,
@@ -407,17 +407,17 @@
  {
   "id": 81,
   "ja": "「トラビアのために、カードでもやろか」\nはい\nいいえ",
-  "en": ""
+  "en": "\"For Trabia, how 'bout some cards?\"\nYes\nNo"
  },
  {
   "id": 82,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことバラムルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Balamb's\n and give it a go\""
  },
  {
   "id": 83,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことトラビアルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Trabia's\n and give it a go\""
  },
  {
   "id": 84,
@@ -427,31 +427,31 @@
  {
   "id": 85,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことガルバディアルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Galbadia's\n and give it a go\""
  },
  {
   "id": 86,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことセントラルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Centra's\n and give it a go\""
  },
  {
   "id": 87,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことドールルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Dollet's\n and give it a go\""
  },
  {
   "id": 88,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことＦ．Ｈ．ルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and F.H.'s\n and give it a go\""
  },
  {
   "id": 89,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　ここと宇宙ルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Space's\n and give it a go\""
  },
  {
   "id": 90,
   "ja": "「君はさまざまなエリアのルールを\n　知っているそうやね。\n　こことエスタルールをまぜて\n　やってみよか」",
-  "en": ""
+  "en": "\"Heard you know rules\n from all sorts of areas.\n Let's mix the rules here and Esta's\n and give it a go\""
  }
 ]
