@@ -62,22 +62,22 @@
  {
   "id": 12,
   "ja": "シド学園長\n「ひそひそ……\n　（学園祭、楽しみにしてますよ）」",
-  "en": "Headmaster Cid\n\"Whisper whisper...\n (I'm looking forward to the festival)\""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (I'm looking forward to the festival.)\""
  },
  {
   "id": 13,
   "ja": "シド学園長\n「ひそひそ……\n　（目立たなくてもがんばるんですよ）」",
-  "en": "Headmaster Cid\n\"Whisper whisper...\n (Keep at it, even if you don't stand out)\""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (Keep at it, even if you don't stand out.)\""
  },
  {
   "id": 14,
   "ja": "シド学園長\n「ひそひそ……\n　（もう少し落ちつきがでるといいですねえ）」",
-  "en": "Headmaster Cid\n\"Whisper whisper...\n (It'd be nice if you settled down a little)\""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (It'd be nice if you settled down a little.)\""
  },
  {
   "id": 15,
   "ja": "シド学園長\n「ひそひそ……\n　（……これでガンブレードのＳｅｅＤですね）」",
-  "en": "Headmaster Cid\n\"Whisper whisper...\n (...With this, you're a gunblade SeeD)\""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (...With this, you're a gunblade SeeD.)\""
  },
  {
   "id": 16,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "シド学園長\n「ひそひそ……\n　（いつかじっくり話しましょう）」",
-  "en": "Headmaster Cid\n\"Whisper whisper...\n (Let's have a good long talk someday)\""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (Let's have a good long talk someday.)\""
  },
  {
   "id": 19,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "シド学園長\n「それでは、君たちも\n　みんなに知らせつつ避難してください」",
-  "en": "Headmaster Cid\n\"In that case, you too, please evacuate\n while letting everyone know.\""
+  "en": "Headmaster Cid\n\"In that case, please spread the word\n and evacuate as well.\""
  },
  {
   "id": 28,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "ゼル\n「まさかガーデンといっしょに！」",
-  "en": "Zell\n\"Don't tell me, you'll go down with Garden!\""
+  "en": "Zell\n\"Don't tell me you're going down with Garden!\""
  },
  {
   "id": 37,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "アーヴァイン\n「まずいんじゃないの～、それは～」",
-  "en": "Irvine\n\"Isn't that kinda bad~, that~\""
+  "en": "Irvine\n\"That's kinda bad~, isn't it~?\""
  },
  {
   "id": 41,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "{03:34}\n「シドさん、具合悪そうなのよ？」",
-  "en": "{03:34}\n\"Mr. Cid looks like he's unwell, you know?\""
+  "en": "{03:34}\n\"Mr. Cid looks sick, can't you see?\""
  },
  {
   "id": 47,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "アーヴァイン\n「まずいんじゃないの～、それぇ」",
-  "en": "Irvine\n\"Isn't that kinda bad~, huh?\""
+  "en": "Irvine\n\"That's kinda bad~, isn't it?\""
  },
  {
   "id": 49,
@@ -287,12 +287,12 @@
  {
   "id": 57,
   "ja": "{03:30}\n「学園長！　どこへ行って\n　何をすればいいんですか！」",
-  "en": "{03:30}\n\"Headmaster! Where do I go,\n and what do I do!\""
+  "en": "{03:30}\n\"Headmaster! Where do I go,\n and what do I do!?\""
  },
  {
   "id": 58,
   "ja": "シド学園長\n「この建物はもともとシェルターでした。\n　それを改造したのが今のガーデンです」",
-  "en": "Headmaster Cid\n\"This building was originally a shelter.\n Today's Garden is that, remodeled.\""
+  "en": "Headmaster Cid\n\"This building was originally a shelter.\n The Garden of today is that, remodeled.\""
  },
  {
   "id": 59,
@@ -327,12 +327,12 @@
  {
   "id": 65,
   "ja": "{03:30}\n「わかりました」{01}「ＭＤ層最深部へ行って、その未確認の\n　装置を起動します」",
-  "en": "{03:30}\n\"Understood\"{01}\"I'll go to the depths of the MD level and\n activate that unidentified device.\""
+  "en": "{03:30}\n\"Understood.\"{01}\"I'll go to the depths of the MD level and\n activate that unidentified device.\""
  },
  {
   "id": 66,
   "ja": "シド学園長\n「おねがいしますよ、{03:30}」",
-  "en": "Headmaster Cid\n\"I'm counting on you, {03:30}\""
+  "en": "Headmaster Cid\n\"I'm counting on you, {03:30}.\""
  },
  {
   "id": 67,

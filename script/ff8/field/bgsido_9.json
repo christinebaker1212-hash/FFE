@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ニーダ\n「見てくれよ、{03:30}」",
-  "en": "Nida\n\"Take a look, {03:30}\""
+  "en": "Nida\n\"Take a look, {03:30}.\""
  },
  {
   "id": 4,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "（まず……どうする。\n　みんなに指示をするのが指揮官の役目）{01}（かといってあまり多くの指示をしては\n　かえってみんなを混乱させる……）",
-  "en": "(First... what do I do.\n Giving orders is the commander's job.){01}(But then, giving too many orders\n will just confuse everyone...)"
+  "en": "(First... what do I do?\n Giving orders is the commander's job.){01}(But then, giving too many orders\n will just confuse everyone...)"
  },
  {
   "id": 10,
@@ -132,27 +132,27 @@
  {
   "id": 26,
   "ja": "カドワキ先生\n「{03:30}、これでいいわね？」",
-  "en": "Dr. Kadowaki\n\"{03:30}, that's fine, right?\""
+  "en": "Dr. Kadowaki\n\"{03:30}, that's all right, isn't it?\""
  },
  {
   "id": 27,
   "ja": "ニーダ\n「ちょっと余計なこと言い過ぎかもな」{01}「戦場ではみんな興奮気味になる。\n　必要なことだけ的確に指示しなければ」",
-  "en": "Nida\n\"Might've said a bit too much extra stuff.\"{01}\"On the battlefield, everyone gets worked up.\n Only give what's needed, and give it precisely.\""
+  "en": "Nida\n\"Might've said a bit more than needed.\"{01}\"On the battlefield, everyone gets worked up.\n Only give what's needed, and give it precisely.\""
  },
  {
   "id": 28,
   "ja": "ニーダ\n「攻撃隊への指示はいいのか？」",
-  "en": "Nida\n\"The assault team needs no orders?\""
+  "en": "Nida\n\"No orders for the assault team?\""
  },
  {
   "id": 29,
   "ja": "ニーダ\n「守備隊への指示はいいのか？」",
-  "en": "Nida\n\"The defense team needs no orders?\""
+  "en": "Nida\n\"No orders for the defense team?\""
  },
  {
   "id": 30,
   "ja": "ニーダ\n「攻撃隊や守備隊への指示はいいのか？」",
-  "en": "Nida\n\"Assault and defense teams need no orders?\""
+  "en": "Nida\n\"No orders for assault and defense?\""
  },
  {
   "id": 31,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "アーヴァイン\n「おいおいおい！\n　なんで僕は呼ばれないんだ～？」",
-  "en": "Irvine\n\"Hey hey hey!\n How come I'm not called~?\""
+  "en": "Irvine\n\"Hey hey hey!\n How come you didn't call me~?\""
  },
  {
   "id": 33,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "{03:30}\n「おい」",
-  "en": "{03:30}\n\"Hey\""
+  "en": "{03:30}\n\"Hey.\""
  },
  {
   "id": 45,
