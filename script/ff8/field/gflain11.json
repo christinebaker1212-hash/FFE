@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ラグナ\n「な、あれからどれくらいだっけ？\n　オレたちのセントラ大脱出からよ」",
-  "en": "Laguna\n\"Hey, how long's it been again?\n Since our Great Escape from Centra.\""
+  "en": "Laguna\n\"Hey, how long's it been again?\n Since our Great Escape from Centra?\""
  },
  {
   "id": 2,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ラグナ\n「ひでえこと言うよな。\n　オレは日々マジメに生きてるんだぜ」",
-  "en": "Laguna\n\"That's a rotten thing to say.\n I live every day all serious, y'know.\""
+  "en": "Laguna\n\"That's a rotten thing to say.\n I take life real serious every day, y'know.\""
  },
  {
   "id": 12,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "（ウォードのことを聞かせてくれ）\n（……ジュリアのことを聞かせてくれ）\n（……ここはどこだ？）",
-  "en": "(Tell me about Ward.)\n(...Tell me about Julia)\n(...Where is this?)"
+  "en": "(Tell me about Ward.)\n(...Tell me about Julia.)\n(...Where is this?)"
  },
  {
   "id": 16,
   "ja": "（ウォードのことを聞かせてくれ）\n（……ジュリアのことを聞かせてくれ）\n{06:21}（……ここはどこだ？）{06:27}\n（……話はいいや、また今度な）",
-  "en": "(Tell me about Ward.)\n(...Tell me about Julia)\n{06:21}(...Where is this?){06:27}\n(...Never mind the talk, some other time)"
+  "en": "(Tell me about Ward.)\n(...Tell me about Julia.)\n{06:21}(...Where is this?){06:27}\n(...Never mind, let's talk some other time.)"
  },
  {
   "id": 17,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "レイン\n「あなたが音楽聞くなんて\n　思わなかったもの」{01}「曲はね、ああ、恋してるんだって\n　感じがして……私は好きよ」",
-  "en": "Raine\n\"I didn't think you\n listened to music.\"{01}\"The song, well, it makes you feel\n like, ah, she's in love... I like it.\""
+  "en": "Raine\n\"I didn't think you\n listened to music.\"{01}\"The song, well... it gives you this feeling\n like, oh, she's in love... I like it.\""
  },
  {
   "id": 36,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "レイン\n「ええと、雑誌に載ってたんだけど\n　好きな人が戦地に行って行方不明」{01}「それで落ち込んでるところを\n　少佐がはげましてくれて\n　それが結婚のキッカケなんだって」",
-  "en": "Raine\n\"Um, it was in a magazine,\n the man she loved went to war, went missing.\"{01}\"And while she was feeling down,\n the Major cheered her up,\n and that's how they came to marry.\""
+  "en": "Raine\n\"Um, I read it in a magazine.\n The man she loved went to war and vanished.\"{01}\"And while she was feeling down,\n the Major cheered her up,\n and that's how they came to marry.\""
  },
  {
   "id": 40,
@@ -217,17 +217,17 @@
  {
   "id": 43,
   "ja": "ラグナ\n「なあ、エル、そうだよな～」",
-  "en": "Laguna\n\"Right, Elle, isn't that so~\""
+  "en": "Laguna\n\"Ain't that right, Elle~?\""
  },
  {
   "id": 44,
   "ja": "エルオーネ\n「そうだよな～」",
-  "en": "Ellone\n\"Isn't that so~\""
+  "en": "Ellone\n\"Ain't that right~?\""
  },
  {
   "id": 45,
   "ja": "エルオーネ\n「ラグナおじちゃんはレインと」",
-  "en": "Ellone\n\"Uncle Laguna and Raine.\""
+  "en": "Ellone\n\"Uncle Laguna and Raine...\""
  },
  {
   "id": 46,

@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "ラグナ\n「（いや、レディ同士がお話し中だ。\n　　出直しだな、こりゃ）」",
-  "en": "Laguna\n\"(Nah, the ladies are talkin'.\n   Guess we gotta come back later)\""
+  "en": "Laguna\n\"(Nah, the ladies are talkin'.\n   Guess we gotta come back later.)\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "キロス\n「（私の中の何かが聞けと命じるのだ）」",
-  "en": "Kiros\n\"(Something within me commands me to listen)\""
+  "en": "Kiros\n\"(Something within me commands me to listen.)\""
  },
  {
   "id": 5,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "レイン\n「痛い痛いってヒイヒイ泣きながら\n　ここに運ばれて来て\n　それからずっと看病させて……」",
-  "en": "Raine\n\"He was carried in here crying\n 'It hurts, it hurts,' whimpering,\n and ever since I've been nursing him...\""
+  "en": "Raine\n\"He got carried in here whimpering\n 'It hurts, it hurts,'\n and ever since, I've had to nurse him...\""
  },
  {
   "id": 8,
   "ja": "「ジャーナリスト志望のくせに\n　言葉使いは汚いし間違えるし」",
-  "en": "\"He wants to be a journalist,\n but his language is dirty and full of mistakes.\""
+  "en": "\"He wants to be a journalist,\n but he talks crude and gets his words wrong.\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「イビキはうるさいし\n　寝言だって……」",
-  "en": "\"His snoring's loud,\n and even when he talks in his sleep...\""
+  "en": "\"His snoring's loud,\n and when he talks in his sleep...\""
  },
  {
   "id": 11,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "レイン\n「……でもね」",
-  "en": "Raine\n\"...But you know.\""
+  "en": "Raine\n\"...But you know...\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "レイン\n「……なんか腹立ってきちゃった」",
-  "en": "Raine\n\"...Somehow I'm getting angry.\""
+  "en": "Raine\n\"...Now I'm getting mad, somehow.\""
  },
  {
   "id": 16,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "レイン\n「用意が出来たら呼びに行くから\n　{06:25}【あなたの部屋】{06:27}で待っててね」{01}「なんだか疲れてみえるから\n　ひとねむりして待ってるといいわ」",
-  "en": "Raine\n\"I'll come get you when it's ready,\n so wait in {06:25}[your room]{06:27}.\"{01}\"You look kind of tired,\n so why not take a nap while you wait.\""
+  "en": "Raine\n\"I'll come get you when it's ready,\n so wait in {06:25}[your room]{06:27}.\"{01}\"You look kind of tired,\n so why not take a nap while you wait?\""
  },
  {
   "id": 29,
@@ -162,22 +162,22 @@
  {
   "id": 32,
   "ja": "レイン\n「ノルマの１０匹、退治できなかったようね。\n　どうしましょうか、エル副隊長」",
-  "en": "Raine\n\"Looks like you didn't meet the quota of 10.\n What shall we do, Vice Captain Elle.\""
+  "en": "Raine\n\"Looks like you didn't meet the quota of 10.\n What shall we do, Vice Captain Elle?\""
  },
  {
   "id": 33,
   "ja": "エルオーネ\n「ラグナたいいん、がんばれ～！」",
-  "en": "Ellone\n\"Laguna, private, do your be~st!\""
+  "en": "Ellone\n\"Private Laguna, do your be~st!\""
  },
  {
   "id": 34,
   "ja": "ラグナ「ありがとうございます！」{01}「エル副隊長に応援されると　と～っても元気がでます！」",
-  "en": "Laguna\"Thank you very much!\"{01}\"Your cheers, Vice Captain,  pump me way up!\""
+  "en": "Laguna \"Thank you very much!\"{01}\"Your cheers, Vice Captain,  pump me way up!\""
  },
  {
   "id": 35,
   "ja": "レイン「今日のノルマをクリアしたのね？　ごくろうさま～」",
-  "en": "Raine\"Cleared today's quota?  Good work~\""
+  "en": "Raine \"Cleared today's quota?  Good work~\""
  },
  {
   "id": 36,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "レイン「ねえ、こんな調子じゃ　全然返せないわよ」",
-  "en": "Raine\"At this rate  you'll never pay it off\""
+  "en": "Raine \"Hey, at this rate you'll never repay it.\""
  },
  {
   "id": 39,
   "ja": "キロス「借金があるのか？」",
-  "en": "Kiros\"You have a debt?\""
+  "en": "Kiros \"You have a debt?\""
  },
  {
   "id": 40,
