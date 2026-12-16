@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "{03:34}\n「助けてくれてありがとう」",
-  "en": ""
+  "en": "{03:34}\n\"Thank you for saving me\""
  },
  {
   "id": 5,
@@ -32,136 +32,136 @@
  {
   "id": 6,
   "ja": "{03:30}\n「森のフクロウとは契約残ってるし\n　みんなにはいろいろ言われてた」{01}「それに、偶然あんたを見つけて……\n　そう、ようするに偶然だ」",
-  "en": ""
+  "en": "{03:30}\n\"Our contract with the Forest Owls is still on,\n and everyone was on my case\"{01}\"Besides, I just happened to spot you...\n Yeah, basically, it was a coincidence\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「だから、いいんだ」",
-  "en": ""
+  "en": "{03:30}\n\"So, it's fine\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「わたし、あのまま落ちるわけには\n　いかなかったの」",
-  "en": ""
+  "en": "{03:34}\n\"I couldn't afford to just\n fall away like that\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「わたし、{03:30}の大切な物\n　あずかってるから」{01}「それ、ちゃんと返さないで\n　いなくなるなんて、できないもん」",
-  "en": ""
+  "en": "{03:34}\n\"I'm holding on to something\n important of {03:30}'s\"{01}\"I can't go disappearing\n without properly giving it back\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「これ、{03:30}の指輪。\n　わたし、あずかってるんだ」",
-  "en": ""
+  "en": "{03:34}\n\"This, {03:30}'s ring.\n I'm holding on to it\""
  },
  {
   "id": 11,
   "ja": "（ゼルの奴……）",
-  "en": ""
+  "en": "(That Zell...)"
  },
  {
   "id": 12,
   "ja": "{03:30}\n「それは一番気に入ってるんだ。\n　ちゃんと返せよな」",
-  "en": ""
+  "en": "{03:30}\n\"That's my favorite one.\n Make sure you give it back\""
  },
  {
   "id": 13,
   "ja": "{03:34}\n「かっこいいもんね、これ。\n　なんてモンスターがモデルなの？」",
-  "en": ""
+  "en": "{03:34}\n\"It's really cool, this.\n What monster is it modeled on?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「モンスターじゃない。\n　想像上の動物……ライオンだ」{01}「とても強い。\n　誇り高くて……強いんだ」",
-  "en": ""
+  "en": "{03:30}\n\"It's not a monster.\n It's an imaginary animal... a lion\"{01}\"Very strong.\n Proud... and strong\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「誇り高くて……強い？\n　{03:30}みたく？」",
-  "en": ""
+  "en": "{03:34}\n\"Proud... and strong?\n Like {03:30}?\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「そうだといいけどな」",
-  "en": ""
+  "en": "{03:30}\n\"I hope so\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「このライ……{09:40}オ…ン{09:40}？\n　{09:60}って、名前はあるの？」",
-  "en": ""
+  "en": "{03:34}\n\"This li...{09:40}o..n{09:40}?\n {09:60}does it have a name?\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「もちろんさ……」",
-  "en": ""
+  "en": "{03:30}\n\"Of course...\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「ふぅ～ん。そういう名前なの」{01}「あのね、ゼルがこれを見ながら\n　同じの作ってくれるんだよ」",
-  "en": ""
+  "en": "{03:34}\n\"Hmmm.  So that's its name\"{01}\"You know, Zell's gonna look at this\n and make me one just like it\""
  },
  {
   "id": 20,
   "ja": "{03:34}\n「そしたら、わたしもがんばってみる。\n　ライオンみたいになれるように」",
-  "en": ""
+  "en": "{03:34}\n\"Then I'll try my best too.\n So I can be like a lion\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「でもさあ、同じ指輪してたら\n　みんなに誤解されちゃうねえ」",
-  "en": ""
+  "en": "{03:34}\n\"But hey, if we wear the same ring,\n everyone'll get the wrong idea, huh\""
  },
  {
   "id": 22,
   "ja": "（そんな、うれしそうに言うなよ）",
-  "en": ""
+  "en": "(Don't say it like you're so happy about it)"
  },
  {
   "id": 23,
   "ja": "（みんなで俺たちを\n　くっつけようとしてるぞ）{01}（それくらいのことは\n　俺にもわかるんだ）",
-  "en": ""
+  "en": "(They're all trying\n to hook us up){01}(Even I can figure\n that much out)"
  },
  {
   "id": 24,
   "ja": "{03:30}\n「誤解されたがってるように\n　みえるな、あんた」",
-  "en": ""
+  "en": "{03:30}\n\"Looks like you\n want them to get the wrong idea\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「そんなことないって！」",
-  "en": ""
+  "en": "{03:34}\n\"That's not true!\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「さあ、みんなが待ってる」\n（あんたはここで待ってろ）\n（行くぞ、{03:34}）",
-  "en": ""
+  "en": "{03:30}\n\"Come on, everyone's waiting\"\n(You wait here)\n(Let's go, {03:34})"
  },
  {
   "id": 27,
   "ja": "{03:30}\n「あんたはここで待っていろ」",
-  "en": ""
+  "en": "{03:30}\n\"You wait here\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「いじわる」",
-  "en": ""
+  "en": "{03:34}\n\"Meanie\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「行こ？」",
-  "en": ""
+  "en": "{03:34}\n\"Shall we go?\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「行くぞ、{03:34}」",
-  "en": ""
+  "en": "{03:30}\n\"Let's go, {03:34}\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「はい！」",
-  "en": ""
+  "en": "{03:34}\n\"Okay!\""
  },
  {
   "id": 32,
   "ja": "{03:34}\n「行くぞ、{03:30}！」",
-  "en": ""
+  "en": "{03:34}\n\"Let's go, {03:30}!\""
  }
 ]

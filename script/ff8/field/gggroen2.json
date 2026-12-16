@@ -22,72 +22,72 @@
  {
   "id": 4,
   "ja": "「この先は行っちゃいかん」",
-  "en": ""
+  "en": "\"You can't go past here\""
  },
  {
   "id": 5,
   "ja": "「訪問者は{06:25}【２Ｆ応接室】{06:27}で\n　待っててもらわないと」",
-  "en": ""
+  "en": "\"Visitors have to wait in\n the {06:25}[2F Reception Room]{06:27}\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「{03:34}！」",
-  "en": ""
+  "en": "Selphie\n\"{03:34}!\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「良かったな！」",
-  "en": ""
+  "en": "Zell\n\"Good to see ya!\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「ケガはない？」",
-  "en": ""
+  "en": "Quistis\n\"Are you hurt?\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「この奥に魔女がいるはずだ」",
-  "en": ""
+  "en": "Irvine\n\"The Witch should be further in\""
  },
  {
   "id": 10,
   "ja": "（今さら迷ってないよな？）",
-  "en": ""
+  "en": "(No second thoughts now, right?)"
  },
  {
   "id": 11,
   "ja": "{03:30}\n「この先にいるのは『敵』だ。\n　『敵』の名前なんか忘れてしまえ」{01}「『敵』と自分の関係とか……\n　『敵』の事情とか考えるのはやめろ」",
-  "en": ""
+  "en": "{03:30}\n\"What's ahead is the 'enemy'.\n Forget the 'enemy's' name\"{01}\"How you're tied to the 'enemy'...\n the 'enemy's' situation, stop thinking about it\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「そういうこと考えながら戦えるほど\n　……少なくとも俺は強くない」",
-  "en": ""
+  "en": "{03:30}\n\"I'm not strong enough to fight while\n thinking about that... at least I'm not\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「『敵』は戦うことを選んだから\n　俺たちの『敵』になった」{01}「俺たちも戦うことを選んだ。\n　選択肢は多くなかった。\n　いや……多くなかったと思いたい」",
-  "en": ""
+  "en": "{03:30}\n\"The 'enemy' chose to fight,\n so they became our 'enemy'\"{01}\"We chose to fight too.\n We didn't have many options.\n No... I want to believe we didn't\""
  },
  {
   "id": 14,
   "ja": "（なんだよ……。\n　迷ってるのは俺か？）",
-  "en": ""
+  "en": "(What the...\n Am I the one with second thoughts?)"
  },
  {
   "id": 15,
   "ja": "{03:30}\n「ここまで来たんだ。\n　俺の話なんかいいよな？」",
-  "en": ""
+  "en": "{03:30}\n\"We've come this far.\n Never mind what I have to say, right?\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「聞きたい」{01}「{03:30}が考えてること\n　知りたいもの」",
-  "en": ""
+  "en": "{03:34}\n\"I want to hear it\"{01}\"I want to know\n what {03:30}'s thinking\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「終わってからにしよう。\n　聞きたかったら……生き残れ」",
-  "en": ""
+  "en": "{03:30}\n\"Let's save it for after.\n If you want to hear it... survive\""
  },
  {
   "id": 18,

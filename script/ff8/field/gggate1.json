@@ -17,47 +17,47 @@
  {
   "id": 3,
   "ja": "「ん？僕とカード勝負する？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Hm? Wanna play cards with me?\"\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n「こことバラムのルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n\"Wanna try mixing the Balamb rules with ours\n and playing a game?\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことガルバディアのルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the Galbadia rules with ours\n and playing a game?\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことトラビアのルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the Trabia rules with ours\n and playing a game?\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことセントラのルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the Centra rules with ours\n and playing a game?\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことドールのルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the Dollet rules with ours\n and playing a game?\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the F.H. rules with ours\n and playing a game?\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　ここと宇宙のルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the Space rules with ours\n and playing a game?\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことエスタのルールをまぜて\n　ゲームをやってみるか？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Wanna try mixing the Esta rules with ours\n and playing a game?\""
  },
  {
   "id": 12,
@@ -147,61 +147,61 @@
  {
   "id": 29,
   "ja": "「{0E:24}ＴＶ局の放送を見たか？」{01}「ふんっ！これから再び魔女の\n　時代がくるっていうのか！」",
-  "en": ""
+  "en": "\"Did you see the {0E:24} TV station broadcast?\"{01}\"Hmph! So the age of the Witch\n is coming back again, is it!\""
  },
  {
   "id": 30,
   "ja": "「デリング大統領は魔女を利用して\n　世界を支配しようとしている」{01}「でも本当はどっちが利用されて\n　いるんだろうか？」{01}「ふんっ！\n　ま、君らには関係ない事だがね」",
-  "en": ""
+  "en": "\"President Deling is trying to use the Witch\n to rule the world\"{01}\"But which one is really\n being used, I wonder?\"{01}\"Hmph!\n Well, it's none of your concern\""
  },
  {
   "id": 31,
   "ja": "「魔女か……今まで歴史の教科書の\n　中だけの存在だった」{01}「試験に出るな……これは」",
-  "en": ""
+  "en": "\"The Witch... until now, something that existed\n only in history textbooks\"{01}\"This'll be on the exam... for sure\""
  },
  {
   "id": 32,
   "ja": "「あんまりさわがないでくれよ。\n　ここ{0E:20}・ガーデンは\n　君らのとこのガーデンとは\n　わけが違うんだ」",
-  "en": ""
+  "en": "\"Don't make too much noise, please.\n {0E:20} Garden here\n is a different story\n from your Garden\""
  },
  {
   "id": 33,
   "ja": "「ふんっ！」",
-  "en": ""
+  "en": "\"Hmph!\""
  },
  {
   "id": 34,
   "ja": "「偏差値低そうだね。君たち」",
-  "en": ""
+  "en": "\"Looks like you've got low test scores, you\""
  },
  {
   "id": 35,
   "ja": "「ここの学園長、今までは{0E:20}政府の\n　いう事にしたがってきた」{01}「でも今回ばっかりはどうかな。\n　魔女が支配者となれば話は別だと思うけど」",
-  "en": ""
+  "en": "\"Up to now, the headmaster here has followed\n what the {0E:20} government says\"{01}\"But this time, I wonder.\n A Witch as ruler changes things, I think\""
  },
  {
   "id": 36,
   "ja": "「魔女がこのガーデンを手に入れたがって\n　いるって噂がある」{01}「ま、あんた達には関係の無いことだけどね\n　ふんっ！」",
-  "en": ""
+  "en": "\"There's a rumor the Witch wants\n to get her hands on this Garden\"{01}\"Well, it's none of your business,\n hmph!\""
  },
  {
   "id": 37,
   "ja": "「魔女は{0E:20}の首都に滞在して\n　いるそうよ」",
-  "en": ""
+  "en": "\"They say the Witch is staying\n in {0E:20}'s capital\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「からだ動かしておかなきゃ！」",
-  "en": ""
+  "en": "Zell\n\"Gotta keep my body movin'!\""
  },
  {
   "id": 39,
   "ja": "{03:34}\n「ふーん。\n　ガーデンってこういう雰囲気なのね」",
-  "en": ""
+  "en": "{03:34}\n\"Hmmm.\n So this is what a Garden feels like\""
  },
  {
   "id": 40,
   "ja": "セルフィ\n「ひとやすみ、ひとやすみ」",
-  "en": ""
+  "en": "Selphie\n\"Take a break, take a break\""
  }
 ]

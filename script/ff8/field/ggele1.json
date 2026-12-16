@@ -2,26 +2,26 @@
  {
   "id": 0,
   "ja": "ロック解除",
-  "en": ""
+  "en": "Lock released"
  },
  {
   "id": 1,
   "ja": "ロック【１】",
-  "en": ""
+  "en": "Lock [1]"
  },
  {
   "id": 2,
   "ja": "ロック【２】",
-  "en": ""
+  "en": "Lock [2]"
  },
  {
   "id": 3,
   "ja": "ロック【３】",
-  "en": ""
+  "en": "Lock [3]"
  },
  {
   "id": 4,
   "ja": "「パスワードが必要らしい」",
-  "en": ""
+  "en": "\"Seems a password is needed\""
  }
 ]
