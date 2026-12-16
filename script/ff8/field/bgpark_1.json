@@ -47,17 +47,17 @@
  {
   "id": 9,
   "ja": "{03:30}\n「シド学園長！」",
-  "en": ""
+  "en": "{03:30}\n\"Headmaster Cid!\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「な……？」",
-  "en": ""
+  "en": "{03:30}\n\"Wha...?\""
  },
  {
   "id": 11,
   "ja": "「ただの、映像さ。\n　よく、出来てるだろ」",
-  "en": ""
+  "en": "\"It's just an image.\n Pretty well made, huh\""
  },
  {
   "id": 12,
@@ -67,27 +67,27 @@
  {
   "id": 13,
   "ja": "「助かったよ、サンキュー」",
-  "en": ""
+  "en": "\"You saved me, thanks\""
  },
  {
   "id": 14,
   "ja": "「あっ、これ持っていけよ。\n　何かの役にたつだろ」",
-  "en": ""
+  "en": "\"Oh, take this with you.\n It'll come in handy\""
  },
  {
   "id": 15,
   "ja": "『テント』を手にいれた！",
-  "en": ""
+  "en": "Received \"Tent\"!"
  },
  {
   "id": 16,
   "ja": "{03:30}\n「見ての通り、駐車場だ」",
-  "en": ""
+  "en": "{03:30}\n\"As you can see, the parking lot.\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「………\n　それだけ？」",
-  "en": ""
+  "en": "{03:34}\n\".....\n That's it?\""
  },
  {
   "id": 18,
@@ -97,6 +97,6 @@
  {
   "id": 19,
   "ja": "{03:34}\n「もう、いいわ\n　次行きましょ、次」",
-  "en": ""
+  "en": "{03:34}\n\"Never mind,\n next, let's go to the next one\""
  }
 ]

@@ -12,151 +12,151 @@
  {
   "id": 2,
   "ja": "ゼル\n「おっ！」",
-  "en": ""
+  "en": "Zell\n\"Oh!\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「よぉ、{03:30}」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30}\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「へへっ、これからは\n　おたがいＳｅｅＤだな」",
-  "en": ""
+  "en": "Zell\n\"Heh, from now on\n we're both SeeD\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「ま、これからも\n　よろしく頼むわ」",
-  "en": ""
+  "en": "Zell\n\"Well, I'm counting on you\n from here on out\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「はっ、ＳｅｅＤになっても\n　相変わらずってわけだ」",
-  "en": ""
+  "en": "Zell\n\"Ha, even as SeeD\n you're the same as ever\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「ま、おまえらしいわ」",
-  "en": ""
+  "en": "Zell\n\"Well, that's you, all right\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「じゃあ、またな」",
-  "en": ""
+  "en": "Zell\n\"See ya, then\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「あっ、ゼルぅ、ねぇ、ねぇ\n　ゼルも学園祭実行委員に……」",
-  "en": ""
+  "en": "Selphie\n\"Oh, Zell, hey, hey,\n Zell, wanna be on the Festival Committee...\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「あっ、オレ\n　用事、思い出した用事！\n　ま、またな！」",
-  "en": ""
+  "en": "Zell\n\"Oh, I just remembered\n I got stuff to do, stuff!\n S-see ya!\""
  },
  {
   "id": 11,
   "ja": "セルフィ\n「ぷ～～～」",
-  "en": ""
+  "en": "Selphie\n\"Pfff~~~\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「あ～、{03:30}！」",
-  "en": ""
+  "en": "Selphie\n\"Ah~, {03:30}!\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「ね、学園祭実行委員ならない？\n　ときどき手伝ってくれるだけでＯＫ」",
-  "en": ""
+  "en": "Selphie\n\"Hey, wanna join the Festival Committee?\n Just helping out sometimes is OK\""
  },
  {
   "id": 14,
   "ja": "セルフィ\n「ね？」",
-  "en": ""
+  "en": "Selphie\n\"Right?\""
  },
  {
   "id": 15,
   "ja": "やってもいいかな\n………………",
-  "en": ""
+  "en": "I guess I could\n........."
  },
  {
   "id": 16,
   "ja": "{03:30}\n「ああ、そこまで言うなら\n　やってみよう」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah, if you insist,\n I'll give it a try\""
  },
  {
   "id": 17,
   "ja": "セルフィ\n「えっ！　ホント！？\n　やった～～～！」",
-  "en": ""
+  "en": "Selphie\n\"Huh! Really!?\n Yaaay~~~!\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「これからＳｅｅＤで忙しくなるけど\n　学園祭の準備もがんばろうね」",
-  "en": ""
+  "en": "Selphie\n\"We'll be busy with SeeD from now on,\n but let's work hard on festival prep too\""
  },
  {
   "id": 19,
   "ja": "セルフィ\n「あっ、ねぇ、ねぇ\n　そこのきみぃ～」",
-  "en": ""
+  "en": "Selphie\n\"Oh, hey, hey,\n you over the~re~\""
  },
  {
   "id": 20,
   "ja": "セルフィ\n「ね、ＳｅｅＤで忙しくなるけど\n　学園祭の準備もがんばるんだからね」",
-  "en": ""
+  "en": "Selphie\n\"Hey, we'll be busy with SeeD, but\n we're gonna work hard on festival prep too\""
  },
  {
   "id": 21,
   "ja": "セルフィ\n「じゃあねぇ～」",
-  "en": ""
+  "en": "Selphie\n\"See ya~\""
  },
  {
   "id": 22,
   "ja": "「君が一番カッコいいね」",
-  "en": ""
+  "en": "\"You're the best-looking one here\""
  },
  {
   "id": 23,
   "ja": "「ね、踊ってくれない？」",
-  "en": ""
+  "en": "\"Hey, will you dance with me?\""
  },
  {
   "id": 24,
   "ja": "「もしかして\n　好きな子としか踊らないってやつ？」",
-  "en": ""
+  "en": "\"Could it be you're the type\n who only dances with the girl you like?\""
  },
  {
   "id": 25,
   "ja": "「ふ～ん……」",
-  "en": ""
+  "en": "\"Hmmm...\""
  },
  {
   "id": 26,
   "ja": "「私のことが……」",
-  "en": ""
+  "en": "\"You are...\""
  },
  {
   "id": 27,
   "ja": "「好きにな～る、好きにな～る」",
-  "en": ""
+  "en": "\"falling for me~, falling for me~\""
  },
  {
   "id": 28,
   "ja": "「ダメ？」",
-  "en": ""
+  "en": "\"No good?\""
  },
  {
   "id": 29,
   "ja": "{03:30}\n「……踊れないんだ」",
-  "en": ""
+  "en": "{03:30}\n\"...I can't dance.\""
  },
  {
   "id": 30,
   "ja": "「だいじょうぶ、だいじょうぶ」",
-  "en": ""
+  "en": "\"It's okay, it's okay\""
  },
  {
   "id": 31,
   "ja": "「知り合いを探してるの。\n　１人じゃダンスの輪に入れないからね」",
-  "en": ""
+  "en": "\"I'm looking for someone I know.\n I can't join the dance circle alone\""
  }
 ]

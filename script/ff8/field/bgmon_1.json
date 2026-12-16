@@ -7,47 +7,47 @@
  {
   "id": 1,
   "ja": "「いたぞ！\n　学園長派のＳｅｅＤだ！」",
-  "en": ""
+  "en": "\"There!\n A Headmaster's faction SeeD!\""
  },
  {
   "id": 2,
   "ja": "「年少クラスをつれているぞ」",
-  "en": ""
+  "en": "\"He's got the junior class with him\""
  },
  {
   "id": 3,
   "ja": "「アリガト\n　兄ちゃんたち」",
-  "en": ""
+  "en": "\"Thanks,\n big bros\""
  },
  {
   "id": 4,
   "ja": "「ありがとう\n　{03:30}」",
-  "en": ""
+  "en": "\"Thank you,\n {03:30}\""
  },
  {
   "id": 5,
   "ja": "「学園長？\n　ここにはいないわよ」",
-  "en": ""
+  "en": "\"The Headmaster?\n He's not here\""
  },
  {
   "id": 6,
   "ja": "「あっ、これ\n　何かの役にたつかもしれないから」",
-  "en": ""
+  "en": "\"Oh, here,\n this might come in handy\""
  },
  {
   "id": 7,
   "ja": "「俺も、将来は兄ちゃんみたいな\n　立派なＳｅｅＤになるぞ」",
-  "en": ""
+  "en": "\"Someday I'm gonna be a great SeeD\n just like you, big bro\""
  },
  {
   "id": 8,
   "ja": "「ありがとう\n　お兄ちゃん」",
-  "en": ""
+  "en": "\"Thank you,\n big brother\""
  },
  {
   "id": 9,
   "ja": "「ありがとう\n　お兄ちゃん、お姉ちゃん」",
-  "en": ""
+  "en": "\"Thank you,\n big brother, big sister\""
  },
  {
   "id": 10,
@@ -62,26 +62,26 @@
  {
   "id": 12,
   "ja": "{03:30}\n「ここが、訓練施設\n　通称モンスターエリアだ」",
-  "en": ""
+  "en": "{03:30}\n\"This is the Training Center,\n better known as the monster area\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「ここには、モンスターが\n　放し飼いにしてあるから\n　実戦と同じ訓練が出来る」",
-  "en": ""
+  "en": "{03:30}\n\"There are monsters\n roaming free in here,\n so you can train like it's real combat\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「一緒に訓練してくか？」",
-  "en": ""
+  "en": "{03:30}\n\"Want to train with me?\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「あのねぇ、どこの世界に\n　女の子をモンスター退治に\n　誘う男がいるのよ」",
-  "en": ""
+  "en": "{03:34}\n\"Look, where in the world\n is there a guy who'd invite a girl\n to go monster hunting?\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「ここに、いるか……」",
-  "en": ""
+  "en": "{03:34}\n\"Right here, I guess...\""
  }
 ]

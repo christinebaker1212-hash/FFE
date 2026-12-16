@@ -7,22 +7,22 @@
  {
   "id": 1,
   "ja": "キスティス\n「ほんと成績優秀よね、あなた。\n　さっきのダンスも満点よ」",
-  "en": ""
+  "en": "Quistis\n\"You really are a top student.\n Full marks on that dance just now\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「おかげさまで」",
-  "en": ""
+  "en": "{03:30}\n\"Thanks to you.\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「何か用か？」",
-  "en": ""
+  "en": "{03:30}\n\"What do you want?\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「知らない女の子とは踊るのに\n　私とは一緒にいるのもイヤなの？」",
-  "en": ""
+  "en": "Quistis\n\"You'll dance with a girl you don't know,\n but you can't stand even being with me?\""
  },
  {
   "id": 5,
@@ -32,71 +32,71 @@
  {
   "id": 6,
   "ja": "{03:30}\n「でも、あんたはここの先生で\n　俺はあんたの生徒だろ？」{01}「先生が自分のそばで\n　黙っているのは嫌な気分だ」",
-  "en": ""
+  "en": "{03:30}\n\"But you're a teacher here,\n and I'm your student, right?\"{01}\"A teacher standing silently\n next to me makes me feel lousy\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「ほんとね。\n　私もそうだったわ」",
-  "en": ""
+  "en": "Quistis\n\"That's true.\n I felt the same way\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「……すっかり忘れてた。\n　これから大丈夫なのかな、私」",
-  "en": ""
+  "en": "Quistis\n\"...I'd completely forgotten.\n Will I be all right from here on, I wonder\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「命令を伝えに来たの」",
-  "en": ""
+  "en": "Quistis\n\"I came to relay an order\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「あなたは私と一緒に\n　通称『秘密の場所』へ行きます」",
-  "en": ""
+  "en": "Quistis\n\"You will go with me to the place\n known as the 'Secret Area'\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「消灯時間過ぎてから生徒たちが\n　こっそり会って話をするところよ」",
-  "en": ""
+  "en": "Quistis\n\"It's where students secretly meet\n and talk after lights-out\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「訓練施設を\n　越えたところにあるの」",
-  "en": ""
+  "en": "Quistis\n\"It's out past\n the Training Center\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「そこで何をするんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What are we doing there?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「規則違反だから部屋に戻れって\n　みんなに言うのか？」{01}「俺はそんなのは、いやだからな。\n　風紀委員にやらせろよ」",
-  "en": ""
+  "en": "{03:30}\n\"Telling everyone to go back to their rooms\n because it's against the rules?\"{01}\"I don't want any part of that.\n Make the Disciplinary Committee do it\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「私服に着替えたら{06:25}【訓練施設入口】{06:27}集合。\n　いい？　これは私の最後の命令よ」",
-  "en": ""
+  "en": "Quistis\n\"In civvies, at the {06:25}[Training Center Entrance]{06:27}.\n Got it? This is my final order\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「ん？　質問？」",
-  "en": ""
+  "en": "Quistis\n\"Hm? A question?\""
  },
  {
   "id": 17,
   "ja": "どこに集合だって？\n最後の命令って？",
-  "en": ""
+  "en": "Meet where?\nFinal order?"
  },
  {
   "id": 18,
   "ja": "キスティス\n「私服に着替えをすませて\n　{06:25}【訓練施設入口】{06:27}。いい？」",
-  "en": ""
+  "en": "Quistis\n\"Change out of uniform, then the\n {06:25}[Training Center Entrance]{06:27}. Got it?\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「ま、いろいろあるわけよ」",
-  "en": ""
+  "en": "Quistis\n\"Well, there's a lot to it\""
  }
 ]

@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "『テント』を手にいれた！",
-  "en": ""
+  "en": "Received \"Tent\"!"
  },
  {
   "id": 6,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「ところで、何か\n　欲しいアイテムはあるかい？\n　もちろん、お金はもらうけどね」",
-  "en": ""
+  "en": "\"By the way, is there\n any item you want?\n For a price, of course\""
  },
  {
   "id": 15,
   "ja": "「なんか、欲しいもんあるかい？\n　もちろん、お金はもらうけどね」",
-  "en": ""
+  "en": "\"Anything you want?\n For a price, of course\""
  },
  {
   "id": 16,
