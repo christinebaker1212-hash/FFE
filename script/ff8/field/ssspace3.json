@@ -42,17 +42,17 @@
  {
   "id": 8,
   "ja": "方向キーで左右を見渡し\n一刻も早く{03:34}を見つけます",
-  "en": "Look left and right with the directional buttons\nand find {03:34} as fast as you can"
+  "en": "Look left and right with the directional buttons\nand find {03:34} as fast as you can."
  },
  {
   "id": 9,
   "ja": "距離はオートで近づいてきます\n一番近づいた時に画面中央に\n{03:34}をとらえていれば成功です",
-  "en": "Distance closes automatically\nIf {03:34} is in the center of the screen\nat the closest point, you succeed"
+  "en": "The distance closes automatically.\nIf {03:34} is centered on the screen\nat the closest point, you succeed."
  },
  {
   "id": 10,
   "ja": "{05:26}を押すことで\n早い方向転換ができます\nただし燃料を多く消費します",
-  "en": "Press {05:26}\nto turn faster\nBut it uses more fuel"
+  "en": "Press {05:26}\nto turn faster,\nbut it uses more fuel."
  },
  {
   "id": 11,
