@@ -7,77 +7,77 @@
  {
   "id": 1,
   "ja": "キスティス\n「あの……飛んでるんですけど」",
-  "en": ""
+  "en": "Quistis\n\"Um... we're flying\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「あんまり考えたくないけど\n　操縦席にセルフィが座ってて……」",
-  "en": ""
+  "en": "Zell\n\"I don't really wanna think about it,\n but Selphie's in the pilot's seat...\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「『飛んじゃったよ～！』って楽しそうに……」",
-  "en": ""
+  "en": "Quistis\n\"Going 'We're flyin'~!' all happy...\""
  },
  {
   "id": 4,
   "ja": "（その横ではアーヴァインが\n　うれしそうに……）",
-  "en": ""
+  "en": "(And next to her, Irvine,\n looking thrilled...)"
  },
  {
   "id": 5,
   "ja": "ラグナ\n「おっし！」",
-  "en": ""
+  "en": "Laguna\n\"All right!\""
  },
  {
   "id": 6,
   "ja": "ラグナ\n「しょくん！」",
-  "en": ""
+  "en": "Laguna\n\"Gentlemen!\""
  },
  {
   "id": 7,
   "ja": "ラグナ\n「ここからは最終目標アルティミシアまで\n　もう一気に行っちまうぞ」{01}「作戦のおさらい、いってみよう！」",
-  "en": ""
+  "en": "Laguna\n\"From here, we're goin' straight on\n to our final target, Ultimecia, in one go\"{01}\"Let's review the plan!\""
  },
  {
   "id": 8,
   "ja": "ラグナ\n「まず{06:25}【ルナティック・パンドラ】{06:27}に入り\n　エルオーネを救出する！」",
-  "en": ""
+  "en": "Laguna\n\"First, go into {06:25}[Lunatic Pandora]{06:27}\n and rescue Ellone!\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「次に{06:25}【魔女アデルを倒す】{06:27}！\n　寝込みを襲うけど、卑怯だなんて\n　思うこたあないぞ」",
-  "en": ""
+  "en": "Laguna\n\"Next, {06:25}[defeat Witch Adel]{06:27}!\n We're hittin' her in her sleep, but don't\n go thinkin' that's dirty\""
  },
  {
   "id": 10,
   "ja": "ラグナ\n「ここで注意！！」",
-  "en": ""
+  "en": "Laguna\n\"Now, pay attention!!\""
  },
  {
   "id": 11,
   "ja": "ラグナ\n「アデルは魔女だから力の継承がある。\n　{03:34}、引き受けてくれるか？」",
-  "en": ""
+  "en": "Laguna\n\"Adel's a Witch, so her power gets passed on.\n {03:34}, will you take it on?\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「だいじょうぶです！」",
-  "en": ""
+  "en": "{03:34}\n\"I'll be fine!\""
  },
  {
   "id": 13,
   "ja": "ラグナ\n「おーし！」",
-  "en": ""
+  "en": "Laguna\n\"Allll right!\""
  },
  {
   "id": 14,
   "ja": "ラグナ\n「で、次に、魔女アルティミシアが\n　{03:34}に入ってくるのを{06:25}【待つ】{06:27}！」",
-  "en": ""
+  "en": "Laguna\n\"Then, next, we {06:25}[wait]{06:27} for Witch Ultimecia\n to come inside {03:34}!\""
  },
  {
   "id": 15,
   "ja": "ラグナ\n「またまた{03:34}はつらいけど\n　ガマンしてくれっか？」",
-  "en": ""
+  "en": "Laguna\n\"It's rough on {03:34} again,\n but can ya bear with it?\""
  },
  {
   "id": 16,
@@ -87,72 +87,72 @@
  {
   "id": 17,
   "ja": "ラグナ\n「さっすが！」",
-  "en": ""
+  "en": "Laguna\n\"That's my girl!\""
  },
  {
   "id": 18,
   "ja": "ラグナ\n「で、エルオーネが{03:34}と\n　{06:25}【アルティミシアを過去へ送る】{06:27}！」{01}「{06:25}【時間圧縮が始まる】{06:27}！\n　エルオーネ、{06:25}【{03:34}を取り戻す】{06:27}！」",
-  "en": ""
+  "en": "Laguna\n\"Then Ellone {06:25}[sends Ultimecia to the past]{06:27}\n along with {03:34}!\"{01}\"{06:25}[Time Compression begins]{06:27}!\n Ellone {06:25}[brings back {03:34}]{06:27}!\""
  },
  {
   "id": 19,
   "ja": "ラグナ\n「{06:25}【圧縮された時間の中を未来へ進む】{06:27}！」",
-  "en": ""
+  "en": "Laguna\n\"{06:25}[Go to the future in compressed time]{06:27}!\""
  },
  {
   "id": 20,
   "ja": "ラグナ\n「アルティミシアの時代は遠い未来。\n　本当ならここにいる誰も存在できない世界」{01}「そんな世界に自分を存在させる方法は\n　ひとつしかな～い！」",
-  "en": ""
+  "en": "Laguna\n\"Ultimecia's era is the distant future.\n A world where none of us here should exist\"{01}\"There's only one way to make yourself\n exist in a world like tha~t!\""
  },
  {
   "id": 21,
   "ja": "ラグナ\n「仲間どうし、お互いの存在を消さないことだ！\n　仲間どうし、お互いの存在を信じあうことだ！」",
-  "en": ""
+  "en": "Laguna\n\"Friends, don't erase each other's existence!\n Friends, believe in each other's existence!\""
  },
  {
   "id": 22,
   "ja": "ラグナ\n「相手が存在することを信じるんだ！\n　その相手はこっちの存在を信じてくれてるぞ！」",
-  "en": ""
+  "en": "Laguna\n\"Believe the other guy exists!\n And they'll be believin' you exist!\""
  },
  {
   "id": 23,
   "ja": "ラグナ\n「友だちでいること、好きになったり\n　好かれたりすること、愛し愛されること！」{01}「ぜんぶ１人じゃできねえだろ？\n　相手が必要なことだろ？」",
-  "en": ""
+  "en": "Laguna\n\"Bein' friends, likin' somebody\n and bein' liked, lovin' and bein' loved!\"{01}\"Ya can't do any of it alone, right?\n You need somebody else, right?\""
  },
  {
   "id": 24,
   "ja": "ラグナ\n「なあ、おまえたち？」{01}「仲間と一緒にいるところを\n　一番思い浮かべやすい場所はどこだ？」{01}「そこに全員が一緒にいるようすを\n　思い浮かべるんだ」{01}「時間圧縮が始まったら\n　そういう場所、考えて、そこを目指せよ！」",
-  "en": ""
+  "en": "Laguna\n\"Right, you guys?\"{01}\"Where's the place you can most easily\n picture yourselves with your friends?\"{01}\"Picture everybody being there\n together\"{01}\"When Time Compression starts,\n think of that place, and head for it!\""
  },
  {
   "id": 25,
   "ja": "ラグナ\n「そうすりゃだいじょうぶ！\n　その場所はおまえたちを迎えてくれるぜ！\n　どんな時代にだって行けるぜ！」{01}「この作戦に必要なのは愛と友情！\n　それからこの作戦を信じる勇気！」",
-  "en": ""
+  "en": "Laguna\n\"Do that and you'll be fine!\n That place'll welcome you back!\n You can go to any era at all!\"{01}\"What this plan needs is love and friendship!\n And the courage to believe in this plan!\""
  },
  {
   "id": 26,
   "ja": "ラグナ\n「名づけて『愛と友情、勇気の大作戦』だ！」",
-  "en": ""
+  "en": "Laguna\n\"Call it 'Operation Love, Friendship, Courage'!\""
  },
  {
   "id": 27,
   "ja": "ラグナ\n「たのんだぜみんな！」",
-  "en": ""
+  "en": "Laguna\n\"I'm countin' on ya, everybody!\""
  },
  {
   "id": 28,
   "ja": "{03:30}\n「愛とか友情とか古臭いけど\n　みんなその気になったみたいだ」",
-  "en": ""
+  "en": "{03:30}\n\"Love and friendship are corny, but\n looks like everyone's fired up\""
  },
  {
   "id": 29,
   "ja": "ラグナ\n「うまくいきそうか？」",
-  "en": ""
+  "en": "Laguna\n\"Think it'll work?\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「やってみるさ」",
-  "en": ""
+  "en": "{03:30}\n\"We'll give it a shot\""
  },
  {
   "id": 31,
@@ -162,17 +162,17 @@
  {
   "id": 32,
   "ja": "ラグナ\n「おう、ありがとよ、ウォード」",
-  "en": ""
+  "en": "Laguna\n\"Hey, thanks, Ward\""
  },
  {
   "id": 33,
   "ja": "キロス\n「ウォードの言うとおりだ、ラグナくん。\n　今までに見た中で一番立派な君だった」{01}「演説も練習通りできた。\n　言葉も間違えなかった。\n　ラグナくん、よくやった」",
-  "en": ""
+  "en": "Kiros\n\"Ward's right, Laguna-kun.\n That was the finest I've ever seen you\"{01}\"You gave the speech as rehearsed.\n You didn't flub any words.\n Well done, Laguna-kun\""
  },
  {
   "id": 34,
   "ja": "キロス\n「……母親に似ているな、君は」",
-  "en": ""
+  "en": "Kiros\n\"...You take after your mother\""
  },
  {
   "id": 35,
@@ -182,17 +182,17 @@
  {
   "id": 36,
   "ja": "キロス\n「（ウォードが言うには……\n　　父親に似なくて良かったな、だそうだ）」",
-  "en": ""
+  "en": "Kiros\n\"(According to Ward...\n  good you didn't take after your father)\""
  },
  {
   "id": 37,
   "ja": "ラグナ\n「ぜんぶ終ったらゆっくり話そうな」{01}「おまえにはいろいろ話さなくちゃ\n　ならないからな……」",
-  "en": ""
+  "en": "Laguna\n\"Once it's all over, let's sit down and talk\"{01}\"There's a lot I gotta\n tell you...\""
  },
  {
   "id": 38,
   "ja": "ラグナ\n「まあ、おまえが聞きたくないっていえば\n　仕方ないんだけどよ」",
-  "en": ""
+  "en": "Laguna\n\"Well, if you say you don't wanna hear it,\n there's nothin' I can do about that\""
  },
  {
   "id": 39,

@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "「時間が圧縮されると\n　どうなるの？」",
-  "en": ""
+  "en": "\"When time is compressed,\n what happens?\""
  },
  {
   "id": 2,
   "ja": "「個人は、連続した時間の同じ軸には\n　いないから、圧縮が進めば進むほど\n　希薄な存在になるという事ね」",
-  "en": ""
+  "en": "\"An individual isn't on the same axis of\n continuous time, so the further it goes,\n the more tenuous their existence becomes\""
  },
  {
   "id": 3,
   "ja": "「おはよう」",
-  "en": ""
+  "en": "\"Good morning\""
  },
  {
   "id": 4,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "「少し待ってね」",
-  "en": ""
+  "en": "\"Wait a moment\""
  },
  {
   "id": 6,
   "ja": "「このカードにするわ」",
-  "en": ""
+  "en": "\"I'll go with these cards\""
  },
  {
   "id": 7,
@@ -52,122 +52,122 @@
  {
   "id": 10,
   "ja": "「次は」{01}「{0E:22}のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with {0E:22} rules mixed in?\""
  },
  {
   "id": 11,
   "ja": "「次は」{01}「{0E:20}のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with {0E:20} rules mixed in?\""
  },
  {
   "id": 12,
   "ja": "「次は」{01}「{0E:25}のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with {0E:25} rules mixed in?\""
  },
  {
   "id": 13,
   "ja": "「次は」{01}「{0E:26}のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with {0E:26} rules mixed in?\""
  },
  {
   "id": 14,
   "ja": "「次は」{01}「{0E:23}のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with {0E:23} rules mixed in?\""
  },
  {
   "id": 15,
   "ja": "「次は」{01}「Ｆ．Ｈ．のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with F.H. rules mixed in?\""
  },
  {
   "id": 16,
   "ja": "「次は」{01}「宇宙のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with Space rules mixed in?\""
  },
  {
   "id": 17,
   "ja": "「次は」{01}「{0E:21}のルールもまぜて勝負ね？」",
-  "en": ""
+  "en": "\"Next time,\"{01}\"shall we play with {0E:21} rules mixed in?\""
  },
  {
   "id": 18,
   "ja": "「{06:25}『オープン』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Open'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 19,
   "ja": "「{06:25}『セイム』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Same'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 20,
   "ja": "「{06:25}『プラス』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Plus'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 21,
   "ja": "「{06:25}『ランダムハンド』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Random Hand'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 22,
   "ja": "「{06:25}『サドンデス』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Sudden Death'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 23,
   "ja": "「{06:25}『リトライ』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Retry'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 24,
   "ja": "「{06:25}『ウォールセイム』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Wall Same'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 25,
   "ja": "「{06:25}『エレメンタル』{06:27}ルール」{01}「次も使うわ」",
-  "en": ""
+  "en": "\"The {06:25}'Elemental'{06:27} rule,\"{01}\"I'll use it next time too\""
  },
  {
   "id": 26,
   "ja": "「{06:25}『オープン』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Open'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 27,
   "ja": "「{06:25}『セイム』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Same'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 28,
   "ja": "「{06:25}『プラス』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Plus'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 29,
   "ja": "「{06:25}『ランダムハンド』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Random Hand'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 30,
   "ja": "「{06:25}『サドンデス』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Sudden Death'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 31,
   "ja": "「{06:25}『リトライ』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Retry'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 32,
   "ja": "「{06:25}『ウォールセイム』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Wall Same'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 33,
   "ja": "「{06:25}『エレメンタル』{06:27}ルール」{01}「しばらくヤメね」",
-  "en": ""
+  "en": "\"The {06:25}'Elemental'{06:27} rule,\"{01}\"we'll drop it for a while\""
  },
  {
   "id": 34,

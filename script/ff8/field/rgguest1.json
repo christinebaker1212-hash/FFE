@@ -7,62 +7,62 @@
  {
   "id": 1,
   "ja": "「【仮】ゆれますゆれます」",
-  "en": ""
+  "en": "\"[Temp] Shaking, shaking\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「キスティス……」",
-  "en": ""
+  "en": "{03:30}\n\"Quistis...\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「ただいま」",
-  "en": ""
+  "en": "Quistis\n\"I'm back\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「無事で良かった」",
-  "en": ""
+  "en": "{03:30}\n\"Good to see you're safe\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「それが……いろいろあったのよ」",
-  "en": ""
+  "en": "Quistis\n\"About that... a lot happened\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「脱出ポッドが不時着して\n　私はしばらく気を失っていたらしいのね」",
-  "en": ""
+  "en": "Quistis\n\"The escape pod crash-landed,\n and it seems I was out cold for a while\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「気づいたら私とピエットさんだけ」",
-  "en": ""
+  "en": "Quistis\n\"When I came to, it was just me and Mr. Piet\""
  },
  {
   "id": 8,
   "ja": "（ピエット？　ああ、いっしょに脱出した男か）",
-  "en": ""
+  "en": "(Piet?  Oh, the man who escaped with us)"
  },
  {
   "id": 9,
   "ja": "（ん？　おねえちゃんは？　エルオーネは？）",
-  "en": ""
+  "en": "(Hm?  What about Sis?  Ellone?)"
  },
  {
   "id": 10,
   "ja": "キスティス\n「そう、おねえちゃんはいなかった」{01}「それだけじゃなくて争った跡があったのね。\n　だから無事だといいんだけど……」",
-  "en": ""
+  "en": "Quistis\n\"Right, Sis wasn't there\"{01}\"Not only that, there were signs of a struggle.\n So I hope she's all right...\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「私は、しばらくしてから来た\n　エスタの救助隊にここまで送ってもらったの」",
-  "en": ""
+  "en": "Quistis\n\"An Esta rescue team came after a while,\n and they brought me all the way here\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「救助隊からこの船のことや\n　{03:30}たちが無事なことを聞いたのよ」",
-  "en": ""
+  "en": "Quistis\n\"The rescue team told me about this ship,\n and that you all were safe, {03:30}\""
  },
  {
   "id": 13,
@@ -72,82 +72,82 @@
  {
   "id": 14,
   "ja": "キスティス\n「{03:30}……」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}...\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「あなた、宇宙に飛び出したとき\n　あと先のこと考えてなかったでしょ？」",
-  "en": ""
+  "en": "Quistis\n\"When you flew out into space,\n you didn't think ahead at all, did you?\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「ああ……そうだな」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah... I guess not\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「私のためにそんなことを\n　してくれる人いるかなって考えたら……」",
-  "en": ""
+  "en": "Quistis\n\"When I wondered if anyone would ever\n do something like that for me...\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「なんだかさびしくなっちゃった」",
-  "en": ""
+  "en": "Quistis\n\"I felt kind of lonely\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「それで、用心深い{03:30}を\n　そんなふうに変えたお姫様はどこ？」",
-  "en": ""
+  "en": "Quistis\n\"So, where's the princess who changed\n our cautious {03:30} like that?\""
  },
  {
   "id": 20,
   "ja": "（{03:34}は……）",
-  "en": ""
+  "en": "({03:34} is...)"
  },
  {
   "id": 21,
   "ja": "{03:30}\n「セルフィ！」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie!\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「ただいま～！」",
-  "en": ""
+  "en": "Selphie\n\"I'm ba~ck!\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「無事で良かった」",
-  "en": ""
+  "en": "{03:30}\n\"Good to see you're safe\""
  },
  {
   "id": 24,
   "ja": "セルフィ\n「もう、大変だったんだから～！」",
-  "en": ""
+  "en": "Selphie\n\"Jeez, it was rough, y'know~!\""
  },
  {
   "id": 25,
   "ja": "セルフィ\n「脱出ポッド、地上についたしょーげきで\n　あたしはキゼツしてたんだ～」",
-  "en": ""
+  "en": "Selphie\n\"When the pod hit the ground, the shock\n knocked me plumb out~\""
  },
  {
   "id": 26,
   "ja": "セルフィ\n「気がついたら～、あたしと\n　ピエットさんだけなのね」",
-  "en": ""
+  "en": "Selphie\n\"When I came to~, it was just me\n and Mr. Piet\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「おねえちゃん、いなかったんだぁ。\n　無事だといいけど……」",
-  "en": ""
+  "en": "Selphie\n\"Sis wasn't there.\n I hope she's okay...\""
  },
  {
   "id": 28,
   "ja": "セルフィ\n「で～、ピエットさんは\n　救助隊を待つっていったんだよ」{01}「でも～、あたしはチョコボつかまえて\n　走ってたらこのスゴイ船見つけて\n　中に入ったら{03:30}いてびっくり～！」",
-  "en": ""
+  "en": "Selphie\n\"So~, Mr. Piet said\n he'd wait for the rescue team\"{01}\"But~, I caught a chocobo and rode it,\n and found this amazin' ship, went inside,\n and there was {03:30}, what a surprise~!\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「ねえねえ、この船、飛ぶのかな？\n　ちゃんと動くのかな？」",
-  "en": ""
+  "en": "Selphie\n\"Hey, hey, does this ship fly?\n Does it really work?\""
  },
  {
   "id": 30,
@@ -157,32 +157,32 @@
  {
   "id": 31,
   "ja": "セルフィ\n「{03:30}……」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}...\""
  },
  {
   "id": 32,
   "ja": "セルフィ\n「{03:30}が宇宙に飛び出したとき\n　すっごくカッコ良かったよ～」",
-  "en": ""
+  "en": "Selphie\n\"When you flew out into space, {03:30},\n you were sooo cool~\""
  },
  {
   "id": 33,
   "ja": "セルフィ\n「物語のヒーローみたい～って思った」",
-  "en": ""
+  "en": "Selphie\n\"I was like, he's just like a storybook hero~\""
  },
  {
   "id": 34,
   "ja": "セルフィ\n「あれ？　ヒロインはどこ～？」",
-  "en": ""
+  "en": "Selphie\n\"Huh?  Where's the heroine~?\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「アーヴァイン！」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine!\""
  },
  {
   "id": 36,
   "ja": "アーヴァイン\n「ただいま～！」",
-  "en": ""
+  "en": "Irvine\n\"I'm ba~ck!\""
  },
  {
   "id": 37,
@@ -192,52 +192,52 @@
  {
   "id": 38,
   "ja": "アーヴァイン\n「う～ん、僕はただ脱出ポッドで\n　おろおろしてただけさ～」",
-  "en": ""
+  "en": "Irvine\n\"Well~, I was just in the escape pod\n freakin' out, that's all~\""
  },
  {
   "id": 39,
   "ja": "アーヴァイン\n「おまけに脱出ポッド不時着のショックで\n　ずいぶん長い間気を失ってたみたいなんだ」",
-  "en": ""
+  "en": "Irvine\n\"Plus, the shock of the crash landing\n knocked me out a long while, seems like\""
  },
  {
   "id": 40,
   "ja": "アーヴァイン\n「気がついたら、僕とピエットさんだけ」",
-  "en": ""
+  "en": "Irvine\n\"When I came to, it was just me and Mr. Piet\""
  },
  {
   "id": 41,
   "ja": "アーヴァイン\n「おねえちゃん、いなかった。\n　無事だといいけど……なんとも言えない」",
-  "en": ""
+  "en": "Irvine\n\"Sis wasn't there.\n I hope she's okay... but who can say\""
  },
  {
   "id": 42,
   "ja": "アーヴァイン\n「それからずいぶんたってから\n　エスタの救助隊が来たのさ～」",
-  "en": ""
+  "en": "Irvine\n\"Then a real long while later,\n the Esta rescue team showed up~\""
  },
  {
   "id": 43,
   "ja": "アーヴァイン\n「救助隊からこの船と\n　{03:30}と{03:34}のことを聞いて\n　ここまで送ってもらったってわけさ」",
-  "en": ""
+  "en": "Irvine\n\"They told me about this ship,\n and about {03:30} and {03:34},\n and they brought me here, so there ya go\""
  },
  {
   "id": 44,
   "ja": "アーヴァイン\n「{03:30}……」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}...\""
  },
  {
   "id": 45,
   "ja": "アーヴァイン\n「{03:30}が宇宙に飛び出したとき\n　僕は考えたさ～」",
-  "en": ""
+  "en": "Irvine\n\"When you flew out into space, {03:30},\n I got to thinkin'~\""
  },
  {
   "id": 46,
   "ja": "アーヴァイン\n「僕にはそんなことできるかな～ってね。\n　まるでヒーローだったよね～」",
-  "en": ""
+  "en": "Irvine\n\"Could I ever do somethin' like that~, ya know.\n You were just like a hero~\""
  },
  {
   "id": 47,
   "ja": "アーヴァイン\n「あれ？　そういえば\n　ヒロインはどこかな～？」",
-  "en": ""
+  "en": "Irvine\n\"Huh?  Come to think of it,\n where's the heroine~?\""
  },
  {
   "id": 48,
@@ -247,192 +247,192 @@
  {
   "id": 49,
   "ja": "ゼル\n「無事で良かったぜ～～！」",
-  "en": ""
+  "en": "Zell\n\"Glad you're safe, man~~!\""
  },
  {
   "id": 50,
   "ja": "{03:30}\n「ああ、なんとか帰ってきた」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah, I made it back somehow\""
  },
  {
   "id": 51,
   "ja": "ゼル\n「帰ってきてすぐで悪いけど\n　地上は大変なんだ」",
-  "en": ""
+  "en": "Zell\n\"Sorry to hit you with this right away,\n but things are crazy on the ground\""
  },
  {
   "id": 52,
   "ja": "ゼル\n「報告！」",
-  "en": ""
+  "en": "Zell\n\"Report!\""
  },
  {
   "id": 53,
   "ja": "ゼル\n「なんか、ルナティック・パンドラってのが\n　突然出てきたんだ」{01}「で、そいつのせいで大騒ぎになってママ先生が\n　目的を果たせなくて、いや、そりゃ良かったんだ」",
-  "en": ""
+  "en": "Zell\n\"So, this thing called Lunatic Pandora\n showed up outta nowhere\"{01}\"And 'cause of it, things went nuts, so Mama\n Teacher couldn't do her thing, er, good thing\""
  },
  {
   "id": 54,
   "ja": "ゼル\n「ママ先生は魔女じゃなくなった」{01}「ママ先生も知らないうちに\n　誰かに魔女の力を継承しちまったらしい」",
-  "en": ""
+  "en": "Zell\n\"Mama Teacher's not a Witch anymore\"{01}\"Seems like, without even knowin' it, she\n passed her Witch power on to somebody\""
  },
  {
   "id": 55,
   "ja": "（……{03:34}に、だ）",
-  "en": ""
+  "en": "(...To {03:34})"
  },
  {
   "id": 56,
   "ja": "ゼル\n「ええと、それから……」",
-  "en": ""
+  "en": "Zell\n\"Uh, and then...\""
  },
  {
   "id": 57,
   "ja": "ゼル\n「そうそう、ルナティック・パンドラを\n　コントロールしてんのはガルバディア軍だ」{01}「昔、エスタが海底に捨てたのを\n　引き上げて動かしてるらしいんだ」",
-  "en": ""
+  "en": "Zell\n\"Oh yeah, the one controllin' Lunatic Pandora\n is the Galbadian army\"{01}\"Esta dumped it on the ocean floor way back,\n and they hauled it up and got it runnin'\""
  },
  {
   "id": 58,
   "ja": "ゼル\n「で、ルナティック・パンドラの中には\n　『だいせきちゅう』ってのが入っていて\n　そいつが月からモンスターを呼ぶんだ」",
-  "en": ""
+  "en": "Zell\n\"And inside Lunatic Pandora,\n there's this 'Great Stone Pillar' thing,\n and it calls monsters down from the moon\""
  },
  {
   "id": 59,
   "ja": "ゼル\n「んで、月からモンスターが\n　ジャンジャン降って来てこっちは大騒ぎよ」{01}「おまけに降ってきたのは\n　モンスターだけじゃないんだ」",
-  "en": ""
+  "en": "Zell\n\"So monsters come pourin' down\n from the moon, and it's chaos down here\"{01}\"Plus, it ain't just monsters\n that came down\""
  },
  {
   "id": 60,
   "ja": "ゼル\n「封印して宇宙に追放してあった\n　魔女アデルが封印装置ごと地上に落ちてきた」{01}「月から降ってくるモンスターに\n　巻き込まれていっしょに落ちてきた」",
-  "en": ""
+  "en": "Zell\n\"Witch Adel, sealed and banished to space,\n fell to the ground, sealing device and all\"{01}\"Got caught up with the monsters\n fallin' from the moon and came down with 'em\""
  },
  {
   "id": 61,
   "ja": "ゼル\n「それをルナティック・パンドラが\n　受け取ったからびっくりだぜ！」{01}「オダイン博士の推理じゃあ\n　ガルバディアの目的は\n　それだったんじゃねえかってことだ」",
-  "en": ""
+  "en": "Zell\n\"And Lunatic Pandora caught her,\n can you believe it!\"{01}\"Dr. Odine figures\n that was what Galbadia\n was after the whole time\""
  },
  {
   "id": 62,
   "ja": "ゼル\n「ようするに」",
-  "en": ""
+  "en": "Zell\n\"Basically\""
  },
  {
   "id": 63,
   "ja": "{03:30}\n「ゼル、もういい……あとにしてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Zell, enough... save it for later\""
  },
  {
   "id": 64,
   "ja": "ゼル\n「でも、{03:30}！」",
-  "en": ""
+  "en": "Zell\n\"But, {03:30}!\""
  },
  {
   "id": 65,
   "ja": "{03:30}\n「大変だな。\n　ああ、大変なのはわかった」",
-  "en": ""
+  "en": "{03:30}\n\"It's bad.\n Yeah, I get that it's bad\""
  },
  {
   "id": 66,
   "ja": "{03:30}\n「でも、俺は何も考えられない」",
-  "en": ""
+  "en": "{03:30}\n\"But I can't think about anything\""
  },
  {
   "id": 67,
   "ja": "セルフィ\n「どうしたの～、{03:30}」",
-  "en": ""
+  "en": "Selphie\n\"What's wrong~, {03:30}\""
  },
  {
   "id": 68,
   "ja": "キスティス\n「どうしたの？」",
-  "en": ""
+  "en": "Quistis\n\"What's wrong?\""
  },
  {
   "id": 69,
   "ja": "アーヴァイン\n「どうしたんだ～い？」",
-  "en": ""
+  "en": "Irvine\n\"What's the matter~?\""
  },
  {
   "id": 70,
   "ja": "{03:30}\n「{03:34}が魔女になってしまった。\n　ママ先生の力を受け継いだんだ」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34} became a Witch.\n She inherited Mama Teacher's power\""
  },
  {
   "id": 71,
   "ja": "{03:30}\n「少し前に{03:34}を迎えにエスタ人が来た。\n　{03:34}はエスタに行った」",
-  "en": ""
+  "en": "{03:30}\n\"A while ago, people from Esta came for {03:34}.\n {03:34} went to Esta\""
  },
  {
   "id": 72,
   "ja": "セルフィ\n「追いかけなくっちゃ～！！」",
-  "en": ""
+  "en": "Selphie\n\"We gotta go after her~!!\""
  },
  {
   "id": 73,
   "ja": "キスティス\n「無理矢理連れていかれたの？」",
-  "en": ""
+  "en": "Quistis\n\"Did they take her by force?\""
  },
  {
   "id": 74,
   "ja": "{03:30}\n「……ちがう。\n　{03:34}が望んだんだ」",
-  "en": ""
+  "en": "{03:30}\n\"...No.\n {03:34} wanted to go\""
  },
  {
   "id": 75,
   "ja": "{03:30}\n「自分は魔女だから……」",
-  "en": ""
+  "en": "{03:30}\n\"Because she's a Witch...\""
  },
  {
   "id": 76,
   "ja": "{03:30}\n「みんなに恐れられ……嫌われて……\n　誰も自分に触れようとしなくなる……」",
-  "en": ""
+  "en": "{03:30}\n\"Everyone will fear her... hate her...\n no one will want to touch her anymore...\""
  },
  {
   "id": 77,
   "ja": "{03:30}\n「そんなのはイヤだと言って……」",
-  "en": ""
+  "en": "{03:30}\n\"She said she didn't want that...\""
  },
  {
   "id": 78,
   "ja": "キスティス\n「{03:30}は止めなかった？」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, you didn't stop her?\""
  },
  {
   "id": 79,
   "ja": "{03:30}\n「{03:34}が自分で決めたんだ。\n　俺にどんな権利がある？」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34} decided for herself.\n What right do I have?\""
  },
  {
   "id": 80,
   "ja": "キスティス\n「もう！　やめてよ！\n　権利ですって！？　なんの話をしているの？」",
-  "en": ""
+  "en": "Quistis\n\"Oh, come on!  Stop it!\n Right!?  What are you even talking about?\""
  },
  {
   "id": 81,
   "ja": "キスティス\n「宇宙にまで行って{03:34}を助けたのは\n　なんのためだったの？」",
-  "en": ""
+  "en": "Quistis\n\"You went all the way to space to save {03:34},\n and what was that for?\""
  },
  {
   "id": 82,
   "ja": "キスティス\n「もう会えなくなるかもしれないのに\n　エスタに引き渡すため？」",
-  "en": ""
+  "en": "Quistis\n\"To hand her over to Esta,\n when you might never see her again?\""
  },
  {
   "id": 83,
   "ja": "キスティス\n「ちがうでしょ？」{01}「{03:34}といっしょに\n　いたいからじゃなかったの？」",
-  "en": ""
+  "en": "Quistis\n\"That's not it, is it?\"{01}\"Wasn't it because you\n wanted to be with {03:34}?\""
  },
  {
   "id": 84,
   "ja": "キスティス\n「バカ」",
-  "en": ""
+  "en": "Quistis\n\"Idiot\""
  },
  {
   "id": 85,
   "ja": "ゼル\n「ホントだぜ」",
-  "en": ""
+  "en": "Zell\n\"No kiddin'\""
  },
  {
   "id": 86,
   "ja": "（……バカって言われた）",
-  "en": ""
+  "en": "(...She called me an idiot)"
  },
  {
   "id": 87,
@@ -442,81 +442,81 @@
  {
   "id": 88,
   "ja": "（何やってるんだ、俺）",
-  "en": ""
+  "en": "(What am I doing?)"
  },
  {
   "id": 89,
   "ja": "（あんなに聞きたかった{03:34}の声。\n　……もう聞けないかもしれないんだぞ）",
-  "en": ""
+  "en": "({03:34}'s voice, which I wanted to hear so much.\n ...I might never hear it again)"
  },
  {
   "id": 90,
   "ja": "（それに、{03:34}？\n　ずっと触れていたいって思ったのは\n　あんただけじゃない）",
-  "en": ""
+  "en": "(And, {03:34}?\n You're not the only one\n who wanted to keep touching)"
  },
  {
   "id": 91,
   "ja": "（何カッコつけてたんだ、俺）",
-  "en": ""
+  "en": "(What was I trying to look cool for?)"
  },
  {
   "id": 92,
   "ja": "（本当はもっと触れていたかったんだ。\n　{03:34}のやわらかい……）",
-  "en": ""
+  "en": "(The truth is, I wanted to keep touching.\n {03:34}'s soft...)"
  },
  {
   "id": 93,
   "ja": "（こんな気持ち……\n　{03:34}が教えてくれたこんな気持ち……）",
-  "en": ""
+  "en": "(This feeling...\n this feeling {03:34} taught me...)"
  },
  {
   "id": 94,
   "ja": "（どうしたらいいんだ）",
-  "en": ""
+  "en": "(What should I do?)"
  },
  {
   "id": 95,
   "ja": "（……なんだ、簡単なことだ）",
-  "en": ""
+  "en": "(...What, it's simple)"
  },
  {
   "id": 96,
   "ja": "キスティス\n「決まったみたいね」",
-  "en": ""
+  "en": "Quistis\n\"Looks like you've decided\""
  },
  {
   "id": 97,
   "ja": "ゼル\n「エスタへ行くんだろ？」",
-  "en": ""
+  "en": "Zell\n\"We're goin' to Esta, right?\""
  },
  {
   "id": 98,
   "ja": "{03:30}\n「なんとかパンドラや魔女アデルなんて\n　どうしたらいいかわからない」{01}「おねえちゃんの行方も\n　今は見当がつかない」",
-  "en": ""
+  "en": "{03:30}\n\"Something-Pandora, Witch Adel...\n I don't know what to do about them\"{01}\"And I have no idea right now\n where Sis is either\""
  },
  {
   "id": 99,
   "ja": "{03:30}\n「わかってるのは{03:34}のことだけだ」",
-  "en": ""
+  "en": "{03:30}\n\"All I know is {03:34}\""
  },
  {
   "id": 100,
   "ja": "{03:30}\n「{03:34}を取り返しに行く！」",
-  "en": ""
+  "en": "{03:30}\n\"I'm going to get {03:34} back!\""
  },
  {
   "id": 101,
   "ja": "ゼル\n「うわっ！」",
-  "en": ""
+  "en": "Zell\n\"Whoa!\""
  },
  {
   "id": 102,
   "ja": "キスティス\n「キャッ！」",
-  "en": ""
+  "en": "Quistis\n\"Eek!\""
  },
  {
   "id": 103,
   "ja": "ゼル\n「お、おい！」",
-  "en": ""
+  "en": "Zell\n\"H-hey!\""
  }
 ]
