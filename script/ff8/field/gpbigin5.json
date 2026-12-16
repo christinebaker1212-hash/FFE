@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "セルフィ\n「どうする？　ここでじっとしてる？\n　拷問だよねえ、きっと」",
-  "en": "Selphie\n\"What do we do?  Just sit tight here?\n It's torture, right, for sure.\""
+  "en": "Selphie\n\"What do we do?  Just sit tight here?\n It'll be torture for sure, right?\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "キスティス\n「このままじゃどうしようもないわ。\n　ゼル、脱出、考えるわよ」",
-  "en": "Quistis\n\"We can't do anything like this.\n Zell, we're thinking up an escape.\""
+  "en": "Quistis\n\"We can't do anything like this.\n Zell, let's think of a way out.\""
  },
  {
   "id": 5,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "セルフィ\n「そっかあ！」{01}「ゼルはウォードの時\n　ここにいたんだよね！\n　くわしいんだよね！」",
-  "en": "Selphie\n\"Oh yeah!\"{01}\"When Zell was Ward,\n he was here, right!\n He knows the place!\""
+  "en": "Selphie\n\"Oh yeah!\"{01}\"When Zell was Ward,\n he was here, right?\n So he knows the place!\""
  },
  {
   "id": 15,
   "ja": "（よく知らねえんだよな、ホントは。\n　ウォードは掃除してただけだからな）",
-  "en": "(Truth is, I don't know it that well.\n Ward was just cleanin')"
+  "en": "(Truth is, I don't know it that well.\n Ward was just cleanin'.)"
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "ゼル\n「２人ともちょっと倒れてろ」",
-  "en": "Zell\n\"You two, collapse for a sec.\""
+  "en": "Zell\n\"You two, play dead for a sec.\""
  },
  {
   "id": 18,
