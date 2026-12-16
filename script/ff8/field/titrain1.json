@@ -2,57 +2,57 @@
  {
   "id": 0,
   "ja": "ガルバディア一般兵\n「異状無しであります！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"All clear, sir!\""
  },
  {
   "id": 1,
   "ja": "デリング大統領\n「君……{09:50}\n　今ので２７回目だ」",
-  "en": ""
+  "en": "President Deling\n\"You...{09:50}\n that makes 27 times\""
  },
  {
   "id": 2,
   "ja": "デリング大統領\n「ティンバーに到着するまで……\n　あと何回、私の機嫌をそこねれば\n　その無駄な報告をやめるつもりかね？」",
-  "en": ""
+  "en": "President Deling\n\"Before we reach Timber...\n how many more times must you sour my mood\n before you stop these pointless reports?\""
  },
  {
   "id": 3,
   "ja": "ガルバディア一般兵\n「しかし……！\n　それが我々の任務であります……」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"But...!\n It is our duty, sir...\""
  },
  {
   "id": 4,
   "ja": "デリング大統領\n「……{09:50}\n　これでは、あのお方も気苦労が絶えんな」{01}「まぁ、今の私には……\n　直接関係の無いことかもしれんがな」",
-  "en": ""
+  "en": "President Deling\n\"...{09:50}\n At this rate, that person's worries never end\"{01}\"Well, for me at present...\n it may not be my direct concern\""
  },
  {
   "id": 5,
   "ja": "ガルバディア一般兵\n「……！\n　失礼いたします！！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"...!\n Excuse me, sir!!\""
  },
  {
   "id": 6,
   "ja": "ガルバディア一般兵\n（今ので絶対、来月の給料無しだ……！）{01}（やばい……どうしよう……\n　彼女へのプロポーズ……がぁ……）",
-  "en": ""
+  "en": "Galbadian Soldier\n(After that, no pay next month for sure...!){01}(This is bad... what do I do...\n my proposal... to my girl...)"
  },
  {
   "id": 7,
   "ja": "ガルバディア一般兵\n（また、怒られるんだ、きっと。\n　とはいえ、任務だし……）",
-  "en": ""
+  "en": "Galbadian Soldier\n(I'll get yelled at again, I bet.\n Still, it's my duty...)"
  },
  {
   "id": 8,
   "ja": "ガルバディア一般兵\n「異状……{09:50}無しであります！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"All...{09:50} clear, sir!\""
  },
  {
   "id": 9,
   "ja": "ガルバディア一般兵\n（あれ……{09:50}怒らない……？\n　しかも、新聞なんか持ってたっけ？）",
-  "en": ""
+  "en": "Galbadian Soldier\n(Huh...{09:50} he's not mad...?\n And was he holding a newspaper before?)"
  },
  {
   "id": 10,
   "ja": "ガルバディア将校\n「おい、ど～～したぁ！！\n　何か異状があったのか～～！？」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Hey, wha~~t's going on!!\n Is something wrong~~!?\""
  },
  {
   "id": 11,
@@ -62,52 +62,52 @@
  {
   "id": 12,
   "ja": "ガルバディア将校\n「は、はい！！\n　了解いたしましたであります！！」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Y-yes!!\n Understood, sir, I do report!!\""
  },
  {
   "id": 13,
   "ja": "ガルバディア将校\n「ほれ、おまえもボケ～っとしとらんで\n　早く、持ち場へ帰れ！！」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Here, you, quit standing there dazed\n and get back to your post!!\""
  },
  {
   "id": 14,
   "ja": "ガルバディア一般兵\n「わかりましたであります！！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Understood, sir, I do report!!\""
  },
  {
   "id": 15,
   "ja": "ガルバディア一般兵\n（今ので絶対、再来月の給料も無しだ……！）",
-  "en": ""
+  "en": "Galbadian Soldier\n(Now no pay the month after next, either...!)"
  },
  {
   "id": 16,
   "ja": "ガルバディア一般兵\n（やばい……やばすぎる……！\n　プロポーズは、また夢に終わるのか……）",
-  "en": ""
+  "en": "Galbadian Soldier\n(This is bad... way too bad...!\n Will my proposal end up a dream again...)"
  },
  {
   "id": 17,
   "ja": "ガルバディア将校\n「うおぉぉ～～～！！\n　間違えた～～！？」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Whoaaa~~~!!\n Was I wro~~ng!?\""
  },
  {
   "id": 18,
   "ja": "ガルバディア将校\n（内装が安っぽくなっていたような気が{09:50}\n　気のせいか……）",
-  "en": ""
+  "en": "Galbadian Officer\n(I feel like the interior got cheaper-looking{09:50}\n or is it just me...)"
  },
  {
   "id": 19,
   "ja": "{03:34}\n「……デリング大統領！」{01}「無駄な抵抗を……しなければ\n　危害は……加えないわ」",
-  "en": ""
+  "en": "{03:34}\n\"...President Deling!\"{01}\"If you don't... put up a useless fight,\n we won't... harm you\""
  },
  {
   "id": 20,
   "ja": "デリング大統領\n「抵抗をしたら……\n　どうなるというのかね……{09:60}お嫁{09:50}さん」",
-  "en": ""
+  "en": "President Deling\n\"And if I do fight...\n what happens then...{09:60} little{09:50} bride\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「！！」",
-  "en": ""
+  "en": "{03:34}\n\"!!\""
  },
  {
   "id": 22,
@@ -117,32 +117,32 @@
  {
   "id": 23,
   "ja": "デリング大統領\n「残念だったな……」{01}「私は大統領ではない。\n　世間で言うところの影武者という奴だ」",
-  "en": ""
+  "en": "President Deling\n\"Too bad...\"{01}\"I am not the President.\n What the world calls a body double\""
  },
  {
   "id": 24,
   "ja": "デリング偽大統領\n「{0E:24}にはレジスタンスが多いと\n　もっぱらの噂だったが……」{01}「軽く偽の情報を流しただけで\n　あっさり引っかかるとは……{09:60}程度の低い\n　レジスタンスしかいないようだな……」",
-  "en": ""
+  "en": "Fake President Deling\n\"Rumor had it there were\n plenty of resistance in {0E:24}...\"{01}\"Yet you fell for some lightly leaked\n false intel so easily...{09:60} seems the\n resistance here is a low-grade lot...\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「程度の……{09:60}低い……？！」",
-  "en": ""
+  "en": "{03:34}\n\"Low...{09:60}grade...?!\""
  },
  {
   "id": 26,
   "ja": "デリング偽大統領\n「ずっと座り続けるのも疲れたな……\n　お嫁サ……{09:60}ン……」",
-  "en": ""
+  "en": "Fake President Deling\n\"Sitting all this time is tiring...\n little bri...{09:60}de...\""
  },
  {
   "id": 27,
   "ja": "デリング偽大統領\n「無駄な抵抗をしタラ\n　どう料理スルつもりだったノカ……」{01}「教えテくれナイか……」",
-  "en": ""
+  "en": "Fake President Deling\n\"If I HAD resisted,\n how were you going to COOK me...\"{01}\"Won't you TELL me...\""
  },
  {
   "id": 28,
   "ja": "デリング偽大統領\n「程度ノ低いワリ……ニ……\n　面白イことヲするジャないカ……！！\n　アノ方を侮辱スル奴は、ゆるサん！！！」",
-  "en": ""
+  "en": "Fake President Deling\n\"For a LOW-grade... lot...\n you DO amusing THINGS...!!\n Insult THAT one, and I won't FORGIVE you!!!\""
  },
  {
   "id": 29,
