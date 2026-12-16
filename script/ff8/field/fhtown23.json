@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "{03:30}\n「ＳｅｅＤだ」",
-  "en": "{03:30}\n\"SeeD\""
+  "en": "{03:30}\n\"SeeD.\""
  },
  {
   "id": 7,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "キスティス\n「大型兵器、来そうね」",
-  "en": "Quistis\n\"Looks like a large weapon is coming.\""
+  "en": "Quistis\n\"Looks like some big weapon's on its way.\""
  },
  {
   "id": 18,
@@ -107,12 +107,12 @@
  {
   "id": 21,
   "ja": "{03:34}\n「ミサイル基地で\n　わたし、もう、死んじゃうって思った」",
-  "en": "{03:34}\n\"At the missile base,\n I thought, I'm going to die.\""
+  "en": "{03:34}\n\"At the missile base,\n I thought I was going to die.\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「そう思ったら、一番会いたかった」",
-  "en": "{03:34}\n\"Then, it was you I wanted to see the most.\""
+  "en": "{03:34}\n\"And then I wanted to see you most of all.\""
  },
  {
   "id": 23,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "{03:34}\n「さっき、セルフィたちに\n　おかえり、会えて良かったって\n　言ったよね」",
-  "en": "{03:34}\n\"A while ago, you said to Selphie and them,\n welcome back, good to see you,\n right?\""
+  "en": "{03:34}\n\"Earlier, you told Selphie and the others\n 'welcome back' and 'good to see you,'\n right?\""
  },
  {
   "id": 33,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "（それは……）\n　（責任感じてたからな）\n　（本当にそう思ったんだ）\n　（言ってみただけだ）",
-  "en": "(That was...)\n  (I felt responsible)\n  (I really felt that way)\n  (I just said it)"
+  "en": "(That was...)\n  (I felt responsible)\n  (I really felt that way)\n  (Just something to say)"
  },
  {
   "id": 36,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "（もし私でもそう思ったかどうか、か？）",
-  "en": "(Whether I'd feel the same if it were her?)"
+  "en": "(If it were her, would I feel the same?)"
  },
  {
   "id": 45,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "{03:30}\n「言ってみただけだ」",
-  "en": "{03:30}\n\"I just said it.\""
+  "en": "{03:30}\n\"It was just something to say.\""
  },
  {
   "id": 51,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "{03:34}\n「なんだろう？\n　もっと、やさしい気持ちかな」",
-  "en": "{03:34}\n\"I wonder?\n Maybe kinder feelings.\""
+  "en": "{03:34}\n\"Good question.\n Something a little more tender, maybe.\""
  },
  {
   "id": 54,

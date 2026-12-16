@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "つり子供\n「うちの師匠どっかにいっちゃった～うがー\n　いつになったら釣り場に行けるんだああ」",
-  "en": "Fishing Kid\n\"My master went off somewhere~ rawr\n When am I gonna get to go to the fishin' spot.\""
+  "en": "Fishing Kid\n\"My master went off somewhere~ rawr\n When do I get to go to the fishin' spot?\""
  },
  {
   "id": 9,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "つり子供\n「ガーデンが突っ込んで来た時も\n　目の前に来るまで、つりやってたんだ！\n　すげえよなあ～」",
-  "en": "Fishing Kid\n\"Even when Garden came crashin' in,\n he kept fishin' till it was right in front of him!\n Isn't that amazin'~\""
+  "en": "Fishing Kid\n\"Even when Garden came crashin' in,\n he kept fishin' till it was right in front of him!\n Isn't that amazin'~?\""
  },
  {
   "id": 25,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "つり子供\n「そうか！\n　じゃあ俺の\n　腕前見ててくれ！」",
-  "en": "Fishing Kid\n\"Really!\n Then watch\n my skills!\""
+  "en": "Fishing Kid\n\"Yeah!\n Then check out\n my skills!\""
  },
  {
   "id": 27,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "つり子供\n「おっかしいなあ～\n　なんで後ろに飛んでいくのかな～\n　やっぱ重しが軽いのかなあ～」",
-  "en": "Fishing Kid\n\"That's weird~\n Why does it fly backwards~\n Is the weight too light after all~\""
+  "en": "Fishing Kid\n\"That's weird~\n Why does it fly backwards~?\n Is the weight too light after all~?\""
  },
  {
   "id": 37,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "つり子供\n「やばいよお\n　糸がからまって、はずれな～い」",
-  "en": "Fishing Kid\n\"This is bad\n The line's tangled, it won't come o~ff.\""
+  "en": "Fishing Kid\n\"This is bad...\n The line's tangled, it won't come o~ff.\""
  },
  {
   "id": 46,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "店のじいさん\n「何も……おこら……」",
-  "en": "Shop Old Man\n\"Nothin'... happen...\""
+  "en": "Shop Old Man\n\"Nothin'... happened...\""
  },
  {
   "id": 50,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "つり子供\n「いつまで居るの～。\n　ゆっくりしていってよお」",
-  "en": "Fishing Kid\n\"How long're you stayin'~\n Take your ti~me.\""
+  "en": "Fishing Kid\n\"How long're you stayin'~?\n Take your ti~me.\""
  },
  {
   "id": 53,
@@ -347,12 +347,12 @@
  {
   "id": 69,
   "ja": "店のじいさん\n　「だろが」",
-  "en": "Shop Old Man\n \"Ya hear.\""
+  "en": "Shop Old Man\n \"Get it?\""
  },
  {
   "id": 70,
   "ja": "店のじいさん\n　「この」",
-  "en": "Shop Old Man\n \"You.\""
+  "en": "Shop Old Man\n \"You...\""
  },
  {
   "id": 71,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "つりじいさん\n「今じゃ『ショップ』か『廃屋』か\n　判別不能の店の主」",
-  "en": "Old Fisherman\n\"Now owner of a shop ye can't tell\n if it's a 'shop' or a 'wreck.'\""
+  "en": "Old Fisherman\n\"Now he runs a place where ye can't tell\n if it's a 'shop' or a 'wreck.'\""
  },
  {
   "id": 76,
