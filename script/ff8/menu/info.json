@@ -3566,229 +3566,229 @@
  {
   "id": 594,
   "ja": "どの魔法を調べますか　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Which magic do you want to look up?  1/4",
   "max": 288
  },
  {
   "id": 595,
   "ja": "{0B:22:4D}ファイア・ファイラ・ファイガ\n{0B:22:4E}ブリザド・ブリザラ・ブリザガ\n{0B:22:4F}サンダー・サンダラ・サンダガ\n{0B:22:50}ウォータ\n{0B:22:51}エアロ\n{0B:22:52}バイオ\n{0B:22:53}グラビデ\n{0B:22:54}ホーリー\n{0B:22:55}フレア\n{0B:22:56}メテオ\n",
-  "en": "",
+  "en": "{0B:22:4D}Fire/Fira/Firaga\n{0B:22:4E}Blizzard/Blizzara/Blizzaga\n{0B:22:4F}Thunder/Thundara/Thundaga\n{0B:22:50}Water\n{0B:22:51}Aero\n{0B:22:52}Bio\n{0B:22:53}Gravide\n{0B:22:54}Holy\n{0B:22:55}Flare\n{0B:22:56}Meteor\n",
   "max": 340
  },
  {
   "id": 596,
   "ja": "どの魔法を調べますか　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Which magic do you want to look up?  2/4",
   "max": 288
  },
  {
   "id": 597,
   "ja": "{0B:22:57}クエイク\n{0B:22:58}トルネド\n{0B:22:59}アルテマ\n{0B:22:5A}ケアル・ケアルラ・ケアルガ\n{0B:22:5B}レイズ・アレイズ\n{0B:22:5C}リジェネ　\n{0B:22:5D}エスナ\n{0B:22:5E}デスペル\n{0B:22:5F}プロテス　\n{0B:22:60}シェル　\n",
-  "en": "",
+  "en": "{0B:22:57}Quake\n{0B:22:58}Tornado\n{0B:22:59}Ultima\n{0B:22:5A}Cure/Cura/Curaga\n{0B:22:5B}Raise/Arise\n{0B:22:5C}Regen\n{0B:22:5D}Esuna\n{0B:22:5E}Dispel\n{0B:22:5F}Protect\n{0B:22:60}Shell\n",
   "max": 340
  },
  {
   "id": 598,
   "ja": "どの魔法を調べますか　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Which magic do you want to look up?  3/4",
   "max": 288
  },
  {
   "id": 599,
   "ja": "{0B:22:61}リフレク　\n{0B:22:62}オーラ　\n{0B:22:63}ダブル　\n{0B:22:64}トリプル　\n{0B:22:65}ヘイスト　\n{0B:22:66}スロウ　\n{0B:22:67}ストップ　\n{0B:22:68}ブライン　\n{0B:22:69}コンフュ　\n{0B:22:6A}スリプル　\n",
-  "en": "",
+  "en": "{0B:22:61}Reflect\n{0B:22:62}Aura\n{0B:22:63}Double\n{0B:22:64}Triple\n{0B:22:65}Haste\n{0B:22:66}Slow\n{0B:22:67}Stop\n{0B:22:68}Blind\n{0B:22:69}Confuse\n{0B:22:6A}Sleep\n",
   "max": 340
  },
  {
   "id": 600,
   "ja": "どの魔法を調べますか　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Which magic do you want to look up?  4/4",
   "max": 288
  },
  {
   "id": 601,
   "ja": "{0B:22:6B}サイレス　\n{0B:22:6C}ブレイク　\n{0B:22:6D}デス　\n{0B:22:6E}ドレイン　\n{0B:22:6F}ペイン　\n{0B:22:70}バーサク　\n{0B:22:71}レビテト　\n{0B:22:72}ゾンビー　\n{0B:22:73}メルトン　\n{0B:22:74}ライブラ　\n",
-  "en": "",
+  "en": "{0B:22:6B}Silence\n{0B:22:6C}Break\n{0B:22:6D}Death\n{0B:22:6E}Drain\n{0B:22:6F}Pain\n{0B:22:70}Berserk\n{0B:22:71}Levitate\n{0B:22:72}Zombie\n{0B:22:73}Meltdown\n{0B:22:74}Libra\n",
   "max": 340
  },
  {
   "id": 602,
   "ja": "ファイア・ファイラ・ファイガ",
-  "en": "",
+  "en": "Fire/Fira/Firaga",
   "max": 288
  },
  {
   "id": 603,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　炎属性のダメージ\n{06:24}解説{06:27}\n　・ファイア・ファイラ・ファイガの順にダメージが大きくなる。\n　・炎魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「炎」の効果が得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Fire-element damage\n{06:24}Notes{06:27}\n  · Stronger in turn: Fire, Fira, Firaga.\n  · Can be made with Fire Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Fire\".\n",
   "max": 340
  },
  {
   "id": 604,
   "ja": "ブリザド・ブリザラ・ブリザガ",
-  "en": "",
+  "en": "Blizzard/Blizzara/Blizzaga",
   "max": 288
  },
  {
   "id": 605,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　冷気属性のダメージ\n{06:24}解説{06:27}\n　・ブリザド・ブリザラ・ブリザガの順にダメージが大きくなる。\n　・冷気魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「冷気」の効果が得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Cold-element damage\n{06:24}Notes{06:27}\n  · Stronger in turn: Blizzard, Blizzara, Blizzaga.\n  · Can be made with Cold Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Cold\".\n",
   "max": 340
  },
  {
   "id": 606,
   "ja": "サンダー・サンダラ・サンダガ",
-  "en": "",
+  "en": "Thunder/Thundara/Thundaga",
   "max": 288
  },
  {
   "id": 607,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　雷属性のダメージ\n{06:24}解説{06:27}\n　・サンダー・サンダラ・サンダガの順にダメージが大きくなる。\n　・雷魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「雷」の効果が得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Thunder-element damage\n{06:24}Notes{06:27}\n  · Stronger in turn: Thunder, Thundara, Thundaga.\n  · Can be made with Thunder Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Thunder\".\n",
   "max": 340
  },
  {
   "id": 608,
   "ja": "ウォータ",
-  "en": "",
+  "en": "Water",
   "max": 288
  },
  {
   "id": 609,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　水属性のダメージ\n{06:24}解説{06:27}\n　・冷気魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「水」の効果が得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Water-element damage\n{06:24}Notes{06:27}\n  · Can be made with Cold Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Water\".\n",
   "max": 340
  },
  {
   "id": 610,
   "ja": "エアロ",
-  "en": "",
+  "en": "Aero",
   "max": 288
  },
  {
   "id": 611,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　風属性のダメージ\n{06:24}解説{06:27}\n　・雷魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「風」の効果が得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Wind-element damage\n{06:24}Notes{06:27}\n  · Can be made with Thunder Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Wind\".\n",
   "max": 340
  },
  {
   "id": 612,
   "ja": "バイオ",
-  "en": "",
+  "en": "Bio",
   "max": 288
  },
  {
   "id": 613,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　毒属性のダメージに加え、\n　　　　　　　「毒」状態にする\n{06:24}解説{06:27}\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「毒」の効果を得られる。\n　・ＳＴ攻撃、ＳＴ防御につけると「毒」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Poison-element damage, and\n                    applies \"Poison\"\n{06:24}Notes{06:27}\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Poison\".\n  · On ST-Atk or ST-Def, adds \"Poison\".\n",
   "max": 340
  },
  {
   "id": 614,
   "ja": "グラビデ",
-  "en": "",
+  "en": "Gravide",
   "max": 288
  },
  {
   "id": 615,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　対象のＨＰを現在の３／４にする\n{06:24}解説{06:27}\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Cuts the target's HP to 3/4 of current\n{06:24}Notes{06:27}\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.",
   "max": 340
  },
  {
   "id": 616,
   "ja": "ホーリー",
-  "en": "",
+  "en": "Holy",
   "max": 288
  },
  {
   "id": 617,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　聖属性のダメージを与える\n{06:24}解説{06:27}\n　・生命魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「聖」の効果が得られる。\n　・ＳＴ防御につけると「即死」「毒」「バーサク」「ゾンビ」「睡眠」\n　　「カーズ」「混乱」「ドレイン」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Deals Holy-element damage\n{06:24}Notes{06:27}\n  · Can be made with Life Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Holy\".\n  · On ST-Def, adds Instant Death, Poison, Berserk,\n    Zombie, Sleep, Curse, Confusion and Drain.\n",
   "max": 340
  },
  {
   "id": 618,
   "ja": "フレア",
-  "en": "",
+  "en": "Flare",
   "max": 288
  },
  {
   "id": 619,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　無属性のダメージ\n{06:24}解説{06:27}\n　・炎魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性防御につけると「炎」「冷気」「雷」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Non-elemental damage\n{06:24}Notes{06:27}\n  · Can be made with Fire Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Def, adds Fire, Cold and Thunder.\n",
   "max": 340
  },
  {
   "id": 620,
   "ja": "メテオ",
-  "en": "",
+  "en": "Meteor",
   "max": 288
  },
  {
   "id": 621,
   "ja": "{06:24}対象{06:27}　　　　全体の中からランダムに選ばれる\n{06:24}効果{06:27}　　　　無属性のダメージ\n{06:24}解説{06:27}\n　・禁断魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性防御につけると「風」「地」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Random from all\n{06:24}Effect{06:27}     Non-elemental damage\n{06:24}Notes{06:27}\n  · Can be made with Forbid Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Def, adds Wind and Earth.\n",
   "max": 340
  },
  {
   "id": 622,
   "ja": "クエイク",
-  "en": "",
+  "en": "Quake",
   "max": 288
  },
  {
   "id": 623,
   "ja": "{06:24}対象{06:27}　　　　全体\n{06:24}効果{06:27}　　　　地属性のダメージ\n{06:24}解説{06:27}\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「地」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    All\n{06:24}Effect{06:27}     Earth-element damage\n{06:24}Notes{06:27}\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Earth\".\n",
   "max": 340
  },
  {
   "id": 624,
   "ja": "トルネド",
-  "en": "",
+  "en": "Tornado",
   "max": 288
  },
  {
   "id": 625,
   "ja": "{06:24}対象{06:27}　　　　全体\n{06:24}効果{06:27}　　　　風属性のダメージ\n{06:24}解説{06:27}\n　・雷魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力や魔力を上げる効果が高い。\n　・属性攻撃、属性防御につけると「風」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    All\n{06:24}Effect{06:27}     Wind-element damage\n{06:24}Notes{06:27}\n  · Can be made with Thunder Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On El-Atk or El-Def, adds \"Wind\".\n",
   "max": 340
  },
  {
   "id": 626,
   "ja": "アルテマ",
-  "en": "",
+  "en": "Ultima",
   "max": 288
  },
  {
   "id": 627,
   "ja": "{06:24}対象{06:27}　　　　全体\n{06:24}効果{06:27}　　　　防御力無視・無属性のダメージ\n{06:24}解説{06:27}\n　・禁断魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・全てのパラメータを上げる効果が非常に高い。\n　・属性防御につけると、全属性の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    All\n{06:24}Effect{06:27}     Non-elemental damage ignoring Defense\n{06:24}Notes{06:27}\n  · Can be made with Forbid Refine.\n{06:24}Junction Effect{06:27}\n  · Superb for raising all stats.\n  · On El-Def, adds every element.\n",
   "max": 340
  },
  {
   "id": 628,
   "ja": "ケアル・ケアルラ・ケアルガ",
-  "en": "",
+  "en": "Cure/Cura/Curaga",
   "max": 288
  },
  {
   "id": 629,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　ＨＰの回復\n{06:24}解説{06:27}\n　・ケアル、ケアルラ、ケアルガの順に回復するＨＰが大きくなる。\n　・ゾンビ状態やアンデッドモンスターが対象のときは、効果が\n　　反対になり、ダメージを与えることができる。\n　・回復魔法精製で作り出すことができる。\n{06:24}ジャンクション効果{06:27}\n　・ＨＰや体力を上げる効果が高い。",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Restores HP\n{06:24}Notes{06:27}\n  · Restores more HP in turn: Cure, Cura, Curaga.\n  · On a Zombie or an undead monster, the effect is\n    reversed, and it deals damage.\n  · Can be made with Healing Magic Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising HP and Vitality.",
   "max": 340
  },
  {
   "id": 630,
   "ja": "レイズ・アレイズ",
-  "en": "",
+  "en": "Raise/Arise",
   "max": 288
  },
  {
   "id": 631,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　戦闘不能からの回復\n{06:24}解説{06:27}\n　・レイズの回復力は最大ＨＰの１／４。\n　・アレイズの回復力は最大ＨＰと同じ。\n　・生命魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力や精神を上げる効果が高い。\n　・属性防御につけると、全属性の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Revives from KO\n{06:24}Notes{06:27}\n  · Raise restores 1/4 of max HP.\n  · Arise restores all of max HP.\n  · Can be made with Life Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n  · On El-Def, adds every element.\n",
   "max": 340
  },
  {
@@ -3800,43 +3800,43 @@
  {
   "id": 633,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「リジェネ」状態になる\n{06:24}解説{06:27}\n　・リジェネ状態の間は、時間とともにＨＰが回復してゆく。\n　・生命魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力や精神を上げる効果が高い。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Regen\"\n{06:24}Notes{06:27}\n  · In Regen, HP is restored over time.\n  · Can be made with Life Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n",
   "max": 340
  },
  {
   "id": 634,
   "ja": "エスナ",
-  "en": "",
+  "en": "Esuna",
   "max": 288
  },
  {
   "id": 635,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　ステータス異常を治す\n{06:24}解説{06:27}　・「毒」「石化」「暗闇」「沈黙」「バーサク」「睡眠」「カーズ」\n　　　　　「スロウ」「ストップ」「石化中」「混乱」「体力０」のステー\n　　　　　タス異常を治す。\n　　　　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力や精神を上げる効果が高い。\n　・ＳＴ防御につけると、「毒」「石化」「暗闇」「沈黙」「バーサク」\n　　「睡眠」「カーズ」「スロウ」「ストップ」「混乱」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Cures status ailments\n{06:24}Notes{06:27}  · Cures the status ailments Poison, Petrify,\n          Darkness, Silence, Berserk, Sleep, Curse, Slow,\n          Stop, Petrifying, Confusion and Vit 0.\n        · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n  · On ST-Def, adds Poison, Petrify, Darkness, Silence,\n    Berserk, Sleep, Curse, Slow, Stop and Confusion.\n",
   "max": 340
  },
  {
   "id": 636,
   "ja": "デスペル",
-  "en": "",
+  "en": "Dispel",
   "max": 288
  },
  {
   "id": 637,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　ステータス異常を治す\n{06:24}解説{06:27}\n　・「ヘイスト」「リジェネ」「プロテス」「シェル」「リフレク」\n　　「オーラ」「レビテト」「ダブル」「トリプル」のステータス異常\n　　を治す。\n　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力や精神を上げる効果が高い。\n　・ＳＴ防御につけると、「ドレイン」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Cures status ailments\n{06:24}Notes{06:27}\n  · Cures the status ailments Haste, Regen, Protect,\n    Shell, Reflect, Aura, Levitate, Double and\n    Triple.\n  · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n  · On ST-Def, adds \"Drain\".\n",
   "max": 340
  },
  {
   "id": 638,
   "ja": "プロテス　",
-  "en": "",
+  "en": "Protect",
   "max": 288
  },
  {
   "id": 639,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「プロテス」状態にする\n{06:24}解説{06:27}\n　・プロテス状態の間は、物理ダメージが１／２になる。\n　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力を上げる効果が高い。\n　・属性防御につけると、全属性の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Protect\"\n{06:24}Notes{06:27}\n  · In Protect, physical damage is halved.\n  · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality.\n  · On El-Def, adds every element.\n",
   "max": 340
  },
  {
@@ -3848,7 +3848,7 @@
  {
   "id": 641,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「シェル」状態にする\n{06:24}解説{06:27}\n　・シェル状態の間は、魔法ダメージが１／２になる。\n　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・精神を上げる効果が高い。\n　・属性防御につけると、全属性の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Shell\"\n{06:24}Notes{06:27}\n  · In Shell, magic damage is halved.\n  · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Spirit.\n  · On El-Def, adds every element.\n",
   "max": 340
  },
  {
@@ -3860,7 +3860,7 @@
  {
   "id": 643,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「リフレク」状態にする\n{06:24}解説{06:27}\n　・リフレク状態の間は、対象が単体の魔法をはね返せる。\n　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・精神を上げる効果が高い。\n　・ＳＴ防御につけると、「毒」「石化」「暗闇」「沈黙」「バーサク」\n　　「睡眠」「スロウ」「ストップ」「混乱」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Reflect\"\n{06:24}Notes{06:27}\n  · In Reflect, single-target magic bounces off.\n  · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Spirit.\n  · On ST-Def, adds Poison, Petrify, Darkness, Silence,\n    Berserk, Sleep, Slow, Stop and Confusion.\n",
   "max": 340
  },
  {
@@ -3872,7 +3872,7 @@
  {
   "id": 645,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「オーラ」状態にする\n{06:24}解説{06:27}\n　・オーラ状態の間は、特殊技が発動しやすくなる。\n　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力を上げる効果が高い。\n　・ＳＴ防御につけると、「カーズ」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Aura\"\n{06:24}Notes{06:27}\n  · In Aura, special moves trigger more easily.\n  · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength.\n  · On ST-Def, adds \"Curse\".\n",
   "max": 340
  },
  {
@@ -3884,7 +3884,7 @@
  {
   "id": 647,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「ダブル」状態にする\n{06:24}解説{06:27}\n　・ダブル状態の間は、選んだ魔法を２回連続で使用する\n　　ことができる。\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力を上げる効果が高い。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Double\"\n{06:24}Notes{06:27}\n  · In Double, the chosen magic is cast 2 times\n    in a row.\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength.\n",
   "max": 340
  },
  {
@@ -3896,7 +3896,7 @@
  {
   "id": 649,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「トリプル」状態にする\n{06:24}解説{06:27}\n　・トリプル状態の間は、選んだ魔法を３回連続で使用する\n　　ことができる。\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力、早さ、命中、回避を上げる効果が高い。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Triple\"\n{06:24}Notes{06:27}\n  · In Triple, the chosen magic is cast 3 times\n    in a row.\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength, Speed, Hit and Evasion.\n",
   "max": 340
  },
  {
@@ -3908,7 +3908,7 @@
  {
   "id": 651,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「ヘイスト」状態にする\n{06:24}解説{06:27}\n　・ヘイスト状態の間は、行動が回ってくるまでの時間が\n　　みじかくなる。\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・早さを上げる効果が高い。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Haste\"\n{06:24}Notes{06:27}\n  · In Haste, the wait until the next turn\n    gets shorter.\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Speed.\n",
   "max": 340
  },
  {
@@ -3920,7 +3920,7 @@
  {
   "id": 653,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「スロウ」状態にする\n{06:24}解説{06:27}\n　・スロウ状態の間は、行動が回ってくるまでの時間が長くなる。\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・早さを上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「スロウ」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Slow\"\n{06:24}Notes{06:27}\n  · In Slow, the wait until the next turn gets longer.\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Speed.\n  · On ST-Atk or ST-Def, adds \"Slow\".\n",
   "max": 340
  },
  {
@@ -3932,103 +3932,103 @@
  {
   "id": 655,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「ストップ」状態にする\n{06:24}解説{06:27}\n　・ストップ状態の間は、行動が回ってくることもなく、全てが\n　　止まってしまう。\n　・時空魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・早さを上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「ストップ」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Stop\"\n{06:24}Notes{06:27}\n  · In Stop, no turn comes around at all;\n    everything comes to a halt.\n  · Can be made with Time Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Speed.\n  · On ST-Atk or ST-Def, adds \"Stop\".\n",
   "max": 340
  },
  {
   "id": 656,
   "ja": "ブライン",
-  "en": "",
+  "en": "Blind",
   "max": 288
  },
  {
   "id": 657,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「暗闇」状態にする\n{06:24}解説{06:27}\n　・暗闇状態の間は、「たたかう」など物理攻撃の命中が\n　　低下する。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・魔力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「暗闇」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Darkness\"\n{06:24}Notes{06:27}\n  · In Darkness, the hit rate of physical attacks\n    like \"Attack\" drops.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Magic and Spirit.\n  · On ST-Atk or ST-Def, adds \"Darkness\".\n",
   "max": 340
  },
  {
   "id": 658,
   "ja": "コンフュ",
-  "en": "",
+  "en": "Confuse",
   "max": 288
  },
  {
   "id": 659,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「混乱」状態にする\n{06:24}解説{06:27}\n　・混乱状態の間は、コマンドをランダムに選択して味方を\n　　攻撃する。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・魔力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「混乱」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Confusion\"\n{06:24}Notes{06:27}\n  · In Confusion, commands are chosen at random,\n    and allies get attacked.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Magic and Spirit.\n  · On ST-Atk or ST-Def, adds \"Confusion\".\n",
   "max": 340
  },
  {
   "id": 660,
   "ja": "スリプル",
-  "en": "",
+  "en": "Sleep",
   "max": 288
  },
  {
   "id": 661,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「睡眠」状態にする\n{06:24}解説{06:27}\n　・睡眠状態の間は、行動が回ってこない。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・魔力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「睡眠」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Sleep\"\n{06:24}Notes{06:27}\n  · In Sleep, no turn comes around.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Magic and Spirit.\n  · On ST-Atk or ST-Def, adds \"Sleep\".\n",
   "max": 340
  },
  {
   "id": 662,
   "ja": "サイレス",
-  "en": "",
+  "en": "Silence",
   "max": 288
  },
  {
   "id": 663,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「沈黙」状態にする\n{06:24}解説{06:27}\n　・沈黙状態の間は、「まほう」「ドロー」「Ｇ．Ｆ．」といった\n　　コマンドが使用できない。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・魔力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「沈黙」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Silence\"\n{06:24}Notes{06:27}\n  · In Silence, commands like \"Magic\", \"Draw\" and\n    \"G.F.\" can't be used.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Magic and Spirit.\n  · On ST-Atk or ST-Def, adds \"Silence\".\n",
   "max": 340
  },
  {
   "id": 664,
   "ja": "ブレイク",
-  "en": "",
+  "en": "Break",
   "max": 288
  },
  {
   "id": 665,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「石化」状態にする\n{06:24}解説{06:27}\n　・石化状態の間は、行動が回ってくることもなく、戦闘不能と\n　　同じにあつかわれる。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・魔力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「石化」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Petrify\"\n{06:24}Notes{06:27}\n  · In Petrify, no turn comes around, and it's\n    treated the same as KO.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Magic and Spirit.\n  · On ST-Atk or ST-Def, adds \"Petrify\".\n",
   "max": 340
  },
  {
   "id": 666,
   "ja": "デス",
-  "en": "",
+  "en": "Death",
   "max": 288
  },
  {
   "id": 667,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「戦闘不能」状態にする\n{06:24}解説{06:27}\n　・生命魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・魔力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「即死」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"KO\"\n{06:24}Notes{06:27}\n  · Can be made with Life Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Magic and Spirit.\n  · On ST-Atk or ST-Def, adds \"Instant Death\".\n",
   "max": 340
  },
  {
   "id": 668,
   "ja": "ドレイン",
-  "en": "",
+  "en": "Drain",
   "max": 288
  },
  {
   "id": 669,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　ＨＰを吸収する\n{06:24}解説{06:27}\n　・ゾンビ状態やアンデッドモンスターを対象にすると、効果が\n　　反対になり、ダメージを受ける。　ただし、自分もアンデット\n　　の場合は、ダメージは受けない。\n　・サポート魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「吸収」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Absorbs HP\n{06:24}Notes{06:27}\n  · Used on a Zombie or an undead monster, the effect\n    is reversed and the caster takes damage. But if the\n    caster is undead too, no damage is taken.\n  · Can be made with Support Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n  · On ST-Atk or ST-Def, adds \"Absorb\".\n",
   "max": 340
  },
  {
   "id": 670,
   "ja": "ペイン",
-  "en": "",
+  "en": "Pain",
   "max": 288
  },
  {
   "id": 671,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「毒」「沈黙」「暗闇」状態にする\n{06:24}解説{06:27}\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力、魔力を上げる効果が高い。\n　・ＳＴ攻撃につけると「毒」「沈黙」「暗闇」の効果を得られる。\n　・ＳＴ防御につけると「毒」「沈黙」「暗闇」「カーズ」の効果を\n　　得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies Poison, Silence and Darkness\n{06:24}Notes{06:27}\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On ST-Atk, adds Poison, Silence and Darkness.\n  · On ST-Def, adds Poison, Silence, Darkness and\n    Curse.\n",
   "max": 340
  },
  {
@@ -4040,7 +4040,7 @@
  {
   "id": 673,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「バーサク」状態にする\n{06:24}解説{06:27}\n　・バーサク状態の間は、自動的に「たたかう」コマンドが\n　　選択され、戦い続ける。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・力、魔力を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「バーサク」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Berserk\"\n{06:24}Notes{06:27}\n  · In Berserk, the \"Attack\" command is chosen\n    automatically, and the fighting goes on and on.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Strength and Magic.\n  · On ST-Atk or ST-Def, adds \"Berserk\".\n",
   "max": 340
  },
  {
@@ -4052,31 +4052,31 @@
  {
   "id": 675,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「レビテト」状態にする\n{06:24}解説{06:27}\n　・レビテト状態の間は、地属性のダメージを受けない。\n{06:24}ジャンクション効果{06:27}\n　・体力、精神を上げる効果が高い。\n　・属性防御につけると「地」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Levitate\"\n{06:24}Notes{06:27}\n  · In Levitate, no Earth-element damage is taken.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n  · On El-Def, adds \"Earth\".\n",
   "max": 340
  },
  {
   "id": 676,
   "ja": "ゾンビー",
-  "en": "",
+  "en": "Zombie",
   "max": 288
  },
  {
   "id": 677,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　「ゾンビ」状態にする\n{06:24}解説{06:27}\n　・ゾンビ状態の間は、ポーションやケアルで回復することが\n　　できない。\n　・生命魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力、精神を上げる効果が高い。\n　・ＳＴ攻撃、ＳＴ防御につけると「ゾンビ」の効果を得られる。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Applies \"Zombie\"\n{06:24}Notes{06:27}\n  · In Zombie, Potions and Cure can't\n    restore HP.\n  · Can be made with Life Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality and Spirit.\n  · On ST-Atk or ST-Def, adds \"Zombie\".\n",
   "max": 340
  },
  {
   "id": 678,
   "ja": "メルトン",
-  "en": "",
+  "en": "Meltdown",
   "max": 288
  },
  {
   "id": 679,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　無属性のダメージに加え、\n　　　　　　　「体力０」状態にする\n{06:24}解説{06:27}\n　・体力０状態の間は、体力が０としてダメージを受ける。\n　・ＳＴ魔法精製で作り出せる。\n{06:24}ジャンクション効果{06:27}\n　・体力を上げる効果が高い。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Non-elemental damage, and\n                    applies \"Vit 0\"\n{06:24}Notes{06:27}\n  · In Vit 0, damage is taken as if Vitality were 0.\n  · Can be made with ST Refine.\n{06:24}Junction Effect{06:27}\n  · Great for raising Vitality.\n",
   "max": 340
  },
  {
@@ -4088,7 +4088,7 @@
  {
   "id": 681,
   "ja": "{06:24}対象{06:27}　　　　単体\n{06:24}効果{06:27}　　　　対象の情報を見る\n{06:24}解説{06:27}\n　・何も設定しなければ、対象は１種類につき１回だけアップ\n　　になります。\n　・いつもアップにしたい場合は、メニューのコンフィグで、\n　　{06:25}いつも{06:27}を選んで下さい。\n{06:24}ジャンクション効果{06:27}\n　・効果は低い。\n",
-  "en": "",
+  "en": "{06:24}Target{06:27}    Single\n{06:24}Effect{06:27}     Shows info on the target\n{06:24}Notes{06:27}\n  · If nothing is set, each kind of target is shown\n    up close only once.\n  · To always show it up close, choose {06:25}Always{06:27}\n    under Config in the menu.\n{06:24}Junction Effect{06:27}\n  · Its effect is low.\n",
   "max": 340
  },
  {
