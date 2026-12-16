@@ -153,8 +153,9 @@ discs, loaded at 0x8000F800) is written back in place, same size. Findings the i
   Japanese has a separator so the English fits. Root 10's refine blocks (0x5450, 0x63E3, 0x79EC,
   0x7EEF, 0x8490) are found through ten lui/addiu pairs. Root 132 is never loaded (leftover data).
 - **G.F. name field**: 12 bytes (11 characters) in the 0x44-byte G.F. record that goes into the
-  save data, so グラシャラボラス is written G-Labolas and デビルトーマス？ (root 22's unused
-  list) Dvl Thomas?; the full names appear in all other text.
+  save data. The name entry screen's defaults (menu sub-file 1) fill the same field, so there
+  グラシャラボラス is written G-Labolas, and デビルトーマス？ (root 22's unused list) Dvl Thomas?;
+  cards, refine help, field and battle text use the full names.
 - **Patches**: `tools/bps.py make_sectors` codes each sector against the same sector or against
   the sector a relocated file came from (Mode 2 EDC/ECC do not cover the header, so a moved
   sector differs only in its 4 header bytes).
