@@ -17,81 +17,81 @@
  {
   "id": 3,
   "ja": "カーウェイ大佐\n「あれが大統領官邸だ」{01}「セレモニー終了と同時に\n　魔女のパレードが始まる」{01}「そうしたらあの正門が開く」",
-  "en": ""
+  "en": "Colonel Caraway\n\"That is the Presidential Residence\"{01}\"As soon as the ceremony ends,\n the Witch's parade begins\"{01}\"Then that main gate opens\""
  },
  {
   "id": 4,
   "ja": "カーウェイ大佐\n「それまではおとなしくしていてくれ」{01}「騒ぎになればパレードは中止される。\n　それだけは避けなくてはならない」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Keep quiet until then\"{01}\"Any commotion, and the parade is canceled.\n That, above all, must be avoided\""
  },
  {
   "id": 5,
   "ja": "カーウェイ大佐\n「開門と同時に{06:25}【狙撃チーム】{06:27}は行動開始だ」{01}「観衆も警備もパレードに注目しているはずだ。\n　比較的行動しやすいと予想されるな」",
-  "en": ""
+  "en": "Colonel Caraway\n\"When the gate opens, the {06:25}[Sniper Team]{06:27} goes\"{01}\"Crowd and guards alike will be on the parade.\n It should be relatively easy to move\""
  },
  {
   "id": 6,
   "ja": "カーウェイ大佐\n「君らの持ち場はここ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Your post is here\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「ところで大佐。\n　なぜ魔女はこんなハデなパレードを\n　はじめようと思ったんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"By the way, Colonel.\n Why did the Witch decide to start\n such a flashy parade?\""
  },
  {
   "id": 8,
   "ja": "カーウェイ大佐\n「魔女が本拠地と定めた\n　{0E:20}・ガーデンへ移動するためだ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"To move to {0E:20} Garden,\n which the Witch has chosen as her base\""
  },
  {
   "id": 9,
   "ja": "（だから{0E:20}・ガーデンは\n　魔女が邪魔なのか……）",
-  "en": ""
+  "en": "(So that's why the Witch is a nuisance\n to {0E:20} Garden...)"
  },
  {
   "id": 10,
   "ja": "カーウェイ大佐\n「さ、始まった。\n　いよいよだぞ」{01}「私は邸に戻っている。\n　幸運を祈る」",
-  "en": ""
+  "en": "Colonel Caraway\n\"There, it's begun.\n This is it\"{01}\"I'll be back at my mansion.\n Good luck\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「いいのか？\n　こんなところにいて」",
-  "en": ""
+  "en": "{03:30}\n\"Is it okay?\n Being in a place like this\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「心配すんなって」",
-  "en": ""
+  "en": "Irvine\n\"Don't worry about it\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「出てきたぜ」",
-  "en": ""
+  "en": "Irvine\n\"Here she comes\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「お、おい、あの子……」",
-  "en": ""
+  "en": "Irvine\n\"H-hey, that girl...\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「{03:34}……？」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}...?\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「やばいぞまずいぞなんとかするぞ！\n　{03:34}を助けに行くだろ？」",
-  "en": ""
+  "en": "Irvine\n\"This is bad, real bad, we gotta do something!\n We're going to save {03:34}, right?\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「まだパレードが始まらない。\n　門がひらかない」",
-  "en": ""
+  "en": "{03:30}\n\"The parade hasn't started yet.\n The gate won't open\""
  },
  {
   "id": 18,
   "ja": "アーヴァイン\n「マジかよ！？」",
-  "en": ""
+  "en": "Irvine\n\"You serious!?\""
  }
 ]

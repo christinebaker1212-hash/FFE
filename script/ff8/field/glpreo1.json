@@ -22,31 +22,31 @@
  {
   "id": 4,
   "ja": "{03:34}\n「わたしだって……」",
-  "en": ""
+  "en": "{03:34}\n\"I can...\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「ＳｅｅＤじゃないけど……」",
-  "en": ""
+  "en": "{03:34}\n\"I'm not SeeD, but...\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「遊びじゃないもん……」",
-  "en": ""
+  "en": "{03:34}\n\"This isn't a game to me either...\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「地下下水道みたいだな。\n　ミッションには関係ない場所だぜ」",
-  "en": ""
+  "en": "Irvine\n\"Looks like an underground sewer.\n It's got nothing to do with the mission\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「それでも行くかい？」\nいく\nいかない",
-  "en": ""
+  "en": "Irvine\n\"Still wanna go?\"\nGo\nDon't go"
  },
  {
   "id": 9,
   "ja": "{03:34}\n「ここは関係ないわね」\n（それでもおりてみる？）\n（さきを急ぎましょ）",
-  "en": ""
+  "en": "{03:34}\n\"This has nothing to do with it\"\n(Go down anyway?)\n(Let's hurry on)"
  }
 ]
