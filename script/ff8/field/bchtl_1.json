@@ -2,206 +2,206 @@
  {
   "id": 0,
   "ja": "受付の女性\n「ようこそ\n　青きバラムホテルへ」",
-  "en": ""
+  "en": "Receptionist\n\"Welcome\n to the Blue Balamb Hotel\""
  },
  {
   "id": 1,
   "ja": "「１００ギルになりますが、\n　ご利用になりますか？」\n　はい\n　いいえ",
-  "en": ""
+  "en": "\"That will be 100 Gil.\n Will you be staying?\"\n  Yes\n  No"
  },
  {
   "id": 2,
   "ja": "受付の女性\n「でも、お金がたりない\n　みたいですけど……？」",
-  "en": ""
+  "en": "Receptionist\n\"But it seems you don't\n have enough money...?\""
  },
  {
   "id": 3,
   "ja": "ベルボーイ\n「何かございましたら\n　ご遠慮なく申しつけ下さい」",
-  "en": ""
+  "en": "Bellboy\n\"If there's anything you need,\n please don't hesitate to ask\""
  },
  {
   "id": 4,
   "ja": "「よぉ、兄ちゃん。\n　ここは、いい町だなぁ」",
-  "en": ""
+  "en": "\"Hey there, young fella.\n This is a nice town\""
  },
  {
   "id": 5,
   "ja": "「こんな町で隠居して\n　左うちわで暮らしたいもんだよ」",
-  "en": ""
+  "en": "\"I'd love to retire in a town like this\n and live a life of ease\""
  },
  {
   "id": 6,
   "ja": "「うちのうるさい女房も\n　ここに住めば、少しは\n　毒が抜けるんじゃないかな」",
-  "en": ""
+  "en": "\"If my nagging wife lived here,\n maybe she'd lose a little\n of her venom\""
  },
  {
   "id": 7,
   "ja": "受付の女性\n「こちらのお客さん\n　{0E:20}からいらしたそうよ」",
-  "en": ""
+  "en": "Receptionist\n\"This guest here\n came all the way from {0E:20}\""
  },
  {
   "id": 8,
   "ja": "「優雅な話が聞けたわ。\n　こんな田舎町と違って\n　何でも流行り物がそろうんですって」",
-  "en": ""
+  "en": "\"I got to hear such elegant stories.\n Unlike this country town, they say\n there you can find all the latest things\""
  },
  {
   "id": 9,
   "ja": "受付の女性\n「……と、ごめんなさい\n　話に夢中になってしまって」",
-  "en": ""
+  "en": "Receptionist\n\"...Oh, I'm sorry,\n I got so caught up in the conversation\""
  },
  {
   "id": 10,
   "ja": "「今度、何か買ってきてあげるよ。\n　君のこと、気に入ったからね」",
-  "en": ""
+  "en": "\"Next time, I'll bring you something.\n I've taken a liking to you\""
  },
  {
   "id": 11,
   "ja": "「ふふふ。\n　期待しないで、お待ちしております」",
-  "en": ""
+  "en": "\"Hehehe.\n I'll wait, without expectations\""
  },
  {
   "id": 12,
   "ja": "「今度は、どうぞ、奥様もご一緒に\n　いらして下さいね」",
-  "en": ""
+  "en": "\"Next time, please do bring\n your wife along, too\""
  },
  {
   "id": 13,
   "ja": "「きっと、この町のこと\n　お客様以上に、お気に召すと思いますわ」",
-  "en": ""
+  "en": "\"I'm sure she'll love this town\n even more than you do, sir\""
  },
  {
   "id": 14,
   "ja": "「そうならいいけどなぁ。\n　あいつは、浪費が生き甲斐だからなぁ……」",
-  "en": ""
+  "en": "\"Wouldn't that be nice.\n Spending money is her reason for living...\""
  },
  {
   "id": 15,
   "ja": "「そして、俺は投資が生き甲斐さ。\n　君に投資してみたいね」",
-  "en": ""
+  "en": "\"And investing is mine.\n I'd like to invest in you\""
  },
  {
   "id": 16,
   "ja": "「ああ、カードね。\n　だいたいは、ここの宿主に\n　巻き上げられちゃったんだよ」",
-  "en": ""
+  "en": "\"Ah, cards.\n The innkeeper here took\n most of mine off me\""
  },
  {
   "id": 17,
   "ja": "「あの人、良い腕してるよねぇ！」",
-  "en": ""
+  "en": "\"That guy's really got skills!\""
  },
  {
   "id": 18,
   "ja": "「ちょ、ちょっと待って、{03:30}！\n　あれ見てよ……？」",
-  "en": ""
+  "en": "\"W-wait a sec, {03:30}!\n Look at that...?\""
  },
  {
   "id": 19,
   "ja": "「ちょ、ちょっと待て待て、{03:30}！\n　あれ見てよ……？」",
-  "en": ""
+  "en": "\"W-wait, wait a sec, {03:30}!\n Look at that...?\""
  },
  {
   "id": 20,
   "ja": "三つ編みの図書委員\n「ゼルさんに、ぜひ読んで欲しかったんです\n　良かった、ここで会えて……」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"I really wanted you to read this, Zell.\n I'm so glad I found you here...\""
  },
  {
   "id": 21,
   "ja": "三つ編みの図書委員\n「ゼ……に、ぜひ……で……った……す\n　……った、こ……会……て……」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"I re...ly ...nted ...ou t... ...ad ...is, Ze...\n ...m so gl... ...und ...ou h...\""
  },
  {
   "id": 22,
   "ja": "ゼル\n「いや、あの、オレ、その～……なんだ？\n　本なんて、オレのガラじゃないし\n　結構、ジッとだまってなんかするって苦手だし……」",
-  "en": ""
+  "en": "Zell\n\"Uh, um, I, well~... what's the deal?\n Books ain't really my style,\n and I'm pretty bad at sittin' still and...\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「……、あ……、オ……、その～……な……？\n　本……、……ラじゃな……\n　……、ジッと……って……する……手だ…………」",
-  "en": ""
+  "en": "Zell\n\"..., u..., I..., well~... wh...?\n Books..., ...my sty...\n ..., sittin' st... and..., ...bad at.......\""
  },
  {
   "id": 24,
   "ja": "三つ編みの図書委員\n「くすくす……\n　わかってます、よくわかります\n　だから、この本、探したんです……」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"Giggle...\n I know, I understand completely.\n That's why I looked for this book...\""
  },
  {
   "id": 25,
   "ja": "三つ編みの図書委員\n「くすくす……\n　……か……ます、よくわ……す\n　だ……、この……、……たんです……」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"Giggle...\n ...k..., I und...stand compl...\n Th...'s why ...is... ...ked for...\""
  },
  {
   "id": 26,
   "ja": "ゼル\n「こ、こいつは！！！」",
-  "en": ""
+  "en": "Zell\n\"Th-this is!!!\""
  },
  {
   "id": 27,
   "ja": "三つ編みの図書委員\n「旅先で、その本を開くたび……\n　いえ、時々でもいい……」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"Each time you open that book while traveling...\n no, even just once in a while...\""
  },
  {
   "id": 28,
   "ja": "三つ編みの図書委員\n「旅……、そ……を……び……\n　いえ、……でも…………」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"Ea... ...me ...ou ...en th... ...k...\n no, ...ven ......\""
  },
  {
   "id": 29,
   "ja": "「私のことを、ほんの少しだけでも\n　思い出してくださったら……」",
-  "en": ""
+  "en": "\"If you would remember me,\n even just a little bit...\""
  },
  {
   "id": 30,
   "ja": "「私の……、……の……だ……でも\n　……出し……ださっ…………」",
-  "en": ""
+  "en": "\"If ...ou ...uld rem... ...e,\n ...ven ...ust a ......\""
  },
  {
   "id": 31,
   "ja": "「私はそれだけで\n　胸がいっぱいに……なります……」",
-  "en": ""
+  "en": "\"That alone would make\n my heart... so full...\""
  },
  {
   "id": 32,
   "ja": "「……それ……だ……\n　……がいっぱい………す……」",
-  "en": ""
+  "en": "\"...at al... ...ould\n ...heart... ...ll......\""
  },
  {
   "id": 33,
   "ja": "ゼル\n「……」",
-  "en": ""
+  "en": "Zell\n\"...\""
  },
  {
   "id": 34,
   "ja": "三つ編みの図書委員\n「あの、ごめんなさい！\n　勝手なこと、言いました！」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"Um, I'm sorry!\n I said something so selfish!\""
  },
  {
   "id": 35,
   "ja": "三つ編みの図書委員\n「……、ごめん……！\n　……なこと、言い……た！」",
-  "en": ""
+  "en": "Braided Library Committee Member\n\"..., I'm so...!\n ...ing so sel...ish!\""
  },
  {
   "id": 36,
   "ja": "「ケガなどしないように\n　気を付けてくださいね！」",
-  "en": ""
+  "en": "\"Please be careful\n not to get hurt!\""
  },
  {
   "id": 37,
   "ja": "「……し……うに\n　気を……だ……いね！」",
-  "en": ""
+  "en": "\"...ase ...care...\n ...t to ...hurt!\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「お、おう、{03:30}！\n　待ってたぜ！　行っこうぜ！」",
-  "en": ""
+  "en": "Zell\n\"Oh, h-hey, {03:30}!\n Been waitin' for ya! Let's go!\""
  },
  {
   "id": 39,
   "ja": "『格闘王　００３』を手にいれた！",
-  "en": ""
+  "en": "Received \"Combat King 003\"!"
  },
  {
   "id": 40,
   "ja": "（なんだ？　よく聞こえないぞ？）",
-  "en": ""
+  "en": "(What? I can't hear them well)"
  }
 ]

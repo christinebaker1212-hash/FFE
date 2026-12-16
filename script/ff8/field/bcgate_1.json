@@ -2,222 +2,222 @@
  {
   "id": 0,
   "ja": "運転手\n「くそ、このポンコツ！\n　こんなとこで立ち往生しやがって……」{01}「急ブレーキに弱いんだよ、こいつ。\n　大切に乗ってきたのになぁ」",
-  "en": ""
+  "en": "Driver\n\"Dammit, you piece of junk!\n Stalling out in a place like this...\"{01}\"Can't handle sudden braking, this thing.\n And I drove it so carefully\""
  },
  {
   "id": 1,
   "ja": "「あー、もう！\n　さっき、飛び出してきた奴のせいだ！\n　どうしてくれるんだー！」",
-  "en": ""
+  "en": "\"Argh, jeez!\n It's that guy who darted out just now!\n What're you gonna do about this!\""
  },
  {
   "id": 2,
   "ja": "運転手\n「くっそー」",
-  "en": ""
+  "en": "Driver\n\"Dammit\""
  },
  {
   "id": 3,
   "ja": "レンタカー受付\n「今はねぇ、出払っちゃっているのよ\n　ごめんなさいねぇ」",
-  "en": ""
+  "en": "Car Rental Clerk\n\"Right now they're all out,\n I'm so sorry\""
  },
  {
   "id": 4,
   "ja": "「かわりにタダで、レンタカーのお得なところと\n　注意してほしいところを教えてあげるわよ」\n聞かせてくれ\nわかっている",
-  "en": ""
+  "en": "\"Instead, I'll tell you for free about the perks\n of rental cars and what to watch out for\"\nTell me\nI know already"
  },
  {
   "id": 5,
   "ja": "「レンタカーを借りると、モンスターが\n　ウヨウヨいる街の外を自由に動けるのよ。\n　観光には、まさにピッタリ」",
-  "en": ""
+  "en": "\"Rent a car, and you can freely get around\n outside town, where monsters are swarming.\n It's just perfect for sightseeing\""
  },
  {
   "id": 6,
   "ja": "「ただし、車を動かすためには燃料が必要で\n　燃料がなくなると、当然、止まっちゃうわよ」",
-  "en": ""
+  "en": "\"But cars need fuel to run,\n and once the fuel's gone, of course they stop\""
  },
  {
   "id": 7,
   "ja": "「燃料は車を借りた時に\n　ひとつ、サービスしてるけど、なくなったら\n　アイテムショップにも売っていると思うわ」",
-  "en": ""
+  "en": "\"You get one fuel free when\n you rent a car, but if you run out,\n I think the item shop sells it too\""
  },
  {
   "id": 8,
   "ja": "「最後に、街から出たらすぐバックしちゃって\n　観光しないで帰って来ちゃったお客さんもいるから\n　操作には、じゅうぶん、気を付けてね」",
-  "en": ""
+  "en": "\"Lastly, some folks backed up right out of\n town and came back without seeing a thing,\n so be very careful with the controls\""
  },
  {
   "id": 9,
   "ja": "レンタカー受付\n「レンタカーでの旅行はどうです？\n　安全で快適ですよ」",
-  "en": ""
+  "en": "Car Rental Clerk\n\"How about a trip by rental car?\n It's safe and comfortable\""
  },
  {
   "id": 10,
   "ja": "「どの車にしますか？\n　どちらも３５００ギルになります」\n空色のバン\nクラシックカー\n……やめる",
-  "en": ""
+  "en": "\"Which car would you like?\n Either one is 3500 Gil\"\nSky-blue Van\nClassic Car\n...Cancel"
  },
  {
   "id": 11,
   "ja": "「お金が足りません……」",
-  "en": ""
+  "en": "\"You don't have enough money...\""
  },
  {
   "id": 12,
   "ja": "「お？　おまえガーデンの生徒か？\n　学園祭、準備、進んでるか？」{01}「俺も、彼女と混ぜてもらうぜ。\n　バンド演奏で乱入するから\n　そんときはヨロシクな！」",
-  "en": ""
+  "en": "\"Oh? You a Garden student?\n How's the festival prep coming?\"{01}\"Me and my girlfriend want in, too.\n We'll crash the party with a band,\n so treat us right when we do!\""
  },
  {
   "id": 13,
   "ja": "「何でもやるけど、私はバラードが\n　一番、得意かな。\n　いい子がいたら、一緒に聴きに来て」",
-  "en": ""
+  "en": "\"I'll do anything, but I guess ballads\n are what I'm best at.\n Got someone special? Come listen together\""
  },
  {
   "id": 14,
   "ja": "「ただ、メンバー集めは\n　これからなんだよな……」",
-  "en": ""
+  "en": "\"Thing is, we're only just\n starting to gather members...\""
  },
  {
   "id": 15,
   "ja": "「お、ＳｅｅＤが出るのか！？\n　なんだ、どこの戦争だ？」",
-  "en": ""
+  "en": "\"Oh, SeeD are heading out!?\n What, which war?\""
  },
  {
   "id": 16,
   "ja": "「その制服\n　カッコいいなぁ……」",
-  "en": ""
+  "en": "\"That uniform\n is so cool...\""
  },
  {
   "id": 17,
   "ja": "「そうだ、そういう衣装で\n　舞台に立とうよ！」",
-  "en": ""
+  "en": "\"I know, let's go on stage\n in outfits like that!\""
  },
  {
   "id": 18,
   "ja": "「気をつけてね。\n　バラムに、また、戻ってきてよ」",
-  "en": ""
+  "en": "\"Take care.\n Come back to Balamb again\""
  },
  {
   "id": 19,
   "ja": "整備士\n「兄ちゃん\n　整備士に興味はないかい？」{01}「俺の腕を伝える弟子が欲しくてな\n　実は、１人、目をつけていたんだが\n　逃げられちまった」{01}「人には何の才能があるかわからないぞ？\n　おまえに眠っている整備士の才能を\n　開花させてみないか？」",
-  "en": ""
+  "en": "Mechanic\n\"Young fella,\n ever thought about being a mechanic?\"{01}\"I want an apprentice to pass my skills on to.\n Truth is, I had my eye on one,\n but he got away\"{01}\"You never know what talents you have, see?\n Want to try making the mechanic's talent\n sleeping in you blossom?\""
  },
  {
   "id": 20,
   "ja": "整備士\n「弟子は１人出来たが\n　２人目は、いつでも募集中だ」{01}「才能を見つけてみないか？」",
-  "en": ""
+  "en": "Mechanic\n\"I've got one apprentice now,\n but I'm always looking for a second\"{01}\"Wanna discover your talent?\""
  },
  {
   "id": 21,
   "ja": "新弟子\n「師匠がベタぼめしているゼルって人\n　俺は、まだ、会ったことないんだ」{01}「いったい、どんな凄い人なんだろう……？」",
-  "en": ""
+  "en": "New Apprentice\n\"This Zell guy my master praises to the skies,\n I've never met him yet\"{01}\"Just how amazing could he be...?\""
  },
  {
   "id": 22,
   "ja": "整備士\n「くそ！　失敗した！」",
-  "en": ""
+  "en": "Mechanic\n\"Dammit! Messed up!\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「おいおい、大丈夫か？」",
-  "en": ""
+  "en": "Zell\n\"Hey, hey, you OK?\""
  },
  {
   "id": 24,
   "ja": "整備士\n「おお！　ゼルじゃないか！\n　いい所に来たな！」{01}「ここのところのコレを\n　外してくれないか？\n　どうも、うまくいかん」",
-  "en": ""
+  "en": "Mechanic\n\"Oh! If it isn't Zell!\n You came at a good time!\"{01}\"Could you get this thing\n off right here for me?\n It just won't come\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「オッケー！　簡単だぜ！」",
-  "en": ""
+  "en": "Zell\n\"OK! Piece of cake!\""
  },
  {
   "id": 26,
   "ja": "ゼル\n「ほらよっと」",
-  "en": ""
+  "en": "Zell\n\"There ya go\""
  },
  {
   "id": 27,
   "ja": "整備士\n「ああ～、おまえが\n　俺の弟子になってくれたらなぁ」{01}「冗談抜きで\n　このごろ、そう思うよ」",
-  "en": ""
+  "en": "Mechanic\n\"Ahh~, if only you'd\n become my apprentice\"{01}\"No joke,\n I've been thinking that lately\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「へへへ……\n　いっつも、そう言うよなぁ」",
-  "en": ""
+  "en": "Zell\n\"Hehehe...\n You always say that\""
  },
  {
   "id": 29,
   "ja": "「けど、悪ぃな\n　オレは、この拳で生きてくつもりさ\n　止めてくれんなよ？」",
-  "en": ""
+  "en": "\"But sorry,\n I'm gonna make my living with these fists.\n Don't try to stop me, OK?\""
  },
  {
   "id": 30,
   "ja": "整備士\n「ディンのおかみさんも\n　おまえの将来を心配してると\n　思うけどな」{01}「まぁ、おまえだから\n　本当に世界の格闘家になるかもな」",
-  "en": ""
+  "en": "Mechanic\n\"I bet the missus at the Din place\n worries about your future\n too, though\"{01}\"Well, knowing you, you might really\n become a world-class fighter\""
  },
  {
   "id": 31,
   "ja": "整備士\n「お、ゼル。　久しぶりだなぁ\n　このごろ顔を見せなかったじゃないか」{01}「おまえを待っているうちに\n　俺んとこにも新弟子が入ったぞ」",
-  "en": ""
+  "en": "Mechanic\n\"Oh, Zell. Long time no see.\n You haven't shown your face lately\"{01}\"While I was waiting for you,\n I got a new apprentice\""
  },
  {
   "id": 32,
   "ja": "新弟子\n「あ！\n　ゼル先輩！」",
-  "en": ""
+  "en": "New Apprentice\n\"Ah!\n Mr. Zell!\""
  },
  {
   "id": 33,
   "ja": "新弟子\n「お噂はかねがね聞いています！\n　よろしくお願いします！」",
-  "en": ""
+  "en": "New Apprentice\n\"I've heard all the stories about you!\n Pleased to meet you!\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「お、おい\n　何の噂だよ？」",
-  "en": ""
+  "en": "Zell\n\"H-hey,\n what stories?\""
  },
  {
   "id": 35,
   "ja": "整備士\n「ははは\n　悪い噂なら、思い当たることが\n　たくさんありすぎるか？」",
-  "en": ""
+  "en": "Mechanic\n\"Hahaha.\n If it's bad stories, too many\n come to mind, eh?\""
  },
  {
   "id": 36,
   "ja": "新弟子\n「いや～、ゼル先輩の伝説には\n　頭が下がりますですよ」",
-  "en": ""
+  "en": "New Apprentice\n\"Oh, Mr. Zell's legends\n have me bowing my head in respect\""
  },
  {
   "id": 37,
   "ja": "キスティス\n「どんな伝説があるの？」",
-  "en": ""
+  "en": "Quistis\n\"What kind of legends?\""
  },
  {
   "id": 38,
   "ja": "{03:34}\n「ゼルって、なんか有名なのね。\n　その伝説のこと、聞きたいな」",
-  "en": ""
+  "en": "{03:34}\n\"So Zell's sort of famous.\n I'd like to hear these legends\""
  },
  {
   "id": 39,
   "ja": "セルフィ\n「なになに～？\n　どんな面白いこと、やらかしてるの？」",
-  "en": ""
+  "en": "Selphie\n\"What, what~?\n What funny stuff have you pulled?\""
  },
  {
   "id": 40,
   "ja": "アーヴァイン\n「へぇ～\n　僕の伝説とどっちが凄いか\n　教えてみてよ～」",
-  "en": ""
+  "en": "Irvine\n\"Ohh~,\n tell me whose legend's more amazing,\n his or mine~\""
  },
  {
   "id": 41,
   "ja": "新弟子\n「一番有名なのは、やっぱり\n　熱血けんすい伝説でしょうかね～」",
-  "en": ""
+  "en": "New Apprentice\n\"The most famous has gotta be\n the Legend of the Hot-Blooded Pull-Ups~\""
  },
  {
   "id": 42,
   "ja": "「あの看板によじ登って\n　けんすい１００回をやり遂げたのは\n　ゼル先輩だけですよ～」",
-  "en": ""
+  "en": "\"Mr. Zell's the only one who's ever climbed\n that sign and done\n 100 pull-ups on it~\""
  },
  {
   "id": 43,
   "ja": "ゼル\n「まぁーなー。\n　身体の鍛え方が違うからな」",
-  "en": ""
+  "en": "Zell\n\"Weeell, yeah.\n I train my body different, y'know\""
  },
  {
   "id": 44,
@@ -227,137 +227,137 @@
  {
   "id": 45,
   "ja": "アーヴァイン\n「フッ、負けたよ……\n　きみのバカさ加減には……」",
-  "en": ""
+  "en": "Irvine\n\"Heh, I lose...\n to how dumb you are...\""
  },
  {
   "id": 46,
   "ja": "キスティス\n「……わかっていたわ。\n　わかっていたんだけど……」",
-  "en": ""
+  "en": "Quistis\n\"...I knew it.\n I knew it, but...\""
  },
  {
   "id": 47,
   "ja": "{03:34}\n「……{09:58}ゼルらしいわね」",
-  "en": ""
+  "en": "{03:34}\n\"...{09:58}That's so Zell\""
  },
  {
   "id": 48,
   "ja": "セルフィ\n「えーと……」",
-  "en": ""
+  "en": "Selphie\n\"Ummm...\""
  },
  {
   "id": 49,
   "ja": "「あたし、キミのこと\n　やっぱりわかんないや！」",
-  "en": ""
+  "en": "\"I really just\n don't get you!\""
  },
  {
   "id": 50,
   "ja": "新弟子\n「この街で知らない人はいない\n　偉大なる伝説ですよ～」",
-  "en": ""
+  "en": "New Apprentice\n\"It's a great legend that\n everyone in this town knows~\""
  },
  {
   "id": 51,
   "ja": "整備士\n「うーん……\n　おまえみたいな奴は\n　なかなかいないよなぁ」",
-  "en": ""
+  "en": "Mechanic\n\"Hmm...\n You don't find guys like you\n very often\""
  },
  {
   "id": 52,
   "ja": "「一時はどうなることかと思ったけれど\n　街に帰ってこれて良かったさ」",
-  "en": ""
+  "en": "\"For a while there I wondered what'd happen,\n but I'm glad I could get back to town\""
  },
  {
   "id": 53,
   "ja": "「ガーデンが飛び立ったと思ったら\n　次はガルバディアが攻めてきて」",
-  "en": ""
+  "en": "\"No sooner did Garden fly off\n than Galbadia came attacking\""
  },
  {
   "id": 54,
   "ja": "「次はなんだ？\n　魔女かモンスターか天変地異か？」",
-  "en": ""
+  "en": "\"What's next?\n A witch, monsters, or a natural disaster?\""
  },
  {
   "id": 55,
   "ja": "新弟子\n「親方のカタキ、{0E:20}のやつらは\n　{0E:20}ガーデンで逃げ出しましたよ！」",
-  "en": ""
+  "en": "New Apprentice\n\"The {0E:20} guys, the Boss's sworn foes,\n ran off in {0E:20} Garden!\""
  },
  {
   "id": 56,
   "ja": "「兄貴とみなさまのおかげです！\n　親方も、草葉のかげで喜んでいるに\n　違いありません」",
-  "en": ""
+  "en": "\"Thanks to you, big bro, and everyone!\n The Boss must be rejoicing\n in his grave, I'm sure\""
  },
  {
   "id": 57,
   "ja": "整備士\n「こら！　俺を殺す気か！？\n　まだ死んじゃいねぇぞ！」",
-  "en": ""
+  "en": "Mechanic\n\"Hey! You trying to kill me off!?\n I ain't dead yet!\""
  },
  {
   "id": 58,
   "ja": "新弟子\n「あ、親方！\n　聞こえてましたか！　失礼、失礼」",
-  "en": ""
+  "en": "New Apprentice\n\"Ah, Boss!\n You heard that! Sorry, sorry\""
  },
  {
   "id": 59,
   "ja": "新弟子\n「でもですね\n　{0E:20}の車の修理は\n　すごい勉強になりましたよ」",
-  "en": ""
+  "en": "New Apprentice\n\"But you know,\n fixing {0E:20}'s cars\n was a great learning experience\""
  },
  {
   "id": 60,
   "ja": "「僕の将来に明るい光が\n　見えてきましたよ」",
-  "en": ""
+  "en": "\"I can see a bright light\n in my future now\""
  },
  {
   "id": 61,
   "ja": "「ねぇ、ゼル。\n　あなた、三つ編みの女の子、知ってる？」",
-  "en": ""
+  "en": "\"Say, Zell.\n Do you know a girl with a braid?\""
  },
  {
   "id": 62,
   "ja": "「あの子、あなたの家の場所を尋ねて来たわよ\n　なんか用事でもあるんじゃないの？」",
-  "en": ""
+  "en": "\"She came asking where your house is.\n Doesn't she have some business with you?\""
  },
  {
   "id": 63,
   "ja": "「カードやろう」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Let's play cards\"\nYes\nNo"
  },
  {
   "id": 64,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 65,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 66,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 67,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 68,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 69,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 70,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 71,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 72,
