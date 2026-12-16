@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「宇宙にいると暇なのよね。\n　カードゲームでもする？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"It's so boring out in space.\n Wanna play some cards?\"\nYes\nNo"
  },
  {
   "id": 4,
@@ -112,42 +112,42 @@
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Balamb's\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Galbadia's\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Trabia's\""
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Centra's\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Dollet's\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and F.H.'s\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Space's\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことエスタのルールをまぜて\n　ゲームをろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's plya a game mixing\n the rules here and Esta's\""
  },
  {
   "id": 30,
@@ -237,356 +237,356 @@
  {
   "id": 47,
   "ja": "管制官Ａ\n「カプセルが接近しています。\n　回収しますか？」",
-  "en": ""
+  "en": "Controller A\n\"A capsule is approaching.\n Shall we recover it?\""
  },
  {
   "id": 48,
   "ja": "宇宙服の男\n「しないわけにはいかねえだろ？」",
-  "en": ""
+  "en": "Man in Spacesuit\n\"Can't exactly not, can we?\""
  },
  {
   "id": 49,
   "ja": "管制官Ａ\n「そりゃそうですね」",
-  "en": ""
+  "en": "Controller A\n\"I suppose not\""
  },
  {
   "id": 50,
   "ja": "宇宙服の男\n「な～んか、面倒なこと\n　おこらなきゃいいけどな」",
-  "en": ""
+  "en": "Man in Spacesuit\n\"Sure hope nothin'\n troublesome happens, though\""
  },
  {
   "id": 51,
   "ja": "管制官Ｂ\n「兵を配置しますか？」",
-  "en": ""
+  "en": "Controller B\n\"Shall we deploy troops?\""
  },
  {
   "id": 52,
   "ja": "宇宙服の男\n「……オレのカンじゃあ、いらねえな」",
-  "en": ""
+  "en": "Man in Spacesuit\n\"...My gut says we don't need 'em\""
  },
  {
   "id": 53,
   "ja": "管制官Ａ\n「それじゃあ、配置しましょう」",
-  "en": ""
+  "en": "Controller A\n\"Then let's deploy them\""
  },
  {
   "id": 54,
   "ja": "管制官Ａ\n「カプセル回収班、回収プロセスをスタートせよ。\n　警備班、非常事態に備えて待機せよ」",
-  "en": ""
+  "en": "Controller A\n\"Capsule recovery team, begin recovery.\n Security team, stand by for emergencies\""
  },
  {
   "id": 55,
   "ja": "宇宙服の男\n「おまえら、普通そういうことするか？　\n　オレを誰だと思ってるんだあ？」",
-  "en": ""
+  "en": "Man in Spacesuit\n\"Do you guys normally do stuff like that?  \n Who do you think I am, huh?\""
  },
  {
   "id": 56,
   "ja": "宇宙服の男\n「んじゃ、オレはアデル見てくっから\n　後は頼んだぜ」",
-  "en": ""
+  "en": "Man in Spacesuit\n\"Well, I'm gonna go check on Adel,\n so I'll leave the rest to you\""
  },
  {
   "id": 57,
   "ja": "管制官Ａ\n「了解」",
-  "en": ""
+  "en": "Controller A\n\"Roger\""
  },
  {
   "id": 58,
   "ja": "管制官Ｂ\n「了解！」",
-  "en": ""
+  "en": "Controller B\n\"Roger!\""
  },
  {
   "id": 59,
   "ja": "キスティス\n「すごい！　こんなに月の近くに！」",
-  "en": ""
+  "en": "Quistis\n\"Amazing!  So close to the moon!\""
  },
  {
   "id": 60,
   "ja": "アーヴァイン\n「月だよ……{03:30}。\n　こりゃすごいながめだぜ～」",
-  "en": ""
+  "en": "Irvine\n\"It's the moon... {03:30}.\n Now that's a view~\""
  },
  {
   "id": 61,
   "ja": "セルフィ\n「すっご～い！\n　月がこんなに大きい～！」",
-  "en": ""
+  "en": "Selphie\n\"Sooo cool~!\n The moon's so big~!\""
  },
  {
   "id": 62,
   "ja": "管制官\n「そんなに驚いてばかりもいられないんだ。\n　そこのモニターを見てみろよ」",
-  "en": ""
+  "en": "Controller\n\"You can't just stand there gawking.\n Take a look at that monitor\""
  },
  {
   "id": 63,
   "ja": "アーヴァイン\n「どれどれ」",
-  "en": ""
+  "en": "Irvine\n\"Let's see\""
  },
  {
   "id": 64,
   "ja": "セルフィ\n「ん～、どれ？」",
-  "en": ""
+  "en": "Selphie\n\"Hmm~, which one?\""
  },
  {
   "id": 65,
   "ja": "キスティス\n「このモニター？」",
-  "en": ""
+  "en": "Quistis\n\"This monitor?\""
  },
  {
   "id": 66,
   "ja": "（なんだこれは！？）",
-  "en": ""
+  "en": "(What is this!?)"
  },
  {
   "id": 67,
   "ja": "キスティス\n「モンスター……」",
-  "en": ""
+  "en": "Quistis\n\"Monsters...\""
  },
  {
   "id": 68,
   "ja": "アーヴァイン\n「モンスターがうようよだ。\n　こりゃ、マズイんじゃないの～？」",
-  "en": ""
+  "en": "Irvine\n\"It's crawlin' with monsters.\n This is bad news, isn't it~?\""
  },
  {
   "id": 69,
   "ja": "セルフィ\n「すっごい……\n　全部モンスター？」",
-  "en": ""
+  "en": "Selphie\n\"Whoa...\n Are those all monsters?\""
  },
  {
   "id": 70,
   "ja": "管制官\n「月はモンスターの世界だ。\n　そりゃ習ったことあるだろ？」{01}「そのモンスターたちが\n　月の一点に集まってきてるんだ」",
-  "en": ""
+  "en": "Controller\n\"The moon is a world of monsters.\n You learned that in school, didn't you?\"{01}\"Those monsters are gathering\n at one point on the moon\""
  },
  {
   "id": 71,
   "ja": "管制官\n「月の涙が始まるんだ……。\n　歴史は……繰り返される」",
-  "en": ""
+  "en": "Controller\n\"The Lunar Tears are beginning...\n History... repeats itself\""
  },
  {
   "id": 72,
   "ja": "管制官\n「月と星の重力バランスが微妙な位置にある時\n　月のモンスターの群れが異常な行動をおこす」{01}「たとえると海の潮の満ち引きに似ているな。\n　潮か、モンスターかの違いはあるが\n　どちらも月と星が影響をあたえあった結果だ」",
-  "en": ""
+  "en": "Controller\n\"When moon and planet gravity sit just so,\n the moon's monster herds act abnormally\"{01}\"It's like the ebb and flow of the tide.\n Tides or monsters, the difference aside,\n both come from moon and planet's mutual pull\""
  },
  {
   "id": 73,
   "ja": "管制官\n「月の表面上のモンスターがあふれ出して\n　ついには地表にこぼれ落ちる」{01}「そんな現象をたとえて\n　我々は月の涙とよんでいる」",
-  "en": ""
+  "en": "Controller\n\"The monsters on the moon's surface overflow,\n and finally spill down to the planet's surface\"{01}\"That phenomenon is what\n we call the Lunar Tears\""
  },
  {
   "id": 74,
   "ja": "オペレーター\n「月の涙は何十年という周期で起こるの」{01}「{0E:26}地方の大クレーターは\n　知ってるでしょ？」{01}「あれは１００年以上も前に起こった\n　月の涙の傷あとよ」{01}「あれで{0E:26}の都市は滅んだと\n　いわれているの」",
-  "en": ""
+  "en": "Operator\n\"Lunar Tears come in cycles of decades\"{01}\"You know the great crater\n in the {0E:26} region, right?\"{01}\"That's the scar from the Lunar Tears\n that happened over 100 years ago\"{01}\"They say that's what destroyed\n the cities of {0E:26}\""
  },
  {
   "id": 75,
   "ja": "オペレーター\n「封印が解除されたら\n　アデルが復活してしまう」",
-  "en": ""
+  "en": "Operator\n\"If the seal is released,\n Adel will revive\""
  },
  {
   "id": 76,
   "ja": "ピエット\n「月の表面を見てみろ」",
-  "en": ""
+  "en": "Piet\n\"Take a look at the moon's surface\""
  },
  {
   "id": 77,
   "ja": "ピエット\n「エルオーネのところにはいったか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Piet\n\"Have you been to see Ellone?\"\nYes\nNo"
  },
  {
   "id": 78,
   "ja": "ピエット\n「この部屋を出た廊下の階段を\n　あがれば、その先がエルオーネの部屋だ」{01}「許可はでている。\n　いってきてもいいぞ」",
-  "en": ""
+  "en": "Piet\n\"Go out of this room and up the stairs\n in the hall, and past that is Ellone's room\"{01}\"Permission's been given.\n You can go ahead\""
  },
  {
   "id": 79,
   "ja": "ピエット\n「{03:34}とエルオーネを面会させるんじゃ\n　なかったのかい？」",
-  "en": ""
+  "en": "Piet\n\"Weren't you going to have\n {03:34} meet Ellone?\""
  },
  {
   "id": 80,
   "ja": "エルオーネ\n「地上にいるとあんなにちっぽけな月でも\n　本当はこんなに大きいんだね」",
-  "en": ""
+  "en": "Ellone\n\"The moon looks so tiny from the ground,\n but it's really this big, huh\""
  },
  {
   "id": 81,
   "ja": "エルオーネ\n「さ、{03:34}のところに行きましょう。\n　それが目的だったんでしょ？{03:30}」",
-  "en": ""
+  "en": "Ellone\n\"Now, let's go to {03:34}.\n That's why you came, isn't it?{03:30}\""
  },
  {
   "id": 82,
   "ja": "エルオーネ\n「{03:34}\n　どうしたのかしら？」",
-  "en": ""
+  "en": "Ellone\n\"{03:34}...\n what's wrong with her?\""
  },
  {
   "id": 83,
   "ja": "キスティス\n「{03:30}……{03:34}が！」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}... {03:34}'s...!\""
  },
  {
   "id": 84,
   "ja": "アーヴァイン\n「{03:30}……{03:34}が！」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}... {03:34}'s...!\""
  },
  {
   "id": 85,
   "ja": "セルフィ\n「{03:30}……{03:34}が！」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}... {03:34}'s...!\""
  },
  {
   "id": 86,
   "ja": "管制官\n「やめろ！」",
-  "en": ""
+  "en": "Controller\n\"Stop!\""
  },
  {
   "id": 87,
   "ja": "エルオーネ\n「やめて！」",
-  "en": ""
+  "en": "Ellone\n\"Stop!\""
  },
  {
   "id": 88,
   "ja": "（……{03:34}？）",
-  "en": ""
+  "en": "(...{03:34}?)"
  },
  {
   "id": 89,
   "ja": "ピエット\n「それはアデル・セメタリーの\n　封印解除装置なんだ」",
-  "en": ""
+  "en": "Piet\n\"That's the seal release device\n for the Adel Cemetery\""
  },
  {
   "id": 90,
   "ja": "アデル・セメタリー封印ＬＶ１解除",
-  "en": ""
+  "en": "Adel Cemetery Seal LV1 Release"
  },
  {
   "id": 91,
   "ja": "封印ＬＶ１ハ解除サレマシタ",
-  "en": ""
+  "en": "SEAL LV1 HAS BEEN RELEASED"
  },
  {
   "id": 92,
   "ja": "管制官\n「知り合いだろ？　ヤメさせろ！」",
-  "en": ""
+  "en": "Controller\n\"She's your friend, right?  Make her stop!\""
  },
  {
   "id": 93,
   "ja": "ピエット\n「封印ＬＶは２までしかないんだ！」",
-  "en": ""
+  "en": "Piet\n\"There are only 2 seal LVs!\""
  },
  {
   "id": 94,
   "ja": "アーヴァイン\n「なぁ見ろよ！\n　月が大変なことになってるぜ」",
-  "en": ""
+  "en": "Irvine\n\"Hey, look!\n Something crazy's happening to the moon\""
  },
  {
   "id": 95,
   "ja": "セルフィ\n「見て見て！\n　月がすごいことになってるよ」",
-  "en": ""
+  "en": "Selphie\n\"Look, look!\n The moon's goin' wild\""
  },
  {
   "id": 96,
   "ja": "キスティス\n「見て{03:30}\n　月の表面が変化している！",
-  "en": ""
+  "en": "Quistis\n\"Look, {03:30}\n The moon's surface is changing!"
  },
  {
   "id": 97,
   "ja": "{03:30}\n「モンスターがあふれだしそうだ」",
-  "en": ""
+  "en": "{03:30}\n\"Looks like monsters are about to overflow\""
  },
  {
   "id": 98,
   "ja": "ピエット\n「とうとう始まるのか\n　月の涙が……」",
-  "en": ""
+  "en": "Piet\n\"So it's finally beginning...\n the Lunar Tears...\""
  },
  {
   "id": 99,
   "ja": "{03:30}\n「月の涙……」",
-  "en": ""
+  "en": "{03:30}\n\"The Lunar Tears...\""
  },
  {
   "id": 100,
   "ja": "ピエット\n「それなら、なおさらあの女を\n　止めないと」",
-  "en": ""
+  "en": "Piet\n\"Then all the more reason\n to stop that woman\""
  },
  {
   "id": 101,
   "ja": "ピエット\n「あの女の目的がアデルの封印解除なら\n　宇宙に出て行くつもりだぞ！」{01}「封印ＬＶ２の解除装置は\n　アデル・セメタリーそのものにあるんだ」",
-  "en": ""
+  "en": "Piet\n\"If that woman's goal is to unseal Adel,\n she means to go out into space!\"{01}\"The release device for seal LV2\n is on the Adel Cemetery itself\""
  },
  {
   "id": 102,
   "ja": "ピエット\n「だめだ！\n　アデル・セメタリーの封印が解かれる」",
-  "en": ""
+  "en": "Piet\n\"No!\n The Adel Cemetery's seal is coming undone\""
  },
  {
   "id": 103,
   "ja": "エルオーネ\n「危険よ！　月の涙がせまってきているわ。\n　このままだと{03:34}がモンスターの\n　滝に飲み込まれる！」",
-  "en": ""
+  "en": "Ellone\n\"Danger!  The Lunar Tears are closing in.\n At this rate {03:34}'ll be swallowed\n by a waterfall of monsters!\""
  },
  {
   "id": 104,
   "ja": "アーヴァイン\n「{03:34}、どうしちゃったんだよ～」",
-  "en": ""
+  "en": "Irvine\n\"{03:34}, what's gotten into you~\""
  },
  {
   "id": 105,
   "ja": "セルフィ\n「あたしの知ってる{03:34}じゃない！」",
-  "en": ""
+  "en": "Selphie\n\"That's not the {03:34} I know!\""
  },
  {
   "id": 106,
   "ja": "キスティス\n「{03:34}、やめて」",
-  "en": ""
+  "en": "Quistis\n\"{03:34}, stop\""
  },
  {
   "id": 107,
   "ja": "{03:30}\n「{03:34}ーー！」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}--!\""
  },
  {
   "id": 108,
   "ja": "ピエット\n「さ、脱出だ。\n　このままだとここも危ない。\n　私についてきて」",
-  "en": ""
+  "en": "Piet\n\"Now, we escape.\n At this rate it's dangerous here too.\n Follow me\""
  },
  {
   "id": 109,
   "ja": "アーヴァイン\n「ちっくしょう！！\n　どうしょうもないのかよ！{03:34}！」",
-  "en": ""
+  "en": "Irvine\n\"Dammit!!\n Is there nothin' we can do!?  {03:34}!\""
  },
  {
   "id": 110,
   "ja": "セルフィ\n「だっしゅつって言っても{03:34}が……\n　う～ん　もう！\n　どうしたらいいの？！」",
-  "en": ""
+  "en": "Selphie\n\"Escape, but {03:34}...\n Ugh, jeez!\n What're we s'posed to do?!\""
  },
  {
   "id": 111,
   "ja": "キスティス\n「そんな事いったって{03:34}が！\n　いったいどうしたら……」",
-  "en": ""
+  "en": "Quistis\n\"Even if you say that, {03:34}...!\n What on earth can we...\""
  },
  {
   "id": 112,
   "ja": "エルオーネ\n「{03:30}が守るのは私じゃない。\n　あなたの頭の中は{03:34}でいっぱい」",
-  "en": ""
+  "en": "Ellone\n\"It's not me you're protecting, {03:30}.\n Your head is full of {03:34}\""
  },
  {
   "id": 113,
   "ja": "エルオーネ\n「{03:34}の頭の中はあなたでいっぱい。\n　あなたを呼び続けている」",
-  "en": ""
+  "en": "Ellone\n\"{03:34}'s head is full of you.\n She keeps calling for you\""
  },
  {
   "id": 114,
   "ja": "{03:30}\n「俺を……たのむ、俺を{03:34}の中に」",
-  "en": ""
+  "en": "{03:30}\n\"Me... please, send me into {03:34}\""
  },
  {
   "id": 115,
   "ja": "エルオーネ\n「あなたをきちんと送れるかどうか……」",
-  "en": ""
+  "en": "Ellone\n\"Whether I can send you properly...\""
  },
  {
   "id": 116,
   "ja": "エルオーネ\n「自信がないの！」",
-  "en": ""
+  "en": "Ellone\n\"I'm not sure I can!\""
  },
  {
   "id": 117,
   "ja": "ピエット\n「次～！　早く！　急いで！」",
-  "en": ""
+  "en": "Piet\n\"Next~!  Quick!  Hurry!\""
  }
 ]
