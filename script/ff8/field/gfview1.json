@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「勝負か客か？」\n（……客だ）\n（わかってるだろ？　勝負だ）\n（……なんでもない）",
-  "en": "\"A match or a customer?\"\n(...Customer)\n(You know already, right?  A match)\n(...Nothing)"
+  "en": "\"Here to play or to buy?\"\n(...To buy)\n(You know already, right?  To play)\n(...Nothing)"
  },
  {
   "id": 3,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "ラグナ\n「隊長と副隊長に報告に戻る」",
-  "en": "Laguna\n\"Back to report to Captain and Vice Captain.\""
+  "en": "Laguna\n\"Reporting back to Captain and Vice Captain.\""
  },
  {
   "id": 12,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ラグナ\n「最初のパトロールの帰り道は\n　こっちと決めてるんだよな、オレは」",
-  "en": "Laguna\n\"I've decided my way home from\n the first patrol is this way, see.\""
+  "en": "Laguna\n\"On my way back from the first patrol,\n I always come this way, see.\""
  },
  {
   "id": 19,

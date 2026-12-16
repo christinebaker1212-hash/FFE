@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「見てくださいな、このタルの中の花\n　私が育ててつみ取ったの」",
-  "en": "\"Take a look, the flowers in this barrel,\n I grew and picked them myself.\""
+  "en": "\"Take a look at the flowers in this barrel.\n I grew and picked them myself.\""
  },
  {
   "id": 2,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「はじめは良かったものの\n　結果的に、最悪な事件を起こしてくれてね」",
-  "en": "\"It was fine at first,\n but in the end he caused the worst incident.\""
+  "en": "\"It was fine at first,\n but in the end, he caused a terrible incident.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「私にとっては、よそ者だろうが\n　カードができればいいんだがね？」\nはい\nいいえ",
-  "en": "\"As for me, outsider or not,\n as long as you can play cards, fine?\"\nYes\nNo"
+  "en": "\"As for me, outsider or not,\n if you can play cards, that's fine. Well?\"\nYes\nNo"
  },
  {
   "id": 14,
