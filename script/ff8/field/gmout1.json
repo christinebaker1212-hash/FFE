@@ -2,51 +2,51 @@
  {
   "id": 0,
   "ja": "警備兵\n「よし、通っていいぞ」",
-  "en": ""
+  "en": "Guard\n\"All right, you may pass\""
  },
  {
   "id": 1,
   "ja": "検問\n「この先は関係者以外は立入禁止だ！\n　すみやかに立ち去るように！」",
-  "en": ""
+  "en": "Checkpoint\n\"No unauthorized personnel beyond this point!\n Leave immediately!\""
  },
  {
   "id": 2,
   "ja": "（え？　ホンマに？\n　ありがとう！）",
-  "en": ""
+  "en": "(Huh?  Fer real?\n Thank ya!)"
  },
  {
   "id": 3,
   "ja": "検問\n「こらこら！\n　ここは子供の来るところじゃない！」",
-  "en": ""
+  "en": "Checkpoint\n\"Hey, hey!\n This is no place for kids!\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「だめ～？」",
-  "en": ""
+  "en": "Selphie\n\"No good~?\""
  },
  {
   "id": 5,
   "ja": "検問\n「ダメダメ！\n　そんな甘えた声だしてもダメ！\n　俺は大人の女性が好きなの！」",
-  "en": ""
+  "en": "Checkpoint\n\"No, no!\n Even in that sweet little voice, no!\n I like grown-up women!\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「ふ～んだ！」",
-  "en": ""
+  "en": "Selphie\n\"Hmph!\""
  },
  {
   "id": 7,
   "ja": "警備兵\n「こらこらこら！\n　ここは観光地じゃないぞ！\n　さっさと出ていってくれ！」",
-  "en": ""
+  "en": "Guard\n\"Hey, hey, hey!\n This ain't a tourist spot!\n Get outta here, now!\""
  },
  {
   "id": 8,
   "ja": "（……この車じゃ仕方ないな。\n　ここはおとなしく引き下がるか）",
-  "en": ""
+  "en": "(...Can't be helped with this car.\n Better back off quietly for now)"
  },
  {
   "id": 9,
   "ja": "（そら、この車やったら、\n　そう思われてもしゃあないわなぁ……）",
-  "en": ""
+  "en": "(Well, in this here car,\n can't blame 'em for thinkin' that...)"
  }
 ]

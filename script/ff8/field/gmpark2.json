@@ -2,131 +2,131 @@
  {
   "id": 0,
   "ja": "分隊長\n「おまえらを生かしておくわけには\n　いかんのだ！」{01}「このままではイデア様に\n　申し訳がたたん！」{01}「イデア様は\n　きびしいお方だからな！」",
-  "en": ""
+  "en": "Squad Leader\n\"We can't let you\n live!\"{01}\"Otherwise, I'll have no excuse\n to give Lady Edea!\"{01}\"Lady Edea is\n a strict lady!\""
  },
  {
   "id": 1,
   "ja": "分隊長\n「おい、野郎ども！\n　準備はできたか？！」",
-  "en": ""
+  "en": "Squad Leader\n\"Hey, you mugs!\n Ready?!\""
  },
  {
   "id": 2,
   "ja": "操縦士\n「アイアイサー！」",
-  "en": ""
+  "en": "Pilot\n\"Aye aye, sir!\""
  },
  {
   "id": 3,
   "ja": "砲撃手\n「アイアイサー！」",
-  "en": ""
+  "en": "Gunner\n\"Aye aye, sir!\""
  },
  {
   "id": 4,
   "ja": "分隊長\n「よし、行くぞ！」",
-  "en": ""
+  "en": "Squad Leader\n\"All right, let's go!\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「{03:30}……ガーデンのみんな……。\n　ごめんね……あたしたち、うまくやれなかった」{01}「ミサイルのターゲット、変えられなかった……。\n　みんな……終っちゃう……」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}... everyone at Garden....\n I'm sorry... we couldn't pull it off\"{01}\"We couldn't change the missiles' target....\n Everyone... it's all over...\""
  },
  {
   "id": 6,
   "ja": "（……閉じこめられてしもた？）",
-  "en": ""
+  "en": "(...We done got locked in?)"
  },
  {
   "id": 7,
   "ja": "（あとは{03:30}たち\n　なんとかしてくれるやんね）",
-  "en": ""
+  "en": "(The rest, {03:30} and them'll\n take care of somehow, right)"
  },
  {
   "id": 8,
   "ja": "（学園祭の準備、やってくれるかな～）",
-  "en": ""
+  "en": "(Will they get the Festival ready, I wonder~)"
  },
  {
   "id": 9,
   "ja": "（{03:30}やったら、期待できへんな……）",
-  "en": ""
+  "en": "(If it's {03:30}, I ain't gettin' my hopes up...)"
  },
  {
   "id": 10,
   "ja": "（あ～あ）",
-  "en": ""
+  "en": "(Ah, well)"
  },
  {
   "id": 11,
   "ja": "（全部終わってしまうんや……）",
-  "en": ""
+  "en": "(Everything's gonna be over...)"
  },
  {
   "id": 12,
   "ja": "キスティス\n「意外とあっさり来ちゃったかな」{01}「人生の終わりって\n　もっとドラマチックだと思ってたけど」",
-  "en": ""
+  "en": "Quistis\n\"It came more easily than I expected\"{01}\"I thought the end of a life\n would be more dramatic\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「……短い人生だったなあ」{01}「ここに来たときから予想はしてたけどよ……\n　でもよ……」",
-  "en": ""
+  "en": "Irvine\n\"...What a short life\"{01}\"I kinda saw it coming since we got here...\n but still...\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「死んじゃうの、いやだよ！\n　もっといろいろ楽しみたいよ！」",
-  "en": ""
+  "en": "{03:34}\n\"I don't want to die!\n I want to enjoy lots more stuff!\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「ずっとこの日のことは考えてたんだ」{01}「戦いの中で暮らすんだから\n　覚悟はできてたさ……」",
-  "en": ""
+  "en": "Zell\n\"I always thought about this day\"{01}\"Livin' in the middle of battle,\n I was ready for it...\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「でも、実際に、これがそうかと思うと……」",
-  "en": ""
+  "en": "Zell\n\"But actually thinkin' this is it...\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「クソッ！　腹が立つぜ！」",
-  "en": ""
+  "en": "Zell\n\"Dammit!  It pisses me off!\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「{03:30}……どうして私を選んだのかな？\n　こうなること予想してて、選んだのかな？」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}... why did he choose me?\n Did he choose me expecting this?\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「僕、{03:30}に信用されてなかったからな。\n　だから、こっちの班に入れられたんだろうな」",
-  "en": ""
+  "en": "Irvine\n\"{03:30} didn't trust me.\n That's why he put me in this group, I bet\""
  },
  {
   "id": 20,
   "ja": "{03:34}\n「……{03:30}、わたしのこときらいだから\n　こっちのグループに入れたのかな？」",
-  "en": ""
+  "en": "{03:34}\n\"...Did {03:30} put me in this group\n because he doesn't like me?\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「{03:30}、オレのこときらってたのかもな。\n　だからこっちのチームに入れたんだぜ」",
-  "en": ""
+  "en": "Zell\n\"{03:30} prob'ly didn't like me.\n That's why he put me on this team\""
  },
  {
   "id": 22,
   "ja": "（……みんな何ゆうてんねん）{01}（……{03:30}がみんなを選んだんは\n　信じてくれたからやねんで）",
-  "en": ""
+  "en": "(...What're y'all sayin'){01}(...{03:30} picked y'all\n 'cause he believed in you)"
  },
  {
   "id": 23,
   "ja": "（ぜったい、ぜったい、そうやわ）",
-  "en": ""
+  "en": "(Definitely, definitely, that's it)"
  },
  {
   "id": 24,
   "ja": "（あたしらやったらやれる。\n　そない考えてこのチームにしたんよ）",
-  "en": ""
+  "en": "(He figured we could do it.\n That's why he made this team)"
  },
  {
   "id": 25,
   "ja": "（そうやんね、{03:30}）",
-  "en": ""
+  "en": "(Ain't that right, {03:30})"
  }
 ]

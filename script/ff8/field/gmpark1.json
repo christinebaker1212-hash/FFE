@@ -2,66 +2,66 @@
  {
   "id": 0,
   "ja": "（なんやねん、このくっさい服。\n　もう～、かゆかゆやんか～）",
-  "en": ""
+  "en": "(What the heck, these clothes stink.\n Ugh~, it's all itchy-itchy~)"
  },
  {
   "id": 1,
   "ja": "『{0E:25}・ガーデンに引き続き\n　{0E:22}・ガーデンの攻撃を定時に行う。\n　各員、配置につけ』",
-  "en": ""
+  "en": "\"Following {0E:25} Garden,\n {0E:22} Garden will be attacked at the set time.\n All personnel, take your posts\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「定時っていつかしら？」",
-  "en": ""
+  "en": "Quistis\n\"What's the set time, I wonder?\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「定時ったってよう、\n　わからないもんなあ」",
-  "en": ""
+  "en": "Irvine\n\"Set time, they say,\n but we don't know it, huh\""
  },
  {
   "id": 4,
   "ja": "{03:34}\n「定時って何時何分何秒！？」",
-  "en": ""
+  "en": "{03:34}\n\"The set time is what hour, minute, second!?\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「そりゃ、何時だ！？」",
-  "en": ""
+  "en": "Zell\n\"So, what time is it!?\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「何時でもいいよう！」",
-  "en": ""
+  "en": "Selphie\n\"Who cares what time!\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「とにかく急いでミサイルの発射を阻止！\n　これしかないじゃない？」{01}「ドアがあったら入ってみる！\n　破壊できそうなところは破壊する！」{01}「最後にはハデ～にここを爆破して\n　メッチャクチャにしてやるんだから！」",
-  "en": ""
+  "en": "Selphie\n\"Anyway, hurry and stop the missile launch!\n That's all there is, right?\"{01}\"If there's a door, go in!\n If something looks breakable, break it!\"{01}\"And at the end we'll blow this place sky-hi~gh\n and make a total mess of it!\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「セルフィ、燃えてるわね」",
-  "en": ""
+  "en": "Quistis\n\"Selphie's fired up\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「お～、セルフィ、気に入ったぜ。\n　そ、ハデに行こうぜ」",
-  "en": ""
+  "en": "Irvine\n\"Ooh, Selphie, I like it.\n Yeah, let's go out with a bang\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「がんばろう！」",
-  "en": ""
+  "en": "{03:34}\n\"Let's do our best!\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「セルフィ、なんか過激だぜ」",
-  "en": ""
+  "en": "Zell\n\"Selphie's gettin' kinda extreme\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「では、しゅっぱ～つ！」",
-  "en": ""
+  "en": "Selphie\n\"Okay, off we go~!\""
  }
 ]

@@ -2,101 +2,101 @@
  {
   "id": 0,
   "ja": "整備兵\n「アレだ、アレ」{01}「あの２人の真ん中に１人、\n　両端に２人ついてくれ」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"That one, that one\"{01}\"One in the middle of those two,\n and 2 at the ends\""
  },
  {
   "id": 1,
   "ja": "　{05:27}を連打して\n　キャリアを押せ！",
-  "en": ""
+  "en": " Mash {05:27}\n to push the carrier!"
  },
  {
   "id": 2,
   "ja": "整備兵\n「ご苦労だったな」{01}「あとは外のコントロールパネルで、\n　座標データの確認をして終わりだ」{01}「パネルは使える状態になってるから。\n　じゃあ、たのんだぞ」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Good work\"{01}\"All that's left is checkin' the coordinate data\n at the control panel outside\"{01}\"The panel's ready to use.\n Well, I'm countin' on ya\""
  },
  {
   "id": 3,
   "ja": "整備兵\n「おい、ちょっと待て！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Hey, hold on a sec!\""
  },
  {
   "id": 4,
   "ja": "「おまえたち、たのんだぞ」",
-  "en": ""
+  "en": "\"Countin' on you guys\""
  },
  {
   "id": 5,
   "ja": "（おおっ！　コントロールパネル！？\n　なんか核心にせまった感じや～）",
-  "en": ""
+  "en": "(Ooh!  A control panel!?\n Feels like we're gettin' to the heart of it~)"
  },
  {
   "id": 6,
   "ja": "整備兵\n「もうそろそろ最後のランチャーが\n　ここに到着するはずなんだが……」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"The last launcher oughta be\n arriving here pretty soon...\""
  },
  {
   "id": 7,
   "ja": "整備兵\n「今は点検中だ。\n　あとにしてくれ」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"I'm in the middle of an inspection.\n Come back later\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「あの～、すみませ～ん。\n　伝令なんですけどぉ～……」",
-  "en": ""
+  "en": "Selphie\n\"Um~, excuse me~.\n I've got a message~...\""
  },
  {
   "id": 9,
   "ja": "整備兵\n「ん？　何だ？」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Hm?  What is it?\""
  },
  {
   "id": 10,
   "ja": "（え～っと、なんやったっけ……）\n　（……先に行っといてってゆうてたな）\n　（……先に行くからってゆうてたな）",
-  "en": ""
+  "en": "(Umm~, what was it again...)\n  (...He said go on ahead, didn't he)\n  (...He said he'd go ahead, didn't he)"
  },
  {
   "id": 11,
   "ja": "セルフィ\n「変電室の点検なんですけど～」{01}「整備班の人たちが手が空かないので、\n　先に行っててくれ、とのことです～」",
-  "en": ""
+  "en": "Selphie\n\"It's about the substation inspection~\"{01}\"The maintenance crew's hands are full,\n so they said go on ahead~\""
  },
  {
   "id": 12,
   "ja": "整備兵\n「そうか、わかった。\n　でも、俺もまだ作業が残ってるんだよなあ……」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"I see, got it.\n But I still got work left too...\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「変電室の点検なんですけど～」{01}「整備班の人たちが手が空いたので、\n　先に行くからって言ってました～」",
-  "en": ""
+  "en": "Selphie\n\"It's about the substation inspection~\"{01}\"The maintenance crew's hands are free now,\n so they said they'd go on ahead~\""
  },
  {
   "id": 14,
   "ja": "ゼル\n（あれ？　そうだったか？）",
-  "en": ""
+  "en": "Zell\n(Huh?  Was that it?)"
  },
  {
   "id": 15,
   "ja": "{03:34}\n（あれ？　そうだったっけ？）",
-  "en": ""
+  "en": "{03:34}\n(Huh?  Was that it?)"
  },
  {
   "id": 16,
   "ja": "キスティス\n（あら？　そうだったかしら？）",
-  "en": ""
+  "en": "Quistis\n(Oh?  Was that it?)"
  },
  {
   "id": 17,
   "ja": "アーヴァイン\n（あれ～？　ちがうんじゃないの～？）",
-  "en": ""
+  "en": "Irvine\n(Huh~?  Wasn't it the other way~?)"
  },
  {
   "id": 18,
   "ja": "整備兵\n「そうか、わかった。\n　でも、俺の作業残ってんだよなぁ……」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"I see, got it.\n But I still got work left...\""
  },
  {
   "id": 19,
   "ja": "整備兵\n「うーん……あいつらに、\n　今すぐは無理だと伝えてくれないか？\n　すまないが、たのんだぞ」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Hmm... could you tell 'em\n I can't make it right now?\n Sorry, but I'm countin' on ya\""
  }
 ]
