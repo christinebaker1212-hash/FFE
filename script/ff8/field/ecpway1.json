@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "エアステーション\n降りる\n降りない",
-  "en": ""
+  "en": "Air Station\nGet off\nStay on"
  },
  {
   "id": 3,
@@ -22,32 +22,32 @@
  {
   "id": 4,
   "ja": "大統領補佐官\n「ああ、君たちかね、今、わたしは\n　交代で休憩をとっているのだよ」",
-  "en": ""
+  "en": "Presidential Aide\n\"Ah, it's you. I'm presently\n taking my turn on break\""
  },
  {
   "id": 5,
   "ja": "「大統領がお留守だと、大変ですわね」",
-  "en": ""
+  "en": "\"It's so hard with the President away\""
  },
  {
   "id": 6,
   "ja": "大統領補佐官\n「ああ、君たちかね、困ったものだな」{01}「どうやら、こちらの方からやって来るらしい」",
-  "en": ""
+  "en": "Presidential Aide\n\"Ah, it's you. This is quite a problem\"{01}\"It seems to be heading this way\""
  },
  {
   "id": 7,
   "ja": "大統領秘書\n「大統領がお留守の、こんなときに」",
-  "en": ""
+  "en": "Presidential Secretary\n\"At a time like this, with the President away\""
  },
  {
   "id": 8,
   "ja": "大統領補佐官\n「街に来ようとしているのは\n　ルナティック・パンドラ……」{01}「かつては、魔女の支配の下、\n　{0E:21}が手をかけていたもの……」",
-  "en": ""
+  "en": "Presidential Aide\n\"What's trying to reach the city\n is Lunatic Pandora...\"{01}\"Something that, long ago, under the Witch,\n {0E:21} had a hand in...\""
  },
  {
   "id": 9,
   "ja": "大統領秘書\n「一体なぜ……」",
-  "en": ""
+  "en": "Presidential Secretary\n\"Why on earth...\""
  },
  {
   "id": 10,
@@ -82,47 +82,47 @@
  {
   "id": 16,
   "ja": "「カードでもするかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Shall we play cards?\"\nYes\nNo"
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことバラムのルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Balamb rules\n with ours and play a game?\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことガルバディアのルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Galbadia rules\n with ours and play a game?\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことトラビアのルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Trabia rules\n with ours and play a game?\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことセントラのルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Centra rules\n with ours and play a game?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことドールのルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Dollet rules\n with ours and play a game?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the F.H. rules\n with ours and play a game?\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　ここと宇宙のルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Space rules\n with ours and play a game?\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知っているのだろう？\n　こことエスタのルールをまぜて\n　ゲームをするかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Shall we mix in the Esta rules\n with ours and play a game?\""
  },
  {
   "id": 25,

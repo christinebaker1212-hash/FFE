@@ -12,62 +12,62 @@
  {
   "id": 2,
   "ja": "「買い物をしてきたところなの」",
-  "en": ""
+  "en": "\"I've just been out shopping\""
  },
  {
   "id": 3,
   "ja": "「壁をこえて来た人がいるって\n　あなたのことね……新鮮だわ」",
-  "en": ""
+  "en": "\"Someone came over the wall, they say...\n That's you, isn't it... How refreshing\""
  },
  {
   "id": 4,
   "ja": "「すごいわね～」",
-  "en": ""
+  "en": "\"Amazing~\""
  },
  {
   "id": 5,
   "ja": "「すごいけど、あんまり変な性格の\n　ターミネータを作らないでね」",
-  "en": ""
+  "en": "\"It's amazing, but please don't build\n Terminators with such weird personalities\""
  },
  {
   "id": 6,
   "ja": "「変ね、どうしたのかしら」",
-  "en": ""
+  "en": "\"Strange, I wonder what's wrong\""
  },
  {
   "id": 7,
   "ja": "「そろそろ新型のリフターを\n　つくらないとな～」",
-  "en": ""
+  "en": "\"Guess it's about time I built\n a new model of lifter~\""
  },
  {
   "id": 8,
   "ja": "「……でもな、ターミネータの\n　会話とか、感情とか、」{01}「もっと研究したいんだけど……\n　とりあえず、会話はほぼ完了だけど」",
-  "en": ""
+  "en": "\"...But y'know, I want to study\n Terminator conversation, emotions,\"{01}\"all that some more...\n For now, conversation's about done, though\""
  },
  {
   "id": 9,
   "ja": "「なんか、機械がうごかないんだよ～」",
-  "en": ""
+  "en": "\"Somehow, the machine won't move~\""
  },
  {
   "id": 10,
   "ja": "「ここからどんなに遠くをみても、{0E:21}なんだ」",
-  "en": ""
+  "en": "\"However far you look from here, it's all {0E:21}\""
  },
  {
   "id": 11,
   "ja": "「{0E:21}は魔女の支配から抜け出した後\n　静かにすごしてきた国なんだ」",
-  "en": ""
+  "en": "\"{0E:21} is a nation that's lived quietly\n since breaking free of the Witch's rule\""
  },
  {
   "id": 12,
   "ja": "「君みたいな外の国の人を見ると\n　世界がつながってる事を思い出すよ」",
-  "en": ""
+  "en": "\"Seeing someone from abroad like you\n reminds me the world is connected\""
  },
  {
   "id": 13,
   "ja": "「なんか、さわがしいね、\n　景色は静かなのに」",
-  "en": ""
+  "en": "\"Things are kinda noisy,\n even though the view is quiet\""
  },
  {
   "id": 14,
@@ -102,47 +102,47 @@
  {
   "id": 20,
   "ja": "「ああ、共通点はあるものなのだね\n　君もカードをするのかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Ah, so we have something in common\n Do you play cards too?\"\nYes\nNo"
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことバラムのルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Balamb rules\n with ours and play a game?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことガルバディアのルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Galbadia rules\n with ours and play a game?\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことトラビアのルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Trabia rules\n with ours and play a game?\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことセントラのルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Centra rules\n with ours and play a game?\""
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことドールのルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Dollet rules\n with ours and play a game?\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play a game?\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　ここと宇宙のルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Space rules\n with ours and play a game?\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っていることだろうね。\n　こことエスタのルールをまぜて\n　ゲームをしようか」",
-  "en": ""
+  "en": "\"I suppose you know rules\n not found in this area.\n Shall we mix in the Esta rules\n with ours and play a game?\""
  },
  {
   "id": 29,
