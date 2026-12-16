@@ -402,7 +402,7 @@
  {
   "id": 80,
   "ja": "{03:34}\n「{03:30}は、いま、わたしに\n　一番安心をくれる{09:40}ひと」",
-  "en": "{03:34}\n\"{03:30}, right now, you're the one\n who makes me feel the safest{09:40}\""
+  "en": "{03:34}\n\"{03:30}, right now, you're the one\n who makes me feel the safest.{09:40}\""
  },
  {
   "id": 81,
@@ -597,7 +597,7 @@
  {
   "id": 119,
   "ja": "{03:30}\n「帰ってからのことは\n　……帰ってから考えるさ」",
-  "en": "{03:30}\n\"What happens after we get back\n ...we'll think about after we get back.\""
+  "en": "{03:30}\n\"What happens after we get back\n ...we'll figure out when we get back.\""
  },
  {
   "id": 120,
@@ -672,7 +672,7 @@
  {
   "id": 134,
   "ja": "『{03:34}？\n　魔女だな！？\n　魔女が乗ってるんだな！？』",
-  "en": "\"{03:34}?\n The Witch, isn't it!?\n The Witch is aboard, isn't she!?\""
+  "en": "\"{03:34}?\n It's the Witch, isn't it!?\n The Witch is aboard, isn't she!?\""
  },
  {
   "id": 135,

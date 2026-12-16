@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "キスティス\n「救助隊からこの船のことや\n　{03:30}たちが無事なことを聞いたのよ」",
-  "en": "Quistis\n\"The rescue team told me about this ship,\n and that you all were safe, {03:30}\""
+  "en": "Quistis\n\"The rescue team told me about this ship,\n and that you all were safe, {03:30}.\""
  },
  {
   "id": 13,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "ゼル\n「なんか、ルナティック・パンドラってのが\n　突然出てきたんだ」{01}「で、そいつのせいで大騒ぎになってママ先生が\n　目的を果たせなくて、いや、そりゃ良かったんだ」",
-  "en": "Zell\n\"So, this thing called Lunatic Pandora\n showed up outta nowhere.\"{01}\"And 'cause of it, things went nuts, so Mama\n Teacher couldn't do her thing, er, good thing.\""
+  "en": "Zell\n\"So, this thing called Lunatic Pandora\n showed up outta nowhere.\"{01}\"And 'cause of it, things went nuts, and Mama\n Teacher couldn't do her thing... which is good.\""
  },
  {
   "id": 54,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "（……{03:34}に、だ）",
-  "en": "(...To {03:34})"
+  "en": "(...To {03:34}.)"
  },
  {
   "id": 56,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "ゼル\n「ようするに」",
-  "en": "Zell\n\"Basically.\""
+  "en": "Zell\n\"Basically...\""
  },
  {
   "id": 63,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "セルフィ\n「どうしたの～、{03:30}」",
-  "en": "Selphie\n\"What's wrong~, {03:30}\""
+  "en": "Selphie\n\"What's wrong~, {03:30}?\""
  },
  {
   "id": 68,
@@ -402,7 +402,7 @@
  {
   "id": 80,
   "ja": "キスティス\n「もう！　やめてよ！\n　権利ですって！？　なんの話をしているの？」",
-  "en": "Quistis\n\"Oh, come on!  Stop it!\n Right!?  What are you even talking about?\""
+  "en": "Quistis\n\"Oh, come on!  Stop it!\n 'Right'!?  What are you even talking about?\""
  },
  {
   "id": 81,
@@ -452,7 +452,7 @@
  {
   "id": 90,
   "ja": "（それに、{03:34}？\n　ずっと触れていたいって思ったのは\n　あんただけじゃない）",
-  "en": "(And, {03:34}?\n You're not the only one\n who wanted to keep touching.)"
+  "en": "(And, {03:34}?\n You're not the only one\n who wanted to keep holding on.)"
  },
  {
   "id": 91,
@@ -462,7 +462,7 @@
  {
   "id": 92,
   "ja": "（本当はもっと触れていたかったんだ。\n　{03:34}のやわらかい……）",
-  "en": "(The truth is, I wanted to keep touching.\n {03:34}'s soft...)"
+  "en": "(The truth is, I wanted to keep holding her.\n {03:34}'s soft...)"
  },
  {
   "id": 93,
