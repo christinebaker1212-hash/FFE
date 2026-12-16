@@ -159,3 +159,34 @@ discs, loaded at 0x8000F800) is written back in place, same size. Findings the i
 - **Patches**: `tools/bps.py make_sectors` codes each sector against the same sector or against
   the sector a relocated file came from (Mode 2 EDC/ECC do not cover the header, so a moved
   sector differs only in its 4 header bytes).
+- **Name entry** (root 12, at 0x801E4000): descriptor table 0x801EE01C, 21 records
+  `{u8 max, u8 face, u16 default name, u32 offset into 0x80076098}`. The Japanese maxima (6 for
+  the party, 8 for G.F.s and Griever, 2 for Boko) become 11 (the 12-byte fields), 4 for Boko.
+  The name window draws each glyph at a 14-pixel pitch; two exe trampolines (`insmisc.name_entry`)
+  centre each glyph in its cell (width from 0x8002E3EC) and move the underline sprite down 2.
+
+## Graphics (`tools/ff8/gfx.py`, `battlegfx.py`)
+
+- **Root 131** (4bpp 256x256 UI sheet): the name labels (sprites 8-10, 96x16 at 0,96 / 0,112 /
+  0,128) and the vibration label (sprite 160, 88x16 at 0,144) are redrawn from the English font.
+- **Menu archive pictures** (8bpp, edited as RGB and mapped back to the CLUT): controller pages
+  63-65 (320x216; 5x7 font `tinyfont.py`), tutorial pictures 71 (CHAIN, lettered like SAME and
+  PLUS of 73), 72 (shrunken card list; drawn at half size), 74 (battle windows, menu font), 75
+  (dummy page), 179 (PocketStation buttons and menu), 180-182 (sketches marked 仮 → TEMP).
+  Japanese is taken out by masking it and filling from the outside in (`erase`, `inpaint`);
+  coloured annotations and button icons are kept, and stay on top.
+- **Battle textures**: Odin's 斬鉄剣 (ZAN / TETSU / KEN, one 128x128 cell each), the 64x128
+  squeezed copy with 返し (COUNTER), the sound words プス / スカ (PFFT / DUD) and the dummy
+  monster's ダミー / ゴメンネ (DUMMY / SORRY). Each is found by the SHA-1 of its TIM
+  (`assets/ff8/battle/sha1.txt`); the lettering is in `assets/ff8/battle/*.png`.
+- Left as drawn: the 風 / 雷 on Fujin's and Raijin's clothes and the crests on Minotaur's and
+  Sacred's armour (costume design, not text); the card game's SAME / PLUS / COMBO and You Win /
+  You Lose / Draw are English in the Japanese release.
+
+## Punctuation (`tools/ff8/punct.py`)
+
+Japanese ends speech (「…」) and thoughts (（…）) without 。, and often leaves a sentence bare at a
+line or page break. The English puts the full stop (or a question mark, when the sentence is a
+question) before the closing quote or bracket where a spoken line or thought ends; choice lists,
+one-word choices, labels, menu help and robot read-outs in capitals are left as they are.
+

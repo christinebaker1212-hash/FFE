@@ -9,6 +9,8 @@ inserted name reads naturally ("{0E:22} Garden").
 - The speaker's name stands on its own line, as in the Japanese; the speech follows in
   double quotes. Continuation lines keep their one-space indent (Japanese full-width space).
 - Thoughts in （ ） stay in ( ). Choice lists (one option per line) have no quotes.
+- A spoken line or thought ends with a full stop (or ? for a question) even where the Japanese
+  closes 」 / ） bare; see `tools/ff8/punct.py`.
 - 『 』 (titles, terms, radio voices) become double quotes; inside a quoted line they become
   single quotes. 【 】 on signs become [ ].
 - `……` → `...`; `…………` → `......`. `！？` / `？！` kept as `!?` / `?!`.
@@ -108,6 +110,8 @@ Fount Stone (水), Life Stone (命), Azure Stone (青), Mistral Stone (風), Ecl
 ## Items and quotes
 - 「『X』を手にいれた！」 → Received 'X'! ; bare 『X』を手にいれた！ → Received "X"!
 - Stretched vowels (ー) are spelled out ("Whaaat"); "~" only where the Japanese has ～.
+- フェニックスの尾 → Phoenix Down (the project owner's choice).
+- 決定ボタン (PocketStation) → OK button.
 
 ## Menu / Information terms
 | Japanese | English | Note |
