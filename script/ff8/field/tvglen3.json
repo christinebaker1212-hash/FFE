@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "ラグナ\n「お、おぉ…\n　わ、わた、くしが、お守りしませう」",
-  "en": "Laguna\n\"O-oh..\n I-I, sh-shall, protect thee.\""
+  "en": "Laguna\n\"O-oh...\n I-I, sh-shall, protect thee.\""
  },
  {
   "id": 6,
   "ja": "（ったく\n　あがっちまうじゃねぇか）{01}（それに、なんだ\n　ガンブレードなんて、研修以来だなオイ）{01}（こんな感じか？）",
-  "en": "(Jeez,\n I'm gettin' stage fright here.){01}(And what's this,\n a gunblade? First since training, man){01}(Like this?)"
+  "en": "(Jeez,\n I'm gettin' stage fright here.){01}(And what's this,\n a gunblade? First time since training, man.){01}(Like this?)"
  },
  {
   "id": 7,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "監督\n「でも、ぬいぐるみ\n　あんなにデカかったかなぁ…」",
-  "en": "Director\n\"But was the costume\n always that big..\""
+  "en": "Director\n\"But was the costume\n always that big...?\""
  },
  {
   "id": 13,
@@ -137,11 +137,11 @@
  {
   "id": 27,
   "ja": "まだまだ！！\nもうだめ…",
-  "en": "Not yet!!\nI can't.."
+  "en": "Not yet!!\nI'm done for..."
  },
  {
   "id": 28,
   "ja": "ラグナ\n「ちゃ～んす、今のうちに逃げるぞ！」",
-  "en": "Laguna\n\"A chaaance, let's get outta here now!\""
+  "en": "Laguna\n\"Chaaance! Let's get outta here while I can!\""
  }
 ]
