@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "（エルオーネには……\n　人に過去の世界を体験させる力がある）{01}（魔女イデアもその力を狙っているのか？\n　他に理由があるのか……）",
-  "en": "(Ellone... has the power to let people\n experience the world of the past?){01}(Is Witch Edea after that power too?\n Or is there some other reason...)"
+  "en": "(Ellone... has the power to let people\n experience the world of the past.){01}(Is Witch Edea after that power too?\n Or is there some other reason...)"
  },
  {
   "id": 6,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "シド学園長\n『今後、ガーデンの行き先決定や\n　戦闘時の指揮をとるのは{03:30}です』",
-  "en": "Headmaster Cid\n\"From now on, deciding Garden's course\n and commanding in battle will be {03:30}.\""
+  "en": "Headmaster Cid\n\"From now on, {03:30} will decide Garden's\n course and command us in battle.\""
  },
  {
   "id": 15,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "（……こんなやり方、ありかよ）",
-  "en": "(...Is this any way to do it?)"
+  "en": "(...Can he just do that?)"
  },
  {
   "id": 18,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "（……考えたくもない\n　……パスだ）",
-  "en": "(...I don't even want to think about it\n ...Pass.)"
+  "en": "(...I don't even want to think about it.\n ...Pass.)"
  },
  {
   "id": 28,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "シュウ\n「私、ガーデン内のいろいろな物資の\n　補充とかそういう手配を担当するから」",
-  "en": "Xu\n\"I'll handle restocking all sorts of supplies\n in Garden, that kind of arranging.\""
+  "en": "Xu\n\"I'll handle arranging things like restocking\n all sorts of supplies in Garden.\""
  },
  {
   "id": 33,
   "ja": "キスティス\n「私はカドワキ先生と手分けして\n　生徒たちの面倒みるわね」",
-  "en": "Quistis\n\"I'll share looking after the\n students with Dr. Kadowaki.\""
+  "en": "Quistis\n\"Dr. Kadowaki and I will split\n looking after the students.\""
  },
  {
   "id": 34,
@@ -232,12 +232,12 @@
  {
   "id": 46,
   "ja": "ニーダ\n「ガーデン、動くぞ」",
-  "en": "Nida\n\"Garden can move.\""
+  "en": "Nida\n\"Garden can move again.\""
  },
  {
   "id": 47,
   "ja": "ニーダ\n「あっ、そうそう」{01}「ガーデンの操縦は俺が担当する事に\n　なったから、よろしく」",
-  "en": "Nida\n\"Oh, right?\"{01}\"I'm the one piloting Garden\n now, so nice working with you.\""
+  "en": "Nida\n\"Oh, right.\"{01}\"I'm the one piloting Garden\n now, so nice working with you.\""
  },
  {
   "id": 48,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "{03:30}\n「【{0E:22}】、【{0E:23}】……」「それから【{0E:24}】……。　このあたりからだな」",
-  "en": "{03:30}\n\"[{0E:22}], [{0E:23}]...\"\"And [{0E:24}].... Around here first, then\""
+  "en": "{03:30}\n\"[{0E:22}], [{0E:23}]...\"\"And [{0E:24}]... We'll start there.\""
  },
  {
   "id": 56,
@@ -287,12 +287,12 @@
  {
   "id": 57,
   "ja": "キスティス\n「そういえば、セルフィは元気になったかしら……。\n　あの子、見かけとちがって考えこむタイプよねえ」",
-  "en": "Quistis\n\"Come to think of it, is Selphie feeling better...\n She broods a lot, despite how she looks.\""
+  "en": "Quistis\n\"Oh, I wonder if Selphie's feeling better...\n She broods a lot, despite how she looks.\""
  },
  {
   "id": 58,
   "ja": "シュウ\n「エルオーネを乗せた船は\n　どこに行ったのかなあ」",
-  "en": "Xu\n\"Where did the ship\n with Ellone aboard go.\""
+  "en": "Xu\n\"I wonder where the ship\n with Ellone aboard went.\""
  },
  {
   "id": 59,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "ニーダ\n「いよいよ出発か！？」\n（そうだ）\n（まだだ）",
-  "en": "Nida\n\"Finally departing!?\"\n(Yes)\n(Not yet)"
+  "en": "Nida\n\"Are we finally setting off!?\"\n(Yes)\n(Not yet)"
  },
  {
   "id": 61,
@@ -357,7 +357,7 @@
  {
   "id": 71,
   "ja": "セルフィ\n「次の目的地決まった～？」",
-  "en": "Selphie\n\"Decided the next destination~?\""
+  "en": "Selphie\n\"Have you decided where we're going next~?\""
  },
  {
   "id": 72,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "（でも……ミサイル攻撃で\n　ひどいことになってるんじゃないのか？）{01}（ああ、だから行きたいのか\n　……それはそうだろうな）",
-  "en": "(But... wasn't it hit hard\n by the missile attack?){01}(Ah, so that's why she wants to go\n ...of course she would)"
+  "en": "(But... wasn't it hit hard\n by the missile attack?){01}(Ah, so that's why she wants to go\n ...of course she does.)"
  },
  {
   "id": 76,
@@ -412,7 +412,7 @@
  {
   "id": 82,
   "ja": "{03:30}\n「しばらくは情報収集が基本になると思う。\n　ただし、戦闘の準備は忘れないでくれ」",
-  "en": "{03:30}\n\"For a while, gathering info will be our basis.\n But don't forget to prepare for battle.\""
+  "en": "{03:30}\n\"For a while, we'll mostly gather information.\n But don't forget to prepare for battle.\""
  },
  {
   "id": 83,
@@ -442,7 +442,7 @@
  {
   "id": 88,
   "ja": "{03:30}\n「{0E:21}だ」",
-  "en": "{03:30}\n\"{0E:21}\""
+  "en": "{03:30}\n\"{0E:21}.\""
  },
  {
   "id": 89,
@@ -462,7 +462,7 @@
  {
   "id": 92,
   "ja": "シュウ\n「次の目的地は決まった？」",
-  "en": "Xu\n\"Decided the next destination?\""
+  "en": "Xu\n\"Have you decided where we're going next?\""
  },
  {
   "id": 93,
@@ -477,7 +477,7 @@
  {
   "id": 95,
   "ja": "シュウ\n「あの白いＳｅｅＤの船\n　何処に行ったのかしら？」",
-  "en": "Xu\n\"That white SeeD ship,\n where did it go, I wonder?\""
+  "en": "Xu\n\"I wonder where that\n white SeeD ship went.\""
  },
  {
   "id": 96,
@@ -507,7 +507,7 @@
  {
   "id": 101,
   "ja": "キスティス\n「白いＳｅｅＤの船見つかった？」",
-  "en": "Quistis\n\"Found the white SeeD ship?\""
+  "en": "Quistis\n\"Have you found the white SeeD ship?\""
  },
  {
   "id": 102,
@@ -532,12 +532,12 @@
  {
   "id": 106,
   "ja": "シュウ\n「ねぇ、ねぇ、今度あの、竜みたいな\n　飛空艇に乗せてよ{03:30}」",
-  "en": "Xu\n\"Hey, hey, next time let me ride that\n dragon-like airship, {03:30}\""
+  "en": "Xu\n\"Hey, hey, next time let me ride that\n dragon-like airship, {03:30}.\""
  },
  {
   "id": 107,
   "ja": "キスティス\n「行きましょう{03:30}」",
-  "en": "Quistis\n\"Let's go, {03:30}\""
+  "en": "Quistis\n\"Let's go, {03:30}.\""
  },
  {
   "id": 108,
@@ -582,7 +582,7 @@
  {
   "id": 116,
   "ja": "シュウ\n「………\n　負けた……、か……」{01}「いつか、こんな日が来るかとは\n　思ってたけど……」{01}「………………」",
-  "en": "Xu\n\".....\n I lost..., huh...\"{01}\"I thought a day like this\n might come someday...\"{01}\".........\""
+  "en": "Xu\n\"......\n So I lost... huh...\"{01}\"I thought a day like this\n might come someday...\"{01}\".........\""
  },
  {
   "id": 117,
@@ -612,42 +612,42 @@
  {
   "id": 122,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:22}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:22} rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the {0E:22} rules and play.\""
  },
  {
   "id": 123,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:20}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:20} rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the {0E:20} rules and play.\""
  },
  {
   "id": 124,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:25}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:25} rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the {0E:25} rules and play.\""
  },
  {
   "id": 125,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:26}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:26} rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the {0E:26} rules and play.\""
  },
  {
   "id": 126,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:23}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:23} rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the {0E:23} rules and play.\""
  },
  {
   "id": 127,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、Ｆ．Ｈ．のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the F.H. rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the F.H. rules and play.\""
  },
  {
   "id": 128,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、宇宙のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the Space rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the Space rules and play.\""
  },
  {
   "id": 129,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ\n　よし、{0E:21}のルールとまぜて勝負だ」",
-  "en": "\"Oh, you know rules\n we don't have here.\n All right, let's play mixing in the {0E:21} rules.\""
+  "en": "\"Oh, you know rules\n we don't have here.\n Okay, let's mix in the {0E:21} rules and play.\""
  },
  {
   "id": 130,
@@ -862,6 +862,6 @@
  {
   "id": 172,
   "ja": "キスティス\n「え～と、それから。\n　セルフィをちょっと休ませてあげて」{01}「理由をあれこれ言ってたけど……\n　本当はミサイル基地とかの疲れがドッと\n　出ちゃったんだと思うのね」",
-  "en": "Quistis\n\"Umm, and also.\n Let Selphie rest a little.\"{01}\"She gave all sorts of reasons...\n but really, I think the exhaustion from the\n missile base and all hit her all at once.\""
+  "en": "Quistis\n\"Umm, one more thing.\n Let Selphie rest a little.\"{01}\"She gave all sorts of reasons...\n but really, I think the exhaustion from the\n missile base and all hit her all at once.\""
  }
 ]
