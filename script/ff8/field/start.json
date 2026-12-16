@@ -2,91 +2,91 @@
  {
   "id": 0,
   "ja": "もりやのイベントテストページへいく？\nＹＥＳ\nＮＯ\nあいつはきらいだ",
-  "en": ""
+  "en": "Go to Moriya's event test page?\nYES\nNO\nI hate that guy"
  },
  {
   "id": 1,
   "ja": "フフフ",
-  "en": ""
+  "en": "Heh heh heh"
  },
  {
   "id": 2,
   "ja": "ちばさんページ\nはい\nいいえ",
-  "en": ""
+  "en": "Chiba-san page\nYes\nNo"
  },
  {
   "id": 3,
   "ja": "いりぐちページ\nはい\nいいえ",
-  "en": ""
+  "en": "Entrance page\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "まえだページ\nはい\nいいえ",
-  "en": ""
+  "en": "Maeda page\nYes\nNo"
  },
  {
   "id": 5,
   "ja": "やぶたページ\nはい\nいいえ",
-  "en": ""
+  "en": "Yabuta page\nYes\nNo"
  },
  {
   "id": 6,
   "ja": "たんげページ\nはい\nいいえ",
-  "en": ""
+  "en": "Tange page\nYes\nNo"
  },
  {
   "id": 7,
   "ja": "さとうページ\nはい\nいいえ",
-  "en": ""
+  "en": "Sato page\nYes\nNo"
  },
  {
   "id": 8,
   "ja": "きたせさんページ\nはい\nいいえ",
-  "en": ""
+  "en": "Kitase-san page\nYes\nNo"
  },
  {
   "id": 9,
   "ja": "のじまページ\nはい\nいいえ",
-  "en": ""
+  "en": "Nojima page\nYes\nNo"
  },
  {
   "id": 10,
   "ja": "ひしぬまページ\nはい\nいいえ",
-  "en": ""
+  "en": "Hishinuma page\nYes\nNo"
  },
  {
   "id": 11,
   "ja": "ＯＮ\nＯＦＦ",
-  "en": ""
+  "en": "ON\nOFF"
  },
  {
   "id": 12,
   "ja": "何枚目でセーブしますか？\n壱枚目\n弐枚目\n参枚目\n四枚目",
-  "en": ""
+  "en": "Which slot to save to?\nSlot the First\nSlot the Second\nSlot the Third\nSlot the Fourth"
  },
  {
   "id": 13,
   "ja": "やめた\n体験ばんのバトルオフ\n体験ばんのバトルオン",
-  "en": ""
+  "en": "Never mind\nDemo version battles off\nDemo version battles on"
  },
  {
   "id": 14,
   "ja": "やめますです\n本編へ\nバトルをカットする\nムービーカット\nセーブメニュー\nＰＨＳメニュー\nワールドへ飛ぶ\n音楽を消します\nグローバルをクリア\nいちげきくんいっぱい\n\n次のページ",
-  "en": ""
+  "en": "I'll be quitting now\nTo main story\nCut battles\nCut movies\nSave menu\nPHS menu\nJump to world\nTurn off music\nClear globals\nLots of One-Hit-kun\n\nNext page"
  },
  {
   "id": 15,
   "ja": "やめる\n１）はじめから\n２）イフリートダンジョン\n３）{0E:23}試験開始\n４）{0E:23}アンテナ前\n５）{0E:23}より帰還。{0E:22}ポート\n６）ＳｅｅＤ就任式\n７）モンスターエリア前\n８）{0E:24}行き列車前\n９）大統領列車拉致イベント開始直前\n１０）テレビ局前\n次のページ",
-  "en": ""
+  "en": "Quit\n1) From the beginning\n2) Ifrit dungeon\n3) {0E:23} exam start\n4) In front of {0E:23} antenna\n5) Return from {0E:23}. {0E:22} port\n6) SeeD inauguration\n7) In front of monster area\n8) In front of train to {0E:24}\n9) Right before President train kidnap event\n10) In front of TV station\nNext page"
  },
  {
   "id": 16,
   "ja": "やめる\n１１）森イベント前\n１２）Ｇガーデン到着\n１３）{0E:20}首都到着\n１４）フューリープラン説明\n１５）セレモニー開始\n１６）キスティス閉じ込められ\n１７）時計ギミックへ\n１８）魔女ＶＳスコール\n１９）刑務所\n２０）ミサイル施設進入\n次のページ",
-  "en": ""
+  "en": "Quit\n11) Before forest event\n12) Arrive at G Garden\n13) Arrive at {0E:20} capital\n14) Fury plan explanation\n15) Ceremony start\n16) Quistis gets locked in\n17) To clock gimmick\n18) Witch VS Squall\n19) Prison\n20) Enter missile facility\nNext page"
  },
  {
   "id": 17,
   "ja": "やめる\n２１）ミサイル施設ボス戦前\n２２）ミサイル基地後ガーデン到着\n\n\n\n\n\n\n\n\n次のページ",
-  "en": ""
+  "en": "Quit\n21) Before missile facility boss fight\n22) Arrive at Garden after missile base\n\n\n\n\n\n\n\n\nNext page"
  }
 ]

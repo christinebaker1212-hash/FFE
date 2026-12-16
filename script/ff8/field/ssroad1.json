@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "キスティス\n「{03:30}\n　まず{03:34}を医務室に連れていかないと」",
-  "en": ""
+  "en": "Quistis\n\"{03:30},\n we need to get {03:34} to the infirmary first\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「{03:30}どこいくの？\n　あの人たちについていかないと」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, where ya goin'?\n We gotta follow those folks\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「おい、どこいくんだい？\n　{03:34}をやすませないと」",
-  "en": ""
+  "en": "Irvine\n\"Hey, where ya goin'?\n We gotta let {03:34} rest\""
  },
  {
   "id": 6,
   "ja": "（……どうしたんだ。\n　{03:34}、無事なんだぞ）",
-  "en": ""
+  "en": "(...What's wrong with me.\n {03:34}'s safe now)"
  },
  {
   "id": 7,
