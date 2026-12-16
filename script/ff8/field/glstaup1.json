@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「{06:25}【カーウェイ邸前】{06:27}行きバスが\n　到着するまでお待ちください。\n　バスが来たら私に話しかけてください」",
-  "en": ""
+  "en": "\"Please wait until the bus for\n {06:25}[Caraway Mansion]{06:27} arrives.\n When the bus comes, talk to me\""
  },
  {
   "id": 4,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{06:25}【カーウェイ邸前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": ""
+  "en": "This goes to {06:25}[Caraway Mansion]{06:27}.\nWill you ride?\nYes\nNo"
  },
  {
   "id": 9,
