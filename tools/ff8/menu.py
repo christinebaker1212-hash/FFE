@@ -13,7 +13,7 @@ Text stores found by structure (offsets are inside root 22):
     link to record (hi - 0x20) * 224 + (lo - 0x20).
 
 usage: menu.py extract DISC.bin   -> script/ff8/menu/<name>.json  (keeps existing `en`)"""
-import json, os, struct, sys
+import json, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import text
 
@@ -50,6 +50,47 @@ def info_records(r):
         recs.append((i, a, hdr, t, b))
     return recs
 
+LABEL_MIN = 70      # short menu labels: the command column is as wide as ジャンクション (70)
+SENTENCE = re.compile(r'(ます|です|ない|せん|メニュー|説明|[。？！…]|[をがにはで])')
+BAR_MIN = 288
+# name-entry character grid (000800 ids 1054-1152): every glyph of the English font may appear
+NAME_GRID_CHARS = '*=~·“”'       # help bars / messages: one window line
+
+def caps(name, rows):
+    """Width cap per row.
+    2-level menu files: a single-line label (no sentence ending or particle, and not the help
+    bar that follows a label at the next, odd id) narrower than 100 may be as wide as the
+    widest label of its sub-table (they share a column), and at least LABEL_MIN.  Anything else
+    (help bars, message boxes, window titles) gets max(ja, BAR_MIN).
+    Page-style tables (tutorials, SeeD tests, Information bodies) share one window, so every
+    line of the table is held to the widest ja line of that table; Information titles get
+    max(ja, 160).
+    The one-kana tags after the shop owners' lines (ジ junk shop, ア item shop) are marked
+    `keep`: they are written back unchanged."""
+    if name in ('%06X' % b for b in FILES2):
+        col = {}
+        ids = {x['id'] for x in rows}
+        for x in rows:
+            # odd id right after a label = that label's help bar
+            help_ = x['id'] % 2 and x['id'] - 1 in ids
+            x['label'] = not help_ and '\n' not in x['ja'] and not SENTENCE.search(x['ja'])
+            if x['label']: col[x['id'] // 1000] = max(col.get(x['id'] // 1000, 0), x['max'])
+        for x in rows:
+            short = x.pop('label') and x['max'] < 100
+            x['max'] = max(x['max'], max(LABEL_MIN, col[x['id'] // 1000]) if short else BAR_MIN)
+    elif name == 'info':
+        body = max([x['max'] for x in rows if x['id'] % 2] + [0])
+        for x in rows:
+            x['max'] = body if x['id'] % 2 else max(x['max'], 160)
+    else:
+        top = max([x['max'] for x in rows] + [0])
+        for x in rows: x['max'] = top
+    if name == '000800':
+        for x in rows:
+            if 1054 <= x['id'] <= 1152: x['chars'] = NAME_GRID_CHARS
+            if 4000 <= x['id'] < 5000 and x['ja'] in ('ジ', 'ア'): x['keep'] = True; x['en'] = x['ja']
+    return rows
+
 def extract(bin_path):
     import disc, tr
     D = disc.FF8Disc(bin_path)
@@ -69,10 +110,12 @@ def extract(bin_path):
             ja = text.decode(s)
             mx = max([tr.line_w(l, jw, 13) for l in ja.split('\n')] + [0])
             rows.append({'id': i, 'ja': ja, 'en': '', 'max': mx})
+        rows = caps(name, rows)
         path = os.path.join(OUT, name + '.json')
         if os.path.exists(path):
             old = {x['id']: x['en'] for x in json.load(open(path, encoding='utf-8'))}
-            for x in rows: x['en'] = old.get(x['id'], '')
+            for x in rows:
+                if not x.get('keep'): x['en'] = old.get(x['id'], '')
         with open(path, 'w', encoding='utf-8') as fh:
             json.dump(rows, fh, ensure_ascii=False, indent=1); fh.write('\n')
     print(len(groups), 'menu text files,', sum(len(v) for v in groups.values()), 'strings')

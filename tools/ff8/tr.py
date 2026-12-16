@@ -83,14 +83,14 @@ def line_w(s, table, default):
 def pages(s):
     return s.split('{01}')
 
-def check_one(ja, en, mx=None):
+def check_one(ja, en, mx=None, extra=''):
     errs = []
     if sorted(TOK.findall(ja)) != sorted(TOK.findall(en)):
         errs.append('tokens %s != %s' % (TOK.findall(ja), TOK.findall(en)))
     if ja.count('{01}') != en.count('{01}'): errs.append('pages')
     if ja.count('\n') != en.count('\n'): errs.append('lines %d != %d' % (ja.count('\n'), en.count('\n')))
     ok_sym = set('[]=~*_') if set('【】［］＝～＊＿') & set(ja) else set()
-    bad = set(TOK.sub('', en)) - ALLOWED - ((SYMBOLS & set(ja)) | ok_sym)
+    bad = set(TOK.sub('', en)) - ALLOWED - ((SYMBOLS & set(ja)) | ok_sym | set(extra))
     if bad: errs.append('chars %s' % ''.join(sorted(bad)))
     jw, ew = widths()
     for pj, pe in zip(pages(ja), pages(en)):
@@ -135,7 +135,7 @@ def put(path):
         r = row(f, rows_of(f), i)
         # keep the same number of trailing newlines as the Japanese
         en = '\n'.join(lines) + '\n' * (len(r['ja']) - len(r['ja'].rstrip('\n')))
-        for e in check_one(r['ja'], en, r.get('max')): print('%s %d: %s' % (f, i, e))
+        for e in check_one(r['ja'], en, r.get('max'), r.get('chars', '')): print('%s %d: %s' % (f, i, e))
         tr.setdefault(group_of(f), {})[r['ja']] = en
     n = 0
     for f in [x for g in tr for x in all_fields(g)]:
@@ -150,7 +150,7 @@ def check(names):
     for f in names or all_fields():
         for r in load(f):
             if r['en'] and not r.get('keep'):
-                for e in check_one(r['ja'], r['en'], r.get('max')): print('%s %d: %s' % (f, r['id'], e))
+                for e in check_one(r['ja'], r['en'], r.get('max'), r.get('chars', '')): print('%s %d: %s' % (f, r['id'], e))
 
 def stats(group=None):
     t = d = 0; fd = 0; fl = all_fields(group)

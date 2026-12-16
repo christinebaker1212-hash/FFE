@@ -2,505 +2,505 @@
  {
   "id": 2,
   "ja": "ジャンクション",
-  "en": "",
-  "max": 70
+  "en": "Junction",
+  "max": 81
  },
  {
   "id": 3,
   "ja": "ジャンクションメニュー",
-  "en": "",
-  "max": 111
+  "en": "Junction menu",
+  "max": 288
  },
  {
   "id": 4,
   "ja": "アイテム",
-  "en": "",
-  "max": 43
+  "en": "Item",
+  "max": 81
  },
  {
   "id": 5,
   "ja": "アイテムメニュー",
-  "en": "",
-  "max": 84
+  "en": "Item menu",
+  "max": 288
  },
  {
   "id": 6,
   "ja": "まほう",
-  "en": "",
-  "max": 31
+  "en": "Magic",
+  "max": 81
  },
  {
   "id": 7,
   "ja": "魔法メニュー",
-  "en": "",
-  "max": 66
+  "en": "Magic menu",
+  "max": 288
  },
  {
   "id": 8,
   "ja": "Ｇ．Ｆ．",
-  "en": "",
-  "max": 27
+  "en": "G.F.",
+  "max": 81
  },
  {
   "id": 9,
   "ja": "ガーディアンフォースメニュー",
-  "en": "",
-  "max": 141
+  "en": "Guardian Force menu",
+  "max": 288
  },
  {
   "id": 10,
   "ja": "ステータス",
-  "en": "",
-  "max": 51
+  "en": "Status",
+  "max": 81
  },
  {
   "id": 11,
   "ja": "ステータスメニュー",
-  "en": "",
-  "max": 92
+  "en": "Status menu",
+  "max": 288
  },
  {
   "id": 12,
   "ja": "カード",
-  "en": "",
-  "max": 31
+  "en": "Card",
+  "max": 81
  },
  {
   "id": 13,
   "ja": "カードの確認をします",
-  "en": "",
-  "max": 109
+  "en": "Check your cards",
+  "max": 288
  },
  {
   "id": 14,
   "ja": "ならびかえ",
-  "en": "",
-  "max": 54
+  "en": "Arrange",
+  "max": 81
  },
  {
   "id": 15,
   "ja": "パーティのならびかえをします",
-  "en": "",
-  "max": 146
+  "en": "Rearrange the party's order",
+  "max": 288
  },
  {
   "id": 16,
   "ja": "セーブ",
-  "en": "",
-  "max": 32
+  "en": "Save",
+  "max": 81
  },
  {
   "id": 17,
   "ja": "セーブメニュー",
-  "en": "",
-  "max": 73
+  "en": "Save menu",
+  "max": 288
  },
  {
   "id": 18,
   "ja": "コンフィグ",
-  "en": "",
-  "max": 49
+  "en": "Config",
+  "max": 81
  },
  {
   "id": 19,
   "ja": "コンフィグメニュー",
-  "en": "",
-  "max": 90
+  "en": "Config menu",
+  "max": 288
  },
  {
   "id": 20,
   "ja": "かこへんせい",
-  "en": "",
-  "max": 65
+  "en": "Past Party",
+  "max": 81
  },
  {
   "id": 21,
   "ja": "かこパーティへんせい",
-  "en": "",
-  "max": 105
+  "en": "Form the past party",
+  "max": 288
  },
  {
   "id": 22,
   "ja": "ＰＬＡＹ",
-  "en": "",
-  "max": 36
+  "en": "PLAY",
+  "max": 81
  },
  {
   "id": 24,
   "ja": "Ｇ",
-  "en": "",
-  "max": 10
+  "en": "G",
+  "max": 81
  },
  {
   "id": 26,
   "ja": "：",
-  "en": "",
-  "max": 4
+  "en": ":",
+  "max": 81
  },
  {
   "id": 28,
   "ja": "げんざいのＥＸＰ",
-  "en": "",
+  "en": "Current EXP",
   "max": 81
  },
  {
   "id": 30,
   "ja": "つぎのＬＥＶＥＬまで",
-  "en": "",
-  "max": 99
+  "en": "To next LEVEL",
+  "max": 288
  },
  {
   "id": 32,
   "ja": "／",
-  "en": "",
-  "max": 11
+  "en": "/",
+  "max": 81
  },
  {
   "id": 34,
   "ja": "ＨＰ",
-  "en": "",
-  "max": 19
+  "en": "HP",
+  "max": 81
  },
  {
   "id": 36,
   "ja": "ＬＶ",
-  "en": "",
-  "max": 18
+  "en": "LV",
+  "max": 81
  },
  {
   "id": 38,
   "ja": "－",
-  "en": "",
-  "max": 9
+  "en": "-",
+  "max": 81
  },
  {
   "id": 40,
   "ja": "％",
-  "en": "",
-  "max": 12
+  "en": "%",
+  "max": 81
  },
  {
   "id": 42,
   "ja": "炎",
-  "en": "",
-  "max": 13
+  "en": "Fire",
+  "max": 81
  },
  {
   "id": 44,
   "ja": "冷",
-  "en": "",
-  "max": 13
+  "en": "Cold",
+  "max": 81
  },
  {
   "id": 46,
   "ja": "雷",
-  "en": "",
-  "max": 13
+  "en": "Thunder",
+  "max": 81
  },
  {
   "id": 48,
   "ja": "地",
-  "en": "",
-  "max": 12
+  "en": "Earth",
+  "max": 81
  },
  {
   "id": 50,
   "ja": "毒",
-  "en": "",
-  "max": 13
+  "en": "Poison",
+  "max": 81
  },
  {
   "id": 52,
   "ja": "風",
-  "en": "",
-  "max": 13
+  "en": "Wind",
+  "max": 81
  },
  {
   "id": 54,
   "ja": "水",
-  "en": "",
-  "max": 13
+  "en": "Water",
+  "max": 81
  },
  {
   "id": 56,
   "ja": "聖",
-  "en": "",
-  "max": 13
+  "en": "Holy",
+  "max": 81
  },
  {
   "id": 58,
   "ja": "即死",
-  "en": "",
-  "max": 26
+  "en": "Death",
+  "max": 81
  },
  {
   "id": 60,
   "ja": "毒",
-  "en": "",
-  "max": 13
+  "en": "Poison",
+  "max": 81
  },
  {
   "id": 62,
   "ja": "石化",
-  "en": "",
-  "max": 25
+  "en": "Petrify",
+  "max": 81
  },
  {
   "id": 64,
   "ja": "暗闇",
-  "en": "",
-  "max": 26
+  "en": "Darkness",
+  "max": 81
  },
  {
   "id": 66,
   "ja": "沈黙",
-  "en": "",
-  "max": 26
+  "en": "Silence",
+  "max": 81
  },
  {
   "id": 68,
   "ja": "バーサク",
-  "en": "",
-  "max": 42
+  "en": "Berserk",
+  "max": 81
  },
  {
   "id": 70,
   "ja": "ゾンビ",
-  "en": "",
-  "max": 32
+  "en": "Zombie",
+  "max": 81
  },
  {
   "id": 72,
   "ja": "睡眠",
-  "en": "",
-  "max": 26
+  "en": "Sleep",
+  "max": 81
  },
  {
   "id": 74,
   "ja": "スロウ",
-  "en": "",
-  "max": 31
+  "en": "Slow",
+  "max": 81
  },
  {
   "id": 76,
   "ja": "ストップ",
-  "en": "",
-  "max": 41
+  "en": "Stop",
+  "max": 81
  },
  {
   "id": 78,
   "ja": "カーズ",
-  "en": "",
-  "max": 31
+  "en": "Curse",
+  "max": 81
  },
  {
   "id": 80,
   "ja": "混乱",
-  "en": "",
-  "max": 25
+  "en": "Confusion",
+  "max": 81
  },
  {
   "id": 82,
   "ja": "吸収",
-  "en": "",
-  "max": 25
+  "en": "Absorb",
+  "max": 81
  },
  {
   "id": 84,
   "ja": "選択できません",
-  "en": "",
-  "max": 78
+  "en": "Cannot select",
+  "max": 288
  },
  {
   "id": 86,
   "ja": "作製中です",
-  "en": "",
-  "max": 60
+  "en": "Under construction",
+  "max": 288
  },
  {
   "id": 88,
   "ja": "ショップ",
-  "en": "",
-  "max": 40
+  "en": "Shop",
+  "max": 81
  },
  {
   "id": 90,
   "ja": "ロード",
-  "en": "",
-  "max": 32
+  "en": "Load",
+  "max": 81
  },
  {
   "id": 92,
   "ja": "かりのやど",
-  "en": "",
-  "max": 52
+  "en": "Temp Inn",
+  "max": 81
  },
  {
   "id": 93,
   "ja": "かりのやどやです",
-  "en": "",
-  "max": 84
+  "en": "A temporary inn",
+  "max": 288
  },
  {
   "id": 94,
   "ja": "はい",
-  "en": "",
-  "max": 22
+  "en": "Yes",
+  "max": 288
  },
  {
   "id": 96,
   "ja": "いいえ",
-  "en": "",
-  "max": 33
+  "en": "No",
+  "max": 81
  },
  {
   "id": 98,
   "ja": "ジャンク屋",
-  "en": "",
-  "max": 53
+  "en": "Junk Shop",
+  "max": 81
  },
  {
   "id": 100,
   "ja": "（",
-  "en": "",
-  "max": 6
+  "en": "(",
+  "max": 81
  },
  {
   "id": 102,
   "ja": "）",
-  "en": "",
-  "max": 6
+  "en": ")",
+  "max": 81
  },
  {
   "id": 104,
   "ja": "アビリティ",
-  "en": "",
-  "max": 50
+  "en": "Ability",
+  "max": 81
  },
  {
   "id": 105,
   "ja": "Ｇ．Ｆ．のアビリティを使用します",
-  "en": "",
-  "max": 153
+  "en": "Use a G.F.'s abilities",
+  "max": 288
  },
  {
   "id": 106,
   "ja": "いれかえ",
-  "en": "",
-  "max": 44
+  "en": "Switch",
+  "max": 81
  },
  {
   "id": 107,
   "ja": "パーティを編成します",
-  "en": "",
-  "max": 107
+  "en": "Form the party",
+  "max": 288
  },
  {
   "id": 108,
   "ja": "ショップに行ったことがない！",
-  "en": "",
-  "max": 146
+  "en": "You haven't been to a shop!",
+  "max": 288
  },
  {
   "id": 110,
   "ja": "チュートリアル",
-  "en": "",
-  "max": 73
+  "en": "Tutorial",
+  "max": 81
  },
  {
   "id": 111,
   "ja": "各種説明",
-  "en": "",
-  "max": 51
+  "en": "Explanations of all kinds",
+  "max": 288
  },
  {
   "id": 112,
   "ja": "Ｓ．ＬＶ．",
-  "en": "",
-  "max": 35
+  "en": "S.LV.",
+  "max": 81
  },
  {
   "id": 113,
   "ja": "ＳｅｅＤレベル",
-  "en": "",
-  "max": 64
+  "en": "SeeD Level",
+  "max": 288
  },
  {
   "id": 114,
   "ja": "Ａ",
-  "en": "",
-  "max": 9
+  "en": "A",
+  "max": 81
  },
  {
   "id": 115,
   "ja": "エース",
-  "en": "",
-  "max": 31
+  "en": "Ace",
+  "max": 288
  },
  {
   "id": 116,
   "ja": "現在のＨＰが変化しますが\nよろしいですか？",
-  "en": "",
-  "max": 136
+  "en": "Your current HP will change.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 118,
   "ja": "－－－",
-  "en": "",
-  "max": 27
+  "en": "---",
+  "max": 81
  },
  {
   "id": 120,
   "ja": "ヘルプ",
-  "en": "",
-  "max": 34
+  "en": "Help",
+  "max": 81
  },
  {
   "id": 121,
   "ja": "Ｆ．Ｆ．Ⅲ情報コーナー",
-  "en": "",
-  "max": 107
+  "en": "F.F.VIII Information Corner",
+  "max": 288
  },
  {
   "id": 122,
   "ja": "ＴＥＳＴ",
-  "en": "",
-  "max": 38
+  "en": "TEST",
+  "max": 81
  },
  {
   "id": 123,
   "ja": "ＳｅｅＤランクが上がる、ＳｅｅＤ筆記試験を受けます",
-  "en": "",
-  "max": 253
+  "en": "Take a SeeD written test to raise your rank",
+  "max": 288
  },
  {
   "id": 124,
   "ja": "復習",
-  "en": "",
-  "max": 25
+  "en": "Review",
+  "max": 81
  },
  {
   "id": 125,
   "ja": "ＳｅｅＤ筆記試験の復習をします",
-  "en": "",
-  "max": 160
+  "en": "Review the SeeD written tests",
+  "max": 288
  },
  {
   "id": 126,
   "ja": "何もおきない",
-  "en": "",
-  "max": 66
+  "en": "Nothing happens",
+  "max": 288
  },
  {
   "id": 128,
   "ja": "ＴＩＭＥ",
-  "en": "",
-  "max": 37
+  "en": "TIME",
+  "max": 81
  },
  {
   "id": 129,
   "ja": "ＴＩＭＥＣＯＵＮＴ",
-  "en": "",
-  "max": 86
+  "en": "TIMECOUNT",
+  "max": 288
  }
 ]

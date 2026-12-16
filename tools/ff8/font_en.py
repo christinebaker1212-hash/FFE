@@ -91,10 +91,10 @@ def encode(text):
     import re
     out = bytearray(); i = 0; prev = ' '
     while i < len(text):
-        m = re.match(r'\{([0-9A-F]{2})(?::([0-9A-F]{2}))?\}', text[i:])
+        m = re.match(r'\{([0-9A-F]{2})((?::[0-9A-F]{2}){0,2})\}', text[i:])
         if m:
             out.append(int(m.group(1), 16))
-            if m.group(2): out.append(int(m.group(2), 16))
+            out += bytes(int(x, 16) for x in m.group(2).split(':')[1:])
             i += m.end(); prev = ' '; continue
         ch = text[i]
         if ch == '\n': out.append(0x02); prev = ' '

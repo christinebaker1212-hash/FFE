@@ -2,3475 +2,3532 @@
  {
   "id": 1,
   "ja": "３人パーティを作ってください",
-  "en": "",
-  "max": 146
+  "en": "Form a party of three",
+  "max": 288
  },
  {
   "id": 3,
   "ja": "ジャンクションパーティーを設定してください",
-  "en": "",
-  "max": 219
+  "en": "Set up a junction party",
+  "max": 288
  },
  {
   "id": 4,
   "ja": "パーティからはずせません",
-  "en": "",
-  "max": 126
+  "en": "Can't be removed from the party",
+  "max": 288
  },
  {
   "id": 6,
   "ja": "パーティに入れられません",
-  "en": "",
-  "max": 127
+  "en": "Can't be added to the party",
+  "max": 288
  },
  {
   "id": 1000,
   "ja": "カタカナ",
-  "en": "",
-  "max": 42
+  "en": "ABC",
+  "max": 86
  },
  {
   "id": 1002,
   "ja": "ひらがな",
-  "en": "",
-  "max": 44
+  "en": "abc",
+  "max": 288
  },
  {
   "id": 1004,
   "ja": "えいすう",
-  "en": "",
-  "max": 43
+  "en": "123",
+  "max": 86
  },
  {
   "id": 1006,
   "ja": "もどる",
-  "en": "",
-  "max": 31
+  "en": "Back",
+  "max": 86
  },
  {
   "id": 1008,
   "ja": "決定",
-  "en": "",
-  "max": 26
+  "en": "Confirm",
+  "max": 86
  },
  {
   "id": 1010,
   "ja": "デフォルト",
-  "en": "",
-  "max": 52
+  "en": "Default",
+  "max": 86
  },
  {
   "id": 1012,
   "ja": "名前入力",
-  "en": "",
-  "max": 50
+  "en": "Name Entry",
+  "max": 86
  },
  {
   "id": 1014,
   "ja": "名前を決めてください。",
-  "en": "",
-  "max": 118
+  "en": "Please decide on a name.",
+  "max": 288
  },
  {
   "id": 1016,
   "ja": "スコール",
-  "en": "",
-  "max": 41
+  "en": "Squall",
+  "max": 86
  },
  {
   "id": 1018,
   "ja": "リノア",
-  "en": "",
-  "max": 30
+  "en": "Rinoa",
+  "max": 86
  },
  {
   "id": 1020,
   "ja": "アンジェロ",
-  "en": "",
-  "max": 52
+  "en": "Angelo",
+  "max": 86
  },
  {
   "id": 1022,
   "ja": "ケツァクウァトル",
-  "en": "",
-  "max": 83
+  "en": "Quetzacoatl",
+  "max": 86
  },
  {
   "id": 1024,
   "ja": "シヴァ",
-  "en": "",
-  "max": 31
+  "en": "Shiva",
+  "max": 86
  },
  {
   "id": 1026,
   "ja": "イフリート",
-  "en": "",
-  "max": 50
+  "en": "Ifrit",
+  "max": 86
  },
  {
   "id": 1028,
   "ja": "セイレーン",
-  "en": "",
-  "max": 50
+  "en": "Siren",
+  "max": 86
  },
  {
   "id": 1030,
   "ja": "ブラザーズ",
-  "en": "",
-  "max": 55
+  "en": "Brothers",
+  "max": 86
  },
  {
   "id": 1032,
   "ja": "ディアボロス",
-  "en": "",
-  "max": 63
+  "en": "Diablos",
+  "max": 86
  },
  {
   "id": 1034,
   "ja": "カーバンクル",
-  "en": "",
-  "max": 62
+  "en": "Carbuncle",
+  "max": 86
  },
  {
   "id": 1036,
   "ja": "リヴァイアサン",
-  "en": "",
-  "max": 71
+  "en": "Leviathan",
+  "max": 86
  },
  {
   "id": 1038,
   "ja": "パンデモニウム",
-  "en": "",
-  "max": 75
+  "en": "Pandemonium",
+  "max": 86
  },
  {
   "id": 1040,
   "ja": "ケルベロス",
-  "en": "",
-  "max": 56
+  "en": "Cerberus",
+  "max": 86
  },
  {
   "id": 1042,
   "ja": "アレクサンダー",
-  "en": "",
-  "max": 72
+  "en": "Alexander",
+  "max": 86
  },
  {
   "id": 1044,
   "ja": "グラシャラボラス",
-  "en": "",
+  "en": "G-Labolas",
   "max": 86
  },
  {
   "id": 1046,
   "ja": "バハムート",
-  "en": "",
-  "max": 54
+  "en": "Bahamut",
+  "max": 86
  },
  {
   "id": 1048,
   "ja": "サボテンダー",
-  "en": "",
-  "max": 65
+  "en": "Sabotender",
+  "max": 86
  },
  {
   "id": 1050,
   "ja": "トンベリ",
-  "en": "",
-  "max": 42
+  "en": "Tonberry",
+  "max": 86
  },
  {
   "id": 1052,
   "ja": "エデン",
-  "en": "",
-  "max": 32
+  "en": "Eden",
+  "max": 86
  },
  {
   "id": 1054,
   "ja": "あいうえお",
-  "en": "",
-  "max": 54
+  "en": "abcde",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1056,
   "ja": "まみむめも",
-  "en": "",
-  "max": 54
+  "en": "fghij",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1058,
   "ja": "がぎぐげご",
-  "en": "",
-  "max": 56
+  "en": "klmno",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1060,
   "ja": "かきくけこ",
-  "en": "",
-  "max": 53
+  "en": "pqrst",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1062,
   "ja": "や　ゆ　よ",
-  "en": "",
-  "max": 47
+  "en": "uvwxy",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1064,
   "ja": "ざじずぜぞ",
-  "en": "",
-  "max": 56
+  "en": "z    ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1066,
   "ja": "さしすせそ",
-  "en": "",
-  "max": 53
+  "en": "01234",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1068,
   "ja": "らりるれろ",
-  "en": "",
-  "max": 50
+  "en": "56789",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1070,
   "ja": "だぢづでど",
-  "en": "",
-  "max": 54
+  "en": "!?…+-",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1072,
   "ja": "たちつてと",
-  "en": "",
-  "max": 55
+  "en": "*/%&=",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1074,
   "ja": "ぁぃぅぇぉ",
-  "en": "",
-  "max": 43
+  "en": "·.,:~",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1076,
   "ja": "ばびぶべぼ",
-  "en": "",
-  "max": 58
+  "en": "“”()'",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1078,
   "ja": "なにぬねの",
-  "en": "",
-  "max": 55
+  "en": "ABCDE",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1080,
   "ja": "ゃゅょっー",
-  "en": "",
-  "max": 46
+  "en": "FGHIJ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1082,
   "ja": "ぱぴぷぺぽ",
-  "en": "",
-  "max": 58
+  "en": "KLMNO",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1084,
   "ja": "はひふへほ",
-  "en": "",
-  "max": 56
+  "en": "PQRST",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1086,
   "ja": "わ　を　ん",
-  "en": "",
-  "max": 46
+  "en": "UVWXY",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1088,
   "ja": "　、。・～",
-  "en": "",
-  "max": 38
+  "en": "Z    ",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1092,
   "ja": "アイウエオ",
-  "en": "",
-  "max": 53
+  "en": "ABCDE",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1094,
   "ja": "マミムメモ",
-  "en": "",
-  "max": 54
+  "en": "FGHIJ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1096,
   "ja": "ガギグゲゴ",
-  "en": "",
-  "max": 55
+  "en": "KLMNO",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1098,
   "ja": "カキクケコ",
-  "en": "",
-  "max": 53
+  "en": "PQRST",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1100,
   "ja": "ヤ　ユ　ヨ",
-  "en": "",
-  "max": 48
+  "en": "UVWXY",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1102,
   "ja": "ザジズゼゾ",
-  "en": "",
-  "max": 56
+  "en": "Z    ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1104,
   "ja": "サシスセソ",
-  "en": "",
-  "max": 53
+  "en": "01234",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1106,
   "ja": "ラリルレロ",
-  "en": "",
-  "max": 51
+  "en": "56789",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1108,
   "ja": "ダヂヅデド",
-  "en": "",
-  "max": 56
+  "en": "!?…+-",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1110,
   "ja": "タチツテト",
-  "en": "",
-  "max": 55
+  "en": "*/%&=",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1112,
   "ja": "ァィゥェォ",
-  "en": "",
-  "max": 44
+  "en": "·.,:~",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1114,
   "ja": "バビブベボ",
-  "en": "",
-  "max": 57
+  "en": "“”()'",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1116,
   "ja": "ナニヌネノ",
-  "en": "",
-  "max": 54
+  "en": "abcde",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1118,
   "ja": "ャュョッー",
-  "en": "",
-  "max": 46
+  "en": "fghij",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1120,
   "ja": "パピプペポ",
-  "en": "",
-  "max": 57
+  "en": "klmno",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1122,
   "ja": "ハヒフヘホ",
-  "en": "",
-  "max": 54
+  "en": "pqrst",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1124,
   "ja": "ワ　ヲ　ン",
-  "en": "",
-  "max": 47
+  "en": "uvwxy",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1126,
   "ja": "ヴ、。・～",
-  "en": "",
-  "max": 41
+  "en": "z    ",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1130,
   "ja": "ＡＢＣＤＥ",
-  "en": "",
-  "max": 46
+  "en": "ABCDE",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1132,
   "ja": "ＦＧＨＩＪ",
-  "en": "",
-  "max": 44
+  "en": "FGHIJ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1134,
   "ja": "ＫＬＭＮＯ",
-  "en": "",
-  "max": 50
+  "en": "KLMNO",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1136,
   "ja": "ＰＱＲＳＴ",
-  "en": "",
-  "max": 48
+  "en": "PQRST",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1138,
   "ja": "ＵＶＷＸＹ",
-  "en": "",
-  "max": 47
+  "en": "UVWXY",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1140,
   "ja": "Ｚ　　　　",
-  "en": "",
-  "max": 41
+  "en": "Z    ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1142,
   "ja": "０１２３４",
-  "en": "",
-  "max": 45
+  "en": "01234",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1144,
   "ja": "５６７８９",
-  "en": "",
-  "max": 45
+  "en": "56789",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1146,
   "ja": "！？…＋－",
-  "en": "",
-  "max": 44
+  "en": "!?…+-",
+  "max": 288,
+  "chars": "*=~·“”"
  },
  {
   "id": 1148,
   "ja": "＊／％＆＝",
-  "en": "",
-  "max": 51
+  "en": "*/%&=",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1150,
   "ja": "・．，：　",
-  "en": "",
-  "max": 27
+  "en": "·.,: ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1152,
   "ja": "「」（）　",
-  "en": "",
-  "max": 32
+  "en": "“”() ",
+  "max": 86,
+  "chars": "*=~·“”"
  },
  {
   "id": 1156,
   "ja": "ボコ",
-  "en": "",
-  "max": 22
+  "en": "Boko",
+  "max": 86
  },
  {
   "id": 1158,
   "ja": "グリーヴァ",
-  "en": "",
-  "max": 50
+  "en": "Griever",
+  "max": 86
  },
  {
   "id": 1162,
   "ja": "",
   "en": "",
-  "max": 0
+  "max": 86
  },
  {
   "id": 2000,
   "ja": "バイブレーション機能",
-  "en": "",
-  "max": 106
+  "en": "Vibration",
+  "max": 288
  },
  {
   "id": 2001,
   "ja": "バイブレーション機能を設定します",
-  "en": "",
-  "max": 173
+  "en": "Set the vibration function",
+  "max": 288
  },
  {
   "id": 2002,
   "ja": "ＯＮ",
-  "en": "",
-  "max": 20
+  "en": "ON",
+  "max": 130
  },
  {
   "id": 2004,
   "ja": "ＯＦＦ",
-  "en": "",
-  "max": 29
+  "en": "OFF",
+  "max": 130
  },
  {
   "id": 2006,
   "ja": "バイブレーション機能を使用することはできません",
-  "en": "",
-  "max": 246
+  "en": "The vibration function cannot be used",
+  "max": 288
  },
  {
   "id": 2008,
   "ja": "バイブレーション機能はＯＮになっています",
-  "en": "",
-  "max": 211
+  "en": "The vibration function is ON",
+  "max": 288
  },
  {
   "id": 2010,
   "ja": "バイブレーション機能はＯＦＦになっています",
-  "en": "",
-  "max": 220
+  "en": "The vibration function is OFF",
+  "max": 288
  },
  {
   "id": 2012,
   "ja": "バトルスピード",
-  "en": "",
-  "max": 75
+  "en": "Battle Speed",
+  "max": 130
  },
  {
   "id": 2013,
   "ja": "バトルのスピードを設定します",
-  "en": "",
-  "max": 153
+  "en": "Set the speed of battles",
+  "max": 288
  },
  {
   "id": 2014,
   "ja": "バトルメッセージ",
-  "en": "",
-  "max": 85
+  "en": "Battle Message",
+  "max": 130
  },
  {
   "id": 2015,
   "ja": "バトルのメッセージのスピードを設定します",
-  "en": "",
-  "max": 216
+  "en": "Set the speed of battle messages",
+  "max": 288
  },
  {
   "id": 2016,
   "ja": "フィールドメッセージ",
-  "en": "",
-  "max": 102
+  "en": "Field Message",
+  "max": 288
  },
  {
   "id": 2017,
   "ja": "フィールドのメッセージのスピードを設定します",
-  "en": "",
-  "max": 233
+  "en": "Set the speed of field messages",
+  "max": 288
  },
  {
   "id": 2018,
   "ja": "アナログ入力左右反転",
-  "en": "",
-  "max": 121
+  "en": "Reverse Analog L/R",
+  "max": 288
  },
  {
   "id": 2020,
   "ja": "アナログ入力",
-  "en": "",
-  "max": 70
+  "en": "Analog Input",
+  "max": 130
  },
  {
   "id": 2021,
   "ja": "アナログスティックの反応を設定します",
-  "en": "",
-  "max": 196
+  "en": "Set the analog stick's response",
+  "max": 288
  },
  {
   "id": 2022,
   "ja": "カメラ動作確率",
-  "en": "",
-  "max": 82
+  "en": "Camera Rate",
+  "max": 130
  },
  {
   "id": 2023,
   "ja": "バトルのカメラの動作確率を設定します",
-  "en": "",
-  "max": 204
+  "en": "Set how often the battle camera moves",
+  "max": 288
  },
  {
   "id": 2024,
   "ja": "動く",
-  "en": "",
-  "max": 22
+  "en": "Moves",
+  "max": 130
  },
  {
   "id": 2026,
   "ja": "動かない",
-  "en": "",
-  "max": 45
+  "en": "Doesn't move",
+  "max": 288
  },
  {
   "id": 2028,
   "ja": "ＡＴＢ",
-  "en": "",
-  "max": 28
+  "en": "ATB",
+  "max": 130
  },
  {
   "id": 2029,
   "ja": "ＡＴＢを設定します",
-  "en": "",
-  "max": 95
+  "en": "Set the ATB",
+  "max": 288
  },
  {
   "id": 2030,
   "ja": "アクティブ",
-  "en": "",
-  "max": 51
+  "en": "Active",
+  "max": 130
  },
  {
   "id": 2032,
   "ja": "ウェイト",
-  "en": "",
-  "max": 40
+  "en": "Wait",
+  "max": 130
  },
  {
   "id": 2034,
   "ja": "カーソル",
-  "en": "",
-  "max": 41
+  "en": "Cursor",
+  "max": 130
  },
  {
   "id": 2035,
   "ja": "カーソルの位置を設定します",
-  "en": "",
-  "max": 145
+  "en": "Set the cursor position",
+  "max": 288
  },
  {
   "id": 2036,
   "ja": "記憶",
-  "en": "",
-  "max": 25
+  "en": "Memory",
+  "max": 130
  },
  {
   "id": 2038,
   "ja": "初期",
-  "en": "",
-  "max": 26
+  "en": "Initial",
+  "max": 130
  },
  {
   "id": 2040,
   "ja": "話す／決定",
-  "en": "",
-  "max": 61
+  "en": "Talk/Confirm",
+  "max": 130
  },
  {
   "id": 2042,
   "ja": "歩く／キャンセル",
-  "en": "",
-  "max": 86
+  "en": "Walk/Cancel",
+  "max": 130
  },
  {
   "id": 2044,
   "ja": "話す",
-  "en": "",
-  "max": 24
+  "en": "Talk",
+  "max": 130
  },
  {
   "id": 2046,
   "ja": "メニュー",
-  "en": "",
-  "max": 41
+  "en": "Menu",
+  "max": 288
  },
  {
   "id": 2048,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2050,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2052,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2054,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2056,
   "ja": "歩く",
-  "en": "",
-  "max": 23
+  "en": "Walk",
+  "max": 130
  },
  {
   "id": 2058,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2060,
   "ja": "決定",
-  "en": "",
-  "max": 26
+  "en": "Confirm",
+  "max": 130
  },
  {
   "id": 2062,
   "ja": "キャンセル",
-  "en": "",
-  "max": 52
+  "en": "Cancel",
+  "max": 130
  },
  {
   "id": 2064,
   "ja": "ステータスきりかえ",
-  "en": "",
-  "max": 93
+  "en": "Switch Status",
+  "max": 130
  },
  {
   "id": 2066,
   "ja": "キャラクタ変更",
-  "en": "",
-  "max": 75
+  "en": "Switch Char.",
+  "max": 130
  },
  {
   "id": 2068,
   "ja": "選択ウィンドウきりかえ",
-  "en": "",
-  "max": 116
+  "en": "Switch selection window",
+  "max": 288
  },
  {
   "id": 2070,
   "ja": "トリガー",
-  "en": "",
-  "max": 41
+  "en": "Trigger",
+  "max": 130
  },
  {
   "id": 2072,
   "ja": "逃げる（{05:21}同時押し）",
-  "en": "",
-  "max": 94
+  "en": "Flee (with {05:21})",
+  "max": 130
  },
  {
   "id": 2074,
   "ja": "逃げる（{05:20}同時押し）",
-  "en": "",
-  "max": 94
+  "en": "Flee (with {05:20})",
+  "max": 130
  },
  {
   "id": 2076,
   "ja": "カーソル移動",
-  "en": "",
-  "max": 66
+  "en": "Move Cursor",
+  "max": 130
  },
  {
   "id": 2078,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2080,
   "ja": "乗り降り／調べる",
-  "en": "",
-  "max": 90
+  "en": "Ride/Examine",
+  "max": 130
  },
  {
   "id": 2082,
   "ja": "後退する",
-  "en": "",
-  "max": 47
+  "en": "Reverse",
+  "max": 130
  },
  {
   "id": 2084,
   "ja": "前進する",
-  "en": "",
-  "max": 47
+  "en": "Forward",
+  "max": 130
  },
  {
   "id": 2086,
   "ja": "メニュー",
-  "en": "",
-  "max": 41
+  "en": "Menu",
+  "max": 288
  },
  {
   "id": 2088,
   "ja": "左を見る",
-  "en": "",
-  "max": 44
+  "en": "Look left",
+  "max": 288
  },
  {
   "id": 2090,
   "ja": "右を見る",
-  "en": "",
-  "max": 44
+  "en": "Look right",
+  "max": 288
  },
  {
   "id": 2092,
   "ja": "未使用",
-  "en": "",
-  "max": 37
+  "en": "Unused",
+  "max": 130
  },
  {
   "id": 2094,
   "ja": "視点切りかえ",
-  "en": "",
-  "max": 69
+  "en": "Switch View",
+  "max": 130
  },
  {
   "id": 2096,
   "ja": "歩く／方向転換（乗り物）",
-  "en": "",
-  "max": 130
+  "en": "Walk/Turn (vehicle)",
+  "max": 288
  },
  {
   "id": 2098,
   "ja": "乗り物の前進／後退",
-  "en": "",
-  "max": 109
+  "en": "Vehicle forward/reverse",
+  "max": 288
  },
  {
   "id": 2100,
   "ja": "フィールドマップでのキー操作",
-  "en": "",
-  "max": 150
+  "en": "Controls on the field map",
+  "max": 288
  },
  {
   "id": 2102,
   "ja": "バトルでのキー操作",
-  "en": "",
-  "max": 102
+  "en": "Controls in battle",
+  "max": 288
  },
  {
   "id": 2104,
   "ja": "ワールドマップでのキー操作",
-  "en": "",
-  "max": 142
+  "en": "Controls on the world map",
+  "max": 288
  },
  {
   "id": 2106,
   "ja": "サウンド",
-  "en": "",
-  "max": 42
+  "en": "Sound",
+  "max": 130
  },
  {
   "id": 2107,
   "ja": "サウンドの種類を設定します",
-  "en": "",
-  "max": 146
+  "en": "Set the type of sound",
+  "max": 288
  },
  {
   "id": 2108,
   "ja": "モノラル",
-  "en": "",
-  "max": 43
+  "en": "Mono",
+  "max": 130
  },
  {
   "id": 2110,
   "ja": "ステレオ",
-  "en": "",
-  "max": 41
+  "en": "Stereo",
+  "max": 130
  },
  {
   "id": 2112,
   "ja": "コントローラ",
-  "en": "",
-  "max": 63
+  "en": "Controller",
+  "max": 130
  },
  {
   "id": 2113,
   "ja": "コントローラの設定を変更します",
-  "en": "",
-  "max": 165
+  "en": "Change the controller settings",
+  "max": 288
  },
  {
   "id": 2114,
   "ja": "ノーマル",
-  "en": "",
-  "max": 42
+  "en": "Normal",
+  "max": 130
  },
  {
   "id": 2116,
   "ja": "カスタム",
-  "en": "",
-  "max": 41
+  "en": "Custom",
+  "max": 130
  },
  {
   "id": 2117,
   "ja": "コントローラの設定　{05:3B}でカスタマイズ",
-  "en": "",
-  "max": 181
+  "en": "Controller settings  {05:3B} to customize",
+  "max": 288
  },
  {
   "id": 2118,
   "ja": "はやい",
-  "en": "",
-  "max": 32
+  "en": "Fast",
+  "max": 288
  },
  {
   "id": 2120,
   "ja": "おそい",
-  "en": "",
-  "max": 33
+  "en": "Slow",
+  "max": 130
  },
  {
   "id": 2122,
   "ja": "ライブラ",
-  "en": "",
-  "max": 43
+  "en": "Libra",
+  "max": 130
  },
  {
   "id": 2123,
   "ja": "ライブラでアップにするかを設定します",
-  "en": "",
-  "max": 195
+  "en": "Set whether Libra zooms in",
+  "max": 288
  },
  {
   "id": 2124,
   "ja": "いつも",
-  "en": "",
-  "max": 32
+  "en": "Always",
+  "max": 130
  },
  {
   "id": 2126,
   "ja": "最初だけ",
-  "en": "",
-  "max": 48
+  "en": "First only",
+  "max": 130
  },
  {
   "id": 2128,
   "ja": "{05:3B}で終了　{05:38}でデフォルト",
-  "en": "",
-  "max": 108
+  "en": "{05:3B} to finish  {05:38} for default",
+  "max": 288
  },
  {
   "id": 2130,
   "ja": "ボタンのわりあて",
-  "en": "",
-  "max": 84
+  "en": "Button Setup",
+  "max": 130
  },
  {
   "id": 2132,
   "ja": "{05:25}でアナログスティックの左右交換",
-  "en": "",
-  "max": 166
+  "en": "{05:25} to swap the analog sticks' left/right",
+  "max": 288
  },
  {
   "id": 2134,
   "ja": "アナログコントローラのための設定です",
-  "en": "",
-  "max": 200
+  "en": "Settings for analog controllers",
+  "max": 288
  },
  {
   "id": 2136,
   "ja": "デュアルショックのための設定です",
-  "en": "",
-  "max": 173
+  "en": "Settings for the DualShock",
+  "max": 288
  },
  {
   "id": 2138,
   "ja": "左スティック",
-  "en": "",
-  "max": 61
+  "en": "Left Stick",
+  "max": 130
  },
  {
   "id": 2140,
   "ja": "右スティック",
-  "en": "",
-  "max": 61
+  "en": "Right Stick",
+  "max": 130
  },
  {
   "id": 2144,
   "ja": "　０％",
-  "en": "",
-  "max": 29
+  "en": "  0%",
+  "max": 130
  },
  {
   "id": 2146,
   "ja": "１００％",
-  "en": "",
-  "max": 39
+  "en": "100%",
+  "max": 130
  },
  {
   "id": 3016,
   "ja": "連続剣オート処理",
-  "en": "",
-  "max": 96
+  "en": "Flurry Auto",
+  "max": 109
  },
  {
   "id": 3017,
   "ja": "連続剣のオート処理を設定します",
-  "en": "",
-  "max": 174
+  "en": "Set automatic handling of Flurry",
+  "max": 288
  },
  {
   "id": 3018,
   "ja": "デュエル自動機能",
-  "en": "",
-  "max": 90
+  "en": "Duel Auto",
+  "max": 109
  },
  {
   "id": 3019,
   "ja": "デュエルのオート処理を設定します",
-  "en": "",
-  "max": 178
+  "en": "Set automatic handling of Duel",
+  "max": 288
  },
  {
   "id": 3020,
   "ja": "ＯＮ",
-  "en": "",
-  "max": 20
+  "en": "ON",
+  "max": 109
  },
  {
   "id": 3022,
   "ja": "ＯＦＦ",
-  "en": "",
-  "max": 29
+  "en": "OFF",
+  "max": 109
  },
  {
   "id": 3025,
   "ja": "基本ステータス",
-  "en": "",
-  "max": 77
+  "en": "Basic Status",
+  "max": 109
  },
  {
   "id": 3027,
   "ja": "属性・ステータス攻防",
-  "en": "",
-  "max": 109
+  "en": "Elem./Status Atk/Def",
+  "max": 288
  },
  {
   "id": 3029,
   "ja": "Ｇ．Ｆ．との相性",
-  "en": "",
-  "max": 75
+  "en": "G.F. Compat.",
+  "max": 109
  },
  {
   "id": 3030,
   "ja": "連続剣バー表示",
-  "en": "",
-  "max": 85
+  "en": "Flurry Bar",
+  "max": 109
  },
  {
   "id": 3031,
   "ja": "連続剣のバー表示を設定します",
-  "en": "",
-  "max": 163
+  "en": "Set the Flurry bar display",
+  "max": 288
  },
  {
   "id": 3032,
   "ja": "何も覚えませんがよろしいですか？",
-  "en": "",
-  "max": 173
+  "en": "You won't learn anything. Is that all right?",
+  "max": 288
  },
  {
   "id": 4000,
   "ja": "かいてんよてい",
-  "en": "",
-  "max": 75
+  "en": "Opening Soon",
+  "max": 132
  },
  {
   "id": 4002,
   "ja": "ティンバー　ペットショップ",
-  "en": "",
-  "max": 130
+  "en": "Timber Pet Shop",
+  "max": 288
  },
  {
   "id": 4003,
   "ja": "ティンバー",
-  "en": "",
-  "max": 50
+  "en": "Timber",
+  "max": 288
  },
  {
   "id": 4004,
   "ja": "バラム　ショップ",
-  "en": "",
-  "max": 81
+  "en": "Balamb Shop",
+  "max": 132
  },
  {
   "id": 4005,
   "ja": "バラム",
-  "en": "",
-  "max": 33
+  "en": "Balamb",
+  "max": 288
  },
  {
   "id": 4006,
   "ja": "ドール　ショップ",
-  "en": "",
-  "max": 80
+  "en": "Dollet Shop",
+  "max": 132
  },
  {
   "id": 4007,
   "ja": "ドール",
-  "en": "",
-  "max": 32
+  "en": "Dollet",
+  "max": 288
  },
  {
   "id": 4008,
   "ja": "ティンバー　ショップ",
-  "en": "",
-  "max": 98
+  "en": "Timber Shop",
+  "max": 132
  },
  {
   "id": 4009,
   "ja": "ティンバー",
-  "en": "",
-  "max": 50
+  "en": "Timber",
+  "max": 288
  },
  {
   "id": 4010,
   "ja": "デリングシティ　ショップ",
-  "en": "",
-  "max": 119
+  "en": "Deling City Shop",
+  "max": 288
  },
  {
   "id": 4011,
   "ja": "ガルバディア",
-  "en": "",
-  "max": 63
+  "en": "Galbadia",
+  "max": 288
  },
  {
   "id": 4012,
   "ja": "ウィンヒル　ショップ",
-  "en": "",
-  "max": 97
+  "en": "Winhill Shop",
+  "max": 132
  },
  {
   "id": 4013,
   "ja": "フラワーシティー",
-  "en": "",
-  "max": 81
+  "en": "Flower City",
+  "max": 288
  },
  {
   "id": 4014,
   "ja": "Ｆ．Ｈ．　ショップ",
-  "en": "",
-  "max": 75
+  "en": "F.H. Shop",
+  "max": 132
  },
  {
   "id": 4015,
   "ja": "フィッシャーマンズホライズン",
-  "en": "",
-  "max": 142
+  "en": "Fisherman's Horizon",
+  "max": 288
  },
  {
   "id": 4016,
   "ja": "トラビア　ショップ",
-  "en": "",
-  "max": 92
+  "en": "Trabia Shop",
+  "max": 132
  },
  {
   "id": 4017,
   "ja": "トラビア",
-  "en": "",
-  "max": 44
+  "en": "Trabia",
+  "max": 288
  },
  {
   "id": 4018,
   "ja": "エスタ　ショップ",
-  "en": "",
-  "max": 79
+  "en": "Esta Shop",
+  "max": 132
  },
  {
   "id": 4019,
   "ja": "エスタ",
-  "en": "",
-  "max": 31
+  "en": "Esta",
+  "max": 288
  },
  {
   "id": 4020,
   "ja": "バラム　ショップ",
-  "en": "",
-  "max": 81
+  "en": "Balamb Shop",
+  "max": 132
  },
  {
   "id": 4021,
   "ja": "バラム",
-  "en": "",
-  "max": 33
+  "en": "Balamb",
+  "max": 288
  },
  {
   "id": 4022,
   "ja": "ドール　ショップ",
-  "en": "",
-  "max": 80
+  "en": "Dollet Shop",
+  "max": 132
  },
  {
   "id": 4023,
   "ja": "ドール",
-  "en": "",
-  "max": 32
+  "en": "Dollet",
+  "max": 288
  },
  {
   "id": 4024,
   "ja": "ティンバー　ショップ",
-  "en": "",
-  "max": 98
+  "en": "Timber Shop",
+  "max": 132
  },
  {
   "id": 4025,
   "ja": "ティンバー",
-  "en": "",
-  "max": 50
+  "en": "Timber",
+  "max": 288
  },
  {
   "id": 4026,
   "ja": "デリングシティ　ショップ",
-  "en": "",
-  "max": 119
+  "en": "Deling City Shop",
+  "max": 288
  },
  {
   "id": 4027,
   "ja": "ガルバディア",
-  "en": "",
-  "max": 63
+  "en": "Galbadia",
+  "max": 288
  },
  {
   "id": 4028,
   "ja": "ウィンヒル　ショップ",
-  "en": "",
-  "max": 97
+  "en": "Winhill Shop",
+  "max": 132
  },
  {
   "id": 4029,
   "ja": "フラワーシティー",
-  "en": "",
-  "max": 81
+  "en": "Flower City",
+  "max": 288
  },
  {
   "id": 4030,
   "ja": "Ｆ．Ｈ．　ショップ",
-  "en": "",
-  "max": 75
+  "en": "F.H. Shop",
+  "max": 132
  },
  {
   "id": 4031,
   "ja": "フィッシャーマンズホライズン",
-  "en": "",
-  "max": 142
+  "en": "Fisherman's Horizon",
+  "max": 288
  },
  {
   "id": 4032,
   "ja": "トラビア　ショップ",
-  "en": "",
-  "max": 92
+  "en": "Trabia Shop",
+  "max": 132
  },
  {
   "id": 4033,
   "ja": "トラビア",
-  "en": "",
-  "max": 44
+  "en": "Trabia",
+  "max": 288
  },
  {
   "id": 4034,
   "ja": "ガーデンの男",
-  "en": "",
-  "max": 66
+  "en": "Garden Man",
+  "max": 132
  },
  {
   "id": 4035,
   "ja": "エスタ２",
-  "en": "",
-  "max": 40
+  "en": "Esta 2",
+  "max": 288
  },
  {
   "id": 4036,
   "ja": "エスタ　ペットショップ",
-  "en": "",
-  "max": 111
+  "en": "Esta Pet Shop",
+  "max": 288
  },
  {
   "id": 4037,
   "ja": "エスタ３",
-  "en": "",
-  "max": 40
+  "en": "Esta 3",
+  "max": 288
  },
  {
   "id": 4038,
   "ja": "エスタ　本屋",
-  "en": "",
-  "max": 65
+  "en": "Esta Bookstore",
+  "max": 132
  },
  {
   "id": 4039,
   "ja": "エスタ４",
-  "en": "",
-  "max": 40
+  "en": "Esta 4",
+  "max": 288
  },
  {
   "id": 4040,
   "ja": "エスタ　ショップ！！",
-  "en": "",
-  "max": 93
+  "en": "Esta Shop!!",
+  "max": 288
  },
  {
   "id": 4041,
   "ja": "エスタ５",
-  "en": "",
-  "max": 40
+  "en": "Esta 5",
+  "max": 288
  },
  {
   "id": 4066,
   "ja": "バラム　ジャンク屋",
-  "en": "",
-  "max": 94
+  "en": "Balamb Junk Shop",
+  "max": 132
  },
  {
   "id": 4067,
   "ja": "バラム",
-  "en": "",
-  "max": 33
+  "en": "Balamb",
+  "max": 288
  },
  {
   "id": 4068,
   "ja": "ドール　ジャンク屋",
-  "en": "",
-  "max": 93
+  "en": "Dollet Junk Shop",
+  "max": 132
  },
  {
   "id": 4069,
   "ja": "ドール",
-  "en": "",
-  "max": 32
+  "en": "Dollet",
+  "max": 288
  },
  {
   "id": 4070,
   "ja": "ティンバー　ジャンク屋",
-  "en": "",
-  "max": 111
+  "en": "Timber Junk Shop",
+  "max": 288
  },
  {
   "id": 4071,
   "ja": "ティンバー",
-  "en": "",
-  "max": 50
+  "en": "Timber",
+  "max": 288
  },
  {
   "id": 4072,
   "ja": "デリングシティ　ジャンク屋",
-  "en": "",
-  "max": 132
+  "en": "Deling City Junk Shop",
+  "max": 288
  },
  {
   "id": 4073,
   "ja": "ガルバディア",
-  "en": "",
-  "max": 63
+  "en": "Galbadia",
+  "max": 288
  },
  {
   "id": 4074,
   "ja": "ウィンヒル　ジャンク屋",
-  "en": "",
-  "max": 110
+  "en": "Winhill Junk Shop",
+  "max": 288
  },
  {
   "id": 4075,
   "ja": "フラワーシティー",
-  "en": "",
-  "max": 81
+  "en": "Flower City",
+  "max": 288
  },
  {
   "id": 4076,
   "ja": "Ｆ．Ｈ．　ジャンク屋",
-  "en": "",
-  "max": 88
+  "en": "F.H. Junk Shop",
+  "max": 132
  },
  {
   "id": 4077,
   "ja": "フッシャーマンズホライズン",
-  "en": "",
-  "max": 134
+  "en": "Fusherman's Horizon",
+  "max": 288
  },
  {
   "id": 4078,
   "ja": "トラビア　ジャンク屋",
-  "en": "",
-  "max": 105
+  "en": "Trabia Junk Shop",
+  "max": 288
  },
  {
   "id": 4079,
   "ja": "トラビア",
-  "en": "",
-  "max": 44
+  "en": "Trabia",
+  "max": 288
  },
  {
   "id": 4080,
   "ja": "エスタ　ジャンク屋",
-  "en": "",
-  "max": 92
+  "en": "Esta Junk Shop",
+  "max": 132
  },
  {
   "id": 4081,
   "ja": "エスタ",
-  "en": "",
-  "max": 31
+  "en": "Esta",
+  "max": 288
  },
  {
   "id": 4096,
   "ja": "ジャンクショップアビリティ",
-  "en": "",
-  "max": 130
+  "en": "Junk Shop Ability",
+  "max": 288
  },
  {
   "id": 4097,
   "ja": "アビリティ",
-  "en": "",
-  "max": 50
+  "en": "Ability",
+  "max": 288
  },
  {
   "id": 4100,
   "ja": "所持数",
-  "en": "",
-  "max": 39
+  "en": "Owned",
+  "max": 132
  },
  {
   "id": 4102,
   "ja": "所持金",
-  "en": "",
-  "max": 39
+  "en": "Money",
+  "max": 132
  },
  {
   "id": 4104,
   "ja": "かう",
-  "en": "",
-  "max": 21
+  "en": "Buy",
+  "max": 132
  },
  {
   "id": 4105,
   "ja": "アイテムを買います",
-  "en": "",
-  "max": 97
+  "en": "Buy items",
+  "max": 288
  },
  {
   "id": 4106,
   "ja": "うる",
-  "en": "",
-  "max": 20
+  "en": "Sell",
+  "max": 132
  },
  {
   "id": 4107,
   "ja": "アイテムを売ります",
-  "en": "",
-  "max": 96
+  "en": "Sell items",
+  "max": 288
  },
  {
   "id": 4108,
   "ja": "でる",
-  "en": "",
-  "max": 21
+  "en": "Exit",
+  "max": 288
  },
  {
   "id": 4109,
   "ja": "店から出ます",
-  "en": "",
-  "max": 68
+  "en": "Leave the shop",
+  "max": 288
  },
  {
   "id": 4110,
   "ja": "個数",
-  "en": "",
-  "max": 26
+  "en": "Qty",
+  "max": 132
  },
  {
   "id": 4112,
   "ja": "値段",
-  "en": "",
-  "max": 26
+  "en": "Price",
+  "max": 132
  },
  {
   "id": 4114,
   "ja": "攻撃",
-  "en": "",
-  "max": 26
+  "en": "Attack",
+  "max": 132
  },
  {
   "id": 4116,
   "ja": "命中",
-  "en": "",
-  "max": 26
+  "en": "Hit",
+  "max": 132
  },
  {
   "id": 4118,
   "ja": "の武器を\n",
-  "en": "",
-  "max": 47
+  "en": "'s weapon will be remodeled into\n",
+  "max": 288
  },
  {
   "id": 4119,
   "ja": "ジ",
-  "en": "",
-  "max": 11
+  "en": "ジ",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4120,
   "ja": "に改造します\nよろしいですか？",
-  "en": "",
-  "max": 84
+  "en": ".\nIs that all right?",
+  "max": 288
  },
  {
   "id": 4121,
   "ja": "ジ",
-  "en": "",
-  "max": 11
+  "en": "ジ",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4122,
   "ja": "アイテムが足りないよ\nでなおしてきな",
-  "en": "",
-  "max": 109
+  "en": "You don't have enough items.\nCome back when you do.",
+  "max": 288
  },
  {
   "id": 4123,
   "ja": "ジ",
-  "en": "",
-  "max": 11
+  "en": "ジ",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4124,
   "ja": "アイテムが足りないよ",
-  "en": "",
-  "max": 109
+  "en": "You don't have enough items",
+  "max": 288
  },
  {
   "id": 4125,
   "ja": "ジ",
-  "en": "",
-  "max": 11
+  "en": "ジ",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4126,
   "ja": "お金が足りないよ",
-  "en": "",
-  "max": 90
+  "en": "You don't have enough money",
+  "max": 288
  },
  {
   "id": 4127,
   "ja": "ジ",
-  "en": "",
-  "max": 11
+  "en": "ジ",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4128,
   "ja": "いらっしゃいませ",
-  "en": "",
-  "max": 82
+  "en": "Welcome",
+  "max": 132
  },
  {
   "id": 4130,
   "ja": "なにを売りますか？",
-  "en": "",
-  "max": 96
+  "en": "What will you sell?",
+  "max": 288
  },
  {
   "id": 4132,
   "ja": "なにを買いますか？",
-  "en": "",
-  "max": 97
+  "en": "What will you buy?",
+  "max": 288
  },
  {
   "id": 4134,
   "ja": "よろしいですか？",
-  "en": "",
-  "max": 84
+  "en": "Is that all right?",
+  "max": 288
  },
  {
   "id": 4136,
   "ja": "またどうぞ！",
-  "en": "",
-  "max": 60
+  "en": "Come again!",
+  "max": 288
  },
  {
   "id": 4138,
   "ja": "らっしゃい！だれの武器を改造するんだい？！",
-  "en": "",
-  "max": 222
+  "en": "Hey there! Whose weapon we remodelin'?!",
+  "max": 288
  },
  {
   "id": 4139,
   "ja": "ジ",
-  "en": "",
-  "max": 11
+  "en": "ジ",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4140,
   "ja": "いくつ買いますか？",
-  "en": "",
-  "max": 97
+  "en": "How many will you buy?",
+  "max": 288
  },
  {
   "id": 4142,
   "ja": "いくつ売りますか？",
-  "en": "",
-  "max": 96
+  "en": "How many will you sell?",
+  "max": 288
  },
  {
   "id": 4144,
   "ja": "これ以上もてない",
-  "en": "",
-  "max": 89
+  "en": "Can't carry any more",
+  "max": 288
  },
  {
   "id": 4145,
   "ja": "ア",
-  "en": "",
-  "max": 11
+  "en": "ア",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4146,
   "ja": "お金が足りないようだね",
-  "en": "",
-  "max": 122
+  "en": "Looks like you're short on money",
+  "max": 288
  },
  {
   "id": 4147,
   "ja": "ア",
-  "en": "",
-  "max": 11
+  "en": "ア",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4148,
   "ja": "まいどどうも",
-  "en": "",
-  "max": 63
+  "en": "Thanks a bunch",
+  "max": 132
  },
  {
   "id": 4149,
   "ja": "ア",
-  "en": "",
-  "max": 11
+  "en": "ア",
+  "max": 288,
+  "keep": true
  },
  {
   "id": 4150,
   "ja": "どの武器に改造するんだい？",
-  "en": "",
-  "max": 148
+  "en": "What weapon we remodelin' it into?",
+  "max": 288
  },
  {
   "id": 4152,
   "ja": "もう持ってるよ",
-  "en": "",
-  "max": 73
+  "en": "Already got that one",
+  "max": 132
  },
  {
   "id": 4154,
   "ja": "またきてくれよな",
-  "en": "",
-  "max": 85
+  "en": "Come again, y'hear",
+  "max": 132
  },
  {
   "id": 4156,
   "ja": "あんたの武器は改造できないよ",
-  "en": "",
-  "max": 160
+  "en": "Your weapon can't be remodeled",
+  "max": 288
  },
  {
   "id": 4158,
   "ja": "ジャンク屋は存在しない",
-  "en": "",
-  "max": 122
+  "en": "The junk shop doesn't exist",
+  "max": 288
  },
  {
   "id": 5000,
   "ja": "セーブメニューです",
-  "en": "",
-  "max": 95
+  "en": "This is the save menu",
+  "max": 288
  },
  {
   "id": 5002,
   "ja": "項目を選択してください",
-  "en": "",
-  "max": 122
+  "en": "Please select an item",
+  "max": 288
  },
  {
   "id": 5004,
   "ja": "スロット１",
-  "en": "",
-  "max": 50
+  "en": "Slot 1",
+  "max": 135
  },
  {
   "id": 5006,
   "ja": "スロット２",
-  "en": "",
-  "max": 50
+  "en": "Slot 2",
+  "max": 135
  },
  {
   "id": 5008,
   "ja": "セーブするファイルを選択してください",
-  "en": "",
-  "max": 191
+  "en": "Please select a file to save to",
+  "max": 288
  },
  {
   "id": 5010,
   "ja": "すでにデータが存在します。上書きしますか？",
-  "en": "",
-  "max": 227
+  "en": "Data already exists. Overwrite it?",
+  "max": 288
  },
  {
   "id": 5012,
   "ja": "はい",
-  "en": "",
-  "max": 22
+  "en": "Yes",
+  "max": 288
  },
  {
   "id": 5014,
   "ja": "いいえ",
-  "en": "",
-  "max": 33
+  "en": "No",
+  "max": 135
  },
  {
   "id": 5016,
   "ja": "データをロードしています",
-  "en": "",
-  "max": 126
+  "en": "Loading data",
+  "max": 288
  },
  {
   "id": 5018,
   "ja": "ファイルにセーブしています",
-  "en": "",
-  "max": 136
+  "en": "Saving to file",
+  "max": 288
  },
  {
   "id": 5020,
   "ja": "メモリーカードが差されていません",
-  "en": "",
-  "max": 171
+  "en": "No Memory Card is inserted",
+  "max": 288
  },
  {
   "id": 5022,
   "ja": "スロット１のメモリーカードは\nフォーマットされていません\nスロット１のメモリーカードを\nフォーマットしますか？",
-  "en": "",
-  "max": 144
+  "en": "The Memory Card in slot 1\nis not formatted.\nFormat the Memory Card\nin slot 1?",
+  "max": 288
  },
  {
   "id": 5024,
   "ja": "スロット２のメモリーカードは\nフォーマットされていません\nスロット２のメモリーカードを\nフォーマットしますか？",
-  "en": "",
-  "max": 144
+  "en": "The Memory Card in slot 2\nis not formatted.\nFormat the Memory Card\nin slot 2?",
+  "max": 288
  },
  {
   "id": 5026,
   "ja": "フォーマットをしています",
-  "en": "",
-  "max": 123
+  "en": "Formatting",
+  "max": 288
  },
  {
   "id": 5028,
   "ja": "フォーマットしました",
-  "en": "",
-  "max": 101
+  "en": "Formatted",
+  "max": 288
  },
  {
   "id": 5030,
   "ja": "スロット１，２ともにメモリーカード、コントローラのぬき差し\nおよび、ディスクカバーをあけないでください。",
-  "en": "",
+  "en": "Don't insert or remove Memory Cards or\ncontrollers in slot 1 or 2, or open the disc cover.",
   "max": 294
  },
  {
   "id": 5032,
   "ja": "メモリーカードをチェックしています",
-  "en": "",
-  "max": 175
+  "en": "Checking the Memory Card",
+  "max": 288
  },
  {
   "id": 5034,
   "ja": "未使用ファイルです",
-  "en": "",
-  "max": 99
+  "en": "Unused file",
+  "max": 288
  },
  {
   "id": 5036,
   "ja": "ファイルのセーブに失敗しました",
-  "en": "",
-  "max": 161
+  "en": "Failed to save the file",
+  "max": 288
  },
  {
   "id": 5038,
   "ja": "ファイルのロードに失敗しました",
-  "en": "",
-  "max": 161
+  "en": "Failed to load the file",
+  "max": 288
  },
  {
   "id": 5040,
   "ja": "ＮＥＷ　ＧＡＭＥ",
-  "en": "",
-  "max": 76
+  "en": "NEW GAME",
+  "max": 135
  },
  {
   "id": 5042,
   "ja": "つづきから",
-  "en": "",
-  "max": 54
+  "en": "Continue",
+  "max": 135
  },
  {
   "id": 5044,
   "ja": "メモリーカードのフォーマットに失敗しました",
-  "en": "",
-  "max": 221
+  "en": "Failed to format the Memory Card",
+  "max": 288
  },
  {
   "id": 5046,
   "ja": "セーブした内容が壊れています",
-  "en": "",
-  "max": 158
+  "en": "The saved contents are corrupted",
+  "max": 288
  },
  {
   "id": 5048,
   "ja": "空きブロックが不足しています\nセーブするには１ブロックの空きが必要です",
-  "en": "",
-  "max": 220
+  "en": "Not enough free blocks.\nSaving requires 1 free block.",
+  "max": 288
  },
  {
   "id": 5050,
   "ja": "メモリーカードの状態を調べています",
-  "en": "",
-  "max": 187
+  "en": "Checking the Memory Card's status",
+  "max": 288
  },
  {
   "id": 5052,
   "ja": "セーブしました",
-  "en": "",
-  "max": 73
+  "en": "Saved",
+  "max": 135
  },
  {
   "id": 5054,
   "ja": "データが壊れているためロードできません",
-  "en": "",
-  "max": 206
+  "en": "The data is corrupted and can't be loaded",
+  "max": 288
  },
  {
   "id": 5056,
   "ja": "セーブデータが存在しません",
-  "en": "",
-  "max": 142
+  "en": "No save data exists",
+  "max": 288
  },
  {
   "id": 5058,
   "ja": "ロードするファイルを選択してください",
-  "en": "",
-  "max": 191
+  "en": "Please select a file to load",
+  "max": 288
  },
  {
   "id": 5060,
   "ja": "ＤＩＳＣ　",
-  "en": "",
-  "max": 43
+  "en": "DISC ",
+  "max": 135
  },
  {
   "id": 5062,
   "ja": "ＦＩＮＡＬ　ＦＡＮＴＡＳＹⅢ",
-  "en": "",
-  "max": 128
+  "en": "FINAL FANTASY VIII",
+  "max": 288
  },
  {
   "id": 5063,
   "ja": "ＦＩＮＡＬ　ＦＡＮＴＡＳＹⅢのセーブ",
-  "en": "",
-  "max": 171
+  "en": "FINAL FANTASY VIII Save",
+  "max": 288
  },
  {
   "id": 5064,
   "ja": "おでかけチョコボＲＰＧ",
-  "en": "",
-  "max": 115
+  "en": "Chocobo Outing RPG",
+  "max": 288
  },
  {
   "id": 5065,
   "ja": "おでかけチョコボＲＰＧのメニュー",
-  "en": "",
-  "max": 167
+  "en": "Chocobo Outing RPG Menu",
+  "max": 288
  },
  {
   "id": 5066,
   "ja": "ほかのタイトルのデータです",
-  "en": "",
-  "max": 139
+  "en": "This is another title's data",
+  "max": 288
  },
  {
   "id": 5068,
   "ja": "使用スロット　：　スロット１",
-  "en": "",
-  "max": 135
+  "en": "Slot in use : Slot 1",
+  "max": 288
  },
  {
   "id": 5070,
   "ja": "使用スロット　：　スロット２",
-  "en": "",
-  "max": 135
+  "en": "Slot in use : Slot 2",
+  "max": 288
  },
  {
   "id": 5072,
   "ja": "データが壊れています",
-  "en": "",
-  "max": 110
+  "en": "The data is corrupted",
+  "max": 288
  },
  {
   "id": 5074,
   "ja": "ポケットステーションが差されていません",
-  "en": "",
-  "max": 204
+  "en": "No PocketStation is inserted",
+  "max": 288
  },
  {
   "id": 5076,
   "ja": "メモリーカードのチェックに失敗しました",
-  "en": "",
-  "max": 201
+  "en": "Failed to check the Memory Card",
+  "max": 288
  },
  {
   "id": 5078,
   "ja": "「おでかけチョコボＲＰＧ」の内容が変更されています。\nデータをセーブすることをおすすめします。",
-  "en": "",
-  "max": 270
+  "en": "\"Chocobo Outing RPG\" has been changed.\nWe recommend saving your data.",
+  "max": 288
  },
  {
   "id": 5080,
   "ja": "ＦＩＮＡＬ　ＦＡＮＴＡＳＹⅢ",
-  "en": "",
-  "max": 128
+  "en": "FINAL FANTASY VIII",
+  "max": 288
  },
  {
   "id": 5081,
   "ja": "ＦＩＮＡＬ　ＦＡＮＴＡＳＹⅢのロード",
-  "en": "",
-  "max": 171
+  "en": "FINAL FANTASY VIII Load",
+  "max": 288
  },
  {
   "id": 5082,
   "ja": "フォーマットされていません",
-  "en": "",
-  "max": 134
+  "en": "Not formatted",
+  "max": 288
  },
  {
   "id": 5084,
   "ja": "おでかけチョコボＲＰＧが正常にダウンロードされていません",
-  "en": "",
+  "en": "Chocobo Outing RPG wasn't downloaded properly",
   "max": 301
  },
  {
   "id": 6000,
   "ja": "つかう",
-  "en": "",
-  "max": 32
+  "en": "Use",
+  "max": 99
  },
  {
   "id": 6002,
   "ja": "おぼえる",
-  "en": "",
-  "max": 44
+  "en": "Learn",
+  "max": 99
  },
  {
   "id": 6003,
   "ja": "修得するアビリティを決定します",
-  "en": "",
-  "max": 163
+  "en": "Decide which ability to learn",
+  "max": 288
  },
  {
   "id": 6004,
   "ja": "相性",
-  "en": "",
-  "max": 26
+  "en": "Compat.",
+  "max": 99
  },
  {
   "id": 6006,
   "ja": "修得中のアビリティ",
-  "en": "",
+  "en": "Learning",
   "max": 99
  },
  {
   "id": 6008,
   "ja": "何も覚えませんがよろしいですか？",
-  "en": "",
-  "max": 173
+  "en": "You won't learn anything. Is that all right?",
+  "max": 288
  },
  {
   "id": 7000,
   "ja": "つかう",
-  "en": "",
-  "max": 32
+  "en": "Use",
+  "max": 70
  },
  {
   "id": 7001,
   "ja": "アイテムを使用します",
-  "en": "",
-  "max": 108
+  "en": "Use items",
+  "max": 288
  },
  {
   "id": 7002,
   "ja": "バトルはいち",
-  "en": "",
-  "max": 66
+  "en": "Battle",
+  "max": 288
  },
  {
   "id": 7003,
   "ja": "バトル時のアイテム配置",
-  "en": "",
-  "max": 126
+  "en": "Arrange items for battle",
+  "max": 288
  },
  {
   "id": 7004,
   "ja": "ならびかえ",
-  "en": "",
-  "max": 54
+  "en": "Arrange",
+  "max": 70
  },
  {
   "id": 7005,
   "ja": "自分でならびかえ",
-  "en": "",
-  "max": 89
+  "en": "Arrange by hand",
+  "max": 288
  },
  {
   "id": 7006,
   "ja": "Ｇ．Ｆ．が仲間になっていません",
-  "en": "",
-  "max": 148
+  "en": "No G.F. has joined you",
+  "max": 288
  },
  {
   "id": 7008,
   "ja": "Ｇ．Ｆ．が全滅しています。",
-  "en": "",
-  "max": 124
+  "en": "All G.F. are knocked out.",
+  "max": 288
  },
  {
   "id": 7010,
   "ja": "メニューでは使用できません",
-  "en": "",
-  "max": 140
+  "en": "Can't be used in the menu",
+  "max": 288
  },
  {
   "id": 7012,
   "ja": "選択できません",
-  "en": "",
-  "max": 78
+  "en": "Cannot select",
+  "max": 288
  },
  {
   "id": 7014,
   "ja": "コチョコボの名前を変更します\nよろしいですか？",
-  "en": "",
-  "max": 154
+  "en": "Rename the Baby Chocobo.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 7016,
   "ja": "ペットの名前を変更します\nよろしいですか？",
-  "en": "",
-  "max": 133
+  "en": "Rename the pet.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 7018,
   "ja": "Ｇ．Ｆ．は呼び出せない。",
-  "en": "",
-  "max": 114
+  "en": "The G.F. cannot be called.",
+  "max": 288
  },
  {
   "id": 7020,
   "ja": "われをよびおこしたのはそなたか？",
-  "en": "",
-  "max": 170
+  "en": "Art thou the one who awakened me?",
+  "max": 288
  },
  {
   "id": 7022,
   "ja": "わが名は…",
-  "en": "",
-  "max": 54
+  "en": "My name is...",
+  "max": 288
  },
  {
   "id": 7024,
   "ja": "これよりおぬしの力になろう",
-  "en": "",
-  "max": 137
+  "en": "Henceforth, I shall be thy strength",
+  "max": 288
  },
  {
   "id": 7026,
   "ja": "もうアビリティを覚えられない",
-  "en": "",
-  "max": 147
+  "en": "Can't learn any more abilities",
+  "max": 288
  },
  {
   "id": 7028,
   "ja": "を忘れてもよろしいですか？",
-  "en": "",
-  "max": 139
+  "en": " will be forgotten. All right?",
+  "max": 288
  },
  {
   "id": 7030,
   "ja": "{03:33}は{0A:29}を覚えた！！",
-  "en": "",
-  "max": 70
+  "en": "{03:33} learned {0A:29}!!",
+  "max": 288
  },
  {
   "id": 7032,
   "ja": "{03:33}は{0A:29}をすでに覚えている",
-  "en": "",
-  "max": 110
+  "en": "{03:33} already knows {0A:29}",
+  "max": 288
  },
  {
   "id": 7036,
   "ja": "すべてのＧ．Ｆ．、魔法をはずします\nよろしいですか？",
-  "en": "",
-  "max": 168
+  "en": "All G.F. and magic will be removed.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 7038,
   "ja": "すべての魔法をはずします\nよろしいですか？",
-  "en": "",
-  "max": 134
+  "en": "All magic will be removed.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 7042,
   "ja": "せいとん",
-  "en": "",
-  "max": 43
+  "en": "Sort",
+  "max": 70
  },
  {
   "id": 7043,
   "ja": "自動的にならびかえ",
-  "en": "",
-  "max": 101
+  "en": "Arrange automatically",
+  "max": 288
  },
  {
   "id": 7044,
   "ja": "{05:2F}・{05:2D}でページおくり　{05:26}でアイテム画面に",
-  "en": "",
-  "max": 179
+  "en": "{05:2F}/{05:2D} to turn pages  {05:26} to the item screen",
+  "max": 288
  },
  {
   "id": 7046,
   "ja": "何もおきなかった……",
-  "en": "",
-  "max": 104
+  "en": "Nothing happened......",
+  "max": 288
  },
  {
   "id": 7048,
   "ja": "{0A:24}は{0A:25}を覚えた！！",
-  "en": "",
-  "max": 70
+  "en": "{0A:24} learned {0A:25}!!",
+  "max": 288
  },
  {
   "id": 7050,
   "ja": "{0A:24}は{0A:25}をすでに覚えている",
-  "en": "",
-  "max": 110
+  "en": "{0A:24} already knows {0A:25}",
+  "max": 288
  },
  {
   "id": 7052,
   "ja": "{0A:24}はこれ以上アビリティを覚えられない",
-  "en": "",
-  "max": 184
+  "en": "{0A:24} can't learn any more abilities",
+  "max": 288
  },
  {
   "id": 7054,
   "ja": "{0A:27}は{0A:24}との相性が{0A:22}あがった！！",
-  "en": "",
-  "max": 128
+  "en": "{0A:27}'s compatibility with {0A:24} rose by {0A:22}!!",
+  "max": 288
  },
  {
   "id": 7056,
   "ja": "{0A:27}は{0A:24}との相性はこれ以上あがらない",
-  "en": "",
-  "max": 171
+  "en": "{0A:27}'s compatibility with {0A:24} can't rise further",
+  "max": 288
  },
  {
   "id": 7058,
   "ja": "{0A:27}の{0A:28}が{0A:22}あがった！！",
-  "en": "",
-  "max": 80
+  "en": "{0A:27}'s {0A:28} rose by {0A:22}!!",
+  "max": 288
  },
  {
   "id": 7060,
   "ja": "{0A:27}の{0A:28}がこれ以上あがらない",
-  "en": "",
-  "max": 124
+  "en": "{0A:27}'s {0A:28} can't rise any further",
+  "max": 288
  },
  {
   "id": 7062,
   "ja": "基本{0A:28}値",
-  "en": "",
-  "max": 39
+  "en": "Base {0A:28}",
+  "max": 70
  },
  {
   "id": 7064,
   "ja": "{0A:27}は全てのＧ．Ｆ．と相性はこれ以上あがらない",
-  "en": "",
-  "max": 222
+  "en": "{0A:27}'s compatibility with all G.F. can't rise further",
+  "max": 288
  },
  {
   "id": 7066,
   "ja": "{0A:27}は全てのＧ．Ｆ．との相性が{0A:22}あがった！！",
-  "en": "",
-  "max": 190
+  "en": "{0A:27}'s compatibility with all G.F. rose by {0A:22}!!",
+  "max": 288
  },
  {
   "id": 7068,
   "ja": "『{0A:25}』\n",
-  "en": "",
-  "max": 24
+  "en": "\"{0A:25}\"\n",
+  "max": 288
  },
  {
   "id": 8000,
   "ja": "つかう",
-  "en": "",
-  "max": 32
+  "en": "Use",
+  "max": 70
  },
  {
   "id": 8001,
   "ja": "魔法を使います",
-  "en": "",
-  "max": 79
+  "en": "Use magic",
+  "max": 288
  },
  {
   "id": 8002,
   "ja": "こうかん",
-  "en": "",
-  "max": 41
+  "en": "Trade",
+  "max": 70
  },
  {
   "id": 8003,
   "ja": "他のキャラクターと魔法を交換します",
-  "en": "",
-  "max": 186
+  "en": "Trade magic with another character",
+  "max": 288
  },
  {
   "id": 8004,
   "ja": "バトルはいち",
-  "en": "",
-  "max": 66
+  "en": "Battle",
+  "max": 288
  },
  {
   "id": 8005,
   "ja": "バトルでの魔法の配置を決めます",
-  "en": "",
-  "max": 172
+  "en": "Arrange magic for battle",
+  "max": 288
  },
  {
   "id": 8006,
   "ja": "キャラクターを選択してください",
-  "en": "",
-  "max": 159
+  "en": "Please select a character",
+  "max": 288
  },
  {
   "id": 8008,
   "ja": "同じ魔法を所持しています",
-  "en": "",
-  "max": 136
+  "en": "Already has the same magic",
+  "max": 288
  },
  {
   "id": 8010,
   "ja": "ぜんぶわたす",
-  "en": "",
-  "max": 65
+  "en": "Give all",
+  "max": 70
  },
  {
   "id": 8012,
   "ja": "わける",
-  "en": "",
-  "max": 31
+  "en": "Split",
+  "max": 70
  },
  {
   "id": 8014,
   "ja": "魔法のわりふりを決めてください",
-  "en": "",
-  "max": 162
+  "en": "Decide how to divide up the magic",
+  "max": 288
  },
  {
   "id": 8016,
   "ja": "すでに１００個もっています",
-  "en": "",
-  "max": 135
+  "en": "Already has 100",
+  "max": 288
  },
  {
   "id": 8018,
   "ja": "{0A:26}をもちきれません",
-  "en": "",
-  "max": 84
+  "en": "Can't carry all of {0A:26}",
+  "max": 288
  },
  {
   "id": 8020,
   "ja": "ぜんぶもらう",
-  "en": "",
-  "max": 63
+  "en": "Take all",
+  "max": 70
  },
  {
   "id": 8022,
   "ja": "すべてもらう",
-  "en": "",
-  "max": 64
+  "en": "Take all",
+  "max": 70
  },
  {
   "id": 8023,
   "ja": "他のキャラクターから魔法をすべてもらいます",
-  "en": "",
-  "max": 226
+  "en": "Take all magic from the other characters",
+  "max": 288
  },
  {
   "id": 8024,
   "ja": "魔法をうけとるキャラクターを選択してください",
-  "en": "",
-  "max": 236
+  "en": "Please select the character to receive magic",
+  "max": 288
  },
  {
   "id": 8026,
   "ja": "魔法をわたすキャラクターを選択してください",
-  "en": "",
-  "max": 226
+  "en": "Please select the character to give magic",
+  "max": 288
  },
  {
   "id": 8028,
   "ja": "{0A:27}の{0A:26}を全てすてます。\nよろしいですか？",
-  "en": "",
-  "max": 94
+  "en": "Discard all of {0A:27}'s {0A:26}.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 9000,
   "ja": "ジャンクション",
-  "en": "",
+  "en": "Junction",
   "max": 70
  },
  {
   "id": 9001,
   "ja": "ジャンクションします",
-  "en": "",
-  "max": 101
+  "en": "Junction",
+  "max": 288
  },
  {
   "id": 9002,
   "ja": "はずす",
-  "en": "",
-  "max": 34
+  "en": "Remove",
+  "max": 288
  },
  {
   "id": 9003,
   "ja": "ジャンクションしたものをはずします",
-  "en": "",
-  "max": 176
+  "en": "Remove what is junctioned",
+  "max": 288
  },
  {
   "id": 9004,
   "ja": "さいきょう",
-  "en": "",
-  "max": 50
+  "en": "Optimum",
+  "max": 70
  },
  {
   "id": 9005,
   "ja": "自動的に魔法をジャンクションします",
-  "en": "",
-  "max": 183
+  "en": "Junction magic automatically",
+  "max": 288
  },
  {
   "id": 9006,
   "ja": "アビリティ",
-  "en": "",
-  "max": 50
+  "en": "Ability",
+  "max": 70
  },
  {
   "id": 9007,
   "ja": "アビリティをセットします",
-  "en": "",
-  "max": 122
+  "en": "Set abilities",
+  "max": 288
  },
  {
   "id": 9008,
   "ja": "ＨＰ",
-  "en": "",
-  "max": 19
+  "en": "HP",
+  "max": 70
  },
  {
   "id": 9009,
   "ja": "ＨＰにジャンクションします",
-  "en": "",
-  "max": 131
+  "en": "Junction to HP",
+  "max": 288
  },
  {
   "id": 9010,
   "ja": "力",
-  "en": "",
-  "max": 12
+  "en": "Str",
+  "max": 70
  },
  {
   "id": 9011,
   "ja": "力にジャンクションします",
-  "en": "",
-  "max": 124
+  "en": "Junction to Strength",
+  "max": 288
  },
  {
   "id": 9012,
   "ja": "体力",
-  "en": "",
-  "max": 24
+  "en": "Vit",
+  "max": 70
  },
  {
   "id": 9013,
   "ja": "体力にジャンクションします",
-  "en": "",
-  "max": 136
+  "en": "Junction to Vitality",
+  "max": 288
  },
  {
   "id": 9014,
   "ja": "魔力",
-  "en": "",
-  "max": 25
+  "en": "Mag",
+  "max": 70
  },
  {
   "id": 9015,
   "ja": "魔力にジャンクションします",
-  "en": "",
-  "max": 137
+  "en": "Junction to Magic",
+  "max": 288
  },
  {
   "id": 9016,
   "ja": "精神",
-  "en": "",
-  "max": 26
+  "en": "Spr",
+  "max": 70
  },
  {
   "id": 9017,
   "ja": "精神にジャンクションします",
-  "en": "",
-  "max": 138
+  "en": "Junction to Spirit",
+  "max": 288
  },
  {
   "id": 9018,
   "ja": "早さ",
-  "en": "",
-  "max": 23
+  "en": "Spd",
+  "max": 70
  },
  {
   "id": 9019,
   "ja": "早さにジャンクションします",
-  "en": "",
-  "max": 135
+  "en": "Junction to Speed",
+  "max": 288
  },
  {
   "id": 9020,
   "ja": "運",
-  "en": "",
-  "max": 13
+  "en": "Luck",
+  "max": 70
  },
  {
   "id": 9021,
   "ja": "運にジャンクションします",
-  "en": "",
-  "max": 125
+  "en": "Junction to Luck",
+  "max": 288
  },
  {
   "id": 9022,
   "ja": "回避",
-  "en": "",
-  "max": 25
+  "en": "Eva",
+  "max": 70
  },
  {
   "id": 9023,
   "ja": "回避にジャンクションします",
-  "en": "",
-  "max": 137
+  "en": "Junction to Evade",
+  "max": 288
  },
  {
   "id": 9024,
   "ja": "命中",
-  "en": "",
-  "max": 26
+  "en": "Hit",
+  "max": 70
  },
  {
   "id": 9025,
   "ja": "命中にジャンクションします",
-  "en": "",
-  "max": 138
+  "en": "Junction to Hit",
+  "max": 288
  },
  {
   "id": 9026,
   "ja": "Ｓ攻",
-  "en": "",
-  "max": 22
+  "en": "ST-Atk",
+  "max": 70
  },
  {
   "id": 9027,
   "ja": "ステータス攻撃にジャンクションします",
-  "en": "",
-  "max": 189
+  "en": "Junction to Status Attack",
+  "max": 288
  },
  {
   "id": 9028,
   "ja": "Ｓ防",
-  "en": "",
-  "max": 22
+  "en": "ST-Def",
+  "max": 70
  },
  {
   "id": 9029,
   "ja": "ステータス防御にジャンクションします",
-  "en": "",
-  "max": 189
+  "en": "Junction to Status Defense",
+  "max": 288
  },
  {
   "id": 9030,
   "ja": "属攻",
-  "en": "",
-  "max": 26
+  "en": "El-Atk",
+  "max": 70
  },
  {
   "id": 9031,
   "ja": "属性攻撃にジャンクションします",
-  "en": "",
-  "max": 164
+  "en": "Junction to Elemental Attack",
+  "max": 288
  },
  {
   "id": 9032,
   "ja": "属防",
-  "en": "",
-  "max": 26
+  "en": "El-Def",
+  "max": 70
  },
  {
   "id": 9033,
   "ja": "属性防御にジャンクションします",
-  "en": "",
-  "max": 164
+  "en": "Junction to Elemental Defense",
+  "max": 288
  },
  {
   "id": 9034,
   "ja": "Ｓ攻防",
-  "en": "",
-  "max": 35
+  "en": "ST-A/D",
+  "max": 70
  },
  {
   "id": 9035,
   "ja": "ステータス攻撃・防御",
-  "en": "",
-  "max": 109
+  "en": "Status Attack/Defense",
+  "max": 288
  },
  {
   "id": 9036,
   "ja": "属攻防",
-  "en": "",
-  "max": 39
+  "en": "El-A/D",
+  "max": 70
  },
  {
   "id": 9037,
   "ja": "属性攻撃・防御",
-  "en": "",
-  "max": 84
+  "en": "Elemental Attack/Defense",
+  "max": 288
  },
  {
   "id": 9038,
   "ja": "能力値",
-  "en": "",
-  "max": 38
+  "en": "Stats",
+  "max": 70
  },
  {
   "id": 9039,
   "ja": "基本能力値設定",
-  "en": "",
-  "max": 90
+  "en": "Basic stat settings",
+  "max": 288
  },
  {
   "id": 9040,
   "ja": "Ｓ攻",
-  "en": "",
-  "max": 22
+  "en": "ST-Atk",
+  "max": 70
  },
  {
   "id": 9041,
   "ja": "ジャンクション位置に表示する内容",
-  "en": "",
-  "max": 180
+  "en": "What to show at the junction slots",
+  "max": 288
  },
  {
   "id": 9042,
   "ja": "Ｓ防",
-  "en": "",
-  "max": 22
+  "en": "ST-Def",
+  "max": 70
  },
  {
   "id": 9044,
   "ja": "属攻",
-  "en": "",
-  "max": 26
+  "en": "El-Atk",
+  "max": 70
  },
  {
   "id": 9046,
   "ja": "属防",
-  "en": "",
-  "max": 26
+  "en": "El-Def",
+  "max": 70
  },
  {
   "id": 9048,
   "ja": "Ｇ．Ｆ．",
-  "en": "",
-  "max": 27
+  "en": "G.F.",
+  "max": 70
  },
  {
   "id": 9049,
   "ja": "Ｇ．Ｆ．をジャンクションします",
-  "en": "",
-  "max": 138
+  "en": "Junction G.F.",
+  "max": 288
  },
  {
   "id": 9050,
   "ja": "まほう",
-  "en": "",
-  "max": 31
+  "en": "Magic",
+  "max": 70
  },
  {
   "id": 9051,
   "ja": "魔法をジャンクションします",
-  "en": "",
-  "max": 136
+  "en": "Junction magic",
+  "max": 288
  },
  {
   "id": 9052,
   "ja": "ーーーー",
-  "en": "",
-  "max": 40
+  "en": "----",
+  "max": 70
  },
  {
   "id": 9054,
   "ja": "ーーー",
-  "en": "",
-  "max": 30
+  "en": "---",
+  "max": 70
  },
  {
   "id": 9056,
   "ja": "これでよろしいですか？",
-  "en": "",
-  "max": 116
+  "en": "Is this all right?",
+  "max": 288
  },
  {
   "id": 9058,
   "ja": "もとにもどす",
-  "en": "",
-  "max": 64
+  "en": "Undo",
+  "max": 288
  },
  {
   "id": 9060,
   "ja": "たたかう",
-  "en": "",
-  "max": 43
+  "en": "Attack",
+  "max": 70
  },
  {
   "id": 9061,
   "ja": "力を優先して魔法をジャンクションします",
-  "en": "",
-  "max": 205
+  "en": "Junction magic, favoring Strength",
+  "max": 288
  },
  {
   "id": 9062,
   "ja": "まほう",
-  "en": "",
-  "max": 31
+  "en": "Magic",
+  "max": 70
  },
  {
   "id": 9063,
   "ja": "魔力を優先して魔法をジャンクションします",
-  "en": "",
-  "max": 218
+  "en": "Junction magic, favoring Magic",
+  "max": 288
  },
  {
   "id": 9064,
   "ja": "ぼうぎょ",
-  "en": "",
-  "max": 41
+  "en": "Defend",
+  "max": 70
  },
  {
   "id": 9065,
   "ja": "ＨＰを優先して魔法をジャンクションします",
-  "en": "",
-  "max": 212
+  "en": "Junction magic, favoring HP",
+  "max": 288
  },
  {
   "id": 9066,
   "ja": "すべて",
-  "en": "",
-  "max": 34
+  "en": "All",
+  "max": 70
  },
  {
   "id": 9067,
   "ja": "ジャンクションしている、Ｇ．Ｆ．および魔法をすべてはずします",
-  "en": "",
+  "en": "Remove all junctioned G.F. and magic",
   "max": 301
  },
  {
   "id": 9068,
   "ja": "まほう",
-  "en": "",
-  "max": 31
+  "en": "Magic",
+  "max": 70
  },
  {
   "id": 9069,
   "ja": "ジャンクションしている魔法をすべてはずします",
-  "en": "",
-  "max": 235
+  "en": "Remove all junctioned magic",
+  "max": 288
  },
  {
   "id": 9070,
   "ja": "ジャンクションしているＧ．Ｆ．および魔法を\nすべてはずしますよろしいですか？",
-  "en": "",
-  "max": 206
+  "en": "All junctioned G.F. and magic\nwill be removed. Is that all right?",
+  "max": 288
  },
  {
   "id": 9072,
   "ja": "ジャンクションしている魔法をすべてはずします\nよろしいですか？",
-  "en": "",
-  "max": 235
+  "en": "All junctioned magic will be removed.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 9074,
   "ja": "ジャンクションさせるＧ．Ｆ．を選んでください",
-  "en": "",
-  "max": 214
+  "en": "Please choose a G.F. to junction",
+  "max": 288
  },
  {
   "id": 9076,
   "ja": "ジャンクションするかしょを選んでください",
-  "en": "",
-  "max": 206
+  "en": "Please choose where to junction",
+  "max": 288
  },
  {
   "id": 9077,
   "ja": "ジャンクションする魔法を選んでください",
-  "en": "",
-  "max": 202
+  "en": "Please choose magic to junction",
+  "max": 288
  },
  {
   "id": 9078,
   "ja": "{0A:27}がジャンクションしています",
-  "en": "",
-  "max": 135
+  "en": "{0A:27} is junctioned",
+  "max": 288
  },
  {
   "id": 10002,
   "ja": "個で",
-  "en": "",
-  "max": 24
+  "en": " makes",
+  "max": 288
  },
  {
   "id": 10004,
   "ja": "を精製できます",
-  "en": "",
-  "max": 79
+  "en": " via refining",
+  "max": 288
  },
  {
   "id": 10006,
   "ja": "にレベルアップできます",
-  "en": "",
-  "max": 117
+  "en": " via level up",
+  "max": 288
  },
  {
   "id": 10008,
   "ja": "精製してもだれももてません",
-  "en": "",
-  "max": 141
+  "en": "No one can hold it if refined",
+  "max": 288
  },
  {
   "id": 10010,
   "ja": "で",
-  "en": "",
-  "max": 11
+  "en": " makes",
+  "max": 288
  },
  {
   "id": 10012,
   "ja": "を精製します",
-  "en": "",
-  "max": 67
+  "en": " (refine)",
+  "max": 288
  },
  {
   "id": 10014,
   "ja": "にレベルアップします",
-  "en": "",
-  "max": 105
+  "en": " (level up)",
+  "max": 288
  },
  {
   "id": 10016,
   "ja": "の数",
-  "en": "",
-  "max": 24
+  "en": " Qty",
+  "max": 70
  },
  {
   "id": 10018,
   "ja": "精製する数",
-  "en": "",
-  "max": 60
+  "en": "Refine Qty",
+  "max": 70
  },
  {
   "id": 10020,
   "ja": "すでに１００個もっています",
-  "en": "",
-  "max": 135
+  "en": "Already has 100",
+  "max": 288
  },
  {
   "id": 10022,
   "ja": "空きがありません",
-  "en": "",
-  "max": 87
+  "en": "No free space",
+  "max": 288
  },
  {
   "id": 10024,
   "ja": "じょうけんをみたしていません",
-  "en": "",
-  "max": 145
+  "en": "Requirements not met",
+  "max": 288
  },
  {
   "id": 10026,
   "ja": "だれの？",
-  "en": "",
-  "max": 43
+  "en": "Whose?",
+  "max": 288
  },
  {
   "id": 10028,
   "ja": "どの魔法を？",
-  "en": "",
-  "max": 67
+  "en": "Which magic?",
+  "max": 288
  },
  {
   "id": 10030,
   "ja": "を",
-  "en": "",
-  "max": 10
+  "en": " ",
+  "max": 288
  },
  {
   "id": 11000,
   "ja": "しごとのジャマだよ！",
-  "en": "",
-  "max": 102
+  "en": "You're gettin' in the way of my work!",
+  "max": 288
  },
  {
   "id": 11002,
   "ja": "びんぼうにんはよるんじゃねぇ",
-  "en": "",
-  "max": 145
+  "en": "No paupers 'round here!",
+  "max": 288
  },
  {
   "id": 11004,
   "ja": "らっしゃい！",
-  "en": "",
-  "max": 57
+  "en": "Hey, welcome!",
+  "max": 288
  },
  {
   "id": 11006,
   "ja": "いらっしゃいませ。",
-  "en": "",
-  "max": 88
+  "en": "Welcome.",
+  "max": 288
  },
  {
   "id": 11008,
   "ja": "ようこそ",
-  "en": "",
-  "max": 41
+  "en": "Greetings",
+  "max": 70
  },
  {
   "id": 12000,
   "ja": "あき",
-  "en": "",
-  "max": 22
+  "en": "Empty",
+  "max": 141
  },
  {
   "id": 12001,
   "ja": "ダミー",
-  "en": "",
-  "max": 31
+  "en": "Dummy",
+  "max": 288
  },
  {
   "id": 12002,
   "ja": "基本操作",
-  "en": "",
-  "max": 52
+  "en": "Basic Controls",
+  "max": 141
  },
  {
   "id": 12003,
   "ja": "Ｆ．Ｆ．Ⅲにおける基本操作説明です",
-  "en": "",
-  "max": 181
+  "en": "An explanation of the basic controls in F.F.VIII",
+  "max": 288
  },
  {
   "id": 12004,
   "ja": "バトル操作",
-  "en": "",
-  "max": 59
+  "en": "Battle Controls",
+  "max": 141
  },
  {
   "id": 12005,
   "ja": "バトル操作説明です",
-  "en": "",
-  "max": 106
+  "en": "An explanation of battle controls",
+  "max": 288
  },
  {
   "id": 12006,
   "ja": "カード説明",
-  "en": "",
-  "max": 56
+  "en": "About Cards",
+  "max": 288
  },
  {
   "id": 12007,
   "ja": "カードゲームの説明です",
-  "en": "",
-  "max": 121
+  "en": "An explanation of the card game",
+  "max": 288
  },
  {
   "id": 12008,
   "ja": "ジャンクションのしかた",
-  "en": "",
-  "max": 113
+  "en": "How to Junction",
+  "max": 288
  },
  {
   "id": 12009,
   "ja": "ジャンクションの操作説明です",
-  "en": "",
-  "max": 154
+  "en": "An explanation of junction controls",
+  "max": 288
  },
  {
   "id": 12010,
   "ja": "Ｇ．Ｆ．の育てかた",
-  "en": "",
-  "max": 83
+  "en": "Raising G.F.",
+  "max": 141
  },
  {
   "id": 12011,
   "ja": "Ｇ．Ｆ．の育てかたの操作説明です",
-  "en": "",
-  "max": 167
+  "en": "An explanation of how to raise G.F.",
+  "max": 288
  },
  {
   "id": 12012,
   "ja": "{05:2C}・{05:2E}でカーソル移動　{05:25}で決定　{05:26}でキャンセル",
-  "en": "",
-  "max": 199
+  "en": "{05:2C}/{05:2E} move cursor  {05:25} confirm  {05:26} cancel",
+  "max": 288
  },
  {
   "id": 12013,
   "ja": "ジャンプできる場合",
-  "en": "",
-  "max": 99
+  "en": "When you can jump",
+  "max": 288
  },
  {
   "id": 12014,
   "ja": "{05:26}でキャンセル",
-  "en": "",
-  "max": 63
+  "en": "{05:26} to cancel",
+  "max": 288
  },
  {
   "id": 12015,
   "ja": "るしかない場合",
-  "en": "",
-  "max": 79
+  "en": "When there's no other way",
+  "max": 288
  },
  {
   "id": 12016,
   "ja": "知りたい項目を選択してください",
-  "en": "",
-  "max": 166
+  "en": "Please select a topic to learn about",
+  "max": 288
  },
  {
   "id": 12018,
   "ja": "ＳｅｅＤ筆記試験",
-  "en": "",
-  "max": 83
+  "en": "SeeD Written Test",
+  "max": 141
  },
  {
   "id": 12020,
   "ja": "ＳｅｅＤ筆記試験（もぎ）",
-  "en": "",
-  "max": 116
+  "en": "SeeD Written Test (Mock)",
+  "max": 288
  },
  {
   "id": 12022,
   "ja": "ＳｅｅＤ筆記試験　レベル{0A:22}",
-  "en": "",
-  "max": 123
+  "en": "SeeD Written Test  Level {0A:22}",
+  "max": 288
  },
  {
   "id": 12024,
   "ja": "ＳｅｅＤ筆記試験復習",
-  "en": "",
-  "max": 108
+  "en": "SeeD Written Test Review",
+  "max": 288
  },
  {
   "id": 12026,
   "ja": "ＳｅｅＤ筆記試験（もぎ）復習",
-  "en": "",
-  "max": 141
+  "en": "SeeD Written Test (Mock) Review",
+  "max": 288
  },
  {
   "id": 12028,
   "ja": "ＳｅｅＤ筆記試験復習レベル{0A:22}",
-  "en": "",
-  "max": 140
+  "en": "SeeD Written Test Review Level {0A:22}",
+  "max": 288
  },
  {
   "id": 12030,
   "ja": "ＳｅｅＤ筆記試験レベル",
-  "en": "",
-  "max": 115
+  "en": "SeeD Written Test Level",
+  "max": 288
  },
  {
   "id": 12032,
   "ja": "ＳｅｅＤ筆記試験（もぎ）",
-  "en": "",
-  "max": 116
+  "en": "SeeD Written Test (Mock)",
+  "max": 288
  },
  {
   "id": 12034,
   "ja": "復習するレベルを選択してください。",
-  "en": "",
-  "max": 182
+  "en": "Please select a level to review.",
+  "max": 288
  },
  {
   "id": 12036,
   "ja": "{05:2F}・{05:2D}でカーソル移動　{05:25}で決定　{05:26}でキャンセル",
-  "en": "",
-  "max": 199
+  "en": "{05:2F}/{05:2D} move cursor  {05:25} confirm  {05:26} cancel",
+  "max": 288
  },
  {
   "id": 12038,
   "ja": "{05:2F}・{05:2D}でカーソル移動　{05:25}で決定",
-  "en": "",
-  "max": 128
+  "en": "{05:2F}/{05:2D} move cursor  {05:25} confirm",
+  "max": 288
  },
  {
   "id": 12040,
   "ja": "{05:2F}・{05:2D}でページおくり　{05:26}でチュートリアル画面へ",
-  "en": "",
-  "max": 210
+  "en": "{05:2F}/{05:2D} turn pages  {05:26} to tutorial screen",
+  "max": 288
  },
  {
   "id": 12042,
   "ja": "{05:2F}・{05:2D}でカーソル移動　{05:26}でキャンセル",
-  "en": "",
-  "max": 154
+  "en": "{05:2F}/{05:2D} move cursor  {05:26} cancel",
+  "max": 288
  },
  {
   "id": 12046,
   "ja": "{05:2C}・{05:2E}・{05:2F}・{05:2D}でカーソル移動{05:25}で決定{05:26}でキャンセル",
-  "en": "",
-  "max": 195
+  "en": "{05:2C}/{05:2E}/{05:2F}/{05:2D} move cursor{05:25} confirm{05:26} cancel",
+  "max": 288
  },
  {
   "id": 12048,
   "ja": "{05:2F}・{05:2D}でページおくり　{05:26}でキャンセル",
-  "en": "",
-  "max": 151
+  "en": "{05:2F}/{05:2D} turn pages  {05:26} cancel",
+  "max": 288
  },
  {
   "id": 12050,
   "ja": "{05:25}で終了",
-  "en": "",
-  "max": 37
+  "en": "{05:25} to quit",
+  "max": 288
  },
  {
   "id": 13000,
   "ja": "あき",
-  "en": "",
-  "max": 22
+  "en": "Empty",
+  "max": 70
  },
  {
   "id": 13001,
   "ja": "ダミー",
-  "en": "",
-  "max": 31
+  "en": "Dummy",
+  "max": 288
  },
  {
   "id": 13002,
   "ja": "属性",
-  "en": "",
-  "max": 26
+  "en": "Element",
+  "max": 70
  },
  {
   "id": 13004,
   "ja": "ＭＯＮＳＴＥＲ",
-  "en": "",
-  "max": 68
+  "en": "MONSTER",
+  "max": 70
  },
  {
   "id": 13006,
   "ja": "ＢＯＳＳ",
-  "en": "",
-  "max": 38
+  "en": "BOSS",
+  "max": 70
  },
  {
   "id": 13008,
   "ja": "Ｇ．Ｆ．",
-  "en": "",
-  "max": 27
+  "en": "G.F.",
+  "max": 70
  },
  {
   "id": 13010,
   "ja": "ＰＬＡＹＥＲ",
-  "en": "",
-  "max": 54
+  "en": "PLAYER",
+  "max": 70
  },
  {
   "id": 13012,
   "ja": "ＴＯＴＡＬ",
-  "en": "",
-  "max": 49
+  "en": "TOTAL",
+  "max": 70
  },
  {
   "id": 13014,
   "ja": "ＭＯＮＳＴＥＲ",
-  "en": "",
-  "max": 68
+  "en": "MONSTER",
+  "max": 70
  },
  {
   "id": 13016,
   "ja": "ＡＲＥＡ",
-  "en": "",
-  "max": 36
+  "en": "AREA",
+  "max": 70
  },
  {
   "id": 13018,
   "ja": "レベル{0A:20}のモンスターカードです",
-  "en": "",
-  "max": 147
+  "en": "A level {0A:20} monster card",
+  "max": 288
  },
  {
   "id": 13020,
   "ja": "レベル{0A:20}のボスカードです",
-  "en": "",
-  "max": 118
+  "en": "A level {0A:20} boss card",
+  "max": 288
  },
  {
   "id": 13022,
   "ja": "レベル{0A:20}のＧ．Ｆ．カードです",
-  "en": "",
-  "max": 123
+  "en": "A level {0A:20} G.F. card",
+  "max": 288
  },
  {
   "id": 13024,
   "ja": "レベル{0A:20}のプレーヤーカードです",
-  "en": "",
-  "max": 147
+  "en": "A level {0A:20} player card",
+  "max": 288
  },
  {
   "id": 13026,
   "ja": "なし",
-  "en": "",
-  "max": 21
+  "en": "None",
+  "max": 70
  },
  {
   "id": 14000,
   "ja": "ポケットステーションの状態をチェックしています",
-  "en": "",
-  "max": 245
+  "en": "Checking the PocketStation's status",
+  "max": 288
  },
  {
   "id": 14002,
   "ja": "「おでかけチョコボＲＰＧ」がダウンロードされていません。\nダウンロードしますか？（７ブロック使用）",
-  "en": "",
-  "max": 282
+  "en": "\"Chocobo Outing RPG\" hasn't been downloaded.\nDownload it? (uses 7 blocks)",
+  "max": 288
  },
  {
   "id": 14004,
   "ja": "「おでかけチョコボＲＰＧ」がダウンロードされていません。\nダウンロードに必要な７ブロックの空きがありません。",
-  "en": "",
-  "max": 282
+  "en": "\"Chocobo Outing RPG\" hasn't been downloaded.\nThere aren't the 7 free blocks it needs.",
+  "max": 288
  },
  {
   "id": 14006,
   "ja": "このメニュー内で、ポケットステーション、\nコントローラのぬき差し、\nディスクカバーのあけしめはしないでください。",
-  "en": "",
-  "max": 226
+  "en": "In this menu, do not insert or remove\nthe PocketStation or controller,\nor open or close the disc cover.",
+  "max": 288
  },
  {
   "id": 14008,
   "ja": "ほかのタイトルのプログラムが動作しています。\nほかのタイトルのプログラムを終了してください。",
-  "en": "",
-  "max": 246
+  "en": "Another title's program is running.\nPlease quit the other title's program.",
+  "max": 288
  },
  {
   "id": 14010,
   "ja": "「おでかけチョコボＲＰＧ」を\n実行する必要があります。\n実行してよろしいですか？",
-  "en": "",
-  "max": 137
+  "en": "\"Chocobo Outing RPG\"\nmust be run.\nIs it all right to run it?",
+  "max": 288
  },
  {
   "id": 14012,
   "ja": "「おでかけチョコボＲＰＧ」をダウンロードする空きがありません。",
-  "en": "",
+  "en": "No space free to download \"Chocobo Outing RPG\".",
   "max": 314
  },
  {
   "id": 14014,
   "ja": "ダウンロードに失敗しました。",
-  "en": "",
-  "max": 147
+  "en": "Download failed.",
+  "max": 288
  },
  {
   "id": 14016,
   "ja": "スロット１のポケットステーションは\nフォーマットされていません。\nスロット１のポケットステーションを\nフォーマットしますか？",
-  "en": "",
-  "max": 177
+  "en": "The PocketStation in slot 1\nis not formatted.\nFormat the PocketStation\nin slot 1?",
+  "max": 288
  },
  {
   "id": 14018,
   "ja": "スロット２のポケットステーションは\nフォーマットされていません。\nスロット２のポケットステーションを\nフォーマットしますか？",
-  "en": "",
-  "max": 177
+  "en": "The PocketStation in slot 2\nis not formatted.\nFormat the PocketStation\nin slot 2?",
+  "max": 288
  },
  {
   "id": 14020,
   "ja": "ポケットステーションのチェックに失敗しました。",
-  "en": "",
-  "max": 240
+  "en": "Failed to check the PocketStation.",
+  "max": 288
  },
  {
   "id": 14022,
   "ja": "ポケットステーションとデータをやりとりしています。\nスロット１，２ともにメモリーカード、コントローラのぬき差し\nおよび、ディスクカバーをあけないでください。",
-  "en": "",
+  "en": "Exchanging data with the PocketStation.\nDon't insert or remove Memory Cards or\ncontrollers in slot 1 or 2, or open the disc cover.",
   "max": 294
  },
  {
   "id": 14024,
   "ja": "ポケットステーションとのデータのやりとりに失敗しました。",
-  "en": "",
+  "en": "Data exchange with the PocketStation failed.",
   "max": 292
  },
  {
   "id": 14026,
   "ja": "おでかけ",
-  "en": "",
-  "max": 44
+  "en": "Outing",
+  "max": 288
  },
  {
   "id": 14027,
   "ja": "ポケットステーションにコチョコボをおくりだします",
-  "en": "",
-  "max": 251
+  "en": "Send Baby Chocobo out to the PocketStation",
+  "max": 288
  },
  {
   "id": 14028,
   "ja": "おかえり",
-  "en": "",
-  "max": 42
+  "en": "Return",
+  "max": 73
  },
  {
   "id": 14029,
   "ja": "ポケットステーション上のコチョコボをＦＦⅢにもどします",
-  "en": "",
-  "max": 285
+  "en": "Bring the PocketStation's Baby Chocobo back",
+  "max": 288
  },
  {
   "id": 14030,
   "ja": "やりなおし",
-  "en": "",
-  "max": 51
+  "en": "Redo",
+  "max": 73
  },
  {
   "id": 14031,
   "ja": "コチョコボをべつのポケットステーションにおくります",
-  "en": "",
-  "max": 264
+  "en": "Send Baby Chocobo to another PocketStation",
+  "max": 288
  },
  {
   "id": 14032,
   "ja": "あそびかた",
-  "en": "",
-  "max": 55
+  "en": "How to Play",
+  "max": 73
  },
  {
   "id": 14033,
   "ja": "「おでかけチョコボＲＰＧ」のあそびかた",
-  "en": "",
-  "max": 193
+  "en": "How to play \"Chocobo Outing RPG\"",
+  "max": 288
  },
  {
   "id": 14036,
   "ja": "以下のアイテムを取得しました。",
-  "en": "",
-  "max": 161
+  "en": "Obtained the following items.",
+  "max": 288
  },
  {
   "id": 14038,
   "ja": "「おでかけチョコボＲＰＧ」の実行に失敗しました。",
-  "en": "",
-  "max": 248
+  "en": "Failed to run \"Chocobo Outing RPG\".",
+  "max": 288
  },
  {
   "id": 14040,
   "ja": "「おでかけチョコボＲＰＧ」をダウンロードしています。",
-  "en": "",
-  "max": 259
+  "en": "Downloading \"Chocobo Outing RPG\".",
+  "max": 288
  },
  {
   "id": 14042,
   "ja": "ポケットステーション上にすでにべつのコチョコボがいます。",
-  "en": "",
+  "en": "Another Baby Chocobo is on the PocketStation.",
   "max": 298
  },
  {
   "id": 14044,
   "ja": "「おでかけ」しているコチョコボが\n「おかえり」できなくなります。\nよろしいですか？",
-  "en": "",
-  "max": 163
+  "en": "The Baby Chocobo out on its \"Outing\"\nwon't be able to \"Return.\"\nIs that all right?",
+  "max": 288
  },
  {
   "id": 14046,
   "ja": "ポケットステーション上で動作している\nコチョコボが消えてしまいます。\nよろしいですか？",
-  "en": "",
-  "max": 194
+  "en": "The Baby Chocobo running\non the PocketStation will vanish.\nIs that all right?",
+  "max": 288
  },
  {
   "id": 14048,
   "ja": "ほかのセーブデータのコチョコボのようです。\n「おかえり」させることはできません。",
-  "en": "",
-  "max": 219
+  "en": "It seems to be another save's Baby Chocobo.\nIt can't be made to \"Return.\"",
+  "max": 288
  },
  {
   "id": 14050,
   "ja": "アイテムを持っていませんでした。",
-  "en": "",
-  "max": 166
+  "en": "It wasn't holding any items.",
+  "max": 288
  },
  {
   "id": 14052,
   "ja": "ダウンロードが終了しました。{05:25}でメニュー実行。",
-  "en": "",
-  "max": 232
+  "en": "Download complete. {05:25} to run the menu.",
+  "max": 288
  },
  {
   "id": 14054,
   "ja": "「おでかけチョコボＲＰＧ」が正常に\nダウンロードされていません。\nダウンロードしなおしますか？",
-  "en": "",
-  "max": 176
+  "en": "\"Chocobo Outing RPG\" wasn't\ndownloaded properly.\nDownload it again?",
+  "max": 288
  },
  {
   "id": 14056,
   "ja": "セルフＲＰＧ",
-  "en": "",
-  "max": 60
+  "en": "Self RPG",
+  "max": 73
  },
  {
   "id": 14057,
   "ja": "セルフＲＰＧの説明",
-  "en": "",
-  "max": 96
+  "en": "About the Self RPG",
+  "max": 288
  },
  {
   "id": 14058,
   "ja": "そうさほうほう",
-  "en": "",
+  "en": "Controls",
   "max": 73
  },
  {
   "id": 14059,
   "ja": "そうさにしようするキーの説明",
-  "en": "",
-  "max": 150
+  "en": "About the keys used for control",
+  "max": 288
  },
  {
   "id": 14060,
   "ja": "ウォーキング",
-  "en": "",
-  "max": 61
+  "en": "Walking",
+  "max": 73
  },
  {
   "id": 14061,
   "ja": "ウォーキングがめんの説明",
-  "en": "",
-  "max": 130
+  "en": "About the walking screen",
+  "max": 288
  },
  {
   "id": 14062,
   "ja": "イベント",
-  "en": "",
-  "max": 43
+  "en": "Events",
+  "max": 73
  },
  {
   "id": 14063,
   "ja": "イベントがめんの説明",
-  "en": "",
-  "max": 112
+  "en": "About the event screen",
+  "max": 288
  },
  {
   "id": 14064,
   "ja": "バトル",
-  "en": "",
-  "max": 33
+  "en": "Battle",
+  "max": 73
  },
  {
   "id": 14065,
   "ja": "バトルの説明",
-  "en": "",
-  "max": 69
+  "en": "About battles",
+  "max": 288
  },
  {
   "id": 14066,
   "ja": "マップ・いどう",
-  "en": "",
-  "max": 69
+  "en": "Map/Travel",
+  "max": 73
  },
  {
   "id": 14067,
   "ja": "マップといどうの説明",
-  "en": "",
-  "max": 110
+  "en": "About the map and travel",
+  "max": 288
  },
  {
   "id": 14068,
   "ja": "ステータス",
-  "en": "",
-  "max": 51
+  "en": "Status",
+  "max": 73
  },
  {
   "id": 14069,
   "ja": "ステータスの説明",
-  "en": "",
-  "max": 87
+  "en": "About status",
+  "max": 288
  },
  {
   "id": 14070,
   "ja": "つうしん",
-  "en": "",
-  "max": 41
+  "en": "Link",
+  "max": 73
  },
  {
   "id": 14071,
   "ja": "つうしんたいせんの説明",
-  "en": "",
-  "max": 120
+  "en": "About link battles",
+  "max": 288
  },
  {
   "id": 14072,
   "ja": "メニュー",
-  "en": "",
-  "max": 41
+  "en": "Menu",
+  "max": 288
  },
  {
   "id": 14073,
   "ja": "このメニューの説明",
-  "en": "",
-  "max": 98
+  "en": "About this menu",
+  "max": 288
  },
  {
   "id": 14074,
   "ja": "{05:2F}・{05:2D}でページおくり　{05:26}でメニュー画面へ",
-  "en": "",
-  "max": 178
+  "en": "{05:2F}/{05:2D} turn pages  {05:26} to menu screen",
+  "max": 288
  },
  {
   "id": 14078,
   "ja": "モグ",
-  "en": "",
-  "max": 22
+  "en": "Mog",
+  "max": 73
  },
  {
   "id": 14080,
   "ja": "ＩＤ",
-  "en": "",
-  "max": 16
+  "en": "ID",
+  "max": 73
  },
  {
   "id": 14082,
   "ja": "武器",
-  "en": "",
-  "max": 26
+  "en": "Weapon",
+  "max": 73
  },
  {
   "id": 14084,
   "ja": "ポケットステーションのフォーマットに失敗しました。",
-  "en": "",
-  "max": 260
+  "en": "Failed to format the PocketStation.",
+  "max": 288
  }
 ]
