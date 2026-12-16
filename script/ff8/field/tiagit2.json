@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{03:34}\n「わざわざ電波を使う意味よ」{01}「ケーブルにつながってない地域にも\n　伝えたいことがあるんでしょ？」{01}「それはなに？」",
-  "en": "{03:34}\n\"Why go to the trouble of using the airwaves?\"{01}\"There's something he wants to reach\n places with no cable hookup, right?\"{01}\"What is it?\""
+  "en": "{03:34}\n\"Why go to the trouble of using the airwaves?\"{01}\"He must want to tell something to\n places with no cable hookup, right?\"{01}\"What is it?\""
  },
  {
   "id": 31,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "ゼル\n「おい、あれが作戦会議だとよ……」",
-  "en": "Zell\n\"Hey, that's their strategy meeting...\""
+  "en": "Zell\n\"Hey, they call that a strategy meeting...\""
  },
  {
   "id": 41,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "{03:34}\n「あ、それ、わからないよね」",
-  "en": "{03:34}\n\"Oh, that, it's hard to follow, huh?\""
+  "en": "{03:34}\n\"Oh, yeah, that one's hard to follow, huh?\""
  },
  {
   "id": 51,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "セルフィ\n「なにしよっかな～」",
-  "en": "Selphie\n\"What should I do~\""
+  "en": "Selphie\n\"What should I do~?\""
  },
  {
   "id": 62,
@@ -322,17 +322,17 @@
  {
   "id": 64,
   "ja": "驚愕の『月刊暗黒政治経済』第２号！！{01}デリング大統領は、若くして\n第二次魔女戦争終結後に大統領に就任{01}早急に国民の支持を得るための手段として\n『ティンバー制圧』を計画し実行にうつした{01}たった１人の腹黒い男のデビューを\n華々しく飾る……ただそれだけのために……{01}わが国ティンバーは\nその血を流し肉を切り刻まれたのだ{01}彼、ビンザー・デリングの独裁者への道は\nここから始まる……",
-  "en": "Shocking!  'Dark PolEcon Monthly' No. 2!!{01}President Deling took office at a young age,\nafter the end of the 2nd Witch War{01}As a means to quickly win public support,\nhe planned and executed 'Timber Subjugation'{01}All to give one black-hearted man\na splashy debut... for that alone...{01}Our nation, Timber,\nhad its blood spilled and its flesh carved{01}His, Vinzer Deling's, road to dictatorship\nbegan here..."
+  "en": "Shocking!  'Dark PolEcon Monthly' No. 2!!{01}President Deling took office at a young age,\nafter the end of the 2nd Witch War.{01}As a means to quickly win public support,\nhe planned and executed 'Timber Subjugation.'{01}All to give one black-hearted man\na splashy debut... for that alone...{01}Our nation, Timber,\nhad its blood spilled and its flesh carved up.{01}Vinzer Deling's road to dictatorship\nbegan here..."
  },
  {
   "id": 65,
   "ja": "勃発の『月刊暗黒政治経済』第３号！！{01}反政府的な者の収容を目的とし\nデリングシティ南方の砂漠地帯に\n『Ｄ地区収容所』を建設{01}その建設には、国税を湯水のように使用\n当時、国民支持が半分以下に下がるが\n収容所連行を合い言葉に、すぐに元通りに{01}入ると二度と出られないと言われた収容所は\nティンバーだけではなく、ガルバディア本国でも\n反政府的な行動した者は即刻、収容{01}さらに、反逆を企てた本人のみならず\n家族も連行されるため、反政府の活動は\n一族の死をも覚悟しなくてはならなかった{01}この頃より、デリング大統領の側近は\n全てＹＥＳマンで構成されるようになり\nデリングの独裁者ぶりに拍車をかけることとなる",
-  "en": "Explosive!  'Dark PolEcon Monthly' No. 3!!{01}To lock up anti-government elements,\nhe built 'D-District Prison'\nin the desert south of Deling City{01}Its construction poured out taxes like water.\nPublic support fell below half at the time,\nbut 'off to prison' as a byword restored it{01}Once inside, it's said, you never get out.\nNot just in Timber, but in Galbadia proper too,\nanyone defying the state was jailed at once{01}What's more, not only the would-be rebel,\nbut their family was taken too, so resistance\nmeant being ready for your whole clan's death{01}From around this time, President Deling's aides\ncame to consist entirely of YES-men,\nspurring Deling's dictatorship on"
+  "en": "Explosive!  'Dark PolEcon Monthly' No. 3!!{01}To lock up anti-government elements,\nhe built 'D-District Prison'\nin the desert south of Deling City.{01}Its construction poured out taxes like water.\nPublic support then fell below half, but\nwith 'off to prison!' as its slogan, it recovered.{01}Once inside, it's said, you never get out.\nNot just in Timber, but in Galbadia proper too,\nanyone defying the state was jailed at once.{01}What's more, not only the would-be rebel,\nbut their family was taken too, so resistance\nmeant being ready for your whole clan's death.{01}From around this time, President Deling's aides\ncame to consist entirely of YES-men,\nspurring Deling's dictatorship on."
  },
  {
   "id": 66,
   "ja": "衝撃の『月刊暗黒政治経済』最終号！！{01}ガルバディア軍ミサイル基地は\n情報遮断を行ったエスタをのぞき\n世界唯一の長距離ミサイルを保持している{01}実戦で使用されたことはないが\n長距離ミサイルの存在は\n各国にとって脅威となっている{01}電波が使用不能状態でも\n確実に目標を捕捉する機能を備えた\nミサイルだと言われているが実態は不明{01}大統領が、このミサイルのスイッチを\n押すときは……来るのか……\nその時……我々ティ……　……　……",
-  "en": "Stunning!  'Dark PolEcon Monthly' Final Issue!!{01}The Galbadian Army Missile Base, but for Esta,\nwhich has cut itself off from all information,\nholds the world's only long-range missiles{01}Though never used in real combat,\nthe existence of long-range missiles\nis a threat to every nation{01}They're said to lock onto targets for certain\neven when radio is unusable,\nbut the truth remains unknown{01}When the President pushes\nthis missile's switch... will that time come...\nThen... we of Ti...  ...  ..."
+  "en": "Stunning!  'Dark PolEcon Monthly' Final Issue!!{01}The Galbadian Army Missile Base, but for Esta,\nwhich has cut itself off from all information,\nholds the world's only long-range missiles.{01}Though never used in real combat,\nthe existence of long-range missiles\nis a threat to every nation.{01}They're said to lock onto targets for certain\neven when radio is unusable,\nbut the truth remains unknown.{01}Will the day come... when the President\npushes this missile's switch...\nThen... we of Ti...  ...  ..."
  },
  {
   "id": 67,

@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{03:34}\n「黄色いのが……\n　『{06:22}アジト列車{06:27}』」",
-  "en": "{03:34}\n\"The yellow one is...\n the '{06:22}Base Train{06:27}'\""
+  "en": "{03:34}\n\"The yellow one is...\n the '{06:22}Base Train{06:27}'.\""
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:34}\n「大統領車両に似せて改造した\n　『{06:25}ダミー列車{06:27}』」",
-  "en": "{03:34}\n\"Remodeled to look like the President's car,\n the '{06:25}Dummy Train{06:27}'\""
+  "en": "{03:34}\n\"Remodeled to look like the President's car,\n the '{06:25}Dummy Train{06:27}'.\""
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{03:34}\n「下の線路の左から\n　『{06:24}先頭車両{06:27}』『{06:24}護衛車両１{06:27}』」",
-  "en": "{03:34}\n\"On the lower track, from the left, the\n '{06:24}Lead Car{06:27}', and '{06:24}Escort Car 1{06:27}'\""
+  "en": "{03:34}\n\"On the lower track, from the left, are the\n '{06:24}Lead Car{06:27}' and '{06:24}Escort Car 1{06:27}'.\""
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "{03:34}\n「赤い車両はデリング大統領が乗る\n　『{06:23}大統領車両{06:27}』」",
-  "en": "{03:34}\n\"The red car is the one President Deling\n rides in, the '{06:23}President's Car{06:27}'\""
+  "en": "{03:34}\n\"The red car is the one President Deling\n rides in, the '{06:23}President's Car{06:27}'.\""
  },
  {
   "id": 9,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:34}\n「この作戦の最終目的は……」{01}「『{06:25}ダミー列車{06:27}』と\n　『{06:23}大統領車両{06:27}』をすり替えて」{01}「『{06:22}アジト列車{06:27}』で抜き去り\n　列車ごとデリング大統領を拉致すること！」{01}「特別列車がティンバーに着くまでの\n　２つの切り替えポイントで、作戦を展開していくの」{01}「じゃぁ、作戦の流れを１～７に分けて\n　大まかに説明していこっか」",
-  "en": "{03:34}\n\"The ultimate goal of this operation is...\"{01}\"to swap the '{06:25}Dummy Train{06:27}'\n for the '{06:23}President's Car{06:27}'\"{01}\"pull it out with the '{06:22}Base Train{06:27}', and\n abduct President Deling, train and all!\"{01}\"We'll carry out the operation at the 2 switch\n points before the train reaches Timber.\"{01}\"Okay, let's split the flow into steps 1-7\n and go over it roughly.\""
+  "en": "{03:34}\n\"The ultimate goal of this operation is...\"{01}\"to swap the '{06:25}Dummy Train{06:27}'\n for the '{06:23}President's Car{06:27}',\"{01}\"pull it out with the '{06:22}Base Train{06:27}', and\n abduct President Deling, train and all!\"{01}\"We'll carry out the operation at the 2 switch\n points before the train reaches Timber.\"{01}\"Okay, let's split the flow into steps 1-7\n and go over it roughly.\""
  },
  {
   "id": 13,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "{03:34}\n「『{06:23}大統領{06:27}』車両の上は、普通に移動可能よ」",
-  "en": "{03:34}\n\"The '{06:23}President{06:27}' car, you can just walk on.\""
+  "en": "{03:34}\n\"You can walk normally on the '{06:23}President{06:27}' car.\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "セルフィ\n「どっか～ん！\n　……ってなっちゃう？」",
-  "en": "Selphie\n\"Ka-boo~m!\n ...that's what happens?\""
+  "en": "Selphie\n\"Ka-boo~m!\n ...is that what happens?\""
  },
  {
   "id": 25,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:34}\n「１回目の切り放しに成功すると……」{01}「『{06:25}ダミー{06:27}』と『{06:22}アジト{06:27}』が\n　切り放された車両の間に、割り込んでくるのよ」{01}「この後は、少しの間、全ての車両が\n　１列に並んで走ることになるわね」",
-  "en": "{03:34}\n\"If the first decoupling succeeds...\"{01}\"the '{06:25}Dummy{06:27}' and '{06:22}Base{06:27}' cut in\n between the decoupled cars.\"{01}\"After that, for a little while, all the cars\n will be running lined up in one row.\""
+  "en": "{03:34}\n\"If the first decoupling succeeds...\"{01}\"the '{06:25}Dummy{06:27}' and '{06:22}Base{06:27}' cut in\n between the decoupled cars.\"{01}\"After that, for a little while, all the cars\n will be running in a single line.\""
  },
  {
   "id": 30,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "７）切り放しに成功後、『{06:22}アジト{06:27}』と『{06:23}大統領{06:27}』脱出",
-  "en": "7) Decouple, '{06:22}Base{06:27}' and '{06:23}President{06:27}' escape"
+  "en": "7) Once free, '{06:22}Base{06:27}' and '{06:23}President{06:27}' escape"
  },
  {
   "id": 33,
@@ -172,12 +172,12 @@
  {
   "id": 34,
   "ja": "１）『{06:24}護衛２{06:27}』に追いつき、乗り込む\n２）『{06:24}護衛２{06:27}』の上を慎重に移動\n３）『{06:23}大統領{06:27}』の上を普通に移動\n４）『{06:24}護衛１{06:27}』の連結部で１回目の切り放し\n５）切り放し成功後、『{06:25}ダミー{06:27}』と『{06:22}アジト{06:27}』割り込み\n６）『{06:24}護衛２{06:27}』の連結部で２回目の切り放し\n７）切り放しに成功後、『{06:22}アジト{06:27}』と『{06:23}大統領{06:27}』脱出",
-  "en": "1) Catch up to '{06:24}Escort 2{06:27}' and board it\n2) Move carefully across '{06:24}Escort 2{06:27}'\n3) Move normally across '{06:23}President{06:27}'\n4) First decoupling at '{06:24}Escort 1{06:27}' coupler\n5) After decoupling, '{06:25}Dummy{06:27}' and '{06:22}Base{06:27}' cut in\n6) Second decoupling at '{06:24}Escort 2{06:27}' coupler\n7) Decouple, '{06:22}Base{06:27}' and '{06:23}President{06:27}' escape"
+  "en": "1) Catch up to '{06:24}Escort 2{06:27}' and board it\n2) Move carefully across '{06:24}Escort 2{06:27}'\n3) Move normally across '{06:23}President{06:27}'\n4) First decoupling at '{06:24}Escort 1{06:27}' coupler\n5) After decoupling, '{06:25}Dummy{06:27}' and '{06:22}Base{06:27}' cut in\n6) Second decoupling at '{06:24}Escort 2{06:27}' coupler\n7) Once free, '{06:22}Base{06:27}' and '{06:23}President{06:27}' escape"
  },
  {
   "id": 35,
   "ja": "{03:34}\n「以上の１～７の手順を\n　{06:22}約５分{06:27}で実行してもらうことになるわ」{01}「すべての作業が時間内に終わらなければ\n　アジト列車もろとも、切り替えポイントで\n　衝突して終わり……それだけは忘れないで」",
-  "en": "{03:34}\n\"You'll be carrying out steps 1-7\n in {06:22}about 5 minutes{06:27}.\"{01}\"If it's not all done in time, the Base Train\n and all will crash at the switch point,\n and that's the end... don't forget that.\""
+  "en": "{03:34}\n\"You'll be carrying out steps 1-7\n in {06:22}about 5 minutes{06:27}.\"{01}\"If it's not all done in time, we'll crash\n at the switch point, Base Train and all,\n and that's the end... don't forget that.\""
  },
  {
   "id": 36,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "ゾーン\n「管理システムの隙間を利用すれば可能だ」{01}「連結部の回路だけ、一時的に解除する。\n　そうすれば、自然に離れるってわけさ」{01}「ただ、解除するためには、何個かパスコードを\n　入力しなきゃいけないんだけど……」",
-  "en": "Zone\n\"Use a gap in the control system, and it can.\"{01}\"We briefly disable just the coupler circuit.\n Then it'll come apart on its own.\"{01}\"Only, to disable it, you gotta\n enter a few passcodes...\""
+  "en": "Zone\n\"Use a gap in the control system, and ya can.\"{01}\"We briefly disable just the coupler circuit.\n Then it'll come apart on its own.\"{01}\"Only, to disable it, you gotta\n enter a few passcodes...\""
  },
  {
   "id": 56,
@@ -302,12 +302,12 @@
  {
   "id": 60,
   "ja": "{03:34}\n「入力する時はタイミングと素早さも必要よ。\n　ひとつのパスコード受付終了までは、{06:22}約５秒{06:27}」{01}「それまでによっつの数字を入力しないと\n　すぐにパスコードが変更になって、今までの入力が\n　無駄になるから、気をつけてね」",
-  "en": "{03:34}\n\"You need timing and speed when entering.\n Each one's accepted {06:22}about 5 seconds{06:27}.\"{01}\"If you don't enter the four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\""
+  "en": "{03:34}\n\"You need timing and speed when entering.\n Each code stays open {06:22}about 5 seconds{06:27}.\"{01}\"If you don't enter the four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\""
  },
  {
   "id": 61,
   "ja": "{03:34}\n「解除に必要な数だけ、パスコードを\n　正確に入力できれば、無事、解除完了」{01}「少しすると、切り放しが始まるから\n　あとは、他のメンバーが切り替えポイントを\n　作動させるのを待つだけよ」{01}「この切り放しの作業は、合計２回あるから\n　その時間を考えて、早め、早めに\n　作業をこなすようにしようね」",
-  "en": "{03:34}\n\"Enter as many passcodes as needed\n correctly, and it's disabled.\"{01}\"After a bit, the decoupling starts,\n then you just wait for the other members\n to work the switch point.\"{01}\"There are 2 decouplings in all,\n so keep the time in mind and\n get each job done quick, quick.\""
+  "en": "{03:34}\n\"Enter as many passcodes as needed\n correctly, and it's disabled.\"{01}\"After a bit, the decoupling starts,\n then you just wait for the other members\n to work the switch point.\"{01}\"There are 2 decouplings in all,\n so keep the time in mind and\n get each job done nice and early.\""
  },
  {
   "id": 62,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "ワッツ\n「他の模型は街のみやげ屋さんで買ったッス！\n　でも、大統領列車だけは、{03:34}が作ったッス」",
-  "en": "Watts\n\"Other models I got at a souvenir shop, sir!\n But {03:34} made the President's train, sir.\""
+  "en": "Watts\n\"The others I bought at a souvenir shop, sir!\n But {03:34} made the President's train, sir.\""
  },
  {
   "id": 68,

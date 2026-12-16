@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "「このガタン……ゴトン……って音\n　気持ちよくて眠くなるんだよなぁ……」",
-  "en": "\"This clackety... clack... sound,\n it's so nice it makes me sleepy...\""
+  "en": "\"This clackety... clack... sound\n feels so nice it makes me sleepy...\""
  },
  {
   "id": 3,
   "ja": "「目的地に到着したから\n　急停車しただけだ」{01}「俺が整備したこの列車に\n　不備があるわけないだろ」",
-  "en": "\"We reached our destination,\n so we just made a sudden stop.\"{01}\"There ain't nothin' wrong\n with this train, I maintain it.\""
+  "en": "\"We reached our destination,\n so we just made a sudden stop.\"{01}\"Ain't nothin' wrong with this train.\n I'm the one who maintains it.\""
  },
  {
   "id": 4,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「正式には、大統領のダミー人形に\n　新聞を持たせて座らせる予定だ」{01}「そうすれば、前から見ても大丈夫。\n　大統領を覗き込む……{09:50}\n　そんな無礼な護衛はいないからな」",
-  "en": "\"Properly, the plan is to sit the dummy\n President doll with a newspaper.\"{01}\"That way, it's fine even from the front.\n There's no guard rude enough...{09:50}\n to peek in at the President.\""
+  "en": "\"The real plan is to sit the dummy\n President down holdin' a newspaper.\"{01}\"That way, it's fine even from the front.\n There's no guard rude enough...{09:50}\n to peek in at the President.\""
  },
  {
   "id": 8,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「１８年前……ティンバー制圧の前日に\n　最後の激しいレジスタンス狩りがあった」{01}「親父さんら２人は、街のみんなを守るために\n　自ら進んで……盾になって死んでいった」{01}「見せしめと言って……ガルバディア兵たちは\n　２人に向かって、銃を乱射したんだ……」",
-  "en": "\"18 years ago... the day before Timber fell,\n there was one last brutal resistance hunt.\"{01}\"Their two dads, to protect everyone in town,\n volunteered... as shields, and died.\"{01}\"Callin' it an example... the Galbadian soldiers\n sprayed the two of 'em with gunfire...\""
+  "en": "\"18 years ago... the day before Timber fell,\n there was one last brutal resistance hunt.\"{01}\"To protect everyone in town, their two dads\n volunteered... to be shields, and died.\"{01}\"Callin' it an example... the Galbadian soldiers\n sprayed the two of 'em with gunfire...\""
  },
  {
   "id": 16,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「普段は、ゾーンもワッツもオレたちも\n　ちゃらちゃらしてるけど……」{01}「心の底には、そういう思いがあるわけよ。\n　だから、まぁ、長い目で見てやってよ」{01}「なんだかんだ言っても『やるときゃやる』\n　それが『森のフクロウ』のモットーだからな」{01}「……とはいえ、いつまでたっても\n　２人の親父さんの足下にもおよばねぇけどな……」",
-  "en": "\"Usually Zone and Watts and the rest of us\n are all goofin' around, but...\"{01}\"deep in our hearts, that's how we feel.\n So, well, give us some time, will ya.\"{01}\"Say what you will, 'When it counts, we deliver'\n that's the 'Forest Owls' motto.\"{01}\"...Though no matter how long it takes, we'll\n never measure up to those two dads...\""
+  "en": "\"Usually Zone and Watts and the rest of us\n are all goofin' around, but...\"{01}\"deep in our hearts, that's how we feel.\n So, well, give us some time, will ya?\"{01}\"Say what you will, 'When it counts, we deliver.'\n That's the 'Forest Owls' motto.\"{01}\"...Though no matter how long it takes, we'll\n never measure up to those two dads...\""
  },
  {
   "id": 19,
