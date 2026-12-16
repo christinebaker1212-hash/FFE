@@ -7,152 +7,152 @@
  {
   "id": 1,
   "ja": "ジャック\n「よ！　気晴らしなら付き合うぜ。\n　カードの事だけどな」",
-  "en": ""
+  "en": "Jack\n\"Hey!  If you need a breather, I'm game.\n Cards, that is\""
  },
  {
   "id": 2,
   "ja": "ジャック\n「恐るべきは、魔女の力か……\n　俺たち人間の、なんと微力な事か……」{01}「と、嘆きたくもなるが\n　おまえたちを見てると\n　なんとかなりそうだって思うから不思議だな」",
-  "en": ""
+  "en": "Jack\n\"How fearsome, a Witch's power...\n How feeble we humans are...\"{01}\"Or so I'd like to lament, but\n when I look at you guys,\n strangely, I feel like it'll work out\""
  },
  {
   "id": 3,
   "ja": "ジャック\n「よし、カード勝負！」\nはい\nいいえ",
-  "en": ""
+  "en": "Jack\n\"All right, a card game!\"\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "ジャック\n「少し待ってくれ……」",
-  "en": ""
+  "en": "Jack\n\"Give me a sec...\""
  },
  {
   "id": 5,
   "ja": "ジャック\n「よし、このカードにしよう」",
-  "en": ""
+  "en": "Jack\n\"Okay, I'll go with these\""
  },
  {
   "id": 6,
   "ja": "ジャック\n「{03:30}、カードは５枚以上ないと\n　ゲームはできないぞ」",
-  "en": ""
+  "en": "Jack\n\"{03:30}, you can't play\n without 5 or more cards\""
  },
  {
   "id": 7,
   "ja": "ジャック\n「１つ前は、{0E:22}のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "Jack\n\"Last time it was {0E:22} rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 8,
   "ja": "ジャック\n「１つ前は、{0E:20}のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "Jack\n\"Last time it was {0E:20} rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 9,
   "ja": "「１つ前は、{0E:25}のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "\"Last time it was {0E:25} rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 10,
   "ja": "「１つ前は、{0E:26}のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "\"Last time it was {0E:26} rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 11,
   "ja": "「１つ前は、{0E:23}のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "\"Last time it was {0E:23} rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 12,
   "ja": "「１つ前は、Ｆ．Ｈ．のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "\"Last time it was F.H. rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 13,
   "ja": "「１つ前は、宇宙のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "\"Last time it was Space rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 14,
   "ja": "「１つ前は、{0E:21}のルールか。\n　よし、それもまぜて勝負しよう」",
-  "en": ""
+  "en": "\"Last time it was {0E:21} rules, huh.\n Okay, let's mix those in and play\""
  },
  {
   "id": 15,
   "ja": "ジャック\n「よし、{06:25}『オープン』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Open'{06:27} rule is hired\""
  },
  {
   "id": 16,
   "ja": "ジャック\n「よし、{06:25}『セイム』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Same'{06:27} rule is hired\""
  },
  {
   "id": 17,
   "ja": "ジャック\n「よし、{06:25}『プラス』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Plus'{06:27} rule is hired\""
  },
  {
   "id": 18,
   "ja": "ジャック\n「よし、{06:25}『ランダムハンド』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Random Hand'{06:27} rule is hired\""
  },
  {
   "id": 19,
   "ja": "ジャック\n「よし、{06:25}『サドンデス』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Sudden Death'{06:27} rule is hired\""
  },
  {
   "id": 20,
   "ja": "ジャック\n「よし、{06:25}『リトライ』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Retry'{06:27} rule is hired\""
  },
  {
   "id": 21,
   "ja": "ジャック\n「よし、{06:25}『ウォールセイム』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Wall Same'{06:27} rule is hired\""
  },
  {
   "id": 22,
   "ja": "ジャック\n「よし、{06:25}『エレメンタル』{06:27}ルール採用」",
-  "en": ""
+  "en": "Jack\n\"Okay, the {06:25}'Elemental'{06:27} rule is hired\""
  },
  {
   "id": 23,
   "ja": "ジャック\n「う～む、{06:25}『オープン』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Open'{06:27} rule is fired\""
  },
  {
   "id": 24,
   "ja": "ジャック\n「う～む、{06:25}『セイム』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Same'{06:27} rule is fired\""
  },
  {
   "id": 25,
   "ja": "ジャック\n「う～む、{06:25}『プラス』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Plus'{06:27} rule is fired\""
  },
  {
   "id": 26,
   "ja": "ジャック\n「う～む、{06:25}『ランダムハンド』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Random Hand'{06:27} rule is fired\""
  },
  {
   "id": 27,
   "ja": "ジャック\n「う～む、{06:25}『サドンデス』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Sudden Death'{06:27} rule is fired\""
  },
  {
   "id": 28,
   "ja": "ジャック\n「う～む、{06:25}『リトライ』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Retry'{06:27} rule is fired\""
  },
  {
   "id": 29,
   "ja": "ジャック\n「う～む、{06:25}『ウォールセイム』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Wall Same'{06:27} rule is fired\""
  },
  {
   "id": 30,
   "ja": "ジャック\n「う～む、{06:25}『エレメンタル』{06:27}ルール解雇」",
-  "en": ""
+  "en": "Jack\n\"Hmmm, the {06:25}'Elemental'{06:27} rule is fired\""
  },
  {
   "id": 31,

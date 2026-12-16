@@ -17,137 +17,137 @@
  {
   "id": 3,
   "ja": "クラブ\n「ちょっと、待て……」",
-  "en": ""
+  "en": "Club\n\"Wait a minute...\""
  },
  {
   "id": 4,
   "ja": "クラブ\n「またせた……」",
-  "en": ""
+  "en": "Club\n\"Sorry for the wait...\""
  },
  {
   "id": 5,
   "ja": "クラブ\n「……\n　カードが５枚以上ない……\n　ゲームできない……」",
-  "en": ""
+  "en": "Club\n\"...\n You don't have 5 or more cards...\n Can't play...\""
  },
  {
   "id": 6,
   "ja": "クラブ\n「{0E:22}のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in {0E:22} rules too...\""
  },
  {
   "id": 7,
   "ja": "クラブ\n「{0E:20}のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in {0E:20} rules too...\""
  },
  {
   "id": 8,
   "ja": "クラブ\n「{0E:25}のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in {0E:25} rules too...\""
  },
  {
   "id": 9,
   "ja": "クラブ\n「{0E:26}のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in {0E:26} rules too...\""
  },
  {
   "id": 10,
   "ja": "クラブ\n「{0E:23}のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in {0E:23} rules too...\""
  },
  {
   "id": 11,
   "ja": "クラブ\n「Ｆ．Ｈ．のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in F.H. rules too...\""
  },
  {
   "id": 12,
   "ja": "クラブ\n「宇宙のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in Space rules too...\""
  },
  {
   "id": 13,
   "ja": "クラブ\n「{0E:21}のルールもまぜる……」",
-  "en": ""
+  "en": "Club\n\"Mixing in {0E:21} rules too...\""
  },
  {
   "id": 14,
   "ja": "クラブ\n「{06:25}『オープン』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Open'{06:27} rule..., I like it...\""
  },
  {
   "id": 15,
   "ja": "クラブ\n「{06:25}『セイム』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Same'{06:27} rule..., I like it...\""
  },
  {
   "id": 16,
   "ja": "クラブ\n「{06:25}『プラス』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Plus'{06:27} rule..., I like it...\""
  },
  {
   "id": 17,
   "ja": "クラブ\n「{06:25}『ランダムハンド』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Random Hand'{06:27} rule..., I like it...\""
  },
  {
   "id": 18,
   "ja": "クラブ\n「{06:25}『サドンデス』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Sudden Death'{06:27} rule..., I like it...\""
  },
  {
   "id": 19,
   "ja": "クラブ\n「{06:25}『リトライ』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Retry'{06:27} rule..., I like it...\""
  },
  {
   "id": 20,
   "ja": "クラブ\n「{06:25}『ウォールセイム』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Wall Same'{06:27} rule..., I like it...\""
  },
  {
   "id": 21,
   "ja": "クラブ\n「{06:25}『エレメンタル』{06:27}ルール……、気に入った……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Elemental'{06:27} rule..., I like it...\""
  },
  {
   "id": 22,
   "ja": "クラブ\n「{06:25}『オープン』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Open'{06:27} rule..., bored of it...\""
  },
  {
   "id": 23,
   "ja": "クラブ\n「{06:25}『セイム』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Same'{06:27} rule..., bored of it...\""
  },
  {
   "id": 24,
   "ja": "クラブ\n「{06:25}『プラス』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Plus'{06:27} rule..., bored of it...\""
  },
  {
   "id": 25,
   "ja": "クラブ\n「{06:25}『ランダムハンド』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Random Hand'{06:27} rule..., bored of it...\""
  },
  {
   "id": 26,
   "ja": "クラブ\n「{06:25}『サドンデス』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Sudden Death'{06:27} rule..., bored of it...\""
  },
  {
   "id": 27,
   "ja": "クラブ\n「{06:25}『リトライ』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Retry'{06:27} rule..., bored of it...\""
  },
  {
   "id": 28,
   "ja": "クラブ\n「{06:25}『ウォールセイム』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Wall Same'{06:27} rule..., bored of it...\""
  },
  {
   "id": 29,
   "ja": "クラブ\n「{06:25}『エレメンタル』{06:27}ルール……、あきた……」",
-  "en": ""
+  "en": "Club\n\"The {06:25}'Elemental'{06:27} rule..., bored of it...\""
  },
  {
   "id": 30,

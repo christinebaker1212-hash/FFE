@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "ジョーカー\n「よぉ、俺は『ジョーカー』よろしく～」",
-  "en": ""
+  "en": "Joker\n\"Yo, I'm 'Joker,' nice to meetcha~\""
  },
  {
   "id": 2,
   "ja": "ジョーカー\n「なんか、大変な事になっちまったな」{01}「ま、微力ながら協力するよ\n　欲しい物があったら遠慮なく言ってくれ」{01}「バラムにある、親父のジャンク屋の\n　真似事も出来る用になったんでね」{01}「もちろん、カード勝負もＯＫだぜ\n　ま、これでもＣＣ団の一員だからね」",
-  "en": ""
+  "en": "Joker\n\"Things sure got crazy, huh\"{01}\"Well, I'll help out what little I can.\n If there's somethin' you want, just say so\"{01}\"I got so I'm abel to do some of what\n my old man's junk shop in Balamb does\"{01}\"And of course, card games are OK too.\n I'm a member of the CC Group, after all\""
  },
  {
   "id": 3,
   "ja": "ジョーカー\n「なんか、欲しい物あるかい？」\nショップ\nジャンク屋",
-  "en": ""
+  "en": "Joker\n\"Anything you want?\"\nShop\nJunk Shop"
  },
  {
   "id": 4,
@@ -27,137 +27,137 @@
  {
   "id": 5,
   "ja": "ジョーカー\n「さてと、どれにしようかな？」",
-  "en": ""
+  "en": "Joker\n\"Now then, which ones should I use?\""
  },
  {
   "id": 6,
   "ja": "ジョーカー\n「よし、これに決定」",
-  "en": ""
+  "en": "Joker\n\"Okay, these it is\""
  },
  {
   "id": 7,
   "ja": "ジョーカー\n「{03:30}～\n　カードは５枚ないとダメダメ。\n　ゲームが遊べないって」",
-  "en": ""
+  "en": "Joker\n\"{03:30}~\n Without 5 cards, no dice.\n Can't play the game\""
  },
  {
   "id": 8,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　{0E:22}のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in {0E:22} rules?\""
  },
  {
   "id": 9,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　{0E:20}のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in {0E:20} rules?\""
  },
  {
   "id": 10,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　{0E:25}のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in {0E:25} rules?\""
  },
  {
   "id": 11,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　{0E:26}のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in {0E:26} rules?\""
  },
  {
   "id": 12,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　{0E:23}のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in {0E:23} rules?\""
  },
  {
   "id": 13,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　Ｆ．Ｈ．のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in F.H. rules?\""
  },
  {
   "id": 14,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　宇宙のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in Space rules?\""
  },
  {
   "id": 15,
   "ja": "ジョーカー\n「そうだな、気分を変えて\n　{0E:21}のルールもまぜようぜ？」",
-  "en": ""
+  "en": "Joker\n\"Let's see, for a change of pace,\n how 'bout we mix in {0E:21} rules?\""
  },
  {
   "id": 16,
   "ja": "ジョーカー\n「よし、次から{06:25}『オープン』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Open'{06:27} rule\n gets used every time\""
  },
  {
   "id": 17,
   "ja": "ジョーカー\n「よし、次から{06:25}『セイム』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Same'{06:27} rule\n gets used every time\""
  },
  {
   "id": 18,
   "ja": "ジョーカー\n「よし、次から{06:25}『プラス』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Plus'{06:27} rule\n gets used every time\""
  },
  {
   "id": 19,
   "ja": "ジョーカー\n「よし、次から{06:25}『ランダムハンド』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Random Hand'{06:27} rule\n gets used every time\""
  },
  {
   "id": 20,
   "ja": "ジョーカー\n「よし、次から{06:25}『サドンデス』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Sudden Death'{06:27} rule\n gets used every time\""
  },
  {
   "id": 21,
   "ja": "ジョーカー\n「よし、次から{06:25}『リトライ』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Retry'{06:27} rule\n gets used every time\""
  },
  {
   "id": 22,
   "ja": "ジョーカー\n「よし、次から{06:25}『ウォールセイム』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Wall Same'{06:27} rule\n gets used every time\""
  },
  {
   "id": 23,
   "ja": "ジョーカー\n「よし、次から{06:25}『エレメンタル』{06:27}ルールを\n　毎回使うぜ」",
-  "en": ""
+  "en": "Joker\n\"Okay, from now on, the {06:25}'Elemental'{06:27} rule\n gets used every time\""
  },
  {
   "id": 24,
   "ja": "ジョーカー\n「あぁ、{06:25}『オープン』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Open'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 25,
   "ja": "ジョーカー\n「あぁ、{06:25}『セイム』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Same'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 26,
   "ja": "ジョーカー\n「あぁ、{06:25}『プラス』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Plus'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 27,
   "ja": "ジョーカー\n「あぁ、{06:25}『ランダムハンド』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Random Hand'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 28,
   "ja": "ジョーカー\n「あぁ、{06:25}『サドンデス』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Sudden Death'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 29,
   "ja": "ジョーカー\n「あぁ、{06:25}『リトライ』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Retry'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 30,
   "ja": "ジョーカー\n「あぁ、{06:25}『ウォールセイム』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Wall Same'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 31,
   "ja": "ジョーカー\n「あぁ、{06:25}『エレメンタル』{06:27}ルールは\n　飽きてきたな。　しばらく封印～」",
-  "en": ""
+  "en": "Joker\n\"Ahh, I'm gettin' tired of the {06:25}'Elemental'{06:27}\n rule.  Sealin' it away for a while~\""
  },
  {
   "id": 32,
