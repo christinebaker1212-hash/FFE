@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "駅員\n「デリングシティ行き列車\n　３０００ギルだけど。乗りますか？」\nはい\nいいえ",
-  "en": "Station Attendant\n\"The train to Deling City\n is 3000 Gil. Will you ride?\"\nYes\nNo"
+  "en": "Station Attendant\n\"The train to Deling City\n is 3000 Gil. Would you like to ride?\"\nYes\nNo"
  },
  {
   "id": 1,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "男子生徒\n「戦争だよ、戦争。\n　だんだんこの国の動きもあわただしく\n　なってきただろ」",
-  "en": "Male Student\n\"The war, the war.\n This country's movements've been gettin'\n more and more frantic, right?\""
+  "en": "Male Student\n\"The war, man, the war.\n Things in this country've been gettin'\n more and more hectic, right?\""
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "女子生徒\n「歴史で習った魔女戦争を\n　繰り返すのね」",
-  "en": "Female Student\n\"We're repeating the Witch War\n we learned about in history.\""
+  "en": "Female Student\n\"So it'll be the Witch War\n from history class all over again.\""
  },
  {
   "id": 9,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "男子生徒\n「ガーデンは乗っ取られ、俺たちは\n　ギッタンギッタンになぶり殺される」",
-  "en": "Male Student\n\"Garden gets taken over, and we\n get tortured to death, all mangled up.\""
+  "en": "Male Student\n\"Garden gets taken over, and we\n get torn to shreds and tortured to death.\""
  },
  {
   "id": 15,
   "ja": "女子生徒\n「え～～やだ～～\n　恐いから私かえる！」",
-  "en": "Female Student\n\"Ewww, noooo\n That's scary, I'm going home!\""
+  "en": "Female Student\n\"Ewww, noooo!\n That's scary, I'm going home!\""
  },
  {
   "id": 16,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「おまえらはいいよ、家近いから。\n　俺、乗り換え２回して帰らなきゃ\n　なんないから」",
-  "en": "\"It's fine for you guys, you live close.\n I gotta change trains twice\n to get home.\""
+  "en": "\"Easy for you guys, you live close.\n I gotta change trains twice\n to get home.\""
  },
  {
   "id": 23,

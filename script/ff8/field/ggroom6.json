@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "「カードキー【３】ゲット」",
-  "en": "\"Got Card Key [3]\""
+  "en": "\"Got Card Key [3]!\""
  },
  {
   "id": 4,
   "ja": "女子生徒\n「これが最後のカードキーよ。\n　これでエレベーターのロックがはずれる」{01}「そうしたらいよいよ魔女の部屋よ。\n　気を抜かないで戦ってね」",
-  "en": "Female Student\n\"This is the last card key.\n With it, the elevator lock comes off.\"{01}\"After that it's the Witch's room at last.\n Don't let your guard down when you fight.\""
+  "en": "Female Student\n\"This is the last card key.\n It'll unlock the elevator.\"{01}\"Then it's finally the Witch's room.\n Don't let your guard down when you fight.\""
  },
  {
   "id": 5,

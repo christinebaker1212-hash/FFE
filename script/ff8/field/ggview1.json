@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "セルフィ\n「おそいね。命令」",
-  "en": "Selphie\n\"It's late, huh. The orders.\""
+  "en": "Selphie\n\"They're late, huh? The orders.\""
  },
  {
   "id": 40,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "ドドンナ\n「検討の結果、我々は全面的に\n　シド学園長に協力するという結論に至った」{01}「実は我々も以前から同じ目的のために\n　作戦の準備を進めていたのだ」",
-  "en": "Dodonna\n\"After deliberation, we have concluded\n to cooperate fully with Headmaster Cid.\"{01}\"In truth, we too had long been preparing\n an operation toward the same goal.\""
+  "en": "Dodonna\n\"After deliberation, we have decided\n to cooperate fully with Headmaster Cid.\"{01}\"In truth, we ourselves had long been preparing\n an operation with the same goal.\""
  },
  {
   "id": 47,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "ドドンナ\n「しかし、平和使節とは名ばかり。\n　行われるのは会談ではなく脅迫だ」",
-  "en": "Dodonna\n\"But peace ambassador in name only.\n What will take place is not talks, but threats.\""
+  "en": "Dodonna\n\"But she is a peace ambassador in name only.\n What will take place is not talks, but threats.\""
  },
  {
   "id": 51,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "{03:30}\n「命令書によると方法は『狙撃』とあります」{01}「しかし、我々の中には確実に狙撃できる\n　技術を持つ者がいません」",
-  "en": "{03:30}\n\"The orders say the method is 'sniping.'\"{01}\"However, none of us has the skill\n to snipe with certainty.\""
+  "en": "{03:30}\n\"The orders say the method is 'sniping.'\"{01}\"However, none of us has the skill\n to make a sure shot.\""
  },
  {
   "id": 59,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "アーヴァイン\n「{0E:22}のイナカ者諸君」",
-  "en": "Irvine\n\"Ladies and gents, bumpkins of {0E:22}.\""
+  "en": "Irvine\n\"Greetings, all you {0E:22} bumpkins.\""
  },
  {
   "id": 70,
@@ -412,7 +412,7 @@
  {
   "id": 82,
   "ja": "{03:30}\n「狙撃作戦が失敗した場合は\n　直接バトルで正面攻撃だ」",
-  "en": "{03:30}\n\"If the sniping operation fails,\n it's a direct frontal attack in battle.\""
+  "en": "{03:30}\n\"If the sniping operation fails,\n we attack head-on in direct battle.\""
  },
  {
   "id": 83,
@@ -447,7 +447,7 @@
  {
   "id": 89,
   "ja": "アーヴァイン\n「デリング・シティまでの\n　パーティを決めるってことで」",
-  "en": "Irvine\n\"Let's decide the party\n to Deling City, then.\""
+  "en": "Irvine\n\"So let's pick the party\n for the trip to Deling City.\""
  },
  {
   "id": 90,
@@ -457,7 +457,7 @@
  {
   "id": 91,
   "ja": "（まあ、いいか）\n（……気に入らないな）",
-  "en": "(Well, whatever.)\n(...I don't like it)"
+  "en": "(Well, whatever.)\n(...I don't like it.)"
  },
  {
   "id": 92,
@@ -467,12 +467,12 @@
  {
   "id": 93,
   "ja": "{03:30}\n「勝手に苦労してくれ」",
-  "en": "{03:30}\n\"Suffer on your own.\""
+  "en": "{03:30}\n\"Good luck putting up with them.\""
  },
  {
   "id": 94,
   "ja": "セルフィ\n「苦労って？」",
-  "en": "Selphie\n\"Suffer?\""
+  "en": "Selphie\n\"Putting up with us?\""
  },
  {
   "id": 95,
@@ -492,7 +492,7 @@
  {
   "id": 98,
   "ja": "（……なんだよ）",
-  "en": "(...What)"
+  "en": "(...What?)"
  },
  {
   "id": 99,

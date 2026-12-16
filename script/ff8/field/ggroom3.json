@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがトラビアエリアに伝わった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule spread to Trabia."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule spread to Trabia."
  },
  {
   "id": 17,
   "ja": "{06:25}『サドンデス』{06:27}ルールがトラビアエリアに伝わった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule spread to Trabia."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule spread to Trabia."
  },
  {
   "id": 18,
@@ -97,12 +97,12 @@
  {
   "id": 19,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがトラビアエリアに伝わった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule spread to Trabia."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule spread to Trabia."
  },
  {
   "id": 20,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがトラビアエリアに伝わった",
-  "en": "{06:25}\"Elemental\"{06:27} rule spread to Trabia."
+  "en": "The {06:25}\"Elemental\"{06:27} rule spread to Trabia."
  },
  {
   "id": 21,
@@ -147,11 +147,11 @@
  {
   "id": 29,
   "ja": "「モンスター軍団で結成された\n　ホッケーチームって知ってるか？」{01}「うちのチーム、今度対戦するそうだけど\n　大丈夫かな」{01}「死人が出るほどの強烈な攻撃を\n　してくるチームらしいよ」",
-  "en": "\"Know about the hockey team\n made up of a monster army?\"{01}\"Our team's supposed to play them soon,\n I wonder if we'll be okay.\"{01}\"They say that team's attacks are so brutal\n people actually die.\""
+  "en": "\"Know about the hockey team\n made up of a monster army?\"{01}\"Our team's supposed to play them soon.\n I wonder if we'll be okay.\"{01}\"They say that team's attacks are so brutal\n people actually die.\""
  },
  {
   "id": 30,
   "ja": "「僕、{0E:25}ガーデンからの転校生。\n　カードゲームの{0E:25}ルールなら\n　知っているよ」",
-  "en": "\"I'm a transfer student from {0E:25} Garden.\n If it's the {0E:25} rules for the card game,\n I know them.\""
+  "en": "\"I'm a transfer student from {0E:25} Garden.\n I know the {0E:25} rules\n for the card game.\""
  }
 ]
