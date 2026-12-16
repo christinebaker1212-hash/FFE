@@ -2,67 +2,67 @@
  {
   "id": 0,
   "ja": "『カード確認、ロック解除』",
-  "en": ""
+  "en": "\"Card confirmed, lock released\""
  },
  {
   "id": 1,
   "ja": "『そのカードでは\n　ロック解除できません』",
-  "en": ""
+  "en": "\"That card cannot\n release the lock\""
  },
  {
   "id": 2,
   "ja": "セルフィ\n「あかないよ～！」",
-  "en": ""
+  "en": "Selphie\n\"It won't open~!\""
  },
  {
   "id": 3,
   "ja": "セルフィ\n「ＩＤカードを通せ！？\n　そんなの持ってへんよ～っ！」",
-  "en": ""
+  "en": "Selphie\n\"Swipe an ID card!?\n I ain't got one of those~!\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「セルフィ、落ちつきなさい」",
-  "en": ""
+  "en": "Quistis\n\"Selphie, calm down\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「どうどうどう」",
-  "en": ""
+  "en": "Irvine\n\"Whoa, whoa, whoa\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「セルフィ、落ちついて」",
-  "en": ""
+  "en": "{03:34}\n\"Selphie, calm down\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「セルフィ、叫ぶなよ！」",
-  "en": ""
+  "en": "Zell\n\"Selphie, quit yellin'!\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「これが車の中にあったの。\n　使えるかしら？」",
-  "en": ""
+  "en": "Quistis\n\"This was in the car.\n Can we use it?\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「これ、車の中にあったぜ。\n　使えるか？」",
-  "en": ""
+  "en": "Irvine\n\"This was in the car.\n Can we use it?\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「これ、車から持ってきちゃった。\n　使えるかな？」",
-  "en": ""
+  "en": "{03:34}\n\"I brought this from the car.\n Can we use it?\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「ジャーン！」{01}「車ん中でゲットしたぜ。\n　使ってみろよ」",
-  "en": ""
+  "en": "Zell\n\"Ta-daa!\"{01}\"Got it in the car.\n Try usin' it\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「やたっ！」",
-  "en": ""
+  "en": "Selphie\n\"Yay!\""
  },
  {
   "id": 13,
@@ -72,51 +72,51 @@
  {
   "id": 14,
   "ja": "セルフィ\n「なになになに～？\n　今のガクンっての、何だよう～！」",
-  "en": ""
+  "en": "Selphie\n\"What what what~?\n What was that big jolt just now~!\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「なんであかないんだよ～！\n　あけてよ～！」",
-  "en": ""
+  "en": "Selphie\n\"Why won't it open~!\n Open up~!\""
  },
  {
   "id": 16,
   "ja": "セルフィ\n「あけろぉ～！」",
-  "en": ""
+  "en": "Selphie\n\"Opennn~!\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「セルフィ！\n　早く脱出しないと巻き込まれちまうぜ！」",
-  "en": ""
+  "en": "Zell\n\"Selphie!\n If we don't get out quick we'll get caught in it!\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「はやく逃げなきゃ爆発しちゃうよ！」",
-  "en": ""
+  "en": "{03:34}\n\"We've gotta run fast or it'll blow up!\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「セルフィ！　今は脱出が最優先よ！」",
-  "en": ""
+  "en": "Quistis\n\"Selphie!  Escaping comes first right now!\""
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「おいおいおい！　何やってんだよ～？\n　ささ～っと脱出しようぜ～！」",
-  "en": ""
+  "en": "Irvine\n\"Hey hey hey!  What're you doing~?\n Let's get outta here quick~!\""
  },
  {
   "id": 21,
   "ja": "セルフィ\n「ちょ、ちょっと待った～！\n　このまま外に出ても意味がな～い！」",
-  "en": ""
+  "en": "Selphie\n\"W-wait a sec~!\n Going outside like this is poi~ntless!\""
  },
  {
   "id": 22,
   "ja": "「きっとミサイルのターゲットとか決める\n　{06:25}【コントロールパネル】{06:27}みたいのが\n　あるはずだよ！」",
-  "en": ""
+  "en": "\"There's gotta be some kinda\n {06:25}[control panel]{06:27} that decides\n the missiles' targets and stuff!\""
  },
  {
   "id": 23,
   "ja": "「それ、操作しないとミサイルが飛んじゃうよね？\n　このままじゃ{06:22}全部終っちゃう！！{06:27}\n　戻って、もうちょっとガンバロ～！」",
-  "en": ""
+  "en": "\"If we don't work it, the missiles'll fly, right?\n Like this, {06:22}everything'll be over!!{06:27}\n Let's go back and try a little harder~!\""
  }
 ]

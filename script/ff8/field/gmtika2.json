@@ -2,256 +2,256 @@
  {
   "id": 0,
   "ja": "警備兵\n「おい、ここは立入禁止だ。\n　それに点検はまだだぞ」",
-  "en": ""
+  "en": "Guard\n\"Hey, this area's off limits.\n And the inspection isn't due yet\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「今は厳戒態勢だ。\n　あまりウロウロするなよ」",
-  "en": ""
+  "en": "Guard\n\"We're on high alert right now.\n Don't wander around too much\""
  },
  {
   "id": 2,
   "ja": "セルフィ\n「整備班の人たちに\n　かわりに点検するように\n　たのまれて来ましたぁ」",
-  "en": ""
+  "en": "Selphie\n\"The maintenance crew asked us\n to do the inspection\n in their place\""
  },
  {
   "id": 3,
   "ja": "警備兵\n「お、そうか。\n　じゃあ、警備も交替だな……」{01}「交替を呼んでくるから、\n　点検はたのんだぞ」",
-  "en": ""
+  "en": "Guard\n\"Oh, I see.\n Then I guess the guard shift changes too...\"{01}\"I'll go call my relief,\n so take care of the inspection\""
  },
  {
   "id": 4,
   "ja": "（うわぁ～、いきなり誰かおるやん！\n　どないしょ　どないしょ……）\n　（いつもどおりでエエやん）\n　（しずかに歩いた方がエエかな…）\n　（バレへんようにコソコソ行こかな…）",
-  "en": ""
+  "en": "(Whoa~, somebody's right there!\n What do I do, what do I do...)\n  (Just act normal, it's fine)\n  (Maybe I better walk quiet...)\n  (Maybe sneak by so they don't notice...)"
  },
  {
   "id": 5,
   "ja": "セルフィ\n「ヘンに動いたら怪しまれるから、\n　いつも通りに移動しよ～！」",
-  "en": ""
+  "en": "Selphie\n\"If we move weird they'll get suspicious,\n so let's just move normal~!\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「バタバタ走り抜けちゃうと\n　怪しまれるかもしれないから、\n　ここは歩いて通過しよ～！」",
-  "en": ""
+  "en": "Selphie\n\"If we go runnin' by all noisy\n they might get suspicious,\n so let's walk on through~!\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「顔見られたらやっぱマズイよね～。\n　バレにくいようにコソコソ行こ～！」",
-  "en": ""
+  "en": "Selphie\n\"It'd be bad if they saw our faces~.\n Let's sneak by so they won't notice~!\""
  },
  {
   "id": 8,
   "ja": "警備兵\n「おい！　おまえたち！\n　ちょっと待て！」",
-  "en": ""
+  "en": "Guard\n\"Hey!  You there!\n Hold it!\""
  },
  {
   "id": 9,
   "ja": "（ゲッ！　な・な・な・な・なんや～？\n　やっぱりあやしかったんかな～？）",
-  "en": ""
+  "en": "(Yikes!  Wh-wh-wh-wh-what~?\n Were we too suspicious after all~?)"
  },
  {
   "id": 10,
   "ja": "警備兵\n「基地内をバタバタ走るな！\n　通路が狭いんだぞ、ここは！」",
-  "en": ""
+  "en": "Guard\n\"No running around the base!\n The passages are narrow here!\""
  },
  {
   "id": 11,
   "ja": "（……ふぅ。\n　なんや、びっくりするやんか……）",
-  "en": ""
+  "en": "(...Phew.\n Jeez, y'gave me a fright...)"
  },
  {
   "id": 12,
   "ja": "セルフィ\n「すみませんでしたぁ～。\n　気をつけま～す」",
-  "en": ""
+  "en": "Selphie\n\"Sorry~.\n We'll be carefu~l\""
  },
  {
   "id": 13,
   "ja": "警備兵\n「通路を１列に並んで歩くとは……」{01}「……きっとおまえたちのご両親の\n　しつけがしっかりしていたのだろう」",
-  "en": ""
+  "en": "Guard\n\"Walking the passage in single file...\"{01}\"...Your parents must have\n raised you properly\""
  },
  {
   "id": 14,
   "ja": "警備兵\n「立派なご両親に、\n　感謝の気持ちを忘れてはいけないぞ」",
-  "en": ""
+  "en": "Guard\n\"Never forget to be grateful\n to your fine parents\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「はぁ～い」",
-  "en": ""
+  "en": "Selphie\n\"Oka~y\""
  },
  {
   "id": 16,
   "ja": "（突然何を言うねん、\n　このオッサン……）",
-  "en": ""
+  "en": "(What's he goin' on about all of a sudden,\n this old guy...)"
  },
  {
   "id": 17,
   "ja": "警備兵\n「なんでそんな変な歩き方をしているんだ？\n　どこか具合でも悪いのか？」",
-  "en": ""
+  "en": "Guard\n\"Why are you walking so funny?\n Are you feeling ill or something?\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「い、いや、\n　べつになんともないですよ～」",
-  "en": ""
+  "en": "Selphie\n\"N-no,\n nothing's wrong at all~\""
  },
  {
   "id": 19,
   "ja": "警備兵\n「じゃあ、普通に歩けよ……」",
-  "en": ""
+  "en": "Guard\n\"Then walk normally...\""
  },
  {
   "id": 20,
   "ja": "警備兵\n「作戦中は私語を慎むように」",
-  "en": ""
+  "en": "Guard\n\"Refrain from chatting during the operation\""
  },
  {
   "id": 21,
   "ja": "整備兵\n「おい、おまえらぁ～！\n　こりゃどういうことだ？！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Hey, you lot~!\n What's the meaning of this?!\""
  },
  {
   "id": 22,
   "ja": "（……あっちゃ～。\n　いらんとこで出て来たなぁ……）\n　（あ～も～めんどくさい！　バトルや～！）\n　（……とりあえず言い訳してみよかな）",
-  "en": ""
+  "en": "(...Oh, shoot~.\n He showed up at a bad time...)\n  (Ugh~ what a pain!  Battle time~!)\n  (...Guess I'll try makin' an excuse)"
  },
  {
   "id": 23,
   "ja": "整備兵\n「うわっ！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Whoa!\""
  },
  {
   "id": 24,
   "ja": "（……なんて言い訳しよかなぁ？）\n　（いま来たとこや）\n　（呼びに行こうとしたとこや）",
-  "en": ""
+  "en": "(...What excuse should I make?)\n  (We just got here)\n  (We were just about to go get you)"
  },
  {
   "id": 25,
   "ja": "セルフィ\n「いま来たところで、\n　ナニがなんだか\n　さっぱりわかりませ～ん！」",
-  "en": ""
+  "en": "Selphie\n\"We just got here,\n so we have no idea\n what's going on at all~!\""
  },
  {
   "id": 26,
   "ja": "整備兵\n「ウソをつくな！\n　いま中から出て来たじゃないか！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Don't lie!\n You just came out from inside!\""
  },
  {
   "id": 27,
   "ja": "（……ナンギやなぁもぅ）\n　（気のせいや）\n　（故障が手に負えません）\n　（うっとしいなあ！　バトルで始末したる！）",
-  "en": ""
+  "en": "(...What a hassle, jeez)\n  (You're imagining things)\n  (The breakdown's too much for us)\n  (Ugh, so annoying!  I'll battle it out!)"
  },
  {
   "id": 28,
   "ja": "セルフィ\n「それはぁ、気のせいです～」{01}「さあ、ここは私たちにまかせて～、\n　もどってもどって！」",
-  "en": ""
+  "en": "Selphie\n\"That's just, your imagination~\"{01}\"Now, leave this to us~,\n go on back, go on back!\""
  },
  {
   "id": 29,
   "ja": "整備兵\n「おい、他にやることもあるんだし、\n　ここはこいつらに任せよう」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Hey, we got other things to do,\n let's leave this to them\""
  },
  {
   "id": 30,
   "ja": "整備兵\n「……まぁ、しょうがねえ。\n　おい、しっかりたのむぞ！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"...Well, no helping it.\n Hey, you do it right!\""
  },
  {
   "id": 31,
   "ja": "セルフィ\n「……ふ～っ。\n　あぶなかったねぇ～」",
-  "en": ""
+  "en": "Selphie\n\"...Phew~.\n That was close~\""
  },
  {
   "id": 32,
   "ja": "ゼル\n「セルフィ！\n　ムチャしすぎだぜ！」",
-  "en": ""
+  "en": "Zell\n\"Selphie!\n That was way too reckless!\""
  },
  {
   "id": 33,
   "ja": "{03:34}\n「セルフィ！\n　ムチャしすぎだよ！」",
-  "en": ""
+  "en": "{03:34}\n\"Selphie!\n That was way too reckless!\""
  },
  {
   "id": 34,
   "ja": "キスティス\n「セルフィ！　ちょっとムチャしすぎよ！」",
-  "en": ""
+  "en": "Quistis\n\"Selphie!  That was a bit too reckless!\""
  },
  {
   "id": 35,
   "ja": "アーヴァイン\n「セルフィ～、\n　ムチャしすぎなんじゃな～い？」",
-  "en": ""
+  "en": "Irvine\n\"Selphie~,\n isn't that a little too reckless~?\""
  },
  {
   "id": 36,
   "ja": "セルフィ\n「そんなことはい～の！\n　とにかく急がなくちゃ～！」",
-  "en": ""
+  "en": "Selphie\n\"Never mi~nd that!\n Anyway, we gotta hurry~!\""
  },
  {
   "id": 37,
   "ja": "セルフィ\n「いま中を見たんですけど～」{01}「機械の状態が悪くて、\n　私たちには手におえませ～ん」",
-  "en": ""
+  "en": "Selphie\n\"We just looked inside~\"{01}\"The machine's in bad shape,\n it's too much for us~\""
  },
  {
   "id": 38,
   "ja": "整備兵\n「そうか、わかった。\n　あとはオレたちに任せろ！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"I see, got it.\n Leave the rest to us!\""
  },
  {
   "id": 39,
   "ja": "整備兵\n「何だこりゃ！？\n　ムチャクチャじゃないか！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"What the hell's this!?\n It's a total wreck!\""
  },
  {
   "id": 40,
   "ja": "整備兵\n「うわっ！　な、何をする？！」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Whoa!  Wh-what are you doing?!\""
  },
  {
   "id": 41,
   "ja": "　バキッ！　ドカッ！",
-  "en": ""
+  "en": " Crack!  Wham!"
  },
  {
   "id": 42,
   "ja": "整備兵\n「ぐああああっ！\n　きさまら何者だ……」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Gwaaaaah!\n Who the hell are you...\""
  },
  {
   "id": 43,
   "ja": "整備兵\n「ううう……\n　ちくしょう……」",
-  "en": ""
+  "en": "Maintenance Soldier\n\"Uuugh...\n dammit...\""
  },
  {
   "id": 44,
   "ja": "　………………………",
-  "en": ""
+  "en": " ...................."
  },
  {
   "id": 45,
   "ja": "セルフィ\n「さ～！\n　どんどん行こ～！」",
-  "en": ""
+  "en": "Selphie\n\"Okay~!\n Let's keep goin'~!\""
  },
  {
   "id": 46,
   "ja": "ゼル\n（コイツ……\n　見た目のワリにやるじゃねえか）",
-  "en": ""
+  "en": "Zell\n(This girl...\n she's tougher than she looks)"
  },
  {
   "id": 47,
   "ja": "{03:34}\n（セルフィって、\n　案外ムチャするよね……）",
-  "en": ""
+  "en": "{03:34}\n(Selphie's surprisingly\n reckless, huh...)"
  },
  {
   "id": 48,
   "ja": "キスティス\n（セルフィ……\n　なかなかやるわね……）",
-  "en": ""
+  "en": "Quistis\n(Selphie...\n she's quite something...)"
  },
  {
   "id": 49,
   "ja": "アーヴァイン\n（……セルフィって、\n　けっこうムチャするよなぁ～）",
-  "en": ""
+  "en": "Irvine\n(...Selphie's pretty\n reckless, huh~)"
  },
  {
   "id": 50,
   "ja": "セルフィ\n「いま、呼びに行こうと\n　思ってたところです～」",
-  "en": ""
+  "en": "Selphie\n\"We were just thinking\n of going to get you~\""
  }
 ]
