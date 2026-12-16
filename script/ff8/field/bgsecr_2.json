@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "キスティス\n「私、キスティス・トゥリープは\n　ただ今をもって教官じゃなくなりました！」",
-  "en": "Quistis\n\"I, Quistis Trepe,\n as of this moment am no longer an instructor!\""
+  "en": "Quistis\n\"I, Quistis Trepe, as of this moment,\n am no longer an instructor!\""
  },
  {
   "id": 5,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "{03:30}\n「話は……まだ続くのか？」",
-  "en": "{03:30}\n\"Is this... going to go on?\""
+  "en": "{03:30}\n\"Is there... more to this?\""
  },
  {
   "id": 15,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "{03:30}\n「他人の不満や不安……そんなこと\n　聞かされても俺には何も言えないだろ？」",
-  "en": "{03:30}\n\"Other people's gripes and worries... if you\n tell me those, I can't say anything, right?\""
+  "en": "{03:30}\n\"Other people's gripes and worries... even if\n you tell me, there's nothing I can say, right?\""
  },
  {
   "id": 18,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "{03:30}\n「俺は他人の荷物は持ちたくない」",
-  "en": "{03:30}\n\"I don't want to carry others' baggage.\""
+  "en": "{03:30}\n\"I don't want to carry anyone else's baggage.\""
  },
  {
   "id": 23,

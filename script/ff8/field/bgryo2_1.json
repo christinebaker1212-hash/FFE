@@ -462,7 +462,7 @@
  {
   "id": 92,
   "ja": "キスティス\n「私に話してみない？\n　少しは楽になるかもよ？」",
-  "en": "Quistis\n\"Why not try talking to me?\n You might feel a little better?\""
+  "en": "Quistis\n\"Why not try talking to me?\n It might help you feel a little better?\""
  },
  {
   "id": 93,
@@ -497,7 +497,7 @@
  {
   "id": 99,
   "ja": "{03:30}\n「……悪いな」",
-  "en": "{03:30}\n\"...Sorry\""
+  "en": "{03:30}\n\"...Sorry.\""
  },
  {
   "id": 100,
@@ -517,12 +517,12 @@
  {
   "id": 103,
   "ja": "（さっさと魔女とのバトルに持ち込んで\n　終わらせるしかないよな）",
-  "en": "(I just have to bring it to a fight with the Witch\n fast and finish it.)"
+  "en": "(I just have to force a fight with the Witch\n and finish this fast.)"
  },
  {
   "id": 104,
   "ja": "（……！？　魔女ってシド学園長の奥さんだろ？\n　その人を倒せって命令なのか？）",
-  "en": "(...!? The Witch is Headmaster Cid's wife, right?\n His order is to defeat her?)"
+  "en": "(...!? The Witch is Headmaster Cid's wife, right?\n And his order is to defeat her?)"
  },
  {
   "id": 105,
@@ -552,22 +552,22 @@
  {
   "id": 110,
   "ja": "（……終わったのか？）",
-  "en": "(...Did it end?)"
+  "en": "(...Is it over?)"
  },
  {
   "id": 111,
   "ja": "（……何が終わったんだ？）",
-  "en": "(...What ended?)"
+  "en": "(...What's over?)"
  },
  {
   "id": 112,
   "ja": "（……終わったのは）",
-  "en": "(...What ended was?)"
+  "en": "(...What's over is...)"
  },
  {
   "id": 113,
   "ja": "（……終わったのは{03:34}の）",
-  "en": "(...What ended was {03:34}'s?)"
+  "en": "(...What's over is {03:34}'s...)"
  },
  {
   "id": 114,

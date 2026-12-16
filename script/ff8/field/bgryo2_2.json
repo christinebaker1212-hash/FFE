@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{03:30}\n「………、もう寝よう…」",
-  "en": "{03:30}\n\"....., I should just sleep...\""
+  "en": "{03:30}\n\"......I should just go to sleep...\""
  },
  {
   "id": 4,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「よく、四天王を倒したわね」",
-  "en": "\"Well done, beating the Big Four.\""
+  "en": "\"So you beat the Big Four. Well done.\""
  },
  {
   "id": 9,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "キスティス\n「その正体は私、キスティス・トゥリープ。\n　久しぶりに制服で登場よ」",
-  "en": "Quistis\n\"Who is in fact me, Quistis Trepe.\n Appearing in uniform, for a change.\""
+  "en": "Quistis\n\"And she is none other than me, Quistis Trepe.\n Appearing in uniform, for a change.\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「やっぱり、{03:30}、アナタすごいわ\n　こんな、短い間にここまで\n　強くなるなんてね」",
-  "en": "Quistis\n\"I knew it, {03:30}, you're amazing.\n To get this strong\n in such a short time.\""
+  "en": "Quistis\n\"I knew it, {03:30}, you're amazing.\n Getting this strong\n in such a short time!\""
  },
  {
   "id": 13,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "キスティス\n「って、ここまで、盛り上げといて\n　それは、ないんじゃないかしら？」",
-  "en": "Quistis\n\"Wait, after all this buildup,\n isn't that a bit much?\""
+  "en": "Quistis\n\"Wait, after all this buildup,\n you're not going to back out, are you?\""
  },
  {
   "id": 18,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "キスティス\n「それじゃね、{03:30}」",
-  "en": "Quistis\n\"See you, {03:30}\""
+  "en": "Quistis\n\"See you, {03:30}.\""
  },
  {
   "id": 20,
@@ -227,32 +227,32 @@
  {
   "id": 45,
   "ja": "「このガーデンから手札オープンの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Open Hand\n rule died out.\""
+  "en": "\"The Open Hand rule\n died out in this Garden.\""
  },
  {
   "id": 46,
   "ja": "「このガーデンからセイムの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Same\n rule died out.\""
+  "en": "\"The Same rule\n died out in this Garden.\""
  },
  {
   "id": 47,
   "ja": "「このガーデンからプラスの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Plus\n rule died out.\""
+  "en": "\"The Plus rule\n died out in this Garden.\""
  },
  {
   "id": 48,
   "ja": "「このガーデンからランダム手札の\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Random Hand\n rule died out.\""
+  "en": "\"The Random Hand rule\n died out in this Garden.\""
  },
  {
   "id": 49,
   "ja": "「このガーデンからくりかえすの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Repeat\n rule died out.\""
+  "en": "\"The Repeat rule\n died out in this Garden.\""
  },
  {
   "id": 50,
   "ja": "「このガーデンからリトライの\n　ルールがすたれていった」",
-  "en": "\"In this Garden, the Retry\n rule died out.\""
+  "en": "\"The Retry rule\n died out in this Garden.\""
  },
  {
   "id": 51,
