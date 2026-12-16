@@ -78,15 +78,28 @@ font from `assets/ff8/font_en_sheet.png` (the FF8 PlayStation font ripped by Ult
 `、` and `。` (5D/5E) get the comma and period glyphs. `font_en.encode()` turns English script text
 into bytes (straight quotes become “ ” by position, `'` is ’).
 
-### Open item: where the per-field (0x1C) kanji bitmaps live
-Each field numbers its own extra kanji from 1C20 (up to 165 in one field, 8,384 field-slots in all).
-1C20 is 丈 in bghoke_2, 往 in bcgate_1, 委 in bgbook_1, etc. The bitmaps are **not** in the field's
-three files (DAT sections, background palettes/image, models), not in any file of the root, field or
-battle tables (raw or LZS; searched for font headers, font CLUTs and raw kanji bitmaps in 4/2/1 bpp),
-and the only other font is the 224-glyph kana font (battle table entry 165, used by the save screen).
-Until the source is found (next step: trace the field loader in the root-2 overlay, or dump VRAM in an
-emulator), these kanji are resolved from context while translating each field and recorded in
-`script/ff8/field_kanji.json` (`{field: {"20": "丈", ...}}`); `ja` shows `〓` for unresolved ones.
+### Per-field (0x1C) kanji: the field font block
+Each field numbers its own extra kanji from 1C20 (up to 165 in one field, 8,384 field-slots in all;
+1C20 is 丈 in bghoke_2, 往 in bcgate_1, ...). The bitmaps are a small font block at the end of the
+field's **background** file (first file of the triple), found by tracing the code:
+
+- The field overlay (root 2, runs at 0x8009a000) loads the background to RAM 0x800e3000, uploads the
+  palettes (`+0xC`, 256x24 at VRAM (0,232)) and the 16 MIM strips (832x16 each, from `+0x300C`),
+  then calls the exe's font loader `0x8002c358(*(u32*)0x800e3000, 1)`.
+- The background's first word is therefore a RAM pointer (base 0x800e3000) to the font block:
+  `u32 off_widths, u32 off_tim`, nibble widths, then a 4bpp TIM (e.g. 256x24 px). The loader copies
+  0x1C0 bytes of widths to 0x800823bc and the image to VRAM (832,256). (With a1 = 0 the same
+  loader takes the system font: widths to 0x800821f8, image to VRAM (960,256).)
+- The exe's character fetch (0x8002fed0) joins 0x19–0x1F with the next byte; the width lookup
+  (0x8002e430) maps 0x1Cxx to glyph `(xx-0x20) | 0x400`, the extra bank.
+- The image uses the system-font layout: two 2-bit layers, glyph g in layer g&1, cell g>>1, 21
+  cells of 12x12 per row.
+
+`tools/ff8/fieldfont.py` reads these blocks. The 8,384 used slots are 967 distinct bitmaps; each
+was read by eye from the game's own glyph and checked against the sentences that use it. The result
+is `script/ff8/field_kanji.json` (`{field: {"20": "丈", ...}}`). One bitmap is blank (all pixels 0;
+it is used, e.g. bcmin22a, cwwood1) and is written as `　`. Some fields use
+roman letters, symbols (◎★☆■◆▽□▼♂♪→↑※Ⅲ “ ” ［ ］ ＿ ￣) from this bank too.
 
 ## Other text (to extract next)
 - Menu / tutorial text: root 22, 0x1A7000–0x1D3000 (offset tables + strings, same encoding).
