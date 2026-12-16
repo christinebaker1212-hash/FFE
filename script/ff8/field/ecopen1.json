@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "官邸の衛兵\n「ルナゲートでしたら、街をでないと……\n　遠いので出口のレンタカーを使った方がいいですよ」",
-  "en": "Palace Guard\n\"For the Luna Gate, you must leave the city...\n It's far, so use a rental car at the exit.\""
+  "en": "Palace Guard\n\"For the Luna Gate, you must leave the city...\n It's far, so take a rental car at the exit.\""
  },
  {
   "id": 3,
@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "官邸の衛兵\n「こちら側は、ＬＥＦＴＳＩＤＥと呼ばれています。\n　リフレッシュしておいたほうがよいでしょう」{01}「左側の道のリフターでどうぞ。\n　ちょっと遠いですけど、エアステーション経由で\n　終点まで行けばリフレッシュエリアを通過できますよ」",
-  "en": "Palace Guard\n\"This side is called LEFTSIDE.\n You should refresh yourselves.\"{01}\"Take the lifter on the left road.\n It's a bit far, but ride via the Air Station\n to the end to pass through the refresh area.\""
+  "en": "Palace Guard\n\"This side is called LEFTSIDE.\n You'd do well to refresh yourselves.\"{01}\"Take the lifter on the left road.\n It's a bit far, but go via the Air Station\n to the end to pass through the refresh area.\""
  },
  {
   "id": 5,
   "ja": "官邸の衛兵\n「外周をまわれば、買い物も、リフレッシュも\n　できますよ、ゆっくり見てまわってください」",
-  "en": "Palace Guard\n\"Go around the outer ring and you can shop\n and refresh too, so take your time.\""
+  "en": "Palace Guard\n\"Go around the outer ring and you can shop\n and refresh too. Take your time.\""
  },
  {
   "id": 6,
   "ja": "官邸の衛兵\n「はじめてみます、大丈夫なのでしょうか？」",
-  "en": "Palace Guard\n\"I've never seen it before, will we be OK?\""
+  "en": "Palace Guard\n\"I've never seen it before. Will we be OK?\""
  },
  {
   "id": 7,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「あ、あらまぁ、外の人と勝負するのは\n　うれしいわ、します？」\nはい\nいいえ",
-  "en": "\"Oh, my, playing someone from outside\n would be lovely, shall we?\"\nYes\nNo"
+  "en": "\"Oh, my! Playing someone from outside\n would be lovely. Shall we?\"\nYes\nNo"
  },
  {
   "id": 25,

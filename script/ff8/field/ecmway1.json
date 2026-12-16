@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「……うう……\n　避難警告は間に合ったろうか……」",
-  "en": "\"...Ugh...\n did the evacuation warning get out in time...\""
+  "en": "\"...Ugh...\n Did the evacuation warning get out in time...?\""
  },
  {
   "id": 4,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "「オダイン博士……あんまり\n　人のことを考えない人だから……」{01}「ほんとに……\n　きをつけたほうがいいよ……」",
-  "en": "\"Dr. Odine... doesn't think\n much about other people, so...\"{01}\"really...\n you'd better be careful...\""
+  "en": "\"Dr. Odine... doesn't think\n much about other people, so...\"{01}\"Really...\n you'd better be careful...\""
  },
  {
   "id": 8,
   "ja": "（だろうな、{03:34}……心配だな……）",
-  "en": "(I'll bet, {03:34}... I'm worried...)"
+  "en": "(I figured... {03:34}... I'm worried...)"
  },
  {
   "id": 9,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "ゼル\n「どこまできてるんだ？」",
-  "en": "Zell\n\"How far's it come?\""
+  "en": "Zell\n\"How far has it gotten?\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「大変です」",
-  "en": "\"It's terrible.\""
+  "en": "\"This is bad.\""
  },
  {
   "id": 17,
