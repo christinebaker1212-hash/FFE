@@ -2,212 +2,212 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": ""
+  "en": "\"Test\""
  },
  {
   "id": 1,
   "ja": "『まませんせい！\n　おねえちゃん、いないよ！』",
-  "en": ""
+  "en": "'Mama Teacher!\n Sis isn't here!'"
  },
  {
   "id": 2,
   "ja": "『おねえちゃん、どこ！？』",
-  "en": ""
+  "en": "'Sis, where are you!?'"
  },
  {
   "id": 3,
   "ja": "セルフィ\n「あたし、１２歳の時に\n　野外訓練行ったんだ～」{01}「そこで倒したモンスターに\n　Ｇ．Ｆ．が入ってて……」",
-  "en": ""
+  "en": "Selphie\n\"When I was 12,\n I went on a field exercise~\"{01}\"A monster I beat there\n had a G.F. in it...\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「そのＧ．Ｆ．をしばらくジャンクションしてたの。\n　だから経験者ってこと」",
-  "en": ""
+  "en": "Selphie\n\"I had that G.F. junctioned for a while.\n So I've got experience\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「でも……でも、へん！\n　そのＧ．Ｆ．の名前、思い出せないよ～！」",
-  "en": ""
+  "en": "Selphie\n\"But... but, it's weird!\n I can't remember that G.F.'s name~!\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「じゃあ、やっぱりＧ．Ｆ．のせい？\n　……どうする？」",
-  "en": ""
+  "en": "Quistis\n\"Then it's the G.F. after all?\n ...What do we do?\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「どうするって……それはそれでいいだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"What do we do... isn't that fine as it is?\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「よかねえだろ！？」",
-  "en": ""
+  "en": "Zell\n\"It ain't fine, is it!?\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「ここでやめるのか？\n　Ｇ．Ｆ．をはずしてほしいか？」",
-  "en": ""
+  "en": "{03:30}\n\"You'll quit here?\n You want your G.F. removed?\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「そういう言い方はねえだろよ！」",
-  "en": ""
+  "en": "Zell\n\"Don't put it like that!\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「戦い続ける限りＧ．Ｆ．が\n　与えてくれる力は必要だ」{01}「その代わりに何かを差し出せというなら\n　俺はかまわない」",
-  "en": ""
+  "en": "{03:30}\n\"As long as we keep fighting, we need\n the power the G.F. give us\"{01}\"If they want something in return,\n I don't mind\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「みんな日記をつけよう！\n　きっかけがあれば思い出せるよ」{01}「それに、消えてく思い出に負けないくらい\n　たっくさんの思い出のタネ、つくろ～！」",
-  "en": ""
+  "en": "Selphie\n\"Let's all keep diaries!\n If there's a trigger, we can remember\"{01}\"And let's make tons of seeds of memories,\n enough to beat the ones disappearing~!\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「ホントにそれでいいのかよ！」",
-  "en": ""
+  "en": "Zell\n\"Are you really okay with that!\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「いや……それでいいのか」",
-  "en": ""
+  "en": "Zell\n\"No... maybe that's okay\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「そうだぜ……子供のころサイファーに\n　いじめられたことなんか忘れてもいい」",
-  "en": ""
+  "en": "Zell\n\"Yeah... I can forget gettin' bullied\n by Seifer when I was a kid\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「それよりも、今、バラムにいる両親を\n　守るための力がオレには大切だ」{01}「オレを引き取って育ててくれたんだ。\n　母さんたちを守る力、手放せないぜ」",
-  "en": ""
+  "en": "Zell\n\"What matters more to me now is the power\n to protect my parents in Balamb\"{01}\"They took me in and raised me.\n I can't let go of the power to protect Ma\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「ねえ……」",
-  "en": ""
+  "en": "Quistis\n\"Hey...\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「みんな、まませんせいのことは\n　思い出せる？」",
-  "en": ""
+  "en": "Quistis\n\"Can everyone remember\n Mama Teacher?\""
  },
  {
   "id": 19,
   "ja": "セルフィ\n「え～と～」",
-  "en": ""
+  "en": "Selphie\n\"Ummm~\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「いつも黒い服で……」",
-  "en": ""
+  "en": "Zell\n\"Always in black clothes...\""
  },
  {
   "id": 21,
   "ja": "キスティス\n「やさしい顔……黒くて長い髪……\n　ああ、私、あこがれてたな」",
-  "en": ""
+  "en": "Quistis\n\"A gentle face... long black hair...\n Ah, I really looked up to her\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「あれ……顔を思い出したら……」",
-  "en": ""
+  "en": "Selphie\n\"Huh... when I picture her face...\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「……なんか、恐くなってきた」",
-  "en": ""
+  "en": "Selphie\n\"...I'm kinda getting scared\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「似ている。\n　まませんせい……似ている」",
-  "en": ""
+  "en": "Zell\n\"She looks like her.\n Mama Teacher... looks like her\""
  },
  {
   "id": 25,
   "ja": "アーヴァイン\n「似ている？　ちがうよ」",
-  "en": ""
+  "en": "Irvine\n\"Looks like her? No\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「まませんせいの名前は\n　イデア・クレイマー」",
-  "en": ""
+  "en": "Irvine\n\"Mama Teacher's name is\n Edea Kramer\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「まませんせいは魔女イデアなんだ」",
-  "en": ""
+  "en": "Irvine\n\"Mama Teacher is the Witch Edea\""
  },
  {
   "id": 28,
   "ja": "（まませんせい……。\n　黒い服……それはまるで……）",
-  "en": ""
+  "en": "(Mama Teacher...\n Black clothes... just like...)"
  },
  {
   "id": 29,
   "ja": "{03:30}\n「……そうだったのか」",
-  "en": ""
+  "en": "{03:30}\n\"...So that's how it was\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「まませんせい……魔女イデア……」",
-  "en": ""
+  "en": "Selphie\n\"Mama Teacher... the Witch Edea...\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「どうしてまませんせいが……」",
-  "en": ""
+  "en": "Quistis\n\"Why would Mama Teacher...\""
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「どうして？」{01}「どうしてまませんせいが国を乗っ取ったり\n　ミサイル発射したりしたのかってこと？」",
-  "en": ""
+  "en": "Irvine\n\"Why?\"{01}\"Why Mama Teacher took over a country\n and fired missiles and stuff?\""
  },
  {
   "id": 33,
   "ja": "アーヴァイン\n「それはきっと僕たちがここで話しても\n　わからないと思うんだ」",
-  "en": ""
+  "en": "Irvine\n\"I don't think we'll figure that out\n by talking here\""
  },
  {
   "id": 34,
   "ja": "（……そうだろうな）",
-  "en": ""
+  "en": "(...I guess not)"
  },
  {
   "id": 35,
   "ja": "アーヴァイン\n「……聞いてよ」",
-  "en": ""
+  "en": "Irvine\n\"...Listen\""
  },
  {
   "id": 36,
   "ja": "アーヴァイン\n「ＳｅｅＤとかガーデンって\n　まませんせいが考えたんだろ？」{01}「僕はＳｅｅＤじゃないけど\n　気持ちだけは君たちといっしょだ」",
-  "en": ""
+  "en": "Irvine\n\"SeeD and Garden were\n Mama Teacher's idea, right?\"{01}\"I'm not SeeD, but at heart\n I'm right there with you\""
  },
  {
   "id": 37,
   "ja": "アーヴァイン\n「ＳｅｅＤは魔女と戦うんだろ～？」",
-  "en": ""
+  "en": "Irvine\n\"SeeD fight Witches, right~?\""
  },
  {
   "id": 38,
   "ja": "（なんか変だ）",
-  "en": ""
+  "en": "(Something's off)"
  },
  {
   "id": 39,
   "ja": "（そうだ……あれはサイファーに拷問された時だ。\n　ＳｅｅＤとは何かと聞かれた）",
-  "en": ""
+  "en": "(Right... that was when Seifer tortured me.\n He asked what SeeD is)"
  },
  {
   "id": 40,
   "ja": "（そんなこと、まませんせいなら\n　知ってるはず……）",
-  "en": ""
+  "en": "(Mama Teacher would surely\n know that...)"
  },
  {
   "id": 41,
   "ja": "（でも、魔女イデアはまませんせい。\n　まちがいない）",
-  "en": ""
+  "en": "(But the Witch Edea is Mama Teacher.\n No doubt about it)"
  },
  {
   "id": 42,
@@ -217,6 +217,6 @@
  {
   "id": 43,
   "ja": "アーヴァイン\n「{03:30}、聞いてる～？」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}, are you listenin'~?\""
  }
 ]

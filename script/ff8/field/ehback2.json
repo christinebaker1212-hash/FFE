@@ -2,47 +2,47 @@
  {
   "id": 0,
   "ja": "「テスト」",
-  "en": ""
+  "en": "\"Test\""
  },
  {
   "id": 1,
   "ja": "イデア\n「【仮】イデアによるここまでの質疑応答」",
-  "en": ""
+  "en": "Edea\n\"[Temp] Edea's Q&A on events so far\""
  },
  {
   "id": 2,
   "ja": "イデア\n「……ごめんなさい、私の子供たち」{01}「本当の子供のように思って育ててきた\n　あなたたちを私は……」",
-  "en": ""
+  "en": "Edea\n\"...I'm sorry, my children\"{01}\"You, whom I raised thinking of you\n as my own children, I...\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「俺たちも同じです」",
-  "en": ""
+  "en": "{03:30}\n\"It's the same for us\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「オレたちもママ先生だと\n　知ってて戦いました」",
-  "en": ""
+  "en": "Zell\n\"We fought knowin' you\n were Mama Teacher too\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「私たち、ママ先生だと知っていて戦いました。\n　それしか選べる道がなかったんです」",
-  "en": ""
+  "en": "Quistis\n\"We fought knowing you were Mama Teacher.\n It was the only path we could choose\""
  },
  {
   "id": 6,
   "ja": "アーヴァイン\n「ママ先生だと知ってて戦いました」",
-  "en": ""
+  "en": "Irvine\n\"We fought knowin' you were Mama Teacher\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「ママ先生だって知ってて戦いました～」",
-  "en": ""
+  "en": "Selphie\n\"We fought knowing you were Mama Teacher~\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「ママ先生……」",
-  "en": ""
+  "en": "Zell\n\"Mama Teacher...\""
  },
  {
   "id": 9,
@@ -62,167 +62,167 @@
  {
   "id": 12,
   "ja": "イデア\n「あなたたちはＳｅｅＤですから。\n　戦いを避けるわけにはいきません」",
-  "en": ""
+  "en": "Edea\n\"You are SeeD, after all.\n You cannot avoid battle\""
  },
  {
   "id": 13,
   "ja": "イデア\n「立派でした」",
-  "en": ""
+  "en": "Edea\n\"You did splendidly\""
  },
  {
   "id": 14,
   "ja": "イデア\n「でも、まだ終わったわけではありません」{01}「こうしている瞬間にも\n　私はまた……」",
-  "en": ""
+  "en": "Edea\n\"But it isn't over yet\"{01}\"Even at this very moment,\n I might again...\""
  },
  {
   "id": 15,
   "ja": "イデア\n「……私はずっと心を\n　乗っ取られていました」",
-  "en": ""
+  "en": "Edea\n\"...All this time, my mind\n had been taken over\""
  },
  {
   "id": 16,
   "ja": "イデア\n「私を支配していたのは\n　{06:25}魔女アルティミシア{06:27}」",
-  "en": ""
+  "en": "Edea\n\"The one who controlled me was\n {06:25}the Witch Ultimecia{06:27}\""
  },
  {
   "id": 17,
   "ja": "イデア\n「{06:25}アルティミシア{06:27}は未来の魔女です。\n　私の何代も何代も後の\n　遠い未来の魔女です」",
-  "en": ""
+  "en": "Edea\n\"{06:25}Ultimecia{06:27} is a Witch from the future.\n A Witch of the far future, many,\n many generations after me\""
  },
  {
   "id": 18,
   "ja": "イデア\n「{06:25}アルティミシア{06:27}の目的はエルオーネを\n　見つけ出すこと」{01}「エルオーネの不思議な力を\n　求めているのです」",
-  "en": ""
+  "en": "Edea\n\"{06:25}Ultimecia's{06:27} goal is to\n find Ellone\"{01}\"She seeks Ellone's\n mysterious power\""
  },
  {
   "id": 19,
   "ja": "イデア\n「私はエルオーネを\n　良く知っていました」",
-  "en": ""
+  "en": "Edea\n\"I knew Ellone\n very well\""
  },
  {
   "id": 20,
   "ja": "イデア\n「{06:25}アルティミシア{06:27}は恐ろしい魔女です。\n　心は怒りに満ちあふれています」{01}「そんな魔女にエルオーネを\n　渡すわけにはいきませんでした」",
-  "en": ""
+  "en": "Edea\n\"{06:25}Ultimecia{06:27} is a terrifying Witch.\n Her heart overflows with rage\"{01}\"I could not hand Ellone\n over to such a Witch\""
  },
  {
   "id": 21,
   "ja": "イデア\n「私にできることは……」",
-  "en": ""
+  "en": "Edea\n\"What I could do was...\""
  },
  {
   "id": 22,
   "ja": "イデア\n「私の心を{06:25}アルティミシア{06:27}に明け渡して\n　私自身を無くしてしまうことでした」{01}「そうしなければ\n　エルオーネを守れなかったのです」",
-  "en": ""
+  "en": "Edea\n\"Surrender my mind to {06:25}Ultimecia{06:27}\n and let my own self be lost\"{01}\"Had I not done so,\n I could not have protected Ellone\""
  },
  {
   "id": 23,
   "ja": "イデア\n「その結果が……\n　みんなの知ってるとおり」{01}「ガルバディアに現れたのは\n　{06:25}アルティミシア{06:27}に屈した\n　私の抜け殻でした……」",
-  "en": ""
+  "en": "Edea\n\"The result was...\n just as you all know\"{01}\"What appeared in Galbadia was\n the empty shell of me that had\n yielded to {06:25}Ultimecia{06:27}...\""
  },
  {
   "id": 24,
   "ja": "イデア\n「{06:25}アルティミシア{06:27}はまだ目的を\n　果たしてはいません」{01}「だから、また、私の身体を使って\n　行動を起こすでしょう」",
-  "en": ""
+  "en": "Edea\n\"{06:25}Ultimecia{06:27} has not yet\n achieved her goal\"{01}\"So she will use my body again\n to take action\""
  },
  {
   "id": 25,
   "ja": "イデア\n「今度は私も抵抗するつもりです。\n　でも……それでもだめだったら……」{01}「あなたたちと\n　再び戦うことになるでしょう」",
-  "en": ""
+  "en": "Edea\n\"This time I intend to resist, too.\n But... if even that fails...\"{01}\"I will have to fight\n you all once again\""
  },
  {
   "id": 26,
   "ja": "イデア\n「たのみますよ、ＳｅｅＤたち」",
-  "en": ""
+  "en": "Edea\n\"I'm counting on you, SeeD\""
  },
  {
   "id": 27,
   "ja": "キスティス\n「{03:30}、もっとお話を聞きましょう」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, let's hear more of what she says\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「{03:30}、もっといろいろ聞いておこうぜ！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, let's ask her a lot more stuff!\""
  },
  {
   "id": 29,
   "ja": "アーヴァイン\n「{03:30}、もっとママ先生の話を聞こうよ～」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}, let's hear more from Mama Teacher~\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「{03:30}、もう行くの～？」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, you're leaving already~?\""
  },
  {
   "id": 31,
   "ja": "（もういいだろ？）",
-  "en": ""
+  "en": "(That's enough, isn't it?)"
  },
  {
   "id": 32,
   "ja": "（ママ先生の話を聞くのは大切。\n　そんなことわかってる。\n　でも、{03:34}が……）",
-  "en": ""
+  "en": "(Hearing Mama Teacher out is important.\n I know that.\n But, {03:34}...)"
  },
  {
   "id": 33,
   "ja": "{03:30}\n「ママ先生。\n　{03:34}に何が起こったのかわかりますか？」",
-  "en": ""
+  "en": "{03:30}\n\"Mama Teacher.\n Do you know what happened to {03:34}?\""
  },
  {
   "id": 34,
   "ja": "イデア\n「{03:34}というのは……\n　水色の服を着た女の子ですね？」{01}「かすかにおぼえています。\n　何があったのですか？」",
-  "en": ""
+  "en": "Edea\n\"{03:34}... is that the girl\n in the light blue clothes?\"{01}\"I remember her, faintly.\n What happened?\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「ママ先生との戦いに参加しました。\n　戦いが終わって、気づいたら……」",
-  "en": ""
+  "en": "{03:30}\n\"She joined the battle against you.\n When the battle ended, we noticed...\""
  },
  {
   "id": 36,
   "ja": "{03:30}\n「身体が冷たくて……ぜんぜん動かない」",
-  "en": ""
+  "en": "{03:30}\n\"Her body's cold... she won't move at all\""
  },
  {
   "id": 37,
   "ja": "シド\n「{03:34}は死んでしまったのですか！？」",
-  "en": ""
+  "en": "Cid\n\"Has {03:34} died!?\""
  },
  {
   "id": 38,
   "ja": "{03:30}\n「ちがう！！」",
-  "en": ""
+  "en": "{03:30}\n\"No!!\""
  },
  {
   "id": 39,
   "ja": "イデア\n「ごめんなさい、{03:30}。\n　私は力になれそうにありません」",
-  "en": ""
+  "en": "Edea\n\"I'm sorry, {03:30}.\n I don't think I can be of help\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「……じゃあ、いいです」",
-  "en": ""
+  "en": "{03:30}\n\"...Then, never mind\""
  },
  {
   "id": 41,
   "ja": "シド\n「{03:30}、気持ちはわかります。\n　でも君は指揮官なのです」{01}「ガーデンの他の生徒たちも\n　自分たちの戦いの結果や行方を\n　知る権利があります」",
-  "en": ""
+  "en": "Cid\n\"{03:30}, I understand how you feel.\n But you are the Commander\"{01}\"The other students at Garden\n have a right to know the outcome\n and course of their own battles\""
  },
  {
   "id": 42,
   "ja": "シド\n「ここで聞けるだけの情報を\n　ガーデンに持ち帰りなさい」{01}「{03:34}だけじゃありません。\n　みんなが戦ったのです」",
-  "en": ""
+  "en": "Cid\n\"Take back to Garden as much\n information as you can get here\"{01}\"It isn't just {03:34}.\n Everyone fought\""
  },
  {
   "id": 43,
   "ja": "{03:30}\n「わかってます……でも」",
-  "en": ""
+  "en": "{03:30}\n\"I know... but\""
  },
  {
   "id": 44,
   "ja": "シド\n「でも・けど・だって。\n　指揮官が使う言葉ではありませんね」",
-  "en": ""
+  "en": "Cid\n\"'But,' 'though,' 'still.'\n Not words a Commander uses\""
  },
  {
   "id": 45,
@@ -232,87 +232,87 @@
  {
   "id": 46,
   "ja": "（…………黒くなれ）",
-  "en": ""
+  "en": "(.........Go black)"
  },
  {
   "id": 47,
   "ja": "「{06:25}アルティミシア{06:27}の目的はエルオーネ」",
-  "en": ""
+  "en": "\"{06:25}Ultimecia's{06:27} goal is Ellone\""
  },
  {
   "id": 48,
   "ja": "（初めて会ったのはＳｅｅＤになった夜。\n　再会は……ティンバーだったな）",
-  "en": ""
+  "en": "(First time we met was the night I became SeeD.\n We met again... in Timber)"
  },
  {
   "id": 49,
   "ja": "「エルオーネの不思議な力。\n　人の意識を過去に送る力」",
-  "en": ""
+  "en": "\"Ellone's mysterious power.\n The power to send people's minds to the past\""
  },
  {
   "id": 50,
   "ja": "「{06:25}アルティミシア{06:27}はエルオーネの\n　力を使いたいんでしょ？」",
-  "en": ""
+  "en": "\"{06:25}Ultimecia{06:27} wants to use\n Ellone's power, right?\""
  },
  {
   "id": 51,
   "ja": "（最初は言い合いばかり。\n　でも、だんだん変わってきた）",
-  "en": ""
+  "en": "(At first we did nothing but argue.\n But bit by bit, that changed)"
  },
  {
   "id": 52,
   "ja": "「そうか、{06:25}アルティミシア{06:27}はこの時代から\n　さらに過去へ自分の意識を送りたいんだ」",
-  "en": ""
+  "en": "\"I see, {06:25}Ultimecia{06:27} wants to send her\n mind even further into the past from this era\""
  },
  {
   "id": 53,
   "ja": "「過去で何をする？」",
-  "en": ""
+  "en": "\"To do what in the past?\""
  },
  {
   "id": 54,
   "ja": "（ふと気づくとあんたは俺の方を見ていた\n　目が合うと微笑んだ）",
-  "en": ""
+  "en": "(I'd notice you looking my way,\n and when our eyes met, you smiled)"
  },
  {
   "id": 55,
   "ja": "「時間圧縮」",
-  "en": ""
+  "en": "\"Time compression\""
  },
  {
   "id": 56,
   "ja": "「ジカンアッシュク？」",
-  "en": ""
+  "en": "\"Time compwession?\""
  },
  {
   "id": 57,
   "ja": "（おだやかな気持ちになった）",
-  "en": ""
+  "en": "(I felt at ease)"
  },
  {
   "id": 58,
   "ja": "「時間魔法のひとつ。\n　過去現在未来が圧縮される」",
-  "en": ""
+  "en": "\"A type of time magic.\n Past, present and future get compressed\""
  },
  {
   "id": 59,
   "ja": "「世界はどうなっちゃうのかしら？\n　そんなことしてどうなるのかしら？」",
-  "en": ""
+  "en": "\"What would happen to the world?\n What would doing that accomplish?\""
  },
  {
   "id": 60,
   "ja": "（そういうの俺は慣れてなくて……\n　うまく相手できなかった……今でもできない）",
-  "en": ""
+  "en": "(I wasn't used to that kind of thing...\n I couldn't handle it well... I still can't)"
  },
  {
   "id": 61,
   "ja": "「時間が圧縮された世界なんて\n　ぜんぜん想像もできないよ～」",
-  "en": ""
+  "en": "\"A world where time's compressed...\n I can't even imagine it~\""
  },
  {
   "id": 62,
   "ja": "（{03:34}……俺には\n　もうチャンスはないのかな）",
-  "en": ""
+  "en": "({03:34}... don't I\n get another chance?)"
  },
  {
   "id": 63,
@@ -322,392 +322,392 @@
  {
   "id": 64,
   "ja": "セルフィ\n「ぜんぜん聞いてな～い！」",
-  "en": ""
+  "en": "Selphie\n\"He's not listening at a~ll!\""
  },
  {
   "id": 65,
   "ja": "{03:30}\n「ようするにエルオーネを{06:25}アルティミシア{06:27}に\n　渡さなければいいんだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"Basically, we just don't let\n {06:25}Ultimecia{06:27} have Ellone, right?\""
  },
  {
   "id": 66,
   "ja": "キスティス\n「そうだけど……」",
-  "en": ""
+  "en": "Quistis\n\"Yes, but...\""
  },
  {
   "id": 67,
   "ja": "{03:30}\n「ガーデンへ戻る。\n　放送でみんなに知らせておこう」",
-  "en": ""
+  "en": "{03:30}\n\"We're going back to Garden.\n I'll tell everyone over the PA\""
  },
  {
   "id": 68,
   "ja": "アーヴァイン\n「僕たちだって{03:34}のことは\n　気になってるんだよ～」",
-  "en": ""
+  "en": "Irvine\n\"We're worried about\n {03:34} too, y'know~\""
  },
  {
   "id": 69,
   "ja": "{03:30}\n「だったらもう少しくらい！」",
-  "en": ""
+  "en": "{03:30}\n\"Then just a little longer!\""
  },
  {
   "id": 70,
   "ja": "{03:30}\n「いや、いいんだ」",
-  "en": ""
+  "en": "{03:30}\n\"No, never mind\""
  },
  {
   "id": 71,
   "ja": "イデア\n「あなたがたは{06:22}魔女アデル{06:27}のことを\n　聞いたことがありますか？」",
-  "en": ""
+  "en": "Edea\n\"Have you ever heard of\n {06:22}the Witch Adel{06:27}?\""
  },
  {
   "id": 72,
   "ja": "キスティス\n「魔女戦争の時のエスタの支配者。\n　現在消息不明」",
-  "en": ""
+  "en": "Quistis\n\"Ruler of Esta during the Witch War.\n Current whereabouts unknown\""
  },
  {
   "id": 73,
   "ja": "ゼル\n「魔女戦争んとき、エスタを支配していた魔女。\n　現在行方不明……そう習いました」",
-  "en": ""
+  "en": "Zell\n\"The Witch who ruled Esta in the Witch War.\n Currently missing... that's what we learned\""
  },
  {
   "id": 74,
   "ja": "セルフィ\n「え～と、魔女戦争の時にエスタを\n　支配していた魔女で、今は行方不明」",
-  "en": ""
+  "en": "Selphie\n\"Umm, the Witch who ruled Esta during\n the Witch War, and now she's missing\""
  },
  {
   "id": 75,
   "ja": "アーヴァイン\n「エスタを支配していた魔女。\n　現在は行方不明、ですよね～」",
-  "en": ""
+  "en": "Irvine\n\"The Witch who ruled Esta.\n Currently missing, right~\""
  },
  {
   "id": 76,
   "ja": "イデア\n「ガルバディアの人々は\n　私が{06:22}魔女アデル{06:27}の力を引き継いだ\n　現在の魔女だと思ったようです」",
-  "en": ""
+  "en": "Edea\n\"The people of Galbadia seem to have\n thought I was the current Witch, who had\n inherited {06:22}the Witch Adel's{06:27} power\""
  },
  {
   "id": 77,
   "ja": "イデア\n「でも、私はちがいます。\n　私は５歳くらいの時に先代の魔女から\n　力を引き継いで魔女になったのです」",
-  "en": ""
+  "en": "Edea\n\"But I am not.\n I became a Witch at about age 5,\n inheriting power from the previous Witch\""
  },
  {
   "id": 78,
   "ja": "キスティス\n「ということは……」",
-  "en": ""
+  "en": "Quistis\n\"Which means...\""
  },
  {
   "id": 79,
   "ja": "ゼル\n「ん？　ってことは？」",
-  "en": ""
+  "en": "Zell\n\"Hm? Meanin'?\""
  },
  {
   "id": 80,
   "ja": "セルフィ\n「え～と～、どういうことかなあ」",
-  "en": ""
+  "en": "Selphie\n\"Ummm~ what does that mean\""
  },
  {
   "id": 81,
   "ja": "アーヴァイン\n「それはどういう意味かな～」",
-  "en": ""
+  "en": "Irvine\n\"What's that supposed to mean~\""
  },
  {
   "id": 82,
   "ja": "イデア\n「{06:22}魔女アデル{06:27}は生きているのだと思います。\n　そして{06:25}アルティミシア{06:27}が私の身体を\n　開放したのは……」{01}「{06:22}魔女アデル{06:27}の身体を使うためでは\n　ないでしょうか……」",
-  "en": ""
+  "en": "Edea\n\"I believe {06:22}the Witch Adel{06:27} is alive.\n And the reason {06:25}Ultimecia{06:27}\n released my body was...\"{01}\"perhaps to use the body\n of {06:22}the Witch Adel{06:27}...\""
  },
  {
   "id": 83,
   "ja": "イデア\n「{06:22}魔女アデル{06:27}は力を自分の欲望のために\n　利用することをためらわない魔女です」{01}「その{06:22}アデル{06:27}に未来の{06:25}魔女アルティミシア{06:27}の\n　力と怒りが入り込んだら\n　その恐怖はどれほどのものか……」",
-  "en": ""
+  "en": "Edea\n\"{06:22}The Witch Adel{06:27} doesn't hesitate to use\n her power for her own desires\"{01}\"If the power and rage of the future\n {06:25}Witch Ultimecia{06:27} entered that {06:22}Adel{06:27},\n how terrifying would that be...\""
  },
  {
   "id": 84,
   "ja": "イデア\n「私で力になれそうなことはありますか？」",
-  "en": ""
+  "en": "Edea\n\"Is there anything I can do to help?\""
  },
  {
   "id": 85,
   "ja": "{03:30}\n「白いＳｅｅＤの船。\n　エルオーネが乗っている」",
-  "en": ""
+  "en": "{03:30}\n\"The White SeeD ship.\n Ellone's aboard it\""
  },
  {
   "id": 86,
   "ja": "イデア\n「あの子たちは……」{01}「用心深いからひとつの場所に\n　とどまっていることはめったにありません」",
-  "en": ""
+  "en": "Edea\n\"Those children...\"{01}\"They're cautious, so they seldom\n stay in any one place\""
  },
  {
   "id": 87,
   "ja": "{03:30}\n「……そうですか」",
-  "en": ""
+  "en": "{03:30}\n\"...I see\""
  },
  {
   "id": 88,
   "ja": "イデア\n「ああ、でも……」{01}「あの子たち、セントラの風景を\n　気に入っていたみたいでした」{01}「だから{06:22}【このセントラ大陸の入り江のどれか】{06:27}に\n　船を停めているかもしれません」",
-  "en": ""
+  "en": "Edea\n\"Ah, but...\"{01}\"those children seemed to like\n the scenery of Centra\"{01}\"So they may have their ship moored\n {06:22}[in one of the inlets of this Centra continent]{06:27}\""
  },
  {
   "id": 89,
   "ja": "イデア\n「白いＳｅｅＤたちは\n　{06:22}【このセントラ大陸の入り江のどれか】{06:27}に\n　船を停めているかもしれませんよ」",
-  "en": ""
+  "en": "Edea\n\"The White SeeD may\n have their ship moored\n {06:22}[in one of this Centra continent's inlets]{06:27}\""
  },
  {
   "id": 90,
   "ja": "イデア\n「ああ　{03:30}。\n　{06:22}私が書いた手紙{06:27}を持って行きなさい」{01}「これで彼らは、あなたたちを\n　歓迎してくれるでしょう」",
-  "en": ""
+  "en": "Edea\n\"Ah, {03:30}.\n Take {06:22}the letter I wrote{06:27} with you\"{01}\"With this, they should\n welcome you\""
  },
  {
   "id": 91,
   "ja": "イデア\n「ああ　{03:30}。\n　{06:22}私が書いた手紙{06:27}を無くしたのですね？\n　では、もう一度……」",
-  "en": ""
+  "en": "Edea\n\"Ah, {03:30}.\n You lost {06:22}the letter I wrote{06:27}?\n Then, once more...\""
  },
  {
   "id": 92,
   "ja": "イデア\n「私はしばらくシドとここにいます」{01}「私に{06:25}アルティミシア{06:27}が入って来たときには\n　……頼みますよ、ＳｅｅＤたち」",
-  "en": ""
+  "en": "Edea\n\"I'll stay here with Cid for a while\"{01}\"Should {06:25}Ultimecia{06:27} enter me again,\n ...I'm counting on you, SeeD\""
  },
  {
   "id": 93,
   "ja": "イデア\n「白い制服のＳｅｅＤたち……\n　彼らも両親がいなかったり\n　家にはいられなかったり……」{01}「そういう子を見ると放っておけなくて\n　いつのまにか大勢になってしまいました。\n　同じＳｅｅＤです。\n　仲良くしてくださいね」{01}　　エルオーネのことイデア\n「エルオーネは船にはいないのですね？\n　無事でいてくれるといいのですが……」",
-  "en": ""
+  "en": "Edea\n\"The White-uniformed SeeD...\n They too have no parents,\n or couldn't stay at home...\"{01}\"I couldn't leave children like that alone,\n and before I knew it there were many.\n They are SeeD as well.\n Please get along with them\"{01}    Edea on Ellone\n\"Ellone isn't on the ship, then?\n I hope she's safe...\""
  },
  {
   "id": 94,
   "ja": "イデア\n「エルオーネは船にはいないのですね？\n　無事でいてくれるといいのですが……」",
-  "en": ""
+  "en": "Edea\n\"Ellone isn't on the ship, then?\n I hope she's safe...\""
  },
  {
   "id": 95,
   "ja": "「エルオーネの不思議な力は\n　けっして彼女のためにはなっていません」{01}「他人の意識を別な人間の中に送る。\n　けれども自分はどこにもいけない。\n　自分の思い出の中の登場人物に\n　誰かの意識を送り込む……」\n「彼女が見るのは他人の目を\n　通した自分の思い出。\n　　地上戻って来てリノア助ける前　　　　　　　　　　　イデア\n「{03:30}……ごめんなさい」{01}「あなたの大切な人に魔女の力を\n　継承してしまって……」",
-  "en": ""
+  "en": "\"Ellone's mysterious power has\n never done her any good\"{01}\"She sends people's minds into others.\n But she herself can go nowhere.\n She sends someone's mind into a person\n who appears in her own memories...\"\n\"What she sees are her own memories,\n through someone else's eyes.\n   Back on surface, before saving Rinoa      Edea\n\"{03:30}... I'm sorry\"{01}\"For passing on the Witch's power\n to someone dear to you...\""
  },
  {
   "id": 96,
   "ja": "イデア\n「{03:30}……ごめんなさい」{01}「あなたの大切な人に魔女の力を\n　継承してしまって……」",
-  "en": ""
+  "en": "Edea\n\"{03:30}... I'm sorry\"{01}\"For passing on the Witch's power\n to someone dear to you...\""
  },
  {
   "id": 97,
   "ja": "シド\n「信じてください、{03:30}。\n　それはイデアの意志ではなかったのです」",
-  "en": ""
+  "en": "Cid\n\"Please believe me, {03:30}.\n It wasn't of Edea's will\""
  },
  {
   "id": 98,
   "ja": "{03:30}\n「俺……どうしたらいいんだろう」",
-  "en": ""
+  "en": "{03:30}\n\"What... should I do\""
  },
  {
   "id": 99,
   "ja": "イデア\n「あなたは……どうしたい？」",
-  "en": ""
+  "en": "Edea\n\"What... do you want to do?\""
  },
  {
   "id": 100,
   "ja": "（俺は……どうしたい？）",
-  "en": ""
+  "en": "(What... do I want to do?)"
  },
  {
   "id": 101,
   "ja": "イデア\n「あなたが決めることよ」",
-  "en": ""
+  "en": "Edea\n\"That's for you to decide\""
  },
  {
   "id": 102,
   "ja": "イデア\n「いい顔ですね、{03:30}。\n　心を決めたのですね。\n　さあ、行ってらっしゃい」",
-  "en": ""
+  "en": "Edea\n\"That's a good look, {03:30}.\n You've made up your mind.\n Now, off you go\""
  },
  {
   "id": 103,
   "ja": "イデア\n「あなたが……{03:34}ですね。\n　ごめんなさい……あなたの人生に\n　余計な荷物を……」",
-  "en": ""
+  "en": "Edea\n\"You must be... {03:34}.\n I'm sorry... for burdening your life\n with unneeded baggage...\""
  },
  {
   "id": 104,
   "ja": "{03:34}\n「たぶん……仕方のないこと\n　だったと思います」{01}「こうなってしまったこと\n　責めたりはしません」",
-  "en": ""
+  "en": "{03:34}\n\"I think... it probably\n couldn't be helped\"{01}\"I won't blame you\n for how things turned out\""
  },
  {
   "id": 105,
   "ja": "{03:34}\n「その代わり……というわけじゃないけど\n　いろいろアドバイスしてくださいね」",
-  "en": ""
+  "en": "{03:34}\n\"In return... well, not exactly,\n but please give me lots of advice\""
  },
  {
   "id": 106,
   "ja": "{03:34}\n「魔女の先輩、よろしくお願いします」",
-  "en": ""
+  "en": "{03:34}\n\"I'm in your care, my senior Witch\""
  },
  {
   "id": 107,
   "ja": "イデア\n「……ありがとう、{03:34}」",
-  "en": ""
+  "en": "Edea\n\"...Thank you, {03:34}\""
  },
  {
   "id": 108,
   "ja": "イデア\n「{03:34}の様子はどうですか？」{01}「どんなに明るくふるまっていても\n　内心は不安でいっぱいのはずです」",
-  "en": ""
+  "en": "Edea\n\"How is {03:34} doing?\"{01}\"However cheerful she acts,\n inside she must be full of anxiety\""
  },
  {
   "id": 109,
   "ja": "イデア\n「魔女の力も、慣れてしまえば\n　気にならなくなります」{01}「{03:34}がそうなるまで、みんなで\n　助けてあげてくださいね」",
-  "en": ""
+  "en": "Edea\n\"Once you get used to a Witch's power,\n it stops bothering you\"{01}\"Until {03:34} gets there,\n please all help her\""
  },
  {
   "id": 110,
   "ja": "イデア\n「あのね、{03:34}」",
-  "en": ""
+  "en": "Edea\n\"Listen, {03:34}\""
  },
  {
   "id": 111,
   "ja": "イデア\n「魔女でいることの不安を\n　取り除いてくれる方法を教えましょう」",
-  "en": ""
+  "en": "Edea\n\"Let me tell you a way to remove\n the anxiety of being a Witch\""
  },
  {
   "id": 112,
   "ja": "イデア\n「それは……騎士を見つけることです」{01}「いつでもあなたのそばにいて\n　あなたを守ってくれる騎士」",
-  "en": ""
+  "en": "Edea\n\"It is... to find a Knight\"{01}\"A Knight who will always be by your side\n and protect you\""
  },
  {
   "id": 113,
   "ja": "イデア\n「古来、ほとんどの魔女は\n　騎士とともにありました」{01}「騎士がいない魔女は\n　多くの場合、力を悪しき道のために\n　使ってしまうのです」",
-  "en": ""
+  "en": "Edea\n\"Since ancient times, nearly every Witch\n has had a Knight\"{01}\"A Witch without a Knight\n in many cases ends up using her power\n for evil ends\""
  },
  {
   "id": 114,
   "ja": "イデア\n「{06:22}魔女アデル{06:27}には騎士はいなかったと\n　聞いています」{01}「おそらく未来の{06:25}魔女アルティミシア{06:27}にも\n　騎士はいないのでしょう」",
-  "en": ""
+  "en": "Edea\n\"I hear {06:22}the Witch Adel{06:27} had\n no Knight\"{01}\"Most likely the future {06:25}Witch Ultimecia{06:27}\n has no Knight either\""
  },
  {
   "id": 115,
   "ja": "{03:34}\n「イデアの騎士は……？」",
-  "en": ""
+  "en": "{03:34}\n\"Your Knight, Edea...?\""
  },
  {
   "id": 116,
   "ja": "イデア\n「もちろん、いますよ。\n　今も一緒にいてくれて私を守ろうと\n　してくれています」",
-  "en": ""
+  "en": "Edea\n\"Of course I have one.\n He's with me even now, trying\n to protect me\""
  },
  {
   "id": 117,
   "ja": "イデア\n「騎士はあなたに安らぎを与えます。\n　あなたの心を守ります」",
-  "en": ""
+  "en": "Edea\n\"A Knight gives you peace.\n He protects your heart\""
  },
  {
   "id": 118,
   "ja": "イデア\n「だから{03:34}。\n　あなたの心の騎士を見つけなさい」",
-  "en": ""
+  "en": "Edea\n\"So, {03:34}.\n Find the Knight of your heart\""
  },
  {
   "id": 119,
   "ja": "イデア\n「どうしたのですか？」",
-  "en": ""
+  "en": "Edea\n\"What is it?\""
  },
  {
   "id": 120,
   "ja": "{03:34}\n「騎士見習い、見つけました！」",
-  "en": ""
+  "en": "{03:34}\n\"I found a Knight-in-training!\""
  },
  {
   "id": 121,
   "ja": "イデア\n「ＳｅｅＤであることと魔女の騎士であること。\n　難しいことですが、かならず道はありますからね」",
-  "en": ""
+  "en": "Edea\n\"Being SeeD and a Witch's Knight.\n It's difficult, but there's always a way\""
  },
  {
   "id": 122,
   "ja": "イデア\n「私はこれから……普通の女として\n　生きていく道を捜します」{01}「私がつぐなうべきことは\n　あまりにも多いですからね」",
-  "en": ""
+  "en": "Edea\n\"From now on... I'll look for a way\n to live as an ordinary woman\"{01}\"I have far too much\n to atone for\""
  },
  {
   "id": 123,
   "ja": "シド\n「イデアの話をよく聞いておいてくださいね。\n　いつ、また、心を乗っ取られるか……」",
-  "en": ""
+  "en": "Cid\n\"Be sure to listen well to Edea.\n Who knows when her mind'll be taken again...\""
  },
  {
   "id": 124,
   "ja": "シド\n「エルオーネは船で世界中を\n　回っているはずです」{01}「またアルティミシアがエルオーネを\n　望んだとしても見つけるのは\n　難しいでしょうね」",
-  "en": ""
+  "en": "Cid\n\"Ellone should be traveling the world\n on the ship\"{01}\"Even if Ultimecia wants Ellone\n again, she'll have a hard time\n finding her\""
  },
  {
   "id": 125,
   "ja": "シド\n「白いＳｅｅＤの船。\n　最初はしつこいエスタから\n　エルオーネを守るために手にいれました」{01}「イデアが船長として乗っていたのですが\n　いつのまにか子供たちを集めて\n　孤児院のようにしてしまったのです」{01}「イデアは、子供たちに様々なことを教えて\n　彼らもまた、ＳｅｅＤと呼ぶように\n　したというわけです」",
-  "en": ""
+  "en": "Cid\n\"The White SeeD ship.\n We first got it to protect Ellone\n from the persistent Esta\"{01}\"Edea was aboard as captain, but\n before long she'd gathered children\n and turned it into an orphanage\"{01}\"Edea taught the children all sorts of things,\n and so they, too, came to be\n called SeeD\""
  },
  {
   "id": 126,
   "ja": "シド\n「そういえば、ふと、思い出しました」{01}「私が若い頃はＦ．Ｈ．からエスタまで\n　長い長い線路上を徒歩で行った\n　少年のことが話題になったものです」",
-  "en": ""
+  "en": "Cid\n\"Speaking of which, I just remembered\"{01}\"When I was young, there was talk of\n a boy who walked the long, long rails\n all the way from F.H. to Esta\""
  },
  {
   "id": 127,
   "ja": "シド\n「{03:30}、ガーデンの指揮も\n　よろしくお願いしますよ」",
-  "en": ""
+  "en": "Cid\n\"{03:30}, I'm counting on you\n to command Garden as well\""
  },
  {
   "id": 128,
   "ja": "シド\n「何かを決断した、という顔ですね。\n　なんであれ、決めたことは\n　大切にするのですよ」",
-  "en": ""
+  "en": "Cid\n\"You look like you've decided something.\n Whatever it is, treasure\n what you've decided\""
  },
  {
   "id": 129,
   "ja": "シド\n「{03:34}はイデアの力を受け継ぎました」{01}「イデアが知らない間の出来事ですが\n　彼女はとても心を痛めています……」{01}「いやいや、これから本当に大変なのは\n　もちろん{03:34}の方なのですが……」",
-  "en": ""
+  "en": "Cid\n\"{03:34} inherited Edea's power\"{01}\"It happened without Edea knowing,\n but her heart aches terribly...\"{01}\"No, no, the one who'll truly have it\n hard from now is {03:34}, of course...\""
  },
  {
   "id": 130,
   "ja": "シド\n「聞きましたよ、{03:30}。\n　用心するのですよ」",
-  "en": ""
+  "en": "Cid\n\"I heard, {03:30}.\n Be careful\""
  },
  {
   "id": 131,
   "ja": "シド\n「……何かの決断を下したら\n　あとは悔いの無いように\n　力の限り行動するだけです」{01}「しかし……\n　迷っているときは、とことん迷いなさい。\n　何事も中途半端が一番いけませんよ」",
-  "en": ""
+  "en": "Cid\n\"...Once you've made a decision,\n all that's left is to act with all\n your strength, so you have no regrets\"{01}\"But...\n when you're unsure, be unsure all the way.\n Half-measures are the worst thing of all\""
  },
  {
   "id": 132,
   "ja": "シド\n「魔女が悪しき行いをしたとき\n　その魔女を倒すためにＳｅｅＤは戦います」{01}「良い魔女の時代には、ＳｅｅＤは\n　次世代のＳｅｅＤを育てます」{01}「魔女はいつの時代にもいます。\n　ＳｅｅＤもいつの時代にも必要です。\n　きっとアルティミシアの時代にも\n　ＳｅｅＤがいることでしょうね」",
-  "en": ""
+  "en": "Cid\n\"When a Witch does evil, SeeD fight\n to defeat that Witch\"{01}\"In the era of a good Witch, SeeD\n raise the next generation of SeeD\"{01}\"There are Witches in every era.\n SeeD are needed in every era too.\n Surely even in Ultimecia's era\n there must be SeeD\""
  },
  {
   "id": 133,
   "ja": "「仕方ないですね……いいのですね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh, very well... are you sure?\"\nYes\nNo"
  },
  {
   "id": 134,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 135,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 136,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 137,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 138,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 139,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 140,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 141,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Let's mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 142,
@@ -797,12 +797,12 @@
  {
   "id": 159,
   "ja": "「今は……ちょっと……」",
-  "en": ""
+  "en": "\"Right now... I'm a little...\""
  },
  {
   "id": 160,
   "ja": "「あら……まあ……ほんとに？」\nおねがいします\nやっぱりやめます",
-  "en": ""
+  "en": "\"Oh my... goodness... really?\"\nPlease\nNever mind"
  },
  {
   "id": 161,
@@ -812,41 +812,41 @@
  {
   "id": 162,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 163,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 164,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 165,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 166,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことドールのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 167,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 168,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 169,
   "ja": "「このエリアにはないルールを\n　知っていますね？」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\"{01}\"Shall we mix in the Esta rules\n with ours and play a game\""
  }
 ]
