@@ -2,27 +2,27 @@
  {
   "id": 0,
   "ja": "（はしごで降りられるようだな……）\nやるか\nやめるか",
-  "en": ""
+  "en": "(Looks like I can climb down the ladder...)\nDo it\nDon't"
  },
  {
   "id": 1,
   "ja": "「リフトで下に降りるか？」\nそうする\nやめとく",
-  "en": ""
+  "en": "\"Goin' down on the lift?\"\nI will\nNever mind"
  },
  {
   "id": 2,
   "ja": "アーヴァイン\n「シド学園長のＯＫ出たから\n　ガーデン修理の人たち、入ってもらったぞ」",
-  "en": ""
+  "en": "Irvine\n\"Headmaster Cid gave the OK,\n so the Garden repair folks are comin' in\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「そうか」",
-  "en": ""
+  "en": "{03:30}\n\"I see\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「あのさ～？」",
-  "en": ""
+  "en": "Irvine\n\"Hey, y'know~?\""
  },
  {
   "id": 5,
@@ -32,126 +32,126 @@
  {
   "id": 6,
   "ja": "アーヴァイン\n「その……なんだ」",
-  "en": ""
+  "en": "Irvine\n\"Um... well\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「Ｆ．Ｈ．の人って腕がいいみたいだからさ～」",
-  "en": ""
+  "en": "Irvine\n\"The F.H. folks seem pretty skilled~\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「直してもらいたいものがあったら\n　ついでに頼んでいいかな？」",
-  "en": ""
+  "en": "Irvine\n\"If I've got somethin' I want fixed,\n can I ask 'em while they're at it?\""
  },
  {
   "id": 9,
   "ja": "（……？）",
-  "en": ""
+  "en": "(...?)"
  },
  {
   "id": 10,
   "ja": "{03:30}\n「ガーデン修復に支障が無いのなら\n　好きにしてくれ……\n　あまり無理を言うなよ」",
-  "en": ""
+  "en": "{03:30}\n\"As long as it doesn't get in the way\n of Garden repairs, do what you want...\n Don't ask too much of them\""
  },
  {
   "id": 11,
   "ja": "アーヴァイン\n「そりゃ～もー\n　まかせとけって」",
-  "en": ""
+  "en": "Irvine\n\"O~h, for sure,\n leave it to me\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「どうしてついてくるんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"Why are you following me?\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「セルフィが落ち込んでるんだよね～」",
-  "en": ""
+  "en": "Irvine\n\"Selphie's feelin' down~\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「あんた、みんなのリーダーだから\n　元気づけてやるのも役目のうちだろ？」",
-  "en": ""
+  "en": "Irvine\n\"You're everyone's leader, so\n cheerin' her up's part of your job, right?\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「あんた、そういうの苦手そうだからさー」",
-  "en": ""
+  "en": "Irvine\n\"You seem bad at that kinda thing, so\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「僕が力を貸しましょーってわけ」",
-  "en": ""
+  "en": "Irvine\n\"I'm here to lend ya a hand\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「セルフィ、どこだ？」",
-  "en": ""
+  "en": "{03:30}\n\"Where's Selphie?\""
  },
  {
   "id": 18,
   "ja": "アーヴァイン\n「{06:25}【学園祭のステージ】{06:27}んとこ」",
-  "en": ""
+  "en": "Irvine\n\"Over by the {06:25}[Garden Festival Stage]{06:27}\""
  },
  {
   "id": 19,
   "ja": "見た事ある男\n「下に降りるのかい？」\nそうする\nいや、いい",
-  "en": ""
+  "en": "Familiar Guy\n\"Goin' down?\"\nI will\nNo, it's fine"
  },
  {
   "id": 20,
   "ja": "見た事ある男\n「了解だ、まかしといてくれ」",
-  "en": ""
+  "en": "Familiar Guy\n\"Got it, leave it to me\""
  },
  {
   "id": 21,
   "ja": "見た事ある男\n「ちょっと待ってくれねえかな\n　このオンボロが、いうこときかねえんだ」",
-  "en": ""
+  "en": "Familiar Guy\n\"Could ya wait a sec?\n This old junker won't listen to me\""
  },
  {
   "id": 22,
   "ja": "見た事ある男\n「おーーーい」",
-  "en": ""
+  "en": "Familiar Guy\n\"Heyyyy\""
  },
  {
   "id": 23,
   "ja": "見た事ある男\n「なおったぞーーー」",
-  "en": ""
+  "en": "Familiar Guy\n\"It's fixed nowww\""
  },
  {
   "id": 24,
   "ja": "見た事ある男\n「エスタに行くのかい？」",
-  "en": ""
+  "en": "Familiar Guy\n\"You goin' to Esta?\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「……エスタ？」",
-  "en": ""
+  "en": "{03:30}\n\"...Esta?\""
  },
  {
   "id": 26,
   "ja": "見た事ある男\n「線路の先にあるだろ？名だたる近代国家だが……」",
-  "en": ""
+  "en": "Familiar Guy\n\"Down the tracks? Famous modern nation...\""
  },
  {
   "id": 27,
   "ja": "見た事ある男\n「……違うのか？Ｆ．Ｈ．に来る奴はたいてい\n　そこと関係するから……てっきり、な」",
-  "en": ""
+  "en": "Familiar Guy\n\"...No? Most folks who come to F.H. have some\n connection there... so I figured, y'know\""
  },
  {
   "id": 28,
   "ja": "見た事ある男\n「交通が意外と不便で、Ｆ．Ｈ．から歩いていくのが\n　ベストなんだそうだ。なんともまがぬけてやがる」",
-  "en": ""
+  "en": "Familiar Guy\n\"Gettin' there's oddly hard; walkin' from F.H.\n is the best way, they say. How ridiculous\""
  },
  {
   "id": 29,
   "ja": "見た事ある男\n「そういや、ここに立ち寄ったのは\n　事故だったんだよな、すまない」",
-  "en": ""
+  "en": "Familiar Guy\n\"Come to think of it, you stopped here\n by accident, right? Sorry\""
  },
  {
   "id": 30,
   "ja": "見た事ある男\n「よし、のってくれ」",
-  "en": ""
+  "en": "Familiar Guy\n\"Okay, hop on\""
  }
 ]
