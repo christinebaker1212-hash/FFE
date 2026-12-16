@@ -2,205 +2,205 @@
  {
   "id": 0,
   "ja": "Ｇ．Ｆ．の育てかたの説明を開始します。",
-  "en": "",
+  "en": "Now beginning the explanation of raising G.F.",
   "max": 277
  },
  {
   "id": 1,
   "ja": "Ｇ．Ｆ．は\n経験値を得ることで、レベルアップし、",
-  "en": "",
+  "en": "G.F. level up\nby gaining EXP,",
   "max": 277
  },
  {
   "id": 2,
   "ja": "ＡＰ（アビリティ・ポイント）を得ることで、\nアビリティを覚えます。",
-  "en": "",
+  "en": "and learn abilities by gaining\nAP (Ability Points).",
   "max": 277
  },
  {
   "id": 3,
   "ja": "経験値とＡＰのうち、",
-  "en": "",
+  "en": "Of EXP and AP,",
   "max": 277
  },
  {
   "id": 4,
   "ja": "経験値は、バトルで得られ、\nＧ．Ｆ．は、自動的にレベルアップすることになりますが、",
-  "en": "",
+  "en": "EXP is gained in battle,\nand G.F. level up automatically, but",
   "max": 277
  },
  {
   "id": 5,
   "ja": "ＡＰは、\nバトルで獲得できるものの、",
-  "en": "",
+  "en": "AP, though it's\nalso earned in battle,",
   "max": 277
  },
  {
   "id": 6,
   "ja": "その結果、どんなアビリティが修得でき、\nどのようにＧ．Ｆ．が育つかは、",
-  "en": "",
+  "en": "what abilities that lets them learn,\nand how the G.F. grow,",
   "max": 277
  },
  {
   "id": 7,
   "ja": "育てかた、次第です",
-  "en": "",
+  "en": "depends on how you raise them.",
   "max": 277
  },
  {
   "id": 8,
   "ja": "そこで、\nここでは、Ｇ．Ｆ．のアビリティの\n修得のしかたを説明します。",
-  "en": "",
+  "en": "So\nhere, we'll explain how G.F.\nlearn abilities.",
   "max": 277
  },
  {
   "id": 9,
   "ja": "メニューのＧ．Ｆ．を選ぶと、\n仲間になっているＧ．Ｆ．が表示されます。",
-  "en": "",
+  "en": "Choose G.F. in the menu, and\nthe G.F. that have joined you are shown.",
   "max": 277
  },
  {
   "id": 10,
   "ja": "ここで、{0C:61}を選ぶと、",
-  "en": "",
+  "en": "Choose {0C:61} here, and...",
   "max": 277
  },
  {
   "id": 11,
   "ja": "{0C:61}の能力値が表示されます。",
-  "en": "",
+  "en": "{0C:61}'s stats are shown.",
   "max": 277
  },
  {
   "id": 12,
   "ja": "この画面では、{0C:61}の経験値やレベル、\n仲間になっているキャラクターとの相性などが\n表示されていますが、",
-  "en": "",
+  "en": "This screen shows {0C:61}'s EXP and level,\ncompatibility with your party's characters,\nand so on, but",
   "max": 277
  },
  {
   "id": 13,
   "ja": "コマンドのおぼえるを選ぶと、",
-  "en": "",
+  "en": "choose the command Learn, and...",
   "max": 277
  },
  {
   "id": 14,
   "ja": "{0C:61}の修得した、\nもしくは修得できる、アビリティが表示されます。",
-  "en": "",
+  "en": "the abilities {0C:61} has learned,\nor can learn, are shown.",
   "max": 277
  },
  {
   "id": 15,
   "ja": "ここで、力Ｊなど白で表示されている\nアビリティは、すでに修得したアビリティで、",
-  "en": "",
+  "en": "Here, abilities shown in white, like Str-J,\nare abilities already learned,",
   "max": 277
  },
  {
   "id": 16,
   "ja": "体力Ｊなど、グレーで表示されたアビリティは、\nまだ修得していないアビリティです。",
-  "en": "",
+  "en": "and abilities shown in gray, like Vit-J,\nare abilities not learned yet.",
   "max": 277
  },
  {
   "id": 17,
   "ja": "グレーのアビリティについている数字は、",
-  "en": "",
+  "en": "Of the numbers on gray abilities,",
   "max": 277
  },
  {
   "id": 18,
   "ja": "最初の数字が、そのアビリティの獲得したＡＰで、",
-  "en": "",
+  "en": "the first is the AP earned for that ability,",
   "max": 277
  },
  {
   "id": 19,
   "ja": "後の数字が、\nそのアビリティを修得するのに必要なＡＰです。",
-  "en": "",
+  "en": "and the second is\nthe AP needed to learn that ability.",
   "max": 277
  },
  {
   "id": 20,
   "ja": "この体力Ｊの場合は、\n必要なＡＰは５０で、まだ１ＡＰも獲得していないことを、\n表しています。",
-  "en": "",
+  "en": "For this Vit-J,\nit shows that 50 AP is needed,\nand not even 1 AP has been earned yet.",
   "max": 277
  },
  {
   "id": 21,
   "ja": "ここで、\n属性攻撃Ｊのアビリティを覚えたいと思ったら、",
-  "en": "",
+  "en": "Now,\nif you want to learn the ability ElemAtk-J,",
   "max": 277
  },
  {
   "id": 22,
   "ja": "カーソルを属性攻撃Ｊの所に移動して、",
-  "en": "",
+  "en": "move the cursor to ElemAtk-J",
   "max": 277
  },
  {
   "id": 23,
   "ja": "決定します。",
-  "en": "",
+  "en": "and confirm.",
   "max": 277
  },
  {
   "id": 24,
   "ja": "すると、修得中のアビリティに、\n属性攻撃Ｊが表示され、",
-  "en": "",
+  "en": "Then ElemAtk-J is shown as\nthe ability being learned,",
   "max": 277
  },
  {
   "id": 25,
   "ja": "以後、バトルでＡＰを獲得すると、\n属性攻撃ＪのアビリティにＡＰが振り込まれ、",
-  "en": "",
+  "en": "and from then on, AP earned in battle\ngoes into the ability ElemAtk-J.",
   "max": 277
  },
  {
   "id": 26,
   "ja": "ＡＰが１６０まで、たまれば、\n属性攻撃Ｊを修得できます。",
-  "en": "",
+  "en": "Once its AP builds up to 160,\nElemAtk-J can be learned.",
   "max": 277
  },
  {
   "id": 27,
   "ja": "アビリティを修得すると、\n修得中のアビリティは、",
-  "en": "",
+  "en": "When an ability is learned,\nthe ability being learned",
   "max": 277
  },
  {
   "id": 28,
   "ja": "自動的に、\nまだ修得していないアビリティに移ります。",
-  "en": "",
+  "en": "automatically moves on\nto an ability not yet learned.",
   "max": 277
  },
  {
   "id": 29,
   "ja": "ただし、修得できるアビリティの種類は、\n修得したアビリティの種類によって違って\nきますので、",
-  "en": "",
+  "en": "However, the kinds of abilities it can learn\ndiffer depending on the kinds of abilities\nit has learned,",
   "max": 277
  },
  {
   "id": 30,
   "ja": "アビリティの修得する順番によって、\nＧ．Ｆ．の能力はかなり違ってきます。",
-  "en": "",
+  "en": "so the order in which abilities are learned\nmakes a big difference to a G.F.'s abilities.",
   "max": 277
  },
  {
   "id": 31,
   "ja": "そのため、",
-  "en": "",
+  "en": "For that reason,",
   "max": 277
  },
  {
   "id": 32,
   "ja": "アビリティを修得したら、この画面で、\n次に修得するアビリティを、改めて選ぶことを、\nおすすめします。",
-  "en": "",
+  "en": "after an ability is learned, we recommend\nchoosing the next ability to learn again\non this screen.",
   "max": 277
  },
  {
   "id": 33,
   "ja": "これで、Ｇ．Ｆ．の育てかたの説明はおしまいです。\nご利用ありがとうございました。",
-  "en": "",
+  "en": "That ends the explanation of raising G.F.\nThank you for using this guide.",
   "max": 277
  }
 ]

@@ -2,421 +2,421 @@
  {
   "id": 0,
   "ja": "ジャンクションの説明を開始します。",
-  "en": "",
+  "en": "Now beginning the explanation of junctions.",
   "max": 291
  },
  {
   "id": 1,
   "ja": "ジャンクションすることにより\nキャラクターは能力値を上げたり、\nアビリティを使えるようになります。",
-  "en": "",
+  "en": "By junctioning, characters can raise\ntheir stats and become able\nto use abilities.",
   "max": 291
  },
  {
   "id": 2,
   "ja": "と、いうことは、",
-  "en": "",
+  "en": "Which means...",
   "max": 291
  },
  {
   "id": 3,
   "ja": "Ｇ．Ｆ．をジャンクションしなければ、\n能力値を上げたり、アビリティを使ったりすることが、\nできないということです。",
-  "en": "",
+  "en": "without junctioning a G.F.,\nthey can't raise their stats or use abilities,\nor anything like that.",
   "max": 291
  },
  {
   "id": 4,
   "ja": "そこで、最初は\nＧ．Ｆ．のジャンクションから始めましょう。",
-  "en": "",
+  "en": "So, to start with,\nlet's junction a G.F.",
   "max": 291
  },
  {
   "id": 5,
   "ja": "今は、まだＧ．Ｆ．がジャンクションされていない状態です。",
-  "en": "",
+  "en": "Right now, no G.F. is junctioned yet.",
   "max": 291
  },
  {
   "id": 6,
   "ja": "ジャンクション以外のコマンドは、まだ使えないので、\nグレーになっていますね。",
-  "en": "",
+  "en": "Commands besides Junction can't be used yet,\nso they're grayed out.",
   "max": 291
  },
  {
   "id": 7,
   "ja": "ここで、ジャンクションを選ぶと、",
-  "en": "",
+  "en": "Now, choose Junction here, and...",
   "max": 291
  },
  {
   "id": 8,
   "ja": "Ｇ．Ｆ．とまほうの２つのコマンドが表示されます。",
-  "en": "",
+  "en": "two commands, G.F. and Magic, are shown.",
   "max": 291
  },
  {
   "id": 9,
   "ja": "まだ、Ｇ．Ｆ．をジャンクションしていないので、\nまほうは、グレー表示になっています。",
-  "en": "",
+  "en": "No G.F. is junctioned yet,\nso Magic is grayed out.",
   "max": 291
  },
  {
   "id": 10,
   "ja": "では、Ｇ．Ｆ．をジャンクションしてみましょう。",
-  "en": "",
+  "en": "Now let's try junctioning a G.F.",
   "max": 291
  },
  {
   "id": 11,
   "ja": "Ｇ．Ｆ．を選ぶと、",
-  "en": "",
+  "en": "Choose G.F., and...",
   "max": 291
  },
  {
   "id": 12,
   "ja": "ジャンクションできる、Ｇ．Ｆ．が表示されます。",
-  "en": "",
+  "en": "the G.F. you can junction are shown.",
   "max": 291
  },
  {
   "id": 13,
   "ja": "このとき、{05:27}で、\nＧ．Ｆ．が現在修得しているアビリティを表示します。",
-  "en": "",
+  "en": "Here, {05:27} shows\nthe abilities the G.F. has currently learned.",
   "max": 291
  },
  {
   "id": 14,
   "ja": "ＨＰジャンクション、\n体力ジャンクション、\nなどのアビリティがあるのがわかりますね。",
-  "en": "",
+  "en": "You can see it has abilities like\nHP Junction,\nVit Junction, and so on.",
   "max": 291
  },
  {
   "id": 15,
   "ja": "さて、Ｇ．Ｆ．を選びましょう、",
-  "en": "",
+  "en": "Now, let's choose a G.F.,",
   "max": 291
  },
  {
   "id": 16,
   "ja": "Ｇ．Ｆ．{0C:60}を選ぶと、",
-  "en": "",
+  "en": "Choose G.F. {0C:60}, and...",
   "max": 291
  },
  {
   "id": 17,
   "ja": "Ｇ．Ｆ．{0C:60}が修得している、",
-  "en": "",
+  "en": "thanks to the abilities that G.F. {0C:60} has learned,",
   "max": 291
  },
  {
   "id": 18,
   "ja": "ＨＰＪと体力Ｊのアビリティにより、画面下の能力値の\nＨＰと体力の部分が白くなったのが、分かると思います。",
-  "en": "",
+  "en": "HP-J and Vit-J, you can see that HP and Vit\nin the stats below have turned white.",
   "max": 291
  },
  {
   "id": 19,
   "ja": "これで、ＨＰと体力に魔法をジャンクションできる\nようになったのです。",
-  "en": "",
+  "en": "Now you can junction magic to HP\nand Vit.",
   "max": 291
  },
  {
   "id": 20,
   "ja": "Ｇ．Ｆ．をジャンクションしたので、\n次は魔法をジャンクションしましょう。",
-  "en": "",
+  "en": "Now that a G.F. is junctioned,\nlet's junction magic next.",
   "max": 291
  },
  {
   "id": 21,
   "ja": "Ｇ．Ｆ．をジャンクションしたことにより、\n今度はまほうを選ぶことができます。",
-  "en": "",
+  "en": "Because a G.F. is junctioned,\nthis time you can choose Magic.",
   "max": 291
  },
  {
   "id": 22,
   "ja": "まほうを選ぶと、",
-  "en": "",
+  "en": "Choose Magic, and...",
   "max": 291
  },
  {
   "id": 23,
   "ja": "キャラクターの持っている魔法が、表示されます。",
-  "en": "",
+  "en": "the magic the character has is shown.",
   "max": 291
  },
  {
   "id": 24,
   "ja": "カーソルは、画面下の能力値の所にありますので、\nジャンクションさせたい所を選んでください。",
-  "en": "",
+  "en": "The cursor is on the stats at the bottom,\nso choose where you want to junction.",
   "max": 291
  },
  {
   "id": 25,
   "ja": "ＨＰを選ぶと、",
-  "en": "",
+  "en": "Choose HP, and...",
   "max": 291
  },
  {
   "id": 26,
   "ja": "カーソルが魔法に移るので魔法を選びます。",
-  "en": "",
+  "en": "the cursor moves to the magic. Choose one.",
   "max": 291
  },
  {
   "id": 27,
   "ja": "ジャンクションさせる魔法を変更すると、\n能力値が変化するのが分かると思います。",
-  "en": "",
+  "en": "When you change the magic to junction,\nyou can see the stats change.",
   "max": 291
  },
  {
   "id": 28,
   "ja": "魔法を決定すると、",
-  "en": "",
+  "en": "Decide on the magic, and...",
   "max": 291
  },
  {
   "id": 29,
   "ja": "魔法が能力値の所に表示され、\n能力値も変化します。",
-  "en": "",
+  "en": "it's shown next to the stat,\nand the stat changes too.",
   "max": 291
  },
  {
   "id": 30,
   "ja": "魔法は、各能力値に１種類ずつジャンクションできます。\nそのため、ジャンクションできる所が多いほど、たくさんの\n魔法がジャンクションできるようになります。",
-  "en": "",
+  "en": "Each stat can take one kind of magic.\nSo the more places you can junction, the more\nmagic you can junction.",
   "max": 291
  },
  {
   "id": 31,
   "ja": "しかし、",
-  "en": "",
+  "en": "However,",
   "max": 291
  },
  {
   "id": 32,
   "ja": "ふだんは、こうして、魔法を１種類、１種類\nジャンクションする必要はありません。",
-  "en": "",
+  "en": "normally, you don't need to junction magic\none kind at a time like this.",
   "max": 291
  },
  {
   "id": 33,
   "ja": "ジャンクションした後には、\n自動的に　さいきょう　へ行くからです。",
-  "en": "",
+  "en": "That's because after a junction,\nyou automatically go to Optimum.",
   "max": 291
  },
  {
   "id": 34,
   "ja": "さいきょう　は、魔法を自動的にジャンクションする\nコマンドです。",
-  "en": "",
+  "en": "Optimum is a command that junctions magic\nautomatically.",
   "max": 291
  },
  {
   "id": 35,
   "ja": "ジャンクションのときに、優先する項目によって、\nコマンドは３つに分かれています。",
-  "en": "",
+  "en": "It is split into 3 commands, depending on\nwhat the junction gives priority to.",
   "max": 291
  },
  {
   "id": 36,
   "ja": "たたかう　は力が上がるのを優先し、",
-  "en": "",
+  "en": "Attack puts priority on raising Str,",
   "max": 291
  },
  {
   "id": 37,
   "ja": "まほう　は魔力が上がるのを、",
-  "en": "",
+  "en": "Magic on raising Mag,",
   "max": 291
  },
  {
   "id": 38,
   "ja": "ぼうぎょ　はＨＰが上がるのを、\n優先します。",
-  "en": "",
+  "en": "and Defend on raising HP,\nrespectively.",
   "max": 291
  },
  {
   "id": 39,
   "ja": "すでに、魔法をジャンクションしていて、\n変えたくないときは、{05:26}でキャンセルしてください。",
-  "en": "",
+  "en": "If magic is already junctioned and you don't\nwant to change it, cancel with {05:26}.",
   "max": 291
  },
  {
   "id": 40,
   "ja": "ここで、コマンドを選ぶと、\n自動的に魔法がジャンクションされ、",
-  "en": "",
+  "en": "Choose a command here, and\nmagic is junctioned automatically,",
   "max": 291
  },
  {
   "id": 41,
   "ja": "アビリティのセットに行きます。\nこれは、キャンセルしたときも同じです。",
-  "en": "",
+  "en": "and you go on to setting abilities.\nIt's the same when you cancel.",
   "max": 291
  },
  {
   "id": 42,
   "ja": "では、　たたかう　を選んで\nアビリティのセットへ移りましょう。",
-  "en": "",
+  "en": "Now, choose Attack\nand move on to setting abilities.",
   "max": 291
  },
  {
   "id": 43,
   "ja": "キャラクターにはコマンドアビリティ３個と、",
-  "en": "",
+  "en": "A character can set 3 command abilities, and",
   "max": 291
  },
  {
   "id": 44,
   "ja": "コマンドにならないアビリティである、\nキャラアビリティとパーティアビリティが２個、",
-  "en": "",
+  "en": "2 abilities that aren't commands:\ncharacter abilities and party abilities.",
   "max": 291
  },
  {
   "id": 45,
   "ja": "あわせて５個のアビリティがセットできます。",
-  "en": "",
+  "en": "That makes 5 abilities in all.",
   "max": 291
  },
  {
   "id": 46,
   "ja": "このうち、コマンドにならないアビリティは、\nＧ．Ｆ．のアビリティによって\n最大で４個までセットできるようになります。",
-  "en": "",
+  "en": "Of these, the non-command abilities\ncan go up to as many as 4,\ndepending on the G.F.'s abilities.",
   "max": 291
  },
  {
   "id": 47,
   "ja": "つまり、最大で７個までアビリティをセットできる\nようになるのです。",
-  "en": "",
+  "en": "That means you can set as many as 7\nabilities.",
   "max": 291
  },
  {
   "id": 48,
   "ja": "では、アビリティをセットしてみましょう。",
-  "en": "",
+  "en": "Now let's try setting some abilities.",
   "max": 291
  },
  {
   "id": 49,
   "ja": "まず、セットする所を選びます。",
-  "en": "",
+  "en": "First, choose where to set one.",
   "max": 291
  },
  {
   "id": 50,
   "ja": "上にセットできるのは、バトル中のコマンドとなる、\nコマンドアビリティで、",
-  "en": "",
+  "en": "At the top you set command abilities,\nwhich become battle commands,",
   "max": 291
  },
  {
   "id": 51,
   "ja": "下にセットできるのは、コマンドにならない\nキャラアビリティ、パーティアビリティです。",
-  "en": "",
+  "en": "and at the bottom, the non-command\ncharacter abilities and party abilities.",
   "max": 291
  },
  {
   "id": 52,
   "ja": "このとき、セットする所が上ならば、\nコマンドアビリティが表示され、",
-  "en": "",
+  "en": "If you're setting at the top,\ncommand abilities are shown,",
   "max": 291
  },
  {
   "id": 53,
   "ja": "下ならば、\nキャラアビリティ、パーティアビリティが、表示されます。",
-  "en": "",
+  "en": "and at the bottom,\ncharacter and party abilities are shown.",
   "max": 291
  },
  {
   "id": 54,
   "ja": "では、コマンドアビリティの\nまほうをセットしてみましょう。",
-  "en": "",
+  "en": "Now let's set the command ability\nMagic.",
   "max": 291
  },
  {
   "id": 55,
   "ja": "上の空いている所を選ぶと、",
-  "en": "",
+  "en": "Choose an empty slot at the top, and...",
   "max": 291
  },
  {
   "id": 56,
   "ja": "カーソルは、コマンドアビリティの所に行きます。",
-  "en": "",
+  "en": "the cursor goes to the command abilities.",
   "max": 291
  },
  {
   "id": 57,
   "ja": "ここで、まほうを選ぶと、\nコマンドとして、まほうがセットされます。",
-  "en": "",
+  "en": "Choose Magic here, and\nMagic is set as a command.",
   "max": 291
  },
  {
   "id": 58,
   "ja": "こうして、バトル中のコマンドに\nコマンドアビリティがセットされます。",
-  "en": "",
+  "en": "This is how command abilities are set\nas commands for battle.",
   "max": 291
  },
  {
   "id": 59,
   "ja": "続いて、コマンドにＧ．Ｆ．や\nアイテムもセットしてみましょう。",
-  "en": "",
+  "en": "Next, let's set G.F. and\nItem as commands too.",
   "max": 291
  },
  {
   "id": 60,
   "ja": "コマンドにＧ．Ｆ．とアイテムもセットできました。",
-  "en": "",
+  "en": "G.F. and Item are set as commands as well.",
   "max": 291
  },
  {
   "id": 61,
   "ja": "今度は、コマンド以外のアビリティをセットしてみましょう。",
-  "en": "",
+  "en": "Next, let's set a non-command ability.",
   "max": 291
  },
  {
   "id": 62,
   "ja": "カーソルを下に移します。",
-  "en": "",
+  "en": "Move the cursor down.",
   "max": 291
  },
  {
   "id": 63,
   "ja": "すると、キャラアビリティが表示されます。",
-  "en": "",
+  "en": "Then the character abilities are shown.",
   "max": 291
  },
  {
   "id": 64,
   "ja": "ここに、魔力＋２０％のアビリティをセットします。",
-  "en": "",
+  "en": "Here, we'll set the Mag+20% ability.",
   "max": 291
  },
  {
   "id": 65,
   "ja": "空いてる所を選んで、",
-  "en": "",
+  "en": "Choose an empty slot,",
   "max": 291
  },
  {
   "id": 66,
   "ja": "魔力＋２０％のアビリティを選ぶと、",
-  "en": "",
+  "en": "then choose the Mag+20% ability, and...",
   "max": 291
  },
  {
   "id": 67,
   "ja": "魔力＋２０％のアビリティがセットされました。",
-  "en": "",
+  "en": "the Mag+20% ability is set.",
   "max": 291
  },
  {
   "id": 68,
   "ja": "アビリティのセットは、これでおしまいです。",
-  "en": "",
+  "en": "That's all there is to setting abilities.",
   "max": 291
  },
  {
   "id": 69,
   "ja": "これで、ジャンクションの説明はおしまいです。\nご利用ありがとうございました。",
-  "en": "",
+  "en": "That concludes the explanation of junctions.\nThank you for using this guide.",
   "max": 291
  }
 ]
