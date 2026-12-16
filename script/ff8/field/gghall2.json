@@ -2,96 +2,96 @@
  {
   "id": 0,
   "ja": "「この奥の廊下の階段を上れば\n　{06:25}【応接室】{06:27}です」",
-  "en": ""
+  "en": "\"Go up the stairs in the hallway back there,\n and it's the {06:25}[Reception Room]{06:27}\""
  },
  {
   "id": 1,
   "ja": "雷神\n「おおっ！　{03:30}！」",
-  "en": ""
+  "en": "Raijin\n\"Whoa!  {03:30}!\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「何をしている？」",
-  "en": ""
+  "en": "{03:30}\n\"What are you doing here?\""
  },
  {
   "id": 3,
   "ja": "雷神\n「何してるっておまえ、伝令だもんよ」",
-  "en": ""
+  "en": "Raijin\n\"Whaddya mean? I'm a messenger, ya know\""
  },
  {
   "id": 4,
   "ja": "雷神\n「おまえらにシド学園長から\n　新しい命令持ってきたんだかんな」",
-  "en": ""
+  "en": "Raijin\n\"I brought you guys new orders\n from Headmaster Cid, ya know\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「どんな命令だ？」",
-  "en": ""
+  "en": "{03:30}\n\"What orders?\""
  },
  {
   "id": 6,
   "ja": "雷神\n「知らんわ、そりゃ」{01}「このガーデンの偉い人に渡しちまったもんよ。\n　シド学園長に言われたとおりだかんな」",
-  "en": ""
+  "en": "Raijin\n\"No idea, man\"{01}\"Gave 'em to this Garden's bigwig, ya know.\n Just like Headmaster Cid told me\""
  },
  {
   "id": 7,
   "ja": "風神\n「説明」",
-  "en": ""
+  "en": "Fujin\n\"EXPLAIN\""
  },
  {
   "id": 8,
   "ja": "雷神\n「俺たちゃ{0E:24}まで行く予定だったさ」{01}「でも列車止まってるもんだしよ、\n　仕方ないからここに来たら\n　おまえたち来てるって聞いてホッとしたもんよ」",
-  "en": ""
+  "en": "Raijin\n\"We were s'posed to go all the way to {0E:24}\"{01}\"But the trains are stopped, ya know,\n so we came here 'cause we had no choice,\n heard you were here, what a relief, ya know\""
  },
  {
   "id": 9,
   "ja": "風神\n「サイファー？」",
-  "en": ""
+  "en": "Fujin\n\"SEIFER?\""
  },
  {
   "id": 10,
   "ja": "雷神\n「おお、そうよ！\n　サイファーは一緒じゃねえのか？」",
-  "en": ""
+  "en": "Raijin\n\"Oh, yeah!\n Seifer ain't with you?\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「サイファーは死んだらしい……」",
-  "en": ""
+  "en": "{03:30}\n\"Seems Seifer is dead...\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「{0E:20}で裁判にかけられて\n　処刑されたって聞いてる……」",
-  "en": ""
+  "en": "{03:30}\n\"I heard he was put on trial in {0E:20}\n and executed...\""
  },
  {
   "id": 13,
   "ja": "風神\n「嘘！」",
-  "en": ""
+  "en": "Fujin\n\"LIE!\""
  },
  {
   "id": 14,
   "ja": "雷神\n「がはははははは！\n　そりゃウソだもんよ！」",
-  "en": ""
+  "en": "Raijin\n\"Gahahahahaha!\n That's a lie, ya know!\""
  },
  {
   "id": 15,
   "ja": "雷神\n「おとなしく裁判なんてうけないもんよ！」{01}「黙って処刑なんかされないもんよ！\n　サイファーに似合わないもんよ！」",
-  "en": ""
+  "en": "Raijin\n\"He wouldn't sit through no trial, ya know!\"{01}\"He wouldn't just let 'em execute him, ya know!\n That ain't Seifer's style, ya know!\""
  },
  {
   "id": 16,
   "ja": "風神\n「訪問！」",
-  "en": ""
+  "en": "Fujin\n\"VISIT!\""
  },
  {
   "id": 17,
   "ja": "雷神\n「おおっ！？\n　サイファーに会いに行くのか？」",
-  "en": ""
+  "en": "Raijin\n\"Whoa!?\n We're goin' to see Seifer?\""
  },
  {
   "id": 18,
   "ja": "雷神\n「んじゃな、{03:30}」{01}「俺たちゃ、サイファー探しに\n　{0E:20}行くかんな」",
-  "en": ""
+  "en": "Raijin\n\"Later then, {03:30}\"{01}\"We're off to {0E:20}\n to look for Seifer, ya know\""
  }
 ]

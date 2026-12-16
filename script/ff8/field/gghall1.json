@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ケルベロスバトル",
-  "en": ""
+  "en": "Cerberus Battle"
  },
  {
   "id": 1,
@@ -32,11 +32,11 @@
  {
   "id": 6,
   "ja": "{0E:22}ガーデンから来たＳｅｅＤ部隊は\n　　　{06:25}【ゲート前】{06:27}に集合してください。",
-  "en": ""
+  "en": "SeeD squad from {0E:22} Garden,\n     please assemble {06:25}[at the gate]{06:27}."
  },
  {
   "id": 7,
   "ja": "{0E:22}ガーデンから来たＳｅｅＤ部隊は\n{06:25}【２Ｆ応接室】{06:27}で待機していてください。",
-  "en": ""
+  "en": "SeeD squad from {0E:22} Garden,\nplease stand by in the {06:25}[2F Reception Room]{06:27}."
  }
 ]
