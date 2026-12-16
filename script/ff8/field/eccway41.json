@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「お月様ってきれいだけど恐いんだって\n　しってた？～」",
-  "en": "\"The moon's pretty, but it's scary,\n did you know?~\""
+  "en": "\"The moon's pretty, but it's scary too,\n did you know~?\""
  },
  {
   "id": 4,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ちょっと年配の兵士\n「確かにな、私たちの武器や、乗り物……」{01}「他の国では真似出来ないものだよ、\n　良い技術者と良い研究員が揃ってるよ」",
-  "en": "Older Soldier\n\"True enough, our weapons and vehicles...\"{01}\"Other countries can't imitate them,\n we've got good engineers and researchers.\""
+  "en": "Older Soldier\n\"True enough, our weapons and vehicles...\"{01}\"Other countries can't copy them.\n We've got good engineers and researchers.\""
  },
  {
   "id": 10,
@@ -62,22 +62,22 @@
  {
   "id": 12,
   "ja": "ちょっと年配の兵士\n「う～ん、１７年前まではな………」{01}「魔女アデルの支配の下、\n　非道な事もした国だよ……今は、平和だが」{01}「ただね、平和をまもるには\n　いろいろと努力も必要なものなんだよ」",
-  "en": "Older Soldier\n\"Hmm, until 17 years ago.........\"{01}\"Under the Witch Adel's rule, it was a nation\n that did cruel things... peaceful now, though.\"{01}\"Still, keeping the peace\n takes all sorts of effort, you see.\""
+  "en": "Older Soldier\n\"Hmm, until 17 years ago.........\"{01}\"Under the Witch Adel's rule, it was a nation\n that did cruel things... It's peaceful now.\"{01}\"Still, keeping the peace\n takes all sorts of effort, you see.\""
  },
  {
   "id": 13,
   "ja": "ちょっと年配の兵士\n「そうだな、用事があって来たんだな？\n　きをつけてな」",
-  "en": "Older Soldier\n\"I see, you came here on business?\n Take care.\""
+  "en": "Older Soldier\n\"I see, so you came here on business.\n Take care.\""
  },
  {
   "id": 14,
   "ja": "ちょっと年配の兵士\n「そうだろうなぁ、ま、\n　ゆっくり見ていってくれ」",
-  "en": "Older Soldier\n\"I suppose so, well,\n take your time and look around.\""
+  "en": "Older Soldier\n\"I'd imagine so. Well,\n take your time and look around.\""
  },
  {
   "id": 15,
   "ja": "「この街は{0E:21}の首都だから\n　本当にひろいんだよ、気をつけた方がいい」{01}「行き止まりがなくて、\n　どこにでもつながってるから迷いやすいんだ」",
-  "en": "\"This city's the capital of {0E:21},\n so it's really huge, you'd better be careful.\"{01}\"There are no dead ends, and everything's\n connected, so it's easy to get lost.\""
+  "en": "\"This city's the capital of {0E:21},\n so it's really huge. You'd better be careful.\"{01}\"There are no dead ends, and everything's\n connected, so it's easy to get lost.\""
  },
  {
   "id": 16,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "ちょっと年配の兵士\n「あれはたしか……\n　昔、調査をしていた……」",
-  "en": "Older Soldier\n\"That's, I believe...\n something surveyed long ago...\""
+  "en": "Older Soldier\n\"That's, if I recall...\n something that was surveyed long ago...\""
  },
  {
   "id": 18,
   "ja": "「ポイント的にはこのあたりなのか？」",
-  "en": "\"Is the point around here?\""
+  "en": "\"Is this about where the point is?\""
  },
  {
   "id": 19,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "「とにかく、回ってみるぞ！」",
-  "en": "\"Anyway, let's go around!\""
+  "en": "\"Anyway, let's circle around!\""
  },
  {
   "id": 22,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうか」",
-  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play a game.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play a game?\""
  },
  {
   "id": 31,
