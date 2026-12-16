@@ -4,15 +4,15 @@
   "off": 0,
   "kind": "name",
   "ja": "サンダーストーム",
-  "en": "",
-  "max": 96
+  "en": "Thunder Storm",
+  "max": 200
  },
  {
   "id": 1,
   "off": 9,
   "kind": "desc",
   "ja": "雷属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a thunder attack",
   "max": 288
  },
  {
@@ -20,15 +20,15 @@
   "off": 37,
   "kind": "name",
   "ja": "ダイアモンドダスト",
-  "en": "",
-  "max": 96
+  "en": "Diamond Dust",
+  "max": 200
  },
  {
   "id": 3,
   "off": 47,
   "kind": "desc",
   "ja": "冷気属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a cold attack",
   "max": 288
  },
  {
@@ -36,15 +36,15 @@
   "off": 77,
   "kind": "name",
   "ja": "地獄の火炎",
-  "en": "",
-  "max": 96
+  "en": "Hellfire",
+  "max": 200
  },
  {
   "id": 5,
   "off": 87,
   "kind": "desc",
   "ja": "炎属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a fire attack",
   "max": 288
  },
  {
@@ -52,15 +52,15 @@
   "off": 115,
   "kind": "name",
   "ja": "サイレントヴォイス",
-  "en": "",
-  "max": 96
+  "en": "Silent Voice",
+  "max": 200
  },
  {
   "id": 7,
   "off": 125,
   "kind": "desc",
   "ja": "沈黙とダメージの攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. that silences and damages",
   "max": 288
  },
  {
@@ -68,15 +68,15 @@
   "off": 156,
   "kind": "name",
   "ja": "兄弟仁義",
-  "en": "",
-  "max": 96
+  "en": "Brothers' Honor",
+  "max": 200
  },
  {
   "id": 9,
   "off": 165,
   "kind": "desc",
   "ja": "地属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for an earth attack",
   "max": 288
  },
  {
@@ -84,15 +84,15 @@
   "off": 193,
   "kind": "name",
   "ja": "闇よりの使者",
-  "en": "",
-  "max": 96
+  "en": "Envoy from the Dark",
+  "max": 200
  },
  {
   "id": 11,
   "off": 203,
   "kind": "desc",
   "ja": "無属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a non-elemental attack",
   "max": 288
  },
  {
@@ -100,15 +100,15 @@
   "off": 231,
   "kind": "name",
   "ja": "ルビーの光",
-  "en": "",
-  "max": 96
+  "en": "Ruby Light",
+  "max": 200
  },
  {
   "id": 13,
   "off": 238,
   "kind": "desc",
   "ja": "味方をリフレク状態にするＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. that puts allies in Reflect",
   "max": 288
  },
  {
@@ -116,15 +116,15 @@
   "off": 267,
   "kind": "name",
   "ja": "大海嘯",
-  "en": "",
-  "max": 96
+  "en": "Great Tidal Bore",
+  "max": 200
  },
  {
   "id": 15,
   "off": 274,
   "kind": "desc",
   "ja": "水属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a water attack",
   "max": 288
  },
  {
@@ -132,15 +132,15 @@
   "off": 302,
   "kind": "name",
   "ja": "暴風圏突入",
-  "en": "",
-  "max": 96
+  "en": "Into the Storm",
+  "max": 200
  },
  {
   "id": 17,
   "off": 313,
   "kind": "desc",
   "ja": "風属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a wind attack",
   "max": 288
  },
  {
@@ -148,15 +148,15 @@
   "off": 341,
   "kind": "name",
   "ja": "反撃の狼煙",
-  "en": "",
-  "max": 96
+  "en": "Signal to Strike Back",
+  "max": 200
  },
  {
   "id": 19,
   "off": 351,
   "kind": "desc",
   "ja": "味方をダブル・トリプル状態にするＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. that gives allies Double/Triple",
   "max": 288
  },
  {
@@ -164,15 +164,15 @@
   "off": 384,
   "kind": "name",
   "ja": "聖なる審判",
-  "en": "",
-  "max": 96
+  "en": "Holy Judgment",
+  "max": 200
  },
  {
   "id": 21,
   "off": 393,
   "kind": "desc",
   "ja": "聖属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a holy attack",
   "max": 288
  },
  {
@@ -180,15 +180,15 @@
   "off": 421,
   "kind": "name",
   "ja": "果てしなき暴走",
-  "en": "",
-  "max": 96
+  "en": "Endless Rampage",
+  "max": 200
  },
  {
   "id": 23,
   "off": 432,
   "kind": "desc",
   "ja": "毒属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a poison attack",
   "max": 288
  },
  {
@@ -196,15 +196,15 @@
   "off": 460,
   "kind": "name",
   "ja": "メガフレア",
-  "en": "",
-  "max": 96
+  "en": "Megaflare",
+  "max": 200
  },
  {
   "id": 25,
   "off": 466,
   "kind": "desc",
   "ja": "無属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a non-elemental attack",
   "max": 288
  },
  {
@@ -212,15 +212,15 @@
   "off": 494,
   "kind": "name",
   "ja": "針ン千本",
-  "en": "",
-  "max": 96
+  "en": "Thousaaand Needles",
+  "max": 200
  },
  {
   "id": 27,
   "off": 502,
   "kind": "desc",
   "ja": "無属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a non-elemental attack",
   "max": 288
  },
  {
@@ -228,15 +228,15 @@
   "off": 530,
   "kind": "name",
   "ja": "ほうちょう",
-  "en": "",
-  "max": 96
+  "en": "Kitchen Knife",
+  "max": 200
  },
  {
   "id": 29,
   "off": 536,
   "kind": "desc",
   "ja": "無属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a non-elemental attack",
   "max": 288
  },
  {
@@ -244,15 +244,15 @@
   "off": 564,
   "kind": "name",
   "ja": "エターナル・ブレス",
-  "en": "",
-  "max": 96
+  "en": "Eternal Breath",
+  "max": 200
  },
  {
   "id": 31,
   "off": 574,
   "kind": "desc",
   "ja": "無属性の攻撃を行うＧ．Ｆ．を召喚します",
-  "en": "",
+  "en": "Summons a G.F. for a non-elemental attack",
   "max": 288
  }
 ]

@@ -4,1447 +4,1447 @@
   "off": 0,
   "kind": "name",
   "ja": "ブレード斬り",
-  "en": "",
-  "max": 130
+  "en": "Blade Slash",
+  "max": 200
  },
  {
   "id": 1,
   "off": 8,
   "kind": "name",
   "ja": "うしろげり",
-  "en": "",
-  "max": 130
+  "en": "Back Kick",
+  "max": 200
  },
  {
   "id": 2,
   "off": 14,
   "kind": "name",
   "ja": "ブレードショット",
-  "en": "",
-  "max": 130
+  "en": "Blade Shot",
+  "max": 200
  },
  {
   "id": 3,
   "off": 23,
   "kind": "name",
   "ja": "レイ・ボム",
-  "en": "",
-  "max": 130
+  "en": "Ray-Bomb",
+  "max": 200
  },
  {
   "id": 4,
   "off": 29,
   "kind": "name",
   "ja": "ストームブレス",
-  "en": "",
-  "max": 130
+  "en": "Storm Breath",
+  "max": 200
  },
  {
   "id": 5,
   "off": 37,
   "kind": "name",
   "ja": "ダークミスト",
-  "en": "",
-  "max": 130
+  "en": "Dark Mist",
+  "max": 200
  },
  {
   "id": 6,
   "off": 44,
   "kind": "name",
   "ja": "まきつき",
-  "en": "",
-  "max": 130
+  "en": "Coil",
+  "max": 200
  },
  {
   "id": 7,
   "off": 49,
   "kind": "name",
   "ja": "激突",
-  "en": "",
-  "max": 130
+  "en": "Ram",
+  "max": 200
  },
  {
   "id": 8,
   "off": 54,
   "kind": "name",
   "ja": "クラッシュアーム",
-  "en": "",
-  "max": 130
+  "en": "Crush Arm",
+  "max": 200
  },
  {
   "id": 9,
   "off": 63,
   "kind": "name",
   "ja": "テイルニードル",
-  "en": "",
-  "max": 130
+  "en": "Tail Needle",
+  "max": 200
  },
  {
   "id": 10,
   "off": 71,
   "kind": "name",
   "ja": "アームスラッシュ",
-  "en": "",
-  "max": 130
+  "en": "Arm Slash",
+  "max": 200
  },
  {
   "id": 11,
   "off": 80,
   "kind": "name",
   "ja": "臭い息",
-  "en": "",
-  "max": 130
+  "en": "Stinky Breath",
+  "max": 200
  },
  {
   "id": 12,
   "off": 86,
   "kind": "name",
   "ja": "石化にらみ",
-  "en": "",
-  "max": 130
+  "en": "Petrifying Glare",
+  "max": 200
  },
  {
   "id": 13,
   "off": 94,
   "kind": "name",
   "ja": "吸血",
-  "en": "",
-  "max": 130
+  "en": "Bloodsuck",
+  "max": 200
  },
  {
   "id": 14,
   "off": 99,
   "kind": "name",
   "ja": "ポイゾンミスト",
-  "en": "",
-  "max": 130
+  "en": "Poison Mist",
+  "max": 200
  },
  {
   "id": 15,
   "off": 107,
   "kind": "name",
   "ja": "反撃スライス",
-  "en": "",
-  "max": 130
+  "en": "Counter Slice",
+  "max": 200
  },
  {
   "id": 16,
   "off": 116,
   "kind": "name",
   "ja": "反撃メーザーアイ",
-  "en": "",
-  "max": 130
+  "en": "Counter Maser Eye",
+  "max": 200
  },
  {
   "id": 17,
   "off": 127,
   "kind": "name",
   "ja": "針千本",
-  "en": "",
-  "max": 130
+  "en": "Thousand Needles",
+  "max": 200
  },
  {
   "id": 18,
   "off": 134,
   "kind": "name",
   "ja": "ハートブレイク",
-  "en": "",
-  "max": 130
+  "en": "Heartbreak",
+  "max": 200
  },
  {
   "id": 19,
   "off": 142,
   "kind": "name",
   "ja": "けり上げ",
-  "en": "",
-  "max": 130
+  "en": "Upward Kick",
+  "max": 200
  },
  {
   "id": 20,
   "off": 148,
   "kind": "name",
   "ja": "放電",
-  "en": "",
-  "max": 130
+  "en": "Discharge",
+  "max": 200
  },
  {
   "id": 21,
   "off": 153,
   "kind": "name",
   "ja": "石化にらみ",
-  "en": "",
-  "max": 130
+  "en": "Petrifying Glare",
+  "max": 200
  },
  {
   "id": 22,
   "off": 161,
   "kind": "name",
   "ja": "かじる",
-  "en": "",
-  "max": 130
+  "en": "Nibble",
+  "max": 200
  },
  {
   "id": 23,
   "off": 165,
   "kind": "name",
   "ja": "毒ガス",
-  "en": "",
-  "max": 130
+  "en": "Poison Gas",
+  "max": 200
  },
  {
   "id": 24,
   "off": 170,
   "kind": "name",
   "ja": "毒ガス",
-  "en": "",
-  "max": 130
+  "en": "Poison Gas",
+  "max": 200
  },
  {
   "id": 25,
   "off": 175,
   "kind": "name",
   "ja": "毒ガス",
-  "en": "",
-  "max": 130
+  "en": "Poison Gas",
+  "max": 200
  },
  {
   "id": 26,
   "off": 180,
   "kind": "name",
   "ja": "アシッド",
-  "en": "",
-  "max": 130
+  "en": "Acid",
+  "max": 200
  },
  {
   "id": 27,
   "off": 185,
   "kind": "name",
   "ja": "メルトアイ",
-  "en": "",
-  "max": 130
+  "en": "Melt Eye",
+  "max": 200
  },
  {
   "id": 28,
   "off": 191,
   "kind": "name",
   "ja": "ブレス",
-  "en": "",
-  "max": 130
+  "en": "Breath",
+  "max": 200
  },
  {
   "id": 29,
   "off": 195,
   "kind": "name",
   "ja": "アイスブレス",
-  "en": "",
-  "max": 130
+  "en": "Ice Breath",
+  "max": 200
  },
  {
   "id": 30,
   "off": 202,
   "kind": "name",
   "ja": "砂嵐",
-  "en": "",
-  "max": 130
+  "en": "Sandstorm",
+  "max": 200
  },
  {
   "id": 31,
   "off": 207,
   "kind": "name",
   "ja": "ドロー",
-  "en": "",
-  "max": 130
+  "en": "Draw",
+  "max": 200
  },
  {
   "id": 32,
   "off": 211,
   "kind": "name",
   "ja": "地震",
-  "en": "",
-  "max": 130
+  "en": "Earthquake",
+  "max": 200
  },
  {
   "id": 33,
   "off": 216,
   "kind": "name",
   "ja": "形態変化",
-  "en": "",
-  "max": 130
+  "en": "Form Change",
+  "max": 200
  },
  {
   "id": 34,
   "off": 225,
   "kind": "name",
   "ja": "アームハッグ",
-  "en": "",
-  "max": 130
+  "en": "Arm Hug",
+  "max": 200
  },
  {
   "id": 35,
   "off": 232,
   "kind": "name",
   "ja": "パワーボム",
-  "en": "",
-  "max": 130
+  "en": "Power Bomb",
+  "max": 200
  },
  {
   "id": 36,
   "off": 238,
   "kind": "name",
   "ja": "ドリブル",
-  "en": "",
-  "max": 130
+  "en": "Dribble",
+  "max": 200
  },
  {
   "id": 37,
   "off": 243,
   "kind": "name",
   "ja": "シュート",
-  "en": "",
-  "max": 130
+  "en": "Shoot",
+  "max": 200
  },
  {
   "id": 38,
   "off": 248,
   "kind": "name",
   "ja": "超音波",
-  "en": "",
-  "max": 130
+  "en": "Ultrasonic",
+  "max": 200
  },
  {
   "id": 39,
   "off": 255,
   "kind": "name",
   "ja": "はみはみ",
-  "en": "",
-  "max": 130
+  "en": "Munch-Munch",
+  "max": 200
  },
  {
   "id": 40,
   "off": 260,
   "kind": "name",
   "ja": "ショットガン",
-  "en": "",
-  "max": 130
+  "en": "Shotgun",
+  "max": 200
  },
  {
   "id": 41,
   "off": 267,
   "kind": "name",
   "ja": "自爆",
-  "en": "",
-  "max": 130
+  "en": "Self-Destruct",
+  "max": 200
  },
  {
   "id": 42,
   "off": 272,
   "kind": "name",
   "ja": "超音波",
-  "en": "",
-  "max": 130
+  "en": "Ultrasonic",
+  "max": 200
  },
  {
   "id": 43,
   "off": 279,
   "kind": "name",
   "ja": "死霊の息",
-  "en": "",
-  "max": 130
+  "en": "Breath of the Dead",
+  "max": 200
  },
  {
   "id": 44,
   "off": 287,
   "kind": "name",
   "ja": "ディジーズブレス",
-  "en": "",
-  "max": 130
+  "en": "Disease Breath",
+  "max": 200
  },
  {
   "id": 45,
   "off": 296,
   "kind": "name",
   "ja": "ぺたぺた",
-  "en": "",
-  "max": 130
+  "en": "Slap-Slap",
+  "max": 200
  },
  {
   "id": 46,
   "off": 301,
   "kind": "name",
   "ja": "ショルダーチャージ",
-  "en": "",
-  "max": 130
+  "en": "Shoulder Charge",
+  "max": 200
  },
  {
   "id": 47,
   "off": 311,
   "kind": "name",
   "ja": "ガトリング砲",
-  "en": "",
-  "max": 130
+  "en": "Gatling Gun",
+  "max": 200
  },
  {
   "id": 48,
   "off": 319,
   "kind": "name",
   "ja": "キャノン砲",
-  "en": "",
-  "max": 130
+  "en": "Cannon",
+  "max": 200
  },
  {
   "id": 49,
   "off": 326,
   "kind": "name",
   "ja": "キャノン砲乱射",
-  "en": "",
-  "max": 130
+  "en": "Cannon Spray",
+  "max": 200
  },
  {
   "id": 50,
   "off": 337,
   "kind": "name",
   "ja": "ためる",
-  "en": "",
-  "max": 130
+  "en": "Build Up",
+  "max": 200
  },
  {
   "id": 51,
   "off": 341,
   "kind": "name",
   "ja": "デジョネーター",
-  "en": "",
-  "max": 130
+  "en": "Degenerator",
+  "max": 200
  },
  {
   "id": 52,
   "off": 349,
   "kind": "name",
   "ja": "テレキネシス",
-  "en": "",
-  "max": 130
+  "en": "Telekinesis",
+  "max": 200
  },
  {
   "id": 53,
   "off": 356,
   "kind": "name",
   "ja": "催眠",
-  "en": "",
-  "max": 130
+  "en": "Hypnosis",
+  "max": 200
  },
  {
   "id": 54,
   "off": 361,
   "kind": "name",
   "ja": "消化液",
-  "en": "",
-  "max": 130
+  "en": "Digestive Juice",
+  "max": 200
  },
  {
   "id": 55,
   "off": 368,
   "kind": "name",
   "ja": "砂嵐",
-  "en": "",
-  "max": 130
+  "en": "Sandstorm",
+  "max": 200
  },
  {
   "id": 56,
   "off": 373,
   "kind": "name",
   "ja": "にらみ",
-  "en": "",
-  "max": 130
+  "en": "Glare",
+  "max": 200
  },
  {
   "id": 57,
   "off": 377,
   "kind": "name",
   "ja": "吐息",
-  "en": "",
-  "max": 130
+  "en": "Sigh",
+  "max": 200
  },
  {
   "id": 58,
   "off": 382,
   "kind": "name",
   "ja": "呪い",
-  "en": "",
-  "max": 130
+  "en": "Curse",
+  "max": 200
  },
  {
   "id": 59,
   "off": 386,
   "kind": "name",
   "ja": "ホールドプレス",
-  "en": "",
-  "max": 130
+  "en": "Hold Press",
+  "max": 200
  },
  {
   "id": 60,
   "off": 394,
   "kind": "name",
   "ja": "ブレス",
-  "en": "",
-  "max": 130
+  "en": "Breath",
+  "max": 200
  },
  {
   "id": 61,
   "off": 398,
   "kind": "name",
   "ja": "二刀流",
-  "en": "",
-  "max": 130
+  "en": "Dual Wield",
+  "max": 200
  },
  {
   "id": 62,
   "off": 405,
   "kind": "name",
   "ja": "突き",
-  "en": "",
-  "max": 130
+  "en": "Thrust",
+  "max": 200
  },
  {
   "id": 63,
   "off": 409,
   "kind": "name",
   "ja": "居合いぬき",
-  "en": "",
-  "max": 130
+  "en": "Quick Draw",
+  "max": 200
  },
  {
   "id": 64,
   "off": 417,
   "kind": "name",
   "ja": "超振動",
-  "en": "",
-  "max": 130
+  "en": "Hyper Vibration",
+  "max": 200
  },
  {
   "id": 65,
   "off": 424,
   "kind": "name",
   "ja": "ねばつくいと",
-  "en": "",
-  "max": 130
+  "en": "Sticky Thread",
+  "max": 200
  },
  {
   "id": 66,
   "off": 431,
   "kind": "name",
   "ja": "ブレス",
-  "en": "",
-  "max": 130
+  "en": "Breath",
+  "max": 200
  },
  {
   "id": 67,
   "off": 435,
   "kind": "name",
   "ja": "テイルブレード",
-  "en": "",
-  "max": 130
+  "en": "Tail Blade",
+  "max": 200
  },
  {
   "id": 68,
   "off": 443,
   "kind": "name",
   "ja": "トラインスパーク",
-  "en": "",
-  "max": 130
+  "en": "Trine Spark",
+  "max": 200
  },
  {
   "id": 69,
   "off": 452,
   "kind": "name",
   "ja": "突進",
-  "en": "",
-  "max": 130
+  "en": "Rush",
+  "max": 200
  },
  {
   "id": 70,
   "off": 457,
   "kind": "name",
   "ja": "おなら",
-  "en": "",
-  "max": 130
+  "en": "Fart",
+  "max": 200
  },
  {
   "id": 71,
   "off": 461,
   "kind": "name",
   "ja": "ニードル",
-  "en": "",
-  "max": 130
+  "en": "Needle",
+  "max": 200
  },
  {
   "id": 72,
   "off": 466,
   "kind": "name",
   "ja": "消化液",
-  "en": "",
-  "max": 130
+  "en": "Digestive Juice",
+  "max": 200
  },
  {
   "id": 73,
   "off": 473,
   "kind": "name",
   "ja": "催眠ガス",
-  "en": "",
-  "max": 130
+  "en": "Hypno Gas",
+  "max": 200
  },
  {
   "id": 74,
   "off": 480,
   "kind": "name",
   "ja": "ブレス",
-  "en": "",
-  "max": 130
+  "en": "Breath",
+  "max": 200
  },
  {
   "id": 75,
   "off": 484,
   "kind": "name",
   "ja": "ビームキャノン",
-  "en": "",
-  "max": 130
+  "en": "Beam Cannon",
+  "max": 200
  },
  {
   "id": 76,
   "off": 492,
   "kind": "name",
   "ja": "マグマブレス",
-  "en": "",
-  "max": 130
+  "en": "Magma Breath",
+  "max": 200
  },
  {
   "id": 77,
   "off": 499,
   "kind": "name",
   "ja": "レゾナンス",
-  "en": "",
-  "max": 130
+  "en": "Resonance",
+  "max": 200
  },
  {
   "id": 78,
   "off": 505,
   "kind": "name",
   "ja": "ブラスター",
-  "en": "",
-  "max": 130
+  "en": "Blaster",
+  "max": 200
  },
  {
   "id": 79,
   "off": 511,
   "kind": "name",
   "ja": "ブラスター",
-  "en": "",
-  "max": 130
+  "en": "Blaster",
+  "max": 200
  },
  {
   "id": 80,
   "off": 517,
   "kind": "name",
   "ja": "レベル５デス",
-  "en": "",
-  "max": 130
+  "en": "Level 5 Death",
+  "max": 200
  },
  {
   "id": 81,
   "off": 524,
   "kind": "name",
   "ja": "ペネトクロー",
-  "en": "",
-  "max": 130
+  "en": "Pierce Claw",
+  "max": 200
  },
  {
   "id": 82,
   "off": 531,
   "kind": "name",
   "ja": "ベアハッグ",
-  "en": "",
-  "max": 130
+  "en": "Bear Hug",
+  "max": 200
  },
  {
   "id": 83,
   "off": 537,
   "kind": "name",
   "ja": "ガス",
-  "en": "",
-  "max": 130
+  "en": "Gas",
+  "max": 200
  },
  {
   "id": 84,
   "off": 540,
   "kind": "name",
   "ja": "エクスプロージョン",
-  "en": "",
-  "max": 130
+  "en": "Explosion",
+  "max": 200
  },
  {
   "id": 85,
   "off": 550,
   "kind": "name",
   "ja": "エクスプロージョン",
-  "en": "",
-  "max": 130
+  "en": "Explosion",
+  "max": 200
  },
  {
   "id": 86,
   "off": 560,
   "kind": "name",
   "ja": "エクスプロージョン",
-  "en": "",
-  "max": 130
+  "en": "Explosion",
+  "max": 200
  },
  {
   "id": 87,
   "off": 570,
   "kind": "name",
   "ja": "「ウガガー！！」",
-  "en": "",
-  "max": 130
+  "en": "\"Ugagaah!!\"",
+  "max": 200
  },
  {
   "id": 88,
   "off": 579,
   "kind": "name",
   "ja": "突風",
-  "en": "",
-  "max": 130
+  "en": "Gust",
+  "max": 200
  },
  {
   "id": 89,
   "off": 584,
   "kind": "name",
   "ja": "ライブラ",
-  "en": "",
-  "max": 130
+  "en": "Libra",
+  "max": 200
  },
  {
   "id": 90,
   "off": 589,
   "kind": "name",
   "ja": "ビームキャノン",
-  "en": "",
-  "max": 130
+  "en": "Beam Cannon",
+  "max": 200
  },
  {
   "id": 91,
   "off": 597,
   "kind": "name",
   "ja": "アクアブレス",
-  "en": "",
-  "max": 130
+  "en": "Aqua Breath",
+  "max": 200
  },
  {
   "id": 92,
   "off": 604,
   "kind": "name",
   "ja": "イービルアイ",
-  "en": "",
-  "max": 130
+  "en": "Evil Eye",
+  "max": 200
  },
  {
   "id": 93,
   "off": 611,
   "kind": "name",
   "ja": "反撃ひねり",
-  "en": "",
-  "max": 130
+  "en": "Counter Twist",
+  "max": 200
  },
  {
   "id": 94,
   "off": 619,
   "kind": "name",
   "ja": "チェーン・ガン",
-  "en": "",
-  "max": 130
+  "en": "Chain Gun",
+  "max": 200
  },
  {
   "id": 95,
   "off": 627,
   "kind": "name",
   "ja": "スナイプ・レーザー",
-  "en": "",
-  "max": 130
+  "en": "Snipe Laser",
+  "max": 200
  },
  {
   "id": 96,
   "off": 637,
   "kind": "name",
   "ja": "メルティンバブル",
-  "en": "",
-  "max": 130
+  "en": "Meltin' Bubble",
+  "max": 200
  },
  {
   "id": 97,
   "off": 646,
   "kind": "name",
   "ja": "パイルアーム",
-  "en": "",
-  "max": 130
+  "en": "Pile Arm",
+  "max": 200
  },
  {
   "id": 98,
   "off": 653,
   "kind": "name",
   "ja": "ソードブーメラン",
-  "en": "",
-  "max": 130
+  "en": "Sword Boomerang",
+  "max": 200
  },
  {
   "id": 99,
   "off": 662,
   "kind": "name",
   "ja": "グランドソード",
-  "en": "",
-  "max": 130
+  "en": "Grand Sword",
+  "max": 200
  },
  {
   "id": 100,
   "off": 670,
   "kind": "name",
   "ja": "サイコブラスト",
-  "en": "",
-  "max": 130
+  "en": "Psycho Blast",
+  "max": 200
  },
  {
   "id": 101,
   "off": 678,
   "kind": "name",
   "ja": "ねばつくいと",
-  "en": "",
-  "max": 130
+  "en": "Sticky Thread",
+  "max": 200
  },
  {
   "id": 102,
   "off": 685,
   "kind": "name",
   "ja": "サンドシェイク",
-  "en": "",
-  "max": 130
+  "en": "Sand Shake",
+  "max": 200
  },
  {
   "id": 103,
   "off": 693,
   "kind": "name",
   "ja": "だえき",
-  "en": "",
-  "max": 130
+  "en": "Drool",
+  "max": 200
  },
  {
   "id": 104,
   "off": 697,
   "kind": "name",
   "ja": "ビームレーザー",
-  "en": "",
-  "max": 130
+  "en": "Beam Laser",
+  "max": 200
  },
  {
   "id": 105,
   "off": 705,
   "kind": "name",
   "ja": "リフレクト・ビーム",
-  "en": "",
-  "max": 130
+  "en": "Reflect Beam",
+  "max": 200
  },
  {
   "id": 106,
   "off": 715,
   "kind": "name",
   "ja": "オイルショット",
-  "en": "",
-  "max": 130
+  "en": "Oil Shot",
+  "max": 200
  },
  {
   "id": 107,
   "off": 723,
   "kind": "name",
   "ja": "オイルブラスト",
-  "en": "",
-  "max": 130
+  "en": "Oil Blast",
+  "max": 200
  },
  {
   "id": 108,
   "off": 731,
   "kind": "name",
   "ja": "ソニックウェーブ",
-  "en": "",
-  "max": 130
+  "en": "Sonic Wave",
+  "max": 200
  },
  {
   "id": 109,
   "off": 740,
   "kind": "name",
   "ja": "溶解液",
-  "en": "",
-  "max": 130
+  "en": "Melting Fluid",
+  "max": 200
  },
  {
   "id": 110,
   "off": 747,
   "kind": "name",
   "ja": "臭い息",
-  "en": "",
-  "max": 130
+  "en": "Stinky Breath",
+  "max": 200
  },
  {
   "id": 111,
   "off": 753,
   "kind": "name",
   "ja": "怪音波",
-  "en": "",
-  "max": 130
+  "en": "Eerie Soundwave",
+  "max": 200
  },
  {
   "id": 112,
   "off": 760,
   "kind": "name",
   "ja": "オチューダンス",
-  "en": "",
-  "max": 130
+  "en": "Ochu Dance",
+  "max": 200
  },
  {
   "id": 113,
   "off": 768,
   "kind": "name",
   "ja": "地震",
-  "en": "",
-  "max": 130
+  "en": "Earthquake",
+  "max": 200
  },
  {
   "id": 114,
   "off": 773,
   "kind": "name",
   "ja": "ドリンクマジック",
-  "en": "",
-  "max": 130
+  "en": "Drink Magic",
+  "max": 200
  },
  {
   "id": 115,
   "off": 782,
   "kind": "name",
   "ja": "アサルトホーン",
-  "en": "",
-  "max": 130
+  "en": "Assault Horn",
+  "max": 200
  },
  {
   "id": 116,
   "off": 790,
   "kind": "name",
   "ja": "レイ・ボム",
-  "en": "",
-  "max": 130
+  "en": "Ray-Bomb",
+  "max": 200
  },
  {
   "id": 117,
   "off": 796,
   "kind": "name",
   "ja": "マイクロミサイル",
-  "en": "",
-  "max": 130
+  "en": "Micro Missile",
+  "max": 200
  },
  {
   "id": 118,
   "off": 805,
   "kind": "name",
   "ja": "アストラル・パンチ",
-  "en": "",
-  "max": 130
+  "en": "Astral Punch",
+  "max": 200
  },
  {
   "id": 119,
   "off": 815,
   "kind": "name",
   "ja": "秘技「雷神飛竜昇」",
-  "en": "",
-  "max": 130
+  "en": "Secret Art \"Raijin Dragon Rise\"",
+  "max": 200
  },
  {
   "id": 120,
   "off": 832,
   "kind": "name",
   "ja": "爆砕滅殺兄弟鉄球弾",
-  "en": "",
-  "max": 130
+  "en": "Bro Blast-Kill Iron Ball Shot",
+  "max": 200
  },
  {
   "id": 121,
   "off": 851,
   "kind": "name",
   "ja": "斬",
-  "en": "",
-  "max": 130
+  "en": "Slash",
+  "max": 200
  },
  {
   "id": 122,
   "off": 854,
   "kind": "name",
   "ja": "滅",
-  "en": "",
-  "max": 130
+  "en": "Destroy",
+  "max": 200
  },
  {
   "id": 123,
   "off": 857,
   "kind": "name",
   "ja": "砕",
-  "en": "",
-  "max": 130
+  "en": "Shatter",
+  "max": 200
  },
  {
   "id": 124,
   "off": 860,
   "kind": "name",
   "ja": "なぎはらい",
-  "en": "",
-  "max": 130
+  "en": "Mow Down",
+  "max": 200
  },
  {
   "id": 125,
   "off": 866,
   "kind": "name",
   "ja": "ほうちょう",
-  "en": "",
-  "max": 130
+  "en": "Kitchen Knife",
+  "max": 200
  },
  {
   "id": 126,
   "off": 872,
   "kind": "name",
   "ja": "みんなのうらみ",
-  "en": "",
-  "max": 130
+  "en": "Everyone's Grudge",
+  "max": 200
  },
  {
   "id": 127,
   "off": 880,
   "kind": "name",
   "ja": "じたんだ",
-  "en": "",
-  "max": 130
+  "en": "Tantrum Stomp",
+  "max": 200
  },
  {
   "id": 128,
   "off": 885,
   "kind": "name",
   "ja": "とぎたて",
-  "en": "",
-  "max": 130
+  "en": "Fresh-Honed",
+  "max": 200
  },
  {
   "id": 129,
   "off": 890,
   "kind": "name",
   "ja": "針万本",
-  "en": "",
-  "max": 130
+  "en": "10000 Needles",
+  "max": 200
  },
  {
   "id": 130,
   "off": 897,
   "kind": "name",
   "ja": "すってんころりん",
-  "en": "",
-  "max": 130
+  "en": "Slip and Tumble",
+  "max": 200
  },
  {
   "id": 131,
   "off": 906,
   "kind": "name",
   "ja": "ストームブレス",
-  "en": "",
-  "max": 130
+  "en": "Storm Breath",
+  "max": 200
  },
  {
   "id": 132,
   "off": 914,
   "kind": "name",
   "ja": "メガフレア",
-  "en": "",
-  "max": 130
+  "en": "Megaflare",
+  "max": 200
  },
  {
   "id": 133,
   "off": 920,
   "kind": "name",
   "ja": "バリアチェンジ",
-  "en": "",
-  "max": 130
+  "en": "Barrier Change",
+  "max": 200
  },
  {
   "id": 134,
   "off": 928,
   "kind": "name",
   "ja": "召雷",
-  "en": "",
-  "max": 130
+  "en": "Call Lightning",
+  "max": 200
  },
  {
   "id": 135,
   "off": 933,
   "kind": "name",
   "ja": "デッドリーホーン",
-  "en": "",
-  "max": 130
+  "en": "Deadly Horn",
+  "max": 200
  },
  {
   "id": 136,
   "off": 942,
   "kind": "name",
   "ja": "グラビジャ",
-  "en": "",
-  "max": 130
+  "en": "Gravija",
+  "max": 200
  },
  {
   "id": 137,
   "off": 948,
   "kind": "name",
   "ja": "使い魔召喚",
-  "en": "",
-  "max": 130
+  "en": "Summon Familiar",
+  "max": 200
  },
  {
   "id": 138,
   "off": 958,
   "kind": "name",
   "ja": "マイティガード",
-  "en": "",
-  "max": 130
+  "en": "Mighty Guard",
+  "max": 200
  },
  {
   "id": 139,
   "off": 966,
   "kind": "name",
   "ja": "死の宣告",
-  "en": "",
-  "max": 130
+  "en": "Doom",
+  "max": 200
  },
  {
   "id": 140,
   "off": 974,
   "kind": "name",
   "ja": "サンダー",
-  "en": "",
-  "max": 130
+  "en": "Thunder",
+  "max": 200
  },
  {
   "id": 141,
   "off": 979,
   "kind": "name",
   "ja": "サンダラ",
-  "en": "",
-  "max": 130
+  "en": "Thundara",
+  "max": 200
  },
  {
   "id": 142,
   "off": 984,
   "kind": "name",
   "ja": "サンダガ",
-  "en": "",
-  "max": 130
+  "en": "Thundaga",
+  "max": 200
  },
  {
   "id": 143,
   "off": 989,
   "kind": "name",
   "ja": "斬鉄剣",
-  "en": "",
-  "max": 130
+  "en": "Zantetsuken",
+  "max": 200
  },
  {
   "id": 144,
   "off": 996,
   "kind": "name",
   "ja": "ホワイトウインド",
-  "en": "",
-  "max": 130
+  "en": "White Wind",
+  "max": 200
  },
  {
   "id": 145,
   "off": 1005,
   "kind": "name",
   "ja": "チャージ",
-  "en": "",
-  "max": 130
+  "en": "Charge",
+  "max": 200
  },
  {
   "id": 146,
   "off": 1010,
   "kind": "name",
   "ja": "ホーミングレーザー",
-  "en": "",
-  "max": 130
+  "en": "Homing Laser",
+  "max": 200
  },
  {
   "id": 147,
   "off": 1020,
   "kind": "name",
   "ja": "ホーミングレーザー",
-  "en": "",
-  "max": 130
+  "en": "Homing Laser",
+  "max": 200
  },
  {
   "id": 148,
   "off": 1030,
   "kind": "name",
   "ja": "ツイン・ホーミングレーザー",
-  "en": "",
-  "max": 130
+  "en": "Twin Homing Laser",
+  "max": 200
  },
  {
   "id": 149,
   "off": 1044,
   "kind": "name",
   "ja": "コロナ",
-  "en": "",
-  "max": 130
+  "en": "Corona",
+  "max": 200
  },
  {
   "id": 150,
   "off": 1048,
   "kind": "name",
   "ja": "メギド・フレイム",
-  "en": "",
-  "max": 130
+  "en": "Megiddo Flame",
+  "max": 200
  },
  {
   "id": 151,
   "off": 1057,
   "kind": "name",
   "ja": "メガ波動砲",
-  "en": "",
-  "max": 130
+  "en": "Mega Pulse Cannon",
+  "max": 200
  },
  {
   "id": 152,
   "off": 1066,
   "kind": "name",
   "ja": "プチ波動砲",
-  "en": "",
-  "max": 130
+  "en": "Petit Pulse Cannon",
+  "max": 200
  },
  {
   "id": 153,
   "off": 1075,
   "kind": "name",
   "ja": "マイティガード",
-  "en": "",
-  "max": 130
+  "en": "Mighty Guard",
+  "max": 200
  },
  {
   "id": 154,
   "off": 1083,
   "kind": "name",
   "ja": "ダークフレア",
-  "en": "",
-  "max": 130
+  "en": "Dark Flare",
+  "max": 200
  },
  {
   "id": 155,
   "off": 1090,
   "kind": "name",
   "ja": "ソウルクラッシュ",
-  "en": "",
-  "max": 130
+  "en": "Soul Crush",
+  "max": 200
  },
  {
   "id": 156,
   "off": 1099,
   "kind": "name",
   "ja": "リヒト・ゾイレ",
-  "en": "",
-  "max": 130
+  "en": "Licht Saule",
+  "max": 200
  },
  {
   "id": 157,
   "off": 1107,
   "kind": "name",
   "ja": "グラビジャ",
-  "en": "",
-  "max": 130
+  "en": "Gravija",
+  "max": 200
  },
  {
   "id": 158,
   "off": 1113,
   "kind": "name",
   "ja": "メギド・フレイム",
-  "en": "",
-  "max": 130
+  "en": "Megiddo Flame",
+  "max": 200
  },
  {
   "id": 159,
   "off": 1122,
   "kind": "name",
   "ja": "テラ・ブレイク",
-  "en": "",
-  "max": 130
+  "en": "Terra Break",
+  "max": 200
  },
  {
   "id": 160,
   "off": 1130,
   "kind": "name",
   "ja": "鬼斬り",
-  "en": "",
-  "max": 130
+  "en": "Demon Slayer",
+  "max": 200
  },
  {
   "id": 161,
   "off": 1136,
   "kind": "name",
   "ja": "血祭り",
-  "en": "",
-  "max": 130
+  "en": "Bloodfest",
+  "max": 200
  },
  {
   "id": 162,
   "off": 1142,
   "kind": "name",
   "ja": "エナジーボマー",
-  "en": "",
-  "max": 130
+  "en": "Energy Bomber",
+  "max": 200
  },
  {
   "id": 163,
   "off": 1150,
   "kind": "name",
   "ja": "斬鉄剣",
-  "en": "",
-  "max": 130
+  "en": "Zantetsuken",
+  "max": 200
  },
  {
   "id": 164,
   "off": 1157,
   "kind": "name",
   "ja": "メイルシュトローム",
-  "en": "",
-  "max": 130
+  "en": "Maelstrom",
+  "max": 200
  },
  {
   "id": 165,
   "off": 1167,
   "kind": "name",
   "ja": "ドロー　アポカリプス",
-  "en": "",
-  "max": 130
+  "en": "Draw  Apocalypse",
+  "max": 200
  },
  {
   "id": 166,
   "off": 1178,
   "kind": "name",
   "ja": "ヘル・ジャッジメント",
-  "en": "",
-  "max": 130
+  "en": "Hell Judgment",
+  "max": 200
  },
  {
   "id": 167,
   "off": 1189,
   "kind": "name",
   "ja": "ドレイン",
-  "en": "",
-  "max": 130
+  "en": "Drain",
+  "max": 200
  },
  {
   "id": 168,
   "off": 1194,
   "kind": "name",
   "ja": "グレート・アトラクター",
-  "en": "",
-  "max": 130
+  "en": "Great Attractor",
+  "max": 200
  },
  {
   "id": 169,
   "off": 1206,
   "kind": "name",
   "ja": "ショックウェーブ・パルサー",
-  "en": "",
-  "max": 130
+  "en": "Shockwave Pulsar",
+  "max": 200
  },
  {
   "id": 170,
   "off": 1220,
   "kind": "name",
   "ja": "エスナ",
-  "en": "",
-  "max": 130
+  "en": "Esuna",
+  "max": 200
  },
  {
   "id": 171,
   "off": 1224,
   "kind": "name",
   "ja": "メイルシュトローム",
-  "en": "",
-  "max": 130
+  "en": "Maelstrom",
+  "max": 200
  },
  {
   "id": 172,
   "off": 1234,
   "kind": "name",
   "ja": "真空波",
-  "en": "",
-  "max": 130
+  "en": "Vacuum Wave",
+  "max": 200
  },
  {
   "id": 173,
   "off": 1241,
   "kind": "name",
   "ja": "アポカリプス",
-  "en": "",
-  "max": 130
+  "en": "Apocalypse",
+  "max": 200
  },
  {
   "id": 174,
   "off": 1248,
   "kind": "name",
   "ja": "ギガントソード",
-  "en": "",
-  "max": 130
+  "en": "Gigant Sword",
+  "max": 200
  },
  {
   "id": 175,
   "off": 1256,
   "kind": "name",
   "ja": "アルテマ",
-  "en": "",
-  "max": 130
+  "en": "Ultima",
+  "max": 200
  },
  {
   "id": 176,
   "off": 1261,
   "kind": "name",
   "ja": "ホーリー",
-  "en": "",
-  "max": 130
+  "en": "Holy",
+  "max": 200
  },
  {
   "id": 177,
   "off": 1266,
   "kind": "name",
   "ja": "クエイク",
-  "en": "",
-  "max": 130
+  "en": "Quake",
+  "max": 200
  },
  {
   "id": 178,
   "off": 1271,
   "kind": "name",
   "ja": "トルネド",
-  "en": "",
-  "max": 130
+  "en": "Tornado",
+  "max": 200
  },
  {
   "id": 179,
   "off": 1276,
   "kind": "name",
   "ja": "あ３８２",
-  "en": "",
-  "max": 130
+  "en": "A382",
+  "max": 200
  },
  {
   "id": 180,
   "off": 1281,
   "kind": "name",
   "ja": "あ３８３",
-  "en": "",
-  "max": 130
+  "en": "A383",
+  "max": 200
  }
 ]

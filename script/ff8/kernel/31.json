@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "たたかう",
-  "en": "",
+  "en": "Attack",
   "max": 63
  },
  {
@@ -12,7 +12,7 @@
   "off": 5,
   "kind": "desc",
   "ja": "装備している武器で攻撃します",
-  "en": "",
+  "en": "Attacks with the equipped weapon",
   "max": 295
  },
  {
@@ -20,7 +20,7 @@
   "off": 26,
   "kind": "name",
   "ja": "まほう",
-  "en": "",
+  "en": "Magic",
   "max": 63
  },
  {
@@ -28,7 +28,7 @@
   "off": 30,
   "kind": "desc",
   "ja": "魔法をとなえます",
-  "en": "",
+  "en": "Casts magic",
   "max": 295
  },
  {
@@ -36,7 +36,7 @@
   "off": 41,
   "kind": "name",
   "ja": "Ｇ．Ｆ．",
-  "en": "",
+  "en": "G.F.",
   "max": 63
  },
  {
@@ -44,7 +44,7 @@
   "off": 46,
   "kind": "desc",
   "ja": "ガーディアン・フォースを呼び出します",
-  "en": "",
+  "en": "Calls a Guardian Force",
   "max": 295
  },
  {
@@ -52,7 +52,7 @@
   "off": 67,
   "kind": "name",
   "ja": "アイテム",
-  "en": "",
+  "en": "Item",
   "max": 63
  },
  {
@@ -60,7 +60,7 @@
   "off": 72,
   "kind": "desc",
   "ja": "アイテムを使います",
-  "en": "",
+  "en": "Uses an item",
   "max": 295
  },
  {
@@ -68,7 +68,7 @@
   "off": 83,
   "kind": "name",
   "ja": "連続剣",
-  "en": "",
+  "en": "Flurry",
   "max": 63
  },
  {
@@ -76,7 +76,7 @@
   "off": 90,
   "kind": "desc",
   "ja": "連続剣で攻撃します",
-  "en": "",
+  "en": "Attacks with a Flurry",
   "max": 295
  },
  {
@@ -84,7 +84,7 @@
   "off": 105,
   "kind": "name",
   "ja": "ドロー",
-  "en": "",
+  "en": "Draw",
   "max": 63
  },
  {
@@ -92,7 +92,7 @@
   "off": 109,
   "kind": "desc",
   "ja": "魔法を取り出します",
-  "en": "",
+  "en": "Draws out magic",
   "max": 295
  },
  {
@@ -100,7 +100,7 @@
   "off": 123,
   "kind": "name",
   "ja": "たべる",
-  "en": "",
+  "en": "Eat",
   "max": 63
  },
  {
@@ -108,7 +108,7 @@
   "off": 127,
   "kind": "desc",
   "ja": "モンスターをたべます",
-  "en": "",
+  "en": "Eats a monster",
   "max": 295
  },
  {
@@ -116,7 +116,7 @@
   "off": 138,
   "kind": "name",
   "ja": "はなつ",
-  "en": "",
+  "en": "Unleash",
   "max": 63
  },
  {
@@ -124,7 +124,7 @@
   "off": 142,
   "kind": "desc",
   "ja": "ドローした魔法を放ちます",
-  "en": "",
+  "en": "Unleashes the drawn magic",
   "max": 295
  },
  {
@@ -132,7 +132,7 @@
   "off": 158,
   "kind": "name",
   "ja": "ストック",
-  "en": "",
+  "en": "Stock",
   "max": 63
  },
  {
@@ -140,7 +140,7 @@
   "off": 163,
   "kind": "desc",
   "ja": "ドローした魔法をストックします",
-  "en": "",
+  "en": "Stocks the drawn magic",
   "max": 295
  },
  {
@@ -148,7 +148,7 @@
   "off": 181,
   "kind": "name",
   "ja": "デュエル",
-  "en": "",
+  "en": "Duel",
   "max": 63
  },
  {
@@ -156,7 +156,7 @@
   "off": 186,
   "kind": "desc",
   "ja": "格闘で攻撃します",
-  "en": "",
+  "en": "Attacks with martial arts",
   "max": 295
  },
  {
@@ -164,7 +164,7 @@
   "off": 199,
   "kind": "name",
   "ja": "ぶんどる",
-  "en": "",
+  "en": "Plunder",
   "max": 63
  },
  {
@@ -172,7 +172,7 @@
   "off": 204,
   "kind": "desc",
   "ja": "たたかうついでに、アイテムを盗みます",
-  "en": "",
+  "en": "Steals an item while attacking",
   "max": 295
  },
  {
@@ -180,7 +180,7 @@
   "off": 224,
   "kind": "name",
   "ja": "ショット",
-  "en": "",
+  "en": "Shot",
   "max": 63
  },
  {
@@ -188,7 +188,7 @@
   "off": 229,
   "kind": "desc",
   "ja": "弾アイテムを使用して敵を攻撃します",
-  "en": "",
+  "en": "Attacks enemies using ammo items",
   "max": 295
  },
  {
@@ -196,7 +196,7 @@
   "off": 253,
   "kind": "name",
   "ja": "青魔法",
-  "en": "",
+  "en": "Blue Magic",
   "max": 63
  },
  {
@@ -204,7 +204,7 @@
   "off": 260,
   "kind": "desc",
   "ja": "モンスターの技を使います",
-  "en": "",
+  "en": "Uses monster skills",
   "max": 295
  },
  {
@@ -212,7 +212,7 @@
   "off": 275,
   "kind": "name",
   "ja": "スロット",
-  "en": "",
+  "en": "Slot",
   "max": 63
  },
  {
@@ -220,7 +220,7 @@
   "off": 280,
   "kind": "desc",
   "ja": "ランダムに選ばれる魔法で攻撃します",
-  "en": "",
+  "en": "Attacks with randomly chosen magic",
   "max": 295
  },
  {
@@ -228,7 +228,7 @@
   "off": 303,
   "kind": "name",
   "ja": "始末剣",
-  "en": "",
+  "en": "Finisher",
   "max": 63
  },
  {
@@ -236,7 +236,7 @@
   "off": 310,
   "kind": "desc",
   "ja": "剣で攻撃します",
-  "en": "",
+  "en": "Attacks with the sword",
   "max": 295
  },
  {
@@ -244,7 +244,7 @@
   "off": 321,
   "kind": "name",
   "ja": "魔導",
-  "en": "",
+  "en": "Sorcery",
   "max": 63
  },
  {
@@ -252,7 +252,7 @@
   "off": 326,
   "kind": "desc",
   "ja": "魔法で攻撃します",
-  "en": "",
+  "en": "Attacks with magic",
   "max": 295
  },
  {
@@ -260,7 +260,7 @@
   "off": 339,
   "kind": "name",
   "ja": "コンバイン",
-  "en": "",
+  "en": "Combine",
   "max": 63
  },
  {
@@ -268,7 +268,7 @@
   "off": 345,
   "kind": "desc",
   "ja": "何かを呼びます",
-  "en": "",
+  "en": "Calls something",
   "max": 295
  },
  {
@@ -276,7 +276,7 @@
   "off": 355,
   "kind": "name",
   "ja": "リミット",
-  "en": "",
+  "en": "Limit",
   "max": 63
  },
  {
@@ -284,7 +284,7 @@
   "off": 360,
   "kind": "desc",
   "ja": "リミット技で攻撃します",
-  "en": "",
+  "en": "Attacks with a limit technique",
   "max": 295
  },
  {
@@ -292,7 +292,7 @@
   "off": 375,
   "kind": "name",
   "ja": "リミット",
-  "en": "",
+  "en": "Limit",
   "max": 63
  },
  {
@@ -300,7 +300,7 @@
   "off": 380,
   "kind": "desc",
   "ja": "リミット技で攻撃します",
-  "en": "",
+  "en": "Attacks with a limit technique",
   "max": 295
  },
  {
@@ -308,7 +308,7 @@
   "off": 395,
   "kind": "name",
   "ja": "リミット",
-  "en": "",
+  "en": "Limit",
   "max": 63
  },
  {
@@ -316,7 +316,7 @@
   "off": 400,
   "kind": "desc",
   "ja": "リミット技で攻撃します",
-  "en": "",
+  "en": "Attacks with a limit technique",
   "max": 295
  },
  {
@@ -324,7 +324,7 @@
   "off": 415,
   "kind": "name",
   "ja": "ぼうぎょ",
-  "en": "",
+  "en": "Defend",
   "max": 63
  },
  {
@@ -332,7 +332,7 @@
   "off": 420,
   "kind": "desc",
   "ja": "次にコマンドを入れるまでダメージを減らします",
-  "en": "",
+  "en": "Reduces damage until the next command is given",
   "max": 295
  },
  {
@@ -340,7 +340,7 @@
   "off": 446,
   "kind": "name",
   "ja": "とつげき",
-  "en": "",
+  "en": "Charge",
   "max": 63
  },
  {
@@ -348,7 +348,7 @@
   "off": 451,
   "kind": "desc",
   "ja": "味方全体を必ずヘイスト、バーサク、プロテス状態にします",
-  "en": "",
+  "en": "Puts all allies in Haste, Berserk and Protect",
   "max": 295
  },
  {
@@ -356,7 +356,7 @@
   "off": 486,
   "kind": "name",
   "ja": "ちりょう",
-  "en": "",
+  "en": "Treat",
   "max": 63
  },
  {
@@ -364,7 +364,7 @@
   "off": 491,
   "kind": "desc",
   "ja": "ステータス異常を治します",
-  "en": "",
+  "en": "Cures status ailments",
   "max": 295
  },
  {
@@ -372,7 +372,7 @@
   "off": 507,
   "kind": "name",
   "ja": "かいふく",
-  "en": "",
+  "en": "Recover",
   "max": 63
  },
  {
@@ -380,7 +380,7 @@
   "off": 512,
   "kind": "desc",
   "ja": "ＨＰを回復します",
-  "en": "",
+  "en": "Restores HP",
   "max": 295
  },
  {
@@ -388,7 +388,7 @@
   "off": 523,
   "kind": "name",
   "ja": "そせい",
-  "en": "",
+  "en": "Revive",
   "max": 63
  },
  {
@@ -396,7 +396,7 @@
   "off": 527,
   "kind": "desc",
   "ja": "戦闘不能を回復します",
-  "en": "",
+  "en": "Cures KO",
   "max": 295
  },
  {
@@ -404,7 +404,7 @@
   "off": 544,
   "kind": "name",
   "ja": "あんこく",
-  "en": "",
+  "en": "Darkness",
   "max": 63
  },
  {
@@ -412,7 +412,7 @@
   "off": 549,
   "kind": "desc",
   "ja": "ＨＰを消費して攻撃します",
-  "en": "",
+  "en": "Attacks by consuming HP",
   "max": 295
  },
  {
@@ -420,7 +420,7 @@
   "off": 566,
   "kind": "name",
   "ja": "カード",
-  "en": "",
+  "en": "Card",
   "max": 63
  },
  {
@@ -428,7 +428,7 @@
   "off": 570,
   "kind": "desc",
   "ja": "モンスターをカードにします",
-  "en": "",
+  "en": "Turns a monster into a card",
   "max": 295
  },
  {
@@ -436,7 +436,7 @@
   "off": 584,
   "kind": "name",
   "ja": "しのせんこく",
-  "en": "",
+  "en": "Doom",
   "max": 63
  },
  {
@@ -444,7 +444,7 @@
   "off": 591,
   "kind": "desc",
   "ja": "敵単体を死の宣告状態にします",
-  "en": "",
+  "en": "Puts one enemy under Doom",
   "max": 295
  },
  {
@@ -452,7 +452,7 @@
   "off": 614,
   "kind": "name",
   "ja": "じばく",
-  "en": "",
+  "en": "Self-Blast",
   "max": 63
  },
  {
@@ -460,7 +460,7 @@
   "off": 618,
   "kind": "desc",
   "ja": "敵単体にダメージを与えますが、戦闘からいなくなります",
-  "en": "",
+  "en": "Damages one enemy, but leaves the battle",
   "max": 295
  },
  {
@@ -468,7 +468,7 @@
   "off": 651,
   "kind": "name",
   "ja": "すいとる",
-  "en": "",
+  "en": "Absorb",
   "max": 63
  },
  {
@@ -476,7 +476,7 @@
   "off": 656,
   "kind": "desc",
   "ja": "ＨＰをすいとります",
-  "en": "",
+  "en": "Absorbs HP",
   "max": 295
  },
  {
@@ -484,7 +484,7 @@
   "off": 666,
   "kind": "name",
   "ja": "レベルダウン",
-  "en": "",
+  "en": "Lv Down",
   "max": 63
  },
  {
@@ -492,7 +492,7 @@
   "off": 673,
   "kind": "desc",
   "ja": "モンスターのレベルを下げます",
-  "en": "",
+  "en": "Lowers a monster's level",
   "max": 295
  },
  {
@@ -500,7 +500,7 @@
   "off": 689,
   "kind": "name",
   "ja": "レベルアップ",
-  "en": "",
+  "en": "Lv Up",
   "max": 63
  },
  {
@@ -508,7 +508,7 @@
   "off": 696,
   "kind": "desc",
   "ja": "モンスターのレベルを上げます",
-  "en": "",
+  "en": "Raises a monster's level",
   "max": 295
  },
  {
@@ -516,7 +516,7 @@
   "off": 712,
   "kind": "name",
   "ja": "シングル",
-  "en": "",
+  "en": "Single",
   "max": 63
  },
  {
@@ -524,7 +524,7 @@
   "off": 717,
   "kind": "desc",
   "ja": "１回えらべます",
-  "en": "",
+  "en": "Can choose once",
   "max": 295
  },
  {
@@ -532,7 +532,7 @@
   "off": 726,
   "kind": "name",
   "ja": "ダブル",
-  "en": "",
+  "en": "Double",
   "max": 63
  },
  {
@@ -540,7 +540,7 @@
   "off": 730,
   "kind": "desc",
   "ja": "２回えらべます",
-  "en": "",
+  "en": "Can choose twice",
   "max": 295
  },
  {
@@ -548,7 +548,7 @@
   "off": 739,
   "kind": "name",
   "ja": "トリプル",
-  "en": "",
+  "en": "Triple",
   "max": 63
  },
  {
@@ -556,7 +556,7 @@
   "off": 744,
   "kind": "desc",
   "ja": "３回えらべます",
-  "en": "",
+  "en": "Can choose 3 times",
   "max": 295
  },
  {
@@ -564,7 +564,7 @@
   "off": 753,
   "kind": "name",
   "ja": "コモーグリ",
-  "en": "",
+  "en": "Moglet",
   "max": 63
  },
  {
@@ -572,7 +572,7 @@
   "off": 759,
   "kind": "desc",
   "ja": "コモーグリを呼びます",
-  "en": "",
+  "en": "Calls Moglet",
   "max": 295
  }
 ]

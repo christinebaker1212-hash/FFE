@@ -23,6 +23,9 @@ for d, e, desc in [(0, 8, 1), (1, 60, 1), (2, 132, 1), (3, 20, 0), (4, 12, 0), (
     if desc: POINTERS.append((d, e, 2, 'desc', t))
 POINTERS.append((30, 2, 0, 'msg', 55))
 
+# attack names shown in the battle banner, a window sized to its text (not a menu column)
+BANNER, BANNER_W = {33, 34, 40, 53}, 200
+
 def sections(k):
     n = struct.unpack_from('<I', k, 0)[0]
     offs = list(struct.unpack_from('<%dI' % n, k, 4)) + [len(k)]
@@ -61,6 +64,7 @@ def extract(bin_path):
         for kind in set(r['kind'] for r in rows):
             ws = [max(tr.line_w(l, jw, 13) for l in r['ja'].split('\n')) for r in rows if r['kind'] == kind]
             mx = max(ws) if kind == 'name' else max(ws + [tr.MAXW])
+            if kind == 'name' and t in BANNER: mx = max(ws + [BANNER_W])
             for r in rows:
                 if r['kind'] == kind: r['max'] = mx
         path = os.path.join(OUT, '%02d.json' % t)

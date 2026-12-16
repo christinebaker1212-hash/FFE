@@ -20,7 +20,7 @@
   "off": 19,
   "kind": "name",
   "ja": "超振動",
-  "en": "",
+  "en": "Hyper Vibration",
   "max": 122
  },
  {
@@ -68,7 +68,7 @@
   "off": 88,
   "kind": "name",
   "ja": "デジョネーター",
-  "en": "",
+  "en": "Degenerator",
   "max": 122
  },
  {
@@ -84,7 +84,7 @@
   "off": 106,
   "kind": "name",
   "ja": "アクアブレス",
-  "en": "",
+  "en": "Aqua Breath",
   "max": 122
  },
  {
@@ -100,7 +100,7 @@
   "off": 132,
   "kind": "name",
   "ja": "マイクロミサイル",
-  "en": "",
+  "en": "Micro Missile",
   "max": 122
  },
  {
@@ -116,7 +116,7 @@
   "off": 153,
   "kind": "name",
   "ja": "溶解液",
-  "en": "",
+  "en": "Melting Fluid",
   "max": 122
  },
  {
@@ -132,7 +132,7 @@
   "off": 177,
   "kind": "name",
   "ja": "ガトリング砲",
-  "en": "",
+  "en": "Gatling Gun",
   "max": 122
  },
  {
@@ -180,7 +180,7 @@
   "off": 248,
   "kind": "name",
   "ja": "ホワイトウインド",
-  "en": "",
+  "en": "White Wind",
   "max": 122
  },
  {
@@ -196,7 +196,7 @@
   "off": 273,
   "kind": "name",
   "ja": "ホーミングレーザー",
-  "en": "",
+  "en": "Homing Laser",
   "max": 122
  },
  {
@@ -212,7 +212,7 @@
   "off": 295,
   "kind": "name",
   "ja": "マイティガード",
-  "en": "",
+  "en": "Mighty Guard",
   "max": 122
  },
  {
@@ -228,7 +228,7 @@
   "off": 321,
   "kind": "name",
   "ja": "レイ・ボム",
-  "en": "",
+  "en": "Ray-Bomb",
   "max": 122
  },
  {
@@ -252,7 +252,7 @@
   "off": 352,
   "kind": "desc",
   "ja": "敵全体に大ダメージ",
-  "en": "",
+  "en": "Big damage to all enemies",
   "max": 288
  }
 ]
