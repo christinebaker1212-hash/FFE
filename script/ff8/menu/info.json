@@ -542,7 +542,7 @@
  {
   "id": 90,
   "ja": "バトルシステム／ゼルの特殊技",
-  "en": "",
+  "en": "Battle System / Zell's Special Move",
   "max": 288
  },
  {
@@ -728,7 +728,7 @@
  {
   "id": 121,
   "ja": "{0B:20:5E}{0C:60}\n{0B:20:5F}{0C:61}\n{0B:20:60}{0C:62}\n{0B:20:61}{0C:63}\n{0B:20:62}{0C:64}\n{0B:20:63}{0C:65}\n{0B:20:64}{0C:66}\n{0B:20:65}{0C:67}\n",
-  "en": "",
+  "en": "{0B:20:5E}{0C:60}\n{0B:20:5F}{0C:61}\n{0B:20:60}{0C:62}\n{0B:20:61}{0C:63}\n{0B:20:62}{0C:64}\n{0B:20:63}{0C:65}\n{0B:20:64}{0C:66}\n{0B:20:65}{0C:67}\n",
   "max": 340
  },
  {
@@ -740,13 +740,13 @@
  {
   "id": 123,
   "ja": "{0B:20:66}{0C:68}\n{0B:20:68}{0C:69}\n{0B:20:67}{0C:6A}\n{0A:94}{0B:20:69}{0C:6B}\n{0A:3F}{0A:95}{0B:20:6A}{0C:6C}\n{0A:3F}{0A:96}{0B:20:6B}{0C:6D}\n{0A:3F}{0A:97}{0B:20:6C}{0C:6E}\n{0A:3F}{0A:98}{0B:20:6D}{0C:6F}\n{0A:3F}",
-  "en": "",
+  "en": "{0B:20:66}{0C:68}\n{0B:20:68}{0C:69}\n{0B:20:67}{0C:6A}\n{0A:94}{0B:20:69}{0C:6B}\n{0A:3F}{0A:95}{0B:20:6A}{0C:6C}\n{0A:3F}{0A:96}{0B:20:6B}{0C:6D}\n{0A:3F}{0A:97}{0B:20:6C}{0C:6E}\n{0A:3F}{0A:98}{0B:20:6D}{0C:6F}\n{0A:3F}",
   "max": 340
  },
  {
   "id": 124,
   "ja": "{0C:60}",
-  "en": "",
+  "en": "{0C:60}",
   "max": 288
  },
  {
@@ -758,7 +758,7 @@
  {
   "id": 126,
   "ja": "{0C:61}",
-  "en": "",
+  "en": "{0C:61}",
   "max": 288
  },
  {
@@ -770,7 +770,7 @@
  {
   "id": 128,
   "ja": "{0C:62}",
-  "en": "",
+  "en": "{0C:62}",
   "max": 288
  },
  {
@@ -782,7 +782,7 @@
  {
   "id": 130,
   "ja": "{0C:63}",
-  "en": "",
+  "en": "{0C:63}",
   "max": 288
  },
  {
@@ -794,7 +794,7 @@
  {
   "id": 132,
   "ja": "{0C:64}",
-  "en": "",
+  "en": "{0C:64}",
   "max": 288
  },
  {
@@ -806,7 +806,7 @@
  {
   "id": 134,
   "ja": "{0C:65}",
-  "en": "",
+  "en": "{0C:65}",
   "max": 288
  },
  {
@@ -818,7 +818,7 @@
  {
   "id": 136,
   "ja": "{0C:66}",
-  "en": "",
+  "en": "{0C:66}",
   "max": 288
  },
  {
@@ -830,7 +830,7 @@
  {
   "id": 138,
   "ja": "{0C:67}",
-  "en": "",
+  "en": "{0C:67}",
   "max": 288
  },
  {
@@ -842,7 +842,7 @@
  {
   "id": 140,
   "ja": "{0C:68}",
-  "en": "",
+  "en": "{0C:68}",
   "max": 288
  },
  {
@@ -854,7 +854,7 @@
  {
   "id": 142,
   "ja": "{0C:6A}",
-  "en": "",
+  "en": "{0C:6A}",
   "max": 288
  },
  {
@@ -866,7 +866,7 @@
  {
   "id": 144,
   "ja": "{0C:69}",
-  "en": "",
+  "en": "{0C:69}",
   "max": 288
  },
  {
@@ -878,7 +878,7 @@
  {
   "id": 146,
   "ja": "{0C:6B}",
-  "en": "",
+  "en": "{0C:6B}",
   "max": 288
  },
  {
@@ -890,7 +890,7 @@
  {
   "id": 148,
   "ja": "{0C:6C}",
-  "en": "",
+  "en": "{0C:6C}",
   "max": 288
  },
  {
@@ -902,7 +902,7 @@
  {
   "id": 150,
   "ja": "{0C:6D}",
-  "en": "",
+  "en": "{0C:6D}",
   "max": 288
  },
  {
@@ -914,7 +914,7 @@
  {
   "id": 152,
   "ja": "{0C:6E}",
-  "en": "",
+  "en": "{0C:6E}",
   "max": 288
  },
  {
@@ -926,7 +926,7 @@
  {
   "id": 154,
   "ja": "{0C:6F}",
-  "en": "",
+  "en": "{0C:6F}",
   "max": 288
  },
  {
@@ -1358,7 +1358,7 @@
  {
   "id": 226,
   "ja": "すいとる",
-  "en": "",
+  "en": "Absorb",
   "max": 288
  },
  {
@@ -1370,7 +1370,7 @@
  {
   "id": 228,
   "ja": "そせい",
-  "en": "",
+  "en": "Revive",
   "max": 288
  },
  {
@@ -1382,7 +1382,7 @@
  {
   "id": 230,
   "ja": "レベルダウン",
-  "en": "",
+  "en": "Lv Down",
   "max": 288
  },
  {
@@ -1394,7 +1394,7 @@
  {
   "id": 232,
   "ja": "レベルアップ",
-  "en": "",
+  "en": "Lv Up",
   "max": 288
  },
  {
@@ -1406,7 +1406,7 @@
  {
   "id": 234,
   "ja": "じばく",
-  "en": "",
+  "en": "Self-Blast",
   "max": 288
  },
  {
@@ -1418,7 +1418,7 @@
  {
   "id": 236,
   "ja": "たべる",
-  "en": "",
+  "en": "Eat",
   "max": 288
  },
  {
@@ -1430,7 +1430,7 @@
  {
   "id": 238,
   "ja": "コモーグリ",
-  "en": "",
+  "en": "Moglet",
   "max": 288
  },
  {
@@ -2162,7 +2162,7 @@
  {
   "id": 360,
   "ja": "時空魔法精製",
-  "en": "",
+  "en": "Time Refine",
   "max": 288
  },
  {
@@ -2198,7 +2198,7 @@
  {
   "id": 366,
   "ja": "ＳＴ魔法精製",
-  "en": "",
+  "en": "ST Refine",
   "max": 288
  },
  {
@@ -2246,7 +2246,7 @@
  {
   "id": 374,
   "ja": "サポート魔法精製",
-  "en": "",
+  "en": "Support Refine",
   "max": 288
  },
  {
@@ -2294,7 +2294,7 @@
  {
   "id": 382,
   "ja": "禁断魔法精製",
-  "en": "",
+  "en": "Forbid Refine",
   "max": 288
  },
  {
@@ -2306,7 +2306,7 @@
  {
   "id": 384,
   "ja": "禁断魔法精製",
-  "en": "",
+  "en": "Forbid Refine",
   "max": 288
  },
  {
@@ -2318,7 +2318,7 @@
  {
   "id": 386,
   "ja": "回復薬精製",
-  "en": "",
+  "en": "Med Refine",
   "max": 288
  },
  {
@@ -2354,7 +2354,7 @@
  {
   "id": 392,
   "ja": "ＳＴ薬精製",
-  "en": "",
+  "en": "ST Med Refine",
   "max": 288
  },
  {
@@ -2390,7 +2390,7 @@
  {
   "id": 398,
   "ja": "弾薬精製",
-  "en": "",
+  "en": "Ammo Refine",
   "max": 288
  },
  {
@@ -2426,7 +2426,7 @@
  {
   "id": 404,
   "ja": "道具精製",
-  "en": "",
+  "en": "Tool Refine",
   "max": 288
  },
  {
@@ -2486,7 +2486,7 @@
  {
   "id": 414,
   "ja": "禁断薬精製",
-  "en": "",
+  "en": "Forbid Med RF",
   "max": 288
  },
  {
@@ -2534,7 +2534,7 @@
  {
   "id": 422,
   "ja": "ＧＦ回復薬精製",
-  "en": "",
+  "en": "GF Med Refine",
   "max": 288
  },
  {
@@ -2570,7 +2570,7 @@
  {
   "id": 428,
   "ja": "ＧＦ能力薬精製",
-  "en": "",
+  "en": "GF Abl Refine",
   "max": 288
  },
  {
@@ -2642,7 +2642,7 @@
  {
   "id": 440,
   "ja": "中クラス魔法精製",
-  "en": "",
+  "en": "Mid-Mag Refine",
   "max": 288
  },
  {
@@ -2654,7 +2654,7 @@
  {
   "id": 442,
   "ja": "中クラス魔法精製",
-  "en": "",
+  "en": "Mid-Mag Refine",
   "max": 288
  },
  {
@@ -2666,7 +2666,7 @@
  {
   "id": 444,
   "ja": "上クラス魔法精製",
-  "en": "",
+  "en": "High-Mag Refine",
   "max": 288
  },
  {
@@ -2678,7 +2678,7 @@
  {
   "id": 446,
   "ja": "上クラス魔法精製",
-  "en": "",
+  "en": "High-Mag Refine",
   "max": 288
  },
  {
@@ -2690,7 +2690,7 @@
  {
   "id": 448,
   "ja": "薬レベルアップ",
-  "en": "",
+  "en": "Med Level Up",
   "max": 288
  },
  {
@@ -2726,7 +2726,7 @@
  {
   "id": 454,
   "ja": "カード変化",
-  "en": "",
+  "en": "Card Change",
   "max": 288
  },
  {
@@ -4376,7 +4376,7 @@
  {
   "id": 729,
   "ja": "海洋生物および海てい探査のための移動式人工島。\n各地への移動をくり返した後\nある地点を最後に消息を断つ。\n元探査員の生存は確認されたため\n意図的な封鎖と思われる。\n\n３０１５　通常の海中探査中、強い力場を発見\n４１４１　この地を「大海のよどみ」と名づける\n４２４２　「大海のよどみ」の封鎖を決定\n",
-  "en": "A mobile man-made island for exploring the seas.\nAfter moving from place to place again and again,\nit vanished without a trace at a certain point.\nFormer researchers have been confirmed alive,\nso it's believed to have been sealed off on purpose.\n\n3015  Strong force field found on routine sea survey\n4141  This site named \"Still Deep Sea\"\n4242  Decision made to seal off \"Still Deep Sea\"\n",
+  "en": "A mobile island built for sea life and seabed research.\nAfter moving from place to place again and again,\nit vanished without a trace at a certain point.\nFormer researchers have been confirmed alive,\nso it's believed to have been sealed off on purpose.\n\n3015  Strong force field found on routine sea survey\n4141  This site named \"Still Deep Sea\"\n4242  Decision made to seal off \"Still Deep Sea\"\n",
   "max": 340
  },
  {
@@ -4394,121 +4394,121 @@
  {
   "id": 732,
   "ja": "どの用語を調べますか　　　　　　　　　　１／３",
-  "en": "",
+  "en": "Which term do you want to look up?  1/3",
   "max": 288
  },
  {
   "id": 733,
   "ja": "{0B:22:91}ドローポイント\n{0A:54}{0B:22:92}時間圧縮\n{0A:3F}{0B:22:93}ガーデン\n{0B:22:94}ＳｅｅＤ（１）\n{0B:22:95}ＳｅｅＤ（２）\n{0B:22:96}ＳｅｅＤ（３）\n{0B:22:97}ＳｅｅＤランク\n{0B:22:98}ＳｅｅＤ筆記試験\n{0A:55}{0B:22:99}ガーデンの真実\n{0A:3F}{0A:56}{0B:22:9A}電波しょうがい（１）\n{0A:3F}",
-  "en": "",
+  "en": "{0B:22:91}Draw Points\n{0A:54}{0B:22:92}Time Compression\n{0A:3F}{0B:22:93}Garden\n{0B:22:94}SeeD (1)\n{0B:22:95}SeeD (2)\n{0B:22:96}SeeD (3)\n{0B:22:97}SeeD Rank\n{0B:22:98}SeeD Written Test\n{0A:55}{0B:22:99}The Truth of Garden\n{0A:3F}{0A:56}{0B:22:9A}Radio Interference (1)\n{0A:3F}",
   "max": 340
  },
  {
   "id": 734,
   "ja": "どの用語を調べますか　　　　　　　　　　２／３",
-  "en": "",
+  "en": "Which term do you want to look up?  2/3",
   "max": 288
  },
  {
   "id": 735,
   "ja": "{0A:57}{0B:22:9B}電波しょうがい（２）\n{0A:3F}{0A:58}{0B:22:9C}月のなみだ\n{0A:3F}{0B:22:9D}モンスター\n{0A:59}{0B:22:9E}セントラぶんめい\n{0A:3F}{0A:5A}{0B:22:9F}オダイン・グッズ\n{0A:3F}{0A:5B}{0B:23:20}魔女\n{0A:3F}{0A:5C}{0B:23:21}魔女の力と器\n{0A:3F}{0A:7A}{0B:23:22}魔女の力のけいしょう\n{0A:3F}{0A:5D}{0B:23:23}大石柱\n{0A:3F}{0A:5E}{0B:23:24}ルナティック・パンドラ\n{0A:3F}",
-  "en": "",
+  "en": "{0A:57}{0B:22:9B}Radio Interference (2)\n{0A:3F}{0A:58}{0B:22:9C}Lunar Tears\n{0A:3F}{0B:22:9D}Monsters\n{0A:59}{0B:22:9E}Centra Civilization\n{0A:3F}{0A:5A}{0B:22:9F}Odine Goods\n{0A:3F}{0A:5B}{0B:23:20}Witches\n{0A:3F}{0A:5C}{0B:23:21}The Witch's Power and Vessel\n{0A:3F}{0A:7A}{0B:23:22}Inheriting the Witch's Power\n{0A:3F}{0A:5D}{0B:23:23}Great Stone Pillar\n{0A:3F}{0A:5E}{0B:23:24}Lunatic Pandora\n{0A:3F}",
   "max": 340
  },
  {
   "id": 736,
   "ja": "どの用語を調べますか　　　　　　　　　　３／３",
-  "en": "",
+  "en": "Which term do you want to look up?  3/3",
   "max": 288
  },
  {
   "id": 737,
   "ja": "{0A:5F}{0B:23:25}ティアーズ・ポイント\n{0A:3F}{0A:60}{0B:23:26}アデル・セメタリー{0A:3F}\n{0A:61}{0B:23:27}飛空艇ラグナロク{0A:3F}\n{0A:62}{0B:23:28}ＭＤ層{0A:3F}\n{0A:63}{0B:23:29}セントラ・シェルター{0A:3F}\n{0A:64}{0B:23:2A}ティンバー・マニアックス{0A:3F}\n{0A:65}{0B:23:2B}アイズ・オン・ミー{0A:3F}\n",
-  "en": "",
+  "en": "{0A:5F}{0B:23:25}Tears' Point\n{0A:3F}{0A:60}{0B:23:26}Adel Cemetery{0A:3F}\n{0A:61}{0B:23:27}Airship Ragnarok{0A:3F}\n{0A:62}{0B:23:28}MD Level{0A:3F}\n{0A:63}{0B:23:29}Centra Shelter{0A:3F}\n{0A:64}{0B:23:2A}Timber Maniacs{0A:3F}\n{0A:65}{0B:23:2B}Eyes On Me{0A:3F}\n",
   "max": 340
  },
  {
   "id": 738,
   "ja": "ドローポイント",
-  "en": "",
+  "en": "Draw Points",
   "max": 288
  },
  {
   "id": 739,
   "ja": "フィールドやワールドマップにはドローポイントがあり、\nそこを調べることで魔法を取り出すことができます。\nなお、ワールドマップのドローポイントは、\n完全に隠れていて見えません。\n怪しいと思ったところは調べてみましょう。\n",
-  "en": "",
+  "en": "There are draw points on the field and world map,\nand by checking them, you can draw out magic.\nNote that draw points on the world map\nare completely hidden from view.\nCheck any place that looks suspicious.\n",
   "max": 340
  },
  {
   "id": 740,
   "ja": "時間圧縮",
-  "en": "",
+  "en": "Time Compression",
   "max": 288
  },
  {
   "id": 741,
   "ja": "なぞ。\nどのようなじょうたいになるか不明。\nあらゆる「いま」が圧縮されてしまうとかんがえられる。\nすべての時代の魔女の力があわさって\n魔女はとてつもない力をえることがよそうされる。\nそれにたいして、ふつうの人間がどうなるのかは\nわからない。\n",
-  "en": "",
+  "en": "A mystery.\nWhat state it would bring about is unknown.\nEvery \"now\" is thought to be compressed together.\nWith the witch powers of every era combined,\nthe witch is expected to gain unimaginable power.\nWhat would become of ordinary people in the face of it\nis unknown.\n",
   "max": 340
  },
  {
   "id": 742,
   "ja": "ガーデン",
-  "en": "",
+  "en": "Garden",
   "max": 288
  },
  {
   "id": 743,
   "ja": "バラム・ガーデンの設立は１２ねん前。\nその後、ガルバディアガーデン、トラビアガーデンが\n相次いで設立された。\n各ガーデンにはマスターと呼ばれる\nかんり者と教育面の指導者である学園長がいる。\nガーデンの理念を最初にとなえたのは\nバラム・ガーデンのシド学園長である。\n",
-  "en": "",
+  "en": "Balamb Garden was founded 12 years ago.\nAfter it, Galbadia Garden and Trabia Garden\nwere founded one after the other.\nEach Garden has a manager called the Master,\nand a Headmaster who leads in education.\nThe first to put forward the ideals of Garden\nwas Headmaster Cid of Balamb Garden.\n",
   "max": 340
  },
  {
   "id": 744,
   "ja": "ＳｅｅＤ（１）",
-  "en": "",
+  "en": "SeeD (1)",
   "max": 288
  },
  {
   "id": 745,
   "ja": "バラム・ガーデンに所属する特殊部隊。\n１５さい以上の学生であれば試験に参加できる。\n筆記試験、実地試験に合格した者が\nＳｅｅＤになることができる。\nＳｅｅＤにはランクに応じて\nガーデンから給料が振り込まれる。\nバラム・ガーデン内でのＳｅｅＤの立場は\n他の学生となんら変わらない。\n",
-  "en": "",
+  "en": "A special force belonging to Balamb Garden.\nAny student aged 15 or over can take the exam.\nThose who pass the written test and field exam\ncan become SeeD.\nSeeD are paid a salary by Garden\naccording to their rank.\nWithin Balamb Garden, a SeeD's standing is\nno different from any other student's.\n",
   "max": 340
  },
  {
   "id": 746,
   "ja": "ＳｅｅＤ（２）",
-  "en": "",
+  "en": "SeeD (2)",
   "max": 288
  },
  {
   "id": 747,
   "ja": "ＳｅｅＤは各国や民間グループ、時には個人の\nオーダーにより世界各地でミッションを行う。\nミッションは戦闘支援や要人のボディーガードなど\n少数精鋭による秘密行動を得意とする。\n秘密を要するミッション、少数精鋭部隊を\n必要とする作戦にやとわれることが多い。\nＳｅｅＤのはけんによる収入は\nバラム・ガーデンにとって\n欠かせないものとなっている。\n",
-  "en": "",
+  "en": "SeeD carry out missions all over the world at the\norders of nations, private groups, at times individuals.\nMissions include combat support and VIP bodyguarding;\nthey excel at covert action by a small elite.\nThey're often hired for missions needing secrecy, and\nfor operations that call for a small elite unit.\nThe income from dispatching SeeD\nhas become essential to\nBalamb Garden.\n",
   "max": 340
  },
  {
   "id": 748,
   "ja": "ＳｅｅＤ（３）",
-  "en": "",
+  "en": "SeeD (3)",
   "max": 288
  },
  {
   "id": 749,
   "ja": "ＳｅｅＤの戦闘方法の特長は高度に\n訓練された「ぎじ魔法」の使用にある。\nバラム・ガーデンでは「ぎじ魔法」と\nＧ．Ｆ．のくみ合わせに関する研究が進んでおり\n他の国々の兵士やガーデンの学生が身につける\n「ぎじ魔法」を使った戦闘より\nはるかに高いレベルをほこる。\n",
-  "en": "",
+  "en": "The hallmark of SeeD's way of fighting is their use of\nhighly trained \"pseudo-magic.\"\nAt Balamb Garden, research on pairing \"pseudo-magic\"\nwith G.F. is well advanced,\nand they boast a far higher level than the combat\nusing \"pseudo-magic\" learned by soldiers of other\nnations or students of other Gardens.\n",
   "max": 340
  },
  {
   "id": 750,
   "ja": "ＳｅｅＤランク",
-  "en": "",
+  "en": "SeeD Rank",
   "max": 288
  },
  {
   "id": 751,
   "ja": "ＳｅｅＤとしてどれくらいの実力が\nあるのかを表したもの。\nレベルが高いほどもらえる給料も高くなる。\n",
-  "en": "",
+  "en": "Shows how much ability one has\nas a SeeD.\nThe higher the level, the higher the salary.\n",
   "max": 340
  },
  {
@@ -4520,331 +4520,331 @@
  {
   "id": 753,
   "ja": "ＳｅｅＤとして、どれくらいのちしきを\n身につけているかを試す試験。\nＳｅｅＤになってからは、チュートリアルの\nＴＥＳＴで受けることができる。\n１０問からなるテストで、レベル３０まである。\n各レベルの試験を全問正解すると\nＳｅｅＤランクがアップする。\nただし、{03:30}のレベルと同じレベルまでしか\n試験は受けられない。\n",
-  "en": "",
+  "en": "A test of how much knowledge one\nhas acquired as a SeeD.\nAfter becoming SeeD, you can take it from\nTEST in the Tutorial.\nEach test has 10 questions, with levels up to 30.\nAnswer every question of a level correctly,\nand your SeeD rank goes up.\nHowever, you can only take tests up to\nthe same level as {03:30}.\n",
   "max": 340
  },
  {
   "id": 754,
   "ja": "ガーデンの真実",
-  "en": "",
+  "en": "The Truth of Garden",
   "max": 288
  },
  {
   "id": 755,
   "ja": "魔女イデアと、学園長シドによって集められた\nみよりのない子供たちの庭。\n来るべき時のために、未来への種が育つようにとの\nねがいを込めてつくられた庭。\n",
-  "en": "",
+  "en": "A garden of orphaned children gathered by\nWitch Edea and Headmaster Cid.\nA garden made in the hope that seeds for the future\nwould grow there, for the time that was to come.\n",
   "max": 340
  },
  {
   "id": 756,
   "ja": "電波しょうがい（１）",
-  "en": "",
+  "en": "Radio Interference (1)",
   "max": 288
  },
  {
   "id": 757,
   "ja": "１７ねん前の「エスタの沈黙」からの現象。\nあらゆるしゅう波数帯に流されるノイズのせいで\n電波通信は実用にてきさないものとなってしまった。\nじっさいはみじかい時間であれば電波通信も\nかのうであるが、ほかの通信方法が\nはったつしたために、ほとんどの電波通信せつびが\nはいき、または、へいさされてしまった。\nげんいんは、月に関係があるとかんがえられているが\nくわしいことは不明である。\n",
-  "en": "",
+  "en": "A phenomenon since the \"Silence of Esta\" 17 years ago.\nNoise flooding every frequency band has made\nradio communication unfit for practical use.\nIn fact, radio communication is possible for short\nperiods, but as other means of communication\ndeveloped, nearly all radio facilities were\nscrapped or shut down.\nThe cause is thought to be linked to the moon,\nbut the details are unknown.\n",
   "max": 340
  },
  {
   "id": 758,
   "ja": "電波しょうがい（２）",
-  "en": "",
+  "en": "Radio Interference (2)",
   "max": 288
  },
  {
   "id": 759,
   "ja": "各国は電波にたよらないさまざまな\n通信方法に対応して現在にいたっている。\n多くは地下にはりめぐらされた\nＨ・Ｄケーブルを使ったデータ通信を\nさいようしている。\nしかし、このケーブルは各地の\n戦闘やモンスターの行動によって\n断たれていることが多く、世界は情報的に\nへだてられている。\n",
-  "en": "",
+  "en": "Every nation has adapted to various means of\ncommunication that don't rely on radio.\nMost have adopted data communication over\nH.D. cables laid out\nunderground.\nThese cables, though, are often cut\nby fighting in various places or by monsters,\nand so the world is cut off\nin terms of information.\n",
   "max": 340
  },
  {
   "id": 760,
   "ja": "月のなみだ",
-  "en": "",
+  "en": "Lunar Tears",
   "max": 288
  },
  {
   "id": 761,
   "ja": "月からのモンスター降下現象。\nかつてセントラの街々を壊滅させた。\n月のモンスターの数がほうわ状態になると\n発生するとされている。\n地上サイドにも「月のなみだ」をひきおこす\n物質があるとかんがえられている。\nれきし上いくたびか発生しており\n今後も発生することがよそうされている。\n",
-  "en": "",
+  "en": "A phenomenon of monsters descending from the moon.\nIt once destroyed the towns of Centra.\nIt's said to occur when the number of monsters\non the moon reaches saturation.\nSomething on the ground is also thought to\ntrigger the \"Lunar Tears.\"\nIt has occurred several times in history,\nand is expected to occur again in the future.\n",
   "max": 340
  },
  {
   "id": 762,
   "ja": "モンスター",
-  "en": "",
+  "en": "Monsters",
   "max": 288
  },
  {
   "id": 763,
   "ja": "月で発生する生物。一定期間おきにこの地上に降ってくる。\nモンスターが月から落ちてくる現象は\n「月のなみだ」と呼ばれている。\n現在地上に生息するモンスターはセントラ大陸を襲った\n「月のなみだ」でやってきたものが、はんしょくした\nものとかんがえられている。\nまた「月のなみだ」の影響で\nモンスター化した動物も多い。\n",
-  "en": "",
+  "en": "Beings born on the moon, falling here at set intervals.\nThe phenomenon of monsters falling from the moon\nis called the \"Lunar Tears.\"\nThe monsters living on the land now are thought to be\nthe offspring of those that came in the \"Lunar Tears\"\nthat struck the Centra continent.\nAlso, many animals turned into monsters\nunder the influence of the \"Lunar Tears.\"\n",
   "max": 340
  },
  {
   "id": 764,
   "ja": "セントラぶんめい",
-  "en": "",
+  "en": "Centra Civilization",
   "max": 288
  },
  {
   "id": 765,
   "ja": "やく４０００ねん前にセントラにおこったぶんめい。\nこのセントラの人々がそれぞれの大陸に移住して\nにしの神聖ドールていこくとひがしのエスタを建国した。\n神聖ドールていこくがれきしを通じて\n分れつ統合をくり返し現在の世界じょうせいを作り出した。\n",
-  "en": "",
+  "en": "A civilization born in Centra about 4000 years ago.\nIts people moved to each of the continents and founded\nthe Holy Dollet Empire in the west and Esta in the east.\nOver its history, the Holy Dollet Empire split and united\ntime and again, shaping the world situation of today.\n",
   "max": 340
  },
  {
   "id": 766,
   "ja": "オダイン・グッズ",
-  "en": "",
+  "en": "Odine Goods",
   "max": 288
  },
  {
   "id": 767,
   "ja": "魔女の魔力をおさえるための装置。\nエスタを支配していた魔女アデルの力を\n恐れたオダイン博士が開発した。\nうつくしいアクセサリーのかたちをしている。\n",
-  "en": "",
+  "en": "Devices for holding back a witch's magic power.\nDeveloped by Dr. Odine, who feared the power of\nWitch Adel, who ruled Esta.\nThey take the form of beautiful accessories.\n",
   "max": 340
  },
  {
   "id": 768,
   "ja": "魔女",
-  "en": "",
+  "en": "Witches",
   "max": 288
  },
  {
   "id": 769,
   "ja": "いいつたえによれば\n創造主「大いなるハイン」が人々をつくった。\nその中で、ハイン自らの力を分け与えられた者が\n魔女のはじまりであったという。\n現在、魔女が何人いるのかは、わかっていない。\nこれは魔女がなのりでることが少ないためであり\nせいかくなはあくはむずかしい。\nしかし、力のかくさんは\nさけているとすいそくされる。\n",
-  "en": "",
+  "en": "According to legend,\nthe Creator, \"the great Hyne,\" made people.\nAmong them, those given a share of Hyne's own power\nwere the first witches, it's said.\nHow many witches there are now is unknown.\nThis is because witches seldom reveal themselves,\nand an accurate count is hard to come by.\nEven so, it's surmised that the power\nis being kept from spreading.\n",
   "max": 340
  },
  {
   "id": 770,
   "ja": "魔女の力と器",
-  "en": "",
+  "en": "The Witch's Power and Vessel",
   "max": 288
  },
  {
   "id": 771,
   "ja": "魔女の力は、はるかないにしえの時より\nその「器」となる者に代々受けつがれてきた。\nここでいう「器」とは、血のつながりの\n有無にかかわらず、魔女の巨大な力をやどすための\nキャパシティと相性をかねそなえた者のことをさす。\n",
-  "en": "",
+  "en": "Since ancient times, the witch's power has been\npassed down the ages to those who are its \"vessels.\"\nA \"vessel\" here means one who, whether or not\nrelated by blood, has the capacity and affinity\nto hold the witch's immense power.\n",
   "max": 340
  },
  {
   "id": 772,
   "ja": "魔女の力のけいしょう",
-  "en": "",
+  "en": "Inheriting the Witch's Power",
   "max": 288
  },
  {
   "id": 773,
   "ja": "魔女は死をかくごしたとき\n「器」となる者にその力をうけわたすという。\nオダイン博士によれば、力の受けつぎ時のロスや\n相性などの不確定要素により、魔女の力は\nゆるやかではあるが弱まるけいこうにあるという。\n",
-  "en": "",
+  "en": "When a witch is prepared to die,\nit's said she passes her power to one who is a \"vessel.\"\nAccording to Dr. Odine, due to losses in the handover\nand uncertain factors like affinity, the witch's power\ntends to weaken, if only gradually.\n",
   "max": 340
  },
  {
   "id": 774,
   "ja": "大石柱",
-  "en": "",
+  "en": "Great Stone Pillar",
   "max": 288
  },
  {
   "id": 775,
   "ja": "月と地球の間に強力な「場」をつくり\n「月のなみだ」とよばれるモンスターの\n降下現象をひきおこす結晶体物質。\n地球上でうまれた物ではなく\nそのきげんは月にあるとかんがえられている。\n大石柱は、地上の特定のポイントに反応して\n強力な指向性の空間波を発することが確認されている。\nしかし、原理の完全な解明には\nさらなる研究をまたねばならない。\n",
-  "en": "",
+  "en": "A crystalline substance that makes a strong \"field\"\nbetween moon and planet, causing the monster\ndescent phenomenon called the \"Lunar Tears.\"\nIt wasn't born on the planet;\nits origin is thought to lie on the moon.\nThe Pillar is confirmed to react to certain points on\nthe ground and emit strongly directional spatial waves.\nHowever, a complete understanding of how it works\nmust await further research.\n",
   "max": 340
  },
  {
   "id": 776,
   "ja": "ルナティック・パンドラ",
-  "en": "",
+  "en": "Lunatic Pandora",
   "max": 288
  },
  {
   "id": 777,
   "ja": "大石柱をつつみこむようにしてつくられた\nエスタ製の巨大なおおい。\n全長３キロメートル、はば１．５キロメートルという\nとてつもない大きさとハイテク設備をほこる。\n特定の波形の力場をあてて大石柱を反応させることで\n大石柱の指向性空間波をつくりだし浮上させることが可能。\nわざわいをもたらす月の石を封じたもの。\nしかし、「月のなみだ」をいとてきによびおこすために\nけんぞうされたともいわれている。\n",
-  "en": "",
+  "en": "A giant Esta-made casing built\nto enclose the Great Stone Pillar.\nIt boasts a staggering size, 3 km long and 1.5 km wide,\nand high-tech facilities.\nStriking the Pillar with a force field of a set waveform\nmakes it emit directional spatial waves, letting it float.\nIt seals away a moon stone that brings disaster.\nYet it's also said to have been built to bring about\nthe \"Lunar Tears\" on purpose.\n",
   "max": 340
  },
  {
   "id": 778,
   "ja": "ティアーズ・ポイント",
-  "en": "",
+  "en": "Tears' Point",
   "max": 288
  },
  {
   "id": 779,
   "ja": "エスタのかがく者がわりだした\nつぎの「月のなみだ」の発生地点。\n大石柱反作用力場を生み出すセキュリティ・ボックスと\n大地の力場をおさえるための装置が配置されている。\n大石柱がこの地へちかづくことのないように\n封じられた神秘的な場所。\n",
-  "en": "",
+  "en": "The site of the next \"Lunar Tears,\"\nas worked out by Esta's scientists.\nSecurity boxes generating a Pillar-counter force field\nand devices to suppress the land's field are set there.\nA mystical place, sealed so that the Great\nStone Pillar will never come near it.\n",
   "max": 340
  },
  {
   "id": 780,
   "ja": "アデル・セメタリー",
-  "en": "",
+  "en": "Adel Cemetery",
   "max": 288
  },
  {
   "id": 781,
   "ja": "魔女の力を減じ、最終的には封じることを\n目的につくられたエスタ製のハイテク装置。\n特殊パッキング処理をほどこした後\n月のきどう上まで打ち上げられ、安置された。\n魔女アデルを封じるために使われた。\n電波しょうがいのげんいんとなっている。\n",
-  "en": "",
+  "en": "A high-tech device made in Esta, built to weaken\na witch's power and, in the end, seal it away.\nAfter special packing treatment, it was launched\ninto lunar orbit and laid to rest there.\nIt was used to seal away Witch Adel.\nIt is the cause of the radio interference.\n",
   "max": 340
  },
  {
   "id": 782,
   "ja": "飛空艇ラグナロク",
-  "en": "",
+  "en": "Airship Ragnarok",
   "max": 288
  },
  {
   "id": 783,
   "ja": "エスタ製のシャトル。\n古代セントラ時代の「竜機」のいいつたえに基づき\nエスタのかがく力を結集して造られた。\nエスタのフラッグ・シップとしてかつやくするが\nその後、アデル・セメタリー打ち上げ用の\n使い捨てシャトルとして宇宙へ打ち上げられて\nそのやくめを終える。\n",
-  "en": "",
+  "en": "An Esta-made shuttle.\nBased on the legend of old Centra's \"dragon machine,\"\nwith all of Esta's science brought together.\nIt served as Esta's flagship, but\nlater, as a disposable shuttle for launching the Adel\nCemetery, it was sent into space,\nand so its role came to an end.\n",
   "max": 340
  },
  {
   "id": 784,
   "ja": "ＭＤ層",
-  "en": "",
+  "en": "MD Level",
   "max": 288
  },
  {
   "id": 785,
   "ja": "バラムガーデンの基部層。\nセントラ・シェルター時代の構造を\nほぼそのまま残している。\n立ち入りは全面的に禁じられている。\n",
-  "en": "",
+  "en": "The base level of Balamb Garden.\nIt keeps the structure of the Centra Shelter days\nalmost exactly as it was.\nEntry is strictly forbidden.\n",
   "max": 340
  },
  {
   "id": 786,
   "ja": "セントラ・シェルター",
-  "en": "",
+  "en": "Centra Shelter",
   "max": 288
  },
  {
   "id": 787,
   "ja": "（ガーデンのもとになった建造物）\n古代セントラが「月のなみだ」の直撃をうけて滅んだ後\n生き残ったセントラ人は世界中へとちらばっていった。\nそのときにつくられたのがセントラ・シェルターである。\nいどう可能なシェルターであり\nかつては世界各地にその残がいが多数残っていたという。\n",
-  "en": "",
+  "en": "(The structure Garden was based on)\nWhen ancient Centra fell to the \"Lunar Tears\" head-on,\nthe surviving Centra people scattered across the world.\nWhat they built at that time were the Centra Shelters.\nThey were mobile shelters, and it's said that many of\ntheir remains were once left all over the world.\n",
   "max": 340
  },
  {
   "id": 788,
   "ja": "ティンバー・マニアックス",
-  "en": "",
+  "en": "Timber Maniacs",
   "max": 288
  },
  {
   "id": 789,
   "ja": "市民のこえによって成り立っていた雑誌。\nジャーナリストや物書きを目指す\nわかものたちに人気があったが\nガルバディア支配下で反せいふ主義者を\nうみだすとして発刊禁止処分を\n受けたこともある。\n",
-  "en": "",
+  "en": "A magazine built on the voices of its citizens.\nIt was popular with young people aiming to be\njournalists or writers, but\nunder Galbadian rule, it was once banned\nfrom publication for breeding\nanti-government radicals.\n",
   "max": 340
  },
  {
   "id": 790,
   "ja": "アイズ・オン・ミー",
-  "en": "",
+  "en": "Eyes On Me",
   "max": 288
  },
  {
   "id": 791,
   "ja": "ジュリア・ハーティリーのうた。\nジュリアは「アイズ・オン・ミー」発表後に\nガルバディア軍少佐（当時）の\nフューリー・カーウェイとけっこん。\nその１ねん後に長女をしゅっさん。\nしかし長女が５さいになる直前に\n２８さいのわかさで交通じこで他界した。\n",
-  "en": "",
+  "en": "A song by Julia Heartilly.\nAfter releasing \"Eyes On Me,\" Julia married\nFury Caraway, a Galbadian Army major\n(at the time).\nA year later, she gave birth to a daughter.\nBut just before her daughter turned 5, she died\nin a traffic accident at the young age of 28.\n",
   "max": 340
  },
  {
   "id": 792,
   "ja": "どの人物を調べますか",
-  "en": "",
+  "en": "Which person do you want to look up?",
   "max": 288
  },
  {
   "id": 793,
   "ja": "{0A:66}{0B:23:2D}オダイン博士\n{0A:3F}{0A:67}{0B:23:2E}大いなるハイン\n{0A:3F}{0A:68}{0B:23:2F}白いＳｅｅＤ\n{0A:3F}{0A:69}{0B:23:30}ムンバ\n{0A:3F}{0A:6A}{0B:23:31}シュミ族\n{0A:3F}{0A:6B}{0B:23:32}チョコボ　\n{0A:3F}{0A:6C}{0B:23:33}ドープ駅長\n{0A:3F}",
-  "en": "",
+  "en": "{0A:66}{0B:23:2D}Dr. Odine\n{0A:3F}{0A:67}{0B:23:2E}The Great Hyne\n{0A:3F}{0A:68}{0B:23:2F}White SeeD\n{0A:3F}{0A:69}{0B:23:30}Moomba\n{0A:3F}{0A:6A}{0B:23:31}Shumi Tribe\n{0A:3F}{0A:6B}{0B:23:32}Chocobos\n{0A:3F}{0A:6C}{0B:23:33}Stationmaster Dope\n{0A:3F}",
   "max": 340
  },
  {
   "id": 794,
   "ja": "オダイン博士",
-  "en": "",
+  "en": "Dr. Odine",
   "max": 288
  },
  {
   "id": 795,
   "ja": "もともとはモンスターの研究者で\nガーディアン・フォース（Ｇ．Ｆ．）をみつける。\nさらに魔女本人の助力を得て研究をかさねた結果\n魔法研究の第一人者となる。\n魔女の魔法のメカニズムを解明して\n魔女ではない人間でも訓練次第で魔法効果を使える\nぎじ魔法マニュアルを完成させる。\nその応用としてぎじ魔法とＧ．Ｆ．の\nくみ合わせによる高度な魔法使用技術を完成させた。\nこの技術はバラム・ガーデンで使用されている。\n",
-  "en": "",
+  "en": "Originally a researcher of monsters, he\ndiscovered the Guardian Forces (G.F.).\nThen, after further research with the help of\na witch herself, he became the top magic researcher.\nHe unraveled the mechanism of witches' magic\nand completed the pseudo-magic manual, with which\neven non-witches can use magic effects with training.\nApplying that, he perfected an advanced technique of\nmagic use by combining pseudo-magic and G.F.\nThis technique is used at Balamb Garden.\n",
   "max": 340
  },
  {
   "id": 796,
   "ja": "大いなるハイン",
-  "en": "",
+  "en": "The Great Hyne",
   "max": 288
  },
  {
   "id": 797,
   "ja": "伝説上の存在。\n人間を作り出した存在であり\n魔女のさいしょの１人とかんがえられている。\n「大いなるハインのまつえい」とは\n魔女をうやまう呼びかたである。\n",
-  "en": "",
+  "en": "A legendary being.\nThe one who created humankind, and\nthought to be one of the first witches.\n\"Descendant of the great Hyne\" is a form of\naddress that reveres witches.\n",
   "max": 340
  },
  {
   "id": 798,
   "ja": "白いＳｅｅＤ",
-  "en": "",
+  "en": "White SeeD",
   "max": 288
  },
  {
   "id": 799,
   "ja": "かつて魔女イデアに育てられたこじたち。\nその身のこなしはかろやかで\n船で世界をめぐっているらしいが\n本人たちはなにも話そうとしない。\n",
-  "en": "",
+  "en": "Orphans once raised by Witch Edea.\nThey move lightly and nimbly,\nand seem to travel the world by ship,\nbut they themselves won't say a thing.\n",
   "max": 340
  },
  {
   "id": 800,
   "ja": "ムンバ",
-  "en": "",
+  "en": "Moomba",
   "max": 288
  },
  {
   "id": 801,
   "ja": "なにかの変異種らしいが\nくわしいことは判っていない。\n血をなめることで相手を覚える習性がある。\n",
-  "en": "",
+  "en": "Seemingly a mutant of some sort,\nbut nothing is known in detail.\nIt has a habit of licking blood to remember others.\n",
   "max": 340
  },
  {
   "id": 802,
   "ja": "シュミ族",
-  "en": "",
+  "en": "Shumi Tribe",
   "max": 288
  },
  {
   "id": 803,
   "ja": "シュミ族は北地方に住む少数種族。\n基本的におだやか。\nいたってマイペースな生活を続けている。\n長く大きな手をもっている。\n成体になる時に変体するが、そのすがたは変体するときの\nかんきょうによって大きく左右される。\n",
-  "en": "",
+  "en": "The Shumi are a small tribe living in the north.\nGentle by nature.\nThey go on living entirely at their own pace.\nThey have long, large hands.\nThey transform on reaching adulthood, and the form\nthey take depends greatly on their surroundings then.\n",
   "max": 340
  },
  {
   "id": 804,
   "ja": "チョコボ",
-  "en": "",
+  "en": "Chocobos",
   "max": 288
  },
  {
   "id": 805,
   "ja": "世界に７つあるといわれるチョコボの森に生息。\nおとなとこどもでそれぞれ\nチョコボ・コチョコボと呼ぶ。\n人になつきやすいコチョコボに対し、\nチョコボはめったにすがたをみせることはない。\n\nしかし、コチョコボのきけんにはすばやく反応する。\nそれゆえに人々に愛されている。\n",
-  "en": "",
+  "en": "They live in chocobo forests, said to be 7 in all.\nAdults and young are called\nchocobos and baby chocobos.\nWhile baby chocobos take to people easily,\nadult chocobos seldom show themselves.\n\nBut they're quick to act if a baby chocobo is in danger.\nThat is why people love them.\n",
   "max": 340
  },
  {
   "id": 806,
   "ja": "ドープ駅長",
-  "en": "",
+  "en": "Stationmaster Dope",
   "max": 288
  },
  {
   "id": 807,
   "ja": "Ｆ．Ｈ．の指導者。\nＦ．Ｈ．がむかし駅であったために駅長と呼ばれている。\nてってい的な反バトル主義者。\nかつてはエスタのサイエンティストとして\nエネルギー研究にたずさわっていた。\n",
-  "en": "",
+  "en": "The leader of F.H.\nCalled Stationmaster because F.H. was once a station.\nA thoroughgoing pacifist, against all fighting.\nHe was once a scientist in Esta,\nworking on energy research.\n",
   "max": 340
  },
  {
