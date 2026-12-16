@@ -17,47 +17,47 @@
  {
   "id": 3,
   "ja": "「カードで勝負しようか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play a card game?\"\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Balamb rules\n and play a game\""
  },
  {
   "id": 5,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Galbadia rules\n and play a game\""
  },
  {
   "id": 6,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Trabia rules\n and play a game\""
  },
  {
   "id": 7,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Centra rules\n and play a game\""
  },
  {
   "id": 8,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Dollet rules\n and play a game\""
  },
  {
   "id": 9,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and F.H. rules\n and play a game\""
  },
  {
   "id": 10,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Space rules\n and play a game\""
  },
  {
   "id": 11,
   "ja": "「トラビアにはないルールを\n　知っているみたいだね。\n　トラビアとエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in Trabia.\n Let's mix the Trabia and Esta rules\n and play a game\""
  },
  {
   "id": 12,
@@ -67,91 +67,91 @@
  {
   "id": 13,
   "ja": "{06:25}『オープン』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 14,
   "ja": "{06:25}『セイム』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 15,
   "ja": "{06:25}『プラス』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 16,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 17,
   "ja": "{06:25}『サドンデス』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 18,
   "ja": "{06:25}『リトライ』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 19,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 20,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがトラビアエリアに伝わった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule came to the Trabia area."
  },
  {
   "id": 21,
   "ja": "トラビアエリアから{06:25}『オープン』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule died out in Trabia."
  },
  {
   "id": 22,
   "ja": "トラビアエリアから{06:25}『セイム』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule died out in Trabia."
  },
  {
   "id": 23,
   "ja": "トラビアエリアから{06:25}『プラス』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule died out in Trabia."
  },
  {
   "id": 24,
   "ja": "トラビアエリアから{06:25}『ランダムハンド』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule died out in Trabia."
  },
  {
   "id": 25,
   "ja": "トラビアエリアから{06:25}『サドンデス』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in Trabia."
  },
  {
   "id": 26,
   "ja": "トラビアエリアから{06:25}『リトライ』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule died out in Trabia."
  },
  {
   "id": 27,
   "ja": "トラビアエリアから{06:25}『ウォールセイム』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule died out in Trabia."
  },
  {
   "id": 28,
   "ja": "トラビアエリアから{06:25}『エレメンタル』{06:27}ルールがすたれた",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule died out in Trabia."
  },
  {
   "id": 29,
   "ja": "「モンスター軍団で結成された\n　ホッケーチームって知ってるか？」{01}「うちのチーム、今度対戦するそうだけど\n　大丈夫かな」{01}「死人が出るほどの強烈な攻撃を\n　してくるチームらしいよ」",
-  "en": ""
+  "en": "\"Know about the hockey team\n made up of a monster army?\"{01}\"Our team's supposed to play them soon,\n I wonder if we'll be okay\"{01}\"They say that team's attacks are so brutal\n people actually die\""
  },
  {
   "id": 30,
   "ja": "「僕、{0E:25}ガーデンからの転校生。\n　カードゲームの{0E:25}ルールなら\n　知っているよ」",
-  "en": ""
+  "en": "\"I'm a transfer student from {0E:25} Garden.\n If it's the {0E:25} rules for the card game,\n I know them\""
  }
 ]

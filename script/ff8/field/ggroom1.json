@@ -2,202 +2,202 @@
  {
   "id": 0,
   "ja": "{03:34}\n「キスティスもここで授業を\n　してたのかな」",
-  "en": ""
+  "en": "{03:34}\n\"I wonder if Quistis taught\n classes here too\""
  },
  {
   "id": 1,
   "ja": "セルフィ\n「ここも学園祭ってあるのかな？」",
-  "en": ""
+  "en": "Selphie\n\"Wonder if they have a Garden Festival here?\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「まだ待たせるつもりか……」",
-  "en": ""
+  "en": "Zell\n\"They're still gonna keep us waitin'...\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「どうだった？」",
-  "en": ""
+  "en": "{03:30}\n\"How'd it go?\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「私たちの事情は\n　理解してもらったわ」",
-  "en": ""
+  "en": "Quistis\n\"They understand\n our situation\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「それから{0E:22}・ガーデンも無事」",
-  "en": ""
+  "en": "Quistis\n\"And {0E:22} Garden is safe too\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「{0E:24}での大統領襲撃事件は犯人の\n　単独行動だと判明したそうよ」{01}「{0E:22}・ガーデンの責任は問わないという\n　{0E:20}政府の通達があったって」",
-  "en": ""
+  "en": "Quistis\n\"They found the attack on the President in {0E:24}\n was the culprit acting alone\"{01}\"Apparently the {0E:20} government notified them\n that {0E:22} Garden won't be held responsible\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「犯人ってサイファーか！？」",
-  "en": ""
+  "en": "Zell\n\"The culprit, you mean Seifer!?\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「裁判は終わって\n　……刑も執行されたそうよ」",
-  "en": ""
+  "en": "Quistis\n\"The trial's over,\n ...and the sentence has been carried out\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「……処刑されちゃった？」",
-  "en": ""
+  "en": "{03:34}\n\"...He got executed?\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「……そうだよね。\n　大統領を襲ったんだもんね」",
-  "en": ""
+  "en": "{03:34}\n\"...I guess so.\n He attacked the President, after all\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「私たち『森のフクロウ』の\n　身代わりにあいつは……」",
-  "en": ""
+  "en": "{03:34}\n\"He took the fall for us,\n the 'Forest Owls'...\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「たしかにサイファーを巻き込んだのは\n　あなたたちよね」",
-  "en": ""
+  "en": "Quistis\n\"It's true you're the ones\n who got Seifer involved\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「でも、レジスタンス活動してるんだもの\n　最悪の事態の覚悟はあったんでしょ？」",
-  "en": ""
+  "en": "Quistis\n\"But you're in the resistance.\n You were ready for the worst, weren't you?\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「サイファーだって考えてたと思うわ」",
-  "en": ""
+  "en": "Quistis\n\"I think Seifer had thought about it too\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「だから自分の身代わりになったとか\n　そういう考え方はしない方がいい」",
-  "en": ""
+  "en": "Quistis\n\"So it's better not to think of it\n as him taking the fall for you\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「ごめん。\n　全然なぐさめになってないね」",
-  "en": ""
+  "en": "Quistis\n\"Sorry.\n That's no comfort at all, is it\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「イヤな奴だったけど\n　こういうことになるとなぁ……」",
-  "en": ""
+  "en": "Zell\n\"He was a jerk,\n but when it comes to this...\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「{03:34}、どういう知り合いだったの？\n　ずいぶん親しかったみたいだけど」",
-  "en": ""
+  "en": "Quistis\n\"{03:34}, how did you know him?\n You seemed pretty close\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「わたしは……あいつのこと、大好きだった」",
-  "en": ""
+  "en": "{03:34}\n\"I... really liked him a lot\""
  },
  {
   "id": 20,
   "ja": "{03:34}\n「いつでも自信たっぷりで\n　なんでも良く知ってて……」",
-  "en": ""
+  "en": "{03:34}\n\"He was always so full of confidence,\n he knew all about everything...\""
  },
  {
   "id": 21,
   "ja": "{03:34}\n「あいつの話を聞いてると\n　なんでもできるような気持ちになった」",
-  "en": ""
+  "en": "{03:34}\n\"Listening to him talk,\n I felt like I could do anything\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「カレシ？」",
-  "en": ""
+  "en": "Selphie\n\"Boyfriend?\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「どうだったのかな」",
-  "en": ""
+  "en": "{03:34}\n\"I wonder\""
  },
  {
   "id": 24,
   "ja": "{03:34}\n「わたしは……\n　恋、してたと思う」",
-  "en": ""
+  "en": "{03:34}\n\"I think...\n I was in love\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「あいつはどう思ってたのかな……」",
-  "en": ""
+  "en": "{03:34}\n\"I wonder what he thought...\""
  },
  {
   "id": 26,
   "ja": "セルフィ\n「ねえ、今も好き？」",
-  "en": ""
+  "en": "Selphie\n\"Hey, do you still like him?\""
  },
  {
   "id": 27,
   "ja": "{03:34}\n「そうだったらこんな話できないよ」",
-  "en": ""
+  "en": "{03:34}\n\"If I did, I couldn't talk about it like this\""
  },
  {
   "id": 28,
   "ja": "{03:34}\n「あれは１年前の夏の日々」",
-  "en": ""
+  "en": "{03:34}\n\"Those were summer days a year ago\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「１６歳の夏。\n　いい思い出よ」",
-  "en": ""
+  "en": "{03:34}\n\"The summer I was 16.\n It's a good memory\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「彼のことで\n　良い記憶なんてぜんぜんないの」",
-  "en": ""
+  "en": "Quistis\n\"I don't have a single\n good memory about him\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「問題児ほど可愛いって言うけど\n　彼はその範囲を越えてたわ」",
-  "en": ""
+  "en": "Quistis\n\"They say the problem kids are the cutest,\n but he went beyond that\""
  },
  {
   "id": 32,
   "ja": "キスティス\n「ま、悪人ではなかったけど」",
-  "en": ""
+  "en": "Quistis\n\"Well, he wasn't a bad person\""
  },
  {
   "id": 33,
   "ja": "セルフィ\n「ゼルなんか、サイファーのこと\n　大嫌いだったよね」",
-  "en": ""
+  "en": "Selphie\n\"Zell, you totally\n hated Seifer, right\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「そりゃそうだけどよ……」",
-  "en": ""
+  "en": "Zell\n\"Well, yeah, but...\""
  },
  {
   "id": 35,
   "ja": "ゼル\n「同じガーデンの仲間だったからな」",
-  "en": ""
+  "en": "Zell\n\"He was a buddy from the same Garden\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「悔しいし、できるなら\n　カタキ討ってやりたいぜ」",
-  "en": ""
+  "en": "Zell\n\"It's frustratin', and if I could,\n I'd avenge him\""
  },
  {
   "id": 37,
   "ja": "キスティス\n「結局ＳｅｅＤにはなれなかったわね\n　サイファー……」",
-  "en": ""
+  "en": "Quistis\n\"In the end, you never became SeeD,\n Seifer...\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「あの…やろう……」",
-  "en": ""
+  "en": "Zell\n\"That... bastard...\""
  },
  {
   "id": 39,
   "ja": "セルフィ\n「なんか、ブルー」",
-  "en": ""
+  "en": "Selphie\n\"I'm kinda blue\""
  },
  {
   "id": 40,
@@ -207,56 +207,56 @@
  {
   "id": 41,
   "ja": "（好きだった……悪人じゃなかった……\n　仲間だった……）",
-  "en": ""
+  "en": "(Liked him... wasn't a bad person...\n was a buddy...)"
  },
  {
   "id": 42,
   "ja": "（サイファー……\n　あんた、すっかり思い出の人だ）{01}（俺も……俺も死んだら\n　こんな風に言われるのか？）{01}（{03:30}はこうだった、ああだった。\n　過去形で……好き勝手なこと言われるのか？）",
-  "en": ""
+  "en": "(Seifer...\n you're just a memory now){01}(If I... if I die too,\n is this how they'll talk about me?){01}({03:30} was like this, was like that.\n In the past tense... saying what they please?)"
  },
  {
   "id": 43,
   "ja": "（そうか。\n　死ぬって、そういうことか……）",
-  "en": ""
+  "en": "(I see.\n So that's what dying is...)"
  },
  {
   "id": 44,
   "ja": "（……いやだな）",
-  "en": ""
+  "en": "(...I don't like it)"
  },
  {
   "id": 45,
   "ja": "（俺はいやだ！！）",
-  "en": ""
+  "en": "(I won't have it!!)"
  },
  {
   "id": 46,
   "ja": "キスティス\n「{03:30}、どうしたの？」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, what's wrong?\""
  },
  {
   "id": 47,
   "ja": "{03:30}\n「俺はイヤだからな！」",
-  "en": ""
+  "en": "{03:30}\n\"I won't have it!\""
  },
  {
   "id": 48,
   "ja": "ゼル\n「な、なんだよ」",
-  "en": ""
+  "en": "Zell\n\"Wh-what the...\""
  },
  {
   "id": 49,
   "ja": "セルフィ\n「怒ってるう！？」",
-  "en": ""
+  "en": "Selphie\n\"He's mad!?\""
  },
  {
   "id": 50,
   "ja": "{03:30}\n「俺は過去形にされるのは\n　ごめんだからな！」",
-  "en": ""
+  "en": "{03:30}\n\"I refuse to be put\n in the past tense!\""
  },
  {
   "id": 51,
   "ja": "キスティス\n「しばらくしたらアナウンスがあるわ\n　そうしたら校門前に集合よ。\n　それまでは自由行動」",
-  "en": ""
+  "en": "Quistis\n\"There'll be an announcement soon.\n Then we assemble in front of the gate.\n Until then, free time\""
  }
 ]

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "鍵がひらいた",
-  "en": ""
+  "en": "The lock opened"
  },
  {
   "id": 1,
@@ -27,22 +27,22 @@
  {
   "id": 5,
   "ja": "「{06:25}【応接室】{06:27}はこっちじゃないよ。\n　ホールまで戻って右にまがるんだ」",
-  "en": ""
+  "en": "\"The {06:25}[Reception Room]{06:27} isn't this way.\n Go back to the hall and turn right\""
  },
  {
   "id": 6,
   "ja": "「魔女って洗脳の能力があるって\n　教わったけど、本当かな？」",
-  "en": ""
+  "en": "\"We were taught Witches have\n the power to brainwash, but is it true?\""
  },
  {
   "id": 7,
   "ja": "『オフィーリアは愛するロビンのために\n　走りつづけた。来る日もくる日も……』",
-  "en": ""
+  "en": "\"Ophelia kept running for her beloved Robin.\n Day after day after day...\""
  },
  {
   "id": 8,
   "ja": "「ああやめられない。\n　つづきが気になって……」",
-  "en": ""
+  "en": "\"Ahh, I can't stop.\n I have to know what happens next...\""
  },
  {
   "id": 9,

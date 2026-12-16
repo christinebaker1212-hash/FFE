@@ -17,47 +17,47 @@
  {
   "id": 3,
   "ja": "「カードやるかい！？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play cards!?\"\nYes\nNo"
  },
  {
   "id": 4,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことバラムのルールまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the Balamb rules with ours!\""
  },
  {
   "id": 5,
   "ja": "「このエリアにはないルールを知ってんじゃん\nこことガルバディアのルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\nLet's mix in the Galbadia rules with ours!\""
  },
  {
   "id": 6,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことトラビアのルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the Trabia rules with ours!\""
  },
  {
   "id": 7,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことセントラのルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the Centra rules with ours!\""
  },
  {
   "id": 8,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことドールのルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the Dollet rules with ours!\""
  },
  {
   "id": 9,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことＦ．Ｈ．のルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the F.H. rules with ours!\""
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　ここと宇宙のルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the Space rules with ours!\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを知ってんじゃん\n　こことエスタのルールをまぜてやろう！」",
-  "en": ""
+  "en": "\"You know rules not found in this area\n Let's mix in the Esta rules with ours!\""
  },
  {
   "id": 12,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "「来客用{06:25}【応接室】{06:27}はこの階段を\n　あがってすぐの部屋よ」",
-  "en": ""
+  "en": "\"The guest {06:25}[Reception Room]{06:27} is the room\n right at the top of these stairs\""
  },
  {
   "id": 30,
   "ja": "「{06:25}【応接室】{06:27}はこの\n　階段をのぼればいいよ」",
-  "en": ""
+  "en": "\"For the {06:25}[Reception Room]{06:27}, just\n go up these stairs\""
  },
  {
   "id": 31,
@@ -162,56 +162,56 @@
  {
   "id": 32,
   "ja": "先生\n「あれほど廊下は走るなと言っただろ！\n　たるんどる。反省するまで腕立てだ！」",
-  "en": ""
+  "en": "Teacher\n\"How many times? No running in the halls!\n Slackers. Push-ups till you've learned!\""
  },
  {
   "id": 33,
   "ja": "生徒Ａ\n「{04:20}！{09:40}　{04:21}！{09:40}　{04:22}！……」",
-  "en": ""
+  "en": "Student A\n\"{04:20}!{09:40}  {04:21}!{09:40}  {04:22}!...\""
  },
  {
   "id": 34,
   "ja": "生徒Ａ\n「あまり話し掛けないで。\n　カウント忘れちゃうから」",
-  "en": ""
+  "en": "Student A\n\"Don't talk to me too much.\n I'll lose count\""
  },
  {
   "id": 35,
   "ja": "生徒Ａ\n「……{09:40}……{09:60}……{09:28}……！！\n　わかんなくなった！！\n　どうするんだ？君のせいだ！」",
-  "en": ""
+  "en": "Student A\n\"...{09:40}...{09:60}...{09:28}...!!\n I lost track!!\n What now? It's your fault!\""
  },
  {
   "id": 36,
   "ja": "「ちくしょう！もう一回最初から\n　数え直しだ！」",
-  "en": ""
+  "en": "\"Dammit! Gotta start counting\n all over again!\""
  },
  {
   "id": 37,
   "ja": "生徒Ａ\n「あ～ん、もうほっといて！」",
-  "en": ""
+  "en": "Student A\n\"Aww, just leave me alone!\""
  },
  {
   "id": 38,
   "ja": "生徒Ｂ\n「ちょろいちょろい」",
-  "en": ""
+  "en": "Student B\n\"Piece of cake, piece of cake\""
  },
  {
   "id": 39,
   "ja": "生徒Ｃ\n「知ってる？こんなつらい腕立てでも\n　一つだけいいことがあるんだよね」",
-  "en": ""
+  "en": "Student C\n\"Know what? Even push-ups this rough\n have just one good thing about 'em\""
  },
  {
   "id": 40,
   "ja": "生徒Ｃ\n「ね、今の見た？」",
-  "en": ""
+  "en": "Student C\n\"Hey, did you see that just now?\""
  },
  {
   "id": 41,
   "ja": "ゼル\n「うぉぉぉぉぉぉぉおおお！！」",
-  "en": ""
+  "en": "Zell\n\"Whoooooooooooooaaa!!\""
  },
  {
   "id": 42,
   "ja": "ゼル\n「はっ！いかんいかん」",
-  "en": ""
+  "en": "Zell\n\"Whoa! No, no, no\""
  }
 ]

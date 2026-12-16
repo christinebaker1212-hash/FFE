@@ -17,26 +17,26 @@
  {
   "id": 3,
   "ja": "「ここが応接室です。\n　マスターの指示があるまでここで\n　お待ちください」",
-  "en": ""
+  "en": "\"This is the reception room.\n Please wait here until\n the Master gives instructions\""
  },
  {
   "id": 4,
   "ja": "「ここのガーデンと{0E:22}のガーデン\n　のマスターは交流があるみたいね」{01}「でも交流は交流でも、陰の交流\n　らしいけどね」",
-  "en": ""
+  "en": "\"Seems the Masters of this Garden\n and {0E:22}'s Garden have ties\"{01}\"But ties or not, they're supposedly\n ties behind the scenes\""
  },
  {
   "id": 5,
   "ja": "「{0E:20}の情勢を知ってるか？」\n知ってるよ\nぜんぜん",
-  "en": ""
+  "en": "\"Do you know the situation in {0E:20}?\"\nI know\nNo idea"
  },
  {
   "id": 6,
   "ja": "「ならいいよ」",
-  "en": ""
+  "en": "\"Then fine\""
  },
  {
   "id": 7,
   "ja": "「デリングシティを中心とした西の大国。\n　{0E:24}やウィンヒルなどの都市も\n　傘下におさめる」{01}「ここのガーデンも{0E:20}領内\n　だけど、基本的にガーデンは中立だろ。\n　微妙なんだな、この関係が」",
-  "en": ""
+  "en": "\"The great western nation around Deling City.\n It holds cities like {0E:24} and Winhill\n under its control too\"{01}\"This Garden's inside {0E:20} territory,\n but Gardens are basically neutral, right.\n It's a delicate relationship\""
  }
 ]

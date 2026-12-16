@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "鍵がひらいた",
-  "en": ""
+  "en": "The lock opened"
  },
  {
   "id": 1,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "「教室では試験中だ。\n　中に入れない」",
-  "en": ""
+  "en": "\"There's an exam in the classroom.\n You can't go in\""
  },
  {
   "id": 6,
