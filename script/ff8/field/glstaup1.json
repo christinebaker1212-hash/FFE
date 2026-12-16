@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "どちらへ行きますか？\nがいせんもん行き\nこうきゅうじゅうたくがい行き\nショッピングモール行き",
-  "en": ""
+  "en": "Where would you like to go?\nTo the Arch\nTo the Upscale Residential District\nTo the Shopping Mall"
  },
  {
   "id": 6,
   "ja": "{06:25}【デリングシティ駅前】{06:27}・おりる時は{05:26}",
-  "en": ""
+  "en": "{06:25}[Deling City Station]{06:27} - To get off: {05:26}"
  },
  {
   "id": 7,
@@ -47,126 +47,126 @@
  {
   "id": 9,
   "ja": "{0E:20}ホテル前行きです。\nのりますか？\nはい\nいいえ",
-  "en": ""
+  "en": "This goes to the {0E:20} Hotel.\nWill you ride?\nYes\nNo"
  },
  {
   "id": 10,
   "ja": "「魔女ってどんなファッションしてるのかな？」",
-  "en": ""
+  "en": "\"Wonder what kind of fashion the Witch wears?\""
  },
  {
   "id": 11,
   "ja": "「かなりエキゾチックらしいよ」",
-  "en": ""
+  "en": "\"Supposedly it's pretty exotic\""
  },
  {
   "id": 12,
   "ja": "「おぉ、イデアさま……\n　なんてステキなファッションなの」",
-  "en": ""
+  "en": "\"Ohh, Lady Edea...\n what fabulous fashion\""
  },
  {
   "id": 13,
   "ja": "「美しく、そしてちょっと危険な\n　かおりのするメイク……\n　最先端よねぇ～」",
-  "en": ""
+  "en": "\"Makeup that's beautiful, with\n a hint of danger...\n so cutting-edge~\""
  },
  {
   "id": 14,
   "ja": "「ふぃ～\n　バスで移動しないと疲れるわ、ここ」",
-  "en": ""
+  "en": "\"Phew~\n Without the bus, this place wears you out\""
  },
  {
   "id": 15,
   "ja": "「魔女イデア……\n　さっそくショッピングしなきゃ。\n　イデアちっくにそろえちゃおう！」",
-  "en": ""
+  "en": "\"Witch Edea...\n I've gotta go shopping right away.\n I'll get the whole Edea-ish look!\""
  },
  {
   "id": 16,
   "ja": "「あたらしい魔女がでてきたらしいわね。\n　どんなファッションしてるか気になるわ」",
-  "en": ""
+  "en": "\"Seems a new Witch has shown up.\n I wonder what kind of fashion she wears\""
  },
  {
   "id": 17,
   "ja": "「いったいあたし何夢見てたのかしら？\n　あんなだっさいファッション誰がする？」",
-  "en": ""
+  "en": "\"What was I dreaming about?\n Who'd wear such lame fashion?\""
  },
  {
   "id": 18,
   "ja": "「これから流行るのは{0E:21}ファッションよ。\n　敵の国だけどね。女のわたしたちには\n　関係ないし」",
-  "en": ""
+  "en": "\"What's gonna be in is {0E:21} fashion.\n It's an enemy country, but that's got nothing\n to do with us girls\""
  },
  {
   "id": 19,
   "ja": "「この国の大統領\n　デリングっていうんだけど」{01}「なんかダサイのよね。\n　ファッションが」",
-  "en": ""
+  "en": "\"This country's president,\n his name's Deling, but\"{01}\"he's kinda lame.\n His fashion\""
  },
  {
   "id": 20,
   "ja": "「前のおっさんはダサかったからね。\n　こんどの国のおえらいさんは\n　美人だから、期待できるわね」",
-  "en": ""
+  "en": "\"The old guy before was lame.\n The country's new bigwig\n is a beauty, so there's hope\""
  },
  {
   "id": 21,
   "ja": "「あたらしい魔女は味方なの？敵なの？\n　まだまだおしゃれな服いっぱい着たいの。\n　あまりへんな世界になるのはいやよ」",
-  "en": ""
+  "en": "\"Is the new Witch on our side? Or the enemy?\n I still wanna wear lots of cute clothes.\n I don't want the world getting too weird\""
  },
  {
   "id": 22,
   "ja": "ウォード\n「お、おい\n　こんな真ん中にとめるかよ！」",
-  "en": ""
+  "en": "Ward\n\"H-hey,\n you're parkin' right in the middle!?\""
  },
  {
   "id": 23,
   "ja": "ラグナ\n「気にしない、気にしない」",
-  "en": ""
+  "en": "Laguna\n\"Never mind, never mind\""
  },
  {
   "id": 24,
   "ja": "ラグナ\n「さ～て！\n　飲みに行っか～！」",
-  "en": ""
+  "en": "Laguna\n\"Aaall right!\n Let's go get a drink~!\""
  },
  {
   "id": 25,
   "ja": "キロス\n「ハッ！　飲めないくせに」{01}「目当ては酒じゃないんだろ？\n　そろそろ自分に素直になれよ」",
-  "en": ""
+  "en": "Kiros\n\"Hah!  You can't even hold your liquor\"{01}\"It's not the booze you're after, is it?\n Time to be honest with yourself\""
  },
  {
   "id": 26,
   "ja": "ウォード\n「ラグナはジュース飲んでろ」{01}「んでよ、あこがれのピアノねえちゃんに\n　見とれてればいいんだよ」",
-  "en": ""
+  "en": "Ward\n\"Laguna, you drink juice\"{01}\"And then, you can just sit there\n gazin' at your dream piano gal\""
  },
  {
   "id": 27,
   "ja": "ラグナ\n「『ピアノねえちゃん』って言うなっ！\n　わかったよ、行かねえよ！\n　ぜ～ったい行かない！」",
-  "en": ""
+  "en": "Laguna\n\"Don't call her 'piano gal'!\n Fine, I ain't goin'!\n I'm defi~nitely not goin'!\""
  },
  {
   "id": 28,
   "ja": "キロス\n「行くくせに……」",
-  "en": ""
+  "en": "Kiros\n\"You'll go anyway...\""
  },
  {
   "id": 29,
   "ja": "キロス\n「目当ては酒だけじゃないだろ？\n　いいかげんに攻撃に移れよ」",
-  "en": ""
+  "en": "Kiros\n\"It's not just the booze you're after, is it?\n Time to go on the offensive already\""
  },
  {
   "id": 30,
   "ja": "ウォード\n「酔っぱらって、その勢いで\n　突入するってのはどうだ？」",
-  "en": ""
+  "en": "Ward\n\"How 'bout gettin' drunk and\n chargin' in on the momentum?\""
  },
  {
   "id": 31,
   "ja": "ラグナ\n「キロスくん、ウォードくん。\n　君たちは何か勘違いしているようだ」{01}「僕は君たちと一緒に楽しく\n　お酒を飲みたいだけなのだよ」",
-  "en": ""
+  "en": "Laguna\n\"Kiros-kun, Ward-kun.\n You seem to be under some misunderstanding\"{01}\"I merely wish to enjoy\n a drink together with you\""
  },
  {
   "id": 32,
   "ja": "ウォード\n「うだうだ言ってねえで行動だ！\n　行くぞ、恋するラグナくん！」",
-  "en": ""
+  "en": "Ward\n\"Quit yappin' and take action!\n Let's go, Laguna-kun in love!\""
  },
  {
   "id": 33,
   "ja": "兵隊\n「任務ご苦労さまです」",
-  "en": ""
+  "en": "Soldier\n\"Thank you for your service\""
  }
 ]

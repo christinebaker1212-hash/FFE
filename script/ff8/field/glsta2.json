@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "リノア得意げポーズ",
-  "en": ""
+  "en": "Rinoa smug pose"
  },
  {
   "id": 1,
@@ -17,121 +17,121 @@
  {
   "id": 3,
   "ja": "（……ラグナの国か）",
-  "en": ""
+  "en": "(...Laguna's country, huh)"
  },
  {
   "id": 4,
   "ja": "{03:34}\n「カーウェイ大佐の家へ行くんでしょ？\n　０８番のバスに乗ればすぐよ」",
-  "en": ""
+  "en": "{03:34}\n\"You're going to Colonel Caraway's, right?\n Take the No. 08 bus and it's no time at all\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「ふう……」",
-  "en": ""
+  "en": "Irvine\n\"Whew...\""
  },
  {
   "id": 6,
   "ja": "アーヴァイン\n「その通り。\n　くわしいねえ」",
-  "en": ""
+  "en": "Irvine\n\"That's right.\n You know your stuff\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「さすがにでっけえ街だな」",
-  "en": ""
+  "en": "Zell\n\"Now that's a big city\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「よく知ってるみたいだな」",
-  "en": ""
+  "en": "Zell\n\"Seems like you know it pretty well\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「すっごい……」{01}「悪趣味……？」",
-  "en": ""
+  "en": "Selphie\n\"Amazing...\"{01}\"Tacky...?\""
  },
  {
   "id": 10,
   "ja": "セルフィ\n「すぐ行くの～？\n　街ん中、偵察しないの？」",
-  "en": ""
+  "en": "Selphie\n\"We're going right away~?\n Not gonna scout out the city?\""
  },
  {
   "id": 11,
   "ja": "（……それもいいかもな。\n　ラグナが任務からもどってるかもしれない）",
-  "en": ""
+  "en": "(...Might not be bad.\n Laguna might be back from his mission)"
  },
  {
   "id": 12,
   "ja": "（でも、会ってどうする？）",
-  "en": ""
+  "en": "(But if I met him, then what?)"
  },
  {
   "id": 13,
   "ja": "{03:30}\n「大佐に早めに会っておこう」",
-  "en": ""
+  "en": "{03:30}\n\"Let's see the Colonel early\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「はぁ……結構歩きそうね」",
-  "en": ""
+  "en": "Quistis\n\"Sigh... looks like a lot of walking\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「よく知ってるのね。\n　なぜ？」",
-  "en": ""
+  "en": "Quistis\n\"You know it well.\n Why?\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「私、{0E:20}人だもん」",
-  "en": ""
+  "en": "{03:34}\n\"I'm {0E:20}ian, that's why\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「そう……」",
-  "en": ""
+  "en": "Quistis\n\"I see...\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「いろいろ事情があるみたいね」",
-  "en": ""
+  "en": "Quistis\n\"Seems there's a story there\""
  },
  {
   "id": 19,
   "ja": "（……ここで話しはじめるなよな）",
-  "en": ""
+  "en": "(...Don't start talking about it here)"
  },
  {
   "id": 20,
   "ja": "（ラグナは今、ここにいるのか？）",
-  "en": ""
+  "en": "(Is Laguna here right now?)"
  },
  {
   "id": 21,
   "ja": "アーヴァイン\n「班長さん、どうした？」",
-  "en": ""
+  "en": "Irvine\n\"What's up, Mr. Squad Leader?\""
  },
  {
   "id": 22,
   "ja": "ゼル\n「{03:30}、どうしたんだ？」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, what's up?\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「ハンチョ、どうするの？」",
-  "en": ""
+  "en": "Selphie\n\"Squad leader, what're we doing?\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「{03:30}、速やかに移動しましょう」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, let's move quickly\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「これからカーウェイ邸に向かう。\n　場所は通称『役人地区』」",
-  "en": ""
+  "en": "{03:30}\n\"We're heading to Caraway Mansion.\n The area's known as the 'Officials' District'\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「俺たちは{0E:20}・ガーデンから\n　警備の応援に来たことになっている。\n　それを忘れるな」",
-  "en": ""
+  "en": "{03:30}\n\"Our cover is that we came from {0E:20} Garden\n as backup security.\n Don't forget that\""
  }
 ]
