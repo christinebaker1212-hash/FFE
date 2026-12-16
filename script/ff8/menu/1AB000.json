@@ -44,7 +44,7 @@
  {
   "id": 7,
   "ja": "　　　　　　　　　　　　　　{06:25}ウォーキング画面{06:27}　３／９\n１：ウォーキング画面のときだけゲームは進んで、\n　メニュー画面だと、コチョコボは何もしないよ。\n２：ＨＰが満タンじゃないと、コチョコボは、みち\n　くさするぞ。決定ボタンでしかっちゃおう。\n３：このマークはせつでんモード。でもコチョコボ\n　は、ちゃんとおでかけ中だから安心だね。\n　決定ボタンを押せばもとにもどるよ。\n４：この画面になるとイベント発生だ！\n",
-  "en": "                             {06:25}Walking Screen{06:27}  3/9\n1: Only on this screen does the game run;\n  in menus, Baby Chocobo does nothing.\n2: If HP isn't full, Baby Chocobo dawdles.\n  Scold it with the confirm button!\n3: This mark is power-save mode, but\n  Baby Chocobo is still out, so relax.\n  Press confirm to go back.\n4: On this screen, an event starts!\n",
+  "en": "                             {06:25}Walking Screen{06:27}  3/9\n1: Only on this screen does the game run;\n  in menus, Baby Chocobo does nothing.\n2: If HP isn't full, Baby Chocobo dawdles.\n  Scold it with the OK button!\n3: This mark is power-save mode, but\n  Baby Chocobo is still out, so relax.\n  Press OK to go back.\n4: On this screen, an event starts!\n",
   "max": 252
  },
  {

@@ -2348,7 +2348,7 @@
  {
   "id": 391,
   "ja": "{06:24}効果{06:27}\n　・命の指輪１個でフェニックスの尾を２個精製\n　・復活の指輪１個でフェニックスの尾を８個精製\n　・フェニックスの魂１個でフェニックスの尾を１００個精製\n",
-  "en": "{06:24}Effect{06:27}\n  · Life Ring x1 refines into Phoenix Tail x2\n  · Revival Ring x1 refines into Phoenix Tail x8\n  · Phoenix Soul x1 refines into Phoenix Tail x100\n",
+  "en": "{06:24}Effect{06:27}\n  · Life Ring x1 refines into Phoenix Down x2\n  · Revival Ring x1 refines into Phoenix Down x8\n  · Phoenix Soul x1 refines into Phoenix Down x100\n",
   "max": 340
  },
  {
@@ -2708,7 +2708,7 @@
  {
   "id": 451,
   "ja": "{06:24}使用条件{06:27}\n　・Ｇ．Ｆ．がアビリティを修得する。\n\n{06:24}効果{06:27}\n　・ポーション３個でポーション改を１個精製\n　・ポーション改３個でハイポーションを１個精製\n　・ハイポーション３個でハイポーション改を１個精製\n　・ハイポーション改３個でエクスポーションを１個精製\n　・エクスポーション３個でメガポーションを１個精製\n　・フェニックスの尾５０個でメガフェニックスを１個精製\n",
-  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Potion x3 refines into Potion+ x1\n  · Potion+ x3 refines into Hi-Potion x1\n  · Hi-Potion x3 refines into Hi-Potion+ x1\n  · Hi-Potion+ x3 refines into X-Potion x1\n  · X-Potion x3 refines into Mega-Potion x1\n  · Phoenix Tail x50 refines into Mega Phoenix x1\n",
+  "en": "{06:24}Requirement{06:27}\n  · The G.F. learns the ability.\n\n{06:24}Effect{06:27}\n  · Potion x3 refines into Potion+ x1\n  · Potion+ x3 refines into Hi-Potion x1\n  · Hi-Potion x3 refines into Hi-Potion+ x1\n  · Hi-Potion+ x3 refines into X-Potion x1\n  · X-Potion x3 refines into Mega-Potion x1\n  · Phoenix Down x50 refines into Mega Phoenix x1\n",
   "max": 340
  },
  {
@@ -3248,7 +3248,7 @@
  {
   "id": 541,
   "ja": "戦闘不能は、ＨＰが０になり、戦闘ができない状態。\n即死は、ステータス変化で、いきなり戦闘不能にすることです。\nバトル終了後にも継続します。\n{06:24}変化させる{06:27}\n　　・デス（魔法）\n　　・デスストーン（アイテム）\n{06:24}解除する{06:27}\n　　・レイズ、アレイズ（魔法）\n　　・フェニックスの尾、メガフェニックス（アイテム）\n　　・そせい（コマンド）\n",
-  "en": "KO: HP has hit 0 and the character can't fight.\nInstant death is a status change that KOs all at once.\nIt persists even after the battle ends.\n{06:24}Caused by{06:27}\n    · Death (magic)\n    · Death Stone (item)\n{06:24}Removed by{06:27}\n    · Raise, Arise (magic)\n    · Phoenix Tail, Mega Phoenix (items)\n    · Revive (command)\n",
+  "en": "KO: HP has hit 0 and the character can't fight.\nInstant death is a status change that KOs all at once.\nIt persists even after the battle ends.\n{06:24}Caused by{06:27}\n    · Death (magic)\n    · Death Stone (item)\n{06:24}Removed by{06:27}\n    · Raise, Arise (magic)\n    · Phoenix Down, Mega Phoenix (items)\n    · Revive (command)\n",
   "max": 340
  },
  {

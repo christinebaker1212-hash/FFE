@@ -650,19 +650,19 @@
  {
   "id": 25760,
   "ja": "命の指輪\n１個で\nフェニックスの尾を２個精製します",
-  "en": "Life Ring\nx1 refines into\nPhoenix Tail x2",
+  "en": "Life Ring\nx1 refines into\nPhoenix Down x2",
   "src": 10
  },
  {
   "id": 25794,
   "ja": "復活の指輪\n１個で\nフェニックスの尾を８個精製します",
-  "en": "Revival Ring\nx1 refines into\nPhoenix Tail x8",
+  "en": "Revival Ring\nx1 refines into\nPhoenix Down x8",
   "src": 10
  },
  {
   "id": 25830,
   "ja": "フェニックスの魂\n１個で\nフェニックスの尾を１００個精製します",
-  "en": "Phoenix Soul\nx1 refines into\nPhoenix Tail x100",
+  "en": "Phoenix Soul\nx1 refines into\nPhoenix Down x100",
   "src": 10
  },
  {
@@ -1562,7 +1562,7 @@
  {
   "id": 32659,
   "ja": "フェニックスの尾\n５０個で\nメガフェニックスを１個精製します",
-  "en": "Phoenix Tail\nx50 refines into\nMega Phoenix x1",
+  "en": "Phoenix Down\nx50 refines into\nMega Phoenix x1",
   "src": 10
  },
  {

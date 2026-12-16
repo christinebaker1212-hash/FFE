@@ -89,6 +89,51 @@ def table16(entries, strs_by_entry):
     out = struct.pack('<H', n) + b''.join(struct.pack('<H', 0 if s is None else head + where[s]) for s in strs_by_entry)
     return out + blob
 
+# ---------------------------------------------------------------- name entry (root 12)
+
+R12 = 0x801E4000                       # menuitem.ovl load address (it holds the name entry)
+NAME_DESC = 0x801EE01C                 # 21 x {u8 max, u8 face, u16 default name, u32 save offset}
+# Japanese limits: characters 6, G.F. 8, Boko 2, Griever 8.  Every name field in the save data is
+# 12 bytes, so 11 letters is the most it holds; Boko's 2 kana become 4 letters.
+NAME_MAX = [11] * 3 + [11] * 16 + [4] + [11]
+GLYPH_JAL = 0x801EBD08                 # name window: jal 0x801F16D8 (draw glyph; x,y at 16(sp))
+GRID_JAL = 0x801EC09C                  # character grid: the same call, one per letter
+LINE_JAL = 0x801EBD50                  # name window: jal 0x8002FFF8 (underline sprite; y at 16(sp))
+DRAW_GLYPH, DRAW_SPRITE, GLYPH_WIDTH = 0x801F16D8, 0x8002FFF8, 0x8002E3EC
+
+def name_entry(x, area):
+    """Room for the English names (Quetzacoatl is 11 letters) and English-looking cells: each
+    letter is centred over its 13-pixel underline, and in its slot of the character grid (the
+    Japanese glyphs fill the cell, the Latin ones are left-aligned and narrower), and the
+    underline sits 2 pixels lower so descenders (g, j, p, q, y) clear it."""
+    import asm
+    x = bytearray(x)
+    def word(a): return struct.unpack_from('<I', x, a - R12)[0]
+    def put(a, w): struct.pack_into('<I', x, a - R12, w)
+    assert word(GLYPH_JAL) == word(GRID_JAL) == asm.jal(DRAW_GLYPH) and word(LINE_JAL) == asm.jal(DRAW_SPRITE)
+    assert word(LINE_JAL + 4) == asm.sw('t0', 16, 'sp')
+    old = [x[NAME_DESC - R12 + 8 * k] for k in range(len(NAME_MAX))]
+    assert old == [6] * 3 + [8] * 16 + [2] + [8], old
+    for k, m in enumerate(NAME_MAX): x[NAME_DESC - R12 + 8 * k] = m
+    # glyph: x += max(0, (11 - width) >> 1); the ink of a Latin glyph spans columns 2..width
+    a = area.pos + (-area.pos % 4)
+    L = lambda k: a + 4 * k
+    glyph = asm.assemble(a, [
+        asm.addu('t2', 'a0', 'zero'), asm.addu('t3', 'ra', 'zero'),
+        asm.jal(GLYPH_WIDTH), asm.addu('a0', 'a2', 'zero'),
+        asm.addiu('t4', 'zero', 11), asm.subu('t4', 't4', 'v0'),
+        lambda pc: asm.bgez('t4', pc, L(9)), asm.sra('t4', 't4', 1),
+        asm.addu('t4', 'zero', 'zero'),                               # (skipped when >= 0)
+        asm.lw('t5', 16, 'sp'), asm.addu('a0', 't2', 'zero'),
+        asm.addu('t5', 't5', 't4'), asm.sw('t5', 16, 'sp'),
+        asm.j(DRAW_GLYPH), asm.addu('ra', 't3', 'zero')])
+    ga = area.alloc(glyph, 4); assert ga == a
+    line = area.alloc(asm.assemble(area.pos + (-area.pos % 4), [
+        asm.lw('t5', 16, 'sp'), asm.nop(), asm.addiu('t5', 't5', 2),
+        asm.j(DRAW_SPRITE), asm.sw('t5', 16, 'sp')]), 4)
+    put(GLYPH_JAL, asm.jal(ga)); put(GRID_JAL, asm.jal(ga)); put(LINE_JAL, asm.jal(line))
+    return bytes(x)
+
 # ---------------------------------------------------------------- exe
 
 def cards_exe(exe, area):
@@ -257,6 +302,7 @@ def apply(b):
     r17 = D.root_file(17)
     msg = card_messages(r17, area)
     sysmsg_exe(exe, area)
+    b.new[('r', 12)] = name_entry(D.root_file(12), area)
     b.exe = bytes(exe)
     b.notes.append('exe free area: %d of %d bytes used' % (area.pos - FREE_LO, FREE_HI - FREE_LO))
     b.new[('r', 17)] = root17(r17, msg)

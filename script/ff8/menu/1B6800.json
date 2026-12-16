@@ -58,7 +58,7 @@
  {
   "id": 8,
   "ja": "第９問\n\nメガフェニックスとは、味方全体にフェニックス\nの尾の効果をあたえるアイテムである\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
-  "en": "Question 9\n\nA Mega Phoenix is an item that gives all\nallies the effect of a Phoenix Tail.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "en": "Question 9\n\nA Mega Phoenix is an item that gives all\nallies the effect of a Phoenix Down.\n\n\n    {0B:20}YES          {0B:21}NO",
   "max": 254,
   "answer": 0
  },

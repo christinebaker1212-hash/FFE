@@ -235,3 +235,5 @@ def apply(b):
     apply_battle(b)
     import insmisc
     insmisc.apply(b)
+    import gfx
+    gfx.apply(b)
