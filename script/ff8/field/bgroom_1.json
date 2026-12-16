@@ -2,77 +2,77 @@
  {
   "id": 0,
   "ja": "キスティス\n「おはよう、みんな」",
-  "en": ""
+  "en": "Quistis\n\"Good morning, everyone\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「まず、今日の予定からね」",
-  "en": ""
+  "en": "Quistis\n\"First, today's schedule\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「昨日からウワサに\n　なってるみたいだけど……」{01}「ＳｅｅＤ選考の実地試験が\n　夕方からスタートします」",
-  "en": ""
+  "en": "Quistis\n\"It seems rumors have been going\n around since yesterday...\"{01}\"The field exam for SeeD selection\n starts this evening\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「試験に参加しない人、先週の筆記試験で\n　失敗しちゃった人はここで自習」",
-  "en": ""
+  "en": "Quistis\n\"If you're not taking it, or failed last\n week's written test, self-study here\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「試験に参加する人は夕方まで自由時間」{01}「いつもの訓練以上に\n　念入りに準備しておくこと」",
-  "en": ""
+  "en": "Quistis\n\"Exam takers have free time until evening\"{01}\"Prepare even more carefully\n than in your usual training\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「１６時、ホールに集合。\n　各班のメンバーを発表します」",
-  "en": ""
+  "en": "Quistis\n\"At 16:00, assemble in the hall.\n I'll announce each squad's members\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「ＯＫ？」",
-  "en": ""
+  "en": "Quistis\n\"OK?\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「それからサイファー！」",
-  "en": ""
+  "en": "Quistis\n\"And Seifer!\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「練習の時は\n　相手にケガをさせないように」{01}「以後、気をつけなさい」",
-  "en": ""
+  "en": "Quistis\n\"During practice,\n don't injure your opponent\"{01}\"Be careful from now on\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「それじゃ、試験参加者とは\n　あとで会いましょう」",
-  "en": ""
+  "en": "Quistis\n\"Well then, exam participants,\n I'll see you later\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「それから{03:30}。\n　話があるからここに来てちょうだい」",
-  "en": ""
+  "en": "Quistis\n\"And {03:30}.\n I need to talk to you, come here\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「あなた、まだ、{06:25}【炎の洞窟】{06:27}に\n　行ってないわね」",
-  "en": ""
+  "en": "Quistis\n\"You still haven't been\n to the {06:25}[Fire Cavern]{06:27}, have you\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「あの課題をクリアしないと\n　今日のＳｅｅＤ試験には参加できないわよ」",
-  "en": ""
+  "en": "Quistis\n\"If you don't clear that assignment,\n you can't take today's SeeD exam\""
  },
  {
   "id": 13,
   "ja": "（……今朝行こうと思ったんだ。\n　でも、サイファーが……）",
-  "en": ""
+  "en": "(...I meant to go this morning.\n But Seifer...)"
  },
  {
   "id": 14,
   "ja": "キスティス\n「ん？　なにか正当な理由があるの？」",
-  "en": ""
+  "en": "Quistis\n\"Hm? Do you have a valid reason?\""
  },
  {
   "id": 15,
@@ -82,132 +82,132 @@
  {
   "id": 16,
   "ja": "キスティス\n「それじゃあ、これから\n　いっしょに行くわよ」",
-  "en": ""
+  "en": "Quistis\n\"Well then,\n we'll go together now\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「自信がなかったら\n　{06:25}【学習用パネル】{06:27}で\n　復習してからでもＯＫよ」",
-  "en": ""
+  "en": "Quistis\n\"If you're not confident,\n it's OK to review on the\n {06:25}[Study Panel]{06:27} first\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「私は{06:25}【正門】{06:27}で待ってるから\n　準備が出来たら来なさい」",
-  "en": ""
+  "en": "Quistis\n\"I'll wait at the {06:25}[Front Gate]{06:27},\n so come when you're ready\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「{06:25}【学習用パネル】{06:27}は、\n　{06:25}【自分の席】{06:27}で\n　見られるはずよ」",
-  "en": ""
+  "en": "Quistis\n\"You should be able to see the\n {06:25}[Study Panel]{06:27} at\n {06:25}[your own desk]{06:27}\""
  },
  {
   "id": 20,
   "ja": "キスティス\n「{03:30}、どこに行くつもり？\n　話があるって言ったと思うけど」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, where do you think you're going?\n I believe I said I need to talk to you\""
  },
  {
   "id": 21,
   "ja": "「トゥリープ先生に\n　失礼のないようにね」",
-  "en": ""
+  "en": "\"Don't be rude\n to Instructor Trepe\""
  },
  {
   "id": 22,
   "ja": "「先生と話すときくらい\n　ニコニコしろよ」",
-  "en": ""
+  "en": "\"At least smile when\n you talk to the instructor\""
  },
  {
   "id": 23,
   "ja": "「トゥリープ様にお呼ばれなんて\n　光栄なことなんですからね」",
-  "en": ""
+  "en": "\"Being summoned by Lady Trepe\n is an honor, you know\""
  },
  {
   "id": 24,
   "ja": "「トゥリープ先生と２人きり……」",
-  "en": ""
+  "en": "\"Alone with Instructor Trepe...\""
  },
  {
   "id": 25,
   "ja": "「う、うらやましぃ～。\n　私もその課題、うけたいわ……」",
-  "en": ""
+  "en": "\"S-so jealous~.\n I wanna take that assignment too...\""
  },
  {
   "id": 26,
   "ja": "「トゥリープ様におケガがあったら\n　『トゥリープＦ・Ｃ』が許さないわよ」",
-  "en": ""
+  "en": "\"If Lady Trepe gets hurt,\n the 'Trepe F.C.' won't forgive you\""
  },
  {
   "id": 27,
   "ja": "トゥリープＦＣ会員０２番\n「あ、試験終わったんだ？」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Oh, the exam's over?\""
  },
  {
   "id": 28,
   "ja": "トゥリープＦＣ会員０２番\n「トゥリープ様に\n　迷惑かけなかったでしょうね？」\n　かけてない\n　……かけたかもしれない",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"You didn't cause Lady Trepe\n any trouble, I hope?\"\n  I didn't\n  ...I might have"
  },
  {
   "id": 29,
   "ja": "トゥリープＦＣ会員０２番\n「あなたちゃんとトゥリープ様守ってる？\n　私にはちゃんと分かってるんだからね！」{01}「あなたここまで{04:20}回戦闘不能になってるけど、\n　トゥリープ様は{04:21}回戦闘不能になってるわ」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Are you protecting Lady Trepe properly?\n I know exactly how things stand!\"{01}\"So far you've been KO'd {04:20} times,\n but Lady Trepe's been KO'd {04:21} times\""
  },
  {
   "id": 30,
   "ja": "トゥリープＦＣ会員０３番\n「……アンタを見ると、\n　トゥリープ様の戦いの日々が目に浮かぶわ……」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"...Looking at you, I can picture\n Lady Trepe's days of battle...\""
  },
  {
   "id": 31,
   "ja": "トゥリープＦＣ会員０３番\n「トゥリープ様は{04:22}体の敵を倒してるのね……。\n　ああ、私たちのトゥリープ様の手が汚れていくわ……」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Lady Trepe has defeated {04:22} enemies....\n Ah, our Lady Trepe's hands grow dirtier...\""
  },
  {
   "id": 32,
   "ja": "「あ、ついでにアンタのも教えてあげるね。\n　アンタは{04:23}体の敵を倒してるけど{09:30}…{09:30}…{09:30}…{09:30}\n　そんなこと私にはどうでもいいわ、別に」",
-  "en": ""
+  "en": "\"Oh, I'll tell you yours while I'm at it.\n You've defeated {04:23} enemies, but{09:30}...{09:30}...{09:30}...{09:30}\n I couldn't care less, really\""
  },
  {
   "id": 33,
   "ja": "トゥリープＦＣ会員０３番\n「カードで勝負する？」\n　勝負する\n　勝負しない",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Wanna play cards?\"\n  Play\n  Don't play"
  },
  {
   "id": 34,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play!\""
  },
  {
   "id": 35,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play!\""
  },
  {
   "id": 36,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play!\""
  },
  {
   "id": 37,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play!\""
  },
  {
   "id": 38,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play!\""
  },
  {
   "id": 39,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play!\""
  },
  {
   "id": 40,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play!\""
  },
  {
   "id": 41,
   "ja": "トゥリープＦＣ会員０３番\n「このエリアにはないルールを\n　知っているみたいだね。\n　こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play!\""
  },
  {
   "id": 42,
@@ -297,62 +297,62 @@
  {
   "id": 59,
   "ja": "トゥリープＦＣ会員０３番\n「あ～くやし～い！\n　今度は負けないからね！」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Aww, so frustratiiing!\n I won't lose next time!\""
  },
  {
   "id": 60,
   "ja": "トゥリープＦＣ会員０３番\n「あんた、ひょってしてヘタクソ？」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Are you, by any chance, terrible at this?\""
  },
  {
   "id": 61,
   "ja": "トゥリープＦＣ会員０３番\n「こんどは、決着つけようね！」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Next time, let's settle it!\""
  },
  {
   "id": 62,
   "ja": "トゥリープＦＣ会員０２番\n「カード？　やってもいいよ」\n　する\n　しない",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Cards? Sure, I'll play\"\n  Play\n  Don't"
  },
  {
   "id": 63,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことバラムのルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play, 'kay?\""
  },
  {
   "id": 64,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play, 'kay?\""
  },
  {
   "id": 65,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play, 'kay?\""
  },
  {
   "id": 66,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことセントラのルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play, 'kay?\""
  },
  {
   "id": 67,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことドールのルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play, 'kay?\""
  },
  {
   "id": 68,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play, 'kay?\""
  },
  {
   "id": 69,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play, 'kay?\""
  },
  {
   "id": 70,
   "ja": "トゥリープＦＣ会員０２番\n「このエリアにはないルールを\n　知ってるみたいだね。\n　こことエスタのルールをまぜて\n　ゲームやろっか」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play, 'kay?\""
  },
  {
   "id": 71,
@@ -442,96 +442,96 @@
  {
   "id": 88,
   "ja": "トゥリープＦＣ会員０２番\n「あ、まけちゃった！\n　またやろうね！」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Oh, I lost!\n Let's play again!\""
  },
  {
   "id": 89,
   "ja": "トゥリープＦＣ会員０２番\n「ひょっとして、ヨワヨワ？」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Could it be, you're a weakling?\""
  },
  {
   "id": 90,
   "ja": "トゥリープＦＣ会員０２番\n「次は勝負決めるよ！」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"Next time we settle it!\""
  },
  {
   "id": 91,
   "ja": "アーヴァイン\n「ここのガーデンってさぁ～、\n　か～わいい女の子が多くてイイねぇ～」",
-  "en": ""
+  "en": "Irvine\n\"This Garden, y'know~,\n it's great, lots of cu~te girls~\""
  },
  {
   "id": 92,
   "ja": "アーヴァイン\n「ず～っと考えてたんだけどさぁ～」{01}「{03:30}もアイソ良くしたらどうかなぁ？\n　結構モテると思うんだけどなぁ～」",
-  "en": ""
+  "en": "Irvine\n\"I've been thinkin' a lo~ng time~\"{01}\"{03:30}, why not be a little friendlier?\n I bet you'd be pretty popular~\""
  },
  {
   "id": 93,
   "ja": "アーヴァイン\n「う～ん、困ったねぇ～」{01}「ポニーテールの子にしようか、\n　ショートの子にしようか、\n　茶髪の子にしようか……」",
-  "en": ""
+  "en": "Irvine\n\"Hmm~, what a dilemma~\"{01}\"The girl with the ponytail,\n or the one with short hair,\n or the one with brown hair...\""
  },
  {
   "id": 94,
   "ja": "アーヴァイン\n「カードゲーム？\n　僕が相手するのは女の子だけさ～」",
-  "en": ""
+  "en": "Irvine\n\"A card game?\n I only play with girls~\""
  },
  {
   "id": 95,
   "ja": "セルフィ\n「たまには普通の制服ってのもいいよね～。\n　ＳｅｅＤになってからは着ないもんね～」",
-  "en": ""
+  "en": "Selphie\n\"Regular uniforms are nice once in a while~.\n We don't wear 'em once we're SeeD~\""
  },
  {
   "id": 96,
   "ja": "セルフィ\n「ＳｅｅＤ服ってカッコイイよね～。\n　なんかアタマ良さそうにみえるよね～」",
-  "en": ""
+  "en": "Selphie\n\"SeeD uniforms are so cool~.\n They kinda make you look smart~\""
  },
  {
   "id": 97,
   "ja": "セルフィ\n「『ガーデンスクウェア』の書き込みって\n　おもしろいね～」",
-  "en": ""
+  "en": "Selphie\n\"The posts on 'Garden Square'\n are so fun~\""
  },
  {
   "id": 98,
   "ja": "セルフィ\n「これって、ガーデン内のことが分かって\n　べんりだよね～」",
-  "en": ""
+  "en": "Selphie\n\"You find out what's going on in\n Garden, it's super handy~\""
  },
  {
   "id": 99,
   "ja": "セルフィ\n「書き込みしてる人のイニシャル、\n　すっごく気になるよね～」{01}「あ、でもでも～、\n　マナーはちゃんと守らないとダメだよね～。\n　みんなで楽しくやらないと！」",
-  "en": ""
+  "en": "Selphie\n\"The initials of the people posting,\n I'm sooo curious who they are~\"{01}\"Oh, but, but~,\n you gotta follow good manners~.\n Everyone's gotta have fun together!\""
  },
  {
   "id": 100,
   "ja": "『遅刻に注意すること。\n　常習者にはペナルティーを科す。\n　　【風紀委員会】　　』",
-  "en": ""
+  "en": "\"Beware of tardiness.\n Habitual offenders will be penalized.\n    [Disciplinary Committee]    \""
  },
  {
   "id": 101,
   "ja": "『指定された場所以外での\n　魔法の使用を厳禁する。\n　　【風紀委員会】　　』",
-  "en": ""
+  "en": "\"Use of magic outside designated\n areas is strictly prohibited.\n    [Disciplinary Committee]    \""
  },
  {
   "id": 102,
   "ja": "『　【文化委員会より】\n　学園祭実行委員募集中！』",
-  "en": ""
+  "en": "\"  [From the Culture Committee]\n Now recruiting Festival Committee members!\""
  },
  {
   "id": 103,
   "ja": "『　【学生食堂より】\n　パンを買うときはマナーを守って並ぶこと。\n　また、パンを巡るトラブルのないように。』",
-  "en": ""
+  "en": "\"  [From the Cafeteria]\n When buying bread, line up with good manners.\n And let there be no trouble over the bread.\""
  },
  {
   "id": 104,
   "ja": "『制服を改造してはならない。\n　改造制服は即没収、処分する。\n　　【風紀委員会】　　』",
-  "en": ""
+  "en": "\"Uniforms must not be altered.\n Altered uniforms will be seized and disposed of.\n    [Disciplinary Committee]    \""
  },
  {
   "id": 105,
   "ja": "トゥリープＦＣ会員０３番\n「キミもトゥリープＦＣに入らない？」",
-  "en": ""
+  "en": "Trepe FC Member No. 03\n\"Wanna join the Trepe FC too?\""
  },
  {
   "id": 106,
   "ja": "トゥリープＦＣ会員０２番\n「あなた、ここのガーデンの人じゃないね」",
-  "en": ""
+  "en": "Trepe FC Member No. 02\n\"You're not from this Garden\""
  }
 ]
