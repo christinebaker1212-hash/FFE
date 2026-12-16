@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "駅員\n「{0E:22}って小さな観光地だろ？\n　だから、電車の本数は少ないし\n　仕事は楽でいいんだけど……」{01}「退屈で退屈で、眠くて死にそうだ！\n　……何か事件は起きないかな？」",
-  "en": "Station Attendant\n\"{0E:22}'s a small tourist spot, right?\n So there aren't many trains,\n and the work's nice and easy, but...\"{01}\"I'm so bored, so bored, I'm sleepy to death!\n ...Won't something happen?\""
+  "en": "Station Attendant\n\"{0E:22}'s a small tourist spot, right?\n So there aren't many trains,\n and the work's nice and easy, but...\"{01}\"I'm bored, bored, bored, so sleepy I could die!\n ...Won't something happen?\""
  },
  {
   "id": 1,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「そんな事件を\n　待っているのにっ！！！」",
-  "en": "\"Those are the events\n I'm waiting for!!!\""
+  "en": "\"Those are the incidents\n I've been waiting for!!!\""
  },
  {
   "id": 4,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「もうあんな事件は、こりごりです」",
-  "en": "\"I've had enough of that kind of event.\""
+  "en": "\"I've had it with incidents like that.\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「あの子、あなたの家の場所を尋ねて来たわよ\n　なんか用事でもあるんじゃないの？」",
-  "en": "\"She came asking where your house is.\n Doesn't she have some business with you?\""
+  "en": "\"She came asking where your house is.\n I bet she's got some business with you.\""
  },
  {
   "id": 13,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "「ここの前は、{0E:24}に滞在していたの。\n　{0E:20}に占領されているわりには\n　明るい雰囲気だったわよ」",
-  "en": "\"Before this, we stayed in {0E:24}.\n For a place occupied by {0E:20},\n the mood there was bright.\""
+  "en": "\"Before this, we stayed in {0E:24}.\n For a place occupied by {0E:20},\n it was surprisingly cheerful.\""
  },
  {
   "id": 24,
@@ -127,42 +127,42 @@
  {
   "id": 25,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Balamb's\n and play a game.\""
  },
  {
   "id": 26,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Galbadia's\n and play a game.\""
  },
  {
   "id": 27,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Trabia's\n and play a game.\""
  },
  {
   "id": 28,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Centra's\n and play a game.\""
  },
  {
   "id": 29,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Dollet's\n and play a game.\""
  },
  {
   "id": 30,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with F.H.'s\n and play a game.\""
  },
  {
   "id": 31,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Space's\n and play a game.\""
  },
  {
   "id": 32,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Esta's\n and play a game.\""
  },
  {
   "id": 33,
@@ -172,82 +172,82 @@
  {
   "id": 34,
   "ja": "{06:25}『オープン』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Open\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Open\"{06:27} rule spread to this area."
  },
  {
   "id": 35,
   "ja": "{06:25}『セイム』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Same\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Same\"{06:27} rule spread to this area."
  },
  {
   "id": 36,
   "ja": "{06:25}『プラス』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Plus\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Plus\"{06:27} rule spread to this area."
  },
  {
   "id": 37,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule spread to this area."
  },
  {
   "id": 38,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule spread to this area."
  },
  {
   "id": 39,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Retry\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Retry\"{06:27} rule spread to this area."
  },
  {
   "id": 40,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule spread to this area."
  },
  {
   "id": 41,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Elemental\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Elemental\"{06:27} rule spread to this area."
  },
  {
   "id": 42,
   "ja": "このエリアから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Open\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Open\"{06:27} rule died out in this area."
  },
  {
   "id": 43,
   "ja": "このエリアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Same\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Same\"{06:27} rule died out in this area."
  },
  {
   "id": 44,
   "ja": "このエリアから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Plus\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Plus\"{06:27} rule died out in this area."
  },
  {
   "id": 45,
   "ja": "このエリアから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule died out in this area."
  },
  {
   "id": 46,
   "ja": "このエリアから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule died out in this area."
  },
  {
   "id": 47,
   "ja": "このエリアから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Retry\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Retry\"{06:27} rule died out in this area."
  },
  {
   "id": 48,
   "ja": "このエリアから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule died out in this area."
  },
  {
   "id": 49,
   "ja": "このエリアから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Elemental\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Elemental\"{06:27} rule died out in this area."
  },
  {
   "id": 50,

@@ -40,6 +40,16 @@ CODE["'"] = CODE['’']
 ALIAS = {0x5D: ',', 0x5E: '.'}
 SPACE_WIDTH = 4
 
+# Cells 137/138 ([ and ]) sit one pixel low on the sheet and pick up pixels of their neighbours
+# (clipped at the bottom, stray columns/rows on screen): drawn here instead, in the sheet's style
+# (3 stroke, 1 shadow one pixel right and down), the height of the capitals' stems.
+HAND = {
+    '[': ['......', '..###.', '..#:::', '..#:..', '..#:..', '..#:..', '..#:..', '..#:..',
+          '..#:..', '..#:..', '..###.', '...:::'],
+    ']': ['......', '..###.', '...:#:', '....#:', '....#:', '....#:', '....#:', '....#:',
+          '....#:', '....#:', '..###:', '...:::'],
+}
+
 def sheet_glyphs():
     a = np.array(Image.open(SHEET).convert('RGB')).astype(int)
     pad = np.zeros((a.shape[0], 252 - a.shape[1], 3), int) + [0, 60, 51]   # sheet is 251 px wide
@@ -57,6 +67,11 @@ def sheet_glyphs():
         cols = np.nonzero(g.any(0))[0]
         width = int(cols.max()) if len(cols) else SPACE_WIDTH
         out[ch] = (g, max(1, min(15, width)))
+    for ch, rows in HAND.items():
+        g = np.zeros((12, 12), np.uint8)
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row): g[y, x] = '.:+#'.index(c)
+        out[ch] = (g, max(len(r.rstrip('.')) for r in rows) - 1)
     return out
 
 def build(root130):

@@ -5,6 +5,7 @@
                            any whose identical ja is already translated elsewhere
   tr.py put FILE           read a batch file and store the translations, then propagate each
                            to every message with the identical ja (all fields)
+  tr.py revise FILE        the same, overwriting the existing text everywhere (editing passes)
   tr.py check [FIELD...]   validate translated messages (tokens, lines, pages, characters, width)
   tr.py stats              progress
 
@@ -133,7 +134,7 @@ def todo(name, mx=10 ** 9):
         print('@%s %d' % (name, r['id'])); print(r['ja'])
     if changed: save(name, rows)
 
-def put(path):
+def put(path, force=False):
     ent = []; cur = None
     for line in open(path, encoding='utf-8').read().split('\n'):
         if line.startswith('@'):
@@ -158,8 +159,8 @@ def put(path):
         for r in rows:
             if r['ja'] not in t: continue
             src, en = t[r['ja']]
-            # other files only take the text where they have none yet
-            if r['en'] != en and (src == f or not r['en']): r['en'] = en; ch = True; n += 1
+            # other files only take the text where they have none yet (unless force: revisions)
+            if r['en'] != en and (src == f or not r['en'] or force): r['en'] = en; ch = True; n += 1
         if ch: save(f, rows)
     print('stored %d entries, %d messages updated' % (len(ent), n))
 
@@ -180,5 +181,6 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'todo': todo(a[1], int(a[2]) if len(a) > 2 else 10 ** 9)
     elif a[0] == 'put': put(a[1])
+    elif a[0] == 'revise': put(a[1], force=True)
     elif a[0] == 'check': check(a[1:])
     elif a[0] == 'stats': stats(a[1] if len(a) > 1 else None)

@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "ガルバディア兵\n「こんな小さな街こそが怪しいと\n　{06:23}司令官{06:27}どのは、にらんでいるそうだ」",
-  "en": "Galbadian Soldier\n\"I hear the {06:23}Commandant{06:27} suspects\n it's exactly a small town like this one.\""
+  "en": "Galbadian Soldier\n\"Little towns like this are the most suspect,\n or so the {06:23}Commandant{06:27} reckons.\""
  },
  {
   "id": 4,
   "ja": "「しかし、エルオーネという名前だけで\n　この広い世界から、たった１人の女を\n　探し出せると思うか？」",
-  "en": "\"But with just the name Ellone, do you\n think you can find one single woman\n in this whole wide world?\""
+  "en": "\"But with nothing but the name Ellone,\n do you really think they can find one woman\n in this whole wide world?\""
  },
  {
   "id": 5,
   "ja": "ガルバディア兵\n「俺は探し出せると思うね。　その女がどんな女でも\n　イデア様からは逃れられない」",
-  "en": "Galbadian Soldier\n\"I think she can be found. Whatever she's like,\n she can't escape from Lady Edea.\""
+  "en": "Galbadian Soldier\n\"I say they'll find her. No matter who she is,\n she can't escape Lady Edea.\""
  },
  {
   "id": 6,
   "ja": "「そして、イデア様の世界が始まるのさ。\n　俺たちガルバディアの世界もな」",
-  "en": "\"And then Lady Edea's world begins.\n And our world, Galbadia's, too.\""
+  "en": "\"And then Lady Edea's world will begin.\n And so will ours, the world of Galbadia.\""
  },
  {
   "id": 7,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ガルバディア兵\n「エルオーネ探しじゃなくて\n　{06:22}指揮官{06:27}どの探しか？」{01}「……ああ、もしかして\n　{06:23}司令官{06:27}さまが探してるのか……？」",
-  "en": "Galbadian Soldier\n\"Not looking for Ellone, but\n looking for the {06:22}Commander{06:27}?\"{01}\"...Ah, could it be\n the Lady {06:23}Commandant{06:27} is looking for him...?\""
+  "en": "Galbadian Soldier\n\"So you're not after Ellone,\n you're after the {06:22}Commander{06:27}?\"{01}\"...Oh, don't tell me\n the Lady {06:23}Commandant{06:27} is looking for him...?\""
  },
  {
   "id": 16,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "「お店に置いてあるものが、\n　もうそろそろ限界だそうよ」",
-  "en": "\"They say what's in the shops\n is just about at its limit.\""
+  "en": "\"They say the shops\n can't hold out much longer.\""
  },
  {
   "id": 18,
   "ja": "「ディンさんのおかげで\n　パニックは起きてないけど、\n　ないものは、どうしようもない」",
-  "en": "\"Thanks to Mrs. Din,\n there's been no panic,\n but what isn't there just isn't there.\""
+  "en": "\"Thanks to Mrs. Din,\n nobody's panicking,\n but when there's none, there's none.\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "「そのエルオーネという人は、\n　本当にこの街にいるのかしら？」",
-  "en": "\"I wonder if this Ellone person\n is really in this town?\""
+  "en": "\"Is this Ellone person\n really here in town, I wonder?\""
  },
  {
   "id": 21,
@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "「{06:22}指揮官{06:27}ねぇ……。\n　それって、あいつらの仲間なのに\n　兵士の格好してない人？　違うかしら？」",
-  "en": "\"The {06:22}Commander{06:27}, huh....\n You mean the one who's one of them\n but doesn't dress like a soldier? No?\""
+  "en": "\"The {06:22}Commander{06:27}, huh...\n You mean the one who's with them\n but doesn't dress like a soldier? Am I wrong?\""
  },
  {
   "id": 24,
   "ja": "「その人だったら、少し前に\n　すごい『におい』をまき散らしながら\n　駅に入っていったのは見たんだけど……」",
-  "en": "\"If it's him, a little while ago I saw him\n go into the station, giving off\n an awful 'smell'...\""
+  "en": "\"If it's him, a little while ago\n I saw him go into the station, trailing\n an awful 'smell' behind him...\""
  },
  {
   "id": 25,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "「なんか……{09:58}\n　あのね、怒らないでよ？\n　親切で言うのよ？」",
-  "en": "\"Somehow...{09:58}\n Listen, don't get mad, OK?\n I'm saying it to be nice, OK?\""
+  "en": "\"Um...{09:58}\n Listen, don't get mad, OK?\n I mean this kindly, all right?\""
  },
  {
   "id": 27,
   "ja": "「なんか……{09:50}\n　あなたたちから……{09:50}\n　すごい『におい』が、するのよね……」",
-  "en": "\"Somehow...{09:50}\n from you guys...{09:50}\n there's an awful 'smell'...\""
+  "en": "\"It's just...{09:50}\n you guys...{09:50}\n have this awful 'smell' about you...\""
  },
  {
   "id": 28,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "「見張りと話していてくれてたから\n　オイラ、ホテルのおっちゃんと話せたぜ！」",
-  "en": "\"'Cause you were talkin' to the guard,\n I got to talk to the hotel mister!\""
+  "en": "\"'Cause you were talkin' to the guard,\n I got to talk to the hotel guy!\""
  },
  {
   "id": 41,

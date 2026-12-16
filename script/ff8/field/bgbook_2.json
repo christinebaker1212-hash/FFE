@@ -407,82 +407,82 @@
  {
   "id": 81,
   "ja": "{06:25}『オープン』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Open\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Open\"{06:27} rule spread to this area."
  },
  {
   "id": 82,
   "ja": "{06:25}『セイム』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Same\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Same\"{06:27} rule spread to this area."
  },
  {
   "id": 83,
   "ja": "{06:25}『プラス』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Plus\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Plus\"{06:27} rule spread to this area."
  },
  {
   "id": 84,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule spread to this area."
  },
  {
   "id": 85,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule spread to this area."
  },
  {
   "id": 86,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Retry\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Retry\"{06:27} rule spread to this area."
  },
  {
   "id": 87,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule spread to this area."
  },
  {
   "id": 88,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Elemental\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Elemental\"{06:27} rule spread to this area."
  },
  {
   "id": 89,
   "ja": "このエリアから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Open\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Open\"{06:27} rule died out in this area."
  },
  {
   "id": 90,
   "ja": "このエリアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Same\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Same\"{06:27} rule died out in this area."
  },
  {
   "id": 91,
   "ja": "このエリアから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Plus\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Plus\"{06:27} rule died out in this area."
  },
  {
   "id": 92,
   "ja": "このエリアから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule died out in this area."
  },
  {
   "id": 93,
   "ja": "このエリアから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule died out in this area."
  },
  {
   "id": 94,
   "ja": "このエリアから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Retry\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Retry\"{06:27} rule died out in this area."
  },
  {
   "id": 95,
   "ja": "このエリアから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule died out in this area."
  },
  {
   "id": 96,
   "ja": "このエリアから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Elemental\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Elemental\"{06:27} rule died out in this area."
  },
  {
   "id": 97,

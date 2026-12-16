@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "運転手\n「くそ、このポンコツ！\n　こんなとこで立ち往生しやがって……」{01}「急ブレーキに弱いんだよ、こいつ。\n　大切に乗ってきたのになぁ」",
-  "en": "Driver\n\"Dammit, you piece of junk!\n Stalling out in a place like this...\"{01}\"Can't handle sudden braking, this thing.\n And I drove it so carefully.\""
+  "en": "Driver\n\"Dammit, you piece of junk!\n Stalling out in a place like this...\"{01}\"This thing can't take hard braking.\n And I've always driven it so carefully.\""
  },
  {
   "id": 1,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "レンタカー受付\n「今はねぇ、出払っちゃっているのよ\n　ごめんなさいねぇ」",
-  "en": "Car Rental Clerk\n\"Right now they're all out,\n I'm so sorry.\""
+  "en": "Car Rental Clerk\n\"They're all out right now.\n I'm so sorry.\""
  },
  {
   "id": 4,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「お、ＳｅｅＤが出るのか！？\n　なんだ、どこの戦争だ？」",
-  "en": "\"Oh, SeeD are heading out!?\n What, which war?\""
+  "en": "\"Oh, SeeD are heading out!?\n What, where's the war?\""
  },
  {
   "id": 16,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "整備士\n「兄ちゃん\n　整備士に興味はないかい？」{01}「俺の腕を伝える弟子が欲しくてな\n　実は、１人、目をつけていたんだが\n　逃げられちまった」{01}「人には何の才能があるかわからないぞ？\n　おまえに眠っている整備士の才能を\n　開花させてみないか？」",
-  "en": "Mechanic\n\"Young fella,\n ever thought about being a mechanic?\"{01}\"I want an apprentice to pass my skills on to.\n Truth is, I had my eye on one,\n but he got away.\"{01}\"You never know what talents you have, see?\n Want to try making the mechanic's talent\n sleeping in you blossom?\""
+  "en": "Mechanic\n\"Young fella,\n ever thought about being a mechanic?\"{01}\"I want an apprentice to pass my skills on to.\n Truth is, I had my eye on one,\n but he got away.\"{01}\"You never know where your talents lie, see?\n Why not let the mechanic's talent\n sleeping inside you bloom?\""
  },
  {
   "id": 20,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "新弟子\n「師匠がベタぼめしているゼルって人\n　俺は、まだ、会ったことないんだ」{01}「いったい、どんな凄い人なんだろう……？」",
-  "en": "New Apprentice\n\"This Zell guy my master praises to the skies,\n I've never met him yet.\"{01}\"Just how amazing could he be...?\""
+  "en": "New Apprentice\n\"I've never met this Zell guy\n my master's always praising to the skies.\"{01}\"Just how amazing could he be...?\""
  },
  {
   "id": 22,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "整備士\n「おお！　ゼルじゃないか！\n　いい所に来たな！」{01}「ここのところのコレを\n　外してくれないか？\n　どうも、うまくいかん」",
-  "en": "Mechanic\n\"Oh! If it isn't Zell!\n You came at a good time!\"{01}\"Could you get this thing\n off right here for me?\n It just won't come.\""
+  "en": "Mechanic\n\"Oh! If it isn't Zell!\n You came at a good time!\"{01}\"Could you get this thing here\n off for me?\n I just can't manage it.\""
  },
  {
   "id": 25,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "整備士\n「ディンのおかみさんも\n　おまえの将来を心配してると\n　思うけどな」{01}「まぁ、おまえだから\n　本当に世界の格闘家になるかもな」",
-  "en": "Mechanic\n\"I bet the missus at the Din place\n worries about your future\n too, though.\"{01}\"Well, knowing you, you might really\n become a world-class fighter.\""
+  "en": "Mechanic\n\"Mind you, I bet Mrs. Din\n is worried about\n your future.\"{01}\"Well, knowing you, you might really\n become a world-class fighter.\""
  },
  {
   "id": 31,
@@ -177,12 +177,12 @@
  {
   "id": 35,
   "ja": "整備士\n「ははは\n　悪い噂なら、思い当たることが\n　たくさんありすぎるか？」",
-  "en": "Mechanic\n\"Hahaha.\n If it's bad stories, too many\n come to mind, eh?\""
+  "en": "Mechanic\n\"Hahaha.\n If it's bad stories, you've got\n too many to count, eh?\""
  },
  {
   "id": 36,
   "ja": "新弟子\n「いや～、ゼル先輩の伝説には\n　頭が下がりますですよ」",
-  "en": "New Apprentice\n\"Oh, Mr. Zell's legends\n have me bowing my head in respect.\""
+  "en": "New Apprentice\n\"Gosh, Mr. Zell's legends\n have me humbly in awe, sir.\""
  },
  {
   "id": 37,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "アーヴァイン\n「へぇ～\n　僕の伝説とどっちが凄いか\n　教えてみてよ～」",
-  "en": "Irvine\n\"Ohh~,\n tell me whose legend's more amazing,\n his or mine~\""
+  "en": "Irvine\n\"Ohh~,\n so whose legend's more amazing,\n his or mine? Do tell~\""
  },
  {
   "id": 41,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "ゼル\n「まぁーなー。\n　身体の鍛え方が違うからな」",
-  "en": "Zell\n\"Weeell, yeah.\n I train my body different, y'know.\""
+  "en": "Zell\n\"Weeell, yeah.\n My body's on a whole other level, y'know.\""
  },
  {
   "id": 44,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "アーヴァイン\n「フッ、負けたよ……\n　きみのバカさ加減には……」",
-  "en": "Irvine\n\"Heh, I lose...\n to how dumb you are...\""
+  "en": "Irvine\n\"Heh, you win...\n at being an idiot...\""
  },
  {
   "id": 46,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "「兄貴とみなさまのおかげです！\n　親方も、草葉のかげで喜んでいるに\n　違いありません」",
-  "en": "\"Thanks to you, big bro, and everyone!\n The Boss must be rejoicing\n in his grave, I'm sure.\""
+  "en": "\"Thanks to you, big bro, and all of you!\n I'm sure the Boss is smiling down\n on us from heaven.\""
  },
  {
   "id": 57,
@@ -312,7 +312,7 @@
  {
   "id": 62,
   "ja": "「あの子、あなたの家の場所を尋ねて来たわよ\n　なんか用事でもあるんじゃないの？」",
-  "en": "\"She came asking where your house is.\n Doesn't she have some business with you?\""
+  "en": "\"She came asking where your house is.\n I bet she's got some business with you.\""
  },
  {
   "id": 63,
@@ -322,42 +322,42 @@
  {
   "id": 64,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Balamb's\n and play a game.\""
  },
  {
   "id": 65,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Galbadia's\n and play a game.\""
  },
  {
   "id": 66,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Trabia's\n and play a game.\""
  },
  {
   "id": 67,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Centra's\n and play a game.\""
  },
  {
   "id": 68,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Dollet's\n and play a game.\""
  },
  {
   "id": 69,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with F.H.'s\n and play a game.\""
  },
  {
   "id": 70,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Space's\n and play a game.\""
  },
  {
   "id": 71,
   "ja": "「君、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game.\""
+  "en": "\"I hear you know some rules\n they don't play around here.\n Let's mix the rules here with Esta's\n and play a game.\""
  },
  {
   "id": 72,
@@ -367,82 +367,82 @@
  {
   "id": 73,
   "ja": "{06:25}『オープン』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Open\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Open\"{06:27} rule spread to this area."
  },
  {
   "id": 74,
   "ja": "{06:25}『セイム』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Same\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Same\"{06:27} rule spread to this area."
  },
  {
   "id": 75,
   "ja": "{06:25}『プラス』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Plus\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Plus\"{06:27} rule spread to this area."
  },
  {
   "id": 76,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule spread to this area."
  },
  {
   "id": 77,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule spread to this area."
  },
  {
   "id": 78,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Retry\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Retry\"{06:27} rule spread to this area."
  },
  {
   "id": 79,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule spread to this area."
  },
  {
   "id": 80,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのエリアに伝わった",
-  "en": "{06:25}\"Elemental\"{06:27} rule came to this area."
+  "en": "The {06:25}\"Elemental\"{06:27} rule spread to this area."
  },
  {
   "id": 81,
   "ja": "このエリアから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Open\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Open\"{06:27} rule died out in this area."
  },
  {
   "id": 82,
   "ja": "このエリアから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Same\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Same\"{06:27} rule died out in this area."
  },
  {
   "id": 83,
   "ja": "このエリアから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Plus\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Plus\"{06:27} rule died out in this area."
  },
  {
   "id": 84,
   "ja": "このエリアから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Random Hand\"{06:27} rule died out in this area."
  },
  {
   "id": 85,
   "ja": "このエリアから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Sudden Death\"{06:27} rule died out in this area."
  },
  {
   "id": 86,
   "ja": "このエリアから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Retry\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Retry\"{06:27} rule died out in this area."
  },
  {
   "id": 87,
   "ja": "このエリアから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Wall Same\"{06:27} rule died out in this area."
  },
  {
   "id": 88,
   "ja": "このエリアから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": "{06:25}\"Elemental\"{06:27} rule died out in this area."
+  "en": "The {06:25}\"Elemental\"{06:27} rule died out in this area."
  },
  {
   "id": 89,

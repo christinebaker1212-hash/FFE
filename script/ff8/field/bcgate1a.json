@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "ホテルマン\n「街の中はどうなっているんだろう……？\n　数日で解放されると言うのは、やはり、うそなのか？」",
-  "en": "Hotel Owner\n\"What's happening inside the town...?\n So \"freed in a few days\" was a lie after all?\""
+  "en": "Hotel Owner\n\"What's going on inside the town...?\n So 'free in a few days' was a lie after all?\""
  },
  {
   "id": 8,
@@ -47,17 +47,17 @@
  {
   "id": 9,
   "ja": "「早くそばに行ってやりたいなぁ。\n　じいさんも大丈夫かなぁ？」",
-  "en": "\"I want to be by her side soon.\n I wonder if the old man's OK too?\""
+  "en": "\"I want to get back to her soon.\n I hope the old man's OK too.\""
  },
  {
   "id": 10,
   "ja": "ガルバディア兵\n「現在、この街は\n　魔女イデア様の名の下に制圧されている！」",
-  "en": "Galbadian Soldier\n\"This town is currently subjugated\n in the name of the Witch, Lady Edea!\""
+  "en": "Galbadian Soldier\n\"This town is now under occupation\n in the name of the Witch, Lady Edea!\""
  },
  {
   "id": 11,
   "ja": "「制圧されている間は\n　街の出入りは禁止だ！\n　期間は数日間だ！」",
-  "en": "\"While it is under subjugation,\n entering or leaving town is forbidden!\n This will last a few days!\""
+  "en": "\"While the occupation lasts,\n no one may enter or leave town!\n It will last a few days!\""
  },
  {
   "id": 12,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ゼル\n「……こんな小さな街に\n　何かあるっていうのか？」",
-  "en": "Zell\n\"...Somethin' in a tiny town\n like this, or what?\""
+  "en": "Zell\n\"...What's so special about\n a tiny town like this?\""
  },
  {
   "id": 16,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "ガルバディア兵\n「出入り禁止だ！\n　出入り禁止とは、出るのも入るのも禁止\n　と言う意味だ。{09:58}　わかるか？」",
-  "en": "Galbadian Soldier\n\"Entry and exit are forbidden!\n Entry and exit forbidden means both entering\n and leaving are forbidden.{09:58} Understand?\""
+  "en": "Galbadian Soldier\n\"No one goes in or out!\n 'No one goes in or out' means no going in\n and no going out.{09:58} Got it?\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "{03:30}\n「さっき出入り禁止だと言ったな」",
-  "en": "{03:30}\n\"You said entry and exit are forbidden.\""
+  "en": "{03:30}\n\"You said no one goes in or out.\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「……残念だな。{09:30}\n　エルオーネという有益な情報も……」",
-  "en": "\"...Too bad.{09:30}\n Useful information about Ellone, too...\""
+  "en": "\"...Pity.{09:30}\n And I had useful information about Ellone...\""
  },
  {
   "id": 25,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "ガルバディア兵\n「少しでも何かわかったなら\n　ホテルに滞在中の{06:23}司令官{06:27}さまに会え！」{01}「たんまり　礼を、はずんでくれるはずだ」",
-  "en": "Galbadian Soldier\n\"If you learn even a little, see the Lady\n {06:23}Commandant{06:27} staying at the hotel!\"{01}\"She's sure to reward you handsomely.\""
+  "en": "Galbadian Soldier\n\"If you learn anything at all, go see the Lady\n {06:23}Commandant{06:27} at the hotel!\"{01}\"She's sure to reward you handsomely.\""
  },
  {
   "id": 30,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "「それよりも、何かわかったか？\n　{06:23}司令官{06:27}さまに会ったか？」",
-  "en": "\"More importantly, find anything out?\n Did you see the Lady {06:23}Commandant{06:27}?\""
+  "en": "\"Never mind that, did you find anything out?\n Did you see the Lady {06:23}Commandant{06:27}?\""
  },
  {
   "id": 33,
   "ja": "ガルバディア兵\n「無許可の者は、街から出すなという命令だ！」",
-  "en": "Galbadian Soldier\n\"Orders: nobody leaves town unauthorized!\""
+  "en": "Galbadian Soldier\n\"Orders! No one leaves town without leave!\""
  },
  {
   "id": 34,
