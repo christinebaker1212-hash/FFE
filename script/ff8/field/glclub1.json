@@ -12,17 +12,17 @@
  {
   "id": 2,
   "ja": "（もちっと歩きまわっか）\n（ありがたい！）\n{06:21}（なんだこれは！）{06:27}",
-  "en": "(Gonna walk around a little more.)\n(Much obliged!)\n{06:21}(What is this!){06:27}"
+  "en": "(Gonna walk around a little more.)\n(Much obliged!)\n{06:21}(What is this?!){06:27}"
  },
  {
   "id": 3,
   "ja": "{06:21}（なんだこれは！）{06:27}",
-  "en": "{06:21}(What is this!){06:27}"
+  "en": "{06:21}(What is this?!){06:27}"
  },
  {
   "id": 4,
   "ja": "（もちっと歩きまわっか）\n（早く座ろ～ぜえ）\n{06:21}（どういうことなんだ？）{06:27}",
-  "en": "(Gonna walk around a little more.)\n(Let's sit down already)\n{06:21}(What's going on?){06:27}"
+  "en": "(Gonna walk around a little more.)\n(Let's sit down already.)\n{06:21}(What's going on?){06:27}"
  },
  {
   "id": 5,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ラグナ\n「なんだ？」",
-  "en": "Laguna\n\"What the?\""
+  "en": "Laguna\n\"What the...?\""
  },
  {
   "id": 10,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "{06:21}（なんだよこれッ！\n　オレ、どうなってるんだよッ！）{06:27}",
-  "en": "{06:21}(What the hell is this!\n What's happening to me!){06:27}"
+  "en": "{06:21}(What the hell is this?!\n What's happening to me?!){06:27}"
  },
  {
   "id": 22,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "キロス\n「君は期待をうらぎれない男だ。\n　さあ、ステージへ行きアピールしてくるのだ」",
-  "en": "Kiros\n\"You're a man who won't betray expectations.\n Now, go to the stage and make your pitch.\""
+  "en": "Kiros\n\"You're a man who never lets us down.\n Now, go to the stage and make your pitch.\""
  },
  {
   "id": 33,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "ラグナ\n「そういうこと言うなって！\n　本当になったらどうすんだよ！」",
-  "en": "Laguna\n\"Don't say stuff like that!\n What if it really happens!\""
+  "en": "Laguna\n\"Don't say stuff like that!\n What if it really happens?!\""
  },
  {
   "id": 48,
@@ -247,12 +247,12 @@
  {
   "id": 49,
   "ja": "（オレ、夢見てるのか？\n　{06:21}……これは夢だ……そう思うのが一番楽だ{06:27}）",
-  "en": "(Am I dreamin'?\n {06:21}...It's a dream... easiest to think so{06:27})"
+  "en": "(Am I dreamin'?\n {06:21}...It's a dream... easiest to think so.{06:27})"
  },
  {
   "id": 50,
   "ja": "（いや、これは夢じゃない！\n　{06:21}……夢にしてはなんか変だ{06:27}）",
-  "en": "(No, this ain't a dream!\n {06:21}...For a dream, something's off{06:27})"
+  "en": "(No, this ain't a dream!\n {06:21}...For a dream, something's off.{06:27})"
  },
  {
   "id": 51,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "（{06:21}……夢なら……さめてくれ{06:27}）",
-  "en": "({06:21}...If this is a dream... let me wake up{06:27})"
+  "en": "({06:21}...If this is a dream... let me wake up.{06:27})"
  },
  {
   "id": 54,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "ラグナ\n「な、なんだよ！\n　もう少しいいだろ？」",
-  "en": "Laguna\n\"Wh-what!\n Stay a little longer, c'mon.\""
+  "en": "Laguna\n\"Wh-what?!\n Stay a little longer, c'mon.\""
  },
  {
   "id": 70,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "ジュリア\n「あのね、提案なんだけど……\n　（私の部屋で話さない？\n　　ここに部屋を借りてるの）」",
-  "en": "Julia\n\"Say, I have a suggestion...\n (Why don't we talk in my room?\n   I'm renting a room here)\""
+  "en": "Julia\n\"Say, I have a suggestion...\n (Why don't we talk in my room?\n   I'm renting a room here.)\""
  },
  {
   "id": 86,
@@ -437,7 +437,7 @@
  {
   "id": 87,
   "ja": "ジュリア\n「だって……」{01}「（ここ、話しにくい雰囲気でしょ？\n　　みんな聞き耳たててる）」",
-  "en": "Julia\n\"Well...\"{01}\"(It's hard to talk in here, isn't it?\n   Everyone's eavesdropping)\""
+  "en": "Julia\n\"Well...\"{01}\"(It's hard to talk in here, isn't it?\n   Everyone's eavesdropping.)\""
  },
  {
   "id": 88,
@@ -457,7 +457,7 @@
  {
   "id": 91,
   "ja": "ジュリア\n「じゃあ、先に行って待ってる。\n　部屋は……フロントで聞いてね」",
-  "en": "Julia\n\"Then I'll go ahead and wait.\n For the room... ask at the front desk.\""
+  "en": "Julia\n\"Then I'll go ahead and wait.\n As for the room... ask at the front desk.\""
  },
  {
   "id": 92,
@@ -467,22 +467,22 @@
  {
   "id": 93,
   "ja": "（オレ、夢見てるのか？\n　{06:21}……これは夢だ……そう思うのが一番楽だ{06:27}）",
-  "en": "(Am I dreamin'?\n {06:21}...It's a dream... easiest to think so{06:27})"
+  "en": "(Am I dreamin'?\n {06:21}...It's a dream... easiest to think so.{06:27})"
  },
  {
   "id": 94,
   "ja": "（いや、これは夢じゃない！\n　{06:21}……夢にしてはなんか変だ{06:27}）",
-  "en": "(No, this ain't a dream!\n {06:21}...For a dream, something's off{06:27})"
+  "en": "(No, this ain't a dream!\n {06:21}...For a dream, something's off.{06:27})"
  },
  {
   "id": 95,
   "ja": "（ジュリアがオレと話したいだと。\n　　　　{06:21}……こいつの頭の中……うるさいな{06:27}）",
-  "en": "(Julia says she wants to talk with me.\n      {06:21}...It's noisy... in this guy's head{06:27})"
+  "en": "(Julia says she wants to talk with me.\n      {06:21}...It's noisy... in this guy's head.{06:27})"
  },
  {
   "id": 96,
   "ja": "（しかも２人きりでだってよ。\n　どうするどうするラグナさんよ{06:21}勝手にしてくれ{06:27}）",
-  "en": "(And just the two of us, she says.\n What now, what now, Laguna{06:21}Do what you want{06:27})"
+  "en": "(And just the two of us, she says.\n What now, what now, Laguna{06:21}Do what you want.{06:27})"
  },
  {
   "id": 97,
@@ -497,7 +497,7 @@
  {
   "id": 99,
   "ja": "（{06:21}……夢なら……さめてくれ{06:27}）",
-  "en": "({06:21}...If this is a dream... let me wake up{06:27})"
+  "en": "({06:21}...If this is a dream... let me wake up.{06:27})"
  },
  {
   "id": 100,
@@ -517,7 +517,7 @@
  {
   "id": 103,
   "ja": "「一般兵よ、知ってると思うが\n　私はジュリアの私設ボディーガードだ。\n　おとなしくしているんだぞ」",
-  "en": "\"Private, as I believe you know,\n I am Julia's personal bodyguard.\n You keep quiet now.\""
+  "en": "\"Private, as I believe you know,\n I am Julia's personal bodyguard.\n Now behave yourself.\""
  },
  {
   "id": 104,
@@ -567,7 +567,7 @@
  {
   "id": 113,
   "ja": "（おれは任務遂行したんだからよ、\n　どうどうとあいつらに報告するんだ）",
-  "en": "(I carried out the mission, see,\n so I'll report to those guys, proud and tall.)"
+  "en": "(I carried out the mission, see,\n so I'll report to those guys, head held high.)"
  },
  {
   "id": 114,

@@ -527,17 +527,17 @@
  {
   "id": 105,
   "ja": "（……な、なんだよ）",
-  "en": "(...Wh-what)"
+  "en": "(...Wh-what?)"
  },
  {
   "id": 106,
   "ja": "ゼル\n「{03:30}、早く行こうぜ！」{01}「あいつらより先に現地到着だ。\n　そいでなきゃ俺は気いすまねえぜ！」",
-  "en": "Zell\n\"{03:30}, let's get goin'!\"{01}\"We gotta get there before those guys.\n Or else I ain't gonna be satisfied!\""
+  "en": "Zell\n\"{03:30}, let's get goin'!\"{01}\"We gotta get there before those guys.\n Otherwise I ain't gonna be satisfied!\""
  },
  {
   "id": 107,
   "ja": "（あいつはガキか？）",
-  "en": "(Is he a kid?)"
+  "en": "(Is he a child or what?)"
  },
  {
   "id": 108,
@@ -562,7 +562,7 @@
  {
   "id": 112,
   "ja": "{03:30}\n「戦力バランスを考慮した結果だ」",
-  "en": "{03:30}\n\"I considered the balance of our strength.\""
+  "en": "{03:30}\n\"It's about balancing our fighting strength.\""
  },
  {
   "id": 113,
@@ -587,6 +587,6 @@
  {
   "id": 117,
   "ja": "アーヴァイン\n「なぁ～んだ。\n　よくわかってらっしゃる、班長さん」",
-  "en": "Irvine\n\"Wha~t, well.\n You really get it, Mr. Squad Leader.\""
+  "en": "Irvine\n\"Oh, I see~\n You know what's what, Mr. Squad Leader.\""
  }
 ]
