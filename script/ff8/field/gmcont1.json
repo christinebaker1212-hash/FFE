@@ -2,326 +2,326 @@
  {
   "id": 0,
   "ja": "兵士\n「準備完了しました！」",
-  "en": ""
+  "en": "Soldier\n\"Preparations complete!\""
  },
  {
   "id": 1,
   "ja": "兵士\n「こちらも準備完了しました！」",
-  "en": ""
+  "en": "Soldier\n\"Preparations complete here too!\""
  },
  {
   "id": 2,
   "ja": "士官\n「よし、若干のトラブルはあったが、\n　このまま作戦を続行する」{01}「当初の予定からは遅れたが、\n　今から発射の最終ステップに入れ」",
-  "en": ""
+  "en": "Officer\n\"Good. There was some trouble,\n but we'll continue the operation as is\"{01}\"We're behind the original schedule,\n but begin the final launch step now\""
  },
  {
   "id": 3,
   "ja": "兵士\n「了解！」",
-  "en": ""
+  "en": "Soldier\n\"Roger!\""
  },
  {
   "id": 4,
   "ja": "『こちら管制室。　各員に告ぐ。\n　現時刻をもってミサイル発射の\n　最終ステップに入る』{01}『各員は直ちに所定の配置につき、\n　ミサイル発射の最終体制に入れ。\n　　　　　　　　　　　　　以上！』",
-  "en": ""
+  "en": "\"This is Control.  Attention all personnel.\n As of this moment, we enter\n the final missile launch step\"{01}\"All personnel take your posts at once\n and enter final launch readiness.\n                          Over!\""
  },
  {
   "id": 5,
   "ja": "士官\n「ん？　なんだ？」",
-  "en": ""
+  "en": "Officer\n\"Hm?  What is it?\""
  },
  {
   "id": 6,
   "ja": "士官\n「おい、おまえたち！\n　一体なんの用だ？」",
-  "en": ""
+  "en": "Officer\n\"Hey, you there!\n What do you want?\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「ミサイルの座標データの\n　報告にきましたぁ～」",
-  "en": ""
+  "en": "Selphie\n\"We came to report the missile's\n coordinate data, sir~\""
  },
  {
   "id": 8,
   "ja": "士官\n「そうか……」{01}「…………………」{01}「……おまえたち、\n　そこを動くな」",
-  "en": ""
+  "en": "Officer\n\"I see...\"{01}\"...................\"{01}\"...You lot,\n don't move from there\""
  },
  {
   "id": 9,
   "ja": "士官\n「何か怪しいと思っていたが、\n　おまえたちが侵入者だな？！」",
-  "en": ""
+  "en": "Officer\n\"I thought something was off,\n you're the intruders, aren't you?!\""
  },
  {
   "id": 10,
   "ja": "士官\n「かくしてもムダだぞ！」{01}「今の敬礼は我が軍のものとは\n　違っていたからな！」",
-  "en": ""
+  "en": "Officer\n\"Hiding it is useless!\"{01}\"That salute just now wasn't\n our army's!\""
  },
  {
   "id": 11,
   "ja": "（ゲ……ばれたか）",
-  "en": ""
+  "en": "(Yikes... busted)"
  },
  {
   "id": 12,
   "ja": "（せやけど、ここまで来れたんやもん、　ＯＫＯＫ！\n　そろそろやってしもてもええやんね！）",
-  "en": ""
+  "en": "(But we got all the way here, y'know,  OK OK!\n Reckon it's 'bout time we let 'er rip!)"
  },
  {
   "id": 13,
   "ja": "士官\n「何をコソコソしている！？」",
-  "en": ""
+  "en": "Officer\n\"What are you whispering about!?\""
  },
  {
   "id": 14,
   "ja": "士官\n「うわぁっ！」",
-  "en": ""
+  "en": "Officer\n\"Waaah!\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「じゃじゃ～ん！\n　へ～んし～ん！」",
-  "en": ""
+  "en": "Selphie\n\"Ta-da~!\n Trans-for-mation!\""
  },
  {
   "id": 16,
   "ja": "「ふぅ～、やっと脱げたよ～。\n　この軍服ってさ～、\n　くさくてかゆくて最悪～！」",
-  "en": ""
+  "en": "\"Phew~, finally got it off~.\n These uniforms, y'know~,\n they're smelly and itchy, the worst~!\""
  },
  {
   "id": 17,
   "ja": "士官\n「きさまらに邪魔などさせるか！」",
-  "en": ""
+  "en": "Officer\n\"I won't let you get in the way!\""
  },
  {
   "id": 18,
   "ja": "士官\n「来たな！」",
-  "en": ""
+  "en": "Officer\n\"Here they come!\""
  },
  {
   "id": 19,
   "ja": "士官\n「きさまら、よくも作戦の妨害を！」",
-  "en": ""
+  "en": "Officer\n\"How dare you interfere with the operation!\""
  },
  {
   "id": 20,
   "ja": "（ちょっとハデにやりすぎたかな？\n　でも、反省してもしゃあないもんねっ）",
-  "en": ""
+  "en": "(Did I go a little overboard?\n Well, ain't no use cryin' over it now)"
  },
  {
   "id": 21,
   "ja": "セルフィ\n「へへーんだ！」{01}「あんたたちの作戦なんて\n　メッチャクチャにしてやるんだから！」",
-  "en": ""
+  "en": "Selphie\n\"Nyah nyah!\"{01}\"I'm gonna make a total mess\n of your operation!\""
  },
  {
   "id": 22,
   "ja": "士官\n「ここから生きて帰れると思うなよ！」",
-  "en": ""
+  "en": "Officer\n\"Don't think you're leaving here alive!\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「さぁ～て、と！\n　ミサイルの発射を止めて、\n　基地ぶっとばして逃げよう！」",
-  "en": ""
+  "en": "Selphie\n\"All ri~ght!\n Let's stop the missile launch,\n blow up the base, and run!\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「ここでミサイル発射を\n　止められるはずだぜ」",
-  "en": ""
+  "en": "Zell\n\"We oughta be able to\n stop the missile launch here\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「ここが管制室みたいだね。\n　ミサイルの発射、止められるんじゃない？」",
-  "en": ""
+  "en": "{03:34}\n\"This looks like the control room.\n Can't we stop the missile launch here?\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「コントロールパネルのどれかが\n　ミサイルの発射管制装置のはずよ」",
-  "en": ""
+  "en": "Quistis\n\"One of these control panels should be\n the missile launch control device\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「いかにも管制室って感じだな。\n　何かそれっぽい機械がいっぱいだ」",
-  "en": ""
+  "en": "Irvine\n\"Sure looks like a control room.\n Lots of machines that look the part\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「じゃ、手分けして探そうぜ」",
-  "en": ""
+  "en": "Zell\n\"Let's split up and search\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「じゃ、手分けして調べよっか」",
-  "en": ""
+  "en": "{03:34}\n\"Let's split up and check, then\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「じゃあ、手分けして調べましょう」",
-  "en": ""
+  "en": "Quistis\n\"Let's split up and investigate, then\""
  },
  {
   "id": 31,
   "ja": "アーヴァイン\n「じゃ、手分けして探すとするか」",
-  "en": ""
+  "en": "Irvine\n\"Guess we'll split up and search\""
  },
  {
   "id": 32,
   "ja": "セルフィ\n「え～っと……」{01}「………………」{01}「これじゃないみたいだ……」",
-  "en": ""
+  "en": "Selphie\n\"Umm~...\"{01}\"................\"{01}\"Guess it's not this one...\""
  },
  {
   "id": 33,
   "ja": "セルフィ\n「え～っと……」{01}「………………」{01}「あっ、これだぁ～！」",
-  "en": ""
+  "en": "Selphie\n\"Umm~...\"{01}\"................\"{01}\"Ah, this is it~!\""
  },
  {
   "id": 34,
   "ja": "セルフィ\n「こうして、こうして、と……」{01}「………………」{01}「………………」{01}「よしっ、終わりっ！」",
-  "en": ""
+  "en": "Selphie\n\"Like this, and like this...\"{01}\"................\"{01}\"................\"{01}\"Okay, done!\""
  },
  {
   "id": 35,
   "ja": "セルフィ\n「よ～しっ！\n　あとは自爆装置を探すだけっ！」",
-  "en": ""
+  "en": "Selphie\n\"All ri~ght!\n Now we just gotta find the self-destruct!\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「うーん……\n　どうやらこれでもないらしいな……」",
-  "en": ""
+  "en": "Zell\n\"Hmm...\n Looks like it ain't this one either...\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「残りはひとつしかないぜ」",
-  "en": ""
+  "en": "Zell\n\"There's only one left\""
  },
  {
   "id": 38,
   "ja": "セルフィ\n「……と、いうことは……」",
-  "en": ""
+  "en": "Selphie\n\"...Which means...\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「おい、見ろよ。　これだぜ！」",
-  "en": ""
+  "en": "Zell\n\"Hey, look.  This is it!\""
  },
  {
   "id": 40,
   "ja": "ゼル\n「………………」{01}「………………」{01}「よーし！　これで大丈夫だ！」",
-  "en": ""
+  "en": "Zell\n\"................\"{01}\"................\"{01}\"All right!  That oughta do it!\""
  },
  {
   "id": 41,
   "ja": "ゼル\n「でも、基地の自爆装置は\n　ここにはないみたいだぜ」",
-  "en": ""
+  "en": "Zell\n\"But the base's self-destruct device\n don't seem to be here\""
  },
  {
   "id": 42,
   "ja": "{03:34}\n「これじゃないみたいね……」",
-  "en": ""
+  "en": "{03:34}\n\"Doesn't seem to be this one...\""
  },
  {
   "id": 43,
   "ja": "{03:34}\n「そういうことね……」",
-  "en": ""
+  "en": "{03:34}\n\"So that's how it is...\""
  },
  {
   "id": 44,
   "ja": "{03:34}\n「ね、これってそうじゃない？\n　……うん、これだよ！",
-  "en": ""
+  "en": "{03:34}\n\"Hey, isn't this it?\n ...Yeah, this is it!"
  },
  {
   "id": 45,
   "ja": "{03:34}\n「………………」{01}「………………」{01}「発射を中止したよ！\n　これで大丈夫ね！」",
-  "en": ""
+  "en": "{03:34}\n\"................\"{01}\"................\"{01}\"I stopped the launch!\n That should do it!\""
  },
  {
   "id": 46,
   "ja": "{03:34}\n「でも、自爆装置は\n　ここにはないみたいだよ」",
-  "en": ""
+  "en": "{03:34}\n\"But the self-destruct device\n doesn't seem to be here\""
  },
  {
   "id": 47,
   "ja": "キスティス\n「これじゃないらしいわ……」",
-  "en": ""
+  "en": "Quistis\n\"Seems it's not this one...\""
  },
  {
   "id": 48,
   "ja": "キスティス\n「……ということは？」",
-  "en": ""
+  "en": "Quistis\n\"...Which means?\""
  },
  {
   "id": 49,
   "ja": "キスティス\n「これよ、これだわ！」",
-  "en": ""
+  "en": "Quistis\n\"This one, this is it!\""
  },
  {
   "id": 50,
   "ja": "キスティス\n「………………」{01}「………………」{01}「発射を中止したわ。\n　これでひと安心ね」",
-  "en": ""
+  "en": "Quistis\n\"................\"{01}\"................\"{01}\"I've stopped the launch.\n That's a relief\""
  },
  {
   "id": 51,
   "ja": "キスティス\n「でも、基地の自爆装置は\n　ここじゃないみたいね……」",
-  "en": ""
+  "en": "Quistis\n\"But the base's self-destruct device\n doesn't seem to be here...\""
  },
  {
   "id": 52,
   "ja": "アーヴァイン\n「やった！　これだぜ！」",
-  "en": ""
+  "en": "Irvine\n\"All right!  This is it!\""
  },
  {
   "id": 53,
   "ja": "アーヴァイン\n「…って、ウッソ～！\n　こりゃハズレって感じだな」",
-  "en": ""
+  "en": "Irvine\n\"...Not~!\n This one's a dud, looks like\""
  },
  {
   "id": 54,
   "ja": "セルフィ\n「………………」",
-  "en": ""
+  "en": "Selphie\n\"................\""
  },
  {
   "id": 55,
   "ja": "アーヴァイン\n「じゃ、残りはひとつ、だな」",
-  "en": ""
+  "en": "Irvine\n\"Then there's one left\""
  },
  {
   "id": 56,
   "ja": "アーヴァイン\n「お、これじゃねーの？\n　ビンゴって感じだぜぇ～」",
-  "en": ""
+  "en": "Irvine\n\"Oh, ain't this it?\n Bingo, looks like~\""
  },
  {
   "id": 57,
   "ja": "アーヴァイン\n「………………」{01}「………………」{01}「おわったぜ！\n　いっちょあがりっつー感じぃ」",
-  "en": ""
+  "en": "Irvine\n\"................\"{01}\"................\"{01}\"Done!\n One job finished, y'know\""
  },
  {
   "id": 58,
   "ja": "アーヴァイン\n「う～ん、残念だねぇ……\n　自爆装置はここじゃないらしいぜ」",
-  "en": ""
+  "en": "Irvine\n\"Hmmm, too bad...\n Looks like the self-destruct ain't here\""
  },
  {
   "id": 59,
   "ja": "ゼル\n「おい、どこへ行くんだよ！\n　まだここを調べきってないぜ」",
-  "en": ""
+  "en": "Zell\n\"Hey, where're you goin'!\n We ain't done checkin' here yet\""
  },
  {
   "id": 60,
   "ja": "{03:34}\n「ちょっと、どこへ行くの！\n　まだここを調べきってないよ」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, where are you going!\n We're not done checking here yet\""
  },
  {
   "id": 61,
   "ja": "キスティス\n「セルフィ、どこへ行くの？\n　まだ何も調べてないでしょ！」",
-  "en": ""
+  "en": "Quistis\n\"Selphie, where are you going?\n You haven't checked anything yet!\""
  },
  {
   "id": 62,
   "ja": "アーヴァイン\n「おいおいおいおい、どこ行くんだ？\n　何も調べてないだろーが」",
-  "en": ""
+  "en": "Irvine\n\"Hey hey hey hey, where you goin'?\n You haven't checked a thing\""
  },
  {
   "id": 63,
   "ja": "「………………………」",
-  "en": ""
+  "en": "\"....................\""
  },
  {
   "id": 64,
   "ja": "兵士\n「ククク……\n　このままでは終わらせんわ…」",
-  "en": ""
+  "en": "Soldier\n\"Heh heh heh...\n I won't let it end like this...\""
  }
 ]
