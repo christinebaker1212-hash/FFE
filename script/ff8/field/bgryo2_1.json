@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{03:30}\n「……、もう寝よう……」",
-  "en": "{03:30}\n\"..., I should just sleep...\""
+  "en": "{03:30}\n\"...I should just go to sleep...\""
  },
  {
   "id": 6,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:30}\n「悪いな、１人にしてくれ」",
-  "en": "{03:30}\n\"Sorry, leave me alone.\""
+  "en": "{03:30}\n\"Sorry, just leave me alone.\""
  },
  {
   "id": 10,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "（マスター派が解き放った訓練用モンスターや\n　ＭＤ層にすみついていたモンスターを退治して……\n　あとはすることがない）",
-  "en": "(Took out the training monsters the Master's\n faction let loose, and the MD level dwellers...\n after that, nothing to do.)"
+  "en": "(Took out the training monsters the Master's\n faction let loose, and the MD Level ones...\n Now there's nothing to do.)"
  },
  {
   "id": 15,
@@ -162,22 +162,22 @@
  {
   "id": 32,
   "ja": "{03:34}\n「ね、行こう？」",
-  "en": "{03:34}\n\"Hey, let's go?\""
+  "en": "{03:34}\n\"Hey, shall we go?\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n「行こう？」",
-  "en": "{03:30}\n\"Let's go?\""
+  "en": "{03:30}\n\"Go?\""
  },
  {
   "id": 34,
   "ja": "{03:34}\n「いろいろ、案内して」",
-  "en": "{03:34}\n\"Show me around, all over.\""
+  "en": "{03:34}\n\"Show me around everywhere.\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「……命令、か？」",
-  "en": "{03:30}\n\"...An order, is it?\""
+  "en": "{03:30}\n\"...Is that an order?\""
  },
  {
   "id": 36,
@@ -192,12 +192,12 @@
  {
   "id": 38,
   "ja": "（それは認めてもいい。\n　いろんな人がいたから、今の俺がいる）",
-  "en": "(I can admit that much.\n Because of all sorts of people, I'm who I am.)"
+  "en": "(I can admit that much.\n I am who I am because of all kinds of people.)"
  },
  {
   "id": 39,
   "ja": "（今は１人で大丈夫。\n　生きていく手段も身につけている。\n　もう子供じゃないから、なんでも知ってる……）",
-  "en": "(Now I'm fine on my own.\n I've learned the means to live.\n I'm not a kid anymore, I know everything...)"
+  "en": "(Now I'm fine on my own.\n I've learned the means to live.\n I'm not a kid anymore, so I know everything...)"
  },
  {
   "id": 40,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "（誰にも頼らず生きていきたい。\n　それにはどうしたらいいんだ？）",
-  "en": "(I want to live without relying on anyone.\n What do I have to do for that?)"
+  "en": "(I want to live without relying on anyone.\n How am I supposed to do that?)"
  },
  {
   "id": 42,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "（誰か？\n　結局……俺も誰かに頼るのか？）",
-  "en": "(Someone?\n In the end... I rely on someone too?)"
+  "en": "(Someone?\n In the end... am I relying on someone too?)"
  },
  {
   "id": 44,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "{03:34}\n「またまた、おハロー」",
-  "en": "{03:34}\n\"Once again, mornello.\""
+  "en": "{03:34}\n\"Mornello, once again.\""
  },
  {
   "id": 46,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "{03:34}\n「あのね」{01}「{03:30}、１人だと\n　いっつも眉間にシワよせてるよ」",
-  "en": "{03:34}\n\"You know what.\"{01}\"{03:30}, when you're alone,\n you've always got your brow all furrowed.\""
+  "en": "{03:34}\n\"You know what?\"{01}\"{03:30}, when you're alone,\n you've always got your brow all furrowed.\""
  },
  {
   "id": 55,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "{03:34}\n「ええっと、ようするに」",
-  "en": "{03:34}\n\"Umm, in short.\""
+  "en": "{03:34}\n\"Umm, basically...\""
  },
  {
   "id": 57,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "ゼル\n「ま、オレも別にねえんだけどよ\n　いや、ありすぎてわかんねえのか」",
-  "en": "Zell\n\"Well, I ain't really got anything either,\n nah, maybe there's too much, I dunno.\""
+  "en": "Zell\n\"Well, I ain't really got anything either...\n Nah, maybe there's too much, is the thing.\""
  },
  {
   "id": 69,
@@ -357,7 +357,7 @@
  {
   "id": 71,
   "ja": "ゼル\n「お、おう」",
-  "en": "Zell\n\"O-oh, OK?\""
+  "en": "Zell\n\"O-oh, okay.\""
  },
  {
   "id": 72,
@@ -437,7 +437,7 @@
  {
   "id": 87,
   "ja": "キスティス\n「それならＯＫだけど」",
-  "en": "Quistis\n\"Then that's OK.\""
+  "en": "Quistis\n\"Then that's fine.\""
  },
  {
   "id": 88,
