@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "（魔女はどこにいる？\n　早く探し出して……）",
-  "en": "(Where is the Witch?\n Have to find her fast, and...)"
+  "en": "(Where is the Witch?\n I have to find her fast...)"
  },
  {
   "id": 3,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "「カタキ討ちなんだから。\n　もう、絶対なんだから」",
-  "en": "\"This is payback, y'know.\n No ifs about it, none.\""
+  "en": "\"This is payback, y'know.\n No ifs, ands, or buts.\""
  },
  {
   "id": 10,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "{03:34}\n「どこかの頭のいい博士とかが\n　バトルしなくてもいい方法を\n　考えてるとか……」",
-  "en": "{03:34}\n\"Like maybe some smart doctor\n somewhere is thinking up a way\n so we don't have to battle...\""
+  "en": "{03:34}\n\"Like maybe some smart doctor\n somewhere is working on a way\n so we won't have to battle...\""
  },
  {
   "id": 15,
   "ja": "（だったらどうなんだよ……）",
-  "en": "(And so what if they are...)"
+  "en": "(So what if they are...)"
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "（でも誰も何もしてないだろ？\n　震えて、不安がって、文句言って\n　考えてるふりしてるだけじゃないのか？）",
-  "en": "(But nobody's doing anything, right?\n Just trembling, worrying, griping,\n only pretending to think it over?)"
+  "en": "(But nobody's doing anything, are they?\n They just tremble, fret, and gripe,\n and only pretend to think it over, right?)"
  },
  {
   "id": 18,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "{03:30}\n「都合のいい時だけ\n　俺たちに頼って守らせて……」",
-  "en": "{03:30}\n\"Only when it suits you,\n you lean on us to protect you...\""
+  "en": "{03:30}\n\"You only lean on us to protect you\n when it suits you...\""
  },
  {
   "id": 27,
@@ -147,12 +147,12 @@
  {
   "id": 29,
   "ja": "{03:34}\n「わたし、みんなと一緒にいて\n　ときどき感じることがあるんだ」",
-  "en": "{03:34}\n\"Being with all of you,\n there's something I feel sometimes.\""
+  "en": "{03:34}\n\"When I'm with all of you,\n there's something I feel sometimes.\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「あ、今、わたしたちの呼吸のテンポが\n　合ってる{09:30}…{09:30}…{09:50}そう感じること、あるの」",
-  "en": "{03:34}\n\"Like, oh, right now, our breathing\n is in tempo{09:30}..{09:30}..{09:50}I feel that sometimes.\""
+  "en": "{03:34}\n\"Like, 'Oh, right now, our breathing\n is in time{09:30}..{09:30}..{09:50}' I feel that sometimes.\""
  },
  {
   "id": 31,
@@ -192,22 +192,22 @@
  {
   "id": 38,
   "ja": "アーヴァイン\n「わかるよ、{03:34}」",
-  "en": "Irvine\n\"I get it, {03:34}\""
+  "en": "Irvine\n\"I get it, {03:34}.\""
  },
  {
   "id": 39,
   "ja": "「誰かがいなくなるかもしれない」",
-  "en": "\"That someone might not be there anymore.\""
+  "en": "\"Someone might not be there anymore.\""
  },
  {
   "id": 40,
   "ja": "「好きな相手が自分の前から\n　消えてしまうかもしれない」",
-  "en": "\"That the one you love might\n vanish from right in front of you.\""
+  "en": "\"The one you love might\n vanish from right in front of you.\""
  },
  {
   "id": 41,
   "ja": "アーヴァイン\n「そう考えながら暮らすのって\n　辛いんだよね～」",
-  "en": "Irvine\n\"Livin' while you think like that,\n it's rough, y'know~\""
+  "en": "Irvine\n\"Livin' your life thinkin' like that\n is rough, y'know~\""
  },
  {
   "id": 42,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "セルフィ\n「どうして言わないのよ～」",
-  "en": "Selphie\n\"Why didn'tcha say so~\""
+  "en": "Selphie\n\"Why didn'tcha say so~?\""
  },
  {
   "id": 50,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "アーヴァイン「仲間がいなくなるって　そういうことだろ～？」",
-  "en": "Irvine\"Losing friends,  that's what it is, right~?\""
+  "en": "Irvine\"That's what losin' friends is, right~?\""
  },
  {
   "id": 53,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "キスティス\n「エルオーネを探す理由は\n　一体、なに……？」",
-  "en": "Quistis\n\"Her reason for searching for Ellone,\n what could it be...?\""
+  "en": "Quistis\n\"Why is she after Ellone?\n What could the reason be...?\""
  },
  {
   "id": 58,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "{03:34}\n「わたし、{03:30}たちに会ってから\n　いろいろ考えさせられちゃった」",
-  "en": "{03:34}\n\"Since I met {03:30} and the others,\n I've been made to think about a lot.\""
+  "en": "{03:34}\n\"Since I met {03:30} and the others,\n I've had to think about a lot of things.\""
  },
  {
   "id": 61,

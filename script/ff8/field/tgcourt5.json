@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "セルフィ\n「どうして言わないのよ～」",
-  "en": "Selphie\n\"Why didn'tcha say so~\""
+  "en": "Selphie\n\"Why didn'tcha say so~?\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「そう、どうして？」",
-  "en": "Quistis\n\"Yes, why?\""
+  "en": "Quistis\n\"Yes, why didn't you?\""
  },
  {
   "id": 6,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "キスティス\n「それ、状況によっては\n　ガーデンの卒業生どうしが\n　戦わなくてはならないのと同じよ」",
-  "en": "Quistis\n\"That's the same as how, sometimes,\n Garden graduates may have\n to fight one another.\""
+  "en": "Quistis\n\"It's no different from how, depending\n on the situation, Garden graduates\n may have to fight each other.\""
  },
  {
   "id": 14,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "{03:30}\n「みんなも望んでいるはずだ」",
-  "en": "{03:30}\n\"It's what everyone wants, too.\""
+  "en": "{03:30}\n\"I'm sure everyone wants that too.\""
  },
  {
   "id": 19,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "「そうやね、カードでもしよかな？」\nはい\nいいえ",
-  "en": "\"Well now, reckon I'll play cards?\"\nYes\nNo"
+  "en": "\"Well now, how 'bout some cards?\"\nYes\nNo"
  },
  {
   "id": 30,

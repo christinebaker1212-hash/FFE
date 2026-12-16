@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "アーヴァイン\n「見なかったか？　セルフィ」",
-  "en": "Irvine\n\"Haven't seen her?  Selphie.\""
+  "en": "Irvine\n\"Have you seen her?  Selphie?\""
  },
  {
   "id": 3,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "{03:34}\n「セルフィ、なんでいないの？」",
-  "en": "{03:34}\n\"Selphie, why isn't she here?\""
+  "en": "{03:34}\n\"Why isn't Selphie here?\""
  },
  {
   "id": 8,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "アーヴァイン\n「あいつ、きっと\n　ショック　でかいんだろうな……」",
-  "en": "Irvine\n\"She's gotta be\n in shock,  big time...\""
+  "en": "Irvine\n\"She's gotta be\n in some big-time shock...\""
  },
  {
   "id": 15,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "{03:34}\n「こんなボロボロなところ\n　モンスターは、いないのかな？」",
-  "en": "{03:34}\n\"A place this wrecked,\n you think there are monsters?\""
+  "en": "{03:34}\n\"In a place this wrecked,\n do you think there are monsters?\""
  },
  {
   "id": 17,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "見回り班\n「あれ？？？\n　次のチーム来てへんで？」",
-  "en": "Patrol Squad\n\"Huh???\n Next team ain't here?\""
+  "en": "Patrol Squad\n\"Huh???\n The next team ain't here?\""
  },
  {
   "id": 23,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "「この前、エライ嬉しそうやから\n　何でか聞いたんやけど\n　夢の中でランクアップしたって、喜んでるんやもん」",
-  "en": "\"The other day he looked real happy,\n so I asked him why,\n and he's glad 'cause he ranked up in a dream.\""
+  "en": "\"The other day he looked real happy,\n so I asked him why,\n and it's 'cause he ranked up in a dream.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{0E:25}の男子生徒\n「ガレージにおるヤツ\n　オレと彼女の友だちやねん」",
-  "en": "{0E:25} Male Student\n\"That guy in the garage,\n he's a friend of me and my girl.\""
+  "en": "{0E:25} Male Student\n\"That guy in the garage\n is a friend of mine and my girl's.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "{0E:25}の男子生徒\n「夢とはいえ、その気持ちを味わえるんは\n　うらやましいこっちゃ」",
-  "en": "{0E:25} Male Student\n\"Even in a dream, gettin' to feel that,\n I'm kinda jealous.\""
+  "en": "{0E:25} Male Student\n\"Even if it's a dream, gettin' to feel that\n makes me kinda jealous.\""
  },
  {
   "id": 34,
