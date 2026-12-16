@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "モーション若干入ってません",
-  "en": ""
+  "en": "Motion partly not in"
  },
  {
   "id": 1,
   "ja": "（な、なんだよ……）",
-  "en": ""
+  "en": "(Wh-what...)"
  },
  {
   "id": 2,
@@ -17,81 +17,81 @@
  {
   "id": 3,
   "ja": "{03:34}\n「ありがとう、{03:30}」",
-  "en": ""
+  "en": "{03:34}\n\"Thank you, {03:30}\""
  },
  {
   "id": 4,
   "ja": "{03:34}\n「また、助けてもらったね。\n　いっぱい、いっぱい感謝してるよ」",
-  "en": ""
+  "en": "{03:34}\n\"You saved me again.\n I'm so, so grateful\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「いいんだ、べつに。\n　そうしたかっただけだ」",
-  "en": ""
+  "en": "{03:30}\n\"It's fine, really.\n It's just what I wanted to do\""
  },
  {
   "id": 6,
   "ja": "（……なんだ？）",
-  "en": ""
+  "en": "(...What?)"
  },
  {
   "id": 7,
   "ja": "{03:34}\n「さっきは宇宙服、ジャマだったからね」",
-  "en": ""
+  "en": "{03:34}\n\"The spacesuit was in the way earlier\""
  },
  {
   "id": 8,
   "ja": "（……は？）",
-  "en": ""
+  "en": "(...Huh?)"
  },
  {
   "id": 9,
   "ja": "{03:34}\n「ハグハグ」",
-  "en": ""
+  "en": "{03:34}\n\"Huggy hug\""
  },
  {
   "id": 10,
   "ja": "（……はぐはぐ？）",
-  "en": ""
+  "en": "(...Huggy hug?)"
  },
  {
   "id": 11,
   "ja": "{03:34}\n「ギュ～って」",
-  "en": ""
+  "en": "{03:34}\n\"A big squee~ze\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「触れていたいよ。\n　生きてるって、実感したいよ」",
-  "en": ""
+  "en": "{03:34}\n\"I want to touch you.\n I want to feel that we're alive\""
  },
  {
   "id": 13,
   "ja": "（……生きてる、か）",
-  "en": ""
+  "en": "(...Alive, huh)"
  },
  {
   "id": 14,
   "ja": "（今、生きてるだけじゃ足りない）",
-  "en": ""
+  "en": "(Just being alive right now isn't enough)"
  },
  {
   "id": 15,
   "ja": "{03:30}\n「確かに今は生きている。\n　でも……この状況は……わかるだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"Sure, we're alive right now.\n But... this situation... you get it, right?\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「もっと生きたいだろ？\n　みんなのところへ帰りたいだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"You want to keep on living, right?\n You want to go back to everyone, right?\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「過去形には……されたくない？」",
-  "en": ""
+  "en": "{03:34}\n\"You don't want to become... past tense?\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「そういうことだ」",
-  "en": ""
+  "en": "{03:30}\n\"That's the idea\""
  }
 ]
