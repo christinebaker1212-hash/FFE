@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{0E:20}ホテル前行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to the {0E:20} Hotel.\nWill you ride?\nYes\nNo"
+  "en": "This goes to the {0E:20} Hotel.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 10,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「おぉ、イデアさま……\n　なんてステキなファッションなの」",
-  "en": "\"Ohh, Lady Edea...\n what fabulous fashion?\""
+  "en": "\"Ohh, Lady Edea...\n what fabulous fashion!\""
  },
  {
   "id": 13,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "「この国の大統領\n　デリングっていうんだけど」{01}「なんかダサイのよね。\n　ファッションが」",
-  "en": "\"This country's president,\n his name's Deling, but.\"{01}\"he's kinda lame.\n His fashion.\""
+  "en": "\"This country's president,\n his name's Deling, right?\"{01}\"He's kinda lame.\n His fashion, I mean.\""
  },
  {
   "id": 20,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "ウォード\n「ラグナはジュース飲んでろ」{01}「んでよ、あこがれのピアノねえちゃんに\n　見とれてればいいんだよ」",
-  "en": "Ward\n\"Laguna, you drink juice.\"{01}\"And then, you can just sit there\n gazin' at your dream piano gal.\""
+  "en": "Ward\n\"Laguna, you stick to juice.\"{01}\"And you can just sit there\n gazin' at your dream piano gal.\""
  },
  {
   "id": 27,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "ウォード\n「うだうだ言ってねえで行動だ！\n　行くぞ、恋するラグナくん！」",
-  "en": "Ward\n\"Quit yappin' and take action!\n Let's go, Laguna-kun in love!\""
+  "en": "Ward\n\"Quit yappin' and take action!\n Let's go, lovestruck Laguna-kun!\""
  },
  {
   "id": 33,

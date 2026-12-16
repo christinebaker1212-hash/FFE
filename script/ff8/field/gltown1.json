@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "カーウェイ大佐\n「セレモニー会場は大統領官邸だ」",
-  "en": "Colonel Caraway\n\"Ceremony venue: the Presidential Residence.\""
+  "en": "Colonel Caraway\n\"The ceremony's at the President's residence.\""
  },
  {
   "id": 14,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "大佐邸警備兵\n「カーウェイ大佐の邸宅は\n　この門を入ったところです……んが」{01}「簡単にここを通すわけにはいきません」",
-  "en": "Mansion Guard\n\"Colonel Caraway's residence is\n through this gate... buuut.\"{01}\"I can't just let you through here.\""
+  "en": "Mansion Guard\n\"Colonel Caraway's residence is\n through this gate... buuut...\"{01}\"I can't just let you through here.\""
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "大佐邸警備兵\n「連絡は受けています……んが」{01}「カーウェイ大佐は、あなたがたの実力を\n　自分で確かめるまではここを通すなと」",
-  "en": "Mansion Guard\n\"We were notified... buuut.\"{01}\"Colonel Caraway says not to let you through\n until he's confirmed your abilities himself.\""
+  "en": "Mansion Guard\n\"We were notified... buuut...\"{01}\"Colonel Caraway says not to let you through\n until he's confirmed your abilities himself.\""
  },
  {
   "id": 21,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "{03:34}\n「相変わらず人を信用しない人ね」",
-  "en": "{03:34}\n\"He never trusts anybody, as usual.\""
+  "en": "{03:34}\n\"Still doesn't trust anybody, as usual.\""
  },
  {
   "id": 23,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "大佐邸警備兵\n「街を出て北東にある{06:25}【名もなき王の墓】{06:27}」{01}「そこに行くだけでいいです。\n　簡単なことです……んが」{01}「ただ行って帰ればいいわけでありません。\n　証明のための暗号が必要です」",
-  "en": "Mansion Guard\n\"NE of town: the {06:25}[Tomb of the Nameless King]{06:27}.\"{01}\"All you have to do is go there.\n It's simple... buuut.\"{01}\"It's not enough to just go and come back.\n You'll need a code as proof.\""
+  "en": "Mansion Guard\n\"NE of town: the {06:25}[Tomb of the Nameless King]{06:27}.\"{01}\"All you have to do is go there.\n It's simple... buuut...\"{01}\"It's not enough to just go and come back.\n You'll need a code as proof.\""
  },
  {
   "id": 27,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "ゼル\n「こんなとこまできて\n　きもだめしみてぇなことさせるなんて\n　ＳｅｅＤもなめられたもんだぜ」",
-  "en": "Zell\n\"Comin' all this way and makin' us\n do some kinda test of nerve,\n they're lookin' down on SeeD.\""
+  "en": "Zell\n\"Makin' us come all this way\n for some kinda test of nerve?\n They're really lookin' down on SeeD.\""
  },
  {
   "id": 29,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "キスティス\n「試験させられるなんて\n　ＳｅｅＤもなめられたものね」",
-  "en": "Quistis\n\"Making us take a test,\n they're looking down on SeeD.\""
+  "en": "Quistis\n\"Making us take a test?\n They really are looking down on SeeD.\""
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "大佐邸警備兵\n「街を出て{06:25}【北東の方角】{06:27}にすすめば\n　{06:25}【名もなき王の墓】{06:27}があります」{01}「{06:25}【名もなき王の墓】{06:27}に行って彼の\n　痕跡をさがし出し、出席番号を覚えてくるのが\n　あなたたちの課題です」",
-  "en": "Mansion Guard\n\"Leave the city and head {06:25}[northeast]{06:27},\n you'll find the {06:25}[Tomb of the Nameless King]{06:27}.\"{01}\"Go to the {06:25}[Tomb of the Nameless King]{06:27},\n find his traces, and learn his roll number:\n that is your task.\""
+  "en": "Mansion Guard\n\"Head {06:25}[northeast]{06:27} out of the city\n to find the {06:25}[Tomb of the Nameless King]{06:27}.\"{01}\"Go to the {06:25}[Tomb of the Nameless King]{06:27},\n find his traces, and learn his roll number:\n that is your task.\""
  },
  {
   "id": 34,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "大佐邸警備兵\n「洞窟奥のＧ．Ｆ．には弱点があります。\n　『地に足をつかせないこと』\n　これが勝利のコツです」",
-  "en": "Mansion Guard\n\"The G.F. deep in the cave has a weakness.\n 'Don't let it touch the ground'\n That's the key to victory.\""
+  "en": "Mansion Guard\n\"The G.F. deep in the cave has a weakness.\n 'Don't let it touch the ground.'\n That's the key to victory.\""
  },
  {
   "id": 49,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "大佐邸警備兵\n「う～む\n　あてずっぽはいけません」",
-  "en": "Mansion Guard\n\"Hmmm\n No wild guessing, now.\""
+  "en": "Mansion Guard\n\"Hmmm...\n No wild guessing, now.\""
  },
  {
   "id": 69,
