@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "「極秘情報その３……\n　『{0E:24}の名の由来は森』」{01}「もともと、深い森に囲まれた街だったのよ。\n　それは、とても静かな……美しい森だった」",
-  "en": "\"Top secret info, part 3...\n '{0E:24}'s name comes from the forest'\"{01}\"It was a town surrounded by deep forest.\n A very quiet... beautiful forest.\""
+  "en": "\"Top secret info, part 3...\n '{0E:24}'s name comes from the forest.'\"{01}\"It was a town surrounded by deep forest.\n A very quiet... beautiful forest.\""
  },
  {
   "id": 13,
   "ja": "「美しい森は、{0E:20}の侵略の時に……\n　その多くを失った……{09:50}『自由』という名とともに」{01}「ごめんなさい……少し{09:50}……いいえ、かなり\n　あなたたちにとっては、つまらない情報かもね」",
-  "en": "\"The beautiful forest, during the {0E:20} invasion...\n lost much...{09:50} along with the name 'freedom'\"{01}\"I'm sorry... maybe this was a little{09:50}... no, very\n boring info for you all.\""
+  "en": "\"The beautiful forest, during the {0E:20} invasion...\n lost much...{09:50} along with the name 'freedom.'\"{01}\"I'm sorry... maybe this was a little{09:50}... no, very\n boring info for you all.\""
  },
  {
   "id": 14,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "ゾーン\n「わかってるって。\n　便所にでも隠れてるさ」{01}「早く行けよ」",
-  "en": "Zone\n\"I know, I know.\n I'll hide in the bathroom or somethin'\"{01}\"Hurry up and go.\""
+  "en": "Zone\n\"I know, I know.\n I'll hide in the bathroom or somethin'.\"{01}\"Hurry up and go.\""
  },
  {
   "id": 33,

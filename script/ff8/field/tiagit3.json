@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "「作戦会議をやるんだろ？\n　早く行ったほうがいいぜ」{01}「それにしても……無傷とは{09:60}\n　……運がいいな、あんた」",
-  "en": "\"You're havin' a strategy meeting, right?\n Better get goin'\"{01}\"Still... not a scratch on ya{09:60}\n ...you're a lucky one, pal.\""
+  "en": "\"You're havin' a strategy meeting, right?\n Better get goin'.\"{01}\"Still... not a scratch on ya{09:60}\n ...you're a lucky one, pal.\""
  },
  {
   "id": 5,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「親父さんが虫けらみたいに死んでいくのを\n　他の奴らは、みんな目を背けてた……」{01}「けど、ワッツとゾーンは見てた……{09:50}\n　ずっと、見てたんだ……」{01}「そんな２人をボロぞうきんを見るみたいな目で\n　見下してやがったのが……デリングだ」{01}「大統領になったばかりで\n　自分の力を見せつけるためだけに……」{01}「兵士の銃を取り上げ、親父さんらの屍に\n　必要もないトドメをさした……」{01}「その日に、２人は『森のフクロウ』の\n　後を継ぐことに決めたって言ってた」{01}「オレも、その決意を聞いて\n　一緒にやって行こうって思ったんだ」",
-  "en": "\"While their dads died like bugs,\n everyone else looked away...\"{01}\"But Watts and Zone watched...{09:50}\n they watched the whole time...\"{01}\"And lookin' down on the two of 'em\n like they were filthy rags... was Deling.\"{01}\"He'd just become President,\n and only to show off his power...\"{01}\"he grabbed a soldier's gun and finished off\n their dads' corpses, for no reason at all...\"{01}\"That day, the two of 'em said they decided\n to carry on the 'Forest Owls'\"{01}\"When I heard their resolve,\n I figured I'd go along with 'em.\""
+  "en": "\"While their dads died like bugs,\n everyone else looked away...\"{01}\"But Watts and Zone watched...{09:50}\n they watched the whole time...\"{01}\"And lookin' down on the two of 'em\n like they were filthy rags... was Deling.\"{01}\"He'd just become President,\n and only to show off his power...\"{01}\"he grabbed a soldier's gun and finished off\n their dads' corpses, for no reason at all...\"{01}\"That day, the two of 'em said they decided\n to carry on the 'Forest Owls.'\"{01}\"When I heard their resolve,\n I figured I'd go along with 'em.\""
  },
  {
   "id": 17,

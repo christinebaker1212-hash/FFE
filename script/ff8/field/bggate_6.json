@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「よ、よぉ……、{03:30}\n　マスター派が訓練施設の\n　モンスターを放ったんだ……」{01}「建物の中にもうろついてるから\n　気をつけろよ……」",
-  "en": "\"H-hey..., {03:30}\n The Master's faction let loose the\n monsters from the Training Center...\"{01}\"They're prowling inside the buildings too,\n so be careful...\""
+  "en": "\"H-hey... {03:30}.\n The Master's faction let loose the\n monsters from the Training Center...\"{01}\"They're prowling inside the buildings too,\n so be careful...\""
  },
  {
   "id": 8,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「今はここから\n　外に出られる状況ではないわい。\n　中に入っちょれ」",
-  "en": "\"Right now ya can't\n go outside from here.\n Stay on in, ya hear.\""
+  "en": "\"Right now ya can't\n go outside from here.\n Stay inside, ya hear.\""
  },
  {
   "id": 11,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「毎年、毎年、悪ガキどもが\n　入って来るから叱りがいがあるわい」",
-  "en": "\"Every year, every year, the brats come in,\n so I always got plenty to scold.\""
+  "en": "\"Every year, every year, the brats come in,\n so there's always somebody to scold.\""
  },
  {
   "id": 14,

@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ガーデン教師\n「君たちはＳｅｅＤだが……」{01}「同時にガーデンの生徒で\n　あることには違いない」{01}「いや、ＳｅｅＤだからこそ\n　一般生徒の手本となるように\n　ガーデンの規則に従わねばならない」{01}「わかったな」",
-  "en": "Garden Faculty\n\"You may be SeeD, but...\"{01}\"that does not change the fact that\n you are also students of Garden.\"{01}\"No, precisely because you are SeeD,\n you must follow Garden's rules\n as an example to ordinary students.\"{01}\"Understood\""
+  "en": "Garden Faculty\n\"You may be SeeD, but...\"{01}\"that does not change the fact that\n you are also students of Garden.\"{01}\"No, precisely because you are SeeD,\n you must follow Garden's rules\n as an example to ordinary students.\"{01}\"Understood?\""
  },
  {
   "id": 9,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "シド学園長\n「ああ、そうだ{03:30}」",
-  "en": "Headmaster Cid\n\"Oh, that's right, {03:30}\""
+  "en": "Headmaster Cid\n\"Oh, that's right, {03:30}.\""
  },
  {
   "id": 19,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "（……なにがおこってるんだ）",
-  "en": "(...What's going on.)"
+  "en": "(...What's going on?)"
  },
  {
   "id": 29,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "ガーデン教師\n「どうした！\n　マスター派か学園長派かと質問している！」",
-  "en": "Garden Faculty\n\"Well!\n I said, Master's or Headmaster's faction!\""
+  "en": "Garden Faculty\n\"Well!?\n I asked: Master's faction or Headmaster's!\""
  },
  {
   "id": 32,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "{03:30}\n「はい……忠誠を誓います。\n　俺たちはマスター派です」",
-  "en": "{03:30}\n\"Yes... I swear loyalty.\n We're Master's faction.\""
+  "en": "{03:30}\n\"Yes... I swear loyalty.\n We're with the Master's faction.\""
  },
  {
   "id": 36,
@@ -197,12 +197,12 @@
  {
   "id": 39,
   "ja": "ガーデン教師\n「質問しているのはこっちだ！\n　生徒は何も考えず戦えばよい！」",
-  "en": "Garden Faculty\n\"I'm the one asking questions!\n Students just fight without thinking!\""
+  "en": "Garden Faculty\n\"I'm the one asking questions!\n Students should just fight and not think!\""
  },
  {
   "id": 40,
   "ja": "ガーデン教師\n「ん？　なんだその反抗的な顔は！\n　さてはおまえ学園長派だな！」",
-  "en": "Garden Faculty\n\"Hm? What's with that defiant face!\n Why, you're Headmaster's faction!\""
+  "en": "Garden Faculty\n\"Hm? What's with that defiant face!?\n Why, you're with the Headmaster's faction!\""
  },
  {
   "id": 41,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "「こないだの、課題。あれよ。\n　もうチョットなんだけど……」",
-  "en": "\"That assignment from before. That's it.\n I'm almost there, but...\""
+  "en": "\"It's that assignment from the other day.\n I'm almost there, but...\""
  },
  {
   "id": 74,

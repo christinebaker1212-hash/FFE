@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "ジャック\n「負けたよ、強いな。\n　でも、僕に勝ったからといって\n　ＣＣ団に勝ったと思わない事だ」{01}「ＣＣ団の中には僕が１度も\n　勝てないメンバーが後６人いる」{01}「カードマスターの称号を持つ\n　我らが長、ＣＣ団首領の『キング』」{01}「そして、四天王と呼ばれる\n　カードナイト『クラブ』\n　カードプリンス『スペード』」{01}「カードプリンセス『ダイヤ』\n　そしてカードクイーン『ハート』」{01}「それと、何度も戦っている、僕にも\n　本当の実力がわからない\n　カードマジシャン『ジョーカー』」{01}「僕を倒す事が出来たのだから\n　彼らも、その姿を現す事だろう」{01}「せいぜい、がんばれよ\n　それに、あるいは君なら……」",
-  "en": "Jack\n\"I lose, you're strong.\n But don't think that beating me\n means you've beaten the CC Group.\"{01}\"In the CC Group there are six more\n members I've never once beaten.\"{01}\"Holder of the title Card Master,\n our chief, the CC Group's leader, 'King'\"{01}\"And the ones known as the Big Four:\n Card Knight 'Club',\n Card Prince 'Spade'\"{01}\"Card Princess 'Diamond',\n and Card Queen 'Heart'\"{01}\"And one I've fought many times, yet\n even I don't know his true strength,\n Card Magician 'Joker'\"{01}\"Since you managed to beat me,\n they'll likely show themselves too.\"{01}\"Good luck.\n And besides, perhaps you...\""
+  "en": "Jack\n\"I lost. You're strong.\n But don't think that beating me\n means you've beaten the CC Group.\"{01}\"In the CC Group there are six more\n members I've never once beaten.\"{01}\"Holder of the title Card Master,\n our chief, the CC Group's leader, 'King.'\"{01}\"And the ones known as the Big Four:\n Card Knight 'Club,'\n Card Prince 'Spade,'\"{01}\"Card Princess 'Diamond,'\n and Card Queen 'Heart.'\"{01}\"And one I've fought many times, yet\n even I don't know his true strength:\n Card Magician 'Joker.'\"{01}\"Since you managed to beat me,\n they'll likely show themselves too.\"{01}\"Good luck.\n And besides, perhaps you...\""
  },
  {
   "id": 18,
@@ -112,12 +112,12 @@
  {
   "id": 22,
   "ja": "「ジャックだけでなくて」",
-  "en": "\"Not just Jack.\""
+  "en": "\"Not just Jack,\""
  },
  {
   "id": 23,
   "ja": "「クラブまで倒しちゃうなんて」",
-  "en": "\"you even beat Club.\""
+  "en": "\"but you even beat Club.\""
  },
  {
   "id": 24,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "「そう、私たちが」",
-  "en": "\"That's right, we're.\""
+  "en": "\"That's right, we are...\""
  },
  {
   "id": 26,
@@ -137,12 +137,12 @@
  {
   "id": 27,
   "ja": "「２人そろって『ダイヤ』よ」",
-  "en": "\"Together, the two of us are 'Diamond'\""
+  "en": "\"Together, the two of us are 'Diamond.'\""
  },
  {
   "id": 28,
   "ja": "「その実力を認めて」",
-  "en": "\"Recognizing your skill.\""
+  "en": "\"In recognition of your skill,\""
  },
  {
   "id": 29,
@@ -192,22 +192,22 @@
  {
   "id": 38,
   "ja": "「いつでも　勝負」",
-  "en": "\"Anytime, a match.\""
+  "en": "\"We'll accept a match\""
  },
  {
   "id": 39,
   "ja": "「受けるわよ」",
-  "en": "\"we'll accept.\""
+  "en": "\"anytime.\""
  },
  {
   "id": 40,
   "ja": "「カードは」",
-  "en": "\"Cards,\""
+  "en": "\"Without five or more\""
  },
  {
   "id": 41,
   "ja": "「５枚以上ないと」",
-  "en": "\"without five or more.\""
+  "en": "\"cards,\""
  },
  {
   "id": 42,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "「………。　なんか心配ね…」",
-  "en": "\"..... Kinda worrying...\""
+  "en": "\".....Kinda worrying...\""
  },
  {
   "id": 49,
@@ -272,12 +272,12 @@
  {
   "id": 54,
   "ja": "「でたわ」",
-  "en": "\"It's come out.\""
+  "en": "\"The result is in.\""
  },
  {
   "id": 55,
   "ja": "「でたね」",
-  "en": "\"It's come out.\""
+  "en": "\"It's in.\""
  },
  {
   "id": 56,
@@ -317,7 +317,7 @@
  {
   "id": 63,
   "ja": "「ガーデン直るのかなぁ」",
-  "en": "\"Will Garden get fixed, I wonder.\""
+  "en": "\"I wonder if Garden'll get fixed.\""
  },
  {
   "id": 64,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "「よぉ、あんた\n　{0E:20}から来たんだろ？\n　今度、向こう独特の技とかあったら\n　教えてくれよ」",
-  "en": "\"Hey, you came\n from {0E:20}, right?\n Any techniques special to there,\n teach me sometime.\""
+  "en": "\"Hey, you came\n from {0E:20}, right?\n If they've got any special techniques,\n teach me sometime.\""
  },
  {
   "id": 78,
