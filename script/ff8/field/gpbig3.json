@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "{03:34}\n「なに、カッコつけてん……」",
-  "en": ""
+  "en": "{03:34}\n\"What're you trying to act all cool...\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「のよっ！」",
-  "en": ""
+  "en": "{03:34}\n\"for!\""
  },
  {
   "id": 3,
   "ja": "{03:34}\n「まったく、アーヴァインが\n　もうチョット、早くなっとくすれば\n　ここまで、面倒になってないんだよ」",
-  "en": ""
+  "en": "{03:34}\n\"Honestly, if Irvine had\n come around a little faster,\n it wouldn't have gotten this messy\""
  },
  {
   "id": 4,
@@ -27,32 +27,32 @@
  {
   "id": 5,
   "ja": "{03:34}\n（{03:30}生きてた！\n　やっぱり、やっぱり\n　{03:30}は大丈夫だったよ）",
-  "en": ""
+  "en": "{03:34}\n({03:30}'s alive!\n I knew it, I knew it,\n {03:30} was okay)"
  },
  {
   "id": 6,
   "ja": "{03:34}\n「うん！」",
-  "en": ""
+  "en": "{03:34}\n\"Yeah!\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「{03:34}無事だったの？」",
-  "en": ""
+  "en": "Quistis\n\"{03:34}, you were safe?\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「ん、んんっ」",
-  "en": ""
+  "en": "Irvine\n\"Ahem, ahem\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「そりゃそうさ」{01}「僕が連れ出したんだからね」",
-  "en": ""
+  "en": "Irvine\n\"Well, of course\"{01}\"I'm the one who got her out\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「どういう事だ？」",
-  "en": ""
+  "en": "Zell\n\"What d'you mean?\""
  },
  {
   "id": 11,
@@ -62,171 +62,171 @@
  {
   "id": 12,
   "ja": "{03:34}\n「わたしの父が、{0E:20}軍を通じてしたことなの」{01}「私だけここから連れ出すようにって\n　命令したらしいの」",
-  "en": ""
+  "en": "{03:34}\n\"My father did it through the {0E:20} Army\"{01}\"Seems he ordered them to get\n only me out of here\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「それで……」",
-  "en": ""
+  "en": "Irvine\n\"And so...\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「それで、この男」{01}「命令通りに、わたしだけ連れ出したのよ」{01}「{03:30}たちが捕まってるの\n　知ってて」",
-  "en": ""
+  "en": "{03:34}\n\"And so, this guy\"{01}\"followed orders and got only me out\"{01}\"Knowing {03:30} and the others\n were captured\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「いや、それは……」",
-  "en": ""
+  "en": "Irvine\n\"No, well, that's...\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「ねぇ、ひどいと思うでしょ」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, don't you think that's awful\""
  },
  {
   "id": 17,
   "ja": "アーヴァイン\n「ああ！！」{01}「もう、わるかったって」{01}「だから\n　こうして助けに来たじゃないか」",
-  "en": ""
+  "en": "Irvine\n\"Aah!!\"{01}\"Okay, I said I'm sorry\"{01}\"That's why\n I came to save you like this, didn't I\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「わたしが散々、ひっかいた後にね」",
-  "en": ""
+  "en": "{03:34}\n\"After I scratched you up plenty\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「うっ……」",
-  "en": ""
+  "en": "Irvine\n\"Ugh...\""
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「と、とにかく、逃げ出すなら今のうちだ」",
-  "en": ""
+  "en": "Irvine\n\"A-anyway, if we're gonna escape, it's now\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「ダメだ、地下の扉は砂で埋まってた」",
-  "en": ""
+  "en": "{03:30}\n\"No good, the basement door's buried in sand\""
  },
  {
   "id": 22,
   "ja": "アーヴァイン\n「そりゃ、そうさ」{01}「この刑務所は今は潜ってるからね」",
-  "en": ""
+  "en": "Irvine\n\"Well, of course\"{01}\"This prison's submerged right now\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「潜って？」",
-  "en": ""
+  "en": "{03:30}\n\"Submerged?\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「そっ、この刑務所は……」",
-  "en": ""
+  "en": "Irvine\n\"Yup, this prison...\""
  },
  {
   "id": 25,
   "ja": "「いたぞ！！」{01}「脱走者だ！！」",
-  "en": ""
+  "en": "\"There they are!!\"{01}\"The escapees!!\""
  },
  {
   "id": 26,
   "ja": "銃声",
-  "en": ""
+  "en": "Gunshot"
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「{03:30}！」{01}「君は２人選んで、上に先行してくれ\n　ここは僕が中心で引き止める」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}!\"{01}\"Pick 2 people and go on ahead upstairs\n I'll lead the holdout here\""
  },
  {
   "id": 28,
   "ja": "{03:30}\n「上？」",
-  "en": ""
+  "en": "{03:30}\n\"Upstairs?\""
  },
  {
   "id": 29,
   "ja": "アーヴァイン\n「詳しい説明をしてる時間はないんだよ～！」{01}「出口は上だから、信じてくれよ～」",
-  "en": ""
+  "en": "Irvine\n\"There's no time for a detailed explanation~!\"{01}\"The exit's up, so trust me~\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「……\n　わかった」",
-  "en": ""
+  "en": "{03:30}\n\"...\n Got it\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「わたし、案内できると思う！」",
-  "en": ""
+  "en": "{03:34}\n\"I think I can show the way!\""
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「よし、じゃあここはまかせてくれ」",
-  "en": ""
+  "en": "Irvine\n\"All right, then leave this to me\""
  },
  {
   "id": 33,
   "ja": "アーヴァイン\n「ここからが、僕の出番だ」",
-  "en": ""
+  "en": "Irvine\n\"Here's where I come in\""
  },
  {
   "id": 34,
   "ja": "アーヴァイン\n「あちゃ～、きりがないね」",
-  "en": ""
+  "en": "Irvine\n\"Yikes~, there's no end to 'em\""
  },
  {
   "id": 35,
   "ja": "キスティス\n「チョット、どうするの？」",
-  "en": ""
+  "en": "Quistis\n\"Hey, what do we do?\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「おい、どうすんだよ」",
-  "en": ""
+  "en": "Zell\n\"Hey, what're we gonna do\""
  },
  {
   "id": 37,
   "ja": "アーヴァイン\n「うーん」",
-  "en": ""
+  "en": "Irvine\n\"Hmmm\""
  },
  {
   "id": 38,
   "ja": "アームが横切る音",
-  "en": ""
+  "en": "Sound of the arm passing by"
  },
  {
   "id": 39,
   "ja": "キスティス\n「そうだ！」{01}「もう１度、アームで一気に\n　上まで行けないかしら？」",
-  "en": ""
+  "en": "Quistis\n\"That's it!\"{01}\"Couldn't we use the arm again\n to go straight up?\""
  },
  {
   "id": 40,
   "ja": "セルフィ\n「ねぇ、もう１回」{01}「アームを使ってあがったらどうかなぁ？\n　もう、{03:30}たち、上についてると思うし」",
-  "en": ""
+  "en": "Selphie\n\"Hey, how about\"{01}\"we use the arm one more time to go up?\n I bet {03:30} and them are up top by now\""
  },
  {
   "id": 41,
   "ja": "アーヴァイン\n「おっ、それいい考え」",
-  "en": ""
+  "en": "Irvine\n\"Ooh, good idea\""
  },
  {
   "id": 42,
   "ja": "キスティス\n「でも、上の制御室でも\n　動かしてもらわないと」",
-  "en": ""
+  "en": "Quistis\n\"But someone has to operate it\n from the control room upstairs too\""
  },
  {
   "id": 43,
   "ja": "ゼル\n「でも、上の制御室でも\n　動かしてもらわないとダメだぜ」",
-  "en": ""
+  "en": "Zell\n\"But somebody's gotta operate it\n from the control room upstairs too\""
  },
  {
   "id": 44,
   "ja": "アーヴァイン\n「それは、僕に任せてよ」",
-  "en": ""
+  "en": "Irvine\n\"Leave that to me\""
  },
  {
   "id": 45,
   "ja": "アーヴァイン\n「よし、それじゃあ\n　アームの止まってる階までゴー」",
-  "en": ""
+  "en": "Irvine\n\"All right, then\n go to the floor where the arm's stopped\""
  }
 ]

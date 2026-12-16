@@ -2,197 +2,197 @@
  {
   "id": 0,
   "ja": "サウンド銃声",
-  "en": ""
+  "en": "Sound: gunshot"
  },
  {
   "id": 1,
   "ja": "鋭意制作中！\nモーションが７割方無いので\nイベントを飛ばします。{01}アーヴァイン＆リノアとも合流\nメンバーを選んで下さい",
-  "en": ""
+  "en": "Hard at work on it!\nAbout 70% of the motions are missing,\nso the event is skipped.{01}Also join up with Irvine & Rinoa\nPlease choose members"
  },
  {
   "id": 2,
   "ja": "ゼル\n「{03:30}ってやつが\n　どっかにいるはずなんだ」{01}「おまえ、知らねえか？」",
-  "en": ""
+  "en": "Zell\n\"There's a guy called {03:30}\n who's gotta be around here somewhere\"{01}\"You know him?\""
  },
  {
   "id": 3,
   "ja": "「ゆるる。ゆるる」",
-  "en": ""
+  "en": "\"Yururu. Yururu\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「知らねえみたいだな」",
-  "en": ""
+  "en": "Zell\n\"Guess you don't know\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「{03:30}見つけて一緒に脱出。\n　それでいいな？」",
-  "en": ""
+  "en": "Zell\n\"Find {03:30} and break out together.\n That okay?\""
  },
  {
   "id": 6,
   "ja": "「ラグナ！」",
-  "en": ""
+  "en": "\"Laguna!\""
  },
  {
   "id": 7,
   "ja": "「ラグナ！？」",
-  "en": ""
+  "en": "\"Laguna!?\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「ラグナ～？！」",
-  "en": ""
+  "en": "Zell\n\"Laguna~?!\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「よくわからねえけど\n　なんかラッキーな予感だぜ！」",
-  "en": ""
+  "en": "Zell\n\"I dunno what's goin' on,\n but I got a lucky feelin'!\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「あいつらのあとを追ってみようぜ。\n　それでいいな？」",
-  "en": ""
+  "en": "Zell\n\"Let's try followin' 'em.\n That okay?\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「{03:30}が\n　どっかにいるはずだよな」",
-  "en": ""
+  "en": "Zell\n\"{03:30}'s gotta be\n around here somewhere, right\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「なんだ！！」",
-  "en": ""
+  "en": "Zell\n\"What the!!\""
  },
  {
   "id": 13,
   "ja": "『脱走警報です\n　各フロアにはモンスターが放たれます』{01}『脱走者が速やかに投降しない場合\n　生死を問いません』{01}『魔法アンチフィールドが\n　解除されます』",
-  "en": ""
+  "en": "\"Escape alert.\n Monsters will be released on every floor\"{01}\"If the escapees do not surrender promptly,\n they will be taken dead or alive\"{01}\"The anti-magic field\n will be lifted\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「ちっ、もう見つかったのか！？」",
-  "en": ""
+  "en": "Zell\n\"Tch, they found us already!?\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「ぐっ……」",
-  "en": ""
+  "en": "Zell\n\"Ngh...\""
  },
  {
   "id": 16,
   "ja": "所長\n「てこずらせおって……」",
-  "en": ""
+  "en": "Warden\n\"Giving me so much trouble...\""
  },
  {
   "id": 17,
   "ja": "所長\n「死ね！！」",
-  "en": ""
+  "en": "Warden\n\"Die!!\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「手加減したつもりだが……」",
-  "en": ""
+  "en": "{03:30}\n\"I thought I went easy on him...\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「{03:30}！！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}!!\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「ありがとう！！」",
-  "en": ""
+  "en": "Zell\n\"Thank you!!\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「な、なんだ！」",
-  "en": ""
+  "en": "{03:30}\n\"Wh-what!\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「は、離せ」",
-  "en": ""
+  "en": "{03:30}\n\"L-let go\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「離せって言ってるだろ」",
-  "en": ""
+  "en": "{03:30}\n\"I said let go\""
  },
  {
   "id": 24,
   "ja": "フロア　{04:30}",
-  "en": ""
+  "en": "Floor  {04:30}"
  },
  {
   "id": 25,
   "ja": "キスティス\n「{03:30}！　ゼル！」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}!  Zell!\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「無事だったみたいね」",
-  "en": ""
+  "en": "Quistis\n\"Looks like you're safe\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「もう、{03:30}、１人で\n　タッタと行っちゃうんだから」{01}「そんなに、ゼルが大事？」",
-  "en": ""
+  "en": "Selphie\n\"Jeez, {03:30}, you just\n went running off by yourself\"{01}\"Is Zell that important to you?\""
  },
  {
   "id": 28,
   "ja": "激しい銃撃\n周りの壁に当たっている金属音",
-  "en": ""
+  "en": "Intense gunfire\nMetallic sounds hitting the surrounding walls"
  },
  {
   "id": 29,
   "ja": "「キゃッ！」",
-  "en": ""
+  "en": "\"Kyah!\""
  },
  {
   "id": 30,
   "ja": "「うわわ！！」",
-  "en": ""
+  "en": "\"Whoa whoa!!\""
  },
  {
   "id": 31,
   "ja": "耳元で弾きかえったかのような\n大き目の金属音",
-  "en": ""
+  "en": "A fairly loud metallic sound,\nas if ricocheting right by the ear"
  },
  {
   "id": 32,
   "ja": "ゼル\n「こ、これじゃ\n　身動き取れねぇぜ！？」",
-  "en": ""
+  "en": "Zell\n\"W-with this,\n we can't move!?\""
  },
  {
   "id": 33,
   "ja": "銃声、単発音が数発",
-  "en": ""
+  "en": "Gunshots, several single shots"
  },
  {
   "id": 34,
   "ja": "「ぎゃっ！」",
-  "en": ""
+  "en": "\"Gyah!\""
  },
  {
   "id": 35,
   "ja": "「うわー！」",
-  "en": ""
+  "en": "\"Waaah!\""
  },
  {
   "id": 36,
   "ja": "{03:34}\n「下はアーヴァインたちに任せておきましょ\n　出口は上よ。　最上階」",
-  "en": ""
+  "en": "{03:34}\n\"Let's leave below to Irvine and the others\n The exit's up.  The top floor\""
  },
  {
   "id": 37,
   "ja": "（上に戻っちゃ意味がないと）",
-  "en": ""
+  "en": "(No point going back up)"
  },
  {
   "id": 38,
   "ja": "アーヴァイン\n「おっ！　アームだ\n　乗るよ！」",
-  "en": ""
+  "en": "Irvine\n\"Oh!  An arm!\n Let's ride it!\""
  },
  {
   "id": 39,
