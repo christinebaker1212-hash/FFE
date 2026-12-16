@@ -12,126 +12,126 @@
  {
   "id": 2,
   "ja": "（バトルシリーズの古本か。\n　読んだのばっかりだな）",
-  "en": ""
+  "en": "(Used books from the Battle series.\n Read them all already)"
  },
  {
   "id": 3,
   "ja": "「あん？　アートっぽい人ですね、だって？\n　まいったなあ、実際そうなんだけどさ」",
-  "en": ""
+  "en": "\"Huh?  I look like an artsy type, you say?\n Oh stop, I mean, it's true, but still\""
  },
  {
   "id": 4,
   "ja": "（何も言ってないだろ……）",
-  "en": ""
+  "en": "(I didn't say anything...)"
  },
  {
   "id": 5,
   "ja": "「僕が企画編集した写真集見た？\n　『素肌にジャケット【美少女編】』っていうんだ。\n　売り切れ続出で在庫もないんだよねえ」",
-  "en": ""
+  "en": "\"Seen the photo book I planned and edited?\n Title's 'Jacket on Bare Skin [Pretty Girls]'.\n Sold out everywhere, not a copy in stock\""
  },
  {
   "id": 6,
   "ja": "「ティンバーもなんだかんだで\n　さわがしいけど、やっぱりアートでしょ」",
-  "en": ""
+  "en": "\"Timber's in an uproar, what with everything,\n but art is still what matters, right\""
  },
  {
   "id": 7,
   "ja": "「そういえばカードゲームが流行ってるらしいね。\n　カードの写真集、売れるかなあ」",
-  "en": ""
+  "en": "\"I hear card games are all the rage.\n Wonder if a card photo book would sell\""
  },
  {
   "id": 8,
   "ja": "「魔女だってね、魔女。\n　写真集作ったら売れるかなあ」",
-  "en": ""
+  "en": "\"A witch, they say, a witch.\n Wonder if a photo book would sell\""
  },
  {
   "id": 9,
   "ja": "「きみ、いそがしい？\n　そう、私もいそがしい。\n　忠告しよう」{01}「いそがしいときに編集長に話しかけてはダメ。\n　私の言うことには１０００にひとつも\n　まちがいはない」",
-  "en": ""
+  "en": "\"You busy?\n Right, I'm busy too.\n Here's some advice\"{01}\"Don't talk to the chief editor when he's busy.\n What I say is never wrong,\n not one time in 1000\""
  },
  {
   "id": 10,
   "ja": "「ま、編集長は気に入らないみたいだけど\n　売れたもん勝ちですよ、私に言わせれば」",
-  "en": ""
+  "en": "\"Well, the chief editor doesn't seem to like it,\n but whatever sells wins, if you ask me\""
  },
  {
   "id": 11,
   "ja": "「世の中が荒れれば荒れるほど\n　『月刊武器』なんかのバトルシリーズが\n　売れるわけですよ」",
-  "en": ""
+  "en": "\"The rougher the world gets,\n the more the Battle series like\n 'Weapons Monthly' sells, see\""
  },
  {
   "id": 12,
   "ja": "「（ここにはレジスタンスが多いからねえ。\n　　もっといろんなバトルシリーズ出したいねえ。\n　　ま、実際に戦う人は少ないんだけどね）」",
-  "en": ""
+  "en": "\"(There's a lotta resistance around here.\n  I'd love to put out more Battle series.\n  Not that many folks actually fight, though)\""
  },
  {
   "id": 13,
   "ja": "「もしかしてジャーナリストになりたいの？\n　今のこの会社じゃどうかなあ。\n　それは古き良き時代の職業ですよ、私に言わせれば」",
-  "en": ""
+  "en": "\"You want to be a journalist, maybe?\n Not sure about this company these days.\n That's a job of the good old days, I'd say\""
  },
  {
   "id": 14,
   "ja": "「魔女が出ましたか……。\n　（こりゃ商売のチャンスだよねえ）」",
-  "en": ""
+  "en": "\"A witch has appeared, huh...\n (This is a business opportunity, right)\""
  },
  {
   "id": 15,
   "ja": "「はぁぁ……。\n　どうしてこうバトルシリーズ本ばかり売れるかねえ。\n　困った時代になったもんだなあ」",
-  "en": ""
+  "en": "\"Haaah...\n Why is it only Battle series books that sell?\n What troubled times we live in\""
  },
  {
   "id": 16,
   "ja": "「ん？　見学の若者たちだな？\n　何が聞きたいんだ？」\n（ティンバー・マニアックス社について）\n（別の男になる夢？　……について）\n（ティンバーの状況）\n（話しかけてみただけなんだよな）",
-  "en": ""
+  "en": "\"Hm?  You're the young visitors, eh?\n What do you want to ask?\"\n(About Timber Maniacs Inc.)\n(About dreaming... you're another man?)\n(Timber's situation)\n(Just wanted to talk)"
  },
  {
   "id": 17,
   "ja": "{03:30}\n「べつに……なんでもないです」",
-  "en": ""
+  "en": "{03:30}\n\"Nothing... never mind\""
  },
  {
   "id": 18,
   "ja": "「そうか……。\n　若者との会話は好きなのに」",
-  "en": ""
+  "en": "\"I see...\n And I do enjoy talking with young folks\""
  },
  {
   "id": 19,
   "ja": "「ふむふむ。\n　うちの会社はティンバー・マニアックスという\n　雑誌をつくるために２０年前に設立されたんだ」{01}「雑誌『ティンバー・マニアックス』略してティンマニは\n　読者からの手紙やレポートで成り立っていた。\n　ジャーナリスト志望の若者が主な読者だったな」{01}「私はティンマニの編集をやりたくて\n　ここに入社したんだ。\n　ところが時代は変わり……」",
-  "en": ""
+  "en": "\"Hm hm.\n Our company was founded 20 years ago\n to make a magazine called Timber Maniacs\"{01}\"'Timber Maniacs', or TimMania for short,\n was built on letters and reports from readers.\n Readers were mostly would-be journalists\"{01}\"I joined this company because\n I wanted to edit TimMania.\n But the times changed...\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「俺はラグナというガルバディア兵になった\n　夢を見たんです」{01}「いや、夢というか、もっと現実的でした。\n　しかも仲間も同じ体験をしたらしくて……」",
-  "en": ""
+  "en": "{03:30}\n\"I had a dream that I was\n a Galbadian soldier named Laguna\"{01}\"No, more than a dream, it was more real.\n And my friends seem to have had it too...\""
  },
  {
   "id": 21,
   "ja": "「そうだな、夢はいつでも不思議なものだ。\n　私が今朝見た夢は……」",
-  "en": ""
+  "en": "\"Yes, dreams are always mysterious things.\n The dream I had this morning was...\""
  },
  {
   "id": 22,
   "ja": "「ふむふむ……。\n　私は現在のティンバーはどうでもいいんだ。\n　私の子供時代はこうではなかった」{01}「そのころは魔女戦争の真っ最中だった。\n　私は戦争の愚かさを手紙に書いて\n　ティンマニに送り続けていたんだ……」{01}「たしかに戦争中ではあったけど\n　少年だった私にとっては幸せな時代だったな。\n　なんといっても将来への夢があった」",
-  "en": ""
+  "en": "\"Hm hm...\n I don't care about Timber as it is now.\n My childhood wasn't like this\"{01}\"Back then, the Witch War was in full swing.\n I kept writing letters about the folly of war\n and sending them to TimMania...\"{01}\"It was wartime, sure,\n but for me as a boy, they were happy times.\n Above all, we had dreams for the future\""
  },
  {
   "id": 23,
   "ja": "「あの頃は今みたいに恵まれてなかったけど…　…\n　おもちゃなんかも手作りでな…　…\n　でも、自分たちでいろいろ工夫して…　…\n　それにくらべて最近の子供や若い奴らはよ…　…」",
-  "en": ""
+  "en": "\"Back then we weren't as well off as now..  ..\n even toys, we made by hand..  ..\n but we got creative on our own..  ..\n and compared to that, kids now..  ..\""
  },
  {
   "id": 24,
   "ja": "（……昔は良かった話だ）",
-  "en": ""
+  "en": "(...The 'good old days' talk)"
  },
  {
   "id": 25,
   "ja": "（大人がするこの手の話は……むかつく）",
-  "en": ""
+  "en": "(When adults talk like this... it ticks me off)"
  },
  {
   "id": 26,
   "ja": "（近ごろの若者で……悪かったな）",
-  "en": ""
+  "en": "(Sorry for being a youngster these days)"
  }
 ]

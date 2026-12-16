@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "{03:34}\n「ここが{06:25}【ふたつ目の連結部】{06:27}よ。\n　２回目の切り放しね」",
-  "en": ""
+  "en": "{03:34}\n\"This is the {06:25}[second coupler]{06:27}.\n The second decoupling\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「ここも……\n　見回りに来る護衛は２人みたい」{01}「ゼルとセルフィは、アジト列車の\n　切り放しを手伝いに行ってもらったから……」",
-  "en": ""
+  "en": "{03:34}\n\"Here too...\n looks like 2 guards come on patrol\"{01}\"I sent Zell and Selphie to help\n decouple the Base Train, so...\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「今回は、{03:30}は１人で確認しないといけないね」{01}「{05:33}を押している間は、右を確認できて\n　離せば元に戻るから」",
-  "en": ""
+  "en": "{03:34}\n\"This time, {03:30} has to keep watch alone\"{01}\"While you hold {05:33}, you can check right,\n and let go to go back\""
  },
  {
   "id": 3,
   "ja": "{05:33}で右を確認",
-  "en": ""
+  "en": "{05:33} to check right"
  },
  {
   "id": 4,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "{03:34}\n「パスコードの入力方法は？」\nもちろん、覚えている\nすっかり、忘れた",
-  "en": ""
+  "en": "{03:34}\n\"How do you enter passcodes?\"\nOf course I remember\nI forgot completely"
  },
  {
   "id": 6,
   "ja": "{03:34}\n「もう！　これで最後だからね？\n　今度こそ、しっかり聞いててね？」",
-  "en": ""
+  "en": "{03:34}\n\"Geez!  This is the last time, okay?\n This time for sure, listen carefully, okay?\""
  },
  {
   "id": 7,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:34}\n「合計{06:22}５つ{06:27}のパスコードの入力に成功したら\n　連結部の切り放しが始まるはずよ」",
-  "en": ""
+  "en": "{03:34}\n\"Enter {06:22}5{06:27} passcodes in all,\n and the decoupling should start\""
  },
  {
   "id": 11,
