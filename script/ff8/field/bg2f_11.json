@@ -17,126 +17,126 @@
  {
   "id": 3,
   "ja": "（生徒）\n「おお、{03:30}。\n　ごくろうさん」",
-  "en": ""
+  "en": "(Student)\n\"Oh, {03:30}.\n Good work.\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「そっちもな」",
-  "en": ""
+  "en": "{03:30}\n\"You too.\""
  },
  {
   "id": 5,
   "ja": "（生徒）\n「指揮は大変ですか？\n　無理しないでください」",
-  "en": ""
+  "en": "(Student)\n\"Is commanding tough?\n Don't push yourself too hard.\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「最後のつもりだからいいんだ。\n　そっちこそ気をつけろ」",
-  "en": ""
+  "en": "{03:30}\n\"I mean it to be the last, so it's fine.\n You watch yourself, too.\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「何してる？\n　カテゴリーは？」",
-  "en": ""
+  "en": "{03:30}\n\"What are you doing?\n Your category?\""
  },
  {
   "id": 8,
   "ja": "候補生男子\n「間接魔法系レベル２\n　候補生です」",
-  "en": ""
+  "en": "Candidate Boy\n\"Indirect Magic, Level 2,\n candidate.\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「ＭＧ検定１級だな。\n　持ち場はこの先のデッキだ。急げ！」",
-  "en": ""
+  "en": "{03:30}\n\"MG Certification, Grade 1, then.\n Your post is the deck ahead. Hurry!\""
  },
  {
   "id": 10,
   "ja": "ＭＧ検定１級男子\n「ありがとうございます！」",
-  "en": ""
+  "en": "MG Grade 1 Boy\n\"Thank you!\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「君たちは？」",
-  "en": ""
+  "en": "{03:30}\n\"And you?\""
  },
  {
   "id": 12,
   "ja": "ＦＬ３練習生男子\n「ファイア隊レベル３\n　練習生です」",
-  "en": ""
+  "en": "FL3 Trainee Boy\n\"Fire Squad, Level 3,\n trainee.\""
  },
  {
   "id": 13,
   "ja": "ＦＬ１見習い男子\n「同じくファイア隊レベル１\n　見習いです」",
-  "en": ""
+  "en": "FL1 Apprentice Boy\n\"Fire Squad too, Level 1,\n apprentice.\""
  },
  {
   "id": 14,
   "ja": "救護班女子\n「わたしは救護班Ａ隊です」",
-  "en": ""
+  "en": "Medical Squad Girl\n\"I'm Medical Squad, Unit A.\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「君たちはデッキへ\n　女の子は守備隊だ。下へ」",
-  "en": ""
+  "en": "{03:30}\n\"You two, to the deck.\n The girl's on the defense unit. Downstairs.\""
  },
  {
   "id": 16,
   "ja": "「わかりました！！」",
-  "en": ""
+  "en": "\"Understood!!\""
  },
  {
   "id": 17,
   "ja": "ＦＬ２練習生男子\n「うぐぐぅぅぅ……\n　やられた……」",
-  "en": ""
+  "en": "FL2 Trainee Boy\n\"Ugh, gnnngh...\n They got me...\""
  },
  {
   "id": 18,
   "ja": "ＭＧ２級候補生男子\n「おれたちのガーデンを\n　めちゃめちゃにしやがって」",
-  "en": ""
+  "en": "MG Grade 2 Candidate Boy\n\"Wrecking our Garden\n to pieces, damn them.\""
  },
  {
   "id": 19,
   "ja": "救護班女子\n「いたいよぉ……」",
-  "en": ""
+  "en": "Medical Squad Girl\n\"It hurts...\""
  },
  {
   "id": 20,
   "ja": "１階\n３階",
-  "en": ""
+  "en": "1st Floor\n3rd Floor"
  },
  {
   "id": 21,
   "ja": "『ＳｅｅＤは魔女を倒すために作られたそうだ。\n　ガーデンはＳｅｅＤを育てるために作られた。\n　だから、これはガーデンの本当の戦いなんだ』",
-  "en": ""
+  "en": "\"They say SeeD was made to defeat the Witch.\n Garden was made to raise SeeD.\n So this is Garden's true battle.\""
  },
  {
   "id": 22,
   "ja": "『キツくて、いやになるような戦いだ。\n　……でも、後悔はしたくない。\n　みんなにも悔いを残して欲しくはない！』",
-  "en": ""
+  "en": "\"It's a hard fight, one you'll come to hate.\n ...But I don't want regrets.\n I don't want any of you to have regrets!\""
  },
  {
   "id": 23,
   "ja": "出席番号８番女子\n「マークが！　あの子がいないの。\n　お願い、探してきて！」",
-  "en": ""
+  "en": "Roll No. 8 Girl\n\"Mark! He's gone missing.\n Please, go look for him!\""
  },
  {
   "id": 24,
   "ja": "（……仕方ないな）",
-  "en": ""
+  "en": "(...Guess I have no choice.)"
  },
  {
   "id": 25,
   "ja": "出席番号８番女子\n「お願い、マークを探してきて！」",
-  "en": ""
+  "en": "Roll No. 8 Girl\n\"Please, go look for Mark!\""
  },
  {
   "id": 26,
   "ja": "（仕方ない……）",
-  "en": ""
+  "en": "(No choice...)"
  },
  {
   "id": 27,
   "ja": "{03:30}\n「待ってろ」",
-  "en": ""
+  "en": "{03:30}\n\"Wait here.\""
  }
 ]

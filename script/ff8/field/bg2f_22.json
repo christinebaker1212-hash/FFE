@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "「あっ、お兄ちゃん」",
-  "en": ""
+  "en": "\"Oh, big brother.\""
  },
  {
   "id": 13,
   "ja": "「おう！」",
-  "en": ""
+  "en": "\"Yo!\""
  },
  {
   "id": 14,
@@ -77,72 +77,72 @@
  {
   "id": 15,
   "ja": "「じゃあね」",
-  "en": ""
+  "en": "\"See you.\""
  },
  {
   "id": 16,
   "ja": "「ふふっ、形無しね\n　お兄さん」",
-  "en": ""
+  "en": "\"Heh heh, she put you\n in your place, big brother.\""
  },
  {
   "id": 17,
   "ja": "「な、なに言ってるんだよ」",
-  "en": ""
+  "en": "\"Wh-what are you talking about.\""
  },
  {
   "id": 18,
   "ja": "「そう言えば\n　今日、妹さん見ないね」",
-  "en": ""
+  "en": "\"Come to think of it,\n I haven't seen your sister today.\""
  },
  {
   "id": 19,
   "ja": "「あぁ、風邪ひいちまって\n　寝込んでるよ」",
-  "en": ""
+  "en": "\"Yeah, she caught a cold,\n she's laid up in bed.\""
  },
  {
   "id": 20,
   "ja": "「えっ、大丈夫なの？」",
-  "en": ""
+  "en": "\"Huh, is she all right?\""
  },
  {
   "id": 21,
   "ja": "「ん？\n　あぁ、大丈夫、大丈夫」",
-  "en": ""
+  "en": "\"Hm?\n Ah, she's fine, she's fine.\""
  },
  {
   "id": 22,
   "ja": "「ただの風邪だって\n　カドワキ先生も言ってるしね」",
-  "en": ""
+  "en": "\"Dr. Kadowaki says\n it's just a cold, too.\""
  },
  {
   "id": 23,
   "ja": "「おはよう、ございま～す」",
-  "en": ""
+  "en": "\"Good mooorning.\""
  },
  {
   "id": 24,
   "ja": "「おはよ～う。\n　もう風邪なおったんだ？」",
-  "en": ""
+  "en": "\"Mooorning.\n Your cold's better already?\""
  },
  {
   "id": 25,
   "ja": "「はい、おかげさまで」",
-  "en": ""
+  "en": "\"Yes, thanks to you.\""
  },
  {
   "id": 26,
   "ja": "「あんまし、はしゃいで\n　ぶり返しても、しらないぞ」",
-  "en": ""
+  "en": "\"Don't get too worked up,\n or you'll have a relapse, I'm warning you.\""
  },
  {
   "id": 27,
   "ja": "「い～だ、お兄ちゃんじゃ\n　ないんだから、大丈夫ですよ～だ」",
-  "en": ""
+  "en": "\"Nyeh, I'm not you, big brother,\n so I'll be just fiiine.\""
  },
  {
   "id": 28,
   "ja": "「それじゃあ、しつれいします」",
-  "en": ""
+  "en": "\"Well then, excuse me.\""
  },
  {
   "id": 29,
@@ -342,12 +342,12 @@
  {
   "id": 68,
   "ja": "「明日のＳｅｅＤを目指して\n　勉強、勉強」",
-  "en": ""
+  "en": "\"Aiming for tomorrow's SeeD:\n study, study.\""
  },
  {
   "id": 69,
   "ja": "ああ、みせてやろう\nめんどくさい",
-  "en": ""
+  "en": "Yeah, I'll show you.\nToo much trouble."
  },
  {
   "id": 70,
@@ -357,7 +357,7 @@
  {
   "id": 71,
   "ja": "ヤマザキ先生\n「{03:30}！！\n　お前か！？」",
-  "en": ""
+  "en": "Instructor Yamazaki\n\"{03:30}!!\n Was it you?!\""
  },
  {
   "id": 72,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "ヤマザキ先生\n「校則も守れんような奴は\n　社会のルールも守れん。\n　猛省しろ」",
-  "en": ""
+  "en": "Instructor Yamazaki\n\"One who can't keep school rules\n can't keep society's rules either.\n Reflect on it, hard.\""
  },
  {
   "id": 74,
@@ -387,12 +387,12 @@
  {
   "id": 77,
   "ja": "「あっ、{03:30}\n　カード勝負するかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh, {03:30},\n want a card match?\"\nYes\nNo"
  },
  {
   "id": 78,
   "ja": "「ふっ、俺と勝負かい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Heh, a match with me?\"\nYes\nNo"
  },
  {
   "id": 79,
@@ -452,42 +452,42 @@
  {
   "id": 90,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:22}のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:22} rules?\""
  },
  {
   "id": 91,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:20}のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:20} rules?\""
  },
  {
   "id": 92,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:25}のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:25} rules?\""
  },
  {
   "id": 93,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:26}のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:26} rules?\""
  },
  {
   "id": 94,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:23}のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:23} rules?\""
  },
  {
   "id": 95,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　Ｆ．Ｈ．のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the F.H. rules?\""
  },
  {
   "id": 96,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　宇宙のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the Space rules?\""
  },
  {
   "id": 97,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:21}のルールとまぜて勝負する？」",
-  "en": ""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:21} rules?\""
  },
  {
   "id": 98,
@@ -532,42 +532,42 @@
  {
   "id": 106,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、{0E:22}のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the {0E:22} rules?\""
  },
  {
   "id": 107,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、{0E:20}のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the {0E:20} rules?\""
  },
  {
   "id": 108,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、{0E:25}のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the {0E:25} rules?\""
  },
  {
   "id": 109,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、{0E:26}のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the {0E:26} rules?\""
  },
  {
   "id": 110,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、{0E:23}のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the {0E:23} rules?\""
  },
  {
   "id": 111,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、Ｆ．Ｈ．のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the F.H. rules?\""
  },
  {
   "id": 112,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、宇宙のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the Space rules?\""
  },
  {
   "id": 113,
   "ja": "「へぇ、ここにはないルールを\n　知っているんだ。\n　ねぇ、{0E:21}のルールとまぜてどう？」",
-  "en": ""
+  "en": "\"Huh, so you know a rule\n we don't have here.\n Hey, how about mixing it with the {0E:21} rules?\""
  },
  {
   "id": 114,
