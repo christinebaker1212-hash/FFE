@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「おはようございます先輩！\n　今日も、いい天気ですね」",
-  "en": ""
+  "en": "\"Good morning, sir!\n Nice weather again today, isn't it\""
  },
  {
   "id": 23,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "「おはようございます先輩\n　カードですか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Good morning, sir.\n Cards?\"\nYes\nNo"
  },
  {
   "id": 33,
@@ -227,42 +227,42 @@
  {
   "id": 45,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、{0E:22}のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the {0E:22} rules mixed in?\""
  },
  {
   "id": 46,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、{0E:20}のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the {0E:20} rules mixed in?\""
  },
  {
   "id": 47,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、{0E:25}のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the {0E:25} rules mixed in?\""
  },
  {
   "id": 48,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、{0E:26}のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the {0E:26} rules mixed in?\""
  },
  {
   "id": 49,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、{0E:23}のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the {0E:23} rules mixed in?\""
  },
  {
   "id": 50,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、Ｆ．Ｈ．のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the F.H. rules mixed in?\""
  },
  {
   "id": 51,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、宇宙のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the Space rules mixed in?\""
  },
  {
   "id": 52,
   "ja": "「あっ、先輩はここにはない\n　ルールをご存知なんですね？」{01}「では、{0E:21}のルールと\n　まぜて勝負しませんか？」",
-  "en": ""
+  "en": "\"Oh, sir, you know rules\n we don't have here?\"{01}\"Then, would you like a match\n with the {0E:21} rules mixed in?\""
  },
  {
   "id": 53,
