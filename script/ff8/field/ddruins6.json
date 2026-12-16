@@ -7,66 +7,66 @@
  {
   "id": 1,
   "ja": "「蒸気圧残量『１０』にて作業再開が可能です」",
-  "en": ""
+  "en": "\"Work resumes with '10' steam pressure left\""
  },
  {
   "id": 2,
   "ja": "「残量『１０』以上を確認しました。\n　作業を再開しますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Remaining amount of '10' or more confirmed.\n Resume work?\"\nYes\nNo"
  },
  {
   "id": 3,
   "ja": "「準備完了。作業再開します」",
-  "en": ""
+  "en": "\"Ready. Resuming work\""
  },
  {
   "id": 4,
   "ja": "「作業用エネルギー数『１０』が確認できません。\n　第１層にて使用蒸気圧のリセットをかけて下さい」",
-  "en": ""
+  "en": "\"Work energy count '10' cannot be confirmed.\n Reset used steam pressure on Layer 1\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「なんのためにこんな地下まで……」",
-  "en": ""
+  "en": "{03:30}\n\"What's all this way underground for...\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「空気が重い……」",
-  "en": ""
+  "en": "{03:30}\n\"The air's heavy...\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「何が……始まるんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What's... starting?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「石が共鳴し始めた……のか……」",
-  "en": ""
+  "en": "{03:30}\n\"The stones began to resonate... did they...\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「これだけの設備なんだから……\n　なにかあるわね」",
-  "en": ""
+  "en": "Quistis\n\"With equipment like this...\n there must be something\""
  },
  {
   "id": 10,
   "ja": "アーヴァイン\n「お～、さらに下から引き上げるのかあ」",
-  "en": ""
+  "en": "Irvine\n\"Ohh~, it hauls things up from even deeper\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「なんか……いやな予感しない？」",
-  "en": ""
+  "en": "{03:34}\n\"Don't you get... a bad feeling?\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「ここまで来たからにはお宝だよ～」",
-  "en": ""
+  "en": "Selphie\n\"We came this far, so it's gotta be treasure~\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「さ～て何が起こるか……楽しみだな！」",
-  "en": ""
+  "en": "Zell\n\"Now then, what's gonna happen... can't wait!\""
  }
 ]

@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "{03:30}\n「……確かに……何だ？」",
-  "en": ""
+  "en": "{03:30}\n\"...Sure enough... what is it?\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「がれきに端末がうまっているな……」",
-  "en": ""
+  "en": "{03:30}\n\"There's a terminal buried in the rubble...\""
  },
  {
   "id": 3,
@@ -22,186 +22,186 @@
  {
   "id": 4,
   "ja": "{03:30}\n「生きてるのか……？」",
-  "en": ""
+  "en": "{03:30}\n\"Is it alive...?\""
  },
  {
   "id": 5,
   "ja": "セルフィ\n「うわ～～すご～～いーーーー」",
-  "en": ""
+  "en": "Selphie\n\"Wo~~w amaz~~iiiiiing\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「動いたの？」",
-  "en": ""
+  "en": "{03:34}\n\"Did it move?\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「うおっ！！　動くのかよ！」",
-  "en": ""
+  "en": "Zell\n\"Whoa!!  It moves!\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「なになに～動くわけ？」",
-  "en": ""
+  "en": "Irvine\n\"What what~ it moves?\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「動くの！？」",
-  "en": ""
+  "en": "Quistis\n\"It moves!?\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「なんなのかしら、ここ……\n　下に伸びてるみたいだけど」",
-  "en": ""
+  "en": "{03:34}\n\"What is this place...\n Looks like it extends downward\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「……ところで、あれ、なんだろね？」",
-  "en": ""
+  "en": "{03:34}\n\"...By the way, what's that, I wonder?\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「多層構造みたいだなあ……\n　海底に何かあるのか？」",
-  "en": ""
+  "en": "Zell\n\"Looks like a multi-layer structure...\n Is somethin' on the seafloor?\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「……ところで、あれ、なんだあ？」",
-  "en": ""
+  "en": "Zell\n\"...By the way, what's that?\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「おおがかりだね～、なにしてたんだろ？」",
-  "en": ""
+  "en": "Irvine\n\"Pretty large-scale~, what were they doing?\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「……ところで、あれなんなの？」",
-  "en": ""
+  "en": "Irvine\n\"...By the way, what's that thing?\""
  },
  {
   "id": 16,
   "ja": "「どうして放棄したのかしら……ここ」",
-  "en": ""
+  "en": "\"Why'd they abandon it, I wonder... this place\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「……ところで、あれは何？」",
-  "en": ""
+  "en": "Quistis\n\"...By the way, what is that?\""
  },
  {
   "id": 18,
   "ja": "「フロア稼動エネルギー：予備蒸気圧は現在『２０』です。\n　エネルギー的に{06:25}『遺跡発掘所』{06:27}への移動は可能です」",
-  "en": ""
+  "en": "\"Floor energy: reserve steam pressure is '20'.\n Enough energy to reach the {06:25}'Ruins Dig Site'{06:27}\""
  },
  {
   "id": 19,
   "ja": "「状況を説明しますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Explain the situation?\"\nYes\nNo"
  },
  {
   "id": 20,
   "ja": "「全ての予備蒸気圧を回収しリセット状態にしますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Recover all reserve pressure and reset?\"\nYes\nNo"
  },
  {
   "id": 21,
   "ja": "「リセットしました。　第２階層への扉ロック解除確認。\n　予備蒸気圧『{06:22}１６{06:27}』確保」",
-  "en": ""
+  "en": "\"Reset done.  Door lock to Level 2 released.\n Reserve steam pressure '{06:22}16{06:27}' secured\""
  },
  {
   "id": 22,
   "ja": "「レポート\n　６層構造タワーにて海をつらぬき\n　海底遺跡までつながっています\n　{06:25}＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝\n　{06:2B}▽{06:27}エネルギー不足により\n　下のルートは限定されていますが\n　エネルギー量を効率よく{06:22}選択{06:27}し\n　下層を回転させ、移動可能です」",
-  "en": ""
+  "en": "\"Report\n A 6-layer tower pierces the sea,\n connecting to undersea ruins\n {06:25}===================\n {06:2B}▽{06:27}Due to an energy shortage,\n routes below are limited, but by\n {06:22}selecting{06:27} energy amounts efficiently,\n lower layers can be rotated for travel\""
  },
  {
   "id": 23,
   "ja": "「{06:2B}▽{06:27}６層円柱構造\n　{06:2C}［現在　位置］{06:27}\n　{06:24}［　第２層　］{06:27}\n　{06:24}［　第３層　］{06:27}\n　{06:24}［　第４層　］{06:27}\n　{06:24}［　第５層　］{06:27}\n　{06:24}［　第６層　］{06:27}\n　{06:22}［遺跡発掘所］　{06:27}」",
-  "en": ""
+  "en": "\"{06:2B}▽{06:27}6-Layer Cylinder\n {06:2C}[Current  Pos.]{06:27}\n {06:24}[  Layer 2  ]{06:27}\n {06:24}[  Layer 3  ]{06:27}\n {06:24}[  Layer 4  ]{06:27}\n {06:24}[  Layer 5  ]{06:27}\n {06:24}[  Layer 6  ]{06:27}\n {06:22}[Ruins Dig Site]  {06:27}\""
  },
  {
   "id": 24,
   "ja": "{06:23}▼{06:22}現段階予備蒸気圧{06:23}▼\n{06:2D}■■■■■■■■■■　　{06:22}『{06:2D}　２０\n{06:2D}■■■■■■■■■■　　　{06:22}￣{06:21}２０{06:22}￣』",
-  "en": ""
+  "en": "{06:23}▼{06:22}Current Reserve Steam Pressure{06:23}▼\n{06:2D}■■■■■■■■■■    {06:22}({06:2D}  20\n{06:2D}■■■■■■■■■■      {06:22}￣{06:21}20{06:22}￣)"
  },
  {
   "id": 25,
   "ja": "{06:22}『使用パネル表示』",
-  "en": ""
+  "en": "{06:22}\"Usage Panel Display\""
  },
  {
   "id": 26,
   "ja": "解説{06:22}『{06:2D}■{06:22}：{06:25}使用エネルギー{06:27}　２０個のブロックにて表示{06:22}』",
-  "en": ""
+  "en": "Note{06:22}\"{06:2D}■{06:22}: {06:25}Energy used{06:27}  shown in 20 blocks{06:22}\""
  },
  {
   "id": 27,
   "ja": "解説{06:22}『エネルギー残量は右に表示{06:27}：{06:22}２０分の{06:2D}２０{06:22}』",
-  "en": ""
+  "en": "Note{06:22}\"Energy left shown at right{06:27}: {06:22}{06:2D}20{06:22} of 20\""
  },
  {
   "id": 28,
   "ja": "「レポート\n　エネルギー別名：{06:22}予備蒸気圧{06:27}\n　エネルギー選択{06:22}＝{06:27}ルート選択です。\n　{06:25}＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝\n　{06:2B}▽{06:27}エネルギー量により{06:22}３～５層{06:27}を\n　つなげている部屋が変わります。\n　最下層での作業に使用する量を\n　残す事もお忘れなく」",
-  "en": ""
+  "en": "\"Report\n Energy, aka: {06:22}reserve steam pressure{06:27}\n Energy selection {06:22}={06:27} route selection.\n {06:25}===================\n {06:2B}▽{06:27}Rooms linking {06:22}Layers 3-5{06:27} change\n according to the energy amount.\n Don't forget to leave enough\n for work on the bottom layer\""
  },
  {
   "id": 29,
   "ja": "「{06:2B}▽{06:27}６層円柱構造\n　{06:24}［現在　位置］{06:27}\n　{06:24}［　第２層　］{06:27}\n　{06:2A}［　第３層　］{06:27}\n　{06:2A}［　第４層　］{06:27}\n　{06:2A}［　第５層　］{06:27}\n　{06:24}［　第６層　］{06:27}\n　{06:24}［遺跡発掘所］　{06:27}」",
-  "en": ""
+  "en": "\"{06:2B}▽{06:27}6-Layer Cylinder\n {06:24}[Current  Pos.]{06:27}\n {06:24}[  Layer 2  ]{06:27}\n {06:2A}[  Layer 3  ]{06:27}\n {06:2A}[  Layer 4  ]{06:27}\n {06:2A}[  Layer 5  ]{06:27}\n {06:24}[  Layer 6  ]{06:27}\n {06:24}[Ruins Dig Site]  {06:27}\""
  },
  {
   "id": 30,
   "ja": "{06:22}『{06:27}次の層よりエネルギー選択を{06:22}』",
-  "en": ""
+  "en": "{06:22}\"{06:27}Select energy from the next layer on{06:22}\""
  },
  {
   "id": 31,
   "ja": "「この層にて、予備蒸気圧{06:22}４『{06:25}■×４{06:22}』{06:27}を使用し\n　第２層への扉のロックを解除します」",
-  "en": ""
+  "en": "\"This layer uses reserve pressure {06:22}4 '{06:25}■x4{06:22}'{06:27}\n to release the lock on the door to Layer 2\""
  },
  {
   "id": 32,
   "ja": "{06:23}▼{06:22}現段階予備蒸気圧{06:23}▼\n{06:2D}■■■■■■■■■■　　{06:22}『{06:2D}　２０\n{06:2D}■■■■■■■■■■　　　{06:22}￣{06:21}２０{06:22}￣』",
-  "en": ""
+  "en": "{06:23}▼{06:22}Current Reserve Steam Pressure{06:23}▼\n{06:2D}■■■■■■■■■■    {06:22}({06:2D}  20\n{06:2D}■■■■■■■■■■      {06:22}￣{06:21}20{06:22}￣)"
  },
  {
   "id": 33,
   "ja": "　　{06:2B}▼{06:22}４消費します{06:2B}▼\n{06:25}■■■■■■■■■■　　{06:22}『{06:2B}　１６\n{06:25}■■■■■■{06:2B}■■■■　　　{06:22}￣{06:21}２０{06:22}￣』",
-  "en": ""
+  "en": "    {06:2B}▼{06:22}Consume 4{06:2B}▼\n{06:25}■■■■■■■■■■    {06:22}({06:2B}  16\n{06:25}■■■■■■{06:2B}■■■■      {06:22}￣{06:21}20{06:22}￣)"
  },
  {
   "id": 34,
   "ja": "{06:23}▼{06:22}完了しました{06:23}▼\n{06:25}■■■■■■■■■■　　{06:22}『{06:25}　１６\n{06:25}■■■■■■{06:21}□□□□　　　{06:22}￣{06:21}２０{06:22}￣』",
-  "en": ""
+  "en": "{06:23}▼{06:22}Complete{06:23}▼\n{06:25}■■■■■■■■■■    {06:22}({06:25}  16\n{06:25}■■■■■■{06:21}□□□□      {06:22}￣{06:21}20{06:22}￣)"
  },
  {
   "id": 35,
   "ja": "「第２階層への……扉を開きます……」",
-  "en": ""
+  "en": "\"Opening... the door... to Level 2...\""
  },
  {
   "id": 36,
   "ja": "「手前のレバーを……お引き下さい」",
-  "en": ""
+  "en": "\"Please... pull the lever... in front of you\""
  },
  {
   "id": 37,
   "ja": "「右下図のように『支柱』{06:24}◎{06:27}を取り囲むように\n　１層にみっつの『エリア』{06:24}▽{06:27}があり、『１』～『９』で\n　部屋番号を各部屋に表示しています。\n{06:25}＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝{06:27}\n　これが支柱を中心に{06:22}回転{06:2A}♂{06:27}しますが　　　　　{06:24}▽１{06:27}\n　注意点は稼動に必要なエネルギー　　　　{06:2A}♂　{06:24}◎{06:27}\n　{06:22}『予備蒸気圧』{06:27}です。　　　　　　　　　　　{06:24}▽３　　２▽{06:27}",
-  "en": ""
+  "en": "\"As shown lower right, around the 'pillar' {06:24}◎{06:27},\n each layer has three 'areas' {06:24}▽{06:27}; the rooms\n are numbered '1'-'9'.\n{06:25}========================================={06:27}\n These {06:22}rotate{06:2A}♂{06:27} around the pillar, but  {06:24}▽1{06:27}\n Note the energy needed to run it:        {06:2A}♂  {06:24}◎{06:27}\n {06:22}'reserve steam pressure'{06:27}.            {06:24}▽3    2▽{06:27}"
  },
  {
   "id": 38,
   "ja": "「下のエリアを『回転＋扉開閉』に必要エネルギーが\n　そ…れぞれ違います……。各階ご…とに……\n　{06:22}『消費エネルギー量{06:27}：{06:2D}■{06:22}』{06:27}が表示されます…それが、\n　予備蒸気圧が…現在{06:22}『２０』{06:27}しか……残され……　　」",
-  "en": ""
+  "en": "\"Energy to 'rotate + open/close' areas below\n is diff...erent for each... For each fl...oor...\n {06:22}'Energy used{06:27}: {06:2D}■{06:22}'{06:27} is shown... and,\n steam pressure... only {06:22}'20'{06:27} is... left...  \""
  },
  {
   "id": 39,
   "ja": "「ルートによっては…たどり着けないばあ…いも…\n　ご注意おおお……再びここで端末そうさすればああ\n　蒸気圧を{06:22}りせっと{06:27}出来ますので…工夫して……」",
-  "en": ""
+  "en": "\"Depending on route... you may not ar...rive...\n Be carefuuul... use the terminal here agaaain\n to {06:22}reeset{06:27} steam pressure... so be clever...\""
  },
  {
   "id": 40,
   "ja": "「これより……最適ルートを……お教え・しま\n　覚えといて……………で…ででしゅ\n　わわわかりましたな……でわ……\n　えねるぎぎー{06:22}『４』{06:27}使用し…扉を解除しま…」",
-  "en": ""
+  "en": "\"Now... the optimal route... I shall te-ll yo\n Remember it...............i...is...isth\n Unnn-understood... then...\n Usin... enerrgy {06:22}'4'{06:27}... unlocking door...\""
  }
 ]
