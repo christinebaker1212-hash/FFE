@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "警備兵\n「そこの細いのとデカい奴は……\n　ルナティックパンドラの中で働いてもらう」{01}「残ったおまえは、ここで手伝いだ！\n　他の奴も、早く仕事に戻れ！！」",
-  "en": "Guard\n\"The skinny one and the big one there...\n you'll work inside Lunatic Pandora.\"{01}\"You, the one left, you'll help out here!\n The rest of you, get back to work, now!!\""
+  "en": "Guard\n\"The skinny one and the big one there...\n you'll work inside Lunatic Pandora.\"{01}\"You, the one left over, help out here!\n The rest of you, get back to work, now!!\""
  },
  {
   "id": 1,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "ラグナ\n「キロスとウォードの奴……\n　ちゃんと仕事してっかなぁ～」",
-  "en": "Laguna\n\"Kiros and Ward...\n wonder if they're doin' their work~\""
+  "en": "Laguna\n\"Kiros and Ward...\n I wonder if they're workin' hard~\""
  },
  {
   "id": 10,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ラグナ\n「大丈夫か？\n　な～んか、ふらふらしてるな……」{01}「ちゃ～んと飯もらってるか？{09:30}\n　熱でもあるんじゃねぇのか？{09:30}\n　高いところ恐いんじゃねぇのか？」",
-  "en": "Laguna\n\"You okay?\n You're kinda wobbly there...\"{01}\"You gettin' your grub proper-like?{09:30}\n Ain't you got a fever or somethin'?{09:30}\n Ain't you scared of heights?\""
+  "en": "Laguna\n\"You okay?\n You're kinda wobbly there...\"{01}\"You gettin' your grub proper-like?{09:30}\n Maybe you've got a fever?{09:30}\n Maybe you're scared of heights?\""
  },
  {
   "id": 19,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「いつかこっから、出られる時が来たら\n　オレん家で、たらふく飯食わしてやるからな。\n　食い終わったら、もちろん昼寝だ、{09:30}な！」",
-  "en": "\"Someday, when we can get outta here,\n I'll stuff you full of grub at my place.\n And when you're done, a nap, of course,{09:30}'kay!\""
+  "en": "\"Someday, when we can get outta here,\n I'll stuff you full of grub at my place.\n And after that, a nap, of course,{09:30} 'kay?\""
  },
  {
   "id": 25,
@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "ラグナ\n「了解、了～解……と」",
-  "en": "Laguna\n\"Roger, ro~ger... and so.\""
+  "en": "Laguna\n\"Roger, ro~ger... there.\""
  },
  {
   "id": 34,
   "ja": "（緊急事態ねぇ……）{01}（あいつら……\n　な～んかやらかしてんのか～？）",
-  "en": "(An emergency, huh...){01}(Those guys...\n they messin' somethin' up~?)"
+  "en": "(An emergency, huh...){01}(Those guys...\n are they up to somethin'~?)"
  },
  {
   "id": 35,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "「あんたほんと……{09:30}良い奴だ。\n　今時めずらしいよ……ほんと」{01}「あんたなら、俺たちの計画……\n　引っ張っていってくれそうだ」",
-  "en": "\"You really are...{09:30}a good guy.\n That's rare these days... really.\"{01}\"A guy like you... could lead\n our plan for us.\""
+  "en": "\"You really are...{09:30}a good guy.\n That's rare these days... really.\"{01}\"A guy like you... could lead\n our plan, I bet.\""
  },
  {
   "id": 47,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "警備兵\n「また……何かたくらんで……！！」",
-  "en": "Guard\n\"Scheming... at something again...!!\""
+  "en": "Guard\n\"Scheming something... again...!!\""
  },
  {
   "id": 55,
