@@ -2,127 +2,127 @@
  {
   "id": 0,
   "ja": "{0E:23}公国の兵士\n「{0E:20}の軍関係者以外は\n　この先立入禁止であります」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Beyond this point, entry is prohibited\n except to {0E:20} military personnel, sir\""
  },
  {
   "id": 1,
   "ja": "{0E:23}公国の兵士\n「ん～……ひまだなぁ……\n　はっ！」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Mmm~... so bored...\n Huh!\""
  },
  {
   "id": 2,
   "ja": "{0E:23}公国の兵士\n「ガガガ……ガルアヒバ……\n　くんがんげいしゃいがいは……\n　たた……ちいりぎんじ……」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Ga-ga-ga... Galahiba...\n nonmimitary pershnnel...\n en... entry prohibbited...\""
  },
  {
   "id": 3,
   "ja": "「いてて……\n　足つっちゃったよ……」",
-  "en": ""
+  "en": "\"Ow ow...\n my leg cramped up...\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「今がチャンスだ！」\n強行突破する！\nやめておく",
-  "en": ""
+  "en": "{03:30}\n\"Now's our chance!\"\nForce our way through!\nDon't"
  },
  {
   "id": 5,
   "ja": "{0E:23}公国の兵士\n「見回り、見回りと……」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"On patrol, on patrol...\""
  },
  {
   "id": 6,
   "ja": "{0E:23}公国の兵士\n「う、うわ～！」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Wh-whoaaa!\""
  },
  {
   "id": 7,
   "ja": "{0E:23}公国の兵士\n「ななななんかいる～～！」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"S-s-s-something's there~~!\""
  },
  {
   "id": 8,
   "ja": "{0E:23}公国の兵士\n「なんだ……犬か……\n　ビックリさせるなよ」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Oh... just a dog...\n Don't scare me like that\""
  },
  {
   "id": 9,
   "ja": "{0E:23}公国の兵士\n「ＺＺＺ……Ｚ……\n　はっ……あまりの痛さに\n　気を失ってしまった！」{01}「だ……大丈夫だよな……\n　誰も通ってないよな……\n　う、うむ。\n　異状無し……と」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"ZZZ... Z...\n Huh... the pain was so bad\n I passed out!\"{01}\"I... it's fine, right...\n Nobody went through, right...\n Y-yes.\n Nothing out of the ordinary...\""
  },
  {
   "id": 10,
   "ja": "「おっかしいなぁ～？\n　いつもの場所でって言ったのに……\n　マイハニーは、どうしたんだろ……」",
-  "en": ""
+  "en": "\"That's weird~?\n I said at the usual place...\n What happened to my honey...\""
  },
  {
   "id": 11,
   "ja": "「こんどこそは……\n　ここのゴージャスなディナー……\n　そして、すぐそこのホテルで……ポッ」",
-  "en": ""
+  "en": "\"This time for sure...\n a gorgeous dinner here...\n and then, at the hotel right there... (blush)\""
  },
  {
   "id": 12,
   "ja": "「な、何見てるんだよ！\n　別に変なことなんか考えてないよ！\n　あっち行けよ！」",
-  "en": ""
+  "en": "\"Wh-what are you looking at!\n I'm not thinking anything weird!\n Go away!\""
  },
  {
   "id": 13,
   "ja": "「{0E:20}兵に言われるがままに\n　見張りに立っとる{0E:23}兵も……\n　情けないのぉ」",
-  "en": ""
+  "en": "\"{0E:23} soldiers standing guard\n just like the {0E:20} soldiers tell 'em...\n How pathetic\""
  },
  {
   "id": 14,
   "ja": "「ワシが昔、軍隊におったころは\n　もうちっとマシじゃったんじゃがなぁ……」",
-  "en": ""
+  "en": "\"Back when I was in the army,\n we were a bit better than that...\""
  },
  {
   "id": 15,
   "ja": "「ＳｅｅＤを雇うと\n　また税金が高くなるのぉ……」{01}「その時は、いいかげんカード集めを\n　やめんといかんかのぉ……」",
-  "en": ""
+  "en": "\"If they hire SeeD,\n taxes'll go up again...\"{01}\"When that happens, I suppose I'll finally\n have to quit collecting cards...\""
  },
  {
   "id": 16,
   "ja": "「また{0E:20}が攻めてくることは\n　あるんですかねぇ、おじいさん」",
-  "en": ""
+  "en": "\"Will {0E:20} ever\n attack again, I wonder, dear?\""
  },
  {
   "id": 17,
   "ja": "「あるかもしれんのぉ……\n　電波塔を手に入れるだけで\n　満足する奴らじゃあるまいし……」",
-  "en": ""
+  "en": "\"They might...\n Those folks won't be satisfied\n just getting the Radio Tower...\""
  },
  {
   "id": 18,
   "ja": "「もし、{0E:20}が、また攻めてきたら\n　どうするんですかねぇ、おじいさん」",
-  "en": ""
+  "en": "\"If {0E:20} attacks again,\n what will happen, I wonder, dear?\""
  },
  {
   "id": 19,
   "ja": "「どうせ{0E:23}兵は役に立たんから\n　前みたいにＳｅｅＤに頼むんじゃないかのぉ」",
-  "en": ""
+  "en": "\"{0E:23}'s soldiers are useless anyway,\n so I expect they'll ask SeeD, like before\""
  },
  {
   "id": 20,
   "ja": "「ＳｅｅＤさんとやらは\n　高いお金がかかるだけだって\n　聞きましたよ、おじいさん」",
-  "en": ""
+  "en": "\"These SeeD people, I hear,\n just cost a lot of money,\n dear\""
  },
  {
   "id": 21,
   "ja": "「あそこでボケ～っとしとる{0E:23}兵に比べりゃ\n　マシじゃろう……なぁ、ばあさん」",
-  "en": ""
+  "en": "\"Still better than those {0E:23} soldiers\n standing there in a daze... eh, dear\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「……ん？\n　白い骨がある」",
-  "en": ""
+  "en": "{03:30}\n\"...Hm?\n There's a white bone\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「その下にも……何かありそうだ」\n気になる\n気にならない",
-  "en": ""
+  "en": "{03:30}\n\"Looks like there's something under it, too\"\nCurious\nNot curious"
  },
  {
   "id": 24,
   "ja": "『ポーション』を手にいれた！",
-  "en": ""
+  "en": "Received \"Potion\"!"
  },
  {
   "id": 25,
@@ -132,47 +132,47 @@
  {
   "id": 26,
   "ja": "「カードで勝負……するかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Card match... shall we?\"\nYes\nNo"
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことバラムのルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game, shall we\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことトラビアのルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game, shall we\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことセントラのルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game, shall we\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことドールのルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game, shall we\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game, shall we\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game, shall we\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようじゃの。\n　こことエスタのルールをまぜて\n　ゲームをやろうかの」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game, shall we\""
  },
  {
   "id": 35,
@@ -262,6 +262,6 @@
  {
   "id": 52,
   "ja": "「（ダミー）」",
-  "en": ""
+  "en": "\"(Dummy)\""
  }
 ]

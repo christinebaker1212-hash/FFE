@@ -2,57 +2,57 @@
  {
   "id": 0,
   "ja": "「おいらっしゃいませ。\n　お泊まりでおございますか？」\n１００ギルで泊まる\n用はない",
-  "en": ""
+  "en": "\"Honorably welcome.\n Will you be honorably staying?\"\nStay for 100 Gil\nNo business here"
  },
  {
   "id": 1,
   "ja": "「おありがとうおございます。\n　おそれでは、おベルガ～ルが\n　お部屋へおご案内いたします」",
-  "en": ""
+  "en": "\"Most honorable thanks.\n Honorably, then, the honorable bellgirl~\n will honorably show you to your room\""
  },
  {
   "id": 2,
   "ja": "「おまたのおこしを\n　お待ちお申し上げております」",
-  "en": ""
+  "en": "\"We honorably await\n your honorable return\""
  },
  {
   "id": 3,
   "ja": "「お少々、おギルがお足りません」",
-  "en": ""
+  "en": "\"You're honorably short on honorable Gil\""
  },
  {
   "id": 4,
   "ja": "「受付の人の言葉……\n　なんだか変だと思いませんか？」\n……変だと思う\nべつに……普通だろ",
-  "en": ""
+  "en": "\"The receptionist's way of talking...\n Don't you think it's kinda weird?\"\n...I think it's weird\nNot really... it's normal"
  },
  {
   "id": 5,
   "ja": "「ですよね～？\n　私、最近入ったもので……」{01}「てっきり、あれが\n　ホテル流の喋り方なのかと……\n　ちょっと……安心しました」",
-  "en": ""
+  "en": "\"Right~?\n I just started recently, so...\"{01}\"I figured that must be\n the hotel way of talking...\n I'm... a little relieved\""
  },
  {
   "id": 6,
   "ja": "「普通ぅ～？\n　じゃぁ、やっぱり……\n　あれがホテル流なのかぁ～……」",
-  "en": ""
+  "en": "\"Normal~?\n Then I guess...\n that IS the hotel way~...\""
  },
  {
   "id": 7,
   "ja": "「いらっしゃいませ。\n　お部屋のご予約は\n　カウンターのほうでお願いいたします」",
-  "en": ""
+  "en": "\"Welcome.\n Please make room reservations\n at the counter\""
  },
  {
   "id": 8,
   "ja": "「ご利用ありがとうございました。\n　またのお越しをお待ちしております」",
-  "en": ""
+  "en": "\"Thank you for your patronage.\n We look forward to your next visit\""
  },
  {
   "id": 9,
   "ja": "「おいらっしゃいませ。\n　お部屋のおご予約は\n　おカウンターのほうでお願いおいたします」",
-  "en": ""
+  "en": "\"Honorably welcome.\n Please make honorable reservations\n at the honorable counter, honorably\""
  },
  {
   "id": 10,
   "ja": "「おご利用おありがとうおございました。\n　おまたのお越しお待ちしております」",
-  "en": ""
+  "en": "\"Honorable thanks for your honorable use.\n We honorably await your next visit\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "「カードで勝負やります？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna have a card match?\"\nYes\nNo"
  },
  {
   "id": 13,
@@ -107,47 +107,47 @@
  {
   "id": 21,
   "ja": "「おカードでお勝負\n　おやりになります？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Will you honorably partake\n in an honorable card match?\"\nYes\nNo"
  },
  {
   "id": 22,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおバラムのおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Balamb rules\n and honorably play an honorable game\""
  },
  {
   "id": 23,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおガルバディアのおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Galbadia rules\n and honorably play an honorable game\""
  },
  {
   "id": 24,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおトラビアのおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Trabia rules\n and honorably play an honorable game\""
  },
  {
   "id": 25,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおセントラのおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Centra rules\n and honorably play an honorable game\""
  },
  {
   "id": 26,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおドールのおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Dollet rules\n and honorably play an honorable game\""
  },
  {
   "id": 27,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおＦ．Ｈ．のおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable F.H. rules\n and honorably play an honorable game\""
  },
  {
   "id": 28,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことお宇宙のおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Space rules\n and honorably play an honorable game\""
  },
  {
   "id": 29,
   "ja": "「このおエリアにはないおルールを\n　知っているおみたいですね。\n　こことおエスタのおルールをおまぜて\n　おゲームをおやりましょう」",
-  "en": ""
+  "en": "\"You honorably seem to know honorable\n rules not found in this honorable area.\n Let us honorably mix honorable Esta rules\n and honorably play an honorable game\""
  },
  {
   "id": 30,

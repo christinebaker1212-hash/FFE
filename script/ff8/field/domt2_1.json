@@ -2,66 +2,66 @@
  {
   "id": 0,
   "ja": "{0E:23}公国の兵士\n「……まったく、なんだってんだ……\n　いまさら{06:25}【電波塔】{06:27}になんの用だ……？」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"...Honestly, what is all this...\n what's the {06:25}[Radio Tower]{06:27} to them now...?\""
  },
  {
   "id": 1,
   "ja": "{0E:23}公国の兵士\n「私……子供のころ……\n　あの{06:25}【電波塔施設】{06:27}で……遊びました」{01}「その頃には……もう、あそこは\n　閉鎖されていて……」{01}「うう……油断してました……」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"I... as a kid...\n played... at that {06:25}[Radio Tower facility]{06:27}\"{01}\"Back then... it was already...\n closed down...\"{01}\"Ugh... I let my guard down...\""
  },
  {
   "id": 2,
   "ja": "{0E:23}公国の兵士\n「うわっ！　あ、あんたたちは！？」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Whoa! Wh-who are you people!?\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「俺たちはガーデンから派遣されてきた。\n　ＳｅｅＤ候補生だ」",
-  "en": ""
+  "en": "{03:30}\n\"We were dispatched from Garden.\n We're SeeD candidates\""
  },
  {
   "id": 4,
   "ja": "サイファー\n「おい、山頂の様子は？」",
-  "en": ""
+  "en": "Seifer\n\"Hey, what's it like at the summit?\""
  },
  {
   "id": 5,
   "ja": "{0E:23}公国の兵士\n「ガルバディア軍の兵士たちが\n　{06:25}【電波塔】{06:27}に入り込んでいる」{01}「それから……そもそもあそこは\n　モンスターの巣窟なんだ」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Galbadian army soldiers have\n gotten into the {06:25}[Radio Tower]{06:27}\"{01}\"And... that place has always been\n a monster den to begin with\""
  },
  {
   "id": 6,
   "ja": "{0E:23}公国の兵士\n「あんたたちも行くなら気をつけ……」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"If you're going too, be care...\""
  },
  {
   "id": 7,
   "ja": "{0E:23}公国の兵士\n「うわっ！」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"Whoa!\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「モンスターもいるのか」",
-  "en": ""
+  "en": "{03:30}\n\"There are monsters too?\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「こりゃ面倒だぜ」",
-  "en": ""
+  "en": "Zell\n\"This is gonna be a pain\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「お楽しみが増えただけだ。\n　さあ、行くぞ」",
-  "en": ""
+  "en": "Seifer\n\"It just means more fun.\n Let's go\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「……お楽しみだあ？」",
-  "en": ""
+  "en": "Zell\n\"...Fun?\""
  },
  {
   "id": 12,
   "ja": "{0E:23}公国の兵士\n「……いてててて」",
-  "en": ""
+  "en": "{0E:23} Soldier\n\"...Ow ow ow ow\""
  }
 ]

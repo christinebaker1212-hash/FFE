@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "セルフィ\n「上、行ってみる？」\n行く\n行かない",
-  "en": ""
+  "en": "Selphie\n\"Wanna try going up?\"\nGo\nDon't go"
  },
  {
   "id": 1,
@@ -12,6 +12,6 @@
  {
   "id": 2,
   "ja": "ダミー",
-  "en": ""
+  "en": "Dummy"
  }
 ]

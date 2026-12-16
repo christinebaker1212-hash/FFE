@@ -2,56 +2,56 @@
  {
   "id": 0,
   "ja": "ウェッジ\n「ビッグス少佐！」",
-  "en": ""
+  "en": "Wedge\n\"Major Biggs!\""
  },
  {
   "id": 1,
   "ja": "ウェッジ\n「電波塔上層部に\n　化け物のようなカゲが見えると\n　報告があったのでありますが」",
-  "en": ""
+  "en": "Wedge\n\"There's been a report of\n a monster-like shadow seen\n on the upper Radio Tower, sir\""
  },
  {
   "id": 2,
   "ja": "ビッグス\n「うるさいな！\n　私は今忙しいのだ！」{01}「……これを、こうして……\n　はぁ……だいたい、なんで今頃\n　こんなボロっちい物を……」{01}「この……この私が\n　修理せにゃならんのだ～。\n　くう～」",
-  "en": ""
+  "en": "Biggs\n\"Quiet!\n I'm busy right now!\"{01}\"...This, like this...\n Sigh... why in the first place\n is this ratty old thing...\"{01}\"something that I... that I\n have to repair~.\n Grrr~\""
  },
  {
   "id": 3,
   "ja": "ビッグス\n「んー……あー……\n　あれを……それして……」",
-  "en": ""
+  "en": "Biggs\n\"Mmm... ahh...\n that... do that to it...\""
  },
  {
   "id": 4,
   "ja": "ウェッジ\n「……修理にお時間かかりそうなので\n　少し見回りに行ってきます」",
-  "en": ""
+  "en": "Wedge\n\"...The repairs look like they'll take a while,\n so I'll go patrol a bit\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「ドール公国には電波塔があって\n　電波の送信と受信ができるらしい」{01}「長い間放置されていたけど\n　昨日ガルバディア軍が再起動したんだ」",
-  "en": ""
+  "en": "{03:30}\n\"The Dukedom of Dollet has a radio tower\n that sends and receives radio signals, I hear\"{01}\"It was left abandoned a long time,\n but Galbadia's army restarted it yesterday\""
  },
  {
   "id": 6,
   "ja": "ゾーン\n「はは～ん……なるほど」",
-  "en": ""
+  "en": "Zone\n\"Aha~h... I see\""
  },
  {
   "id": 7,
   "ja": "ゾーン\n「電波放送に対応できる放送局は\n　今じゃティンバーにしかないからな」{01}「他の放送局じゃ、Ｈ・Ｄケーブルを使った\n　オンライン放送しかできないんだ」",
-  "en": ""
+  "en": "Zone\n\"Timber's the only station left\n that can handle radio broadcasts\"{01}\"Other stations can only do online\n broadcasts over H.D. cable\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「んで、どういうこと？」",
-  "en": ""
+  "en": "{03:34}\n\"So, what does that mean?\""
  },
  {
   "id": 9,
   "ja": "ゾーン\n「奴らは電波を使って放送する気なんだ」{01}「ケーブルでつながっていない地域にも\n　番組を送ることができるってわけだな」",
-  "en": ""
+  "en": "Zone\n\"They mean to broadcast by radio\"{01}\"That means they can send programs\n even to regions not hooked up by cable\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「そんなことわかるわよ～」{01}「わたしが言いたいのは、大統領が\n　何を放送しようとしてるのかってこと！」",
-  "en": ""
+  "en": "{03:34}\n\"I know tha~t\"{01}\"What I'm saying is, what is\n the President trying to broadcast!\""
  }
 ]

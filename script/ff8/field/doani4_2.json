@@ -2,127 +2,127 @@
  {
   "id": 0,
   "ja": "{03:30}\n「何をしている！」",
-  "en": ""
+  "en": "{03:30}\n\"What are you doing!\""
  },
  {
   "id": 1,
   "ja": "ビッグス\n「なんだぁ～？\n　きさまこそ\n　こんなところまで来て何している！」",
-  "en": ""
+  "en": "Biggs\n\"Whaaat~?\n What are YOU doing,\n coming all the way up here!\""
  },
  {
   "id": 2,
   "ja": "ビッグス\n「お、おい！\n　下にいる兵はどうなっとるんだ？！」",
-  "en": ""
+  "en": "Biggs\n\"H-hey!\n What happened to the soldiers down there?!\""
  },
  {
   "id": 3,
   "ja": "ビッグス\n「ウェッジ！\n　こんなガキども、さっさとかたづけろ！！」",
-  "en": ""
+  "en": "Biggs\n\"Wedge!\n Take care of these brats, quick!!\""
  },
  {
   "id": 4,
   "ja": "ビッグス\n「ウ……ウェッジ？」",
-  "en": ""
+  "en": "Biggs\n\"W... Wedge?\""
  },
  {
   "id": 5,
   "ja": "ビッグス\n「わ……」",
-  "en": ""
+  "en": "Biggs\n\"Wh...\""
  },
  {
   "id": 6,
   "ja": "ビッグス\n「私は、もう\n　この電波塔には用がないから……」",
-  "en": ""
+  "en": "Biggs\n\"I no longer have any\n business with this Radio Tower, so...\""
  },
  {
   "id": 7,
   "ja": "ビッグス\n「か……か……帰るぞ。\n　どけっどけっ！」",
-  "en": ""
+  "en": "Biggs\n\"I-I-I'm going home.\n Move, move!\""
  },
  {
   "id": 8,
   "ja": "サイファー\n「残念だったな」",
-  "en": ""
+  "en": "Seifer\n\"Too bad\""
  },
  {
   "id": 9,
   "ja": "ビッグス\n「あ……ああ……あぁぁぁーーー！\n　なんてことをするんだぁーー！」",
-  "en": ""
+  "en": "Biggs\n\"Ah... ahh... aaaaah---!\n What have you done---!\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「黙れ！」",
-  "en": ""
+  "en": "Seifer\n\"Shut up!\""
  },
  {
   "id": 11,
   "ja": "セルフィ\n「Ｂ班班長？」",
-  "en": ""
+  "en": "Selphie\n\"B Squad Leader?\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「Ｂ班班長！　伝令です！」",
-  "en": ""
+  "en": "Selphie\n\"B Squad Leader!  A message!\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「ＳｅｅＤおよびＳｅｅＤ候補生は\n　１９００時に撤収。\n　{06:25}【海岸】{06:27}に集合せよ！」",
-  "en": ""
+  "en": "Selphie\n\"SeeD and SeeD candidates\n are to withdraw at 1900 hours.\n Assemble at the {06:25}[Shore]{06:27}!\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「撤収！？\n　まだ敵はいるんだろ？」",
-  "en": ""
+  "en": "Seifer\n\"Withdraw!?\n There's still enemies, right?\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「あたしはただの伝令だから\n　そ～んなこと言われたって」",
-  "en": ""
+  "en": "Selphie\n\"I'm just the messenger,\n so don't sa~y that to me\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「撤収は最重要命令だ。\n　俺は船に乗り遅れたくない」",
-  "en": ""
+  "en": "{03:30}\n\"Withdrawal is the top-priority order.\n I don't want to miss the boat\""
  },
  {
   "id": 17,
   "ja": "サイファー\n「何時集合だって？」",
-  "en": ""
+  "en": "Seifer\n\"What time's assembly?\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「だからぁ！」",
-  "en": ""
+  "en": "Selphie\n\"Like I saaaid!\""
  },
  {
   "id": 19,
   "ja": "セルフィ\n「ＳｅｅＤおよびＳｅｅＤ候補生は\n　１９００時に撤収。\n　{06:25}【海岸】{06:27}に集合せよ！」",
-  "en": ""
+  "en": "Selphie\n\"SeeD and SeeD candidates\n are to withdraw at 1900 hours.\n Assemble at the {06:25}[Shore]{06:27}!\""
  },
  {
   "id": 20,
   "ja": "サイファー\n「１９００時……\n　あと３０分しかない！」",
-  "en": ""
+  "en": "Seifer\n\"1900 hours...\n Only 30 minutes left!\""
  },
  {
   "id": 21,
   "ja": "サイファー\n「３０分で{06:25}【海岸】{06:27}まで！\n　走れ！」",
-  "en": ""
+  "en": "Seifer\n\"To the {06:25}[Shore]{06:27} in 30 minutes!\n Run!\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「あ！　自分だけズル～い！」",
-  "en": ""
+  "en": "Selphie\n\"Ah!  Just yourself, no faaair!\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「あいつ、オレたちを\n　なんだと思ってるんだ！！」",
-  "en": ""
+  "en": "Zell\n\"What does that guy\n think we are!!\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「直接聞けよ」",
-  "en": ""
+  "en": "{03:30}\n\"Ask him yourself\""
  },
  {
   "id": 25,
@@ -132,11 +132,11 @@
  {
   "id": 26,
   "ja": "ビッグス\n「あのばかガキどもが、標的だ！」",
-  "en": ""
+  "en": "Biggs\n\"Those stupid brats are the target!\""
  },
  {
   "id": 27,
   "ja": "ビッグス\n「いけ！　いけ！　いけ！！\n　いってしまえぇぇ～～！」",
-  "en": ""
+  "en": "Biggs\n\"Go!  Go!  Go!!\n Gooo get 'eeem~~!\""
  }
 ]

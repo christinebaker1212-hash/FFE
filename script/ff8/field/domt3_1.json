@@ -2,191 +2,191 @@
  {
   "id": 0,
   "ja": "{0E:20}兵\n「発電装置動作確認完了！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Generator operation check complete!\""
  },
  {
   "id": 1,
   "ja": "{0E:20}兵\n「ブースター異常なし！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Booster, no abnormalities!\""
  },
  {
   "id": 2,
   "ja": "{0E:20}兵\n「ケーブル断線箇所確認！\n　交換作業入ります！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Cable break located!\n Beginning replacement!\""
  },
  {
   "id": 3,
   "ja": "{0E:20}兵\n「了解」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Roger\""
  },
  {
   "id": 4,
   "ja": "サイファー\n「なにやってるんだ、あいつら」",
-  "en": ""
+  "en": "Seifer\n\"What're those guys doing?\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「修理……か？」",
-  "en": ""
+  "en": "{03:30}\n\"Repairs... maybe?\""
  },
  {
   "id": 6,
   "ja": "サイファー\n「ま、俺たちには関係ねえか」",
-  "en": ""
+  "en": "Seifer\n\"Well, nothing to do with us\""
  },
  {
   "id": 7,
   "ja": "サイファー\n「おまえ、本物の戦場は初めてだろ？\n　怖いか？」",
-  "en": ""
+  "en": "Seifer\n\"This is your first real battlefield, right?\n You scared?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「……わからない」",
-  "en": ""
+  "en": "{03:30}\n\"...I don't know\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「でも……考えると怖くなりそうだ」",
-  "en": ""
+  "en": "{03:30}\n\"But... if I think about it, I might get scared\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「俺は戦闘が大好きだ。\n　怖いことなんて何もない」",
-  "en": ""
+  "en": "Seifer\n\"I love combat.\n There's nothing to be scared of\""
  },
  {
   "id": 11,
   "ja": "「戦闘が終わっても生きてるってことは\n　確実に、夢の実現に\n　近づいてるってことだ」",
-  "en": ""
+  "en": "\"If you're still alive when the fighting ends,\n it means you're surely getting\n closer to making your dream come true\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「は！？　夢？」",
-  "en": ""
+  "en": "{03:30}\n\"Huh!? A dream?\""
  },
  {
   "id": 13,
   "ja": "サイファー\n「おまえにだってあるだろ？」",
-  "en": ""
+  "en": "Seifer\n\"Even you've got one, right?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「……悪いな。\n　そういう話なら、パスだ」",
-  "en": ""
+  "en": "{03:30}\n\"...Sorry.\n If that's the kind of talk, I'll pass\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「なんだよ！\n　オレにも聞かせろよ！」",
-  "en": ""
+  "en": "Zell\n\"What!\n Let me hear it too!\""
  },
  {
   "id": 16,
   "ja": "サイファー\n「その他大勢は引っ込んでろ」",
-  "en": ""
+  "en": "Seifer\n\"The rabble can stay out of it\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「許せねえ……」",
-  "en": ""
+  "en": "Zell\n\"Unforgivable...\""
  },
  {
   "id": 18,
   "ja": "サイファー\n「どうした、ゼル？\n　ハエでも飛んでたのか？」",
-  "en": ""
+  "en": "Seifer\n\"What's wrong, Zell?\n Was there a fly buzzing around?\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「くっ……！！」",
-  "en": ""
+  "en": "Zell\n\"Grr...!!\""
  },
  {
   "id": 20,
   "ja": "サイファー\n「いつか聞かせてやるさ！\n　俺のロ～～～マンティックな夢をな！」",
-  "en": ""
+  "en": "Seifer\n\"I'll tell you someday!\n About my ro~~~mantic dream!\""
  },
  {
   "id": 21,
   "ja": "「みぃ～つけた！」",
-  "en": ""
+  "en": "\"Fou~nd you!\""
  },
  {
   "id": 22,
   "ja": "「キミたち……Ｂ班？」",
-  "en": ""
+  "en": "\"Are you guys... B Squad?\""
  },
  {
   "id": 23,
   "ja": "「あれ？　君って、たしか……\n　案内してくれた人だよね～！」",
-  "en": ""
+  "en": "\"Huh? You, weren't you...\n the one who showed me around~!\""
  },
  {
   "id": 24,
   "ja": "「ありがと～。\n　おかげで少し迷わなくなったよ～」",
-  "en": ""
+  "en": "\"Thanks~.\n Thanks to you, I got a little less lost~\""
  },
  {
   "id": 25,
   "ja": "「そだ、名前言ってなかったよね～」",
-  "en": ""
+  "en": "\"Oh yeah, I didn't tell you my name, did I~\""
  },
  {
   "id": 26,
   "ja": "「あたし……伝令。\n　Ａ班のセルフィ」",
-  "en": ""
+  "en": "\"I'm... the messenger.\n Selphie, from A Squad\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「班長はサイファー、だよね？\n　どこ？」",
-  "en": ""
+  "en": "Selphie\n\"Your squad leader's Seifer, right?\n Where is he?\""
  },
  {
   "id": 28,
   "ja": "セルフィ\n「伝令ってつらいね～」",
-  "en": ""
+  "en": "Selphie\n\"Being a messenger is tough~\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「はんちょ～まてぇ～……」",
-  "en": ""
+  "en": "Selphie\n\"Squad leeeader, waaait~...\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「いっくよ～～！」",
-  "en": ""
+  "en": "Selphie\n\"Here I go~~!\""
  },
  {
   "id": 31,
   "ja": "セルフィ\n「じゃ～～ぁんぷ！」",
-  "en": ""
+  "en": "Selphie\n\"Ju~~~mp!\""
  },
  {
   "id": 32,
   "ja": "セルフィ\n「なにしてんの？　行こうよ！」",
-  "en": ""
+  "en": "Selphie\n\"What're you doing? Let's go!\""
  },
  {
   "id": 33,
   "ja": "ゼル\n「まさか……{03:30}\n　この崖を……」",
-  "en": ""
+  "en": "Zell\n\"Don't tell me... {03:30},\n you're gonna jump down...\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「飛び降りる気じゃ……」\nそのつもりだ\nそんなつもりはない",
-  "en": ""
+  "en": "Zell\n\"this cliff...\"\nThat's the plan\nI have no such plan"
  },
  {
   "id": 35,
   "ja": "ゼル\n「本気かよ……！！」",
-  "en": ""
+  "en": "Zell\n\"Are you serious...!!\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「そう……だよな」",
-  "en": ""
+  "en": "Zell\n\"Yeah... right\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「うわぁぁぁ……っ！！」",
-  "en": ""
+  "en": "Zell\n\"Whoaaaaa...!!\""
  }
 ]

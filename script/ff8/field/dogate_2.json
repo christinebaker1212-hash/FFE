@@ -2,82 +2,82 @@
  {
   "id": 0,
   "ja": "「{06:25}【ガルバディア・ガーデン】{06:27}……？\n　ここはドールだから……{09:30}\n　ちょっと違うわねぇ」{01}「街の外から見えるけど\n　行くとなると……{09:30}\n　けっこう遠回りなところなのよねぇ」",
-  "en": ""
+  "en": "\"{06:25}[Galbadia Garden]{06:27}...?\n This is Dollet, so...{09:30}\n not quite, you know\"{01}\"You can see it from outside town,\n but actually getting there...{09:30}\n it's quite a roundabout way\""
  },
  {
   "id": 1,
   "ja": "「もしかして、迷っちゃった？」\n少し……\nべつに……",
-  "en": ""
+  "en": "\"Did you maybe get lost?\"\nA little...\nNot really..."
  },
  {
   "id": 2,
   "ja": "「じゃぁねぇ……\n　{06:25}【学園東駅】{06:27}は知ってる？」{01}「街の外から、線路か道路にそって行けば\n　{06:25}【学園東駅】{06:27}まで行けると思うんだけど……その後は」{01}「{06:25}【駅の西】{06:27}に{06:25}【森】{06:27}が見えるから\n　その森を越えれば{06:25}【ガルバディア・ガーデン】{06:27}よ」{01}「今は列車……止まってるから、歩いて行くか\n　レンタカーで行くか……どっちかよね」",
-  "en": ""
+  "en": "\"Well then...\n do you know {06:25}[Garden East Station]{06:27}?\"{01}\"From outside town, follow the tracks or road\n to {06:25}[Garden East Station]{06:27}, I think... then\"{01}\"You'll see a {06:25}[forest]{06:27} {06:25}[west of the station]{06:27},\n and past it is {06:25}[Galbadia Garden]{06:27}\"{01}\"The trains are... stopped now, so it's\n walk or take a rental car... one or the other\""
  },
  {
   "id": 3,
   "ja": "「私のおすすめはレンタカーかな？\n　３５００ギルかかるけど……\n　時間もかからないし、安全だしね」{01}「まぁ、歩いて行くにしても\n　{06:25}【学園東】{06:27}の駅までは\n　道路にそって行けば、大丈夫なんじゃないかな？」",
-  "en": ""
+  "en": "\"I'd recommend a rental car, maybe?\n It costs 3500 Gil... but\n it doesn't take long, and it's safe\"{01}\"Well, even if you walk,\n to {06:25}[Garden East]{06:27} Station, just follow\n the road and you should be fine, I think?\""
  },
  {
   "id": 4,
   "ja": "「へぇ～ほんとに～？\n　じゃあ……気をつけて行ってね」",
-  "en": ""
+  "en": "\"Huh~ really~?\n Well then... take care\""
  },
  {
   "id": 5,
   "ja": "ＯＫショップの店員\n「おそとは～車で移動すれば～\n　はや～いしぃ～安全よ～？」\n３５００ギルで車をかりる\nやめとく",
-  "en": ""
+  "en": "OK Shop Clerk\n\"Outside~, if you go by car~\n it's fa~st and sa~fe, y'know~?\"\nRent a car for 3500 Gil\nPass"
  },
  {
   "id": 6,
   "ja": "「残～念～。\n　お金が足りないわ～」",
-  "en": ""
+  "en": "\"Too ba~d~.\n You don't have enough money~\""
  },
  {
   "id": 7,
   "ja": "「ねぇ、カードで勝負しない？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Hey, wanna play cards?\"\nYes\nNo"
  },
  {
   "id": 8,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game, OK?\""
  },
  {
   "id": 9,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game, OK?\""
  },
  {
   "id": 10,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game, OK?\""
  },
  {
   "id": 11,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game, OK?\""
  },
  {
   "id": 12,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことドールのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game, OK?\""
  },
  {
   "id": 13,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the F.H. rules with ours\n and play a game, OK?\""
  },
  {
   "id": 14,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game, OK?\""
  },
  {
   "id": 15,
   "ja": "「あなた、このエリアにはないルールを\n　知ってるみたいね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょうよ」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game, OK?\""
  },
  {
   "id": 16,
