@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「よし、いいだろう！\n　{03:30}君、君に勝負を挑む！」{01}「俺はＣＣ団の『ジャック』\n　君の強さを認め\n　ＣＣ団のジャックが相手を挑む！」{01}「準備が出来たら{05:27}で\n　話しかけてくれ」",
-  "en": "\"All right, very well!\n {03:30}, I challenge you!\"{01}\"I am the CC Group's 'Jack'.\n Recognizing your strength,\n Jack of the CC Group challenges you!\"{01}\"When you're ready, talk to me\n with {05:27}\""
+  "en": "\"All right, very well!\n {03:30}, I challenge you!\"{01}\"I am the CC Group's 'Jack'.\n Recognizing your strength,\n Jack of the CC Group challenges you!\"{01}\"When you're ready, talk to me\n with {05:27}.\""
  },
  {
   "id": 15,
   "ja": "「準備が出来たら{05:27}で\n　話しかけてくれ」",
-  "en": "\"When you're ready, talk to me\n with {05:27}\""
+  "en": "\"When you're ready, talk to me\n with {05:27}.\""
  },
  {
   "id": 16,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「勝負は{05:27}でね」",
-  "en": "\"Challenge us with {05:27}\""
+  "en": "\"Challenge us with {05:27}.\""
  },
  {
   "id": 31,

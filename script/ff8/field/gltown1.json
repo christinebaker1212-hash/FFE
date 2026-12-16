@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "大佐邸警備兵\n「街を出て北東にある{06:25}【名もなき王の墓】{06:27}」{01}「そこに行くだけでいいです。\n　簡単なことです……んが」{01}「ただ行って帰ればいいわけでありません。\n　証明のための暗号が必要です」",
-  "en": "Mansion Guard\n\"NE of town: the {06:25}[Tomb of the Nameless King]{06:27}\"{01}\"All you have to do is go there.\n It's simple... buuut.\"{01}\"It's not enough to just go and come back.\n You'll need a code as proof.\""
+  "en": "Mansion Guard\n\"NE of town: the {06:25}[Tomb of the Nameless King]{06:27}.\"{01}\"All you have to do is go there.\n It's simple... buuut.\"{01}\"It's not enough to just go and come back.\n You'll need a code as proof.\""
  },
  {
   "id": 27,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "大佐邸警備兵\n「あなたたちと同様に大佐を訪問してくる\n　学生は毎日後をたちません」{01}「昨日も一人、{0E:20}ガーデンの\n　学生が来ましたが{06:25}【名もなき王の墓】{06:27}の試練から\n　いまだ戻ってこないのです」",
-  "en": "Mansion Guard\n\"Students like you come to visit the Colonel\n every single day.\"{01}\"Yesterday a student came from {0E:20} Garden,\n but he still hasn't returned from the trial of\n the {06:25}[Tomb of the Nameless King]{06:27}\""
+  "en": "Mansion Guard\n\"Students like you come to visit the Colonel\n every single day.\"{01}\"Yesterday a student came from {0E:20} Garden,\n but he still hasn't returned from the trial of\n the {06:25}[Tomb of the Nameless King]{06:27}.\""
  },
  {
   "id": 33,
   "ja": "大佐邸警備兵\n「街を出て{06:25}【北東の方角】{06:27}にすすめば\n　{06:25}【名もなき王の墓】{06:27}があります」{01}「{06:25}【名もなき王の墓】{06:27}に行って彼の\n　痕跡をさがし出し、出席番号を覚えてくるのが\n　あなたたちの課題です」",
-  "en": "Mansion Guard\n\"Leave the city and head {06:25}[northeast]{06:27},\n you'll find the {06:25}[Tomb of the Nameless King]{06:27}\"{01}\"Go to the {06:25}[Tomb of the Nameless King]{06:27},\n find his traces, and learn his roll number:\n that is your task.\""
+  "en": "Mansion Guard\n\"Leave the city and head {06:25}[northeast]{06:27},\n you'll find the {06:25}[Tomb of the Nameless King]{06:27}.\"{01}\"Go to the {06:25}[Tomb of the Nameless King]{06:27},\n find his traces, and learn his roll number:\n that is your task.\""
  },
  {
   "id": 34,

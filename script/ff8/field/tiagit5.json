@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "{03:34}\n「以上の１～７の手順を\n　{06:22}約５分{06:27}で実行してもらうことになるわ」{01}「すべての作業が時間内に終わらなければ\n　アジト列車もろとも、切り替えポイントで\n　衝突して終わり……それだけは忘れないで」",
-  "en": "{03:34}\n\"You'll be carrying out steps 1-7\n in {06:22}about 5 minutes{06:27}\"{01}\"If it's not all done in time, the Base Train\n and all will crash at the switch point,\n and that's the end... don't forget that.\""
+  "en": "{03:34}\n\"You'll be carrying out steps 1-7\n in {06:22}about 5 minutes{06:27}.\"{01}\"If it's not all done in time, the Base Train\n and all will crash at the switch point,\n and that's the end... don't forget that.\""
  },
  {
   "id": 36,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "{03:34}\n「入力する時はタイミングと素早さも必要よ。\n　ひとつのパスコード受付終了までは、{06:22}約５秒{06:27}」{01}「それまでによっつの数字を入力しないと\n　すぐにパスコードが変更になって、今までの入力が\n　無駄になるから、気をつけてね」",
-  "en": "{03:34}\n\"You need timing and speed when entering.\n Each one's accepted {06:22}about 5 seconds{06:27}\"{01}\"If you don't enter the four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\""
+  "en": "{03:34}\n\"You need timing and speed when entering.\n Each one's accepted {06:22}about 5 seconds{06:27}.\"{01}\"If you don't enter the four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\""
  },
  {
   "id": 61,

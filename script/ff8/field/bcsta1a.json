@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「何か思いだしたことがあったら\n　ホテルへ行って、{06:23}司令官{06:27}さまに伝えろ」",
-  "en": "\"If you remember anything,\n go to the hotel and tell the Lady {06:23}Commandant{06:27}\""
+  "en": "\"If you remember anything, go to\n the hotel and tell the Lady {06:23}Commandant{06:27}.\""
  },
  {
   "id": 2,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "ガルバディア兵\n「ふひ～……\n　お腹の調子を崩して、\n　昨日から何も食べてないんだ」{01}「お腹がへって、しゃきっと歩けません。\n　ふにゃふにゃふにゃ～」",
-  "en": "Galbadian Soldier\n\"Fuhee~...\n My stomach's been upset,\n I haven't eaten anything since yesterday.\"{01}\"I'm so hungry I can't walk straight.\n Wobble wobble wobble~\""
+  "en": "Galbadian Soldier\n\"Fuhee~...\n My stomach's been upset,\n so I haven't eaten a thing since yesterday.\"{01}\"I'm so hungry I can't walk straight.\n Wobble wobble wobble~\""
  },
  {
   "id": 5,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ガルバディア兵\n「これじゃあ身体がなまっちまうなぁ。\n　どうにか、ひと暴れしたいもんだ」",
-  "en": "Galbadian Soldier\n\"At this rate my body'll get rusty.\n I'd love to cut loose somehow.\""
+  "en": "Galbadian Soldier\n\"At this rate, I'm gonna get rusty.\n I'd love to cut loose somehow.\""
  },
  {
   "id": 11,
@@ -97,6 +97,6 @@
  {
   "id": 19,
   "ja": "「つまり、だ。\n　やることなすこと\n　われら凡人とは違うのである！」",
-  "en": "\"In other words.\n Everything he does is\n different from us common folk!\""
+  "en": "\"In other words,\n everything he does is\n beyond us common folk!\""
  }
 ]

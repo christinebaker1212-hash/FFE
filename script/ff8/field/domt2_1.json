@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{0E:23}公国の兵士\n「私……子供のころ……\n　あの{06:25}【電波塔施設】{06:27}で……遊びました」{01}「その頃には……もう、あそこは\n　閉鎖されていて……」{01}「うう……油断してました……」",
-  "en": "{0E:23} Soldier\n\"I... as a kid...\n played... at that {06:25}[Radio Tower facility]{06:27}\"{01}\"Back then... it was already...\n closed down...\"{01}\"Ugh... I let my guard down...\""
+  "en": "{0E:23} Soldier\n\"I... as a kid...\n played... at that {06:25}[Radio Tower facility]{06:27}.\"{01}\"Back then... it was already...\n closed down...\"{01}\"Ugh... I let my guard down...\""
  },
  {
   "id": 2,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{0E:23}公国の兵士\n「ガルバディア軍の兵士たちが\n　{06:25}【電波塔】{06:27}に入り込んでいる」{01}「それから……そもそもあそこは\n　モンスターの巣窟なんだ」",
-  "en": "{0E:23} Soldier\n\"Galbadian army soldiers have\n gotten into the {06:25}[Radio Tower]{06:27}\"{01}\"And... that place has always been\n a monster den to begin with.\""
+  "en": "{0E:23} Soldier\n\"Galbadian army soldiers have\n gotten into the {06:25}[Radio Tower]{06:27}.\"{01}\"And... that place has always been\n a monster den to begin with.\""
  },
  {
   "id": 6,

@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ゾーン\n「そこの階段を上がって\n　{06:25}【一番奥】{06:27}にある部屋だ」{01}「途中の部屋には他のメンバーもいる。\n　もし、わからない場合は\n　彼らに聞いてみるといい」",
-  "en": "Zone\n\"Go up those stairs, it's the room\n at the {06:25}[very back]{06:27}\"{01}\"There's other members in the rooms on\n the way. If you can't find it,\n try askin' them.\""
+  "en": "Zone\n\"Go up those stairs, it's the room\n at the {06:25}[very back]{06:27}.\"{01}\"There's other members in the rooms on\n the way. If you can't find it,\n try askin' them.\""
  },
  {
   "id": 11,

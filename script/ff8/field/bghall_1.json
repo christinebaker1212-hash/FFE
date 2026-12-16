@@ -117,12 +117,12 @@
  {
   "id": 23,
   "ja": "「本日のＳｅｅＤ選抜実地試験に\n　参加した生徒は速やかに\n　{06:25}【２階廊下教室前】{06:27}に集合せよ」{01}\n　　　「繰り返す」\n{01}「本日のＳｅｅＤ選抜実地試験に\n　参加した生徒は速やかに\n　{06:25}【２階廊下教室前】{06:27}に集合せよ」",
-  "en": "\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}\"{01}\n         \"I repeat.\"\n{01}\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}\""
+  "en": "\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}.\"{01}\n         \"I repeat.\"\n{01}\"All students who took part in today's\n SeeD selection field exam, assemble\n at once {06:25}[Outside the 2F Classroom]{06:27}.\""
  },
  {
   "id": 24,
   "ja": "ガーデン教師\n「放送を聞いてないのか？\n　{06:25}【２階廊下教室前】{06:27}に集合だ」",
-  "en": "Garden Faculty\n\"Didn't you hear the announcement?\n Assemble {06:25}[Outside the 2F Classroom]{06:27}\""
+  "en": "Garden Faculty\n\"Didn't you hear the announcement?\n Assemble {06:25}[Outside the 2F Classroom]{06:27}.\""
  },
  {
   "id": 25,

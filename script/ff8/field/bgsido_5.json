@@ -27,27 +27,27 @@
  {
   "id": 5,
   "ja": "{03:30}\n「{06:25}【フィッシャーマンズ・ホライズン】{06:27}に\n　上陸する」{01}「目的はこの騒ぎの謝罪。\n　街の様子の観察だ」",
-  "en": "{03:30}\n\"We're going ashore at\n {06:25}[Fisherman's Horizon]{06:27}\"{01}\"The goal is to apologize for this commotion\n and observe the town.\""
+  "en": "{03:30}\n\"We're going ashore at\n {06:25}[Fisherman's Horizon]{06:27}.\"{01}\"The goal is to apologize for this commotion\n and observe the town.\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「フィッシャーマンズ・ホライズンへは\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　出られるみたいよ」{01}「さっき、下で誰かが言ってたわ」",
-  "en": "{03:34}\n\"Looks like for Fisherman's Horizon,\n you can get out from the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"Someone downstairs said so just now.\""
+  "en": "{03:34}\n\"Looks like for Fisherman's Horizon,\n you can get out from the\n {06:25}[Deck, end of 2F Hallway]{06:27}.\"{01}\"Someone downstairs said so just now.\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「フィッシャーマンズへは\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　行くといいわ」{01}「ちょうど出口みたいになっちゃったから」",
-  "en": "Quistis\n\"To get to Fisherman's,\n you'd best go by the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"It's ended up working just like an exit.\""
+  "en": "Quistis\n\"To get to Fisherman's,\n you'd best go by the\n {06:25}[Deck, end of 2F Hallway]{06:27}.\"{01}\"It's ended up working just like an exit.\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「フィッシャーマンズには\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　出れば行けるぜ」{01}「ゲートはふさがってるみたいだしな」",
-  "en": "Zell\n\"You can get to Fisherman's\n if you go out from the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"Looks like the gate's blocked anyway.\""
+  "en": "Zell\n\"You can get to Fisherman's\n if you go out from the\n {06:25}[Deck, end of 2F Hallway]{06:27}.\"{01}\"Looks like the gate's blocked anyway.\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「フィッシャーマンズには\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　行けばいいみたいだよ」{01}「さっき、見てきたんだ～」",
-  "en": "Irvine\n\"Looks like you can get to Fisherman's\n by going from the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"I went and looked just now~\""
+  "en": "Irvine\n\"Looks like you can get to Fisherman's\n by going from the\n {06:25}[Deck, end of 2F Hallway]{06:27}.\"{01}\"I went and looked just now~\""
  },
  {
   "id": 10,

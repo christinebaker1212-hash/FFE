@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "「あ？　{06:22}指揮官{06:27}だって？{09:58}\n　そうだなぁ、港の広場が怪しいんじゃないかなぁ？」",
-  "en": "\"Huh? The {06:22}Commander{06:27}?{09:58}\n Hmm, maybe the harbor square's fishy?\""
+  "en": "\"Huh? The {06:22}Commander{06:27}?{09:58}\n Hmm, I'd bet on the harbor square.\""
  },
  {
   "id": 15,
   "ja": "「よくあの辺で、探索犬が鳴いているんだよ\n　ガルバディア兵って、{06:22}指揮官{06:27}さがしに\n　探索犬つかってたりするだろ？」",
-  "en": "\"The search dog's often barking around there.\n Galbadian soldiers use search dogs\n to look for their {06:22}Commander{06:27}, right?\""
+  "en": "\"The search dog's always barking there.\n Don't the Galbadian soldiers use search dogs\n to look for their {06:22}Commander{06:27}?\""
  },
  {
   "id": 16,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "『うちの軍って\n　上司の気分で、給料減らされちゃうから\n　まいるよな～』",
-  "en": "\"In our army,\n they cut your pay on the boss's whim,\n it's such a drag~\""
+  "en": "\"In our army,\n they cut your pay on the boss's whim.\n What a drag~\""
  },
  {
   "id": 21,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "『なんか……\n　こいつら怪しいよな？』",
-  "en": "\"Something about...\n these guys is suspicious, right?\""
+  "en": "\"Is it just me...\n or are these guys suspicious?\""
  },
  {
   "id": 24,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "ガルバディア兵\n「{06:22}指揮官{06:27}どのなら、賞金の相談にものってくださる。\n　{06:22}指揮官{06:27}どのなら、{06:23}司令官{06:27}さまとも渡りあえる」",
-  "en": "Galbadian Soldier\n\"The {06:22}Commander{06:27} will talk reward with you, too.\n The {06:22}Commander{06:27} can face the {06:23}Commandant{06:27}\""
+  "en": "Galbadian Soldier\n\"The {06:22}Commander{06:27} will discuss the reward, too.\n The {06:22}Commander{06:27} can handle the {06:23}Commandant{06:27}.\""
  },
  {
   "id": 27,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「弱ったなぁ。\n　{06:23}司令官{06:27}さまが、{06:22}指揮官{06:27}どのがいないのに\n　気づいてしまって……」",
-  "en": "\"What a fix.\n The Lady {06:23}Commandant{06:27} went and noticed\n the {06:22}Commander{06:27} was gone...\""
+  "en": "\"We're in a fix.\n The Lady {06:23}Commandant{06:27} noticed\n that the {06:22}Commander{06:27} is gone...\""
  },
  {
   "id": 31,
@@ -162,12 +162,12 @@
  {
   "id": 32,
   "ja": "ガルバディア兵\n「{06:23}司令官{06:27}さまの、あの無言の圧力……\n　ヘビに　にらまれたカエルの心地だぜ」",
-  "en": "Galbadian Soldier\n\"The Lady {06:23}Commandant{06:27}'s silent pressure...\n I feel like a frog  stared down by a snake.\""
+  "en": "Galbadian Soldier\n\"The Lady {06:23}Commandant{06:27}'s silent pressure...\n I feel like a frog under a snake's glare.\""
  },
  {
   "id": 33,
   "ja": "ガルバディア兵\n「{06:22}指揮官{06:27}どの、どこで寝てるんだろうなぁ？」",
-  "en": "Galbadian Soldier\n\"Where's the {06:22}Commander{06:27} sleeping, I wonder?\""
+  "en": "Galbadian Soldier\n\"Where could the {06:22}Commander{06:27} be sleeping?\""
  },
  {
   "id": 34,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "ガルバディア兵\n「あ、君たち！\n　今、危険だから近寄らない方がいいぞ！」",
-  "en": "Galbadian Soldier\n\"Ah, you there!\n It's dangerous now, better not come near!\""
+  "en": "Galbadian Soldier\n\"Ah, you there!\n It's dangerous right now, keep back!\""
  },
  {
   "id": 40,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "雷神\n「サイファー、\n　『{03:30}たちが来たら、軽～くひねってやれ！』\n　言ってたかんな！」",
-  "en": "Raijin\n\"Seifer said,\n 'If {03:30} and co. show up, rough 'em up li~ght!'\n he did, ya know!\""
+  "en": "Raijin\n\"Seifer said,\n 'If {03:30} and co. show up, rough 'em up li~ght!'\n That's what he said, ya know!\""
  },
  {
   "id": 50,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "雷神\n「うふふ～ん。　エルオーネについて\n　知っていることを教えるもんよ！」",
-  "en": "Raijin\n\"Heh heh he~h.  Tell me what you\n know about Ellone, ya know!\""
+  "en": "Raijin\n\"Heh heh he~h. Tell me what you\n know about Ellone, ya know!\""
  },
  {
   "id": 54,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "ゼル\n「んだと～！\n　罪のない人を巻き込みやがって！」",
-  "en": "Zell\n\"Whaddya say~!\n Draggin' innocent people into this!\""
+  "en": "Zell\n\"Why, you~!\n Draggin' innocent people into this!\""
  },
  {
   "id": 56,
@@ -307,7 +307,7 @@
  {
   "id": 61,
   "ja": "ゼル\n「ヨッシャ！\n　この調子で、{06:23}司令官{06:27}もやっつけるぜ！」",
-  "en": "Zell\n\"All right!\n At this rate, we'll beat the {06:23}Commandant{06:27} too!\""
+  "en": "Zell\n\"All right!\n Now let's take down the {06:23}Commandant{06:27} too!\""
  },
  {
   "id": 62,
@@ -317,7 +317,7 @@
  {
   "id": 63,
   "ja": "ガルバディア兵\n「あーあ。\n　{06:22}指揮官{06:27}どのが気の毒だなぁ」",
-  "en": "Galbadian Soldier\n\"Oh, boy.\n I feel sorry for the {06:22}Commander{06:27}\""
+  "en": "Galbadian Soldier\n\"Oh, boy.\n I feel sorry for the {06:22}Commander{06:27}.\""
  },
  {
   "id": 64,
@@ -357,7 +357,7 @@
  {
   "id": 71,
   "ja": "「風神、もしかして\n　ものすごく怒ってるかもだもんよ……？」",
-  "en": "\"Fujin, maybe she's\n super mad, ya know...?\""
+  "en": "\"Is Fujin maybe\n super mad, ya know...?\""
  },
  {
   "id": 72,

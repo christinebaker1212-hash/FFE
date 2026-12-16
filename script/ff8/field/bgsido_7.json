@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "シド学園長\n『今後、ガーデンの行き先決定や\n　戦闘時の指揮をとるのは{03:30}です』",
-  "en": "Headmaster Cid\n\"From now on, deciding Garden's course\n and commanding in battle will be {03:30}\""
+  "en": "Headmaster Cid\n\"From now on, deciding Garden's course\n and commanding in battle will be {03:30}.\""
  },
  {
   "id": 15,
@@ -512,7 +512,7 @@
  {
   "id": 102,
   "ja": "シュウ\n「まさか、{0E:21}に\n　行く事になるなんてね」{01}「あそこの兵士って\n　なんか気味悪いのよね」",
-  "en": "Xu\n\"Who'd have thought we'd end up\n going to {0E:21}\"{01}\"The soldiers there\n kinda give me the creeps.\""
+  "en": "Xu\n\"Who'd have thought we'd end up\n going to {0E:21}.\"{01}\"The soldiers there\n kinda give me the creeps.\""
  },
  {
   "id": 103,

@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "{03:34}\n「今の位置から、パスコードの入力位置へ下りる時は……\n　{06:22}【方向キー下】{06:27}を入れるの」{01}「逆に、今の位置に戻ってきたい時は……\n　{06:22}【方向キー上】{06:27}を押してね\n　ただし、パスコード入力中は戻れないから、注意して」",
-  "en": "{03:34}\n\"To go down from here to where you enter\n the passcode... press {06:22}[Down]{06:27}\"{01}\"And when you want to come back up here...\n press {06:22}[Up]{06:27}.\n But you can't go back mid-entry, so careful.\""
+  "en": "{03:34}\n\"To go down from here to where you enter\n the passcode... press {06:22}[Down]{06:27}.\"{01}\"And when you want to come back up here...\n press {06:22}[Up]{06:27}.\n But you can't go back mid-entry, so careful.\""
  },
  {
   "id": 16,

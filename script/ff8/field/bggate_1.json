@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "キスティス\n「さ、いきましょうか」{01}「試験に使う{06:25}【炎の洞窟】{06:27}は\n　{06:25}【ここから東】{06:27}に行ったところにあるわ」",
-  "en": "Quistis\n\"Well, shall we go?\"{01}\"The {06:25}[Fire Cavern]{06:27} for the exam\n is out to the {06:25}[east of here]{06:27}\""
+  "en": "Quistis\n\"Well, shall we go?\"{01}\"The {06:25}[Fire Cavern]{06:27} for the exam\n is out to the {06:25}[east of here]{06:27}.\""
  },
  {
   "id": 2,
@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "キスティス\n「はい、おつかれさま」{01}「後は部屋に戻ったら、制服に着替えて\n　{06:25}【１階ロビー】{06:27}に集合よ」",
-  "en": "Quistis\n\"There, good work.\"{01}\"Now go back to your room, change into\n uniform, and meet in the {06:25}[1F Lobby]{06:27}\""
+  "en": "Quistis\n\"There, good work.\"{01}\"Now go back to your room, change into\n uniform, and meet in the {06:25}[1F Lobby]{06:27}.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「着替えが済んだら{06:25}【１階ロビー】{06:27}ね」",
-  "en": "Quistis\n\"Once you've changed, the {06:25}[1F Lobby]{06:27}\""
+  "en": "Quistis\n\"Once you've changed, the {06:25}[1F Lobby]{06:27}.\""
  },
  {
   "id": 5,

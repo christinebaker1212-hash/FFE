@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「この列車は{06:25}【学園東】{06:27}経由\n　{0E:23}方面行き」{01}「最終列車です\n　お乗りの方はお急ぎ下さい」",
-  "en": "\"This train is bound for {0E:23}\n via {06:25}[Garden East]{06:27}\"{01}\"This is the last train.\n Passengers, please hurry.\""
+  "en": "\"This train is bound for {0E:23}\n via {06:25}[Garden East]{06:27}.\"{01}\"This is the last train.\n Passengers, please hurry.\""
  },
  {
   "id": 8,

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "駅員\n「ダイヤは、通常通りに\n　運行してるのですが……」{01}「どうも、{0E:20}からの\n　観光客が少ないんですよね」{01}「私の経験から言うと\n　こういう状況は……」",
-  "en": "Station Attendant\n\"The trains are running\n on their regular schedule, but...\"{01}\"For some reason, there are few\n tourists from {0E:20}\"{01}\"Speaking from my experience,\n a situation like this...\""
+  "en": "Station Attendant\n\"The trains are running\n on their regular schedule, but...\"{01}\"For some reason, we're getting few\n tourists from {0E:20}.\"{01}\"Speaking from my experience,\n a situation like this...\""
  },
  {
   "id": 1,
@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "店員\n「長旅を前に、忘れ物はないですか？\n　お土産も扱ってますよ！」",
-  "en": "Clerk\n\"Not forgetting anything before your long trip?\n We carry souvenirs too!\""
+  "en": "Clerk\n\"Got everything you need for your long trip?\n We carry souvenirs too!\""
  },
  {
   "id": 4,
   "ja": "「ねえ、あなた\n　いい体つきしているわね？」",
-  "en": "\"Hey, you there,\n you've got a nice build, huh?\""
+  "en": "\"Hey, you.\n You've got a nice build, don't you?\""
  },
  {
   "id": 5,
   "ja": "「私、写真撮ったりしてるんだけど\n　照明係なんて、やる気ない？」\nそんな気はない\nなんのために？",
-  "en": "\"I take photos and such,\n how'd you like to be my lighting guy?\"\nNot interested\nWhat for?"
+  "en": "\"I do photography and such.\n How'd you like to be my lighting guy?\"\nNot interested\nWhat for?"
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「良い写真を撮って\n　雑誌社に高く売りつけましょうよ」",
-  "en": "\"Let's take some good pictures\n and sell 'em to a magazine for a lot.\""
+  "en": "\"Let's take some good pictures\n and sell 'em to a magazine for big money.\""
  },
  {
   "id": 8,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "「{0E:24}ってとこは\n　でかいテレビが、街の中にあったり\n　ここよりはずっと栄えてるんだがな」",
-  "en": "\"{0E:24}'s got a giant TV\n right in the middle of town and all,\n it's way more prosperous than here.\""
+  "en": "\"{0E:24}'s got a giant TV\n right in the middle of town and all.\n It's way more built up than here.\""
  },
  {
   "id": 12,
   "ja": "「ここよりも、ずっと空気が悪くて\n　いやになるよ」",
-  "en": "\"But the air's way worse than here,\n it gets to me.\""
+  "en": "\"But the air's way worse than here.\n It gets me down.\""
  },
  {
   "id": 13,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「この道、３０年のベテランの私に\n　間違いはないのです」",
-  "en": "\"I'm a veteran, 30 years in this line,\n I'm never wrong.\""
+  "en": "\"A 30-year veteran in this line like me\n is never wrong.\""
  },
  {
   "id": 16,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「急いで、ホームへ行って下さい。\n　{0E:24}行きの列車です」",
-  "en": "\"Please hurry to the platform.\n It's the train for {0E:24}\""
+  "en": "\"Please hurry to the platform.\n It's the train for {0E:24}.\""
  },
  {
   "id": 23,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "「わたしと勝負するのですか？」\nはい\nいいえ",
-  "en": "\"You will play against me?\"\nYes\nNo"
+  "en": "\"You wish to play against me?\"\nYes\nNo"
  },
  {
   "id": 74,
@@ -417,7 +417,7 @@
  {
   "id": 83,
   "ja": "クイーン\n「わたしはカードクイーン。\n　カードゲームのルールの乱れを\n　監視するために世界を旅してます」",
-  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules.\""
+  "en": "Queen\n\"I am the Card Queen.\n I travel the world keeping watch\n for disorder in the card game rules.\""
  },
  {
   "id": 84,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "クイーン\n「カードゲーム自体のルールは\n　各エリアによって違います」{01}「あなたがエリアからエリアへ\n　わたり歩くことによってルールが\n　伝達されていきます」{01}「トレードのルールはカードゲームが\n　一番盛んなエリアを中心に\n　どんどんまわりに伝わっていきます」{01}「カードが盛んなエリアもあなたの\n　行動によって移りかわっていきます」{01}「また、わたしがいるエリアは\n　わたしの影響でトレードルールが\n　変化することもあります」",
-  "en": "Queen\n\"The rules of the card game itself\n differ from area to area.\"{01}\"As you travel from area to area,\n the rules are\n passed along.\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular.\"{01}\"Which area cards are popular in\n also shifts with your actions.\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence.\""
+  "en": "Queen\n\"The rules of the card game itself\n differ from area to area.\"{01}\"As you travel from area to area,\n the rules are\n passed along.\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular.\"{01}\"The area where cards are most popular\n also shifts with your actions.\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence.\""
  },
  {
   "id": 86,
@@ -437,42 +437,42 @@
  {
   "id": 87,
   "ja": "『オープン』",
-  "en": "\"Open.\""
+  "en": "\"Open\""
  },
  {
   "id": 88,
   "ja": "『セイム』",
-  "en": "\"Same.\""
+  "en": "\"Same\""
  },
  {
   "id": 89,
   "ja": "『プラス』",
-  "en": "\"Plus.\""
+  "en": "\"Plus\""
  },
  {
   "id": 90,
   "ja": "『ランダムハンド』",
-  "en": "\"Random Hand.\""
+  "en": "\"Random Hand\""
  },
  {
   "id": 91,
   "ja": "『サドンデス』",
-  "en": "\"Sudden Death.\""
+  "en": "\"Sudden Death\""
  },
  {
   "id": 92,
   "ja": "『リトライ』",
-  "en": "\"Retry.\""
+  "en": "\"Retry\""
  },
  {
   "id": 93,
   "ja": "『ウォールセイム』",
-  "en": "\"Wall Same.\""
+  "en": "\"Wall Same\""
  },
  {
   "id": 94,
   "ja": "『エレメンタル』",
-  "en": "\"Elemental.\""
+  "en": "\"Elemental\""
  },
  {
   "id": 95,
@@ -532,37 +532,37 @@
  {
   "id": 106,
   "ja": "クイーン\n「少しですがトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n a little.\""
+  "en": "Queen\n\"There's a little\n trading going on.\""
  },
  {
   "id": 107,
   "ja": "クイーン\n「盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n actively.\""
+  "en": "Queen\n\"There's active\n trading going on.\""
  },
  {
   "id": 108,
   "ja": "クイーン\n「かなり盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n very actively.\""
+  "en": "Queen\n\"There's very active\n trading going on.\""
  },
  {
   "id": 109,
   "ja": "クイーン\n「そのエリアからトレードルール：ワンが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: One will likely spread\n out from that area.\""
  },
  {
   "id": 110,
   "ja": "クイーン\n「そのエリアからトレードルール：ディフが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: Diff will likely spread\n out from that area.\""
  },
  {
   "id": 111,
   "ja": "クイーン\n「そのエリアからトレードルール：ダイレクトが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: Direct will likely spread\n out from that area.\""
  },
  {
   "id": 112,
   "ja": "クイーン\n「そのエリアからトレードルール：フルが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: Full will likely spread\n out from that area.\""
  },
  {
   "id": 113,

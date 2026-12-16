@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "「わたしと勝負するのですか？」\nはい\nいいえ",
-  "en": "\"You will play against me?\"\nYes\nNo"
+  "en": "\"You wish to play against me?\"\nYes\nNo"
  },
  {
   "id": 16,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "クイーン\n「わたしはカードクイーン。\n　カードゲームのルールの乱れを\n　監視するために世界を旅してます」",
-  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules.\""
+  "en": "Queen\n\"I am the Card Queen.\n I travel the world keeping watch\n for disorder in the card game rules.\""
  },
  {
   "id": 42,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "クイーン\n「カードゲーム自体のルールは\n　各エリアによって違います」{01}「あなたがエリアからエリアへ\n　わたり歩くことによってルールが\n　伝達されていきます」{01}「トレードのルールはカードゲームが\n　一番盛んなエリアを中心に\n　どんどんまわりに伝わっていきます」{01}「カードが盛んなエリアもあなたの\n　行動によって移りかわっていきます」{01}「また、わたしがいるエリアは\n　わたしの影響でトレードルールが\n　変化することもあります」",
-  "en": "Queen\n\"The rules of the card game itself\n differ from area to area.\"{01}\"As you travel from area to area,\n the rules are\n passed along.\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular.\"{01}\"Which area cards are popular in\n also shifts with your actions.\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence.\""
+  "en": "Queen\n\"The rules of the card game itself\n differ from area to area.\"{01}\"As you travel from area to area,\n the rules are\n passed along.\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular.\"{01}\"The area where cards are most popular\n also shifts with your actions.\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence.\""
  },
  {
   "id": 44,
@@ -227,42 +227,42 @@
  {
   "id": 45,
   "ja": "『オープン』",
-  "en": "\"Open.\""
+  "en": "\"Open\""
  },
  {
   "id": 46,
   "ja": "『セイム』",
-  "en": "\"Same.\""
+  "en": "\"Same\""
  },
  {
   "id": 47,
   "ja": "『プラス』",
-  "en": "\"Plus.\""
+  "en": "\"Plus\""
  },
  {
   "id": 48,
   "ja": "『ランダムハンド』",
-  "en": "\"Random Hand.\""
+  "en": "\"Random Hand\""
  },
  {
   "id": 49,
   "ja": "『サドンデス』",
-  "en": "\"Sudden Death.\""
+  "en": "\"Sudden Death\""
  },
  {
   "id": 50,
   "ja": "『リトライ』",
-  "en": "\"Retry.\""
+  "en": "\"Retry\""
  },
  {
   "id": 51,
   "ja": "『ウォールセイム』",
-  "en": "\"Wall Same.\""
+  "en": "\"Wall Same\""
  },
  {
   "id": 52,
   "ja": "『エレメンタル』",
-  "en": "\"Elemental.\""
+  "en": "\"Elemental\""
  },
  {
   "id": 53,
@@ -322,37 +322,37 @@
  {
   "id": 64,
   "ja": "クイーン\n「少しですがトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n a little.\""
+  "en": "Queen\n\"There's a little\n trading going on.\""
  },
  {
   "id": 65,
   "ja": "クイーン\n「盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n actively.\""
+  "en": "Queen\n\"There's active\n trading going on.\""
  },
  {
   "id": 66,
   "ja": "クイーン\n「かなり盛んにトレードが\n　おこなわれています」",
-  "en": "Queen\n\"Trading is going on\n very actively.\""
+  "en": "Queen\n\"There's very active\n trading going on.\""
  },
  {
   "id": 67,
   "ja": "クイーン\n「そのエリアからトレードルール：ワンが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: One will likely spread\n out from that area.\""
  },
  {
   "id": 68,
   "ja": "クイーン\n「そのエリアからトレードルール：ディフが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: Diff will likely spread\n out from that area.\""
  },
  {
   "id": 69,
   "ja": "クイーン\n「そのエリアからトレードルール：ダイレクトが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: Direct will likely spread\n out from that area.\""
  },
  {
   "id": 70,
   "ja": "クイーン\n「そのエリアからトレードルール：フルが\n　広まっていくでしょう」",
-  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread.\""
+  "en": "Queen\n\"Trade Rule: Full will likely spread\n out from that area.\""
  },
  {
   "id": 71,

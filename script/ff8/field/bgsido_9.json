@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:30}\n「こちらは{03:30}だ」{01}「これは緊急放送だ。\n　よく聞いてくれ」",
-  "en": "{03:30}\n\"This is {03:30}\"{01}\"This is an emergency broadcast.\n Listen carefully.\""
+  "en": "{03:30}\n\"This is {03:30}.\"{01}\"This is an emergency broadcast.\n Listen carefully.\""
  },
  {
   "id": 14,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "『こちらは{03:30}だ』{01}『……みんな、けがの具合はどうだ？\n　戦いに疲れて\n　立っているのも辛いかもしれないな……』",
-  "en": "\"This is {03:30}\"{01}\"...Everyone, how are your injuries?\n You might be so worn out\n that even standing is hard...\""
+  "en": "\"This is {03:30}.\"{01}\"...Everyone, how are your injuries?\n You might be so worn out\n that even standing is hard...\""
  },
  {
   "id": 49,

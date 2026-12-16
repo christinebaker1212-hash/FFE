@@ -372,7 +372,7 @@
  {
   "id": 74,
   "ja": "オペレーター\n「月の涙は何十年という周期で起こるの」{01}「{0E:26}地方の大クレーターは\n　知ってるでしょ？」{01}「あれは１００年以上も前に起こった\n　月の涙の傷あとよ」{01}「あれで{0E:26}の都市は滅んだと\n　いわれているの」",
-  "en": "Operator\n\"Lunar Tears come in cycles of decades.\"{01}\"You know the great crater\n in the {0E:26} region, right?\"{01}\"That's the scar from the Lunar Tears\n that happened over 100 years ago.\"{01}\"They say that's what destroyed\n the cities of {0E:26}\""
+  "en": "Operator\n\"Lunar Tears come in cycles of decades.\"{01}\"You know the great crater\n in the {0E:26} region, right?\"{01}\"That's the scar from the Lunar Tears\n that happened over 100 years ago.\"{01}\"They say that's what destroyed\n the cities of {0E:26}.\""
  },
  {
   "id": 75,
@@ -562,7 +562,7 @@
  {
   "id": 112,
   "ja": "エルオーネ\n「{03:30}が守るのは私じゃない。\n　あなたの頭の中は{03:34}でいっぱい」",
-  "en": "Ellone\n\"It's not me you're protecting, {03:30}.\n Your head is full of {03:34}\""
+  "en": "Ellone\n\"It's not me you're protecting, {03:30}.\n Your head is full of {03:34}.\""
  },
  {
   "id": 113,
@@ -572,7 +572,7 @@
  {
   "id": 114,
   "ja": "{03:30}\n「俺を……たのむ、俺を{03:34}の中に」",
-  "en": "{03:30}\n\"Me... please, send me into {03:34}\""
+  "en": "{03:30}\n\"Me... please, send me into {03:34}.\""
  },
  {
   "id": 115,

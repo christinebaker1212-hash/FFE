@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "キスティス\n「このまま何もできないなんて\n　{03:34}がかわいそう」",
-  "en": "Quistis\n\"Not being able to do anything like this...\n poor {03:34}\""
+  "en": "Quistis\n\"Not being able to do anything like this...\n poor {03:34}.\""
  },
  {
   "id": 6,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "{03:30}\n「{03:34}のところへ行く」",
-  "en": "{03:30}\n\"I'm going to {03:34}\""
+  "en": "{03:30}\n\"I'm going to {03:34}.\""
  },
  {
   "id": 26,

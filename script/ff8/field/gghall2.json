@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「この奥の廊下の階段を上れば\n　{06:25}【応接室】{06:27}です」",
-  "en": "\"Go up the stairs in the hallway back there,\n and it's the {06:25}[Reception Room]{06:27}\""
+  "en": "\"Go up the stairs in the hallway back there,\n and it's the {06:25}[Reception Room]{06:27}.\""
  },
  {
   "id": 1,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "雷神\n「俺たちゃ{0E:24}まで行く予定だったさ」{01}「でも列車止まってるもんだしよ、\n　仕方ないからここに来たら\n　おまえたち来てるって聞いてホッとしたもんよ」",
-  "en": "Raijin\n\"We were s'posed to go all the way to {0E:24}\"{01}\"But the trains are stopped, ya know,\n so we came here 'cause we had no choice,\n heard you were here, what a relief, ya know.\""
+  "en": "Raijin\n\"We were s'posed to go all the way to {0E:24}.\"{01}\"But the trains are stopped, ya know,\n so we came here 'cause we had no choice,\n heard you were here, what a relief, ya know.\""
  },
  {
   "id": 9,

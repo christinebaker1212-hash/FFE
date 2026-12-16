@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "ドドンナ\n「最終的には{0E:20}による\n　世界支配が目的なのは明白である」{01}「もちろん、我々や君たちのガーデンも\n　例外ではないだろう」",
-  "en": "Dodonna\n\"It is clear their ultimate goal\n is world domination by {0E:20}\"{01}\"Of course, we and your Garden\n will be no exception.\""
+  "en": "Dodonna\n\"It is clear their ultimate goal\n is world domination by {0E:20}.\"{01}\"Of course, we and your Garden\n will be no exception.\""
  },
  {
   "id": 53,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "アーヴァイン\n「{0E:22}のイナカ者諸君」",
-  "en": "Irvine\n\"Ladies and gents, bumpkins of {0E:22}\""
+  "en": "Irvine\n\"Ladies and gents, bumpkins of {0E:22}.\""
  },
  {
   "id": 70,
