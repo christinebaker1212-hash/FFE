@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "ゼル\n「いいのかよ、こんなやり方で……」",
-  "en": "Zell\n\"Is this really okay, doing it like this...\""
+  "en": "Zell\n\"Is it really okay to do it like this...?\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「どこを操作したか\n　おぼえといたほう、良くない？」",
-  "en": "{03:34}\n\"Shouldn't we remember\n which parts we worked?\""
+  "en": "{03:34}\n\"Shouldn't we keep track\n of which parts we touched?\""
  },
  {
   "id": 3,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "アーヴァイン\n「テキトーすぎないかぁ？」",
-  "en": "Irvine\n\"Isn't this kinda too random, huh?\""
+  "en": "Irvine\n\"Isn't this kinda too haphazard?\""
  },
  {
   "id": 5,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "アーヴァイン\n「まかせたぜ、{03:30}」",
-  "en": "Irvine\n\"It's all yours, {03:30}\""
+  "en": "Irvine\n\"It's all yours, {03:30}.\""
  },
  {
   "id": 11,
@@ -87,11 +87,11 @@
  {
   "id": 17,
   "ja": "キスティス\n「困ったわね……」",
-  "en": "Quistis\n\"What a fix...\""
+  "en": "Quistis\n\"This is a problem...\""
  },
  {
   "id": 18,
   "ja": "アーヴァイン\n「ん～やっぱ、まかせたよ～」",
-  "en": "Irvine\n\"Hmm~, it's all yours after all~\""
+  "en": "Irvine\n\"Hmm~, I'll leave it to you after all~\""
  }
 ]
