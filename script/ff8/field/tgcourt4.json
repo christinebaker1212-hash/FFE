@@ -2,56 +2,56 @@
  {
   "id": 0,
   "ja": "ゼル\n「なあ、イデアの孤児院へ\n　行ってみないか？」",
-  "en": ""
+  "en": "Zell\n\"Hey, why don't we go\n check out Edea's orphanage?\""
  },
  {
   "id": 1,
   "ja": "セルフィ\n「どうなってるかな～？」",
-  "en": ""
+  "en": "Selphie\n\"Wonder what it's like now~?\""
  },
  {
   "id": 2,
   "ja": "アーヴァイン\n「何かわかるかもね～」",
-  "en": ""
+  "en": "Irvine\n\"Might figure somethin' out~\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「ん？　まませんせいが\n　こうなってしまった原因？」",
-  "en": ""
+  "en": "Quistis\n\"Hm?  The reason Mama Teacher\n ended up like this?\""
  },
  {
   "id": 4,
   "ja": "（原因は過去に起こった何か、だろ？\n　過去は過去……終わってしまったこと）",
-  "en": ""
+  "en": "(The reason's something in the past, right?\n The past is the past... it's over and done)"
  },
  {
   "id": 5,
   "ja": "{03:30}\n「どんな真実が出てきても\n　今が変わるわけじゃないさ」",
-  "en": ""
+  "en": "{03:30}\n\"Whatever the truth turns out to be,\n it won't change the present\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「でも……」",
-  "en": ""
+  "en": "{03:30}\n\"But...\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「正直言って、俺も見たい」",
-  "en": ""
+  "en": "{03:30}\n\"Honestly, I want to see it too\""
  },
  {
   "id": 8,
   "ja": "「何があるのかわからないけど\n　{06:25}【イデアの家】{06:27}を探してみるか……」",
-  "en": ""
+  "en": "\"I don't know what's there, but\n let's try looking for {06:25}[Edea's House]{06:27}...\""
  },
  {
   "id": 9,
   "ja": "「あ、見て見て！」",
-  "en": ""
+  "en": "\"Oh, look, look!\""
  },
  {
   "id": 10,
   "ja": "セルフィ\n「妖精の贈り物だ～！」",
-  "en": ""
+  "en": "Selphie\n\"A present from the fairies~!\""
  }
 ]
