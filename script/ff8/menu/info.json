@@ -4094,49 +4094,49 @@
  {
   "id": 682,
   "ja": "情報",
-  "en": "",
+  "en": "Info",
   "max": 288
  },
  {
   "id": 683,
   "ja": "{0B:22:76}地名\n{0B:22:8E}用語\n{0B:23:2C}人物\n{0A:7B}{0B:23:34}戦闘レポート\n{0A:3F}{0A:7C}{0B:23:35}キャラレポート\n{0A:3F}{0A:7D}{0B:23:38}Ｇ．Ｆ．レポート\n{0A:3F}",
-  "en": "",
+  "en": "{0B:22:76}Places\n{0B:22:8E}Terms\n{0B:23:2C}People\n{0A:7B}{0B:23:34}Battle Report\n{0A:3F}{0A:7C}{0B:23:35}Character Report\n{0A:3F}{0A:7D}{0B:23:38}G.F. Report\n{0A:3F}",
   "max": 340
  },
  {
   "id": 684,
   "ja": "どの地名を調べますか　　　　　　　　　　１／３",
-  "en": "",
+  "en": "Which place do you want to look up?  1/3",
   "max": 288
  },
  {
   "id": 685,
   "ja": "{0B:22:79}バラム\n{0A:40}{0B:22:7A}炎の洞窟\n{0A:3F}{0A:41}{0B:22:7B}ドール\n{0A:3F}{0A:42}{0B:22:7C}ティンバー\n{0A:3F}{0A:43}{0B:22:7D}ティンバーのＴＶ局\n{0A:3F}{0A:44}{0B:22:7E}ガルバディア\n{0A:3F}{0A:45}{0B:22:7F}名もなき王の墓\n{0A:3F}{0A:46}{0B:22:80}ウィンヒル\n{0A:3F}{0A:47}{0B:22:81}Ｄ地区収容所\n{0A:3F}",
-  "en": "",
+  "en": "{0B:22:79}Balamb\n{0A:40}{0B:22:7A}Fire Cavern\n{0A:3F}{0A:41}{0B:22:7B}Dollet\n{0A:3F}{0A:42}{0B:22:7C}Timber\n{0A:3F}{0A:43}{0B:22:7D}Timber TV Station\n{0A:3F}{0A:44}{0B:22:7E}Galbadia\n{0A:3F}{0A:45}{0B:22:7F}Tomb of the Nameless King\n{0A:3F}{0A:46}{0B:22:80}Winhill\n{0A:3F}{0A:47}{0B:22:81}D-District Prison\n{0A:3F}",
   "max": 340
  },
  {
   "id": 686,
   "ja": "どの地名を調べますか　　　　　　　　　　２／３",
-  "en": "",
+  "en": "Which place do you want to look up?  2/3",
   "max": 288
  },
  {
   "id": 687,
   "ja": "{0A:48}{0B:22:82}ミサイル基地\n{0A:3F}{0A:49}{0B:22:83}ホライズン・ブリッジ\n{0A:3F}{0A:4A}{0B:22:84}フィッシャーマンズ・ホライズン\n{0A:3F}{0A:4B}{0B:22:85}トラビア\n{0A:3F}{0A:4C}{0B:22:86}エスタ（１）\n{0A:3F}{0A:4D}{0B:22:87}エスタ（２）\n{0A:3F}{0A:4E}{0B:22:88}エスタ（３）\n{0A:3F}{0A:4F}{0B:22:89}海岸駅\n{0A:3F}{0A:50}{0B:22:8A}大塩湖\n{0A:3F}\n",
-  "en": "",
+  "en": "{0A:48}{0B:22:82}Missile Base\n{0A:3F}{0A:49}{0B:22:83}Horizon Bridge\n{0A:3F}{0A:4A}{0B:22:84}Fisherman's Horizon\n{0A:3F}{0A:4B}{0B:22:85}Trabia\n{0A:3F}{0A:4C}{0B:22:86}Esta (1)\n{0A:3F}{0A:4D}{0B:22:87}Esta (2)\n{0A:3F}{0A:4E}{0B:22:88}Esta (3)\n{0A:3F}{0A:4F}{0B:22:89}Seaside Station\n{0A:3F}{0A:50}{0B:22:8A}Great Salt Lake\n{0A:3F}\n",
   "max": 340
  },
  {
   "id": 688,
   "ja": "どの地名を調べますか　　　　　　　　　　３／３",
-  "en": "",
+  "en": "Which place do you want to look up?  3/3",
   "max": 288
  },
  {
   "id": 689,
   "ja": "{0A:51}{0B:22:8B}月\n{0A:3F}{0A:52}{0B:22:8C}海洋探査人工島\n{0A:3F}{0A:53}{0B:22:8D}大海のよどみ\n{0A:3F}\n",
-  "en": "",
+  "en": "{0A:51}{0B:22:8B}Moon\n{0A:3F}{0A:52}{0B:22:8C}Ocean Research Island\n{0A:3F}{0A:53}{0B:22:8D}Still Deep Sea\n{0A:3F}\n",
   "max": 340
  },
  {
@@ -4148,19 +4148,19 @@
  {
   "id": 691,
   "ja": "世界で最も小さな大陸にある国。\nおだやかなきこう、気風で知られている。\n国内にバラムガーデンがあり、学園的なふんいきに\nつつまれている。\n",
-  "en": "",
+  "en": "A nation on the world's smallest continent.\nIt's known for its mild climate and easygoing ways.\nBalamb Garden is within its borders, giving it the\nair of a school town.\n",
   "max": 340
  },
  {
   "id": 692,
   "ja": "炎の洞窟",
-  "en": "",
+  "en": "Fire Cavern",
   "max": 288
  },
  {
   "id": 693,
   "ja": "バラム・ガーデンの近くにある洞窟。\n炎のＧ．Ｆ．の力場がある。\n",
-  "en": "",
+  "en": "A cave near Balamb Garden.\nIt holds the force field of a G.F. of fire.\n",
   "max": 340
  },
  {
@@ -4172,7 +4172,7 @@
  {
   "id": 695,
   "ja": "ガルバディア大陸（先ドール大陸）の東の海岸にある小国で\nルプタンビーチに面した古い街が中心地。\nかつての大国、神聖ドールていこくの名を残しているが\nその力を示すような物は、今は何も残っていない。\n",
-  "en": "",
+  "en": "A small nation on the east coast of the Galbadia\ncontinent (once the Dollet continent), centered on an\nold town by Luptan Beach. It bears the name of the\ngreat Holy Dollet Empire, yet none of its might remains.\n",
   "max": 340
  },
  {
@@ -4184,19 +4184,19 @@
  {
   "id": 697,
   "ja": "ドールこうこくの南方に位置するフォレスト地帯にある街。\nかつては国であったが、ガルバディアに接して\nいたため最も早く攻められ、１８ねん前にガルバディア領となり\n現在にいたる。\nしかし、現在もガルバディアと戦う数多くの\nレジスタンスグループが活動を続けている。\n",
-  "en": "",
+  "en": "A town in the forests south of the Dukedom of Dollet.\nIt was once a nation, but as it bordered Galbadia,\nit was the first to be invaded; 18 years ago it became\nGalbadian territory, and so it remains today.\nEven now, though, many resistance groups\nfighting Galbadia carry on their activities.\n",
   "max": 340
  },
  {
   "id": 698,
   "ja": "ティンバーのＴＶ局",
-  "en": "",
+  "en": "Timber TV Station",
   "max": 288
  },
  {
   "id": 699,
   "ja": "現在は全ての通信がＨ・Ｄケーブル通信に移行しており\n電波によるほうそうの設備は使われていない。\nしかし、ティンバーのＴＶ局だけは\nいつか電波による通信が回復することを信じて\n設備を保存している。\n",
-  "en": "",
+  "en": "All communication has now moved to H.D. cable,\nand facilities for broadcasting over radio go unused.\nOnly the Timber TV station, though,\nbelieving radio communication will return one day,\nhas kept its equipment intact.\n",
   "max": 340
  },
  {
@@ -4208,79 +4208,79 @@
  {
   "id": 701,
   "ja": "ビンザー・デリング大統領が、事実上の支配者である国。\n対エスタ・大国主義をうち出し、領地を広げ国力の増強を\n進める軍事大国である。\n他国への軍事行動をたびたび行うが、ＳｅｅＤによって\nはばまれることが多い。\n中心地はデリングシティ。\n",
-  "en": "",
+  "en": "A nation ruled in all but name by Pres. Vinzer Deling.\nA military power that stands against Esta, bent on\ndominance, expanding its lands and national strength.\nIt often takes military action against other nations,\nbut is frequently thwarted by SeeD.\nIts capital is Deling City.\n",
   "max": 340
  },
  {
   "id": 702,
   "ja": "名もなき王の墓",
-  "en": "",
+  "en": "Tomb of the Nameless King",
   "max": 288
  },
  {
   "id": 703,
   "ja": "デリングシティほくとうにある神聖ドールていこくの\nラスト・エンペラーの墓所。\n死せる王の名を本名で呼ぶことは\nわざわいをまねくといういい伝えがあり\nこのような名で呼ばれている。\n内部はモンスターのそう窟となっており、\n未確認ながらＧ．Ｆ．も存在すると言われている。\n",
-  "en": "",
+  "en": "Northeast of Deling City, the resting place of the\nLast Emperor of the Holy Dollet Empire.\nLegend says that calling the dead king by his true\nname brings disaster, and so it is known\nby this name.\nInside, it is a den of monsters, and it's said,\nthough unconfirmed, that a G.F. dwells there too.\n",
   "max": 340
  },
  {
   "id": 704,
   "ja": "ウィンヒル",
-  "en": "",
+  "en": "Winhill",
   "max": 288
  },
  {
   "id": 705,
   "ja": "ガルバディアの地方とし。\nとしとは名ばかりの小さな村である。\n数回にわたってエスタの襲撃を受けている。\nこれは魔女アデルが命じたといわれている。\n",
-  "en": "",
+  "en": "A provincial town in Galbadia.\nA small village that's a town in name only.\nIt has been raided by Esta several times.\nThis is said to have been on Witch Adel's orders.\n",
   "max": 340
  },
  {
   "id": 706,
   "ja": "Ｄ地区収容所",
-  "en": "",
+  "en": "D-District Prison",
   "max": 288
  },
  {
   "id": 707,
   "ja": "デリングシティ南方に位置する砂漠地帯にある。\n国家にとってキケンとみなされた者がおくり込まれる収容所。\nここに入れられることは、ほとんど死と同じ意味である。\nデリング大統領の行動はファシズムであると\n他国から言われる元となった施設である。\n",
-  "en": "",
+  "en": "Located in the desert region south of Deling City.\nA prison for those deemed a danger to the state.\nBeing put in here is all but the same as death.\nIt's the facility that first led other nations to call\nPresident Deling's actions fascism.\n",
   "max": 340
  },
  {
   "id": 708,
   "ja": "ミサイル基地",
-  "en": "",
+  "en": "Missile Base",
   "max": 288
  },
  {
   "id": 709,
   "ja": "いわゆる情報封鎖を行ったエスタをのぞけば\nただ一国、大陸弾道ミサイルを保持するガルバディアの基地。\n完成したのが大戦後なので実戦で使用されたことはないが\n大陸弾道ミサイルの存在は各国にとって国防上の大き\nな問題となっている。\n電波が使用不能状態でも確実にターゲットを\nロックオンする機能を備えたミサイルを配備していると\n言われているが、その実態は不明である。\n",
-  "en": "",
+  "en": "Leaving aside Esta, which cut itself off from the world,\nit's the base of Galbadia, sole nation with such missiles.\nDone after the war, they've never been used in battle,\nbut continental ballistic missiles are a grave defense\nproblem for every nation.\nThe missiles deployed are said to be able to lock on to\ntheir target without fail even when radio is unusable,\nbut the truth of it is unknown.\n",
   "max": 340
  },
  {
   "id": 710,
   "ja": "ホライズン・ブリッジ",
-  "en": "",
+  "en": "Horizon Bridge",
   "max": 288
  },
  {
   "id": 711,
   "ja": "とうざいの大陸を結んでいた鉄道。\n完成とほぼ同時に開戦となり、実際に使用されたのは\nほんの数か月間に満たなかった。\nその後、現在にいたるも不通である。\n",
-  "en": "",
+  "en": "A railway that linked the east and west continents.\nWar broke out almost as soon as it was done, and it was\nactually used for less than a few short months.\nIt has been out of service ever since, down to this day.\n",
   "max": 340
  },
  {
   "id": 712,
   "ja": "フィッシャーマンズ・ホライズン",
-  "en": "",
+  "en": "Fisherman's Horizon",
   "max": 288
  },
  {
   "id": 713,
   "ja": "ホライズン・ブリッジの中間地点にある駅で\n現在は大陸から逃げ出した人々が住む街となっている。\n住民の多くは自分の技術や知しきを国家の欲に\n使われるのをきらった人々とその家族である。\n",
-  "en": "",
+  "en": "A station at the midpoint of the Horizon Bridge, now\na town where people who fled the continents live.\nMost residents are those who refused to let nations\ngreedily use their skills and knowledge, and their kin.\n",
   "max": 340
  },
  {
@@ -4292,103 +4292,103 @@
  {
   "id": 715,
   "ja": "北方の大陸にある国。\nシュミ族とムンバが住んでいる所以外は\nきびしいきこうのせいで住民はほとんどいない。\n住民の大半はトラビアガーデンの学生とその関係者で\nしめられるという、ガーデン中心の国である。\n",
-  "en": "",
+  "en": "A nation on the northern continent.\nApart from where the Shumi tribe and the Moomba live,\nits harsh climate leaves it nearly uninhabited.\nMost of its people are Trabia Garden students and\ntheir circle, making it a nation centered on its Garden.\n",
   "max": 340
  },
  {
   "id": 716,
   "ja": "エスタ（１）",
-  "en": "",
+  "en": "Esta (1)",
   "max": 288
  },
  {
   "id": 717,
   "ja": "セントラからひがしの大陸に移住した人々が創った国で、\n成立は、にしの大陸（現ガルバディア大陸）を支配した\n神聖ドールていこくと同時期である。\nおだやかなきこうにめぐまれており、人々の気風も\n同じくおだやかであったが、いつしか\nかがくてき技術を重んじる国に変わっていった。\n",
-  "en": "",
+  "en": "A nation founded by people who left Centra for the\neast continent, around the same time the Holy Dollet\nEmpire ruled the west (now the Galbadia continent).\nBlessed with a mild climate, its people were mild\nas well, but at some point it changed into\na nation that prizes scientific technology.\n",
   "max": 340
  },
  {
   "id": 718,
   "ja": "エスタ（２）",
-  "en": "",
+  "en": "Esta (2)",
   "max": 288
  },
  {
   "id": 719,
   "ja": "魔女アデルの支配下で世界中を敵に回して戦った。\nいわゆる魔女大戦のげんいんをつくった国。\n魔女の力とかがくの力で世界にきょうふをまきちらした。\nしかし、突じょ世界中から軍を引き上げると\n一方的に戦いの終結を宣言し、それ以来沈黙を守っている。\n沈黙について、さまざまなおくそくを呼んでいるが\n実際にはエスタ内部のことは何もわかっていない。\n",
-  "en": "",
+  "en": "Under Witch Adel's rule, it made the whole world its foe.\nThe nation behind the so-called Witch War.\nIt spread terror worldwide with witch power and science.\nThen, suddenly pulling its armies back from the world,\nit declared the war over alone; it has been silent since.\nIts silence has invited all sorts of speculation, but\nin truth, nothing is known about Esta's inner workings.\n",
   "max": 340
  },
  {
   "id": 720,
   "ja": "エスタ（３）",
-  "en": "",
+  "en": "Esta (3)",
   "max": 288
  },
  {
   "id": 721,
   "ja": "ラグナ大統領と無数の知事が治める国。\n魔女大戦以降の沈黙については\nオダイン博士を中心として開発されてしまった\n飛びぬけたかがく力をこうかいした場合の\n世界におよぼすであろう悪影響をかんがえての\nことであったことが発表されるよてい。\n実際には決定をくだすまでに時間がかかっていただけで\nラグナ大統領へのひはんは避けられないもよう。\n",
-  "en": "",
+  "en": "Ruled by President Laguna and countless governors.\nIt will be announced that its silence after the Witch War\ncame from fear of the harm the exceptional science\ndeveloped with Dr. Odine at its center\nwould likely do to the world if it were\nmade public.\nIn fact, it just took a long time to reach a decision,\nand criticism of President Laguna seems unavoidable.\n",
   "max": 340
  },
  {
   "id": 722,
   "ja": "海岸駅",
-  "en": "",
+  "en": "Seaside Station",
   "max": 288
  },
  {
   "id": 723,
   "ja": "ホライズン・ブリッジのエスタ・サイドの駅。\n現在はホライズン・ブリッジと同じく\n使われていない。\n",
-  "en": "",
+  "en": "The Esta-side station of the Horizon Bridge.\nNow, like the Horizon Bridge,\nit is no longer used.\n",
   "max": 340
  },
  {
   "id": 724,
   "ja": "大塩湖",
-  "en": "",
+  "en": "Great Salt Lake",
   "max": 288
  },
  {
   "id": 725,
   "ja": "エスタ大陸にある湖。\nいぜんはうつくしい湖であったことが確認されている。\n現在は荒れ果て、かつてみちあふれていた水は\n失われてしまっている。\nげんいんは不明だが、エスタがおこなった\nなんらかの実験の影響とかんがえられている。\n",
-  "en": "",
+  "en": "A lake on the Esta continent.\nIt's been confirmed that it was once a beautiful lake.\nIt has since gone to ruin, and the water that once\nfilled it is gone.\nThe cause is unknown, but it's thought to be the effect\nof some experiment carried out by Esta.\n",
   "max": 340
  },
  {
   "id": 726,
   "ja": "月",
-  "en": "",
+  "en": "Moon",
   "max": 288
  },
  {
   "id": 727,
   "ja": "モンスターがうごめく世界ではあるが\n古くより、アートやサーガなどに記されており\n時に人々はその恐ろしい実体を忘れてしまう。\n地上に見せているそのうつくしいすがたは\n人々をひきつけてやまない。\n",
-  "en": "",
+  "en": "It may be a world teeming with monsters, but\nit has long been written of in art and sagas,\nand at times people forget its fearsome reality.\nThe beautiful face it shows the land below\nnever ceases to draw people in.\n",
   "max": 340
  },
  {
   "id": 728,
   "ja": "海洋探査人工島",
-  "en": "",
+  "en": "Ocean Research Island",
   "max": 288
  },
  {
   "id": 729,
   "ja": "海洋生物および海てい探査のための移動式人工島。\n各地への移動をくり返した後\nある地点を最後に消息を断つ。\n元探査員の生存は確認されたため\n意図的な封鎖と思われる。\n\n３０１５　通常の海中探査中、強い力場を発見\n４１４１　この地を「大海のよどみ」と名づける\n４２４２　「大海のよどみ」の封鎖を決定\n",
-  "en": "",
+  "en": "A mobile man-made island for exploring the seas.\nAfter moving from place to place again and again,\nit vanished without a trace at a certain point.\nFormer researchers have been confirmed alive,\nso it's believed to have been sealed off on purpose.\n\n3015  Strong force field found on routine sea survey\n4141  This site named \"Still Deep Sea\"\n4242  Decision made to seal off \"Still Deep Sea\"\n",
   "max": 340
  },
  {
   "id": 730,
   "ja": "大海のよどみ",
-  "en": "",
+  "en": "Still Deep Sea",
   "max": 288
  },
  {
   "id": 731,
   "ja": "その地の名ですら通称でしか呼ばれない\n海洋探査人工島、最後の発掘現場。\n一説にはかいてい遺跡とされているが実態は定かではない。\nただ、きょうみぶかいメモとして\n４１２７　海中タワーにて行き来は可能、がある。\n",
-  "en": "",
+  "en": "A place known only by a nickname, even its own name:\nthe Ocean Research Island's last dig site.\nSome say it's seabed ruins, but the truth is uncertain.\nThere is, though, this intriguing note:\n4127  Passage possible via the undersea tower.\n",
   "max": 340
  },
  {
