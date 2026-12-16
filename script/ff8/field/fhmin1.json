@@ -2,407 +2,407 @@
  {
   "id": 0,
   "ja": "{03:30}\n「あれの創り主で困った事があるんだが……」",
-  "en": ""
+  "en": "{03:30}\n\"I have a problem with that thing's creator...\""
  },
  {
   "id": 1,
   "ja": "作業場のおっさん\n「上手くいったんだろ？　当然だ。俺が見込んだ男だからな」",
-  "en": ""
+  "en": "Workshop Guy\n\"Went well, right? Sure. You're the man I picked\""
  },
  {
   "id": 2,
   "ja": "作業場のおっさん\n「世界がどうなろうと知ったこっちゃない\n　同志と共に作業が出来る喜びの方がでかいな」",
-  "en": ""
+  "en": "Workshop Guy\n\"Whatever happens to the world, not my problem.\n The joy of workin' with comrades is bigger\""
  },
  {
   "id": 3,
   "ja": "作業場のおっさん\n「……どうかしたのかい？」",
-  "en": ""
+  "en": "Workshop Guy\n\"...Somethin' wrong?\""
  },
  {
   "id": 4,
   "ja": "作業場のおっさん\n「……なるほど、気持ち分からんでもない……\n　が、いろいろ他にもからんでそうだから\n　何とかしよう」",
-  "en": ""
+  "en": "Workshop Guy\n\"...I see, I can see how you feel...\n but it seems tangled up with other stuff,\n so I'll do somethin' about it\""
  },
  {
   "id": 5,
   "ja": "作業場のおっさん\n「そいつ……持ってったらどうだ？」",
-  "en": ""
+  "en": "Workshop Guy\n\"Why don't you... take that with you?\""
  },
  {
   "id": 6,
   "ja": "作業場のおっさん\n「そのちっこいムンバが何とかしてくれるさ」",
-  "en": ""
+  "en": "Workshop Guy\n\"That little Moomba'll take care of it\""
  },
  {
   "id": 7,
   "ja": "作業場のおっさん\n「たいしたもんだ……」",
-  "en": ""
+  "en": "Workshop Guy\n\"Impressive...\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「これは……生きてるのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Is this... alive?\""
  },
  {
   "id": 9,
   "ja": "作業場のおっさん\n「まさか！創りもんさ。\n　あんたらシュミ族の村に行って創り主にあったな？」",
-  "en": ""
+  "en": "Workshop Guy\n\"No way! It's a creation.\n You met the Creator at the Shumi village?\""
  },
  {
   "id": 10,
   "ja": "作業場のおっさん\n「シュミ族の村に来たかどうかを判別する\n　機能があるらしいんだわ」",
-  "en": ""
+  "en": "Workshop Guy\n\"Seems it's got a function to tell\n whether you came to the Shumi village\""
  },
  {
   "id": 11,
   "ja": "アーヴァイン\n「ああっ！そっかあ～ガルバディアの将校！！\n　ぶっ倒したのもこれだあ」",
-  "en": ""
+  "en": "Irvine\n\"Ahh! Right~ the Galbadian officer!!\n This is what knocked him flat too\""
  },
  {
   "id": 12,
   "ja": "作業場のおっさん\n「まあ、そういうこった」",
-  "en": ""
+  "en": "Workshop Guy\n\"Well, that's how it is\""
  },
  {
   "id": 13,
   "ja": "作業場のおっさん\n「見ての通り、凄い技術だ。\n　俺も少しは名が知れた職人だが……\n　こうはいかねえ」",
-  "en": ""
+  "en": "Workshop Guy\n\"As you can see, amazing technique.\n I'm a craftsman with a bit of a name too...\n but I can't do this\""
  },
  {
   "id": 14,
   "ja": "作業場のおっさん\n「ここは、泣く子も黙る修理場だ。\n　直すのはなんだ？\n　頭か？性格か？サービスしとくぜ」",
-  "en": ""
+  "en": "Workshop Guy\n\"This repair shop'd silence a cryin' kid.\n What needs fixin'?\n Your head? Your personality? On the house\""
  },
  {
   "id": 15,
   "ja": "作業場のおっさん\n「大活躍だな！結構小気味よかったぜ。\n　後で、あのでか物は拾っておくか……」",
-  "en": ""
+  "en": "Workshop Guy\n\"Quite a show! That was pretty satisfyin'.\n Guess I'll pick up that big thing later...\""
  },
  {
   "id": 16,
   "ja": "作業場のおっさん\n「{06:25}【シュミ族の村】{06:27}近くに行ったら寄ってみな\n　雪に囲まれた地でひっそりと生活してるぜ」",
-  "en": ""
+  "en": "Workshop Guy\n\"If you're near the {06:25}[Shumi Village]{06:27}, drop by.\n They live quietly in a snowbound land\""
  },
  {
   "id": 17,
   "ja": "作業場のおっさん\n「その辺の物は、かなり前に\n　気の良いシュミ族からもらったんだ」",
-  "en": ""
+  "en": "Workshop Guy\n\"That stuff around there, I got it\n from some good-natured Shumi a while back\""
  },
  {
   "id": 18,
   "ja": "作業場のじいさん\n「同じ『創り手』として\n　えらく気があってなあ」",
-  "en": ""
+  "en": "Workshop Old Man\n\"As fellow 'creators,'\n we really hit it off\""
  },
  {
   "id": 19,
   "ja": "作業場のじいさん\n「兵隊来てから、結構暇なんだよな～\n　{06:25}【シュミ族の村】{06:27}とか出かけてみるかなあ……」",
-  "en": ""
+  "en": "Workshop Old Man\n\"Since the soldiers came, I've been real idle~\n Maybe I'll head out to the {06:25}[Shumi Village]{06:27}...\""
  },
  {
   "id": 20,
   "ja": "作業場のじいさん\n「まあ……なんだ、いろいろあるな」",
-  "en": ""
+  "en": "Workshop Old Man\n\"Well... y'know, lots goin' on\""
  },
  {
   "id": 21,
   "ja": "ガルバディア将校\n「ちゃちゃと直せばいいんだ。\n　おまえなら簡単だろうが！」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Just fix it quick-quick.\n It's easy for you, isn't it!\""
  },
  {
   "id": 22,
   "ja": "ガルバディア将校\n「いや、ほんと、このとーり\n　なおせ」",
-  "en": ""
+  "en": "Galbadian Officer\n\"No, really, I'm beggin' you,\n fix it\""
  },
  {
   "id": 23,
   "ja": "「なっ」",
-  "en": ""
+  "en": "\"Wha\""
  },
  {
   "id": 24,
   "ja": "ガルバディア将校\n「うるさいぞ……」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Pipe down...\""
  },
  {
   "id": 25,
   "ja": "ガルバディア将校\n「まままさか……」",
-  "en": ""
+  "en": "Galbadian Officer\n\"N-n-no way...\""
  },
  {
   "id": 26,
   "ja": "ガルバディア将校\n「げっ！ＳｅｅＤ！！」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Gah! SeeD!!\""
  },
  {
   "id": 27,
   "ja": "ガルバディア将校\n「なんだ……おまえ１人か」",
-  "en": ""
+  "en": "Galbadian Officer\n\"What... you're alone\""
  },
  {
   "id": 28,
   "ja": "{03:30}\n「……何してるんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"...What are you doing?\""
  },
  {
   "id": 29,
   "ja": "アーヴァイン\n「何してるんだ～おまえ」",
-  "en": ""
+  "en": "Irvine\n\"Whatcha doin'~ you\""
  },
  {
   "id": 30,
   "ja": "ガルバディア将校\n「……ふん」",
-  "en": ""
+  "en": "Galbadian Officer\n\"...Hmph\""
  },
  {
   "id": 31,
   "ja": "ガルバディア将校\n「貴様らに{06:2F}はちゃめちゃに{06:27}壊されたアイアン・クラッドを\n　直してもらおうと頼んでるところだ」",
-  "en": ""
+  "en": "Galbadian Officer\n\"I'm asking them to fix the Iron Clad\n you {06:2F}smashed to smithereens{06:27}\""
  },
  {
   "id": 32,
   "ja": "ガルバディア将校\n「貴様を{06:2F}はちゃめちゃに{06:27}叩きのめせば、アイアン・クラッドを\n　直すまでもないな」",
-  "en": ""
+  "en": "Galbadian Officer\n\"If I {06:2F}smash you to smithereens{06:27},\n no need to fix the Iron Clad\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n（自慢……してるのか？）",
-  "en": ""
+  "en": "{03:30}\n(Is he... bragging?)"
  },
  {
   "id": 34,
   "ja": "アーヴァイン\n（さっきと……何かちがうなあ）",
-  "en": ""
+  "en": "Irvine\n(He's... different from before)"
  },
  {
   "id": 35,
   "ja": "アーヴァイン\n（……やばいかなあ……やばいだろうなあ）",
-  "en": ""
+  "en": "Irvine\n(...Is this bad... it's gotta be bad)"
  },
  {
   "id": 36,
   "ja": "ガルバディア将校\n「このままでは帰れないからな{06:2F}！{06:27}ふふん」",
-  "en": ""
+  "en": "Galbadian Officer\n\"I can't go back like this{06:2F}!{06:27} Hmph-hmph\""
  },
  {
   "id": 37,
   "ja": "ガルバディア将校\n「このままでは帰さんからな{06:2F}！{06:27}ふふん」",
-  "en": ""
+  "en": "Galbadian Officer\n\"I won't let you go back like this{06:2F}!{06:27} Hmph-hmph\""
  },
  {
   "id": 38,
   "ja": "{03:30}\n（自慢……してるように聞こえるな）",
-  "en": ""
+  "en": "{03:30}\n(He sounds like... he's bragging)"
  },
  {
   "id": 39,
   "ja": "アーヴァイン\n（自信……あるよーに聞こえるなあ）",
-  "en": ""
+  "en": "Irvine\n(He sounds... confident)"
  },
  {
   "id": 40,
   "ja": "{03:30}\n（……ほっとけないだろう）",
-  "en": ""
+  "en": "{03:30}\n(...Can't leave this alone)"
  },
  {
   "id": 41,
   "ja": "アーヴァイン\n（ほ……ほっといて逃げよう）",
-  "en": ""
+  "en": "Irvine\n(L-let's leave it and run)"
  },
  {
   "id": 42,
   "ja": "{03:30}\n「おい、やめろ……さっさと出て行くんだ」",
-  "en": ""
+  "en": "{03:30}\n\"Hey, stop it... get out of here\""
  },
  {
   "id": 43,
   "ja": "アーヴァイン\n「じゃあ！ごきげんよう！！」",
-  "en": ""
+  "en": "Irvine\n\"Well! Good day to you!!\""
  },
  {
   "id": 44,
   "ja": "アーヴァイン\n「さようなら！！！」",
-  "en": ""
+  "en": "Irvine\n\"Farewell!!!\""
  },
  {
   "id": 45,
   "ja": "ガルバディア将校\n「何い！！！！」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Whaaat!!!!\""
  },
  {
   "id": 46,
   "ja": "ガルバディア将校\n「よおし、決着をつけてやろう！！\n　{06:2B}表にでろ！！！！{06:27}」",
-  "en": ""
+  "en": "Galbadian Officer\n\"All right, let's settle this!!\n {06:2B}Step outside!!!!{06:27}\""
  },
  {
   "id": 47,
   "ja": "ガルバディア将校\n「そうはいくか、決着をつけてやろう！！\n　{06:2B}表にでろ！！！！{06:27}」",
-  "en": ""
+  "en": "Galbadian Officer\n\"Not so fast, let's settle this!!\n {06:2B}Step outside!!!!{06:27}\""
  },
  {
   "id": 48,
   "ja": "アーヴァイン\n「え！？なんでそうなるのう？？？」",
-  "en": ""
+  "en": "Irvine\n\"Huh!? How'd it come to thaaat???\""
  },
  {
   "id": 49,
   "ja": "作業場のおっさん\n「何とかしてくれ……\n　しつこいんだこいつ」",
-  "en": ""
+  "en": "Workshop Guy\n\"Do somethin' about this...\n This guy's persistent\""
  },
  {
   "id": 50,
   "ja": "作業場のおっさん\n「大丈夫か？……\n　あんた」",
-  "en": ""
+  "en": "Workshop Guy\n\"You okay...?\n You\""
  },
  {
   "id": 51,
   "ja": "ガルバディア将校\n「{06:21}決まった……{06:27}」",
-  "en": ""
+  "en": "Galbadian Officer\n\"{06:21}Nailed it...{06:27}\""
  },
  {
   "id": 52,
   "ja": "ガルバディア将校\n「{06:2B}決まった……{06:27}」",
-  "en": ""
+  "en": "Galbadian Officer\n\"{06:2B}Nailed it...{06:27}\""
  },
  {
   "id": 53,
   "ja": "作業場のおっさん\n「……窓から逃げてったぞ\n　『二人がかりは　ずるい』だそうだ」",
-  "en": ""
+  "en": "Workshop Guy\n\"...He ran out the window.\n Says 'Two on one is cheating'\""
  },
  {
   "id": 54,
   "ja": "作業場のおっさん\n「ありがとう、御礼にこれもらってくれ」",
-  "en": ""
+  "en": "Workshop Guy\n\"Thanks, take this as a reward\""
  },
  {
   "id": 55,
   "ja": "作業場のおっさん\n「一応御礼をしておくか」",
-  "en": ""
+  "en": "Workshop Guy\n\"Guess I'll thank you anyway\""
  },
  {
   "id": 56,
   "ja": "「『メガフェニックス』を手にいれた！」",
-  "en": ""
+  "en": "\"Received \"Mega Phoenix\"!\""
  },
  {
   "id": 57,
   "ja": "「『フェニックスの尾』を手にいれた！」",
-  "en": ""
+  "en": "\"Received \"Phoenix Down\"!\""
  },
  {
   "id": 58,
   "ja": "「『速射弾』を手にいれた！」",
-  "en": ""
+  "en": "\"Received \"Rapid Ammo\"!\""
  },
  {
   "id": 59,
   "ja": "「『徹甲弾』を手にいれた！」",
-  "en": ""
+  "en": "\"Received \"AP Ammo\"!\""
  },
  {
   "id": 60,
   "ja": "「『波動弾』を手にいれた！」",
-  "en": ""
+  "en": "\"Received \"Pulse Ammo\"!\""
  },
  {
   "id": 61,
   "ja": "アーヴァイン\n「……『メガ』はついてない……ね」",
-  "en": ""
+  "en": "Irvine\n\"...No 'Mega' on it... huh\""
  },
  {
   "id": 62,
   "ja": "作業場のおっさん\n「いつでもよってくれ」",
-  "en": ""
+  "en": "Workshop Guy\n\"Drop by anytime\""
  },
  {
   "id": 63,
   "ja": "作業場のおっさん\n「くじけずに頑張れ……なっ」",
-  "en": ""
+  "en": "Workshop Guy\n\"Don't give up, hang in there... 'kay\""
  },
  {
   "id": 64,
   "ja": "作業場のおっさん\n「……窓から逃げてったぞ\n　『二人して……覚えてろ』だそうだ」",
-  "en": ""
+  "en": "Workshop Guy\n\"...He ran out the window.\n Says 'You two... you'll pay for this'\""
  },
  {
   "id": 65,
   "ja": "作業場のおっさん\n「いざとなりゃ……軽い軽い」",
-  "en": ""
+  "en": "Workshop Guy\n\"When it comes down to it... easy-peasy\""
  },
  {
   "id": 66,
   "ja": "ガルバディア将校\n「{06:21}ひ……きょぅ{06:27}」",
-  "en": ""
+  "en": "Galbadian Officer\n\"{06:21}Che... ater{06:27}\""
  },
  {
   "id": 67,
   "ja": "ガルバディア将校\n「{06:21}……{06:27}」",
-  "en": ""
+  "en": "Galbadian Officer\n\"{06:21}...{06:27}\""
  },
  {
   "id": 68,
   "ja": "アーヴァイン\n「すごいね！！どうやったわけ～」",
-  "en": ""
+  "en": "Irvine\n\"Amazing!! How'd you do it~\""
  },
  {
   "id": 69,
   "ja": "アーヴァイン\n「あれ？まだいる……」",
-  "en": ""
+  "en": "Irvine\n\"Huh? He's still here...\""
  },
  {
   "id": 70,
   "ja": "アーヴァイン\n「あれ？また来た……」",
-  "en": ""
+  "en": "Irvine\n\"Huh? He came back...\""
  },
  {
   "id": 71,
   "ja": "アーヴァイン\n「！？」",
-  "en": ""
+  "en": "Irvine\n\"!?\""
  },
  {
   "id": 72,
   "ja": "「ひと勝負するか」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play a round\"\nYes\nNo"
  },
  {
   "id": 73,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことバラムのルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Balamb rules\n with ours and play\""
  },
  {
   "id": 74,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことガルバディアのルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Galbadia rules\n with ours and play\""
  },
  {
   "id": 75,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことトラビアのルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Trabia rules\n with ours and play\""
  },
  {
   "id": 76,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことセントラのルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Centra rules\n with ours and play\""
  },
  {
   "id": 77,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことドールのルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Dollet rules\n with ours and play\""
  },
  {
   "id": 78,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the F.H. rules\n with ours and play\""
  },
  {
   "id": 79,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　ここと宇宙のルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Space rules\n with ours and play\""
  },
  {
   "id": 80,
   "ja": "「このエリアにはないルールを\n　知っているのか。\n　こことエスタのルールをまぜて\n　ゲームをやるか」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Wanna mix in the Esta rules\n with ours and play\""
  },
  {
   "id": 81,
