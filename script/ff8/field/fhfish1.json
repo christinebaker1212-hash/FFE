@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "「『オカルトファンⅢ』を手にいれた！」",
-  "en": "\"Received \"Occult Fan III\"!\""
+  "en": "\"Received 'Occult Fan III'!\""
  },
  {
   "id": 22,
@@ -127,12 +127,12 @@
  {
   "id": 25,
   "ja": "つりじいさん\n「あんた、\n　近くに行ったら声でもかけてみてくれんか」",
-  "en": "Old Fisherman\n\"Would ye,\n if ye're nearby, say somethin' to him?\""
+  "en": "Old Fisherman\n\"Would ye mind,\n if ye're nearby, havin' a word with him?\""
  },
  {
   "id": 26,
   "ja": "つりじいさん\n「さては、弟子の使いにされたか？」",
-  "en": "Old Fisherman\n\"Aha, my apprentice sent ye on an errand?\""
+  "en": "Old Fisherman\n\"Aha, my apprentice has ye runnin' errands?\""
  },
  {
   "id": 27,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "「なんぢゃ？わしと勝負だあ」\nはい\nいいえ",
-  "en": "\"Whazzat? Ye wanna match with me.\"\nYes\nNo"
+  "en": "\"Whazzat? Ye wanna take me on?\"\nYes\nNo"
  },
  {
   "id": 46,

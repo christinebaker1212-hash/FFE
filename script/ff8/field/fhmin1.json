@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "作業場のおっさん\n「上手くいったんだろ？　当然だ。俺が見込んだ男だからな」",
-  "en": "Workshop Guy\n\"Went well, right? Sure. You're who I picked.\""
+  "en": "Workshop Guy\n\"Went well, right? Course. I picked you.\""
  },
  {
   "id": 2,
   "ja": "作業場のおっさん\n「世界がどうなろうと知ったこっちゃない\n　同志と共に作業が出来る喜びの方がでかいな」",
-  "en": "Workshop Guy\n\"Whatever happens to the world, not my worry.\n The joy of workin' with comrades is bigger.\""
+  "en": "Workshop Guy\n\"Whatever happens to the world, not my worry.\n Workin' alongside my comrades is joy enough.\""
  },
  {
   "id": 3,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "作業場のおっさん\n「見ての通り、凄い技術だ。\n　俺も少しは名が知れた職人だが……\n　こうはいかねえ」",
-  "en": "Workshop Guy\n\"As you can see, amazing technique.\n I'm a craftsman with a bit of a name too...\n but I can't do this.\""
+  "en": "Workshop Guy\n\"As you can see, it's amazing work.\n I'm a craftsman with a bit of a name too...\n but I can't do this.\""
  },
  {
   "id": 14,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "ガルバディア将校\n「ちゃちゃと直せばいいんだ。\n　おまえなら簡単だろうが！」",
-  "en": "Galbadian Officer\n\"Just fix it quick-quick.\n It's easy for you, isn't it!\""
+  "en": "Galbadian Officer\n\"Just fix it, chop-chop.\n It's easy for you, isn't it!\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "「なっ」",
-  "en": "\"Wha.\""
+  "en": "\"Wha...!\""
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "ガルバディア将校\n「なんだ……おまえ１人か」",
-  "en": "Galbadian Officer\n\"What... you're alone.\""
+  "en": "Galbadian Officer\n\"Heh... just you, is it?\""
  },
  {
   "id": 28,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "アーヴァイン\n「何してるんだ～おまえ」",
-  "en": "Irvine\n\"Whatcha doin'~ you.\""
+  "en": "Irvine\n\"Whatcha doin'~, buddy?\""
  },
  {
   "id": 30,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "{03:30}\n（自慢……してるように聞こえるな）",
-  "en": "{03:30}\n(He sounds like... he's bragging)"
+  "en": "{03:30}\n(He sounds like... he's bragging.)"
  },
  {
   "id": 39,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "{03:30}\n（……ほっとけないだろう）",
-  "en": "{03:30}\n(...Can't leave this alone)"
+  "en": "{03:30}\n(...Can't leave this alone.)"
  },
  {
   "id": 41,
@@ -252,7 +252,7 @@
  {
   "id": 50,
   "ja": "作業場のおっさん\n「大丈夫か？……\n　あんた」",
-  "en": "Workshop Guy\n\"You okay...?\n You.\""
+  "en": "Workshop Guy\n\"You okay...?\n You there.\""
  },
  {
   "id": 51,
@@ -282,27 +282,27 @@
  {
   "id": 56,
   "ja": "「『メガフェニックス』を手にいれた！」",
-  "en": "\"Received \"Mega Phoenix\"!\""
+  "en": "\"Received 'Mega Phoenix'!\""
  },
  {
   "id": 57,
   "ja": "「『フェニックスの尾』を手にいれた！」",
-  "en": "\"Received \"Phoenix Down\"!\""
+  "en": "\"Received 'Phoenix Down'!\""
  },
  {
   "id": 58,
   "ja": "「『速射弾』を手にいれた！」",
-  "en": "\"Received \"Rapid Ammo\"!\""
+  "en": "\"Received 'Rapid Ammo'!\""
  },
  {
   "id": 59,
   "ja": "「『徹甲弾』を手にいれた！」",
-  "en": "\"Received \"AP Ammo\"!\""
+  "en": "\"Received 'AP Ammo'!\""
  },
  {
   "id": 60,
   "ja": "「『波動弾』を手にいれた！」",
-  "en": "\"Received \"Pulse Ammo\"!\""
+  "en": "\"Received 'Pulse Ammo'!\""
  },
  {
   "id": 61,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "アーヴァイン\n「すごいね！！どうやったわけ～」",
-  "en": "Irvine\n\"Amazing!! How'd you do it~\""
+  "en": "Irvine\n\"Amazing!! How'd you do it~?\""
  },
  {
   "id": 69,
