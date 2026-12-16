@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "シド学園長\n「魔女の手先となった{0E:20}軍が\n　Ｆ．Ｈ．に現れて、エルオーネの行方を\n　捜している……ということですね」",
-  "en": "Headmaster Cid\n\"So the {0E:20} Army, now the witch's pawn,\n appeared in F.H. and is searching for\n Ellone's whereabouts... is that it\""
+  "en": "Headmaster Cid\n\"So the {0E:20} Army, now the Witch's pawn,\n appeared in F.H. and is searching for\n Ellone's whereabouts... is that it\""
  },
  {
   "id": 7,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "シド学園長\n「エルオーネを見つけだすまで\n　魔女は世界中で同じことを\n　繰り返すでしょうね」",
-  "en": "Headmaster Cid\n\"Until she finds Ellone,\n the witch will likely repeat\n the same thing all over the world\""
+  "en": "Headmaster Cid\n\"Until she finds Ellone,\n the Witch will likely repeat\n the same thing all over the world\""
  },
  {
   "id": 11,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "（……魔女を倒せ、か）",
-  "en": "(...Defeat the witch, huh)"
+  "en": "(...Defeat the Witch, huh)"
  },
  {
   "id": 13,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "シド学園長\n「これは君の運命です」{01}「魔女討伐の先陣に立つことは\n　きみのさだめなのです」",
-  "en": "Headmaster Cid\n\"This is your destiny\"{01}\"Leading the charge to defeat the witch\n is your fate\""
+  "en": "Headmaster Cid\n\"This is your destiny\"{01}\"Leading the charge to defeat the Witch\n is your fate\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "（……魔女と戦うのはいいんだ。\n　俺がＳｅｅＤでいるかぎり\n　それは避けられない）",
-  "en": "(...Fighting the witch is fine.\n As long as I'm SeeD,\n it can't be avoided)"
+  "en": "(...Fighting the Witch is fine.\n As long as I'm SeeD,\n it can't be avoided)"
  },
  {
   "id": 24,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "シュウ\n「魔女はエルオーネを\n　捜しているんでしょ？」{01}「ということは、あちこちの街に\n　現れるってことかしら？」",
-  "en": "Xu\n\"The witch is searching\n for Ellone, right?\"{01}\"Does that mean she'll show up\n in towns all over?\""
+  "en": "Xu\n\"The Witch is searching\n for Ellone, right?\"{01}\"Does that mean she'll show up\n in towns all over?\""
  },
  {
   "id": 54,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "キスティス\n「魔女の目的って何かしら？」{01}「世界征服とかだとわかりやすいけど\n　ちょっと違うみたいよね」",
-  "en": "Quistis\n\"What is the witch's goal, I wonder?\"{01}\"World domination would be easy to grasp,\n but it seems a bit different\""
+  "en": "Quistis\n\"What is the Witch's goal, I wonder?\"{01}\"World domination would be easy to grasp,\n but it seems a bit different\""
  },
  {
   "id": 57,
@@ -372,7 +372,7 @@
  {
   "id": 74,
   "ja": "セルフィ\n「すっごい山奥だから魔女も\n　相手にしないかもしれないけど……」{01}「もしかしたらって\n　こともあるし～……ってわけ」",
-  "en": "Selphie\n\"It's waaay deep in the mountains, so the\n witch might not bother with it, but...\"{01}\"There's always a chance,\n is what I mean~...\""
+  "en": "Selphie\n\"It's waaay deep in the mountains, so the\n Witch might not bother with it, but...\"{01}\"There's always a chance,\n is what I mean~...\""
  },
  {
   "id": 75,
