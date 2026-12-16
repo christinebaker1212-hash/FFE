@@ -2,97 +2,97 @@
  {
   "id": 0,
   "ja": "ゼル\n「セルフィが来ただろ？」",
-  "en": ""
+  "en": "Zell\n\"Selphie came by, right?\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「セルフィを探しているんだけど……」",
-  "en": ""
+  "en": "Quistis\n\"We're looking for Selphie...\""
  },
  {
   "id": 2,
   "ja": "アーヴァイン\n「見なかったか？　セルフィ」",
-  "en": ""
+  "en": "Irvine\n\"Haven't seen her?  Selphie\""
  },
  {
   "id": 3,
   "ja": "{03:34}\n「セルフィを知らない？」",
-  "en": ""
+  "en": "{03:34}\n\"Have you seen Selphie?\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「……ひとり、足りなくないか？」",
-  "en": ""
+  "en": "Zell\n\"...Ain't we one short?\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「あら？　セルフィは一緒じゃないの？」",
-  "en": ""
+  "en": "Quistis\n\"Oh?  Isn't Selphie with you?\""
  },
  {
   "id": 6,
   "ja": "アーヴァイン\n「ん？　セルフィは～？」",
-  "en": ""
+  "en": "Irvine\n\"Hm?  Where's Selphie~?\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「セルフィ、なんでいないの？」",
-  "en": ""
+  "en": "{03:34}\n\"Selphie, why isn't she here?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「セルフィなら……\n　先に行かせた」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie...\n I let her go on ahead\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「ああ……\n　先に走っていった」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah...\n she ran on ahead\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「大丈夫かな」",
-  "en": ""
+  "en": "Zell\n\"Think she's okay?\""
  },
  {
   "id": 11,
   "ja": "「様子、見に行こうぜ」",
-  "en": ""
+  "en": "\"Let's go check on her\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「ほっといて\n　大丈夫かしら？」",
-  "en": ""
+  "en": "Quistis\n\"Is it all right\n to leave her be?\""
  },
  {
   "id": 13,
   "ja": "「見に行きましょうよ」",
-  "en": ""
+  "en": "\"Let's go see\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「あいつ、きっと\n　ショック　でかいんだろうな……」",
-  "en": ""
+  "en": "Irvine\n\"She's gotta be\n in shock,  big time...\""
  },
  {
   "id": 15,
   "ja": "「早く追いかけようぜ」",
-  "en": ""
+  "en": "\"Let's hurry after her\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「こんなボロボロなところ\n　モンスターは、いないのかな？」",
-  "en": ""
+  "en": "{03:34}\n\"A place this wrecked,\n you think there are monsters?\""
  },
  {
   "id": 17,
   "ja": "「{03:30}、急いで追いかけようよ！」",
-  "en": ""
+  "en": "\"{03:30}, let's hurry after her!\""
  },
  {
   "id": 18,
   "ja": "「……そうしよう」",
-  "en": ""
+  "en": "\"...Let's do that\""
  },
  {
   "id": 19,
@@ -102,222 +102,222 @@
  {
   "id": 20,
   "ja": "「もう一度やる」",
-  "en": ""
+  "en": "\"Do it again\""
  },
  {
   "id": 21,
   "ja": "「見回り班\n　帰って参りました！」",
-  "en": ""
+  "en": "\"Patrol squad,\n reporting back!\""
  },
  {
   "id": 22,
   "ja": "見回り班\n「あれ？？？\n　次のチーム来てへんで？」",
-  "en": ""
+  "en": "Patrol Squad\n\"Huh???\n Next team ain't here?\""
  },
  {
   "id": 23,
   "ja": "{0E:25}の女子生徒\n「また、あいつ\n　寝坊したみたいやでー」",
-  "en": ""
+  "en": "{0E:25} Female Student\n\"Looks like that guy\n overslept again\""
  },
  {
   "id": 24,
   "ja": "見回り班\n「えー？　またかいな」",
-  "en": ""
+  "en": "Patrol Squad\n\"Huh?  Again?\""
  },
  {
   "id": 25,
   "ja": "{0E:25}の男子生徒\n「あいつ、ミサイルの日でも\n　寝続けてたらしいからなぁ」",
-  "en": ""
+  "en": "{0E:25} Male Student\n\"Heard he even kept on sleepin'\n the day of the missiles\""
  },
  {
   "id": 26,
   "ja": "見回り班\n「あいつがけえへんのやったら\n　俺がまた見回りに行かな\n　あかんのとちゃうんか？」",
-  "en": ""
+  "en": "Patrol Squad\n\"If he ain't comin',\n don't that mean I gotta\n go on patrol again?\""
  },
  {
   "id": 27,
   "ja": "{0E:25}の女子生徒\n「{0E:25}のために頑張ってや～！」",
-  "en": ""
+  "en": "{0E:25} Female Student\n\"Do your best for {0E:25}~!\""
  },
  {
   "id": 28,
   "ja": "{0E:25}の女子生徒\n「ガレージでよう居眠りしてる\n　男子生徒なんやけど……」",
-  "en": ""
+  "en": "{0E:25} Female Student\n\"There's this guy who's always\n nappin' in the garage...\""
  },
  {
   "id": 29,
   "ja": "「この前、エライ嬉しそうやから\n　何でか聞いたんやけど\n　夢の中でランクアップしたって、喜んでるんやもん」",
-  "en": ""
+  "en": "\"The other day he looked real happy,\n so I asked him why,\n and he's glad 'cause he ranked up in a dream\""
  },
  {
   "id": 30,
   "ja": "「ハッキリゆうて\n　ホンマにあきれたわ」",
-  "en": ""
+  "en": "\"Tell ya straight,\n I was plumb flabbergasted\""
  },
  {
   "id": 31,
   "ja": "{0E:25}の男子生徒\n「ガレージにおるヤツ\n　オレと彼女の友だちやねん」",
-  "en": ""
+  "en": "{0E:25} Male Student\n\"That guy in the garage,\n he's a friend of me and my girl\""
  },
  {
   "id": 32,
   "ja": "「あいつ、夢の中とかやったら\n　トップランクのＳｅｅＤに\n　なってるみたいやで」",
-  "en": ""
+  "en": "\"Seems in his dreams and such,\n he's gone and become\n a top-rank SeeD\""
  },
  {
   "id": 33,
   "ja": "{0E:25}の男子生徒\n「夢とはいえ、その気持ちを味わえるんは\n　うらやましいこっちゃ」",
-  "en": ""
+  "en": "{0E:25} Male Student\n\"Even in a dream, gettin' to feel that,\n I'm kinda jealous\""
  },
  {
   "id": 34,
   "ja": "「こういうとこを\n　舗装し直すんやったら\n　やっぱり作業車が必要やな」",
-  "en": ""
+  "en": "\"To go repavin' a place like this,\n we'd need a work vehicle,\n that's for sure\""
  },
  {
   "id": 35,
   "ja": "「せや……\n　確か、誰かのオヤジが\n　そないな仕事しとったな」",
-  "en": ""
+  "en": "\"Right...\n Pretty sure somebody's old man\n did that kinda work\""
  },
  {
   "id": 36,
   "ja": "「そないしてみんなの力を借りて\n　{0E:25}ガーデンを復興させるんや」",
-  "en": ""
+  "en": "\"That's how, with everyone's help,\n we'll rebuild {0E:25} Garden\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「{0E:22}が占領された時\n　正直言って、オレもショックだったんだ」",
-  "en": ""
+  "en": "Zell\n\"When {0E:22} got occupied,\n honestly, I was shocked too\""
  },
  {
   "id": 38,
   "ja": "「セルフィの気持ち\n　オレ、少しだけわかると思うぜ」",
-  "en": ""
+  "en": "\"I think I get how Selphie feels,\n at least a little\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「きっと、このガーデンも\n　にぎやかだったんだろうな」",
-  "en": ""
+  "en": "Zell\n\"I bet this Garden\n used to be real lively, too\""
  },
  {
   "id": 40,
   "ja": "キスティス\n「まかり間違えれば、{0E:22}ガーデンも\n　こんなふうになっていたかもしれないわね」",
-  "en": ""
+  "en": "Quistis\n\"One wrong move, and {0E:22} Garden\n might have ended up like this too\""
  },
  {
   "id": 41,
   "ja": "「とめることができて\n　本当に良かったわ」",
-  "en": ""
+  "en": "\"I'm so glad\n we were able to stop it\""
  },
  {
   "id": 42,
   "ja": "キスティス\n「{0E:25}ガーデンへのミサイルも\n　とめることが出来たら……」",
-  "en": ""
+  "en": "Quistis\n\"If only we'd been able to stop\n the missiles at {0E:25} Garden too...\""
  },
  {
   "id": 43,
   "ja": "{03:34}\n「セルフィは、ここで育ったのね」",
-  "en": ""
+  "en": "{03:34}\n\"So Selphie grew up here\""
  },
  {
   "id": 44,
   "ja": "「……セルフィ\n　きっと、もっと早く来たかったよね」",
-  "en": ""
+  "en": "\"...Selphie must've wanted\n to come sooner, huh\""
  },
  {
   "id": 45,
   "ja": "{03:34}\n「大丈夫かな、セルフィ」",
-  "en": ""
+  "en": "{03:34}\n\"Is Selphie okay?\""
  },
  {
   "id": 46,
   "ja": "アーヴァイン\n「セルフィ、絶対\n　ショック受けてるよ」",
-  "en": ""
+  "en": "Irvine\n\"Selphie's gotta\n be in shock\""
  },
  {
   "id": 47,
   "ja": "「絶対、いつもと違うって。\n　気づかないのかよ、{03:30}？」",
-  "en": ""
+  "en": "\"She's totally not herself.\n Can't you tell, {03:30}?\""
  },
  {
   "id": 48,
   "ja": "アーヴァイン\n「僕がなにか言うべきだよな。\n　なにか……気のきいたこと」",
-  "en": ""
+  "en": "Irvine\n\"I oughta say somethin' to her.\n Somethin'... thoughtful\""
  },
  {
   "id": 49,
   "ja": "「セルフィ、放っておくつもりなの？」",
-  "en": ""
+  "en": "\"You're going to leave Selphie alone?\""
  },
  {
   "id": 50,
   "ja": "「セルフィ、放って行くつもりか？」",
-  "en": ""
+  "en": "\"You gonna just leave Selphie behind?\""
  },
  {
   "id": 51,
   "ja": "「ミサイルの日、オレと、この彼女\n　隣どうしの席で授業を受けてたんや」",
-  "en": ""
+  "en": "\"Day of the missiles, me and my girl here\n were in class, sittin' side by side\""
  },
  {
   "id": 52,
   "ja": "「それが縁で、オレらは\n　つき合うことになったんや」",
-  "en": ""
+  "en": "\"That's how come\n we started goin' out\""
  },
  {
   "id": 53,
   "ja": "「セルフィが帰ってきてたなあ！\n　ちょっと話したで！」",
-  "en": ""
+  "en": "\"Selphie came back, huh!\n I talked with her a bit!\""
  },
  {
   "id": 54,
   "ja": "「セルフィの元気\n　ぴっかぴかの太陽みたいやね！」",
-  "en": ""
+  "en": "\"Selphie's spirit, it's like\n a sparklin' sun, ain't it!\""
  },
  {
   "id": 55,
   "ja": "「カード？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Cards?\"\nYes\nNo"
  },
  {
   "id": 56,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、バラムルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Balamb rules?\""
  },
  {
   "id": 57,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、ガルバディアルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Galbadia rules?\""
  },
  {
   "id": 58,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、トラビアルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Trabia rules?\""
  },
  {
   "id": 59,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、セントラルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Centra rules?\""
  },
  {
   "id": 60,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、ドールルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Dollet rules?\""
  },
  {
   "id": 61,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、Ｆ．Ｈ．ルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in F.H. rules?\""
  },
  {
   "id": 62,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、宇宙ルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Space rules?\""
  },
  {
   "id": 63,
   "ja": "「はいはい、この地方にはないルールね。\n　ほな、エスタルールまぜてやろか？」",
-  "en": ""
+  "en": "\"Yeah, yeah, rules that ain't from here.\n So, wanna mix in Esta rules?\""
  },
  {
   "id": 64,
