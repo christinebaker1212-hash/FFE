@@ -56,7 +56,9 @@ BAR_MIN = 288
 # name-entry character grid (000800 ids 1054-1152): every glyph of the English font may appear
 NAME_GRID_CHARS = '*=~·“”'
 # Weapons Monthly archive rows whose text is a narrow column beside an Occult Fan photo
-OCCULT_COLUMNS = {96, 97, 98, 101, 105, 108, 109, 110}       # help bars / messages: one window line
+OCCULT_COLUMNS = {96, 97, 98, 101, 105, 108, 109, 110}
+# tutorial pages laid out beside pictures: each multi-line text keeps its own width (+1 character)
+PICTURE_PAGES = {'1A9800', '1AA000', '1AB000'}       # help bars / messages: one window line
 
 def caps(name, rows):
     """Width cap per row.
@@ -65,8 +67,9 @@ def caps(name, rows):
     widest label of its sub-table (they share a column), and at least LABEL_MIN.  Anything else
     (help bars, message boxes, window titles) gets max(ja, BAR_MIN).
     Page-style tables (tutorials, SeeD tests, Information bodies) share one window, so every
-    line of the table is held to the widest ja line of that table (the Occult Fan pages,
-    whose text runs beside photos, to their own width plus one character); Information titles get
+    line of the table is held to the widest ja line of that table; text that runs beside a
+    picture (battle/card/Chocobo tutorials, Occult Fan columns) keeps its own width plus one
+    character; Information titles get
     max(ja, 160).
     The one-kana tags after the shop owners' lines (ジ junk shop, ア item shop) are marked
     `keep`: they are written back unchanged."""
@@ -89,7 +92,8 @@ def caps(name, rows):
         top = max([x['max'] for x in rows] + [0])
         for x in rows:
             # Occult Fan pages: the text runs in columns beside photos, so each row keeps its own width
-            x['max'] = x['max'] + 13 if name == '1A7000' and x['id'] in OCCULT_COLUMNS else top
+            columns = x['id'] in OCCULT_COLUMNS if name == '1A7000' else name in PICTURE_PAGES
+            x['max'] = min(x['max'] + 13, top) if columns and '\n' in x['ja'] else top
     if name == '000800':
         for x in rows:
             if 1054 <= x['id'] <= 1152: x['chars'] = NAME_GRID_CHARS

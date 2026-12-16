@@ -90,6 +90,7 @@ def check_one(ja, en, mx=None, extra=''):
     if ja.count('{01}') != en.count('{01}'): errs.append('pages')
     if ja.count('\n') != en.count('\n'): errs.append('lines %d != %d' % (ja.count('\n'), en.count('\n')))
     ok_sym = set('[]=~*_') if set('【】［］＝～＊＿') & set(ja) else set()
+    if '・' in ja: ok_sym |= {'·'}
     bad = set(TOK.sub('', en)) - ALLOWED - ((SYMBOLS & set(ja)) | ok_sym | set(extra))
     if bad: errs.append('chars %s' % ''.join(sorted(bad)))
     jw, ew = widths()

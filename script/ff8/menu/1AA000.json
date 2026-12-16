@@ -2,247 +2,247 @@
  {
   "id": 0,
   "ja": "はじめに",
-  "en": "",
+  "en": "Introduction",
   "max": 305
  },
  {
   "id": 1,
   "ja": "カードゲーム解説　１／１３",
-  "en": "",
+  "en": "Card Game  1/13",
   "max": 305
  },
  {
   "id": 2,
   "ja": "　このカードゲームは、うらない\n用のカードを術師オーランがゲ\nームとして、プレイできるように\nまとめたのがルーツである。\n　その後、なぜか戦いに参加し\nた兵士の間で流行していった。\n　始めの頃は、カードには悪魔",
-  "en": "",
-  "max": 305
+  "en": "  This card game began as\nfortune-telling cards that\nthe sorcerer Oran made\nplayable as a game.\n  Later, it somehow spread\namong soldiers at war.\n  At first, cards bore just",
+  "max": 169
  },
  {
   "id": 3,
   "ja": "風のイラストがあっただけだが、世界に広まるにつれ、カード\nの種類もふえ、最初はとなり合わせの数だけで勝敗を決めて\nいたルールも、いろいろ変化していった。\n",
-  "en": "",
+  "en": "demon-like art, but as the game spread worldwide,\ncard types grew, and rules once judged by\nadjacent numbers alone changed in many ways.\n",
   "max": 305
  },
  {
   "id": 4,
   "ja": "カードの説明",
-  "en": "",
+  "en": "About Cards",
   "max": 305
  },
  {
   "id": 5,
   "ja": "カードゲーム解説　２／１３",
-  "en": "",
+  "en": "Card Game  2/13",
   "max": 305
  },
  {
   "id": 6,
   "ja": "１・イラスト\n２・数値\n　上下左右の数字はそれぞれ\n　４辺の数値を表しています。\n　（１弱い～Ａ強いの１０種類）\n３・エレメンタル（属性）\n　ルールによってはカードの\n　エレメンタルを利用できる\n　場合があります。\n",
-  "en": "",
-  "max": 305
+  "en": "1. Illustration\n2. Values\n  The numbers on each side\n  are its value: 10 grades\n  (1 weak~A strong)\n3. Elemental (attribute)\n  Some rules let you make\n  use of a card's\n  Elemental.\n",
+  "max": 164
  },
  {
   "id": 7,
   "ja": "バトルエリアの説明",
-  "en": "",
+  "en": "About the Battle Area",
   "max": 305
  },
  {
   "id": 8,
   "ja": "カードゲーム解説　３／１３",
-  "en": "",
+  "en": "Card Game  3/13",
   "max": 305
  },
  {
   "id": 9,
   "ja": "１・バトルエリア\n　ここにカードを１枚ずつ置い\n　てゆきます。\n２・エレメンタル\n　ルールによっては、エレメンタ\n　ルが示してある場所がありま\n　す。\n",
-  "en": "",
-  "max": 305
+  "en": "1. Battle Area\n  Cards are placed here\n  one at a time.\n2. Elemental\n  Under some rules, certain\n  spaces show an\n  Elemental.\n",
+  "max": 167
  },
  {
   "id": 10,
   "ja": "基本ルール",
-  "en": "",
+  "en": "Basic Rules",
   "max": 305
  },
  {
   "id": 11,
   "ja": "カードゲーム解説　４／１３",
-  "en": "",
+  "en": "Card Game  4/13",
   "max": 305
  },
  {
   "id": 12,
   "ja": "　カードを置いた時に、とな\nりあったカードの辺の数字を\n比べて大きい方が小さい方\nのカードをひっくり返すこと\nができます。\n　交互にカードを置いてゆき\n９カ所全部がカードでうまっ\nた時に、ひっくり返したカード\nが多い方が勝ちとなります。\n",
-  "en": "",
-  "max": 305
+  "en": "  When you place a card,\ncompare the numbers on\nthe touching sides: the\nbigger number flips the\ncard with the smaller one.\n  Take turns placing\ncards. When all 9 spaces\nare filled, whoever flipped\nmore cards wins.\n",
+  "max": 159
  },
  {
   "id": 13,
   "ja": "プレイ中でも{05:24}で、ルール\nの確認ができます\n",
-  "en": "",
-  "max": 305
+  "en": "Check the rules with {05:24}\neven during play\n",
+  "max": 127
  },
  {
   "id": 14,
   "ja": "手札のチョイス",
-  "en": "",
+  "en": "Choosing Your Hand",
   "max": 305
  },
  {
   "id": 15,
   "ja": "カードゲーム解説　５／１３",
-  "en": "",
+  "en": "Card Game  5/13",
   "max": 305
  },
  {
   "id": 16,
   "ja": "　ゲームを始める前に、使用\nするカードを５枚選びます。\n　数字やエレメンタルに注意\nして選んでください。\n\n１・カードの名前\n２・それぞれの所持してる枚数\n３・カードリストのページ\n４・選んでいるカードです\n",
-  "en": "",
-  "max": 305
+  "en": "  Before the game, choose\n5 cards to use.\n  Mind their numbers and\nElementals as you choose.\n\n1. Card name\n2. Number of each you own\n3. Card list page\n4. Cards you've chosen\n",
+  "max": 166
  },
  {
   "id": 17,
   "ja": "セイム",
-  "en": "",
+  "en": "Same",
   "max": 305
  },
  {
   "id": 18,
   "ja": "カードゲーム解説　６／１３",
-  "en": "",
+  "en": "Card Game  6/13",
   "max": 305
  },
  {
   "id": 19,
   "ja": "　{06:25}セイム{06:27}とは、となりあった数\n字が、２辺以上で同じ場合に、\n置かれた方のカードがひっくり\n返される、というルールです。\n　左図の場合、置いたカード\nの上辺が４どうし、左辺が１ど\nうしと２辺で数字が同じなの\nで、{06:25}セイム{06:27}が成立し、上と左の\nカードが、ひっくり返されます。",
-  "en": "",
-  "max": 305
+  "en": "  {06:25}Same{06:27}: if touching numbers\nmatch on 2 or more sides,\nthose adjacent cards are\nflipped.\n  At left, the placed card's\ntop side is 4 and 4, and its\nleft side 1 and 1: 2 sides\nmatch, so {06:25}Same{06:27} flips the\ntop and left cards.",
+  "max": 169
  },
  {
   "id": 20,
   "ja": "プラス",
-  "en": "",
+  "en": "Plus",
   "max": 305
  },
  {
   "id": 21,
   "ja": "カードゲーム解説　７／１３",
-  "en": "",
+  "en": "Card Game  7/13",
   "max": 305
  },
  {
   "id": 22,
   "ja": "　{06:25}プラス{06:27}とは、となりあった数字\nの合計が２辺以上で同じ場合、\n置かれた方のカードがひっくり\n返されるというルールです。\n　左図の場合、置いたカードの\n上辺の合計が７、左辺の合計\nも７と同じ数字なので、{06:25}プラス{06:27}\nが成立し、上と左のカードが、\nひっくり返されます。",
-  "en": "",
-  "max": 305
+  "en": "  {06:25}Plus{06:27}: if touching numbers\nadd up to the same sum on 2\nor more sides, those cards\nare flipped.\n  At left, the placed card's\ntop side sums to 7, and its\nleft side also sums to 7, so\n{06:25}Plus{06:27} flips the top and left\ncards.",
+  "max": 175
  },
  {
   "id": 23,
   "ja": "連鎖",
-  "en": "",
+  "en": "Chain",
   "max": 305
  },
  {
   "id": 24,
   "ja": "カードゲーム解説　８／１３",
-  "en": "",
+  "en": "Card Game  8/13",
   "max": 305
  },
  {
   "id": 25,
   "ja": "　{06:25}連鎖{06:27}とは、{06:25}セイム{06:27}や{06:25}プラス{06:27}に\nよって、ひっくり返されたカード\nが、新たに置かれたカードのよ\nうに、となりのカードをひっくり\n返してゆく、というルールです。\n　左図のように、２枚のカードが\n同時にひっくり返った場合は、\nどちらかが大きければ、いいの\nで、左上のカードに連鎖します。\n",
-  "en": "",
-  "max": 305
+  "en": "  {06:25}Chain{06:27} is a rule: cards\nflipped by {06:25}Same{06:27} or {06:25}Plus{06:27} go\non to flip their neighbors,\njust like a newly placed\ncard.\n  As at left, when 2 cards\nflip at once, only one needs\nto be bigger, so the chain\nreaches the top-left card.\n",
+  "max": 172
  },
  {
   "id": 26,
   "ja": "特殊ルール　ウォールセイム",
-  "en": "",
+  "en": "Special Rule  Wall Same",
   "max": 305
  },
  {
   "id": 27,
   "ja": "カードゲーム解説　９／１３",
-  "en": "",
+  "en": "Card Game  9/13",
   "max": 305
  },
  {
   "id": 28,
   "ja": "　特殊ルールである、{06:25}ウォール\nセイム{06:27}とは、{06:25}セイム{06:27}の時にバト\nルエリアのウォール（外ワク）を\nカードの１辺として使うという\nルールです。\n　このとき、ウォールの部分は、\n「Ａ」の数字があるとみなされ\nます。\n",
-  "en": "",
-  "max": 305
+  "en": "  The special rule {06:25}Wall\nSame{06:27} lets the battle\narea's wall (its outer\nframe) count as one card\nside when checking {06:25}Same{06:27}.\n  In that case, the wall is\ntreated as having the\nnumber \"A.\"\n",
+  "max": 165
  },
  {
   "id": 29,
   "ja": "特殊ルール　エレメンタル",
-  "en": "",
+  "en": "Special Rule  Elemental",
   "max": 305
  },
  {
   "id": 30,
   "ja": "カードゲーム解説　１０／１３",
-  "en": "",
+  "en": "Card Game  10/13",
   "max": 305
  },
  {
   "id": 31,
   "ja": "　特殊ルールの{06:25}エレメンタル{06:27}と\nは、カードの数字が属性により\n変わる、というルールです。\n　もし、場所とカードのエレメ\nンタルが同じときには、カード\nの数値は＋１になります。\n　反対に、場所とカードのエレ\nメンタルが違うときには、カー\nドの数値は－１になります。\n",
-  "en": "",
-  "max": 305
+  "en": "  The special rule {06:25}Elemental{06:27}\nmakes card numbers\nchange by attribute.\n  If a space and a card\nshare the same Elemental,\nthe card's values go +1.\n  If the space and card\nElementals differ, the\nvalues go -1.\n",
+  "max": 167
  },
  {
   "id": 32,
   "ja": "その他の特殊ルール",
-  "en": "",
+  "en": "Other Special Rules",
   "max": 305
  },
  {
   "id": 33,
   "ja": "カードゲーム解説　１１／１３",
-  "en": "",
+  "en": "Card Game  11/13",
   "max": 305
  },
  {
   "id": 34,
   "ja": "{06:25}オープン{06:27}\n　手札がすべて表を向いている。\n{06:25}ランダムハンド{06:27}\n　手札がアトランダムに選ばれる。\n{06:25}サドンデス{06:27}\n　引き分けになった場合、勝負がつくまで戦う。\n",
-  "en": "",
-  "max": 305
+  "en": "{06:25}Open{06:27}\n  All cards in hand are face up.\n{06:25}Random Hand{06:27}\n  Hands are chosen at random.\n{06:25}Sudden Death{06:27}\n  On a draw, play until someone wins.\n",
+  "max": 250
  },
  {
   "id": 35,
   "ja": "トレード（交換）のルール",
-  "en": "",
+  "en": "Trade (Exchange) Rules",
   "max": 305
  },
  {
   "id": 36,
   "ja": "カードゲーム解説　１２／１３",
-  "en": "",
+  "en": "Card Game  12/13",
   "max": 305
  },
  {
   "id": 37,
   "ja": "\n　ゲームに決着がつくと、カードのトレードが行なわれ\nます。\n　トレードの基本は、{06:25}ワン{06:27}というルールで、決着がついた\nら、勝った方が負けた方のゲームで使用したカードの中\nから１枚を選択してもらいます。\n　しかし、トレードには、{06:25}ワン{06:27}以外にも数多くの特殊ルー\nルがあるので、カードゲームを始める前に、トレードのル\nールには気をつけてください。",
-  "en": "",
-  "max": 305
+  "en": "\n  When a game is decided, cards are traded\nbetween the players.\n  The basic trade rule is {06:25}One{06:27}: once the game is\ndecided, the winner picks 1 card from among\nthose the loser used in the game.\n  But besides {06:25}One{06:27}, there are many special\ntrade rules, so mind the trade rules before you\nstart a card game.",
+  "max": 289
  },
  {
   "id": 38,
   "ja": "カード交換の特殊ルール",
-  "en": "",
+  "en": "Special Card Trade Rules",
   "max": 305
  },
  {
   "id": 39,
   "ja": "カードゲーム解説　１３／１３",
-  "en": "",
+  "en": "Card Game  13/13",
   "max": 305
  },
  {
   "id": 40,
   "ja": "{06:25}ダイレクト{06:27}\n　自分がひっくり返しているカードをもらい、反対にひっくり\n　返されているカードを失います。\n{06:25}ディフ{06:27}\n　勝った方が負けた方から、勝負の差の分だけの枚数のカ\n　ードをゲームで使用したカードの中から選択してもらう。\n{06:25}フル{06:27}\n　勝った方が負けた方のゲームで使用したカードをすべて\n　もらう。\n",
-  "en": "",
+  "en": "{06:25}Direct{06:27}\n  You get the cards you flipped, and lose the ones\n  that were flipped against you.\n{06:25}Diff{06:27}\n  The winner picks cards equal to the score gap\n  from the cards the loser used in the game.\n{06:25}Full{06:27}\n  The winner gets every card the loser used in the\n  game.\n",
   "max": 305
  }
 ]

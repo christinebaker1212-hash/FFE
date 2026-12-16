@@ -2,145 +2,145 @@
  {
   "id": 0,
   "ja": "ステータスウインドウ",
-  "en": "",
+  "en": "Status Window",
   "max": 304
  },
  {
   "id": 1,
   "ja": "バトルの操作解説　１／８",
-  "en": "",
+  "en": "Battle Controls  1/8",
   "max": 304
  },
  {
   "id": 2,
   "ja": "　バトル画面には、右下にバトルに参加しているキャラクター\nの、名前、現在のＨＰ、ＡＴＢゲージが表示される、ステータス\nウインドウが出ます。\n　ＡＴＢゲージは時間とともに増えてゆき、満タンになると、\nキャラクターは行動できるようになります。",
-  "en": "",
+  "en": "  At the lower right of the battle screen is the\nstatus window, showing each fighting character's\nname, current HP, and ATB gauge.\n  The ATB gauge fills up as time passes, and once\nit's full, the character is able to act.",
   "max": 304
  },
  {
   "id": 3,
   "ja": "コマンドウインドウ",
-  "en": "",
+  "en": "Command Window",
   "max": 304
  },
  {
   "id": 4,
   "ja": "バトルの操作解説　２／８",
-  "en": "",
+  "en": "Battle Controls  2/8",
   "max": 304
  },
  {
   "id": 5,
   "ja": "　ＡＴＢゲージが満タンになると、\nコマンドウインドウが表示されます。\n　ここには、キャラクターが戦闘中に\n選択できる行動がならんでいます。\n　方向キーでカーソルを動かし、{05:25}で\nコマンドを決めてください。\n　カーソルが出ているときに、{05:3B}\nを押すと、ポーズがかかり、ヘルプ\nメッセージが表示されます。\n",
-  "en": "",
-  "max": 304
+  "en": "  When the ATB gauge fills, the\ncommand window appears.\n  It lists the actions a\ncharacter can take in battle.\n  Use the D-pad to move the\ncursor and {05:25} to pick a command.\n  With the cursor showing, press\n{05:3B} to pause and show a help\nmessage.\n",
+  "max": 192
  },
  {
   "id": 6,
   "ja": "魔法の使い方",
-  "en": "",
+  "en": "Using Magic",
   "max": 304
  },
  {
   "id": 7,
   "ja": "バトルの操作解説　３／８",
-  "en": "",
+  "en": "Battle Controls  3/8",
   "max": 304
  },
  {
   "id": 8,
   "ja": "　{06:25}まほう{06:27}を選択するとウイン\nドウが出るので、使う魔法と、\nその対象を選んでください。\n　魔法名のうしろの数字は、\nキャラクターが持っている\n魔法の数です。\n　また、魔法名の所の　{05:41}　は、\nその魔法がジャンクションさ\nれていることを示しています。\n",
-  "en": "",
-  "max": 304
+  "en": "  Choose {06:25}Magic{06:27} to open a\nwindow, then pick the magic\nand its target.\n  The number after a spell\nis how many of it the\ncharacter has.\n  A {05:41} next to a spell's name\nmeans that spell is\njunctioned.\n",
+  "max": 163
  },
  {
   "id": 9,
   "ja": "アイテムの使い方",
-  "en": "",
+  "en": "Using Items",
   "max": 304
  },
  {
   "id": 10,
   "ja": "バトルの操作解説　４／８",
-  "en": "",
+  "en": "Battle Controls  4/8",
   "max": 304
  },
  {
   "id": 11,
   "ja": "　{06:25}アイテム{06:27}を選択すると\nウインドウが出るので、使\nうアイテムと、その対象を\n選んでください。\n　アイテム名のうしろの数\n字は、パーティが持ってい\nるアイテムの数です。\n",
-  "en": "",
-  "max": 304
+  "en": "  Choose {06:25}Item{06:27} and a\nwindow opens. Pick the\nitem to use and its\ntarget.\n  The number after an\nitem is how many the\nparty has.\n",
+  "max": 142
  },
  {
   "id": 12,
   "ja": "Ｇ．Ｆ．の召喚",
-  "en": "",
+  "en": "Summoning G.F.",
   "max": 304
  },
  {
   "id": 13,
   "ja": "バトルの操作解説　５／８",
-  "en": "",
+  "en": "Battle Controls  5/8",
   "max": 304
  },
  {
   "id": 14,
   "ja": "　{06:25}Ｇ．Ｆ．{06:27}を選択すると、\nキャラクターがジャンク\nションしているＧ．Ｆ．が\n表示されるので、召喚\nするＧ．Ｆ．と、その対象\nを選んでください。\n　Ｇ．Ｆ．名のうしろの数\n字は、Ｇ．Ｆ．の現在の\nＨＰです。\n",
-  "en": "",
-  "max": 304
+  "en": "  Choose {06:25}G.F.{06:27} to list\nthe G.F. junctioned\nto the character,\nthen pick the G.F. to\nsummon and its\ntarget.\n  The number after a\nG.F.'s name is its\ncurrent HP.\n",
+  "max": 127
  },
  {
   "id": 15,
   "ja": "ドロー",
-  "en": "",
+  "en": "Draw",
   "max": 304
  },
  {
   "id": 16,
   "ja": "バトルの操作解説　６／８",
-  "en": "",
+  "en": "Battle Controls  6/8",
   "max": 304
  },
  {
   "id": 17,
   "ja": "　{06:25}ドロー{06:27}を選択すると、敵か\nら魔法を取り出せます。\n　敵を選んだら、ドローする\n魔法を選び、さらに{06:25}ストック{06:27}\nか{06:25}はなつ{06:27}かを選びます。\n　{06:25}ストック{06:27}の場合、魔法は\nキャラクターのものとなり、\n{06:25}はなつ{06:27}の場合、魔法は、その\n場で使われます。\n",
-  "en": "",
-  "max": 304
+  "en": "  Choose {06:25}Draw{06:27} to take\nmagic from a foe.\n  Pick a foe, then the\nmagic to draw, then\n{06:25}Stock{06:27} or {06:25}Unleash{06:27}.\n  With {06:25}Stock{06:27}, the\ncharacter keeps the\nmagic; with {06:25}Unleash{06:27}, it's\ncast on the spot.\n",
+  "max": 155
  },
  {
   "id": 18,
   "ja": "特殊技",
-  "en": "",
+  "en": "Special Moves",
   "max": 304
  },
  {
   "id": 19,
   "ja": "バトルの操作解説　７／８",
-  "en": "",
+  "en": "Battle Controls  7/8",
   "max": 304
  },
  {
   "id": 20,
   "ja": "　バトル中に、キャラクターがピンチ\nになると{06:25}たたかう{06:27}のうしろに　{05:42}　が\n表示されることがあります。\n　このとき、方向キーを右に入れると、\n{06:25}たたかう{06:27}が違うコマンドに変化します。\n　変化するコマンドはキャラクターに\nよって違いますが、いつもより強力な\n技をつかうことができます。\n　これを特殊技と呼びます。",
-  "en": "",
-  "max": 304
+  "en": "  In battle, when a character is in\na pinch, a {05:42} may appear after\n{06:25}Attack{06:27}.\n  Press right on the D-pad and\n{06:25}Attack{06:27} becomes a new command.\n  The command differs by\ncharacter, but each lets them\nuse a stronger move than usual.\n  This is called a special move.",
+  "max": 207
  },
  {
   "id": 21,
   "ja": "その他の解説",
-  "en": "",
+  "en": "Other Tips",
   "max": 304
  },
  {
   "id": 22,
   "ja": "バトルの操作解説　８／８",
-  "en": "",
+  "en": "Battle Controls  8/8",
   "max": 304
  },
  {
   "id": 23,
   "ja": "\n・対象を選ぶときに{05:22}を押すと、\n　対象をウインドウで選べるようになります。\n・{05:20}と{05:21}を同時に押し続けると、バトルから逃げる\n　ことができます。\n　ただし、逃げられないバトルもあります。\n・バトルから逃げても、敵に与えたダメージに応じて、\n　いくらかの経験値は手に入ります。",
-  "en": "",
-  "max": 304
+  "en": "\n·Press {05:22} when choosing a target\n  to pick targets from a window.\n·Hold {05:20} and {05:21} together to run from\n  battle.\n  But some battles can't be escaped.\n·Even if you run, you still get some EXP\n  based on the damage dealt to enemies.",
+  "max": 279
  }
 ]
