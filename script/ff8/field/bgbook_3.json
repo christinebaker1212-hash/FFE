@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「わたし、\n　忘れられたままじゃさびしいもの」",
-  "en": "\"For me,\n it's lonely staying forgotten.\""
+  "en": "\"Because...\n staying forgotten is lonely for me.\""
  },
  {
   "id": 9,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "「いろいろ思い出したら、お話ししたいね」",
-  "en": "\"Once you remember things, let's talk.\""
+  "en": "\"When you've remembered more, let's talk.\""
  },
  {
   "id": 11,
@@ -87,12 +87,12 @@
  {
   "id": 17,
   "ja": "エルオーネ\n「知ってる。\n　大好きなラグナおじさん」",
-  "en": "Ellone\n\"I do.\n My Uncle Laguna, I love him so.\""
+  "en": "Ellone\n\"I do.\n Uncle Laguna. I love him so much.\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「教えてくれ！\n　あれは、なんなんだ？」",
-  "en": "{03:30}\n\"Tell me!\n What is that?\""
+  "en": "{03:30}\n\"Tell me!\n What is all that?\""
  },
  {
   "id": 19,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "（……またかよ。\n　また、わけのわからないことで\n　俺は混乱する）",
-  "en": "(...Again?\n Again, with things I can't make sense of,\n I'm left confused.)"
+  "en": "(...Not again.\n More stuff I can't make sense of,\n and I'm left confused.)"
  },
  {
   "id": 30,
@@ -257,7 +257,7 @@
  {
   "id": 51,
   "ja": "「これじゃあ\n　誰かとの協力技も\n　出せないじゃねぇか」",
-  "en": "\"This way, I can't even\n pull off a team technique\n with anybody.\""
+  "en": "\"So I can't even\n pull a teamwork move\n with anybody.\""
  },
  {
   "id": 52,
@@ -277,12 +277,12 @@
  {
   "id": 55,
   "ja": "「うるさいったらありゃしない！」",
-  "en": "\"Noisy as anything!\""
+  "en": "\"They're so noisy I can't stand it!\""
  },
  {
   "id": 56,
   "ja": "「いまさぁ、図書館では\n　『図書館への要望』を募集してるんだよ」",
-  "en": "\"Right now, the library's\n taking 'Library Requests'\""
+  "en": "\"Right now, the library's\n taking 'Library Requests.'\""
  },
  {
   "id": 57,
@@ -332,7 +332,7 @@
  {
   "id": 66,
   "ja": "「今、お姉ちゃんが\n　こんなすごい体験してるんだってこと、\n　私の弟にも教えてあげたいなぁ……」",
-  "en": "\"That right now, big sis\n is having this amazing experience,\n I'd love to tell my little brother...\""
+  "en": "\"Big sis is having this amazing\n experience right now... I'd love\n to tell my little brother about it...\""
  },
  {
   "id": 67,

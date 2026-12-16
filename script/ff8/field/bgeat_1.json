@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "店のおばちゃん\n「あんたねぇ、来るの遅いよ。\n　もう売り切れちゃったよ！」",
-  "en": "Cafeteria Lady\n\"You, I tell ya, you're too late.\n It's already sold out!\""
+  "en": "Cafeteria Lady\n\"Honestly, you're too late.\n It's already sold out!\""
  },
  {
   "id": 16,
   "ja": "「ちくしょー！\n　またやっちまったぜ！」{01}「出遅れは致命傷だな、こりゃ……。\n　おばさん、また来るよ……」",
-  "en": "\"Damn it!\n Did it again!\"{01}\"Showing up late is a fatal wound, man....\n Ma'am, I'll be back...\""
+  "en": "\"Damn it!\n Did it again!\"{01}\"A late start is fatal, man...\n Ma'am, I'll be back...\""
  },
  {
   "id": 17,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "「あ、そ。\n　何よ、人が親切に聞いてるのに……」",
-  "en": "\"Oh, fine.\n What, and here I was nicely asking...\""
+  "en": "\"Oh, fine.\n Hmph, and here I was being nice...\""
  },
  {
   "id": 37,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "シド学園長\n『ガーデンの運営は今まで通り\n　私と職員が中心になってやっていきます』",
-  "en": "Headmaster Cid\n\"Garden will be run as before,\n by myself and the staff at its center.\""
+  "en": "Headmaster Cid\n\"Garden will be run as before,\n with myself and the staff in charge.\""
  },
  {
   "id": 39,
@@ -237,12 +237,12 @@
  {
   "id": 47,
   "ja": "店のおばさん\n「ちょっと、アンタどこ行くのよ？！\n　人の話は最後まで聞きなさいよ！」{01}「えーっと……。\n　どこまで話したっけね？\n　ああ、そうそう、息子の話だね」",
-  "en": "Cafeteria Lady\n\"Hey, where d'you think you're going?!\n You listen to folks till they're done!\"{01}\"Now then....\n Where was I?\n Oh, right, right, my son.\""
+  "en": "Cafeteria Lady\n\"Hey, where d'you think you're going!?\n You listen to folks till they're done!\"{01}\"Now then...\n Where was I?\n Oh, right, right, my son.\""
  },
  {
   "id": 48,
   "ja": "「でね、そのバカ息子なんだけどさ、\n　アンタたちみたいに\n　優秀じゃないからさ……」{01}「将来どうすんのかって\n　心配してたのよ。\n　そしたらね、１年ほど前にさ……」{01}「『自分に何ができるかを\n　見つけるために旅に出るよ！』\n　って、言い出しちゃったのよ！」{01}「最初はアタシも\n　ビックリしたけどさ」{01}「あのバカ息子が\n　珍しくマジメな顔してるからさ」{01}「アタシも覚悟きめて、\n　行ってこいっつったのよ」{01}「まあ、今考えれば、\n　親に迷惑かけてばっかりの\n　バカ息子だったけど……」{01}「ああ、立派になったなあ、\n　なんて思ったもんさ」{01}「でも、いなくなると\n　やっぱり寂しいもんだよねぇ……」{01}「……ああ、ゴメンねぇ。\n　長話しちゃってさ」{01}「アンタたちを見てるとさ、\n　ついつい思い出しちゃうのよ。\n　今頃、どこにいるんだろうねぇ……」",
-  "en": "\"So, that dumb son of mine,\n he's not sharp like\n you kids, see...\"{01}\"I was worried what he'd\n do with his future.\n And then, about a year ago...\"{01}\"'I'm going on a journey to\n find out what I can do!'\n he ups and says!\"{01}\"At first, even I\n was shocked, y'know.\"{01}\"but that dumb son of mine had\n a rare serious look on him.\"{01}\"so I made up my mind\n and told him, go on, then.\"{01}\"Well, thinking back now,\n he was a dumb son who never did\n nothing but trouble his folks...\"{01}\"Ah, he's grown up fine,\n is what I thought.\"{01}\"But once he's gone,\n it sure does get lonely...\"{01}\"...Oh, sorry, dear.\n Going on and on like that.\"{01}\"Watching you kids,\n I just can't help remembering.\n Where could he be right now, I wonder...\""
+  "en": "\"So, that dumb son of mine,\n he's not sharp like\n you kids, see...\"{01}\"I was worried what he'd\n do with his future.\n And then, about a year ago...\"{01}\"'I'm going on a journey to\n find out what I can do!'\n he ups and says!\"{01}\"At first, even I\n was shocked, y'know.\"{01}\"But that dumb son of mine had\n a rare serious look on him.\"{01}\"So I made up my mind\n and told him, go on, then.\"{01}\"Well, thinking back now,\n he was a dumb son who never did\n nothing but trouble his folks...\"{01}\"Ah, he's grown up fine,\n is what I thought.\"{01}\"But once he's gone,\n it sure does get lonely...\"{01}\"...Oh, sorry, dear.\n Going on and on like that.\"{01}\"Watching you kids,\n I just can't help remembering.\n Where could he be right now, I wonder...\""
  },
  {
   "id": 49,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "店のおばさん\n「あーいそがしいったら\n　ありゃしないよ！」",
-  "en": "Cafeteria Lady\n\"Oh, I'm busy as\n anything!\""
+  "en": "Cafeteria Lady\n\"Oh, I'm so busy\n I could scream!\""
  },
  {
   "id": 54,
@@ -292,7 +292,7 @@
  {
   "id": 58,
   "ja": "店のおばさん\n「あんた、アタシがカード好きなのを\n　よく見抜いたねぇ……」",
-  "en": "Cafeteria Lady\n\"You sure saw right through me,\n that I love cards...\""
+  "en": "Cafeteria Lady\n\"You sure figured out\n that I love cards...\""
  },
  {
   "id": 59,
@@ -302,42 +302,42 @@
  {
   "id": 60,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことバラムのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 61,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 62,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 63,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことセントラのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 64,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことドールのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 65,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 66,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 67,
   "ja": "店のおばさん\n「あんた、この地方にはないルールを\n　知っているんだってね。\n　こことエスタのルールをまぜて\n　ゲームをやろうか」",
-  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game, shall we.\""
+  "en": "Cafeteria Lady\n\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game, shall we?\""
  },
  {
   "id": 68,
