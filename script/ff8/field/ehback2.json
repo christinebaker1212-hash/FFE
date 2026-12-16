@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "イデア\n「……ごめんなさい、私の子供たち」{01}「本当の子供のように思って育ててきた\n　あなたたちを私は……」",
-  "en": "Edea\n\"...I'm sorry, my children.\"{01}\"You, whom I raised thinking of you\n as my own children, I...\""
+  "en": "Edea\n\"...I'm sorry, my children.\"{01}\"You, whom I raised as if you were\n my very own children, I...\""
  },
  {
   "id": 3,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "キスティス\n「{03:30}、もっとお話を聞きましょう」",
-  "en": "Quistis\n\"{03:30}, let's hear more of what she says.\""
+  "en": "Quistis\n\"{03:30}, let's hear more from her.\""
  },
  {
   "id": 28,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "{03:30}\n「ママ先生との戦いに参加しました。\n　戦いが終わって、気づいたら……」",
-  "en": "{03:30}\n\"She joined the battle against you.\n When the battle ended, we noticed...\""
+  "en": "{03:30}\n\"She joined the battle against you.\n When the battle ended, we found that...\""
  },
  {
   "id": 36,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{03:30}\n「わかってます……でも」",
-  "en": "{03:30}\n\"I know... but.\""
+  "en": "{03:30}\n\"I know... but...\""
  },
  {
   "id": 44,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "「ジカンアッシュク？」",
-  "en": "\"Time compwession?\""
+  "en": "\"Timecompression?\""
  },
  {
   "id": 57,

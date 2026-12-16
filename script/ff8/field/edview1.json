@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "（しまった！）{01}（外に出られたら一緒に飯食って\n　昼寝しようって、約束したのに……！）{01}（まぁ……奴にとっては\n　外で自由に動けるほうが、ごちそう……{09:30}か）",
-  "en": "(Dang!){01}(I promised we'd eat grub together and\n take a nap once we got out...!){01}(Well... for him, I guess bein' free\n to move around outside is a feast...{09:30}huh)"
+  "en": "(Dang!){01}(I promised we'd eat grub together and\n take a nap once we got out...!){01}(Well... for him, I guess bein' free\n to move around outside is a treat...{09:30}huh.)"
  },
  {
   "id": 4,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "キロス\n「知ってるも何も……{09:30}彼女をさがしていて……\n　ここに来たようなものだな……」",
-  "en": "Kiros\n\"Know her...{09:30}looking for her\n is more or less why we came here...\""
+  "en": "Kiros\n\"Know her?{09:30} Looking for her\n is more or less why we came here...\""
  },
  {
   "id": 13,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "「そのエルオーネって娘さんを捜しているんですね？\n　だったら、いずれ仲間が必要になる時が来ますよ」{01}「エスタの国……いや、アデル相手に\n　あなたたち３人だけじゃ……つらいと思います」{01}「どうですか、ワタシたちにも協力させてくれませんか？\n　腕は無理ですが、知識と情報なら、いくらでも……」",
-  "en": "\"You're lookin' for this girl Ellone, right?\n Then the time'll come when you need allies.\"{01}\"Against Esta... no, against Adel,\n just the 3 of you... it'll be tough.\"{01}\"What do you say, will you let us help too?\n Not muscle, but knowledge and info, plenty...\""
+  "en": "\"You're lookin' for this girl Ellone, right?\n Then the time'll come when you need allies.\"{01}\"Against Esta... no, against Adel,\n just the three of you... it'll be tough.\"{01}\"What do you say, will you let us help too?\n Not fighting, but knowledge and info, plenty...\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "キロス\n「『ア・デ・ル』……だ」{01}「『いいかげん、１文字しか合わないのは\n　はずかしいからやめろ……』」{01}「と、ウォードが言いたそうにしている視線を\n　痛いほど感じないか、ラグナ君？」",
-  "en": "Kiros\n\"'A-D-E-L'...it is.\"{01}\"'Getting only 1 letter right is getting\n embarrassing, so cut it out...'\"{01}\"Don't you feel Ward's gaze painfully,\n as if he wants to say that, Laguna?\""
+  "en": "Kiros\n\"'A-D-E-L'...it is.\"{01}\"'Getting only one letter right is getting\n embarrassing, so cut it out...'\"{01}\"Don't you feel Ward's painful stare,\n as if he wants to say that, Laguna?\""
  },
  {
   "id": 23,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "（また、やっちまった！{09:30}\n　軽く返事するのは、オレの悪いクセだ……）{01}（でも……今までだって、なんとかなったし\n　……まぁ、なんとかなるか？）",
-  "en": "(Did it again!{09:30}\n Answerin' so lightly's my bad habit...){01}(But... things always worked out before\n ...well, I guess it'll work out?)"
+  "en": "(Did it again!{09:30}\n Sayin' yes so easily is a bad habit of mine...){01}(But... things always worked out before\n ...well, I guess it'll work out?)"
  },
  {
   "id": 27,
   "ja": "「エルオーネって子は……{09:30}\n　よっぽど大事な彼女なのか……？」",
-  "en": "\"This girl Ellone...{09:30}\n she must be a really important girlfriend...?\""
+  "en": "\"This girl Ellone...{09:30}\n she must be one important girlfriend, huh...?\""
  },
  {
   "id": 28,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "ラグナ\n「エルは、ちっちゃくても、立派な『れでぃ～』だ」{01}「『父と娘のような関係』などという\n　やぼったい名称で呼ぶと、彼女は怒るだろ？」{01}「だから『大事な彼女』というのは\n　見栄と言うより、恐怖におののいてって感じだ」",
-  "en": "Laguna\n\"Elle may be tiny, but she's a fine 'lay~dy.'\"{01}\"If I used a clunky name like 'like\n father and daughter', she'd get mad, right?\"{01}\"So 'important girlfriend' ain't so much\n airs as me tremblin' in fear, sorta.\""
+  "en": "Laguna\n\"Elle may be tiny, but she's a fine 'lay~dy.'\"{01}\"If I called it frumpy stuff like 'like\n father and daughter,' she'd get mad, right?\"{01}\"So 'important girlfriend' ain't so much\n airs as me tremblin' in fear, sorta.\""
  },
  {
   "id": 31,
