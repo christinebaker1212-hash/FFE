@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "警備兵\n「スペースポート『ルナゲート』へようこそ」",
-  "en": "Guard\n\"Welcome to the space port 'Luna Gate.'\""
+  "en": "Guard\n\"Welcome to the spaceport, Luna Gate.\""
  },
  {
   "id": 1,
@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "セルフィ\n「あっちって、{06:25}【首都】{06:27}じゃなかったっけ～？」",
-  "en": "Selphie\n\"Isn't that way the {06:25}[Capital]{06:27}~?\""
+  "en": "Selphie\n\"Wasn't the {06:25}[Capital]{06:27} over that way~?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「あの方向って{06:25}【首都】{06:27}じゃなかったかしら？」",
-  "en": "Quistis\n\"Wasn't that direction the {06:25}[Capital]{06:27}?\""
+  "en": "Quistis\n\"Isn't the {06:25}[Capital]{06:27} in that direction?\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「あそこってさ～、{06:25}【首都】{06:27}じゃないのか？」",
-  "en": "Irvine\n\"Isn't that over there~ the {06:25}[Capital]{06:27}?\""
+  "en": "Irvine\n\"Hey~, isn't that the {06:25}[Capital]{06:27} over there?\""
  },
  {
   "id": 8,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "ゼル\n「じゃあ、もう１人ついてきてくれ！\n　残りの一人はここで待機しててくれ！」",
-  "en": "Zell\n\"Then 1 more come with me!\n The other one wait here on standby!\""
+  "en": "Zell\n\"Then 1 more of you, come with me!\n The other one, wait here on standby!\""
  },
  {
   "id": 13,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "警備兵\n「ん？　ああ。\n　早く行って来いよ」",
-  "en": "Guard\n\"Hm? Ah.\n Hurry up and go.\""
+  "en": "Guard\n\"Hm? Oh, sure.\n Hurry up and go.\""
  },
  {
   "id": 18,

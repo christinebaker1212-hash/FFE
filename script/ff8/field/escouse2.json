@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ルナゲート職員\n「空港の出入口は一方通行です。\n　出口は緑のランプがついている方です」",
-  "en": "Luna Gate Staff\n\"The port entrance and exit are one-way.\n The exit is the one with the green lamp lit.\""
+  "en": "Luna Gate Staff\n\"The port's doors are one-way only.\n The exit is the one with the green lamp on.\""
  },
  {
   "id": 1,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "クイーン\n「ここ宇宙エリアで採用されている\n　ルールは以下のものです",
-  "en": "Queen\n\"The rules adopted\n here in the Space area are as follows"
+  "en": "Queen\n\"The rules adopted\n here in the Space area are as follows:"
  },
  {
   "id": 45,

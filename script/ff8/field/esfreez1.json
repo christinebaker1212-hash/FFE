@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「……よろしくたのむ」",
-  "en": "{03:30}\n\"...Please take care of us.\""
+  "en": "{03:30}\n\"...We're in your hands.\""
  },
  {
   "id": 12,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "アーヴァイン\n「こりゃ～決まりだな、{03:30}」",
-  "en": "Irvine\n\"Looks like that settles it~, {03:30}\""
+  "en": "Irvine\n\"That settles it~, {03:30}.\""
  },
  {
   "id": 25,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "ルナゲート職員\n「このメンバーでいいのか？」\n　（……ああ）\n　（……考え直すか）",
-  "en": "Luna Gate Staff\n\"Are these the members?\"\n  (...Yeah)\n  (...Let me reconsider)"
+  "en": "Luna Gate Staff\n\"This team all right with you?\"\n  (...Yeah)\n  (...Let me reconsider)"
  },
  {
   "id": 33,

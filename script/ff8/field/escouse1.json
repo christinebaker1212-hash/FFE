@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "ルナゲート職員\n「空港の出入口は一方通行です。\n　出口は緑のランプがついている方です」",
-  "en": "Luna Gate Staff\n\"The port entrance and exit are one-way.\n The exit is the one with the green lamp lit.\""
+  "en": "Luna Gate Staff\n\"The port's doors are one-way only.\n The exit is the one with the green lamp on.\""
  },
  {
   "id": 2,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ゼル\n「{03:30}たち、うまくいくといいな」",
-  "en": "Zell\n\"Hope it goes well for {03:30} and them.\""
+  "en": "Zell\n\"Hope it works out for {03:30} and all.\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "セルフィ\n「あ～、どこいくんだよ～」",
-  "en": "Selphie\n\"Ah~, where're you going~\""
+  "en": "Selphie\n\"Ah~, where're you going~?\""
  },
  {
   "id": 12,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "クイーン\n「ここ　宇宙エリアで採用されている\n　ルールは以下のものです",
-  "en": "Queen\n\"The rules adopted\n here  in the Space area are as follows"
+  "en": "Queen\n\"The rules adopted\n here in the Space area are as follows:"
  },
  {
   "id": 49,

@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "キスティス\n「遅かったわね、{03:30}」",
-  "en": "Quistis\n\"You're late, {03:30}\""
+  "en": "Quistis\n\"You're late, {03:30}.\""
  },
  {
   "id": 1,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "魔女イデア\n「さあ、行きましょう{03:30}」",
-  "en": "Witch Edea\n\"Come, let's go, {03:30}\""
+  "en": "Witch Edea\n\"Come, let's go, {03:30}.\""
  },
  {
   "id": 7,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "{03:30}\n「覚えてるけど……会ってどうする？」",
-  "en": "{03:30}\n\"I remember, but... what'll seeing him do?\""
+  "en": "{03:30}\n\"I remember, but... what good will that do?\""
  },
  {
   "id": 13,
@@ -77,17 +77,17 @@
  {
   "id": 15,
   "ja": "ゼル\n「魔女に関しては、あの博士が一番ってな……」",
-  "en": "Zell\n\"For Witches, that doctor's the top guy...\""
+  "en": "Zell\n\"On Witches, that doc's the top guy...\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「……わかった。\n　それで、その博士と会ってどうする？」",
-  "en": "{03:30}\n\"...Got it.\n So, what'll seeing this doctor do?\""
+  "en": "{03:30}\n\"...Got it.\n So, what good will seeing this doctor do?\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「……会ってどうする？」",
-  "en": "{03:30}\n\"...What'll seeing him do?\""
+  "en": "{03:30}\n\"...What good will seeing him do?\""
  },
  {
   "id": 18,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "セルフィ\n「ひそひそ……\n　（{03:34}の寝顔かわいいよね）」",
-  "en": "Selphie\n\"Psst...\n ({03:34}'s sleeping face is cute, huh)\""
+  "en": "Selphie\n\"Psst...\n ({03:34} looks so cute asleep, huh?)\""
  },
  {
   "id": 25,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "セルフィ\n「北にも南にも何もなかったから\n　次は{06:25}【東の方角】{06:27}だ～！」",
-  "en": "Selphie\n\"There was nothing north or south,\n so next is {06:25}[the east]{06:27}~!\""
+  "en": "Selphie\n\"There was nothing north or south,\n so next we try {06:25}[the east]{06:27}~!\""
  },
  {
   "id": 30,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "「このエリアにはないルールを\n　知っているみたいだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやらんかね」",
-  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the F.H. rules\n with ours for a game.\""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about mixin' in the F.H. rules\n with ours for a game?\""
  },
  {
   "id": 44,
