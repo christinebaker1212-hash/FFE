@@ -3,6 +3,7 @@
   python3 tools/bps.py make SOURCE TARGET OUT.bps
   python3 tools/bps.py apply SOURCE PATCH.bps OUT
   python3 tools/bps.py make-linear SOURCE TARGET OUT.bps     (large images, streaming)
+  python3 tools/bps.py make-sectors SOURCE TARGET OUT.bps    (CD images, sector by sector)
   python3 tools/bps.py apply-files SOURCE PATCH.bps OUT      (large images)
 
 The encoder copies from the source wherever it can (SourceRead at the same offset,
@@ -139,6 +140,67 @@ def make_linear(src_path, tgt_path, out_path, chunk=1 << 20):
     emit(scrc.to_bytes(4, 'little')); emit(tcrc.to_bytes(4, 'little'))
     out.write(pcrc.to_bytes(4, 'little')); out.close()
 
+def make_sectors(src_path, tgt_path, out_path, moves=None, size=2352):
+    """Streaming encoder for CD images, sector by sector.  Each target sector is coded against
+    the source sector at the same offset, or against the one `moves` names (target sector ->
+    source sector, for files the build relocated): equal stretches become SourceRead or
+    SourceCopy, the rest TargetRead.  Memory stays small (the images are memory-mapped)."""
+    import mmap, os
+    moves = moves or {}
+    ss, ts = os.path.getsize(src_path), os.path.getsize(tgt_path)
+    fs, ft = open(src_path, 'rb'), open(tgt_path, 'rb')
+    S = mmap.mmap(fs.fileno(), 0, access=mmap.ACCESS_READ)
+    T = mmap.mmap(ft.fileno(), 0, access=mmap.ACCESS_READ)
+    out = open(out_path, 'wb'); hdr = bytearray(b'BPS1') + _num(ss) + _num(ts) + _num(0)
+    pcrc = zlib.crc32(hdr); out.write(hdr)
+    buf = bytearray()
+    def emit(b):
+        buf.extend(b)
+        if len(buf) > 1 << 20: put()
+    def put():
+        nonlocal pcrc
+        pcrc = zlib.crc32(buf, pcrc); out.write(buf); buf.clear()
+    kind = None; run = 0; lit = bytearray(); cat = 0; src_rel = 0
+    def flush():
+        nonlocal kind, run, lit, src_rel
+        if kind == 0 and run: emit(_num(((run - 1) << 2) | 0))
+        elif kind == 1 and lit: emit(_num(((len(lit) - 1) << 2) | 1) + bytes(lit))
+        elif kind == 2 and run:
+            d = cat - src_rel; emit(_num(((run - 1) << 2) | 2) + _num((abs(d) << 1) | (d < 0)))
+            src_rel = cat + run
+        kind = None; run = 0; lit = bytearray()
+    def copy(k, at, n):
+        nonlocal kind, run, cat
+        if kind == k and (k == 0 or cat + run == at): run += n; return
+        flush(); kind = k; run = n; cat = at
+    def literal(b):
+        nonlocal kind
+        if kind != 1: flush(); kind = 1
+        lit.extend(b)
+    pos = 0
+    while pos < ts:
+        n = min(size, ts - pos); b = T[pos:pos + n]
+        r = moves.get(pos // size, pos // size) * size
+        k = 0 if r == pos else 2
+        a = S[r:r + n] if r + n <= ss else b''
+        if a == b: copy(k, r, n)
+        elif not a: literal(b)
+        else:
+            i = 0
+            while i < n:
+                j = i
+                if a[i] == b[i]:
+                    while j < n and a[j] == b[j]: j += 1
+                    if j - i >= 8: copy(k, r + i, j - i); i = j; continue
+                else:
+                    while j < n and a[j] != b[j]: j += 1
+                literal(b[i:j]); i = j
+        pos += n
+    flush()
+    emit((zlib.crc32(S) & 0xFFFFFFFF).to_bytes(4, 'little'))
+    emit((zlib.crc32(T) & 0xFFFFFFFF).to_bytes(4, 'little'))
+    put(); out.write(pcrc.to_bytes(4, 'little')); out.close()
+
 def apply_files(src_path, patch_path, out_path):
     """apply() for large images: source is read on demand."""
     p = open(patch_path, 'rb').read()
@@ -168,7 +230,9 @@ def apply_files(src_path, patch_path, out_path):
     out.close()
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'make-linear':
+    if sys.argv[1] == 'make-sectors':
+        make_sectors(sys.argv[2], sys.argv[3], sys.argv[4]); print(sys.argv[4])
+    elif sys.argv[1] == 'make-linear':
         make_linear(sys.argv[2], sys.argv[3], sys.argv[4]); print(sys.argv[4])
     elif sys.argv[1] == 'apply-files':
         apply_files(sys.argv[2], sys.argv[3], sys.argv[4]); print('wrote', sys.argv[4])

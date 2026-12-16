@@ -107,12 +107,15 @@ class Builder:
         avail = self.alloc()
         self.end = self.total
         self.writes = []
+        self.moves = {}          # appended sector -> the sector it was moved from (for the patch)
         def place(entry, data):
             l, s = entry
             need = (len(data) + 2047) // 2048
             have = max(avail.get(l, 0), (s + 2047) // 2048)
             if need <= have: lba = l
-            else: lba = self.end; self.end += need
+            else:
+                lba = self.end; self.end += need
+                for k in range(min(need, (s + 2047) // 2048)): self.moves[lba + k] = l + k
             self.writes.append((lba, data))
             entry[0], entry[1] = lba, len(data)
         done = set()
@@ -158,7 +161,7 @@ class Builder:
         if patch:
             sys.path.insert(0, os.path.join(HERE, '..'))
             import bps
-            bps.make_linear(self.src, out, patch)
+            bps.make_sectors(self.src, out, patch, self.moves)
 
     def grow_iso(self, f, write):
         D = self.D
