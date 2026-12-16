@@ -2,72 +2,72 @@
  {
   "id": 0,
   "ja": "窓の外を見る\nやめておく",
-  "en": ""
+  "en": "Look out the window\nLeave it"
  },
  {
   "id": 1,
   "ja": "「マドのおそと見たいの？\n　ちょこのマドから……{09:50}\n　うぐぐぐ……どうぞ～」",
-  "en": ""
+  "en": "\"Wanna wook out da window?\n Fwom dis window...{09:50}\n nnngh... hewe you go~\""
  },
  {
   "id": 2,
   "ja": "「けんがくりょ～\n　１０ギルいただきましゅ」",
-  "en": ""
+  "en": "\"Viewing fee~\n 10 Gil, pweathe\""
  },
  {
   "id": 3,
   "ja": "「こら～！\n　また、そんなことしてる！！」",
-  "en": ""
+  "en": "\"Hey~!\n You're doing that again!!\""
  },
  {
   "id": 4,
   "ja": "「人からお金をせしめるなって\n　何回いえば……！！」",
-  "en": ""
+  "en": "\"How many times have I told you\n not to swindle money outta people...!!\""
  },
  {
   "id": 5,
   "ja": "「うわぁ～～ん……{09:60}\n　まえの１０００ギルより\n　いっぱい、いっぱいへらちたのに～～」",
-  "en": ""
+  "en": "\"Waaaah...{09:60}\n but I made it wots, wots wower\n dan da 1000 Gil befowe~~\""
  },
  {
   "id": 6,
   "ja": "「金額の問題じゃないんだよ！\n　人から物をとる子に育てた覚えはないよ！」",
-  "en": ""
+  "en": "\"It's not about the amount!\n I didn't raise you to take from people!\""
  },
  {
   "id": 7,
   "ja": "「けんがくりょ～……{09:60}\n　もう、いりまちぇん」",
-  "en": ""
+  "en": "\"Viewing fee~...{09:60}\n don't need it no mowe\""
  },
  {
   "id": 8,
   "ja": "「うちのネコじゃないのに\n　いつもボクらのベットでねてるんだ～」{01}「しっつれ～しちゃうよね～{09:50}\n　ごはんもいっぱい食べるんだよ～」{01}「だから、兄ちゃんが、けんがくりょ～\n　ほしいの……ちかたないよ～」",
-  "en": ""
+  "en": "\"It's not even our cat,\n but it always sweeps in our bed~\"{01}\"How wude~{09:50}\n it eats a whole wot, too~\"{01}\"So big bwudda wants a viewing fee~...\n can't be hewped~\""
  },
  {
   "id": 9,
   "ja": "「わるいヤツらがちたとき\n　おそとにずっとかくれてたの」",
-  "en": ""
+  "en": "\"When da bad guys came,\n I hid outside da whole time\""
  },
  {
   "id": 10,
   "ja": "「みつからないか、ドキドキちた～。\n　こわかったよ～」",
-  "en": ""
+  "en": "\"I was so nervous dey'd find me~.\n It was scawy~\""
  },
  {
   "id": 11,
   "ja": "「ネコ育つとボクらのごはん\n　へっていくのら……」{01}「でも……ネコはちらずに\n　ガツガツたべちゃうのら……{09:50}かなちぃ」",
-  "en": ""
+  "en": "\"When da cat gwows, our food\n gets wess and wess...\"{01}\"But... da cat doesn't know\n and just gobbles it up...{09:50} so sad\""
  },
  {
   "id": 12,
   "ja": "「あのネコ……だんだん\n　大きくなってく気がするけど\n　気のせいかな……？」",
-  "en": ""
+  "en": "\"That cat... I feel like\n it's getting bigger and bigger,\n or is it just me...?\""
  },
  {
   "id": 13,
   "ja": "セルフィ\n「疲れたね～」",
-  "en": ""
+  "en": "Selphie\n\"I'm tired~\""
  },
  {
   "id": 14,
@@ -77,112 +77,112 @@
  {
   "id": 15,
   "ja": "{03:34}\n「あいつ……大丈夫かな」",
-  "en": ""
+  "en": "{03:34}\n\"I wonder... if he's okay\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「{0E:24}に派遣されたのが\n　{03:30}たち３人だけだと聞いて\n　怒ってたわ」",
-  "en": ""
+  "en": "Quistis\n\"He was angry when he heard\n only the three of you, {03:30},\n were sent to {0E:24}\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「{0E:20}全軍と戦うことに\n　なるかもしれないんだぞ！」",
-  "en": ""
+  "en": "Quistis\n\"You might end up fighting\n the whole {0E:20} army!\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「それなのに派遣されたのは\n　新人ＳｅｅＤ３人だけかよ！」{01}「くそっ！\n　俺が{0E:24}へ行ってやる！」",
-  "en": ""
+  "en": "Quistis\n\"And they only sent\n 3 rookie SeeDs!?\"{01}\"Damn it!\n I'll go to {0E:24} myself!\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「まさか本気だとは\n　思わなかった」",
-  "en": ""
+  "en": "Quistis\n\"I never thought\n he meant it\""
  },
  {
   "id": 20,
   "ja": "（あいつはいつでも本気だろ？\n　それくらいわかれよな）",
-  "en": ""
+  "en": "(He always means it, doesn't he?\n You should know that much)"
  },
  {
   "id": 21,
   "ja": "キスティス\n「サイファー、どうなるのかしら」",
-  "en": ""
+  "en": "Quistis\n\"I wonder what'll happen to Seifer\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「もう殺されている可能性もあるな」",
-  "en": ""
+  "en": "{03:30}\n\"There's a chance he's already been killed\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「そんなにあっさり言わないでよ。\n　なんか、あいつ……かわいそ」",
-  "en": ""
+  "en": "{03:34}\n\"Don't say it so casually.\n I feel kinda... sorry for him\""
  },
  {
   "id": 24,
   "ja": "（かわいそう？{09:60}\n　サイファー、怒り出すな）",
-  "en": ""
+  "en": "(Sorry for him?{09:60}\n Seifer would be furious)"
  },
  {
   "id": 25,
   "ja": "{03:34}\n「何がおかしいのよ！{09:60}\n　ひどい人ね！」",
-  "en": ""
+  "en": "{03:34}\n\"What's so funny!{09:60}\n You're awful!\""
  },
  {
   "id": 26,
   "ja": "セルフィ\n「ね、どうしてサイファーは\n　死んでるかもって思うの？」",
-  "en": ""
+  "en": "Selphie\n\"Hey, why do you think\n Seifer might be dead?\""
  },
  {
   "id": 27,
   "ja": "（それは……）",
-  "en": ""
+  "en": "(Because...)"
  },
  {
   "id": 28,
   "ja": "{03:30}\n「{0E:20}大統領と魔女は手を組んだ。\n　その大統領をサイファーは襲った」{01}「魔女にとってもサイファーは敵だ。\n　だからサイファーがあの後\n　始末されたとしても不思議じゃない」",
-  "en": ""
+  "en": "{03:30}\n\"The {0E:20} President and the Witch joined hands.\n And Seifer attacked that President\"{01}\"To the Witch, Seifer is an enemy too.\n So it wouldn't be strange if Seifer\n was disposed of after that\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「そうだとしても！」",
-  "en": ""
+  "en": "{03:34}\n\"Even so!\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「生きてて欲しいって思うよ」",
-  "en": ""
+  "en": "{03:34}\n\"I want him to be alive\""
  },
  {
   "id": 31,
   "ja": "（思えばいいさ）",
-  "en": ""
+  "en": "(Want all you like)"
  },
  {
   "id": 32,
   "ja": "（……現実はそれほど優しくないんだ。\n　思い通りになんかならないよな？\n　だから……）",
-  "en": ""
+  "en": "(...Reality isn't that kind.\n Things never go the way you want, right?\n So...)"
  },
  {
   "id": 33,
   "ja": "{03:30}\n「期待しなければどんなことでも\n　受け入れられる……傷が浅くてすむ」",
-  "en": ""
+  "en": "{03:30}\n\"If you don't expect anything, you can\n accept whatever happens... it hurts less\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「まあ、あんたが何を望んでも\n　俺には関係ないけどな」",
-  "en": ""
+  "en": "{03:30}\n\"Well, whatever you want,\n it's got nothing to do with me\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「……やさしくない」",
-  "en": ""
+  "en": "{03:34}\n\"...You're not nice\""
  },
  {
   "id": 36,
   "ja": "{03:34}\n「やさしくない！！」",
-  "en": ""
+  "en": "{03:34}\n\"You're not nice!!\""
  },
  {
   "id": 37,
@@ -197,17 +197,17 @@
  {
   "id": 39,
   "ja": "「{0E:20}兵たちの引き上げだよ。\n　常駐部隊以外は撤収したそうだ」",
-  "en": ""
+  "en": "\"The {0E:20} soldiers are pulling out.\n Word is all but the garrison have left\""
  },
  {
   "id": 40,
   "ja": "「街を出るなら今がチャンス！」",
-  "en": ""
+  "en": "\"If you're leaving town, now's your chance!\""
  },
  {
   "id": 41,
   "ja": "「もう少ししたら常駐部隊の\n　ねちっこ～いレジスタンス狩りが\n　始まるかもしんないからね！」",
-  "en": ""
+  "en": "\"In a little while the garrison\n might start a re~al nasty\n resistance hunt!\""
  },
  {
   "id": 42,
