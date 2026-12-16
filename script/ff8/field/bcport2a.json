@@ -2,116 +2,116 @@
  {
   "id": 0,
   "ja": "ガルバディア兵\n「なんて退屈な街なんだ。\n　飲み屋ひとつもない！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"What a boring town.\n Not even one bar!\""
  },
  {
   "id": 1,
   "ja": "「街の女の子に声かけたら\n　{06:23}司令官{06:27}に睨まれちまった」",
-  "en": ""
+  "en": "\"I chatted up a girl in town\n and got glared at by the {06:23}Commandant{06:27}\""
  },
  {
   "id": 2,
   "ja": "「{06:23}司令官{06:27}が女だとやりにくいなぁ」",
-  "en": ""
+  "en": "\"It's tough when the {06:23}Commandant{06:27}'s a woman\""
  },
  {
   "id": 3,
   "ja": "「女？\n　風神のことか……？」",
-  "en": ""
+  "en": "\"A woman?\n You mean Fujin...?\""
  },
  {
   "id": 4,
   "ja": "ガルバディア兵\n「エルオーネ探しに\n　その犬を使えって言われてるんだ」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"We were told to use this dog\n to search for Ellone\""
  },
  {
   "id": 5,
   "ja": "「しかし、追うべきエルオーネの匂いが\n　わからないのだから、まったく\n　どうしようもないのだな、これが」",
-  "en": ""
+  "en": "\"But since we don't know Ellone's scent\n to track, there's just nothing\n we can do, see\""
  },
  {
   "id": 6,
   "ja": "ガルバディア兵\n「エルオーネがこの港に降りた\n　証拠を探せと言われてもなぁ」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"They tell me to find proof that Ellone\n landed at this harbor, but...\""
  },
  {
   "id": 7,
   "ja": "「オレの影が水面に映るくらいで……\n　……あっ！！！」",
-  "en": ""
+  "en": "\"All I see is my shadow on the water...\n ...Ah!!!\""
  },
  {
   "id": 8,
   "ja": "「……１ギル落としちゃった……」",
-  "en": ""
+  "en": "\"...I dropped 1 Gil...\""
  },
  {
   "id": 9,
   "ja": "ガルバディア兵\n「……あーあ。\n　オレのなけなしのおこづかいが……」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"...Aww.\n My meager allowance...\""
  },
  {
   "id": 10,
   "ja": "ガルバディア兵\n「ああ、{06:22}指揮官{06:27}どのなら\n　さっきまでここで釣りをしてたぜ」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Ah, the {06:22}Commander{06:27}?\n He was fishing here till a bit ago\""
  },
  {
   "id": 11,
   "ja": "「数匹、釣りあげて\n　おおはしゃぎだったな」",
-  "en": ""
+  "en": "\"He reeled in a few\n and was whooping it up\""
  },
  {
   "id": 12,
   "ja": "「さっそく食うって言ってたぜ」",
-  "en": ""
+  "en": "\"Said he'd eat 'em right away\""
  },
  {
   "id": 13,
   "ja": "ガルバディア兵\n「なんだ、おどかすなよ！\n　上司かと思ったぜ」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Hey, don't scare me like that!\n I thought you were my superior\""
  },
  {
   "id": 14,
   "ja": "ガルバディア兵\n「オレ、こうやって座り込んで\n　一日中、物探しを続けています」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"I sit here like this\n and keep searching all day\""
  },
  {
   "id": 15,
   "ja": "「エルオーネの持ち物……\n　犬にかがせる『におい』……」",
-  "en": ""
+  "en": "\"Ellone's belongings...\n a 'scent' for the dog to sniff...\""
  },
  {
   "id": 16,
   "ja": "ガルバディア兵\n「あのさぁ、気配消して近づくのは\n　止めてくれる？\n　上司かと思ったじゃないか」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Listen, could you stop sneaking\n up on me like that?\n I thought you were my superior\""
  },
  {
   "id": 17,
   "ja": "「そういえば、気配消せるって……\n　君、なかなかすごい特技持っているね」",
-  "en": ""
+  "en": "\"Come to think of it, sneaking up like that...\n you've got quite the special skill\""
  },
  {
   "id": 18,
   "ja": "ガルバディア兵\n「こら、おまえたち！　探索犬に\n　なにかの『におい』をかがせたな！」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Hey, you lot! You let the search dog\n sniff some kind of 'smell'!\""
  },
  {
   "id": 19,
   "ja": "ガルバディア兵\n「もうそろそろ、オレたちの交替の時間だ。\n　この犬も、今日の仕事は終わり」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"It's almost time for our shift change.\n This dog's done working for today too\""
  },
  {
   "id": 20,
   "ja": "「オレたち、今日も頑張った。\n　この犬にも腹いっぱい食わせてやらなきゃ」",
-  "en": ""
+  "en": "\"We did our best again today.\n Gotta give this dog a good bellyful\""
  },
  {
   "id": 21,
   "ja": "ガルバディア兵\n「ふぅ～。　人さがしって、\n　思った以上に大変なんだなぁ」",
-  "en": ""
+  "en": "Galbadian Soldier\n\"Phew~. Searching for people\n is harder than I thought\""
  },
  {
   "id": 22,
   "ja": "「君も困ってるの？\n　そんなときは、ホテルに戻ってみるといいよ。\n　{06:22}指揮官{06:27}どの、もしかして、帰っているかもね」",
-  "en": ""
+  "en": "\"You stuck too?\n At times like that, try going back to the hotel.\n Maybe the {06:22}Commander{06:27}'s gone back\""
  }
 ]

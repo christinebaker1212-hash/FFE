@@ -2,117 +2,117 @@
  {
   "id": 0,
   "ja": "駅員\n「ダイヤは、通常通りに\n　運行してるのですが……」{01}「どうも、{0E:20}からの\n　観光客が少ないんですよね」{01}「私の経験から言うと\n　こういう状況は……」",
-  "en": ""
+  "en": "Station Attendant\n\"The trains are running\n on their regular schedule, but...\"{01}\"For some reason, there are few\n tourists from {0E:20}\"{01}\"Speaking from my experience,\n a situation like this...\""
  },
  {
   "id": 1,
   "ja": "駅員\n「……何事もなければいいのですが」",
-  "en": ""
+  "en": "Station Attendant\n\"...I hope nothing happens\""
  },
  {
   "id": 2,
   "ja": "駅員\n「私が見送ったＳｅｅＤさんたちは\n　みんな無事に帰ってきました」{01}「だから心配いりません。\n　お気をつけて……」",
-  "en": ""
+  "en": "Station Attendant\n\"The SeeD folks I've seen off\n have all come back safely\"{01}\"So don't you worry.\n Take care...\""
  },
  {
   "id": 3,
   "ja": "店員\n「長旅を前に、忘れ物はないですか？\n　お土産も扱ってますよ！」",
-  "en": ""
+  "en": "Clerk\n\"Not forgetting anything before your long trip?\n We carry souvenirs too!\""
  },
  {
   "id": 4,
   "ja": "「ねえ、あなた\n　いい体つきしているわね？」",
-  "en": ""
+  "en": "\"Hey, you there,\n you've got a nice build, huh?\""
  },
  {
   "id": 5,
   "ja": "「私、写真撮ったりしてるんだけど\n　照明係なんて、やる気ない？」\nそんな気はない\nなんのために？",
-  "en": ""
+  "en": "\"I take photos and such,\n how'd you like to be my lighting guy?\"\nNot interested\nWhat for?"
  },
  {
   "id": 6,
   "ja": "「{0E:20}で大きなパレードがあるから\n　私も行こうと思っているの」",
-  "en": ""
+  "en": "\"There's a big parade in {0E:20},\n so I'm thinking of going too\""
  },
  {
   "id": 7,
   "ja": "「良い写真を撮って\n　雑誌社に高く売りつけましょうよ」",
-  "en": ""
+  "en": "\"Let's take some good pictures\n and sell 'em to a magazine for a lot\""
  },
  {
   "id": 8,
   "ja": "「あ、そう。\n　無理にとは言わないわ」",
-  "en": ""
+  "en": "\"Oh, OK.\n I won't force you\""
  },
  {
   "id": 9,
   "ja": "「なに？\n　まだ、なにか用があるわけ？」",
-  "en": ""
+  "en": "\"What?\n You still want something?\""
  },
  {
   "id": 10,
   "ja": "「参ったな。\n　仕事の関係で、しばらくは\n　{0E:22}と{0E:24}を行ったり来たりだ」",
-  "en": ""
+  "en": "\"What a pain.\n For work, I'll be going back and forth\n between {0E:22} and {0E:24} for a while\""
  },
  {
   "id": 11,
   "ja": "「{0E:24}ってとこは\n　でかいテレビが、街の中にあったり\n　ここよりはずっと栄えてるんだがな」",
-  "en": ""
+  "en": "\"{0E:24}'s got a giant TV\n right in the middle of town and all,\n it's way more prosperous than here\""
  },
  {
   "id": 12,
   "ja": "「ここよりも、ずっと空気が悪くて\n　いやになるよ」",
-  "en": ""
+  "en": "\"But the air's way worse than here,\n it gets to me\""
  },
  {
   "id": 13,
   "ja": "「オレが{0E:20}大統領だったら\n　{0E:23}なんかより\n　ここ{0E:22}を占領するね」",
-  "en": ""
+  "en": "\"If I were the {0E:20} President,\n instead of {0E:23}, I'd occupy\n {0E:22} here\""
  },
  {
   "id": 14,
   "ja": "駅員\n「だから言ったでしょう！\n　ずっと前から{0E:20}が怪しいって」",
-  "en": ""
+  "en": "Station Attendant\n\"See, what did I tell you!\n I've said {0E:20} was suspicious for ages\""
  },
  {
   "id": 15,
   "ja": "「この道、３０年のベテランの私に\n　間違いはないのです」",
-  "en": ""
+  "en": "\"I'm a veteran, 30 years in this line,\n I'm never wrong\""
  },
  {
   "id": 16,
   "ja": "駅員\n「{06:22}指揮官{06:27}の昼寝場所に\n　気づかなかったのは\n　ちょっとした間違いでしたけどね」",
-  "en": ""
+  "en": "Station Attendant\n\"Not noticing where the {06:22}Commander{06:27}\n took his naps\n was a slight mistake, though\""
  },
  {
   "id": 17,
   "ja": "「本当に{0E:20}に占領されるとは\n　まったく驚いたね！」",
-  "en": ""
+  "en": "\"To think we'd really be occupied by {0E:20}!\n I'm downright amazed!\""
  },
  {
   "id": 18,
   "ja": "「{0E:20}の奴らの目も、あながち\n　ふしあなじゃなかったってわけか」",
-  "en": ""
+  "en": "\"So those {0E:20} folks' eyes\n weren't totally blind after all, huh\""
  },
  {
   "id": 19,
   "ja": "「しかし、{0E:22}を占領するとは\n　ノンビリした奴らだな……」",
-  "en": ""
+  "en": "\"But occupying {0E:22}...\n they sure are a laid-back bunch...\""
  },
  {
   "id": 20,
   "ja": "駅員\n「{0E:24}行きの列車が来ております」",
-  "en": ""
+  "en": "Station Attendant\n\"The train for {0E:24} has arrived\""
  },
  {
   "id": 21,
   "ja": "「列車をご利用になる方は\n　切符を購入してください」\n３０００ギル\nやめておく",
-  "en": ""
+  "en": "\"Those using the train,\n please purchase a ticket\"\n3000 Gil\nNever mind"
  },
  {
   "id": 22,
   "ja": "「急いで、ホームへ行って下さい。\n　{0E:24}行きの列車です」",
-  "en": ""
+  "en": "\"Please hurry to the platform.\n It's the train for {0E:24}\""
  },
  {
   "id": 23,
@@ -122,22 +122,22 @@
  {
   "id": 24,
   "ja": "「エスタって伝説の国のこと\n　ガルバディア兵がうわさしてたの\n　聞いちゃったんだけど……」",
-  "en": ""
+  "en": "\"About Esta, that legendary nation,\n I overheard Galbadian soldiers\n gossiping...\""
  },
  {
   "id": 25,
   "ja": "「すごく科学力の進んだ国でね、\n　誰も、どこにあるかわからないんだって。\n　どんな人たちが暮らしてるんだろうね？」",
-  "en": ""
+  "en": "\"It's a country with really advanced science,\n and nobody knows where it is.\n What kind of people live there, I wonder?\""
  },
  {
   "id": 26,
   "ja": "駅員\n「ホームへ行っても、\n　電車は来てませんよ」",
-  "en": ""
+  "en": "Station Attendant\n\"Even if you go to the platform,\n there's no train in\""
  },
  {
   "id": 27,
   "ja": "「ところで、カードでもしません？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"By the way, how about some cards?\"\nYes\nNo"
  },
  {
   "id": 28,
@@ -147,42 +147,42 @@
  {
   "id": 29,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 30,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 31,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 32,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 33,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 34,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 35,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 36,
   "ja": "「君は、この地方にはないルールを\n　知っているそうですね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this region.\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 37,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "「わたしと勝負するのですか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"You will play against me?\"\nYes\nNo"
  },
  {
   "id": 74,
@@ -417,206 +417,206 @@
  {
   "id": 83,
   "ja": "クイーン\n「わたしはカードクイーン。\n　カードゲームのルールの乱れを\n　監視するために世界を旅してます」",
-  "en": ""
+  "en": "Queen\n\"I am the Card Queen.\n I travel the world watching over\n the disorder in card game rules\""
  },
  {
   "id": 84,
   "ja": "クイーン\n「何か用でしょうか？」\n（ここのエリアのルールの話）\n（世界のトレードルールの流行の話）\n（ルールの伝わりかたの話）",
-  "en": ""
+  "en": "Queen\n\"Is there something you need?\"\n(About this area's rules)\n(About trade rule trends in the world)\n(About how rules spread)"
  },
  {
   "id": 85,
   "ja": "クイーン\n「カードゲーム自体のルールは\n　各エリアによって違います」{01}「あなたがエリアからエリアへ\n　わたり歩くことによってルールが\n　伝達されていきます」{01}「トレードのルールはカードゲームが\n　一番盛んなエリアを中心に\n　どんどんまわりに伝わっていきます」{01}「カードが盛んなエリアもあなたの\n　行動によって移りかわっていきます」{01}「また、わたしがいるエリアは\n　わたしの影響でトレードルールが\n　変化することもあります」",
-  "en": ""
+  "en": "Queen\n\"The rules of the card game itself\n differ from area to area\"{01}\"As you travel from area to area,\n the rules are\n passed along\"{01}\"Trade rules spread outward, bit by bit,\n from the area where the card game\n is most popular\"{01}\"Which area cards are popular in\n also shifts with your actions\"{01}\"Also, in the area where I am,\n the trade rule may change\n due to my influence\""
  },
  {
   "id": 86,
   "ja": "クイーン\n「ここバラムで採用されている\n　ルールは以下のものです」",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in Balamb are as follows\""
  },
  {
   "id": 87,
   "ja": "『オープン』",
-  "en": ""
+  "en": "\"Open\""
  },
  {
   "id": 88,
   "ja": "『セイム』",
-  "en": ""
+  "en": "\"Same\""
  },
  {
   "id": 89,
   "ja": "『プラス』",
-  "en": ""
+  "en": "\"Plus\""
  },
  {
   "id": 90,
   "ja": "『ランダムハンド』",
-  "en": ""
+  "en": "\"Random Hand\""
  },
  {
   "id": 91,
   "ja": "『サドンデス』",
-  "en": ""
+  "en": "\"Sudden Death\""
  },
  {
   "id": 92,
   "ja": "『リトライ』",
-  "en": ""
+  "en": "\"Retry\""
  },
  {
   "id": 93,
   "ja": "『ウォールセイム』",
-  "en": ""
+  "en": "\"Wall Same\""
  },
  {
   "id": 94,
   "ja": "『エレメンタル』",
-  "en": ""
+  "en": "\"Elemental\""
  },
  {
   "id": 95,
   "ja": "クイーン\n「わたしに３００００ギル払えば\n　新しいルールをこのエリアに\n　伝えることができますよ」",
-  "en": ""
+  "en": "Queen\n\"If you pay me 30000 Gil,\n I can pass a new rule\n on to this area\""
  },
  {
   "id": 96,
   "ja": "クイーン\n「このルールをバラムエリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Balamb area?\"\nYes\nNo"
  },
  {
   "id": 97,
   "ja": "クイーン\n「お金がたりませんよ」",
-  "en": ""
+  "en": "Queen\n\"You don't have enough money\""
  },
  {
   "id": 98,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　バラムエリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Balamb area\""
  },
  {
   "id": 99,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　ガルバディアエリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Galbadia area\""
  },
  {
   "id": 100,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　トラビアエリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Trabia area\""
  },
  {
   "id": 101,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　ドールエリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Dollet area\""
  },
  {
   "id": 102,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　セントラエリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Centra area\""
  },
  {
   "id": 103,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　Ｆ．Ｈ．エリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the F.H. area\""
  },
  {
   "id": 104,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　宇宙エリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Space area\""
  },
  {
   "id": 105,
   "ja": "クイーン\n「現在トレードルールのトレンドの地は\n　エスタエリアです」",
-  "en": ""
+  "en": "Queen\n\"Right now, the trend center for trade rules\n is the Esta area\""
  },
  {
   "id": 106,
   "ja": "クイーン\n「少しですがトレードが\n　おこなわれています」",
-  "en": ""
+  "en": "Queen\n\"Trading is going on\n a little\""
  },
  {
   "id": 107,
   "ja": "クイーン\n「盛んにトレードが\n　おこなわれています」",
-  "en": ""
+  "en": "Queen\n\"Trading is going on\n actively\""
  },
  {
   "id": 108,
   "ja": "クイーン\n「かなり盛んにトレードが\n　おこなわれています」",
-  "en": ""
+  "en": "Queen\n\"Trading is going on\n very actively\""
  },
  {
   "id": 109,
   "ja": "クイーン\n「そのエリアからトレードルール：ワンが\n　広まっていくでしょう」",
-  "en": ""
+  "en": "Queen\n\"From that area, Trade Rule: One\n will probably spread\""
  },
  {
   "id": 110,
   "ja": "クイーン\n「そのエリアからトレードルール：ディフが\n　広まっていくでしょう」",
-  "en": ""
+  "en": "Queen\n\"From that area, Trade Rule: Diff\n will probably spread\""
  },
  {
   "id": 111,
   "ja": "クイーン\n「そのエリアからトレードルール：ダイレクトが\n　広まっていくでしょう」",
-  "en": ""
+  "en": "Queen\n\"From that area, Trade Rule: Direct\n will probably spread\""
  },
  {
   "id": 112,
   "ja": "クイーン\n「そのエリアからトレードルール：フルが\n　広まっていくでしょう」",
-  "en": ""
+  "en": "Queen\n\"From that area, Trade Rule: Full\n will probably spread\""
  },
  {
   "id": 113,
   "ja": "クイーン\n「今、世界のみんなは\n　あまり冒険のあるトレードを\n　このんでいません」{01}「全体的にゆるやかではありますが\n　トレードルール：ワンに\n　流れがむかいつつあります」",
-  "en": ""
+  "en": "Queen\n\"Right now, people around the world\n aren't fond of trades\n with much risk\"{01}\"Overall, though gradually,\n the flow is turning toward\n Trade Rule: One\""
  },
  {
   "id": 114,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　わたしは別の地に旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey to another land\""
  },
  {
   "id": 115,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　バラムのほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Balamb\""
  },
  {
   "id": 116,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　ガルバディアのほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Galbadia\""
  },
  {
   "id": 117,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　トラビアのほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Trabia\""
  },
  {
   "id": 118,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　ドールのほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Dollet\""
  },
  {
   "id": 119,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　セントラのほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Centra\""
  },
  {
   "id": 120,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　フィッシャーマンズ・ホライズンの\n　ほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward\n Fisherman's Horizon\""
  },
  {
   "id": 121,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　どこか遠くへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey somewhere far away\""
  },
  {
   "id": 122,
   "ja": "クイーン\n「もうこのエリアもあきました。\n　エスタのほうへ旅にでます」",
-  "en": ""
+  "en": "Queen\n\"I've grown tired of this area.\n I'm off on a journey toward Esta\""
  },
  {
   "id": 123,
   "ja": "クイーン\n「ここバラムエリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Balamb area\""
  }
 ]

@@ -2,182 +2,182 @@
  {
   "id": 0,
   "ja": "ガーデン・スタッフ\n「問題のＢ班だな。\n　……教官が若すぎるのも問題だ」",
-  "en": ""
+  "en": "Garden Staff\n\"The problem B Squad, huh.\n ...An instructor that young is a problem too\""
  },
  {
   "id": 1,
   "ja": "ガーデン・スタッフ\n「どこへ行くつもりだ？」",
-  "en": ""
+  "en": "Garden Staff\n\"Where do you think you're going?\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「ほら、早くあの船に乗りなさい！」",
-  "en": ""
+  "en": "Quistis\n\"Come on, get on that ship, quick!\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「しばらく自由行動よ」{01}「お土産を買っていくも良し。\n　反省会をするも良し。\n　まあ、早く帰って休むのが一番ね」",
-  "en": ""
+  "en": "Quistis\n\"You're free for a while\"{01}\"Buy some souvenirs if you like.\n Hold a review session if you like.\n Well, going back early to rest is best\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「お疲れさまでした……っと」",
-  "en": ""
+  "en": "Quistis\n\"Good work out there... and done\""
  },
  {
   "id": 5,
   "ja": "「サイファー！」",
-  "en": ""
+  "en": "\"Seifer!\""
  },
  {
   "id": 6,
   "ja": "雷神\n「どうだった？」",
-  "en": ""
+  "en": "Raijin\n\"How'd it go?\""
  },
  {
   "id": 7,
   "ja": "サイファー\n「みんなで俺の足を引っ張りやがる。\n　まったく、班長ってのは大変だぜ」",
-  "en": ""
+  "en": "Seifer\n\"Everybody kept dragging me down.\n Man, being squad leader is rough\""
  },
  {
   "id": 8,
   "ja": "風神\n「無事？」",
-  "en": ""
+  "en": "Fujin\n\"UNHARMED?\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「お疲れさま！」",
-  "en": ""
+  "en": "Quistis\n\"Good work!\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「サイファーは？」",
-  "en": ""
+  "en": "Quistis\n\"Where's Seifer?\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「日が暮れるまでにガーデンに戻ること。\n　それまでは自由行動よ」",
-  "en": ""
+  "en": "Quistis\n\"Be back at Garden by sundown.\n Until then, you're free\""
  },
  {
   "id": 12,
   "ja": "「じゃあ、解散！」",
-  "en": ""
+  "en": "\"OK, dismissed!\""
  },
  {
   "id": 13,
   "ja": "「きれいな海ですね。\n　私の故郷とは違う\n　本当の海が、ここにはありますね」",
-  "en": ""
+  "en": "\"What a beautiful sea.\n Unlike my hometown,\n here there's a real sea\""
  },
  {
   "id": 14,
   "ja": "「私の故郷はいつのまにか\n　すっかり油で汚れてしまいまして」",
-  "en": ""
+  "en": "\"My hometown, before I knew it,\n got completely fouled with oil\""
  },
  {
   "id": 15,
   "ja": "「毎日、近くで見ていると\n　変化がわからなくなるのでしょうか」",
-  "en": ""
+  "en": "\"I suppose seeing it up close every day,\n you stop noticing the change\""
  },
  {
   "id": 16,
   "ja": "「この海のような\n　まだ、色あせてない海を見て\n　初めて気づきました」",
-  "en": ""
+  "en": "\"It wasn't until I saw a sea\n that hasn't faded yet, like this one,\n that I realized\""
  },
  {
   "id": 17,
   "ja": "「きれいな海ですね」",
-  "en": ""
+  "en": "\"What a beautiful sea\""
  },
  {
   "id": 18,
   "ja": "「こんなふうに、気づかれずに色あせていくものが\n　世界には、たくさんあるのでしょうね」",
-  "en": ""
+  "en": "\"I suppose there are many things in the world\n fading away like that, unnoticed\""
  },
  {
   "id": 19,
   "ja": "「バラムで面白い魚が取れると聞いて\n　研究にきました」",
-  "en": ""
+  "en": "\"I heard interesting fish are caught in Balamb,\n so I came to study them\""
  },
  {
   "id": 20,
   "ja": "「実は私は料理人なんですが\n　今、アイディアに詰まっているのです」",
-  "en": ""
+  "en": "\"Truth is, I'm a cook,\n but right now I'm stuck for ideas\""
  },
  {
   "id": 21,
   "ja": "「世界の珍味バラムフィッシュに比べて\n　ピリピリしびれるバッダムフィッシュは\n　たくさん取れるそうですね」",
-  "en": ""
+  "en": "\"Compared to the rare delicacy Balamb Fish,\n they say the tongue-tingling Baddam Fish\n is caught in large numbers\""
  },
  {
   "id": 22,
   "ja": "「これをどう料理しようか\n　いま、私は悩んでいます」",
-  "en": ""
+  "en": "\"How to cook it,\n that's what I'm struggling with now\""
  },
  {
   "id": 23,
   "ja": "「君たちは、ここの人ですか？\n　どんな料理が好みなのですか？」",
-  "en": ""
+  "en": "\"Are you from around here?\n What kind of food do you like?\""
  },
  {
   "id": 24,
   "ja": "セルフィ\n「はいはーい！\n　私が好きなのは\n　ミス・モーグリのケーキ！」",
-  "en": ""
+  "en": "Selphie\n\"Ooh, ooh, me!\n What I like is\n Miss Moogle's cake!\""
  },
  {
   "id": 25,
   "ja": "「たくさんフルーツがのってて\n　クリームもぐるぐるで\n　ピカピカ光ってるのー」",
-  "en": ""
+  "en": "\"It's got lots of fruit on top,\n and the cream's all swirly,\n and it's all shiny and sparkly\""
  },
  {
   "id": 26,
   "ja": "「こんなに大きいのに\n　いっつもぺろりと食べちゃう！」",
-  "en": ""
+  "en": "\"It's this big,\n and I always gobble it right up!\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「……{09:50}そうだ、こんど\n　ケーキ、つくってー」",
-  "en": ""
+  "en": "Selphie\n\"...{09:50}Oh yeah, next time\n make a caaake\""
  },
  {
   "id": 28,
   "ja": "「そして、私に試食させて！」",
-  "en": ""
+  "en": "\"And let me taste-test it!\""
  },
  {
   "id": 29,
   "ja": "「……いや、お菓子の話をしているんじゃなくてね。\n　私は魚の料理の話をね……」",
-  "en": ""
+  "en": "\"...No, I'm not talking about sweets, you see.\n I'm talking about fish dishes...\""
  },
  {
   "id": 30,
   "ja": "「お嫁さんみたいな可愛い女の子の\n　喜ぶ顔を見るのもいいですねぇ」",
-  "en": ""
+  "en": "\"Seeing the happy face of a cute girl\n just like a bride is nice too, isn't it\""
  },
  {
   "id": 31,
   "ja": "「そうだ！\n　バッダムフィッシュで\n　ケーキを作ってみようかな？」",
-  "en": ""
+  "en": "\"I know!\n Maybe I'll try making\n a cake with Baddam Fish?\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「ん？」",
-  "en": ""
+  "en": "{03:30}\n\"Hm?\""
  },
  {
   "id": 33,
   "ja": "ドローに{04:31}ギルがついてきた！",
-  "en": ""
+  "en": "{04:31} Gil came with the draw!"
  },
  {
   "id": 34,
   "ja": "「カードします？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Play cards?\"\nYes\nNo"
  },
  {
   "id": 35,
   "ja": "「私の故郷にはないルールを\n　知っているみたいですね。\n　私の故郷とバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"It seems you know rules\n not found in my hometown.\n Let's mix my hometown's rules and Balamb's\n and play a game\""
  },
  {
   "id": 36,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "{06:25}『リトライ』{06:27}ルールがＦ．Ｈ．に伝わった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule came to F.H."
  },
  {
   "id": 50,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "Ｆ．Ｈ．から{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule died out in F.H."
  },
  {
   "id": 58,
