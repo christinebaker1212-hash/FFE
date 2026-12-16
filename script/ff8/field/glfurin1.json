@@ -17,232 +17,232 @@
  {
   "id": 3,
   "ja": "カーウェイ大佐\n「{03:34}のこと、頼むよ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Take care of {03:34} for me\""
  },
  {
   "id": 4,
   "ja": "（魔女のことを聞く）\n（{0E:21}のことを聞く）\n（カードのことを聞く）",
-  "en": ""
+  "en": "(Ask about the Witch)\n(Ask about {0E:21})\n(Ask about cards)"
  },
  {
   "id": 5,
   "ja": "カーウェイ大佐\n「{0E:20}は完全に魔女の手中にある。\n　この国は、もはや魔女の道具にしかすぎんよ」{01}「世界は魔女に対する恐怖から、団結する。\n　{0E:20}は世界中を敵にまわすことになる。\n　魔女戦争の悪夢がくり返されるだろう……」{01}「かつての敵国{0E:21}を率いていたのも魔女だ。\n　そんな魔女を{0E:20}に取り込めるとでも？\n　愚かなことだよ、デリング」",
-  "en": ""
+  "en": "Colonel Caraway\n\"{0E:20} is entirely in the Witch's hands.\n Now this country's merely the Witch's tool\"{01}\"The world will unite in fear of the Witch.\n {0E:20} will make enemies of the whole world.\n The nightmare of the Witch War will repeat...\"{01}\"It was a Witch who led our old enemy, {0E:21}, too.\n And he thinks he can bring such a Witch into {0E:20}?\n Foolishness, Deling\""
  },
  {
   "id": 6,
   "ja": "カーウェイ大佐\n「今度の軍指揮官？\n　まあ、お手並拝見だね……フン」{01}「新しい魔女が現れたらしいが\n　いまだ姿を見た者はいないそうだ」{01}「魔女みずからが歴史の表にとって出るとは。\n　まったく何をたくらんでいるのかね？\n　いまいましいことだよ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The new military commander?\n Well, let's see what he can do... hmph\"{01}\"It seems a new Witch has appeared,\n but no one has seen her yet\"{01}\"The Witch herself stepping into history.\n Just what is she scheming?\n It's infuriating\""
  },
  {
   "id": 7,
   "ja": "カーウェイ大佐\n「東の大国{0E:21}は最大の脅威だよ。\n　かつて魔女アデルと共に世界中を侵攻した国」{01}「突然の終戦以来、{0E:21}は沈黙を続けてきた。\n　魔女アデルの消息はいまだわからない。\n　{0E:21}の実体は今も昔も厚いベールの向こうだ」{01}「{0E:21}が再び攻めてくる可能性は大きい。\n　われわれは力を蓄えるために他国を占領していった。\n　だが、その頃から何かが狂いはじめてしまった」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The eastern power {0E:21} is the greatest threat.\n Once it invaded the world with Witch Adel\"{01}\"Since the war's sudden end, {0E:21}'s been silent.\n Witch Adel's whereabouts are still unknown.\n {0E:21} was and is hidden behind a thick veil\"{01}\"There's a great chance {0E:21} will attack again.\n We took other lands to build our strength.\n But around then, things began to go wrong\""
  },
  {
   "id": 8,
   "ja": "カーウェイ大佐\n「東の大国{0E:21}はかつて世界の脅威だった。\n　今は{0E:20}がそれにとって変わったよ」{01}「突然の終戦以来、{0E:21}は沈黙を続けてきた。\n　魔女アデルの消息はいまだわからない。\n　{0E:21}の実体は今も昔も厚いベールの向こうだ」{01}「西の人間で{0E:21}内部を見たことのあるものは\n　ほんのひとにぎりだろう」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The eastern power {0E:21} once menaced the world.\n Now {0E:20} has taken its place\"{01}\"Since the war's sudden end, {0E:21}'s been silent.\n Witch Adel's whereabouts are still unknown.\n {0E:21} was and is hidden behind a thick veil\"{01}\"Of westerners, only a handful\n have ever seen inside {0E:21}\""
  },
  {
   "id": 9,
   "ja": "カーウェイ大佐\n「１」",
-  "en": ""
+  "en": "Colonel Caraway\n\"1\""
  },
  {
   "id": 10,
   "ja": "カーウェイ大佐\n「わたしは娘のカードを持ってる。\n　だけどそんなに簡単には\n　勝負に出さないよ」{01}「もし君がイフリートカードをわたしに\n　くれるのならば、わたしも考えよう。\n　当然勝負に勝たなければ\n　娘のカードはやらないがな」",
-  "en": ""
+  "en": "Colonel Caraway\n\"I have my daughter's card.\n But I won't put it up\n for a match so easily\"{01}\"If you'll give me\n an Ifrit card, I'll consider it.\n Naturally, unless you win the match,\n my daughter's card is not yours\""
  },
  {
   "id": 11,
   "ja": "カーウェイ大佐\n「このあいだもらったイフリートカードは\n　酒場で一戦交えたときにとられて\n　しまったよ」{01}「ん、あいて？\n　もと{0E:20}ガーデンマスターの\n　ドドンナだよ。私と同じ、イデアに\n　追い出されて放ろうしてたけどね」",
-  "en": ""
+  "en": "Colonel Caraway\n\"The Ifrit card you gave me the other day\n was taken from me in a match\n at the bar\"{01}\"Hm, my opponent?\n Dodonna, former {0E:20} Garden Master.\n Like me, driven out by Edea\n and wandering about\""
  },
  {
   "id": 12,
   "ja": "カーウェイ大佐\n「確かにいただきました」",
-  "en": ""
+  "en": "Colonel Caraway\n\"I have duly received it\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「窓を割って出れるんじゃないか？」",
-  "en": ""
+  "en": "Zell\n\"Can't we break the window and get out?\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「いっちょ見てな！」",
-  "en": ""
+  "en": "Zell\n\"Watch this!\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「うおおお\n　硬質ガラスだぜ……」",
-  "en": ""
+  "en": "Zell\n\"Whoaaa\n it's hardened glass...\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「窓はびくともしねぇ」",
-  "en": ""
+  "en": "Zell\n\"The window won't budge\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「他しらべてみっか」",
-  "en": ""
+  "en": "Zell\n\"Let's check somewhere else\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「すっげー本の山だぜ」",
-  "en": ""
+  "en": "Zell\n\"Whoa, a mountain of books\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「一生かかっても読みきれねえぜ」",
-  "en": ""
+  "en": "Zell\n\"Couldn't read 'em all in a lifetime\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「あのクソインテリおやじめが」",
-  "en": ""
+  "en": "Zell\n\"That damn egghead old man\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「こんなところにカギ……」{01}「ねえよな」",
-  "en": ""
+  "en": "Zell\n\"A key in a place like this...\"{01}\"Nope\""
  },
  {
   "id": 22,
   "ja": "ゼル\n「あやしげなところ、あやしげな\n　ところ……」",
-  "en": ""
+  "en": "Zell\n\"Somewhere suspicious, somewhere\n suspicious...\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「２０時すぎちまうぜ」",
-  "en": ""
+  "en": "Zell\n\"It's gonna be past 20:00\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「お～い」",
-  "en": ""
+  "en": "Zell\n\"Heeey\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「な～んか、この石像……\n　あやしくないかい？」",
-  "en": ""
+  "en": "Zell\n\"Don'tcha think this statue...\n is kinda suspicious?\""
  },
  {
   "id": 26,
   "ja": "セルフィ\n「むぅ～～～\n　むむむむ～～～～」",
-  "en": ""
+  "en": "Selphie\n\"Hmmmm~~~\n mmmmmmm~~~~\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「完全オートロック。\n　お手上げよ」",
-  "en": ""
+  "en": "Selphie\n\"Fully auto-locked.\n I give up\""
  },
  {
   "id": 28,
   "ja": "セルフィ\n「カギみたいなのがあるのかなぁ？」",
-  "en": ""
+  "en": "Selphie\n\"Maybe there's something like a key?\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「ないかなぁ～\n　なんかそんな予感するなぁ」",
-  "en": ""
+  "en": "Selphie\n\"Maybe there isn't~\n Kinda got a feeling that way\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「隠しスイッチとか……」",
-  "en": ""
+  "en": "Selphie\n\"Like a hidden switch...\""
  },
  {
   "id": 31,
   "ja": "セルフィ\n「スパイ映画でみたような\n　しかけがあるのかな？」",
-  "en": ""
+  "en": "Selphie\n\"Maybe there's a gimmick\n like in a spy movie?\""
  },
  {
   "id": 32,
   "ja": "セルフィ\n「先生もいろんなとこ調べてみなよ。\n　こうなったら手当たり次第だから」",
-  "en": ""
+  "en": "Selphie\n\"Instructor, try checking around too.\n At this point it's whatever we can find\""
  },
  {
   "id": 33,
   "ja": "セルフィ\n「だいたいこういう時って\n　絵があやしいのよね」",
-  "en": ""
+  "en": "Selphie\n\"Usually at times like this,\n it's the painting that's suspicious\""
  },
  {
   "id": 34,
   "ja": "セルフィ\n「意味のありそうな絵ね……」",
-  "en": ""
+  "en": "Selphie\n\"A meaningful-looking painting...\""
  },
  {
   "id": 35,
   "ja": "セルフィ\n「なんか怪しくない？\n　この絵……」",
-  "en": ""
+  "en": "Selphie\n\"Isn't it kinda suspicious?\n This painting...\""
  },
  {
   "id": 36,
   "ja": "カーウェイ大佐\n「まもなく外は荒れる。\n　ここにいれば安全だ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"It's about to get rough outside.\n You'll be safe if you stay here\""
  },
  {
   "id": 37,
   "ja": "{03:34}\n「やばっ！　閉じ込められる！」",
-  "en": ""
+  "en": "{03:34}\n\"Uh-oh!  I'm gonna get locked in!\""
  },
  {
   "id": 38,
   "ja": "{03:34}\n「わたしだって\n　やれるよね……」",
-  "en": ""
+  "en": "{03:34}\n\"I can do it\n too, right...\""
  },
  {
   "id": 39,
   "ja": "キスティス\n「{03:34}、さっきはゴメン……」",
-  "en": ""
+  "en": "Quistis\n\"{03:34}, sorry about earlier...\""
  },
  {
   "id": 40,
   "ja": "「あ！」",
-  "en": ""
+  "en": "\"Ah!\""
  },
  {
   "id": 41,
   "ja": "キスティス\n「？？？」{01}「もしかして……\n　とじこめられた？」",
-  "en": ""
+  "en": "Quistis\n\"???\"{01}\"Don't tell me...\n we've been locked in?\""
  },
  {
   "id": 42,
   "ja": "セルフィ\n「あの大佐の仕掛け？！」",
-  "en": ""
+  "en": "Selphie\n\"That Colonel's trick?!\""
  },
  {
   "id": 43,
   "ja": "ゼル\n「もしかして親子げんかの\n　とばっちりかよ！」",
-  "en": ""
+  "en": "Zell\n\"Are we gettin' caught in\n a father-daughter fight or what!\""
  },
  {
   "id": 44,
   "ja": "キスティス\n「まずいわね。\n　しかも{03:34}のことも心配だわ」",
-  "en": ""
+  "en": "Quistis\n\"This is bad.\n And I'm worried about {03:34} too\""
  },
  {
   "id": 45,
   "ja": "ゼル\n「どういうことだ？」",
-  "en": ""
+  "en": "Zell\n\"What d'you mean?\""
  },
  {
   "id": 46,
   "ja": "キスティス\n「きっと、{03:34}は魔女のところに\n　ひとりで行ったのよ」",
-  "en": ""
+  "en": "Quistis\n\"{03:34} must have gone to the Witch\n by herself\""
  },
  {
   "id": 47,
   "ja": "キスティス\n「私たちの力になろうと\n　思って……」",
-  "en": ""
+  "en": "Quistis\n\"Thinking she'd be\n a help to us...\""
  },
  {
   "id": 48,
   "ja": "「カードゲームの相手でも\n　してくれるかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Will you be my partner\n for a card game?\"\nYes\nNo"
  },
  {
   "id": 49,

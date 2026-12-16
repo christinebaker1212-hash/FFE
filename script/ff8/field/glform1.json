@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "たてまえ",
-  "en": ""
+  "en": "Pretense"
  },
  {
   "id": 1,
   "ja": "ほんね",
-  "en": ""
+  "en": "True feelings"
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "「おや？カード勝負する気かい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh?  Feel like a card match?\"\nYes\nNo"
  },
  {
   "id": 4,
@@ -147,27 +147,27 @@
  {
   "id": 29,
   "ja": "駅員\n「ただいま車両のメンテナンス中です。\n　またあとできてください」",
-  "en": ""
+  "en": "Station Attendant\n\"The train is currently under maintenance.\n Please come back later\""
  },
  {
   "id": 30,
   "ja": "駅員\n「{0E:20}ガーデン西駅行きです。\n　３０００ギルです。のりますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Station Attendant\n\"This train goes to {0E:20} Garden West Station.\n It's 3000 Gil. Will you ride?\"\nYes\nNo"
  },
  {
   "id": 31,
   "ja": "駅員\n「本来なら{0E:20}ガーデン西駅\n　行きですが、現在は運休となっています」",
-  "en": ""
+  "en": "Station Attendant\n\"Normally it goes to {0E:20} Garden West\n Station, but service is currently suspended\""
  },
  {
   "id": 32,
   "ja": "駅員\n「{0E:24}行きです。\n　３０００ギルです。のりますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Station Attendant\n\"This train goes to {0E:24}.\n It's 3000 Gil. Will you ride?\"\nYes\nNo"
  },
  {
   "id": 33,
   "ja": "駅員\n「砂漠行きです。\n　３０００ギルです。のりますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Station Attendant\n\"This train goes to the desert.\n It's 3000 Gil. Will you ride?\"\nYes\nNo"
  },
  {
   "id": 34,
@@ -177,56 +177,56 @@
  {
   "id": 35,
   "ja": "１番線に到着は、次回発車の砂漠行き列車",
-  "en": ""
+  "en": "Arriving, Track 1: next train out, to the desert"
  },
  {
   "id": 36,
   "ja": "１番線に到着は、次回発車の{0E:24}行き列車",
-  "en": ""
+  "en": "Arriving, Track 1: next train out, to {0E:24}"
  },
  {
   "id": 37,
   "ja": "２番線に到着は、次回発車のガーデン西行き列車",
-  "en": ""
+  "en": "Arriving, Track 2: next train, to Garden West"
  },
  {
   "id": 38,
   "ja": "危険ですので白線の内側までお下がりください",
-  "en": ""
+  "en": "Please stand back behind the white line"
  },
  {
   "id": 39,
   "ja": "なお、現在{0E:24}行きの便は運休になっています",
-  "en": ""
+  "en": "Also, service to {0E:24} is currently suspended"
  },
  {
   "id": 40,
   "ja": "「こんな政情不安定な世の中だから\n　列車もすぐにとまるわい」",
-  "en": ""
+  "en": "\"With the world this politically unstable,\n the trains stop at the drop of a hat\""
  },
  {
   "id": 41,
   "ja": "「デリング大統領？\n　ああ、外面はいいが、\n　やな奴だったね」",
-  "en": ""
+  "en": "\"President Deling?\n Ah, he put on a good face,\n but he was a nasty one\""
  },
  {
   "id": 42,
   "ja": "「デリング大統領も魔女イデアも\n　失ったこの国を今は誰が\n　動かしている？」",
-  "en": ""
+  "en": "\"Now that this country's lost both\n President Deling and Witch Edea,\n who's running it?\""
  },
  {
   "id": 43,
   "ja": "「なんかこの街の大使に魔女が選ばれたとか。\n　すごいやら恐ろしいやらで……」",
-  "en": ""
+  "en": "\"I hear a Witch was named our ambassador.\n It's amazing and frightening all at once...\""
  },
  {
   "id": 44,
   "ja": "「魔女のパレードはすごかったねぇ。\n　魔女って、おいらたちが子供の頃から\n　聞かされてたあの魔女だろ？」",
-  "en": ""
+  "en": "\"The Witch's parade sure was something.\n That Witch, she's the Witch they told us\n about since we were kids, right?\""
  },
  {
   "id": 45,
   "ja": "「もう魔女はおいらたちの国の味方では\n　ないんだ。\n　今は新たなる若き指導者を歓迎している」",
-  "en": ""
+  "en": "\"The Witch isn't on our country's side\n anymore.\n Now we're welcoming a new young leader\""
  }
 ]
