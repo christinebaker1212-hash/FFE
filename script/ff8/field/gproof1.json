@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "アーヴァイン\n「やりぃ～\n　ほら大丈夫だったろ？」{01}「{03:30}、アームの上昇許可を\n　そこからだしてくれよ」",
-  "en": "Irvine\n\"Yesss~\n See, told you it'd be fine?\"{01}\"{03:30}, give clearance for the arm\n to go up from there.\""
+  "en": "Irvine\n\"Yesss~\n See?  Told you it'd be fine.\"{01}\"{03:30}, give clearance for the arm\n to go up from there.\""
  },
  {
   "id": 6,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ゼル\n「{03:30}、\n　右上に黄色いボタンあるだろ\n　それを押してくれ」",
-  "en": "Zell\n\"{03:30},\n there's a yellow button at the top right,\n push that.\""
+  "en": "Zell\n\"{03:30},\n see the yellow button at the top right?\n Push that.\""
  },
  {
   "id": 9,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "アーヴァイン\n「おっけー」{01}「じゃあ、すぐ行くから\n　まっててねぇ」",
-  "en": "Irvine\n\"O-kay.\"{01}\"Then we'll be right there,\n wait for us.\""
+  "en": "Irvine\n\"O-kay.\"{01}\"We'll be right there,\n so wait for us.\""
  },
  {
   "id": 12,

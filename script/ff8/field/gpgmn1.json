@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "{03:30}\n「……拷問、係だ」",
-  "en": "{03:30}\n\"...torture... guy.\""
+  "en": "{03:30}\n\"...torturer.\""
  },
  {
   "id": 28,
@@ -157,12 +157,12 @@
  {
   "id": 31,
   "ja": "サイファー\n「魔女の騎士と悪の傭兵が戦う宿命の物語」",
-  "en": "Seifer\n\"Fated tale: Witch's Knight vs. evil merc.\""
+  "en": "Seifer\n\"A fated tale: Witch's Knight vs. evil merc.\""
  },
  {
   "id": 32,
   "ja": "サイファー\n「いっしょに楽しもうぜ、{03:30}」",
-  "en": "Seifer\n\"Let's enjoy it together, {03:30}\""
+  "en": "Seifer\n\"Let's enjoy it together, {03:30}.\""
  },
  {
   "id": 33,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "「サイファー様、ガーデンへの\n　ミサイル発射準備ができたとの報告です」",
-  "en": "\"Sir Seifer, report that the missiles\n for the Gardens are ready to launch.\""
+  "en": "\"Sir Seifer, word is the missiles\n for the Gardens are ready to launch.\""
  },
  {
   "id": 38,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "サイファー\n「楽しみだろ、{03:30}。\n　それまで死ぬんじゃねえぞ」",
-  "en": "Seifer\n\"Something to look forward to, huh, {03:30}.\n Don't you die before then?\""
+  "en": "Seifer\n\"Can't wait, huh, {03:30}?\n Don't you die before then.\""
  },
  {
   "id": 47,
@@ -247,7 +247,7 @@
  {
   "id": 49,
   "ja": "{03:30}\n「……質問の、意味、が、わから、ない」",
-  "en": "{03:30}\n\"...I don't, get, the, meaning, of the question.\""
+  "en": "{03:30}\n\"...I don't, under, stand, the, question.\""
  },
  {
   "id": 50,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "……これで人生終わってもいい\n……ウソついて…生きのびたい",
-  "en": "...My life can end here, it's fine\n...I want to lie...and survive"
+  "en": "...I don't care if my life ends here.\n...I want to lie... and live."
  },
  {
   "id": 57,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "{03:30}\n「……花」",
-  "en": "{03:30}\n\"...Flowers\""
+  "en": "{03:30}\n\"...Flowers.\""
  },
  {
   "id": 68,
@@ -492,7 +492,7 @@
  {
   "id": 98,
   "ja": "キスティス\n「しっかりしなさい、{03:30}」",
-  "en": "Quistis\n\"Pull yourself together, {03:30}\""
+  "en": "Quistis\n\"Pull yourself together, {03:30}.\""
  },
  {
   "id": 99,
