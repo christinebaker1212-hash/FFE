@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「…………」",
-  "en": ""
+  "en": "\"......\""
  },
  {
   "id": 1,
   "ja": "首都入口行き\nショッピングモール経由\n内周道路経由\nキャンセル",
-  "en": ""
+  "en": "To Capital Entrance\nVia Shopping Mall\nVia Inner Ring Road\nCancel"
  },
  {
   "id": 2,
@@ -17,22 +17,22 @@
  {
   "id": 3,
   "ja": "ゼル\n「あぶねぇぜ……」",
-  "en": ""
+  "en": "Zell\n\"That was close...\""
  },
  {
   "id": 4,
   "ja": "研究員\n「こんなチャンスは、なかなか\n　ないんじゃよ…………\n　あれの影響らしい\n　妙な動きをする……」",
-  "en": ""
+  "en": "Researcher\n\"A chance like this doesn't\n come along often......\n Seems to be that thing's influence,\n it's acting strangely...\""
  },
  {
   "id": 5,
   "ja": "研究員\n「このリフターはな、\n　かなり繊細なものなんじゃよ」{01}「んん？　街の外にでたいなら、\n　これに乗って、街の出口まで行くといい」",
-  "en": ""
+  "en": "Researcher\n\"This lifter, you see,\n is a rather delicate thing\"{01}\"Hmm?  If you want to leave the city,\n ride this to the city exit\""
  },
  {
   "id": 6,
   "ja": "研究員\n「どうも、様子がへんじゃよ。\n　いったい、どうしたんじゃ」",
-  "en": ""
+  "en": "Researcher\n\"Something seems off.\n What on earth is going on\""
  },
  {
   "id": 7,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "「いやぁ、大統領にたのまれてねぇ」{01}「かゆい所に手がとどく」{01}「ってゆう機械を考え中なんだ……」",
-  "en": ""
+  "en": "\"Well, the President asked me, y'see\"{01}\"'Scratches right where it itches'\"{01}\"is the machine I'm thinking up...\""
  },
  {
   "id": 9,
   "ja": "「子どもの頃聞いた事があるよ。\n　大きな石のかたまりみたいなの……\n　魔女に言われて研究してたって」",
-  "en": ""
+  "en": "\"I heard about it as a kid.\n Something like a big lump of stone...\n they studied it on the Witch's orders\""
  },
  {
   "id": 10,
@@ -82,47 +82,47 @@
  {
   "id": 16,
   "ja": "「カードをやるのかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"You play cards, do you?\"\nYes\nNo"
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、バラムのルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Balamb rules\n with ours for a game?\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、ガルバディアのルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Galbadia rules\n with ours for a game?\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、トラビアのルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Trabia rules\n with ours for a game?\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、セントラのルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Centra rules\n with ours for a game?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、ドールのルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Dollet rules\n with ours for a game?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、Ｆ．Ｈ．のルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the F.H. rules\n with ours for a game?\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、宇宙のルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Space rules\n with ours for a game?\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知っているのじゃろ？\n　ここと、エスタのルールをまぜて\n　ゲームをやらんかね？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n How about mixing in the Esta rules\n with ours for a game?\""
  },
  {
   "id": 25,

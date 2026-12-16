@@ -2,27 +2,27 @@
  {
   "id": 0,
   "ja": "魔法研究所行き\nエアステーション経由\n内周道路経由\nキャンセル",
-  "en": ""
+  "en": "To Magic Research Lab\nVia Air Station\nVia Inner Ring Road\nCancel"
  },
  {
   "id": 1,
   "ja": "「どうして、また、あれが？……」",
-  "en": ""
+  "en": "\"Why is that thing back again?...\""
  },
  {
   "id": 2,
   "ja": "「ガルバディアの兵士に会ったが、\n　近づかなければければ、なにも……」",
-  "en": ""
+  "en": "\"I ran into Galbadian soldiers, but\n if you don't don't go near, nothing...\""
  },
  {
   "id": 3,
   "ja": "「あれー、おにいちゃんたち\n　どこのひと～？」",
-  "en": ""
+  "en": "\"Huh~, where are you\n big brothers from~?\""
  },
  {
   "id": 4,
   "ja": "「そろそろ{0E:21}も、\n　客を迎える準備がいるのかねぇ」",
-  "en": ""
+  "en": "\"I suppose it's about time {0E:21}\n got ready to welcome guests\""
  },
  {
   "id": 5,
@@ -67,47 +67,47 @@
  {
   "id": 13,
   "ja": "「おや、うれしいねぇ勝負するかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh, how nice, shall we play?\"\nYes\nNo"
  },
  {
   "id": 14,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことバラムのルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Balamb rules\n with ours for a game?\""
  },
  {
   "id": 15,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことガルバディアのルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Galbadia rules\n with ours for a game?\""
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことトラビアのルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Trabia rules\n with ours for a game?\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことセントラのルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Centra rules\n with ours for a game?\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことドールのルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Dollet rules\n with ours for a game?\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the F.H. rules\n with ours for a game?\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　ここと宇宙のルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Space rules\n with ours for a game?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているんだねぇ。\n　こことエスタのルールをまぜて\n　ゲームをせんかね？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Esta rules\n with ours for a game?\""
  },
  {
   "id": 22,

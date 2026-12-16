@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "「つかれた時には、ここにきて\n　一息つくんじゃよ」{01}「あんたも元気になったじゃろ？」",
-  "en": ""
+  "en": "\"When you're tired, you come here\n and take a breather\"{01}\"You feel better too, don't you?\""
  },
  {
   "id": 3,
@@ -22,42 +22,42 @@
  {
   "id": 4,
   "ja": "「ルナティック……パンドラ…………」{01}「昔の{0E:21}を思い出してしまう……」",
-  "en": ""
+  "en": "\"Lunatic... Pandora......\"{01}\"It reminds me of the {0E:21} of old...\""
  },
  {
   "id": 5,
   "ja": "「この街が目的ではないようじゃな……」",
-  "en": ""
+  "en": "\"It doesn't seem to be after this city...\""
  },
  {
   "id": 6,
   "ja": "「この平和も大統領のおかげでね」",
-  "en": ""
+  "en": "\"This peace is thanks to the President\""
  },
  {
   "id": 7,
   "ja": "「どうして、今ごろ……」",
-  "en": ""
+  "en": "\"Why, now of all times...\""
  },
  {
   "id": 8,
   "ja": "「まるで、パンドラをまもるみたいに……」",
-  "en": ""
+  "en": "\"Just as if they're guarding Pandora...\""
  },
  {
   "id": 9,
   "ja": "「留守の多い大統領ってのも、\n　変じゃがなぁ」{01}「ふぉっふぉっ、\n　大統領らしくてよいわ……」",
-  "en": ""
+  "en": "\"A President who's away so much\n is strange, though\"{01}\"Ho ho ho,\n it suits him just fine...\""
  },
  {
   "id": 10,
   "ja": "「ガルバディア兵が通って行ったが……\n　無事じゃったよ」",
-  "en": ""
+  "en": "\"Galbadian soldiers passed by...\n but we were safe\""
  },
  {
   "id": 11,
   "ja": "「あれはたしか、\n　１７年前に海へ沈んだはず……」",
-  "en": ""
+  "en": "\"That thing should've sunk\n into the sea 17 years ago...\""
  },
  {
   "id": 12,
@@ -92,47 +92,47 @@
  {
   "id": 18,
   "ja": "「え？カード？やるかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Huh? Cards? Shall we?\"\nYes\nNo"
  },
  {
   "id": 19,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、バラムのルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Balamb rules\n with ours, for a game?\""
  },
  {
   "id": 20,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、ガルバディアのルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Galbadia rules\n with ours, for a game?\""
  },
  {
   "id": 21,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、トラビアのルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Trabia rules\n with ours, for a game?\""
  },
  {
   "id": 22,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、セントラのルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Centra rules\n with ours, for a game?\""
  },
  {
   "id": 23,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、ドールのルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Dollet rules\n with ours, for a game?\""
  },
  {
   "id": 24,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、Ｆ．Ｈ．のルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the F.H. rules\n with ours, for a game?\""
  },
  {
   "id": 25,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、宇宙のルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Space rules\n with ours, for a game?\""
  },
  {
   "id": 26,
   "ja": "「当然このエリアにはないルールを\n　知っているのだろうね。\n　ここと、エスタのルールをまぜて、\n　ゲームしないかね？」",
-  "en": ""
+  "en": "\"Naturally, you must know rules\n not found in this area.\n How about mixing in the Esta rules\n with ours, for a game?\""
  },
  {
   "id": 27,

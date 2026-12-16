@@ -7,82 +7,82 @@
  {
   "id": 1,
   "ja": "官邸の衛兵\n「こちら側は、ＲＩＧＨＴＳＩＤＥと呼ばれています。\n　町の出入り口へは右側の道へどうぞ」{01}「{06:25}【ルナゲート】{06:27}ですよね、でしたら街を出て東です。\n　リフターに乗ると街の出口まで早いですよ」",
-  "en": ""
+  "en": "Palace Guard\n\"This side is called RIGHTSIDE.\n To the city entrance, take the right road\"{01}\"The {06:25}[Luna Gate]{06:27}? Leave the city, go east.\n The lifter gets you to the city exit fast\""
  },
  {
   "id": 2,
   "ja": "官邸の衛兵\n「ルナゲートでしたら、街をでないと……\n　遠いので出口のレンタカーを使った方がいいですよ」",
-  "en": ""
+  "en": "Palace Guard\n\"For the Luna Gate, you must leave the city...\n It's far, so use a rental car at the exit\""
  },
  {
   "id": 3,
   "ja": "官邸の衛兵\n「あれが、もしかして、ルナ研にあった……\n　ものなのでしょうか？」",
-  "en": ""
+  "en": "Palace Guard\n\"Could that be... the thing that was\n at the Luna Lab?\""
  },
  {
   "id": 4,
   "ja": "官邸の衛兵\n「こちら側は、ＬＥＦＴＳＩＤＥと呼ばれています。\n　リフレッシュしておいたほうがよいでしょう」{01}「左側の道のリフターでどうぞ。\n　ちょっと遠いですけど、エアステーション経由で\n　終点まで行けばリフレッシュエリアを通過できますよ」",
-  "en": ""
+  "en": "Palace Guard\n\"This side is called LEFTSIDE.\n You should refresh yourselves\"{01}\"Take the lifter on the left road.\n It's a bit far, but ride via the Air Station\n to the end to pass through the refresh area\""
  },
  {
   "id": 5,
   "ja": "官邸の衛兵\n「外周をまわれば、買い物も、リフレッシュも\n　できますよ、ゆっくり見てまわってください」",
-  "en": ""
+  "en": "Palace Guard\n\"Go around the outer ring and you can shop\n and refresh too, so take your time\""
  },
  {
   "id": 6,
   "ja": "官邸の衛兵\n「はじめてみます、大丈夫なのでしょうか？」",
-  "en": ""
+  "en": "Palace Guard\n\"I've never seen it before, will we be OK?\""
  },
  {
   "id": 7,
   "ja": "官邸の衛兵\n「……応援が遅いぞ！！」",
-  "en": ""
+  "en": "Palace Guard\n\"...Backup's late!!\""
  },
  {
   "id": 8,
   "ja": "官邸の衛兵\n「……パンドラに近づいたら……\n　ガルバディアが……」",
-  "en": ""
+  "en": "Palace Guard\n\"...When we got near Pandora...\n Galbadia...\""
  },
  {
   "id": 9,
   "ja": "「……いったいあれは何なの？\n　……何がおこるの？」",
-  "en": ""
+  "en": "\"...What on earth is that?\n ...What's going to happen?\""
  },
  {
   "id": 10,
   "ja": "「何が起ってるのか聞きに来たんだけど\n　官邸に誰もいないんだよ……」",
-  "en": ""
+  "en": "\"I came to ask what's going on,\n but there's nobody at the Palace...\""
  },
  {
   "id": 11,
   "ja": "「さっきの、車……珍しいわね……」",
-  "en": ""
+  "en": "\"That car just now... how unusual...\""
  },
  {
   "id": 12,
   "ja": "「{0E:21}の外から人が来るなんて\n　何年ぶり……おや」",
-  "en": ""
+  "en": "\"How many years since people came\n from outside {0E:21}... oh my\""
  },
  {
   "id": 13,
   "ja": "「また、オダイン博士が何か？……」",
-  "en": ""
+  "en": "\"Is Dr. Odine up to something again?...\""
  },
  {
   "id": 14,
   "ja": "「どうなのかしらねぇ……」",
-  "en": ""
+  "en": "\"I wonder...\""
  },
  {
   "id": 15,
   "ja": "「え！？」",
-  "en": ""
+  "en": "\"Huh!?\""
  },
  {
   "id": 16,
   "ja": "「観光？……まさかね……\n　官邸から出てきた所を見ると\n　安心できる人なのですね？」",
-  "en": ""
+  "en": "\"Sightseeing?... Surely not...\n Seeing as you came out of the Palace,\n you must be people we can trust?\""
  },
  {
   "id": 17,
@@ -117,52 +117,52 @@
  {
   "id": 23,
   "ja": "「仕事中だけど……カードしますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"I'm on duty, but... shall we play cards?\"\nYes\nNo"
  },
  {
   "id": 24,
   "ja": "「あ、あらまぁ、外の人と勝負するのは\n　うれしいわ、します？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh, my, playing someone from outside\n would be lovely, shall we?\"\nYes\nNo"
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知ってますよね？\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 33,

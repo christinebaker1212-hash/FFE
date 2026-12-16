@@ -12,47 +12,47 @@
  {
   "id": 2,
   "ja": "「……あれに近づこうとしたらガルバディアが……」",
-  "en": ""
+  "en": "\"...When we tried to get near it, Galbadia...\""
  },
  {
   "id": 3,
   "ja": "「……うう……\n　避難警告は間に合ったろうか……」",
-  "en": ""
+  "en": "\"...Ugh...\n did the evacuation warning get out in time...\""
  },
  {
   "id": 4,
   "ja": "「そのプレートリフターに乗れば\n　官邸にも、街の出口にもいけますよ」",
-  "en": ""
+  "en": "\"Ride that Plate Lifter and you can go\n to the Palace or the city exit\""
  },
  {
   "id": 5,
   "ja": "「いったいあれは何なのでしょう……」",
-  "en": ""
+  "en": "\"What on earth is that...\""
  },
  {
   "id": 6,
   "ja": "「オダイン博士……\n　研究所にいますよ……」",
-  "en": ""
+  "en": "\"Dr. Odine...\n is in the laboratory...\""
  },
  {
   "id": 7,
   "ja": "「オダイン博士……あんまり\n　人のことを考えない人だから……」{01}「ほんとに……\n　きをつけたほうがいいよ……」",
-  "en": ""
+  "en": "\"Dr. Odine... doesn't think\n much about other people, so...\"{01}\"really...\n you'd better be careful...\""
  },
  {
   "id": 8,
   "ja": "（だろうな、{03:34}……心配だな……）",
-  "en": ""
+  "en": "(I'll bet, {03:34}... I'm worried...)"
  },
  {
   "id": 9,
   "ja": "官邸前広場行き\n首都入口行き\nエアステーション行き\nキャンセル",
-  "en": ""
+  "en": "To Presidential Palace Plaza\nTo Capital Entrance\nTo Air Station\nCancel"
  },
  {
   "id": 10,
   "ja": "……ヒュゥ……",
-  "en": ""
+  "en": "...Fwoo..."
  },
  {
   "id": 11,
@@ -62,32 +62,32 @@
  {
   "id": 12,
   "ja": "ゼル\n「こんな時にこわれんなよ！！」",
-  "en": ""
+  "en": "Zell\n\"Don't break down at a time like this!!\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「あそこか！」",
-  "en": ""
+  "en": "Zell\n\"Over there!\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「どこまできてるんだ？」",
-  "en": ""
+  "en": "Zell\n\"How far's it come?\""
  },
  {
   "id": 15,
   "ja": "「巡回です」",
-  "en": ""
+  "en": "\"On patrol\""
  },
  {
   "id": 16,
   "ja": "「大変です」",
-  "en": ""
+  "en": "\"It's terrible\""
  },
  {
   "id": 17,
   "ja": "「危険です」",
-  "en": ""
+  "en": "\"It's dangerous\""
  },
  {
   "id": 18,
@@ -122,47 +122,47 @@
  {
   "id": 24,
   "ja": "「カードでも、つきあうかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Up for some cards, maybe?\"\nYes\nNo"
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、バラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、ガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、トラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、セントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、ドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、Ｆ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているんだろ？\n　ここと、エスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n Let's mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 33,
