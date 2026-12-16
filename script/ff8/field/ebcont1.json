@@ -2,97 +2,97 @@
  {
   "id": 0,
   "ja": "本日のＣＤはここまでです\nディスク３もここまでとなります",
-  "en": ""
+  "en": "That's all for today's CD\nThis is also the end of Disc 3"
  },
  {
   "id": 1,
   "ja": "{03:30}\n「エルオーネを取り戻しに来た」",
-  "en": ""
+  "en": "{03:30}\n\"We've come to take back Ellone\""
  },
  {
   "id": 2,
   "ja": "サイファー\n「お客さんみたいだぜ。\n　相手してやってくれ」",
-  "en": ""
+  "en": "Seifer\n\"Looks like we've got guests.\n Show 'em a good time\""
  },
  {
   "id": 3,
   "ja": "風神\n「雷神、止！」",
-  "en": ""
+  "en": "Fujin\n\"RAIJIN, HALT!\""
  },
  {
   "id": 4,
   "ja": "サイファー\n「なんだあ？」",
-  "en": ""
+  "en": "Seifer\n\"What's this?\""
  },
  {
   "id": 5,
   "ja": "雷神\n「もうやめるもんよ……」",
-  "en": ""
+  "en": "Raijin\n\"Let's stop this already, ya know...\""
  },
  {
   "id": 6,
   "ja": "風神\n「向行」",
-  "en": ""
+  "en": "Fujin\n\"ADVANCE\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「部屋から出ていろ。\n　ラグナが迎えに来てくれるはずだ」",
-  "en": ""
+  "en": "{03:30}\n\"Get out of the room.\n Laguna should be coming to get you\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「騎士ごっこを続ける気か？」",
-  "en": ""
+  "en": "{03:30}\n\"You still want to play knight?\""
  },
  {
   "id": 9,
   "ja": "サイファー\n「騎士は廃業した」",
-  "en": ""
+  "en": "Seifer\n\"I'm out of the knight business\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「今の俺は若き革命家ってとこだな」",
-  "en": ""
+  "en": "Seifer\n\"Right now, I'm a young revolutionary, I'd say\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「なにやってんだよ」",
-  "en": ""
+  "en": "{03:30}\n\"What are you doing?\""
  },
  {
   "id": 12,
   "ja": "サイファー\n「いつでもデカイこと\n　やってたいんだよ！」",
-  "en": ""
+  "en": "Seifer\n\"I always wanna be\n doing something big!\""
  },
  {
   "id": 13,
   "ja": "サイファー\n「止まってたくねえ。\n　俺は走り続けてみせる！」",
-  "en": ""
+  "en": "Seifer\n\"I don't wanna stand still.\n I'll keep on running, you'll see!\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「ここまで来たんだからよ、\n　俺はゴールってやつを見てやるぜ！」",
-  "en": ""
+  "en": "Seifer\n\"I've come this far, so\n I'm gonna see this thing called the finish line!\""
  },
  {
   "id": 15,
   "ja": "サイファー\n「おまえらには見せて\n　やらねえけどな！」",
-  "en": ""
+  "en": "Seifer\n\"Not that I'll let\n you guys see it!\""
  },
  {
   "id": 16,
   "ja": "（サイファー……）",
-  "en": ""
+  "en": "(Seifer...)"
  },
  {
   "id": 17,
   "ja": "{03:34}\n「サイファー……」",
-  "en": ""
+  "en": "{03:34}\n\"Seifer...\""
  },
  {
   "id": 18,
   "ja": "サイファー\n「まだだ！」{01}「まだ、終わりじゃないぜ、\n　{03:30}！！」",
-  "en": ""
+  "en": "Seifer\n\"Not yet!\"{01}\"It's not over yet,\n {03:30}!!\""
  },
  {
   "id": 19,
@@ -102,56 +102,56 @@
  {
   "id": 20,
   "ja": "{03:30}\n「{03:34}？！」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}?!\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「{03:30}！！\n　サイファーが{03:34}を！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}!!\n Seifer's got {03:34}!\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「{03:30}！\n　サ、サイファーが{03:34}を連れていったわ！」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}!\n S-Seifer took {03:34} away!\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「{03:30}ー\n　サイファーが{03:34}を連れてっちゃったよぉ！」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}-\n Seifer took {03:34} awaaay!\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「サイファーが{03:34}を\n　つれってた！！」",
-  "en": ""
+  "en": "Irvine\n\"Seifer tooked\n {03:34} away!!\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「す、すまねぇ\n　{03:34}のやつ、どうしても\n　{03:30}のそばにいるんだってきかなくて」",
-  "en": ""
+  "en": "Zell\n\"S-sorry,\n {03:34} wouldn't listen, she kept sayin'\n she had to be by {03:30}'s side\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「ご、ごめんなさい\n　{03:34}、どうしても{03:30}のそばに\n　行きたいってきかなくて」",
-  "en": ""
+  "en": "Quistis\n\"I-I'm sorry,\n {03:34} wouldn't listen, she insisted\n on going to {03:30}'s side\""
  },
  {
   "id": 27,
   "ja": "セルフィ\n「ごめん、{03:34}ってば\n　どうしても、{03:30}のそばにいたいって\n　ここまで来ちゃったんだよぉ」",
-  "en": ""
+  "en": "Selphie\n\"Sorry, {03:34} just\n really wanted to be by {03:30}'s side,\n so she came all the way here\""
  },
  {
   "id": 28,
   "ja": "アーヴァイン\n「{03:34}がさぁ、どうしても\n　{03:30}のそばにいたいって言うから\n　連れてきたんだけど…。すまない…」",
-  "en": ""
+  "en": "Irvine\n\"{03:34}, y'know, said she\n really wanted to be by {03:30}'s side,\n so I brought her... Sorry...\""
  },
  {
   "id": 29,
   "ja": "{03:30}\n「とにかく、サイファーを追うぞ！」",
-  "en": ""
+  "en": "{03:30}\n\"Anyway, we're going after Seifer!\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「とにかく、サイファーを追うぞ！」",
-  "en": ""
+  "en": "{03:30}\n\"Anyway, we're going after Seifer!\""
  }
 ]

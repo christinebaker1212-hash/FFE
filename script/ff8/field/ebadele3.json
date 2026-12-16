@@ -7,47 +7,47 @@
  {
   "id": 1,
   "ja": "{03:30}\n「魔女アデル復活を阻止する。\n　カプセルを破壊するぞ」",
-  "en": ""
+  "en": "{03:30}\n\"We stop the Witch Adel's revival.\n We're destroying the capsule\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「これが……」",
-  "en": ""
+  "en": "{03:30}\n\"So this is...\""
  },
  {
   "id": 3,
   "ja": "{03:34}\n「これが……この時代の\n　もう　人の魔女アデル……」",
-  "en": ""
+  "en": "{03:34}\n\"So this is... this era's\n other  Witch, Adel...\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「{03:34}！！\n　なぜ、来たんだ！」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}!!\n Why did you come!\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「だって……\n　いつも、{03:30}のそばに……」",
-  "en": ""
+  "en": "{03:34}\n\"Because...\n I'm always by {03:30}'s side...\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「あぶねぇ！！」",
-  "en": ""
+  "en": "Zell\n\"Look out!!\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「あぶない！」",
-  "en": ""
+  "en": "Quistis\n\"Look out!\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「あぶな～い！！」",
-  "en": ""
+  "en": "Selphie\n\"Look ouuut!!\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「{03:34}！！！」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}!!!\""
  },
  {
   "id": 10,
@@ -57,56 +57,56 @@
  {
   "id": 11,
   "ja": "{03:30}\n「サイファーー！！！」",
-  "en": ""
+  "en": "{03:30}\n\"Seiferrr!!!\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「サイファー！　やめなさいよ！」",
-  "en": ""
+  "en": "{03:34}\n\"Seifer!  Stop it!\""
  },
  {
   "id": 13,
   "ja": "{03:34}\n「もう気がすんだでしょ！」",
-  "en": ""
+  "en": "{03:34}\n\"Haven't you had enough already!\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「あなたホントはそんな人じゃない！」",
-  "en": ""
+  "en": "{03:34}\n\"You're not really that kind of person!\""
  },
  {
   "id": 15,
   "ja": "サイファー\n「もう戻れねえんだよ！\n　どこにも行けねえんだよ！」",
-  "en": ""
+  "en": "Seifer\n\"I can't go back now!\n There's nowhere left for me to go!\""
  },
  {
   "id": 16,
   "ja": "サイファー\n「魔女はひとつに！\n　アルティミシア様のお望みだ！」",
-  "en": ""
+  "en": "Seifer\n\"The witches become one!\n It's Lady Ultimecia's wish!\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「……かわいそうなサイファー」",
-  "en": ""
+  "en": "{03:34}\n\"...Poor Seifer\""
  },
  {
   "id": 18,
   "ja": "{03:34}\n「こんなこと、終わりにしよう？　ね？」",
-  "en": ""
+  "en": "{03:34}\n\"Let's end all this, OK?  Please?\""
  },
  {
   "id": 19,
   "ja": "サイファー\n「{03:34}……」",
-  "en": ""
+  "en": "Seifer\n\"{03:34}...\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「サイファー！！　やめろ！」",
-  "en": ""
+  "en": "{03:30}\n\"Seifer!!  Stop!\""
  },
  {
   "id": 21,
   "ja": "サイファー\n「{03:34}とアデル！　魔女はひとつに！\n　よく見てろよ、{03:30}！」",
-  "en": ""
+  "en": "Seifer\n\"{03:34} and Adel!  The witches become one!\n Watch closely, {03:30}!\""
  }
 ]

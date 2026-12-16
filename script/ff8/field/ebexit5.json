@@ -2,42 +2,42 @@
  {
   "id": 0,
   "ja": "ラグナ\n「もしかして……」",
-  "en": ""
+  "en": "Laguna\n\"Don't tell me...\""
  },
  {
   "id": 1,
   "ja": "キロス\n「最悪な……」",
-  "en": ""
+  "en": "Kiros\n\"The worst...\""
  },
  {
   "id": 2,
   "ja": "ウォード\n「パターン……？」",
-  "en": ""
+  "en": "Ward\n\"...scenario?\""
  },
  {
   "id": 3,
   "ja": "ラグナ\n「くっそ～～！\n　足の裏かきてぇ～～！」",
-  "en": ""
+  "en": "Laguna\n\"Dammit~~!\n I wanna scratch the soles of my feet~~!\""
  },
  {
   "id": 4,
   "ja": "ラグナ\n「くぁ～～！\n　背中がかいぃぜぇ～～！」",
-  "en": ""
+  "en": "Laguna\n\"Gaah~~!\n My back's itchy~~!\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「ぬぅ～～！\n　鼻の頭がムズムズする～～！」",
-  "en": ""
+  "en": "Laguna\n\"Nnngh~~!\n The tip of my nose is ticklin'~~!\""
  },
  {
   "id": 6,
   "ja": "ラグナ\n「だぁぁ～～！\n　トイレ行きてぇ～～！」",
-  "en": ""
+  "en": "Laguna\n\"Daaah~~!\n I gotta go to the bathroom~~!\""
  },
  {
   "id": 7,
   "ja": "ラグナ\n「あぁ～～！\n　腹が減ってきたぜ～～！」",
-  "en": ""
+  "en": "Laguna\n\"Aaah~~!\n I'm gettin' hungry~~!\""
  },
  {
   "id": 8,
@@ -47,26 +47,26 @@
  {
   "id": 9,
   "ja": "バトル１（ハッチ作動してない）",
-  "en": ""
+  "en": "Battle 1 (hatch not activated)"
  },
  {
   "id": 10,
   "ja": "バトル２（小岩動かしてない）",
-  "en": ""
+  "en": "Battle 2 (small rock not moved)"
  },
  {
   "id": 11,
   "ja": "バトル３（大岩動かしてない）",
-  "en": ""
+  "en": "Battle 3 (big rock not moved)"
  },
  {
   "id": 12,
   "ja": "バトル４（落ちそうになってない）",
-  "en": ""
+  "en": "Battle 4 (didn't almost fall)"
  },
  {
   "id": 13,
   "ja": "バトル５（ラスト・必須バトル）",
-  "en": ""
+  "en": "Battle 5 (last, mandatory battle)"
  }
 ]

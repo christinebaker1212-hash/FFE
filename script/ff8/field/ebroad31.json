@@ -2,47 +2,47 @@
  {
   "id": 0,
   "ja": "ラグナ\n「なんだ、こりゃ？{09:50}\n　青と赤のスイッチと導火線２本……？」",
-  "en": ""
+  "en": "Laguna\n\"What's this?{09:50}\n Blue and red switches and two fuses...?\""
  },
  {
   "id": 1,
   "ja": "キロス\n「ダイナマイトの……\n　作動装置じゃないのか？」",
-  "en": ""
+  "en": "Kiros\n\"Isn't it...\n a dynamite trigger?\""
  },
  {
   "id": 2,
   "ja": "ラグナ\n「なるほど、なるほど～」{01}「青い導火線は短いから\n　そこの岩用で……？」{01}「赤いやつは長いから\n　遠くの岩につながってる……ってとこか？」",
-  "en": ""
+  "en": "Laguna\n\"I see, I see~\"{01}\"The blue fuse is short,\n so it's for the rock right there...?\"{01}\"The red one's long,\n so it goes to a far rock... somethin' like that?\""
  },
  {
   "id": 3,
   "ja": "ウォード\n「おい！　ラグナ……おまえまさかっ！」{01}「どんくらいの破壊力があるか\n　わからんダイナマイトを、今ここで使う気か！？」",
-  "en": ""
+  "en": "Ward\n\"Hey!  Laguna... don't tell me!\"{01}\"You mean to use dynamite here, now,\n not knowin' how much blasting power it's got!?\""
  },
  {
   "id": 4,
   "ja": "ラグナ\n「どうせ、大した破壊力はねぇはずさ。\n　作動装置がここにあるってことは\n　ここにいりゃ、被害がないってこった」",
-  "en": ""
+  "en": "Laguna\n\"It can't have much blasting power anyway.\n The trigger being here means\n we're safe staying here\""
  },
  {
   "id": 5,
   "ja": "ウォード\n「まぁ……確かに……」",
-  "en": ""
+  "en": "Ward\n\"Well... I guess...\""
  },
  {
   "id": 6,
   "ja": "ラグナ\n「さぁってと」",
-  "en": ""
+  "en": "Laguna\n\"All righty, then\""
  },
  {
   "id": 7,
   "ja": "ラグナ\n「どうすっかなぁ～」\n青いスイッチを押す（近い岩）\n赤いスイッチを押す（遠い岩）\nやっぱりやめる",
-  "en": ""
+  "en": "Laguna\n\"What to do~\"\nPress the blue switch (near rock)\nPress the red switch (far rock)\nNever mind"
  },
  {
   "id": 8,
   "ja": "ラグナ\n「爆風が来るぞ！！\n　逃げろ！！」",
-  "en": ""
+  "en": "Laguna\n\"Here comes the blast!!\n Run!!\""
  },
  {
   "id": 9,
@@ -52,67 +52,67 @@
  {
   "id": 10,
   "ja": "キロス\n「思いのほか……小さい音だったな」",
-  "en": ""
+  "en": "Kiros\n\"That was... quieter than expected\""
  },
  {
   "id": 11,
   "ja": "ウォード\n「爆風が来るんじゃなかったのか？」",
-  "en": ""
+  "en": "Ward\n\"Wasn't a blast supposed to come?\""
  },
  {
   "id": 12,
   "ja": "ラグナ\n「だから、最初に言ったろ？\n　たいした破壊力は無いってよ！」",
-  "en": ""
+  "en": "Laguna\n\"See, didn't I say so at the start?\n It doesn't have much blasting power!\""
  },
  {
   "id": 13,
   "ja": "ラグナ\n「なんだ？\n　このスイッチ壊れてるのか？」{01}「……いや……違うか？\n　先にでかい岩、ゴロゴロ転がしちまったから\n　導火線がダメになったみてぇだな……」",
-  "en": ""
+  "en": "Laguna\n\"What?\n Is this switch broken?\"{01}\"...No... wait, that's not it?\n I rolled that big rock first,\n so it looks like the fuse got wrecked...\""
  },
  {
   "id": 14,
   "ja": "ラグナ\n「それは、もう押したスイッチだ……確か」",
-  "en": ""
+  "en": "Laguna\n\"That's the switch I already pressed... I think\""
  },
  {
   "id": 15,
   "ja": "ラグナ\n「もう用はなさそうだな……」",
-  "en": ""
+  "en": "Laguna\n\"Don't think we need it anymore...\""
  },
  {
   "id": 16,
   "ja": "ラグナ\n「ここなら、そんなに爆風もこねぇな。\n　ふつ～～～に待機だ」",
-  "en": ""
+  "en": "Laguna\n\"The blast won't reach here much.\n We just wait, nice and noooormal\""
  },
  {
   "id": 17,
   "ja": "ラグナ\n「なな！？」",
-  "en": ""
+  "en": "Laguna\n\"Wh-what!?\""
  },
  {
   "id": 18,
   "ja": "キロス\n「思いのほか……大きい音だったな」",
-  "en": ""
+  "en": "Kiros\n\"That was... louder than expected\""
  },
  {
   "id": 19,
   "ja": "ウォード\n「普通に待機だったんじゃないのか？」",
-  "en": ""
+  "en": "Ward\n\"Weren't we just waitin', nice and normal?\""
  },
  {
   "id": 20,
   "ja": "ラグナ\n「だから、最初に言ったろ？\n　破壊力がわかんねぇものは\n　よく確かめてからだな……」",
-  "en": ""
+  "en": "Laguna\n\"See, didn't I say so at the start?\n Somethin' with unknown blasting power,\n you gotta check carefully first...\""
  },
  {
   "id": 21,
   "ja": "ウォード\n「それは俺が言ったんだよな、確か？」",
-  "en": ""
+  "en": "Ward\n\"I'm the one who said that, wasn't I?\""
  },
  {
   "id": 22,
   "ja": "ラグナ\n「……ま……まあ、いっじゃねっか。\n　こうして、ピンピンしてんだからよ！」",
-  "en": ""
+  "en": "Laguna\n\"...W... well, so what.\n We're all fit as a fiddle, ain't we!\""
  },
  {
   "id": 23,
