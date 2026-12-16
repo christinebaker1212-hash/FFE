@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{0E:20}兵\n「レジスタンスの野郎を通したら……\n　おまえのかわいいお子ちゃまが\n　どうなるか……{09:60}わかってるよな」",
-  "en": "{0E:20} Soldier\n\"If you let any resistance punks through...\n you know what happens to\n your cute little kiddo...{09:60} right.\""
+  "en": "{0E:20} Soldier\n\"If you let any resistance punks through...\n you know what happens to\n your cute little kiddo...{09:60} right?\""
  },
  {
   "id": 1,
@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "警備兵\n「……そういうおまえは\n　言いなりになって\n　今……{09:60}幸せなのか？」",
-  "en": "Guard\n\"...And you, who obey,\n are you...{09:60}\n happy now?\""
+  "en": "Guard\n\"...And you,\n doing as you're told,\n are you...{09:60} happy now?\""
  },
  {
   "id": 5,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "警備兵\n「私に言わせれば……\n　自分の足で自ら歩むことを放棄した\n　おまえのほうがバカだ」",
-  "en": "Guard\n\"If you ask me...\n you, who gave up walking\n on your own feet, are the stupid one.\""
+  "en": "Guard\n\"If you ask me...\n you're the stupid one, for giving up\n walking on your own two feet.\""
  },
  {
   "id": 7,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "警備兵\n「街中も外も、今は\n　{0E:20}兵がうろうろしている」{01}「大統領の訪問がひと段落するまでは\n　活動しにくいだろうが頑張れよ！」",
-  "en": "Guard\n\"In town and out, right now,\n {0E:20} soldiers are swarming around.\"{01}\"It'll be hard to act until the President's\n visit settles down, but hang in there!\""
+  "en": "Guard\n\"Right now, {0E:20} soldiers are\n swarming all over, in town and out.\"{01}\"It'll be hard to act until the President's\n visit settles down, but hang in there!\""
  },
  {
   "id": 13,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "警備兵\n「おい……！\n　列車には乗らないのか？\n　街の外を徒歩で行くつもりか？」",
-  "en": "Guard\n\"Hey...!\n You're not taking the train?\n You mean to go outside town on foot?\""
+  "en": "Guard\n\"Hey...!\n You're not taking the train?\n You mean to leave town on foot?\""
  },
  {
   "id": 17,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "警備兵\n「そのほうがいい。\n　列車で行ったほうが確実だよ」",
-  "en": "Guard\n\"That's better.\n The train's the surer way.\""
+  "en": "Guard\n\"That's wise.\n The train's the surer way.\""
  },
  {
   "id": 20,
@@ -117,17 +117,17 @@
  {
   "id": 23,
   "ja": "警備兵\n「当分、派手な行動は控えたほうがいいな」{01}「個人的には、派手な立ち回り\n　……{09:50}大歓迎なんだがな」",
-  "en": "Guard\n\"Better hold off on flashy moves for a while.\"{01}\"Personally, a flashy brawl...\n ...{09:50}I'd welcome it.\""
+  "en": "Guard\n\"Better hold off on flashy moves for a while.\"{01}\"Personally, a flashy brawl...\n ...{09:50}would be more than welcome.\""
  },
  {
   "id": 24,
   "ja": "警備兵\n「……何があってもうろたえない」{01}「それが……{09:50}\n　プロってものさ」",
-  "en": "Guard\n\"...Never flustered, no matter what.\"{01}\"That's...{09:50}\n what a pro is.\""
+  "en": "Guard\n\"...Never get flustered, no matter what.\"{01}\"That's...{09:50}\n what a pro is.\""
  },
  {
   "id": 25,
   "ja": "警備兵\n「いくら娘が猫好きだからって」{01}「……{09:50}それは\n　どうかと思うぞ……相棒よ」",
-  "en": "Guard\n\"Even if your daughter loves cats.\"{01}\"...{09:50}that's\n a bit much... partner.\""
+  "en": "Guard\n\"I know your daughter loves cats, but...\"{01}\"...{09:50}that's\n a bit much... partner.\""
  },
  {
   "id": 26,

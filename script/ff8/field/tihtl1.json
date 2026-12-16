@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "「やだ、{03:34}ちゃん\n　子持ちのおばさん捕まえて」{01}「お姉さんなんて……嬉しいねぇ。\n　頑張っておいで、応援してるから！」",
-  "en": "\"Oh, {03:34} dear, callin'\n a mother of kids like me.\"{01}\"'sis'... how sweet.\n Go give 'em your best, I'm rootin' for you!\""
+  "en": "\"Oh, {03:34} dear, an old mom\n like me...?\"{01}\"Callin' me 'sis'... how sweet.\n Go give 'em your best, I'm rootin' for you!\""
  },
  {
   "id": 4,
   "ja": "「まだ兵士がいるから、泊まるのは\n　やめといたほうがいいね……」{01}「それより、身を隠せるところに\n　早く行きなさい」{01}「おばさんや、{03:34}ちゃんが\n　待ってるんじゃないのかい？」",
-  "en": "\"There's still soldiers around, so\n best not stay here...\"{01}\"More importantly, hurry along\n somewhere you can hide.\"{01}\"Isn't the lady\n waitin' for you, {03:34} dear?\""
+  "en": "\"There's still soldiers around, so\n best not stay here...\"{01}\"More importantly, hurry along\n somewhere you can hide.\"{01}\"Ain't the lady and {03:34} dear\n waitin' for you?\""
  },
  {
   "id": 5,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "「父さんが作ったんだけど……\n　ほめてもらえると……なんか{09:60}\n　嬉しいわね……変な感じ」",
-  "en": "\"My dad made it, but...\n hearing it praised... it kinda{09:60}\n makes me happy... weird feeling.\""
+  "en": "\"My dad made it, but...\n hearing it praised... it kinda{09:60}\n makes me happy... it's a weird feeling.\""
  },
  {
   "id": 19,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "「……冗談のほうが\n　本音がよく出るって聞くけど……」",
-  "en": "\"...They say jokes are when\n people's real feelings come out...\""
+  "en": "\"...They say people's true feelings\n come out most when they're joking...\""
  },
  {
   "id": 22,
@@ -132,12 +132,12 @@
  {
   "id": 26,
   "ja": "「あとは……風車は問題ないとして\n　他の要チェックなところは……う～ん奥が深いわ」",
-  "en": "\"Then... the windmill's fine, so\n what else needs checking... hmm, it's deep.\""
+  "en": "\"Then... the windmill's fine, so\n what else to check... hmm, it's tricky.\""
  },
  {
   "id": 27,
   "ja": "「いつか、この模型を越える\n　究極のジオラマを作るのが私の夢！」",
-  "en": "\"Someday, building the ultimate diorama\n that beats this model is my dream!\""
+  "en": "\"My dream is to someday build the ultimate\n diorama that beats this model!\""
  },
  {
   "id": 28,

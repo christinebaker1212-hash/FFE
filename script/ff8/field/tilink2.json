@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{03:34}\n「ここが{06:25}【ふたつ目の連結部】{06:27}よ。\n　２回目の切り放しね」",
-  "en": "{03:34}\n\"This is the {06:25}[second coupler]{06:27}.\n The second decoupling.\""
+  "en": "{03:34}\n\"This is the {06:25}[second coupler]{06:27}.\n Time for the second decoupling.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "{03:34}\n「今回は、{03:30}は１人で確認しないといけないね」{01}「{05:33}を押している間は、右を確認できて\n　離せば元に戻るから」",
-  "en": "{03:34}\n\"This time, {03:30} has to keep watch alone.\"{01}\"While you hold {05:33}, you can check right,\n and let go to go back.\""
+  "en": "{03:34}\n\"This time, {03:30} has to keep watch alone.\"{01}\"While you hold {05:33}, you can check right,\n and let go to look back.\""
  },
  {
   "id": 3,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:34}\n「もちろん、入力する時はタイミングと素早さも必要よ。\n　ひとつのパスコード受付終了までは、約５秒」{01}「それまでによっつの数字を入力できなければ\n　即座にパスコードが変更になって、今までの入力が\n　無駄になっちゃうから気を付けてね」{01}「その場合は、すぐあきらめてね。\n　次のパスコードの指示を、わたしが出すまで待つか\n　いったん上に戻るかは、{03:30}の好きなようにして」",
-  "en": "{03:34}\n\"Of course, you need timing and speed too.\n Each one's accepted for about 5 seconds.\"{01}\"If you can't enter four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\"{01}\"If that happens, give up right away.\n Wait for me to call the next passcode,\n or go back up, whatever {03:30} likes.\""
+  "en": "{03:34}\n\"Of course, you need timing and speed too.\n Each code stays open about 5 seconds.\"{01}\"If you can't enter four digits by then,\n the passcode changes at once, and what\n you entered is wasted, so be careful.\"{01}\"If that happens, give up right away.\n Wait for me to call the next passcode,\n or go back up... it's up to you, {03:30}.\""
  },
  {
   "id": 10,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "{03:34}\n「じゃぁ、始めよっか、{03:30}」",
-  "en": "{03:34}\n\"Okay, let's begin, {03:30}\""
+  "en": "{03:34}\n\"Okay, let's begin, {03:30}.\""
  },
  {
   "id": 14,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "{03:34}\n「護衛に見つからないようにするコツは……」{01}「まず、２人の護衛が見回りを終わった直後に\n　ワイヤーで下りるようにするの」{01}「そこで、ひとつかふたつ、入力に成功したら\n　すぐ上に戻るっていうパターンが一番安全かな」{01}「でも、時間は限りあるから\n　あんまり慎重になりすぎるのもダメだよ」",
-  "en": "{03:34}\n\"The trick to not getting spotted...\"{01}\"First, go down on the wire right after\n the 2 guards finish their rounds.\"{01}\"Then, after one or two successful entries,\n come right back up, that pattern's safest.\"{01}\"But time is limited,\n so don't get too cautious, either.\""
+  "en": "{03:34}\n\"The trick to not getting spotted...\"{01}\"First, go down on the wire right after\n the 2 guards finish their rounds.\"{01}\"Then, after one or two successful entries,\n come right back up.  That pattern's safest.\"{01}\"But time is limited,\n so don't get too cautious, either.\""
  },
  {
   "id": 30,
