@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "白いＳｅｅＤ\n「……話すことは無い。\n　そう、聞こえなかったか？」",
-  "en": "White SeeD\n\"...There's nothing to talk about.\n Didn't you hear?\""
+  "en": "White SeeD\n\"...There's nothing to talk about.\n Didn't you hear me?\""
  },
  {
   "id": 15,
@@ -87,22 +87,22 @@
  {
   "id": 17,
   "ja": "白いＳｅｅＤ\n「多くの国で……『海』を『母』と呼ぶのも\n　大変、興味深いことだ……」",
-  "en": "White SeeD\n\"That many lands call the 'sea' 'mother'...\n is a very interesting thing...\""
+  "en": "White SeeD\n\"Many lands call the 'sea' 'mother'...\n I find that very interesting...\""
  },
  {
   "id": 18,
   "ja": "白いＳｅｅＤ\n「ママ先生も……\n　海のような人だった」{01}「ママ先生の海は……ある日突然、黒くにごり……\n　{09:30}やがて凍り……{09:30}最後は砕け散った。\n　僕らは、とても見ているのがつらかった……」{01}「だから、本当に、ママ先生が\n　元の優しいママ先生に戻ったって聞いて……\n　とても感謝している……ありがとう」",
-  "en": "White SeeD\n\"Mama Teacher...\n was a person like the sea, too.\"{01}\"Mama Teacher's sea... one day went black...\n {09:30}then froze...{09:30} and at last shattered.\n It was so painful for us to watch...\"{01}\"So when we heard Mama Teacher\n was truly back to her kind old self...\n we were so grateful... thank you.\""
+  "en": "White SeeD\n\"Mama Teacher...\n was a person like the sea, too.\"{01}\"Mama Teacher's sea... one day went dark...\n {09:30}then froze...{09:30} and at last shattered.\n It was so painful for us to watch...\"{01}\"So when we heard Mama Teacher\n was truly back to her kind old self...\n we were so grateful... thank you.\""
  },
  {
   "id": 19,
   "ja": "白いＳｅｅＤ\n「君の母さんは、海のような人かい……？」{01}「僕は、生まれてすぐに両親を亡くした。\n　だから、どんな人かはよく知らない」{01}「でも……覚えているはずもないのに\n　海を見る度に、母のことを感じるんだ……」{01}「人間とは……{09:30}\n　不思議なものだな……」",
-  "en": "White SeeD\n\"Is your mother like the sea...?\"{01}\"I lost my parents right after I was born.\n So I don't really know what they were like.\"{01}\"But... even though I can't remember,\n every time I see the sea, I feel my mother...\"{01}\"People...{09:30}\n are strange things...\""
+  "en": "White SeeD\n\"Is your mother like the sea...?\"{01}\"I lost my parents right after I was born.\n So I don't really know what they were like.\"{01}\"But... even though I can't remember,\n whenever I see the sea, I feel her presence...\"{01}\"People...{09:30}\n are strange creatures...\""
  },
  {
   "id": 20,
   "ja": "「うわぁぁぁ！\n　た、たいたいたい大変だ！」{01}「お船の外の人と話すなんて\n　ひひ久しぶりだぁ～～～！」",
-  "en": "\"Waaaah!\n Th-this is a b-b-big deal!\"{01}\"T-talking to someone from outside the ship,\n it's b-been a while~~~!\""
+  "en": "\"Waaaah!\n Th-this is a b-b-big deal!\"{01}\"T-talking to someone from outside the ship...\n it's b-been s-so long~~~!\""
  },
  {
   "id": 21,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「君も疲れたなら……\n　ガーデンに戻る？」\n疲れた……\n全然、平気！",
-  "en": "\"If you're tired too...\n back to Garden?\"\nI'm tired...\nI'm totally fine!"
+  "en": "\"If you're tired too...\n want to go back to Garden?\"\nI'm tired...\nI'm totally fine!"
  },
  {
   "id": 25,

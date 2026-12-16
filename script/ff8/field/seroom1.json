@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "白いＳｅｅＤリーダー\n「僕たちを育て、教えてくれた人だから」",
-  "en": "White SeeD Leader\n\"She raised us and taught us.\""
+  "en": "White SeeD Leader\n\"She's the one who raised and taught us.\""
  },
  {
   "id": 4,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "白いＳｅｅＤリーダー\n「ありがとう、{03:30}」{01}「ありがとう、バラム・ガーデンの人たち。\n　イデアの船を代表して感謝する」",
-  "en": "White SeeD Leader\n\"Thank you, {03:30}\"{01}\"Thank you, people of Balamb Garden.\n On behalf of Edea's ship, I thank you.\""
+  "en": "White SeeD Leader\n\"Thank you, {03:30}.\"{01}\"Thank you, people of Balamb Garden.\n On behalf of Edea's ship, I thank you.\""
  },
  {
   "id": 7,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "白いＳｅｅＤリーダー\n「手紙に書いてあったけど\n　エルオーネを捜しているんだろ？」",
-  "en": "White SeeD Leader\n\"The letter said\n you're looking for Ellone, right?\""
+  "en": "White SeeD Leader\n\"According to the letter,\n you're looking for Ellone, right?\""
  },
  {
   "id": 11,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "白いＳｅｅＤリーダー\n「船がたくさんいて\n　何かを捜索をしてたみたいだった」",
-  "en": "White SeeD Leader\n\"There were lots of ships,\n and they looked like they were searching.\""
+  "en": "White SeeD Leader\n\"There were lots of ships,\n and they seemed to be hunting for something.\""
  },
  {
   "id": 16,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "白いＳｅｅＤリーダー\n「ここから起こったことは……\n　僕たちの間でも意見がわかれている」",
-  "en": "White SeeD Leader\n\"What happened from here...\n even we don't agree on.\""
+  "en": "White SeeD Leader\n\"As for what happened next...\n even we don't all agree.\""
  },
  {
   "id": 22,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "白いＳｅｅＤリーダー\n「そして僕たちは……いや、僕たちのことはいいか」",
-  "en": "White SeeD Leader\n\"And then we... no, never mind about us.\""
+  "en": "White SeeD Leader\n\"And then we... no, never mind us.\""
  },
  {
   "id": 28,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "白いＳｅｅＤリーダー\n「今、僕たちの船が停泊しているのは\n　セントラ大陸の内海だよ」{01}「たしか、エスタ大陸は\n　東にあったはずだけど……\n　船で上陸したというのはあまり聞かないな」{01}「エルオーネを守るために\n　僕らは世界各地を移動したけど\n　未だエスタには入ったことがないよ……」",
-  "en": "White SeeD Leader\n\"Right now our ship's anchored\n in the inland sea of the Centra continent.\"{01}\"The Esta continent should be\n to the east, if I recall...\n but you rarely hear of landing by ship.\"{01}\"We traveled all over the world\n to protect Ellone,\n but we've never once entered Esta...\""
+  "en": "White SeeD Leader\n\"Right now our ship's anchored\n in the inland sea of the Centra continent.\"{01}\"The Esta continent should be\n to the east, if I recall...\n but I've rarely heard of landing by ship.\"{01}\"We traveled all over the world\n to protect Ellone,\n but we've never once entered Esta...\""
  },
  {
   "id": 33,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "白いＳｅｅＤリーダー\n「でも、まぁ、僕たちは住み慣れた\n　この船を捨てる気は無い……」{01}「今までと同じように\n　この船で生活していこうと\n　みんなの意見が一致したんだ」{01}「ただ、定期的に、小さなボートで\n　食料を補給しに行くのが\n　ちょっと大変なんだけどね……」",
-  "en": "White SeeD Leader\n\"But, well, we've no intention of abandoning\n this ship we're used to living on...\"{01}\"We all agreed\n to keep living on this ship\n just as we always have.\"{01}\"It's just, going out regularly\n in a small boat for food supplies\n is kind of a hassle...\""
+  "en": "White SeeD Leader\n\"But, well, we've no intention of abandoning\n this ship we're used to living on...\"{01}\"We all agreed\n to keep living on this ship\n just as we always have.\"{01}\"The only thing is, going out regularly\n in a small boat for food\n is kind of a hassle...\""
  },
  {
   "id": 36,

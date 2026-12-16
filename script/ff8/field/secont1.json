@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "ゾーン\n「じゃぁ……今日から\n　罰金１００ギル、ヨロシク！」",
-  "en": "Zone\n\"Then... starting today\n it's a 100 Gil fine, thanks!\""
+  "en": "Zone\n\"Then... starting today,\n it's a 100 Gil fine, thanks!\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "白いＳｅｅＤ\n「じゃぁ、ここには住まないほうが無難だね。\n　ゾーンも最初、魚食えなくて苦労してたんだよ」{01}「フライにすれば食べられるようになったけど\n　なんで、生や煮たのがダメで、フライだといいのか\n　そこらへんの線引きが、僕にはよくわかんないや……」",
-  "en": "White SeeD\n\"Then you'd better not live here.\n Zone had a hard time eating fish at first.\"{01}\"He got so he could eat it fried,\n but why raw or boiled's no good but fried is,\n I don't really get where he draws that line...\""
+  "en": "White SeeD\n\"Then you'd better not live here.\n Zone had a hard time eating fish at first.\"{01}\"He can eat it now if it's fried,\n but why raw or boiled is bad and fried is fine...\n I don't really get where he draws the line...\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ゾーン\n「イテ……イテテテテ\n　急に腹が……」",
-  "en": "Zone\n\"Ow... ow-ow-ow-ow\n my stomach all of a sudden...\""
+  "en": "Zone\n\"Ow... ow-ow-ow-ow...\n My stomach, all of a sudden...\""
  },
  {
   "id": 25,

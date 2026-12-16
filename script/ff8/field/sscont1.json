@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "宇宙服の男\n「しないわけにはいかねえだろ？」",
-  "en": "Man in Spacesuit\n\"Can't exactly not, can we?\""
+  "en": "Man in Spacesuit\n\"We can't exactly not, can we?\""
  },
  {
   "id": 49,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "宇宙服の男\n「おまえら、普通そういうことするか？　\n　オレを誰だと思ってるんだあ？」",
-  "en": "Man in Spacesuit\n\"Do you guys normally do stuff like that?  \n Who do you think I am, huh?\""
+  "en": "Man in Spacesuit\n\"Do you guys normally do that kind of thing?\n Who do you think I am, huh?\""
  },
  {
   "id": 56,
@@ -362,7 +362,7 @@
  {
   "id": 72,
   "ja": "管制官\n「月と星の重力バランスが微妙な位置にある時\n　月のモンスターの群れが異常な行動をおこす」{01}「たとえると海の潮の満ち引きに似ているな。\n　潮か、モンスターかの違いはあるが\n　どちらも月と星が影響をあたえあった結果だ」",
-  "en": "Controller\n\"When moon and planet gravity sit just so,\n the moon's monster herds act abnormally.\"{01}\"It's like the ebb and flow of the tide.\n Tides or monsters, the difference aside,\n both come from moon and planet's mutual pull.\""
+  "en": "Controller\n\"When moon and planet's gravity is just so,\n the moon's monster herds act strangely.\"{01}\"It's like the tide going in and out.\n One's the tide and one's monsters, but\n both result from moon and planet's pull.\""
  },
  {
   "id": 73,
@@ -407,7 +407,7 @@
  {
   "id": 81,
   "ja": "エルオーネ\n「さ、{03:34}のところに行きましょう。\n　それが目的だったんでしょ？{03:30}」",
-  "en": "Ellone\n\"Now, let's go to {03:34}.\n That's why you came, isn't it?{03:30}\""
+  "en": "Ellone\n\"Now, let's go to {03:34}.\n That's why you came, right, {03:30}?\""
  },
  {
   "id": 82,
@@ -467,7 +467,7 @@
  {
   "id": 93,
   "ja": "ピエット\n「封印ＬＶは２までしかないんだ！」",
-  "en": "Piet\n\"There are only 2 seal LVs!\""
+  "en": "Piet\n\"The seal only goes up to LV2!\""
  },
  {
   "id": 94,
@@ -482,12 +482,12 @@
  {
   "id": 96,
   "ja": "キスティス\n「見て{03:30}\n　月の表面が変化している！",
-  "en": "Quistis\n\"Look, {03:30}\n The moon's surface is changing!"
+  "en": "Quistis\n\"Look, {03:30}!\n The moon's surface is changing!"
  },
  {
   "id": 97,
   "ja": "{03:30}\n「モンスターがあふれだしそうだ」",
-  "en": "{03:30}\n\"Looks like monsters are about to overflow.\""
+  "en": "{03:30}\n\"The monsters look ready to spill over.\""
  },
  {
   "id": 98,
@@ -517,12 +517,12 @@
  {
   "id": 103,
   "ja": "エルオーネ\n「危険よ！　月の涙がせまってきているわ。\n　このままだと{03:34}がモンスターの\n　滝に飲み込まれる！」",
-  "en": "Ellone\n\"Danger!  The Lunar Tears are closing in.\n At this rate {03:34}'ll be swallowed\n by a waterfall of monsters!\""
+  "en": "Ellone\n\"It's dangerous!  The Lunar Tears are near.\n At this rate, {03:34}'ll be swallowed\n by a waterfall of monsters!\""
  },
  {
   "id": 104,
   "ja": "アーヴァイン\n「{03:34}、どうしちゃったんだよ～」",
-  "en": "Irvine\n\"{03:34}, what's gotten into you~\""
+  "en": "Irvine\n\"{03:34}, what's gotten into you~?\""
  },
  {
   "id": 105,
@@ -542,7 +542,7 @@
  {
   "id": 108,
   "ja": "ピエット\n「さ、脱出だ。\n　このままだとここも危ない。\n　私についてきて」",
-  "en": "Piet\n\"Now, we escape.\n At this rate it's dangerous here too.\n Follow me.\""
+  "en": "Piet\n\"Now, we need to get out.\n At this rate, it'll be dangerous here too.\n Follow me.\""
  },
  {
   "id": 109,
@@ -552,12 +552,12 @@
  {
   "id": 110,
   "ja": "セルフィ\n「だっしゅつって言っても{03:34}が……\n　う～ん　もう！\n　どうしたらいいの？！」",
-  "en": "Selphie\n\"Escape, but {03:34}...\n Ugh, jeez!\n What're we s'posed to do!?\""
+  "en": "Selphie\n\"Escape?  But {03:34}...\n Ugh, jeez!\n What're we s'posed to do!?\""
  },
  {
   "id": 111,
   "ja": "キスティス\n「そんな事いったって{03:34}が！\n　いったいどうしたら……」",
-  "en": "Quistis\n\"Even if you say that, {03:34}...!\n What on earth can we...\""
+  "en": "Quistis\n\"That's easy to say, but {03:34}...!\n What on earth are we s'posed to...\""
  },
  {
   "id": 112,
