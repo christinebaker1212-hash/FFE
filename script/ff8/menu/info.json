@@ -1364,7 +1364,7 @@
  {
   "id": 227,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}すいとる{06:27}コマンドが使えるようになる。\n　・{06:25}すいとる{06:27}コマンドは、対象からＨＰを吸収する効果がある。\n　・魔法のドレインと同じように、対象が「ゾンビ」状態の場合\n　　にはダメージを受けてしまう。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Absorb{06:27} command can be used in battle.\n  · The {06:25}Absorb{06:27} command absorbs HP from the target.\n  · As with the magic Drain, a target in the \"Zombie\"\n    state takes damage instead.",
   "max": 340
  },
  {
@@ -1376,7 +1376,7 @@
  {
   "id": 229,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}そせい{06:27}コマンドが使えるようになる。\n　・{06:25}そせい{06:27}コマンドは、味方単体の戦闘不能を治す効果\n　　がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Revive{06:27} command can be used in battle.\n  · The {06:25}Revive{06:27} command has the effect of\n    reviving one KO'd ally.\n",
   "max": 340
  },
  {
@@ -1388,7 +1388,7 @@
  {
   "id": 231,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}レベルダウン{06:27}コマンドが使えるようになる。\n　・{06:25}レベルダウン{06:27}コマンドは、対象のレベルを下げる効果\n　　がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Lv Down{06:27} command can be used in battle.\n  · The {06:25}Lv Down{06:27} command has the effect of\n    lowering the target's level.\n",
   "max": 340
  },
  {
@@ -1400,7 +1400,7 @@
  {
   "id": 233,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}レベルアップ{06:27}コマンドが使えるようになる。\n　・{06:25}レベルアップ{06:27}コマンドは、対象のレベルを上げる効果\n　　がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Lv Up{06:27} command can be used in battle.\n  · The {06:25}Lv Up{06:27} command has the effect of\n    raising the target's level.\n",
   "max": 340
  },
  {
@@ -1412,7 +1412,7 @@
  {
   "id": 235,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}じばく{06:27}コマンドが使えるようになる。\n　・{06:25}じばく{06:27}コマンドは、対象に大ダメージを与えるかわりに、\n　　使用者は戦闘不能になり、バトルからいなくなる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Self-Blast{06:27} command can be used in battle.\n  · The {06:25}Self-Blast{06:27} command deals heavy damage, but\n    the user is KO'd in return and leaves the battle.\n",
   "max": 340
  },
  {
@@ -1424,7 +1424,7 @@
  {
   "id": 237,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}たべる{06:27}コマンドが使えるようになる。\n　・{06:25}たべる{06:27}コマンドは、対象を食べてしまう効果がある。\n　・食べた結果は、対象によって変化する。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Eat{06:27} command can be used in battle.\n  · The {06:25}Eat{06:27} command eats the target up.\n  · What happens from eating depends on the target.\n",
   "max": 340
  },
  {
@@ -1436,307 +1436,307 @@
  {
   "id": 239,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}コモーグリ{06:27}コマンドが使えるようになる。\n　・{06:25}コモーグリ{06:27}コマンドは、Ｇ．Ｆ．のＨＰを回復する効果がある。\n　・{06:25}コモーグリ{06:27}コマンドを実行するには、現在のキャラクターの\n　　へいきんレベル　×　１００　のギルが必要となる。\n　・{06:25}コモーグリ{06:27}コマンドを実行するには、コモーグリがポケット\n　　ステーションの世界に行っていてはいけない。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Moglet{06:27} command can be used in battle.\n  · The {06:25}Moglet{06:27} command restores the HP of G.F.\n  · Using the {06:25}Moglet{06:27} command costs the characters'\n    current average level × 100 in Gil.\n  · To use the {06:25}Moglet{06:27} command, the Moglet must not be\n    off in the PocketStation world.",
   "max": 340
  },
  {
   "id": 240,
   "ja": "どのキャラアビリティを調べますか　　　１／３",
-  "en": "",
+  "en": "Which character ability to look up?  1/3",
   "max": 288
  },
  {
   "id": 241,
   "ja": "{0B:20:9B}ＨＰ＋２０・４０・８０％\n{0B:20:9C}力＋２０・４０・６０％\n{0B:20:9D}体力＋２０・４０・６０％\n{0B:20:9E}魔力＋２０・４０・６０％\n{0B:20:9F}精神＋２０・４０・６０％\n{0B:21:20}早さ＋２０・４０％\n{0B:21:21}回避＋３０％\n{0B:21:22}運＋５０％\n{0B:21:23}ぶんどる\n{0B:21:24}くすりのちしき\n",
-  "en": "",
+  "en": "{0B:20:9B}HP+20/40/80%\n{0B:20:9C}Str+20/40/60%\n{0B:20:9D}Vit+20/40/60%\n{0B:20:9E}Mag+20/40/60%\n{0B:20:9F}Spr+20/40/60%\n{0B:21:20}Spd+20/40%\n{0B:21:21}Eva+30%\n{0B:21:22}Luck+50%\n{0B:21:23}Plunder\n{0B:21:24}Medicine Lore\n",
   "max": 340
  },
  {
   "id": 242,
   "ja": "どのキャラアビリティを調べますか　　　２／３",
-  "en": "",
+  "en": "Which character ability to look up?  2/3",
   "max": 288
  },
  {
   "id": 243,
   "ja": "{0B:21:25}カウンター\n{0B:21:26}ダメージがえし\n{0B:21:27}かばう\n{0B:21:28}ダブル消費１\n{0B:21:29}トリプル消費１\n{0B:21:2A}ＨＰボーナス\n{0B:21:2B}力ボーナス\n{0B:21:2C}体力ボーナス\n{0B:21:2D}魔力ボーナス\n{0B:21:2E}精神ボーナス\n",
-  "en": "",
+  "en": "{0B:21:25}Counter\n{0B:21:26}Return Dmg\n{0B:21:27}Cover\n{0B:21:28}Double Cost 1\n{0B:21:29}Triple Cost 1\n{0B:21:2A}HP Bonus\n{0B:21:2B}Str Bonus\n{0B:21:2C}Vit Bonus\n{0B:21:2D}Mag Bonus\n{0B:21:2E}Spr Bonus\n",
   "max": 340
  },
  {
   "id": 244,
   "ja": "どのキャラアビリティを調べますか　　　３／３",
-  "en": "",
+  "en": "Which character ability to look up?  3/3",
   "max": 288
  },
  {
   "id": 245,
   "ja": "{0B:21:2F}オートリフレク\n{0B:21:30}オートシェル\n{0B:21:31}オートプロテス\n{0B:21:32}オートヘイスト\n{0B:21:33}さきがけ\n{0B:21:34}歩くとＨＰ回復\n{0B:21:35}オートポーション\n{0A:BB}{0B:21:36}リボン{0A:3F}\n",
-  "en": "",
+  "en": "{0B:21:2F}Auto-Reflect\n{0B:21:30}Auto-Shell\n{0B:21:31}Auto-Protect\n{0B:21:32}Auto-Haste\n{0B:21:33}Vanguard\n{0B:21:34}Walk Heal\n{0B:21:35}Auto-Potion\n{0A:BB}{0B:21:36}Ribbon{0A:3F}\n",
   "max": 340
  },
  {
   "id": 246,
   "ja": "ＨＰ＋２０・４０・８０％",
-  "en": "",
+  "en": "HP+20/40/80%",
   "max": 288
  },
  {
   "id": 247,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターのＨＰを２０・４０・８０％分だけ増やす効果\n　　がある。\n　・別なアビリティをセットすれば、その効果は重複する。\n　　＋２０％と＋４０％を両方セットすれば、ＨＰは＋６０％に\n　　なる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the character's HP by\n    20, 40 or 80%.\n  · Set different ones, and their effects stack.\n    Set both +20% and +40%, and HP goes up\n    by +60%.\n",
   "max": 340
  },
  {
   "id": 248,
   "ja": "力＋２０・４０・６０％",
-  "en": "",
+  "en": "Str+20/40/60%",
   "max": 288
  },
  {
   "id": 249,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの力を２０・４０・６０％分だけ増やす効果\n　　がある。\n　・別なアビリティをセットすれば、その効果は重複する。\n　　＋２０％と＋４０％を両方セットすれば、力は＋６０％に\n　　なる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the character's\n    Strength by 20, 40 or 60%.\n  · Set different ones, and their effects stack.\n    Set both +20% and +40%, and Strength goes up\n    by +60%.\n",
   "max": 340
  },
  {
   "id": 250,
   "ja": "体力＋２０・４０・６０％",
-  "en": "",
+  "en": "Vit+20/40/60%",
   "max": 288
  },
  {
   "id": 251,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの体力を２０・４０・６０％分だけ増やす効果\n　　がある。\n　・別なアビリティをセットすれば、その効果は重複する。\n　　＋２０％と＋４０％を両方セットすれば、体力は＋６０％に\n　　なる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the character's Vitality by\n    20, 40 or 60%.\n  · Set different ones, and their effects stack.\n    Set both +20% and +40%, and Vitality goes up\n    by +60%.\n",
   "max": 340
  },
  {
   "id": 252,
   "ja": "魔力＋２０・４０・６０％",
-  "en": "",
+  "en": "Mag+20/40/60%",
   "max": 288
  },
  {
   "id": 253,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの魔力を２０・４０・６０％分だけ増やす効果\n　　がある。\n　・別なアビリティをセットすれば、その効果は重複する。\n　　＋２０％と＋４０％を両方セットすれば、魔力は＋６０％に\n　　なる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the character's Magic by\n    20, 40 or 60%.\n  · Set different ones, and their effects stack.\n    Set both +20% and +40%, and Magic goes up\n    by +60%.\n",
   "max": 340
  },
  {
   "id": 254,
   "ja": "精神＋２０・４０・６０％",
-  "en": "",
+  "en": "Spr+20/40/60%",
   "max": 288
  },
  {
   "id": 255,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの精神を２０・４０・６０％分だけ増やす効果\n　　がある。\n　・別なアビリティをセットすれば、その効果は重複する。\n　　＋２０％と＋４０％を両方セットすれば、精神は＋６０％\n　　になる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Has the effect of raising the character's Spirit by\n    20, 40 or 60%.\n  · Set different ones, and their effects stack.\n    Set both +20% and +40%, and Spirit goes up by\n    +60%.\n",
   "max": 340
  },
  {
   "id": 256,
   "ja": "早さ＋２０・４０％",
-  "en": "",
+  "en": "Spd+20/40%",
   "max": 288
  },
  {
   "id": 257,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの早さを２０・４０％分だけ増やす効果がある。\n\n　・両方のアビリティをセットすれば、その効果は重複する。\n　　その場合、早さは＋６０％になる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Raises the character's Speed by 20 or 40%.\n\n  · Set both abilities, and their effects stack.\n    In that case, Speed goes up by +60%.\n",
   "max": 340
  },
  {
   "id": 258,
   "ja": "回避＋３０％",
-  "en": "",
+  "en": "Eva+30%",
   "max": 288
  },
  {
   "id": 259,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの回避を３０％増やす効果がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Raises the character's Evasion by 30%.\n",
   "max": 340
  },
  {
   "id": 260,
   "ja": "運＋５０％",
-  "en": "",
+  "en": "Luck+50%",
   "max": 288
  },
  {
   "id": 261,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターの運を５０％増やす効果がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Raises the character's Luck by 50%.\n",
   "max": 340
  },
  {
   "id": 262,
   "ja": "ぶんどる",
-  "en": "",
+  "en": "Plunder",
   "max": 288
  },
  {
   "id": 263,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・{06:25}たたかう{06:27}コマンドを{06:25}ぶんどる{06:27}コマンドに変える効果が\n　　ある。\n　・{06:25}ぶんどる{06:27}には、{06:25}たたかう{06:27}の効果に加えて、対象からア\n　　イテムを盗む効果がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Has the effect of turning the {06:25}Attack{06:27} command into\n    the {06:25}Plunder{06:27} command.\n  · On top of the {06:25}Attack{06:27} effect, {06:25}Plunder{06:27} also\n    steals an item from the target.\n",
   "max": 340
  },
  {
   "id": 264,
   "ja": "くすりのちしき",
-  "en": "",
+  "en": "Medicine Lore",
   "max": 288
  },
  {
   "id": 265,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に薬アイテムを使用したときに回復するＨＰが、\n　　通常の２倍になる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When medicine items are used in battle, the HP they\n    restore is double the usual.",
   "max": 340
  },
  {
   "id": 266,
   "ja": "カウンター",
-  "en": "",
+  "en": "Counter",
   "max": 288
  },
  {
   "id": 267,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・物理攻撃を受けたときに、自動的に反撃を実行する。\n　・ただし、味方全体が攻撃を受けたときには実行しない。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · Strikes back automatically when hit physically.\n  · But it won't trigger on attacks on the whole party.",
   "max": 340
  },
  {
   "id": 268,
   "ja": "ダメージがえし",
-  "en": "",
+  "en": "Return Dmg",
   "max": 288
  },
  {
   "id": 269,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・ダメージを受けたときに、受けたダメージの１／４を\n　　自動的に相手に与える。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When taking damage, automatically deals 1/4 of the\n    damage taken back to the attacker.\n",
   "max": 340
  },
  {
   "id": 270,
   "ja": "かばう",
-  "en": "",
+  "en": "Cover",
   "max": 288
  },
  {
   "id": 271,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・となりあったひん死状態のキャラクターが、物理攻撃を\n　　受けたとき、自動的にかわりにダメージを受ける。\n　・かわりに受けたダメージは、通常の１／２となる。\n　・ただし、味方全体が攻撃を受けたときには実行しない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When an adjacent character near death is physically\n    attacked, automatically takes the damage instead.\n  · Damage taken in their place is 1/2 the usual.\n  · But it won't trigger on attacks on the whole party.\n",
   "max": 340
  },
  {
   "id": 272,
   "ja": "ダブル消費１",
-  "en": "",
+  "en": "Double Cost 1",
   "max": 288
  },
  {
   "id": 273,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・「ダブル」状態で魔法を使用するとき、通常は魔法を\n　　２個消費するが、これを１個しか消費しないですませ\n　　られるようになる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When using magic in the \"Double\" state, normally\n    2 of the magic are used up, but this lets you get\n    by with using up only 1.",
   "max": 340
  },
  {
   "id": 274,
   "ja": "トリプル消費１",
-  "en": "",
+  "en": "Triple Cost 1",
   "max": 288
  },
  {
   "id": 275,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・「トリプル」状態で魔法を使用するとき、通常は魔法を\n　　３個消費するが、これを１個しか消費しないですませら\n　　れるようになる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When using magic in the \"Triple\" state, normally\n    3 of the magic are used up, but this lets you get\n    by with using up only 1.",
   "max": 340
  },
  {
   "id": 276,
   "ja": "ＨＰボーナス",
-  "en": "",
+  "en": "HP Bonus",
   "max": 288
  },
  {
   "id": 277,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターがレベルアップしたときに、通常のＨＰの\n　　増加に＋３０のボーナス上昇値がつく。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When the character levels up, a bonus of +30 is\n    added to the usual HP increase.",
   "max": 340
  },
  {
   "id": 278,
   "ja": "力ボーナス",
-  "en": "",
+  "en": "Str Bonus",
   "max": 288
  },
  {
   "id": 279,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターがレベルアップしたときに、通常の力の\n　　増加に＋１のボーナス上昇値がつく。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When the character levels up, a bonus of +1 is\n    added to the usual Strength increase.",
   "max": 340
  },
  {
   "id": 280,
   "ja": "体力ボーナス",
-  "en": "",
+  "en": "Vit Bonus",
   "max": 288
  },
  {
   "id": 281,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターがレベルアップしたときに、通常の体力の\n　　増加に＋１のボーナス上昇値がつく。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When the character levels up, a bonus of +1 is\n    added to the usual Vitality increase.",
   "max": 340
  },
  {
   "id": 282,
   "ja": "魔力ボーナス",
-  "en": "",
+  "en": "Mag Bonus",
   "max": 288
  },
  {
   "id": 283,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターがレベルアップしたときに、通常の魔力の\n　　増加に＋１のボーナス上昇値がつく。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When the character levels up, a bonus of +1 is\n    added to the usual Magic increase.",
   "max": 340
  },
  {
   "id": 284,
   "ja": "精神ボーナス",
-  "en": "",
+  "en": "Spr Bonus",
   "max": 288
  },
  {
   "id": 285,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・キャラクターがレベルアップしたときに、通常の精神の\n　　増加に＋１のボーナス上昇値がつく。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · When the character levels up, a bonus of +1 is\n    added to the usual Spirit increase.",
   "max": 340
  },
  {
   "id": 286,
   "ja": "オートリフレク",
-  "en": "",
+  "en": "Auto-Reflect",
   "max": 288
  },
  {
   "id": 287,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にリフレク状態となる。\n　　このリフレクは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Reflect state.\n    This Reflect won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
   "id": 288,
   "ja": "オートシェル",
-  "en": "",
+  "en": "Auto-Shell",
   "max": 288
  },
  {
   "id": 289,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にシェル状態となる。\n　　このシェルは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Shell state.\n    This Shell won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
