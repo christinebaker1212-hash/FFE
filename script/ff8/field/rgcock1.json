@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "{03:30}\n「両親……知らないんだ。\n　どんなに記憶をたどっても出てこない」{01}「イデアの孤児院で大勢の\n　子供たちと一緒にいた」",
-  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I search, they're not there.\"{01}\"I was at Edea's orphanage\n along with a whole lot of kids.\""
+  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I go, they're not there.\"{01}\"I was at Edea's orphanage\n along with a whole lot of kids.\""
  },
  {
   "id": 56,
@@ -397,7 +397,7 @@
  {
   "id": 79,
   "ja": "{03:34}\n「{03:30}、焼き餅妬くかと思って。\n　なんでもないならいいけど」",
-  "en": "{03:34}\n\"{03:30}, I thought you might get jealous.\n If it's nothing, that's fine, but.\""
+  "en": "{03:34}\n\"{03:30}, I thought you might get jealous.\n If you don't, that's fine, but...\""
  },
  {
   "id": 80,
@@ -437,7 +437,7 @@
  {
   "id": 87,
   "ja": "（どうだろう、俺？）\n（妬ける）\n（べつに……）",
-  "en": "(Am I?)\n(Jealous)\n(Not really...)"
+  "en": "(Am I?)\n(Jealous.)\n(Not really...)"
  },
  {
   "id": 88,
@@ -447,7 +447,7 @@
  {
   "id": 89,
   "ja": "{03:34}\n「えへへへ」",
-  "en": "{03:34}\n\"Eheheh\""
+  "en": "{03:34}\n\"Eheheh.\""
  },
  {
   "id": 90,
@@ -527,7 +527,7 @@
  {
   "id": 105,
   "ja": "{03:30}\n「……かもな」",
-  "en": "{03:30}\n\"...Maybe\""
+  "en": "{03:30}\n\"...Maybe.\""
  },
  {
   "id": 106,
@@ -542,7 +542,7 @@
  {
   "id": 108,
   "ja": "{03:30}\n「帰ってからのことは……\n　……帰ってから考えるさ」",
-  "en": "{03:30}\n\"What happens after we get back...\n ...we'll think about after we get back.\""
+  "en": "{03:30}\n\"What happens after we get back...\n ...we'll figure out when we get back.\""
  },
  {
   "id": 109,
@@ -607,7 +607,7 @@
  {
   "id": 121,
   "ja": "{03:30}\n「……{03:34}」",
-  "en": "{03:30}\n\"...{03:34}\""
+  "en": "{03:30}\n\"...{03:34}.\""
  },
  {
   "id": 122,
@@ -617,7 +617,7 @@
  {
   "id": 123,
   "ja": "『魔女だな！？\n　魔女が乗ってるんだな！？』",
-  "en": "\"The Witch, isn't it!?\n The Witch is aboard, isn't she!?\""
+  "en": "\"It's the Witch, isn't it!?\n The Witch is aboard, isn't she!?\""
  },
  {
   "id": 124,
@@ -667,7 +667,7 @@
  {
   "id": 133,
   "ja": "{03:34}\n「こわいよ、{03:30}」",
-  "en": "{03:34}\n\"I'm scared, {03:30}\""
+  "en": "{03:34}\n\"I'm scared, {03:30}.\""
  },
  {
   "id": 134,
@@ -677,6 +677,6 @@
  {
   "id": 135,
   "ja": "{03:34}\n「バイバイ、{03:30}」",
-  "en": "{03:34}\n\"Bye-bye, {03:30}\""
+  "en": "{03:34}\n\"Bye-bye, {03:30}.\""
  }
 ]

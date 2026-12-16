@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "ゼル\n「……よくわからねえけど」",
-  "en": "Zell\n\"...I don't really get it, but.\""
+  "en": "Zell\n\"...I don't really get it all, but...\""
  },
  {
   "id": 28,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "キスティス\n「あなた、最近計画立てないで\n　行動するようになったわね」",
-  "en": "Quistis\n\"Lately you've started acting\n without making plans, haven't you.\""
+  "en": "Quistis\n\"Lately you've started acting\n without making plans, haven't you?\""
  },
  {
   "id": 45,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "キスティス\n「魔女イデアは力を継承して{03:34}が魔女になった。\n　魔女アデルは宇宙から地上に帰ってきた」{01}「これが現在の魔女状況って感じかな？\n　そして未来ではアルティミシアが待機中で\n　この時代の魔女を狙ってる、と」",
-  "en": "Quistis\n\"Witch Edea's power passed on; {03:34}'s a Witch.\n Witch Adel came back down from space.\"{01}\"That's about the Witch situation right now?\n And in the future, Ultimecia's standing by,\n targeting a Witch of this era.\""
+  "en": "Quistis\n\"Witch Edea's power passed on; {03:34}'s a Witch.\n Witch Adel came back down from space.\"{01}\"So that's the current Witch situation?\n And in the future, Ultimecia's standing by,\n targeting a Witch of this era.\""
  },
  {
   "id": 58,
@@ -302,12 +302,12 @@
  {
   "id": 60,
   "ja": "ゼル\n「……なんか、オレびびってるな。\n　やっぱ、これじゃチキンだぜ」",
-  "en": "Zell\n\"...Man, I'm scared.\n Like this, I really am a chicken.\""
+  "en": "Zell\n\"...Man, I'm scared.\n At this rate, I really am a chicken.\""
  },
  {
   "id": 61,
   "ja": "{03:34}\n「……どんな作戦なのかな？\n　わたしも行っていいのかな？」",
-  "en": "{03:34}\n\"...I wonder what the plan is?\n Is it okay for me to go too?\""
+  "en": "{03:34}\n\"...I wonder what the plan is.\n Is it okay for me to go too?\""
  },
  {
   "id": 62,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "キスティス\n「ここまで来たら、あとはやるだけね！」",
-  "en": "Quistis\n\"We've come this far, now we just do it!\""
+  "en": "Quistis\n\"We've come this far. Now we just do it!\""
  },
  {
   "id": 68,
@@ -372,7 +372,7 @@
  {
   "id": 74,
   "ja": "{03:34}\n「ねえ、サイファーいるのかな？」{01}「あいつ、自分の意志であそこにいるのかな？\n　それなら……仕方ないんだよね」",
-  "en": "{03:34}\n\"Hey, I wonder if Seifer's there?\"{01}\"Is he there of his own free will?\n If so... I guess it can't be helped.\""
+  "en": "{03:34}\n\"Hey, do you think Seifer's there?\"{01}\"Is he there of his own free will?\n If so... I guess it can't be helped.\""
  },
  {
   "id": 75,
@@ -432,17 +432,17 @@
  {
   "id": 86,
   "ja": "ラグナ\n「コクピットのセルフィ・ティルミット！\n　聞こえるか～！」",
-  "en": "Laguna\n\"Selphie Tilmitt in the cockpit!\n Can ya hear me~!\""
+  "en": "Laguna\n\"Selphie Tilmitt in the cockpit!\n Can ya hear me~?!\""
  },
  {
   "id": 87,
   "ja": "ラグナ\n「コクピットのキスティス・トゥリープ！\n　聞こえるか～！」",
-  "en": "Laguna\n\"Quistis Trepe in the cockpit!\n Can ya hear me~!\""
+  "en": "Laguna\n\"Quistis Trepe in the cockpit!\n Can ya hear me~?!\""
  },
  {
   "id": 88,
   "ja": "ラグナ\n「コクピットのゼル・ディン！\n　聞こえるか～！」",
-  "en": "Laguna\n\"Zell Dincht in the cockpit!\n Can ya hear me~!\""
+  "en": "Laguna\n\"Zell Dincht in the cockpit!\n Can ya hear me~?!\""
  },
  {
   "id": 89,

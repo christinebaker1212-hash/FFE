@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "{03:30}\n「両親……知らないんだ。\n　どんなに記憶をたどっても出てこない」",
-  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I search, nothing comes.\""
+  "en": "{03:30}\n\"My parents... I don't know them.\n However far back I go, they're not there.\""
  },
  {
   "id": 57,
@@ -442,7 +442,7 @@
  {
   "id": 88,
   "ja": "{03:34}\n「{03:30}、焼き餅妬くかと思って。\n　なんでもないならいいけど」",
-  "en": "{03:34}\n\"{03:30}, I thought you might get jealous.\n If it's nothing, that's fine, but.\""
+  "en": "{03:34}\n\"{03:30}, I thought you might get jealous.\n If you don't, that's fine, but...\""
  },
  {
   "id": 89,
@@ -482,7 +482,7 @@
  {
   "id": 96,
   "ja": "（どうだろう、俺？）\n（妬ける）\n（べつに……）",
-  "en": "(Am I?)\n(Jealous)\n(Not really...)"
+  "en": "(Am I?)\n(Jealous.)\n(Not really...)"
  },
  {
   "id": 97,
@@ -492,7 +492,7 @@
  {
   "id": 98,
   "ja": "{03:34}\n「えへへへ」",
-  "en": "{03:34}\n\"Eheheh\""
+  "en": "{03:34}\n\"Eheheh.\""
  },
  {
   "id": 99,
@@ -577,7 +577,7 @@
  {
   "id": 115,
   "ja": "{03:30}\n「……かもな」",
-  "en": "{03:30}\n\"...Maybe\""
+  "en": "{03:30}\n\"...Maybe.\""
  },
  {
   "id": 116,
@@ -667,7 +667,7 @@
  {
   "id": 133,
   "ja": "{03:30}\n「……{03:34}」",
-  "en": "{03:30}\n\"...{03:34}\""
+  "en": "{03:30}\n\"...{03:34}.\""
  },
  {
   "id": 134,
@@ -722,7 +722,7 @@
  {
   "id": 144,
   "ja": "{03:34}\n「こわいよ、{03:30}」",
-  "en": "{03:34}\n\"I'm scared, {03:30}\""
+  "en": "{03:34}\n\"I'm scared, {03:30}.\""
  },
  {
   "id": 145,
@@ -732,6 +732,6 @@
  {
   "id": 146,
   "ja": "{03:34}\n「バイバイ、{03:30}」",
-  "en": "{03:34}\n\"Bye-bye, {03:30}\""
+  "en": "{03:34}\n\"Bye-bye, {03:30}.\""
  }
 ]
