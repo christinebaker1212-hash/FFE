@@ -17,217 +17,217 @@
  {
   "id": 3,
   "ja": "ニーダ\n「見てくれよ、{03:30}」",
-  "en": ""
+  "en": "Nida\n\"Take a look, {03:30}\""
  },
  {
   "id": 4,
   "ja": "ニーダ\n「どうなるんだと思う？」",
-  "en": ""
+  "en": "Nida\n\"What do you think will happen?\""
  },
  {
   "id": 5,
   "ja": "（向こうも気づいてるはずだ。\n　気づいてないなら……こっちから行く）",
-  "en": ""
+  "en": "(They must have noticed us too.\n If they haven't... we'll go to them)"
  },
  {
   "id": 6,
   "ja": "{03:30}\n「戦闘は避けられない」",
-  "en": ""
+  "en": "{03:30}\n\"A battle's unavoidable\""
  },
  {
   "id": 7,
   "ja": "ニーダ\n「あれには魔女が乗ってるんだろ？\n　最終決戦か？」",
-  "en": ""
+  "en": "Nida\n\"The witch is aboard that thing, right?\n Is this the final showdown?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「……そうしたい」",
-  "en": ""
+  "en": "{03:30}\n\"...I'd like it to be\""
  },
  {
   "id": 9,
   "ja": "（まず……どうする。\n　みんなに指示をするのが指揮官の役目）{01}（かといってあまり多くの指示をしては\n　かえってみんなを混乱させる……）",
-  "en": ""
+  "en": "(First... what do I do.\n Giving orders is the commander's job){01}(But then, giving too many orders\n will just confuse everyone...)"
  },
  {
   "id": 10,
   "ja": "（さあ、考えるんだ！\n　時間はない。的確な指示を選べ！）",
-  "en": ""
+  "en": "(Come on, think!\n There's no time. Choose precise orders!)"
  },
  {
   "id": 11,
   "ja": "（以上！指示無し！）\n（自分のこと）\n（ガーデンの進路）\n（攻撃の準備）\n（守りの準備）\n（仲間のこと）\n（食堂のパンのこと）\n（年少組のこと）",
-  "en": ""
+  "en": "(That's all! No orders!)\n(Myself)\n(Garden's course)\n(Attack preparations)\n(Defense preparations)\n(My comrades)\n(The cafeteria bread)\n(The junior group)"
  },
  {
   "id": 12,
   "ja": "ニーダ\n「{03:30}。\n　何か決まったら放送してくれ」",
-  "en": ""
+  "en": "Nida\n\"{03:30}.\n Once you've decided, make an announcement\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「こちらは{03:30}だ」{01}「これは緊急放送だ。\n　よく聞いてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"This is {03:30}\"{01}\"This is an emergency broadcast.\n Listen carefully\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「これから{0E:20}ガーデンとの\n　戦闘に入ることになりそうだ」",
-  "en": ""
+  "en": "{03:30}\n\"It looks like we're about to enter\n battle with {0E:20} Garden\""
  },
  {
   "id": 15,
   "ja": "「俺からは特に指示は無い。\n　みんな各自の判断で戦ってくれ。\n　検討を祈る」",
-  "en": ""
+  "en": "\"I have no particular orders.\n Everyone fight on your own judgment.\n May you fair well\""
  },
  {
   "id": 16,
   "ja": "「相手方にはサイファーもいる。\n　今回の戦いは俺自身のしがらみ\n　にも決着をつけるつもりだ」",
-  "en": ""
+  "en": "\"Seifer is on their side too.\n This battle, I intend it to settle\n my own entanglements as well\""
  },
  {
   "id": 17,
   "ja": "「ガーデンの進路はこのまままっすぐ\n　進行。何かのための回避に備えて\n　Ｍａｘスピードの５０％に押さえて\n　おいてくれ」",
-  "en": ""
+  "en": "\"Garden's course: continue straight\n ahead. To be ready to evade anything,\n hold it at 50% of Max speed\n for now\""
  },
  {
   "id": 18,
   "ja": "「剣接近戦検定２段以上は駐輪場で」{01}「ＭＧ検定３級以上は２Ｆ外壁デッキで\n　それぞれ待機。ウォームアップを\n　怠らないように」",
-  "en": ""
+  "en": "\"Sword CQC Certified 2-dan and up: bike lot\"{01}\"MG Certified grade 3 and up: 2F outer deck.\n Everyone stand by. Don't neglect\n your warm-ups\""
  },
  {
   "id": 19,
   "ja": "「やつらはたぶんここに乗り込んでくる。\n　だから校庭と正門を固めて\n　敵襲にそなえる」",
-  "en": ""
+  "en": "\"They'll probably board us here.\n So we'll secure the schoolyard and front gate\n and be ready for the assault\""
  },
  {
   "id": 20,
   "ja": "「キスティス、ゼル、セルフィ！\n　ブリッジに集合してくれ！」",
-  "en": ""
+  "en": "\"Quistis, Zell, Selphie!\n Assemble on the bridge!\""
  },
  {
   "id": 21,
   "ja": "「食料班は食堂のパンを緊急ボックスに\n　回収後、シークレットシューターに\n　格納せよ。絶対に敵に奪われるな」",
-  "en": ""
+  "en": "\"Food squad, collect the cafeteria bread in\n the emergency box, then stow it in the\n Secret Shooter. Never let the enemy take it\""
  },
  {
   "id": 22,
   "ja": "「出席番号末尾が８の生徒は\n　年少クラスの世話を忘れるな！」",
-  "en": ""
+  "en": "\"Students whose roll number ends in 8,\n don't forget to look after the junior classes!\""
  },
  {
   "id": 23,
   "ja": "（あとは……なんだ？）",
-  "en": ""
+  "en": "(What else... is there?)"
  },
  {
   "id": 24,
   "ja": "「こちらは保健室のカドワキです。\n　追加します」",
-  "en": ""
+  "en": "\"This is Kadowaki in the infirmary.\n An addition\""
  },
  {
   "id": 25,
   "ja": "「出席番号末尾が８の生徒は\n　年少クラスの世話をお願いね」",
-  "en": ""
+  "en": "\"Students whose roll number ends in 8,\n please look after the junior classes\""
  },
  {
   "id": 26,
   "ja": "カドワキ先生\n「{03:30}、これでいいわね？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"{03:30}, that's fine, right?\""
  },
  {
   "id": 27,
   "ja": "ニーダ\n「ちょっと余計なこと言い過ぎかもな」{01}「戦場ではみんな興奮気味になる。\n　必要なことだけ的確に指示しなければ」",
-  "en": ""
+  "en": "Nida\n\"Might've said a bit too much extra stuff\"{01}\"On the battlefield, everyone gets worked up.\n Only give what's needed, and give it precisely\""
  },
  {
   "id": 28,
   "ja": "ニーダ\n「攻撃隊への指示はいいのか？」",
-  "en": ""
+  "en": "Nida\n\"The assault team needs no orders?\""
  },
  {
   "id": 29,
   "ja": "ニーダ\n「守備隊への指示はいいのか？」",
-  "en": ""
+  "en": "Nida\n\"The defense team needs no orders?\""
  },
  {
   "id": 30,
   "ja": "ニーダ\n「攻撃隊や守備隊への指示はいいのか？」",
-  "en": ""
+  "en": "Nida\n\"Assault and defense teams need no orders?\""
  },
  {
   "id": 31,
   "ja": "（おっと、そうだった）",
-  "en": ""
+  "en": "(Oops, that's right)"
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「おいおいおい！\n　なんで僕は呼ばれないんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"Hey hey hey!\n How come I'm not called~?\""
  },
  {
   "id": 33,
   "ja": "アーヴァイン\n「お～～い\n　僕たちのこと、忘れてないかい？」",
-  "en": ""
+  "en": "Irvine\n\"Heeey~~\n Haven't you forgotten about us?\""
  },
  {
   "id": 34,
   "ja": "（降りる）\n（やめる）",
-  "en": ""
+  "en": "(Go down)\n(Don't)"
  },
  {
   "id": 35,
   "ja": "ニーダ\n「見ろ！」",
-  "en": ""
+  "en": "Nida\n\"Look!\""
  },
  {
   "id": 36,
   "ja": "ニーダ\n「向こうはサイファーが指揮してるぞ。\n　やつら、正面から来る気だ！」",
-  "en": ""
+  "en": "Nida\n\"Seifer's commanding them.\n They mean to come straight at us!\""
  },
  {
   "id": 37,
   "ja": "{03:30}\n「このまま進め」",
-  "en": ""
+  "en": "{03:30}\n\"Keep going\""
  },
  {
   "id": 38,
   "ja": "{03:30}\n「みんな！　始まるぞ！」",
-  "en": ""
+  "en": "{03:30}\n\"Everyone! Here it comes!\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「コイツら戦いのプロだぜ\n　バイクで次々と乗込んでくる！」",
-  "en": ""
+  "en": "Zell\n\"These guys are pros at fighting,\n they're boarding on bikes one after another!\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「待ってろ！\n　すぐ応援にいく！」",
-  "en": ""
+  "en": "{03:30}\n\"Hang on!\n I'll be right there to help!\""
  },
  {
   "id": 41,
   "ja": "ニーダ\n「ダメだ！ぶつかる！」",
-  "en": ""
+  "en": "Nida\n\"No good! We'll collide!\""
  },
  {
   "id": 42,
   "ja": "{03:30}\n「右へ！」",
-  "en": ""
+  "en": "{03:30}\n\"Go right!\""
  },
  {
   "id": 43,
   "ja": "{03:30}\n「みんなも手伝え！」",
-  "en": ""
+  "en": "{03:30}\n\"Everyone, help out!\""
  },
  {
   "id": 44,
   "ja": "{03:30}\n「おい」",
-  "en": ""
+  "en": "{03:30}\n\"Hey\""
  },
  {
   "id": 45,
   "ja": "{03:30}\n「俺は攻撃部隊の指揮をとる。\n　ここはまかせるぞ」",
-  "en": ""
+  "en": "{03:30}\n\"I'll command the assault unit.\n I'm leaving this to you\""
  },
  {
   "id": 46,
@@ -237,21 +237,21 @@
  {
   "id": 47,
   "ja": "「あんた、結構みんなに\n　慕われてるんだぞ」",
-  "en": ""
+  "en": "\"You know, everyone\n looks up to you quite a bit\""
  },
  {
   "id": 48,
   "ja": "『こちらは{03:30}だ』{01}『……みんな、けがの具合はどうだ？\n　戦いに疲れて\n　立っているのも辛いかもしれないな……』",
-  "en": ""
+  "en": "\"This is {03:30}\"{01}\"...Everyone, how are your injuries?\n You might be so worn out\n that even standing is hard...\""
  },
  {
   "id": 49,
   "ja": "カドワキ先生\n「さあ！つっこむよ！」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Now! We're ramming them!\""
  },
  {
   "id": 50,
   "ja": "カドワキ先生\n「さあ、これであいてのガーデンと\n　くっついたよ。\n　後はあんたたちにまかせるからね！」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"There, now we're latched on\n to the opposing Garden.\n The rest is up to you kids!\""
  }
 ]

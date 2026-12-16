@@ -7,97 +7,97 @@
  {
   "id": 1,
   "ja": "{03:34}\n「来ちゃった！」",
-  "en": ""
+  "en": "{03:34}\n\"Here I am!\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「新しい任務？」",
-  "en": ""
+  "en": "Quistis\n\"A new mission?\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「なんだったんだ？\n　フィッシャーマンズ、行くのか？」",
-  "en": ""
+  "en": "Zell\n\"What was it?\n We goin' to Fisherman's?\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「な、外に出られるんだろ？\n　僕も連れて行けよな～」",
-  "en": ""
+  "en": "Irvine\n\"Hey, we can go outside, right?\n Take me along too~\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「{06:25}【フィッシャーマンズ・ホライズン】{06:27}に\n　上陸する」{01}「目的はこの騒ぎの謝罪。\n　街の様子の観察だ」",
-  "en": ""
+  "en": "{03:30}\n\"We're going ashore at\n {06:25}[Fisherman's Horizon]{06:27}\"{01}\"The goal is to apologize for this commotion\n and observe the town\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「フィッシャーマンズ・ホライズンへは\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　出られるみたいよ」{01}「さっき、下で誰かが言ってたわ」",
-  "en": ""
+  "en": "{03:34}\n\"Looks like for Fisherman's Horizon,\n you can get out from the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"Someone downstairs said so just now\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「フィッシャーマンズへは\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　行くといいわ」{01}「ちょうど出口みたいになっちゃったから」",
-  "en": ""
+  "en": "Quistis\n\"To get to Fisherman's,\n you'd best go by the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"It's ended up working just like an exit\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「フィッシャーマンズには\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　出れば行けるぜ」{01}「ゲートはふさがってるみたいだしな」",
-  "en": ""
+  "en": "Zell\n\"You can get to Fisherman's\n if you go out from the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"Looks like the gate's blocked anyway\""
  },
  {
   "id": 9,
   "ja": "アーヴァイン\n「フィッシャーマンズには\n　{06:25}【２Ｆ廊下奥のデッキ】{06:27}から\n　行けばいいみたいだよ」{01}「さっき、見てきたんだ～」",
-  "en": ""
+  "en": "Irvine\n\"Looks like you can get to Fisherman's\n by going from the\n {06:25}[Deck, end of 2F Hallway]{06:27}\"{01}\"I went and looked just now~\""
  },
  {
   "id": 10,
   "ja": "「やっと、カードを集めて\n　シド学園長に挑もうと思ったのに……」",
-  "en": ""
+  "en": "\"I'd finally collected cards and was going\n to challenge Headmaster Cid, and now...\""
  },
  {
   "id": 11,
   "ja": "「かわりといっちゃ何ですが\n　勝負しませんか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"It's not the same, I know, but\n how about a game?\"\nYes\nNo"
  },
  {
   "id": 12,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、{0E:22}のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the {0E:22} rules\n and have a match?\""
  },
  {
   "id": 13,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、{0E:20}のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the {0E:20} rules\n and have a match?\""
  },
  {
   "id": 14,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、{0E:25}のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the {0E:25} rules\n and have a match?\""
  },
  {
   "id": 15,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、{0E:26}のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the {0E:26} rules\n and have a match?\""
  },
  {
   "id": 16,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、{0E:23}のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the {0E:23} rules\n and have a match?\""
  },
  {
   "id": 17,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、Ｆ．Ｈ．のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the F.H. rules\n and have a match?\""
  },
  {
   "id": 18,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、宇宙のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the Space rules\n and have a match?\""
  },
  {
   "id": 19,
   "ja": "「あれ、ここにはないルールを\n　知っているんですね」{01}「では、{0E:21}のルールと\n　まぜて一戦交えましょう？」",
-  "en": ""
+  "en": "\"Oh, you know rules\n we don't have here\"{01}\"Then, shall we mix in the {0E:21} rules\n and have a match?\""
  },
  {
   "id": 20,

@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "カドワキ先生\n「すごいじゃないか{03:30}\n　ＣＣ団四天王を破ったんだって？」{01}「ん？\n　あぁ、早とちりするんじゃないよ。\n　私はもう、ＣＣ団とは関係ないよ」{01}「そうだねぇ\n　アンタには教えてもいいか……」{01}「私は長い事『キング』をしてたのさ。\n　でも、４年前に『彼女』に\n　キングの座をゆずったって訳だよ」{01}「『彼女』って誰だって？\n　悪いけど、こればっかりは\n　教えるわけにはいかないよ」{01}「自分で探すんだね。\n　でも、四天王を破ったんだから\n　そのうち、現れると思うよ」",
-  "en": "Dr. Kadowaki\n\"Well, aren't you something, {03:30}.\n You beat the CC Group's Big Four?\"{01}\"Hm?\n Oh, don't jump to conclusions.\n I've got nothing to do with the CC Group now.\"{01}\"Let's see...\n I suppose I can tell you...\"{01}\"I was \"King\" for a long time.\n But four years ago I handed\n the King's seat over to \"her.\"\"{01}\"\"Her,\" who's that, you ask?\n Sorry, but this one thing\n I just can't tell you.\"{01}\"Find her yourself.\n But since you beat the Big Four,\n I expect she'll show up before long.\""
+  "en": "Dr. Kadowaki\n\"Well, aren't you something, {03:30}.\n You beat the CC Group's Big Four?\"{01}\"Hm?\n Oh, don't jump to conclusions.\n I've got nothing to do with the CC Group now.\"{01}\"Let's see...\n I suppose I can tell you...\"{01}\"I was 'King' for a long time.\n But four years ago I handed\n the King's seat over to 'her.'\"{01}\"'Her,' who's that, you ask?\n Sorry, but this one thing\n I just can't tell you.\"{01}\"Find her yourself.\n But since you beat the Big Four,\n I expect she'll show up before long.\""
  },
  {
   "id": 31,
@@ -397,7 +397,7 @@
  {
   "id": 79,
   "ja": "{03:30}\n「じゃあ、『そうだ』」",
-  "en": "{03:30}\n\"Then, \"she is.\"\""
+  "en": "{03:30}\n\"Then, 'she is.'\""
  },
  {
   "id": 80,
