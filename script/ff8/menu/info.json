@@ -1724,7 +1724,7 @@
  {
   "id": 287,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にリフレク状態となる。\n　　このリフレクは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Reflect state.\n    This Reflect won't wear off with time, nor even when\n    the character is KO'd.\n",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, the character is automatically in Reflect.\n    This Reflect won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
@@ -1736,7 +1736,7 @@
  {
   "id": 289,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にシェル状態となる。\n　　このシェルは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Shell state.\n    This Shell won't wear off with time, nor even when\n    the character is KO'd.\n",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, the character is automatically in Shell.\n    This Shell won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
@@ -1748,7 +1748,7 @@
  {
   "id": 291,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にプロテス状態となる。\n　　このプロテスは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Protect state.\n    This Protect won't wear off with time, nor even when\n    the character is KO'd.\n",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, the character is automatically in Protect.\n    This Protect won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {
@@ -1760,7 +1760,7 @@
  {
   "id": 293,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのアビリティにセットする。\n\n{06:24}効果{06:27}\n　・バトルの時、自動的にヘイスト状態となる。\n　　このヘイストは、時間が経過しても解除されず、戦闘不\n　　能状態でも解除されない。\n",
-  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, automatically in the Haste state.\n    This Haste won't wear off with time, nor even when\n    the character is KO'd.\n",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's abilities.\n\n{06:24}Effect{06:27}\n  · In battle, the character is automatically in Haste.\n    This Haste won't wear off with time, nor even when\n    the character is KO'd.\n",
   "max": 340
  },
  {

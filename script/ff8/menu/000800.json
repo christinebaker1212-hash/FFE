@@ -1645,7 +1645,7 @@
  {
   "id": 4138,
   "ja": "らっしゃい！だれの武器を改造するんだい？！",
-  "en": "Hey there! Whose weapon we remodelin'!?",
+  "en": "Hey there! Whose weapon are we remodelin'!?",
   "max": 288
  },
  {
@@ -1683,7 +1683,7 @@
  {
   "id": 4146,
   "ja": "お金が足りないようだね",
-  "en": "Looks like you're short on money",
+  "en": "Looks like you're short on money.",
   "max": 288
  },
  {
@@ -1696,7 +1696,7 @@
  {
   "id": 4148,
   "ja": "まいどどうも",
-  "en": "Thanks a bunch",
+  "en": "Thanks a bunch!",
   "max": 132
  },
  {
@@ -1709,25 +1709,25 @@
  {
   "id": 4150,
   "ja": "どの武器に改造するんだい？",
-  "en": "What weapon we remodelin' it into?",
+  "en": "What are we remodelin' it into?",
   "max": 288
  },
  {
   "id": 4152,
   "ja": "もう持ってるよ",
-  "en": "Already got that one",
+  "en": "Already got that one.",
   "max": 132
  },
  {
   "id": 4154,
   "ja": "またきてくれよな",
-  "en": "Come again, y'hear",
+  "en": "Come again, y'hear!",
   "max": 132
  },
  {
   "id": 4156,
   "ja": "あんたの武器は改造できないよ",
-  "en": "Your weapon can't be remodeled",
+  "en": "Your weapon can't be remodeled.",
   "max": 288
  },
  {
@@ -2141,7 +2141,7 @@
  {
   "id": 7024,
   "ja": "これよりおぬしの力になろう",
-  "en": "Henceforth, I shall be thy strength",
+  "en": "Henceforth, I shall be thy strength.",
   "max": 288
  },
  {
