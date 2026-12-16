@@ -2,122 +2,122 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": ""
+  "en": "\"Dummy\""
  },
  {
   "id": 1,
   "ja": "官邸前広場行き\n魔法研究所行き\nキャンセル",
-  "en": ""
+  "en": "To Presidential Palace Plaza\nTo Magic Research Lab\nCancel"
  },
  {
   "id": 2,
   "ja": "内周道路\n降りる\n降りない",
-  "en": ""
+  "en": "Inner Ring Road\nGet off\nStay on"
  },
  {
   "id": 3,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 4,
   "ja": "兵士\n「ふぅん、なるほどね\n　そうか、そうするのかぁ～」",
-  "en": ""
+  "en": "Soldier\n\"Hmm, I see\n So that's how you do it~\""
  },
  {
   "id": 5,
   "ja": "兵士\n「考えたんだ、科学の力プラス、\n　自分自身の腕もあげないとなってさ」",
-  "en": ""
+  "en": "Soldier\n\"I figured, it's science's power, plus\n I gotta raise my own skills, too\""
  },
  {
   "id": 6,
   "ja": "考えてた兵士\n「はっはいっ！\n　これ、もう読んだから君にやるよ」",
-  "en": ""
+  "en": "Thinking Soldier\n\"Y-yes sir!\n I'm done reading this, so you can have it\""
  },
  {
   "id": 7,
   "ja": "考えてた兵士\n「はっはいっ！\n　行きます！あー、まだ読んでないよ～」",
-  "en": ""
+  "en": "Thinking Soldier\n\"Y-yes sir!\n On my way! Aw, I haven't read it yet~\""
  },
  {
   "id": 8,
   "ja": "『格闘王　００４』を手にいれた！",
-  "en": ""
+  "en": "Received \"Combat King 004\"!"
  },
  {
   "id": 9,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 10,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 11,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 12,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 13,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 14,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  },
  {
   "id": 15,
   "ja": "「へぇ、君もカードするのかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Huh, you play cards too?\"\nYes\nNo"
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Balamb rules\n with ours and play a game?\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Galbadia rules\n with ours and play a game?\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Trabia rules\n with ours and play a game?\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Centra rules\n with ours and play a game?\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Dollet rules\n with ours and play a game?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the F.H. rules\n with ours and play a game?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Space rules\n with ours and play a game?\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことエスタのルールをまぜて\n　ゲームをやらないかい？」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n How about we mix in the Esta rules\n with ours and play a game?\""
  },
  {
   "id": 24,

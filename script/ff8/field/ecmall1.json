@@ -2,102 +2,102 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": ""
+  "en": "\"Dummy\""
  },
  {
   "id": 1,
   "ja": "「はやく、避難して！\n　この辺りを通過するんだ！！」",
-  "en": ""
+  "en": "\"Hurry and take shelter!\n It's coming through around here!!\""
  },
  {
   "id": 2,
   "ja": "「カード？それどころじゃないよ！」",
-  "en": ""
+  "en": "\"Cards? This is no time for that!\""
  },
  {
   "id": 3,
   "ja": "母親\n「勝手に画面を触っちゃ駄目って\n　言ったでしょ」",
-  "en": ""
+  "en": "Mother\n\"I told you not to touch\n the screen without asking\""
  },
  {
   "id": 4,
   "ja": "娘\n「だってだって……」",
-  "en": ""
+  "en": "Daughter\n\"But, but...\""
  },
  {
   "id": 5,
   "ja": "母親\n「もうっポーションを\n　９９９個も買っちゃったじゃないの」",
-  "en": ""
+  "en": "Mother\n\"Honestly, you went and bought\n 999 Potions\""
  },
  {
   "id": 6,
   "ja": "娘\n「もっと、おかいものする～」",
-  "en": ""
+  "en": "Daughter\n\"I wanna shop more~\""
  },
  {
   "id": 7,
   "ja": "母親\n「ほら、早く帰りましょ」",
-  "en": ""
+  "en": "Mother\n\"Come on, let's hurry home\""
  },
  {
   "id": 8,
   "ja": "母親\n「もう、じゅうぶんでしょ」",
-  "en": ""
+  "en": "Mother\n\"That's quite enough\""
  },
  {
   "id": 9,
   "ja": "「どうしようかなぁ～」{01}「あ、あれ？\n　その服どこで買ったんです？」",
-  "en": ""
+  "en": "\"What should I do~\"{01}\"Oh, huh?\n Where'd you buy those clothes?\""
  },
  {
   "id": 10,
   "ja": "「きをつけたほうが良いですよ。\n　街の反対側から、何か来てるんです」",
-  "en": ""
+  "en": "\"You'd better be careful.\n Something's coming from across town\""
  },
  {
   "id": 11,
   "ja": "官邸前広場行き\n首都入口行き\nキャンセル",
-  "en": ""
+  "en": "To Presidential Palace Plaza\nTo Capital Entrance\nCancel"
  },
  {
   "id": 12,
   "ja": "ショッピングモール\n降りる\n降りない",
-  "en": ""
+  "en": "Shopping Mall\nGet off\nStay on"
  },
  {
   "id": 13,
   "ja": "Ｒｉｎｒｉｎ’ｓ　Ｓｔｏｒｅ　－ペットショップ－",
-  "en": ""
+  "en": "Rinrin's Store -Pet Shop-"
  },
  {
   "id": 14,
   "ja": "Ｃｌｏｕｄ’ｓ　Ｓｈｏｐ　－アイテムショップ－",
-  "en": ""
+  "en": "Cloud's Shop -Item Shop-"
  },
  {
   "id": 15,
   "ja": "Ｊｏｈｎｎｖ’ｓ　Ｓｈｏｐ　－アイテムショップ－",
-  "en": ""
+  "en": "Johnnv's Shop -Item Shop-"
  },
  {
   "id": 16,
   "ja": "Ｄｏｎ　Ｊｕａｎ’ｓ　Ｓｈｏｐ　－ジャンクショップ－",
-  "en": ""
+  "en": "Don Juan's Shop -Junk Shop-"
  },
  {
   "id": 17,
   "ja": "Ｋａｒｅｎ’ｓ　Ｓｔｏｒｅ　－ブックストア－",
-  "en": ""
+  "en": "Karen's Store -Bookstore-"
  },
  {
   "id": 18,
   "ja": "Ｃｈｅｒｖｌ’ｓ　Ｓｔｏｒｅ　",
-  "en": ""
+  "en": "Chervl's Store  "
  },
  {
   "id": 19,
   "ja": "『ハイポーション』を手にいれた！",
-  "en": ""
+  "en": "Received \"Hi-Potion\"!"
  },
  {
   "id": 20,
@@ -117,92 +117,92 @@
  {
   "id": 23,
   "ja": "『ロゼッタ石』を手にいれた！",
-  "en": ""
+  "en": "Received \"Rosetta Stone\"!"
  },
  {
   "id": 24,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 25,
   "ja": "「それっ！！」",
-  "en": ""
+  "en": "\"There!!\""
  },
  {
   "id": 26,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 27,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 28,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 29,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 30,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 31,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  },
  {
   "id": 32,
   "ja": "「え？カード？勝負する？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Huh? Cards? Wanna play?\"\nYes\nNo"
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　こことバラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。　こことトラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found in\n this area, right?  Let's mix Trabia's rules\n with ours and play a game\""
  },
  {
   "id": 36,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　こことセントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 37,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　こことドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 38,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 39,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 40,
   "ja": "「このエリアにはないルールを\n　知っているんだよね。\n　こことエスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, don't you?\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 41,

@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": ""
+  "en": "\"Dummy\""
  },
  {
   "id": 1,
   "ja": "官邸前広場行き\n魔法研究所行き\nキャンセル",
-  "en": ""
+  "en": "To Presidential Palace Plaza\nTo Magic Research Lab\nCancel"
  },
  {
   "id": 2,
@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 4,
@@ -52,32 +52,32 @@
  {
   "id": 10,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 11,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 12,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 13,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 14,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 15,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  },
  {
   "id": 16,

@@ -2,117 +2,117 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": ""
+  "en": "\"Dummy\""
  },
  {
   "id": 1,
   "ja": "「オダイン博士の研究所は\n　こちら側です」",
-  "en": ""
+  "en": "\"Dr. Odine's laboratory\n is this way\""
  },
  {
   "id": 2,
   "ja": "「街を出るなら、こちらです。\n　レンタカーもありますよ」",
-  "en": ""
+  "en": "\"If you're leaving the city, it's this way.\n We have rental cars, too\""
  },
  {
   "id": 3,
   "ja": "「あれはいったい……何でしょう。\n　{0E:21}のマークが描かれていますが\n　はじめてみます……」",
-  "en": ""
+  "en": "\"What on earth is that...\n It has the {0E:21} mark on it,\n but I've never seen it before...\""
  },
  {
   "id": 4,
   "ja": "危険です・お下がりください",
-  "en": ""
+  "en": "Danger - Please stand back"
  },
  {
   "id": 5,
   "ja": "（しかし……本当にすごい街だな）",
-  "en": ""
+  "en": "(Still... this really is an amazing city)"
  },
  {
   "id": 6,
   "ja": "官邸前広場行き\nショッピングモール行き\n魔法研究所行き\nキャンセル",
-  "en": ""
+  "en": "To Presidential Palace Plaza\nTo Shopping Mall\nTo Magic Research Lab\nCancel"
  },
  {
   "id": 7,
   "ja": "官……ショッピング……魔",
-  "en": ""
+  "en": "Pal... Shopping... Mag"
  },
  {
   "id": 8,
   "ja": "ゼル\n「外に出てる場合じゃねぇよな」",
-  "en": ""
+  "en": "Zell\n\"This is no time to be goin' outside\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「ダメだ……」",
-  "en": ""
+  "en": "Zell\n\"No good...\""
  },
  {
   "id": 11,
   "ja": "「なんか、すごいものが通るらしい。\n　ちょっと見物したい気もするけど……」",
-  "en": ""
+  "en": "\"Something amazing's coming through, I hear.\n Part of me wants to watch, but...\""
  },
  {
   "id": 12,
   "ja": "「恐いわ帰りましょうよ……」",
-  "en": ""
+  "en": "\"It's scary, let's go home...\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「いそがないとまずいな」",
-  "en": ""
+  "en": "Zell\n\"We better hurry\""
  },
  {
   "id": 14,
   "ja": "「あ？勝負？いいですね、やります？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Huh? A match? Sounds good, shall we?\"\nYes\nNo"
  },
  {
   "id": 15,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことバラムのルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Balamb rules\n with ours and giving it a try?\""
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことガルバディアのルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Galbadia rules\n with ours and giving it a try?\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことトラビアのルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Trabia rules\n with ours and giving it a try?\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことセントラのルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Centra rules\n with ours and giving it a try?\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことドールのルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Dollet rules\n with ours and giving it a try?\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことＦ．Ｈ．のルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the F.H. rules\n with ours and giving it a try?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　ここと宇宙のルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Space rules\n with ours and giving it a try?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているんですよね。\n　こことエスタのルールをまぜて\n　やってみるのはいかがでしょう？」",
-  "en": ""
+  "en": "\"You know rules not found\n in this area, right?\n How about mixing in the Esta rules\n with ours and giving it a try?\""
  },
  {
   "id": 23,
@@ -202,31 +202,31 @@
  {
   "id": 40,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 41,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 42,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 43,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 44,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 45,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  }
 ]

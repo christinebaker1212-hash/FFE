@@ -2,122 +2,122 @@
  {
   "id": 0,
   "ja": "官邸前広場行き\n首都入口行き\nキャンセル",
-  "en": ""
+  "en": "To Presidential Palace Plaza\nTo Capital Entrance\nCancel"
  },
  {
   "id": 1,
   "ja": "内周道路\n降りる\n降りない",
-  "en": ""
+  "en": "Inner Ring Road\nGet off\nStay on"
  },
  {
   "id": 2,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 3,
   "ja": "「あのお店、いいわよね」",
-  "en": ""
+  "en": "\"That shop's nice, isn't it\""
  },
  {
   "id": 4,
   "ja": "「そうよね、ちょっと得しちゃった」",
-  "en": ""
+  "en": "\"Isn't it, I got a little bargain\""
  },
  {
   "id": 5,
   "ja": "「あ、わたしも！」",
-  "en": ""
+  "en": "\"Oh, me too!\""
  },
  {
   "id": 6,
   "ja": "「いいわよね」",
-  "en": ""
+  "en": "\"Nice, isn't it\""
  },
  {
   "id": 7,
   "ja": "「ほんとほんと」",
-  "en": ""
+  "en": "\"Really, really\""
  },
  {
   "id": 8,
   "ja": "「何なのかしらあれは」",
-  "en": ""
+  "en": "\"What on earth is that\""
  },
  {
   "id": 9,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 10,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 11,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 12,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 13,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 14,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  },
  {
   "id": 15,
   "ja": "「あら、あなたもカードするの？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Oh, you play cards too?\"\nYes\nNo"
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことバラムのルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Balamb rules with ours\n and play a game?\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことガルバディアのルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Galbadia rules with ours\n and play a game?\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことトラビアのルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Trabia rules with ours\n and play a game?\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことセントラのルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Centra rules with ours\n and play a game?\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことドールのルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Dollet rules with ours\n and play a game?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the F.H. rules with ours\n and play a game?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　ここと宇宙のルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Space rules with ours\n and play a game?\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているんですって？\n　こことエスタのルールをまぜて\n　ゲームをやりません？」",
-  "en": ""
+  "en": "\"I hear you know rules\n not found in this area?\n Shall we mix in the Esta rules with ours\n and play a game?\""
  },
  {
   "id": 24,

@@ -2,42 +2,42 @@
  {
   "id": 0,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 1,
   "ja": "じいさん\n「ここは官邸がよく見える\n　街の中心じゃよ」",
-  "en": ""
+  "en": "Old Man\n\"This is the center of the city,\n where you can see the Palace well\""
  },
  {
   "id": 2,
   "ja": "ばあさん\n「旅の人じゃね？\n　どうやってここまで？」",
-  "en": ""
+  "en": "Old Woman\n\"You're travelers, aren't you?\n How did you get here?\""
  },
  {
   "id": 3,
   "ja": "「そうだな……」\n「歩いて来た」\n「ガーデンで来た」\n「飛空艇で来た」\n「関係無いだろ」",
-  "en": ""
+  "en": "\"Let's see...\"\n\"Walked here\"\n\"Came by Garden\"\n\"Came by airship\"\n\"None of your business\""
  },
  {
   "id": 4,
   "ja": "ばあさん\n「歩いて？　もしかして\n　あの橋を？　線路を？」{01}「じゃぁ、Ｆ　Ｈ　にも、行った事があるのね」",
-  "en": ""
+  "en": "Old Woman\n\"Walked?  Could it be,\n over that bridge?  The tracks?\"{01}\"Then you've been to F H , too\""
  },
  {
   "id": 5,
   "ja": "ばあさん\n「飛空艇？{0E:21}製以外の飛空艇は\n　初めてだわ、みせてくださいな…{09:50}…{09:50}」{01}「うそなのね、だめよ…うそついちゃ」",
-  "en": ""
+  "en": "Old Woman\n\"An airship?  I've never seen one not made\n in {0E:21}, do show me...{09:50}...{09:50}\"{01}\"You're lying, aren't you... you mustn't lie\""
  },
  {
   "id": 6,
   "ja": "ばあさん\n「ガーデン？\n　まぁ、{0E:21}の人が作ったと聞いてるわ。\n　みせてくださいな…{09:50}…{09:50}」{01}「うそなのね、だめよ…うそついちゃ」",
-  "en": ""
+  "en": "Old Woman\n\"Garden?\n Well, I've heard {0E:21} people made it.\n Do show me...{09:50}...{09:50}\"{01}\"You're lying, aren't you... you mustn't lie\""
  },
  {
   "id": 7,
   "ja": "じいさん\n「そうか……１７年以上前、そこへ\n　わしの友人が何人か行ってしまったんじゃ」{01}「元気だといいがな……」",
-  "en": ""
+  "en": "Old Man\n\"I see... over 17 years ago, a few of\n my friends went off there\"{01}\"I hope they're well...\""
  },
  {
   "id": 8,
@@ -47,97 +47,97 @@
  {
   "id": 9,
   "ja": "じいさん\n「１７年前に消えたと思っていたものが\n　やってくるらしい……嫌な予感がする」",
-  "en": ""
+  "en": "Old Man\n\"Something we thought vanished 17 years ago\n is coming, it seems... I've a bad feeling\""
  },
  {
   "id": 10,
   "ja": "ばあさん\n「いやだわ、はやく帰りましょ……」",
-  "en": ""
+  "en": "Old Woman\n\"How awful, let's hurry home...\""
  },
  {
   "id": 11,
   "ja": "「予想では、ここを通るらしいんだ、\n　なんとかならないものか……」",
-  "en": ""
+  "en": "\"It's expected to pass through here,\n isn't there anything we can do...\""
  },
  {
   "id": 12,
   "ja": "「ガルバディアがあやつってるらしいんだ……」",
-  "en": ""
+  "en": "\"Galbadia's controlling it, apparently...\""
  },
  {
   "id": 13,
   "ja": "「行ってしまった！」",
-  "en": ""
+  "en": "\"It's gone!\""
  },
  {
   "id": 14,
   "ja": "「まずいな！いくぞ！」",
-  "en": ""
+  "en": "\"This is bad! Let's go!\""
  },
  {
   "id": 15,
   "ja": "「……そういえば、この前は{0E:25}\n　あたりじゃったかなぁ……」",
-  "en": ""
+  "en": "\"...Come to think of it, last time it was\n around {0E:25}, was it...\""
  },
  {
   "id": 16,
   "ja": "「月の涙か……」",
-  "en": ""
+  "en": "\"The Tears of the Moon...\""
  },
  {
   "id": 17,
   "ja": "「また、そんな時期がくるのかの……」",
-  "en": ""
+  "en": "\"Is that time coming again...\""
  },
  {
   "id": 18,
   "ja": "「繰り返しておるからの……」",
-  "en": ""
+  "en": "\"It keeps happening, after all...\""
  },
  {
   "id": 19,
   "ja": "「勝負するのかね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Shall we play?\"\nYes\nNo"
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、バラムのルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Balamb rules\n with ours and playing?\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、ガルバディアのルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Galbadia rules\n with ours and playing?\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、トラビアのルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Trabia rules\n with ours and playing?\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、セントラのルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Centra rules\n with ours and playing?\""
  },
  {
   "id": 24,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、ドールのルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Dollet rules\n with ours and playing?\""
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、Ｆ．Ｈ．のルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the F.H. rules\n with ours and playing?\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、宇宙のルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Space rules\n with ours and playing?\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているんじゃなぁ。\n　ここと、エスタのルールをまぜて\n　するのはどうじゃな？」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n How about mixing in the Esta rules\n with ours and playing?\""
  },
  {
   "id": 28,
@@ -227,31 +227,31 @@
  {
   "id": 45,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 46,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 47,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 48,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 49,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 50,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  }
 ]

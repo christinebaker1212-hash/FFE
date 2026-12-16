@@ -2,76 +2,76 @@
  {
   "id": 0,
   "ja": "「降下イタシマス、ヨロシイデスカ」\nＯＫ\nＮＧ",
-  "en": ""
+  "en": "\"WILL DESCEND. IS THIS OK\"\nOK\nNG"
  },
  {
   "id": 1,
   "ja": "「いらっしゃいませ\n　レンタカーご利用は３５００ギルとなります」\n支払う\nやめておく",
-  "en": ""
+  "en": "\"Welcome\n Car rental is 3500 Gil\"\nPay\nNever mind"
  },
  {
   "id": 2,
   "ja": "「エレベータを起動しますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Activate the elevator?\"\nYes\nNo"
  },
  {
   "id": 3,
   "ja": "「ギルが足りません」",
-  "en": ""
+  "en": "\"Not enough Gil\""
  },
  {
   "id": 4,
   "ja": "「ご利用ありがとうございます」",
-  "en": ""
+  "en": "\"Thank you for your patronage\""
  },
  {
   "id": 5,
   "ja": "「中央へおすすみください」",
-  "en": ""
+  "en": "\"Please proceed to the center\""
  },
  {
   "id": 6,
   "ja": "「車へお乗りください」",
-  "en": ""
+  "en": "\"Please get in the car\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「反応しない！」",
-  "en": ""
+  "en": "Zell\n\"It's not responding!\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 9,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 10,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 11,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 12,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 13,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 14,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  }
 ]

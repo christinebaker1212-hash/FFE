@@ -2,92 +2,92 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": ""
+  "en": "\"Dummy\""
  },
  {
   "id": 1,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 2,
   "ja": "「散歩の途中ににげちゃってね……\n　ありがとう」",
-  "en": ""
+  "en": "\"He ran off in the middle of our walk...\n Thank you\""
  },
  {
   "id": 3,
   "ja": "「リッキー……」",
-  "en": ""
+  "en": "\"Ricky...\""
  },
  {
   "id": 4,
   "ja": "「なんだか、周りの様子が変なんだけど……」",
-  "en": ""
+  "en": "\"Things around here seem kinda strange...\""
  },
  {
   "id": 5,
   "ja": "「大変なものが街を通過するらしいので……」",
-  "en": ""
+  "en": "\"Something big's passing through town...\""
  },
  {
   "id": 6,
   "ja": "「加勢してくれるんですか？」",
-  "en": ""
+  "en": "\"Are you here to back us up?\""
  },
  {
   "id": 7,
   "ja": "「歩いて巡回するのはつかれるよ」",
-  "en": ""
+  "en": "\"Patrolling on foot is tiring\""
  },
  {
   "id": 8,
   "ja": "「こんどは、外側をまわらなきゃ……」",
-  "en": ""
+  "en": "\"Next, I've gotta go around the outside...\""
  },
  {
   "id": 9,
   "ja": "「勝負する？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Wanna play?\"\nYes\nNo"
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、バラムのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、ガルバディアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 12,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、トラビアのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 13,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、セントラのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 14,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、ドールのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 15,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、Ｆ．Ｈ．のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、宇宙のルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているんだね。\n　ここと、エスタのルールをまぜて\n　ゲームをやろうよ」",
-  "en": ""
+  "en": "\"So you know rules\n not found in this area.\n Let's mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 18,
@@ -177,31 +177,31 @@
  {
   "id": 35,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 36,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 37,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 38,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 39,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 40,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  }
 ]

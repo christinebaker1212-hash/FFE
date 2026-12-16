@@ -2,167 +2,167 @@
  {
   "id": 0,
   "ja": "「ダミー」",
-  "en": ""
+  "en": "\"Dummy\""
  },
  {
   "id": 1,
   "ja": "ゼル\n「だめだ！　もう間に合わない！！」",
-  "en": ""
+  "en": "Zell\n\"No good!  We won't make it now!!\""
  },
  {
   "id": 2,
   "ja": "「ね～ね～」",
-  "en": ""
+  "en": "\"Hey~ hey~\""
  },
  {
   "id": 3,
   "ja": "「お月様ってきれいだけど恐いんだって\n　しってた？～」",
-  "en": ""
+  "en": "\"The moon's pretty, but it's scary,\n did you know?~\""
  },
  {
   "id": 4,
   "ja": "「パパが教えてくれたの～\n　パパは、お月様の研究をしてるんだ～」",
-  "en": ""
+  "en": "\"My daddy taught me~\n Daddy studies the moon~\""
  },
  {
   "id": 5,
   "ja": "ちょっと年配の兵士\n「{0E:21}のことは知っていたのかね？」\nああ\nそうでもない",
-  "en": ""
+  "en": "Older Soldier\n\"Did you know about {0E:21}?\"\nYeah\nNot really"
  },
  {
   "id": 6,
   "ja": "ちょっと年配の兵士\n「ほぉ？どんなふうに？」",
-  "en": ""
+  "en": "Older Soldier\n\"Oh? In what way?\""
  },
  {
   "id": 7,
   "ja": "（そうだな……）",
-  "en": ""
+  "en": "(Let's see...)"
  },
  {
   "id": 8,
   "ja": "{03:30}\n「科学の国……」\n「沈黙を守っている……」\n「オダイン博士」\n「魔女……」\n「それどころじゃないんだ」",
-  "en": ""
+  "en": "{03:30}\n\"Nation of science...\"\n\"Keeps its silence...\"\n\"Dr. Odine\"\n\"The Witch...\"\n\"No time for that\""
  },
  {
   "id": 9,
   "ja": "ちょっと年配の兵士\n「確かにな、私たちの武器や、乗り物……」{01}「他の国では真似出来ないものだよ、\n　良い技術者と良い研究員が揃ってるよ」",
-  "en": ""
+  "en": "Older Soldier\n\"True enough, our weapons and vehicles...\"{01}\"Other countries can't imitate them,\n we've got good engineers and researchers\""
  },
  {
   "id": 10,
   "ja": "ちょっと年配の兵士\n「沈黙をまもるか……\n　そんなつもりはなかったと思うんだが……」{01}「自然にそうなったようだな、\n　大統領が特別何もしなかったからな」{01}「みんなも、静かに暮らしたかったし\n　静かに研究がしたかった」",
-  "en": ""
+  "en": "Older Soldier\n\"Keeps its silence...\n I don't think we intended that...\"{01}\"It seems to have just turned out that way,\n since the President didn't do anything special\"{01}\"Everyone wanted to live quietly, too,\n and to do their research quietly\""
  },
  {
   "id": 11,
   "ja": "ちょっと年配の兵士\n「ああ、あの人ねぇ…………」{01}「あれこれと研究対象がかわる博士だよ、\n　それなりに実績を残すからすごいがねぇ」",
-  "en": ""
+  "en": "Older Soldier\n\"Ah, that man......\"{01}\"A doctor forever changing research topics,\n but he does get results, so he's something\""
  },
  {
   "id": 12,
   "ja": "ちょっと年配の兵士\n「う～ん、１７年前まではな………」{01}「魔女アデルの支配の下、\n　非道な事もした国だよ……今は、平和だが」{01}「ただね、平和をまもるには\n　いろいろと努力も必要なものなんだよ」",
-  "en": ""
+  "en": "Older Soldier\n\"Hmm, until 17 years ago.........\"{01}\"Under the Witch Adel's rule, it was a nation\n that did cruel things... peaceful now, though\"{01}\"Still, keeping the peace\n takes all sorts of effort, you see\""
  },
  {
   "id": 13,
   "ja": "ちょっと年配の兵士\n「そうだな、用事があって来たんだな？\n　きをつけてな」",
-  "en": ""
+  "en": "Older Soldier\n\"I see, you came here on business?\n Take care\""
  },
  {
   "id": 14,
   "ja": "ちょっと年配の兵士\n「そうだろうなぁ、ま、\n　ゆっくり見ていってくれ」",
-  "en": ""
+  "en": "Older Soldier\n\"I suppose so, well,\n take your time and look around\""
  },
  {
   "id": 15,
   "ja": "「この街は{0E:21}の首都だから\n　本当にひろいんだよ、気をつけた方がいい」{01}「行き止まりがなくて、\n　どこにでもつながってるから迷いやすいんだ」",
-  "en": ""
+  "en": "\"This city's the capital of {0E:21},\n so it's really huge, you'd better be careful\"{01}\"There are no dead ends, and everything's\n connected, so it's easy to get lost\""
  },
  {
   "id": 16,
   "ja": "「なんですか？あれ\n　何かの実験ですか？」",
-  "en": ""
+  "en": "\"What's that?\n Some kind of experiment?\""
  },
  {
   "id": 17,
   "ja": "ちょっと年配の兵士\n「あれはたしか……\n　昔、調査をしていた……」",
-  "en": ""
+  "en": "Older Soldier\n\"That's, I believe...\n something surveyed long ago...\""
  },
  {
   "id": 18,
   "ja": "「ポイント的にはこのあたりなのか？」",
-  "en": ""
+  "en": "\"Is the point around here?\""
  },
  {
   "id": 19,
   "ja": "「こっちか？」",
-  "en": ""
+  "en": "\"This way?\""
  },
  {
   "id": 20,
   "ja": "「妙だな」",
-  "en": ""
+  "en": "\"Strange\""
  },
  {
   "id": 21,
   "ja": "「とにかく、回ってみるぞ！」",
-  "en": ""
+  "en": "\"Anyway, let's go around!\""
  },
  {
   "id": 22,
   "ja": "「のがしてしまったのか？」",
-  "en": ""
+  "en": "\"Did we let it get away?\""
  },
  {
   "id": 23,
   "ja": "「あとは、何事も無ければいいのだが」",
-  "en": ""
+  "en": "\"I just hope nothing else happens\""
  },
  {
   "id": 24,
   "ja": "「君もカードをするのかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"You play cards too?\"\nYes\nNo"
  },
  {
   "id": 25,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことバラムのルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 26,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことガルバディアのルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことトラビアのルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことセントラのルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことドールのルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと宇宙のルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているみたいだね。\n　ここと、エスタのルールをまぜて\n　ゲームをやろうか」",
-  "en": ""
+  "en": "\"Looks like you know rules\n not found in this area.\n Shall we mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 33,
@@ -252,31 +252,31 @@
  {
   "id": 50,
   "ja": "第１接触ポイント",
-  "en": ""
+  "en": "Contact Point 1"
  },
  {
   "id": 51,
   "ja": "第２接触ポイント",
-  "en": ""
+  "en": "Contact Point 2"
  },
  {
   "id": 52,
   "ja": "第３接触ポイント",
-  "en": ""
+  "en": "Contact Point 3"
  },
  {
   "id": 53,
   "ja": "{06:2B}第１接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 1{06:27}"
  },
  {
   "id": 54,
   "ja": "{06:2B}第２接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 2{06:27}"
  },
  {
   "id": 55,
   "ja": "{06:2B}第３接触ポイント{06:27}",
-  "en": ""
+  "en": "{06:2B}Contact Point 3{06:27}"
  }
 ]

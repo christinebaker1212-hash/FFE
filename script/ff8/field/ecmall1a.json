@@ -2,97 +2,97 @@
  {
   "id": 0,
   "ja": "「えーーん、こわいよぉ」",
-  "en": ""
+  "en": "\"Waaah, I'm scared\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「大丈夫だ……\n　すぐにやっつけてきてやる」",
-  "en": ""
+  "en": "{03:30}\n\"It's all right...\n I'll go take care of it right now\""
  },
  {
   "id": 2,
   "ja": "「ほんと？」",
-  "en": ""
+  "en": "\"Really?\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「ほんとだ……\n　だから泣かずに隠れてろ」",
-  "en": ""
+  "en": "{03:30}\n\"Really...\n So don't cry, and stay hidden\""
  },
  {
   "id": 4,
   "ja": "「うん……」",
-  "en": ""
+  "en": "\"OK...\""
  },
  {
   "id": 5,
   "ja": "Ｒｉｎｒｉｎ’ｓ　Ｓｔｏｒｅ　－ペットショップ－",
-  "en": ""
+  "en": "Rinrin's Store -Pet Shop-"
  },
  {
   "id": 6,
   "ja": "Ｃｌｏｕｄ’ｓ　Ｓｈｏｐ　－アイテムショップ－",
-  "en": ""
+  "en": "Cloud's Shop -Item Shop-"
  },
  {
   "id": 7,
   "ja": "Ｊｊｏｎｎｖ’ｓ　Ｓｈｏｐ　－アイテムショップ－",
-  "en": ""
+  "en": "Jjonnv's Shop -Item Shop-"
  },
  {
   "id": 8,
   "ja": "Ｄｏｎ　Ｊｕａｎ’ｓ　Ｓｈｏｐ　－ジャンクショップ－",
-  "en": ""
+  "en": "Don Juan's Shop -Junk Shop-"
  },
  {
   "id": 9,
   "ja": "Ｋａｒｅｎ’ｓ　Ｓｔｏｒｅ　－ブックストア－",
-  "en": ""
+  "en": "Karen's Store -Bookstore-"
  },
  {
   "id": 10,
   "ja": "Ｃｈｅｒｖｌ’ｓ　Ｓｔｏｒｅ　－？？？－",
-  "en": ""
+  "en": "Chervl's Store -???-"
  },
  {
   "id": 11,
   "ja": "古本屋が入ります",
-  "en": ""
+  "en": "Used bookstore goes here"
  },
  {
   "id": 12,
   "ja": "今は、これが入ってるよ、どれにするかい？\n月刊ブー事件特集　　　　　　１０００ギル\n月刊ブー投稿特集　　　　　　１０００ギル\n月刊ブー心霊特集　　　　　　１０００ギル\n月刊ブー恐怖特集　　　　　　１０００ギル\n月刊武器　　　　　　創刊号　１０００ギル\n季刊格闘王　　　　　休刊号　１０００ギル\nキャンセル",
-  "en": ""
+  "en": "Here's what's in now, which'll it be?\nMonthly Boo: Incidents Special          1000 Gil\nMonthly Boo: Submissions Special      1000 Gil\nMonthly Boo: Spirits Special              1000 Gil\nMonthly Boo: Horror Special              1000 Gil\nWeapons Monthly  Premiere Issue     1000 Gil\nCombat King Quarterly  Hiatus Issue 1000 Gil\nCancel"
  },
  {
   "id": 13,
   "ja": "今は、これが入ってるよ、どれにするかい？\n月刊武器　　　　　７月号　１０００ギル\n月刊武器　　　　　８月号　１０００ギル\n季刊格闘王　　　　　秋号　１０００ギル\n季刊格闘王　　　　休刊号　１０００ギル\nキャンセル",
-  "en": ""
+  "en": "Here's what's in now, which'll it be?\nWeapons Monthly  July Issue            1000 Gil\nWeapons Monthly  August Issue        1000 Gil\nCombat King Quarterly  Autumn Issue 1000 Gil\nCombat King Quarterly  Hiatus Issue 1000 Gil\nCancel"
  },
  {
   "id": 14,
   "ja": "今は、これが入ってるよ、どれにするかい？\n月刊ブー事件特集　　　　　１０００ギル\n月刊ブー投稿特集　　　　　１０００ギル\n月刊ブー心霊特集　　　　　１０００ギル\nキャンセル",
-  "en": ""
+  "en": "Here's what's in now, which'll it be?\nMonthly Boo: Incidents Special          1000 Gil\nMonthly Boo: Submissions Special      1000 Gil\nMonthly Boo: Spirits Special              1000 Gil\nCancel"
  },
  {
   "id": 15,
   "ja": "それでいいのかい？\n買うキャンセル",
-  "en": ""
+  "en": "That OK with you?\nBuyCancel"
  },
  {
   "id": 16,
   "ja": "ざんねんだね、ギルがたりないよ",
-  "en": ""
+  "en": "Too bad, you're short on Gil"
  },
  {
   "id": 17,
   "ja": "ありがとうございました　またどうぞ",
-  "en": ""
+  "en": "Thank you very much, come again"
  },
  {
   "id": 18,
   "ja": "『ハイポーション』を手にいれた！",
-  "en": ""
+  "en": "Received \"Hi-Potion\"!"
  },
  {
   "id": 19,
@@ -112,6 +112,6 @@
  {
   "id": 22,
   "ja": "『ロゼッタ石』を手にいれた！",
-  "en": ""
+  "en": "Received \"Rosetta Stone\"!"
  }
 ]
