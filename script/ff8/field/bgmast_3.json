@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "キスティス\n「マスター、どうなったの？」",
-  "en": "Quistis\n\"The Master, what happened to him?\""
+  "en": "Quistis\n\"What happened to the Master?\""
  },
  {
   "id": 1,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "ゼル\n「そんなこと言ったってよ……」",
-  "en": "Zell\n\"Even if you say that...\""
+  "en": "Zell\n\"Easy for you to say, but...\""
  },
  {
   "id": 7,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "{03:30}\n「どうして俺に聞くんだ！\n　わからないのは俺だって同じだ！」",
-  "en": "{03:30}\n\"Why are you asking me!\n I don't get it any more than you do!\""
+  "en": "{03:30}\n\"Why are you asking me!?\n I don't get it any more than you do!\""
  },
  {
   "id": 10,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "キスティス\n「そうね……」",
-  "en": "Quistis\n\"That's right...\""
+  "en": "Quistis\n\"I suppose so...\""
  },
  {
   "id": 16,

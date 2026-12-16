@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "セルフィ\n「ありがと、{03:30}」{01}「でも、あんたみたいな無関心オトコに\n　はげまされるなんて意外～」{01}「そんなに落ち込んで\n　見えるんだ、あたし」",
-  "en": "Selphie\n\"Thanks, {03:30}\"{01}\"But getting cheered up by an apathetic\n guy like you, that's a surprise~\"{01}\"I must look\n really down, huh?\""
+  "en": "Selphie\n\"Thanks, {03:30}.\"{01}\"But getting cheered up by an apathetic\n guy like you, that's a surprise~\"{01}\"I must look\n really down, huh?\""
  },
  {
   "id": 11,
@@ -107,12 +107,12 @@
  {
   "id": 21,
   "ja": "アーヴァイン\n「僕、本番に弱いんだよね～」",
-  "en": "Irvine\n\"I always choke when it's for real~\""
+  "en": "Irvine\n\"I always choke when it counts~\""
  },
  {
   "id": 22,
   "ja": "（なんの本番だよ）",
-  "en": "(For real what?)"
+  "en": "(When what counts?)"
  },
  {
   "id": 23,
@@ -137,12 +137,12 @@
  {
   "id": 27,
   "ja": "セルフィ\n「楽しいこと、なになに？」",
-  "en": "Selphie\n\"Something fun, what, what?\""
+  "en": "Selphie\n\"Something fun? What, what?\""
  },
  {
   "id": 28,
   "ja": "（がんばれ、僕）",
-  "en": "(Hang in there, me.)"
+  "en": "(Come on, you can do this.)"
  },
  {
   "id": 29,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "セルフィ\n「ってことは！」",
-  "en": "Selphie\n\"Which means!\""
+  "en": "Selphie\n\"So that means...!\""
  },
  {
   "id": 33,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "セルフィ\n「ではでは、さっそく！\n　メンバー集め、行きますか！」",
-  "en": "Selphie\n\"Well then, right away!\n Shall we go round up members!\""
+  "en": "Selphie\n\"Well then, right away!\n Let's go round up members!\""
  },
  {
   "id": 36,

@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "事務員\n「すみやかに報告だ。\n　結果が先、経過は簡潔にな」",
-  "en": "Clerk\n\"Report promptly.\n Results first, the course of events briefly.\""
+  "en": "Clerk\n\"Report promptly.\n Results first, then keep the details brief.\""
  },
  {
   "id": 9,
@@ -62,12 +62,12 @@
  {
   "id": 12,
   "ja": "「ガルバディア・ガーデン所属\n　アーヴァイン・キニアスを\n　メンバーに加え、」",
-  "en": "\"Added Irvine Kinneas,\n of Galbadia Garden,\n to our members, and.\""
+  "en": "\"Added Irvine Kinneas,\n of Galbadia Garden,\n to the team, and...\""
  },
  {
   "id": 13,
   "ja": "「バラム・ガーデンとの共同命令\n　『魔女暗殺』の\n　遂行にあたりました……」",
-  "en": "\"carried out the joint order\n with Balamb Garden,\n 'Assassinate the Witch'...\""
+  "en": "\"...carried out the joint order\n with Balamb Garden,\n 'Assassinate the Witch'...\""
  },
  {
   "id": 14,

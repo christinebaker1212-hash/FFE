@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「みんないいかッ！」",
-  "en": "Zell\n\"Everybody ready!\""
+  "en": "Zell\n\"You all ready!?\""
  },
  {
   "id": 4,
@@ -57,12 +57,12 @@
  {
   "id": 11,
   "ja": "（なんだよ……）",
-  "en": "(What...)"
+  "en": "(What now...)"
  },
  {
   "id": 12,
   "ja": "ゼル\n「その指輪、オレにくれ。\n　いや、貸してくれるだけでいい」{01}「無くしたりしないからよ！\n　な、貸してくれ！」",
-  "en": "Zell\n\"Give me that ring.\n No, just lending it's fine.\"{01}\"I won't lose it!\n C'mon, lend it to me!\""
+  "en": "Zell\n\"Give me that ring.\n No, just lending it to me is fine.\"{01}\"I won't lose it!\n C'mon, lend it to me!\""
  },
  {
   "id": 13,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "ゼル\n「でも、貸してくれ」",
-  "en": "Zell\n\"But lend it to me.\""
+  "en": "Zell\n\"Just lend it to me.\""
  },
  {
   "id": 16,
   "ja": "（なんだよ……\n　この指輪、気に入ってるんだからな。\n　まあ、貸すくらいならいいか）",
-  "en": "(What...\n I like this ring, you know.\n Well, I guess lending it is okay.)"
+  "en": "(What's with him...\n I like this ring, you know.\n Well, lending it should be okay.)"
  },
  {
   "id": 17,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "ゼル\n「さ、{03:30}。\n　ここはオレにまかせて\n　あんた、行けよ」",
-  "en": "Zell\n\"Go on, {03:30}.\n Leave this to me,\n you go.\""
+  "en": "Zell\n\"Go on, {03:30}.\n Leave this to me\n and get going.\""
  },
  {
   "id": 25,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "アーヴァイン\n「ゼル、どこにいたんだよ～」",
-  "en": "Irvine\n\"Zell, where were you~\""
+  "en": "Irvine\n\"Zell, where've you been~?\""
  },
  {
   "id": 28,
@@ -227,7 +227,7 @@
  {
   "id": 45,
   "ja": "キスティス\n「みんな戦ってるんだから後にしましょ。\n　さあ、行くわよ」",
-  "en": "Quistis\n\"Everyone's fighting, let's do that later.\n Come on, let's go.\""
+  "en": "Quistis\n\"Everyone's fighting. Let's do that later.\n Come on, let's go.\""
  },
  {
   "id": 46,
@@ -242,6 +242,6 @@
  {
   "id": 48,
   "ja": "ゼル\n「ちっくしょー！\n　何か助けになるものはねえのかよ！」",
-  "en": "Zell\n\"Dammiiit!\n Isn't there anything that can help!\""
+  "en": "Zell\n\"Dammiiit!\n Isn't there anything that can help!?\""
  }
 ]
