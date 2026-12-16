@@ -2,67 +2,67 @@
  {
   "id": 0,
   "ja": "「街の中を４つも列車が走るから\n　結構、この街って……\n　でんじゃら～すなのよ～」",
-  "en": ""
+  "en": "\"With 4 trains running through town,\n this town is actually...\n pretty dange~rous~\""
  },
  {
   "id": 1,
   "ja": "「どこに行く列車があるのか\n　教えてあげよっか？」\n教えてください\nけっこうです",
-  "en": ""
+  "en": "\"Want me to tell you\n where the trains go?\"\nPlease tell me\nNo thanks"
  },
  {
   "id": 2,
   "ja": "「まず、そこから出てる『ドール』行き\n　あと、パブの前から出ている『砂漠方面』行き」{01}「それと、ペット屋の近くの『バラム』行きと\n　ティンマニ前の『デリングシティ』行き」{01}「この４つが、ティンバー発の列車なのよ。\n　乗り継ぐ時は大移動しなきゃいけないから、大変よ」",
-  "en": ""
+  "en": "\"First, the one leaving from there for 'Dollet',\n then the one by the pub for the 'desert'\"{01}\"Then the one for 'Balamb' near the pet shop\n and the one for 'Deling City' by TimMania\"{01}\"These 4 are the trains out of Timber.\n Transferring means a big trek, so it's tough\""
  },
  {
   "id": 3,
   "ja": "「背後に立って\n　大声たてたりしないでよ」{01}「前に一度、びっくりさせられて\n　ほんと、列車に引かれかけたんだから」{01}「でも、その時に、かっこいいお兄さんが\n　さっと手を掴んで助けてくれたの……」{01}「名前は……確か……\n　……レウォールさんって言ったっけ」",
-  "en": ""
+  "en": "\"Don't stand behind me\n and shout, okay\"{01}\"Once someone startled me, and\n I really almost got hit by a train\"{01}\"But then, a cool young man\n grabbed my hand and saved me...\"{01}\"His name was... I think...\n ...Mr. Rewall, he said\""
  },
  {
   "id": 4,
   "ja": "「はぁ……{09:50}実は、その人が理想の人なんだけど\n　でも、ガルバディアの制服着てたから……」{01}「私にとっては、お父さんを殺した敵国の人なのよね……\n　あぁ、まるで、ロミオとジュリエット……{09:30}つらいわ」",
-  "en": ""
+  "en": "\"Sigh...{09:50} actually, he's my ideal man,\n but he was wearing a Galbadian uniform...\"{01}\"He's from the enemy nation that killed my dad...\n oh, like Romeo and Juliet...{09:30} it hurts\""
  },
  {
   "id": 5,
   "ja": "「ねぇ……あなた、街の外の無人駅で\n　間違って、途中下車したりしたことない？」{01}「いくら無人駅でも、一度降りたら\n　お金が無いと乗せてもらえないのよ～」{01}「ぽつんと１人、駅で途方に暮れる……\n　あたし、とってもわびしかったわ……」",
-  "en": ""
+  "en": "\"Hey... have you ever gotten off by mistake\n at the unmanned station outside town?\"{01}\"Even if it's unmanned, once you get off,\n they won't let you on without money~\"{01}\"All alone at the station, at a loss...\n I felt so miserable...\""
  },
  {
   "id": 6,
   "ja": "「それ以来、向こう側のホームから出てる\n　ドール行きの列車に乗るときの教訓は……」{01}「『途中下車のできる列車に乗る時は\n　　最低６０００ギルは持って行け！』」{01}「もちろん、往復する為のギルも持ってなかった\n　あたしも悪いんだけどね……」",
-  "en": ""
+  "en": "\"Ever since, my lesson for taking the\n Dollet train from the platform over there is...\"{01}\"'When taking a train you can get off midway,\n  bring at least 6000 Gil!'\"{01}\"Of course, it was my fault too\n for not having Gil for the round trip...\""
  },
  {
   "id": 7,
   "ja": "「この列車は{06:25}【学園東】{06:27}経由\n　{0E:23}方面行き」{01}「最終列車です\n　お乗りの方はお急ぎ下さい」",
-  "en": ""
+  "en": "\"This train is bound for {0E:23}\n via {06:25}[Garden East]{06:27}\"{01}\"This is the last train.\n Passengers, please hurry\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「これが最終列車だ……」\n乗る\nまだ乗らない",
-  "en": ""
+  "en": "{03:30}\n\"This is the last train...\"\nBoard\nNot yet"
  },
  {
   "id": 9,
   "ja": "{03:30}\n「確認しておくが……」{01}「{06:25}【学園東】{06:27}で降りて\n　{06:25}【駅の西にある森】{06:27}を越える……」{01}「その先が{06:25}【ガルバディア・ガーデン】{06:27}……\n　それでいいんだな？」",
-  "en": ""
+  "en": "{03:30}\n\"Let me confirm...\"{01}\"We get off at {06:25}[Garden East]{06:27}\n and cross the {06:25}[forest west of the station]{06:27}...\"{01}\"Past that is {06:25}[Galbadia Garden]{06:27}...\n that right?\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「ええ、そうよ。\n　物覚えのいい班長で助かるわ」",
-  "en": ""
+  "en": "Quistis\n\"Yes, that's right.\n A leader with a good memory, how helpful\""
  },
  {
   "id": 11,
   "ja": "「このホームには{06:25}【学園東】{06:27}経由\n　{06:25}【{0E:23}方面】{06:27}行き列車がまいります」{01}「お乗りの方は列車到着時まで\n　その場でお待ち下さい」",
-  "en": ""
+  "en": "\"The train bound for {06:25}[{0E:23}]{06:27} via\n {06:25}[Garden East]{06:27} arrives at this platform\"{01}\"Passengers, please wait\n here until it arrives\""
  },
  {
   "id": 12,
   "ja": "「{06:25}【{0E:23}】{06:27}行きの列車に……」\n３０００ギルで乗る\n乗らない",
-  "en": ""
+  "en": "\"Train bound for {06:25}[{0E:23}]{06:27}...\"\nRide for 3000 Gil\nDon't ride"
  },
  {
   "id": 13,
@@ -72,52 +72,52 @@
  {
   "id": 14,
   "ja": "只今{06:25}【学園東】{06:27}経由\n{06:25}【{0E:23}方面】{06:27}行き列車は運休中です",
-  "en": ""
+  "en": "The train for {06:25}[{0E:23}]{06:27} via {06:25}[Garden East]{06:27}\nis not running now"
  },
  {
   "id": 15,
   "ja": "「カード勝負……けっこう好きなのね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Cards... you like them a lot, huh?\"\nYes\nNo"
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことバラムのルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Balamb's\n and play a ga~me\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことガルバディアのルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Galbadia's\n and play a ga~me\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことトラビアのルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Trabia's\n and play a ga~me\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことセントラのルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Centra's\n and play a ga~me\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことドールのルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Dollet's\n and play a ga~me\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and F.H.'s\n and play a ga~me\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　ここと宇宙のルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Space's\n and play a ga~me\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知ってるんだ……へぇ～、すごいねぇ。\n　こことエスタのルールをまぜて\n　ゲームやろ～よ」",
-  "en": ""
+  "en": "\"You know rules\n not from this area... wow~, amazing.\n Let's mix the rules here and Esta's\n and play a ga~me\""
  },
  {
   "id": 24,

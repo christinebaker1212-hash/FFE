@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "「いいカモがいたぜ。\n　へっ……田舎モンのくせに\n　あいつなかなかいい物持ってたな」",
-  "en": ""
+  "en": "\"Found us a real sucker.\n Heh... for a country bumpkin,\n he had some pretty nice stuff\""
  },
  {
   "id": 1,
   "ja": "「おい……いい加減にしとけよ。\n　ただでさえ、{0E:24}の奴らは\n　俺たち{0E:20}兵に反抗的なんだからな」",
-  "en": ""
+  "en": "\"Hey... knock it off already.\n The {0E:24} folks are already\n defiant enough toward us {0E:20} soldiers\""
  },
  {
   "id": 2,
   "ja": "「……！」",
-  "en": ""
+  "en": "\"...!\""
  },
  {
   "id": 3,
@@ -22,22 +22,22 @@
  {
   "id": 4,
   "ja": "「捕らえろ！」",
-  "en": ""
+  "en": "\"Seize them!\""
  },
  {
   "id": 5,
   "ja": "『ブエルのカード』を手にいれた！",
-  "en": ""
+  "en": "Received \"Buel Card\"!"
  },
  {
   "id": 6,
   "ja": "「このホームには{06:25}【砂漠】{06:27}方面行き列車がまいります」{01}「お乗りの方は列車到着時までその場でお待ち下さい」",
-  "en": ""
+  "en": "\"The {06:25}[desert]{06:27} train arrives at this platform\"{01}\"Passengers, please wait here until it arrives\""
  },
  {
   "id": 7,
   "ja": "「{06:25}【砂漠】{06:27}方面行きの列車に……」\n３０００ギルで乗る\n乗らない",
-  "en": ""
+  "en": "\"Train bound for the {06:25}[desert]{06:27}...\"\nRide for 3000 Gil\nDon't ride"
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "只今{06:25}【砂漠】{06:27}方面行きの列車は運休中です",
-  "en": ""
+  "en": "The train for the {06:25}[desert]{06:27} is not running now"
  },
  {
   "id": 10,
