@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "アーヴァイン\n「よっと」",
-  "en": ""
+  "en": "Irvine\n\"Hup\""
  },
  {
   "id": 1,
   "ja": "（ちっ、ふたが閉まってやがる\n　まぁ、これより上には、牢はなさそうだけどな）",
-  "en": ""
+  "en": "(Tch, the lid's shut.\n Well, prob'ly ain't no cells above here anyway)"
  },
  {
   "id": 2,
   "ja": "（ふたが閉まってる……\n　まぁ、脱出するのに上に行ってもしかたないな）",
-  "en": ""
+  "en": "(The lid's shut...\n Well, no point going up to escape anyway)"
  },
  {
   "id": 3,
@@ -27,186 +27,186 @@
  {
   "id": 5,
   "ja": "ゼル\n「なんだよ、おまえら。\n　なんかあるのか？」",
-  "en": ""
+  "en": "Zell\n\"What's up, you guys.\n Somethin' there?\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「あかないぜ、こりゃあ」",
-  "en": ""
+  "en": "Zell\n\"This ain't openin'\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「あきらめて他をあたる？」",
-  "en": ""
+  "en": "Quistis\n\"Give up and try elsewhere?\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「力ずくであけちゃお～！」",
-  "en": ""
+  "en": "Selphie\n\"Let's force it open~!\""
  },
  {
   "id": 9,
   "ja": "（チッ……どうすりゃいいんだ？）\nキスティスの言うとおり……あきらめる\nセルフィの言うとおり……力ずくで",
-  "en": ""
+  "en": "(Tch... what do I do?)\nLike Quistis says... give up\nLike Selphie says... force it"
  },
  {
   "id": 10,
   "ja": "ゼル\n「ほか行ってみようぜ」",
-  "en": ""
+  "en": "Zell\n\"Let's try somewhere else\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「おっし、やっちまおうぜ！」",
-  "en": ""
+  "en": "Zell\n\"All right, let's do it!\""
  },
  {
   "id": 12,
   "ja": "警備員\n「こらっ！　何をしておるかっ！」",
-  "en": ""
+  "en": "Guard\n\"Hey!  What are you doing!\""
  },
  {
   "id": 13,
   "ja": "警備員\n「おまえら、脱走だな～！」",
-  "en": ""
+  "en": "Guard\n\"You lot are escaping~!\""
  },
  {
   "id": 14,
   "ja": "「こっちだ！！」",
-  "en": ""
+  "en": "\"Over here!!\""
  },
  {
   "id": 15,
   "ja": "「いたぞ！！」",
-  "en": ""
+  "en": "\"There they are!!\""
  },
  {
   "id": 16,
   "ja": "（ん？　何か落ちているぞ）",
-  "en": ""
+  "en": "(Hm?  Something's on the floor)"
  },
  {
   "id": 17,
   "ja": "ゼル\n「鍵だ！！」",
-  "en": ""
+  "en": "Zell\n\"A key!!\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「やったぜ！」",
-  "en": ""
+  "en": "Zell\n\"Yes!\""
  },
  {
   "id": 19,
   "ja": "ゼル「なんだ？」",
-  "en": ""
+  "en": "Zell\"What?\""
  },
  {
   "id": 20,
   "ja": "この後のムンバの扱い未定。",
-  "en": ""
+  "en": "Moomba handling after this is undecided."
  },
  {
   "id": 21,
   "ja": "ゼル\n「おまえ、あっちの世界で\n　ラグナになってここへ来てないのか？」",
-  "en": ""
+  "en": "Zell\n\"In the other world, didn't you\n come here as Laguna?\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「……\n　来てない」",
-  "en": ""
+  "en": "{03:30}\n\"...\n I didn't\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「じゃあ、{03:30}も\n　ここの脱出方法は知らないわけね」",
-  "en": ""
+  "en": "Quistis\n\"So {03:30} doesn't know\n how to get out of here either\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「う～ん、どっちにしろ、オレたち\n　上へ上へって、来たじゃねぇか」{01}「やっぱ、下に戻らねぇとダメだよな」",
-  "en": ""
+  "en": "Zell\n\"Hmm, either way, we came\n up and up, didn't we\"{01}\"We gotta go back down after all\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「１階づつ、戻るのはキツイわね」{01}「脱走者警報のおかげで\n　警備員だけじゃなくて\n　モンスターもうようよだし」",
-  "en": ""
+  "en": "Quistis\n\"Going back one floor at a time is rough\"{01}\"Thanks to the escape alarm,\n not just guards\n but monsters are swarming too\""
  },
  {
   "id": 26,
   "ja": "ゼル\n「そういえば{03:30}\n　おまえどうやって、このフロアまで\n　運ばれたんだ？」",
-  "en": ""
+  "en": "Zell\n\"Come to think of it, {03:30},\n how'd they bring you\n up to this floor?\""
  },
  {
   "id": 27,
   "ja": "ゼル\n「ぬおっ！！\n　なんだこりゃ！？」",
-  "en": ""
+  "en": "Zell\n\"Whoa!!\n What the hell!?\""
  },
  {
   "id": 28,
   "ja": "{03:30}\n「下のフロアにある独房を取り外して運ぶ\n　クレーンみたいな物らしい」",
-  "en": ""
+  "en": "{03:30}\n\"Seems it's some kind of crane that removes\n cells from the lower floors and carries them\""
  },
  {
   "id": 29,
   "ja": "セルフィ\n「へぇ、じゃあ、この穴ってば\n　下までつながってんだぁ」",
-  "en": ""
+  "en": "Selphie\n\"Huh, so this hole\n goes all the way down\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「じゃあ、じゃあ、この穴を\n　ぴゅ～～っと、飛び降りれば\n　すぐに、下までつくんじゃないかなぁ」",
-  "en": ""
+  "en": "Selphie\n\"So, so, if we jump down\n this hole, whoo~sh,\n we'd get to the bottom right away, maybe\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「やってもいいけど\n　『しっぱ～い』じゃすまないわよ」",
-  "en": ""
+  "en": "Quistis\n\"You can try, but it'd be\n more than just 'Fai~led'\""
  },
  {
   "id": 32,
   "ja": "ゼル\n「うおっ！！\n　お、思い出したぜ！！」",
-  "en": ""
+  "en": "Zell\n\"Whoa!!\n I-I remember now!!\""
  },
  {
   "id": 33,
   "ja": "ゼル\n「このアーム、上のパネルと\n　中の制御室で自由に動かせるはずだぜ」",
-  "en": ""
+  "en": "Zell\n\"This arm can be moved freely from\n the panel up top and the control room inside\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「ウォードがやらされてたのを\n　思い出したぜ」{01}「でも、ふたつ同時に動かす\n　必要があったはずだから」",
-  "en": ""
+  "en": "Zell\n\"I remember Ward bein'\n made to do it\"{01}\"But I think they had to be\n worked at the same time\""
  },
  {
   "id": 35,
   "ja": "ゼル\n「誰かが残って\n　上でパネルを操作しねぇと……」",
-  "en": ""
+  "en": "Zell\n\"Somebody's gotta stay\n and work the panel up top...\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「……、オレ？」",
-  "en": ""
+  "en": "Zell\n\"..., me?\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「わ、わかったよ」",
-  "en": ""
+  "en": "Zell\n\"O-okay, fine\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「オレは上の制御パネルで\n　指示をだすから、乗り込んでてくれ」",
-  "en": ""
+  "en": "Zell\n\"I'll give instructions from the control panel\n up top, so climb aboard\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「チョット下に降ろすんで\n　乗り込んでくれ」",
-  "en": ""
+  "en": "Zell\n\"I'll lower it a bit,\n so get on\""
  },
  {
   "id": 40,
   "ja": "ゼル\n「よし、いいぞ！」",
-  "en": ""
+  "en": "Zell\n\"All right, good!\""
  },
  {
   "id": 41,
   "ja": "（そうか、やつら\n　ここのロックは全部はずせるんだ）",
-  "en": ""
+  "en": "(I see, they can\n undo all the locks here)"
  }
 ]
