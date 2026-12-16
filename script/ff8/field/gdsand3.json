@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "セルフィ\n「アーヴァインが言ってたって\n　{03:34}が言ってたよ！」",
-  "en": "Selphie\n\"{03:34} said\n Irvine said so!\""
+  "en": "Selphie\n\"{03:34} says\n Irvine told her so!\""
  },
  {
   "id": 5,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "（班長なんだから？\n　俺がたのんでなったわけじゃないぞ）",
-  "en": "(I'm the squad leader, so?\n It's not like I asked to be.)"
+  "en": "(Because I'm squad leader?\n It's not like I asked for it.)"
  },
  {
   "id": 20,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "セルフィ\n「ごめんな、トラビアのみんな。\n　あたし、なんもできへんかった……」{01}「せやけど、みんな無事におってや。\n　また会えるやんね」",
-  "en": "Selphie\n\"I'm sorry, everybody at Trabia.\n I couldn't do a darn thing...\"{01}\"But y'all stay safe, ya hear?\n We'll see each other again, won't we.\""
+  "en": "Selphie\n\"I'm sorry, everybody at Trabia.\n I couldn't do a darn thing...\"{01}\"But y'all stay safe, ya hear?\n We'll see each other again, won't we?\""
  },
  {
   "id": 22,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "（今のメンバーがバラム行きだ。\n　残りは……ミサイル基地潜入チーム。\n　この決定でいいのか……）\n（考え直す）\n（これでいい）",
-  "en": "(The current members go to Balamb.\n The rest... the missile base infiltration team.\n Is this decision okay...)\n(Reconsider)\n(This is fine)"
+  "en": "(The current members go to Balamb.\n The rest... the missile base infiltration team.\n Is this the right call...)\n(Reconsider)\n(This is fine)"
  },
  {
   "id": 30,
@@ -212,7 +212,7 @@
  {
   "id": 42,
   "ja": "ゼル\n「本気かよ、魔女のガルバディアはよー！」",
-  "en": "Zell\n\"Are they serious, the Witch's Galbadia!\""
+  "en": "Zell\n\"Is the Witch's Galbadia for real?!\""
  },
  {
   "id": 43,
