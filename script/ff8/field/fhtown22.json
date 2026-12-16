@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{03:34}\n「やっぱりほっとけないよね」",
-  "en": "{03:34}\n\"We can't just leave him, can we.\""
+  "en": "{03:34}\n\"We can't just leave him, can we?\""
  },
  {
   "id": 2,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "アーヴァイン\n「そっちじゃないんじゃな～い？」",
-  "en": "Irvine\n\"Isn't it not that way~?\""
+  "en": "Irvine\n\"Ain't it the other way~?\""
  },
  {
   "id": 27,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "（こういう話、苦手なんだ……\n　なんて言えばいいんだ……）\n　（やっぱりやめよう）\n　（なんとか話してみよう）",
-  "en": "(I'm bad at talks like this...\n What should I say...)\n  (Forget it after all)\n  (Try to say it somehow)"
+  "en": "(I'm bad at talks like this...\n What should I say...)\n  (Forget it, then)\n  (Try to explain somehow)"
  },
  {
   "id": 37,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "{03:30}\n「あなたが言うように\n　{09:30}話し合って、{09:30}おたがいわかりあって{09:30}…{09:30}…」{01}「そして戦いの必要がなくなれば\n　とてもいいことだと思います」",
-  "en": "{03:30}\n\"Like you say,\n {09:30}talking it out,{09:30} understanding each other{09:30}.{09:30}.\"{01}\"and then if there's no need to fight,\n I think that'd be very good.\""
+  "en": "{03:30}\n\"Like you say,\n {09:30}talking it out,{09:30} understanding each other{09:30}.{09:30}.\"{01}\"And if that means there's no need to fight,\n I think that'd be a very good thing.\""
  },
  {
   "id": 40,
@@ -227,12 +227,12 @@
  {
   "id": 45,
   "ja": "（この人と俺たちじゃ\n　考え方がちがいすぎるんだろうな）",
-  "en": "(This man and us...\n we think too differently, I guess.)"
+  "en": "(The way he thinks and the way we do...\n they're just too different, I guess.)"
  },
  {
   "id": 46,
   "ja": "（話しても仕方ないさ）",
-  "en": "(No point talking.)"
+  "en": "(No point talking to him.)"
  },
  {
   "id": 47,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "若い男\n「人にだまされたこともあったし、\n　モンスターに襲われたりもしたけど……」{01}「結局、自分に何ができるかなんて、\n　そんなことは全然分からなかったよ。\n　……親に心配かけちまっただけさ」",
-  "en": "Young Man\n\"I got cheated by people,\n got attacked by monsters, but...\"{01}\"In the end, what I can do,\n I didn't figure that out at all.\n ...All I did was worry my parents.\""
+  "en": "Young Man\n\"I got cheated by people,\n got attacked by monsters, but...\"{01}\"In the end, I never figured out\n what it is I can do at all.\n ...All I did was worry my parents.\""
  },
  {
   "id": 60,
