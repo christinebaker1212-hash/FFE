@@ -506,7 +506,7 @@
  {
   "id": 84,
   "ja": "どの特殊技を調べますか　　　　　　　　１／２",
-  "en": "Which special move do you want to look up?  1/2",
+  "en": "Which special move do you want to look up? 1/2",
   "max": 288
  },
  {
@@ -518,7 +518,7 @@
  {
   "id": 86,
   "ja": "どの特殊技を調べますか　　　　　　　　２／２",
-  "en": "Which special move do you want to look up?  2/2",
+  "en": "Which special move do you want to look up? 2/2",
   "max": 288
  },
  {
@@ -548,127 +548,127 @@
  {
   "id": 91,
   "ja": "{06:24}名前{06:27}\n　・デュエル　　　　　　　格闘で敵単体を攻撃する。\n{06:24}技の説明{06:27}\n　・デュエルの間は、タイムカウントが０になるまで、連続して技\n　　を出すことができます。\n　・デュエルの最中に、てんめつして表示される技が表れるとき\n　　があります。\n　　これは、キメ技のフィニッシュブローで、この技を選択すると、\n　　時間がのこっていてもデュエルは終了します。\n　・使える格闘技は、雑誌格闘王をよむと覚えられます。\n",
-  "en": "",
+  "en": "{06:24}Name{06:27}\n  · Duel                  Attacks one enemy with martial arts.\n{06:24}Move Description{06:27}\n  · During a Duel, you can keep throwing moves one after\n    another until the time count reaches 0.\n  · In the middle of a Duel, a move shown blinking\n    sometimes appears.\n    This is the decisive Finisher; select it, and the Duel\n    ends even if there's time left.\n  · Read Fight King magazine to learn new moves.\n",
   "max": 340
  },
  {
   "id": 92,
   "ja": "バトルシステム／セルフィの特殊技",
-  "en": "",
+  "en": "Battle System / Selphie's Special Move",
   "max": 288
  },
  {
   "id": 93,
   "ja": "{06:24}技の名前{06:27}\n　・スロット　　ランダムに魔法をつかう。\n{06:24}技の説明{06:27}\n　・選択すると、ウインドウが開いて魔法と回数が表示されます。\n　　気に入れば{06:25}はなつ{06:27}で使用し、気に入らなければ{06:25}やりなおし{06:27}を\n　　選べは、もう一度、魔法と回数が表示されます。\n　・表示される魔法は、セルフィが、持っている必要はありません\n　　し、持っていたとしても消費することはありません。\n　・ときには、セルフィだけのオリジナル魔法が表示されるときも\n　　あります。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Slot        Casts random magic.\n{06:24}Move Description{06:27}\n  · Select it, and a window opens showing a spell and how\n    many times it's cast. If you like it, use it with\n    {06:25}Unleash{06:27}; if not, choose {06:25}Retry{06:27}, and a spell and count\n    are shown once again.\n  · Selphie doesn't need to have the magic shown, and\n    even if she does, none of it is used up.\n  · Sometimes, magic all Selphie's own is shown as well.\n",
   "max": 340
  },
  {
   "id": 94,
   "ja": "バトルシステム／キスティスの特殊技",
-  "en": "",
+  "en": "Battle System / Quistis's Special Move",
   "max": 288
  },
  {
   "id": 95,
   "ja": "{06:24}名前{06:27}\n　・青魔法　　　青魔法（敵の技）をつかう。\n{06:24}説明{06:27}\n　・{06:25}青魔法{06:27}を選択すると、覚えている青魔法のリストが表示\n　　されるので、使いたい青魔法を選択します。\n　・青魔法は、敵が落としたり、敵からぬすんだりしたアイテ\n　　ムによって覚えることができます。\n",
-  "en": "",
+  "en": "{06:24}Name{06:27}\n  · Blue Magic  Uses Blue Magic (enemy moves).\n{06:24}Description{06:27}\n  · Select {06:25}Blue Magic{06:27}, and the Blue Magic she knows is\n    listed; choose the one you want to use.\n  · Blue Magic is learned from items that enemies drop or\n    that you steal from enemies.\n",
   "max": 340
  },
  {
   "id": 96,
   "ja": "バトルシステム／{03:34}の特殊技",
-  "en": "",
+  "en": "Battle System / {03:34}'s Special Move",
   "max": 288
  },
  {
   "id": 97,
   "ja": "{06:24}技の名前{06:27}\n　・コンバイン　{03:40}とともに戦います。\n{06:24}技の説明{06:27}\n　・{06:25}コンバイン{06:27}を選択すると{06:25}{03:40}{06:27}が表示されます。\n　　{06:25}{03:40}{06:27}を選択すると、{03:40}が覚えている\n　　技が自動的に発動します。\n　・発動する技は、ペット通信によって知ることができるので、\n　　{03:34}のステータス画面で、覚えさせたい技を選択\n　　して、フィールドを歩けば、{03:40}に\n　　覚えさせることができます。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Combine  Fights together with {03:40}.\n{06:24}Move Description{06:27}\n  · Select {06:25}Combine{06:27}, and {06:25}{03:40}{06:27} is shown.\n    Select {06:25}{03:40}{06:27}, and a move {03:40} knows is triggered\n    automatically.\n  · You can find out about moves to trigger through Pet\n    News; select the move you want taught on {03:34}'s\n    status screen, then walk around the field, and\n    {03:40} can learn it.\n",
   "max": 340
  },
  {
   "id": 98,
   "ja": "バトルシステム／{03:34}の特殊技２",
-  "en": "",
+  "en": "Battle System / {03:34}'s Special Move 2",
   "max": 288
  },
  {
   "id": 99,
   "ja": "{06:24}技の名前{06:27}\n　・ヴァリー　魔女の力で戦います。\n{06:24}技の説明{06:27}\n　・{06:25}コンバイン{06:27}を選択すると{06:25}ヴァリー{06:27}が表示されます。\n　・{06:25}ヴァリー{06:27}を選択すると、{03:34}は「ヴァリー」状態に\n　　なります。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Vari     Fights with the Witch's power.\n{06:24}Move Description{06:27}\n  · Select {06:25}Combine{06:27}, and {06:25}Vari{06:27} is shown.\n  · Select {06:25}Vari{06:27}, and {03:34} goes into\n    the \"Vari\" state.\n",
   "max": 340
  },
  {
   "id": 100,
   "ja": "バトルシステム／アーヴァインの特殊技",
-  "en": "",
+  "en": "Battle System / Irvine's Special Move",
   "max": 288
  },
  {
   "id": 101,
   "ja": "{06:24}名前{06:27}\n　・ショット　　手持ちの弾薬アイテムで攻撃する。\n{06:24}説明{06:27}\n　・選択すると、持っている弾薬アイテムが表示されるので、\n　　使う弾薬を選びます。\n　・弾薬が決まると、タイムカウントが表示されるので、それが\n　　０になるまでの間、{05:23}を押すことで、弾薬を消費して攻撃\n　　することができます。\n　・タイムカウントか、弾薬が０になると、終了します。\n　・弾薬がないときは、ショットを行なうことができません。",
-  "en": "",
+  "en": "{06:24}Name{06:27}\n  · Shot      Attacks with the ammo items on hand.\n{06:24}Description{06:27}\n  · Select it, and the ammo items you have are shown;\n    choose the ammo to use.\n  · Once the ammo is chosen, a time count is shown; until\n    it reaches 0, you can attack by pressing {05:23}, using up\n    the ammo as you go.\n  · It ends when the time count or the ammo reaches 0.\n  · With no ammo, you can't use Shot.",
   "max": 340
  },
  {
   "id": 102,
   "ja": "バトルシステム／サイファーの特殊技",
-  "en": "",
+  "en": "Battle System / Seifer's Special Move",
   "max": 288
  },
  {
   "id": 103,
   "ja": "{06:24}名前{06:27}\n　・始末剣　　　剣から気合を飛ばして攻撃する。\n{06:24}説明{06:27}\n　・選択すると技が表示されるので、技を選択します。\n",
-  "en": "",
+  "en": "{06:24}Name{06:27}\n  · Dispatch  Attacks with spirit hurled from the sword.\n{06:24}Description{06:27}\n  · Select it, and moves are shown; choose a move.\n",
   "max": 340
  },
  {
   "id": 104,
   "ja": "バトルシステム／イデアの特殊技",
-  "en": "",
+  "en": "Battle System / Edea's Special Move",
   "max": 288
  },
  {
   "id": 105,
   "ja": "{06:24}技の名前{06:27}\n　・魔導　　　魔法の力で攻撃する。\n{06:24}技の説明{06:27}\n　・選択すると技が表示されるので、技を選択します。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Sorcery  Attacks with the power of magic.\n{06:24}Move Description{06:27}\n  · Select it, and moves are shown; choose a move.\n",
   "max": 340
  },
  {
   "id": 106,
   "ja": "バトルシステム／ラグナの特殊技",
-  "en": "",
+  "en": "Battle System / Laguna's Special Move",
   "max": 288
  },
  {
   "id": 107,
   "ja": "{06:24}技の名前{06:27}\n　・リミット\n{06:24}技の説明{06:27}\n　・選択すると技が表示されるので、技を選択します。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Limit\n{06:24}Move Description{06:27}\n  · Select it, and moves are shown; choose a move.\n",
   "max": 340
  },
  {
   "id": 108,
   "ja": "バトルシステム／キロスの特殊技",
-  "en": "",
+  "en": "Battle System / Kiros's Special Move",
   "max": 288
  },
  {
   "id": 109,
   "ja": "{06:24}技の名前{06:27}\n　・リミット\n{06:24}技の説明{06:27}\n　・選択すると技が表示されるので、技を選択します。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Limit\n{06:24}Move Description{06:27}\n  · Select it, and moves are shown; choose a move.\n",
   "max": 340
  },
  {
   "id": 110,
   "ja": "バトルシステム／ウォードの特殊技",
-  "en": "",
+  "en": "Battle System / Ward's Special Move",
   "max": 288
  },
  {
   "id": 111,
   "ja": "{06:24}技の名前{06:27}\n　・リミット\n{06:24}技の説明{06:27}\n　・選択すると技が表示されるので、技を選択します。\n",
-  "en": "",
+  "en": "{06:24}Move Name{06:27}\n  · Limit\n{06:24}Move Description{06:27}\n  · Select it, and moves are shown; choose a move.\n",
   "max": 340
  },
  {
@@ -680,49 +680,49 @@
  {
   "id": 113,
   "ja": "{0B:20:59}Ｇ．Ｆ．のレベルアップ\n{0B:20:5A}Ｇ．Ｆ．のアビリティ\n{0B:20:5B}Ｇ．Ｆ．との相性\n{0B:20:5C}Ｇ．Ｆ．の技\n",
-  "en": "",
+  "en": "{0B:20:59}G.F. Level Up\n{0B:20:5A}G.F. Abilities\n{0B:20:5B}Compatibility with G.F.\n{0B:20:5C}G.F. Moves\n",
   "max": 340
  },
  {
   "id": 114,
   "ja": "Ｇ．Ｆ．のレベルアップ",
-  "en": "",
+  "en": "G.F. Level Up",
   "max": 288
  },
  {
   "id": 115,
   "ja": "　Ｇ．Ｆ．をジャンクションしたキャラクターが、バトルに参加\nすれば、Ｇ．Ｆ．も経験値を入手します。\n　そしてＧ．Ｆ．もキャラクターと同じように経験値でレベル\nアップします。\n　ただし、Ｇ．Ｆ．の場合は、同じキャラクターにジャンクショ\nンしているＧ．Ｆ．で経験値を分けるので、たくさんのＧ．Ｆ．\nをジャンクションさせているキャラクターのＧ．Ｆ．はレベルアッ\nプがおそくなります。\n",
-  "en": "",
+  "en": "  If a character junctioned with a G.F. takes part in\nbattle, the G.F. gains EXP too.\n  And just like characters, G.F. also level up\nwith their EXP.\n  However, G.F. junctioned to the same character split\nthe EXP between them, so a character's G.F. level up\nmore slowly when the character has lots of G.F.\njunctioned.\n",
   "max": 340
  },
  {
   "id": 116,
   "ja": "Ｇ．Ｆ．のアビリティ",
-  "en": "",
+  "en": "G.F. Abilities",
   "max": 288
  },
  {
   "id": 117,
   "ja": "　メニューのＧ．Ｆ．で修得するアビリティを設定しておくと、\nバトルに参加すると、修得中のアビリティにＡＰが入ります。\n　このＡＰが、そのアビリティを修得するのに必要なだけ\nたまると、Ｇ．Ｆ．はアビリティを修得します。\n　Ｇ．Ｆ．はアビリティを修得すると、自動的に次のアビリティ\nの修得を始めるので、修得させたいアビリティがある場合は、\nメニューのＧ．Ｆ．で設定する必要があります。\n　Ｇ．Ｆ．はアイテムでもアビリティを修得できますが、１体の\nＧ．Ｆ．が修得できるアビリティは最大で２２種類です。\n　これ以上は修得できません。\n",
-  "en": "",
+  "en": "  Set the ability to learn under G.F. in the menu, and in\nbattle, AP goes into the ability being learned.\n  Once as much AP as that ability needs has built up,\nthe G.F. learns the ability.\n  After learning an ability, a G.F. automatically starts\nlearning the next one, so if there's an ability you want\nit to learn, you have to set it under G.F. in the menu.\n  G.F. can also learn abilities from items, but a single\nG.F. can learn at most 22 kinds of abilities.\n  It can't learn any more than that.\n",
   "max": 340
  },
  {
   "id": 118,
   "ja": "Ｇ．Ｆ．との相性",
-  "en": "G.F. Compat.",
+  "en": "Compatibility with G.F.",
   "max": 288
  },
  {
   "id": 119,
   "ja": "　キャラクターごとにもっている数値で、値が高いほどＧ．Ｆ．\nを召喚する時間がみじかくなります。\n　相性は、キャラクターの行動によって上下します。\n　そのＧ．Ｆ．を召喚したり、同じ属性の魔法を使うと相性は\n上がりますが、別なＧ．Ｆ．を召喚したり、別の属性の魔法を\n使うと相性は下がることがあります。\n　また、アイテムの中には、Ｇ．Ｆ．との相性を変化させるもの\nもあります。",
-  "en": "",
+  "en": "  A value each character has; the higher it is, the\nshorter the time it takes to summon the G.F.\n  Compatibility goes up and down with the character's\nactions.\n  Summoning that G.F. or using magic of the same\nelement raises compatibility, but summoning another\nG.F. or using magic of another element can lower it.\n  Some items also change compatibility with G.F.",
   "max": 340
  },
  {
   "id": 120,
   "ja": "どのＧ．Ｆ．を調べますか　　　　　　　　　　１／２",
-  "en": "",
+  "en": "Which G.F. do you want to look up?  1/2",
   "max": 288
  },
  {
@@ -734,7 +734,7 @@
  {
   "id": 122,
   "ja": "どのＧ．Ｆ．を調べますか　　　　　　　　　　２／２",
-  "en": "",
+  "en": "Which G.F. do you want to look up?  2/2",
   "max": 288
  },
  {
@@ -752,7 +752,7 @@
  {
   "id": 125,
   "ja": "{06:24}技{06:27}\n　　サンダーストーム\n{06:24}効果{06:27}\n　　敵全体に雷属性のダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Thunder Storm\n{06:24}Effect{06:27}\n    Thunder damage to all enemies\n",
   "max": 340
  },
  {
@@ -764,7 +764,7 @@
  {
   "id": 127,
   "ja": "{06:24}技{06:27}\n　　ダイアモンドダスト\n{06:24}効果{06:27}\n　　敵全体に冷属性のダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Diamond Dust\n{06:24}Effect{06:27}\n    Cold damage to all enemies\n",
   "max": 340
  },
  {
@@ -776,7 +776,7 @@
  {
   "id": 129,
   "ja": "{06:24}技{06:27}\n　　地獄の火炎\n{06:24}効果{06:27}\n　　敵全体に炎属性のダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Hellfire\n{06:24}Effect{06:27}\n    Fire damage to all enemies\n",
   "max": 340
  },
  {
@@ -788,7 +788,7 @@
  {
   "id": 131,
   "ja": "{06:24}技{06:27}\n　　サイレントヴォイス\n{06:24}効果{06:27}\n　　敵全体に無属性のダメージ＋「沈黙」の効果\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Silent Voice\n{06:24}Effect{06:27}\n    Non-elemental damage + \"Silence\" to all enemies\n",
   "max": 340
  },
  {
@@ -800,7 +800,7 @@
  {
   "id": 133,
   "ja": "{06:24}技{06:27}\n　　兄弟仁義\n{06:24}効果{06:27}\n　　敵全体に地属性のダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Brothers' Honor\n{06:24}Effect{06:27}\n    Earth damage to all enemies\n",
   "max": 340
  },
  {
@@ -812,7 +812,7 @@
  {
   "id": 135,
   "ja": "{06:24}技{06:27}\n　　闇よりの使者\n{06:24}効果{06:27}\n　　敵のＨＰに応じた無属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Envoy from the Dark\n{06:24}Effect{06:27}\n    Non-elemental damage based on the enemy's HP\n",
   "max": 340
  },
  {
@@ -824,7 +824,7 @@
  {
   "id": 137,
   "ja": "{06:24}技{06:27}\n　　ルビーの光\n{06:24}効果{06:27}\n　　味方全員に「リフレク」の効果\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Ruby Light\n{06:24}Effect{06:27}\n    \"Reflect\" on all allies\n",
   "max": 340
  },
  {
@@ -836,7 +836,7 @@
  {
   "id": 139,
   "ja": "{06:24}技{06:27}\n　　大海嘯\n{06:24}効果{06:27}\n　　敵全体に水属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Great Tidal Bore\n{06:24}Effect{06:27}\n    Water damage to all enemies\n",
   "max": 340
  },
  {
@@ -848,7 +848,7 @@
  {
   "id": 141,
   "ja": "{06:24}技{06:27}\n　　暴風圏突入\n{06:24}効果{06:27}\n　　敵全体に風属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Into the Storm\n{06:24}Effect{06:27}\n    Wind damage to all enemies\n",
   "max": 340
  },
  {
@@ -860,7 +860,7 @@
  {
   "id": 143,
   "ja": "{06:24}技{06:27}\n　　聖なる審判\n{06:24}効果{06:27}\n　　敵全体に聖属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Holy Judgment\n{06:24}Effect{06:27}\n    Holy damage to all enemies\n",
   "max": 340
  },
  {
@@ -872,7 +872,7 @@
  {
   "id": 145,
   "ja": "{06:24}技{06:27}\n　　反撃の狼煙\n{06:24}効果{06:27}\n　　味方全員に「ダブル」「トリプル」の効果\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Signal to Strike Back\n{06:24}Effect{06:27}\n    \"Double\" and \"Triple\" on all allies\n",
   "max": 340
  },
  {
@@ -884,7 +884,7 @@
  {
   "id": 147,
   "ja": "{06:24}技{06:27}\n　　果てしなき暴走\n{06:24}効果{06:27}\n　　敵全体に毒属性ダメージ＋\n　　「毒」「暗闇」「沈黙」「バーサク」「睡眠」\n　　「スロウ」「ストップ」「死の宣告」「カーズ」\n　　「石化中」「混乱」「体力０」の効果",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Endless Rampage\n{06:24}Effect{06:27}\n    Poison damage to all enemies +\n    \"Poison\" \"Darkness\" \"Silence\" \"Berserk\" \"Sleep\"\n    \"Slow\" \"Stop\" \"Doom\" \"Curse\"\n    \"Petrifying\" \"Confusion\" \"Vit 0\" effects",
   "max": 340
  },
  {
@@ -896,7 +896,7 @@
  {
   "id": 149,
   "ja": "{06:24}技{06:27}\n　　メガフレア\n{06:24}効果{06:27}\n　　敵全体に防御力無視の無属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Megaflare\n{06:24}Effect{06:27}\n    Non-elemental damage to all foes, ignoring Defense\n",
   "max": 340
  },
  {
@@ -908,7 +908,7 @@
  {
   "id": 151,
   "ja": "{06:24}技{06:27}\n　　針ン千本\n{06:24}効果{06:27}\n　　敵全体に１０００単位の無属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Thousaaand Needles\n{06:24}Effect{06:27}\n    Non-elemental damage in units of 1000 to all enemies\n",
   "max": 340
  },
  {
@@ -920,7 +920,7 @@
  {
   "id": 153,
   "ja": "{06:24}{0C:6E}の必殺技{06:27}\n　　ほうちょう\n{06:24}効果{06:27}\n　　敵全体に無属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}{0C:6E}'s Deathblow{06:27}\n    Kitchen Knife\n{06:24}Effect{06:27}\n    Non-elemental damage to all enemies\n",
   "max": 340
  },
  {
@@ -932,295 +932,295 @@
  {
   "id": 155,
   "ja": "{06:24}技{06:27}\n　　エターナル・ブレス\n{06:24}効果{06:27}\n　　敵全体に防御力無視の無属性ダメージ\n",
-  "en": "",
+  "en": "{06:24}Move{06:27}\n    Eternal Breath\n{06:24}Effect{06:27}\n    Non-elemental damage to all foes, ignoring Defense\n",
   "max": 340
  },
  {
   "id": 156,
   "ja": "どのアビリティを調べますか",
-  "en": "",
+  "en": "Which ability do you want to look up?",
   "max": 288
  },
  {
   "id": 157,
   "ja": "{0B:20:6F}ジャンクションアビリティ　\n{0B:20:84}コマンドアビリティ　\n{0B:20:98}キャラアビリティ　\n{0B:21:37}パーティアビリティ　\n{0B:21:3D}Ｇ．Ｆ．アビリティ　\n{0B:21:41}メニューアビリティ　\n",
-  "en": "",
+  "en": "{0B:20:6F}Junction Abilities\n{0B:20:84}Command Abilities\n{0B:20:98}Character Abilities\n{0B:21:37}Party Abilities\n{0B:21:3D}G.F. Abilities\n{0B:21:41}Menu Abilities\n",
   "max": 340
  },
  {
   "id": 158,
   "ja": "どのＪアビリティを調べますか　　　　　　１／２",
-  "en": "",
+  "en": "Which J-ability do you want to look up?  1/2",
   "max": 288
  },
  {
   "id": 159,
   "ja": "{0B:20:71}ＨＰＪ\n{0B:20:72}力Ｊ\n{0B:20:73}体力Ｊ\n{0B:20:74}魔力Ｊ\n{0B:20:75}精神Ｊ\n{0B:20:76}早さＪ\n{0B:20:77}回避Ｊ\n{0B:20:78}命中Ｊ\n{0B:20:79}運Ｊ\n",
-  "en": "",
+  "en": "{0B:20:71}HP-J\n{0B:20:72}Str-J\n{0B:20:73}Vit-J\n{0B:20:74}Mag-J\n{0B:20:75}Spr-J\n{0B:20:76}Spd-J\n{0B:20:77}Eva-J\n{0B:20:78}Hit-J\n{0B:20:79}Luck-J\n",
   "max": 340
  },
  {
   "id": 160,
   "ja": "どのＪアビリティを調べますか　　　　　　２／２",
-  "en": "",
+  "en": "Which J-ability do you want to look up?  2/2",
   "max": 288
  },
  {
   "id": 161,
   "ja": "{0B:20:7A}属性攻撃Ｊ\n{0B:20:7B}属性防御Ｊ\n{0B:20:7C}属性防御Ｊ×２\n{0B:20:7D}属性防御Ｊ×４\n{0B:20:7E}ＳＴ攻撃Ｊ\n{0B:20:7F}ＳＴ防御Ｊ\n{0B:20:80}ＳＴ防御Ｊ×２\n{0B:20:81}ＳＴ防御Ｊ×４\n{0B:20:82}アビリティ×３\n{0B:20:83}アビリティ×４\n",
-  "en": "",
+  "en": "{0B:20:7A}ElemAtk-J\n{0B:20:7B}ElemDef-J\n{0B:20:7C}ElemDef-Jx2\n{0B:20:7D}ElemDef-Jx4\n{0B:20:7E}ST-Atk-J\n{0B:20:7F}ST-Def-J\n{0B:20:80}ST-Def-Jx2\n{0B:20:81}ST-Def-Jx4\n{0B:20:82}Abilityx3\n{0B:20:83}Abilityx4\n",
   "max": 340
  },
  {
   "id": 162,
   "ja": "ＨＰＪ",
-  "en": "",
+  "en": "HP-J",
   "max": 288
  },
  {
   "id": 163,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターのＨＰに魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to HP.\n",
   "max": 340
  },
  {
   "id": 164,
   "ja": "力Ｊ",
-  "en": "",
+  "en": "Str-J",
   "max": 288
  },
  {
   "id": 165,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの力に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Strength.\n",
   "max": 340
  },
  {
   "id": 166,
   "ja": "体力Ｊ",
-  "en": "",
+  "en": "Vit-J",
   "max": 288
  },
  {
   "id": 167,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの体力に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Vitality.\n",
   "max": 340
  },
  {
   "id": 168,
   "ja": "魔力Ｊ",
-  "en": "",
+  "en": "Mag-J",
   "max": 288
  },
  {
   "id": 169,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの魔力に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Magic.\n",
   "max": 340
  },
  {
   "id": 170,
   "ja": "精神Ｊ",
-  "en": "",
+  "en": "Spr-J",
   "max": 288
  },
  {
   "id": 171,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの精神に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Spirit.\n",
   "max": 340
  },
  {
   "id": 172,
   "ja": "早さＪ",
-  "en": "",
+  "en": "Spd-J",
   "max": 288
  },
  {
   "id": 173,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの早さに魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Speed.\n",
   "max": 340
  },
  {
   "id": 174,
   "ja": "回避Ｊ",
-  "en": "",
+  "en": "Eva-J",
   "max": 288
  },
  {
   "id": 175,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの回避に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Evasion.\n",
   "max": 340
  },
  {
   "id": 176,
   "ja": "命中Ｊ",
-  "en": "",
+  "en": "Hit-J",
   "max": 288
  },
  {
   "id": 177,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの命中に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Hit.\n",
   "max": 340
  },
  {
   "id": 178,
   "ja": "運Ｊ",
-  "en": "",
+  "en": "Luck-J",
   "max": 288
  },
  {
   "id": 179,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの運に魔法をジャンクションできるようにする。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets the character junction magic to Luck.\n",
   "max": 340
  },
  {
   "id": 180,
   "ja": "属性攻撃Ｊ",
-  "en": "",
+  "en": "ElemAtk-J",
   "max": 288
  },
  {
   "id": 181,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの属性攻撃に魔法をジャンクションできる\n　　ようにする。\n　・ただし、属性攻撃には、属性のある攻撃魔法しかジャン\n　　クションすることはできない。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets magic be junctioned to the character's\n    Elemental Attack.\n  · However, only attack magic that has an element can\n    be junctioned to Elemental Attack.",
   "max": 340
  },
  {
   "id": 182,
   "ja": "属性防御Ｊ",
-  "en": "",
+  "en": "ElemDef-J",
   "max": 288
  },
  {
   "id": 183,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターの属性防御に魔法をジャンクションできる\n　　ようにする。\n　・ただし、属性防御には属性に対する防御効果のある\n　　魔法しかジャンクションすることはできない。\n　・属性に対する防御効果は、使用したときの魔法の効\n　　果に属性があるかとは関係ない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets magic be junctioned to the character's\n    Elemental Defense.\n  · However, only magic with a defensive effect against\n    an element can be junctioned to Elemental Defense.\n  · That defensive effect has nothing to do with whether\n    the magic's effect, when cast, has an element.\n",
   "max": 340
  },
  {
   "id": 184,
   "ja": "属性防御Ｊ×２",
-  "en": "",
+  "en": "ElemDef-Jx2",
   "max": 288
  },
  {
   "id": 185,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターが属性防御に魔法を２種類ジャンクション\n　　できるようになる。\n　・ただし、属性防御Ｊと効果は重ならないので、両方のア\n　　ビリティを持つＧ．Ｆ．をジャンクションさせても、ジャンクシ\n　　ョンできる魔法は２個までである。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · The character can junction 2 kinds of magic to\n    Elemental Defense.\n  · However, the effect doesn't stack with ElemDef-J, so\n    even junctioning G.F. that have both abilities, you\n    can junction no more than 2 magic.\n",
   "max": 340
  },
  {
   "id": 186,
   "ja": "属性防御Ｊ×４",
-  "en": "",
+  "en": "ElemDef-Jx4",
   "max": 288
  },
  {
   "id": 187,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターが属性防御に魔法を４種類ジャンクション\n　　できるようになる。\n　・ただし、属性防御Ｊや属性防御Ｊ×２と効果は重ならな\n　　いので、これらのアビリティを持つＧ．Ｆ．をジャンクション\n　　させても、ジャンクションできる魔法は４個までである。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · The character can junction 4 kinds of magic to\n    Elemental Defense.\n  · However, the effect doesn't stack with ElemDef-J or\n    ElemDef-Jx2, so even junctioning G.F. with those\n    abilities, you can junction no more than 4 magic.\n",
   "max": 340
  },
  {
   "id": 188,
   "ja": "ＳＴ攻撃Ｊ",
-  "en": "",
+  "en": "ST-Atk-J",
   "max": 288
  },
  {
   "id": 189,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターのステータス攻撃に魔法をジャンクション\n　　できるようにする。\n　・ただし、ステータス攻撃には、ステータス変化の効果の\n　　ある攻撃魔法しかジャンクションすることはできない。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets magic be junctioned to the character's Status\n    Attack.\n  · However, only attack magic with a status-changing\n    effect can be junctioned to Status Attack.",
   "max": 340
  },
  {
   "id": 190,
   "ja": "ＳＴ防御Ｊ",
-  "en": "",
+  "en": "ST-Def-J",
   "max": 288
  },
  {
   "id": 191,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターのステータス防御に魔法をジャンクション\n　　できるようにする。\n　・ただし、ステータス防御にはステータスに対する防御効果\n　　のある魔法しかジャンクションすることはできない。\n　・ステータスに対する防御効果は、使用したときの魔法の\n　　効果にステータス変化の効果があるかとは関係ない。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · Lets magic be junctioned to the character's Status\n    Defense.\n  · However, only magic with a defensive effect against\n    status can be junctioned to Status Defense.\n  · That defensive effect has nothing to do with whether\n    the magic's effect, when cast, changes status.\n",
   "max": 340
  },
  {
   "id": 192,
   "ja": "ＳＴ防御Ｊ×２",
-  "en": "",
+  "en": "ST-Def-Jx2",
   "max": 288
  },
  {
   "id": 193,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターがステータス防御に魔法を２種類ジャンク\n　　ションできるようになる。\n　・ただし、ＳＴ防御Ｊと効果は重ならないので、両方のアビ\n　　リティを持つＧ．Ｆ．をジャンクションさせても、ジャンクシ\n　　ョンできる魔法は２個までである。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · The character can junction 2 kinds of magic to\n    Status Defense.\n  · However, the effect doesn't stack with ST-Def-J, so\n    even junctioning G.F. that have both abilities, you\n    can junction no more than 2 magic.\n",
   "max": 340
  },
  {
   "id": 194,
   "ja": "ＳＴ防御Ｊ×４",
-  "en": "",
+  "en": "ST-Def-Jx4",
   "max": 288
  },
  {
   "id": 195,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターがステータス防御に魔法を４種類ジャンク\n　　ションできるようになる。\n　・ただし、ＳＴ防御ＪやＳＴ防御Ｊ×２と効果は重ならな\n　　いので、これらのアビリティを持つＧ．Ｆ．をジャンクション\n　　させても、ジャンクションできる魔法は４個までである。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · The character can junction 4 kinds of magic to\n    Status Defense.\n  · However, the effect doesn't stack with ST-Def-J or\n    ST-Def-Jx2, so even junctioning G.F. with those\n    abilities, you can junction no more than 4 magic.\n",
   "max": 340
  },
  {
   "id": 196,
   "ja": "アビリティ×３",
-  "en": "",
+  "en": "Abilityx3",
   "max": 288
  },
  {
   "id": 197,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターにキャラアビリティやパーティアビリティを\n　　３種類セットできるようになる。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · The character can set 3 kinds of character abilities\n    and party abilities.\n",
   "max": 340
  },
  {
   "id": 198,
   "ja": "アビリティ×４",
-  "en": "",
+  "en": "Abilityx4",
   "max": 288
  },
  {
   "id": 199,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを修得しているＧ．Ｆ．をジャンクションする。\n\n{06:24}効果{06:27}\n　・キャラクターにキャラアビリティやパーティアビリティを\n　　４種類セットできるようになる。\n　・ただし、アビリティ×３と効果は重ならないので、両方の\n　　アビリティを持つＧ．Ｆ．をジャンクションさせても、セット\n　　できるアビリティは４個までである。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Junction a G.F. that has learned the ability.\n\n{06:24}Effect{06:27}\n  · The character can set 4 kinds of character abilities\n    and party abilities.\n  · However, the effect doesn't stack with Abilityx3, so\n    even junctioning G.F. that have both abilities, you\n    can set no more than 4 abilities.\n",
   "max": 340
  },
  {
   "id": 200,
   "ja": "どのコマンドアビリティを調べますか　　１／２",
-  "en": "",
+  "en": "Which command ability to look up?  1/2",
   "max": 288
  },
  {
   "id": 201,
   "ja": "{0B:20:86}まほう　\n{0B:20:87}ドロー　\n{0B:20:88}Ｇ．Ｆ．　　　　　　\n{0B:20:89}アイテム　　　　　　　\n{0B:20:8A}カード　　　\n{0B:20:8B}しのせんこく\n{0B:20:8C}とつげき\n{0B:20:8D}ちりょう\n{0B:20:8E}ぼうぎょ\n{0B:20:8F}あんこく\n",
-  "en": "",
+  "en": "{0B:20:86}Magic\n{0B:20:87}Draw\n{0B:20:88}G.F.\n{0B:20:89}Item\n{0B:20:8A}Card\n{0B:20:8B}Doom\n{0B:20:8C}Charge\n{0B:20:8D}Treat\n{0B:20:8E}Defend\n{0B:20:8F}Darkness\n",
   "max": 340
  },
  {
   "id": 202,
   "ja": "どのコマンドアビリティを調べますか　　２／２",
-  "en": "",
+  "en": "Which command ability to look up?  2/2",
   "max": 288
  },
  {
   "id": 203,
   "ja": "{0B:20:90}かいふく\n{0B:20:91}すいとる\n{0B:20:92}そせい\n{0A:97}{0B:20:93}レベルダウン\n{0A:3F}{0A:97}{0B:20:94}レベルアップ\n{0A:3F}{0A:96}{0B:20:95}じばく\n{0A:3F}{0A:98}{0B:20:96}たべる\n{0A:3F}{0A:88}{0B:20:97}コモーグリ\n{0A:3F}",
-  "en": "",
+  "en": "{0B:20:90}Recover\n{0B:20:91}Absorb\n{0B:20:92}Revive\n{0A:97}{0B:20:93}Lv Down\n{0A:3F}{0A:97}{0B:20:94}Lv Up\n{0A:3F}{0A:96}{0B:20:95}Self-Blast\n{0A:3F}{0A:98}{0B:20:96}Eat\n{0A:3F}{0A:88}{0B:20:97}Moglet\n{0A:3F}",
   "max": 340
  },
  {
@@ -1232,7 +1232,7 @@
  {
   "id": 205,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}まほう{06:27}コマンドが使えるようになる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Magic{06:27} command can be used in battle.",
   "max": 340
  },
  {
@@ -1244,7 +1244,7 @@
  {
   "id": 207,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}ドロー{06:27}コマンドが使えるようになる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Draw{06:27} command can be used in battle.",
   "max": 340
  },
  {
@@ -1256,7 +1256,7 @@
  {
   "id": 209,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}Ｇ．Ｆ．{06:27}コマンドが使えるようになる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}G.F.{06:27} command can be used in battle.",
   "max": 340
  },
  {
@@ -1268,7 +1268,7 @@
  {
   "id": 211,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}アイテム{06:27}コマンドが使えるようになる。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Item{06:27} command can be used in battle.",
   "max": 340
  },
  {
@@ -1280,43 +1280,43 @@
  {
   "id": 213,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}カード{06:27}コマンドが使えるようになる。\n　・{06:25}カード{06:27}コマンドは、敵単体をカードに変える効果がある。\n　・{06:25}カード{06:27}コマンドは、敵のＨＰが減っているときほど成功し\n　　やすい。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Card{06:27} command can be used in battle.\n  · The {06:25}Card{06:27} command turns one enemy into a card.\n  · The {06:25}Card{06:27} command succeeds more easily the more\n    the enemy's HP is down.",
   "max": 340
  },
  {
   "id": 214,
   "ja": "しのせんこく",
-  "en": "",
+  "en": "Doom",
   "max": 288
  },
  {
   "id": 215,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}しのせんこく{06:27}コマンドが使えるようになる。\n　・{06:25}しのせんこく{06:27}コマンドは、敵単体を「死の宣告」状態に\n　　する効果がある。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Doom{06:27} command can be used in battle.\n  · The {06:25}Doom{06:27} command puts one enemy in the \"Doom\"\n    state.\n",
   "max": 340
  },
  {
   "id": 216,
   "ja": "とつげき",
-  "en": "",
+  "en": "Charge",
   "max": 288
  },
  {
   "id": 217,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}とつげき{06:27}コマンドが使えるようになる。\n　・{06:25}とつげき{06:27}コマンドは、味方全体を「バーサク」「プロテ\n　　ス」「ヘイスト」状態にする効果がある。\n　・このとき、キャラクターが「バーサク」ステータスを防御\n　　していても「バーサク」状態になってしまう。\n",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Charge{06:27} command can be used in battle.\n  · The {06:25}Charge{06:27} command puts all allies in the \"Berserk\",\n    \"Protect\" and \"Haste\" states.\n  · When it does, characters go \"Berserk\" even if they\n    have defense against the \"Berserk\" status.\n",
   "max": 340
  },
  {
   "id": 218,
   "ja": "ちりょう",
-  "en": "",
+  "en": "Treat",
   "max": 288
  },
  {
   "id": 219,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}ちりょう{06:27}コマンドが使えるようになる。\n　・{06:25}ちりょう{06:27}コマンドは、味方単体の「毒」「石化」「暗闇」「沈黙」\n　　「ゾンビ」「睡眠」「バーサク」「スロウ」「ストップ」「カーズ」\n　　「石化中」「混乱」「体力０」のステータス異常を治す効果が\n　　ある。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Treat{06:27} command can be used in battle.\n  · The {06:25}Treat{06:27} command cures one ally of the status\n    \"Poison\" \"Petrify\" \"Darkness\" \"Silence\" \"Zombie\"\n    \"Sleep\" \"Berserk\" \"Slow\" \"Stop\" \"Curse\"\n    \"Petrifying\" \"Confusion\" and \"Vit 0\" ailments.",
   "max": 340
  },
  {
@@ -1328,31 +1328,31 @@
  {
   "id": 221,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}ぼうぎょ{06:27}コマンドが使えるようになる。\n　・{06:25}ぼうぎょ{06:27}コマンドは、自分を「防御」状態にする。\n　・「防御」状態は、次にそのキャラクターにコマンドを\n　　入れるまで、物理攻撃によるダメージを０、魔法攻撃\n　　によるダメージを半分にする効果がある。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Defend{06:27} command can be used in battle.\n  · {06:25}Defend{06:27} puts the user in the \"Defend\" state.\n  · Until that character's next command, the \"Defend\"\n    state reduces physical damage to 0 and magic\n    damage by half.",
   "max": 340
  },
  {
   "id": 222,
   "ja": "あんこく",
-  "en": "",
+  "en": "Darkness",
   "max": 288
  },
  {
   "id": 223,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}あんこく{06:27}コマンドが使えるようになる。\n　・{06:25}あんこく{06:27}コマンドは、たたかうの３倍のダメージを対象に\n　　与えるが、そのたびに自分の最大ＨＰの１／１０のダメ\n　　ージを受ける。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Darkness{06:27} command can be used in battle.\n  · The {06:25}Darkness{06:27} command deals 3 times the damage of\n    Attack to the target, but each time, the user takes\n    damage equal to 1/10 of their max HP.",
   "max": 340
  },
  {
   "id": 224,
   "ja": "かいふく",
-  "en": "",
+  "en": "Recover",
   "max": 288
  },
  {
   "id": 225,
   "ja": "{06:24}使用条件{06:27}\n　・アビリティを、キャラクターのコマンドにセットする。\n\n{06:24}効果{06:27}\n　・バトル中に{06:25}かいふく{06:27}コマンドが使えるようになる。\n　・{06:25}かいふく{06:27}コマンドは、味方単体のＨＰを回復する効果\n　　がある。",
-  "en": "",
+  "en": "{06:24}Requirement{06:27}\n  · Set the ability as one of the character's commands.\n\n{06:24}Effect{06:27}\n  · The {06:25}Recover{06:27} command can be used in battle.\n  · The {06:25}Recover{06:27} command has the effect of\n    restoring one ally's HP.",
   "max": 340
  },
  {
@@ -3026,7 +3026,7 @@
  {
   "id": 504,
   "ja": "どのアビリティを調べますか",
-  "en": "",
+  "en": "Which ability do you want to look up?",
   "max": 288
  },
  {

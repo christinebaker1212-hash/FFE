@@ -137,13 +137,16 @@ def put(path):
         # keep the same number of trailing newlines as the Japanese
         en = '\n'.join(lines) + '\n' * (len(r['ja']) - len(r['ja'].rstrip('\n')))
         for e in check_one(r['ja'], en, r.get('max'), r.get('chars', '')): print('%s %d: %s' % (f, i, e))
-        tr.setdefault(group_of(f), {})[r['ja']] = en
+        tr.setdefault(group_of(f), {})[r['ja']] = (f, en)
     n = 0
     for f in [x for g in tr for x in all_fields(g)]:
         t = tr[group_of(f)]
         rows = rows_of(f); ch = False
         for r in rows:
-            if r['ja'] in t and r['en'] != t[r['ja']]: r['en'] = t[r['ja']]; ch = True; n += 1
+            if r['ja'] not in t: continue
+            src, en = t[r['ja']]
+            # other files only take the text where they have none yet
+            if r['en'] != en and (src == f or not r['en']): r['en'] = en; ch = True; n += 1
         if ch: save(f, rows)
     print('stored %d entries, %d messages updated' % (len(ent), n))
 
