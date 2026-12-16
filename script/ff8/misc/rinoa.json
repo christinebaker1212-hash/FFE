@@ -1,0 +1,110 @@
+[
+ {
+  "id": 16200,
+  "ja": "{03:40}ラッシュ",
+  "en": "{03:40} Rush",
+  "src": 7
+ },
+ {
+  "id": 16207,
+  "ja": "敵単体にダメージ",
+  "en": "Damage to one enemy",
+  "src": 7
+ },
+ {
+  "id": 16219,
+  "ja": "{03:40}リカバー",
+  "en": "{03:40} Recover",
+  "src": 7
+ },
+ {
+  "id": 16226,
+  "ja": "ＨＰの少ない味方を回復させる",
+  "en": "Heals an ally low on HP",
+  "src": 7
+ },
+ {
+  "id": 16246,
+  "ja": "{03:40}リバース",
+  "en": "{03:40} Reverse",
+  "src": 7
+ },
+ {
+  "id": 16253,
+  "ja": "戦闘不能の味方を回復させる",
+  "en": "Revives a KO'd ally",
+  "src": 7
+ },
+ {
+  "id": 16275,
+  "ja": "{03:40}サーチ",
+  "en": "{03:40} Search",
+  "src": 7
+ },
+ {
+  "id": 16281,
+  "ja": "アイテムをひろってくる",
+  "en": "Fetches an item",
+  "src": 7
+ },
+ {
+  "id": 16293,
+  "ja": "{03:40}キャノン",
+  "en": "{03:40} Cannon",
+  "src": 7
+ },
+ {
+  "id": 16300,
+  "ja": "敵全体にダメージ",
+  "en": "Damage to all enemies",
+  "src": 7
+ },
+ {
+  "id": 16312,
+  "ja": "{03:40}ストライク",
+  "en": "{03:40} Strike",
+  "src": 7
+ },
+ {
+  "id": 16320,
+  "ja": "敵単体にダメージ",
+  "en": "Damage to one enemy",
+  "src": 7
+ },
+ {
+  "id": 16332,
+  "ja": "インビジブルムーン",
+  "en": "Invisible Moon",
+  "src": 7
+ },
+ {
+  "id": 16342,
+  "ja": "味方全体を無敵状態にする",
+  "en": "Makes all allies invincible",
+  "src": 7
+ },
+ {
+  "id": 16363,
+  "ja": "ウィッシュスター",
+  "en": "Wishing Star",
+  "src": 7
+ },
+ {
+  "id": 16372,
+  "ja": "敵全体にダメージ",
+  "en": "Damage to all enemies",
+  "src": 7
+ },
+ {
+  "id": 16384,
+  "ja": "ヴァリー",
+  "en": "Vari",
+  "src": 7
+ },
+ {
+  "id": 16389,
+  "ja": "魔女の力を解放する",
+  "en": "Unleashes the witch's power",
+  "src": 7
+ }
+]

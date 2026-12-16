@@ -1,0 +1,290 @@
+[
+ {
+  "id": 0,
+  "src": 23,
+  "off": 0,
+  "ja": "ケツァクウァトル",
+  "en": "Quetzacoatl",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 1,
+  "src": 23,
+  "off": 68,
+  "ja": "シヴァ",
+  "en": "Shiva",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 2,
+  "src": 23,
+  "off": 136,
+  "ja": "イフリート",
+  "en": "Ifrit",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 3,
+  "src": 23,
+  "off": 204,
+  "ja": "セイレーン",
+  "en": "Siren",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 4,
+  "src": 23,
+  "off": 272,
+  "ja": "ブラザーズ",
+  "en": "Brothers",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 5,
+  "src": 23,
+  "off": 340,
+  "ja": "ディアボロス",
+  "en": "Diablos",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 6,
+  "src": 23,
+  "off": 408,
+  "ja": "カーバンクル",
+  "en": "Carbuncle",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 7,
+  "src": 23,
+  "off": 476,
+  "ja": "リヴァイアサン",
+  "en": "Leviathan",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 8,
+  "src": 23,
+  "off": 544,
+  "ja": "パンデモニウム",
+  "en": "Pandemonium",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 9,
+  "src": 23,
+  "off": 612,
+  "ja": "ケルベロス",
+  "en": "Cerberus",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 10,
+  "src": 23,
+  "off": 680,
+  "ja": "アレクサンダー",
+  "en": "Alexander",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 11,
+  "src": 23,
+  "off": 748,
+  "ja": "グラシャラボラス",
+  "en": "G-Labolas",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 12,
+  "src": 23,
+  "off": 816,
+  "ja": "バハムート",
+  "en": "Bahamut",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 13,
+  "src": 23,
+  "off": 884,
+  "ja": "サボテンダー",
+  "en": "Sabotender",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 14,
+  "src": 23,
+  "off": 952,
+  "ja": "トンベリ",
+  "en": "Tonberry",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 15,
+  "src": 23,
+  "off": 1020,
+  "ja": "エデン",
+  "en": "Eden",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 100,
+  "src": 22,
+  "off": 1910784,
+  "ja": "ケツァクウァトル",
+  "en": "Quetzacoatl",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 101,
+  "src": 22,
+  "off": 1910852,
+  "ja": "シヴァ",
+  "en": "Shiva",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 102,
+  "src": 22,
+  "off": 1910920,
+  "ja": "イフリート",
+  "en": "Ifrit",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 103,
+  "src": 22,
+  "off": 1910988,
+  "ja": "セイレーン",
+  "en": "Siren",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 104,
+  "src": 22,
+  "off": 1911056,
+  "ja": "ブラザーズ",
+  "en": "Brothers",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 105,
+  "src": 22,
+  "off": 1911124,
+  "ja": "カーバンクル",
+  "en": "Carbuncle",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 106,
+  "src": 22,
+  "off": 1911192,
+  "ja": "ディアボロス",
+  "en": "Diablos",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 107,
+  "src": 22,
+  "off": 1911260,
+  "ja": "リヴァイアサン",
+  "en": "Leviathan",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 108,
+  "src": 22,
+  "off": 1911328,
+  "ja": "パンデモニウム",
+  "en": "Pandemonium",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 109,
+  "src": 22,
+  "off": 1911396,
+  "ja": "アレクサンダー",
+  "en": "Alexander",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 110,
+  "src": 22,
+  "off": 1911464,
+  "ja": "ケルベロス",
+  "en": "Cerberus",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 111,
+  "src": 22,
+  "off": 1911532,
+  "ja": "バハムート",
+  "en": "Bahamut",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 112,
+  "src": 22,
+  "off": 1911600,
+  "ja": "デビルトーマス？",
+  "en": "Dvl Thomas?",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 113,
+  "src": 22,
+  "off": 1911668,
+  "ja": "サボテンダー",
+  "en": "Sabotender",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 114,
+  "src": 22,
+  "off": 1911736,
+  "ja": "トンベリ",
+  "en": "Tonberry",
+  "bytes": 11,
+  "max": 120
+ },
+ {
+  "id": 115,
+  "src": 22,
+  "off": 1911804,
+  "ja": "バルトアンデルス",
+  "en": "Baldanders",
+  "bytes": 11,
+  "max": 120
+ }
+]

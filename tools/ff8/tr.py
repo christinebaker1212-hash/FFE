@@ -28,7 +28,7 @@ NAMES = {'{03:30}': 'Squall', '{03:34}': 'Rinoa', '{03:38}': 'Laguna', '{03:40}'
          '{03:60}': 'Boko', '{03:35}': 'Selphie'}
 MAXW, SLACK = 288, 16
 
-GROUPS = ['kernel', 'menu', 'battle', 'world', 'exe']
+GROUPS = ['kernel', 'menu', 'battle', 'misc']
 
 def path_of(name):
     if '/' in name: return os.path.join(ROOT, 'script', 'ff8', name + '.json')
@@ -83,6 +83,19 @@ def line_w(s, table, default):
 def pages(s):
     return s.split('{01}')
 
+def byte_len(en, kind=None):
+    if kind == 'ascii': return len(en.encode('ascii', 'replace'))
+    if kind == 'sjis': return len(en.encode('cp932', 'replace'))
+    import font_en
+    try: return len(font_en.encode(en))
+    except KeyError: return 10 ** 6
+
+def check_row(r, en):
+    errs = check_one(r['ja'], en, r.get('max'), r.get('chars', ''))
+    if r.get('bytes') is not None and byte_len(en, r.get('kind')) > r['bytes']:
+        errs.append('bytes %d>%d' % (byte_len(en, r.get('kind')), r['bytes']))
+    return errs
+
 def check_one(ja, en, mx=None, extra=''):
     errs = []
     if sorted(TOK.findall(ja)) != sorted(TOK.findall(en)):
@@ -136,7 +149,7 @@ def put(path):
         r = row(f, rows_of(f), i)
         # keep the same number of trailing newlines as the Japanese
         en = '\n'.join(lines) + '\n' * (len(r['ja']) - len(r['ja'].rstrip('\n')))
-        for e in check_one(r['ja'], en, r.get('max'), r.get('chars', '')): print('%s %d: %s' % (f, i, e))
+        for e in check_row(r, en): print('%s %d: %s' % (f, i, e))
         tr.setdefault(group_of(f), {})[r['ja']] = (f, en)
     n = 0
     for f in [x for g in tr for x in all_fields(g)]:
@@ -154,7 +167,7 @@ def check(names):
     for f in names or all_fields():
         for r in load(f):
             if r['en'] and not r.get('keep'):
-                for e in check_one(r['ja'], r['en'], r.get('max'), r.get('chars', '')): print('%s %d: %s' % (f, r['id'], e))
+                for e in check_row(r, r['en']): print('%s %d: %s' % (f, r['id'], e))
 
 def stats(group=None):
     t = d = 0; fd = 0; fl = all_fields(group)

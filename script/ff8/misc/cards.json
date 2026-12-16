@@ -1,0 +1,882 @@
+[
+ {
+  "id": 0,
+  "src": "exe",
+  "off": 320286,
+  "ja": "ハウリザード",
+  "en": "Howlizard",
+  "max": 120
+ },
+ {
+  "id": 1,
+  "src": "exe",
+  "off": 320293,
+  "ja": "フンゴオンゴ",
+  "en": "Fungo-Ongo",
+  "max": 120
+ },
+ {
+  "id": 2,
+  "src": "exe",
+  "off": 320300,
+  "ja": "バイトバグ",
+  "en": "Bite Bug",
+  "max": 120
+ },
+ {
+  "id": 3,
+  "src": "exe",
+  "off": 320306,
+  "ja": "レッドマウス",
+  "en": "Red Mouse",
+  "max": 120
+ },
+ {
+  "id": 4,
+  "src": "exe",
+  "off": 320313,
+  "ja": "プリヌラ",
+  "en": "Prinula",
+  "max": 120
+ },
+ {
+  "id": 5,
+  "src": "exe",
+  "off": 320318,
+  "ja": "ゲイラ",
+  "en": "Geyra",
+  "max": 120
+ },
+ {
+  "id": 6,
+  "src": "exe",
+  "off": 320322,
+  "ja": "ゲスパー",
+  "en": "Gesper",
+  "max": 120
+ },
+ {
+  "id": 7,
+  "src": "exe",
+  "off": 320327,
+  "ja": "フォカロルフェイク",
+  "en": "Focalor Fake",
+  "max": 120
+ },
+ {
+  "id": 8,
+  "src": "exe",
+  "off": 320337,
+  "ja": "ブラットソウル",
+  "en": "Brat Soul",
+  "max": 120
+ },
+ {
+  "id": 9,
+  "src": "exe",
+  "off": 320345,
+  "ja": "ケダチク",
+  "en": "Kedachiku",
+  "max": 120
+ },
+ {
+  "id": 10,
+  "src": "exe",
+  "off": 320350,
+  "ja": "コカトリス",
+  "en": "Cockatrice",
+  "max": 120
+ },
+ {
+  "id": 11,
+  "src": "exe",
+  "off": 320356,
+  "ja": "グラット",
+  "en": "Grat",
+  "max": 120
+ },
+ {
+  "id": 12,
+  "src": "exe",
+  "off": 320361,
+  "ja": "ブエル",
+  "en": "Buel",
+  "max": 120
+ },
+ {
+  "id": 13,
+  "src": "exe",
+  "off": 320365,
+  "ja": "メズマライズ",
+  "en": "Mesmerize",
+  "max": 120
+ },
+ {
+  "id": 14,
+  "src": "exe",
+  "off": 320372,
+  "ja": "グヘイスアイ",
+  "en": "Gheis Eye",
+  "max": 120
+ },
+ {
+  "id": 15,
+  "src": "exe",
+  "off": 320379,
+  "ja": "ベルヘルメルヘル",
+  "en": "Belhelmelhel",
+  "max": 120
+ },
+ {
+  "id": 16,
+  "src": "exe",
+  "off": 320388,
+  "ja": "スラストエイビス",
+  "en": "Thrustaevis",
+  "max": 120
+ },
+ {
+  "id": 17,
+  "src": "exe",
+  "off": 320397,
+  "ja": "ヘッジヴァイパー",
+  "en": "Hedge Viper",
+  "max": 120
+ },
+ {
+  "id": 18,
+  "src": "exe",
+  "off": 320406,
+  "ja": "クリープス",
+  "en": "Creeps",
+  "max": 120
+ },
+ {
+  "id": 19,
+  "src": "exe",
+  "off": 320412,
+  "ja": "グレンデル",
+  "en": "Grendel",
+  "max": 120
+ },
+ {
+  "id": 20,
+  "src": "exe",
+  "off": 320418,
+  "ja": "ダブルハガー",
+  "en": "Double Hugger",
+  "max": 120
+ },
+ {
+  "id": 21,
+  "src": "exe",
+  "off": 320425,
+  "ja": "グランデアーロ",
+  "en": "Grandearo",
+  "max": 120
+ },
+ {
+  "id": 22,
+  "src": "exe",
+  "off": 320433,
+  "ja": "ライフフォビドン",
+  "en": "Life Forbidden",
+  "max": 120
+ },
+ {
+  "id": 23,
+  "src": "exe",
+  "off": 320442,
+  "ja": "エサンスーシ",
+  "en": "Esansouci",
+  "max": 120
+ },
+ {
+  "id": 24,
+  "src": "exe",
+  "off": 320449,
+  "ja": "トライフェイス",
+  "en": "Tri-Face",
+  "max": 120
+ },
+ {
+  "id": 25,
+  "src": "exe",
+  "off": 320457,
+  "ja": "フォカロル",
+  "en": "Focalor",
+  "max": 120
+ },
+ {
+  "id": 26,
+  "src": "exe",
+  "off": 320463,
+  "ja": "ゴージュシール",
+  "en": "Gorge Seal",
+  "max": 120
+ },
+ {
+  "id": 27,
+  "src": "exe",
+  "off": 320471,
+  "ja": "オチュー",
+  "en": "Ochu",
+  "max": 120
+ },
+ {
+  "id": 28,
+  "src": "exe",
+  "off": 320476,
+  "ja": "ＳＡＭ０８Ｇ",
+  "en": "SAM08G",
+  "max": 120
+ },
+ {
+  "id": 29,
+  "src": "exe",
+  "off": 320483,
+  "ja": "ワイルドフック",
+  "en": "Wild Hook",
+  "max": 120
+ },
+ {
+  "id": 30,
+  "src": "exe",
+  "off": 320491,
+  "ja": "サボテンダー",
+  "en": "Sabotender",
+  "max": 120
+ },
+ {
+  "id": 31,
+  "src": "exe",
+  "off": 320498,
+  "ja": "トンベリ",
+  "en": "Tonberry",
+  "max": 120
+ },
+ {
+  "id": 32,
+  "src": "exe",
+  "off": 320503,
+  "ja": "アビスウォーム",
+  "en": "Abyss Worm",
+  "max": 120
+ },
+ {
+  "id": 33,
+  "src": "exe",
+  "off": 320511,
+  "ja": "グラナトゥム",
+  "en": "Granatum",
+  "max": 120
+ },
+ {
+  "id": 34,
+  "src": "exe",
+  "off": 320518,
+  "ja": "バイセージ・ハンズ",
+  "en": "Bysage & Hands",
+  "max": 120
+ },
+ {
+  "id": 35,
+  "src": "exe",
+  "off": 320528,
+  "ja": "アルケオダイノス",
+  "en": "Archeodinos",
+  "max": 120
+ },
+ {
+  "id": 36,
+  "src": "exe",
+  "off": 320537,
+  "ja": "ボム",
+  "en": "Bomb",
+  "max": 120
+ },
+ {
+  "id": 37,
+  "src": "exe",
+  "off": 320540,
+  "ja": "ブリッツ",
+  "en": "Blitz",
+  "max": 120
+ },
+ {
+  "id": 38,
+  "src": "exe",
+  "off": 320545,
+  "ja": "ウェンディゴ",
+  "en": "Wendigo",
+  "max": 120
+ },
+ {
+  "id": 39,
+  "src": "exe",
+  "off": 320552,
+  "ja": "クアール",
+  "en": "Coeurl",
+  "max": 120
+ },
+ {
+  "id": 40,
+  "src": "exe",
+  "off": 320557,
+  "ja": "ガルキマセラ",
+  "en": "Galchimacera",
+  "max": 120
+ },
+ {
+  "id": 41,
+  "src": "exe",
+  "off": 320564,
+  "ja": "ドラゴンイゾルデ",
+  "en": "Dragon Isolde",
+  "max": 120
+ },
+ {
+  "id": 42,
+  "src": "exe",
+  "off": 320573,
+  "ja": "アダマンタイマイ",
+  "en": "Adamantoise",
+  "max": 120
+ },
+ {
+  "id": 43,
+  "src": "exe",
+  "off": 320582,
+  "ja": "メルトドラゴン",
+  "en": "Melt Dragon",
+  "max": 120
+ },
+ {
+  "id": 44,
+  "src": "exe",
+  "off": 320590,
+  "ja": "鉄巨人",
+  "en": "Iron Giant",
+  "max": 120
+ },
+ {
+  "id": 45,
+  "src": "exe",
+  "off": 320597,
+  "ja": "ベヒーモス",
+  "en": "Behemoth",
+  "max": 120
+ },
+ {
+  "id": 46,
+  "src": "exe",
+  "off": 320603,
+  "ja": "キマイラブレイン",
+  "en": "Chimera Brain",
+  "max": 120
+ },
+ {
+  "id": 47,
+  "src": "exe",
+  "off": 320612,
+  "ja": "コヨコヨ",
+  "en": "Koyo Koyo",
+  "max": 120
+ },
+ {
+  "id": 48,
+  "src": "exe",
+  "off": 320617,
+  "ja": "インビンシブル",
+  "en": "Invincible",
+  "max": 120
+ },
+ {
+  "id": 49,
+  "src": "exe",
+  "off": 320625,
+  "ja": "ＧＩＭ４７Ｎ",
+  "en": "GIM47N",
+  "max": 120
+ },
+ {
+  "id": 50,
+  "src": "exe",
+  "off": 320632,
+  "ja": "モルボル",
+  "en": "Morbol",
+  "max": 120
+ },
+ {
+  "id": 51,
+  "src": "exe",
+  "off": 320637,
+  "ja": "ルブルムドラゴン",
+  "en": "Rubrum Dragon",
+  "max": 120
+ },
+ {
+  "id": 52,
+  "src": "exe",
+  "off": 320646,
+  "ja": "エルノーイル",
+  "en": "Elnoyle",
+  "max": 120
+ },
+ {
+  "id": 53,
+  "src": "exe",
+  "off": 320653,
+  "ja": "トンベリキング",
+  "en": "Tonberry King",
+  "max": 120
+ },
+ {
+  "id": 54,
+  "src": "exe",
+  "off": 320661,
+  "ja": "ウェッジ・ビックス",
+  "en": "Wedge & Biggs",
+  "max": 120
+ },
+ {
+  "id": 55,
+  "src": "exe",
+  "off": 320671,
+  "ja": "風神・雷神",
+  "en": "Fujin & Raijin",
+  "max": 120
+ },
+ {
+  "id": 56,
+  "src": "exe",
+  "off": 320681,
+  "ja": "エルヴィオレ",
+  "en": "Elviore",
+  "max": 120
+ },
+ {
+  "id": 57,
+  "src": "exe",
+  "off": 320688,
+  "ja": "Ｘ－ＡＴＭ０９２",
+  "en": "X-ATM092",
+  "max": 120
+ },
+ {
+  "id": 58,
+  "src": "exe",
+  "off": 320697,
+  "ja": "グラナルド",
+  "en": "Granaldo",
+  "max": 120
+ },
+ {
+  "id": 59,
+  "src": "exe",
+  "off": 320703,
+  "ja": "ナムタル・ウトク",
+  "en": "Namtar Utoku",
+  "max": 120
+ },
+ {
+  "id": 60,
+  "src": "exe",
+  "off": 320712,
+  "ja": "シュメルケ",
+  "en": "Schmelke",
+  "max": 120
+ },
+ {
+  "id": 61,
+  "src": "exe",
+  "off": 320718,
+  "ja": "アバドン",
+  "en": "Abaddon",
+  "max": 120
+ },
+ {
+  "id": 62,
+  "src": "exe",
+  "off": 320723,
+  "ja": "ドルメン",
+  "en": "Dolmen",
+  "max": 120
+ },
+ {
+  "id": 63,
+  "src": "exe",
+  "off": 320728,
+  "ja": "オイルシッパー",
+  "en": "Oil Shipper",
+  "max": 120
+ },
+ {
+  "id": 64,
+  "src": "exe",
+  "off": 320736,
+  "ja": "シュミ族",
+  "en": "Shumi Tribe",
+  "max": 120
+ },
+ {
+  "id": 65,
+  "src": "exe",
+  "off": 320742,
+  "ja": "コキュートス",
+  "en": "Cocytus",
+  "max": 120
+ },
+ {
+  "id": 66,
+  "src": "exe",
+  "off": 320749,
+  "ja": "プロパゲーター",
+  "en": "Propagator",
+  "max": 120
+ },
+ {
+  "id": 67,
+  "src": "exe",
+  "off": 320757,
+  "ja": "ジャボテンダー",
+  "en": "Jabotender",
+  "max": 120
+ },
+ {
+  "id": 68,
+  "src": "exe",
+  "off": 320765,
+  "ja": "トライエッジ",
+  "en": "Tri-Edge",
+  "max": 120
+ },
+ {
+  "id": 69,
+  "src": "exe",
+  "off": 320772,
+  "ja": "ガルガンチュア",
+  "en": "Gargantua",
+  "max": 120
+ },
+ {
+  "id": 70,
+  "src": "exe",
+  "off": 320780,
+  "ja": "機動兵器８型ＢＩＳ",
+  "en": "Mob. Weapon 8 BIS",
+  "max": 120
+ },
+ {
+  "id": 71,
+  "src": "exe",
+  "off": 320795,
+  "ja": "アンドロ",
+  "en": "Andro",
+  "max": 120
+ },
+ {
+  "id": 72,
+  "src": "exe",
+  "off": 320800,
+  "ja": "ティアマト",
+  "en": "Tiamat",
+  "max": 120
+ },
+ {
+  "id": 73,
+  "src": "exe",
+  "off": 320806,
+  "ja": "ＢＧＨ２５１Ｆ２",
+  "en": "BGH251F2",
+  "max": 120
+ },
+ {
+  "id": 74,
+  "src": "exe",
+  "off": 320815,
+  "ja": "ウルフラマイター",
+  "en": "Wolframiter",
+  "max": 120
+ },
+ {
+  "id": 75,
+  "src": "exe",
+  "off": 320824,
+  "ja": "カトブレパス",
+  "en": "Catoblepas",
+  "max": 120
+ },
+ {
+  "id": 76,
+  "src": "exe",
+  "off": 320831,
+  "ja": "アルテマウエポン",
+  "en": "Ultima Weapon",
+  "max": 120
+ },
+ {
+  "id": 77,
+  "src": "exe",
+  "off": 320840,
+  "ja": "デブチョコボ",
+  "en": "Fat Chocobo",
+  "max": 120
+ },
+ {
+  "id": 78,
+  "src": "exe",
+  "off": 320847,
+  "ja": "アンジェロ",
+  "en": "Angelo",
+  "max": 120
+ },
+ {
+  "id": 79,
+  "src": "exe",
+  "off": 320853,
+  "ja": "ギルガメッシュ",
+  "en": "Gilgamesh",
+  "max": 120
+ },
+ {
+  "id": 80,
+  "src": "exe",
+  "off": 320861,
+  "ja": "コモーグリ",
+  "en": "Moglet",
+  "max": 120
+ },
+ {
+  "id": 81,
+  "src": "exe",
+  "off": 320867,
+  "ja": "コチョコボ",
+  "en": "Baby Chocobo",
+  "max": 120
+ },
+ {
+  "id": 82,
+  "src": "exe",
+  "off": 320873,
+  "ja": "ケツァクウァトル",
+  "en": "Quetzacoatl",
+  "max": 120
+ },
+ {
+  "id": 83,
+  "src": "exe",
+  "off": 320882,
+  "ja": "シヴァ",
+  "en": "Shiva",
+  "max": 120
+ },
+ {
+  "id": 84,
+  "src": "exe",
+  "off": 320886,
+  "ja": "イフリート",
+  "en": "Ifrit",
+  "max": 120
+ },
+ {
+  "id": 85,
+  "src": "exe",
+  "off": 320892,
+  "ja": "セイレーン",
+  "en": "Siren",
+  "max": 120
+ },
+ {
+  "id": 86,
+  "src": "exe",
+  "off": 320898,
+  "ja": "セクレト",
+  "en": "Sacred",
+  "max": 120
+ },
+ {
+  "id": 87,
+  "src": "exe",
+  "off": 320903,
+  "ja": "ミノタウロス",
+  "en": "Minotaur",
+  "max": 120
+ },
+ {
+  "id": 88,
+  "src": "exe",
+  "off": 320910,
+  "ja": "カーバンクル",
+  "en": "Carbuncle",
+  "max": 120
+ },
+ {
+  "id": 89,
+  "src": "exe",
+  "off": 320917,
+  "ja": "ディアボロス",
+  "en": "Diablos",
+  "max": 120
+ },
+ {
+  "id": 90,
+  "src": "exe",
+  "off": 320924,
+  "ja": "リヴァイアサン",
+  "en": "Leviathan",
+  "max": 120
+ },
+ {
+  "id": 91,
+  "src": "exe",
+  "off": 320932,
+  "ja": "オーディン",
+  "en": "Odin",
+  "max": 120
+ },
+ {
+  "id": 92,
+  "src": "exe",
+  "off": 320938,
+  "ja": "パンデモニウム",
+  "en": "Pandemonium",
+  "max": 120
+ },
+ {
+  "id": 93,
+  "src": "exe",
+  "off": 320946,
+  "ja": "ケルベロス",
+  "en": "Cerberus",
+  "max": 120
+ },
+ {
+  "id": 94,
+  "src": "exe",
+  "off": 320952,
+  "ja": "アレクサンダー",
+  "en": "Alexander",
+  "max": 120
+ },
+ {
+  "id": 95,
+  "src": "exe",
+  "off": 320960,
+  "ja": "フェニックス",
+  "en": "Phoenix",
+  "max": 120
+ },
+ {
+  "id": 96,
+  "src": "exe",
+  "off": 320967,
+  "ja": "バハムート",
+  "en": "Bahamut",
+  "max": 120
+ },
+ {
+  "id": 97,
+  "src": "exe",
+  "off": 320973,
+  "ja": "グラシャラボラス",
+  "en": "G-Labolas",
+  "max": 120
+ },
+ {
+  "id": 98,
+  "src": "exe",
+  "off": 320982,
+  "ja": "エデン",
+  "en": "Eden",
+  "max": 120
+ },
+ {
+  "id": 99,
+  "src": "exe",
+  "off": 320986,
+  "ja": "ウォード",
+  "en": "Ward",
+  "max": 120
+ },
+ {
+  "id": 100,
+  "src": "exe",
+  "off": 320991,
+  "ja": "キロス",
+  "en": "Kiros",
+  "max": 120
+ },
+ {
+  "id": 101,
+  "src": "exe",
+  "off": 320995,
+  "ja": "ラグナ",
+  "en": "Laguna",
+  "max": 120
+ },
+ {
+  "id": 102,
+  "src": "exe",
+  "off": 320999,
+  "ja": "セルフィ",
+  "en": "Selphie",
+  "max": 120
+ },
+ {
+  "id": 103,
+  "src": "exe",
+  "off": 321004,
+  "ja": "キスティス",
+  "en": "Quistis",
+  "max": 120
+ },
+ {
+  "id": 104,
+  "src": "exe",
+  "off": 321010,
+  "ja": "アーヴァイン",
+  "en": "Irvine",
+  "max": 120
+ },
+ {
+  "id": 105,
+  "src": "exe",
+  "off": 321017,
+  "ja": "ゼル",
+  "en": "Zell",
+  "max": 120
+ },
+ {
+  "id": 106,
+  "src": "exe",
+  "off": 321020,
+  "ja": "リノア",
+  "en": "Rinoa",
+  "max": 120
+ },
+ {
+  "id": 107,
+  "src": "exe",
+  "off": 321024,
+  "ja": "イデア",
+  "en": "Edea",
+  "max": 120
+ },
+ {
+  "id": 108,
+  "src": "exe",
+  "off": 321028,
+  "ja": "サイファー",
+  "en": "Seifer",
+  "max": 120
+ },
+ {
+  "id": 109,
+  "src": "exe",
+  "off": 321034,
+  "ja": "スコール",
+  "en": "Squall",
+  "max": 120
+ }
+]

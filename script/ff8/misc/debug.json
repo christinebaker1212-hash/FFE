@@ -1,0 +1,371 @@
+[
+ {
+  "id": 0,
+  "src": 1,
+  "kind": "sjis",
+  "ja": "強制終了しました。\n本体が改造されている\nおそれがあります。",
+  "en": "Forced termination.\nThe console may have\nbeen modified.",
+  "bytes": 58,
+  "max": 1000000
+ },
+ {
+  "id": 1044,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "R2 INIT",
+  "en": "R2 INIT",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1052,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "R1 PC SAVE",
+  "en": "R1 PC SAVE",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1064,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "L3 PAST",
+  "en": "L3 PAST",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1072,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "L2 DEBUG",
+  "en": "L2 DEBUG",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1084,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "L1 PC LOAD",
+  "en": "L1 PC LOAD",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1096,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "SCENE ",
+  "en": "SCENE ",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1104,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "%3d",
+  "en": "%3d",
+  "bytes": 3,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1108,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "TIME ",
+  "en": "TIME ",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1116,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "RATE100",
+  "en": "RATE100",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1124,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "%s",
+  "en": "%s",
+  "bytes": 3,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1128,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "AP*10",
+  "en": "AP*10",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1136,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "EXP*10",
+  "en": "EXP*10",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1144,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "DOGOUT",
+  "en": "DOGOUT",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1152,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "ODIN",
+  "en": "ODIN",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1160,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "FORMATION",
+  "en": "FORMATION",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1172,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "WITCH",
+  "en": "WITCH",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1180,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_ITEM",
+  "en": "X_ITEM",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1188,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_MAGIC",
+  "en": "X_MAGIC",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1196,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_GF",
+  "en": "X_GF",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1204,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_DRAW",
+  "en": "X_DRAW",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1212,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_COMMAND",
+  "en": "X_COMMAND",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1224,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_PINCH",
+  "en": "X_PINCH",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1232,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "X_RESURRECT",
+  "en": "X_RESURRECT",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1244,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "CHOCOBO",
+  "en": "CHOCOBO",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1252,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "CHOCOBO LEVEL",
+  "en": "CHOCOBO LEVEL",
+  "bytes": 15,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1268,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "CHOCOBO WAZA",
+  "en": "CHOCOBO SKILL",
+  "bytes": 15,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1284,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "MOGURI",
+  "en": "MOOGLE",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1292,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "RANNYU1",
+  "en": "INVADE1",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1300,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "RANNYU2",
+  "en": "INVADE2",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1308,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "RANNYU3",
+  "en": "INVADE3",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1316,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "PET5",
+  "en": "PET5",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1324,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "PET6",
+  "en": "PET6",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1332,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "PET7",
+  "en": "PET7",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1340,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "PINCH",
+  "en": "PINCH",
+  "bytes": 7,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1348,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "GILGAMESH",
+  "en": "GILGAMESH",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ },
+ {
+  "id": 1360,
+  "src": 25,
+  "kind": "ascii",
+  "ja": "SQUALL FB",
+  "en": "SQUALL FB",
+  "bytes": 11,
+  "max": 1000000,
+  "chars": "_*%"
+ }
+]

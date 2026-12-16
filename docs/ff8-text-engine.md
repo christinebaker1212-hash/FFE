@@ -104,7 +104,22 @@ is `script/ff8/field_kanji.json` (`{field: {"20": "丈", ...}}`). One bitmap is 
 it is used, e.g. bcmin22a, cwwood1) and is written as `　`. Some fields use
 roman letters, symbols (◎★☆■◆▽□▼♂♪→↑※Ⅲ “ ” ［ ］ ＿ ￣) from this bank too.
 
-## Other text (to extract next)
-- Menu / tutorial text: root 22, 0x1A7000–0x1D3000 (offset tables + strings, same encoding).
-- Battle text: monster files in the battle table; kernel-type data in root 26 / root 24.
-- World map: root 27 overlay.
+## Other text stores
+Found by scanning every root file, the executable and every file of the field and battle tables
+for 0-terminated strings that read as Japanese (bigram check against the field script):
+- **Kernel** (root 129, `tools/ff8/kernel.py`) and **menu archive** (root 22, `tools/ff8/menu.py`).
+- **Monster files** in the battle table (indices 167-310, `tools/ff8/battle.py`): name in section 7,
+  AI texts in section 8. No other battle file, and not the battle overlay (root 26), holds text.
+- `tools/ff8/misc.py` (script/ff8/misc):
+  - exe 0x45968-0x45A4D: disc cover / disc change / draw point / disc error messages;
+  - exe 0x4E240: card names (u16 count 110, u16 offsets relative to 0x4E240);
+  - root 17: card game overlay (card names of levels 1-7, "X, Y" lists, game and rule messages);
+    root 24 0xEA362: a second copy of the card game messages;
+  - root 10 0x5450-0x93B8: refine help, one 3-line string per recipe;
+  - root 4 0x9608-0xA330: location names (offsets relative to 0x9608; root 4 differs between
+    discs only in 8 bytes outside the text);
+  - root 7 0x3F48: Rinoa's Combine / Angel Wing names and help;
+  - root 23 and root 22 0x1D2800: new-game G.F. records (0x44 bytes, 12-byte name field);
+  - root 132: station / place names (u16 count, u16 offsets);
+  - root 1 (LZS): Shift-JIS anti-modification message; root 25: ASCII debug menu labels.
+- The world map overlay (root 27) has no text of its own.

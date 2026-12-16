@@ -1,0 +1,135 @@
+[
+ {
+  "id": 0,
+  "src": 132,
+  "off": 40,
+  "ja": "ガルバディア",
+  "en": "Galbadia"
+ },
+ {
+  "id": 1,
+  "src": 132,
+  "off": 47,
+  "ja": "エスタ",
+  "en": "Esta"
+ },
+ {
+  "id": 2,
+  "src": 132,
+  "off": 51,
+  "ja": "バラム",
+  "en": "Balamb"
+ },
+ {
+  "id": 3,
+  "src": 132,
+  "off": 55,
+  "ja": "ドール",
+  "en": "Dollet"
+ },
+ {
+  "id": 4,
+  "src": 132,
+  "off": 59,
+  "ja": "ティンバー",
+  "en": "Timber"
+ },
+ {
+  "id": 5,
+  "src": 132,
+  "off": 65,
+  "ja": "トラビア",
+  "en": "Trabia"
+ },
+ {
+  "id": 6,
+  "src": 132,
+  "off": 70,
+  "ja": "セントラ",
+  "en": "Centra"
+ },
+ {
+  "id": 7,
+  "src": 132,
+  "off": 75,
+  "ja": "フィッシャーマンズ・ホライズン",
+  "en": "Fisherman's Horizon"
+ },
+ {
+  "id": 8,
+  "src": 132,
+  "off": 91,
+  "ja": "学園東",
+  "en": "Garden East"
+ },
+ {
+  "id": 9,
+  "src": 132,
+  "off": 98,
+  "ja": "砂漠収容所",
+  "en": "Desert Prison"
+ },
+ {
+  "id": 10,
+  "src": 132,
+  "off": 106,
+  "ja": "トラビアガーデン",
+  "en": "Trabia Garden"
+ },
+ {
+  "id": 11,
+  "src": 132,
+  "off": 115,
+  "ja": "ルナサイドベース",
+  "en": "Lunarside Base"
+ },
+ {
+  "id": 12,
+  "src": 132,
+  "off": 124,
+  "ja": "シュミ族の村",
+  "en": "Shumi Village"
+ },
+ {
+  "id": 13,
+  "src": 132,
+  "off": 133,
+  "ja": "デリングシティ",
+  "en": "Deling City"
+ },
+ {
+  "id": 14,
+  "src": 132,
+  "off": 141,
+  "ja": "バラムガーデン",
+  "en": "Balamb Garden"
+ },
+ {
+  "id": 15,
+  "src": 132,
+  "off": 149,
+  "ja": "学園東駅",
+  "en": "Garden East Station"
+ },
+ {
+  "id": 16,
+  "src": 132,
+  "off": 157,
+  "ja": "ドール駅",
+  "en": "Dollet Station"
+ },
+ {
+  "id": 17,
+  "src": 132,
+  "off": 162,
+  "ja": "収容所駅",
+  "en": "Prison Station"
+ },
+ {
+  "id": 18,
+  "src": 132,
+  "off": 167,
+  "ja": "ルナゲート",
+  "en": "Lunar Gate"
+ }
+]

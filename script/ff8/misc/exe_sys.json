@@ -1,0 +1,56 @@
+[
+ {
+  "id": 285032,
+  "ja": "ディスクカバーがひらいています",
+  "en": "The disc cover is open",
+  "src": "exe"
+ },
+ {
+  "id": 285048,
+  "ja": "ＦＩＮＡＬＦＡＮＴＡＳＹⅢ\nＤＩＳＣ{04:37}を入れて下さい",
+  "en": "FINAL FANTASY VIII\nPlease insert DISC {04:37}",
+  "src": "exe"
+ },
+ {
+  "id": 285079,
+  "ja": "ドローポイントを発見！\n{0C:20}をみつけた",
+  "en": "Discovered a draw point!\nFound {0C:20}.",
+  "src": "exe"
+ },
+ {
+  "id": 285101,
+  "ja": "ドローポイントを発見！\nしかし、何も無かった…",
+  "en": "Discovered a draw point!\nBut there was nothing...",
+  "src": "exe"
+ },
+ {
+  "id": 285129,
+  "ja": "誰がドローしますか？\nドローしない\n{06:20}{03:30}　　　\n{06:20}{03:30}　　　\n{06:20}{03:30}　　　",
+  "en": "Who will draw?\nDon't draw\n{06:20}{03:30}   \n{06:20}{03:30}   \n{06:20}{03:30}   ",
+  "src": "exe"
+ },
+ {
+  "id": 285172,
+  "ja": "{03:30}は{0C:20}を{04:37}個ストックした",
+  "en": "{03:30} stocked {04:37} {0C:20}.",
+  "src": "exe"
+ },
+ {
+  "id": 285189,
+  "ja": "{03:30}は{0C:20}をストックすることは出来ません",
+  "en": "{03:30} can't stock {0C:20}.",
+  "src": "exe"
+ },
+ {
+  "id": 285212,
+  "ja": "ドローポイントを発見！\nしかし、誰もドロー出来ない…",
+  "en": "Discovered a draw point!\nBut no one can draw...",
+  "src": "exe"
+ },
+ {
+  "id": 285244,
+  "ja": "ディスクエラーが発生しました",
+  "en": "A disc error has occurred",
+  "src": "exe"
+ }
+]

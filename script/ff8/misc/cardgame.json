@@ -1,0 +1,666 @@
+[
+ {
+  "id": 6908,
+  "ja": "ハウリザード",
+  "en": "Howlizard",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6915,
+  "ja": "フンゴオンゴ",
+  "en": "Fungo-Ongo",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6922,
+  "ja": "バイトバグ",
+  "en": "Bite Bug",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6928,
+  "ja": "レッドマウス",
+  "en": "Red Mouse",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6935,
+  "ja": "プリヌラ",
+  "en": "Prinula",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6940,
+  "ja": "ゲイラ",
+  "en": "Geyra",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6944,
+  "ja": "ゲスパー",
+  "en": "Gesper",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6949,
+  "ja": "フォカロルフェイク",
+  "en": "Focalor Fake",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6959,
+  "ja": "ブラットソウル",
+  "en": "Brat Soul",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6967,
+  "ja": "ケダチク",
+  "en": "Kedachiku",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6972,
+  "ja": "コカトリス",
+  "en": "Cockatrice",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6978,
+  "ja": "グラット",
+  "en": "Grat",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6983,
+  "ja": "ブエル",
+  "en": "Buel",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6987,
+  "ja": "メズマライズ",
+  "en": "Mesmerize",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 6994,
+  "ja": "グヘイスアイ",
+  "en": "Gheis Eye",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7001,
+  "ja": "ベルヘルメルヘル",
+  "en": "Belhelmelhel",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7010,
+  "ja": "スラストエイビス",
+  "en": "Thrustaevis",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7019,
+  "ja": "ヘッジヴァイパー",
+  "en": "Hedge Viper",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7028,
+  "ja": "クリープス",
+  "en": "Creeps",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7034,
+  "ja": "グレンデル",
+  "en": "Grendel",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7040,
+  "ja": "ダブルハガー",
+  "en": "Double Hugger",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7047,
+  "ja": "グランデアーロ",
+  "en": "Grandearo",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7055,
+  "ja": "ライフフォビドン",
+  "en": "Life Forbidden",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7064,
+  "ja": "エサンスーシ",
+  "en": "Esansouci",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7071,
+  "ja": "トライフェイス",
+  "en": "Tri-Face",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7079,
+  "ja": "フォカロル",
+  "en": "Focalor",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7085,
+  "ja": "ゴージュシール",
+  "en": "Gorge Seal",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7093,
+  "ja": "オチュー",
+  "en": "Ochu",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7098,
+  "ja": "ＳＡＭ０８Ｇ",
+  "en": "SAM08G",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7105,
+  "ja": "ワイルドフック",
+  "en": "Wild Hook",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7113,
+  "ja": "サボテンダー",
+  "en": "Sabotender",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7120,
+  "ja": "トンベリ",
+  "en": "Tonberry",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7125,
+  "ja": "アビスウォーム",
+  "en": "Abyss Worm",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7133,
+  "ja": "グラナトゥム",
+  "en": "Granatum",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7140,
+  "ja": "バイセージ・ゴーマニ・ドロマニ",
+  "en": "Bysage, Gomani, Doromani",
+  "src": 17
+ },
+ {
+  "id": 7156,
+  "ja": "アルケオダイノス",
+  "en": "Archeodinos",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7165,
+  "ja": "ボム",
+  "en": "Bomb",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7168,
+  "ja": "ブリッツ",
+  "en": "Blitz",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7173,
+  "ja": "ウェンディゴ",
+  "en": "Wendigo",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7180,
+  "ja": "クアール",
+  "en": "Coeurl",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7185,
+  "ja": "ガルキマセラ",
+  "en": "Galchimacera",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7192,
+  "ja": "ドラゴンイゾルデ",
+  "en": "Dragon Isolde",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7201,
+  "ja": "アダマンタイマイ",
+  "en": "Adamantoise",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7210,
+  "ja": "メルトドラゴン",
+  "en": "Melt Dragon",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7218,
+  "ja": "鉄巨人",
+  "en": "Iron Giant",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7225,
+  "ja": "ベヒーモス",
+  "en": "Behemoth",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7231,
+  "ja": "キマイラブレイン",
+  "en": "Chimera Brain",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7240,
+  "ja": "コヨコヨ",
+  "en": "Koyo Koyo",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7245,
+  "ja": "インビンシブル",
+  "en": "Invincible",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7253,
+  "ja": "ＧＩＭ４７Ｎ",
+  "en": "GIM47N",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7260,
+  "ja": "モルボル",
+  "en": "Morbol",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7265,
+  "ja": "ルブルムドラゴン",
+  "en": "Rubrum Dragon",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7274,
+  "ja": "エルノーイル",
+  "en": "Elnoyle",
+  "src": 17,
+  "max": 120
+ },
+ {
+  "id": 7281,
+  "ja": "フォカロル、モルボル",
+  "en": "Focalor, Morbol",
+  "src": 17
+ },
+ {
+  "id": 7292,
+  "ja": "ゴージュシール、フンゴオンゴ",
+  "en": "Gorge Seal, Fungo-Ongo",
+  "src": 17
+ },
+ {
+  "id": 7307,
+  "ja": "鉄巨人、ダブルハガー",
+  "en": "Iron Giant, Double Hugger",
+  "src": 17
+ },
+ {
+  "id": 7321,
+  "ja": "オチュー、バイトバグ",
+  "en": "Ochu, Bite Bug",
+  "src": 17
+ },
+ {
+  "id": 7332,
+  "ja": "ＳＡＭ０８Ｇ、レッドマウス",
+  "en": "SAM08G, Red Mouse",
+  "src": 17
+ },
+ {
+  "id": 7346,
+  "ja": "ワイルドフック、プリヌラ",
+  "en": "Wild Hook, Prinula",
+  "src": 17
+ },
+ {
+  "id": 7359,
+  "ja": "サボテンダー、ゲイラ",
+  "en": "Sabotender, Geyra",
+  "src": 17
+ },
+ {
+  "id": 7370,
+  "ja": "トンベリ、ゲスパー",
+  "en": "Tonberry, Gesper",
+  "src": 17
+ },
+ {
+  "id": 7380,
+  "ja": "アビスウォーム、ブラットソウル",
+  "en": "Abyss Worm, Brat Soul",
+  "src": 17
+ },
+ {
+  "id": 7396,
+  "ja": "グラナトゥム、ケダチク",
+  "en": "Granatum, Kedachiku",
+  "src": 17
+ },
+ {
+  "id": 7408,
+  "ja": "ＧＩＭ４７Ｎ、コカトリス",
+  "en": "GIM47N, Cockatrice",
+  "src": 17
+ },
+ {
+  "id": 7421,
+  "ja": "アルケオダイノス、グラット",
+  "en": "Archeodinos, Grat",
+  "src": 17
+ },
+ {
+  "id": 7435,
+  "ja": "ボム、ブエル",
+  "en": "Bomb, Buel",
+  "src": 17
+ },
+ {
+  "id": 7442,
+  "ja": "ブリッツ、メズマライズ",
+  "en": "Blitz, Mesmerize",
+  "src": 17
+ },
+ {
+  "id": 7454,
+  "ja": "ウェンディゴ、グヘイスアイ",
+  "en": "Wendigo, Gheis Eye",
+  "src": 17
+ },
+ {
+  "id": 7468,
+  "ja": "クアール、ベルヘルメルヘル",
+  "en": "Coeurl, Belhelmelhel",
+  "src": 17
+ },
+ {
+  "id": 7482,
+  "ja": "ガルキマセラ、スラストエイビス",
+  "en": "Galchimacera, Thrustaevis",
+  "src": 17
+ },
+ {
+  "id": 7498,
+  "ja": "ドラゴンイゾルデ、ヘッジヴァイパー",
+  "en": "Dragon Isolde, Hedge Viper",
+  "src": 17
+ },
+ {
+  "id": 7516,
+  "ja": "アダマンタイマイ、クリープス",
+  "en": "Adamantoise, Creeps",
+  "src": 17
+ },
+ {
+  "id": 7531,
+  "ja": "メルトドラゴン、グレンデル",
+  "en": "Melt Dragon, Grendel",
+  "src": 17
+ },
+ {
+  "id": 7545,
+  "ja": "ベヒーモス、グランデアーロ",
+  "en": "Behemoth, Grandearo",
+  "src": 17
+ },
+ {
+  "id": 7559,
+  "ja": "キマイラブレイン、ライフフォビドン",
+  "en": "Chimera Brain, Life Forbidden",
+  "src": 17
+ },
+ {
+  "id": 7577,
+  "ja": "エルノーイル、エサンスーシ",
+  "en": "Elnoyle, Esansouci",
+  "src": 17
+ },
+ {
+  "id": 7591,
+  "ja": "インビンシブル、トライフェイス",
+  "en": "Invincible, Tri-Face",
+  "src": 17
+ },
+ {
+  "id": 7762,
+  "ja": "よろしいですか？\nはい\nいいえ",
+  "en": "Is that OK?\nYes\nNo",
+  "src": 17
+ },
+ {
+  "id": 7778,
+  "ja": "欲しいカードを",
+  "en": "Cards you want: choose ",
+  "src": 17
+ },
+ {
+  "id": 7787,
+  "ja": "枚選んでください",
+  "en": ".",
+  "src": 17
+ },
+ {
+  "id": 7798,
+  "ja": "のカードを獲得しました",
+  "en": " card acquired.",
+  "src": 17
+ },
+ {
+  "id": 7812,
+  "ja": "のカードを失いました",
+  "en": " card lost.",
+  "src": 17
+ },
+ {
+  "id": 7824,
+  "ja": "もう１回やる？\nはい\nいいえ",
+  "en": "Play again?\nYes\nNo",
+  "src": 17
+ },
+ {
+  "id": 7840,
+  "ja": "ルール：",
+  "en": "Rules:",
+  "src": 17
+ },
+ {
+  "id": 7845,
+  "ja": "・",
+  "en": "·",
+  "src": 17
+ },
+ {
+  "id": 7847,
+  "ja": "／",
+  "en": "/",
+  "src": 17
+ },
+ {
+  "id": 7849,
+  "ja": "あり",
+  "en": "Yes",
+  "src": 17
+ },
+ {
+  "id": 7852,
+  "ja": "\n・オープン",
+  "en": "\n·Open",
+  "src": 17
+ },
+ {
+  "id": 7859,
+  "ja": "\n・ランダムハンド",
+  "en": "\n·Random Hand",
+  "src": 17
+ },
+ {
+  "id": 7869,
+  "ja": "\n・サドンデス",
+  "en": "\n·Sudden Death",
+  "src": 17
+ },
+ {
+  "id": 7877,
+  "ja": "セイム",
+  "en": "Same",
+  "src": 17
+ },
+ {
+  "id": 7881,
+  "ja": "プラス",
+  "en": "Plus",
+  "src": 17
+ },
+ {
+  "id": 7885,
+  "ja": "ウォールセイム",
+  "en": "Wall Same",
+  "src": 17
+ },
+ {
+  "id": 7893,
+  "ja": "\n・エレメンタル",
+  "en": "\n·Elemental",
+  "src": 17
+ },
+ {
+  "id": 7902,
+  "ja": "\n・トレードルール：",
+  "en": "\n·Trade Rule:",
+  "src": 17
+ },
+ {
+  "id": 7913,
+  "ja": "ヌル",
+  "en": "Null",
+  "src": 17
+ },
+ {
+  "id": 7916,
+  "ja": "ワン",
+  "en": "One",
+  "src": 17
+ },
+ {
+  "id": 7919,
+  "ja": "ディフ",
+  "en": "Diff",
+  "src": 17
+ },
+ {
+  "id": 7923,
+  "ja": "ダイレクト",
+  "en": "Direct",
+  "src": 17
+ },
+ {
+  "id": 7929,
+  "ja": "フル",
+  "en": "Full",
+  "src": 17
+ },
+ {
+  "id": 7932,
+  "ja": "\n勝負する\nやめる",
+  "en": "\nPlay\nQuit",
+  "src": 17
+ },
+ {
+  "id": 7944,
+  "ja": "消滅",
+  "en": "Abolished",
+  "src": 17
+ }
+]
