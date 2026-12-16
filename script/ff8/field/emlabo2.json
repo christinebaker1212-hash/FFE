@@ -7,71 +7,71 @@
  {
   "id": 1,
   "ja": "これは、{0E:21}領土の地図です",
-  "en": "This is a map of {0E:21} territory"
+  "en": "This is a map of {0E:21} territory."
  },
  {
   "id": 2,
   "ja": "ルナティック・パンドラの現在地点はここです",
-  "en": "Lunatic Pandora's current location is here"
+  "en": "Lunatic Pandora's current location is here."
  },
  {
   "id": 3,
   "ja": "ルナティック・パンドラの目的地はティアーズポイントと思われます",
-  "en": "Lunatic Pandora's destination is likely Tears' Point"
+  "en": "Lunatic Pandora's destination is likely Tears' Point."
  },
  {
   "id": 4,
   "ja": "ルナティック・パンドラの進行ルートの予測の結果",
-  "en": "Result of predicting Lunatic Pandora's route"
+  "en": "Results of predicting Lunatic Pandora's route:"
  },
  {
   "id": 5,
   "ja": "市街を確実に通過します",
-  "en": "It will certainly pass through the city"
+  "en": "It will certainly pass through the city."
  },
  {
   "id": 6,
   "ja": "市街を拡大します",
-  "en": "Enlarging the city"
+  "en": "Zooming in on the city."
  },
  {
   "id": 7,
   "ja": "市街は外周道路、内周道路、そして\n官邸から外周へ抜ける２本の道路でなりたっています",
-  "en": "The city has an Outer and an Inner Ring Road,\nand 2 roads from the Palace to the outer ring"
+  "en": "The city has an Outer and an Inner Ring Road,\nand 2 roads from the Palace to the outer ring."
  },
  {
   "id": 8,
   "ja": "ルナティック・パンドラは、この研究所の付近から、\nショッピングモール辺りへ向って通過予定です",
-  "en": "Lunatic Pandora will pass from near this lab\ntoward the shopping mall area"
+  "en": "Lunatic Pandora will pass from near this lab\ntoward the shopping mall area."
  },
  {
   "id": 9,
   "ja": "市街を完全に通過するまでにかかる時間は\n計算上およそ{06:23}『２０分』{06:27}",
-  "en": "Time to pass completely through the city:\ncalculated at roughly {06:23}'20 minutes'{06:27}"
+  "en": "Time to pass completely through the city:\ncalculated at roughly {06:23}'20 minutes'{06:27}."
  },
  {
   "id": 10,
   "ja": "市街地内でルナティック・パンドラと\n遭遇可能なポイントをわりだします",
-  "en": "Calculating points in the city where\nLunatic Pandora can be encountered"
+  "en": "Calculating points in the city where\nLunatic Pandora can be encountered."
  },
  {
   "id": 11,
   "ja": "最初のポイントは、{06:25}【市街の中心】{06:27}地点です\nここにルナティック・パンドラが到達するのは、{01}市街地に入って５分後から８分後、\n残り{06:23}『１５：００～１２：００』{06:27}の間のみです",
-  "en": "The first point is the {06:25}[City Center]{06:27}\nLunatic Pandora reaches here{01}5 to 8 minutes after entering the city,\nonly with {06:23}'15:00 to 12:00'{06:27} remaining"
+  "en": "The first point is the {06:25}[City Center]{06:27}.\nLunatic Pandora reaches here{01}5 to 8 minutes after entering the city,\nonly with {06:23}'15:00 to 12:00'{06:27} remaining."
  },
  {
   "id": 12,
   "ja": "次のポイントは、判定不能ですが、\n立体交差付近と思われます\nここにルナティック・パンドラが到達するのは、{01}市街地に入って１０分後から１５分後、\n残り{06:23}『１０：００～５：００』{06:27}の間のみです",
-  "en": "The next point is undeterminable,\nbut is thought to be near the overpass\nLunatic Pandora reaches here{01}10 to 15 minutes after entering the city,\nonly with {06:23}'10:00 to 5:00'{06:27} remaining"
+  "en": "The next point can't be pinpointed,\nbut is thought to be near the overpass.\nLunatic Pandora reaches here{01}10 to 15 minutes after entering the city,\nonly with {06:23}'10:00 to 5:00'{06:27} remaining."
  },
  {
   "id": 13,
   "ja": "次のポイントは、{06:25}【ショッピングモール北部】{06:27}です\nここにルナティック・パンドラが到達するのは、{01}市街地に入って１７分後の予定、\n残り{06:23}『３：００～０：００』{06:27}の間です",
-  "en": "The next point is the {06:25}[Shopping Mall North]{06:27}\nLunatic Pandora is expected to reach here{01}17 minutes after entering the city,\nwith {06:23}'3:00 to 0:00'{06:27} remaining"
+  "en": "The next point is the {06:25}[Shopping Mall North]{06:27}.\nLunatic Pandora is expected to reach here{01}17 minutes after entering the city,\nwith {06:23}'3:00 to 0:00'{06:27} remaining."
  },
  {
   "id": 14,
   "ja": "進行ルートと交差するのは以上の３点です",
-  "en": "Those are the 3 points that intersect its route"
+  "en": "Those are the 3 points along its route."
  }
 ]
